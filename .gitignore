@@ -1,0 +1,22 @@
+# Frontend
+FE/node_modules/
+FE/.next/
+FE/out/
+FE/*.tsbuildinfo
+# Backend
+BE/target/
+# Local settings
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Next.js generated declarations
+FE/next-env.d.ts

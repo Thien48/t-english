@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: t-english-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tenglish}
+    username: ${DB_USERNAME:tenglish}
+    password: ${DB_PASSWORD:tenglish_local}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
