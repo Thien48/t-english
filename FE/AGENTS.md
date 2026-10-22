@@ -1,0 +1,12 @@
+# Frontend
+
+Read the root [working agreements](../AGENTS.md). Keep application-specific guidance here and workflow state in `harness/`.
+
+- Baseline: Next.js 16.4.2, React 19.3.1, TypeScript 5.9.3, Tailwind 4.3.3; verify `package.json` and the lockfile before version-dependent work. Use npm and preserve the lockfile.
+- Follow `src/app` App Router conventions. Prefer Server Components for server rendering and data access; use Client Components for stateful browser interactions, microphone APIs, theme controls, and client query hooks.
+- Keep shared HTTP behavior in `src/lib/api-client.ts` and feature calls/types in `src/features/<domain>`. Maintain strict types and DTO contracts; do not introduce `any` to bypass validation.
+- Keep EN/VI/ES messages in `src/i18n`; support light/dark themes, keyboard access, focus, labels, reduced motion, and mobile/tablet/desktop layouts. Include loading, error, empty, and unauthenticated states where relevant.
+- The existing API client is for public GETs. Session forwarding, CSRF, and mutation behavior are future implementation work described in [authentication](../docs/authentication.md). Never put authentication secrets in public configuration or sensitive tokens in localStorage. Existing locale/theme preference storage is acceptable.
+- For private server-rendered pages, validate the session through Spring before fetching/rendering private data. Forward cookies only to the configured trusted backend, disable shared caching of private responses, and clear user-specific client query caches at logout/account changes. Frontend guards do not replace backend authorization.
+- From `FE/`, run `npm.cmd run lint`, `npm.cmd test`, `npm.cmd run typecheck`, `npm.cmd run build`, and `npm.cmd run test:e2e` (use `npm` on Linux/macOS). Install the lockfile with `npm.cmd ci` and Chromium with `npx.cmd --no-install playwright install chromium` first. Node must satisfy `package.json` engines; CI uses Node 24.
+- Follow the [test conventions](tests/README.md) for isolated data, accessible selectors, viewport/locale/theme checks, and future authentication mocks. Browser tests own loopback port 3100, build a fixture-only production artifact in `.next`, and must not run alongside another FE build/dev process. Use a normal build afterward for non-test use. See [verification](../docs/verification.md) for evidence requirements and remaining manual checks.

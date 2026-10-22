@@ -83,4 +83,35 @@ class TEnglishApiApplicationTests {
         assertThat(response.statusCode()).isEqualTo(403);
         assertThat(response.headers().firstValue("access-control-allow-origin")).isEmpty();
     }
+
+    @Test
+    void rejectsAnonymousPrivateProfileWithProblemDetails() throws Exception {
+        var response = get("/api/v1/me");
+        assertThat(response.statusCode()).isEqualTo(401);
+        assertThat(response.headers().firstValue("content-type").orElse("")).contains("application/problem+json");
+        assertThat(response.headers().firstValue("cache-control")).contains("no-store");
+    }
+
+    @Test
+    void exposesCsrfBootstrapWithoutExposingAuthentication() throws Exception {
+        var response = get("/api/v1/auth/csrf");
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.body()).contains("X-XSRF-TOKEN", "token");
+        assertThat(response.headers().firstValue("cache-control")).contains("no-store");
+    }
+
+    @Test
+    void rejectsLogoutWithoutCsrf() throws Exception {
+        var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/logout"))
+                .POST(HttpRequest.BodyPublishers.noBody()).build();
+        assertThat(client.send(request, HttpResponse.BodyHandlers.ofString()).statusCode()).isEqualTo(403);
+    }
+
+    @Test
+    void redirectsUnconfiguredGoogleLoginToSafeLocalError() throws Exception {
+        var response = get("/oauth2/authorization/google");
+        assertThat(response.statusCode()).isEqualTo(302);
+        assertThat(response.headers().firstValue("location"))
+                .contains("http://localhost:3000/login?error=configuration");
+    }
 }

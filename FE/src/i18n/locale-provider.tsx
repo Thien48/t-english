@@ -14,6 +14,8 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const saved = localStorage.getItem("tenglish-locale");
+      // Restore browser-only preference after hydration; SSR must start with the same locale.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (locales.includes(saved as Locale)) updateLocale(saved as Locale);
     } catch { /* Preferences work even when storage is unavailable. */ }
   }, []);

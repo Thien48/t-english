@@ -52,7 +52,7 @@ t-english/
 
 ## Chạy local trên Windows
 
-Cần Node.js 22+ (đã kiểm tra với Node 24), Java 21 và Docker Desktop đang chạy ở chế độ Linux containers. Không cần cài Maven riêng.
+Cần Node.js `^22.22.2 || ^24.15.0 || >=26.0.0` (CI dùng Node 24), Java 21 và Docker Desktop đang chạy ở chế độ Linux containers. Không cần cài Maven riêng.
 
 Từ thư mục gốc, tạo cấu hình local và chạy PostgreSQL:
 
@@ -165,8 +165,12 @@ Category không hợp lệ trả 400; ID không tồn tại trả 404 với `app
 
 ```powershell
 # Trong FE
+npx.cmd --no-install playwright install chromium
+npm.cmd run lint
+npm.cmd test
 npm.cmd run typecheck
 npm.cmd run build
+npm.cmd run test:e2e
 
 # Trong BE
 .\mvnw.cmd -B verify
@@ -190,7 +194,7 @@ Thêm module khi bắt đầu làm tính năng: `auth`, `dictionary`, `exercise`
 
 Lộ trình kỹ thuật:
 
-1. **Auth:** Spring Security, mật khẩu băm, phân quyền USER/ADMIN, kiểm thử quyền truy cập.
+1. **Auth:** Google OIDC do Spring Security quản lý, session phía server, định danh bằng issuer/subject và kiểm thử quyền sở hữu dữ liệu. Xem [thiết kế xác thực](docs/authentication.md); chưa triển khai đăng nhập.
 2. **Bài học/bài tập:** validation DTO, phân trang, transaction khi nộp bài, migration có version.
 3. **History/streak:** lưu phiên học, tính ngày theo múi giờ người dùng, chống ghi nhận trùng.
 4. **Dịch và chấm bài:** gọi provider từ BE, timeout, giới hạn tần suất, cache theo nhu cầu, quản lý API key qua môi trường.
@@ -203,6 +207,8 @@ Redis, message broker và microservices có thể bổ sung khi xuất hiện nh
 
 **Phương án đề xuất:** FE trên Vercel; BE đóng gói Docker, chạy trên VPS hoặc nền tảng nhận container; PostgreSQL dùng dịch vụ quản lý hoặc container có volume và backup.
 
+Hướng dẫn URL API riêng bên dưới mô tả prototype public hiện tại. Thiết kế xác thực đã chọn một origin HTTPS chung, định tuyến trang đến FE và API/OIDC đến BE; gateway và session chưa được triển khai. Trước khi triển khai đăng nhập, cần kiểm tra hosting có hỗ trợ định tuyến/cookie/SSR theo [ADR 0001](docs/decisions/0001-authentication-ownership.md).
+
 - Vercel: chọn root directory `FE`, framework Next.js và đặt `NEXT_PUBLIC_API_URL=https://api.<domain>` trước khi build.
 - BE: đặt thông tin database, `PORT` và CORS khớp chính xác domain FE. Cấu hình healthcheck `/actuator/health`.
 - Dùng HTTPS cho cả FE và API khi public ứng dụng.
@@ -212,3 +218,20 @@ Redis, message broker và microservices có thể bổ sung khi xuất hiện nh
 Docker là cách đóng gói/chạy ứng dụng; Vercel là dịch vụ hosting. Có thể kết hợp cả hai như phương án đầu.
 
 Tham khảo: [Next.js deployment](https://nextjs.org/docs/app/getting-started/deploying), [Spring Boot](https://docs.spring.io/spring-boot/system-requirements.html), [Docker Compose](https://docs.docker.com/compose/).
+
+## Codex Harness
+
+[AGENTS.md](AGENTS.md) định nghĩa phạm vi và quy tắc chung; `FE/AGENTS.md` và `BE/AGENTS.md` bổ sung quy tắc từng ứng dụng. [Backlog](harness/feature_list.json) lưu trạng thái/evidence; [handoff](harness/session-handoff.md) là điểm tiếp tục phiên làm việc.
+
+```powershell
+# Từ thư mục gốc; không chạy ứng dụng hoặc migration
+node harness/verify.mjs
+node --test harness/verify.test.mjs
+
+# Kiểm tra FE với dependencies đã cài
+node harness/verify.mjs --frontend
+```
+
+Skills: `$implement-feature`, `$verify-feature`, `$security-review` (chỉ review), `$session-handoff`. Xem [cách dùng và ví dụ lập kế hoạch AUTH-001](docs/verification.md), [kiến trúc](docs/architecture.md), và [thiết kế dữ liệu](docs/database-design.md).
+
+Harness không tự triển khai sản phẩm. FOUNDATION-001 bổ sung ESLint, Vitest/Testing Library và Playwright với dữ liệu giả lập; xem [quy ước kiểm thử FE](FE/tests/README.md). Browser test build vào `.next`, dùng server loopback riêng và không cần BE/Google; không chạy đồng thời với dev/build trong cùng checkout. Các bước thiếu phải ghi `skipped`, không coi là đã pass. Maven test khởi động Flyway: không chạy trong quá trình tạo Harness và chỉ chạy sau khi có kế hoạch test trên database dùng một lần được phê duyệt. Không tự commit/push.

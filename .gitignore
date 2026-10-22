@@ -3,6 +3,9 @@ FE/node_modules/
 FE/.next/
 FE/out/
 FE/*.tsbuildinfo
+FE/coverage/
+FE/test-results/
+FE/playwright-report/
 # Backend
 BE/target/
 # Local settings

@@ -1,2 +1,9 @@
-import { LearningDashboard } from "@/features/ipa/components/learning-dashboard";
-export default function HomePage() { return <LearningDashboard />; }
+import { redirect } from "next/navigation";
+import { getOptionalAdminProfile } from "@/features/auth/server";
+
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const profile = await getOptionalAdminProfile();
+  redirect(profile ? "/home" : "/login");
+}

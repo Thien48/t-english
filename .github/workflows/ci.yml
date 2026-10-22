@@ -5,6 +5,16 @@ on:
 permissions:
   contents: read
 jobs:
+  harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node harness/verify.mjs
+      - run: node --test harness/verify.test.mjs
+
   frontend:
     runs-on: ubuntu-latest
     defaults:
@@ -18,8 +28,20 @@ jobs:
           cache: npm
           cache-dependency-path: FE/package-lock.json
       - run: npm ci --no-fund --no-audit
+      - run: npm run lint
+      - run: npm test
       - run: npm run typecheck
       - run: npm run build
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: frontend-test-failures
+          path: |
+            FE/playwright-report/
+            FE/test-results/
+          retention-days: 7
 
   backend:
     runs-on: ubuntu-latest

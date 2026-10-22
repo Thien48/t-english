@@ -1,0 +1,21 @@
+CREATE TABLE admin_accounts (
+    id UUID NOT NULL,
+    singleton_key SMALLINT NOT NULL DEFAULT 1,
+    provider VARCHAR(32) NOT NULL,
+    issuer VARCHAR(255) NOT NULL,
+    provider_subject VARCHAR(255) NOT NULL,
+    contact_email VARCHAR(320),
+    display_name VARCHAR(200),
+    status VARCHAR(16) NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    CONSTRAINT pk_admin_accounts PRIMARY KEY (id),
+    CONSTRAINT uq_admin_accounts_singleton UNIQUE (singleton_key),
+    CONSTRAINT uq_admin_accounts_external_identity UNIQUE (provider, issuer, provider_subject),
+    CONSTRAINT ck_admin_accounts_singleton CHECK (singleton_key = 1),
+    CONSTRAINT ck_admin_accounts_provider CHECK (provider = 'google'),
+    CONSTRAINT ck_admin_accounts_issuer_nonblank CHECK (CHAR_LENGTH(TRIM(issuer)) > 0),
+    CONSTRAINT ck_admin_accounts_subject_nonblank CHECK (CHAR_LENGTH(TRIM(provider_subject)) > 0),
+    CONSTRAINT ck_admin_accounts_status CHECK (status IN ('active', 'disabled')),
+    CONSTRAINT ck_admin_accounts_timestamps CHECK (updated_at >= created_at)
+);

@@ -1,0 +1,65 @@
+import { spawn } from "node:child_process";
+import { cpSync } from "node:fs";
+import { createServer } from "node:http";
+import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
+
+const root = fileURLToPath(new URL("../../", import.meta.url));
+// Avoid passing provider/DB credentials from the calling shell to test processes.
+const environment = Object.fromEntries(
+  Object.entries(process.env).filter(([name]) => /^(path|systemroot|windir|systemdrive|temp|tmp|home|userprofile|localappdata|appdata|ci)$/i.test(name)),
+);
+Object.assign(environment, {
+  NODE_ENV: "production",
+  NEXT_PUBLIC_API_URL: "http://127.0.0.1:3100",
+  NEXT_TELEMETRY_DISABLED: "1",
+  HOSTNAME: "127.0.0.1",
+  PORT: "3100",
+  BACKEND_URL: "http://127.0.0.1:3101",
+});
+
+let child;
+const profileServer = createServer((request, response) => {
+  if (request.method === "GET" && request.url === "/api/v1/me") {
+    const authenticated = /(?:^|;\s*)e2e_admin=1(?:;|$)/.test(request.headers.cookie ?? "");
+    response.writeHead(authenticated ? 200 : 401, {
+      "Content-Type": authenticated ? "application/json" : "application/problem+json",
+      "Cache-Control": "no-store",
+    });
+    response.end(authenticated
+      ? JSON.stringify({ id: "00000000-0000-0000-0000-000000000001", email: "admin@example.test", displayName: "E2E Admin", role: "ADMIN" })
+      : JSON.stringify({ title: "Unauthorized", status: 401 }));
+    return;
+  }
+  response.writeHead(404, { "Content-Type": "application/problem+json" });
+  response.end(JSON.stringify({ title: "Not Found", status: 404 }));
+});
+
+for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => {
+  child?.kill(signal);
+  profileServer.close(() => process.exit(0));
+});
+
+async function run(script, args = []) {
+  return new Promise((resolveExit, reject) => {
+    child = spawn(process.execPath, [script, ...args], { cwd: root, env: environment, stdio: "inherit", windowsHide: true });
+    child.once("error", reject);
+    child.once("exit", (code, signal) => code === 0 ? resolveExit() : reject(new Error(`Test server process exited with ${code ?? signal}`)));
+  });
+}
+
+try {
+  await new Promise((resolveListen, reject) => {
+    profileServer.once("error", reject);
+    profileServer.listen(3101, "127.0.0.1", resolveListen);
+  });
+  // Build with the fixture origin so an existing .env.local or stale build cannot target a real API.
+  await run(resolve(root, "node_modules/next/dist/bin/next"), ["build"]);
+  cpSync(resolve(root, "public"), resolve(root, ".next/standalone/public"), { recursive: true });
+  cpSync(resolve(root, ".next/static"), resolve(root, ".next/standalone/.next/static"), { recursive: true });
+  await run(resolve(root, ".next/standalone/server.js"));
+} catch (error) {
+  console.error(error);
+  profileServer.close();
+  process.exitCode = 1;
+}

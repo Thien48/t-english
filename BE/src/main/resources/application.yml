@@ -11,12 +11,31 @@ spring:
       ddl-auto: validate
   flyway:
     enabled: true
+  session:
+    timeout: 30m
+    jdbc:
+      initialize-schema: never
+      cleanup-cron: "0 * * * * *"
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:local-unconfigured-client}
+            client-secret: ${GOOGLE_CLIENT_SECRET:local-unconfigured-secret}
+            scope: openid,profile,email
   mvc:
     problemdetails:
       enabled: true
 server:
   port: ${PORT:8080}
   shutdown: graceful
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        secure: ${SESSION_COOKIE_SECURE:false}
+        same-site: lax
 management:
   endpoints:
     web:
@@ -30,3 +49,16 @@ management:
 app:
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  public-origin: ${APP_PUBLIC_ORIGIN:http://localhost:3000}
+  admin:
+    enrollment-enabled: ${ADMIN_ENROLLMENT_ENABLED:false}
+    enrollment-email: ${ADMIN_ENROLLMENT_EMAIL:}
+    enrollment-subject: ${ADMIN_ENROLLMENT_SUBJECT:}
+    absolute-timeout: 8h
+  google-oauth-configured: ${GOOGLE_OAUTH_CONFIGURED:false}
+---
+spring:
+  config:
+    activate:
+      on-profile: "!test"
+    import: optional:file:.env.local[.properties]

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUpRight, AudioLines, BookOpen, Check, Circle, Compass, Headphones, Mic, PencilLine, Route, Sparkles } from "lucide-react";
 import { Preferences } from "@/components/preferences";
+import Link from "next/link";
 import { useLocale } from "@/i18n/locale-provider";
 import { useIpaSounds } from "../api";
 import type { SoundCategory } from "../types";
@@ -27,7 +28,7 @@ export function LearningDashboard() {
 
   return <div className="app-shell">
     <aside className="sidebar">
-      <a className="brand" href="#overview"><span className="brand-mark"><AudioLines size={24} /></span><span>T-English<span className="brand-dot">.</span></span></a>
+      <a className="brand" href="#overview" aria-label="T-English"><span className="brand-mark"><AudioLines size={24} /></span><span>T-English<span className="brand-dot">.</span></span></a>
       <div className="sidebar-caption">{t.workspace}</div>
       <nav className="nav-links" aria-label={t.workspace}>
         <a href="#overview" aria-label={t.overview}><Compass size={19} />{t.overview}</a>
@@ -38,7 +39,7 @@ export function LearningDashboard() {
       <div className="sidebar-bottom">LEARN AT YOUR OWN PACE</div>
     </aside>
     <div className="main-shell">
-      <header className="topbar"><span className="breadcrumb">{t.workspace}<span>/</span><strong>{t.overview}</strong></span><Preferences /></header>
+      <header className="topbar"><span className="breadcrumb">{t.workspace}<span>/</span><strong>{t.overview}</strong></span><div className="topbar-actions"><Link className="login-link" href="/login">{t.login}</Link><Preferences /></div></header>
       <main id="overview">
         <div className="page-intro">
           <div><p className="eyebrow">{t.version}</p><h1>{t.greeting}</h1></div>

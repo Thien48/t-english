@@ -10,6 +10,8 @@ export function Preferences() {
   const { locale, setLocale, t } = useLocale();
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  // Keep SSR and the first client render identical before reading the browser theme.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMounted(true), []);
   const dark = mounted && resolvedTheme === "dark";
   return <div className="preferences">

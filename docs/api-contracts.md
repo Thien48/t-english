@@ -1,0 +1,48 @@
+# API contracts
+
+## Existing routes
+
+| Route | Access | Behavior |
+| --- | --- | --- |
+| `GET /api/v1/ipa/sounds` | Public | Array of sounds ordered by id; optional `category=VOWEL` or `CONSONANT` |
+| `GET /api/v1/ipa/sounds/{id}` | Public | One sound; missing id returns 404 Problem Details |
+| `GET /actuator/health` | Public today | Health without details; readiness/liveness probes enabled |
+
+Sound DTO: numeric `id`, `symbol`, `category`, `examples: string[]`, `instructions: {en, vi, es}`. Unknown category returns 400. No paging or mutation is currently implemented. Actuator `info` is also exposed by configuration; review operational exposure before production.
+
+## Proposed routes, not implemented
+
+Paths below are the planned contract. Final DTO details must be reviewed with the owning feature before implementation. Authentication plumbing is not versioned like business resources.
+
+| Route | Purpose and required behavior |
+| --- | --- |
+| `GET /oauth2/authorization/google` | Start a state-bound, PKCE-protected OIDC redirect; browser navigation, not an AJAX API |
+| `GET /login/oauth2/code/google` | Spring callback; validate one-time authorization context and token claims |
+| `GET /api/v1/auth/csrf` | Same-origin CSRF bootstrap; session-backed token and expected header name; no-store; refresh after login/logout |
+| `GET /api/v1/me` | Authenticated local profile; 401 when no valid app session; no provider tokens |
+| `PATCH /api/v1/me` | Validated allowed profile fields only; language/timezone allowlists; no role/owner/identity changes |
+| `POST /logout` | CSRF required; invalidate session, expire cookie, return 204 |
+| `DELETE /api/v1/me` | Later deletion feature: recent authentication + CSRF; revoke sessions and execute deletion policy |
+| `GET /api/v1/me/progress` | Personal progress with bounded pagination |
+| `PUT /api/v1/me/progress/{lessonId}` | Idempotent update with expected version; server checks lesson and progress rules |
+| `GET /api/v1/me/exercise-attempts` | Personal paginated immutable history |
+| `POST /api/v1/me/exercise-attempts` | Exercise id + validated answer + idempotency key; score and owner determined by server |
+| `GET /api/v1/me/streak` | Effective current/longest streak, last qualifying date, and streak timezone |
+| `GET /api/v1/me/saved-vocabulary` | Personal paginated vocabulary |
+| `PUT /api/v1/me/saved-vocabulary/{vocabularyId}` | Idempotent save; 201 on first creation, 204 if already saved |
+| `DELETE /api/v1/me/saved-vocabulary/{vocabularyId}` | Idempotent owner-scoped removal; 204 even when not saved |
+
+Do not introduce owner `userId` fields into mutation DTOs. Reject protected fields, such as role/score/owner, rather than accepting mass assignment. If resource ids or nested paths are added, query them with the authenticated owner; return 404 for another user's record to avoid confirming existence.
+
+## HTTP conventions
+
+- Continue `/api/v1` and separate DTOs. New JSON uses camelCase. New UUIDs are strings; existing IPA numeric IDs remain compatible. Instants use ISO 8601 UTC; learning dates use `YYYY-MM-DD` plus a defined timezone contract.
+- List endpoints use bounded cursor pagination with a stable tie-breaker (time + id). Validate cursor ownership/filter context; do not expose raw SQL in cursors. Concrete bounds belong to the feature contract.
+- New attempts return 201; a replay with the same idempotency key/payload returns the original result without duplicate side effects. Reusing a key with a different payload returns 409. Progress version conflicts return 409 with a safe refetch/retry path.
+- 400: malformed/invalid input. 401: absent/expired/invalid application authentication for protected APIs. 403: authenticated but not permitted, or rejected CSRF (including anonymous unsafe requests). 404: missing or concealed foreign-owned resource. 409: concurrency/identity conflict. 429: applicable rate limit. APIs never redirect to Google or return HTML login pages.
+- Preserve `application/problem+json` with `type`, `title`, `status`, `detail`, and `instance` where appropriate. Proposed extensions: stable `code`, request correlation id, and safe field validation errors. No stack traces, SQL, tokens, submitted private answers, or account-existence details in errors.
+- Security-filter entry points/denial handlers must use compatible errors; controller advice runs too late for many security failures.
+- Private/session/CSRF responses use `Cache-Control: no-store`; no shared CDN cache. Frontend retries must not duplicate submissions; retain the idempotency key across retry.
+- Same-origin routing is preferred. Any approved cross-origin fallback needs exact allowed origins, credentials, explicit methods/CSRF header, and preflight before authentication. CORS is not an access-control substitute.
+
+See [authentication](authentication.md) for redirects/cookies and [verification](verification.md) for compatibility and negative tests.

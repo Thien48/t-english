@@ -50,7 +50,9 @@ const vi = {
   "progressBody": "Lưu buổi học và theo dõi sự đều đặn của bạn.",
   "footer": "T-English · Xây nền tảng, từng ngày một.",
   "language": "Ngôn ngữ",
-  "theme": "Đổi giao diện sáng/tối"
+  "theme": "Đổi giao diện sáng/tối", "login": "Đăng nhập", "authEyebrow": "KHU VỰC QUẢN TRỊ", "authTitle": "Chào mừng bạn quay lại", "authBody": "Đăng nhập bằng tài khoản Google đã được cấp quyền để xem tổng quan.",
+  "signInGoogle": "Tiếp tục với Google", "authPrivacy": "T-English không lưu mật khẩu hay token Google của bạn.", "authUnauthorized": "Tài khoản Google này chưa được cấp quyền quản trị.",
+  "authConfiguration": "Đăng nhập Google chưa được cấu hình trên máy chủ. Hãy bổ sung Google Client ID và Client Secret rồi khởi động lại backend.", "authFailed": "Không thể hoàn tất đăng nhập. Vui lòng thử lại.", "signOut": "Đăng xuất", "signingOut": "Đang đăng xuất…", "logoutFailed": "Đăng xuất thất bại. Vui lòng thử lại."
 };
 type Messages = { [Key in keyof typeof vi]: string };
 const en: Messages = {
@@ -103,7 +105,9 @@ const en: Messages = {
   "progressBody": "Save study sessions and track your consistency.",
   "footer": "T-English · Build your foundation, day by day.",
   "language": "Language",
-  "theme": "Toggle light/dark theme"
+  "theme": "Toggle light/dark theme", "login": "Sign in", "authEyebrow": "ADMIN AREA", "authTitle": "Welcome back", "authBody": "Sign in with the authorized Google account to view your overview.",
+  "signInGoogle": "Continue with Google", "authPrivacy": "T-English never stores your Google password or provider tokens.", "authUnauthorized": "This Google account is not authorized as administrator.",
+  "authConfiguration": "Google sign-in is not configured on the server. Add the Google Client ID and Client Secret, then restart the backend.", "authFailed": "Sign-in could not be completed. Please try again.", "signOut": "Sign out", "signingOut": "Signing out…", "logoutFailed": "Sign-out failed. Please try again."
 };
 const es: Messages = {
   "overview": "Inicio",
@@ -155,6 +159,8 @@ const es: Messages = {
   "progressBody": "Guarda tus sesiones y sigue tu constancia.",
   "footer": "T-English · Construye tu base, día a día.",
   "language": "Idioma",
-  "theme": "Cambiar tema claro/oscuro"
+  "theme": "Cambiar tema claro/oscuro", "login": "Iniciar sesión", "authEyebrow": "ÁREA DE ADMINISTRACIÓN", "authTitle": "Te damos la bienvenida", "authBody": "Inicia sesión con la cuenta de Google autorizada para ver el resumen.",
+  "signInGoogle": "Continuar con Google", "authPrivacy": "T-English no guarda tu contraseña ni los tokens de Google.", "authUnauthorized": "Esta cuenta de Google no está autorizada como administradora.",
+  "authConfiguration": "Google no está configurado en el servidor. Añade el Client ID y el Client Secret y reinicia el backend.", "authFailed": "No se pudo completar el inicio de sesión. Inténtalo de nuevo.", "signOut": "Cerrar sesión", "signingOut": "Cerrando sesión…", "logoutFailed": "No se pudo cerrar la sesión. Inténtalo de nuevo."
 };
 export const messages: Record<Locale, Messages> = { vi, en, es };

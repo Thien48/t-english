@@ -1,0 +1,1234 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-10-22",
+  "features": [
+    {
+      "id": "FOUNDATION-001",
+      "name": "Verification Foundations",
+      "description": "Add the missing frontend lint/component/browser verification tools and reproducible fixtures before product changes rely on them.",
+      "priority": "P0",
+      "status": "completed",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "FOUNDATION-001-AC1",
+          "description": "Provide a working ESLint configuration and actual npm lint script compatible with the locked Next/TypeScript versions."
+        },
+        {
+          "id": "FOUNDATION-001-AC2",
+          "description": "Provide frontend unit/component and browser test commands with meaningful sample behavior checks; no live Google credentials or production services."
+        },
+        {
+          "id": "FOUNDATION-001-AC3",
+          "description": "Keep existing typecheck/build and backend verification; document exact commands and wire relevant tests into CI with explicit disposable fixtures."
+        },
+        {
+          "id": "FOUNDATION-001-AC4",
+          "description": "Add accessibility, responsive, locale/theme, and auth-mocking test conventions; record unavailable manual checks honestly."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "FOUNDATION-001-V1",
+          "description": "Run the newly configured lint, component, and browser commands from a clean dependency installation and inspect CI wiring.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "FOUNDATION-001-AC1",
+            "FOUNDATION-001-AC2",
+            "FOUNDATION-001-AC3"
+          ]
+        },
+        {
+          "id": "FOUNDATION-001-V2",
+          "description": "Review fixture isolation and prove ordinary tests have no Google or production credential requirement.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "FOUNDATION-001-AC2",
+            "FOUNDATION-001-AC3"
+          ]
+        },
+        {
+          "id": "FOUNDATION-001-V3",
+          "description": "Run a representative keyboard/viewport/locale/theme scenario and review the documented manual coverage.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "FOUNDATION-001-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "outcome": "pass",
+          "checked_at": "2026-10-22T01:14:44.725Z",
+          "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2f571e8f94f089d00e88cf8018a79d553bcc1574f012e7e621245485453888e2",
+          "cwd": ".",
+          "scope": "FOUNDATION-001; SHA-256 over sorted relative path + NUL + raw file bytes + NUL for: .github/workflows/ci.yml, .gitignore, FE/.dockerignore, FE/AGENTS.md, FE/README.md, FE/eslint.config.mjs, FE/package-lock.json, FE/package.json, FE/playwright.config.ts, FE/postcss.config.mjs, FE/src/components/preferences.tsx, FE/src/features/ipa/components/learning-dashboard.tsx, FE/src/i18n/locale-provider.tsx, FE/tests/README.md, FE/tests/e2e/fixtures.ts, FE/tests/e2e/learning.spec.ts, FE/tests/e2e/server.mjs, FE/tests/fixtures/ipa.ts, FE/tests/unit/api-client.test.ts, FE/tests/unit/learning-dashboard.test.tsx, FE/tests/unit/preferences.test.tsx, FE/tests/unit/setup.ts, FE/vitest.config.mts, README.md, docs/architecture.md, docs/verification.md, harness/verify.mjs. Includes relevant untracked files; excludes tracking records and generated artifacts.",
+          "requirement_id": "FOUNDATION-001-V1",
+          "command": "FE: npm.cmd ci --no-audit --no-fund; npx.cmd --no-install playwright install chromium. Root: node harness/verify.mjs --frontend",
+          "summary": "Clean lockfile install succeeded. Final root workflow passed lint, 14 unit/component tests, strict typecheck, production build, and 12 Chromium tests across desktop/tablet/mobile. Reviewed CI: same checks and browser installation added; existing PostgreSQL backend job preserved. Local Windows Node 24.19.0; remote Linux CI not executed. Full npm audit separately reports five high dev-chain entries for one unresolved braces advisory; npm audit --omit=dev reports zero."
+        },
+        {
+          "outcome": "pass",
+          "checked_at": "2026-10-22T01:14:44.725Z",
+          "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2f571e8f94f089d00e88cf8018a79d553bcc1574f012e7e621245485453888e2",
+          "cwd": ".",
+          "scope": "FOUNDATION-001; SHA-256 over sorted relative path + NUL + raw file bytes + NUL for: .github/workflows/ci.yml, .gitignore, FE/.dockerignore, FE/AGENTS.md, FE/README.md, FE/eslint.config.mjs, FE/package-lock.json, FE/package.json, FE/playwright.config.ts, FE/postcss.config.mjs, FE/src/components/preferences.tsx, FE/src/features/ipa/components/learning-dashboard.tsx, FE/src/i18n/locale-provider.tsx, FE/tests/README.md, FE/tests/e2e/fixtures.ts, FE/tests/e2e/learning.spec.ts, FE/tests/e2e/server.mjs, FE/tests/fixtures/ipa.ts, FE/tests/unit/api-client.test.ts, FE/tests/unit/learning-dashboard.test.tsx, FE/tests/unit/preferences.test.tsx, FE/tests/unit/setup.ts, FE/vitest.config.mts, README.md, docs/architecture.md, docs/verification.md, harness/verify.mjs. Includes relevant untracked files; excludes tracking records and generated artifacts.",
+          "requirement_id": "FOUNDATION-001-V2",
+          "procedure": "Reviewed Vitest setup/config, shared synthetic DTOs, Playwright automatic route fixture, server environment/origin setup, actual app fetch boundaries, and CI configuration. Observed unit/browser execution with fixture responses and zero unexpected request failures; compared existing lockfile package versions and backend CI block.",
+          "summary": "No Google or production credential requirement. Unit fetches are stubbed; browser API calls are fulfilled locally, unknown API/auth requests and external origins abort and fail. Fresh browser contexts and a newly owned loopback server isolate runs. No backend/database starts. Next may still load local env files, but the public API origin is explicitly overridden; current server rendering has no live provider/data calls. Future SSR/OIDC traffic requires server-side doubles. Existing package versions and backend CI block are unchanged."
+        },
+        {
+          "outcome": "pass",
+          "checked_at": "2026-10-22T01:14:44.725Z",
+          "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2f571e8f94f089d00e88cf8018a79d553bcc1574f012e7e621245485453888e2",
+          "cwd": ".",
+          "scope": "FOUNDATION-001; SHA-256 over sorted relative path + NUL + raw file bytes + NUL for: .github/workflows/ci.yml, .gitignore, FE/.dockerignore, FE/AGENTS.md, FE/README.md, FE/eslint.config.mjs, FE/package-lock.json, FE/package.json, FE/playwright.config.ts, FE/postcss.config.mjs, FE/src/components/preferences.tsx, FE/src/features/ipa/components/learning-dashboard.tsx, FE/src/i18n/locale-provider.tsx, FE/tests/README.md, FE/tests/e2e/fixtures.ts, FE/tests/e2e/learning.spec.ts, FE/tests/e2e/server.mjs, FE/tests/fixtures/ipa.ts, FE/tests/unit/api-client.test.ts, FE/tests/unit/learning-dashboard.test.tsx, FE/tests/unit/preferences.test.tsx, FE/tests/unit/setup.ts, FE/vitest.config.mts, README.md, docs/architecture.md, docs/verification.md, harness/verify.mjs. Includes relevant untracked files; excludes tracking records and generated artifacts.",
+          "requirement_id": "FOUNDATION-001-V3",
+          "procedure": "Agent-guided Chromium walkthrough against the fixture build, completed at 2026-10-22T01:12:31Z, followed by visual inspection of four full-page screenshots. At 1440x900 Tab focused the brand, English preferences, keyboard theme toggle and Enter consonant filter. At 768x1024 Spanish/dark survived reload and collapsed brand retained its name. At 390x844 inspected Vietnamese/light and English/dark, selected instructions, focus rings and stacked content; measured document width 390 at viewport width 390. Reviewed FE/tests/README.md and docs/verification.md manual coverage.",
+          "summary": "Representative keyboard/viewport/locale/theme scenario passed: controls operated, focus remained visible, translations/details updated, persisted preferences restored, and inspected content remained within the viewport. No external requests. Temporary screenshots were reviewed before the final runner cleared its generated results. This is agent-guided browser/visual evidence, not a human screen-reader review. Physical-device touch, real screen readers, 200% zoom, full AA contrast, and Firefox/WebKit were not exercised and are explicitly documented as skipped."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "ADMIN-001",
+      "name": "Initial Google Administrator",
+      "description": "Enroll one explicitly configured Google administrator, create a bounded Spring session, show a protected identity overview, and support CSRF-safe logout.",
+      "priority": "P0",
+      "status": "in_progress",
+      "dependencies": ["FOUNDATION-001"],
+      "acceptance_criteria": [
+        { "id": "ADMIN-001-AC1", "description": "Use Spring OIDC with PKCE and verified issuer/subject identity; permit one explicitly configured initial administrator and deny other accounts." },
+        { "id": "ADMIN-001-AC2", "description": "Persist the singleton administrator and bounded JDBC session through approved additive Flyway migrations without modifying IPA data." },
+        { "id": "ADMIN-001-AC3", "description": "Expose a no-store protected profile, reject anonymous access, enforce active-account and absolute/idle expiry, and provide CSRF-safe logout." },
+        { "id": "ADMIN-001-AC4", "description": "Provide accessible EN/VI/ES login, safe error states, and a responsive protected overview without browser-stored provider tokens." }
+      ],
+      "verification_requirements": [
+        { "id": "ADMIN-001-V1", "description": "Run backend migration, enrollment, authorization, CSRF, session, logout, and controlled OIDC protocol checks on disposable PostgreSQL.", "kind": "automated", "required": true, "criteria": ["ADMIN-001-AC1", "ADMIN-001-AC2", "ADMIN-001-AC3"] },
+        { "id": "ADMIN-001-V2", "description": "Run frontend lint, unit, typecheck, build, and browser checks for login/errors/protected overview across supported viewports and locales.", "kind": "automated", "required": true, "criteria": ["ADMIN-001-AC4"] },
+        { "id": "ADMIN-001-V3", "description": "Review secret/token/session/cookie/cache/redirect handling and the approved migration and recovery boundaries.", "kind": "review", "required": true, "criteria": ["ADMIN-001-AC1", "ADMIN-001-AC2", "ADMIN-001-AC3", "ADMIN-001-AC4"] }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "ADMIN-001-V1", "outcome": "skipped", "checked_at": "2026-10-22T20:19:53.8023363+07:00", "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4", "working_tree": "dirty", "diff_fingerprint": "90003b4333ba0fea5124cf34bf1fcf45d34c87e752c421c481261e3a034c29c9", "cwd": ".", "command": "BE PostgreSQL fixture: .\\mvnw.cmd -B -ntp verify; H2: node harness/verify.mjs --backend --allow-test-migrations; PostgreSQL schema/constraint queries", "scope": "ADMIN-001 backend and frontend product/test files; SHA-256 over 32 sorted relative paths and raw content, excluding tracking documents.", "summary": "PostgreSQL 17.11 applied V1-V4, preserved six IPA rows, exposed all named admin constraints, rolled back a singleton conflict, and 14 backend tests passed; H2 V1-V4 and the same 14 tests also passed.", "reason": "Required controlled-provider end-to-end OIDC claim/state/nonce/signature/audience/expiry/replay checks plus authenticated session rotation/restart/absolute-expiry/logout replay coverage are not yet implemented, so the bundled requirement cannot pass."
+        },
+        {
+          "requirement_id": "ADMIN-001-V2", "outcome": "pass", "checked_at": "2026-10-22T20:19:53.8023363+07:00", "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4", "working_tree": "dirty", "diff_fingerprint": "90003b4333ba0fea5124cf34bf1fcf45d34c87e752c421c481261e3a034c29c9", "cwd": "FE", "command": "npm.cmd run lint; npm.cmd test; npm.cmd run typecheck; npm.cmd run build; npm.cmd run test:e2e", "scope": "ADMIN-001 backend and frontend product/test files; SHA-256 over 32 sorted relative paths and raw content, excluding tracking documents.", "summary": "Lint passed, 16 unit/component tests passed, strict typecheck and production build passed, and 18 Chromium scenarios passed across desktop/tablet/mobile including login keyboard access, safe unauthorized errors, axe checks, locale/theme, and existing public behavior. Authenticated admin SSR remains covered only by implementation review, not a browser session fixture."
+        },
+        {
+          "requirement_id": "ADMIN-001-V3", "outcome": "pass", "checked_at": "2026-10-22T20:19:53.8023363+07:00", "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4", "working_tree": "dirty", "diff_fingerprint": "90003b4333ba0fea5124cf34bf1fcf45d34c87e752c421c481261e3a034c29c9", "cwd": ".", "procedure": "Reviewed approved ADR/migration plan, Spring Security configuration, minimal serialized principal, fixed public/backend origins, no-store profile fetch, CSRF logout, environment examples, migrations, official Spring Session JDBC 4.1.1 PostgreSQL schema, and disposable fixture lifecycle.", "scope": "ADMIN-001 backend and frontend product/test files; SHA-256 over 32 sorted relative paths and raw content, excluding tracking documents.", "summary": "No Google secret/token is exposed to Next public variables or persisted in the custom principal. Redirects use a configured validated origin, private responses/fetches are no-store, sessions are JDBC-backed with 30-minute idle and 8-hour absolute limits, and the owned PostgreSQL container was identity-checked and removed. Production rollout and live Google activation were not performed."
+        },
+        {
+          "requirement_id": "ADMIN-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-22T22:12:51.0878576+07:00",
+          "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "398b3a753c09c6292f7ea43d6938f2b11a42ed529e071cc01533fb340c2f38c2",
+          "cwd": "FE",
+          "command": "npm.cmd run lint; npm.cmd test; npm.cmd run typecheck; npm.cmd run build; npm.cmd run test:e2e; npm.cmd run build",
+          "scope": "SHA-256 over 10 sorted frontend auth/entry/home and browser-fixture paths covering server-side session-aware redirects.",
+          "summary": "Lint passed, 23 unit/component tests passed, strict typecheck and production build passed, and 27 Chromium scenarios passed across desktop/tablet/mobile. A controlled local profile fixture proves anonymous root goes to /login while an authenticated session entering /, /login, or an unknown URL reaches /home; the normal build was restored after E2E."
+        },
+        {
+          "requirement_id": "ADMIN-001-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-22T22:12:51.0878576+07:00",
+          "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "398b3a753c09c6292f7ea43d6938f2b11a42ed529e071cc01533fb340c2f38c2",
+          "cwd": ".",
+          "procedure": "Reviewed root/login/unknown-path redirects, trusted fixed backend profile lookup, cookie forwarding, no-store/manual redirect behavior, and isolated browser fixture credentials.",
+          "scope": "Same 10-path frontend auth/entry/home scope as the latest ADMIN-001-V2.",
+          "summary": "Redirect decisions are made server-side from Spring's verified /api/v1/me response, not cookie presence or client state. Cookies are forwarded only to the fixed configured backend, profile reads remain no-store and do not follow redirects, and backend unavailability leaves public entry routes usable without granting authentication."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "DATA-001",
+      "name": "Local User and Identity Schema",
+      "description": "Introduce the reviewed users/user_identities model through an explicitly approved Flyway plan; do not run migrations as part of harness setup.",
+      "priority": "P0",
+      "status": "blocked",
+      "dependencies": [
+        "FOUNDATION-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "DATA-001-AC1",
+          "description": "Approve migration impact, rollout, recovery, and disposable PostgreSQL verification before generating/executing schema changes."
+        },
+        {
+          "id": "DATA-001-AC2",
+          "description": "Create UUID user/identity keys, profile/language/timezone fields, timestamps, ownership FK, and unique provider/issuer/subject identity; email is not an identity key."
+        },
+        {
+          "id": "DATA-001-AC3",
+          "description": "Enforce duplicate identity and provider-per-user policy with named constraints and useful indexes; avoid orphan identities/users under failed transactions."
+        },
+        {
+          "id": "DATA-001-AC4",
+          "description": "Preserve existing IPA data and migrations; use schema validation and prevent automatic production schema creation."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "DATA-001-V1",
+          "description": "Review the recorded migration approval, schema ownership, rollback/repair plan, and unchanged V1/V2.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "DATA-001-AC1",
+            "DATA-001-AC4"
+          ]
+        },
+        {
+          "id": "DATA-001-V2",
+          "description": "Run migrations on an explicitly approved disposable PostgreSQL database and test FK/unique checks, rollback behavior, and preserved IPA records.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "DATA-001-AC2",
+            "DATA-001-AC3",
+            "DATA-001-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "outcome": "skipped",
+          "checked_at": "2026-10-22T04:09:33.985Z",
+          "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "22ac30d3bfa8fca799e47e0572ddb1f98b47347b4dec864bf35d1cba3a79d187",
+          "cwd": ".",
+          "scope": "DATA-001 plan revision 1 only: SHA-256 of UTF-8 relative path docs/migrations/0001-data-001-users-identities.md + NUL + raw file bytes + NUL. Includes the untracked plan; excludes tracking artifacts. No product/schema implementation exists yet.",
+          "requirement_id": "DATA-001-V1",
+          "procedure": "Reviewed the draft schema, compatibility/recovery, disposable-test boundary, current JPA/Flyway configuration, and original V1/V2 hashes. Checked for prior migration approval; none applies to this newly prepared plan.",
+          "summary": "Plan is concrete and reviewable; V1/V2 are unchanged. Approval-dependent implementation/schema review cannot pass yet.",
+          "reason": "Explicit approval of migration plan revision 1 is pending."
+        },
+        {
+          "outcome": "skipped",
+          "checked_at": "2026-10-22T04:09:33.985Z",
+          "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "22ac30d3bfa8fca799e47e0572ddb1f98b47347b4dec864bf35d1cba3a79d187",
+          "cwd": ".",
+          "scope": "DATA-001 plan revision 1 only: SHA-256 of UTF-8 relative path docs/migrations/0001-data-001-users-identities.md + NUL + raw file bytes + NUL. Includes the untracked plan; excludes tracking artifacts. No product/schema implementation exists yet.",
+          "requirement_id": "DATA-001-V2",
+          "command": "Not executed: BE Maven verify against a newly created PostgreSQL 17 fixture, then root node harness/verify.mjs --backend --allow-test-migrations for fixed H2.",
+          "summary": "No migration SQL generated, database started, backend tests run, or PostgreSQL result claimed. Read-only Docker preflight found the Linux engine unavailable.",
+          "reason": "Migration-plan approval is pending; PostgreSQL/H2 migration execution must wait. Docker will be started/provisioned within the approved plan before required PostgreSQL verification."
+        }
+      ],
+      "blocked_reason": "The user narrowed the immediate objective to an initial admin account instead of approving migration plan revision 1. That plan is deferred and no migration is authorized. Confirm whether the admin uses existing Google OIDC design or separate email/password, then define the minimal tracked scope and revise any required architecture/migration plan. No users/admin/login currently exist.",
+      "existing_implementation": []
+    },
+    {
+      "id": "AUTH-001",
+      "name": "Google Sign-In",
+      "description": "Implement Spring-owned Google OIDC initiation and secure callback with safe errors, using the local identity service.",
+      "priority": "P0",
+      "status": "blocked",
+      "dependencies": [
+        "FOUNDATION-001",
+        "AUTH-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AUTH-001-AC1",
+          "description": "Provide a discoverable, accessible EN/VI/ES login entry that navigates to Spring's Google authorization initiation route."
+        },
+        {
+          "id": "AUTH-001-AC2",
+          "description": "Use authorization code flow with PKCE S256, browser-bound state and nonce, trusted provider discovery, and appropriate token claim validation."
+        },
+        {
+          "id": "AUTH-001-AC3",
+          "description": "Consume callback context once, resolve the local user, rotate the session ID on authentication, and reject invalid/replayed/expired callbacks without authentication."
+        },
+        {
+          "id": "AUTH-001-AC4",
+          "description": "Handle cancellation, provider outage, token rejection, and persistence failure without leaking credentials or allowing open redirects."
+        },
+        {
+          "id": "AUTH-001-AC5",
+          "description": "Keep client secrets and sensitive tokens out of browser bundles/storage/logs; ordinary automated tests require no live Google credentials."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AUTH-001-V1",
+          "description": "Use a controlled OIDC provider through the real security chain to verify code/PKCE/nonce/state, valid login, issuer/audience/signature/expiry rejection, replay, and pre/post session IDs.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AUTH-001-AC2",
+            "AUTH-001-AC3",
+            "AUTH-001-AC5"
+          ]
+        },
+        {
+          "id": "AUTH-001-V2",
+          "description": "Test canceled/failed callbacks, storage rollback, safe error responses, and malicious return URLs.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AUTH-001-AC3",
+            "AUTH-001-AC4"
+          ]
+        },
+        {
+          "id": "AUTH-001-V3",
+          "description": "Test login UI navigation/keyboard/locale states with a browser fixture at supported viewports.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AUTH-001-AC1",
+            "AUTH-001-AC4"
+          ]
+        },
+        {
+          "id": "AUTH-001-V4",
+          "description": "Review token/secret handling, trusted proxy/callback configuration, and protocol tests for mock bypasses.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "AUTH-001-AC2",
+            "AUTH-001-AC3",
+            "AUTH-001-AC4",
+            "AUTH-001-AC5"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": "Implementation authorized on 2026-10-22. FOUNDATION-001 is completed, but required AUTH-002 is pending and depends on DATA-001, whose prepared migration plan awaits explicit approval. Local user/identity schema and verified identity resolution are absent. Complete DATA-001 and AUTH-002 before starting AUTH-001; do not infer prerequisite completion from the migration plan.",
+      "existing_implementation": []
+    },
+    {
+      "id": "AUTH-002",
+      "name": "User Registration and Identity Linking",
+      "description": "Create or resolve local users from verified external identity and explicitly prevent unsafe automatic account linking.",
+      "priority": "P0",
+      "status": "pending",
+      "dependencies": [
+        "DATA-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AUTH-002-AC1",
+          "description": "First verified identity creates exactly one local user and identity atomically; returning identity resolves the same local UUID."
+        },
+        {
+          "id": "AUTH-002-AC2",
+          "description": "Concurrent first logins cannot create duplicate external identities or orphan users; unique-conflict recovery rolls back and reloads safely."
+        },
+        {
+          "id": "AUTH-002-AC3",
+          "description": "Email changes preserve identity; different subjects with matching emails are not silently merged or granted access to another account."
+        },
+        {
+          "id": "AUTH-002-AC4",
+          "description": "Linking is disabled until a separate authenticated linking flow exists; document recent reauthentication, intent binding, ownership conflicts, and last-identity unlink rules."
+        },
+        {
+          "id": "AUTH-002-AC5",
+          "description": "Assign only allowed default application roles from server policy; reject disabled/deleting accounts and disregard provider/user-supplied privileged roles."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AUTH-002-V1",
+          "description": "Test first/returning login and concurrent identical identities against disposable PostgreSQL, including failed-transaction rollback.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AUTH-002-AC1",
+            "AUTH-002-AC2"
+          ]
+        },
+        {
+          "id": "AUTH-002-V2",
+          "description": "Test changed/reused/missing email, same-email different subject, disabled/deleting accounts, and injected privileged fields.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AUTH-002-AC3",
+            "AUTH-002-AC5"
+          ]
+        },
+        {
+          "id": "AUTH-002-V3",
+          "description": "Review account-linking policy and confirm no login path implicitly links by email or bypasses local account ownership.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "AUTH-002-AC3",
+            "AUTH-002-AC4",
+            "AUTH-002-AC5"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "AUTH-003",
+      "name": "Session Management",
+      "description": "Persist bounded application sessions with secure cookies, expiry, CSRF-aware logout, and reliable invalidation.",
+      "priority": "P0",
+      "status": "pending",
+      "dependencies": [
+        "AUTH-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AUTH-003-AC1",
+          "description": "Persist authenticated local identity across requests, browser restart within policy, and backend restart/instances using Spring Session JDBC and an approved schema plan."
+        },
+        {
+          "id": "AUTH-003-AC2",
+          "description": "Set production Secure/HttpOnly/host-only cookie flags and SameSite policy, preserve session-ID rotation, and store minimal server-side attributes without unneeded provider tokens."
+        },
+        {
+          "id": "AUTH-003-AC3",
+          "description": "Confirm and enforce idle and absolute expiry server-side, with cookie lifetime bounded by session policy and deterministic clock-based tests."
+        },
+        {
+          "id": "AUTH-003-AC4",
+          "description": "CSRF-protected POST logout invalidates the server session, expires its cookie, clears private frontend caches, and rejects reuse of the old cookie."
+        },
+        {
+          "id": "AUTH-003-AC5",
+          "description": "Refresh CSRF tokens after login/logout; support account-wide revocation and reject disabled/deleting-account sessions."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AUTH-003-V1",
+          "description": "Run session persistence/restart, expiry, and revocation integration tests with controlled time and disposable PostgreSQL.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AUTH-003-AC1",
+            "AUTH-003-AC3",
+            "AUTH-003-AC5"
+          ]
+        },
+        {
+          "id": "AUTH-003-V2",
+          "description": "Test session-ID rotation, cookie attributes, missing/invalid CSRF, token refresh, logout invalidation, and old-cookie reuse.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AUTH-003-AC2",
+            "AUTH-003-AC4",
+            "AUTH-003-AC5"
+          ]
+        },
+        {
+          "id": "AUTH-003-V3",
+          "description": "Test browser restart/session expiry/account switch and private query-cache clearing.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AUTH-003-AC1",
+            "AUTH-003-AC4"
+          ]
+        },
+        {
+          "id": "AUTH-003-V4",
+          "description": "Review serialized session/token contents, confirmed lifetime policy, and the approved session migration plan.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "AUTH-003-AC1",
+            "AUTH-003-AC2",
+            "AUTH-003-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "AUTH-004",
+      "name": "Protected Routes and APIs",
+      "description": "Enforce verified sessions and owner-scoped access at both navigation and backend boundaries.",
+      "priority": "P0",
+      "status": "pending",
+      "dependencies": [
+        "AUTH-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AUTH-004-AC1",
+          "description": "Private frontend routes validate through Spring and redirect unauthenticated navigation without rendering/caching private content."
+        },
+        {
+          "id": "AUTH-004-AC2",
+          "description": "Private APIs return JSON Problem Details 401 for missing/expired sessions and 403 for denied permissions or CSRF; intended public IPA endpoints remain public."
+        },
+        {
+          "id": "AUTH-004-AC3",
+          "description": "Resolve the local user from the security context; reject client-controlled owner/role assignments and scope personal reads/writes/deletes to that user."
+        },
+        {
+          "id": "AUTH-004-AC4",
+          "description": "User A cannot read, update, or delete User B's resources, including guessed IDs, nested paths, forged bodies, and direct API calls."
+        },
+        {
+          "id": "AUTH-004-AC5",
+          "description": "Forward credentials only to the configured backend and prevent shared-server/CDN/client caches from leaking data across accounts."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AUTH-004-V1",
+          "description": "Run anonymous, expired, authorized, forbidden-role, CSRF, and public-route API/security-filter tests.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AUTH-004-AC2",
+            "AUTH-004-AC3"
+          ]
+        },
+        {
+          "id": "AUTH-004-V2",
+          "description": "Run two-user read/update/delete and mass-assignment tests for every private resource added; repeat this requirement in each later personal-data feature.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AUTH-004-AC3",
+            "AUTH-004-AC4"
+          ]
+        },
+        {
+          "id": "AUTH-004-V3",
+          "description": "Run server-rendered/browser route and cache/account-switch tests, including direct private API requests.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AUTH-004-AC1",
+            "AUTH-004-AC4",
+            "AUTH-004-AC5"
+          ]
+        },
+        {
+          "id": "AUTH-004-V4",
+          "description": "Review authorization coverage and credential-forwarding targets across controllers/services and Next data access.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "AUTH-004-AC1",
+            "AUTH-004-AC3",
+            "AUTH-004-AC4",
+            "AUTH-004-AC5"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "USER-001",
+      "name": "User Profile",
+      "description": "Display and safely edit allowed local profile preferences without changing external identity or privilege.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "AUTH-004"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "USER-001-AC1",
+          "description": "Display current user's display name, avatar, contact email, and preferred EN/VI/ES language with safe absent-field handling."
+        },
+        {
+          "id": "USER-001-AC2",
+          "description": "Validate allowed profile updates and IANA timezone; do not accept roles, ownership, external subject, or arbitrary identity changes."
+        },
+        {
+          "id": "USER-001-AC3",
+          "description": "Persist preferences per local user while retaining public locale/theme behavior; handle loading/error/unauthenticated states accessibly."
+        },
+        {
+          "id": "USER-001-AC4",
+          "description": "Cross-user requests and forged fields cannot read or alter another profile; contact email changes never relink accounts."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "USER-001-V1",
+          "description": "Test profile DTO validation, persistence, missing optional fields, immutable identity/roles, and two-user isolation.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "USER-001-AC1",
+            "USER-001-AC2",
+            "USER-001-AC4"
+          ]
+        },
+        {
+          "id": "USER-001-V2",
+          "description": "Run component/browser tests for preference persistence, locales, keyboard access, and request states.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "USER-001-AC1",
+            "USER-001-AC3"
+          ]
+        },
+        {
+          "id": "USER-001-V3",
+          "description": "Review avatar URL handling, output encoding, and contact-email/identity separation.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "USER-001-AC1",
+            "USER-001-AC2",
+            "USER-001-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "CONTENT-001",
+      "name": "Learning Content Foundations",
+      "description": "Define stable lesson/exercise/vocabulary references and versioned content contracts needed by personal learning data.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "FOUNDATION-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-001-AC1",
+          "description": "Review the lesson/exercise/vocabulary content model, stable keys, publication/archive policy, and immutable versions for historical attempts."
+        },
+        {
+          "id": "CONTENT-001-AC2",
+          "description": "Approve and implement content migrations with FKs/translations and preserve the existing IPA API contract and seed records."
+        },
+        {
+          "id": "CONTENT-001-AC3",
+          "description": "Define validated exercise answer/grading and lesson resume schemas, EN/VI/ES fallback, and reference-audio metadata/licensing where used."
+        },
+        {
+          "id": "CONTENT-001-AC4",
+          "description": "Provide deterministic content fixtures for progress/history/vocabulary tests without external providers."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-001-V1",
+          "description": "Review content/API contracts, audio rights, and approved migration/compatibility plan.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "CONTENT-001-AC1",
+            "CONTENT-001-AC2",
+            "CONTENT-001-AC3"
+          ]
+        },
+        {
+          "id": "CONTENT-001-V2",
+          "description": "Run disposable PostgreSQL content migration/constraint tests and API compatibility tests.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-001-AC2",
+            "CONTENT-001-AC4"
+          ]
+        },
+        {
+          "id": "CONTENT-001-V3",
+          "description": "Test content/translation and answer/resume schema fixtures, including missing translations and malformed data.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-001-AC3",
+            "CONTENT-001-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "PROGRESS-001",
+      "name": "Lesson Progress Tracking",
+      "description": "Persist and resume authenticated users' lesson progress with safe completion and concurrent updates.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "AUTH-004",
+        "CONTENT-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "PROGRESS-001-AC1",
+          "description": "Save progress and resume position for the authenticated user and an existing lesson, with unique user/lesson ownership."
+        },
+        {
+          "id": "PROGRESS-001-AC2",
+          "description": "Resume unfinished lessons and mark validated completion with coherent status/percentage/timestamps; stale updates do not undo completion."
+        },
+        {
+          "id": "PROGRESS-001-AC3",
+          "description": "Handle duplicate requests and optimistic concurrency conflicts with a documented refetch/retry response."
+        },
+        {
+          "id": "PROGRESS-001-AC4",
+          "description": "User A cannot list/read/update/delete User B's progress through any identifier or forged owner field."
+        },
+        {
+          "id": "PROGRESS-001-AC5",
+          "description": "Expose accessible personal progress/resume UI with EN/VI/ES and loading/error/empty/unauthenticated states."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "PROGRESS-001-V1",
+          "description": "Test persistence, resume, completion invariants, duplicate updates, and concurrent versions on PostgreSQL.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PROGRESS-001-AC1",
+            "PROGRESS-001-AC2",
+            "PROGRESS-001-AC3"
+          ]
+        },
+        {
+          "id": "PROGRESS-001-V2",
+          "description": "Run two-user list/read/update/delete, forged owner, and invalid lesson/resume-position security tests.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PROGRESS-001-AC1",
+            "PROGRESS-001-AC4"
+          ]
+        },
+        {
+          "id": "PROGRESS-001-V3",
+          "description": "Run browser resume/completion/state/locale/keyboard tests at mobile and desktop widths.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PROGRESS-001-AC2",
+            "PROGRESS-001-AC5"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "PROGRESS-002",
+      "name": "Exercise History",
+      "description": "Store immutable user attempts and server-generated results with safe retries and paginated personal history.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "PROGRESS-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "PROGRESS-002-AC1",
+          "description": "Validate answers for existing exercise versions; set owner, submission timestamp, and score on the server."
+        },
+        {
+          "id": "PROGRESS-002-AC2",
+          "description": "Store attempts/results and display bounded, stable paginated personal history."
+        },
+        {
+          "id": "PROGRESS-002-AC3",
+          "description": "Use per-user idempotency keys; repeated identical submissions return the original result and differing payload reuse returns conflict."
+        },
+        {
+          "id": "PROGRESS-002-AC4",
+          "description": "Commit attempt, relevant progress, and qualifying activity atomically; failures/duplicates do not produce partial or extra records."
+        },
+        {
+          "id": "PROGRESS-002-AC5",
+          "description": "User A cannot read/update/delete User B's history or inject a score/owner; immutable attempts reject unsupported updates."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "PROGRESS-002-V1",
+          "description": "Test answer validation, server scoring, pagination/timestamps, retries, conflicting keys, and transaction rollback/concurrency on PostgreSQL.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PROGRESS-002-AC1",
+            "PROGRESS-002-AC2",
+            "PROGRESS-002-AC3",
+            "PROGRESS-002-AC4"
+          ]
+        },
+        {
+          "id": "PROGRESS-002-V2",
+          "description": "Run two-user history/resource/method/score/owner injection tests, including forbidden deletes/updates.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PROGRESS-002-AC1",
+            "PROGRESS-002-AC5"
+          ]
+        },
+        {
+          "id": "PROGRESS-002-V3",
+          "description": "Run history UI tests for results, pagination, empty/error/auth states and locales.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PROGRESS-002-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "PROGRESS-003",
+      "name": "Learning Streak",
+      "description": "Calculate reproducible user streaks from qualifying days with explicit timezone and concurrency rules.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "PROGRESS-002",
+        "USER-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "PROGRESS-003-AC1",
+          "description": "Confirm qualifying activities and timezone-change policy; count accepted exercise submissions or validated lesson completion, not login/page views."
+        },
+        {
+          "id": "PROGRESS-003-AC2",
+          "description": "Credit a user/date once, calculate current and longest streaks, and display zero after a missed day without relying on a midnight job."
+        },
+        {
+          "id": "PROGRESS-003-AC3",
+          "description": "Handle timezone boundaries, DST, leap days, and timezone changes without rewriting old credits or duplicating events."
+        },
+        {
+          "id": "PROGRESS-003-AC4",
+          "description": "Serialize concurrent qualifying actions and keep streak cache reconcilable from activity days."
+        },
+        {
+          "id": "PROGRESS-003-AC5",
+          "description": "User A cannot read or mutate User B's streak/activity rows; no client-supplied timestamp/date/owner can grant credit."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "PROGRESS-003-V1",
+          "description": "Run controlled-clock first-day/same-day/consecutive/gap/midnight/DST/leap-day/timezone-change tests.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PROGRESS-003-AC1",
+            "PROGRESS-003-AC2",
+            "PROGRESS-003-AC3"
+          ]
+        },
+        {
+          "id": "PROGRESS-003-V2",
+          "description": "Run duplicate/concurrent-event, transaction rollback, and cache-reconciliation tests on PostgreSQL.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PROGRESS-003-AC2",
+            "PROGRESS-003-AC4"
+          ]
+        },
+        {
+          "id": "PROGRESS-003-V3",
+          "description": "Run two-user read/update/delete and forged qualification/date/owner tests.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PROGRESS-003-AC5"
+          ]
+        },
+        {
+          "id": "PROGRESS-003-V4",
+          "description": "Review confirmed qualifying/timezone policy and manually compare dashboard output to fixed sample timelines.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "PROGRESS-003-AC1",
+            "PROGRESS-003-AC2",
+            "PROGRESS-003-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "PROGRESS-004",
+      "name": "Saved Vocabulary",
+      "description": "Provide an idempotent personal vocabulary collection with enforced ownership.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "AUTH-004",
+        "CONTENT-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "PROGRESS-004-AC1",
+          "description": "Save existing vocabulary for the authenticated user and list it with stable bounded pagination and translations."
+        },
+        {
+          "id": "PROGRESS-004-AC2",
+          "description": "Repeated saves never duplicate a user/vocabulary pair; repeated removal succeeds idempotently."
+        },
+        {
+          "id": "PROGRESS-004-AC3",
+          "description": "User A cannot list/read/update/delete User B's saved records or select an owner through request input."
+        },
+        {
+          "id": "PROGRESS-004-AC4",
+          "description": "Provide accessible save/remove/list UI with EN/VI/ES, loading/error/empty/unauthenticated states and recoverable optimistic updates."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "PROGRESS-004-V1",
+          "description": "Test PostgreSQL uniqueness, concurrent/repeated save/remove, invalid vocabulary, pagination, and translation mapping.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PROGRESS-004-AC1",
+            "PROGRESS-004-AC2"
+          ]
+        },
+        {
+          "id": "PROGRESS-004-V2",
+          "description": "Run two-user read/update/delete, forged owner, and CSRF tests.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PROGRESS-004-AC3"
+          ]
+        },
+        {
+          "id": "PROGRESS-004-V3",
+          "description": "Run browser save/remove/retry/state/locale/keyboard tests and verify rollback on request failure.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PROGRESS-004-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "IPA-001",
+      "name": "Interactive IPA Chart",
+      "description": "Finish and verify the public IPA chart, multilingual guidance, reference audio, and accessible interactions.",
+      "priority": "P1",
+      "status": "blocked",
+      "dependencies": [
+        "FOUNDATION-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "IPA-001-AC1",
+          "description": "Select/filter IPA sounds with stable selection behavior and English examples plus EN/VI/ES explanations."
+        },
+        {
+          "id": "IPA-001-AC2",
+          "description": "Provide usable reference pronunciation audio with approved content/licensing and accessible play/error/unavailable behavior."
+        },
+        {
+          "id": "IPA-001-AC3",
+          "description": "Support keyboard operation, mobile/tablet/desktop layouts, themes, locales, and loading/error/empty states."
+        },
+        {
+          "id": "IPA-001-AC4",
+          "description": "Preserve public IPA list/filter/detail contracts and validate data/rendering without requiring login."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "IPA-001-V1",
+          "description": "Run existing backend catalog/filter/detail/error tests on an approved disposable test database and frontend component tests for selection and states.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "IPA-001-AC1",
+            "IPA-001-AC4"
+          ]
+        },
+        {
+          "id": "IPA-001-V2",
+          "description": "Run browser audio/mock-failure, keyboard, locale/theme, and responsive viewport tests.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "IPA-001-AC2",
+            "IPA-001-AC3"
+          ]
+        },
+        {
+          "id": "IPA-001-V3",
+          "description": "Review reference audio licensing/content and manually verify audible playback and screen-reader labels.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "IPA-001-AC2",
+            "IPA-001-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "IPA-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-22T21:33:33.9646888+07:00",
+          "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "9c116b7033d1981bd1fbda3484d8fe324ec0def2b15710093c47bc73bd30fc78",
+          "cwd": ".",
+          "command": "node harness/verify.mjs --backend --allow-test-migrations; cd FE && npm.cmd test",
+          "scope": "SHA-256 over 12 sorted IPA/home product and test paths, including the 44-sound course catalog, authenticated route component, public IPA API/client, and backend HTTP coverage.",
+          "summary": "Disposable H2 applied migrations V1-V4 and all 15 backend tests passed, including IPA list/filter/detail/error behavior. All 21 frontend unit/component tests passed; IPA course coverage verifies eight requested groups, 44 sounds, direct group switching, safe YouTube links, session completion counts, quiz behavior, and browser speech invocation."
+        },
+        {
+          "requirement_id": "IPA-001-V2",
+          "outcome": "skipped",
+          "checked_at": "2026-10-22T21:33:33.9646888+07:00",
+          "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "9c116b7033d1981bd1fbda3484d8fe324ec0def2b15710093c47bc73bd30fc78",
+          "cwd": "FE",
+          "command": "npm.cmd run test:e2e",
+          "scope": "Same 12-path IPA/home scope as IPA-001-V1.",
+          "summary": "The existing 24 Chromium checks passed across desktop, tablet, and mobile, but they exercise the public IPA dashboard and auth entry rather than the newly authenticated /home/ipa page.",
+          "reason": "The browser fixture does not yet provide a controlled authenticated Spring session, and audible speech plus unsupported-audio behavior were not exercised in a real browser for the new route."
+        },
+        {
+          "requirement_id": "IPA-001-V3",
+          "outcome": "skipped",
+          "checked_at": "2026-10-22T21:33:33.9646888+07:00",
+          "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "9c116b7033d1981bd1fbda3484d8fe324ec0def2b15710093c47bc73bd30fc78",
+          "cwd": "FE",
+          "procedure": "Reviewed generated YouTube search destinations, no-referrer external-link handling, Web Speech synthesis code, and accessible names/status regions.",
+          "scope": "Same 12-path IPA/home scope as IPA-001-V1.",
+          "summary": "Each of the 44 lessons has a query-specific YouTube search link without an embedded third-party player, a browser speech action, an accessible practice guide, and a quiz.",
+          "reason": "No specific video publisher/content license has been approved, audible playback was not manually verified on a real device, and a screen-reader walkthrough remains outstanding."
+        },
+        {
+          "requirement_id": "IPA-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-22T21:44:49.9081974+07:00",
+          "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "e122073b11c217990f8b6660ca0e193ec44cb5448e54c466d96427220b0404af",
+          "cwd": ".",
+          "command": "node harness/verify.mjs --backend --allow-test-migrations (unchanged backend); cd FE && npm.cmd test",
+          "scope": "SHA-256 over 15 sorted IPA/home product and test paths, now including the video dialog, quiz engine, full quiz flow, and updated component coverage.",
+          "summary": "The unchanged IPA backend most recently passed all 15 guarded H2 tests. All 23 current frontend unit/component tests pass, including exact embedded video selection, Escape close, deterministic 10/20-question banks, answer feedback, scoring, weak-group analysis, and return to the originating IPA group."
+        },
+        {
+          "requirement_id": "IPA-001-V2",
+          "outcome": "skipped",
+          "checked_at": "2026-10-22T21:44:49.9081974+07:00",
+          "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "e122073b11c217990f8b6660ca0e193ec44cb5448e54c466d96427220b0404af",
+          "cwd": "FE",
+          "command": "npm.cmd run test:e2e; npm.cmd run build",
+          "scope": "Same 15-path IPA/home scope as the latest IPA-001-V1.",
+          "summary": "All 24 existing Chromium checks passed across desktop, tablet, and mobile, and the normal production build passed after the fixture build. Both selected youtube-nocookie embed URLs returned HTTP 200.",
+          "reason": "The browser fixture still cannot establish the controlled authenticated Spring session needed to exercise /home/ipa, so the popup and complete quiz flow are component-tested rather than browser-tested."
+        },
+        {
+          "requirement_id": "IPA-001-V3",
+          "outcome": "skipped",
+          "checked_at": "2026-10-22T21:44:49.9081974+07:00",
+          "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "e122073b11c217990f8b6660ca0e193ec44cb5448e54c466d96427220b0404af",
+          "cwd": "FE",
+          "procedure": "Selected two videos published by BBC Learning English, reviewed YouTube embed terms, used privacy-enhanced youtube-nocookie embeds loaded only after a user gesture, retained a no-referrer YouTube fallback, and reviewed dialog/quiz labels and status semantics.",
+          "scope": "Same 15-path IPA/home scope as the latest IPA-001-V1.",
+          "summary": "The previous uncurated search destination is removed. The popup offers two fixed BBC Learning English videos and the quiz provides 10/20-question setup, per-answer correction, scoring, group/sound weakness analysis, detailed answer review, retry, and return navigation.",
+          "reason": "Real-device video/audio playback and a screen-reader walkthrough have not been manually performed."
+        }
+      ],
+      "blocked_reason": "The direct IPA lab, curated video popup, and 10/20-question quiz are implemented. Completion is paused while the user addresses ADMIN-001; IPA-001 still needs a controlled authenticated browser fixture plus real-device playback and screen-reader verification documented by its latest V2/V3 evidence.",
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/ipa/components/learning-dashboard.tsx",
+          "observation": "Source inspection found selection, category filters, examples, multilingual guidance and request states; no runtime/UI verification was performed during audit."
+        },
+        {
+          "path": "BE/src/main/resources/db/migration/V2__seed_ipa_sounds.sql",
+          "observation": "Six sample sounds are seeded. Reference pronunciation audio is absent; this is not completion evidence."
+        }
+      ]
+    },
+    {
+      "id": "IPA-002",
+      "name": "Microphone Recording",
+      "description": "Add consent-based browser-local recording and playback with bounded resources and clear failure states.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "IPA-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "IPA-002-AC1",
+          "description": "Request microphone permission only after a user gesture and explain recording use in EN/VI/ES."
+        },
+        {
+          "id": "IPA-002-AC2",
+          "description": "Support start/stop/playback and enforce duration/size bounds with supported-browser capability detection."
+        },
+        {
+          "id": "IPA-002-AC3",
+          "description": "Handle denied permission, missing device, interrupted capture, and unsupported APIs accessibly."
+        },
+        {
+          "id": "IPA-002-AC4",
+          "description": "Stop media tracks and release object URLs/resources on stop/unmount; keep audio local with no upload or persistence by default."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "IPA-002-V1",
+          "description": "Run component/browser tests with controlled media devices for recording/playback/permission/capability/error and resource cleanup behavior.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "IPA-002-AC1",
+            "IPA-002-AC2",
+            "IPA-002-AC3",
+            "IPA-002-AC4"
+          ]
+        },
+        {
+          "id": "IPA-002-V2",
+          "description": "Manually check real-device microphone permission, playback, keyboard operation, mobile behavior, and absence of audio uploads.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "IPA-002-AC1",
+            "IPA-002-AC2",
+            "IPA-002-AC3",
+            "IPA-002-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "IPA-003",
+      "name": "Pronunciation Feedback",
+      "description": "Introduce a reviewed feedback method with privacy, limits, uncertainty, and secure handling of optional uploaded recordings.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "IPA-002",
+        "AUTH-004"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "IPA-003-AC1",
+          "description": "Approve the feedback method/provider, score meaning, supported accents, costs, consent, and retention/deletion policy before integration."
+        },
+        {
+          "id": "IPA-003-AC2",
+          "description": "Provide understandable feedback and reference guidance while distinguishing unavailable service and uncertain output from learner performance."
+        },
+        {
+          "id": "IPA-003-AC3",
+          "description": "Keep provider credentials server-side; validate/limit audio and request rate, use bounded timeouts, and apply authenticated ownership to any stored or submitted recording/result."
+        },
+        {
+          "id": "IPA-003-AC4",
+          "description": "Test deterministic mocked feedback, invalid media, provider failure/timeouts, retries, and deletion; ordinary tests use no live paid provider."
+        },
+        {
+          "id": "IPA-003-AC5",
+          "description": "User A cannot read/update/delete User B's recordings/results; browser caches/logs/artifacts do not expose private audio or provider secrets."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "IPA-003-V1",
+          "description": "Review the approved provider/consent/retention/security policy and server-only credential handling.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "IPA-003-AC1",
+            "IPA-003-AC3",
+            "IPA-003-AC5"
+          ]
+        },
+        {
+          "id": "IPA-003-V2",
+          "description": "Run fixture-based feedback, failure/timeout/retry/media-limit/deletion and two-user access tests.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "IPA-003-AC2",
+            "IPA-003-AC3",
+            "IPA-003-AC4",
+            "IPA-003-AC5"
+          ]
+        },
+        {
+          "id": "IPA-003-V3",
+          "description": "Manually review feedback clarity/limitations, consent, locale/accessibility behavior, and reference comparison.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "IPA-003-AC1",
+            "IPA-003-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    }
+  ]
+}
