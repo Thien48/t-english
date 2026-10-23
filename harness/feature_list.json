@@ -105,7 +105,7 @@
       "name": "Initial Google Administrator",
       "description": "Enroll one explicitly configured Google administrator, create a bounded Spring session, show a protected identity overview, and support CSRF-safe logout.",
       "priority": "P0",
-      "status": "in_progress",
+      "status": "completed",
       "dependencies": ["FOUNDATION-001"],
       "acceptance_criteria": [
         { "id": "ADMIN-001-AC1", "description": "Use Spring OIDC with PKCE and verified issuer/subject identity; permit one explicitly configured initial administrator and deny other accounts." },
@@ -151,6 +151,42 @@
           "procedure": "Reviewed root/login/unknown-path redirects, trusted fixed backend profile lookup, cookie forwarding, no-store/manual redirect behavior, and isolated browser fixture credentials.",
           "scope": "Same 10-path frontend auth/entry/home scope as the latest ADMIN-001-V2.",
           "summary": "Redirect decisions are made server-side from Spring's verified /api/v1/me response, not cookie presence or client state. Cookies are forwarded only to the fixed configured backend, profile reads remain no-store and do not follow redirects, and backend unavailability leaves public entry routes usable without granting authentication."
+        },
+        {
+          "requirement_id": "ADMIN-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T14:08:36.7345092+07:00",
+          "revision": "c40d9df452f8e5a1d06a3a1a4b1ba374cafcc38c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "19189cb0d265c7ec8a4c6e11c25c7105160a6e680b25bc4e90657613326a17c1",
+          "cwd": ".",
+          "command": "Disposable PostgreSQL 17.11: BE\\mvnw.cmd -B -ntp verify; H2: node harness/verify.mjs --backend --allow-test-migrations; schema preservation queries",
+          "scope": "SHA-256 over 23 sorted ADMIN-001 backend/frontend implementation and test paths, excluding tracking documents.",
+          "summary": "All 16 backend tests passed on fresh disposable PostgreSQL 17.11 and H2. The controlled provider verified PKCE and rejected wrong state, nonce, audience, issuer, expiry, bad signature, and callback replay; authenticated coverage proved session rotation, JDBC restart persistence, idle/absolute expiry, CSRF logout, stale-cookie replay denial, and absence of provider tokens in persisted session attributes. PostgreSQL applied V1-V4, retained six IPA rows, created one admin and both session tables; the identity-checked no-volume container was removed."
+        },
+        {
+          "requirement_id": "ADMIN-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T14:08:36.7345092+07:00",
+          "revision": "c40d9df452f8e5a1d06a3a1a4b1ba374cafcc38c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "19189cb0d265c7ec8a4c6e11c25c7105160a6e680b25bc4e90657613326a17c1",
+          "cwd": ".",
+          "command": "node harness/verify.mjs --frontend",
+          "scope": "Same 23-path ADMIN-001 fingerprint as V1.",
+          "summary": "Frontend lint passed, 24 unit/component tests passed, strict typecheck and production build passed, and all 27 Chromium scenarios passed across desktop, tablet, and mobile."
+        },
+        {
+          "requirement_id": "ADMIN-001-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T14:16:23.8022892+07:00",
+          "revision": "c40d9df452f8e5a1d06a3a1a4b1ba374cafcc38c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "19189cb0d265c7ec8a4c6e11c25c7105160a6e680b25bc4e90657613326a17c1",
+          "cwd": ".",
+          "procedure": "Reviewed OIDC identity validation, singleton enrollment, JDBC session serialization, cookie/CSRF/logout handling, cache and redirect boundaries, frontend token storage, environment examples, and disposable fixture cleanup; scanned the current tree for private-key and Google credential patterns.",
+          "scope": "Same 23-path ADMIN-001 fingerprint as V1.",
+          "summary": "Reviewed OIDC validation, singleton enrollment, JDBC session serialization, CSRF/logout, private cache/redirect boundaries, environment examples, and migration/recovery boundaries. Confirmed with the owner that the exposed OAuth secret has been rotated; tracked examples contain placeholders, and *.env.local files are ignored. Backend protocol tests verify provider tokens never persist in session attributes."
         }
       ],
       "blocked_reason": null,

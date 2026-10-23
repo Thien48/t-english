@@ -1,43 +1,72 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, RotateCcw, Target, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, RotateCcw, Target, Volume2, X } from "lucide-react";
 import { ipaLessonGroups, type IpaGroupSlug } from "../lab-catalog";
-import { buildQuizQuestions, type IpaQuizAnswer, type IpaQuizScope } from "../quiz";
+import { allQuizQuestionTypes, buildQuizQuestions, type IpaQuizAnswer, type IpaQuizQuestionType, type IpaQuizScope } from "../quiz";
 
 export function IpaQuiz({ scope, returnGroup, onExit }: { scope: IpaQuizScope; returnGroup: IpaGroupSlug; onExit: (group: IpaGroupSlug) => void }) {
   const [length, setLength] = useState<10 | 20>();
+  const [questionCount, setQuestionCount] = useState<10 | 20>(10);
+  const [questionTypes, setQuestionTypes] = useState<IpaQuizQuestionType[]>(allQuizQuestionTypes);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<IpaQuizAnswer[]>([]);
   const [selected, setSelected] = useState<string>();
-  const questions = useMemo(() => length ? buildQuizQuestions(scope, length) : [], [length, scope]);
+  const [checked, setChecked] = useState(false);
+  const [audioUnavailable, setAudioUnavailable] = useState(false);
+  const questions = useMemo(() => length ? buildQuizQuestions(scope, length, questionTypes) : [], [length, questionTypes, scope]);
   const question = questions[currentIndex];
+
+  function toggleQuestionType(type: IpaQuizQuestionType) {
+    setQuestionTypes(current => current.includes(type) ? current.filter(item => item !== type) : [...current, type]);
+  }
+
+  function speakWord(word: string) {
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      setAudioUnavailable(true);
+      return;
+    }
+    setAudioUnavailable(false);
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(word);
+    utterance.lang = "en-GB";
+    utterance.rate = 0.78;
+    window.speechSynthesis.speak(utterance);
+  }
 
   if (!length) return <section className="ipa-quiz-shell" aria-labelledby="quiz-title">
     <button className="ipa-quiz-close" type="button" onClick={() => onExit(returnGroup)}><X size={18} /> Quay lại IPA Lab</button>
-    <div className="ipa-quiz-setup"><span><Target /></span><p className="eyebrow">IPA QUIZ</p><h1 id="quiz-title">Chọn số câu hỏi</h1><p>{scope === "all" ? "Kiểm tra kiến thức trên toàn bộ 8 nhóm âm." : `Tập trung vào nhóm ${ipaLessonGroups.find(group => group.slug === scope)?.title}.`}</p><div><button type="button" onClick={() => setLength(10)}><strong>10 câu</strong><span>Ôn nhanh · khoảng 5 phút</span></button><button type="button" onClick={() => setLength(20)}><strong>20 câu</strong><span>Kiểm tra đầy đủ · khoảng 10 phút</span></button></div></div>
+    <div className="ipa-quiz-setup"><span><Target /></span><p className="eyebrow">IPA QUIZ</p><h1 id="quiz-title">Thiết lập bài kiểm tra</h1><p>{scope === "all" ? "Kiểm tra kiến thức trên toàn bộ 8 nhóm âm." : `Tập trung vào nhóm ${ipaLessonGroups.find(group => group.slug === scope)?.title}.`}</p>
+      <fieldset className="ipa-quiz-types"><legend>Loại câu hỏi</legend><label><input type="checkbox" checked={questionTypes.includes("minimal-pair")} onChange={() => toggleQuestionType("minimal-pair")} /><span><strong>Minimal Pair</strong><small>Phân biệt từ và âm IPA tương ứng.</small></span></label><label><input type="checkbox" checked={questionTypes.includes("odd-one-out")} onChange={() => toggleQuestionType("odd-one-out")} /><span><strong>Odd One Out</strong><small>Ba từ cùng âm, chọn từ có âm khác.</small></span></label></fieldset>
+      <fieldset className="ipa-quiz-count"><legend>Số câu hỏi</legend><label><input type="radio" name="question-count" checked={questionCount === 10} onChange={() => setQuestionCount(10)} />10</label><label><input type="radio" name="question-count" checked={questionCount === 20} onChange={() => setQuestionCount(20)} />20</label></fieldset>
+      <button className="ipa-quiz-start" type="button" disabled={questionTypes.length === 0} onClick={() => setLength(questionCount)}>Bắt đầu</button>
+      {questionTypes.length === 0 && <p className="ipa-quiz-setup-error" role="alert">Chọn ít nhất một loại câu hỏi.</p>}
+    </div>
   </section>;
 
-  if (answers.length === questions.length) return <QuizResult answers={answers} onRetry={() => { setCurrentIndex(0); setAnswers([]); setSelected(undefined); }} onExit={() => onExit(returnGroup)} />;
+  if (answers.length === questions.length) return <QuizResult answers={answers} onRetry={() => { setCurrentIndex(0); setAnswers([]); setSelected(undefined); setChecked(false); }} onExit={() => onExit(returnGroup)} />;
 
   function submitAnswer(option: string) {
-    if (selected || !question) return;
+    if (checked || !question) return;
     setSelected(option);
   }
 
   function nextQuestion() {
-    if (!selected || !question) return;
+    if (!selected || !checked || !question) return;
     setAnswers(current => [...current, { question, selectedAnswer: selected, correct: selected === question.correctAnswer }]);
     setSelected(undefined);
+    setChecked(false);
     setCurrentIndex(current => current + 1);
   }
 
+  const selectedOption = question.options.find(option => option.word === selected);
+
   return <section className="ipa-quiz-shell" aria-labelledby="quiz-question">
     <div className="ipa-quiz-progress"><button type="button" onClick={() => onExit(returnGroup)}><ArrowLeft size={17} /> Thoát quiz</button><span>Câu {currentIndex + 1}/{questions.length}</span><div><i style={{ width: `${((currentIndex + 1) / questions.length) * 100}%` }} /></div></div>
-    <article className="ipa-quiz-question"><p>{question.groupTitle} · {question.symbol}</p><h1 id="quiz-question">{question.prompt}</h1><div className="ipa-answer-grid">{question.options.map(option => {
-      const state = selected ? option === question.correctAnswer ? "correct" : option === selected ? "wrong" : "muted" : "";
-      return <button key={option} type="button" className={state} onClick={() => submitAnswer(option)} disabled={Boolean(selected)}>{option}{state === "correct" && <Check size={18} />}{state === "wrong" && <X size={18} />}</button>;
-    })}</div>{selected && <div className={selected === question.correctAnswer ? "ipa-answer-feedback correct" : "ipa-answer-feedback wrong"} role="status"><strong>{selected === question.correctAnswer ? "Chính xác" : "Chưa chính xác"}</strong><span>Đáp án: {question.correctAnswer}</span></div>}<button className="ipa-next-question" type="button" disabled={!selected} onClick={nextQuestion}>{currentIndex === questions.length - 1 ? "Xem kết quả" : "Câu tiếp theo"}<ArrowRight size={17} /></button></article>
+    <article className="ipa-quiz-question"><p>{question.groupTitle} · {question.type === "minimal-pair" ? "Minimal Pair" : "Odd One Out"}</p><h1 id="quiz-question">{question.prompt}</h1><div className="ipa-answer-grid">{question.options.map((option, optionIndex) => {
+      const state = checked ? option.word === question.correctAnswer ? "correct" : option.word === selected ? "wrong" : "muted" : option.word === selected ? "selected" : "";
+      return <div className={`ipa-answer-option ${state}`} key={`${option.word}-${option.symbol}`}><button className="ipa-answer-choice" type="button" aria-label={checked ? `Chọn ${option.word} ${option.symbol}` : `Chọn ${option.word}`} onClick={() => submitAnswer(option.word)} disabled={checked}><span>{String.fromCharCode(65 + optionIndex)}</span><strong>{option.word}{checked && <small>{option.symbol}</small>}</strong>{state === "correct" && <Check size={18} />}{state === "wrong" && <X size={18} />}</button><button className="ipa-answer-audio" type="button" onClick={() => speakWord(option.word)} aria-label={`Nghe phát âm từ ${option.word}`}><Volume2 size={16} /></button></div>;
+    })}</div><button className="ipa-check-answer" type="button" disabled={!selected || checked} onClick={() => setChecked(true)}><Check size={17} /> Kiểm tra đáp án</button>{checked && <div className={selected === question.correctAnswer ? "ipa-answer-feedback correct" : "ipa-answer-feedback wrong"} role="status"><strong>{selected === question.correctAnswer ? "Chính xác" : "Chưa chính xác"}</strong>{selected !== question.correctAnswer && <span>Đáp án đúng là <b>{question.answerWord}</b> {question.answerSymbol}. <b>{selectedOption?.word}</b> thuộc âm {selectedOption?.symbol}, không phải {question.answerSymbol}.</span>}</div>}{audioUnavailable && <p className="ipa-audio-error" role="alert">Trình duyệt này chưa hỗ trợ phát âm từ.</p>}<button className="ipa-next-question" type="button" disabled={!checked} onClick={nextQuestion}>{currentIndex === questions.length - 1 ? "Xem kết quả" : "Câu tiếp theo"}<ArrowRight size={17} /></button></article>
   </section>;
 }
 

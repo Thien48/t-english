@@ -1,6 +1,9 @@
 import { ipaLessonGroups, type IpaGroupSlug } from "./lab-catalog";
 
 export type IpaQuizScope = IpaGroupSlug | "all";
+export type IpaQuizQuestionType = "minimal-pair" | "odd-one-out";
+
+export const allQuizQuestionTypes: IpaQuizQuestionType[] = ["minimal-pair", "odd-one-out"];
 
 export interface IpaQuizQuestion {
   id: string;
@@ -8,8 +11,16 @@ export interface IpaQuizQuestion {
   groupTitle: string;
   symbol: string;
   prompt: string;
-  options: string[];
+  options: IpaQuizOption[];
   correctAnswer: string;
+  answerWord: string;
+  answerSymbol: string;
+  type: IpaQuizQuestionType;
+}
+
+export interface IpaQuizOption {
+  word: string;
+  symbol: string;
 }
 
 export interface IpaQuizAnswer {
@@ -20,42 +31,53 @@ export interface IpaQuizAnswer {
 
 const allLessons = ipaLessonGroups.flatMap(group => group.lessons.map(sound => ({ group, sound })));
 
-export function buildQuizQuestions(scope: IpaQuizScope, count: 10 | 20): IpaQuizQuestion[] {
+export function buildQuizQuestions(scope: IpaQuizScope, count: 10 | 20, types: IpaQuizQuestionType[] = allQuizQuestionTypes): IpaQuizQuestion[] {
+  if (types.length === 0) return [];
   const source = scope === "all" ? allLessons : allLessons.filter(item => item.group.slug === scope);
   return Array.from({ length: count }, (_, index) => {
     const current = source[index % source.length];
     const exampleIndex = Math.floor(index / source.length) % current.sound.examples.length;
     const word = current.sound.examples[exampleIndex];
-    const askForSymbol = index % 2 === 1;
-    if (askForSymbol) {
-      const distractors = takeRotated(allLessons.map(item => item.sound.symbol), current.sound.symbol, index, 3);
+    const type = types[index % types.length];
+    if (type === "minimal-pair") {
+      const distractors = takeRotated(allLessons, current.sound.symbol, index, 3)
+        .map((item, distractorIndex) => ({ word: item.sound.examples[(index + distractorIndex) % item.sound.examples.length], symbol: item.sound.symbol }));
       return {
         id: `${scope}-${index}-${current.sound.symbol}`,
         group: current.group.slug,
         groupTitle: current.group.title,
         symbol: current.sound.symbol,
-        prompt: `Trong IPA Lab, từ “${word}” được dùng để luyện âm nào?`,
-        options: rotate([current.sound.symbol, ...distractors], index),
-        correctAnswer: current.sound.symbol,
+        prompt: `Từ nào chứa âm ${current.sound.symbol}?`,
+        options: rotate([{ word, symbol: current.sound.symbol }, ...distractors], index),
+        correctAnswer: word,
+        answerWord: word,
+        answerSymbol: current.sound.symbol,
+        type,
       };
     }
-    const distractorPool = [...new Set(allLessons.flatMap(item => [...item.sound.examples]))]
-      .filter(option => !current.sound.examples.includes(option));
-    const distractors = Array.from({ length: 3 }, (_, distractorIndex) => distractorPool[(index * 3 + distractorIndex) % distractorPool.length]);
+    const outsider = allLessons.find((item, offset) => item.sound.symbol !== current.sound.symbol && offset >= index % allLessons.length)
+      ?? allLessons.find(item => item.sound.symbol !== current.sound.symbol)!;
+    const outsiderWord = outsider.sound.examples[index % outsider.sound.examples.length];
     return {
       id: `${scope}-${index}-${current.sound.symbol}`,
       group: current.group.slug,
       groupTitle: current.group.title,
       symbol: current.sound.symbol,
-      prompt: `Từ nào đang được dùng để luyện âm ${current.sound.symbol} trong IPA Lab?`,
-      options: rotate([word, ...distractors], index),
-      correctAnswer: word,
+      prompt: `Ba từ cùng luyện âm ${current.sound.symbol}. Từ nào có âm khác?`,
+      options: rotate([
+        ...current.sound.examples.map(example => ({ word: example, symbol: current.sound.symbol })),
+        { word: outsiderWord, symbol: outsider.sound.symbol },
+      ], index),
+      correctAnswer: outsiderWord,
+      answerWord: outsiderWord,
+      answerSymbol: outsider.sound.symbol,
+      type,
     };
   });
 }
 
-function takeRotated(values: string[], excluded: string, offset: number, count: number) {
-  const unique = [...new Set(values)].filter(value => value !== excluded);
+function takeRotated(values: typeof allLessons, excludedSymbol: string, offset: number, count: number) {
+  const unique = values.filter(item => item.sound.symbol !== excludedSymbol);
   return Array.from({ length: count }, (_, index) => unique[(offset + index) % unique.length]);
 }
 

@@ -1,34 +1,33 @@
 # T-English working agreements
 
-## Start with the task
+## Scope and safety
 
-- Preserve the existing `FE/` Next.js App Router and `BE/` Spring Boot modular monolith. Read `FE/AGENTS.md` or `BE/AGENTS.md` explicitly before editing that application's files, even when Codex starts at the repository root.
-- Inspect Git status and relevant source before editing. Preserve user changes. Do not commit, push, deploy, or perform destructive operations without explicit authorization.
-- The harness setup approved on 2026-10-21 covers instructions, documentation, skills, backlog, and verification configuration only. Product code, authentication endpoints, UI, dependency installation, and database migrations require a separate implementation task. Do not execute migrations during harness setup, including migrations triggered by backend tests.
-- For product implementation, work on one tracked feature at a time. An explicit user implementation request authorizes that feature's ordinary scoped work; do not repeatedly request the same approval. Validate dependencies before starting. Avoid unrelated refactoring and speculative infrastructure.
+- Preserve the `FE/` Next.js App Router and `BE/` Spring Boot modular monolith. Read the applicable nested `AGENTS.md` before editing either application.
+- Inspect Git status and relevant source first. Preserve existing changes. Do not commit, push, deploy, reset, or perform destructive operations without explicit authorization.
+- Work on one tracked feature at a time. Product authorization does not silently include prerequisites, migrations, or unrelated refactoring. Harness/documentation work does not authorize product changes.
+- `harness/feature_list.json` owns feature status, criteria, dependencies, and evidence. `harness/PROGRESS.md` is the material session log; `harness/session-handoff.md` is the short current restart point.
 
-## Sources of truth
+## Task modes
 
-- `harness/feature_list.json` owns feature status, acceptance criteria, dependencies, and verification evidence. `harness/PROGRESS.md` records session outcomes; `harness/session-handoff.md` is the current restart point. Neither replaces feature status.
-- Read [architecture](docs/architecture.md) for boundaries, [API contracts](docs/api-contracts.md) for HTTP changes, [authentication](docs/authentication.md) and [security guidelines](docs/security-guidelines.md) for identity or private data, and [database design](docs/database-design.md) for persistence changes. Load only what the task needs.
-- These documents distinguish observed implementation from approved design and unresolved product policy. A documented endpoint or table is not evidence that it exists.
-- Review changes to authentication architecture through an updated decision record before implementing them. Every migration needs an approved plan describing data impact, verification, rollout, and recovery. Never edit an already-applied migration.
+- **FAST** — localized, reversible, low-risk work with no security, privacy, schema, migration, breaking API, or architecture impact. Use a one-line intent, inspect only relevant files, run focused checks, and report briefly.
+- **STANDARD** — normal feature development. Use a concise criteria-based plan, scoped implementation, focused tests while editing, and broader verification for the affected stack before handoff or merge.
+- **STRICT** — authentication, authorization, sessions, personal data, database schema/migrations, security-sensitive configuration, breaking API changes, and architecture decisions. Plan explicitly, load the relevant decision/security documents, run negative and integration checks, and perform a focused security review. Migration work still requires an approved impact, rollout, verification, and recovery plan.
 
-## Security invariants
+Choose the strictest applicable mode. A mode never weakens acceptance criteria, authorization boundaries, security checks, or completion evidence.
 
-- Spring owns OIDC authentication and application sessions. Use trusted framework verification; never custom JWT verification or browser-stored sensitive tokens. Never expose secrets through `NEXT_PUBLIC_*`, committed files, logs, or evidence.
-- Resolve the local user from the verified security context. Scope every personal-data read, update, and delete to that user; never trust a request's `userId`. Test User A against User B's resources.
-- Identify external accounts by provider + validated issuer + subject. Never merge accounts solely by matching email. Keep account linking explicit and authenticated.
-- Cookie authentication requires CSRF protection, session ID rotation, secure production cookies, expiration, and server-side logout invalidation. Client route guards and CORS are not authorization.
-- Tests may use only disposable local/CI databases and controlled providers. Never use production databases or require live Google credentials for ordinary tests.
+## Context routing
 
-## Verification and state
+- For tracked work, run `node harness/feature-context.mjs <FEATURE-ID>` and load only the selected feature plus its direct dependency summaries. Read the full backlog only for backlog-wide or harness-schema maintenance.
+- Load documentation by change type: architecture for boundary changes, API contracts for HTTP changes, authentication and security guidelines for identity/private data, and database design for persistence. Do not load unrelated documents or full progress history by default.
+- Use MCP tools only when repository/local evidence is insufficient. Do not use subagents unless the user or an applicable instruction explicitly requests delegation.
 
-- Run `node harness/verify.mjs` for harness consistency. It does not start applications or databases. See [verification](docs/verification.md) for actual application commands and missing checks.
-- Record pass, fail, or skipped honestly, including command/procedure, working directory, time, revision, relevant changes, and reason for skips. A successful harness check does not prove product correctness.
-- Use only `pending`, `in_progress`, `blocked`, and `completed`. At most one feature may be `in_progress`; `blocked` requires a concrete blocker. No `completed` status without passing evidence for every required verification and completed dependencies. Relevant code changes invalidate affected evidence and reopen completion until reverified.
-- When ending a material work session, update progress and handoff with changed files, results, blockers, and the next scoped action. Do not store transcripts, credentials, or duplicate full specifications.
+## Security and verification
 
-## Local workflows
+- Spring owns OIDC authentication and application sessions. Use trusted framework verification; never custom JWT verification, browser-stored sensitive tokens, or secrets in `NEXT_PUBLIC_*`, committed files, logs, or evidence.
+- Resolve users from verified security context. Scope personal data to that user, identify external accounts by provider + validated issuer + subject, and test User A against User B. Never merge accounts by email alone.
+- Cookie authentication requires CSRF, session rotation, secure production cookies, bounded expiry, and server-side invalidation. Client guards and CORS are not authorization.
+- Tests use disposable local/CI databases and controlled providers. Never use production data or require live Google credentials for ordinary tests.
+- Run focused checks during implementation. Before handoff or merge, run the checks required by the changed stack and feature criteria; do not run both full stacks automatically for an isolated change.
+- Status values are `pending`, `in_progress`, `blocked`, and `completed`. At most one feature is `in_progress`. Never complete a feature unless dependencies are complete and every required verification has current passing evidence. Record failures and skips honestly.
 
-Use `$implement-feature` for an authorized tracked feature, `$verify-feature` to assess acceptance criteria, `$security-review` for a review without code changes, and `$session-handoff` to record restart state. Skills live in `.agents/skills/` and do not grant additional implementation or migration authorization.
+Use `$implement-feature`, `$verify-feature`, `$security-review`, and `$session-handoff` for their named workflows. Skills do not grant additional authorization.

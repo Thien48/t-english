@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { validateFeatureList, validateSkill, parseOptions, backendEnvironment } from "./verify.mjs";
+import { selectFeatureContext } from "./feature-context.mjs";
 
 const source = JSON.parse(readFileSync(new URL("./feature_list.json", import.meta.url), "utf8"));
 // Mutation tests start from pending state even after real features are completed.
@@ -30,6 +31,15 @@ function complete(data) {
 
 test("current backlog is internally valid", () => {
   assert.deepEqual(validateFeatureList(source), []);
+});
+test("feature context returns one feature and direct dependency summaries only", () => {
+  const context = selectFeatureContext(source, "AUTH-001");
+  assert.equal(context.feature.id, "AUTH-001");
+  assert.deepEqual(context.direct_dependencies.map(dependency => dependency.id),
+    feature(source, "AUTH-001").dependencies);
+  assert.ok(context.direct_dependencies.every(dependency => !("acceptance_criteria" in dependency)));
+  assert.ok(!context.direct_dependencies.some(dependency => dependency.id === "DATA-001"));
+  assert.throws(() => selectFeatureContext(source, "MISSING-001"), /Unknown feature ID/);
 });
 test("rejects duplicate feature IDs and dangling dependencies", () => {
   const data = fresh();

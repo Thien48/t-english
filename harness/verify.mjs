@@ -9,7 +9,7 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const REQUIRED_IDS = ["AUTH-001", "AUTH-002", "AUTH-003", "AUTH-004", "USER-001", "PROGRESS-001", "PROGRESS-002", "PROGRESS-003", "PROGRESS-004", "IPA-001", "IPA-002", "IPA-003"];
 const SKILLS = ["implement-feature", "verify-feature", "security-review", "session-handoff"];
 const DOCS = ["architecture", "product-requirements", "api-contracts", "authentication", "database-design", "security-guidelines", "verification"].map(name => `docs/${name}.md`);
-const REQUIRED_FILES = ["AGENTS.md", "FE/AGENTS.md", "BE/AGENTS.md", ...DOCS, "docs/decisions/0001-authentication-ownership.md", "harness/feature_list.json", "harness/PROGRESS.md", "harness/session-handoff.md", "harness/verify.test.mjs", ...SKILLS.map(name => `.agents/skills/${name}/SKILL.md`)];
+const REQUIRED_FILES = ["AGENTS.md", "FE/AGENTS.md", "BE/AGENTS.md", ...DOCS, "docs/decisions/0001-authentication-ownership.md", "harness/feature_list.json", "harness/feature-context.mjs", "harness/PROGRESS.md", "harness/session-handoff.md", "harness/verify.test.mjs", ...SKILLS.map(name => `.agents/skills/${name}/SKILL.md`)];
 const H2_URL = "jdbc:h2:mem:tenglish;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE";
 const nonempty = value => typeof value === "string" && value.trim().length > 0;
 const object = value => value !== null && typeof value === "object" && !Array.isArray(value);

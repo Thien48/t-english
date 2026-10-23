@@ -20,6 +20,8 @@ services:
   be:
     build:
       context: ./BE
+    env_file:
+      - ./BE/.env.local
     environment:
       DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-tenglish}
       DB_USERNAME: ${POSTGRES_USER:-tenglish}
@@ -31,7 +33,7 @@ services:
       postgres:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/actuator/health/readiness"]
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/actuator/health"]
       interval: 10s
       timeout: 5s
       start_period: 60s
@@ -42,7 +44,10 @@ services:
     build:
       context: ./FE
       args:
+        BACKEND_URL: http://be:8080
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8080}
+    environment:
+      BACKEND_URL: http://be:8080
     ports:
       - "${BIND_IP:-127.0.0.1}:${FE_PORT:-3000}:3000"
     depends_on:

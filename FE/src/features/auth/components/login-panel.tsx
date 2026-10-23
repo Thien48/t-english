@@ -1,5 +1,7 @@
 "use client";
 
+/* eslint-disable @next/next/no-html-link-for-pages -- OAuth must use a full document navigation to the backend. */
+
 import { LogIn, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { Preferences } from "@/components/preferences";

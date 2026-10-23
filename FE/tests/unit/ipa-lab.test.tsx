@@ -39,17 +39,32 @@ describe("authenticated IPA course", () => {
 
   it("offers 10 or 20 questions and reports weak skills before returning to the same group", async () => {
     const user = userEvent.setup();
+    const speak = vi.fn();
+    vi.stubGlobal("speechSynthesis", { cancel: vi.fn(), speak });
+    vi.stubGlobal("SpeechSynthesisUtterance", class { lang = ""; rate = 1; constructor(public text: string) {} });
     render(<IpaLab />);
     await user.click(screen.getByRole("tab", { name: /Fricatives/ }));
     await user.click(screen.getByRole("button", { name: "Quiz nhóm" }));
-    expect(screen.getByRole("button", { name: /10 câu/ })).toBeVisible();
-    expect(screen.getByRole("button", { name: /20 câu/ })).toBeVisible();
-    await user.click(screen.getByRole("button", { name: /10 câu/ }));
+    expect(screen.getByRole("checkbox", { name: /Minimal Pair/ })).toBeChecked();
+    expect(screen.getByRole("checkbox", { name: /Odd One Out/ })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "10" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "20" })).not.toBeChecked();
+    await user.click(screen.getByRole("button", { name: "Bắt đầu" }));
 
     const questions = buildQuizQuestions("fricatives", 10);
     for (const [index, question] of questions.entries()) {
-      const answer = index < 4 ? question.options.find(option => option !== question.correctAnswer)! : question.correctAnswer;
-      await user.click(screen.getByRole("button", { name: answer }));
+      const answer = index < 4 ? question.options.find(option => option.word !== question.correctAnswer)!.word : question.correctAnswer;
+      const answerOption = question.options.find(option => option.word === answer)!;
+      const answerButton = screen.getByRole("button", { name: `Chọn ${answerOption.word}` });
+      expect(within(answerButton).queryByText(answerOption.symbol)).not.toBeInTheDocument();
+      await user.click(answerButton);
+      if (index === 0) {
+        await user.click(screen.getByRole("button", { name: `Nghe phát âm từ ${question.answerWord}` }));
+        expect(speak.mock.calls[0][0].text).toBe(question.answerWord);
+      }
+      await user.click(screen.getByRole("button", { name: "Kiểm tra đáp án" }));
+      expect(screen.getByRole("button", { name: `Chọn ${answerOption.word} ${answerOption.symbol}` })).toBeVisible();
+      if (index === 0) expect(within(screen.getByRole("status")).getByText(/Đáp án đúng/)).toBeVisible();
       await user.click(screen.getByRole("button", { name: index === 9 ? "Xem kết quả" : "Câu tiếp theo" }));
     }
 
@@ -65,10 +80,33 @@ describe("authenticated IPA course", () => {
       const questions = buildQuizQuestions("all", count);
       expect(questions).toHaveLength(count);
       for (const question of questions) {
-        expect(new Set(question.options).size).toBe(question.options.length);
-        expect(question.options).toContain(question.correctAnswer);
+        expect(new Set(question.options.map(option => option.word)).size).toBe(question.options.length);
+        expect(question.options.map(option => option.word)).toContain(question.correctAnswer);
       }
     }
+    expect(buildQuizQuestions("all", 10, ["minimal-pair"]).every(question => question.type === "minimal-pair")).toBe(true);
+    expect(buildQuizQuestions("all", 10, ["odd-one-out"]).every(question => question.type === "odd-one-out")).toBe(true);
+    expect(buildQuizQuestions("all", 10).map(question => question.type)).toEqual([
+      "minimal-pair", "odd-one-out", "minimal-pair", "odd-one-out", "minimal-pair",
+      "odd-one-out", "minimal-pair", "odd-one-out", "minimal-pair", "odd-one-out",
+    ]);
+  });
+
+  it("allows one or both question types and prevents an empty selection", async () => {
+    const user = userEvent.setup();
+    render(<IpaLab />);
+    await user.click(screen.getByRole("button", { name: "Làm bài quiz" }));
+    const minimalPair = screen.getByRole("checkbox", { name: /Minimal Pair/ });
+    const oddOneOut = screen.getByRole("checkbox", { name: /Odd One Out/ });
+    await user.click(minimalPair);
+    expect(oddOneOut).toBeChecked();
+    expect(screen.getByRole("button", { name: "Bắt đầu" })).toBeEnabled();
+    await user.click(oddOneOut);
+    expect(screen.getByRole("button", { name: "Bắt đầu" })).toBeDisabled();
+    expect(screen.getByRole("alert")).toHaveTextContent("Chọn ít nhất một loại câu hỏi.");
+    await user.click(minimalPair);
+    await user.click(screen.getByRole("button", { name: "Bắt đầu" }));
+    expect(screen.getByRole("heading", { name: /Từ nào chứa âm/ })).toBeVisible();
   });
 
   it("reads the three examples with browser speech synthesis", async () => {

@@ -1,12 +1,11 @@
 # Backend
 
-Read the root [working agreements](../AGENTS.md). Keep the modular monolith and existing `com.tenglish` package structure.
+Read the root [working agreements](../AGENTS.md) first.
 
-- Baseline: Spring Boot 4.1.1 and Java 21, Maven Wrapper 3.10.0, PostgreSQL 17, Flyway. Verify the POM and Boot-managed versions before adding dependencies; avoid redundant libraries or separately pinning managed Spring versions.
-- Group by domain, then controller/service/repository/domain/DTO as the existing `ipa` module does. Keep authentication separate from learning-domain logic. Controllers validate request DTOs; services own transactions and authorization-sensitive operations; repositories scope personal data to the authenticated owner. Never return JPA entities directly.
-- Preserve `/api/v1` conventions and `application/problem+json` errors. Spring Security filters need their own compatible authentication/denial handlers; controller advice alone cannot handle filter failures.
-- Use Spring Security for OIDC, sessions, endpoint authorization, and appropriate service boundaries. Do not introduce custom tokens, trust user headers from browsers, or copy Spring 5/6 examples without checking Boot 4/Security 7 compatibility.
-- Use Flyway for all schema changes, including future Spring Session tables. Keep Hibernate `ddl-auto: validate`; disable independent session-schema initialization when Flyway owns it. Obtain migration-plan approval before generating or executing migrations. Never test against production or modify V1/V2 in place.
-- Test authentication with controlled OIDC infrastructure and Spring Security test helpers. Mocked authenticated principals prove authorization behavior, not real token/state validation; test both paths separately.
-- Existing command from `BE/`: `.\mvnw.cmd -B -ntp verify` (Windows) or `sh ./mvnw -B -ntp verify` (Linux/macOS). The test profile starts HTTP and runs Flyway. Default H2 is disposable, but inherited `TEST_DB_*` can redirect it. Use the guarded runner described in [verification](../docs/verification.md) after test-migration authorization.
-- PostgreSQL integration checks remain required for real constraints, migration SQL, locking, and concurrency; H2 compatibility mode is not equivalent. Existing CI provisions a disposable PostgreSQL 17 database.
+- Baseline: Spring Boot 4.1.1, Java 21, Maven Wrapper 3.10.0, PostgreSQL 17, and Flyway. Verify the POM before version-dependent work and rely on Boot-managed dependency versions.
+- Preserve the modular monolith and `com.tenglish` domain-first structure. Controllers validate DTOs, services own transactions and authorization-sensitive behavior, repositories scope personal data to the authenticated owner, and HTTP responses never expose JPA entities.
+- Preserve `/api/v1` and `application/problem+json`. Security-filter failures need compatible authentication/denial handlers because controller advice does not handle them.
+- Use Spring Security for OIDC, sessions, and authorization. Do not introduce custom tokens, browser identity headers, or unverified principals. Protocol tests must exercise the real security chain with a controlled provider; mock principals cover authorization behavior only.
+- Use forward-only Flyway migrations and keep Hibernate `ddl-auto: validate`. Never edit V1/V2 or enable automatic production schema creation. Schema/session migrations require the root STRICT workflow and approved plan.
+- Run focused tests while editing. Before backend feature handoff or merge, run the relevant Maven/integration/PostgreSQL checks required by its criteria. H2 does not prove PostgreSQL constraints, locking, or concurrency.
+- Backend tests run Flyway. Use the guarded command in [verification](../docs/verification.md) only after an approved disposable test-migration plan; never target production or inherited external database settings.

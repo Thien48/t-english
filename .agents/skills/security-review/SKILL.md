@@ -1,18 +1,12 @@
 ---
 name: security-review
-description: Review T-English authentication, sessions, account linking, and personal-data isolation for security defects and missing tests. Review only unless remediation is explicitly requested.
+description: Review T-English authentication, sessions, account linking, and personal-data isolation for concrete defects and missing tests. Review only unless remediation is explicitly requested.
 ---
 
-Read applicable `AGENTS.md` files, relevant source/diff, `docs/authentication.md`, and `docs/security-guidelines.md`. Use `docs/database-design.md` for persistence changes. Do not modify product files, configuration, or tracking files during a review-only request; return findings for the implementation/verification workflow to record.
+Treat this as STRICT work. Read applicable instructions, relevant source/diff, and [security guidelines](../../../docs/security-guidelines.md). Read [authentication](../../../docs/authentication.md) for identity/session/OIDC changes and [database design](../../../docs/database-design.md) only for persistence changes.
 
-Trace trust boundaries and report concrete findings with severity, file/line, exploit preconditions, impact, and a proposed correction. Separate confirmed defects, design gaps, and untested assumptions. Prioritize:
+Trace the affected trust boundaries. Verify framework-based OIDC validation, state/nonce/PKCE and replay handling; session rotation/expiry/invalidation; CSRF/CORS/proxy behavior; provider+issuer+subject identity; owner-scoped data access; secret/token handling; and negative tests relevant to the change. Do not expand into unrelated checklist items.
 
-- OIDC code flow, PKCE, state/nonce binding and replay, trusted issuer/JWK discovery, signature/audience/expiry checks, and safe callback/return URLs.
-- Session ID rotation, security-context persistence, cookie flags/scope, idle/absolute expiry, server-side invalidation, account deletion, and cache isolation.
-- CSRF on mutations/logout, token renewal, exact-origin CORS, proxy-header trust, and consistent security-filter errors.
-- User A reading/updating/deleting User B's resources, forged owner IDs, nested-resource ownership, mass assignment, and privilege escalation.
-- Unique identity races, changed/reused emails, unsafe automatic merging, linking to another user's identity, and unlinking the last login method.
-- Secret/provider-token handling in browser bundles, storage, logs, URLs, fixtures, and session persistence; least privilege and minimal provider scopes.
-- Missing negative tests, especially where mocked authentication bypasses the protocol under review.
+Report findings with severity, file/line, exploit preconditions, impact, and correction. Separate confirmed defects, design gaps, and untested assumptions. Mock principals do not prove protocol validation. Never probe production, live external providers, or real user data during ordinary review.
 
-Run only authorized safe checks; report unavailable checks explicitly. Never probe a live external service or production database as part of ordinary local review. If fixes are requested, keep them within that explicit scope and the root migration/architecture rules.
+Do not modify product/configuration/tracking files during review-only work. If fixes are authorized, keep them within the selected feature and root migration/architecture rules.
