@@ -4,6 +4,7 @@ import com.tenglish.admin.domain.AdminAccount;
 import com.tenglish.admin.repository.AdminAccountRepository;
 import java.time.Clock;
 import java.util.Locale;
+import java.util.Optional;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -33,17 +34,27 @@ public class AdminEnrollmentService {
 
     public AdminPrincipal resolve(String issuer, String subject, String email, boolean emailVerified,
             String hostedDomain, String displayName) {
+        return resolveForLogin(issuer, subject, email, emailVerified, hostedDomain, displayName)
+                .orElseThrow(() -> new AdminAccessDeniedException(
+                        "This Google account is not authorized as administrator."));
+    }
+
+    public Optional<AdminPrincipal> resolveForLogin(String issuer, String subject, String email, boolean emailVerified,
+            String hostedDomain, String displayName) {
         var existing = repository.findByProviderAndIssuerAndProviderSubject("google", issuer, subject);
-        if (existing.isPresent()) return principal(repository.save(refreshAndRequireActive(existing.get(), email, displayName)));
+        if (existing.isPresent()) {
+            return Optional.of(principal(repository.save(refreshAndRequireActive(existing.get(), email, displayName))));
+        }
         if (repository.count() > 0 || !eligibleForEnrollment(subject, email, emailVerified, hostedDomain)) {
-            throw new AdminAccessDeniedException("This Google account is not authorized as administrator.");
+            return Optional.empty();
         }
         try {
-            return principal(repository.saveAndFlush(AdminAccount.active(issuer, subject, email, displayName, clock.instant())));
+            return Optional.of(principal(repository.saveAndFlush(
+                    AdminAccount.active(issuer, subject, email, displayName, clock.instant()))));
         } catch (DataIntegrityViolationException conflict) {
-            return repository.findByProviderAndIssuerAndProviderSubject("google", issuer, subject)
+            return Optional.of(repository.findByProviderAndIssuerAndProviderSubject("google", issuer, subject)
                     .filter(AdminAccount::isActive).map(AdminEnrollmentService::principal)
-                    .orElseThrow(() -> new AdminAccessDeniedException("Administrator enrollment is already complete."));
+                    .orElseThrow(() -> new AdminAccessDeniedException("Administrator enrollment is already complete.")));
         }
     }
 

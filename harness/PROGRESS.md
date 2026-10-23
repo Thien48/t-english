@@ -176,3 +176,83 @@ FOUNDATION-001 is completed; AUTH-001 remains blocked by AUTH-002 and its DATA-0
 - PASS backend `16/16` on fixed disposable H2 and fresh disposable PostgreSQL 17.11. PostgreSQL applied V1–V4, retained six IPA rows, created one singleton admin and both session tables. The explicitly named, identity-checked no-volume container was removed without touching the development Compose services.
 - PASS frontend lint, `24/24` unit/component tests, strict typecheck, production build, and `27/27` Chromium scenarios across desktop/tablet/mobile. The OAuth navigation anchor remains a deliberate full-document navigation with a scoped lint rationale.
 - Security review sanitized a Google-client-secret-shaped tracked value and personal samples from `BE/.env.example`. Current code/session attributes contain no provider token, and current-tree credential pattern scans pass. Because deletion does not revoke a possibly exposed credential or remove Git history, ADMIN-001 is `blocked` on owner-side Google Cloud secret rotation; V1/V2 pass and V3 fails until rotation is confirmed. No commit, push, deployment, live Google login, or production migration occurred.
+
+## 2026-10-23 — Token-efficient Codex workflow
+
+- Audited the root and nested instructions, harness runner, verification guide, generated-output ignores, current handoff, and configured Codex MCP servers. The three `AGENTS.md` files were already below 100 lines, and Git already excludes frontend dependencies/build/test reports plus backend `target/`.
+- Added narrow context rules to the root instructions: keep one small feature per session with a handoff, match reasoning effort to task risk when selectable, avoid routine README/lockfile/generated-tree reads, locate with `rg`, read only relevant sections, do not reopen unchanged files, summarize long output, prefer repository Playwright tests, and restrict Context7 to unresolved version-dependent questions.
+- Added a three-level verification ladder for the edit loop, feature handoff, and final affected-stack verification. No runner, product code, dependency, feature status, schema, or migration changed.
+- Removed the global `playwright` MCP entry with `codex mcp remove playwright`; retained `context7`. Did not add `.codexignore` because current official OpenAI documentation and Codex CLI 0.163.0 did not establish it as a supported configuration file; repository instructions and existing ignores cover the intended paths.
+- Focused security review found no changed authentication, session, personal-data, secret, CSRF/CORS, or persistence boundary. PASS `node harness/verify.mjs`; PASS `node --test harness/verify.test.mjs` (17/17); PASS `git diff --check`. Application checks were skipped because this was harness/documentation-only work.
+
+## 2026-10-23 — AUTH-004 dependency gate
+
+- The user authorized `AUTH-004`. Scoped context shows its required dependency `AUTH-003` is `pending` with no verification evidence, so the STRICT implementation cannot start without silently adding prerequisite session-management work.
+- Marked `AUTH-004` `blocked` with the concrete dependency reason. No product source, configuration, dependency, schema, migration, acceptance evidence, or unrelated feature was changed.
+- PASS `node harness/verify.mjs`. FE/BE tests and the full security review were not run because there is no AUTH-004 product diff to verify; the next action is to implement and complete `AUTH-003` in a separate authorized session.
+
+## 2026-10-23 — AUTH-003 dependency gate
+
+- The user authorized `AUTH-003`. Scoped context shows required dependency `AUTH-001` is blocked with no recorded verification evidence; its own blocker traces to unfinished `AUTH-002` and the unapproved `DATA-001` migration plan.
+- Marked `AUTH-003` `blocked` with that concrete dependency reason and refreshed `AUTH-004`'s dependent blocker wording from stale `pending` to unfinished/currently blocked. No product source, configuration, dependency, schema, migration, or evidence changed.
+- PASS `node harness/verify.mjs`. FE/BE tests and product security review were not run because dependency validation stopped work before any product diff; next action is to resolve the authorized prerequisite chain separately.
+
+## 2026-10-23 — DATA-001 local user and identity schema
+
+- Received explicit approval for the reviewed DATA-001 migration plan and a second approval to revise it from V3 to additive V5 after discovering committed admin/session migrations V3/V4. Updated the plan without authorizing production migration, deployment, commit, or push.
+- Added UUID `users` and `user_identities` persistence with profile/language/IANA-timezone fields, named checks/FK/uniques, provider+issuer+case-sensitive subject identity, cascade ownership, JPA validation mappings, and an atomic user-plus-identity transaction service. V1–V4 remain unchanged.
+- Added H2/PostgreSQL integration coverage for schema preservation, duplicate email, named constraints, distinct issuer/provider/case keys, cascade, loser rollback, concurrency, V1–V4→V5 upgrade, deterministic collation, repeat migration validation, and transactional failed-DDL rollback.
+- PASS focused H2 9/9. PASS PostgreSQL 17.11 backend 27/27 plus package using a unique loopback-only labeled tmpfs fixture; the fixture was identity-checked and removed. PASS guarded H2 backend: 27 tests, 25 pass and two PostgreSQL-only skips. PASS harness validation and diff check.
+- Focused security review found no confirmed defect. No endpoint/login resolver/token handling was added; framework-validated canonical identity resolution remains AUTH-002 scope. DATA-001 V1/V2 evidence passes and the feature is completed.
+
+## 2026-10-23 — AUTH-002 user registration and identity resolution
+
+- Added a Spring-owned local identity resolver keyed only by exact provider, canonical issuer, and case-sensitive subject. First login atomically creates the local user/identity; returning login preserves preferences while refreshing permitted profile metadata.
+- Unique-identity contention rolls back the losing create transaction and reloads the winner in a fresh transaction. Email is never used for lookup/linking, privileged provider attributes are ignored, only the server-owned `USER` role is assigned, and disabled/deleting accounts are rejected.
+- PASS focused H2 and disposable PostgreSQL 17.11 resolver tests (6/6 each), including the real unique-conflict race; PASS affected backend (33 tests, 0 failures/errors, two expected PostgreSQL-only skips). The labeled tmpfs PostgreSQL fixture was identity-checked and removed.
+- Focused security review found no confirmed defect. No login callback, session, link, or unlink endpoint was added; the approved policy keeps linking disabled pending a separately authenticated reauthentication/intent/ownership-safe flow. AUTH-002 V1/V2/V3 pass and the feature is completed.
+
+## 2026-10-23 — AUTH-001 Google sign-in
+
+- Connected Spring's existing Google OIDC chain to AUTH-002 local-user resolution while preserving controlled administrator enrollment. Successful login stores a minimal local UUID/role principal, exposes the authenticated learner profile, rechecks lifecycle status, rotates the session, and always discards the provider authorized-client record.
+- Added safe fixed-origin outcomes for cancellation, provider/token failures, unavailable accounts, and persistence rollback. Updated EN/VI/ES learner login copy and error states without adding browser token storage or live-provider test dependencies.
+- PASS controlled-provider H2 and disposable PostgreSQL 17.11 protocol suites (2/2), including PKCE/state/nonce/claim negatives, replay, malicious return input, rollback, token disposal, and session rotation. PASS backend 34 tests with two expected PostgreSQL-only skips; PASS frontend lint, 26 unit tests, typecheck, build, and 30 Chromium scenarios.
+- Focused security review found and fixed one medium-risk authorized-client token-retention gap; no confirmed finding remains. AUTH-001 V1–V4 pass and the feature is completed.
+
+## 2026-10-23 — AUTH-003 session management
+
+- Confirmed and implemented the documented seven-day idle/thirty-day absolute session policy on the already-approved Flyway V4 Spring Session schema. Added a thirty-day persistent cookie bound, production `__Host-tenglish-session` Secure/HttpOnly/host-only/Lax settings, controlled application time for absolute expiry, and UUID principal-index account-wide revocation.
+- Expanded the real OIDC/session suite for restart persistence, rotation, idle/absolute expiry, fresh CSRF after login/logout, missing/invalid CSRF, logout cookie expiry, stale-cookie replay, two-device revocation, and disabled/deleting-account rejection. Logout now clears all React Query private data before redirecting.
+- PASS focused H2/PostgreSQL session tests 3/3; PASS backend 35 tests with two expected PostgreSQL-only skips; PASS frontend lint, 27 unit tests, typecheck, build, and 33 Chromium scenarios including browser restart/account switch/expiry. The labeled tmpfs PostgreSQL fixture was identity-checked and removed.
+- Focused security review found no confirmed defect. V4 remains unchanged and Flyway-owned; serialized sessions and authorized-client storage contain no provider tokens. AUTH-003 V1–V4 pass and the feature is completed.
+
+## 2026-10-23 — AUTH-004 protected routes and APIs
+
+- Refreshed AUTH-004's stale dependency gate after confirming AUTH-003 V1–V4 were complete. No new product behavior was required: private routes already validate using Spring, private profile responses/errors are no-store Problem Details, unsafe requests retain CSRF, and SSR forwards the incoming cookie only to configured `BACKEND_URL` with redirects disabled.
+- Added API/security assertions for expired-session 401, denied-role/path and CSRF 403 Problem Details/no-store, security context ignoring forged identity/role headers, authorized profile roles, and intended public IPA access. Added browser/fixture checks for private-route response no-store, account-switch isolation, and backend-only session-cookie forwarding.
+- PASS focused backend API/OIDC checks (15 combined; final OIDC protocol suite 3/3); PASS focused frontend auth browser suite 21/21 across desktop/tablet/mobile; PASS ESLint on changed browser files and `git diff --check`. One initial browser run exposed a test-fixture host assertion mistake (expected frontend rather than configured backend port); corrected fixture passed all scenarios.
+- AUTH-004 V1–V4 pass. V2 is not applicable because no owner-addressable private CRUD resource was introduced; the only private API is read-only `/api/v1/me`. Future private-resource features must add two-user CRUD/mass-assignment tests. Focused security review found no confirmed defect.
+
+## 2026-10-23 — USER-001 user profile
+
+- Added private profile fields (display name, provider avatar, contact email, role, preferred language, timezone) to `/api/v1/me`; added CSRF-protected `PATCH /api/v1/me` for only `preferredLanguage` and `timezone`. Unknown fields—including contact email, identity, role, and owner—are rejected. Updates derive owner from `LocalUserPrincipal`, retain no-store responses, validate EN/VI/ES and IANA timezone IDs, and can clear an unset timezone. No migration was required; V5 already owns these columns.
+- Replaced the profile placeholder with a localized profile/preferences form, same-origin CSRF/PATCH flow, response/error states, and locale persistence. Avatar output/rendering is restricted to HTTPS Google user-content URLs and sends no referrer; arbitrary provider URLs fall back to initials.
+- PASS focused controlled-OIDC two-account/profile test and full backend H2 suite (36 tests, 0 failures/errors, two expected PostgreSQL-only skips). PASS full FE suite (30 unit tests, strict typecheck, production build, 39 desktop/tablet/mobile browser scenarios) and repository lint. An initial profile test caught the profile updater using a controlled clock older than identity creation; unified `UserIdentityResolver` with the injected application Clock. Full backend suite then passed. Its shared H2 fixture also required baseline-relative account counts, which are now used.
+- Focused security review found no confirmed issue: email cannot be edited or used to resolve identity, identities remain keyed by provider+issuer+subject, preferences are owner-scoped, unknown fields are denied, output is escaped, avatar URLs cannot cause server-side fetches, and CSRF remains required. USER-001 V1–V3 pass; no schema change.
+
+## 2026-10-23 — CONTENT-001 learning content foundations
+
+- Received approval for the additive V6 model and only the named disposable PostgreSQL/H2 verification; no production migration, deployment, commit, or push.
+- Added versioned lessons, exercises, vocabulary, EN/VI/ES translations, answer/grading/resume contracts, deterministic positive/malformed fixtures, locale fallback, and rights metadata checks. Kept IPA routes, DTO, seed migrations, and six seed rows unchanged. Moved the transactional failure probe to V7 so it follows V6.
+- PASS focused content/API tests on H2 and PostgreSQL 17.11; PASS full backend verify on PostgreSQL 17.11 (41/41) and guarded fixed H2 (41 pass, two PostgreSQL-only skips); PASS harness tests (17/17), repository validation, and `git diff --check`.
+- Focused content security review found no confirmed issue: no content route, HTML rendering, or server-side audio URL fetch was added; future content delivery must encode authored text safely.
+- Disposable PostgreSQL fixture: container `cbdc9967297bd85dc67848a5b32573c421a7a14abd53a10b4bbda7aeb15aad36`, PostgreSQL 17.11, image `sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24`; fresh V1–V6, V1–V5→V6 upgrade, repeated migration validation, preserved IPA data, and transactional V7 rollback all passed. The exact labeled tmpfs container was removed.
+- CONTENT-001 V1–V3 pass and the feature is completed. The tracked dirty tree still contains pre-existing USER-001/AUTH/DATA changes; no unrelated changes were discarded.
+
+## 2026-10-23 — PROGRESS-001 lesson progress
+
+- Implemented approved additive V7 `learning_progress`, owner-scoped GET/PUT contracts, versioned resume-position validation, duplicate-safe optimistic updates, completion invariants, and localized progress/checkpoint UI. V1–V6 remain unchanged; no production migration, deploy, commit, or push.
+- PASS PostgreSQL 17.11 targeted slice (10/10) on a new loopback-only tmpfs container: API ownership/CSRF/validation, completion/replay/conflict/concurrency, schema constraints/cascade, V6→V7 upgrade with unchanged IPA rows, and failed-V8 DDL rollback. PASS guarded full H2 backend (49 tests, 0 failures/errors, 2 PostgreSQL-only skips).
+- PASS full frontend harness: lint, 36 unit tests, typecheck, build, and 51 browser tests across desktop/tablet/mobile. Corrected progress fixture fallthrough so existing IPA fixture scenarios remain intercepted; updated the shared-shell label assertion for localized Progress navigation.
+- Focused security review found no confirmed defect: server-derived owner, per-owner reads/writes, USER-only route, retained CSRF, no-store private responses, allowlisted request/resume fields, and two-user negative tests. The approved disposable PostgreSQL container was removed.
+- The resume action restores and presents the saved checkpoint; this scope does not add a lesson player to the existing content placeholders. PROGRESS-001 V1–V3 pass and status is completed. Next: start a fresh session for the next eligible feature after new authorization.

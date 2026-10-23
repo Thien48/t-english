@@ -24,6 +24,9 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.Instant;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.Date;
@@ -31,6 +34,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.ConcurrentHashMap;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -39,7 +43,12 @@ import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.server.context.WebServerApplicationContext;
 import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.oauth2.client.OAuth2AuthorizedClientService;
+import com.tenglish.config.SessionRevocationService;
 
 class AdminOidcProtocolTests {
     private static ControlledOidcProvider provider;
@@ -57,6 +66,7 @@ class AdminOidcProtocolTests {
 
     @Test
     void verifiesOidcFailuresSessionRotationRestartExpiryAndLogoutReplay() throws Exception {
+        provider.subject = "admin-subject";
         try (var app = startApp("restart", "10s", "30m")) {
             assertRejected(app, TokenMode.WRONG_NONCE);
             assertRejected(app, TokenMode.WRONG_AUDIENCE);
@@ -71,11 +81,18 @@ class AdminOidcProtocolTests {
 
             provider.mode = TokenMode.VALID;
             var login = complete(app);
-            assertThat(login.authenticatedSession().name()).isEqualTo("SESSION");
+            assertThat(login.authenticatedSession().name()).isEqualTo("tenglish-session");
             assertThat(login.initialSession().value()).isNotEqualTo(login.authenticatedSession().value());
             assertThat(provider.pkceVerified).isTrue();
-            assertThat(profile(app, login.client()).statusCode()).isEqualTo(200);
-            assertThat(profile(app, login.client()).headers().firstValue("cache-control")).contains("no-store");
+            var authorizedProfile = profile(app, login.client());
+            assertThat(authorizedProfile.statusCode()).isEqualTo(200);
+            assertThat(authorizedProfile.headers().firstValue("cache-control")).contains("no-store");
+            assertThat(authorizedProfile.body()).contains("\"role\":\"ADMIN\"")
+                    .doesNotContain("ownerId", "userId", "access_token", "id_token");
+            var adminProfileUpdate = patch(app, login.client(), "{\"preferredLanguage\":\"en\"}",
+                    csrfToken(app, login.client()));
+            assertThat(adminProfileUpdate.statusCode()).isEqualTo(403);
+            assertThat(adminProfileUpdate.headers().firstValue("cache-control")).contains("no-store");
             assertProviderTokensAreNotPersisted(app);
 
             var replay = send(login.client(), login.callback(), "GET", null, Map.of());
@@ -86,24 +103,198 @@ class AdminOidcProtocolTests {
             app.close();
             try (var restarted = startApp("restart", "10s", "30m")) {
                 assertThat(profile(restarted, login.client()).statusCode()).isEqualTo(200);
+                assertThat(send(login.client(), url(restarted, "/logout"), "POST", "", Map.of()).statusCode())
+                        .isEqualTo(403);
+                assertThat(send(login.client(), url(restarted, "/logout"), "POST", "",
+                        Map.of("X-XSRF-TOKEN", "invalid-token")).statusCode()).isEqualTo(403);
+                assertThat(profile(restarted, login.client()).statusCode()).isEqualTo(200);
                 String csrf = csrfToken(restarted, login.client());
                 var logout = send(login.client(), url(restarted, "/logout"), "POST", "",
                         Map.of("X-XSRF-TOKEN", csrf));
                 assertThat(logout.statusCode()).isEqualTo(204);
+                assertThat(logout.headers().allValues("set-cookie").stream().anyMatch(value ->
+                        value.startsWith("tenglish-session=") && value.contains("Max-Age=0"))).isTrue();
+                assertThat(csrfToken(restarted, login.client())).isNotEqualTo(csrf);
                 assertThat(profile(restarted, staleClient(durableSession)).statusCode()).isEqualTo(401);
             }
         }
 
         try (var absoluteApp = startApp("absolute", "1s", "30m")) {
             var login = complete(absoluteApp);
-            Thread.sleep(1200);
-            assertThat(profile(absoluteApp, login.client()).statusCode()).isEqualTo(401);
+            absoluteApp.clock().advance(Duration.ofSeconds(2));
+            var expired = profile(absoluteApp, login.client());
+            assertThat(expired.statusCode()).isEqualTo(401);
+            assertThat(expired.headers().firstValue("content-type").orElse("")).contains("application/problem+json");
+            assertThat(expired.headers().firstValue("cache-control")).contains("no-store");
+            assertThat(expired.body()).contains("\"status\":401", "Session unavailable");
         }
 
         try (var idleApp = startApp("idle", "10s", "1s")) {
             var login = complete(idleApp);
             Thread.sleep(1200);
             assertThat(profile(idleApp, login.client()).statusCode()).isEqualTo(401);
+        }
+    }
+
+    @Test
+    void productionCookieIsSecureHostOnlyHttpOnlyLaxAndBounded() throws Exception {
+        provider.subject = "cookie-subject";
+        try (var app = startApp("production-cookie", "30d", "7d", false, true)) {
+            var response = send(HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NEVER).build(),
+                    url(app, "/oauth2/authorization/google"), "GET", null, Map.of());
+            String cookie = response.headers().allValues("set-cookie").stream()
+                    .filter(value -> value.startsWith("__Host-tenglish-session="))
+                    .findFirst().orElseThrow();
+            assertThat(cookie).contains("Secure", "HttpOnly", "SameSite=Lax", "Path=/", "Max-Age=2592000")
+                    .doesNotContain("Domain=");
+        }
+    }
+
+    @Test
+    void registersOrdinaryUserAndRejectsCanceledFailedReplayedAndUnsafeReturnFlows() throws Exception {
+        provider.subject = "ordinary-subject";
+        try (var app = startApp("user-login", "10s", "30m", false)) {
+            var jdbc = app.context().getBean(JdbcTemplate.class);
+            long usersBefore = jdbc.queryForObject("SELECT COUNT(*) FROM users", Long.class);
+            long identitiesBefore = jdbc.queryForObject("SELECT COUNT(*) FROM user_identities", Long.class);
+            assertRejected(app, TokenMode.PROVIDER_OUTAGE);
+
+            var canceled = begin(app);
+            var canceledParams = query(canceled.callback().getRawQuery());
+            URI canceledCallback = URI.create(canceled.callback().getScheme() + "://"
+                    + canceled.callback().getAuthority() + canceled.callback().getPath()
+                    + "?error=access_denied&state=" + encode(canceledParams.get("state")));
+            var canceledResponse = send(canceled.client(), canceledCallback, "GET", null, Map.of());
+            assertThat(canceledResponse.statusCode()).isEqualTo(302);
+            assertThat(canceledResponse.headers().firstValue("location").orElseThrow())
+                    .contains("/login?error=canceled");
+            assertThat(profile(app, canceled.client()).statusCode()).isEqualTo(401);
+
+            provider.mode = TokenMode.OVERSIZED_PROFILE;
+            var failedPersistence = begin(app);
+            var persistenceResponse = send(failedPersistence.client(), failedPersistence.callback(), "GET", null,
+                    Map.of());
+            assertThat(persistenceResponse.statusCode()).isEqualTo(302);
+            assertThat(persistenceResponse.headers().firstValue("location").orElseThrow())
+                    .contains("/login?error=persistence");
+            assertThat(profile(app, failedPersistence.client()).statusCode()).isEqualTo(401);
+            assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM users", Long.class)).isEqualTo(usersBefore);
+            assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM user_identities", Long.class))
+                    .isEqualTo(identitiesBefore);
+
+            provider.mode = TokenMode.VALID;
+            var login = complete(app, "/oauth2/authorization/google?returnTo=https://evil.example/steal");
+            var profile = profile(app, login.client());
+            assertThat(profile.statusCode()).isEqualTo(200);
+            assertThat(profile.body()).contains("\"role\":\"USER\"").doesNotContain("access_token", "id_token");
+            assertThat(profile.headers().firstValue("cache-control")).contains("no-store");
+            var forgedIdentity = send(login.client(), url(app, "/api/v1/me"), "GET", null,
+                    Map.of("X-User-ID", "attacker", "X-User-Role", "ADMIN"));
+            assertThat(forgedIdentity.statusCode()).isEqualTo(200);
+            assertThat(forgedIdentity.body()).contains("\"role\":\"USER\"")
+                    .doesNotContain("attacker", "\"role\":\"ADMIN\"");
+            var deniedRole = send(login.client(), url(app, "/api/v1/admin/protected"), "GET", null, Map.of());
+            assertThat(deniedRole.statusCode()).isEqualTo(403);
+            assertThat(deniedRole.headers().firstValue("content-type").orElse("")).contains("application/problem+json");
+            assertThat(deniedRole.headers().firstValue("cache-control")).contains("no-store");
+            assertThat(deniedRole.body()).contains("\"status\":403", "Access denied");
+            assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM users", Long.class)).isEqualTo(usersBefore + 1);
+            assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM user_identities", Long.class))
+                    .isEqualTo(identitiesBefore + 1);
+            assertProviderTokensAreNotPersisted(app);
+
+            var replay = send(login.client(), login.callback(), "GET", null, Map.of());
+            assertThat(replay.statusCode()).isEqualTo(302);
+            assertThat(replay.headers().firstValue("location").orElseThrow()).contains("/login?error=oauth");
+
+            var secondDevice = complete(app);
+            UUID userId = jdbc.queryForObject("SELECT user_id FROM user_identities WHERE provider_subject = ?",
+                    UUID.class, "ordinary-subject");
+            app.context().getBean(SessionRevocationService.class).revokeAll(userId);
+            assertThat(profile(app, login.client()).statusCode()).isEqualTo(401);
+            assertThat(profile(app, secondDevice.client()).statusCode()).isEqualTo(401);
+
+            var disabledSession = complete(app);
+            jdbc.update("UPDATE users SET status = 'disabled' WHERE id = ?", userId);
+            assertThat(profile(app, disabledSession.client()).statusCode()).isEqualTo(401);
+            jdbc.update("UPDATE users SET status = 'active' WHERE id = ?", userId);
+            var deletingSession = complete(app);
+            jdbc.update("UPDATE users SET status = 'deleting' WHERE id = ?", userId);
+            assertThat(profile(app, deletingSession.client()).statusCode()).isEqualTo(401);
+        }
+    }
+
+    @Test
+    void updatesOnlyAuthenticatedUsersPreferencesAndRejectsForgedProfileFields() throws Exception {
+        try (var app = startApp("profile-preferences", "10s", "30m", false)) {
+            var jdbc = app.context().getBean(JdbcTemplate.class);
+            long usersBefore = jdbc.queryForObject("SELECT COUNT(*) FROM users", Long.class);
+            long identitiesBefore = jdbc.queryForObject("SELECT COUNT(*) FROM user_identities", Long.class);
+            provider.subject = "profile-user-a";
+            var userA = complete(app);
+            var profileA = profile(app, userA.client());
+            assertThat(profileA.statusCode()).isEqualTo(200);
+            assertThat(profileA.body()).contains("\"preferredLanguage\":\"vi\"", "\"role\":\"USER\"",
+                    "https://lh3.googleusercontent.com/test-avatar");
+
+            provider.subject = "profile-user-b";
+            var userB = complete(app);
+            var profileB = profile(app, userB.client());
+            assertThat(profileB.statusCode()).isEqualTo(200);
+            assertThat(profileB.body()).contains("\"preferredLanguage\":\"vi\"");
+            assertThat(profileA.body()).contains("\"id\"");
+            assertThat(profileB.body()).contains("\"id\"");
+            String userAId = jsonString(profileA.body(), "id");
+            String userBId = jsonString(profileB.body(), "id");
+            assertThat(userAId).isNotEqualTo(userBId);
+
+            var missingCsrf = patch(app, userA.client(), "{\"preferredLanguage\":\"en\"}", null);
+            assertThat(missingCsrf.statusCode()).isEqualTo(403);
+
+            String csrf = csrfToken(app, userA.client());
+            var invalidLanguage = patch(app, userA.client(), "{\"preferredLanguage\":\"fr\"}", csrf);
+            assertThat(invalidLanguage.statusCode()).isEqualTo(400);
+            assertThat(invalidLanguage.headers().firstValue("content-type").orElse(""))
+                    .contains("application/problem+json");
+            var invalidTimezone = patch(app, userA.client(), "{\"timezone\":\"Not/A_Real_Zone\"}", csrf);
+            assertThat(invalidTimezone.statusCode()).isEqualTo(400);
+            var forged = patch(app, userA.client(), "{\"preferredLanguage\":\"en\",\"role\":\"ADMIN\","
+                    + "\"userId\":\"" + userBId + "\",\"contactEmail\":\"victim@example.test\","
+                    + "\"providerSubject\":\"profile-user-b\"}", csrf);
+            assertThat(forged.statusCode()).isEqualTo(400);
+            assertThat(forged.headers().firstValue("cache-control")).contains("no-store");
+
+            var update = patch(app, userA.client(),
+                    "{\"preferredLanguage\":\"en\",\"timezone\":\"America/Toronto\"}", csrf);
+            assertThat(update.statusCode()).as(update.body()).isEqualTo(200);
+            assertThat(update.headers().firstValue("cache-control")).contains("no-store");
+            assertThat(update.body()).contains("\"preferredLanguage\":\"en\"", "\"timezone\":\"America/Toronto\"",
+                    "\"role\":\"USER\"").doesNotContain("victim@example.test", "profile-user-b");
+            var unchangedB = profile(app, userB.client());
+            assertThat(unchangedB.body()).contains("\"preferredLanguage\":\"vi\"")
+                    .doesNotContain("America/Toronto");
+
+            var nested = send(userA.client(), url(app, "/api/v1/me/" + userBId), "GET", null, Map.of());
+            assertThat(nested.statusCode()).isEqualTo(403);
+            var foreignDelete = userA.client().send(HttpRequest.newBuilder(url(app, "/api/v1/me/" + userBId))
+                    .DELETE().build(), HttpResponse.BodyHandlers.ofString());
+            assertThat(foreignDelete.statusCode()).isEqualTo(403);
+            assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM users", Long.class)).isEqualTo(usersBefore + 2);
+            assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM user_identities", Long.class))
+                    .isEqualTo(identitiesBefore + 2);
+            assertThat(jdbc.queryForObject("SELECT preferred_language FROM users WHERE id = ?", String.class,
+                    UUID.fromString(userAId))).isEqualTo("en");
+            assertThat(jdbc.queryForObject("SELECT timezone FROM users WHERE id = ?", String.class,
+                    UUID.fromString(userAId))).isEqualTo("America/Toronto");
+            assertThat(jdbc.queryForObject("SELECT preferred_language FROM users WHERE id = ?", String.class,
+                    UUID.fromString(userBId))).isEqualTo("vi");
+
+            provider.subject = "untrusted-avatar-user";
+            var unsafeAvatarUser = complete(app, TokenMode.UNTRUSTED_AVATAR);
+            assertThat(profile(app, unsafeAvatarUser.client()).body()).contains("\"avatarUrl\":null");
+            assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM users", Long.class)).isEqualTo(usersBefore + 3);
+            assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM user_identities", Long.class))
+                    .isEqualTo(identitiesBefore + 3);
         }
     }
 
@@ -117,20 +308,38 @@ class AdminOidcProtocolTests {
     }
 
     private static LoginResult complete(AppHandle app) throws Exception {
-        provider.mode = TokenMode.VALID;
-        var attempt = begin(app);
+        return complete(app, "/oauth2/authorization/google");
+    }
+
+    private static LoginResult complete(AppHandle app, String initiationPath) throws Exception {
+        return complete(app, initiationPath, TokenMode.VALID);
+    }
+
+    private static LoginResult complete(AppHandle app, TokenMode mode) throws Exception {
+        return complete(app, "/oauth2/authorization/google", mode);
+    }
+
+    private static LoginResult complete(AppHandle app, String initiationPath, TokenMode mode) throws Exception {
+        provider.mode = mode;
+        var attempt = begin(app, initiationPath);
+        String csrfBeforeLogin = csrfToken(app, attempt.client());
         var response = send(attempt.client(), attempt.callback(), "GET", null, Map.of());
         assertThat(response.statusCode()).isEqualTo(302);
         assertThat(response.headers().firstValue("location")).contains("http://localhost:3000/home");
+        assertThat(csrfToken(app, attempt.client())).isNotEqualTo(csrfBeforeLogin);
         return new LoginResult(attempt.client(), attempt.initialSession(), sessionCookie(attempt.cookies()),
                 attempt.callback());
     }
 
     private static LoginAttempt begin(AppHandle app) throws Exception {
+        return begin(app, "/oauth2/authorization/google");
+    }
+
+    private static LoginAttempt begin(AppHandle app, String initiationPath) throws Exception {
         provider.resetRequestEvidence();
         var cookies = new CookieManager(null, CookiePolicy.ACCEPT_ALL);
         var client = HttpClient.newBuilder().cookieHandler(cookies).followRedirects(HttpClient.Redirect.NEVER).build();
-        var start = send(client, url(app, "/oauth2/authorization/google"), "GET", null, Map.of());
+        var start = send(client, url(app, initiationPath), "GET", null, Map.of());
         assertThat(start.statusCode()).isEqualTo(302);
         SessionCookie initialSession = sessionCookie(cookies);
         var authorization = send(client, URI.create(start.headers().firstValue("location").orElseThrow()), "GET", null,
@@ -152,6 +361,9 @@ class AdminOidcProtocolTests {
             String serialized = new String(bytes, StandardCharsets.ISO_8859_1);
             assertThat(serialized).doesNotContain("discarded-test-token", provider.lastIdToken);
         });
+        var clients = app.context().getBean(OAuth2AuthorizedClientService.class);
+        Object authorizedClient = clients.loadAuthorizedClient("google", provider.subject);
+        assertThat(authorizedClient).isNull();
     }
 
     private static String csrfToken(AppHandle app, HttpClient client) throws Exception {
@@ -162,11 +374,27 @@ class AdminOidcProtocolTests {
         return match.group(1);
     }
 
+    private static HttpResponse<String> patch(AppHandle app, HttpClient client, String body, String csrf)
+            throws Exception {
+        var headers = new LinkedHashMap<String, String>();
+        headers.put("Content-Type", "application/json");
+        if (csrf != null) headers.put("X-XSRF-TOKEN", csrf);
+        return send(client, url(app, "/api/v1/me"), "PATCH", body, headers);
+    }
+
+    private static String jsonString(String json, String field) {
+        var match = java.util.regex.Pattern.compile("\\\"" + field + "\\\":\\\"([^\\\"]+)\\\"")
+                .matcher(json);
+        if (!match.find()) throw new AssertionError("Missing JSON string field " + field);
+        return match.group(1);
+    }
+
     private static HttpResponse<String> send(HttpClient client, URI uri, String method, String body,
             Map<String, String> headers) throws Exception {
         var builder = HttpRequest.newBuilder(uri);
         headers.forEach(builder::header);
         if ("POST".equals(method)) builder.POST(HttpRequest.BodyPublishers.ofString(body == null ? "" : body));
+        else if ("PATCH".equals(method)) builder.method("PATCH", HttpRequest.BodyPublishers.ofString(body == null ? "" : body));
         else builder.GET();
         return client.send(builder.build(), HttpResponse.BodyHandlers.ofString());
     }
@@ -181,7 +409,9 @@ class AdminOidcProtocolTests {
 
     private static SessionCookie sessionCookie(CookieManager manager) {
         return manager.getCookieStore().getCookies().stream()
-                .filter(cookie -> "SESSION".equals(cookie.getName()) || "JSESSIONID".equals(cookie.getName()))
+                .filter(cookie -> "tenglish-session".equals(cookie.getName())
+                        || "__Host-tenglish-session".equals(cookie.getName())
+                        || "SESSION".equals(cookie.getName()) || "JSESSIONID".equals(cookie.getName()))
                 .map(cookie -> new SessionCookie(cookie.getName(), cookie.getValue()))
                 .findFirst()
                 .orElseThrow(() -> new AssertionError("Expected a session cookie, found "
@@ -199,6 +429,16 @@ class AdminOidcProtocolTests {
     }
 
     private static AppHandle startApp(String databaseName, String absoluteTimeout, String idleTimeout) {
+        return startApp(databaseName, absoluteTimeout, idleTimeout, true);
+    }
+
+    private static AppHandle startApp(String databaseName, String absoluteTimeout, String idleTimeout,
+            boolean adminEnrollment) {
+        return startApp(databaseName, absoluteTimeout, idleTimeout, adminEnrollment, false);
+    }
+
+    private static AppHandle startApp(String databaseName, String absoluteTimeout, String idleTimeout,
+            boolean adminEnrollment, boolean productionCookie) {
         var arguments = new ArrayList<>(List.of(
                 "--server.port=0",
                 "--spring.security.oauth2.client.provider.google.issuer-uri=" + provider.issuer(),
@@ -206,10 +446,14 @@ class AdminOidcProtocolTests {
                 "--spring.security.oauth2.client.registration.google.client-secret=controlled-secret",
                 "--spring.security.oauth2.client.registration.google.redirect-uri={baseUrl}/login/oauth2/code/{registrationId}",
                 "--app.google-oauth-configured=true",
-                "--app.admin.enrollment-enabled=true",
+                "--app.admin.enrollment-enabled=" + adminEnrollment,
                 "--app.admin.enrollment-subject=admin-subject",
-                "--app.admin.absolute-timeout=" + absoluteTimeout,
+                "--app.session.absolute-timeout=" + absoluteTimeout,
                 "--spring.session.timeout=" + idleTimeout,
+                "--server.servlet.session.cookie.name="
+                        + (productionCookie ? "__Host-tenglish-session" : "tenglish-session"),
+                "--server.servlet.session.cookie.secure=" + productionCookie,
+                "--server.servlet.session.cookie.max-age=" + absoluteTimeout,
                 "--app.public-origin=http://localhost:3000",
                 "--debug=false",
                 "--logging.level.root=WARN",
@@ -218,7 +462,8 @@ class AdminOidcProtocolTests {
             arguments.add("--spring.datasource.url=jdbc:h2:mem:tenglish-" + databaseName
                     + ";MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE");
         }
-        ConfigurableApplicationContext context = new SpringApplicationBuilder(TEnglishApiApplication.class)
+        ConfigurableApplicationContext context = new SpringApplicationBuilder(
+                TEnglishApiApplication.class, ControlledClockConfiguration.class)
                 .web(WebApplicationType.SERVLET).profiles("test")
                 .run(arguments.toArray(String[]::new));
         int port = ((WebServerApplicationContext) context).getWebServer().getPort();
@@ -226,14 +471,32 @@ class AdminOidcProtocolTests {
     }
 
     private record AppHandle(ConfigurableApplicationContext context, int port) implements AutoCloseable {
+        MutableClock clock() { return context.getBean(MutableClock.class); }
         @Override public void close() { context.close(); }
+    }
+
+    @TestConfiguration(proxyBeanMethods = false)
+    static class ControlledClockConfiguration {
+        @Bean @Primary MutableClock controlledClock() { return new MutableClock(Instant.now()); }
+    }
+
+    static final class MutableClock extends Clock {
+        private final AtomicReference<Instant> instant;
+        MutableClock(Instant instant) { this.instant = new AtomicReference<>(instant); }
+        void advance(Duration duration) { instant.updateAndGet(value -> value.plus(duration)); }
+        @Override public ZoneId getZone() { return ZoneId.of("UTC"); }
+        @Override public Clock withZone(ZoneId zone) { return this; }
+        @Override public Instant instant() { return instant.get(); }
     }
 
     private record SessionCookie(String name, String value) {}
     private record LoginAttempt(HttpClient client, CookieManager cookies, SessionCookie initialSession, URI callback) {}
     private record LoginResult(HttpClient client, SessionCookie initialSession, SessionCookie authenticatedSession,
             URI callback) {}
-    private enum TokenMode { VALID, WRONG_NONCE, WRONG_AUDIENCE, WRONG_ISSUER, EXPIRED, BAD_SIGNATURE }
+    private enum TokenMode {
+        VALID, WRONG_NONCE, WRONG_AUDIENCE, WRONG_ISSUER, EXPIRED, BAD_SIGNATURE, PROVIDER_OUTAGE, OVERSIZED_PROFILE,
+        UNTRUSTED_AVATAR
+    }
 
     private static final class ControlledOidcProvider implements AutoCloseable {
         private final RSAKey signingKey;
@@ -241,6 +504,7 @@ class AdminOidcProtocolTests {
         private final Map<String, AuthorizationRequest> codes = new ConcurrentHashMap<>();
         private HttpServer server;
         private volatile TokenMode mode = TokenMode.VALID;
+        private volatile String subject = "admin-subject";
         private volatile boolean pkceVerified;
         private volatile String lastIdToken;
 
@@ -298,6 +562,10 @@ class AdminOidcProtocolTests {
                 return;
             }
             pkceVerified = true;
+            if (mode == TokenMode.PROVIDER_OUTAGE) {
+                json(exchange, 503, "{\"error\":\"temporarily_unavailable\"}");
+                return;
+            }
             try {
                 String token = idToken(request.nonce());
                 lastIdToken = token;
@@ -314,9 +582,12 @@ class AdminOidcProtocolTests {
             String audience = mode == TokenMode.WRONG_AUDIENCE ? "other-client" : "controlled-client";
             String nonce = mode == TokenMode.WRONG_NONCE ? "wrong-nonce" : expectedNonce;
             Instant expiry = mode == TokenMode.EXPIRED ? now.minusSeconds(300) : now.plusSeconds(300);
-            var claims = new JWTClaimsSet.Builder().issuer(issuer).subject("admin-subject").audience(audience)
+            var claims = new JWTClaimsSet.Builder().issuer(issuer).subject(subject).audience(audience)
                     .issueTime(Date.from(now.minusSeconds(1))).expirationTime(Date.from(expiry)).claim("nonce", nonce)
-                    .claim("email", "admin@example.test").claim("email_verified", true).claim("name", "Controlled Admin")
+                    .claim("email", "admin@example.test").claim("email_verified", true)
+                    .claim("name", mode == TokenMode.OVERSIZED_PROFILE ? "x".repeat(300) : "Controlled Admin")
+                    .claim("picture", mode == TokenMode.UNTRUSTED_AVATAR
+                            ? "https://attacker.example/avatar.svg" : "https://lh3.googleusercontent.com/test-avatar")
                     .build();
             RSAKey key = mode == TokenMode.BAD_SIGNATURE ? attackerKey : signingKey;
             var jwt = new SignedJWT(new com.nimbusds.jose.JWSHeader.Builder(JWSAlgorithm.RS256).keyID(key.getKeyID()).build(),

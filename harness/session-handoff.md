@@ -1,8 +1,7 @@
 # Current handoff
 
-- Date: 2026-10-23 (Asia/Bangkok). Branch `main`, HEAD `c40d9df452f8e5a1d06a3a1a4b1ba374cafcc38c`; dirty worktree. No commit, push, deployment, live Google login, or production migration.
-- Active scope: `ADMIN-001` STRICT verification and security remediation. Earlier IPA, Docker, harness, instruction, and formatting changes remain dirty and were preserved.
-- Implemented: Spring Boot 4 JDBC-session starter activation, UUID principal naming, controlled OIDC/session integration coverage, OAuth full-navigation lint rationale, and sanitized `BE/.env.example` placeholders.
-- Verification: PASS backend 16/16 on disposable H2 and PostgreSQL 17.11; PASS frontend lint, 24/24 unit/component, typecheck, build, and 27/27 Chromium; PASS current-tree credential-pattern scan. The owned PostgreSQL fixture was identity-checked and removed; development Compose containers were untouched.
-- Status: `ADMIN-001-V1` and `V2` pass. `ADMIN-001-V3` fails and the feature is `blocked` because a Google client-secret-shaped value was previously committed and may remain valid/in Git history.
-- Next action: revoke/rotate that OAuth client secret in Google Cloud, update only the private local/deployment secret, confirm rotation without recording its value, rerun the focused V3 review and harness validation, then mark `ADMIN-001` completed. `IPA-001` remains separately blocked on its documented authenticated-browser and real-device/screen-reader evidence.
+- Date: 2026-10-23 (Asia/Bangkok). Branch `main`, HEAD `775aa0df7a79fd4eae9226c9338f85c312582834`. Worktree is dirty with earlier DATA/AUTH/USER/CONTENT changes plus PROGRESS-001; no commit, push, deploy, or production migration was performed.
+- Authorized scope completed: `PROGRESS-001` STRICT, approved additive V7 and disposable verification only. See [PROGRESS-001 migration plan](../docs/migrations/0004-progress-001-learning-progress.md).
+- Added owner-scoped progress GET/PUT APIs, versioned resume validation, optimistic completion updates, and EN/VI/ES checkpoint UI. The existing course placeholders remain; no lesson player was added.
+- Verification: PASS PostgreSQL 17.11 targeted slice (10/10), V6→V7 repeatable upgrade, preserved IPA rows, and failed-V8 rollback on a removed loopback/tmpfs container; PASS guarded H2 backend (49 tests, zero failures/errors, two PostgreSQL-only skips); PASS full FE harness (lint, 36 unit tests, typecheck, build, 51 desktop/tablet/mobile browser tests); PASS focused security review and `git diff --check`.
+- Harness records PROGRESS-001 V1–V3 passing and status `completed`. No confirmed security finding. Next: start a fresh session for the next eligible feature under new authorization.

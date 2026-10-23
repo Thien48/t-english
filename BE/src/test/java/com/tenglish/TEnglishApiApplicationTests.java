@@ -90,6 +90,7 @@ class TEnglishApiApplicationTests {
         assertThat(response.statusCode()).isEqualTo(401);
         assertThat(response.headers().firstValue("content-type").orElse("")).contains("application/problem+json");
         assertThat(response.headers().firstValue("cache-control")).contains("no-store");
+        assertThat(response.body()).contains("\"status\":401", "\"title\":\"Authentication required\"");
     }
 
     @Test
@@ -104,7 +105,11 @@ class TEnglishApiApplicationTests {
     void rejectsLogoutWithoutCsrf() throws Exception {
         var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/logout"))
                 .POST(HttpRequest.BodyPublishers.noBody()).build();
-        assertThat(client.send(request, HttpResponse.BodyHandlers.ofString()).statusCode()).isEqualTo(403);
+        var response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        assertThat(response.statusCode()).isEqualTo(403);
+        assertThat(response.headers().firstValue("content-type").orElse("")).contains("application/problem+json");
+        assertThat(response.headers().firstValue("cache-control")).contains("no-store");
+        assertThat(response.body()).contains("\"status\":403", "\"title\":\"Access denied\"");
     }
 
     @Test

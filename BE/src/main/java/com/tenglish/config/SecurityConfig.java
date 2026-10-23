@@ -3,6 +3,7 @@ package com.tenglish.config;
 import java.io.IOException;
 import java.net.URI;
 import java.time.Duration;
+import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
 
@@ -17,9 +18,12 @@ import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
+import org.springframework.security.oauth2.client.OAuth2AuthorizedClientService;
+import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
 import org.springframework.security.oauth2.client.web.DefaultOAuth2AuthorizationRequestResolver;
 import org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestCustomizers;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
+import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
@@ -28,6 +32,9 @@ import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 import com.tenglish.admin.service.AdminAccessDeniedException;
 import com.tenglish.admin.service.AdminEnrollmentService;
 import com.tenglish.admin.service.AdminPrincipal;
+import com.tenglish.account.service.LocalAccountUnavailableException;
+import com.tenglish.account.service.UserIdentityResolver;
+import com.tenglish.account.service.VerifiedExternalIdentity;
 
 import jakarta.servlet.http.HttpServletResponse;
 import tools.jackson.databind.ObjectMapper;
@@ -38,10 +45,11 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, ClientRegistrationRepository clients,
-            AdminEnrollmentService enrollment, ObjectMapper objectMapper,
+            OAuth2AuthorizedClientService authorizedClients, AdminEnrollmentService enrollment,
+            UserIdentityResolver identities, Clock clock, ObjectMapper objectMapper,
             @Value("${app.public-origin}") String publicOrigin,
             @Value("${app.google-oauth-configured:false}") boolean googleOauthConfigured,
-            @Value("${app.admin.absolute-timeout:8h}") Duration absoluteTimeout) throws Exception {
+            @Value("${app.session.absolute-timeout:30d}") Duration absoluteTimeout) throws Exception {
         var csrfRepository = CookieCsrfTokenRepository.withHttpOnlyFalse();
         csrfRepository.setCookieCustomizer(cookie -> cookie.sameSite("Lax").path("/").httpOnly(false));
         var csrfHandler = new CsrfTokenRequestAttributeHandler();
@@ -53,18 +61,22 @@ public class SecurityConfig {
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/v1/ipa/**", "/actuator/health", "/oauth2/**", "/login/**", "/api/v1/auth/csrf")
                 .permitAll()
-                .requestMatchers("/api/v1/me").hasRole("ADMIN")
+                .requestMatchers("/api/v1/me").authenticated()
+                .requestMatchers("/api/v1/me/progress", "/api/v1/me/progress/**").hasRole("USER")
                 .anyRequest().denyAll())
                 .csrf(csrf -> csrf.csrfTokenRepository(csrfRepository).csrfTokenRequestHandler(csrfHandler))
                 .oauth2Login(oauth -> oauth
                         .authorizationEndpoint(endpoint -> endpoint.authorizationRequestResolver(resolver))
-                        .successHandler(successHandler(enrollment, publicOrigin))
-                        .failureHandler((request, response, exception) -> response
-                                .sendRedirect(publicOrigin + "/login?error=oauth")))
+                        .successHandler(successHandler(authorizedClients, enrollment, identities, clock, publicOrigin))
+                        .failureHandler((request, response, exception) -> response.sendRedirect(
+                                loginError(publicOrigin, exception instanceof OAuth2AuthenticationException failure
+                                        && "access_denied".equals(failure.getError().getErrorCode())
+                                                ? "canceled" : "oauth"))))
                 .logout(logout -> logout.logoutUrl("/logout")
                         .logoutSuccessHandler((request, response, authentication) -> response
                                 .setStatus(HttpServletResponse.SC_NO_CONTENT))
-                        .invalidateHttpSession(true).clearAuthentication(true).deleteCookies("SESSION", "JSESSIONID"))
+                        .invalidateHttpSession(true).clearAuthentication(true)
+                        .deleteCookies("SESSION", "JSESSIONID", "tenglish-session", "__Host-tenglish-session"))
                 .exceptionHandling(errors -> errors
                         .authenticationEntryPoint((request, response, exception) -> problem(response, objectMapper,
                                 HttpStatus.UNAUTHORIZED, "Authentication required"))
@@ -73,38 +85,57 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .addFilterBefore(new OAuthConfigurationGuardFilter(googleOauthConfigured, publicOrigin),
                         org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestRedirectFilter.class)
-                .addFilterAfter(new SessionPolicyFilter(enrollment, absoluteTimeout, objectMapper),
+                .addFilterAfter(new SessionPolicyFilter(enrollment, identities, absoluteTimeout, clock, objectMapper),
                         org.springframework.security.web.authentication.AnonymousAuthenticationFilter.class);
         return http.build();
     }
 
-    private AuthenticationSuccessHandler successHandler(AdminEnrollmentService enrollment, String publicOrigin) {
+    private AuthenticationSuccessHandler successHandler(OAuth2AuthorizedClientService authorizedClients,
+            AdminEnrollmentService enrollment, UserIdentityResolver identities, Clock clock, String publicOrigin) {
         URI origin = URI.create(publicOrigin);
-        if (origin.getScheme() == null || origin.getHost() == null || origin.getQuery() != null
-                || origin.getFragment() != null)
+        if (!("http".equals(origin.getScheme()) || "https".equals(origin.getScheme())) || origin.getHost() == null
+                || origin.getUserInfo() != null || origin.getQuery() != null || origin.getFragment() != null
+                || !(origin.getPath().isEmpty() || "/".equals(origin.getPath())))
             throw new IllegalArgumentException("app.public-origin must be an absolute origin");
         String target = origin.toString().replaceAll("/$", "") + "/home";
         return (request, response, authentication) -> {
+            var oauth = (OAuth2AuthenticationToken) authentication;
             try {
                 OidcUser user = (OidcUser) authentication.getPrincipal();
-                AdminPrincipal principal = enrollment.resolve(user.getIssuer().toString(), user.getSubject(),
-                        user.getEmail(),
-                        Boolean.TRUE.equals(user.getEmailVerified()), user.getClaimAsString("hd"), user.getFullName());
+                Object principal = enrollment.resolveForLogin(user.getIssuer().toString(), user.getSubject(),
+                        user.getEmail(), Boolean.TRUE.equals(user.getEmailVerified()), user.getClaimAsString("hd"),
+                        user.getFullName()).map(value -> (Object) value).orElseGet(() -> identities.resolve(
+                                new VerifiedExternalIdentity("google", "https://accounts.google.com", user.getSubject(),
+                                        user.getEmail(), user.getFullName(), user.getPicture(), user.getClaims())));
+                String role = principal instanceof AdminPrincipal ? "ADMIN" : "USER";
                 var minimal = UsernamePasswordAuthenticationToken.authenticated(principal, null,
-                        List.of(new SimpleGrantedAuthority("ROLE_ADMIN")));
+                        List.of(new SimpleGrantedAuthority("ROLE_" + role)));
                 minimal.setDetails(null);
                 var context = org.springframework.security.core.context.SecurityContextHolder.createEmptyContext();
                 context.setAuthentication(minimal);
                 org.springframework.security.core.context.SecurityContextHolder.setContext(context);
-                request.getSession().setAttribute(SESSION_CREATED_AT, Instant.now().toEpochMilli());
+                request.getSession().setAttribute(SESSION_CREATED_AT, clock.instant().toEpochMilli());
                 new org.springframework.security.web.context.HttpSessionSecurityContextRepository()
                         .saveContext(context, request, response);
                 response.sendRedirect(target);
             } catch (AdminAccessDeniedException denied) {
                 request.getSession().invalidate();
-                response.sendRedirect(origin.toString().replaceAll("/$", "") + "/login?error=unauthorized");
+                response.sendRedirect(loginError(publicOrigin, "unauthorized"));
+            } catch (LocalAccountUnavailableException unavailable) {
+                request.getSession().invalidate();
+                response.sendRedirect(loginError(publicOrigin, "unavailable"));
+            } catch (RuntimeException persistenceFailure) {
+                request.getSession().invalidate();
+                response.sendRedirect(loginError(publicOrigin, "persistence"));
+            } finally {
+                authorizedClients.removeAuthorizedClient(oauth.getAuthorizedClientRegistrationId(),
+                        authentication.getName());
             }
         };
+    }
+
+    private static String loginError(String publicOrigin, String code) {
+        return publicOrigin.replaceAll("/$", "") + "/login?error=" + code;
     }
 
     static void problem(HttpServletResponse response, ObjectMapper mapper, HttpStatus status, String title)

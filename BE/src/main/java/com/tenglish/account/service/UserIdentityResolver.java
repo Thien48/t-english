@@ -1,0 +1,87 @@
+package com.tenglish.account.service;
+
+import com.tenglish.account.domain.UserAccount;
+import com.tenglish.account.domain.UserIdentity;
+import com.tenglish.account.repository.UserAccountRepository;
+import com.tenglish.account.repository.UserIdentityRepository;
+import java.time.Clock;
+import java.util.Set;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
+
+@Service
+public class UserIdentityResolver {
+    private final UserAccountRepository users;
+    private final UserIdentityRepository identities;
+    private final Clock clock;
+    private final TransactionTemplate transactions;
+
+    @Autowired
+    public UserIdentityResolver(UserAccountRepository users, UserIdentityRepository identities,
+            PlatformTransactionManager transactionManager, Clock clock) {
+        this.users = users;
+        this.identities = identities;
+        this.clock = clock;
+        transactions = new TransactionTemplate(transactionManager);
+        transactions.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
+    }
+
+    public LocalUserPrincipal resolve(VerifiedExternalIdentity verifiedIdentity) {
+        var existing = transactions.execute(status -> resolveExisting(verifiedIdentity, true));
+        if (existing != null) return existing;
+        try {
+            return required(transactions.execute(status -> create(verifiedIdentity)));
+        } catch (DataIntegrityViolationException race) {
+            return required(transactions.execute(status -> resolveExisting(verifiedIdentity, false)));
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public LocalUserPrincipal requireActive(LocalUserPrincipal principal) {
+        var user = users.findById(principal.userId()).orElseThrow(LocalAccountUnavailableException::new);
+        requireActive(user);
+        return principal(user);
+    }
+
+    private LocalUserPrincipal create(VerifiedExternalIdentity external) {
+        var now = clock.instant();
+        var user = users.save(UserAccount.active(external.email(), external.displayName(), external.avatarUrl(),
+                "vi", null, now));
+        identities.saveAndFlush(UserIdentity.create(user, external.provider(), external.issuer(),
+                external.subject(), now));
+        return principal(user);
+    }
+
+    private LocalUserPrincipal resolveExisting(VerifiedExternalIdentity external, boolean refreshProfile) {
+        var identity = identities.findByProviderAndIssuerAndProviderSubject(
+                external.provider(), external.issuer(), external.subject()).orElse(null);
+        if (identity == null) return null;
+        var user = identity.getUser();
+        requireActive(user);
+        if (refreshProfile) {
+            user.refreshProviderProfile(external.email(), external.displayName(), external.avatarUrl(), clock.instant());
+            users.saveAndFlush(user);
+        }
+        return principal(user);
+    }
+
+    private void requireActive(UserAccount user) {
+        if (!"active".equals(user.getStatus())) throw new LocalAccountUnavailableException();
+    }
+
+    private LocalUserPrincipal required(LocalUserPrincipal principal) {
+        if (principal == null) {
+            throw new IdentityResolutionException("Identity conflict did not resolve to an existing account");
+        }
+        return principal;
+    }
+
+    private LocalUserPrincipal principal(UserAccount user) {
+        return new LocalUserPrincipal(user.getId(), Set.of(ApplicationRole.USER));
+    }
+}

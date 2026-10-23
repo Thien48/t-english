@@ -10,6 +10,8 @@
 
 Sound DTO: numeric `id`, `symbol`, `category`, `examples: string[]`, `instructions: {en, vi, es}`. Unknown category returns 400. No paging or mutation is currently implemented. Actuator `info` is also exposed by configuration; review operational exposure before production.
 
+CONTENT-001 adds storage and validated contracts only; it adds no public content route and does not change the IPA sound DTO, route behavior, IDs, or seed rows.
+
 ## Proposed routes, not implemented
 
 Paths below are the planned contract. Final DTO details must be reviewed with the owning feature before implementation. Authentication plumbing is not versioned like business resources.
@@ -23,8 +25,9 @@ Paths below are the planned contract. Final DTO details must be reviewed with th
 | `PATCH /api/v1/me` | Validated allowed profile fields only; language/timezone allowlists; no role/owner/identity changes |
 | `POST /logout` | CSRF required; invalidate session, expire cookie, return 204 |
 | `DELETE /api/v1/me` | Later deletion feature: recent authentication + CSRF; revoke sessions and execute deletion policy |
-| `GET /api/v1/me/progress` | Personal progress with bounded pagination |
-| `PUT /api/v1/me/progress/{lessonId}` | Idempotent update with expected version; server checks lesson and progress rules |
+| `GET /api/v1/me/progress?page=0&size=50&locale=en` | Authenticated learner's own progress; page is non-negative, size is 1–100, locale is en/vi/es, response is no-store, titles fall back to English then content key |
+| `GET /api/v1/me/progress/{lessonId}?locale=en` | One owner-scoped progress record; a record owned by another user is indistinguishable from missing (404) |
+| `PUT /api/v1/me/progress/{lessonId}` | CSRF-protected owner-scoped upsert; accepts only `expectedVersion`, `percentage`, and `resumePosition`; version 0 creates, current version updates |
 | `GET /api/v1/me/exercise-attempts` | Personal paginated immutable history |
 | `POST /api/v1/me/exercise-attempts` | Exercise id + validated answer + idempotency key; score and owner determined by server |
 | `GET /api/v1/me/streak` | Effective current/longest streak, last qualifying date, and streak timezone |
@@ -33,6 +36,8 @@ Paths below are the planned contract. Final DTO details must be reviewed with th
 | `DELETE /api/v1/me/saved-vocabulary/{vocabularyId}` | Idempotent owner-scoped removal; 204 even when not saved |
 
 Do not introduce owner `userId` fields into mutation DTOs. Reject protected fields, such as role/score/owner, rather than accepting mass assignment. If resource ids or nested paths are added, query them with the authenticated owner; return 404 for another user's record to avoid confirming existence.
+
+Progress PUT derives the owner, status, timestamps, and next version on the server. A completed update must be 100% and have no resume position; unfinished percentages require a lesson-valid versioned resume position. Repeating the exact immediately previous successful payload with its original expected version returns the current representation without incrementing the version. Other stale writes return `409 application/problem+json` with `currentVersion`; fetch the record and retry only after reconciling with that version. Progress deletion is not exposed.
 
 ## HTTP conventions
 

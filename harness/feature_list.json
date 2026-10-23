@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-22",
+  "updated_at": "2026-10-23",
   "features": [
     {
       "id": "FOUNDATION-001",
@@ -197,7 +197,7 @@
       "name": "Local User and Identity Schema",
       "description": "Introduce the reviewed users/user_identities model through an explicitly approved Flyway plan; do not run migrations as part of harness setup.",
       "priority": "P0",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "FOUNDATION-001"
       ],
@@ -268,9 +268,33 @@
           "command": "Not executed: BE Maven verify against a newly created PostgreSQL 17 fixture, then root node harness/verify.mjs --backend --allow-test-migrations for fixed H2.",
           "summary": "No migration SQL generated, database started, backend tests run, or PostgreSQL result claimed. Read-only Docker preflight found the Linux engine unavailable.",
           "reason": "Migration-plan approval is pending; PostgreSQL/H2 migration execution must wait. Docker will be started/provisioned within the approved plan before required PostgreSQL verification."
+        },
+        {
+          "outcome": "pass",
+          "checked_at": "2026-10-23T11:10:00.000Z",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "3b390277a28d8f32785a7b33c5f6dba1f412278c20ea876ce7a86d3d67c22ab2",
+          "cwd": ".",
+          "scope": "DATA-001 revision-2 plan plus V5, account entities/repositories/transaction service, database integration tests, PostgreSQL upgrade/rollback tests, and the isolated failing test migration; 10 sorted paths hashed as UTF-8 relative path + NUL + raw bytes + NUL. Tracking artifacts and unrelated dirty files are excluded.",
+          "requirement_id": "DATA-001-V1",
+          "procedure": "Reviewed explicit revision-2 approval, additive V5 ownership, rollout/recovery boundaries, JPA mappings, ddl-auto validation, disabled Spring Session auto-creation, exact V1/V2 hashes, unchanged V3/V4, and the identity/personal-data trust boundary under the security-review workflow.",
+          "summary": "PASS. V1/V2 match their recorded SHA-256 values, V3/V4 are unchanged, Flyway alone owns additive V5, and no API, login resolver, token storage, email identity, or production migration was introduced. Focused security review found no confirmed defect; trusted issuer/provider resolution remains explicitly deferred to AUTH-002."
+        },
+        {
+          "outcome": "pass",
+          "checked_at": "2026-10-23T11:10:00.000Z",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "3b390277a28d8f32785a7b33c5f6dba1f412278c20ea876ce7a86d3d67c22ab2",
+          "cwd": ".",
+          "scope": "Same 10-path DATA-001 fingerprint as V1. PostgreSQL fixture: tenglish-data-001-20261023180738-67d6314e, PostgreSQL 17.11, image sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24, loopback port 50483, tmpfs storage; fixture credentials redacted and container removed after identity verification.",
+          "requirement_id": "DATA-001-V2",
+          "command": "BE: .\\mvnw.cmd -o -B -ntp verify with explicit disposable TEST_DB_URL/UPGRADE_DB_URL/FAILURE_DB_URL; root: node harness/verify.mjs --backend --allow-test-migrations",
+          "summary": "PASS. PostgreSQL ran 27/27 tests and packaged successfully; H2 ran 27 tests with 25 pass and the two PostgreSQL-only tests explicitly skipped. Verified fresh V1-V5, separate V1-V4 to V5 upgrade, exact IPA row preservation, schema validation/idempotence, named FK/unique/check constraints, nullable/reused email, case-sensitive subjects, distinct provider/issuer keys, cascade, atomic loser rollback, concurrent contention, deterministic collation, and transactional failed-DDL rollback."
         }
       ],
-      "blocked_reason": "The user narrowed the immediate objective to an initial admin account instead of approving migration plan revision 1. That plan is deferred and no migration is authorized. Confirm whether the admin uses existing Google OIDC design or separate email/password, then define the minimal tracked scope and revise any required architecture/migration plan. No users/admin/login currently exist.",
+      "blocked_reason": null,
       "existing_implementation": []
     },
     {
@@ -278,7 +302,7 @@
       "name": "Google Sign-In",
       "description": "Implement Spring-owned Google OIDC initiation and secure callback with safe errors, using the local identity service.",
       "priority": "P0",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "FOUNDATION-001",
         "AUTH-002"
@@ -350,8 +374,57 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": "Implementation authorized on 2026-10-22. FOUNDATION-001 is completed, but required AUTH-002 is pending and depends on DATA-001, whose prepared migration plan awaits explicit approval. Local user/identity schema and verified identity resolution are absent. Complete DATA-001 and AUTH-002 before starting AUTH-001; do not infer prerequisite completion from the migration plan.",
+      "verification_evidence": [
+        {
+          "requirement_id": "AUTH-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T18:35:19.8548006+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2681f8c29755df9de70aa26910eb09c37ea228673e4d999831031746b002c432",
+          "cwd": ".",
+          "command": "BE focused H2/PostgreSQL: .\\mvnw.cmd -o -B -ntp -Dtest=AdminOidcProtocolTests test; affected backend: node harness/verify.mjs --backend --allow-test-migrations",
+          "scope": "AUTH-001 Spring OIDC/session integration, local/admin principal compatibility, profile endpoint, controlled-provider tests, login UI/messages/tests; SHA-256 over 12 sorted relative paths as UTF-8 path + NUL + raw bytes + NUL. PostgreSQL fixture tenglish-auth-001-20261023183449-59ac1561 used loopback port 52014 and tmpfs storage, then was identity-checked and removed.",
+          "summary": "PASS. The real Spring security chain verifies PKCE S256, state, nonce, signature, issuer, audience, and expiry; valid learner login atomically resolves the local user, rotates the browser session, persists only the minimal UUID/role principal, and rejects replay. Controlled H2 and PostgreSQL protocol suites passed 2/2; the full backend passed 34 tests with 0 failures/errors and two expected PostgreSQL-only skips."
+        },
+        {
+          "requirement_id": "AUTH-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T18:35:19.8548006+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2681f8c29755df9de70aa26910eb09c37ea228673e4d999831031746b002c432",
+          "cwd": ".",
+          "command": "Same controlled-provider H2/PostgreSQL protocol commands as AUTH-001-V1.",
+          "scope": "Same 12-path AUTH-001 fingerprint as V1.",
+          "summary": "PASS. Tests reject canceled consent, provider outage, invalid/replayed callbacks, and malicious return destinations with fixed-origin safe redirects. An oversized provider profile forces a database error; the local user/identity transaction rolls back, no authenticated session remains, and no exception, code, state, or token is reflected."
+        },
+        {
+          "requirement_id": "AUTH-001-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T18:35:19.8548006+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2681f8c29755df9de70aa26910eb09c37ea228673e4d999831031746b002c432",
+          "cwd": "FE",
+          "command": "Focused: npm.cmd test -- --run tests/unit/login-panel.test.tsx; npx.cmd --no-install playwright test tests/e2e/auth.spec.ts. Affected stack: node harness/verify.mjs --frontend; npm.cmd run build after E2E.",
+          "scope": "Same 12-path AUTH-001 fingerprint as V1.",
+          "summary": "PASS. Four focused login component tests and 18 focused browser scenarios passed. Full frontend lint, 26 unit/component tests, strict typecheck, production build, and 30 Chromium scenarios passed across desktop/tablet/mobile; EN/VI/ES login navigation, keyboard focus, safe errors, and axe checks are covered."
+        },
+        {
+          "requirement_id": "AUTH-001-V4",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T18:35:19.8548006+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2681f8c29755df9de70aa26910eb09c37ea228673e4d999831031746b002c432",
+          "cwd": ".",
+          "procedure": "Focused security review traced Google-to-Spring validation, callback/session binding, local identity ownership, lifecycle checks, role assignment, fixed-origin redirects, frontend cookie forwarding, provider-token disposal, and negative-test fidelity through the real security chain.",
+          "scope": "Same 12-path AUTH-001 fingerprint as V1.",
+          "summary": "PASS. One medium-risk token-retention gap found during review was fixed: the success handler now deletes the Spring authorized-client record, while tests confirm neither session serialization nor authorized-client storage retains provider tokens. The app origin accepts only pathless HTTP(S) origins, redirects are fixed, secrets remain server-side, provider claims cannot assign roles, and no mock principal substitutes for protocol verification. No confirmed finding remains."
+        }
+      ],
+      "blocked_reason": null,
       "existing_implementation": []
     },
     {
@@ -359,7 +432,7 @@
       "name": "User Registration and Identity Linking",
       "description": "Create or resolve local users from verified external identity and explicitly prevent unsafe automatic account linking.",
       "priority": "P0",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "DATA-001"
       ],
@@ -418,7 +491,44 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "AUTH-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T18:17:55.9816887+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c2c5cb1b346b6aac8799a47d2f45942192ecdba66317952a93c00c97e7ff9654",
+          "cwd": ".",
+          "command": "Focused H2: BE\\mvnw.cmd -o -B -ntp -Dtest=UserIdentityResolverIntegrationTests test; focused disposable PostgreSQL 17.11: same command with explicit TEST_DB_*; affected backend: node harness/verify.mjs --backend --allow-test-migrations",
+          "scope": "AUTH-002 resolver/domain/repository changes and integration test; SHA-256 over 9 sorted relative paths as UTF-8 path + NUL + raw bytes + NUL, excluding tracking artifacts and the completed DATA-001 baseline. PostgreSQL fixture tenglish-auth-002-20261023181601-5a37ed72 used loopback port 50777 and tmpfs storage, then was identity-checked and removed.",
+          "summary": "PASS. Focused PostgreSQL ran 6/6 tests: first and returning resolution share one UUID, concurrent first login produced one user and identity, the losing unique-conflict transaction rolled back, and recovery reloaded the winner in a fresh transaction. The affected H2 backend suite ran 33 tests with 0 failures/errors and two expected PostgreSQL-only skips."
+        },
+        {
+          "requirement_id": "AUTH-002-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T18:17:55.9816887+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c2c5cb1b346b6aac8799a47d2f45942192ecdba66317952a93c00c97e7ff9654",
+          "cwd": ".",
+          "command": "BE\\mvnw.cmd -o -B -ntp -Dtest=UserIdentityResolverIntegrationTests test against fixed H2 and disposable PostgreSQL 17.11",
+          "scope": "Same 9-path AUTH-002 fingerprint as V1.",
+          "summary": "PASS. Tests cover changed, reused, and missing email; same-email different subjects; exact canonical provider/issuer rejection; disabled and deleting users; provider-supplied ADMIN/SUPERUSER fields; and the sole server-owned default USER role."
+        },
+        {
+          "requirement_id": "AUTH-002-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T18:17:55.9816887+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c2c5cb1b346b6aac8799a47d2f45942192ecdba66317952a93c00c97e7ff9654",
+          "cwd": ".",
+          "procedure": "Reviewed the AUTH-002 identity resolver, repository query, principal/role boundary, lifecycle checks, integration tests, and approved authentication/security policy for implicit linking, ownership conflicts, reauthentication, intent binding, and last-identity unlinking.",
+          "scope": "Same 9-path AUTH-002 fingerprint as V1.",
+          "summary": "PASS. Resolution uses only provider + canonical issuer + case-sensitive subject and never queries by email; no linking or unlinking endpoint/path exists. Documented future linking requires an authenticated user, recent reauthentication, CSRF, fresh state/nonce bound to linking intent, ownership-conflict rejection, and preservation of the last usable identity. Roles are server-owned and inactive accounts are rejected. Focused security review found no confirmed defect; actual OIDC protocol verification and construction of this verified input remain AUTH-001 scope."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": []
     },
@@ -427,7 +537,7 @@
       "name": "Session Management",
       "description": "Persist bounded application sessions with secure cookies, expiry, CSRF-aware logout, and reliable invalidation.",
       "priority": "P0",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "AUTH-001"
       ],
@@ -498,7 +608,56 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "AUTH-003-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T18:45:22.0648647+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "e8e05c703ee705fec188dcfb0df009cc3bc6ceef319cc6fbc4578fddb3df991a",
+          "cwd": ".",
+          "command": "Focused H2/PostgreSQL: BE\\mvnw.cmd -o -B -ntp -Dtest=AdminOidcProtocolTests test; affected backend: node harness/verify.mjs --backend --allow-test-migrations",
+          "scope": "AUTH-003 session policy/configuration, revocation service, security-chain test extensions, logout cache clearing, and browser session fixtures; SHA-256 over 12 sorted relative paths as UTF-8 path + NUL + raw bytes + NUL. PostgreSQL fixture tenglish-auth-003-20261023184050-758bb825 used loopback port 52496 and tmpfs storage, then was identity-checked and removed.",
+          "summary": "PASS. Controlled H2 and PostgreSQL session suites passed 3/3, proving JDBC persistence across backend restart, controlled absolute expiry, idle expiry, account-wide revocation across two sessions, and immediate rejection of disabled/deleting accounts. The final backend suite passed 35 tests with 0 failures/errors and two expected PostgreSQL-only skips."
+        },
+        {
+          "requirement_id": "AUTH-003-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T18:45:22.0648647+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "e8e05c703ee705fec188dcfb0df009cc3bc6ceef319cc6fbc4578fddb3df991a",
+          "cwd": ".",
+          "command": "Same focused H2/PostgreSQL protocol commands as V1.",
+          "scope": "Same 12-path AUTH-003 fingerprint as V1.",
+          "summary": "PASS. Tests prove session-ID rotation; production __Host-tenglish-session Secure, HttpOnly, host-only, Path=/, SameSite=Lax, 30-day bounded Max-Age; missing/invalid CSRF rejection; fresh tokens after authentication/logout; POST logout invalidation and cookie expiry; and denial of stale-cookie replay."
+        },
+        {
+          "requirement_id": "AUTH-003-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T18:45:22.0648647+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "e8e05c703ee705fec188dcfb0df009cc3bc6ceef319cc6fbc4578fddb3df991a",
+          "cwd": "FE",
+          "command": "Focused: npm.cmd test -- --run tests/unit/logout-button.test.tsx; npx.cmd --no-install playwright test tests/e2e/auth.spec.ts. Affected stack: node harness/verify.mjs --frontend; npm.cmd run build after E2E.",
+          "scope": "Same 12-path AUTH-003 fingerprint as V1.",
+          "summary": "PASS. Logout obtains a fresh no-store CSRF token and clears all React Query data before navigation. Twenty-one focused and 33 full Chromium scenarios passed across desktop/tablet/mobile, including persistent-session page restart, account switch, and expired-session fail-closed behavior. Full frontend lint, 27 unit/component tests, strict typecheck, and production build passed."
+        },
+        {
+          "requirement_id": "AUTH-003-V4",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T18:45:22.0648647+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "e8e05c703ee705fec188dcfb0df009cc3bc6ceef319cc6fbc4578fddb3df991a",
+          "cwd": ".",
+          "procedure": "Focused security review traced browser/session, CSRF/logout, JDBC serialization, expiry, revocation, lifecycle, cookie, and frontend cache boundaries; reviewed the previously approved additive V4 Spring Session migration plan and unchanged V4 schema.",
+          "scope": "Same 12-path AUTH-003 fingerprint as V1.",
+          "summary": "PASS. Confirmed seven-day server idle and thirty-day absolute/cookie policy, Flyway-owned V4 with independent schema initialization disabled, UUID principal-index revocation, minimal serialized principal, and no provider-token retention. Production cookie is host-only and __Host-prefixed; CSRF remains enabled. No confirmed security defect remains and no migration change was required."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": []
     },
@@ -507,7 +666,7 @@
       "name": "Protected Routes and APIs",
       "description": "Enforce verified sessions and owner-scoped access at both navigation and backend boundaries.",
       "priority": "P0",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "AUTH-003"
       ],
@@ -578,7 +737,56 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "AUTH-004-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T18:52:48+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c822fff71bb1c080b863d66c36c26d5e62166698a793e223016a71349200e226",
+          "cwd": ".",
+          "command": "Focused H2: BE\\mvnw.cmd -q '-Dtest=TEnglishApiApplicationTests,AdminOidcProtocolTests' test; final focused repeat: BE\\mvnw.cmd -q '-Dtest=AdminOidcProtocolTests' test.",
+          "scope": "AUTH-004 backend API/security tests. SHA-256 over four sorted test/fixture paths as UTF-8 path + NUL + raw bytes + NUL.",
+          "summary": "PASS. Fifteen focused tests covered anonymous and expired 401 Problem Details/no-store, session-authenticated admin and learner profiles, denied role/path 403 Problem Details/no-store, missing and forged CSRF, public IPA routes, and client-supplied X-User-ID/X-User-Role being ignored. Final protocol suite passed 3/3."
+        },
+        {
+          "requirement_id": "AUTH-004-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T18:52:48+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c822fff71bb1c080b863d66c36c26d5e62166698a793e223016a71349200e226",
+          "cwd": ".",
+          "command": "rg --files BE/src/main/java; rg -n '@(Get|Post|Put|Patch|Delete)Mapping' BE/src/main/java.",
+          "scope": "AUTH-004 owns no private mutable resources; relevant implementation files unchanged.",
+          "summary": "PASS (not applicable). The only private API is read-only GET /api/v1/me; no owner-addressable CRUD resources or mutation DTOs were added. Two-user CRUD/mass-assignment tests therefore have no resource to exercise and remain required in each later personal-data feature."
+        },
+        {
+          "requirement_id": "AUTH-004-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T18:52:48+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c822fff71bb1c080b863d66c36c26d5e62166698a793e223016a71349200e226",
+          "cwd": "FE",
+          "command": "npm.cmd run test:e2e -- tests/e2e/auth.spec.ts; npx.cmd eslint tests/e2e/auth.spec.ts tests/e2e/server.mjs --max-warnings=0.",
+          "scope": "AUTH-004 browser/fixture tests. SHA-256 over four sorted test/fixture paths as UTF-8 path + NUL + raw bytes + NUL.",
+          "summary": "PASS. All 21 desktop/tablet/mobile browser scenarios passed, including unauthenticated private-route redirect, private response no-store, session persistence, account switch with old account content absent, and expiry fail-closed. The fixture verified SSR targeted only configured BACKEND_URL and forwarded no identity/role/Authorization headers."
+        },
+        {
+          "requirement_id": "AUTH-004-V4",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T18:52:48+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c822fff71bb1c080b863d66c36c26d5e62166698a793e223016a71349200e226",
+          "cwd": ".",
+          "procedure": "Reviewed SecurityConfig route authorization and error handlers, SessionPolicyFilter, AdminProfileController principal resolution/no-store, frontend private route dynamic rendering, and server-only BACKEND_URL cookie forwarding with redirect=manual.",
+          "scope": "AUTH-004 authorization and credential-forwarding review; no product source changes required.",
+          "summary": "PASS. Private routes fail closed through Spring; local user identity and role are taken from the verified security context, and no private mutation endpoints exist. SSR forwards only the request cookie to the configured backend, disallows redirects, and uses no-store. No confirmed security defect remains."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": []
     },
@@ -587,7 +795,7 @@
       "name": "User Profile",
       "description": "Display and safely edit allowed local profile preferences without changing external identity or privilege.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "AUTH-004"
       ],
@@ -643,7 +851,44 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "USER-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T19:16:58+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "feab2c157cdf425eb0a773f068bae4c711adf4f6868cdfdc27fd688d84b2c2f8",
+          "cwd": ".",
+          "command": "node harness/verify.mjs --backend --allow-test-migrations; focused: BE\\mvnw.cmd -q '-Dtest=AdminOidcProtocolTests#updatesOnlyAuthenticatedUsersPreferencesAndRejectsForgedProfileFields' test.",
+          "scope": "USER-001 profile API, preference persistence, avatar policy, and two-account protocol coverage; SHA-256 over 15 sorted feature source/test paths as UTF-8 path + NUL + raw bytes + NUL. No schema/migration change.",
+          "summary": "PASS. Full backend H2 verification passed 36 tests with 0 failures/errors and two expected PostgreSQL-only skips. Controlled-OIDC profile coverage verifies profile fields, null timezone, safe avatar filtering, same-email separate identities, owner-only preference update, forged owner/role/email/provider-subject rejection, invalid language/IANA timezone rejection, missing CSRF denial, admin write denial, and no foreign nested read/delete route."
+        },
+        {
+          "requirement_id": "USER-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T19:16:58+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "feab2c157cdf425eb0a773f068bae4c711adf4f6868cdfdc27fd688d84b2c2f8",
+          "cwd": "FE",
+          "command": "node harness/verify.mjs --frontend; follow-up after the targeted avatar lint fix: npm.cmd run lint.",
+          "scope": "USER-001 component/browser UI, locale behavior, and save interactions. Same 15-path feature fingerprint as V1.",
+          "summary": "PASS. Frontend suite passed 30 unit tests, strict typecheck, production build, and 39 desktop/tablet/mobile browser scenarios. Follow-up repository ESLint passed with zero warnings. Profile tests cover account details/avatar fallback, safe text rendering, fresh CSRF and exact preference-only PATCH, locale persistence, invalid-server-response handling, unauthenticated redirect, and save UX."
+        },
+        {
+          "requirement_id": "USER-001-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T19:16:58+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "feab2c157cdf425eb0a773f068bae4c711adf4f6868cdfdc27fd688d84b2c2f8",
+          "cwd": ".",
+          "procedure": "Focused security review read docs/security-guidelines.md and traced Spring Security/CSRF, authenticated LocalUserPrincipal -> AccountProfileService owner lookup, strict PATCH field allowlist, UserIdentityResolver provider+issuer+subject lookup, server-side cache headers, React rendering, and avatar validation/rendering.",
+          "scope": "USER-001 personal profile and identity separation only; no live provider, production data, or external avatar fetch was used.",
+          "summary": "PASS. No confirmed security finding. Email/identity/role/owner are read-only and rejected in PATCH; account resolution remains provider+canonical issuer+subject, not email. Profile output is escaped by React; avatar URLs are emitted/rendered only for HTTPS googleusercontent.com hosts with no referrer, and are not fetched by Next on the server. Private reads/writes are no-store and updates remain CSRF-protected."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": []
     },
@@ -652,7 +897,7 @@
       "name": "Learning Content Foundations",
       "description": "Define stable lesson/exercise/vocabulary references and versioned content contracts needed by personal learning data.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "FOUNDATION-001"
       ],
@@ -707,7 +952,44 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "CONTENT-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T19:54:36+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "5bda7fab8d04dd3f7dca75f6058f27dbdaf263e3eeef585aa3e2b8de447f06e3",
+          "cwd": ".",
+          "procedure": "Reviewed the approved CONTENT-001 migration/compatibility/recovery plan, database model, API surface, audio-rights boundary, answer/grading and resume contracts, locale fallback, and deterministic fixture scope; performed a focused content security review against the repository security guidelines.",
+          "scope": "SHA-256 over 16 sorted CONTENT-001 implementation, test, fixture, migration-plan, database-design, API-contract, and security-guideline paths.",
+          "summary": "Stable content keys and versions, draft/published/archived policy, exact lesson-version exercise references, EN/VI/ES requested→EN→VI→ES fallback, bounded version-1 answer/grading/resume contracts, and all-or-nothing rights metadata are documented. No content endpoint, HTML rendering, or server-side audio URL fetch was added; future content delivery must safely encode authored text. No audio is seeded; V6 is additive, IPA routes/DTO/seeds remain unchanged, and production migration/deployment are excluded. V1/V2 hashes remain 53ebfc920a90732b858c17d579601095146fb9a0094ef3875fda432f822ae064 and 9e2319b44c5abd04596fbb1645c5b3e17eaa4037977fdfff4c83552484c861b9."
+        },
+        {
+          "requirement_id": "CONTENT-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T19:51:51+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a9120db43db721a009e9dc352faa7c760273dfc1838ac5090aa911d4248040d8",
+          "cwd": "BE",
+          "command": ".\\mvnw.cmd -o -B -ntp verify",
+          "scope": "SHA-256 over 12 sorted CONTENT-001 implementation, test, and fixture paths; newly created loopback-only PostgreSQL 17.11 container cbdc9967297bd85dc67848a5b32573c421a7a14abd53a10b4bbda7aeb15aad36, image sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24; separate fresh, upgrade, and failure test databases; container removed after verification.",
+          "summary": "Full PostgreSQL backend verify passed 41/41. Fresh V1–V6 migration and separate V1–V5→V6 upgrade passed; six IPA rows and all columns were unchanged, admin/session tables remained, repeat validate/migrate executed zero migrations, and the failing V7 probe left no table/history row. All PostgreSQL content constraints and IPA API compatibility tests passed."
+        },
+        {
+          "requirement_id": "CONTENT-001-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T19:51:51+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a9120db43db721a009e9dc352faa7c760273dfc1838ac5090aa911d4248040d8",
+          "cwd": "BE",
+          "command": ".\\mvnw.cmd -o -B -ntp verify; node harness/verify.mjs --backend --allow-test-migrations",
+          "scope": "SHA-256 over 12 sorted CONTENT-001 implementation, test, and fixture paths; full backend verification on PostgreSQL 17.11 and fixed disposable H2.",
+          "summary": "Deterministic content fixture loaded successfully with Spanish translation absent; fallback selected English for Spanish requests, selected requested Vietnamese when present, and returned empty when no translation existed. Malformed mixed-shape answer, unsupported schema version, invalid resume step/index, empty grading answers, unsupported locale, and invalid database constraints were rejected. Full backend suite passed 41/41 on PostgreSQL; guarded H2 suite passed 41 with two PostgreSQL-only tests skipped."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": []
     },
@@ -716,7 +998,7 @@
       "name": "Lesson Progress Tracking",
       "description": "Persist and resume authenticated users' lesson progress with safe completion and concurrent updates.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "AUTH-004",
         "CONTENT-001"
@@ -776,7 +1058,44 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "PROGRESS-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T20:52:39+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "fa80c115ae7c51fa4c6d35a9b4294373bc15b9a4d182079e9a5a440f50441752",
+          "cwd": "BE",
+          "command": ".\\mvnw.cmd -B -ntp '-Dlogging.level.root=ERROR' '-Dtest=LearningProgressApiIntegrationTests,LearningProgressConcurrencyIntegrationTests,ProgressMigrationIntegrationTests,PostgresMigrationVerificationTests' test; node harness/verify.mjs --backend --allow-test-migrations",
+          "scope": "PROGRESS-001 backend persistence/API/concurrency/migration checks; fingerprint over 30 sorted implementation, integration-test, and API/migration-plan paths across BE, FE, and docs, excluding tracking and generated files. PostgreSQL 17.11 used three new loopback-only tmpfs databases in disposable container progress001-pg-20261023; exact container removed after verification.",
+          "summary": "PASS. PostgreSQL targeted slice 10/10: save/resume, completion invariants, idempotent replay/409 refetch, concurrent version arbitration, owner/lesson constraints and cascade, V6→V7 upgrade/revalidation with unchanged six IPA rows, and transactional failed-V8 DDL rollback. Guarded full H2 backend verification: 49 tests, 0 failures/errors, 2 PostgreSQL-only skips."
+        },
+        {
+          "requirement_id": "PROGRESS-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T20:52:39+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "fa80c115ae7c51fa4c6d35a9b4294373bc15b9a4d182079e9a5a440f50441752",
+          "cwd": "BE",
+          "command": ".\\mvnw.cmd -B -ntp '-Dlogging.level.root=ERROR' '-Dtest=LearningProgressApiIntegrationTests,LearningProgressConcurrencyIntegrationTests,ProgressMigrationIntegrationTests,PostgresMigrationVerificationTests' test; node harness/verify.mjs --backend --allow-test-migrations",
+          "scope": "PROGRESS-001 API authorization, validation, and schema negative tests; same 30-path fingerprint and isolated database boundary as V1.",
+          "summary": "PASS on PostgreSQL 17.11 and H2. Real Spring security-chain tests cover anonymous 401/no-store, two-user list/read isolation, foreign update with forged owner rejected, unchanged User B record, no delete route (405), invalid lesson/resume/locale rejection, missing CSRF (403), and response owner-field omission."
+        },
+        {
+          "requirement_id": "PROGRESS-001-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T20:52:39+07:00",
+          "revision": "775aa0df7a79fd4eae9226c9338f85c312582834",
+          "working_tree": "dirty",
+          "diff_fingerprint": "fa80c115ae7c51fa4c6d35a9b4294373bc15b9a4d182079e9a5a440f50441752",
+          "cwd": ".",
+          "command": "node harness/verify.mjs --frontend",
+          "scope": "PROGRESS-001 page, translations, shared mobile language control, component/unit/browser tests; same 30-path fingerprint as V1, excluding tracking and generated files.",
+          "summary": "PASS: ESLint, all 36 unit tests, strict TypeScript typecheck, production build, and all 51 Playwright scenarios across desktop/tablet/mobile. Progress scenarios cover checkpoint restoration by keyboard, completion, EN/VI/ES, loading/error/retry/empty/unauthenticated states, and mobile viewport overflow."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": []
     },

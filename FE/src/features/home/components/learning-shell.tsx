@@ -8,9 +8,11 @@ import { Preferences } from "@/components/preferences";
 import type { AdminProfile } from "@/features/auth/types";
 import { featureGroups, learningSections } from "../navigation";
 import { ProfileMenu } from "./profile-menu";
+import { useLocale } from "@/i18n/locale-provider";
 
 export function LearningShell({ profile, children }: { profile: AdminProfile; children: React.ReactNode }) {
   const pathname = usePathname(); const [mobileOpen, setMobileOpen] = useState(false); const [featuresOpen, setFeaturesOpen] = useState(false);
+  const { t } = useLocale();
   return <div className="learning-app">
     <header className="learning-header">
       <Link href="/home" className="learning-logo"><span>T</span><strong>T-English</strong></Link>
@@ -18,7 +20,7 @@ export function LearningShell({ profile, children }: { profile: AdminProfile; ch
         <div className="features-menu"><button type="button" onClick={() => setFeaturesOpen(value => !value)} aria-expanded={featuresOpen}><Grid2X2 size={17} />Features<ChevronDown size={14} /></button>
           {featuresOpen && <div className="features-popover">{featureGroups.map(group => <div key={group.title}><strong>{group.title}</strong>{group.items.map(item => <Link key={item.slug} href={`/home/${item.slug}`} onClick={() => setFeaturesOpen(false)}><item.icon size={16} />{item.label}</Link>)}</div>)}</div>}
         </div>
-        <Link href="/home/history"><Clock3 size={17} />History</Link><Preferences /><ProfileMenu profile={profile} />
+        <Link href="/home/history"><Clock3 size={17} />{t.progressNav}</Link><Preferences /><ProfileMenu profile={profile} />
         <button className="mobile-menu-button" type="button" aria-label="Mở điều hướng học tập" onClick={() => setMobileOpen(value => !value)}>{mobileOpen ? <X /> : <Menu />}</button>
       </nav>
     </header>

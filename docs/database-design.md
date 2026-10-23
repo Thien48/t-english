@@ -1,6 +1,6 @@
 # PostgreSQL logical design
 
-This is a proposed model, not migration SQL. Only `ipa_sounds` exists today, with BIGINT identity IDs and six seed records in V1/V2. Preserve those migrations and IDs. New account/learning tables use UUIDs; a later approved content migration can normalize the IPA examples/translations without silently breaking the current DTO.
+This is the logical model across completed and future slices. V1/V2 create `ipa_sounds` with BIGINT IDs and six seed records; preserve that API/data unchanged. V5 adds account tables and V6 adds the versioned content tables described below. Remaining personal-learning tables are future features. The existing IPA examples/translations are not normalized by V6.
 
 ## Entities and integrity
 
@@ -10,9 +10,9 @@ All listed ownership FKs are non-null. Use named constraints. Index referencing 
 | --- | --- |
 | `users` | UUID PK; nullable contact email and provider display/avatar metadata; preferred_language constrained to en/vi/es; validated IANA timezone; account status (active/deleting/disabled); created_at/updated_at timestamptz. Email is not unique identity. Validate display/avatar length and URL policy at the API boundary. |
 | `user_identities` | UUID PK; user_id FK; provider, issuer, provider_subject, created_at; UNIQUE(provider, issuer, provider_subject), case-sensitive subject; index user_id. Initial policy permits only one identity per provider per user via UNIQUE(user_id, provider); changing that policy needs review. |
-| `lessons` | UUID PK, stable content key + version unique, publication/archive status. Lesson translations keyed by lesson_id + locale. Final content representation belongs to CONTENT-001. |
-| `exercises` | UUID PK, lesson_id FK, stable key + version, exercise kind and validated versioned answer/grading schema. Translations keyed by exercise_id + locale. Keep referenced published versions immutable. |
-| `vocabulary` | UUID PK, stable lexeme/sense/content key; examples/reference audio metadata as required. Translations keyed by vocabulary_id + locale. Same spelling may have multiple senses; do not force global word uniqueness. |
+| `lessons` | UUID PK, stable content key + immutable version, publication/archive state, and versioned resume schema. Lesson translations keyed by lesson_id + locale. CONTENT-001 finalizes this model in [its migration plan](migrations/0003-content-001-learning-foundations.md). |
+| `exercises` | UUID PK, exact lesson-version FK, stable key + version, exercise kind, and versioned answer/grading schema. Translations keyed by exercise_id + locale. Keep referenced published versions immutable. |
+| `vocabulary` | UUID PK, stable content/sense key + version, headword, and optional rights-reviewed reference-audio metadata. Translations keyed by vocabulary_id + locale. Same spelling may have multiple senses; do not force global word uniqueness. |
 | `learning_progress` | UUID PK; user_id + lesson_id FKs and UNIQUE(user_id, lesson_id); status (not_started/in_progress/completed), numeric percentage CHECK 0..100, versioned resume position, optimistic lock version, last_accessed_at/completed_at. Completed requires 100 and completed_at; non-completed has no completed_at. Server checks that resume position belongs to the lesson. |
 | `exercise_attempts` | UUID PK; user_id/exercise_id FKs; bounded validated submitted_answer JSONB, server-generated score CHECK 0..100 (nullable while awaiting evaluation), grading status/version, submitted_at; idempotency_key + request hash; UNIQUE(user_id, idempotency_key). Preserve original answer/result or explicitly version later regrading. |
 | `learning_activity_days` | Composite PK(user_id, learning_date); effective timezone at qualification, first_qualified_at. One credit per day. Only accepted server-side qualifying transactions may create rows; never accept a client-provided learning date. |

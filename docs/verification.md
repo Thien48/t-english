@@ -24,6 +24,18 @@ Run from the repository root unless the table specifies another directory. FE to
 
 On Linux/macOS use `npm` in place of `npm.cmd`. The root runner selects the platform-specific executable. The default runner returns nonzero on invalid state/metadata/references/inputs; selected application command failures also return nonzero. It prints explicit skipped checks. A green harness result is not full application verification.
 
+## Verification ladder
+
+Use the narrowest level that can catch the current mistake, and keep command output summarized unless exact failure lines are needed.
+
+| Level | When | Frontend | Backend |
+| --- | --- | --- | --- |
+| 1: edit loop | After a relevant change | Target one Vitest file (`npm.cmd test -- <file>`); run `npm.cmd run typecheck` for TypeScript/API-shape changes | Target one class (`.\mvnw.cmd -B -ntp -Dtest=<Class> test`) only when its database prerequisites are approved |
+| 2: feature handoff | Before claiming feature criteria | Lint plus affected unit/browser scenarios; add build when routing, rendering, or bundling is affected | Affected unit/integration/security tests, including required negative cases |
+| 3: commit/merge | Final verification of the affected stack | `node harness/verify.mjs --frontend` | Approved disposable PostgreSQL checks plus the guarded backend command when required |
+
+Level 3 does not authorize migrations, production services, live credentials, or unrelated-stack verification. Feature criteria and STRICT rules can require broader checks earlier.
+
 During harness setup **do not run either backend command**, create migration SQL, start the Spring application, or start Compose. These paths run existing migrations. Passing `--allow-test-migrations` records deliberate selection, not user authorization; the approved test plan must already exist. The runner rejects inherited external `TEST_DB_URL` and Spring/JVM/Maven configuration overrides and replaces database credentials with a fixed H2 fixture. It does not accept arbitrary database URLs. Recheck test source and Maven configuration before future execution; a wrapper cannot sandbox arbitrary test code.
 
 The existing PostgreSQL CI job provisions `tenglish_test` in a disposable service and supplies only fixture credentials. Preserve that test coverage. H2 passing is not evidence of PostgreSQL locking/constraint behavior. Any new local PostgreSQL plan must name a newly created disposable database/container, confirm its resolved target, and avoid production/inherited credentials. No CI execution was triggered during harness authoring.

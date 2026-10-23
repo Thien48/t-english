@@ -1,0 +1,188 @@
+.panel {
+  width: min(100%, 820px);
+  margin: 0 auto;
+}
+
+.heading {
+  margin-bottom: 24px;
+}
+
+.heading h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+}
+
+.heading > p:last-child,
+.message {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.message {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.list {
+  display: grid;
+  gap: 14px;
+}
+
+.card {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 7px 22px rgba(28, 55, 46, .04);
+}
+
+.cardHeader,
+.meterLabel {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.cardHeader h2 {
+  margin: 5px 0 0;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  flex: none;
+  padding: 6px 9px;
+  border-radius: 99px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.completed {
+  background: #e9f8ef;
+  color: #27714b;
+}
+
+.in_progress,
+.not_started {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+.meter {
+  margin-top: 18px;
+}
+
+.meterLabel {
+  align-items: center;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.meterLabel strong {
+  color: var(--text);
+}
+
+.meter progress {
+  display: block;
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 99px;
+  accent-color: var(--accent);
+}
+
+.meter progress::-webkit-progress-bar {
+  border-radius: 99px;
+  background: var(--line);
+}
+
+.meter progress::-webkit-progress-value {
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 9px 13px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: var(--accent);
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primaryButton {
+  background: var(--accent);
+  color: white;
+}
+
+.secondaryButton {
+  background: var(--surface);
+}
+
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  outline-offset: 3px;
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
+.checkpoint,
+.feedback {
+  margin: 15px 0 0;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: var(--soft);
+  color: var(--text);
+  font-size: .86rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.feedback {
+  color: var(--accent);
+}
+
+.error {
+  color: #a33;
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 17px;
+  }
+
+  .cardHeader {
+    flex-direction: column;
+  }
+
+  .actions > button,
+  .actions > a {
+    flex: 1 1 auto;
+  }
+}

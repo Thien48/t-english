@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { ThemeProvider } from "next-themes";
 import { describe, expect, it } from "vitest";
 import { LoginPanel } from "@/features/auth/components/login-panel";
@@ -17,5 +17,25 @@ describe("LoginPanel", () => {
   it("announces unauthorized accounts without leaking provider details", () => {
     renderPanel("unauthorized");
     expect(screen.getByRole("alert")).toHaveTextContent("chưa được cấp quyền quản trị");
+  });
+
+  it("shows safe cancellation and persistence errors", () => {
+    const { rerender } = render(<ThemeProvider attribute="class"><LocaleProvider>
+      <LoginPanel error="canceled" />
+    </LocaleProvider></ThemeProvider>);
+    expect(screen.getByRole("alert")).toHaveTextContent("hủy đăng nhập Google");
+    rerender(<ThemeProvider attribute="class"><LocaleProvider>
+      <LoginPanel error="persistence" />
+    </LocaleProvider></ThemeProvider>);
+    expect(screen.getByRole("alert")).toHaveTextContent("phiên đăng nhập an toàn");
+  });
+
+  it("offers the login action in Vietnamese, English, and Spanish", () => {
+    renderPanel();
+    const language = screen.getByRole("combobox");
+    fireEvent.change(language, { target: { value: "en" } });
+    expect(screen.getByRole("link", { name: "Continue with Google" })).toBeVisible();
+    fireEvent.change(language, { target: { value: "es" } });
+    expect(screen.getByRole("link", { name: "Continuar con Google" })).toBeVisible();
   });
 });

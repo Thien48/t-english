@@ -1,12 +1,19 @@
 import { test as base, expect } from "@playwright/test";
 import { sounds } from "../fixtures/ipa";
+import type { ProgressItem, ProgressPage } from "@/features/progress/types";
 
 type CatalogFixture = {
   mode: "success" | "empty" | "unavailable";
   requests: string[];
 };
 
-export const test = base.extend<{ catalog: CatalogFixture }>({
+type ProgressFixture = {
+  mode: "success" | "empty" | "unavailable" | "unauthenticated";
+  items: ProgressItem[];
+  requests: Array<{ method: string; path: string; body?: unknown }>;
+};
+
+export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFixture }>({
   catalog: [async ({ context, baseURL }, provide) => {
     const catalog: CatalogFixture = { mode: "success", requests: [] };
     const unexpected: string[] = [];
@@ -28,10 +35,74 @@ export const test = base.extend<{ catalog: CatalogFixture }>({
         unexpected.push(`${request.method()} ${url.pathname}`);
         await route.abort("blockedbyclient");
       } else {
-        await route.continue();
+        await route.fallback();
       }
     });
     await provide(catalog);
+    expect(unexpected, "Unexpected external or unmocked API traffic").toEqual([]);
+  }, { auto: true }],
+  progress: [async ({ context, baseURL }, provide) => {
+    const progress: ProgressFixture = {
+      mode: "success",
+      items: [{
+        id: "progress-fixture-1",
+        lessonId: "00000000-0000-0000-0000-000000000123",
+        contentKey: "lesson.short-i",
+        title: "Short i",
+        status: "in_progress",
+        percentage: 45,
+        resumePosition: { schemaVersion: 1, stepKey: "practice.sound-2", itemIndex: 1 },
+        version: 3,
+        lastAccessedAt: "2026-10-23T12:00:00Z",
+        completedAt: null,
+      }],
+      requests: [],
+    };
+    const unexpected: string[] = [];
+    await context.route("**/*", async route => {
+      const request = route.request();
+      const url = new URL(request.url());
+      if (url.origin !== baseURL) {
+        unexpected.push(`${request.method()} ${url.origin}${url.pathname}`);
+        await route.abort("blockedbyclient");
+      } else if (url.pathname === "/api/v1/me/progress" && request.method() === "GET") {
+        progress.requests.push({ method: request.method(), path: url.pathname + url.search });
+        if (progress.mode === "unauthenticated") {
+          await route.fulfill({ status: 401, json: { title: "Authentication required", status: 401 }, headers: { "Cache-Control": "no-store" } });
+        } else if (progress.mode === "unavailable") {
+          await route.fulfill({ status: 503, json: { title: "Unavailable" }, headers: { "Cache-Control": "no-store" } });
+        } else {
+          const title = url.searchParams.get("locale") === "vi" ? "Âm i ngắn"
+            : url.searchParams.get("locale") === "es" ? "i corta" : "Short i";
+          const items = progress.mode === "empty" ? [] : progress.items.map(item => ({ ...item, title }));
+          const response: ProgressPage = { items, page: 0, size: 50, hasMore: false };
+          await route.fulfill({ status: 200, json: response, headers: { "Cache-Control": "no-store" } });
+        }
+      } else if (url.pathname === "/api/v1/auth/csrf" && request.method() === "GET") {
+        await route.fulfill({ status: 200, json: { token: "fixture-csrf", headerName: "X-XSRF-TOKEN" }, headers: { "Cache-Control": "no-store" } });
+      } else if (url.pathname.startsWith("/api/v1/me/progress/") && request.method() === "PUT") {
+        const body = request.postDataJSON() as { expectedVersion?: number; percentage?: number; resumePosition?: unknown };
+        progress.requests.push({ method: request.method(), path: url.pathname, body });
+        const existing = progress.items.find(item => item.lessonId === url.pathname.split("/").at(-1));
+        if (!existing || body.expectedVersion !== existing.version) {
+          await route.fulfill({ status: 409, json: { title: "Learning progress conflict", currentVersion: existing?.version ?? 0 }, headers: { "Cache-Control": "no-store" } });
+        } else {
+          const updated: ProgressItem = {
+            ...existing,
+            status: "completed",
+            percentage: 100,
+            resumePosition: null,
+            version: existing.version + 1,
+            completedAt: "2026-10-23T12:01:00Z",
+          };
+          progress.items = progress.items.map(item => item.id === existing.id ? updated : item);
+          await route.fulfill({ status: 200, json: { ...updated, title: "Short i" }, headers: { "Cache-Control": "no-store" } });
+        }
+      } else {
+        await route.fallback();
+      }
+    });
+    await provide(progress);
     expect(unexpected, "Unexpected external or unmocked API traffic").toEqual([]);
   }, { auto: true }],
 });

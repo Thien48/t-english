@@ -1,0 +1,4 @@
+{
+  "answer": {"schemaVersion": 1, "type": "CHOICE", "choiceId": "choice-a", "text": "unexpected"},
+  "resume": {"schemaVersion": 1, "stepKey": "../../another-lesson", "itemIndex": -1}
+}

@@ -1,0 +1,10 @@
+server:
+  servlet:
+    session:
+      cookie:
+        name: __Host-tenglish-session
+        secure: true
+        http-only: true
+        same-site: lax
+        path: /
+        max-age: 30d
