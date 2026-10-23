@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/i18n/locale-provider";
 import styles from "./progress-panel.module.css";
-import type { CsrfResponse, ProgressItem, ProgressPage } from "../types";
+import type { CsrfResponse, ProgressItem, ProgressPage, StreakSummary } from "../types";
+import { ExerciseHistory } from "./exercise-history";
 
 type LoadResult = {
   locale: string;
@@ -12,10 +13,18 @@ type LoadResult = {
   items: ProgressItem[];
 };
 
+type StreakLoadResult = {
+  locale: string;
+  status: "loading" | "ready" | "error" | "unauthenticated";
+  summary?: StreakSummary;
+};
+
 export function ProgressPanel() {
   const { locale, t } = useLocale();
   const [attempt, setAttempt] = useState(0);
+  const [streakAttempt, setStreakAttempt] = useState(0);
   const [loaded, setLoaded] = useState<LoadResult | null>(null);
+  const [streakLoaded, setStreakLoaded] = useState<StreakLoadResult | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [savingId, setSavingId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ kind: "saved" | "conflict" | "error"; lessonId: string } | null>(null);
@@ -55,7 +64,43 @@ export function ProgressPanel() {
     };
   }, [locale, attempt]);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    let active = true;
+
+    async function loadStreak() {
+      try {
+        const response = await fetch("/api/v1/me/streak", {
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { Accept: "application/json" },
+          signal: controller.signal,
+        });
+        if (!active) return;
+        if (response.status === 401) {
+          setStreakLoaded({ locale, status: "unauthenticated" });
+          return;
+        }
+        if (!response.ok) {
+          setStreakLoaded({ locale, status: "error" });
+          return;
+        }
+        const summary = await response.json() as StreakSummary;
+        if (active) setStreakLoaded({ locale, status: "ready", summary });
+      } catch {
+        if (active && !controller.signal.aborted) setStreakLoaded({ locale, status: "error" });
+      }
+    }
+
+    void loadStreak();
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [locale, streakAttempt]);
+
   const result = loaded?.locale === locale ? loaded : null;
+  const streakResult = streakLoaded?.locale === locale ? streakLoaded : null;
 
   async function markComplete(item: ProgressItem) {
     setSavingId(item.id);
@@ -122,6 +167,34 @@ export function ProgressPanel() {
       <p>{t.progressDescription}</p>
     </header>
 
+    {result?.status !== "unauthenticated" && <section className={styles.streakCard}
+      aria-labelledby="streak-title" aria-busy={!streakResult || streakResult.status === "loading"}>
+      <div>
+        <p className="eyebrow">{t.streakEyebrow}</p>
+        <h2 id="streak-title">{t.streakTitle}</h2>
+        {!streakResult || streakResult.status === "loading"
+          ? <p className={styles.streakMessage} role="status">{t.streakLoading}</p>
+          : streakResult.status === "error"
+            ? <div className={styles.streakMessage} role="alert">
+              <p>{t.streakLoadFailed}</p>
+              <button className={styles.secondaryButton} type="button"
+                onClick={() => setStreakAttempt(value => value + 1)}>{t.progressRetry}</button>
+            </div>
+            : streakResult.status === "unauthenticated"
+              ? <p className={styles.streakMessage} role="alert">{t.progressUnauthenticated} <Link href="/login">{t.login}</Link></p>
+              : <>
+                <dl className={styles.streakStats}>
+                  <div><dt>{t.streakCurrent}</dt><dd><strong>{streakResult.summary?.currentStreak ?? 0}</strong><span>{t.streakDays}</span></dd></div>
+                  <div><dt>{t.streakLongest}</dt><dd><strong>{streakResult.summary?.longestStreak ?? 0}</strong><span>{t.streakDays}</span></dd></div>
+                </dl>
+                {streakResult.summary?.timezoneSelected && streakResult.summary.timezone
+                  ? <><p className={styles.streakTimezone}>{t.streakTimezone}: <code>{streakResult.summary.timezone}</code></p>
+                    <p className={styles.streakMessage}>{t.streakTimezonePolicy}</p></>
+                  : <p className={styles.streakMessage}>{t.streakTimezoneMissing} <Link href="/home/profile">{t.streakSetTimezone}</Link></p>}
+              </>}
+      </div>
+    </section>}
+
     {!result && <p className={styles.message} role="status">{t.progressLoading}</p>}
     {result?.status === "error" && <div className={styles.message} role="alert">
       <p>{t.progressLoadFailed}</p>
@@ -168,5 +241,6 @@ export function ProgressPanel() {
         </article>;
       })}
     </div>}
+    {result?.status === "ready" && <ExerciseHistory />}
   </section>;
 }

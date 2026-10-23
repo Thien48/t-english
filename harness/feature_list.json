@@ -106,27 +106,98 @@
       "description": "Enroll one explicitly configured Google administrator, create a bounded Spring session, show a protected identity overview, and support CSRF-safe logout.",
       "priority": "P0",
       "status": "completed",
-      "dependencies": ["FOUNDATION-001"],
+      "dependencies": [
+        "FOUNDATION-001"
+      ],
       "acceptance_criteria": [
-        { "id": "ADMIN-001-AC1", "description": "Use Spring OIDC with PKCE and verified issuer/subject identity; permit one explicitly configured initial administrator and deny other accounts." },
-        { "id": "ADMIN-001-AC2", "description": "Persist the singleton administrator and bounded JDBC session through approved additive Flyway migrations without modifying IPA data." },
-        { "id": "ADMIN-001-AC3", "description": "Expose a no-store protected profile, reject anonymous access, enforce active-account and absolute/idle expiry, and provide CSRF-safe logout." },
-        { "id": "ADMIN-001-AC4", "description": "Provide accessible EN/VI/ES login, safe error states, and a responsive protected overview without browser-stored provider tokens." }
+        {
+          "id": "ADMIN-001-AC1",
+          "description": "Use Spring OIDC with PKCE and verified issuer/subject identity; permit one explicitly configured initial administrator and deny other accounts."
+        },
+        {
+          "id": "ADMIN-001-AC2",
+          "description": "Persist the singleton administrator and bounded JDBC session through approved additive Flyway migrations without modifying IPA data."
+        },
+        {
+          "id": "ADMIN-001-AC3",
+          "description": "Expose a no-store protected profile, reject anonymous access, enforce active-account and absolute/idle expiry, and provide CSRF-safe logout."
+        },
+        {
+          "id": "ADMIN-001-AC4",
+          "description": "Provide accessible EN/VI/ES login, safe error states, and a responsive protected overview without browser-stored provider tokens."
+        }
       ],
       "verification_requirements": [
-        { "id": "ADMIN-001-V1", "description": "Run backend migration, enrollment, authorization, CSRF, session, logout, and controlled OIDC protocol checks on disposable PostgreSQL.", "kind": "automated", "required": true, "criteria": ["ADMIN-001-AC1", "ADMIN-001-AC2", "ADMIN-001-AC3"] },
-        { "id": "ADMIN-001-V2", "description": "Run frontend lint, unit, typecheck, build, and browser checks for login/errors/protected overview across supported viewports and locales.", "kind": "automated", "required": true, "criteria": ["ADMIN-001-AC4"] },
-        { "id": "ADMIN-001-V3", "description": "Review secret/token/session/cookie/cache/redirect handling and the approved migration and recovery boundaries.", "kind": "review", "required": true, "criteria": ["ADMIN-001-AC1", "ADMIN-001-AC2", "ADMIN-001-AC3", "ADMIN-001-AC4"] }
+        {
+          "id": "ADMIN-001-V1",
+          "description": "Run backend migration, enrollment, authorization, CSRF, session, logout, and controlled OIDC protocol checks on disposable PostgreSQL.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ADMIN-001-AC1",
+            "ADMIN-001-AC2",
+            "ADMIN-001-AC3"
+          ]
+        },
+        {
+          "id": "ADMIN-001-V2",
+          "description": "Run frontend lint, unit, typecheck, build, and browser checks for login/errors/protected overview across supported viewports and locales.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ADMIN-001-AC4"
+          ]
+        },
+        {
+          "id": "ADMIN-001-V3",
+          "description": "Review secret/token/session/cookie/cache/redirect handling and the approved migration and recovery boundaries.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "ADMIN-001-AC1",
+            "ADMIN-001-AC2",
+            "ADMIN-001-AC3",
+            "ADMIN-001-AC4"
+          ]
+        }
       ],
       "verification_evidence": [
         {
-          "requirement_id": "ADMIN-001-V1", "outcome": "skipped", "checked_at": "2026-10-22T20:19:53.8023363+07:00", "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4", "working_tree": "dirty", "diff_fingerprint": "90003b4333ba0fea5124cf34bf1fcf45d34c87e752c421c481261e3a034c29c9", "cwd": ".", "command": "BE PostgreSQL fixture: .\\mvnw.cmd -B -ntp verify; H2: node harness/verify.mjs --backend --allow-test-migrations; PostgreSQL schema/constraint queries", "scope": "ADMIN-001 backend and frontend product/test files; SHA-256 over 32 sorted relative paths and raw content, excluding tracking documents.", "summary": "PostgreSQL 17.11 applied V1-V4, preserved six IPA rows, exposed all named admin constraints, rolled back a singleton conflict, and 14 backend tests passed; H2 V1-V4 and the same 14 tests also passed.", "reason": "Required controlled-provider end-to-end OIDC claim/state/nonce/signature/audience/expiry/replay checks plus authenticated session rotation/restart/absolute-expiry/logout replay coverage are not yet implemented, so the bundled requirement cannot pass."
+          "requirement_id": "ADMIN-001-V1",
+          "outcome": "skipped",
+          "checked_at": "2026-10-22T20:19:53.8023363+07:00",
+          "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "90003b4333ba0fea5124cf34bf1fcf45d34c87e752c421c481261e3a034c29c9",
+          "cwd": ".",
+          "command": "BE PostgreSQL fixture: .\\mvnw.cmd -B -ntp verify; H2: node harness/verify.mjs --backend --allow-test-migrations; PostgreSQL schema/constraint queries",
+          "scope": "ADMIN-001 backend and frontend product/test files; SHA-256 over 32 sorted relative paths and raw content, excluding tracking documents.",
+          "summary": "PostgreSQL 17.11 applied V1-V4, preserved six IPA rows, exposed all named admin constraints, rolled back a singleton conflict, and 14 backend tests passed; H2 V1-V4 and the same 14 tests also passed.",
+          "reason": "Required controlled-provider end-to-end OIDC claim/state/nonce/signature/audience/expiry/replay checks plus authenticated session rotation/restart/absolute-expiry/logout replay coverage are not yet implemented, so the bundled requirement cannot pass."
         },
         {
-          "requirement_id": "ADMIN-001-V2", "outcome": "pass", "checked_at": "2026-10-22T20:19:53.8023363+07:00", "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4", "working_tree": "dirty", "diff_fingerprint": "90003b4333ba0fea5124cf34bf1fcf45d34c87e752c421c481261e3a034c29c9", "cwd": "FE", "command": "npm.cmd run lint; npm.cmd test; npm.cmd run typecheck; npm.cmd run build; npm.cmd run test:e2e", "scope": "ADMIN-001 backend and frontend product/test files; SHA-256 over 32 sorted relative paths and raw content, excluding tracking documents.", "summary": "Lint passed, 16 unit/component tests passed, strict typecheck and production build passed, and 18 Chromium scenarios passed across desktop/tablet/mobile including login keyboard access, safe unauthorized errors, axe checks, locale/theme, and existing public behavior. Authenticated admin SSR remains covered only by implementation review, not a browser session fixture."
+          "requirement_id": "ADMIN-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-22T20:19:53.8023363+07:00",
+          "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "90003b4333ba0fea5124cf34bf1fcf45d34c87e752c421c481261e3a034c29c9",
+          "cwd": "FE",
+          "command": "npm.cmd run lint; npm.cmd test; npm.cmd run typecheck; npm.cmd run build; npm.cmd run test:e2e",
+          "scope": "ADMIN-001 backend and frontend product/test files; SHA-256 over 32 sorted relative paths and raw content, excluding tracking documents.",
+          "summary": "Lint passed, 16 unit/component tests passed, strict typecheck and production build passed, and 18 Chromium scenarios passed across desktop/tablet/mobile including login keyboard access, safe unauthorized errors, axe checks, locale/theme, and existing public behavior. Authenticated admin SSR remains covered only by implementation review, not a browser session fixture."
         },
         {
-          "requirement_id": "ADMIN-001-V3", "outcome": "pass", "checked_at": "2026-10-22T20:19:53.8023363+07:00", "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4", "working_tree": "dirty", "diff_fingerprint": "90003b4333ba0fea5124cf34bf1fcf45d34c87e752c421c481261e3a034c29c9", "cwd": ".", "procedure": "Reviewed approved ADR/migration plan, Spring Security configuration, minimal serialized principal, fixed public/backend origins, no-store profile fetch, CSRF logout, environment examples, migrations, official Spring Session JDBC 4.1.1 PostgreSQL schema, and disposable fixture lifecycle.", "scope": "ADMIN-001 backend and frontend product/test files; SHA-256 over 32 sorted relative paths and raw content, excluding tracking documents.", "summary": "No Google secret/token is exposed to Next public variables or persisted in the custom principal. Redirects use a configured validated origin, private responses/fetches are no-store, sessions are JDBC-backed with 30-minute idle and 8-hour absolute limits, and the owned PostgreSQL container was identity-checked and removed. Production rollout and live Google activation were not performed."
+          "requirement_id": "ADMIN-001-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-22T20:19:53.8023363+07:00",
+          "revision": "fd95f7a520d64cd0037442431e7e2998714ea3e4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "90003b4333ba0fea5124cf34bf1fcf45d34c87e752c421c481261e3a034c29c9",
+          "cwd": ".",
+          "procedure": "Reviewed approved ADR/migration plan, Spring Security configuration, minimal serialized principal, fixed public/backend origins, no-store profile fetch, CSRF logout, environment examples, migrations, official Spring Session JDBC 4.1.1 PostgreSQL schema, and disposable fixture lifecycle.",
+          "scope": "ADMIN-001 backend and frontend product/test files; SHA-256 over 32 sorted relative paths and raw content, excluding tracking documents.",
+          "summary": "No Google secret/token is exposed to Next public variables or persisted in the custom principal. Redirects use a configured validated origin, private responses/fetches are no-store, sessions are JDBC-backed with 30-minute idle and 8-hour absolute limits, and the owned PostgreSQL container was identity-checked and removed. Production rollout and live Google activation were not performed."
         },
         {
           "requirement_id": "ADMIN-001-V2",
@@ -1104,7 +1175,7 @@
       "name": "Exercise History",
       "description": "Store immutable user attempts and server-generated results with safe retries and paginated personal history.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "PROGRESS-001"
       ],
@@ -1163,7 +1234,44 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "PROGRESS-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T23:10:30+07:00",
+          "revision": "8830f9203b5f940cd734247f8c1a68f9075cf613",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2ef2607d06640edba8b5c790229a1a1ff9367c0efd6b70de26f88f66d9976693",
+          "cwd": "BE",
+          "command": ".\\mvnw.cmd targeted tests on fixed H2 and disposable PostgreSQL 17.11; node harness/verify.mjs --backend --allow-test-migrations",
+          "scope": "PROGRESS-002 migration, grading, idempotency, history, atomic progress, concurrency and rollback; fingerprint over 23 implementation/test paths excluding tracking/generated output. Two loopback-only labeled tmpfs PostgreSQL fixtures were identity-checked and removed.",
+          "summary": "PASS. Scoring, bounded deterministic history, retries/conflicts, timestamps, real duplicate concurrency, transaction rollback, V7 to V8 upgrade/revalidation, and failed-V9 DDL rollback passed on PostgreSQL 17.11. Full H2 backend passed 53 tests with two expected PostgreSQL-only skips."
+        },
+        {
+          "requirement_id": "PROGRESS-002-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T23:10:30+07:00",
+          "revision": "8830f9203b5f940cd734247f8c1a68f9075cf613",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2ef2607d06640edba8b5c790229a1a1ff9367c0efd6b70de26f88f66d9976693",
+          "cwd": "BE",
+          "command": ".\\mvnw.cmd -Dtest=ExerciseAttemptApiIntegrationTests test on H2 and disposable PostgreSQL 17.11",
+          "scope": "PROGRESS-002 owner isolation and immutable API negatives; same fingerprint/database boundary as V1.",
+          "summary": "PASS. Anonymous access, missing CSRF, owner/score injection, cross-user reads, malformed answers, oversized pages, and PUT/DELETE were rejected; responses omit owner data."
+        },
+        {
+          "requirement_id": "PROGRESS-002-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T23:10:30+07:00",
+          "revision": "8830f9203b5f940cd734247f8c1a68f9075cf613",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2ef2607d06640edba8b5c790229a1a1ff9367c0efd6b70de26f88f66d9976693",
+          "cwd": "FE",
+          "command": "npm run lint; npm test; npm run typecheck; npm run build; Playwright progress/history scenarios",
+          "scope": "PROGRESS-002 localized history UI and pagination/state coverage; same fingerprint as V1.",
+          "summary": "PASS. ESLint, 39 unit tests, typecheck, build, 42 unaffected browser scenarios, and all 12 progress/history scenarios across desktop/tablet/mobile, covering results, pagination, locales, empty/error/auth states."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": []
     },
@@ -1172,7 +1280,7 @@
       "name": "Learning Streak",
       "description": "Calculate reproducible user streaks from qualifying days with explicit timezone and concurrency rules.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "PROGRESS-002",
         "USER-001"
@@ -1242,7 +1350,56 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "PROGRESS-003-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T23:48:08+07:00",
+          "revision": "8830f9203b5f940cd734247f8c1a68f9075cf613",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a46e799ceb97b0baeef6f92de3c04b2170770e713892ae5ca47d6bb72bf36e08",
+          "cwd": ".",
+          "scope": "PROGRESS-003 implementation, tests and policy docs; SHA-256 over 26 sorted relative source/test/doc paths as UTF-8 path + NUL + raw bytes + NUL, excluding Harness tracking and generated output. Some shared files retain preserved PROGRESS-002 edits.",
+          "command": "Focused LearningStreakApiIntegrationTests and LearningStreakConcurrencyIntegrationTests on H2 and disposable PostgreSQL 17.11; full BE verify on H2.",
+          "summary": "PASS. Controlled-clock coverage verified first/same/consecutive/gapped days, local midnight without a job, spring and fall DST, leap day, expiry, active/expired timezone changes, and unset timezone. Full H2 backend passed 64 tests with 0 failures/errors and 2 expected PostgreSQL-only skips."
+        },
+        {
+          "requirement_id": "PROGRESS-003-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T23:48:08+07:00",
+          "revision": "8830f9203b5f940cd734247f8c1a68f9075cf613",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a46e799ceb97b0baeef6f92de3c04b2170770e713892ae5ca47d6bb72bf36e08",
+          "cwd": ".",
+          "scope": "PROGRESS-003 implementation, tests and policy docs; SHA-256 over 26 sorted relative source/test/doc paths as UTF-8 path + NUL + raw bytes + NUL, excluding Harness tracking and generated output. Some shared files retain preserved PROGRESS-002 edits.",
+          "command": "Focused LearningStreakApiIntegrationTests, LearningStreakConcurrencyIntegrationTests, ProgressMigrationIntegrationTests, PostgresMigrationVerificationTests, and ExerciseAttemptConcurrencyIntegrationTests on disposable PostgreSQL 17.11.",
+          "summary": "PASS, 17/17. Duplicate and concurrent same-day activity credited once; next-day activity serialized into a two-day run; source-event rollback, cache reconciliation, migration upgrade, and transactional migration rollback passed."
+        },
+        {
+          "requirement_id": "PROGRESS-003-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T23:48:08+07:00",
+          "revision": "8830f9203b5f940cd734247f8c1a68f9075cf613",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a46e799ceb97b0baeef6f92de3c04b2170770e713892ae5ca47d6bb72bf36e08",
+          "cwd": ".",
+          "scope": "PROGRESS-003 implementation, tests and policy docs; SHA-256 over 26 sorted relative source/test/doc paths as UTF-8 path + NUL + raw bytes + NUL, excluding Harness tracking and generated output. Some shared files retain preserved PROGRESS-002 edits.",
+          "command": "Focused streak API integration suite on disposable PostgreSQL 17.11.",
+          "summary": "PASS. User A could not read or affect User B; forged owner/date/timezone/qualification query and body fields did not grant credit; no streak mutation route exists. Authenticated principal supplies the owner, reads are no-store, and source writes remain CSRF-protected. Focused security review found no confirmed issue."
+        },
+        {
+          "requirement_id": "PROGRESS-003-V4",
+          "outcome": "pass",
+          "checked_at": "2026-10-23T23:48:08+07:00",
+          "revision": "8830f9203b5f940cd734247f8c1a68f9075cf613",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a46e799ceb97b0baeef6f92de3c04b2170770e713892ae5ca47d6bb72bf36e08",
+          "cwd": ".",
+          "scope": "PROGRESS-003 implementation, tests and policy docs; SHA-256 over 26 sorted relative source/test/doc paths as UTF-8 path + NUL + raw bytes + NUL, excluding Harness tracking and generated output. Some shared files retain preserved PROGRESS-002 edits.",
+          "procedure": "Compared the confirmed policy and rendered progress dashboard against the fixed America/New_York timeline with activity on March 7, 8, and 9, 2026: on March 11 the expected display is current 0, longest 3, with the frozen timezone shown. Checked the unset-timezone state and profile link. Playwright rendered and asserted the sample across desktop, tablet, and mobile.",
+          "summary": "PASS. The dashboard shows the expected expired current streak, preserved longest streak, timezone policy, and timezone setup path; the values agree with the controlled-clock API scenario."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": []
     },

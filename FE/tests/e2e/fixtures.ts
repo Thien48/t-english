@@ -1,6 +1,6 @@
 import { test as base, expect } from "@playwright/test";
 import { sounds } from "../fixtures/ipa";
-import type { ProgressItem, ProgressPage } from "@/features/progress/types";
+import type { ExerciseAttempt, ExerciseAttemptPage, ProgressItem, ProgressPage, StreakSummary } from "@/features/progress/types";
 
 type CatalogFixture = {
   mode: "success" | "empty" | "unavailable";
@@ -10,6 +10,7 @@ type CatalogFixture = {
 type ProgressFixture = {
   mode: "success" | "empty" | "unavailable" | "unauthenticated";
   items: ProgressItem[];
+  attempts: ExerciseAttempt[];
   requests: Array<{ method: string; path: string; body?: unknown }>;
 };
 
@@ -56,6 +57,9 @@ export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFix
         lastAccessedAt: "2026-10-23T12:00:00Z",
         completedAt: null,
       }],
+      attempts: [{ id: "attempt-fixture-1", exerciseId: "00000000-0000-0000-0000-000000000456",
+        contentKey: "exercise.short-i", exerciseVersion: 1, prompt: "Choose the short i sound", score: 100,
+        gradingStatus: "GRADED", submittedAt: "2026-10-23T12:00:00Z" }],
       requests: [],
     };
     const unexpected: string[] = [];
@@ -76,6 +80,35 @@ export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFix
             : url.searchParams.get("locale") === "es" ? "i corta" : "Short i";
           const items = progress.mode === "empty" ? [] : progress.items.map(item => ({ ...item, title }));
           const response: ProgressPage = { items, page: 0, size: 50, hasMore: false };
+          await route.fulfill({ status: 200, json: response, headers: { "Cache-Control": "no-store" } });
+        }
+      } else if (url.pathname === "/api/v1/me/exercise-attempts" && request.method() === "GET") {
+        progress.requests.push({ method: request.method(), path: url.pathname + url.search });
+        if (progress.mode === "unauthenticated") {
+          await route.fulfill({ status: 401, json: { title: "Authentication required" }, headers: { "Cache-Control": "no-store" } });
+        } else if (progress.mode === "unavailable") {
+          await route.fulfill({ status: 503, json: { title: "Unavailable" }, headers: { "Cache-Control": "no-store" } });
+        } else {
+          const locale = url.searchParams.get("locale");
+          const items = progress.mode === "empty" ? [] : progress.attempts.map(item => ({ ...item,
+            prompt: locale === "vi" ? "Chọn âm i ngắn" : locale === "es" ? "Elige el sonido i corto" : item.prompt }));
+          const response: ExerciseAttemptPage = { items, page: 0, size: 10, hasMore: false };
+          await route.fulfill({ status: 200, json: response, headers: { "Cache-Control": "no-store" } });
+        }
+      } else if (url.pathname === "/api/v1/me/streak" && request.method() === "GET") {
+        progress.requests.push({ method: request.method(), path: url.pathname });
+        if (progress.mode === "unauthenticated") {
+          await route.fulfill({ status: 401, json: { title: "Authentication required" }, headers: { "Cache-Control": "no-store" } });
+        } else if (progress.mode === "unavailable") {
+          await route.fulfill({ status: 503, json: { title: "Unavailable" }, headers: { "Cache-Control": "no-store" } });
+        } else {
+          const response: StreakSummary = {
+            currentStreak: 0,
+            longestStreak: progress.mode === "empty" ? 0 : 3,
+            lastLearningDate: progress.mode === "empty" ? null : "2026-03-09",
+            timezone: "America/New_York",
+            timezoneSelected: true,
+          };
           await route.fulfill({ status: 200, json: response, headers: { "Cache-Control": "no-store" } });
         }
       } else if (url.pathname === "/api/v1/auth/csrf" && request.method() === "GET") {

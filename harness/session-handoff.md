@@ -1,7 +1,8 @@
 # Current handoff
 
-- Date: 2026-10-23 (Asia/Bangkok). Branch `main`, HEAD `775aa0df7a79fd4eae9226c9338f85c312582834`. Worktree is dirty with earlier DATA/AUTH/USER/CONTENT changes plus PROGRESS-001; no commit, push, deploy, or production migration was performed.
-- Authorized scope completed: `PROGRESS-001` STRICT, approved additive V7 and disposable verification only. See [PROGRESS-001 migration plan](../docs/migrations/0004-progress-001-learning-progress.md).
-- Added owner-scoped progress GET/PUT APIs, versioned resume validation, optimistic completion updates, and EN/VI/ES checkpoint UI. The existing course placeholders remain; no lesson player was added.
-- Verification: PASS PostgreSQL 17.11 targeted slice (10/10), V6→V7 repeatable upgrade, preserved IPA rows, and failed-V8 rollback on a removed loopback/tmpfs container; PASS guarded H2 backend (49 tests, zero failures/errors, two PostgreSQL-only skips); PASS full FE harness (lint, 36 unit tests, typecheck, build, 51 desktop/tablet/mobile browser tests); PASS focused security review and `git diff --check`.
-- Harness records PROGRESS-001 V1–V3 passing and status `completed`. No confirmed security finding. Next: start a fresh session for the next eligible feature under new authorization.
+- Date: 2026-10-23 (Asia/Bangkok). Branch `main`, HEAD `8830f9203b5f940cd734247f8c1a68f9075cf613`.
+- PROGRESS-003 Learning Streak is completed; PROGRESS-002 and USER-001 dependencies are completed. V1–V4 current evidence is in `harness/feature_list.json`.
+- PASS full H2 backend verify (64 tests, two expected PostgreSQL-only skips) and focused PostgreSQL 17.11 streak/migration/concurrency suite (17/17). PASS FE lint, 40 unit tests, typecheck, build, and full Playwright suite (51/51). `git diff --check` passes.
+- Focused security review found no confirmed issue. The disposable PostgreSQL test container was removed. No production/staging migration, deployment, commit, or push occurred.
+- `node harness/verify.mjs` still reports only the preserved local `.agents/skills/implement-feature/SKILL.md` frontmatter defect. Preserve that local edit and the existing dirty PROGRESS-002 work.
+- Next: start a fresh session for the next eligible feature; do not extend this scope.

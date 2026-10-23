@@ -27,12 +27,14 @@ public class LearningProgressService {
     private final JdbcTemplate jdbc;
     private final ObjectMapper mapper;
     private final Clock clock;
+    private final LearningStreakService streaks;
     private final String jsonParameter;
 
-    public LearningProgressService(JdbcTemplate jdbc, ObjectMapper mapper, Clock clock) {
+    public LearningProgressService(JdbcTemplate jdbc, ObjectMapper mapper, Clock clock, LearningStreakService streaks) {
         this.jdbc = jdbc;
         this.mapper = mapper;
         this.clock = clock;
+        this.streaks = streaks;
         this.jsonParameter = jdbc.execute((org.springframework.jdbc.core.ConnectionCallback<String>) connection ->
                 "H2".equalsIgnoreCase(connection.getMetaData().getDatabaseProductName())
                         ? "? FORMAT JSON" : "CAST(? AS JSONB)");
@@ -89,6 +91,7 @@ public class LearningProgressService {
                     """.formatted(jsonParameter),
                     UUID.randomUUID(), userId, lessonIdValue, status, update.percentage(),
                     serialize(update.resumePosition()), Timestamp.from(now), timestamp(completedAt));
+            if ("completed".equals(status)) streaks.qualify(userId, now);
             return get(userId, lessonId, "en");
         }
 
@@ -111,6 +114,7 @@ public class LearningProgressService {
                 status, update.percentage(), serialize(update.resumePosition()), Timestamp.from(now),
                 timestamp(completedAt), userId, lessonIdValue, current.version());
         if (updated != 1) throw new ProgressConflictException(current.version());
+        if ("completed".equals(status)) streaks.qualify(userId, now);
         return get(userId, lessonId, "en");
     }
 

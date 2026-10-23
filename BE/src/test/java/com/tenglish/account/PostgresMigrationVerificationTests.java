@@ -17,11 +17,11 @@ class PostgresMigrationVerificationTests {
     private static final String PASSWORD = System.getenv("TEST_DB_PASSWORD");
 
     @Test
-    void upgradesV1ThroughV6ToV7WithoutChangingExistingData() throws Exception {
+    void upgradesV1ThroughV8ToV9WithoutChangingExistingData() throws Exception {
         String url = requiredPostgresUrl("UPGRADE_DB_URL");
         String schema = "content_upgrade_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
         Flyway.configure().dataSource(url, USERNAME, PASSWORD).schemas(schema).defaultSchema(schema)
-                .target("6").load().migrate();
+                .target("8").load().migrate();
         List<String> ipaBefore = ipaRows(url, schema);
 
         var flyway = Flyway.configure().dataSource(url, USERNAME, PASSWORD).schemas(schema)
@@ -40,12 +40,22 @@ class PostgresMigrationVerificationTests {
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM exercises")).isZero();
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM vocabulary")).isZero();
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM learning_progress")).isZero();
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM exercise_attempts")).isZero();
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM learning_activity_days")).isZero();
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM learning_streaks")).isZero();
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM admin_accounts")).isZero();
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM information_schema.tables "
                     + "WHERE table_schema='" + schema + "' AND table_name IN ('spring_session','spring_session_attributes')"))
                     .isEqualTo(2);
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM flyway_schema_history "
-                    + "WHERE success AND version IS NOT NULL")).isEqualTo(7);
+                    + "WHERE success AND version IS NOT NULL")).isEqualTo(9);
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM pg_constraint c "
+                    + "JOIN pg_namespace n ON n.oid=c.connamespace "
+                    + "WHERE n.nspname='" + schema + "' AND c.conname IN "
+                    + "('pk_learning_activity_days','fk_learning_activity_days_user',"
+                    + "'ck_learning_activity_days_timezone','pk_learning_streaks','fk_learning_streaks_user',"
+                    + "'ck_learning_streaks_counts','ck_learning_streaks_timezone','ck_learning_streaks_version')"))
+                    .isEqualTo(8);
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM pg_attribute a "
                     + "JOIN pg_class t ON t.oid=a.attrelid JOIN pg_collation c ON c.oid=a.attcollation "
                     + "WHERE t.relname='user_identities' AND a.attname IN ('provider','issuer','provider_subject') "
@@ -66,8 +76,8 @@ class PostgresMigrationVerificationTests {
         try (var connection = DriverManager.getConnection(url, USERNAME, PASSWORD);
                 var statement = connection.createStatement()) {
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM information_schema.tables "
-                    + "WHERE table_schema='public' AND table_name='progress001_rollback_probe'")).isZero();
-            assertThat(singleInt(statement, "SELECT COUNT(*) FROM flyway_schema_history WHERE version='8'"))
+                    + "WHERE table_schema='public' AND table_name='progress002_rollback_probe'")).isZero();
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM flyway_schema_history WHERE version='10'"))
                     .isZero();
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM ipa_sounds")).isEqualTo(6);
         }

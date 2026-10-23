@@ -26,6 +26,37 @@ class ProgressMigrationIntegrationTests {
     }
 
     @Test
+    @Transactional
+    void createsEmptyStreakTablesAndCascadesOnlyOwnedRows() {
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM learning_activity_days", Integer.class)).isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM learning_streaks", Integer.class)).isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM flyway_schema_history WHERE version='9' AND success",
+                Integer.class)).isEqualTo(1);
+
+        UUID owner = UUID.randomUUID();
+        UUID other = UUID.randomUUID();
+        UUID period = UUID.randomUUID();
+        jdbc.update("INSERT INTO users (id, preferred_language, timezone, status, created_at, updated_at) "
+                + "VALUES (?, 'en', 'UTC', 'active', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)", owner);
+        jdbc.update("INSERT INTO users (id, preferred_language, timezone, status, created_at, updated_at) "
+                + "VALUES (?, 'en', 'UTC', 'active', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)", other);
+        jdbc.update("INSERT INTO learning_activity_days "
+                        + "(user_id,learning_date,streak_period_id,effective_timezone,first_qualified_at) "
+                        + "VALUES (?,DATE '2026-10-23',?,'UTC',CURRENT_TIMESTAMP)", owner, period);
+        jdbc.update("INSERT INTO learning_streaks "
+                        + "(user_id,current_streak,longest_streak,last_learning_date,current_period_id,streak_timezone,version) "
+                        + "VALUES (?,1,1,DATE '2026-10-23',?,'UTC',1)", owner, period);
+
+        jdbc.update("DELETE FROM users WHERE id=?", owner);
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM learning_activity_days WHERE user_id=?", Integer.class, owner))
+                .isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM learning_streaks WHERE user_id=?", Integer.class, owner))
+                .isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM users WHERE id=?", Integer.class, other)).isEqualTo(1);
+        jdbc.update("DELETE FROM users WHERE id=?", other);
+    }
+
+    @Test
     void enforcesOwnerLessonUniquenessAndCompletionInvariants() {
         UUID user = UUID.randomUUID();
         UUID lesson = UUID.randomUUID();

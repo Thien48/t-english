@@ -25,6 +25,81 @@
   background: var(--surface);
 }
 
+.streakCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+}
+
+.streakCard h2 {
+  margin: 5px 0 0;
+  font-size: 1.1rem;
+}
+
+.streakStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 0;
+}
+
+.streakStats > div {
+  display: grid;
+  min-width: 120px;
+  gap: 3px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.streakStats dt,
+.streakTimezone {
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.streakStats dd {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  color: var(--accent);
+  font-size: 1.65rem;
+  font-weight: 750;
+}
+
+.streakStats dd span {
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 500;
+}
+
+.streakTimezone {
+  margin: 13px 0 0;
+}
+
+.streakTimezone code {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.streakMessage {
+  margin: 12px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.streakMessage a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .list {
   display: grid;
   gap: 14px;
@@ -172,7 +247,22 @@
   color: #a33;
 }
 
+.history {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.history > h2 { margin-bottom: 16px; }
+.history time { display: block; margin-top: 12px; color: var(--muted); font-size: .8rem; }
+.score { flex: none; color: var(--accent); }
+.pagination { display: flex; justify-content: flex-end; gap: 9px; margin-top: 16px; }
+
 @media (max-width: 600px) {
+  .streakCard {
+    padding: 17px;
+  }
+
   .card {
     padding: 17px;
   }

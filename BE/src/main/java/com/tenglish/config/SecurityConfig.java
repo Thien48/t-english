@@ -63,6 +63,8 @@ public class SecurityConfig {
                 .permitAll()
                 .requestMatchers("/api/v1/me").authenticated()
                 .requestMatchers("/api/v1/me/progress", "/api/v1/me/progress/**").hasRole("USER")
+                .requestMatchers("/api/v1/me/exercise-attempts", "/api/v1/me/exercise-attempts/**").hasRole("USER")
+                .requestMatchers("/api/v1/me/streak").hasRole("USER")
                 .anyRequest().denyAll())
                 .csrf(csrf -> csrf.csrfTokenRepository(csrfRepository).csrfTokenRequestHandler(csrfHandler))
                 .oauth2Login(oauth -> oauth

@@ -37,7 +37,7 @@ The twelve requested feature IDs are retained. Three prerequisite records make t
 | --- | --- |
 | Hosting | One external HTTPS origin routing to FE and BE; actual domain/provider unset |
 | Session lifetime | Propose seven-day idle and thirty-day absolute limit; confirm before AUTH-003 implementation; sensitive operations require recent reauthentication |
-| Streaks | Accepted exercise submission or lesson completion; freeze streak timezone during an active streak; confirm UX before PROGRESS-003 |
+| Streaks | Confirmed for PROGRESS-003: accepted exercise submission or newly validated lesson completion; freeze streak timezone during an active streak; progress panel shows current/longest streaks and effective timezone, with profile setup prompt if unset |
 | Retention | Keep learning data while account exists; proposed removal within 30 days after deletion and backup expiry within 30 days; approve operational policy before release |
 | Recording | Browser-local recording initially; no upload/persistence without an explicit feature and consent flow |
 | Feedback | Provider, languages/accents supported, score interpretation, cost limits, and audio deletion policy undecided |

@@ -7,7 +7,16 @@ test("learner restores a checkpoint, completes it, and sees translated progress"
   await language.selectOption("en");
 
   await expect(page.getByRole("heading", { name: "Your progress" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Short i" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your learning streak" })).toBeVisible();
+  const streakSummary = page.getByRole("heading", { name: "Your learning streak" }).locator("..");
+  await expect(streakSummary.locator("dl > div").nth(0).locator("strong")).toHaveText("0");
+  await expect(streakSummary.locator("dl > div").nth(1).locator("strong")).toHaveText("3");
+  await expect(page.getByText("America/New_York", { exact: true })).toBeVisible();
+  await expect(page.getByText("This timezone stays fixed while your streak is active.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Short i", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Exercise history" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Choose the short i sound" })).toBeVisible();
+  await expect(page.getByText("Score: 100%")).toBeVisible();
   const resume = page.getByRole("button", { name: "Resume lesson" });
   await resume.focus();
   await expect(resume).toBeFocused();
@@ -18,10 +27,12 @@ test("learner restores a checkpoint, completes it, and sees translated progress"
 
   await language.selectOption("vi");
   await expect(page.getByRole("heading", { name: "Tiến độ học tập" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Âm i ngắn" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Âm i ngắn", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Chọn âm i ngắn" })).toBeVisible();
   await language.selectOption("es");
   await expect(page.getByRole("heading", { name: "Tu progreso" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "i corta" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Elige el sonido i corto" })).toBeVisible();
   await language.selectOption("en");
 
   await page.getByRole("button", { name: "Mark complete" }).click();
@@ -55,8 +66,9 @@ test("recovers from an unavailable progress API and keeps the layout within the 
   await page.getByRole("combobox").first().selectOption("en");
   await expect(page.getByText("Progress could not be loaded")).toBeVisible();
   progress.mode = "success";
-  await page.getByRole("button", { name: "Try again" }).click();
-  await expect(page.getByRole("heading", { name: "Short i" })).toBeVisible();
+  await page.getByRole("alert").filter({ hasText: "Progress could not be loaded" })
+    .getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByRole("heading", { name: "Short i", exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
