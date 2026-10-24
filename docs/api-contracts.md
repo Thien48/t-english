@@ -7,6 +7,11 @@
 | `GET /api/v1/ipa/sounds` | Public | Array of sounds ordered by id; optional `category=VOWEL` or `CONSONANT` |
 | `GET /api/v1/ipa/sounds/{id}` | Public | One sound; missing id returns 404 Problem Details |
 | `GET /actuator/health` | Public today | Health without details; readiness/liveness probes enabled |
+| `GET /api/v1/me/saved-vocabulary?page=0&size=50&locale=en` | Authenticated user | Owner-scoped localized saved vocabulary, stable order by creation time and id, bounded size 1–100, no-store |
+| `PUT /api/v1/me/saved-vocabulary/{vocabularyId}` | Authenticated user + CSRF | Idempotent save of published/archived vocabulary; 201 on creation and 204 when already saved |
+| `DELETE /api/v1/me/saved-vocabulary/{vocabularyId}` | Authenticated user + CSRF | Idempotent owner-scoped removal; always 204 for a valid UUID |
+| `POST /api/v1/me/pronunciation-feedback` | Authenticated user + CSRF + explicit consent | Ephemeral scripted `en-GB` assessment for one allowlisted audio file (max 5 MB/10 seconds); returns estimated pronunciation, accuracy, confidence, and phoneme scores; no-store |
+| `DELETE /api/v1/me/pronunciation-feedback` | Authenticated user + CSRF | Idempotent ephemeral cleanup acknowledgement; no audio or scores are persisted |
 
 Sound DTO: numeric `id`, `symbol`, `category`, `examples: string[]`, `instructions: {en, vi, es}`. Unknown category returns 400. No paging or mutation is currently implemented. Actuator `info` is also exposed by configuration; review operational exposure before production.
 
@@ -31,9 +36,6 @@ Paths below are the planned contract. Final DTO details must be reviewed with th
 | `GET /api/v1/me/exercise-attempts` | Personal paginated immutable history |
 | `POST /api/v1/me/exercise-attempts` | Exercise id + validated answer + idempotency key; score and owner determined by server |
 | `GET /api/v1/me/streak` | Effective current/longest streak, last qualifying date, and streak timezone |
-| `GET /api/v1/me/saved-vocabulary` | Personal paginated vocabulary |
-| `PUT /api/v1/me/saved-vocabulary/{vocabularyId}` | Idempotent save; 201 on first creation, 204 if already saved |
-| `DELETE /api/v1/me/saved-vocabulary/{vocabularyId}` | Idempotent owner-scoped removal; 204 even when not saved |
 
 Do not introduce owner `userId` fields into mutation DTOs. Reject protected fields, such as role/score/owner, rather than accepting mass assignment. If resource ids or nested paths are added, query them with the authenticated owner; return 404 for another user's record to avoid confirming existence.
 

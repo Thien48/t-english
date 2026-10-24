@@ -17,11 +17,11 @@ class PostgresMigrationVerificationTests {
     private static final String PASSWORD = System.getenv("TEST_DB_PASSWORD");
 
     @Test
-    void upgradesV1ThroughV8ToV9WithoutChangingExistingData() throws Exception {
+    void upgradesV1ThroughV9ToV10WithoutChangingExistingData() throws Exception {
         String url = requiredPostgresUrl("UPGRADE_DB_URL");
         String schema = "content_upgrade_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
         Flyway.configure().dataSource(url, USERNAME, PASSWORD).schemas(schema).defaultSchema(schema)
-                .target("8").load().migrate();
+                .target("9").load().migrate();
         List<String> ipaBefore = ipaRows(url, schema);
 
         var flyway = Flyway.configure().dataSource(url, USERNAME, PASSWORD).schemas(schema)
@@ -43,12 +43,13 @@ class PostgresMigrationVerificationTests {
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM exercise_attempts")).isZero();
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM learning_activity_days")).isZero();
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM learning_streaks")).isZero();
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM saved_vocabulary")).isZero();
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM admin_accounts")).isZero();
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM information_schema.tables "
                     + "WHERE table_schema='" + schema + "' AND table_name IN ('spring_session','spring_session_attributes')"))
                     .isEqualTo(2);
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM flyway_schema_history "
-                    + "WHERE success AND version IS NOT NULL")).isEqualTo(9);
+                    + "WHERE success AND version IS NOT NULL")).isEqualTo(10);
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM pg_constraint c "
                     + "JOIN pg_namespace n ON n.oid=c.connamespace "
                     + "WHERE n.nspname='" + schema + "' AND c.conname IN "
@@ -77,7 +78,7 @@ class PostgresMigrationVerificationTests {
                 var statement = connection.createStatement()) {
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM information_schema.tables "
                     + "WHERE table_schema='public' AND table_name='progress002_rollback_probe'")).isZero();
-            assertThat(singleInt(statement, "SELECT COUNT(*) FROM flyway_schema_history WHERE version='10'"))
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM flyway_schema_history WHERE version='11'"))
                     .isZero();
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM ipa_sounds")).isEqualTo(6);
         }

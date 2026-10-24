@@ -20,10 +20,52 @@ export interface IpaVideo {
   source: string;
 }
 
-export const ipaVideos: IpaVideo[] = [
-  { id: "QxQUapA-2w4", title: "Hướng dẫn đầy đủ 44 âm tiếng Anh", source: "BBC Learning English" },
-  { id: "fdRmGvmeY1U", title: "Giới thiệu series Sounds of English", source: "BBC Learning English" },
-];
+export const ipaVideoBySymbol: Record<string, IpaVideo> = {
+  "/iː/": { id: "RZmGzSb-6OM", title: "Long vowel /iː/", source: "BBC Learning English" },
+  "/ɪ/": { id: "TNFKG0yvDx4", title: "Short vowel /ɪ/", source: "BBC Learning English" },
+  "/e/ or /ɛ/": { id: "hLN1cdSTDo8", title: "Short vowel /e/", source: "BBC Learning English" },
+  "/æ/": { id: "qVhaIHk88a8", title: "Short vowel /æ/", source: "BBC Learning English" },
+  "/ʌ/": { id: "PZwKFFp7V50", title: "Short vowel /ʌ/", source: "BBC Learning English" },
+  "/ɑː/": { id: "uDHMuMQdBNw", title: "Long vowel /ɑː/", source: "BBC Learning English" },
+  "/ɒ/": { id: "MAk-XtHsyzM", title: "Short vowel /ɒ/", source: "BBC Learning English" },
+  "/ɔː/": { id: "KHllC40_u1Q", title: "Long vowel /ɔː/", source: "BBC Learning English" },
+  "/ʊ/": { id: "eJ7dM_LU9t4", title: "Short vowel /ʊ/", source: "BBC Learning English" },
+  "/uː/": { id: "mnKEGLuEzV4", title: "Long vowel /uː/", source: "BBC Learning English" },
+  "/ɜː/": { id: "zSJJWHymEPw", title: "Long vowel /ɜː/", source: "BBC Learning English" },
+  "/ə/": { id: "wg0P0oYkniE", title: "Short vowel /ə/", source: "BBC Learning English" },
+  "/eɪ/": { id: "5FMPlqlFt9g", title: "Diphthong /eɪ/", source: "BBC Learning English" },
+  "/aɪ/": { id: "Hb8COxAtl14", title: "Diphthong /aɪ/", source: "BBC Learning English" },
+  "/ɔɪ/": { id: "lFRrEI85IcM", title: "Diphthong /ɔɪ/", source: "BBC Learning English" },
+  "/əʊ/": { id: "r1BRCG0P9C8", title: "Diphthong /əʊ/", source: "BBC Learning English" },
+  "/aʊ/": { id: "9WDnVMQIaTs", title: "Diphthong /aʊ/", source: "BBC Learning English" },
+  "/ɪə/": { id: "vC0h4S0YPJc", title: "Diphthong /ɪə/", source: "BBC Learning English" },
+  "/eə/": { id: "0J7-5maJJIk", title: "Diphthong /eə/", source: "BBC Learning English" },
+  "/ʊə/": { id: "nHSqluHrD-U", title: "Diphthong /ʊə/", source: "BBC Learning English" },
+  "/f/": { id: "vE12RFyH-hY", title: "Voiceless consonant /f/", source: "BBC Learning English" },
+  "/v/": { id: "mO04G0v5a_c", title: "Voiced consonant /v/", source: "BBC Learning English" },
+  "/θ/": { id: "b4Aj3k65HSo", title: "Voiceless consonant /θ/", source: "BBC Learning English" },
+  "/ð/": { id: "tu1t3Fn5Lw8", title: "Voiced consonant /ð/", source: "BBC Learning English" },
+  "/s/": { id: "QtH3vRXmvvo", title: "Voiceless consonant /s/", source: "BBC Learning English" },
+  "/z/": { id: "o1ZvmX80t7Q", title: "Voiced consonant /z/", source: "BBC Learning English" },
+  "/ʃ/": { id: "NF92RdZC6wE", title: "Voiceless consonant /ʃ/", source: "BBC Learning English" },
+  "/ʒ/": { id: "bTxeAiBF61I", title: "Voiced consonant /ʒ/", source: "BBC Learning English" },
+  "/h/": { id: "DM_gN6imoC8", title: "Consonant /h/", source: "BBC Learning English" },
+  "/p/": { id: "AZRREr7DqqM", title: "Voiceless consonant /p/", source: "BBC Learning English" },
+  "/b/": { id: "yP7aCKO6bTE", title: "Voiced consonant /b/", source: "BBC Learning English" },
+  "/t/": { id: "0T1QYByMxrs", title: "Voiceless consonant /t/", source: "BBC Learning English" },
+  "/d/": { id: "qA5ZYC89oso", title: "Voiced consonant /d/", source: "BBC Learning English" },
+  "/k/": { id: "d1jyIpAmLe8", title: "Voiceless consonant /k/", source: "BBC Learning English" },
+  "/g/": { id: "9eAqj9EfeK0", title: "Voiced consonant /g/", source: "BBC Learning English" },
+  "/tʃ/": { id: "PykxZ5kkrjs", title: "Voiceless consonant /tʃ/", source: "BBC Learning English" },
+  "/dʒ/": { id: "0IeQmGdo7gQ", title: "Voiced consonant /dʒ/", source: "BBC Learning English" },
+  "/r/": { id: "Lxuo14hjP_8", title: "Consonant /r/", source: "BBC Learning English" },
+  "/w/": { id: "HzhPB1hXG-o", title: "Consonant /w/", source: "BBC Learning English" },
+  "/j/": { id: "_Fi9E6Yw-qg", title: "Consonant /j/", source: "BBC Learning English" },
+  "/l/": { id: "CwWLgmMk0Z0", title: "Consonant /l/", source: "BBC Learning English" },
+  "/m/": { id: "0Te4Us8Tsv8", title: "Consonant /m/", source: "BBC Learning English" },
+  "/n/": { id: "qkgucMjv4T0", title: "Consonant /n/", source: "BBC Learning English" },
+  "/ŋ/": { id: "rgWse3tloTw", title: "Consonant /ŋ/", source: "BBC Learning English" },
+};
 
 const lesson = (symbol: string, examples: [string, string, string], guide: string): IpaLesson => ({ symbol, examples, guide });
 

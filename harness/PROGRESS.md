@@ -280,3 +280,38 @@ FOUNDATION-001 is completed; AUTH-001 remains blocked by AUTH-002 and its DATA-0
 - The named disposable PostgreSQL container was stopped and removed. No production/staging database was accessed and no deployment, commit, or push occurred.
 - PROGRESS-003 V1–V4 evidence is recorded against revision `8830f9203b5f940cd734247f8c1a68f9075cf613`, dirty working tree, fingerprint `a46e799ceb97b0baeef6f92de3c04b2170770e713892ae5ca47d6bb72bf36e08` over 26 sorted feature source/test/doc paths.
 - `node harness/verify.mjs`: FAIL only at the pre-existing preserved `.agents/skills/implement-feature/SKILL.md` YAML-frontmatter check (`missing YAML frontmatter/body`). Feature verification and `git diff --check` pass; the skill file was not changed.
+
+## 2026-10-24 - PROGRESS-004 saved vocabulary
+
+- Added approved additive V10 `saved_vocabulary`, owner-scoped localized GET/PUT/DELETE APIs, uniqueness-backed idempotency, stable bounded pagination, CSRF/no-store handling, and an EN/VI/ES responsive save/list/remove UI with recoverable optimistic removal.
+- PASS disposable PostgreSQL 17.11 V10 fresh/upgrade/rollback and focused API/concurrency tests; PASS full H2 backend (67 tests, two expected PostgreSQL-only skips). The exact labeled loopback container was removed.
+- PASS frontend lint, 44 unit tests, typecheck, production build, and 57 browser tests across desktop/tablet/mobile. Focused security review found no confirmed defect; principal-derived ownership, forged-owner input, two-user isolation, CSRF, and private caching were covered.
+- `node harness/verify.mjs` remains blocked by the preserved `.agents/skills/implement-feature/SKILL.md` frontmatter defect. PROGRESS-004 V1-V3 evidence is recorded and the feature is completed; no production/staging migration, deployment, commit, or push occurred.
+
+## 2026-10-24 - IPA-001 authenticated browser verification
+
+- No dependency-eligible pending feature existed, so resumed blocked IPA-001 and added controlled authenticated `/home/ipa` browser coverage for keyboard interaction, speech success/unavailable behavior, locale, theme, WCAG A, and responsive viewport fit.
+- Fixed the shared learning grid width and exposed the existing theme control on mobile. PASS 6/6 focused IPA browser cases, frontend lint, typecheck, 44 unit tests, production build, and 63/63 full browser cases.
+- IPA-001-V2 now passes. IPA-001 remains blocked only on required V3 real-device video/audio playback and a screen-reader walkthrough; no manual result was inferred from automation.
+
+## 2026-10-24 - IPA-002 browser-local microphone recording
+
+- Recorded the user's manual PASS for IPA-001 video/audio and assistive-technology review; IPA-001 is completed and IPA-002 became eligible.
+- Added gesture-gated browser recording to each IPA practice panel with EN/VI/ES privacy guidance, start/stop/playback/re-record controls, 30-second and 5 MB bounds, capability/permission/interruption states, and track/Blob URL cleanup. Audio is never uploaded or persisted.
+- PASS 10 focused unit tests and 9 focused browser cases; PASS frontend lint, typecheck, 47 unit tests, production build, and 66 browser cases. Focused security review found no confirmed defect.
+- IPA-002-V1 passes. IPA-002 is blocked on required V2 real-device microphone, audible playback, keyboard/mobile, and network inspection.
+
+## 2026-10-24 - IPA-002 completion and IPA-003 proposal
+
+- Recorded the user's real-device PASS for microphone recording/playback and completed IPA-002.
+- Selected IPA-003 and prepared a concrete Azure AI Speech scripted `en-GB` proposal covering score meaning, baseline Speech-to-Text cost boundary, explicit consent, server-only credentials, 10-second/5 MB limits, per-user rate limits, ephemeral in-memory audio, mocked verification, rollout, and recovery.
+- IPA-003 remains blocked until the provider/privacy/cost proposal is explicitly approved. No Azure resource, paid request, live audio transfer, schema change, or product integration occurred.
+
+## 2026-10-24 - IPA-003 pronunciation feedback implementation
+
+- Recorded the user's explicit approval of the Azure AI Speech scripted `en-GB` boundary and implemented ephemeral pronunciation assessment with per-request consent, 10-second/5 MB media limits, MIME/header validation, five-per-minute user rate limiting, bounded provider timeout, CSRF/session enforcement, no-store responses, and server-only credentials. Recordings and scores are not persisted.
+- Added localized estimated-score, accuracy, phoneme detail, low-confidence, and provider-unavailable UI. Re-recording clears the prior browser Blob and result. Azure is disabled by default; ordinary verification used a deterministic fake provider and made no paid/live request.
+- PASS focused backend integration (3 tests covering score, auth/CSRF/consent, invalid/oversized media, timeout/retry, per-user limits, and deletion); PASS frontend 4 focused unit tests and 9 IPA browser tests across desktop/tablet/mobile. PASS full frontend lint, 48 unit tests, typecheck, and production build. `git diff --check` passes.
+- Focused security review found no confirmed defect after bounding multipart memory/request handling and stale rate-window cleanup. The full backend Harness runner remains blocked before Maven by the preserved `.agents/skills/implement-feature/SKILL.md` frontmatter defect; the IPA-specific backend suite passes.
+- IPA-003 V1/V2 pass. V3 is pending the user's real-microphone/manual clarity, locale/accessibility, unavailable/uncertain-output, and configured Azure reference-comparison review; feature remains blocked until that result is reported.
+- Rebuilt and restarted local BE/FE containers successfully; both health checks pass. Azure remains disabled because no non-production key/region is configured.

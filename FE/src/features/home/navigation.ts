@@ -6,7 +6,7 @@ export const learningSections = [
   { slug: "reading", label: "Reading", description: "Đọc hiểu theo ngữ cảnh", icon: BookOpen, available: false },
   { slug: "songs", label: "Songs", description: "Học tiếng Anh qua bài hát", icon: Music2, available: false },
   { slug: "ipa", label: "IPA Lab", description: "Luyện phát âm với 44 âm tiếng Anh", icon: Radio, available: true },
-  { slug: "vocabulary", label: "Vocabulary", description: "Từ vựng và ôn tập cách quãng", icon: Languages, available: false },
+  { slug: "vocabulary", label: "Vocabulary", description: "Từ vựng và ôn tập cách quãng", icon: Languages, available: true },
   { slug: "teleprompter", label: "Teleprompter", description: "Đọc theo văn bản thành tiếng", icon: ScrollText, available: false },
   { slug: "speaking", label: "Speaking Lab", description: "Độc thoại và hội thoại", icon: Mic2, available: false },
 ] as const;

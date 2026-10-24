@@ -6,6 +6,7 @@ import { ipaLessonGroups, type IpaGroupSlug, type IpaLesson } from "../lab-catal
 import type { IpaQuizScope } from "../quiz";
 import { IpaQuiz } from "./ipa-quiz";
 import { IpaVideoModal } from "./ipa-video-modal";
+import { IpaRecorder } from "./ipa-recorder";
 
 type LessonAction = "practice" | null;
 
@@ -43,6 +44,11 @@ export function IpaLab() {
   }
 
   function openAction(sound: IpaLesson) {
+    if (openLesson === sound.symbol && action === "practice") {
+      setOpenLesson(undefined);
+      setAction(null);
+      return;
+    }
     setOpenLesson(sound.symbol);
     setAction("practice");
   }
@@ -103,13 +109,14 @@ export function IpaLab() {
           <button className={isDone ? "ipa-complete done" : "ipa-complete"} type="button" onClick={() => toggleComplete(sound)}><Check size={15} /> {isDone ? "Đã hoàn thành" : "Đánh dấu hoàn thành"}</button>
           <div className="ipa-card-actions">
             <button type="button" onClick={() => setVideoLesson(sound)} aria-label={`Xem video cho âm ${sound.symbol}`}><Play size={15} /> Video</button>
-            <button type="button" onClick={() => openAction(sound)}><Mic2 size={15} /> Luyện tập</button>
+            <button type="button" onClick={() => openAction(sound)} aria-expanded={isOpen && action === "practice"} aria-controls={`ipa-recorder-panel-${group.slug}-${index}`}><Mic2 size={15} /> Thu âm</button>
             <button type="button" onClick={() => startQuiz(activeGroup)}><Brain size={15} /> Quiz</button>
           </div>
           <button className="ipa-listen" type="button" onClick={() => speak(sound)}><Volume2 size={16} /> Nghe từ mẫu</button>
 
-          {isOpen && action === "practice" && <div className="ipa-exercise" role="region" aria-label={`Hướng dẫn luyện âm ${sound.symbol}`}>
+          {isOpen && action === "practice" && <div className="ipa-exercise" id={`ipa-recorder-panel-${group.slug}-${index}`} role="region" aria-label={`Thu âm luyện âm ${sound.symbol}`}>
             <div><Headphones size={17} /><strong>Nghe – nhìn – lặp lại</strong></div><p>{sound.guide}</p><p>Đọc chậm ba lần: <b>{sound.examples.join(" · ")}</b></p>
+            <IpaRecorder symbol={sound.symbol} referenceText={sound.examples[0]} />
           </div>}
         </article>;
       })}

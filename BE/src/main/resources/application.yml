@@ -1,4 +1,9 @@
 spring:
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+      file-size-threshold: 5MB
   application:
     name: t-english-api
   datasource:
@@ -60,6 +65,12 @@ app:
     enrollment-email: ${ADMIN_ENROLLMENT_EMAIL:}
     enrollment-subject: ${ADMIN_ENROLLMENT_SUBJECT:}
   google-oauth-configured: ${GOOGLE_OAUTH_CONFIGURED:false}
+  pronunciation:
+    enabled: ${PRONUNCIATION_FEEDBACK_ENABLED:false}
+    timeout: ${PRONUNCIATION_FEEDBACK_TIMEOUT:8s}
+    azure:
+      region: ${AZURE_SPEECH_REGION:}
+      key: ${AZURE_SPEECH_KEY:}
 ---
 spring:
   config:

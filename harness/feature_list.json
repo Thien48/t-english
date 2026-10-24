@@ -1408,7 +1408,7 @@
       "name": "Saved Vocabulary",
       "description": "Provide an idempotent personal vocabulary collection with enforced ownership.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "AUTH-004",
         "CONTENT-001"
@@ -1461,7 +1461,44 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "PROGRESS-004-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-24T08:33:00+07:00",
+          "revision": "18c0ea702d75bad4f3626e8bd29222c3c46b9b29",
+          "working_tree": "dirty",
+          "diff_fingerprint": "55bd34e9d8a21f941b05d5a3ca478ba4b290495a21d841f8bd278c6b323a2849",
+          "cwd": ".",
+          "scope": "PROGRESS-004 implementation, tests, API contract and migration plan; SHA-256 over 24 sorted feature source/test/doc paths as UTF-8 path + NUL + raw bytes + NUL, excluding Harness tracking and generated output.",
+          "command": "SavedVocabularyApiIntegrationTests and PostgresMigrationVerificationTests on disposable PostgreSQL 17.11; focused and full Maven verification on H2.",
+          "summary": "PASS. V10 fresh/upgrade/rollback verification, database uniqueness, concurrent and repeated saves, idempotent removal, invalid vocabulary, bounded stable pagination, and EN/VI/ES fallback mapping passed. Full H2 backend passed 67 tests with two expected PostgreSQL-only skips."
+        },
+        {
+          "requirement_id": "PROGRESS-004-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-24T08:33:00+07:00",
+          "revision": "18c0ea702d75bad4f3626e8bd29222c3c46b9b29",
+          "working_tree": "dirty",
+          "diff_fingerprint": "55bd34e9d8a21f941b05d5a3ca478ba4b290495a21d841f8bd278c6b323a2849",
+          "cwd": ".",
+          "scope": "PROGRESS-004 implementation, tests, API contract and migration plan; SHA-256 over 24 sorted feature source/test/doc paths as UTF-8 path + NUL + raw bytes + NUL, excluding Harness tracking and generated output.",
+          "command": "SavedVocabularyApiIntegrationTests on H2 and disposable PostgreSQL 17.11.",
+          "summary": "PASS. Anonymous and missing-CSRF requests were rejected; User A could not list or delete User B data; forged owner query input did not select User B; mutations and reads derive ownership from LocalUserPrincipal. Focused security review found no confirmed defect."
+        },
+        {
+          "requirement_id": "PROGRESS-004-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-24T08:33:00+07:00",
+          "revision": "18c0ea702d75bad4f3626e8bd29222c3c46b9b29",
+          "working_tree": "dirty",
+          "diff_fingerprint": "55bd34e9d8a21f941b05d5a3ca478ba4b290495a21d841f8bd278c6b323a2849",
+          "cwd": "FE",
+          "scope": "PROGRESS-004 implementation, tests, API contract and migration plan; SHA-256 over 24 sorted feature source/test/doc paths as UTF-8 path + NUL + raw bytes + NUL, excluding Harness tracking and generated output.",
+          "command": "npm lint, test, typecheck, build, and Playwright; focused saved-vocabulary unit and browser suites.",
+          "summary": "PASS. 44 unit/component tests and 57 browser tests passed. Saved vocabulary covers keyboard save/remove, CSRF, EN/VI/ES mapping, loading/error/empty/unauthenticated states, retry, responsive desktop/tablet/mobile layouts, and rollback after failed optimistic removal."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": []
     },
@@ -1600,9 +1637,34 @@
           "scope": "Same 15-path IPA/home scope as the latest IPA-001-V1.",
           "summary": "The previous uncurated search destination is removed. The popup offers two fixed BBC Learning English videos and the quiz provides 10/20-question setup, per-answer correction, scoring, group/sound weakness analysis, detailed answer review, retry, and return navigation.",
           "reason": "Real-device video/audio playback and a screen-reader walkthrough have not been manually performed."
+        },
+        {
+          "requirement_id": "IPA-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-24T08:46:02.521+07:00",
+          "revision": "18c0ea702d75bad4f3626e8bd29222c3c46b9b29",
+          "working_tree": "dirty",
+          "diff_fingerprint": "33f7ff892c90cb839ae3d7d99204d800da2584266fe606c4979f92d6fd1c0b0d",
+          "cwd": "FE",
+          "command": "npm.cmd run test:e2e -- ipa-course.spec.ts; npm.cmd run lint; npm.cmd run typecheck; npm.cmd test -- --run; npm.cmd run build; npm.cmd run test:e2e",
+          "scope": "SHA-256 over FE/src/app/globals.css and FE/tests/e2e/ipa-course.spec.ts using sorted relative path + NUL + file bytes + NUL.",
+          "summary": "The authenticated /home/ipa route passed six focused Chromium cases across desktop, tablet, and mobile for keyboard group and speech activation, synthesized utterance content, unsupported-speech feedback, EN/VI/ES locale control, theme control, WCAG A scan, and viewport fit. Frontend lint, typecheck, 44 unit tests, production build, and all 63 browser cases also passed."
+        },
+        {
+          "requirement_id": "IPA-001-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-24T09:10:00+07:00",
+          "revision": "18c0ea702d75bad4f3626e8bd29222c3c46b9b29",
+          "working_tree": "dirty",
+          "diff_fingerprint": "33f7ff892c90cb839ae3d7d99204d800da2584266fe606c4979f92d6fd1c0b0d",
+          "cwd": "FE",
+          "procedure": "User manually reviewed IPA video/audio playback and screen-reader behavior, then explicitly reported PASS.",
+          "scope": "The same authenticated IPA UI reviewed by the latest V2 evidence.",
+          "summary": "User-reported manual PASS for required video/audio playback and assistive-technology review."
         }
       ],
-      "blocked_reason": "The direct IPA lab, curated video popup, and 10/20-question quiz are implemented. Completion is paused while the user addresses ADMIN-001; IPA-001 still needs a controlled authenticated browser fixture plus real-device playback and screen-reader verification documented by its latest V2/V3 evidence.",
+      "status": "completed",
+      "blocked_reason": null,
       "existing_implementation": [
         {
           "path": "FE/src/features/ipa/components/learning-dashboard.tsx",
@@ -1619,7 +1681,7 @@
       "name": "Microphone Recording",
       "description": "Add consent-based browser-local recording and playback with bounded resources and clear failure states.",
       "priority": "P2",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "IPA-001"
       ],
@@ -1667,7 +1729,45 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "IPA-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-24T09:15:03.399+07:00",
+          "revision": "18c0ea702d75bad4f3626e8bd29222c3c46b9b29",
+          "working_tree": "dirty",
+          "diff_fingerprint": "3b731a608db5efbbaed7389a80c827bbddad5d476975cda77ee990adde39abc1",
+          "cwd": "FE",
+          "command": "npm.cmd test -- --run tests/unit/ipa-recorder.test.tsx tests/unit/ipa-lab.test.tsx; npm.cmd run test:e2e -- ipa-course.spec.ts; npm.cmd run lint; npm.cmd run typecheck; npm.cmd test -- --run; npm.cmd run build; npm.cmd run test:e2e",
+          "scope": "SHA-256 over five sorted IPA recorder implementation and test paths, excluding tracking and generated output.",
+          "summary": "PASS 10 focused unit tests and 9 focused browser cases across desktop/tablet/mobile for gesture-gated permission, record/stop/playback, denied and unsupported states, EN/VI/ES guidance, track/URL cleanup, and no upload. PASS lint, typecheck, 47 unit tests, production build, and 66 browser cases."
+        },
+        {
+          "requirement_id": "IPA-002-V2",
+          "outcome": "skipped",
+          "checked_at": "2026-10-24T09:15:03.399+07:00",
+          "revision": "18c0ea702d75bad4f3626e8bd29222c3c46b9b29",
+          "working_tree": "dirty",
+          "diff_fingerprint": "3b731a608db5efbbaed7389a80c827bbddad5d476975cda77ee990adde39abc1",
+          "cwd": "FE",
+          "procedure": "Manual real-device microphone permission, audible playback, keyboard, mobile, and network inspection required.",
+          "scope": "Same five-path IPA-002 scope as V1.",
+          "summary": "Automated controlled-device behavior passes; no real microphone or audible playback was inferred from mocks.",
+          "reason": "A real-device manual check has not yet been reported."
+        },
+        {
+          "requirement_id": "IPA-002-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-24T09:45:00+07:00",
+          "revision": "18c0ea702d75bad4f3626e8bd29222c3c46b9b29",
+          "working_tree": "dirty",
+          "diff_fingerprint": "3c18c426718817e028c3e536846345aa5523e3ad509392462ab5d66b98da0af8",
+          "cwd": "FE",
+          "procedure": "User manually exercised the real microphone recording UI and reported that everything worked correctly.",
+          "scope": "Current five-path IPA-002 recorder scope, including the visible expand/collapse control.",
+          "summary": "User-reported PASS for real-device permission, recording, playback, and UI behavior; implementation contains no network upload path."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": []
     },
@@ -1676,7 +1776,7 @@
       "name": "Pronunciation Feedback",
       "description": "Introduce a reviewed feedback method with privacy, limits, uncertainty, and secure handling of optional uploaded recordings.",
       "priority": "P2",
-      "status": "pending",
+      "status": "blocked",
       "dependencies": [
         "IPA-002",
         "AUTH-004"
@@ -1738,8 +1838,46 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": null,
+      "verification_evidence": [
+        {
+          "requirement_id": "IPA-003-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-24T20:22:00+07:00",
+          "revision": "18c0ea702d75bad4f3626e8bd29222c3c46b9b29",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d0c6951d0628da53665972f82082027c102abefc4232e54a5f9106e69a7f9aec",
+          "cwd": ".",
+          "procedure": "Reviewed the user-approved Azure scripted en-GB policy and completed a focused security review of the implementation.",
+          "scope": "17 IPA-003 backend, frontend, test, contract, and decision paths.",
+          "summary": "PASS: explicit per-assessment consent, estimated score semantics, server-only credentials, authenticated CSRF-protected endpoint, bounded in-memory audio, no-store responses, rate/timeout controls, and no persistence; no confirmed security defect remains."
+        },
+        {
+          "requirement_id": "IPA-003-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-24T20:22:00+07:00",
+          "revision": "18c0ea702d75bad4f3626e8bd29222c3c46b9b29",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d0c6951d0628da53665972f82082027c102abefc4232e54a5f9106e69a7f9aec",
+          "cwd": ".",
+          "command": "cd BE && .\\mvnw.cmd -q -Dtest=PronunciationFeedbackApiIntegrationTests test; cd ../FE && npm test -- --run tests/unit/ipa-recorder.test.tsx; npm run test:e2e -- tests/e2e/ipa-course.spec.ts; npm run lint; npm test -- --run; npm run typecheck; npm run build; cd .. && git diff --check",
+          "scope": "Mocked score/failure/timeout/retry, auth/CSRF/consent, media type/header/size/duration, per-user rate separation, ephemeral deletion, browser unavailable state, and desktop/tablet/mobile flows.",
+          "summary": "PASS: backend 3 integration tests; frontend 4 focused unit tests, 9 focused browser tests, lint, typecheck, production build, and all 48 unit tests. No live Azure request was used. Full backend Harness runner was blocked before execution by the preserved implement-feature SKILL.md frontmatter defect."
+        },
+        {
+          "requirement_id": "IPA-003-V3",
+          "outcome": "skipped",
+          "checked_at": "2026-10-24T20:22:00+07:00",
+          "revision": "18c0ea702d75bad4f3626e8bd29222c3c46b9b29",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d0c6951d0628da53665972f82082027c102abefc4232e54a5f9106e69a7f9aec",
+          "cwd": ".",
+          "procedure": "Manual review on a real microphone and configured Azure Speech provider is required.",
+          "scope": "Consent wording, EN/VI/ES clarity, keyboard/screen-reader behavior, unavailable and low-confidence states, and reference-word comparison.",
+          "summary": "Automated responsive and accessibility-oriented flows pass; no live-provider or human interpretation result was inferred.",
+          "reason": "The required manual V3 review has not yet been reported."
+        }
+      ],
+      "blocked_reason": "Implementation and automated verification are complete; awaiting required IPA-003-V3 manual review with a real microphone and configured Azure Speech provider.",
       "existing_implementation": []
     }
   ]

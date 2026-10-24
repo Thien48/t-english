@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { IpaLab } from "@/features/ipa/components/ipa-lab";
-import { ipaLessonGroups, ipaVideos } from "@/features/ipa/lab-catalog";
+import { ipaLessonGroups, ipaVideoBySymbol } from "@/features/ipa/lab-catalog";
 import { buildQuizQuestions } from "@/features/ipa/quiz";
 
 describe("authenticated IPA course", () => {
@@ -14,16 +14,20 @@ describe("authenticated IPA course", () => {
     expect(ipaLessonGroups.flatMap(group => group.lessons)).toHaveLength(44);
   });
 
-  it("switches groups and plays two curated YouTube videos in a privacy-enhanced dialog", async () => {
+  it("maps every sound to one distinct BBC video and opens the selected sound in a privacy-enhanced dialog", async () => {
+    const lessons = ipaLessonGroups.flatMap(group => group.lessons);
+    expect(Object.keys(ipaVideoBySymbol)).toHaveLength(44);
+    expect(new Set(Object.values(ipaVideoBySymbol).map(video => video.id)).size).toBe(44);
+    expect(lessons.every(lesson => ipaVideoBySymbol[lesson.symbol]?.source === "BBC Learning English")).toBe(true);
     const user = userEvent.setup();
     render(<IpaLab />);
     await user.click(screen.getByRole("tab", { name: /Fricatives/ }));
     expect(screen.getByRole("heading", { name: "Fricatives" })).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Xem video cho âm /θ/" }));
     const dialog = screen.getByRole("dialog", { name: "Luyện âm /θ/" });
-    expect(within(dialog).getByTitle(ipaVideos[0].title)).toHaveAttribute("src", `https://www.youtube-nocookie.com/embed/${ipaVideos[0].id}?rel=0`);
-    await user.click(within(dialog).getByRole("radio", { name: new RegExp(ipaVideos[1].title) }));
-    expect(within(dialog).getByTitle(ipaVideos[1].title)).toBeVisible();
+    const video = ipaVideoBySymbol["/θ/"];
+    expect(within(dialog).getByTitle(`${video.title} — ${video.source}`)).toHaveAttribute("src", `https://www.youtube-nocookie.com/embed/${video.id}?rel=0`);
+    expect(within(dialog).getByText("Video riêng cho âm /θ/ · BBC Learning English")).toBeVisible();
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
