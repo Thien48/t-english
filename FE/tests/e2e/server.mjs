@@ -27,7 +27,7 @@ const profileServer = createServer((request, response) => {
       response.end(JSON.stringify({ title: "Unexpected credential forwarding" }));
       return;
     }
-    const account = /(?:^|;\s*)e2e_admin=([12])(?:;|$)/.exec(request.headers.cookie ?? "")?.[1];
+    const account = /(?:^|;\s*)e2e_admin=([123])(?:;|$)/.exec(request.headers.cookie ?? "")?.[1];
     const authenticated = Boolean(account);
     response.writeHead(authenticated ? 200 : 401, {
       "Content-Type": authenticated ? "application/json" : "application/problem+json",
@@ -36,7 +36,7 @@ const profileServer = createServer((request, response) => {
     response.end(authenticated
       ? JSON.stringify(account === "1"
         ? { id: "00000000-0000-0000-0000-000000000001", email: "admin@example.test", displayName: "E2E Admin", role: "ADMIN", avatarUrl: null, preferredLanguage: null, timezone: null }
-        : { id: "00000000-0000-0000-0000-000000000002", email: "learner@example.test", displayName: "E2E Learner", role: "USER", avatarUrl: null, preferredLanguage: "vi", timezone: null })
+        : { id: `00000000-0000-0000-0000-00000000000${account}`, email: "learner@example.test", displayName: "E2E Learner", role: "USER", avatarUrl: null, preferredLanguage: "vi", timezone: null })
       : JSON.stringify({ title: "Unauthorized", status: 401 }));
     return;
   }

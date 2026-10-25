@@ -17,11 +17,11 @@ class PostgresMigrationVerificationTests {
     private static final String PASSWORD = System.getenv("TEST_DB_PASSWORD");
 
     @Test
-    void upgradesV1ThroughV9ToV10WithoutChangingExistingData() throws Exception {
+    void upgradesV1ThroughV11ToV12WithoutChangingExistingData() throws Exception {
         String url = requiredPostgresUrl("UPGRADE_DB_URL");
         String schema = "content_upgrade_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
         Flyway.configure().dataSource(url, USERNAME, PASSWORD).schemas(schema).defaultSchema(schema)
-                .target("9").load().migrate();
+                .target("11").load().migrate();
         List<String> ipaBefore = ipaRows(url, schema);
 
         var flyway = Flyway.configure().dataSource(url, USERNAME, PASSWORD).schemas(schema)
@@ -49,7 +49,7 @@ class PostgresMigrationVerificationTests {
                     + "WHERE table_schema='" + schema + "' AND table_name IN ('spring_session','spring_session_attributes')"))
                     .isEqualTo(2);
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM flyway_schema_history "
-                    + "WHERE success AND version IS NOT NULL")).isEqualTo(10);
+                    + "WHERE success AND version IS NOT NULL")).isEqualTo(12);
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM pg_constraint c "
                     + "JOIN pg_namespace n ON n.oid=c.connamespace "
                     + "WHERE n.nspname='" + schema + "' AND c.conname IN "
@@ -66,6 +66,61 @@ class PostgresMigrationVerificationTests {
     }
 
     @Test
+    void v11BackfillsOnlyPendingDeletionRowsAndAddsPurgeIndex() throws Exception {
+        String url = requiredPostgresUrl("UPGRADE_DB_URL");
+        String schema = "deletion_upgrade_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
+        Flyway.configure().dataSource(url, USERNAME, PASSWORD).schemas(schema).defaultSchema(schema)
+                .target("10").load().migrate();
+        UUID active = UUID.randomUUID();
+        UUID deleting = UUID.randomUUID();
+        try (var connection = DriverManager.getConnection(url, USERNAME, PASSWORD);
+                var statement = connection.createStatement()) {
+            connection.setSchema(schema);
+            statement.executeUpdate("INSERT INTO users (id,preferred_language,status,created_at,updated_at) VALUES "
+                    + "('" + active + "','en','active',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),"
+                    + "('" + deleting + "','en','deleting',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)");
+        }
+
+        var flyway = Flyway.configure().dataSource(url, USERNAME, PASSWORD).schemas(schema)
+                .defaultSchema(schema).target("11").load();
+        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(1);
+        flyway.validate();
+        try (var connection = DriverManager.getConnection(url, USERNAME, PASSWORD);
+                var statement = connection.createStatement()) {
+            connection.setSchema(schema);
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM users WHERE id='" + active
+                    + "' AND deletion_requested_at IS NULL")).isEqualTo(1);
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM users WHERE id='" + deleting
+                    + "' AND deletion_requested_at IS NOT NULL")).isEqualTo(1);
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM pg_indexes WHERE schemaname='" + schema
+                    + "' AND indexname='ix_users_deletion_requested_at'")).isEqualTo(1);
+        }
+    }
+
+    @Test
+    void v12PreservesExistingOwnerAndAddsEmptyCompletionTable() throws Exception {
+        String url = requiredPostgresUrl("UPGRADE_DB_URL");
+        String schema = "ipa_completion_" + UUID.randomUUID().toString().replace("-", "").substring(0,12);
+        Flyway.configure().dataSource(url, USERNAME, PASSWORD).schemas(schema).defaultSchema(schema).target("11").load().migrate();
+        UUID owner = UUID.randomUUID();
+        try (var connection = DriverManager.getConnection(url, USERNAME, PASSWORD); var statement = connection.createStatement()) {
+            connection.setSchema(schema);
+            statement.executeUpdate("INSERT INTO users (id,preferred_language,status,created_at,updated_at) VALUES ('"+owner+"','vi','active',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)");
+        }
+        var before = ipaRows(url,schema);
+        var flyway = Flyway.configure().dataSource(url, USERNAME, PASSWORD).schemas(schema).defaultSchema(schema).load();
+        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(1);
+        flyway.validate();
+        assertThat(flyway.migrate().migrationsExecuted).isZero();
+        assertThat(ipaRows(url,schema)).containsExactlyElementsOf(before);
+        try (var connection = DriverManager.getConnection(url, USERNAME, PASSWORD); var statement = connection.createStatement()) {
+            connection.setSchema(schema);
+            assertThat(singleInt(statement,"SELECT COUNT(*) FROM users WHERE id='"+owner+"' AND status='active'")).isEqualTo(1);
+            assertThat(singleInt(statement,"SELECT COUNT(*) FROM ipa_completions")).isZero();
+        }
+    }
+
+    @Test
     void failedPostgresDdlMigrationRollsBackTransactionally() throws Exception {
         String url = requiredPostgresUrl("FAILURE_DB_URL");
         Flyway.configure().dataSource(url, USERNAME, PASSWORD).load().migrate();
@@ -78,7 +133,7 @@ class PostgresMigrationVerificationTests {
                 var statement = connection.createStatement()) {
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM information_schema.tables "
                     + "WHERE table_schema='public' AND table_name='progress002_rollback_probe'")).isZero();
-            assertThat(singleInt(statement, "SELECT COUNT(*) FROM flyway_schema_history WHERE version='11'"))
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM flyway_schema_history WHERE version='13'"))
                     .isZero();
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM ipa_sounds")).isEqualTo(6);
         }

@@ -4,8 +4,11 @@ import com.tenglish.account.domain.UserAccount;
 import com.tenglish.account.domain.UserIdentity;
 import com.tenglish.account.repository.UserAccountRepository;
 import com.tenglish.account.repository.UserIdentityRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 import java.time.Clock;
 import java.util.Set;
+import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
@@ -18,14 +21,16 @@ import org.springframework.transaction.support.TransactionTemplate;
 public class UserIdentityResolver {
     private final UserAccountRepository users;
     private final UserIdentityRepository identities;
+    private final EntityManager entityManager;
     private final Clock clock;
     private final TransactionTemplate transactions;
 
     @Autowired
-    public UserIdentityResolver(UserAccountRepository users, UserIdentityRepository identities,
+    public UserIdentityResolver(UserAccountRepository users, UserIdentityRepository identities, EntityManager entityManager,
             PlatformTransactionManager transactionManager, Clock clock) {
         this.users = users;
         this.identities = identities;
+        this.entityManager = entityManager;
         this.clock = clock;
         transactions = new TransactionTemplate(transactionManager);
         transactions.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
@@ -48,6 +53,16 @@ public class UserIdentityResolver {
         return principal(user);
     }
 
+    @Transactional(readOnly = true)
+    public LocalUserPrincipal requireExistingForReauthentication(VerifiedExternalIdentity external, UUID expectedUserId) {
+        var identity = identities.findByProviderAndIssuerAndProviderSubject(
+                external.provider(), external.issuer(), external.subject()).orElseThrow(LocalAccountUnavailableException::new);
+        var user = identity.getUser();
+        requireActive(user);
+        if (!user.getId().equals(expectedUserId)) throw new LocalAccountUnavailableException();
+        return principal(user);
+    }
+
     private LocalUserPrincipal create(VerifiedExternalIdentity external) {
         var now = clock.instant();
         var user = users.save(UserAccount.active(external.email(), external.displayName(), external.avatarUrl(),
@@ -61,7 +76,13 @@ public class UserIdentityResolver {
         var identity = identities.findByProviderAndIssuerAndProviderSubject(
                 external.provider(), external.issuer(), external.subject()).orElse(null);
         if (identity == null) return null;
-        var user = identity.getUser();
+        var user = refreshProfile
+                ? users.findByIdForUpdate(identity.getUser().getId()).orElseThrow(LocalAccountUnavailableException::new)
+                : identity.getUser();
+        // The identity query joins the user row. If it ran before a concurrent deletion
+        // committed, Hibernate may already hold a stale managed UserAccount. Refresh it
+        // after acquiring the row lock so the status check observes the committed state.
+        if (refreshProfile) entityManager.refresh(user, LockModeType.PESSIMISTIC_WRITE);
         requireActive(user);
         if (refreshProfile) {
             user.refreshProviderProfile(external.email(), external.displayName(), external.avatarUrl(), clock.instant());

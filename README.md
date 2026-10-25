@@ -94,7 +94,7 @@ $env:CORS_ALLOWED_ORIGINS = "http://localhost:3000"
 .\mvnw.cmd spring-boot:run
 ```
 
-Giá trị mặc định của BE khớp với Compose: database/user `tenglish`, password phát triển `tenglish_local`, port 5432. Nếu sửa `.env` của Compose, cũng đặt biến tương ứng cho BE khi chạy ngoài container.
+Giá trị mặc định của BE khớp với Compose: database/user `tenglish`, password phát triển `tenglish_local`, port host 5432 (container vẫn dùng 5432). Nếu sửa `.env` của Compose, cũng đặt biến tương ứng cho BE khi chạy ngoài container.
 
 Trên macOS/Linux: dùng `npm` và `sh ./mvnw spring-boot:run`.
 

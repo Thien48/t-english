@@ -20,8 +20,6 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.oauth2.client.OAuth2AuthorizedClientService;
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
-import org.springframework.security.oauth2.client.web.DefaultOAuth2AuthorizationRequestResolver;
-import org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestCustomizers;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.web.SecurityFilterChain;
@@ -55,15 +53,16 @@ public class SecurityConfig {
         var csrfHandler = new CsrfTokenRequestAttributeHandler();
         csrfHandler.setCsrfRequestAttributeName(null);
 
-        var resolver = new DefaultOAuth2AuthorizationRequestResolver(clients, "/oauth2/authorization");
-        resolver.setAuthorizationRequestCustomizer(OAuth2AuthorizationRequestCustomizers.withPkce());
+        var resolver = new DeletionAwareAuthorizationRequestResolver(clients, clock);
 
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/v1/ipa/**", "/actuator/health", "/oauth2/**", "/login/**", "/api/v1/auth/csrf")
                 .permitAll()
                 .requestMatchers("/api/v1/me").authenticated()
+                .requestMatchers("/api/v1/me/deletion/**").hasRole("USER")
                 .requestMatchers("/api/v1/me/progress", "/api/v1/me/progress/**").hasRole("USER")
                 .requestMatchers("/api/v1/me/exercise-attempts", "/api/v1/me/exercise-attempts/**").hasRole("USER")
+                .requestMatchers("/api/v1/me/ipa-completions", "/api/v1/me/ipa-completions/**").hasRole("USER")
                 .requestMatchers("/api/v1/me/streak").hasRole("USER")
                 .requestMatchers("/api/v1/me/saved-vocabulary", "/api/v1/me/saved-vocabulary/**").hasRole("USER")
                 .requestMatchers("/api/v1/me/pronunciation-feedback", "/api/v1/me/pronunciation-feedback/**").hasRole("USER")
@@ -106,11 +105,37 @@ public class SecurityConfig {
             var oauth = (OAuth2AuthenticationToken) authentication;
             try {
                 OidcUser user = (OidcUser) authentication.getPrincipal();
-                Object principal = enrollment.resolveForLogin(user.getIssuer().toString(), user.getSubject(),
-                        user.getEmail(), Boolean.TRUE.equals(user.getEmailVerified()), user.getClaimAsString("hd"),
-                        user.getFullName()).map(value -> (Object) value).orElseGet(() -> identities.resolve(
-                                new VerifiedExternalIdentity("google", "https://accounts.google.com", user.getSubject(),
-                                        user.getEmail(), user.getFullName(), user.getPicture(), user.getClaims())));
+                var session = request.getSession(false);
+                Object pendingDeletionUser = session == null ? null
+                        : session.getAttribute(DeletionAwareAuthorizationRequestResolver.PENDING_USER);
+                Object principal;
+                String redirectTarget = target;
+                if (pendingDeletionUser instanceof String expectedUserId) {
+                    Object started = session.getAttribute(DeletionAwareAuthorizationRequestResolver.PENDING_AT);
+                    Instant authenticatedAt = user.getIdToken().getAuthenticatedAt();
+                    Instant now = clock.instant();
+                    if (!(started instanceof Long startedMillis) || authenticatedAt == null
+                            || authenticatedAt.isBefore(Instant.ofEpochMilli(startedMillis).minusSeconds(30))
+                            || authenticatedAt.isBefore(now.minus(Duration.ofMinutes(5)))
+                            || authenticatedAt.isAfter(now.plusSeconds(30)))
+                        throw new LocalAccountUnavailableException();
+                    var expected = java.util.UUID.fromString(expectedUserId);
+                    principal = identities.requireExistingForReauthentication(new VerifiedExternalIdentity("google",
+                            "https://accounts.google.com", user.getSubject(), user.getEmail(), user.getFullName(),
+                            user.getPicture(), user.getClaims()), expected);
+                    session.removeAttribute(DeletionAwareAuthorizationRequestResolver.PENDING_USER);
+                    session.removeAttribute(DeletionAwareAuthorizationRequestResolver.PENDING_AT);
+                    session.setAttribute(DeletionAwareAuthorizationRequestResolver.VERIFIED_USER, expected.toString());
+                    session.setAttribute(DeletionAwareAuthorizationRequestResolver.VERIFIED_AT,
+                            authenticatedAt.toEpochMilli());
+                    redirectTarget = target + "/profile?deletion=confirm";
+                } else {
+                    principal = enrollment.resolveForLogin(user.getIssuer().toString(), user.getSubject(),
+                            user.getEmail(), Boolean.TRUE.equals(user.getEmailVerified()), user.getClaimAsString("hd"),
+                            user.getFullName()).map(value -> (Object) value).orElseGet(() -> identities.resolve(
+                                    new VerifiedExternalIdentity("google", "https://accounts.google.com", user.getSubject(),
+                                            user.getEmail(), user.getFullName(), user.getPicture(), user.getClaims())));
+                }
                 String role = principal instanceof AdminPrincipal ? "ADMIN" : "USER";
                 var minimal = UsernamePasswordAuthenticationToken.authenticated(principal, null,
                         List.of(new SimpleGrantedAuthority("ROLE_" + role)));
@@ -121,7 +146,7 @@ public class SecurityConfig {
                 request.getSession().setAttribute(SESSION_CREATED_AT, clock.instant().toEpochMilli());
                 new org.springframework.security.web.context.HttpSessionSecurityContextRepository()
                         .saveContext(context, request, response);
-                response.sendRedirect(target);
+                response.sendRedirect(redirectTarget);
             } catch (AdminAccessDeniedException denied) {
                 request.getSession().invalidate();
                 response.sendRedirect(loginError(publicOrigin, "unauthorized"));

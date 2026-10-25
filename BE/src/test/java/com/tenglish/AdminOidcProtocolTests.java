@@ -298,6 +298,125 @@ class AdminOidcProtocolTests {
         }
     }
 
+    @Test
+    void deletionRequiresCsrfAndFreshSameUserOidcThenRevokesEveryOwnerSession() throws Exception {
+        provider.subject = "deletion-owner-a";
+        try (var app = startApp("account-deletion-oidc", "10s", "30m", false)) {
+            var jdbc = app.context().getBean(JdbcTemplate.class);
+            var firstDevice = complete(app);
+            var secondDevice = complete(app);
+            UUID ownerId = jdbc.queryForObject("SELECT user_id FROM user_identities WHERE provider_subject = ?",
+                    UUID.class, "deletion-owner-a");
+            String withoutReauth = csrfToken(app, firstDevice.client());
+            assertThat(send(firstDevice.client(), url(app, "/api/v1/me"), "DELETE", null,
+                    Map.of("X-XSRF-TOKEN", withoutReauth)).statusCode()).isEqualTo(428);
+
+            provider.subject = "deletion-owner-b";
+            var otherUser = complete(app);
+            provider.subject = "deletion-owner-a";
+
+            assertThat(send(firstDevice.client(), url(app, "/api/v1/me/deletion/reauth"), "POST", "", Map.of())
+                    .statusCode()).isEqualTo(403);
+            String csrf = csrfToken(app, firstDevice.client());
+            var started = send(firstDevice.client(), url(app, "/api/v1/me/deletion/reauth"), "POST", "",
+                    Map.of("X-XSRF-TOKEN", csrf));
+            assertThat(started.statusCode()).isEqualTo(200);
+            assertThat(started.headers().firstValue("cache-control")).contains("no-store");
+            String authorizationUrl = jsonString(started.body(), "authorizationUrl");
+            provider.resetRequestEvidence();
+            var authStart = send(firstDevice.client(), url(app, authorizationUrl), "GET", null, Map.of());
+            assertThat(authStart.statusCode()).isEqualTo(302);
+            var providerRedirect = send(firstDevice.client(),
+                    URI.create(authStart.headers().firstValue("location").orElseThrow()), "GET", null, Map.of());
+            assertThat(providerRedirect.statusCode()).isEqualTo(302);
+            URI reauthenticationCallback = URI.create(providerRedirect.headers().firstValue("location").orElseThrow());
+            assertThat(provider.lastPrompt).isEqualTo("login");
+            assertThat(provider.lastMaxAge).isEqualTo("300");
+            var callback = send(firstDevice.client(), reauthenticationCallback, "GET", null, Map.of());
+            assertThat(callback.statusCode()).isEqualTo(302);
+            assertThat(callback.headers().firstValue("location").orElseThrow())
+                    .contains("/home/profile?deletion=confirm");
+            assertThat(provider.pkceVerified).isTrue();
+
+            var missingDeleteCsrf = send(firstDevice.client(), url(app, "/api/v1/me"), "DELETE", null, Map.of());
+            assertThat(missingDeleteCsrf.statusCode()).isEqualTo(403);
+            String deleteCsrf = csrfToken(app, firstDevice.client());
+            var deleted = send(firstDevice.client(), url(app, "/api/v1/me"), "DELETE", null,
+                    Map.of("X-XSRF-TOKEN", deleteCsrf));
+            assertThat(deleted.statusCode()).isEqualTo(202);
+            assertThat(deleted.headers().firstValue("cache-control")).contains("no-store");
+            assertThat(jdbc.queryForObject("SELECT status FROM users WHERE id = ?", String.class, ownerId))
+                    .isEqualTo("deleting");
+            assertThat(jdbc.queryForObject("SELECT deletion_requested_at FROM users WHERE id = ?",
+                    java.time.OffsetDateTime.class, ownerId)).isNotNull();
+            assertThat(profile(app, firstDevice.client()).statusCode()).isEqualTo(401);
+            assertThat(profile(app, secondDevice.client()).statusCode()).isEqualTo(401);
+            assertThat(profile(app, otherUser.client()).statusCode()).isEqualTo(200);
+        }
+    }
+
+    @Test
+    void deletionReauthenticationRejectsStaleAuthTimeWithoutChangingAccountState() throws Exception {
+        provider.subject = "deletion-stale-auth";
+        try (var app = startApp("account-deletion-stale-auth", "10s", "30m", false)) {
+            var jdbc = app.context().getBean(JdbcTemplate.class);
+            var login = complete(app);
+            UUID ownerId = jdbc.queryForObject("SELECT user_id FROM user_identities WHERE provider_subject = ?",
+                    UUID.class, "deletion-stale-auth");
+            String csrf = csrfToken(app, login.client());
+            var started = send(login.client(), url(app, "/api/v1/me/deletion/reauth"), "POST", "",
+                    Map.of("X-XSRF-TOKEN", csrf));
+            String authorizationUrl = jsonString(started.body(), "authorizationUrl");
+            provider.mode = TokenMode.STALE_AUTH_TIME;
+            provider.resetRequestEvidence();
+            var authStart = send(login.client(), url(app, authorizationUrl), "GET", null, Map.of());
+            var providerRedirect = send(login.client(),
+                    URI.create(authStart.headers().firstValue("location").orElseThrow()), "GET", null, Map.of());
+            var callback = send(login.client(), URI.create(providerRedirect.headers()
+                    .firstValue("location").orElseThrow()), "GET", null, Map.of());
+
+            assertThat(callback.statusCode()).isEqualTo(302);
+            assertThat(callback.headers().firstValue("location").orElseThrow())
+                    .contains("/login?error=unavailable");
+            assertThat(jdbc.queryForObject("SELECT status FROM users WHERE id = ?", String.class, ownerId))
+                    .isEqualTo("active");
+            assertThat(jdbc.queryForObject("SELECT deletion_requested_at FROM users WHERE id = ?",
+                    java.time.OffsetDateTime.class, ownerId)).isNull();
+        }
+    }
+
+    @Test
+    void deletionReauthenticationCannotSwitchToAnotherExistingGoogleIdentity() throws Exception {
+        provider.subject = "deletion-identity-a";
+        try (var app = startApp("account-deletion-identity-mismatch", "10s", "30m", false)) {
+            var jdbc = app.context().getBean(JdbcTemplate.class);
+            var owner = complete(app);
+            UUID ownerId = jdbc.queryForObject("SELECT user_id FROM user_identities WHERE provider_subject = ?",
+                    UUID.class, "deletion-identity-a");
+            provider.subject = "deletion-identity-b";
+            var other = complete(app);
+            UUID otherId = jdbc.queryForObject("SELECT user_id FROM user_identities WHERE provider_subject = ?",
+                    UUID.class, "deletion-identity-b");
+            String csrf = csrfToken(app, owner.client());
+            var started = send(owner.client(), url(app, "/api/v1/me/deletion/reauth"), "POST", "",
+                    Map.of("X-XSRF-TOKEN", csrf));
+            provider.resetRequestEvidence();
+            var authStart = send(owner.client(), url(app, jsonString(started.body(), "authorizationUrl")),
+                    "GET", null, Map.of());
+            var providerRedirect = send(owner.client(),
+                    URI.create(authStart.headers().firstValue("location").orElseThrow()), "GET", null, Map.of());
+            var callback = send(owner.client(), URI.create(providerRedirect.headers()
+                    .firstValue("location").orElseThrow()), "GET", null, Map.of());
+
+            assertThat(callback.headers().firstValue("location").orElseThrow()).contains("/login?error=unavailable");
+            assertThat(jdbc.queryForObject("SELECT status FROM users WHERE id = ?", String.class, ownerId))
+                    .isEqualTo("active");
+            assertThat(jdbc.queryForObject("SELECT status FROM users WHERE id = ?", String.class, otherId))
+                    .isEqualTo("active");
+            assertThat(profile(app, other.client()).statusCode()).isEqualTo(200);
+        }
+    }
+
     private static void assertRejected(AppHandle app, TokenMode mode) throws Exception {
         provider.mode = mode;
         var attempt = begin(app);
@@ -395,6 +514,7 @@ class AdminOidcProtocolTests {
         headers.forEach(builder::header);
         if ("POST".equals(method)) builder.POST(HttpRequest.BodyPublishers.ofString(body == null ? "" : body));
         else if ("PATCH".equals(method)) builder.method("PATCH", HttpRequest.BodyPublishers.ofString(body == null ? "" : body));
+        else if ("DELETE".equals(method)) builder.DELETE();
         else builder.GET();
         return client.send(builder.build(), HttpResponse.BodyHandlers.ofString());
     }
@@ -495,7 +615,7 @@ class AdminOidcProtocolTests {
             URI callback) {}
     private enum TokenMode {
         VALID, WRONG_NONCE, WRONG_AUDIENCE, WRONG_ISSUER, EXPIRED, BAD_SIGNATURE, PROVIDER_OUTAGE, OVERSIZED_PROFILE,
-        UNTRUSTED_AVATAR
+        UNTRUSTED_AVATAR, STALE_AUTH_TIME
     }
 
     private static final class ControlledOidcProvider implements AutoCloseable {
@@ -507,6 +627,8 @@ class AdminOidcProtocolTests {
         private volatile String subject = "admin-subject";
         private volatile boolean pkceVerified;
         private volatile String lastIdToken;
+        private volatile String lastPrompt;
+        private volatile String lastMaxAge;
 
         ControlledOidcProvider() throws Exception {
             signingKey = new RSAKeyGenerator(2048).keyID("controlled-key").generate();
@@ -523,7 +645,7 @@ class AdminOidcProtocolTests {
         }
 
         String issuer() { return "http://127.0.0.1:" + server.getAddress().getPort(); }
-        void resetRequestEvidence() { pkceVerified = false; }
+        void resetRequestEvidence() { pkceVerified = false; lastPrompt = null; lastMaxAge = null; }
 
         private void discovery(HttpExchange exchange) throws IOException {
             json(exchange, 200, "{\"issuer\":\"" + issuer() + "\",\"authorization_endpoint\":\"" + issuer()
@@ -544,6 +666,8 @@ class AdminOidcProtocolTests {
                 text(exchange, 400, "invalid authorization request");
                 return;
             }
+            lastPrompt = params.get("prompt");
+            lastMaxAge = params.get("max_age");
             String code = UUID.randomUUID().toString();
             codes.put(code, new AuthorizationRequest(params.get("nonce"), params.get("code_challenge"),
                     params.get("redirect_uri")));
@@ -588,6 +712,7 @@ class AdminOidcProtocolTests {
                     .claim("name", mode == TokenMode.OVERSIZED_PROFILE ? "x".repeat(300) : "Controlled Admin")
                     .claim("picture", mode == TokenMode.UNTRUSTED_AVATAR
                             ? "https://attacker.example/avatar.svg" : "https://lh3.googleusercontent.com/test-avatar")
+                    .claim("auth_time", Date.from(mode == TokenMode.STALE_AUTH_TIME ? now.minusSeconds(600) : now))
                     .build();
             RSAKey key = mode == TokenMode.BAD_SIGNATURE ? attackerKey : signingKey;
             var jwt = new SignedJWT(new com.nimbusds.jose.JWSHeader.Builder(JWSAlgorithm.RS256).keyID(key.getKeyID()).build(),

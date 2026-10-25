@@ -1,3 +1,4 @@
+import type { BrowserContext } from "@playwright/test";
 import { test as base, expect } from "@playwright/test";
 import { sounds } from "../fixtures/ipa";
 import type { ExerciseAttempt, ExerciseAttemptPage, ProgressItem, ProgressPage, StreakSummary } from "@/features/progress/types";
@@ -16,7 +17,42 @@ type ProgressFixture = {
   requests: Array<{ method: string; path: string; body?: unknown }>;
 };
 
-export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFixture }>({
+type IpaCompletionFixture = {
+  mode: "success" | "unavailable" | "unauthenticated";
+  saveError: boolean;
+  byAccount: Record<string, Set<string>>;
+  requests: { method: string; body?: unknown; csrf?: string }[];
+  install: (context: BrowserContext) => Promise<void>;
+};
+
+export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFixture; completions: IpaCompletionFixture }>({
+  completions: [async ({ context, catalog, progress }, provide) => {
+    void catalog; void progress;
+    const fixture: IpaCompletionFixture = {
+      mode: "success", saveError: false, byAccount: { "2": new Set(), "3": new Set() }, requests: [],
+      async install(target) {
+        await target.route("**/api/v1/auth/csrf", route => route.fulfill({ status: 200, json: { token: "fixture-csrf", headerName: "X-XSRF-TOKEN" }, headers: { "Cache-Control": "no-store" } }));
+        await target.route("**/api/v1/me/ipa-completions**", async route => {
+          const request = route.request();
+          const headers = await request.allHeaders();
+          const account = /(?:^|;\s*)e2e_admin=([123])(?:;|$)/.exec(headers.cookie ?? "")?.[1];
+          const body = request.method() === "PUT" ? request.postDataJSON() as { completed: boolean } : undefined;
+          fixture.requests.push({ method: request.method(), body, csrf: headers["x-xsrf-token"] });
+          if (!account || fixture.mode === "unauthenticated") return route.fulfill({ status: 401, json: { title: "Unauthorized" } });
+          if (account === "1") return route.fulfill({ status: 403, json: { title: "Forbidden" } });
+          if (fixture.mode === "unavailable" || (body && fixture.saveError)) return route.fulfill({ status: 503, json: { title: "Unavailable" } });
+          const saved = fixture.byAccount[account];
+          if (request.method() === "GET") return route.fulfill({ status: 200, json: { completedSoundKeys: [...saved] }, headers: { "Cache-Control": "no-store" } });
+          if (!body || typeof body.completed !== "boolean" || Object.keys(body).length !== 1 || headers["x-xsrf-token"] !== "fixture-csrf") return route.fulfill({ status: 400, json: { title: "Invalid completion update" } });
+          const key = new URL(request.url()).pathname.split("/").at(-1)!;
+          if (body.completed) saved.add(key); else saved.delete(key);
+          return route.fulfill({ status: 204, headers: { "Cache-Control": "no-store" } });
+        });
+      },
+    };
+    await fixture.install(context);
+    await provide(fixture);
+  }, { auto: true }],
   catalog: [async ({ context, baseURL }, provide) => {
     const catalog: CatalogFixture = { mode: "success", requests: [] };
     const unexpected: string[] = [];

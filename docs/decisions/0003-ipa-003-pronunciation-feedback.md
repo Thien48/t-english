@@ -35,3 +35,19 @@ Status: accepted 2026-10-24; user approved the Azure integration boundary.
 ## Approval boundary
 
 Approval authorizes local implementation and mocked verification only. It does not authorize creating an Azure subscription/resource, spending money, production credentials, production deployment, or live user audio transfer.
+
+## Local manual verification (IPA-003-V3)
+
+1. Copy the missing variables from `BE/.env.example` into the ignored `BE/.env.local`. Keep feedback disabled until a non-production Azure Speech resource is available and live testing is authorized. Supply the key locally; do not paste credentials into chat or tracking files.
+2. For the approved live test only, set `PRONUNCIATION_FEEDBACK_ENABLED=true`, configure the region/key, and restart the backend. Sign in with a local test account and open `/home/ipa`.
+3. In EN, VI, and ES, check that consent identifies Azure, scores are clearly estimates, and the displayed reference word matches the practice word. With keyboard and a real screen reader, verify control names, focus, recording status, and feedback announcements. Check a mobile device too.
+4. Record the displayed word for no more than 10 seconds. Confirm audible playback and explicit consent before assessment; compare the returned phoneme guidance with the reference. Record a quiet/unclear sample and verify that uncertainty is understandable without implying a definitive ability score.
+5. Re-record and verify that the old playback/result clears. Disable feedback and restart the backend, then verify the unavailable state and retry controls. Confirm browser-local recording remains usable.
+6. Report pass/fail for consent, locales, keyboard/screen reader/mobile, clear speech, uncertain speech, reference comparison, re-record cleanup, and unavailable service. Include only observations and environment, never audio, credentials, or provider payloads. Keep V3 skipped/blocked until these observations exist.
+
+Current checkout prerequisites (2026-10-24): `BE/.env.local` is absent; no live Azure call or real-device result has been produced in this session.
+
+
+## Temporary product direction (2026-10-24)
+
+The user does not currently need pronunciation feedback and has asked to defer IPA-003. The IPA practice UI stores one recording per sound in browser IndexedDB, with explicit delete/replace controls and no upload. Keep IPA-003 blocked/deferred until the user schedules it again.

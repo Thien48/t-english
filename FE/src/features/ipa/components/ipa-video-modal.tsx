@@ -1,26 +1,33 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { ExternalLink, X } from "lucide-react";
+import { useIpaText } from "@/i18n/use-ipa-text";
+
+import { useState } from "react";
+import { ExternalLink, RotateCcw } from "lucide-react";
 import { ipaVideoBySymbol, type IpaLesson } from "../lab-catalog";
+import { IpaModal } from "./ipa-modal";
+import styles from "./ipa-media.module.css";
 
 export function IpaVideoModal({ lesson, onClose }: { lesson: IpaLesson; onClose: () => void }) {
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const text = useIpaText();
+  const [attempt, setAttempt] = useState(0);
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
   const video = ipaVideoBySymbol[lesson.symbol];
-
-  useEffect(() => {
-    closeRef.current?.focus();
-    const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [onClose]);
-
-  return <div className="ipa-modal-backdrop" role="presentation">
-    <section className="ipa-video-modal" role="dialog" aria-modal="true" aria-labelledby="ipa-video-title">
-      <header><div><p className="eyebrow">VIDEO BÀI HỌC</p><h2 id="ipa-video-title">Luyện âm {lesson.symbol}</h2><p>Ví dụ: {lesson.examples.join(" · ")}</p></div><button ref={closeRef} type="button" onClick={onClose} aria-label="Đóng video"><X /></button></header>
-      <div className="ipa-video-frame"><iframe src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0`} title={`${video.title} — ${video.source}`} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div>
-      <p className="ipa-video-source">Video riêng cho âm {lesson.symbol} · {video.source}</p>
-      <a className="ipa-youtube-fallback" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">Mở trên YouTube <ExternalLink size={14} /></a>
-    </section>
-  </div>;
+  return <IpaModal title={text("Luyện âm {sound}", { sound: lesson.symbol })} eyebrow={text("VIDEO BÀI HỌC")} description={lesson.examples.join(" · ")} closeLabel={text("Đóng video")} onClose={onClose}>
+    <div className={`${styles.frame} ipa-video-frame`}>
+      <iframe key={attempt} src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&playsinline=1&autoplay=0`}
+        title={`${video.title} — ${video.source}`} loading="eager" referrerPolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen
+        onLoad={() => setLoaded(true)} onError={() => { setFailed(true); setLoaded(true); }} />
+    </div>
+    {!loaded && <p className={styles.status} role="status">{text("Đang tải trình phát video…")}</p>}
+    {failed && <p className={styles.status} role="alert">{text("Chưa tải được trình phát. Thử tải lại hoặc mở video trên YouTube.")}</p>}
+    <p className={styles.hint}>{text("Chạm nút phát trong video để bắt đầu. Nếu trình duyệt chặn video nhúng, bạn có thể mở trực tiếp trên YouTube.")}</p>
+    <p className={styles.source}>{text("Video riêng cho âm {sound}", { sound: lesson.symbol })} · {video.source}</p>
+    <div className={styles.actions}>
+      <button type="button" onClick={() => { setLoaded(false); setFailed(false); setAttempt(value => value + 1); }}><RotateCcw size={16} />{text("Tải lại video")}</button>
+      <a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{text("Mở trên YouTube")}<ExternalLink size={16} /></a>
+    </div>
+  </IpaModal>;
 }

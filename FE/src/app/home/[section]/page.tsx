@@ -1,3 +1,4 @@
+import { ReadingPractice } from "@/features/reading/components/reading-practice";
 import { notFound } from "next/navigation";
 import { Construction } from "lucide-react";
 import { learningSections } from "@/features/home/navigation";
@@ -9,16 +10,25 @@ import { SavedVocabularyPanel } from "@/features/vocabulary/components/saved-voc
 
 export function generateStaticParams() { return [...learningSections.map(item => ({ section: item.slug })), { section: "history" }, { section: "profile" }]; }
 
-export default async function LearningSectionPage({ params }: { params: Promise<{ section: string }> }) {
+export default async function LearningSectionPage({ params, searchParams }: {
+  params: Promise<{ section: string }>;
+  searchParams: Promise<{ deletion?: string }>;
+}) {
   const { section } = await params;
+  if (section === "reading") return <ReadingPractice />;
   if (section === "history") return <ProgressPanel />;
   if (section === "profile") {
     const profile = await getAdminProfile();
     if (!profile) notFound();
-    return <ProfileForm profile={profile} />;
+    const search = await searchParams;
+    return <ProfileForm profile={profile} deletionReauthComplete={search.deletion === "confirm"} />;
   }
   if (section === "vocabulary") return <SavedVocabularyPanel />;
   const item = learningSections.find(candidate => candidate.slug === section); if (!item) notFound();
-  if (item.slug === "ipa") return <IpaLab />;
+  if (item.slug === "ipa") {
+    const profile = await getAdminProfile();
+    if (!profile) notFound();
+    return <IpaLab key={profile.id} />;
+  }
   return <section className="section-placeholder"><Construction /><p className="eyebrow">SẮP RA MẮT</p><h1>{item.label}</h1><p>{item.description}. Trang riêng đã sẵn sàng và sẽ được nối với nội dung thật trong feature tương ứng.</p></section>;
 }

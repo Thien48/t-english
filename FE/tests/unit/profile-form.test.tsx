@@ -69,4 +69,25 @@ describe("ProfileForm", () => {
     await user.click(screen.getByRole("button", { name: "Lưu tùy chọn" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Không thể lưu");
   });
+
+  it("requires recent reauthentication and a separate acknowledgement before deleting the account", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.mocked(fetch);
+    fetchMock
+      .mockResolvedValueOnce(new Response(JSON.stringify({ token: "csrf-value", headerName: "X-XSRF-TOKEN", parameterName: "_csrf" }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(null, { status: 202 }));
+    render(<LocaleProvider><ProfileForm profile={{ ...profile, displayName: "Learner", avatarUrl: null }}
+      deletionReauthComplete /></LocaleProvider>);
+
+    const confirm = screen.getByRole("button", { name: "Xóa tài khoản của tôi" });
+    expect(confirm).toBeDisabled();
+    await user.click(screen.getByRole("checkbox"));
+    await user.click(confirm);
+
+    expect(await screen.findByRole("status")).toHaveTextContent("Yêu cầu xóa đã được ghi nhận");
+    expect(fetchMock).toHaveBeenNthCalledWith(2, "/api/v1/me", expect.objectContaining({
+      method: "DELETE", credentials: "same-origin", cache: "no-store",
+      headers: expect.objectContaining({ "X-XSRF-TOKEN": "csrf-value" }),
+    }));
+  });
 });

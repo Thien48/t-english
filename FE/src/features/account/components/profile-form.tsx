@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "@/i18n/locale-provider";
 import type { AdminProfile, CsrfResponse } from "@/features/auth/types";
@@ -18,7 +18,10 @@ function trustedAvatarUrl(value: string | null | undefined): string | null {
   }
 }
 
-export function ProfileForm({ profile }: { profile: AdminProfile }) {
+export function ProfileForm({ profile, deletionReauthComplete = false }: {
+  profile: AdminProfile;
+  deletionReauthComplete?: boolean;
+}) {
   const router = useRouter();
   const { t, setLocale } = useLocale();
   const [language, setLanguage] = useState(profile.preferredLanguage ?? "vi");
@@ -26,7 +29,56 @@ export function ProfileForm({ profile }: { profile: AdminProfile }) {
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const [failed, setFailed] = useState(false);
+  const deletionConfirmed = deletionReauthComplete;
+  const [deletionAgreed, setDeletionAgreed] = useState(false);
+  const [deletionBusy, setDeletionBusy] = useState(false);
+  const [deletionFailed, setDeletionFailed] = useState(false);
+  const [deletionComplete, setDeletionComplete] = useState(false);
   const avatar = trustedAvatarUrl(profile.avatarUrl);
+
+  useEffect(() => {
+    if (deletionReauthComplete) window.history.replaceState(null, "", "/home/profile");
+  }, [deletionReauthComplete]);
+
+  async function getCsrf(): Promise<CsrfResponse> {
+    const response = await fetch("/api/v1/auth/csrf", { credentials: "same-origin", cache: "no-store" });
+    if (!response.ok) throw new Error("csrf");
+    return response.json() as Promise<CsrfResponse>;
+  }
+
+  async function beginDeletion() {
+    setDeletionBusy(true); setDeletionFailed(false);
+    try {
+      const csrf = await getCsrf();
+      const response = await fetch("/api/v1/me/deletion/reauth", {
+        method: "POST", credentials: "same-origin", cache: "no-store",
+        headers: { Accept: "application/json", [csrf.headerName]: csrf.token },
+      });
+      if (!response.ok) throw new Error("reauth");
+      const body = await response.json() as { authorizationUrl: string };
+      if (!body.authorizationUrl.startsWith("/oauth2/authorization/google?reauth=deletion")) throw new Error("url");
+      window.location.assign(body.authorizationUrl);
+    } catch {
+      setDeletionFailed(true); setDeletionBusy(false);
+    }
+  }
+
+  async function confirmDeletion() {
+    setDeletionBusy(true); setDeletionFailed(false);
+    try {
+      const csrf = await getCsrf();
+      const response = await fetch("/api/v1/me", {
+        method: "DELETE", credentials: "same-origin", cache: "no-store",
+        headers: { Accept: "application/json", [csrf.headerName]: csrf.token },
+      });
+      if (!response.ok) throw new Error("delete");
+      setDeletionComplete(true);
+    } catch {
+      setDeletionFailed(true);
+    } finally {
+      setDeletionBusy(false);
+    }
+  }
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -59,6 +111,9 @@ export function ProfileForm({ profile }: { profile: AdminProfile }) {
   }
 
   return <section className="profile-editor" aria-labelledby="profile-title">
+    {deletionComplete ? <div className="profile-deletion-complete" role="status">
+      <h1>{t.profileDeletionDoneTitle}</h1><p>{t.profileDeletionComplete}</p>
+    </div> : <>
     <div className="profile-editor-heading">
       {avatar
         // Keep this browser-only: using Next's image optimizer would fetch provider URLs server-side.
@@ -86,5 +141,19 @@ export function ProfileForm({ profile }: { profile: AdminProfile }) {
       {saved && <p role="status">{t.profileSaved}</p>}
       {failed && <p role="alert">{t.profileSaveFailed}</p>}
     </form> : <p className="profile-hint">{t.profileReadOnly}</p>}
+    {profile.role === "USER" && <section className="profile-deletion" aria-labelledby="profile-deletion-title">
+      <h2 id="profile-deletion-title">{t.profileDeletionTitle}</h2>
+      <p>{t.profileDeletionDescription}</p>
+      {deletionConfirmed ? <>
+        <p role="status">{t.profileDeletionReauthDone}</p>
+        <label className="profile-deletion-agreement"><input type="checkbox" checked={deletionAgreed}
+          onChange={event => setDeletionAgreed(event.target.checked)} />{t.profileDeletionAgreement}</label>
+        <button className="profile-deletion-button" type="button" disabled={!deletionAgreed || deletionBusy}
+          onClick={confirmDeletion}>{deletionBusy ? t.profileDeletionWorking : t.profileDeletionConfirm}</button>
+      </> : <button className="profile-deletion-button" type="button" disabled={deletionBusy}
+        onClick={beginDeletion}>{deletionBusy ? t.profileDeletionWorking : t.profileDeletionStart}</button>}
+      {deletionFailed && <p role="alert">{t.profileDeletionError}</p>}
+    </section>}
+    </>}
   </section>;
 }

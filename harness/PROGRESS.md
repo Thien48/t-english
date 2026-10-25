@@ -315,3 +315,119 @@ FOUNDATION-001 is completed; AUTH-001 remains blocked by AUTH-002 and its DATA-0
 - Focused security review found no confirmed defect after bounding multipart memory/request handling and stale rate-window cleanup. The full backend Harness runner remains blocked before Maven by the preserved `.agents/skills/implement-feature/SKILL.md` frontmatter defect; the IPA-specific backend suite passes.
 - IPA-003 V1/V2 pass. V3 is pending the user's real-microphone/manual clarity, locale/accessibility, unavailable/uncertain-output, and configured Azure reference-comparison review; feature remains blocked until that result is reported.
 - Rebuilt and restarted local BE/FE containers successfully; both health checks pass. Azure remains disabled because no non-production key/region is configured.
+
+## 2026-10-24 - IPA-003 verification continuation
+
+- Current checkout is `55f195f89381c89df8095cad74ca53587c441460`; previous handoff described a different revision/environment. No backend local env or running Compose containers were present.
+- Removed the leading blank line in implement-feature skill metadata, unblocking harness validation; harness and all 17 harness tests pass. Added disabled-by-default Azure variables to BE/.env.example and a concrete V3 manual checklist to the accepted decision.
+- Installed locked FE dependencies and Chromium. PASS backend guarded disposable H2 Maven verify: 70 tests, no failures/errors, two PostgreSQL-only skips. PASS frontend lint, 48 unit tests, typecheck and build. Node 24.13.0 is below the declared engine range; no lockfile change.
+- Initial browser execution overlapped the missing-browser installation and failed to launch Chromium. After installation, 63/66 browser tests pass, including all 9 IPA scenarios. Three saved-vocabulary cases fail at the immediate DELETE-request assertion; retained as unrelated failures without changing product/tests.
+- IPA-003 stays blocked on real-microphone/Azure V3 observations. No Azure resource, paid request, live audio transfer, production database, commit, push or deployment occurred.
+
+## 2026-10-24 - IPA practice switches to local recording cache
+
+- In response to the user's request to defer Azure, replaced the IPA recorder's Azure consent/assessment UI with a browser-only flow. Each sound's recording is kept in IndexedDB across navigation/reload; a new recording replaces the same sound, and the learner can delete it. Limits: 10 seconds, 5 MB per recording, at most 20 sounds and 25 MB total. EN/VI/ES explain browser-local storage, save failure, and delete action.
+- Product source: `FE/src/features/ipa/components/ipa-recorder.tsx` and new `ipa-recording-cache.ts`. No backend API or cloud upload is called from the recorder.
+- IPA-002 is reopened in progress because its prior acceptance criterion explicitly prohibited persistence. IPA-003 remains blocked/deferred until the user requests an online provider again.
+- Automated tests and builds were not run in this turn. This change still needs verification for IndexedDB persistence, replacement/deletion, limits, and locale/UI states.
+
+## 2026-10-24 - IPA-002 local recording cache completion work
+
+- Completed the temporary browser-local recording behavior: IndexedDB stores one recording per IPA symbol, replacing the same key; users can replay after reload or delete it. The prior recording stays available if a replacement attempt fails. No recorder upload or Azure assessment call remains in the UI.
+- Enforced 10 seconds and 5 MB per recording, at most 20 recordings and 25 MB total. Storage-full, storage-error, microphone-denied, unsupported-browser, and interrupted-capture states are handled in EN/VI/ES. Interrupted partial audio is discarded and microphone tracks are released.
+- PASS 51 frontend unit tests, lint, typecheck, build, and 18/18 focused IPA browser scenarios across desktop/tablet/mobile. Scenarios cover reload, replacement, deletion, no POST, per-item/count/aggregate caps and ten-second auto-stop.
+- IPA-002-V1 is current PASS. V2 remains skipped pending a real-device microphone/playback walkthrough of cache reload, replace/delete and keyboard/mobile use; no physical audio result was inferred. IPA-002 stays `in_progress` until that report.
+- Reviewed product scope fingerprint: `d4e200ecc8fd5c6858a6e3818282b6059630dcd360d295d5aae1795cc9b8c8a9` over the recorder/cache and focused test paths at HEAD `55f195f89381c89df8095cad74ca53587c441460` (dirty tree). No backend change, production operation, commit or push.
+
+## 2026-10-24 - Local PostgreSQL port conflict fix
+
+- The default host mapping collided with the existing listener on `127.0.0.1:5432`. Changed Compose host port to 5433 while keeping PostgreSQL's container port 5432; synchronized `.env.example`, the direct-BE JDBC default, and README.
+- PASS `docker compose config`; `docker compose up -d postgres`; container healthy at `127.0.0.1:5433->5432`; `pg_isready`; host TCP connection; `node harness/verify.mjs`; `git diff --check`. The existing process on 5432 was left untouched.
+
+## 2026-10-25 - IPA-002 playback status and practice label
+
+- Changed the IPA action from “Thu âm” to “Luyện tập”. Playback now announces “Đang phát bản ghi…” (translated EN/ES too), disables the replay control while audio is playing, and re-enables it on pause/end. Starting a new capture or replacing/deleting a clip stops any current playback.
+- Recorded the user's report that recording, replay, replacement and deletion worked on their device, alongside the earlier real-microphone confirmation.
+- PASS: 51 FE unit tests, lint, typecheck, production build, and 18/18 IPA browser cases across desktop/tablet/mobile. `node harness/verify.mjs` and `git diff --check` pass.
+- IPA-002 is completed. IPA-003 remains deferred while Azure is unavailable. Current IPA-002 evidence fingerprint `b521a9d832736fee5fa3fd3c4d9b9432b84ecb177aaf5a5318106cdbe1245cdc` at HEAD `55f195f89381c89df8095cad74ca53587c441460`.
+
+## 2026-10-25 - IPA-003 deferred
+
+- User confirmed pronunciation feedback is not currently needed and requested that the option be temporarily set aside. Updated IPA-003's blocker and decision note; existing local-only IPA practice remains the current direction.
+- Backlog inspection found no other pending or eligible tracked feature: the remaining records are completed IPA-002 and deferred IPA-003. Future account-deletion and lesson-authoring work is mentioned in product requirements but has no scoped backlog entry yet.
+
+## 2026-10-25 - AUTH-005 account deletion implementation started
+
+- User approved a 30-day unavailable/purge lifecycle, no cancellation, fresh Google OIDC reauthentication with `max_age=300` and verified `auth_time` within five minutes, and empty-account creation after final purge. Approval covers local implementation and disposable verification, not production deployment or live-user deletion. Updated API/auth/database policy docs and the approved implementation plan.
+- Added V11 with deletion timestamp and purge index; account deletion marks the user unavailable under a row lock, revokes Spring sessions, and includes a bounded PostgreSQL `FOR UPDATE SKIP LOCKED` purge job after 30 days. OIDC deletion reauthentication is session-bound, preserves PKCE, requests `prompt=login`/`max_age=300`, rejects stale/missing `auth_time`, verifies the exact existing Google identity and local user, and never takes the auto-create path. Profile writes and ordinary OIDC profile refresh now lock the account row to avoid restoring stale active status.
+- Added localized VI/EN/ES profile deletion UI with reauthentication, a separate final acknowledgement checkbox, CSRF-protected endpoints, pending-period copy, and no-store responses.
+- PASS `sh ./mvnw -B -ntp -DskipTests compile`; PASS `npm run lint`, `npm run typecheck`, and `npm run build`; PASS harness validation and `git diff --check`. No tests were added or run in this turn. PostgreSQL migration, negative/security/concurrency checks, and browser/manual review remain outstanding; backup expiry must be enforced by deployment operations.
+- AUTH-005 remains `in_progress` pending required verification. No production DB, live Google account, deployment, commit, or push was used.
+
+## 2026-10-25 - AUTH-005 verification and concurrency fix
+
+- Implemented and verified deletion confirmation, CSRF/fresh same-user Google reauthentication, immediate unavailable status/session revocation, and bounded owner-only purge after 30 days. The PostgreSQL login/profile/delete race exposed an identity-query managed entity retaining stale active state; refreshed it under the row lock before checking status and writing provider metadata. Regression passes.
+- PASS: PostgreSQL 7/7 migration/purge/concurrency checks; targeted controlled OIDC 3/3; guarded H2 backend verify 78 tests, zero failures/errors and 7 PostgreSQL-only skips; FE 52 unit tests and 9/9 profile browser cases across desktop/tablet/mobile. Earlier FE lint/typecheck/build also passed. Whole-profile Axe initially found pre-existing footer contrast failures; deletion-section Axe passes and the footer is outside this scope.
+- V1/V2 evidence recorded with fingerprint `ea1d57671004717633cce2fa77f3e1459dc8c22bfd01287a48b9245f0839b316` at HEAD `55f195f89381c89df8095cad74ca53587c441460`. AUTH-005 stays in_progress for required V3 manual browser/Google/locale/accessibility/pending/sign-out observations; checklist added to approved plan. Backup expiry/restore replay remain operational requirements. Disposable PostgreSQL container removed; no production DB, deployment, commit or push.
+
+## 2026-10-25 - PostgreSQL default restored to 5432
+
+- At the user’s request, restored Compose host DB_PORT, example configuration, direct backend JDBC default, and README to 5432. Existing database/container data is unchanged.
+
+## 2026-10-25 - READING-001 local reading practice completed
+
+- User requested the next feature. AUTH-005 moved to blocked pending its required manual Google/browser review; IPA-003 stays deferred. Scoped and completed READING-001 using the existing protected Reading route without migrations or backend changes.
+- Added two original A1/A2 English reading passages, level filter, reference translations/English summaries, vocabulary, three comprehension questions per text, all-answer gating, accurate local results/explanations, locked submitted answers and clean retry/lesson switching. VI/EN/ES UI, language tags, focus handling, light/dark and responsive layouts included. Clearly discloses session-only results and no saved grades/progress/streaks.
+- PASS lint, typecheck, 56 FE unit tests, 12/12 focused Chromium browser cases and production build. Keyboard radio selection/focus, no API writes, route protection, scope-specific Axe scans, locale support, reset and no overflow verified. Inspected VI desktop light, EN tablet dark and ES mobile dark screenshots; these do not establish physical-device/screen-reader or cross-engine results. Initial unit assertion incorrectly checked radio.disabled instead of inherited fieldset disability; corrected the assertion and all checks passed.
+- Completed V1 evidence fingerprint `a9314f1a51ffc360b0971cc28675c3aea126a7275ad7cc87aa49b31c0e6084ce` at HEAD `55f195f89381c89df8095cad74ca53587c441460`. Preserved earlier dirty work; PostgreSQL defaults remain 5432. No production operation, commit or push.
+
+## 2026-10-25 - IPA guide discoverability
+
+- User could not find sound guidance because it was inside the practice/recording panel. Exposed existing authored pronunciation instructions on every one of the 44 sound cards, with a clear per-sound heading and native expandable steps for mirror/position, listening/repetition and optional record/replay. Reading guides does not mount the recorder or request microphone access. Removed duplicated guide text from the recorder panel. Guide language is explicitly Vietnamese.
+- PASS 8 focused IPA component tests, lint, typecheck, 3/3 guide browser cases across desktop/tablet/mobile and production build. All 44 guides and keyboard expansion tested; inspected desktop/mobile screenshots. Preserved current recording/cache and quiz behavior. Scope fingerprint `188aeb94d997ee2b084170beb0965d23f9f21cfabb522a5fba1f635f4d808c4c` at HEAD `55f195f89381c89df8095cad74ca53587c441460`; no backend/database change, commit or deployment.
+
+## 2026-10-25 - Compact IPA Guide with illustrated popup
+
+- User requested shorter cards with a Guide button opening tongue/mouth images. Removed the inline guide block and added a per-sound Guide action plus native modal. Original SVGs show a side-view tongue/teeth/palate schematic and a front-view lip shape, supported by text on airflow and voicing. All 44 sounds mapped; eight diphthongs have selectable start/end positions. Existing recorder/video/quiz paths preserved.
+- Schematics use IPA articulatory categories, reference https://www.seeingspeech.ac.uk/ipa-charts/ and are original drawings rather than copied media. UI discloses simplified anatomy and accent/context differences; link to actual articulator movement opens only on user action.
+- PASS 9 focused IPA component tests, all 58 FE unit tests, lint/typecheck/build, 3/3 targeted modal browser cases across desktop/tablet/mobile, scoped Axe and viewport checks. Fixed focus wrap after the first browser run found native reverse-Tab did not land on the final link. Escape/close restore focus, scroll lock is restored and guidance does not start recording. Inspected desktop/mobile screenshots. Fingerprint `7a63ad4e59c578899728f8add05eddc72e7655701acb21b9d051921671bc83cd`, HEAD `55f195f89381c89df8095cad74ca53587c441460`. No backend/migration/deployment/commit/push.
+
+## 2026-10-25 - IPA-004 reliable quiz completed
+
+- User authorized the reviewed fixes in order. Added a complete tokenized British-English practice lexicon; generation now checks every phoneme in each word and has exactly one semantic answer with no duplicate word/question signatures. Renamed Minimal Pair to Nhận diện âm. All-scope sets cover eight groups, answer slots and selected question types are balanced, and new sets are shuffled.
+- Added wrong-question-only practice with its own result label, full-transcription explanations, Guide access after checking, native radio selection/focus, local-session disclosure and cautious per-session study suggestions. Speech has playing status, replay prevention, Stop, cancellation on next/exit, stale-event/error guards and a 12-second watchdog. British transcription/voice limitations are visible. See `docs/decisions/0004-ipa-004-reliable-quiz.md`.
+- PASS generator tests across 1,620 sets / 24,300 questions; all 65 FE unit tests; lint/typecheck/build; 6 full quiz browser cases in light/dark on desktop/tablet/mobile and 21 existing IPA browser cases. Corrected initial test-only TypeScript selector options and unused import. Browser scans exposed quiz contrast defects in dark next-button and light result labels; fixed and scoped AA scans now pass. Final caption/copy touchups rechecked with 12 targeted unit tests, mobile-dark flow and normal production build. Inspected desktop/mobile screenshots. No real audible speech or human screen-reader result inferred.
+- IPA-004 completed with fingerprint `8aa4d663a6ad44940b08f2341b1820e0fcfa0616f2338891a0a83269c837ab2b` at HEAD `55f195f89381c89df8095cad74ca53587c441460`. Preserved earlier dirty work; no backend/schema/production operation, commit or push.
+
+## 2026-10-25 - IPA-005 account-synced manual completion completed
+
+- User requested retaining only explicit complete/incomplete flags and confirmed cross-device account sync. Prepared the concrete V12 impact/rollout/verification/recovery plan; user explicitly approved implementation and isolated H2/PostgreSQL checks, excluding existing-user DB migration/deployment.
+- Added V12 ipa_completions with composite owner/sound PK, 44 stable-key allowlist and owner cascade. GET/PUT endpoints derive owner from session, require USER/CSRF, accept only the completed boolean, validate keys, use no-store and serialize mark/unmark with account deletion through the owner-row lock. No quiz results, scores, audio or timestamps are stored. No streak/history credit is awarded. V13 is the renamed test-only rollback probe.
+- IPA Lab now loads remote state, saves explicit actions and restores marks/counts on reload/another device. The account-keyed route remount and fresh/no-store reads avoid shared client state. Load failures block writes; failed saves retain prior confirmed status; expired sessions clear flags. New labels/errors are VI/EN/ES. Quiz results do not alter marks.
+- PASS 16 PostgreSQL checks (8 completion, 4 migration, 4 deletion), full guarded backend verify 87 tests with zero failures/errors and 8 PG-only skips, FE 68 unit tests, lint/typecheck/build and 33 focused IPA browser cases. Final 6 quiz cases also assert no completion writes on quiz completion/retry. Initial setup issues (test path, stale-session status expectation, route fixture ordering and Next route-announcer selector collision) were corrected before final passing runs. PostgreSQL container removed; existing project DB was not touched.
+- V1/V2/V3 current PASS; IPA-005 completed. Fingerprint `76250a4383809d81f9a2d8c234d65c508d120ececb371c8dbe24f66b901904e4` at HEAD `55f195f89381c89df8095cad74ca53587c441460`. No deployment, commit or push. Activation against an existing DB remains outside this turn's approved scope; the new backend applies V12 at normal startup when rollout is scheduled.
+
+## 2026-10-25 - Completion counter UI and approved local activation
+
+- User reported …/12. Found local Docker/DB at V10 without completion table. User separately approved backup and upgrade of existing local DB/backend.
+- UI uses short loading/unavailable labels until known, then X/N done. Empty is 0/12; mark becomes 1/12; unmark becomes 0/12. Completed action explicitly offers Bỏ đánh dấu hoàn thành (EN/ES too).
+- PASS 69 FE unit tests, 27 IPA browser cases, lint/typecheck/build. Added explicit 0-to-1-to-0 regression and preserved reload/account/error coverage. Dev was stopped for checks and restarted on 3000.
+- Private validated pg_dump backup and old image ID/aggregate counts retained at /Users/lehoangthien/Documents/Codex/2026-10-24/mjmj/work/ipa005-local-rollout-6b_8_n62. Recreated only backend; Flyway applied V11/V12. DB now V12, completion table empty, all nine existing domain counts unchanged. Backend healthy/UP; FE login HTTP 200. No completion flags changed for smoke checks.
+- Fingerprint 596b05722a57eecf202bdd64fbffbf07da3d99f2f90d14743f9e9db7cc2a36ee, HEAD 55f195f89381c89df8095cad74ca53587c441460; no Git commit/push or production rollout.
+
+
+## 2026-10-25 - IPA-006 compact practice popup and mobile video
+
+- User authorized practice popup and mobile video fixes. Native dialogs preserve focus/Escape/scroll and keep cards compact. Closing stops active/late-granted microphone tracks and ignores stale save callbacks; IndexedDB playback/overwrite/delete preserved.
+- Video mounts eagerly after open, uses playsinline=1, preserves origin referrer and minimum202px height to satisfy200px viewport despite fractional rounding. Added retry and direct fallback. Official requirements: https://developers.google.com/youtube/player_parameters and https://developers.google.com/youtube/iframe_api_reference.
+- PASS 73 FE unit tests, lint/typecheck/build, 27 IPA browser cases desktop/tablet/mobile. Touch/320px viewport, recording/cache, retry/close/focus and scoped Axe pass; mobile screenshots inspected. Initial fractional sizing and missing fixture h1 failures fixed before final pass.
+- Separate anonymous live BBC/YouTube smoke in mobile Chromium observed advancing video after tap (1.402065s, readyState4, paused=false). Standalone smoke does not prove physical iPhone/Safari; these and real screen-reader review were not exercised. Scratch metadata /Users/lehoangthien/Documents/Codex/2026-10-24/mjmj/work/ipa006-media-3yub1agq.
+- Fingerprint 6925e8dcadec1c01375494cfd79c4e7ace8e13193d9c53862759f906355a25da; HEAD 55f195f89381c89df8095cad74ca53587c441460; prior dirty work preserved. Normal build restored after fixture checks; FE dev restarted on3000 and login HTTP200. No BE/DB change, commit or push.
+
+
+## 2026-10-25 - IPA-007 compact actions and locale consistency
+
+- User requested compact completion/Guide/listen controls and removal of Vietnamese when English is selected. Completion is now a44px icon toggle in the card header with full localized accessible action/title and pressed/busy state; Guide and short Listen share a neutral secondary row. Primary actions keep touch targets. Improved scoped action colors for AA contrast.
+- Added central VI/EN/ES IPA phrase translations covering all44 guides,eight group descriptions,articulation/SVG labels,practice/video popups,recorder title,quiz setup/questions/explanations/results. Quiz data/answers stay stable when language changes. Found shared sidebar/descriptions/features/profile-menu hardcoded too; localized those labels via existing messages. Native locale autonyms intentionally remain.
+- PASS76 unit tests,lint,typecheck,normal build. PASS45 distinct IPA browser cases across27+18 scoped runs; final6 locale cases repeated after shared navigation fix, plus9 profile cases PASS. Covers mark/unmark counts,language reload,menus,popups,English quiz results,mobile/tablet/desktop andlight/dark,scoped A/AA. Desktop dark/mobile light screenshots inspected. Initial source/test setup errors,contrast/name mismatch failures and overbroad locale-autonym assertion corrected before final passing runs. Physical devices/WebKit/actual speech/screen reader untested.
+- Fingerprint 7aab64d795c0c2bf4ff417003da06aca702f64286bb95d8698e7401a6ad5ebb5; HEAD 55f195f89381c89df8095cad74ca53587c441460; prior dirty work preserved. FE dev stopped for isolated tests/normal build then restarted on3000. Backend/DB untouched; no commit/push. Scratch reports in /Users/lehoangthien/Documents/Codex/2026-10-24/mjmj/work/ipa007-*.

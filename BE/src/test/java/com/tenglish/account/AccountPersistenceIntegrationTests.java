@@ -44,7 +44,7 @@ class AccountPersistenceIntegrationTests {
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM ipa_sounds", Integer.class)).isEqualTo(6);
         assertThat(jdbc.queryForObject(
                 "SELECT COUNT(*) FROM flyway_schema_history WHERE success = true AND version IS NOT NULL", Integer.class))
-                .isEqualTo(10);
+                .isEqualTo(12);
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM users", Integer.class)).isZero();
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM user_identities", Integer.class)).isZero();
         assertThat(jdbc.queryForObject(

@@ -10,7 +10,8 @@ import { useLocale } from "@/i18n/locale-provider";
 export function LoginPanel({ error }: { error?: string }) {
   const { t } = useLocale();
   const message = error === "configuration" ? t.authConfiguration
-    : error === "unauthorized" || error === "unavailable" ? t.authUnauthorized
+    : error === "unauthorized" ? t.authUnauthorized
+      : error === "unavailable" ? t.authUnavailable
       : error === "canceled" ? t.authCanceled
         : error === "persistence" ? t.authPersistence : error ? t.authFailed : null;
   return <main className="auth-page">

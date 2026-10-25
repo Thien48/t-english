@@ -40,7 +40,8 @@ public class AccountProfileService {
             throw new ProfileUpdateException("Timezone must be a valid IANA timezone.");
         }
 
-        var user = requireActive(userId);
+        var user = users.findByIdForUpdate(userId).orElseThrow(LocalAccountUnavailableException::new);
+        if (!"active".equals(user.getStatus())) throw new LocalAccountUnavailableException();
         user.updateLearningPreferences(preferredLanguage, updateLanguage, timezone, updateTimezone, clock.instant());
         return response(users.save(user));
     }

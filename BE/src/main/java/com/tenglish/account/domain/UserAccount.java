@@ -24,6 +24,7 @@ public class UserAccount {
     @Column(nullable = false, length = 16) private String status;
     @Column(name = "created_at", nullable = false) private Instant createdAt;
     @Column(name = "updated_at", nullable = false) private Instant updatedAt;
+    @Column(name = "deletion_requested_at") private Instant deletionRequestedAt;
 
     protected UserAccount() {}
 
@@ -62,6 +63,7 @@ public class UserAccount {
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
     public String getStatus() { return status; }
+    public Instant getDeletionRequestedAt() { return deletionRequestedAt; }
 
     public void refreshProviderProfile(String contactEmail, String displayName, String avatarUrl, Instant now) {
         this.contactEmail = contactEmail;
@@ -88,7 +90,16 @@ public class UserAccount {
     }
 
     public void beginDeletion(Instant now) {
+        if ("deleting".equals(status)) {
+            if (deletionRequestedAt == null) {
+                deletionRequestedAt = now;
+                updatedAt = now;
+            }
+            return;
+        }
+        if (!"active".equals(status)) throw new IllegalStateException("Account is unavailable");
         status = "deleting";
+        deletionRequestedAt = now;
         updatedAt = now;
     }
 }

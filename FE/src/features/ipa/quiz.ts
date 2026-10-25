@@ -1,10 +1,10 @@
 import { ipaLessonGroups, type IpaGroupSlug } from "./lab-catalog";
+import { quizLexicon, type QuizWord } from "./quiz-lexicon";
 
 export type IpaQuizScope = IpaGroupSlug | "all";
-export type IpaQuizQuestionType = "minimal-pair" | "odd-one-out";
-
-export const allQuizQuestionTypes: IpaQuizQuestionType[] = ["minimal-pair", "odd-one-out"];
-
+export type IpaQuizQuestionType = "sound-identification" | "odd-one-out";
+export const allQuizQuestionTypes: IpaQuizQuestionType[] = ["sound-identification", "odd-one-out"];
+export type IpaQuizOption = QuizWord;
 export interface IpaQuizQuestion {
   id: string;
   group: IpaGroupSlug;
@@ -16,72 +16,66 @@ export interface IpaQuizQuestion {
   answerWord: string;
   answerSymbol: string;
   type: IpaQuizQuestionType;
+  explanation: string;
+}
+export interface IpaQuizAnswer { question: IpaQuizQuestion; selectedAnswer: string; correct: boolean }
+export type QuizRandom = () => number;
+
+export function targetPhoneme(symbol: string): string { return symbol === "/e/ or /ɛ/" ? "e" : symbol.replaceAll("/", ""); }
+export function containsSound(word: QuizWord, symbol: string): boolean { return word.phonemes.includes(targetPhoneme(symbol)); }
+export function shuffle<T>(values: readonly T[], random: QuizRandom): T[] {
+  const copy = [...values];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function answerSlots(count: number, random: QuizRandom) { return shuffle(Array.from({ length: count }, (_, i) => i % 4), random); }
+function placeAnswer(options: readonly QuizWord[], correct: string, slot: number, random: QuizRandom): QuizWord[] {
+  const distractors = shuffle(options.filter(option => option.word !== correct), random);
+  distractors.splice(slot, 0, options.find(option => option.word === correct)!);
+  return distractors;
 }
 
-export interface IpaQuizOption {
-  word: string;
-  symbol: string;
-}
-
-export interface IpaQuizAnswer {
-  question: IpaQuizQuestion;
-  selectedAnswer: string;
-  correct: boolean;
-}
-
-const allLessons = ipaLessonGroups.flatMap(group => group.lessons.map(sound => ({ group, sound })));
-
-export function buildQuizQuestions(scope: IpaQuizScope, count: 10 | 20, types: IpaQuizQuestionType[] = allQuizQuestionTypes): IpaQuizQuestion[] {
-  if (types.length === 0) return [];
-  const source = scope === "all" ? allLessons : allLessons.filter(item => item.group.slug === scope);
+export function buildQuizQuestions(scope: IpaQuizScope, count: 10 | 20, types: IpaQuizQuestionType[] = allQuizQuestionTypes, random: QuizRandom = Math.random): IpaQuizQuestion[] {
+  if (!types.length) return [];
+  const groups = shuffle(ipaLessonGroups.filter(group => scope === "all" || group.slug === scope), random);
+  if (!groups.length) return [];
+  const sounds = new Map(groups.map(group => [group.slug, shuffle(group.lessons, random)]));
+  const questionTypes = shuffle(Array.from({ length: count }, (_, i) => types[i % types.length]), random);
+  const slots = answerSlots(count, random);
+  const used = new Set<string>();
   return Array.from({ length: count }, (_, index) => {
-    const current = source[index % source.length];
-    const exampleIndex = Math.floor(index / source.length) % current.sound.examples.length;
-    const word = current.sound.examples[exampleIndex];
-    const type = types[index % types.length];
-    if (type === "minimal-pair") {
-      const distractors = takeRotated(allLessons, current.sound.symbol, index, 3)
-        .map((item, distractorIndex) => ({ word: item.sound.examples[(index + distractorIndex) % item.sound.examples.length], symbol: item.sound.symbol }));
+    const group = groups[index % groups.length];
+    const lessons = sounds.get(group.slug)!;
+    const sound = lessons[Math.floor(index / groups.length) % lessons.length];
+    const type = questionTypes[index];
+    const matches = quizLexicon.filter(word => containsSound(word, sound.symbol));
+    const outsiders = quizLexicon.filter(word => !containsSound(word, sound.symbol));
+    if (matches.length < 3 || outsiders.length < 3) throw new Error(`Incomplete quiz lexicon for ${sound.symbol}`);
+    for (let attempt = 0; attempt < 200; attempt++) {
+      const selected = shuffle(matches, random).slice(0, type === "odd-one-out" ? 3 : 1);
+      const other = shuffle(outsiders, random).slice(0, type === "odd-one-out" ? 1 : 3);
+      const answer = type === "odd-one-out" ? other[0] : selected[0];
+      const signature = `${type}:${sound.symbol}:${[...selected, ...other].map(word => word.word).sort().join("|")}`;
+      if (used.has(signature)) continue;
+      used.add(signature);
       return {
-        id: `${scope}-${index}-${current.sound.symbol}`,
-        group: current.group.slug,
-        groupTitle: current.group.title,
-        symbol: current.sound.symbol,
-        prompt: `Từ nào chứa âm ${current.sound.symbol}?`,
-        options: rotate([{ word, symbol: current.sound.symbol }, ...distractors], index),
-        correctAnswer: word,
-        answerWord: word,
-        answerSymbol: current.sound.symbol,
-        type,
+        id: signature, group: group.slug, groupTitle: group.title, symbol: sound.symbol, type,
+        prompt: type === "sound-identification" ? `Từ nào chứa âm ${sound.symbol}?` : `Ba từ chứa âm ${sound.symbol}. Từ nào không chứa âm này?`,
+        options: placeAnswer([...selected, ...other], answer.word, slots[index], random),
+        correctAnswer: answer.word, answerWord: answer.word, answerSymbol: answer.transcription,
+        explanation: type === "sound-identification"
+          ? `${answer.word} ${answer.transcription} chứa âm ${sound.symbol}. Ba từ còn lại không chứa âm này theo phiên âm dùng trong bài.`
+          : `${answer.word} ${answer.transcription} không chứa âm ${sound.symbol}. Ba từ còn lại đều chứa âm này theo phiên âm dùng trong bài.`,
       };
     }
-    const outsider = allLessons.find((item, offset) => item.sound.symbol !== current.sound.symbol && offset >= index % allLessons.length)
-      ?? allLessons.find(item => item.sound.symbol !== current.sound.symbol)!;
-    const outsiderWord = outsider.sound.examples[index % outsider.sound.examples.length];
-    return {
-      id: `${scope}-${index}-${current.sound.symbol}`,
-      group: current.group.slug,
-      groupTitle: current.group.title,
-      symbol: current.sound.symbol,
-      prompt: `Ba từ cùng luyện âm ${current.sound.symbol}. Từ nào có âm khác?`,
-      options: rotate([
-        ...current.sound.examples.map(example => ({ word: example, symbol: current.sound.symbol })),
-        { word: outsiderWord, symbol: outsider.sound.symbol },
-      ], index),
-      correctAnswer: outsiderWord,
-      answerWord: outsiderWord,
-      answerSymbol: outsider.sound.symbol,
-      type,
-    };
+    throw new Error("Unable to produce a distinct quiz question");
   });
 }
 
-function takeRotated(values: typeof allLessons, excludedSymbol: string, offset: number, count: number) {
-  const unique = values.filter(item => item.sound.symbol !== excludedSymbol);
-  return Array.from({ length: count }, (_, index) => unique[(offset + index) % unique.length]);
-}
-
-function rotate<T>(values: T[], offset: number) {
-  const shift = offset % values.length;
-  return [...values.slice(shift), ...values.slice(0, shift)];
+export function reshuffleQuestions(questions: readonly IpaQuizQuestion[], random: QuizRandom = Math.random): IpaQuizQuestion[] {
+  const slots = answerSlots(questions.length, random);
+  return shuffle(questions, random).map((question, index) => ({ ...question, options: placeAnswer(question.options, question.correctAnswer, slots[index], random) }));
 }

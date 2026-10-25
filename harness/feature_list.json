@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-23",
+  "updated_at": "2026-10-25",
   "features": [
     {
       "id": "FOUNDATION-001",
@@ -1507,7 +1507,7 @@
       "name": "Interactive IPA Chart",
       "description": "Finish and verify the public IPA chart, multilingual guidance, reference audio, and accessible interactions.",
       "priority": "P1",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "FOUNDATION-001"
       ],
@@ -1661,9 +1661,56 @@
           "procedure": "User manually reviewed IPA video/audio playback and screen-reader behavior, then explicitly reported PASS.",
           "scope": "The same authenticated IPA UI reviewed by the latest V2 evidence.",
           "summary": "User-reported manual PASS for required video/audio playback and assistive-technology review."
+        },
+        {
+          "checked_at": "2026-10-25T08:07:30+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "188aeb94d997ee2b084170beb0965d23f9f21cfabb522a5fba1f635f4d808c4c",
+          "cwd": "FE",
+          "scope": "SHA-256 over sorted IPA lab component/catalog, global CSS and IPA lab unit/course browser tests; path + NUL + bytes + NUL.",
+          "requirement_id": "IPA-001-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/ipa-lab.test.tsx; npm run lint; npm run typecheck; npm run build",
+          "summary": "Guide discoverability follow-up: all 8 focused IPA component tests passed, including visible guide text for every one of the 44 sounds, native expandable steps, and no microphone request or recording mount when reading guidance. Lint, strict typecheck and production build pass. Existing authored Vietnamese guide content is unchanged and now carries lang=vi."
+        },
+        {
+          "checked_at": "2026-10-25T08:07:30+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "188aeb94d997ee2b084170beb0965d23f9f21cfabb522a5fba1f635f4d808c4c",
+          "cwd": "FE",
+          "scope": "SHA-256 over sorted IPA lab component/catalog, global CSS and IPA lab unit/course browser tests; path + NUL + bytes + NUL.",
+          "requirement_id": "IPA-001-V2",
+          "outcome": "pass",
+          "command": "npm run test:e2e -- tests/e2e/ipa-course.spec.ts --grep 'guide is visible'",
+          "summary": "3/3 focused Chromium cases pass across desktop/tablet/mobile: guides immediately visible across all eight groups and 44 sounds, steps open by keyboard, recording remains closed and no horizontal overflow. Inspected current desktop/mobile screenshots. This scoped UI follow-up does not claim new real-device audio or assistive-technology observations."
+        },
+        {
+          "checked_at": "2026-10-25T08:34:54+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "7a63ad4e59c578899728f8add05eddc72e7655701acb21b9d051921671bc83cd",
+          "cwd": "FE",
+          "scope": "SHA-256 over sorted IPA lab/guide modal source and CSS, articulation profiles, global CSS and IPA unit/browser tests; path + NUL + bytes + NUL.",
+          "requirement_id": "IPA-001-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/ipa-lab.test.tsx; npm run lint; npm run typecheck; npm test -- --run; npm run build",
+          "summary": "Replaced inline guidance with a compact Guide button and native modal. PASS all 58 FE unit tests (9 focused IPA component cases), lint, typecheck and production build. All 44 sounds have schematic tongue/lip profiles; eight diphthongs have start/end positions. Tests verify selected guidance, diagrams, phase changes, no microphone access and trigger focus restoration. Original SVG diagrams reference IPA articulatory categories; UI describes their schematic/English-accent limitations and links to Seeing Speech."
+        },
+        {
+          "checked_at": "2026-10-25T08:34:54+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "7a63ad4e59c578899728f8add05eddc72e7655701acb21b9d051921671bc83cd",
+          "cwd": "FE",
+          "scope": "SHA-256 over sorted IPA lab/guide modal source and CSS, articulation profiles, global CSS and IPA unit/browser tests; path + NUL + bytes + NUL.",
+          "requirement_id": "IPA-001-V2",
+          "outcome": "pass",
+          "command": "npm run test:e2e -- tests/e2e/ipa-course.spec.ts --grep 'guide popup'",
+          "summary": "PASS 3/3 targeted Chromium cases across desktop/tablet/mobile, including 44 Guide buttons, illustrated modal, Tab/Shift+Tab focus loop, Escape, trigger focus restore, diphthong changes, no recording mount, dialog-scoped Axe scans and no modal overflow. Initial native reverse-Tab behavior did not wrap to the final link; added an explicit focus loop and regression passes. Inspected desktop/mobile screenshots. No physical-device, new audible playback or screen-reader result is inferred."
         }
       ],
-      "status": "completed",
       "blocked_reason": null,
       "existing_implementation": [
         {
@@ -1700,13 +1747,13 @@
         },
         {
           "id": "IPA-002-AC4",
-          "description": "Stop media tracks and release object URLs/resources on stop/unmount; keep audio local with no upload or persistence by default."
+          "description": "Keep each recording in this browser in IndexedDB under its IPA sound until the learner replaces or deletes it; never upload recordings. Clearly explain local storage, bound size/count, and release active media resources."
         }
       ],
       "verification_requirements": [
         {
           "id": "IPA-002-V1",
-          "description": "Run component/browser tests with controlled media devices for recording/playback/permission/capability/error and resource cleanup behavior.",
+          "description": "Automated component/browser checks for recording, playback state, permissions, capability/errors, IndexedDB persistence, replacement/deletion, limits, accessibility behavior, and upload absence.",
           "kind": "automated",
           "required": true,
           "criteria": [
@@ -1718,14 +1765,12 @@
         },
         {
           "id": "IPA-002-V2",
-          "description": "Manually check real-device microphone permission, playback, keyboard operation, mobile behavior, and absence of audio uploads.",
+          "description": "User-reported real-device check for microphone permission/capture and audible playback; browser automation covers persistence, replacement/deletion, responsive controls, playback status, and no-upload behavior.",
           "kind": "manual",
           "required": true,
           "criteria": [
             "IPA-002-AC1",
-            "IPA-002-AC2",
-            "IPA-002-AC3",
-            "IPA-002-AC4"
+            "IPA-002-AC2"
           ]
         }
       ],
@@ -1766,6 +1811,55 @@
           "procedure": "User manually exercised the real microphone recording UI and reported that everything worked correctly.",
           "scope": "Current five-path IPA-002 recorder scope, including the visible expand/collapse control.",
           "summary": "User-reported PASS for real-device permission, recording, playback, and UI behavior; implementation contains no network upload path."
+        },
+        {
+          "requirement_id": "IPA-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-24T22:28:36+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d4e200ecc8fd5c6858a6e3818282b6059630dcd360d295d5aae1795cc9b8c8a9",
+          "cwd": "FE",
+          "command": "npm test; npm run lint; npm run typecheck; npm run build; npm run test:e2e -- tests/e2e/ipa-course.spec.ts",
+          "scope": "SHA-256 over sorted recorder/cache implementation and focused unit/browser tests.",
+          "summary": "PASS: all 51 frontend unit tests; ESLint; strict typecheck; Next.js production build; 18/18 IPA browser scenarios across desktop/tablet/mobile. Coverage includes gesture-only microphone request, permission/capability/interruption states, local IndexedDB save/restore across reload, replacement and deletion, no POST requests, 10-second auto-stop, 5 MB item limit, 20-item limit and 25 MB aggregate limit. Browser microphone was controlled/mock, not physical."
+        },
+        {
+          "requirement_id": "IPA-002-V2",
+          "outcome": "skipped",
+          "checked_at": "2026-10-24T22:28:36+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d4e200ecc8fd5c6858a6e3818282b6059630dcd360d295d5aae1795cc9b8c8a9",
+          "cwd": ".",
+          "procedure": "Manual real-device walkthrough: record with a physical microphone, play audio, reload and play the saved copy, replace/delete it, navigate with keyboard on mobile layout, and inspect requests for absence of audio upload.",
+          "scope": "Updated IPA-002 V2 coverage for the IndexedDB cache behavior.",
+          "summary": "Automated browser checks pass with a controlled microphone. No physical-device recording or audible playback was performed in this session.",
+          "reason": "The required real-device microphone and playback walkthrough must be performed and reported by the user."
+        },
+        {
+          "requirement_id": "IPA-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-25T00:09:16+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b521a9d832736fee5fa3fd3c4d9b9432b84ecb177aaf5a5318106cdbe1245cdc",
+          "cwd": "FE",
+          "command": "npm test; npm run lint; npm run typecheck; npm run build; npm run test:e2e -- tests/e2e/ipa-course.spec.ts",
+          "scope": "SHA-256 over sorted IPA recorder/cache/lab implementation and focused unit/browser tests.",
+          "summary": "PASS: 51 frontend unit tests, ESLint, strict typecheck, production build, and 18/18 focused IPA browser scenarios across desktop/tablet/mobile. Includes IndexedDB reload/replace/delete, size/count/aggregate/duration limits, no POST, playback live status and disabled repeat-play button, EN/VI/ES local-storage messaging, and the Luyện tập label."
+        },
+        {
+          "requirement_id": "IPA-002-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-25T00:09:16+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b521a9d832736fee5fa3fd3c4d9b9432b84ecb177aaf5a5318106cdbe1245cdc",
+          "cwd": ".",
+          "procedure": "The user reported checking the practice functions and successfully recording, replaying, replacing, and deleting recordings on their device. This includes the prior explicit real-device microphone permission/capture and audible playback report.",
+          "scope": "Physical microphone capture and audible playback, complemented by current V1 browser evidence for cache reload, replacement/deletion, playback-status control and responsive behavior.",
+          "summary": "PASS based on the user-reported real-device review: recording, playback, replacement and deletion worked. Browser automation independently verifies the new playback indicator/disabled state and local persistence."
         }
       ],
       "blocked_reason": null,
@@ -1875,10 +1969,555 @@
           "scope": "Consent wording, EN/VI/ES clarity, keyboard/screen-reader behavior, unavailable and low-confidence states, and reference-word comparison.",
           "summary": "Automated responsive and accessibility-oriented flows pass; no live-provider or human interpretation result was inferred.",
           "reason": "The required manual V3 review has not yet been reported."
+        },
+        {
+          "requirement_id": "IPA-003-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-24T21:44:10+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "5ea087c07e1b8cb023468b0acfc63ff697991ed81972203e349073f2ababf324",
+          "cwd": ".",
+          "command": "node harness/verify.mjs --backend --allow-test-migrations; node harness/verify.mjs --frontend; cd FE && npx --no-install playwright install chromium && npm run test:e2e",
+          "scope": "SHA-256 of sorted tracked pronunciation backend main/test paths, IPA feature paths, IPA browser/recorder unit tests, backend env example and IPA-003 decision. Existing product implementation unchanged.",
+          "summary": "Backend Maven verify PASS: 70 tests, zero failures/errors, two PostgreSQL-only skips. FE lint, 48 unit tests, typecheck and production build PASS. Initial browser run lacked installed Chromium; after installation, all 9 IPA scenarios passed within 63/66 overall passes. Three saved-vocabulary DELETE-request assertions failed outside IPA scope. Node 24.13.0 is below the declared engine range. No live Azure or manual V3 result."
         }
       ],
-      "blocked_reason": "Implementation and automated verification are complete; awaiting required IPA-003-V3 manual review with a real microphone and configured Azure Speech provider.",
+      "blocked_reason": "Deferred by the user; pronunciation feedback is not needed currently. Resume only when the user schedules it again.",
       "existing_implementation": []
+    },
+    {
+      "id": "AUTH-005",
+      "name": "Account Deletion",
+      "description": "Let a learner request secure account deletion, revoke sessions, and purge owned data under an approved retention policy.",
+      "priority": "P1",
+      "status": "blocked",
+      "dependencies": [
+        "AUTH-004",
+        "USER-001",
+        "PROGRESS-001",
+        "PROGRESS-002",
+        "PROGRESS-003",
+        "PROGRESS-004"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AUTH-005-AC1",
+          "description": "Provide a localized, accessible deletion confirmation that clearly describes the approved pending and purge behavior."
+        },
+        {
+          "id": "AUTH-005-AC2",
+          "description": "Require an authenticated account, CSRF protection, and a recent verified reauthentication before the owner can request deletion."
+        },
+        {
+          "id": "AUTH-005-AC3",
+          "description": "Make a deleting account unavailable immediately and revoke all of its sessions without affecting other users."
+        },
+        {
+          "id": "AUTH-005-AC4",
+          "description": "Purge only the owner’s profile, identity, and personal learning data according to the approved retention lifecycle; preserve shared educational content."
+        },
+        {
+          "id": "AUTH-005-AC5",
+          "description": "Prevent stale sessions, concurrent writes, and login races from restoring access or exposing partially deleted data."
+        },
+        {
+          "id": "AUTH-005-AC6",
+          "description": "Keep deletion processing idempotent, bounded, recoverable, and free of private data in logs."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AUTH-005-V1",
+          "description": "Approve the retention, backup, cancellation, and recent-authentication policy and review the deletion security design.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "AUTH-005-AC1",
+            "AUTH-005-AC2",
+            "AUTH-005-AC4",
+            "AUTH-005-AC6"
+          ]
+        },
+        {
+          "id": "AUTH-005-V2",
+          "description": "Run authenticated negative, owner-isolation, session-revocation, login/write-race, purge, and PostgreSQL migration/rollback tests.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AUTH-005-AC2",
+            "AUTH-005-AC3",
+            "AUTH-005-AC4",
+            "AUTH-005-AC5",
+            "AUTH-005-AC6"
+          ]
+        },
+        {
+          "id": "AUTH-005-V3",
+          "description": "Manually review the deletion confirmation, recent-authentication flow, pending state, locale/accessibility behavior, and sign-out on a real browser.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "AUTH-005-AC1",
+            "AUTH-005-AC2",
+            "AUTH-005-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-25T07:32:15+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ea1d57671004717633cce2fa77f3e1459dc8c22bfd01287a48b9245f0839b316",
+          "cwd": ".",
+          "scope": "SHA-256 over sorted BE/src files plus profile page/form, login panel, shared CSS/messages, profile tests and AUTH-005 API/auth/database/plan documents; relative path + NUL + file bytes + NUL.",
+          "requirement_id": "AUTH-005-V1",
+          "outcome": "pass",
+          "procedure": "Review approved local migration plan and scoped account-deletion security boundaries.",
+          "summary": "User approved retention/no cancellation/fresh Google reauthentication/new empty account after purge. Reviewed principal ownership, CSRF, verified OIDC freshness and exact identity, session invalidation, bounded owner-only purge and logs. PostgreSQL exposed stale managed-user overwrite during login; fixed by refresh under row lock and regression passed. Backup expiry and restore replay are operational requirements before production rollout."
+        },
+        {
+          "checked_at": "2026-10-25T07:32:15+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ea1d57671004717633cce2fa77f3e1459dc8c22bfd01287a48b9245f0839b316",
+          "cwd": ".",
+          "scope": "SHA-256 over sorted BE/src files plus profile page/form, login panel, shared CSS/messages, profile tests and AUTH-005 API/auth/database/plan documents; relative path + NUL + file bytes + NUL.",
+          "requirement_id": "AUTH-005-V2",
+          "outcome": "pass",
+          "command": "Guarded node harness/verify.mjs --backend --allow-test-migrations; Maven AccountDeletionPostgresIntegrationTests and PostgresMigrationVerificationTests on disposable loopback PostgreSQL 17; three targeted AdminOidcProtocolTests; FE npm test -- --run and npm run test:e2e -- tests/e2e/profile.spec.ts",
+          "summary": "Backend 78 tests, zero failures/errors, seven PostgreSQL-only skips; separate PostgreSQL suite 7/7 passed including V10-to-V11 upgrade/backfill/index, failed V12 rollback, cascade/shared content preservation, bounded and concurrent purge, concurrent login/profile/delete. OIDC 3/3 passed for owner reauth/CSRF/proof/session revocation, stale auth_time and switched Google identity. FE 52 unit and 9 responsive profile browser tests passed. Earlier lint/typecheck/build passed. Disposable PostgreSQL container removed."
+        },
+        {
+          "checked_at": "2026-10-25T07:32:15+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ea1d57671004717633cce2fa77f3e1459dc8c22bfd01287a48b9245f0839b316",
+          "cwd": ".",
+          "scope": "SHA-256 over sorted BE/src files plus profile page/form, login panel, shared CSS/messages, profile tests and AUTH-005 API/auth/database/plan documents; relative path + NUL + file bytes + NUL.",
+          "requirement_id": "AUTH-005-V3",
+          "outcome": "skipped",
+          "procedure": "Follow remaining manual checklist in docs/migrations/0007-auth-005-account-deletion.md with a disposable local learner and real Google OIDC.",
+          "summary": "Controlled-provider protocol checks and fixture-backed browser checks passed; no real Google/browser manual review was inferred.",
+          "reason": "Manual locale/accessibility, fresh Google reauthentication, final confirmation, sign-out and pending-account walkthrough has not been reported."
+        }
+      ],
+      "existing_implementation": [],
+      "blocked_reason": "Implementation and automated checks pass; awaiting required manual Google/browser verification (AUTH-005-V3). User requested proceeding to the next feature."
+    },
+    {
+      "id": "READING-001",
+      "name": "Local Reading Practice",
+      "description": "Two original A1/A2 English reading exercises with translated support, local comprehension checks and explanations; no persisted grades or progress.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "FOUNDATION-001",
+        "AUTH-004"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "READING-001-AC1",
+          "description": "Offer level-filtered A1/A2 reading exercises through the existing protected Reading route."
+        },
+        {
+          "id": "READING-001-AC2",
+          "description": "Require an answer to every question, show accurate local results and explanations, and allow a clean retry or lesson switch."
+        },
+        {
+          "id": "READING-001-AC3",
+          "description": "Provide VI/EN/ES support, English content language tags, keyboard focus and responsive light/dark layouts."
+        },
+        {
+          "id": "READING-001-AC4",
+          "description": "Clearly disclose that answers/results disappear on leaving/reload and do not submit grades, progress or streak credits."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "READING-001-V1",
+          "description": "Verify filtering, all-answer gating, grading, reset, locale changes and no learning-data writes with focused unit/browser checks and frontend static/build checks.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "READING-001-AC1",
+            "READING-001-AC2",
+            "READING-001-AC3",
+            "READING-001-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "READING-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-25T08:02:42+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a9314f1a51ffc360b0971cc28675c3aea126a7275ad7cc87aa49b31c0e6084ce",
+          "cwd": "FE",
+          "command": "npm run lint; npm run typecheck; npm test -- --run; npm run test:e2e -- tests/e2e/reading.spec.ts; npm run build",
+          "scope": "SHA-256 over sorted reading feature source files, dynamic home section page, home navigation, i18n messages, reading unit/browser tests and product requirements; path + NUL + bytes + NUL.",
+          "summary": "PASS ESLint, strict typecheck, all 56 unit tests and production build; 12/12 focused Chromium cases across desktop/tablet/mobile. Checks include protected route, filters, all-answer gating, correct/mixed scoring, immutable submitted choices, retry/lesson-switch reset, locale change preserving answers, translated support, English content tags, keyboard radios/focus, reload reset and no learning writes. Scoped Axe scans in VI light and EN/ES dark pass, with no horizontal overflow. Inspected screenshots at 1440x900 VI light, 768x1024 EN dark and 390x844 ES dark. No physical-device/screen-reader or cross-browser certification claimed."
+        }
+      ],
+      "existing_implementation": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "IPA-004",
+      "name": "Reliable IPA Quiz",
+      "description": "Correct IPA quiz semantics, balance groups and answer positions, randomize new sets and improve wrong-answer review, guides and playback feedback.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "IPA-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "IPA-004-AC1",
+          "description": "Use complete tokenized word pronunciations to ensure exactly one valid answer and no duplicate words; rename sound identification accurately."
+        },
+        {
+          "id": "IPA-004-AC2",
+          "description": "Cover all eight groups in comprehensive quizzes, balance answer positions and selected types, and generate distinct valid new sets."
+        },
+        {
+          "id": "IPA-004-AC3",
+          "description": "Support missed-question retry, full-transcription feedback, per-sound Guide, accessible selection/focus and bounded audio playback with cleanup."
+        },
+        {
+          "id": "IPA-004-AC4",
+          "description": "Keep results local to the practice session and disclose British transcription and synthetic-voice limitations."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "IPA-004-V1",
+          "description": "Verify generator invariants across every scope, count/type combination and multiple seeded runs, including regressions for cat/tea and duplicate sun.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "IPA-004-AC1",
+            "IPA-004-AC2"
+          ]
+        },
+        {
+          "id": "IPA-004-V2",
+          "description": "Verify quiz/review/retry/guide/audio/error/accessibility flows with unit and responsive browser checks; run frontend lint/typecheck/build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "IPA-004-AC3",
+            "IPA-004-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-25T09:07:58+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "8aa4d663a6ad44940b08f2341b1820e0fcfa0616f2338891a0a83269c837ab2b",
+          "cwd": "FE",
+          "scope": "SHA-256 over sorted quiz engine/lexicon/speech hook/UI/CSS, course catalog, IPA unit/browser tests and IPA-004 decision; path + NUL + bytes + NUL.",
+          "requirement_id": "IPA-004-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/ipa-quiz-engine.test.ts",
+          "summary": "PASS 4 generator tests covering all 9 scopes, 10/20 counts and 3 type combinations over 30 seeds: 1,620 sets / 24,300 questions. Every question has exactly one semantic answer and 4 unique words, no duplicate set signatures, balanced slots/types and all 8 groups in comprehensive sets. Explicit cat/tea/sun, affricate, diphthong and non-rhotic-car regressions covered. All 44 sounds have at least 3 matching words; separate seeds vary sets and seeded runs reproduce. Linguistic correctness remains an authored data responsibility under the declared traditional British model."
+        },
+        {
+          "checked_at": "2026-10-25T09:07:58+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "8aa4d663a6ad44940b08f2341b1820e0fcfa0616f2338891a0a83269c837ab2b",
+          "cwd": "FE",
+          "scope": "SHA-256 over sorted quiz engine/lexicon/speech hook/UI/CSS, course catalog, IPA unit/browser tests and IPA-004 decision; path + NUL + bytes + NUL.",
+          "requirement_id": "IPA-004-V2",
+          "outcome": "pass",
+          "command": "npm run lint; npm run typecheck; npm test -- --run; npm run test:e2e -- tests/e2e/ipa-quiz.spec.ts; npm run test:e2e -- tests/e2e/ipa-course.spec.ts; npm run build",
+          "summary": "PASS 65 total frontend unit tests, lint/typecheck/build, 6 full quiz browser cases (light/dark x desktop/tablet/mobile) and 21 existing IPA browser cases. Final copy/caption cleanup rechecked with 12 focused UI tests plus the mobile dark end-to-end case and a normal production build. Cases cover wrong-only review, new-set reset, Guide, native radios/focus, playback indicator/stop/end/error/unavailable/12-second watchdog/stale events/unmount cleanup, no learning writes and scoped Axe scans. Initial browser AA scans found next-button dark contrast and result-label light contrast defects; corrected and scans pass. Inspected desktop light/mobile dark screenshots. Browser speech is controlled; no new physical-audio or human screen-reader result claimed."
+        }
+      ],
+      "existing_implementation": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "IPA-005",
+      "name": "Account-synced IPA Completion",
+      "description": "Persist only the authenticated learner’s explicit mark/unmark state for the 44 IPA sounds across reloads and devices.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "IPA-001",
+        "AUTH-004",
+        "DATA-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "IPA-005-AC1",
+          "description": "Explicit mark/unmark alone determines completed state, independent of quiz results, recordings or streak qualification."
+        },
+        {
+          "id": "IPA-005-AC2",
+          "description": "Persist owner-scoped state and restore it after reload or another-device sign-in without cross-account leakage."
+        },
+        {
+          "id": "IPA-005-AC3",
+          "description": "Require CSRF, validate supported sound keys and boolean input, and keep updates idempotent and deletion-safe."
+        },
+        {
+          "id": "IPA-005-AC4",
+          "description": "Show loading/save/error/expired-session states and preserve honest card/group counts on request failures."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "IPA-005-V1",
+          "description": "Approve migration impact, local rollout, disposable verification and recovery plan.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "IPA-005-AC2",
+            "IPA-005-AC3"
+          ]
+        },
+        {
+          "id": "IPA-005-V2",
+          "description": "Verify PostgreSQL upgrade/constraints/concurrency/cascade, owner isolation, CSRF and input validation with backend integration tests.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "IPA-005-AC2",
+            "IPA-005-AC3"
+          ]
+        },
+        {
+          "id": "IPA-005-V3",
+          "description": "Verify UI manual mark/unmark, counts, persisted reload/second-context state, isolation/error states and frontend static/build checks.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "IPA-005-AC1",
+            "IPA-005-AC2",
+            "IPA-005-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-25T09:52:57+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "76250a4383809d81f9a2d8c234d65c508d120ececb371c8dbe24f66b901904e4",
+          "cwd": ".",
+          "scope": "SHA-256 over 27 sorted IPA completion API/service/security/migration/test, FE completion/catalog/UI/i18n/fixture/test and policy/plan paths; path + NUL + bytes + NUL.",
+          "requirement_id": "IPA-005-V1",
+          "outcome": "pass",
+          "procedure": "The user explicitly approved the concrete V12 plan and named isolated verification boundary after confirming cross-device account sync.",
+          "summary": "Approved additive table stores only user_id + stable sound_key; row existence is manual completion. Reviewed owner-derived API, boolean-only input, CSRF, no-store, active-owner locking, cascade, no quiz/audio/streak gate, frontend account remount/loading/failure behavior and forward recovery. No existing-user DB migration or deployment was authorized or performed."
+        },
+        {
+          "checked_at": "2026-10-25T09:52:57+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "76250a4383809d81f9a2d8c234d65c508d120ececb371c8dbe24f66b901904e4",
+          "cwd": ".",
+          "scope": "SHA-256 over 27 sorted IPA completion API/service/security/migration/test, FE completion/catalog/UI/i18n/fixture/test and policy/plan paths; path + NUL + bytes + NUL.",
+          "requirement_id": "IPA-005-V2",
+          "outcome": "pass",
+          "command": "Guarded node harness/verify.mjs --backend --allow-test-migrations; targeted Maven IpaCompletionIntegrationTests, PostgresMigrationVerificationTests, AccountDeletionPostgresIntegrationTests using the approved newly-created disposable PostgreSQL 17 target.",
+          "summary": "PASS PostgreSQL 16/16 (8 completion integration, 4 migration, 4 deletion). Covers fresh schema/V11-to-V12 upgrade, preserved owner/content data, 44-key FE/server/SQL parity, uniqueness/allowlist/FK/cascade, repeat/concurrent updates, write vs deletion, owner isolation, independent sessions, CSRF, malformed/forged-owner inputs and unavailable accounts. Failure probe moved to V13 and rollback passes. Full guarded H2 verify: 87 tests, no failures/errors, 8 PostgreSQL-only skips; relevant PG checks passed separately. Disposable container removed. Initial inactive-session assertion expected 403; corrected to the established 401 policy."
+        },
+        {
+          "checked_at": "2026-10-25T09:52:57+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "76250a4383809d81f9a2d8c234d65c508d120ececb371c8dbe24f66b901904e4",
+          "cwd": ".",
+          "scope": "SHA-256 over 27 sorted IPA completion API/service/security/migration/test, FE completion/catalog/UI/i18n/fixture/test and policy/plan paths; path + NUL + bytes + NUL.",
+          "requirement_id": "IPA-005-V3",
+          "outcome": "pass",
+          "command": "FE npm run lint; npm run typecheck; npm test -- --run; npm run test:e2e -- tests/e2e/ipa-completion.spec.ts tests/e2e/ipa-course.spec.ts tests/e2e/ipa-quiz.spec.ts; npm run build",
+          "summary": "PASS lint/typecheck/build, all 68 FE unit tests and 33 relevant browser cases across desktop/tablet/mobile. New completion cases cover reload, independent browser context with same account, another-account isolation, explicit mark/unmark, counts, failed load/save retry and expired session. Existing recording/Guide/quiz flows remain green. Final 6 quiz cases were rerun with an explicit assertion that completing/retrying quizzes sends no completion PUT. Browser API fixtures model shared per-account storage; separate PostgreSQL integration proves real DB ownership/persistence. Fixed initial fixture route-order and Next alert-selector collisions; final cases pass. No live Google or physical-device result inferred."
+        },
+        {
+          "checked_at": "2026-10-25T10:07:29+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "596b05722a57eecf202bdd64fbffbf07da3d99f2f90d14743f9e9db7cc2a36ee",
+          "cwd": ".",
+          "scope": "SHA-256 over sorted IPA Lab/hook, i18n, relevant unit/browser tests and local activation plan; path + NUL + bytes + NUL.",
+          "requirement_id": "IPA-005-V1",
+          "outcome": "pass",
+          "procedure": "User explicitly approved backup and upgrade of existing local DB/backend. Validate backup, preserve old image/counts, rebuild backend and verify migration/health.",
+          "summary": "Root cause: running local backend/DB at V10 without completion table. After approved private validated backup, V11/V12 applied; schema now V12 and ipa_completions initially empty. All nine existing domain counts unchanged. Backend healthy/UP, frontend dev restarted on 3000 and login HTTP 200. Private recovery archive retained. No production rollout or actual completion-flag mutation."
+        },
+        {
+          "checked_at": "2026-10-25T10:07:29+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "596b05722a57eecf202bdd64fbffbf07da3d99f2f90d14743f9e9db7cc2a36ee",
+          "cwd": ".",
+          "scope": "SHA-256 over sorted IPA Lab/hook, i18n, relevant unit/browser tests and local activation plan; path + NUL + bytes + NUL.",
+          "requirement_id": "IPA-005-V3",
+          "outcome": "pass",
+          "command": "FE npm run lint; npm run typecheck; npm test -- --run; npm run test:e2e -- tests/e2e/ipa-completion.spec.ts tests/e2e/ipa-course.spec.ts; npm run build",
+          "summary": "PASS 69 FE unit tests, 27 browser cases across desktop/tablet/mobile, lint/typecheck/build. Regression verifies loading label, confirmed 0/12, mark 1/12, unmark 0/12. Unknown data no longer renders unresolved …/12. Completed action explicitly says Bỏ đánh dấu hoàn thành with EN/ES translations. Reload, account sync/isolation, error and existing Guide/recording cases pass. Dev server stopped during checks and restarted after."
+        }
+      ],
+      "existing_implementation": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "IPA-006",
+      "name": "Compact IPA Media Dialogs",
+      "description": "Move practice into a modal and correct mobile YouTube player sizing/inline loading while keeping recording lifecycle safe.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "IPA-001",
+        "IPA-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "IPA-006-AC1",
+          "description": "Practice opens in a keyboard-accessible popup without expanding cards and preserves local recording workflow."
+        },
+        {
+          "id": "IPA-006-AC2",
+          "description": "Closing practice releases active and late-granted microphone streams and avoids late object-URL/UI updates."
+        },
+        {
+          "id": "IPA-006-AC3",
+          "description": "Mobile video mounts eagerly on user action with playsinline, referrer identity, a minimum 200x200 viewport, reload and direct fallback."
+        },
+        {
+          "id": "IPA-006-AC4",
+          "description": "Popups preserve focus/scroll, close by Escape and remain usable across mobile/tablet/desktop."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "IPA-006-V1",
+          "description": "Run component/lifecycle regressions and relevant frontend static/unit/build checks.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "IPA-006-AC1",
+            "IPA-006-AC2"
+          ]
+        },
+        {
+          "id": "IPA-006-V2",
+          "description": "Verify responsive practice/recording and controlled mobile player touch, dimensions, reload/close/focus in browser; document live-provider limitations.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "IPA-006-AC3",
+            "IPA-006-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-25T10:27:07+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6925e8dcadec1c01375494cfd79c4e7ace8e13193d9c53862759f906355a25da",
+          "cwd": "FE",
+          "scope": "SHA-256 sorted path + NUL + bytes + NUL: FE/src/features/ipa/components/ipa-lab.tsx, FE/src/features/ipa/components/ipa-recorder.tsx, FE/src/features/ipa/components/ipa-modal.tsx, FE/src/features/ipa/components/ipa-modal.module.css, FE/src/features/ipa/components/ipa-practice-modal.tsx, FE/src/features/ipa/components/ipa-video-modal.tsx, FE/src/features/ipa/components/ipa-media.module.css, FE/tests/unit/ipa-lab.test.tsx, FE/tests/unit/ipa-recorder.test.tsx, FE/tests/e2e/ipa-media.spec.ts",
+          "requirement_id": "IPA-006-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS 73 unit tests, lint, strict typecheck and normal production build. Covers late microphone grant after unmount, active capture cleanup, late cache-save/object URL, preserved local recording workflow. Closing discards partial audio and stops tracks."
+        },
+        {
+          "checked_at": "2026-10-25T10:27:07+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6925e8dcadec1c01375494cfd79c4e7ace8e13193d9c53862759f906355a25da",
+          "cwd": "FE",
+          "scope": "SHA-256 sorted path + NUL + bytes + NUL: FE/src/features/ipa/components/ipa-lab.tsx, FE/src/features/ipa/components/ipa-recorder.tsx, FE/src/features/ipa/components/ipa-modal.tsx, FE/src/features/ipa/components/ipa-modal.module.css, FE/src/features/ipa/components/ipa-practice-modal.tsx, FE/src/features/ipa/components/ipa-video-modal.tsx, FE/src/features/ipa/components/ipa-media.module.css, FE/tests/unit/ipa-lab.test.tsx, FE/tests/unit/ipa-recorder.test.tsx, FE/tests/e2e/ipa-media.spec.ts",
+          "requirement_id": "IPA-006-V2",
+          "outcome": "pass",
+          "command": "./node_modules/.bin/playwright test tests/e2e/ipa-media.spec.ts tests/e2e/ipa-course.spec.ts",
+          "summary": "PASS 27 desktop/tablet/mobile cases. Controlled player: touch Play, eager mount, inline URL/referrer, >=200px dimensions including 320px width, reload/fallback, Escape/focus and iframe cleanup. Practice cards do not expand and close releases capture. Scoped Axe pass, mobile screenshots visually inspected. Initial fractional sizing fixed with minimum202px; missing fixture h1 corrected. Separate anonymous live BBC/YouTube Pixel7 Chromium smoke: tap Play observed paused=false,currentTime=1.402065,readyState=4. Physical iPhone, Safari/WebKit and real screen reader not exercised; provider/network may vary."
+        }
+      ],
+      "existing_implementation": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "IPA-007",
+      "name": "Compact IPA actions and localization",
+      "description": "Compact completion/Guide/listen controls and consistently localize IPA UI and teaching guidance.",
+      "priority": "P1",
+      "status": "in_progress",
+      "dependencies": [
+        "IPA-006"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "IPA-007-AC1",
+          "description": "Cards show a read-only Todo/Done badge and a clearly labelled completion/uncompletion action; Guide and listening share a compact secondary row across screen sizes."
+        },
+        {
+          "id": "IPA-007-AC2",
+          "description": "IPA labels, group descriptions and popup/quiz guidance follow selected VI/EN/ES locale without Vietnamese leakage in English."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "IPA-007-V1",
+          "description": "Static/unit/build checks and localization/mark-unmark regressions.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "IPA-007-AC1",
+            "IPA-007-AC2"
+          ]
+        },
+        {
+          "id": "IPA-007-V2",
+          "description": "Responsive locale-switch, popup and completion browser flows with visual checks.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "IPA-007-AC1",
+            "IPA-007-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-25T11:07:59+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "7aab64d795c0c2bf4ff417003da06aca702f64286bb95d8698e7401a6ad5ebb5",
+          "cwd": "FE",
+          "scope": "SHA-256 sorted path + NUL + bytes + NUL: FE/src/features/ipa/components/ipa-lab.tsx, FE/src/features/ipa/components/ipa-lab.module.css, FE/src/features/ipa/components/ipa-guide-modal.tsx, FE/src/features/ipa/components/ipa-practice-modal.tsx, FE/src/features/ipa/components/ipa-video-modal.tsx, FE/src/features/ipa/components/ipa-recorder.tsx, FE/src/features/ipa/components/ipa-quiz.tsx, FE/src/i18n/ipa.ts, FE/src/i18n/use-ipa-text.ts, FE/src/i18n/messages.ts, FE/src/features/home/navigation.ts, FE/src/features/home/components/learning-shell.tsx, FE/src/features/home/components/profile-menu.tsx, FE/tests/unit/ipa-localization.test.tsx, FE/tests/unit/ipa-quiz.test.tsx, FE/tests/e2e/ipa-localization.spec.ts",
+          "requirement_id": "IPA-007-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS 76 unit tests, ESLint, strict typecheck and normal production build. Translation coverage for all44 lesson guides,8 groups and articulation descriptions in EN/ES; live language switches retain completion and translate popup/quiz feedback/results. Existing cache/quiz/completion tests pass. Quiz tests now use LocaleProvider."
+        },
+        {
+          "checked_at": "2026-10-25T11:07:59+07:00",
+          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "working_tree": "dirty",
+          "diff_fingerprint": "7aab64d795c0c2bf4ff417003da06aca702f64286bb95d8698e7401a6ad5ebb5",
+          "cwd": "FE",
+          "scope": "SHA-256 sorted path + NUL + bytes + NUL: FE/src/features/ipa/components/ipa-lab.tsx, FE/src/features/ipa/components/ipa-lab.module.css, FE/src/features/ipa/components/ipa-guide-modal.tsx, FE/src/features/ipa/components/ipa-practice-modal.tsx, FE/src/features/ipa/components/ipa-video-modal.tsx, FE/src/features/ipa/components/ipa-recorder.tsx, FE/src/features/ipa/components/ipa-quiz.tsx, FE/src/i18n/ipa.ts, FE/src/i18n/use-ipa-text.ts, FE/src/i18n/messages.ts, FE/src/features/home/navigation.ts, FE/src/features/home/components/learning-shell.tsx, FE/src/features/home/components/profile-menu.tsx, FE/tests/unit/ipa-localization.test.tsx, FE/tests/unit/ipa-quiz.test.tsx, FE/tests/e2e/ipa-localization.spec.ts",
+          "requirement_id": "IPA-007-V2",
+          "outcome": "pass",
+          "command": "./FE/node_modules/.bin/playwright test --config FE/playwright.config.ts FE/tests/e2e/ipa-localization.spec.ts FE/tests/e2e/ipa-course.spec.ts --reporter=json; ./node_modules/.bin/playwright test tests/e2e/ipa-completion.spec.ts tests/e2e/ipa-media.spec.ts tests/e2e/ipa-quiz.spec.ts --reporter=line; ./node_modules/.bin/playwright test tests/e2e/ipa-localization.spec.ts tests/e2e/profile.spec.ts --reporter=json; ./node_modules/.bin/playwright test tests/e2e/ipa-localization.spec.ts --reporter=line",
+          "summary": "PASS45 distinct IPA browser cases across scoped27+18 reruns; final6 localization cases repeated after shared menu translation, plus9 profile cases PASS. Desktop/tablet/mobile,light/dark: top44px completion toggle,0/12→1/12→0/12,Guide/listen share a row,locale reload persistence,menus,popup translations and10-question English quiz/results without Vietnamese teaching/UI leakage. Native language option names intentionally retain autonyms. Scoped WCAG A/AA checks pass; desktop dark/mobile light screenshots inspected. Initial JSX/test setup/type errors, contrast and visible/accessible-name mismatches corrected; broad text assertion refined to exclude intentional locale autonyms. Physical devices,WebKit,actual speech and real screen-reader review not exercised."
+        }
+      ],
+      "existing_implementation": [],
+      "blocked_reason": null
     }
   ]
 }

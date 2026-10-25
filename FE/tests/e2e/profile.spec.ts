@@ -1,4 +1,5 @@
 import { test, expect } from "./fixtures";
+import AxeBuilder from "@axe-core/playwright";
 
 test("unauthenticated visitors cannot see the private profile", async ({ page }) => {
   await page.goto("/home/profile");
@@ -40,4 +41,32 @@ test("learner can update language and timezone through the CSRF-protected same-o
   expect(csrfHeader).toBe("fixture-csrf");
   expect(patchBody).toEqual({ preferredLanguage: "en", timezone: "America/Toronto" });
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("account deletion shows a separate accessible confirmation after reauthentication", async ({ page, context }) => {
+  let deleteMethod: string | undefined;
+  let csrfHeader: string | undefined;
+  await page.route("**/api/v1/auth/csrf", route => route.fulfill({
+    status: 200, contentType: "application/json",
+    json: { token: "fixture-csrf", headerName: "X-XSRF-TOKEN", parameterName: "_csrf" },
+  }));
+  await page.route("**/api/v1/me", async route => {
+    if (route.request().method() !== "DELETE") return route.continue();
+    deleteMethod = route.request().method();
+    csrfHeader = route.request().headers()["x-xsrf-token"];
+    await route.fulfill({ status: 202, headers: { "Cache-Control": "no-store" } });
+  });
+  await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
+  await page.goto("/home/profile?deletion=confirm");
+
+  await expect(page.getByRole("heading", { name: "Xóa tài khoản" })).toBeVisible();
+  await expect(page.getByText(/sau 30 ngày/)).toBeVisible();
+  expect((await new AxeBuilder({ page }).include(".profile-deletion").analyze()).violations).toEqual([]);
+  const confirm = page.getByRole("button", { name: "Xóa tài khoản của tôi" });
+  await expect(confirm).toBeDisabled();
+  await page.getByRole("checkbox").check();
+  await confirm.click();
+  await expect(page.getByRole("status")).toContainText("Yêu cầu xóa đã được ghi nhận");
+  expect(deleteMethod).toBe("DELETE");
+  expect(csrfHeader).toBe("fixture-csrf");
 });

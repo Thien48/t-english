@@ -6,3 +6,5 @@ spring:
     driver-class-name: ${TEST_DB_DRIVER:org.h2.Driver}
 app:
   google-oauth-configured: false
+  account-deletion:
+    purge-enabled: false

@@ -1,4 +1,3 @@
-
 ---
 name: implement-feature
 description: Implement one authorized T-English backlog feature with scoped context, dependency checks, verification, and evidence. Use for product implementation, not harness-only planning.

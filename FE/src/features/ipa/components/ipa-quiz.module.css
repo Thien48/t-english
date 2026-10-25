@@ -1,0 +1,26 @@
+.notice{margin-top:18px!important;font-size:12px!important;line-height:1.7!important;color:var(--muted)!important}
+.choices{margin:20px 0 0;padding:0;border:0;min-width:0}
+.choices legend{font-size:13px;font-weight:650;margin-bottom:12px;text-align:left}
+.choice{display:flex;align-items:center;gap:10px;min-height:72px;width:100%;padding:14px 12px;cursor:pointer;color:inherit}
+.choice input{width:18px;height:18px;accent-color:var(--accent);flex-shrink:0}
+.choice strong{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:16px;min-width:0;overflow-wrap:anywhere}
+.choice small{font-size:13px;font-weight:500}
+.choice>span{font-size:12px}
+.choice:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:-4px;border-radius:10px}
+.choices:disabled .choice{cursor:default}
+.audioChoices{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.audioChoices button,.audioStatus button,.guide{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;background:var(--soft);color:var(--text);min-height:44px;padding:8px 12px;font:inherit;font-size:12px}
+.audioChoices button:disabled{opacity:.6;cursor:default}
+.audioStatus{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;margin-top:12px}
+.guide{background:var(--surface);margin-top:8px}
+.focusTitle{scroll-margin-top:95px}
+.focusTitle:focus{outline:2px solid var(--accent);outline-offset:6px}
+
+.feedback[role]{flex-direction:column;align-items:flex-start;text-align:left;font-size:14px;line-height:1.7;gap:8px}
+
+.shell[class] :global(.ipa-quiz-start),.shell[class] :global(.ipa-check-answer),.shell[class] :global(.ipa-next-question),.shell[class] :global(.ipa-result-actions) button:last-child{background:var(--text);color:var(--surface)}
+.shell :global(.ipa-result-stats) span{font-size:12px;color:var(--text)}
+.shell :global(.ipa-result-actions){flex-wrap:wrap}
+.shell :global(.ipa-answer-review) small{font-size:12px;line-height:1.7}
+
+.notice[class]{text-transform:none;letter-spacing:normal;font-weight:400}

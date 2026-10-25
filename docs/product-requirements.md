@@ -10,6 +10,10 @@ This describes the intended platform. The source-level baseline is in [architect
 - Responsive mobile/tablet/desktop layouts, light/dark/system theme, keyboard operation, visible focus, accessible names, loading/error/empty/unauthenticated states, and reduced-motion support. Target WCAG 2.2 AA; automated scans supplement manual keyboard/screen-reader checks.
 - Existing sample explanations are authored content, not automatic translation. Reference-audio licensing and content completeness require review before publishing new material.
 
+## Reading practice (READING-001)
+
+The protected `/home/reading` page offers two original A1/A2 sample texts with level filters, EN/VI/ES support, vocabulary, comprehension questions, local result review and retry. The UI explicitly states that answers are cleared when leaving or reloading and do not write grades, learning progress or streaks. Content is bundled with the frontend; database-backed lesson publishing and trusted exercise submissions remain separate work.
+
 ## Accounts and ownership
 
 - Google sign-in, one local account for each known external identity, returning-user recognition, deliberate account linking, persistent bounded sessions, and server-side logout.
@@ -23,6 +27,7 @@ This describes the intended platform. The source-level baseline is in [architect
 - Immutable exercise attempts with server-evaluated results, timestamps, duplicate-request handling, and personal history pagination.
 - Streaks count qualifying learning days in an explicitly selected timezone; merely signing in or opening a page does not qualify. See [database rules](database-design.md).
 - Idempotent save/remove vocabulary and a personal list.
+- IPA completion follows the learner’s explicit mark/unmark action and syncs to their account across reloads/devices, independently of quiz results or recordings. Quiz results remain local practice; completion flags do not award streaks.
 - Personal dashboard reads the authenticated user's data only. Shared frontend/server caches must not carry data between accounts.
 
 ## Delivery dependencies

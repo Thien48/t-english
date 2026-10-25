@@ -29,7 +29,8 @@ Paths below are the planned contract. Final DTO details must be reviewed with th
 | `GET /api/v1/me` | Authenticated local profile; 401 when no valid app session; no provider tokens |
 | `PATCH /api/v1/me` | Validated allowed profile fields only; language/timezone allowlists; no role/owner/identity changes |
 | `POST /logout` | CSRF required; invalidate session, expire cookie, return 204 |
-| `DELETE /api/v1/me` | Later deletion feature: recent authentication + CSRF; revoke sessions and execute deletion policy |
+| `POST /api/v1/me/deletion/reauth` | Authenticated learner + CSRF | Starts Google OIDC reauthentication with `prompt=login` and `max_age=300`; the server binds the challenge to the current user and session |
+| `DELETE /api/v1/me` | Authenticated learner + CSRF + verified Google `auth_time` no older than five minutes | `202 Accepted`; immediately marks the account unavailable, revokes its sessions, and begins a non-cancellable 30-day pending period before personal-data purge |
 | `GET /api/v1/me/progress?page=0&size=50&locale=en` | Authenticated learner's own progress; page is non-negative, size is 1–100, locale is en/vi/es, response is no-store, titles fall back to English then content key |
 | `GET /api/v1/me/progress/{lessonId}?locale=en` | One owner-scoped progress record; a record owned by another user is indistinguishable from missing (404) |
 | `PUT /api/v1/me/progress/{lessonId}` | CSRF-protected owner-scoped upsert; accepts only `expectedVersion`, `percentage`, and `resumePosition`; version 0 creates, current version updates |
@@ -53,3 +54,9 @@ Progress PUT derives the owner, status, timestamps, and next version on the serv
 - Same-origin routing is preferred. Any approved cross-origin fallback needs exact allowed origins, credentials, explicit methods/CSRF header, and preflight before authentication. CORS is not an access-control substitute.
 
 See [authentication](authentication.md) for redirects/cookies and [verification](verification.md) for compatibility and negative tests.
+
+## Manual IPA completion (IPA-005)
+
+`GET /api/v1/me/ipa-completions` returns `{ "completedSoundKeys": ["i-long", "ng"] }` for the authenticated learner (at most 44 stable keys). `PUT /api/v1/me/ipa-completions/{soundKey}` accepts exactly `{ "completed": true }` or `{ "completed": false }`, requires CSRF and returns 204, including repeated requests. The local owner is derived only from Spring Security. Unsupported keys, missing/null/nonboolean completion and extra fields return 400 problem details; unavailable sessions are rejected. All responses are no-store.
+
+Marking alone determines completion; no quiz result, audio, time gate or score is required or stored. Unmarking removes that owner's row. These flags do not create lesson/exercise history or streak credits. UI reads fresh account state on mount/focus, disables mark controls until state is available, and keeps the prior confirmed state if an update cannot be confirmed. See [the approved V12 plan](migrations/0008-ipa-005-completion-status.md) for the stable keys, lifecycle and verification boundary.
