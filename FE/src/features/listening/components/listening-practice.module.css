@@ -1,0 +1,37 @@
+.panel{max-width:1120px;margin:0 auto;min-width:0}
+.heading{margin:18px 0 24px}.heading h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.25;margin:8px 0 12px}.heading>p:last-child,.hint{color:var(--muted);line-height:1.7}.hint{font-size:13px;margin:12px 0}
+.notice{padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);font-size:13px;line-height:1.7}
+.filters{display:flex;flex-wrap:wrap;gap:20px;border:0;margin:22px 0;padding:0}.filters legend{font-weight:650;margin-bottom:8px}.filters label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.panel input{width:18px;height:18px;flex-shrink:0;accent-color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.card,.player,.transcript,.questions,.results{padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-radius:18px;background:var(--surface);min-width:0}
+.cardTop{display:flex;justify-content:space-between;align-items:center;color:var(--accent)}.cardTop span{border-radius:8px;background:var(--soft);color:var(--text);padding:5px 10px;font-size:12px;font-weight:650}.card h2{font-size:1.4rem;margin:22px 0 12px;line-height:1.4}.card>p{margin-bottom:24px;color:var(--muted)}
+.panel button,.panel select{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);padding:10px 16px}.panel button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.panel button:disabled,.panel select:disabled{opacity:.55;cursor:not-allowed}.panel button:hover:not(:disabled){border-color:var(--accent)}.panel .primary{background:var(--text);color:var(--surface);font-weight:650}
+.panel :is(button,input,select,summary):focus-visible{outline:3px solid var(--accent);outline-offset:4px}.panel :is(h1,h2):focus{outline:2px solid var(--accent);outline-offset:5px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;margin-top:24px;align-items:start}.listening{display:grid;gap:20px}.playerIcon{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:var(--soft);color:var(--accent);margin-bottom:20px}.player h2,.questions h2{font-size:1.2rem;line-height:1.5;margin-bottom:12px}.speed{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:22px 0;font-size:13px}.playerActions{display:flex;flex-wrap:wrap;gap:10px}.status{font-size:13px;line-height:1.7;margin-top:16px;color:var(--text)}.error{border:1px solid var(--line);border-radius:10px;padding:12px;line-height:1.7;font-size:13px;margin-top:12px}
+.transcript details{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.transcript summary{cursor:pointer;min-height:44px;align-content:center;font-weight:650;line-height:1.7}.transcript details p{font-size:15px;line-height:1.9;margin-top:12px}
+.question{padding:0 0 16px;margin:22px 0;border:0;border-bottom:1px solid var(--line);min-width:0}.question legend{font-weight:650;line-height:1.65;padding:0;margin-bottom:12px}.question label{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;line-height:1.6;margin:4px 0;cursor:pointer;border-radius:9px}.question label:has(input:checked){background:var(--soft)}.question:disabled label{cursor:default}
+.results{margin-top:24px}.results h2{font-size:1.4rem;line-height:1.5}.review{border-top:1px solid var(--line);padding:20px 0}.review h3{font-size:16px;line-height:1.7;margin-bottom:8px}.review p{line-height:1.8;margin-top:8px}
+@media(max-width:1000px){.layout,.cards{grid-template-columns:1fr}.panel .back{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.panel{scroll-behavior:auto}}
+
+.panel .dictation{margin:10px 0 0 10px}@media(max-width:480px){.panel .dictation{display:flex;margin:10px 0 0}}
+
+.cardActions{display:flex;flex-wrap:wrap;gap:10px}.panel .cardActions .dictation{margin:0}
+
+.exerciseNav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:18px 0}.exerciseNav span{font-size:14px;font-weight:650}.gapSection{margin:28px 0;padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-radius:18px;background:var(--surface)}.gapSection h2{font-size:1.3rem;line-height:1.6;scroll-margin-top:100px}.inlineGap{padding:22px 0;border-bottom:1px solid var(--line)}.inlineGap>p{margin:10px 0;line-height:1.8}.gapSentence{font-size:17px}.gapSentence span{font-weight:700;color:var(--accent)}.gapControls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}.gapControls label{font-weight:600;font-size:13px}.panel .gapInput{width:min(240px,100%);height:auto;min-height:46px;border:1px solid var(--muted);border-radius:9px;padding:10px 12px;font-size:16px;line-height:1.5;background:var(--surface);color:var(--text)}.gapInput:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.gapSection form>button{margin-top:18px}@media(max-width:480px){.gapControls label{flex-basis:100%}.panel .gapInput{width:100%}.gapControls button{flex:1}}
+
+.timeline { display: grid; gap: .65rem; width: 100%; margin-block: 1rem; }
+.timeline input { width: 100%; min-height: 2.75rem; accent-color: var(--primary); }
+.time { font-variant-numeric: tabular-nums; }
+
+.timedTranscript ol { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
+.panel .timedTranscript button { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: start; width: 100%; text-align: left; white-space: normal; line-height: 1.8; padding: 12px; border-left: 3px solid transparent; }
+.panel .timedTranscript button[aria-current="true"] { background: var(--soft); border-color: var(--accent); }
+.transcriptTime { display: flex; align-items: center; gap: 5px; color: var(--accent); font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 480px) { .panel .timedTranscript button { grid-template-columns: minmax(0, 1fr); gap: 5px; } }
+
+.wordIpa { color: var(--accent); font-size: 16px; }
+.wordContext { border-left: 3px solid var(--line); padding-left: 10px; margin-block: 16px; }
+.wordReference { display: inline-block; margin-top: 14px; text-decoration: underline; font-size: 13px; line-height: 1.7; }
+.previewContinue { margin-top: 24px; display: flex; justify-content: flex-end; }
+@media(max-width:480px) { .previewContinue button { width: 100%; } }

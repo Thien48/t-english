@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, RotateCcw } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
 import { readingLessons, type ReadingLesson } from "../catalog";
+import { ReadingPassage } from "./reading-passage";
 import styles from "./reading-practice.module.css";
 
 export function ReadingPractice() {
   const { t } = useLocale();
-  const [level, setLevel] = useState<"all" | "A1" | "A2">("all");
+  const [level, setLevel] = useState<"all" | "A1" | "A2" | "B1">("all");
   const [lesson, setLesson] = useState<ReadingLesson | null>(null);
   const libraryTitle = useRef<HTMLHeadingElement>(null);
   const [returned, setReturned] = useState(false);
@@ -22,7 +23,7 @@ export function ReadingPractice() {
     </header>
     <p className={styles.notice}>{t.readingLocalNotice}</p>
     <fieldset className={styles.filters}><legend>{t.readingLevel}</legend>
-      {(["all", "A1", "A2"] as const).map(value => <label key={value}><input type="radio" name="reading-level" checked={level === value} onChange={() => setLevel(value)} />{value === "all" ? t.readingAll : value}</label>)}
+      {(["all", "A1", "A2", "B1"] as const).map(value => <label key={value}><input type="radio" name="reading-level" checked={level === value} onChange={() => setLevel(value)} />{value === "all" ? t.readingAll : value}</label>)}
     </fieldset>
     <div className={styles.cards}>{readingLessons.filter(item => level === "all" || item.level === level).map(item => <article className={styles.card} key={item.id}>
       <BookOpen aria-hidden="true" size={24} /><span className={styles.level}>{item.level}</span>
@@ -55,7 +56,7 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
     <p className={styles.notice}>{t.readingLocalNotice}</p>
     <div className={styles.layout}>
       <article className={styles.passage} aria-label={t.readingPassage}>
-        <div lang="en">{lesson.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
+        <ReadingPassage lesson={lesson} />
         <details><summary>{locale === "en" ? t.readingSummary : t.readingTranslation}</summary><p lang={locale}>{lesson.translation[locale]}</p></details>
         <h2>{t.readingVocabulary}</h2><dl>{lesson.vocabulary.map(item => <div key={item.word}><dt lang="en">{item.word}</dt><dd>{item.meaning[locale]}</dd></div>)}</dl>
       </article>

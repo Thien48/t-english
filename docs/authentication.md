@@ -83,3 +83,9 @@ At the gateway, route `/api/**`, `/oauth2/**`, `/login/oauth2/**`, and `/logout`
 ## Verification and release boundary
 
 See [the security test matrix](verification.md). Use a local OIDC provider double with controlled discovery/JWKS/token responses for actual protocol failures. Mock authenticated users only for service/authorization tests. Live Google staging smoke tests are an optional separate operational check, never a normal CI prerequisite. Do not release private features until AUTH-001 through AUTH-004 and the required identity schema are verified together.
+
+## Public guest learning — GUEST-001
+
+`/guest` and allowlisted learning sections are public, separate from unchanged protected `/home` and admin routes. GuestProvider is a presentation/data-access restriction for public learning, not identity, a cookie, a JWT, an authorization header or a backend principal. No guest account is created. Guest SSR never loads a profile; its shell receives no fabricated AdminProfile. Login links disable prefetch. A forged guest cookie/query cannot enter protected routes.
+
+Private streak/completion/notebook/lookup APIs keep Spring USER/session/CSRF policy unchanged. Guest components do not mount personal panels or call these APIs; they ignore existing account cookies for rendering. Existing account cookies are not invalidated merely by visiting `/guest`. Only the real login/logout flow affects authentication; no guest data is promoted/merged. Guest IPA recordings bypass all existing recording-cache reads/writes/deletes. See [focused review](reviews/guest-001-security.md).

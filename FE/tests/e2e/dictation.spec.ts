@@ -1,0 +1,21 @@
+import { test, expect } from "./fixtures";
+import AxeBuilder from "@axe-core/playwright";
+import { dictationCopy } from "@/i18n/dictation";
+import { listeningCopy } from "@/i18n/listening";
+import { listeningLessons } from "@/features/listening/catalog";
+import { dictationSentences } from "@/features/listening/dictation";
+for(const locale of ["vi","en","es"] as const)test(`human dictation popup in ${locale}`,async({page,context},testInfo)=>{
+ const t=dictationCopy[locale],l=listeningCopy[locale],lesson=listeningLessons[locale==="vi"?0:1],sentences=dictationSentences[lesson.id];
+ await context.addCookies([{name:"e2e_admin",value:"2",url:"http://127.0.0.1:3100"}]);await page.addInitScript(locale=>{localStorage.setItem("tenglish-locale",locale);localStorage.setItem("theme",locale==="vi"?"light":"dark");},locale);
+ await page.goto("/home/listening");const trigger=page.getByRole("button",{name:`${t.open}: ${lesson.title}`,exact:true});await trigger.focus();await trigger.press("Enter");
+ await page.getByRole("button",{name:/^(Vào bài nghe|Continue to listening|Continuar a la escucha)$/}).click();
+ const dialog=page.getByRole("dialog",{name:t.title,exact:true}),audio=dialog.locator("audio");await expect(dialog.getByRole("button",{name:t.close,exact:true})).toBeFocused();
+ expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);await dialog.getByRole("button",{name:l.play,exact:true}).click();await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(false);
+ await dialog.getByRole("button",{name:l.stop,exact:true}).click();await dialog.getByRole("textbox").fill("wrong");await dialog.getByRole("button",{name:t.check,exact:true}).click();await expect(dialog.getByRole("status")).toHaveText(t.incorrect);
+ await dialog.getByRole("textbox").fill(sentences[0].toUpperCase());await dialog.getByRole("button",{name:t.check,exact:true}).click();await expect(dialog.getByRole("button",{name:t.next,exact:true})).toBeFocused();
+ expect((await new AxeBuilder({page}).include("dialog").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze()).violations).toEqual([]);await page.screenshot({path:testInfo.outputPath("human-dictation.png")});
+ await dialog.getByRole("button",{name:t.next,exact:true}).click();await dialog.getByRole("button",{name:t.reveal,exact:true}).click();await dialog.getByRole("button",{name:t.next,exact:true}).click();await dialog.getByRole("button",{name:t.reveal,exact:true}).click();await dialog.getByRole("button",{name:t.finish,exact:true}).click();await expect(dialog.getByRole("heading",{name:t.complete,exact:true})).toBeFocused();
+ await dialog.getByRole("button",{name:t.restart,exact:true}).click();await expect(dialog.getByRole("textbox")).toHaveValue("");await page.keyboard.press("Escape");await expect(trigger).toBeFocused();
+ await trigger.click();
+ await page.getByRole("button",{name:/^(Vào bài nghe|Continue to listening|Continuar a la escucha)$/}).click();await expect(page.getByRole("textbox")).toHaveValue("");
+});

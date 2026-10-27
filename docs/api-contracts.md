@@ -60,3 +60,20 @@ See [authentication](authentication.md) for redirects/cookies and [verification]
 `GET /api/v1/me/ipa-completions` returns `{ "completedSoundKeys": ["i-long", "ng"] }` for the authenticated learner (at most 44 stable keys). `PUT /api/v1/me/ipa-completions/{soundKey}` accepts exactly `{ "completed": true }` or `{ "completed": false }`, requires CSRF and returns 204, including repeated requests. The local owner is derived only from Spring Security. Unsupported keys, missing/null/nonboolean completion and extra fields return 400 problem details; unavailable sessions are rejected. All responses are no-store.
 
 Marking alone determines completion; no quiz result, audio, time gate or score is required or stored. Unmarking removes that owner's row. These flags do not create lesson/exercise history or streak credits. UI reads fresh account state on mount/focus, disables mark controls until state is available, and keeps the prior confirmed state if an update cannot be confirmed. See [the approved V12 plan](migrations/0008-ipa-005-completion-status.md) for the stable keys, lifecycle and verification boundary.
+
+## Reading word notebook (READING-002, V13)
+
+All routes require an active USER session, derive the owner from Spring Security and return `Cache-Control: no-store`. ADMIN alone is not a learner. POST/DELETE require the existing CSRF token.
+
+| Route | Contract |
+| --- | --- |
+| `GET /api/v1/me/word-notes?page=0&size=50` | `{items,page,size,hasMore}`; page 0–100000, size 1–100; descending createdAt/id. Optional `term` filters exact normalized English term. |
+| `POST /api/v1/me/word-notes` | Exact fields: term, ipa, meaningEn/Vi/Es, example, sourceTitle/Url, licenseName/Url, translationSource. Returns flat note with id/createdAt; 201 new, 200 duplicate retaining the first saved meaning. No owner/id/date input. |
+| `DELETE /api/v1/me/word-notes/{id}` | Valid UUID, owner-scoped idempotent 204, including missing/foreign-owned rows. |
+| `GET /api/v1/dictionary?term=...&locale=en` | Flat word fields plus `partial`; en/vi/es only. Read-only lookup, never saves. |
+
+Terms normalize case, whitespace and curly apostrophes; one to five English words, at most80 characters. IPA160, meanings2000 each (at least one nonblank), example600, source title200, URLs500, license name120, translation source80. Only HTTPS links to Dictionary API, English Wiktionary, Creative Commons and MyMemory are accepted; links are never fetched on save. POST bodies cap at64KiB (413 for declared oversize; bounded malformed streams400). Invalid/unknown/forged fields return400. Unavailable sessions401, rejected role/CSRF403.
+
+Fallback lookup sends only the explicit selected term/locale to fixed Dictionary API/MyMemory endpoints, without user identity/cookies/passage. No redirects; connect3s, request4s each,128KiB response cap. Four concurrent misses,20 requests/owner/minute,60 misses/global/minute; bounded public cache512 entries/15minutes and owner windows1024. Translation budget4500 characters/UTC day per process. Rate/concurrency refusal429; English dictionary miss404; provider outage/no usable result503. Missing translation/IPA returns honest partial data when possible. Limits/cache/budget are in-process and reset on restart, not a distributed provider-quota guarantee. Browser speech is synthesized, not provider audio.
+
+Notes are independent from shared saved vocabulary and do not grant learning/streak credit. Cross-device access uses the same account API. See [approved rollout/recovery plan](migrations/0009-reading-002-word-notes.md).

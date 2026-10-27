@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-25",
+  "updated_at": "2026-10-27",
   "features": [
     {
       "id": "FOUNDATION-001",
@@ -2454,7 +2454,7 @@
       "name": "Compact IPA actions and localization",
       "description": "Compact completion/Guide/listen controls and consistently localize IPA UI and teaching guidance.",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "completed",
       "dependencies": [
         "IPA-006"
       ],
@@ -2514,9 +2514,1600 @@
           "outcome": "pass",
           "command": "./FE/node_modules/.bin/playwright test --config FE/playwright.config.ts FE/tests/e2e/ipa-localization.spec.ts FE/tests/e2e/ipa-course.spec.ts --reporter=json; ./node_modules/.bin/playwright test tests/e2e/ipa-completion.spec.ts tests/e2e/ipa-media.spec.ts tests/e2e/ipa-quiz.spec.ts --reporter=line; ./node_modules/.bin/playwright test tests/e2e/ipa-localization.spec.ts tests/e2e/profile.spec.ts --reporter=json; ./node_modules/.bin/playwright test tests/e2e/ipa-localization.spec.ts --reporter=line",
           "summary": "PASS45 distinct IPA browser cases across scoped27+18 reruns; final6 localization cases repeated after shared menu translation, plus9 profile cases PASS. Desktop/tablet/mobile,light/dark: top44px completion toggle,0/12→1/12→0/12,Guide/listen share a row,locale reload persistence,menus,popup translations and10-question English quiz/results without Vietnamese teaching/UI leakage. Native language option names intentionally retain autonyms. Scoped WCAG A/AA checks pass; desktop dark/mobile light screenshots inspected. Initial JSX/test setup/type errors, contrast and visible/accessible-name mismatches corrected; broad text assertion refined to exclude intentional locale autonyms. Physical devices,WebKit,actual speech and real screen-reader review not exercised."
+        },
+        {
+          "checked_at": "2026-10-25T12:51:41+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2f24a596732e7af31fb873d0099e7b0e85b1f21b91063160f42f07fac1e1bf8a",
+          "cwd": "FE",
+          "scope": "SHA-256 sorted path + NUL + bytes + NUL: FE/src/features/ipa/components/ipa-lab.tsx, FE/src/features/ipa/components/ipa-lab.module.css, FE/src/i18n/ipa.ts, FE/tests/unit/ipa-localization.test.tsx, FE/tests/e2e/ipa-localization.spec.ts",
+          "requirement_id": "IPA-007-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/ipa-localization.test.tsx tests/unit/ipa-completions.test.tsx tests/unit/ipa-lab.test.tsx; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS 16 affected unit tests, lint, typecheck and production build. Restores read-only Todo/Done badge and moves explicit visible complete/uncomplete action to card footer. Labels remain localized and completion API/account state unchanged."
+        },
+        {
+          "checked_at": "2026-10-25T12:51:41+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2f24a596732e7af31fb873d0099e7b0e85b1f21b91063160f42f07fac1e1bf8a",
+          "cwd": "FE",
+          "scope": "SHA-256 sorted path + NUL + bytes + NUL: FE/src/features/ipa/components/ipa-lab.tsx, FE/src/features/ipa/components/ipa-lab.module.css, FE/src/i18n/ipa.ts, FE/tests/unit/ipa-localization.test.tsx, FE/tests/e2e/ipa-localization.spec.ts",
+          "requirement_id": "IPA-007-V2",
+          "outcome": "pass",
+          "command": "./node_modules/.bin/playwright test tests/e2e/ipa-localization.spec.ts tests/e2e/ipa-completion.spec.ts --reporter=line",
+          "summary": "PASS 12 browser cases across desktop/tablet/mobile. Badge is read-only and shows Todo→Done→Todo; footer action has visible full text, >=44px target and preserved 0/12→1/12→0/12 count/account persistence/error recovery. Locale/popup/quiz flows and scoped A/AA pass in light/dark. Desktop dark screenshot visually inspected. Physical devices/WebKit/screen reader not exercised."
         }
       ],
       "existing_implementation": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "LISTENING-001",
+      "name": "Local Listening Practice",
+      "description": "Original A1/A2 listening samples using browser speech, comprehension questions and localized transcript/result review.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "FOUNDATION-001",
+        "AUTH-004"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "LISTENING-001-AC1",
+          "description": "Protected Listening page offers original A1/A2 samples, level filters, English speech content and VI/EN/ES UI/transcript support."
+        },
+        {
+          "id": "LISTENING-001-AC2",
+          "description": "Explicit play/stop and slow/normal speed show honest playback state, prevent replay spam and clean up on exit; unsupported/error/timeout paths allow transcript practice."
+        },
+        {
+          "id": "LISTENING-001-AC3",
+          "description": "Answer all questions, check/review/retry locally with clear disclosure; no progress, scores, recordings or streak writes."
+        },
+        {
+          "id": "LISTENING-001-AC4",
+          "description": "Responsive, keyboard accessible light/dark UI preserves focus and handles locale/reload/session boundaries."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "LISTENING-001-V1",
+          "description": "Unit/lifecycle/content checks, lint, typecheck and build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LISTENING-001-AC1",
+            "LISTENING-001-AC2",
+            "LISTENING-001-AC3"
+          ]
+        },
+        {
+          "id": "LISTENING-001-V2",
+          "description": "Protected responsive browser journey, playback fixtures, local-only results, locale/theme and accessibility checks; document actual-audio limits.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LISTENING-001-AC1",
+            "LISTENING-001-AC2",
+            "LISTENING-001-AC3",
+            "LISTENING-001-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-25T13:06:18+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "3bebd66383654cb67a9fb7934482f69df27ec07dca23cb486555bf84211f481f",
+          "cwd": "FE",
+          "scope": "SHA-256 sorted path + NUL + bytes + NUL: FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/i18n/listening.ts, FE/src/features/listening/catalog.ts, FE/src/features/listening/use-listening-speech.ts, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/components/listening-practice.module.css, FE/tests/unit/listening-practice.test.tsx, FE/tests/e2e/listening.spec.ts, docs/product-requirements.md",
+          "requirement_id": "LISTENING-001-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/listening-practice.test.tsx; npm test -- --run; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS full 82 unit tests (6 new listening journeys/lifecycle), lint, strict typecheck and normal production build. Covers no autoplay, level filter/focus, speed, mixed grading/lock/retry/locale preservation, unsupported transcript, no API writes, replay guard/stale callback/end/unmount cleanup, provider errors and 12s startup/120s started-playback watchdogs. Initial inherited-fieldset disabled assertion fixed to use accessibility-aware matcher."
+        },
+        {
+          "checked_at": "2026-10-25T13:06:18+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "3bebd66383654cb67a9fb7934482f69df27ec07dca23cb486555bf84211f481f",
+          "cwd": "FE",
+          "scope": "SHA-256 sorted path + NUL + bytes + NUL: FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/i18n/listening.ts, FE/src/features/listening/catalog.ts, FE/src/features/listening/use-listening-speech.ts, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/components/listening-practice.module.css, FE/tests/unit/listening-practice.test.tsx, FE/tests/e2e/listening.spec.ts, docs/product-requirements.md",
+          "requirement_id": "LISTENING-001-V2",
+          "outcome": "pass",
+          "command": "./node_modules/.bin/playwright test tests/e2e/listening.spec.ts tests/e2e/reading.spec.ts --reporter=json; ./node_modules/.bin/playwright test tests/e2e/listening.spec.ts --grep \"missing speech\" --reporter=line",
+          "summary": "PASS 27 distinct browser cases: 15 listening and 12 existing reading across desktop/tablet/mobile. Initial 24 passed, 3 unsupported-speech cases failed only due Next route-announcer alert selector collision; scoped selector corrected and all3 reruns passed. VI light, EN/ES dark: protected redirect, explicit play/stop/replay and speed/state fixtures, transcript/support, 3/3 grading, retry, exit cleanup/focus, reload reset and no progress/completion writes. Scoped WCAG A/AA and no horizontal overflow pass. Desktop VI light/mobile EN dark screenshots inspected. Speech events are controlled fixtures: actual audible output, physical devices, WebKit and real screen-reader announcements not exercised. Browser voice/network quality disclosed in UI."
+        }
+      ],
+      "existing_implementation": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "TELEPROMPTER-001",
+      "name": "Local Teleprompter",
+      "description": "Read original samples or a temporary custom script with controlled auto-scroll, text size and speed.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "FOUNDATION-001",
+        "AUTH-004"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "TELEPROMPTER-001-AC1",
+          "description": "Protected Teleprompter page supports original samples and bounded custom plain text; editing is volatile with no upload/persistence/progress writes."
+        },
+        {
+          "id": "TELEPROMPTER-001-AC2",
+          "description": "Explicit Start/Pause/Restart with speed/font settings, honest progress/end/short-text/empty states; manual scrolling, hidden page and unmount stop automation."
+        },
+        {
+          "id": "TELEPROMPTER-001-AC3",
+          "description": "Responsive light/dark VI/EN/ES controls and keyboard-accessible manual reading, reduced-motion-safe explicit playback."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "TELEPROMPTER-001-V1",
+          "description": "Unit/lifecycle checks, lint, typecheck and build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "TELEPROMPTER-001-AC1",
+            "TELEPROMPTER-001-AC2"
+          ]
+        },
+        {
+          "id": "TELEPROMPTER-001-V2",
+          "description": "Protected responsive browser journeys, actual scroll/pause/end, locale/theme/accessibility, no-write and reload checks.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "TELEPROMPTER-001-AC1",
+            "TELEPROMPTER-001-AC2",
+            "TELEPROMPTER-001-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-25T13:23:27+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ae0d06356fe48b1f608188e6002966dad85822d18580665f7c3c7ffa5e8798f6",
+          "cwd": "FE",
+          "scope": "SHA-256 sorted path + NUL + bytes + NUL: FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/i18n/teleprompter.ts, FE/src/features/teleprompter/catalog.ts, FE/src/features/teleprompter/use-teleprompter.ts, FE/src/features/teleprompter/components/teleprompter.tsx, FE/src/features/teleprompter/components/teleprompter.module.css, FE/tests/unit/teleprompter.test.tsx, FE/tests/e2e/teleprompter.spec.ts, docs/product-requirements.md",
+          "requirement_id": "TELEPROMPTER-001-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/teleprompter.test.tsx; npm test -- --run; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS full86 unit tests including4 new teleprompter journeys/lifecycle, lint, strict typecheck and normal production build. Covers explicit play/pause/end/restart, bounded frame gaps, wheel/hidden/resize/unmount cancellation and stale callback, no autoplay, short/empty text, plain text/no HTML,6000-character clamp, within-visit draft preservation, locale/position preservation and script/font reset without deferred reset race. No fetch or storage writes."
+        },
+        {
+          "checked_at": "2026-10-25T13:23:27+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ae0d06356fe48b1f608188e6002966dad85822d18580665f7c3c7ffa5e8798f6",
+          "cwd": "FE",
+          "scope": "SHA-256 sorted path + NUL + bytes + NUL: FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/i18n/teleprompter.ts, FE/src/features/teleprompter/catalog.ts, FE/src/features/teleprompter/use-teleprompter.ts, FE/src/features/teleprompter/components/teleprompter.tsx, FE/src/features/teleprompter/components/teleprompter.module.css, FE/tests/unit/teleprompter.test.tsx, FE/tests/e2e/teleprompter.spec.ts, docs/product-requirements.md",
+          "requirement_id": "TELEPROMPTER-001-V2",
+          "outcome": "pass",
+          "command": "./node_modules/.bin/playwright test tests/e2e/teleprompter.spec.ts --reporter=json",
+          "summary": "Final PASS15/15 Chromium browser cases across desktop/tablet/mobile, VI light and EN/ES dark, with reduced motion. Actual native scroll checks: no autoplay, movement/pause, manual keyboard pause, speed/font control, short-script automatic end at100%, replay/reset; protected redirect, no progress/completion writes, plain custom text/empty/fit states, locale draft retention, reload and client-navigation-back clearing. Scoped WCAG A/AA/no overflow pass; desktop VI light/mobile EN dark screenshots visually inspected. Initial ref alias lint, duplicate region/status and unit selector issues fixed. Browser failures exposed deferred reset/scroll anchoring and residual native keyboard animation; committed-metric reset, no anchoring and instant keyboard steps fix verified by final full run. End test now uses real natural scrolling of a short passage rather than programmatic near-bottom mutation. Physical devices/WebKit/real screen reader not exercised."
+        }
+      ],
+      "existing_implementation": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "READING-002",
+      "name": "Reading word lookup and personal notebook",
+      "description": "More original reading exercises, highlighted word popup/selection lookup with IPA/speech and account-owned vocabulary notes.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "READING-001",
+        "PROGRESS-004",
+        "AUTH-004"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "READING-002-AC1",
+          "description": "Six original A1/A2/B1 lessons with correct questions/translations and context-specific highlighted vocabulary."
+        },
+        {
+          "id": "READING-002-AC2",
+          "description": "Click/touch/keyboard or bounded passage selection opens dictionary dialog with VI/EN/ES meaning, IPA where available, speech and honest source/failure states."
+        },
+        {
+          "id": "READING-002-AC3",
+          "description": "Explicit save/remove syncs owner-only word notes to Vocabulary across reload/devices without affecting legacy saved words or streaks."
+        },
+        {
+          "id": "READING-002-AC4",
+          "description": "Approved additive V13, bounded provider access, CSRF/owner/isolation/deletion checks and accessible responsive UI."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "READING-002-V1",
+          "description": "FE content/selection/popup/speech/notebook unit, lint, typecheck and build checks.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "READING-002-AC1",
+            "READING-002-AC2",
+            "READING-002-AC3"
+          ]
+        },
+        {
+          "id": "READING-002-V2",
+          "description": "Controlled provider and backend security/integration checks after approved test-migration plan.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "READING-002-AC3",
+            "READING-002-AC4"
+          ]
+        },
+        {
+          "id": "READING-002-V3",
+          "description": "Approved disposable PostgreSQL migration/constraints/concurrency/owner/deletion verification.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "READING-002-AC3",
+            "READING-002-AC4"
+          ]
+        },
+        {
+          "id": "READING-002-V4",
+          "description": "Responsive browser reading/lookup/save/Vocabulary/reload/account/locale/failure flows.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "READING-002-AC1",
+            "READING-002-AC2",
+            "READING-002-AC3",
+            "READING-002-AC4"
+          ]
+        },
+        {
+          "id": "READING-002-V5",
+          "description": "Focused personal-data/provider boundary security review.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "READING-002-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-25T14:37:38+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a3ec216500fe8d111f0347ad3cebafe3267e5d8335c71525d2f8fb67edf4300a",
+          "cwd": "FE",
+          "scope": "Frontend draft + proposed plan only; sorted path + NUL + bytes + NUL SHA-256: FE/src/app/home/[section]/page.tsx, FE/src/features/reading/catalog.ts, FE/src/features/reading/extra-lessons.ts, FE/src/features/reading/word-entries.ts, FE/src/features/reading/components/reading-practice.tsx, FE/src/features/reading/components/reading-passage.tsx, FE/src/features/reading/components/reading-passage.module.css, FE/src/features/reading/components/reading-word-dialog.tsx, FE/src/features/reading/components/reading-word-dialog.module.css, FE/src/features/vocabulary/components/saved-vocabulary-panel.tsx, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/word-notes-api.ts, FE/src/i18n/reading-words.ts, FE/src/i18n/messages.ts, FE/tests/unit/reading-words.test.tsx, FE/tests/unit/reading-practice.test.tsx, FE/tests/unit/saved-vocabulary-panel.test.tsx, FE/tests/e2e/fixtures.ts, FE/tests/e2e/reading-words.spec.ts, FE/tests/e2e/saved-vocabulary.spec.ts, docs/product-requirements.md, docs/migrations/0009-reading-002-word-notes.md",
+          "requirement_id": "READING-002-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run; npm test -- --run tests/unit/reading-words.test.tsx; npm run lint; npm run typecheck; npm run build",
+          "summary": "Frontend draft PASS: full90 unit tests, then5 focused word tests including one new partial-language fallback test; lint/typecheck/normal build. Six original lessons/18 vocabulary transcriptions, exact text/highlight boundaries, selection normalization/bounds, dialog/speech/focus, save/delete CSRF payload and failure states verified against fixtures. Notes/dictionary backend is not implemented; no real persistence claim."
+        },
+        {
+          "checked_at": "2026-10-25T14:37:38+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a3ec216500fe8d111f0347ad3cebafe3267e5d8335c71525d2f8fb67edf4300a",
+          "cwd": "FE",
+          "scope": "Frontend draft + proposed plan only; sorted path + NUL + bytes + NUL SHA-256: FE/src/app/home/[section]/page.tsx, FE/src/features/reading/catalog.ts, FE/src/features/reading/extra-lessons.ts, FE/src/features/reading/word-entries.ts, FE/src/features/reading/components/reading-practice.tsx, FE/src/features/reading/components/reading-passage.tsx, FE/src/features/reading/components/reading-passage.module.css, FE/src/features/reading/components/reading-word-dialog.tsx, FE/src/features/reading/components/reading-word-dialog.module.css, FE/src/features/vocabulary/components/saved-vocabulary-panel.tsx, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/word-notes-api.ts, FE/src/i18n/reading-words.ts, FE/src/i18n/messages.ts, FE/tests/unit/reading-words.test.tsx, FE/tests/unit/reading-practice.test.tsx, FE/tests/unit/saved-vocabulary-panel.test.tsx, FE/tests/e2e/fixtures.ts, FE/tests/e2e/reading-words.spec.ts, FE/tests/e2e/saved-vocabulary.spec.ts, docs/product-requirements.md, docs/migrations/0009-reading-002-word-notes.md",
+          "requirement_id": "READING-002-V4",
+          "outcome": "pass",
+          "command": "./node_modules/.bin/playwright test tests/e2e/reading-words.spec.ts tests/e2e/reading.spec.ts tests/e2e/saved-vocabulary.spec.ts --reporter=json; ./node_modules/.bin/playwright test tests/e2e/saved-vocabulary.spec.ts --reporter=line; ./node_modules/.bin/playwright test tests/e2e/reading-words.spec.ts --reporter=line",
+          "summary": "Controlled frontend contract PASS30 distinct cases:12 new word flows,12 prior reading,6 legacy saved vocabulary across desktop/tablet/mobile; VI light/EN-ES dark. Popup source/IPA/speech/save/read/reload/account-change/remove, scoped A/AA, native selection object/explicit lookup and failed save tested with fixture APIs only. Initial legacy delete assertion raced optimistic UI; now waits for request before asserting. New12 and legacy6 reruns PASS. Popup screenshots inspected. Backend ownership/persistence and physical selection/touch/speech are NOT established by these fixtures. Final partial-language fallback edit verified by focused unit/build."
+        },
+        {
+          "checked_at": "2026-10-25T14:37:38+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a3ec216500fe8d111f0347ad3cebafe3267e5d8335c71525d2f8fb67edf4300a",
+          "cwd": "FE",
+          "scope": "Frontend draft + proposed plan only; sorted path + NUL + bytes + NUL SHA-256: FE/src/app/home/[section]/page.tsx, FE/src/features/reading/catalog.ts, FE/src/features/reading/extra-lessons.ts, FE/src/features/reading/word-entries.ts, FE/src/features/reading/components/reading-practice.tsx, FE/src/features/reading/components/reading-passage.tsx, FE/src/features/reading/components/reading-passage.module.css, FE/src/features/reading/components/reading-word-dialog.tsx, FE/src/features/reading/components/reading-word-dialog.module.css, FE/src/features/vocabulary/components/saved-vocabulary-panel.tsx, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/word-notes-api.ts, FE/src/i18n/reading-words.ts, FE/src/i18n/messages.ts, FE/tests/unit/reading-words.test.tsx, FE/tests/unit/reading-practice.test.tsx, FE/tests/unit/saved-vocabulary-panel.test.tsx, FE/tests/e2e/fixtures.ts, FE/tests/e2e/reading-words.spec.ts, FE/tests/e2e/saved-vocabulary.spec.ts, docs/product-requirements.md, docs/migrations/0009-reading-002-word-notes.md",
+          "requirement_id": "READING-002-V2",
+          "outcome": "skipped",
+          "summary": "Harness-only validation: backend and PostgreSQL migration checks deliberately not selected. No backend implementation, migration SQL or DB operations for READING-002; no account-persistence/security-ready claim.",
+          "reason": "V13 migration/test/local-activation approval question is pending. Earlier V11/V12 permission does not authorize V13.",
+          "command": "node harness/verify.mjs"
+        },
+        {
+          "checked_at": "2026-10-25T14:37:38+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a3ec216500fe8d111f0347ad3cebafe3267e5d8335c71525d2f8fb67edf4300a",
+          "cwd": "FE",
+          "scope": "Frontend draft + proposed plan only; sorted path + NUL + bytes + NUL SHA-256: FE/src/app/home/[section]/page.tsx, FE/src/features/reading/catalog.ts, FE/src/features/reading/extra-lessons.ts, FE/src/features/reading/word-entries.ts, FE/src/features/reading/components/reading-practice.tsx, FE/src/features/reading/components/reading-passage.tsx, FE/src/features/reading/components/reading-passage.module.css, FE/src/features/reading/components/reading-word-dialog.tsx, FE/src/features/reading/components/reading-word-dialog.module.css, FE/src/features/vocabulary/components/saved-vocabulary-panel.tsx, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/word-notes-api.ts, FE/src/i18n/reading-words.ts, FE/src/i18n/messages.ts, FE/tests/unit/reading-words.test.tsx, FE/tests/unit/reading-practice.test.tsx, FE/tests/unit/saved-vocabulary-panel.test.tsx, FE/tests/e2e/fixtures.ts, FE/tests/e2e/reading-words.spec.ts, FE/tests/e2e/saved-vocabulary.spec.ts, docs/product-requirements.md, docs/migrations/0009-reading-002-word-notes.md",
+          "requirement_id": "READING-002-V3",
+          "outcome": "skipped",
+          "summary": "Harness-only validation: backend and PostgreSQL migration checks deliberately not selected. No backend implementation, migration SQL or DB operations for READING-002; no account-persistence/security-ready claim.",
+          "reason": "V13 migration/test/local-activation approval question is pending. Earlier V11/V12 permission does not authorize V13.",
+          "command": "node harness/verify.mjs"
+        },
+        {
+          "checked_at": "2026-10-25T14:37:38+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a3ec216500fe8d111f0347ad3cebafe3267e5d8335c71525d2f8fb67edf4300a",
+          "cwd": "FE",
+          "scope": "Frontend draft + proposed plan only; sorted path + NUL + bytes + NUL SHA-256: FE/src/app/home/[section]/page.tsx, FE/src/features/reading/catalog.ts, FE/src/features/reading/extra-lessons.ts, FE/src/features/reading/word-entries.ts, FE/src/features/reading/components/reading-practice.tsx, FE/src/features/reading/components/reading-passage.tsx, FE/src/features/reading/components/reading-passage.module.css, FE/src/features/reading/components/reading-word-dialog.tsx, FE/src/features/reading/components/reading-word-dialog.module.css, FE/src/features/vocabulary/components/saved-vocabulary-panel.tsx, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/word-notes-api.ts, FE/src/i18n/reading-words.ts, FE/src/i18n/messages.ts, FE/tests/unit/reading-words.test.tsx, FE/tests/unit/reading-practice.test.tsx, FE/tests/unit/saved-vocabulary-panel.test.tsx, FE/tests/e2e/fixtures.ts, FE/tests/e2e/reading-words.spec.ts, FE/tests/e2e/saved-vocabulary.spec.ts, docs/product-requirements.md, docs/migrations/0009-reading-002-word-notes.md",
+          "requirement_id": "READING-002-V5",
+          "outcome": "skipped",
+          "procedure": "Not executed; awaiting explicit approval of docs/migrations/0009-reading-002-word-notes.md before backend/schema/test migration work.",
+          "summary": "No backend implementation, migration SQL or DB writes/startups/tests for READING-002. No security-ready/account-persistence claim.",
+          "reason": "V13 migration/test/local-activation approval question is pending. Earlier V11/V12 permission does not authorize V13."
+        },
+        {
+          "checked_at": "2026-10-25T15:04:52+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6dc8448b1299997b1326585b41b3d282d5915c18ab93f845a9f46bcde67e03c6",
+          "cwd": ".",
+          "scope": "READING-002 final source/docs/tests; SHA-256 sorted path + NUL + bytes + NUL: BE/src/main/java/com/tenglish/config/SecurityConfig.java, BE/src/main/java/com/tenglish/dictionary/DictionaryController.java, BE/src/main/java/com/tenglish/dictionary/DictionaryEntry.java, BE/src/main/java/com/tenglish/dictionary/DictionaryService.java, BE/src/main/java/com/tenglish/dictionary/HttpDictionaryProvider.java, BE/src/main/java/com/tenglish/dictionary/WordProblem.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordData.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesController.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesExceptionHandler.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesService.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordRequestLimitFilter.java, BE/src/main/resources/db/migration/V13__create_word_notes.sql, BE/src/test/java/com/tenglish/account/AccountPersistenceIntegrationTests.java, BE/src/test/java/com/tenglish/account/PostgresMigrationVerificationTests.java, BE/src/test/java/com/tenglish/dictionary/DictionaryServiceTests.java, BE/src/test/java/com/tenglish/dictionary/HttpDictionaryProviderTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordNotesIntegrationTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordNotesMigrationPostgresTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordRequestLimitFilterTests.java, BE/src/test/resources/db/failure/V14__progress002_transaction_rollback_probe.sql, FE/src/app/home/[section]/page.tsx, FE/src/features/reading/catalog.ts, FE/src/features/reading/components/reading-passage.module.css, FE/src/features/reading/components/reading-passage.tsx, FE/src/features/reading/components/reading-practice.tsx, FE/src/features/reading/components/reading-word-dialog.module.css, FE/src/features/reading/components/reading-word-dialog.tsx, FE/src/features/reading/extra-lessons.ts, FE/src/features/reading/word-entries.ts, FE/src/features/vocabulary/components/saved-vocabulary-panel.tsx, FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/word-notes-api.ts, FE/src/i18n/messages.ts, FE/src/i18n/reading-words.ts, FE/tests/e2e/fixtures.ts, FE/tests/e2e/reading-words.spec.ts, FE/tests/e2e/saved-vocabulary.spec.ts, FE/tests/unit/reading-practice.test.tsx, FE/tests/unit/reading-words.test.tsx, FE/tests/unit/saved-vocabulary-panel.test.tsx, docs/api-contracts.md, docs/database-design.md, docs/migrations/0009-reading-002-word-notes.md, docs/product-requirements.md, docs/reviews/reading-002-security.md",
+          "requirement_id": "READING-002-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS91/91 frontend unit tests; lint/typecheck/normal build. Six original readings,18 contextual terms, bounded selection, popup/speech and notebook contracts. Final meaning-retention and machine-attribution copy included."
+        },
+        {
+          "checked_at": "2026-10-25T15:04:52+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6dc8448b1299997b1326585b41b3d282d5915c18ab93f845a9f46bcde67e03c6",
+          "cwd": ".",
+          "scope": "READING-002 final source/docs/tests; SHA-256 sorted path + NUL + bytes + NUL: BE/src/main/java/com/tenglish/config/SecurityConfig.java, BE/src/main/java/com/tenglish/dictionary/DictionaryController.java, BE/src/main/java/com/tenglish/dictionary/DictionaryEntry.java, BE/src/main/java/com/tenglish/dictionary/DictionaryService.java, BE/src/main/java/com/tenglish/dictionary/HttpDictionaryProvider.java, BE/src/main/java/com/tenglish/dictionary/WordProblem.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordData.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesController.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesExceptionHandler.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesService.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordRequestLimitFilter.java, BE/src/main/resources/db/migration/V13__create_word_notes.sql, BE/src/test/java/com/tenglish/account/AccountPersistenceIntegrationTests.java, BE/src/test/java/com/tenglish/account/PostgresMigrationVerificationTests.java, BE/src/test/java/com/tenglish/dictionary/DictionaryServiceTests.java, BE/src/test/java/com/tenglish/dictionary/HttpDictionaryProviderTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordNotesIntegrationTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordNotesMigrationPostgresTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordRequestLimitFilterTests.java, BE/src/test/resources/db/failure/V14__progress002_transaction_rollback_probe.sql, FE/src/app/home/[section]/page.tsx, FE/src/features/reading/catalog.ts, FE/src/features/reading/components/reading-passage.module.css, FE/src/features/reading/components/reading-passage.tsx, FE/src/features/reading/components/reading-practice.tsx, FE/src/features/reading/components/reading-word-dialog.module.css, FE/src/features/reading/components/reading-word-dialog.tsx, FE/src/features/reading/extra-lessons.ts, FE/src/features/reading/word-entries.ts, FE/src/features/vocabulary/components/saved-vocabulary-panel.tsx, FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/word-notes-api.ts, FE/src/i18n/messages.ts, FE/src/i18n/reading-words.ts, FE/tests/e2e/fixtures.ts, FE/tests/e2e/reading-words.spec.ts, FE/tests/e2e/saved-vocabulary.spec.ts, FE/tests/unit/reading-practice.test.tsx, FE/tests/unit/reading-words.test.tsx, FE/tests/unit/saved-vocabulary-panel.test.tsx, docs/api-contracts.md, docs/database-design.md, docs/migrations/0009-reading-002-word-notes.md, docs/product-requirements.md, docs/reviews/reading-002-security.md",
+          "requirement_id": "READING-002-V2",
+          "outcome": "pass",
+          "command": "node harness/verify.mjs --backend --allow-test-migrations",
+          "summary": "PASS106 H2 tests,0 failures/errors,10 PG-only skipped. Controlled HTTP/provider encoding, no forwarded auth/cookies, redirect/oversize/malformed/timeout, quota/cache/partial data; notes security/CSRF/strict payload/size/owner/deletion/no-streak checks. Initial injection and H2-specific test issues fixed before final pass."
+        },
+        {
+          "checked_at": "2026-10-25T15:04:52+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6dc8448b1299997b1326585b41b3d282d5915c18ab93f845a9f46bcde67e03c6",
+          "cwd": ".",
+          "scope": "READING-002 final source/docs/tests; SHA-256 sorted path + NUL + bytes + NUL: BE/src/main/java/com/tenglish/config/SecurityConfig.java, BE/src/main/java/com/tenglish/dictionary/DictionaryController.java, BE/src/main/java/com/tenglish/dictionary/DictionaryEntry.java, BE/src/main/java/com/tenglish/dictionary/DictionaryService.java, BE/src/main/java/com/tenglish/dictionary/HttpDictionaryProvider.java, BE/src/main/java/com/tenglish/dictionary/WordProblem.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordData.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesController.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesExceptionHandler.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesService.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordRequestLimitFilter.java, BE/src/main/resources/db/migration/V13__create_word_notes.sql, BE/src/test/java/com/tenglish/account/AccountPersistenceIntegrationTests.java, BE/src/test/java/com/tenglish/account/PostgresMigrationVerificationTests.java, BE/src/test/java/com/tenglish/dictionary/DictionaryServiceTests.java, BE/src/test/java/com/tenglish/dictionary/HttpDictionaryProviderTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordNotesIntegrationTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordNotesMigrationPostgresTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordRequestLimitFilterTests.java, BE/src/test/resources/db/failure/V14__progress002_transaction_rollback_probe.sql, FE/src/app/home/[section]/page.tsx, FE/src/features/reading/catalog.ts, FE/src/features/reading/components/reading-passage.module.css, FE/src/features/reading/components/reading-passage.tsx, FE/src/features/reading/components/reading-practice.tsx, FE/src/features/reading/components/reading-word-dialog.module.css, FE/src/features/reading/components/reading-word-dialog.tsx, FE/src/features/reading/extra-lessons.ts, FE/src/features/reading/word-entries.ts, FE/src/features/vocabulary/components/saved-vocabulary-panel.tsx, FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/word-notes-api.ts, FE/src/i18n/messages.ts, FE/src/i18n/reading-words.ts, FE/tests/e2e/fixtures.ts, FE/tests/e2e/reading-words.spec.ts, FE/tests/e2e/saved-vocabulary.spec.ts, FE/tests/unit/reading-practice.test.tsx, FE/tests/unit/reading-words.test.tsx, FE/tests/unit/saved-vocabulary-panel.test.tsx, docs/api-contracts.md, docs/database-design.md, docs/migrations/0009-reading-002-word-notes.md, docs/product-requirements.md, docs/reviews/reading-002-security.md",
+          "requirement_id": "READING-002-V3",
+          "outcome": "pass",
+          "command": "sanitized disposable PostgreSQL17: sh ./mvnw -B -ntp -Dtest=WordNotesIntegrationTests,WordNotesMigrationPostgresTests,PostgresMigrationVerificationTests,AccountDeletionPostgresIntegrationTests test",
+          "summary": "PASS17/17, no skips; fixed new loopback65206 container only, verified resolved target. V12→V13 existing data preserved, uniqueness/FK/concurrency/owner/deletion/purge, deliberate V14 transaction rollback. Container removed. Later pure filter and missing-DELETE-CSRF assertions pass in final H2; production code unchanged after PG run."
+        },
+        {
+          "checked_at": "2026-10-25T15:04:52+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6dc8448b1299997b1326585b41b3d282d5915c18ab93f845a9f46bcde67e03c6",
+          "cwd": ".",
+          "scope": "READING-002 final source/docs/tests; SHA-256 sorted path + NUL + bytes + NUL: BE/src/main/java/com/tenglish/config/SecurityConfig.java, BE/src/main/java/com/tenglish/dictionary/DictionaryController.java, BE/src/main/java/com/tenglish/dictionary/DictionaryEntry.java, BE/src/main/java/com/tenglish/dictionary/DictionaryService.java, BE/src/main/java/com/tenglish/dictionary/HttpDictionaryProvider.java, BE/src/main/java/com/tenglish/dictionary/WordProblem.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordData.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesController.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesExceptionHandler.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesService.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordRequestLimitFilter.java, BE/src/main/resources/db/migration/V13__create_word_notes.sql, BE/src/test/java/com/tenglish/account/AccountPersistenceIntegrationTests.java, BE/src/test/java/com/tenglish/account/PostgresMigrationVerificationTests.java, BE/src/test/java/com/tenglish/dictionary/DictionaryServiceTests.java, BE/src/test/java/com/tenglish/dictionary/HttpDictionaryProviderTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordNotesIntegrationTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordNotesMigrationPostgresTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordRequestLimitFilterTests.java, BE/src/test/resources/db/failure/V14__progress002_transaction_rollback_probe.sql, FE/src/app/home/[section]/page.tsx, FE/src/features/reading/catalog.ts, FE/src/features/reading/components/reading-passage.module.css, FE/src/features/reading/components/reading-passage.tsx, FE/src/features/reading/components/reading-practice.tsx, FE/src/features/reading/components/reading-word-dialog.module.css, FE/src/features/reading/components/reading-word-dialog.tsx, FE/src/features/reading/extra-lessons.ts, FE/src/features/reading/word-entries.ts, FE/src/features/vocabulary/components/saved-vocabulary-panel.tsx, FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/word-notes-api.ts, FE/src/i18n/messages.ts, FE/src/i18n/reading-words.ts, FE/tests/e2e/fixtures.ts, FE/tests/e2e/reading-words.spec.ts, FE/tests/e2e/saved-vocabulary.spec.ts, FE/tests/unit/reading-practice.test.tsx, FE/tests/unit/reading-words.test.tsx, FE/tests/unit/saved-vocabulary-panel.test.tsx, docs/api-contracts.md, docs/database-design.md, docs/migrations/0009-reading-002-word-notes.md, docs/product-requirements.md, docs/reviews/reading-002-security.md",
+          "requirement_id": "READING-002-V4",
+          "outcome": "pass",
+          "command": "FE: ./node_modules/.bin/playwright test tests/e2e/reading-words.spec.ts tests/e2e/reading.spec.ts tests/e2e/saved-vocabulary.spec.ts --reporter=line; approved local backup/backend rollout + read-only smoke",
+          "summary": "PASS30/30 browser contracts across desktop/tablet/mobile, VI light/EN-ES dark; scoped A/AA, popup focus/Escape, lookup/save/reload/account change/remove and legacy vocabulary. Prior popup screenshots inspected; physical touch/speech/WebKit/live Google untested. Local backup validated before backend-only activation; FlywayV13/healthUP/prior aggregate counts unchanged/new notes0/anonymous private routes401 via8080 and3000. FE normal build/dev3000 restored."
+        },
+        {
+          "checked_at": "2026-10-25T15:04:52+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6dc8448b1299997b1326585b41b3d282d5915c18ab93f845a9f46bcde67e03c6",
+          "cwd": ".",
+          "scope": "READING-002 final source/docs/tests; SHA-256 sorted path + NUL + bytes + NUL: BE/src/main/java/com/tenglish/config/SecurityConfig.java, BE/src/main/java/com/tenglish/dictionary/DictionaryController.java, BE/src/main/java/com/tenglish/dictionary/DictionaryEntry.java, BE/src/main/java/com/tenglish/dictionary/DictionaryService.java, BE/src/main/java/com/tenglish/dictionary/HttpDictionaryProvider.java, BE/src/main/java/com/tenglish/dictionary/WordProblem.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordData.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesController.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesExceptionHandler.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesService.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordRequestLimitFilter.java, BE/src/main/resources/db/migration/V13__create_word_notes.sql, BE/src/test/java/com/tenglish/account/AccountPersistenceIntegrationTests.java, BE/src/test/java/com/tenglish/account/PostgresMigrationVerificationTests.java, BE/src/test/java/com/tenglish/dictionary/DictionaryServiceTests.java, BE/src/test/java/com/tenglish/dictionary/HttpDictionaryProviderTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordNotesIntegrationTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordNotesMigrationPostgresTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordRequestLimitFilterTests.java, BE/src/test/resources/db/failure/V14__progress002_transaction_rollback_probe.sql, FE/src/app/home/[section]/page.tsx, FE/src/features/reading/catalog.ts, FE/src/features/reading/components/reading-passage.module.css, FE/src/features/reading/components/reading-passage.tsx, FE/src/features/reading/components/reading-practice.tsx, FE/src/features/reading/components/reading-word-dialog.module.css, FE/src/features/reading/components/reading-word-dialog.tsx, FE/src/features/reading/extra-lessons.ts, FE/src/features/reading/word-entries.ts, FE/src/features/vocabulary/components/saved-vocabulary-panel.tsx, FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/word-notes-api.ts, FE/src/i18n/messages.ts, FE/src/i18n/reading-words.ts, FE/tests/e2e/fixtures.ts, FE/tests/e2e/reading-words.spec.ts, FE/tests/e2e/saved-vocabulary.spec.ts, FE/tests/unit/reading-practice.test.tsx, FE/tests/unit/reading-words.test.tsx, FE/tests/unit/saved-vocabulary-panel.test.tsx, docs/api-contracts.md, docs/database-design.md, docs/migrations/0009-reading-002-word-notes.md, docs/product-requirements.md, docs/reviews/reading-002-security.md",
+          "requirement_id": "READING-002-V5",
+          "outcome": "pass",
+          "summary": "PASS scoped review: no unresolved confirmed security finding. Principal owner/CSRF/no-store/strict inputs/row locking/purge, fixed provider hosts/no redirects/bounded responses/rates/public cache, plain text/safe links/account state reviewed. Limits process-local; this is not a live Google, dependency scan or physical-device test.",
+          "procedure": "Focused source/trust-boundary review: docs/reviews/reading-002-security.md"
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "docs/api-contracts.md",
+          "observation": "Implemented contract, approved execution evidence or focused source review for READING-002."
+        },
+        {
+          "path": "docs/migrations/0009-reading-002-word-notes.md",
+          "observation": "Implemented contract, approved execution evidence or focused source review for READING-002."
+        },
+        {
+          "path": "docs/reviews/reading-002-security.md",
+          "observation": "Implemented contract, approved execution evidence or focused source review for READING-002."
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "VOCAB-001",
+      "name": "Saved word flashcard practice",
+      "description": "Session-only flashcard practice from the loaded account reading notebook, with reveal, speech and repeat-until-remembered flow.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "READING-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-001-AC1",
+          "description": "Open a compact accessible flashcard dialog from loaded notebook words; reveal localized saved meaning/IPA/example and explicitly play/stop synthesized English."
+        },
+        {
+          "id": "VOCAB-001-AC2",
+          "description": "Remembered words leave the session queue, review-again words return to its end; honest progress/completion/restart, no result persistence or streak changes."
+        },
+        {
+          "id": "VOCAB-001-AC3",
+          "description": "Preserve notebook save/remove/owner isolation and handle empty/error/expired states; VI/EN/ES, mobile/tablet/desktop, keyboard, light/dark and reduced motion."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-001-V1",
+          "description": "Component state/queue, empty/fallback/speech/lifecycle tests, full FE units/lint/typecheck/build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-001-AC1",
+            "VOCAB-001-AC2",
+            "VOCAB-001-AC3"
+          ]
+        },
+        {
+          "id": "VOCAB-001-V2",
+          "description": "Responsive browser reveal/repeat/complete/restart/close/account/locale and notebook regression journeys with accessibility scan.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-001-AC1",
+            "VOCAB-001-AC2",
+            "VOCAB-001-AC3"
+          ]
+        },
+        {
+          "id": "VOCAB-001-V3",
+          "description": "Inspect dialog visuals/keyboard and focused private-state boundary review.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "VOCAB-001-AC1",
+            "VOCAB-001-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-25T19:38:27+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "3b18c402cb59167c35e1e3e6a4332920166b8e56cfba0f1799e5a8cec2b3a0b0",
+          "cwd": "FE",
+          "scope": "VOCAB-001; SHA-256 sorted relative path + NUL + bytes + NUL: FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/components/word-review.module.css, FE/src/features/vocabulary/components/word-review.tsx, FE/src/i18n/word-review.ts, FE/tests/e2e/word-review.spec.ts, FE/tests/unit/word-review.test.tsx, docs/product-requirements.md, docs/reviews/vocab-001-security.md",
+          "requirement_id": "VOCAB-001-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/word-review.test.tsx tests/unit/reading-words.test.tsx; npm test -- --run; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS11 focused tests then97/97 full frontend unit tests; lint/typecheck/normal build. Six added cases cover queue rotation/dedup progress/restart, hidden-before-reveal/double activation, single/empty rounds, EN/ES fallback/noIPA, speech and unmount cleanup, loaded-note scope/no extra requests/no result storage, failed/empty load and close/reopen reset. Initial React ref-render lint error corrected; final lint passes. No backend tests/migrations/dependency changes for this UI-only slice."
+        },
+        {
+          "checked_at": "2026-10-25T19:38:27+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "3b18c402cb59167c35e1e3e6a4332920166b8e56cfba0f1799e5a8cec2b3a0b0",
+          "cwd": "FE",
+          "scope": "VOCAB-001; SHA-256 sorted relative path + NUL + bytes + NUL: FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/components/word-review.module.css, FE/src/features/vocabulary/components/word-review.tsx, FE/src/i18n/word-review.ts, FE/tests/e2e/word-review.spec.ts, FE/tests/unit/word-review.test.tsx, docs/product-requirements.md, docs/reviews/vocab-001-security.md",
+          "requirement_id": "VOCAB-001-V2",
+          "outcome": "pass",
+          "command": "./node_modules/.bin/playwright test tests/e2e/word-review.spec.ts tests/e2e/reading-words.spec.ts tests/e2e/saved-vocabulary.spec.ts --reporter=line; ./node_modules/.bin/playwright test tests/e2e/word-review.spec.ts --reporter=line",
+          "summary": "30 distinct cases verified: initial combined27/30, including all18 reading-word/legacy saved-vocabulary regressions; three VI light flashcard cases exposed4.45:1 hint/IPA contrast. Scoped card/launch hint colors fixed; final12/12 flashcard cases pass across3 viewports and VI light/EN-ES dark. Keyboard reveal/meaning focus/advance/finish/restart/Escape/trigger return, speech stop, no writes, reload/accountA→B/expired/failed/retry, no horizontal overflow and scoped WCAG A/AA scans pass. Normal FE build/dev3000 restored; login200."
+        },
+        {
+          "checked_at": "2026-10-25T19:38:27+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "3b18c402cb59167c35e1e3e6a4332920166b8e56cfba0f1799e5a8cec2b3a0b0",
+          "cwd": "FE",
+          "scope": "VOCAB-001; SHA-256 sorted relative path + NUL + bytes + NUL: FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/components/word-review.module.css, FE/src/features/vocabulary/components/word-review.tsx, FE/src/i18n/word-review.ts, FE/tests/e2e/word-review.spec.ts, FE/tests/unit/word-review.test.tsx, docs/product-requirements.md, docs/reviews/vocab-001-security.md",
+          "requirement_id": "VOCAB-001-V3",
+          "outcome": "pass",
+          "procedure": "Inspect final VI desktop/mobile light and EN mobile dark popup screenshots; review private-state trust boundary and keyboard browser assertions. See docs/reviews/vocab-001-security.md.",
+          "summary": "PASS: readable compact native modal, fitting mobile viewport, clear reveal/grade controls, focus/Escape and no animation/autoplay. No confirmed unresolved scoped security finding; account-keyed unmount/no-store existing loader/session-only snapshot/plain text/no new requests or writes/speech cleanup reviewed. Physical devices, actual voice/screen reader and WebKit remain untested; API fixtures do not prove live OIDC. Existing backend authorization unchanged."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/vocabulary/components/word-review.tsx",
+          "observation": "Session-only queue/reveal/speech dialog over loaded notebook notes."
+        },
+        {
+          "path": "docs/reviews/vocab-001-security.md",
+          "observation": "Focused private browser-state review and explicit limits."
+        }
+      ]
+    },
+    {
+      "id": "LISTENING-002",
+      "name": "Sentence dictation practice",
+      "description": "Session-only sentence dictation from the original listening passages with explicit speech, text comparison, answer support and retry.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "LISTENING-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "LISTENING-002-AC1",
+          "description": "Each listening lesson offers a compact accessible dictation dialog with three script-grounded sentences, explicit playback/stop/speed and bounded English answer input."
+        },
+        {
+          "id": "LISTENING-002-AC2",
+          "description": "Check word order while ignoring case/punctuation/whitespace; incorrect attempts can retry or reveal, assisted sentences are honestly distinct; next/completion/restart clear state and stop audio."
+        },
+        {
+          "id": "LISTENING-002-AC3",
+          "description": "VI/EN/ES, keyboard/focus/mobile/themes/reduced motion and unavailable speech supported; closing/reload discards answers, no network writes/streak/result persistence; existing listening unchanged."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "LISTENING-002-V1",
+          "description": "Comparison/content/component/speech lifecycle checks and full frontend unit/lint/typecheck/build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LISTENING-002-AC1",
+            "LISTENING-002-AC2",
+            "LISTENING-002-AC3"
+          ]
+        },
+        {
+          "id": "LISTENING-002-V2",
+          "description": "Responsive localized browser dictation/retry/reveal/completion/restart/Escape/failure and prior listening regressions with scoped A/AA.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LISTENING-002-AC1",
+            "LISTENING-002-AC2",
+            "LISTENING-002-AC3"
+          ]
+        },
+        {
+          "id": "LISTENING-002-V3",
+          "description": "Review popup visuals, keyboard and session-only data boundary.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "LISTENING-002-AC1",
+            "LISTENING-002-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-26T11:46:29+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0d8a403cd3b49359d3d0e4f97875185c404d6cd6e886b8d4899f6751aa198ae2",
+          "cwd": "FE",
+          "scope": "LISTENING-002; SHA-256 sorted relative path + NUL + bytes + NUL: FE/src/features/listening/components/dictation-dialog.module.css, FE/src/features/listening/components/dictation-dialog.tsx, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/dictation.ts, FE/src/i18n/dictation.ts, FE/tests/e2e/dictation.spec.ts, FE/tests/unit/dictation.test.tsx, docs/product-requirements.md, docs/reviews/listening-002-review.md",
+          "requirement_id": "LISTENING-002-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/dictation.test.tsx tests/unit/listening-practice.test.tsx; npm test -- --run; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS13 focused tests and104/104 full frontend units (7 new); final lint/typecheck/normal build. Six exact excerpts, normalization/word order/empty/500-char bounds, editable wrong attempt, honest assisted classification, double Next guard, completion/restart, selected speed/explicit speech/cancel/unmount/failure, EN/ES and close/reopen draft reset verified. No new dependencies/API/backend/schema; backend/DB tests not selected for this frontend-only slice."
+        },
+        {
+          "checked_at": "2026-10-26T11:46:29+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0d8a403cd3b49359d3d0e4f97875185c404d6cd6e886b8d4899f6751aa198ae2",
+          "cwd": "FE",
+          "scope": "LISTENING-002; SHA-256 sorted relative path + NUL + bytes + NUL: FE/src/features/listening/components/dictation-dialog.module.css, FE/src/features/listening/components/dictation-dialog.tsx, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/dictation.ts, FE/src/i18n/dictation.ts, FE/tests/e2e/dictation.spec.ts, FE/tests/unit/dictation.test.tsx, docs/product-requirements.md, docs/reviews/listening-002-review.md",
+          "requirement_id": "LISTENING-002-V2",
+          "outcome": "pass",
+          "command": "./node_modules/.bin/playwright test tests/e2e/dictation.spec.ts tests/e2e/listening.spec.ts --reporter=line; ./node_modules/.bin/playwright test tests/e2e/dictation.spec.ts --reporter=line",
+          "summary": "PASS27/27 combined browser cases:12 new dictation +15 legacy Listening across3 viewports, VI light/EN-ES dark/reduced motion. Keyboard close/reveal/retry/next/completion/restart, protected old route, explicit synthesized speech/Stop/speed/unavailable mode, draft reset/no writes/no browser storage and scoped A/AA verified. Visual review found close control scrolled off mobile; fixed sticky header then final12/12 dictation rerun with close-in-viewport assertion passed. Normal build/dev3000 restored. Fixtures do not prove actual voices, physical keyboard/touch, WebKit or live Google."
+        },
+        {
+          "checked_at": "2026-10-26T11:46:29+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0d8a403cd3b49359d3d0e4f97875185c404d6cd6e886b8d4899f6751aa198ae2",
+          "cwd": "FE",
+          "scope": "LISTENING-002; SHA-256 sorted relative path + NUL + bytes + NUL: FE/src/features/listening/components/dictation-dialog.module.css, FE/src/features/listening/components/dictation-dialog.tsx, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/dictation.ts, FE/src/i18n/dictation.ts, FE/tests/e2e/dictation.spec.ts, FE/tests/unit/dictation.test.tsx, docs/product-requirements.md, docs/reviews/listening-002-review.md",
+          "requirement_id": "LISTENING-002-V3",
+          "outcome": "pass",
+          "procedure": "Inspect VI mobile and EN desktop dark popup screenshots; verify final mobile header/close stays visible, keyboard behavior and plain-text/session-only source boundary. See docs/reviews/listening-002-review.md.",
+          "summary": "PASS scoped source/visual review: no confirmed unresolved issue. Existing protected route and speech hook preserved, local answer/result state only, no external requests/storage/logging of typed text, explicit supported-vs-independent result labels and exact-word comparison limits. Responsive scrollable modal with sticky close, focus restoration and no autoplay. Actual physical device voices/touch, screen reader and WebKit untested."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/listening/components/dictation-dialog.tsx",
+          "observation": "Local sentence practice with explicit speech and honest answer-supported flow."
+        },
+        {
+          "path": "docs/reviews/listening-002-review.md",
+          "observation": "Scoped content, lifecycle and ephemeral-data boundary review."
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "LISTENING-003",
+      "name": "Ten-question mixed listening exercises",
+      "description": "Exactly ten questions per lesson: five MCQs and five inline missing-word questions sharing the source-position replay player.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "LISTENING-001",
+        "LISTENING-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "LISTENING-003-AC1",
+          "description": "Each original lesson has exactly five grounded MCQs plus five inline gap questions, ten total, with correct numbering1–10, counters, grading and retry."
+        },
+        {
+          "id": "LISTENING-003-AC2",
+          "description": "Inline missing-word questions6–10 each have a blank, input and source-range replay button in the same lesson player, without a gap popup."
+        },
+        {
+          "id": "LISTENING-003-AC3",
+          "description": "Shared player switches/cancels audio correctly, identifies selected sentence position, supports errors/keyboard/mobile/locales, inline grading/retry and volatile results; full dictation preserved."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "LISTENING-003-V1",
+          "description": "Content/answer normalization/flow/audio lifecycle unit checks plus full frontend lint/unit/typecheck/build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LISTENING-003-AC1",
+            "LISTENING-003-AC2",
+            "LISTENING-003-AC3"
+          ]
+        },
+        {
+          "id": "LISTENING-003-V2",
+          "description": "Responsive same-lesson5 MCQ+5 inline questions, replay/grading/reset/failure and scoped A/AA.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LISTENING-003-AC1",
+            "LISTENING-003-AC2",
+            "LISTENING-003-AC3"
+          ]
+        },
+        {
+          "id": "LISTENING-003-V3",
+          "description": "Review inline missing-word content/visuals/keyboard, shared-player source seeking and session-only boundary.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "LISTENING-003-AC1",
+            "LISTENING-003-AC2",
+            "LISTENING-003-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-26T18:48:33+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d35ba9a26625347fbae8cc12980cc16f22d5d4c93735472f52676ec9f331f537",
+          "cwd": "FE",
+          "scope": "LISTENING-003; SHA-256 sorted relative path + NUL + bytes + NUL: FE/src/features/listening/catalog.ts, FE/src/features/listening/components/dictation-dialog.module.css, FE/src/features/listening/components/dictation-dialog.tsx, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/extra-questions.ts, FE/src/features/listening/gap-fill.ts, FE/src/i18n/gap-fill.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/e2e/listening.spec.ts, FE/tests/unit/gap-fill.test.tsx, FE/tests/unit/listening-practice.test.tsx, docs/product-requirements.md, docs/reviews/listening-003-review.md",
+          "requirement_id": "LISTENING-003-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/gap-fill.test.tsx tests/unit/listening-practice.test.tsx tests/unit/dictation.test.tsx; npm test -- --run; npm test -- --run tests/unit/listening-practice.test.tsx; npm test -- --run tests/unit/gap-fill.test.tsx tests/unit/dictation.test.tsx; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS110/110 full frontend units (6 new gap/content cases), then6 MCQ regression and final13 gap/dictation tests after shared-modal layout/copy edits; final lint/typecheck/normal build pass.20 grounded MCQs, ten gap clips/masks/accepted answers, bounded input, short explicit replay/speed/stop, wrong/retry/reveal/summary/double Next/reset/locale/failure/no storage or requests. Initial focused old test selected wrong group because details also have group role; now scopes by named question. Initial browser build blocked by unsupported Testing Library exact option in updated unit test; removed and build/typecheck pass. No backend/schema/dependency change."
+        },
+        {
+          "checked_at": "2026-10-26T18:48:33+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d35ba9a26625347fbae8cc12980cc16f22d5d4c93735472f52676ec9f331f537",
+          "cwd": "FE",
+          "scope": "LISTENING-003; SHA-256 sorted relative path + NUL + bytes + NUL: FE/src/features/listening/catalog.ts, FE/src/features/listening/components/dictation-dialog.module.css, FE/src/features/listening/components/dictation-dialog.tsx, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/extra-questions.ts, FE/src/features/listening/gap-fill.ts, FE/src/i18n/gap-fill.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/e2e/listening.spec.ts, FE/tests/unit/gap-fill.test.tsx, FE/tests/unit/listening-practice.test.tsx, docs/product-requirements.md, docs/reviews/listening-003-review.md",
+          "requirement_id": "LISTENING-003-V2",
+          "outcome": "pass",
+          "command": "./node_modules/.bin/playwright test tests/e2e/gap-fill.spec.ts tests/e2e/listening.spec.ts tests/e2e/dictation.spec.ts --reporter=line; ./node_modules/.bin/playwright test tests/e2e/gap-fill.spec.ts tests/e2e/dictation.spec.ts --reporter=line",
+          "summary": "PASS39/39 distinct cases:12 gap-fill,15 existing Listening updated to10/10,12 dictation across3 viewports, VI light/EN-ES dark/reduced motion. After final scroll-body/header and word-mode summary copy edits, final24/24 popup regressions pass. Exact short clip/replay/speed/Stop, no autoplay/duplicates, keyboard/focus, masking, wrong/correct/reveal,1/5 independent+4/5 assisted, restart/close/reload, missing speech/no writes/storage, scoped A/AA and overflow verified. Physical devices/actual voice/screen reader/WebKit/live Google remain untested."
+        },
+        {
+          "checked_at": "2026-10-26T18:48:33+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d35ba9a26625347fbae8cc12980cc16f22d5d4c93735472f52676ec9f331f537",
+          "cwd": "FE",
+          "scope": "LISTENING-003; SHA-256 sorted relative path + NUL + bytes + NUL: FE/src/features/listening/catalog.ts, FE/src/features/listening/components/dictation-dialog.module.css, FE/src/features/listening/components/dictation-dialog.tsx, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/extra-questions.ts, FE/src/features/listening/gap-fill.ts, FE/src/i18n/gap-fill.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/e2e/listening.spec.ts, FE/tests/unit/gap-fill.test.tsx, FE/tests/unit/listening-practice.test.tsx, docs/product-requirements.md, docs/reviews/listening-003-review.md",
+          "requirement_id": "LISTENING-003-V3",
+          "outcome": "pass",
+          "procedure": "Review every new/retained correct MCQ against exact source evidence and all masked-word clips; inspect final VI mobile and EN desktop dark popup screenshots and focus assertions; see docs/reviews/listening-003-review.md.",
+          "summary": "PASS scoped content/UI/data review: no unresolved issue. Clear10-question count and separate gap/dictation modes. Header/close outside scrollable body avoids covering content; masked sentence linked to input; inputs/results plain React state, no external API/provider/storage added. Typed text never submitted; only authored public excerpt goes to explicit existing browser speech. Existing full-text dictation and protected route preserved. Actual touch/voice/screen-reader/browser engines beyond fixture Chromium untested."
+        },
+        {
+          "checked_at": "2026-10-26T19:29:37+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "304b7a1078a733299ea4cd974188fb669f053fa4181c4667bcf1343411c83ba1",
+          "cwd": "FE",
+          "scope": "LISTENING-003 corrected inline/source-seek implementation; sorted path + NUL + bytes + NUL SHA-256: FE/src/features/listening/catalog.ts, FE/src/features/listening/components/dictation-dialog.tsx, FE/src/features/listening/components/inline-gap-fill.tsx, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/extra-questions.ts, FE/src/features/listening/gap-fill.ts, FE/src/features/listening/use-listening-speech.ts, FE/src/i18n/gap-fill.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/unit/gap-fill.test.tsx, docs/product-requirements.md, docs/reviews/listening-003-review.md",
+          "requirement_id": "LISTENING-003-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/gap-fill.test.tsx tests/unit/listening-practice.test.tsx tests/unit/dictation.test.tsx; npm test -- --run; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS20 focused tests then111/111 full frontend units, lint/typecheck/normal build. Updated tests replace prior gap-popup interpretation: inline5 inputs, source ranges/sentence positions, replace full voice, cross-question seek/cancel, stale callbacks/duplicate suppression, invalid bounds, numeric alias,4/5 grade/retry/exit/reset/locales/failure/no storage or requests. Existing MCQ10 and dictation pass. No backend/schema/dependency/provider change. Initial focused npm command used repository root and did not execute; rerun in FE passed."
+        },
+        {
+          "checked_at": "2026-10-26T19:29:37+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "304b7a1078a733299ea4cd974188fb669f053fa4181c4667bcf1343411c83ba1",
+          "cwd": "FE",
+          "scope": "LISTENING-003 corrected inline/source-seek implementation; sorted path + NUL + bytes + NUL SHA-256: FE/src/features/listening/catalog.ts, FE/src/features/listening/components/dictation-dialog.tsx, FE/src/features/listening/components/inline-gap-fill.tsx, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/extra-questions.ts, FE/src/features/listening/gap-fill.ts, FE/src/features/listening/use-listening-speech.ts, FE/src/i18n/gap-fill.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/unit/gap-fill.test.tsx, docs/product-requirements.md, docs/reviews/listening-003-review.md",
+          "requirement_id": "LISTENING-003-V2",
+          "outcome": "pass",
+          "command": "./node_modules/.bin/playwright test tests/e2e/gap-fill.spec.ts tests/e2e/listening.spec.ts tests/e2e/dictation.spec.ts --reporter=line",
+          "summary": "PASS39/39 current cases:12 rewritten inline/shared-player cases,15 MCQ/listening,12 dictation. Three viewports, VI light/EN-ES dark/reduced motion. Assert no gap dialog,30 MCQ radios plus5 inline fields, jump shortcut, full playback→canonical clip absolute source offsets on shared player, cancel counts/speed/repeat/switch/Stop, input/grading/reset/reload/failure/no writes/storage/overflow and scoped A/AA. Physical speech/touch/screen reader/WebKit/live Google not run. Seeking is a canonical text/sentence range for synthesis, not HTMLAudioElement currentTime."
+        },
+        {
+          "checked_at": "2026-10-26T19:29:37+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "304b7a1078a733299ea4cd974188fb669f053fa4181c4667bcf1343411c83ba1",
+          "cwd": "FE",
+          "scope": "LISTENING-003 corrected inline/source-seek implementation; sorted path + NUL + bytes + NUL SHA-256: FE/src/features/listening/catalog.ts, FE/src/features/listening/components/dictation-dialog.tsx, FE/src/features/listening/components/inline-gap-fill.tsx, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/extra-questions.ts, FE/src/features/listening/gap-fill.ts, FE/src/features/listening/use-listening-speech.ts, FE/src/i18n/gap-fill.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/unit/gap-fill.test.tsx, docs/product-requirements.md, docs/reviews/listening-003-review.md",
+          "requirement_id": "LISTENING-003-V3",
+          "outcome": "pass",
+          "procedure": "Review source-range controller and inline lesson integration; inspect final VI mobile/desktop missing-word row screenshots, and update docs/reviews/listening-003-review.md with corrected user intent and playback limitation.",
+          "summary": "PASS: prior popup was the wrong interpretation; now questions11–15 appear in the same lesson with a missing-word input and replay button per row. Card/header shortcuts navigate/focus that section. One controller cancels/replaces full playback or another clip, labels selected sentence position and stops at excerpt end. No recorded timeline/timecode is fabricated; public text only to existing synthesis, plain local draft/results. No unresolved scoped finding. Saved demonstration image shows fixture answer already typed, not a prefilled app default."
+        },
+        {
+          "checked_at": "2026-10-26T19:34:38+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "8cffd09c9848b12d0c8b7051f32b00cf218699acbc2f4a9b4e08b94e6dd82813",
+          "cwd": "FE",
+          "scope": "LISTENING-003 total10 correction; sorted path + NUL + bytes + NUL SHA-256: FE/src/features/listening/catalog.ts, FE/src/features/listening/components/inline-gap-fill.tsx, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/extra-questions.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/e2e/listening.spec.ts, FE/tests/unit/gap-fill.test.tsx, FE/tests/unit/listening-practice.test.tsx, docs/product-requirements.md, docs/reviews/listening-003-review.md",
+          "requirement_id": "LISTENING-003-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/gap-fill.test.tsx tests/unit/listening-practice.test.tsx; npm run lint; npm test -- --run; npm run typecheck; npm run build",
+          "summary": "PASS13 focused tests, final111/111 full units, lint/typecheck/normal build. Content asserts5 MCQ+5 gaps=10; mixed MCQ4/5, all-correct5/5 and dynamic gap numbering6–10 verified. First concurrent full run110/111 hit unchanged IPA quiz stress-test5s timeout while browser build ran; serial full rerun111/111 passes without changing code/timeouts. No new tests or backend/DB/dependency changes."
+        },
+        {
+          "checked_at": "2026-10-26T19:34:38+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "8cffd09c9848b12d0c8b7051f32b00cf218699acbc2f4a9b4e08b94e6dd82813",
+          "cwd": "FE",
+          "scope": "LISTENING-003 total10 correction; sorted path + NUL + bytes + NUL SHA-256: FE/src/features/listening/catalog.ts, FE/src/features/listening/components/inline-gap-fill.tsx, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/extra-questions.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/e2e/listening.spec.ts, FE/tests/unit/gap-fill.test.tsx, FE/tests/unit/listening-practice.test.tsx, docs/product-requirements.md, docs/reviews/listening-003-review.md",
+          "requirement_id": "LISTENING-003-V2",
+          "outcome": "pass",
+          "command": "./node_modules/.bin/playwright test tests/e2e/gap-fill.spec.ts tests/e2e/listening.spec.ts --reporter=line",
+          "summary": "PASS27/27 across3 viewports/VI light/EN-ES dark/reduced motion:15 MCQ5 and12 inline-gap flows. Exactly15 radio choices+5 text inputs in each lesson; source-range replay/switch/Stop, numeric alias, grading/retry/navigation/reload/error/no storage/writes, scoped A/AA/overflow pass. Numbering6–10 replaces11–15. Full dictation implementation unchanged; its unit regressions pass in111 suite."
+        },
+        {
+          "checked_at": "2026-10-26T19:34:38+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "8cffd09c9848b12d0c8b7051f32b00cf218699acbc2f4a9b4e08b94e6dd82813",
+          "cwd": "FE",
+          "scope": "LISTENING-003 total10 correction; sorted path + NUL + bytes + NUL SHA-256: FE/src/features/listening/catalog.ts, FE/src/features/listening/components/inline-gap-fill.tsx, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/extra-questions.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/e2e/listening.spec.ts, FE/tests/unit/gap-fill.test.tsx, FE/tests/unit/listening-practice.test.tsx, docs/product-requirements.md, docs/reviews/listening-003-review.md",
+          "requirement_id": "LISTENING-003-V3",
+          "outcome": "pass",
+          "procedure": "Review active catalog reduction, dynamic combined card counter and gap offset against updated source/content and browser checks; update current product/review docs.",
+          "summary": "PASS exactly10 questions per lesson:5 MCQs (1–5),5 inline gaps (6–10). Both card total and lesson breakdown derive counts from data. Same source-position speech controller retained. No new visual styling or data/security boundary. Earlier10+5 records are historical. Physical-device speech/touch/screen reader/WebKit remain untested."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/listening/extra-questions.ts",
+          "observation": "Four active additions make five MCQs per lesson, plus five gaps for ten total."
+        },
+        {
+          "path": "FE/src/features/listening/gap-fill.ts",
+          "observation": "Five masked-word excerpts per lesson and bounded normalized matching."
+        },
+        {
+          "path": "docs/reviews/listening-003-review.md",
+          "observation": "Content, localized modal and ephemeral-data review."
+        },
+        {
+          "path": "FE/src/features/listening/components/inline-gap-fill.tsx",
+          "observation": "Same-lesson gap questions6–10 with per-row replay into the shared source player."
+        },
+        {
+          "path": "FE/src/features/listening/use-listening-speech.ts",
+          "observation": "Validated source-range seek with cancellation, duplicate/stale-event protection and selected position state."
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "SPEAKING-001",
+      "name": "Guided local speaking practice",
+      "description": "Speaking topics, sample speech and bounded session-only recording/replay for self-review, without pronunciation scoring or upload.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "AUTH-004",
+        "IPA-002",
+        "LISTENING-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "SPEAKING-001-AC1",
+          "description": "Protected Speaking Lab is available with three original A1/A2 topics, prompts, localized guidance/sample and self-review checklist."
+        },
+        {
+          "id": "SPEAKING-001-AC2",
+          "description": "Explicit local microphone recording max60s/8MiB, stop/re-record/play/stop/delete; no upload/persistent storage/results/streak, clear discard-on-exit notice."
+        },
+        {
+          "id": "SPEAKING-001-AC3",
+          "description": "Release tracks/URLs/timers and late permission callbacks on exit/account change; prevent capture/sample/replay overlap and duplicate actions; handle unavailable/denied/interrupted/oversize/playback failures."
+        },
+        {
+          "id": "SPEAKING-001-AC4",
+          "description": "VI/EN/ES, light/dark, keyboard/focus, mobile/tablet/desktop, reduced motion and scoped accessibility checks."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "SPEAKING-001-V1",
+          "description": "Focused media/content/lifecycle tests plus full FE units/lint/typecheck/build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "SPEAKING-001-AC1",
+            "SPEAKING-001-AC2",
+            "SPEAKING-001-AC3"
+          ]
+        },
+        {
+          "id": "SPEAKING-001-V2",
+          "description": "Responsive protected/localized controlled-media practice/record/replay/delete/re-record/failure/exit flows and scoped A/AA.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "SPEAKING-001-AC1",
+            "SPEAKING-001-AC2",
+            "SPEAKING-001-AC3",
+            "SPEAKING-001-AC4"
+          ]
+        },
+        {
+          "id": "SPEAKING-001-V3",
+          "description": "Focused audio privacy/lifecycle/source review and visual/keyboard inspection; disclose physical-microphone limitations.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "SPEAKING-001-AC2",
+            "SPEAKING-001-AC3",
+            "SPEAKING-001-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-26T20:02:40+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "90e7c98d5cb8e699f072426dbe133cf27ab0c61e7464192629038ee89b022b0c",
+          "cwd": "FE",
+          "scope": "SPEAKING-001 final source/tests/docs; sorted path + NUL + bytes + NUL SHA-256: FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/speaking/catalog.ts, FE/src/features/speaking/speaking-lab.module.css, FE/src/features/speaking/speaking-lab.tsx, FE/src/features/speaking/use-speaking-recorder.ts, FE/src/i18n/speaking.ts, FE/tests/e2e/speaking.spec.ts, FE/tests/unit/speaking-lab.test.tsx, docs/product-requirements.md, docs/reviews/speaking-001-security.md",
+          "requirement_id": "SPEAKING-001-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/speaking-lab.test.tsx; npm run lint; npm test -- --run; npm run typecheck; npm run build",
+          "summary": "PASS12 focused and123/123 full frontend unit tests; final lint/typecheck/normal build. Three original localized topics, explicit-only capture/model,60s cap,8MiB overflow/prior-take preservation, replace/delete/replay/Stop, denied/unsupported/constructor/empty/interrupted/playback failures, pending permission/partial capture/stale stop/unmount cleanup and EN/ES sample errors. Initial ref-plumbing lint warnings fixed via owned audioRef/stable invalidation callback; fake-timer test switched to fireEvent/act and test this-alias fixture corrected before pass. No backend/DB/dependency change."
+        },
+        {
+          "checked_at": "2026-10-26T20:02:40+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "90e7c98d5cb8e699f072426dbe133cf27ab0c61e7464192629038ee89b022b0c",
+          "cwd": "FE",
+          "scope": "SPEAKING-001 final source/tests/docs; sorted path + NUL + bytes + NUL SHA-256: FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/speaking/catalog.ts, FE/src/features/speaking/speaking-lab.module.css, FE/src/features/speaking/speaking-lab.tsx, FE/src/features/speaking/use-speaking-recorder.ts, FE/src/i18n/speaking.ts, FE/tests/e2e/speaking.spec.ts, FE/tests/unit/speaking-lab.test.tsx, docs/product-requirements.md, docs/reviews/speaking-001-security.md",
+          "requirement_id": "SPEAKING-001-V2",
+          "outcome": "pass",
+          "command": "./node_modules/.bin/playwright test tests/e2e/speaking.spec.ts --reporter=line",
+          "summary": "PASS18/18 current controlled Chromium cases across3 viewports, VI light/EN-ES dark/reduced motion. Protected route, all3 topics, no auto media, sample→capture interlock, record/stop/replay/Stop, denied replacement preserves take, re-record/delete, self-check/exit/reload/account A→B clears data, pending permission and partial-capture cleanup, unsupported recording fallback, no API writes/horizontal overflow and scoped A/AA. First run6/18:12 selectors matched both feature alert and Next route announcer; scoped to feature then18/18 pass. Silent WAV/MediaRecorder fixtures, not physical microphone/audio validation."
+        },
+        {
+          "checked_at": "2026-10-26T20:02:40+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "90e7c98d5cb8e699f072426dbe133cf27ab0c61e7464192629038ee89b022b0c",
+          "cwd": "FE",
+          "scope": "SPEAKING-001 final source/tests/docs; sorted path + NUL + bytes + NUL SHA-256: FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/speaking/catalog.ts, FE/src/features/speaking/speaking-lab.module.css, FE/src/features/speaking/speaking-lab.tsx, FE/src/features/speaking/use-speaking-recorder.ts, FE/src/i18n/speaking.ts, FE/tests/e2e/speaking.spec.ts, FE/tests/unit/speaking-lab.test.tsx, docs/product-requirements.md, docs/reviews/speaking-001-security.md",
+          "requirement_id": "SPEAKING-001-V3",
+          "outcome": "pass",
+          "procedure": "Focused audio/private-state review in docs/reviews/speaking-001-security.md; inspect final VI desktop light and EN mobile dark practice screenshots plus browser keyboard/focus assertions.",
+          "summary": "PASS scoped review: no unresolved confirmed issue. Explicit audio-only capture, bounded in-memory blobs/URLs, no upload/storage/analysis, verified-profile keyed reset, stale callback/late permission/resource cleanup and sample/replay/capture exclusion reviewed. No scoring or progress/streak claim. Actual microphone/voice quality/audible playback, screen reader and WebKit/Firefox remain untested. No live Google/production/dependency scan claim."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/speaking/speaking-lab.tsx",
+          "observation": "Guided three-topic Speaking Lab with sample and self-review, session-only recording controls."
+        },
+        {
+          "path": "FE/src/features/speaking/use-speaking-recorder.ts",
+          "observation": "Bounded60s/8MiB transient recorder, playback and resource/late-callback guards."
+        },
+        {
+          "path": "docs/reviews/speaking-001-security.md",
+          "observation": "Focused privacy/lifecycle review, evidence and limitations."
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "GUEST-001",
+      "name": "Guest learning without personal persistence",
+      "description": "Public guest learning routes reuse ready lessons without creating an account or reading/writing private streaks, IPA completion or vocabulary.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "AUTH-004",
+        "IPA-005",
+        "READING-002",
+        "SPEAKING-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "GUEST-001-AC1",
+          "description": "Localized guest entry and visible guest shell allow IPA/Reading/Listening/Speaking/Teleprompter without a Google account/backend profile; private home/admin routes remain protected."
+        },
+        {
+          "id": "GUEST-001-AC2",
+          "description": "Guest mode never reads/writes personal IPA flags, streak/history/profile or vocabulary APIs/caches; completion/save gated to login; no fake user/session/roles or account merge."
+        },
+        {
+          "id": "GUEST-001-AC3",
+          "description": "Guest IPA recordings remain volatile and do not read/write existing IndexedDB recordings; Reading authored lookup works, unknown online/private notebook gated; clear guest/exit/login notice."
+        },
+        {
+          "id": "GUEST-001-AC4",
+          "description": "EN/VI/ES, responsive keyboard/theme/accessibility and account regressions; source security review and negative isolation checks."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "GUEST-001-V1",
+          "description": "Guest guards, zero private/cache calls and guest vs account component regressions; full FE lint/unit/typecheck/build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "GUEST-001-AC1",
+            "GUEST-001-AC2",
+            "GUEST-001-AC3"
+          ]
+        },
+        {
+          "id": "GUEST-001-V2",
+          "description": "Responsive localized guest entry/public lessons/IPA Done gating/Reading saving gate/no private API or cache, forged guest cannot enter home, account regressions with scoped A/AA.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "GUEST-001-AC1",
+            "GUEST-001-AC2",
+            "GUEST-001-AC3",
+            "GUEST-001-AC4"
+          ]
+        },
+        {
+          "id": "GUEST-001-V3",
+          "description": "Focused public/private route/auth/state boundary review and visual/keyboard inspection; disclose provider/device checks not run.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "GUEST-001-AC1",
+            "GUEST-001-AC2",
+            "GUEST-001-AC3",
+            "GUEST-001-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-26T20:24:27+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ba0778de61bcb4e4072aefa15b0083b72266bce4c788a155c929a07aefa723ab",
+          "cwd": "FE",
+          "scope": "GUEST-001; sorted path + NUL + bytes + NUL SHA-256: FE/src/app/guest/[section]/page.tsx, FE/src/app/guest/layout.tsx, FE/src/app/guest/page.tsx, FE/src/features/auth/components/login-panel.tsx, FE/src/features/guest/guest-context.tsx, FE/src/features/guest/guest-pages.tsx, FE/src/features/guest/guest.module.css, FE/src/features/home/components/learning-shell.tsx, FE/src/features/ipa/components/ipa-lab.tsx, FE/src/features/ipa/components/ipa-recorder.tsx, FE/src/features/ipa/use-ipa-completions.ts, FE/src/features/reading/components/reading-word-dialog.tsx, FE/src/i18n/guest.ts, FE/tests/e2e/guest.spec.ts, FE/tests/e2e/ipa-course.spec.ts, FE/tests/unit/guest-learning.test.tsx, FE/tests/unit/ipa-lab.test.tsx, docs/architecture.md, docs/authentication.md, docs/product-requirements.md, docs/reviews/guest-001-security.md",
+          "requirement_id": "GUEST-001-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/guest-learning.test.tsx tests/unit/ipa-recorder.test.tsx tests/unit/reading-words.test.tsx; npm run lint; npm test -- --run; npm run typecheck; npm run build",
+          "summary": "PASS22 focused and130/130 final full frontend units, lint/typecheck/normal build. Guest entry/public links, IPA0/12/disabled marks/hook focus-toggle-reload zero API, authored Reading/no note or dictionary request, unknown save gate, personal notebook gate and guest recording zero cache get/save/delete verified with account regressions. Initial guest Reading unit selector matched both background and dialog meaning; scoped to dialog before pass. No backend/schema/dependency/auth protocol change."
+        },
+        {
+          "checked_at": "2026-10-26T20:24:27+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ba0778de61bcb4e4072aefa15b0083b72266bce4c788a155c929a07aefa723ab",
+          "cwd": "FE",
+          "scope": "GUEST-001; sorted path + NUL + bytes + NUL SHA-256: FE/src/app/guest/[section]/page.tsx, FE/src/app/guest/layout.tsx, FE/src/app/guest/page.tsx, FE/src/features/auth/components/login-panel.tsx, FE/src/features/guest/guest-context.tsx, FE/src/features/guest/guest-pages.tsx, FE/src/features/guest/guest.module.css, FE/src/features/home/components/learning-shell.tsx, FE/src/features/ipa/components/ipa-lab.tsx, FE/src/features/ipa/components/ipa-recorder.tsx, FE/src/features/ipa/use-ipa-completions.ts, FE/src/features/reading/components/reading-word-dialog.tsx, FE/src/i18n/guest.ts, FE/tests/e2e/guest.spec.ts, FE/tests/e2e/ipa-course.spec.ts, FE/tests/unit/guest-learning.test.tsx, FE/tests/unit/ipa-lab.test.tsx, docs/architecture.md, docs/authentication.md, docs/product-requirements.md, docs/reviews/guest-001-security.md",
+          "requirement_id": "GUEST-001-V2",
+          "outcome": "pass",
+          "command": "./node_modules/.bin/playwright test tests/e2e/guest.spec.ts tests/e2e/ipa-completion.spec.ts tests/e2e/reading-words.spec.ts --reporter=line; ./node_modules/.bin/playwright test tests/e2e/guest.spec.ts tests/e2e/auth.spec.ts tests/e2e/ipa-course.spec.ts --reporter=line",
+          "summary": "Initial30/33: all18 account completion/Reading regressions pass;3 VI guest scans exposed existing IPA sample visible-label mismatch. Corrected accessible name to visible label+sound and selectors; final57/57 guest/auth/IPA browser cases pass across3 viewports, VI light/EN-ES dark. Guest15 cases cover all public areas, no private API calls with/without account cookie, forged guest cannot enter home, guest profile/history404, Done0 across reload and existing seeded IndexedDB audio unchanged by guest record/delete. Scoped A/AA and no overflow pass. No physical microphone/provider/protocol result inferred."
+        },
+        {
+          "checked_at": "2026-10-26T20:24:27+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ba0778de61bcb4e4072aefa15b0083b72266bce4c788a155c929a07aefa723ab",
+          "cwd": "FE",
+          "scope": "GUEST-001; sorted path + NUL + bytes + NUL SHA-256: FE/src/app/guest/[section]/page.tsx, FE/src/app/guest/layout.tsx, FE/src/app/guest/page.tsx, FE/src/features/auth/components/login-panel.tsx, FE/src/features/guest/guest-context.tsx, FE/src/features/guest/guest-pages.tsx, FE/src/features/guest/guest.module.css, FE/src/features/home/components/learning-shell.tsx, FE/src/features/ipa/components/ipa-lab.tsx, FE/src/features/ipa/components/ipa-recorder.tsx, FE/src/features/ipa/use-ipa-completions.ts, FE/src/features/reading/components/reading-word-dialog.tsx, FE/src/i18n/guest.ts, FE/tests/e2e/guest.spec.ts, FE/tests/e2e/ipa-course.spec.ts, FE/tests/unit/guest-learning.test.tsx, FE/tests/unit/ipa-lab.test.tsx, docs/architecture.md, docs/authentication.md, docs/product-requirements.md, docs/reviews/guest-001-security.md",
+          "requirement_id": "GUEST-001-V3",
+          "outcome": "pass",
+          "procedure": "Review explicit public guest SSR/client boundary vs unchanged protected home and Spring USER/default-deny rules; source audit in docs/reviews/guest-001-security.md. Inspect VI desktop/EN mobile guest IPA screenshots and keyboard browser assertions.",
+          "summary": "PASS no confirmed unresolved scoped finding. No fabricated identity/session, no guest profile fetch/private panels/API/cache operations, disabled private actions, no login prefetch, public text only and transient recordings. Existing real cookies intentionally retained; backend still authorizes the genuine account if deliberately called outside guest UI. Guest flag is not authorization. Physical media/touch/screen reader/WebKit/Google protocol/backend DB tests not run; no production/dependency scan claim."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/app/guest/[section]/page.tsx",
+          "observation": "Allowlisted public learning routes without any profile fetch."
+        },
+        {
+          "path": "FE/src/features/guest/guest-context.tsx",
+          "observation": "Explicit guest presentation/data-access restriction, not authentication."
+        },
+        {
+          "path": "docs/reviews/guest-001-security.md",
+          "observation": "Focused route/state/privacy review and controlled negative test limits."
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "GUEST-002",
+      "name": "Compact mobile guest preferences menu",
+      "description": "Mobile-only guest dropdown for sign-in, language and light/dark controls; desktop/account header retained.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "GUEST-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "GUEST-002-AC1",
+          "description": "On mobile guest header hides standalone account/preferences buttons and exposes one compact preferences dropdown containing sign-in, language and theme; desktop/account behavior unchanged."
+        },
+        {
+          "id": "GUEST-002-AC2",
+          "description": "Keyboard/focus, Escape/outside close, localized labels, theme/locale persistence, responsive no overflow and scoped accessibility; no private API/auth changes."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "GUEST-002-V1",
+          "description": "FE lint/unit/typecheck/build and preference/component regression checks.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "GUEST-002-AC1",
+            "GUEST-002-AC2"
+          ]
+        },
+        {
+          "id": "GUEST-002-V2",
+          "description": "Browser mobile dropdown/keyboard/locale/theme/outside/login, desktop/header and existing guest regressions with scoped A/AA.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "GUEST-002-AC1",
+            "GUEST-002-AC2"
+          ]
+        },
+        {
+          "id": "GUEST-002-V3",
+          "description": "Inspect light/dark mobile dropdown visuals and auth/guest boundary source diff.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "GUEST-002-AC1",
+            "GUEST-002-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-26T20:50:02+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b774b75236d21e7139bce208b2c36e0c7f1c2431c94b80bf6a0162be3eaab2ea",
+          "cwd": "FE",
+          "scope": "GUEST-002; sorted path + NUL + bytes + NUL SHA-256: FE/src/components/preferences.tsx, FE/src/features/guest/guest-mobile-menu.module.css, FE/src/features/guest/guest-mobile-menu.tsx, FE/src/features/home/components/learning-shell.tsx, FE/src/i18n/guest.ts, FE/tests/e2e/guest-mobile-menu.spec.ts, FE/tests/unit/guest-mobile-menu.test.tsx, docs/product-requirements.md, docs/reviews/guest-002-ui.md",
+          "requirement_id": "GUEST-002-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/guest-mobile-menu.test.tsx; npm run lint; npm test -- --run; npm run typecheck; npm run build",
+          "summary": "PASS2 focused and132/132 full frontend units, final lint/typecheck/normal build. Keyboard-open/login focus/native language/visible theme action, Escape trigger return/outside focus and no fetch verified. Preferences optional showLabels retains default account behavior. No backend/auth/data/dependency change."
+        },
+        {
+          "checked_at": "2026-10-26T20:50:02+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b774b75236d21e7139bce208b2c36e0c7f1c2431c94b80bf6a0162be3eaab2ea",
+          "cwd": "FE",
+          "scope": "GUEST-002; sorted path + NUL + bytes + NUL SHA-256: FE/src/components/preferences.tsx, FE/src/features/guest/guest-mobile-menu.module.css, FE/src/features/guest/guest-mobile-menu.tsx, FE/src/features/home/components/learning-shell.tsx, FE/src/i18n/guest.ts, FE/tests/e2e/guest-mobile-menu.spec.ts, FE/tests/unit/guest-mobile-menu.test.tsx, docs/product-requirements.md, docs/reviews/guest-002-ui.md",
+          "requirement_id": "GUEST-002-V2",
+          "outcome": "pass",
+          "command": "./node_modules/.bin/playwright test tests/e2e/guest-mobile-menu.spec.ts tests/e2e/guest.spec.ts --reporter=line; ./node_modules/.bin/playwright test tests/e2e/guest-mobile-menu.spec.ts --reporter=line",
+          "summary": "27 distinct browser cases covered: initial24/27 included all15 existing guest regressions. Three new fixture failures corrected: reload init script reset preferences; hidden-role selector passed before resize state closed. Final12/12 menu/header cases pass. Mobile hides direct header controls, open settings gives sign-in/language/theme; light/dark A/AA, EN/ES choice/persistence, Escape/outside/login,320px fit,760/761 resize, sidebar exclusion and unchanged desktop/account headers verified. No physical touch/WebKit/screen-reader proof inferred."
+        },
+        {
+          "checked_at": "2026-10-26T20:50:02+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b774b75236d21e7139bce208b2c36e0c7f1c2431c94b80bf6a0162be3eaab2ea",
+          "cwd": "FE",
+          "scope": "GUEST-002; sorted path + NUL + bytes + NUL SHA-256: FE/src/components/preferences.tsx, FE/src/features/guest/guest-mobile-menu.module.css, FE/src/features/guest/guest-mobile-menu.tsx, FE/src/features/home/components/learning-shell.tsx, FE/src/i18n/guest.ts, FE/tests/e2e/guest-mobile-menu.spec.ts, FE/tests/unit/guest-mobile-menu.test.tsx, docs/product-requirements.md, docs/reviews/guest-002-ui.md",
+          "requirement_id": "GUEST-002-V3",
+          "outcome": "pass",
+          "procedure": "Inspect final light/dark mobile dropdown screenshots and source diff for guest-only header, native Preferences reuse and same-origin non-prefetched login link; docs/reviews/guest-002-ui.md.",
+          "summary": "PASS legible compact dropdown within viewport,44px controls, clear language/theme labels and sign-in. Guest privacy/auth behavior unchanged; only existing preference storage used. No confirmed unresolved scoped issue; physical touch/native-select/screen-reader/WebKit remain untested."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/guest/guest-mobile-menu.tsx",
+          "observation": "Guest-only mobile disclosure with keyboard/focus/outside/resize lifecycle."
+        },
+        {
+          "path": "docs/reviews/guest-002-ui.md",
+          "observation": "Scoped visual/source review and verification limits."
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "LISTENING-004",
+      "name": "Human audio and timed excerpt playback",
+      "description": "Replace listening sample speech with licensed human recordings and timed replay.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "LISTENING-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "LISTENING-004-AC1",
+          "description": "Bundle two human LibriVox recordings with source, reader, rights and transcripts matching new exercises; retain ten questions (five choices plus five gaps) per lesson."
+        },
+        {
+          "id": "LISTENING-004-AC2",
+          "description": "Real file timeline, speed and replay use verified start/end cues, stop on clip end or exit, handle failures and rapid replacement without autoplay."
+        },
+        {
+          "id": "LISTENING-004-AC3",
+          "description": "Account and guest listening/dictation support responsive EN/VI/ES, keyboard and volatile answers without private writes."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "LISTENING-004-V1",
+          "description": "Content, media lifecycle and frontend lint/unit/typecheck/build",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LISTENING-004-AC1",
+            "LISTENING-004-AC2",
+            "LISTENING-004-AC3"
+          ]
+        },
+        {
+          "id": "LISTENING-004-V2",
+          "description": "Responsive real-media browser playback, seeks, failures and guest flows",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LISTENING-004-AC1",
+            "LISTENING-004-AC2",
+            "LISTENING-004-AC3"
+          ]
+        },
+        {
+          "id": "LISTENING-004-V3",
+          "description": "Source rights, transcript/cue, visual and privacy review",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "LISTENING-004-AC1",
+            "LISTENING-004-AC2",
+            "LISTENING-004-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-26T21:18:11+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "35641efdfc3fcd87fabfd212f31ae54e2a549e81b24cc05692858b77c399419e",
+          "cwd": "FE",
+          "scope": "LISTENING-004 sorted relative path + NUL + file bytes + NUL SHA-256: FE/public/audio/listening/fox-grapes.wav, FE/public/audio/listening/sources.json, FE/public/audio/listening/wind-sun.wav, FE/src/features/listening/catalog.ts, FE/src/features/listening/components/dictation-dialog.module.css, FE/src/features/listening/components/dictation-dialog.tsx, FE/src/features/listening/components/inline-gap-fill.tsx, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/dictation.ts, FE/src/features/listening/extra-questions.ts, FE/src/features/listening/gap-fill.ts, FE/src/features/listening/use-listening-audio.ts, FE/src/features/listening/use-listening-speech.ts, FE/src/i18n/gap-fill.ts, FE/src/i18n/listening-audio.ts, FE/src/i18n/listening.ts, FE/tests/e2e/dictation.spec.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/e2e/listening.spec.ts, FE/tests/fixtures/listening-media.ts, FE/tests/unit/dictation.test.tsx, FE/tests/unit/gap-fill.test.tsx, FE/tests/unit/listening-audio.test.tsx, FE/tests/unit/listening-practice.test.tsx, docs/listening-audio.md, docs/product-requirements.md, docs/reviews/listening-004-review.md",
+          "requirement_id": "LISTENING-004-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/listening-practice.test.tsx tests/unit/gap-fill.test.tsx tests/unit/dictation.test.tsx tests/unit/listening-audio.test.tsx; npm run lint; npm test -- --run; npm run typecheck; npm run build",
+          "summary": "Focused19/19 and final131/131 units, lint/typecheck/normal build pass. Content, one-element lifecycle, duplicate/switch/end, stale rejection, timeout, scrubbing, grading/retry and locale support covered. Source WAV hashes and exact25s/56s durations match manifest. No new npm dependency."
+        },
+        {
+          "checked_at": "2026-10-26T21:18:11+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "35641efdfc3fcd87fabfd212f31ae54e2a549e81b24cc05692858b77c399419e",
+          "cwd": "FE",
+          "scope": "LISTENING-004 sorted relative path + NUL + file bytes + NUL SHA-256: FE/public/audio/listening/fox-grapes.wav, FE/public/audio/listening/sources.json, FE/public/audio/listening/wind-sun.wav, FE/src/features/listening/catalog.ts, FE/src/features/listening/components/dictation-dialog.module.css, FE/src/features/listening/components/dictation-dialog.tsx, FE/src/features/listening/components/inline-gap-fill.tsx, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/dictation.ts, FE/src/features/listening/extra-questions.ts, FE/src/features/listening/gap-fill.ts, FE/src/features/listening/use-listening-audio.ts, FE/src/features/listening/use-listening-speech.ts, FE/src/i18n/gap-fill.ts, FE/src/i18n/listening-audio.ts, FE/src/i18n/listening.ts, FE/tests/e2e/dictation.spec.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/e2e/listening.spec.ts, FE/tests/fixtures/listening-media.ts, FE/tests/unit/dictation.test.tsx, FE/tests/unit/gap-fill.test.tsx, FE/tests/unit/listening-audio.test.tsx, FE/tests/unit/listening-practice.test.tsx, docs/listening-audio.md, docs/product-requirements.md, docs/reviews/listening-004-review.md",
+          "requirement_id": "LISTENING-004-V2",
+          "outcome": "pass",
+          "command": "./node_modules/.bin/playwright test tests/e2e/listening.spec.ts tests/e2e/gap-fill.spec.ts tests/e2e/dictation.spec.ts --reporter=line",
+          "summary": "Final33/33 actual-file Chromium cases at1440/768/390px, EN/VI/ES and light/dark. Real decoding/progression/speed, keyboard timeline, middle/final cue auto-stop, replacement,10 total questions, grading/retry, popup/keyboard focus, route guard, guest zero private API/storage and unavailable-media fallback pass; scoped axe A/AA and overflow pass. Initial24/33:9 test-only ambiguous combobox selectors corrected; final33/33 passes."
+        },
+        {
+          "checked_at": "2026-10-26T21:18:11+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "35641efdfc3fcd87fabfd212f31ae54e2a549e81b24cc05692858b77c399419e",
+          "cwd": "FE",
+          "scope": "LISTENING-004 sorted relative path + NUL + file bytes + NUL SHA-256: FE/public/audio/listening/fox-grapes.wav, FE/public/audio/listening/sources.json, FE/public/audio/listening/wind-sun.wav, FE/src/features/listening/catalog.ts, FE/src/features/listening/components/dictation-dialog.module.css, FE/src/features/listening/components/dictation-dialog.tsx, FE/src/features/listening/components/inline-gap-fill.tsx, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/dictation.ts, FE/src/features/listening/extra-questions.ts, FE/src/features/listening/gap-fill.ts, FE/src/features/listening/use-listening-audio.ts, FE/src/features/listening/use-listening-speech.ts, FE/src/i18n/gap-fill.ts, FE/src/i18n/listening-audio.ts, FE/src/i18n/listening.ts, FE/tests/e2e/dictation.spec.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/e2e/listening.spec.ts, FE/tests/fixtures/listening-media.ts, FE/tests/unit/dictation.test.tsx, FE/tests/unit/gap-fill.test.tsx, FE/tests/unit/listening-audio.test.tsx, FE/tests/unit/listening-practice.test.tsx, docs/listening-audio.md, docs/product-requirements.md, docs/reviews/listening-004-review.md",
+          "requirement_id": "LISTENING-004-V3",
+          "outcome": "pass",
+          "procedure": "Review catalog/cues, official LibriVox catalog and reuse policy, Gutenberg text, source hashes and decoded durations, lifecycle/privacy source and generated mobile VI-light/ES-dark images; see docs/reviews/listening-004-review.md.",
+          "summary": "No confirmed unresolved defect in scoped review. Human-reader source/rights attribution, actual timing and session-only boundary checked. Physical iOS/Safari, real speaker/screen reader and human editorial auditory verification are explicit gaps, not claimed passes."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "docs/listening-audio.md",
+          "observation": "Official human recording provenance, reuse policy, transforms and timing."
+        },
+        {
+          "path": "FE/src/features/listening/use-listening-audio.ts",
+          "observation": "One actual media element with timestamp playback, scrubbing and lifecycle cleanup."
+        },
+        {
+          "path": "docs/reviews/listening-004-review.md",
+          "observation": "Content, media, visual and guest privacy review with explicit limitations."
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "LISTENING-005",
+      "name": "Clickable timed transcripts",
+      "description": "Timestamped full listening transcript with seek and live active segment.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "LISTENING-004"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "LISTENING-005-AC1",
+          "description": "Complete transcript is partitioned into ordered timestamped segments matching the shipped recordings, with no missing or duplicated text."
+        },
+        {
+          "id": "LISTENING-005-AC2",
+          "description": "Click or keyboard activation seeks the existing player to that segment and continues to the end of the lesson; currently playing transcript segment is highlighted during whole, gap and transcript playback."
+        },
+        {
+          "id": "LISTENING-005-AC3",
+          "description": "Guest/account responsive EN/VI/ES, focus, failures and existing ten questions/dictation remain usable without persistence changes."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "LISTENING-005-V1",
+          "description": "Transcript coverage and interaction units, frontend lint/typecheck/build",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LISTENING-005-AC1",
+            "LISTENING-005-AC2",
+            "LISTENING-005-AC3"
+          ]
+        },
+        {
+          "id": "LISTENING-005-V2",
+          "description": "Actual media transcript click/keyboard/highlight/stop and regression browser checks across viewports/locales",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LISTENING-005-AC1",
+            "LISTENING-005-AC2",
+            "LISTENING-005-AC3"
+          ]
+        },
+        {
+          "id": "LISTENING-005-V3",
+          "description": "Timing, content, responsive images and privacy review",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "LISTENING-005-AC1",
+            "LISTENING-005-AC2",
+            "LISTENING-005-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-26T21:27:53+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "155bdd6517c1d1c991a24be424152fe571b896673fc75f094a7b889a7cfcf4a0",
+          "cwd": "FE",
+          "scope": "LISTENING-005 sorted relative path + NUL + bytes + NUL SHA-256: FE/src/features/listening/catalog.ts, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/components/timed-transcript.tsx, FE/src/i18n/listening-audio.ts, FE/tests/e2e/listening.spec.ts, FE/tests/e2e/timed-transcript.spec.ts, FE/tests/unit/listening-practice.test.tsx, FE/tests/unit/timed-transcript.test.tsx, docs/listening-audio.md, docs/product-requirements.md, docs/reviews/listening-005-review.md",
+          "requirement_id": "LISTENING-005-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/timed-transcript.test.tsx tests/unit/listening-practice.test.tsx; npm run lint; npm test -- --run; npm run typecheck; npm run build",
+          "summary": "Initial focused10/10; final136/136 full units including new full/gap highlight test, lint/typecheck/normal build pass. Full script reconstructed exactly, adjacent bounded ranges, mm:ss over a minute, explicit seek/restart, live highlighting, errors, Stop and locale checks. No asset/runtime/dependency change."
+        },
+        {
+          "checked_at": "2026-10-26T21:27:53+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "155bdd6517c1d1c991a24be424152fe571b896673fc75f094a7b889a7cfcf4a0",
+          "cwd": "FE",
+          "scope": "LISTENING-005 sorted relative path + NUL + bytes + NUL SHA-256: FE/src/features/listening/catalog.ts, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/components/timed-transcript.tsx, FE/src/i18n/listening-audio.ts, FE/tests/e2e/listening.spec.ts, FE/tests/e2e/timed-transcript.spec.ts, FE/tests/unit/listening-practice.test.tsx, FE/tests/unit/timed-transcript.test.tsx, docs/listening-audio.md, docs/product-requirements.md, docs/reviews/listening-005-review.md",
+          "requirement_id": "LISTENING-005-V2",
+          "outcome": "pass",
+          "command": "./node_modules/.bin/playwright test tests/e2e/timed-transcript.spec.ts tests/e2e/listening.spec.ts tests/e2e/gap-fill.spec.ts tests/e2e/dictation.spec.ts --reporter=line",
+          "summary": "Final42/42 actual-WAV browser cases pass across3 sizes/locales and light/dark.9 new transcript cases check keyboard Enter/Space, seek/back/highlight/focus/Stop/exit;33 listening/gap/dictation regressions retain real audio, auto-stop, grading, guest/privacy/error coverage. Scoped axe A/AA and overflow pass. Initial24/42:18 accessibility label-content-name-mismatch failures corrected by native text names, final42/42 pass."
+        },
+        {
+          "checked_at": "2026-10-26T21:27:53+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "155bdd6517c1d1c991a24be424152fe571b896673fc75f094a7b889a7cfcf4a0",
+          "cwd": "FE",
+          "scope": "LISTENING-005 sorted relative path + NUL + bytes + NUL SHA-256: FE/src/features/listening/catalog.ts, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/components/timed-transcript.tsx, FE/src/i18n/listening-audio.ts, FE/tests/e2e/listening.spec.ts, FE/tests/e2e/timed-transcript.spec.ts, FE/tests/unit/listening-practice.test.tsx, FE/tests/unit/timed-transcript.test.tsx, docs/listening-audio.md, docs/product-requirements.md, docs/reviews/listening-005-review.md",
+          "requirement_id": "LISTENING-005-V3",
+          "outcome": "pass",
+          "procedure": "Review exact transcript partitions and timing against existing offline word timestamps, playback/guest boundary source and browser screenshots; inspect ES-dark mobile390px and VI-light tablet768px transcript images.",
+          "summary": "Timestamp buttons and current/focus styling fit/wrap in inspected images. Exact whole-text/time partition and unchanged audio hashes, no API/storage/auth changes. docs/reviews/listening-005-review.md records review and initial corrected issue. Physical iOS/Safari, real screen reader and human auditory editorial alignment not exercised."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/listening/components/timed-transcript.tsx",
+          "observation": "Native timestamp/text buttons reuse the same media controller and highlight actual currentTime."
+        },
+        {
+          "path": "docs/reviews/listening-005-review.md",
+          "observation": "Content/timing/visual/privacy review and verification limitations."
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "LISTENING-006",
+      "name": "Pre-listening vocabulary and authoring requirements",
+      "description": "Review vocabulary before entering listening exercises and document/enforce future lesson requirements.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "LISTENING-005"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "LISTENING-006-AC1",
+          "description": "Each lesson has a pre-listening step with relevant words, contextual meanings in EN/VI/ES, IPA and explicit human-recorded excerpt pronunciation playback."
+        },
+        {
+          "id": "LISTENING-006-AC2",
+          "description": "Start lesson, gap and dictation entries show preview before continuation; back/filter/focus, playback Stop/replacement/cleanup and failures remain usable for guest/account."
+        },
+        {
+          "id": "LISTENING-006-AC3",
+          "description": "Harness and authoring requirements require vocabulary, source/cue metadata and content validation when adding later Listening exercises."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "LISTENING-006-V1",
+          "description": "Content/lifecycle/navigation units and frontend lint/typecheck/build",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LISTENING-006-AC1",
+            "LISTENING-006-AC2",
+            "LISTENING-006-AC3"
+          ]
+        },
+        {
+          "id": "LISTENING-006-V2",
+          "description": "Responsive locale/guest human-audio preview and listening regression browser checks",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LISTENING-006-AC1",
+            "LISTENING-006-AC2",
+            "LISTENING-006-AC3"
+          ]
+        },
+        {
+          "id": "LISTENING-006-V3",
+          "description": "Content/source, authoring harness and visual/privacy review",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "LISTENING-006-AC1",
+            "LISTENING-006-AC2",
+            "LISTENING-006-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-27T06:11:41+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0f42a7b129f759cf7c47e9b830812bd56fee6f884ec97a9d5555794951a3072b",
+          "cwd": "FE",
+          "scope": "LISTENING-006 sorted relative path + NUL + bytes + NUL SHA-256: FE/src/features/listening/catalog.ts, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/components/vocabulary-preview.tsx, FE/src/features/listening/use-listening-audio.ts, FE/src/features/listening/vocabulary.ts, FE/src/i18n/listening-preview.ts, FE/tests/e2e/dictation.spec.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/e2e/listening-preview.spec.ts, FE/tests/e2e/listening.spec.ts, FE/tests/e2e/timed-transcript.spec.ts, FE/tests/unit/dictation.test.tsx, FE/tests/unit/gap-fill.test.tsx, FE/tests/unit/listening-practice.test.tsx, FE/tests/unit/listening-preview.test.tsx, FE/tests/unit/timed-transcript.test.tsx, docs/listening-audio.md, docs/product-requirements.md, docs/reviews/listening-006-review.md, harness/listening-authoring.md",
+          "requirement_id": "LISTENING-006-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/listening-preview.test.tsx tests/unit/listening-practice.test.tsx tests/unit/timed-transcript.test.tsx tests/unit/dictation.test.tsx tests/unit/gap-fill.test.tsx; npm test -- --run; npm run lint; npm test -- --run tests/unit/listening-preview.test.tsx tests/unit/dictation.test.tsx; npm run typecheck; npm run build",
+          "summary": "PASS focused25, full141 units, final12 focused preview/dictation after stable label fix, lint/typecheck/normal build. All-catalog word uniqueness/locales/IPA/source-excerpt/range assertions, preview first/no autoplay, meanings/word clips, duplicate/replacement/error/continue cleanup, filter/back/focus and dictation continuation exercised. Initial lint unused test variable removed."
+        },
+        {
+          "checked_at": "2026-10-27T06:11:41+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0f42a7b129f759cf7c47e9b830812bd56fee6f884ec97a9d5555794951a3072b",
+          "cwd": "FE",
+          "scope": "LISTENING-006 sorted relative path + NUL + bytes + NUL SHA-256: FE/src/features/listening/catalog.ts, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/components/vocabulary-preview.tsx, FE/src/features/listening/use-listening-audio.ts, FE/src/features/listening/vocabulary.ts, FE/src/i18n/listening-preview.ts, FE/tests/e2e/dictation.spec.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/e2e/listening-preview.spec.ts, FE/tests/e2e/listening.spec.ts, FE/tests/e2e/timed-transcript.spec.ts, FE/tests/unit/dictation.test.tsx, FE/tests/unit/gap-fill.test.tsx, FE/tests/unit/listening-practice.test.tsx, FE/tests/unit/listening-preview.test.tsx, FE/tests/unit/timed-transcript.test.tsx, docs/listening-audio.md, docs/product-requirements.md, docs/reviews/listening-006-review.md, harness/listening-authoring.md",
+          "requirement_id": "LISTENING-006-V2",
+          "outcome": "pass",
+          "command": "./node_modules/.bin/playwright test tests/e2e/listening-preview.spec.ts tests/e2e/timed-transcript.spec.ts tests/e2e/listening.spec.ts tests/e2e/gap-fill.spec.ts tests/e2e/dictation.spec.ts --reporter=line",
+          "summary": "Final54/54 actual-WAV browser cases pass across3 viewports/locales, light/dark, keyboard, scoped axe A/AA and overflow.12 preview/error +42 listening/gap/dictation/transcript regressions. Human context playback auto-stop, switch/Stop, preview/back/filter/continue, no autoplay, dictation focus, guest no private calls and unavailable audio passed. Initial39/54:12 CSS whitespace name selectors corrected with explicit per-word labels;3 mobile progression stalls at0.005s in34-minute run did not reproduce in fresh full rerun. No physical-device claim."
+        },
+        {
+          "checked_at": "2026-10-27T06:11:41+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0f42a7b129f759cf7c47e9b830812bd56fee6f884ec97a9d5555794951a3072b",
+          "cwd": "FE",
+          "scope": "LISTENING-006 sorted relative path + NUL + bytes + NUL SHA-256: FE/src/features/listening/catalog.ts, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/components/vocabulary-preview.tsx, FE/src/features/listening/use-listening-audio.ts, FE/src/features/listening/vocabulary.ts, FE/src/i18n/listening-preview.ts, FE/tests/e2e/dictation.spec.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/e2e/listening-preview.spec.ts, FE/tests/e2e/listening.spec.ts, FE/tests/e2e/timed-transcript.spec.ts, FE/tests/unit/dictation.test.tsx, FE/tests/unit/gap-fill.test.tsx, FE/tests/unit/listening-practice.test.tsx, FE/tests/unit/listening-preview.test.tsx, FE/tests/unit/timed-transcript.test.tsx, docs/listening-audio.md, docs/product-requirements.md, docs/reviews/listening-006-review.md, harness/listening-authoring.md",
+          "requirement_id": "LISTENING-006-V3",
+          "outcome": "pass",
+          "procedure": "Review authored word meanings/reference British IPA and public pronunciation references, context membership and existing offline word timestamp ranges; inspect ES-dark mobile and VI-light desktop images; review harness/listening-authoring.md, pending LISTENING-007 and required vocabulary/content tests.",
+          "summary": "Preview precedes all three entry types, human context/source/reference distinction explained, continuation not gated by mastery, no saved words/progress/auth/DB change. Required lesson field and all-catalog tests plus future batch acceptance criteria establish authoring contract. Visual content fits; no confirmed remaining scoped defect. Physical iOS/Safari, real speakers/screen readers and human auditory editorial timing review remain untested."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/listening/components/vocabulary-preview.tsx",
+          "observation": "Vocabulary preparation with localized meanings, IPA, human context playback and explicit continue/back."
+        },
+        {
+          "path": "FE/src/features/listening/vocabulary.ts",
+          "observation": "Six contextual entries per current recording with meanings/IPA/source references and bounded cues."
+        },
+        {
+          "path": "harness/listening-authoring.md",
+          "observation": "Future content contract used by pending LISTENING-007 and all-catalog tests."
+        },
+        {
+          "path": "docs/reviews/listening-006-review.md",
+          "observation": "Content/preview/media/visual/privacy review and explicit verification limitations."
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "LISTENING-007",
+      "name": "Additional human-recorded listening lessons",
+      "description": "Add The Goose That Laid the Golden Eggs and The Horse and the Groom with licensed human recordings, vocabulary preparation, timed transcripts and ten questions each.",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [
+        "LISTENING-006"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "LISTENING-007-AC1",
+          "description": "Add further human-recorded listening lessons under harness/listening-authoring.md with source rights/reader/hash/duration and complete timed transcript."
+        },
+        {
+          "id": "LISTENING-007-AC2",
+          "description": "Every new lesson includes pre-listening vocabulary with meanings EN/VI/ES, IPA, matching human context audio and explicit preview-to-exercise navigation."
+        },
+        {
+          "id": "LISTENING-007-AC3",
+          "description": "Each lesson retains exactly5 MCQs plus5 gaps, matching dictation/cues, guest privacy and responsive/localized accessibility."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "LISTENING-007-V1",
+          "description": "Run per-catalog content tests in listening-preview/gap-fill/dictation/timed-transcript/listening-audio plus lint/full units/typecheck/build and real-media responsive browser checks.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LISTENING-007-AC1",
+            "LISTENING-007-AC2",
+            "LISTENING-007-AC3"
+          ]
+        },
+        {
+          "id": "LISTENING-007-V2",
+          "description": "Review every added recording rights/provenance, vocabulary/IPA/translation and exact transcript/cue alignment, inspect localized mobile/desktop images; record auditory/device limits honestly.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "LISTENING-007-AC1",
+            "LISTENING-007-AC2",
+            "LISTENING-007-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-10-27T08:06:56+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "042291069e14f8484b6139f5f7bc668681f72413974f944d5e4173fc4df77df9",
+          "cwd": "FE",
+          "scope": "LISTENING-007 sorted relative path + NUL + bytes + NUL SHA-256: FE/public/audio/listening/goose-golden-eggs.wav, FE/public/audio/listening/horse-groom.wav, FE/public/audio/listening/sources.json, FE/src/features/listening/additional-lessons.ts, FE/src/features/listening/catalog.ts, FE/src/features/listening/dictation.ts, FE/src/features/listening/gap-fill.ts, FE/src/i18n/listening.ts, FE/tests/e2e/listening-additions.spec.ts, FE/tests/unit/dictation.test.tsx, FE/tests/unit/listening-assets.test.ts, FE/tests/unit/listening-practice.test.tsx, FE/tests/unit/listening-preview.test.tsx, docs/listening-audio.md, docs/product-requirements.md, docs/reviews/listening-007-review.md, harness/listening-authoring.md",
+          "requirement_id": "LISTENING-007-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/listening-assets.test.ts tests/unit/listening-preview.test.tsx tests/unit/gap-fill.test.tsx tests/unit/dictation.test.tsx tests/unit/timed-transcript.test.tsx tests/unit/listening-audio.test.tsx tests/unit/listening-practice.test.tsx; npm test -- --run; npm test -- --run tests/unit/listening-assets.test.ts; npm run lint; npm run typecheck; npm run build; ./node_modules/.bin/playwright test tests/e2e/listening-additions.spec.ts tests/e2e/listening-preview.spec.ts tests/e2e/timed-transcript.spec.ts tests/e2e/listening.spec.ts tests/e2e/gap-fill.spec.ts tests/e2e/dictation.spec.ts --reporter=line",
+          "summary": "PASS focused30, full142 units and final1 asset guard; lint/typecheck/normal build;72/72 actual-WAV browser cases (18 additions +54 regressions),3 viewports/locales/themes. New2 recordings hash/frame duration/source registry checks, byte-range206,6 words each,8 transcript segments each,5 choices+5 gaps and3 dictation excerpts each verified. Grade5/5+5/5, real context and cue advancement/end, source seeks/highlight, guest no private calls, focus/navigation/error regressions, scoped axe A/AA and overflow pass. Catalog now4; original media unchanged."
+        },
+        {
+          "checked_at": "2026-10-27T08:06:56+07:00",
+          "revision": "9f15666d0d4b66e337a4d58f36479411df075b5a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "042291069e14f8484b6139f5f7bc668681f72413974f944d5e4173fc4df77df9",
+          "cwd": "FE",
+          "scope": "LISTENING-007 sorted relative path + NUL + bytes + NUL SHA-256: FE/public/audio/listening/goose-golden-eggs.wav, FE/public/audio/listening/horse-groom.wav, FE/public/audio/listening/sources.json, FE/src/features/listening/additional-lessons.ts, FE/src/features/listening/catalog.ts, FE/src/features/listening/dictation.ts, FE/src/features/listening/gap-fill.ts, FE/src/i18n/listening.ts, FE/tests/e2e/listening-additions.spec.ts, FE/tests/unit/dictation.test.tsx, FE/tests/unit/listening-assets.test.ts, FE/tests/unit/listening-practice.test.tsx, FE/tests/unit/listening-preview.test.tsx, docs/listening-audio.md, docs/product-requirements.md, docs/reviews/listening-007-review.md, harness/listening-authoring.md",
+          "requirement_id": "LISTENING-007-V2",
+          "outcome": "pass",
+          "procedure": "Review official LibriVox catalog tracks02/10/readers and existing rights policy, Gutenberg text against decoded-audio offline word timestamps, new manifest/source/hash/duration and all localized vocabulary/question/cue data; inspect Goose VI-light desktop vocabulary and Horse ES-dark mobile transcript images.",
+          "summary": "Two human-recorded fables fully authored under harness/listening-authoring.md. Exact complete transcript partition, matching gap/dictation cues, contextual vocabulary senses/reference IPA and translated glosses/explanations reviewed. One-word as-read Goose variant documented; ASR ambiguities and lack of human auditory editorial check explicit. No new provider/dependency/privacy/schema boundary; physical iOS/Safari, real speakers/screen readers not exercised. docs/reviews/listening-007-review.md records details."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/listening/additional-lessons.ts",
+          "observation": "Two complete new lesson datasets with human recording metadata, vocabulary, timed transcripts, questions, gaps and dictation."
+        },
+        {
+          "path": "FE/public/audio/listening/sources.json",
+          "observation": "Source reader/URL/hash/transforms and shipped hashes/durations for all four recordings."
+        },
+        {
+          "path": "FE/tests/unit/listening-assets.test.ts",
+          "observation": "Real WAV frame/hash and no-orphan content registry checks across all lessons."
+        },
+        {
+          "path": "FE/tests/e2e/listening-additions.spec.ts",
+          "observation": "Both additions exercised with real files, complete grading/preview/seek and guest/localized/responsive checks."
+        },
+        {
+          "path": "harness/listening-authoring.md",
+          "observation": "Reusable authoring contract maintained for later batches."
+        },
+        {
+          "path": "docs/reviews/listening-007-review.md",
+          "observation": "Source/content/timing/visual review with explicit auditory/device verification gaps."
+        }
+      ],
       "blocked_reason": null
     }
   ]

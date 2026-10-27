@@ -12,7 +12,53 @@ This describes the intended platform. The source-level baseline is in [architect
 
 ## Reading practice (READING-001)
 
-The protected `/home/reading` page offers two original A1/A2 sample texts with level filters, EN/VI/ES support, vocabulary, comprehension questions, local result review and retry. The UI explicitly states that answers are cleared when leaving or reloading and do not write grades, learning progress or streaks. Content is bundled with the frontend; database-backed lesson publishing and trusted exercise submissions remain separate work.
+The protected `/home/reading` page offers six original A1/A2/B1 sample texts with level filters, EN/VI/ES support, highlighted vocabulary, comprehension questions, local result review and retry. The UI explicitly states that answers are cleared when leaving or reloading and do not write grades, learning progress or streaks. Content is bundled with the frontend; database-backed lesson publishing and trusted exercise submissions remain separate work.
+
+## Reading vocabulary (READING-002, completed)
+
+Six original A1/A2/B1 readings include highlighted contextual vocabulary with VI/EN/ES meanings, IPA and browser synthesized speech. Keyboard/touch dialogs, bounded passage selection and manual lookup support explicit dictionary lookup and save/remove. The V13 owner-only word notebook persists across reloads/devices through the authenticated account and appears in Vocabulary alongside existing shared-catalog saved words. First saved meaning remains until removed/re-saved. External lookup uses fixed Dictionary API/MyMemory hosts with bounded requests, attribution, partial/error states and no passage/identity transfer. User-approved local activation completed after disposable tests and validated backup; see [the migration plan](migrations/0009-reading-002-word-notes.md) and [focused review](reviews/reading-002-security.md). Physical-device speech/selection and live Google login remain manual checks; provider availability/IPA completeness is not guaranteed.
+
+## Listening practice (LISTENING-001)
+
+The protected `/home/listening` and public `/guest/listening` now use four bundled human-read LibriVox fables, with suggested A2/B1 levels, transcript, localized summaries and exactly ten questions per lesson. Each recording credits its reader and links the source/rights policy. A keyboard-accessible timeline shows actual recording time; Stop and0.75×/1× controls are available. See [human audio provenance and timing](listening-audio.md). Results remain session-only and do not update progress or streaks.
+
+## Sentence dictation (LISTENING-002)
+
+Each Listening card offers a compact dictation dialog with three exact excerpts and matching timestamp cues from the human recording. Explicit play/Stop and0.75×/1× support a bounded500-character response. Comparison ignores capitalization, punctuation and extra whitespace while preserving word order. Incorrect attempts can be edited/rechecked or revealed. The round distinguishes independent matches from answer-assisted practice; restart/close/reload clear answers. Native modal focus/Escape, EN/VI/ES and responsive themes remain supported. No pronunciation assessment, storage or backend change.
+
+## Ten-question listening and gap fill (LISTENING-003)
+
+Each human-recorded Listening lesson has five MCQs with three choices, exact supporting transcript excerpts and EN/VI/ES explanations. Missing-word questions6–10 appear inline with one blank, bounded80-character input and a replay button. Replay seeks the same media element to verified start/end timestamps and pauses at the excerpt end; rapidly selecting another range replaces the current one. A visible timeline can be scrubbed with keyboard or pointer. The full transcript also has minute:second buttons for each ordered segment; activating a row seeks and plays from there to the end of the recording. The currently playing segment is highlighted from actual media time. There is no autoplay or synthesized fallback. All five answers in each section are required before checking; review/retry is volatile. Full-excerpt dictation remains a separate popup. See LISTENING-004 [audio provenance](listening-audio.md).
+
+## Teleprompter (TELEPROMPTER-001)
+
+The protected `/home/teleprompter` page offers two original A1/A2 reading-aloud samples or up to 6,000 characters of custom English plain text. Explicit automatic scrolling supports pause/restart, font size, adjustable pixel speed and scroll progress. Manual scrolling, backgrounding and resizing pause automation; no autoplay is used. Short texts can be read manually. Custom text and position are volatile within the current page visit: no upload, recording, pronunciation scoring, account storage or learning-progress/streak writes. Controls follow VI/EN/ES and remain keyboard accessible with reduced motion.
+
+## Saved word practice (VOCAB-001)
+
+Vocabulary offers an accessible flashcard dialog for the reading-notebook words currently loaded on the page. Load additional pages before opening to include more words. English headword and explicit synthesized playback appear first; Show meaning reveals the saved localized meaning, IPA and example, with honest fallback when a translation/IPA is missing. Review again moves the word to the queue end; I remember removes it from the current round. Progress counts distinct remembered words, with completion/restart and keyboard focus restoration.
+
+Practice is self-assessment within the current visit only. Closing, reloading, leaving or changing account clears the round. It does not persist a mastery grade, modify notes, schedule spaced repetition or grant streak credit. Existing account notebook save/remove and shared-catalog vocabulary remain available. No new endpoint, provider, database migration or dependency is introduced.
+
+## Speaking Lab (SPEAKING-001)
+
+The protected `/home/speaking` page offers three original A1/A2 speaking topics: introductions, daily routines and weekend plans. Each includes an English prompt, localized idea guide, optional sample text with explicit synthesized-English playback, and a session-only self-review checklist. It does not assess or score pronunciation. Learners may invent details.
+
+Optional microphone capture is started explicitly, limited to60seconds and8MiB per recording. Stop, replay/Stop, re-record and delete are available, with visible pending/recording/playing/error states. Sample playback and recording/replay cannot overlap. A failed or oversize replacement preserves the earlier successful take. Audio exists only as an in-memory Blob/object URL during that topic visit, not IndexedDB/localStorage/account storage; topic exit, navigation, reload or account change discards it. No upload, provider assessment, grade/progress/streak write or download is introduced.
+
+Release microphone tracks, timers, audio playback and object URLs on exit; discard partial capture and stop permission grants that arrive late. Unsupported media, permission denial, constructor/capture/size/empty/playback failures have safe retry states. Device microphone quality/voices are not certified by controlled automated tests. No backend/schema/dependency change.
+
+## Guest learning (GUEST-001)
+
+Login offers Continue as guest, linking to the public `/guest` learning area. Ready IPA, Reading, Listening, Speaking and Teleprompter content is reused with a visible localized Guest mode notice. Guest pages do not request an account profile, create an authenticated principal or weaken `/home`/admin/private API guards. Ready content remains available if the backend profile service is unavailable.
+
+Guest IPA remains0 Done with disabled account-completion controls; no completion API read/write or focus reload. Guest recordings use only the current practice memory, never read/write/delete the existing IPA IndexedDB cache, and disappear on closing practice. Guest Reading authored meanings/IPA/speech work locally; personal save and non-authored online lookup require login. Vocabulary shows a login gate; profile/history guest routes do not exist. Guest navigation omits personal history/profile menus.
+
+No streak, completion, notebook or private API/cache requests originate from guest learning, even when a genuine account cookie exists. Guest preference for language/theme may still persist; exercise answers and recordings remain volatile. Guest login links disable prefetch to avoid background profile lookups. Returning to an account uses the unchanged real session/Google flow; no guest results merge into the account.
+
+On guest screens up to760px, standalone header sign-in/language/theme controls are grouped into a Guest settings dropdown. It has visible localized labels, sign-in, native language selection and light/dark toggle. Escape returns focus to its trigger; outside click and switching to desktop close it. Opening settings closes the mobile lesson sidebar. Desktop guest and authenticated headers keep direct controls. Locale/theme preferences persist through existing providers.
+
+This is a public learning mode, not a second authentication provider or a security role. A user with an existing valid account cookie still has that account's backend authorization if they deliberately call private APIs directly; guest UI ignores it. No backend/schema/dependency changes.
 
 ## Accounts and ownership
 
@@ -51,3 +97,7 @@ The twelve requested feature IDs are retained. Three prerequisite records make t
 ## Non-goals of harness setup
 
 No Google credentials, endpoints, UI, product dependencies, migration SQL, database execution, deployments, or commits. The AUTH-001 walkthrough in [verification](verification.md) demonstrates planning and evidence requirements only.
+
+## Pre-listening vocabulary (LISTENING-006)
+
+All Listening lesson/gap/dictation entries now show a vocabulary preparation step before opening exercises. Each current lesson has6 contextual words, reference British IPA, EN/VI/ES meanings and explicit short human-recording playback. Words play one at a time and stop at the excerpt boundary. Continue/back remain usable without mastering every word and if audio fails. No words/progress are saved. The LISTENING-007 content batch follows [the harness authoring contract](../harness/listening-authoring.md), required vocabulary types and all-catalog content assertions.

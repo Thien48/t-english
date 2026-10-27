@@ -1,0 +1,50 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, Mic, Play, Square, Trash2 } from "lucide-react";
+import { useLocale } from "@/i18n/locale-provider";
+import { speakingCopy } from "@/i18n/speaking";
+import { listeningCopy } from "@/i18n/listening";
+import { useListeningSpeech } from "@/features/listening/use-listening-speech";
+import { speakingTopics, type SpeakingTopic } from "./catalog";
+import { useSpeakingRecorder } from "./use-speaking-recorder";
+import styles from "./speaking-lab.module.css";
+
+export function SpeakingLab() {
+  const { locale } = useLocale(); const t = speakingCopy[locale]; const [topic, setTopic] = useState<SpeakingTopic>(); const [returned, setReturned] = useState(false); const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (returned && !topic) heading.current?.focus(); }, [returned, topic]);
+  if (topic) return <SpeakingSession key={topic.id} topic={topic} onBack={() => { setTopic(undefined); setReturned(true); }} />;
+  return <section className={styles.panel} aria-labelledby="speaking-title" lang={locale}>
+    <header><p className="eyebrow">{t.eyebrow}</p><h1 ref={heading} id="speaking-title" tabIndex={-1}>{t.title}</h1><p>{t.description}</p></header>
+    <p className={styles.notice}>{t.notice}</p>
+    <div className={styles.cards}>{speakingTopics.map(item => <article className={styles.card} key={item.id}><span className={styles.level}>{item.level}</span><h2 lang="en">{item.title}</h2><p lang="en">{item.prompt}</p><button className={styles.primary} type="button" aria-label={`${t.open}: ${item.title}`} onClick={() => setTopic(item)}>{t.open}</button></article>)}</div>
+  </section>;
+}
+
+function SpeakingSession({ topic, onBack }: { topic: SpeakingTopic; onBack: () => void }) {
+  const { locale } = useLocale(); const t = speakingCopy[locale]; const speech = useListeningSpeech(); const audioRef = useRef<HTMLAudioElement>(null); const recording = useSpeakingRecorder(audioRef);
+  const [checked, setChecked] = useState<number[]>([]), [removed, setRemoved] = useState(false); const heading = useRef<HTMLHeadingElement>(null);
+  const modelBusy = speech.state === "starting" || speech.state === "playing"; const capturing = recording.state === "recording" || recording.state === "requesting";
+  useEffect(() => { heading.current?.focus(); }, []);
+  return <section className={styles.panel} aria-labelledby="speaking-topic-title" lang={locale}>
+    <button type="button" onClick={onBack}><ArrowLeft size={17} aria-hidden="true" />{t.back}</button>
+    <header><p className="eyebrow">{t.eyebrow} · {topic.level}</p><h1 ref={heading} id="speaking-topic-title" tabIndex={-1} lang="en">{topic.title}</h1><p lang="en">{topic.prompt}</p></header>
+    <p className={styles.notice}>{t.notice}</p>
+    <div className={styles.layout}>
+      <section className={styles.card} aria-labelledby="speaking-guide-title"><h2 id="speaking-guide-title">{t.guide}</h2><ol>{topic.guidance.map((point, index) => <li key={index}><p lang={locale}>{point[locale]}</p></li>)}</ol>
+        <details><summary>{t.sample}</summary><p lang="en">{topic.sample}</p></details>
+        <div className={styles.actions}><button type="button" disabled={capturing || recording.playing || modelBusy} onClick={() => speech.play(topic.sample, 0.85)}><Play size={17} aria-hidden="true" />{modelBusy ? t.modelPlaying : t.model}</button>{modelBusy && <button type="button" onClick={speech.stop}><Square size={17} aria-hidden="true" />{t.modelStop}</button>}</div>
+        <p className={styles.hint}>{listeningCopy[locale].voiceNote}</p>{speech.error && <p role="alert">{t.sampleFailed}</p>}
+      </section>
+      <section className={styles.card} aria-labelledby="speaking-recorder-title"><h2 id="speaking-recorder-title">{t.recorder}</h2><p className={styles.hint}>{t.limit}</p>
+        <p role="status" className={styles.recordStatus}>{recording.playing ? t.playing : removed ? t.deleted : t[recording.state]}{recording.state === "recording" && <span> {recording.seconds}/60 s</span>}</p>
+        {recording.error && <p role="alert">{t[recording.error]}</p>}
+        <div className={styles.actions}>
+          {recording.state === "recording" ? <button className={styles.primary} type="button" onClick={recording.stop}><Square size={17} aria-hidden="true" />{t.stop}</button> : <button className={styles.primary} type="button" disabled={recording.state === "requesting"} onClick={() => { speech.stop(); setRemoved(false); void recording.start(); }}><Mic size={17} aria-hidden="true" />{recording.url ? t.again : t.start}</button>}
+          {recording.url && !capturing && <><button type="button" disabled={recording.playing} onClick={() => { speech.stop(); void recording.play(); }}><Play size={17} aria-hidden="true" />{recording.playing ? t.playing : t.play}</button>{recording.playing && <button type="button" onClick={recording.pause}><Square size={17} aria-hidden="true" />{t.pause}</button>}<button type="button" onClick={() => { recording.remove(); setRemoved(true); }}><Trash2 size={17} aria-hidden="true" />{t.remove}</button></>}
+        </div>
+        {recording.url && <audio ref={audioRef} src={recording.url} preload="metadata" onEnded={recording.finishPlayback} onPause={recording.finishPlayback} onError={recording.failPlayback} />}
+        <fieldset className={styles.checklist}><legend>{t.checklist}</legend><p className={styles.hint}>{t.checklistHint}</p>{topic.guidance.map((point, index) => <label key={index}><input type="checkbox" checked={checked.includes(index)} onChange={event => setChecked(current => event.target.checked ? [...current, index] : current.filter(value => value !== index))} /><span>{point[locale]}</span></label>)}</fieldset>
+      </section>
+    </div>
+  </section>;
+}

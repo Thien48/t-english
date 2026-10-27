@@ -1,9 +1,10 @@
+import { extraReadingLessons } from "./extra-lessons";
 import type { Locale } from "@/i18n/messages";
 
 type Localized = Record<Locale, string>;
 export type ReadingLesson = {
   id: string;
-  level: "A1" | "A2";
+  level: "A1" | "A2" | "B1";
   title: string;
   paragraphs: string[];
   translation: Localized;
@@ -70,4 +71,5 @@ export const readingLessons: readonly ReadingLesson[] = [
         explanation: { vi: "Câu cuối nói điều tuyệt nhất là biết khi nào anh sẽ đến nơi. Anh vẫn đi xe buýt khi có mưa lớn.", en: "The final sentence identifies a predictable arrival time as the best part. He still takes the bus when heavy rain is forecast.", es: "La última frase destaca saber cuándo llegará. Sigue tomando el autobús si se prevén lluvias fuertes." } },
     ],
   },
+  ...extraReadingLessons,
 ];

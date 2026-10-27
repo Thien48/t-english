@@ -15,7 +15,7 @@ test("authenticated IPA course supports keyboard navigation, speech, locale, and
   const fricatives = page.getByRole("tab", { name: /Fricatives/ });
   await fricatives.focus(); await page.keyboard.press("Enter");
   await expect(fricatives).toHaveAttribute("aria-selected", "true");
-  const listen = page.getByRole("button", { name: "Nghe từ mẫu" }).first();
+  const listen = page.getByRole("button", { name: /^Nghe mẫu/ }).first();
   await listen.focus(); await page.keyboard.press("Enter");
   await expect.poll(() => page.evaluate(() => (window as typeof window & { __spoken?: string }).__spoken)).toBe("fish, coffee, leaf");
 
@@ -35,7 +35,7 @@ test("authenticated IPA course explains unavailable browser speech", async ({ pa
     Reflect.deleteProperty(window, "SpeechSynthesisUtterance");
   });
   await page.goto("/home/ipa");
-  await page.getByRole("button", { name: "Nghe từ mẫu" }).first().click();
+  await page.getByRole("button", { name: /^Nghe mẫu/ }).first().click();
   await expect(page.locator("p[role='alert']")).toContainText("chưa hỗ trợ giọng đọc");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

@@ -1,0 +1,26 @@
+import type { Locale } from "./messages";
+const en = {
+  eyebrow: "SPEAKING LAB", title: "Speak with a clear plan", description: "Choose a topic, prepare your ideas, then speak and listen back.", open: "Practice topic", back: "Back to speaking topics", guide: "Ideas to include", sample: "See a sample response", model: "Listen to sample", modelStop: "Stop sample", checklist: "Review your own response", checklistHint: "Tick the ideas you included. This is self-review, not a pronunciation score.",
+  notice: "Recording is optional and stays in memory for this topic visit only. Closing, leaving or reloading deletes it. No audio is uploaded, synced or scored; progress and streaks are unchanged.", limit: "Up to 60 seconds · 8 MB. You may use invented details.",
+  modelPlaying: "Playing sample…", sampleFailed: "The sample could not play. You can still read it and practice.",
+  recorder: "Your speaking practice", start: "Start recording", stop: "Stop recording", again: "Record again", play: "Play my recording", pause: "Stop my recording", remove: "Delete recording", idle: "Ready when you are. Allow the microphone only when you choose to record.", requesting: "Opening microphone…", recording: "Recording…", ready: "Your recording is ready to replay in this topic.", playing: "Playing your recording…", deleted: "Recording deleted.",
+  unsupported: "Audio recording is unavailable in this browser.", denied: "The microphone is unavailable. Check its permission or connection and try again.", interrupted: "Recording was interrupted. Try again; any previous recording is kept.", tooLarge: "The recording exceeded 8 MB and was discarded. Try a shorter response.", playback: "The recording could not play. Try again or record a new response.",
+};
+type Copy = { [K in keyof typeof en]: string };
+export const speakingCopy: Record<Locale, Copy> = {
+  en,
+  vi: {
+    eyebrow: "SPEAKING LAB", title: "Luyện nói theo chủ đề", description: "Chọn chủ đề, chuẩn bị ý rồi nói và nghe lại để tự đối chiếu.", open: "Luyện chủ đề", back: "Về danh sách chủ đề", guide: "Các ý nên có", sample: "Xem câu trả lời mẫu", model: "Nghe câu mẫu", modelStop: "Dừng câu mẫu", checklist: "Tự xem lại phần nói", checklistHint: "Đánh dấu những ý bạn đã nói. Đây là tự đối chiếu, không phải điểm phát âm.",
+    notice: "Ghi âm là tùy chọn, chỉ giữ trong bộ nhớ khi mở chủ đề này. Đóng, rời bài hoặc tải lại sẽ xóa bản ghi. Âm thanh không được tải lên, đồng bộ hay chấm điểm; không cập nhật tiến độ và chuỗi ngày học.", limit: "Tối đa 60 giây · 8 MB. Bạn có thể dùng thông tin tưởng tượng.",
+    modelPlaying: "Đang phát câu mẫu…", sampleFailed: "Chưa phát được câu mẫu. Bạn vẫn có thể đọc và luyện nói.",
+    recorder: "Phần luyện nói của bạn", start: "Bắt đầu ghi âm", stop: "Dừng ghi âm", again: "Ghi âm lại", play: "Nghe bản ghi của tôi", pause: "Dừng bản ghi", remove: "Xóa bản ghi", idle: "Sẵn sàng khi bạn muốn. Micro chỉ được mở khi bạn chọn ghi âm.", requesting: "Đang mở micro…", recording: "Đang ghi âm…", ready: "Bản ghi đã sẵn sàng để nghe lại trong chủ đề này.", playing: "Đang phát bản ghi…", deleted: "Đã xóa bản ghi.",
+    unsupported: "Trình duyệt này không hỗ trợ ghi âm.", denied: "Không thể dùng micro. Kiểm tra quyền truy cập hoặc thiết bị rồi thử lại.", interrupted: "Ghi âm bị gián đoạn. Hãy thử lại; bản ghi trước đó vẫn được giữ.", tooLarge: "Bản ghi vượt quá 8 MB nên đã bị bỏ. Hãy thử nói ngắn hơn.", playback: "Chưa phát được bản ghi. Hãy thử lại hoặc ghi âm lại.",
+  },
+  es: {
+    eyebrow: "SPEAKING LAB", title: "Habla con un plan claro", description: "Elige un tema, prepara tus ideas, habla y escúchate.", open: "Practicar tema", back: "Volver a los temas", guide: "Ideas que puedes incluir", sample: "Ver respuesta de ejemplo", model: "Escuchar ejemplo", modelStop: "Detener ejemplo", checklist: "Revisa tu respuesta", checklistHint: "Marca las ideas que incluiste. Es una revisión propia, no una nota de pronunciación.",
+    notice: "Grabar es opcional y el audio solo permanece en memoria mientras visitas este tema. Cerrar, salir o recargar lo borra. No se sube, sincroniza ni evalúa; no cambia el progreso ni las rachas.", limit: "Máximo 60 segundos · 8 MB. Puedes inventar los datos.",
+    modelPlaying: "Reproduciendo ejemplo…", sampleFailed: "No se pudo reproducir el ejemplo. Puedes leerlo y seguir practicando.",
+    recorder: "Tu práctica oral", start: "Iniciar grabación", stop: "Detener grabación", again: "Grabar de nuevo", play: "Escuchar mi grabación", pause: "Detener mi grabación", remove: "Borrar grabación", idle: "Cuando quieras. El micrófono solo se abre cuando eliges grabar.", requesting: "Abriendo micrófono…", recording: "Grabando…", ready: "Tu grabación está lista para escuchar en este tema.", playing: "Reproduciendo tu grabación…", deleted: "Grabación borrada.",
+    unsupported: "Este navegador no permite grabar audio.", denied: "El micrófono no está disponible. Revisa el permiso o la conexión y reintenta.", interrupted: "La grabación se interrumpió. Reintenta; se conserva la grabación anterior.", tooLarge: "La grabación superó 8 MB y se descartó. Prueba una respuesta más corta.", playback: "No se pudo reproducir la grabación. Reintenta o graba otra respuesta.",
+  },
+};

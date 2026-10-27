@@ -1,0 +1,32 @@
+"use client";
+import { useEffect, useRef } from "react";
+import { ArrowLeft, ArrowRight, Volume2, Square } from "lucide-react";
+import { useLocale } from "@/i18n/locale-provider";
+import { listeningPreviewCopy } from "@/i18n/listening-preview";
+import { listeningCopy } from "@/i18n/listening";
+import type { ListeningLesson } from "../catalog";
+import { useListeningAudio } from "../use-listening-audio";
+import styles from "./listening-practice.module.css";
+export function VocabularyPreview({ lesson, onContinue, onBack }: { lesson: ListeningLesson; onContinue: () => void; onBack: () => void }) {
+ const { locale } = useLocale(), t = listeningPreviewCopy[locale], l = listeningCopy[locale];
+ const heading = useRef<HTMLHeadingElement>(null), audio = useRef<HTMLAudioElement>(null);
+ const player = useListeningAudio(audio); const busy = player.state === "starting" || player.state === "playing";
+ useEffect(() => { heading.current?.focus(); }, []);
+ return <section className={styles.panel} aria-labelledby="listening-preview-title" lang={locale}>
+   <button className={styles.back} type="button" onClick={onBack}><ArrowLeft size={17} aria-hidden="true" />{t.back}</button>
+   <header className={styles.heading}><p className="eyebrow">{t.step}</p><h1 id="listening-preview-title" ref={heading} tabIndex={-1}>{t.title}</h1><h2 lang="en">{lesson.title}</h2><p>{t.hint}</p></header>
+   <p className={styles.hint}>{t.note}</p><audio ref={audio} src={lesson.audio.src} preload="metadata" />
+   <div className={styles.cards}>{lesson.vocabulary.map(word => {
+     const active = busy && player.position?.start === word.start && player.position.end === word.end;
+     return <article className={styles.card} key={word.word}>
+       <h2 lang="en">{word.word}</h2><p lang="en" className={styles.wordIpa}>{word.ipa}</p><p>{word.meaning[locale]}</p>
+       <p lang="en" className={styles.wordContext}>“{word.clip}”</p>
+       <div className={styles.cardActions}><button type="button" disabled={active} aria-label={`${t.listen}: ${word.word}`} onClick={() => player.play(word.start, word.end, 1)}><Volume2 size={17} aria-hidden="true" />{t.listen}<span className="sr-only">: {word.word}</span></button>
+       {active && <button type="button" onClick={player.stop}><Square size={16} aria-hidden="true" />{l.stop}</button>}</div>
+       <a className={styles.wordReference} href={word.reference} target="_blank" rel="noreferrer">{t.reference}<span className="sr-only">: {word.word}</span></a>
+     </article>;
+   })}</div>
+   <p role={player.error ? "alert" : "status"}>{player.error ? l.failed : busy ? l[player.state] : ""}</p>
+   <div className={styles.previewContinue}><button className={styles.primary} type="button" onClick={onContinue}>{t.next}<ArrowRight size={18} aria-hidden="true" /></button></div>
+ </section>;
+}

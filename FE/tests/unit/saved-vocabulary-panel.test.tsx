@@ -5,6 +5,8 @@ import { LocaleProvider } from "@/i18n/locale-provider";
 import { SavedVocabularyPanel } from "@/features/vocabulary/components/saved-vocabulary-panel";
 import type { SavedVocabularyPage } from "@/features/vocabulary/types";
 
+vi.mock("@/features/vocabulary/components/word-notebook", () => ({ WordNotebook: () => null }));
+
 const item = { id: "saved-1", vocabularyId: "11111111-1111-1111-1111-111111111111", contentKey: "word.clear", version: 1, headword: "clear", definition: "easy to understand", examples: "a clear explanation", createdAt: "2026-10-24T01:00:00Z" };
 const page = (items = [item]): SavedVocabularyPage => ({ items, page: 0, size: 50, hasMore: false });
 function renderPanel() { localStorage.setItem("tenglish-locale", "en"); return render(<LocaleProvider><SavedVocabularyPanel /></LocaleProvider>); }

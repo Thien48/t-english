@@ -110,6 +110,8 @@ export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFix
       if (url.origin !== baseURL) {
         unexpected.push(`${request.method()} ${url.origin}${url.pathname}`);
         await route.abort("blockedbyclient");
+      } else if (url.pathname === "/api/v1/me/word-notes" && request.method() === "GET") {
+        await route.fulfill({ status: 200, json: { items: [], page: 0, size: 50, hasMore: false }, headers: { "Cache-Control": "no-store" } });
       } else if (url.pathname === "/api/v1/me/progress" && request.method() === "GET") {
         progress.requests.push({ method: request.method(), path: url.pathname + url.search });
         if (progress.mode === "unauthenticated") {

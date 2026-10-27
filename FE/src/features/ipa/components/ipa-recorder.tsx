@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { CircleStop, Mic, Play, RotateCcw, Square, Trash2 } from "lucide-react";
+import { useGuest } from "@/features/guest/guest-context";
+import { guestCopy } from "@/i18n/guest";
 import { ipaText } from "@/i18n/ipa";
 import { useLocale } from "@/i18n/locale-provider";
 import { deleteCachedRecording, getCachedRecording, saveCachedRecording } from "./ipa-recording-cache";
@@ -18,7 +20,7 @@ type State = "idle" | "recording" | "ready" | "error";
 type MessageKey = "intro" | "recording" | "ready" | "unsupported" | "denied" | "interrupted" | "tooLarge" | "storage" | "storageLimit" | "removed";
 
 export function IpaRecorder({ symbol }: { symbol: string }) {
-  const { locale } = useLocale();
+  const { locale } = useLocale(); const guest = useGuest();
   const recorderId = useId();
   const t = copy[locale];
   const [state, setState] = useState<State>("idle");
@@ -57,7 +59,7 @@ export function IpaRecorder({ symbol }: { symbol: string }) {
     let active = true;
     mounted.current = true;
     requestVersion.current++;
-    getCachedRecording(symbol).then(recording => {
+    if (!guest) getCachedRecording(symbol).then(recording => {
       if (active && recording && !pending.current && recorderRef.current?.state !== "recording") { showRecording(recording.audio); setState("ready"); setMessage("ready"); }
     }).catch(() => { if (active) { setState("error"); setMessage("storage"); } });
     return () => {
@@ -71,7 +73,8 @@ export function IpaRecorder({ symbol }: { symbol: string }) {
       releaseStream();
       if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
     };
-  }, [symbol]);
+  }, [symbol, guest]);
+  useEffect(() => { const node = audioRef.current; return () => node?.pause(); }, [audioUrl]);
 
   async function start() {
     if (pending.current || recorderRef.current?.state === "recording") return;
@@ -105,7 +108,7 @@ export function IpaRecorder({ symbol }: { symbol: string }) {
         const durationMs = Math.min(MAX_DURATION_MS, Math.max(100, Date.now() - startedAtRef.current)); releaseStream();
         if (bytesRef.current > MAX_BYTES || !chunksRef.current.length) return;
         const blob = new Blob(chunksRef.current, { type: recorder.mimeType || "audio/webm" });
-        saveCachedRecording({ symbol, audio: blob, durationMs, savedAt: Date.now() }).then(() => {
+        (guest ? Promise.resolve() : saveCachedRecording({ symbol, audio: blob, durationMs, savedAt: Date.now() })).then(() => {
           if (mounted.current && recorderRef.current === recorder && version === requestVersion.current) { showRecording(blob); setState("ready"); setMessage("ready"); }
         }).catch(error => { if (mounted.current && version === requestVersion.current) { setState("error"); setMessage(error instanceof Error && error.message === "storage-limit" ? "storageLimit" : "storage"); } });
       };
@@ -124,14 +127,14 @@ export function IpaRecorder({ symbol }: { symbol: string }) {
   }
   async function removeRecording() {
     try {
-      await deleteCachedRecording(symbol);
+      if (!guest) await deleteCachedRecording(symbol);
       if (mounted.current) { clearAudio(); setState("idle"); setMessage("removed"); }
     } catch { if (mounted.current) { setState("error"); setMessage("storage"); } }
   }
 
   return <section className="ipa-recorder" aria-labelledby={recorderId}>
     <div><Mic size={17} /><strong id={recorderId}>{ipaText(locale, "Luyện tập âm {sound}", { sound: symbol })}</strong></div>
-    <p role="status" aria-live="polite">{requesting ? t.permission : isPlaying ? t.playing : t[message]}</p>
+    <p role="status" aria-live="polite">{requesting ? t.permission : isPlaying ? t.playing : guest && (message === "intro" || message === "ready") ? guestCopy[locale].temporary : t[message]}</p>
     <div className="ipa-recorder-actions">
       {(state === "idle" || state === "error") && <button type="button" disabled={requesting} onClick={start}><Mic size={16} />{t.start}</button>}
       {state === "recording" && <button type="button" onClick={stop}><Square size={16} />{t.stop}</button>}

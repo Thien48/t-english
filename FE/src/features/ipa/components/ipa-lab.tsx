@@ -1,5 +1,7 @@
 "use client";
 
+import { useGuest } from "@/features/guest/guest-context";
+import { guestCopy } from "@/i18n/guest";
 import { useIpaText } from "@/i18n/use-ipa-text";
 
 import { useMemo, useState } from "react";
@@ -16,7 +18,7 @@ import { useIpaCompletions } from "../use-ipa-completions";
 import { IpaPracticeModal } from "./ipa-practice-modal";
 
 export function IpaLab() {
-  const text = useIpaText();
+  const text = useIpaText(); const guest = useGuest();
   const [activeGroup, setActiveGroup] = useState<IpaGroupSlug>("monophthongs");
   const { t, locale } = useLocale();
   const { completed, status: completionStatus, savingKey, saveError, toggle, reload } = useIpaCompletions();
@@ -102,11 +104,10 @@ export function IpaLab() {
         const isDone = completed?.has(key) ?? false;
         return <article className="ipa-lesson-card" id={`ipa-${group.slug}-${index}`} key={sound.symbol}>
           <div className="ipa-lesson-top"><strong>{sound.symbol}</strong>
-            <button className={`${styles.completion} ${isDone ? styles.done : ""}`} type="button" onClick={() => void toggle(key)} disabled={completionStatus !== "ready" || savingKey !== null}
-              aria-label={savingKey === key ? t.ipaCompletionSaving : isDone ? t.ipaCompletionUnmark : t.ipaCompletionMark}
-              title={isDone ? t.ipaCompletionUnmark : t.ipaCompletionMark} aria-pressed={isDone} aria-busy={savingKey === key}>
-              {isDone ? <Check size={15} aria-hidden="true" /> : <Circle size={15} aria-hidden="true" />}
-            </button>
+            <span className={isDone ? styles.statusDone : styles.statusTodo}>
+              {isDone ? <Check size={13} aria-hidden="true" /> : <Circle size={13} aria-hidden="true" />}
+              {!completed ? "…" : text(isDone ? "Done" : "Todo")}
+            </span>
           </div>
           <div className="ipa-examples" lang="en">{sound.examples.map(word => <span key={word}>{word}</span>)}</div>
           <div className="ipa-card-actions">
@@ -116,14 +117,17 @@ export function IpaLab() {
           </div>
           <div className={styles.secondary}>
           <button className="ipa-guide-button" type="button" onClick={() => setGuideLesson(sound)} aria-label={text("Guide cho âm {sound}", { sound: sound.symbol })} aria-haspopup="dialog"><BookOpen size={15} aria-hidden="true" />{text("Guide")}</button>
-          <button className="ipa-listen" type="button" aria-label={text("Nghe từ mẫu")} onClick={() => speak(sound)}><Volume2 size={16} aria-hidden="true" />{text("Nghe mẫu")}</button>
+          <button className="ipa-listen" type="button" aria-label={`${text("Nghe mẫu")} (${sound.symbol})`} onClick={() => speak(sound)}><Volume2 size={16} aria-hidden="true" />{text("Nghe mẫu")}</button>
           </div>
-
-
+          <button className={`${styles.completion} ${isDone ? styles.done : ""}`} type="button" onClick={() => void toggle(key)}
+            disabled={guest || completionStatus !== "ready" || savingKey !== null} aria-pressed={isDone} aria-busy={savingKey === key}>
+            <Check size={16} aria-hidden="true" />
+            {guest ? guestCopy[locale].save : savingKey === key ? t.ipaCompletionSaving : isDone ? t.ipaCompletionUnmark : t.ipaCompletionMark}
+          </button>
         </article>;
       })}
     </div>
-    <p className="ipa-progress-note">{t.ipaCompletionNote}</p>
+    {!guest && <p className="ipa-progress-note">{t.ipaCompletionNote}</p>}
     {practiceLesson && <IpaPracticeModal key={practiceLesson.key} lesson={practiceLesson} onClose={() => setPracticeLesson(undefined)} />}
     {guideLesson && <IpaGuideModal key={guideLesson.symbol} lesson={guideLesson} onClose={() => setGuideLesson(undefined)} />}
     {videoLesson && <IpaVideoModal lesson={videoLesson} onClose={() => setVideoLesson(undefined)} />}

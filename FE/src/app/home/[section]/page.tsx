@@ -1,3 +1,6 @@
+import { SpeakingLab } from "@/features/speaking/speaking-lab";
+import { Teleprompter } from "@/features/teleprompter/components/teleprompter";
+import { ListeningPractice } from "@/features/listening/components/listening-practice";
 import { ReadingPractice } from "@/features/reading/components/reading-practice";
 import { notFound } from "next/navigation";
 import { Construction } from "lucide-react";
@@ -15,7 +18,10 @@ export default async function LearningSectionPage({ params, searchParams }: {
   searchParams: Promise<{ deletion?: string }>;
 }) {
   const { section } = await params;
-  if (section === "reading") return <ReadingPractice />;
+  if (section === "speaking") { const profile = await getAdminProfile(); if (!profile) notFound(); return <SpeakingLab key={profile.id} />; }
+  if (section === "teleprompter") return <Teleprompter />;
+  if (section === "listening") return <ListeningPractice />;
+  if (section === "reading") { const profile = await getAdminProfile(); if (!profile) notFound(); return <ReadingPractice key={profile.id} />; }
   if (section === "history") return <ProgressPanel />;
   if (section === "profile") {
     const profile = await getAdminProfile();
@@ -23,7 +29,7 @@ export default async function LearningSectionPage({ params, searchParams }: {
     const search = await searchParams;
     return <ProfileForm profile={profile} deletionReauthComplete={search.deletion === "confirm"} />;
   }
-  if (section === "vocabulary") return <SavedVocabularyPanel />;
+  if (section === "vocabulary") { const profile = await getAdminProfile(); if (!profile) notFound(); return <SavedVocabularyPanel key={profile.id} />; }
   const item = learningSections.find(candidate => candidate.slug === section); if (!item) notFound();
   if (item.slug === "ipa") {
     const profile = await getAdminProfile();

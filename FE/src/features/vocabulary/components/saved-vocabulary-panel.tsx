@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLocale } from "@/i18n/locale-provider";
 import type { CsrfResponse } from "@/features/progress/types";
 import type { SavedVocabulary, SavedVocabularyPage } from "../types";
+import { WordNotebook } from "./word-notebook";
 import styles from "./saved-vocabulary.module.css";
 
 type Result = { locale: string; status: "ready" | "error" | "unauthenticated"; items: SavedVocabulary[] };
@@ -25,6 +26,7 @@ export function SavedVocabularyPanel() {
   const loaded = result?.locale === locale ? result : null;
   return <section className={styles.panel} aria-labelledby="saved-vocabulary-title" aria-busy={!loaded}>
     <header className={styles.heading}><p className="eyebrow">{t.vocabularyEyebrow}</p><h1 id="saved-vocabulary-title">{t.vocabularyTitle}</h1><p>{t.vocabularyDescription}</p></header>
+    <WordNotebook />
     <form className={styles.saveForm} onSubmit={event => void save(event)}><label htmlFor="vocabulary-id">{t.vocabularyIdLabel}</label><input id="vocabulary-id" value={vocabularyId} onChange={event => setVocabularyId(event.target.value)} placeholder={t.vocabularyIdPlaceholder} required /><button className={styles.button} disabled={busy === "save"} type="submit">{busy === "save" ? t.vocabularySaving : t.vocabularySave}</button>{feedback === "saved" && <p className={styles.feedback} role="status">{t.vocabularySaved}</p>}{feedback === "error" && <p className={`${styles.feedback} ${styles.error}`} role="alert">{t.vocabularyActionFailed}</p>}</form>
     {!loaded && <p className={styles.message} role="status">{t.vocabularyLoading}</p>}
     {loaded?.status === "error" && <div className={styles.message} role="alert"><p>{t.vocabularyLoadFailed}</p><button className={styles.button} onClick={() => setAttempt(value => value + 1)} type="button">{t.progressRetry}</button></div>}

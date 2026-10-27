@@ -1,0 +1,54 @@
+[
+  {
+    "id": "fox-grapes",
+    "reader": "Joplin James",
+    "source_url": "https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_01_aesop.mp3",
+    "source_sha256": "2fa09cf26391a8fdae9c6169d5026b06a98b5bc152789819281b18ca9d855cb2",
+    "trim_seconds": [
+      17,
+      42
+    ],
+    "sha256": "3d6fdd8dfce479be843d66f708a20f706c3e4986f1300220e015a79ae2915357",
+    "sample_rate": 16000,
+    "duration": 25
+  },
+  {
+    "id": "wind-sun",
+    "reader": "Alice Elizabeth Still",
+    "source_url": "https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_22_aesop.mp3",
+    "source_sha256": "2652e3fa26fa1148230329df7937bccdbc633f388b742bd290ded771b489987b",
+    "trim_seconds": [
+      19.3,
+      75.3
+    ],
+    "sha256": "872c98466702d299c724891fd7f18522c5838c4c1ddbae880066cbdd52534e48",
+    "sample_rate": 16000,
+    "duration": 56.0
+  },
+  {
+    "id": "goose-golden-eggs",
+    "reader": "Joplin James",
+    "source_url": "https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_02_aesop.mp3",
+    "source_sha256": "256ed5ace1e94a47f0d2a6f34f652a611c4b5a09008c5c11574b5799dc109ee3",
+    "trim_seconds": [
+      21.35,
+      59.2
+    ],
+    "sha256": "e63cf67da37910a10679749121ee84e4020ecbd3cf01e232153fbc9d4ad5aa04",
+    "sample_rate": 16000,
+    "duration": 37.85
+  },
+  {
+    "id": "horse-groom",
+    "reader": "Kristin LeMoine",
+    "source_url": "https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_10_aesop.mp3",
+    "source_sha256": "9ba6e552d52f72b9dc86ee93e2b2c5defc10fdec8b04eb323e00d508583e5835",
+    "trim_seconds": [
+      29.85,
+      52.9
+    ],
+    "sha256": "19b67e1b6066bc2f2c3ffab5d2567a2d9426f834230b78c9b2e1e0843992d74b",
+    "sample_rate": 16000,
+    "duration": 23.05
+  }
+]

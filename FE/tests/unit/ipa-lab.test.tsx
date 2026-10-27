@@ -179,7 +179,7 @@ describe("authenticated IPA course", () => {
     const user = userEvent.setup();
     render(<LocaleProvider><IpaLab /></LocaleProvider>);
     const card = screen.getByText("/iː/", { selector: "strong" }).closest("article");
-    await user.click(within(card!).getByRole("button", { name: "Nghe từ mẫu" }));
+    await user.click(within(card!).getByRole("button", { name: /^Nghe mẫu/ }));
     expect(speak).toHaveBeenCalledOnce();
     expect(speak.mock.calls[0][0].text).toBe("see, green, tea");
   });

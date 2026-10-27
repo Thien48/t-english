@@ -44,9 +44,14 @@ it("switches existing cards and open dialogs live, retains completion and transl
   const card = within(view.container.querySelector(".ipa-lesson-card")! as HTMLElement);
   const mark = card.getByRole("button", { name: "Mark complete" });
   await waitFor(() => expect(mark).toBeEnabled());
-  expect(mark.closest(".ipa-lesson-top")).not.toBeNull();
+  expect(mark.closest(".ipa-lesson-top")).toBeNull();
+  expect(card.getByText("Todo")).toBeVisible();
+  expect(card.getByText("Todo").closest("button")).toBeNull();
+  expect(mark).toHaveTextContent("Mark complete");
   await user.click(mark);
   await waitFor(() => expect(card.getByRole("button", { name: "Mark incomplete" })).toHaveAttribute("aria-pressed", "true"));
+  expect(card.getByText("Done")).toBeVisible();
+  expect(card.getByRole("button", { name: "Mark incomplete" })).toHaveTextContent("Mark incomplete");
   expect(screen.getByRole("tab", { name: /Monophthongs.*1\/12 done/ })).toBeVisible();
   expect(view.container.querySelector(".ipa-course")!.textContent).not.toMatch(vietnamese);
   await user.click(card.getByRole("button", { name: "Guide for /iː/" }));

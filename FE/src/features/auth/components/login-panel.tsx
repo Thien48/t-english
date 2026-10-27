@@ -5,10 +5,11 @@
 import { LogIn, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { Preferences } from "@/components/preferences";
+import { guestCopy } from "@/i18n/guest";
 import { useLocale } from "@/i18n/locale-provider";
 
 export function LoginPanel({ error }: { error?: string }) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const message = error === "configuration" ? t.authConfiguration
     : error === "unauthorized" ? t.authUnauthorized
       : error === "unavailable" ? t.authUnavailable
@@ -23,6 +24,7 @@ export function LoginPanel({ error }: { error?: string }) {
       <p>{t.authBody}</p>
       {message && <div className="auth-error" role="alert">{message}</div>}
       <a className="google-button" href="/oauth2/authorization/google"><LogIn size={18} aria-hidden="true" />{t.signInGoogle}</a>
+      <Link href="/guest" className="google-button guest-entry">{guestCopy[locale].enter}</Link>
       <small>{t.authPrivacy}</small>
     </section>
   </main>;

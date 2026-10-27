@@ -20,7 +20,7 @@ test("saved vocabulary supports locale, keyboard save, and removal", async ({ pa
   const remove = page.getByRole("button", { name: "Remove" });
   await remove.focus(); await expect(remove).toBeFocused(); await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "clear" })).toHaveCount(0);
-  expect(progress.requests.some(request => request.method === "DELETE")).toBe(true);
+  await expect.poll(() => progress.requests.some(request => request.method === "DELETE")).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 

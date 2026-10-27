@@ -18,15 +18,15 @@ describe("reading practice", () => {
   beforeEach(() => { localStorage.clear(); vi.stubGlobal("fetch", vi.fn()); });
   it("filters levels, opens English content and restores library focus", async () => {
     const user = setup();
-    expect(screen.getAllByRole("button", { name: /Bắt đầu đọc:/ })).toHaveLength(2);
+    expect(screen.getAllByRole("button", { name: /Bắt đầu đọc:/ })).toHaveLength(6);
     await user.click(screen.getByRole("radio", { name: "A2" }));
     expect(screen.queryByText("A morning at the café")).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /Bắt đầu đọc:/ }));
+    await user.click(screen.getByRole("button", { name: /Bắt đầu đọc: A different/ }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveAttribute("lang", "en");
     expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
     await user.click(screen.getByRole("button", { name: "Về danh sách bài đọc" }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
-    expect(screen.getAllByRole("button", { name: /Bắt đầu đọc:/ })).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: /Bắt đầu đọc:/ })).toHaveLength(2);
   });
   it("requires every answer, grades mixed responses, locks them and resets without writes", async () => {
     const user = setup();

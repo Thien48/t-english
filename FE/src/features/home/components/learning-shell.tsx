@@ -7,28 +7,33 @@ import { ChevronDown, Clock3, Grid2X2, Menu, X } from "lucide-react";
 import { Preferences } from "@/components/preferences";
 import type { AdminProfile } from "@/features/auth/types";
 import { featureGroups, learningSections } from "../navigation";
+import { GuestMobileMenu } from "@/features/guest/guest-mobile-menu";
+import guestMenuStyles from "@/features/guest/guest-mobile-menu.module.css";
+import { GuestBanner } from "@/features/guest/guest-pages";
+import { guestCopy } from "@/i18n/guest";
 import { ProfileMenu } from "./profile-menu";
 import { useLocale } from "@/i18n/locale-provider";
 
-export function LearningShell({ profile, children }: { profile: AdminProfile; children: React.ReactNode }) {
+type ShellProps = ({ guest: true; profile?: never } | { guest?: false; profile: AdminProfile }) & { children: React.ReactNode };
+export function LearningShell({ profile, children, guest = false }: ShellProps) {
   const pathname = usePathname(); const [mobileOpen, setMobileOpen] = useState(false); const [featuresOpen, setFeaturesOpen] = useState(false);
-  const { t } = useLocale();
+  const { t, locale } = useLocale(); const g = guestCopy[locale]; const base = guest ? "/guest" : "/home";
   return <div className="learning-app">
     <header className="learning-header">
-      <Link href="/home" className="learning-logo"><span>T</span><strong>T-English</strong></Link>
+      <Link href={base} className="learning-logo"><span>T</span><strong>T-English</strong></Link>
       <nav className="header-nav" aria-label={t.learningAccountNav}>
         <div className="features-menu"><button type="button" onClick={() => setFeaturesOpen(value => !value)} aria-expanded={featuresOpen}><Grid2X2 size={17} />{t.learningFeatures}<ChevronDown size={14} /></button>
-          {featuresOpen && <div className="features-popover">{featureGroups.map(group => <div key={group.title === "Kỹ năng" ? t.learningSkills : t.learningTools}><strong>{group.title === "Kỹ năng" ? t.learningSkills : t.learningTools}</strong>{group.items.map(item => <Link key={item.slug} href={`/home/${item.slug}`} onClick={() => setFeaturesOpen(false)}><item.icon size={16} />{item.slug === "course" ? t.learningCourse : item.label}</Link>)}</div>)}</div>}
+          {featuresOpen && <div className="features-popover">{featureGroups.map(group => <div key={group.title === "Kỹ năng" ? t.learningSkills : t.learningTools}><strong>{group.title === "Kỹ năng" ? t.learningSkills : t.learningTools}</strong>{group.items.filter(item => !guest || item.available).map(item => <Link key={item.slug} href={`${base}/${item.slug}`} onClick={() => setFeaturesOpen(false)}><item.icon size={16} />{item.slug === "course" ? t.learningCourse : item.label}</Link>)}</div>)}</div>}
         </div>
-        <Link href="/home/history"><Clock3 size={17} />{t.progressNav}</Link><Preferences /><ProfileMenu profile={profile} />
+        {guest ? <><div className={guestMenuStyles.desktop}><Preferences /><Link href="/login" prefetch={false}>{g.login}</Link></div><GuestMobileMenu onOpen={() => setMobileOpen(false)} /></> : <><Link href="/home/history"><Clock3 size={17} />{t.progressNav}</Link><Preferences />{profile && <ProfileMenu profile={profile} />}</>}
         <button className="mobile-menu-button" type="button" aria-label={t.learningToggleNav} onClick={() => setMobileOpen(value => !value)}>{mobileOpen ? <X /> : <Menu />}</button>
       </nav>
     </header>
     <div className="learning-body">
       <aside className={`learning-sidebar ${mobileOpen ? "open" : ""}`}><p>{t.learningExplore}</p>
-        <nav>{learningSections.map(item => <Link key={item.slug} href={`/home/${item.slug}`} className={pathname === `/home/${item.slug}` ? "active" : ""} onClick={() => setMobileOpen(false)}><span><item.icon size={18} /></span><div><strong>{item.slug === "course" ? t.learningCourse : item.label}</strong><small>{t[item.descriptionKey]}</small></div>{!item.available && <em>{t.learningSoon}</em>}</Link>)}</nav>
+        <nav>{learningSections.filter(item => !guest || item.available).map(item => <Link key={item.slug} href={`${base}/${item.slug}`} className={pathname === `${base}/${item.slug}` ? "active" : ""} onClick={() => setMobileOpen(false)}><span><item.icon size={18} /></span><div><strong>{item.slug === "course" ? t.learningCourse : item.label}</strong><small>{t[item.descriptionKey]}</small></div>{!item.available && <em>{t.learningSoon}</em>}</Link>)}</nav>
       </aside>
-      <main className="learning-main">{children}</main>
+      <main className="learning-main">{guest && <GuestBanner />}{children}{guest && <Link href="/login" prefetch={false}>{g.exit}</Link>}</main>
     </div>
   </div>;
 }

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useGuest } from "@/features/guest/guest-context";
 import { getIpaCompletions, IpaCompletionError, setIpaCompletion } from "./completion-api";
 
 type Status = "loading" | "ready" | "error" | "unauthenticated" | "forbidden";
@@ -8,8 +9,9 @@ function failure(error: unknown): Status {
     : error instanceof IpaCompletionError && error.status === 403 ? "forbidden" : "error";
 }
 export function useIpaCompletions() {
-  const [completed, setCompleted] = useState<Set<string> | null>(null);
-  const [status, setStatus] = useState<Status>("loading");
+  const guest = useGuest();
+  const [completed, setCompleted] = useState<Set<string> | null>(() => guest ? new Set() : null);
+  const [status, setStatus] = useState<Status>(guest ? "ready" : "loading");
   const [savingKey, setSavingKey] = useState<string | null>(null);
   const [saveError, setSaveError] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -19,6 +21,7 @@ export function useIpaCompletions() {
   const saveController = useRef<AbortController | null>(null);
 
   useEffect(() => {
+    if (guest) return;
     mounted.current = true;
     let active = true;
     let request: AbortController | undefined;
@@ -46,10 +49,10 @@ export function useIpaCompletions() {
       active = false; mounted.current = false; request?.abort(); saveController.current?.abort();
       window.removeEventListener("focus", refresh);
     };
-  }, [attempt]);
+  }, [attempt, guest]);
 
   async function toggle(key: string) {
-    if (status !== "ready" || !completed || busy.current) return;
+    if (guest || status !== "ready" || !completed || busy.current) return;
     busy.current = true;
     revision.current++;
     setSavingKey(key); setSaveError(false);
@@ -74,6 +77,6 @@ export function useIpaCompletions() {
       if (mounted.current) setSavingKey(null);
     }
   }
-  function reload() { if (!busy.current) { setStatus("loading"); setSaveError(false); setAttempt(value => value + 1); } }
+  function reload() { if (!guest && !busy.current) { setStatus("loading"); setSaveError(false); setAttempt(value => value + 1); } }
   return { completed, status, savingKey, saveError, toggle, reload };
 }

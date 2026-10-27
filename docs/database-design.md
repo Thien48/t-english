@@ -19,6 +19,7 @@ All listed ownership FKs are non-null. Use named constraints. Index referencing 
 | `learning_streaks` | user_id FK/PK; nonnegative current_streak/longest_streak with longest >= current; last_learning_date, current_period_id, streak_timezone, version/lock. Derived cache, reconcilable from activity days grouped by period. |
 | `ipa_completions` | Composite PK(user_id, sound_key); user FK ON DELETE CASCADE; CHECK allowlist of the 44 stable IPA sound keys. Row presence means explicitly completed, absence means not completed. No quiz scores, audio or timestamps. Owner-row locking makes repeated mark/unmark operations idempotent and safe with account deletion. See [V12 plan](migrations/0008-ipa-005-completion-status.md). |
 | `saved_vocabulary` | UUID PK; user_id/vocabulary_id FKs; created_at; UNIQUE(user_id, vocabulary_id). |
+| `word_notes` | V13 account notebook: UUID PK; user_id FK ON DELETE CASCADE; normalized_term/term80; ipa160; meanings en/vi/es2000 (at least one nonblank); example600; source_title200/source_url500; license_name120/license_url500; translation_source80; created_at timestamptz. UNIQUE(user_id, normalized_term); first saved sense retained until explicit remove/re-save. See [V13 plan](migrations/0009-reading-002-word-notes.md). |
 | Spring Session tables | Framework-defined session/attribute structure, expiry and principal lookup indexes; use local UUID as principal identity for revocation. Introduce via a separately approved Flyway plan. |
 
 Normalize ownership through user_id, not duplicated email/provider IDs. JSONB is for genuinely variable validated answers/resume payloads, not a replacement for FK relationships. No plaintext provider credentials belong in these tables.
@@ -28,6 +29,7 @@ Normalize ownership through user_id, not duplicated email/provider IDs. JSONB is
 - Progress: unique user/lesson index plus `(user_id, last_accessed_at DESC, id)` for resume lists.
 - Attempts: `(user_id, submitted_at DESC, id)` for history and `(user_id, exercise_id, submitted_at DESC)` when required by the contract.
 - Saved vocabulary: unique user/vocabulary plus `(user_id, created_at DESC, id)` for pagination.
+- Word notes: unique user/normalized-term; `(user_id, created_at DESC, id DESC)` for bounded pagination. Active owner-row locks serialize save/remove with account deletion; no streak credit.
 - Identity: provider/issuer/subject unique lookup and user_id for account deletion. Use exact trusted issuer normalization as defined in [authentication](authentication.md).
 - Every personal service query includes the authenticated local user. For example, lookup by attempt id AND user id; UUID unpredictability is not authorization. Reject forged owner/role fields before persistence. If future child records duplicate ownership, enforce composite parent/owner FKs or derive ownership through the parent, rather than permitting contradictory owners.
 - PostgreSQL row-level security may add defense in depth later; it is not assumed active and cannot replace service checks. A pooled-connection user-context design would require its own reviewed plan.
@@ -51,7 +53,7 @@ Normalize ownership through user_id, not duplicated email/provider IDs. JSONB is
 
 ## Deletion, retention, and migrations
 
-- User deletion cascades to identities, progress, attempts, activity days, streaks, saved vocabulary, and IPA completion flags under the deletion service. Invalidate sessions explicitly; framework session rows do not automatically share a domain FK. Do not cascade from shared lessons/exercises/vocabulary to user history.
+- User deletion cascades to identities, progress, attempts, activity days, streaks, saved vocabulary, IPA completion flags, and word notes under the deletion service. Invalidate sessions explicitly; framework session rows do not automatically share a domain FK. Do not cascade from shared lessons/exercises/vocabulary to user history.
 - Referenced educational content should be archived or retain immutable historical versions; restrict hard deletion while referenced. Translation rows may cascade with their owning content once deletion is allowed.
 - Approved account-deletion policy (2026-10-25): retain learning data for account lifetime; mark the account unavailable immediately; purge after a non-cancellable 30-day pending period. Backups are expected to expire within 30 days and restore procedures must replay deletions; deployment operations must enforce that expectation. Do not retain deleted users' full answers/audio in logs or analytics. Define minimal pseudonymous security-event retention separately before collecting it.
 - IPA recording initially stays in browser memory and is released on stop/navigation. Upload, provider processing, object storage, consent, access control, and deletion TTL are separate approved work.

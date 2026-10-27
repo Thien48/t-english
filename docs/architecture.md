@@ -59,3 +59,7 @@ The dependency-free `node harness/verify.mjs` validates metadata, references, fe
 ## Open decisions
 
 Exact hosting domains/gateway, production session durations, retention policy, full learning-content format, and pronunciation provider/scoring policy remain unresolved. The documents give proposed defaults where needed. Recheck the actual manifests before future version-sensitive work; Boot-managed dependencies should follow the existing Boot version.
+
+## Guest public boundary — 2026-10-26
+
+GUEST-001 adds Next public `/guest` learning routes and a GuestProvider restriction around shared client learning components. The guest shell has no profile/identity and no server profile fetch. Account `/home` server checks and Spring private API rules are unchanged. Readiness is in the feature tracker, not the historical audit above. Details: [guest auth boundary](authentication.md#public-guest-learning--guest-001) and [focused review](reviews/guest-001-security.md).

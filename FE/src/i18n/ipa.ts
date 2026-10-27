@@ -3,6 +3,8 @@ import type { IpaQuizQuestion } from "@/features/ipa/quiz";
 
 // Vietnamese source phrases also serve as keys for catalog teaching content.
 const translations: Record<string, readonly [string, string]> = {
+  "Todo": ["Todo", "Pendiente"],
+  "Done": ["Done", "Hecho"],
   "Video": ["Video", "Vídeo"],
   "Guide": ["Guide", "Guía"],
   "PHÁT ÂM TIẾNG ANH": ["ENGLISH PRONUNCIATION", "PRONUNCIACIÓN INGLESA"],

@@ -1,0 +1,28 @@
+import { test, expect } from "./fixtures";
+import AxeBuilder from "@axe-core/playwright";
+import { listeningLessons } from "@/features/listening/catalog";
+import { listeningCopy } from "@/i18n/listening";
+import { listeningAudioCopy } from "@/i18n/listening-audio";
+for(const locale of ["vi","en","es"] as const)test(`timestamp transcript real playback in ${locale}`,async({page,context},testInfo)=>{
+ const lesson=listeningLessons[locale==="vi"?0:1],l=listeningCopy[locale],t=listeningAudioCopy[locale];
+ if(locale==="vi")await context.addCookies([{name:"e2e_admin",value:"2",url:"http://127.0.0.1:3100"}]);
+ await page.addInitScript(locale=>{localStorage.setItem("tenglish-locale",locale);localStorage.setItem("theme",locale==="vi"?"light":"dark");},locale);
+ await page.goto(locale==="vi"?"/home/listening":"/guest/listening");await page.getByRole("button",{name:`${l.start}: ${lesson.title}`,exact:true}).click();
+ await page.getByRole("button",{name:/^(Vào bài nghe|Continue to listening|Continuar a la escucha)$/}).click();
+ const audio=page.locator("audio");expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
+ await page.getByText(l.transcript,{exact:true}).click();const transcript=page.getByRole("group",{name:t.transcriptSegments,exact:true}),buttons=transcript.getByRole("button");
+ await expect(buttons).toHaveCount(lesson.audio.transcript.length);const segment=lesson.audio.transcript[2];
+ await buttons.nth(2).focus();await buttons.nth(2).press("Enter");
+ await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.currentTime)).toBeGreaterThanOrEqual(segment.start);
+ expect(await audio.evaluate((a:HTMLAudioElement)=>a.currentTime)).toBeLessThan(segment.end);
+ await expect(buttons.nth(2)).toHaveAttribute("aria-current","true");
+ await audio.evaluate((a:HTMLAudioElement,time)=>{a.currentTime=time;},lesson.audio.transcript[3].start+.05);
+ await expect(buttons.nth(3)).toHaveAttribute("aria-current","true");await expect(buttons.nth(2)).not.toHaveAttribute("aria-current");
+ await buttons.nth(1).focus();await buttons.nth(1).press("Space");await expect(buttons.nth(1)).toHaveAttribute("aria-current","true");
+ await expect(page.locator('[data-source-end]')).toHaveAttribute("data-source-end",String(lesson.audio.duration));
+ expect((await new AxeBuilder({page}).include('section[aria-labelledby="listening-lesson-title"]').withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze()).violations).toEqual([]);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await transcript.screenshot({path:testInfo.outputPath("timestamp-transcript.png")});
+ await page.getByRole("button",{name:l.stop,exact:true}).click();await expect(transcript.locator('[aria-current="true"]')).toHaveCount(0);
+ await buttons.nth(0).click();await expect(buttons.nth(0)).toHaveAttribute("aria-current","true");await page.getByRole("button",{name:l.back,exact:true}).click();await expect(page.locator("audio")).toHaveCount(0);
+});
