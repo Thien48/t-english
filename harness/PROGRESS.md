@@ -552,3 +552,66 @@ Completed pre-listening vocabulary per user request:6 words per lesson with EN/V
 ## 2026-10-27 LISTENING-007
 
 Completed two additional human recordings: Goose/Golden Eggs (Joplin James,37.85s,B1 guided) and Horse/Groom (Kristin LeMoine,23.05s,A2 guided), sourced from official LibriVox volume tracks02/10 under documented policy. Catalog now4. Each addition has6 vocabulary previews with human contexts/IPA/EN-VI-ES meanings,8 complete timed transcript segments,5 MCQs+5 gaps and3 dictation excerpts. Original assets unchanged; sources.json contains original/shipped hashes/trims. PASS focused30/full142 units, final asset1, lint/typecheck/normal build and72 real-WAV browser cases (18 new+54 regressions),3 viewports/locales/themes, scoped axe A/AA, Range206 and guest privacy. VI-light Goose vocabulary and ES-dark mobile Horse transcript inspected. No new UI/backend/auth/DB/provider/dependency/storage or commit/push. Physical iOS/Safari, real speakers/screen readers and human auditory editorial alignment not exercised; offline recognition/text ambiguities documented. Fingerprint 042291069e14f8484b6139f5f7bc668681f72413974f944d5e4173fc4df77df9; scoped paths in evidence.
+
+## 2026-10-27 VOCAB-002 — bilingual personal vocabulary cards
+
+- Personal notebook cards now show saved English and Vietnamese meanings together, label IPA, state when data is unavailable, retain the Spanish meaning in ES, and explain that pronunciation uses synthesized English speech. Existing explicit play/stop, speech error handling, save/remove, owner isolation and account sync remain in place. Shared-catalog vocabulary cards are unchanged because their API does not provide IPA; no backend, schema, provider or dependency change.
+- PASS focused8/8 and full145/145 FE units, lint, typecheck, normal build, and12/12 browser cases across desktop/tablet/mobile and EN/VI/ES. Scoped axe A/AA and overflow checks pass; VI mobile, EN desktop and ES mobile screenshots inspected. One default-worker full run timed out on an unrelated IPA localization test; it passed3/3 alone and the bounded-worker full rerun passed. Initial browser selector issues were corrected before final pass.
+- Fingerprints: V1 `54d88aff7e2dd1b851dc35270320073369610f05e1b4af0c10741941469d5f6c`; V2 `ffc9f0614d090d36ddf6a2415a6bccbda767b0409bf4ad79c3d6e520185e5c77`. FE dev server restored on3000 (HTTP200). No commit/push.
+
+## 2026-10-27 READING-003 - compact mobile reading highlights and learner access feedback
+
+- Set highlighted passage words to auto width so mobile reading keeps them compact in sentences. Localized the 403 copy to explain sign-in is present but the account lacks learner access; kept 401 expiry copy and learner-only backend authorization unchanged.
+- PASS lint, typecheck, production build, and 30/30 targeted browser cases across desktop/tablet/mobile and EN/VI/ES, including keyboard focus, no overflow, 401/403, save disabled for forbidden role, learner save/remove and owner isolation. First combined run exposed an overly strict inline-display assertion; accepted inline-block when measured compact, then all cases passed.
+- Security review found no authorization defect: the word-notes API remains USER-only; enrolled admin is a distinct principal and its existing integration test still asserts 403. No backend/schema/auth changes. Evidence fingerprints are recorded in feature_list.json (V1 22e79a2143ed97c1a74f480e41f6f64af2bfb3a2d65d9c9c57d43fb600ea9889; V2 b68e1c75de932ea69613e75a81b9bf682a30114e2fb4ddb22562ae2d82122b42). No commit/push.
+
+## 2026-10-27 ADMIN-002 planning
+
+- User authorized an account-management page and role assignment. Two read-only sub-agent audits confirmed the smallest safe design: one Google-verified `users` identity with mandatory USER and additive ADMIN, migration of the bootstrap admin, admin-only bounded account listing, CSRF role changes, final-admin protection, and target-session revocation. Email remains display/search metadata and cannot create or merge identities.
+- Added pending feature ADMIN-002 and proposed V14 impact/rollout/disposable PostgreSQL/recovery plan at `docs/migrations/0010-admin-002-account-role-management.md`. No product, schema, migration SQL, database, backend, or frontend change has started. `node harness/verify.mjs` and `git diff --check` pass. Awaiting explicit migration and optional existing-local activation approval required by the STRICT repository workflow.
+
+## 2026-10-27 NAV-001 — mutually exclusive account menus
+
+- Lifted authenticated profile-menu state into `LearningShell`; opening Profile, Features, or the mobile lesson sidebar now closes the others. Profile Escape closes and returns focus to the avatar, while outside-click/link closing and guest menu coordination remain intact.
+- PASS focused component tests 2/2, lint, typecheck, production build, and 15/15 targeted Chromium cases across desktop/tablet/mobile. Browser checks cover both menu directions, Escape focus, overflow, direct account controls, and guest navigation regression. Evidence fingerprints: V1 `69967f3d63b539df81134fe445e9b0d70356b5f22ec7078842b6c6828e28ccc3`; V2 `78529d01846177f7a96c8827fdf609c8f7c782b570ab8d395be4d7ecaee9b51d`. FE dev restored on port 3000; no backend/schema/auth change or commit/push.
+
+## 2026-10-27 PREF-001 — styled accessible language picker
+
+- Replaced the browser-native locale select with a compact themed listbox for VI/EN/ES in authenticated, guest, login, and learning headers. It shows the active language, persists locale, closes outside, supports Arrow/Home/End/Enter/Escape with focus return, and coordinates with Features/Profile/mobile navigation so popovers do not overlap. Nested Escape closes only the language list before the guest settings panel.
+- PASS focused component tests 5/5, lint, typecheck, production build, and a final clean 111/111 Chromium regression run across desktop/tablet/mobile, locales, themes, axe checks, focus and overflow. An initial 105/111 browser run exposed one stale IPA accessible-name selector in six projects; the selector was aligned to the existing product label and the full final run passed. Desktop and 390px picker screenshots were visually inspected.
+- Evidence fingerprints: V1 `e28ce28e74c63b2971d056796839de5fe70dbf917ae7cb5d896d2cdcc19a6f68`; V2 `19f41e4248ec66ce8b5ab677c7dc14efb35a279f36bd09d34c8ecc298ceaf647`. No separate aesthetics skill was needed; existing design tokens and shared Preferences component cover the pattern. FE dev restored on port 3000 (HTTP 200); no backend/schema/auth/dependency change or commit/push.
+
+## 2026-10-27 PREF-001 — compact authenticated mobile header refinement
+
+- Kept `T-English` on one line, tightened the mobile header spacing and control sizes, hid the redundant language icon, and displays `VI/EN/ES` in the compact trigger while preserving full localized accessible names and full option labels. Desktop/login/guest-panel labels remain unchanged.
+- PASS focused component tests 5/5, lint, typecheck, production build, and 21/21 account/guest Chromium cases across desktop/tablet/mobile. A forced 320px check proves the logo and all five controls remain in viewport, the listbox fits, keyboard/axe/light-dark guest regressions pass, and there is no horizontal overflow. The 320px screenshot was visually inspected.
+- Current evidence fingerprints supersede the earlier PREF-001 fingerprints: V1 `c088b87ed6cf090076f714a982cbcd1675d2f8691eb088e5f5d9ac9ba9df64bb`; V2 `b7095f84165d8d0f864c2ca3cd2bf0dc53e8dc3d58028159af0628e8ce64bf61`. No backend/auth/schema/dependency change or commit/push.
+
+## 2026-10-28 IPA-004 — reference-style quiz experience
+
+- Redesigned IPA Quiz to match the supplied interaction: question/type/progress header, Exit, highlighted target IPA, large auditory prompt, responsive 2x2/one-column answers, Previous/Check/Next navigation with preserved drafts, answered count, and distinct correct/wrong feedback. Checked answers reveal full IPA plus per-word playback and the relevant sound Guide; missed-question retry and local-only results remain intact.
+- PASS 21/21 focused units, lint, strict typecheck, optimized build, 12/12 combined quiz/localization Chromium cases, and final 6/6 quiz cases across light/dark desktop/tablet/mobile. Scoped Axe and overflow checks pass; initial/feedback screenshots were inspected. The first browser run exposed answer-letter pointer interception; the radio hit area was corrected and all reruns passed.
+- Follow-ups removed the quiz-wide `Đang phát: <answer> / Dừng phát` disclosure and corrected lesson-card Quiz scope: a card such as `/iː/` now keeps all 10/20 questions on `/iː/`, while group Quiz remains group-scoped and the outer Lab quiz alone mixes all eight groups. PASS 23/23 focused units, lint/typecheck/build and 9/9 responsive browser cases; exhaustive engine coverage checks all 44 sounds. Current fingerprint `7d2367cc2a3132844fd1ae684629d33cc3be63b42ecd7dcb4fbca2cfdb50e0ed` at HEAD `4a70b0dd21c260ca869ff4bcfa214db9a63176c1`; no backend/auth/schema/database/dependency change, commit or push.
+
+## 2026-10-28 IPA-001 — clearer sample speech
+
+- Slowed only the lesson-card `Nghe mẫu` synthesis from rate 0.78 to 0.68 and explicitly requested Web Speech volume 1.0, the API maximum. Quiz speech and other audio paths are unchanged; actual loudness still depends on the selected browser voice and device volume.
+- PASS 10/10 focused units, lint, strict typecheck, optimized build and 3/3 dedicated browser cases across desktop/tablet/mobile. An attempted broader combined browser test confirmed the audio values in all projects, then its mobile case hit a pre-existing compact `ES` language-trigger label-content-name mismatch during a later Axe scan; no unrelated header change was made. Fingerprint `c58c25ba586b923ebe12e3cbc6893af48c94f028db45b67795cbeaa0d50cae61`; no backend/schema/dependency/commit/push.
+
+## 2026-10-28 ADMIN-002 compatibility slice — admin personal vocabulary
+
+- The verified bootstrap administrator retains `ROLE_ADMIN` and receives only a vocabulary-scoped authority on a new login, plus an exact Google provider/issuer/subject-backed learner owner ID. Word notes and dictionary lookup use that learner ID; unrelated learner APIs remain denied, email is not used for linking, both account states are rechecked per request, CSRF remains required, and another user cannot read or delete the admin's words.
+- PASS `AdminOidcProtocolTests` 8/8, `WordNotesIntegrationTests` 7 pass/1 PostgreSQL-only skip, full backend verify 97 pass/10 environment-specific skips out of 107, focused FE units 8/8, and 18/18 reading vocabulary browser journeys across desktop/tablet/mobile and VI/EN/ES. Security review: `docs/reviews/admin-002-vocabulary-compatibility-security.md`.
+- Existing admin sessions must log out and sign in again. The backend Docker image was rebuilt and its local service is healthy against the existing PostgreSQL container; no new migration or data reset ran, and live Google was not exercised. The account-management page, persistent additive roles, V14 migration, and remaining ADMIN-002 criteria are still pending; no dependency, commit, push, or external deployment was performed.
+
+## 2026-10-28 VOCAB-002 — remove word-playback stop controls
+
+- Removed visible Stop/Dừng phát/Detener controls from the Reading word dialog, personal word notebook, and vocabulary flashcards. Explicit pronunciation and the disabled Playing status remain; speech still cleans up automatically on completion, navigation, removal and unmount. Listening playback controls were intentionally unchanged.
+- PASS focused units 14/14, lint, strict typecheck, optimized build and 24/24 Chromium journeys across desktop/tablet/mobile and VI/EN/ES, including scoped axe/overflow/keyboard/account-isolation checks. A broader run passed 145/146 units; the sole failure is an unrelated existing login-panel test that still expects the native language combobox replaced by PREF-001.
+- Current fingerprint `1b1a90551db5c504b25d121e495862f72fd4fcbaed914b520af157bade7a6697` over eight scoped source/test paths at HEAD `4a70b0dd21c260ca869ff4bcfa214db9a63176c1`. No backend, auth, schema, database, dependency, commit, push or external deployment change.
+
+## 2026-10-28 PROGRESS-004 — retire legacy UUID vocabulary UI
+
+- Removed the technical SavedVocabularyPanel, UUID form, duplicate legacy list/error states, related copy/CSS and obsolete unit test. `/home/vocabulary` now renders only the Reading personal WordNotebook; the owner-scoped backend API/schema remain unchanged and are no longer requested by this page.
+- PASS 14/14 focused notebook/flashcard units, typecheck, lint, optimized build and final 27/27 Chromium journeys across desktop/tablet/mobile. Tests cover VI/EN/ES notebook-only rendering, zero legacy API requests, reading save/remove, account switch, flashcards, keyboard, axe and overflow. First browser run exposed three expected stale assertions for the removed sample word; the full rerun passed after deleting them.
+- Current fingerprint `5ff5b85bbd91842a6eee546b5b889092a05d4573a79dc8b2d5367301160ac35d` at HEAD `4a70b0dd21c260ca869ff4bcfa214db9a63176c1`. No backend, auth, schema, database, dependency, commit, push or external deployment change.

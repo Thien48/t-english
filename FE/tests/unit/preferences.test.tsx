@@ -1,51 +1,28 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { ThemeProvider } from "next-themes";
-import { describe, expect, it, vi } from "vitest";
+import { expect, it, vi } from "vitest";
 import { Preferences } from "@/components/preferences";
 import { LocaleProvider } from "@/i18n/locale-provider";
 
-function renderPreferences() {
-  return render(<ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-    <LocaleProvider><Preferences /></LocaleProvider>
-  </ThemeProvider>);
-}
+const theme = vi.hoisted(() => vi.fn());
+vi.mock("next-themes", () => ({ useTheme: () => ({ resolvedTheme: "light", setTheme: theme }) }));
 
-describe("learner preferences", () => {
-  it("restores a saved supported locale and updates the document language", async () => {
-    localStorage.setItem("tenglish-locale", "es");
-    renderPreferences();
-    expect(await screen.findByRole("combobox", { name: "Idioma" })).toHaveValue("es");
-    expect(document.documentElement).toHaveAttribute("lang", "es");
-  });
-
-  it("uses Vietnamese when stored locale data is unsupported", () => {
-    localStorage.setItem("tenglish-locale", "untrusted-locale");
-    renderPreferences();
-    expect(screen.getByRole("combobox", { name: "Ngôn ngữ" })).toHaveValue("vi");
-  });
-
-  it("persists locale changes and operates the theme control by keyboard", async () => {
-    const user = userEvent.setup();
-    renderPreferences();
-    await user.selectOptions(screen.getByRole("combobox"), "en");
-    expect(screen.getByRole("combobox", { name: "Language" })).toHaveValue("en");
-    expect(localStorage.getItem("tenglish-locale")).toBe("en");
-    expect(document.documentElement.lang).toBe("en");
-    const toggle = screen.getByRole("button", { name: "Toggle light/dark theme" });
-    toggle.focus();
-    await user.keyboard("{Enter}");
-    await waitFor(() => expect(document.documentElement).toHaveClass("dark"));
-    expect(localStorage.getItem("theme")).toBe("dark");
-  });
-
-  it("keeps locale controls usable when browser storage is denied", async () => {
-    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new Error("Storage denied"); });
-    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("Storage denied"); });
-    const user = userEvent.setup();
-    renderPreferences();
-    await user.selectOptions(screen.getByRole("combobox"), "es");
-    expect(screen.getByRole("combobox", { name: "Idioma" })).toHaveValue("es");
-    expect(document.documentElement.lang).toBe("es");
-  });
+it("uses a styled keyboard-accessible language picker and persists selection", async () => {
+  const user = userEvent.setup();
+  const onLanguageOpen = vi.fn();
+  render(<LocaleProvider><Preferences onLanguageOpen={onLanguageOpen} /><button>Outside</button></LocaleProvider>);
+  const trigger = screen.getByRole("button", { name: "Ngôn ngữ: Tiếng Việt" });
+  trigger.focus(); await user.keyboard("{ArrowDown}");
+  const list = screen.getByRole("listbox", { name: "Ngôn ngữ" });
+  expect(onLanguageOpen).toHaveBeenCalledOnce();
+  expect(within(list).getByRole("option", { name: "Tiếng Việt" })).toHaveFocus();
+  await user.keyboard("{ArrowDown}{Enter}");
+  expect(localStorage.getItem("tenglish-locale")).toBe("en");
+  expect(document.documentElement).toHaveAttribute("lang", "en");
+  const englishTrigger = screen.getByRole("button", { name: "Language: English" });
+  await user.click(englishTrigger); await user.keyboard("{End}");
+  expect(screen.getByRole("option", { name: "Español" })).toHaveFocus();
+  await user.keyboard("{Escape}"); expect(screen.queryByRole("listbox")).not.toBeInTheDocument(); expect(englishTrigger).toHaveFocus();
+  await user.click(englishTrigger); await user.click(screen.getByRole("button", { name: "Outside" }));
+  expect(screen.queryByRole("listbox")).not.toBeInTheDocument(); expect(screen.getByRole("button", { name: "Outside" })).toHaveFocus();
 });

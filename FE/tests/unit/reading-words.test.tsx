@@ -55,6 +55,7 @@ it("opens authored word without external lookup, plays once, saves with CSRF, re
   expect(requests.some(request => request.url.startsWith("/api/v1/dictionary"))).toBe(false);
   await user.click(within(dialog).getByRole("button", { name: "Nghe phát âm" }));
   expect(speechSynthesis.speak).toHaveBeenCalledTimes(1); expect(within(dialog).getByRole("button", { name: "Đang phát…" })).toBeDisabled();
+  expect(within(dialog).queryByRole("button", { name: "Dừng phát" })).not.toBeInTheDocument();
   const save = within(dialog).getByRole("button", { name: "Lưu vào từ vựng của tôi" }); await waitFor(() => expect(save).toBeEnabled()); await user.click(save);
   expect(await within(dialog).findByText("Đã lưu theo tài khoản")).toBeVisible();
   const post = requests.find(request => request.init?.method === "POST")!;
@@ -82,19 +83,70 @@ it("keeps save failures honest and lets a bounded passage selection or manual lo
 });
 
 it("reviews account notes with IPA/speech and removes only after server confirmation", async () => {
-  notes = [{ ...authoredWord("usually", readingLessons[0])!, id: "note-1", createdAt: "2026-10-25T00:00:00Z" }];
+  const word = authoredWord("usually", readingLessons[0])!;
+  notes = [{ ...word, id: "note-1", createdAt: "2026-10-25T00:00:00Z" }];
+  localStorage.setItem("tenglish-locale", "en");
   const user = userEvent.setup(); render(<LocaleProvider><WordNotebook /></LocaleProvider>);
-  expect(await screen.findByRole("heading", { name: "usually" })).toBeVisible(); expect(screen.getByText("/ˈjuːʒuəli/")).toBeVisible();
-  await user.click(screen.getByRole("button", { name: "Bỏ lưu từ này" }));
+  const card = await screen.findByRole("article");
+  expect(within(card).getByRole("heading", { name: "usually" })).toBeVisible();
+  expect(within(card).getByText("IPA:")).toBeVisible(); expect(within(card).getByText("/ˈjuːʒuəli/")).toBeVisible();
+  expect(within(card).getByText("English meaning")).toBeVisible(); expect(within(card).getByText(word.meaningEn, { exact: true })).toHaveAttribute("lang", "en");
+  expect(within(card).getByText("Vietnamese meaning")).toBeVisible(); expect(within(card).getByText(word.meaningVi, { exact: true })).toHaveAttribute("lang", "vi");
+  await user.click(within(card).getByRole("button", { name: "Hear pronunciation" }));
+  expect(speechSynthesis.speak).toHaveBeenCalledTimes(1); expect(within(card).getByRole("button", { name: "Hear pronunciation" })).toBeDisabled();
+  expect(screen.queryByRole("button", { name: "Stop" })).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Remove from my vocabulary" }));
   await waitFor(() => expect(screen.queryByRole("heading", { name: "usually" })).not.toBeInTheDocument());
+  expect(speechSynthesis.cancel).toHaveBeenCalledTimes(1);
   expect(requests.filter(request => request.init?.method === "DELETE")).toHaveLength(1);
 });
 
-it("labels a saved fallback meaning in its actual language when a translation is missing", async () => {
+it("labels missing English and Vietnamese saved meanings honestly", async () => {
   const word = authoredWord("usually", readingLessons[0])!;
-  notes = [{ ...word, meaningEn: "", meaningEs: "", id: "note-1", createdAt: "2026-10-25T00:00:00Z" }];
+  notes = [
+    { ...word, ipa: "", meaningEn: "", meaningEs: "", id: "note-en-missing", createdAt: "2026-10-25T00:00:00Z" },
+    { ...word, meaningVi: "", id: "note-vi-missing", createdAt: "2026-10-25T00:00:00Z" },
+  ];
   localStorage.setItem("tenglish-locale", "en");
   render(<LocaleProvider><WordNotebook /></LocaleProvider>);
-  expect(await screen.findByText("thường")).toHaveAttribute("lang", "vi");
-  expect(screen.getByText("Meaning in another language (translation unavailable)")).toBeVisible();
+  const cards = await screen.findAllByRole("article");
+  expect(within(cards[0]).getByText("IPA is not available for this entry.")).toBeVisible();
+  expect(within(cards[0]).getByText("English meaning unavailable.")).toBeVisible();
+  expect(within(cards[0]).getByText("thường")).toHaveAttribute("lang", "vi");
+  expect(within(cards[1]).getByText(word.meaningEn, { exact: true })).toHaveAttribute("lang", "en");
+  expect(within(cards[1]).getByText("Vietnamese meaning unavailable.")).toBeVisible();
+});
+
+it("keeps the saved Spanish meaning alongside English and Vietnamese in Spanish", async () => {
+  const word = authoredWord("usually", readingLessons[0])!;
+  notes = [{ ...word, id: "note-1", createdAt: "2026-10-25T00:00:00Z" }];
+  localStorage.setItem("tenglish-locale", "es");
+  render(<LocaleProvider><WordNotebook /></LocaleProvider>);
+  const card = await screen.findByRole("article");
+  expect(within(card).getByText("Significado en inglés")).toBeVisible();
+  expect(within(card).getByText(word.meaningEn, { exact: true })).toHaveAttribute("lang", "en");
+  expect(within(card).getByText("Significado en vietnamita")).toBeVisible();
+  expect(within(card).getByText(word.meaningVi, { exact: true })).toHaveAttribute("lang", "vi");
+  expect(within(card).getByText("Significado en español")).toBeVisible();
+  expect(within(card).getByText(word.meaningEs, { exact: true })).toHaveAttribute("lang", "es");
+});
+
+it("stops saved-word speech when the notebook unmounts", async () => {
+  const word = authoredWord("usually", readingLessons[0])!;
+  notes = [{ ...word, id: "note-1", createdAt: "2026-10-25T00:00:00Z" }];
+  localStorage.setItem("tenglish-locale", "en");
+  const user = userEvent.setup(); const view = render(<LocaleProvider><WordNotebook /></LocaleProvider>);
+  const card = await screen.findByRole("article"); await user.click(within(card).getByRole("button", { name: "Hear pronunciation" }));
+  expect(speechSynthesis.speak).toHaveBeenCalledTimes(1);
+  view.unmount(); expect(speechSynthesis.cancel).toHaveBeenCalledTimes(1);
+});
+
+it("announces a saved-word pronunciation error", async () => {
+  const word = authoredWord("usually", readingLessons[0])!;
+  notes = [{ ...word, id: "note-1", createdAt: "2026-10-25T00:00:00Z" }];
+  localStorage.setItem("tenglish-locale", "en");
+  vi.stubGlobal("speechSynthesis", { cancel: vi.fn(), speak: vi.fn(() => { throw new Error("audio unavailable"); }) });
+  const user = userEvent.setup(); render(<LocaleProvider><WordNotebook /></LocaleProvider>);
+  await user.click(within(await screen.findByRole("article")).getByRole("button", { name: "Hear pronunciation" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent("Pronunciation could not be played in this browser.");
 });

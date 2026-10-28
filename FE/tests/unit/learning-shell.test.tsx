@@ -27,4 +27,21 @@ describe("LearningShell", () => {
     expect(screen.getByRole("link", { name: /Hồ sơ/ })).toHaveAttribute("href", "/home/profile");
     expect(screen.getByRole("button", { name: "Đăng xuất" })).toBeVisible();
   });
+
+  it("keeps account and navigation menus mutually exclusive", async () => {
+    const user = userEvent.setup();
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const { container } = render(<ThemeProvider attribute="class"><QueryClientProvider client={client}><LocaleProvider>
+      <LearningShell profile={profile}><h1>Trang chủ</h1></LearningShell>
+    </LocaleProvider></QueryClientProvider></ThemeProvider>);
+    const profileTrigger = screen.getByRole("button", { name: "Mở menu tài khoản" });
+    const navigationTrigger = screen.getByRole("button", { name: "Mở điều hướng học tập" });
+    const sidebar = container.querySelector(".learning-sidebar")!;
+
+    await user.click(profileTrigger); expect(screen.getByText("learner@example.test")).toBeVisible();
+    await user.click(navigationTrigger); expect(screen.queryByText("learner@example.test")).not.toBeInTheDocument(); expect(sidebar).toHaveClass("open");
+    await user.click(profileTrigger); expect(sidebar).not.toHaveClass("open"); expect(screen.getByText("learner@example.test")).toBeVisible();
+    await user.keyboard("{Escape}"); expect(screen.queryByText("learner@example.test")).not.toBeInTheDocument(); expect(profileTrigger).toHaveFocus();
+    await user.click(profileTrigger); await user.click(screen.getByRole("heading", { name: "Trang chủ" })); expect(screen.queryByText("learner@example.test")).not.toBeInTheDocument();
+  });
 });

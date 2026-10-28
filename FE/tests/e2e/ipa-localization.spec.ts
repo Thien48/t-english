@@ -1,5 +1,6 @@
 import { test, expect } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
+import { chooseLocale } from "./preferences-helpers";
 
 const vietnamese = /[đĐăĂơƠưƯ\u1ea0-\u1ef9]/;
 for (const theme of ["light", "dark"]) {
@@ -8,8 +9,7 @@ for (const theme of ["light", "dark"]) {
     await page.addInitScript(theme => localStorage.setItem("theme", theme), theme);
     await page.goto("/home/ipa");
     await expect(page.locator("html")).toHaveClass(new RegExp(theme));
-    const language = page.getByRole("combobox").first();
-    await language.selectOption("en");
+    await chooseLocale(page, "en");
     const features = page.getByRole("button", { name: "Features", exact: true });
     if (await features.isVisible()) {
       await features.click();
@@ -41,7 +41,7 @@ for (const theme of ["light", "dark"]) {
     await expect(page.getByRole("tab", { name: /Monophthongs.*0\/12 done/ })).toBeVisible();
     await expect(card.locator(".ipa-lesson-top")).toContainText("Todo");
     const guide = card.getByRole("button", { name: "Guide for /iː/" });
-    const listen = card.getByRole("button", { name: "Listen to examples" });
+    const listen = card.getByRole("button", { name: "Listen (/iː/)", exact: true });
     const g = (await guide.boundingBox())!, l = (await listen.boundingBox())!;
     expect(Math.abs(g.y - l.y)).toBeLessThan(2);
     expect(l.x).toBeGreaterThan(g.x + g.width);
@@ -60,13 +60,13 @@ for (const theme of ["light", "dark"]) {
     await expect(dialog.getByRole("button", { name: "Start recording" })).toBeVisible();
     expect(await dialog.innerText()).not.toMatch(vietnamese);
     await page.getByRole("button", { name: "Close practice" }).click();
-    await language.selectOption("es");
+    await chooseLocale(page, "es");
     await expect(card.getByRole("button", { name: "Practicar", exact: true })).toBeVisible();
     await card.getByRole("button", { name: "Guía de /iː/" }).click();
     await expect(dialog).toHaveAccessibleName("Guía del sonido /iː/");
     expect(await dialog.innerText()).not.toMatch(vietnamese);
     await page.getByRole("button", { name: "Cerrar guía" }).click();
-    await language.selectOption("en");
+    await chooseLocale(page, "en");
     await page.reload();
     await expect(card.getByRole("button", { name: "Practice", exact: true })).toBeVisible();
     await page.getByRole("tab", { name: /Fricatives/ }).click();
@@ -81,12 +81,12 @@ for (const theme of ["light", "dark"]) {
       await page.getByRole("radio").first().check();
       await page.getByRole("button", { name: "Check answer" }).click();
       expect(await page.locator(".ipa-quiz-shell").innerText()).not.toMatch(vietnamese);
-      await page.getByRole("button", { name: index === 9 ? "See results" : "Next question" }).click();
+      await page.getByRole("button", { name: index === 9 ? "See results" : "Next", exact: true }).click();
     }
     await expect(page.getByText("QUIZ RESULTS", { exact: true })).toBeVisible();
     expect(await page.locator(".ipa-quiz-shell").innerText()).not.toMatch(vietnamese);
     await page.getByRole("button", { name: "Back to IPA Lab" }).click();
-    await language.selectOption("vi");
+    await chooseLocale(page, "vi");
     await expect(page.getByRole("button", { name: "Làm bài quiz" })).toBeVisible();
   });
 }

@@ -2,6 +2,7 @@ import { test, expect } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
 import { teleprompterCopy } from "@/i18n/teleprompter";
 import { TELEPROMPTER_LIMIT, teleprompterSamples } from "@/features/teleprompter/catalog";
+import { chooseLocale } from "./preferences-helpers";
 
 test("teleprompter remains protected", async ({ page }) => {
   await page.goto("/home/teleprompter"); await expect(page).toHaveURL(/\/login$/);
@@ -72,7 +73,7 @@ test("custom text stays plain and temporary, with empty/short states and draft s
   await panel.getByRole("combobox", { name: "Chọn văn bản" }).selectOption(teleprompterSamples[1].id);
   await panel.getByRole("combobox", { name: "Chọn văn bản" }).selectOption("custom");
   await expect(editor).toHaveValue(text);
-  await page.getByRole("combobox").first().selectOption("en");
+  await chooseLocale(page, "en");
   await expect(panel.getByRole("textbox", { name: "English script" })).toHaveValue(text);
   expect(await page.evaluate(text => Object.values(localStorage).every(value => !String(value).includes(text)), text)).toBe(true);
   await page.locator(".learning-logo").click();

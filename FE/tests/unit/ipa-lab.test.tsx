@@ -124,7 +124,7 @@ describe("authenticated IPA course", () => {
     render(<LocaleProvider><IpaLab /></LocaleProvider>);
     await user.click(screen.getByRole("tab", { name: /Fricatives/ }));
     await user.click(screen.getByRole("button", { name: "Quiz nhóm" }));
-    expect(screen.getByRole("checkbox", { name: /Nhận diện âm/ })).toBeChecked();
+    expect(screen.getByRole("checkbox", { name: /Nghe và nhận diện/ })).toBeChecked();
     expect(screen.getByRole("checkbox", { name: /Odd One Out/ })).toBeChecked();
     expect(screen.getByRole("radio", { name: "10" })).toBeChecked();
     expect(screen.getByRole("radio", { name: "20" })).not.toBeChecked();
@@ -133,19 +133,19 @@ describe("authenticated IPA course", () => {
     for (let index = 0; index < 10; index++) {
       const prompt = screen.getByRole("heading", { level: 1 }).textContent!;
       const symbol = prompt.match(/\/[^/]+\//)![0];
-      const identification = prompt.startsWith("Từ nào");
+      const identification = prompt.startsWith("Bạn nghe");
       const options = screen.getAllByRole("radio").map(input => quizLexicon.find(word => `Chọn ${word.word}` === input.getAttribute("aria-label"))!);
       const correct = options.find(option => containsSound(option, symbol) === identification)!;
       const chosen = index < 4 ? options.find(option => option.word !== correct.word)! : correct;
       await user.click(screen.getByRole("radio", { name: `Chọn ${chosen.word}` }));
-      if (index === 0) {
-        await user.click(screen.getByRole("button", { name: `Nghe phát âm từ ${correct.word}` }));
+      if (index === 0 && identification) {
+        await user.click(screen.getByRole("button", { name: "Nghe câu hỏi" }));
         expect(speak.mock.calls[0][0].text).toBe(correct.word);
       }
       await user.click(screen.getByRole("button", { name: "Kiểm tra đáp án" }));
       expect(screen.getByRole("radio", { name: `Chọn ${chosen.word} ${chosen.transcription}` })).toBeDisabled();
-      if (index === 0) expect(screen.getByRole("status")).toHaveTextContent("Đáp án đúng");
-      await user.click(screen.getByRole("button", { name: index === 9 ? "Xem kết quả" : "Câu tiếp theo" }));
+      if (index === 0) expect(screen.getByRole("status")).toHaveTextContent("Chưa chính xác");
+      await user.click(screen.getByRole("button", { name: index === 9 ? "Xem kết quả" : "Câu sau" }));
     }
 
     expect(screen.getByRole("heading", { name: "Bạn đang tiến bộ" })).toBeVisible();
@@ -155,11 +155,22 @@ describe("authenticated IPA course", () => {
     expect(screen.getByRole("tab", { name: /Fricatives/ })).toHaveAttribute("aria-selected", "true");
   });
 
+  it("starts each lesson-card quiz with only that sound as the target", async () => {
+    const user = userEvent.setup();
+    render(<LocaleProvider><IpaLab /></LocaleProvider>);
+    const card = screen.getByText("/iː/", { selector: "strong" }).closest("article");
+    expect(card).not.toBeNull();
+    await user.click(within(card!).getByRole("button", { name: "Quiz âm /iː/" }));
+    expect(screen.getByText("Tập trung vào âm /iː/.")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Bắt đầu" }));
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("/iː/");
+  });
+
   it("allows one or both question types and prevents an empty selection", async () => {
     const user = userEvent.setup();
     render(<LocaleProvider><IpaLab /></LocaleProvider>);
     await user.click(screen.getByRole("button", { name: "Làm bài quiz" }));
-    const minimalPair = screen.getByRole("checkbox", { name: /Nhận diện âm/ });
+    const minimalPair = screen.getByRole("checkbox", { name: /Nghe và nhận diện/ });
     const oddOneOut = screen.getByRole("checkbox", { name: /Odd One Out/ });
     await user.click(minimalPair);
     expect(oddOneOut).toBeChecked();
@@ -169,7 +180,7 @@ describe("authenticated IPA course", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Chọn ít nhất một loại câu hỏi.");
     await user.click(minimalPair);
     await user.click(screen.getByRole("button", { name: "Bắt đầu" }));
-    expect(screen.getByRole("heading", { name: /Từ nào chứa âm/ })).toBeVisible();
+    expect(screen.getByRole("heading", { name: /Bạn nghe thấy từ nào/ })).toBeVisible();
   });
 
   it("reads the three examples with browser speech synthesis", async () => {
@@ -182,5 +193,7 @@ describe("authenticated IPA course", () => {
     await user.click(within(card!).getByRole("button", { name: /^Nghe mẫu/ }));
     expect(speak).toHaveBeenCalledOnce();
     expect(speak.mock.calls[0][0].text).toBe("see, green, tea");
+    expect(speak.mock.calls[0][0].rate).toBe(0.68);
+    expect(speak.mock.calls[0][0].volume).toBe(1);
   });
 });

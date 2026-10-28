@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "./fixtures";
+import { chooseLocale } from "./preferences-helpers";
 
 test("root sends a new visitor directly to login", async ({ page }) => {
   await page.goto("/");
@@ -53,12 +54,11 @@ test("login is keyboard accessible and starts Google authorization", async ({ pa
 
 test("login remains accessible in every supported locale", async ({ page }) => {
   await page.goto("/login");
-  const language = page.getByRole("combobox");
-  await language.selectOption("en");
+  await chooseLocale(page, "en");
   await expect(page.getByRole("link", { name: "Continue with Google" })).toBeVisible();
-  await language.selectOption("es");
+  await chooseLocale(page, "es");
   await expect(page.getByRole("link", { name: "Continuar con Google" })).toBeVisible();
-  await language.selectOption("vi");
+  await chooseLocale(page, "vi");
   await expect(page.getByRole("link", { name: "Tiếp tục với Google" })).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });

@@ -6,6 +6,7 @@ import type { WordNote } from "@/features/vocabulary/word-notes-api";
 const words: WordNote[] = ["usually", "shelf"].map((term, i) => ({ term, id: `00000000-0000-0000-0000-00000000090${i}`, ipa: "/test/", meaningEn: `English ${term}`, meaningVi: `Nghĩa ${term}`, meaningEs: `Español ${term}`, example: `An example of ${term}.`, sourceTitle: "", sourceUrl: "", licenseName: "", licenseUrl: "", translationSource: "authored", createdAt: "2026-10-25T00:00:00Z" }));
 for (const locale of ["vi", "en", "es"] as const) test(`flashcard reveal, repeat, finish and private session in ${locale}`, async ({ page, context }, testInfo) => {
   const t = wordReviewCopy[locale], w = readingWordCopy[locale]; const writes: string[] = [];
+  const stopLabel = locale === "vi" ? "Dừng phát" : locale === "en" ? "Stop" : "Detener";
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   await page.addInitScript(locale => {
     localStorage.setItem("tenglish-locale", locale); localStorage.setItem("theme", locale === "vi" ? "light" : "dark");
@@ -25,7 +26,7 @@ for (const locale of ["vi", "en", "es"] as const) test(`flashcard reveal, repeat
   await expect(dialog.getByRole("heading", { name: "usually", exact: true })).toBeVisible();
   await expect(dialog.getByText(`${locale === "vi" ? "Nghĩa" : locale === "en" ? "English" : "Español"} usually`, { exact: true })).toHaveCount(0);
   await dialog.getByRole("button", { name: w.play, exact: true }).click(); await expect(dialog.getByRole("button", { name: w.playing, exact: true })).toBeDisabled();
-  await dialog.getByRole("button", { name: w.stop, exact: true }).click();
+  await expect(dialog.getByRole("button", { name: stopLabel, exact: true })).toHaveCount(0);
   await dialog.getByRole("button", { name: t.reveal }).click(); await expect(dialog.getByRole("region", { name: w.meaning })).toBeFocused();
   const violations = (await new AxeBuilder({ page }).include("dialog").withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations; expect(violations).toEqual([]);
   await page.screenshot({ path: testInfo.outputPath("word-review.png") });

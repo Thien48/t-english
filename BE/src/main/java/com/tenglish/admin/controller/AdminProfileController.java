@@ -4,6 +4,7 @@ import com.tenglish.account.api.UserProfileResponse;
 import com.tenglish.account.service.AccountProfileService;
 import com.tenglish.account.service.ProfileUpdateException;
 import com.tenglish.admin.service.AdminPrincipal;
+import com.tenglish.admin.service.AdminLearnerPrincipal;
 import com.tenglish.account.service.LocalUserPrincipal;
 import java.util.Map;
 import java.util.Set;
@@ -33,6 +34,11 @@ public class AdminProfileController {
     @GetMapping("/me")
     ResponseEntity<UserProfileResponse> me(Authentication authentication) {
         Object principal = authentication.getPrincipal();
+        if (principal instanceof AdminLearnerPrincipal admin) {
+            var learner = profiles.get(admin.userId());
+            return profile(new UserProfileResponse(admin.userId(), admin.email(), admin.displayName(), "ADMIN",
+                    learner.avatarUrl(), learner.preferredLanguage(), learner.timezone()));
+        }
         if (principal instanceof AdminPrincipal admin) {
             return profile(new UserProfileResponse(admin.id(), admin.email(), admin.displayName(), "ADMIN", null, null, null));
         }

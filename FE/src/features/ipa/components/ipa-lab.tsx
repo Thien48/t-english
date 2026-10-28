@@ -56,7 +56,8 @@ export function IpaLab() {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(sound.examples.join(", "));
     utterance.lang = "en-GB";
-    utterance.rate = 0.78;
+    utterance.rate = 0.68;
+    utterance.volume = 1;
     window.speechSynthesis.speak(utterance);
   }
 
@@ -113,7 +114,7 @@ export function IpaLab() {
           <div className="ipa-card-actions">
             <button type="button" onClick={() => setVideoLesson(sound)} aria-label={text("Xem video cho âm {sound}", { sound: sound.symbol })}><Play size={15} />{text("Video")}</button>
             <button type="button" onClick={() => setPracticeLesson(sound)} aria-haspopup="dialog"><Mic2 size={15} />{text("Luyện tập")}</button>
-            <button type="button" onClick={() => startQuiz(activeGroup)}><Brain size={15} /> Quiz</button>
+            <button type="button" onClick={() => startQuiz({ kind: "sound", soundKey: sound.key })} aria-label={text("Quiz âm {sound}", { sound: sound.symbol })}><Brain size={15} /> Quiz</button>
           </div>
           <div className={styles.secondary}>
           <button className="ipa-guide-button" type="button" onClick={() => setGuideLesson(sound)} aria-label={text("Guide cho âm {sound}", { sound: sound.symbol })} aria-haspopup="dialog"><BookOpen size={15} aria-hidden="true" />{text("Guide")}</button>

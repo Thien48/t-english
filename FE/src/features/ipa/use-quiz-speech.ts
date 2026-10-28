@@ -37,7 +37,7 @@ export function useQuizSpeech() {
       utterance.onerror = () => finish(true);
       setPlayingWord(word);
       // Some browser voices neither start nor report an error. A word must not
-      // leave controls stuck indefinitely; Stop remains available during the wait.
+      // leave controls stuck indefinitely; navigation and a new playback still cancel it.
       timer.current = window.setTimeout(() => finish(true), 12_000);
       window.speechSynthesis.speak(utterance);
     } catch { cancelActive(); setPlayingWord(undefined); setAudioError(true); }

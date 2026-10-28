@@ -5,6 +5,7 @@ import { Bookmark, Check, Volume2, X } from "lucide-react";
 import { useGuest } from "@/features/guest/guest-context";
 import { guestCopy } from "@/i18n/guest";
 import { useLocale } from "@/i18n/locale-provider";
+import { readingAccessCopy } from "@/i18n/reading-access";
 import { readingWordCopy } from "@/i18n/reading-words";
 import { useQuizSpeech } from "@/features/ipa/use-quiz-speech";
 import { authoredWord } from "../word-entries";
@@ -13,7 +14,7 @@ import { listWordNotes, lookupWord, removeWordNote, saveWordNote, safeWordSource
 import styles from "./reading-word-dialog.module.css";
 
 export function ReadingWordDialog({ term, lesson, onClose }: { term: string; lesson: ReadingLesson; onClose: () => void }) {
-  const { locale } = useLocale(); const t = readingWordCopy[locale]; const guest = useGuest(); const g = guestCopy[locale];
+  const { locale } = useLocale(); const t = readingWordCopy[locale]; const access = readingAccessCopy[locale]; const guest = useGuest(); const g = guestCopy[locale];
   const id = useId(); const dialog = useRef<HTMLDialogElement>(null); const close = useRef<HTMLButtonElement>(null);
   const mounted = useRef(false); const busyRef = useRef(false);
   const [entry, setEntry] = useState<DictionaryEntry>();
@@ -63,7 +64,7 @@ export function ReadingWordDialog({ term, lesson, onClose }: { term: string; les
     {lookupStatus === "guest" && <p>{g.unknown} <Link href="/login" prefetch={false}>{g.login}</Link></p>}
     {entry && <>
       <p className={styles.ipa}>{entry.ipa || t.noIpa}</p>
-      <div className={styles.audio}><button type="button" disabled={!!speech.playingWord} onClick={() => speech.speak(entry.term)}><Volume2 size={17} aria-hidden="true" />{speech.playingWord ? t.playing : t.play}</button>{speech.playingWord && <button type="button" onClick={speech.stop}>{t.stop}</button>}</div>
+      <div className={styles.audio}><button type="button" disabled={!!speech.playingWord} onClick={() => speech.speak(entry.term)}><Volume2 size={17} aria-hidden="true" />{speech.playingWord ? t.playing : t.play}</button></div>
       <p className={styles.hint}>{t.voice}</p>{speech.audioError && <p role="alert">{t.audioError}</p>}
       <h3>{meaning ? t.meaning : t.englishFallback}</h3><p className={styles.meaning} lang={meaning ? locale : fallbackLocale}>{meaning || fallback}</p>
       {entry.example && <><h3>{t.example}</h3><p lang="en">{entry.example}</p></>}
@@ -75,7 +76,8 @@ export function ReadingWordDialog({ term, lesson, onClose }: { term: string; les
     </>}
     {status === "loading" && <p role="status">{t.load}</p>}
     {status === "error" && <div role="alert"><p>{t.loadError}</p><button type="button" onClick={() => setAttempt(value => value + 1)}>{t.retry}</button></div>}
-    {(status === "expired" || status === "forbidden") && <p role="alert">{t[status]} {status === "expired" && <Link href="/login" prefetch={false}>{t.login}</Link>}</p>}
+    {status === "expired" && <p role="alert">{t.expired} <Link href="/login" prefetch={false}>{t.login}</Link></p>}
+    {status === "forbidden" && <p role="alert">{access.learnerRequired}</p>}
     {actionError && <p role="alert">{t.actionError}</p>}
     {!guest && !authoredWord(term, lesson) && <p className={styles.hint}>{t.privacy}</p>}
   </dialog>;

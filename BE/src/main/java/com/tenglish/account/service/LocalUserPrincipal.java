@@ -5,7 +5,7 @@ import java.security.Principal;
 import java.util.Set;
 import java.util.UUID;
 
-public record LocalUserPrincipal(UUID userId, Set<ApplicationRole> roles) implements Principal, Serializable {
+public record LocalUserPrincipal(UUID userId, Set<ApplicationRole> roles) implements LearningOwnerPrincipal, Serializable {
     public LocalUserPrincipal {
         roles = Set.copyOf(roles);
     }

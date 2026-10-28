@@ -16,17 +16,17 @@ import { useLocale } from "@/i18n/locale-provider";
 
 type ShellProps = ({ guest: true; profile?: never } | { guest?: false; profile: AdminProfile }) & { children: React.ReactNode };
 export function LearningShell({ profile, children, guest = false }: ShellProps) {
-  const pathname = usePathname(); const [mobileOpen, setMobileOpen] = useState(false); const [featuresOpen, setFeaturesOpen] = useState(false);
+  const pathname = usePathname(); const [mobileOpen, setMobileOpen] = useState(false); const [featuresOpen, setFeaturesOpen] = useState(false); const [profileOpen, setProfileOpen] = useState(false);
   const { t, locale } = useLocale(); const g = guestCopy[locale]; const base = guest ? "/guest" : "/home";
   return <div className="learning-app">
     <header className="learning-header">
       <Link href={base} className="learning-logo"><span>T</span><strong>T-English</strong></Link>
       <nav className="header-nav" aria-label={t.learningAccountNav}>
-        <div className="features-menu"><button type="button" onClick={() => setFeaturesOpen(value => !value)} aria-expanded={featuresOpen}><Grid2X2 size={17} />{t.learningFeatures}<ChevronDown size={14} /></button>
+        <div className="features-menu"><button type="button" onClick={() => { setMobileOpen(false); setProfileOpen(false); setFeaturesOpen(value => !value); }} aria-expanded={featuresOpen}><Grid2X2 size={17} />{t.learningFeatures}<ChevronDown size={14} /></button>
           {featuresOpen && <div className="features-popover">{featureGroups.map(group => <div key={group.title === "Kỹ năng" ? t.learningSkills : t.learningTools}><strong>{group.title === "Kỹ năng" ? t.learningSkills : t.learningTools}</strong>{group.items.filter(item => !guest || item.available).map(item => <Link key={item.slug} href={`${base}/${item.slug}`} onClick={() => setFeaturesOpen(false)}><item.icon size={16} />{item.slug === "course" ? t.learningCourse : item.label}</Link>)}</div>)}</div>}
         </div>
-        {guest ? <><div className={guestMenuStyles.desktop}><Preferences /><Link href="/login" prefetch={false}>{g.login}</Link></div><GuestMobileMenu onOpen={() => setMobileOpen(false)} /></> : <><Link href="/home/history"><Clock3 size={17} />{t.progressNav}</Link><Preferences />{profile && <ProfileMenu profile={profile} />}</>}
-        <button className="mobile-menu-button" type="button" aria-label={t.learningToggleNav} onClick={() => setMobileOpen(value => !value)}>{mobileOpen ? <X /> : <Menu />}</button>
+        {guest ? <><div className={guestMenuStyles.desktop}><Preferences onLanguageOpen={() => { setMobileOpen(false); setFeaturesOpen(false); }} /><Link href="/login" prefetch={false}>{g.login}</Link></div><GuestMobileMenu onOpen={() => { setMobileOpen(false); setFeaturesOpen(false); }} /></> : <><Link href="/home/history"><Clock3 size={17} />{t.progressNav}</Link><Preferences onLanguageOpen={() => { setMobileOpen(false); setFeaturesOpen(false); setProfileOpen(false); }} />{profile && <ProfileMenu profile={profile} open={profileOpen} onOpenChange={open => { setProfileOpen(open); if (open) { setMobileOpen(false); setFeaturesOpen(false); } }} />}</>}
+        <button className="mobile-menu-button" type="button" aria-label={t.learningToggleNav} aria-expanded={mobileOpen} onClick={() => { setProfileOpen(false); setFeaturesOpen(false); setMobileOpen(value => !value); }}>{mobileOpen ? <X /> : <Menu />}</button>
       </nav>
     </header>
     <div className="learning-body">

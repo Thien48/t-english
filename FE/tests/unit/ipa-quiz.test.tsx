@@ -32,7 +32,6 @@ async function start() {
   await user.click(screen.getByRole("button", { name: "Bắt đầu" }));
   return { user, ...view };
 }
-
 describe("IPA quiz learning flow", () => {
   it("uses native selection, explanation/Guide and focus, retries only mistakes and creates a fresh reset session", async () => {
     vi.mocked(buildQuizQuestions).mockReturnValueOnce(first).mockReturnValueOnce(second);
@@ -46,21 +45,21 @@ describe("IPA quiz learning flow", () => {
     expect(screen.getByRole("status")).toHaveFocus();
     expect(screen.getByRole("status")).toHaveTextContent(first[0].explanation);
     for (const radio of screen.getAllByRole("radio")) expect(radio).toBeDisabled();
-    const guide = screen.getByRole("button", { name: `Guide âm ${first[0].symbol}` });
+    const guide = screen.getAllByRole("button", { name: new RegExp(`Guide âm ${first[0].symbol.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} cho từ`) })[0];
     await user.click(guide);
     expect(screen.getByRole("dialog")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Đóng guide" }));
     expect(guide).toHaveFocus();
-    await user.click(screen.getByRole("button", { name: "Câu tiếp theo" }));
+    await user.click(screen.getByRole("button", { name: "Câu sau" }));
     expect(screen.getByRole("heading", { name: first[1].prompt })).toHaveFocus();
-    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "1");
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "2");
     await user.click(screen.getByRole("radio", { name: `Chọn ${first[1].correctAnswer}` }));
     await user.click(screen.getByRole("button", { name: "Kiểm tra đáp án" }));
     await user.click(screen.getByRole("button", { name: "Xem kết quả" }));
     expect(screen.getByText("1/2 đúng")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Luyện lại 1 câu sai" }));
     expect(screen.getByRole("heading", { name: first[0].prompt })).toHaveFocus();
-    expect(screen.getByText("Ôn câu sai · Câu 1/1")).toBeVisible();
+    expect(screen.getByText(/Ôn câu sai · Câu 1 \/ 1/)).toBeVisible();
     await user.click(screen.getByRole("radio", { name: `Chọn ${first[0].correctAnswer}` }));
     await user.click(screen.getByRole("button", { name: "Kiểm tra đáp án" }));
     await user.click(screen.getByRole("button", { name: "Xem kết quả" }));
@@ -75,21 +74,25 @@ describe("IPA quiz learning flow", () => {
 
   it("shows playback state, prevents replay spam, ignores stale events and clears speech on leave", async () => {
     const { user, unmount } = await start();
+    const questionAudio = screen.getByRole("button", { name: "Nghe câu hỏi" });
+    await user.click(questionAudio);
+    expect(questionAudio).toBeDisabled();
+    expect(screen.queryByText(/Đang phát:/)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Dừng phát" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("radio", { name: `Chọn ${first[0].correctAnswer}` }));
+    await user.click(screen.getByRole("button", { name: "Kiểm tra đáp án" }));
     const firstWord = first[0].options[0].word;
     const nextWord = first[0].options[1].word;
     await user.click(screen.getByRole("button", { name: `Nghe phát âm từ ${firstWord}` }));
-    const old = vi.mocked(speechSynthesis.speak).mock.calls[0][0];
-    expect(screen.getByRole("status")).toHaveTextContent(`Đang phát: ${firstWord}`);
+    const old = vi.mocked(speechSynthesis.speak).mock.calls.at(-1)![0];
     expect(screen.getByRole("button", { name: `Nghe phát âm từ ${firstWord}` })).toBeDisabled();
     await user.click(screen.getByRole("button", { name: `Nghe phát âm từ ${nextWord}` }));
-    const current = vi.mocked(speechSynthesis.speak).mock.calls[1][0];
+    const current = vi.mocked(speechSynthesis.speak).mock.calls.at(-1)![0];
     act(() => old.onend?.call(old, new Event("end") as SpeechSynthesisEvent));
-    expect(screen.getByRole("status")).toHaveTextContent(`Đang phát: ${nextWord}`);
+    expect(screen.getByRole("button", { name: `Nghe phát âm từ ${nextWord}` })).toBeDisabled();
     act(() => current.onend?.call(current, new Event("end") as SpeechSynthesisEvent));
-    expect(screen.queryByText(/Đang phát:/)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: `Nghe phát âm từ ${nextWord}` })).toBeEnabled();
     await user.click(screen.getByRole("button", { name: `Nghe phát âm từ ${firstWord}` }));
-    await user.click(screen.getByRole("button", { name: "Dừng phát" }));
-    expect(screen.queryByText(/Đang phát:/)).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: `Nghe phát âm từ ${nextWord}` }));
     const cancel = vi.mocked(speechSynthesis.cancel);
     const before = cancel.mock.calls.length;
@@ -100,10 +103,21 @@ describe("IPA quiz learning flow", () => {
   it("allows answering when voice capability or synthesis fails", async () => {
     vi.stubGlobal("SpeechSynthesisUtterance", undefined);
     const { user } = await start();
-    await user.click(screen.getAllByRole("button", { name: /Nghe phát âm từ/ })[0]);
+    await user.click(screen.getByRole("button", { name: "Nghe câu hỏi" }));
     expect(screen.getByRole("alert")).toHaveTextContent("Không phát được từ mẫu");
     await user.click(screen.getByRole("radio", { name: `Chọn ${first[0].correctAnswer}` }));
     expect(screen.getByRole("button", { name: "Kiểm tra đáp án" })).toBeEnabled();
+  });
+
+  it("supports skipping, Previous navigation and preserved draft selections", async () => {
+    const { user } = await start();
+    const draft = first[0].options[0].word;
+    await user.click(screen.getByRole("radio", { name: `Chọn ${draft}` }));
+    await user.click(screen.getByRole("button", { name: "Câu sau" }));
+    expect(screen.getByRole("heading", { name: first[1].prompt })).toHaveFocus();
+    expect(screen.getByText("Đã trả lời: 0/2")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Câu trước" }));
+    expect(screen.getByRole("radio", { name: `Chọn ${draft}` })).toBeChecked();
   });
 
   it("bounds missing speech callbacks and surfaces voice errors", () => {

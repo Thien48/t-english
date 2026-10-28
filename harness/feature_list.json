@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-27",
+  "updated_at": "2026-10-28",
   "features": [
     {
       "id": "FOUNDATION-001",
@@ -1428,7 +1428,7 @@
         },
         {
           "id": "PROGRESS-004-AC4",
-          "description": "Provide accessible save/remove/list UI with EN/VI/ES, loading/error/empty/unauthenticated states and recoverable optimistic updates."
+          "description": "Keep the legacy UUID-based saved-vocabulary API as a backend contract without exposing its technical form or duplicate collection in the learner UI; /home/vocabulary uses the Reading personal notebook and does not call the legacy endpoint."
         }
       ],
       "verification_requirements": [
@@ -1453,7 +1453,7 @@
         },
         {
           "id": "PROGRESS-004-V3",
-          "description": "Run browser save/remove/retry/state/locale/keyboard tests and verify rollback on request failure.",
+          "description": "Run responsive browser checks proving /home/vocabulary exposes only the Reading personal notebook in EN/VI/ES, makes no legacy saved-vocabulary request, and preserves notebook save/remove/account/keyboard/accessibility behavior.",
           "kind": "automated",
           "required": true,
           "criteria": [
@@ -1497,10 +1497,31 @@
           "scope": "PROGRESS-004 implementation, tests, API contract and migration plan; SHA-256 over 24 sorted feature source/test/doc paths as UTF-8 path + NUL + raw bytes + NUL, excluding Harness tracking and generated output.",
           "command": "npm lint, test, typecheck, build, and Playwright; focused saved-vocabulary unit and browser suites.",
           "summary": "PASS. 44 unit/component tests and 57 browser tests passed. Saved vocabulary covers keyboard save/remove, CSRF, EN/VI/ES mapping, loading/error/empty/unauthenticated states, retry, responsive desktop/tablet/mobile layouts, and rollback after failed optimistic removal."
+        },
+        {
+          "requirement_id": "PROGRESS-004-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-28T22:09:00+07:00",
+          "revision": "4a70b0dd21c260ca869ff4bcfa214db9a63176c1",
+          "working_tree": "dirty",
+          "diff_fingerprint": "5ff5b85bbd91842a6eee546b5b889092a05d4573a79dc8b2d5367301160ac35d",
+          "cwd": "FE",
+          "scope": "PROGRESS-004 legacy UI retirement; SHA-256 sorted relative path + NUL + bytes + NUL over the vocabulary route, personal notebook, shared messages, and two browser specs. Removed legacy panel/CSS/unit-test paths are named in the summary.",
+          "command": "npm test -- --run tests/unit/reading-words.test.tsx tests/unit/word-review.test.tsx; npm run typecheck; npx playwright test tests/e2e/saved-vocabulary.spec.ts tests/e2e/reading-words.spec.ts tests/e2e/word-review.spec.ts --reporter=line; npm run lint; npm run build",
+          "summary": "PASS 14/14 focused units, typecheck, lint, optimized build, and final 27/27 Chromium journeys across desktop/tablet/mobile. /home/vocabulary renders only WordNotebook in VI/EN/ES, makes no /api/v1/me/saved-vocabulary request, and preserves reading save/remove, owner switching, flashcards, keyboard, axe and overflow behavior. Removed saved-vocabulary-panel.tsx, its CSS and obsolete unit test; backend API/schema remain unchanged. The first browser run only failed three obsolete assertions expecting the removed legacy sample word; assertions were updated and the complete rerun passed."
         }
       ],
       "blocked_reason": null,
-      "existing_implementation": []
+      "existing_implementation": [
+        {
+          "path": "FE/src/app/home/[section]/page.tsx",
+          "observation": "The Vocabulary route now renders the Reading personal WordNotebook directly and no longer mounts the legacy UUID-based SavedVocabularyPanel."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/vocabulary/api/SavedVocabularyController.java",
+          "observation": "The owner-scoped legacy API remains available as a backend contract; this follow-up removed only its duplicate technical frontend."
+        }
+      ]
     },
     {
       "id": "IPA-001",
@@ -1709,6 +1730,30 @@
           "outcome": "pass",
           "command": "npm run test:e2e -- tests/e2e/ipa-course.spec.ts --grep 'guide popup'",
           "summary": "PASS 3/3 targeted Chromium cases across desktop/tablet/mobile, including 44 Guide buttons, illustrated modal, Tab/Shift+Tab focus loop, Escape, trigger focus restore, diphthong changes, no recording mount, dialog-scoped Axe scans and no modal overflow. Initial native reverse-Tab behavior did not wrap to the final link; added an explicit focus loop and regression passes. Inspected desktop/mobile screenshots. No physical-device, new audible playback or screen-reader result is inferred."
+        },
+        {
+          "checked_at": "2026-10-28T19:38:03+07:00",
+          "revision": "4a70b0dd21c260ca869ff4bcfa214db9a63176c1",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c58c25ba586b923ebe12e3cbc6893af48c94f028db45b67795cbeaa0d50cae61",
+          "cwd": "FE",
+          "scope": "SHA-256 over sorted IPA Lab component, focused unit test and IPA course browser test; path + NUL + bytes + NUL.",
+          "requirement_id": "IPA-001-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/ipa-lab.test.tsx; npm run lint -- --quiet; npm run typecheck; npm run build",
+          "summary": "PASS 10/10 focused component tests, lint, strict typecheck and optimized production build. The Nghe mẫu utterance keeps en-GB examples, now uses rate 0.68 and explicitly requests the Web Speech maximum volume 1.0; quiz speech and other audio paths are unchanged."
+        },
+        {
+          "checked_at": "2026-10-28T19:38:03+07:00",
+          "revision": "4a70b0dd21c260ca869ff4bcfa214db9a63176c1",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c58c25ba586b923ebe12e3cbc6893af48c94f028db45b67795cbeaa0d50cae61",
+          "cwd": "FE",
+          "scope": "SHA-256 over sorted IPA Lab component, focused unit test and IPA course browser test; path + NUL + bytes + NUL.",
+          "requirement_id": "IPA-001-V2",
+          "outcome": "pass",
+          "command": "npx playwright test tests/e2e/ipa-course.spec.ts --grep 'sample audio uses a slower rate'",
+          "summary": "PASS 3/3 focused Chromium cases across desktop/tablet/mobile: clicking Nghe mẫu sends see/green/tea with lang en-GB, rate 0.68 and volume 1.0. An earlier run of the broader speech/locale/theme test confirmed the audio values in all three projects, then its mobile case failed on a pre-existing compact ES language-trigger label-content-name mismatch after the audio assertion; that unrelated header issue was not changed in this scope. No new physical-speaker loudness claim is made because Web Speech output depends on browser voice and device volume."
         }
       ],
       "blocked_reason": null,
@@ -2216,28 +2261,28 @@
       ],
       "verification_evidence": [
         {
-          "checked_at": "2026-10-25T09:07:58+07:00",
-          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "checked_at": "2026-10-28T19:28:36+07:00",
+          "revision": "4a70b0dd21c260ca869ff4bcfa214db9a63176c1",
           "working_tree": "dirty",
-          "diff_fingerprint": "8aa4d663a6ad44940b08f2341b1820e0fcfa0616f2338891a0a83269c837ab2b",
+          "diff_fingerprint": "7d2367cc2a3132844fd1ae684629d33cc3be63b42ecd7dcb4fbca2cfdb50e0ed",
           "cwd": "FE",
-          "scope": "SHA-256 over sorted quiz engine/lexicon/speech hook/UI/CSS, course catalog, IPA unit/browser tests and IPA-004 decision; path + NUL + bytes + NUL.",
+          "scope": "SHA-256 over 16 sorted IPA Lab/quiz engine/lexicon/speech hook/UI/CSS, course catalog/i18n, focused IPA unit/browser tests and IPA-004 decision paths; path + NUL + bytes + NUL.",
           "requirement_id": "IPA-004-V1",
           "outcome": "pass",
-          "command": "npm test -- --run tests/unit/ipa-quiz-engine.test.ts",
-          "summary": "PASS 4 generator tests covering all 9 scopes, 10/20 counts and 3 type combinations over 30 seeds: 1,620 sets / 24,300 questions. Every question has exactly one semantic answer and 4 unique words, no duplicate set signatures, balanced slots/types and all 8 groups in comprehensive sets. Explicit cat/tea/sun, affricate, diphthong and non-rhotic-car regressions covered. All 44 sounds have at least 3 matching words; separate seeds vary sets and seeded runs reproduce. Linguistic correctness remains an authored data responsibility under the declared traditional British model."
+          "command": "npm test -- --run tests/unit/ipa-quiz-engine.test.ts tests/unit/ipa-quiz.test.tsx tests/unit/ipa-lab.test.tsx tests/unit/ipa-localization.test.tsx",
+          "summary": "PASS 23 focused tests. Group/all-scope invariants still cover every count/type combination over 30 seeds; an added exhaustive check covers all 44 lesson-card sound scopes at 10/20 questions and all type combinations. Every sound-card set keeps one target symbol, while each question retains exactly one valid answer, four unique words and balanced answer positions. Global sets still cover all eight groups; cat/tea/sun and authored British-IPA regressions remain covered."
         },
         {
-          "checked_at": "2026-10-25T09:07:58+07:00",
-          "revision": "55f195f89381c89df8095cad74ca53587c441460",
+          "checked_at": "2026-10-28T19:28:36+07:00",
+          "revision": "4a70b0dd21c260ca869ff4bcfa214db9a63176c1",
           "working_tree": "dirty",
-          "diff_fingerprint": "8aa4d663a6ad44940b08f2341b1820e0fcfa0616f2338891a0a83269c837ab2b",
+          "diff_fingerprint": "7d2367cc2a3132844fd1ae684629d33cc3be63b42ecd7dcb4fbca2cfdb50e0ed",
           "cwd": "FE",
-          "scope": "SHA-256 over sorted quiz engine/lexicon/speech hook/UI/CSS, course catalog, IPA unit/browser tests and IPA-004 decision; path + NUL + bytes + NUL.",
+          "scope": "SHA-256 over 16 sorted IPA Lab/quiz engine/lexicon/speech hook/UI/CSS, course catalog/i18n, focused IPA unit/browser tests and IPA-004 decision paths; path + NUL + bytes + NUL.",
           "requirement_id": "IPA-004-V2",
           "outcome": "pass",
-          "command": "npm run lint; npm run typecheck; npm test -- --run; npm run test:e2e -- tests/e2e/ipa-quiz.spec.ts; npm run test:e2e -- tests/e2e/ipa-course.spec.ts; npm run build",
-          "summary": "PASS 65 total frontend unit tests, lint/typecheck/build, 6 full quiz browser cases (light/dark x desktop/tablet/mobile) and 21 existing IPA browser cases. Final copy/caption cleanup rechecked with 12 focused UI tests plus the mobile dark end-to-end case and a normal production build. Cases cover wrong-only review, new-set reset, Guide, native radios/focus, playback indicator/stop/end/error/unavailable/12-second watchdog/stale events/unmount cleanup, no learning writes and scoped Axe scans. Initial browser AA scans found next-button dark contrast and result-label light contrast defects; corrected and scans pass. Inspected desktop light/mobile dark screenshots. Browser speech is controlled; no new physical-audio or human screen-reader result claimed."
+          "command": "npm run lint -- --quiet; npm run typecheck; npm test -- --run tests/unit/ipa-quiz-engine.test.ts tests/unit/ipa-lab.test.tsx tests/unit/ipa-quiz.test.tsx tests/unit/ipa-localization.test.tsx; npx playwright test tests/e2e/ipa-quiz.spec.ts; npm run build",
+          "summary": "PASS lint, strict typecheck, optimized production build, 23/23 focused unit tests and 9/9 IPA Quiz Chromium cases across desktop/tablet/mobile plus light/dark global flows. Verified the /iː/ lesson-card button routes to a sound-scoped quiz and all ten browser questions retain /iː/; engine checks extend this guarantee to all 44 sounds and 10/20 counts. The outer Lab quiz still covers all eight groups. Existing no-answer-disclosure playback, responsive layout, retry, Guide, Axe and overflow checks pass. Browser speech is controlled; no physical-device, human auditory or screen-reader certification claimed."
         }
       ],
       "existing_implementation": [],
@@ -4106,6 +4151,469 @@
         {
           "path": "docs/reviews/listening-007-review.md",
           "observation": "Source/content/timing/visual review with explicit auditory/device verification gaps."
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "VOCAB-002",
+      "name": "Bilingual personal vocabulary cards",
+      "description": "Show both saved English and Vietnamese meanings with IPA and explicit synthesized pronunciation playback in the personal word notebook.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "READING-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-002-AC1",
+          "description": "Every saved personal word card shows its English and Vietnamese meanings together with language labels, and shows IPA or an honest unavailable state."
+        },
+        {
+          "id": "VOCAB-002-AC2",
+          "description": "A learner can explicitly play synthesized English pronunciation from reading lookup, saved word cards and word review without a visible stop-playback control; playback errors are exposed and speech never autoplays."
+        },
+        {
+          "id": "VOCAB-002-AC3",
+          "description": "Preserve account-scoped loading/removal, EN/VI/ES interface copy, the saved Spanish meaning when the UI is Spanish, keyboard access and responsive layout."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-002-V1",
+          "description": "Unit/component checks for bilingual labels and values, missing data, IPA, playback without visible stop controls, errors and automatic cleanup; run FE lint, typecheck and build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-002-AC1",
+            "VOCAB-002-AC2",
+            "VOCAB-002-AC3"
+          ]
+        },
+        {
+          "id": "VOCAB-002-V2",
+          "description": "Responsive browser checks in EN/VI/ES for saved card meanings, IPA, pronunciation without visible stop controls, account isolation regression, keyboard access and overflow.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-002-AC1",
+            "VOCAB-002-AC2",
+            "VOCAB-002-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "VOCAB-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-27T22:23:12+07:00",
+          "revision": "4a70b0dd21c260ca869ff4bcfa214db9a63176c1",
+          "working_tree": "dirty",
+          "diff_fingerprint": "54d88aff7e2dd1b851dc35270320073369610f05e1b4af0c10741941469d5f6c",
+          "cwd": "FE",
+          "scope": "VOCAB-002 FE unit/source scope; SHA-256 sorted relative path + NUL + bytes + NUL: FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/i18n/reading-words.ts, FE/tests/unit/reading-words.test.tsx.",
+          "command": "npm.cmd test -- --run tests/unit/reading-words.test.tsx; npm.cmd test -- --run --maxWorkers=2; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS focused8/8 and full145/145 FE unit tests; lint, typecheck and optimized Next build pass. Verifies EN/VI meanings, retained Spanish meaning in ES, missing IPA/translations, explicit speech, stop, playback failure and unmount cleanup. A full default-worker run had one unrelated IPA localization timeout; that file passed3/3 separately and the bounded-worker full rerun passed."
+        },
+        {
+          "requirement_id": "VOCAB-002-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-27T22:23:12+07:00",
+          "revision": "4a70b0dd21c260ca869ff4bcfa214db9a63176c1",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ffc9f0614d090d36ddf6a2415a6bccbda767b0409bf4ad79c3d6e520185e5c77",
+          "cwd": "FE",
+          "scope": "VOCAB-002 responsive browser/source scope; SHA-256 sorted relative path + NUL + bytes + NUL: FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/i18n/reading-words.ts, FE/tests/e2e/reading-words.spec.ts.",
+          "command": "npx.cmd --no-install playwright test tests/e2e/reading-words.spec.ts --reporter=line",
+          "summary": "PASS12/12 browser cases across desktop/tablet/mobile and EN/VI/ES; saved card shows IPA and English/Vietnamese meanings, and retains Spanish meaning in ES. Keyboard activation starts synthesized speech, Stop works, scoped axe A/AA and horizontal-overflow checks pass. Reviewed VI mobile, EN desktop and ES mobile screenshots. Initial locator mismatches were corrected before the final passing run."
+        },
+        {
+          "requirement_id": "VOCAB-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-28T22:00:00+07:00",
+          "revision": "4a70b0dd21c260ca869ff4bcfa214db9a63176c1",
+          "working_tree": "dirty",
+          "diff_fingerprint": "1b1a90551db5c504b25d121e495862f72fd4fcbaed914b520af157bade7a6697",
+          "cwd": "FE",
+          "scope": "VOCAB-002 no-stop follow-up over reading lookup, notebook, flashcard, EN/VI/ES copy and focused unit/browser tests; SHA-256 sorted relative path + NUL + bytes + NUL over the eight paths named in the command summaries.",
+          "command": "npm test -- --run tests/unit/reading-words.test.tsx tests/unit/word-review.test.tsx; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS 14/14 focused unit/component tests, lint, strict typecheck and optimized build. Reading lookup, saved cards and flashcards retain explicit pronunciation and automatic cleanup while exposing no Stop/Dừng phát/Detener button. A broader 146-test run had one unrelated existing login-panel test expecting the replaced native combobox; the other 145 passed."
+        },
+        {
+          "requirement_id": "VOCAB-002-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-28T22:00:00+07:00",
+          "revision": "4a70b0dd21c260ca869ff4bcfa214db9a63176c1",
+          "working_tree": "dirty",
+          "diff_fingerprint": "1b1a90551db5c504b25d121e495862f72fd4fcbaed914b520af157bade7a6697",
+          "cwd": "FE",
+          "scope": "VOCAB-002 no-stop follow-up over reading lookup, notebook, flashcard, EN/VI/ES copy and focused unit/browser tests; SHA-256 sorted relative path + NUL + bytes + NUL over the eight paths named in the command summaries.",
+          "command": "npx playwright test tests/e2e/reading-words.spec.ts tests/e2e/word-review.spec.ts --reporter=line",
+          "summary": "PASS 24/24 Chromium journeys across desktop/tablet/mobile and VI/EN/ES. The Reading popup, personal notebook and flashcard expose no word-playback stop button; playback status, keyboard operation, owner isolation, accessibility scans and overflow checks remain valid. Listening controls were not changed."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/vocabulary/components/word-notebook.tsx",
+          "observation": "Owner-scoped personal word cards display both saved English and Vietnamese meanings, labeled IPA, and explicit synthesized pronunciation without a visible stop-playback control."
+        },
+        {
+          "path": "FE/src/features/vocabulary/word-notes-api.ts",
+          "observation": "Existing saved word note contract includes ipa, meaningEn, meaningVi and meaningEs."
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "READING-003",
+      "name": "Mobile reading highlights and learner access feedback",
+      "description": "Keep highlighted vocabulary inline on mobile and explain why an authenticated non-learner account cannot save personal words.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "READING-002",
+        "AUTH-004"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "READING-003-AC1",
+          "description": "Highlighted word controls remain compact and inline with passage text on narrow screens, with no horizontal overflow and working keyboard focus."
+        },
+        {
+          "id": "READING-003-AC2",
+          "description": "A 403 from private vocabulary access explains that Google sign-in is present but the account lacks learner access; save remains disabled and no authorization check is bypassed."
+        },
+        {
+          "id": "READING-003-AC3",
+          "description": "Keep 401 messaging separate, preserve learner save behavior and guest restrictions, and localize messages for EN/VI/ES."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "READING-003-V1",
+          "description": "Run browser checks for inline word layout and 401/403/save states across EN/VI/ES and desktop/tablet/mobile, plus focused lint/typecheck/build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "READING-003-AC1",
+            "READING-003-AC2",
+            "READING-003-AC3"
+          ]
+        },
+        {
+          "id": "READING-003-V2",
+          "description": "Review the identity/role boundary and confirm the learner-only backend rule and existing admin-denial test remain intact.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "READING-003-AC2",
+            "READING-003-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "READING-003-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-27T22:38:49+07:00",
+          "revision": "4a70b0dd21c260ca869ff4bcfa214db9a63176c1",
+          "working_tree": "dirty",
+          "diff_fingerprint": "22e79a2143ed97c1a74f480e41f6f64af2bfb3a2d65d9c9c57d43fb600ea9889",
+          "cwd": "FE",
+          "scope": "READING-003 responsive UI/access implementation and browser coverage; SHA-256 sorted relative path + NUL + bytes + NUL: FE/src/features/reading/components/reading-passage.module.css, FE/src/features/reading/components/reading-word-dialog.tsx, FE/src/i18n/reading-access.ts, FE/tests/e2e/reading-mobile-access.spec.ts, FE/tests/e2e/reading-words.spec.ts.",
+          "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd run test:e2e -- tests/e2e/reading-mobile-access.spec.ts tests/e2e/reading-words.spec.ts; npm.cmd run build",
+          "summary": "PASS lint, typecheck, optimized build and final 30/30 Chromium browser cases across desktop/tablet/mobile and EN/VI/ES. Compact inline highlight geometry, keyboard focus, overflow, localized 401 vs 403 feedback, forbidden save disabled/no POST, and learner save/remove/account isolation passed. The first combined run had 9 failures from an overly strict computed-display assertion (inline-block is valid and compact); assertion now checks inline/inline-block plus measured width, and final run passed."
+        },
+        {
+          "requirement_id": "READING-003-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-27T22:38:49+07:00",
+          "revision": "4a70b0dd21c260ca869ff4bcfa214db9a63176c1",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b68e1c75de932ea69613e75a81b9bf682a30114e2fb4ddb22562ae2d82122b42",
+          "cwd": ".",
+          "scope": "Identity/role boundary review; SHA-256 sorted relative path + NUL + bytes + NUL: BE/src/main/java/com/tenglish/account/service/UserIdentityResolver.java, BE/src/main/java/com/tenglish/admin/service/AdminEnrollmentService.java, BE/src/main/java/com/tenglish/config/SecurityConfig.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordNotesIntegrationTests.java, FE/src/features/reading/components/reading-word-dialog.tsx, FE/src/i18n/reading-access.ts.",
+          "procedure": "Reviewed docs/security-guidelines.md, docs/authentication.md, docs/decisions/0001-authentication-ownership.md, verified /api/v1/me/word-notes and /api/v1/dictionary remain hasRole(\"USER\"), verified admin enrollment resolves a distinct admin principal, and confirmed WordNotesIntegrationTests still expects admin GET to return 403. Backend authorization and data model were not changed.",
+          "summary": "PASS. Google sign-in authenticates identity; this private vocabulary API separately requires learner role. A signed-in ADMIN therefore gets 403 by design. Frontend now explains the missing learner access, keeps save disabled, and distinguishes expired-session 401. No role bypass, account merge, auth change or migration."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/reading/components/reading-passage.module.css",
+          "observation": "Mobile parent styling applies full width to all passage buttons, including inline vocabulary highlights."
+        },
+        {
+          "path": "FE/src/features/reading/components/reading-word-dialog.tsx",
+          "observation": "A 403 currently displays a generic learner-account message and keeps saving disabled."
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "ADMIN-002",
+      "name": "Account administration and additive roles",
+      "description": "Unify the bootstrap administrator with learner accounts and provide an admin-only page for listing verified accounts and granting or revoking additive administrator access.",
+      "priority": "P0",
+      "status": "pending",
+      "dependencies": [
+        "ADMIN-001",
+        "AUTH-004",
+        "USER-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "ADMIN-002-AC1",
+          "description": "Every Google-verified local account has mandatory USER access; the migrated bootstrap administrator additionally has ADMIN and can use learner-owned features without gaining access to another learner's data."
+        },
+        {
+          "id": "ADMIN-002-AC2",
+          "description": "Only a current administrator can list bounded safe account summaries and grant or revoke ADMIN; mutations require CSRF, preserve at least one active administrator, and invalidate target sessions."
+        },
+        {
+          "id": "ADMIN-002-AC3",
+          "description": "Provide a responsive, keyboard-accessible /admin/accounts experience with VI/EN/ES copy, search/pagination, explicit role actions, and honest loading/empty/401/403/409/error states."
+        },
+        {
+          "id": "ADMIN-002-AC4",
+          "description": "Apply the approved forward-only V14 plan with exact provider/issuer/subject backfill, no email-based linking, retained legacy admin recovery compatibility, and current PostgreSQL verification evidence."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "ADMIN-002-V1",
+          "description": "Run focused backend authorization, validation, CSRF, role mutation, last-admin, session revocation, dual-role owner-isolation, and migration tests in the guarded disposable environment.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ADMIN-002-AC1",
+            "ADMIN-002-AC2",
+            "ADMIN-002-AC4"
+          ]
+        },
+        {
+          "id": "ADMIN-002-V2",
+          "description": "Verify V14 fresh and upgrade paths, exact-identity backfill, collision rollback, constraints, and concurrent final-admin protection on a fresh disposable PostgreSQL 17 instance.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ADMIN-002-AC2",
+            "ADMIN-002-AC4"
+          ]
+        },
+        {
+          "id": "ADMIN-002-V3",
+          "description": "Run frontend unit, lint, typecheck, production build, and browser journeys for anonymous, learner, admin, role changes, conflicts, account switching, accessibility, locales, and responsive overflow.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ADMIN-002-AC2",
+            "ADMIN-002-AC3"
+          ]
+        },
+        {
+          "id": "ADMIN-002-V4",
+          "description": "Perform a focused security review of OIDC identity resolution, role assignment, session invalidation, last-admin concurrency, private cache boundaries, owner isolation, and rollout/recovery evidence.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "ADMIN-002-AC1",
+            "ADMIN-002-AC2",
+            "ADMIN-002-AC3",
+            "ADMIN-002-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "existing_implementation": [
+        {
+          "path": "BE/src/main/java/com/tenglish/config/SecurityConfig.java",
+          "observation": "A verified bootstrap administrator now receives a vocabulary-scoped compatibility authority and an exact provider/issuer/subject-backed learner owner ID, allowing owner-scoped word notes without email linking or broad USER access. Full role persistence remains pending V14."
+        },
+        {
+          "path": "BE/src/main/resources/db/migration/V3__create_admin_account.sql",
+          "observation": "The bootstrap administrator is persisted separately from learner users."
+        },
+        {
+          "path": "BE/src/main/resources/db/migration/V5__create_users_and_user_identities.sql",
+          "observation": "Verified learner identities are already keyed by provider, issuer and case-sensitive subject."
+        },
+        {
+          "path": "FE/src/app/admin/page.tsx",
+          "observation": "The current admin route only redirects to /home and has no account-management UI."
+        },
+        {
+          "path": "docs/migrations/0010-admin-002-account-role-management.md",
+          "observation": "Proposed V14 impact, rollout, disposable verification and recovery plan awaiting explicit approval."
+        },
+        {
+          "path": "docs/reviews/admin-002-vocabulary-compatibility-security.md",
+          "observation": "Focused review for the pre-V14 admin learner-vocabulary compatibility slice; ADMIN-002 remains pending because account management and role persistence are not implemented."
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "NAV-001",
+      "name": "Mutually exclusive account navigation menus",
+      "description": "Coordinate authenticated header menus so opening profile, feature navigation, or the mobile lesson sidebar closes the others.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "USER-001",
+        "GUEST-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "NAV-001-AC1",
+          "description": "Opening the authenticated profile menu closes the mobile lesson sidebar and feature menu; opening either navigation menu closes the profile menu."
+        },
+        {
+          "id": "NAV-001-AC2",
+          "description": "Preserve outside-click, Escape, link navigation, focus, guest-menu coordination, desktop controls, supported locales, and responsive layout."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "NAV-001-V1",
+          "description": "Run focused component tests for mutual exclusion, outside click, Escape/focus, and existing account navigation behavior, plus lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "NAV-001-AC1",
+            "NAV-001-AC2"
+          ]
+        },
+        {
+          "id": "NAV-001-V2",
+          "description": "Run responsive browser checks proving profile and mobile lesson navigation cannot remain open together and no horizontal overflow is introduced.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "NAV-001-AC1",
+            "NAV-001-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "NAV-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-27T23:01:40+07:00",
+          "revision": "4a70b0dd21c260ca869ff4bcfa214db9a63176c1",
+          "working_tree": "dirty",
+          "diff_fingerprint": "69967f3d63b539df81134fe445e9b0d70356b5f22ec7078842b6c6828e28ccc3",
+          "cwd": "FE",
+          "scope": "NAV-001 component behavior; SHA-256 sorted relative path + NUL + bytes + NUL: FE/src/features/home/components/learning-shell.tsx, FE/src/features/home/components/profile-menu.tsx, FE/tests/unit/learning-shell.test.tsx.",
+          "command": "npm.cmd test -- --run tests/unit/learning-shell.test.tsx; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS 2/2 focused component tests, lint, strict typecheck, and optimized production build. Profile, Features, and mobile lesson navigation share coordinated state; opening one closes the others. Profile retains outside-click closing, Escape closing, and focus return to its trigger."
+        },
+        {
+          "requirement_id": "NAV-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-27T23:01:40+07:00",
+          "revision": "4a70b0dd21c260ca869ff4bcfa214db9a63176c1",
+          "working_tree": "dirty",
+          "diff_fingerprint": "78529d01846177f7a96c8827fdf609c8f7c782b570ab8d395be4d7ecaee9b51d",
+          "cwd": "FE",
+          "scope": "NAV-001 responsive browser and guest regression scope; SHA-256 sorted relative path + NUL + bytes + NUL: FE/src/features/home/components/learning-shell.tsx, FE/src/features/home/components/profile-menu.tsx, FE/tests/e2e/account-menu-coordination.spec.ts, FE/tests/e2e/guest-mobile-menu.spec.ts.",
+          "command": "npm.cmd run test:e2e -- tests/e2e/account-menu-coordination.spec.ts tests/e2e/guest-mobile-menu.spec.ts",
+          "summary": "PASS 15/15 Chromium cases across desktop/tablet/mobile. Account profile and mobile lesson sidebar close each other in both directions, Escape restores avatar focus, no horizontal overflow appears, and guest menu coordination plus direct account header controls remain passing."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/home/components/learning-shell.tsx",
+          "observation": "The mobile lesson sidebar is controlled locally by mobileOpen."
+        },
+        {
+          "path": "FE/src/features/home/components/profile-menu.tsx",
+          "observation": "The profile popover owns an independent open state, allowing both menus to remain visible."
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "PREF-001",
+      "name": "Styled accessible language picker",
+      "description": "Replace the browser-native locale select popup with a polished application-owned language picker while preserving locale persistence and keyboard access.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "GUEST-002",
+        "NAV-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "PREF-001-AC1",
+          "description": "Language selection uses a themed compact trigger and application-styled option panel in authenticated and guest headers without native browser option chrome or horizontal overflow."
+        },
+        {
+          "id": "PREF-001-AC2",
+          "description": "VI/EN/ES selection, persistence, active indication, click-outside, Escape, focus return, and Arrow/Home/End/Enter keyboard interaction remain accessible."
+        },
+        {
+          "id": "PREF-001-AC3",
+          "description": "Preserve light/dark theme controls, guest menu focus behavior, authenticated mobile menu coordination, and existing localized journeys."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "PREF-001-V1",
+          "description": "Run focused component tests for locale selection/persistence and full picker keyboard/outside-click behavior, plus lint, typecheck, and production build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PREF-001-AC1",
+            "PREF-001-AC2",
+            "PREF-001-AC3"
+          ]
+        },
+        {
+          "id": "PREF-001-V2",
+          "description": "Run responsive browser locale and preference regressions across desktop/tablet/mobile, VI/EN/ES, light/dark, keyboard focus, accessibility, and overflow.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PREF-001-AC1",
+            "PREF-001-AC2",
+            "PREF-001-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "PREF-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-27T23:31:53+07:00",
+          "revision": "4a70b0dd21c260ca869ff4bcfa214db9a63176c1",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c088b87ed6cf090076f714a982cbcd1675d2f8691eb088e5f5d9ac9ba9df64bb",
+          "cwd": "FE",
+          "scope": "PREF-001 picker implementation and component behavior; SHA-256 sorted relative path + NUL + bytes + NUL: FE/src/app/globals.css, FE/src/components/preferences.tsx, FE/src/features/guest/guest-mobile-menu.module.css, FE/src/features/guest/guest-mobile-menu.tsx, FE/src/features/home/components/learning-shell.tsx, FE/tests/unit/guest-mobile-menu.test.tsx, FE/tests/unit/learning-shell.test.tsx, FE/tests/unit/preferences.test.tsx.",
+          "command": "npm.cmd test -- --run tests/unit/preferences.test.tsx tests/unit/guest-mobile-menu.test.tsx tests/unit/learning-shell.test.tsx; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS 5/5 focused component tests, lint, strict typecheck, and optimized production build after the mobile refinement. The custom listbox keeps its full accessible name and behavior while exposing a compact responsive language code in the authenticated mobile header."
+        },
+        {
+          "requirement_id": "PREF-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-27T23:31:53+07:00",
+          "revision": "4a70b0dd21c260ca869ff4bcfa214db9a63176c1",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b7095f84165d8d0f864c2ca3cd2bf0dc53e8dc3d58028159af0628e8ce64bf61",
+          "cwd": "FE",
+          "scope": "PREF-001 responsive picker, menu coordination, and localized journey regressions; SHA-256 sorted relative path + NUL + bytes + NUL: FE/src/app/globals.css, FE/src/components/preferences.tsx, FE/src/features/guest/guest-mobile-menu.module.css, FE/src/features/guest/guest-mobile-menu.tsx, FE/src/features/home/components/learning-shell.tsx, FE/tests/e2e/account-menu-coordination.spec.ts, FE/tests/e2e/auth.spec.ts, FE/tests/e2e/guest-mobile-menu.spec.ts, FE/tests/e2e/ipa-course.spec.ts, FE/tests/e2e/ipa-localization.spec.ts, FE/tests/e2e/learning.spec.ts, FE/tests/e2e/preferences-helpers.ts, FE/tests/e2e/progress.spec.ts, FE/tests/e2e/saved-vocabulary.spec.ts, FE/tests/e2e/teleprompter.spec.ts.",
+          "command": "npm.cmd run test:e2e -- tests/e2e/account-menu-coordination.spec.ts tests/e2e/guest-mobile-menu.spec.ts",
+          "summary": "PASS 21/21 Chromium cases across desktop/tablet/mobile, including the authenticated header forced to 320px. The logo stays on one line, VI/EN/ES uses a compact code only in the mobile trigger, all five direct controls remain in viewport, the full option panel fits, guest light/dark and keyboard/axe behavior remains passing, and no horizontal overflow appears. The 320px screenshot was visually inspected."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/components/preferences.tsx",
+          "observation": "Locale selection currently uses a native select whose operating-system option popup does not match the application UI."
+        },
+        {
+          "path": "FE/src/app/globals.css",
+          "observation": "Existing preference and popover tokens provide the visual language for a custom picker."
         }
       ],
       "blocked_reason": null

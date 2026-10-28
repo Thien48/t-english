@@ -47,6 +47,7 @@ it("bounds duplicate playback and stops audio when moving or unmounting; missing
   const user = userEvent.setup(); const view = render(<LocaleProvider><WordReview notes={notes} onClose={() => {}} /></LocaleProvider>);
   await user.click(screen.getByRole("button", { name: "Nghe phát âm" })); expect(speechSynthesis.speak).toHaveBeenCalledTimes(1);
   expect(screen.getByRole("button", { name: "Đang phát…" })).toBeDisabled();
+  expect(screen.queryByRole("button", { name: "Dừng phát" })).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Xem nghĩa" })); await user.click(screen.getByRole("button", { name: "Đã nhớ" })); expect(speechSynthesis.cancel).toHaveBeenCalled();
   await user.click(screen.getByRole("button", { name: "Nghe phát âm" })); const cancel = speechSynthesis.cancel; view.unmount(); expect(cancel).toHaveBeenCalledTimes(2);
   vi.stubGlobal("SpeechSynthesisUtterance", undefined); vi.stubGlobal("speechSynthesis", undefined);

@@ -9,7 +9,7 @@ import { IpaLab } from "@/features/ipa/components/ipa-lab";
 import { getAdminProfile } from "@/features/auth/server";
 import { ProfileForm } from "@/features/account/components/profile-form";
 import { ProgressPanel } from "@/features/progress/components/progress-panel";
-import { SavedVocabularyPanel } from "@/features/vocabulary/components/saved-vocabulary-panel";
+import { WordNotebook } from "@/features/vocabulary/components/word-notebook";
 
 export function generateStaticParams() { return [...learningSections.map(item => ({ section: item.slug })), { section: "history" }, { section: "profile" }]; }
 
@@ -29,7 +29,7 @@ export default async function LearningSectionPage({ params, searchParams }: {
     const search = await searchParams;
     return <ProfileForm profile={profile} deletionReauthComplete={search.deletion === "confirm"} />;
   }
-  if (section === "vocabulary") { const profile = await getAdminProfile(); if (!profile) notFound(); return <SavedVocabularyPanel key={profile.id} />; }
+  if (section === "vocabulary") { const profile = await getAdminProfile(); if (!profile) notFound(); return <WordNotebook key={profile.id} />; }
   const item = learningSections.find(candidate => candidate.slug === section); if (!item) notFound();
   if (item.slug === "ipa") {
     const profile = await getAdminProfile();

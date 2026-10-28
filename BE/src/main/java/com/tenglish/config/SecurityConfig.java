@@ -29,6 +29,7 @@ import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 
 import com.tenglish.admin.service.AdminAccessDeniedException;
 import com.tenglish.admin.service.AdminEnrollmentService;
+import com.tenglish.admin.service.AdminLearnerPrincipal;
 import com.tenglish.admin.service.AdminPrincipal;
 import com.tenglish.account.service.LocalAccountUnavailableException;
 import com.tenglish.account.service.UserIdentityResolver;
@@ -63,7 +64,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/v1/me/progress", "/api/v1/me/progress/**").hasRole("USER")
                 .requestMatchers("/api/v1/me/exercise-attempts", "/api/v1/me/exercise-attempts/**").hasRole("USER")
                 .requestMatchers("/api/v1/me/ipa-completions", "/api/v1/me/ipa-completions/**").hasRole("USER")
-                .requestMatchers("/api/v1/me/word-notes", "/api/v1/me/word-notes/**", "/api/v1/dictionary").hasRole("USER")
+                .requestMatchers("/api/v1/me/word-notes", "/api/v1/me/word-notes/**", "/api/v1/dictionary")
+                .hasAnyAuthority("ROLE_USER", "VOCABULARY_OWNER")
                 .requestMatchers("/api/v1/me/streak").hasRole("USER")
                 .requestMatchers("/api/v1/me/saved-vocabulary", "/api/v1/me/saved-vocabulary/**").hasRole("USER")
                 .requestMatchers("/api/v1/me/pronunciation-feedback", "/api/v1/me/pronunciation-feedback/**").hasRole("USER")
@@ -131,15 +133,27 @@ public class SecurityConfig {
                             authenticatedAt.toEpochMilli());
                     redirectTarget = target + "/profile?deletion=confirm";
                 } else {
-                    principal = enrollment.resolveForLogin(user.getIssuer().toString(), user.getSubject(),
+                    var external = new VerifiedExternalIdentity("google", "https://accounts.google.com",
+                            user.getSubject(), user.getEmail(), user.getFullName(), user.getPicture(), user.getClaims());
+                    var enrolledAdmin = enrollment.resolveForLogin(user.getIssuer().toString(), user.getSubject(),
                             user.getEmail(), Boolean.TRUE.equals(user.getEmailVerified()), user.getClaimAsString("hd"),
-                            user.getFullName()).map(value -> (Object) value).orElseGet(() -> identities.resolve(
-                                    new VerifiedExternalIdentity("google", "https://accounts.google.com", user.getSubject(),
-                                            user.getEmail(), user.getFullName(), user.getPicture(), user.getClaims())));
+                            user.getFullName());
+                    if (enrolledAdmin.isPresent()) {
+                        var admin = enrolledAdmin.get();
+                        var learner = identities.resolve(external);
+                        principal = new AdminLearnerPrincipal(admin.id(), learner.userId(), admin.email(),
+                                admin.displayName());
+                    } else {
+                        principal = identities.resolve(external);
+                    }
                 }
-                String role = principal instanceof AdminPrincipal ? "ADMIN" : "USER";
-                var minimal = UsernamePasswordAuthenticationToken.authenticated(principal, null,
-                        List.of(new SimpleGrantedAuthority("ROLE_" + role)));
+                var authorities = principal instanceof AdminLearnerPrincipal
+                        ? List.of(new SimpleGrantedAuthority("ROLE_ADMIN"),
+                                new SimpleGrantedAuthority("VOCABULARY_OWNER"))
+                        : principal instanceof AdminPrincipal
+                                ? List.of(new SimpleGrantedAuthority("ROLE_ADMIN"))
+                                : List.of(new SimpleGrantedAuthority("ROLE_USER"));
+                var minimal = UsernamePasswordAuthenticationToken.authenticated(principal, null, authorities);
                 minimal.setDetails(null);
                 var context = org.springframework.security.core.context.SecurityContextHolder.createEmptyContext();
                 context.setAuthentication(minimal);

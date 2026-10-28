@@ -77,10 +77,10 @@ it("switches existing cards and open dialogs live, retains completion and transl
     await user.click(screen.getAllByRole("radio")[0]);
     await user.click(screen.getByRole("button", { name: "Check answer" }));
     expect(view.container.querySelector(".ipa-quiz-shell")!.textContent).not.toMatch(vietnamese);
-    await user.click(screen.getByRole("button", { name: index === 9 ? "See results" : "Next question" }));
+    await user.click(screen.getByRole("button", { name: index === 9 ? "See results" : "Next" }));
   }
   expect(screen.getByText("QUIZ RESULTS")).toBeVisible();
   expect(view.container.querySelector(".ipa-quiz-shell")!.textContent).not.toMatch(vietnamese);
   await user.click(screen.getByRole("button", { name: "Tiếng Việt" }));
   expect(screen.getByText("KẾT QUẢ QUIZ")).toBeVisible();
-});
+}, 10_000);

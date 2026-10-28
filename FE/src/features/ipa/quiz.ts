@@ -1,7 +1,8 @@
-import { ipaLessonGroups, type IpaGroupSlug } from "./lab-catalog";
+import { ipaLessonGroups, type IpaGroupSlug, type IpaLessonGroup } from "./lab-catalog";
 import { quizLexicon, type QuizWord } from "./quiz-lexicon";
 
-export type IpaQuizScope = IpaGroupSlug | "all";
+export type IpaSoundQuizScope = { kind: "sound"; soundKey: string };
+export type IpaQuizScope = IpaGroupSlug | "all" | IpaSoundQuizScope;
 export type IpaQuizQuestionType = "sound-identification" | "odd-one-out";
 export const allQuizQuestionTypes: IpaQuizQuestionType[] = ["sound-identification", "odd-one-out"];
 export type IpaQuizOption = QuizWord;
@@ -40,7 +41,14 @@ function placeAnswer(options: readonly QuizWord[], correct: string, slot: number
 
 export function buildQuizQuestions(scope: IpaQuizScope, count: 10 | 20, types: IpaQuizQuestionType[] = allQuizQuestionTypes, random: QuizRandom = Math.random): IpaQuizQuestion[] {
   if (!types.length) return [];
-  const groups = shuffle(ipaLessonGroups.filter(group => scope === "all" || group.slug === scope), random);
+  let scopedGroups: IpaLessonGroup[];
+  if (scope === "all") scopedGroups = ipaLessonGroups;
+  else if (typeof scope === "string") scopedGroups = ipaLessonGroups.filter(group => group.slug === scope);
+  else scopedGroups = ipaLessonGroups.flatMap(group => {
+    const selected = group.lessons.find(lesson => lesson.key === scope.soundKey);
+    return selected ? [{ ...group, lessons: [selected] }] : [];
+  });
+  const groups = shuffle(scopedGroups, random);
   if (!groups.length) return [];
   const sounds = new Map(groups.map(group => [group.slug, shuffle(group.lessons, random)]));
   const questionTypes = shuffle(Array.from({ length: count }, (_, i) => types[i % types.length]), random);
@@ -63,11 +71,11 @@ export function buildQuizQuestions(scope: IpaQuizScope, count: 10 | 20, types: I
       used.add(signature);
       return {
         id: signature, group: group.slug, groupTitle: group.title, symbol: sound.symbol, type,
-        prompt: type === "sound-identification" ? `Từ nào chứa âm ${sound.symbol}?` : `Ba từ chứa âm ${sound.symbol}. Từ nào không chứa âm này?`,
+        prompt: type === "sound-identification" ? `Bạn nghe thấy từ nào? Nghe từ có âm ${sound.symbol}.` : `Ba trong bốn từ chứa âm ${sound.symbol}. Hãy chọn từ khác biệt.`,
         options: placeAnswer([...selected, ...other], answer.word, slots[index], random),
         correctAnswer: answer.word, answerWord: answer.word, answerSymbol: answer.transcription,
         explanation: type === "sound-identification"
-          ? `${answer.word} ${answer.transcription} chứa âm ${sound.symbol}. Ba từ còn lại không chứa âm này theo phiên âm dùng trong bài.`
+          ? `Từ được phát là ${answer.word} ${answer.transcription}; từ này chứa âm ${sound.symbol}.`
           : `${answer.word} ${answer.transcription} không chứa âm ${sound.symbol}. Ba từ còn lại đều chứa âm này theo phiên âm dùng trong bài.`,
       };
     }

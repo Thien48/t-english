@@ -5,6 +5,7 @@ import type { WordNote, WordNoteInput } from "@/features/vocabulary/word-notes-a
 
 for (const locale of ["vi", "en", "es"] as const) test(`highlighted word and account notebook contract in ${locale}`, async ({ page, context }, testInfo) => {
   const t = readingWordCopy[locale]; const byOwner = new Map<string, WordNote[]>(); const writes: { body: WordNoteInput; csrf: string | undefined }[] = [];
+  const stopLabel = locale === "vi" ? "Dừng phát" : locale === "en" ? "Stop" : "Detener";
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   await page.addInitScript(locale => {
     localStorage.setItem("tenglish-locale", locale); localStorage.setItem("theme", locale === "vi" ? "light" : "dark");
@@ -34,7 +35,7 @@ for (const locale of ["vi", "en", "es"] as const) test(`highlighted word and acc
   await expect(dialog.getByText("/ˈjuːʒuəli/", { exact: true })).toBeVisible();
   await dialog.getByRole("button", { name: t.play, exact: true }).click();
   await expect(dialog.getByRole("button", { name: t.playing, exact: true })).toBeDisabled();
-  await dialog.getByRole("button", { name: t.stop, exact: true }).click();
+  await expect(dialog.getByRole("button", { name: stopLabel, exact: true })).toHaveCount(0);
   await dialog.getByRole("button", { name: t.save, exact: true }).click();
   await expect(dialog.getByText(t.saved, { exact: true })).toBeVisible();
   expect((await new AxeBuilder({ page }).include("dialog").withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations).toEqual([]);
@@ -44,8 +45,17 @@ for (const locale of ["vi", "en", "es"] as const) test(`highlighted word and acc
   await expect(page.getByRole("dialog").getByRole("button", { name: t.remove })).toBeEnabled();
   await page.getByRole("link", { name: t.open, exact: true }).click();
   const notebook = page.locator('section[aria-labelledby="word-notebook-title"]');
-  await expect(notebook.getByRole("heading", { name: "usually", exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "clear", exact: true })).toBeVisible();
+  const card = notebook.getByRole("article").first();
+  const savedNote = writes[0].body;
+  await expect(card.getByRole("heading", { name: "usually", exact: true })).toBeVisible();
+  await expect(card.locator("p").first()).toContainText(`${t.ipaLabel}: ${savedNote.ipa}`);
+  await expect(card.getByText(t.englishMeaning, { exact: true })).toBeVisible(); await expect(card.getByText(savedNote.meaningEn, { exact: true })).toHaveAttribute("lang", "en");
+  await expect(card.getByText(t.vietnameseMeaning, { exact: true })).toBeVisible(); await expect(card.getByText(savedNote.meaningVi, { exact: true })).toHaveAttribute("lang", "vi");
+  if (locale === "es") { await expect(card.getByText(t.spanishMeaning, { exact: true })).toBeVisible(); await expect(card.getByText(savedNote.meaningEs, { exact: true })).toHaveAttribute("lang", "es"); }
+  const playSaved = card.getByRole("button", { name: t.play, exact: true }); await playSaved.focus(); await page.keyboard.press("Enter");
+  await expect(playSaved).toBeDisabled(); await expect(notebook.getByRole("button", { name: stopLabel, exact: true })).toHaveCount(0);
+  expect((await new AxeBuilder({ page }).include('section[aria-labelledby="word-notebook-title"]').withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations).toEqual([]);
+  await page.screenshot({ path: testInfo.outputPath("word-notebook.png") });
   await page.reload(); await expect(notebook.getByRole("heading", { name: "usually" })).toBeVisible();
   await context.addCookies([{ name: "e2e_admin", value: "3", url: "http://127.0.0.1:3100" }]); await page.reload();
   await expect(notebook.getByText(t.empty)).toBeVisible();

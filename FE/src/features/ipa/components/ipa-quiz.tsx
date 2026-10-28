@@ -3,9 +3,9 @@
 import { useIpaText } from "@/i18n/use-ipa-text";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, Check, RotateCcw, Target, Volume2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, LogOut, RotateCcw, Target, Volume2, X } from "lucide-react";
 import { ipaLessonGroups, type IpaGroupSlug, type IpaLesson } from "../lab-catalog";
-import { allQuizQuestionTypes, buildQuizQuestions, reshuffleQuestions, type IpaQuizAnswer, type IpaQuizQuestion, type IpaQuizQuestionType, type IpaQuizScope } from "../quiz";
+import { allQuizQuestionTypes, buildQuizQuestions, reshuffleQuestions, targetPhoneme, type IpaQuizAnswer, type IpaQuizOption, type IpaQuizQuestion, type IpaQuizQuestionType, type IpaQuizScope } from "../quiz";
 import { useQuizSpeech } from "../use-quiz-speech";
 import { IpaGuideModal } from "./ipa-guide-modal";
 import { useLocale } from "@/i18n/locale-provider";
@@ -14,10 +14,24 @@ import styles from "./ipa-quiz.module.css";
 
 const sessionNotice = "Kết quả chỉ có trong lượt luyện này, chưa lưu vào tiến độ hoặc chuỗi ngày học.";
 const accentNotice = "Chấm theo phiên âm Anh-Anh dùng trong bài (gồm /ʊə/ truyền thống). Giọng đọc tổng hợp có thể khác theo trình duyệt.";
+const quizLessons = ipaLessonGroups.flatMap(group => group.lessons);
+
+function lessonForOption(option: IpaQuizOption, fallbackSymbol: string) {
+  const fallback = quizLessons.find(lesson => lesson.symbol === fallbackSymbol);
+  if (fallback && option.phonemes.includes(targetPhoneme(fallback.symbol))) return fallback;
+  return quizLessons.find(lesson => option.phonemes.includes(targetPhoneme(lesson.symbol))) ?? fallback;
+}
+
+function HighlightedPrompt({ prompt, symbol }: { prompt: string; symbol: string }) {
+  const index = prompt.indexOf(symbol);
+  if (index < 0) return prompt;
+  return <>{prompt.slice(0, index)}<mark>{symbol}</mark>{prompt.slice(index + symbol.length)}</>;
+}
 
 export function IpaQuiz({ scope, returnGroup, onExit }: { scope: IpaQuizScope; returnGroup: IpaGroupSlug; onExit: (group: IpaGroupSlug) => void }) {
   const text = useIpaText();
   const { locale } = useLocale();
+  const scopedSound = typeof scope === "object" ? quizLessons.find(lesson => lesson.key === scope.soundKey) : undefined;
   const [questionCount, setQuestionCount] = useState<10 | 20>(10);
   const [questionTypes, setQuestionTypes] = useState<IpaQuizQuestionType[]>(allQuizQuestionTypes);
   const [session, setSession] = useState<{ questions: IpaQuizQuestion[]; round: number; missed: boolean } | null>(null);
@@ -37,9 +51,9 @@ export function IpaQuiz({ scope, returnGroup, onExit }: { scope: IpaQuizScope; r
 
   return <section className={`${styles.shell} ipa-quiz-shell`} aria-labelledby="quiz-title" lang={locale}>
     <button className="ipa-quiz-close" type="button" onClick={() => onExit(returnGroup)}><X size={18} />{text("Quay lại IPA Lab")}</button>
-    <div className="ipa-quiz-setup"><span><Target /></span><p className="eyebrow">IPA QUIZ</p><h1 id="quiz-title">{text("Thiết lập bài kiểm tra")}</h1><p>{scope === "all" ? text("Câu hỏi được phân bố trên toàn bộ 8 nhóm âm.") : text("Tập trung vào nhóm {group}.", { group: ipaLessonGroups.find(group => group.slug === scope)?.title ?? "" })}</p>
+    <div className="ipa-quiz-setup"><span><Target /></span><p className="eyebrow">IPA QUIZ</p><h1 id="quiz-title">{text("Thiết lập bài kiểm tra")}</h1><p>{scope === "all" ? text("Câu hỏi được phân bố trên toàn bộ 8 nhóm âm.") : scopedSound ? text("Tập trung vào âm {sound}.", { sound: scopedSound.symbol }) : text("Tập trung vào nhóm {group}.", { group: ipaLessonGroups.find(group => group.slug === scope)?.title ?? "" })}</p>
       <fieldset className="ipa-quiz-types"><legend>{text("Loại câu hỏi")}</legend>
-        <label><input type="checkbox" checked={questionTypes.includes("sound-identification")} onChange={() => toggleType("sound-identification")} /><span><strong>{text("Nhận diện âm")}</strong><small>{text("Chọn từ chứa âm IPA được hỏi.")}</small></span></label>
+        <label><input type="checkbox" checked={questionTypes.includes("sound-identification")} onChange={() => toggleType("sound-identification")} /><span><strong>{text("Nghe và nhận diện")}</strong><small>{text("Nghe một từ, rồi chọn đáp án đúng.")}</small></span></label>
         <label><input type="checkbox" checked={questionTypes.includes("odd-one-out")} onChange={() => toggleType("odd-one-out")} /><span><strong>Odd One Out</strong><small>{text("Ba từ chứa âm được hỏi, chọn từ không chứa âm đó.")}</small></span></label>
       </fieldset>
       <fieldset className="ipa-quiz-count"><legend>{text("Số câu hỏi")}</legend>{([10, 20] as const).map(count => <label key={count}><input type="radio" name="question-count" checked={questionCount === count} onChange={() => setQuestionCount(count)} />{count}</label>)}</fieldset>
@@ -56,62 +70,90 @@ function QuizSession({ questions, missed, onExit, onNewSet, onReview }: {
   const text = useIpaText();
   const { locale } = useLocale();
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState<IpaQuizAnswer[]>([]);
-  const [selected, setSelected] = useState<string>();
-  const [checked, setChecked] = useState(false);
+  const [selections, setSelections] = useState<Record<string, string>>({});
+  const [responses, setResponses] = useState<Record<string, IpaQuizAnswer>>({});
+  const [showResults, setShowResults] = useState(false);
+  const [feedbackQuestion, setFeedbackQuestion] = useState<string>();
   const [guide, setGuide] = useState<IpaLesson>();
   const title = useRef<HTMLHeadingElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
   const speech = useQuizSpeech();
-  const complete = answers.length === questions.length;
-  useEffect(() => { if (!complete) title.current?.focus(); }, [currentIndex, complete]);
-  useEffect(() => { if (checked) feedback.current?.focus(); }, [checked]);
   const question = questions[currentIndex];
-  if (complete) return <QuizResult answers={answers} missed={missed} onNewSet={onNewSet} onExit={onExit} onReview={onReview} />;
+  const selected = selections[question.id];
+  const response = responses[question.id];
+  const checked = Boolean(response);
+  const answered = Object.keys(responses).length;
+  const answerList = questions.map(item => responses[item.id]).filter((answer): answer is IpaQuizAnswer => Boolean(answer));
+  useEffect(() => { if (!showResults) title.current?.focus(); }, [currentIndex, showResults]);
+  useEffect(() => { if (feedbackQuestion === question.id) feedback.current?.focus(); }, [feedbackQuestion, question.id]);
+  if (showResults) return <QuizResult answers={answerList} missed={missed} onNewSet={onNewSet} onExit={onExit} onReview={onReview} />;
 
-  function checkAnswer() { if (!selected || checked) return; speech.stop(); setChecked(true); }
+  function checkAnswer() {
+    if (!selected || checked) return;
+    speech.stop();
+    setResponses(current => ({ ...current, [question.id]: { question, selectedAnswer: selected, correct: selected === question.correctAnswer } }));
+    setFeedbackQuestion(question.id);
+  }
+  function moveTo(index: number) {
+    speech.stop();
+    setGuide(undefined);
+    setFeedbackQuestion(undefined);
+    setCurrentIndex(index);
+  }
   function nextQuestion() {
-    if (!selected || !checked) return;
-    speech.stop();
-    setAnswers(current => [...current, { question, selectedAnswer: selected, correct: selected === question.correctAnswer }]);
-    setSelected(undefined); setChecked(false); setCurrentIndex(current => current + 1);
+    if (currentIndex < questions.length - 1) return moveTo(currentIndex + 1);
+    if (answered === questions.length) return setShowResults(true);
+    const unanswered = questions.findIndex(item => !responses[item.id]);
+    if (unanswered >= 0) moveTo(unanswered);
   }
-  function showGuide() {
+  function showGuide(option: IpaQuizOption) {
     speech.stop();
-    setGuide(ipaLessonGroups.flatMap(group => group.lessons).find(lesson => lesson.symbol === question.symbol));
+    setGuide(lessonForOption(option, question.symbol));
   }
+  const typeLabel = question.type === "sound-identification" ? text("Nghe và nhận diện") : "Odd One Out";
+  const nextLabel = currentIndex === questions.length - 1 && answered === questions.length ? text("Xem kết quả") : text("Câu sau");
+  const cardState = checked ? response?.correct ? styles.questionCorrect : styles.questionWrong : "";
 
   return <section className={`${styles.shell} ipa-quiz-shell`} aria-labelledby="quiz-question" lang={locale}>
-    <div className="ipa-quiz-progress"><button type="button" onClick={onExit}><ArrowLeft size={17} />{text("Thoát quiz")}</button><span>{missed ? text("Ôn câu sai · ") : ""}{text("Câu")} {currentIndex + 1}/{questions.length}</span><div role="progressbar" aria-label={text("Số câu đã trả lời")} aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={answers.length}><i style={{ width: `${answers.length / questions.length * 100}%` }} /></div></div>
-    <article className="ipa-quiz-question"><p>{question.groupTitle} · {question.type === "sound-identification" ? text("Nhận diện âm") : "Odd One Out"}</p>
-      <h1 id="quiz-question" ref={title} tabIndex={-1} className={styles.focusTitle}>{quizPrompt(locale, question)}</h1>
-      <form onSubmit={event => { event.preventDefault(); checkAnswer(); }}>
-        <fieldset className={styles.choices} disabled={checked}><legend>{text("Chọn một đáp án")}</legend><div className="ipa-answer-grid">
+    <header className={styles.sessionHeader}>
+      <span className={styles.sessionMeta}>{missed ? text("Ôn câu sai · ") : ""}{text("Câu")} {currentIndex + 1} / {questions.length} · {typeLabel}</span>
+      <button className={styles.exit} type="button" onClick={() => { speech.stop(); onExit(); }}><LogOut size={17} />{text("Thoát quiz")}</button>
+      <div className={styles.progress} role="progressbar" aria-label={text("Tiến độ câu hỏi")} aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={currentIndex + 1}><i style={{ width: `${(currentIndex + 1) / questions.length * 100}%` }} /></div>
+    </header>
+    <form className={styles.sessionForm} onSubmit={event => { event.preventDefault(); checkAnswer(); }}>
+      <article className={`ipa-quiz-question ${styles.questionCard} ${cardState}`} data-quiz-question>
+        <h1 id="quiz-question" ref={title} tabIndex={-1} className={styles.focusTitle}><HighlightedPrompt prompt={quizPrompt(locale, question)} symbol={question.symbol} /></h1>
+        {question.type === "sound-identification" && <button className={styles.heroAudio} type="button" disabled={speech.playingWord === question.correctAnswer} aria-label={text("Nghe câu hỏi")} aria-pressed={speech.playingWord === question.correctAnswer} onClick={() => speech.speak(question.correctAnswer)}><Volume2 aria-hidden="true" /></button>}
+        <fieldset className={styles.choices}><legend className="sr-only">{text("Chọn một đáp án")}</legend><div className={`ipa-answer-grid ${styles.answerGrid}`}>
           {question.options.map((option, index) => {
-            const state = checked ? option.word === question.correctAnswer ? "correct" : option.word === selected ? "wrong" : "muted" : option.word === selected ? "selected" : "";
-            return <div className={`ipa-answer-option ${state}`} key={option.word}>
+            const state = checked ? option.word === question.correctAnswer ? "correct" : option.word === response?.selectedAnswer ? "wrong" : "" : option.word === selected ? "selected" : "";
+            const optionLesson = lessonForOption(option, question.symbol);
+            return <div className={`ipa-answer-option ${styles.option} ${state ? styles[state] : ""} ${state}`} key={option.word}>
               <label className={styles.choice}>
-                <input type="radio" name={`answer-${currentIndex}`} aria-label={checked ? `${text("Chọn {word}", { word: option.word })} ${option.transcription}` : text("Chọn {word}", { word: option.word })} checked={selected === option.word} onChange={() => setSelected(option.word)} />
-                <span aria-hidden="true">{String.fromCharCode(65 + index)}</span><strong lang="en">{option.word}{checked && <small>{option.transcription}</small>}</strong>
-                {state === "correct" && <Check size={18} aria-hidden="true" />}{state === "wrong" && <X size={18} aria-hidden="true" />}
+                <input type="radio" name={`answer-${currentIndex}`} disabled={checked} aria-label={checked ? `${text("Chọn {word}", { word: option.word })} ${option.transcription}` : text("Chọn {word}", { word: option.word })} checked={selected === option.word} onChange={() => setSelections(current => ({ ...current, [question.id]: option.word }))} />
+                <span className={styles.optionLetter} aria-hidden="true">{String.fromCharCode(65 + index)}</span><strong lang="en"><span>{option.word}</span>{checked && <small>{option.transcription}</small>}</strong>
+                {state === "correct" && <Check className={styles.stateIcon} size={19} aria-hidden="true" />}{state === "wrong" && <X className={styles.stateIcon} size={19} aria-hidden="true" />}
               </label>
+              {checked && <div className={styles.optionActions}>
+                <button type="button" disabled={speech.playingWord === option.word} onClick={() => speech.speak(option.word)} aria-label={text("Nghe phát âm từ {word}", { word: option.word })}><Volume2 size={17} aria-hidden="true" /></button>
+                {optionLesson && <button type="button" onClick={() => showGuide(option)} aria-label={text("Guide âm {sound} cho từ {word}", { sound: optionLesson.symbol, word: option.word })}><BookOpen size={17} aria-hidden="true" /></button>}
+              </div>}
             </div>;
           })}
         </div></fieldset>
-        <div className={styles.audioChoices} role="group" aria-label={text("Nghe từ mẫu")}>
-          {question.options.map(option => <button key={option.word} type="button" disabled={speech.playingWord === option.word} onClick={() => speech.speak(option.word)} aria-label={text("Nghe phát âm từ {word}", { word: option.word })}><Volume2 size={16} aria-hidden="true" /><span lang="en">{option.word}</span></button>)}
-        </div>
-        {speech.playingWord && <p className={styles.audioStatus} role="status">{text("Đang phát:")} <span lang="en">{speech.playingWord}</span><button type="button" onClick={speech.stop}>{text("Dừng phát")}</button></p>}
         {speech.audioError && <p className="ipa-audio-error" role="alert">{text("Không phát được từ mẫu. Bạn vẫn có thể làm bài và xem phiên âm khi kiểm tra.")}</p>}
-        <button className="ipa-check-answer" type="submit" disabled={!selected || checked}><Check size={17} />{text("Kiểm tra đáp án")}</button>
-      </form>
-      {checked && <div className={`${styles.feedback} ${selected === question.correctAnswer ? "ipa-answer-feedback correct" : "ipa-answer-feedback wrong"}`} role="status" ref={feedback} tabIndex={-1}>
-        <strong>{selected === question.correctAnswer ? text("Chính xác") : text("Chưa chính xác")}</strong><span>{text("Đáp án đúng:")} {quizExplanation(locale, question)}</span>
-        <button type="button" className={styles.guide} onClick={showGuide}><BookOpen size={16} />{text("Guide âm {sound}", { sound: question.symbol })}</button>
-      </div>}
-      <button className="ipa-next-question" type="button" disabled={!checked} onClick={nextQuestion}>{currentIndex === questions.length - 1 ? text("Xem kết quả") : text("Câu tiếp theo")}<ArrowRight size={17} /></button>
+        {checked && response && <div className={`${styles.feedback} ${response.correct ? styles.feedbackCorrect : styles.feedbackWrong}`} role="status" ref={feedback} tabIndex={-1}>
+          <strong>{response.correct ? <Check size={17} aria-hidden="true" /> : <X size={17} aria-hidden="true" />}{response.correct ? text("Chính xác") : text("Chưa chính xác")}</strong><span>{quizExplanation(locale, question)}</span>
+        </div>}
+      </article>
+      <nav className={styles.questionNav} aria-label={text("Điều hướng câu hỏi")}>
+        <button type="button" disabled={currentIndex === 0} onClick={() => moveTo(currentIndex - 1)}><ArrowLeft size={17} />{text("Câu trước")}</button>
+        {!checked ? <button className={styles.check} type="submit" disabled={!selected}><Check size={17} />{text("Kiểm tra đáp án")}</button> : <span />}
+        <button type="button" disabled={currentIndex === questions.length - 1 && !checked} onClick={nextQuestion}>{nextLabel}<ArrowRight size={17} /></button>
+      </nav>
+      <p className={styles.answered}>{text("Đã trả lời: {answered}/{total}", { answered, total: questions.length })}</p>
       <p className={styles.notice}>{text(accentNotice)}</p>
-    </article>
+    </form>
     {guide && <IpaGuideModal lesson={guide} onClose={() => setGuide(undefined)} />}
   </section>;
 }

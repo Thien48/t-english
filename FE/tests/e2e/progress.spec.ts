@@ -1,10 +1,10 @@
 import { test, expect } from "./fixtures";
+import { chooseLocale } from "./preferences-helpers";
 
 test("learner restores a checkpoint, completes it, and sees translated progress", async ({ page, context, progress }) => {
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   await page.goto("/home/history");
-  const language = page.getByRole("combobox").first();
-  await language.selectOption("en");
+  await chooseLocale(page, "en");
 
   await expect(page.getByRole("heading", { name: "Your progress" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Your learning streak" })).toBeVisible();
@@ -25,15 +25,15 @@ test("learner restores a checkpoint, completes it, and sees translated progress"
   await expect(page.getByRole("status")).toContainText("2");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
-  await language.selectOption("vi");
+  await chooseLocale(page, "vi");
   await expect(page.getByRole("heading", { name: "Tiến độ học tập" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Âm i ngắn", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Chọn âm i ngắn" })).toBeVisible();
-  await language.selectOption("es");
+  await chooseLocale(page, "es");
   await expect(page.getByRole("heading", { name: "Tu progreso" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "i corta" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Elige el sonido i corto" })).toBeVisible();
-  await language.selectOption("en");
+  await chooseLocale(page, "en");
 
   await page.getByRole("button", { name: "Mark complete" }).click();
   await expect(page.getByRole("status")).toContainText("Progress saved.");
@@ -48,12 +48,12 @@ test("shows empty and unauthenticated progress states accessibly", async ({ page
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   progress.mode = "empty";
   await page.goto("/home/history");
-  await page.getByRole("combobox").first().selectOption("en");
+  await chooseLocale(page, "en");
   await expect(page.getByText("You have no saved lesson progress yet.")).toBeVisible();
 
   progress.mode = "unauthenticated";
   await page.reload();
-  await page.getByRole("combobox").first().selectOption("en");
+  await chooseLocale(page, "en");
   await expect(page.getByText("Your session has expired")).toBeVisible();
   await expect(page.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/login");
   await expect(page.getByText("Short i")).toHaveCount(0);
@@ -63,7 +63,7 @@ test("recovers from an unavailable progress API and keeps the layout within the 
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   progress.mode = "unavailable";
   await page.goto("/home/history");
-  await page.getByRole("combobox").first().selectOption("en");
+  await chooseLocale(page, "en");
   await expect(page.getByText("Progress could not be loaded")).toBeVisible();
   progress.mode = "success";
   await page.getByRole("alert").filter({ hasText: "Progress could not be loaded" })

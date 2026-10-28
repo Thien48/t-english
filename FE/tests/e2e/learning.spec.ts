@@ -1,11 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "./fixtures";
 import { sounds } from "../fixtures/ipa";
+import { chooseLocale } from "./preferences-helpers";
 
 test("keyboard filtering selects a sound without layout overflow", async ({ page, catalog }) => {
   await page.goto("/learn");
   await expect(page.getByRole("button", { name: /\/iː\// })).toBeVisible();
-  await page.getByRole("combobox", { name: "Ngôn ngữ" }).selectOption("en");
+  await chooseLocale(page, "en");
   const filter = page.getByRole("group", { name: "IPA Lab" }).getByRole("button", { name: "Consonants", exact: true });
   await filter.focus();
   await page.keyboard.press("Enter");
@@ -19,20 +20,19 @@ test("keyboard filtering selects a sound without layout overflow", async ({ page
 
 test("locale and theme persist across reload and expose usable controls", async ({ page }) => {
   await page.goto("/learn");
-  const languages = page.getByRole("combobox");
-  await languages.selectOption("en");
+  await chooseLocale(page, "en");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hello there. Let's make progress.");
-  await languages.selectOption("es");
+  await chooseLocale(page, "es");
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
   await expect(page.getByText(sounds[0].instructions.es)).toBeVisible();
-  await languages.focus();
+  await page.locator("[data-language-trigger]").focus();
   await page.keyboard.press("Tab");
   const theme = page.getByRole("button", { name: "Cambiar tema claro/oscuro" });
   await expect(theme).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("html")).toHaveClass(/dark/);
   await page.reload();
-  await expect(page.getByRole("combobox", { name: "Idioma" })).toHaveValue("es");
+  await expect(page.locator("[data-language-trigger]")).toHaveAccessibleName("Idioma: Español");
   await expect(page.locator("html")).toHaveClass(/dark/);
   await page.getByRole("button", { name: "Cambiar tema claro/oscuro" }).click();
   await expect(page.locator("html")).not.toHaveClass(/dark/);
@@ -41,7 +41,7 @@ test("locale and theme persist across reload and expose usable controls", async 
 test("empty and failed API states recover through the visible retry control", async ({ page, catalog }) => {
   catalog.mode = "empty";
   await page.goto("/learn");
-  await page.getByRole("combobox").selectOption("en");
+  await chooseLocale(page, "en");
   await expect(page.getByText("No sounds in this category yet.")).toBeVisible();
   catalog.mode = "unavailable";
   await page.reload();

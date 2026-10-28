@@ -52,6 +52,9 @@ import com.tenglish.config.SessionRevocationService;
 
 class AdminOidcProtocolTests {
     private static ControlledOidcProvider provider;
+    private static final String WORD_NOTE = """
+            {"term":"Journey","ipa":"/journey/","meaningEn":"a trip","meaningVi":"chuyến đi","meaningEs":"viaje","example":"A short journey.","sourceTitle":"Lesson","sourceUrl":"","licenseName":"","licenseUrl":"","translationSource":"authored"}
+            """;
 
     @BeforeAll
     static void startProvider() throws Exception {
@@ -133,6 +136,47 @@ class AdminOidcProtocolTests {
             var login = complete(idleApp);
             Thread.sleep(1200);
             assertThat(profile(idleApp, login.client()).statusCode()).isEqualTo(401);
+        }
+    }
+
+    @Test
+    void givesVerifiedAdminOwnerScopedLearnerVocabularyWithoutEmailLinking() throws Exception {
+        provider.subject = "admin-subject";
+        try (var app = startApp("admin-vocabulary", "10s", "30m")) {
+            var jdbc = app.context().getBean(JdbcTemplate.class);
+            var admin = complete(app);
+            UUID adminUserId = jdbc.queryForObject(
+                    "SELECT user_id FROM user_identities WHERE provider='google' AND provider_subject=?",
+                    UUID.class, "admin-subject");
+            assertThat(profile(app, admin.client()).body()).contains("\"id\":\"" + adminUserId + "\"",
+                    "\"role\":\"ADMIN\"");
+
+            var missingCsrf = send(admin.client(), url(app, "/api/v1/me/word-notes"), "POST", WORD_NOTE,
+                    Map.of("Content-Type", "application/json"));
+            assertThat(missingCsrf.statusCode()).isEqualTo(403);
+            var saved = send(admin.client(), url(app, "/api/v1/me/word-notes"), "POST", WORD_NOTE,
+                    Map.of("Content-Type", "application/json", "X-XSRF-TOKEN", csrfToken(app, admin.client())));
+            assertThat(saved.statusCode()).isEqualTo(201);
+            String noteId = jsonString(saved.body(), "id");
+            assertThat(send(admin.client(), url(app, "/api/v1/me/word-notes"), "GET", null, Map.of()).body())
+                    .contains("Journey", "chuyến đi");
+            assertThat(send(admin.client(), url(app, "/api/v1/dictionary?term=http%3A%2F%2Flocalhost"),
+                    "GET", null, Map.of()).statusCode()).isEqualTo(400);
+            assertThat(send(admin.client(), url(app, "/api/v1/me/streak"), "GET", null, Map.of()).statusCode())
+                    .isEqualTo(403);
+
+            provider.subject = "other-learner-subject";
+            var learner = complete(app);
+            UUID learnerId = jdbc.queryForObject(
+                    "SELECT user_id FROM user_identities WHERE provider='google' AND provider_subject=?",
+                    UUID.class, "other-learner-subject");
+            assertThat(learnerId).isNotEqualTo(adminUserId);
+            assertThat(send(learner.client(), url(app, "/api/v1/me/word-notes"), "GET", null, Map.of()).body())
+                    .contains("\"items\":[]").doesNotContain("Journey");
+            assertThat(send(learner.client(), url(app, "/api/v1/me/word-notes/" + noteId), "DELETE", null,
+                    Map.of("X-XSRF-TOKEN", csrfToken(app, learner.client()))).statusCode()).isEqualTo(204);
+            assertThat(send(admin.client(), url(app, "/api/v1/me/word-notes"), "GET", null, Map.of()).body())
+                    .contains("Journey");
         }
     }
 

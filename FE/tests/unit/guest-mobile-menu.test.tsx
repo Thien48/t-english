@@ -11,7 +11,7 @@ it("opens by keyboard with sign-in focus, native language and visible theme labe
   const user = userEvent.setup(), opened = vi.fn(); render(<LocaleProvider><GuestMobileMenu onOpen={opened} /></LocaleProvider>);
   const trigger = screen.getByRole("button", { name: guestCopy.vi.settings }); trigger.focus(); await user.keyboard("{Enter}"); expect(opened).toHaveBeenCalledTimes(1);
   const panel = screen.getByRole("region", { name: guestCopy.vi.settings }); const login = within(panel).getByRole("link", { name: guestCopy.vi.login }); expect(login).toHaveFocus(); expect(login).toHaveAttribute("href", "/login");
-  await user.tab(); expect(within(panel).getByRole("combobox")).toHaveFocus(); await user.selectOptions(within(panel).getByRole("combobox"), "en");
+  await user.tab(); const language = within(panel).getByRole("button", { name: "Ngôn ngữ: Tiếng Việt" }); expect(language).toHaveFocus(); await user.click(language); await user.click(within(panel).getByRole("option", { name: "English" }));
   const english = screen.getByRole("region", { name: guestCopy.en.settings }); await user.click(within(english).getByRole("button", { name: messages.en.theme })); expect(theme).toHaveBeenCalledWith("dark"); expect(localStorage.getItem("tenglish-locale")).toBe("en"); expect(fetch).not.toHaveBeenCalled();
 });
 it("closes on Escape with trigger focus and outside click without stealing focus", async () => {

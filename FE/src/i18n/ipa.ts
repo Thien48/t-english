@@ -14,6 +14,7 @@ const translations: Record<string, readonly [string, string]> = {
   "Nhóm âm IPA": ["IPA sound groups", "Grupos de sonidos IPA"],
   "Luyện cả nhóm": ["Practice group", "Practicar grupo"],
   "Quiz nhóm": ["Group quiz", "Quiz del grupo"],
+  "Quiz âm {sound}": ["Quiz for {sound}", "Quiz del sonido {sound}"],
   "Luyện tập": ["Practice", "Practicar"],
   "Chưa xong": ["To do", "Pendiente"],
   "Đã xong": ["Done", "Hecho"],
@@ -157,9 +158,12 @@ const translations: Record<string, readonly [string, string]> = {
   "Thiết lập bài kiểm tra": ["Set up your quiz", "Configura tu quiz"],
   "Câu hỏi được phân bố trên toàn bộ 8 nhóm âm.": ["Questions cover all 8 sound groups.", "Las preguntas cubren los 8 grupos de sonidos."],
   "Tập trung vào nhóm {group}.": ["Focus on {group}.", "Centrado en {group}."],
+  "Tập trung vào âm {sound}.": ["Focus on {sound}.", "Centrado en {sound}."],
   "Loại câu hỏi": ["Question types", "Tipos de preguntas"],
   "Nhận diện âm": ["Sound identification", "Identificar sonidos"],
   "Chọn từ chứa âm IPA được hỏi.": ["Choose the word containing the target IPA sound.", "Elige la palabra que contiene el sonido IPA indicado."],
+  "Nghe và nhận diện": ["Listen and identify", "Escucha e identifica"],
+  "Nghe một từ, rồi chọn đáp án đúng.": ["Hear one word, then choose the matching answer.", "Escucha una palabra y elige la respuesta correcta."],
   "Ba từ chứa âm được hỏi, chọn từ không chứa âm đó.": ["Three words contain the target sound; choose the one that does not.", "Tres palabras contienen el sonido indicado; elige la que no lo contiene."],
   "Số câu hỏi": ["Number of questions", "Número de preguntas"],
   "Chọn ít nhất một loại câu hỏi.": ["Choose at least one question type.", "Elige al menos un tipo de pregunta."],
@@ -167,11 +171,10 @@ const translations: Record<string, readonly [string, string]> = {
   "Ôn câu sai · ": ["Review mistakes · ", "Repasar errores · "],
   "Câu": ["Question", "Pregunta"],
   "Số câu đã trả lời": ["Questions answered", "Preguntas respondidas"],
+  "Tiến độ câu hỏi": ["Question progress", "Progreso de preguntas"],
   "Chọn một đáp án": ["Choose one answer", "Elige una respuesta"],
   "Chọn {word}": ["Choose {word}", "Elegir {word}"],
   "Nghe phát âm từ {word}": ["Hear {word}", "Escuchar {word}"],
-  "Đang phát:": ["Playing:", "Reproduciendo:"],
-  "Dừng phát": ["Stop playback", "Detener reproducción"],
   "Không phát được từ mẫu. Bạn vẫn có thể làm bài và xem phiên âm khi kiểm tra.": ["Examples could not be played. You can still answer and see transcriptions after checking.", "No se pudieron reproducir los ejemplos. Puedes responder y ver las transcripciones al comprobar."],
   "Kiểm tra đáp án": ["Check answer", "Comprobar respuesta"],
   "Chính xác": ["Correct", "Correcto"],
@@ -180,6 +183,12 @@ const translations: Record<string, readonly [string, string]> = {
   "Guide âm {sound}": ["Guide to {sound}", "Guía de {sound}"],
   "Xem kết quả": ["See results", "Ver resultados"],
   "Câu tiếp theo": ["Next question", "Siguiente pregunta"],
+  "Câu trước": ["Previous", "Anterior"],
+  "Câu sau": ["Next", "Siguiente"],
+  "Điều hướng câu hỏi": ["Question navigation", "Navegación de preguntas"],
+  "Đã trả lời: {answered}/{total}": ["Answered: {answered}/{total}", "Respondidas: {answered}/{total}"],
+  "Nghe câu hỏi": ["Play question", "Escuchar pregunta"],
+  "Guide âm {sound} cho từ {word}": ["Guide to {sound} for {word}", "Guía de {sound} para {word}"],
   "KẾT QUẢ ÔN CÂU SAI": ["MISTAKE REVIEW RESULTS", "RESULTADOS DEL REPASO"],
   "KẾT QUẢ QUIZ": ["QUIZ RESULTS", "RESULTADOS DEL QUIZ"],
   "Làm rất tốt!": ["Great work!", "¡Muy bien!"],
@@ -204,6 +213,9 @@ const translations: Record<string, readonly [string, string]> = {
   "Làm đề mới": ["New quiz", "Nuevo quiz"],
   "Từ nào chứa âm {sound}?": ["Which word contains {sound}?", "¿Qué palabra contiene {sound}?"],
   "Ba từ chứa âm {sound}. Từ nào không chứa âm này?": ["Three words contain {sound}. Which word does not?", "Tres palabras contienen {sound}. ¿Cuál no lo contiene?"],
+  "Bạn nghe thấy từ nào? Nghe từ có âm {sound}.": ["Which word do you hear? Listen for {sound}.", "¿Qué palabra oyes? Escucha el sonido {sound}."],
+  "Ba trong bốn từ chứa âm {sound}. Hãy chọn từ khác biệt.": ["Three of these words contain {sound}; choose the odd one out.", "Tres palabras contienen {sound}; elige la diferente."],
+  "Từ được phát là {word} {transcription}; từ này chứa âm {sound}.": ["The word you heard is {word} {transcription}; it contains {sound}.", "La palabra que oíste es {word} {transcription}; contiene {sound}."],
   "{word} {transcription} chứa âm {sound}. Ba từ còn lại không chứa âm này theo phiên âm dùng trong bài.": ["{word} {transcription} contains {sound}. The other three words do not, according to the transcriptions used here.", "{word} {transcription} contiene {sound}. Las otras tres palabras no lo contienen según estas transcripciones."],
   "{word} {transcription} không chứa âm {sound}. Ba từ còn lại đều chứa âm này theo phiên âm dùng trong bài.": ["{word} {transcription} does not contain {sound}. The other three words do, according to the transcriptions used here.", "{word} {transcription} no contiene {sound}. Las otras tres palabras sí lo contienen según estas transcripciones."],
 };
@@ -214,12 +226,12 @@ export function ipaText(locale: Locale, message: string, values: Record<string, 
 }
 
 export function quizPrompt(locale: Locale, question: IpaQuizQuestion) {
-  return ipaText(locale, question.type === "sound-identification" ? "Từ nào chứa âm {sound}?" : "Ba từ chứa âm {sound}. Từ nào không chứa âm này?", { sound: question.symbol });
+  return ipaText(locale, question.type === "sound-identification" ? "Bạn nghe thấy từ nào? Nghe từ có âm {sound}." : "Ba trong bốn từ chứa âm {sound}. Hãy chọn từ khác biệt.", { sound: question.symbol });
 }
 
 export function quizExplanation(locale: Locale, question: IpaQuizQuestion) {
   return ipaText(locale, question.type === "sound-identification"
-    ? "{word} {transcription} chứa âm {sound}. Ba từ còn lại không chứa âm này theo phiên âm dùng trong bài."
+    ? "Từ được phát là {word} {transcription}; từ này chứa âm {sound}."
     : "{word} {transcription} không chứa âm {sound}. Ba từ còn lại đều chứa âm này theo phiên âm dùng trong bài.",
     { word: question.answerWord, transcription: question.answerSymbol, sound: question.symbol });
 }

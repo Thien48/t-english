@@ -46,6 +46,20 @@ describe("IPA quiz validity", () => {
       if (types.length === 2) expect(questions.filter(question => question.type === types[0])).toHaveLength(count / 2);
     }
   });
+  it("keeps every sound-card quiz fixed to its selected sound", () => {
+    for (const group of ipaLessonGroups) for (const lesson of group.lessons) for (const count of [10, 20] as const) for (const types of choices) {
+      const questions = buildQuizQuestions({ kind: "sound", soundKey: lesson.key }, count, types, seeded(count + lesson.key.length + types.length));
+      expect(questions).toHaveLength(count);
+      expect(new Set(questions.map(question => question.symbol))).toEqual(new Set([lesson.symbol]));
+      expect(new Set(questions.map(question => question.group))).toEqual(new Set([group.slug]));
+      for (const question of questions) {
+        const valid = question.options.filter(option => question.type === "sound-identification" ? containsSound(option, lesson.symbol) : !containsSound(option, lesson.symbol));
+        expect(valid).toHaveLength(1);
+        expect(valid[0].word).toBe(question.correctAnswer);
+      }
+    }
+    expect(buildQuizQuestions({ kind: "sound", soundKey: "missing" }, 10)).toEqual([]);
+  });
   it("varies real sessions, keeps seeded runs reproducible and reshuffles only requested missed items", () => {
     const first = buildQuizQuestions("all", 20, allQuizQuestionTypes, seeded(17));
     expect(buildQuizQuestions("all", 20, allQuizQuestionTypes, seeded(17))).toEqual(first);

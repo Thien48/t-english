@@ -34,24 +34,26 @@ export function WordNotebook() {
     finally { pending.current = false; if (mounted.current) setBusy(undefined); }
   }
   return <section className={styles.panel} aria-labelledby="word-notebook-title" lang={locale}>
-    <header><h2 id="word-notebook-title">{t.notebook}</h2><p>{t.notebookHint}</p><Link href="/home/reading">{t.reading}</Link></header>
+    <header><h2 id="word-notebook-title">{t.notebook}</h2><p>{t.notebookHint}</p><p className={styles.voice}>{t.voice}</p><Link href="/home/reading">{t.reading}</Link></header>
     {status === "ready" && !!result?.items.length && <div className={styles.review}><button type="button" disabled={!!busy} onClick={() => { speech.stop(); setReviewing(true); }}>{wordReviewCopy[locale].open} · {result.items.length}</button><p>{wordReviewCopy[locale].scope}</p></div>}
     {reviewing && status === "ready" && result && <WordReview notes={result.items} onClose={() => setReviewing(false)} />}
     {status === "loading" && <p role="status">{t.load}</p>}
     {status === "error" && <div role="alert"><p>{t.loadError}</p><button type="button" onClick={() => setAttempt(value => value + 1)}>{t.retry}</button></div>}
     {(status === "expired" || status === "forbidden") && <p role="alert">{t[status]} {status === "expired" && <Link href="/login">{t.login}</Link>}</p>}
     {actionError && <p role="alert">{t.actionError}</p>}
-    {speech.playingWord && <p role="status">{t.playing} <span lang="en">{speech.playingWord}</span> <button type="button" onClick={speech.stop}>{t.stop}</button></p>}
+    {speech.playingWord && <p role="status">{t.playing} <span lang="en">{speech.playingWord}</span></p>}
     {speech.audioError && <p role="alert">{t.audioError}</p>}
     {status === "ready" && result?.items.length === 0 && <p>{t.empty}</p>}
     {status !== "expired" && status !== "forbidden" && result?.items.map(item => {
-      const meaning = locale === "vi" ? item.meaningVi : locale === "es" ? item.meaningEs : item.meaningEn;
-      const fallback = item.meaningEn || item.meaningVi || item.meaningEs;
-      const fallbackLocale = item.meaningEn ? "en" : item.meaningVi ? "vi" : "es";
       const source = safeWordSource(item.sourceUrl); const license = safeWordSource(item.licenseUrl);
       return <article className={styles.card} key={item.id}>
-        <h3 lang="en">{item.term}</h3><p className={styles.ipa}>{item.ipa || t.noIpa}</p><p lang={meaning ? locale : fallbackLocale}>{meaning || fallback}</p>
-        {!meaning && <small>{t.englishFallback}</small>}{item.example && <p lang="en" className={styles.example}>{item.example}</p>}
+        <h3 lang="en">{item.term}</h3><p className={styles.ipa}><span>{t.ipaLabel}:</span> {item.ipa || t.noIpa}</p>
+        <dl className={styles.meanings}>
+          <div><dt>{t.englishMeaning}</dt><dd lang="en">{item.meaningEn || t.noEnglishMeaning}</dd></div>
+          <div><dt>{t.vietnameseMeaning}</dt><dd lang="vi">{item.meaningVi || t.noVietnameseMeaning}</dd></div>
+          {locale === "es" && <div><dt>{t.spanishMeaning}</dt><dd lang="es">{item.meaningEs || t.noSpanishMeaning}</dd></div>}
+        </dl>
+        {item.example && <p lang="en" className={styles.example}>{item.example}</p>}
         {item.sourceTitle && <small>{t.source}: {source ? <a href={source} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{item.sourceTitle}</a> : item.sourceTitle}{license && <> · <a href={license} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{item.licenseName || "License"}</a></>}</small>}
         <div><button type="button" disabled={speech.playingWord === item.term} onClick={() => speech.speak(item.term)}><Volume2 size={16} aria-hidden="true" />{t.play}</button><button type="button" disabled={!!busy} onClick={() => void remove(item.id, item.term)}>{busy === item.id ? t.removing : t.remove}</button></div>
       </article>;

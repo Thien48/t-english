@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "./fixtures";
+import { chooseLocale } from "./preferences-helpers";
 
 test("authenticated IPA course supports keyboard navigation, speech, locale, and theme", async ({ page, context }) => {
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
@@ -19,13 +20,26 @@ test("authenticated IPA course supports keyboard navigation, speech, locale, and
   await listen.focus(); await page.keyboard.press("Enter");
   await expect.poll(() => page.evaluate(() => (window as typeof window & { __spoken?: string }).__spoken)).toBe("fish, coffee, leaf");
 
-  const language = page.getByRole("combobox").first();
-  await language.selectOption("es"); await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await chooseLocale(page, "es"); await expect(page.locator("html")).toHaveAttribute("lang", "es");
   const theme = page.getByRole("button", { name: "Cambiar tema claro/oscuro" });
   await theme.focus(); await page.keyboard.press("Enter"); await expect(page.locator("html")).toHaveClass(/dark/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag21a", "wcag22a"]).analyze();
   expect(axe.violations).toEqual([]);
+});
+
+test("IPA sample audio uses a slower rate and maximum browser volume", async ({ page, context }) => {
+  await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
+  await page.addInitScript(() => {
+    class Utterance { text: string; lang = ""; rate = 1; volume = 1; constructor(text: string) { this.text = text; } }
+    Object.defineProperty(window, "SpeechSynthesisUtterance", { configurable: true, value: Utterance });
+    Object.defineProperty(window, "speechSynthesis", { configurable: true, value: {
+      cancel() {}, speak(value: { text: string; lang: string; rate: number; volume: number }) { (window as typeof window & { __sampleSpeech?: { text: string; lang: string; rate: number; volume: number } }).__sampleSpeech = value; },
+    } });
+  });
+  await page.goto("/home/ipa");
+  await page.getByRole("button", { name: /^Nghe mẫu/ }).first().click();
+  await expect.poll(() => page.evaluate(() => (window as typeof window & { __sampleSpeech?: { text: string; lang: string; rate: number; volume: number } }).__sampleSpeech)).toEqual({ text: "see, green, tea", lang: "en-GB", rate: 0.68, volume: 1 });
 });
 
 test("authenticated IPA course explains unavailable browser speech", async ({ page, context }) => {
