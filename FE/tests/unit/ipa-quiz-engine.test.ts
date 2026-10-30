@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ipaLessonGroups } from "@/features/ipa/lab-catalog";
+import { ipaContrastBySoundKey, ipaLessonGroups } from "@/features/ipa/lab-catalog";
 import { quizLexicon } from "@/features/ipa/quiz-lexicon";
 import { allQuizQuestionTypes, buildQuizQuestions, containsSound, reshuffleQuestions, type IpaQuizQuestionType } from "@/features/ipa/quiz";
 
@@ -48,17 +48,38 @@ describe("IPA quiz validity", () => {
   });
   it("keeps every sound-card quiz fixed to its selected sound", () => {
     for (const group of ipaLessonGroups) for (const lesson of group.lessons) for (const count of [10, 20] as const) for (const types of choices) {
-      const questions = buildQuizQuestions({ kind: "sound", soundKey: lesson.key }, count, types, seeded(count + lesson.key.length + types.length));
+      const contrast = ipaLessonGroups.flatMap(item => item.lessons).find(item => item.key === ipaContrastBySoundKey[lesson.key])!;
+      const contrastCandidates = quizLexicon.filter(word => containsSound(word, contrast.symbol) && !containsSound(word, lesson.symbol));
+      expect(contrastCandidates.length, `${lesson.symbol} vs ${contrast.symbol}`).toBeGreaterThanOrEqual(3);
+      let questions: ReturnType<typeof buildQuizQuestions>;
+      try {
+        questions = buildQuizQuestions({ kind: "sound", soundKey: lesson.key, contrastSoundKey: contrast.key }, count, types, seeded(count + lesson.key.length + types.length));
+      } catch (error) {
+        throw new Error(`${lesson.symbol} vs ${contrast.symbol}, ${count} questions, ${types.join("+")}`, { cause: error });
+      }
       expect(questions).toHaveLength(count);
       expect(new Set(questions.map(question => question.symbol))).toEqual(new Set([lesson.symbol]));
+      expect(new Set(questions.map(question => question.contrastSymbol))).toEqual(new Set([contrast.symbol]));
       expect(new Set(questions.map(question => question.group))).toEqual(new Set([group.slug]));
       for (const question of questions) {
         const valid = question.options.filter(option => question.type === "sound-identification" ? containsSound(option, lesson.symbol) : !containsSound(option, lesson.symbol));
         expect(valid).toHaveLength(1);
         expect(valid[0].word).toBe(question.correctAnswer);
+        const contrasts = question.options.filter(option => containsSound(option, contrast.symbol) && !containsSound(option, lesson.symbol));
+        expect(contrasts).toHaveLength(question.type === "sound-identification" ? 3 : 1);
       }
     }
     expect(buildQuizQuestions({ kind: "sound", soundKey: "missing" }, 10)).toEqual([]);
+  });
+  it("defines one valid, non-self contrast for all 44 lesson videos", () => {
+    const lessons = ipaLessonGroups.flatMap(group => group.lessons);
+    const lessonKeys = lessons.map(lesson => lesson.key).sort();
+    expect(Object.keys(ipaContrastBySoundKey).sort()).toEqual(lessonKeys);
+    for (const lesson of lessons) {
+      const contrast = lessons.find(candidate => candidate.key === ipaContrastBySoundKey[lesson.key]);
+      expect(contrast, lesson.key).toBeDefined();
+      expect(contrast?.key).not.toBe(lesson.key);
+    }
   });
   it("varies real sessions, keeps seeded runs reproducible and reshuffles only requested missed items", () => {
     const first = buildQuizQuestions("all", 20, allQuizQuestionTypes, seeded(17));

@@ -3,7 +3,7 @@
 import { useLocale } from "@/i18n/locale-provider";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { LogOut, UserRound } from "lucide-react";
+import { LogOut, ShieldCheck, UserRound } from "lucide-react";
 import { LogoutButton } from "@/features/auth/components/logout-button";
 import type { AdminProfile } from "@/features/auth/types";
 
@@ -26,6 +26,7 @@ export function ProfileMenu({ profile, open, onOpenChange }: { profile: AdminPro
     {open && <div className="profile-popover">
       <div className="profile-identity"><strong>{profile.displayName || t.learningLearner}</strong><span>{profile.email}</span></div>
       <Link href="/home/profile" onClick={() => onOpenChange(false)}><UserRound size={17} />{t.learningProfile}</Link>
+      {(profile.roles?.includes("ADMIN") || profile.role === "ADMIN") && <Link href="/admin/accounts" onClick={() => onOpenChange(false)}><ShieldCheck size={17} />{t.adminAccountsMenu}</Link>}
       <div className="profile-signout"><LogOut size={17} aria-hidden="true" /><LogoutButton /></div>
     </div>}
   </div>;

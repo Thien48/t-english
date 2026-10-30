@@ -32,6 +32,7 @@ export function IpaQuiz({ scope, returnGroup, onExit }: { scope: IpaQuizScope; r
   const text = useIpaText();
   const { locale } = useLocale();
   const scopedSound = typeof scope === "object" ? quizLessons.find(lesson => lesson.key === scope.soundKey) : undefined;
+  const scopedContrast = typeof scope === "object" ? quizLessons.find(lesson => lesson.key === scope.contrastSoundKey) : undefined;
   const [questionCount, setQuestionCount] = useState<10 | 20>(10);
   const [questionTypes, setQuestionTypes] = useState<IpaQuizQuestionType[]>(allQuizQuestionTypes);
   const [session, setSession] = useState<{ questions: IpaQuizQuestion[]; round: number; missed: boolean } | null>(null);
@@ -51,7 +52,7 @@ export function IpaQuiz({ scope, returnGroup, onExit }: { scope: IpaQuizScope; r
 
   return <section className={`${styles.shell} ipa-quiz-shell`} aria-labelledby="quiz-title" lang={locale}>
     <button className="ipa-quiz-close" type="button" onClick={() => onExit(returnGroup)}><X size={18} />{text("Quay lại IPA Lab")}</button>
-    <div className="ipa-quiz-setup"><span><Target /></span><p className="eyebrow">IPA QUIZ</p><h1 id="quiz-title">{text("Thiết lập bài kiểm tra")}</h1><p>{scope === "all" ? text("Câu hỏi được phân bố trên toàn bộ 8 nhóm âm.") : scopedSound ? text("Tập trung vào âm {sound}.", { sound: scopedSound.symbol }) : text("Tập trung vào nhóm {group}.", { group: ipaLessonGroups.find(group => group.slug === scope)?.title ?? "" })}</p>
+    <div className="ipa-quiz-setup"><span><Target /></span><p className="eyebrow">IPA QUIZ</p><h1 id="quiz-title">{text("Thiết lập bài kiểm tra")}</h1><p>{scope === "all" ? text("Câu hỏi được phân bố trên toàn bộ 8 nhóm âm.") : scopedSound ? scopedContrast ? text("Tập trung vào âm {sound} và phân biệt với {contrast}.", { sound: scopedSound.symbol, contrast: scopedContrast.symbol }) : text("Tập trung vào âm {sound}.", { sound: scopedSound.symbol }) : text("Tập trung vào nhóm {group}.", { group: ipaLessonGroups.find(group => group.slug === scope)?.title ?? "" })}</p>
       <fieldset className="ipa-quiz-types"><legend>{text("Loại câu hỏi")}</legend>
         <label><input type="checkbox" checked={questionTypes.includes("sound-identification")} onChange={() => toggleType("sound-identification")} /><span><strong>{text("Nghe và nhận diện")}</strong><small>{text("Nghe một từ, rồi chọn đáp án đúng.")}</small></span></label>
         <label><input type="checkbox" checked={questionTypes.includes("odd-one-out")} onChange={() => toggleType("odd-one-out")} /><span><strong>Odd One Out</strong><small>{text("Ba từ chứa âm được hỏi, chọn từ không chứa âm đó.")}</small></span></label>

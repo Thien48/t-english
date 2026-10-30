@@ -1,6 +1,6 @@
 # ADMIN-002 — account administration and additive roles
 
-Status: proposed on 2026-10-27; product scope is authorized, but migration creation/execution and local activation await explicit approval of this impact, rollout, verification, and recovery plan.
+Status: approved 2026-10-30 for local V14 implementation and disposable PostgreSQL 17/H2 verification; no production/staging activation, deploy, commit, or push.
 
 ## Product scope
 

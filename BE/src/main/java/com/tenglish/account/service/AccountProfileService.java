@@ -3,6 +3,7 @@ package com.tenglish.account.service;
 import com.tenglish.account.api.UserProfileResponse;
 import com.tenglish.account.domain.UserAccount;
 import com.tenglish.account.repository.UserAccountRepository;
+import com.tenglish.account.repository.UserRoleRepository;
 import java.net.URI;
 import java.time.Clock;
 import java.time.ZoneId;
@@ -18,9 +19,11 @@ public class AccountProfileService {
 
     private final UserAccountRepository users;
     private final Clock clock;
+    private final UserRoleRepository roles;
 
-    public AccountProfileService(UserAccountRepository users, Clock clock) {
+    public AccountProfileService(UserAccountRepository users, UserRoleRepository roles, Clock clock) {
         this.users = users;
+        this.roles = roles;
         this.clock = clock;
     }
 
@@ -53,7 +56,9 @@ public class AccountProfileService {
     }
 
     private UserProfileResponse response(UserAccount user) {
-        return new UserProfileResponse(user.getId(), user.getContactEmail(), user.getDisplayName(), "USER",
+        var assigned = roles.findRoles(user.getId()).stream().map(Enum::name).collect(java.util.stream.Collectors.toUnmodifiableSet());
+        String compatibilityRole = assigned.contains("ADMIN") ? "ADMIN" : "USER";
+        return new UserProfileResponse(user.getId(), user.getContactEmail(), user.getDisplayName(), compatibilityRole, assigned,
                 safeAvatarUrl(user.getAvatarUrl()), user.getPreferredLanguage(), user.getTimezone());
     }
 

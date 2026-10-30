@@ -16,17 +16,43 @@ async function questionDetails(page: Page, wrong: boolean) {
 }
 function escapeRegex(value: string) { return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
 
-test("lesson-card quiz keeps all ten questions on the selected sound", async ({ page, context }) => {
+test("lesson-card quiz keeps all ten questions on the selected sound and its contrast", async ({ page, context }) => {
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   await page.goto("/home/ipa");
   await page.getByRole("button", { name: "Quiz âm /iː/", exact: true }).click();
-  await expect(page.getByText("Tập trung vào âm /iː/.", { exact: true })).toBeVisible();
+  await expect(page.getByText("Tập trung vào âm /iː/ và phân biệt với /ɪ/.", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Bắt đầu" }).click();
   for (let index = 0; index < 10; index++) {
     const question = await questionDetails(page, false);
     expect(question.symbol).toBe("/iː/");
+    const contrastCount = question.prompt.startsWith("Bạn nghe") ? 3 : 1;
+    const optionWords = await page.getByRole("radio").evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label")!.replace(/^Chọn /, "")));
+    expect(optionWords.map(word => quizLexicon.find(entry => entry.word === word)!).filter(option => containsSound(option, "/ɪ/") && !containsSound(option, "/iː/")).length).toBe(contrastCount);
     await page.getByRole("radio", { name: `Chọn ${question.correct.word}`, exact: true }).check();
     await page.getByRole("button", { name: "Kiểm tra đáp án" }).click();
+    await expect(page.getByRole("status")).toContainText("/ɪ/");
+    await page.getByRole("button", { name: index === 9 ? "Xem kết quả" : "Câu sau", exact: true }).click();
+  }
+  await expect(page.getByText("10/10 đúng", { exact: true })).toBeVisible();
+});
+
+test("the /eɪ/ video quiz contrasts /iː/ while keeping /eɪ/ as the target", async ({ page, context }) => {
+  await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
+  await page.goto("/home/ipa");
+  await page.getByRole("tab", { name: /Diphthongs/ }).click();
+  await page.getByRole("button", { name: "Quiz âm /eɪ/", exact: true }).click();
+  await expect(page.getByText("Tập trung vào âm /eɪ/ và phân biệt với /iː/.", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Bắt đầu" }).click();
+  for (let index = 0; index < 10; index++) {
+    const question = await questionDetails(page, false);
+    expect(question.symbol).toBe("/eɪ/");
+    const contrastCount = question.prompt.startsWith("Bạn nghe") ? 3 : 1;
+    expect(question.chosen).toBe(question.correct);
+    const optionWords = await page.getByRole("radio").evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label")!.replace(/^Chọn /, "")));
+    expect(optionWords.map(word => quizLexicon.find(entry => entry.word === word)!).filter(option => containsSound(option, "/iː/") && !containsSound(option, "/eɪ/")).length).toBe(contrastCount);
+    await page.getByRole("radio", { name: `Chọn ${question.correct.word}`, exact: true }).check();
+    await page.getByRole("button", { name: "Kiểm tra đáp án" }).click();
+    await expect(page.getByRole("status")).toContainText("/iː/");
     await page.getByRole("button", { name: index === 9 ? "Xem kết quả" : "Câu sau", exact: true }).click();
   }
   await expect(page.getByText("10/10 đúng", { exact: true })).toBeVisible();

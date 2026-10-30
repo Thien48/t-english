@@ -37,10 +37,11 @@ public class AdminProfileController {
         if (principal instanceof AdminLearnerPrincipal admin) {
             var learner = profiles.get(admin.userId());
             return profile(new UserProfileResponse(admin.userId(), admin.email(), admin.displayName(), "ADMIN",
-                    learner.avatarUrl(), learner.preferredLanguage(), learner.timezone()));
+                    Set.of("USER", "ADMIN"), learner.avatarUrl(), learner.preferredLanguage(), learner.timezone()));
         }
         if (principal instanceof AdminPrincipal admin) {
-            return profile(new UserProfileResponse(admin.id(), admin.email(), admin.displayName(), "ADMIN", null, null, null));
+            return profile(new UserProfileResponse(admin.id(), admin.email(), admin.displayName(), "ADMIN",
+                    Set.of("ADMIN"), null, null, null));
         }
         if (principal instanceof LocalUserPrincipal local) {
             return profile(profiles.get(local.userId()));

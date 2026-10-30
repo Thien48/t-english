@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { ThemeProvider } from "next-themes";
 import { describe, expect, it } from "vitest";
 import { LoginPanel } from "@/features/auth/components/login-panel";
@@ -30,12 +31,14 @@ describe("LoginPanel", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("phiên đăng nhập an toàn");
   });
 
-  it("offers the login action in Vietnamese, English, and Spanish", () => {
+  it("offers the login action in Vietnamese, English, and Spanish", async () => {
+    const user = userEvent.setup();
     renderPanel();
-    const language = screen.getByRole("combobox");
-    fireEvent.change(language, { target: { value: "en" } });
+    await user.click(screen.getByRole("button", { name: "Ngôn ngữ Tiếng Việt VI" }));
+    await user.click(screen.getByRole("option", { name: "English" }));
     expect(screen.getByRole("link", { name: "Continue with Google" })).toBeVisible();
-    fireEvent.change(language, { target: { value: "es" } });
+    await user.click(screen.getByRole("button", { name: "Language English EN" }));
+    await user.click(screen.getByRole("option", { name: "Español" }));
     expect(screen.getByRole("link", { name: "Continuar con Google" })).toBeVisible();
   });
 });

@@ -3,6 +3,7 @@ export type AdminProfile = {
   email: string;
   displayName: string;
   role: "ADMIN" | "USER";
+  roles?: ("ADMIN" | "USER")[];
   avatarUrl?: string | null;
   preferredLanguage?: "en" | "vi" | "es" | null;
   timezone?: string | null;

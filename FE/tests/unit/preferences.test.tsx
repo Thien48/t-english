@@ -11,7 +11,7 @@ it("uses a styled keyboard-accessible language picker and persists selection", a
   const user = userEvent.setup();
   const onLanguageOpen = vi.fn();
   render(<LocaleProvider><Preferences onLanguageOpen={onLanguageOpen} /><button>Outside</button></LocaleProvider>);
-  const trigger = screen.getByRole("button", { name: "Ngôn ngữ: Tiếng Việt" });
+  const trigger = screen.getByRole("button", { name: "Ngôn ngữ Tiếng Việt VI" });
   trigger.focus(); await user.keyboard("{ArrowDown}");
   const list = screen.getByRole("listbox", { name: "Ngôn ngữ" });
   expect(onLanguageOpen).toHaveBeenCalledOnce();
@@ -19,7 +19,7 @@ it("uses a styled keyboard-accessible language picker and persists selection", a
   await user.keyboard("{ArrowDown}{Enter}");
   expect(localStorage.getItem("tenglish-locale")).toBe("en");
   expect(document.documentElement).toHaveAttribute("lang", "en");
-  const englishTrigger = screen.getByRole("button", { name: "Language: English" });
+  const englishTrigger = screen.getByRole("button", { name: "Language English EN" });
   await user.click(englishTrigger); await user.keyboard("{End}");
   expect(screen.getByRole("option", { name: "Español" })).toHaveFocus();
   await user.keyboard("{Escape}"); expect(screen.queryByRole("listbox")).not.toBeInTheDocument(); expect(englishTrigger).toHaveFocus();

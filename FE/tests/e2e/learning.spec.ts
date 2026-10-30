@@ -32,7 +32,7 @@ test("locale and theme persist across reload and expose usable controls", async 
   await page.keyboard.press("Enter");
   await expect(page.locator("html")).toHaveClass(/dark/);
   await page.reload();
-  await expect(page.locator("[data-language-trigger]")).toHaveAccessibleName("Idioma: Español");
+  await expect(page.locator("[data-language-trigger]")).toHaveAccessibleName("Idioma Español ES");
   await expect(page.locator("html")).toHaveClass(/dark/);
   await page.getByRole("button", { name: "Cambiar tema claro/oscuro" }).click();
   await expect(page.locator("html")).not.toHaveClass(/dark/);

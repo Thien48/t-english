@@ -35,11 +35,11 @@ export function Preferences({ showLabels = false, onLanguageOpen }: { showLabels
   return <div className="preferences">
     <div className={`language-control ${showLabels ? "labeled" : ""}`} ref={languageRoot} data-language-picker>
       <Languages size={17} aria-hidden="true" />
-      <span className={showLabels ? "language-label" : "sr-only"}>{t.language}</span>
+      <span id={`${languageId}-label`} className={showLabels ? "language-label" : "sr-only"}>{t.language}</span>
       <div className="language-picker">
-        <button ref={languageTrigger} className="language-trigger" type="button" aria-label={`${t.language}: ${selected.label}`} aria-haspopup="listbox" aria-expanded={languageOpen} aria-controls={languageOpen ? languageId : undefined} data-language-trigger
+        <button ref={languageTrigger} className="language-trigger" type="button" aria-labelledby={`${languageId}-label ${languageId}-name ${languageId}-short`} aria-haspopup="listbox" aria-expanded={languageOpen} aria-controls={languageOpen ? languageId : undefined} data-language-trigger
           onClick={() => { if (languageOpen) setLanguageOpen(false); else openLanguage(); }} onKeyDown={event => { if (!languageOpen && (event.key === "ArrowDown" || event.key === "ArrowUp")) { event.preventDefault(); openLanguage(); } }}>
-          <span className="language-trigger-label">{selected.label}</span><span className="language-trigger-short" aria-hidden="true">{selected.value.toUpperCase()}</span><ChevronDown size={14} aria-hidden="true" />
+          <span id={`${languageId}-name`} className="language-trigger-label">{selected.label}</span><span id={`${languageId}-short`} className="language-trigger-short">{selected.value.toUpperCase()}</span><ChevronDown size={14} aria-hidden="true" />
         </button>
         {languageOpen && <div id={languageId} className="language-options" role="listbox" aria-label={t.language}>
           {languages.map((item, index) => <button ref={node => { optionRefs.current[index] = node; }} key={item.value} className="language-option" type="button" role="option" aria-selected={locale === item.value} data-locale={item.value}

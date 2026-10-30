@@ -35,10 +35,22 @@ const profileServer = createServer((request, response) => {
     });
     response.end(authenticated
       ? JSON.stringify(account === "1"
-        ? { id: "00000000-0000-0000-0000-000000000001", email: "admin@example.test", displayName: "E2E Admin", role: "ADMIN", avatarUrl: null, preferredLanguage: null, timezone: null }
-        : { id: `00000000-0000-0000-0000-00000000000${account}`, email: "learner@example.test", displayName: "E2E Learner", role: "USER", avatarUrl: null, preferredLanguage: "vi", timezone: null })
+        ? { id: "00000000-0000-0000-0000-000000000001", email: "admin@example.test", displayName: "E2E Admin", role: "ADMIN", roles: ["USER", "ADMIN"], avatarUrl: null, preferredLanguage: "vi", timezone: null }
+        : { id: `00000000-0000-0000-0000-00000000000${account}`, email: "learner@example.test", displayName: "E2E Learner", role: "USER", roles: ["USER"], avatarUrl: null, preferredLanguage: "vi", timezone: null })
       : JSON.stringify({ title: "Unauthorized", status: 401 }));
     return;
+  }
+  if (request.method === "GET" && request.url === "/api/v1/admin/accounts?page=0&size=20") {
+    const account = /(?:^|;\s*)e2e_admin=([123])(?:;|$)/.exec(request.headers.cookie ?? "")?.[1];
+    if (account !== "1") {
+      response.writeHead(account ? 403 : 401, { "Content-Type": "application/problem+json", "Cache-Control": "no-store" });
+      response.end(JSON.stringify({ title: account ? "Forbidden" : "Unauthorized" })); return;
+    }
+    response.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+    response.end(JSON.stringify({ page: 0, size: 20, total: 2, hasMore: false, items: [
+      { id: "00000000-0000-0000-0000-000000000001", email: "admin@example.test", displayName: "E2E Admin", status: "active", roles: ["USER", "ADMIN"], createdAt: "2026-10-01T00:00:00Z" },
+      { id: "00000000-0000-0000-0000-000000000002", email: "learner@example.test", displayName: "E2E Learner", status: "active", roles: ["USER"], createdAt: "2026-10-02T00:00:00Z" },
+    ] })); return;
   }
   response.writeHead(404, { "Content-Type": "application/problem+json" });
   response.end(JSON.stringify({ title: "Not Found", status: 404 }));

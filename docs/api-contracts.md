@@ -12,6 +12,9 @@
 | `DELETE /api/v1/me/saved-vocabulary/{vocabularyId}` | Authenticated user + CSRF | Idempotent owner-scoped removal; always 204 for a valid UUID |
 | `POST /api/v1/me/pronunciation-feedback` | Authenticated user + CSRF + explicit consent | Ephemeral scripted `en-GB` assessment for one allowlisted audio file (max 5 MB/10 seconds); returns estimated pronunciation, accuracy, confidence, and phoneme scores; no-store |
 | `DELETE /api/v1/me/pronunciation-feedback` | Authenticated user + CSRF | Idempotent ephemeral cleanup acknowledgement; no audio or scores are persisted |
+| `GET /api/v1/admin/accounts?query=&role=&status=&page=0&size=20` | Administrator | Bounded no-store safe account summaries; no provider subject, token, or owner data |
+| `PUT /api/v1/admin/accounts/{userId}/roles/ADMIN` | Administrator + CSRF | Idempotently grants additive ADMIN, preserves USER, and revokes all target sessions |
+| `DELETE /api/v1/admin/accounts/{userId}/roles/ADMIN` | Administrator + CSRF | Idempotently revokes ADMIN while preserving USER; returns 409 if it would remove the final active administrator |
 
 Sound DTO: numeric `id`, `symbol`, `category`, `examples: string[]`, `instructions: {en, vi, es}`. Unknown category returns 400. No paging or mutation is currently implemented. Actuator `info` is also exposed by configuration; review operational exposure before production.
 

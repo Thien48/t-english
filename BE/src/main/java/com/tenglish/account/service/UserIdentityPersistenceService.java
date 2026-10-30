@@ -4,6 +4,7 @@ import com.tenglish.account.domain.UserAccount;
 import com.tenglish.account.domain.UserIdentity;
 import com.tenglish.account.repository.UserAccountRepository;
 import com.tenglish.account.repository.UserIdentityRepository;
+import com.tenglish.account.repository.UserRoleRepository;
 import java.time.Clock;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,15 +16,19 @@ public class UserIdentityPersistenceService {
     private final UserAccountRepository users;
     private final UserIdentityRepository identities;
     private final Clock clock;
+    private final UserRoleRepository roles;
 
     @Autowired
-    public UserIdentityPersistenceService(UserAccountRepository users, UserIdentityRepository identities) {
-        this(users, identities, Clock.systemUTC());
+    public UserIdentityPersistenceService(UserAccountRepository users, UserIdentityRepository identities,
+            UserRoleRepository roles) {
+        this(users, identities, roles, Clock.systemUTC());
     }
 
-    UserIdentityPersistenceService(UserAccountRepository users, UserIdentityRepository identities, Clock clock) {
+    UserIdentityPersistenceService(UserAccountRepository users, UserIdentityRepository identities,
+            UserRoleRepository roles, Clock clock) {
         this.users = users;
         this.identities = identities;
+        this.roles = roles;
         this.clock = clock;
     }
 
@@ -34,6 +39,7 @@ public class UserIdentityPersistenceService {
         var user = users.save(UserAccount.active(contactEmail, displayName, avatarUrl,
                 preferredLanguage, timezone, now));
         identities.saveAndFlush(UserIdentity.create(user, provider, issuer, providerSubject, now));
+        roles.grantMandatoryUser(user.getId());
         return user.getId();
     }
 }

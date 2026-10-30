@@ -159,6 +159,7 @@ const translations: Record<string, readonly [string, string]> = {
   "Câu hỏi được phân bố trên toàn bộ 8 nhóm âm.": ["Questions cover all 8 sound groups.", "Las preguntas cubren los 8 grupos de sonidos."],
   "Tập trung vào nhóm {group}.": ["Focus on {group}.", "Centrado en {group}."],
   "Tập trung vào âm {sound}.": ["Focus on {sound}.", "Centrado en {sound}."],
+  "Tập trung vào âm {sound} và phân biệt với {contrast}.": ["Focus on {sound} and distinguish it from {contrast}.", "Céntrate en {sound} y distínguelo de {contrast}."],
   "Loại câu hỏi": ["Question types", "Tipos de preguntas"],
   "Nhận diện âm": ["Sound identification", "Identificar sonidos"],
   "Chọn từ chứa âm IPA được hỏi.": ["Choose the word containing the target IPA sound.", "Elige la palabra que contiene el sonido IPA indicado."],
@@ -216,8 +217,10 @@ const translations: Record<string, readonly [string, string]> = {
   "Bạn nghe thấy từ nào? Nghe từ có âm {sound}.": ["Which word do you hear? Listen for {sound}.", "¿Qué palabra oyes? Escucha el sonido {sound}."],
   "Ba trong bốn từ chứa âm {sound}. Hãy chọn từ khác biệt.": ["Three of these words contain {sound}; choose the odd one out.", "Tres palabras contienen {sound}; elige la diferente."],
   "Từ được phát là {word} {transcription}; từ này chứa âm {sound}.": ["The word you heard is {word} {transcription}; it contains {sound}.", "La palabra que oíste es {word} {transcription}; contiene {sound}."],
+  "Từ được phát là {word} {transcription}; từ này chứa âm {sound}, không phải {contrast}.": ["The word you heard is {word} {transcription}; it contains {sound}, not {contrast}.", "La palabra que oíste es {word} {transcription}; contiene {sound}, no {contrast}."],
   "{word} {transcription} chứa âm {sound}. Ba từ còn lại không chứa âm này theo phiên âm dùng trong bài.": ["{word} {transcription} contains {sound}. The other three words do not, according to the transcriptions used here.", "{word} {transcription} contiene {sound}. Las otras tres palabras no lo contienen según estas transcripciones."],
   "{word} {transcription} không chứa âm {sound}. Ba từ còn lại đều chứa âm này theo phiên âm dùng trong bài.": ["{word} {transcription} does not contain {sound}. The other three words do, according to the transcriptions used here.", "{word} {transcription} no contiene {sound}. Las otras tres palabras sí lo contienen según estas transcripciones."],
+  "{word} {transcription} chứa âm {contrast}, không phải {sound}. Ba từ còn lại đều chứa {sound}.": ["{word} {transcription} contains {contrast}, not {sound}. The other three words contain {sound}.", "{word} {transcription} contiene {contrast}, no {sound}. Las otras tres palabras contienen {sound}."],
 };
 
 export function ipaText(locale: Locale, message: string, values: Record<string, string | number> = {}) {
@@ -230,8 +233,13 @@ export function quizPrompt(locale: Locale, question: IpaQuizQuestion) {
 }
 
 export function quizExplanation(locale: Locale, question: IpaQuizQuestion) {
-  return ipaText(locale, question.type === "sound-identification"
-    ? "Từ được phát là {word} {transcription}; từ này chứa âm {sound}."
-    : "{word} {transcription} không chứa âm {sound}. Ba từ còn lại đều chứa âm này theo phiên âm dùng trong bài.",
-    { word: question.answerWord, transcription: question.answerSymbol, sound: question.symbol });
+  const message = question.contrastSymbol
+    ? question.type === "sound-identification"
+      ? "Từ được phát là {word} {transcription}; từ này chứa âm {sound}, không phải {contrast}."
+      : "{word} {transcription} chứa âm {contrast}, không phải {sound}. Ba từ còn lại đều chứa {sound}."
+    : question.type === "sound-identification"
+      ? "Từ được phát là {word} {transcription}; từ này chứa âm {sound}."
+      : "{word} {transcription} không chứa âm {sound}. Ba từ còn lại đều chứa âm này theo phiên âm dùng trong bài.";
+  return ipaText(locale, message,
+    { word: question.answerWord, transcription: question.answerSymbol, sound: question.symbol, contrast: question.contrastSymbol ?? "" });
 }

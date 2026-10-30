@@ -17,11 +17,11 @@ class PostgresMigrationVerificationTests {
     private static final String PASSWORD = System.getenv("TEST_DB_PASSWORD");
 
     @Test
-    void upgradesV1ThroughV12ToV13WithoutChangingExistingData() throws Exception {
+    void upgradesV1ThroughV13ToV14WithoutChangingExistingData() throws Exception {
         String url = requiredPostgresUrl("UPGRADE_DB_URL");
         String schema = "content_upgrade_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
         Flyway.configure().dataSource(url, USERNAME, PASSWORD).schemas(schema).defaultSchema(schema)
-                .target("12").load().migrate();
+                .target("13").load().migrate();
         List<String> ipaBefore = ipaRows(url, schema);
 
         var flyway = Flyway.configure().dataSource(url, USERNAME, PASSWORD).schemas(schema)
@@ -49,7 +49,9 @@ class PostgresMigrationVerificationTests {
                     + "WHERE table_schema='" + schema + "' AND table_name IN ('spring_session','spring_session_attributes')"))
                     .isEqualTo(2);
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM flyway_schema_history "
-                    + "WHERE success AND version IS NOT NULL")).isEqualTo(13);
+                    + "WHERE success AND version IS NOT NULL")).isEqualTo(14);
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM authorization_lock WHERE id=1")).isEqualTo(1);
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM user_roles")).isZero();
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM pg_constraint c "
                     + "JOIN pg_namespace n ON n.oid=c.connamespace "
                     + "WHERE n.nspname='" + schema + "' AND c.conname IN "
@@ -121,6 +123,57 @@ class PostgresMigrationVerificationTests {
     }
 
     @Test
+    void v14BackfillsMandatoryRolesAndMigratesAdminByExactIdentity() throws Exception {
+        String url = requiredPostgresUrl("UPGRADE_DB_URL");
+        String schema = "admin002_upgrade_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
+        Flyway.configure().dataSource(url, USERNAME, PASSWORD).schemas(schema).defaultSchema(schema).target("13").load().migrate();
+        UUID existingAdminOwner = UUID.randomUUID();
+        UUID legacyAdminId = UUID.randomUUID();
+        UUID learner = UUID.randomUUID();
+        try (var connection = DriverManager.getConnection(url, USERNAME, PASSWORD); var statement = connection.createStatement()) {
+            connection.setSchema(schema);
+            statement.executeUpdate("INSERT INTO users (id,preferred_language,status,created_at,updated_at) VALUES "
+                    + "('" + existingAdminOwner + "','en','active',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),"
+                    + "('" + learner + "','vi','active',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)");
+            statement.executeUpdate("INSERT INTO user_identities (id,user_id,provider,issuer,provider_subject,created_at) VALUES "
+                    + "('" + UUID.randomUUID() + "','" + existingAdminOwner + "','google','https://accounts.google.com','exact-admin-subject',CURRENT_TIMESTAMP)");
+            statement.executeUpdate("INSERT INTO admin_accounts (id,singleton_key,provider,issuer,provider_subject,status,created_at,updated_at) VALUES "
+                    + "('" + legacyAdminId + "',1,'google','https://accounts.google.com','exact-admin-subject','active',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)");
+        }
+        Flyway.configure().dataSource(url, USERNAME, PASSWORD).schemas(schema).defaultSchema(schema).load().migrate();
+        try (var connection = DriverManager.getConnection(url, USERNAME, PASSWORD); var statement = connection.createStatement()) {
+            connection.setSchema(schema);
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM user_roles WHERE role='USER'")).isEqualTo(2);
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM user_roles WHERE user_id='" + existingAdminOwner + "' AND role='ADMIN'")).isOne();
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM users WHERE id='" + legacyAdminId + "'")).isZero();
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM admin_accounts")).isOne();
+        }
+    }
+
+    @Test
+    void v14RejectsLegacyAdminUuidCollisionTransactionally() throws Exception {
+        String url = requiredPostgresUrl("UPGRADE_DB_URL");
+        String schema = "admin002_collision_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
+        Flyway.configure().dataSource(url, USERNAME, PASSWORD).schemas(schema).defaultSchema(schema).target("13").load().migrate();
+        UUID collision = UUID.randomUUID();
+        try (var connection = DriverManager.getConnection(url, USERNAME, PASSWORD); var statement = connection.createStatement()) {
+            connection.setSchema(schema);
+            statement.executeUpdate("INSERT INTO users (id,preferred_language,status,created_at,updated_at) VALUES "
+                    + "('" + collision + "','en','active',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)");
+            statement.executeUpdate("INSERT INTO admin_accounts (id,singleton_key,provider,issuer,provider_subject,status,created_at,updated_at) VALUES "
+                    + "('" + collision + "',1,'google','https://accounts.google.com','different-subject','active',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)");
+        }
+        var migration = Flyway.configure().dataSource(url, USERNAME, PASSWORD).schemas(schema).defaultSchema(schema).load();
+        assertThatThrownBy(migration::migrate).isInstanceOf(FlywayException.class);
+        try (var connection = DriverManager.getConnection(url, USERNAME, PASSWORD); var statement = connection.createStatement()) {
+            connection.setSchema(schema);
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='" + schema
+                    + "' AND table_name='user_roles'")).isZero();
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM flyway_schema_history WHERE version='14' AND success")).isZero();
+        }
+    }
+
+    @Test
     void failedPostgresDdlMigrationRollsBackTransactionally() throws Exception {
         String url = requiredPostgresUrl("FAILURE_DB_URL");
         Flyway.configure().dataSource(url, USERNAME, PASSWORD).load().migrate();
@@ -133,7 +186,7 @@ class PostgresMigrationVerificationTests {
                 var statement = connection.createStatement()) {
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM information_schema.tables "
                     + "WHERE table_schema='public' AND table_name='progress002_rollback_probe'")).isZero();
-            assertThat(singleInt(statement, "SELECT COUNT(*) FROM flyway_schema_history WHERE version='14'"))
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM flyway_schema_history WHERE version='15'"))
                     .isZero();
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM ipa_sounds")).isEqualTo(6);
         }

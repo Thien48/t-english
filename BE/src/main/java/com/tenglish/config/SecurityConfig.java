@@ -31,6 +31,8 @@ import com.tenglish.admin.service.AdminAccessDeniedException;
 import com.tenglish.admin.service.AdminEnrollmentService;
 import com.tenglish.admin.service.AdminLearnerPrincipal;
 import com.tenglish.admin.service.AdminPrincipal;
+import com.tenglish.admin.service.AdminAccountManagementService;
+import com.tenglish.account.service.LocalUserPrincipal;
 import com.tenglish.account.service.LocalAccountUnavailableException;
 import com.tenglish.account.service.UserIdentityResolver;
 import com.tenglish.account.service.VerifiedExternalIdentity;
@@ -45,7 +47,8 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, ClientRegistrationRepository clients,
             OAuth2AuthorizedClientService authorizedClients, AdminEnrollmentService enrollment,
-            UserIdentityResolver identities, Clock clock, ObjectMapper objectMapper,
+            UserIdentityResolver identities, AdminAccountManagementService accountManagement,
+            Clock clock, ObjectMapper objectMapper,
             @Value("${app.public-origin}") String publicOrigin,
             @Value("${app.google-oauth-configured:false}") boolean googleOauthConfigured,
             @Value("${app.session.absolute-timeout:30d}") Duration absoluteTimeout) throws Exception {
@@ -69,11 +72,12 @@ public class SecurityConfig {
                 .requestMatchers("/api/v1/me/streak").hasRole("USER")
                 .requestMatchers("/api/v1/me/saved-vocabulary", "/api/v1/me/saved-vocabulary/**").hasRole("USER")
                 .requestMatchers("/api/v1/me/pronunciation-feedback", "/api/v1/me/pronunciation-feedback/**").hasRole("USER")
+                .requestMatchers("/api/v1/admin/accounts", "/api/v1/admin/accounts/**").hasRole("ADMIN")
                 .anyRequest().denyAll())
                 .csrf(csrf -> csrf.csrfTokenRepository(csrfRepository).csrfTokenRequestHandler(csrfHandler))
                 .oauth2Login(oauth -> oauth
                         .authorizationEndpoint(endpoint -> endpoint.authorizationRequestResolver(resolver))
-                        .successHandler(successHandler(authorizedClients, enrollment, identities, clock, publicOrigin))
+                        .successHandler(successHandler(authorizedClients, enrollment, identities, accountManagement, clock, publicOrigin))
                         .failureHandler((request, response, exception) -> response.sendRedirect(
                                 loginError(publicOrigin, exception instanceof OAuth2AuthenticationException failure
                                         && "access_denied".equals(failure.getError().getErrorCode())
@@ -97,7 +101,8 @@ public class SecurityConfig {
     }
 
     private AuthenticationSuccessHandler successHandler(OAuth2AuthorizedClientService authorizedClients,
-            AdminEnrollmentService enrollment, UserIdentityResolver identities, Clock clock, String publicOrigin) {
+            AdminEnrollmentService enrollment, UserIdentityResolver identities,
+            AdminAccountManagementService accountManagement, Clock clock, String publicOrigin) {
         URI origin = URI.create(publicOrigin);
         if (!("http".equals(origin.getScheme()) || "https".equals(origin.getScheme())) || origin.getHost() == null
                 || origin.getUserInfo() != null || origin.getQuery() != null || origin.getFragment() != null
@@ -139,17 +144,17 @@ public class SecurityConfig {
                             user.getEmail(), Boolean.TRUE.equals(user.getEmailVerified()), user.getClaimAsString("hd"),
                             user.getFullName());
                     if (enrolledAdmin.isPresent()) {
-                        var admin = enrolledAdmin.get();
                         var learner = identities.resolve(external);
-                        principal = new AdminLearnerPrincipal(admin.id(), learner.userId(), admin.email(),
-                                admin.displayName());
+                        accountManagement.ensureBootstrapAdmin(learner.userId());
+                        principal = identities.requireActive(learner);
                     } else {
                         principal = identities.resolve(external);
                     }
                 }
-                var authorities = principal instanceof AdminLearnerPrincipal
-                        ? List.of(new SimpleGrantedAuthority("ROLE_ADMIN"),
-                                new SimpleGrantedAuthority("VOCABULARY_OWNER"))
+                var authorities = principal instanceof LocalUserPrincipal local
+                        ? local.roles().stream().map(role -> new SimpleGrantedAuthority("ROLE_" + role.name())).toList()
+                        : principal instanceof AdminLearnerPrincipal
+                        ? List.of(new SimpleGrantedAuthority("ROLE_ADMIN"), new SimpleGrantedAuthority("VOCABULARY_OWNER"))
                         : principal instanceof AdminPrincipal
                                 ? List.of(new SimpleGrantedAuthority("ROLE_ADMIN"))
                                 : List.of(new SimpleGrantedAuthority("ROLE_USER"));

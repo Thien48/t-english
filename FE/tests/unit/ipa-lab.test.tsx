@@ -89,6 +89,20 @@ describe("authenticated IPA course", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("closes only the video popup when the user clicks outside it", async () => {
+    const user = userEvent.setup();
+    render(<LocaleProvider><IpaLab /></LocaleProvider>);
+    const trigger = screen.getByRole("button", { name: "Xem video cho âm /iː/" });
+    await user.click(trigger);
+    const dialog = screen.getByRole("dialog", { name: "Luyện âm /iː/" });
+    vi.spyOn(dialog, "getBoundingClientRect").mockReturnValue({ left: 100, top: 100, right: 700, bottom: 600, width: 600, height: 500, x: 100, y: 100, toJSON: () => ({}) });
+    fireEvent.click(within(dialog).getByText("Video riêng cho âm /iː/ · BBC Learning English"), { clientX: 150, clientY: 150 });
+    expect(dialog).toBeInTheDocument();
+    fireEvent.click(dialog, { clientX: 20, clientY: 20 });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+  });
+
   it("opens practice in a focused popup without a recorder inside the card or microphone permission", async () => {
     const getUserMedia = vi.fn();
     vi.stubGlobal("navigator", { ...navigator, mediaDevices: { getUserMedia } });
@@ -161,9 +175,19 @@ describe("authenticated IPA course", () => {
     const card = screen.getByText("/iː/", { selector: "strong" }).closest("article");
     expect(card).not.toBeNull();
     await user.click(within(card!).getByRole("button", { name: "Quiz âm /iː/" }));
-    expect(screen.getByText("Tập trung vào âm /iː/.")).toBeVisible();
+    expect(screen.getByText("Tập trung vào âm /iː/ và phân biệt với /ɪ/.")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Bắt đầu" }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("/iː/");
+  });
+
+  it("explains the /eɪ/ versus /iː/ contrast without changing the primary quiz sound", async () => {
+    const user = userEvent.setup();
+    render(<LocaleProvider><IpaLab /></LocaleProvider>);
+    await user.click(screen.getByRole("tab", { name: /Diphthongs/ }));
+    await user.click(screen.getByRole("button", { name: "Quiz âm /eɪ/" }));
+    expect(screen.getByText("Tập trung vào âm /eɪ/ và phân biệt với /iː/.")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Bắt đầu" }));
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("/eɪ/");
   });
 
   it("allows one or both question types and prevents an empty selection", async () => {

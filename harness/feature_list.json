@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-28",
+  "updated_at": "2026-10-30",
   "features": [
     {
       "id": "FOUNDATION-001",
@@ -2283,6 +2283,30 @@
           "outcome": "pass",
           "command": "npm run lint -- --quiet; npm run typecheck; npm test -- --run tests/unit/ipa-quiz-engine.test.ts tests/unit/ipa-lab.test.tsx tests/unit/ipa-quiz.test.tsx tests/unit/ipa-localization.test.tsx; npx playwright test tests/e2e/ipa-quiz.spec.ts; npm run build",
           "summary": "PASS lint, strict typecheck, optimized production build, 23/23 focused unit tests and 9/9 IPA Quiz Chromium cases across desktop/tablet/mobile plus light/dark global flows. Verified the /iː/ lesson-card button routes to a sound-scoped quiz and all ten browser questions retain /iː/; engine checks extend this guarantee to all 44 sounds and 10/20 counts. The outer Lab quiz still covers all eight groups. Existing no-answer-disclosure playback, responsive layout, retry, Guide, Axe and overflow checks pass. Browser speech is controlled; no physical-device, human auditory or screen-reader certification claimed."
+        },
+        {
+          "checked_at": "2026-10-30T20:05:46+07:00",
+          "revision": "649ee916001282fae0ec398f8c9f5d31cd1e4b72",
+          "working_tree": "dirty",
+          "diff_fingerprint": "29b92385b4f93b684bd06136fdb0f899699642d53503f3d4dc2bcac98f95b788",
+          "cwd": "FE",
+          "scope": "SHA-256 over 12 sorted IPA Lab/video modal/quiz engine/lexicon/catalog/i18n and focused unit/browser paths; relative path + NUL + bytes + NUL.",
+          "requirement_id": "IPA-004-V1",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/ipa-quiz-engine.test.ts tests/unit/ipa-lab.test.tsx tests/unit/ipa-quiz.test.tsx tests/unit/ipa-localization.test.tsx",
+          "summary": "PASS 26/26 focused tests, including exhaustive generation for all 44 lesson-card sounds at 10/20 questions and each/both question types. Every sound has one valid non-self contrast; every generated question retains the selected sound as its sole target, uses the mapped contrast distractors (three for listen-and-identify, one for Odd One Out), preserves exactly one answer and provides contrast-aware feedback. Added eight authored British-English lexicon entries so sparse sounds can produce 20 distinct paired questions without random fallback or duplication."
+        },
+        {
+          "checked_at": "2026-10-30T20:05:46+07:00",
+          "revision": "649ee916001282fae0ec398f8c9f5d31cd1e4b72",
+          "working_tree": "dirty",
+          "diff_fingerprint": "29b92385b4f93b684bd06136fdb0f899699642d53503f3d4dc2bcac98f95b788",
+          "cwd": "FE",
+          "scope": "Same 12-path all-sound contrast-quiz and video-dialog follow-up scope as the current IPA-004-V1 evidence.",
+          "requirement_id": "IPA-004-V2",
+          "outcome": "pass",
+          "command": "npm run lint; npm run typecheck; npx playwright test tests/e2e/ipa-media.spec.ts tests/e2e/ipa-quiz.spec.ts --reporter=line; npm run build; git diff --check",
+          "summary": "PASS lint, strict typecheck, optimized production build, diff check, and 18/18 Chromium cases across desktop/tablet/mobile. Tapping/clicking outside closes only the video popup, removes its iframe and restores focus; clicks inside remain active. Browser flows verify /iː/ versus /ɪ/ and /eɪ/ versus /iː/ retain the selected target through all ten questions with mapped contrast options and localized setup/feedback; exhaustive unit coverage verifies the same invariant for all 44 sounds and 10/20 counts. Controlled iframe and speech fixtures were used; no physical-device auditory certification is inferred."
         }
       ],
       "existing_implementation": [],
@@ -4354,7 +4378,7 @@
       "name": "Account administration and additive roles",
       "description": "Unify the bootstrap administrator with learner accounts and provide an admin-only page for listing verified accounts and granting or revoking additive administrator access.",
       "priority": "P0",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "ADMIN-001",
         "AUTH-004",
@@ -4423,7 +4447,56 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "ADMIN-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-30T19:22:09+07:00",
+          "revision": "649ee916001282fae0ec398f8c9f5d31cd1e4b72",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b0fab9b078e60e5a751f40d87a51392d12685200c3dfd3aefd81fbbad1517cb1",
+          "cwd": "BE",
+          "scope": "ADMIN-002 role persistence, authorization API, OIDC integration, owner isolation, CSRF, session revocation, and compatibility tests; SHA-256 sorted relative path + NUL + bytes + NUL over the ADMIN-002 product/test/docs working set.",
+          "command": ".\\mvnw.cmd -q \"-Dtest=AdminAccountManagementIntegrationTests,UserIdentityResolverIntegrationTests\" test; node harness/verify.mjs --backend --allow-test-migrations",
+          "summary": "PASS focused H2 authorization/identity tests and the full backend build: 113 tests, 0 failures/errors, 12 environment-gated PostgreSQL skips. Negative coverage includes anonymous/learner denial, CSRF, forged ownership, final-admin protection, and target-session invalidation."
+        },
+        {
+          "requirement_id": "ADMIN-002-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-30T19:22:09+07:00",
+          "revision": "649ee916001282fae0ec398f8c9f5d31cd1e4b72",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b0fab9b078e60e5a751f40d87a51392d12685200c3dfd3aefd81fbbad1517cb1",
+          "cwd": "BE",
+          "scope": "V14 fresh/upgrade, exact-identity backfill, UUID collision and injected-failure rollback, role constraints, API behavior, and concurrent last-admin protection on disposable PostgreSQL 17; same working-set fingerprint as V1.",
+          "command": ".\\mvnw.cmd -q \"-Dtest=AdminAccountManagementIntegrationTests,PostgresMigrationVerificationTests\" test with TEST_DB_URL, UPGRADE_DB_URL and FAILURE_DB_URL bound to isolated 127.0.0.1 PostgreSQL 17 databases",
+          "summary": "PASS on disposable postgres:17-alpine (PostgreSQL 17.11) with tmpfs/no volume. Fresh and V13-to-V14 upgrade paths, exact provider+issuer+subject mapping, collision rollback, failure rollback, and concurrent revoke protection passed; the exact container was removed afterward."
+        },
+        {
+          "requirement_id": "ADMIN-002-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-30T19:22:09+07:00",
+          "revision": "649ee916001282fae0ec398f8c9f5d31cd1e4b72",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b0fab9b078e60e5a751f40d87a51392d12685200c3dfd3aefd81fbbad1517cb1",
+          "cwd": "FE",
+          "scope": "ADMIN-002 SSR/admin UI, locales, responsive/accessibility behavior, role mutations and shared preference control; same working-set fingerprint as V1.",
+          "command": "npm test -- --run; npm run lint; npm run typecheck; npm run build; npm run test:e2e -- tests/e2e/admin-accounts.spec.ts; npm run test:e2e (full suite plus isolated repaired mobile axe case)",
+          "summary": "PASS 145/145 unit tests, lint, typecheck, production build, and all 309 browser cases across desktop/tablet/mobile. The full run reached 308/309 before exposing a real label-in-name defect in the shared compact language trigger; after the accessible-name correction, the failed mobile axe case passed in isolation. ADMIN-002 targeted journeys passed 6/6."
+        },
+        {
+          "requirement_id": "ADMIN-002-V4",
+          "outcome": "pass",
+          "checked_at": "2026-10-30T19:22:09+07:00",
+          "revision": "649ee916001282fae0ec398f8c9f5d31cd1e4b72",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b0fab9b078e60e5a751f40d87a51392d12685200c3dfd3aefd81fbbad1517cb1",
+          "cwd": ".",
+          "scope": "Focused review of exact OIDC identity, additive roles, admin authorization/CSRF, private cache boundaries, session invalidation, final-admin concurrency, owner isolation, and approved rollout/recovery evidence; same working-set fingerprint as V1.",
+          "procedure": "Trace exact OIDC identity resolution, role assignment, admin authorization and CSRF, private response caching, target-session invalidation, serialized final-admin protection, owner-scoped APIs, and approved migration rollout/recovery evidence; record findings in docs/reviews/admin-002-security.md.",
+          "summary": "PASS with no confirmed security defects or unresolved design gaps in scope. Live Google and production deployment/backup controls remain explicitly outside ordinary local verification."
+        }
+      ],
       "existing_implementation": [
         {
           "path": "BE/src/main/java/com/tenglish/config/SecurityConfig.java",

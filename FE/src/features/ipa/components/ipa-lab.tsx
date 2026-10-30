@@ -6,7 +6,7 @@ import { useIpaText } from "@/i18n/use-ipa-text";
 
 import { useMemo, useState } from "react";
 import { BookOpen, Brain, Check, Circle, Mic2, Play, Volume2 } from "lucide-react";
-import { ipaLessonGroups, type IpaGroupSlug, type IpaLessonGroup, type IpaLesson } from "../lab-catalog";
+import { ipaContrastBySoundKey, ipaLessonGroups, type IpaGroupSlug, type IpaLessonGroup, type IpaLesson } from "../lab-catalog";
 import type { IpaQuizScope } from "../quiz";
 import { IpaQuiz } from "./ipa-quiz";
 import { IpaVideoModal } from "./ipa-video-modal";
@@ -71,6 +71,10 @@ export function IpaLab() {
     setQuizScope(scope);
   }
 
+  function soundQuizScope(sound: IpaLesson): IpaQuizScope {
+    return { kind: "sound", soundKey: sound.key, contrastSoundKey: ipaContrastBySoundKey[sound.key] };
+  }
+
   if (quizScope) return <IpaQuiz scope={quizScope} returnGroup={quizReturnGroup} onExit={returnGroup => { setActiveGroup(returnGroup); setQuizScope(undefined); }} />;
 
   return <section className={`ipa-course ${styles.lab}`} lang={locale} aria-labelledby="ipa-course-title">
@@ -114,7 +118,7 @@ export function IpaLab() {
           <div className="ipa-card-actions">
             <button type="button" onClick={() => setVideoLesson(sound)} aria-label={text("Xem video cho âm {sound}", { sound: sound.symbol })}><Play size={15} />{text("Video")}</button>
             <button type="button" onClick={() => setPracticeLesson(sound)} aria-haspopup="dialog"><Mic2 size={15} />{text("Luyện tập")}</button>
-            <button type="button" onClick={() => startQuiz({ kind: "sound", soundKey: sound.key })} aria-label={text("Quiz âm {sound}", { sound: sound.symbol })}><Brain size={15} /> Quiz</button>
+            <button type="button" onClick={() => startQuiz(soundQuizScope(sound))} aria-label={text("Quiz âm {sound}", { sound: sound.symbol })}><Brain size={15} /> Quiz</button>
           </div>
           <div className={styles.secondary}>
           <button className="ipa-guide-button" type="button" onClick={() => setGuideLesson(sound)} aria-label={text("Guide cho âm {sound}", { sound: sound.symbol })} aria-haspopup="dialog"><BookOpen size={15} aria-hidden="true" />{text("Guide")}</button>

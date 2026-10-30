@@ -4,6 +4,7 @@ import com.tenglish.account.domain.UserAccount;
 import com.tenglish.account.domain.UserIdentity;
 import com.tenglish.account.repository.UserAccountRepository;
 import com.tenglish.account.repository.UserIdentityRepository;
+import com.tenglish.account.repository.UserRoleRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.LockModeType;
 import java.time.Clock;
@@ -22,14 +23,16 @@ public class UserIdentityResolver {
     private final UserAccountRepository users;
     private final UserIdentityRepository identities;
     private final EntityManager entityManager;
+    private final UserRoleRepository roles;
     private final Clock clock;
     private final TransactionTemplate transactions;
 
     @Autowired
-    public UserIdentityResolver(UserAccountRepository users, UserIdentityRepository identities, EntityManager entityManager,
+    public UserIdentityResolver(UserAccountRepository users, UserIdentityRepository identities, UserRoleRepository roles, EntityManager entityManager,
             PlatformTransactionManager transactionManager, Clock clock) {
         this.users = users;
         this.identities = identities;
+        this.roles = roles;
         this.entityManager = entityManager;
         this.clock = clock;
         transactions = new TransactionTemplate(transactionManager);
@@ -46,14 +49,14 @@ public class UserIdentityResolver {
         }
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public LocalUserPrincipal requireActive(LocalUserPrincipal principal) {
         var user = users.findById(principal.userId()).orElseThrow(LocalAccountUnavailableException::new);
         requireActive(user);
         return principal(user);
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public LocalUserPrincipal requireExistingForReauthentication(VerifiedExternalIdentity external, UUID expectedUserId) {
         var identity = identities.findByProviderAndIssuerAndProviderSubject(
                 external.provider(), external.issuer(), external.subject()).orElseThrow(LocalAccountUnavailableException::new);
@@ -69,6 +72,7 @@ public class UserIdentityResolver {
                 "vi", null, now));
         identities.saveAndFlush(UserIdentity.create(user, external.provider(), external.issuer(),
                 external.subject(), now));
+        roles.grantMandatoryUser(user.getId());
         return principal(user);
     }
 
@@ -103,6 +107,11 @@ public class UserIdentityResolver {
     }
 
     private LocalUserPrincipal principal(UserAccount user) {
-        return new LocalUserPrincipal(user.getId(), Set.of(ApplicationRole.USER));
+        var assigned = roles.findRoles(user.getId());
+        if (!assigned.contains(ApplicationRole.USER)) {
+            roles.grantMandatoryUser(user.getId());
+            assigned = roles.findRoles(user.getId());
+        }
+        return new LocalUserPrincipal(user.getId(), assigned);
     }
 }

@@ -91,10 +91,11 @@ class AdminOidcProtocolTests {
             assertThat(authorizedProfile.statusCode()).isEqualTo(200);
             assertThat(authorizedProfile.headers().firstValue("cache-control")).contains("no-store");
             assertThat(authorizedProfile.body()).contains("\"role\":\"ADMIN\"")
+                    .contains("\"USER\"", "\"ADMIN\"")
                     .doesNotContain("ownerId", "userId", "access_token", "id_token");
             var adminProfileUpdate = patch(app, login.client(), "{\"preferredLanguage\":\"en\"}",
                     csrfToken(app, login.client()));
-            assertThat(adminProfileUpdate.statusCode()).isEqualTo(403);
+            assertThat(adminProfileUpdate.statusCode()).isEqualTo(200);
             assertThat(adminProfileUpdate.headers().firstValue("cache-control")).contains("no-store");
             assertProviderTokensAreNotPersisted(app);
 
@@ -163,7 +164,7 @@ class AdminOidcProtocolTests {
             assertThat(send(admin.client(), url(app, "/api/v1/dictionary?term=http%3A%2F%2Flocalhost"),
                     "GET", null, Map.of()).statusCode()).isEqualTo(400);
             assertThat(send(admin.client(), url(app, "/api/v1/me/streak"), "GET", null, Map.of()).statusCode())
-                    .isEqualTo(403);
+                    .isEqualTo(200);
 
             provider.subject = "other-learner-subject";
             var learner = complete(app);

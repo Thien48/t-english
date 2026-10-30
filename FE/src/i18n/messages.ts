@@ -20,6 +20,7 @@ const vi = {
   "learningProfileMenu": "Mở menu tài khoản",
   "learningLearner": "Người học",
   "learningProfile": "Hồ sơ",
+  "adminAccountsMenu": "Quản lý tài khoản", "adminAccountsEyebrow": "QUẢN TRỊ", "adminAccountsTitle": "Quản lý tài khoản", "adminAccountsDescription": "Tìm tài khoản đã xác minh và quản lý quyền quản trị bổ sung.", "adminAccountsBack": "Về trang học", "adminAccountsSearch": "Tìm theo tên hoặc email", "adminAccountsSearchButton": "Tìm", "adminAccountsEmpty": "Không có tài khoản phù hợp.", "adminAccountsGrant": "Cấp quyền ADMIN", "adminAccountsRevoke": "Thu hồi ADMIN", "adminAccountsSaving": "Đang lưu…", "adminAccountsSaved": "Đã cập nhật quyền. Tài khoản cần đăng nhập lại.", "adminAccountsLoadError": "Không tải được danh sách tài khoản.", "adminAccountsSaveError": "Không cập nhật được quyền.", "adminAccountsUnauthorized": "Phiên đăng nhập đã hết hạn.", "adminAccountsForbidden": "Bạn không có quyền quản trị tài khoản.", "adminAccountsLastAdmin": "Phải giữ lại ít nhất một quản trị viên đang hoạt động.", "adminAccountsPagination": "Phân trang tài khoản", "adminAccountsPrevious": "Trước", "adminAccountsNext": "Sau",
 
   "ipaCompletionPendingCount": "Đang tải",
   "ipaCompletionUnavailableCount": "Chưa tải được",
@@ -169,6 +170,7 @@ const en: Messages = {
   "learningProfileMenu": "Open account menu",
   "learningLearner": "Learner",
   "learningProfile": "Profile",
+  "adminAccountsMenu": "Account management", "adminAccountsEyebrow": "ADMINISTRATION", "adminAccountsTitle": "Account management", "adminAccountsDescription": "Find verified accounts and manage additive administrator access.", "adminAccountsBack": "Back to learning", "adminAccountsSearch": "Search by name or email", "adminAccountsSearchButton": "Search", "adminAccountsEmpty": "No matching accounts.", "adminAccountsGrant": "Grant ADMIN", "adminAccountsRevoke": "Revoke ADMIN", "adminAccountsSaving": "Saving…", "adminAccountsSaved": "Role updated. The account must sign in again.", "adminAccountsLoadError": "Accounts could not be loaded.", "adminAccountsSaveError": "The role could not be updated.", "adminAccountsUnauthorized": "Your session has expired.", "adminAccountsForbidden": "You cannot administer accounts.", "adminAccountsLastAdmin": "At least one active administrator must remain.", "adminAccountsPagination": "Account pages", "adminAccountsPrevious": "Previous", "adminAccountsNext": "Next",
 
   "ipaCompletionPendingCount": "Loading",
   "ipaCompletionUnavailableCount": "Unavailable",
@@ -317,6 +319,7 @@ const es: Messages = {
   "learningProfileMenu": "Abrir menú de cuenta",
   "learningLearner": "Estudiante",
   "learningProfile": "Perfil",
+  "adminAccountsMenu": "Gestión de cuentas", "adminAccountsEyebrow": "ADMINISTRACIÓN", "adminAccountsTitle": "Gestión de cuentas", "adminAccountsDescription": "Busca cuentas verificadas y gestiona el acceso administrativo adicional.", "adminAccountsBack": "Volver al aprendizaje", "adminAccountsSearch": "Buscar por nombre o correo", "adminAccountsSearchButton": "Buscar", "adminAccountsEmpty": "No hay cuentas coincidentes.", "adminAccountsGrant": "Conceder ADMIN", "adminAccountsRevoke": "Revocar ADMIN", "adminAccountsSaving": "Guardando…", "adminAccountsSaved": "Rol actualizado. La cuenta debe iniciar sesión de nuevo.", "adminAccountsLoadError": "No se pudieron cargar las cuentas.", "adminAccountsSaveError": "No se pudo actualizar el rol.", "adminAccountsUnauthorized": "Tu sesión ha caducado.", "adminAccountsForbidden": "No puedes administrar cuentas.", "adminAccountsLastAdmin": "Debe quedar al menos un administrador activo.", "adminAccountsPagination": "Páginas de cuentas", "adminAccountsPrevious": "Anterior", "adminAccountsNext": "Siguiente",
 
   "ipaCompletionPendingCount": "Cargando",
   "ipaCompletionUnavailableCount": "No disponible",

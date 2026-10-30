@@ -1,7 +1,7 @@
 import { ipaLessonGroups, type IpaGroupSlug, type IpaLessonGroup } from "./lab-catalog";
 import { quizLexicon, type QuizWord } from "./quiz-lexicon";
 
-export type IpaSoundQuizScope = { kind: "sound"; soundKey: string };
+export type IpaSoundQuizScope = { kind: "sound"; soundKey: string; contrastSoundKey?: string };
 export type IpaQuizScope = IpaGroupSlug | "all" | IpaSoundQuizScope;
 export type IpaQuizQuestionType = "sound-identification" | "odd-one-out";
 export const allQuizQuestionTypes: IpaQuizQuestionType[] = ["sound-identification", "odd-one-out"];
@@ -16,6 +16,7 @@ export interface IpaQuizQuestion {
   correctAnswer: string;
   answerWord: string;
   answerSymbol: string;
+  contrastSymbol?: string;
   type: IpaQuizQuestionType;
   explanation: string;
 }
@@ -42,12 +43,16 @@ function placeAnswer(options: readonly QuizWord[], correct: string, slot: number
 export function buildQuizQuestions(scope: IpaQuizScope, count: 10 | 20, types: IpaQuizQuestionType[] = allQuizQuestionTypes, random: QuizRandom = Math.random): IpaQuizQuestion[] {
   if (!types.length) return [];
   let scopedGroups: IpaLessonGroup[];
+  let contrastSymbol: string | undefined;
   if (scope === "all") scopedGroups = ipaLessonGroups;
   else if (typeof scope === "string") scopedGroups = ipaLessonGroups.filter(group => group.slug === scope);
-  else scopedGroups = ipaLessonGroups.flatMap(group => {
-    const selected = group.lessons.find(lesson => lesson.key === scope.soundKey);
-    return selected ? [{ ...group, lessons: [selected] }] : [];
-  });
+  else {
+    scopedGroups = ipaLessonGroups.flatMap(group => {
+      const selected = group.lessons.find(lesson => lesson.key === scope.soundKey);
+      return selected ? [{ ...group, lessons: [selected] }] : [];
+    });
+    contrastSymbol = ipaLessonGroups.flatMap(group => group.lessons).find(lesson => lesson.key === scope.contrastSoundKey)?.symbol;
+  }
   const groups = shuffle(scopedGroups, random);
   if (!groups.length) return [];
   const sounds = new Map(groups.map(group => [group.slug, shuffle(group.lessons, random)]));
@@ -61,16 +66,20 @@ export function buildQuizQuestions(scope: IpaQuizScope, count: 10 | 20, types: I
     const type = questionTypes[index];
     const matches = quizLexicon.filter(word => containsSound(word, sound.symbol));
     const outsiders = quizLexicon.filter(word => !containsSound(word, sound.symbol));
+    const contrastOutsiders = contrastSymbol ? outsiders.filter(word => containsSound(word, contrastSymbol)) : [];
     if (matches.length < 3 || outsiders.length < 3) throw new Error(`Incomplete quiz lexicon for ${sound.symbol}`);
     for (let attempt = 0; attempt < 200; attempt++) {
       const selected = shuffle(matches, random).slice(0, type === "odd-one-out" ? 3 : 1);
-      const other = shuffle(outsiders, random).slice(0, type === "odd-one-out" ? 1 : 3);
+      const preferred = shuffle(contrastOutsiders, random);
+      const preferredWords = new Set(preferred.map(word => word.word));
+      const other = [...preferred, ...shuffle(outsiders.filter(word => !preferredWords.has(word.word)), random)]
+        .slice(0, type === "odd-one-out" ? 1 : 3);
       const answer = type === "odd-one-out" ? other[0] : selected[0];
       const signature = `${type}:${sound.symbol}:${[...selected, ...other].map(word => word.word).sort().join("|")}`;
       if (used.has(signature)) continue;
       used.add(signature);
       return {
-        id: signature, group: group.slug, groupTitle: group.title, symbol: sound.symbol, type,
+        id: signature, group: group.slug, groupTitle: group.title, symbol: sound.symbol, contrastSymbol, type,
         prompt: type === "sound-identification" ? `Bạn nghe thấy từ nào? Nghe từ có âm ${sound.symbol}.` : `Ba trong bốn từ chứa âm ${sound.symbol}. Hãy chọn từ khác biệt.`,
         options: placeAnswer([...selected, ...other], answer.word, slots[index], random),
         correctAnswer: answer.word, answerWord: answer.word, answerSymbol: answer.transcription,

@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from "react";
 import { X } from "lucide-react";
 import styles from "./ipa-modal.module.css";
 
-export function IpaModal({ title, eyebrow, description, closeLabel, onClose, children, compact = false }: {
-  title: string; eyebrow: string; description: string; closeLabel: string; onClose: () => void; children: ReactNode; compact?: boolean;
+export function IpaModal({ title, eyebrow, description, closeLabel, onClose, children, compact = false, closeOnBackdrop = false }: {
+  title: string; eyebrow: string; description: string; closeLabel: string; onClose: () => void; children: ReactNode; compact?: boolean; closeOnBackdrop?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = useRef<HTMLButtonElement>(null);
@@ -17,7 +17,16 @@ export function IpaModal({ title, eyebrow, description, closeLabel, onClose, chi
     node?.showModal(); close.current?.focus(); document.body.style.overflow = "hidden";
     return () => { node?.close(); document.body.style.overflow = previousOverflow; if (trigger?.isConnected) trigger.focus(); };
   }, []);
+  function handleBackdropClick(event: MouseEvent<HTMLDialogElement>) {
+    if (!closeOnBackdrop || event.target !== event.currentTarget) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const outsideDialog = event.clientX < bounds.left || event.clientX > bounds.right
+      || event.clientY < bounds.top || event.clientY > bounds.bottom;
+    if (outsideDialog) onClose();
+  }
+
   return <dialog ref={dialog} className={`${styles.dialog} ${compact ? styles.compact : ""}`} aria-labelledby={id}
+    onClick={handleBackdropClick}
     onCancel={event => { event.preventDefault(); onClose(); }}
     onKeyDown={event => {
       if (event.key !== "Tab") return;

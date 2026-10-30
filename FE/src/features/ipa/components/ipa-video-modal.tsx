@@ -14,7 +14,7 @@ export function IpaVideoModal({ lesson, onClose }: { lesson: IpaLesson; onClose:
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const video = ipaVideoBySymbol[lesson.symbol];
-  return <IpaModal title={text("Luyện âm {sound}", { sound: lesson.symbol })} eyebrow={text("VIDEO BÀI HỌC")} description={lesson.examples.join(" · ")} closeLabel={text("Đóng video")} onClose={onClose}>
+  return <IpaModal closeOnBackdrop title={text("Luyện âm {sound}", { sound: lesson.symbol })} eyebrow={text("VIDEO BÀI HỌC")} description={lesson.examples.join(" · ")} closeLabel={text("Đóng video")} onClose={onClose}>
     <div className={`${styles.frame} ipa-video-frame`}>
       <iframe key={attempt} src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&playsinline=1&autoplay=0`}
         title={`${video.title} — ${video.source}`} loading="eager" referrerPolicy="strict-origin-when-cross-origin"

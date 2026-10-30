@@ -66,7 +66,6 @@ test("mobile video player receives touch inline with a valid viewport and suppor
   await expect.poll(() => requests).toBe(2);
   await expect(player.getByText("Ready", { exact: true })).toBeVisible();
   await expect(popup.getByRole("link", { name: "Mở trên YouTube" })).toHaveAttribute("href", `https://www.youtube.com/watch?v=${video.id}`);
-  await popup.getByRole("button", { name: "Đóng video" }).focus();
-  await page.keyboard.press("Escape"); await expect(popup).toHaveCount(0); await expect(trigger).toBeFocused();
+  await page.mouse.click(2, 2); await expect(popup).toHaveCount(0); await expect(trigger).toBeFocused();
   await expect(page.locator(".ipa-video-frame iframe")).toHaveCount(0);
 });
