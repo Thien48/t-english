@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { WordReview } from "./word-review";
 import { wordReviewCopy } from "@/i18n/word-review";
-import { Volume2 } from "lucide-react";
+import { Trash2, Volume2 } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
 import { readingWordCopy } from "@/i18n/reading-words";
 import { useQuizSpeech } from "@/features/ipa/use-quiz-speech";
@@ -47,7 +47,14 @@ export function WordNotebook() {
     {status !== "expired" && status !== "forbidden" && result?.items.map(item => {
       const source = safeWordSource(item.sourceUrl); const license = safeWordSource(item.licenseUrl);
       return <article className={styles.card} key={item.id}>
-        <h3 lang="en">{item.term}</h3><p className={styles.ipa}><span>{t.ipaLabel}:</span> {item.ipa || t.noIpa}</p>
+        <div className={styles.cardTop}>
+          <h3 lang="en">{item.term}</h3>
+          <div className={styles.cardActions}>
+            <button type="button" aria-label={t.play} title={t.play} disabled={speech.playingWord === item.term} onClick={() => speech.speak(item.term)}><Volume2 size={18} aria-hidden="true" /></button>
+            <button type="button" aria-label={busy === item.id ? t.removing : t.remove} title={t.remove} disabled={!!busy} onClick={() => void remove(item.id, item.term)}><Trash2 size={18} aria-hidden="true" /></button>
+          </div>
+        </div>
+        <p className={styles.ipa}><span>{t.ipaLabel}:</span> {item.ipa || t.noIpa}</p>
         <dl className={styles.meanings}>
           <div><dt>{t.englishMeaning}</dt><dd lang="en">{item.meaningEn || t.noEnglishMeaning}</dd></div>
           <div><dt>{t.vietnameseMeaning}</dt><dd lang="vi">{item.meaningVi || t.noVietnameseMeaning}</dd></div>
@@ -55,7 +62,6 @@ export function WordNotebook() {
         </dl>
         {item.example && <p lang="en" className={styles.example}>{item.example}</p>}
         {item.sourceTitle && <small>{t.source}: {source ? <a href={source} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{item.sourceTitle}</a> : item.sourceTitle}{license && <> · <a href={license} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{item.licenseName || "License"}</a></>}</small>}
-        <div><button type="button" disabled={speech.playingWord === item.term} onClick={() => speech.speak(item.term)}><Volume2 size={16} aria-hidden="true" />{t.play}</button><button type="button" disabled={!!busy} onClick={() => void remove(item.id, item.term)}>{busy === item.id ? t.removing : t.remove}</button></div>
       </article>;
     })}
     {status === "ready" && result?.hasMore && <button type="button" onClick={() => { setStatus("loading"); setPage(value => value + 1); }}>{t.more}</button>}
