@@ -32,9 +32,9 @@ for(const lesson of additionalListeningLessons) for(const locale of ['vi','en','
  for(const [i,item] of gapFillExercises[lesson.id].entries()){
   await gap.getByRole('textbox').nth(i).fill(item.answer.toUpperCase());await gap.getByRole('button',{name:`${g.jump} ${i+6}`,exact:true}).click();
   const cue=lesson.audio.cues.find(c=>c.text===item.clip)!;await expect(page.locator('[data-source-start]')).toHaveAttribute('data-source-start',String(cue.start));
-  await expect(page.locator('[data-audio-range]')).toBeVisible();
+  await expect(page.locator('[data-audio-range]')).toHaveCount(0);
  }
- const last=lesson.audio.cues[4];await audio.evaluate((x:HTMLAudioElement,end)=>{x.currentTime=end-.15;},last.end);await expect.poll(()=>audio.evaluate((x:HTMLAudioElement)=>x.paused)).toBe(true);await expect(page.locator('[data-audio-range]')).toHaveCount(0);
+ const last=lesson.audio.cues[4];await audio.evaluate((x:HTMLAudioElement,end)=>{x.currentTime=end-.15;},last.end);await expect.poll(()=>audio.evaluate((x:HTMLAudioElement)=>x.paused)).toBe(true);
  await gap.getByRole('button',{name:g.checkAll,exact:true}).click();await expect(gap.getByRole('heading',{name:`${g.complete}: 5/5`,exact:true})).toBeFocused();
  await page.getByText(l.transcript,{exact:true}).click();const transcript=page.getByRole('group',{name:a.transcriptSegments,exact:true});await expect(transcript.getByRole('button')).toHaveCount(lesson.audio.transcript.length);
  await transcript.getByRole('button').nth(1).click();await expect(transcript.getByRole('button').nth(1)).toHaveAttribute('aria-current','true');

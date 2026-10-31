@@ -5,10 +5,13 @@ import { LocaleProvider } from "@/i18n/locale-provider";
 import { FloatingDictionary } from "@/features/vocabulary/components/floating-dictionary";
 import { analyzeEnding } from "@/features/vocabulary/inflection-pronunciation";
 
+let pathname = "/home";
+vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
+
 const entry = { term: "story", searchedTerm: "stories", resolvedTerm: "story", ipa: "/ˈstɔː.ri/", meaningEn: "an account of events", meaningVi: "câu chuyện", meaningEs: "", example: "She told a complete story.", exampleTranslation: "Cô ấy kể một câu chuyện hoàn chỉnh.", sourceTitle: "Dictionary API", sourceUrl: "https://dictionaryapi.dev/", licenseName: "", licenseUrl: "", translationSource: "MyMemory", partial: false };
 let requests: { url: string; init?: RequestInit }[];
 beforeEach(() => {
-  requests = []; localStorage.clear();
+  requests = []; pathname = "/home"; localStorage.clear();
   vi.stubGlobal("fetch", vi.fn(async (input, init) => {
     const url = String(input); requests.push({ url, init });
     if (url.includes("/dictionary")) return Response.json(entry);
@@ -43,6 +46,15 @@ it("rejects phrases locally and reports provider rate limits", async () => {
   expect(screen.getByRole("alert")).toHaveTextContent("Nhập một từ tiếng Anh"); expect(requests).toHaveLength(0);
   await user.clear(input); await user.type(input, "busy"); vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 429 })); await user.click(screen.getByRole("button", { name: "Tra từ" }));
   expect(await screen.findByRole("alert")).toHaveTextContent("Bạn tra từ quá nhanh");
+});
+
+it("lets guests look up words without checking or saving personal vocabulary", async () => {
+  pathname = "/guest/ipa";
+  const user = userEvent.setup(); render(<LocaleProvider><FloatingDictionary /></LocaleProvider>);
+  await user.click(screen.getByRole("button", { name: "Mở tra từ nhanh" })); await user.click(screen.getByRole("button", { name: "Tra từ" }));
+  await user.type(screen.getByRole("textbox", { name: "Từ tiếng Anh" }), "stories"); await user.click(screen.getByRole("button", { name: "Tra từ" }));
+  expect(await screen.findByRole("heading", { name: "story" })).toBeVisible(); expect(screen.queryByRole("button", { name: "Lưu từ" })).not.toBeInTheDocument();
+  expect(requests.filter(request => request.url.includes("/word-notes"))).toEqual([]);
 });
 
 it("classifies regular ending sounds, shows the caveat and exposes speech for each form", async () => {

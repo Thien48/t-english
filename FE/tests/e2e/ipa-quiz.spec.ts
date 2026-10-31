@@ -98,6 +98,10 @@ for (const theme of ["light", "dark"] as const) test(`balanced IPA quiz, wrong-a
     await page.getByRole("radio", { name: `Chọn ${question.chosen.word}`, exact: true }).check();
     await page.getByRole("button", { name: "Kiểm tra đáp án" }).click();
     await expect(page.getByRole("status")).toBeFocused();
+    if (index === 0 && theme === "dark") {
+      await expect(page.locator(".ipa-answer-option.wrong")).toHaveCSS("color", "rgb(102, 23, 33)");
+      await expect(page.locator(".ipa-answer-option.wrong small")).toHaveCSS("color", "rgb(166, 38, 52)");
+    }
     if (index === 0) {
       const wordAudio = page.getByRole("button", { name: `Nghe phát âm từ ${question.chosen.word}`, exact: true });
       await wordAudio.click();

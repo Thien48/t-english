@@ -19,8 +19,8 @@
 .option{display:flex;align-items:center;min-height:58px;border:2px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--surface) 88%,var(--soft));overflow:hidden;text-align:left;transition:border-color .15s,background .15s}
 .option:hover{border-color:color-mix(in srgb,var(--accent) 48%,var(--line))}
 .option.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
-.option.correct{border-color:#10b981;background:#eafbf3;color:var(--text)}
-.option.wrong{border-color:#ff5964;background:#fff1f2;color:var(--text)}
+.option.correct{border-color:#10b981;background:#eafbf3;color:#064b35}
+.option.wrong{border-color:#ff5964;background:#fff1f2;color:#661721}
 .choice{position:relative;display:flex;align-items:center;gap:12px;min-height:58px;min-width:0;flex:1;padding:11px 13px;cursor:pointer;color:inherit}
 .choice input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:inherit;appearance:none}
 .choice:has(input:disabled){cursor:default}
@@ -30,6 +30,8 @@
 .correct .optionLetter{background:#0b9f71;color:#fff}
 .choice strong{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;font-size:15px;overflow-wrap:anywhere}
 .choice small{color:var(--accent);font-size:12px;font-weight:500}
+.correct .choice small{color:#08764f}
+.wrong .choice small{color:#a62634}
 .stateIcon{margin-left:auto;flex:none}
 .correct .stateIcon{color:#0b9f71}.wrong .stateIcon{color:#ef3340}
 .optionActions{display:flex;align-items:center;gap:6px;padding-right:11px}

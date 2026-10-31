@@ -2307,6 +2307,18 @@
           "outcome": "pass",
           "command": "npm run lint; npm run typecheck; npx playwright test tests/e2e/ipa-media.spec.ts tests/e2e/ipa-quiz.spec.ts --reporter=line; npm run build; git diff --check",
           "summary": "PASS lint, strict typecheck, optimized production build, diff check, and 18/18 Chromium cases across desktop/tablet/mobile. Tapping/clicking outside closes only the video popup, removes its iframe and restores focus; clicks inside remain active. Browser flows verify /iː/ versus /ɪ/ and /eɪ/ versus /iː/ retain the selected target through all ten questions with mapped contrast options and localized setup/feedback; exhaustive unit coverage verifies the same invariant for all 44 sounds and 10/20 counts. Controlled iframe and speech fixtures were used; no physical-device auditory certification is inferred."
+        },
+        {
+          "checked_at": "2026-10-31T16:08:58+07:00",
+          "revision": "7b1ab6b99d7048ca24916bb377917f0738511914",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d5f8d369d1b80762838d1961f91eadf0a768acc3f8f25ca653fd70f39c6978d4",
+          "cwd": "FE",
+          "scope": "Dark-theme answer-feedback contrast fix over IPA quiz CSS and its focused browser regression; relative path + NUL + bytes + NUL.",
+          "requirement_id": "IPA-004-V2",
+          "outcome": "pass",
+          "command": "npm test -- --run tests/unit/ipa-quiz.test.tsx tests/unit/floating-dictionary.test.tsx; npx eslint tests/e2e/ipa-quiz.spec.ts src/features/vocabulary/components/floating-dictionary.tsx tests/e2e/floating-dictionary.spec.ts --max-warnings=0; npx playwright test tests/e2e/ipa-quiz.spec.ts tests/e2e/floating-dictionary.spec.ts; npm run typecheck; npm run build; git diff --check",
+          "summary": "PASS 8 focused units, scoped ESLint, 21/21 responsive Chromium IPA Quiz and floating-dictionary journeys, strict typecheck, optimized build and diff check. In dark mode, checked wrong-answer word text and IPA now use explicit high-contrast colors rather than inheriting the light theme text token."
         }
       ],
       "existing_implementation": [],
@@ -4291,7 +4303,7 @@
     {
       "id": "VOCAB-003",
       "name": "Floating dictionary and inflection-aware save",
-      "description": "Provide an authenticated floating dictionary that can be collapsed, looks up English words from any learning page, explains plural forms, and saves results to the owner’s notebook.",
+      "description": "Provide a collapsible floating dictionary on every app screen, including guest learning, that looks up English words, explains plural forms, and limits notebook saves to the authenticated owner.",
       "priority": "P1",
       "status": "completed",
       "dependencies": [
@@ -4302,7 +4314,7 @@
       "acceptance_criteria": [
         {
           "id": "VOCAB-003-AC1",
-          "description": "Show a polished fixed launcher at the bottom-right of authenticated learning pages and center its expanded lookup panel in the viewport; it expands/collapses by explicit action, remains keyboard accessible, and does not cover essential controls or overflow mobile/tablet/desktop viewports."
+          "description": "Show a polished fixed launcher at the bottom-right of every app screen, including guest learning, and center its expanded lookup panel in the viewport; it expands/collapses by explicit action, remains keyboard accessible, and does not cover essential controls or overflow mobile/tablet/desktop viewports."
         },
         {
           "id": "VOCAB-003-AC2",
@@ -4314,7 +4326,7 @@
         },
         {
           "id": "VOCAB-003-AC4",
-          "description": "Allow explicit synthesized pronunciation and an explicit idempotent save into the authenticated owner’s existing word notebook; require CSRF, derive ownership from the verified session, and prevent cross-account access or client-selected owners."
+          "description": "Allow explicit synthesized pronunciation to everyone, but allow explicit idempotent save only into the authenticated owner’s existing word notebook; require CSRF, derive ownership from the verified session, and prevent cross-account access or client-selected owners."
         },
         {
           "id": "VOCAB-003-AC5",
@@ -4324,7 +4336,7 @@
       "verification_requirements": [
         {
           "id": "VOCAB-003-V1",
-          "description": "Run focused backend dictionary/provider and owner-scoped note tests for exact words, validated s/es/ies fallback, ambiguous/non-word rejection, bounded inputs/rates, sentence translation, CSRF, idempotent save, and User A/User B isolation.",
+          "description": "Run focused backend dictionary/provider and owner-scoped note tests for public exact lookup, validated s/es/ies fallback, ambiguous/non-word rejection, per-client bounds/rates, sentence translation, CSRF, idempotent save, and User A/User B isolation.",
           "kind": "automated",
           "required": true,
           "criteria": [
@@ -4336,7 +4348,7 @@
         },
         {
           "id": "VOCAB-003-V2",
-          "description": "Run focused frontend component tests plus lint, typecheck, and production build for collapsed/expanded behavior, lookup/result/disclosure, speech, save, locale and failure states.",
+          "description": "Run focused frontend component tests plus lint, typecheck, and production build for global collapsed/expanded behavior, guest lookup without personal requests, result/disclosure, speech, save, locale and failure states.",
           "kind": "automated",
           "required": true,
           "criteria": [
@@ -4349,7 +4361,7 @@
         },
         {
           "id": "VOCAB-003-V3",
-          "description": "Run authenticated responsive browser journeys across VI/EN/ES for exact and plural lookup, tooltip/disclosure, speech, save/reload/account isolation, keyboard/focus, accessibility, stacking and horizontal overflow.",
+          "description": "Run authenticated and guest responsive browser journeys across VI/EN/ES for exact and plural lookup, tooltip/disclosure, speech, s/es/ed, guest no-save/no-personal-request, save/reload/account isolation, keyboard/focus, accessibility, stacking and horizontal overflow.",
           "kind": "automated",
           "required": true,
           "criteria": [
@@ -4421,6 +4433,42 @@
           "scope": "VOCAB-003 corner launcher, centered expanded panel and Reading contextual lookup over fifteen product/test files; SHA-256 sorted relative path + NUL + bytes + NUL.",
           "command": "npx playwright test tests/e2e/floating-dictionary.spec.ts tests/e2e/reading-words.spec.ts; npx playwright test tests/e2e/floating-dictionary.spec.ts",
           "summary": "PASS current combined evidence of 21 Chromium journeys across desktop/tablet/mobile and VI/EN/ES, including final 9/9 coordinate checks for lower-right launcher and viewport-centered expanded panel. Exact/plural lookup, save/reload/account isolation, highlighted/selected Reading lookup, no duplicate textbox, accessibility and overflow pass."
+        },
+        {
+          "requirement_id": "VOCAB-003-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-31T19:20:04+07:00",
+          "revision": "ae0452e312cad37ebc925f2687a2343fe50a9f67",
+          "working_tree": "dirty",
+          "diff_fingerprint": "530e8c0e6bef66f6bb6639903c15540f4264247f18982bcfce6fbb3d55a8e68a",
+          "cwd": "BE",
+          "scope": "Public dictionary authorization/rate boundary and owner-scoped notes; SHA-256 sorted path + NUL + bytes + NUL over the listed public-lookup source, tests and review.",
+          "command": ".\\mvnw.cmd \"-Dtest=DictionaryServiceTests,WordNotesIntegrationTests,SecurityConfigTests\" test",
+          "summary": "PASS 17 focused tests, 1 existing PostgreSQL-gated skip. Anonymous/admin public lookup, no-store, validation and per-client rate bounds pass; notebook remains owner-scoped with existing CSRF/isolation coverage."
+        },
+        {
+          "requirement_id": "VOCAB-003-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-31T19:20:04+07:00",
+          "revision": "ae0452e312cad37ebc925f2687a2343fe50a9f67",
+          "working_tree": "dirty",
+          "diff_fingerprint": "530e8c0e6bef66f6bb6639903c15540f4264247f18982bcfce6fbb3d55a8e68a",
+          "cwd": "FE",
+          "scope": "Global floating dictionary mounting and guest no-save/no-private-request behavior; SHA-256 sorted path + NUL + bytes + NUL over the listed public-lookup source, tests and review.",
+          "command": "npm test -- --run tests/unit/floating-dictionary.test.tsx tests/unit/learning-shell.test.tsx tests/unit/guest-learning.test.tsx; npx eslint src/components/providers.tsx src/features/home/components/learning-shell.tsx src/features/vocabulary/components/floating-dictionary.tsx tests/unit/floating-dictionary.test.tsx tests/e2e/guest.spec.ts --max-warnings=0; npm run typecheck; npm run build",
+          "summary": "PASS 14 focused units, scoped ESLint, strict typecheck and optimized build. The global launcher supports lookup and s/es/ed for guests while hiding notebook actions and avoiding word-note/CSRF calls."
+        },
+        {
+          "requirement_id": "VOCAB-003-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-31T19:20:04+07:00",
+          "revision": "ae0452e312cad37ebc925f2687a2343fe50a9f67",
+          "working_tree": "dirty",
+          "diff_fingerprint": "530e8c0e6bef66f6bb6639903c15540f4264247f18982bcfce6fbb3d55a8e68a",
+          "cwd": "FE",
+          "scope": "Authenticated and guest floating dictionary browser journeys; SHA-256 sorted path + NUL + bytes + NUL over the listed public-lookup source, tests and review.",
+          "command": "npx playwright test tests/e2e/floating-dictionary.spec.ts --reporter=line; npx playwright test tests/e2e/guest.spec.ts --project=desktop --grep \"guest learning without personal API calls\" --reporter=line; npx playwright test tests/e2e/guest.spec.ts --project=tablet --grep \"guest learning without personal API calls\" --reporter=line; npx playwright test tests/e2e/guest.spec.ts --project=mobile --grep \"guest learning without personal API calls\" --reporter=line",
+          "summary": "PASS 9/9 authenticated and 9/9 guest Chromium journeys across VI/EN/ES and desktop/tablet/mobile. Guest lookup/speech/s-es-ed works without save controls or personal requests; authenticated owner-save/isolation and responsive accessibility/overflow remain covered."
         }
       ],
       "existing_implementation": [
@@ -4735,12 +4783,36 @@
           "scope": "Focused review of exact OIDC identity, additive roles, admin authorization/CSRF, private cache boundaries, session invalidation, final-admin concurrency, owner isolation, and approved rollout/recovery evidence; same working-set fingerprint as V1.",
           "procedure": "Trace exact OIDC identity resolution, role assignment, admin authorization and CSRF, private response caching, target-session invalidation, serialized final-admin protection, owner-scoped APIs, and approved migration rollout/recovery evidence; record findings in docs/reviews/admin-002-security.md.",
           "summary": "PASS with no confirmed security defects or unresolved design gaps in scope. Live Google and production deployment/backup controls remain explicitly outside ordinary local verification."
+        },
+        {
+          "requirement_id": "ADMIN-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-31T16:48:19+07:00",
+          "revision": "ae0452e312cad37ebc925f2687a2343fe50a9f67",
+          "working_tree": "dirty",
+          "diff_fingerprint": "dc8da6b21ac7ea1579bd4db739dc0691f45ebdcf629da3d5fd4f5e5ce182a636",
+          "cwd": "BE",
+          "scope": "ADMIN-002 admin-learner authority correction and focused security review over SecurityConfig, its regression test and review record; relative path + NUL + bytes + NUL.",
+          "command": ".\\mvnw.cmd \"-Dtest=SecurityConfigTests,IpaCompletionIntegrationTests,AdminAccountManagementIntegrationTests\" test; .\\mvnw.cmd test",
+          "summary": "PASS 13 focused authorization/completion/admin tests and 116 full backend tests, with 12 existing environment-gated PostgreSQL skips. A bootstrap admin-learner now receives ROLE_ADMIN, mandatory ROLE_USER and the existing vocabulary compatibility authority at login; anonymous, CSRF, owner-isolation and role-management negatives remain covered."
+        },
+        {
+          "requirement_id": "ADMIN-002-V4",
+          "outcome": "pass",
+          "checked_at": "2026-10-31T16:48:19+07:00",
+          "revision": "ae0452e312cad37ebc925f2687a2343fe50a9f67",
+          "working_tree": "dirty",
+          "diff_fingerprint": "dc8da6b21ac7ea1579bd4db739dc0691f45ebdcf629da3d5fd4f5e5ce182a636",
+          "cwd": ".",
+          "scope": "Confirmed admin-learner authorization defect and minimal correction review; same three-path scope as V1.",
+          "procedure": "Trace the exact login authority mapping, role requirement for IPA completion, SessionPolicyFilter account validation, owner UUID boundary and regression coverage; record the result in docs/reviews/admin-002-admin-learner-authority-security.md.",
+          "summary": "PASS after correction. The confirmed medium-severity availability/authorization defect was limited to omitting mandatory ROLE_USER from the verified AdminLearnerPrincipal session. The correction preserves exact OIDC identity, server-owned roles, CSRF, session validation, owner scoping and standalone admin boundaries; no new migration, provider, token or cache behavior was added."
         }
       ],
       "existing_implementation": [
         {
           "path": "BE/src/main/java/com/tenglish/config/SecurityConfig.java",
-          "observation": "A verified bootstrap administrator now receives a vocabulary-scoped compatibility authority and an exact provider/issuer/subject-backed learner owner ID, allowing owner-scoped word notes without email linking or broad USER access. Full role persistence remains pending V14."
+          "observation": "A verified bootstrap administrator receives additive ADMIN and mandatory USER authorities plus the vocabulary compatibility authority, while retaining an exact provider/issuer/subject-backed learner owner ID."
         },
         {
           "path": "BE/src/main/resources/db/migration/V3__create_admin_account.sql",
@@ -4831,6 +4903,30 @@
           "scope": "NAV-001 responsive browser and guest regression scope; SHA-256 sorted relative path + NUL + bytes + NUL: FE/src/features/home/components/learning-shell.tsx, FE/src/features/home/components/profile-menu.tsx, FE/tests/e2e/account-menu-coordination.spec.ts, FE/tests/e2e/guest-mobile-menu.spec.ts.",
           "command": "npm.cmd run test:e2e -- tests/e2e/account-menu-coordination.spec.ts tests/e2e/guest-mobile-menu.spec.ts",
           "summary": "PASS 15/15 Chromium cases across desktop/tablet/mobile. Account profile and mobile lesson sidebar close each other in both directions, Escape restores avatar focus, no horizontal overflow appears, and guest menu coordination plus direct account header controls remain passing."
+        },
+        {
+          "requirement_id": "NAV-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-31T17:51:20+07:00",
+          "revision": "ae0452e312cad37ebc925f2687a2343fe50a9f67",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0546658a6ab4de7b48ba540bf2f83ec897724db0b3c032e410557ee199a8d83e",
+          "cwd": "FE",
+          "scope": "NAV-001 route-navigation feedback over the learning shell, indicator CSS, focused unit and header browser regression; relative path + NUL + bytes + NUL.",
+          "command": "npm test -- --run tests/unit/learning-shell.test.tsx; npx eslint src/features/home/components/learning-shell.tsx tests/unit/learning-shell.test.tsx --max-warnings=0; npm run typecheck; npm run build",
+          "summary": "PASS 3 focused shell units, scoped ESLint, strict typecheck and optimized build. A capture-phase internal-link tracker supplies an accessible progress indicator and clears it when the new pathname renders; modifier/external/download links are excluded."
+        },
+        {
+          "requirement_id": "NAV-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-31T17:51:20+07:00",
+          "revision": "ae0452e312cad37ebc925f2687a2343fe50a9f67",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0546658a6ab4de7b48ba540bf2f83ec897724db0b3c032e410557ee199a8d83e",
+          "cwd": "FE",
+          "scope": "Same current navigation-feedback scope as V1.",
+          "command": "npx playwright test tests/e2e/account-menu-coordination.spec.ts; git diff --check",
+          "summary": "PASS 9/9 Chromium header/menu journeys across desktop, tablet and mobile. Navigation coordination, accessibility and compact layout remain intact with the loading indicator present."
         }
       ],
       "existing_implementation": [

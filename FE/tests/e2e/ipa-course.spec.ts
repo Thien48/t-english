@@ -2,6 +2,15 @@ import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "./fixtures";
 import { chooseLocale } from "./preferences-helpers";
 
+test("IPA group tabs remain available below the learning header while scrolling", async ({ page, context }) => {
+  await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
+  await page.goto("/home/ipa");
+  const tabs = page.getByRole("tablist", { name: "Nhóm âm IPA" });
+  await expect(tabs).toHaveCSS("position", "sticky");
+  await page.evaluate(() => scrollTo(0, 900));
+  expect(await tabs.evaluate(element => Math.round(element.getBoundingClientRect().top))).toBe(await tabs.evaluate(element => Number.parseInt(getComputedStyle(element).top, 10)));
+});
+
 test("authenticated IPA course supports keyboard navigation, speech, locale, and theme", async ({ page, context }) => {
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   await page.addInitScript(() => {

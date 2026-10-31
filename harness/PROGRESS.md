@@ -652,3 +652,29 @@ Completed two additional human recordings: Goose/Golden Eggs (Joplin James,37.85
 - Kept the collapsed quick-dictionary icon at the lower-right and centered only the expanded lookup panel across desktop/tablet/mobile, following the clarified interaction request.
 - Removed Reading's duplicate manual lookup form. Highlighted lesson words and bounded selected-text lookup remain available for passage context.
 - Verification PASS: 10 focused unit tests, scoped ESLint, and 21/21 responsive VI/EN/ES browser journeys covering exact/plural lookup, account save/isolation, centered placement, highlighted/selected Reading lookup, accessibility and overflow. No API, schema, dependency, commit, push or deploy change.
+
+## 2026-10-31 — IPA Quiz dark-feedback contrast
+
+- Fixed checked correct/wrong answer text and IPA inheriting the dark-theme light text token while rendered on light green/pink feedback surfaces. The answer states now own readable foreground colors.
+- PASS 8 focused units, scoped ESLint, strict typecheck, optimized build, diff check and 21/21 responsive Chromium IPA Quiz/dictionary journeys, including a computed-color regression for a wrong dark-theme answer. No API, schema, dependency, commit, push or deploy change.
+
+## 2026-10-31 — IPA group tabs stay visible while scrolling
+
+- Made the IPA group-tab strip sticky beneath the application header, with desktop and mobile header offsets and an opaque background so the selected group remains available without obscuring the page behind it.
+- PASS 3/3 targeted Chromium checks across desktop, tablet and mobile, including the computed sticky position after scrolling. No API, schema, dependency, commit, push or deploy change.
+
+## 2026-10-31 — ADMIN-002 learner authority correction
+
+- Corrected the verified bootstrap admin-learner session mapping to include mandatory `ROLE_USER` alongside `ROLE_ADMIN` and the existing notebook compatibility authority. This removes the IPA completion 403 while preserving server-side owner identity, CSRF and standalone-admin boundaries.
+- PASS 13 focused authorization/completion/admin tests and 116 full backend tests (12 existing PostgreSQL-gated skips). Focused security review recorded in `docs/reviews/admin-002-admin-learner-authority-security.md`; no schema, migration, API, dependency, commit, push or deploy change.
+
+## 2026-10-31 — learning navigation feedback
+
+- Added an immediate, accessible top progress indicator for internal page navigation in the learning shell. It covers header, sidebar and content links, ignores modified/external/download clicks, and clears when the destination pathname renders.
+- PASS 3 focused unit tests, scoped ESLint, strict typecheck, production build and 9/9 desktop/tablet/mobile header browser checks. No API, schema, dependency, commit, push or deploy change.
+
+## 2026-10-31 — public quick dictionary and ending helper
+
+- Moved the floating quick-dictionary launcher to the shared app provider so it appears on every screen, including guest and login routes. Guest users can look up a word and use the browser-local s/es/ed helper, but never see save/notebook actions or request private word-note/CSRF APIs.
+- Opened only `GET /api/v1/dictionary` to public callers. Inputs, no-store responses, global/provider limits and owner notebook controls remain unchanged; anonymous callers receive a bounded per-peer rate bucket without trusting forwarded headers. Scoped review: `docs/reviews/vocab-003-public-lookup-security.md`.
+- PASS: 17 focused Spring tests (one existing PostgreSQL-gated skip), 14 focused frontend units, scoped ESLint, typecheck, production build, 9/9 authenticated and 9/9 guest Chromium journeys across VI/EN/ES and desktop/tablet/mobile. No schema, migration, dependency, commit, push or deploy change.

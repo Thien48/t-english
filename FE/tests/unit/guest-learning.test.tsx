@@ -9,7 +9,6 @@ import { IpaLab } from "@/features/ipa/components/ipa-lab";
 import { useIpaCompletions } from "@/features/ipa/use-ipa-completions";
 import { IpaRecorder } from "@/features/ipa/components/ipa-recorder";
 import { ReadingPractice } from "@/features/reading/components/reading-practice";
-import { readingWordCopy } from "@/i18n/reading-words";
 import { guestCopy } from "@/i18n/guest";
 const cache = vi.hoisted(() => ({ get: vi.fn(), save: vi.fn(), remove: vi.fn() }));
 vi.mock("@/features/ipa/components/ipa-recording-cache", () => ({ getCachedRecording: cache.get, saveCachedRecording: cache.save, deleteCachedRecording: cache.remove }));
@@ -39,7 +38,7 @@ it("keeps IPA guest recording in memory and never touches existing cache", async
 it("resolves authored Reading words locally with login-to-save and gates unknown lookup", async () => {
   const user = userEvent.setup(); render(<Guest><ReadingPractice /></Guest>); await user.click(screen.getByRole("button", { name: /Bắt đầu đọc: A morning/ })); await user.click(screen.getByRole("button", { name: "usually" }));
   expect(await within(screen.getByRole("dialog")).findByText("thường", { exact: true })).toBeVisible(); expect(screen.getByRole("link", { name: guestCopy.vi.save })).toHaveAttribute("href", "/login"); expect(screen.queryByRole("button", { name: "Lưu vào từ vựng của tôi" })).not.toBeInTheDocument(); await user.click(screen.getByRole("button", { name: "Đóng tra từ" }));
-  await user.type(screen.getByRole("textbox", { name: readingWordCopy.vi.input }), "camera"); await user.click(screen.getByRole("button", { name: "Tra từ" })); expect(await screen.findByText(guestCopy.vi.unknown, { exact: false })).toBeVisible(); expect(fetch).not.toHaveBeenCalled();
+  expect(fetch).not.toHaveBeenCalled();
 });
 it.each(["en", "es"] as const)("gates personal vocabulary in %s without account/cache reads", async locale => {
   localStorage.setItem("tenglish-locale", locale); render(<Guest><GuestPersonalGate /></Guest>); expect(await screen.findByText(guestCopy[locale].personal)).toBeVisible(); expect(screen.getByRole("link", { name: guestCopy[locale].reading })).toHaveAttribute("href", "/guest/reading"); expect(fetch).not.toHaveBeenCalled();

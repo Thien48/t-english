@@ -32,6 +32,7 @@ describe("recorded listening journeys", () => {
   await user.click(screen.getByRole("button", { name: "Phát bài nghe" }));
   expect(media.audio().src).toContain("wind-sun.wav"); expect(media.audio().playbackRate).toBe(.75);
   expect(screen.getByRole("status")).toHaveTextContent("Đang phát bài nghe");
+  expect(document.querySelector("[data-audio-range]")).toBeNull();
   await user.click(screen.getByRole("button", { name: "Về danh sách bài nghe" }));
   expect(media.pause).toHaveBeenCalled(); expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
   expect(screen.getAllByRole("button", { name: /Bắt đầu nghe:/ })).toHaveLength(listeningLessons.filter(item => item.level === "B1").length);

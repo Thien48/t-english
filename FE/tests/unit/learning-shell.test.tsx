@@ -44,4 +44,16 @@ describe("LearningShell", () => {
     await user.keyboard("{Escape}"); expect(screen.queryByText("learner@example.test")).not.toBeInTheDocument(); expect(profileTrigger).toHaveFocus();
     await user.click(profileTrigger); await user.click(screen.getByRole("heading", { name: "Trang chủ" })); expect(screen.queryByText("learner@example.test")).not.toBeInTheDocument();
   });
+
+  it("shows immediate feedback for an internal page navigation", async () => {
+    const user = userEvent.setup();
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(<ThemeProvider attribute="class"><QueryClientProvider client={client}><LocaleProvider>
+      <LearningShell profile={profile}><h1>Trang chủ</h1></LearningShell>
+    </LocaleProvider></QueryClientProvider></ThemeProvider>);
+    const history = screen.getByRole("link", { name: /Tiến độ/ });
+    history.addEventListener("click", event => event.preventDefault());
+    await user.click(history);
+    expect(screen.getByRole("status", { name: "Đang chuyển trang" })).toBeVisible();
+  });
 });

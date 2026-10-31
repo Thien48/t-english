@@ -38,6 +38,11 @@ class DictionaryServiceTests {
         assertThatThrownBy(()->service.lookup(owner,"book","en")).isInstanceOfSatisfying(WordProblem.class,e->assertThat(e.status()).isEqualTo(HttpStatus.TOO_MANY_REQUESTS));
         when(clock.millis()).thenReturn(1_100_001L);service.lookup(owner,"book","en");verify(provider,times(2)).definition("book");
     }
+    @Test void publicClientsHaveTheSameBoundedRateLimit(){
+        when(provider.definition("book")).thenReturn(data("[{\"meanings\":[{\"definitions\":[{\"definition\":\"written pages\"}]}]}]"));
+        for(int i=0;i<20;i++)service.lookup("ip:127.0.0.1","book","en");
+        assertThatThrownBy(()->service.lookup("ip:127.0.0.1","book","en")).isInstanceOfSatisfying(WordProblem.class,e->assertThat(e.status()).isEqualTo(HttpStatus.TOO_MANY_REQUESTS));
+    }
     @Test void translationBudgetStopsBeforeAnonymousDailyQuota(){
         when(provider.definition(anyString())).thenReturn(data("[{\"meanings\":[{\"definitions\":[{\"definition\":\"a word\"}]}]}]"));
         when(provider.translate(anyString(),eq("vi"))).thenReturn(data("{\"responseStatus\":200,\"responseData\":{\"translatedText\":\"từ\"}}"));

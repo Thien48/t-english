@@ -60,14 +60,14 @@ public class SecurityConfig {
         var resolver = new DeletionAwareAuthorizationRequestResolver(clients, clock);
 
         http.authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/v1/ipa/**", "/actuator/health", "/oauth2/**", "/login/**", "/api/v1/auth/csrf")
+                .requestMatchers("/api/v1/ipa/**", "/api/v1/dictionary", "/actuator/health", "/oauth2/**", "/login/**", "/api/v1/auth/csrf")
                 .permitAll()
                 .requestMatchers("/api/v1/me").authenticated()
                 .requestMatchers("/api/v1/me/deletion/**").hasRole("USER")
                 .requestMatchers("/api/v1/me/progress", "/api/v1/me/progress/**").hasRole("USER")
                 .requestMatchers("/api/v1/me/exercise-attempts", "/api/v1/me/exercise-attempts/**").hasRole("USER")
                 .requestMatchers("/api/v1/me/ipa-completions", "/api/v1/me/ipa-completions/**").hasRole("USER")
-                .requestMatchers("/api/v1/me/word-notes", "/api/v1/me/word-notes/**", "/api/v1/dictionary")
+                .requestMatchers("/api/v1/me/word-notes", "/api/v1/me/word-notes/**")
                 .hasAnyAuthority("ROLE_USER", "VOCABULARY_OWNER")
                 .requestMatchers("/api/v1/me/streak").hasRole("USER")
                 .requestMatchers("/api/v1/me/saved-vocabulary", "/api/v1/me/saved-vocabulary/**").hasRole("USER")
@@ -151,13 +151,7 @@ public class SecurityConfig {
                         principal = identities.resolve(external);
                     }
                 }
-                var authorities = principal instanceof LocalUserPrincipal local
-                        ? local.roles().stream().map(role -> new SimpleGrantedAuthority("ROLE_" + role.name())).toList()
-                        : principal instanceof AdminLearnerPrincipal
-                        ? List.of(new SimpleGrantedAuthority("ROLE_ADMIN"), new SimpleGrantedAuthority("VOCABULARY_OWNER"))
-                        : principal instanceof AdminPrincipal
-                                ? List.of(new SimpleGrantedAuthority("ROLE_ADMIN"))
-                                : List.of(new SimpleGrantedAuthority("ROLE_USER"));
+                var authorities = authoritiesFor(principal);
                 var minimal = UsernamePasswordAuthenticationToken.authenticated(principal, null, authorities);
                 minimal.setDetails(null);
                 var context = org.springframework.security.core.context.SecurityContextHolder.createEmptyContext();
@@ -181,6 +175,17 @@ public class SecurityConfig {
                         authentication.getName());
             }
         };
+    }
+
+    static List<SimpleGrantedAuthority> authoritiesFor(Object principal) {
+        return principal instanceof LocalUserPrincipal local
+                ? local.roles().stream().map(role -> new SimpleGrantedAuthority("ROLE_" + role.name())).toList()
+                : principal instanceof AdminLearnerPrincipal
+                ? List.of(new SimpleGrantedAuthority("ROLE_ADMIN"), new SimpleGrantedAuthority("ROLE_USER"),
+                        new SimpleGrantedAuthority("VOCABULARY_OWNER"))
+                : principal instanceof AdminPrincipal
+                        ? List.of(new SimpleGrantedAuthority("ROLE_ADMIN"))
+                        : List.of(new SimpleGrantedAuthority("ROLE_USER"));
     }
 
     private static String loginError(String publicOrigin, String code) {

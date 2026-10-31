@@ -118,8 +118,8 @@ class WordNotesIntegrationTests {
     @Test void dictionaryUsesControlledProviderAndRejectsInvalidInputs()throws Exception {
         when(provider.definition("camera")).thenReturn(new HttpDictionaryProvider.Result(200,mapper.readTree("[{\"phonetic\":\"/camera/\",\"meanings\":[{\"definitions\":[{\"definition\":\"photo device\"}]}]}]")));
         when(provider.translate("camera","vi")).thenReturn(new HttpDictionaryProvider.Result(200,mapper.readTree("{\"responseStatus\":200,\"responseData\":{\"translatedText\":\"máy ảnh\"}}")));
-        mvc.perform(get("/api/v1/dictionary")).andExpect(status().isUnauthorized());
-        mvc.perform(get("/api/v1/dictionary").with(user("admin").roles("ADMIN")).param("term","camera")).andExpect(status().isForbidden());
+        mvc.perform(get("/api/v1/dictionary").param("term","camera")).andExpect(status().isOk()).andExpect(header().string("Cache-Control","no-store"));
+        mvc.perform(get("/api/v1/dictionary").with(user("admin").roles("ADMIN")).param("term","camera")).andExpect(status().isOk());
         mvc.perform(get("/api/v1/dictionary").with(asUser(a)).param("term","camera").param("locale","vi")).andExpect(status().isOk()).andExpect(header().string("Cache-Control","no-store")).andExpect(jsonPath("$.meaningVi").value("máy ảnh"));
         mvc.perform(get("/api/v1/dictionary").with(asUser(a)).param("term","http://localhost")).andExpect(status().isBadRequest());
         mvc.perform(get("/api/v1/dictionary").with(asUser(a)).param("term","word").param("locale","invalid")).andExpect(status().isBadRequest());

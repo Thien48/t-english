@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowLeft, Bookmark, BookOpen, Check, ChevronRight, Mic2, Search, Volume2, X } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
 import { floatingDictionaryCopy } from "@/i18n/floating-dictionary";
@@ -15,7 +16,7 @@ type State = "empty" | "loading" | "ready" | "notFound" | "rate" | "unavailable"
 type Mode = "menu" | "dictionary" | "endings";
 
 export function FloatingDictionary() {
-  const { locale } = useLocale(); const t = floatingDictionaryCopy[locale]; const e = endingPronunciationCopy[locale]; const speech = useQuizSpeech();
+  const pathname = usePathname(); const canSave = pathname === "/home" || pathname.startsWith("/home/"); const { locale } = useLocale(); const t = floatingDictionaryCopy[locale]; const e = endingPronunciationCopy[locale]; const speech = useQuizSpeech();
   const titleId = useId(), launcher = useRef<HTMLButtonElement>(null), firstMenu = useRef<HTMLButtonElement>(null), input = useRef<HTMLInputElement>(null), endingInput = useRef<HTMLInputElement>(null);
   const restoreFocus = useRef(false); const [open, setOpen] = useState(false); const [mode, setMode] = useState<Mode>("menu"); const [term, setTerm] = useState("");
   const [state, setState] = useState<State>("empty"); const [entry, setEntry] = useState<DictionaryEntry>(); const [invalid, setInvalid] = useState(false);
@@ -32,7 +33,7 @@ export function FloatingDictionary() {
     setInvalid(false); setState("loading"); setEntry(undefined); setSaved(false); setSaveError(false); speech.stop();
     try {
       const result = await lookupWord(term, locale); setEntry(result); setState("ready");
-      try { const notes = await listWordNotes(0, result.resolvedTerm); setSaved(notes.items.some(note => note.term.toLowerCase() === result.resolvedTerm.toLowerCase())); } catch { /* The idempotent POST remains available. */ }
+      if (canSave) try { const notes = await listWordNotes(0, result.resolvedTerm); setSaved(notes.items.some(note => note.term.toLowerCase() === result.resolvedTerm.toLowerCase())); } catch { /* The idempotent POST remains available. */ }
     } catch (error) {
       const status = error instanceof WordApiError ? error.status : 0;
       setState(status === 404 ? "notFound" : status === 429 ? "rate" : status === 401 ? "expired" : "unavailable");
@@ -70,7 +71,7 @@ export function FloatingDictionary() {
               <div className={styles.word}><div><h2 lang="en">{entry.term}</h2><p>{entry.ipa || t.noIpa}</p></div><button type="button" aria-label={speech.playingWord ? t.playing : t.hear} disabled={!!speech.playingWord} onClick={() => speech.speak(entry.term)}><Volume2 aria-hidden="true" /></button></div>
               <section><strong>{t.meaning}</strong><p>{meaning || entry.meaningEn || t.noMeaning}</p></section>
               <section><strong>{t.example}</strong>{entry.example ? <><p lang="en">{entry.example}</p><details><summary>{t.exampleMeaning}</summary><p>{locale === "en" ? entry.meaningEn : entry.exampleTranslation || t.translationMissing}</p></details></> : <p className={styles.muted}>{t.noExample}</p>}</section>
-              <div className={styles.actions}><button type="button" disabled={saved || saving} onClick={() => void save()}>{saved ? <Check aria-hidden="true" /> : <Bookmark aria-hidden="true" />}{saving ? t.saving : saved ? t.saved : t.save}</button><Link href="/home/vocabulary">{t.notebook}</Link></div>
+              {canSave && <div className={styles.actions}><button type="button" disabled={saved || saving} onClick={() => void save()}>{saved ? <Check aria-hidden="true" /> : <Bookmark aria-hidden="true" />}{saving ? t.saving : saved ? t.saved : t.save}</button><Link href="/home/vocabulary">{t.notebook}</Link></div>}
               {saveError && <p role="alert">{t.saveError}</p>}{entry.partial && <p className={styles.muted}>{t.partial}</p>}
             </>}
           </div><p className={styles.privacy}>{t.privacy}</p>
