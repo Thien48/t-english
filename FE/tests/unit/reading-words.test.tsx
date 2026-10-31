@@ -65,9 +65,10 @@ it("opens authored word without external lookup, plays once, saves with CSRF, re
   expect(notes).toEqual([]);
 });
 
-it("keeps save failures honest and lets a bounded passage selection or manual lookup use the error fallback", async () => {
+it("removes the duplicate input while bounded passage selection keeps the error fallback", async () => {
   const user = userEvent.setup(); render(<LocaleProvider><ReadingPractice /></LocaleProvider>);
   await user.click(screen.getByRole("button", { name: /Bắt đầu đọc: A morning/ }));
+  expect(screen.queryByRole("textbox", { name: "Từ hoặc cụm ngắn tiếng Anh" })).not.toBeInTheDocument();
   const passage = document.querySelector("[data-reading-passage]")!;
   const text = passage.querySelector("p")!.firstChild!;
   act(() => { const range = document.createRange(); range.setStart(text, 0); range.setEnd(text, 5); window.getSelection()?.removeAllRanges(); window.getSelection()?.addRange(range); document.dispatchEvent(new Event("selectionchange")); });

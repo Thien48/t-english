@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-30",
+  "updated_at": "2026-10-31",
   "features": [
     {
       "id": "FOUNDATION-001",
@@ -4284,6 +4284,246 @@
         {
           "path": "FE/src/features/vocabulary/word-notes-api.ts",
           "observation": "Existing saved word note contract includes ipa, meaningEn, meaningVi and meaningEs."
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "VOCAB-003",
+      "name": "Floating dictionary and inflection-aware save",
+      "description": "Provide an authenticated floating dictionary that can be collapsed, looks up English words from any learning page, explains plural forms, and saves results to the owner’s notebook.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "READING-002",
+        "VOCAB-002",
+        "AUTH-004"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-003-AC1",
+          "description": "Show a polished fixed launcher at the bottom-right of authenticated learning pages and center its expanded lookup panel in the viewport; it expands/collapses by explicit action, remains keyboard accessible, and does not cover essential controls or overflow mobile/tablet/desktop viewports."
+        },
+        {
+          "id": "VOCAB-003-AC2",
+          "description": "Accept bounded English word input and try the exact form first; when a validated s/es/ies inflection resolves to a different base entry, clearly show both searched and base forms and never silently rewrite an unrelated word."
+        },
+        {
+          "id": "VOCAB-003-AC3",
+          "description": "Display the resolved word, IPA or an honest unavailable state, localized meaning, and a complete English example sentence; keep the sentence meaning hidden until the learner explicitly opens an accessible tooltip/disclosure, with honest missing/source/error states."
+        },
+        {
+          "id": "VOCAB-003-AC4",
+          "description": "Allow explicit synthesized pronunciation and an explicit idempotent save into the authenticated owner’s existing word notebook; require CSRF, derive ownership from the verified session, and prevent cross-account access or client-selected owners."
+        },
+        {
+          "id": "VOCAB-003-AC5",
+          "description": "Provide VI/EN/ES copy and accessible loading, empty, not-found, rate-limit, provider, save, expired-session, and retry states without autoplay or private/shared caching."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-003-V1",
+          "description": "Run focused backend dictionary/provider and owner-scoped note tests for exact words, validated s/es/ies fallback, ambiguous/non-word rejection, bounded inputs/rates, sentence translation, CSRF, idempotent save, and User A/User B isolation.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-003-AC2",
+            "VOCAB-003-AC3",
+            "VOCAB-003-AC4",
+            "VOCAB-003-AC5"
+          ]
+        },
+        {
+          "id": "VOCAB-003-V2",
+          "description": "Run focused frontend component tests plus lint, typecheck, and production build for collapsed/expanded behavior, lookup/result/disclosure, speech, save, locale and failure states.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-003-AC1",
+            "VOCAB-003-AC2",
+            "VOCAB-003-AC3",
+            "VOCAB-003-AC4",
+            "VOCAB-003-AC5"
+          ]
+        },
+        {
+          "id": "VOCAB-003-V3",
+          "description": "Run authenticated responsive browser journeys across VI/EN/ES for exact and plural lookup, tooltip/disclosure, speech, save/reload/account isolation, keyboard/focus, accessibility, stacking and horizontal overflow.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-003-AC1",
+            "VOCAB-003-AC2",
+            "VOCAB-003-AC3",
+            "VOCAB-003-AC4",
+            "VOCAB-003-AC5"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "VOCAB-003-V1",
+          "outcome": "pass",
+          "checked_at": "2026-10-31T11:17:17+07:00",
+          "revision": "7b1ab6b99d7048ca24916bb377917f0738511914",
+          "working_tree": "dirty",
+          "diff_fingerprint": "7c2b2a60cf0f2fd5a582e129bb6ca0d7092b25bdbd609996d21bbc9289eb180f",
+          "cwd": "BE",
+          "scope": "VOCAB-003 dictionary resolution, translated example and existing owner-scoped word-note API over the eleven feature files listed in the session handoff; SHA-256 sorted relative path + NUL + bytes + NUL.",
+          "command": ".\\mvnw.cmd '-Dtest=DictionaryServiceTests,WordNotesIntegrationTests' test",
+          "summary": "PASS 15 tests, 1 existing conditional test skipped. Exact lookup precedes validated s/es/ies fallback; ambiguous forms remain unchanged; translated examples, bounded/rate/provider behavior, CSRF, idempotent owner saves and User A/User B isolation are covered."
+        },
+        {
+          "requirement_id": "VOCAB-003-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-31T11:17:17+07:00",
+          "revision": "7b1ab6b99d7048ca24916bb377917f0738511914",
+          "working_tree": "dirty",
+          "diff_fingerprint": "7c2b2a60cf0f2fd5a582e129bb6ca0d7092b25bdbd609996d21bbc9289eb180f",
+          "cwd": "FE",
+          "scope": "VOCAB-003 authenticated floating dictionary component, localized copy, API contract and shell integration over the eleven feature files listed in the session handoff; SHA-256 sorted relative path + NUL + bytes + NUL.",
+          "command": "npm test -- --run tests/unit/floating-dictionary.test.tsx tests/unit/learning-shell.test.tsx tests/unit/reading-words.test.tsx; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS 12 focused component/regression tests, ESLint with zero warnings, strict typecheck and optimized Next.js production build. Covers collapse/expand, validation, plural guidance, hidden sentence meaning, speech, CSRF save and rate-limit state."
+        },
+        {
+          "requirement_id": "VOCAB-003-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-31T11:17:17+07:00",
+          "revision": "7b1ab6b99d7048ca24916bb377917f0738511914",
+          "working_tree": "dirty",
+          "diff_fingerprint": "7c2b2a60cf0f2fd5a582e129bb6ca0d7092b25bdbd609996d21bbc9289eb180f",
+          "cwd": "FE",
+          "scope": "VOCAB-003 responsive authenticated browser journey over the eleven feature files listed in the session handoff; SHA-256 sorted relative path + NUL + bytes + NUL.",
+          "command": "npx playwright test tests/e2e/floating-dictionary.spec.ts",
+          "summary": "PASS 9/9 Chromium journeys across desktop/tablet/mobile and VI/EN/ES. Keyboard focus, plural/base explanation, localized meaning, hidden/revealed sentence meaning, speech control, CSRF owner save, cross-account isolation, scoped axe A/AA and horizontal overflow checks pass. Initial locator failures exposed and fixed a missing mobile search accessible name before the final run."
+        },
+        {
+          "requirement_id": "VOCAB-003-V2",
+          "outcome": "pass",
+          "checked_at": "2026-10-31T12:37:20+07:00",
+          "revision": "7b1ab6b99d7048ca24916bb377917f0738511914",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a93e0da4872271d5ca41ca543bd2cb27957d0120c10bcb7ec584fcd6ae4a9cf8",
+          "cwd": "FE",
+          "scope": "VOCAB-003 corner launcher, centered expanded panel and duplicate Reading-input removal over fifteen product/test files; SHA-256 sorted relative path + NUL + bytes + NUL.",
+          "command": "npm test -- --run tests/unit/reading-words.test.tsx tests/unit/floating-dictionary.test.tsx; npm test -- --run tests/unit/floating-dictionary.test.tsx; npx eslint src/features/vocabulary/components/floating-dictionary.tsx tests/e2e/floating-dictionary.spec.ts --max-warnings=0; npm run typecheck; npm run build",
+          "summary": "PASS 10 focused Reading/dictionary units plus 2 final placement units, scoped ESLint, strict typecheck and optimized build. The launcher stays lower-right, the expanded panel centers, and Reading has no duplicate manual input while contextual lookup remains."
+        },
+        {
+          "requirement_id": "VOCAB-003-V3",
+          "outcome": "pass",
+          "checked_at": "2026-10-31T12:37:20+07:00",
+          "revision": "7b1ab6b99d7048ca24916bb377917f0738511914",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a93e0da4872271d5ca41ca543bd2cb27957d0120c10bcb7ec584fcd6ae4a9cf8",
+          "cwd": "FE",
+          "scope": "VOCAB-003 corner launcher, centered expanded panel and Reading contextual lookup over fifteen product/test files; SHA-256 sorted relative path + NUL + bytes + NUL.",
+          "command": "npx playwright test tests/e2e/floating-dictionary.spec.ts tests/e2e/reading-words.spec.ts; npx playwright test tests/e2e/floating-dictionary.spec.ts",
+          "summary": "PASS current combined evidence of 21 Chromium journeys across desktop/tablet/mobile and VI/EN/ES, including final 9/9 coordinate checks for lower-right launcher and viewport-centered expanded panel. Exact/plural lookup, save/reload/account isolation, highlighted/selected Reading lookup, no duplicate textbox, accessibility and overflow pass."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "BE/src/main/java/com/tenglish/dictionary/DictionaryService.java",
+          "observation": "The authenticated bounded dictionary now tries the exact word first, applies conservative s/es/ies fallback only after a 404, returns searched/resolved forms, and translates available example sentences."
+        },
+        {
+          "path": "FE/src/features/reading/components/reading-word-dialog.tsx",
+          "observation": "Reading keeps highlighted-word and selected-text contextual lookup without a duplicate manual input, while the authenticated LearningShell mounts the centered reusable dictionary on every learning page."
+        },
+        {
+          "path": "FE/src/features/vocabulary/components/word-notebook.tsx",
+          "observation": "The existing owner-scoped notebook is the save destination and must remain the single personal collection."
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "VOCAB-004",
+      "name": "Saved vocabulary quiz",
+      "description": "Turn an authenticated learner’s saved notebook into a configurable shuffled vocabulary test with multiple-choice and typed-meaning modes, scoring, and wrong-answer review.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "VOCAB-001",
+        "VOCAB-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-004-AC1",
+          "description": "Keep the account-owned vocabulary page as the review home: cards show the English word, IPA and explicit pronunciation; activating a card reveals localized meaning and its example sentence without exposing another account’s words."
+        },
+        {
+          "id": "VOCAB-004-AC2",
+          "description": "Before a test, show the total loaded word count and accept a requested count from 5 through that total; expose the current maximum in the input help/placeholder, disable start when fewer than 5 usable words exist, and select a shuffled no-duplicate session subset."
+        },
+        {
+          "id": "VOCAB-004-AC3",
+          "description": "Let the learner choose either four-option A/B/C/D meaning questions with one valid answer and unique distractors, or direct typed meaning in the active locale; typed grading normalizes case, surrounding punctuation and whitespace against the saved localized meaning and reveals the expected answer after checking."
+        },
+        {
+          "id": "VOCAB-004-AC4",
+          "description": "After completion, show correct count and percentage and list every incorrect question with the learner answer and correct meaning; exiting/restarting clears the volatile test state and a new test reshuffles."
+        },
+        {
+          "id": "VOCAB-004-AC5",
+          "description": "Keep quiz selection, answers and score session-only with no mastery/streak writes; support VI/EN/ES, speech cleanup, keyboard/focus, reduced motion, light/dark, responsive layouts and honest empty/error/expired states."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-004-V1",
+          "description": "Run deterministic quiz-engine tests across 5, boundary and full-count sessions for shuffle/no duplicates, unique four-choice answers, typed normalization, scoring, wrong-answer review, restart and insufficient-word handling.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-004-AC2",
+            "VOCAB-004-AC3",
+            "VOCAB-004-AC4",
+            "VOCAB-004-AC5"
+          ]
+        },
+        {
+          "id": "VOCAB-004-V2",
+          "description": "Run component tests plus lint, typecheck, and production build for reveal/speech cards, setup validation, both quiz modes, results/wrong review, locale and cleanup/error states.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-004-AC1",
+            "VOCAB-004-AC2",
+            "VOCAB-004-AC3",
+            "VOCAB-004-AC4",
+            "VOCAB-004-AC5"
+          ]
+        },
+        {
+          "id": "VOCAB-004-V3",
+          "description": "Run account-isolated browser journeys across desktop/tablet/mobile and VI/EN/ES for card reveal/speech, minimum/maximum count, both test modes, percentage and wrong-answer review, reshuffle, keyboard/accessibility and overflow.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-004-AC1",
+            "VOCAB-004-AC2",
+            "VOCAB-004-AC3",
+            "VOCAB-004-AC4",
+            "VOCAB-004-AC5"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/vocabulary/components/word-notebook.tsx",
+          "observation": "The personal vocabulary page already loads and removes owner-scoped words, shows IPA/meanings/examples and offers explicit speech."
+        },
+        {
+          "path": "FE/src/features/vocabulary/components/word-review.tsx",
+          "observation": "Current session-only flashcards reveal meaning/example and support self-review, but there is no requested-count setup, objective quiz grading, percentage, or wrong-answer report."
+        },
+        {
+          "path": "FE/src/features/vocabulary/word-notes-api.ts",
+          "observation": "The existing no-store owner-scoped notes response is the quiz source; no new score persistence is required."
         }
       ],
       "blocked_reason": null

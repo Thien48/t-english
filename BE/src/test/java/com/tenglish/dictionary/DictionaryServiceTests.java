@@ -45,4 +45,20 @@ class DictionaryServiceTests {
         for(int i=0;i<57;i++)last=service.lookup(UUID.randomUUID(),("word"+(char)('a'+i/26)+(char)('a'+i%26)+"a".repeat(74)),"vi");
         verify(provider,times(56)).translate(anyString(),eq("vi"));assertThat(last.meaningVi()).isEmpty();assertThat(last.partial()).isTrue();
     }
+    @Test void triesExactWordBeforeValidatedPluralBaseAndTranslatesTheExample(){
+        when(provider.definition("stories")).thenReturn(new HttpDictionaryProvider.Result(404,null));
+        when(provider.definition("story")).thenReturn(data("[{\"phonetic\":\"/stɔːri/\",\"meanings\":[{\"definitions\":[{\"definition\":\"an account of events\",\"example\":\"She told a complete story.\"}]}]}]"));
+        when(provider.translate("story","vi")).thenReturn(data("{\"responseStatus\":200,\"responseData\":{\"translatedText\":\"câu chuyện\"}}"));
+        when(provider.translate("She told a complete story.","vi")).thenReturn(data("{\"responseStatus\":200,\"responseData\":{\"translatedText\":\"Cô ấy kể một câu chuyện hoàn chỉnh.\"}}"));
+        var result=service.lookup(UUID.randomUUID(),"Stories","vi");
+        assertThat(result.searchedTerm()).isEqualTo("stories");assertThat(result.resolvedTerm()).isEqualTo("story");assertThat(result.term()).isEqualTo("story");
+        assertThat(result.exampleTranslation()).isEqualTo("Cô ấy kể một câu chuyện hoàn chỉnh.");
+        var inOrder=inOrder(provider);inOrder.verify(provider).definition("stories");inOrder.verify(provider).definition("story");
+    }
+    @Test void doesNotRewriteAmbiguousOrNonWordInputs(){
+        assertThat(DictionaryService.inflectionBase("analysis")).isEqualTo("analysis");
+        assertThat(DictionaryService.inflectionBase("glass")).isEqualTo("glass");
+        assertThat(DictionaryService.inflectionBase("look for")).isEqualTo("look for");
+        assertThat(DictionaryService.inflectionBase("boxes")).isEqualTo("box");
+    }
 }

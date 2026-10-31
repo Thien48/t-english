@@ -627,3 +627,28 @@ Completed two additional human recordings: Goose/Golden Eggs (Joplin James,37.85
 - Video popups now close when a desktop or mobile user clicks/taps the backdrop, while interactions inside the dialog and embedded player remain unaffected; close restores focus and removes the iframe.
 - All 44 lesson sounds now have a deliberate, non-self contrast. Each 10/20-question lesson quiz keeps the selected sound as every target; listen-and-identify uses three mapped contrast distractors and Odd One Out uses one mapped contrast answer. Localized setup/feedback names both sounds. Eight authored British-English words fill sparse sound banks so 20 paired questions remain distinct instead of falling back to unrelated sounds.
 - PASS 26/26 focused units with exhaustive 44-sound × 10/20 × question-type generation, lint, typecheck, optimized build, diff check and 18/18 responsive Chromium cases across desktop/tablet/mobile. Fingerprint `29b92385b4f93b684bd06136fdb0f899699642d53503f3d4dc2bcac98f95b788` at HEAD `649ee916001282fae0ec398f8c9f5d31cd1e4b72`; no backend, auth, schema, database, dependency, commit, push or deployment change.
+
+## 2026-10-31 — vocabulary lookup and quiz backlog planning
+
+- Reconciled the requested floating lookup, plural handling, saved-word review and quiz flow against completed READING-002, VOCAB-001/002 and IPA video work. The existing 44 per-sound BBC Learning English video map and account notebook/flashcard behavior remain completed and were not duplicated.
+- Added pending `VOCAB-003` for the collapsible fixed dictionary, validated s/es/ies base-form guidance, translated example disclosure, speech and owner-scoped save. Added dependent pending `VOCAB-004` for account flashcards plus configurable 5–N shuffled MCQ/typed-meaning tests, score percentage and wrong-answer review.
+- Harness validation passes with 42 features and 38 completed. This was planning only: no product code, API, schema, migration, dependency, test evidence, commit, push or deployment change.
+
+## 2026-10-31 — VOCAB-003 floating dictionary
+
+- Completed the authenticated bottom-right collapsible dictionary across learning pages with VI/EN/ES copy, responsive/keyboard-accessible UI, exact-first lookup, conservative s/es/ies base fallback, visible searched/base guidance, IPA, localized meaning, synthesized pronunciation, hidden translated-example disclosure and honest failure states.
+- Reused the existing owner notebook: explicit saves fetch CSRF, never accept a client owner, remain idempotent, and preserve private no-store requests. No schema, dependency, architecture, commit, push or deploy change.
+- Verification PASS: backend focused suite 15 tests (1 existing conditional skip); frontend 12 focused regression tests; lint; strict typecheck; production build; and 9/9 Playwright journeys across VI/EN/ES and desktop/tablet/mobile with accessibility, keyboard, isolation and overflow checks.
+
+## 2026-10-31 — Listening IPA pronunciation control
+
+- Added an icon-only pronunciation button beside every pre-listening vocabulary IPA. It speaks the isolated English word, exposes localized accessible labels/errors, and stops before human context playback so audio does not overlap. A follow-up fixed the icon's dark-theme CSS specificity and removed the manual Stop control from context playback; context clips still stop automatically at their authored end cue.
+- Reduced the collapsed floating dictionary launcher to an icon at tablet widths after browser verification found it could cover the Listening continue control.
+- Verification PASS: 11 focused Listening unit/regression tests, scoped ESLint, strict typecheck, and final 12/12 responsive VI/EN/ES Playwright preview/error journeys, including visible SVG and absence of the context Stop control. No API, schema, dependency, persistence, commit, push or deploy change.
+- Follow-up removed the redundant selected-range timestamp after audio reaches its end: the range is now visible only while playback is active, while the single current/total duration remains. PASS 10 focused audio/listening units and the targeted mobile real-media end-of-cue journey.
+
+## 2026-10-31 — quick dictionary placement follow-up
+
+- Kept the collapsed quick-dictionary icon at the lower-right and centered only the expanded lookup panel across desktop/tablet/mobile, following the clarified interaction request.
+- Removed Reading's duplicate manual lookup form. Highlighted lesson words and bounded selected-text lookup remain available for passage context.
+- Verification PASS: 10 focused unit tests, scoped ESLint, and 21/21 responsive VI/EN/ES browser journeys covering exact/plural lookup, account save/isolation, centered placement, highlighted/selected Reading lookup, accessibility and overflow. No API, schema, dependency, commit, push or deploy change.

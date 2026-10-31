@@ -13,6 +13,7 @@ import { GuestBanner } from "@/features/guest/guest-pages";
 import { guestCopy } from "@/i18n/guest";
 import { ProfileMenu } from "./profile-menu";
 import { useLocale } from "@/i18n/locale-provider";
+import { FloatingDictionary } from "@/features/vocabulary/components/floating-dictionary";
 
 type ShellProps = ({ guest: true; profile?: never } | { guest?: false; profile: AdminProfile }) & { children: React.ReactNode };
 export function LearningShell({ profile, children, guest = false }: ShellProps) {
@@ -35,5 +36,6 @@ export function LearningShell({ profile, children, guest = false }: ShellProps) 
       </aside>
       <main className="learning-main">{guest && <GuestBanner />}{children}{guest && <Link href="/login" prefetch={false}>{g.exit}</Link>}</main>
     </div>
+    {!guest && <FloatingDictionary />}
   </div>;
 }

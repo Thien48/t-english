@@ -1,0 +1,98 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, Bookmark, BookOpen, Check, ChevronRight, Mic2, Search, Volume2, X } from "lucide-react";
+import { useLocale } from "@/i18n/locale-provider";
+import { floatingDictionaryCopy } from "@/i18n/floating-dictionary";
+import { endingPronunciationCopy } from "@/i18n/ending-pronunciation";
+import { useQuizSpeech } from "@/features/ipa/use-quiz-speech";
+import { analyzeEnding, type EndingAnalysis } from "../inflection-pronunciation";
+import { listWordNotes, lookupWord, saveWordNote, validTerm, WordApiError, type DictionaryEntry } from "../word-notes-api";
+import styles from "./floating-dictionary.module.css";
+
+type State = "empty" | "loading" | "ready" | "notFound" | "rate" | "unavailable" | "expired";
+type Mode = "menu" | "dictionary" | "endings";
+
+export function FloatingDictionary() {
+  const { locale } = useLocale(); const t = floatingDictionaryCopy[locale]; const e = endingPronunciationCopy[locale]; const speech = useQuizSpeech();
+  const titleId = useId(), launcher = useRef<HTMLButtonElement>(null), firstMenu = useRef<HTMLButtonElement>(null), input = useRef<HTMLInputElement>(null), endingInput = useRef<HTMLInputElement>(null);
+  const restoreFocus = useRef(false); const [open, setOpen] = useState(false); const [mode, setMode] = useState<Mode>("menu"); const [term, setTerm] = useState("");
+  const [state, setState] = useState<State>("empty"); const [entry, setEntry] = useState<DictionaryEntry>(); const [invalid, setInvalid] = useState(false);
+  const [saved, setSaved] = useState(false); const [saving, setSaving] = useState(false); const [saveError, setSaveError] = useState(false);
+  const [endingTerm, setEndingTerm] = useState(""); const [endingInvalid, setEndingInvalid] = useState(false); const [analysis, setAnalysis] = useState<EndingAnalysis>();
+  useEffect(() => { if (!open && restoreFocus.current) { restoreFocus.current = false; launcher.current?.focus(); } }, [open]);
+  useEffect(() => { if (open) (mode === "menu" ? firstMenu : mode === "dictionary" ? input : endingInput).current?.focus(); }, [open, mode]);
+  function openPanel() { setOpen(true); setMode("menu"); }
+  function closePanel() { speech.stop(); restoreFocus.current = true; setOpen(false); setMode("menu"); }
+  function chooseMode(next: Exclude<Mode, "menu">) { speech.stop(); setMode(next); }
+  function back() { speech.stop(); setMode("menu"); }
+  async function search() {
+    if (!validTerm(term) || term.trim().includes(" ")) { setInvalid(true); input.current?.focus(); return; }
+    setInvalid(false); setState("loading"); setEntry(undefined); setSaved(false); setSaveError(false); speech.stop();
+    try {
+      const result = await lookupWord(term, locale); setEntry(result); setState("ready");
+      try { const notes = await listWordNotes(0, result.resolvedTerm); setSaved(notes.items.some(note => note.term.toLowerCase() === result.resolvedTerm.toLowerCase())); } catch { /* The idempotent POST remains available. */ }
+    } catch (error) {
+      const status = error instanceof WordApiError ? error.status : 0;
+      setState(status === 404 ? "notFound" : status === 429 ? "rate" : status === 401 ? "expired" : "unavailable");
+    }
+  }
+  async function save() {
+    if (!entry || saved || saving) return; setSaving(true); setSaveError(false);
+    try { await saveWordNote(entry); setSaved(true); } catch (error) { if (error instanceof WordApiError && error.status === 401) setState("expired"); else setSaveError(true); } finally { setSaving(false); }
+  }
+  function analyze() { const result = analyzeEnding(endingTerm); setEndingInvalid(!result); setAnalysis(result); if (!result) endingInput.current?.focus(); speech.stop(); }
+  const meaning = entry ? (locale === "vi" ? entry.meaningVi : locale === "es" ? entry.meaningEs : entry.meaningEn) : "";
+  const header = mode === "menu" ? { title: e.menuTitle, hint: e.menuHint } : mode === "dictionary" ? { title: t.title, hint: t.hint } : { title: e.title, hint: e.hint };
+  return <>
+    {open && <div className={styles.backdrop} data-floating-dictionary-backdrop aria-hidden="true" onMouseDown={closePanel} />}
+    <aside className={`${styles.widget} ${open ? styles.open : ""}`} aria-label={t.title} lang={locale} onKeyDown={event => {
+      if (event.key === "Escape") { event.preventDefault(); closePanel(); return; }
+      if (event.key !== "Tab") return;
+      const controls = event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),a[href],summary'); const first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    }}>
+      {!open ? <button ref={launcher} className={styles.launcher} type="button" aria-label={t.open} onClick={openPanel}><BookOpen aria-hidden="true" /><span>{t.title}</span></button> : <div className={styles.panel} data-floating-dictionary-panel role="dialog" aria-modal="true" aria-labelledby={titleId}>
+        <header>{mode !== "menu" && <button type="button" aria-label={e.back} onClick={back}><ArrowLeft aria-hidden="true" /></button>}<div><strong id={titleId}>{header.title}</strong><small>{header.hint}</small></div><button type="button" aria-label={e.close} onClick={closePanel}><X aria-hidden="true" /></button></header>
+        {mode === "menu" && <div className={styles.modeMenu}>
+          <button ref={firstMenu} type="button" aria-label={e.dictionary} onClick={() => chooseMode("dictionary")}><span><BookOpen aria-hidden="true" /></span><span><strong>{e.dictionary}</strong><small>{e.dictionaryHint}</small></span><ChevronRight aria-hidden="true" /></button>
+          <button type="button" aria-label={e.endings} onClick={() => chooseMode("endings")}><span><Mic2 aria-hidden="true" /></span><span><strong>{e.endings}</strong><small>{e.endingsHint}</small></span><ChevronRight aria-hidden="true" /></button>
+        </div>}
+        {mode === "dictionary" && <>
+          <form onSubmit={event => { event.preventDefault(); void search(); }}><label htmlFor="floating-dictionary-term">{t.label}</label><div><input ref={input} id="floating-dictionary-term" value={term} maxLength={80} autoComplete="off" placeholder={t.placeholder} onChange={event => { setTerm(event.target.value); setInvalid(false); }} /><button type="submit" aria-label={t.search} disabled={state === "loading"}><Search aria-hidden="true" /><span>{t.search}</span></button></div>{invalid && <p role="alert">{t.invalid}</p>}</form>
+          <div className={styles.result} aria-live="polite">
+            {state === "empty" && <p className={styles.muted}>{t.empty}</p>}{state === "loading" && <p role="status">{t.loading}</p>}
+            {(["notFound", "rate", "unavailable"] as State[]).includes(state) && <div role="alert"><p>{t[state as "notFound" | "rate" | "unavailable"]}</p><button type="button" onClick={() => void search()}>{t.retry}</button></div>}
+            {state === "expired" && <p role="alert">{t.expired} <Link href="/login">{t.retry}</Link></p>}
+            {state === "ready" && entry && <>
+              {entry.searchedTerm !== entry.resolvedTerm && <p className={styles.inflection}>{t.plural.replace("{searched}", entry.searchedTerm).replace("{base}", entry.resolvedTerm)}</p>}
+              <div className={styles.word}><div><h2 lang="en">{entry.term}</h2><p>{entry.ipa || t.noIpa}</p></div><button type="button" aria-label={speech.playingWord ? t.playing : t.hear} disabled={!!speech.playingWord} onClick={() => speech.speak(entry.term)}><Volume2 aria-hidden="true" /></button></div>
+              <section><strong>{t.meaning}</strong><p>{meaning || entry.meaningEn || t.noMeaning}</p></section>
+              <section><strong>{t.example}</strong>{entry.example ? <><p lang="en">{entry.example}</p><details><summary>{t.exampleMeaning}</summary><p>{locale === "en" ? entry.meaningEn : entry.exampleTranslation || t.translationMissing}</p></details></> : <p className={styles.muted}>{t.noExample}</p>}</section>
+              <div className={styles.actions}><button type="button" disabled={saved || saving} onClick={() => void save()}>{saved ? <Check aria-hidden="true" /> : <Bookmark aria-hidden="true" />}{saving ? t.saving : saved ? t.saved : t.save}</button><Link href="/home/vocabulary">{t.notebook}</Link></div>
+              {saveError && <p role="alert">{t.saveError}</p>}{entry.partial && <p className={styles.muted}>{t.partial}</p>}
+            </>}
+          </div><p className={styles.privacy}>{t.privacy}</p>
+        </>}
+        {mode === "endings" && <div className={styles.endings}>
+          <form onSubmit={event => { event.preventDefault(); analyze(); }}><div><input ref={endingInput} aria-label={e.hint} value={endingTerm} maxLength={40} autoComplete="off" placeholder={e.placeholder} onChange={event => { setEndingTerm(event.target.value); setEndingInvalid(false); }} /><button type="submit" aria-label={e.search}><Search aria-hidden="true" /></button></div>{endingInvalid && <p role="alert">{e.invalid}</p>}</form>
+          {!analysis ? <p className={styles.endingsEmpty}>{e.empty}</p> : <EndingResults value={analysis} copy={e} playingWord={speech.playingWord} speak={speech.speak} />}
+          {speech.audioError && <p role="alert" className={styles.endingsError}>{e.audioError}</p>}
+        </div>}
+      </div>}
+    </aside>
+  </>;
+}
+
+function EndingResults({ value, copy, playingWord, speak }: { value: EndingAnalysis; copy: typeof endingPronunciationCopy.en; playingWord?: string; speak: (word: string) => void }) {
+  const sReason = value.sSound === "/s/" ? copy.sVoiceless : value.sSound === "/ɪz/" ? copy.sSibilant : copy.sVoiced;
+  const edReason = value.edSound === "/t/" ? copy.edVoiceless : value.edSound === "/ɪd/" ? copy.edTd : copy.edVoiced;
+  const audioButton = (word: string) => <button className={styles.miniAudio} type="button" aria-label={`${playingWord === word ? copy.playing : copy.hear}: ${word}`} disabled={!!playingWord} onClick={() => speak(word)}><Volume2 aria-hidden="true" /></button>;
+  return <div className={styles.endingResults} aria-live="polite">
+    <p>{copy.word}: <strong lang="en">{value.base}</strong> {audioButton(value.base)}</p>
+    <article><header><span>{copy.sTitle}</span><small>{copy.addS}</small></header><div><strong lang="en">{value.sForm}</strong>{audioButton(value.sForm)}<b>{value.sSound}</b></div><p>{sReason}</p></article>
+    <article><header><span>{copy.edTitle}</span><small>{copy.addEd}</small></header><div><strong lang="en">{value.edForm}</strong>{audioButton(value.edForm)}<b>{value.edSound}</b></div><p>{edReason}</p></article>
+    <small className={styles.caveat}>{copy.caveat}</small>
+  </div>;
+}

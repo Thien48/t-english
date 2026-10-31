@@ -30,7 +30,7 @@
 .transcriptTime { display: flex; align-items: center; gap: 5px; color: var(--accent); font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 480px) { .panel .timedTranscript button { grid-template-columns: minmax(0, 1fr); gap: 5px; } }
 
-.wordIpa { color: var(--accent); font-size: 16px; }
+.ipaRow{display:flex;align-items:center;gap:9px;margin-bottom:24px}.wordIpa{margin:0;color:var(--accent);font-size:16px}.panel .wordSpeak{display:grid;place-items:center;flex:none;width:36px;min-width:36px;height:36px;min-height:36px;padding:0;border:1px solid var(--accent);border-radius:50%;background:var(--soft);color:var(--accent)}.wordSpeak svg{display:block;width:18px;height:18px;stroke:currentColor;stroke-width:2}.panel .wordSpeak:hover:not(:disabled){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
 .wordContext { border-left: 3px solid var(--line); padding-left: 10px; margin-block: 16px; }
 .wordReference { display: inline-block; margin-top: 14px; text-decoration: underline; font-size: 13px; line-height: 1.7; }
 .previewContinue { margin-top: 24px; display: flex; justify-content: flex-end; }

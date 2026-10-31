@@ -40,7 +40,15 @@ public class DictionaryService {
         }
         if(!permits.tryAcquire()) throw limited();
         try {
+            String resolved=term;
             var definition=provider.definition(term);
+            if(definition.status()==404) {
+                String base=inflectionBase(term);
+                if(!base.equals(term)) {
+                    var baseDefinition=provider.definition(base);
+                    if(baseDefinition.status()==200) { definition=baseDefinition;resolved=base; }
+                }
+            }
             JsonNode entry=definition.status()==200 && definition.body()!=null && definition.body().isArray() && !definition.body().isEmpty() ? definition.body().get(0) : null;
             String ipa=field(entry,"phonetic",160),meaningEn="",example="",licenseName="",licenseUrl="";
             if (ipa.isEmpty() && entry!=null) for(var phonetic:entry.path("phonetics")) { ipa=field(phonetic,"text",160);if(!ipa.isEmpty())break; }
@@ -51,11 +59,18 @@ public class DictionaryService {
                 licenseName=field(entry.path("license"),"name",120);licenseUrl=safe(field(entry.path("license"),"url",500));
             }
             String translated="";
-            if(!"en".equals(locale) && reserveTranslation(term.length())) {
-                var translation=provider.translate(term,locale);
+            if(!"en".equals(locale) && reserveTranslation(resolved.length())) {
+                var translation=provider.translate(resolved,locale);
                 JsonNode data=translation.body();
                 if(translation.status()==200 && data!=null && data.path("responseStatus").asInt()==200 && !data.path("quotaFinished").asBoolean())
                     translated=field(data.path("responseData"),"translatedText",2000);
+            }
+            String exampleTranslation="";
+            if(!"en".equals(locale) && !example.isBlank() && reserveTranslation(example.length())) {
+                var translation=provider.translate(example,locale);
+                JsonNode data=translation.body();
+                if(translation.status()==200 && data!=null && data.path("responseStatus").asInt()==200 && !data.path("quotaFinished").asBoolean())
+                    exampleTranslation=field(data.path("responseData"),"translatedText",600);
             }
             if(meaningEn.isBlank() && translated.isBlank()) {
                 if(definition.status()==404 && "en".equals(locale)) throw new WordProblem(HttpStatus.NOT_FOUND,"Word not found.");
@@ -63,9 +78,9 @@ public class DictionaryService {
             }
             String source=entry==null ? "https://mymemory.translated.net/" : "https://dictionaryapi.dev/";
             if(entry!=null && entry.path("sourceUrls").isArray()) for(var url:entry.path("sourceUrls")) { String allowed=url.isString()?safe(url.stringValue()):"";if(!allowed.isBlank()){source=allowed;break;} }
-            var result=new DictionaryEntry(term,ipa,meaningEn,"vi".equals(locale)?translated:"","es".equals(locale)?translated:"",example,
+            var result=new DictionaryEntry(resolved,ipa,meaningEn,"vi".equals(locale)?translated:"","es".equals(locale)?translated:"",example,
                     entry==null?"MyMemory":"Dictionary API",source,licenseName,licenseUrl,translated.isBlank()?"Dictionary API":"MyMemory",
-                    meaningEn.isBlank() || ipa.isBlank() || (!"en".equals(locale) && translated.isBlank()));
+                    meaningEn.isBlank() || ipa.isBlank() || (!"en".equals(locale) && translated.isBlank()),term,resolved,exampleTranslation);
             synchronized(this) {
                 cache.put(key,new Cached(result,clock.millis()+15*60_000));
                 if(cache.size()>512) cache.remove(cache.keySet().iterator().next());
@@ -78,6 +93,13 @@ public class DictionaryService {
         if(!today.equals(budgetDay)){budgetDay=today;translatedCharacters=0;}
         if(translatedCharacters+count>4500)return false;
         translatedCharacters+=count;return true;
+    }
+    static String inflectionBase(String term) {
+        if(term.indexOf(' ')>=0 || term.indexOf('-')>=0 || term.indexOf('\'')>=0)return term;
+        if(term.length()>4 && term.endsWith("ies"))return term.substring(0,term.length()-3)+"y";
+        if(term.length()>4 && (term.endsWith("ches") || term.endsWith("shes") || term.endsWith("sses") || term.endsWith("xes") || term.endsWith("zes") || term.endsWith("oes")))return term.substring(0,term.length()-2);
+        if(term.length()>3 && term.endsWith("s") && !term.endsWith("ss") && !term.endsWith("us") && !term.endsWith("is"))return term.substring(0,term.length()-1);
+        return term;
     }
     private static WordProblem limited() { return new WordProblem(HttpStatus.TOO_MANY_REQUESTS,"Word lookup rate limit reached."); }
     private static String safe(String url) { try{return WordData.source(url);}catch(IllegalArgumentException invalid){return "";} }

@@ -4,7 +4,7 @@ export type WordNoteInput = {
 };
 export type WordNote = WordNoteInput & { id: string; createdAt: string };
 export type WordNotePage = { items: WordNote[]; page: number; size: number; hasMore: boolean };
-export type DictionaryEntry = WordNoteInput & { partial: boolean };
+export type DictionaryEntry = WordNoteInput & { partial: boolean; searchedTerm: string; resolvedTerm: string; exampleTranslation: string };
 export class WordApiError extends Error { constructor(public status: number) { super(`Word service: ${status}`); } }
 export function normalizeTerm(value: string) { return value.trim().replace(/[’]/g, "'").replace(/\s+/g, " ").toLowerCase(); }
 export function validTerm(value: string) { const term = normalizeTerm(value); return term.length <= 80 && /^[a-z]+(?:['-][a-z]+)*(?: [a-z]+(?:['-][a-z]+)*){0,4}$/.test(term); }

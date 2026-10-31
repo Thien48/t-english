@@ -12,7 +12,7 @@ export function authoredWord(term: string, lesson: ReadingLesson): DictionaryEnt
   const item = lesson.vocabulary.find(word => normalizeTerm(word.word) === key);
   if (!item) return;
   const example = lesson.paragraphs.flatMap(paragraph => paragraph.match(/[^.!?]+[.!?]?/g) ?? []).find(sentence => sentence.toLowerCase().includes(key))?.trim() ?? "";
-  return { term: item.word, ipa: phonetics[key] ?? "", meaningEn: item.meaning.en, meaningVi: item.meaning.vi, meaningEs: item.meaning.es, example: example.slice(0, 600), sourceTitle: lesson.title, sourceUrl: "", licenseName: "", licenseUrl: "", translationSource: "authored", partial: false };
+  return { term: item.word, ipa: phonetics[key] ?? "", meaningEn: item.meaning.en, meaningVi: item.meaning.vi, meaningEs: item.meaning.es, example: example.slice(0, 600), sourceTitle: lesson.title, sourceUrl: "", licenseName: "", licenseUrl: "", translationSource: "authored", partial: false, searchedTerm: key, resolvedTerm: key, exampleTranslation: "" };
 }
 export type ReadingPart = { text: string; word?: string };
 export function readingParts(paragraph: string, words: readonly string[]): ReadingPart[] {

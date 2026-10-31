@@ -66,12 +66,13 @@ for (const locale of ["vi", "en", "es"] as const) test(`highlighted word and acc
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("bounded passage selection, explicit online lookup and failed save stay honest", async ({ page, context }) => {
+test("no duplicate input, while passage selection and failed save stay honest", async ({ page, context }) => {
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   let lookups = 0;
   await page.route("**/api/v1/dictionary**", async route => { lookups++; expect(new URL(route.request().url()).searchParams.get("term")).toBe("camera"); await route.fulfill({ json: { term: "camera", ipa: "/ˈkæmərə/", meaningEn: "a device for taking photographs", meaningVi: "máy ảnh", meaningEs: "cámara", example: "", sourceTitle: "Dictionary API", sourceUrl: "https://en.wiktionary.org/wiki/camera", licenseName: "CC BY-SA", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", translationSource: "MyMemory", partial: false } }); });
   await page.route("**/api/v1/me/word-notes", async route => { if (route.request().method() === "POST") await route.fulfill({ status: 503, json: { title: "Unavailable" } }); else await route.fallback(); });
   await page.goto("/home/reading"); await page.getByRole("button", { name: /Bắt đầu đọc: A morning/ }).click();
+  await expect(page.getByRole("textbox", { name: "Từ hoặc cụm ngắn tiếng Anh" })).toHaveCount(0);
   await page.locator("[data-reading-passage]").evaluate(node => {
     const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT); let text: Node | null;
     while ((text = walker.nextNode())) { const start = text.textContent?.indexOf("camera") ?? -1; if (start >= 0) { const range = document.createRange(); range.setStart(text, start); range.setEnd(text, start + 6); window.getSelection()?.removeAllRanges(); window.getSelection()?.addRange(range); document.dispatchEvent(new Event("selectionchange")); break; } }

@@ -90,7 +90,7 @@ function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLes
           <label className={styles.timeline}>{listeningAudioCopy[locale].timeline}
             <input type="range" min={0} max={speech.duration || lesson.audio.duration} step={0.1} value={speech.currentTime} disabled={!speech.duration} onChange={event => speech.scrub(Number(event.target.value))} aria-valuetext={`${audioTime(speech.currentTime)} / ${audioTime(speech.duration || lesson.audio.duration)}`} />
           </label><p className={styles.time}>{audioTime(speech.currentTime)} / {audioTime(speech.duration || lesson.audio.duration)}</p>
-          {speech.position && <p>{audioTime(speech.position.start)}–{audioTime(speech.position.end)}</p>}
+          {busy && speech.position && <p data-audio-range>{audioTime(speech.position.start)}–{audioTime(speech.position.end)}</p>}
           <p className={styles.hint}>{listeningAudioCopy[locale].reader} {lesson.audio.reader} · <a href={lesson.audio.source} target="_blank" rel="noreferrer">{listeningAudioCopy[locale].source}</a> · <a href={lesson.audio.rights} target="_blank" rel="noreferrer">{listeningAudioCopy[locale].rights}</a></p>
           <p className={styles.hint}>{listeningAudioCopy[locale].note}</p>
           <label className={styles.speed}>{t.speed}<select value={speed} disabled={busy} onChange={event => setSpeed(Number(event.target.value))}><option value={0.75}>{t.slow} · 0.75×</option><option value={1}>{t.normal} · 1×</option></select></label>
