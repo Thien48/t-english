@@ -1,5 +1,43 @@
 # Progress
 
+## 2026-11-01 — UI-006 progress/history composition
+
+- Applied shared light/dark typography, card, status, meter and action tokens to progress, streak and exercise history. Preserved private API requests, checkpoint behavior, completion, pagination and all states; CSS-only product change.
+- PASS 10 focused units, 12 existing progress browser cases, 2 light/dark composition journeys at 375/768/1024/1440px, lint/typecheck/build. Reviewed mobile and desktop screenshots in both themes; no horizontal overflow.
+- UI-006 complete. See `feature_list.json` for command and verification evidence.
+
+## 2026-11-01 — UI-005 IPA/Speaking composition
+
+- Applied shared typography, panel, action and control tokens to IPA and Speaking surfaces; preserved quiz, sample audio, microphone recording, checklist and completion behavior. No React logic, API or dependency changes.
+- PASS 24 focused units, 45 existing IPA/Speaking browser regressions, 2 light/dark composition journeys at 375/768/1024/1440px, full FE lint/typecheck/build. Reviewed representative mobile and desktop screenshots; no horizontal overflow.
+- Scope: `ipa-lab.module.css`, `speaking-lab.module.css`, `ipa-speaking-composition.spec.ts`. UI-005 complete; overall redesign remains incremental. See `feature_list.json` for evidence.
+
+## 2026-11-01 — UI-004 Reading/Listening composition
+
+- Standardized heading scale, panel radius and primary green action foregrounds across Reading/Listening. Lesson actions align to card bottoms; long titles wrap. Listening IPA audio control now 44px and timeline references the actual accent token. CSS-only behavior-preserving slice using existing app-screen direction and shared tokens; no rendering state or dependencies added.
+- PASS 15 focused units, 27 browser regressions and 2 final composition journeys spanning two features, guest/account, light/dark and 375/768/1024/1440px. Reviewed account mobile/desktop screenshots and final Reading mobile action hierarchy. Final lint/typecheck/build pass; no physical-device/screen-reader/other-engine claim.
+- Files: reading-practice.module.css, listening-practice.module.css, lesson-composition.spec.ts and Harness. Next authorized scope: IPA/Speaking page composition.
+
+## 2026-11-01 — UI-003 login and home composition
+
+- Login hierarchy and home surfaces/spacing use existing green tokens with readable card copy. CSS-only scope; business behavior preserved.
+- PASS 33 auth/legacy-learning regression checks plus 2 composition journeys at 375/768/1024/1440px in both themes; lint/typecheck/build. Mobile home screenshots inspected. Physical devices/screen readers/other engines and full visual audit not claimed.
+- Files: globals.css, home-composition.spec.ts, Harness tracking. Next: individual learning pages.
+
+## 2026-11-01 — UI-002 shared navigation and dictionary dialog
+
+- Completed approved scope 2: localized skip link, focusable main target, aria-current navigation; dictionary uses native modal dialog, scroll lock/restore, Escape and backdrop dismissal with launcher focus restoration. Browser-native modality replaces manual Tab trapping and blocks background interaction. Popup controls use 44px targets and shared action colours, with readable secondary copy and opaque backdrop.
+- Taste app-screen guidance informed restrained surfaces and readable spacing; Web Design Guidelines informed keyboard/touch/dialog behavior; React guidance informed use of browser-owned modality without extra global focus listeners or a UI dependency. No provider/API/account data logic changed.
+- PASS 7 focused component checks, final full FE lint/typecheck/build; 8 new responsive light/dark cases each covering home+guest, plus 18 existing localized dictionary/menu/save/isolation browser cases. All eight final screenshots reviewed. jsdom methods were explicitly stubbed; native interaction verified in Chromium. Physical devices/screen readers/other engines not exercised.
+- Next authorized scope: login and learning dashboard composition, retaining existing business behavior and green brand.
+
+## 2026-11-01 — UI-001 shared green foundation
+
+- Approved redesign scope 1 completed: semantic light/dark tokens for colour, action foreground, spacing, type, radius and overlay shadow; shared focus/reduced motion, opaque learning header, readable login/profile and dictionary-launcher actions. Existing green values and feature layouts retained. No React state, dependency or backend change.
+- Skills: Taste app-screen rules guided opaque surfaces and restrained colour; Web Interface Guidelines guided focus/contrast; React Best Practices guided a CSS-only implementation without new rendering work. Existing brand and incremental scope take precedence over wholesale template/font replacement.
+- PASS 4 focused units, full FE lint/typecheck/build, 21 menu browser cases, 8 light/dark foundation cases at 375/768/1024/1440px. Reviewed screenshots; initial test selector ambiguity fixed. No physical-device/screen-reader/non-Chromium claim.
+- Next authorized scope: shared navigation/component consolidation, then individual pages; phase 3 overall remains incomplete.
+
 Feature status lives in [feature_list.json](feature_list.json). This log records material sessions; [session-handoff.md](session-handoff.md) is the current restart point.
 
 ## 2026-10-22 â€” ADMIN-001 Google login implementation

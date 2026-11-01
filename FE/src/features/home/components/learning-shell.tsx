@@ -29,6 +29,7 @@ export function LearningShell({ profile, children, guest = false }: ShellProps) 
   }
   const loadingLabel = locale === "vi" ? "Đang chuyển trang" : locale === "es" ? "Cargando página" : "Loading page";
   return <div className="learning-app" onClickCapture={trackNavigation} aria-busy={navigating}>
+    <a className="skip-link" href="#learning-main">{locale === "vi" ? "Đến nội dung chính" : locale === "es" ? "Saltar al contenido principal" : "Skip to main content"}</a>
     {navigating && <div className={navigationStyles.indicator} role="status" aria-label={loadingLabel}><span className="sr-only">{loadingLabel}</span></div>}
     <header className="learning-header">
       <Link href={base} className="learning-logo"><span>T</span><strong>T-English</strong></Link>
@@ -42,9 +43,9 @@ export function LearningShell({ profile, children, guest = false }: ShellProps) 
     </header>
     <div className="learning-body">
       <aside className={`learning-sidebar ${mobileOpen ? "open" : ""}`}><p>{t.learningExplore}</p>
-        <nav>{learningSections.filter(item => !guest || item.available).map(item => <Link key={item.slug} href={`${base}/${item.slug}`} className={pathname === `${base}/${item.slug}` ? "active" : ""} onClick={() => setMobileOpen(false)}><span><item.icon size={18} /></span><div><strong>{item.slug === "course" ? t.learningCourse : item.label}</strong><small>{t[item.descriptionKey]}</small></div>{!item.available && <em>{t.learningSoon}</em>}</Link>)}</nav>
+        <nav>{learningSections.filter(item => !guest || item.available).map(item => <Link key={item.slug} href={`${base}/${item.slug}`} aria-current={pathname === `${base}/${item.slug}` ? "page" : undefined} className={pathname === `${base}/${item.slug}` ? "active" : ""} onClick={() => setMobileOpen(false)}><span><item.icon size={18} /></span><div><strong>{item.slug === "course" ? t.learningCourse : item.label}</strong><small>{t[item.descriptionKey]}</small></div>{!item.available && <em>{t.learningSoon}</em>}</Link>)}</nav>
       </aside>
-      <main className="learning-main">{guest && <GuestBanner />}{children}{guest && <Link href="/login" prefetch={false}>{g.exit}</Link>}</main>
+      <main id="learning-main" tabIndex={-1} className="learning-main">{guest && <GuestBanner />}{children}{guest && <Link href="/login" prefetch={false}>{g.exit}</Link>}</main>
     </div>
   </div>;
 }

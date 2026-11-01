@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { LocaleProvider } from "@/i18n/locale-provider";
@@ -11,6 +11,8 @@ vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
 const entry = { term: "story", searchedTerm: "stories", resolvedTerm: "story", ipa: "/ˈstɔː.ri/", meaningEn: "an account of events", meaningVi: "câu chuyện", meaningEs: "", example: "She told a complete story.", exampleTranslation: "Cô ấy kể một câu chuyện hoàn chỉnh.", sourceTitle: "Dictionary API", sourceUrl: "https://dictionaryapi.dev/", licenseName: "", licenseUrl: "", translationSource: "MyMemory", partial: false };
 let requests: { url: string; init?: RequestInit }[];
 beforeEach(() => {
+  Object.defineProperty(HTMLDialogElement.prototype, "showModal", { configurable: true, value: function (this: HTMLDialogElement) { this.setAttribute("open", ""); } });
+  Object.defineProperty(HTMLDialogElement.prototype, "close", { configurable: true, value: function (this: HTMLDialogElement) { this.removeAttribute("open"); } });
   requests = []; pathname = "/home"; localStorage.clear();
   vi.stubGlobal("fetch", vi.fn(async (input, init) => {
     const url = String(input); requests.push({ url, init });
@@ -23,7 +25,7 @@ beforeEach(() => {
   vi.stubGlobal("speechSynthesis", { cancel: vi.fn(), speak: vi.fn() });
   vi.stubGlobal("SpeechSynthesisUtterance", class { lang = ""; rate = 1; constructor(public text: string) {} });
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { cleanup(); Reflect.deleteProperty(HTMLDialogElement.prototype, "showModal"); Reflect.deleteProperty(HTMLDialogElement.prototype, "close"); vi.unstubAllGlobals(); });
 
 it("expands, explains a resolved plural, reveals the sentence meaning and saves with CSRF", async () => {
   const user = userEvent.setup(); render(<LocaleProvider><FloatingDictionary /></LocaleProvider>);

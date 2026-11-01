@@ -1,7 +1,40 @@
 @import "tailwindcss";
+@import "./design-tokens.css";
 @custom-variant dark (&:where(.dark, .dark *));
-:root{--bg:#f6f8f7;--surface:#fff;--text:#203a34;--muted:#66736e;--line:#e4ebe7;--accent:#187456;--soft:#edf5ee;--hero:#e9f1e5;--detail:#f5f8f4;color-scheme:light}
-.dark{--bg:#111b18;--surface:#18251f;--text:#e7eee8;--muted:#a0b2a7;--line:#2b3b32;--accent:#91d6ac;--soft:#253e30;--hero:#20392a;--detail:#1c2e24;color-scheme:dark}
+/* Page composition: calm surfaces and one clear action hierarchy. */
+body .auth-card{padding:clamp(24px,4vw,40px);border-radius:var(--radius-panel);box-shadow:none;text-align:left;margin-block:clamp(40px,9vh,88px)}
+body .auth-card .auth-icon{margin:0 0 var(--space-6);background:none;width:auto;height:auto;display:block}
+body .auth-card h1{font-size:var(--text-title);line-height:1.25;margin-block:var(--space-3) var(--space-4)}
+body .auth-card>p:not(.eyebrow){font-size:var(--text-body);line-height:1.7}
+body .auth-card .eyebrow{font-size:var(--text-sm);letter-spacing:0;text-transform:none}
+body .auth-card .guest-entry{background:var(--surface);color:var(--accent);border:1px solid var(--line)}
+body .auth-card .guest-entry:hover{background:var(--soft)}
+body .auth-card small{display:block;font-size:var(--text-sm);line-height:1.6;margin-top:var(--space-6)}
+body .welcome-panel{min-height:180px;padding:clamp(24px,4vw,40px);background:var(--surface);box-shadow:none;border-radius:var(--radius-panel)}
+body .welcome-panel h1{font-size:var(--text-title);line-height:1.25}
+body .welcome-symbol{background:none;width:80px;height:80px;flex-shrink:0}
+body .home-section{margin-top:var(--space-8)}
+body .course-card{box-shadow:none;border-radius:var(--radius-panel)}
+body .course-card:hover{transform:none;background:var(--detail);box-shadow:none}
+body .feature-home-card{padding:var(--space-6);border-radius:var(--radius-panel)}
+body .feature-home-card>span{background:none;width:auto;height:24px;justify-content:start}
+body .feature-home-card p{font-size:var(--text-sm);line-height:1.6}
+body .feature-home-card small{font-size:12px;letter-spacing:0;text-transform:none}
+/* Shared controls: keep feature layouts intact while standardizing interaction. */
+.skip-link{position:fixed;top:8px;left:16px;z-index:100;padding:12px 16px;background:var(--action);color:var(--on-action);border-radius:var(--radius-control);transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}
+#learning-main{scroll-margin-top:84px}
+body{font-family:var(--font-body)}
+body :is(button,a,input,textarea,select,summary):focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+body :is(input,textarea,select){accent-color:var(--accent)}
+body :is(button,select):disabled{cursor:not-allowed}
+body :is(h1,h2,h3){text-wrap:balance}
+body .learning-header{background:var(--surface);backdrop-filter:none}
+body :is(.features-popover,.profile-popover){box-shadow:var(--shadow-overlay)}
+body :is(.google-button,.profile-form .primary-button){background:var(--action);color:var(--on-action);border-radius:var(--radius-control);min-height:var(--control-height)}
+body .brand-action{background:var(--action);color:var(--on-action)}
+body :is(.google-button,.profile-form .primary-button,.brand-action):hover:not(:disabled){background:var(--action-hover)}
+body :is(.learning-logo>span,.profile-trigger){background:var(--action);color:var(--on-action)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body *,body *::before,body *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:32px}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
 button,select{font:inherit}button,a,select{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:wait;opacity:.5}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:4px}h1,h2,h3,p{margin:0}
 .app-shell{display:flex;min-height:100vh}.sidebar{position:fixed;width:238px;height:100dvh;padding:35px 24px 24px;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:10}

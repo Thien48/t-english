@@ -21,7 +21,7 @@
 .exerciseNav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:18px 0}.exerciseNav span{font-size:14px;font-weight:650}.gapSection{margin:28px 0;padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-radius:18px;background:var(--surface)}.gapSection h2{font-size:1.3rem;line-height:1.6;scroll-margin-top:100px}.inlineGap{padding:22px 0;border-bottom:1px solid var(--line)}.inlineGap>p{margin:10px 0;line-height:1.8}.gapSentence{font-size:17px}.gapSentence span{font-weight:700;color:var(--accent)}.gapControls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}.gapControls label{font-weight:600;font-size:13px}.panel .gapInput{width:min(240px,100%);height:auto;min-height:46px;border:1px solid var(--muted);border-radius:9px;padding:10px 12px;font-size:16px;line-height:1.5;background:var(--surface);color:var(--text)}.gapInput:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.gapSection form>button{margin-top:18px}@media(max-width:480px){.gapControls label{flex-basis:100%}.panel .gapInput{width:100%}.gapControls button{flex:1}}
 
 .timeline { display: grid; gap: .65rem; width: 100%; margin-block: 1rem; }
-.timeline input { width: 100%; min-height: 2.75rem; accent-color: var(--primary); }
+.timeline input { width: 100%; min-height: var(--control-height); accent-color: var(--accent); }
 .time { font-variant-numeric: tabular-nums; }
 
 .timedTranscript ol { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
@@ -35,3 +35,13 @@
 .wordReference { display: inline-block; margin-top: 14px; text-decoration: underline; font-size: 13px; line-height: 1.7; }
 .previewContinue { margin-top: 24px; display: flex; justify-content: flex-end; }
 @media(max-width:480px) { .previewContinue button { width: 100%; } }
+.panel .heading{margin:var(--space-4) 0 var(--space-6)}
+.panel .heading h1{font-size:var(--text-title);line-height:1.25}
+.panel :is(.card,.player,.transcript,.questions,.results,.gapSection){border-radius:var(--radius-panel)}
+.panel .card{display:flex;flex-direction:column}
+.panel .cardActions{margin-top:auto;padding-top:var(--space-4)}
+.panel .card h2{overflow-wrap:anywhere;font-size:1.35rem}
+.panel .primary{background:var(--action);color:var(--on-action)}
+.panel .primary:hover:not(:disabled){background:var(--action-hover)}
+.panel .wordSpeak{width:var(--control-height);min-width:var(--control-height);height:var(--control-height);min-height:var(--control-height)}
+.panel .playerIcon{width:44px;height:44px;background:none;border-radius:0;margin-bottom:var(--space-4)}

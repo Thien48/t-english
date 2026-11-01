@@ -1,0 +1,52 @@
+/* Shared foundation. Legacy names remain aliases for feature CSS modules. */
+:root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --text: #203a34;
+  --muted: #586b61;
+  --line: #dce6df;
+  --accent: #187456;
+  --soft: #edf5ee;
+  --hero: #e9f1e5;
+  --detail: #f5f8f4;
+  --action: #187456;
+  --action-hover: #125d44;
+  --on-action: #ffffff;
+  --focus-ring: #187456;
+  --danger: #b42335;
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-symbol: Georgia, 'Times New Roman', serif;
+  --text-sm: .8125rem;
+  --text-body: .9375rem;
+  --text-title: clamp(1.5rem, 2.5vw, 2rem);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-control: 10px;
+  --radius-panel: 16px;
+  --control-height: 44px;
+  --shadow-overlay: 0 16px 48px rgb(16 40 29 / 16%);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #111b18;
+  --surface: #18251f;
+  --text: #e7eee8;
+  --muted: #a6b9ad;
+  --line: #354b3e;
+  --accent: #91d6ac;
+  --soft: #253e30;
+  --hero: #20392a;
+  --detail: #1c2e24;
+  --action: #91d6ac;
+  --action-hover: #b0e6c5;
+  --on-action: #10271b;
+  --focus-ring: #91d6ac;
+  --danger: #ff9aa5;
+  --shadow-overlay: 0 16px 48px rgb(0 0 0 / 36%);
+  color-scheme: dark;
+}

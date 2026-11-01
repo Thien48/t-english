@@ -18,11 +18,20 @@ type Mode = "menu" | "dictionary" | "endings";
 export function FloatingDictionary() {
   const pathname = usePathname(); const canSave = pathname === "/home" || pathname.startsWith("/home/"); const { locale } = useLocale(); const t = floatingDictionaryCopy[locale]; const e = endingPronunciationCopy[locale]; const speech = useQuizSpeech();
   const titleId = useId(), launcher = useRef<HTMLButtonElement>(null), firstMenu = useRef<HTMLButtonElement>(null), input = useRef<HTMLInputElement>(null), endingInput = useRef<HTMLInputElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   const restoreFocus = useRef(false); const [open, setOpen] = useState(false); const [mode, setMode] = useState<Mode>("menu"); const [term, setTerm] = useState("");
   const [state, setState] = useState<State>("empty"); const [entry, setEntry] = useState<DictionaryEntry>(); const [invalid, setInvalid] = useState(false);
   const [saved, setSaved] = useState(false); const [saving, setSaving] = useState(false); const [saveError, setSaveError] = useState(false);
   const [endingTerm, setEndingTerm] = useState(""); const [endingInvalid, setEndingInvalid] = useState(false); const [analysis, setAnalysis] = useState<EndingAnalysis>();
   useEffect(() => { if (!open && restoreFocus.current) { restoreFocus.current = false; launcher.current?.focus(); } }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const element = dialog.current;
+    const previousOverflow = document.body.style.overflow;
+    element?.showModal();
+    document.body.style.overflow = "hidden";
+    return () => { element?.close(); document.body.style.overflow = previousOverflow; };
+  }, [open]);
   useEffect(() => { if (open) (mode === "menu" ? firstMenu : mode === "dictionary" ? input : endingInput).current?.focus(); }, [open, mode]);
   function openPanel() { setOpen(true); setMode("menu"); }
   function closePanel() { speech.stop(); restoreFocus.current = true; setOpen(false); setMode("menu"); }
@@ -47,14 +56,12 @@ export function FloatingDictionary() {
   const meaning = entry ? (locale === "vi" ? entry.meaningVi : locale === "es" ? entry.meaningEs : entry.meaningEn) : "";
   const header = mode === "menu" ? { title: e.menuTitle, hint: e.menuHint } : mode === "dictionary" ? { title: t.title, hint: t.hint } : { title: e.title, hint: e.hint };
   return <>
-    {open && <div className={styles.backdrop} data-floating-dictionary-backdrop aria-hidden="true" onMouseDown={closePanel} />}
-    <aside className={`${styles.widget} ${open ? styles.open : ""}`} aria-label={t.title} lang={locale} onKeyDown={event => {
-      if (event.key === "Escape") { event.preventDefault(); closePanel(); return; }
-      if (event.key !== "Tab") return;
-      const controls = event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),a[href],summary'); const first = controls[0], last = controls[controls.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
-    }}>
-      {!open ? <button ref={launcher} className={styles.launcher} type="button" aria-label={t.open} onClick={openPanel}><BookOpen aria-hidden="true" /><span>{t.title}</span></button> : <div className={styles.panel} data-floating-dictionary-panel role="dialog" aria-modal="true" aria-labelledby={titleId}>
+    <aside className={styles.widget} aria-label={t.title} lang={locale}>
+      {!open ? <button ref={launcher} className={`${styles.launcher} brand-action`} type="button" aria-label={t.open} onClick={openPanel}><BookOpen aria-hidden="true" /><span>{t.title}</span></button> : <dialog ref={dialog} className={styles.panel} data-floating-dictionary-panel aria-modal="true" aria-labelledby={titleId} onCancel={event => { event.preventDefault(); closePanel(); }} onClick={event => {
+        if (event.target !== event.currentTarget) return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closePanel();
+      }}>
         <header>{mode !== "menu" && <button type="button" aria-label={e.back} onClick={back}><ArrowLeft aria-hidden="true" /></button>}<div><strong id={titleId}>{header.title}</strong><small>{header.hint}</small></div><button type="button" aria-label={e.close} onClick={closePanel}><X aria-hidden="true" /></button></header>
         {mode === "menu" && <div className={styles.modeMenu}>
           <button ref={firstMenu} type="button" aria-label={e.dictionary} onClick={() => chooseMode("dictionary")}><span><BookOpen aria-hidden="true" /></span><span><strong>{e.dictionary}</strong><small>{e.dictionaryHint}</small></span><ChevronRight aria-hidden="true" /></button>
@@ -81,7 +88,7 @@ export function FloatingDictionary() {
           {!analysis ? <p className={styles.endingsEmpty}>{e.empty}</p> : <EndingResults value={analysis} copy={e} playingWord={speech.playingWord} speak={speech.speak} />}
           {speech.audioError && <p role="alert" className={styles.endingsError}>{e.audioError}</p>}
         </div>}
-      </div>}
+      </dialog>}
     </aside>
   </>;
 }
