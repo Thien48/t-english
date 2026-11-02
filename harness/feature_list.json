@@ -4527,7 +4527,7 @@
       "name": "Saved vocabulary quiz",
       "description": "Turn an authenticated learner’s saved notebook into a configurable shuffled vocabulary test with multiple-choice and typed-meaning modes, scoring, and wrong-answer review.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "VOCAB-001",
         "VOCAB-003"
@@ -4594,19 +4594,52 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "VOCAB-004-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-01T12:40:33.452450+00:00",
+          "revision": "fc0f9b20ecc46928a7c60bda060f06829e39e73b",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ed6400cd602cc8050097e841469304e034090803dcbfd595f47e1f01d84b8d10",
+          "cwd": "FE",
+          "scope": "Sorted relative path + NUL + bytes + NUL SHA-256: FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/components/word-review.tsx, FE/src/features/vocabulary/components/word-quiz.module.css, FE/src/features/vocabulary/components/word-quiz.tsx, FE/src/features/vocabulary/word-quiz.ts, FE/src/i18n/word-quiz.ts, FE/tests/e2e/word-quiz.spec.ts, FE/tests/unit/word-quiz-ui.test.tsx, FE/tests/unit/word-quiz.test.ts, docs/product-requirements.md, docs/reviews/vocab-004-security.md",
+          "command": "npm test -- --run tests/unit/word-quiz.test.ts",
+          "summary": "PASS 6 deterministic engine tests; count 5/6/12 across 40 seeds, unique terms/options, locale filtering, duplicate meanings, bounded/normalized input, single grading, score/wrong review and restart/shuffle."
+        },
+        {
+          "requirement_id": "VOCAB-004-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-01T12:40:33.452450+00:00",
+          "revision": "fc0f9b20ecc46928a7c60bda060f06829e39e73b",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ed6400cd602cc8050097e841469304e034090803dcbfd595f47e1f01d84b8d10",
+          "cwd": "FE",
+          "scope": "Sorted relative path + NUL + bytes + NUL SHA-256: FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/components/word-review.tsx, FE/src/features/vocabulary/components/word-quiz.module.css, FE/src/features/vocabulary/components/word-quiz.tsx, FE/src/features/vocabulary/word-quiz.ts, FE/src/i18n/word-quiz.ts, FE/tests/e2e/word-quiz.spec.ts, FE/tests/unit/word-quiz-ui.test.tsx, FE/tests/unit/word-quiz.test.ts, docs/product-requirements.md, docs/reviews/vocab-004-security.md",
+          "command": "npm test; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS 164/164 units across 33 files including 5 quiz component and 6 existing flashcard tests; lint/typecheck/normal production build pass. Both quiz modes, locales, limits, speech cleanup and no persistence covered. Scoped security review in docs/reviews/vocab-004-security.md found no confirmed new issue."
+        },
+        {
+          "requirement_id": "VOCAB-004-V3",
+          "outcome": "pass",
+          "checked_at": "2026-11-01T12:40:33.452450+00:00",
+          "revision": "fc0f9b20ecc46928a7c60bda060f06829e39e73b",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ed6400cd602cc8050097e841469304e034090803dcbfd595f47e1f01d84b8d10",
+          "cwd": "FE",
+          "scope": "Sorted relative path + NUL + bytes + NUL SHA-256: FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/components/word-review.tsx, FE/src/features/vocabulary/components/word-quiz.module.css, FE/src/features/vocabulary/components/word-quiz.tsx, FE/src/features/vocabulary/word-quiz.ts, FE/src/i18n/word-quiz.ts, FE/tests/e2e/word-quiz.spec.ts, FE/tests/unit/word-quiz-ui.test.tsx, FE/tests/unit/word-quiz.test.ts, docs/product-requirements.md, docs/reviews/vocab-004-security.md",
+          "command": "npx playwright test tests/e2e/word-quiz.spec.ts tests/e2e/word-review.spec.ts tests/e2e/reading-words.spec.ts --reporter=line",
+          "summary": "PASS 36/36 Chromium journeys: 12 quiz, 12 flashcard and 12 Reading/notebook. Desktop/tablet/mobile, VI/EN/ES, light/dark, min/max/full count, both modes/results, reset, paginated loaded pool, A/B account isolation, 401/403/error/empty, zero quiz writes, keyboard focus, scoped axe A/AA and overflow. Inspected VI-light mobile question and ES-dark mobile result screenshots. Physical devices, real speech services, screen readers and non-Chromium engines not tested."
+        }
+      ],
       "existing_implementation": [
         {
-          "path": "FE/src/features/vocabulary/components/word-notebook.tsx",
-          "observation": "The personal vocabulary page already loads and removes owner-scoped words, shows IPA/meanings/examples and offers explicit speech."
+          "path": "FE/src/features/vocabulary/components/word-quiz.tsx",
+          "observation": "Accessible localized setup/session/results dialog over loaded owner notebook; no persistence or network requests."
         },
         {
-          "path": "FE/src/features/vocabulary/components/word-review.tsx",
-          "observation": "Current session-only flashcards reveal meaning/example and support self-review, but there is no requested-count setup, objective quiz grading, percentage, or wrong-answer report."
-        },
-        {
-          "path": "FE/src/features/vocabulary/word-notes-api.ts",
-          "observation": "The existing no-store owner-scoped notes response is the quiz source; no new score persistence is required."
+          "path": "FE/src/features/vocabulary/word-quiz.ts",
+          "observation": "Pure quiz generation, normalization, reducer and scoring with seeded tests."
         }
       ],
       "blocked_reason": null

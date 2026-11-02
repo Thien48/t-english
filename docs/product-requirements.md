@@ -36,9 +36,15 @@ The protected `/home/teleprompter` page offers two original A1/A2 reading-aloud 
 
 ## Saved word practice (VOCAB-001)
 
-Vocabulary offers an accessible flashcard dialog for the reading-notebook words currently loaded on the page. Load additional pages before opening to include more words. English headword and explicit synthesized playback appear first; Show meaning reveals the saved localized meaning, IPA and example, with honest fallback when a translation/IPA is missing. Review again moves the word to the queue end; I remember removes it from the current round. Progress counts distinct remembered words, with completion/restart and keyboard focus restoration.
+Vocabulary offers an accessible flashcard dialog for the reading-notebook words currently loaded on the page. Load additional pages before opening to include more words. English headword, IPA and explicit synthesized playback appear first; Show meaning reveals the saved localized meaning and example, with honest fallback when a translation/IPA is missing. Review again moves the word to the queue end; I remember removes it from the current round. Progress counts distinct remembered words, with completion/restart and keyboard focus restoration.
 
 Practice is self-assessment within the current visit only. Closing, reloading, leaving or changing account clears the round. It does not persist a mastery grade, modify notes, schedule spaced repetition or grant streak credit. Existing account notebook save/remove and shared-catalog vocabulary remain available. No new endpoint, provider, database migration or dependency is introduced.
+
+## Saved vocabulary quiz (VOCAB-004)
+
+Account Vocabulary offers a quiz alongside flashcards. Setup reports loaded and usable word counts; choose an integer from 5 to the usable count. Only unique English terms with a nonempty meaning in the current locale are eligible. Load more notebook pages before opening to expand the pool. Multiple choice requires four distinct normalized meanings and uses four shuffled options with one matching answer; typed mode compares the full saved meaning after NFC, case, whitespace and surrounding-punctuation normalization, without synonym grading. The UI explains this matching rule.
+
+Each round shuffles a no-duplicate subset. Check reveals the expected answer, then Next advances. Results show correct count, rounded percentage and every incorrect answer beside its saved meaning. Restart generates a fresh shuffled round; changing setup, closing, reload, leaving, account remount or locale change discards the previous round. Quiz state remains in memory, with no score/mastery/streak writes, additional API or migration. Existing owner-scoped notebook loading and errors remain authoritative.
 
 ## Speaking Lab (SPEAKING-001)
 

@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { WordQuiz } from "./word-quiz";
+import { wordQuizCopy } from "@/i18n/word-quiz";
 import { WordReview } from "./word-review";
 import { wordReviewCopy } from "@/i18n/word-review";
 import { Trash2, Volume2 } from "lucide-react";
@@ -17,6 +19,7 @@ export function WordNotebook() {
   const [busy, setBusy] = useState<string>(); const pending = useRef(false); const mounted = useRef(false); const [actionError, setActionError] = useState(false);
   const speech = useQuizSpeech();
   const [reviewing, setReviewing] = useState(false);
+  const [quizzing, setQuizzing] = useState(false);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   useEffect(() => {
     const controller = new AbortController(); let active = true;
@@ -35,7 +38,8 @@ export function WordNotebook() {
   }
   return <section className={styles.panel} aria-labelledby="word-notebook-title" lang={locale}>
     <header><h2 id="word-notebook-title">{t.notebook}</h2><p>{t.notebookHint}</p><p className={styles.voice}>{t.voice}</p><Link href="/home/reading">{t.reading}</Link></header>
-    {status === "ready" && !!result?.items.length && <div className={styles.review}><button type="button" disabled={!!busy} onClick={() => { speech.stop(); setReviewing(true); }}>{wordReviewCopy[locale].open} · {result.items.length}</button><p>{wordReviewCopy[locale].scope}</p></div>}
+    {status === "ready" && !!result?.items.length && <div className={styles.review}><button type="button" disabled={!!busy} onClick={() => { speech.stop(); setReviewing(true); }}>{wordReviewCopy[locale].open} · {result.items.length}</button><button type="button" disabled={!!busy} onClick={() => { speech.stop(); setQuizzing(true); }}>{wordQuizCopy[locale].open}</button><p>{wordReviewCopy[locale].scope}</p></div>}
+    {quizzing && status === "ready" && result && <WordQuiz notes={result.items} onClose={() => setQuizzing(false)} />}
     {reviewing && status === "ready" && result && <WordReview notes={result.items} onClose={() => setReviewing(false)} />}
     {status === "loading" && <p role="status">{t.load}</p>}
     {status === "error" && <div role="alert"><p>{t.loadError}</p><button type="button" onClick={() => setAttempt(value => value + 1)}>{t.retry}</button></div>}

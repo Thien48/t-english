@@ -46,10 +46,11 @@ export function WordReview({ notes, onClose }: { notes: WordNote[]; onClose: () 
     {card ? <>
       <div className={styles.card}>
         <p className={styles.hint}>{t.prompt}</p><h3 lang="en">{card.term}</h3>
+        <p className={styles.ipa}>{card.ipa || w.noIpa}</p>
         <div className={styles.audio}><button type="button" disabled={!!speech.playingWord} onClick={() => speech.speak(card.term)}><Volume2 size={17} aria-hidden="true" />{speech.playingWord ? w.playing : w.play}</button></div>
         {speech.audioError && <p role="alert">{w.audioError}</p>}
         {round.revealed ? <div className={styles.answer} ref={answer} tabIndex={-1} role="region" aria-label={w.meaning}>
-          <p className={styles.ipa}>{card.ipa || w.noIpa}</p><p lang={meaningLocale}>{meaning || fallback}</p>
+          <p lang={meaningLocale}>{meaning || fallback}</p>
           {!meaning && <p className={styles.hint}>{t.fallback}</p>}{card.example && <p className={styles.example} lang="en">{card.example}</p>}
         </div> : <button className={styles.reveal} ref={reveal} type="button" onClick={() => dispatch({ type: "reveal" })}>{t.reveal}</button>}
       </div>
