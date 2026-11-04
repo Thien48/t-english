@@ -158,7 +158,6 @@ export function IpaLab() {
           <div className={`ipa-lesson-top ${styles.cardHeader}`}><strong>{sound.symbol.includes(" or ") ? <span className={styles.alternateSymbol}>{sound.symbol.split(" or ").map((symbol, i) => <span key={symbol}>{i > 0 && <small>{locale === "vi" ? "hoặc" : locale === "es" ? "o" : locale === "ja" ? "または" : "or"}</small>}{symbol}</span>)}</span> : sound.symbol}</strong>
             <div className={styles.cardCopy}>
               <h3>{locale === "vi" ? "Âm " : ""}{sound.symbol}</h3>
-              <p>{text(sound.guide)}</p>
             </div>
             <div className={styles.preview}>
               <TongueDiagram position={ipaArticulation[sound.symbol].start} nasal={ipaArticulation[sound.symbol].airflow === "nasal"} id={`card-${sound.key}`} />

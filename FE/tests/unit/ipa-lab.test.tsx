@@ -26,7 +26,7 @@ describe("authenticated IPA course", () => {
     vi.stubGlobal("navigator", { ...navigator, mediaDevices: { getUserMedia } });
     const user = userEvent.setup();
     render(<LocaleProvider><IpaLab /></LocaleProvider>);
-    expect(screen.getByText(ipaLessonGroups[0].lessons[0].guide)).toBeVisible();
+    expect(screen.queryByText(ipaLessonGroups[0].lessons[0].guide)).not.toBeInTheDocument();
     for (const group of ipaLessonGroups) {
       await user.click(screen.getByRole("tab", { name: new RegExp(group.title) }));
       for (const lesson of group.lessons) {

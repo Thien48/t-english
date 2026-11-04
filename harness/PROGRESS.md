@@ -784,3 +784,7 @@ Completed two additional human recordings: Goose/Golden Eggs (Joplin James,37.85
 - Applied installed frontend skills to existing cards: consolidated scoped CSS, responsive grid, semantic green primary audio, neutral secondary actions, 44px controls, existing illustration and binary completion status. Added interactive word audio, pause/resume and cleanup; no API/schema/dependency changes.
 - PASS 21 focused unit tests; broad suite 167/168 followed by 7/7 guest rerun after stale label fix. PASS 42 browser cases, plus final 12-case layout rerun, lint/typecheck/production build. Six widths in both themes, M/L, axe and screenshot review. Baseline stale guide assertion and test cleanup fixed; resource-contention timeouts cleared on isolated rerun.
 - Fallbacks: no invented in-progress data or spelling ranges. Device speech output, WebKit and human screen-reader testing remain unverified. Evidence and affected file fingerprint in IPA-008.
+
+### 2026-11-04 — IPA-008 card alignment correction
+- Removed on-card guide description at user request. Equalized symbol-panel minimum heights including alternate symbols and large text, aligning sample audio and example rows. Guide dialog continues to show full instructions.
+- PASS 12 affected unit tests, 12 viewport/theme browser cases with new same-row alignment assertions, focused ESLint, typecheck, normal build and desktop dark visual review.

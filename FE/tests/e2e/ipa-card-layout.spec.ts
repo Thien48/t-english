@@ -30,6 +30,16 @@ for (const theme of ["light", "dark"]) {
           return errors;
         }));
         expect(problems, `${width}px ${size}`).toEqual([]);
+        const rowPositions = await page.locator(".ipa-lesson-card").evaluateAll(cards => cards.map(card => ({
+          row: Math.round(card.getBoundingClientRect().top),
+          listen: card.querySelector(":scope > button")!.getBoundingClientRect().top,
+          examples: card.querySelector(".ipa-examples")!.getBoundingClientRect().top,
+        })));
+        for (const position of rowPositions) {
+          const first = rowPositions.find(item => item.row === position.row)!;
+          expect(Math.abs(position.listen - first.listen)).toBeLessThan(1);
+          expect(Math.abs(position.examples - first.examples)).toBeLessThan(1);
+        }
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         if (size === "M") {
           await card.scrollIntoViewIfNeeded();

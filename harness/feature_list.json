@@ -5650,6 +5650,30 @@
           "outcome": "pass",
           "command": "npx.cmd playwright test tests/e2e/ipa-card-layout.spec.ts tests/e2e/ipa-localization.spec.ts tests/e2e/ipa-completion.spec.ts tests/e2e/ipa-media.spec.ts tests/e2e/ipa-quiz.spec.ts --reporter=line; npx.cmd playwright test tests/e2e/ipa-card-layout.spec.ts --project=desktop --reporter=line",
           "summary": "PASS 42 distinct Chromium cases; 24 duplicate matrix cases intentionally skipped on tablet/mobile projects because explicit widths already run on desktop project. Final symbol wrapping fix verified with all 12 layout cases rerun. Widths 320/375/430/768/1024/1440, light/dark, M/L: card target dimensions >=44px, no card clipping or control overlap, no document overflow, scoped axe AA. Existing complete/uncomplete/reload/errors, locale switches, guide/video/recording and quiz journeys pass. Agent inspected screenshots at all six widths and both themes and final desktop symbol correction. Physical audio quality, real device touch, Safari and human screen readers not exercised. Existing binary completion data retained (no fabricated in-progress); example chips omit phoneme highlighting because catalog lacks spelling ranges."
+        },
+        {
+          "checked_at": "2026-11-04T15:12:30.393Z",
+          "revision": "879b8b35647789bc6e6b73e81550f45b423752c4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "36ae86c4c42b52832d67185ebeaccc166ddfbc0fda417a9052c047480f028274",
+          "cwd": "FE",
+          "scope": "IPA-008 alignment follow-up. SHA-256 sorted path + NUL + bytes + NUL: FE/src/features/ipa/components/ipa-lab.module.css, FE/src/features/ipa/components/ipa-lab.tsx, FE/tests/e2e/ipa-card-layout.spec.ts, FE/tests/unit/ipa-lab.test.tsx",
+          "requirement_id": "IPA-008-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/ipa-lab.test.tsx; npx.cmd eslint src/features/ipa/components/ipa-lab.tsx tests/unit/ipa-lab.test.tsx tests/e2e/ipa-card-layout.spec.ts --max-warnings=0; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "FAST authorized follow-up removes guide description from card, retains guide dialog and normal learning actions. Equal symbol minimum heights account for alternate symbols and M/L text. PASS 12 affected unit tests, focused ESLint, typecheck, normal production build."
+        },
+        {
+          "checked_at": "2026-11-04T15:12:30.393Z",
+          "revision": "879b8b35647789bc6e6b73e81550f45b423752c4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "36ae86c4c42b52832d67185ebeaccc166ddfbc0fda417a9052c047480f028274",
+          "cwd": "FE",
+          "scope": "IPA-008 alignment follow-up. SHA-256 sorted path + NUL + bytes + NUL: FE/src/features/ipa/components/ipa-lab.module.css, FE/src/features/ipa/components/ipa-lab.tsx, FE/tests/e2e/ipa-card-layout.spec.ts, FE/tests/unit/ipa-lab.test.tsx",
+          "requirement_id": "IPA-008-V2",
+          "outcome": "pass",
+          "command": "npx.cmd playwright test tests/e2e/ipa-card-layout.spec.ts --project=desktop --reporter=line",
+          "summary": "PASS 12 Chromium cases at 320/375/430/768/1024/1440 in light/dark and M/L. Added explicit same-row alignment assertions for sample buttons/example strips. Existing touch target, clipping, control overlap, document overflow and axe checks pass. Desktop dark screenshot inspected. Physical devices and other browser engines not exercised in this follow-up."
         }
       ],
       "blocked_reason": null,
