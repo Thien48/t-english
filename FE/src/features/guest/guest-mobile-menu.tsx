@@ -13,15 +13,16 @@ export function GuestMobileMenu({ onOpen }: { onOpen: () => void }) {
     if (!open) return;
     login.current?.focus();
     const outside = (event: PointerEvent) => { if (event.target instanceof Node && !root.current?.contains(event.target)) setOpen(false); };
+    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(false); trigger.current?.focus(); } };
     const media = window.matchMedia("(max-width: 760px)"); const resize = (event: MediaQueryListEvent) => { if (!event.matches) setOpen(false); };
-    document.addEventListener("pointerdown", outside); media.addEventListener("change", resize);
-    return () => { document.removeEventListener("pointerdown", outside); media.removeEventListener("change", resize); };
+    document.addEventListener("pointerdown", outside); document.addEventListener("keydown", escape); media.addEventListener("change", resize);
+    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); media.removeEventListener("change", resize); };
   }, [open]);
-  return <div ref={root} className={styles.root} onKeyDown={event => { if (event.key === "Escape") { setOpen(false); trigger.current?.focus(); } }}>
-    <button ref={trigger} className={styles.trigger} type="button" aria-label={t.settings} aria-expanded={open} aria-controls={id} onClick={() => { if (!open) onOpen(); setOpen(value => !value); }}><Settings2 size={20} aria-hidden="true" /><ChevronDown size={13} aria-hidden="true" /></button>
+  return <div ref={root} className={styles.root}>
+    <button ref={trigger} className={styles.trigger} type="button" aria-label={t.settings} aria-expanded={open} aria-controls={id} data-guest-mobile-settings-trigger onClick={() => { if (!open) onOpen(); setOpen(value => !value); }}><Settings2 size={20} aria-hidden="true" /><ChevronDown size={13} aria-hidden="true" /></button>
     {open && <div id={id} className={styles.panel} role="region" aria-label={t.settings}>
       <Link ref={login} href="/login" prefetch={false} onClick={() => setOpen(false)}><LogIn size={18} aria-hidden="true" />{t.login}</Link>
-      <Preferences showLabels />
+      <Preferences mobilePanelOnly />
     </div>}
   </div>;
 }

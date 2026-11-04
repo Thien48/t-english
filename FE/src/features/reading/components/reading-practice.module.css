@@ -1,6 +1,6 @@
 .panel { width: min(100%, 1120px); margin: 0 auto; }
 .heading { margin: var(--space-4) 0 var(--space-6); }
-.heading h1 { font-size: var(--text-title); line-height: 1.25; margin: var(--space-2) 0 var(--space-3); }
+.heading h1 { font-size: calc((var(--text-title)) + var(--font-size-offset, 0px)); line-height: 1.25; margin: var(--space-2) 0 var(--space-3); }
 .heading > p:last-child, .hint, .counter { color: var(--muted); line-height: 1.6; }
 .notice { padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--surface); line-height: 1.65; }
 .filters { display: flex; gap: 18px; flex-wrap: wrap; border: 0; padding: 12px 0; margin: 20px 0; }
@@ -10,7 +10,7 @@
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .card, .passage, .questions, .results { border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--surface); padding: clamp(18px, 3vw, 28px); min-width: 0; }
 .card { position: relative; display: flex; align-items: flex-start; flex-direction: column; gap: 12px; }
-.card h2 { margin: 6px 0 0; font-size: 1.35rem; }
+.card h2 { margin: 6px 0 0; font-size: calc((1.35rem) + var(--font-size-offset, 0px)); }
 .card p { margin: 0 0 12px; color: var(--muted); }
 .level { position: absolute; top: 24px; right: 24px; font-weight: 700; }
 .panel button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
@@ -24,11 +24,11 @@
 .card > button:hover:not(:disabled) { background: var(--action-hover); }
 .card h2 { line-height: 1.4; overflow-wrap: anywhere; }
 .layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; align-items: start; }
-.passage p { font-size: 1.05rem; line-height: 1.9; margin: 0 0 20px; }
+.passage p { font-size: calc((1.05rem) + var(--font-size-offset, 0px)); line-height: 1.9; margin: 0 0 20px; }
 .passage details { padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .passage summary { cursor: pointer; font-weight: 650; min-height: 44px; align-content: center; }
 .passage details p { margin: 12px 0 0; }
-.passage h2, .questions h2 { margin: 0 0 14px; font-size: 1.15rem; }
+.passage h2, .questions h2 { margin: 0 0 14px; font-size: calc((1.15rem) + var(--font-size-offset, 0px)); }
 .passage h2 { margin-top: 26px; }
 .passage dl { margin: 0; }
 .passage dl > div { margin: 16px 0; }
@@ -40,9 +40,9 @@
 .question label:has(input:checked) { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
 .question:disabled label { cursor: default; }
 .results { margin-top: 24px; }
-.results h2 { margin: 0 0 12px; font-size: 1.5rem; line-height: 1.4; }
+.results h2 { margin: 0 0 12px; font-size: calc((1.5rem) + var(--font-size-offset, 0px)); line-height: 1.4; }
 .review { padding: 12px 0; border-bottom: 1px solid var(--line); margin-bottom: 18px; line-height: 1.65; }
-.review h3 { font-size: 1rem; }
+.review h3 { font-size: calc((1rem) + var(--font-size-offset, 0px)); }
 @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .cards { grid-template-columns: minmax(0, 1fr); } .panel button { width: 100%; } }
 

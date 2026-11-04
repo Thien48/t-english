@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, RotateCcw } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
+import { learningContentLocale } from "@/i18n/messages";
 import { readingLessons, type ReadingLesson } from "../catalog";
 import { ReadingPassage } from "./reading-passage";
 import styles from "./reading-practice.module.css";
@@ -35,6 +36,7 @@ export function ReadingPractice() {
 
 function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () => void }) {
   const { t, locale } = useLocale();
+  const contentLocale = learningContentLocale(locale);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -57,8 +59,8 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
     <div className={styles.layout}>
       <article className={styles.passage} aria-label={t.readingPassage}>
         <ReadingPassage lesson={lesson} />
-        <details><summary>{locale === "en" ? t.readingSummary : t.readingTranslation}</summary><p lang={locale}>{lesson.translation[locale]}</p></details>
-        <h2>{t.readingVocabulary}</h2><dl>{lesson.vocabulary.map(item => <div key={item.word}><dt lang="en">{item.word}</dt><dd>{item.meaning[locale]}</dd></div>)}</dl>
+        <details><summary>{locale === "en" ? t.readingSummary : t.readingTranslation}</summary><p lang={contentLocale}>{lesson.translation[contentLocale]}</p></details>
+        <h2>{t.readingVocabulary}</h2><dl>{lesson.vocabulary.map(item => <div key={item.word}><dt lang="en">{item.word}</dt><dd>{item.meaning[contentLocale]}</dd></div>)}</dl>
       </article>
       <form className={styles.questions} onSubmit={event => { event.preventDefault(); if (!submitted && answered === lesson.questions.length) setSubmitted(true); }}>
         <h2>{t.readingQuestions}</h2>
@@ -81,7 +83,7 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
         <strong>{answers[question.id] === question.correctIndex ? t.readingCorrect : t.readingIncorrect}</strong>
         <p>{t.readingYourAnswer}: <span lang="en">{question.options[answers[question.id]]}</span></p>
         <p>{t.readingCorrectAnswer}: <span lang="en">{question.options[question.correctIndex]}</span></p>
-        <p>{question.explanation[locale]}</p>
+        <p>{question.explanation[contentLocale]}</p>
       </article>)}
       <button className={styles.primary} type="button" onClick={retry}><RotateCcw size={17} aria-hidden="true" />{t.readingRetry}</button>
     </section>}

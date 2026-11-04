@@ -1,11 +1,11 @@
 import { additionalListeningLessons } from "./additional-lessons";
 import { listeningVocabulary, type ListeningWord } from "./vocabulary";
-import type { Locale } from "@/i18n/messages";
+import type { LearningContentLocale } from "@/i18n/messages";
 export type AudioCue = { text: string; start: number; end: number };
 export interface ListeningLesson {
- id: string; level: "A2" | "B1"; title: string; script: string; vocabulary: ListeningWord[]; support: Record<Locale,string>;
+ id: string; level: "A2" | "B1"; title: string; script: string; vocabulary: ListeningWord[]; support: Record<LearningContentLocale,string>;
  audio: { src: string; duration: number; reader: string; source: string; rights: string; cues: AudioCue[]; transcript: AudioCue[] };
- questions: { id: string; prompt: string; options: [string,string,string]; correctIndex: number; evidence: string; explanation: Record<Locale,string> }[];
+ questions: { id: string; prompt: string; options: [string,string,string]; correctIndex: number; evidence: string; explanation: Record<LearningContentLocale,string> }[];
 }
 // Human LibriVox recordings; preparation and provenance: docs/listening-audio.md.
 export const listeningLessons: ListeningLesson[] = [

@@ -18,21 +18,23 @@ test("keyboard filtering selects a sound without layout overflow", async ({ page
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
-test("locale and theme persist across reload and expose usable controls", async ({ page }) => {
+test("locale and theme persist across reload and expose usable controls", async ({ page }, testInfo) => {
   await page.goto("/learn");
   await chooseLocale(page, "en");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hello there. Let's make progress.");
   await chooseLocale(page, "es");
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
   await expect(page.getByText(sounds[0].instructions.es)).toBeVisible();
-  await page.locator("[data-language-trigger]").focus();
-  await page.keyboard.press("Tab");
+  const mobileSettings = page.locator("[data-mobile-preferences-trigger]:visible");
+  if (await mobileSettings.count()) { if (await mobileSettings.getAttribute("aria-expanded") === "true") await mobileSettings.click(); await mobileSettings.focus(); await page.keyboard.press("Tab"); }
+  else { await page.locator("[data-language-trigger]").focus(); await page.keyboard.press("Tab"); await page.keyboard.press("Tab"); await page.keyboard.press("Tab"); await page.keyboard.press("Tab"); }
   const theme = page.getByRole("button", { name: "Cambiar tema claro/oscuro" });
   await expect(theme).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("html")).toHaveClass(/dark/);
   await page.reload();
-  await expect(page.locator("[data-language-trigger]")).toHaveAccessibleName("Idioma Español ES");
+  if (testInfo.project.name === "mobile") await expect(page.locator("[data-mobile-preferences-trigger]")).toBeVisible();
+  else await expect(page.locator("[data-language-trigger]")).toHaveAccessibleName("Idioma Español ES");
   await expect(page.locator("html")).toHaveClass(/dark/);
   await page.getByRole("button", { name: "Cambiar tema claro/oscuro" }).click();
   await expect(page.locator("html")).not.toHaveClass(/dark/);

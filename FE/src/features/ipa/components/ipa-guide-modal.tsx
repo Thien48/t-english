@@ -53,7 +53,7 @@ export function IpaGuideModal({ lesson, onClose }: { lesson: IpaLesson; onClose:
   </dialog>;
 }
 
-function TongueDiagram({ position, nasal, id }: { position: MouthPosition; nasal: boolean; id: string }) {
+export function TongueDiagram({ position, nasal, id }: { position: MouthPosition; nasal: boolean; id: string }) {
   const text = useIpaText();
   return <svg viewBox="0 0 340 260" role="img" aria-label={`${text("Sơ đồ lưỡi:")} ${text(tongueShapes[position.tongue].description)}`} className={styles.side}>
     <defs><marker id={`${id}-arrow`} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#166d9a" /></marker></defs>

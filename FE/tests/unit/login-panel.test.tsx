@@ -4,9 +4,10 @@ import { ThemeProvider } from "next-themes";
 import { describe, expect, it } from "vitest";
 import { LoginPanel } from "@/features/auth/components/login-panel";
 import { LocaleProvider } from "@/i18n/locale-provider";
+import { TextSizeProvider } from "@/components/text-size-provider";
 
 function renderPanel(error?: string) {
-  render(<ThemeProvider attribute="class"><LocaleProvider><LoginPanel error={error} /></LocaleProvider></ThemeProvider>);
+  render(<ThemeProvider attribute="class"><LocaleProvider><TextSizeProvider><LoginPanel error={error} /></TextSizeProvider></LocaleProvider></ThemeProvider>);
 }
 
 describe("LoginPanel", () => {
@@ -21,13 +22,13 @@ describe("LoginPanel", () => {
   });
 
   it("shows safe cancellation and persistence errors", () => {
-    const { rerender } = render(<ThemeProvider attribute="class"><LocaleProvider>
+    const { rerender } = render(<ThemeProvider attribute="class"><LocaleProvider><TextSizeProvider>
       <LoginPanel error="canceled" />
-    </LocaleProvider></ThemeProvider>);
+    </TextSizeProvider></LocaleProvider></ThemeProvider>);
     expect(screen.getByRole("alert")).toHaveTextContent("hủy đăng nhập Google");
-    rerender(<ThemeProvider attribute="class"><LocaleProvider>
+    rerender(<ThemeProvider attribute="class"><LocaleProvider><TextSizeProvider>
       <LoginPanel error="persistence" />
-    </LocaleProvider></ThemeProvider>);
+    </TextSizeProvider></LocaleProvider></ThemeProvider>);
     expect(screen.getByRole("alert")).toHaveTextContent("phiên đăng nhập an toàn");
   });
 

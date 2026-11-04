@@ -1,7 +1,7 @@
 import { extraReadingLessons } from "./extra-lessons";
-import type { Locale } from "@/i18n/messages";
+import type { LearningContentLocale } from "@/i18n/messages";
 
-type Localized = Record<Locale, string>;
+type Localized = Record<LearningContentLocale, string>;
 export type ReadingLesson = {
   id: string;
   level: "A1" | "A2" | "B1";

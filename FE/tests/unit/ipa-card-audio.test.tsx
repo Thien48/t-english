@@ -1,0 +1,43 @@
+import { act, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, expect, it, vi } from "vitest";
+import { LocaleProvider } from "@/i18n/locale-provider";
+import { IpaLab } from "@/features/ipa/components/ipa-lab";
+
+afterEach(() => vi.unstubAllGlobals());
+
+it("pauses/resumes samples, switches words, handles finish/error and cancels on navigation/unmount", async () => {
+  const utterances: SpeechSynthesisUtterance[] = [];
+  const speech = { speak: vi.fn((utterance: SpeechSynthesisUtterance) => utterances.push(utterance)), cancel: vi.fn(), pause: vi.fn(), resume: vi.fn() };
+  vi.stubGlobal("speechSynthesis", speech);
+  vi.stubGlobal("SpeechSynthesisUtterance", class { constructor(public text: string) {} });
+  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ completedSoundKeys: [] }))));
+  const user = userEvent.setup();
+  const view = render(<LocaleProvider><IpaLab /></LocaleProvider>);
+  const card = within(view.container.querySelector(".ipa-lesson-card") as HTMLElement);
+  expect(speech.speak).not.toHaveBeenCalled();
+  await user.click(card.getByRole("button", { name: "Nghe mẫu (/iː/)" }));
+  expect(utterances[0].text).toBe("see, green, tea");
+  await user.click(card.getByRole("button", { name: "Tạm dừng (/iː/)" }));
+  expect(speech.pause).toHaveBeenCalledOnce();
+  await user.click(card.getByRole("button", { name: "Tiếp tục nghe (/iː/)" }));
+  expect(speech.resume).toHaveBeenCalledOnce();
+  const oldEnd = utterances[0].onend;
+  await user.click(card.getByRole("button", { name: "Nghe mẫu: green" }));
+  expect(utterances[1].text).toBe("green");
+  act(() => oldEnd?.call(utterances[0], {} as SpeechSynthesisEvent));
+  expect(card.getByRole("button", { name: "Tạm dừng: green" })).toHaveAttribute("aria-pressed", "true");
+  act(() => utterances[1].onend?.({} as SpeechSynthesisEvent));
+  expect(card.getByRole("button", { name: "Nghe mẫu: green" })).toHaveAttribute("aria-pressed", "false");
+  await user.click(card.getByRole("button", { name: "Nghe mẫu: see" }));
+  act(() => utterances[2].onerror?.({ error: "synthesis-failed" } as SpeechSynthesisErrorEvent));
+  expect(screen.getByRole("alert")).toHaveTextContent("Trình duyệt này chưa hỗ trợ giọng đọc");
+  await user.click(card.getByRole("button", { name: "Nghe mẫu: tea" }));
+  const cancelCount = speech.cancel.mock.calls.length;
+  await user.click(screen.getByRole("tab", { name: /Diphthongs/ }));
+  expect(speech.cancel.mock.calls.length).toBe(cancelCount + 1);
+  await user.click(screen.getAllByRole("button", { name: /^Nghe mẫu \(/ })[0]);
+  const beforeUnmount = speech.cancel.mock.calls.length;
+  view.unmount();
+  expect(speech.cancel.mock.calls.length).toBe(beforeUnmount + 1);
+});

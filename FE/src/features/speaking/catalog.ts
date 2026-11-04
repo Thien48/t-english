@@ -1,5 +1,5 @@
-import type { Locale } from "@/i18n/messages";
-type Text = Record<Locale, string>;
+import type { LearningContentLocale } from "@/i18n/messages";
+type Text = Record<LearningContentLocale, string>;
 export type SpeakingTopic = { id: string; level: "A1" | "A2"; title: string; prompt: string; guidance: Text[]; sample: string };
 // Original examples; learners can invent details instead of sharing personal information.
 export const speakingTopics: SpeakingTopic[] = [

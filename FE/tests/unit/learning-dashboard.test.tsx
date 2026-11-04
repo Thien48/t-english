@@ -6,13 +6,14 @@ import { describe, expect, it, vi } from "vitest";
 import { LearningDashboard } from "@/features/ipa/components/learning-dashboard";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { sounds } from "../fixtures/ipa";
+import { TextSizeProvider } from "@/components/text-size-provider";
 
 function renderDashboard() {
   localStorage.setItem("tenglish-locale", "en");
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
   return render(<QueryClientProvider client={client}>
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-      <LocaleProvider><LearningDashboard /></LocaleProvider>
+      <LocaleProvider><TextSizeProvider><LearningDashboard /></TextSizeProvider></LocaleProvider>
     </ThemeProvider>
   </QueryClientProvider>);
 }

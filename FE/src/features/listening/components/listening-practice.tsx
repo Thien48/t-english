@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Headphones, Play, RotateCcw, Square, Volume2 } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
+import { learningContentLocale } from "@/i18n/messages";
 import { listeningCopy } from "@/i18n/listening";
 import { listeningLessons, type ListeningLesson } from "../catalog";
 import { DictationDialog } from "./dictation-dialog";
@@ -60,6 +61,7 @@ export function ListeningPractice() {
 
 function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLesson; onExit: () => void; initialGap: boolean }) {
   const { locale } = useLocale();
+  const contentLocale = learningContentLocale(locale);
   const t = listeningCopy[locale];
   const audioRef = useRef<HTMLAudioElement>(null);
   const speech = useListeningAudio(audioRef);
@@ -104,7 +106,7 @@ function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLes
         <section className={styles.transcript}>
           <p className={styles.hint}>{t.transcriptHint}</p>
           <details><summary>{t.transcript}</summary><TimedTranscript lesson={lesson} player={speech} speed={speed} /></details>
-          <details><summary>{locale === "en" ? t.summary : t.translation}</summary><p lang={locale}>{lesson.support[locale]}</p></details>
+          <details><summary>{locale === "en" ? t.summary : t.translation}</summary><p lang={contentLocale}>{lesson.support[contentLocale]}</p></details>
         </section>
       </div>
       <form className={styles.questions} onSubmit={event => { event.preventDefault(); if (!submitted && answered === lesson.questions.length) { speech.stop(); setSubmitted(true); } }}>
@@ -121,7 +123,7 @@ function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLes
       <h2 id="listening-result-title" ref={result} tabIndex={-1}>{t.result}: {correct}/{lesson.questions.length}</h2><p className={styles.hint}>{t.review}</p>
       {lesson.questions.map((question, index) => <article className={styles.review} key={question.id}>
         <h3 lang="en">{index + 1}. {question.prompt}</h3><strong>{answers[question.id] === question.correctIndex ? t.correct : t.incorrect}</strong>
-        <p>{t.yourAnswer}: <span lang="en">{question.options[answers[question.id]]}</span></p><p>{t.answer}: <span lang="en">{question.options[question.correctIndex]}</span></p><p>{question.explanation[locale]}</p>
+        <p>{t.yourAnswer}: <span lang="en">{question.options[answers[question.id]]}</span></p><p>{t.answer}: <span lang="en">{question.options[question.correctIndex]}</span></p><p>{question.explanation[contentLocale]}</p>
       </article>)}
       <button className={styles.primary} type="button" onClick={retry}><RotateCcw size={17} aria-hidden="true" />{t.retry}</button>
     </section>}

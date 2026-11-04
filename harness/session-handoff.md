@@ -1,10 +1,8 @@
-# Current handoff
+# Session handoff
 
-## Current restart — 2026-11-01
-
-- Branch main, HEAD fc0f9b20ecc46928a7c60bda060f06829e39e73b; dirty VOCAB-004 implementation/tests/docs only. Preserve changes; no commit/push/deploy.
-- VOCAB-004 completed: loaded personal notebook 5–N shuffled quiz, four-choice or typed saved meaning, result percentage and wrong-answer review, restart/setup and accessible dialog. Flashcard IPA visible before reveal. Quiz is memory-only, no score/streak/API/schema changes.
-- PASS 17 focused units,164 full units, lint/typecheck/normal build,36 Chromium browser cases across three viewports/locales plus light/dark, keyboard, scoped axe, pagination, account reset and failures. VI-light/ES-dark mobile screenshots inspected. Fingerprint ed6400cd602cc8050097e841469304e034090803dcbfd595f47e1f01d84b8d10; evidence in feature_list.json, review in docs/reviews/vocab-004-security.md.
-- Local dev3000 restored; `/login` HTTP200, launcher PID40115.
-- Physical devices, actual voice services, screen readers and non-Chromium engines not tested. No feature blocker. Backend/database untouched.
-- Prior UI handoff's next scope remains profile/settings; it is not yet a tracked feature. AUTH-005 still awaits manual Google/browser verification; IPA-003 remains user-deferred. No further feature started.
+- Date: 2026-11-04. Branch main; HEAD ac671d44fb46878e91f1bd94a218f0f90189dd64. Working tree remains dirty with pre-existing changes preserved; no commit/push/deploy.
+- Authorized scope completed: IPA-008 responsive IPA learning cards, based on pasted redesign brief.
+- Product files: FE/src/features/ipa/components/ipa-lab.module.css, FE/src/features/ipa/components/ipa-lab.tsx, FE/src/i18n/ipa.ts. Test files and detailed fingerprint: harness/feature_list.json, IPA-008.
+- PASS: focused 21 unit tests; broad 167/168 plus 7/7 focused guest rerun after obsolete label fix. 42 distinct browser cases and final 12-case layout rerun; lint, typecheck, normal production build. Reviewed six widths/light-dark screenshots and M/L bounds.
+- Existing binary completion and catalog spelling fallbacks retained. Actual device speech quality, Safari and human screen-reader review skipped.
+- Next: user visual review of IPA Lab. No new feature authorized by this handoff. See harness/PROGRESS.md for this session's evidence summary.

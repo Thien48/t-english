@@ -5,11 +5,13 @@ import { ArrowDown, ArrowUpRight, AudioLines, BookOpen, Check, Circle, Compass, 
 import { Preferences } from "@/components/preferences";
 import Link from "next/link";
 import { useLocale } from "@/i18n/locale-provider";
+import { learningContentLocale } from "@/i18n/messages";
 import { useIpaSounds } from "../api";
 import type { SoundCategory } from "../types";
 
 export function LearningDashboard() {
   const { t, locale } = useLocale();
+  const contentLocale = learningContentLocale(locale);
   const [category, setCategory] = useState<SoundCategory>();
   const [selectedId, setSelectedId] = useState<number>();
   const { data: sounds = [], isPending, isError, refetch } = useIpaSounds(category);
@@ -99,7 +101,7 @@ export function LearningDashboard() {
                 <div className="sound-detail" aria-live="polite">{selected && <>
                   <div className="detail-heading"><span className="detail-symbol">{selected.symbol}</span><div><span className="eyebrow">{t.guide}</span><h3>{selected.examples.join(" · ")}</h3></div></div>
                   <div className="instruction"><span>{t.englishGuide}</span><p lang="en">{selected.instructions.en}</p></div>
-                  {locale !== "en" && <div className="instruction local-instruction"><span>{t.localGuide}</span><p lang={locale}>{selected.instructions[locale]}</p></div>}
+                  {locale !== "en" && <div className="instruction local-instruction"><span>{t.localGuide}</span><p lang={contentLocale}>{selected.instructions[contentLocale]}</p></div>}
                 </>}</div>
               </div>
             }

@@ -1,6 +1,6 @@
-import type { Locale } from "@/i18n/messages";
+import type { LearningContentLocale } from "@/i18n/messages";
 export type ListeningWord = {
-  word: string; ipa: string; meaning: Record<Locale, string>;
+  word: string; ipa: string; meaning: Record<LearningContentLocale, string>;
   clip: string; start: number; end: number; reference: string;
 };
 // Authored contextual glosses; UK IPA references and audio preparation in harness/listening-authoring.md.

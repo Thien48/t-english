@@ -32,4 +32,14 @@ export const teleprompterCopy: Record<Locale, Copy> = {
     hint: "Desplázate manualmente o usa las flechas en la ventana para pausar. Cambiar de pestaña también pausa. Cambiar el texto o su tamaño vuelve al inicio.",
     manual: "El desplazamiento automático es opcional. Puedes leer y desplazarte manualmente cuando quieras.",
   },
+  ja: {
+    eyebrow: "音読", title: "自分の読書リズムを見つける", intro: "流れる文章に合わせて読みます。ゆっくり始め、必要に応じて止め、自分のペースで練習しましょう。",
+    notice: "文章は現在の訪問中のみ保持されます。再読み込みや移動で入力した文章と読書位置が消去されます。アップロード、録音、学習進捗への追加はありません。",
+    edit: "文章を編集", settings: "文章を準備", source: "文章を選択", custom: "自分の英文", editor: "英文", limit: "文字", font: "文字サイズ", speed: "スクロール速度", speedUnit: "px/秒",
+    reader: "読書ウィンドウ", play: "スクロール開始", pause: "一時停止", restart: "最初に戻る", again: "もう一度読む", progress: "スクロール進捗",
+    ready: "準備完了です。文章を動かすときに開始を押してください。", playing: "スクロール中…自分のペースで読んでください。", paused: "一時停止中です。準備ができたら続けてください。", ended: "文章の最後まで読みました。もう一度読むことができます。",
+    empty: "サンプルを選ぶか、文章を入力して始めてください。", fits: "文章全体がウィンドウに収まります。自動スクロールなしで読むか、文字を大きくしてください。",
+    hint: "手動でスクロールするか、読書ウィンドウの矢印キーで一時停止できます。タブを切り替えても停止します。文章や文字サイズを変更すると最初に戻ります。",
+    manual: "自動スクロールは任意です。いつでも手動で読んだりスクロールしたりできます。",
+  },
 };

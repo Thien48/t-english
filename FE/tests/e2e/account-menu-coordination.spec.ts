@@ -22,9 +22,10 @@ test("account profile and mobile lesson navigation close each other", async ({ p
   await page.keyboard.press("Escape");
   await expect(header.locator(".profile-popover")).toHaveCount(0);
   await expect(profile).toBeFocused();
-  await header.locator("[data-language-trigger]").click();
-  await expect(header.getByRole("listbox", { name: messages.vi.language })).toBeInViewport();
-  await page.screenshot({ path: testInfo.outputPath("language-picker-mobile.png") });
+  await header.locator("[data-mobile-preferences-trigger]").click();
+  await expect(header.locator("[data-mobile-language-select]")).toBeVisible();
+  await expect(header.locator("[data-mobile-text-size-select]")).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("mobile-display-settings.png") });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -54,16 +55,16 @@ test("authenticated header stays compact and single-line at 320px", async ({ pag
   await page.goto("/home/ipa");
   const header = page.locator(".learning-header");
   const brand = header.locator(".learning-logo strong");
-  const language = header.locator("[data-language-trigger]");
+  const settings = header.locator("[data-mobile-preferences-trigger]");
 
   await expect(brand).toHaveText("T-English");
-  await expect(language.locator(".language-trigger-label")).toBeHidden();
-  await expect(language.locator(".language-trigger-short")).toHaveText("VI");
-  for (const control of [header.locator(".learning-logo"), language, header.locator(".icon-button"), header.locator(".profile-trigger"), header.locator(".mobile-menu-button")]) await expect(control).toBeInViewport();
+  await expect(settings).toBeVisible();
+  for (const control of [header.locator(".learning-logo"), settings, header.locator(".icon-button"), header.locator(".profile-trigger"), header.locator(".mobile-menu-button")]) await expect(control).toBeInViewport();
   const brandBox = await brand.boundingBox();
   expect(brandBox?.height).toBeLessThanOrEqual(22);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await language.click();
-  await expect(header.getByRole("listbox", { name: messages.vi.language })).toBeInViewport();
+  await settings.click();
+  await expect(header.locator("[data-mobile-language-select]")).toBeInViewport();
+  await expect(header.locator("[data-mobile-text-size-select]")).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("compact-account-header-320.png") });
 });

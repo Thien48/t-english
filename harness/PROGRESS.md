@@ -722,3 +722,65 @@ Completed two additional human recordings: Goose/Golden Eggs (Joplin James,37.85
 - Added loaded-notebook quiz setup (5–N), unique shuffled questions, four-choice and typed saved-meaning modes, checked feedback, score/percentage and wrong-answer review. Locale-specific eligibility and exact normalized typed grading are disclosed. Flashcards show IPA before reveal. Close/reload/account/locale changes discard quiz state; no score/streak writes or backend/schema/provider/dependency changes.
 - PASS 17 focused units, all164 frontend units, lint/typecheck/normal build and36/36 browser cases (12 quiz +24 flashcard/Reading notebook regressions); mobile screenshots inspected, scoped axe/focus/overflow and account isolation pass. Security review: docs/reviews/vocab-004-security.md. Physical devices, real voice services, screen readers and non-Chromium browsers not tested.
 - Evidence at HEAD fc0f9b20ecc46928a7c60bda060f06829e39e73b, dirty fingerprint ed6400cd602cc8050097e841469304e034090803dcbfd595f47e1f01d84b8d10; scope in tracker. No commit/push/deploy or database operation. Local dev3000 restored after normal build; `/login` HTTP200.
+# 2026-11-03 — IPA completion icon placement
+
+- Moved the IPA completion toggle from the card footer to a 44px check-icon button beside the read-only Todo/Done badge. Kept localized accessible labels, reversible account-synced status, and disabled guest behavior.
+- PASS 19 focused unit tests, 12 responsive Chromium browser cases across desktop/tablet/mobile and light/dark, lint, typecheck, production build, Harness verification, and diff check. No backend, API, schema, or dependency changes.
+
+## 2026-11-03 — PREF-002 Japanese UI and text-size preference
+
+- Added Japanese to guest/account locale selection and translated shared navigation, application screens, vocabulary/ending tools, and key IPA controls. English learning-source content stays intact; lesson catalogs use English fallback where no Japanese source copy exists. No French locale existed to remove.
+- Added persistent global S/M/L sizing beside theme controls, compacted the mobile header, and reduced the IPA check circle while keeping its 44px interactive target and reversible completion state.
+- PASS 11 focused unit tests, 9/9 targeted Chromium journeys across desktop/tablet/mobile, ESLint, strict typecheck, production build, and Harness verification. Reviewed Japanese large-text dark-theme mobile screenshot. No backend, API, schema, dependency, commit, push, or deploy change.
+
+### 2026-11-03 — PREF-002 text-only size correction
+
+- Replaced whole-page `zoom` with a shared font scale applied to CSS font-size declarations (and teleprompter text), so S/M/L changes type while preserving card/control dimensions. Extended the browser journey to compare computed font sizes and fixed card width. Updated isolated component-test wrappers for the shared size provider.
+- PASS all 166 frontend unit tests, 9/9 targeted browser cases across desktop/tablet/mobile, lint, typecheck, production build, and Harness verification. Japanese large-text dark mobile screenshot reviewed.
+
+## 2026-11-04 — PREF-002 mobile settings and exact text sizes
+
+- Combined mobile language and text-size controls behind a settings icon with native selects; kept theme as a separate button and retained direct controls on desktop. M is baseline, S is −4px, and L is +8px. Applied sizing consistently as font-only offsets and preserved layout dimensions.
+- PASS 8 focused units, all 167 frontend units (the quiz-engine case passed with a 15s test timeout after an initial concurrent timeout), lint, strict typecheck, production build, and 42/42 Chromium journeys across desktop/tablet/mobile. Verified exact font deltas, fixed card width, guest/account settings, light/dark theme, keyboard behavior and IPA regressions; reviewed mobile settings screenshot.
+- Harness validation and `git diff --check` passed. No backend, API, schema, dependency, commit, push or deploy change.
+
+### 2026-11-04 — PREF-002 large-text overflow correction
+- Removed pixel annotations from size labels. Let IPA tabs grow with labels, constrained group actions and settings fields, and kept the mobile brand size stable to fit header controls.
+- PASS 3 focused units, 3 responsive preference browser cases with L control bounds checks, lint, typecheck and production build.
+
+### 2026-11-04 — Mobile horizontal scrolling and header correction
+- Mobile header scrolls fully away, IPA sticky groups use top zero and hide their scrollbar while retaining swipe. Shared learning shell constrains horizontal overflow and media/form widths.
+- PASS 12 responsive preference/menu browser cases and a mobile L regression across IPA, listening, reading, speaking and teleprompter. Lint/typecheck/build passed.
+
+### 2026-11-04 — Minimal IPA cards and completion flicker
+- Neutral shared-token actions and lighter examples simplify IPA cards. Stable opacity on other disabled completion controls during save eliminates their flicker.
+- PASS 4 focused units, 6 responsive light/dark IPA browser cases including axe and completion toggles, lint/typecheck and build.
+
+### 2026-11-04 — IPA minimal card composition
+- Removed Todo/Done badges, joined examples with middle dots, kept Practice/Quiz as two labeled actions and moved video/guide/listen to three icon-only 44px controls with titles and accessible names.
+- PASS 4 focused units, 6 responsive light/dark browser cases, lint/typecheck/build. Existing completion save opacity fix retained.
+
+### 2026-11-04 — IPA illustrated reference layout
+- Rebuilt cards as full-width sound tiles with existing translated articulation instructions, reusable per-sound tongue diagrams, sample playback, example chips and four labeled actions. Mobile uses two action columns and hides the diagram preview below 600px.
+- PASS 4 focused units, six responsive light/dark browser cases including axe and reversible completion, lint/typecheck/build.
+
+### 2026-11-04 — IPA desktop grid restored
+- Restored original responsive three/two/one-column lesson grid while retaining illustrated card contents. Container queries adapt card internals to their available width.
+- PASS six light/dark responsive browser cases, lint/typecheck/build.
+
+### 2026-11-04 — Mobile IPA diagram restored
+- Mobile cards show the existing per-sound diagram beside the symbol and sample audio. Description text is hidden on mobile, with full instructions and diagrams in Guide.
+- PASS two mobile light/dark browser journeys, lint/typecheck/build.
+
+### 2026-11-04 — Compact mobile controls and larger articulation preview
+- Increased mobile preview width from 64px to 96px, reduced action padding/gaps and example-strip spacing. Interactive buttons retain 44px minimum targets.
+- PASS two mobile light/dark browser cases, lint/typecheck/build.
+
+### 2026-11-04 — Consistent reference card composition
+- Kept symbol, translated instruction/audio and articulation preview in one three-column header across viewports. Restored mobile instructions and kept all four actions in one row with compact vertical icon/label arrangement on narrow cards. Existing desktop lesson grid retained.
+- PASS six light/dark browser journeys, lint/typecheck/build.
+
+### 2026-11-04 — IPA-008 responsive IPA card redesign
+- Applied installed frontend skills to existing cards: consolidated scoped CSS, responsive grid, semantic green primary audio, neutral secondary actions, 44px controls, existing illustration and binary completion status. Added interactive word audio, pause/resume and cleanup; no API/schema/dependency changes.
+- PASS 21 focused unit tests; broad suite 167/168 followed by 7/7 guest rerun after stale label fix. PASS 42 browser cases, plus final 12-case layout rerun, lint/typecheck/production build. Six widths in both themes, M/L, axe and screenshot review. Baseline stale guide assertion and test cleanup fixed; resource-contention timeouts cleared on isolated rerun.
+- Fallbacks: no invented in-progress data or spelling ranges. Device speech output, WebKit and human screen-reader testing remain unverified. Evidence and affected file fingerprint in IPA-008.

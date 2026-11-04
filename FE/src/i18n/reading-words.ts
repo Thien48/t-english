@@ -29,4 +29,13 @@ export const readingWordCopy: Record<Locale, Copy> = {
     save: "Guardar en mi vocabulario", saving: "Guardando…", saved: "Guardado en tu cuenta", remove: "Quitar de mi vocabulario", removing: "Quitando…", load: "Comprobando tu vocabulario…", loadError: "No se pudo comprobar si está guardada. Reintenta antes de guardar.", actionError: "No se pudo confirmar el cambio. Revisa la conexión y reintenta.", expired: "Tu sesión ha caducado. Inicia sesión para guardar palabras.", forbidden: "Se necesita una cuenta de estudiante para guardar palabras.", login: "Iniciar sesión", open: "Ver mi vocabulario", privacy: "Solo se envía el término a Dictionary API/MyMemory, no el texto ni los datos de tu cuenta.",
     notebook: "Palabras de tus lecturas", notebookHint: "Los significados guardados se sincronizan con tu cuenta y están separados del catálogo compartido.", empty: "Aún no has guardado palabras de lectura. Abre Reading y pulsa una palabra destacada.", more: "Cargar más palabras", reading: "Ir a Reading", englishFallback: "Significado en otro idioma (sin traducción)",
   },
+  ja: {
+    previousMeaning: "以前保存した意味は保持されます。変更するには削除してから保存し直してください。",
+    hint: "強調表示された単語をタップするか、本文の単語や短い語句を選択して「検索」を押してください。", lookup: "検索", input: "英単語または短い語句", selection: "選択した語句", invalid: "英語を1〜5語、最大80文字で入力してください。",
+    close: "単語検索を閉じる", title: "単語検索", loading: "単語を検索中…", notFound: "見つかりません。別の単語を試すかスペルを確認してください。", unavailable: "オンライン検索を利用できないか、利用上限に達しました。後でもう一度お試しください。本文中の強調語は引き続き検索できます。",
+    retry: "再試行", noIpa: "この項目にIPAはありません。", ipaLabel: "IPA", englishMeaning: "英語の意味", vietnameseMeaning: "ベトナム語の意味", spanishMeaning: "スペイン語の意味", noEnglishMeaning: "英語の意味はありません。", noVietnameseMeaning: "ベトナム語の意味はありません。", noSpanishMeaning: "スペイン語の意味はありません。", meaning: "意味", example: "例文", source: "出典", authored: "レッスン語彙 · この文脈での意味", machine: "参考用の機械翻訳です。本文の文脈で意味を確認してください。", partial: "辞書または翻訳の一部を取得できません。",
+    voice: "合成英語音声です。IPAの参考音声と異なる場合があります。", play: "発音を聞く", playing: "再生中…", audioError: "このブラウザーでは発音を再生できませんでした。",
+    save: "語彙に保存", saving: "保存中…", saved: "アカウントに保存済み", remove: "語彙から削除", removing: "削除中…", load: "保存状態を確認中…", loadError: "保存状態を確認できませんでした。保存前に再試行してください。", actionError: "変更を確認できません。接続を確認して再試行してください。", expired: "セッションの有効期限が切れました。再ログインして単語を保存してください。", forbidden: "単語を保存するには学習者アカウントが必要です。", login: "ログイン", open: "保存した語彙を見る", privacy: "オンライン検索では単語のみをDictionary API/MyMemoryに送信し、本文やアカウント情報は送りません。",
+    notebook: "読解で保存した単語", notebookHint: "保存した意味はアカウントに同期され、共有語彙カタログとは別に管理されます。", empty: "読解中に保存した単語はありません。Readingで強調語をタップして始めましょう。", more: "さらに読み込む", reading: "Readingへ", englishFallback: "別の言語での意味（翻訳なし）",
+  },
 };

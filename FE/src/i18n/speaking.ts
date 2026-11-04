@@ -23,4 +23,10 @@ export const speakingCopy: Record<Locale, Copy> = {
     recorder: "Tu práctica oral", start: "Iniciar grabación", stop: "Detener grabación", again: "Grabar de nuevo", play: "Escuchar mi grabación", pause: "Detener mi grabación", remove: "Borrar grabación", idle: "Cuando quieras. El micrófono solo se abre cuando eliges grabar.", requesting: "Abriendo micrófono…", recording: "Grabando…", ready: "Tu grabación está lista para escuchar en este tema.", playing: "Reproduciendo tu grabación…", deleted: "Grabación borrada.",
     unsupported: "Este navegador no permite grabar audio.", denied: "El micrófono no está disponible. Revisa el permiso o la conexión y reintenta.", interrupted: "La grabación se interrumpió. Reintenta; se conserva la grabación anterior.", tooLarge: "La grabación superó 8 MB y se descartó. Prueba una respuesta más corta.", playback: "No se pudo reproducir la grabación. Reintenta o graba otra respuesta.",
   },
+  ja: {
+    eyebrow: "スピーキング練習", title: "計画して話す", description: "テーマを選び、考えをまとめてから話し、録音を聞き返しましょう。", open: "テーマを練習", back: "テーマ一覧に戻る", guide: "含めるアイデア", sample: "回答例を見る", model: "例を聞く", modelStop: "例を停止", checklist: "自分の回答を確認", checklistHint: "話した内容にチェックしてください。発音の採点ではなく自己確認です。",
+    notice: "録音は任意です。このテーマを開いている間だけメモリーに保持され、閉じる・移動・再読み込みで削除されます。音声はアップロード、同期、採点されず、進捗や連続学習日数にも影響しません。", limit: "最大60秒 · 8 MB。設定は自由に作れます。",
+    modelPlaying: "例を再生中…", sampleFailed: "例を再生できませんでした。読んで練習することはできます。", recorder: "スピーキング練習", start: "録音開始", stop: "録音停止", again: "もう一度録音", play: "録音を聞く", pause: "再生を停止", remove: "録音を削除", idle: "録音を選んだときだけマイクを使用します。", requesting: "マイクを起動中…", recording: "録音中…", ready: "録音を再生できます。", playing: "録音を再生中…", deleted: "録音を削除しました。",
+    unsupported: "このブラウザーでは録音できません。", denied: "マイクを利用できません。権限や接続を確認して再試行してください。", interrupted: "録音が中断されました。もう一度お試しください。以前の録音は保持されています。", tooLarge: "録音が8 MBを超えたため破棄されました。短く話してください。", playback: "録音を再生できませんでした。再試行するか、録音し直してください。",
+  },
 };

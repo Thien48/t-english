@@ -39,4 +39,14 @@ export const listeningCopy: Record<Locale, Copy> = {
     quiz: "Comprueba tu comprensión", answered: "Respondidas", answerAll: "Responde todas las preguntas antes de comprobar.", check: "Comprobar respuestas", result: "Resultado de la práctica",
     correct: "Correcta", incorrect: "Revisa esta respuesta", yourAnswer: "Elegiste", answer: "Respuesta correcta", retry: "Reintentar", review: "Revisa las explicaciones y vuelve a intentarlo o elige otra lección.",
   },
+  ja: {
+    eyebrow: "リスニング練習", title: "細部まで聞き取る", description: "A2・B1の目安レベルの寓話を、人の朗読で練習します。",
+    notice: "サンプル練習です。回答と結果はこのセッションのみ保持されます。移動または再読み込みすると消去され、学習進捗や連続学習日数には反映されません。",
+    voiceNote: "合成英語音声で、人による録音ではありません。音質、アクセント、接続要件はブラウザーと利用可能な音声によって異なります。",
+    level: "レベル", all: "すべて", questions: "問", start: "リスニングを開始", back: "レッスン一覧に戻る", player: "本文を聞く", play: "音声を再生", replay: "もう一度聞く", stop: "再生を停止", speed: "再生速度", slow: "遅い", normal: "標準",
+    idle: "準備ができたらどうぞ。まず聞いてから質問に答えましょう。", starting: "音声を準備中…", playing: "本文を再生中…", ended: "再生が終わりました。もう一度聞けます。",
+    unsupported: "このブラウザーでは音声を再生できません。書き起こしを開いて練習を続けてください。", failed: "音声を再生できませんでした。再試行するか、書き起こしを開いてください。",
+    transcript: "英文の書き起こしを表示", translation: "参考訳を表示", summary: "要約を表示", transcriptHint: "困ったときはいつでも書き起こしを開けます。採点試験ではなく練習です。",
+    quiz: "理解度を確認", answered: "回答済み", answerAll: "確認する前にすべての質問に答えてください。", check: "回答を確認", result: "練習結果", correct: "正解", incorrect: "この回答を見直す", yourAnswer: "あなたの選択", answer: "正解", retry: "もう一度挑戦", review: "解説を確認して再挑戦するか、別のレッスンを選びましょう。",
+  },
 };

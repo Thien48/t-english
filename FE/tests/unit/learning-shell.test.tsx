@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LearningShell } from "@/features/home/components/learning-shell";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { TextSizeProvider } from "@/components/text-size-provider";
 
 const replace = vi.fn();
 vi.mock("next/navigation", () => ({ usePathname: () => "/home", useRouter: () => ({ replace, refresh: vi.fn() }) }));
@@ -16,9 +17,9 @@ describe("LearningShell", () => {
   it("shows learning navigation and account details on demand", async () => {
     const user = userEvent.setup();
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-    render(<ThemeProvider attribute="class"><QueryClientProvider client={client}><LocaleProvider>
+    render(<ThemeProvider attribute="class"><QueryClientProvider client={client}><LocaleProvider><TextSizeProvider>
       <LearningShell profile={profile}><h1>Trang chủ</h1></LearningShell>
-    </LocaleProvider></QueryClientProvider></ThemeProvider>);
+    </TextSizeProvider></LocaleProvider></QueryClientProvider></ThemeProvider>);
     expect(screen.getByRole("link", { name: /IPA Lab/ })).toHaveAttribute("href", "/home/ipa");
     expect(screen.getByRole("link", { name: /Tiến độ/ })).toHaveAttribute("href", "/home/history");
     await user.click(screen.getByRole("button", { name: "Mở menu tài khoản" }));
@@ -31,9 +32,9 @@ describe("LearningShell", () => {
   it("keeps account and navigation menus mutually exclusive", async () => {
     const user = userEvent.setup();
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-    const { container } = render(<ThemeProvider attribute="class"><QueryClientProvider client={client}><LocaleProvider>
+    const { container } = render(<ThemeProvider attribute="class"><QueryClientProvider client={client}><LocaleProvider><TextSizeProvider>
       <LearningShell profile={profile}><h1>Trang chủ</h1></LearningShell>
-    </LocaleProvider></QueryClientProvider></ThemeProvider>);
+    </TextSizeProvider></LocaleProvider></QueryClientProvider></ThemeProvider>);
     const profileTrigger = screen.getByRole("button", { name: "Mở menu tài khoản" });
     const navigationTrigger = screen.getByRole("button", { name: "Mở điều hướng học tập" });
     const sidebar = container.querySelector(".learning-sidebar")!;
@@ -48,9 +49,9 @@ describe("LearningShell", () => {
   it("shows immediate feedback for an internal page navigation", async () => {
     const user = userEvent.setup();
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-    render(<ThemeProvider attribute="class"><QueryClientProvider client={client}><LocaleProvider>
+    render(<ThemeProvider attribute="class"><QueryClientProvider client={client}><LocaleProvider><TextSizeProvider>
       <LearningShell profile={profile}><h1>Trang chủ</h1></LearningShell>
-    </LocaleProvider></QueryClientProvider></ThemeProvider>);
+    </TextSizeProvider></LocaleProvider></QueryClientProvider></ThemeProvider>);
     const history = screen.getByRole("link", { name: /Tiến độ/ });
     history.addEventListener("click", event => event.preventDefault());
     await user.click(history);

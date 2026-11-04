@@ -11,7 +11,7 @@ import { buildQuizQuestions, allQuizQuestionTypes } from "@/features/ipa/quiz";
 const vietnamese = /[đĐăĂơƠưƯ\u1ea0-\u1ef9]/;
 function LanguageControls() {
   const { setLocale } = useLocale();
-  return <><button onClick={() => setLocale("en")}>English</button><button onClick={() => setLocale("es")}>Español</button><button onClick={() => setLocale("vi")}>Tiếng Việt</button></>;
+  return <><button onClick={() => setLocale("en")}>English</button><button onClick={() => setLocale("es")}>Español</button><button onClick={() => setLocale("ja")}>日本語</button><button onClick={() => setLocale("vi")}>Tiếng Việt</button></>;
 }
 beforeEach(() => {
   localStorage.clear();
@@ -20,6 +20,12 @@ beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn(async (url: string) => url.includes("csrf") ? new Response(JSON.stringify({ token: "t", headerName: "X-XSRF-TOKEN" })) : url.endsWith("ipa-completions") ? new Response(JSON.stringify({ completedSoundKeys: [] })) : new Response(null, { status: 204 })));
 });
 afterEach(() => vi.unstubAllGlobals());
+
+it("uses Japanese labels for IPA controls and never falls through to Spanish", () => {
+  expect(ipaText("ja", "Video")).toBe("動画");
+  expect(ipaText("ja", "Quiz âm {sound}", { sound: "/iː/" })).toBe("/iː/のクイズ");
+  expect(ipaText("ja", "Nguyên âm đơn")).not.toBe("Vocales simples");
+});
 
 it.each(["en", "es"] as const)("translates all 44 guides, eight groups, articulation descriptions and both quiz types into %s", locale => {
   const teaching = ipaLessonGroups.flatMap(group => [group.vietnamese, group.description, ...group.lessons.map(sound => sound.guide)]);
@@ -44,14 +50,12 @@ it("switches existing cards and open dialogs live, retains completion and transl
   const card = within(view.container.querySelector(".ipa-lesson-card")! as HTMLElement);
   const mark = card.getByRole("button", { name: "Mark complete" });
   await waitFor(() => expect(mark).toBeEnabled());
-  expect(mark.closest(".ipa-lesson-top")).toBeNull();
-  expect(card.getByText("Todo")).toBeVisible();
-  expect(card.getByText("Todo").closest("button")).toBeNull();
-  expect(mark).toHaveTextContent("Mark complete");
+  expect(mark.closest(".ipa-lesson-top")).not.toBeNull();
+  expect(mark).not.toHaveTextContent("Mark complete");
+  expect(mark.querySelector("svg")).toBeInTheDocument();
   await user.click(mark);
   await waitFor(() => expect(card.getByRole("button", { name: "Mark incomplete" })).toHaveAttribute("aria-pressed", "true"));
-  expect(card.getByText("Done")).toBeVisible();
-  expect(card.getByRole("button", { name: "Mark incomplete" })).toHaveTextContent("Mark incomplete");
+  expect(card.getByRole("button", { name: "Mark incomplete" })).not.toHaveTextContent("Mark incomplete");
   expect(screen.getByRole("tab", { name: /Monophthongs.*1\/12 done/ })).toBeVisible();
   expect(view.container.querySelector(".ipa-course")!.textContent).not.toMatch(vietnamese);
   await user.click(card.getByRole("button", { name: "Guide for /iː/" }));

@@ -67,7 +67,7 @@ export function Teleprompter() {
             node.scrollTop = event.key === "Home" ? 0 : event.key === "End" ? node.scrollHeight - node.clientHeight : node.scrollTop + delta;
             sync();
           }}>
-          <div className={styles.script} style={{ fontSize }} lang={empty ? locale : "en"}>{empty ? <p>{t.empty}</p> : script.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
+          <div className={styles.script} style={{ fontSize: `calc(${fontSize}px + var(--font-size-offset, 0px))` }} lang={empty ? locale : "en"}>{empty ? <p>{t.empty}</p> : script.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
         </div>
         <p className={styles.hint}>{t.manual}</p>
       </div>

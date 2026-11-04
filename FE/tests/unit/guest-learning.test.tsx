@@ -10,23 +10,24 @@ import { useIpaCompletions } from "@/features/ipa/use-ipa-completions";
 import { IpaRecorder } from "@/features/ipa/components/ipa-recorder";
 import { ReadingPractice } from "@/features/reading/components/reading-practice";
 import { guestCopy } from "@/i18n/guest";
+import { TextSizeProvider } from "@/components/text-size-provider";
 const cache = vi.hoisted(() => ({ get: vi.fn(), save: vi.fn(), remove: vi.fn() }));
 vi.mock("@/features/ipa/components/ipa-recording-cache", () => ({ getCachedRecording: cache.get, saveCachedRecording: cache.save, deleteCachedRecording: cache.remove }));
-function Guest({ children }: { children: React.ReactNode }) { return <LocaleProvider><GuestProvider>{children}</GuestProvider></LocaleProvider>; }
+function Guest({ children }: { children: React.ReactNode }) { return <LocaleProvider><TextSizeProvider><GuestProvider>{children}</GuestProvider></TextSizeProvider></LocaleProvider>; }
 beforeEach(() => {
   cache.get.mockReset(); cache.save.mockReset(); cache.remove.mockReset();
   Object.defineProperty(HTMLDialogElement.prototype, "showModal", { configurable: true, value() { this.open = true; } }); Object.defineProperty(HTMLDialogElement.prototype, "close", { configurable: true, value() { this.open = false; } });
 });
 it("offers guest entry and only guest learning links without fabricated identity", () => {
-  const login = render(<LocaleProvider><LoginPanel /></LocaleProvider>); expect(screen.getByRole("link", { name: guestCopy.vi.enter })).toHaveAttribute("href", "/guest"); login.unmount();
+  const login = render(<LocaleProvider><TextSizeProvider><LoginPanel /></TextSizeProvider></LocaleProvider>); expect(screen.getByRole("link", { name: guestCopy.vi.enter })).toHaveAttribute("href", "/guest"); login.unmount();
   render(<Guest><GuestHome /></Guest>); expect(screen.getAllByRole("link")).toHaveLength(6); for (const link of screen.getAllByRole("link")) expect(link.getAttribute("href")).toMatch(/^\/guest\//); expect(fetch).not.toHaveBeenCalled();
 });
 it("does not load IPA flags or send marks even on focus/toggle/reload", () => {
   const { result } = renderHook(useIpaCompletions, { wrapper: Guest }); expect(result.current.status).toBe("ready"); expect(result.current.completed?.size).toBe(0);
   act(() => { void result.current.toggle("i-long"); result.current.reload(); window.dispatchEvent(new Event("focus")); }); expect(result.current.completed?.size).toBe(0); expect(fetch).not.toHaveBeenCalled();
 });
-it("renders0/12 Todo and disables save controls in guest IPA", () => {
-  render(<Guest><IpaLab /></Guest>); expect(screen.getAllByText("0/12 done").length).toBeGreaterThan(0); expect(screen.getAllByText("Todo").length).toBe(12); for (const button of screen.getAllByRole("button", { name: guestCopy.vi.save })) expect(button).toBeDisabled(); expect(fetch).not.toHaveBeenCalled();
+it("renders 0/12 incomplete status and disables save controls in guest IPA", () => {
+  render(<Guest><IpaLab /></Guest>); expect(screen.getAllByText("0/12 done").length).toBeGreaterThan(0); expect(screen.getAllByText("Chưa xong").length).toBe(12); for (const button of screen.getAllByRole("button", { name: guestCopy.vi.save })) expect(button).toBeDisabled(); expect(fetch).not.toHaveBeenCalled();
 });
 it("keeps IPA guest recording in memory and never touches existing cache", async () => {
   const stopTrack = vi.fn(); Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: { getUserMedia: vi.fn().mockResolvedValue({ getTracks: () => [{ stop: stopTrack }] }) } });

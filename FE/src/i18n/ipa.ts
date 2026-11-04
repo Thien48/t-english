@@ -3,6 +3,8 @@ import type { IpaQuizQuestion } from "@/features/ipa/quiz";
 
 // Vietnamese source phrases also serve as keys for catalog teaching content.
 const translations: Record<string, readonly [string, string]> = {
+  "Tạm dừng": ["Pause", "Pausar"],
+  "Tiếp tục nghe": ["Resume", "Continuar"],
   "Todo": ["Todo", "Pendiente"],
   "Done": ["Done", "Hecho"],
   "Video": ["Video", "Vídeo"],
@@ -223,8 +225,33 @@ const translations: Record<string, readonly [string, string]> = {
   "{word} {transcription} chứa âm {contrast}, không phải {sound}. Ba từ còn lại đều chứa {sound}.": ["{word} {transcription} contains {contrast}, not {sound}. The other three words contain {sound}.", "{word} {transcription} contiene {contrast}, no {sound}. Las otras tres palabras contienen {sound}."],
 };
 
+const japaneseTranslations: Record<string, string> = {
+  "Tạm dừng": "一時停止", "Tiếp tục nghe": "再開",
+  Todo: "未完了", Done: "完了", Video: "動画", Guide: "ガイド", "PHÁT ÂM TIẾNG ANH": "英語の発音",
+  "Làm bài quiz": "クイズに挑戦", "Nhóm âm IPA": "IPA音グループ", "Luyện cả nhóm": "グループ練習", "Quiz nhóm": "グループクイズ",
+  "Quiz âm {sound}": "{sound}のクイズ", "Luyện tập": "練習", "Chưa xong": "未完了", "Đã xong": "完了", "Nghe mẫu": "聞く",
+  "Nghe từ mẫu": "例を聞く", "Guide cho âm {sound}": "{sound}のガイド", "Xem video cho âm {sound}": "{sound}の動画を見る",
+  "Luyện tập âm {sound}": "{sound}を練習", "Luyện âm {sound}": "{sound}を学ぶ", "NGHE · ĐỌC · LUYỆN TẬP": "聞く · 読む · 練習する",
+  "Đóng luyện tập": "練習を閉じる", "VIDEO BÀI HỌC": "レッスン動画", "Đóng video": "動画を閉じる", "Đang tải trình phát video…": "動画プレーヤーを読み込み中…",
+  "Video riêng cho âm {sound}": "{sound}の動画", "Tải lại video": "動画を再読み込み", "Mở trên YouTube": "YouTubeで開く", "Hướng dẫn âm {sound}": "{sound}の発音ガイド",
+  "Đóng guide": "ガイドを閉じる", "Bắt đầu": "開始", "Nguyên âm đơn": "単母音", "Nguyên âm đôi": "二重母音", "Phụ âm xát": "摩擦音",
+  "Phụ âm bật hơi": "破裂音", "Âm tắc xát": "破擦音", "Âm gần": "接近音", "Âm L": "側音", "Âm mũi": "鼻音",
+  "Quay lại IPA Lab": "IPAラボに戻る", "Thiết lập bài kiểm tra": "クイズの設定", "Loại câu hỏi": "問題の種類", "Nhận diện âm": "音を見分ける",
+  "Nghe và nhận diện": "聞いて見分ける", "Số câu hỏi": "問題数", "Thoát quiz": "クイズを終了", "Câu": "問題", "Số câu đã trả lời": "回答済みの問題数",
+  "Tiến độ câu hỏi": "問題の進捗", "Chọn một đáp án": "答えを1つ選んでください", "Kiểm tra đáp án": "答えを確認", "Chính xác": "正解", "Chưa chính xác": "不正解",
+  "Đáp án đúng:": "正解:", "Xem kết quả": "結果を見る", "Câu tiếp theo": "次の問題", "Câu trước": "前の問題", "Câu sau": "次の問題",
+  "Điều hướng câu hỏi": "問題ナビゲーション", "Nghe câu hỏi": "問題を聞く", "KẾT QUẢ ÔN CÂU SAI": "間違いの復習結果", "KẾT QUẢ QUIZ": "クイズ結果",
+  "Làm rất tốt!": "よくできました！", "Bạn đang tiến bộ": "上達しています", "Hãy luyện thêm nhé": "もう少し練習しましょう", "Câu cần xem lại": "復習する問題",
+  "Nhóm cần củng cố": "練習するグループ", "Âm cần luyện": "練習する音", "Gợi ý ôn tập trong lượt này": "今回の練習のヒント", "Các âm cần xem lại:": "復習する音:",
+  "Xem chi tiết đáp án": "すべての答えを確認", "Bạn chọn:": "あなたの回答:", "Đáp án:": "答え:", "Đúng": "正解", "Sai": "不正解",
+  "Luyện lại {count} câu sai": "間違えた{count}問をやり直す", "Làm đề mới": "新しいクイズ", "Từ nào chứa âm {sound}?": "どの単語に{sound}が含まれていますか？",
+  "Ba từ chứa âm {sound}. Từ nào không chứa âm này?": "3つの単語に{sound}が含まれています。含まれていない単語はどれですか？",
+  "Bạn nghe thấy từ nào? Nghe từ có âm {sound}.": "どの単語が聞こえましたか？{sound}の音に注目してください。",
+  "Ba trong bốn từ chứa âm {sound}. Hãy chọn từ khác biệt.": "4つの単語のうち3つに{sound}が含まれます。異なる単語を選んでください。",
+};
+
 export function ipaText(locale: Locale, message: string, values: Record<string, string | number> = {}) {
-  const translated = locale === "vi" ? message : translations[message]?.[locale === "en" ? 0 : 1] ?? message;
+  const translated = locale === "vi" ? message : locale === "ja" ? japaneseTranslations[message] ?? translations[message]?.[0] ?? message : translations[message]?.[locale === "en" ? 0 : 1] ?? message;
   return translated.replace(/\{(\w+)\}/g, (token, key: string) => String(values[key] ?? token));
 }
 

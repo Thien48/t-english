@@ -1,19 +1,303 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-01",
+  "updated_at": "2026-11-04",
   "features": [
-    {"id":"UI-006","name":"Progress and exercise history visual consistency","description":"Approved incremental learning progress, streak, and exercise history presentation using shared green tokens without changing private data flows or behavior.","priority":"P1","status":"completed","dependencies":["UI-005","PROGRESS-003"],"acceptance_criteria":[{"id":"UI-006-AC1","description":"Progress, streak and exercise history headings, cards, statuses, meters and actions use readable shared tokens in light/dark themes while loading, error, empty, authentication and pagination behavior remain intact."},{"id":"UI-006-AC2","description":"The history page remains usable with keyboard and touch controls and has no horizontal overflow at mobile, tablet and desktop widths."}],"verification_requirements":[{"id":"UI-006-V1","description":"Focused progress/history unit and browser regressions, frontend lint, typecheck and build.","kind":"automated","required":true,"criteria":["UI-006-AC1","UI-006-AC2"]},{"id":"UI-006-V2","description":"Responsive light/dark account history page browser checks with visual review.","kind":"automated","required":true,"criteria":["UI-006-AC1","UI-006-AC2"]}],"verification_evidence":[{"requirement_id":"UI-006-V1","outcome":"pass","checked_at":"2026-11-01T04:20:38.000Z","revision":"f10979c589be816324b938df964b35d9b4a1dcf8","working_tree":"dirty","diff_fingerprint":"9e7da8439b18ea3e066bd99714c9aa2e53977c166f6018290379b6d2cb01225e","cwd":"FE","scope":"FE/src/features/progress/components/progress-panel.module.css, FE/tests/e2e/progress-composition.spec.ts; sorted path + NUL + bytes + NUL SHA-256","command":"npm test -- --run tests/unit/progress-panel.test.tsx tests/unit/exercise-history.test.tsx; npx playwright test tests/e2e/progress.spec.ts --reporter=line; npm run lint; npm run typecheck; npm run build","summary":"PASS 10 focused unit tests, 12 existing progress browser cases, frontend lint, typecheck and production build. Loading, failure, empty, 401, locale, keyboard resume/completion, progress saving and pagination regressions remain intact."},{"requirement_id":"UI-006-V2","outcome":"pass","checked_at":"2026-11-01T04:20:38.000Z","revision":"f10979c589be816324b938df964b35d9b4a1dcf8","working_tree":"dirty","diff_fingerprint":"9e7da8439b18ea3e066bd99714c9aa2e53977c166f6018290379b6d2cb01225e","cwd":"FE","scope":"Same UI-006 source/test scope; screenshot at 375px and 1440px; assertions at 375/768/1024/1440px","command":"npx playwright test tests/e2e/progress-composition.spec.ts --project=desktop --reporter=line","summary":"PASS 2 light/dark journeys; responsive account history headings, streak, progress, attempt history, 44px actions and no horizontal overflow across four widths. Reviewed mobile and desktop screenshots in both themes. Physical devices, screen readers and non-Chromium browsers not tested."}],"existing_implementation":[],"blocked_reason":null},
-    {"id":"UI-005","name":"IPA and Speaking visual consistency","description":"Approved incremental IPA and Speaking heading, lesson, control, and recorder composition using shared green tokens without changing learning behavior.","priority":"P1","status":"completed","dependencies":["UI-004"],"acceptance_criteria":[{"id":"UI-005-AC1","description":"IPA group tabs, sound cards, completion and primary actions use readable shared tokens in light and dark themes while audio, recording, quiz, and completion behavior remain intact."},{"id":"UI-005-AC2","description":"Speaking topic cards, guidance, recording panels and primary controls use shared tokens in light and dark themes while recording and lesson behavior remain intact."}],"verification_requirements":[{"id":"UI-005-V1","description":"Focused IPA/Speaking unit and existing browser regressions, frontend lint, typecheck and build.","kind":"automated","required":true,"criteria":["UI-005-AC1","UI-005-AC2"]},{"id":"UI-005-V2","description":"Responsive account/guest IPA and Speaking browser checks in light/dark themes.","kind":"automated","required":true,"criteria":["UI-005-AC1","UI-005-AC2"]}],"verification_evidence":[{"requirement_id":"UI-005-V1","outcome":"pass","checked_at":"2026-11-01T04:05:00.000Z","revision":"f10979c589be816324b938df964b35d9b4a1dcf8","working_tree":"dirty","diff_fingerprint":"c2a71b43b7c58762a73130b2ca99447c6d6f9ddb2efeb73524940c9a295737ff","cwd":"FE","scope":"FE/src/features/ipa/components/ipa-lab.module.css, FE/src/features/speaking/speaking-lab.module.css, FE/tests/e2e/ipa-speaking-composition.spec.ts; sorted path + NUL + bytes + NUL SHA-256","command":"npm test -- --run tests/unit/ipa-lab.test.tsx tests/unit/speaking-lab.test.tsx; npx playwright test tests/e2e/ipa-course.spec.ts tests/e2e/speaking.spec.ts --reporter=line; npm run lint; npm run typecheck; npm run build","summary":"PASS 24 focused component tests and 45 IPA/Speaking regression browser cases; full frontend lint, typecheck and production build pass. Learning, recording, audio, locale and protected-route behavior remain intact."},{"requirement_id":"UI-005-V2","outcome":"pass","checked_at":"2026-11-01T04:05:00.000Z","revision":"f10979c589be816324b938df964b35d9b4a1dcf8","working_tree":"dirty","diff_fingerprint":"c2a71b43b7c58762a73130b2ca99447c6d6f9ddb2efeb73524940c9a295737ff","cwd":"FE","scope":"Same UI-005 source/test scope; browser layout composition screenshots at 375px and 1440px, checks at 375/768/1024/1440px","command":"npx playwright test tests/e2e/ipa-speaking-composition.spec.ts --project=desktop --reporter=line","summary":"PASS 2 theme journeys covering account and guest IPA/Speaking at four widths with visible 44px primary controls and no horizontal overflow. Reviewed mobile light/dark IPA and guest Speaking, plus desktop dark Speaking screenshots. Screen readers, physical devices and non-Chromium engines not exercised."}],"existing_implementation":[],"blocked_reason":null},
-    {"id":"UI-004","name":"Reading and listening visual consistency","description":"Approved incremental lesson selection and reading/listening control composition using shared green tokens.","priority":"P1","status":"completed","dependencies":["UI-003"],"acceptance_criteria":[{"id":"UI-004-AC1","description":"Reading/listening headings, panels and primary actions share light/dark design tokens; lesson selection, media and answering behavior remain usable for guest and account."}],"verification_requirements":[{"id":"UI-004-V1","description":"Focused reading/listening tests, frontend lint/typecheck/build and responsive browser checks.","kind":"automated","required":true,"criteria":["UI-004-AC1"]}],"verification_evidence":[{"requirement_id":"UI-004-V1","outcome":"pass","checked_at":"2026-11-01T03:55:19.096Z","revision":"f10979c589be816324b938df964b35d9b4a1dcf8","working_tree":"dirty","diff_fingerprint":"c954f62b7b448ebcdbb918d9bd900de54707682cdf76f4a437d8b46c19d176d9","cwd":"FE","scope":"FE/src/features/listening/components/listening-practice.module.css, FE/src/features/reading/components/reading-practice.module.css, FE/tests/e2e/lesson-composition.spec.ts; sorted path + NUL + bytes + NUL SHA-256","command":"npm test -- --run tests/unit/reading-practice.test.tsx tests/unit/listening-practice.test.tsx tests/unit/listening-preview.test.tsx; npx playwright test tests/e2e/reading.spec.ts tests/e2e/listening.spec.ts --reporter=line; npx playwright test tests/e2e/lesson-composition.spec.ts --project=desktop --reporter=line; npm run lint; npm run typecheck; npm run build","summary":"PASS 15 focused units, 27 Reading/Listening browser regressions and final 2 composition journeys covering both features, account/guest, light/dark at 375/768/1024/1440px; no overflow and 44px start controls. Eight initial account mobile/desktop screenshots and two final Reading mobile screenshots inspected. Lint/typecheck/build pass. Physical devices, screen reader and other browser engines not exercised."}],"existing_implementation":[],"blocked_reason":null},
-    {"id":"UI-003","name":"Login and learning home composition","description":"Approved incremental login and dashboard typography, surfaces and action hierarchy using shared green tokens.","priority":"P1","status":"completed","dependencies":["UI-002"],"acceptance_criteria":[{"id":"UI-003-AC1","description":"Login and home use readable typography, restrained surfaces and clear primary/secondary actions in both themes without behavior changes."}],"verification_requirements":[{"id":"UI-003-V1","description":"Frontend lint/typecheck/build and relevant browser regression checks.","kind":"automated","required":true,"criteria":["UI-003-AC1"]}],"verification_evidence":[{"requirement_id":"UI-003-V1","outcome":"pass","checked_at":"2026-11-01T10:53:00+07:00","revision":"f10979c589be816324b938df964b35d9b4a1dcf8","working_tree":"dirty","diff_fingerprint":"ccfbf5577ae1213f3ad74289283c8b0d266a681c7eba57697d3e82000aa80a09","cwd":"FE","scope":"SHA-256 bytes of FE/src/app/globals.css; browser coverage in FE/tests/e2e/home-composition.spec.ts","command":"npx playwright test tests/e2e/auth.spec.ts tests/e2e/learning.spec.ts --reporter=line; npx playwright test tests/e2e/home-composition.spec.ts --project=desktop --reporter=line; npm run lint; npm run typecheck; npm run build","summary":"PASS 33 regression browser cases and 2 composition journeys covering login/home at 375/768/1024/1440px in light/dark with no overflow. Mobile home screenshots inspected. Lint/typecheck/build pass. Physical devices, screen reader, non-Chromium and comprehensive visual review not exercised."}],"existing_implementation":[],"blocked_reason":null},
     {
-      "id":"UI-002","name":"Accessible shared navigation and dictionary dialog","description":"Approved redesign scope 2: skip navigation, current-page semantics, native modal behavior and shared touch targets.","priority":"P1","status":"completed","dependencies":["UI-001"],
-      "acceptance_criteria":[{"id":"UI-002-AC1","description":"Localized skip link and current-page navigation support keyboard access for guest and account learning."},{"id":"UI-002-AC2","description":"Dictionary modal isolates background focus, restores focus/scroll, supports Escape and backdrop dismissal, and has readable light/dark controls with 44px touch targets."}],
-      "verification_requirements":[{"id":"UI-002-V1","description":"Focused component checks, lint, typecheck and build.","kind":"automated","required":true,"criteria":["UI-002-AC1","UI-002-AC2"]},{"id":"UI-002-V2","description":"Responsive account/guest browser interaction and light/dark modal checks.","kind":"automated","required":true,"criteria":["UI-002-AC1","UI-002-AC2"]}],
-      "verification_evidence":[
-        {"requirement_id":"UI-002-V1","outcome":"pass","checked_at":"2026-11-01T10:48:13+07:00","revision":"f10979c589be816324b938df964b35d9b4a1dcf8","working_tree":"dirty","diff_fingerprint":"50a964bbb9082cac024ae315b53f6480c94170e87358a33a755a8675e4f72c38","cwd":"FE","scope":"SHA-256 sorted path + NUL + bytes + NUL: FE/src/app/globals.css, FE/src/features/home/components/learning-shell.tsx, FE/src/features/vocabulary/components/floating-dictionary.tsx, FE/src/features/vocabulary/components/floating-dictionary.module.css, FE/tests/unit/floating-dictionary.test.tsx, FE/tests/e2e/floating-dictionary.spec.ts, FE/tests/e2e/shared-navigation-dialog.spec.ts","command":"npm test -- --run tests/unit/floating-dictionary.test.tsx tests/unit/learning-shell.test.tsx; npm run lint; npm run typecheck; npm run build","summary":"PASS 7 component tests and final full frontend lint/typecheck/build. jsdom lacks native dialog methods: unit fixture provides lifecycle methods, while real modality is verified in Chromium. Existing lookup/save/guest controls retained; no new dependency or backend change."},
-        {"requirement_id":"UI-002-V2","outcome":"pass","checked_at":"2026-11-01T10:48:13+07:00","revision":"f10979c589be816324b938df964b35d9b4a1dcf8","working_tree":"dirty","diff_fingerprint":"50a964bbb9082cac024ae315b53f6480c94170e87358a33a755a8675e4f72c38","cwd":"FE","scope":"Same seven files as UI-002-V1; native dialog/navigation browser evidence","command":"npx playwright test tests/e2e/shared-navigation-dialog.spec.ts --project=desktop --reporter=line; npx playwright test tests/e2e/floating-dictionary.spec.ts tests/e2e/account-menu-coordination.spec.ts --reporter=line","summary":"PASS final 8 native-modal cases across 375/768/1024/1440px and light/dark, each exercising home and guest: skip-link focus, aria-current, :modal, background focus rejection, Tab containment, 44px close target, Escape/backdrop dismissal, launcher focus restoration, scroll unlock and no overflow. PASS 18 existing localized dictionary/save/isolation/menu cases across three viewports with scoped axe checks. All eight final modal screenshots inspected. Physical touch/screen reader, WebKit and Firefox not exercised."}
-      ],"existing_implementation":[],"blocked_reason":null
+      "id": "UI-006",
+      "name": "Progress and exercise history visual consistency",
+      "description": "Approved incremental learning progress, streak, and exercise history presentation using shared green tokens without changing private data flows or behavior.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "UI-005",
+        "PROGRESS-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "UI-006-AC1",
+          "description": "Progress, streak and exercise history headings, cards, statuses, meters and actions use readable shared tokens in light/dark themes while loading, error, empty, authentication and pagination behavior remain intact."
+        },
+        {
+          "id": "UI-006-AC2",
+          "description": "The history page remains usable with keyboard and touch controls and has no horizontal overflow at mobile, tablet and desktop widths."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-006-V1",
+          "description": "Focused progress/history unit and browser regressions, frontend lint, typecheck and build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-006-AC1",
+            "UI-006-AC2"
+          ]
+        },
+        {
+          "id": "UI-006-V2",
+          "description": "Responsive light/dark account history page browser checks with visual review.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-006-AC1",
+            "UI-006-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "UI-006-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-01T04:20:38.000Z",
+          "revision": "f10979c589be816324b938df964b35d9b4a1dcf8",
+          "working_tree": "dirty",
+          "diff_fingerprint": "9e7da8439b18ea3e066bd99714c9aa2e53977c166f6018290379b6d2cb01225e",
+          "cwd": "FE",
+          "scope": "FE/src/features/progress/components/progress-panel.module.css, FE/tests/e2e/progress-composition.spec.ts; sorted path + NUL + bytes + NUL SHA-256",
+          "command": "npm test -- --run tests/unit/progress-panel.test.tsx tests/unit/exercise-history.test.tsx; npx playwright test tests/e2e/progress.spec.ts --reporter=line; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS 10 focused unit tests, 12 existing progress browser cases, frontend lint, typecheck and production build. Loading, failure, empty, 401, locale, keyboard resume/completion, progress saving and pagination regressions remain intact."
+        },
+        {
+          "requirement_id": "UI-006-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-01T04:20:38.000Z",
+          "revision": "f10979c589be816324b938df964b35d9b4a1dcf8",
+          "working_tree": "dirty",
+          "diff_fingerprint": "9e7da8439b18ea3e066bd99714c9aa2e53977c166f6018290379b6d2cb01225e",
+          "cwd": "FE",
+          "scope": "Same UI-006 source/test scope; screenshot at 375px and 1440px; assertions at 375/768/1024/1440px",
+          "command": "npx playwright test tests/e2e/progress-composition.spec.ts --project=desktop --reporter=line",
+          "summary": "PASS 2 light/dark journeys; responsive account history headings, streak, progress, attempt history, 44px actions and no horizontal overflow across four widths. Reviewed mobile and desktop screenshots in both themes. Physical devices, screen readers and non-Chromium browsers not tested."
+        }
+      ],
+      "existing_implementation": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "UI-005",
+      "name": "IPA and Speaking visual consistency",
+      "description": "Approved incremental IPA and Speaking heading, lesson, control, and recorder composition using shared green tokens without changing learning behavior.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "UI-004"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "UI-005-AC1",
+          "description": "IPA group tabs, sound cards, completion and primary actions use readable shared tokens in light and dark themes while audio, recording, quiz, and completion behavior remain intact."
+        },
+        {
+          "id": "UI-005-AC2",
+          "description": "Speaking topic cards, guidance, recording panels and primary controls use shared tokens in light and dark themes while recording and lesson behavior remain intact."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-005-V1",
+          "description": "Focused IPA/Speaking unit and existing browser regressions, frontend lint, typecheck and build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-005-AC1",
+            "UI-005-AC2"
+          ]
+        },
+        {
+          "id": "UI-005-V2",
+          "description": "Responsive account/guest IPA and Speaking browser checks in light/dark themes.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-005-AC1",
+            "UI-005-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "UI-005-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-01T04:05:00.000Z",
+          "revision": "f10979c589be816324b938df964b35d9b4a1dcf8",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c2a71b43b7c58762a73130b2ca99447c6d6f9ddb2efeb73524940c9a295737ff",
+          "cwd": "FE",
+          "scope": "FE/src/features/ipa/components/ipa-lab.module.css, FE/src/features/speaking/speaking-lab.module.css, FE/tests/e2e/ipa-speaking-composition.spec.ts; sorted path + NUL + bytes + NUL SHA-256",
+          "command": "npm test -- --run tests/unit/ipa-lab.test.tsx tests/unit/speaking-lab.test.tsx; npx playwright test tests/e2e/ipa-course.spec.ts tests/e2e/speaking.spec.ts --reporter=line; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS 24 focused component tests and 45 IPA/Speaking regression browser cases; full frontend lint, typecheck and production build pass. Learning, recording, audio, locale and protected-route behavior remain intact."
+        },
+        {
+          "requirement_id": "UI-005-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-01T04:05:00.000Z",
+          "revision": "f10979c589be816324b938df964b35d9b4a1dcf8",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c2a71b43b7c58762a73130b2ca99447c6d6f9ddb2efeb73524940c9a295737ff",
+          "cwd": "FE",
+          "scope": "Same UI-005 source/test scope; browser layout composition screenshots at 375px and 1440px, checks at 375/768/1024/1440px",
+          "command": "npx playwright test tests/e2e/ipa-speaking-composition.spec.ts --project=desktop --reporter=line",
+          "summary": "PASS 2 theme journeys covering account and guest IPA/Speaking at four widths with visible 44px primary controls and no horizontal overflow. Reviewed mobile light/dark IPA and guest Speaking, plus desktop dark Speaking screenshots. Screen readers, physical devices and non-Chromium engines not exercised."
+        }
+      ],
+      "existing_implementation": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "UI-004",
+      "name": "Reading and listening visual consistency",
+      "description": "Approved incremental lesson selection and reading/listening control composition using shared green tokens.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "UI-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "UI-004-AC1",
+          "description": "Reading/listening headings, panels and primary actions share light/dark design tokens; lesson selection, media and answering behavior remain usable for guest and account."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-004-V1",
+          "description": "Focused reading/listening tests, frontend lint/typecheck/build and responsive browser checks.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-004-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "UI-004-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-01T03:55:19.096Z",
+          "revision": "f10979c589be816324b938df964b35d9b4a1dcf8",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c954f62b7b448ebcdbb918d9bd900de54707682cdf76f4a437d8b46c19d176d9",
+          "cwd": "FE",
+          "scope": "FE/src/features/listening/components/listening-practice.module.css, FE/src/features/reading/components/reading-practice.module.css, FE/tests/e2e/lesson-composition.spec.ts; sorted path + NUL + bytes + NUL SHA-256",
+          "command": "npm test -- --run tests/unit/reading-practice.test.tsx tests/unit/listening-practice.test.tsx tests/unit/listening-preview.test.tsx; npx playwright test tests/e2e/reading.spec.ts tests/e2e/listening.spec.ts --reporter=line; npx playwright test tests/e2e/lesson-composition.spec.ts --project=desktop --reporter=line; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS 15 focused units, 27 Reading/Listening browser regressions and final 2 composition journeys covering both features, account/guest, light/dark at 375/768/1024/1440px; no overflow and 44px start controls. Eight initial account mobile/desktop screenshots and two final Reading mobile screenshots inspected. Lint/typecheck/build pass. Physical devices, screen reader and other browser engines not exercised."
+        }
+      ],
+      "existing_implementation": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "UI-003",
+      "name": "Login and learning home composition",
+      "description": "Approved incremental login and dashboard typography, surfaces and action hierarchy using shared green tokens.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "UI-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "UI-003-AC1",
+          "description": "Login and home use readable typography, restrained surfaces and clear primary/secondary actions in both themes without behavior changes."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-003-V1",
+          "description": "Frontend lint/typecheck/build and relevant browser regression checks.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-003-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "UI-003-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-01T10:53:00+07:00",
+          "revision": "f10979c589be816324b938df964b35d9b4a1dcf8",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ccfbf5577ae1213f3ad74289283c8b0d266a681c7eba57697d3e82000aa80a09",
+          "cwd": "FE",
+          "scope": "SHA-256 bytes of FE/src/app/globals.css; browser coverage in FE/tests/e2e/home-composition.spec.ts",
+          "command": "npx playwright test tests/e2e/auth.spec.ts tests/e2e/learning.spec.ts --reporter=line; npx playwright test tests/e2e/home-composition.spec.ts --project=desktop --reporter=line; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS 33 regression browser cases and 2 composition journeys covering login/home at 375/768/1024/1440px in light/dark with no overflow. Mobile home screenshots inspected. Lint/typecheck/build pass. Physical devices, screen reader, non-Chromium and comprehensive visual review not exercised."
+        }
+      ],
+      "existing_implementation": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "UI-002",
+      "name": "Accessible shared navigation and dictionary dialog",
+      "description": "Approved redesign scope 2: skip navigation, current-page semantics, native modal behavior and shared touch targets.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "UI-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "UI-002-AC1",
+          "description": "Localized skip link and current-page navigation support keyboard access for guest and account learning."
+        },
+        {
+          "id": "UI-002-AC2",
+          "description": "Dictionary modal isolates background focus, restores focus/scroll, supports Escape and backdrop dismissal, and has readable light/dark controls with 44px touch targets."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-002-V1",
+          "description": "Focused component checks, lint, typecheck and build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-002-AC1",
+            "UI-002-AC2"
+          ]
+        },
+        {
+          "id": "UI-002-V2",
+          "description": "Responsive account/guest browser interaction and light/dark modal checks.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-002-AC1",
+            "UI-002-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "UI-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-01T10:48:13+07:00",
+          "revision": "f10979c589be816324b938df964b35d9b4a1dcf8",
+          "working_tree": "dirty",
+          "diff_fingerprint": "50a964bbb9082cac024ae315b53f6480c94170e87358a33a755a8675e4f72c38",
+          "cwd": "FE",
+          "scope": "SHA-256 sorted path + NUL + bytes + NUL: FE/src/app/globals.css, FE/src/features/home/components/learning-shell.tsx, FE/src/features/vocabulary/components/floating-dictionary.tsx, FE/src/features/vocabulary/components/floating-dictionary.module.css, FE/tests/unit/floating-dictionary.test.tsx, FE/tests/e2e/floating-dictionary.spec.ts, FE/tests/e2e/shared-navigation-dialog.spec.ts",
+          "command": "npm test -- --run tests/unit/floating-dictionary.test.tsx tests/unit/learning-shell.test.tsx; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS 7 component tests and final full frontend lint/typecheck/build. jsdom lacks native dialog methods: unit fixture provides lifecycle methods, while real modality is verified in Chromium. Existing lookup/save/guest controls retained; no new dependency or backend change."
+        },
+        {
+          "requirement_id": "UI-002-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-01T10:48:13+07:00",
+          "revision": "f10979c589be816324b938df964b35d9b4a1dcf8",
+          "working_tree": "dirty",
+          "diff_fingerprint": "50a964bbb9082cac024ae315b53f6480c94170e87358a33a755a8675e4f72c38",
+          "cwd": "FE",
+          "scope": "Same seven files as UI-002-V1; native dialog/navigation browser evidence",
+          "command": "npx playwright test tests/e2e/shared-navigation-dialog.spec.ts --project=desktop --reporter=line; npx playwright test tests/e2e/floating-dictionary.spec.ts tests/e2e/account-menu-coordination.spec.ts --reporter=line",
+          "summary": "PASS final 8 native-modal cases across 375/768/1024/1440px and light/dark, each exercising home and guest: skip-link focus, aria-current, :modal, background focus rejection, Tab containment, 44px close target, Escape/backdrop dismissal, launcher focus restoration, scroll unlock and no overflow. PASS 18 existing localized dictionary/save/isolation/menu cases across three viewports with scoped axe checks. All eight final modal screenshots inspected. Physical touch/screen reader, WebKit and Firefox not exercised."
+        }
+      ],
+      "existing_implementation": [],
+      "blocked_reason": null
     },
     {
       "id": "UI-001",
@@ -21,18 +305,66 @@
       "description": "Approved redesign scope 1: semantic light/dark tokens and shared control interaction, preserving existing feature layouts.",
       "priority": "P1",
       "status": "completed",
-      "dependencies": ["FOUNDATION-001"],
+      "dependencies": [
+        "FOUNDATION-001"
+      ],
       "acceptance_criteria": [
-        {"id":"UI-001-AC1","description":"Provide reusable semantic colour, typography, spacing and control tokens with green light/dark themes and readable action foregrounds."},
-        {"id":"UI-001-AC2","description":"Shared controls retain keyboard focus, reduced motion and existing responsive navigation behavior without business logic changes."}
+        {
+          "id": "UI-001-AC1",
+          "description": "Provide reusable semantic colour, typography, spacing and control tokens with green light/dark themes and readable action foregrounds."
+        },
+        {
+          "id": "UI-001-AC2",
+          "description": "Shared controls retain keyboard focus, reduced motion and existing responsive navigation behavior without business logic changes."
+        }
       ],
       "verification_requirements": [
-        {"id":"UI-001-V1","description":"Focused preference/navigation checks, frontend lint, typecheck and build.","kind":"automated","required":true,"criteria":["UI-001-AC1","UI-001-AC2"]},
-        {"id":"UI-001-V2","description":"Responsive light/dark shared navigation browser checks and visual review.","kind":"automated","required":true,"criteria":["UI-001-AC1","UI-001-AC2"]}
+        {
+          "id": "UI-001-V1",
+          "description": "Focused preference/navigation checks, frontend lint, typecheck and build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-001-AC1",
+            "UI-001-AC2"
+          ]
+        },
+        {
+          "id": "UI-001-V2",
+          "description": "Responsive light/dark shared navigation browser checks and visual review.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-001-AC1",
+            "UI-001-AC2"
+          ]
+        }
       ],
       "verification_evidence": [
-        {"requirement_id":"UI-001-V1","outcome":"pass","checked_at":"2026-11-01T10:40:00+07:00","revision":"f10979c589be816324b938df964b35d9b4a1dcf8","working_tree":"dirty","diff_fingerprint":"c21719393141f50da06bfa54bce02096d9ddf07083c03dcb18e88393a2a0d965","cwd":"FE","scope":"FE/src/app/design-tokens.css, FE/src/app/globals.css, FE/src/features/vocabulary/components/floating-dictionary.tsx, FE/tests/e2e/design-foundation.spec.ts; sorted path + NUL + bytes + NUL SHA-256","command":"npm test -- --run tests/unit/preferences.test.tsx tests/unit/learning-shell.test.tsx; npm run lint; npm run typecheck; npm run build","summary":"PASS 4 focused units, full ESLint, typecheck and production build. Shared tokens, action foreground, focus and reduced motion use CSS without additional client state/dependencies."},
-        {"requirement_id":"UI-001-V2","outcome":"pass","checked_at":"2026-11-01T10:40:00+07:00","revision":"f10979c589be816324b938df964b35d9b4a1dcf8","working_tree":"dirty","diff_fingerprint":"c21719393141f50da06bfa54bce02096d9ddf07083c03dcb18e88393a2a0d965","cwd":"FE","scope":"Shared foundation and navigation; same source/test scope as UI-001-V1","command":"npx playwright test tests/e2e/account-menu-coordination.spec.ts tests/e2e/guest-mobile-menu.spec.ts --reporter=line; npx playwright test tests/e2e/design-foundation.spec.ts --project=desktop --reporter=line","summary":"PASS 21 navigation cases plus final 8 light/dark checks at 375/768/1024/1440px: action contrast >=4.5:1, visible focus and no overflow. Initial selector ambiguity corrected. Reviewed eight initial screenshots and final dark 375/1440 after guest/launcher contrast correction. Physical devices, screen reader and non-Chromium not checked. Page redesign remains next scope."}
+        {
+          "requirement_id": "UI-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-01T10:40:00+07:00",
+          "revision": "f10979c589be816324b938df964b35d9b4a1dcf8",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c21719393141f50da06bfa54bce02096d9ddf07083c03dcb18e88393a2a0d965",
+          "cwd": "FE",
+          "scope": "FE/src/app/design-tokens.css, FE/src/app/globals.css, FE/src/features/vocabulary/components/floating-dictionary.tsx, FE/tests/e2e/design-foundation.spec.ts; sorted path + NUL + bytes + NUL SHA-256",
+          "command": "npm test -- --run tests/unit/preferences.test.tsx tests/unit/learning-shell.test.tsx; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS 4 focused units, full ESLint, typecheck and production build. Shared tokens, action foreground, focus and reduced motion use CSS without additional client state/dependencies."
+        },
+        {
+          "requirement_id": "UI-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-01T10:40:00+07:00",
+          "revision": "f10979c589be816324b938df964b35d9b4a1dcf8",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c21719393141f50da06bfa54bce02096d9ddf07083c03dcb18e88393a2a0d965",
+          "cwd": "FE",
+          "scope": "Shared foundation and navigation; same source/test scope as UI-001-V1",
+          "command": "npx playwright test tests/e2e/account-menu-coordination.spec.ts tests/e2e/guest-mobile-menu.spec.ts --reporter=line; npx playwright test tests/e2e/design-foundation.spec.ts --project=desktop --reporter=line",
+          "summary": "PASS 21 navigation cases plus final 8 light/dark checks at 375/768/1024/1440px: action contrast >=4.5:1, visible focus and no overflow. Initial selector ambiguity corrected. Reviewed eight initial screenshots and final dark 375/1440 after guest/launcher contrast correction. Physical devices, screen reader and non-Chromium not checked. Page redesign remains next scope."
+        }
       ],
       "existing_implementation": [],
       "blocked_reason": null
@@ -2577,7 +2909,7 @@
       "acceptance_criteria": [
         {
           "id": "IPA-007-AC1",
-          "description": "Cards show a read-only Todo/Done badge and a clearly labelled completion/uncompletion action; Guide and listening share a compact secondary row across screen sizes."
+          "description": "Cards show a read-only Todo/Done badge with an accessible check-icon completion toggle beside it; the toggle supports complete/incomplete, while Guide and listening share a compact secondary row across screen sizes."
         },
         {
           "id": "IPA-007-AC2",
@@ -2654,6 +2986,30 @@
           "outcome": "pass",
           "command": "./node_modules/.bin/playwright test tests/e2e/ipa-localization.spec.ts tests/e2e/ipa-completion.spec.ts --reporter=line",
           "summary": "PASS 12 browser cases across desktop/tablet/mobile. Badge is read-only and shows Todo→Done→Todo; footer action has visible full text, >=44px target and preserved 0/12→1/12→0/12 count/account persistence/error recovery. Locale/popup/quiz flows and scoped A/AA pass in light/dark. Desktop dark screenshot visually inspected. Physical devices/WebKit/screen reader not exercised."
+        },
+        {
+          "checked_at": "2026-11-03T23:00:12+07:00",
+          "revision": "ac671d44fb46878e91f1bd94a218f0f90189dd64",
+          "working_tree": "dirty",
+          "diff_fingerprint": "3df7bd43aa09146fff8077b2c008e0fee63dc2f1dd517f0a12a361948c926658",
+          "cwd": "FE",
+          "scope": "SHA-256 sorted path + NUL + bytes + NUL: FE/src/features/ipa/components/ipa-lab.module.css, FE/src/features/ipa/components/ipa-lab.tsx, FE/tests/e2e/ipa-localization.spec.ts, FE/tests/unit/ipa-localization.test.tsx",
+          "outcome": "pass",
+          "requirement_id": "IPA-007-V1",
+          "command": "npm test -- --run tests/unit/ipa-lab.test.tsx tests/unit/ipa-completions.test.tsx tests/unit/ipa-localization.test.tsx; npm test -- --run tests/unit/guest-learning.test.tsx; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS 26 focused unit tests, ESLint, strict typecheck and production build. The check-icon action has localized accessible complete/uncomplete labels, remains 44px, keeps the Todo/Done badge read-only, and guest restrictions remain intact."
+        },
+        {
+          "checked_at": "2026-11-03T23:00:12+07:00",
+          "revision": "ac671d44fb46878e91f1bd94a218f0f90189dd64",
+          "working_tree": "dirty",
+          "diff_fingerprint": "3df7bd43aa09146fff8077b2c008e0fee63dc2f1dd517f0a12a361948c926658",
+          "cwd": "FE",
+          "scope": "SHA-256 sorted path + NUL + bytes + NUL: FE/src/features/ipa/components/ipa-lab.module.css, FE/src/features/ipa/components/ipa-lab.tsx, FE/tests/e2e/ipa-localization.spec.ts, FE/tests/unit/ipa-localization.test.tsx",
+          "outcome": "pass",
+          "requirement_id": "IPA-007-V2",
+          "command": "npx playwright test tests/e2e/ipa-localization.spec.ts tests/e2e/ipa-completion.spec.ts --reporter=line",
+          "summary": "PASS 12 responsive Chromium cases on desktop/tablet/mobile in light/dark. Complete/incomplete transitions, counts, account synchronization, error recovery, localization and 44px icon control pass; reviewed mobile screenshots in both themes."
         }
       ],
       "existing_implementation": [],
@@ -5094,6 +5450,215 @@
         }
       ],
       "blocked_reason": null
+    },
+    {
+      "id": "PREF-002",
+      "name": "Japanese interface and text size control",
+      "description": "Add Japanese as a browser-persisted interface locale and add a compact S/M/L global text size control beside theme preferences; refine the IPA completion icon to match the reference while preserving its hit target and reversible status behavior.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "PREF-001",
+        "IPA-007"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "PREF-002-AC1",
+          "description": "The shared language picker supports Japanese in authenticated and guest views. Japanese interface copy is available across shared and learning screens; original English lesson and IPA source content remains unchanged. No French locale is introduced or advertised."
+        },
+        {
+          "id": "PREF-002-AC2",
+          "description": "Desktop retains direct locale and S/M/L controls; mobile combines locale and text size behind one settings icon with native selects while keeping theme separate. M is the standard size, S is 4px smaller, and L is exactly 8px larger, applied consistently across pages and persisted in the current browser without changing layout dimensions."
+        },
+        {
+          "id": "PREF-002-AC3",
+          "description": "The IPA completion control has a smaller visual check button beside Todo while retaining an accessible 44px hit area and the existing complete/incomplete toggle."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "PREF-002-V1",
+          "description": "Run focused preference/IPA units, lint, strict typecheck, and optimized production build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PREF-002-AC1",
+            "PREF-002-AC2",
+            "PREF-002-AC3"
+          ]
+        },
+        {
+          "id": "PREF-002-V2",
+          "description": "Run targeted browser checks for Japanese selection and persistence, S/M/L persistence, responsive layout, light/dark rendering, and IPA completion toggle at supported viewports.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PREF-002-AC1",
+            "PREF-002-AC2",
+            "PREF-002-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "PREF-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-03T23:29:35+07:00",
+          "revision": "ac671d44fb46878e91f1bd94a218f0f90189dd64",
+          "working_tree": "dirty",
+          "diff_fingerprint": "37dd7ff3853c3a6dba62b08b652597c4b5b9db60f9930aefc18352cee9155eac",
+          "cwd": "FE",
+          "scope": "Japanese UI, text-size preference, and IPA completion control implementation; SHA-256 over all current modified/untracked FE files, sorted relative path + NUL + bytes + NUL, including FE/src/components/text-size-provider.tsx and FE/tests/e2e/preferences-japanese-size.spec.ts.",
+          "command": "npm.cmd test -- --run tests/unit/preferences.test.tsx tests/unit/learning-shell.test.tsx tests/unit/guest-mobile-menu.test.tsx tests/unit/ipa-localization.test.tsx; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS 11/11 focused unit tests, ESLint, strict TypeScript check, and optimized Next.js production build. Checks cover Japanese picker persistence, S/M/L state, Japanese IPA labels, and reversible IPA completion control behavior."
+        },
+        {
+          "requirement_id": "PREF-002-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-03T23:29:35+07:00",
+          "revision": "ac671d44fb46878e91f1bd94a218f0f90189dd64",
+          "working_tree": "dirty",
+          "diff_fingerprint": "37dd7ff3853c3a6dba62b08b652597c4b5b9db60f9930aefc18352cee9155eac",
+          "cwd": "FE",
+          "scope": "Guest and account preference journeys plus IPA completion/localization regressions across Chromium desktop, tablet, and mobile; reviewed mobile Japanese large-text dark-theme screenshot. Same all-FE modified/untracked file fingerprint as PREF-002-V1.",
+          "command": "npm.cmd run test:e2e -- tests/e2e/preferences-japanese-size.spec.ts tests/e2e/ipa-localization.spec.ts",
+          "summary": "PASS 9/9 browser cases across desktop/tablet/mobile. Japanese persists in guest and account headers; S/M/L persists across reload/navigation; light/dark switching and overflow checks pass. IPA completion retains its 44px target and complete/incomplete toggle in light/dark. Mobile Japanese screenshot visually reviewed."
+        },
+        {
+          "requirement_id": "PREF-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-03T23:40:17+07:00",
+          "revision": "ac671d44fb46878e91f1bd94a218f0f90189dd64",
+          "working_tree": "dirty",
+          "diff_fingerprint": "8f670a246e29ca0ccc9a259840356e0074e7634958532a5b26a4773855615079",
+          "cwd": "FE",
+          "scope": "Font-only S/M/L implementation and PREF-002 UI; fingerprint covers all 63 current modified/untracked FE files, sorted relative path + NUL + bytes + NUL.",
+          "command": "npm.cmd test; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS all 166 frontend unit tests, ESLint, strict TypeScript check, and optimized Next.js production build."
+        },
+        {
+          "requirement_id": "PREF-002-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-03T23:40:17+07:00",
+          "revision": "ac671d44fb46878e91f1bd94a218f0f90189dd64",
+          "working_tree": "dirty",
+          "diff_fingerprint": "8f670a246e29ca0ccc9a259840356e0074e7634958532a5b26a4773855615079",
+          "cwd": "FE",
+          "scope": "Guest/account Japanese preference and IPA journeys across desktop/tablet/mobile; font-computed-size and card-width assertions plus visually reviewed mobile dark screenshot. Same all-FE fingerprint as PREF-002-V1.",
+          "command": "npm.cmd run test:e2e -- tests/e2e/preferences-japanese-size.spec.ts tests/e2e/ipa-localization.spec.ts",
+          "summary": "PASS 9/9 Chromium browser cases. Computed text is smaller in S and larger in L while card width stays fixed. Japanese and S/M/L persist across guest/account navigation and reload, light/dark and overflow checks pass, and IPA completion remains reversible with a 44px target."
+        },
+        {
+          "requirement_id": "PREF-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-03T23:59:44+07:00",
+          "revision": "ac671d44fb46878e91f1bd94a218f0f90189dd64",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b1de7d0ea779bd19cea9c723ba618732f2b799cac111a893d449738ae2698b51",
+          "cwd": "FE",
+          "scope": "PREF-002 responsive preferences and existing Japanese/IPA regressions; SHA-256 across all 67 modified/untracked FE files sorted relative path + NUL + bytes + NUL.",
+          "command": "npm.cmd test -- --testTimeout=15000; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS 167/167 frontend unit tests, ESLint, strict TypeScript check and optimized Next.js build. The initial full test run had one unrelated IPA quiz-engine timeout under concurrent checks; that test passed in isolation and the full suite passed with a 15-second test timeout."
+        },
+        {
+          "requirement_id": "PREF-002-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-03T23:59:44+07:00",
+          "revision": "ac671d44fb46878e91f1bd94a218f0f90189dd64",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b1de7d0ea779bd19cea9c723ba618732f2b799cac111a893d449738ae2698b51",
+          "cwd": "FE",
+          "scope": "Guest/account responsive preferences, text-only S/M/L sizing, and IPA localization across Chromium desktop/tablet/mobile; exact computed font deltas, fixed card width, theme, persistence and overflow checked; mobile settings screenshot reviewed. Same all-FE fingerprint as PREF-002-V1.",
+          "command": "npm.cmd run test:e2e -- tests/e2e/preferences-japanese-size.spec.ts tests/e2e/guest-mobile-menu.spec.ts tests/e2e/account-menu-coordination.spec.ts tests/e2e/ipa-localization.spec.ts tests/e2e/learning.spec.ts",
+          "summary": "PASS 42/42 Chromium browser cases across desktop, tablet and mobile. Japanese, native mobile language/size selects, separate theme control, S −4px/M baseline/L +8px persistence, fixed layout width, guest/account menus, light/dark states, keyboard/axe checks and IPA localization/completion regressions pass. Mobile settings screenshot visually reviewed."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/components/preferences.tsx",
+          "observation": "Shared application and guest headers render the locale and theme controls."
+        },
+        {
+          "path": "FE/src/features/ipa/components/ipa-lab.module.css",
+          "observation": "Completion control supports reversible completion with an existing large interaction target."
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "IPA-008",
+      "name": "Responsive IPA learning cards",
+      "description": "Authorized responsive visual redesign with accessible sample and example playback using existing APIs.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "IPA-007"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "IPA-008-AC1",
+          "description": "Minimal green cards across 320–1440px and both themes; accessible controls, no clipping; existing learning actions/completion/localization preserved."
+        },
+        {
+          "id": "IPA-008-AC2",
+          "description": "Sample and word speech reuse browser synthesis with pause/resume, completion/error feedback and cleanup; honest existing progress and spelling data fallbacks."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "IPA-008-V1",
+          "description": "Affected unit tests, lint, typecheck and production build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "IPA-008-AC1",
+            "IPA-008-AC2"
+          ]
+        },
+        {
+          "id": "IPA-008-V2",
+          "description": "Six requested widths in both themes, layout/touch targets/axe, existing interaction journeys and screenshot inspection.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "IPA-008-AC1",
+            "IPA-008-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-04T12:22:23.029Z",
+          "revision": "ac671d44fb46878e91f1bd94a218f0f90189dd64",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c6b49d0d169b9c3506f1caf5a3f3eb5b52cd468db763fb9d3c0746a071b0bc18",
+          "cwd": "FE",
+          "scope": "SHA-256 sorted path + NUL + full file bytes + NUL (including pre-existing edits): FE/src/features/ipa/components/ipa-lab.module.css, FE/src/features/ipa/components/ipa-lab.tsx, FE/src/i18n/ipa.ts, FE/tests/e2e/ipa-card-layout.spec.ts, FE/tests/e2e/ipa-localization.spec.ts, FE/tests/unit/guest-learning.test.tsx, FE/tests/unit/ipa-card-audio.test.tsx, FE/tests/unit/ipa-lab.test.tsx",
+          "requirement_id": "IPA-008-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/ipa-card-audio.test.tsx tests/unit/ipa-localization.test.tsx tests/unit/ipa-lab.test.tsx tests/unit/ipa-completions.test.tsx; npm.cmd test -- --maxWorkers=2; npm.cmd test -- --run tests/unit/guest-learning.test.tsx; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS final focused 21 tests, lint, typecheck and normal production build. Broad unit run: 167/168 passed; only guest test used obsolete Todo label, updated to current incomplete label and all 7 guest tests passed on focused rerun. Initial pre-change guide-absence assertion was stale; updated for authorized visible guidance. Mock cleanup ordering fixed; transient timeouts during concurrent browser execution cleared in isolated targeted run. Speech tests cover no autoplay, pause/resume, words, stale callback, end/error, navigation and unmount cleanup."
+        },
+        {
+          "checked_at": "2026-11-04T12:22:23.029Z",
+          "revision": "ac671d44fb46878e91f1bd94a218f0f90189dd64",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c6b49d0d169b9c3506f1caf5a3f3eb5b52cd468db763fb9d3c0746a071b0bc18",
+          "cwd": "FE",
+          "scope": "SHA-256 sorted path + NUL + full file bytes + NUL (including pre-existing edits): FE/src/features/ipa/components/ipa-lab.module.css, FE/src/features/ipa/components/ipa-lab.tsx, FE/src/i18n/ipa.ts, FE/tests/e2e/ipa-card-layout.spec.ts, FE/tests/e2e/ipa-localization.spec.ts, FE/tests/unit/guest-learning.test.tsx, FE/tests/unit/ipa-card-audio.test.tsx, FE/tests/unit/ipa-lab.test.tsx",
+          "requirement_id": "IPA-008-V2",
+          "outcome": "pass",
+          "command": "npx.cmd playwright test tests/e2e/ipa-card-layout.spec.ts tests/e2e/ipa-localization.spec.ts tests/e2e/ipa-completion.spec.ts tests/e2e/ipa-media.spec.ts tests/e2e/ipa-quiz.spec.ts --reporter=line; npx.cmd playwright test tests/e2e/ipa-card-layout.spec.ts --project=desktop --reporter=line",
+          "summary": "PASS 42 distinct Chromium cases; 24 duplicate matrix cases intentionally skipped on tablet/mobile projects because explicit widths already run on desktop project. Final symbol wrapping fix verified with all 12 layout cases rerun. Widths 320/375/430/768/1024/1440, light/dark, M/L: card target dimensions >=44px, no card clipping or control overlap, no document overflow, scoped axe AA. Existing complete/uncomplete/reload/errors, locale switches, guide/video/recording and quiz journeys pass. Agent inspected screenshots at all six widths and both themes and final desktop symbol correction. Physical audio quality, real device touch, Safari and human screen readers not exercised. Existing binary completion data retained (no fabricated in-progress); example chips omit phoneme highlighting because catalog lacks spelling ranges."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/ipa/components/ipa-lab.tsx",
+          "observation": "Existing completion API, speech synthesis, guide diagram, video/practice/quiz flows retained."
+        }
+      ]
     }
   ]
 }

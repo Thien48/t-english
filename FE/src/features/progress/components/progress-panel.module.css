@@ -9,7 +9,7 @@
 
 .heading h1 {
   margin: 6px 0 8px;
-  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-size: calc((clamp(1.6rem, 4vw, 2rem)) + var(--font-size-offset, 0px));
 }
 
 .heading > p:last-child,
@@ -38,7 +38,7 @@
 
 .streakCard h2 {
   margin: 5px 0 0;
-  font-size: 1.1rem;
+  font-size: calc((1.1rem) + var(--font-size-offset, 0px));
 }
 
 .streakStats {
@@ -61,7 +61,7 @@
 .streakStats dt,
 .streakTimezone {
   color: var(--muted);
-  font-size: .8rem;
+  font-size: calc((.8rem) + var(--font-size-offset, 0px));
 }
 
 .streakStats dd {
@@ -70,13 +70,13 @@
   gap: 6px;
   margin: 0;
   color: var(--accent);
-  font-size: 1.65rem;
+  font-size: calc((1.65rem) + var(--font-size-offset, 0px));
   font-weight: 750;
 }
 
 .streakStats dd span {
   color: var(--muted);
-  font-size: .75rem;
+  font-size: calc((.75rem) + var(--font-size-offset, 0px));
   font-weight: 500;
 }
 
@@ -123,7 +123,7 @@
 
 .cardHeader h2 {
   margin: 5px 0 0;
-  font-size: 1.1rem;
+  font-size: calc((1.1rem) + var(--font-size-offset, 0px));
   overflow-wrap: anywhere;
 }
 
@@ -133,7 +133,7 @@
   border-radius: 99px;
   background: var(--soft);
   color: var(--accent);
-  font-size: .75rem;
+  font-size: calc((.75rem) + var(--font-size-offset, 0px));
   font-weight: 700;
 }
 
@@ -155,7 +155,7 @@
   align-items: center;
   margin-bottom: 7px;
   color: var(--muted);
-  font-size: .8rem;
+  font-size: calc((.8rem) + var(--font-size-offset, 0px));
 }
 
 .meterLabel strong {
@@ -200,7 +200,7 @@
   border-radius: 8px;
   color: var(--accent);
   font: inherit;
-  font-size: .82rem;
+  font-size: calc((.82rem) + var(--font-size-offset, 0px));
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
@@ -234,7 +234,7 @@
   border-radius: 9px;
   background: var(--soft);
   color: var(--text);
-  font-size: .86rem;
+  font-size: calc((.86rem) + var(--font-size-offset, 0px));
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -254,7 +254,7 @@
 }
 
 .history > h2 { margin-bottom: 16px; }
-.history time { display: block; margin-top: 12px; color: var(--muted); font-size: .8rem; }
+.history time { display: block; margin-top: 12px; color: var(--muted); font-size: calc((.8rem) + var(--font-size-offset, 0px)); }
 .score { flex: none; color: var(--accent); }
 .pagination { display: flex; justify-content: flex-end; gap: 9px; margin-top: 16px; }
 
@@ -287,14 +287,14 @@
 
 .heading h1 {
   margin: var(--space-2) 0 var(--space-3);
-  font-size: var(--text-title);
+  font-size: calc((var(--text-title)) + var(--font-size-offset, 0px));
   line-height: 1.2;
   letter-spacing: -.03em;
   text-wrap: balance;
 }
 
 .heading > p:last-child {
-  font-size: var(--text-body);
+  font-size: calc((var(--text-body)) + var(--font-size-offset, 0px));
 }
 
 .message {
@@ -311,7 +311,7 @@
 }
 
 .streakCard h2 {
-  font-size: 1.2rem;
+  font-size: calc((1.2rem) + var(--font-size-offset, 0px));
   line-height: 1.35;
 }
 
@@ -331,7 +331,7 @@
 
 .streakStats dd {
   color: var(--accent);
-  font-size: 1.5rem;
+  font-size: calc((1.5rem) + var(--font-size-offset, 0px));
 }
 
 .streakTimezone,
@@ -361,7 +361,7 @@
 
 .cardHeader h2,
 .history .cardHeader h3 {
-  font-size: 1.1rem;
+  font-size: calc((1.1rem) + var(--font-size-offset, 0px));
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -391,7 +391,7 @@
 }
 
 .meterLabel {
-  font-size: var(--text-sm);
+  font-size: calc((var(--text-sm)) + var(--font-size-offset, 0px));
 }
 
 .meterLabel strong,
@@ -413,7 +413,7 @@
   min-height: var(--control-height);
   padding: 9px 14px;
   border-radius: var(--radius-control);
-  font-size: var(--text-sm);
+  font-size: calc((var(--text-sm)) + var(--font-size-offset, 0px));
   transition: background-color .15s ease, border-color .15s ease;
 }
 
@@ -459,7 +459,7 @@
 
 .history > h2 {
   margin-bottom: var(--space-4);
-  font-size: 1.3rem;
+  font-size: calc((1.3rem) + var(--font-size-offset, 0px));
   line-height: 1.35;
 }
 
@@ -469,7 +469,7 @@
 
 .history time {
   margin-top: var(--space-3);
-  font-size: var(--text-sm);
+  font-size: calc((var(--text-sm)) + var(--font-size-offset, 0px));
 }
 
 .score {

@@ -11,4 +11,8 @@ export const wordReviewCopy = {
     open: "Practicar con tarjetas", title: "Práctica de vocabulario", close: "Cerrar práctica de palabras", scope: "Practica las palabras cargadas de tu cuaderno. Carga más antes de abrir para incluirlas.",
     session: "La práctica dura solo esta sesión; no se guardan resultados ni días de racha.", prompt: "¿Recuerdas el significado?", reveal: "Ver significado", again: "Repasar otra vez", known: "La recuerdo", progress: "Recordadas", remaining: "Pendientes", total: "palabras", complete: "¡Terminaste esta ronda!", summary: "Marcaste todas las palabras de esta ronda como recordadas.", restart: "Empezar de nuevo", empty: "Aún no hay palabras para practicar.", fallback: "No hay significado en este idioma; se muestra uno guardado en otro idioma.",
   },
+  ja: {
+    open: "フラッシュカードで復習", title: "語彙の復習", close: "復習を閉じる", scope: "ノートブックに読み込まれた単語を復習します。先に単語を追加すると、より多く練習できます。",
+    session: "この練習は現在のセッションのみです。結果や連続学習日数は保存されません。", prompt: "この単語の意味を覚えていますか？", reveal: "意味を見る", again: "もう一度復習", known: "覚えた", progress: "記憶済み", remaining: "残り", total: "語", complete: "今回の復習が完了しました！", summary: "今回の単語をすべて覚えたと記録しました。", restart: "最初から復習", empty: "復習する単語はありません。", fallback: "この言語の意味がないため、別の言語で保存された意味を表示しています。",
+  },
 };

@@ -4,13 +4,14 @@ import { useGuest } from "@/features/guest/guest-context";
 import { guestCopy } from "@/i18n/guest";
 import { useIpaText } from "@/i18n/use-ipa-text";
 
-import { useMemo, useState } from "react";
-import { BookOpen, Brain, Check, Circle, Mic2, Play, Volume2 } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { BookOpen, Brain, Check, Mic2, Pause, Play, Volume2 } from "lucide-react";
 import { ipaContrastBySoundKey, ipaLessonGroups, type IpaGroupSlug, type IpaLessonGroup, type IpaLesson } from "../lab-catalog";
 import type { IpaQuizScope } from "../quiz";
 import { IpaQuiz } from "./ipa-quiz";
 import { IpaVideoModal } from "./ipa-video-modal";
-import { IpaGuideModal } from "./ipa-guide-modal";
+import { IpaGuideModal, TongueDiagram } from "./ipa-guide-modal";
+import { ipaArticulation } from "../articulation";
 import Link from "next/link";
 import styles from "./ipa-lab.module.css";
 import { useLocale } from "@/i18n/locale-provider";
@@ -24,6 +25,15 @@ export function IpaLab() {
   const { completed, status: completionStatus, savingKey, saveError, toggle, reload } = useIpaCompletions();
   const [practiceLesson, setPracticeLesson] = useState<IpaLesson>();
   const [audioUnavailable, setAudioUnavailable] = useState(false);
+  const [playback, setPlayback] = useState<{ id: string; paused: boolean }>();
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  useEffect(() => () => {
+    if (utteranceRef.current) {
+      utteranceRef.current.onend = null;
+      utteranceRef.current.onerror = null;
+      window.speechSynthesis.cancel();
+    }
+  }, []);
   const [guideLesson, setGuideLesson] = useState<IpaLesson>();
   const [videoLesson, setVideoLesson] = useState<IpaLesson>();
   const [quizScope, setQuizScope] = useState<IpaQuizScope>();
@@ -41,32 +51,67 @@ export function IpaLab() {
   }
 
   function selectGroup(slug: IpaGroupSlug) {
+    stopAudio();
     setActiveGroup(slug);
     setPracticeLesson(undefined);
   }
 
   function lessonKey(sound: IpaLesson) { return sound.key; }
 
-  function speak(sound: IpaLesson) {
+  function stopAudio() {
+    if (utteranceRef.current) {
+      utteranceRef.current.onend = null;
+      utteranceRef.current.onerror = null;
+      utteranceRef.current = null;
+      window.speechSynthesis.cancel();
+    }
+    setPlayback(undefined);
+  }
+
+  function speak(sound: IpaLesson, word?: string) {
     if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
       setAudioUnavailable(true);
       return;
     }
     setAudioUnavailable(false);
+    const id = word ? sound.key + ":" + word : sound.key;
+    if (playback?.id === id) {
+      if (playback.paused) window.speechSynthesis.resume();
+      else window.speechSynthesis.pause();
+      setPlayback({ id, paused: !playback.paused });
+      return;
+    }
+    stopAudio();
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(sound.examples.join(", "));
+    const utterance = new SpeechSynthesisUtterance(word ?? sound.examples.join(", "));
     utterance.lang = "en-GB";
     utterance.rate = 0.68;
     utterance.volume = 1;
-    window.speechSynthesis.speak(utterance);
+    utteranceRef.current = utterance;
+    const finish = () => {
+      if (utteranceRef.current !== utterance) return;
+      utteranceRef.current = null;
+      setPlayback(undefined);
+    };
+    utterance.onend = finish;
+    utterance.onerror = event => {
+      if (utteranceRef.current !== utterance) return;
+      finish();
+      if (event.error !== "canceled" && event.error !== "interrupted") setAudioUnavailable(true);
+    };
+    setPlayback({ id, paused: false });
+    try { window.speechSynthesis.speak(utterance); }
+    catch { finish(); setAudioUnavailable(true); }
   }
 
   const startPractice = () => {
+    stopAudio();
     const firstIncomplete = group.lessons.find(sound => !completed?.has(lessonKey(sound))) ?? group.lessons[0];
     setPracticeLesson(firstIncomplete);
   };
 
   function startQuiz(scope: IpaQuizScope) {
+    stopAudio();
     setQuizReturnGroup(activeGroup);
     setQuizScope(scope);
   }
@@ -77,7 +122,7 @@ export function IpaLab() {
 
   if (quizScope) return <IpaQuiz scope={quizScope} returnGroup={quizReturnGroup} onExit={returnGroup => { setActiveGroup(returnGroup); setQuizScope(undefined); }} />;
 
-  return <section className={`ipa-course ${styles.lab}`} lang={locale} aria-labelledby="ipa-course-title">
+  return <section className={`ipa-course ${styles.lab}`} lang={locale} aria-labelledby="ipa-course-title" data-completion-saving={savingKey !== null}>
     <header className="ipa-course-header">
       <div><p className="eyebrow">{text("PHÁT ÂM TIẾNG ANH")}</p><h1 id="ipa-course-title">IPA Pronunciation Lab</h1><p>{text("Học và luyện tập 44 âm tiếng Anh theo từng nhóm.")}</p></div>
       <button className="ipa-primary-action" type="button" onClick={() => startQuiz("all")}><Brain size={18} />{text("Làm bài quiz")}</button>
@@ -107,28 +152,38 @@ export function IpaLab() {
       {group.lessons.map((sound, index) => {
         const key = lessonKey(sound);
         const isDone = completed?.has(key) ?? false;
+        const playing = playback?.id === key && !playback.paused;
+        const audioLabel = playback?.id === key ? text(playback.paused ? "Tiếp tục nghe" : "Tạm dừng") : text("Nghe mẫu");
         return <article className="ipa-lesson-card" id={`ipa-${group.slug}-${index}`} key={sound.symbol}>
-          <div className="ipa-lesson-top"><strong>{sound.symbol}</strong>
-            <span className={isDone ? styles.statusDone : styles.statusTodo}>
-              {isDone ? <Check size={13} aria-hidden="true" /> : <Circle size={13} aria-hidden="true" />}
-              {!completed ? "…" : text(isDone ? "Done" : "Todo")}
-            </span>
+          <div className={`ipa-lesson-top ${styles.cardHeader}`}><strong>{sound.symbol.includes(" or ") ? <span className={styles.alternateSymbol}>{sound.symbol.split(" or ").map((symbol, i) => <span key={symbol}>{i > 0 && <small>{locale === "vi" ? "hoặc" : locale === "es" ? "o" : locale === "ja" ? "または" : "or"}</small>}{symbol}</span>)}</span> : sound.symbol}</strong>
+            <div className={styles.cardCopy}>
+              <h3>{locale === "vi" ? "Âm " : ""}{sound.symbol}</h3>
+              <p>{text(sound.guide)}</p>
+            </div>
+            <div className={styles.preview}>
+              <TongueDiagram position={ipaArticulation[sound.symbol].start} nasal={ipaArticulation[sound.symbol].airflow === "nasal"} id={`card-${sound.key}`} />
+            </div>
+            <div className={styles.completionControls}>
+              <span className={styles.progress}>{completed ? text(isDone ? "Đã xong" : "Chưa xong") : completionCount(group)}</span>
+              <button className={`${styles.completion} ${isDone ? styles.done : ""}`} type="button" onClick={() => void toggle(key)}
+                disabled={guest || completionStatus !== "ready" || savingKey !== null}
+                aria-label={guest ? guestCopy[locale].save : savingKey === key ? t.ipaCompletionSaving : isDone ? t.ipaCompletionUnmark : t.ipaCompletionMark}
+                aria-pressed={isDone} aria-busy={savingKey === key}>
+                <Check size={18} aria-hidden="true" />
+              </button>
+            </div>
           </div>
-          <div className="ipa-examples" lang="en">{sound.examples.map(word => <span key={word}>{word}</span>)}</div>
+          <button className={styles.sample} type="button" aria-label={audioLabel + " (" + sound.symbol + ")"} aria-pressed={playing} onClick={() => speak(sound)}>{playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}{audioLabel}</button>
+          <div className="ipa-examples" lang="en">{sound.examples.map(word => {
+            const active = playback?.id === key + ":" + word && !playback.paused;
+            return <button type="button" key={word} aria-label={text(active ? "Tạm dừng" : "Nghe mẫu") + ": " + word} aria-pressed={active} onClick={() => speak(sound, word)}>{word}{active ? <Pause size={14} aria-hidden="true" /> : <Volume2 size={14} aria-hidden="true" />}</button>;
+          })}</div>
           <div className="ipa-card-actions">
-            <button type="button" onClick={() => setVideoLesson(sound)} aria-label={text("Xem video cho âm {sound}", { sound: sound.symbol })}><Play size={15} />{text("Video")}</button>
-            <button type="button" onClick={() => setPracticeLesson(sound)} aria-haspopup="dialog"><Mic2 size={15} />{text("Luyện tập")}</button>
-            <button type="button" onClick={() => startQuiz(soundQuizScope(sound))} aria-label={text("Quiz âm {sound}", { sound: sound.symbol })}><Brain size={15} /> Quiz</button>
+            <button type="button" onClick={() => { stopAudio(); setVideoLesson(sound); }} aria-label={text("Xem video cho âm {sound}", { sound: sound.symbol })}><Play size={18} aria-hidden="true" />{text("Video")}</button>
+            <button type="button" onClick={() => { stopAudio(); setGuideLesson(sound); }} aria-label={text("Guide cho âm {sound}", { sound: sound.symbol })} aria-haspopup="dialog"><BookOpen size={18} aria-hidden="true" />{text("Guide")}</button>
+            <button type="button" onClick={() => { stopAudio(); setPracticeLesson(sound); }} aria-haspopup="dialog"><Mic2 size={15} aria-hidden="true" />{text("Luyện tập")}</button>
+            <button type="button" onClick={() => startQuiz(soundQuizScope(sound))} aria-label={text("Quiz âm {sound}", { sound: sound.symbol })}><Brain size={15} aria-hidden="true" /> Quiz</button>
           </div>
-          <div className={styles.secondary}>
-          <button className="ipa-guide-button" type="button" onClick={() => setGuideLesson(sound)} aria-label={text("Guide cho âm {sound}", { sound: sound.symbol })} aria-haspopup="dialog"><BookOpen size={15} aria-hidden="true" />{text("Guide")}</button>
-          <button className="ipa-listen" type="button" aria-label={`${text("Nghe mẫu")} (${sound.symbol})`} onClick={() => speak(sound)}><Volume2 size={16} aria-hidden="true" />{text("Nghe mẫu")}</button>
-          </div>
-          <button className={`${styles.completion} ${isDone ? styles.done : ""}`} type="button" onClick={() => void toggle(key)}
-            disabled={guest || completionStatus !== "ready" || savingKey !== null} aria-pressed={isDone} aria-busy={savingKey === key}>
-            <Check size={16} aria-hidden="true" />
-            {guest ? guestCopy[locale].save : savingKey === key ? t.ipaCompletionSaving : isDone ? t.ipaCompletionUnmark : t.ipaCompletionMark}
-          </button>
         </article>;
       })}
     </div>

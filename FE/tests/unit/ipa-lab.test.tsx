@@ -1,4 +1,4 @@
-import { render, screen, within, waitFor, fireEvent } from "@testing-library/react";
+import { render, screen, within, waitFor, fireEvent, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 import { LocaleProvider } from "@/i18n/locale-provider";
@@ -16,7 +16,7 @@ beforeEach(() => {
     ? new Response(JSON.stringify({ token: "token", headerName: "X-XSRF-TOKEN" }))
     : url.endsWith("ipa-completions") ? new Response(JSON.stringify({ completedSoundKeys: [] })) : new Response(null, { status: 204 })));
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe("authenticated IPA course", () => {
   it("offers a compact Guide for all 44 sounds and opens illustrated guidance without microphone access", async () => {
@@ -26,7 +26,7 @@ describe("authenticated IPA course", () => {
     vi.stubGlobal("navigator", { ...navigator, mediaDevices: { getUserMedia } });
     const user = userEvent.setup();
     render(<LocaleProvider><IpaLab /></LocaleProvider>);
-    expect(screen.queryByText(ipaLessonGroups[0].lessons[0].guide)).not.toBeInTheDocument();
+    expect(screen.getByText(ipaLessonGroups[0].lessons[0].guide)).toBeVisible();
     for (const group of ipaLessonGroups) {
       await user.click(screen.getByRole("tab", { name: new RegExp(group.title) }));
       for (const lesson of group.lessons) {
@@ -214,7 +214,7 @@ describe("authenticated IPA course", () => {
     const user = userEvent.setup();
     render(<LocaleProvider><IpaLab /></LocaleProvider>);
     const card = screen.getByText("/iː/", { selector: "strong" }).closest("article");
-    await user.click(within(card!).getByRole("button", { name: /^Nghe mẫu/ }));
+    await user.click(within(card!).getByRole("button", { name: "Nghe mẫu (/iː/)" }));
     expect(speak).toHaveBeenCalledOnce();
     expect(speak.mock.calls[0][0].text).toBe("see, green, tea");
     expect(speak.mock.calls[0][0].rate).toBe(0.68);
