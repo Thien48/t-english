@@ -864,3 +864,7 @@ Completed two additional human recordings: Goose/Golden Eggs (Joplin James,37.85
 ### 2026-11-08 — UI-007 shared emerald cards
 - Added AppCard and centralized Light/Dark surface/border/inset/wave tokens. Applied surface to learning-home Links and Reading/Listening/IPA/Vocabulary/Speaking/Progress content cards. Feature layouts and controls retained; waves remain Flashcard-only. Usage documented in docs/frontend-card-surfaces.md.
 - PASS58 units,49 Chromium cases(32 duplicate matrix skips),lint/typecheck/build.24 six-page theme/width screenshots captured; desktop dark Reading/IPA and mobile light Reading reviewed. No backend or dependencies changed.
+
+### 2026-11-08 — UI-007 original palette follow-up
+- Restored default shared cards to existing theme surface/line. Added opt-in accent tone; Flashcard keeps emerald. Shared AppCard adoption retained.
+- PASS12 browser cases with six-page original color assertions and Flashcard regressions,lint/typecheck/build. Reviewed desktop dark Reading/Flashcard screenshots.

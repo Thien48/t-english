@@ -6033,8 +6033,8 @@
     },
     {
       "id": "UI-007",
-      "name": "Shared emerald card surface",
-      "description": "User-authorized reusable emerald fill and mint border for content cards across learning screens, with Light/Dark tokens.",
+      "name": "Shared themed card surface",
+      "description": "Reusable card structure with original theme surface/border by default; emerald is an opt-in accent used by Flashcard.",
       "priority": "P1",
       "status": "completed",
       "dependencies": [
@@ -6057,7 +6057,7 @@
       "acceptance_criteria": [
         {
           "id": "UI-007-AC1",
-          "description": "Shared AppCard and CSS tokens supply consistent themed background/border to Reading, Listening, IPA, Vocabulary, Speaking, Progress and learning-home content cards; controls and layout behavior remain intact."
+          "description": "Shared AppCard and CSS tokens supply consistent original theme background/border across content cards; opt-in accent preserves emerald Flashcard; layout and controls remain intact."
         }
       ],
       "verification_requirements": [
@@ -6083,6 +6083,18 @@
           "outcome": "pass",
           "command": "npm.cmd run typecheck; npx.cmd playwright test tests/e2e/card-surfaces.spec.ts tests/e2e/reading.spec.ts tests/e2e/listening.spec.ts tests/e2e/ipa-card-layout.spec.ts tests/e2e/progress-composition.spec.ts --reporter=line; npm.cmd test -- --run tests/unit/reading-practice.test.tsx tests/unit/listening-practice.test.tsx tests/unit/ipa-lab.test.tsx tests/unit/speaking-lab.test.tsx tests/unit/progress-panel.test.tsx tests/unit/exercise-history.test.tsx tests/unit/reading-words.test.tsx tests/unit/word-review.test.tsx --maxWorkers=2; npm.cmd run lint; npm.cmd run build",
           "summary": "PASS58 affected units,49 distinct Chromium cases and32 explicit duplicate-matrix skips, lint/typecheck/normal build. New4 surface tests cover6 pages at375/1440 Light/Dark,24 screenshots; computed border/background matches shared palette and no horizontal overflow. Existing IPA six-width both-theme targets/overlap, reading/listening/progress journeys pass. Inspected desktop dark Reading/IPA and mobile light Reading images. Migrated content articles in Reading/Listening/IPA/Vocabulary/Speaking/Progress/history and home Link cards; flashcard fill/border now consumes same tokens. Surface only, no new behavior/dependency/API/BE change; wave remains flashcard-specific. No physical devices or additional browser engines checked."
+        },
+        {
+          "checked_at": "2026-11-08T16:31:06.860Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "90b1055d73df344238f0824a4c278c12f41ca1d3403550329a4d931944603264",
+          "scope": "Sorted path+NUL+bytes+NUL: FE/src/app/card-surfaces.css, FE/src/components/app-card.tsx, FE/src/features/vocabulary/components/word-review.tsx, FE/tests/e2e/card-surfaces.spec.ts",
+          "cwd": "FE",
+          "requirement_id": "UI-007-V1",
+          "outcome": "pass",
+          "command": "npx.cmd playwright test tests/e2e/card-surfaces.spec.ts tests/e2e/flashcard-design.spec.ts --project=desktop --reporter=line; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "User requested original card colors while retaining reuse. Default card fill/border now alias --surface/--line; AppCard tone=accent and data-app-card=accent opt into emerald; Flashcard explicitly accent. PASS12 browser cases incl six-page375/1440 Light/Dark computed original surface/border assertions, Flashcard theme/axe/overflow/POS/scroll flows. Desktop dark Reading and Flashcard screenshots inspected. Lint/typecheck/normal build pass. No layout/business/backend changes."
         }
       ]
     }
