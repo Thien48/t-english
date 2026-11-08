@@ -66,4 +66,49 @@ class DictionaryServiceTests {
         assertThat(DictionaryService.inflectionBase("look for")).isEqualTo("look for");
         assertThat(DictionaryService.inflectionBase("boxes")).isEqualTo("box");
     }
+
+    @Test void additionalSensesDeduplicateAndRetainPartsAndLicense() {
+        when(provider.definition("run")).thenReturn(data("[{\"meanings\":[{\"partOfSpeech\":\"verb\",\"definitions\":[{\"definition\":\"move quickly\"},{\"definition\":\"operate\"},{\"definition\":\"operate\"}]},{\"partOfSpeech\":\"noun\",\"definitions\":[{\"definition\":\"a turn\"}]}],\"license\":{\"name\":\"CC BY-SA\",\"url\":\"https://creativecommons.org/licenses/by-sa/4.0/\"}}]"));
+        var result = service.senses("fixture", "run", "en");
+        assertThat(result.senses()).hasSize(2);
+        assertThat(result.senses().get(0).definition()).isEqualTo("operate");
+        assertThat(result.senses().get(0).licenseName()).isEqualTo("CC BY-SA");
+        assertThat(result.senses().get(1).partOfSpeech()).isEqualTo("noun");
+    }
+
+    @Test void homographsRetainSeparateStableEntryIdentities() {
+        when(provider.definition("lead")).thenReturn(data("[{\"phonetic\":\"/li:d/\",\"meanings\":[{\"partOfSpeech\":\"verb\",\"definitions\":[{\"definition\":\"guide\"},{\"definition\":\"a shared label\"}]}]},{\"phonetic\":\"/led/\",\"meanings\":[{\"partOfSpeech\":\"verb\",\"definitions\":[{\"definition\":\"a shared label\"}]}]}]"));
+        var first = service.senses("fixture", "lead", "en");
+        var second = service.senses("fixture", "lead", "en");
+        assertThat(first.senses()).hasSize(2);
+        assertThat(first.senses().get(0).entryId()).isNotEqualTo(first.senses().get(1).entryId());
+        assertThat(first.senses()).extracting(DictionaryService.Sense::id)
+            .containsExactlyElementsOf(second.senses().stream().map(DictionaryService.Sense::id).toList());
+    }
+
+    @Test void translatesEachSenseDefinitionAndCachesTheVietnameseResult() {
+        when(provider.definition("run")).thenReturn(data("[{\"meanings\":[{\"definitions\":[{\"definition\":\"move quickly\"},{\"definition\":\"operate a business\"}]}]}]"));
+        when(provider.translate("operate a business", "vi")).thenReturn(data("{\"responseStatus\":200,\"responseData\":{\"translatedText\":\"vận hành doanh nghiệp\"}}"));
+        var first = service.senses("fixture", "run", "vi");
+        assertThat(first.senses().get(0).translation()).isEqualTo("vận hành doanh nghiệp");
+        assertThat(first.senses().get(0).translationSource()).isEqualTo("MyMemory");
+        service.senses("fixture", "run", "en");
+        verify(provider, times(1)).translate("operate a business", "vi");
+        verify(provider, never()).translate("run", "vi");
+    }
+    @Test void translationFailureKeepsTheOriginalSenseWithoutInventingVietnamese() {
+        when(provider.definition("run")).thenReturn(data("[{\"meanings\":[{\"definitions\":[{\"definition\":\"move quickly\"},{\"definition\":\"operate a business\"}]}]}]"));
+        when(provider.translate("operate a business", "vi")).thenReturn(new HttpDictionaryProvider.Result(503, null));
+        var sense = service.senses("fixture", "run", "vi").senses().get(0);
+        assertThat(sense.definition()).isEqualTo("operate a business");
+        assertThat(sense.translation()).isEmpty();
+        assertThat(sense.translationSource()).isEmpty();
+    }
+    @Test void primaryPartBelongsToChosenDefinitionAndExactMatchEnrichment() {
+        when(provider.definition("trip")).thenReturn(data("[{\"meanings\":[{\"partOfSpeech\":\"verb\",\"definitions\":[{\"definition\":\"stumble\"}]},{\"partOfSpeech\":\"noun\",\"definitions\":[{\"definition\":\"a journey\"}]}]}]"));
+        UUID owner=UUID.randomUUID();
+        assertThat(service.lookup(owner,"trip","en").partOfSpeech()).isEqualTo("verb");
+        assertThat(service.matchPartOfSpeech(owner,"trip","a journey")).isEqualTo("noun");
+        assertThat(service.matchPartOfSpeech(owner,"trip","unrelated meaning")).isEmpty();
+    }
 }

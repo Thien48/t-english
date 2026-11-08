@@ -1,3 +1,4 @@
+import { selectOption } from "../select-option";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, it } from "vitest";
@@ -44,7 +45,7 @@ it("checks, retries wrong words, preserves support honesty, completes and restar
 });
 it("plays only explicitly at selected speed, rejects duplicate playback and cancels on next/unmount", async () => {
   const user = userEvent.setup(); const view = render(<LocaleProvider><DictationDialog lesson={listeningLessons[1]} onClose={() => {}} /></LocaleProvider>);
-  expect(media.play).not.toHaveBeenCalled(); await user.selectOptions(screen.getByRole("combobox"), "1");
+  expect(media.play).not.toHaveBeenCalled(); await selectOption(user, screen.getByRole("combobox"), "1");
   await user.click(screen.getByRole("button", { name: "Phát bài nghe" })); expect(media.audio().currentTime).toBe(0); expect(media.audio().playbackRate).toBe(1);
   expect(screen.getByRole("combobox")).toBeDisabled();
   await user.click(screen.getByRole("button", { name: "Xem đáp án" })); expect(media.pause).toHaveBeenCalled();

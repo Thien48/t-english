@@ -1,5 +1,6 @@
 "use client";
 
+import { AppCard } from "@/components/app-card";
 import { useGuest } from "@/features/guest/guest-context";
 import { guestCopy } from "@/i18n/guest";
 import { useIpaText } from "@/i18n/use-ipa-text";
@@ -154,7 +155,7 @@ export function IpaLab() {
         const isDone = completed?.has(key) ?? false;
         const playing = playback?.id === key && !playback.paused;
         const audioLabel = playback?.id === key ? text(playback.paused ? "Tiếp tục nghe" : "Tạm dừng") : text("Nghe mẫu");
-        return <article className="ipa-lesson-card" id={`ipa-${group.slug}-${index}`} key={sound.symbol}>
+        return <AppCard className="ipa-lesson-card" id={`ipa-${group.slug}-${index}`} key={sound.symbol}>
           <div className={`ipa-lesson-top ${styles.cardHeader}`}><strong>{sound.symbol.includes(" or ") ? <span className={styles.alternateSymbol}>{sound.symbol.split(" or ").map((symbol, i) => <span key={symbol}>{i > 0 && <small>{locale === "vi" ? "hoặc" : locale === "es" ? "o" : locale === "ja" ? "または" : "or"}</small>}{symbol}</span>)}</span> : sound.symbol}</strong>
             <div className={styles.cardCopy}>
               <h3>{locale === "vi" ? "Âm " : ""}{sound.symbol}</h3>
@@ -183,7 +184,7 @@ export function IpaLab() {
             <button type="button" onClick={() => { stopAudio(); setPracticeLesson(sound); }} aria-haspopup="dialog"><Mic2 size={15} aria-hidden="true" />{text("Luyện tập")}</button>
             <button type="button" onClick={() => startQuiz(soundQuizScope(sound))} aria-label={text("Quiz âm {sound}", { sound: sound.symbol })}><Brain size={15} aria-hidden="true" /> Quiz</button>
           </div>
-        </article>;
+        </AppCard>;
       })}
     </div>
     {!guest && <p className="ipa-progress-note">{t.ipaCompletionNote}</p>}

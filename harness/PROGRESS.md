@@ -788,3 +788,79 @@ Completed two additional human recordings: Goose/Golden Eggs (Joplin James,37.85
 ### 2026-11-04 — IPA-008 card alignment correction
 - Removed on-card guide description at user request. Equalized symbol-panel minimum heights including alternate symbols and large text, aligning sample audio and example rows. Guide dialog continues to show full instructions.
 - PASS 12 affected unit tests, 12 viewport/theme browser cases with new same-row alignment assertions, focused ESLint, typecheck, normal build and desktop dark visual review.
+
+### 2026-11-08 — VOCAB-005 implementation in progress
+- Added dictionary/senses controller/service path, native disclosure with TanStack Query freshness 30min/retention 60min, and responsive native dialog detail sheet. Existing notebook tests use QueryClientProvider.
+- PASS 25 relevant FE tests, typecheck, initial focused ESLint and backend compile. Final production build pending at handoff.
+- Required remaining work includes lazy/cache/empty/error tests, backend service tests and per-entry licensing review, responsive visual/browser checks, and complete feature review. Status remains in_progress.
+
+### 2026-11-08 — VOCAB-005 verified
+- Added per-sense licensing and dictionary service regression coverage, lazy/cache/error/retry/empty component tests, six-width light/dark browser journeys.
+- PASS 25 existing FE tests, 2 new FE tests, 9 pure backend tests, 12 Chromium cases, focused lint, typecheck and normal build. Reviewed mobile dark and desktop light screenshots. Provider translations and saved primary POS omitted where absent.
+
+### 2026-11-08 — VOCAB-005 remaining criteria
+- Reopened feature after completion audit. Added provider entry identity to sense IDs, preserves matching definitions across distinct entries, adds static loading skeleton/background fetching status and cache isolation test across two words/two locales.
+- PASS 3 sense component tests, 9 pure dictionary service tests, 12 browser cases including mobile scoped axe AA, Escape and focus restoration, focused ESLint and typecheck. Normal production build checked separately.
+- Full security-chain integration for new endpoint and final complete-plan audit remain outstanding. Feature remains in_progress.
+
+### 2026-11-08 — VOCAB-005 final gap closure
+- Fixed exact senses route previously denied by real security chain. Allows learner/vocabulary-owner authorities. WebMvc slice tests assert401/200/403 and no-store without database. Added explicit stable/separate homograph identity regression and API contract documentation.
+- PASS 13 BE tests and final12 Chromium cases across six widths/light-dark, mobile axe/Escape/focus, lazy/cache/overflow; typecheck and production build. Reviewed final desktop layout. Initial WebMvc configuration needed explicit EnableWebSecurity; corrected test setup and all cases passed. Feature completed with provider data and engine/manual gaps documented.
+
+### 2026-11-08 — Vocabulary reference UI
+- Restyled heading/actions, search/sort/count toolbar, responsive cards and bottom sheet to user reference using semantic tokens. Local search and sort apply to loaded entries. Sheet shows primary Vietnamese meaning and icon audio/remove. Categories and POS omitted because saved data lacks these fields.
+- PASS14 affected unit tests,12 final browser cases incl search and lazy-load assertions across six widths/light-dark, scoped lint/typecheck/build. Desktop/mobile screenshots inspected.
+
+### 2026-11-08 — Reference structure correction
+- Corrected structural mismatch with user image. Compact mobile cards use chevron details trigger; desktop cards collapse/expand with first open. Sheet has Meaning & examples / Other meanings tabs, icon close and back-to-list. Senses load only on explicit tab choice.
+- PASS17 unit tests,12 final viewport/theme browser cases (tab lazy loading/cache/search/axe/Escape/focus), typecheck/scoped lint and build. Desktop dark/mobile dark screenshot review performed. Categories and POS remain unavailable in saved source data.
+
+### 2026-11-08 — Responsive vocabulary popup
+- Popup-specific module implements mobile97dvh sheet, tablet82vw dialog, desktop max900px centered dialog. Header/footer remain stationary while panel scrolls. Tabs use roving keyboard focus, optional translations render only when supplied. Desktop/tablet detail-popup entry point added.
+- PASS17 units,12 browser cases with long data, dimension/center/footer/overflow assertions and axe/Escape/focus/lazy/cache, scoped lint/typecheck/build. Desktop dark/mobile light screenshots inspected.
+
+### 2026-11-08 — Numbered dictionary sense cards
+- Matched supplied sense layout with numbered green markers, highlighted POS, separate supplied translation/example and chevron disclosure. Popup senses open initially. Source/license links retained.
+- PASS3 units,12 long-content browser cases across six widths/light-dark, scoped lint/typecheck/build. Desktop dark screenshot inspected.
+
+### 2026-11-08 — Vietnamese sense translation correction
+- Fixed real missing field from backend. Translates provider English definitions into Vietnamese using MyMemory, bounds calls/budget/cache, returns translation/provenance and explicit unavailable UI. Original definitions retained on failures.
+- PASS15 backend tests,3 frontend tests,12 browser cases, lint/typecheck/build. Actual live provider quality/availability unverified. Definitions over500 characters and exhausted budget may remain untranslated.
+
+### 2026-11-08 — Vocabulary action icons
+- Added17px lucide Folders and Trophy icons to existing Flashcard/Quiz buttons per image. Decorative icons aria-hidden, existing labels retained.
+- PASS scoped ESLint and6 word-review component tests. Initial ESLint invoked from root could not locate FE config; corrected cwd and passed.
+
+### 2026-11-08 — PREF-003 shared Radix selects
+- Added pinned Radix Select2.4.1 and themed AppSelect. Replaced8 native select controls in preferences, profile, listening/dictation, teleprompter and vocabulary sort. Corrected portal outside/Escape coordination for parent settings panels and native dialog portal placement. Updated relevant user-interaction test helpers.
+- PASS26 focused units; broad170/171 plus isolated6/6 IPA engine rerun after resource-contention timeout. PASS57 browser cases desktop/tablet/mobile incl closure/selection/focus/axe and existing flows. Full lint/typecheck/build pass; desktop/mobile screenshots reviewed.
+
+### 2026-11-08 — VOCAB-006 Flashcard redesign
+- Reference-inspired single central flashcard, green border/wave, word/IPA/audio front and readable meaning/English definition/example back. Separate reveal and review controls. Original session reducer unchanged. No dependencies or API/BE changes.
+- PASS171 FE units, final6 focused review units,18 browser cases and final6-case layout repeat. Captured front/back375/768/1440 in light/dark and inspected all12 screenshots. Lint/typecheck/build PASS. Corrected initial incomplete text edit and inherited paragraph specificity before final verification.
+- Uses existing modal and review-again/remembered navigation. Unsupported POS/bookmark/shuffle/options from reference omitted.
+
+### 2026-11-08 — VOCAB-006 reference correction
+- Widened desktop dialog to960px with a centered560px card. Mobile now uses a full-viewport100dvh dialog with safe-area padding, pinned header/progress, balanced card placement, vertical scrolling on short screens, and review actions below the card. Retained the existing modal entry point and reducer.
+- PASS171 FE units,6 targeted units,7 screenshot/interaction cases including short-height scroll,12 existing review journeys, full lint/typecheck/build.12 duplicate viewport-matrix runs skipped. Axe checks on front/back, no horizontal overflow. Captured/reviewed all12 front/back screenshots at375/768/1440 in light/dark.
+- POS displays only when provided by a saved-word payload; the current API has no POS field, so missing values remain omitted. No API/backend/dependency change.
+
+### 2026-11-08 — VOCAB-006 visual fidelity follow-up
+- Inline IPA/audio, compact Flashcard title, subtle SVG waves and token-derived green shading; corrected inherited back-meaning typography, labelled examples and balanced action widths. Realistic temperature fixture omits unavailable POS.
+- PASS6 units,19 browser journeys (14 duplicate skips), axe/overflow/keyboard/short-screen checks, lint/typecheck/build.12 screenshots captured; selected desktop/mobile screenshots inspected. Fixed initial accessible-name regression and reran all affected browser cases.
+
+### 2026-11-08 — Flashcard emerald reference surfaces
+- CSS-only correction to emerald palette, proportions, inset definition/example blocks, wave contrast and pill grade colors. PASS7 browser cases with axe/overflow/short-height review and production build. Desktop front/back screenshots inspected.
+
+### 2026-11-08 — VOCAB-007 saved POS and dialog palette
+- User approved V15/plan0011 and disposable verification. Added same-sense dictionary POS, optional save/list field, additive column, owner-scoped CSRF enrichment for legacy notes with exact unambiguous definition matching. UI displays supplied POS on both faces and provides explicit legacy enrichment/retry/no-match states; notebook retains returned POS. Outer dark dialog uses forest green.
+- PASS35 PostgreSQL17 tests including V14->V15 preservation, owner/security/concurrency/provider cases and prior upgrade/rollback probes; PASS26 H2 with1PG-only skip. Failure fixture movedV15->V16 to avoid collision; old upgrades pinned to13/14. PASS17 FE units,29 distinct browser journeys including final8 POS/layout cases, lint/typecheck/build. Controlled fixtures only; current app DB untouched, disposable container removed.
+- Focused security review found no open issue in changed scope; active owner join/lock, conditional POS-only update, fixed provider endpoints/rates/bounds verified. No OIDC/live provider claim. Backend must run updated code/V15 before using new FE contract on existing local app.
+
+### 2026-11-08 — Automatic flashcard POS
+- User requested immediate POS display. Active missing-POS card now auto-enriches; known POS is immediate, empty matches are remembered within round, retry remains explicit, and successful results persist to notebook state. Backend/schema unchanged.
+- PASS9 units,20 browser cases(16 duplicate matrix skips),lint/typecheck/build. Existing DB/backend activation still separate.
+
+### 2026-11-08 — UI-007 shared emerald cards
+- Added AppCard and centralized Light/Dark surface/border/inset/wave tokens. Applied surface to learning-home Links and Reading/Listening/IPA/Vocabulary/Speaking/Progress content cards. Feature layouts and controls retained; waves remain Flashcard-only. Usage documented in docs/frontend-card-surfaces.md.
+- PASS58 units,49 Chromium cases(32 duplicate matrix skips),lint/typecheck/build.24 six-page theme/width screenshots captured; desktop dark Reading/IPA and mobile light Reading reviewed. No backend or dependencies changed.

@@ -1,5 +1,5 @@
 export type WordNoteInput = {
-  term: string; ipa: string; meaningEn: string; meaningVi: string; meaningEs: string; example: string;
+  partOfSpeech?: string; term: string; ipa: string; meaningEn: string; meaningVi: string; meaningEs: string; example: string;
   sourceTitle: string; sourceUrl: string; licenseName: string; licenseUrl: string; translationSource: string;
 };
 export type WordNote = WordNoteInput & { id: string; createdAt: string };
@@ -22,9 +22,10 @@ async function mutate<T>(method: "POST" | "DELETE", path: string, body?: WordNot
   return response.status === 204 ? undefined : response.json() as Promise<T>;
 }
 export async function saveWordNote(entry: WordNoteInput) {
-  const { term, ipa, meaningEn, meaningVi, meaningEs, example, sourceTitle, sourceUrl, licenseName, licenseUrl, translationSource } = entry;
-  return (await mutate<WordNote>("POST", "/api/v1/me/word-notes", { term, ipa, meaningEn, meaningVi, meaningEs, example, sourceTitle, sourceUrl, licenseName, licenseUrl, translationSource }))!;
+  const { term, ipa, meaningEn, meaningVi, meaningEs, example, sourceTitle, sourceUrl, licenseName, licenseUrl, translationSource, partOfSpeech = "" } = entry;
+  return (await mutate<WordNote>("POST", "/api/v1/me/word-notes", { term, ipa, meaningEn, meaningVi, meaningEs, example, sourceTitle, sourceUrl, licenseName, licenseUrl, translationSource, partOfSpeech }))!;
 }
+export async function enrichWordPartOfSpeech(id: string) { return (await mutate<WordNote>("POST", `/api/v1/me/word-notes/${encodeURIComponent(id)}/part-of-speech`))!; }
 export function removeWordNote(id: string) { return mutate("DELETE", `/api/v1/me/word-notes/${encodeURIComponent(id)}`); }
 export function safeWordSource(url: string) {
   try { const value = new URL(url); return value.protocol === "https:" && !value.username && !value.password && ["dictionaryapi.dev", "api.dictionaryapi.dev", "en.wiktionary.org", "creativecommons.org", "mymemory.translated.net"].includes(value.hostname) ? value.href : undefined; } catch { return undefined; }

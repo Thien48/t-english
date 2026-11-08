@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, it, vi } from "vitest";
@@ -6,7 +7,7 @@ import { WordReview } from "@/features/vocabulary/components/word-review";
 import { WordNotebook } from "@/features/vocabulary/components/word-notebook";
 import type { WordNote } from "@/features/vocabulary/word-notes-api";
 import { wordReviewCopy } from "@/i18n/word-review";
-const notes: WordNote[] = ["usually", "shelf"].map((term, i) => ({ term, id: `note-${i}`, ipa: "/test/", meaningEn: `English ${term}`, meaningVi: `Nghĩa ${term}`, meaningEs: `Español ${term}`, example: `Example ${term}`, sourceTitle: "", sourceUrl: "", licenseName: "", licenseUrl: "", translationSource: "authored", createdAt: "2026-10-25T00:00:00Z" }));
+const notes: WordNote[] = ["usually", "shelf"].map((term, i) => ({ term, partOfSpeech: "noun", id: `note-${i}`, ipa: "/test/", meaningEn: `English ${term}`, meaningVi: `Nghĩa ${term}`, meaningEs: `Español ${term}`, example: `Example ${term}`, sourceTitle: "", sourceUrl: "", licenseName: "", licenseUrl: "", translationSource: "authored", createdAt: "2026-10-25T00:00:00Z" }));
 beforeEach(() => {
   Object.defineProperty(HTMLDialogElement.prototype, "showModal", { configurable: true, value() { this.open = true; } });
   Object.defineProperty(HTMLDialogElement.prototype, "close", { configurable: true, value() { this.open = false; } });
@@ -57,12 +58,12 @@ it("bounds duplicate playback and stops audio when moving or unmounting; missing
 });
 it("reviews only loaded notebook words, resets on close and keeps load failures/empty states unavailable", async () => {
   let mode = "ready"; const user = userEvent.setup(); vi.stubGlobal("fetch", vi.fn(async () => mode === "error" ? new Response(null, { status: 503 }) : Response.json({ items: mode === "empty" ? [] : notes, page: 0, size: 50, hasMore: true })));
-  const view = render(<LocaleProvider><WordNotebook /></LocaleProvider>);
+  const view = render(<LocaleProvider><QueryClientProvider client={new QueryClient()}><WordNotebook /></QueryClientProvider></LocaleProvider>);
   const trigger = await screen.findByRole("button", { name: "Ôn bằng flashcard · 2" }); await user.click(trigger);
   await user.click(screen.getByRole("button", { name: "Xem nghĩa" }));
   await user.click(screen.getByRole("button", { name: "Đóng ôn từ" })); expect(trigger).toHaveFocus();
   await user.click(trigger); expect(screen.queryByText("Nghĩa usually", { selector: "dialog p" })).not.toBeInTheDocument();
   expect(fetch).toHaveBeenCalledTimes(1); view.unmount();
-  mode = "error"; const failure = render(<LocaleProvider><WordNotebook /></LocaleProvider>); await screen.findByRole("alert"); expect(screen.queryByRole("button", { name: /Ôn bằng/ })).not.toBeInTheDocument(); failure.unmount();
-  mode = "empty"; render(<LocaleProvider><WordNotebook /></LocaleProvider>); await waitFor(() => expect(screen.getByText(/Bạn chưa lưu từ khi đọc/)).toBeVisible()); expect(screen.queryByRole("button", { name: /Ôn bằng/ })).not.toBeInTheDocument();
+  mode = "error"; const failure = render(<LocaleProvider><QueryClientProvider client={new QueryClient()}><WordNotebook /></QueryClientProvider></LocaleProvider>); await screen.findByRole("alert"); expect(screen.queryByRole("button", { name: /Ôn bằng/ })).not.toBeInTheDocument(); failure.unmount();
+  mode = "empty"; render(<LocaleProvider><QueryClientProvider client={new QueryClient()}><WordNotebook /></QueryClientProvider></LocaleProvider>); await waitFor(() => expect(screen.getByText(/Bạn chưa lưu từ khi đọc/)).toBeVisible()); expect(screen.queryByRole("button", { name: /Ôn bằng/ })).not.toBeInTheDocument();
 });

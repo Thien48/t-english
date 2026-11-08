@@ -1,5 +1,6 @@
 "use client";
 
+import { AppSelect } from "@/components/app-select";
 import { useEffect, useId, useRef, useState } from "react";
 import { Check, ChevronDown, Languages, Moon, Settings2, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -32,16 +33,16 @@ function MobilePreferenceFields() {
   const id = useId();
   return <div className="mobile-preference-fields" role="group" aria-label={t.preferences}>
     <label htmlFor={`${id}-language`}>{t.language}
-      <select id={`${id}-language`} value={locale} onChange={event => setLocale(event.currentTarget.value as Locale)} data-mobile-language-select>
+      <AppSelect id={`${id}-language`} value={locale} onValueChange={value => setLocale(value as Locale)} data-mobile-language-select>
         {languages.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}
-      </select>
+      </AppSelect>
     </label>
     <label htmlFor={`${id}-text-size`}>{t.textSize}
-      <select id={`${id}-text-size`} value={textSize} onChange={event => setTextSize(event.currentTarget.value as typeof textSize)} data-mobile-text-size-select>
+      <AppSelect id={`${id}-text-size`} value={textSize} onValueChange={value => setTextSize(value as typeof textSize)} data-mobile-text-size-select>
         <option value="S">S — {t.textSizeSmall}</option>
         <option value="M">M — {t.textSizeMedium}</option>
         <option value="L">L — {t.textSizeLarge}</option>
-      </select>
+      </AppSelect>
     </label>
   </div>;
 }
@@ -65,8 +66,8 @@ export function Preferences({ showLabels = false, onLanguageOpen, mobilePanelOnl
   }, [languageOpen, selectedIndex]);
   useEffect(() => {
     if (!mobileOpen) return;
-    const outside = (event: PointerEvent) => { if (event.target instanceof Node && !root.current?.contains(event.target)) setMobileOpen(false); };
-    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") { setMobileOpen(false); mobileTrigger.current?.focus(); } };
+    const outside = (event: PointerEvent) => { if (event.target instanceof Element && !event.target.closest("[data-app-select-content]") && !root.current?.contains(event.target)) setMobileOpen(false); };
+    const escape = (event: KeyboardEvent) => { if (event.key === "Escape" && !(event.target instanceof Element && event.target.closest("[data-app-select-content]"))) { setMobileOpen(false); mobileTrigger.current?.focus(); } };
     document.addEventListener("pointerdown", outside); document.addEventListener("keydown", escape);
     return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
   }, [mobileOpen]);

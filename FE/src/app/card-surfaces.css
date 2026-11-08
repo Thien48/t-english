@@ -1,0 +1,27 @@
+/* Default cards follow the existing theme; the accent surface is opt-in. */
+:root {
+  --card-background: var(--surface);
+  --card-border: var(--line);
+  --card-accent-background: linear-gradient(145deg, #e4f4ea, #f5fbf7);
+  --card-accent-border: #a4cdb4;
+  --card-inset: #d6ebdf;
+  --card-wave: #49bf7e;
+}
+.dark {
+  --card-accent-background: linear-gradient(145deg, #164e36 0%, #103c2b 48%, #09271e 100%);
+  --card-accent-border: #79cfa0;
+  --card-inset: #1b5039;
+}
+[data-app-card="accent"] {
+  --card-background: var(--card-accent-background);
+  --card-border: var(--card-accent-border);
+}
+.app-card {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-panel);
+}
+/* Outrank feature surface declarations while leaving all geometry untouched. */
+body [data-app-card][data-app-card] {
+  background: var(--card-background);
+  border-color: var(--card-border);
+}

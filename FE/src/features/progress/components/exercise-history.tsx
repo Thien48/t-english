@@ -1,5 +1,6 @@
 "use client";
 
+import { AppCard } from "@/components/app-card";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/i18n/locale-provider";
@@ -41,11 +42,11 @@ export function ExerciseHistory() {
       <Link className={styles.secondaryButton} href="/login">{t.login}</Link></div>}
     {result?.status === "ready" && result.data?.items.length === 0 && <p className={styles.message}>{t.historyEmpty}</p>}
     {result?.status === "ready" && result.data && result.data.items.length > 0 && <>
-      <div className={styles.list}>{result.data.items.map(item => <article className={styles.card} key={item.id}>
+      <div className={styles.list}>{result.data.items.map(item => <AppCard className={styles.card} key={item.id}>
         <div className={styles.cardHeader}><div><p className="eyebrow">{item.contentKey} · v{item.exerciseVersion}</p><h3>{item.prompt}</h3></div>
           <strong className={styles.score}>{t.historyScore}: {item.score}%</strong></div>
         <time dateTime={item.submittedAt}>{new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(item.submittedAt))}</time>
-      </article>)}</div>
+      </AppCard>)}</div>
       <nav className={styles.pagination} aria-label={t.historyTitle}>
         <button className={styles.secondaryButton} type="button" disabled={page === 0} onClick={() => setPage(value => value - 1)}>{t.historyPrevious}</button>
         <button className={styles.secondaryButton} type="button" disabled={!result.data.hasMore} onClick={() => setPage(value => value + 1)}>{t.historyNext}</button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { AppSelect } from "@/components/app-select";
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "@/i18n/locale-provider";
@@ -128,9 +129,9 @@ export function ProfileForm({ profile, deletionReauthComplete = false }: {
     </dl>
     {profile.role === "USER" ? <form className="profile-form" onSubmit={save}>
       <label>{t.profileLanguage}
-        <select value={language} onChange={event => setLanguage(event.target.value as typeof language)}>
+        <AppSelect value={language} onValueChange={value => setLanguage(value as typeof language)}>
           <option value="vi">Tiếng Việt</option><option value="en">English</option><option value="es">Español</option>
-        </select>
+        </AppSelect>
       </label>
       <label>{t.profileTimezone}
         <input value={timezone} onChange={event => setTimezone(event.target.value)} maxLength={100}

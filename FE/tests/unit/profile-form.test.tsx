@@ -1,3 +1,4 @@
+import { selectOption } from "../select-option";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -36,7 +37,7 @@ describe("ProfileForm", () => {
     expect(screen.getByText(profile.displayName)).toBeVisible();
     expect(container.querySelector("img[onerror]")).toBeNull();
     expect(container.querySelector("img.profile-avatar")).toBeNull();
-    await user.selectOptions(screen.getByLabelText("Ngôn ngữ ưu tiên"), "en");
+    await selectOption(user, screen.getByLabelText("Ngôn ngữ ưu tiên"), "en");
     await user.type(screen.getByLabelText("Múi giờ"), "America/Toronto");
     await user.click(screen.getByRole("button", { name: "Lưu tùy chọn" }));
 

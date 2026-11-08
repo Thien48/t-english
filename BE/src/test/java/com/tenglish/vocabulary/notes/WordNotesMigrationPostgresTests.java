@@ -17,7 +17,7 @@ class WordNotesMigrationPostgresTests {
             statement.executeUpdate("INSERT INTO users(id,preferred_language,status,created_at,updated_at) VALUES('"+owner+"','vi','active',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)");
             statement.executeUpdate("INSERT INTO ipa_completions(user_id,sound_key) VALUES('"+owner+"','e')");
         }
-        var latest=Flyway.configure().dataSource(url,user,password).schemas(schema).defaultSchema(schema).load();assertThat(latest.migrate().migrationsExecuted).isEqualTo(1);latest.validate();assertThat(latest.migrate().migrationsExecuted).isZero();
+        var latest=Flyway.configure().dataSource(url,user,password).schemas(schema).defaultSchema(schema).target("13").load();assertThat(latest.migrate().migrationsExecuted).isEqualTo(1);latest.validate();assertThat(latest.migrate().migrationsExecuted).isZero();
         try(var connection=DriverManager.getConnection(url,user,password);var statement=connection.createStatement()){
             connection.setSchema(schema);
             try(var row=statement.executeQuery("SELECT preferred_language,status FROM users WHERE id='"+owner+"'")){assertThat(row.next()).isTrue();assertThat(row.getString(1)).isEqualTo("vi");assertThat(row.getString(2)).isEqualTo("active");}

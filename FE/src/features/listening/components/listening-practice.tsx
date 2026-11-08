@@ -1,5 +1,7 @@
 "use client";
 
+import { AppCard } from "@/components/app-card";
+import { AppSelect } from "@/components/app-select";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Headphones, Play, RotateCcw, Square, Volume2 } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
@@ -47,13 +49,13 @@ export function ListeningPractice() {
     <header className={styles.heading}><p className="eyebrow">{t.eyebrow}</p><h1 id="listening-title" ref={heading} tabIndex={-1}>{t.title}</h1><p>{t.description}</p></header>
     <p className={styles.notice}>{t.notice}</p><p className={styles.hint}>{listeningAudioCopy[locale].level}</p>
     <fieldset className={styles.filters}><legend>{t.level}</legend>{(["all", "A2", "B1"] as const).map(value => <label key={value}><input type="radio" name="listening-level" checked={value === level} onChange={() => setLevel(value)} />{value === "all" ? t.all : value}</label>)}</fieldset>
-    <div className={styles.cards}>{listeningLessons.filter(item => level === "all" || item.level === level).map(item => <article className={styles.card} key={item.id}>
+    <div className={styles.cards}>{listeningLessons.filter(item => level === "all" || item.level === level).map(item => <AppCard className={styles.card} key={item.id}>
       <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><span>{item.level}</span></div>
       <h2 lang="en">{item.title}</h2><p>{item.questions.length + gapFillExercises[item.id].length} {t.questions}</p>
       <div className={styles.cardActions}><button className={styles.primary} type="button" onClick={() => prepare(item, "lesson")} aria-label={`${t.start}: ${item.title}`}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button>
       {dictationSentences[item.id]?.length > 0 && <button className={styles.dictation} type="button" aria-label={`${dictationCopy[locale].open}: ${item.title}`} id={`listening-dictation-${item.id}`} onClick={() => prepare(item, "dictation")}>{dictationCopy[locale].open}</button>}
       <button type="button" aria-label={`${gapFillCopy[locale].open}: ${item.title}`} onClick={() => prepare(item, "gap")}>{gapFillCopy[locale].open}</button></div>
-    </article>)}</div>
+    </AppCard>)}</div>
     <p className={styles.hint}>{listeningAudioCopy[locale].note}</p>
     {dictation && <DictationDialog lesson={dictation} onClose={() => { setDictation(null); setReturned(true); }} />}
   </section>;
@@ -94,7 +96,7 @@ function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLes
           </label><p className={styles.time}>{audioTime(speech.currentTime)} / {audioTime(speech.duration || lesson.audio.duration)}</p>
           <p className={styles.hint}>{listeningAudioCopy[locale].reader} {lesson.audio.reader} · <a href={lesson.audio.source} target="_blank" rel="noreferrer">{listeningAudioCopy[locale].source}</a> · <a href={lesson.audio.rights} target="_blank" rel="noreferrer">{listeningAudioCopy[locale].rights}</a></p>
           <p className={styles.hint}>{listeningAudioCopy[locale].note}</p>
-          <label className={styles.speed}>{t.speed}<select value={speed} disabled={busy} onChange={event => setSpeed(Number(event.target.value))}><option value={0.75}>{t.slow} · 0.75×</option><option value={1}>{t.normal} · 1×</option></select></label>
+          <label className={styles.speed}>{t.speed}<AppSelect value={speed} disabled={busy} onValueChange={value => setSpeed(Number(value))}><option value={0.75}>{t.slow} · 0.75×</option><option value={1}>{t.normal} · 1×</option></AppSelect></label>
           <div className={styles.playerActions}>
             <button className={styles.primary} type="button" disabled={busy} onClick={() => speech.play(speech.state === "ended" ? 0 : speech.currentTime, lesson.audio.duration, speed)}>
               {busy ? <Volume2 size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}{busy ? t[speech.state] : speech.state === "ended" ? t.replay : t.play}

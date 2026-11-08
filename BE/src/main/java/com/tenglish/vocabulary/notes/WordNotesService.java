@@ -15,7 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class WordNotesService {
     public record Note(UUID id, String term, String ipa, String meaningEn, String meaningVi, String meaningEs, String example,
-                       String sourceTitle, String sourceUrl, String licenseName, String licenseUrl, String translationSource, Instant createdAt) {}
+                       String sourceTitle, String sourceUrl, String licenseName, String licenseUrl, String translationSource, Instant createdAt, String partOfSpeech) {}
     public record Page(List<Note> items, int page, int size, boolean hasMore) {}
     public record Saved(Note note, boolean created) {}
     private final JdbcTemplate jdbc; private final Clock clock;
@@ -42,9 +42,9 @@ public class WordNotesService {
         if (!existing.isEmpty()) return new Saved(existing.getFirst(),false);
         UUID id = UUID.randomUUID(); Instant now = clock.instant();
         jdbc.update("""
-            INSERT INTO word_notes(id,user_id,normalized_term,term,ipa,meaning_en,meaning_vi,meaning_es,example,source_title,source_url,license_name,license_url,translation_source,created_at)
-            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-            """, id,owner,normalized,input.term(),input.ipa(),input.meaningEn(),input.meaningVi(),input.meaningEs(),input.example(),input.sourceTitle(),input.sourceUrl(),input.licenseName(),input.licenseUrl(),input.translationSource(),Timestamp.from(now));
+            INSERT INTO word_notes(id,user_id,normalized_term,term,ipa,meaning_en,meaning_vi,meaning_es,example,source_title,source_url,license_name,license_url,translation_source,created_at,part_of_speech)
+            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            """, id,owner,normalized,input.term(),input.ipa(),input.meaningEn(),input.meaningVi(),input.meaningEs(),input.example(),input.sourceTitle(),input.sourceUrl(),input.licenseName(),input.licenseUrl(),input.translationSource(),Timestamp.from(now),input.partOfSpeech());
         return new Saved(jdbc.queryForObject("SELECT * FROM word_notes WHERE id=? AND user_id=?",this::map,id,owner),true);
     }
     @Transactional
@@ -54,8 +54,21 @@ public class WordNotesService {
         requireActive(owner,true);
         jdbc.update("DELETE FROM word_notes WHERE id=? AND user_id=?",id,owner);
     }
+    @Transactional(readOnly = true)
+    public Note get(UUID owner, UUID id) {
+        requireActive(owner,false);
+        return jdbc.query("SELECT n.* FROM word_notes n JOIN users u ON u.id=n.user_id WHERE n.id=? AND n.user_id=? AND u.status='active'",this::map,id,owner).stream().findFirst()
+            .orElseThrow(()->new com.tenglish.dictionary.WordProblem(org.springframework.http.HttpStatus.NOT_FOUND,"Word not found."));
+    }
+    @Transactional
+    public Note fillPartOfSpeech(UUID owner, UUID id, String expectedDefinition, String part) {
+        requireActive(owner,true);
+        String validated = WordData.partOfSpeech(part);
+        jdbc.update("UPDATE word_notes SET part_of_speech=? WHERE id=? AND user_id=? AND part_of_speech='' AND meaning_en=?",validated,id,owner,expectedDefinition);
+        return get(owner,id);
+    }
     private Note map(ResultSet row,int index) throws SQLException {
         return new Note(row.getObject("id",UUID.class),row.getString("term"),row.getString("ipa"),row.getString("meaning_en"),row.getString("meaning_vi"),row.getString("meaning_es"),
-            row.getString("example"),row.getString("source_title"),row.getString("source_url"),row.getString("license_name"),row.getString("license_url"),row.getString("translation_source"),row.getTimestamp("created_at").toInstant());
+            row.getString("example"),row.getString("source_title"),row.getString("source_url"),row.getString("license_name"),row.getString("license_url"),row.getString("translation_source"),row.getTimestamp("created_at").toInstant(),row.getString("part_of_speech"));
     }
 }

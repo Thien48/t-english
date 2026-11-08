@@ -1,3 +1,4 @@
+import { selectOption } from "../select-option";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
@@ -50,9 +51,9 @@ it("groups language and text size in the mobile settings panel", async () => {
   render(<LocaleProvider><TextSizeProvider><Preferences /></TextSizeProvider></LocaleProvider>);
   await user.click(screen.getByRole("button", { name: "Cài đặt hiển thị" }));
   const panel = screen.getByRole("group", { name: "Cài đặt hiển thị" });
-  await user.selectOptions(within(panel).getByRole("combobox", { name: "Ngôn ngữ" }), "ja");
-  await user.selectOptions(within(panel).getAllByRole("combobox")[1], "L");
+  await selectOption(user, within(panel).getByRole("combobox", { name: "Ngôn ngữ" }), "ja");
+  await selectOption(user, within(panel).getAllByRole("combobox")[1], "L");
   expect(document.documentElement).toHaveAttribute("lang", "ja");
   expect(document.documentElement).toHaveAttribute("data-text-size", "L");
-  expect(within(panel).getByRole("option", { name: "L — 大" })).toBeInTheDocument();
+  expect(within(panel).getAllByRole("combobox")[1]).toHaveTextContent("L — 大");
 });

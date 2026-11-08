@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, within, waitFor, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, afterEach, expect, it, vi } from "vitest";
@@ -87,7 +88,7 @@ it("reviews account notes with IPA/speech and removes only after server confirma
   const word = authoredWord("usually", readingLessons[0])!;
   notes = [{ ...word, id: "note-1", createdAt: "2026-10-25T00:00:00Z" }];
   localStorage.setItem("tenglish-locale", "en");
-  const user = userEvent.setup(); render(<LocaleProvider><WordNotebook /></LocaleProvider>);
+  const user = userEvent.setup(); render(<LocaleProvider><QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><WordNotebook /></QueryClientProvider></LocaleProvider>);
   const card = await screen.findByRole("article");
   expect(within(card).getByRole("heading", { name: "usually" })).toBeVisible();
   expect(within(card).getByText("IPA:")).toBeVisible(); expect(within(card).getByText("/ˈjuːʒuəli/")).toBeVisible();
@@ -109,7 +110,7 @@ it("labels missing English and Vietnamese saved meanings honestly", async () => 
     { ...word, meaningVi: "", id: "note-vi-missing", createdAt: "2026-10-25T00:00:00Z" },
   ];
   localStorage.setItem("tenglish-locale", "en");
-  render(<LocaleProvider><WordNotebook /></LocaleProvider>);
+  render(<LocaleProvider><QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><WordNotebook /></QueryClientProvider></LocaleProvider>);
   const cards = await screen.findAllByRole("article");
   expect(within(cards[0]).getByText("IPA is not available for this entry.")).toBeVisible();
   expect(within(cards[0]).getByText("English meaning unavailable.")).toBeVisible();
@@ -122,7 +123,7 @@ it("keeps the saved Spanish meaning alongside English and Vietnamese in Spanish"
   const word = authoredWord("usually", readingLessons[0])!;
   notes = [{ ...word, id: "note-1", createdAt: "2026-10-25T00:00:00Z" }];
   localStorage.setItem("tenglish-locale", "es");
-  render(<LocaleProvider><WordNotebook /></LocaleProvider>);
+  render(<LocaleProvider><QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><WordNotebook /></QueryClientProvider></LocaleProvider>);
   const card = await screen.findByRole("article");
   expect(within(card).getByText("Significado en inglés")).toBeVisible();
   expect(within(card).getByText(word.meaningEn, { exact: true })).toHaveAttribute("lang", "en");
@@ -136,7 +137,7 @@ it("stops saved-word speech when the notebook unmounts", async () => {
   const word = authoredWord("usually", readingLessons[0])!;
   notes = [{ ...word, id: "note-1", createdAt: "2026-10-25T00:00:00Z" }];
   localStorage.setItem("tenglish-locale", "en");
-  const user = userEvent.setup(); const view = render(<LocaleProvider><WordNotebook /></LocaleProvider>);
+  const user = userEvent.setup(); const view = render(<LocaleProvider><QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><WordNotebook /></QueryClientProvider></LocaleProvider>);
   const card = await screen.findByRole("article"); await user.click(within(card).getByRole("button", { name: "Hear pronunciation" }));
   expect(speechSynthesis.speak).toHaveBeenCalledTimes(1);
   view.unmount(); expect(speechSynthesis.cancel).toHaveBeenCalledTimes(1);
@@ -147,7 +148,7 @@ it("announces a saved-word pronunciation error", async () => {
   notes = [{ ...word, id: "note-1", createdAt: "2026-10-25T00:00:00Z" }];
   localStorage.setItem("tenglish-locale", "en");
   vi.stubGlobal("speechSynthesis", { cancel: vi.fn(), speak: vi.fn(() => { throw new Error("audio unavailable"); }) });
-  const user = userEvent.setup(); render(<LocaleProvider><WordNotebook /></LocaleProvider>);
+  const user = userEvent.setup(); render(<LocaleProvider><QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><WordNotebook /></QueryClientProvider></LocaleProvider>);
   await user.click(within(await screen.findByRole("article")).getByRole("button", { name: "Hear pronunciation" }));
   expect(await screen.findByRole("alert")).toHaveTextContent("Pronunciation could not be played in this browser.");
 });

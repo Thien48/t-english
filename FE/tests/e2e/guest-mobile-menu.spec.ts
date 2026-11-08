@@ -1,3 +1,4 @@
+import { selectOption } from "./select-option";
 import { test, expect } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
 import { guestCopy } from "@/i18n/guest";
@@ -11,7 +12,7 @@ for (const theme of ["light", "dark"]) test(`guest responsive preferences dropdo
   const trigger = header.getByRole("button", { name: guestCopy.vi.settings }); await trigger.focus(); await trigger.press("Enter"); const panel = header.getByRole("region", { name: guestCopy.vi.settings }); await expect(panel.getByRole("link", { name: guestCopy.vi.login })).toBeFocused();
   const language = panel.getByRole("combobox", { name: messages.vi.language }); const size = panel.getByRole("combobox", { name: messages.vi.textSize });
   await expect(language).toBeVisible(); await expect(size).toBeVisible(); await chooseLocale(panel, "en");
-  const english = header.getByRole("region", { name: guestCopy.en.settings }); await english.getByRole("combobox", { name: messages.en.textSize }).selectOption("L");
+  const english = header.getByRole("region", { name: guestCopy.en.settings }); await selectOption(english.getByRole("combobox", { name: messages.en.textSize }), "L");
   await header.getByRole("button", { name: messages.en.theme }).click(); const target = theme === "light" ? "dark" : "light"; await expect(english).toHaveCount(0); await expect(page.locator("html")).toHaveClass(new RegExp(target)); await expect(page.locator("html")).toHaveAttribute("data-text-size", "L");
   expect((await new AxeBuilder({ page }).include('.learning-header').withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations).toEqual([]); await page.screenshot({ path: testInfo.outputPath("guest-mobile-menu.png") });
   await header.getByRole("button", { name: guestCopy.en.settings }).click(); await page.keyboard.press("Escape"); await expect(english).toHaveCount(0); await expect(header.getByRole("button", { name: guestCopy.en.settings })).toBeFocused();

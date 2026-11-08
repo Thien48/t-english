@@ -1,3 +1,4 @@
+import { selectOption } from "../select-option";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
@@ -10,7 +11,7 @@ it("opens by keyboard with sign-in focus and native language and text-size selec
   const trigger = screen.getByRole("button", { name: guestCopy.vi.settings }); trigger.focus(); await user.keyboard("{Enter}"); expect(opened).toHaveBeenCalledTimes(1);
   const panel = screen.getByRole("region", { name: guestCopy.vi.settings }); const login = within(panel).getByRole("link", { name: guestCopy.vi.login }); expect(login).toHaveFocus(); expect(login).toHaveAttribute("href", "/login");
   const language = within(panel).getByRole("combobox", { name: "Ngôn ngữ" }); const size = within(panel).getByRole("combobox", { name: "Kích thước chữ" });
-  await user.selectOptions(language, "en"); await user.selectOptions(size, "L");
+  await selectOption(user, language, "en"); await selectOption(user, size, "L");
   expect(document.documentElement).toHaveAttribute("lang", "en"); expect(document.documentElement).toHaveAttribute("data-text-size", "L");
   expect(localStorage.getItem("tenglish-locale")).toBe("en"); expect(localStorage.getItem("tenglish-text-size")).toBe("L"); expect(fetch).not.toHaveBeenCalled();
 });

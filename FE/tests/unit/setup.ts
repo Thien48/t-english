@@ -19,3 +19,9 @@ afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
 });
+
+// Browser APIs required by Radix Select are absent in jsdom.
+for (const method of ["scrollIntoView", "setPointerCapture", "releasePointerCapture"] as const) {
+  if (!HTMLElement.prototype[method]) Object.defineProperty(HTMLElement.prototype, method, { configurable: true, value() {} });
+}
+if (!HTMLElement.prototype.hasPointerCapture) Object.defineProperty(HTMLElement.prototype, "hasPointerCapture", { configurable: true, value: () => false });

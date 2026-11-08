@@ -1,5 +1,6 @@
 "use client";
 
+import { AppCard } from "@/components/app-card";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, RotateCcw } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
@@ -26,11 +27,11 @@ export function ReadingPractice() {
     <fieldset className={styles.filters}><legend>{t.readingLevel}</legend>
       {(["all", "A1", "A2", "B1"] as const).map(value => <label key={value}><input type="radio" name="reading-level" checked={level === value} onChange={() => setLevel(value)} />{value === "all" ? t.readingAll : value}</label>)}
     </fieldset>
-    <div className={styles.cards}>{readingLessons.filter(item => level === "all" || item.level === level).map(item => <article className={styles.card} key={item.id}>
+    <div className={styles.cards}>{readingLessons.filter(item => level === "all" || item.level === level).map(item => <AppCard className={styles.card} key={item.id}>
       <BookOpen aria-hidden="true" size={24} /><span className={styles.level}>{item.level}</span>
       <h2 lang="en">{item.title}</h2><p>{item.questions.length} {t.readingQuestionsCount}</p>
       <button type="button" onClick={() => setLesson(item)} aria-label={`${t.readingStart}: ${item.title}`}>{t.readingStart}<ArrowRight size={17} aria-hidden="true" /></button>
-    </article>)}</div>
+    </AppCard>)}</div>
   </section>;
 }
 

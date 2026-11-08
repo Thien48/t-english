@@ -25,7 +25,7 @@ class PostgresMigrationVerificationTests {
         List<String> ipaBefore = ipaRows(url, schema);
 
         var flyway = Flyway.configure().dataSource(url, USERNAME, PASSWORD).schemas(schema)
-                .defaultSchema(schema).load();
+                .defaultSchema(schema).target("14").load();
         assertThat(flyway.migrate().migrationsExecuted).isEqualTo(1);
         flyway.validate();
         assertThat(flyway.migrate().migrationsExecuted).isZero();
@@ -186,7 +186,7 @@ class PostgresMigrationVerificationTests {
                 var statement = connection.createStatement()) {
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM information_schema.tables "
                     + "WHERE table_schema='public' AND table_name='progress002_rollback_probe'")).isZero();
-            assertThat(singleInt(statement, "SELECT COUNT(*) FROM flyway_schema_history WHERE version='15'"))
+            assertThat(singleInt(statement, "SELECT COUNT(*) FROM flyway_schema_history WHERE version='16'"))
                     .isZero();
             assertThat(singleInt(statement, "SELECT COUNT(*) FROM ipa_sounds")).isEqualTo(6);
         }

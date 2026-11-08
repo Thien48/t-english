@@ -1,4 +1,5 @@
 "use client";
+import { AppSelect } from "@/components/app-select";
 import { useState } from "react";
 import { Pause, Play, RotateCcw, ScrollText } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
@@ -29,9 +30,9 @@ export function Teleprompter() {
       <section className={styles.settings} aria-labelledby="teleprompter-settings">
         <h2 id="teleprompter-settings"><ScrollText size={21} aria-hidden="true" />{t.settings}</h2>
         <label htmlFor="teleprompter-source">{t.source}</label>
-        <select id="teleprompter-source" value={source} onChange={event => { restart(); setSource(event.target.value); setEditorOpen(event.target.value === "custom"); }}>
+        <AppSelect id="teleprompter-source" value={source} onValueChange={value => { restart(); setSource(value); setEditorOpen(value === "custom"); }}>
           {teleprompterSamples.map(item => <option key={item.id} value={item.id}>{item.level} · {item.title}</option>)}<option value="custom">{t.custom}</option>
-        </select>
+        </AppSelect>
         <details className={styles.editor} open={editorOpen} onToggle={event => setEditorOpen(event.currentTarget.open)}><summary>{t.edit}</summary>
         <label htmlFor="teleprompter-script">{t.editor}</label>
         <textarea id="teleprompter-script" value={script} lang="en" maxLength={TELEPROMPTER_LIMIT} rows={8} spellCheck={false}
@@ -39,7 +40,7 @@ export function Teleprompter() {
         <p id="teleprompter-limit" className={styles.counter}>{script.length}/{TELEPROMPTER_LIMIT} {t.limit}</p>
         </details>
         <label htmlFor="teleprompter-font">{t.font}</label>
-        <select id="teleprompter-font" value={fontSize} onChange={event => { restart(); setFontSize(Number(event.target.value)); }}>{[24, 32, 40, 48].map(size => <option key={size} value={size}>{size} px</option>)}</select>
+        <AppSelect id="teleprompter-font" value={fontSize} onValueChange={value => { restart(); setFontSize(Number(value)); }}>{[24, 32, 40, 48].map(size => <option key={size} value={size}>{size} px</option>)}</AppSelect>
         <label htmlFor="teleprompter-speed">{t.speed}</label>
         <div className={styles.speed}><input id="teleprompter-speed" type="range" aria-valuetext={`${speed} ${t.speedUnit}`} min={10} max={100} step={5} value={speed} onChange={event => setSpeed(Number(event.target.value))} /><span aria-hidden="true">{speed} {t.speedUnit}</span></div>
         <p className={styles.hint}>{t.hint}</p>

@@ -1,3 +1,4 @@
+import { selectOption } from "./select-option";
 import { test, expect } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
 import { listeningCopy } from "@/i18n/listening";
@@ -17,7 +18,7 @@ for (const locale of ["vi", "en", "es"] as const) test(`real recording and volat
  const audio=page.locator("audio"); await expect(page.getByRole("heading",{level:1})).toBeFocused();
  await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.duration)).toBeCloseTo(lesson.audio.duration,1);
  expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
- await page.getByRole("combobox",{name:t.speed,exact:true}).selectOption("0.75"); await page.getByRole("button",{name:t.play,exact:true}).click();
+ await selectOption(page.getByRole("combobox",{name:t.speed,exact:true}), "0.75"); await page.getByRole("button",{name:t.play,exact:true}).click();
  await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.currentTime)).toBeGreaterThan(.1);
  expect(await audio.evaluate((a:HTMLAudioElement)=>a.playbackRate)).toBe(.75);
  await page.getByRole("button",{name:t.stop,exact:true}).click(); expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);

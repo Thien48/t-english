@@ -12,8 +12,8 @@ export function GuestMobileMenu({ onOpen }: { onOpen: () => void }) {
   useEffect(() => {
     if (!open) return;
     login.current?.focus();
-    const outside = (event: PointerEvent) => { if (event.target instanceof Node && !root.current?.contains(event.target)) setOpen(false); };
-    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(false); trigger.current?.focus(); } };
+    const outside = (event: PointerEvent) => { if (event.target instanceof Element && !event.target.closest("[data-app-select-content]") && !root.current?.contains(event.target)) setOpen(false); };
+    const escape = (event: KeyboardEvent) => { if (event.key === "Escape" && !(event.target instanceof Element && event.target.closest("[data-app-select-content]"))) { setOpen(false); trigger.current?.focus(); } };
     const media = window.matchMedia("(max-width: 760px)"); const resize = (event: MediaQueryListEvent) => { if (!event.matches) setOpen(false); };
     document.addEventListener("pointerdown", outside); document.addEventListener("keydown", escape); media.addEventListener("change", resize);
     return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); media.removeEventListener("change", resize); };

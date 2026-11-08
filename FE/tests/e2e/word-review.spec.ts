@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { wordReviewCopy } from "@/i18n/word-review";
 import { readingWordCopy } from "@/i18n/reading-words";
 import type { WordNote } from "@/features/vocabulary/word-notes-api";
-const words: WordNote[] = ["usually", "shelf"].map((term, i) => ({ term, id: `00000000-0000-0000-0000-00000000090${i}`, ipa: "/test/", meaningEn: `English ${term}`, meaningVi: `Nghĩa ${term}`, meaningEs: `Español ${term}`, example: `An example of ${term}.`, sourceTitle: "", sourceUrl: "", licenseName: "", licenseUrl: "", translationSource: "authored", createdAt: "2026-10-25T00:00:00Z" }));
+const words: WordNote[] = ["usually", "shelf"].map((term, i) => ({ term, partOfSpeech: "noun", id: `00000000-0000-0000-0000-00000000090${i}`, ipa: "/test/", meaningEn: `English ${term}`, meaningVi: `Nghĩa ${term}`, meaningEs: `Español ${term}`, example: `An example of ${term}.`, sourceTitle: "", sourceUrl: "", licenseName: "", licenseUrl: "", translationSource: "authored", createdAt: "2026-10-25T00:00:00Z" }));
 for (const locale of ["vi", "en", "es"] as const) test(`flashcard reveal, repeat, finish and private session in ${locale}`, async ({ page, context }, testInfo) => {
   const t = wordReviewCopy[locale], w = readingWordCopy[locale]; const writes: string[] = [];
   const stopLabel = locale === "vi" ? "Dừng phát" : locale === "en" ? "Stop" : "Detener";

@@ -1,3 +1,4 @@
+import { selectOption } from "./select-option";
 import { test, expect } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
 import { teleprompterCopy } from "@/i18n/teleprompter";
@@ -33,8 +34,8 @@ for (const locale of ["vi", "en", "es"] as const) test(`actual scrolling control
   await expect(panel.getByRole("progressbar")).toHaveAttribute("value", "0");
   await panel.getByRole("slider", { name: t.speed }).focus(); await panel.getByRole("slider", { name: t.speed }).press("End");
   await expect(panel.getByRole("slider", { name: t.speed })).toHaveValue("100");
-  await panel.getByRole("combobox", { name: t.font }).selectOption("24");
-  await panel.getByRole("combobox", { name: t.source }).selectOption("custom");
+  await selectOption(panel.getByRole("combobox", { name: t.font }), "24");
+  await selectOption(panel.getByRole("combobox", { name: t.source }), "custom");
   const shortScript = Array.from({ length: 9 }, () => "Read this line.").join("\n\n");
   await panel.getByRole("textbox", { name: t.editor, exact: true }).fill(shortScript);
   await expect(start).toBeEnabled();
@@ -45,8 +46,8 @@ for (const locale of ["vi", "en", "es"] as const) test(`actual scrolling control
   await panel.getByRole("button", { name: t.again, exact: true }).click();
   await panel.getByRole("button", { name: t.pause, exact: true }).click();
   await panel.getByRole("button", { name: t.restart }).click();
-  await panel.getByRole("combobox", { name: t.source }).selectOption(teleprompterSamples[0].id);
-  await panel.getByRole("combobox", { name: t.font }).selectOption("32");
+  await selectOption(panel.getByRole("combobox", { name: t.source }), teleprompterSamples[0].id);
+  await selectOption(panel.getByRole("combobox", { name: t.font }), "32");
   expect((await new AxeBuilder({ page }).include('section[aria-labelledby="teleprompter-title"]').withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -59,7 +60,7 @@ test("custom text stays plain and temporary, with empty/short states and draft s
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   await page.goto("/home/teleprompter");
   const panel = page.locator('section[aria-labelledby="teleprompter-title"]');
-  await panel.getByRole("combobox", { name: "Chọn văn bản" }).selectOption("custom");
+  await selectOption(panel.getByRole("combobox", { name: "Chọn văn bản" }), "custom");
   await expect(panel.getByRole("button", { name: "Bắt đầu cuộn" })).toBeDisabled();
   await expect(panel.getByRole("status")).toContainText("nhập văn bản");
   const editor = panel.getByRole("textbox", { name: "Văn bản tiếng Anh", exact: true });
@@ -70,8 +71,8 @@ test("custom text stays plain and temporary, with empty/short states and draft s
   await expect(reader).toHaveText(text);
   await expect(reader.locator("img")).toHaveCount(0);
   await expect(panel.getByRole("status")).toContainText("vừa khung đọc");
-  await panel.getByRole("combobox", { name: "Chọn văn bản" }).selectOption(teleprompterSamples[1].id);
-  await panel.getByRole("combobox", { name: "Chọn văn bản" }).selectOption("custom");
+  await selectOption(panel.getByRole("combobox", { name: "Chọn văn bản" }), teleprompterSamples[1].id);
+  await selectOption(panel.getByRole("combobox", { name: "Chọn văn bản" }), "custom");
   await expect(editor).toHaveValue(text);
   await chooseLocale(page, "en");
   await expect(panel.getByRole("textbox", { name: "English script" })).toHaveValue(text);
@@ -82,6 +83,6 @@ test("custom text stays plain and temporary, with empty/short states and draft s
   await expect(panel.getByRole("region", { name: "Reading window", exact: true })).toContainText("Every morning");
   await page.reload();
   await expect(panel.getByRole("region", { name: "Reading window", exact: true })).toContainText("Every morning");
-  await panel.getByRole("combobox", { name: "Choose a script" }).selectOption("custom");
+  await selectOption(panel.getByRole("combobox", { name: "Choose a script" }), "custom");
   await expect(panel.getByRole("textbox", { name: "English script" })).toHaveValue("");
 });

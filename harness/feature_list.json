@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-04",
+  "updated_at": "2026-11-08",
   "features": [
     {
       "id": "UI-006",
@@ -5681,6 +5681,408 @@
         {
           "path": "FE/src/features/ipa/components/ipa-lab.tsx",
           "observation": "Existing completion API, speech synthesis, guide diagram, video/practice/quiz flows retained."
+        }
+      ]
+    },
+    {
+      "id": "VOCAB-005",
+      "name": "Vocabulary V2 responsive dictionary senses",
+      "description": "User-authorized minimal saved vocabulary cards, mobile detail sheet and lazy additional senses.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "VOCAB-004"
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-005-AC1",
+          "description": "Responsive cards and accessible mobile details preserve saved vocabulary, pronunciation, review and quiz."
+        },
+        {
+          "id": "VOCAB-005-AC2",
+          "description": "Additional senses load only on expansion with independent locale-aware Query caching, errors, retry and accurate provider attribution."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-005-V1",
+          "description": "Targeted FE and BE tests, static checks, production build and six-width light/dark browser verification including lazy loading and cache.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-005-AC1",
+            "VOCAB-005-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-08T04:50:00.779Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "e5e3c2a935a9871fd4f3d2c57225e96665a332dfa0343b032eeccfb6623eeb01",
+          "cwd": ".",
+          "scope": "Sorted path + NUL + bytes + NUL for BE/src/main/java/com/tenglish/dictionary/DictionaryController.java, BE/src/main/java/com/tenglish/dictionary/DictionaryService.java, BE/src/test/java/com/tenglish/dictionary/DictionaryServiceTests.java, FE/src/features/vocabulary/components/dictionary-senses.tsx, FE/src/features/vocabulary/components/word-details.tsx, FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/components/word-notebook.tsx, FE/tests/e2e/vocabulary-v2.spec.ts, FE/tests/unit/dictionary-senses.test.tsx, FE/tests/unit/reading-words.test.tsx, FE/tests/unit/word-review.test.tsx",
+          "requirement_id": "VOCAB-005-V1",
+          "outcome": "pass",
+          "command": "npm.cmd --prefix FE test -- --run tests/unit/reading-words.test.tsx tests/unit/word-review.test.tsx tests/unit/word-quiz.test.ts tests/unit/word-quiz-ui.test.tsx; npm.cmd --prefix FE test -- --run tests/unit/dictionary-senses.test.tsx; .\\BE\\mvnw.cmd -o -f BE/pom.xml -Dtest=DictionaryServiceTests test; npx.cmd --prefix FE playwright test --config FE/playwright.config.ts FE/tests/e2e/vocabulary-v2.spec.ts --project=desktop --reporter=line; npm.cmd --prefix FE run typecheck; npm.cmd --prefix FE run build",
+          "summary": "PASS 25 existing FE regression tests plus 2 new lazy/cache/failure/retry/empty tests. PASS 9 pure dictionary service tests (no Spring context/database/Flyway), including new sense deduplication/POS/licensing test. PASS 12 Chromium browser cases at six requested widths and both themes, initial and mobile-sheet zero requests, expansion one request and cached reopen, no document overflow. Mobile dark/desktop light screenshots inspected. Focused ESLint, typecheck and normal build pass before final additional test-only case. No provider-authored sense translations exist in this adapter, so only returned English definitions/examples displayed. No part-of-speech field exists for saved primary meanings; absent POS omitted. Real provider availability, human assistive technology and other browser engines not verified."
+        },
+        {
+          "checked_at": "2026-11-08T05:05:28.191Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "3f321d60dc0ec02b89021f899b724b5f03affb029aa7f1d34f459f136ab59a84",
+          "cwd": ".",
+          "scope": "Final gap closure; SHA-256 sorted path + NUL + bytes + NUL: BE/src/main/java/com/tenglish/config/SecurityConfig.java, BE/src/main/java/com/tenglish/dictionary/DictionaryService.java, BE/src/test/java/com/tenglish/dictionary/DictionarySensesSecurityTests.java, BE/src/test/java/com/tenglish/dictionary/DictionaryServiceTests.java, FE/src/features/vocabulary/components/word-notebook.module.css, FE/tests/e2e/vocabulary-v2.spec.ts",
+          "requirement_id": "VOCAB-005-V1",
+          "outcome": "pass",
+          "command": ".\\BE\\mvnw.cmd -o -f BE/pom.xml '-Dtest=DictionarySensesSecurityTests,DictionaryServiceTests' test; npx.cmd --prefix FE playwright test --config FE/playwright.config.ts FE/tests/e2e/vocabulary-v2.spec.ts --project=desktop --reporter=line; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS 13 backend tests including homograph stable/separate identity regression and real SecurityConfig filter-chain WebMvc tests (anonymous401,learner200+no-store,unrelated403 before service). WebMvc slice has no database/Flyway; mocked services/principals do not prove OIDC. Fixed confirmed denyAll routing bug with exact senses route matching existing learner/vocabulary-owner authorities. PASS final12 Chromium viewport/theme cases including mobile axe/Escape/focus, lazy load/cache and overflow. Desktop light screenshot reviewed after primary-meaning placement. PASS FE typecheck/normal build in FE cwd. Earlier 3 sense unit tests and25 notebook/review/quiz regressions retained as scoped evidence; provider content-derived IDs may change with upstream content. Human assistive tech, real provider availability and other engines unverified."
+        },
+        {
+          "checked_at": "2026-11-08T05:28:54.837Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b11e2938c2c158dd21c99fa268abc9885b909a8c4c96e918dbc781947837e355",
+          "cwd": "FE",
+          "scope": "Reference UI follow-up; sorted path + NUL + bytes + NUL: FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/components/word-notebook.tsx, FE/tests/e2e/vocabulary-v2.spec.ts",
+          "requirement_id": "VOCAB-005-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/reading-words.test.tsx tests/unit/word-review.test.tsx; npx.cmd playwright test tests/e2e/vocabulary-v2.spec.ts --project=desktop --reporter=line; npx.cmd eslint src/features/vocabulary/components/word-notebook.tsx tests/e2e/vocabulary-v2.spec.ts --max-warnings=0; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "Reference UI restyle with semantic green Light/Dark, header/Flashcard/Quiz placement, compact cards, styled senses disclosure and bottom sheet icon actions. Added local search and newest/alphabetic sort for explicitly loaded entries only. PASS14 affected unit tests and12 browser cases across320/375/430/768/1024/1440 light/dark including search filter/restore, lazy/cache and mobile axe/Escape/focus. Typecheck/scoped ESLint/build pass. Desktop dark/mobile light screenshots reviewed before final sheet icon refinement, final refinement covered in browser rerun. No Work/Travel/Study/Life filters or primary POS badges because saved entries have no such data; no invented total500. No physical device testing."
+        },
+        {
+          "checked_at": "2026-11-08T05:39:56.033Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "07ba53d865526cffabf2fe413ce54129942d1530db2584001d1a0e6e3bb60c2c",
+          "cwd": "FE",
+          "scope": "Reference structure correction; sorted path+NUL+bytes+NUL: FE/src/features/vocabulary/components/dictionary-senses.tsx, FE/src/features/vocabulary/components/word-details.tsx, FE/src/features/vocabulary/components/word-notebook.module.css, FE/src/features/vocabulary/components/word-notebook.tsx, FE/tests/e2e/vocabulary-v2.spec.ts",
+          "requirement_id": "VOCAB-005-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/reading-words.test.tsx tests/unit/word-review.test.tsx tests/unit/dictionary-senses.test.tsx; npx.cmd playwright test tests/e2e/vocabulary-v2.spec.ts --project=desktop --reporter=line; npm.cmd run typecheck; npm.cmd run build; npx.cmd eslint src/features/vocabulary/components/word-details.tsx --max-warnings=0",
+          "summary": "PASS17 relevant unit tests; final12 Chromium cases at six widths/light-dark with mobile tab-triggered senses fetch, no initial/sheet-open fetch, cache/search, axe/Escape/focus. Reference structure correction adds compact mobile chevron cards, desktop native collapse/expand with first result open, mobile primary/senses tabs with arrow-key support, icon close and back-to-list. Content order and density adjusted; screenshot desktop dark/mobile dark inspected before final collapse label/position fix, final fix covered by12-case browser rerun. Typecheck and initial build passed; final normal build result recorded in handoff. Categories and primary POS still omitted for absent saved data."
+        },
+        {
+          "checked_at": "2026-11-08T06:05:17.744Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "60a57192b5f7454c18bb5174198f44350f9e6deb39a8a11368959672abb79786",
+          "cwd": "FE",
+          "scope": "Responsive popup only; sorted path+NUL+bytes+NUL: FE/src/features/vocabulary/components/dictionary-senses.tsx, FE/src/features/vocabulary/components/word-details.module.css, FE/src/features/vocabulary/components/word-details.tsx, FE/tests/e2e/vocabulary-v2.spec.ts",
+          "requirement_id": "VOCAB-005-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/dictionary-senses.test.tsx tests/unit/reading-words.test.tsx tests/unit/word-review.test.tsx; npx.cmd playwright test tests/e2e/vocabulary-v2.spec.ts --project=desktop --reporter=line; npm.cmd run typecheck; npx.cmd eslint src/features/vocabulary/components/word-details.tsx src/features/vocabulary/components/dictionary-senses.tsx tests/e2e/vocabulary-v2.spec.ts --max-warnings=0; npm.cmd run build",
+          "summary": "PASS17 units and12 final Chromium cases at320/375/430/768/1024/1440 light/dark. Popup entry point available at all widths; mobile97dvh,tablet82vw,desktop max900 centered. Separate header/body/footer grid keeps footer stationary with long multi-sense data. Browser asserts popup sizing/centering, no horizontal overflow, tab lazy request/cache/search, axe/Escape/focus. Mobile light/desktop dark long-content screenshots inspected. Optional supplied translation rendered in sense accordion, absent data omitted. Scoped lint/typecheck/normal build pass. No actual provider access or physical devices tested."
+        },
+        {
+          "checked_at": "2026-11-08T06:19:52.628Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "559ec901c3515162657d06ad695c9924591e4953d8b8b94bcc502dc401ab319a",
+          "cwd": "FE",
+          "scope": "Numbered additional-sense popup styling; sorted path+NUL+bytes+NUL: FE/src/features/vocabulary/components/dictionary-senses.tsx, FE/src/features/vocabulary/components/word-details.module.css, FE/tests/e2e/vocabulary-v2.spec.ts, FE/tests/unit/dictionary-senses.test.tsx",
+          "requirement_id": "VOCAB-005-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/dictionary-senses.test.tsx; npx.cmd playwright test tests/e2e/vocabulary-v2.spec.ts --project=desktop --reporter=line; npx.cmd eslint src/features/vocabulary/components/dictionary-senses.tsx tests/unit/dictionary-senses.test.tsx tests/e2e/vocabulary-v2.spec.ts --max-warnings=0; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS3 sense units and12 Chromium popup cases at six widths/light-dark with lazy tab/cache, long definitions, footer position, no horizontal overflow, axe/Escape/focus. Numbered sense cards, highlighted POS, normal-weight definitions, optional translation label and quote example, per-sense disclosure initially open in popup. Redundant outer summary hidden only in popup. Updated tests use definition text and tab roundtrip for cache. Desktop dark screenshot inspected. Scoped lint/typecheck/build PASS. Missing real translations/examples omitted; browser fixtures use synthetic translated examples only."
+        },
+        {
+          "checked_at": "2026-11-08T06:24:42.104Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "7bc9aecc07df9333a60342274b82edb8af7db21e6cdc2ab3811d8967fb3cf8f4",
+          "cwd": ".",
+          "scope": "Vietnamese per-sense translation correction; sorted path+NUL+bytes+NUL: BE/src/main/java/com/tenglish/dictionary/DictionaryService.java, BE/src/test/java/com/tenglish/dictionary/DictionaryServiceTests.java, FE/src/features/vocabulary/components/dictionary-senses.tsx, FE/tests/unit/dictionary-senses.test.tsx",
+          "requirement_id": "VOCAB-005-V1",
+          "outcome": "pass",
+          "command": ".\\BE\\mvnw.cmd -o -f BE/pom.xml '-Dtest=DictionaryServiceTests,DictionarySensesSecurityTests' test; npm.cmd --prefix FE test -- --run tests/unit/dictionary-senses.test.tsx; npx.cmd --prefix FE playwright test --config FE/playwright.config.ts FE/tests/e2e/vocabulary-v2.spec.ts --project=desktop --reporter=line; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS15 pure/WebMvc backend tests incl definition-specific Vietnamese translation, provenance, cached reuse and provider503 preserves English. No database/Flyway. PASS3 FE sense tests now assert Vietnamese and MyMemory attribution. PASS12 Chromium fixture cases across six widths/light-dark, lazy/cache/axe/long wrapping/focus. Scoped lint/typecheck/normal build PASS in FE. Provider translation uses fixed MyMemory, shared character budget and bounded successful cache, skips>500-char definitions and stops scheduling after8seconds; unavailable translations explicitly labeled. Lookup uses English base to avoid unrelated primary-word/example translations. Live provider availability/quality not tested."
+        }
+      ]
+    },
+    {
+      "id": "PREF-003",
+      "name": "Consistent accessible select controls",
+      "description": "Use Radix Select for existing choices with green themes, keyboard access and reliable dismissal.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "PREF-002"
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/components/app-select.tsx",
+          "observation": "Reusable Radix Select wrapper for all prior native select inputs with existing callbacks and values."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "PREF-003-AC1",
+          "description": "Existing app selects share a themed accessible control that dismisses on selection/outside/Escape, retaining values, dialogs and preference panels."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "PREF-003-V1",
+          "description": "Affected unit/browser flows, explicit dismissal/keyboard/accessibility checks, lint/typecheck/build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PREF-003-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-08T07:16:23.876Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "aef2632b258ea4270c4b2631d7e1f5133db57a8d51a9c55f08779546fec58ca5",
+          "cwd": "FE",
+          "scope": "Sorted path+NUL+full bytes+NUL (pre-existing dirty content included): FE/package-lock.json, FE/package.json, FE/src/app/globals.css, FE/src/components/app-select.module.css, FE/src/components/app-select.tsx, FE/src/components/preferences.tsx, FE/src/features/account/components/profile-form.tsx, FE/src/features/guest/guest-mobile-menu.tsx, FE/src/features/listening/components/dictation-dialog.tsx, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/teleprompter/components/teleprompter.tsx, FE/src/features/vocabulary/components/word-notebook.tsx, FE/tests/e2e/preferences-helpers.ts, FE/tests/e2e/select-dropdown.spec.ts, FE/tests/e2e/select-option.ts, FE/tests/select-option.ts, FE/tests/unit/setup.ts",
+          "requirement_id": "PREF-003-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/preferences.test.tsx tests/unit/listening-practice.test.tsx tests/unit/teleprompter.test.tsx tests/unit/profile-form.test.tsx tests/unit/guest-mobile-menu.test.tsx tests/unit/dictation.test.tsx; npm.cmd test -- --maxWorkers=2; npm.cmd test -- --run tests/unit/ipa-quiz-engine.test.ts --testTimeout=15000; npx.cmd playwright test tests/e2e/select-dropdown.spec.ts tests/e2e/preferences-japanese-size.spec.ts tests/e2e/guest-mobile-menu.spec.ts tests/e2e/listening.spec.ts tests/e2e/teleprompter.spec.ts tests/e2e/profile.spec.ts --reporter=line; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS26 focused units; full suite170/171 passed with one unrelated IPA combinatorial test hitting5second timeout under concurrent browser load; isolated6/6 IPA-engine tests passed at15second timeout. PASS57 Chromium cases desktop/tablet/mobile incl explicit select outside-click/Escape/selection closure, focus, axe, no overflow; existing language/size/guest/account/listening/profile/teleprompter flows. Full lint/typecheck/normal build PASS. Reviewed desktop/mobile select screenshots. Added pinned @radix-ui/react-select2.4.1 and shared themed wrapper; all8 native app selects replaced. Portal remains within native dialog when needed; parent preferences/guest panel ignores events from select portal. Test helpers updated to user-visible option interactions; jsdom-only missing pointer/scroll APIs stubbed. Human screen-reader, physical-device and other engines unverified."
+        }
+      ]
+    },
+    {
+      "id": "VOCAB-006",
+      "name": "Flashcard reference redesign",
+      "description": "Authorized visual-only redesign of single active flashcard front/back, review controls and progress.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "VOCAB-001"
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/vocabulary/components/word-review.module.css",
+          "observation": "UI redesign around original reducer and session queue; one visible front or back with existing review actions."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-006-AC1",
+          "description": "One active centered flashcard follows supplied reference, front word/IPA/audio and back meanings/definition/example, preserves queue/grading/progress and responsive themed accessibility."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-006-V1",
+          "description": "Unit and existing review browser regressions, screenshots front/back375/768/1440 light/dark, axe, lint/typecheck/build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-006-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-08T07:27:34.483Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6d3a882154c60723b1441fdc77ce507dd70cbb6acf37f0615616621f6b23e237",
+          "cwd": "FE",
+          "scope": "Sorted path+NUL+full bytes+NUL: FE/src/features/vocabulary/components/word-review.module.css, FE/src/features/vocabulary/components/word-review.tsx, FE/tests/e2e/flashcard-design.spec.ts",
+          "requirement_id": "VOCAB-006-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/word-review.test.tsx; npm.cmd test -- --maxWorkers=2 --testTimeout=15000; npx.cmd playwright test tests/e2e/flashcard-design.spec.ts tests/e2e/word-review.spec.ts --reporter=line; npx.cmd playwright test tests/e2e/flashcard-design.spec.ts --project=desktop --reporter=line; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS171 FE units with15second limit for existing combinatorial tests; PASS6 review units repeated after final front/back JSX changes. PASS18 distinct Chromium cases (6 new viewport/theme +12 existing review journeys),12 duplicate explicit-matrix cases skipped on tablet/mobile projects. Initial6 new visual tests exposed an incomplete CRLF-sensitive text edit, fixed source and complete18-case rerun passed. Final6 visual cases repeated after typography specificity fix. Captured front/back screenshots375/768/1440 light/dark and inspected all12 images; dark reviewed before final font-only fix, final light images reviewed after fix. Axe and overflow assertions pass. Preserves single active card, reducer queue/review/progress/restart, localized meaning fallback and speech. Back adds available saved Vietnamese/English definition and quote example; no invented POS/bookmark/shuffle/options or navigation logic. Existing modal retained. Full lint/typecheck/production build pass; no dependencies/API/BE changes. Human screen-reader/physical devices/WebKit unverified."
+        },
+        {
+          "checked_at": "2026-11-08T07:56:26.897828Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "dd8bd139c44d8797d352dc8593656183a8d143e5f98e85f00fb401124fef439c",
+          "cwd": "FE",
+          "scope": "SHA-256 sorted path + NUL + bytes + NUL: FE/src/features/vocabulary/components/word-review.module.css, FE/src/features/vocabulary/components/word-review.tsx, FE/tests/e2e/flashcard-design.spec.ts",
+          "requirement_id": "VOCAB-006-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/word-review.test.tsx; npm.cmd test -- --maxWorkers=2 --testTimeout=15000; npx.cmd playwright test tests/e2e/flashcard-design.spec.ts tests/e2e/word-review.spec.ts --reporter=line; npx.cmd playwright test tests/e2e/flashcard-design.spec.ts --project=desktop --reporter=line; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "Final screenshot comparison refined mobile vertical balance after initial pass. Desktop dialog max960px with centered560px card; mobile uses100dvh, safe areas, persistent header/progress, vertical scroll on short screens, and review actions below the card. Final screenshots at375x844,768x1024,1440x900 in both themes captured and inspected; fixed narrow desktop, inset mobile popup, spacing, copy density, inherited footer alignment and mobile dead space. Conditional POS badge renders only if provided by saved data; current saved-word API has no POS field, so none is fabricated. PASS171 FE unit tests,6 targeted review units,19 distinct Chromium journeys (7 design incl short-height scroll +12 existing review flows),12 duplicate viewport-matrix skips; axe WCAG AA on both faces, no horizontal overflow, review/retry completion passes. Full lint/typecheck/build PASS. No API/backend/dependency changes; prior dirty files preserved. Physical devices, other browsers and human screen readers unverified."
+        },
+        {
+          "checked_at": "2026-11-08T08:32:39.937Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "42de9da85ba8a070051adf087e4449681e6fae583e4f575b205329bf81929690",
+          "cwd": "FE",
+          "scope": "Sorted path + NUL + bytes + NUL: FE/src/features/vocabulary/components/word-review.module.css, FE/src/features/vocabulary/components/word-review.tsx, FE/tests/e2e/flashcard-design.spec.ts",
+          "requirement_id": "VOCAB-006-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/word-review.test.tsx; npx.cmd playwright test tests/e2e/flashcard-design.spec.ts tests/e2e/word-review.spec.ts --reporter=line; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "Reference fidelity correction: inline IPA/audio, compact Flashcard heading, session/speech explanations retained for assistive technology and speech tooltip, softer SVG waves, green token-derived card shading, prominent back meaning and labelled example, balanced centered controls. Screenshots use temperature without fabricated POS; optional POS remains only for supplied data. PASS6 unit tests,19 Chromium journeys,14 duplicate matrix skips; axe front/back, overflow, keyboard/review and short-screen scrolling. Captured12 front/back screenshots375/768/1440 both themes; inspected desktop dark front/back and mobile light back. Initial9 browser regressions found changed dialog accessible name; retained localized name and reran all19 successfully. Full lint/typecheck/build PASS. No new API/backend/dependency work; no physical device or other engine tests."
+        },
+        {
+          "checked_at": "2026-11-08T15:27:37.317Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c60fd75dff837a8a1df20a3cd21441e0896be7d0e90b607606afa6ca0635b595",
+          "cwd": "FE",
+          "scope": "SHA256 full bytes FE/src/features/vocabulary/components/word-review.module.css",
+          "requirement_id": "VOCAB-006-V1",
+          "outcome": "pass",
+          "command": "npx.cmd playwright test tests/e2e/flashcard-design.spec.ts --project=desktop --reporter=line; npm.cmd run build",
+          "summary": "CSS-only reference correction: emerald card gradient,16px corners,560x370 desktop proportions, brighter inset definition/example surfaces, stronger double-wave silhouette, pill flip and red/deep-green grade actions. PASS7 viewport/theme/axe/scroll/review cases;12 screenshots captured, desktop front/back visually inspected. Build passes. Prior functional/unit evidence unchanged; current API still lacks POS."
+        },
+        {
+          "checked_at": "2026-11-08T15:49:02.224Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b4810c195dc312cb2e6e670359ae0f879ec66a70c05c69d11bdf74dc8e8656da",
+          "cwd": ".",
+          "scope": "Sorted path+NUL+bytes(or DELETED)+NUL: BE/src/main/java/com/tenglish/dictionary/DictionaryEntry.java, BE/src/main/java/com/tenglish/dictionary/DictionaryService.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordData.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesController.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesService.java, BE/src/main/resources/db/migration/V15__add_word_note_part_of_speech.sql, BE/src/test/java/com/tenglish/account/PostgresMigrationVerificationTests.java, BE/src/test/java/com/tenglish/dictionary/DictionaryServiceTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordNotesIntegrationTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordNotesMigrationPostgresTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordPartOfSpeechMigrationTests.java, BE/src/test/resources/db/failure/V15__progress002_transaction_rollback_probe.sql, BE/src/test/resources/db/failure/V16__progress002_transaction_rollback_probe.sql, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/components/word-part-of-speech.tsx, FE/src/features/vocabulary/components/word-review.module.css, FE/src/features/vocabulary/components/word-review.tsx, FE/src/features/vocabulary/word-notes-api.ts, FE/tests/e2e/flashcard-design.spec.ts, FE/tests/unit/word-part-of-speech.test.tsx",
+          "outcome": "pass",
+          "requirement_id": "VOCAB-006-V1",
+          "command": "FE cwd: npm.cmd test -- --run tests/unit/word-part-of-speech.test.tsx tests/unit/word-review.test.tsx tests/unit/reading-words.test.tsx; npx.cmd playwright test tests/e2e/flashcard-design.spec.ts tests/e2e/word-review.spec.ts tests/e2e/floating-dictionary.spec.ts --reporter=line; npx.cmd playwright test tests/e2e/flashcard-design.spec.ts --project=desktop --reporter=line; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "Current review UI reverified with POS integration;17 affected units, existing review/dictionary browser regressions and8 final layout/POS flows pass. Screenshot matrix375/768/1440 Light/Dark, axe front/back, scrolling/focus, lint/typecheck/build pass. Existing review reducer unchanged; new POS component only enriches after explicit action."
+        }
+      ]
+    },
+    {
+      "id": "VOCAB-007",
+      "name": "Saved word part of speech",
+      "description": "Approved V15 dictionary-to-notebook POS and explicit exact-sense enrichment of old words; reference dialog colors.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "VOCAB-005",
+        "VOCAB-006"
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-007-AC1",
+          "description": "Dictionary primary POS persists through save/list and renders immediately when known; legacy active cards automatically enrich with exact unambiguous definition matching, bounded requests and manual error/no-match retry."
+        },
+        {
+          "id": "VOCAB-007-AC2",
+          "description": "Approved additive V15 preserves old notes; owner isolation, validation, CSRF and provider-failure behavior remain safe; reference dialog colors work in both themes."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-007-V1",
+          "description": "Targeted parser/service/HTTP owner-security tests and approved disposable PostgreSQL17 upgrade/integration tests, H2 supplementary.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-007-AC1",
+            "VOCAB-007-AC2"
+          ]
+        },
+        {
+          "id": "VOCAB-007-V2",
+          "description": "FE unit/browser POS new/legacy/failure scenarios, theme screenshots, lint/typecheck/build and focused security review.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-007-AC1",
+            "VOCAB-007-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-08T15:49:02.224Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b4810c195dc312cb2e6e670359ae0f879ec66a70c05c69d11bdf74dc8e8656da",
+          "cwd": ".",
+          "scope": "Sorted path+NUL+bytes(or DELETED)+NUL: BE/src/main/java/com/tenglish/dictionary/DictionaryEntry.java, BE/src/main/java/com/tenglish/dictionary/DictionaryService.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordData.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesController.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesService.java, BE/src/main/resources/db/migration/V15__add_word_note_part_of_speech.sql, BE/src/test/java/com/tenglish/account/PostgresMigrationVerificationTests.java, BE/src/test/java/com/tenglish/dictionary/DictionaryServiceTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordNotesIntegrationTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordNotesMigrationPostgresTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordPartOfSpeechMigrationTests.java, BE/src/test/resources/db/failure/V15__progress002_transaction_rollback_probe.sql, BE/src/test/resources/db/failure/V16__progress002_transaction_rollback_probe.sql, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/components/word-part-of-speech.tsx, FE/src/features/vocabulary/components/word-review.module.css, FE/src/features/vocabulary/components/word-review.tsx, FE/src/features/vocabulary/word-notes-api.ts, FE/tests/e2e/flashcard-design.spec.ts, FE/tests/unit/word-part-of-speech.test.tsx",
+          "outcome": "pass",
+          "requirement_id": "VOCAB-007-V1",
+          "command": "BE cwd: sanitized fixture-only TEST_DB_URL/USERNAME/PASSWORD/DRIVER and UPGRADE_DB_URL/FAILURE_DB_URL; mvnw.cmd -o clean test -Dtest=DictionaryServiceTests,DictionarySensesSecurityTests,WordNotesIntegrationTests,WordPartOfSpeechMigrationTests,WordNotesMigrationPostgresTests,PostgresMigrationVerificationTests; H2 supplementary mvnw.cmd -o -Dtest=DictionaryServiceTests,DictionarySensesSecurityTests,WordNotesIntegrationTests test",
+          "summary": "Approved plan0011. Named new container tenglish-pos-v15-verification (PostgreSQL17.11), resolved loopback55417/database tenglish_pos_v15_test, fixture credentials, no inherited DB/JVM overrides. PASS35 PostgreSQL tests: primary definition/POS association, exact-sense/ambiguous/provider-failure enrichment, POS roundtrip/input rejection, owner A/B and CSRF/anonymous controls, concurrent first-write preservation/deleted-note safety; V14->V15 retains old content and defaults POS blank, idempotency, prior migration upgrades and DDL rollback. Clean run excludes stale deleted V15 failure fixture, now V16; previous upgrade tests pinned to their intended13/14 versions. PASS26 supplementary H2 tests with1 PostgreSQL-only skip. Initial H2 anonymous POST expectation lacked CSRF and correctly returned403; corrected test suppliedCSRF then401. Final active-owner join tested on both engines. Test container removed; existing app DB untouched. Controlled providers/principals do not establish live provider quality or OIDC verification."
+        },
+        {
+          "checked_at": "2026-11-08T15:49:02.224Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b4810c195dc312cb2e6e670359ae0f879ec66a70c05c69d11bdf74dc8e8656da",
+          "cwd": ".",
+          "scope": "Sorted path+NUL+bytes(or DELETED)+NUL: BE/src/main/java/com/tenglish/dictionary/DictionaryEntry.java, BE/src/main/java/com/tenglish/dictionary/DictionaryService.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordData.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesController.java, BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesService.java, BE/src/main/resources/db/migration/V15__add_word_note_part_of_speech.sql, BE/src/test/java/com/tenglish/account/PostgresMigrationVerificationTests.java, BE/src/test/java/com/tenglish/dictionary/DictionaryServiceTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordNotesIntegrationTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordNotesMigrationPostgresTests.java, BE/src/test/java/com/tenglish/vocabulary/notes/WordPartOfSpeechMigrationTests.java, BE/src/test/resources/db/failure/V15__progress002_transaction_rollback_probe.sql, BE/src/test/resources/db/failure/V16__progress002_transaction_rollback_probe.sql, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/components/word-part-of-speech.tsx, FE/src/features/vocabulary/components/word-review.module.css, FE/src/features/vocabulary/components/word-review.tsx, FE/src/features/vocabulary/word-notes-api.ts, FE/tests/e2e/flashcard-design.spec.ts, FE/tests/unit/word-part-of-speech.test.tsx",
+          "outcome": "pass",
+          "requirement_id": "VOCAB-007-V2",
+          "command": "FE cwd: npm.cmd test -- --run tests/unit/word-part-of-speech.test.tsx tests/unit/word-review.test.tsx tests/unit/reading-words.test.tsx; npx.cmd playwright test tests/e2e/flashcard-design.spec.ts tests/e2e/word-review.spec.ts tests/e2e/floating-dictionary.spec.ts --reporter=line; npx.cmd playwright test tests/e2e/flashcard-design.spec.ts --project=desktop --reporter=line; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS17 targeted units and29 distinct browser journeys (28 review/dictionary/layout plus final explicit legacy flow);14 duplicate matrix skips in combined run. Final8 design/POS journeys pass after last CSS, incl no implicit enrichment, error/retry, no match, actual returned noun badge and preserved state on reopen; new-save helper forwards POS with CSRF. Front/back screenshots375/768/1440 both themes captured; desktop dark front/back and mobile light back inspected. Outer dialog now deep forest green with a lighter emerald card, persistent mobile header opaque while scrolling. Full lint/typecheck/normal build pass. Focused security review: private read/fill owner-scoped with active-owner join/lock, CSRF via existing chain, provider hosts fixed, per-owner/global rates+permit/time/size bounds, conditional POS-only update cannot overwrite meanings/resurrect deleted notes; no outstanding finding in this scope. No live DB activation, physical devices or additional engines tested."
+        },
+        {
+          "checked_at": "2026-11-08T16:13:12.313Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "1828b9902ff4fb797b8070f788fb7aa84f6ea397549bc402e9c5aff41556d0bf",
+          "scope": "Sorted path+NUL+bytes+NUL: FE/src/features/vocabulary/components/word-part-of-speech.tsx, FE/src/features/vocabulary/components/word-review.tsx, FE/tests/e2e/flashcard-design.spec.ts, FE/tests/e2e/word-review.spec.ts, FE/tests/unit/word-part-of-speech.test.tsx, FE/tests/unit/word-review.test.tsx",
+          "cwd": "FE",
+          "requirement_id": "VOCAB-007-V2",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/word-part-of-speech.test.tsx tests/unit/word-review.test.tsx; npx.cmd playwright test tests/e2e/flashcard-design.spec.ts tests/e2e/word-review.spec.ts --reporter=line; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "User authorized automatic active-card enrichment. Known POS renders without fetch; missing POS starts one request on mount, reuses its promise across effect replay, ignores late completions on unmount and keeps retry explicit after errors/no-match. Round-level empty results suppress automatic repeat calls on revisiting the same word. Parent notebook retains successful POS for reopen. PASS9 units and20 Chromium cases,16 duplicate matrix skips; auto/error/no-match/retry/reopen journey and existing keyboard/review/axe/overflow/theme matrix pass. Updated known-POS review fixtures preserve session-only no-write assertions. Initial tests still expected old explicit trigger/no-fetch semantics; corrected fixtures/assertions then reran successfully. Lint/typecheck/build pass. Backend/migration unchanged; prior PostgreSQL/H2 evidence remains applicable. No existing DB activation performed."
+        }
+      ]
+    },
+    {
+      "id": "UI-007",
+      "name": "Shared emerald card surface",
+      "description": "User-authorized reusable emerald fill and mint border for content cards across learning screens, with Light/Dark tokens.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "UI-001",
+        "UI-004",
+        "UI-005",
+        "UI-006"
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/components/app-card.tsx",
+          "observation": "Reusable semantic card wrapper; feature classes retain layout."
+        },
+        {
+          "path": "FE/src/app/card-surfaces.css",
+          "observation": "Shared Light/Dark emerald surface and mint border tokens; data-app-card also supports existing Next Link/flashcard markup."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "UI-007-AC1",
+          "description": "Shared AppCard and CSS tokens supply consistent themed background/border to Reading, Listening, IPA, Vocabulary, Speaking, Progress and learning-home content cards; controls and layout behavior remain intact."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-007-V1",
+          "description": "Targeted static/browser regressions and shared surface screenshots at375/1440 Light/Dark; lint/typecheck/build and Harness.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-007-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-08T16:22:07.945Z",
+          "revision": "bc4d5a505a1779e0f89f408ff97fcb46727327a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "da37434d819344e534e0f37bcb54cff6980ae5d5c5e033865f13acded5a97903",
+          "cwd": "FE",
+          "scope": "Sorted path+NUL+bytes+NUL: FE/src/app/card-surfaces.css, FE/src/app/globals.css, FE/src/app/home/page.tsx, FE/src/components/app-card.tsx, FE/src/features/ipa/components/ipa-lab.tsx, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/components/vocabulary-preview.tsx, FE/src/features/progress/components/exercise-history.tsx, FE/src/features/progress/components/progress-panel.tsx, FE/src/features/reading/components/reading-practice.tsx, FE/src/features/speaking/speaking-lab.tsx, FE/src/features/vocabulary/components/word-notebook.tsx, FE/src/features/vocabulary/components/word-review.module.css, FE/src/features/vocabulary/components/word-review.tsx, FE/tests/e2e/card-surfaces.spec.ts",
+          "requirement_id": "UI-007-V1",
+          "outcome": "pass",
+          "command": "npm.cmd run typecheck; npx.cmd playwright test tests/e2e/card-surfaces.spec.ts tests/e2e/reading.spec.ts tests/e2e/listening.spec.ts tests/e2e/ipa-card-layout.spec.ts tests/e2e/progress-composition.spec.ts --reporter=line; npm.cmd test -- --run tests/unit/reading-practice.test.tsx tests/unit/listening-practice.test.tsx tests/unit/ipa-lab.test.tsx tests/unit/speaking-lab.test.tsx tests/unit/progress-panel.test.tsx tests/unit/exercise-history.test.tsx tests/unit/reading-words.test.tsx tests/unit/word-review.test.tsx --maxWorkers=2; npm.cmd run lint; npm.cmd run build",
+          "summary": "PASS58 affected units,49 distinct Chromium cases and32 explicit duplicate-matrix skips, lint/typecheck/normal build. New4 surface tests cover6 pages at375/1440 Light/Dark,24 screenshots; computed border/background matches shared palette and no horizontal overflow. Existing IPA six-width both-theme targets/overlap, reading/listening/progress journeys pass. Inspected desktop dark Reading/IPA and mobile light Reading images. Migrated content articles in Reading/Listening/IPA/Vocabulary/Speaking/Progress/history and home Link cards; flashcard fill/border now consumes same tokens. Surface only, no new behavior/dependency/API/BE change; wave remains flashcard-specific. No physical devices or additional browser engines checked."
         }
       ]
     }

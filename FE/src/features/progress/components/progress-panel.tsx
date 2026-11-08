@@ -1,5 +1,6 @@
 "use client";
 
+import { AppCard } from "@/components/app-card";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/i18n/locale-provider";
@@ -211,7 +212,7 @@ export function ProgressPanel() {
         const busy = savingId === item.id;
         const statusLabel = item.status === "completed" ? t.progressCompleted : t.progressInProgress;
         const checkpointId = `resume-position-${item.id}`;
-        return <article className={styles.card} key={item.id}>
+        return <AppCard className={styles.card} key={item.id}>
           <div className={styles.cardHeader}>
             <div><p className="eyebrow">{item.contentKey}</p><h2>{item.title}</h2></div>
             <span className={`${styles.status} ${styles[item.status]}`}>{statusLabel}</span>
@@ -238,7 +239,7 @@ export function ProgressPanel() {
               : t.progressNoCheckpoint}
           </p>}
           {feedbackText(item.id)}
-        </article>;
+        </AppCard>;
       })}
     </div>}
     {result?.status === "ready" && <ExerciseHistory />}

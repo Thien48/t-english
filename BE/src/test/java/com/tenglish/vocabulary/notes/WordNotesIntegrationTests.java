@@ -125,6 +125,50 @@ class WordNotesIntegrationTests {
         mvc.perform(get("/api/v1/dictionary").with(asUser(a)).param("term","word").param("locale","invalid")).andExpect(status().isBadRequest());
         assertThat(service.list(a,null,0,10).items()).isEmpty();
     }
+    @Test void partOfSpeechRoundtripValidationAndLegacyEnrichment() throws Exception {
+        String withPart=BODY.replace("\"term\":", "\"partOfSpeech\":\"noun\",\"term\":");
+        var saved=mvc.perform(post("/api/v1/me/word-notes").with(asUser(a)).with(csrf()).contentType("application/json").content(withPart))
+            .andExpect(status().isCreated()).andExpect(jsonPath("$.partOfSpeech").value("noun")).andReturn();
+        String id=mapper.readTree(saved.getResponse().getContentAsString()).get("id").stringValue();
+        mvc.perform(get("/api/v1/me/word-notes").with(asUser(a))).andExpect(jsonPath("$.items[0].partOfSpeech").value("noun"));
+        mvc.perform(post("/api/v1/me/word-notes").with(asUser(a)).with(csrf()).contentType("application/json").content(withPart.replace("noun","<script>"))).andExpect(status().isBadRequest());
+        jdbc.update("UPDATE word_notes SET part_of_speech='' WHERE id=?",UUID.fromString(id));
+        when(provider.definition("journey")).thenReturn(new HttpDictionaryProvider.Result(200,mapper.readTree("[{\"meanings\":[{\"partOfSpeech\":\"noun\",\"definitions\":[{\"definition\":\"a trip\"}]}]}]")));
+        String path="/api/v1/me/word-notes/"+id+"/part-of-speech";
+        mvc.perform(post(path).with(csrf())).andExpect(status().isUnauthorized());
+        mvc.perform(post(path).with(asUser(a))).andExpect(status().isForbidden());
+        mvc.perform(post(path).with(asUser(a)).with(csrf().useInvalidToken())).andExpect(status().isForbidden());
+        mvc.perform(post(path).with(asUser(b)).with(csrf())).andExpect(status().isNotFound());
+        verifyNoInteractions(provider);
+        mvc.perform(post(path).with(asUser(a)).with(csrf())).andExpect(status().isOk()).andExpect(header().string("Cache-Control","no-store")).andExpect(jsonPath("$.partOfSpeech").value("noun")).andExpect(jsonPath("$.meaningEn").value("a trip"));
+        clearInvocations(provider);
+        mvc.perform(post(path).with(asUser(a)).with(csrf())).andExpect(status().isOk());
+        verifyNoInteractions(provider);
+        assertThat(service.list(b,null,0,10).items()).isEmpty();
+    }
+    @Test void ambiguousAndFailedEnrichmentPreserveNotes() throws Exception {
+        var note=service.save(a,input()).note(); String path="/api/v1/me/word-notes/"+note.id()+"/part-of-speech";
+        when(provider.definition("journey")).thenReturn(new HttpDictionaryProvider.Result(503,null));
+        mvc.perform(post(path).with(asUser(a)).with(csrf())).andExpect(status().isServiceUnavailable());
+        assertThat(service.get(a,note.id()).partOfSpeech()).isEmpty();
+        when(provider.definition("journey")).thenReturn(new HttpDictionaryProvider.Result(200,mapper.readTree("[{\"meanings\":[{\"partOfSpeech\":\"noun\",\"definitions\":[{\"definition\":\"a trip\"}]},{\"partOfSpeech\":\"verb\",\"definitions\":[{\"definition\":\"a trip\"}]}]}]")));
+        mvc.perform(post(path).with(asUser(a)).with(csrf())).andExpect(status().isOk()).andExpect(jsonPath("$.partOfSpeech").value(""));
+        assertThat(service.get(a,note.id()).meaningEn()).isEqualTo("a trip");
+        jdbc.update("UPDATE users SET status='deleting' WHERE id=?",a);
+        assertThatThrownBy(()->service.fillPartOfSpeech(a,note.id(),note.meaningEn(),"noun")).isInstanceOf(LocalAccountUnavailableException.class);
+    }
+    @Test void concurrentPartEnrichmentPreservesFirstWriteAndCannotResurrectDeletedWord() throws Exception {
+        var note=service.save(a,input()).note();
+        try(var pool=Executors.newFixedThreadPool(2)) {
+            var first=pool.submit(()->service.fillPartOfSpeech(a,note.id(),note.meaningEn(),"noun"));
+            var second=pool.submit(()->service.fillPartOfSpeech(a,note.id(),note.meaningEn(),"verb"));
+            first.get(10,TimeUnit.SECONDS);second.get(10,TimeUnit.SECONDS);
+        }
+        assertThat(service.get(a,note.id()).partOfSpeech()).isIn("noun","verb");
+        service.remove(a,note.id().toString());
+        assertThatThrownBy(()->service.fillPartOfSpeech(a,note.id(),note.meaningEn(),"noun")).isInstanceOf(com.tenglish.dictionary.WordProblem.class);
+        assertThat(service.list(a,null,0,10).items()).isEmpty();
+    }
     private RequestPostProcessor asUser(UUID id) {
         var principal = new LocalUserPrincipal(id, Set.of(ApplicationRole.USER));
         var auth = UsernamePasswordAuthenticationToken.authenticated(principal, null,

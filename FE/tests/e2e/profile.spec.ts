@@ -1,3 +1,4 @@
+import { selectOption } from "./select-option";
 import { test, expect } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -34,7 +35,7 @@ test("learner can update language and timezone through the CSRF-protected same-o
   await page.goto("/home/profile");
 
   await expect(page.getByRole("heading", { name: "Hồ sơ của bạn" })).toBeVisible();
-  await page.getByLabel("Ngôn ngữ ưu tiên").selectOption("en");
+  await selectOption(page.getByLabel("Ngôn ngữ ưu tiên"), "en");
   await page.getByLabel("Múi giờ").fill("America/Toronto");
   await page.getByRole("button", { name: "Lưu tùy chọn" }).click();
   await expect(page.getByRole("status")).toHaveText("Profile preferences saved.");

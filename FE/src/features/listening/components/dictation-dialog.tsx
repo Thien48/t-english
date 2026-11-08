@@ -1,5 +1,6 @@
 "use client";
 
+import { AppSelect } from "@/components/app-select";
 import { useEffect, useId, useRef, useState } from "react";
 import { Play, RotateCcw, Square, X } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
@@ -46,7 +47,7 @@ function DictationSentence({ lesson, exercise, index, total, onNext }: { lesson:
   return <>
     <p className={styles.count}>{t.sentence} {index + 1}/{total}</p><p>{t.instruction}</p>
     <audio ref={audioRef} src={lesson.audio.src} preload="metadata" /><div className={styles.player}>
-      <label htmlFor={`${id}-speed`}>{l.speed}</label><select id={`${id}-speed`} value={speed} disabled={busy} onChange={event => setSpeed(Number(event.target.value))}><option value={0.75}>{l.slow} · 0.75×</option><option value={1}>{l.normal} · 1×</option></select>
+      <label htmlFor={`${id}-speed`}>{l.speed}</label><AppSelect id={`${id}-speed`} value={speed} disabled={busy} onValueChange={value => setSpeed(Number(value))}><option value={0.75}>{l.slow} · 0.75×</option><option value={1}>{l.normal} · 1×</option></AppSelect>
       <button type="button" disabled={busy} onClick={() => speech.play(audioCue(lesson, exercise.clip).start, audioCue(lesson, exercise.clip).end, speed)}><Play size={17} aria-hidden="true" />{busy ? l[speech.state] : l.play}</button>{busy && <button type="button" onClick={speech.stop}><Square size={17} aria-hidden="true" />{l.stop}</button>}
     </div>
     <p className={styles.hint}>{listeningAudioCopy[locale].note}</p>{speech.error && <p role="alert">{l[speech.error]}</p>}

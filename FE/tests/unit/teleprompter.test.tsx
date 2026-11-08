@@ -1,3 +1,4 @@
+import { selectOption } from "../select-option";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -73,15 +74,15 @@ it("handles short and empty scripts, bounds plain custom text, retains its draft
   const { user, viewport } = setup(0);
   expect(screen.getByRole("button", { name: "Bắt đầu cuộn" })).toBeDisabled();
   expect(screen.getByRole("status")).toHaveTextContent("vừa khung đọc");
-  await user.selectOptions(screen.getByLabelText("Chọn văn bản"), "custom");
+  await selectOption(user, screen.getByLabelText("Chọn văn bản"), "custom");
   expect(screen.getByRole("status")).toHaveTextContent("nhập văn bản");
   const editor = screen.getByRole("textbox", { name: "Văn bản tiếng Anh" });
   expect(editor).toHaveAttribute("maxLength", String(TELEPROMPTER_LIMIT));
   await user.click(editor); await user.paste('<img src=x onerror="alert(1)">');
   expect(viewport.querySelector("img")).toBeNull();
   expect(viewport).toHaveTextContent('<img src=x onerror="alert(1)">');
-  await user.selectOptions(screen.getByLabelText("Chọn văn bản"), teleprompterSamples[1].id);
-  await user.selectOptions(screen.getByLabelText("Chọn văn bản"), "custom");
+  await selectOption(user, screen.getByLabelText("Chọn văn bản"), teleprompterSamples[1].id);
+  await selectOption(user, screen.getByLabelText("Chọn văn bản"), "custom");
   expect(editor).toHaveValue('<img src=x onerror="alert(1)">');
   fireEvent.change(editor, { target: { value: "x".repeat(TELEPROMPTER_LIMIT + 1) } });
   expect(editor).toHaveValue("x".repeat(TELEPROMPTER_LIMIT));
@@ -95,12 +96,12 @@ it("keeps text/position on locale change and resets scrolling on script/font cha
   await user.click(screen.getByRole("button", { name: "English UI" }));
   expect(viewport.scrollTop).toBe(4);
   expect(screen.getByRole("button", { name: "Pause" })).toBeVisible();
-  await user.selectOptions(screen.getByLabelText("Text size"), "40");
+  await selectOption(user, screen.getByLabelText("Text size"), "40");
   expect(viewport.scrollTop).toBe(0);
   viewport.scrollTop = 20; step(200);
   expect(viewport.scrollTop).toBe(20);
   expect(screen.getByRole("button", { name: "Start scrolling" })).toBeVisible();
-  await user.selectOptions(screen.getByLabelText("Choose a script"), teleprompterSamples[1].id); step(300);
+  await selectOption(user, screen.getByLabelText("Choose a script"), teleprompterSamples[1].id); step(300);
   expect(viewport).toHaveTextContent("Last spring");
   await user.click(screen.getByRole("button", { name: "Spanish UI" }));
   expect(screen.getByRole("button", { name: "Iniciar desplazamiento" })).toBeVisible();

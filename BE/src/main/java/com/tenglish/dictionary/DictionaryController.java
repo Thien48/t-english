@@ -11,6 +11,11 @@ import jakarta.servlet.http.HttpServletRequest;
 public class DictionaryController {
     private final DictionaryService dictionary;private final WordNotesService owners;
     public DictionaryController(DictionaryService dictionary,WordNotesService owners){this.dictionary=dictionary;this.owners=owners;}
+    @GetMapping("/senses") public ResponseEntity<DictionaryService.Senses> senses(@AuthenticationPrincipal LearningOwnerPrincipal user,HttpServletRequest request,@RequestParam String term,@RequestParam(defaultValue="en") String locale) {
+        if(user!=null) owners.requireActive(user.userId(),false);
+        String client=user==null ? "ip:"+request.getRemoteAddr() : "user:"+user.userId();
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(dictionary.senses(client,term,locale));
+    }
     @GetMapping public ResponseEntity<DictionaryEntry> get(@AuthenticationPrincipal LearningOwnerPrincipal user,HttpServletRequest request,@RequestParam String term,@RequestParam(defaultValue="en")String locale){
         if(user!=null) owners.requireActive(user.userId(),false);
         String client=user==null ? "ip:"+request.getRemoteAddr() : "user:"+user.userId();

@@ -1,3 +1,4 @@
+import { selectOption } from "../select-option";
 import { act, render, renderHook, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -28,7 +29,7 @@ describe("recorded listening journeys", () => {
  await user.click(screen.getByRole("button", { name: /^(Vào bài nghe|Continue to listening|Continuar a la escucha)$/ }));
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(listeningLessons[1].title);
   expect(media.play).not.toHaveBeenCalled(); expect(speak).not.toHaveBeenCalled();
-  await user.selectOptions(screen.getByRole("combobox"), "0.75");
+  await selectOption(user, screen.getByRole("combobox"), "0.75");
   await user.click(screen.getByRole("button", { name: "Phát bài nghe" }));
   expect(media.audio().src).toContain("wind-sun.wav"); expect(media.audio().playbackRate).toBe(.75);
   expect(screen.getByRole("status")).toHaveTextContent("Đang phát bài nghe");

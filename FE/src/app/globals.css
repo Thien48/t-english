@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./design-tokens.css";
+@import "./card-surfaces.css";
 @custom-variant dark (&:where(.dark, .dark *));
 /* Page composition: calm surfaces and one clear action hierarchy. */
 body .auth-card{padding:clamp(24px,4vw,40px);border-radius:var(--radius-panel);box-shadow:none;text-align:left;margin-block:clamp(40px,9vh,88px)}
@@ -112,7 +113,7 @@ footer{padding:23px 0 27px;margin-top:25px;border-top:1px solid var(--line);disp
 .guest-mobile-theme{display:none}
 .mobile-preference-fields{display:grid;gap:14px}
 .mobile-preference-fields label{display:grid;gap:6px;color:var(--text);font-size: calc((13px) + var(--font-size-offset, 0px));font-weight:650}
-.mobile-preference-fields select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-weight:400}
+.mobile-preference-fields :is(select,[role="combobox"]){width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-weight:400}
 .mobile-panel-only .mobile-preference-fields{display:grid}
 html[data-text-size="S"]{--font-size-offset:-4px}
 html[data-text-size="M"]{--font-size-offset:0px}
@@ -127,7 +128,7 @@ html[data-text-size="L"]{--font-size-offset:8px}
 .ipa-group-tabs{scrollbar-width:none;overscroll-behavior-x:contain}
 .ipa-group-tabs::-webkit-scrollbar{display:none}
 @media(max-width:760px){.learning-header{position:relative;top:auto}.ipa-group-tabs{top:0}.learning-main :is(img,video,iframe){max-width:100%}.learning-main :is(input,select,textarea){min-width:0;max-width:100%}}
-.mobile-preference-fields,.mobile-preference-fields label,.mobile-preference-fields select{min-width:0;max-width:100%}
+.mobile-preference-fields,.mobile-preference-fields label,.mobile-preference-fields :is(select,[role="combobox"]){min-width:0;max-width:100%}
 @media(max-width:760px){.learning-logo strong{font-size:17px!important}.learning-logo>span{font-size:20px}.header-nav{flex-shrink:0}.ipa-group-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ipa-group-actions button{width:100%}.ipa-group-actions button svg{flex-shrink:0}.preferences .mobile-preferences-panel{left:12px;right:12px;width:auto}}
 @media(max-width:400px){.learning-header{padding:0 10px;gap:5px}.learning-logo{gap:5px}.learning-logo>span{width:30px;height:30px}.learning-logo strong{font-size: calc((15px) + var(--font-size-offset, 0px))}.header-nav{gap:4px}.header-nav>.preferences{gap:4px}.header-nav>.preferences .text-size-control{gap:0;padding:1px}.header-nav>.preferences .text-size-option{width:19px;height:27px;font-size: calc((10px) + var(--font-size-offset, 0px))}.header-nav>.preferences .icon-button{width:30px;height:30px}.profile-trigger{width:32px;height:32px}.mobile-menu-button{width:28px}}
 @media(max-width:350px){.header-nav>.preferences .text-size-option{width:17px;height:25px;font-size: calc((10px) + var(--font-size-offset, 0px))}}

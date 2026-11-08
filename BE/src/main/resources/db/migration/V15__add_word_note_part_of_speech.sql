@@ -1,0 +1,1 @@
+ALTER TABLE word_notes ADD COLUMN part_of_speech VARCHAR(80) NOT NULL DEFAULT '';

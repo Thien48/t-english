@@ -9,8 +9,9 @@ import tools.jackson.databind.JsonNode;
 @RestController
 @RequestMapping("/api/v1/me/word-notes")
 public class WordNotesController {
+    private final com.tenglish.dictionary.DictionaryService dictionary;
     private final WordNotesService service;
-    public WordNotesController(WordNotesService service) { this.service=service; }
+    public WordNotesController(WordNotesService service, com.tenglish.dictionary.DictionaryService dictionary) { this.service=service; this.dictionary=dictionary; }
     @GetMapping public ResponseEntity<WordNotesService.Page> list(@AuthenticationPrincipal LearningOwnerPrincipal user,
             @RequestParam(required=false) String term,@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="50") int size) {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.list(user.userId(),term,page,size));
@@ -18,6 +19,12 @@ public class WordNotesController {
     @PostMapping public ResponseEntity<WordNotesService.Note> save(@AuthenticationPrincipal LearningOwnerPrincipal user,@RequestBody JsonNode body) {
         var saved=service.save(user.userId(),WordData.parse(body));
         return ResponseEntity.status(saved.created()?201:200).cacheControl(CacheControl.noStore()).body(saved.note());
+    }
+    @PostMapping("/{id}/part-of-speech") public ResponseEntity<WordNotesService.Note> enrich(@AuthenticationPrincipal LearningOwnerPrincipal user,@PathVariable java.util.UUID id) {
+        var note=service.get(user.userId(),id);
+        if (!note.partOfSpeech().isBlank()) return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(note);
+        String part=dictionary.matchPartOfSpeech(user.userId(),note.term(),note.meaningEn());
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.fillPartOfSpeech(user.userId(),id,note.meaningEn(),part));
     }
     @DeleteMapping("/{id}") public ResponseEntity<Void> remove(@AuthenticationPrincipal LearningOwnerPrincipal user,@PathVariable String id) {
         service.remove(user.userId(),id);return ResponseEntity.noContent().cacheControl(CacheControl.noStore()).build();

@@ -1,15 +1,18 @@
 "use client";
+import { AppCard } from "@/components/app-card";
+import { AppSelect } from "@/components/app-select";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { WordQuiz } from "./word-quiz";
 import { wordQuizCopy } from "@/i18n/word-quiz";
 import { WordReview } from "./word-review";
 import { wordReviewCopy } from "@/i18n/word-review";
-import { Trash2, Volume2 } from "lucide-react";
+import { BookOpen, Folders, Search, Trash2, Trophy, Volume2 } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
 import { readingWordCopy } from "@/i18n/reading-words";
 import { useQuizSpeech } from "@/features/ipa/use-quiz-speech";
 import { listWordNotes, removeWordNote, safeWordSource, WordApiError, type WordNotePage } from "../word-notes-api";
+import { WordDetails } from "./word-details";
 import styles from "./word-notebook.module.css";
 
 export function WordNotebook() {
@@ -18,6 +21,10 @@ export function WordNotebook() {
   const [status, setStatus] = useState<"loading" | "ready" | "error" | "expired" | "forbidden">("loading");
   const [busy, setBusy] = useState<string>(); const pending = useRef(false); const mounted = useRef(false); const [actionError, setActionError] = useState(false);
   const speech = useQuizSpeech();
+  const [search, setSearch] = useState("");
+  const [sort, setSort] = useState("newest");
+  const copy = locale === "vi" ? { title: "Vocabulary", hint: "Học và ôn tập từ vựng hiệu quả, ghi nhớ lâu hơn.", search: "Tìm trong các từ đã tải…", newest: "Mới nhất", alphabet: "A–Z", count: "Từ đã tải", empty: "Không có từ phù hợp." } : locale === "ja" ? { title: "Vocabulary", hint: "保存した単語を学習・復習しましょう。", search: "読み込み済みの単語を検索…", newest: "新しい順", alphabet: "A–Z", count: "読み込み済み", empty: "該当する単語はありません。" } : locale === "es" ? { title: "Vocabulary", hint: "Aprende y repasa tus palabras guardadas.", search: "Buscar palabras cargadas…", newest: "Más recientes", alphabet: "A–Z", count: "Palabras cargadas", empty: "No hay coincidencias." } : { title: "Vocabulary", hint: "Learn and review your saved words.", search: "Search loaded words…", newest: "Newest", alphabet: "A–Z", count: "Loaded words", empty: "No matching words." };
+  const visibleWords = [...(result?.items ?? [])].filter(item => (item.term + " " + item.meaningVi + " " + item.meaningEn).toLowerCase().includes(search.trim().toLowerCase())).sort((a, b) => sort === "alphabet" ? a.term.localeCompare(b.term) : (b.createdAt ?? "").localeCompare(a.createdAt ?? ""));
   const [reviewing, setReviewing] = useState(false);
   const [quizzing, setQuizzing] = useState(false);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
@@ -37,10 +44,11 @@ export function WordNotebook() {
     finally { pending.current = false; if (mounted.current) setBusy(undefined); }
   }
   return <section className={styles.panel} aria-labelledby="word-notebook-title" lang={locale}>
-    <header><h2 id="word-notebook-title">{t.notebook}</h2><p>{t.notebookHint}</p><p className={styles.voice}>{t.voice}</p><Link href="/home/reading">{t.reading}</Link></header>
-    {status === "ready" && !!result?.items.length && <div className={styles.review}><button type="button" disabled={!!busy} onClick={() => { speech.stop(); setReviewing(true); }}>{wordReviewCopy[locale].open} · {result.items.length}</button><button type="button" disabled={!!busy} onClick={() => { speech.stop(); setQuizzing(true); }}>{wordQuizCopy[locale].open}</button><p>{wordReviewCopy[locale].scope}</p></div>}
+    <header className={styles.heading}><div><h2 id="word-notebook-title"><BookOpen size={27} aria-hidden="true" />{copy.title}</h2><p>{copy.hint}</p></div></header>
+    {status === "ready" && !!result?.items.length && <div className={styles.review}><button type="button" disabled={!!busy} onClick={() => { speech.stop(); setReviewing(true); }}><Folders size={17} aria-hidden="true" />{wordReviewCopy[locale].open} · {result.items.length}</button><button type="button" disabled={!!busy} onClick={() => { speech.stop(); setQuizzing(true); }}><Trophy size={17} aria-hidden="true" />{wordQuizCopy[locale].open}</button><p>{wordReviewCopy[locale].scope}</p></div>}
+    {status === "ready" && <div className={styles.toolbar}><label className={styles.search}><Search size={18} aria-hidden="true" /><input type="search" aria-label={copy.search} placeholder={copy.search} value={search} onChange={event => setSearch(event.target.value)} /></label><div className={styles.listMeta}><span>{copy.count} · {visibleWords.length} / {result?.items.length ?? 0}</span><AppSelect aria-label={copy.newest} value={sort} onValueChange={value => setSort(value)}><option value="newest">{copy.newest}</option><option value="alphabet">{copy.alphabet}</option></AppSelect></div>{visibleWords.length === 0 && !!result?.items.length && <p>{copy.empty}</p>}</div>}
     {quizzing && status === "ready" && result && <WordQuiz notes={result.items} onClose={() => setQuizzing(false)} />}
-    {reviewing && status === "ready" && result && <WordReview notes={result.items} onClose={() => setReviewing(false)} />}
+    {reviewing && status === "ready" && result && <WordReview notes={result.items} onEnriched={note => setResult(current => current ? { ...current, items: current.items.map(item => item.id === note.id ? note : item) } : current)} onClose={() => setReviewing(false)} />}
     {status === "loading" && <p role="status">{t.load}</p>}
     {status === "error" && <div role="alert"><p>{t.loadError}</p><button type="button" onClick={() => setAttempt(value => value + 1)}>{t.retry}</button></div>}
     {(status === "expired" || status === "forbidden") && <p role="alert">{t[status]} {status === "expired" && <Link href="/login">{t.login}</Link>}</p>}
@@ -48,9 +56,9 @@ export function WordNotebook() {
     {speech.playingWord && <p role="status">{t.playing} <span lang="en">{speech.playingWord}</span></p>}
     {speech.audioError && <p role="alert">{t.audioError}</p>}
     {status === "ready" && result?.items.length === 0 && <p>{t.empty}</p>}
-    {status !== "expired" && status !== "forbidden" && result?.items.map(item => {
+    {status !== "expired" && status !== "forbidden" && visibleWords.map(item => {
       const source = safeWordSource(item.sourceUrl); const license = safeWordSource(item.licenseUrl);
-      return <article className={styles.card} key={item.id}>
+      return <AppCard className={styles.card} key={item.id}>
         <div className={styles.cardTop}>
           <h3 lang="en">{item.term}</h3>
           <div className={styles.cardActions}>
@@ -59,14 +67,17 @@ export function WordNotebook() {
           </div>
         </div>
         <p className={styles.ipa}><span>{t.ipaLabel}:</span> {item.ipa || t.noIpa}</p>
+        <dl><dt>{t.vietnameseMeaning}</dt><dd lang="vi">{item.meaningVi || t.noVietnameseMeaning}</dd></dl>
+        <WordDetails term={item.term} initiallyExpanded={item.id === visibleWords[0]?.id} primary={<dl className={styles.meanings}><dt>{t.vietnameseMeaning}</dt><dd lang="vi">{item.meaningVi || t.noVietnameseMeaning}</dd></dl>} actions={<div className={styles.sheetActions}><p>{item.ipa || t.noIpa}</p><button aria-label={t.play} type="button" disabled={speech.playingWord === item.term} onClick={() => speech.speak(item.term)}><Volume2 size={18} aria-hidden="true" /></button><button aria-label={t.remove} type="button" disabled={!!busy} onClick={() => void remove(item.id, item.term)}><Trash2 size={18} aria-hidden="true" /></button></div>}>
         <dl className={styles.meanings}>
           <div><dt>{t.englishMeaning}</dt><dd lang="en">{item.meaningEn || t.noEnglishMeaning}</dd></div>
-          <div><dt>{t.vietnameseMeaning}</dt><dd lang="vi">{item.meaningVi || t.noVietnameseMeaning}</dd></div>
+
           {locale === "es" && <div><dt>{t.spanishMeaning}</dt><dd lang="es">{item.meaningEs || t.noSpanishMeaning}</dd></div>}
         </dl>
         {item.example && <p lang="en" className={styles.example}>{item.example}</p>}
         {item.sourceTitle && <small>{t.source}: {source ? <a href={source} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{item.sourceTitle}</a> : item.sourceTitle}{license && <> · <a href={license} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{item.licenseName || "License"}</a></>}</small>}
-      </article>;
+        </WordDetails>
+      </AppCard>;
     })}
     {status === "ready" && result?.hasMore && <button type="button" onClick={() => { setStatus("loading"); setPage(value => value + 1); }}>{t.more}</button>}
   </section>;

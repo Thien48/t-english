@@ -62,6 +62,7 @@ public class SecurityConfig {
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/v1/ipa/**", "/api/v1/dictionary", "/actuator/health", "/oauth2/**", "/login/**", "/api/v1/auth/csrf")
                 .permitAll()
+                .requestMatchers("/api/v1/dictionary/senses").hasAnyAuthority("ROLE_USER", "VOCABULARY_OWNER")
                 .requestMatchers("/api/v1/me").authenticated()
                 .requestMatchers("/api/v1/me/deletion/**").hasRole("USER")
                 .requestMatchers("/api/v1/me/progress", "/api/v1/me/progress/**").hasRole("USER")
