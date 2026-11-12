@@ -1,0 +1,30 @@
+.page { color: var(--text); min-width: 0; }
+.page h1 { font-size: var(--text-title); margin: 0 0 12px; }
+.page p { line-height: 1.7; }
+.muted { color: var(--muted); }
+.tools { margin-block: 24px; }
+.search { display: grid; gap: 8px; max-width: 600px; }
+.search input { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text); padding: 10px 12px; font: inherit; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.actions button { font: inherit; min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius-control); padding: 8px 16px; background: var(--soft); color: var(--text); cursor: pointer; }
+.actions button:disabled { opacity: .55; cursor: default; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; align-items: start; }
+.card { padding: 24px; min-width: 0; overflow-wrap: anywhere; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.top h2 { font-size: 3rem; line-height: 1.5; margin: 0; font-weight: 500; color: var(--accent); }
+.check { display: grid; place-items: center; min-width: 44px; min-height: 44px; cursor: pointer; }
+.check input { width: 22px; height: 22px; accent-color: var(--accent); }
+.readings { display: grid; grid-template-columns: 3em minmax(0, 1fr); gap: 8px; line-height: 1.8; margin-block: 8px; }
+.readings strong { color: var(--accent); }
+.page [lang="ja"] { font-family: "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; line-height: 2; }
+.page ruby { ruby-position: over; }
+.page rt { font-size: .6em; }
+.page details { margin-block: 16px; }
+.page summary { min-height: 44px; padding-block: 10px; cursor: pointer; }
+.example { margin-block: 20px; }
+.example b { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.footer { margin-top: 32px; font-size: var(--text-sm); overflow-wrap: anywhere; }
+.footer h2 { font-size: 1rem; }
+.page a { color: var(--accent); text-decoration: underline; }
+.page :is(input, button, summary, a):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+@media (max-width: 600px) { .card { padding: 18px; } }

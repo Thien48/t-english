@@ -1,3 +1,4 @@
+import { JapaneseCatalog } from "@/features/japanese/japanese-catalog";
 import { notFound } from "next/navigation";
 import { IpaLab } from "@/features/ipa/components/ipa-lab";
 import { ReadingPractice } from "@/features/reading/components/reading-practice";
@@ -7,6 +8,7 @@ import { Teleprompter } from "@/features/teleprompter/components/teleprompter";
 import { GuestPersonalGate } from "@/features/guest/guest-pages";
 export default async function GuestSection({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
+  if (section === "japanese") return <JapaneseCatalog />;
   switch (section) {
     case "ipa": return <IpaLab />;
     case "reading": return <ReadingPractice />;

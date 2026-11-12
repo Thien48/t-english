@@ -1,0 +1,830 @@
+{
+  "revision": "0d1d3410bec90bd4098a7c72de820543cb4f707c",
+  "catalogCount": 84,
+  "metadata": {
+    "name": "OpenJLPT",
+    "version": "0.3.0",
+    "license": "CC-BY-SA-4.0",
+    "homepage": "https://github.com/evanclan/OpenJLPT",
+    "counts": {
+      "vocab": {
+        "N5": 674,
+        "N4": 630,
+        "N3": 1659,
+        "N2": 1778,
+        "N1": 3070,
+        "total": 7811
+      },
+      "kanji": {
+        "N5": 84,
+        "N4": 169,
+        "N3": 387,
+        "N2": 398,
+        "N1": 1345,
+        "total": 2383
+      },
+      "grammar": {
+        "N5": 81,
+        "N4": 98,
+        "N3": 101,
+        "N2": 123,
+        "N1": 123,
+        "total": 526
+      }
+    },
+    "vocab_with_examples": 7245,
+    "sources": {
+      "waller": {
+        "url": "https://www.tanos.co.uk/jlpt/",
+        "license": "CC BY",
+        "snapshot": "sources/waller/"
+      },
+      "jmdict": {
+        "created": "2026-09-29"
+      },
+      "kanjidic2": {
+        "database_version": "2026-272",
+        "created": "2026-09-29"
+      },
+      "tatoeba": {
+        "url": "https://tatoeba.org",
+        "license": "CC BY 2.0 FR"
+      }
+    }
+  },
+  "fetchedAt": "2026-11-12T16:47:03.131Z",
+  "files": [
+    {
+      "path": "data/json/kanji/n5.json",
+      "sha256": "c81458831e5e2e807ce0bb81a5af971d493ac8a9243701005eb57fe353990fce"
+    },
+    {
+      "path": "data/json/vocab/n5.json",
+      "sha256": "cbb221c9a3a92108fcd02fb088d9afacc70bc8c96570d5730425de0a49dad5f3"
+    },
+    {
+      "path": "data/json/meta.json",
+      "sha256": "9d4cc0f17ed9ad6c3a1a10fdae19472f898f7b2a690c9962049657e49e2b64d2"
+    },
+    {
+      "path": "NOTICE.md",
+      "sha256": "a2e6f45517bb1a1c047628991832244916888a4ced3aa26adeafb89705588557"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    }
+  ],
+  "records": [
+    {
+      "source": {
+        "character": "一",
+        "level": "N5",
+        "strokes": 1,
+        "grade": 1,
+        "freq": 2,
+        "radical": "一",
+        "radical_number": 1,
+        "onyomi": [
+          "イチ",
+          "イツ"
+        ],
+        "kunyomi": [
+          "ひと-",
+          "ひと.つ"
+        ],
+        "meanings": [
+          "one",
+          "one radical (no.1)"
+        ],
+        "nanori": [
+          "かず",
+          "い",
+          "いっ",
+          "いる",
+          "かつ",
+          "かづ",
+          "てん",
+          "はじめ",
+          "ひ",
+          "ひとつ",
+          "まこと"
+        ],
+        "words": [
+          "一",
+          "一日",
+          "一緒",
+          "一つ",
+          "一月",
+          "一人",
+          "一昨日",
+          "一昨年"
+        ]
+      },
+      "word": {
+        "id": "9d8f862791",
+        "word": "一",
+        "reading": "いち",
+        "romaji": "ichi",
+        "meanings": [
+          "one"
+        ],
+        "level": "N5",
+        "pos": [
+          "num",
+          "pref"
+        ],
+        "jmdict_id": 1160790,
+        "examples": [
+          {
+            "ja": "これは東京一のインドレストランです。",
+            "furigana": "これは{東京|とうきょう}{一|いち}のインドレストランです。",
+            "en": "This is the best Indian restaurant anywhere in Tokyo.",
+            "tatoeba_id": 218179
+          },
+          {
+            "ja": "このとおりを一マイル行きなさい。",
+            "en": "Go along this street for a mile.",
+            "tatoeba_id": 223472
+          }
+        ]
+      },
+      "example": {
+        "ja": "これは東京一のインドレストランです。",
+        "furigana": "これは{東京|とうきょう}{一|いち}のインドレストランです。",
+        "en": "This is the best Indian restaurant anywhere in Tokyo.",
+        "tatoeba_id": 218179
+      },
+      "meaningVi": "một",
+      "sentenceVi": "Đây là nhà hàng Ấn Độ tốt nhất Tokyo.",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "国",
+        "level": "N5",
+        "strokes": 8,
+        "grade": 2,
+        "freq": 3,
+        "radical": "囗",
+        "radical_number": 31,
+        "onyomi": [
+          "コク"
+        ],
+        "kunyomi": [
+          "くに"
+        ],
+        "meanings": [
+          "country"
+        ],
+        "nanori": [
+          "くな",
+          "こ"
+        ],
+        "words": [
+          "国",
+          "外国",
+          "外国人",
+          "国際",
+          "国語",
+          "国民",
+          "国家",
+          "国会"
+        ]
+      },
+      "word": {
+        "id": "b55dd305d1",
+        "word": "国",
+        "reading": "くに",
+        "romaji": "kuni",
+        "meanings": [
+          "country"
+        ],
+        "level": "N5",
+        "pos": [
+          "n"
+        ],
+        "jmdict_id": 1592250,
+        "examples": [
+          {
+            "ja": "あなたの国では何語を話しますか。",
+            "furigana": "あなたの{国|くに}では{何語|なにご}を{話|はな}しますか。",
+            "en": "What language do you speak in your country?",
+            "tatoeba_id": 233291
+          },
+          {
+            "ja": "この国はどのぐらいいるつもりですか。",
+            "furigana": "この{国|くに}はどのぐらいいるつもりですか。",
+            "en": "How long do you plan to stay in this country?",
+            "tatoeba_id": 221927
+          }
+        ]
+      },
+      "example": {
+        "ja": "あなたの国では何語を話しますか。",
+        "furigana": "あなたの{国|くに}では{何語|なにご}を{話|はな}しますか。",
+        "en": "What language do you speak in your country?",
+        "tatoeba_id": 233291
+      },
+      "meaningVi": "quốc gia",
+      "sentenceVi": "Ở đất nước của bạn, người ta nói ngôn ngữ nào?",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "年",
+        "level": "N5",
+        "strokes": 6,
+        "grade": 1,
+        "freq": 6,
+        "radical": "干",
+        "radical_number": 51,
+        "onyomi": [
+          "ネン"
+        ],
+        "kunyomi": [
+          "とし"
+        ],
+        "meanings": [
+          "year",
+          "counter for years"
+        ],
+        "nanori": [
+          "ね"
+        ],
+        "words": [
+          "年",
+          "去年",
+          "今年",
+          "毎年",
+          "来年",
+          "一昨年",
+          "再来年",
+          "万年筆"
+        ]
+      },
+      "word": {
+        "id": "358fc382cb",
+        "word": "年",
+        "reading": "とし",
+        "romaji": "toshi",
+        "meanings": [
+          "year"
+        ],
+        "level": "N5",
+        "pos": [
+          "n"
+        ],
+        "jmdict_id": 1468060,
+        "examples": [
+          {
+            "ja": "お年をお聞きしてよろしいでしょうか。",
+            "en": "Might I ask your age?",
+            "tatoeba_id": 226785
+          },
+          {
+            "ja": "今年もよい年でありますように。",
+            "furigana": "{今年|ことし}もよい{年|とし}でありますように。",
+            "en": "May the new year bring you happiness!",
+            "tatoeba_id": 171289
+          }
+        ]
+      },
+      "example": {
+        "ja": "今年もよい年でありますように。",
+        "furigana": "{今年|ことし}もよい{年|とし}でありますように。",
+        "en": "May the new year bring you happiness!",
+        "tatoeba_id": 171289
+      },
+      "meaningVi": "năm",
+      "sentenceVi": "Chúc năm nay cũng là một năm tốt đẹp.",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "本",
+        "level": "N5",
+        "strokes": 5,
+        "grade": 1,
+        "freq": 10,
+        "radical": "木",
+        "radical_number": 75,
+        "onyomi": [
+          "ホン"
+        ],
+        "kunyomi": [
+          "もと"
+        ],
+        "meanings": [
+          "book",
+          "present",
+          "main",
+          "origin",
+          "true",
+          "real",
+          "counter for long cylindrical things"
+        ],
+        "nanori": [
+          "まと",
+          "ごう"
+        ],
+        "words": [
+          "本",
+          "本棚",
+          "基本",
+          "資本",
+          "日本",
+          "本人",
+          "本物",
+          "標本"
+        ]
+      },
+      "word": {
+        "id": "0e8f798dbf",
+        "word": "本",
+        "reading": "ほん",
+        "romaji": "hon",
+        "meanings": [
+          "book"
+        ],
+        "level": "N5",
+        "pos": [
+          "n"
+        ],
+        "jmdict_id": 1522150,
+        "examples": [
+          {
+            "ja": "ウイスキーを１本持っています。",
+            "en": "I have a bottle of whiskey.",
+            "tatoeba_id": 228339
+          },
+          {
+            "ja": "本をさかさまに入れないで下さい。",
+            "furigana": "{本|ほん}をさかさまに{入|い}れないで{下|くだ}さい。",
+            "en": "Don't put the books in the shelf upside down.",
+            "tatoeba_id": 81634
+          }
+        ]
+      },
+      "example": {
+        "ja": "本をさかさまに入れないで下さい。",
+        "furigana": "{本|ほん}をさかさまに{入|い}れないで{下|くだ}さい。",
+        "en": "Don't put the books in the shelf upside down.",
+        "tatoeba_id": 81634
+      },
+      "meaningVi": "sách; gốc",
+      "sentenceVi": "Xin đừng đặt sách ngược.",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "中",
+        "level": "N5",
+        "strokes": 4,
+        "grade": 1,
+        "freq": 11,
+        "radical": "丨",
+        "radical_number": 2,
+        "onyomi": [
+          "チュウ"
+        ],
+        "kunyomi": [
+          "なか",
+          "うち",
+          "あた.る"
+        ],
+        "meanings": [
+          "in",
+          "inside",
+          "middle",
+          "mean",
+          "center"
+        ],
+        "nanori": [
+          "あたる",
+          "かなえ"
+        ],
+        "words": [
+          "中",
+          "背中",
+          "途中",
+          "中々",
+          "中学校",
+          "真ん中",
+          "最中",
+          "集中"
+        ]
+      },
+      "word": {
+        "id": "5d32281da9",
+        "word": "中",
+        "reading": "なか",
+        "romaji": "naka",
+        "meanings": [
+          "middle"
+        ],
+        "level": "N5",
+        "pos": [
+          "n"
+        ],
+        "jmdict_id": 1423310,
+        "examples": [
+          {
+            "ja": "テントの中ではなくて外で食べよう。",
+            "furigana": "テントの{中|なか}ではなくて{外|そと}で{食|た}べよう。",
+            "en": "Let's eat outside instead of in our tents.",
+            "tatoeba_id": 201917
+          },
+          {
+            "ja": "かごの中にはほとんどリンゴがない。",
+            "furigana": "かごの{中|なか}にはほとんどリンゴがない。",
+            "en": "There are few apples in the basket.",
+            "tatoeba_id": 226423
+          }
+        ]
+      },
+      "example": {
+        "ja": "テントの中ではなくて外で食べよう。",
+        "furigana": "テントの{中|なか}ではなくて{外|そと}で{食|た}べよう。",
+        "en": "Let's eat outside instead of in our tents.",
+        "tatoeba_id": 201917
+      },
+      "meaningVi": "bên trong; giữa",
+      "sentenceVi": "Hãy ăn bên ngoài thay vì trong lều.",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "東",
+        "level": "N5",
+        "strokes": 8,
+        "grade": 2,
+        "freq": 37,
+        "radical": "木",
+        "radical_number": 75,
+        "onyomi": [
+          "トウ"
+        ],
+        "kunyomi": [
+          "ひがし"
+        ],
+        "meanings": [
+          "east"
+        ],
+        "nanori": [
+          "あい",
+          "あがり",
+          "あずま",
+          "あづま",
+          "こち",
+          "さき",
+          "しの",
+          "とお",
+          "はる",
+          "ひが",
+          "もと"
+        ],
+        "words": [
+          "東",
+          "関東",
+          "東西",
+          "東洋"
+        ]
+      },
+      "word": {
+        "id": "0a38c65004",
+        "word": "東",
+        "reading": "ひがし",
+        "romaji": "higashi",
+        "meanings": [
+          "east"
+        ],
+        "level": "N5",
+        "pos": [
+          "n"
+        ],
+        "jmdict_id": 1447440,
+        "examples": [
+          {
+            "ja": "その市はロンドンの東にある。",
+            "furigana": "その{市|し}はロンドンの{東|ひがし}にある。",
+            "en": "The city lies east of London.",
+            "tatoeba_id": 210091
+          },
+          {
+            "ja": "東の空が白み始めていた。",
+            "furigana": "{東|ひがし}の{空|そら}が{白|しら}み{始|はじ}めていた。",
+            "en": "The eastern sky was getting light.",
+            "tatoeba_id": 124292
+          }
+        ]
+      },
+      "example": {
+        "ja": "その市はロンドンの東にある。",
+        "furigana": "その{市|し}はロンドンの{東|ひがし}にある。",
+        "en": "The city lies east of London.",
+        "tatoeba_id": 210091
+      },
+      "meaningVi": "phía đông",
+      "sentenceVi": "Thành phố đó nằm ở phía đông London.",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "山",
+        "level": "N5",
+        "strokes": 3,
+        "grade": 1,
+        "freq": 131,
+        "radical": "山",
+        "radical_number": 46,
+        "onyomi": [
+          "サン",
+          "セン"
+        ],
+        "kunyomi": [
+          "やま"
+        ],
+        "meanings": [
+          "mountain"
+        ],
+        "nanori": [
+          "さ",
+          "やの",
+          "やん"
+        ],
+        "words": [
+          "山",
+          "登山",
+          "火山",
+          "山林",
+          "鉱山",
+          "山岳",
+          "山腹",
+          "山脈"
+        ]
+      },
+      "word": {
+        "id": "e8a5cbdf0a",
+        "word": "山",
+        "reading": "やま",
+        "romaji": "yama",
+        "meanings": [
+          "mountain"
+        ],
+        "level": "N5",
+        "pos": [
+          "n",
+          "ctr"
+        ],
+        "jmdict_id": 1302680,
+        "examples": [
+          {
+            "ja": "その山はどれくらいの高さですか。",
+            "furigana": "その{山|やま}はどれくらいの{高|たか}さですか。",
+            "en": "How high is the mountain?",
+            "tatoeba_id": 210451
+          },
+          {
+            "ja": "この山の高さはどのくらいですか。",
+            "furigana": "この{山|やま}の{高|たか}さはどのくらいですか。",
+            "en": "What is the height of this mountain?",
+            "tatoeba_id": 221853
+          }
+        ]
+      },
+      "example": {
+        "ja": "その山はどれくらいの高さですか。",
+        "furigana": "その{山|やま}はどれくらいの{高|たか}さですか。",
+        "en": "How high is the mountain?",
+        "tatoeba_id": 210451
+      },
+      "meaningVi": "núi",
+      "sentenceVi": "Ngọn núi đó cao bao nhiêu?",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "川",
+        "level": "N5",
+        "strokes": 3,
+        "grade": 1,
+        "freq": 181,
+        "radical": "巛",
+        "radical_number": 47,
+        "onyomi": [
+          "セン"
+        ],
+        "kunyomi": [
+          "かわ"
+        ],
+        "meanings": [
+          "stream",
+          "river",
+          "river or three-stroke river radical (no. 47)"
+        ],
+        "nanori": [
+          "か",
+          "こ",
+          "さわ"
+        ],
+        "words": [
+          "川",
+          "河川"
+        ]
+      },
+      "word": {
+        "id": "bcf12e002d",
+        "word": "川",
+        "reading": "かわ",
+        "romaji": "kawa",
+        "meanings": [
+          "river"
+        ],
+        "level": "N5",
+        "pos": [
+          "n"
+        ],
+        "jmdict_id": 1390020,
+        "examples": [
+          {
+            "ja": "その川はあまりきれいではなかった。",
+            "furigana": "その{川|かわ}はあまりきれいではなかった。",
+            "en": "The river was not so clean.",
+            "tatoeba_id": 208510
+          },
+          {
+            "ja": "この川は長さ５００マイルです。",
+            "furigana": "この{川|かわ}は{長|なが}さ５００マイルです。",
+            "en": "This river is 500 miles in length.",
+            "tatoeba_id": 220796
+          }
+        ]
+      },
+      "example": {
+        "ja": "その川はあまりきれいではなかった。",
+        "furigana": "その{川|かわ}はあまりきれいではなかった。",
+        "en": "The river was not so clean.",
+        "tatoeba_id": 208510
+      },
+      "meaningVi": "sông",
+      "sentenceVi": "Con sông đó không sạch lắm.",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "水",
+        "level": "N5",
+        "strokes": 4,
+        "grade": 1,
+        "freq": 223,
+        "radical": "水",
+        "radical_number": 85,
+        "onyomi": [
+          "スイ"
+        ],
+        "kunyomi": [
+          "みず",
+          "みず-"
+        ],
+        "meanings": [
+          "water"
+        ],
+        "nanori": [
+          "うず",
+          "ずみ",
+          "つ",
+          "ど",
+          "み",
+          "みさ",
+          "みつ",
+          "みな",
+          "みん"
+        ],
+        "words": [
+          "水",
+          "水曜日",
+          "水泳",
+          "水道",
+          "水準",
+          "下水",
+          "香水",
+          "水産"
+        ]
+      },
+      "word": {
+        "id": "69a792520f",
+        "word": "水",
+        "reading": "みず",
+        "romaji": "mizu",
+        "meanings": [
+          "water"
+        ],
+        "level": "N5",
+        "pos": [
+          "n"
+        ],
+        "jmdict_id": 1371260,
+        "examples": [
+          {
+            "ja": "ひざに水がたまっているようです。",
+            "furigana": "ひざに{水|みず}がたまっているようです。",
+            "en": "I'm afraid I have water in my knee joint.",
+            "tatoeba_id": 197613
+          },
+          {
+            "ja": "バケツに水がいっぱい入っている。",
+            "furigana": "バケツに{水|みず}がいっぱい{入|はい}っている。",
+            "en": "The bucket is full of water.",
+            "tatoeba_id": 198284
+          }
+        ]
+      },
+      "example": {
+        "ja": "ひざに水がたまっているようです。",
+        "furigana": "ひざに{水|みず}がたまっているようです。",
+        "en": "I'm afraid I have water in my knee joint.",
+        "tatoeba_id": 197613
+      },
+      "meaningVi": "nước",
+      "sentenceVi": "Có vẻ đầu gối của tôi bị tràn dịch.",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "木",
+        "level": "N5",
+        "strokes": 4,
+        "grade": 1,
+        "freq": 317,
+        "radical": "木",
+        "radical_number": 75,
+        "onyomi": [
+          "ボク",
+          "モク"
+        ],
+        "kunyomi": [
+          "き",
+          "こ-"
+        ],
+        "meanings": [
+          "tree",
+          "wood"
+        ],
+        "nanori": [
+          "ぐ",
+          "も",
+          "もと"
+        ],
+        "words": [
+          "木",
+          "木曜日",
+          "木綿",
+          "木曜",
+          "植木",
+          "材木",
+          "大木",
+          "並木"
+        ]
+      },
+      "word": {
+        "id": "22836046e2",
+        "word": "木",
+        "reading": "き",
+        "romaji": "ki",
+        "meanings": [
+          "tree",
+          "wood"
+        ],
+        "level": "N5",
+        "pos": [
+          "n"
+        ],
+        "jmdict_id": 1534520,
+        "examples": [
+          {
+            "ja": "その木には実がたわわになっていた。",
+            "furigana": "その{木|き}には{実|み}がたわわになっていた。",
+            "en": "The tree was heavy with fruit.",
+            "tatoeba_id": 206562
+          },
+          {
+            "ja": "木はたとえあってもほとんどない。",
+            "furigana": "{木|き}はたとえあってもほとんどない。",
+            "en": "There were few, if any, trees.",
+            "tatoeba_id": 80097
+          }
+        ]
+      },
+      "example": {
+        "ja": "その木には実がたわわになっていた。",
+        "furigana": "その{木|き}には{実|み}がたわわになっていた。",
+        "en": "The tree was heavy with fruit.",
+        "tatoeba_id": 206562
+      },
+      "meaningVi": "cây; gỗ",
+      "sentenceVi": "Cây đó trĩu quả.",
+      "review_status": "ai-generated"
+    }
+  ]
+}

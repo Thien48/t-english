@@ -868,3 +868,23 @@ Completed two additional human recordings: Goose/Golden Eggs (Joplin James,37.85
 ### 2026-11-08 — UI-007 original palette follow-up
 - Restored default shared cards to existing theme surface/line. Added opt-in accent tone; Flashcard keeps emerald. Shared AppCard adoption retained.
 - PASS12 browser cases with six-page original color assertions and Flashcard regressions,lint/typecheck/build. Reviewed desktop dark Reading/Flashcard screenshots.
+
+### 2026-11-12 — Current functionality audit
+- Review only; no product edits. Harness53/55 complete; IPA-003 deferred and AUTH-005 manual check outstanding. Course/Songs remain placeholders; sample Reading/Listening and review results remain session-only.
+- Current PASS174 FE units,53 controlled Chromium journeys,normal build,Harness. Live FE3000/BE8080 offline; real sessions/provider/media and current DB V15 not verified. Details docs/reviews/current-functions-2026-11-12.md.
+
+## 2026-11-12 — Japanese N5 Harness plan
+
+Added pending JPN-001 catalog/Home, JPN-002 On/Kun table and JPN-003 typing shooter with dependency order, criteria and required verification. Detailed scope in docs/japanese-n5-plan.md. Planning defaults are guest access, session-only selection/results, kana/romaji input and Vietnamese explanations; catalog/source and input aliases require content review during implementation. PASS 17 Harness tests, Harness validator (58 features/53 completed) and git diff --check. Product tests skipped for documentation-only scope. Existing audit changes preserved.
+
+## Japanese checklist supplement
+Recorded staged approval gates, source/content validation requirements and post-round review in the Japanese plan and Harness criteria. Design proposal awaits user approval; source and optional timed mode remain open. Product implementation has not started.
+
+## JPN-001 approval and source investigation
+Recorded user approval of design and optional timed mode. Verified EDRDG and Tatoeba primary license pages; Tanos source/license endpoints returned 502, so N5 membership source remains unverified. No content imported or product code written.
+
+## JPN-001 catalog source resolved
+Selected OpenJLPT pinned at 0d1d3410bec90bd4098a7c72de820543cb4f707c under documented CC BY-SA 4.0. Parsed N5 JSON directly and confirmed 84 records. Source decision recorded; dataset content review/import and product verification pending.
+
+## JPN-001 ten-character sample implementation
+Added pinned source importer, provenance/license snapshot, reading/example validator, catalog UI and Home/guest navigation. PASS 177 FE tests, 18 browser cases, lint/typecheck/build; captured 36 images. Human review pending for all ten records; 18 readings lack examples and remain explicitly unavailable. JPN-001 in_progress; full import waits for sample approval. Details docs/reviews/jpn-001-sample.md.

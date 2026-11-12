@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-08",
+  "updated_at": "2026-11-12",
   "features": [
     {
       "id": "UI-006",
@@ -6097,6 +6097,204 @@
           "summary": "User requested original card colors while retaining reuse. Default card fill/border now alias --surface/--line; AppCard tone=accent and data-app-card=accent opt into emerald; Flashcard explicitly accent. PASS12 browser cases incl six-page375/1440 Light/Dark computed original surface/border assertions, Flashcard theme/axe/overflow/POS/scroll flows. Desktop dark Reading and Flashcard screenshots inspected. Lint/typecheck/normal build pass. No layout/business/backend changes."
         }
       ]
+    },
+    {
+      "id": "JPN-001",
+      "name": "Japanese N5 catalog and Home entry",
+      "description": "Planned Japanese N5 learning scope defined in docs/japanese-n5-plan.md. Implement one scope at a time; planning does not claim product completion.",
+      "priority": "P1",
+      "status": "in_progress",
+      "dependencies": [
+        "UI-007",
+        "GUEST-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-001-AC1",
+          "description": "Expose Japanese learning from Home and existing navigation for guests and signed-in users using existing shell, tokens and locale conventions. Follow the staged user-approval gates and supplementary requirements in docs/japanese-n5-plan.md; completion needs user confirmation after verification."
+        },
+        {
+          "id": "JPN-001-AC2",
+          "description": "Provide a complete versioned curated N5 study catalog with stable Kanji IDs, Vietnamese meanings, separate On/Kun readings and reading-linked vocabulary/sentence/translation data; document source, reuse rights, coverage and attribution without claiming an official JLPT list."
+        },
+        {
+          "id": "JPN-001-AC3",
+          "description": "Support search, per-item selection, select all filtered, clear and counts; preserve selection across filters and study modes within the session without account persistence."
+        },
+        {
+          "id": "JPN-001-AC4",
+          "description": "Handle missing readings honestly and review content accuracy; preserve existing English learning and responsive accessible light/dark behavior."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-001-V1",
+          "description": "Focused content/behavior tests followed by affected frontend lint, typecheck, unit tests, production build and browser journeys as specified in docs/japanese-n5-plan.md.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-001-AC1",
+            "JPN-001-AC2",
+            "JPN-001-AC3",
+            "JPN-001-AC4"
+          ]
+        },
+        {
+          "id": "JPN-001-V2",
+          "description": "Review captured 375/768/1440px light/dark screenshots, keyboard/focus, text sizes and reduced-motion behavior; review Japanese readings, accepted answers, examples and translations, including source/license and catalog coverage for JPN-001.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "JPN-001-AC1",
+            "JPN-001-AC2",
+            "JPN-001-AC3",
+            "JPN-001-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-12T16:52:33.828Z",
+          "revision": "f1b8562701caf9ff103db69a4cedd53df1cd36b8",
+          "working_tree": "dirty",
+          "diff_fingerprint": "fa64ef1cf3d79a4d40e37d1455a37fbe4134160625c48bfed8e4c7d88ef7b17e",
+          "cwd": "FE",
+          "scope": "JPN-001 ten-character sample only; sorted path/NUL/bytes/NUL fingerprint. Source and test paths listed in docs/reviews/jpn-001-sample.md.",
+          "requirement_id": "JPN-001-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/japanese-catalog.test.ts; npm.cmd test -- --maxWorkers=2; npm.cmd run lint; npm.cmd run typecheck; npx.cmd playwright test tests/e2e/japanese.spec.ts --project=desktop --reporter=line; npm.cmd run build",
+          "summary": "Sample scope PASS 3 focused data tests, 177 full FE tests, lint/typecheck/build and 18 browser matrix journeys. Initial guest-link count regression fixed to include new section. Full catalog deferred to explicit sample approval."
+        },
+        {
+          "checked_at": "2026-11-12T16:52:33.828Z",
+          "revision": "f1b8562701caf9ff103db69a4cedd53df1cd36b8",
+          "working_tree": "dirty",
+          "diff_fingerprint": "fa64ef1cf3d79a4d40e37d1455a37fbe4134160625c48bfed8e4c7d88ef7b17e",
+          "cwd": "FE",
+          "scope": "JPN-001 ten-character sample only; sorted path/NUL/bytes/NUL fingerprint. Source and test paths listed in docs/reviews/jpn-001-sample.md.",
+          "requirement_id": "JPN-001-V2",
+          "outcome": "skipped",
+          "procedure": "Captured 36 screenshots across 375/768/1440 light/dark S/M/L and inspected three representative images. Content review queue contains all ten records.",
+          "summary": "Visual/browser evidence available; Japanese/Vietnamese human content approval pending.",
+          "reason": "User must review ten sample records and approve sample before the catalog import stage."
+        }
+      ],
+      "existing_implementation": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "JPN-002",
+      "name": "Japanese On and Kun study table",
+      "description": "Planned Japanese N5 learning scope defined in docs/japanese-n5-plan.md. Implement one scope at a time; planning does not claim product completion.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "JPN-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-002-AC1",
+          "description": "Show Kanji, On, Kun and Vietnamese meaning columns with a reading-linked vocabulary example, Japanese sentence, kana support and Vietnamese translation under each available reading. Follow the staged user-approval gates and supplementary requirements in docs/japanese-n5-plan.md; completion needs user confirmation after verification."
+        },
+        {
+          "id": "JPN-002-AC2",
+          "description": "Switch between complete catalog and selected-only views, distinguish okurigana and unavailable content, and preserve session selection."
+        },
+        {
+          "id": "JPN-002-AC3",
+          "description": "Adapt to mobile labeled rows, wrap long content, and support keyboard, interface locales, S/M/L text and light/dark without horizontal overflow."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-002-V1",
+          "description": "Focused content/behavior tests followed by affected frontend lint, typecheck, unit tests, production build and browser journeys as specified in docs/japanese-n5-plan.md.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-002-AC1",
+            "JPN-002-AC2",
+            "JPN-002-AC3"
+          ]
+        },
+        {
+          "id": "JPN-002-V2",
+          "description": "Review captured 375/768/1440px light/dark screenshots, keyboard/focus, text sizes and reduced-motion behavior; review Japanese readings, accepted answers, examples and translations, including source/license and catalog coverage for JPN-001.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "JPN-002-AC1",
+            "JPN-002-AC2",
+            "JPN-002-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "existing_implementation": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "JPN-003",
+      "name": "Japanese Kanji typing shooter review",
+      "description": "Planned Japanese N5 learning scope defined in docs/japanese-n5-plan.md. Implement one scope at a time; planning does not claim product completion.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "JPN-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-003-AC1",
+          "description": "Build shuffled rounds from selected or explicitly chosen all-catalog Kanji with On, Kun or mixed prompts; exclude missing reading groups and prevent empty rounds. Follow the staged user-approval gates and supplementary requirements in docs/japanese-n5-plan.md; completion needs user confirmation after verification."
+        },
+        {
+          "id": "JPN-003-AC2",
+          "description": "Show one active Kanji/category target, accept documented kana/romaji equivalents and all valid curated answers for the prompt, preserve meaningful reading distinctions and suppress submission during IME composition."
+        },
+        {
+          "id": "JPN-003-AC3",
+          "description": "Correct input fires and advances; wrong input reveals accepted answers and explanatory examples. Prevent duplicate scoring and support pause, hidden-tab pause, restart, exit, reduced motion and mobile software keyboards."
+        },
+        {
+          "id": "JPN-003-AC4",
+          "description": "Show session-local correct/attempted totals, percentage and wrong-answer review without changing account persistence, progress or streak behavior. Provide immediate post-round retyping and retry-only rounds for incorrect, skipped and, if explicitly approved, timed-out targets; distinguish outcomes and preserve original results."
+        },
+        {
+          "id": "JPN-003-AC5",
+          "description": "Reuse existing green tokens and accessible controls with responsive light/dark layouts, maintained focus, clear states and no horizontal overflow."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-003-V1",
+          "description": "Focused content/behavior tests followed by affected frontend lint, typecheck, unit tests, production build and browser journeys as specified in docs/japanese-n5-plan.md.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-003-AC1",
+            "JPN-003-AC2",
+            "JPN-003-AC3",
+            "JPN-003-AC4",
+            "JPN-003-AC5"
+          ]
+        },
+        {
+          "id": "JPN-003-V2",
+          "description": "Review captured 375/768/1440px light/dark screenshots, keyboard/focus, text sizes and reduced-motion behavior; review Japanese readings, accepted answers, examples and translations, including source/license and catalog coverage for JPN-001.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "JPN-003-AC1",
+            "JPN-003-AC2",
+            "JPN-003-AC3",
+            "JPN-003-AC4",
+            "JPN-003-AC5"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "existing_implementation": [],
+      "blocked_reason": null
     }
   ]
 }

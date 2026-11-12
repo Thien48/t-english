@@ -9,6 +9,7 @@ export const learningSections = [
   { slug: "vocabulary", descriptionKey: "learningVocabularyDescription", label: "Vocabulary", description: "Từ vựng và ôn tập cách quãng", icon: Languages, available: true },
   { slug: "teleprompter", descriptionKey: "learningTeleprompterDescription", label: "Teleprompter", description: "Đọc theo văn bản thành tiếng", icon: ScrollText, available: true },
   { slug: "speaking", descriptionKey: "learningSpeakingDescription", label: "Speaking Lab", description: "Độc thoại và hội thoại", icon: Mic2, available: true },
+  { slug: "japanese", descriptionKey: "learningJapaneseDescription", label: "Học tiếng Nhật", description: "Bộ kanji N5 tuyển chọn · Bản mẫu", icon: Languages, available: true },
 ] as const;
 
 export const featureGroups = [

@@ -20,7 +20,7 @@ beforeEach(() => {
 });
 it("offers guest entry and only guest learning links without fabricated identity", () => {
   const login = render(<LocaleProvider><TextSizeProvider><LoginPanel /></TextSizeProvider></LocaleProvider>); expect(screen.getByRole("link", { name: guestCopy.vi.enter })).toHaveAttribute("href", "/guest"); login.unmount();
-  render(<Guest><GuestHome /></Guest>); expect(screen.getAllByRole("link")).toHaveLength(6); for (const link of screen.getAllByRole("link")) expect(link.getAttribute("href")).toMatch(/^\/guest\//); expect(fetch).not.toHaveBeenCalled();
+  render(<Guest><GuestHome /></Guest>); expect(screen.getAllByRole("link")).toHaveLength(7); for (const link of screen.getAllByRole("link")) expect(link.getAttribute("href")).toMatch(/^\/guest\//); expect(fetch).not.toHaveBeenCalled();
 });
 it("does not load IPA flags or send marks even on focus/toggle/reload", () => {
   const { result } = renderHook(useIpaCompletions, { wrapper: Guest }); expect(result.current.status).toBe("ready"); expect(result.current.completed?.size).toBe(0);
