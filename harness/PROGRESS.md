@@ -888,3 +888,9 @@ Selected OpenJLPT pinned at 0d1d3410bec90bd4098a7c72de820543cb4f707c under docum
 
 ## JPN-001 ten-character sample implementation
 Added pinned source importer, provenance/license snapshot, reading/example validator, catalog UI and Home/guest navigation. PASS 177 FE tests, 18 browser cases, lint/typecheck/build; captured 36 images. Human review pending for all ten records; 18 readings lack examples and remain explicitly unavailable. JPN-001 in_progress; full import waits for sample approval. Details docs/reviews/jpn-001-sample.md.
+
+## 2026-11-13 — JPN-001 separate course entry
+
+- Added English/Japanese chooser at home/guest, root visitor entry to guest chooser, English overview routes and localized header course switch. Japanese menus contain Kanji only; English menus exclude Japanese. Hide English dictionary on chooser/Japanese, preserve activity URLs, guest/private guards, locale independence and URL-based course on reload/history.
+- PASS177 full units, final10 focused, lint/typecheck/build;81 browser regressions after fixing tablet large-text overflow; final37 navigation/card browser cases with8 viewport-duplicate skips. Reviewed desktop dark and mobile light/dark screenshots. Source review docs/reviews/jpn-001-course-entry.md. Physical devices/screen readers/non-Chromium not tested.
+- JPN-001 remains in_progress for existing sample content approval/full catalog; navigation V3 passes. HEAD 499fe48da20c5030e7b6f9b3733c54fe994da7fc, fingerprint cb44d5d2e80b37a14508ac5f25e60df2b26a6932a6dad1d586e17e2db559abd5. Existing README edits preserved. No database/backend/version changes or commit/deploy.

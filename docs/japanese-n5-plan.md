@@ -8,6 +8,12 @@ Add a Japanese learning entry to Home and the existing learning navigation. Reus
 
 Proposed first-release defaults are guest access, session-only selections/results and Vietnamese learning explanations. Keep existing interface locales supported. Account synchronization, learning streak credit and database changes require their own future scope. No new provider, dependency or paid service is required by this plan.
 
+## Course entry update — 2026-11-13
+
+The user requested separate English and Japanese learning areas. Root resolves the existing session and opens the course chooser at `/home` (account) or `/guest` (visitor). English opens `/home/english` or `/guest/english`, retaining existing English activity URLs. Japanese opens the existing `/home/japanese` or `/guest/japanese` Kanji catalog. The header course selector navigates between these routes independently of the UI locale. The logo returns to the chooser; direct activity links and browser history continue to work, and reloading retains the course through its URL.
+
+Japanese navigation contains Kanji only; English navigation excludes Japanese. The English floating dictionary is hidden on the chooser and Japanese route. Both guest and account flows use the existing authorization boundaries. This navigation change does not approve the sample translations or full catalog import; those content gates remain pending.
+
 ## JPN-001 — Catalog and Home entry
 
 - Add the Home entry “Học tiếng Nhật” and a Kanji N5 catalog using existing navigation conventions. Inspect applicable FE instructions and route/session conventions before choosing the route.

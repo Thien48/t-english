@@ -4,7 +4,7 @@ import { guestCopy } from "@/i18n/guest";
 import { chooseLocale, chooseTextSize } from "./preferences-helpers";
 
 test("Japanese locale and S/M/L text size persist in guest and account preferences", async ({ page, context }, testInfo) => {
-  await page.goto("/guest");
+  await page.goto("/guest/english");
   const header = page.locator(".learning-header");
   const mobileSettings = header.getByRole("button", { name: guestCopy.vi.settings });
   if (await mobileSettings.isVisible()) await mobileSettings.click();

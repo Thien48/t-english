@@ -8,7 +8,7 @@ for (const theme of ["light", "dark"]) test(`login and home composition ${theme}
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: info.outputPath(`login-${width}.png`) });
     await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
-    await page.goto("/home");
+    await page.goto("/home/english");
     await expect(page.locator(".course-card")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: info.outputPath(`home-${width}.png`) });

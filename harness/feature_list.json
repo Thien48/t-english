@@ -6111,7 +6111,7 @@
       "acceptance_criteria": [
         {
           "id": "JPN-001-AC1",
-          "description": "Expose Japanese learning from Home and existing navigation for guests and signed-in users using existing shell, tokens and locale conventions. Follow the staged user-approval gates and supplementary requirements in docs/japanese-n5-plan.md; completion needs user confirmation after verification."
+          "description": "Expose Japanese learning from Home and existing navigation for guests and signed-in users using existing shell, tokens and locale conventions. Follow the staged user-approval gates and supplementary requirements in docs/japanese-n5-plan.md; completion needs user confirmation after verification. User update 2026-11-13: root/home/guest course chooser, separate English/Japanese navigation and localized header course selector; retain existing English activity links and unchanged Japanese content approval gates."
         },
         {
           "id": "JPN-001-AC2",
@@ -6150,6 +6150,16 @@
             "JPN-001-AC3",
             "JPN-001-AC4"
           ]
+        },
+        {
+          "id": "JPN-001-V3",
+          "description": "Verify course chooser, header switching, isolated course menus, guest/account routing, locales, responsive layout, browser history and existing navigation regressions. This navigation scope does not approve Japanese content.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-001-AC1",
+            "JPN-001-AC4"
+          ]
         }
       ],
       "verification_evidence": [
@@ -6177,6 +6187,18 @@
           "procedure": "Captured 36 screenshots across 375/768/1440 light/dark S/M/L and inspected three representative images. Content review queue contains all ten records.",
           "summary": "Visual/browser evidence available; Japanese/Vietnamese human content approval pending.",
           "reason": "User must review ten sample records and approve sample before the catalog import stage."
+        },
+        {
+          "requirement_id": "JPN-001-V3",
+          "outcome": "pass",
+          "checked_at": "2026-11-13T04:03:50.241154+00:00",
+          "revision": "499fe48da20c5030e7b6f9b3733c54fe994da7fc",
+          "working_tree": "dirty",
+          "diff_fingerprint": "cb44d5d2e80b37a14508ac5f25e60df2b26a6932a6dad1d586e17e2db559abd5",
+          "cwd": "FE",
+          "scope": "Navigation-only. SHA-256 sorted path/NUL/bytes/NUL: FE/src/app/globals.css, FE/src/app/guest/[section]/page.tsx, FE/src/app/guest/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/app/home/page.tsx, FE/src/app/page.tsx, FE/src/components/providers.tsx, FE/src/features/guest/guest-pages.tsx, FE/src/features/home/components/course-chooser.module.css, FE/src/features/home/components/course-chooser.tsx, FE/src/features/home/components/english-home.tsx, FE/src/features/home/components/learning-shell.tsx, FE/src/i18n/courses.ts, FE/tests/e2e/auth.spec.ts, FE/tests/e2e/card-surfaces.spec.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/guest-mobile-menu.spec.ts, FE/tests/e2e/guest.spec.ts, FE/tests/e2e/home-composition.spec.ts, FE/tests/e2e/preferences-japanese-size.spec.ts, FE/tests/unit/guest-learning.test.tsx, FE/tests/unit/learning-shell.test.tsx, docs/japanese-n5-plan.md, docs/reviews/jpn-001-course-entry.md",
+          "command": "npm test; npm run lint; npm run typecheck; npx playwright test tests/e2e/course-selection.spec.ts tests/e2e/auth.spec.ts tests/e2e/guest.spec.ts tests/e2e/guest-mobile-menu.spec.ts tests/e2e/home-composition.spec.ts tests/e2e/preferences-japanese-size.spec.ts --reporter=line; npm test -- --run tests/unit/learning-shell.test.tsx tests/unit/guest-learning.test.tsx; npx playwright test tests/e2e/course-selection.spec.ts tests/e2e/account-menu-coordination.spec.ts tests/e2e/card-surfaces.spec.ts --reporter=line; npm run build",
+          "summary": "PASS 177 full units; final10 focused units; lint/typecheck/normal build. Browser regression 81/81 after tablet large-text overflow fix; final navigation/Back indicator regression37 passed with8 explicit viewport-duplicate skips. Four UI locales, guest/account, desktop/tablet/mobile, light/dark, scoped axe, history/reload and private-route rejection. Screenshots inspected. Existing lockfile dependencies restored via npm ci (Radix missing locally); no dependency version edits. Physical devices/screen readers/non-Chromium and Japanese content approval remain untested/pending. Review docs/reviews/jpn-001-course-entry.md."
         }
       ],
       "existing_implementation": [],

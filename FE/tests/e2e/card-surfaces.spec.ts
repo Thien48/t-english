@@ -6,7 +6,7 @@ for (const width of [375, 1440]) for (const theme of ["light", "dark"]) {
     await context.addCookies([{ name:"e2e_admin", value:"2", url:"http://127.0.0.1:3100" }]);
     await page.addInitScript(theme => { localStorage.setItem("theme",theme); localStorage.setItem("tenglish-locale","vi"); },theme);
     await context.route("**/api/v1/me/word-notes**",route=>route.fulfill({json:{items:[{id:"surface",term:"temperature",partOfSpeech:"noun",ipa:"/test/",meaningEn:"a measure of heat",meaningVi:"nhiệt độ",createdAt:"2026-11-08"}],page:0,hasMore:false}}));
-    for (const section of ["", "/reading", "/listening", "/ipa", "/speaking", "/vocabulary"]) {
+    for (const section of ["/english", "/reading", "/listening", "/ipa", "/speaking", "/vocabulary"]) {
       await page.goto("/home" + section);
       const card=page.locator("[data-app-card]").first();
       await expect(card).toBeVisible();

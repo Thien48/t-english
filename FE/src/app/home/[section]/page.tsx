@@ -1,3 +1,4 @@
+import { EnglishHome } from "@/features/home/components/english-home";
 import { JapaneseCatalog } from "@/features/japanese/japanese-catalog";
 import { SpeakingLab } from "@/features/speaking/speaking-lab";
 import { Teleprompter } from "@/features/teleprompter/components/teleprompter";
@@ -19,6 +20,7 @@ export default async function LearningSectionPage({ params, searchParams }: {
   searchParams: Promise<{ deletion?: string }>;
 }) {
   const { section } = await params;
+  if (section === "english") return <EnglishHome />;
   if (section === "japanese") return <JapaneseCatalog />;
   if (section === "speaking") { const profile = await getAdminProfile(); if (!profile) notFound(); return <SpeakingLab key={profile.id} />; }
   if (section === "teleprompter") return <Teleprompter />;

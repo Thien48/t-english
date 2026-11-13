@@ -8,7 +8,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TextSizeProvider } from "@/components/text-size-provider";
 
 const replace = vi.fn();
-vi.mock("next/navigation", () => ({ usePathname: () => "/home", useRouter: () => ({ replace, refresh: vi.fn() }) }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/home/english", useRouter: () => ({ replace, refresh: vi.fn() }) }));
 
 const profile = { id: "11111111-1111-1111-1111-111111111111", email: "learner@example.test", displayName: "Thiên Lê", role: "ADMIN" as const };
 

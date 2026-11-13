@@ -67,6 +67,8 @@ Terminal BE:
 ```powershell
 cd D:\my-project\t-english\BE
 .\mvnw.cmd spring-boot:run
+##With Mac
+./mvnw spring-boot:run
 ```
 
 Terminal FE:
@@ -118,16 +120,16 @@ Lệnh trên giữ dữ liệu trong named volume. Khi thay đổi `NEXT_PUBLIC_
 
 ## Cấu hình
 
-| Biến | Nơi sử dụng | Mặc định |
-| --- | --- | --- |
-| `DB_URL` | BE chạy trực tiếp | `jdbc:postgresql://localhost:5432/tenglish` |
-| `DB_USERNAME`, `DB_PASSWORD` | BE chạy trực tiếp | `tenglish`, `tenglish_local` |
-| `PORT` | BE | `8080` |
-| `CORS_ALLOWED_ORIGINS` | BE/Compose | `http://localhost:3000`, nhiều origin phân cách bằng dấu phẩy |
-| `NEXT_PUBLIC_API_URL` | FE, lúc build | `http://localhost:8080` |
-| `POSTGRES_DB/USER/PASSWORD` | Compose | Xem `.env.example` |
-| `DB_PORT/API_PORT/FE_PORT` | Port host trong Compose | `5432/8080/3000` |
-| `BIND_IP` | Địa chỉ bind trên host | `127.0.0.1` |
+| Biến                         | Nơi sử dụng             | Mặc định                                                      |
+| ---------------------------- | ----------------------- | ------------------------------------------------------------- |
+| `DB_URL`                     | BE chạy trực tiếp       | `jdbc:postgresql://localhost:5432/tenglish`                   |
+| `DB_USERNAME`, `DB_PASSWORD` | BE chạy trực tiếp       | `tenglish`, `tenglish_local`                                  |
+| `PORT`                       | BE                      | `8080`                                                        |
+| `CORS_ALLOWED_ORIGINS`       | BE/Compose              | `http://localhost:3000`, nhiều origin phân cách bằng dấu phẩy |
+| `NEXT_PUBLIC_API_URL`        | FE, lúc build           | `http://localhost:8080`                                       |
+| `POSTGRES_DB/USER/PASSWORD`  | Compose                 | Xem `.env.example`                                            |
+| `DB_PORT/API_PORT/FE_PORT`   | Port host trong Compose | `5432/8080/3000`                                              |
+| `BIND_IP`                    | Địa chỉ bind trên host  | `127.0.0.1`                                                   |
 
 Trình duyệt gọi API trực tiếp, nên `NEXT_PUBLIC_API_URL` phải là URL truy cập được từ thiết bị của người học; tên service Docker `be` chỉ dùng trong mạng container. Không đặt secret vào biến `NEXT_PUBLIC_*`.
 

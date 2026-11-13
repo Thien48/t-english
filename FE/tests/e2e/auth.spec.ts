@@ -2,20 +2,20 @@ import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "./fixtures";
 import { chooseLocale } from "./preferences-helpers";
 
-test("root sends a new visitor directly to login", async ({ page }) => {
+test("root offers course selection to a new visitor", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveURL(/\/login$/);
-  await expect(page.getByRole("link", { name: "Tiếp tục với Google" })).toBeVisible();
+  await expect(page).toHaveURL(/\/guest$/);
+  await expect(page.getByRole("heading", { name: "Bạn muốn học ngôn ngữ nào?" })).toBeVisible();
 });
 
 test("authenticated visitors cannot return to root or login by editing the URL", async ({ page, context }) => {
   await context.addCookies([{ name: "e2e_admin", value: "1", url: "http://127.0.0.1:3100" }]);
   await page.goto("/");
   await expect(page).toHaveURL(/\/home$/);
-  await expect(page.getByRole("heading", { name: /Chào mừng trở lại, E2E Admin/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bạn muốn học ngôn ngữ nào?" })).toBeVisible();
   await page.goto("/login");
   await expect(page).toHaveURL(/\/home$/);
-  await expect(page.getByRole("heading", { name: /Chào mừng trở lại, E2E Admin/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bạn muốn học ngôn ngữ nào?" })).toBeVisible();
   await page.goto("/duong-dan-khong-ton-tai");
   await expect(page).toHaveURL(/\/home$/);
 });
@@ -23,13 +23,13 @@ test("authenticated visitors cannot return to root or login by editing the URL",
 test("persistent session survives a page restart, switches accounts, and expires closed", async ({ page, context }) => {
   await context.addCookies([{ name: "e2e_admin", value: "1", url: "http://127.0.0.1:3100",
     expires: Math.floor(Date.now() / 1000) + 3600 }]);
-  const privateResponse = await page.goto("/home");
+  const privateResponse = await page.goto("/home/english");
   expect(privateResponse?.headers()["cache-control"] ?? "").toContain("no-store");
   await expect(page.getByRole("heading", { name: /E2E Admin/ })).toBeVisible();
   await page.close();
 
   const restartedPage = await context.newPage();
-  await restartedPage.goto("/home");
+  await restartedPage.goto("/home/english");
   await expect(restartedPage.getByRole("heading", { name: /E2E Admin/ })).toBeVisible();
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100",
     expires: Math.floor(Date.now() / 1000) + 3600 }]);

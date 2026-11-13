@@ -1,2 +1,2 @@
-import { GuestHome } from "@/features/guest/guest-pages";
-export default GuestHome;
+import { CourseChooser } from "@/features/home/components/course-chooser";
+export default function GuestHomePage() { return <CourseChooser guest />; }
