@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
+const distDir = ".next-e2e";
 // Avoid passing provider/DB credentials from the calling shell to test processes.
 const environment = Object.fromEntries(
   Object.entries(process.env).filter(([name]) => /^(path|systemroot|windir|systemdrive|temp|tmp|home|userprofile|localappdata|appdata|ci)$/i.test(name)),
@@ -13,6 +14,8 @@ Object.assign(environment, {
   NODE_ENV: "production",
   NEXT_PUBLIC_API_URL: "http://127.0.0.1:3100",
   NEXT_TELEMETRY_DISABLED: "1",
+  // Separate build directory: `npm run dev` keeps using .next on port 3000 while these tests run.
+  NEXT_DIST_DIR: distDir,
   HOSTNAME: "127.0.0.1",
   PORT: "3100",
   BACKEND_URL: "http://127.0.0.1:3101",
@@ -80,9 +83,9 @@ try {
   });
   // Build with the fixture origin so an existing .env.local or stale build cannot target a real API.
   await run(resolve(root, "node_modules/next/dist/bin/next"), ["build"]);
-  cpSync(resolve(root, "public"), resolve(root, ".next/standalone/public"), { recursive: true });
-  cpSync(resolve(root, ".next/static"), resolve(root, ".next/standalone/.next/static"), { recursive: true });
-  await run(resolve(root, ".next/standalone/server.js"));
+  cpSync(resolve(root, "public"), resolve(root, `${distDir}/standalone/public`), { recursive: true });
+  cpSync(resolve(root, `${distDir}/static`), resolve(root, `${distDir}/standalone/${distDir}/static`), { recursive: true });
+  await run(resolve(root, `${distDir}/standalone/server.js`));
 } catch (error) {
   console.error(error);
   profileServer.close();

@@ -90,171 +90,171 @@ Design skills: implement-feature/approve-todo, design-taste-frontend, vercel-rea
 
 ### 375px · light · S
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-S-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-S-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-S-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-S-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-S-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-S-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 375px · light · M
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-M-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-M-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-M-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-M-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-M-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-M-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 375px · light · L
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-L-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-L-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-L-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-L-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-L-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-light-L-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 375px · dark · S
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-S-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-S-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-S-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-S-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-S-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-S-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 375px · dark · M
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-M-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-M-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-M-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-M-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-M-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-M-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 375px · dark · L
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-L-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-L-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-L-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-L-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-L-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-375-dark-L-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 768px · light · S
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-S-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-S-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-S-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-S-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-S-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-S-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 768px · light · M
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-M-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-M-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-M-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-M-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-M-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-M-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 768px · light · L
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-L-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-L-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-L-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-L-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-L-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-light-L-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 768px · dark · S
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-S-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-S-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-S-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-S-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-S-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-S-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 768px · dark · M
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-M-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-M-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-M-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-M-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-M-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-M-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 768px · dark · L
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-L-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-L-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-L-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-L-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-L-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-768-dark-L-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 1440px · light · S
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-S-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-S-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-S-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-S-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-S-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-S-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 1440px · light · M
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-M-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-M-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-M-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-M-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-M-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-M-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 1440px · light · L
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-L-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-L-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-L-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-L-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-L-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-light-L-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 1440px · dark · S
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-S-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-S-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-S-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-S-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-S-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-S-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 1440px · dark · M
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-M-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-M-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-M-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-M-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-M-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-M-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 1440px · dark · L
 
-- [setup](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-L-desktop/setup.png)
-- [playing](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-L-desktop/playing.png)
-- [paused](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-L-desktop/paused.png)
-- [feedback](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-L-desktop/feedback.png)
-- [results](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-L-desktop/results.png)
-- [review](../../FE/test-results/japanese-final/japanese-game-Kanji-game-1440-dark-L-desktop/review.png)
+- setup (captured in the recorded Playwright run; temporary artifact no longer retained)
+- playing (captured in the recorded Playwright run; temporary artifact no longer retained)
+- paused (captured in the recorded Playwright run; temporary artifact no longer retained)
+- feedback (captured in the recorded Playwright run; temporary artifact no longer retained)
+- results (captured in the recorded Playwright run; temporary artifact no longer retained)
+- review (captured in the recorded Playwright run; temporary artifact no longer retained)
 
-[Correct hit / short mobile](../../FE/test-results/japanese-final/japanese-game-Kanji-game-c-90689--on-a-short-mobile-viewport-desktop/hit-short-mobile.png)
+Correct hit / short mobile (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 Final focus/compact audio label review captures:
 
-- [375-light-M review](../../FE/test-results/game-focus-final/japanese-game-Kanji-game-375-light-M-desktop/review.png)
-- [375-dark-L review](../../FE/test-results/game-focus-final/japanese-game-Kanji-game-375-dark-L-desktop/review.png)
-- [768-light-M review](../../FE/test-results/game-focus-final/japanese-game-Kanji-game-768-light-M-desktop/review.png)
-- [1440-dark-M review](../../FE/test-results/game-focus-final/japanese-game-Kanji-game-1440-dark-M-desktop/review.png)
+- 375-light-M review (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 375-dark-L review (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 768-light-M review (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 1440-dark-M review (captured in the recorded Playwright run; temporary artifact no longer retained)

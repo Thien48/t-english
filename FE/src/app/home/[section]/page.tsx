@@ -5,7 +5,7 @@ import { Teleprompter } from "@/features/teleprompter/components/teleprompter";
 import { ListeningPractice } from "@/features/listening/components/listening-practice";
 import { ReadingPractice } from "@/features/reading/components/reading-practice";
 import { notFound } from "next/navigation";
-import { Construction } from "lucide-react";
+import { SectionUnavailable } from "@/features/home/components/section-unavailable";
 import { learningSections } from "@/features/home/navigation";
 import { IpaLab } from "@/features/ipa/components/ipa-lab";
 import { getAdminProfile } from "@/features/auth/server";
@@ -40,5 +40,5 @@ export default async function LearningSectionPage({ params, searchParams }: {
     if (!profile) notFound();
     return <IpaLab key={profile.id} />;
   }
-  return <section className="section-placeholder"><Construction /><p className="eyebrow">SẮP RA MẮT</p><h1>{item.label}</h1><p>{item.description}. Trang riêng đã sẵn sàng và sẽ được nối với nội dung thật trong feature tương ứng.</p></section>;
+  return <SectionUnavailable labelKey={item.labelKey} />;
 }

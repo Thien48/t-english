@@ -9,6 +9,16 @@ export function sentenceKana(value: string): string {
   return value.replace(/\{[^|{}]+\|([^{}]+)\}/g, '$1');
 }
 
+/** Convert source transcription markup only; never infer a missing reading. */
+export function tatoebaFurigana(sentence: string, transcription: string): string | null {
+  if (/[{}<>]/u.test(transcription)) return null;
+  const converted = transcription.replace(/\[([^\[\]|]+)\|([^\[\]|]+)\]/gu, '{$1|$2}');
+  if (/[\[\]]/u.test(converted)) return null;
+  const surface = converted.replace(/\{([^|{}]+)\|[^{}]+\}/gu, '$1');
+  if (surface !== sentence || /[{}\p{Script=Han}]/u.test(sentenceKana(converted))) return null;
+  return converted;
+}
+
 /** Require an explicit single-character annotation inside the source vocabulary span. */
 export function alignReadingExample(character: string, reading: string, word: SourceWord, example: SourceExample) {
   if (reading.includes('-') || !example.furigana || !word.jmdict_id || !example.tatoeba_id) return null;
@@ -38,4 +48,14 @@ export function alignReadingExample(character: string, reading: string, word: So
     start = surface.indexOf(word.word, start + 1);
   }
   return null;
+}
+
+/** New enrichment must not truncate a longer verb's okurigana to illustrate a noun. */
+export function alignEnrichmentExample(character: string, reading: string, word: SourceWord, example: SourceExample) {
+  const alignment = alignReadingExample(character, reading, word, example);
+  if (!alignment) return null;
+  const wordStart = example.ja.lastIndexOf(word.word, alignment.targetStart);
+  const wordEnd = wordStart + word.word.length;
+  if (reading.includes('.') && alignment.targetEnd < wordEnd && /\p{Script=Hiragana}/u.test(example.ja[alignment.targetEnd])) return null;
+  return alignment;
 }

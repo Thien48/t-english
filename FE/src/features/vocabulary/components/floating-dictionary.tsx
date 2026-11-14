@@ -23,6 +23,18 @@ export function FloatingDictionary() {
   const [state, setState] = useState<State>("empty"); const [entry, setEntry] = useState<DictionaryEntry>(); const [invalid, setInvalid] = useState(false);
   const [saved, setSaved] = useState(false); const [saving, setSaving] = useState(false); const [saveError, setSaveError] = useState(false);
   const [endingTerm, setEndingTerm] = useState(""); const [endingInvalid, setEndingInvalid] = useState(false); const [analysis, setAnalysis] = useState<EndingAnalysis>();
+  const [scrolledDown, setScrolledDown] = useState(false);
+  useEffect(() => {
+    let previous = window.scrollY;
+    const onScroll = () => {
+      const current = window.scrollY;
+      if (Math.abs(current - previous) < 8) return;
+      setScrolledDown(current > previous && current > 100);
+      previous = current;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   useEffect(() => { if (!open && restoreFocus.current) { restoreFocus.current = false; launcher.current?.focus(); } }, [open]);
   useEffect(() => {
     if (!open) return;
@@ -56,7 +68,7 @@ export function FloatingDictionary() {
   const meaning = entry ? (locale === "vi" ? entry.meaningVi : locale === "es" ? entry.meaningEs : entry.meaningEn) : "";
   const header = mode === "menu" ? { title: e.menuTitle, hint: e.menuHint } : mode === "dictionary" ? { title: t.title, hint: t.hint } : { title: e.title, hint: e.hint };
   return <>
-    <aside className={styles.widget} aria-label={t.title} lang={locale}>
+    <aside className={`${styles.widget} ${scrolledDown ? styles.compact : ""}`} aria-label={t.title} lang={locale}>
       {!open ? <button ref={launcher} className={`${styles.launcher} brand-action`} type="button" aria-label={t.open} onClick={openPanel}><BookOpen aria-hidden="true" /><span>{t.title}</span></button> : <dialog ref={dialog} className={styles.panel} data-floating-dictionary-panel aria-modal="true" aria-labelledby={titleId} onCancel={event => { event.preventDefault(); closePanel(); }} onClick={event => {
         if (event.target !== event.currentTarget) return;
         const bounds = event.currentTarget.getBoundingClientRect();

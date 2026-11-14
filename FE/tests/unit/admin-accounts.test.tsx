@@ -15,6 +15,14 @@ function view() { return render(<LocaleProvider><AdminAccounts initial={initial}
 describe("admin account management", () => {
   beforeEach(() => vi.unstubAllGlobals());
 
+  it.each([[401, "Phiên đăng nhập đã hết hạn."], [403, "Bạn không có quyền quản trị tài khoản."]])("keeps HTTP %i feedback after shared-client failures", async (status, message) => {
+    const user = userEvent.setup();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: Number(status) })));
+    view();
+    await user.click(screen.getByRole("button", { name: "Tìm" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(String(message));
+  });
+
   it("searches with bounded query parameters and renders an empty result", async () => {
     const user = userEvent.setup();
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ ...initial, total: 0, items: [] }) });

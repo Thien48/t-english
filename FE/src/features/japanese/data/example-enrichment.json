@@ -1,0 +1,411 @@
+{
+  "sources": [
+    {
+      "path": "data/json/vocab/n5.json",
+      "url": "https://raw.githubusercontent.com/evanclan/OpenJLPT/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n5.json",
+      "sha256": "cbb221c9a3a92108fcd02fb088d9afacc70bc8c96570d5730425de0a49dad5f3",
+      "fetchedAt": "2026-11-14T09:58:42.215Z",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "path": "data/json/vocab/n4.json",
+      "url": "https://raw.githubusercontent.com/evanclan/OpenJLPT/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n4.json",
+      "sha256": "b38512a6dc1e06a3615f377b3e58184c4a85b6f769c2e3f58f2a4ef0e1810927",
+      "fetchedAt": "2026-11-14T09:58:42.295Z",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "path": "data/json/vocab/n3.json",
+      "url": "https://raw.githubusercontent.com/evanclan/OpenJLPT/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json",
+      "sha256": "17ca6bcbba9d212c3c9d38c38cecc2adef0fd8718cb7157bb48dd9d3a1724948",
+      "fetchedAt": "2026-11-14T09:58:42.422Z",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "path": "data/json/vocab/n2.json",
+      "url": "https://raw.githubusercontent.com/evanclan/OpenJLPT/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n2.json",
+      "sha256": "4c7053d1b61f71ca4004252cafdf89439c65531900e7bab6c53078802acf3c5b",
+      "fetchedAt": "2026-11-14T09:58:42.540Z",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "path": "data/json/vocab/n1.json",
+      "url": "https://raw.githubusercontent.com/evanclan/OpenJLPT/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n1.json",
+      "sha256": "09325eb676ec26044e9019afb5ddd460a394a0d8cb51b0b34d30d03124c131ff",
+      "fetchedAt": "2026-11-14T09:58:42.635Z",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "examples": {
+    "二/On/ニ": {
+      "vocabularyLevel": "n5",
+      "annotationProvider": "Tatoeba",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://tatoeba.org/en/sentences/show/123182",
+      "transcriptionId": 2294600,
+      "transcriptionText": "[二|に]、[三|さん]デメリットがありますね。",
+      "transcriptionModified": "2026-03-03T08:36:41+00:00",
+      "sentenceLicense": "CC BY 2.0 FR",
+      "translationId": 280818,
+      "sourceUrl": "https://tatoeba.org/en/api_v0/sentence/123182",
+      "sha256": "ab448af0700955d3e1c3b74f5998663640edbe074851868a4f62accb9c7ca959",
+      "fetchedAt": "2026-11-14T10:10:21.132Z"
+    },
+    "三/On/サン": {
+      "vocabularyLevel": "n5",
+      "annotationProvider": "Tatoeba",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://tatoeba.org/en/sentences/show/123182",
+      "transcriptionId": 2294600,
+      "transcriptionText": "[二|に]、[三|さん]デメリットがありますね。",
+      "transcriptionModified": "2026-03-03T08:36:41+00:00",
+      "sentenceLicense": "CC BY 2.0 FR",
+      "translationId": 280818,
+      "sourceUrl": "https://tatoeba.org/en/api_v0/sentence/123182",
+      "sha256": "ab448af0700955d3e1c3b74f5998663640edbe074851868a4f62accb9c7ca959",
+      "fetchedAt": "2026-11-14T10:10:21.132Z"
+    },
+    "五/On/ゴ": {
+      "vocabularyLevel": "n5",
+      "annotationProvider": "Tatoeba",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://tatoeba.org/en/sentences/show/201024",
+      "transcriptionId": 2340849,
+      "transcriptionText": "どこかは[今|いま][五|ご][時|じ]だろう。",
+      "transcriptionModified": "2026-03-03T08:43:57+00:00",
+      "sentenceLicense": "CC BY 2.0 FR",
+      "translationId": 38229,
+      "sourceUrl": "https://tatoeba.org/en/api_v0/sentence/201024",
+      "sha256": "f749315ad8d3019d61349fda12a6f9fdd0428bf82b2ce8b80ac5f4c9f8282f90",
+      "fetchedAt": "2026-11-14T10:01:22.906Z"
+    },
+    "六/On/ロク": {
+      "vocabularyLevel": "n5",
+      "annotationProvider": "Tatoeba",
+      "annotationNeedsReview": false,
+      "annotationSource": "https://tatoeba.org/en/sentences/show/519112",
+      "transcriptionId": 1828227,
+      "transcriptionText": "もうすぐ[六|ろく][時|じ]です。",
+      "transcriptionModified": "2022-11-13T18:15:40+00:00",
+      "sentenceLicense": "CC BY 2.0 FR",
+      "translationId": 519113,
+      "sourceUrl": "https://tatoeba.org/en/api_v0/sentence/519112",
+      "sha256": "a05a2e5c45f04dbffbd2b911941c2901b74a5a024e7f1707cafe31afd7261f54",
+      "fetchedAt": "2026-11-14T10:01:25.149Z"
+    },
+    "八/On/ハチ": {
+      "vocabularyLevel": "n5",
+      "annotationProvider": "Tatoeba",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://tatoeba.org/en/sentences/show/204945",
+      "transcriptionId": 2343428,
+      "transcriptionText": "それは[八|はち][時|じ]から[十|じゅう][時|とき]の[間|ま]に[起|お]こった。",
+      "transcriptionModified": "2026-03-03T08:44:21+00:00",
+      "sentenceLicense": "CC BY 2.0 FR",
+      "translationId": 42187,
+      "sourceUrl": "https://tatoeba.org/en/api_v0/sentence/204945",
+      "sha256": "23f36a6055e36ce687c796042853c56076bf2ac23553dc24630a548b28a00e4b",
+      "fetchedAt": "2026-11-14T10:01:30.893Z"
+    },
+    "九/On/キュウ": {
+      "vocabularyLevel": "n5",
+      "annotationProvider": "Tatoeba",
+      "annotationNeedsReview": false,
+      "annotationSource": "https://tatoeba.org/en/sentences/show/179548",
+      "transcriptionId": 1771250,
+      "transcriptionText": "[九|きゅう]ページを[開|ひら]きなさい。",
+      "transcriptionModified": "2021-02-05T06:30:43+00:00",
+      "sentenceLicense": "CC BY 2.0 FR",
+      "translationId": 18406,
+      "sourceUrl": "https://tatoeba.org/en/api_v0/sentence/179548",
+      "sha256": "53e0c8f00d375224822299a557c66461418cea9dd95423d7dd702667b622e5e1",
+      "fetchedAt": "2026-11-14T10:01:37.187Z"
+    },
+    "十/On/ジュウ": {
+      "vocabularyLevel": "n5",
+      "annotationProvider": "Tatoeba",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://tatoeba.org/en/sentences/show/211902",
+      "transcriptionId": 2348818,
+      "transcriptionText": "その[会|かい]は[十|じゅう][時|じ]に[終|お]わった。",
+      "transcriptionModified": "2026-03-03T08:45:10+00:00",
+      "sentenceLicense": "CC BY 2.0 FR",
+      "translationId": 49180,
+      "sourceUrl": "https://tatoeba.org/en/api_v0/sentence/211902",
+      "sha256": "214db200fd831a9a5d450d0703c7e3beaf2bb90ed5ef9bb6bd8cbbedf94ca38e",
+      "fetchedAt": "2026-11-14T10:01:38.950Z"
+    },
+    "百/On/ヒャク": {
+      "vocabularyLevel": "n5",
+      "annotationProvider": "Tatoeba",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://tatoeba.org/en/sentences/show/85413",
+      "transcriptionId": 2264879,
+      "transcriptionText": "[百|ひゃく][年|ねん][後|ご]にはみな[同|おな]じになる。",
+      "transcriptionModified": "2026-03-03T08:32:17+00:00",
+      "sentenceLicense": "CC BY 2.0 FR",
+      "translationId": 318300,
+      "sourceUrl": "https://tatoeba.org/en/api_v0/sentence/85413",
+      "sha256": "89b8aa41d2dd817e6f778b0c69797a24ad533aab279d76372827e1e106a3a900",
+      "fetchedAt": "2026-11-14T10:01:42.920Z"
+    },
+    "千/On/セン": {
+      "vocabularyLevel": "n5",
+      "annotationProvider": "Tatoeba",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://tatoeba.org/en/sentences/show/141432",
+      "transcriptionId": 2300070,
+      "transcriptionText": "[千|せん][人|にん]もの[人|ひと]がそこにいた。",
+      "transcriptionModified": "2026-03-03T08:37:32+00:00",
+      "sentenceLicense": "CC BY 2.0 FR",
+      "translationId": 273139,
+      "sourceUrl": "https://tatoeba.org/en/api_v0/sentence/141432",
+      "sha256": "1823d0f52417245cb6575470ca5eafb7bef00c9c8177d1fbb027b8137548f80c",
+      "fetchedAt": "2026-11-14T10:01:44.898Z"
+    },
+    "万/On/マン": {
+      "vocabularyLevel": "n5",
+      "annotationProvider": "Tatoeba",
+      "annotationNeedsReview": false,
+      "annotationSource": "https://tatoeba.org/en/sentences/show/190376",
+      "transcriptionId": 1780225,
+      "transcriptionText": "[一|いっ][千|せん][万|まん][円|えん]くらいかな？",
+      "transcriptionModified": "2021-06-24T01:12:00+00:00",
+      "sentenceLicense": "CC BY 2.0 FR",
+      "translationId": 27535,
+      "sourceUrl": "https://tatoeba.org/en/api_v0/sentence/190376",
+      "sha256": "4ca08ceb923e396090e70ef99b0d19cfb3755c31cf1787d442ba43f4dc8c6cba",
+      "fetchedAt": "2026-11-14T10:01:48.903Z"
+    },
+    "円/On/エン": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "土/Kun/つち": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "時/Kun/とき": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "分/Kun/わ.ける": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "分/On/ブン": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "半/Kun/なか.ば": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "前/Kun/まえ": {
+      "vocabularyLevel": "n1",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n1.json"
+    },
+    "前/On/ゼン": {
+      "vocabularyLevel": "n1",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n1.json"
+    },
+    "後/Kun/のち": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "週/On/シュウ": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "何/Kun/なに": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "来/On/ライ": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "先/On/セン": {
+      "vocabularyLevel": "n1",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n1.json"
+    },
+    "上/Kun/あ.がり": {
+      "vocabularyLevel": "n1",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n1.json"
+    },
+    "上/Kun/あ.げる": {
+      "vocabularyLevel": "n1",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n1.json"
+    },
+    "上/Kun/のぼ.り": {
+      "vocabularyLevel": "n2",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n2.json"
+    },
+    "下/Kun/くだ.す": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "大/On/タイ": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "大/On/ダイ": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "小/On/ショウ": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "田/Kun/た": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "気/On/ケ": {
+      "vocabularyLevel": "n2",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n2.json"
+    },
+    "人/On/ジン": {
+      "vocabularyLevel": "n1",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n1.json"
+    },
+    "友/Kun/とも": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "語/On/ゴ": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "学/Kun/まな.ぶ": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "学/On/ガク": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "生/Kun/なま": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "生/On/ショウ": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "名/Kun/な": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "食/Kun/く.う": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "行/On/ギョウ": {
+      "vocabularyLevel": "n1",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n1.json"
+    },
+    "入/Kun/い.れる": {
+      "vocabularyLevel": "n2",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n2.json"
+    },
+    "高/Kun/たか.める": {
+      "vocabularyLevel": "n2",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n2.json"
+    },
+    "新/Kun/あら.た": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    },
+    "新/On/シン": {
+      "vocabularyLevel": "n1",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n1.json"
+    },
+    "休/Kun/やす.める": {
+      "vocabularyLevel": "n1",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n1.json"
+    },
+    "会/On/カイ": {
+      "vocabularyLevel": "n3",
+      "annotationProvider": "OpenJLPT",
+      "annotationNeedsReview": true,
+      "annotationSource": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/vocab/n3.json"
+    }
+  },
+  "revision": "0d1d3410bec90bd4098a7c72de820543cb4f707c",
+  "updatedAt": "2026-11-14T10:14:33.335Z"
+}

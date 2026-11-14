@@ -30,7 +30,7 @@ it('speaks exact linked targets, marks context-only readings and shows honest mi
   expect(speech.speak).toHaveBeenLastCalledWith(expect.any(String), 'いち');
   await user.click(within(table).getByRole('button', { name: 'Nghe Từ ví dụ 一' }));
   expect(speech.speak).toHaveBeenLastCalledWith(expect.any(String), 'いち');
-  expect(screen.getByText('Âm theo ngữ cảnh · Không phát riêng')).toBeVisible();
+  expect(screen.getByText('Dạng tiền tố dùng trong từ ghép · Không đọc riêng')).toBeVisible();
   expect(screen.getByText('Không có âm đọc.')).toBeVisible();
   expect(screen.getAllByText('Chưa có ví dụ đã đối chiếu cho âm này.').length).toBeGreaterThan(0);
   const reading = item.readings.find(reading => reading.example)!;

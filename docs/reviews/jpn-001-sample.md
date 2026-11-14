@@ -35,24 +35,24 @@ Retain the bundled source NOTICE and LICENSE and visible attribution. Derived da
 
 ## Screenshot matrix
 
-- 375px light S — [catalog](../../FE/test-results/japanese-Japanese-sample-375-light-S-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-375-light-S-desktop/examples.png)
-- 375px light M — [catalog](../../FE/test-results/japanese-Japanese-sample-375-light-M-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-375-light-M-desktop/examples.png)
-- 375px light L — [catalog](../../FE/test-results/japanese-Japanese-sample-375-light-L-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-375-light-L-desktop/examples.png)
-- 375px dark S — [catalog](../../FE/test-results/japanese-Japanese-sample-375-dark-S-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-375-dark-S-desktop/examples.png)
-- 375px dark M — [catalog](../../FE/test-results/japanese-Japanese-sample-375-dark-M-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-375-dark-M-desktop/examples.png)
-- 375px dark L — [catalog](../../FE/test-results/japanese-Japanese-sample-375-dark-L-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-375-dark-L-desktop/examples.png)
-- 768px light S — [catalog](../../FE/test-results/japanese-Japanese-sample-768-light-S-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-768-light-S-desktop/examples.png)
-- 768px light M — [catalog](../../FE/test-results/japanese-Japanese-sample-768-light-M-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-768-light-M-desktop/examples.png)
-- 768px light L — [catalog](../../FE/test-results/japanese-Japanese-sample-768-light-L-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-768-light-L-desktop/examples.png)
-- 768px dark S — [catalog](../../FE/test-results/japanese-Japanese-sample-768-dark-S-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-768-dark-S-desktop/examples.png)
-- 768px dark M — [catalog](../../FE/test-results/japanese-Japanese-sample-768-dark-M-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-768-dark-M-desktop/examples.png)
-- 768px dark L — [catalog](../../FE/test-results/japanese-Japanese-sample-768-dark-L-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-768-dark-L-desktop/examples.png)
-- 1440px light S — [catalog](../../FE/test-results/japanese-Japanese-sample-1440-light-S-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-1440-light-S-desktop/examples.png)
-- 1440px light M — [catalog](../../FE/test-results/japanese-Japanese-sample-1440-light-M-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-1440-light-M-desktop/examples.png)
-- 1440px light L — [catalog](../../FE/test-results/japanese-Japanese-sample-1440-light-L-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-1440-light-L-desktop/examples.png)
-- 1440px dark S — [catalog](../../FE/test-results/japanese-Japanese-sample-1440-dark-S-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-1440-dark-S-desktop/examples.png)
-- 1440px dark M — [catalog](../../FE/test-results/japanese-Japanese-sample-1440-dark-M-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-1440-dark-M-desktop/examples.png)
-- 1440px dark L — [catalog](../../FE/test-results/japanese-Japanese-sample-1440-dark-L-desktop/catalog.png), [examples](../../FE/test-results/japanese-Japanese-sample-1440-dark-L-desktop/examples.png)
+- 375px light S — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 375px light M — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 375px light L — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 375px dark S — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 375px dark M — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 375px dark L — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 768px light S — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 768px light M — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 768px light L — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 768px dark S — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 768px dark M — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 768px dark L — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 1440px light S — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 1440px light M — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 1440px light L — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 1440px dark S — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 1440px dark M — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- 1440px dark L — catalog (captured in the recorded Playwright run; temporary artifact no longer retained), examples (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ## Verification and deviations
 
@@ -105,7 +105,7 @@ Files added/changed in this milestone
 
 - [FE/src/features/japanese/japanese-catalog.module.css](../../FE/src/features/japanese/japanese-catalog.module.css)
 - [FE/src/features/japanese/japanese-catalog.tsx](../../FE/src/features/japanese/japanese-catalog.tsx)
-- [FE/src/features/japanese/kanji-examples.tsx](../../FE/src/features/japanese/kanji-examples.tsx)
+- Historical module `FE/src/features/japanese/kanji-examples.tsx` (no longer present in the current worktree).
 - [FE/src/features/japanese/use-japanese-speech.ts](../../FE/src/features/japanese/use-japanese-speech.ts)
 - [FE/src/i18n/japanese-audio.ts](../../FE/src/i18n/japanese-audio.ts)
 - [FE/tests/e2e/course-selection.spec.ts](../../FE/tests/e2e/course-selection.spec.ts)

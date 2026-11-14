@@ -1,8 +1,10 @@
 "use client";
 
+import { LessonBackBar } from "@/components/lesson-back-bar";
+
 import { AppCard } from "@/components/app-card";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, RotateCcw, Check, X } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
 import { learningContentLocale } from "@/i18n/messages";
 import { readingLessons, type ReadingLesson } from "../catalog";
@@ -23,13 +25,13 @@ export function ReadingPractice() {
       <h1 id="reading-title" ref={libraryTitle} tabIndex={-1}>{t.readingTitle}</h1>
       <p>{t.readingDescription}</p>
     </header>
-    <p className={styles.notice}>{t.readingLocalNotice}</p>
+    <details className={styles.notice}><summary>ⓘ {t.readingEyebrow}</summary><p>{t.readingLocalNotice}</p></details>
     <fieldset className={styles.filters}><legend>{t.readingLevel}</legend>
       {(["all", "A1", "A2", "B1"] as const).map(value => <label key={value}><input type="radio" name="reading-level" checked={level === value} onChange={() => setLevel(value)} />{value === "all" ? t.readingAll : value}</label>)}
     </fieldset>
-    <div className={styles.cards}>{readingLessons.filter(item => level === "all" || item.level === level).map(item => <AppCard className={styles.card} key={item.id}>
+    <div className={styles.cards}>{readingLessons.filter(item => level === "all" || item.level === level).toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <AppCard className={styles.card} key={item.id}>
       <BookOpen aria-hidden="true" size={24} /><span className={styles.level}>{item.level}</span>
-      <h2 lang="en">{item.title}</h2><p>{item.questions.length} {t.readingQuestionsCount}</p>
+      <h2 lang="en">{item.title}</h2><p>{item.questions.length} {t.readingQuestionsCount} · ~{Math.max(1, Math.ceil(item.paragraphs.join(" ").split(/\s+/).length / 180))} min · {item.vocabulary.length} {t.readingVocabulary.toLowerCase()}</p>
       <button type="button" onClick={() => setLesson(item)} aria-label={`${t.readingStart}: ${item.title}`}>{t.readingStart}<ArrowRight size={17} aria-hidden="true" /></button>
     </AppCard>)}</div>
   </section>;
@@ -54,26 +56,26 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
   }
 
   return <section className={styles.panel} aria-labelledby="reading-lesson-title">
-    <button className={styles.back} type="button" onClick={onExit}><ArrowLeft size={17} aria-hidden="true" />{t.readingBack}</button>
+    <LessonBackBar><button className={styles.back} type="button" onClick={onExit}><ArrowLeft size={17} aria-hidden="true" />{t.readingBack}</button></LessonBackBar>
     <header className={styles.heading}><p className="eyebrow">{t.readingEyebrow} · {lesson.level}</p><h1 lang="en" id="reading-lesson-title" ref={heading} tabIndex={-1}>{lesson.title}</h1></header>
-    <p className={styles.notice}>{t.readingLocalNotice}</p>
+    <details className={styles.notice}><summary>ⓘ {t.readingEyebrow}</summary><p>{t.readingLocalNotice}</p></details>
     <div className={styles.layout}>
       <article className={styles.passage} aria-label={t.readingPassage}>
         <ReadingPassage lesson={lesson} />
         <details><summary>{locale === "en" ? t.readingSummary : t.readingTranslation}</summary><p lang={contentLocale}>{lesson.translation[contentLocale]}</p></details>
-        <h2>{t.readingVocabulary}</h2><dl>{lesson.vocabulary.map(item => <div key={item.word}><dt lang="en">{item.word}</dt><dd>{item.meaning[contentLocale]}</dd></div>)}</dl>
+        <details><summary>{t.readingVocabulary} · {lesson.vocabulary.length}</summary><dl>{lesson.vocabulary.map(item => <div key={item.word}><dt lang="en">{item.word}</dt><dd>{item.meaning[contentLocale]}</dd></div>)}</dl></details>
       </article>
       <form className={styles.questions} onSubmit={event => { event.preventDefault(); if (!submitted && answered === lesson.questions.length) setSubmitted(true); }}>
         <h2>{t.readingQuestions}</h2>
         <p className={styles.counter} aria-live="polite">{t.readingAnswered}: {answered}/{lesson.questions.length}</p>
-        {lesson.questions.map((question, index) => <fieldset className={styles.question} key={question.id} disabled={submitted}>
+        <div className={styles.questionBody}>{lesson.questions.map((question, index) => <fieldset className={styles.question} key={question.id} disabled={submitted}>
           <legend lang="en">{index + 1}. {question.prompt}</legend>
           {question.options.map((option, optionIndex) => <label key={option}>
             <input type="radio" name={question.id} value={optionIndex} checked={answers[question.id] === optionIndex} onChange={() => setAnswers(current => ({ ...current, [question.id]: optionIndex }))} />
             <span lang="en">{option}</span>
           </label>)}
-        </fieldset>)}
-        {!submitted && <><p className={styles.hint}>{t.readingAnswerAll}</p><button className={styles.primary} type="submit" disabled={answered !== lesson.questions.length}>{t.readingCheck}</button></>}
+        </fieldset>)}</div>
+        {!submitted && <div className={styles.questionActions}><p className={styles.hint}>{t.readingAnswerAll}</p><button className={styles.primary} type="submit" disabled={answered !== lesson.questions.length}>{t.readingCheck}</button></div>}
       </form>
     </div>
     {submitted && <section className={styles.results} aria-labelledby="reading-result-title">
@@ -81,7 +83,7 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
       <p>{t.readingReview}</p>
       {lesson.questions.map((question, index) => <article key={question.id} className={styles.review}>
         <h3 lang="en">{index + 1}. {question.prompt}</h3>
-        <strong>{answers[question.id] === question.correctIndex ? t.readingCorrect : t.readingIncorrect}</strong>
+        <strong>{answers[question.id] === question.correctIndex ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{answers[question.id] === question.correctIndex ? t.readingCorrect : t.readingIncorrect}</strong>
         <p>{t.readingYourAnswer}: <span lang="en">{question.options[answers[question.id]]}</span></p>
         <p>{t.readingCorrectAnswer}: <span lang="en">{question.options[question.correctIndex]}</span></p>
         <p>{question.explanation[contentLocale]}</p>

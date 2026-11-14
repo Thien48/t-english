@@ -8,6 +8,7 @@ import { japaneseAudioCopy } from '@/i18n/japanese-audio';
 import type { catalog } from './catalog';
 import type { useJapaneseSpeech } from './use-japanese-speech';
 import { KanjiFurigana } from './kanji-furigana';
+import { JapaneseExampleNotes } from './japanese-example-notes';
 import styles from './japanese-study-table.module.css';
 
 type Props = {
@@ -44,6 +45,7 @@ export function JapaneseStudyTable({ items, selected, onToggle, speech }: Props)
                 <p className={styles.sentence} lang="ja"><KanjiFurigana text={example.furigana} /></p>
                 {listen(`${id}-sentence`, example.kana, audio.sentence, `${audio.sentence} ${example.sentence}`)}
                 <p className={styles.translation} lang="vi">{example.translation}</p>
+                <JapaneseExampleNotes example={example} />
                 <span className={styles.review}>{t.review}</span>
                 <a className={styles.source} href={`https://tatoeba.org/en/sentences/show/${example.sentenceId}`}>{t.source} #{example.sentenceId}</a>
               </div> : <p className={styles.muted}>{t.unavailable}</p>}

@@ -127,3 +127,7 @@ There are 429 source readings, 59 bound forms, 76 exact reading-example associat
 ## JPN-003 approved implementation checklist — 2026-11-14
 
 User approved implementation after confirming that wrong, skipped and timed-out targets are available for direct post-round retyping and retry-only rounds. T1 pure pool/answer/scoring tests; T2 setup/play/pause/restart/exit; T3 feedback/results/retype/retry/audio; T4 FE verification, screenshots and handoff. Default untimed; optional 15/30 seconds per target. Kana and documented deterministic Hepburn romaji (literal vowel sequences, no automatic long-vowel conflation); Kun includes okurigana. Existing route/shell/tokens/AppSelect, no dependencies or backend changes. New scope remains in_progress until user review.
+
+## Approved shared example enrichment — 2026-11-14
+
+User approved T1 source research for all97 Kanji, T2 exact reading/word/sentence/furigana alignment with source/license IDs, T3 Vietnamese AI translations and shared catalog/study/game display, T4 targeted/broader FE verification and screenshots. Track this as a JPN-003 content extension, not a second active feature. Preserve existing examples/readings/scoring. Use the pinned OpenJLPT vocabulary N5–N1 and bounded Tatoeba transcription lookup; disclose advanced vocabulary levels and upstream annotation review status. Unsupported readings remain missing, never filled by inference.

@@ -56,6 +56,7 @@ public class AccountDeletionService {
                 DELETE FROM users AS account USING candidates
                 WHERE account.id = candidates.id
                 """, Timestamp.from(cutoff), PURGE_BATCH_SIZE);
-        if (purged > 0) log.info("Purged {} expired account(s)", purged);
+        if (purged > 0) log.atInfo().addKeyValue("event", "accounts_purged")
+                .addKeyValue("purged_count", purged).log("Expired accounts purged");
     }
 }

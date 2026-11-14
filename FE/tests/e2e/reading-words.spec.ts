@@ -49,12 +49,15 @@ for (const locale of ["vi", "en", "es"] as const) test(`highlighted word and acc
   const savedNote = writes[0].body;
   await expect(card.getByRole("heading", { name: "usually", exact: true })).toBeVisible();
   await expect(card.locator("p").first()).toContainText(`${t.ipaLabel}: ${savedNote.ipa}`);
-  await expect(card.getByText(t.englishMeaning, { exact: true })).toBeVisible(); await expect(card.getByText(savedNote.meaningEn, { exact: true })).toHaveAttribute("lang", "en");
-  await expect(card.getByText(t.vietnameseMeaning, { exact: true })).toBeVisible(); await expect(card.getByText(savedNote.meaningVi, { exact: true })).toHaveAttribute("lang", "vi");
-  if (locale === "es") { await expect(card.getByText(t.spanishMeaning, { exact: true })).toBeVisible(); await expect(card.getByText(savedNote.meaningEs, { exact: true })).toHaveAttribute("lang", "es"); }
-  const playSaved = card.getByRole("button", { name: t.play, exact: true }); await playSaved.focus(); await page.keyboard.press("Enter");
+  const mobileDetails = (page.viewportSize()?.width ?? 1440) < 640;
+  if (mobileDetails) await card.getByRole("button", { name: locale === "vi" ? "Xem chi tiết" : locale === "en" ? "View details" : "Ver detalles", exact: true }).click();
+  const detail = mobileDetails ? page.getByRole("dialog", { name: "usually", exact: true }) : card;
+  await expect(detail.getByText(t.englishMeaning, { exact: true })).toBeVisible(); await expect(detail.getByText(savedNote.meaningEn, { exact: true })).toHaveAttribute("lang", "en");
+  await expect(detail.getByText(t.vietnameseMeaning, { exact: true }).first()).toBeVisible(); await expect(detail.getByText(savedNote.meaningVi, { exact: true }).first()).toHaveAttribute("lang", "vi");
+  if (locale === "es") { await expect(detail.getByText(t.spanishMeaning, { exact: true })).toBeVisible(); await expect(detail.getByText(savedNote.meaningEs, { exact: true })).toHaveAttribute("lang", "es"); }
+  const playSaved = detail.getByRole("button", { name: t.play, exact: true }); await playSaved.focus(); await page.keyboard.press("Enter");
   await expect(playSaved).toBeDisabled(); await expect(notebook.getByRole("button", { name: stopLabel, exact: true })).toHaveCount(0);
-  expect((await new AxeBuilder({ page }).include('section[aria-labelledby="word-notebook-title"]').withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations).toEqual([]);
+  expect((await new AxeBuilder({ page }).include(mobileDetails ? "dialog" : 'section[aria-labelledby="word-notebook-title"]').withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations).toEqual([]);
   await page.screenshot({ path: testInfo.outputPath("word-notebook.png") });
   await page.reload(); await expect(notebook.getByRole("heading", { name: "usually" })).toBeVisible();
   await context.addCookies([{ name: "e2e_admin", value: "3", url: "http://127.0.0.1:3100" }]); await page.reload();

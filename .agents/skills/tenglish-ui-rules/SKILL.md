@@ -1,0 +1,26 @@
+---
+name: tenglish-ui-rules
+description: Apply T-English layout, learning-screen patterns and screenshot QA when creating or changing its frontend UI. Coordinate the existing design, accessibility and React skills without expanding feature authorization.
+---
+
+# T-English UI rules
+
+Use this skill for T-English UI implementation and visual review. Keep feature authorization, task mode and verification requirements in the existing Harness; this skill adds project-specific UI constraints.
+
+## Workflow
+
+1. Follow root and `FE/AGENTS.md`; load only the authorized feature context. Use `approve-todo` when requested, reusing the approved checklist. UI work is usually FAST/STANDARD; API/auth/data changes require the applicable existing authorization and stricter checks, not automatic permission from this skill.
+2. Inspect the actual tokens/components before editing. Use `FE/src/app/design-tokens.css`, `FE/src/components/app-card.tsx`, `FE/src/components/app-select.tsx` and existing Lucide icons. Preserve Light/Dark and text-size preferences. Do not invent a parallel palette, type scale or design system.
+3. Read [layout rules](references/layout-rules.md) and only the relevant section of [learning patterns](references/learning-ui.md).
+4. Use `design-taste-frontend` for visual decisions, `web-design-guidelines` for UI/accessibility review, and `vercel-react-best-practices` when changing React/Next code. Read their actual instructions when applying them; do not copy them here. These installed skills live in sibling directories under `.agents/skills/`.
+5. Start layout work at 375px; then verify tablet/desktop and enlarged text. Follow [visual QA](references/visual-qa.md): capture real screens, inspect, fix significant issues and recapture changed states. Never infer visual success from a build or screenshots not inspected.
+6. Report scoped changes, commands, image paths and remaining failures/skips. Keep product status/evidence in Harness, not in this skill.
+
+## Project constraints
+
+- Global dictionary controls must not obstruct text or answer controls. Account for safe areas, bottom clearance and scroll states, including inside overlays.
+- Compact mobile lesson-list cards target about 120px at M when content permits. At L or with long translations, grow/wrap rather than clip text or reduce touch targets. This limit does not apply to IPA learning cards, flashcards or detail panels.
+- Interactive targets are at least 44×44px; entire answer rows activate their radio. Full-card actions retain one keyboard-accessible semantic action without nested interactive elements.
+- Reading highlights preserve line height/text and mark only the first occurrence of each authored term across the passage. Do not infer that adjacent terms share a meaning.
+- Correct/incorrect feedback includes an icon and text, not color alone. Secondary learner-facing text is at least 14px; normal text contrast is at least 4.5:1 in both themes. Measure actual rendered colors; axe alone is insufficient.
+- Keep existing APIs, content, progress and persistence behavior unless separately included in the approved scope. Do not install dependencies or rewrite working components as a side effect of UI polish.

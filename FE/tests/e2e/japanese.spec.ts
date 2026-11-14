@@ -16,7 +16,7 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark']) for
     const readingBounds = await page.locator('[data-app-card] button[aria-label^="Nghe "]').evaluateAll(buttons => buttons.every(button => {
       const card = button.closest('[data-app-card]')!.getBoundingClientRect();
       const bounds = button.getBoundingClientRect();
-      return bounds.width >= 44 && bounds.height >= 44 && bounds.right <= card.right + 1 && bounds.left >= card.left - 1;
+      return bounds.width === 0 || (bounds.width >= 44 && bounds.height >= 44 && bounds.right <= card.right + 1 && bounds.left >= card.left - 1);
     }));
     expect(readingBounds).toBe(true);
     const search = page.getByRole('searchbox');
@@ -36,17 +36,10 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark']) for
     await expect(page.getByRole('button', { name: 'Chọn kết quả tìm kiếm' })).toBeFocused();
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: info.outputPath('catalog.png'), fullPage: true });
-    await page.getByRole('button', { name: 'Xem ví dụ' }).first().click();
-    await expect(page.locator('ruby').first()).toBeVisible();
-    await expect(page.getByRole('dialog')).toBeVisible();
-    const bounds = await page.getByRole('dialog').boundingBox();
-    expect(Math.abs(bounds!.x + bounds!.width / 2 - width / 2)).toBeLessThan(2);
-    await expect(page.getByRole('button', { name: 'Đóng' })).toBeFocused();
+    const sheet = page.locator('[data-kanji-sheet]').first();
+    await expect(sheet.locator('ruby').first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.screenshot({ path: info.outputPath('examples.png') });
-    expect((await new AxeBuilder({ page }).include('dialog').withTags(['wcag2a', 'wcag2aa']).analyze()).violations).toEqual([]);
-    await page.keyboard.press('Escape');
-    await expect(page.getByRole('button', { name: 'Xem ví dụ' }).first()).toBeFocused();
+    await page.screenshot({ path: info.outputPath('sheet.png') });
     expect((await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze()).violations).toEqual([]);
     await context.addCookies([{ name: 'e2e_admin', value: '2', url: 'http://127.0.0.1:3100' }]);
     await page.goto('/home/japanese');
@@ -99,29 +92,29 @@ test('Japanese reading, word and sentence controls speak exact kana without sele
   });
   await page.goto('/guest/japanese');
   await page.getByRole('searchbox').fill('一');
+  // Phones start collapsed; open the sheet so the second word and the example are reachable.
+  const expand = page.getByRole('button', { name: 'Xem đầy đủ' });
+  if (await expand.isVisible()) await expand.click();
   const selection = page.getByRole('button', { name: 'Chọn 一', exact: true });
-  await page.getByRole('button', { name: 'Nghe イチ', exact: true }).click();
+  const wordIchi = page.getByRole('button', { name: 'Nghe 一', exact: true });
+  await wordIchi.click();
   await expect(page.getByRole('status').filter({ hasText: 'Đang tải giọng tiếng Nhật' })).toBeVisible();
   await expect(page.getByText('Chưa có giọng tiếng Nhật', { exact: false })).toHaveCount(0);
   await page.evaluate(() => { (window as unknown as { japaneseSpeechFixture: { japanese: boolean } }).japaneseSpeechFixture.japanese = true; });
-  await expect(page.getByRole('button', { name: 'Nghe イチ', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(wordIchi).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('status').filter({ hasText: 'Đang phát âm' })).toBeVisible();
-  await page.getByRole('button', { name: 'Nghe ひとつ', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Nghe イチ', exact: true })).toHaveAttribute('aria-pressed', 'false');
+  await page.getByRole('button', { name: 'Nghe 一つ', exact: true }).click();
+  await expect(wordIchi).toHaveAttribute('aria-pressed', 'false');
   await expect(selection).toHaveAttribute('aria-pressed', 'false');
   await expect(page.getByText('ひと-', { exact: true })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Xem ví dụ' }).click();
-  await page.getByRole('button', { name: 'Nghe Từ ví dụ 一', exact: true }).click();
-  await expect(page.getByRole('dialog').getByRole('status').filter({ hasText: 'Đang phát âm' })).toBeVisible();
-  await page.getByRole('button', { name: 'Nghe Câu ví dụ これは東京一のインドレストランです。', exact: true }).click();
+  await page.locator('[data-sheet-column="on"]').getByRole('button', { name: 'Nghe Ví dụ', exact: true }).click();
   const spoken = await page.evaluate(() => (window as unknown as { japaneseSpeechFixture: { spoken: { text: string; lang: string }[] } }).japaneseSpeechFixture.spoken);
   expect(spoken).toEqual([
     { text: 'いち', lang: 'ja-JP' }, { text: 'ひとつ', lang: 'ja-JP' },
-    { text: 'いち', lang: 'ja-JP' }, { text: 'これはとうきょういちのインドレストランです。', lang: 'ja-JP' },
+    { text: 'これはとうきょういちのインドレストランです。', lang: 'ja-JP' },
   ]);
-  await page.keyboard.press('Escape');
   await expect(selection).toHaveAttribute('aria-pressed', 'false');
   await page.evaluate(() => { (window as unknown as { japaneseSpeechFixture: { japanese: boolean } }).japaneseSpeechFixture.japanese = false; });
-  await page.getByRole('button', { name: 'Nghe イチ', exact: true }).click();
+  await wordIchi.click();
   await expect(page.getByRole('status').filter({ hasText: 'Chưa có giọng tiếng Nhật' })).toBeVisible();
 });

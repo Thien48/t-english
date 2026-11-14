@@ -6,10 +6,11 @@ Read the root [working agreements](../AGENTS.md) first.
 - Follow App Router conventions. Prefer Server Components for server rendering/data access and Client Components for browser state, media APIs, theme controls, and query hooks.
 - Keep shared HTTP behavior in `src/lib/api-client.ts`, feature calls/types in `src/features/<domain>`, and EN/VI/ES messages in `src/i18n`. Keep strict types; do not use `any` to bypass validation.
 - Preserve keyboard access, focus, labels, reduced motion, light/dark themes, supported locales, responsive layouts, and relevant loading/error/empty/unauthenticated states.
+- For T-English UI changes, apply [tenglish-ui-rules](../.agents/skills/tenglish-ui-rules/SKILL.md) with the relevant existing design/accessibility/React skills. Its references define project layout patterns and real-screenshot QA; retain reviewed images outside temporary browser-test output. It does not expand feature authorization or require product screenshots for documentation-only work.
 - Use `src/components/app-select.tsx` (`AppSelect`) for all single-choice dropdowns, including newly added features and navigation controls. Reuse its Radix behavior and shared theme styles. Native JSX `<select>` is rejected by ESLint. Use a nonempty disabled option for placeholder values. Verify keyboard selection and dismissal by Escape/outside click when changing a selector.
 - Spring remains the authentication authority. Forward session cookies only to the configured backend, never expose secrets or sensitive tokens to browser storage/configuration, disable shared caching for private data, and clear private query caches on logout/account changes. See [authentication](../docs/authentication.md) only for auth-related work.
 - Use focused lint/unit/typecheck/browser checks while editing. Before frontend feature handoff or merge, run the checks required by its acceptance criteria; a build does not replace UI tests.
-- Browser tests own loopback port 3100 and a fixture-only `.next` artifact. Do not run them alongside another FE build/dev process; rebuild normally afterward when needed. Follow [test conventions](tests/README.md) and [verification](../docs/verification.md).
+- Browser tests own loopback ports 3100/3101 and a fixture-only `.next-e2e` build (`NEXT_DIST_DIR`), so they can run while `npm run dev` (port 3000, `.next`) is running. Do not run two browser-test runs at once, and stop dev before `npm ci`. Follow [test conventions](tests/README.md) and [verification](../docs/verification.md).
 
 <!-- BEGIN:nextjs-agent-rules -->
 

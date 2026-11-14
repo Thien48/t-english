@@ -8,7 +8,7 @@ test("unauthenticated visitors cannot see the private profile", async ({ page })
   await expect(page.getByRole("heading", { name: /Hồ sơ của bạn/ })).toHaveCount(0);
 });
 
-test("learner can update language and timezone through the CSRF-protected same-origin API", async ({ page, context }) => {
+test("learner can update language and timezone through the CSRF-protected same-origin API", async ({ page, context }, info) => {
   let patchBody: unknown;
   let csrfHeader: string | undefined;
   await page.route("**/api/v1/auth/csrf", route => route.fulfill({
@@ -32,9 +32,13 @@ test("learner can update language and timezone through the CSRF-protected same-o
     });
   });
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
+  await page.setViewportSize({ width: 375, height: 900 });
   await page.goto("/home/profile");
 
   await expect(page.getByRole("heading", { name: "Hồ sơ của bạn" })).toBeVisible();
+  await page.screenshot({ path: info.outputPath("profile-375.png") });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.screenshot({ path: info.outputPath("profile-1440.png") });
   await selectOption(page.getByLabel("Ngôn ngữ ưu tiên"), "en");
   await page.getByLabel("Múi giờ").fill("America/Toronto");
   await page.getByRole("button", { name: "Lưu tùy chọn" }).click();

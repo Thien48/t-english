@@ -1,11 +1,12 @@
 "use client";
 
+import { apiGet, apiWrite, ApiError } from "@/lib/api-client";
 import { AppCard } from "@/components/app-card";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/i18n/locale-provider";
 import styles from "./progress-panel.module.css";
-import type { CsrfResponse, ProgressItem, ProgressPage, StreakSummary } from "../types";
+import type { ProgressItem, ProgressPage, StreakSummary } from "../types";
 import { ExerciseHistory } from "./exercise-history";
 
 type LoadResult = {
@@ -36,25 +37,10 @@ export function ProgressPanel() {
 
     async function load() {
       try {
-        const response = await fetch(`/api/v1/me/progress?page=0&size=50&locale=${locale}`, {
-          credentials: "same-origin",
-          cache: "no-store",
-          headers: { Accept: "application/json" },
-          signal: controller.signal,
-        });
-        if (!active) return;
-        if (response.status === 401) {
-          setLoaded({ locale, status: "unauthenticated", items: [] });
-          return;
-        }
-        if (!response.ok) {
-          setLoaded({ locale, status: "error", items: [] });
-          return;
-        }
-        const page = await response.json() as ProgressPage;
+        const page = await apiGet<ProgressPage>(`/api/v1/me/progress?page=0&size=50&locale=${locale}`, controller.signal);
         if (active) setLoaded({ locale, status: "ready", items: page.items });
-      } catch {
-        if (active && !controller.signal.aborted) setLoaded({ locale, status: "error", items: [] });
+      } catch (error) {
+        if (active && !controller.signal.aborted) setLoaded({ locale, status: error instanceof ApiError && error.status === 401 ? "unauthenticated" : "error", items: [] });
       }
     }
 
@@ -71,25 +57,10 @@ export function ProgressPanel() {
 
     async function loadStreak() {
       try {
-        const response = await fetch("/api/v1/me/streak", {
-          credentials: "same-origin",
-          cache: "no-store",
-          headers: { Accept: "application/json" },
-          signal: controller.signal,
-        });
-        if (!active) return;
-        if (response.status === 401) {
-          setStreakLoaded({ locale, status: "unauthenticated" });
-          return;
-        }
-        if (!response.ok) {
-          setStreakLoaded({ locale, status: "error" });
-          return;
-        }
-        const summary = await response.json() as StreakSummary;
+        const summary = await apiGet<StreakSummary>("/api/v1/me/streak", controller.signal);
         if (active) setStreakLoaded({ locale, status: "ready", summary });
-      } catch {
-        if (active && !controller.signal.aborted) setStreakLoaded({ locale, status: "error" });
+      } catch (error) {
+        if (active && !controller.signal.aborted) setStreakLoaded({ locale, status: error instanceof ApiError && error.status === 401 ? "unauthenticated" : "error" });
       }
     }
 
@@ -107,39 +78,7 @@ export function ProgressPanel() {
     setSavingId(item.id);
     setFeedback(null);
     try {
-      const csrfResponse = await fetch("/api/v1/auth/csrf", {
-        credentials: "same-origin",
-        cache: "no-store",
-        headers: { Accept: "application/json" },
-      });
-      if (csrfResponse.status === 401) {
-        setLoaded({ locale, status: "unauthenticated", items: [] });
-        return;
-      }
-      if (!csrfResponse.ok) throw new Error("csrf");
-      const csrf = await csrfResponse.json() as CsrfResponse;
-      const response = await fetch(`/api/v1/me/progress/${encodeURIComponent(item.lessonId)}`, {
-        method: "PUT",
-        credentials: "same-origin",
-        cache: "no-store",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-          [csrf.headerName]: csrf.token,
-        },
-        body: JSON.stringify({ expectedVersion: item.version, percentage: 100, resumePosition: null }),
-      });
-      if (response.status === 401) {
-        setLoaded({ locale, status: "unauthenticated", items: [] });
-        return;
-      }
-      if (response.status === 409) {
-        setFeedback({ kind: "conflict", lessonId: item.id });
-        setAttempt(value => value + 1);
-        return;
-      }
-      if (!response.ok) throw new Error("progress");
-      const updated = await response.json() as ProgressItem;
+      const updated = await apiWrite<ProgressItem>("PUT", `/api/v1/me/progress/${encodeURIComponent(item.lessonId)}`, { expectedVersion: item.version, percentage: 100, resumePosition: null });
       setLoaded(current => current?.locale !== locale ? current : {
         locale,
         status: "ready",
@@ -147,8 +86,13 @@ export function ProgressPanel() {
       });
       setExpandedId(null);
       setFeedback({ kind: "saved", lessonId: item.id });
-    } catch {
-      setFeedback({ kind: "error", lessonId: item.id });
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        setLoaded({ locale, status: "unauthenticated", items: [] });
+      } else if (error instanceof ApiError && error.status === 409) {
+        setFeedback({ kind: "conflict", lessonId: item.id });
+        setAttempt(value => value + 1);
+      } else setFeedback({ kind: "error", lessonId: item.id });
     } finally {
       setSavingId(null);
     }

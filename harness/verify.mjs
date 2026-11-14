@@ -8,9 +8,10 @@ import { spawnSync } from "node:child_process";
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const REQUIRED_IDS = ["AUTH-001", "AUTH-002", "AUTH-003", "AUTH-004", "USER-001", "PROGRESS-001", "PROGRESS-002", "PROGRESS-003", "PROGRESS-004", "IPA-001", "IPA-002", "IPA-003"];
 const CORE_SKILLS = ["implement-feature", "verify-feature", "security-review", "session-handoff"];
+const PROJECT_SKILLS = [...CORE_SKILLS, "tenglish-ui-rules"];
 // Vendor skills use standard YAML (nested metadata/folded descriptions); preserve
 // their upstream format rather than applying our deliberately minimal core schema.
-const SKILLS = [...CORE_SKILLS, "design-taste-frontend", "vercel-react-best-practices", "web-design-guidelines"];
+const SKILLS = [...PROJECT_SKILLS, "design-taste-frontend", "vercel-react-best-practices", "web-design-guidelines"];
 const DOCS = ["architecture", "product-requirements", "api-contracts", "authentication", "database-design", "security-guidelines", "verification"].map(name => `docs/${name}.md`);
 const REQUIRED_FILES = ["AGENTS.md", "FE/AGENTS.md", "BE/AGENTS.md", ...DOCS, "docs/decisions/0001-authentication-ownership.md", "harness/feature_list.json", "harness/feature-context.mjs", "harness/PROGRESS.md", "harness/session-handoff.md", "harness/verify.test.mjs", ...SKILLS.map(name => `.agents/skills/${name}/SKILL.md`)];
 const H2_URL = "jdbc:h2:mem:tenglish;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE";
@@ -129,7 +130,7 @@ export function validateSkill(text, expectedName) {
 
 function markdownFiles(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
-    if ([".git", "node_modules", ".next", "target", "coverage", "playwright-report", "test-results"].includes(entry.name)) return [];
+    if ([".git", "node_modules", ".next", ".next-e2e", "target", "coverage", "playwright-report", "test-results"].includes(entry.name)) return [];
     const path = resolve(dir, entry.name);
     return entry.isDirectory() ? markdownFiles(path) : entry.isFile() && path.endsWith(".md") ? [path] : [];
   });
@@ -150,8 +151,8 @@ export function validateRepository(root = ROOT) {
     backlog = JSON.parse(readFileSync(resolve(root, "harness/feature_list.json"), "utf8"));
     errors.push(...validateFeatureList(backlog));
   } catch (error) { errors.push(`Cannot validate feature JSON: ${error.message}`); }
-  for (const name of CORE_SKILLS) errors.push(...validateSkill(readFileSync(resolve(root, `.agents/skills/${name}/SKILL.md`), "utf8"), name));
-  for (const name of SKILLS.filter(name => !CORE_SKILLS.includes(name))) {
+  for (const name of PROJECT_SKILLS) errors.push(...validateSkill(readFileSync(resolve(root, `.agents/skills/${name}/SKILL.md`), "utf8"), name));
+  for (const name of SKILLS.filter(name => !PROJECT_SKILLS.includes(name))) {
     const content = readFileSync(resolve(root, `.agents/skills/${name}/SKILL.md`), "utf8");
     if (!content.startsWith("---") || !content.includes(`name: ${name}`) || !/^description:/m.test(content)) errors.push(`Invalid vendor skill metadata: ${name}`);
   }

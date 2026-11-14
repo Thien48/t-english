@@ -1,5 +1,7 @@
 "use client";
 
+import { LessonBackBar } from "@/components/lesson-back-bar";
+
 import { useIpaText } from "@/i18n/use-ipa-text";
 
 import { useEffect, useRef, useState } from "react";
@@ -51,7 +53,7 @@ export function IpaQuiz({ scope, returnGroup, onExit }: { scope: IpaQuizScope; r
   if (session) return <QuizSession key={session.round} questions={session.questions} missed={session.missed} onExit={() => onExit(returnGroup)} onNewSet={newSet} onReview={reviewMissed} />;
 
   return <section className={`${styles.shell} ipa-quiz-shell`} aria-labelledby="quiz-title" lang={locale}>
-    <button className="ipa-quiz-close" type="button" onClick={() => onExit(returnGroup)}><X size={18} />{text("Quay lại IPA Lab")}</button>
+    <LessonBackBar><button className="ipa-quiz-close" type="button" onClick={() => onExit(returnGroup)}><X size={18} />{text("Quay lại IPA Lab")}</button></LessonBackBar>
     <div className="ipa-quiz-setup"><span><Target /></span><p className="eyebrow">IPA QUIZ</p><h1 id="quiz-title">{text("Thiết lập bài kiểm tra")}</h1><p>{scope === "all" ? text("Câu hỏi được phân bố trên toàn bộ 8 nhóm âm.") : scopedSound ? scopedContrast ? text("Tập trung vào âm {sound} và phân biệt với {contrast}.", { sound: scopedSound.symbol, contrast: scopedContrast.symbol }) : text("Tập trung vào âm {sound}.", { sound: scopedSound.symbol }) : text("Tập trung vào nhóm {group}.", { group: ipaLessonGroups.find(group => group.slug === scope)?.title ?? "" })}</p>
       <fieldset className="ipa-quiz-types"><legend>{text("Loại câu hỏi")}</legend>
         <label><input type="checkbox" checked={questionTypes.includes("sound-identification")} onChange={() => toggleType("sound-identification")} /><span><strong>{text("Nghe và nhận diện")}</strong><small>{text("Nghe một từ, rồi chọn đáp án đúng.")}</small></span></label>
@@ -116,11 +118,11 @@ function QuizSession({ questions, missed, onExit, onNewSet, onReview }: {
   const cardState = checked ? response?.correct ? styles.questionCorrect : styles.questionWrong : "";
 
   return <section className={`${styles.shell} ipa-quiz-shell`} aria-labelledby="quiz-question" lang={locale}>
-    <header className={styles.sessionHeader}>
+    <LessonBackBar><header className={styles.sessionHeader}>
       <span className={styles.sessionMeta}>{missed ? text("Ôn câu sai · ") : ""}{text("Câu")} {currentIndex + 1} / {questions.length} · {typeLabel}</span>
       <button className={styles.exit} type="button" onClick={() => { speech.stop(); onExit(); }}><LogOut size={17} />{text("Thoát quiz")}</button>
       <div className={styles.progress} role="progressbar" aria-label={text("Tiến độ câu hỏi")} aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={currentIndex + 1}><i style={{ width: `${(currentIndex + 1) / questions.length * 100}%` }} /></div>
-    </header>
+    </header></LessonBackBar>
     <form className={styles.sessionForm} onSubmit={event => { event.preventDefault(); checkAnswer(); }}>
       <article className={`ipa-quiz-question ${styles.questionCard} ${cardState}`} data-quiz-question>
         <h1 id="quiz-question" ref={title} tabIndex={-1} className={styles.focusTitle}><HighlightedPrompt prompt={quizPrompt(locale, question)} symbol={question.symbol} /></h1>
