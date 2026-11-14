@@ -1,0 +1,3851 @@
+{
+  "revision": "0d1d3410bec90bd4098a7c72de820543cb4f707c",
+  "catalogCount": 97,
+  "membershipSource": "User-selected 20 groups, 2026-11-14",
+  "metadata": {
+    "name": "OpenJLPT",
+    "version": "0.3.0",
+    "license": "CC-BY-SA-4.0",
+    "homepage": "https://github.com/evanclan/OpenJLPT",
+    "counts": {
+      "vocab": {
+        "N5": 674,
+        "N4": 630,
+        "N3": 1659,
+        "N2": 1778,
+        "N1": 3070,
+        "total": 7811
+      },
+      "kanji": {
+        "N5": 84,
+        "N4": 169,
+        "N3": 387,
+        "N2": 398,
+        "N1": 1345,
+        "total": 2383
+      },
+      "grammar": {
+        "N5": 81,
+        "N4": 98,
+        "N3": 101,
+        "N2": 123,
+        "N1": 123,
+        "total": 526
+      }
+    },
+    "vocab_with_examples": 7245,
+    "sources": {
+      "waller": {
+        "url": "https://www.tanos.co.uk/jlpt/",
+        "license": "CC BY",
+        "snapshot": "sources/waller/"
+      },
+      "jmdict": {
+        "created": "2026-09-29"
+      },
+      "kanjidic2": {
+        "database_version": "2026-272",
+        "created": "2026-09-29"
+      },
+      "tatoeba": {
+        "url": "https://tatoeba.org",
+        "license": "CC BY 2.0 FR"
+      }
+    }
+  },
+  "fetchedAt": "2026-11-14T05:07:55.606Z",
+  "files": [
+    {
+      "path": "data/json/kanji/n5.json",
+      "sha256": "c81458831e5e2e807ce0bb81a5af971d493ac8a9243701005eb57fe353990fce"
+    },
+    {
+      "path": "data/json/kanji/n4.json",
+      "sha256": "a034d51bea0ee6c9ee1cc48b1cc83d9602641b9f5d38d99a55f5136f447a58d8"
+    },
+    {
+      "path": "data/json/kanji/n3.json",
+      "sha256": "c81669777f0ea37f848105babf8177ab36e968900307e5118b57e4156ed05fef"
+    },
+    {
+      "path": "data/json/kanji/n2.json",
+      "sha256": "2e3bd6f9a26d8794aad2dd770b094836bc6c478950202d631e5fb9233e26cc85"
+    },
+    {
+      "path": "data/json/kanji/n1.json",
+      "sha256": "1814dd4fd4b363854fb861f091c2ca408bac01c96dddb6e9b3a5e2566069a79e"
+    },
+    {
+      "path": "data/json/vocab/n5.json",
+      "sha256": "cbb221c9a3a92108fcd02fb088d9afacc70bc8c96570d5730425de0a49dad5f3"
+    },
+    {
+      "path": "data/json/vocab/n4.json",
+      "sha256": "b38512a6dc1e06a3615f377b3e58184c4a85b6f769c2e3f58f2a4ef0e1810927"
+    },
+    {
+      "path": "data/json/meta.json",
+      "sha256": "9d4cc0f17ed9ad6c3a1a10fdae19472f898f7b2a690c9962049657e49e2b64d2"
+    },
+    {
+      "path": "NOTICE.md",
+      "sha256": "a2e6f45517bb1a1c047628991832244916888a4ced3aa26adeafb89705588557"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    }
+  ],
+  "records": [
+    {
+      "source": {
+        "character": "一",
+        "onyomi": [
+          "イチ",
+          "イツ"
+        ],
+        "kunyomi": [
+          "ひと-",
+          "ひと.つ"
+        ],
+        "meanings": [
+          "one",
+          "one radical (no.1)"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 1,
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "イチ",
+          "word": "一",
+          "wordReading": "いち",
+          "dictionaryId": 1160790,
+          "sentence": "これは東京一のインドレストランです。",
+          "furigana": "これは{東京|とうきょう}{一|いち}のインドレストランです。",
+          "kana": "これはとうきょういちのインドレストランです。",
+          "sentenceEn": "This is the best Indian restaurant anywhere in Tokyo.",
+          "sentenceId": 218179,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 5,
+          "targetEnd": 6,
+          "translation": "Đây là nhà hàng Ấn Độ tốt nhất Tokyo.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "ひと.つ",
+          "word": "一つ",
+          "wordReading": "ひとつ",
+          "dictionaryId": 1160820,
+          "sentence": "車にはハンドルが一つある。",
+          "furigana": "{車|くるま}にはハンドルが{一|ひと}つある。",
+          "kana": "くるまにはハンドルがひとつある。",
+          "sentenceEn": "A car has one steering wheel.",
+          "sentenceId": 149093,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 8,
+          "targetEnd": 10,
+          "translation": "Một chiếc xe có một vô lăng.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "một",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "二",
+        "onyomi": [
+          "ニ",
+          "ジ"
+        ],
+        "kunyomi": [
+          "ふた",
+          "ふた.つ",
+          "ふたたび"
+        ],
+        "meanings": [
+          "two",
+          "two radical (no. 7)"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 1,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "ふた",
+          "word": "二つ",
+          "wordReading": "ふたつ",
+          "dictionaryId": 1461160,
+          "sentence": "二つのうちでどちらが高いですか。",
+          "furigana": "{二|ふた}つのうちでどちらが{高|たか}いですか。",
+          "kana": "ふたつのうちでどちらがたかいですか。",
+          "sentenceEn": "Which is the more expensive of the two?",
+          "sentenceId": 123179,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 1,
+          "translation": "Trong hai cái này, cái nào đắt hơn?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "ふた.つ",
+          "word": "二つ",
+          "wordReading": "ふたつ",
+          "dictionaryId": 1461160,
+          "sentence": "二つのうちでどちらが高いですか。",
+          "furigana": "{二|ふた}つのうちでどちらが{高|たか}いですか。",
+          "kana": "ふたつのうちでどちらがたかいですか。",
+          "sentenceEn": "Which is the more expensive of the two?",
+          "sentenceId": 123179,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 2,
+          "translation": "Trong hai cái này, cái nào đắt hơn?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "hai",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "三",
+        "onyomi": [
+          "サン",
+          "ゾウ"
+        ],
+        "kunyomi": [
+          "み",
+          "み.つ",
+          "みっ.つ"
+        ],
+        "meanings": [
+          "three"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 1,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "みっ.つ",
+          "word": "三つ",
+          "wordReading": "みっつ",
+          "dictionaryId": 1299740,
+          "sentence": "コーヒー三つおねがいします。",
+          "furigana": "コーヒー{三|みっ}つおねがいします。",
+          "kana": "コーヒーみっつおねがいします。",
+          "sentenceEn": "Three coffees, please.",
+          "sentenceId": 224844,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 4,
+          "targetEnd": 6,
+          "translation": "Cho tôi ba cốc cà phê.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "ba",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "四",
+        "onyomi": [
+          "シ"
+        ],
+        "kunyomi": [
+          "よ",
+          "よ.つ",
+          "よっ.つ",
+          "よん"
+        ],
+        "meanings": [
+          "four"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 1,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "よっ.つ",
+          "word": "四つ",
+          "wordReading": "よっつ",
+          "dictionaryId": 1307040,
+          "sentence": "その紙を四つ折りにしなさい。",
+          "furigana": "その{紙|かみ}を{四|よっ}つ{折|お}りにしなさい。",
+          "kana": "そのかみをよっつおりにしなさい。",
+          "sentenceEn": "Fold the paper in four.",
+          "sentenceId": 210071,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 4,
+          "targetEnd": 6,
+          "translation": "Hãy gấp tờ giấy đó làm tư.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "bốn",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "五",
+        "onyomi": [
+          "ゴ"
+        ],
+        "kunyomi": [
+          "いつ",
+          "いつ.つ"
+        ],
+        "meanings": [
+          "five"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 1,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "いつ",
+          "word": "五つ",
+          "wordReading": "いつつ",
+          "dictionaryId": 1268070,
+          "sentence": "この箱にはリンゴが五つ入っている。",
+          "furigana": "この{箱|はこ}にはリンゴが{五|いつ}つ{入|はい}っている。",
+          "kana": "このはこにはリンゴがいつつはいっている。",
+          "sentenceEn": "This box contains five apples.",
+          "sentenceId": 220200,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 9,
+          "targetEnd": 10,
+          "translation": "Trong chiếc hộp này có năm quả táo.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "いつ.つ",
+          "word": "五つ",
+          "wordReading": "いつつ",
+          "dictionaryId": 1268070,
+          "sentence": "この箱にはリンゴが五つ入っている。",
+          "furigana": "この{箱|はこ}にはリンゴが{五|いつ}つ{入|はい}っている。",
+          "kana": "このはこにはリンゴがいつつはいっている。",
+          "sentenceEn": "This box contains five apples.",
+          "sentenceId": 220200,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 9,
+          "targetEnd": 11,
+          "translation": "Trong chiếc hộp này có năm quả táo.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "năm",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "六",
+        "onyomi": [
+          "ロク",
+          "リク"
+        ],
+        "kunyomi": [
+          "む",
+          "む.つ",
+          "むっ.つ",
+          "むい"
+        ],
+        "meanings": [
+          "six"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 2,
+      "examples": [],
+      "meaningVi": "sáu",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "七",
+        "onyomi": [
+          "シチ"
+        ],
+        "kunyomi": [
+          "なな",
+          "なな.つ",
+          "なの"
+        ],
+        "meanings": [
+          "seven"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 2,
+      "examples": [],
+      "meaningVi": "bảy",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "八",
+        "onyomi": [
+          "ハチ",
+          "ハツ"
+        ],
+        "kunyomi": [
+          "や",
+          "や.つ",
+          "やっ.つ",
+          "よう"
+        ],
+        "meanings": [
+          "eight",
+          "eight radical (no. 12)"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 2,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "やっ.つ",
+          "word": "八つ",
+          "wordReading": "やっつ",
+          "dictionaryId": 1583095,
+          "sentence": "そこに八つの小石があった。",
+          "furigana": "そこに{八|やっ}つの{小石|こいし}があった。",
+          "kana": "そこにやっつのこいしがあった。",
+          "sentenceEn": "There were eight pebbles there.",
+          "sentenceId": 519714,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 3,
+          "targetEnd": 5,
+          "translation": "Ở đó có tám viên sỏi.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "tám",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "九",
+        "onyomi": [
+          "キュウ",
+          "ク"
+        ],
+        "kunyomi": [
+          "ここの",
+          "ここの.つ"
+        ],
+        "meanings": [
+          "nine"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 2,
+      "examples": [],
+      "meaningVi": "chín",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "十",
+        "onyomi": [
+          "ジュウ",
+          "ジッ",
+          "ジュッ"
+        ],
+        "kunyomi": [
+          "とお",
+          "と",
+          "そ"
+        ],
+        "meanings": [
+          "ten"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 2,
+      "examples": [],
+      "meaningVi": "mười",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "百",
+        "onyomi": [
+          "ヒャク",
+          "ビャク"
+        ],
+        "kunyomi": [
+          "もも"
+        ],
+        "meanings": [
+          "hundred"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 3,
+      "examples": [],
+      "meaningVi": "trăm",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "千",
+        "onyomi": [
+          "セン"
+        ],
+        "kunyomi": [
+          "ち"
+        ],
+        "meanings": [
+          "thousand"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 3,
+      "examples": [],
+      "meaningVi": "nghìn",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "万",
+        "onyomi": [
+          "マン",
+          "バン"
+        ],
+        "kunyomi": [
+          "よろず"
+        ],
+        "meanings": [
+          "ten thousand",
+          "10,000"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 3,
+      "examples": [],
+      "meaningVi": "vạn; mười nghìn",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "円",
+        "onyomi": [
+          "エン"
+        ],
+        "kunyomi": [
+          "まる.い",
+          "まる",
+          "まど",
+          "まど.か",
+          "まろ.やか"
+        ],
+        "meanings": [
+          "circle",
+          "yen",
+          "round"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 3,
+      "examples": [],
+      "meaningVi": "yên; hình tròn",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "年",
+        "onyomi": [
+          "ネン"
+        ],
+        "kunyomi": [
+          "とし"
+        ],
+        "meanings": [
+          "year",
+          "counter for years"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 3,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "とし",
+          "word": "年",
+          "wordReading": "とし",
+          "dictionaryId": 1468060,
+          "sentence": "今年もよい年でありますように。",
+          "furigana": "{今年|ことし}もよい{年|とし}でありますように。",
+          "kana": "ことしもよいとしでありますように。",
+          "sentenceEn": "May the new year bring you happiness!",
+          "sentenceId": 171289,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 5,
+          "targetEnd": 6,
+          "translation": "Chúc năm nay cũng là một năm tốt đẹp.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "năm",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "日",
+        "onyomi": [
+          "ニチ",
+          "ジツ"
+        ],
+        "kunyomi": [
+          "ひ",
+          "-び",
+          "-か"
+        ],
+        "meanings": [
+          "day",
+          "sun",
+          "Japan",
+          "counter for days"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 4,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "ひ",
+          "word": "日",
+          "wordReading": "ひ",
+          "dictionaryId": 1463770,
+          "sentence": "冬が近づくにつれて日が短くなる。",
+          "furigana": "{冬|ふゆ}が{近|ちか}づくにつれて{日|ひ}が{短|みじか}くなる。",
+          "kana": "ふゆがちかづくにつれてひがみじかくなる。",
+          "sentenceEn": "The days grow shorter as winter approaches.",
+          "sentenceId": 124386,
+          "sourcePath": "data/json/vocab/n4.json",
+          "targetStart": 9,
+          "targetEnd": 10,
+          "translation": "Ngày ngắn dần khi mùa đông đến gần.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "ngày; mặt trời",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "月",
+        "onyomi": [
+          "ゲツ",
+          "ガツ"
+        ],
+        "kunyomi": [
+          "つき"
+        ],
+        "meanings": [
+          "month",
+          "moon"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 4,
+      "examples": [],
+      "meaningVi": "tháng; mặt trăng",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "火",
+        "onyomi": [
+          "カ"
+        ],
+        "kunyomi": [
+          "ひ",
+          "-び",
+          "ほ-"
+        ],
+        "meanings": [
+          "fire"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 4,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "ひ",
+          "word": "火",
+          "wordReading": "ひ",
+          "dictionaryId": 1193610,
+          "sentence": "いすをもっと火の近くに寄せなさい。",
+          "furigana": "いすをもっと{火|ひ}の{近|ちか}くに{寄|よ}せなさい。",
+          "kana": "いすをもっとひのちかくによせなさい。",
+          "sentenceEn": "Draw your chair closer to the fire.",
+          "sentenceId": 229095,
+          "sourcePath": "data/json/vocab/n4.json",
+          "targetStart": 6,
+          "targetEnd": 7,
+          "translation": "Hãy kéo ghế của bạn lại gần ngọn lửa hơn.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "lửa",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "水",
+        "onyomi": [
+          "スイ"
+        ],
+        "kunyomi": [
+          "みず",
+          "みず-"
+        ],
+        "meanings": [
+          "water"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 4,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "みず",
+          "word": "水",
+          "wordReading": "みず",
+          "dictionaryId": 1371260,
+          "sentence": "ひざに水がたまっているようです。",
+          "furigana": "ひざに{水|みず}がたまっているようです。",
+          "kana": "ひざにみずがたまっているようです。",
+          "sentenceEn": "I'm afraid I have water in my knee joint.",
+          "sentenceId": 197613,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 3,
+          "targetEnd": 4,
+          "translation": "Có vẻ đầu gối của tôi bị tràn dịch.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "nước",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "木",
+        "onyomi": [
+          "ボク",
+          "モク"
+        ],
+        "kunyomi": [
+          "き",
+          "こ-"
+        ],
+        "meanings": [
+          "tree",
+          "wood"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 4,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "き",
+          "word": "木",
+          "wordReading": "き",
+          "dictionaryId": 1534520,
+          "sentence": "その木には実がたわわになっていた。",
+          "furigana": "その{木|き}には{実|み}がたわわになっていた。",
+          "kana": "そのきにはみがたわわになっていた。",
+          "sentenceEn": "The tree was heavy with fruit.",
+          "sentenceId": 206562,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 2,
+          "targetEnd": 3,
+          "translation": "Cây đó trĩu quả.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "cây; gỗ",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "金",
+        "onyomi": [
+          "キン",
+          "コン",
+          "ゴン"
+        ],
+        "kunyomi": [
+          "かね",
+          "かな-",
+          "-がね"
+        ],
+        "meanings": [
+          "gold"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 5,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "かね",
+          "word": "お金",
+          "wordReading": "おかね",
+          "dictionaryId": 1001820,
+          "sentence": "どうやってそのお金を手に入れたんですか。",
+          "furigana": "どうやってそのお{金|かね}を{手|て}に{入|い}れたんですか。",
+          "kana": "どうやってそのおかねをてにいれたんですか。",
+          "sentenceEn": "How did you come by the money?",
+          "sentenceId": 232498,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 8,
+          "targetEnd": 9,
+          "translation": "Bạn đã có được số tiền đó bằng cách nào?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "vàng",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "土",
+        "onyomi": [
+          "ド",
+          "ト"
+        ],
+        "kunyomi": [
+          "つち"
+        ],
+        "meanings": [
+          "soil",
+          "earth",
+          "ground",
+          "Turkey"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 5,
+      "examples": [],
+      "meaningVi": "đất",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "曜",
+        "onyomi": [
+          "ヨウ"
+        ],
+        "kunyomi": [],
+        "meanings": [
+          "weekday"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 5,
+      "examples": [],
+      "meaningVi": "ngày trong tuần",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "時",
+        "onyomi": [
+          "ジ"
+        ],
+        "kunyomi": [
+          "とき",
+          "-どき"
+        ],
+        "meanings": [
+          "time",
+          "hour"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 5,
+      "examples": [],
+      "meaningVi": "thời gian; giờ",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "分",
+        "onyomi": [
+          "ブン",
+          "フン",
+          "ブ"
+        ],
+        "kunyomi": [
+          "わ.ける",
+          "わ.け",
+          "わ.かれる",
+          "わ.かる",
+          "わ.かつ"
+        ],
+        "meanings": [
+          "part",
+          "minute of time",
+          "segment",
+          "share",
+          "degree",
+          "one's lot",
+          "duty",
+          "understand",
+          "know",
+          "rate",
+          "1%",
+          "chances",
+          "shaku/100"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 5,
+      "examples": [],
+      "meaningVi": "phần; phút; hiểu",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "半",
+        "onyomi": [
+          "ハン"
+        ],
+        "kunyomi": [
+          "なか.ば"
+        ],
+        "meanings": [
+          "half",
+          "middle",
+          "odd number",
+          "semi-",
+          "part-"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 6,
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "ハン",
+          "word": "半",
+          "wordReading": "はん",
+          "dictionaryId": 1478750,
+          "sentence": "半時間したら彼はここに来るでしょう。",
+          "furigana": "{半|はん}{時間|じかん}したら{彼|かれ}はここに{来|く}るでしょう。",
+          "kana": "はんじかんしたらかれはここにくるでしょう。",
+          "sentenceEn": "He will be here in half an hour.",
+          "sentenceId": 121264,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 1,
+          "translation": "Anh ấy có lẽ sẽ đến đây sau nửa giờ.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "một nửa",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "今",
+        "onyomi": [
+          "コン",
+          "キン"
+        ],
+        "kunyomi": [
+          "いま"
+        ],
+        "meanings": [
+          "now"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 6,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "いま",
+          "word": "今",
+          "wordReading": "いま",
+          "dictionaryId": 1288850,
+          "sentence": "今のアナウンスは何だったのですか。",
+          "furigana": "{今|いま}のアナウンスは{何|なに}だったのですか。",
+          "kana": "いまのアナウンスはなにだったのですか。",
+          "sentenceEn": "What did the announcement just say?",
+          "sentenceId": 172752,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 1,
+          "translation": "Thông báo vừa rồi nói gì vậy?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "bây giờ",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "毎",
+        "onyomi": [
+          "マイ"
+        ],
+        "kunyomi": [
+          "ごと",
+          "-ごと.に"
+        ],
+        "meanings": [
+          "every"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 6,
+      "examples": [],
+      "meaningVi": "mỗi",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "前",
+        "onyomi": [
+          "ゼン"
+        ],
+        "kunyomi": [
+          "まえ",
+          "-まえ"
+        ],
+        "meanings": [
+          "in front",
+          "before"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 6,
+      "examples": [],
+      "meaningVi": "phía trước; trước",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "後",
+        "onyomi": [
+          "ゴ",
+          "コウ"
+        ],
+        "kunyomi": [
+          "のち",
+          "うし.ろ",
+          "うしろ",
+          "あと",
+          "おく.れる"
+        ],
+        "meanings": [
+          "behind",
+          "back",
+          "later"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 6,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "うし.ろ",
+          "word": "後ろ",
+          "wordReading": "うしろ",
+          "dictionaryId": 1269410,
+          "sentence": "校長が先生の後ろから入ってきた。",
+          "furigana": "{校長|こうちょう}が{先生|せんせい}の{後|うし}ろから{入|はい}ってきた。",
+          "kana": "こうちょうがせんせいのうしろからはいってきた。",
+          "sentenceEn": "The principal came in after the teacher.",
+          "sentenceId": 173570,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 6,
+          "targetEnd": 8,
+          "translation": "Hiệu trưởng bước vào từ phía sau giáo viên.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "あと",
+          "word": "後",
+          "wordReading": "あと",
+          "dictionaryId": 1269320,
+          "sentence": "雨天の後には晴天が来る。",
+          "furigana": "{雨天|うてん}の{後|あと}には{晴天|せいてん}が{来|く}る。",
+          "kana": "うてんのあとにはせいてんがくる。",
+          "sentenceEn": "After rain comes fair weather.",
+          "sentenceId": 189518,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 3,
+          "targetEnd": 4,
+          "translation": "Sau trời mưa sẽ có trời quang.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "phía sau; sau",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "午",
+        "onyomi": [
+          "ゴ"
+        ],
+        "kunyomi": [
+          "うま"
+        ],
+        "meanings": [
+          "noon",
+          "sign of the horse",
+          "11AM-1PM",
+          "seventh sign of Chinese zodiac"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 7,
+      "examples": [],
+      "meaningVi": "buổi trưa",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "週",
+        "onyomi": [
+          "シュウ"
+        ],
+        "kunyomi": [],
+        "meanings": [
+          "week"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 7,
+      "examples": [],
+      "meaningVi": "tuần",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "何",
+        "onyomi": [
+          "カ"
+        ],
+        "kunyomi": [
+          "なに",
+          "なん",
+          "なに-",
+          "なん-"
+        ],
+        "meanings": [
+          "what"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 7,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "なん",
+          "word": "何",
+          "wordReading": "なん",
+          "dictionaryId": 1577100,
+          "sentence": "「ユリ」を英語で何といいますか。",
+          "furigana": "「ユリ」を{英語|えいご}で{何|なん}といいますか。",
+          "kana": "「ユリ」をえいごでなんといいますか。",
+          "sentenceEn": "What do you call \"yuri\" in English?",
+          "sentenceId": 236417,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 8,
+          "targetEnd": 9,
+          "translation": "Trong tiếng Anh, hoa yuri được gọi là gì?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "cái gì",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "来",
+        "onyomi": [
+          "ライ",
+          "タイ"
+        ],
+        "kunyomi": [
+          "く.る",
+          "きた.る",
+          "きた.す",
+          "き.たす",
+          "き.たる",
+          "き",
+          "こ"
+        ],
+        "meanings": [
+          "come",
+          "due",
+          "next",
+          "cause",
+          "become"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 7,
+      "examples": [],
+      "meaningVi": "đến; sắp tới",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "先",
+        "onyomi": [
+          "セン"
+        ],
+        "kunyomi": [
+          "さき",
+          "ま.ず"
+        ],
+        "meanings": [
+          "before",
+          "ahead",
+          "previous",
+          "future",
+          "precedence"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 7,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "さき",
+          "word": "先",
+          "wordReading": "さき",
+          "dictionaryId": 1387210,
+          "sentence": "もうちょっと先までいってください。",
+          "furigana": "もうちょっと{先|さき}までいってください。",
+          "kana": "もうちょっとさきまでいってください。",
+          "sentenceEn": "It's just a little further.",
+          "sentenceId": 194388,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 6,
+          "targetEnd": 7,
+          "translation": "Xin hãy đi xa hơn một chút nữa.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "trước; phía trước",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "上",
+        "onyomi": [
+          "ジョウ",
+          "ショウ",
+          "シャン"
+        ],
+        "kunyomi": [
+          "うえ",
+          "-うえ",
+          "うわ-",
+          "かみ",
+          "あ.げる",
+          "-あ.げる",
+          "あ.がる",
+          "-あ.がる",
+          "あ.がり",
+          "-あ.がり",
+          "のぼ.る",
+          "のぼ.り",
+          "のぼ.せる",
+          "のぼ.す",
+          "たてまつ.る"
+        ],
+        "meanings": [
+          "above",
+          "up"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 8,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "うえ",
+          "word": "上",
+          "wordReading": "うえ",
+          "dictionaryId": 1352130,
+          "sentence": "テーブルの上にリンゴがあります。",
+          "furigana": "テーブルの{上|うえ}にリンゴがあります。",
+          "kana": "テーブルのうえにリンゴがあります。",
+          "sentenceEn": "There is an apple on the table.",
+          "sentenceId": 202398,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 5,
+          "targetEnd": 6,
+          "translation": "Có một quả táo trên bàn.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "あ.がる",
+          "word": "上がる",
+          "wordReading": "あがる",
+          "dictionaryId": 1352290,
+          "sentence": "やがて雨は上がると思う。",
+          "furigana": "やがて{雨|あめ}は{上|あ}がると{思|おも}う。",
+          "kana": "やがてあめはあがるとおもう。",
+          "sentenceEn": "I hope it will clear up soon.",
+          "sentenceId": 193129,
+          "sourcePath": "data/json/vocab/n4.json",
+          "targetStart": 5,
+          "targetEnd": 8,
+          "translation": "Tôi nghĩ mưa sẽ sớm tạnh.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "trên; lên",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "下",
+        "onyomi": [
+          "カ",
+          "ゲ"
+        ],
+        "kunyomi": [
+          "した",
+          "しも",
+          "もと",
+          "さ.げる",
+          "さ.がる",
+          "くだ.る",
+          "くだ.り",
+          "くだ.す",
+          "-くだ.す",
+          "くだ.さる",
+          "お.ろす",
+          "お.りる"
+        ],
+        "meanings": [
+          "below",
+          "down",
+          "descend",
+          "give",
+          "low",
+          "inferior"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 8,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "した",
+          "word": "下",
+          "wordReading": "した",
+          "dictionaryId": 1184140,
+          "sentence": "クッキーはテーブルの下にいる。",
+          "furigana": "クッキーはテーブルの{下|した}にいる。",
+          "kana": "クッキーはテーブルのしたにいる。",
+          "sentenceEn": "Cookie is under the table.",
+          "sentenceId": 225669,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 10,
+          "targetEnd": 11,
+          "translation": "Cookie đang ở dưới bàn.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "dưới; xuống",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "中",
+        "onyomi": [
+          "チュウ"
+        ],
+        "kunyomi": [
+          "なか",
+          "うち",
+          "あた.る"
+        ],
+        "meanings": [
+          "in",
+          "inside",
+          "middle",
+          "mean",
+          "center"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 8,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "なか",
+          "word": "中",
+          "wordReading": "なか",
+          "dictionaryId": 1423310,
+          "sentence": "テントの中ではなくて外で食べよう。",
+          "furigana": "テントの{中|なか}ではなくて{外|そと}で{食|た}べよう。",
+          "kana": "テントのなかではなくてそとでたべよう。",
+          "sentenceEn": "Let's eat outside instead of in our tents.",
+          "sentenceId": 201917,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 4,
+          "targetEnd": 5,
+          "translation": "Hãy ăn bên ngoài thay vì trong lều.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "trong; giữa",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "大",
+        "onyomi": [
+          "ダイ",
+          "タイ"
+        ],
+        "kunyomi": [
+          "おお-",
+          "おお.きい",
+          "-おお.いに"
+        ],
+        "meanings": [
+          "large",
+          "big"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 8,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "おお.きい",
+          "word": "大きい",
+          "wordReading": "おおきい",
+          "dictionaryId": 1588880,
+          "sentence": "もっと大きいサイズはありますか。",
+          "furigana": "もっと{大|おお}きいサイズはありますか。",
+          "kana": "もっとおおきいサイズはありますか。",
+          "sentenceEn": "Do you have a larger size?",
+          "sentenceId": 193236,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 3,
+          "targetEnd": 6,
+          "translation": "Bạn có cỡ lớn hơn không?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "lớn",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "小",
+        "onyomi": [
+          "ショウ"
+        ],
+        "kunyomi": [
+          "ちい.さい",
+          "こ-",
+          "お-",
+          "さ-"
+        ],
+        "meanings": [
+          "little",
+          "small"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 8,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "ちい.さい",
+          "word": "小さい",
+          "wordReading": "ちいさい",
+          "dictionaryId": 1347750,
+          "sentence": "もっと小さいサイズがありますか。",
+          "furigana": "もっと{小|ちい}さいサイズがありますか。",
+          "kana": "もっとちいさいサイズがありますか。",
+          "sentenceEn": "Do you have a smaller size?",
+          "sentenceId": 193270,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 3,
+          "targetEnd": 6,
+          "translation": "Bạn có cỡ nhỏ hơn không?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "nhỏ",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "山",
+        "onyomi": [
+          "サン",
+          "セン"
+        ],
+        "kunyomi": [
+          "やま"
+        ],
+        "meanings": [
+          "mountain"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 9,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "やま",
+          "word": "山",
+          "wordReading": "やま",
+          "dictionaryId": 1302680,
+          "sentence": "その山はどれくらいの高さですか。",
+          "furigana": "その{山|やま}はどれくらいの{高|たか}さですか。",
+          "kana": "そのやまはどれくらいのたかさですか。",
+          "sentenceEn": "How high is the mountain?",
+          "sentenceId": 210451,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 2,
+          "targetEnd": 3,
+          "translation": "Ngọn núi đó cao bao nhiêu?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "núi",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "川",
+        "onyomi": [
+          "セン"
+        ],
+        "kunyomi": [
+          "かわ"
+        ],
+        "meanings": [
+          "stream",
+          "river",
+          "river or three-stroke river radical (no. 47)"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 9,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "かわ",
+          "word": "川",
+          "wordReading": "かわ",
+          "dictionaryId": 1390020,
+          "sentence": "その川はあまりきれいではなかった。",
+          "furigana": "その{川|かわ}はあまりきれいではなかった。",
+          "kana": "そのかわはあまりきれいではなかった。",
+          "sentenceEn": "The river was not so clean.",
+          "sentenceId": 208510,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 2,
+          "targetEnd": 3,
+          "translation": "Con sông đó không sạch lắm.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "sông; suối",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "田",
+        "onyomi": [
+          "デン"
+        ],
+        "kunyomi": [
+          "た"
+        ],
+        "meanings": [
+          "rice field",
+          "rice paddy"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 9,
+      "examples": [],
+      "meaningVi": "ruộng lúa",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "天",
+        "onyomi": [
+          "テン"
+        ],
+        "kunyomi": [
+          "あまつ",
+          "あめ",
+          "あま-"
+        ],
+        "meanings": [
+          "heavens",
+          "sky",
+          "imperial"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 9,
+      "examples": [],
+      "meaningVi": "trời",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "気",
+        "onyomi": [
+          "キ",
+          "ケ"
+        ],
+        "kunyomi": [
+          "いき",
+          "き"
+        ],
+        "meanings": [
+          "spirit",
+          "mind",
+          "air",
+          "atmosphere",
+          "mood"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 9,
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "キ",
+          "word": "気",
+          "wordReading": "き",
+          "dictionaryId": 1221520,
+          "sentence": "彼は親切というよりむしろ気がやさしい。",
+          "furigana": "{彼|かれ}は{親切|しんせつ}というよりむしろ{気|き}がやさしい。",
+          "kana": "かれはしんせつというよりむしろきがやさしい。",
+          "sentenceEn": "He is more gentle than kind.",
+          "sentenceId": 103674,
+          "sourcePath": "data/json/vocab/n4.json",
+          "targetStart": 12,
+          "targetEnd": 13,
+          "translation": "Anh ấy có tính tình hiền hòa hơn là tốt bụng.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "き",
+          "word": "気",
+          "wordReading": "き",
+          "dictionaryId": 1221520,
+          "sentence": "彼は親切というよりむしろ気がやさしい。",
+          "furigana": "{彼|かれ}は{親切|しんせつ}というよりむしろ{気|き}がやさしい。",
+          "kana": "かれはしんせつというよりむしろきがやさしい。",
+          "sentenceEn": "He is more gentle than kind.",
+          "sentenceId": 103674,
+          "sourcePath": "data/json/vocab/n4.json",
+          "targetStart": 12,
+          "targetEnd": 13,
+          "translation": "Anh ấy có tính tình hiền hòa hơn là tốt bụng.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "tinh thần; không khí; tâm trạng",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "雨",
+        "onyomi": [
+          "ウ"
+        ],
+        "kunyomi": [
+          "あめ",
+          "あま-",
+          "-さめ"
+        ],
+        "meanings": [
+          "rain"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 10,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "あめ",
+          "word": "雨",
+          "wordReading": "あめ",
+          "dictionaryId": 1171900,
+          "sentence": "木のおかげで雨にぬれずにすんだ。",
+          "furigana": "{木|き}のおかげで{雨|あめ}にぬれずにすんだ。",
+          "kana": "きのおかげであめにぬれずにすんだ。",
+          "sentenceEn": "The trees kept me out of the rain.",
+          "sentenceId": 80133,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 6,
+          "targetEnd": 7,
+          "translation": "Nhờ những cái cây mà tôi tránh được mưa.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "mưa",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "花",
+        "onyomi": [
+          "カ",
+          "ケ"
+        ],
+        "kunyomi": [
+          "はな"
+        ],
+        "meanings": [
+          "flower"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 10,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "はな",
+          "word": "花",
+          "wordReading": "はな",
+          "dictionaryId": 1194500,
+          "sentence": "テーブルの上に花が一本あります。",
+          "furigana": "テーブルの{上|うえ}に{花|はな}が{一本|いっぽん}あります。",
+          "kana": "テーブルのうえにはながいっぽんあります。",
+          "sentenceEn": "There is a flower on the table.",
+          "sentenceId": 202395,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 7,
+          "targetEnd": 8,
+          "translation": "Có một bông hoa trên bàn.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "hoa",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "電",
+        "onyomi": [
+          "デン"
+        ],
+        "kunyomi": [],
+        "meanings": [
+          "electricity"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 10,
+      "examples": [],
+      "meaningVi": "điện",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "車",
+        "onyomi": [
+          "シャ"
+        ],
+        "kunyomi": [
+          "くるま"
+        ],
+        "meanings": [
+          "car"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 10,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "くるま",
+          "word": "車",
+          "wordReading": "くるま",
+          "dictionaryId": 1323080,
+          "sentence": "車のわきの男の子をごらんなさい。",
+          "furigana": "{車|くるま}のわきの{男|おとこ}の{子|こ}をごらんなさい。",
+          "kana": "くるまのわきのおとこのこをごらんなさい。",
+          "sentenceEn": "Look at the boy beside the car.",
+          "sentenceId": 149061,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 1,
+          "translation": "Hãy nhìn cậu bé bên cạnh chiếc xe.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "xe",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "白",
+        "onyomi": [
+          "ハク",
+          "ビャク"
+        ],
+        "kunyomi": [
+          "しろ",
+          "しら-",
+          "しろ.い"
+        ],
+        "meanings": [
+          "white"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 10,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "しろ",
+          "word": "白",
+          "wordReading": "しろ",
+          "dictionaryId": 1474900,
+          "sentence": "黒に黒をたしても白にはならぬ。",
+          "furigana": "{黒|くろ}に{黒|くろ}をたしても{白|しろ}にはならぬ。",
+          "kana": "くろにくろをたしてもしろにはならぬ。",
+          "sentenceEn": "Two blacks do not make a white.",
+          "sentenceId": 172985,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 8,
+          "targetEnd": 9,
+          "translation": "Thêm đen vào đen cũng không thành trắng.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "しろ.い",
+          "word": "白い",
+          "wordReading": "しろい",
+          "dictionaryId": 1474910,
+          "sentence": "白いベルトがついてるのがいいな。",
+          "furigana": "{白|しろ}いベルトがついてるのがいいな。",
+          "kana": "しろいベルトがついてるのがいいな。",
+          "sentenceEn": "I like the one with a white belt.",
+          "sentenceId": 121433,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 2,
+          "translation": "Tôi thích cái có thắt lưng màu trắng.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "trắng",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "人",
+        "onyomi": [
+          "ジン",
+          "ニン"
+        ],
+        "kunyomi": [
+          "ひと",
+          "-り",
+          "-と"
+        ],
+        "meanings": [
+          "person"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 11,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "ひと",
+          "word": "人",
+          "wordReading": "ひと",
+          "dictionaryId": 1580640,
+          "sentence": "どんな人でもいないよりはましだ。",
+          "furigana": "どんな{人|ひと}でもいないよりはましだ。",
+          "kana": "どんなひとでもいないよりはましだ。",
+          "sentenceEn": "Anybody would be better than nobody.",
+          "sentenceId": 199395,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 3,
+          "targetEnd": 4,
+          "translation": "Có bất kỳ ai vẫn tốt hơn là không có ai.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "người",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "男",
+        "onyomi": [
+          "ダン",
+          "ナン"
+        ],
+        "kunyomi": [
+          "おとこ",
+          "お"
+        ],
+        "meanings": [
+          "male"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 11,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "おとこ",
+          "word": "男",
+          "wordReading": "おとこ",
+          "dictionaryId": 1419990,
+          "sentence": "その男とつきあってはいけないよ。",
+          "furigana": "その{男|おとこ}とつきあってはいけないよ。",
+          "kana": "そのおとことつきあってはいけないよ。",
+          "sentenceEn": "You must have nothing to do with the man.",
+          "sentenceId": 208173,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 2,
+          "targetEnd": 3,
+          "translation": "Bạn không được giao du với người đàn ông đó.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "nam",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "女",
+        "onyomi": [
+          "ジョ",
+          "ニョ",
+          "ニョウ"
+        ],
+        "kunyomi": [
+          "おんな",
+          "め"
+        ],
+        "meanings": [
+          "woman",
+          "female"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 11,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "おんな",
+          "word": "女",
+          "wordReading": "おんな",
+          "dictionaryId": 1344930,
+          "sentence": "人は男か女のどちらかである。",
+          "furigana": "{人|ひと}は{男|おとこ}か{女|おんな}のどちらかである。",
+          "kana": "ひとはおとこかおんなのどちらかである。",
+          "sentenceEn": "A person is either male or female.",
+          "sentenceId": 144456,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 4,
+          "targetEnd": 5,
+          "translation": "Một người thuộc một trong hai giới, nam hoặc nữ.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "nữ; phụ nữ",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "子",
+        "onyomi": [
+          "シ",
+          "ス",
+          "ツ"
+        ],
+        "kunyomi": [
+          "こ",
+          "-こ",
+          "ね"
+        ],
+        "meanings": [
+          "child",
+          "sign of the rat",
+          "11PM-1AM",
+          "first sign of Chinese zodiac"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 11,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "こ",
+          "word": "男の子",
+          "wordReading": "おとこのこ",
+          "dictionaryId": 1420010,
+          "sentence": "あのハンサムな男の子を見て。",
+          "furigana": "あのハンサムな{男|おとこ}の{子|こ}を{見|み}て。",
+          "kana": "あのハンサムなおとこのこをみて。",
+          "sentenceEn": "Look at that good-looking boy.",
+          "sentenceId": 231277,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 9,
+          "targetEnd": 10,
+          "translation": "Hãy nhìn cậu bé đẹp trai kia.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "con; trẻ em",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "友",
+        "onyomi": [
+          "ユウ"
+        ],
+        "kunyomi": [
+          "とも"
+        ],
+        "meanings": [
+          "friend"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 11,
+      "examples": [],
+      "meaningVi": "bạn",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "父",
+        "onyomi": [
+          "フ"
+        ],
+        "kunyomi": [
+          "ちち"
+        ],
+        "meanings": [
+          "father"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 12,
+      "examples": [],
+      "meaningVi": "cha",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "母",
+        "onyomi": [
+          "ボ"
+        ],
+        "kunyomi": [
+          "はは",
+          "も"
+        ],
+        "meanings": [
+          "mother"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 12,
+      "examples": [],
+      "meaningVi": "mẹ",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "外",
+        "onyomi": [
+          "ガイ",
+          "ゲ"
+        ],
+        "kunyomi": [
+          "そと",
+          "ほか",
+          "はず.す",
+          "はず.れる",
+          "と-"
+        ],
+        "meanings": [
+          "outside"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 12,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "そと",
+          "word": "外",
+          "wordReading": "そと",
+          "dictionaryId": 1203250,
+          "sentence": "外に出してやってくれませんか。",
+          "furigana": "{外|そと}に{出|だ}してやってくれませんか。",
+          "kana": "そとにだしてやってくれませんか。",
+          "sentenceEn": "Could you let him out?",
+          "sentenceId": 184892,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 1,
+          "translation": "Bạn có thể cho anh ấy ra ngoài được không?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "bên ngoài",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "国",
+        "onyomi": [
+          "コク"
+        ],
+        "kunyomi": [
+          "くに"
+        ],
+        "meanings": [
+          "country"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 12,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "くに",
+          "word": "国",
+          "wordReading": "くに",
+          "dictionaryId": 1592250,
+          "sentence": "あなたの国では何語を話しますか。",
+          "furigana": "あなたの{国|くに}では{何語|なにご}を{話|はな}しますか。",
+          "kana": "あなたのくにではなにごをはなしますか。",
+          "sentenceEn": "What language do you speak in your country?",
+          "sentenceId": 233291,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 4,
+          "targetEnd": 5,
+          "translation": "Ở đất nước của bạn, người ta nói ngôn ngữ nào?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "quốc gia",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "語",
+        "onyomi": [
+          "ゴ"
+        ],
+        "kunyomi": [
+          "かた.る",
+          "かた.らう"
+        ],
+        "meanings": [
+          "word",
+          "speech",
+          "language"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 12,
+      "examples": [],
+      "meaningVi": "từ; ngôn ngữ",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "本",
+        "onyomi": [
+          "ホン"
+        ],
+        "kunyomi": [
+          "もと"
+        ],
+        "meanings": [
+          "book",
+          "present",
+          "main",
+          "origin",
+          "true",
+          "real",
+          "counter for long cylindrical things"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 13,
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "ホン",
+          "word": "本",
+          "wordReading": "ほん",
+          "dictionaryId": 1522150,
+          "sentence": "本をさかさまに入れないで下さい。",
+          "furigana": "{本|ほん}をさかさまに{入|い}れないで{下|くだ}さい。",
+          "kana": "ほんをさかさまにいれないでください。",
+          "sentenceEn": "Don't put the books in the shelf upside down.",
+          "sentenceId": 81634,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 1,
+          "translation": "Xin đừng đặt sách ngược.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "sách; gốc",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "学",
+        "onyomi": [
+          "ガク"
+        ],
+        "kunyomi": [
+          "まな.ぶ"
+        ],
+        "meanings": [
+          "study",
+          "learning",
+          "science"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 13,
+      "examples": [],
+      "meaningVi": "học; việc học",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "校",
+        "onyomi": [
+          "コウ",
+          "キョウ"
+        ],
+        "kunyomi": [],
+        "meanings": [
+          "exam",
+          "school",
+          "printing",
+          "proof",
+          "correction"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 13,
+      "examples": [],
+      "meaningVi": "trường học; hiệu chỉnh",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "生",
+        "onyomi": [
+          "セイ",
+          "ショウ"
+        ],
+        "kunyomi": [
+          "い.きる",
+          "い.かす",
+          "い.ける",
+          "う.まれる",
+          "うま.れる",
+          "う.まれ",
+          "うまれ",
+          "う.む",
+          "お.う",
+          "は.える",
+          "は.やす",
+          "き",
+          "なま",
+          "なま-",
+          "な.る",
+          "な.す",
+          "む.す",
+          "-う"
+        ],
+        "meanings": [
+          "life",
+          "genuine",
+          "birth"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 13,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "い.きる",
+          "word": "生きる",
+          "wordReading": "いきる",
+          "dictionaryId": 1378520,
+          "sentence": "生きるものはすべていつかは死ぬ。",
+          "furigana": "{生|い}きるものはすべていつかは{死|し}ぬ。",
+          "kana": "いきるものはすべていつかはしぬ。",
+          "sentenceEn": "All living things die some day.",
+          "sentenceId": 142836,
+          "sourcePath": "data/json/vocab/n4.json",
+          "targetStart": 0,
+          "targetEnd": 3,
+          "translation": "Mọi sinh vật sống rồi cũng sẽ chết vào một ngày nào đó.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "う.まれる",
+          "word": "生まれる",
+          "wordReading": "うまれる",
+          "dictionaryId": 1378690,
+          "sentence": "どんぐりからオークが生まれる。",
+          "furigana": "どんぐりからオークが{生|う}まれる。",
+          "kana": "どんぐりからオークがうまれる。",
+          "sentenceEn": "From acorns come oaks.",
+          "sentenceId": 199613,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 10,
+          "targetEnd": 14,
+          "translation": "Từ những quả sồi mọc lên những cây sồi.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "う.まれ",
+          "word": "生まれる",
+          "wordReading": "うまれる",
+          "dictionaryId": 1378690,
+          "sentence": "どんぐりからオークが生まれる。",
+          "furigana": "どんぐりからオークが{生|う}まれる。",
+          "kana": "どんぐりからオークがうまれる。",
+          "sentenceEn": "From acorns come oaks.",
+          "sentenceId": 199613,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 10,
+          "targetEnd": 13,
+          "translation": "Từ những quả sồi mọc lên những cây sồi.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "sự sống; sinh ra",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "名",
+        "onyomi": [
+          "メイ",
+          "ミョウ"
+        ],
+        "kunyomi": [
+          "な",
+          "-な"
+        ],
+        "meanings": [
+          "name",
+          "noted",
+          "distinguished",
+          "reputation"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 13,
+      "examples": [],
+      "meaningVi": "tên; danh tiếng",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "見",
+        "onyomi": [
+          "ケン"
+        ],
+        "kunyomi": [
+          "み.る",
+          "み.える",
+          "み.せる"
+        ],
+        "meanings": [
+          "see",
+          "hopes",
+          "chances",
+          "idea",
+          "opinion",
+          "look at",
+          "visible"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 14,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "み.える",
+          "word": "見える",
+          "wordReading": "みえる",
+          "dictionaryId": 1259140,
+          "sentence": "あそこに赤い家が見えるでしょう。",
+          "furigana": "あそこに{赤|あか}い{家|いえ}が{見|み}えるでしょう。",
+          "kana": "あそこにあかいいえがみえるでしょう。",
+          "sentenceEn": "You will see a red house over there.",
+          "sentenceId": 234410,
+          "sourcePath": "data/json/vocab/n4.json",
+          "targetStart": 8,
+          "targetEnd": 11,
+          "translation": "Bạn có thể thấy một ngôi nhà màu đỏ ở đằng kia.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "nhìn; thấy",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "聞",
+        "onyomi": [
+          "ブン",
+          "モン"
+        ],
+        "kunyomi": [
+          "き.く",
+          "き.こえる"
+        ],
+        "meanings": [
+          "hear",
+          "ask",
+          "listen"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 14,
+      "examples": [],
+      "meaningVi": "nghe; hỏi",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "読",
+        "onyomi": [
+          "ドク",
+          "トク",
+          "トウ"
+        ],
+        "kunyomi": [
+          "よ.む",
+          "-よ.み"
+        ],
+        "meanings": [
+          "read"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 14,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "よ.む",
+          "word": "読む",
+          "wordReading": "よむ",
+          "dictionaryId": 1456360,
+          "sentence": "本を読む時間がほとんどないんだ。",
+          "furigana": "{本|ほん}を{読|よ}む{時間|じかん}がほとんどないんだ。",
+          "kana": "ほんをよむじかんがほとんどないんだ。",
+          "sentenceEn": "I have little time to read.",
+          "sentenceId": 152798,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 2,
+          "targetEnd": 4,
+          "translation": "Tôi hầu như không có thời gian đọc sách.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "đọc",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "書",
+        "onyomi": [
+          "ショ"
+        ],
+        "kunyomi": [
+          "か.く",
+          "-が.き",
+          "-がき"
+        ],
+        "meanings": [
+          "write"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 14,
+      "examples": [],
+      "meaningVi": "viết",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "話",
+        "onyomi": [
+          "ワ"
+        ],
+        "kunyomi": [
+          "はな.す",
+          "はなし"
+        ],
+        "meanings": [
+          "tale",
+          "talk"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 14,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "はなし",
+          "word": "話",
+          "wordReading": "はなし",
+          "dictionaryId": 1600900,
+          "sentence": "話を聞かせてくれ。",
+          "furigana": "{話|はなし}を{聞|き}かせてくれ。",
+          "kana": "はなしをきかせてくれ。",
+          "sentenceEn": "I want a full report though.",
+          "sentenceId": 77142,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 1,
+          "translation": "Hãy kể cho tôi nghe câu chuyện.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "câu chuyện; nói chuyện",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "食",
+        "onyomi": [
+          "ショク",
+          "ジキ"
+        ],
+        "kunyomi": [
+          "く.う",
+          "く.らう",
+          "た.べる",
+          "は.む"
+        ],
+        "meanings": [
+          "eat",
+          "food"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 15,
+      "examples": [],
+      "meaningVi": "ăn; thức ăn",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "飲",
+        "onyomi": [
+          "イン",
+          "オン"
+        ],
+        "kunyomi": [
+          "の.む",
+          "-の.み"
+        ],
+        "meanings": [
+          "drink",
+          "smoke",
+          "take"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 15,
+      "examples": [],
+      "meaningVi": "uống",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "行",
+        "onyomi": [
+          "コウ",
+          "ギョウ",
+          "アン"
+        ],
+        "kunyomi": [
+          "い.く",
+          "ゆ.く",
+          "-ゆ.き",
+          "-ゆき",
+          "-い.き",
+          "-いき",
+          "おこな.う",
+          "おこ.なう"
+        ],
+        "meanings": [
+          "going",
+          "journey",
+          "carry out",
+          "conduct",
+          "act",
+          "line",
+          "row",
+          "bank"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 15,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "おこな.う",
+          "word": "行う",
+          "wordReading": "おこなう",
+          "dictionaryId": 1589060,
+          "sentence": "いう事と行う事はまったく別だ。",
+          "furigana": "いう{事|こと}と{行|おこな}う{事|こと}はまったく{別|べつ}だ。",
+          "kana": "いうこととおこなうことはまったくべつだ。",
+          "sentenceEn": "To say is one thing, and to do quite another.",
+          "sentenceId": 229318,
+          "sourcePath": "data/json/vocab/n4.json",
+          "targetStart": 4,
+          "targetEnd": 6,
+          "translation": "Nói và làm là hai việc hoàn toàn khác nhau.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "đi; thực hiện; hàng",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "出",
+        "onyomi": [
+          "シュツ",
+          "スイ"
+        ],
+        "kunyomi": [
+          "で.る",
+          "-で",
+          "だ.す",
+          "-だ.す",
+          "い.でる",
+          "い.だす"
+        ],
+        "meanings": [
+          "exit",
+          "leave",
+          "go out",
+          "come out",
+          "put out",
+          "protrude"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 15,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "だ.す",
+          "word": "引き出す",
+          "wordReading": "ひきだす",
+          "dictionaryId": 1601660,
+          "sentence": "彼のいいところを引き出すようにしなさい。",
+          "furigana": "{彼|かれ}のいいところを{引|ひ}き{出|だ}すようにしなさい。",
+          "kana": "かれのいいところをひきだすようにしなさい。",
+          "sentenceEn": "Try to bring out the best in him.",
+          "sentenceId": 118424,
+          "sourcePath": "data/json/vocab/n4.json",
+          "targetStart": 10,
+          "targetEnd": 12,
+          "translation": "Hãy cố gắng phát huy những điểm tốt của anh ấy.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "ra; xuất hiện",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "入",
+        "onyomi": [
+          "ニュウ",
+          "ジュ"
+        ],
+        "kunyomi": [
+          "い.る",
+          "-い.る",
+          "-い.り",
+          "い.れる",
+          "-い.れ",
+          "はい.る"
+        ],
+        "meanings": [
+          "enter",
+          "insert"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 15,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "はい.る",
+          "word": "入る",
+          "wordReading": "はいる",
+          "dictionaryId": 1465590,
+          "sentence": "入る前にドアをノックして下さい。",
+          "furigana": "{入|はい}る{前|#1392580}にドアをノックして{下|くだ}さい。",
+          "kana": "はいる#1392580にドアをノックしてください。",
+          "sentenceEn": "Please knock on the door before you enter.",
+          "sentenceId": 122091,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 2,
+          "translation": "Xin hãy gõ cửa trước khi vào.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "vào; đưa vào",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "東",
+        "onyomi": [
+          "トウ"
+        ],
+        "kunyomi": [
+          "ひがし"
+        ],
+        "meanings": [
+          "east"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 16,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "ひがし",
+          "word": "東",
+          "wordReading": "ひがし",
+          "dictionaryId": 1447440,
+          "sentence": "その市はロンドンの東にある。",
+          "furigana": "その{市|し}はロンドンの{東|ひがし}にある。",
+          "kana": "そのしはロンドンのひがしにある。",
+          "sentenceEn": "The city lies east of London.",
+          "sentenceId": 210091,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 9,
+          "targetEnd": 10,
+          "translation": "Thành phố đó nằm ở phía đông London.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "đông",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "西",
+        "onyomi": [
+          "セイ",
+          "サイ",
+          "ス"
+        ],
+        "kunyomi": [
+          "にし"
+        ],
+        "meanings": [
+          "west",
+          "Spain"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 16,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "にし",
+          "word": "西",
+          "wordReading": "にし",
+          "dictionaryId": 1380840,
+          "sentence": "列車は西へ走っていた。",
+          "furigana": "{列車|れっしゃ}は{西|にし}へ{走|はし}っていた。",
+          "kana": "れっしゃはにしへはしっていた。",
+          "sentenceEn": "The train was hurrying west.",
+          "sentenceId": 77480,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 3,
+          "targetEnd": 4,
+          "translation": "Đoàn tàu đang chạy về phía tây.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "tây",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "南",
+        "onyomi": [
+          "ナン",
+          "ナ"
+        ],
+        "kunyomi": [
+          "みなみ"
+        ],
+        "meanings": [
+          "south"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 16,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "みなみ",
+          "word": "南",
+          "wordReading": "みなみ",
+          "dictionaryId": 1459870,
+          "sentence": "フランスは英国の南にある。",
+          "furigana": "フランスは{英国|えいこく}の{南|みなみ}にある。",
+          "kana": "フランスはえいこくのみなみにある。",
+          "sentenceEn": "France is to the south of England.",
+          "sentenceId": 196997,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 8,
+          "targetEnd": 9,
+          "translation": "Pháp nằm ở phía nam nước Anh.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "nam",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "北",
+        "onyomi": [
+          "ホク"
+        ],
+        "kunyomi": [
+          "きた"
+        ],
+        "meanings": [
+          "north"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 16,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "きた",
+          "word": "北",
+          "wordReading": "きた",
+          "dictionaryId": 1520670,
+          "sentence": "その町はロンドンのすぐ北にある。",
+          "furigana": "その{町|まち}はロンドンのすぐ{北|きた}にある。",
+          "kana": "そのまちはロンドンのすぐきたにある。",
+          "sentenceEn": "The town lies just above London.",
+          "sentenceId": 207801,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 11,
+          "targetEnd": 12,
+          "translation": "Thị trấn đó nằm ngay phía bắc London.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "bắc",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "右",
+        "onyomi": [
+          "ウ",
+          "ユウ"
+        ],
+        "kunyomi": [
+          "みぎ"
+        ],
+        "meanings": [
+          "right"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 16,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "みぎ",
+          "word": "右",
+          "wordReading": "みぎ",
+          "dictionaryId": 1171010,
+          "sentence": "アラビア語は右から左へ書きます。",
+          "furigana": "アラビア{語|ご}は{右|みぎ}から{左|ひだり}へ{書|か}きます。",
+          "kana": "アラビアごはみぎからひだりへかきます。",
+          "sentenceEn": "Arabic is written from right to left.",
+          "sentenceId": 230059,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 6,
+          "targetEnd": 7,
+          "translation": "Tiếng Ả Rập được viết từ phải sang trái.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "phải",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "左",
+        "onyomi": [
+          "サ",
+          "シャ"
+        ],
+        "kunyomi": [
+          "ひだり"
+        ],
+        "meanings": [
+          "left"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 17,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "ひだり",
+          "word": "左",
+          "wordReading": "ひだり",
+          "dictionaryId": 1290800,
+          "sentence": "アラビア語は右から左へ書きます。",
+          "furigana": "アラビア{語|ご}は{右|みぎ}から{左|ひだり}へ{書|か}きます。",
+          "kana": "アラビアごはみぎからひだりへかきます。",
+          "sentenceEn": "Arabic is written from right to left.",
+          "sentenceId": 230059,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 9,
+          "targetEnd": 10,
+          "translation": "Tiếng Ả Rập được viết từ phải sang trái.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "trái",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "口",
+        "onyomi": [
+          "コウ",
+          "ク"
+        ],
+        "kunyomi": [
+          "くち"
+        ],
+        "meanings": [
+          "mouth"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 17,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "くち",
+          "word": "口",
+          "wordReading": "くち",
+          "dictionaryId": 1275640,
+          "sentence": "口にものをほおばってしゃべるな。",
+          "furigana": "{口|くち}にものをほおばってしゃべるな。",
+          "kana": "くちにものをほおばってしゃべるな。",
+          "sentenceEn": "Don't speak with your mouth full.",
+          "sentenceId": 173943,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 1,
+          "translation": "Đừng nói khi miệng đang đầy thức ăn.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "miệng",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "目",
+        "onyomi": [
+          "モク",
+          "ボク"
+        ],
+        "kunyomi": [
+          "め",
+          "-め",
+          "ま-"
+        ],
+        "meanings": [
+          "eye",
+          "class",
+          "look",
+          "insight",
+          "experience",
+          "care",
+          "favor"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 17,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "め",
+          "word": "目",
+          "wordReading": "め",
+          "dictionaryId": 1604890,
+          "sentence": "彼女はきれいな目をしている。",
+          "furigana": "{彼女|かのじょ}はきれいな{目|め}をしている。",
+          "kana": "かのじょはきれいなめをしている。",
+          "sentenceEn": "She has beautiful eyes.",
+          "sentenceId": 92969,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 7,
+          "targetEnd": 8,
+          "translation": "Cô ấy có đôi mắt đẹp.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "mắt",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "耳",
+        "onyomi": [
+          "ジ"
+        ],
+        "kunyomi": [
+          "みみ"
+        ],
+        "meanings": [
+          "ear"
+        ],
+        "level": "N3",
+        "sourcePath": "data/json/kanji/n3.json"
+      },
+      "groupId": 17,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "みみ",
+          "word": "耳",
+          "wordReading": "みみ",
+          "dictionaryId": 1317170,
+          "sentence": "なぜ、あなたの耳はそんなに大きいの？",
+          "furigana": "なぜ、あなたの{耳|みみ}はそんなに{大|おお}きいの？",
+          "kana": "なぜ、あなたのみみはそんなにおおきいの？",
+          "sentenceEn": "Why are your ears so big?",
+          "sentenceId": 199295,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 7,
+          "targetEnd": 8,
+          "translation": "Tại sao tai của bạn lại to như vậy?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "tai",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "手",
+        "onyomi": [
+          "シュ",
+          "ズ"
+        ],
+        "kunyomi": [
+          "て",
+          "て-",
+          "-て",
+          "た-"
+        ],
+        "meanings": [
+          "hand"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 17,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "て",
+          "word": "手",
+          "wordReading": "て",
+          "dictionaryId": 1327190,
+          "sentence": "ここに手のないナベがある。",
+          "furigana": "ここに{手|て}のないナベがある。",
+          "kana": "ここにてのないナベがある。",
+          "sentenceEn": "Here is a pan without handles.",
+          "sentenceId": 224417,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 3,
+          "targetEnd": 4,
+          "translation": "Ở đây có một cái nồi không có quai.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "tay",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "足",
+        "onyomi": [
+          "ソク"
+        ],
+        "kunyomi": [
+          "あし",
+          "た.りる",
+          "た.る",
+          "た.す"
+        ],
+        "meanings": [
+          "leg",
+          "foot",
+          "be sufficient",
+          "counter for pairs of footwear"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 18,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "あし",
+          "word": "足",
+          "wordReading": "あし",
+          "dictionaryId": 1404630,
+          "sentence": "また足がしびれた。",
+          "furigana": "また{足|あし}がしびれた。",
+          "kana": "またあしがしびれた。",
+          "sentenceEn": "My foot's asleep again!",
+          "sentenceId": 195414,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 2,
+          "targetEnd": 3,
+          "translation": "Chân tôi lại bị tê rồi.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "た.す",
+          "word": "足す",
+          "wordReading": "たす",
+          "dictionaryId": 1404700,
+          "sentence": "６と４を足すと１０になる。",
+          "furigana": "６と４を{足|た}すと１０になる。",
+          "kana": "６と４をたすと１０になる。",
+          "sentenceEn": "Add six and four and you have ten.",
+          "sentenceId": 235078,
+          "sourcePath": "data/json/vocab/n4.json",
+          "targetStart": 4,
+          "targetEnd": 6,
+          "translation": "Cộng sáu với bốn thì được mười.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "chân; đủ",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "高",
+        "onyomi": [
+          "コウ"
+        ],
+        "kunyomi": [
+          "たか.い",
+          "たか",
+          "-だか",
+          "たか.まる",
+          "たか.める"
+        ],
+        "meanings": [
+          "tall",
+          "high",
+          "expensive"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 18,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "たか.い",
+          "word": "高い",
+          "wordReading": "たかい",
+          "dictionaryId": 1283190,
+          "sentence": "二つのうちでどちらが高いですか。",
+          "furigana": "{二|ふた}つのうちでどちらが{高|たか}いですか。",
+          "kana": "ふたつのうちでどちらがたかいですか。",
+          "sentenceEn": "Which is the more expensive of the two?",
+          "sentenceId": 123179,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 10,
+          "targetEnd": 12,
+          "translation": "Trong hai cái này, cái nào đắt hơn?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "たか",
+          "word": "高い",
+          "wordReading": "たかい",
+          "dictionaryId": 1283190,
+          "sentence": "二つのうちでどちらが高いですか。",
+          "furigana": "{二|ふた}つのうちでどちらが{高|たか}いですか。",
+          "kana": "ふたつのうちでどちらがたかいですか。",
+          "sentenceEn": "Which is the more expensive of the two?",
+          "sentenceId": 123179,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 10,
+          "targetEnd": 11,
+          "translation": "Trong hai cái này, cái nào đắt hơn?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "cao; đắt",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "長",
+        "onyomi": [
+          "チョウ"
+        ],
+        "kunyomi": [
+          "なが.い",
+          "おさ"
+        ],
+        "meanings": [
+          "long",
+          "leader",
+          "superior",
+          "senior"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 18,
+      "examples": [],
+      "meaningVi": "dài; người đứng đầu",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "安",
+        "onyomi": [
+          "アン"
+        ],
+        "kunyomi": [
+          "やす.い",
+          "やす.まる",
+          "やす",
+          "やす.らか"
+        ],
+        "meanings": [
+          "relax",
+          "cheap",
+          "low",
+          "quiet",
+          "rested",
+          "contented",
+          "peaceful"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 18,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "やす.い",
+          "word": "安い",
+          "wordReading": "やすい",
+          "dictionaryId": 1153670,
+          "sentence": "もっと安いものを見せてください。",
+          "furigana": "もっと{安|やす}いものを{見|み}せてください。",
+          "kana": "もっとやすいものをみせてください。",
+          "sentenceEn": "Show me a cheaper one, please.",
+          "sentenceId": 193311,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 3,
+          "targetEnd": 5,
+          "translation": "Xin hãy cho tôi xem món rẻ hơn.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "やす",
+          "word": "安い",
+          "wordReading": "やすい",
+          "dictionaryId": 1153670,
+          "sentence": "もっと安いものを見せてください。",
+          "furigana": "もっと{安|やす}いものを{見|み}せてください。",
+          "kana": "もっとやすいものをみせてください。",
+          "sentenceEn": "Show me a cheaper one, please.",
+          "sentenceId": 193311,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 3,
+          "targetEnd": 4,
+          "translation": "Xin hãy cho tôi xem món rẻ hơn.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "rẻ; yên ổn",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "新",
+        "onyomi": [
+          "シン"
+        ],
+        "kunyomi": [
+          "あたら.しい",
+          "あら.た",
+          "あら-",
+          "にい-"
+        ],
+        "meanings": [
+          "new"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 18,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "あたら.しい",
+          "word": "新しい",
+          "wordReading": "あたらしい",
+          "dictionaryId": 1361490,
+          "sentence": "先生は新しい車が気に入っている。",
+          "furigana": "{先生|せんせい}は{新|あたら}しい{車|くるま}が{気|き}に{入|い}っている。",
+          "kana": "せんせいはあたらしいくるまがきにいっている。",
+          "sentenceEn": "Our teacher likes his new car.",
+          "sentenceId": 141560,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 3,
+          "targetEnd": 6,
+          "translation": "Giáo viên thích chiếc xe mới của mình.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "mới",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "古",
+        "onyomi": [
+          "コ"
+        ],
+        "kunyomi": [
+          "ふる.い",
+          "ふる-",
+          "-ふる.す"
+        ],
+        "meanings": [
+          "old"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 19,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "ふる.い",
+          "word": "古い",
+          "wordReading": "ふるい",
+          "dictionaryId": 1265070,
+          "sentence": "時は金なりと古いことわざにもある。",
+          "furigana": "{時|とき}は{金|かね}なりと{古|ふる}いことわざにもある。",
+          "kana": "ときはかねなりとふるいことわざにもある。",
+          "sentenceEn": "An old proverb says that time is money.",
+          "sentenceId": 150654,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 6,
+          "targetEnd": 8,
+          "translation": "Có câu tục ngữ xưa rằng thời gian là tiền bạc.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "cũ",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "少",
+        "onyomi": [
+          "ショウ"
+        ],
+        "kunyomi": [
+          "すく.ない",
+          "すこ.し"
+        ],
+        "meanings": [
+          "few",
+          "little"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 19,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "すく.ない",
+          "word": "少ない",
+          "wordReading": "すくない",
+          "dictionaryId": 1348910,
+          "sentence": "たとえそんな人はいるとしてもごく少ない。",
+          "furigana": "たとえそんな{人|ひと}はいるとしてもごく{少|すく}ない。",
+          "kana": "たとえそんなひとはいるとしてもごくすくない。",
+          "sentenceEn": "There are few, if any, such men.",
+          "sentenceId": 203555,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 16,
+          "targetEnd": 19,
+          "translation": "Nếu có những người như vậy thì cũng rất ít.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "すこ.し",
+          "word": "少し",
+          "wordReading": "すこし",
+          "dictionaryId": 1348870,
+          "sentence": "少しテレビを見てもいいですか。",
+          "furigana": "{少|すこ}しテレビを{見|み}てもいいですか。",
+          "kana": "すこしテレビをみてもいいですか。",
+          "sentenceEn": "Do you mind if I watch TV for a while?",
+          "sentenceId": 146856,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 2,
+          "translation": "Tôi có thể xem tivi một chút được không?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "ít",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "多",
+        "onyomi": [
+          "タ"
+        ],
+        "kunyomi": [
+          "おお.い",
+          "まさ.に",
+          "まさ.る"
+        ],
+        "meanings": [
+          "many",
+          "frequent",
+          "much"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 19,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "おお.い",
+          "word": "多い",
+          "wordReading": "おおい",
+          "dictionaryId": 1407460,
+          "sentence": "この学校は男子よりも女子が多い。",
+          "furigana": "この{学校|がっこう}は{男子|だんし}よりも{女子|じょし}が{多|おお}い。",
+          "kana": "このがっこうはだんしよりもじょしがおおい。",
+          "sentenceEn": "There are more girls than boys in this school.",
+          "sentenceId": 222596,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 13,
+          "targetEnd": 15,
+          "translation": "Trường này có nhiều học sinh nữ hơn học sinh nam.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "nhiều",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "休",
+        "onyomi": [
+          "キュウ"
+        ],
+        "kunyomi": [
+          "やす.む",
+          "やす.まる",
+          "やす.める"
+        ],
+        "meanings": [
+          "rest",
+          "day off",
+          "retire",
+          "sleep"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 19,
+      "examples": [],
+      "meaningVi": "nghỉ",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "店",
+        "onyomi": [
+          "テン"
+        ],
+        "kunyomi": [
+          "みせ",
+          "たな"
+        ],
+        "meanings": [
+          "store",
+          "shop"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 19,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "みせ",
+          "word": "店",
+          "wordReading": "みせ",
+          "dictionaryId": 1582120,
+          "sentence": "店はたたまれ、それっきりだった。",
+          "furigana": "{店|みせ}はたたまれ、それっきりだった。",
+          "kana": "みせはたたまれ、それっきりだった。",
+          "sentenceEn": "The store closed down for good.",
+          "sentenceId": 124989,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 1,
+          "translation": "Cửa hàng đã đóng cửa hẳn.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "cửa hàng",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "間",
+        "onyomi": [
+          "カン",
+          "ケン"
+        ],
+        "kunyomi": [
+          "あいだ",
+          "ま",
+          "あい"
+        ],
+        "meanings": [
+          "interval",
+          "space"
+        ],
+        "level": "N5",
+        "sourcePath": "data/json/kanji/n5.json"
+      },
+      "groupId": 20,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "あいだ",
+          "word": "間",
+          "wordReading": "あいだ",
+          "dictionaryId": 1215230,
+          "sentence": "二人の間がしっくり行かない。",
+          "furigana": "{二人|ふたり}の{間|あいだ}がしっくり{行|い}かない。",
+          "kana": "ふたりのあいだがしっくりいかない。",
+          "sentenceEn": "They don't get along together.",
+          "sentenceId": 75828,
+          "sourcePath": "data/json/vocab/n4.json",
+          "targetStart": 3,
+          "targetEnd": 4,
+          "translation": "Hai người đó không hòa thuận với nhau.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "ま",
+          "word": "間に合う",
+          "wordReading": "まにあう",
+          "dictionaryId": 1215260,
+          "sentence": "急げば何とか間に合うと思います。",
+          "furigana": "{急|いそ}げば{何|なん}とか{間|ま}に{合|あ}うと{思|おも}います。",
+          "kana": "いそげばなんとかまにあうとおもいます。",
+          "sentenceEn": "I think we'll make it if we hurry.",
+          "sentenceId": 182483,
+          "sourcePath": "data/json/vocab/n4.json",
+          "targetStart": 6,
+          "targetEnd": 7,
+          "translation": "Tôi nghĩ nếu nhanh lên thì chúng ta sẽ kịp.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "khoảng; không gian",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "会",
+        "onyomi": [
+          "カイ",
+          "エ"
+        ],
+        "kunyomi": [
+          "あ.う",
+          "あ.わせる",
+          "あつ.まる"
+        ],
+        "meanings": [
+          "meeting",
+          "meet",
+          "party",
+          "association",
+          "interview",
+          "join"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 20,
+      "examples": [],
+      "meaningVi": "gặp; cuộc họp",
+      "review_status": "ai-generated"
+    }
+  ]
+}

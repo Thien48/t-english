@@ -894,3 +894,39 @@ Added pinned source importer, provenance/license snapshot, reading/example valid
 - Added English/Japanese chooser at home/guest, root visitor entry to guest chooser, English overview routes and localized header course switch. Japanese menus contain Kanji only; English menus exclude Japanese. Hide English dictionary on chooser/Japanese, preserve activity URLs, guest/private guards, locale independence and URL-based course on reload/history.
 - PASS177 full units, final10 focused, lint/typecheck/build;81 browser regressions after fixing tablet large-text overflow; final37 navigation/card browser cases with8 viewport-duplicate skips. Reviewed desktop dark and mobile light/dark screenshots. Source review docs/reviews/jpn-001-course-entry.md. Physical devices/screen readers/non-Chromium not tested.
 - JPN-001 remains in_progress for existing sample content approval/full catalog; navigation V3 passes. HEAD 499fe48da20c5030e7b6f9b3733c54fe994da7fc, fingerprint cb44d5d2e80b37a14508ac5f25e60df2b26a6932a6dad1d586e17e2db559abd5. Existing README edits preserved. No database/backend/version changes or commit/deploy.
+
+## JPN-001 UI and network error correction
+Addressed user review: compact readable Kanji cards, proper Kun/okurigana, furigana line-height, examples dialog, stronger touch selection, search hint, review status hierarchy and source label. Bounded failed/timed-out profile lookup and added socket-drop browser coverage. PASS focused data tests, lint/typecheck/build and 19 Playwright cases. JPN-001 remains in_progress pending sample human approval.
+
+## JPN-001 membership updated by user
+Added the exact 20 user-provided study groups (97 unique characters) as the catalog scope. OpenJLPT pinned N5 list overlaps 80; remaining 17 are user-curated membership and require KANJIDIC2 field lookup. UI count reflects 97 while only ten sample cards are loaded. Full import still gated on sample approval.
+
+## Shared select enforcement
+Replaced course selector with AppSelect and bound FE instructions plus ESLint to reject native JSX select elements across source. Updated course-selector browser interaction to Radix options.
+
+## Japanese listening plan requirement
+Added audio criteria and required controlled/real-listening verification for On/Kun readings, example words and sentences across JPN-001/002 and JPN-003 feedback/review. Exact kana/okurigana, Japanese voice availability, accessible controls and playback cleanup specified. Planning only; audio is not implemented.
+
+## 2026-11-14 — JPN-001 Japanese listening sample
+Added browser ja-JP voice controls for 25 unbound On/Kun readings, example words and source-derived sentence kana. Native example dialog handles focus and cleanup; no playback/card-selection coupling. PASS 6 focused tests, 180 full FE tests, lint/typecheck/build and final 28 Playwright cases; 36 current screenshots linked in sample report. Automated V4 passes. V1 full catalog, V2 content review and V5 real listening remain skipped with reasons. JPN-001 stays in_progress under the explicit sample approval gate.
+
+## JPN-002 readiness and design proposal
+User requested JPN-002. Direct dependency JPN-001 remains in_progress with 10/97 records and required content/listening reviews incomplete. Prepared concrete desktop/mobile study-table design using existing AppCard/AppSelect/audio, ten-row pagination and preserved selection. Await design approval and resolution of prerequisite; JPN-002 stays pending.
+
+## 2026-11-14 — JPN-001 full 97-character catalog
+User requested completion of JPN-001. Imported exact 20 groups/97 characters from pinned licensed source fields, with 429 source readings, 76 strictly aligned examples and 68 unique AI Vietnamese sentence translations. Added group AppSelect, ten-card paging, source-alignment validation and full review queue. PASS nine focused tests, 183 full FE tests, lint/typecheck/build; combined 29 browser cases and final 21 Japanese cases. Real local Microsoft Ayumi start/end events verified on four targets. Required human content/listening quality reviews remain skipped, so status stays in_progress. Review docs/reviews/jpn-001-catalog.md. Root npx mistake downloaded temporary Playwright 1.65.1 cache; successful tests used FE 1.64.1; cache cleanup was rejected by automatic review (blocked by policy).
+
+## 2026-11-14 — JPN-001 UI-only card correction
+Implemented user card requirements using existing tokens/audio and unchanged catalog data. Kanji48–56px, readable meaning, horizontal wrapping/top-aligned On/Kun, 12–13px AA chips, AI banner/badge, full-card selection with dynamic labels/focus, example expansion semantics and ruby spacing. PASS183 units, lint/typecheck/build;29 combined browser cases, final8 strengthened UI cases and1 audio-state case. Captured80 final UI images; all data-folder hashes match. Report docs/reviews/jpn-001-card-ui.md. Added passing V6 evidence, retained in_progress.
+
+## 2026-11-14 — JPN-001 first-load Japanese voice discovery
+Approved checklist T1–T3 implemented: preload voice enumeration, localized waiting status, voiceschanged plus bounded polling, latest-request playback and cancellation cleanup. PASS6 focused/186 full unit tests, lint/typecheck/build and1 controlled browser audio journey. No data/dependencies changed. Details docs/reviews/jpn-001-voice-loading.md. JPN-001 stays in_progress; human content/listening review pending.
+
+## 2026-11-14 — JPN-002 study table
+User confirmed remaining JPN-001 content/listening review after explicit gate question; recorded acceptance and completed prerequisite. Implemented approved study-table design on existing Japanese route with shared session selection,all/selected/search/group filters,ten-row paging,source-linked ruby examples/audio and honest missing content. Reused AppCard/AppSelect/tokens/speech; no data/API/dependency changes. PASS11 focused/188 full FE tests,final2 component tests,lint/typecheck/build,43 combined browser cases,8 catalog UI cases and final23 study cases.54 study screenshots;300-row local Chromium fixture bounded to10 rows/page. Details docs/reviews/jpn-002-study-table.md. JPN-002 stays in_progress; user visual/listening acceptance pending, JPN-003 pending.
+
+## 2026-11-14 — JPN-002 user acceptance
+User confirmed checking the study table after the explicit visual/listening acceptance request. Product/test SHA256 matches prior passing delivery evidence, so FE checks were not repeated. Recorded user V2/V5 acceptance and completed JPN-002. User device/exact voice unspecified; no extra coverage claimed. JPN-003 remains pending; no product changes.
+
+## 2026-11-14 — JPN-003 typing shooter and missed-target review
+User approved proposed design/T1–T4 including direct retyping and incorrect/skipped/timed-out retry-only rounds. Implemented lazy game on existing Japanese route,190 eligible targets,documented kana/Hepburn convention,optional15/30s,pause/hidden/IME/duplicate guards,hit/advance,feedback and immutable original results. Shared AppCard/AppSelect/tokens/speech; no data/API/dependency changes. PASS195 full units,final9 focused,lint/typecheck/build,78 combined Japanese browser journeys and final7 strengthened cases.109 primary captures. Source-data hashes match prior evidence. Details docs/reviews/jpn-003-typing-game.md. JPN-003 remains in_progress for user review/listening acceptance; V5 skipped.

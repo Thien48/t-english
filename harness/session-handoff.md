@@ -1,7 +1,8 @@
-# Session handoff — 2026-11-13
+# Session handoff
 
-- Branch main, HEAD 499fe48da20c5030e7b6f9b3733c54fe994da7fc; dirty course-entry source/tests/docs. Preserve pre-existing README changes. No commit/push/deploy.
-- User-requested course separation complete: `/home` and `/guest` chooser; root resolves account vs visitor; English overview at `/home/english` or `/guest/english`, existing activity URLs retained. Japanese existing Kanji page has its own navigation and no English dictionary. Localized course selector in header; route-based state independent of UI locale, supports reload/Back.
-- PASS177 full units, final10 focused, lint/typecheck/normal build;81 browser regression cases, final37 navigation/card checks (8 explicit duplicate-matrix skips). Tablet large-text overflow and stale navigation indicator corrected. Screenshots reviewed. Fingerprint cb44d5d2e80b37a14508ac5f25e60df2b26a6932a6dad1d586e17e2db559abd5; evidence JPN-001-V3 and docs/reviews/jpn-001-course-entry.md.
-- JPN-001 still in_progress: sample translations/full catalog need existing content approval. This task does not approve additional Kanji, JPN-002 or JPN-003. Physical devices, screen readers and non-Chromium untested.
-- No BE/database/dependency-version changes. Installed dependencies from existing lockfile to restore missing local Radix package. Normal dev server being restored after browser build.
+- 2026-11-14, main at b49c85665c73b8e8b98211b5bdf15bad1f3ab45c; dirty work preserved. No commit/deploy.
+- Active JPN-003 approved design/T1–T4 implemented: lazy existing-route game,190 eligible character/category targets,selected/all pools,kana/documented Hepburn,optional15/30s,pause/restart/exit,post-round direct retyping and retry-only missed pool preserving original scores.
+- PASS195 FE units,final9 focused units,lint/typecheck/normal build,78 combined Japanese browser journeys and final7 focus/audio/timeout/motion cases.109 primary game captures plus representative final recaptures. Data hashes unchanged; no dependency/backend/API/persistence changes.
+- Report/files/commands/screenshots/limits: docs/reviews/jpn-003-typing-game.md. Eight product/test file fingerprint e4901b4f1b6ce912830b2668a1f81071a8caa21e8da50397a06ba89c0c17b770.
+- JPN-001/JPN-002 remain completed by prior user acceptance. JPN-003 stays in_progress, V5 human listening and user visual/answer-convention acceptance pending. Terminalっ source forms are kana-only; no invented romaji.
+- Physical devices/software keyboards/screen readers/non-Chromium were not tested. Next action: user plays and listens to game/review, then confirms or requests corrections; do not auto-complete.

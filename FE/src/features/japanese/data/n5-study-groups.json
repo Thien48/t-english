@@ -1,0 +1,22 @@
+[
+  {"id":1,"topic":"Số 1-5","kanji":["一","二","三","四","五"]},
+  {"id":2,"topic":"Số 6-10","kanji":["六","七","八","九","十"]},
+  {"id":3,"topic":"Số lớn, tiền, năm","kanji":["百","千","万","円","年"]},
+  {"id":4,"topic":"Ngày, ngũ hành","kanji":["日","月","火","水","木"]},
+  {"id":5,"topic":"Thứ, giờ, phút","kanji":["金","土","曜","時","分"]},
+  {"id":6,"topic":"Thời gian","kanji":["半","今","毎","前","後"]},
+  {"id":7,"topic":"Thời gian, hỏi","kanji":["午","週","何","来","先"]},
+  {"id":8,"topic":"Vị trí, kích thước","kanji":["上","下","中","大","小"]},
+  {"id":9,"topic":"Thiên nhiên","kanji":["山","川","田","天","気"]},
+  {"id":10,"topic":"Thời tiết, vật quen thuộc","kanji":["雨","花","電","車","白"]},
+  {"id":11,"topic":"Con người","kanji":["人","男","女","子","友"]},
+  {"id":12,"topic":"Gia đình, nước, ngôn ngữ","kanji":["父","母","外","国","語"]},
+  {"id":13,"topic":"Học tập","kanji":["本","学","校","生","名"]},
+  {"id":14,"topic":"Hành động giao tiếp","kanji":["見","聞","読","書","話"]},
+  {"id":15,"topic":"Hành động hằng ngày","kanji":["食","飲","行","出","入"]},
+  {"id":16,"topic":"Phương hướng","kanji":["東","西","南","北","右"]},
+  {"id":17,"topic":"Cơ thể","kanji":["左","口","目","耳","手"]},
+  {"id":18,"topic":"Cơ thể, tính từ","kanji":["足","高","長","安","新"]},
+  {"id":19,"topic":"Tính từ, nơi chốn","kanji":["古","少","多","休","店"]},
+  {"id":20,"topic":"Cụm cuối","kanji":["間","会"]}
+]

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
+import { AppSelect } from "@/components/app-select";
 import { usePathname, useRouter } from "next/navigation";
 import { ChevronDown, Clock3, Grid2X2, Menu, X } from "lucide-react";
 import { Preferences, ThemeToggle } from "@/components/preferences";
@@ -43,7 +44,7 @@ export function LearningShell({ profile, children, guest = false }: ShellProps) 
     {navigating && <div className={navigationStyles.indicator} role="status" aria-label={loadingLabel}><span className="sr-only">{loadingLabel}</span></div>}
     <header className="learning-header">
       <Link href={base} className="learning-logo"><span>T</span><strong>T-English</strong></Link>
-      <label className="course-switch"><span>{c.change}</span><select aria-label={c.change} value={choosing ? "" : japanese ? "japanese" : "english"} onChange={event => { setMobileOpen(false); setFeaturesOpen(false); setProfileOpen(false); setPendingPath(`${base}/${event.target.value}`); router.push(`${base}/${event.target.value}`); }}><option value="" disabled>{c.choose}</option><option value="english">{c.english}</option><option value="japanese">{c.japanese}</option></select></label>
+      <label className="course-switch"><span>{c.change}</span><AppSelect aria-label={c.change} value={choosing ? "choose" : japanese ? "japanese" : "english"} onValueChange={value => { setMobileOpen(false); setFeaturesOpen(false); setProfileOpen(false); setPendingPath(`${base}/${value}`); router.push(`${base}/${value}`); }}><option value="choose" disabled>{c.choose}</option><option value="english">{c.english}</option><option value="japanese">{c.japanese}</option></AppSelect></label>
       <nav className="header-nav" aria-label={t.learningAccountNav}>
         {!choosing && <div className="features-menu"><button type="button" onClick={() => { setMobileOpen(false); setProfileOpen(false); setFeaturesOpen(value => !value); }} aria-expanded={featuresOpen}><Grid2X2 size={17} />{t.learningFeatures}<ChevronDown size={14} /></button>
           {featuresOpen && <div className="features-popover">{featureGroups.filter(group => group.items.some(item => visibleSection(item.slug))).map(group => <div key={group.title === "Kỹ năng" ? t.learningSkills : t.learningTools}><strong>{group.title === "Kỹ năng" ? t.learningSkills : t.learningTools}</strong>{group.items.filter(item => visibleSection(item.slug) && (!guest || item.available)).map(item => <Link key={item.slug} href={`${base}/${item.slug}`} onClick={() => setFeaturesOpen(false)}><item.icon size={16} />{item.slug === "course" ? t.learningCourse : sectionLabel(item.slug, item.label)}</Link>)}</div>)}</div>}

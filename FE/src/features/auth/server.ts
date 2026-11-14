@@ -6,11 +6,18 @@ const backend = (process.env.BACKEND_URL ?? "http://localhost:8080").replace(/\/
 
 export async function getAdminProfile(): Promise<AdminProfile | null> {
   const cookieStore = await cookies();
-  const response = await fetch(`${backend}/api/v1/me`, {
-    headers: { Accept: "application/json", Cookie: cookieStore.toString() },
-    cache: "no-store",
-    redirect: "manual",
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${backend}/api/v1/me`, {
+      headers: { Accept: "application/json", Cookie: cookieStore.toString() },
+      cache: "no-store",
+      redirect: "manual",
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch (error) {
+    if (error instanceof TypeError || (error instanceof DOMException && error.name === "TimeoutError")) return null;
+    throw error;
+  }
   if (response.status === 401 || response.status === 403) return null;
   if (!response.ok) throw new Error(`Profile request failed: ${response.status}`);
   return response.json() as Promise<AdminProfile>;

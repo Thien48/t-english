@@ -1,30 +1,81 @@
-.page { color: var(--text); min-width: 0; }
+.page { color: var(--text); min-width: 0; padding-bottom: 96px; }
 .page h1 { font-size: var(--text-title); margin: 0 0 12px; }
 .page p { line-height: 1.7; }
 .muted { color: var(--muted); }
+.reviewBanner { padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--soft); color: var(--text); }
+.audioStatus { min-height: 1.7em; color: var(--accent); }
 .tools { margin-block: 24px; }
 .search { display: grid; gap: 8px; max-width: 600px; }
+.search + .search { margin-top: 16px; }
+.pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-block: 16px; }
+.pagination button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.pagination button:disabled { opacity: .55; cursor: default; }
 .search input { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text); padding: 10px 12px; font: inherit; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
-.actions button { font: inherit; min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius-control); padding: 8px 16px; background: var(--soft); color: var(--text); cursor: pointer; }
+.actions button, .dialogHeader button { font: inherit; min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius-control); padding: 8px 16px; background: var(--soft); color: var(--text); cursor: pointer; }
 .actions button:disabled { opacity: .55; cursor: default; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; align-items: start; }
-.card { padding: 24px; min-width: 0; overflow-wrap: anywhere; }
-.top { display: flex; justify-content: space-between; align-items: center; }
-.top h2 { font-size: 3rem; line-height: 1.5; margin: 0; font-weight: 500; color: var(--accent); }
-.check { display: grid; place-items: center; min-width: 44px; min-height: 44px; cursor: pointer; }
-.check input { width: 22px; height: 22px; accent-color: var(--accent); }
-.readings { display: grid; grid-template-columns: 3em minmax(0, 1fr); gap: 8px; line-height: 1.8; margin-block: 8px; }
-.readings strong { color: var(--accent); }
-.page [lang="ja"] { font-family: "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; line-height: 2; }
-.page ruby { ruby-position: over; }
-.page rt { font-size: .6em; }
-.page details { margin-block: 16px; }
-.page summary { min-height: 44px; padding-block: 10px; cursor: pointer; }
-.example { margin-block: 20px; }
-.example b { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; align-items: start; }
+.card { position: relative; padding: 8px 16px 12px; min-width: 0; overflow-wrap: anywhere; transition: background-color 140ms ease, border-color 140ms ease; }
+.selected { background: var(--soft) !important; border-color: var(--accent) !important; }
+.selectCard { display: grid; width: 100%; padding: 4px 0; border: 0; border-radius: 10px; background: transparent; color: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+.selectCard::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-panel); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.kanji { font: 500 clamp(48px, calc(52px + var(--font-size-offset, 0px)), 56px)/1.45 "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; color: var(--text); }
+.meaningRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block: 4px 12px; }
+.meaning { font-size: max(16px, calc(18px + var(--font-size-offset, 0px))); line-height: 1.5; font-weight: 500; }
+.check { flex: 0 0 28px; width: 28px; height: 28px; display: grid; place-items: center; border: 2px solid var(--muted); border-radius: 50%; color: var(--on-action); font-size: 1rem; }
+.selected .check { color: var(--on-action); background: var(--accent); border-color: var(--accent); }
+.readings { display: flex; align-items: flex-start; gap: 12px; margin-block: 8px; font: max(.75rem, calc(1rem + var(--font-size-offset, 0px)))/1.8 "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
+.readings + .readings { margin-top: 16px; }
+.readings strong { flex-shrink: 0; font: 600 clamp(12px, calc(13px + var(--font-size-offset, 0px)), 13px)/1.8 var(--font-body); padding: 3px 8px; border-radius: 999px; }
+.on, .kun { display: inline-block; padding: 3px 8px; border-radius: 999px; font: 600 13px/1.8 var(--font-body); }
+.on { color: var(--accent); background: var(--soft); }
+.kun { color: var(--text); background: var(--detail); border: 1px solid var(--line); }
+.reading { margin-right: 8px; white-space: nowrap; }
+.readingList { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; }
+.readingAudio { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px; max-width: 100%; padding: 5px 8px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--detail); color: var(--text); font: inherit; cursor: pointer; touch-action: manipulation; }
+.readingAudio:hover, .readingAudio[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); }
+.readingAudio svg { flex-shrink: 0; }
+.audioError { color: var(--danger); }
+.exampleHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.exampleHeading h3 { font-size: 1.1rem; line-height: 1.8; margin: 0; }
+.okurigana { color: var(--muted); font-weight: 400; }
+.reviewBadge { position: relative; z-index: 1; flex-shrink: 0; padding: 2px 6px; border-radius: 5px; background: var(--detail); color: var(--muted); font: 600 12px/1.5 var(--font-body); }
+.exampleButton { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; width: 100%; min-height: 44px; margin-top: 6px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--accent); text-align: left; font: inherit; cursor: pointer; }
+.exampleButton[aria-expanded="true"] svg { transform: rotate(90deg); }
+.backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: rgb(0 0 0 / 55%); }
+.dialog { margin: auto; width: min(680px, calc(100vw - 40px)); max-height: min(80dvh, 760px); overflow-y: auto; overflow-wrap: anywhere; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--surface); color: var(--text); font-family: var(--font-body); font-size: max(.875rem, calc(var(--text-body) + var(--font-size-offset, 0px))); box-shadow: var(--shadow-overlay); }
+.dialog::backdrop { background: rgb(0 0 0 / 55%); }
+.dialogHeader { display: flex; align-items: center; justify-content: space-between; }
+.dialogHeader h2 { font: 500 calc(2.5rem + var(--font-size-offset, 0px))/1.6 "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; margin: 0; }
+.example { margin-block: 20px; padding-top: 12px; border-top: 1px solid var(--line); }
+.example p { margin-block: 10px; }
+.exampleHeading:has(ruby) { padding-top: .75em; min-height: 64px; }
+.exampleHeading p:has(ruby) { line-height: 2.4; margin-block: 12px; }
+.sentence { font: max(.875rem, calc(1.15rem + var(--font-size-offset, 0px)))/2.4 "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; padding-block: 8px; }
+.dialog .sentence { line-height: 2.4; }
+.sentence ruby, .example ruby { ruby-position: over; line-height: 2.2; }
+.sentence rt, .example rt { font-size: .72em; line-height: 1; }
+.translation { font-size: max(.875rem, calc(1rem + var(--font-size-offset, 0px))); }
+.source { display: block; width: fit-content; font-size: var(--text-sm); color: var(--muted) !important; text-decoration: none !important; }
+.example small { display: block; margin-top: 8px; color: var(--muted); }
 .footer { margin-top: 32px; font-size: var(--text-sm); overflow-wrap: anywhere; }
 .footer h2 { font-size: 1rem; }
 .page a { color: var(--accent); text-decoration: underline; }
-.page :is(input, button, summary, a):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
-@media (max-width: 600px) { .card { padding: 18px; } }
+.page :is(input, button, a):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+.page .selectCard:focus-visible { outline: none; }
+.selectCard:focus-visible::after { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+.dialog :is(button, a):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+@media (max-width: 600px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .card { padding: 10px 16px; }
+  .reading { margin-right: 4px; }
+  .backdrop { padding: 10px; align-items: end; }
+  .dialog { width: calc(100vw - 20px); max-height: 88dvh; padding: 18px; border-radius: 20px; }
+}
+@media (max-width: 600px) { :global(html[data-text-size="L"]) .grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+
+.modeSwitch, .scopeSwitch { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 16px; }
+.modeSwitch button, .scopeSwitch button, .backButton { min-height: 44px; min-width: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.modeSwitch button[aria-pressed="true"], .scopeSwitch button[aria-pressed="true"] { background: var(--soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }

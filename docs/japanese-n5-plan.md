@@ -2,7 +2,7 @@
 
 ## Scope and authorization
 
-Requested 2026-11-12. This session records the Japanese learning expansion in the Harness. Product implementation starts with JPN-001 in a subsequent scoped task. All three features remain pending with empty verification evidence.
+Requested 2026-11-12. JPN-001 was accepted by the user on 2026-11-14 after content/listening review. JPN-002 study table was accepted by the user on 2026-11-14; JPN-003 is in progress after user approved its design/checklist on 2026-11-14. The user-selected product catalog contains 97 characters in 20 groups. The user authorized completing the catalog on 2026-11-14. The full import is implemented and JPN-001 user acceptance is recorded; source-field provenance flags remain unchanged.
 
 Add a Japanese learning entry to Home and the existing learning navigation. Reuse T-English tokens, AppCard, accessible controls and existing responsive shell. English learning and the interface-language preference remain independent of the subject being studied.
 
@@ -70,20 +70,60 @@ Each scope report must list changed files; actual test/lint/typecheck/build comm
 
 ## Checklist checkpoint
 
-- T1 in progress — requirements recorded; exact source and timed-mode decision pending.
+- T1 complete — user chose 97 characters/20 groups and approved optional timed mode. Pinned source attribution and sample field provenance are recorded.
 - T2 approved — user approved the desktop/mobile design, shared components/tokens and states described in the conversation.
-- T3 pending — pipeline, validators and approximately 10 source-backed sample Kanji.
-- T4 pending — verification, screenshots and content report, then user sample approval.
-- T5 pending — load the chosen catalog after approval and verify again.
+- T3 implemented — pinned full-catalog importer, exact source alignment validation, 97 Kanji and Japanese On/Kun/example audio controls.
+- T4 partially complete — nine focused tests, 183 full FE tests, browser matrix, source-alignment checks and reports supplied. Native Japanese engine operation was checked; human language and listening-quality review remain pending.
+- T5 import implemented — the user requested completion of JPN-001 on 2026-11-14, authorizing the 97-character expansion. All records are loaded and verified mechanically. This does not mark AI translations as human-reviewed.
 
-## Source investigation checkpoint
+## Historical source investigation checkpoint
 
 User approved the JPN-001 design and optional timed mode. Source selection remains the outstanding T1 decision. EDRDG primary license page confirms CC BY-SA 4.0 for KANJIDIC2 and Japanese/English JMdict, source acknowledgement, documentation/license links and a data-update procedure (https://www.edrdg.org/edrdg/licence.html). Tatoeba downloads state CC BY 2.0 FR with a CC0 subset (https://tatoeba.org/en/downloads). Record author and sentence IDs for each selected sentence; verify Vietnamese translation provenance separately. No dataset has been imported or version pinned yet.
 
 The candidate Tanos N5 list and sharing/license pages both returned HTTP 502 through the research tool. Its reuse license has not been confirmed from the primary source. Per the user requirement, do not import this list while its license is unclear. KANJIDIC2 JLPT metadata describes pre-2010 levels and must not be relabeled as current N5 without an explicitly agreed catalog mapping. Source selection and sample implementation remain pending.
 
-## Selected catalog source
+## Initial catalog source
 
 User authorized choosing a lawful source containing 80–100 N5 Kanji. Selected OpenJLPT at commit 0d1d3410bec90bd4098a7c72de820543cb4f707c. Directly parsed data/json/kanji/n5.json and confirmed 84 records. Its NOTICE.md declares CC BY-SA 4.0 for the derived dataset, documents Waller level assignments, KANJIDIC2 readings, JMdict vocabulary and Tatoeba examples, and requires upstream attribution plus share-alike for redistributed derivative data. Source https://github.com/evanclan/OpenJLPT/tree/0d1d3410bec90bd4098a7c72de820543cb4f707c . License and notice must accompany imported data. This resolves the catalog-source choice using the authorized alternative source; no catalog imported yet.
 
-Use the label “Bộ kanji N5 tuyển chọn · 84 chữ”. Do not treat the supplied words array as a validated per-reading example mapping. Word readings, sentence kana, Vietnamese translations and exceptional readings still require the approved pipeline and review. Stage one remains approximately 10 sample Kanji; full import waits for user sample approval.
+The initial source snapshot had 84 entries. The later user-defined list supersedes that membership and the visible total is 97. Do not treat the supplied words array as a validated per-reading example mapping. Word readings, sentence kana, Vietnamese translations and exceptional readings still require the approved pipeline and review. Stage one remains approximately 10 sample Kanji; full import waits for user sample approval.
+
+## User-selected N5 study groups (2026-11-14)
+
+The user supplied the product catalog membership as 20 themed groups. It contains 97 unique Kanji. This user-provided grouping is the membership authority for the curated study set and must be described as selected N5 study material, never an official JLPT list. FE/src/features/japanese/data/n5-study-groups.json stores the exact order, grouping and topics. OpenJLPT remains the source for data fields, not membership: at pinned revision 0d1d3410bec90bd4098a7c72de820543cb4f707c its N5 kanji file contains 80 of these 97. Seventeen user-selected characters are not assigned N5 in that source. Do not omit them or claim OpenJLPT assigned them N5. During catalog completion use licensed KANJIDIC2 character data for all requested characters, retain this user list as the N5 scope, and disclose the membership provenance. The current 10-card sample remains a review gate; full remaining catalog data waits for user approval of that sample.
+
+## Japanese audio playback requirement (2026-11-14)
+
+Add listening controls beside each available On/Kun reading, example vocabulary and Japanese example sentence in JPN-001 catalog/detail and JPN-002 study views. Include playback in JPN-003 answer feedback and post-round review. Keep pronunciation controls for accepted answers hidden during an unanswered game prompt so playback does not reveal the answer.
+
+Use Japanese audio associated with the exact reading or example. Readings are spoken from normalized kana with okurigana, excluding source punctuation and context-only dash markers. Do not synthesize a bare Kanji and assume it selects the requested On or Kun reading. Context-dependent readings require the matching example vocabulary. Sentence playback reads only the Japanese sentence.
+
+Reuse existing audio/playback controls where applicable, label controls for screen readers with their target, and support keyboard and 44px touch targets. Start only on user interaction. Keep one Japanese playback active at a time, stop previous playback before starting the next, and stop when the example dialog closes, a game target changes, or the learner leaves the screen. Playback must never toggle card selection or flip a card.
+
+Evaluate existing browser Japanese speech support first as a proposed cost-free implementation path, using a ja-JP voice and explicit synthesized-audio disclosure. The provider/voice choice remains to be verified during implementation. If no usable Japanese voice/audio is available or playback fails, show a clear localized unavailable/error state with retry where applicable; never silently substitute another language or invent an audio source. If recorded audio is selected, document per-clip source, reuse license and attribution. Any paid service, audio download or new dependency follows the existing approval requirements.
+
+Verification must cover exact On/Kun/okurigana text, example-word versus sentence targets, independent controls without card selection, rapid clicks and interruption, dialog close/navigation cleanup, missing Japanese voice, provider errors, keyboard/focus, mobile touch and supported themes/locales. Controlled browser mocks validate logic; record separate real listening review of Japanese audio and physical-device availability honestly. No pronunciation-quality claim follows from mocked speech tests.
+
+## Audio implementation checkpoint
+
+The current sample has browser Japanese speech with an explicit ja-JP voice selection. Each independent On/Kun control speaks normalized kana plus okurigana, each example word speaks its verified reading, and sentences use source furigana-derived kana. Bound readings remain marked and have no isolated audio control. Native modal focus/cleanup and playback interruption are implemented. Source readings remain unreviewed by a human, Vietnamese translations remain ai-generated, and actual pronunciation quality has not been reviewed. See docs/reviews/jpn-001-sample.md for current evidence and limits.
+
+## JPN-002 approved design
+
+Entry: add an accessible Catalog / Study table switch within the existing Japanese learning route, retaining the current selection in the parent session state. Desktop uses four columns: Kanji, On, Kun and Vietnamese meaning. Each reading includes its matching word, ruby sentence, Vietnamese translation and independent Japanese listening controls. Context-only readings are marked and missing examples remain explicit. Mobile uses a labeled stacked row, with a large Kanji/meaning heading and separate On/Kun sections; all actions have 44px minimum targets.
+
+Reuse AppCard default surfaces, AppSelect for the 20-group selector, existing controls, the Japanese speech hook and shared theme/text-size preferences. Colors use --surface, --text, --muted, --line, --accent and --soft. Kanji are largest, meanings use body-size text, On/Kun chips always include words, okurigana differs in weight/tone, and ruby lines have generous spacing. Use the existing Japanese/system font stack without downloading a font.
+
+Controls include all/selected-only views, search and group filter. Use bounded pagination of 10 rows per page; preserve selection across filters, page changes and view switches. Measure actual render time with a controlled 300-row fixture and record browser/hardware context. Empty selection, empty results, missing reading, missing example and unavailable/failed audio have explicit localized states. Data is bundled, so there is no new remote fetch/loading dependency. Sources and review flags remain visible.
+
+2026-11-14 continuation: after the explicit content/listening acceptance and JPN-002 design question, user confirmed “tôi đã ktra rồi”. Record JPN-001 user acceptance and proceed with the previously presented JPN-002 table design. Checklist: T1 record prerequisite acceptance; T2 implement study view/shared selection/filter/paging; T3 verify audio, responsive screenshots and controlled render measurement; T4 record evidence and await user review. No automatic JPN-002 completion. Source-data review_status remains unchanged to preserve provenance.
+
+## Full catalog checkpoint (2026-11-14)
+
+The later instruction to finish JPN-001 authorizes the full 97-character import. The runtime now uses catalog-source.json generated by FE/scripts/import-japanese-catalog.mjs. User membership remains exact; all character fields are sourced from the pinned OpenJLPT/KANJIDIC2 snapshot, including source classifications outside N5. The importer verifies example word reading and exact annotated character/okurigana alignment and requires Vietnamese translation for every imported example. Imported examples are limited to N5/N4 vocabulary snapshots; unaligned or absent examples remain explicitly unavailable.
+
+There are 429 source readings, 59 bound forms, 76 exact reading-example associations and 68 unique sentences. Four Kun groups are empty. All 97 Vietnamese meanings and 68 sentence translations remain ai-generated. Current review queue, source hashes, screenshot matrix, commands and limitations are in docs/reviews/jpn-001-catalog.md. Old sample evidence is historical. No status is promoted to completed until required real content/listening evidence and user confirmation exist.
+
+## JPN-003 approved implementation checklist — 2026-11-14
+
+User approved implementation after confirming that wrong, skipped and timed-out targets are available for direct post-round retyping and retry-only rounds. T1 pure pool/answer/scoring tests; T2 setup/play/pause/restart/exit; T3 feedback/results/retype/retry/audio; T4 FE verification, screenshots and handoff. Default untimed; optional 15/30 seconds per target. Kana and documented deterministic Hepburn romaji (literal vowel sequences, no automatic long-vowel conflation); Kun includes okurigana. Existing route/shell/tokens/AppSelect, no dependencies or backend changes. New scope remains in_progress until user review.

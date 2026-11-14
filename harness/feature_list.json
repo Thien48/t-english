@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-12",
+  "updated_at": "2026-11-14",
   "features": [
     {
       "id": "UI-006",
@@ -6103,7 +6103,7 @@
       "name": "Japanese N5 catalog and Home entry",
       "description": "Planned Japanese N5 learning scope defined in docs/japanese-n5-plan.md. Implement one scope at a time; planning does not claim product completion.",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "completed",
       "dependencies": [
         "UI-007",
         "GUEST-001"
@@ -6124,6 +6124,10 @@
         {
           "id": "JPN-001-AC4",
           "description": "Handle missing readings honestly and review content accuracy; preserve existing English learning and responsive accessible light/dark behavior."
+        },
+        {
+          "id": "JPN-001-AC5",
+          "description": "Provide independently labeled Japanese listening controls for each available On/Kun reading, example word and example sentence in catalog/detail. Use exact normalized kana/okurigana and source-linked text, prevent playback from changing card selection, and handle missing Japanese voice/audio honestly."
         }
       ],
       "verification_requirements": [
@@ -6159,6 +6163,35 @@
           "criteria": [
             "JPN-001-AC1",
             "JPN-001-AC4"
+          ]
+        },
+        {
+          "id": "JPN-001-V4",
+          "description": "Controlled Japanese audio tests for exact reading/example targets, On/Kun normalization, missing voices, interruption/cleanup, independent controls and accessible interaction as specified in docs/japanese-n5-plan.md.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-001-AC5"
+          ]
+        },
+        {
+          "id": "JPN-001-V5",
+          "description": "Real listening review of Japanese On/Kun/okurigana, example words and sentences; record tested voice/provider, devices, unavailable voices and limits honestly.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "JPN-001-AC5"
+          ]
+        },
+        {
+          "id": "JPN-001-V6",
+          "description": "User-requested Kanji catalog UI correction checks: 48–56px Kanji, 12–13px AA On/Kun chips, wrapping/top alignment, meaningful review badge, 44px targets, selection/audio accessibility, visible focus, no ruby overlap, stable grid on dialog opening, 375/768/1440 themes and M/L screenshots. Catalog data remains byte-identical.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-001-AC3",
+            "JPN-001-AC4",
+            "JPN-001-AC5"
           ]
         }
       ],
@@ -6199,6 +6232,191 @@
           "scope": "Navigation-only. SHA-256 sorted path/NUL/bytes/NUL: FE/src/app/globals.css, FE/src/app/guest/[section]/page.tsx, FE/src/app/guest/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/app/home/page.tsx, FE/src/app/page.tsx, FE/src/components/providers.tsx, FE/src/features/guest/guest-pages.tsx, FE/src/features/home/components/course-chooser.module.css, FE/src/features/home/components/course-chooser.tsx, FE/src/features/home/components/english-home.tsx, FE/src/features/home/components/learning-shell.tsx, FE/src/i18n/courses.ts, FE/tests/e2e/auth.spec.ts, FE/tests/e2e/card-surfaces.spec.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/guest-mobile-menu.spec.ts, FE/tests/e2e/guest.spec.ts, FE/tests/e2e/home-composition.spec.ts, FE/tests/e2e/preferences-japanese-size.spec.ts, FE/tests/unit/guest-learning.test.tsx, FE/tests/unit/learning-shell.test.tsx, docs/japanese-n5-plan.md, docs/reviews/jpn-001-course-entry.md",
           "command": "npm test; npm run lint; npm run typecheck; npx playwright test tests/e2e/course-selection.spec.ts tests/e2e/auth.spec.ts tests/e2e/guest.spec.ts tests/e2e/guest-mobile-menu.spec.ts tests/e2e/home-composition.spec.ts tests/e2e/preferences-japanese-size.spec.ts --reporter=line; npm test -- --run tests/unit/learning-shell.test.tsx tests/unit/guest-learning.test.tsx; npx playwright test tests/e2e/course-selection.spec.ts tests/e2e/account-menu-coordination.spec.ts tests/e2e/card-surfaces.spec.ts --reporter=line; npm run build",
           "summary": "PASS 177 full units; final10 focused units; lint/typecheck/normal build. Browser regression 81/81 after tablet large-text overflow fix; final navigation/Back indicator regression37 passed with8 explicit viewport-duplicate skips. Four UI locales, guest/account, desktop/tablet/mobile, light/dark, scoped axe, history/reload and private-route rejection. Screenshots inspected. Existing lockfile dependencies restored via npm ci (Radix missing locally); no dependency version edits. Physical devices/screen readers/non-Chromium and Japanese content approval remain untested/pending. Review docs/reviews/jpn-001-course-entry.md."
+        },
+        {
+          "checked_at": "2026-11-14T04:26:34.211Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "cb2f7aab93260b4b8c45125fe35babee024cc3400c22e85ffac7aa1d15e8f555",
+          "cwd": "FE",
+          "scope": "JPN-001 sample UI and backend-unavailable route correction. Sorted path/NUL/bytes/NUL SHA256.",
+          "requirement_id": "JPN-001-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/japanese-catalog.test.ts; npm.cmd run typecheck; npm.cmd run lint; npx.cmd playwright test tests/e2e/japanese.spec.ts --project=desktop --reporter=line; npm.cmd run build",
+          "summary": "PASS focused catalog tests 3, typecheck, lint, 19 browser cases including unavailable profile socket redirect, production build. Full FE suite previously passed 177 and was not rerun for localized presentation/auth handling."
+        },
+        {
+          "checked_at": "2026-11-14T05:01:21.530Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0d920418270ff6eb8ecbc8455252f67abf145ed8a24f3997eae839366462b571",
+          "cwd": "FE",
+          "scope": "JPN-001 ten-Kanji sample Japanese audio and related UI/tests; SHA256 sorted path + NUL + bytes + NUL. Paths in docs/reviews/jpn-001-sample.md.",
+          "requirement_id": "JPN-001-V1",
+          "outcome": "skipped",
+          "command": "npm.cmd test -- --run tests/unit/japanese-catalog.test.ts tests/unit/japanese-speech.test.tsx; npm.cmd test -- --maxWorkers=2; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "Sample automation PASS 6 focused tests, all 180 FE tests, lint/typecheck/build. Full 97-character product catalog is not yet imported.",
+          "reason": "User-defined A.3 gate requires sample content approval before the remaining 87-character import. Full-catalog criteria remain pending."
+        },
+        {
+          "checked_at": "2026-11-14T05:01:21.530Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0d920418270ff6eb8ecbc8455252f67abf145ed8a24f3997eae839366462b571",
+          "cwd": "FE",
+          "scope": "JPN-001 ten-Kanji sample Japanese audio and related UI/tests; SHA256 sorted path + NUL + bytes + NUL. Paths in docs/reviews/jpn-001-sample.md.",
+          "requirement_id": "JPN-001-V3",
+          "outcome": "pass",
+          "command": "npx.cmd playwright test tests/e2e/japanese.spec.ts tests/e2e/course-selection.spec.ts --project=desktop --reporter=line",
+          "summary": "Final 28/28 browser cases pass. Four locales, guest/account switching, shared AppSelect Escape/outside dismissal, 18 explicit viewport/theme/text-size journeys, modal focus/centering/overflow, Japanese audio targets and backend-unavailable redirect. One intermediate run failed 8 test cases because an open Radix menu hides the trigger from accessibility queries; assertions were corrected and final rerun passed."
+        },
+        {
+          "checked_at": "2026-11-14T05:01:21.530Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0d920418270ff6eb8ecbc8455252f67abf145ed8a24f3997eae839366462b571",
+          "cwd": "FE",
+          "scope": "JPN-001 ten-Kanji sample Japanese audio and related UI/tests; SHA256 sorted path + NUL + bytes + NUL. Paths in docs/reviews/jpn-001-sample.md.",
+          "requirement_id": "JPN-001-V4",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/japanese-speech.test.tsx; npx.cmd playwright test tests/e2e/japanese.spec.ts tests/e2e/course-selection.spec.ts --project=desktop --reporter=line",
+          "summary": "PASS explicit Japanese voice selection, normalized On/Kun and okurigana targets, source-derived word/sentence kana, replacement and unmount cleanup, unsupported/missing voice, retry/error/start timeout. Browser mock verifies listening does not select a card; modal close stops audio. Final suite 28/28."
+        },
+        {
+          "checked_at": "2026-11-14T05:01:21.530Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0d920418270ff6eb8ecbc8455252f67abf145ed8a24f3997eae839366462b571",
+          "cwd": "FE",
+          "scope": "JPN-001 ten-Kanji sample Japanese audio and related UI/tests; SHA256 sorted path + NUL + bytes + NUL. Paths in docs/reviews/jpn-001-sample.md.",
+          "requirement_id": "JPN-001-V2",
+          "outcome": "skipped",
+          "procedure": "Captured 36 current catalog/example screenshots at 375/768/1440 light/dark S/M/L. Inspected mobile dark L and desktop light M; fixed modal centering and reran. Automated keyboard, scoped axe, reduced-motion and overflow checks pass.",
+          "summary": "Visual sample checks pass; 10 records and 18 missing reading examples still need human Japanese/Vietnamese review.",
+          "reason": "User has not marked sample content reviewed. New full-catalog import remains gated."
+        },
+        {
+          "checked_at": "2026-11-14T05:01:21.530Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0d920418270ff6eb8ecbc8455252f67abf145ed8a24f3997eae839366462b571",
+          "cwd": "FE",
+          "scope": "JPN-001 ten-Kanji sample Japanese audio and related UI/tests; SHA256 sorted path + NUL + bytes + NUL. Paths in docs/reviews/jpn-001-sample.md.",
+          "requirement_id": "JPN-001-V5",
+          "outcome": "skipped",
+          "procedure": "Implemented and tested browser ja-JP speech with controlled voices. No human listening assessment was performed.",
+          "summary": "Actual Japanese voice quality and physical-device voice availability remain unverified.",
+          "reason": "Controlled speech mocks prove targets and lifecycle, not actual pronunciation. Requires real listening review."
+        },
+        {
+          "checked_at": "2026-11-14T05:31:40.942Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6c368d716781c40a147b6c2341b14a6080e1230ed236c9600126b3c05472dcac",
+          "cwd": "FE",
+          "scope": "Full 97-character JPN-001 catalog, importer, exact source-alignment module, translations, UI/pagination and tests. Sorted path/NUL/bytes/NUL SHA256; paths in docs/reviews/jpn-001-catalog.md.",
+          "requirement_id": "JPN-001-V1",
+          "outcome": "pass",
+          "command": "node FE/scripts/import-japanese-catalog.mjs; npm.cmd test -- --run tests/unit/japanese-catalog.test.ts tests/unit/japanese-source-alignment.test.ts tests/unit/japanese-speech.test.tsx; npm.cmd test -- --maxWorkers=2; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build; npx.cmd --no-install playwright test tests/e2e/japanese.spec.ts --project=desktop --reporter=line",
+          "summary": "97 exact user-list records loaded, 76 examples aligned to the specific source reading with complete kana/Vietnamese translation. PASS 9 focused tests, 183 full FE tests, lint/typecheck/build; 29 combined browser cases, then final 21 Japanese cases after font/target refinements. Group filter, all/filtered selection, paging, locales, themes, text sizes, keyboard/focus and control bounds pass. Human content review remains separate."
+        },
+        {
+          "checked_at": "2026-11-14T05:31:40.942Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6c368d716781c40a147b6c2341b14a6080e1230ed236c9600126b3c05472dcac",
+          "cwd": "FE",
+          "scope": "Full 97-character JPN-001 catalog, importer, exact source-alignment module, translations, UI/pagination and tests. Sorted path/NUL/bytes/NUL SHA256; paths in docs/reviews/jpn-001-catalog.md.",
+          "requirement_id": "JPN-001-V3",
+          "outcome": "pass",
+          "command": "npx.cmd playwright test tests/e2e/japanese.spec.ts tests/e2e/course-selection.spec.ts --project=desktop --reporter=line",
+          "summary": "29 combined browser cases pass, including eight locale/guest-account course journeys, shared AppSelect dismissal and exact full catalog scope. Later final 21 Japanese journeys also pass."
+        },
+        {
+          "checked_at": "2026-11-14T05:31:40.942Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6c368d716781c40a147b6c2341b14a6080e1230ed236c9600126b3c05472dcac",
+          "cwd": "FE",
+          "scope": "Full 97-character JPN-001 catalog, importer, exact source-alignment module, translations, UI/pagination and tests. Sorted path/NUL/bytes/NUL SHA256; paths in docs/reviews/jpn-001-catalog.md.",
+          "requirement_id": "JPN-001-V4",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/japanese-speech.test.tsx tests/unit/japanese-source-alignment.test.ts; npx.cmd --no-install playwright test tests/e2e/japanese.spec.ts --project=desktop --reporter=line; node --input-type=module (inline native Chromium Japanese voice probe)",
+          "summary": "Controlled targets, voice absence/errors, cancellation, cleanup and independent card/audio interaction pass. Real local ja-JP Microsoft Ayumi produced start/end events for いち, ひとつ, くに and one full source-derived sentence. This proves native playback operation, not pronunciation quality."
+        },
+        {
+          "checked_at": "2026-11-14T05:31:40.942Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6c368d716781c40a147b6c2341b14a6080e1230ed236c9600126b3c05472dcac",
+          "cwd": "FE",
+          "scope": "Full 97-character JPN-001 catalog, importer, exact source-alignment module, translations, UI/pagination and tests. Sorted path/NUL/bytes/NUL SHA256; paths in docs/reviews/jpn-001-catalog.md.",
+          "requirement_id": "JPN-001-V2",
+          "outcome": "skipped",
+          "procedure": "Generated full 97-record source/translation review queue and 76 example associations in docs/reviews/jpn-001-catalog.md. Captured 36 current 375/768/1440 light/dark S/M/L images and inspected representative mobile L and desktop examples. Visual, keyboard and scoped accessibility checks pass.",
+          "summary": "97 meanings and 68 unique sentence translations remain AI-generated; 353 readings lack linked examples, including 59 bound forms. Human Japanese/Vietnamese review is still pending.",
+          "reason": "No human content-review evidence for the full 97-record dataset has been supplied. User authorization to implement does not prove linguistic review."
+        },
+        {
+          "checked_at": "2026-11-14T05:31:40.942Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6c368d716781c40a147b6c2341b14a6080e1230ed236c9600126b3c05472dcac",
+          "cwd": "FE",
+          "scope": "Full 97-character JPN-001 catalog, importer, exact source-alignment module, translations, UI/pagination and tests. Sorted path/NUL/bytes/NUL SHA256; paths in docs/reviews/jpn-001-catalog.md.",
+          "requirement_id": "JPN-001-V5",
+          "outcome": "skipped",
+          "procedure": "Enumerated installed Japanese browser voices and ran real local Microsoft Ayumi speech on four targets. Each emitted native start and end events.",
+          "summary": "Real speech engine operation passes. No human listening-quality assessment was performed.",
+          "reason": "Requires a person to listen and review On/Kun, okurigana, word and sentence pronunciation and record their findings."
+        },
+        {
+          "checked_at": "2026-11-14T06:03:04.776Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "35952b46be3b873dea9710c5d672183c4fc41786f4a6eea3ae5994d047d832ad",
+          "cwd": "FE",
+          "scope": "UI-only JPN-001 catalog correction. Six UI/style/label/test files in docs/reviews/jpn-001-card-ui.md; sorted path/NUL/bytes/NUL SHA256. All catalog-data hashes match before/after.",
+          "requirement_id": "JPN-001-V6",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --maxWorkers=2; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build; npx.cmd --no-install playwright test tests/e2e/japanese-card-ui.spec.ts tests/e2e/japanese.spec.ts --project=desktop --reporter=line; npx.cmd --no-install playwright test tests/e2e/japanese-card-ui.spec.ts --project=desktop --output=test-results/card-ui-final --reporter=line; npx.cmd --no-install playwright test tests/e2e/japanese.spec.ts --project=desktop --grep \"Japanese reading\" --output=test-results/audio-final --reporter=line",
+          "summary": "PASS 183 FE units, final lint/typecheck/build, combined 29 browser cases, strengthened final eight UI cases and final audio-state case. Captured 80 final UI screenshots including all requested states. Chips meet >=4.5 contrast (existing token pairs 5.15–12.14), targets >=44px, focus visible, ruby >=2 line-height with no preceding-word overlap, all card heights unchanged on opening examples. Catalog data hashes identical. No scope completed status assigned."
+        },
+        {
+          "checked_at": "2026-11-14T06:29:17.611Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c9710b5aaa770b68ec4ee56bd761c4ac101b38e63d28df73a26a5b8c75120166",
+          "cwd": "FE",
+          "scope": "Approved JPN-001 first-load voice-discovery correction; sorted path/NUL/bytes/NUL SHA256, paths and limits in docs/reviews/jpn-001-voice-loading.md.",
+          "requirement_id": "JPN-001-V4",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/japanese-speech.test.tsx; npm.cmd test -- --maxWorkers=2; npm.cmd run lint; npm.cmd run typecheck; npx.cmd --no-install playwright test tests/e2e/japanese.spec.ts --project=desktop --grep \"Japanese reading\" --output=test-results/voice-loading --reporter=line; npm.cmd run build",
+          "summary": "PASS 6 focused tests, 186 full FE units, lint/typecheck/build and 1 browser journey. Delayed discovery/loading, voiceschanged/polling, latest-request playback, timeout, cancellation/hidden/unmount cleanup and exact kana verified. No human pronunciation quality or physical-device claim."
+        },
+        {
+          "requirement_id": "JPN-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-14T06:32:52.471Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "procedure": "User review confirmation in conversation on 2026-11-14 after explicit question about JPN-001 content and Japanese pronunciation quality.",
+          "summary": "User stated “tôi đã ktra rồi” in response to the remaining content/listening review gate and request to continue. Records user acceptance; no additional agent listening or source-data review_status changes claimed.",
+          "cwd": ".",
+          "scope": "User acceptance of existing JPN-001 catalog/translation and Japanese listening review; data file contents SHA256 sorted path/NUL/bytes/NUL.",
+          "diff_fingerprint": "6801c49e78b4425d85a18baf8e6452c04650551de66a4b5156d2b9629f4c6418"
+        },
+        {
+          "requirement_id": "JPN-001-V5",
+          "outcome": "pass",
+          "checked_at": "2026-11-14T06:32:52.472Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "procedure": "User review confirmation in conversation on 2026-11-14 after explicit question about JPN-001 content and Japanese pronunciation quality.",
+          "summary": "User stated “tôi đã ktra rồi” in response to the remaining content/listening review gate and request to continue. Records user acceptance; no additional agent listening or source-data review_status changes claimed.",
+          "cwd": ".",
+          "scope": "User acceptance of existing JPN-001 catalog/translation and Japanese listening review; data file contents SHA256 sorted path/NUL/bytes/NUL.",
+          "diff_fingerprint": "6801c49e78b4425d85a18baf8e6452c04650551de66a4b5156d2b9629f4c6418"
         }
       ],
       "existing_implementation": [],
@@ -6209,7 +6427,7 @@
       "name": "Japanese On and Kun study table",
       "description": "Planned Japanese N5 learning scope defined in docs/japanese-n5-plan.md. Implement one scope at a time; planning does not claim product completion.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "JPN-001"
       ],
@@ -6225,6 +6443,10 @@
         {
           "id": "JPN-002-AC3",
           "description": "Adapt to mobile labeled rows, wrap long content, and support keyboard, interface locales, S/M/L text and light/dark without horizontal overflow."
+        },
+        {
+          "id": "JPN-002-AC4",
+          "description": "Provide Japanese audio controls alongside On/Kun readings, example vocabulary and sentences in study rows. Reuse shared playback behavior, stop prior audio and clean up when leaving or closing views, and support accessible keyboard/touch and localized unavailable/error feedback."
         }
       ],
       "verification_requirements": [
@@ -6249,9 +6471,101 @@
             "JPN-002-AC2",
             "JPN-002-AC3"
           ]
+        },
+        {
+          "id": "JPN-002-V4",
+          "description": "Controlled Japanese audio tests for exact reading/example targets, On/Kun normalization, missing voices, interruption/cleanup, independent controls and accessible interaction as specified in docs/japanese-n5-plan.md.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-002-AC4"
+          ]
+        },
+        {
+          "id": "JPN-002-V5",
+          "description": "Real listening review of Japanese On/Kun/okurigana, example words and sentences; record tested voice/provider, devices, unavailable voices and limits honestly.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "JPN-002-AC4"
+          ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-14T06:47:37.730Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "10e93efc9dcf506877222f6a3e956283bbeaf6572343499e4c81b9e151177962",
+          "cwd": "FE",
+          "scope": "JPN-002 existing-route study table. Sorted path/NUL/bytes/NUL SHA256 for ten product/test files listed in docs/reviews/jpn-002-study-table.md. No catalog/source/dependency/backend changes.",
+          "requirement_id": "JPN-002-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/japanese-study.test.tsx tests/unit/japanese-catalog.test.ts tests/unit/japanese-speech.test.tsx; npm.cmd test -- --maxWorkers=2; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build; npx.cmd --no-install playwright test tests/e2e/japanese-study.spec.ts tests/e2e/japanese.spec.ts --project=desktop --output=test-results/study-final --reporter=line; npx.cmd --no-install playwright test tests/e2e/japanese-study.spec.ts --project=desktop --output=test-results/study-final-ui --reporter=line; node tests/performance/japanese-study-render.mjs",
+          "summary": "PASS 11 initial focused tests,188 full FE units,final2 component tests,lint/typecheck/normal build,43 combined browser cases,8 catalog UI regressions,2 strengthened audio/account cases and final23 study cases. 300-record Chromium fixture renders10 rows per page across30 pages. Local dev initial219.8ms, median update54.3ms,p9573.4ms; concurrent checks/no production SLA. Details and errors corrected in review report."
+        },
+        {
+          "checked_at": "2026-11-14T06:47:37.730Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "10e93efc9dcf506877222f6a3e956283bbeaf6572343499e4c81b9e151177962",
+          "cwd": "FE",
+          "scope": "JPN-002 existing-route study table. Sorted path/NUL/bytes/NUL SHA256 for ten product/test files listed in docs/reviews/jpn-002-study-table.md. No catalog/source/dependency/backend changes.",
+          "requirement_id": "JPN-002-V2",
+          "outcome": "pass",
+          "procedure": "Captured54 study screenshots across375/768/1440,light/dark,S/M/L. Inspected desktop light/dark,tablet dark,mobile L and final desktop after scroll-offset correction. Automated scoped axe,keyboard focus,44px targets,ruby line-height,no overflow. Reuse unchanged JPN-001 catalog and user-accepted source/content review.",
+          "summary": "Agent visual review and browser matrix pass; source/license/content coverage unchanged. Physical touch/screen readers/non-Chromium and user acceptance of this new screen remain unverified. See docs/reviews/jpn-002-study-table.md."
+        },
+        {
+          "checked_at": "2026-11-14T06:47:37.730Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "10e93efc9dcf506877222f6a3e956283bbeaf6572343499e4c81b9e151177962",
+          "cwd": "FE",
+          "scope": "JPN-002 existing-route study table. Sorted path/NUL/bytes/NUL SHA256 for ten product/test files listed in docs/reviews/jpn-002-study-table.md. No catalog/source/dependency/backend changes.",
+          "requirement_id": "JPN-002-V4",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/japanese-study.test.tsx tests/unit/japanese-speech.test.tsx; npx.cmd --no-install playwright test tests/e2e/japanese-study.spec.ts --project=desktop --output=test-results/study-final-ui --reporter=line",
+          "summary": "Exact normalized On/Kun,linked word and sentence targets,independent controls,retained selection and cancellation on view/page changes pass. Reused hook tests missing voice,delayed discovery,replacement/hidden/unmount cleanup and provider failures."
+        },
+        {
+          "checked_at": "2026-11-14T06:47:37.730Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "10e93efc9dcf506877222f6a3e956283bbeaf6572343499e4c81b9e151177962",
+          "cwd": "FE",
+          "scope": "JPN-002 existing-route study table. Sorted path/NUL/bytes/NUL SHA256 for ten product/test files listed in docs/reviews/jpn-002-study-table.md. No catalog/source/dependency/backend changes.",
+          "requirement_id": "JPN-002-V5",
+          "outcome": "skipped",
+          "procedure": "No new human listening assessment of the study-table UI was performed. Shared provider and source targets are unchanged from user-accepted JPN-001.",
+          "summary": "Controlled browser playback logic passes; JPN-002 human listening review and user confirmation pending.",
+          "reason": "Needs user listening review of new study controls; mocked playback is not pronunciation-quality evidence."
+        },
+        {
+          "checked_at": "2026-11-14T06:54:00.237Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "10e93efc9dcf506877222f6a3e956283bbeaf6572343499e4c81b9e151177962",
+          "cwd": "FE",
+          "scope": "JPN-002 existing-route study table. Sorted path/NUL/bytes/NUL SHA256 for ten product/test files listed in docs/reviews/jpn-002-study-table.md. No catalog/source/dependency/backend changes.",
+          "requirement_id": "JPN-002-V5",
+          "outcome": "pass",
+          "procedure": "User stated “tôi đã ktra rồi” immediately after the JPN-002 delivery requested visual and listening acceptance.",
+          "summary": "Recorded user acceptance of the new study table and listening controls. Provider remains browser Japanese speech synthesis. User did not specify device, OS, browser voice name or missing-voice scenarios; no additional device coverage or agent pronunciation assessment claimed."
+        },
+        {
+          "checked_at": "2026-11-14T06:54:00.237Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "10e93efc9dcf506877222f6a3e956283bbeaf6572343499e4c81b9e151177962",
+          "cwd": "FE",
+          "scope": "JPN-002 existing-route study table. Sorted path/NUL/bytes/NUL SHA256 for ten product/test files listed in docs/reviews/jpn-002-study-table.md. No catalog/source/dependency/backend changes.",
+          "requirement_id": "JPN-002-V2",
+          "outcome": "pass",
+          "procedure": "User confirmed checking JPN-002 after receiving the implementation report and54 screenshots; existing agent screenshot/accessibility checks retained.",
+          "summary": "User visual/listening acceptance recorded. Product/test fingerprint matches the prior passing automated verification. Physical-device/screen-reader/non-Chromium coverage remains unclaimed."
+        }
+      ],
       "existing_implementation": [],
       "blocked_reason": null
     },
@@ -6260,7 +6574,7 @@
       "name": "Japanese Kanji typing shooter review",
       "description": "Planned Japanese N5 learning scope defined in docs/japanese-n5-plan.md. Implement one scope at a time; planning does not claim product completion.",
       "priority": "P1",
-      "status": "pending",
+      "status": "in_progress",
       "dependencies": [
         "JPN-002"
       ],
@@ -6284,6 +6598,10 @@
         {
           "id": "JPN-003-AC5",
           "description": "Reuse existing green tokens and accessible controls with responsive light/dark layouts, maintained focus, clear states and no horizontal overflow."
+        },
+        {
+          "id": "JPN-003-AC6",
+          "description": "Provide Japanese playback for readings and examples in answer feedback and post-round review, hiding answer audio before submission. Stop audio on target changes and exit; preserve scoring and independent selection behavior."
         }
       ],
       "verification_requirements": [
@@ -6312,9 +6630,77 @@
             "JPN-003-AC4",
             "JPN-003-AC5"
           ]
+        },
+        {
+          "id": "JPN-003-V4",
+          "description": "Controlled Japanese audio tests for exact reading/example targets, On/Kun normalization, missing voices, interruption/cleanup, independent controls and accessible interaction as specified in docs/japanese-n5-plan.md.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-003-AC6"
+          ]
+        },
+        {
+          "id": "JPN-003-V5",
+          "description": "Real listening review of Japanese On/Kun/okurigana, example words and sentences; record tested voice/provider, devices, unavailable voices and limits honestly.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "JPN-003-AC6"
+          ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-14T07:24:30.650Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "e4901b4f1b6ce912830b2668a1f81071a8caa21e8da50397a06ba89c0c17b770",
+          "cwd": "FE",
+          "scope": "JPN-003 existing-route typing shooter with results/direct retyping/retry-only pool. Eight product/test files listed in docs/reviews/jpn-003-typing-game.md; sorted path/NUL/bytes/NUL SHA256. Catalog data unchanged.",
+          "requirement_id": "JPN-003-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/japanese-typing-game.test.ts tests/unit/japanese-typing-game-ui.test.tsx; npm.cmd test -- --maxWorkers=2; npm.cmd test -- --run tests/unit/japanese-typing-game.test.ts tests/unit/japanese-typing-game-ui.test.tsx tests/unit/japanese-study.test.tsx; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build; npx.cmd --no-install playwright test tests/e2e/japanese-game.spec.ts tests/e2e/japanese-study.spec.ts tests/e2e/japanese.spec.ts tests/e2e/japanese-card-ui.spec.ts --project=desktop --output=test-results/japanese-final --reporter=line; npx.cmd --no-install playwright test tests/e2e/japanese-game.spec.ts --project=desktop --grep \"375 light M|375 dark L|768 light M|1440 dark M|timeout|feedback/review|short mobile\" --output=test-results/game-focus-final --reporter=line",
+          "summary": "PASS195 FE units,final9 focused units,lint/typecheck/normal build,78 combined browser journeys and final7 strengthened focus/audio/timer/motion checks.190 target pool,alternate kana/romaji,source-bound exclusions,IME/duplicate guards,hidden pause,timer,restart,exit,distinct missed outcomes,direct retyping and immutable original score verified. No dependency/backend/data changes."
+        },
+        {
+          "checked_at": "2026-11-14T07:24:30.650Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "e4901b4f1b6ce912830b2668a1f81071a8caa21e8da50397a06ba89c0c17b770",
+          "cwd": "FE",
+          "scope": "JPN-003 existing-route typing shooter with results/direct retyping/retry-only pool. Eight product/test files listed in docs/reviews/jpn-003-typing-game.md; sorted path/NUL/bytes/NUL SHA256. Catalog data unchanged.",
+          "requirement_id": "JPN-003-V2",
+          "outcome": "pass",
+          "procedure": "Captured108 matrix images plus short-mobile correct hit; inspected desktop/tablet/mobile including L light/dark review, then shortened sentence control labels and checked exit-focus restoration. All375/768/1440 light/dark S/M/L paths and coverage in report; source/data SHA256 unchanged from prior accepted JPN-001 report.",
+          "summary": "Agent visual and controlled accessibility review pass: no overflow,44px controls,visible focus/scoped axe,static reduced-motion variant and generous ruby spacing. Human acceptance of this screen and new documented romaji convention remains pending; no physical-device/screen-reader claim."
+        },
+        {
+          "checked_at": "2026-11-14T07:24:30.650Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "e4901b4f1b6ce912830b2668a1f81071a8caa21e8da50397a06ba89c0c17b770",
+          "cwd": "FE",
+          "scope": "JPN-003 existing-route typing shooter with results/direct retyping/retry-only pool. Eight product/test files listed in docs/reviews/jpn-003-typing-game.md; sorted path/NUL/bytes/NUL SHA256. Catalog data unchanged.",
+          "requirement_id": "JPN-003-V4",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/japanese-typing-game.test.ts tests/unit/japanese-typing-game-ui.test.tsx; npx.cmd --no-install playwright test tests/e2e/japanese-game.spec.ts tests/e2e/japanese-study.spec.ts tests/e2e/japanese.spec.ts tests/e2e/japanese-card-ui.spec.ts --project=desktop --output=test-results/japanese-final --reporter=line; npx.cmd --no-install playwright test tests/e2e/japanese-game.spec.ts --project=desktop --grep \"375 light M|375 dark L|768 light M|1440 dark M|timeout|feedback/review|short mobile\" --output=test-results/game-focus-final --reporter=line",
+          "summary": "Controlled game browser audio checks pass for hidden-before-answer controls,exact kana/word/sentence targets,independent score,active state,provider errors/missing Japanese voice,stop on continuation/exit and unchanged selection. Existing Japanese speech hook reused with prior cancellation/loading tests."
+        },
+        {
+          "checked_at": "2026-11-14T07:24:30.650Z",
+          "revision": "b49c85665c73b8e8b98211b5bdf15bad1f3ab45c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "e4901b4f1b6ce912830b2668a1f81071a8caa21e8da50397a06ba89c0c17b770",
+          "cwd": "FE",
+          "scope": "JPN-003 existing-route typing shooter with results/direct retyping/retry-only pool. Eight product/test files listed in docs/reviews/jpn-003-typing-game.md; sorted path/NUL/bytes/NUL SHA256. Catalog data unchanged.",
+          "requirement_id": "JPN-003-V5",
+          "outcome": "skipped",
+          "procedure": "No new human listening-quality review of game feedback/post-round audio was performed. Uses the existing browser Japanese voice provider and source text.",
+          "summary": "Playback logic verified with controlled mocks; user needs to listen to new game/review controls before completion.",
+          "reason": "Real pronunciation quality and user visual/listening acceptance remain pending. Device/exact voice not newly assessed."
+        }
+      ],
       "existing_implementation": [],
       "blocked_reason": null
     }

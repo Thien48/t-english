@@ -21,6 +21,10 @@ Object.assign(environment, {
 let child;
 const profileServer = createServer((request, response) => {
   if (request.method === "GET" && request.url === "/api/v1/me") {
+    if (/(?:^|;\s*)e2e_backend_down=true(?:;|$)/.test(request.headers.cookie ?? "")) {
+      request.socket.destroy();
+      return;
+    }
     if (request.headers.host !== "127.0.0.1:3101"
       || Object.keys(request.headers).some(name => /^(?:x-user-id|x-user-role|authorization)$/i.test(name))) {
       response.writeHead(400, { "Cache-Control": "no-store" });
