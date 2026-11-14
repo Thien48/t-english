@@ -57,7 +57,7 @@ Initial test typecheck used an unsupported Testing Library option and first brow
 - Node v24.19.0, win32 10.0.19045, Intel(R) Core(TM) i3-10100F CPU @ 3.60GHz, 8 logical CPUs.
 - Chromium 156.0.8078.4, 1440×1000, reduced motion.
 - Initial commit + two frames 219.8ms; page update median 54.3ms; p95 73.4ms.
-- Last measurement ran alongside local lint/browser build work; this is an observed local development result, not a production/device SLA. Raw [JSON](../../FE/test-results/study-performance/result.json).
+- Last measurement ran alongside local lint/browser build work; this is an observed local development result, not a production/device SLA. Raw JSON (captured in the recorded Playwright run; temporary artifact no longer retained).
 
 ## Visual and accessibility review
 
@@ -71,111 +71,111 @@ Physical touch devices, screen readers, non-Chromium browsers, fresh human pronu
 
 ### 375px · light · S
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-light-S-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-light-S-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-light-S-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 375px · light · M
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-light-M-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-light-M-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-light-M-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 375px · light · L
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-light-L-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-light-L-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-light-L-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 375px · dark · S
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-dark-S-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-dark-S-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-dark-S-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 375px · dark · M
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-dark-M-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-dark-M-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-dark-M-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 375px · dark · L
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-dark-L-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-dark-L-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-375-dark-L-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 768px · light · S
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-light-S-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-light-S-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-light-S-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 768px · light · M
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-light-M-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-light-M-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-light-M-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 768px · light · L
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-light-L-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-light-L-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-light-L-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 768px · dark · S
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-dark-S-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-dark-S-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-dark-S-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 768px · dark · M
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-dark-M-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-dark-M-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-dark-M-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 768px · dark · L
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-dark-L-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-dark-L-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-768-dark-L-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 1440px · light · S
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-light-S-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-light-S-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-light-S-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 1440px · light · M
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-light-M-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-light-M-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-light-M-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 1440px · light · L
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-light-L-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-light-L-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-light-L-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 1440px · dark · S
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-dark-S-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-dark-S-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-dark-S-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 1440px · dark · M
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-dark-M-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-dark-M-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-dark-M-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 ### 1440px · dark · L
 
-- [table](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-dark-L-desktop/table.png)
-- [selected-examples](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-dark-L-desktop/selected-examples.png)
-- [empty](../../FE/test-results/study-final-ui/japanese-study-Study-table-1440-dark-L-desktop/empty.png)
+- table (captured in the recorded Playwright run; temporary artifact no longer retained)
+- selected-examples (captured in the recorded Playwright run; temporary artifact no longer retained)
+- empty (captured in the recorded Playwright run; temporary artifact no longer retained)
 
 
 ## User acceptance — 2026-11-14

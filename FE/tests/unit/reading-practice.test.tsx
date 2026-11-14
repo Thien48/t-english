@@ -56,6 +56,9 @@ describe("reading practice", () => {
     expect(screen.getByText("View summary")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Spanish UI" }));
     expect(screen.getByText("Ver traducción de referencia")).toBeInTheDocument();
+    const summary = screen.getByText("llega").closest("details")?.querySelector("summary");
+    expect(summary).toBeTruthy();
+    await user.click(summary!);
     expect(screen.getByText("llega")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Volver a las lecturas" }));
     await user.click(screen.getByRole("button", { name: /Empezar a leer: A different/ }));

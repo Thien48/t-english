@@ -1,6 +1,7 @@
 # Frontend
 FE/node_modules/
 FE/.next/
+FE/.next-e2e/
 FE/out/
 FE/*.tsbuildinfo
 FE/coverage/
@@ -21,6 +22,8 @@ BE/target/
 .vscode/
 .DS_Store
 Thumbs.db
+docs/reviews
+tmp/pdfs
 
 # Next.js generated declarations
 FE/next-env.d.ts

@@ -42,9 +42,9 @@ describe("ProfileForm", () => {
     await user.click(screen.getByRole("button", { name: "Lưu tùy chọn" }));
 
     await screen.findByRole("status");
-    expect(fetchMock).toHaveBeenNthCalledWith(1, "/api/v1/auth/csrf", {
+    expect(fetchMock).toHaveBeenNthCalledWith(1, "/api/v1/auth/csrf", expect.objectContaining({
       credentials: "same-origin", cache: "no-store",
-    });
+    }));
     expect(fetchMock).toHaveBeenNthCalledWith(2, "/api/v1/me", expect.objectContaining({
       method: "PATCH", credentials: "same-origin", cache: "no-store",
       headers: expect.objectContaining({ "X-XSRF-TOKEN": "csrf-value" }),

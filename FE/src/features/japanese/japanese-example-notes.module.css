@@ -1,0 +1,1 @@
+.notes { display: grid; gap: 4px; margin-block: 8px; font-size: max(.75rem, calc(var(--text-sm) + var(--font-size-offset, 0px))); line-height: 1.7; color: var(--muted); overflow-wrap: anywhere; }

@@ -15,7 +15,7 @@ export function authoredWord(term: string, lesson: ReadingLesson): DictionaryEnt
   return { term: item.word, ipa: phonetics[key] ?? "", meaningEn: item.meaning.en, meaningVi: item.meaning.vi, meaningEs: item.meaning.es, example: example.slice(0, 600), sourceTitle: lesson.title, sourceUrl: "", licenseName: "", licenseUrl: "", translationSource: "authored", partial: false, searchedTerm: key, resolvedTerm: key, exampleTranslation: "" };
 }
 export type ReadingPart = { text: string; word?: string };
-export function readingParts(paragraph: string, words: readonly string[]): ReadingPart[] {
+export function readingParts(paragraph: string, words: readonly string[], seen = new Set<string>()): ReadingPart[] {
   const sorted = [...new Set(words)].sort((a, b) => b.length - a.length);
   if (!sorted.length) return [{ text: paragraph }];
   const escaped = sorted.map(word => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
@@ -23,7 +23,9 @@ export function readingParts(paragraph: string, words: readonly string[]): Readi
   const parts: ReadingPart[] = []; let position = 0;
   for (const match of paragraph.matchAll(expression)) {
     if (match.index > position) parts.push({ text: paragraph.slice(position, match.index) });
-    parts.push({ text: match[0], word: match[0] }); position = match.index + match[0].length;
+    const key = normalizeTerm(match[0]);
+    parts.push({ text: match[0], ...(seen.has(key) ? {} : { word: match[0] }) });
+    seen.add(key); position = match.index + match[0].length;
   }
   if (position < paragraph.length) parts.push({ text: paragraph.slice(position) });
   return parts;

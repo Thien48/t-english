@@ -1,0 +1,45 @@
+{
+  "source": {
+    "name": "Riki JLPT",
+    "title": "Khóa học Online N5 – Kanji"
+  },
+  "examples": [
+    {
+      "kanji": "時",
+      "kind": "On",
+      "reading": "ジ",
+      "verified": false,
+      "sourceFile": "Bai6.pdf",
+      "sourcePage": 1,
+      "items": [
+        {
+          "word": "何時",
+          "reading": "なんじ",
+          "meaningVi": "Mấy giờ",
+          "sentences": [
+            "おねえさんは何時から何時まではたらきますか。",
+            "九時から五時までです。"
+          ]
+        }
+      ]
+    },
+    {
+      "kanji": "間",
+      "kind": "On",
+      "reading": "カン",
+      "verified": false,
+      "sourceFile": "Bai6.pdf",
+      "sourcePage": 2,
+      "items": [
+        {
+          "word": "時間",
+          "reading": "じかん",
+          "meaningVi": "Thời gian",
+          "sentences": [
+            "わたしは毎日２時間えいごを勉強します。"
+          ]
+        }
+      ]
+    }
+  ]
+}

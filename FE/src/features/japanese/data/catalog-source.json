@@ -213,6 +213,24 @@
           "translation": "Trong hai cái này, cái nào đắt hơn?",
           "review_status": "source",
           "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "On",
+          "reading": "ニ",
+          "word": "二",
+          "wordReading": "に",
+          "dictionaryId": 1461140,
+          "sentence": "二、三デメリットがありますね。",
+          "furigana": "{二|に}、{三|さん}デメリットがありますね。",
+          "kana": "に、さんデメリットがありますね。",
+          "sentenceEn": "There are a few disadvantages to it.",
+          "sentenceId": 123182,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 1,
+          "translation": "Có vài nhược điểm nhỉ.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
         }
       ],
       "meaningVi": "hai",
@@ -253,6 +271,24 @@
           "targetStart": 4,
           "targetEnd": 6,
           "translation": "Cho tôi ba cốc cà phê.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "On",
+          "reading": "サン",
+          "word": "三",
+          "wordReading": "さん",
+          "dictionaryId": 1579350,
+          "sentence": "二、三デメリットがありますね。",
+          "furigana": "{二|に}、{三|さん}デメリットがありますね。",
+          "kana": "に、さんデメリットがありますね。",
+          "sentenceEn": "There are a few disadvantages to it.",
+          "sentenceId": 123182,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 2,
+          "targetEnd": 3,
+          "translation": "Có vài nhược điểm nhỉ.",
           "review_status": "source",
           "translation_review_status": "ai-generated"
         }
@@ -355,6 +391,24 @@
           "translation": "Trong chiếc hộp này có năm quả táo.",
           "review_status": "source",
           "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "On",
+          "reading": "ゴ",
+          "word": "五",
+          "wordReading": "ご",
+          "dictionaryId": 1268060,
+          "sentence": "どこかは今五時だろう。",
+          "furigana": "どこかは{今|いま}{五|ご}{時|じ}だろう。",
+          "kana": "どこかはいまごじだろう。",
+          "sentenceEn": "It's five o'clock somewhere now.",
+          "sentenceId": 201024,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 5,
+          "targetEnd": 6,
+          "translation": "Ở đâu đó bây giờ hẳn là năm giờ.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
         }
       ],
       "meaningVi": "năm",
@@ -380,7 +434,26 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 2,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "ロク",
+          "word": "六",
+          "wordReading": "ろく",
+          "dictionaryId": 1585310,
+          "sentence": "もうすぐ六時です。",
+          "furigana": "もうすぐ{六|ろく}{時|じ}です。",
+          "kana": "もうすぐろくじです。",
+          "sentenceEn": "It's nearly six o'clock.",
+          "sentenceId": 519112,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 4,
+          "targetEnd": 5,
+          "translation": "Sắp sáu giờ rồi.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "sáu",
       "review_status": "ai-generated"
     },
@@ -445,6 +518,24 @@
           "translation": "Ở đó có tám viên sỏi.",
           "review_status": "source",
           "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "On",
+          "reading": "ハチ",
+          "word": "八",
+          "wordReading": "はち",
+          "dictionaryId": 1583090,
+          "sentence": "それは八時から十時の間に起こった。",
+          "furigana": "それは{八|はち}{時|じ}から{十|じゅう}{時|とき}の{間|ま}に{起|お}こった。",
+          "kana": "それははちじからじゅうときのまにおこった。",
+          "sentenceEn": "It happened between eight and ten.",
+          "sentenceId": 204945,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 3,
+          "targetEnd": 4,
+          "translation": "Chuyện đó xảy ra trong khoảng từ tám đến mười giờ.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
         }
       ],
       "meaningVi": "tám",
@@ -468,7 +559,26 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 2,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "キュウ",
+          "word": "九",
+          "wordReading": "きゅう",
+          "dictionaryId": 1578150,
+          "sentence": "九ページを開きなさい。",
+          "furigana": "{九|きゅう}ページを{開|ひら}きなさい。",
+          "kana": "きゅうページをひらきなさい。",
+          "sentenceEn": "Open your book to page nine.",
+          "sentenceId": 179548,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 1,
+          "translation": "Hãy mở sách đến trang chín.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "chín",
       "review_status": "ai-generated"
     },
@@ -492,7 +602,26 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 2,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "ジュウ",
+          "word": "十",
+          "wordReading": "じゅう",
+          "dictionaryId": 1579840,
+          "sentence": "その会は十時に終わった。",
+          "furigana": "その{会|かい}は{十|じゅう}{時|じ}に{終|お}わった。",
+          "kana": "そのかいはじゅうじにおわった。",
+          "sentenceEn": "The party ended at ten o'clock.",
+          "sentenceId": 211902,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 4,
+          "targetEnd": 5,
+          "translation": "Buổi tiệc kết thúc lúc mười giờ.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "mười",
       "review_status": "ai-generated"
     },
@@ -513,7 +642,26 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 3,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "ヒャク",
+          "word": "百",
+          "wordReading": "ひゃく",
+          "dictionaryId": 1488000,
+          "sentence": "百年後にはみな同じになる。",
+          "furigana": "{百|ひゃく}{年|ねん}{後|ご}にはみな{同|おな}じになる。",
+          "kana": "ひゃくねんごにはみなおなじになる。",
+          "sentenceEn": "It will be all the same a hundred years hence.",
+          "sentenceId": 85413,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 1,
+          "translation": "Một trăm năm nữa thì tất cả cũng như nhau.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "trăm",
       "review_status": "ai-generated"
     },
@@ -533,7 +681,26 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 3,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "セン",
+          "word": "千",
+          "wordReading": "せん",
+          "dictionaryId": 1388740,
+          "sentence": "千人もの人がそこにいた。",
+          "furigana": "{千|せん}{人|にん}もの{人|ひと}がそこにいた。",
+          "kana": "せんにんものひとがそこにいた。",
+          "sentenceEn": "As many as a thousand people were there.",
+          "sentenceId": 141432,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 1,
+          "translation": "Có tới một nghìn người ở đó.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "nghìn",
       "review_status": "ai-generated"
     },
@@ -555,7 +722,26 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 3,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "マン",
+          "word": "万",
+          "wordReading": "まん",
+          "dictionaryId": 1584460,
+          "sentence": "一千万円くらいかな？",
+          "furigana": "{一|いっ}{千|せん}{万|まん}{円|えん}くらいかな？",
+          "kana": "いっせんまんえんくらいかな？",
+          "sentenceEn": "Is it about ten million yen?",
+          "sentenceId": 190376,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 2,
+          "targetEnd": 3,
+          "translation": "Khoảng mười triệu yên phải không?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "vạn; mười nghìn",
       "review_status": "ai-generated"
     },
@@ -581,7 +767,26 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 3,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "エン",
+          "word": "円",
+          "wordReading": "えん",
+          "dictionaryId": 1175570,
+          "sentence": "私はそのレコードを買うのに３０００円かかった。",
+          "furigana": "{私|わたし}はそのレコードを{買|か}うのに３０００{円|えん}かかった。",
+          "kana": "わたしはそのレコードをかうのに３０００えんかかった。",
+          "sentenceEn": "It cost me 3,000 yen to buy the record.",
+          "sentenceId": 160305,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 17,
+          "targetEnd": 18,
+          "translation": "Tôi đã tốn 3.000 yên để mua đĩa nhạc đó.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "yên; hình tròn",
       "review_status": "ai-generated"
     },
@@ -878,7 +1083,26 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 5,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "つち",
+          "word": "土",
+          "wordReading": "つち",
+          "dictionaryId": 1445270,
+          "sentence": "種の上に少し土をかぶせなさい。",
+          "furigana": "{種|たね}の{上|うえ}に{少|すこ}し{土|つち}をかぶせなさい。",
+          "kana": "たねのうえにすこしつちをかぶせなさい。",
+          "sentenceEn": "Cover the seeds with a little earth.",
+          "sentenceId": 148478,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 6,
+          "targetEnd": 7,
+          "translation": "Hãy phủ một ít đất lên hạt giống.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "đất",
       "review_status": "ai-generated"
     },
@@ -918,7 +1142,26 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 5,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "とき",
+          "word": "時",
+          "wordReading": "とき",
+          "dictionaryId": 1315840,
+          "sentence": "夜はたいていの人が寝る時である。",
+          "furigana": "{夜|よる}はたいていの{人|ひと}が{寝|ね}る{時|とき}である。",
+          "kana": "よるはたいていのひとがねるときである。",
+          "sentenceEn": "Night is when most people go to bed.",
+          "sentenceId": 79711,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 11,
+          "targetEnd": 12,
+          "translation": "Ban đêm là lúc phần lớn mọi người đi ngủ.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "thời gian; giờ",
       "review_status": "ai-generated"
     },
@@ -956,7 +1199,44 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 5,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "わ.ける",
+          "word": "分ける",
+          "wordReading": "わける",
+          "dictionaryId": 1503000,
+          "sentence": "君は夢と現実を分けることができないのか。",
+          "furigana": "{君|きみ}は{夢|ゆめ}と{現実|げんじつ}を{分|わ}けることができないのか。",
+          "kana": "きみはゆめとげんじつをわけることができないのか。",
+          "sentenceEn": "Can't you divorce fantasy from reality?",
+          "sentenceId": 176861,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 7,
+          "targetEnd": 10,
+          "translation": "Cậu không phân biệt được mơ mộng với thực tế sao?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "On",
+          "reading": "ブン",
+          "word": "分",
+          "wordReading": "ぶん",
+          "dictionaryId": 1502860,
+          "sentence": "このビールはアルコール分が５％だ。",
+          "furigana": "このビールはアルコール{分|ぶん}が５％だ。",
+          "kana": "このビールはアルコールぶんが５％だ。",
+          "sentenceEn": "This beer contains 5% alcohol.",
+          "sentenceId": 223288,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 11,
+          "targetEnd": 12,
+          "translation": "Loại bia này có nồng độ cồn 5%.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "phần; phút; hiểu",
       "review_status": "ai-generated"
     },
@@ -996,6 +1276,24 @@
           "targetStart": 0,
           "targetEnd": 1,
           "translation": "Anh ấy có lẽ sẽ đến đây sau nửa giờ.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "なか.ば",
+          "word": "半ば",
+          "wordReading": "なかば",
+          "dictionaryId": 1478780,
+          "sentence": "彼女は４０代半ばで再婚した。",
+          "furigana": "{彼女|かのじょ}は４０{代|だい}{半|なか}ばで{再婚|さいこん}した。",
+          "kana": "かのじょは４０だいなかばでさいこんした。",
+          "sentenceEn": "She married again in her mid-forties.",
+          "sentenceId": 93529,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 6,
+          "targetEnd": 8,
+          "translation": "Cô ấy tái hôn khi khoảng 45 tuổi.",
           "review_status": "source",
           "translation_review_status": "ai-generated"
         }
@@ -1082,7 +1380,44 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 6,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "まえ",
+          "word": "前もって",
+          "wordReading": "まえもって",
+          "dictionaryId": 1603820,
+          "sentence": "私は前もってあなたに知らせる。",
+          "furigana": "{私|わたし}は{前|まえ}もってあなたに{知|し}らせる。",
+          "kana": "わたしはまえもってあなたにしらせる。",
+          "sentenceEn": "I will let you know in advance.",
+          "sentenceId": 155416,
+          "sourcePath": "data/json/vocab/n1.json",
+          "targetStart": 2,
+          "targetEnd": 3,
+          "translation": "Tôi sẽ báo trước cho bạn.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "On",
+          "reading": "ゼン",
+          "word": "前",
+          "wordReading": "ぜん",
+          "dictionaryId": 1392570,
+          "sentence": "前学期は成績がよかった。",
+          "furigana": "{前|ぜん}{学期|がっき}は{成績|せいせき}がよかった。",
+          "kana": "ぜんがっきはせいせきがよかった。",
+          "sentenceEn": "I had a good report last term.",
+          "sentenceId": 140952,
+          "sourcePath": "data/json/vocab/n1.json",
+          "targetStart": 0,
+          "targetEnd": 1,
+          "translation": "Học kỳ trước tôi đạt kết quả tốt.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "phía trước; trước",
       "review_status": "ai-generated"
     },
@@ -1145,6 +1480,24 @@
           "translation": "Sau trời mưa sẽ có trời quang.",
           "review_status": "source",
           "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "のち",
+          "word": "後",
+          "wordReading": "のち",
+          "dictionaryId": 1269330,
+          "sentence": "日記が彼女が後に書いた本の基盤となった。",
+          "furigana": "{日記|にっき}が{彼女|かのじょ}が{後|のち}に{書|か}いた{本|ほん}の{基盤|きばん}となった。",
+          "kana": "にっきがかのじょがのちにかいたほんのきばんとなった。",
+          "sentenceEn": "Her diaries formed the basis of the book she later wrote.",
+          "sentenceId": 122897,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 6,
+          "targetEnd": 7,
+          "translation": "Những cuốn nhật ký là cơ sở cho cuốn sách cô ấy viết sau này.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
         }
       ],
       "meaningVi": "phía sau; sau",
@@ -1187,7 +1540,26 @@
         "sourcePath": "data/json/kanji/n4.json"
       },
       "groupId": 7,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "シュウ",
+          "word": "週",
+          "wordReading": "しゅう",
+          "dictionaryId": 1333450,
+          "sentence": "それはその前の週に買ったものでした。",
+          "furigana": "それはその{前|#1392580}の{週|しゅう}に{買|か}ったものでした。",
+          "kana": "それはその#1392580のしゅうにかったものでした。",
+          "sentenceEn": "I had bought it the week before.",
+          "sentenceId": 205482,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 7,
+          "targetEnd": 8,
+          "translation": "Tôi đã mua nó vào tuần trước đó.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "tuần",
       "review_status": "ai-generated"
     },
@@ -1228,6 +1600,24 @@
           "translation": "Trong tiếng Anh, hoa yuri được gọi là gì?",
           "review_status": "source",
           "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "なに",
+          "word": "何",
+          "wordReading": "なに",
+          "dictionaryId": 1577100,
+          "sentence": "今のアナウンスは何だったのですか。",
+          "furigana": "{今|いま}のアナウンスは{何|なに}だったのですか。",
+          "kana": "いまのアナウンスはなにだったのですか。",
+          "sentenceEn": "What did the announcement just say?",
+          "sentenceId": 172752,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 8,
+          "targetEnd": 9,
+          "translation": "Thông báo vừa rồi nói gì vậy?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
         }
       ],
       "meaningVi": "cái gì",
@@ -1260,7 +1650,26 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 7,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "ライ",
+          "word": "来",
+          "wordReading": "らい",
+          "dictionaryId": 1547710,
+          "sentence": "来年末までで、ここで働き始めてどれくらいの期間になりますか。",
+          "furigana": "{来|らい}{年末|ねんまつ}までで、ここで{働|はたら}き{始|はじ}めてどれくらいの{期間|きかん}になりますか。",
+          "kana": "らいねんまつまでで、ここではたらきはじめてどれくらいのきかんになりますか。",
+          "sentenceEn": "How long will you have been working here by the end of next year?",
+          "sentenceId": 78569,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 0,
+          "targetEnd": 1,
+          "translation": "Tính đến cuối năm sau, bạn sẽ làm việc ở đây được bao lâu?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "đến; sắp tới",
       "review_status": "ai-generated"
     },
@@ -1301,6 +1710,24 @@
           "targetStart": 6,
           "targetEnd": 7,
           "translation": "Xin hãy đi xa hơn một chút nữa.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "On",
+          "reading": "セン",
+          "word": "先だって",
+          "wordReading": "せんだって",
+          "dictionaryId": 1388100,
+          "sentence": "先だって彼にあったときには、彼はとても元気だった。",
+          "furigana": "{先|せん}だって{彼|かれ}にあったときには、{彼|かれ}はとても{元気|げんき}だった。",
+          "kana": "せんだってかれにあったときには、かれはとてもげんきだった。",
+          "sentenceEn": "Last I met him, he was very well.",
+          "sentenceId": 141913,
+          "sourcePath": "data/json/vocab/n1.json",
+          "targetStart": 0,
+          "targetEnd": 1,
+          "translation": "Lần gần đây tôi gặp anh ấy, anh ấy rất khỏe.",
           "review_status": "source",
           "translation_review_status": "ai-generated"
         }
@@ -1377,6 +1804,60 @@
           "translation": "Tôi nghĩ mưa sẽ sớm tạnh.",
           "review_status": "source",
           "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "あ.がり",
+          "word": "上がり",
+          "wordReading": "あがり",
+          "dictionaryId": 1352190,
+          "sentence": "道はなだらかな上がりになっていた。",
+          "furigana": "{道|みち}はなだらかな{上|あ}がりになっていた。",
+          "kana": "みちはなだらかなあがりになっていた。",
+          "sentenceEn": "The road climbed gradually.",
+          "sentenceId": 123585,
+          "sourcePath": "data/json/vocab/n1.json",
+          "targetStart": 7,
+          "targetEnd": 10,
+          "translation": "Con đường dốc lên thoai thoải.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "あ.げる",
+          "word": "読み上げる",
+          "wordReading": "よみあげる",
+          "dictionaryId": 1456260,
+          "sentence": "私は彼らに向かってそれを読み上げる以外に仕方がなかった。",
+          "furigana": "{私|わたし}は{彼|かれ}らに{向|む}かってそれを{読|よ}み{上|あ}げる{以外|いがい}に{仕方|しかた}がなかった。",
+          "kana": "わたしはかれらにむかってそれをよみあげるいがいにしかたがなかった。",
+          "sentenceEn": "I had no choice but to read it out to them.",
+          "sentenceId": 153705,
+          "sourcePath": "data/json/vocab/n1.json",
+          "targetStart": 14,
+          "targetEnd": 17,
+          "translation": "Tôi không còn cách nào khác ngoài việc đọc to nó cho họ nghe.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "のぼ.り",
+          "word": "上り",
+          "wordReading": "のぼり",
+          "dictionaryId": 1352510,
+          "sentence": "道はここからゆるやかな上りだ。",
+          "furigana": "{道|みち}はここからゆるやかな{上|のぼ}りだ。",
+          "kana": "みちはここからゆるやかなのぼりだ。",
+          "sentenceEn": "The road ascends gently here.",
+          "sentenceId": 123593,
+          "sourcePath": "data/json/vocab/n2.json",
+          "targetStart": 11,
+          "targetEnd": 13,
+          "translation": "Từ đây, con đường dốc lên thoai thoải.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
         }
       ],
       "meaningVi": "trên; lên",
@@ -1431,6 +1912,24 @@
           "targetStart": 10,
           "targetEnd": 11,
           "translation": "Cookie đang ở dưới bàn.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "くだ.す",
+          "word": "下す",
+          "wordReading": "くだす",
+          "dictionaryId": 1184320,
+          "sentence": "問題は誰が決定を下すかということだ。",
+          "furigana": "{問題|もんだい}は{誰|だれ}が{決定|けってい}を{下|くだ}すかということだ。",
+          "kana": "もんだいはだれがけっていをくだすかということだ。",
+          "sentenceEn": "The question is who will make the decision.",
+          "sentenceId": 79819,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 8,
+          "targetEnd": 10,
+          "translation": "Vấn đề là ai sẽ đưa ra quyết định.",
           "review_status": "source",
           "translation_review_status": "ai-generated"
         }
@@ -1521,6 +2020,42 @@
           "translation": "Bạn có cỡ lớn hơn không?",
           "review_status": "source",
           "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "On",
+          "reading": "タイ",
+          "word": "大した",
+          "wordReading": "たいした",
+          "dictionaryId": 1412960,
+          "sentence": "彼は大した人物にはなれないわね。",
+          "furigana": "{彼|かれ}は{大|たい}した{人物|じんぶつ}にはなれないわね。",
+          "kana": "かれはたいしたじんぶつにはなれないわね。",
+          "sentenceEn": "He'll never amount to much.",
+          "sentenceId": 102474,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 2,
+          "targetEnd": 3,
+          "translation": "Anh ta sẽ chẳng làm nên trò trống gì đâu.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "On",
+          "reading": "ダイ",
+          "word": "大",
+          "wordReading": "だい",
+          "dictionaryId": 2082450,
+          "sentence": "彼女はハーバード大に入学した。",
+          "furigana": "{彼女|かのじょ}はハーバード{大|だい}に{入学|にゅうがく}した。",
+          "kana": "かのじょはハーバードだいににゅうがくした。",
+          "sentenceEn": "She was accepted at Harvard.",
+          "sentenceId": 91769,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 8,
+          "targetEnd": 9,
+          "translation": "Cô ấy đã được nhận vào Đại học Harvard.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
         }
       ],
       "meaningVi": "lớn",
@@ -1562,6 +2097,24 @@
           "targetStart": 3,
           "targetEnd": 6,
           "translation": "Bạn có cỡ nhỏ hơn không?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "On",
+          "reading": "ショウ",
+          "word": "小",
+          "wordReading": "しょう",
+          "dictionaryId": 2083540,
+          "sentence": "大か、小か。",
+          "furigana": "{大|だい}か、{小|しょう}か。",
+          "kana": "だいか、しょうか。",
+          "sentenceEn": "Large or small?",
+          "sentenceId": 137762,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 3,
+          "targetEnd": 4,
+          "translation": "Cỡ lớn hay cỡ nhỏ?",
           "review_status": "source",
           "translation_review_status": "ai-generated"
         }
@@ -1667,7 +2220,26 @@
         "sourcePath": "data/json/kanji/n4.json"
       },
       "groupId": 9,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "た",
+          "word": "田",
+          "wordReading": "た",
+          "dictionaryId": 1442730,
+          "sentence": "彼女は田んぼの方に進んだ。",
+          "furigana": "{彼女|かのじょ}は{田|た}んぼの{方|ほう}に{進|すす}んだ。",
+          "kana": "かのじょはたんぼのほうにすすんだ。",
+          "sentenceEn": "She made for a rice field.",
+          "sentenceId": 87778,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 3,
+          "targetEnd": 4,
+          "translation": "Cô ấy đi về phía cánh đồng lúa.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "ruộng lúa",
       "review_status": "ai-generated"
     },
@@ -1751,6 +2323,24 @@
           "targetStart": 12,
           "targetEnd": 13,
           "translation": "Anh ấy có tính tình hiền hòa hơn là tốt bụng.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "On",
+          "reading": "ケ",
+          "word": "吐き気",
+          "wordReading": "はきけ",
+          "dictionaryId": 1444120,
+          "sentence": "なんだかめまいと吐き気がします。",
+          "furigana": "なんだかめまいと{吐|は}き{気|け}がします。",
+          "kana": "なんだかめまいとはきけがします。",
+          "sentenceEn": "I feel sort of dizzy and I feel like throwing up.",
+          "sentenceId": 198954,
+          "sourcePath": "data/json/vocab/n2.json",
+          "targetStart": 10,
+          "targetEnd": 11,
+          "translation": "Tôi thấy hơi chóng mặt và buồn nôn.",
           "review_status": "source",
           "translation_review_status": "ai-generated"
         }
@@ -1993,6 +2583,24 @@
           "translation": "Có bất kỳ ai vẫn tốt hơn là không có ai.",
           "review_status": "source",
           "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "On",
+          "reading": "ジン",
+          "word": "人",
+          "wordReading": "じん",
+          "dictionaryId": 1366410,
+          "sentence": "インカ人は信心深い民族だった。",
+          "furigana": "インカ{人|じん}は{信心深|しんじんぶか}い{民族|みんぞく}だった。",
+          "kana": "インカじんはしんじんぶかいみんぞくだった。",
+          "sentenceEn": "The Inca were religious people.",
+          "sentenceId": 228416,
+          "sourcePath": "data/json/vocab/n1.json",
+          "targetStart": 3,
+          "targetEnd": 4,
+          "translation": "Người Inca là một dân tộc sùng đạo.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
         }
       ],
       "meaningVi": "người",
@@ -2144,7 +2752,26 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 11,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "とも",
+          "word": "友",
+          "wordReading": "とも",
+          "dictionaryId": 1539980,
+          "sentence": "まさかの時の友こそ真の友。",
+          "furigana": "まさかの{時|とき}の{友|とも}こそ{真|しん}の{友|とも}。",
+          "kana": "まさかのときのともこそしんのとも。",
+          "sentenceEn": "A friend in need is a friend indeed.",
+          "sentenceId": 195675,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 6,
+          "targetEnd": 7,
+          "translation": "Hoạn nạn mới biết bạn hiền.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "bạn",
       "review_status": "ai-generated"
     },
@@ -2291,7 +2918,26 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 12,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "ゴ",
+          "word": "語",
+          "wordReading": "ご",
+          "dictionaryId": 1270910,
+          "sentence": "メキシコではなに語を話すのですか。",
+          "furigana": "メキシコではなに{語|ご}を{話|はな}すのですか。",
+          "kana": "メキシコではなにごをはなすのですか。",
+          "sentenceEn": "What is the language spoken in Mexico?",
+          "sentenceId": 194658,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 8,
+          "targetEnd": 9,
+          "translation": "Ở Mexico người ta nói ngôn ngữ gì?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "từ; ngôn ngữ",
       "review_status": "ai-generated"
     },
@@ -2358,7 +3004,44 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 13,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "まな.ぶ",
+          "word": "学ぶ",
+          "wordReading": "まなぶ",
+          "dictionaryId": 1206530,
+          "sentence": "いくつになっても学ぶことはある。",
+          "furigana": "いくつになっても{学|まな}ぶことはある。",
+          "kana": "いくつになってもまなぶことはある。",
+          "sentenceEn": "One is never too old to learn.",
+          "sentenceId": 229183,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 8,
+          "targetEnd": 10,
+          "translation": "Dù bao nhiêu tuổi, vẫn có điều để học.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "On",
+          "reading": "ガク",
+          "word": "学",
+          "wordReading": "がく",
+          "dictionaryId": 1955900,
+          "sentence": "彼は非常に学がある。",
+          "furigana": "{彼|かれ}は{非常|ひじょう}に{学|がく}がある。",
+          "kana": "かれはひじょうにがくがある。",
+          "sentenceEn": "He is very learned.",
+          "sentenceId": 100723,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 5,
+          "targetEnd": 6,
+          "translation": "Anh ấy rất uyên bác.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "học; việc học",
       "review_status": "ai-generated"
     },
@@ -2475,6 +3158,42 @@
           "translation": "Từ những quả sồi mọc lên những cây sồi.",
           "review_status": "source",
           "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "なま",
+          "word": "生",
+          "wordReading": "なま",
+          "dictionaryId": 1378450,
+          "sentence": "キャベツは生でも食べられる。",
+          "furigana": "キャベツは{生|なま}でも{食|た}べられる。",
+          "kana": "キャベツはなまでもたべられる。",
+          "sentenceEn": "Cabbage can be eaten raw.",
+          "sentenceId": 225838,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 5,
+          "targetEnd": 6,
+          "translation": "Bắp cải cũng có thể ăn sống.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "On",
+          "reading": "ショウ",
+          "word": "生じる",
+          "wordReading": "しょうじる",
+          "dictionaryId": 1378650,
+          "sentence": "事故は不注意から生じる。",
+          "furigana": "{事故|じこ}は{不注意|ふちゅうい}から{生|しょう}じる。",
+          "kana": "じこはふちゅういからしょうじる。",
+          "sentenceEn": "Accidents arise from carelessness.",
+          "sentenceId": 150815,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 8,
+          "targetEnd": 9,
+          "translation": "Tai nạn xảy ra do bất cẩn.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
         }
       ],
       "meaningVi": "sự sống; sinh ra",
@@ -2501,7 +3220,26 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 13,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "な",
+          "word": "名",
+          "wordReading": "な",
+          "dictionaryId": 1531330,
+          "sentence": "彼女は歌手として名を挙げた。",
+          "furigana": "{彼女|かのじょ}は{歌手|かしゅ}として{名|な}を{挙|あ}げた。",
+          "kana": "かのじょはかしゅとしてなをあげた。",
+          "sentenceEn": "She made a name for herself as a singer.",
+          "sentenceId": 90819,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 8,
+          "targetEnd": 9,
+          "translation": "Cô ấy đã tạo dựng tên tuổi với vai trò ca sĩ.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "tên; danh tiếng",
       "review_status": "ai-generated"
     },
@@ -2702,7 +3440,26 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 15,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "く.う",
+          "word": "食う",
+          "wordReading": "くう",
+          "dictionaryId": 1592100,
+          "sentence": "この事業は金を食う。",
+          "furigana": "この{事業|じぎょう}は{金|かね}を{食|く}う。",
+          "kana": "このじぎょうはかねをくう。",
+          "sentenceEn": "This job eats money.",
+          "sentenceId": 221667,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 7,
+          "targetEnd": 9,
+          "translation": "Dự án này ngốn nhiều tiền.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "ăn; thức ăn",
       "review_status": "ai-generated"
     },
@@ -2778,6 +3535,24 @@
           "targetStart": 4,
           "targetEnd": 6,
           "translation": "Nói và làm là hai việc hoàn toàn khác nhau.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "On",
+          "reading": "ギョウ",
+          "word": "行",
+          "wordReading": "ぎょう",
+          "dictionaryId": 1281690,
+          "sentence": "彼は１０行に１０個の間違いをした。",
+          "furigana": "{彼|かれ}は１０{行|ぎょう}に１０{個|こ}の{間違|まちが}いをした。",
+          "kana": "かれは１０ぎょうに１０このまちがいをした。",
+          "sentenceEn": "He made ten mistakes in as many lines.",
+          "sentenceId": 115318,
+          "sourcePath": "data/json/vocab/n1.json",
+          "targetStart": 4,
+          "targetEnd": 5,
+          "translation": "Anh ấy mắc mười lỗi trong mười dòng.",
           "review_status": "source",
           "translation_review_status": "ai-generated"
         }
@@ -2874,6 +3649,24 @@
           "targetStart": 0,
           "targetEnd": 2,
           "translation": "Xin hãy gõ cửa trước khi vào.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "い.れる",
+          "word": "取り入れる",
+          "wordReading": "とりいれる",
+          "dictionaryId": 1326880,
+          "sentence": "日本人は新しい思想を非常に良く取り入れる。",
+          "furigana": "{日本人|にほんじん}は{新|あたら}しい{思想|しそう}を{非常|ひじょう}に{良|よ}く{取|と}り{入|い}れる。",
+          "kana": "にほんじんはあたらしいしそうをひじょうによくとりいれる。",
+          "sentenceEn": "The Japanese are highly receptive to new ideas.",
+          "sentenceId": 122243,
+          "sourcePath": "data/json/vocab/n2.json",
+          "targetStart": 17,
+          "targetEnd": 20,
+          "translation": "Người Nhật rất cởi mở với những tư tưởng mới.",
           "review_status": "source",
           "translation_review_status": "ai-generated"
         }
@@ -3412,6 +4205,24 @@
           "translation": "Trong hai cái này, cái nào đắt hơn?",
           "review_status": "source",
           "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "たか.める",
+          "word": "高める",
+          "wordReading": "たかめる",
+          "dictionaryId": 1283240,
+          "sentence": "社長は従業員に生産性を高めるように命じた。",
+          "furigana": "{社長|しゃちょう}は{従業員|じゅうぎょういん}に{生産性|せいさんせい}を{高|たか}めるように{命|めい}じた。",
+          "kana": "しゃちょうはじゅうぎょういんにせいさんせいをたかめるようにめいじた。",
+          "sentenceEn": "The president instructed the employees to improve their productivity.",
+          "sentenceId": 149171,
+          "sourcePath": "data/json/vocab/n2.json",
+          "targetStart": 11,
+          "targetEnd": 14,
+          "translation": "Giám đốc đã yêu cầu nhân viên nâng cao năng suất.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
         }
       ],
       "meaningVi": "cao; đắt",
@@ -3542,6 +4353,42 @@
           "targetStart": 3,
           "targetEnd": 6,
           "translation": "Giáo viên thích chiếc xe mới của mình.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "Kun",
+          "reading": "あら.た",
+          "word": "新た",
+          "wordReading": "あらた",
+          "dictionaryId": 1361510,
+          "sentence": "彼女は記憶を新たにするためにその写真を見た。",
+          "furigana": "{彼女|かのじょ}は{記憶|きおく}を{新|あら}たにするためにその{写真|しゃしん}を{見|み}た。",
+          "kana": "かのじょはきおくをあらたにするためにそのしゃしんをみた。",
+          "sentenceEn": "She looked at the picture to refresh her memory.",
+          "sentenceId": 90566,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 6,
+          "targetEnd": 8,
+          "translation": "Cô ấy xem bức ảnh đó để gợi lại ký ức.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        },
+        {
+          "kind": "On",
+          "reading": "シン",
+          "word": "新",
+          "wordReading": "しん",
+          "dictionaryId": 1361480,
+          "sentence": "彼らは新領主を尊敬できなかった。",
+          "furigana": "{彼|かれ}らは{新|しん}{領主|りょうしゅ}を{尊敬|そんけい}できなかった。",
+          "kana": "かれらはしんりょうしゅをそんけいできなかった。",
+          "sentenceEn": "They were not able to respect their new lord.",
+          "sentenceId": 96790,
+          "sourcePath": "data/json/vocab/n1.json",
+          "targetStart": 3,
+          "targetEnd": 4,
+          "translation": "Họ không thể kính trọng lãnh chúa mới của mình.",
           "review_status": "source",
           "translation_review_status": "ai-generated"
         }
@@ -3713,7 +4560,26 @@
         "sourcePath": "data/json/kanji/n5.json"
       },
       "groupId": 19,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "やす.める",
+          "word": "休める",
+          "wordReading": "やすめる",
+          "dictionaryId": 1227570,
+          "sentence": "この仕事がすんだらたっぷり休める。",
+          "furigana": "この{仕事|しごと}がすんだらたっぷり{休|やす}める。",
+          "kana": "このしごとがすんだらたっぷりやすめる。",
+          "sentenceEn": "I can take a good long rest when this work is finished.",
+          "sentenceId": 221845,
+          "sourcePath": "data/json/vocab/n1.json",
+          "targetStart": 13,
+          "targetEnd": 16,
+          "translation": "Xong công việc này, tôi có thể nghỉ ngơi thật thoải mái.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "nghỉ",
       "review_status": "ai-generated"
     },
@@ -3843,9 +4709,29 @@
         "sourcePath": "data/json/kanji/n4.json"
       },
       "groupId": 20,
-      "examples": [],
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "カイ",
+          "word": "会",
+          "wordReading": "かい",
+          "dictionaryId": 1198170,
+          "sentence": "この会の名称はＥ．Ｓ．Ｓ．とする。",
+          "furigana": "この{会|かい}の{名称|めいしょう}はＥ．Ｓ．Ｓ．とする。",
+          "kana": "このかいのめいしょうはＥ．Ｓ．Ｓ．とする。",
+          "sentenceEn": "This association shall be called the E.S.S.",
+          "sentenceId": 222689,
+          "sourcePath": "data/json/vocab/n3.json",
+          "targetStart": 2,
+          "targetEnd": 3,
+          "translation": "Hội này sẽ mang tên E.S.S.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
       "meaningVi": "gặp; cuộc họp",
       "review_status": "ai-generated"
     }
-  ]
+  ],
+  "enrichedAt": "2026-11-14T10:14:33.335Z"
 }

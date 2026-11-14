@@ -1,0 +1,120 @@
+/* PDF-style kanji study sheet: identity | On column | Kun column. Columns stack below 760px. */
+.list { display: grid; gap: var(--space-4); }
+
+.sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(150px, 190px) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "id on kun" "id extras extras" "id toggle toggle";
+  padding: 0 !important;
+  overflow: hidden;
+  min-width: 0;
+}
+.selected { border-color: var(--accent) !important; box-shadow: inset 4px 0 0 var(--accent); }
+
+.identity {
+  grid-area: id;
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  border-right: 1px solid var(--line);
+  background: var(--soft);
+  text-align: center;
+}
+.title { display: grid; justify-items: center; margin: 0; }
+.kanji { font: 500 clamp(56px, calc(60px + var(--font-size-offset, 0px)), 72px)/1.2 "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; color: var(--text); }
+.hanViet { font-size: max(16px, calc(17px + var(--font-size-offset, 0px))); font-weight: 750; letter-spacing: .06em; color: var(--accent); }
+.meaning { margin: 0; font-size: max(14px, calc(15px + var(--font-size-offset, 0px))); line-height: 1.5; color: var(--muted); }
+.meaning strong { color: var(--text); font-weight: 650; }
+
+.select {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.check { width: 26px; height: 26px; display: grid; place-items: center; border: 2px solid var(--muted); border-radius: 50%; color: var(--on-action); background: var(--surface); font-size: .95rem; }
+.selected .check { background: var(--accent); border-color: var(--accent); }
+.select:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -2px; border-radius: 50%; }
+
+.reviewBadge { position: absolute; top: var(--space-3); right: var(--space-3); padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 700; }
+
+.column { grid-area: on; display: flex; flex-direction: column; min-width: 0; padding: var(--space-4); }
+.column[data-sheet-column="kun"] { grid-area: kun; border-left: 1px solid var(--line); }
+.columnHead { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-3); font-size: inherit; font-weight: 600; }
+.on, .kun { display: inline-block; padding: 2px 10px; border-radius: 999px; font: 650 max(13px, calc(13px + var(--font-size-offset, 0px)))/1.8 var(--font-body); }
+.on { color: var(--accent); background: var(--soft); }
+.kun { color: var(--text); background: var(--detail); border: 1px solid var(--line); }
+.readingList { font: 650 max(17px, calc(18px + var(--font-size-offset, 0px)))/1.5 "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
+
+.words { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.words li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 48px; border-bottom: 1px dashed var(--line); }
+.words li:last-child { border-bottom: 0; }
+.word { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-2); min-width: 0; }
+.word ruby { font: 500 max(18px, calc(19px + var(--font-size-offset, 0px)))/2 "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
+.word rt, .special rt, .sentence rt { font-size: .55em; color: var(--muted); }
+.wordMeaning { font-size: max(14px, calc(15px + var(--font-size-offset, 0px))); color: var(--muted); }
+.empty { margin: 0; color: var(--muted); font-size: max(14px, calc(14px + var(--font-size-offset, 0px))); }
+
+.speak {
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.speak:hover, .speak[aria-pressed="true"] { border-color: var(--line); background: var(--soft); }
+.speak:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 1px; }
+
+.example { margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--line); }
+.example > p { margin: 0; }
+.exampleLabel { color: var(--muted); font-size: max(13px, calc(13px + var(--font-size-offset, 0px))); font-weight: 650; text-transform: uppercase; letter-spacing: .05em; }
+.exampleRow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.sentence { margin: 0; font: 400 max(16px, calc(17px + var(--font-size-offset, 0px)))/2.1 "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; overflow-wrap: anywhere; }
+.translation { color: var(--text); font-size: max(14px, calc(15px + var(--font-size-offset, 0px))); line-height: 1.6; }
+.source { display: inline-block; margin-top: 2px; color: var(--muted); font-size: 14px; }
+
+.extras { grid-area: extras; display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); font-size: max(14px, calc(15px + var(--font-size-offset, 0px))); }
+.special { margin: 0; line-height: 2; }
+.special ruby { font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
+.rare summary { min-height: 44px; display: flex; align-items: center; color: var(--muted); cursor: pointer; }
+.rare summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.rare p { margin: 0 0 var(--space-2); color: var(--muted); }
+
+.expand { grid-area: toggle; display: none; }
+
+/* Tablet and below: stack identity, On and Kun so large text never squeezes the columns. */
+@media (max-width: 900px) {
+  .sheet { grid-template-columns: minmax(0, 1fr); grid-template-areas: "id" "on" "kun" "toggle" "extras"; }
+  .identity { grid-template-columns: auto 1fr; justify-items: start; text-align: left; border-right: 0; border-bottom: 1px solid var(--line); padding-left: 56px; padding-right: 56px; }
+  .title { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; align-items: center; gap: var(--space-3); }
+  .meaning { grid-column: 1 / -1; }
+  .column[data-sheet-column="kun"] { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+/* Phones: start collapsed (first word per reading); the expand control shows examples, extra words and rare readings. */
+@media (max-width: 760px) {
+  .expand { display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; width: 100%; border: 0; border-top: 1px solid var(--line); background: var(--surface); color: var(--accent); font: 650 max(14px, calc(15px + var(--font-size-offset, 0px)))/1.4 var(--font-body); cursor: pointer; touch-action: manipulation; }
+  .expand:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
+  .expand svg { transition: transform 140ms ease; }
+  .sheet[data-expanded="true"] .expand svg { transform: rotate(180deg); }
+  .sheet[data-expanded="false"] .words li:nth-child(n + 2), .sheet[data-expanded="false"] .example, .sheet[data-expanded="false"] .extras { display: none; }
+  .sheet[data-expanded="false"] .column { padding-block: var(--space-3); }
+}

@@ -40,7 +40,7 @@ it("has six complete lessons, covers their highlighted IPA entries and preserves
     }
     for (const paragraph of lesson.paragraphs) expect(readingParts(paragraph, lesson.vocabulary.map(word => word.word)).map(part => part.text).join("")).toBe(paragraph);
   }
-  expect(readingParts("shelf shelves Shelf.", ["shelf"]).filter(part => part.word).map(part => part.text)).toEqual(["shelf", "Shelf"]);
+  expect(readingParts("shelf shelves Shelf.", ["shelf"]).filter(part => part.word).map(part => part.text)).toEqual(["shelf"]);
   for (const term of ["", "http://localhost", "one two three four five six", "a".repeat(81), "<script>"]) expect(validTerm(term)).toBe(false);
   expect(validTerm("look for")).toBe(true);
   expect(safeWordSource("javascript:alert(1)")).toBeUndefined(); expect(safeWordSource("https://dictionaryapi.dev.evil.test/")).toBeUndefined();

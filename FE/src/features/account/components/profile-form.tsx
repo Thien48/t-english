@@ -1,10 +1,11 @@
 "use client";
 
+import { apiWrite } from "@/lib/api-client";
 import { AppSelect } from "@/components/app-select";
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "@/i18n/locale-provider";
-import type { AdminProfile, CsrfResponse } from "@/features/auth/types";
+import type { AdminProfile } from "@/features/auth/types";
 
 function trustedAvatarUrl(value: string | null | undefined): string | null {
   if (!value) return null;
@@ -41,22 +42,10 @@ export function ProfileForm({ profile, deletionReauthComplete = false }: {
     if (deletionReauthComplete) window.history.replaceState(null, "", "/home/profile");
   }, [deletionReauthComplete]);
 
-  async function getCsrf(): Promise<CsrfResponse> {
-    const response = await fetch("/api/v1/auth/csrf", { credentials: "same-origin", cache: "no-store" });
-    if (!response.ok) throw new Error("csrf");
-    return response.json() as Promise<CsrfResponse>;
-  }
-
   async function beginDeletion() {
     setDeletionBusy(true); setDeletionFailed(false);
     try {
-      const csrf = await getCsrf();
-      const response = await fetch("/api/v1/me/deletion/reauth", {
-        method: "POST", credentials: "same-origin", cache: "no-store",
-        headers: { Accept: "application/json", [csrf.headerName]: csrf.token },
-      });
-      if (!response.ok) throw new Error("reauth");
-      const body = await response.json() as { authorizationUrl: string };
+      const body = await apiWrite<{ authorizationUrl: string }>("POST", "/api/v1/me/deletion/reauth");
       if (!body.authorizationUrl.startsWith("/oauth2/authorization/google?reauth=deletion")) throw new Error("url");
       window.location.assign(body.authorizationUrl);
     } catch {
@@ -67,12 +56,7 @@ export function ProfileForm({ profile, deletionReauthComplete = false }: {
   async function confirmDeletion() {
     setDeletionBusy(true); setDeletionFailed(false);
     try {
-      const csrf = await getCsrf();
-      const response = await fetch("/api/v1/me", {
-        method: "DELETE", credentials: "same-origin", cache: "no-store",
-        headers: { Accept: "application/json", [csrf.headerName]: csrf.token },
-      });
-      if (!response.ok) throw new Error("delete");
+      await apiWrite("DELETE", "/api/v1/me", undefined, { response: "none" });
       setDeletionComplete(true);
     } catch {
       setDeletionFailed(true);
@@ -85,20 +69,7 @@ export function ProfileForm({ profile, deletionReauthComplete = false }: {
     event.preventDefault();
     setBusy(true); setSaved(false); setFailed(false);
     try {
-      const csrfResponse = await fetch("/api/v1/auth/csrf", {
-        credentials: "same-origin", cache: "no-store",
-      });
-      if (!csrfResponse.ok) throw new Error("csrf");
-      const csrf = await csrfResponse.json() as CsrfResponse;
-      const response = await fetch("/api/v1/me", {
-        method: "PATCH",
-        credentials: "same-origin",
-        cache: "no-store",
-        headers: { Accept: "application/json", "Content-Type": "application/json", [csrf.headerName]: csrf.token },
-        body: JSON.stringify({ preferredLanguage: language, timezone: timezone || null }),
-      });
-      if (!response.ok) throw new Error("profile");
-      const updated = await response.json() as AdminProfile;
+      const updated = await apiWrite<AdminProfile>("PATCH", "/api/v1/me", { preferredLanguage: language, timezone: timezone || null });
       setLanguage(updated.preferredLanguage ?? language);
       setTimezone(updated.timezone ?? "");
       if (updated.preferredLanguage) setLocale(updated.preferredLanguage);

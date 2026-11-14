@@ -1,15 +1,17 @@
 import { test, expect } from "./fixtures";
 
-test("anonymous is redirected and learner receives an explicit forbidden state", async ({ page, context }) => {
+test("anonymous is redirected and learner receives an explicit forbidden state", async ({ page, context }, info) => {
   await page.goto("/admin/accounts");
   await expect(page).toHaveURL(/\/login$/);
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   await page.goto("/admin/accounts");
   await expect(page.getByRole("heading", { name: "403" })).toBeVisible();
   await expect(page.getByText(/restricted to administrators/)).toBeVisible();
+  await page.setViewportSize({ width: 375, height: 900 });
+  await page.screenshot({ path: info.outputPath("admin-forbidden-375.png") });
 });
 
-test("administrator searches, grants a role with CSRF, changes locale, and fits viewport", async ({ page, context }) => {
+test("administrator searches, grants a role with CSRF, changes locale, and fits viewport", async ({ page, context }, info) => {
   await context.addCookies([{ name: "e2e_admin", value: "1", url: "http://127.0.0.1:3100" }]);
   const requests: { method: string; csrf?: string }[] = [];
   await page.route("**/api/v1/auth/csrf", route => route.fulfill({ status: 200, json: { token: "admin-csrf", headerName: "X-XSRF-TOKEN" }, headers: { "Cache-Control": "no-store" } }));
@@ -22,6 +24,10 @@ test("administrator searches, grants a role with CSRF, changes locale, and fits 
   });
   await page.goto("/admin/accounts");
   await expect(page.getByRole("heading", { name: "Quản lý tài khoản" })).toBeVisible();
+  await page.setViewportSize({ width: 375, height: 900 });
+  await page.screenshot({ path: info.outputPath("admin-accounts-375.png") });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.screenshot({ path: info.outputPath("admin-accounts-1440.png") });
   await page.getByRole("button", { name: "Cấp quyền ADMIN" }).click();
   await expect(page.getByRole("status")).toContainText("Đã cập nhật quyền");
   expect(requests).toContainEqual({ method: "PUT", csrf: "admin-csrf" });

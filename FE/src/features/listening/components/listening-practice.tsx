@@ -1,9 +1,11 @@
 "use client";
 
+import { LessonBackBar } from "@/components/lesson-back-bar";
+
 import { AppCard } from "@/components/app-card";
 import { AppSelect } from "@/components/app-select";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Headphones, Play, RotateCcw, Square, Volume2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Headphones, Play, RotateCcw, Square, Volume2, Check, X } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
 import { learningContentLocale } from "@/i18n/messages";
 import { listeningCopy } from "@/i18n/listening";
@@ -47,11 +49,11 @@ export function ListeningPractice() {
   if (lesson) return <ListeningSession key={lesson.id} lesson={lesson} initialGap={startAtGap} onExit={() => { setLesson(null); setReturned(true); }} />;
   return <section className={styles.panel} aria-labelledby="listening-title" lang={locale}>
     <header className={styles.heading}><p className="eyebrow">{t.eyebrow}</p><h1 id="listening-title" ref={heading} tabIndex={-1}>{t.title}</h1><p>{t.description}</p></header>
-    <p className={styles.notice}>{t.notice}</p><p className={styles.hint}>{listeningAudioCopy[locale].level}</p>
+    <details className={styles.notice}><summary>ⓘ {t.eyebrow}</summary><p>{t.notice}</p></details><p className={styles.hint}>{listeningAudioCopy[locale].level}</p>
     <fieldset className={styles.filters}><legend>{t.level}</legend>{(["all", "A2", "B1"] as const).map(value => <label key={value}><input type="radio" name="listening-level" checked={value === level} onChange={() => setLevel(value)} />{value === "all" ? t.all : value}</label>)}</fieldset>
-    <div className={styles.cards}>{listeningLessons.filter(item => level === "all" || item.level === level).map(item => <AppCard className={styles.card} key={item.id}>
+    <div className={styles.cards}>{listeningLessons.filter(item => level === "all" || item.level === level).toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <AppCard className={styles.card} key={item.id}>
       <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><span>{item.level}</span></div>
-      <h2 lang="en">{item.title}</h2><p>{item.questions.length + gapFillExercises[item.id].length} {t.questions}</p>
+      <h2 lang="en">{item.title}</h2><p>{item.questions.length + gapFillExercises[item.id].length} {t.questions} · {audioTime(item.audio.duration)}</p>
       <div className={styles.cardActions}><button className={styles.primary} type="button" onClick={() => prepare(item, "lesson")} aria-label={`${t.start}: ${item.title}`}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button>
       {dictationSentences[item.id]?.length > 0 && <button className={styles.dictation} type="button" aria-label={`${dictationCopy[locale].open}: ${item.title}`} id={`listening-dictation-${item.id}`} onClick={() => prepare(item, "dictation")}>{dictationCopy[locale].open}</button>}
       <button type="button" aria-label={`${gapFillCopy[locale].open}: ${item.title}`} onClick={() => prepare(item, "gap")}>{gapFillCopy[locale].open}</button></div>
@@ -81,9 +83,9 @@ function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLes
   function retry() { speech.stop(); setAnswers({}); setSubmitted(false); heading.current?.focus(); }
 
   return <section className={styles.panel} aria-labelledby="listening-lesson-title" lang={locale}>
-    <button className={styles.back} type="button" onClick={onExit}><ArrowLeft size={17} aria-hidden="true" />{t.back}</button>
+    <LessonBackBar><button className={styles.back} type="button" onClick={onExit}><ArrowLeft size={17} aria-hidden="true" />{t.back}</button></LessonBackBar>
     <header className={styles.heading}><p className="eyebrow">{t.eyebrow} · {lesson.level}</p><h1 id="listening-lesson-title" ref={heading} tabIndex={-1} lang="en">{lesson.title}</h1></header>
-    <p className={styles.notice}>{t.notice}</p>
+    <details className={styles.notice}><summary>ⓘ {t.eyebrow}</summary><p>{t.notice}</p></details>
     <div className={styles.exerciseNav}><span>{gapFillCopy[locale].choiceTitle}: {lesson.questions.length} · {gapFillCopy[locale].inlineTitle}: {gapFillExercises[lesson.id].length}</span><button type="button" onClick={() => { gapHeading.current?.focus(); gapHeading.current?.scrollIntoView({ block: "start" }); }}>{gapFillCopy[locale].inlineTitle}</button></div>
     <div className={styles.layout}>
       <div className={styles.listening}>
@@ -124,7 +126,7 @@ function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLes
     {submitted && <section className={styles.results} aria-labelledby="listening-result-title">
       <h2 id="listening-result-title" ref={result} tabIndex={-1}>{t.result}: {correct}/{lesson.questions.length}</h2><p className={styles.hint}>{t.review}</p>
       {lesson.questions.map((question, index) => <article className={styles.review} key={question.id}>
-        <h3 lang="en">{index + 1}. {question.prompt}</h3><strong>{answers[question.id] === question.correctIndex ? t.correct : t.incorrect}</strong>
+        <h3 lang="en">{index + 1}. {question.prompt}</h3><strong>{answers[question.id] === question.correctIndex ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{answers[question.id] === question.correctIndex ? t.correct : t.incorrect}</strong>
         <p>{t.yourAnswer}: <span lang="en">{question.options[answers[question.id]]}</span></p><p>{t.answer}: <span lang="en">{question.options[question.correctIndex]}</span></p><p>{question.explanation[contentLocale]}</p>
       </article>)}
       <button className={styles.primary} type="button" onClick={retry}><RotateCcw size={17} aria-hidden="true" />{t.retry}</button>

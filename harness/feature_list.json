@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-14",
+  "updated_at": "2026-11-15",
   "features": [
     {
       "id": "UI-006",
@@ -181,6 +181,18 @@
           "scope": "FE/src/features/listening/components/listening-practice.module.css, FE/src/features/reading/components/reading-practice.module.css, FE/tests/e2e/lesson-composition.spec.ts; sorted path + NUL + bytes + NUL SHA-256",
           "command": "npm test -- --run tests/unit/reading-practice.test.tsx tests/unit/listening-practice.test.tsx tests/unit/listening-preview.test.tsx; npx playwright test tests/e2e/reading.spec.ts tests/e2e/listening.spec.ts --reporter=line; npx playwright test tests/e2e/lesson-composition.spec.ts --project=desktop --reporter=line; npm run lint; npm run typecheck; npm run build",
           "summary": "PASS 15 focused units, 27 Reading/Listening browser regressions and final 2 composition journeys covering both features, account/guest, light/dark at 375/768/1024/1440px; no overflow and 44px start controls. Eight initial account mobile/desktop screenshots and two final Reading mobile screenshots inspected. Lint/typecheck/build pass. Physical devices, screen reader and other browser engines not exercised."
+        },
+        {
+          "requirement_id": "UI-004-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-14T12:57:28.686Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "5244977c5c7b64439a8c93fc3dc99b24c1a27de633b44fc36f15695d7398e8cd",
+          "cwd": "FE",
+          "scope": "FE/next.config.ts, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/reading/components/reading-passage.module.css, FE/src/features/reading/components/reading-passage.tsx, FE/src/features/reading/components/reading-practice.module.css, FE/src/features/reading/components/reading-practice.tsx, FE/src/features/reading/word-entries.ts, FE/src/features/vocabulary/components/floating-dictionary.module.css, FE/src/features/vocabulary/components/floating-dictionary.tsx, FE/src/i18n/messages.ts, FE/tests/e2e/lesson-composition.spec.ts, FE/tests/unit/reading-practice.test.tsx, FE/tests/unit/reading-words.test.tsx; sorted path + NUL + bytes + NUL SHA-256",
+          "command": "npm test -- --run tests/unit/reading-practice.test.tsx tests/unit/listening-practice.test.tsx tests/unit/reading-words.test.tsx; npm test -- --maxWorkers=2; npx playwright test tests/e2e/lesson-composition.spec.ts tests/e2e/reading.spec.ts tests/e2e/listening.spec.ts tests/e2e/floating-dictionary.spec.ts --reporter=line; npm run lint; npm run typecheck; npm run build",
+          "summary": "PASS 18 focused tests, 203 full FE tests (44 files) with two workers, 48 Chromium journeys across desktop/tablet/mobile projects; both themes, VI/EN/ES, guest/account, 375/768/1024/1440 selection and 375/768/1440 study screenshots. Verified full-card hit target, first highlight only, collapsed vocabulary, mobile launcher hide/restore and overflow; existing keyboard/axe/account isolation journeys pass. Manual screenshot inspection caught and corrected answer-action overlap. Lint/typecheck/normal build pass. Earlier parallel runs had IPA timeouts; isolated reruns and final bounded-worker suite pass. Existing modal lookup retained; no inline popover rewrite. No physical device/screen-reader/live audio or complete site-wide AA claim. Details docs/reviews/ui-004-mobile-usability.md."
         }
       ],
       "existing_implementation": [],
@@ -2126,8 +2138,8 @@
       "blocked_reason": null,
       "existing_implementation": [
         {
-          "path": "FE/src/features/ipa/components/learning-dashboard.tsx",
-          "observation": "Source inspection found selection, category filters, examples, multilingual guidance and request states; no runtime/UI verification was performed during audit."
+          "path": "FE/src/features/ipa/components/ipa-lab.tsx",
+          "observation": "Historical audit observation made on FE/src/features/ipa/components/learning-dashboard.tsx (selection, category filters, examples, multilingual guidance, request states; no runtime/UI verification during audit). That file was retired by NAV-002 on 2026-11-14; the IPA chart now lives in ipa-lab.tsx."
         },
         {
           "path": "BE/src/main/resources/db/migration/V2__seed_ipa_sounds.sql",
@@ -6574,7 +6586,7 @@
       "name": "Japanese Kanji typing shooter review",
       "description": "Planned Japanese N5 learning scope defined in docs/japanese-n5-plan.md. Implement one scope at a time; planning does not claim product completion.",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "pending",
       "dependencies": [
         "JPN-002"
       ],
@@ -6648,6 +6660,17 @@
           "criteria": [
             "JPN-003-AC6"
           ]
+        },
+        {
+          "id": "JPN-003-V6",
+          "description": "Approved shared example enrichment: preserve97 Kanji/readings and76 original examples; exact dictionary/annotation alignment,complete source/provenance/license/review flags,AI translations and shared catalog/study/game rendering with no scoring change. Verify actual additions,gaps,source-markup rejection,theme/size/overflow/audio and current FE checks.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-003-AC3",
+            "JPN-003-AC4",
+            "JPN-003-AC6"
+          ]
         }
       ],
       "verification_evidence": [
@@ -6699,10 +6722,1484 @@
           "procedure": "No new human listening-quality review of game feedback/post-round audio was performed. Uses the existing browser Japanese voice provider and source text.",
           "summary": "Playback logic verified with controlled mocks; user needs to listen to new game/review controls before completion.",
           "reason": "Real pronunciation quality and user visual/listening acceptance remain pending. Device/exact voice not newly assessed."
+        },
+        {
+          "checked_at": "2026-11-14T10:28:31.303Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6183be44fdc34b4d5476a80c8703b533014881a1164515a7db61e498579c630b",
+          "cwd": "FE",
+          "scope": "User-approved JPN-003 shared-content enrichment for all97 Kanji;17 product/data/test files in docs/reviews/jpn-003-example-enrichment.md. Sorted path/NUL/bytes/NUL SHA256. No dependency/backend/API/scoring changes.",
+          "requirement_id": "JPN-003-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/japanese-enrichment.test.ts tests/unit/japanese-catalog.test.ts tests/unit/japanese-source-alignment.test.ts tests/unit/japanese-example-notes.test.tsx tests/unit/japanese-typing-game.test.ts; npm.cmd test -- --maxWorkers=2; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build; npx.cmd --no-install playwright test tests/e2e/japanese-enrichment.spec.ts tests/e2e/japanese-game.spec.ts tests/e2e/japanese-study.spec.ts tests/e2e/japanese.spec.ts tests/e2e/japanese-card-ui.spec.ts --project=desktop --output=test-results/enrichment-final --reporter=line",
+          "summary": "PASS202 FE units,17 focused content tests,lint/typecheck/normal build and86 Japanese browser journeys.48 new associations (124total),46 new AI translations,source/license/transcription provenance and review labels,32 new screenshots. Original97 records/76 examples preserved by canonical record hash;190 game targets/scoring unchanged. New 三サン audio target verified by controlled browser speech;unsupported readings remain explicit. See report for bounded search,gaps and human-review limits."
+        },
+        {
+          "checked_at": "2026-11-14T10:28:31.303Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6183be44fdc34b4d5476a80c8703b533014881a1164515a7db61e498579c630b",
+          "cwd": "FE",
+          "scope": "User-approved JPN-003 shared-content enrichment for all97 Kanji;17 product/data/test files in docs/reviews/jpn-003-example-enrichment.md. Sorted path/NUL/bytes/NUL SHA256. No dependency/backend/API/scoring changes.",
+          "requirement_id": "JPN-003-V4",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/japanese-enrichment.test.ts tests/unit/japanese-catalog.test.ts tests/unit/japanese-source-alignment.test.ts tests/unit/japanese-example-notes.test.tsx tests/unit/japanese-typing-game.test.ts; npm.cmd test -- --maxWorkers=2; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build; npx.cmd --no-install playwright test tests/e2e/japanese-enrichment.spec.ts tests/e2e/japanese-game.spec.ts tests/e2e/japanese-study.spec.ts tests/e2e/japanese.spec.ts tests/e2e/japanese-card-ui.spec.ts --project=desktop --output=test-results/enrichment-final --reporter=line",
+          "summary": "PASS202 FE units,17 focused content tests,lint/typecheck/normal build and86 Japanese browser journeys.48 new associations (124total),46 new AI translations,source/license/transcription provenance and review labels,32 new screenshots. Original97 records/76 examples preserved by canonical record hash;190 game targets/scoring unchanged. New 三サン audio target verified by controlled browser speech;unsupported readings remain explicit. See report for bounded search,gaps and human-review limits."
+        },
+        {
+          "checked_at": "2026-11-14T10:28:31.303Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6183be44fdc34b4d5476a80c8703b533014881a1164515a7db61e498579c630b",
+          "cwd": "FE",
+          "scope": "User-approved JPN-003 shared-content enrichment for all97 Kanji;17 product/data/test files in docs/reviews/jpn-003-example-enrichment.md. Sorted path/NUL/bytes/NUL SHA256. No dependency/backend/API/scoring changes.",
+          "requirement_id": "JPN-003-V6",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/japanese-enrichment.test.ts tests/unit/japanese-catalog.test.ts tests/unit/japanese-source-alignment.test.ts tests/unit/japanese-example-notes.test.tsx tests/unit/japanese-typing-game.test.ts; npm.cmd test -- --maxWorkers=2; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build; npx.cmd --no-install playwright test tests/e2e/japanese-enrichment.spec.ts tests/e2e/japanese-game.spec.ts tests/e2e/japanese-study.spec.ts tests/e2e/japanese.spec.ts tests/e2e/japanese-card-ui.spec.ts --project=desktop --output=test-results/enrichment-final --reporter=line",
+          "summary": "PASS202 FE units,17 focused content tests,lint/typecheck/normal build and86 Japanese browser journeys.48 new associations (124total),46 new AI translations,source/license/transcription provenance and review labels,32 new screenshots. Original97 records/76 examples preserved by canonical record hash;190 game targets/scoring unchanged. New 三サン audio target verified by controlled browser speech;unsupported readings remain explicit. See report for bounded search,gaps and human-review limits."
+        },
+        {
+          "checked_at": "2026-11-14T10:28:31.303Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6183be44fdc34b4d5476a80c8703b533014881a1164515a7db61e498579c630b",
+          "cwd": "FE",
+          "scope": "User-approved JPN-003 shared-content enrichment for all97 Kanji;17 product/data/test files in docs/reviews/jpn-003-example-enrichment.md. Sorted path/NUL/bytes/NUL SHA256. No dependency/backend/API/scoring changes.",
+          "requirement_id": "JPN-003-V2",
+          "outcome": "pass",
+          "procedure": "Captured32 enriched-view screenshots across375/768/1440 light/dark M and375 light/dark L; inspected mobile L modal and desktop table. Combined86 journeys cover additional existingS/M/L/focus/ruby/reduced-motion/overflow checks. Reviewed new-source queue and preserved originals; retained45 pending annotation flags andAI translation statuses.",
+          "summary": "Agent visual/structural content review passes. Human Japanese/translation and listening-quality review of additions remains pending; do not infer completed status."
+        },
+        {
+          "checked_at": "2026-11-14T10:28:31.303Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6183be44fdc34b4d5476a80c8703b533014881a1164515a7db61e498579c630b",
+          "cwd": "FE",
+          "scope": "User-approved JPN-003 shared-content enrichment for all97 Kanji;17 product/data/test files in docs/reviews/jpn-003-example-enrichment.md. Sorted path/NUL/bytes/NUL SHA256. No dependency/backend/API/scoring changes.",
+          "requirement_id": "JPN-003-V5",
+          "outcome": "skipped",
+          "procedure": "No human listening-quality assessment of48 new source associations or46 new Vietnamese translations was performed. Existing browser Japanese speech and controlled mocks reused.",
+          "summary": "Human listening and new-content approval pending;all source-review labels preserved.",
+          "reason": "Needs user review of added Japanese annotations/translations and real playback;no physical-device or pronunciation-quality claim."
+        },
+        {
+          "checked_at": "2026-11-14T10:52:37.000Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a51494e101211f14376c789006d3123a6fef9cc5f03b9901f00f59a7e9d3fa4a",
+          "cwd": "FE",
+          "scope": "Follow-up audit of context-bound 一/ひと- display; six product/test files in docs/reviews/jpn-003-example-enrichment.md; sorted path/NUL/bytes/NUL SHA256. No catalog data/scoring changes.",
+          "requirement_id": "JPN-003-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/japanese-catalog.test.ts tests/unit/japanese-source-alignment.test.ts tests/unit/japanese-study.test.tsx; npx.cmd --no-install playwright test tests/e2e/japanese-enrichment.spec.ts --project=desktop --grep \"bound 一/ひと\" --output=test-results/bound-prefix-verified --reporter=line; npm.cmd test -- --maxWorkers=2; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS 11 focused units, 202 full FE units, lint, typecheck, production build and 1 targeted browser regression. Bound 一/ひと- is identified as a prefix and no longer also reports a missing independent example; 人/ひと still displays its exact source-backed sentence. Full source-gap counts and rejected Tatoeba annotations are documented. JPN-003 remains in_progress pending human content/listening review."
+        },
+        {
+          "checked_at": "2026-11-14T10:52:37.000Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a51494e101211f14376c789006d3123a6fef9cc5f03b9901f00f59a7e9d3fa4a",
+          "cwd": "FE",
+          "scope": "Follow-up audit of context-bound 一/ひと- display; six product/test files in docs/reviews/jpn-003-example-enrichment.md; sorted path/NUL/bytes/NUL SHA256. No catalog data/scoring changes.",
+          "requirement_id": "JPN-003-V6",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/japanese-catalog.test.ts tests/unit/japanese-source-alignment.test.ts tests/unit/japanese-study.test.tsx; npx.cmd --no-install playwright test tests/e2e/japanese-enrichment.spec.ts --project=desktop --grep \"bound 一/ひと\" --output=test-results/bound-prefix-verified --reporter=line; npm.cmd test -- --maxWorkers=2; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS 11 focused units, 202 full FE units, lint, typecheck, production build and 1 targeted browser regression. Bound 一/ひと- is identified as a prefix and no longer also reports a missing independent example; 人/ひと still displays its exact source-backed sentence. Full source-gap counts and rejected Tatoeba annotations are documented. JPN-003 remains in_progress pending human content/listening review."
+        },
+        {
+          "checked_at": "2026-11-14T12:07:44Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "587d91f02f482ecf14bb5f388925488a66ccdda6903d93ffd3f450e713bc6ff3",
+          "cwd": "FE",
+          "scope": "Current dirty FE product/data/test files; sorted path/NUL/content/NUL SHA256. Details and screenshot path in docs/reviews/jpn-003-example-enrichment.md.",
+          "requirement_id": "JPN-003-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/japanese-catalog.test.ts tests/unit/japanese-enrichment.test.ts tests/unit/japanese-source-alignment.test.ts tests/unit/japanese-study.test.tsx tests/unit/japanese-example-notes.test.tsx; npx.cmd --no-install playwright test tests/e2e/japanese-enrichment.spec.ts --project=desktop --grep \"explains bound\" --output=test-results/japanese-pdf-example --reporter=line; npm.cmd test -- --maxWorkers=2; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS 16 focused Japanese units, 203 full FE units, lint, typecheck, production build and 1 targeted browser journey for PDF-backed On readings; 375px horizontal-overflow and word/sentence audio assertions passed. JPN-003 remains in progress."
+        },
+        {
+          "checked_at": "2026-11-14T12:07:44Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "587d91f02f482ecf14bb5f388925488a66ccdda6903d93ffd3f450e713bc6ff3",
+          "cwd": "FE",
+          "scope": "Current dirty FE product/data/test files; sorted path/NUL/content/NUL SHA256. Details and screenshot path in docs/reviews/jpn-003-example-enrichment.md.",
+          "requirement_id": "JPN-003-V2",
+          "outcome": "skipped",
+          "procedure": "Captured and visually inspected the PDF-backed 時/On/ジ popup screenshot at 375px, dark theme, M; screenshot is in FE/test-results/japanese-pdf-example/.",
+          "summary": "The new PDF suggestion UI is legible at the inspected mobile size.",
+          "reason": "The new state was not captured/reviewed at 375px light, 768px, 1440px or large text; no full visual matrix is claimed."
+        },
+        {
+          "checked_at": "2026-11-14T12:07:44Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "587d91f02f482ecf14bb5f388925488a66ccdda6903d93ffd3f450e713bc6ff3",
+          "cwd": "FE",
+          "scope": "Current dirty FE product/data/test files; sorted path/NUL/content/NUL SHA256. Details and screenshot path in docs/reviews/jpn-003-example-enrichment.md.",
+          "requirement_id": "JPN-003-V4",
+          "outcome": "pass",
+          "command": "npx.cmd --no-install playwright test tests/e2e/japanese-enrichment.spec.ts --project=desktop --grep \"explains bound\" --output=test-results/japanese-pdf-example --reporter=line",
+          "summary": "Controlled Japanese speech fixture confirmed the PDF example word なんじ and sentence playback targets, with no horizontal overflow at the 375px viewport."
+        },
+        {
+          "checked_at": "2026-11-14T12:07:44Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "587d91f02f482ecf14bb5f388925488a66ccdda6903d93ffd3f450e713bc6ff3",
+          "cwd": "FE",
+          "scope": "Current dirty FE product/data/test files; sorted path/NUL/content/NUL SHA256. Details and screenshot path in docs/reviews/jpn-003-example-enrichment.md.",
+          "requirement_id": "JPN-003-V5",
+          "outcome": "skipped",
+          "procedure": "No real Japanese voice/device listening review was performed for the PDF-derived examples.",
+          "summary": "The UI exposes audio actions, but no pronunciation quality claim is made.",
+          "reason": "Requires human listening review on an actual Japanese voice/device."
+        },
+        {
+          "checked_at": "2026-11-14T12:07:44Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "587d91f02f482ecf14bb5f388925488a66ccdda6903d93ffd3f450e713bc6ff3",
+          "cwd": "FE",
+          "scope": "Current dirty FE product/data/test files; sorted path/NUL/content/NUL SHA256. Details and screenshot path in docs/reviews/jpn-003-example-enrichment.md.",
+          "requirement_id": "JPN-003-V6",
+          "outcome": "skipped",
+          "summary": "Two Bai6 source suggestions display with file/page provenance and explicit verified:false; original catalog entries were not modified.",
+          "reason": "The remaining PDFs and missing-reading report were not processed; PDF license was not identified; this sample is catalog-dialog-only and has not been reviewed/listened to by the user.",
+          "procedure": "Reviewed FE/src/features/japanese/data/course-reading-examples.json, the catalog detail rendering, source PDF inventory, and the 375px dark screenshot; compared scope against the full JPN-003-V6 acceptance requirement.",
+          "command": "npm.cmd test -- --maxWorkers=2; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build; npx.cmd --no-install playwright test tests/e2e/japanese-enrichment.spec.ts --project=desktop --grep explains-bound --output=test-results/japanese-pdf-example --reporter=line"
         }
       ],
       "existing_implementation": [],
       "blocked_reason": null
+    },
+    {
+      "id": "UI-008",
+      "name": "System-wide interface redesign",
+      "description": "Incrementally redesign every public, learner, guest, account and admin screen using T-English design tokens and shared components, preserving existing behavior.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "UI-007"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "UI-008-AC1",
+          "description": "Every routed screen in the approved route inventory is reviewed and updated where needed to a coherent, content-led T-English interface using the existing green tokens and reusable controls."
+        },
+        {
+          "id": "UI-008-AC2",
+          "description": "All page families remain readable and usable at 375px, 768px and 1440px in Light/Dark and S/M/L, without page-level horizontal overflow or obscured controls."
+        },
+        {
+          "id": "UI-008-AC3",
+          "description": "Existing route, localization, keyboard, media, authentication/authorization, API, progress, persistence and guest behavior remain intact."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-008-V1",
+          "description": "Stable before/after screenshots for all distinct screen families and relevant states, with visual inspection and recorded Web Interface Guidelines review.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "UI-008-AC1",
+            "UI-008-AC2"
+          ]
+        },
+        {
+          "id": "UI-008-V2",
+          "description": "Affected unit/component and browser regression tests across route families, guest/account roles, themes and responsive projects.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-008-AC2",
+            "UI-008-AC3"
+          ]
+        },
+        {
+          "id": "UI-008-V3",
+          "description": "Frontend lint, typecheck and production build after the system-wide UI changes.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-008-AC1",
+            "UI-008-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "UI-008-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-14T14:57:41Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d7787120ba05fb4c4ac9700d2dcc404fd195caf537d1dc9c3d479cf89e285cc0",
+          "cwd": ".",
+          "scope": "All dirty FE paths and UI-008 stable screenshot evidence; sorted relative paths + NUL + raw bytes + NUL SHA-256. Baseline and T2–T4 captures cover every distinct route family; T5 records route and guideline review.",
+          "procedure": "Compared baseline and after captures for home, guest IPA, Reading, Listening, Vocabulary/Flashcard, Japanese, account/profile and admin; reviewed mobile and desktop composition, shared green tokens, wrapping/focus/touch/safe-area behavior, reduced motion and theme/large-text states. Screenshot index is docs/reviews/evidence/ui-008/.",
+          "summary": "PASS. Stable controlled Chromium screenshots are retained for all distinct public, learner, guest, account, admin, progress and study route families. The 26-route matrix checks all required widths/themes/text sizes. Web Interface Guidelines review is recorded in T5. Physical devices, screen readers and non-Chromium engines remain untested."
+        },
+        {
+          "requirement_id": "UI-008-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-14T14:57:41Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d7787120ba05fb4c4ac9700d2dcc404fd195caf537d1dc9c3d479cf89e285cc0",
+          "cwd": "FE",
+          "scope": "UI-008 component and route-family regression tests, including guest/account/admin states, media and learning interactions.",
+          "command": "npm.cmd test -- --run tests/unit/english-home.test.tsx tests/unit/learning-shell.test.tsx tests/unit/preferences.test.tsx tests/unit/reading-practice.test.tsx tests/unit/reading-words.test.tsx tests/unit/listening-practice.test.tsx tests/unit/teleprompter.test.tsx tests/unit/japanese-catalog.test.ts tests/unit/japanese-study.test.tsx; npx.cmd --no-install playwright test tests/e2e/ui-008-route-matrix.spec.ts --project=desktop --reporter=line; see docs/reviews/evidence/ui-008/T3/README.md and T4/README.md for targeted browser suites",
+          "summary": "PASS. Focused unit suite 38/38; route matrix 18/18, each journey checks all 26 routes at 375/768/1440px, Light/Dark and S/M/L (468 route-state visits). Core route regressions PASS 143 with 64 configured project skips; latest targeted flashcard/admin 10/10, profile/admin/progress 7/7, IPA/lesson composition 6/6, dictionary/Japanese 3/3 and guest/Teleprompter 2/2."
+        },
+        {
+          "requirement_id": "UI-008-V3",
+          "outcome": "pass",
+          "checked_at": "2026-11-14T14:57:41Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d7787120ba05fb4c4ac9700d2dcc404fd195caf537d1dc9c3d479cf89e285cc0",
+          "cwd": "FE",
+          "scope": "Final frontend validation after UI-008 source changes; Next.js 16 app routes.",
+          "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS. ESLint completed with zero warnings, Next.js route type generation and TypeScript passed, and optimized production build generated all app routes."
+        }
+      ],
+      "existing_implementation": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "NAV-002",
+      "name": "Retire legacy /learn dashboard route",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: FAST. Remove or redirect the unguarded legacy IPA dashboard so learners reach IPA only through the current shell.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "UI-008",
+        "IPA-008"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "NAV-002-AC1",
+          "description": "/learn no longer renders LearningDashboard; it redirects to /home/ipa for signed-in users and /guest/ipa otherwise, or returns 404 if the user chooses removal."
+        },
+        {
+          "id": "NAV-002-AC2",
+          "description": "No remaining imports, links or tests reference the retired route; components still used elsewhere are kept."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "NAV-002-V1",
+          "description": "Route test for /learn signed-in and guest outcomes plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "NAV-002-AC1",
+            "NAV-002-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "NAV-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-14T22:23:58+07:00",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "73ee63a63ac2db350a141bffd22f2bcf4f5ad1c510eb90a38208e8943011e722",
+          "cwd": "FE",
+          "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test; npx.cmd vitest run tests/unit/ipa-quiz-engine.test.ts; npx.cmd --no-install playwright test tests/e2e/learn-redirect.spec.ts --project=desktop --project=mobile; npx.cmd --no-install playwright test tests/e2e/ui-008-route-matrix.spec.ts tests/e2e/learn-redirect.spec.ts --project=desktop",
+          "scope": "NAV-002; SHA-256 over git diff HEAD of FE/src/app/learn/page.tsx, FE/src/features/ipa/api.ts, FE/src/features/ipa/components/learning-dashboard.tsx, FE/tests/unit/learning-dashboard.test.tsx, FE/tests/e2e/learning.spec.ts followed by the contents of FE/tests/e2e/learn-redirect.spec.ts and FE/tests/e2e/ui-008-route-matrix.spec.ts.",
+          "summary": "Lint and typecheck PASS. Full unit run 202/203: ipa-quiz-engine had 1 failure under full-suite load and passed 6/6 when rerun alone (unrelated to NAV-002). learn-redirect 4/4 desktop+mobile; UI-008 route matrix 18/18 plus redirect 2/2 on desktop; the production build ran as the Playwright web server. Unit tests must be launched from an upper-case D: path; lower-case d: makes Vitest fail to find its runner."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/app/learn/page.tsx",
+          "observation": "Renders LearningDashboard with no auth guard or shell."
+        }
+      ]
+    },
+    {
+      "id": "LOCALE-001",
+      "name": "Localized navigation and hidden unavailable sections",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Move hard-coded Vietnamese navigation and placeholder copy into the typed dictionaries and stop advertising sections with no content.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "UI-008",
+        "PREF-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "LOCALE-001-AC1",
+          "description": "Navigation labels/descriptions and the section placeholder come from typed EN/VI/ES/JA dictionaries; no hard-coded Vietnamese remains in those files."
+        },
+        {
+          "id": "LOCALE-001-AC2",
+          "description": "Sections with available:false (course, songs) are hidden from signed-in and guest navigation and home entry points; direct URLs show a localized not-available state instead of a dead end."
+        },
+        {
+          "id": "LOCALE-001-AC3",
+          "description": "Root metadata no longer claims a writing skill until WRITING-001 ships, or is updated together with it."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "LOCALE-001-V1",
+          "description": "Unit tests for dictionary key coverage and navigation filtering plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LOCALE-001-AC1",
+            "LOCALE-001-AC2",
+            "LOCALE-001-AC3"
+          ]
+        },
+        {
+          "id": "LOCALE-001-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "LOCALE-001-AC1",
+            "LOCALE-001-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "LOCALE-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-14T22:42:00+07:00",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "f25a574bfe10b10ecd874eb86a9ea27e033bb8bc3d1e47c95d2dd0b0a6df1cd1",
+          "cwd": "FE",
+          "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test; npx.cmd --no-install playwright test tests/e2e/section-unavailable.spec.ts tests/e2e/home-composition.spec.ts tests/e2e/guest.spec.ts tests/e2e/guest-mobile-menu.spec.ts tests/e2e/course-selection.spec.ts tests/e2e/ui-008-route-matrix.spec.ts tests/e2e/learn-redirect.spec.ts",
+          "scope": "LOCALE-001; SHA-256 over git diff HEAD of navigation.ts, learning-shell.tsx, guest-pages.tsx, app/home/[section]/page.tsx, english-home.tsx, app/layout.tsx and i18n/messages.ts, followed by the contents of section-unavailable.tsx/.module.css, tests/unit/navigation-copy.test.ts, tests/unit/english-home.test.tsx and tests/e2e/section-unavailable.spec.ts. english-home.tsx, messages.ts and english-home.test.tsx already carried earlier uncommitted user changes.",
+          "summary": "Lint and typecheck PASS. Units 205/206: the only failure is the known ipa-quiz-engine 30-seed test under full-suite load (passes alone). Browser 83 passed / 36 project-skipped / 4 failed. All 4 failures are course-selection account on mobile (Radix course select stays open after an outside click on h1). They reproduce identically with the LOCALE-001 changes temporarily reverted, so they predate this change. New coverage: navigation-copy unit test (keys for every locale, hidden unavailable sections, no Vietnamese in navigation sources), english-home asserts no coming-soon block, and the section-unavailable e2e covers the vi light / en dark notice, the 44px back link and hidden course/songs links on desktop and mobile."
+        },
+        {
+          "requirement_id": "LOCALE-001-V2",
+          "outcome": "fail",
+          "checked_at": "2026-11-14T15:59:11.592Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "9805db4d94ac6b3dd4b157a2b5bb894fc1e70a8c5a34aa776be2327ea1564caa",
+          "cwd": "FE",
+          "scope": "FE/src/features/home/components/english-home.module.css, FE/src/features/home/navigation.ts, FE/src/i18n/messages.ts, FE/tests/e2e/locale-visual-review.spec.ts; sorted path/NUL/raw bytes/NUL SHA-256",
+          "procedure": "Captured 72 width/theme/text-size/locale combinations, 144 page captures plus 24 expanded mobile-menu captures; inspected all 12 contact sheets (original PNGs retained). Keyboard Tab/Shift+Tab focus, actual theme/text size, reduced motion, 44px back actions and hidden sections asserted by repository Playwright fixture. Report: docs/reviews/evidence/locale-001/v2/README.md.",
+          "summary": "Automated matrix PASS 4/4 locale journeys. Visual review FAIL: at 768px/L in vi/en/es/ja the shared English home course column is too narrow, breaking IPA Foundation inside the word and excessively fragmenting descriptions. Unavailable notices and translated navigation fit. Existing course-selection outside-dismiss defect remains outside this verification scope. LOCALE-001 remains pending."
+        },
+        {
+          "checked_at": "2026-11-14T16:04:20.070Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "7618f0d14aed66cc963fd6a12e7e00a0fc28956cb162ff336b221fbea17cc32c",
+          "cwd": "FE",
+          "scope": "FE/src/app/home/[section]/page.tsx, FE/src/app/layout.tsx, FE/src/features/guest/guest-pages.tsx, FE/src/features/home/components/english-home.module.css, FE/src/features/home/components/english-home.tsx, FE/src/features/home/components/learning-shell.tsx, FE/src/features/home/components/section-unavailable.module.css, FE/src/features/home/components/section-unavailable.tsx, FE/src/features/home/navigation.ts, FE/src/i18n/messages.ts, FE/tests/e2e/locale-visual-review.spec.ts, FE/tests/e2e/section-unavailable.spec.ts, FE/tests/unit/english-home.test.tsx, FE/tests/unit/navigation-copy.test.ts; sorted path/NUL/raw bytes/NUL SHA-256",
+          "requirement_id": "LOCALE-001-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/english-home.test.tsx tests/unit/navigation-copy.test.ts; npx.cmd --no-install playwright test tests/e2e/locale-visual-review.spec.ts --project=desktop --reporter=line; npm.cmd test -- --maxWorkers=2; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS focused 7/7, full units 206/206, locale browser matrix 4/4 (72 configurations, 168 captures), lint/typecheck/production build. Previous feature browser coverage remains recorded; known unrelated course-selection mobile outside-dismiss defect was not fixed and is not counted as passing. A pre-existing dev process was discovered during the final verification sequence; no dev process was terminated and no observed check failed."
+        },
+        {
+          "checked_at": "2026-11-14T16:04:20.070Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "7618f0d14aed66cc963fd6a12e7e00a0fc28956cb162ff336b221fbea17cc32c",
+          "cwd": "FE",
+          "scope": "FE/src/app/home/[section]/page.tsx, FE/src/app/layout.tsx, FE/src/features/guest/guest-pages.tsx, FE/src/features/home/components/english-home.module.css, FE/src/features/home/components/english-home.tsx, FE/src/features/home/components/learning-shell.tsx, FE/src/features/home/components/section-unavailable.module.css, FE/src/features/home/components/section-unavailable.tsx, FE/src/features/home/navigation.ts, FE/src/i18n/messages.ts, FE/tests/e2e/locale-visual-review.spec.ts, FE/tests/e2e/section-unavailable.spec.ts, FE/tests/unit/english-home.test.tsx, FE/tests/unit/navigation-copy.test.ts; sorted path/NUL/raw bytes/NUL SHA-256",
+          "requirement_id": "LOCALE-001-V2",
+          "outcome": "pass",
+          "procedure": "Previous full 72-combination screenshot and mobile-menu review retained in docs/reviews/evidence/locale-001/v2/. Recaptured full matrix in v2-final; inspected all 24 affected tablet states through four locale-tablet sheets. Verified Foundation stays on one line with DOM Range, keyboard Tab focus, actual theme/text size, reduced motion, hidden unavailable navigation and no page overflow.",
+          "summary": "PASS. One-column content layout at <=900px resolves tablet course-title midword breaking across vi/en/es/ja, Light/Dark, S/M/L. Mobile single-column and desktop layouts retained; unchanged notices/menu copy retain prior visual review. Stable report: docs/reviews/evidence/locale-001/v2-final/README.md. Physical devices and screen readers not tested."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/home/navigation.ts",
+          "observation": "Items carry hard-coded Vietnamese label/description; course and songs are available:false."
+        },
+        {
+          "path": "FE/src/app/home/[section]/page.tsx",
+          "observation": "Unavailable sections render a hard-coded 'SẮP RA MẮT' placeholder."
+        },
+        {
+          "path": "FE/src/app/layout.tsx",
+          "observation": "Metadata description lists writing although no writing section exists."
+        }
+      ]
+    },
+    {
+      "id": "API-001",
+      "name": "Shared same-origin API client",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Unify browser HTTP calls behind src/lib/api-client.ts using same-origin paths, CSRF handling and typed errors.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "UI-008"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "API-001-AC1",
+          "description": "apiGet uses same-origin /api paths through the Next rewrites instead of an absolute NEXT_PUBLIC_API_URL origin."
+        },
+        {
+          "id": "API-001-AC2",
+          "description": "api-client exposes a write helper that fetches the CSRF token, applies one timeout policy and throws a typed error carrying status and problem+json detail."
+        },
+        {
+          "id": "API-001-AC3",
+          "description": "Profile, progress, IPA completion, admin and word-note callers use the shared helpers with unchanged request methods, paths, payloads and user-visible behavior; 401 is handled consistently."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "API-001-V1",
+          "description": "api-client unit tests for timeout, abort, CSRF, typed errors and 401, plus existing feature tests and Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "API-001-AC1",
+            "API-001-AC2",
+            "API-001-AC3"
+          ]
+        },
+        {
+          "id": "API-001-V2",
+          "description": "Diff review confirms no endpoint, method, payload or authorization behavior changed and no secret moved into NEXT_PUBLIC_*.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "API-001-AC1",
+            "API-001-AC2",
+            "API-001-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-14T16:18:12.926Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d82d8b2772b3cf0235bf6c82c02fa53570cc13d4fc397b4275bca5f3eff90a50",
+          "cwd": "FE",
+          "scope": "FE/src/features/account/components/profile-form.tsx, FE/src/features/admin/components/admin-accounts.tsx, FE/src/features/ipa/completion-api.ts, FE/src/features/progress/components/exercise-history.tsx, FE/src/features/progress/components/progress-panel.tsx, FE/src/features/vocabulary/word-notes-api.ts, FE/src/lib/api-client.ts, FE/tests/e2e/reading-words.spec.ts, FE/tests/unit/admin-accounts.test.tsx, FE/tests/unit/api-client.test.ts, FE/tests/unit/profile-form.test.tsx; sorted relative path/NUL/raw bytes/NUL SHA-256",
+          "requirement_id": "API-001-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/api-client.test.ts tests/unit/profile-form.test.tsx tests/unit/admin-accounts.test.tsx tests/unit/ipa-completions.test.tsx tests/unit/progress-panel.test.tsx tests/unit/word-review.test.tsx; npx.cmd --no-install playwright test tests/e2e/profile.spec.ts tests/e2e/progress.spec.ts tests/e2e/ipa-completion.spec.ts tests/e2e/admin-accounts.spec.ts tests/e2e/vocabulary-v2.spec.ts tests/e2e/floating-dictionary.spec.ts tests/e2e/reading-words.spec.ts tests/e2e/word-review.spec.ts --reporter=line; npx.cmd --no-install playwright test tests/e2e/reading-words.spec.ts --reporter=line; npm.cmd test -- --maxWorkers=2; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build",
+          "summary": "PASS baseline24/focused53; final full frontend231/231, lint/typecheck/production build. Initial browser75 pass/24 configured skips/3 stale mobile Reading selectors; updated test opens existing mobile details dialog without weakening content/audio/ownership assertions, final affected suite12/12 passes. No product source changed after initial browser run. New negatives cover abort/total timeout, CSRF denial/rotation/malformed token, HTTP401/403/409/429/500/problem+json and unsafe paths. Details: docs/reviews/api-001-client.md."
+        },
+        {
+          "checked_at": "2026-11-14T16:18:12.926Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d82d8b2772b3cf0235bf6c82c02fa53570cc13d4fc397b4275bca5f3eff90a50",
+          "cwd": "FE",
+          "scope": "FE/src/features/account/components/profile-form.tsx, FE/src/features/admin/components/admin-accounts.tsx, FE/src/features/ipa/completion-api.ts, FE/src/features/progress/components/exercise-history.tsx, FE/src/features/progress/components/progress-panel.tsx, FE/src/features/vocabulary/word-notes-api.ts, FE/src/lib/api-client.ts, FE/tests/e2e/reading-words.spec.ts, FE/tests/unit/admin-accounts.test.tsx, FE/tests/unit/api-client.test.ts, FE/tests/unit/profile-form.test.tsx; sorted relative path/NUL/raw bytes/NUL SHA-256",
+          "requirement_id": "API-001-V2",
+          "outcome": "pass",
+          "procedure": "Compared caller source diffs and request payloads against existing API contracts. Reviewed same-origin path normalization, redirect blocking, no-store cookies, per-write CSRF freshness, allowed header validation, shared deadline/caller abort, typed HTTP errors, status handling and absence of retry/storage/logging. Reviewed unchanged server-side auth/admin forwarding separately from browser callers; applied security-review and React fetch rules.",
+          "summary": "PASS. Existing routes/methods/payload allowlists/owner isolation and server authorization remain intact; browser helpers no longer use NEXT_PUBLIC_API_URL. No secret added to NEXT_PUBLIC_*, no Authorization/owner identity header, no cached CSRF, no mutation replay, no backend/schema/dependency changes. Word/IPA error aliases preserve status/instanceof handlers; 401 maps to existing UI boundary behavior. No confirmed scoped security finding. Controlled browser fixtures do not prove backend OIDC or real-database authorization; those unchanged services were not retested."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/lib/api-client.ts",
+          "observation": "Shared same-origin GET/write, total deadline, fresh CSRF and ApiError with optional Problem Details."
+        },
+        {
+          "path": "FE/src/features/account/components/profile-form.tsx",
+          "observation": "Profile and account deletion use apiWrite while retaining request fields and reauth URL checks."
+        },
+        {
+          "path": "FE/src/features/vocabulary/word-notes-api.ts",
+          "observation": "Word lookup/notebook callers use shared helpers; WordApiError is a compatibility alias."
+        }
+      ]
+    },
+    {
+      "id": "SEC-001",
+      "name": "Harden public API surface",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STRICT. Tighten CORS to what the same-origin frontend needs and rate-limit the public dictionary lookup.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "API-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "SEC-001-AC1",
+          "description": "CORS configuration matches actual use: either disabled outside local development or limited to the configured origin with every method the API exposes; CORS is not treated as authorization."
+        },
+        {
+          "id": "SEC-001-AC2",
+          "description": "Public GET /api/v1/dictionary (and senses if public) is rate-limited per client with a 429 problem+json response and no-store, without affecting authenticated limits."
+        },
+        {
+          "id": "SEC-001-AC3",
+          "description": "No change to authentication, CSRF, session or role rules."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "SEC-001-V1",
+          "description": "CORS preflight and rate-limit integration tests (allowed, rejected, limit reset). Focused backend integration tests, including negative and User A versus User B cases, run only through the approved disposable test-database plan (node harness/verify.mjs --backend --allow-test-migrations).",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "SEC-001-AC1",
+            "SEC-001-AC2",
+            "SEC-001-AC3"
+          ]
+        },
+        {
+          "id": "SEC-001-V2",
+          "description": "Focused security review using the security-review skill and docs/security-guidelines.md.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "SEC-001-AC1",
+            "SEC-001-AC2",
+            "SEC-001-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-14T16:37:50.095Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "04ee9b9f5797a1e47ecc243fc260e08eaadf8db7757b0ba10c2679181adadf38",
+          "cwd": "BE",
+          "scope": "BE/src/main/java/com/tenglish/config/WebConfig.java, BE/src/test/java/com/tenglish/dictionary/PublicDictionarySecurityTests.java; SHA256 sorted relative path/NUL/raw bytes/NUL",
+          "requirement_id": "SEC-001-V1",
+          "outcome": "fail",
+          "command": "Focused Maven -Dtest=PublicDictionarySecurityTests,DictionaryServiceTests,DictionarySensesSecurityTests test using harness/verify.mjs backendEnvironment; node harness/verify.mjs --backend --allow-test-migrations",
+          "summary": "Focused21/21 PASS. Full H2 final134 tests:120 pass,13 skip,1 pre-existing failure: AccountPersistenceIntegrationTests line47 expects14 migrations, actual15. Baseline129 tests had same failure. Five added CORS/rate-limit/security-chain tests pass. No PostgreSQL verification or production packaging claim. See docs/reviews/sec-001-public-api.md."
+        },
+        {
+          "checked_at": "2026-11-14T16:37:50.095Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "04ee9b9f5797a1e47ecc243fc260e08eaadf8db7757b0ba10c2679181adadf38",
+          "cwd": "BE",
+          "scope": "BE/src/main/java/com/tenglish/config/WebConfig.java, BE/src/test/java/com/tenglish/dictionary/PublicDictionarySecurityTests.java; SHA256 sorted relative path/NUL/raw bytes/NUL",
+          "requirement_id": "SEC-001-V2",
+          "outcome": "pass",
+          "procedure": "Applied security-review: reviewed WebConfig, real SecurityConfig/SessionPolicyFilter, DictionaryController/Service and exception handler; tested CORS grants versus authentication/CSRF, exact origins, client-IP spoofing, owner-isolated quota and reset; preserved private senses and all auth/session/role rules.",
+          "summary": "No confirmed scoped defect. Existing limiter retained, no duplicate limiter. Process-local bounded map/global quota and proxy-IP limitations documented; no distributed/proxy/OIDC/PostgreSQL proof claimed. No schema or dependency change. docs/reviews/sec-001-public-api.md."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "BE/src/main/java/com/tenglish/config/WebConfig.java",
+          "observation": "allowedMethods lists GET, PUT, POST, OPTIONS only."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/vocabulary/notes/WordRequestLimitFilter.java",
+          "observation": "Limit applies only to POST /api/v1/me/word-notes."
+        }
+      ]
+    },
+    {
+      "id": "OPS-001",
+      "name": "Structured backend logging and request correlation",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Add free, self-hosted operational visibility: structured logs with a request ID and logged server errors.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "FOUNDATION-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "OPS-001-AC1",
+          "description": "Each request gets a correlation ID (accepted from a safe incoming header or generated) that is logged and returned in a response header."
+        },
+        {
+          "id": "OPS-001-AC2",
+          "description": "Unhandled 5xx errors are logged once with correlation ID, path and exception type; problem+json responses never expose stack traces."
+        },
+        {
+          "id": "OPS-001-AC3",
+          "description": "Logs never contain session IDs, CSRF tokens, OAuth tokens, cookies, emails or other personal data; production uses a structured (JSON) format."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "OPS-001-V1",
+          "description": "Tests for correlation header propagation and 5xx logging with captured output asserting redaction. Focused backend integration tests, including negative and User A versus User B cases, run only through the approved disposable test-database plan (node harness/verify.mjs --backend --allow-test-migrations).",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "OPS-001-AC1",
+            "OPS-001-AC2",
+            "OPS-001-AC3"
+          ]
+        },
+        {
+          "id": "OPS-001-V2",
+          "description": "Security review of logged fields against docs/security-guidelines.md.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "OPS-001-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-14T16:53:31.777Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d41f879cb2875e77383a7124b03fd4b4897ecf2e18849ee8fbe46576e07e0f24",
+          "cwd": "BE",
+          "scope": "BE/src/main/java/com/tenglish/account/service/AccountDeletionService.java, BE/src/main/java/com/tenglish/common/RequestCorrelationFilter.java, BE/src/main/java/com/tenglish/common/RequestErrorConfiguration.java, BE/src/main/java/com/tenglish/common/RequestLog.java, BE/src/main/resources/application-prod.yml, BE/src/main/resources/application.yml, BE/src/test/java/com/tenglish/common/RequestLoggingTests.java; SHA256 sorted relative path/NUL/raw bytes/NUL",
+          "requirement_id": "OPS-001-V1",
+          "outcome": "fail",
+          "command": "Focused mvnw.cmd -B -ntp -Dtest=RequestLoggingTests,PublicDictionarySecurityTests,DictionarySensesSecurityTests test using harness/verify.mjs backendEnvironment; node harness/verify.mjs --backend --allow-test-migrations",
+          "summary": "Baseline8/8 and finalfocused16/16 PASS. Final full guarded H2 verification142 tests:128 pass,13 skipped,1 pre-existing AccountPersistenceIntegrationTests:47 failure (expected14 migrations, actual15). All8 new OPS tests pass, including real production JSON encoding/allowlist redaction, development PatternLayout, safe/repeated headers, 401/403, MVC/filter errors logged once, 400/404/405 preservation, MDC cleanup/restoration and User A/B log separation. Packaging/PostgreSQL not claimed. Report docs/reviews/ops-001-logging.md."
+        },
+        {
+          "checked_at": "2026-11-14T16:53:31.777Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d41f879cb2875e77383a7124b03fd4b4897ecf2e18849ee8fbe46576e07e0f24",
+          "cwd": "BE",
+          "scope": "BE/src/main/java/com/tenglish/account/service/AccountDeletionService.java, BE/src/main/java/com/tenglish/common/RequestCorrelationFilter.java, BE/src/main/java/com/tenglish/common/RequestErrorConfiguration.java, BE/src/main/java/com/tenglish/common/RequestLog.java, BE/src/main/resources/application-prod.yml, BE/src/main/resources/application.yml, BE/src/test/java/com/tenglish/common/RequestLoggingTests.java; SHA256 sorted relative path/NUL/raw bytes/NUL",
+          "requirement_id": "OPS-001-V2",
+          "outcome": "pass",
+          "procedure": "security-review: inspected input UUID validation, outer filter placement, MDC restore, MVC resolver ordering, matched route-template fields, generic problem+json and current logger inventory. Encoded captured events with Boot StructuredLogEncoder and actual production YAML; tested allowlist excludes raw exception messages/stack traces and sensitive extra fields.",
+          "summary": "No confirmed scoped defect. No principal/session/CSRF/OAuth/cookie/body/query/raw URL logged by new application events; only safe route/class/status/event fields. Production console JSON allowlist suppresses free-form content. Existing auth/session/CSRF/roles and deletion behavior unchanged. External appenders/proxy logs, committed transport failures, async APIs, actual deployment and OIDC/PostgreSQL are not claimed. See docs/reviews/ops-001-logging.md."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "BE/src/main/java/com/tenglish/common/RequestCorrelationFilter.java",
+          "observation": "UUID-only X-Request-ID with response propagation and MDC lifecycle; highest-precedence servlet filter."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/common/RequestErrorConfiguration.java",
+          "observation": "Last-resort MVC resolver logs one sanitized unhandled error and returns generic no-store problem+json."
+        },
+        {
+          "path": "BE/src/main/resources/application-prod.yml",
+          "observation": "Built-in ECS JSON output with explicit safe-field allowlist."
+        }
+      ]
+    },
+    {
+      "id": "SEO-001",
+      "name": "Public guest metadata, sitemap and robots",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: FAST. Make public guest learning pages discoverable without exposing signed-in routes.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "LOCALE-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "SEO-001-AC1",
+          "description": "Guest section pages export localized titles and descriptions."
+        },
+        {
+          "id": "SEO-001-AC2",
+          "description": "sitemap.ts lists only public routes; robots.ts disallows /home, /admin and /api."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "SEO-001-V1",
+          "description": "Build output and unit checks for metadata, sitemap and robots content plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "SEO-001-AC1",
+            "SEO-001-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/app/layout.tsx",
+          "observation": "Only the root layout defines metadata; no sitemap.ts or robots.ts exists in FE/src/app."
+        }
+      ]
+    },
+    {
+      "id": "PROGRESS-005",
+      "name": "Learning activity credit for local lessons",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STRICT. Let finishing static Reading, Listening, Speaking and Writing lessons count toward the daily activity streak without trusted scores. Reverses the earlier rule in FE/src/features/reading/catalog.ts and needs explicit user approval of that change.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "PROGRESS-003",
+        "READING-003",
+        "LISTENING-007",
+        "SPEAKING-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "PROGRESS-005-AC1",
+          "description": "A signed-in learner who finishes a static lesson records at most one activity per lesson key per day; the endpoint accepts only allowlisted lesson keys and records completion, never a score."
+        },
+        {
+          "id": "PROGRESS-005-AC2",
+          "description": "Daily streak and history reflect these activities; replays, concurrent submits and forged keys cannot inflate the streak."
+        },
+        {
+          "id": "PROGRESS-005-AC3",
+          "description": "Guests record nothing and see a sign-in hint; the request is CSRF-protected and scoped to the authenticated user."
+        },
+        {
+          "id": "PROGRESS-005-AC4",
+          "description": "Any schema change ships with an approved plan in docs/migrations; existing streak data is unchanged."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "PROGRESS-005-V1",
+          "description": "Idempotency, forged-key, guest, CSRF and User A versus User B tests. Focused backend integration tests, including negative and User A versus User B cases, run only through the approved disposable test-database plan (node harness/verify.mjs --backend --allow-test-migrations).",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PROGRESS-005-AC1",
+            "PROGRESS-005-AC2",
+            "PROGRESS-005-AC3",
+            "PROGRESS-005-AC4"
+          ]
+        },
+        {
+          "id": "PROGRESS-005-V2",
+          "description": "FE tests for completion-triggered recording and guest behavior plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PROGRESS-005-AC1",
+            "PROGRESS-005-AC3"
+          ]
+        },
+        {
+          "id": "PROGRESS-005-V3",
+          "description": "Security review plus migration plan review if a schema change is needed.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "PROGRESS-005-AC1",
+            "PROGRESS-005-AC3",
+            "PROGRESS-005-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/reading/catalog.ts",
+          "observation": "Comment states local exercises must not submit trusted scores, progress or streak credits."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/progress/service/LearningStreakService.java",
+          "observation": "Existing streak service over learning_activity_days."
+        }
+      ]
+    },
+    {
+      "id": "ONBOARD-001",
+      "name": "Level check and suggested starting path",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Help absolute beginners to intermediate Vietnamese adults choose where to start across the four skills.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "LOCALE-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "ONBOARD-001-AC1",
+          "description": "First visit (guest or signed-in) offers an optional short level check (about 5 to 8 items) with a skip option; the result maps to A0/A1/A2/B1."
+        },
+        {
+          "id": "ONBOARD-001-AC2",
+          "description": "The result suggests concrete first lessons per available skill and can be retaken or changed; it is stored locally only, no account persistence in this scope."
+        },
+        {
+          "id": "ONBOARD-001-AC3",
+          "description": "Accessible for keyboard and screen readers, localized, with clear feedback that does not rely on color alone."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "ONBOARD-001-V1",
+          "description": "Unit tests for scoring/mapping and an e2e journey for take, skip and retake plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ONBOARD-001-AC1",
+            "ONBOARD-001-AC2",
+            "ONBOARD-001-AC3"
+          ]
+        },
+        {
+          "id": "ONBOARD-001-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "ONBOARD-001-AC1",
+            "ONBOARD-001-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "WRITING-001",
+      "name": "Local writing practice",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Add the missing fourth skill with free, rule-based checking and no AI service.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "UI-008",
+        "GUEST-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "WRITING-001-AC1",
+          "description": "A Writing section (signed-in and guest) offers static lessons with sentence building, Vietnamese-to-English translation and dictation-to-text tasks at A0 to B1."
+        },
+        {
+          "id": "WRITING-001-AC2",
+          "description": "Answers are checked against several accepted forms with normalization (case, punctuation, contractions) and targeted hints for common Vietnamese learner errors (articles, plurals, tense, word order)."
+        },
+        {
+          "id": "WRITING-001-AC3",
+          "description": "Feedback shows the learner's answer, an accepted answer and the hint; session-only results; no score is sent to the server."
+        },
+        {
+          "id": "WRITING-001-AC4",
+          "description": "Responsive, accessible, localized, with loading, empty and error states."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "WRITING-001-V1",
+          "description": "Unit tests for the checking engine and accepted-answer data, e2e journeys for each task type plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "WRITING-001-AC1",
+            "WRITING-001-AC2",
+            "WRITING-001-AC3",
+            "WRITING-001-AC4"
+          ]
+        },
+        {
+          "id": "WRITING-001-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules. Also review lesson English and translations.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "WRITING-001-AC1",
+            "WRITING-001-AC2",
+            "WRITING-001-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "VOCAB-008",
+      "name": "Spaced repetition review for saved words",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STRICT. Turn the personal notebook into a daily review queue to improve retention.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "VOCAB-004",
+        "VOCAB-007"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-008-AC1",
+          "description": "Each saved word has a review schedule (due date and interval) updated by the learner's recall rating using a documented SM-2-style rule."
+        },
+        {
+          "id": "VOCAB-008-AC2",
+          "description": "Home and Vocabulary show the number of words due today and a review session that serves only due words."
+        },
+        {
+          "id": "VOCAB-008-AC3",
+          "description": "Scheduling data is scoped to the owner, deleted with the account and covered by an approved forward-only migration."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-008-V1",
+          "description": "Scheduling unit tests, API tests for ownership and invalid ratings, and migration tests on PostgreSQL. Focused backend integration tests, including negative and User A versus User B cases, run only through the approved disposable test-database plan (node harness/verify.mjs --backend --allow-test-migrations).",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-008-AC1",
+            "VOCAB-008-AC3"
+          ]
+        },
+        {
+          "id": "VOCAB-008-V2",
+          "description": "FE tests for the due count and review session plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-008-AC1",
+            "VOCAB-008-AC2"
+          ]
+        },
+        {
+          "id": "VOCAB-008-V3",
+          "description": "Migration plan in docs/migrations and security review of the new personal data.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "VOCAB-008-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "BE/src/main/resources/db/migration/V13__create_word_notes.sql",
+          "observation": "Personal word notes table owned by user with cascade delete."
+        }
+      ]
+    },
+    {
+      "id": "LISTENING-008",
+      "name": "Shadowing practice with self-assessment",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Combine listening and speaking for free: listen to a sentence, record locally, compare and self-rate. No automated scoring.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "LISTENING-007",
+        "SPEAKING-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "LISTENING-008-AC1",
+          "description": "Learner can play a timed sentence, record their own attempt locally and replay both versions one after the other."
+        },
+        {
+          "id": "LISTENING-008-AC2",
+          "description": "Learner self-rates each sentence; ratings are session-only and recordings never leave the device."
+        },
+        {
+          "id": "LISTENING-008-AC3",
+          "description": "Microphone denial, unsupported browsers and interruptions show clear localized states; audio stops on navigation."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "LISTENING-008-V1",
+          "description": "Tests with controlled media APIs for record, compare, deny and cleanup plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LISTENING-008-AC1",
+            "LISTENING-008-AC2",
+            "LISTENING-008-AC3"
+          ]
+        },
+        {
+          "id": "LISTENING-008-V2",
+          "description": "Real-device check on one mobile and one desktop browser; record devices and limits honestly.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "LISTENING-008-AC1",
+            "LISTENING-008-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "LOCALE-002",
+      "name": "Server-rendered interface locale",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Render the chosen locale on the server to remove the Vietnamese-first flash and set the correct html lang.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "LOCALE-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "LOCALE-002-AC1",
+          "description": "The chosen locale is stored in a non-sensitive cookie and read on the server; html lang and first paint match it."
+        },
+        {
+          "id": "LOCALE-002-AC2",
+          "description": "Existing localStorage choices migrate once; no hydration mismatch warnings."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "LOCALE-002-V1",
+          "description": "e2e checks of first-paint lang per locale and the migration path plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LOCALE-002-AC1",
+            "LOCALE-002-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/app/layout.tsx",
+          "observation": "html lang is hard-coded to vi; locale is restored client-side after hydration."
+        }
+      ]
+    },
+    {
+      "id": "PERF-001",
+      "name": "Measure and split heavy static course data",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Keep mobile load fast as static course data grows.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "JPN-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "PERF-001-AC1",
+          "description": "Record per-route JS size from a production build before and after, in a review doc."
+        },
+        {
+          "id": "PERF-001-AC2",
+          "description": "Large static catalogs (Japanese first) load only on routes that use them, with a loading state; behavior unchanged."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "PERF-001-V1",
+          "description": "Before/after build size comparison plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PERF-001-AC1",
+            "PERF-001-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/japanese/catalog.ts",
+          "observation": "Imports several large JSON data files statically."
+        }
+      ]
+    },
+    {
+      "id": "PROGRESS-006",
+      "name": "Daily goal",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STRICT. Give learners a small daily target tied to the streak.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "PROGRESS-005"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "PROGRESS-006-AC1",
+          "description": "Signed-in learners choose a daily goal (for example 1, 2 or 3 activities) and see today's progress on Home."
+        },
+        {
+          "id": "PROGRESS-006-AC2",
+          "description": "The goal is owner-scoped personal data with an approved migration if persisted; streak rules are unchanged unless the user approves a freeze rule separately."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "PROGRESS-006-V1",
+          "description": "API and FE tests for goal setting, progress and ownership. Focused backend integration tests, including negative and User A versus User B cases, run only through the approved disposable test-database plan (node harness/verify.mjs --backend --allow-test-migrations).",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "PROGRESS-006-AC1",
+            "PROGRESS-006-AC2"
+          ]
+        },
+        {
+          "id": "PROGRESS-006-V2",
+          "description": "Security and migration review.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "PROGRESS-006-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "CONTENT-002",
+      "name": "Canonical lesson content source decision",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STRICT. Decide whether lesson content stays as static FE catalogs or moves to the database lessons/exercises tables. Architecture decision only.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "PROGRESS-005"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-002-AC1",
+          "description": "A decision record in docs/decisions compares both options (authoring, progress linkage, migration cost, guest access) and states the user-approved choice."
+        },
+        {
+          "id": "CONTENT-002-AC2",
+          "description": "Follow-up features are added to the backlog; no product code changes in this scope."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-002-V1",
+          "description": "User approval of the decision record and backlog follow-ups.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "CONTENT-002-AC1",
+            "CONTENT-002-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "BE/src/main/resources/db/migration/V6__create_learning_content_foundations.sql",
+          "observation": "Creates lessons, exercises and vocabulary tables while FE content is static."
+        }
+      ]
+    },
+    {
+      "id": "COURSE-001",
+      "name": "Four-skill learning path",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Fill the course section with a level-based weekly path covering listening, speaking, reading and writing.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "ONBOARD-001",
+        "WRITING-001",
+        "PROGRESS-005",
+        "LISTENING-008"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "COURSE-001-AC1",
+          "description": "Each level shows weekly units with one lesson per skill, ordered from the level check result."
+        },
+        {
+          "id": "COURSE-001-AC2",
+          "description": "Completed lessons are marked from recorded activity for signed-in learners; guests see the path without persistence."
+        },
+        {
+          "id": "COURSE-001-AC3",
+          "description": "Course navigation becomes available and is localized and accessible."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "COURSE-001-V1",
+          "description": "Unit and e2e tests for path ordering, completion marks and guest mode plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "COURSE-001-AC1",
+            "COURSE-001-AC2",
+            "COURSE-001-AC3"
+          ]
+        },
+        {
+          "id": "COURSE-001-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "COURSE-001-AC1",
+            "COURSE-001-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "OPS-002",
+      "name": "Production hosting and delivery pipeline",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STRICT. Choose hosting, write the deployment runbook (dedicated migration role, secrets outside Git, secure cookies) and add a delivery job.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [
+        "OPS-001",
+        "SEC-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "OPS-002-AC1",
+          "description": "docs/deployment.md covers hosting, environment and secrets, migration role, backup and restore, and rollback."
+        },
+        {
+          "id": "OPS-002-AC2",
+          "description": "A delivery workflow deploys only from an approved branch after CI passes, with manual approval for migrations."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "OPS-002-V1",
+          "description": "User-approved runbook and a recorded dry-run deployment.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "OPS-002-AC1",
+            "OPS-002-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": "Deferred by the user: requires a paid external service or hosting. Resume only when the user approves the cost and provider.",
+      "existing_implementation": [
+        {
+          "path": "docs/architecture.md",
+          "observation": "States the gateway and auth design is approved design, not deployed infrastructure."
+        }
+      ]
+    },
+    {
+      "id": "OPS-003",
+      "name": "Error monitoring service",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STRICT. Send FE and BE errors to an external monitoring service.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [
+        "OPS-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "OPS-003-AC1",
+          "description": "FE and BE errors reach the chosen service with release and correlation ID; personal data and tokens are scrubbed before sending."
+        },
+        {
+          "id": "OPS-003-AC2",
+          "description": "Alerting thresholds and data retention are documented."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "OPS-003-V1",
+          "description": "Tests asserting scrubbing of sensitive fields before sending.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "OPS-003-AC1"
+          ]
+        },
+        {
+          "id": "OPS-003-V2",
+          "description": "Privacy and security review of the provider and retained data.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "OPS-003-AC1",
+            "OPS-003-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": "Deferred by the user: requires a paid external service or hosting. Resume only when the user approves the cost and provider.",
+      "existing_implementation": []
+    },
+    {
+      "id": "SPEAKING-002",
+      "name": "Automated sentence speaking feedback",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STRICT. AI speech assessment for speaking and shadowing sentences, building on the IPA-003 provider decision.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [
+        "IPA-003",
+        "LISTENING-008"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "SPEAKING-002-AC1",
+          "description": "Learners get per-word accuracy and fluency feedback on a recorded sentence through the approved provider, with explicit consent before upload."
+        },
+        {
+          "id": "SPEAKING-002-AC2",
+          "description": "Audio is not retained beyond the request unless the user approves otherwise; cost limits and per-user quotas are enforced server-side."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "SPEAKING-002-V1",
+          "description": "Tests with a controlled provider for consent, quotas and failure states. Focused backend integration tests, including negative and User A versus User B cases, run only through the approved disposable test-database plan (node harness/verify.mjs --backend --allow-test-migrations).",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "SPEAKING-002-AC1",
+            "SPEAKING-002-AC2"
+          ]
+        },
+        {
+          "id": "SPEAKING-002-V2",
+          "description": "Security, privacy and cost review.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "SPEAKING-002-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": "Deferred by the user: requires a paid external service or hosting. Resume only when the user approves the cost and provider.",
+      "existing_implementation": []
+    },
+    {
+      "id": "WRITING-002",
+      "name": "AI writing feedback",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STRICT. AI-generated corrections and explanations for free-form writing beyond the rule-based WRITING-001 checks.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [
+        "WRITING-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "WRITING-002-AC1",
+          "description": "Learners receive corrections with short explanations in their interface language for free-form answers, clearly labelled as AI feedback."
+        },
+        {
+          "id": "WRITING-002-AC2",
+          "description": "Requests go through the backend with per-user quotas, cost limits and no storage of the text unless the user approves it."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "WRITING-002-V1",
+          "description": "Tests with a controlled provider for quotas, failures and labelling. Focused backend integration tests, including negative and User A versus User B cases, run only through the approved disposable test-database plan (node harness/verify.mjs --backend --allow-test-migrations).",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "WRITING-002-AC1",
+            "WRITING-002-AC2"
+          ]
+        },
+        {
+          "id": "WRITING-002-V2",
+          "description": "Security, privacy and cost review.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "WRITING-002-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": "Deferred by the user: requires a paid external service or hosting. Resume only when the user approves the cost and provider.",
+      "existing_implementation": []
+    },
+    {
+      "id": "UI-009",
+      "name": "Persistent learning header and lesson back navigation",
+      "description": "Approved shared sticky header and inline lesson return navigation on account and guest screens. STANDARD; visual-only, existing actions preserved.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "UI-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "UI-009-AC1",
+          "description": "Shared learning header remains visible during scrolling for account/guest, with actual responsive/text-size height used by IPA tabs and mobile menu."
+        },
+        {
+          "id": "UI-009-AC2",
+          "description": "Existing Reading/Listening/Japanese-game and IPA-quiz inline exit navigation remains visible below the header; no overlapping sticky questions, hidden focus or horizontal overflow."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-009-V1",
+          "description": "Focused component/browser regressions followed by affected frontend lint, unit, typecheck and production build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-009-AC1",
+            "UI-009-AC2"
+          ]
+        },
+        {
+          "id": "UI-009-V2",
+          "description": "Real scrolled viewport coordinate checks and inspected screenshots at375/768/1440, light/dark, M/L, including short mobile viewport.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "UI-009-AC1",
+            "UI-009-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-14T17:17:05.585Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d694adab1aefab54d164688d1b56b0b850f463572caeab09a141b2d37295b6e9",
+          "cwd": "FE",
+          "scope": "FE/src/app/globals.css, FE/src/components/lesson-back-bar.module.css, FE/src/components/lesson-back-bar.tsx, FE/src/features/home/components/learning-shell.tsx, FE/src/features/ipa/components/ipa-quiz.tsx, FE/src/features/japanese/japanese-typing-game.tsx, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/components/vocabulary-preview.tsx, FE/src/features/reading/components/reading-practice.module.css, FE/src/features/reading/components/reading-practice.tsx, FE/tests/e2e/sticky-learning-navigation.spec.ts; sorted relative path/NUL/raw bytes/NUL SHA256",
+          "requirement_id": "UI-009-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/learning-shell.test.tsx tests/unit/reading-practice.test.tsx tests/unit/listening-practice.test.tsx tests/unit/ipa-quiz.test.tsx; npm.cmd test -- --run tests/unit/listening-preview.test.tsx tests/unit/japanese-typing-game-ui.test.tsx; npm.cmd test -- --maxWorkers=1; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build; npx.cmd --no-install playwright test tests/e2e/sticky-learning-navigation.spec.ts tests/e2e/lesson-composition.spec.ts tests/e2e/shared-navigation-dialog.spec.ts --project=desktop --reporter=line",
+          "summary": "Final PASS231/231 units,26/26 browser cases,lint,typecheck,normal production build17 pages. Focused18+8 PASS. Initial JSX omission fixed; early browser revealed Listening preview also needed shared bar, fixed. Japanese exit test corrected to preserve selected state. Initial two-worker full unit run timed out amid concurrent Japanese tests and lost workers; owned stalled run stopped, final single-worker suite passed without changing timeouts. No backend/dependency/functionality changes. docs/reviews/ui-009-sticky-navigation.md."
+        },
+        {
+          "checked_at": "2026-11-14T17:17:05.585Z",
+          "revision": "f6e4815b3cae45b8412554c8ae4a15f52279cf11",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d694adab1aefab54d164688d1b56b0b850f463572caeab09a141b2d37295b6e9",
+          "cwd": "FE",
+          "scope": "FE/src/app/globals.css, FE/src/components/lesson-back-bar.module.css, FE/src/components/lesson-back-bar.tsx, FE/src/features/home/components/learning-shell.tsx, FE/src/features/ipa/components/ipa-quiz.tsx, FE/src/features/japanese/japanese-typing-game.tsx, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/components/vocabulary-preview.tsx, FE/src/features/reading/components/reading-practice.module.css, FE/src/features/reading/components/reading-practice.tsx, FE/tests/e2e/sticky-learning-navigation.spec.ts; sorted relative path/NUL/raw bytes/NUL SHA256",
+          "requirement_id": "UI-009-V2",
+          "outcome": "pass",
+          "procedure": "Ran viewport coordinate assertions at375x640/768x900/1440x900 for light/dark and M/L, guest/account Reading/Listening preview/session. Verified header y0 and exit bar at actual header bottom, final-answer reachability, keyboard/focus,44px back targets,no document overflow and scoped axe. Inspected79 original captures via four full contact sheets plus full-resolution representative mobile/tablet/desktop/IPA images; fixed tablet L label wrapping then recaptured. Extra IPA tab/quiz and Japanese-game exit checks.",
+          "summary": "PASS. Final79 PNGs and contact sheets retained at docs/reviews/evidence/ui-009/2026-11-15-final; before-tablet captures preserved separately. Existing tokens/themes retained; no separate remeasurement of unchanged token contrast. No physical-device/WebKit/Firefox/real-audio/backend/all-locale claim. Report docs/reviews/ui-009-sticky-navigation.md."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": []
     }
   ]
 }

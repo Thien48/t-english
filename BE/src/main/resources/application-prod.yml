@@ -8,3 +8,11 @@ server:
         same-site: lax
         path: /
         max-age: 30d
+
+logging:
+  structured:
+    format:
+      console: ecs
+    json:
+      # Allowlisted operational fields only: framework exception messages can contain personal data too.
+      include: "@timestamp,log.level,log.logger,service.name,request_id,event,path,status,exception_type,purged_count"

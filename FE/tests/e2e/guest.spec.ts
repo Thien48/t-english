@@ -18,7 +18,7 @@ for (const locale of ["vi", "en", "es"] as const) test(`guest learning without p
   await page.screenshot({ path: testInfo.outputPath("guest-ipa.png") });
   await page.goto("/guest/reading"); await page.getByRole("button", { name: /A morning at the café/ }).click(); await page.getByRole("button", { name: "usually", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "usually" }); await expect(dialog.getByRole("link", { name: g.save })).toBeVisible(); await expect(dialog.getByRole("button", { name: r.save, exact: true })).toHaveCount(0); await page.keyboard.press("Escape");
-  await page.goto("/guest/vocabulary"); await expect(page.getByText(g.personal, { exact: true })).toBeVisible(); await expect(page.getByRole("link", { name: g.reading })).toHaveAttribute("href", "/guest/reading");
+  await page.goto("/guest/vocabulary"); await expect(page.getByText(g.personal, { exact: true })).toBeVisible(); await expect(page.getByRole("link", { name: g.reading })).toHaveAttribute("href", "/guest/reading"); await page.screenshot({ path: testInfo.outputPath("guest-vocabulary-gate.png"), fullPage: true });
   for (const section of ["listening", "speaking", "teleprompter"]) { await page.goto(`/guest/${section}`); await expect(page.getByRole("heading", { level: 1 })).toBeVisible(); await expect(page).not.toHaveURL(/\/login$/); }
   expect(privateCalls).toEqual([]); expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

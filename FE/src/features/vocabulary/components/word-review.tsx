@@ -49,7 +49,7 @@ export function WordReview({ notes, onClose, onEnriched }: { notes: WordNote[]; 
         {total > 0 && <progress className={styles.bar} value={round.remembered} max={total} aria-label={t.progress} />}
       </div>
     </div>
-    <div className={styles.content}>
+    <div className={styles.content} data-flashcard-content>
       {card ? <div className={round.revealed ? styles.card + " " + styles.back : styles.card} data-app-card="accent" data-flashcard-face={round.revealed ? "back" : "front"}>
         <svg className={styles.waves} viewBox="0 0 560 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C130-20 225 125 390 58S530 15 560 4V90H0Z" /><path d="M0 53C170 5 270 133 440 66S530 35 560 24V90H0Z" /></svg>
         <WordPartOfSpeech key={card.id} autoLookup={!(card.id in parts)} note={parts[card.id] ? { ...card, partOfSpeech: parts[card.id] } : card} onEnriched={note => { setParts(current => ({ ...current, [note.id]: note.partOfSpeech ?? "" })); onEnriched?.(note); }} />

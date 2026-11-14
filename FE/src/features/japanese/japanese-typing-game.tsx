@@ -1,5 +1,7 @@
 "use client";
 
+import { LessonBackBar } from "@/components/lesson-back-bar";
+
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, Crosshair, Pause, Play, RotateCcw, Volume2 } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
@@ -9,6 +11,7 @@ import { japaneseGameCopy } from '@/i18n/japanese-game';
 import { japaneseAudioCopy } from '@/i18n/japanese-audio';
 import { catalog, snapshot } from './catalog';
 import { KanjiFurigana } from './kanji-furigana';
+import { JapaneseExampleNotes } from './japanese-example-notes';
 import { useJapaneseSpeech } from './use-japanese-speech';
 import { acceptsAnswer, buildTargets, createRound, kanaToRomaji, retryTargets, roundReducer, roundSummary, shuffleTargets, type Category, type GameResult, type GameTarget, type RoundAction, type RoundState } from './typing-game';
 import styles from './japanese-typing-game.module.css';
@@ -33,7 +36,7 @@ function AnswerDetails({ target, speech, labels: t }: { target: GameTarget; spee
           {listen('-word', example.reading, `${audio.word} ${example.word}`)}
           <p className={styles.sentence} lang="ja"><KanjiFurigana text={example.furigana} /></p>
           {listen('-sentence', example.kana, `${audio.sentence} ${example.sentence}`, audio.sentence)}
-          <p lang="vi">{example.translation}</p><small className={styles.muted}>{t.ai}</small>
+          <p lang="vi">{example.translation}</p><JapaneseExampleNotes example={example} /><small className={styles.muted}>{t.ai}</small>
           <a className={styles.source} href={`https://tatoeba.org/en/sentences/show/${example.sentenceId}`}>{t.source} #{example.sentenceId}</a>
         </> : <p className={styles.muted}>{t.missing}</p>}
       </section>;
@@ -118,7 +121,7 @@ export default function JapaneseTypingGame({ selected, onExit }: { selected: str
   const summary = roundSummary(round?.results ?? []);
 
   return <section className={styles.game} aria-labelledby={`${gameId}-title`}>
-    <header className={styles.header}><button type="button" onClick={exit}><ArrowLeft size={18} aria-hidden="true" />{round ? t.exit : t.back}</button><h1 id={`${gameId}-title`}>{t.title}</h1></header>
+    <LessonBackBar><header className={styles.header}><button type="button" onClick={exit}><ArrowLeft size={18} aria-hidden="true" />{round ? t.exit : t.back}</button><h1 id={`${gameId}-title`}>{t.title}</h1></header></LessonBackBar>
     <p className={styles.muted}>{t.note}</p>
     <p role="status" className={speech.error ? styles.error : styles.audioStatus}>{speech.error ? audio[speech.error] : speech.loading ? audio.loading : speech.playingId ? audio.playing : null}</p>
     {(speech.loading || speech.playingId) && <button type="button" onClick={stop}>{t.stop}</button>}

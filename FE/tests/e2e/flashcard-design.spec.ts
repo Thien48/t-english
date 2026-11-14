@@ -18,6 +18,13 @@ for (const width of [375,768,1440]) for (const theme of ["light","dark"]) {
     await expect(dialog.locator('[data-flashcard-face="front"]')).toHaveCount(1);
     await expect(dialog.getByText("noun", { exact:true })).toBeVisible();
     await expect(dialog.getByText("nhiệt độ", { exact:true })).toHaveCount(0);
+    if (width < 640) {
+      const card = await dialog.locator('[data-flashcard-face="front"]').boundingBox();
+      const footer = await dialog.locator("footer").boundingBox();
+      expect(card).not.toBeNull();
+      expect(card!.y).toBeLessThan(height * 0.45);
+      expect(footer!.y - (card!.y + card!.height)).toBeLessThan(40);
+    }
     expect((await new AxeBuilder({ page }).include("dialog").withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze()).violations).toEqual([]);
     await page.screenshot({ path:info.outputPath("front.png") });
     await dialog.getByRole("button", { name:"Xem nghĩa",exact:true }).click();

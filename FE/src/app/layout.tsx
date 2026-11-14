@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "T-English · A little practice, every day",
-  description: "Không gian học tiếng Anh: IPA Lab, nghe, đọc, viết và nói.",
+  description: "Không gian học tiếng Anh: IPA Lab, nghe, đọc và nói.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

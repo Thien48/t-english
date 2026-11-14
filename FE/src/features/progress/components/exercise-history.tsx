@@ -1,5 +1,6 @@
 "use client";
 
+import { apiGet, ApiError } from "@/lib/api-client";
 import { AppCard } from "@/components/app-card";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -17,18 +18,14 @@ export function ExerciseHistory() {
 
   useEffect(() => {
     const controller = new AbortController();
-    void fetch(`/api/v1/me/exercise-attempts?page=${page}&size=10&locale=${locale}`, {
-      credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" }, signal: controller.signal,
-    }).then(async response => {
-      if (response.status === 401) return setLoaded({ locale, page, status: "unauthenticated" });
-      if (!response.ok) return setLoaded({ locale, page, status: "error" });
-      const data = await response.json() as ExerciseAttemptPage;
+    void apiGet<ExerciseAttemptPage>(`/api/v1/me/exercise-attempts?page=${page}&size=10&locale=${locale}`, controller.signal).then(data => {
+      if (controller.signal.aborted) return;
       data.items = Array.isArray(data.items)
         ? data.items.filter(item => typeof item.id === "string" && typeof item.submittedAt === "string"
           && typeof item.score === "number" && typeof item.prompt === "string")
         : [];
       setLoaded({ locale, page, status: "ready", data });
-    }).catch(() => { if (!controller.signal.aborted) setLoaded({ locale, page, status: "error" }); });
+    }).catch(error => { if (!controller.signal.aborted) setLoaded({ locale, page, status: error instanceof ApiError && error.status === 401 ? "unauthenticated" : "error" }); });
     return () => controller.abort();
   }, [locale, page, retry]);
 

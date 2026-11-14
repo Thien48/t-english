@@ -208,7 +208,7 @@
 .srOnly {
   position: absolute;
   width: 1px;
-  height: 1px;
+  height: 1px; /* taste-skill-ignore: Keep visually hidden text available to assistive technology. */
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
@@ -338,15 +338,6 @@
   font-size: calc(25px + var(--font-size-offset, 0px));
 }
 
-/* Keep the study surface independent from notebook paragraph styles. */
-.dialog .card {
-  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 9%, var(--surface)), var(--surface));
-}
-
-:global(.dark) .dialog .card {
-  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 18%, var(--bg)), color-mix(in srgb, var(--accent) 6%, var(--bg)));
-}
-
 .card::before,
 .card::after {
   display: none;
@@ -466,23 +457,24 @@
     flex: 0 0 auto;
     padding-top: 8px;
     background: var(--surface);
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
   }
 
   .content {
-    align-content: start;
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: visible;
   }
 
   .voiceNote {
     font-size: calc(10px + var(--font-size-offset, 0px));
   }
 
-  .content {
-    display: flex;
-    flex: 1 0 auto;
-    flex-direction: column;
-    justify-content: center;
-    overflow: visible;
-  }
 }
 
 @media (max-height: 680px) and (max-width: 639px) {
@@ -494,6 +486,7 @@
     min-height: 230px;
     padding-block: 18px;
   }
+
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -516,8 +509,8 @@
 
 /* Reference card proportions and emerald surfaces. */
 :global(.dark) .dialog {
-  background: linear-gradient(135deg, #082d20, #031b13 75%);
-  border-color: #28523d;
+  background: var(--surface);
+  border-color: var(--line);
 }
 :global(.dark) .dialog .top,
 :global(.dark) .dialog .footer {
@@ -550,5 +543,5 @@
 .dialog .actions button { border-radius: 999px; font-weight: 650; }
 :global(.dark) .dialog .actions button:first-child { background: #482727; color: #ffb8b8; border-color: transparent; }
 :global(.dark) .dialog .actions button.primary { background: #075430; color: #baf4d1; border-color: transparent; }
-@media(max-width:639px) { .dialog .card { min-height: 270px; padding: 22px; } .dialog .card h3 { font-size: calc(32px + var(--font-size-offset,0px)); } .dialog .answer .mainMeaning { font-size: calc(23px + var(--font-size-offset,0px)); } }
+@media(max-width:639px) { .dialog .card { min-height: 270px; margin: 8px auto 16px; padding: 22px; } .dialog .card h3 { font-size: calc(32px + var(--font-size-offset,0px)); } .dialog .answer .mainMeaning { font-size: calc(23px + var(--font-size-offset,0px)); } }
 @media(max-width:639px) { :global(.dark) .dialog .top { background: #08291d; } }

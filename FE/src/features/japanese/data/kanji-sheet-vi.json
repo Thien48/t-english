@@ -1,0 +1,1282 @@
+{
+ "review_status": "ai-generated",
+ "note": "Authored for T-English. Hán Việt readings, Vietnamese meanings and extra basic words are AI-generated and need human review. Bai1.pdf (Riki) was used only as a layout reference; no text was copied from it.",
+ "hanViet": {
+  "一": "NHẤT",
+  "二": "NHỊ",
+  "三": "TAM",
+  "四": "TỨ",
+  "五": "NGŨ",
+  "六": "LỤC",
+  "七": "THẤT",
+  "八": "BÁT",
+  "九": "CỬU",
+  "十": "THẬP",
+  "百": "BÁCH",
+  "千": "THIÊN",
+  "万": "VẠN",
+  "円": "VIÊN",
+  "年": "NIÊN",
+  "日": "NHẬT",
+  "月": "NGUYỆT",
+  "火": "HỎA",
+  "水": "THỦY",
+  "木": "MỘC",
+  "金": "KIM",
+  "土": "THỔ",
+  "曜": "DIỆU",
+  "時": "THỜI",
+  "分": "PHÂN",
+  "半": "BÁN",
+  "今": "KIM",
+  "毎": "MỖI",
+  "前": "TIỀN",
+  "後": "HẬU",
+  "午": "NGỌ",
+  "週": "CHU",
+  "何": "HÀ",
+  "来": "LAI",
+  "先": "TIÊN",
+  "上": "THƯỢNG",
+  "下": "HẠ",
+  "中": "TRUNG",
+  "大": "ĐẠI",
+  "小": "TIỂU",
+  "山": "SƠN",
+  "川": "XUYÊN",
+  "田": "ĐIỀN",
+  "天": "THIÊN",
+  "気": "KHÍ",
+  "雨": "VŨ",
+  "花": "HOA",
+  "電": "ĐIỆN",
+  "車": "XA",
+  "白": "BẠCH",
+  "人": "NHÂN",
+  "男": "NAM",
+  "女": "NỮ",
+  "子": "TỬ",
+  "友": "HỮU",
+  "父": "PHỤ",
+  "母": "MẪU",
+  "外": "NGOẠI",
+  "国": "QUỐC",
+  "語": "NGỮ",
+  "本": "BẢN",
+  "学": "HỌC",
+  "校": "HIỆU",
+  "生": "SINH",
+  "名": "DANH",
+  "見": "KIẾN",
+  "聞": "VĂN",
+  "読": "ĐỘC",
+  "書": "THƯ",
+  "話": "THOẠI",
+  "食": "THỰC",
+  "飲": "ẨM",
+  "行": "HÀNH",
+  "出": "XUẤT",
+  "入": "NHẬP",
+  "東": "ĐÔNG",
+  "西": "TÂY",
+  "南": "NAM",
+  "北": "BẮC",
+  "右": "HỮU",
+  "左": "TẢ",
+  "口": "KHẨU",
+  "目": "MỤC",
+  "耳": "NHĨ",
+  "手": "THỦ",
+  "足": "TÚC",
+  "高": "CAO",
+  "長": "TRƯỜNG",
+  "安": "AN",
+  "新": "TÂN",
+  "古": "CỔ",
+  "少": "THIỂU",
+  "多": "ĐA",
+  "休": "HƯU",
+  "店": "ĐIẾM",
+  "間": "GIAN",
+  "会": "HỘI"
+ },
+ "excludeWords": {
+  "一": [
+   "一月"
+  ],
+  "分": [
+   "大分"
+  ],
+  "二": [
+   "二階建て"
+  ],
+  "毎": [
+   "毎月"
+  ]
+ },
+ "extraWords": {
+  "一": [
+   {
+    "kind": "On",
+    "word": "一月",
+    "reading": "いちがつ",
+    "kanjiReading": "イチ"
+   },
+   {
+    "kind": "Kun",
+    "word": "一人",
+    "reading": "ひとり",
+    "kanjiReading": "ひと-"
+   }
+  ],
+  "二": [
+   {
+    "kind": "On",
+    "word": "二階",
+    "reading": "にかい",
+    "kanjiReading": "ニ"
+   },
+   {
+    "kind": "On",
+    "word": "二時",
+    "reading": "にじ",
+    "kanjiReading": "ニ"
+   }
+  ],
+  "三": [
+   {
+    "kind": "On",
+    "word": "三月",
+    "reading": "さんがつ",
+    "kanjiReading": "サン"
+   }
+  ],
+  "四": [
+   {
+    "kind": "On",
+    "word": "四月",
+    "reading": "しがつ",
+    "kanjiReading": "シ"
+   },
+   {
+    "kind": "Kun",
+    "word": "四時",
+    "reading": "よじ",
+    "kanjiReading": "よ"
+   },
+   {
+    "kind": "Kun",
+    "word": "四人",
+    "reading": "よにん",
+    "kanjiReading": "よ"
+   }
+  ],
+  "五": [
+   {
+    "kind": "On",
+    "word": "五月",
+    "reading": "ごがつ",
+    "kanjiReading": "ゴ"
+   }
+  ],
+  "六": [
+   {
+    "kind": "On",
+    "word": "六月",
+    "reading": "ろくがつ",
+    "kanjiReading": "ロク"
+   }
+  ],
+  "七": [
+   {
+    "kind": "On",
+    "word": "七月",
+    "reading": "しちがつ",
+    "kanjiReading": "シチ"
+   }
+  ],
+  "八": [
+   {
+    "kind": "On",
+    "word": "八月",
+    "reading": "はちがつ",
+    "kanjiReading": "ハチ"
+   }
+  ],
+  "九": [
+   {
+    "kind": "On",
+    "word": "九月",
+    "reading": "くがつ",
+    "kanjiReading": "ク"
+   }
+  ],
+  "十": [
+   {
+    "kind": "On",
+    "word": "十月",
+    "reading": "じゅうがつ",
+    "kanjiReading": "ジュウ"
+   }
+  ],
+  "百": [
+   {
+    "kind": "On",
+    "word": "三百",
+    "reading": "さんびゃく",
+    "kanjiReading": "ビャク"
+   },
+   {
+    "kind": "Kun",
+    "word": "百",
+    "reading": "もも",
+    "kanjiReading": "もも"
+   }
+  ],
+  "円": [
+   {
+    "kind": "On",
+    "word": "円",
+    "reading": "えん",
+    "kanjiReading": "エン"
+   },
+   {
+    "kind": "On",
+    "word": "百円",
+    "reading": "ひゃくえん",
+    "kanjiReading": "エン"
+   },
+   {
+    "kind": "Kun",
+    "word": "円い",
+    "reading": "まるい",
+    "kanjiReading": "まる.い"
+   }
+  ],
+  "月": [
+   {
+    "kind": "On",
+    "word": "月曜日",
+    "reading": "げつようび",
+    "kanjiReading": "ゲツ"
+   },
+   {
+    "kind": "On",
+    "word": "一月",
+    "reading": "いちがつ",
+    "kanjiReading": "ガツ"
+   },
+   {
+    "kind": "Kun",
+    "word": "月",
+    "reading": "つき",
+    "kanjiReading": "つき"
+   }
+  ],
+  "土": [
+   {
+    "kind": "Kun",
+    "word": "土",
+    "reading": "つち",
+    "kanjiReading": "つち"
+   }
+  ],
+  "時": [
+   {
+    "kind": "Kun",
+    "word": "時",
+    "reading": "とき",
+    "kanjiReading": "とき"
+   }
+  ],
+  "分": [
+   {
+    "kind": "On",
+    "word": "五分",
+    "reading": "ごふん",
+    "kanjiReading": "フン"
+   }
+  ],
+  "何": [
+   {
+    "kind": "Kun",
+    "word": "何",
+    "reading": "なに",
+    "kanjiReading": "なに"
+   },
+   {
+    "kind": "Kun",
+    "word": "何時",
+    "reading": "なんじ",
+    "kanjiReading": "なん-"
+   },
+   {
+    "kind": "On",
+    "word": "幾何学",
+    "reading": "きかがく",
+    "kanjiReading": "カ"
+   }
+  ],
+  "毎": [
+   {
+    "kind": "On",
+    "word": "毎日",
+    "reading": "まいにち",
+    "kanjiReading": "マイ"
+   },
+   {
+    "kind": "Kun",
+    "word": "日毎",
+    "reading": "ひごと",
+    "kanjiReading": "ごと"
+   }
+  ],
+  "山": [
+   {
+    "kind": "On",
+    "word": "富士山",
+    "reading": "ふじさん",
+    "kanjiReading": "サン"
+   }
+  ],
+  "川": [
+   {
+    "kind": "Kun",
+    "word": "小川",
+    "reading": "おがわ",
+    "kanjiReading": "かわ"
+   },
+   {
+    "kind": "On",
+    "word": "河川",
+    "reading": "かせん",
+    "kanjiReading": "セン"
+   }
+  ],
+  "田": [
+   {
+    "kind": "Kun",
+    "word": "田んぼ",
+    "reading": "たんぼ",
+    "kanjiReading": "た"
+   },
+   {
+    "kind": "On",
+    "word": "水田",
+    "reading": "すいでん",
+    "kanjiReading": "デン"
+   }
+  ],
+  "白": [
+   {
+    "kind": "On",
+    "word": "白鳥",
+    "reading": "はくちょう",
+    "kanjiReading": "ハク"
+   }
+  ],
+  "友": [
+   {
+    "kind": "On",
+    "word": "友人",
+    "reading": "ゆうじん",
+    "kanjiReading": "ユウ"
+   }
+  ],
+  "父": [
+   {
+    "kind": "Kun",
+    "word": "父",
+    "reading": "ちち",
+    "kanjiReading": "ちち"
+   }
+  ],
+  "母": [
+   {
+    "kind": "Kun",
+    "word": "母",
+    "reading": "はは",
+    "kanjiReading": "はは"
+   }
+  ],
+  "読": [
+   {
+    "kind": "On",
+    "word": "読書",
+    "reading": "どくしょ",
+    "kanjiReading": "ドク"
+   }
+  ],
+  "飲": [
+   {
+    "kind": "On",
+    "word": "飲食",
+    "reading": "いんしょく",
+    "kanjiReading": "イン"
+   }
+  ],
+  "東": [
+   {
+    "kind": "On",
+    "word": "東京",
+    "reading": "とうきょう",
+    "kanjiReading": "トウ"
+   }
+  ],
+  "南": [
+   {
+    "kind": "On",
+    "word": "南北",
+    "reading": "なんぼく",
+    "kanjiReading": "ナン"
+   }
+  ],
+  "北": [
+   {
+    "kind": "On",
+    "word": "北海道",
+    "reading": "ほっかいどう",
+    "kanjiReading": "ホク"
+   }
+  ],
+  "右": [
+   {
+    "kind": "On",
+    "word": "右折",
+    "reading": "うせつ",
+    "kanjiReading": "ウ"
+   }
+  ],
+  "左": [
+   {
+    "kind": "On",
+    "word": "左折",
+    "reading": "させつ",
+    "kanjiReading": "サ"
+   }
+  ],
+  "目": [
+   {
+    "kind": "On",
+    "word": "目的",
+    "reading": "もくてき",
+    "kanjiReading": "モク"
+   }
+  ],
+  "耳": [
+   {
+    "kind": "On",
+    "word": "耳鼻科",
+    "reading": "じびか",
+    "kanjiReading": "ジ"
+   }
+  ],
+  "足": [
+   {
+    "kind": "On",
+    "word": "遠足",
+    "reading": "えんそく",
+    "kanjiReading": "ソク"
+   }
+  ],
+  "古": [
+   {
+    "kind": "On",
+    "word": "中古",
+    "reading": "ちゅうこ",
+    "kanjiReading": "コ"
+   }
+  ],
+  "少": [
+   {
+    "kind": "On",
+    "word": "少年",
+    "reading": "しょうねん",
+    "kanjiReading": "ショウ"
+   }
+  ],
+  "多": [
+   {
+    "kind": "On",
+    "word": "多分",
+    "reading": "たぶん",
+    "kanjiReading": "タ"
+   }
+  ],
+  "休": [
+   {
+    "kind": "On",
+    "word": "休日",
+    "reading": "きゅうじつ",
+    "kanjiReading": "キュウ"
+   }
+  ],
+  "雨": [
+   {
+    "kind": "On",
+    "word": "雨季",
+    "reading": "うき",
+    "kanjiReading": "ウ"
+   }
+  ],
+  "千": [
+   {
+    "kind": "On",
+    "word": "三千",
+    "reading": "さんぜん",
+    "kanjiReading": "セン"
+   },
+   {
+    "kind": "Kun",
+    "word": "千鳥",
+    "reading": "ちどり",
+    "kanjiReading": "ち"
+   }
+  ],
+  "万": [
+   {
+    "kind": "Kun",
+    "word": "万屋",
+    "reading": "よろずや",
+    "kanjiReading": "よろず"
+   }
+  ],
+  "半": [
+   {
+    "kind": "Kun",
+    "word": "半ば",
+    "reading": "なかば",
+    "kanjiReading": "なか.ば"
+   }
+  ],
+  "午": [
+   {
+    "kind": "Kun",
+    "word": "午年",
+    "reading": "うまどし",
+    "kanjiReading": "うま"
+   }
+  ],
+  "天": [
+   {
+    "kind": "Kun",
+    "word": "天の川",
+    "reading": "あまのがわ",
+    "kanjiReading": "あま-"
+   }
+  ],
+  "気": [
+   {
+    "kind": "Kun",
+    "word": "気持ち",
+    "reading": "きもち",
+    "kanjiReading": "き"
+   }
+  ],
+  "語": [
+   {
+    "kind": "Kun",
+    "word": "語る",
+    "reading": "かたる",
+    "kanjiReading": "かた.る"
+   }
+  ],
+  "本": [
+   {
+    "kind": "Kun",
+    "word": "本",
+    "reading": "もと",
+    "kanjiReading": "もと"
+   }
+  ],
+  "学": [
+   {
+    "kind": "Kun",
+    "word": "学ぶ",
+    "reading": "まなぶ",
+    "kanjiReading": "まな.ぶ"
+   }
+  ]
+ },
+ "words": {
+  "一": "số một",
+  "一日": "một ngày; ngày mồng 1",
+  "一つ": "một cái",
+  "一月": "tháng Một",
+  "一人": "một người; một mình",
+  "二": "số hai",
+  "二日": "ngày mồng 2; 2 ngày",
+  "二階": "tầng 2",
+  "二時": "2 giờ",
+  "二つ": "hai cái",
+  "二人": "hai người",
+  "三": "số ba",
+  "三月": "tháng Ba",
+  "三日": "ngày mồng 3; 3 ngày",
+  "三つ": "ba cái",
+  "四": "số bốn",
+  "四月": "tháng Tư",
+  "四日": "ngày mồng 4; 4 ngày",
+  "四つ": "bốn cái",
+  "四時": "4 giờ",
+  "四人": "bốn người",
+  "五": "số năm",
+  "五月": "tháng Năm",
+  "五日": "ngày mồng 5; 5 ngày",
+  "五つ": "năm cái",
+  "六": "số sáu",
+  "六月": "tháng Sáu",
+  "六日": "ngày mồng 6; 6 ngày",
+  "六つ": "sáu cái",
+  "七": "số bảy",
+  "七月": "tháng Bảy",
+  "七つ": "bảy cái",
+  "七日": "ngày mồng 7; 7 ngày",
+  "八": "số tám",
+  "八月": "tháng Tám",
+  "八つ": "tám cái",
+  "八日": "ngày mồng 8; 8 ngày",
+  "八百屋": "cửa hàng rau quả",
+  "九": "số chín",
+  "九月": "tháng Chín",
+  "九日": "ngày mồng 9; 9 ngày",
+  "九つ": "chín cái",
+  "十": "số mười",
+  "十月": "tháng Mười",
+  "十分": "đủ; đầy đủ",
+  "十日": "ngày mồng 10; 10 ngày",
+  "二十歳": "20 tuổi",
+  "二十日": "ngày 20; 20 ngày",
+  "百": "một trăm",
+  "三百": "ba trăm",
+  "千": "một nghìn",
+  "三千": "ba nghìn",
+  "万": "một vạn (10.000)",
+  "万年筆": "bút máy",
+  "円": "yên (tiền Nhật)",
+  "百円": "một trăm yên",
+  "去年": "năm ngoái",
+  "毎年": "hằng năm",
+  "年": "năm; tuổi",
+  "一昨年": "năm kia",
+  "今年": "năm nay",
+  "毎日": "hằng ngày",
+  "火曜日": "thứ Ba",
+  "金曜日": "thứ Sáu",
+  "明日": "ngày mai",
+  "一昨日": "hôm kia",
+  "昨日": "hôm qua",
+  "今月": "tháng này",
+  "先月": "tháng trước",
+  "月曜日": "thứ Hai",
+  "月": "mặt trăng; tháng",
+  "火事": "hỏa hoạn",
+  "火": "lửa",
+  "水曜日": "thứ Tư",
+  "水泳": "bơi lội",
+  "水": "nước",
+  "木曜日": "thứ Năm",
+  "木": "cây; gỗ",
+  "お金": "tiền",
+  "お金持ち": "người giàu",
+  "土曜日": "thứ Bảy",
+  "土": "đất",
+  "時間": "thời gian; tiếng (đồng hồ)",
+  "時代": "thời đại",
+  "時々": "thỉnh thoảng",
+  "時": "lúc; khi",
+  "時計": "đồng hồ",
+  "自分": "bản thân",
+  "半分": "một nửa",
+  "分かる": "hiểu; biết",
+  "五分": "5 phút",
+  "半": "rưỡi; một nửa",
+  "今週": "tuần này",
+  "今": "bây giờ",
+  "今日": "hôm nay",
+  "今朝": "sáng nay",
+  "毎朝": "mỗi sáng",
+  "午前": "buổi sáng (AM)",
+  "前": "trước; phía trước",
+  "名前": "tên",
+  "午後": "buổi chiều (PM)",
+  "最後": "cuối cùng",
+  "後": "sau; sau đó",
+  "後ろ": "phía sau",
+  "先週": "tuần trước",
+  "何": "cái gì",
+  "何時": "mấy giờ",
+  "来月": "tháng sau",
+  "来週": "tuần sau",
+  "来る": "đến",
+  "先": "phía trước; trước",
+  "上手": "giỏi",
+  "以上": "trở lên; trên",
+  "上": "trên",
+  "上着": "áo khoác",
+  "上げる": "nâng lên; cho",
+  "上がる": "đi lên; tăng",
+  "廊下": "hành lang",
+  "地下鉄": "tàu điện ngầm",
+  "下宿": "nhà trọ",
+  "下": "dưới",
+  "靴下": "tất; vớ",
+  "下りる": "xuống (xe, cầu thang)",
+  "下がる": "hạ xuống; giảm",
+  "下手": "kém; vụng",
+  "途中": "giữa đường; giữa chừng",
+  "中学校": "trường trung học cơ sở",
+  "中": "bên trong; giữa",
+  "背中": "lưng",
+  "大学": "đại học",
+  "大切": "quan trọng",
+  "大使館": "đại sứ quán",
+  "大丈夫": "không sao; ổn",
+  "大勢": "nhiều người",
+  "大きい": "to; lớn",
+  "大人": "người lớn",
+  "小説": "tiểu thuyết",
+  "小学校": "trường tiểu học",
+  "小さい": "nhỏ",
+  "小さな": "nhỏ bé",
+  "小鳥": "chim nhỏ",
+  "富士山": "núi Phú Sĩ",
+  "山": "núi",
+  "川": "sông",
+  "小川": "con suối; sông nhỏ",
+  "田んぼ": "ruộng lúa",
+  "水田": "ruộng nước",
+  "天気": "thời tiết",
+  "天気予報": "dự báo thời tiết",
+  "元気": "khỏe; khỏe mạnh",
+  "雨": "mưa",
+  "雨季": "mùa mưa",
+  "花瓶": "lọ hoa",
+  "花": "hoa",
+  "花見": "ngắm hoa",
+  "電気": "điện; đèn điện",
+  "電車": "tàu điện",
+  "自転車": "xe đạp",
+  "車": "xe ô tô",
+  "白": "màu trắng",
+  "白い": "trắng",
+  "白鳥": "thiên nga",
+  "外国人": "người nước ngoài",
+  "人口": "dân số",
+  "人形": "búp bê",
+  "人": "người",
+  "男性": "nam giới",
+  "男": "đàn ông",
+  "男の子": "bé trai",
+  "彼女": "cô ấy; bạn gái",
+  "女性": "nữ giới",
+  "女": "phụ nữ",
+  "女の子": "bé gái",
+  "帽子": "mũ",
+  "お菓子": "bánh kẹo",
+  "子供": "trẻ em",
+  "友達": "bạn bè",
+  "友人": "bạn; bạn hữu",
+  "祖父": "ông",
+  "父": "bố (của mình)",
+  "祖母": "bà",
+  "母": "mẹ (của mình)",
+  "外国": "nước ngoài",
+  "外": "bên ngoài",
+  "国": "đất nước",
+  "英語": "tiếng Anh",
+  "本": "sách",
+  "本棚": "giá sách",
+  "学生": "học sinh; sinh viên",
+  "学校": "trường học",
+  "高校": "trường trung học phổ thông",
+  "高校生": "học sinh cấp 3",
+  "生徒": "học sinh",
+  "誕生日": "sinh nhật",
+  "一生懸命": "chăm chỉ hết sức",
+  "生まれる": "được sinh ra",
+  "生きる": "sống",
+  "有名": "nổi tiếng",
+  "意見": "ý kiến",
+  "見物": "tham quan",
+  "見る": "nhìn; xem",
+  "見せる": "cho xem",
+  "新聞": "báo",
+  "新聞社": "tòa soạn báo",
+  "聞く": "nghe; hỏi",
+  "聞こえる": "nghe thấy",
+  "読む": "đọc",
+  "読書": "đọc sách",
+  "辞書": "từ điển",
+  "図書館": "thư viện",
+  "書く": "viết",
+  "葉書": "bưu thiếp",
+  "電話": "điện thoại",
+  "会話": "hội thoại",
+  "話": "câu chuyện",
+  "話す": "nói chuyện",
+  "食堂": "nhà ăn",
+  "食事": "bữa ăn",
+  "食べ物": "đồ ăn",
+  "食べる": "ăn",
+  "飲む": "uống",
+  "飲み物": "đồ uống",
+  "飲食": "ăn uống",
+  "銀行": "ngân hàng",
+  "旅行": "du lịch",
+  "行く": "đi",
+  "行う": "tiến hành; tổ chức",
+  "出席": "có mặt; tham dự",
+  "出発": "xuất phát",
+  "出す": "đưa ra; gửi",
+  "出口": "lối ra",
+  "出る": "ra; rời khỏi",
+  "思い出す": "nhớ ra",
+  "入院": "nhập viện",
+  "入学": "nhập học",
+  "入る": "vào",
+  "入れる": "cho vào",
+  "押し入れ": "tủ âm tường",
+  "入口": "lối vào",
+  "東京": "Tokyo",
+  "東": "phía đông",
+  "西洋": "phương Tây",
+  "西": "phía tây",
+  "南北": "nam bắc",
+  "南": "phía nam",
+  "北海道": "Hokkaido",
+  "北": "phía bắc",
+  "右折": "rẽ phải",
+  "右": "bên phải",
+  "左折": "rẽ trái",
+  "左": "bên trái",
+  "口": "miệng",
+  "目的": "mục đích",
+  "目": "mắt",
+  "耳鼻科": "khoa tai mũi họng",
+  "耳": "tai",
+  "運転手": "tài xế",
+  "手": "tay",
+  "切手": "tem thư",
+  "遠足": "dã ngoại",
+  "足": "chân",
+  "足す": "cộng thêm",
+  "足りる": "đủ",
+  "高い": "cao; đắt",
+  "課長": "trưởng phòng",
+  "校長": "hiệu trưởng",
+  "長い": "dài",
+  "安心": "yên tâm",
+  "安全": "an toàn",
+  "安い": "rẻ",
+  "新しい": "mới",
+  "中古": "đồ cũ; hàng đã qua sử dụng",
+  "古い": "cũ",
+  "少年": "thiếu niên",
+  "少し": "một chút",
+  "少ない": "ít",
+  "多分": "có lẽ",
+  "多い": "nhiều",
+  "休日": "ngày nghỉ",
+  "休み": "kỳ nghỉ; ngày nghỉ",
+  "休む": "nghỉ ngơi",
+  "喫茶店": "quán cà phê",
+  "店員": "nhân viên cửa hàng",
+  "店": "cửa hàng",
+  "間": "giữa; khoảng",
+  "昼間": "ban ngày",
+  "間違える": "nhầm lẫn",
+  "会社": "công ty",
+  "会議": "cuộc họp",
+  "会う": "gặp",
+  "千鳥": "chim choi choi",
+  "万屋": "tiệm tạp hóa",
+  "円い": "tròn",
+  "半ば": "giữa chừng; một nửa",
+  "日毎": "mỗi ngày; ngày qua ngày",
+  "午年": "năm Ngọ (năm con ngựa)",
+  "幾何学": "hình học",
+  "河川": "sông ngòi",
+  "天の川": "dải Ngân Hà",
+  "気持ち": "cảm giác; tâm trạng",
+  "語る": "kể; nói chuyện",
+  "学ぶ": "học; học hỏi"
+ },
+ "sentences": {
+  "76494": "Hãy hỏi ở quầy báo.",
+  "77561": "Nếu đi tàu thì từ đây chỉ mất bốn phút.",
+  "78830": "Gửi cho tôi một tấm bưu thiếp nhé.",
+  "79807": "Vấn đề là cô ấy có đến hay không.",
+  "81243": "Năm nào tôi cũng đi.",
+  "81316": "Ngày nào cũng ảm đạm, chán thật nhỉ.",
+  "84662": "Bố tôi vẫn đang ngủ.",
+  "103165": "Anh ấy thích văn hóa phương Tây.",
+  "124585": "Đừng bỏ cuộc giữa chừng.",
+  "124844": "Bạn bật đèn giúp tôi được không?",
+  "125101": "Dự báo thời tiết đã đúng đấy.",
+  "127016": "Tôi muốn đi bằng tàu điện ngầm.",
+  "127151": "Quý ông vui lòng mặc áo khoác.",
+  "137691": "Đã có rất nhiều người.",
+  "140723": "Ông tôi mất đã được 10 năm.",
+  "145790": "Nhà ăn mở cửa lúc mấy giờ?",
+  "145896": "Đồ ăn nên nhai kỹ thì tốt hơn.",
+  "150629": "Tôi không để ý thời gian trôi qua.",
+  "154894": "Tôi ở đây từ thứ Bảy.",
+  "155382": "Tôi rất yêu bà.",
+  "157268": "Tôi đến để tham quan.",
+  "157978": "Tôi được bổ nhiệm làm trưởng phòng.",
+  "158181": "Tôi đã đi tìm nhà trọ.",
+  "158458": "Tôi có một người em trai.",
+  "163138": "Con trai tôi đã vào trường cấp 3.",
+  "165940": "Chúng tôi đã ăn trưa ở quán cà phê.",
+  "172151": "Nếu là thứ Tư tới thì được đấy.",
+  "172460": "Doanh thu tháng này không tốt.",
+  "172829": "Tôi đang thèm uống cola ngay bây giờ.",
+  "173210": "Vừa tốt nghiệp cấp 3 là tôi lên Tokyo.",
+  "174378": "Hẹn gặp nhau ở nhà ga lúc 10 giờ sáng nhé.",
+  "174382": "Buổi chiều khoảng mấy giờ tôi đến thăm được ạ?",
+  "179595": "Tôi phải rút tiền ở ngân hàng.",
+  "184354": "Ra trường rồi bạn định làm gì?",
+  "186606": "Hãy đổ nước vào lọ hoa.",
+  "186646": "Quốc hội sẽ họp vào thứ Ba.",
+  "188051": "Cho tôi xin chút đồ uống được không?",
+  "189436": "Tài xế đã tăng tốc xe.",
+  "190284": "Có vẻ cả ngày hôm nay trời sẽ đẹp đấy.",
+  "190557": "Tôi đã nằm viện một tuần.",
+  "190567": "Một tuần có bảy ngày.",
+  "191216": "Chỉ có vậy thôi ạ?",
+  "191813": "Năm ngoái tôi là sinh viên năm nhất.",
+  "191835": "Nhìn thấy cái đó, tôi giật mình.",
+  "193236": "Có cỡ lớn hơn không ạ?",
+  "194412": "Anh đã gặp ông Smith rồi nhỉ.",
+  "195201": "Mayuko đi học bằng xe đạp.",
+  "197096": "Hình như có điện thoại của ông Brown.",
+  "197481": "Hãy thử một mình ra nước ngoài xem.",
+  "202394": "Trên bàn có một lọ hoa.",
+  "202909": "Bây giờ đúng bảy giờ rưỡi.",
+  "203060": "Ngày dần dần dài ra.",
+  "205423": "Từ đó có trong mọi cuốn từ điển.",
+  "212598": "Khách sạn đó nổi tiếng nhờ đồ ăn.",
+  "215457": "Chuyện về John đã lên báo.",
+  "219814": "Cái mũ này giá 1000 yên thì rẻ.",
+  "220834": "Bơi ở con sông này có an toàn không?",
+  "228372": "Dân số Ấn Độ khoảng bao nhiêu?",
+  "232659": "Bạn nên xuất phát ngay thì hơn.",
+  "236043": "Tôi sẽ đến trước 10 giờ."
+ },
+ "originalExamples": {
+  "六": {
+   "kun": {
+    "sentence": "りんごを六つください。",
+    "furigana": "りんごを{六|むっ}つください。",
+    "translation": "Cho tôi sáu quả táo."
+   }
+  },
+  "九": {
+   "kun": {
+    "sentence": "九日に会いましょう。",
+    "furigana": "{九日|ここのか}に{会|あ}いましょう。",
+    "translation": "Hẹn gặp nhau vào ngày mồng 9 nhé."
+   }
+  },
+  "十": {
+   "kun": {
+    "sentence": "十日は日曜日です。",
+    "furigana": "{十日|とおか}は{日曜日|にちようび}です。",
+    "translation": "Ngày mồng 10 là Chủ nhật."
+   }
+  },
+  "木": {
+   "on": {
+    "sentence": "木曜日に図書館へ行きます。",
+    "furigana": "{木曜日|もくようび}に{図書館|としょかん}へ{行|い}きます。",
+    "translation": "Tôi đến thư viện vào thứ Năm."
+   }
+  },
+  "金": {
+   "on": {
+    "sentence": "金曜日はひまです。",
+    "furigana": "{金曜日|きんようび}はひまです。",
+    "translation": "Thứ Sáu tôi rảnh."
+   }
+  },
+  "月": {
+   "kun": {
+    "sentence": "今夜は月がきれいです。",
+    "furigana": "{今夜|こんや}は{月|つき}がきれいです。",
+    "translation": "Tối nay trăng đẹp."
+   }
+  },
+  "山": {
+   "on": {
+    "sentence": "富士山は高いです。",
+    "furigana": "{富士山|ふじさん}は{高|たか}いです。",
+    "translation": "Núi Phú Sĩ cao."
+   }
+  },
+  "田": {
+   "on": {
+    "sentence": "水田に水があります。",
+    "furigana": "{水田|すいでん}に{水|みず}があります。",
+    "translation": "Ruộng nước có nước."
+   }
+  },
+  "雨": {
+   "on": {
+    "sentence": "いまは雨季です。",
+    "furigana": "いまは{雨季|うき}です。",
+    "translation": "Bây giờ là mùa mưa."
+   }
+  },
+  "白": {
+   "on": {
+    "sentence": "池に白鳥がいます。",
+    "furigana": "{池|いけ}に{白鳥|はくちょう}がいます。",
+    "translation": "Có thiên nga ở trong ao."
+   }
+  },
+  "友": {
+   "on": {
+    "sentence": "友人と映画を見ました。",
+    "furigana": "{友人|ゆうじん}と{映画|えいが}を{見|み}ました。",
+    "translation": "Tôi đã xem phim với bạn."
+   }
+  },
+  "父": {
+   "kun": {
+    "sentence": "父は会社員です。",
+    "furigana": "{父|ちち}は{会社員|かいしゃいん}です。",
+    "translation": "Bố tôi là nhân viên công ty."
+   }
+  },
+  "母": {
+   "kun": {
+    "sentence": "母は料理が上手です。",
+    "furigana": "{母|はは}は{料理|りょうり}が{上手|じょうず}です。",
+    "translation": "Mẹ tôi nấu ăn giỏi."
+   }
+  },
+  "読": {
+   "on": {
+    "sentence": "趣味は読書です。",
+    "furigana": "{趣味|しゅみ}は{読書|どくしょ}です。",
+    "translation": "Sở thích của tôi là đọc sách."
+   }
+  },
+  "飲": {
+   "on": {
+    "sentence": "ここは飲食禁止です。",
+    "furigana": "ここは{飲食|いんしょく}{禁止|きんし}です。",
+    "translation": "Ở đây cấm ăn uống."
+   }
+  },
+  "東": {
+   "on": {
+    "sentence": "東京へ行きたいです。",
+    "furigana": "{東京|とうきょう}へ{行|い}きたいです。",
+    "translation": "Tôi muốn đi Tokyo."
+   }
+  },
+  "南": {
+   "on": {
+    "sentence": "この道は南北にのびています。",
+    "furigana": "この{道|みち}は{南北|なんぼく}にのびています。",
+    "translation": "Con đường này chạy theo hướng nam bắc."
+   }
+  },
+  "北": {
+   "on": {
+    "sentence": "冬の北海道は寒いです。",
+    "furigana": "{冬|ふゆ}の{北海道|ほっかいどう}は{寒|さむ}いです。",
+    "translation": "Hokkaido mùa đông rất lạnh."
+   }
+  },
+  "右": {
+   "on": {
+    "sentence": "次の角を右折してください。",
+    "furigana": "{次|つぎ}の{角|かど}を{右折|うせつ}してください。",
+    "translation": "Hãy rẽ phải ở góc tiếp theo."
+   }
+  },
+  "左": {
+   "on": {
+    "sentence": "ここで左折できません。",
+    "furigana": "ここで{左折|させつ}できません。",
+    "translation": "Không được rẽ trái ở đây."
+   }
+  },
+  "目": {
+   "on": {
+    "sentence": "旅行の目的は何ですか。",
+    "furigana": "{旅行|りょこう}の{目的|もくてき}は{何|なん}ですか。",
+    "translation": "Mục đích chuyến đi là gì?"
+   }
+  },
+  "耳": {
+   "on": {
+    "sentence": "耳鼻科へ行きました。",
+    "furigana": "{耳鼻科|じびか}へ{行|い}きました。",
+    "translation": "Tôi đã đi khám tai mũi họng."
+   }
+  },
+  "足": {
+   "on": {
+    "sentence": "あしたは遠足です。",
+    "furigana": "あしたは{遠足|えんそく}です。",
+    "translation": "Ngày mai đi dã ngoại."
+   }
+  },
+  "古": {
+   "on": {
+    "sentence": "中古の車を買いました。",
+    "furigana": "{中古|ちゅうこ}の{車|くるま}を{買|か}いました。",
+    "translation": "Tôi đã mua một chiếc xe cũ."
+   }
+  },
+  "少": {
+   "on": {
+    "sentence": "少年がサッカーをしています。",
+    "furigana": "{少年|しょうねん}がサッカーをしています。",
+    "translation": "Cậu thiếu niên đang chơi bóng đá."
+   }
+  },
+  "多": {
+   "on": {
+    "sentence": "多分あしたは雨です。",
+    "furigana": "{多分|たぶん}あしたは{雨|あめ}です。",
+    "translation": "Có lẽ ngày mai trời mưa."
+   }
+  },
+  "休": {
+   "on": {
+    "sentence": "休日は家にいます。",
+    "furigana": "{休日|きゅうじつ}は{家|いえ}にいます。",
+    "translation": "Ngày nghỉ tôi ở nhà."
+   }
+  },
+  "一": {
+   "kun": {
+    "sentence": "一人で行きます。",
+    "furigana": "{一人|ひとり}で{行|い}きます。",
+    "translation": "Tôi đi một mình."
+   }
+  },
+  "毎": {
+   "on": {
+    "sentence": "毎朝コーヒーを飲みます。",
+    "furigana": "{毎朝|まいあさ}コーヒーを{飲|の}みます。",
+    "translation": "Sáng nào tôi cũng uống cà phê."
+   },
+   "kun": {
+    "sentence": "日毎に寒くなります。",
+    "furigana": "{日毎|ひごと}に{寒|さむ}くなります。",
+    "translation": "Trời lạnh dần theo từng ngày."
+   }
+  },
+  "四": {
+   "on": {
+    "sentence": "四月に日本へ行きます。",
+    "furigana": "{四月|しがつ}に{日本|にほん}へ{行|い}きます。",
+    "translation": "Tháng Tư tôi sẽ đi Nhật."
+   }
+  },
+  "七": {
+   "on": {
+    "sentence": "七月はあついです。",
+    "furigana": "{七月|しちがつ}はあついです。",
+    "translation": "Tháng Bảy trời nóng."
+   }
+  },
+  "百": {
+   "kun": {
+    "sentence": "百は古い言い方で「もも」と読みます。",
+    "furigana": "{百|もも}は{古|ふる}い{言|い}い{方|かた}で「もも」と{読|よ}みます。",
+    "translation": "「百」trong cách nói cổ được đọc là «もも»."
+   }
+  },
+  "千": {
+   "kun": {
+    "sentence": "海に千鳥がいます。",
+    "furigana": "{海|うみ}に{千鳥|ちどり}がいます。",
+    "translation": "Có chim choi choi ở biển."
+   }
+  },
+  "万": {
+   "kun": {
+    "sentence": "あの万屋で買い物をします。",
+    "furigana": "あの{万屋|よろずや}で{買|か}い{物|もの}をします。",
+    "translation": "Tôi mua sắm ở tiệm tạp hóa đó."
+   }
+  },
+  "円": {
+   "kun": {
+    "sentence": "円いテーブルを買いました。",
+    "furigana": "{円|まる}いテーブルを{買|か}いました。",
+    "translation": "Tôi đã mua một cái bàn tròn."
+   }
+  },
+  "半": {
+   "kun": {
+    "sentence": "今月の半ばに会いましょう。",
+    "furigana": "{今月|こんげつ}の{半|なか}ばに{会|あ}いましょう。",
+    "translation": "Hẹn gặp nhau vào giữa tháng này nhé."
+   }
+  },
+  "午": {
+   "kun": {
+    "sentence": "わたしは午年生まれです。",
+    "furigana": "わたしは{午年|うまどし}{生|う}まれです。",
+    "translation": "Tôi sinh vào năm Ngọ."
+   }
+  },
+  "何": {
+   "on": {
+    "sentence": "幾何学は数学の一つです。",
+    "furigana": "{幾何学|きかがく}は{数学|すうがく}の{一|ひと}つです。",
+    "translation": "Hình học là một môn của toán học."
+   }
+  },
+  "川": {
+   "on": {
+    "sentence": "この河川は長いです。",
+    "furigana": "この{河川|かせん}は{長|なが}いです。",
+    "translation": "Con sông này dài."
+   }
+  },
+  "天": {
+   "kun": {
+    "sentence": "夏の夜、天の川が見えます。",
+    "furigana": "{夏|なつ}の{夜|よる}、{天|あま}の{川|がわ}が{見|み}えます。",
+    "translation": "Đêm hè có thể thấy dải Ngân Hà."
+   }
+  },
+  "気": {
+   "kun": {
+    "sentence": "きょうはいい気持ちです。",
+    "furigana": "きょうはいい{気持|きも}ちです。",
+    "translation": "Hôm nay tôi thấy rất dễ chịu."
+   }
+  },
+  "語": {
+   "kun": {
+    "sentence": "友達が旅行のことを語ります。",
+    "furigana": "{友達|ともだち}が{旅行|りょこう}のことを{語|かた}ります。",
+    "translation": "Bạn tôi kể về chuyến du lịch."
+   }
+  },
+  "本": {
+   "kun": {
+    "sentence": "健康は生活の本です。",
+    "furigana": "{健康|けんこう}は{生活|せいかつ}の{本|もと}です。",
+    "translation": "Sức khỏe là gốc của cuộc sống."
+   }
+  },
+  "学": {
+   "kun": {
+    "sentence": "毎日日本語を学びます。",
+    "furigana": "{毎日|まいにち}{日本語|にほんご}を{学|まな}びます。",
+    "translation": "Tôi học tiếng Nhật mỗi ngày."
+   }
+  }
+ }
+}

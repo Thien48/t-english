@@ -1,8 +1,14 @@
 import snapshot from './data/catalog-source.json';
 import studyGroups from './data/n5-study-groups.json';
+import enrichment from './data/example-enrichment.json';
+import courseReadingExamples from './data/course-reading-examples.json';
 import { alignReadingExample, sentenceKana, toHiragana } from './source-alignment';
 
 export { snapshot, studyGroups, sentenceKana, toHiragana };
+
+type ExampleProvenance = { vocabularyLevel: string; annotationProvider: string; annotationNeedsReview: boolean; annotationSource: string };
+const exampleProvenance: Record<string, ExampleProvenance> = enrichment.examples;
+const courseExampleMap = new Map(courseReadingExamples.examples.map(example => [`${example.kanji}/${example.kind}/${example.reading}`, example]));
 
 export type ReviewStatus = 'source' | 'ai-generated' | 'reviewed';
 function reviewStatus(value: string): ReviewStatus {
@@ -25,15 +31,21 @@ export const catalog = snapshot.records.map(record => ({
     const [stem, okurigana = ''] = reading.replaceAll('-', '').split('.');
     const answer = toHiragana(stem + okurigana);
     const source = record.examples.find(example => example.kind === kind && example.reading === reading);
+    const provenance = exampleProvenance[`${record.source.character}/${kind}/${reading}`];
+    const courseExamples = source ? undefined : courseExampleMap.get(`${record.source.character}/${kind}/${reading}`);
     return {
       kind, reading, stem, okurigana, exceptional, answer,
       review_status: 'source' as const,
+      suggestions: courseExamples?.items ?? [],
+      suggestionSource: courseExamples ? { name: courseReadingExamples.source.name, title: courseReadingExamples.source.title, file: courseExamples.sourceFile, page: courseExamples.sourcePage, verified: courseExamples.verified } : null,
       example: source ? {
         word: source.word, reading: source.wordReading,
         sentence: source.sentence, furigana: source.furigana, kana: source.kana,
         translation: source.translation, sentenceEn: source.sentenceEn,
         sentenceId: source.sentenceId, dictionaryId: source.dictionaryId,
         sourcePath: source.sourcePath,
+        vocabularyLevel: (provenance?.vocabularyLevel ?? source.sourcePath.match(/vocab\/(n[1-5])/i)?.[1] ?? '').toUpperCase(),
+        annotationNeedsReview: provenance?.annotationNeedsReview ?? false,
         review_status: reviewStatus(source.review_status), translation_review_status: reviewStatus(source.translation_review_status),
       } : null,
     };

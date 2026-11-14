@@ -13,6 +13,7 @@ export function ReadingPassage({ lesson }: { lesson: ReadingLesson }) {
   const passage = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState("");
   const [term, setTerm] = useState<string>();
+  const seen = new Set<string>();
   useEffect(() => {
     const change = () => {
       const selection = window.getSelection(); const node = passage.current;
@@ -28,7 +29,7 @@ export function ReadingPassage({ lesson }: { lesson: ReadingLesson }) {
   return <>
     <p className={styles.hint}>{t.hint}</p>
     {selected && <div className={styles.selection} role="status"><span>{t.selection}: <b lang="en">{selected}</b></span><button type="button" onClick={() => open(selected)}>{t.lookup} “{selected}”</button></div>}
-    <div ref={passage} lang="en" className={styles.text} data-reading-passage>{lesson.paragraphs.map((paragraph, index) => <p key={index}>{readingParts(paragraph, lesson.vocabulary.map(word => word.word)).map((part, partIndex) => part.word
+    <div ref={passage} lang="en" className={styles.text} data-reading-passage>{lesson.paragraphs.map((paragraph, index) => <p key={index}>{readingParts(paragraph, lesson.vocabulary.map(word => word.word), seen).map((part, partIndex) => part.word
       ? <button className={styles.word} key={partIndex} type="button" aria-haspopup="dialog" onClick={() => open(part.word!)}>{part.text}</button>
       : part.text)}</p>)}</div>
     {term && <ReadingWordDialog key={`${term}:${locale}`} term={term} lesson={lesson} onClose={() => setTerm(undefined)} />}
