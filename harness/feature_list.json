@@ -8509,7 +8509,7 @@
       "name": "Next.js-owned Google sign-in, sessions and CSRF",
       "description": "Follow-up of ARCH-001. Mode: STRICT. Re-implement Google OIDC sign-in, identity resolution, server-side sessions, CSRF and logout in Next.js behind the cutover switch. Spring stays the default until ARCH-007.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "ARCH-002"
       ],
@@ -8573,7 +8573,45 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "ARCH-003-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T07:45:28.862Z",
+          "revision": "9922013caff4a32cbddc67d1b86d9aa9a1989de3",
+          "working_tree": "dirty",
+          "diff_fingerprint": "545fed1bd56d2ce108fd2da29b0080c32baa4254fae637733ce2bfc711324404",
+          "cwd": ".",
+          "scope": "ARCH-003 working tree (42 files; SHA256 sorted path+NUL+bytes+NUL, excluding harness/feature_list.json, PROGRESS.md and session-handoff.md): CLAUDE.md, FE/.env.example, FE/AGENTS.md, FE/Dockerfile, FE/package-lock.json, FE/package.json, FE/src/app/next-backend/[[...path]]/route.ts, FE/src/features/admin/server.ts, FE/src/features/auth/server.ts, FE/src/proxy.ts, FE/src/server/auth/config.ts, FE/src/server/auth/context.ts, FE/src/server/auth/cookies.ts, FE/src/server/auth/crypto.ts, FE/src/server/auth/csrf.ts, FE/src/server/auth/dispatch.ts, FE/src/server/auth/handlers.ts, FE/src/server/auth/identity.ts, FE/src/server/auth/oidc.ts, FE/src/server/auth/session-store.ts, FE/src/server/backend.ts, FE/src/server/db.ts, FE/src/server/jobs/auth-worker.mjs, FE/src/server/jobs/cleanup.mjs, FE/src/server/profile-reader.ts, FE/src/server/profile.ts, FE/tests/README.md, FE/tests/e2e/next-backend-mode.spec.ts, FE/tests/e2e/server.mjs, FE/tests/server/auth-handlers.test.ts, FE/tests/server/dispatch.test.ts, FE/tests/server/fake-oidc.ts, FE/tests/server/identity.test.ts, FE/tests/server/oidc.test.ts, FE/tests/server/session-store.test.ts, FE/tests/server/worker.test.ts, FE/tests/unit/proxy.test.ts, docs/authentication.md, docs/verification.md, harness/server-test-guard.mjs, harness/server-test-guard.test.mjs, harness/server-tests.mjs",
+          "command": "node harness/verify.mjs --server-integration --allow-test-migrations (PowerShell, from D:\\)",
+          "summary": "PASS owned disposable PostgreSQL 17 (never the dev DB): 7 Vitest files, 55 tests, run on both the adopted V1-V15 history + V16 database and a fresh V1-V16 database; Spring AccountPersistenceIntegrationTests 9/9 on the same PostgreSQL; runner exit 0, container removed. Controlled loopback fake OIDC provider (never Google). Covers: login success, bad/forged state, wrong browser binding, replay, expired transaction, bad/missing nonce, wrong issuer, wrong audience, expired token, wrong signature (jose), missing subject, PKCE mismatch, provider error/cancel, deletion-reauth auth_time and expected-user binding, session rotation, idle (7d) and absolute (30d) expiry, logout and account-wide revocation, deleting/disabled accounts, User A vs User B session/profile/CSRF isolation, missing/invalid/foreign CSRF and cross-origin 403, identity never merged by email or issuer, concurrent first sign-in and concurrent admin enrollment, admin bootstrap rules, unported API 503 with no fetch, cleanup worker with advisory lock. Harness fixes for Windows: local Docker named pipe in the guard (+test), CRLF-normalized manifest hash, node-based vitest launch, mvnw.cmd."
+        },
+        {
+          "requirement_id": "ARCH-003-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T07:45:28.862Z",
+          "revision": "9922013caff4a32cbddc67d1b86d9aa9a1989de3",
+          "working_tree": "dirty",
+          "diff_fingerprint": "545fed1bd56d2ce108fd2da29b0080c32baa4254fae637733ce2bfc711324404",
+          "cwd": ".",
+          "scope": "ARCH-003 working tree (42 files; SHA256 sorted path+NUL+bytes+NUL, excluding harness/feature_list.json, PROGRESS.md and session-handoff.md): CLAUDE.md, FE/.env.example, FE/AGENTS.md, FE/Dockerfile, FE/package-lock.json, FE/package.json, FE/src/app/next-backend/[[...path]]/route.ts, FE/src/features/admin/server.ts, FE/src/features/auth/server.ts, FE/src/proxy.ts, FE/src/server/auth/config.ts, FE/src/server/auth/context.ts, FE/src/server/auth/cookies.ts, FE/src/server/auth/crypto.ts, FE/src/server/auth/csrf.ts, FE/src/server/auth/dispatch.ts, FE/src/server/auth/handlers.ts, FE/src/server/auth/identity.ts, FE/src/server/auth/oidc.ts, FE/src/server/auth/session-store.ts, FE/src/server/backend.ts, FE/src/server/db.ts, FE/src/server/jobs/auth-worker.mjs, FE/src/server/jobs/cleanup.mjs, FE/src/server/profile-reader.ts, FE/src/server/profile.ts, FE/tests/README.md, FE/tests/e2e/next-backend-mode.spec.ts, FE/tests/e2e/server.mjs, FE/tests/server/auth-handlers.test.ts, FE/tests/server/dispatch.test.ts, FE/tests/server/fake-oidc.ts, FE/tests/server/identity.test.ts, FE/tests/server/oidc.test.ts, FE/tests/server/session-store.test.ts, FE/tests/server/worker.test.ts, FE/tests/unit/proxy.test.ts, docs/authentication.md, docs/verification.md, harness/server-test-guard.mjs, harness/server-test-guard.test.mjs, harness/server-tests.mjs",
+          "command": "npm.cmd run test:e2e; npx.cmd --no-install playwright test tests/e2e/next-backend-mode.spec.ts --project=desktop; npm.cmd test; npm.cmd run lint; npm.cmd run typecheck (FE)",
+          "summary": "PASS with a documented limit. Switch OFF (spring): full browser suite 708 passed, 138 skipped, 0 failures; 248/248 unit tests; lint and typecheck clean; Spring rewrites unchanged and /next-backend is 404. Switch ON (APP_BACKEND=next on 127.0.0.1:3102 with an unreachable database and a Spring-fallback recorder on 3103): 4/4 route-precedence cases pass - every private API/auth route answers 503 problem+json no-store, zero requests reach Spring, internal prefix is 404 including with a forged marker, guest and login pages render without a backend. A production-build probe confirmed the same. LIMIT: no logged-in browser flow in Next mode (needs a disposable database and fake provider in the browser suite); login/session/CSRF/logout/profile in Next mode are covered by the PostgreSQL integration tests in V1. User accepted this limit; the browser flow is deferred to ARCH-007."
+        },
+        {
+          "requirement_id": "ARCH-003-V3",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T07:45:28.862Z",
+          "revision": "9922013caff4a32cbddc67d1b86d9aa9a1989de3",
+          "working_tree": "dirty",
+          "diff_fingerprint": "545fed1bd56d2ce108fd2da29b0080c32baa4254fae637733ce2bfc711324404",
+          "cwd": ".",
+          "scope": "ARCH-003 working tree (42 files; SHA256 sorted path+NUL+bytes+NUL, excluding harness/feature_list.json, PROGRESS.md and session-handoff.md): CLAUDE.md, FE/.env.example, FE/AGENTS.md, FE/Dockerfile, FE/package-lock.json, FE/package.json, FE/src/app/next-backend/[[...path]]/route.ts, FE/src/features/admin/server.ts, FE/src/features/auth/server.ts, FE/src/proxy.ts, FE/src/server/auth/config.ts, FE/src/server/auth/context.ts, FE/src/server/auth/cookies.ts, FE/src/server/auth/crypto.ts, FE/src/server/auth/csrf.ts, FE/src/server/auth/dispatch.ts, FE/src/server/auth/handlers.ts, FE/src/server/auth/identity.ts, FE/src/server/auth/oidc.ts, FE/src/server/auth/session-store.ts, FE/src/server/backend.ts, FE/src/server/db.ts, FE/src/server/jobs/auth-worker.mjs, FE/src/server/jobs/cleanup.mjs, FE/src/server/profile-reader.ts, FE/src/server/profile.ts, FE/tests/README.md, FE/tests/e2e/next-backend-mode.spec.ts, FE/tests/e2e/server.mjs, FE/tests/server/auth-handlers.test.ts, FE/tests/server/dispatch.test.ts, FE/tests/server/fake-oidc.ts, FE/tests/server/identity.test.ts, FE/tests/server/oidc.test.ts, FE/tests/server/session-store.test.ts, FE/tests/server/worker.test.ts, FE/tests/unit/proxy.test.ts, docs/authentication.md, docs/verification.md, harness/server-test-guard.mjs, harness/server-test-guard.test.mjs, harness/server-tests.mjs",
+          "command": "security-review skill over the pending ARCH-003 changes; docs/reviews/arch-003-security.md",
+          "procedure": "Focused review against docs/security-guidelines.md, docs/authentication.md and ADR 0005: OIDC/ID-token verification, transaction replay and binding, session lifecycle and cookies, HMAC CSRF, identity and admin enrollment, proxy dispatch and internal-prefix marker, data exposure, worker. Found that openid-client does not verify token-endpoint ID-token signatures; fixed with jose (user approved the dependency) and a wrong-signature test.",
+          "summary": "No finding at or above the reporting threshold. Forward notes: ARCH-006 must bind deletion reauthentication to the authenticated session; ARCH-004 owns rate limiting of the login start route. Live Google, deployment and secret-manager handling not covered."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {
@@ -8603,7 +8641,7 @@
       "name": "IPA and dictionary APIs in Next.js",
       "description": "Follow-up of ARCH-001. Mode: STRICT. Port the IPA sound catalogue and the dictionary lookup/senses endpoints, including the external dictionary provider and public rate limiting, to Next.js Route Handlers behind the cutover switch.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "ARCH-003"
       ],
@@ -8644,7 +8682,33 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "ARCH-004-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T08:05:46.877Z",
+          "revision": "9922013caff4a32cbddc67d1b86d9aa9a1989de3",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2ffdd80f83a4ae1de1956b599443c71de80616fdbc5d48981e7b79876957009f",
+          "cwd": ".",
+          "scope": "ARCH-004 working tree on top of uncommitted ARCH-003 (55 files; SHA256 sorted path+NUL+bytes+NUL, excluding harness/feature_list.json, PROGRESS.md and session-handoff.md)",
+          "command": "node harness/verify.mjs --server-integration --allow-test-migrations (PowerShell, from D:\\); npm.cmd run lint; npm.cmd run typecheck (FE)",
+          "summary": "PASS owned disposable PostgreSQL 17 (never the dev DB): 11 Vitest files, 83 tests, on both the adopted V1-V15 + V16 database and a fresh V1-V16 database; Spring AccountPersistenceIntegrationTests 9/9; runner exit 0, container removed; lint and typecheck clean. Provider stubbed (and a loopback HTTP fixture for the provider client; never the live dictionary/translation hosts). Ported from DictionaryServiceTests, PublicDictionarySecurityTests, DictionarySensesSecurityTests and HttpDictionaryProviderTests: entry shape and cache, missing phonetic/translation, dictionary outage with translation, quota exhaustion, 404 versus 503, inflection base, cache expiry, daily translation budget, sense ids (Spring-compatible name UUIDs), homographs, sense translation cache and failure, validation 400s, anonymous versus signed-in buckets, cache hits counted, window reset, global 60/minute, four concurrent leases, concurrent callers across two pools (replicas), forged X-Forwarded-For/Forwarded/X-Real-IP/X-User-ID ignored, untrusted-by-default shared bucket, User A versus User B buckets, senses 401/forged cookie/deleting account, CSRF 403 versus 405, limiter store down -> 503 with no provider call, bucket rows hold only HMAC digests, worker cleanup of expired windows/leases. IPA: DTO shape/order/category filter, 404 problem details, 400 for malformed ids and categories, Spring default cache headers. The route precedence/fail-closed browser spec (4/4) still passes."
+        },
+        {
+          "requirement_id": "ARCH-004-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T08:05:46.877Z",
+          "revision": "9922013caff4a32cbddc67d1b86d9aa9a1989de3",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2ffdd80f83a4ae1de1956b599443c71de80616fdbc5d48981e7b79876957009f",
+          "cwd": ".",
+          "scope": "ARCH-004 working tree on top of uncommitted ARCH-003 (55 files; SHA256 sorted path+NUL+bytes+NUL, excluding harness/feature_list.json, PROGRESS.md and session-handoff.md)",
+          "command": "Focused review of IPA/dictionary handlers, limiter, provider client and cleanup; docs/reviews/arch-004-security.md",
+          "procedure": "Reviewed against docs/security-guidelines.md, ADR 0005 and the Spring baseline: SQL injection, SSRF/redirects/size/time on the provider, output sanitization and URL allow-listing, session-derived caller identity, CSRF ordering, atomic limiter statements and advisory-locked leases, HMAC digest storage, trusted-ingress client identity, fail-closed limiter errors, error-detail leakage.",
+          "summary": "No exploitable finding. Deployment obligations: set TRUSTED_CLIENT_IP_HEADER to a header the ingress overwrites and strips (before ARCH-007), and run the worker so expired limiter rows are cleaned. Accepted Spring-equivalent behaviours: fixed-window boundary burst, budget spent before the provider answers, per-process caches. Self-review by the implementing agent; no independent reviewer. Live provider and deployed ingress not covered."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {

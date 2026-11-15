@@ -1,0 +1,52 @@
+import "server-only";
+
+// Port of HttpDictionaryProvider. Hosts are fixed code constants (never configuration or caller input); no cookies,
+// identity or passage text is sent; redirects are never followed; bounded time and size. Failures are 503 results
+// with no provider detail: callers must not log URLs, terms or payloads.
+export type ProviderResult = Readonly<{ status: number; body: unknown }>;
+export type DictionaryProvider = Readonly<{
+  definition(term: string): Promise<ProviderResult>;
+  translate(text: string, locale: string): Promise<ProviderResult>;
+}>;
+
+export const MAX_PROVIDER_BYTES = 128 * 1024;
+const TIMEOUT_MS = 4_000;
+const encode = (value: string) => encodeURIComponent(value);
+const UNAVAILABLE: ProviderResult = Object.freeze({ status: 503, body: null });
+
+async function readLimited(response: Response): Promise<Uint8Array | null> {
+  const reader = response.body?.getReader();
+  if (!reader) return new Uint8Array();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_PROVIDER_BYTES) { await reader.cancel(); return null; }
+    chunks.push(value);
+  }
+  return Buffer.concat(chunks);
+}
+
+export function createHttpProvider(dictionaryBase = "https://api.dictionaryapi.dev/api/v2/entries/en/",
+  translationBase = "https://api.mymemory.translated.net/get", fetcher: typeof fetch = fetch): DictionaryProvider {
+  async function get(url: string): Promise<ProviderResult> {
+    try {
+      const response = await fetcher(url, {
+        method: "GET", redirect: "manual", cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(TIMEOUT_MS),
+        headers: { Accept: "application/json", "User-Agent": "T-English/1.0 Dictionary Lookup" },
+      });
+      if (response.status !== 200) return { status: response.status, body: null };
+      const bytes = await readLimited(response);
+      if (!bytes) return UNAVAILABLE;
+      return { status: 200, body: JSON.parse(Buffer.from(bytes).toString("utf8")) as unknown };
+    } catch {
+      return UNAVAILABLE;
+    }
+  }
+  return Object.freeze({
+    definition: (term: string) => get(`${dictionaryBase}${encode(term)}`),
+    translate: (text: string, locale: string) => get(`${translationBase}?q=${encode(text)}&langpair=${encode(`en|${locale}`)}`),
+  });
+}

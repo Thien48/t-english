@@ -11,6 +11,7 @@ test('server migrations require an explicit opt-in',()=>{
   assert.equal(parseOptions(['--server-integration','--allow-test-migrations']).serverIntegration,true);
 });
 test('rejects active remote Docker contexts even without DOCKER_HOST',()=>{
-  for(const endpoint of ['ssh://remote','tcp://remote:2376',undefined]) assert.throws(()=>assertLocalDockerEndpoint(endpoint),/local Docker socket/);
+  for(const endpoint of ['ssh://remote','tcp://remote:2376','npipe:////remote/pipe/docker_engine','npipe:////./pipe/../x',undefined]) assert.throws(()=>assertLocalDockerEndpoint(endpoint),/local Docker socket/);
   assert.doesNotThrow(()=>assertLocalDockerEndpoint('unix:///var/run/docker.sock'));
+  assert.doesNotThrow(()=>assertLocalDockerEndpoint('npipe:////./pipe/dockerDesktopLinuxEngine'));
 });

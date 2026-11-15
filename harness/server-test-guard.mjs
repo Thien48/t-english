@@ -7,5 +7,5 @@ export function assertIsolatedEnvironment(env) {
 }
 
 export function assertLocalDockerEndpoint(value) {
-  if(typeof value !== 'string' || !value.startsWith('unix://')) throw new Error('Only a local Docker socket is permitted');
+  if(typeof value !== 'string' || !(value.startsWith('unix://') || /^npipe:\/\/\/\/\.\/pipe\/[A-Za-z0-9_.-]+$/.test(value))) throw new Error('Only a local Docker socket is permitted');
 }

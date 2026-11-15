@@ -29,7 +29,7 @@ export async function runServerTests() {
   const actualFiles=readdirSync(migration).filter(file=>file.endsWith('.sql')).sort();
   if(JSON.stringify(actualFiles)!==JSON.stringify(manifest.map(entry=>entry.name).sort()))throw new Error('Migration set differs from approved manifest');
   for(const entry of manifest) {
-    const digest=createHash('sha256').update(readFileSync(resolve(migration,entry.name))).digest('hex');
+    const digest=createHash('sha256').update(Buffer.from(readFileSync(resolve(migration,entry.name)).toString('latin1').replace(/\r\n/g,'\n'),'latin1')).digest('hex'); // Windows autocrlf checkouts differ only by line endings; Flyway ignores them too.
     if(digest!==entry.sha256)throw new Error('Migration file differs from approved manifest');
   }
   const env={...process.env};
@@ -72,15 +72,17 @@ export async function runServerTests() {
     }
     env.ARCH_TEST_DATABASE_URL=`postgresql://fixture:${password}@127.0.0.1:${port.HostPort}/${database}`;
     env.ARCH_TEST_RUN=run;
-    command('npm',['exec','--','vitest','run','--config','vitest.server.config.mts'],{cwd:resolve(root,'FE'),env,stdio:'inherit'});
+    command(process.execPath,['node_modules/vitest/vitest.mjs','run','--config','vitest.server.config.mts'],{cwd:resolve(root,'FE'),env,stdio:'inherit'});
     command('docker',['exec',name,'createdb','-U','fixture',`${database}_fresh`]);
     flyway('migrate',undefined,`${database}_fresh`);
     const freshEnv={...env,ARCH_TEST_DATABASE_URL:env.ARCH_TEST_DATABASE_URL.replace(`/${database}`,`/${database}_fresh`),ARCH_TEST_FRESH:'1'};
-    command('npm',['exec','--','vitest','run','--config','vitest.server.config.mts'],{cwd:resolve(root,'FE'),env:freshEnv,stdio:'inherit'});
+    command(process.execPath,['node_modules/vitest/vitest.mjs','run','--config','vitest.server.config.mts'],{cwd:resolve(root,'FE'),env:freshEnv,stdio:'inherit'});
     console.log('PASS isolated PostgreSQL history adoption, schema and transaction tests');
     const javaEnv={...env,TEST_DB_URL:`jdbc:postgresql://127.0.0.1:${port.HostPort}/${database}`,TEST_DB_USERNAME:'fixture',TEST_DB_PASSWORD:password,TEST_DB_DRIVER:'org.postgresql.Driver',SPRING_PROFILES_ACTIVE:'test'};
     delete javaEnv.ARCH_TEST_DATABASE_URL;
-    command('sh',['./mvnw','-B','-ntp','-Dtest=AccountPersistenceIntegrationTests','test'],{cwd:resolve(root,'BE'),env:javaEnv,stdio:'inherit'});
+    const mavenArgs=['-B','-ntp','-Dtest=AccountPersistenceIntegrationTests','test'];
+    if(process.platform==='win32') command('cmd.exe',['/d','/s','/c','.\\mvnw.cmd',...mavenArgs],{cwd:resolve(root,'BE'),env:javaEnv,stdio:'inherit'});
+    else command('sh',['./mvnw',...mavenArgs],{cwd:resolve(root,'BE'),env:javaEnv,stdio:'inherit'});
     console.log('PASS Spring Flyway/Hibernate compatibility and account persistence');
   } finally {
     if(owned) {

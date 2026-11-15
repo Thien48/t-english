@@ -38,6 +38,14 @@ export async function query<Row extends QueryResultRow>(text: string, values: re
   return databasePool().query<Row>({ text, values: [...values] });
 }
 
+/** Transaction runner abstraction so services can run against the app pool or a test pool. */
+/** `query` is auto-commit (no surrounding transaction); `transaction` commits or rolls back as a unit. */
+export type Database = Readonly<{ transaction<T>(work: (client: TransactionClient) => Promise<T>): Promise<T>; query: TransactionClient["query"] }>;
+export const appDatabase: Database = Object.freeze({
+  transaction: inTransaction,
+  query: ((text: string, values?: unknown[]) => databasePool().query(text, values)) as TransactionClient["query"],
+});
+
 export async function closeDatabasePoolForTests() {
   if (pool) await pool.end();
   pool = undefined;

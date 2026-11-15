@@ -1,11 +1,17 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { appBackend } from "@/server/backend";
 import type { AdminProfile } from "./types";
 
 const backend = (process.env.BACKEND_URL ?? "http://localhost:8080").replace(/\/$/, "");
 
 export async function getAdminProfile(): Promise<AdminProfile | null> {
   const cookieStore = await cookies();
+  if (appBackend() === "next") {
+    // Lazy import keeps Spring mode from loading Next-owned configuration. Verified session, no Spring call.
+    const { readProfileFromCookie } = await import("@/server/profile-reader");
+    return (await readProfileFromCookie(cookieStore.toString())) as AdminProfile | null;
+  }
   let response: Response;
   try {
     response = await fetch(`${backend}/api/v1/me`, {

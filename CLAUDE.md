@@ -27,7 +27,7 @@ npm.cmd run build
 npm.cmd run test:e2e            # Playwright: builds + serves on 127.0.0.1:3100, desktop/tablet/mobile
 npx.cmd --no-install playwright test tests/e2e/<file>.spec.ts --project=desktop   # single e2e spec
 ```
-Playwright tests build into `FE/.next-e2e` and own ports 3100/3101, so they can run while `npm run dev` (port 3000) is running. Never run two `test:e2e` runs at once, and stop dev before `npm ci` (it locks `node_modules`).
+Playwright tests build into `FE/.next-e2e` and own ports 3100–3103, so they can run while `npm run dev` (port 3000) is running. Never run two `test:e2e` runs at once, and stop dev before `npm ci` (it locks `node_modules`).
 
 Root:
 ```

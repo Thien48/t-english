@@ -63,8 +63,26 @@ const profileServer = createServer((request, response) => {
   response.end(JSON.stringify({ title: "Not Found", status: 404 }));
 });
 
+// ARCH-003 Next-mode instance (APP_BACKEND=next on 3102) with a "Spring" recorder on 3103. Any request that reaches
+// 3103 means a Next-mode route fell back to Spring; the spec reads /__hits to prove none did. The database URL is
+// unreachable on purpose: this suite starts no database, so DB-backed routes must fail closed (503) in Next mode.
+const recorded = [];
+const springRecorder = createServer((request, response) => {
+  if (request.url === "/__hits") {
+    response.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+    response.end(JSON.stringify(recorded));
+    return;
+  }
+  recorded.push(`${request.method} ${request.url}`);
+  response.writeHead(200, { "Content-Type": "application/json" });
+  response.end(JSON.stringify({ spring: true }));
+});
+let nextModeChild;
+
 for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => {
   child?.kill(signal);
+  nextModeChild?.kill(signal);
+  springRecorder.close();
   profileServer.close(() => process.exit(0));
 });
 
@@ -85,9 +103,23 @@ try {
   await run(resolve(root, "node_modules/next/dist/bin/next"), ["build"]);
   cpSync(resolve(root, "public"), resolve(root, `${distDir}/standalone/public`), { recursive: true });
   cpSync(resolve(root, `${distDir}/static`), resolve(root, `${distDir}/standalone/${distDir}/static`), { recursive: true });
+  await new Promise((resolveListen, reject) => {
+    springRecorder.once("error", reject);
+    springRecorder.listen(3103, "127.0.0.1", resolveListen);
+  });
+  nextModeChild = spawn(process.execPath, [resolve(root, `${distDir}/standalone/server.js`)], {
+    cwd: root, stdio: "inherit", windowsHide: true,
+    env: {
+      ...environment, PORT: "3102", BACKEND_URL: "http://127.0.0.1:3103", APP_BACKEND: "next",
+      AUTH_SECRET_KEY: Buffer.alloc(32, 1).toString("base64"), DATABASE_URL: "postgresql://fixture:fixture@127.0.0.1:1/none",
+      APP_PUBLIC_ORIGIN: "https://app.example.test", GOOGLE_OAUTH_CONFIGURED: "false",
+    },
+  });
   await run(resolve(root, `${distDir}/standalone/server.js`));
 } catch (error) {
   console.error(error);
+  nextModeChild?.kill();
+  springRecorder.close();
   profileServer.close();
   process.exitCode = 1;
 }
