@@ -108,6 +108,7 @@ test("operational routes: liveness is answered, other actuator paths are denied,
   expect([health.status(), await health.json()]).toEqual([200, { status: "UP" }]);
   expect(health.headers()["cache-control"]).toBe("no-store");
   expect(health.headers()["x-request-id"]).toMatch(/^[0-9a-f-]{36}$/);
+  expect([health.headers()["x-content-type-options"], health.headers()["x-frame-options"]]).toEqual(["nosniff", "DENY"]);
   expect((await page.request.get("/actuator/info")).status()).toBe(404);
   expect((await page.request.get("/actuator/health/liveness")).status()).toBe(404);
   const anonymous = await page.request.get("/api/v1/me");

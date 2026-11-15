@@ -33,7 +33,11 @@ async function dispatch(request: Request, segments: readonly string[]): Promise<
 // serverHandler adds X-Request-ID, request context and one sanitized completion/failure log per request (RequestCorrelationFilter).
 async function handle(request: Request, { params }: { params: Promise<{ path?: string[] }> }): Promise<Response> {
   const segments = (await params).path ?? [];
-  return serverHandler("/next-backend/[...path]", incoming => dispatch(incoming, segments))(request);
+  const response = await serverHandler("/next-backend/[...path]", incoming => dispatch(incoming, segments))(request);
+  // Spring Security's default response headers, which API clients of the Spring backend already received.
+  response.headers.set("X-Content-Type-Options", "nosniff");
+  response.headers.set("X-Frame-Options", "DENY");
+  return response;
 }
 
 export { handle as GET, handle as POST, handle as PUT, handle as PATCH, handle as DELETE, handle as OPTIONS };
