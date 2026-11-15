@@ -1,6 +1,7 @@
 import { appBackend } from "@/server/backend";
 import { nextAuthContext } from "@/server/auth/context";
 import { dispatchNextBackend } from "@/server/auth/dispatch";
+import { logUnavailable } from "@/server/diagnostics";
 import { operationalRoute, serverHandler } from "@/server/http";
 import { asProblemResponse, problem, problemResponse } from "@/server/problem";
 
@@ -12,7 +13,8 @@ export const dynamic = "force-dynamic";
 async function dispatch(request: Request, segments: readonly string[]): Promise<Response> {
   try {
     if (appBackend() !== "next") return problemResponse(problem(404, "Not Found"));
-  } catch {
+  } catch (error) {
+    logUnavailable("config", error);
     return problemResponse(problem(503, "Service Unavailable"));
   }
   const operational = operationalRoute(request.method, `/${segments.join("/")}`);
@@ -20,7 +22,8 @@ async function dispatch(request: Request, segments: readonly string[]): Promise<
   let context;
   try {
     context = await nextAuthContext();
-  } catch {
+  } catch (error) {
+    logUnavailable("initialize", error);
     return problemResponse(problem(503, "Service Unavailable", "The service is temporarily unavailable."));
   }
   try {
