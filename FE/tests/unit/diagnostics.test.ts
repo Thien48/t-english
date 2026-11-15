@@ -8,3 +8,9 @@ it("keeps codes and our own messages but never URLs, addresses or credentials", 
   expect(safeReason(new Error("bad url postgresql://u:p@host/db"))).toBe("Error");
   expect(safeReason("text")).toBe("unknown");
 });
+
+it("logs a schema mismatch with the names of the differing objects", async () => {
+  const { SchemaMismatchError } = await import("@/server/schema");
+  const text = "Database schema does not match the approved catalog (2 differences, first index users ix_users_a, constraint users ck_b)";
+  expect(safeReason(new SchemaMismatchError(text))).toBe(text);
+});
