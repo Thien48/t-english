@@ -1027,3 +1027,43 @@ Replaced the kanji card grid and 'Xem ví dụ' dialog with PDF-style study shee
 
 ## 2026-11-15 — UI-009 completed (approved T1–T4)
 Shared measured sticky header plus reusable lesson back bar for Reading/Listening preparation+session, Japanese inline game and IPA quiz. Actual header/bar offsets used for tabs/sidebar/questions/focus; tablet L labels wrap as groups. Final231 units/26 browser cases,lint,typecheck,production build17 pages PASS.79 real PNGs inspected via contact sheets and representative originals. Initial preview gap, JSX omission and stale selection assertion corrected; resource-contended two-worker unit attempt stopped, single-worker final passed unchanged timeouts. OPS-001 returned to pending; its and SEC evidence preserved. No backend/dependency/API changes. Report: docs/reviews/ui-009-sticky-navigation.md.
+
+## 2026-11-15 — JPN kanji sheets: compact cards + full-sheet dialog; study table removed
+
+
+
+At the user's request the kanji list card is compact at every width: kanji, Hán Việt, meaning and the On/Kun reading with the first word only. A 44px corner icon (Maximize2, 'Xem đầy đủ <kanji>') opens a centred native modal dialog with the complete sheet: all words, both examples, special readings, rare readings, its own audio status (the page behind is inert), Escape/backdrop close and focus return. The JPN-002 study table ('Bảng ôn tập') was removed at the user's request: deleted japanese-study-table.tsx/.module.css, tests/unit/japanese-study.test.tsx, tests/e2e/japanese-study.spec.ts and tests/performance/japanese-study-render.mjs. JPN-002 stays 'completed' in the backlog as history, but its study-table UI no longer exists. Results: lint and typecheck PASS; units 228/229 (the known ipa-quiz-engine 30-seed flake); Japanese e2e on desktop/tablet/mobile 170 passed, 12 project skips, and 4 failures, all the pre-existing course-selection account-on-mobile failures (reproduced earlier without these changes); harness PASS. Screenshots reviewed at 1440 and 375; the dialog was initially pinned top-left by the global margin reset, fixed and now asserted centred. No commit.
+
+## 2026-11-15 — Kanji list as compact grid tiles
+
+
+
+List cards are now grid tiles (auto-fill, min 280px: 3 per row at 1440, 1 at 375): identity row (select, kanji, Hán Việt, meaning, AI badge, expand icon), then On and Kun each with their first word. The full-sheet dialog layout is unchanged. japanese-sheet.spec now asserts 一 and 二 share a row at 1440. japanese-sheet + japanese specs: 48 passed, 6 project skips on desktop/mobile. Screenshots reviewed at 1440 and 375. No commit.
+
+## 2026-11-15 — Kanji tiles 2/3/4 per row + faster selection
+
+
+
+Tiles: 2 per row on phones, 3 at tablet, 4 at >=1100px; centred kanji/Hán Việt/meaning with the select circle and expand icon in the corners; the AI badge is visually hidden in tiles (still announced; the page banner states AI review). Selection: tapping anywhere on a tile outside its buttons/links toggles it (the circle stays the keyboard control), plus a new 'Chọn cả trang' (select this page) button in EN/VI/ES/JA. japanese-sheet spec asserts per-row counts, tile-tap toggle, speaker not toggling, and page selection. japanese-sheet + japanese + japanese-game on desktop/mobile: 100 passed, 6 project skips; lint and typecheck pass. Screenshots reviewed at 375 and 1440. No commit.
+
+## 2026-11-15 — Kanji typing game uses common readings only
+
+
+
+typing-game.ts now builds targets and accepted answers only from readings that the kanji sheet lists as common (stem match against kanji-sheets coreReadings, so ひと-/ひと.つ still yields ひとつ). Rare readings under 'Âm ít gặp' are never prompts or accepted answers. All-catalog pool: 190 to 189 targets; main effect is fewer accepted answers (e.g. 一 On no longer accepts いつ/itsu, 二 On only に). Unit tests updated (common-only pools, rare rejected); game e2e answer changed from itsu to ichi and the count to 189. Results: typing-game + catalog units 8/8; game e2e desktop/tablet/mobile 78/78; lint and typecheck pass. No commit.
+
+## 2026-11-15 — Kanji game correct/wrong feedback
+
+
+
+Correct answers now stay on screen 1.2s instead of 350ms (slower target/projectile animation) with a green border and check badge. Wrong, skipped or timed-out answers show a red border, red kanji and a cross badge until the learner continues. Icons and text carry the meaning, not colour alone; reduced motion disables the badge animation. Game e2e: added correct-state and wrong-state tests, and the existing timing waits moved from 400ms to 1300ms. 84/84 pass on desktop/tablet/mobile; lint and typecheck pass. Screenshots reviewed (desktop light). No commit.
+
+## 2026-11-15 — Sticky selection bar on Kanji N5
+
+
+
+When at least one kanji is selected, a sticky bar at the bottom of the viewport shows 'Đã chọn · n', a short 'Bỏ chọn' clear and 'Chơi game · n', so learners start the game without scrolling back up. Buttons are 44px; play is full-width under 480px. The bar is not a live region (the existing status already announces the count). Focus returns to whichever control opened the game; the catalog remounts after the game, so the code stores the source instead of a DOM node. New e2e test: bar pinned in the viewport after scrolling, 44px targets, starts the game with 10 selected. japanese-sheet + japanese + japanese-game on desktop/mobile: 106 passed, 6 project skips. No commit.
+
+## 2026-11-15 — Backlog: consolidate the Spring backend into Next.js
+
+Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-001 is a decision-only ADR (supersedes ADR 0001 only if approved) with a parity inventory and rollout/recovery plan; ARCH-002 data layer and schema adoption; ARCH-003 Next-owned Google OIDC, sessions and CSRF; ARCH-004 IPA and dictionary APIs; ARCH-005 personal learning APIs; ARCH-006 profile, admin and deletion APIs; ARCH-007 cutover, docs/harness/CI update and BE/ removal only with explicit approval. Spring stays the default backend until ARCH-007. node harness/verify.mjs PASS; harness tests 17/17. Backlog only, no product code changes. No commit.

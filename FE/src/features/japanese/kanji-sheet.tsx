@@ -1,7 +1,7 @@
 "use client";
 
-import { useId, useState } from 'react';
-import { ChevronDown, Volume2 } from 'lucide-react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { Maximize2, Volume2, X } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
 import type { Locale } from '@/i18n/messages';
 import { KanjiFurigana } from './kanji-furigana';
@@ -9,13 +9,14 @@ import { sentenceKana, toHiragana } from './source-alignment';
 import type { KanjiSheetData, SheetColumn } from './kanji-sheets';
 import styles from './kanji-sheet.module.css';
 
-type Speech = { playingId: string | null; speak: (id: string, text: string) => void };
+type Speech = { playingId: string | null; speak: (id: string, text: string) => void; stop?: () => void };
+type Copy = typeof kanjiSheetCopy.vi;
 
 export const kanjiSheetCopy = {
-  vi: { on: 'Âm On', kun: 'Âm Kun', meaning: 'Ý nghĩa', example: 'Ví dụ', special: 'Cách đọc đặc biệt', rare: 'Âm ít gặp', noOn: 'Chữ này không có âm On.', noKun: 'Chữ này không có âm Kun.', expand: 'Xem đầy đủ', collapse: 'Thu gọn', listen: 'Nghe', review: 'Hán Việt, nghĩa và bản dịch do AI soạn · Chưa được duyệt', choose: 'Chọn', unchoose: 'Bỏ chọn', source: 'Tatoeba' },
-  en: { on: 'On reading', kun: 'Kun reading', meaning: 'Meaning', example: 'Example', special: 'Special readings', rare: 'Rare readings', noOn: 'This kanji has no On reading.', noKun: 'This kanji has no Kun reading.', expand: 'Show all', collapse: 'Show less', listen: 'Listen to', review: 'Sino-Vietnamese, meanings and translations by AI · Awaiting review', choose: 'Select', unchoose: 'Deselect', source: 'Tatoeba' },
-  es: { on: 'Lectura On', kun: 'Lectura Kun', meaning: 'Significado', example: 'Ejemplo', special: 'Lecturas especiales', rare: 'Lecturas poco comunes', noOn: 'Este kanji no tiene lectura On.', noKun: 'Este kanji no tiene lectura Kun.', expand: 'Ver todo', collapse: 'Ver menos', listen: 'Escuchar', review: 'Sino-vietnamita, significados y traducciones por IA · Pendiente de revisión', choose: 'Seleccionar', unchoose: 'Deseleccionar', source: 'Tatoeba' },
-  ja: { on: '音読み', kun: '訓読み', meaning: '意味', example: '例文', special: '特別な読み', rare: 'まれな読み', noOn: 'この漢字に音読みはありません。', noKun: 'この漢字に訓読みはありません。', expand: 'すべて表示', collapse: '閉じる', listen: '聞く', review: '漢越音・意味・翻訳はAI作成・確認待ち', choose: '選択', unchoose: '選択解除', source: 'Tatoeba' },
+  vi: { on: 'Âm On', kun: 'Âm Kun', meaning: 'Ý nghĩa', example: 'Ví dụ', special: 'Cách đọc đặc biệt', rare: 'Âm ít gặp', noOn: 'Chữ này không có âm On.', noKun: 'Chữ này không có âm Kun.', expand: 'Xem đầy đủ', close: 'Đóng', listen: 'Nghe', review: 'Hán Việt, nghĩa và bản dịch do AI soạn · Chưa được duyệt', choose: 'Chọn', unchoose: 'Bỏ chọn', source: 'Tatoeba' },
+  en: { on: 'On reading', kun: 'Kun reading', meaning: 'Meaning', example: 'Example', special: 'Special readings', rare: 'Rare readings', noOn: 'This kanji has no On reading.', noKun: 'This kanji has no Kun reading.', expand: 'Show all', close: 'Close', listen: 'Listen to', review: 'Sino-Vietnamese, meanings and translations by AI · Awaiting review', choose: 'Select', unchoose: 'Deselect', source: 'Tatoeba' },
+  es: { on: 'Lectura On', kun: 'Lectura Kun', meaning: 'Significado', example: 'Ejemplo', special: 'Lecturas especiales', rare: 'Lecturas poco comunes', noOn: 'Este kanji no tiene lectura On.', noKun: 'Este kanji no tiene lectura Kun.', expand: 'Ver todo', close: 'Cerrar', listen: 'Escuchar', review: 'Sino-vietnamita, significados y traducciones por IA · Pendiente de revisión', choose: 'Seleccionar', unchoose: 'Deseleccionar', source: 'Tatoeba' },
+  ja: { on: '音読み', kun: '訓読み', meaning: '意味', example: '例文', special: '特別な読み', rare: 'まれな読み', noOn: 'この漢字に音読みはありません。', noKun: 'この漢字に訓読みはありません。', expand: 'すべて表示', close: '閉じる', listen: '聞く', review: '漢越音・意味・翻訳はAI作成・確認待ち', choose: '選択', unchoose: '選択解除', source: 'Tatoeba' },
 } satisfies Record<Locale, Record<string, string>>;
 
 // Readings are stored as KANJIDIC strings (イチ, ひと-, みっ.つ); learners see the plain kana stem.
@@ -28,18 +29,20 @@ function SpeakButton({ id, text, label, speech }: { id: string; text: string; la
   </button>;
 }
 
-function Column({ sheet, kind, column, t, speech }: { sheet: KanjiSheetData; kind: 'on' | 'kun'; column: SheetColumn; t: typeof kanjiSheetCopy.vi; speech: Speech }) {
-  const headingId = `${sheet.id}-${kind}`;
+// compact: reading + first word only (list card). full: every word, the example sentence (dialog).
+function Column({ sheet, kind, column, t, speech, full, idPrefix }: { sheet: KanjiSheetData; kind: 'on' | 'kun'; column: SheetColumn; t: Copy; speech: Speech; full: boolean; idPrefix: string }) {
+  const headingId = `${idPrefix}-${kind}`;
+  const words = full ? column.words : column.words.slice(0, 1);
   return <section className={styles.column} aria-labelledby={headingId} data-sheet-column={kind}>
     <h3 id={headingId} className={styles.columnHead}>
       <span className={kind === 'on' ? styles.on : styles.kun}>{kind === 'on' ? t.on : t.kun}</span>
       <span lang="ja" className={styles.readingList}>{column.readings.length ? column.readings.map(displayReading).filter((value, index, all) => all.indexOf(value) === index).map(value => kind === 'on' ? toHiragana(value) : value).join('・') : '—'}</span>
     </h3>
-    {column.words.length ? <ul className={styles.words}>{column.words.map(word => <li key={word.word}>
+    {words.length ? <ul className={styles.words}>{words.map(word => <li key={word.word}>
       <span className={styles.word}><ruby lang="ja">{word.word}<rp>(</rp><rt>{word.reading}</rt><rp>)</rp></ruby><span className={styles.wordMeaning} lang="vi">{word.meaningVi}</span></span>
       <SpeakButton id={`${sheet.id}-${kind}-${word.word}`} text={word.reading} label={`${t.listen} ${word.word}`} speech={speech} />
     </li>)}</ul> : <p className={styles.empty}>{kind === 'on' ? t.noOn : t.noKun}</p>}
-    {column.example && <div className={styles.example}>
+    {full && column.example && <div className={styles.example}>
       <p className={styles.exampleLabel}>{t.example}</p>
       <div className={styles.exampleRow}>
         <p lang="ja" className={styles.sentence}><KanjiFurigana text={column.example.furigana} /></p>
@@ -51,28 +54,67 @@ function Column({ sheet, kind, column, t, speech }: { sheet: KanjiSheetData; kin
   </section>;
 }
 
-export function KanjiSheet({ sheet, locale, selected, onToggle, speech }: { sheet: KanjiSheetData; locale: Locale; selected: boolean; onToggle: () => void; speech: Speech }) {
+function Identity({ sheet, t, titleId }: { sheet: KanjiSheetData; t: Copy; titleId: string }) {
+  return <>
+    <h2 id={titleId} className={styles.title}><span lang="ja" className={styles.kanji}>{sheet.character}</span><span className={styles.hanViet}>{sheet.hanViet}</span></h2>
+    <p className={styles.meaning}><span>{t.meaning}:</span> <strong lang="vi">{sheet.meaningVi}</strong></p>
+  </>;
+}
+
+function KanjiSheetDialog({ sheet, t, speech, audioStatus, audioError, onClose }: { sheet: KanjiSheetData; t: Copy; speech: Speech; audioStatus: string | null; audioError: boolean; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const close = useRef<HTMLButtonElement>(null);
+  const prefix = `${sheet.id}-full`;
+  useEffect(() => {
+    const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const node = dialog.current;
+    const previousOverflow = document.body.style.overflow;
+    node?.showModal(); close.current?.focus(); document.body.style.overflow = 'hidden';
+    return () => { node?.close(); document.body.style.overflow = previousOverflow; if (trigger?.isConnected) trigger.focus(); };
+  }, []);
+  return <dialog ref={dialog} className={styles.dialog} aria-labelledby={`${prefix}-title`} data-kanji-dialog={sheet.character}
+    onCancel={event => { event.preventDefault(); onClose(); }}
+    onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
+    <div className={styles.dialogSheet}>
+      <div className={styles.identity}>
+        <Identity sheet={sheet} t={t} titleId={`${prefix}-title`} />
+        <span role="img" className={styles.reviewBadge} aria-label={t.review} title={t.review}>AI</span>
+      </div>
+      <button ref={close} type="button" className={styles.close} aria-label={t.close} onClick={onClose}><X size={20} aria-hidden="true" /></button>
+      <Column sheet={sheet} kind="on" column={sheet.on} t={t} speech={speech} full idPrefix={prefix} />
+      <Column sheet={sheet} kind="kun" column={sheet.kun} t={t} speech={speech} full idPrefix={prefix} />
+      {/* The page behind a modal dialog is inert, so the dialog announces audio state itself. */}
+      <p role="status" className={audioError ? styles.dialogError : styles.dialogStatus}>{audioStatus}</p>
+      {(sheet.special.length > 0 || sheet.rare.length > 0) && <div className={styles.extras}>
+        {sheet.special.length > 0 && <p className={styles.special}><strong>{t.special}:</strong> {sheet.special.map((word, index) => <span key={word.word}>{index > 0 && ' · '}<ruby lang="ja">{word.word}<rp>(</rp><rt>{word.reading}</rt><rp>)</rp></ruby> <span lang="vi">{word.meaningVi}</span></span>)}</p>}
+        {sheet.rare.length > 0 && <details className={styles.rare}><summary>{t.rare} ({sheet.rare.length})</summary><p lang="ja">{sheet.rare.map(reading => `${reading.kind} ${displayReading(reading.reading)}`).join(' · ')}</p></details>}
+      </div>}
+    </div>
+  </dialog>;
+}
+
+export function KanjiSheet({ sheet, locale, selected, onToggle, speech, audioStatus = null, audioError = false }: { sheet: KanjiSheetData; locale: Locale; selected: boolean; onToggle: () => void; speech: Speech; audioStatus?: string | null; audioError?: boolean }) {
   const t = kanjiSheetCopy[locale];
-  // Below 760px the sheet starts collapsed: each reading shows its first word only. Desktop always shows everything.
-  const [expanded, setExpanded] = useState(false);
-  const bodyId = useId();
-  return <AppCard as="article" className={`${styles.sheet} ${selected ? styles.selected : ''}`} aria-labelledby={`${sheet.id}-title`} data-kanji-sheet={sheet.character} data-expanded={expanded}>
+  const [open, setOpen] = useState(false);
+  function closeDialog() { speech.stop?.(); setOpen(false); }
+  // Tapping the tile (outside its own buttons/links) toggles selection; the circle button remains the keyboard control.
+  function handleTileClick(event: MouseEvent<HTMLElement>) {
+    if (open || (event.target as HTMLElement).closest('button, a, summary, dialog')) return;
+    onToggle();
+  }
+  return <AppCard as="article" className={`${styles.sheet} ${selected ? styles.selected : ''}`} aria-labelledby={`${sheet.id}-title`} data-kanji-sheet={sheet.character} onClick={handleTileClick}>
     <div className={styles.identity}>
       <button type="button" className={styles.select} data-kanji-select aria-pressed={selected} aria-label={`${selected ? t.unchoose : t.choose} ${sheet.character}`} aria-describedby={`${sheet.id}-review`} onClick={onToggle}>
         <span aria-hidden="true" className={styles.check}>{selected ? '✓' : ''}</span>
       </button>
-      <h2 id={`${sheet.id}-title`} className={styles.title}><span lang="ja" className={styles.kanji}>{sheet.character}</span><span className={styles.hanViet}>{sheet.hanViet}</span></h2>
-      <p className={styles.meaning}><span>{t.meaning}:</span> <strong lang="vi">{sheet.meaningVi}</strong></p>
+      <Identity sheet={sheet} t={t} titleId={`${sheet.id}-title`} />
       <span id={`${sheet.id}-review`} role="img" className={styles.reviewBadge} aria-label={t.review} title={t.review}>AI</span>
     </div>
-    <Column sheet={sheet} kind="on" column={sheet.on} t={t} speech={speech} />
-    <Column sheet={sheet} kind="kun" column={sheet.kun} t={t} speech={speech} />
-    <button type="button" className={styles.expand} aria-expanded={expanded} aria-controls={`${bodyId}-extras`} onClick={() => setExpanded(value => !value)}>
-      <ChevronDown size={18} aria-hidden="true" />{expanded ? t.collapse : t.expand}
+    <Column sheet={sheet} kind="on" column={sheet.on} t={t} speech={speech} full={false} idPrefix={sheet.id} />
+    <Column sheet={sheet} kind="kun" column={sheet.kun} t={t} speech={speech} full={false} idPrefix={sheet.id} />
+    <button type="button" className={styles.expand} aria-haspopup="dialog" aria-label={`${t.expand} ${sheet.character}`} title={t.expand} onClick={() => { speech.stop?.(); setOpen(true); }}>
+      <Maximize2 size={18} aria-hidden="true" />
     </button>
-    {(sheet.special.length > 0 || sheet.rare.length > 0) && <div id={`${bodyId}-extras`} className={styles.extras}>
-      {sheet.special.length > 0 && <p className={styles.special}><strong>{t.special}:</strong> {sheet.special.map((word, index) => <span key={word.word}>{index > 0 && ' · '}<ruby lang="ja">{word.word}<rp>(</rp><rt>{word.reading}</rt><rp>)</rp></ruby> <span lang="vi">{word.meaningVi}</span></span>)}</p>}
-      {sheet.rare.length > 0 && <details className={styles.rare}><summary>{t.rare} ({sheet.rare.length})</summary><p lang="ja">{sheet.rare.map(reading => `${reading.kind} ${displayReading(reading.reading)}`).join(' · ')}</p></details>}
-    </div>}
+    {open && <KanjiSheetDialog sheet={sheet} t={t} speech={speech} audioStatus={audioStatus} audioError={audioError} onClose={closeDialog} />}
   </AppCard>;
 }

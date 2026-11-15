@@ -30,8 +30,15 @@
 .stage b { display: inline-block; color: var(--accent); }
 .target { font: 500 clamp(80px, calc(6rem + var(--font-size-offset, 0px)), 120px)/1.35 "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; color: var(--text); }
 .crosshair { margin-top: 8px; color: var(--muted); }
-.hit .target { animation: target-hit 350ms ease-out both; }
-.projectile { position: absolute; bottom: 32px; left: 50%; width: 3px; height: 24px; background: var(--accent); animation: projectile 280ms ease-out both; }
+.hit .target { animation: target-hit 700ms ease-out both; }
+.projectile { position: absolute; bottom: 32px; left: 50%; width: 3px; height: 24px; background: var(--accent); animation: projectile 450ms ease-out both; }
+/* Result state: green border + check when correct, red border + cross otherwise (icon and text, not colour alone). */
+.correct { border: 3px solid var(--accent) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.wrong { border: 3px solid var(--danger) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--danger) 18%, transparent); }
+.badge { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: #fff; animation: badge-in 220ms ease-out both; }
+.badgeCorrect { background: var(--accent); }
+.badgeWrong { background: var(--danger); }
+.wrong .target { color: var(--danger); }
 .fireForm { margin-top: 20px; display: grid; gap: 12px; }
 .fireForm > div { display: flex; align-items: stretch; gap: 10px; }
 .fireForm > button { justify-self: start; }
@@ -67,6 +74,7 @@
 .source { display: flex; align-items: center; min-height: 44px; width: fit-content; max-width: 100%; }
 .game a { color: var(--accent); }
 @keyframes projectile { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-140px); opacity: 0; } }
-@keyframes target-hit { to { transform: scale(.88); opacity: .25; } }
+@keyframes target-hit { 40% { transform: scale(1.06); } to { transform: scale(.94); opacity: .55; } }
+@keyframes badge-in { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (max-width: 767px) { .options { grid-template-columns: minmax(0, 1fr); gap: 16px; } .header { align-items: flex-start; } .stage { min-height: 220px; } .game button { padding-inline: 12px; } }
-@media (prefers-reduced-motion: reduce) { .hit .target, .projectile { animation: none; } .projectile { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hit .target, .projectile, .badge { animation: none; } .projectile { display: none; } }

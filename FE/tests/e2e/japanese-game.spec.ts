@@ -93,9 +93,9 @@ test('Kanji game timeout, hidden pause, IME and double submit preserve scoring',
   await page.getByRole('button', { name: 'Câu tiếp theo', exact: true }).first().click();
   await expect(page.locator('[data-review-target]')).toHaveCount(1);
   await page.getByRole('button', { name: 'Chơi lại các câu cần ôn · 1', exact: true }).click();
-  await input.fill('itsu');
+  await input.fill('ichi'); // Common reading only: rare イツ is no longer accepted.
   await input.evaluate(node => { const form = (node as HTMLInputElement).form!; form.requestSubmit(); form.requestSubmit(); });
-  await page.clock.runFor(400);
+  await page.clock.runFor(1300); // correct state stays visible for 1.2s
   await expect(page.getByText('100%', { exact: true })).toBeVisible();
   await expect(page.getByText('1 / 1', { exact: true })).toBeVisible();
 });
@@ -112,7 +112,7 @@ test('Kanji game has an explicit all-catalog choice and no empty start', async (
   await expect(page.getByRole('combobox', { name: 'Chọn bộ chữ', exact: true })).toHaveAttribute('aria-expanded', 'false');
   await page.getByRole('combobox', { name: 'Chọn bộ chữ', exact: true }).click();
   await page.getByRole('option', { name: 'Toàn bộ catalog · 97', exact: true }).click();
-  await expect(page.getByRole('status').filter({ hasText: '190 mục tiêu' })).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: '189 mục tiêu' })).toBeVisible();
   await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
   await page.getByRole('button', { name: 'Chưa nhớ', exact: true }).click();
   await page.getByRole('button', { name: 'Chơi lại từ đầu', exact: true }).click();
@@ -205,6 +205,34 @@ test('Kanji game correct hit animates optionally and remains usable on a short m
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect(await page.locator('[data-game-target]').evaluate(node => getComputedStyle(node).animationName)).toBe('none');
   await page.screenshot({ path: info.outputPath('hit-short-mobile.png'), fullPage: true });
-  await page.clock.runFor(400);
+  await page.clock.runFor(1300); // correct state stays visible for 1.2s
   await expect(page.getByText('100%', { exact: true })).toBeVisible();
+});
+
+test('Kanji game keeps a green check visible when the answer is correct', async ({ page }, info) => {
+  await openGame(page);
+  await page.clock.install();
+  await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  const stage = page.locator('[data-game-stage]');
+  const input = page.getByRole('textbox', { name: 'Đáp án · On', exact: true });
+  await input.fill('ichi');
+  await input.press('Enter');
+  await expect(stage).toHaveAttribute('data-result', 'correct');
+  await expect(stage.getByRole('status')).toBeVisible();
+  await page.screenshot({ path: info.outputPath('game-correct.png') });
+  // The correct state stays visible (not a 350ms flash) before advancing.
+  await page.clock.runFor(800);
+  await expect(stage).toHaveAttribute('data-result', 'correct');
+  await page.clock.runFor(600);
+  await expect(page.getByText('100%', { exact: true })).toBeVisible();
+});
+
+test('Kanji game shows a red cross when the answer is wrong', async ({ page }, info) => {
+  await openGame(page);
+  await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  const input = page.getByRole('textbox', { name: 'Đáp án · On', exact: true });
+  await input.fill('zzz');
+  await input.press('Enter');
+  await expect(page.locator('[data-game-stage]')).toHaveAttribute('data-result', 'wrong');
+  await page.screenshot({ path: info.outputPath('game-wrong.png') });
 });

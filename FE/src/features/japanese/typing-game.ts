@@ -1,4 +1,9 @@
 import { toHiragana, type catalog } from './catalog';
+import { coreReadings } from './kanji-sheets';
+
+// Kana stems of the readings a kanji sheet shows (ひと- → ひと, みっ.つ → みっ). Rare readings stay out of the game.
+const coreStems = new Map([...coreReadings].map(([id, readings]) => [id, new Set([...readings].map(reading => toHiragana(reading.replaceAll('-', '').split('.')[0])))]));
+export function isCoreReading(itemId: string, stem: string) { return coreStems.get(itemId)?.has(toHiragana(stem.replaceAll('-', ''))) ?? false; }
 
 export type Category = 'On' | 'Kun';
 export type GameTarget = { id: string; item: (typeof catalog)[number]; kind: Category; answers: string[] };
@@ -53,7 +58,7 @@ export function acceptsAnswer(target: GameTarget, submitted: string): boolean {
 
 export function buildTargets(items: typeof catalog, category: Category | 'mixed'): GameTarget[] {
   return items.flatMap(item => (['On', 'Kun'] as const).flatMap(kind => {
-    const answers = [...new Set(item.readings.filter(reading => reading.kind === kind && !reading.exceptional).map(reading => reading.answer))];
+    const answers = [...new Set(item.readings.filter(reading => reading.kind === kind && !reading.exceptional && isCoreReading(item.id, reading.stem)).map(reading => reading.answer))];
     return (category === 'mixed' || kind === category) && answers.length ? [{ id: `${item.id}-${kind}`, item, kind, answers }] : [];
   }));
 }

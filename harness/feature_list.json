@@ -8200,6 +8200,601 @@
       ],
       "blocked_reason": null,
       "existing_implementation": []
+    },
+    {
+      "id": "ARCH-001",
+      "name": "Decision: consolidate the Spring backend into Next.js",
+      "description": "User request 2026-11-15. Mode: STRICT. Architecture decision only: decide how to move every backend responsibility in BE/ (Spring Boot 4, Java 21) into the FE/ Next.js 16 app as server-side code, superseding ADR 0001 (Spring owns authentication and sessions). No product code changes in this scope.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "ARCH-001-AC1",
+          "description": "A decision record docs/decisions/0005-nextjs-backend-consolidation.md compares keeping Spring with moving the backend into Next.js server code (Route Handlers on the Node.js runtime, read from FE/node_modules/next/dist/docs/), covering authentication and session ownership, data access, schema migrations, hosting, testing, effort and rollback, and states the user-approved choice. ADR 0001 is marked superseded only if that choice is approved."
+        },
+        {
+          "id": "ARCH-001-AC2",
+          "description": "The record names the concrete libraries or approaches, with versions, for: Google OIDC and server-side sessions (framework-verified tokens, no custom JWT verification), PostgreSQL access, request validation, the migration tool and how it adopts the existing Flyway V1-V15 history without editing or re-running those files, logging and request correlation, and rate limiting."
+        },
+        {
+          "id": "ARCH-001-AC3",
+          "description": "A parity inventory docs/migrations/0012-arch-001-backend-to-nextjs.md lists every /api/v1 endpoint, the /oauth2/*, /login/oauth2/* and /logout routes, every servlet filter and security component, every external provider, every scheduled or cleanup job, and every BE test class, each mapped to its target feature (ARCH-002..ARCH-007)."
+        },
+        {
+          "id": "ARCH-001-AC4",
+          "description": "The rollout and recovery plan states that Spring stays the default backend until ARCH-007, cutover is one reversible configuration switch, no schema change before cutover may prevent rolling back to Spring, how existing sessions are treated at cutover (for example a forced re-login), and that a database backup is taken before cutover."
+        },
+        {
+          "id": "ARCH-001-AC5",
+          "description": "The record decides how the in-flight backend features SEC-001, OPS-001, AUTH-005 and IPA-003 and the known AccountPersistenceIntegrationTests migration-count failure are re-scoped, and ARCH-002..ARCH-007 are confirmed or adjusted in the backlog. No product code changes in this scope."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "ARCH-001-V1",
+          "description": "User approval of the decision record, parity inventory, rollout/recovery plan and backlog follow-ups.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "ARCH-001-AC1",
+            "ARCH-001-AC2",
+            "ARCH-001-AC3",
+            "ARCH-001-AC4",
+            "ARCH-001-AC5"
+          ]
+        },
+        {
+          "id": "ARCH-001-V2",
+          "description": "node harness/verify.mjs and node --test harness/verify.test.mjs pass after the backlog updates; git diff --check passes.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ARCH-001-AC5"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "docs/decisions/0001-authentication-ownership.md",
+          "observation": "Accepted Option A: Spring Security owns Google OIDC and JDBC sessions; Option B (Next-owned BFF) explicitly not selected. Changing ownership requires reviewing this ADR."
+        },
+        {
+          "path": "FE/next.config.ts",
+          "observation": "Rewrites /api/*, /oauth2/*, /login/oauth2/* and /logout to BACKEND_URL (Spring)."
+        },
+        {
+          "path": "FE/AGENTS.md",
+          "observation": "States Spring remains the authentication authority; must be updated if the decision changes ownership."
+        },
+        {
+          "path": "BE/pom.xml",
+          "observation": "Spring Boot with webmvc, data-jpa, flyway, validation, security, oauth2-client, session-jdbc, actuator, PostgreSQL; H2 for tests."
+        }
+      ]
+    },
+    {
+      "id": "ARCH-002",
+      "name": "Next.js server data layer and schema adoption",
+      "description": "Follow-up of ARCH-001. Mode: STRICT. Add the server-only data and HTTP foundation inside FE/ that later features build on. Browser-facing behaviour does not change: every API route is still served by Spring.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "ARCH-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "ARCH-002-AC1",
+          "description": "A server-only module in FE (location chosen in ARCH-001) owns the PostgreSQL connection pool, reads its configuration from server environment variables only (never NEXT_PUBLIC_*), runs on the Node.js runtime, and cannot be imported into client components (enforced by the server-only guard or a lint rule)."
+        },
+        {
+          "id": "ARCH-002-AC2",
+          "description": "The migration tool chosen in ARCH-001 adopts the existing schema as a baseline equal to Flyway V1-V15; existing migration files are not edited or re-run, new migrations are forward-only, and the server layer fails fast at startup when the live schema does not match the expected one (parity with Hibernate ddl-auto: validate)."
+        },
+        {
+          "id": "ARCH-002-AC3",
+          "description": "A disposable PostgreSQL 17 test setup for FE server integration tests exists, cannot target the dev or production database, and runs only through an explicit opt-in mode in harness/verify.mjs (equivalent to --allow-test-migrations), documented in docs/verification.md."
+        },
+        {
+          "id": "ARCH-002-AC4",
+          "description": "Shared server primitives exist with unit tests: application/problem+json errors matching ApiExceptionHandler shapes and status codes, request validation, request correlation IDs and structured logs that never contain secrets, tokens or personal data (parity with RequestCorrelationFilter and RequestLog), and an injectable clock for tests."
+        },
+        {
+          "id": "ARCH-002-AC5",
+          "description": "No browser-facing change: the next.config.ts rewrites to Spring stay in place and the existing FE unit and e2e suites pass unchanged."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "ARCH-002-V1",
+          "description": "Unit tests for the server primitives plus lint, typecheck and build proving no client bundle imports the server module.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ARCH-002-AC1",
+            "ARCH-002-AC4"
+          ]
+        },
+        {
+          "id": "ARCH-002-V2",
+          "description": "Integration test that applies the baseline and validates the schema, including a negative case (missing column or table fails fast). Disposable PostgreSQL 17 only (never the dev or production database), through the test-database plan approved in ARCH-002; H2 results do not count.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ARCH-002-AC2",
+            "ARCH-002-AC3"
+          ]
+        },
+        {
+          "id": "ARCH-002-V3",
+          "description": "node harness/verify.mjs --frontend passes with the rewrites unchanged.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ARCH-002-AC5"
+          ]
+        },
+        {
+          "id": "ARCH-002-V4",
+          "description": "Focused security review (security-review skill, docs/security-guidelines.md) of secret handling, server-only boundaries and the test-database guard.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "ARCH-002-AC1",
+            "ARCH-002-AC3",
+            "ARCH-002-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "BE/src/main/resources/db/migration/V15__add_word_note_part_of_speech.sql",
+          "observation": "Latest of 15 forward-only Flyway migrations (V1-V15) that the new tool must adopt as baseline."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/common/ApiExceptionHandler.java",
+          "observation": "Defines the current problem+json error shapes."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/common/RequestCorrelationFilter.java",
+          "observation": "Current request correlation behaviour to match."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/config/ApplicationClockConfig.java",
+          "observation": "Injectable clock used by time-dependent services and tests."
+        }
+      ]
+    },
+    {
+      "id": "ARCH-003",
+      "name": "Next.js-owned Google sign-in, sessions and CSRF",
+      "description": "Follow-up of ARCH-001. Mode: STRICT. Re-implement Google OIDC sign-in, identity resolution, server-side sessions, CSRF and logout in Next.js behind the cutover switch. Spring stays the default until ARCH-007.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "ARCH-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "ARCH-003-AC1",
+          "description": "Google authorization-code OIDC with PKCE, state and nonce, using the library chosen in ARCH-001 to verify the ID token (issuer, audience, expiry, signature); no custom JWT verification, no provider tokens kept beyond what login needs, and no tokens or session secrets in browser storage or NEXT_PUBLIC_* variables."
+        },
+        {
+          "id": "ARCH-003-AC2",
+          "description": "Identity resolution matches AUTH-002 and ADMIN-001: accounts are identified by provider + validated issuer + subject, registration and linking follow the current policy, accounts are never merged by email alone, and initial-admin bootstrap and user_roles behave as today."
+        },
+        {
+          "id": "ARCH-003-AC3",
+          "description": "Sessions are stored server-side in PostgreSQL and referenced by an opaque HttpOnly cookie that is Secure in production with an explicit SameSite policy; the session ID rotates at login, idle and absolute expiry match docs/authentication.md, logout invalidates the session server-side, revocation matches SessionRevocationService and SessionPolicyFilter, and expired sessions are cleaned up."
+        },
+        {
+          "id": "ARCH-003-AC4",
+          "description": "Every state-changing cookie-authenticated request requires a valid CSRF token, and GET /api/v1/auth/csrf keeps the contract the FE client uses (or the client changes in the same feature with tests)."
+        },
+        {
+          "id": "ARCH-003-AC5",
+          "description": "Deletion-aware login (DeletionAwareAuthorizationRequestResolver) and the OAuth misconfiguration guard (OAuthConfigurationGuardFilter) keep their behaviour; getAdminProfile and the /home and /admin server guards read the in-process session instead of calling BACKEND_URL when the switch is on."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "ARCH-003-V1",
+          "description": "Integration tests against a controlled fake OIDC provider (never live Google): successful login, bad state, bad nonce, wrong issuer or audience, expired token, session rotation, logout invalidation, idle and absolute expiry, missing or invalid CSRF returns 403, deleted-account login, and User A versus User B session isolation. Disposable PostgreSQL 17 only (never the dev or production database), through the test-database plan approved in ARCH-002; H2 results do not count.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ARCH-003-AC1",
+            "ARCH-003-AC2",
+            "ARCH-003-AC3",
+            "ARCH-003-AC4",
+            "ARCH-003-AC5"
+          ]
+        },
+        {
+          "id": "ARCH-003-V2",
+          "description": "FE e2e auth, guest and protected-route specs pass with the switch on and with it off.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ARCH-003-AC4",
+            "ARCH-003-AC5"
+          ]
+        },
+        {
+          "id": "ARCH-003-V3",
+          "description": "Focused security review using the security-review skill, docs/security-guidelines.md, docs/authentication.md and the ARCH-001 decision record.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "ARCH-003-AC1",
+            "ARCH-003-AC2",
+            "ARCH-003-AC3",
+            "ARCH-003-AC4",
+            "ARCH-003-AC5"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "BE/src/main/java/com/tenglish/config/SecurityConfig.java",
+          "observation": "Spring Security OAuth2 login, CSRF, session and authorization rules to reproduce."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/config/SessionPolicyFilter.java",
+          "observation": "Session expiry and revocation policy filter."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/config/DeletionAwareAuthorizationRequestResolver.java",
+          "observation": "Changes the authorization request for accounts in the deletion lifecycle."
+        },
+        {
+          "path": "BE/src/main/resources/db/migration/V5__create_users_and_user_identities.sql",
+          "observation": "users and user_identities tables (provider/issuer/subject identity)."
+        },
+        {
+          "path": "FE/src/features/auth/server.ts",
+          "observation": "Reads the profile by calling BACKEND_URL with the forwarded session cookie."
+        }
+      ]
+    },
+    {
+      "id": "ARCH-004",
+      "name": "IPA and dictionary APIs in Next.js",
+      "description": "Follow-up of ARCH-001. Mode: STRICT. Port the IPA sound catalogue and the dictionary lookup/senses endpoints, including the external dictionary provider and public rate limiting, to Next.js Route Handlers behind the cutover switch.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "ARCH-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "ARCH-004-AC1",
+          "description": "GET /api/v1/ipa/sounds and GET /api/v1/ipa/sounds/{id} return the same JSON shapes, status codes and cache headers as Spring."
+        },
+        {
+          "id": "ARCH-004-AC2",
+          "description": "GET /api/v1/dictionary and GET /api/v1/dictionary/senses keep their parameters, defaults, authentication rules and responses; the external provider call (HttpDictionaryProvider) has a bounded timeout and maps upstream failures to problem+json without leaking upstream details."
+        },
+        {
+          "id": "ARCH-004-AC3",
+          "description": "Per-client rate limiting of public dictionary lookups matches SEC-001 as decided in ARCH-001 (429 problem+json with no-store) without affecting authenticated limits; CORS is not treated as authorization."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "ARCH-004-V1",
+          "description": "Route-handler integration tests ported from the IPA and dictionary BE tests (DictionaryServiceTests, PublicDictionarySecurityTests, DictionarySensesSecurityTests), with the external provider stubbed, covering success, validation errors, upstream failure, anonymous versus signed-in access and rate-limit reset. Disposable PostgreSQL 17 only (never the dev or production database), through the test-database plan approved in ARCH-002; H2 results do not count.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ARCH-004-AC1",
+            "ARCH-004-AC2",
+            "ARCH-004-AC3"
+          ]
+        },
+        {
+          "id": "ARCH-004-V2",
+          "description": "Focused security review of public endpoints, rate limiting and upstream error handling.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "ARCH-004-AC2",
+            "ARCH-004-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "BE/src/main/java/com/tenglish/ipa/controller/IpaSoundController.java",
+          "observation": "GET /api/v1/ipa/sounds and /{id}."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/dictionary/DictionaryController.java",
+          "observation": "GET /api/v1/dictionary and /senses with an optional principal."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/dictionary/HttpDictionaryProvider.java",
+          "observation": "Outbound HTTP call to the external dictionary provider."
+        }
+      ]
+    },
+    {
+      "id": "ARCH-005",
+      "name": "Personal learning APIs in Next.js",
+      "description": "Follow-up of ARCH-001. Mode: STRICT. Port the owner-scoped learning APIs (progress, exercise attempts, streak, IPA completions, saved vocabulary, word notes, pronunciation feedback) to Next.js Route Handlers behind the cutover switch.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "ARCH-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "ARCH-005-AC1",
+          "description": "These endpoints match Spring's paths, request and response shapes, status codes and no-store caching: /api/v1/me/progress (GET, GET/PUT /{lessonId}), /api/v1/me/exercise-attempts (POST, GET, GET /{attemptId}), /api/v1/me/streak (GET), /api/v1/me/ipa-completions (GET, PUT /{soundKey}), /api/v1/me/saved-vocabulary (GET, PUT/DELETE /{vocabularyId}), /api/v1/me/word-notes (GET, POST, POST /{id}/part-of-speech, DELETE /{id}) and /api/v1/me/pronunciation-feedback (POST multipart, DELETE)."
+        },
+        {
+          "id": "ARCH-005-AC2",
+          "description": "Every read and write is scoped to the user from the verified session; User A cannot read, change or detect User B's records, with the same 401/403/404 behaviour as Spring."
+        },
+        {
+          "id": "ARCH-005-AC3",
+          "description": "Transactions, unique constraints, idempotent PUTs, streak day boundaries (injected clock) and concurrent updates behave as in Spring on PostgreSQL."
+        },
+        {
+          "id": "ARCH-005-AC4",
+          "description": "Validation errors use problem+json with the same field rules; the word-notes request limit (WordRequestLimitFilter) is kept; pronunciation feedback keeps its current IPA-003-blocked behaviour, provider configuration guard and no persistence of audio."
+        },
+        {
+          "id": "ARCH-005-AC5",
+          "description": "Existing FE features (progress, history, streak, IPA, reading notebook, vocabulary, flashcards, speaking) work unchanged with the switch on."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "ARCH-005-V1",
+          "description": "Route-handler integration tests ported from the progress, ipa, vocabulary and pronunciation BE tests, including negative and User A versus User B cases and concurrency/constraint cases. Disposable PostgreSQL 17 only (never the dev or production database), through the test-database plan approved in ARCH-002; H2 results do not count.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ARCH-005-AC1",
+            "ARCH-005-AC2",
+            "ARCH-005-AC3",
+            "ARCH-005-AC4"
+          ]
+        },
+        {
+          "id": "ARCH-005-V2",
+          "description": "Affected FE unit and e2e specs pass with the switch on.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ARCH-005-AC5"
+          ]
+        },
+        {
+          "id": "ARCH-005-V3",
+          "description": "Focused security review of owner scoping, personal data handling and audio handling.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "ARCH-005-AC2",
+            "ARCH-005-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "BE/src/main/java/com/tenglish/progress/api/LearningProgressController.java",
+          "observation": "GET /api/v1/me/progress, GET/PUT /{lessonId}."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/progress/api/ExerciseAttemptController.java",
+          "observation": "POST/GET /api/v1/me/exercise-attempts and GET /{attemptId}."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/progress/api/LearningStreakController.java",
+          "observation": "GET /api/v1/me/streak."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/ipa/controller/IpaCompletionController.java",
+          "observation": "GET /api/v1/me/ipa-completions, PUT /{soundKey}."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/vocabulary/api/SavedVocabularyController.java",
+          "observation": "GET /api/v1/me/saved-vocabulary, PUT/DELETE /{vocabularyId}."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/vocabulary/notes/WordNotesController.java",
+          "observation": "Word notes list/save/part-of-speech enrichment/delete."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/vocabulary/notes/WordRequestLimitFilter.java",
+          "observation": "Request limit on POST /api/v1/me/word-notes."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/pronunciation/PronunciationFeedbackController.java",
+          "observation": "Multipart POST and DELETE /api/v1/me/pronunciation-feedback; IPA-003 is blocked."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/pronunciation/AzurePronunciationProvider.java",
+          "observation": "Outbound call to the Azure pronunciation provider."
+        }
+      ]
+    },
+    {
+      "id": "ARCH-006",
+      "name": "Profile, admin and account deletion APIs in Next.js",
+      "description": "Follow-up of ARCH-001. Mode: STRICT. Port the profile, administrator account/role and account deletion endpoints to Next.js Route Handlers behind the cutover switch.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "ARCH-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "ARCH-006-AC1",
+          "description": "GET and PATCH /api/v1/me keep the current response shape, validation and no-store caching."
+        },
+        {
+          "id": "ARCH-006-AC2",
+          "description": "GET /api/v1/admin/accounts and PUT/DELETE /api/v1/admin/accounts/{userId}/roles/ADMIN require the ADMIN role loaded from the database on each request, return 403 for non-admins, and keep the role invariants recorded for ADMIN-002."
+        },
+        {
+          "id": "ARCH-006-AC3",
+          "description": "POST /api/v1/me/deletion/reauth and DELETE /api/v1/me keep the V11 deletion lifecycle, require re-authentication, revoke all of the user's sessions and do not widen or narrow what AUTH-005 currently deletes."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "ARCH-006-V1",
+          "description": "Route-handler integration tests ported from the account and admin BE tests: admin versus non-admin, User A versus User B, role grant/revoke invariants, re-authentication required, sessions revoked after deletion. Disposable PostgreSQL 17 only (never the dev or production database), through the test-database plan approved in ARCH-002; H2 results do not count.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ARCH-006-AC1",
+            "ARCH-006-AC2",
+            "ARCH-006-AC3"
+          ]
+        },
+        {
+          "id": "ARCH-006-V2",
+          "description": "FE profile, admin and account-menu unit and e2e specs pass with the switch on.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ARCH-006-AC1",
+            "ARCH-006-AC2"
+          ]
+        },
+        {
+          "id": "ARCH-006-V3",
+          "description": "Focused security review of authorization, role management and the deletion flow.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "ARCH-006-AC2",
+            "ARCH-006-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "BE/src/main/java/com/tenglish/admin/controller/AdminProfileController.java",
+          "observation": "GET/PATCH /api/v1/me and GET /api/v1/auth/csrf."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/admin/controller/AdminAccountController.java",
+          "observation": "Admin account list and ADMIN role grant/revoke."
+        },
+        {
+          "path": "BE/src/main/java/com/tenglish/account/api/AccountDeletionController.java",
+          "observation": "POST /api/v1/me/deletion/reauth and DELETE /api/v1/me."
+        },
+        {
+          "path": "docs/migrations/0010-admin-002-account-role-management.md",
+          "observation": "Recorded rules for additive roles."
+        },
+        {
+          "path": "docs/migrations/0007-auth-005-account-deletion.md",
+          "observation": "Recorded account deletion lifecycle."
+        }
+      ]
+    },
+    {
+      "id": "ARCH-007",
+      "name": "Cut over to the Next.js backend and retire Spring",
+      "description": "Follow-up of ARCH-001. Mode: STRICT. Make Next.js the only backend, remove the Spring proxy, update documentation, harness and CI, and remove BE/ only with explicit user approval in that session.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "ARCH-004",
+        "ARCH-005",
+        "ARCH-006"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "ARCH-007-AC1",
+          "description": "Every row in the ARCH-001 parity inventory is marked done with evidence, and the full FE unit, e2e and server integration suites pass with Next.js as the only backend."
+        },
+        {
+          "id": "ARCH-007-AC2",
+          "description": "The BACKEND_URL rewrites in next.config.ts and all server-side calls to BACKEND_URL are removed, along with the cutover switch."
+        },
+        {
+          "id": "ARCH-007-AC3",
+          "description": "AGENTS.md, FE/AGENTS.md, CLAUDE.md, docs/architecture.md, docs/authentication.md, docs/api-contracts.md, docs/database-design.md, docs/security-guidelines.md and docs/verification.md describe the new architecture; harness/verify.mjs replaces --backend and its REQUIRED_FILES no longer require BE/AGENTS.md; CI runs the new checks."
+        },
+        {
+          "id": "ARCH-007-AC4",
+          "description": "BE/ is removed only after explicit user approval in that session; the migration SQL history stays in the repository under the new tool, and the last commit containing BE/ is recorded as the rollback point."
+        },
+        {
+          "id": "ARCH-007-AC5",
+          "description": "The cutover and rollback steps (backup, switch, smoke checks, return to Spring, session handling) are documented and rehearsed on a disposable environment."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "ARCH-007-V1",
+          "description": "node harness/verify.mjs --frontend plus the new server-integration mode pass on the final tree; node --test harness/verify.test.mjs and git diff --check pass.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ARCH-007-AC1",
+            "ARCH-007-AC2",
+            "ARCH-007-AC3"
+          ]
+        },
+        {
+          "id": "ARCH-007-V2",
+          "description": "Recorded cutover and rollback rehearsal on a disposable environment (sign-in, a personal write, admin access, logout, rollback to Spring).",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "ARCH-007-AC4",
+            "ARCH-007-AC5"
+          ]
+        },
+        {
+          "id": "ARCH-007-V3",
+          "description": "Final security review of the consolidated app and user approval of BE/ removal.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "ARCH-007-AC1",
+            "ARCH-007-AC3",
+            "ARCH-007-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/next.config.ts",
+          "observation": "Rewrites to BACKEND_URL that this feature removes."
+        },
+        {
+          "path": "FE/src/features/admin/server.ts",
+          "observation": "Server-side call to BACKEND_URL."
+        },
+        {
+          "path": "harness/verify.mjs",
+          "observation": "REQUIRED_FILES includes BE/AGENTS.md; --backend mode runs Maven with H2."
+        }
+      ]
     }
   ]
 }
