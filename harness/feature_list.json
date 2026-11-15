@@ -9065,6 +9065,17 @@
           "scope": "Tree at HEAD 580d60c (the user committed the ARCH-006 and ARCH-007 safe-slice work during this session; the runs above executed on that identical content, and only harness/feature_list.json differs from HEAD, by this evidence record)",
           "command": "node harness/verify.mjs --frontend; node harness/verify.mjs --server-integration --allow-test-migrations (PowerShell, from D:); node --test harness/verify.test.mjs harness/server-test-guard.test.mjs; git diff --check",
           "summary": "PASS on this tree. --frontend: lint, 248/248 units, typecheck, build, 708 browser tests passed (desktop/tablet/mobile). --server-integration on an owned disposable PostgreSQL 17: 19 Vitest files, 155 tests on both the adopted and the fresh database; 5/5 Next-mode logged-in browser tests; Spring AccountPersistenceIntegrationTests 9/9; exit 0. Harness tests 20/20; git diff --check reports only LF/CRLF warnings. Covers V1 only: V2 (real-Google cutover/rollback rehearsal) and V3 (final review, BE/ removal approval) are not done, so ARCH-007 stays in_progress."
+        },
+        {
+          "requirement_id": "ARCH-007-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T16:24:41.776Z",
+          "revision": "bd0a4f3f32cda63dc6601618a193047b7348cc08",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "Manual rehearsal on the user's local machine with a local PostgreSQL database and a real Google OAuth test client; performed and reported by the user, not observed by the implementing agent. Tree at HEAD bd0a4f3.",
+          "procedure": "Next mode (APP_BACKEND=next) with Google sign-in, admin enrollment, personal data writes, logout, then rollback to Spring (backup, stop Next and worker, delete next_sessions, APP_BACKEND=spring, start Spring, re-login, verify data) following the checklist in docs/migrations/0014-arch-007-cutover-readiness.md.",
+          "summary": "The user reported the rehearsal done: Google sign-in worked in Next mode (after adding the redirect URI), admin enrollment was enabled, and the rollback to Spring was completed. The user gave no per-step pass/fail detail, so the individual smoke checks (IPA mark, notebook save, profile update, logout 401, admin page, data written by Spring read back in Next) are not itemised here. Limits: the database was the user's local one, not a separate disposable environment; no deployed environment, HTTPS origin or real ingress was exercised; the AUTH-005 deletion flow was not completed."
         }
       ],
       "blocked_reason": null,
