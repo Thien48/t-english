@@ -9054,7 +9054,19 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "ARCH-007-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T15:51:02.766Z",
+          "revision": "580d60c4a0d37609c8f6fb8aabe52987d506fc0a",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "Tree at HEAD 580d60c (the user committed the ARCH-006 and ARCH-007 safe-slice work during this session; the runs above executed on that identical content, and only harness/feature_list.json differs from HEAD, by this evidence record)",
+          "command": "node harness/verify.mjs --frontend; node harness/verify.mjs --server-integration --allow-test-migrations (PowerShell, from D:); node --test harness/verify.test.mjs harness/server-test-guard.test.mjs; git diff --check",
+          "summary": "PASS on this tree. --frontend: lint, 248/248 units, typecheck, build, 708 browser tests passed (desktop/tablet/mobile). --server-integration on an owned disposable PostgreSQL 17: 19 Vitest files, 155 tests on both the adopted and the fresh database; 5/5 Next-mode logged-in browser tests; Spring AccountPersistenceIntegrationTests 9/9; exit 0. Harness tests 20/20; git diff --check reports only LF/CRLF warnings. Covers V1 only: V2 (real-Google cutover/rollback rehearsal) and V3 (final review, BE/ removal approval) are not done, so ARCH-007 stays in_progress."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {
