@@ -66,9 +66,9 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
         <details><summary>{t.readingVocabulary} · {lesson.vocabulary.length}</summary><dl>{lesson.vocabulary.map(item => <div key={item.word}><dt lang="en">{item.word}</dt><dd>{item.meaning[contentLocale]}</dd></div>)}</dl></details>
       </article>
       <form className={styles.questions} onSubmit={event => { event.preventDefault(); if (!submitted && answered === lesson.questions.length) setSubmitted(true); }}>
-        <h2>{t.readingQuestions}</h2>
+        <h2 id="reading-questions-title">{t.readingQuestions}</h2>
         <p className={styles.counter} aria-live="polite">{t.readingAnswered}: {answered}/{lesson.questions.length}</p>
-        <div className={styles.questionBody}>{lesson.questions.map((question, index) => <fieldset className={styles.question} key={question.id} disabled={submitted}>
+        <div className={styles.questionBody} role="region" aria-labelledby="reading-questions-title" tabIndex={0}>{lesson.questions.map((question, index) => <fieldset className={styles.question} key={question.id} disabled={submitted}>
           <legend lang="en">{index + 1}. {question.prompt}</legend>
           {question.options.map((option, optionIndex) => <label key={option}>
             <input type="radio" name={question.id} value={optionIndex} checked={answers[question.id] === optionIndex} onChange={() => setAnswers(current => ({ ...current, [question.id]: optionIndex }))} />

@@ -1,0 +1,2120 @@
+[
+  {
+    "kind": "column",
+    "table_name": "admin_accounts",
+    "name": "contact_email",
+    "definition": "character varying(320):false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "admin_accounts",
+    "name": "created_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "admin_accounts",
+    "name": "display_name",
+    "definition": "character varying(200):false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "admin_accounts",
+    "name": "id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "admin_accounts",
+    "name": "issuer",
+    "definition": "character varying(255):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "admin_accounts",
+    "name": "provider",
+    "definition": "character varying(32):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "admin_accounts",
+    "name": "provider_subject",
+    "definition": "character varying(255):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "admin_accounts",
+    "name": "singleton_key",
+    "definition": "smallint:true:1"
+  },
+  {
+    "kind": "column",
+    "table_name": "admin_accounts",
+    "name": "status",
+    "definition": "character varying(16):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "admin_accounts",
+    "name": "updated_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "authorization_lock",
+    "name": "id",
+    "definition": "smallint:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercise_attempts",
+    "name": "answer_version",
+    "definition": "integer:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercise_attempts",
+    "name": "exercise_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercise_attempts",
+    "name": "grading_status",
+    "definition": "character varying(16):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercise_attempts",
+    "name": "grading_version",
+    "definition": "integer:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercise_attempts",
+    "name": "id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercise_attempts",
+    "name": "idempotency_key",
+    "definition": "character varying(120):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercise_attempts",
+    "name": "request_hash",
+    "definition": "character varying(64):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercise_attempts",
+    "name": "score",
+    "definition": "smallint:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercise_attempts",
+    "name": "submitted_answer",
+    "definition": "jsonb:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercise_attempts",
+    "name": "submitted_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercise_attempts",
+    "name": "user_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercise_translations",
+    "name": "exercise_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercise_translations",
+    "name": "locale",
+    "definition": "character varying(2):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercise_translations",
+    "name": "prompt",
+    "definition": "text:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercises",
+    "name": "answer_schema",
+    "definition": "text:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercises",
+    "name": "archived_at",
+    "definition": "timestamp with time zone:false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercises",
+    "name": "content_key",
+    "definition": "character varying(120):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercises",
+    "name": "created_at",
+    "definition": "timestamp with time zone:true:CURRENT_TIMESTAMP"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercises",
+    "name": "grading_schema",
+    "definition": "text:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercises",
+    "name": "id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercises",
+    "name": "kind",
+    "definition": "character varying(24):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercises",
+    "name": "lesson_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercises",
+    "name": "published_at",
+    "definition": "timestamp with time zone:false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercises",
+    "name": "status",
+    "definition": "character varying(16):true:'DRAFT'::character varying"
+  },
+  {
+    "kind": "column",
+    "table_name": "exercises",
+    "name": "version",
+    "definition": "integer:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "ipa_completions",
+    "name": "sound_key",
+    "definition": "character varying(32):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "ipa_completions",
+    "name": "user_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "ipa_sounds",
+    "name": "category",
+    "definition": "character varying(20):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "ipa_sounds",
+    "name": "example_words",
+    "definition": "character varying(255):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "ipa_sounds",
+    "name": "id",
+    "definition": "bigint:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "ipa_sounds",
+    "name": "instruction_en",
+    "definition": "character varying(1000):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "ipa_sounds",
+    "name": "instruction_es",
+    "definition": "character varying(1000):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "ipa_sounds",
+    "name": "instruction_vi",
+    "definition": "character varying(1000):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "ipa_sounds",
+    "name": "symbol",
+    "definition": "character varying(20):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_activity_days",
+    "name": "effective_timezone",
+    "definition": "character varying(100):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_activity_days",
+    "name": "first_qualified_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_activity_days",
+    "name": "learning_date",
+    "definition": "date:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_activity_days",
+    "name": "streak_period_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_activity_days",
+    "name": "user_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_progress",
+    "name": "completed_at",
+    "definition": "timestamp with time zone:false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_progress",
+    "name": "id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_progress",
+    "name": "last_accessed_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_progress",
+    "name": "lesson_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_progress",
+    "name": "percentage",
+    "definition": "smallint:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_progress",
+    "name": "resume_position",
+    "definition": "jsonb:false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_progress",
+    "name": "status",
+    "definition": "character varying(16):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_progress",
+    "name": "user_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_progress",
+    "name": "version",
+    "definition": "bigint:true:1"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_streaks",
+    "name": "current_period_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_streaks",
+    "name": "current_streak",
+    "definition": "integer:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_streaks",
+    "name": "last_learning_date",
+    "definition": "date:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_streaks",
+    "name": "longest_streak",
+    "definition": "integer:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_streaks",
+    "name": "streak_timezone",
+    "definition": "character varying(100):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_streaks",
+    "name": "user_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "learning_streaks",
+    "name": "version",
+    "definition": "bigint:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lesson_translations",
+    "name": "content",
+    "definition": "text:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lesson_translations",
+    "name": "lesson_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lesson_translations",
+    "name": "locale",
+    "definition": "character varying(2):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lesson_translations",
+    "name": "title",
+    "definition": "character varying(200):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lessons",
+    "name": "archived_at",
+    "definition": "timestamp with time zone:false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lessons",
+    "name": "content_key",
+    "definition": "character varying(120):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lessons",
+    "name": "created_at",
+    "definition": "timestamp with time zone:true:CURRENT_TIMESTAMP"
+  },
+  {
+    "kind": "column",
+    "table_name": "lessons",
+    "name": "id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lessons",
+    "name": "published_at",
+    "definition": "timestamp with time zone:false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lessons",
+    "name": "resume_schema",
+    "definition": "text:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lessons",
+    "name": "status",
+    "definition": "character varying(16):true:'DRAFT'::character varying"
+  },
+  {
+    "kind": "column",
+    "table_name": "lessons",
+    "name": "version",
+    "definition": "integer:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_oidc_transactions",
+    "name": "browser_digest",
+    "definition": "character(64):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_oidc_transactions",
+    "name": "created_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_oidc_transactions",
+    "name": "expected_user_id",
+    "definition": "uuid:false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_oidc_transactions",
+    "name": "expires_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_oidc_transactions",
+    "name": "id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_oidc_transactions",
+    "name": "intent",
+    "definition": "character varying(32):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_oidc_transactions",
+    "name": "nonce_digest",
+    "definition": "character(64):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_oidc_transactions",
+    "name": "pkce_verifier_ciphertext",
+    "definition": "bytea:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_oidc_transactions",
+    "name": "return_path",
+    "definition": "character varying(256):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_oidc_transactions",
+    "name": "state_digest",
+    "definition": "character(64):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_provider_leases",
+    "name": "created_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_provider_leases",
+    "name": "expires_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_provider_leases",
+    "name": "lease_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_provider_leases",
+    "name": "scope",
+    "definition": "character varying(48):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_rate_windows",
+    "name": "bucket_digest",
+    "definition": "character(64):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_rate_windows",
+    "name": "expires_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_rate_windows",
+    "name": "request_count",
+    "definition": "integer:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_rate_windows",
+    "name": "scope",
+    "definition": "character varying(48):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_rate_windows",
+    "name": "window_start",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_sessions",
+    "name": "absolute_expires_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_sessions",
+    "name": "authenticated_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_sessions",
+    "name": "created_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_sessions",
+    "name": "id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_sessions",
+    "name": "idle_expires_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_sessions",
+    "name": "last_seen_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_sessions",
+    "name": "token_digest",
+    "definition": "character(64):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "next_sessions",
+    "name": "user_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "saved_vocabulary",
+    "name": "created_at",
+    "definition": "timestamp with time zone:true:CURRENT_TIMESTAMP"
+  },
+  {
+    "kind": "column",
+    "table_name": "saved_vocabulary",
+    "name": "id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "saved_vocabulary",
+    "name": "user_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "saved_vocabulary",
+    "name": "vocabulary_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "spring_session",
+    "name": "creation_time",
+    "definition": "bigint:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "spring_session",
+    "name": "expiry_time",
+    "definition": "bigint:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "spring_session",
+    "name": "last_access_time",
+    "definition": "bigint:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "spring_session",
+    "name": "max_inactive_interval",
+    "definition": "integer:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "spring_session",
+    "name": "primary_id",
+    "definition": "character(36):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "spring_session",
+    "name": "principal_name",
+    "definition": "character varying(100):false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "spring_session",
+    "name": "session_id",
+    "definition": "character(36):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "spring_session_attributes",
+    "name": "attribute_bytes",
+    "definition": "bytea:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "spring_session_attributes",
+    "name": "attribute_name",
+    "definition": "character varying(200):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "spring_session_attributes",
+    "name": "session_primary_id",
+    "definition": "character(36):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "user_identities",
+    "name": "created_at",
+    "definition": "timestamp with time zone:true:CURRENT_TIMESTAMP"
+  },
+  {
+    "kind": "column",
+    "table_name": "user_identities",
+    "name": "id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "user_identities",
+    "name": "issuer",
+    "definition": "character varying(255):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "user_identities",
+    "name": "provider",
+    "definition": "character varying(32):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "user_identities",
+    "name": "provider_subject",
+    "definition": "character varying(255):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "user_identities",
+    "name": "user_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "user_roles",
+    "name": "granted_at",
+    "definition": "timestamp with time zone:true:CURRENT_TIMESTAMP"
+  },
+  {
+    "kind": "column",
+    "table_name": "user_roles",
+    "name": "granted_by_user_id",
+    "definition": "uuid:false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "user_roles",
+    "name": "role",
+    "definition": "character varying(32):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "user_roles",
+    "name": "user_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "users",
+    "name": "avatar_url",
+    "definition": "character varying(2048):false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "users",
+    "name": "contact_email",
+    "definition": "character varying(320):false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "users",
+    "name": "created_at",
+    "definition": "timestamp with time zone:true:CURRENT_TIMESTAMP"
+  },
+  {
+    "kind": "column",
+    "table_name": "users",
+    "name": "deletion_requested_at",
+    "definition": "timestamp with time zone:false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "users",
+    "name": "display_name",
+    "definition": "character varying(200):false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "users",
+    "name": "id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "users",
+    "name": "preferred_language",
+    "definition": "character varying(2):true:'vi'::character varying"
+  },
+  {
+    "kind": "column",
+    "table_name": "users",
+    "name": "status",
+    "definition": "character varying(16):true:'active'::character varying"
+  },
+  {
+    "kind": "column",
+    "table_name": "users",
+    "name": "timezone",
+    "definition": "character varying(100):false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "users",
+    "name": "updated_at",
+    "definition": "timestamp with time zone:true:CURRENT_TIMESTAMP"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary",
+    "name": "archived_at",
+    "definition": "timestamp with time zone:false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary",
+    "name": "content_key",
+    "definition": "character varying(120):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary",
+    "name": "created_at",
+    "definition": "timestamp with time zone:true:CURRENT_TIMESTAMP"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary",
+    "name": "headword",
+    "definition": "character varying(200):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary",
+    "name": "id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary",
+    "name": "published_at",
+    "definition": "timestamp with time zone:false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary",
+    "name": "reference_audio_attribution",
+    "definition": "character varying(1000):false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary",
+    "name": "reference_audio_license",
+    "definition": "character varying(200):false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary",
+    "name": "reference_audio_rights_reviewed_at",
+    "definition": "timestamp with time zone:false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary",
+    "name": "reference_audio_source",
+    "definition": "character varying(200):false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary",
+    "name": "reference_audio_url",
+    "definition": "character varying(2048):false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary",
+    "name": "sense_key",
+    "definition": "character varying(120):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary",
+    "name": "status",
+    "definition": "character varying(16):true:'DRAFT'::character varying"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary",
+    "name": "version",
+    "definition": "integer:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary_translations",
+    "name": "definition",
+    "definition": "text:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary_translations",
+    "name": "examples",
+    "definition": "text:true:''::text"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary_translations",
+    "name": "locale",
+    "definition": "character varying(2):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "vocabulary_translations",
+    "name": "vocabulary_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "created_at",
+    "definition": "timestamp with time zone:true:CURRENT_TIMESTAMP"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "example",
+    "definition": "character varying(600):true:''::character varying"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "ipa",
+    "definition": "character varying(160):true:''::character varying"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "license_name",
+    "definition": "character varying(120):true:''::character varying"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "license_url",
+    "definition": "character varying(500):true:''::character varying"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "meaning_en",
+    "definition": "character varying(2000):true:''::character varying"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "meaning_es",
+    "definition": "character varying(2000):true:''::character varying"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "meaning_vi",
+    "definition": "character varying(2000):true:''::character varying"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "normalized_term",
+    "definition": "character varying(80):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "part_of_speech",
+    "definition": "character varying(80):true:''::character varying"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "source_title",
+    "definition": "character varying(200):true:''::character varying"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "source_url",
+    "definition": "character varying(500):true:''::character varying"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "term",
+    "definition": "character varying(80):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "translation_source",
+    "definition": "character varying(80):true:''::character varying"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "user_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "admin_accounts",
+    "name": "ck_admin_accounts_issuer_nonblank",
+    "definition": "CHECK (char_length(TRIM(BOTH FROM issuer)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "admin_accounts",
+    "name": "ck_admin_accounts_provider",
+    "definition": "CHECK (provider::text = 'google'::text)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "admin_accounts",
+    "name": "ck_admin_accounts_singleton",
+    "definition": "CHECK (singleton_key = 1)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "admin_accounts",
+    "name": "ck_admin_accounts_status",
+    "definition": "CHECK (status::text = ANY (ARRAY['active'::character varying, 'disabled'::character varying]::text[]))"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "admin_accounts",
+    "name": "ck_admin_accounts_subject_nonblank",
+    "definition": "CHECK (char_length(TRIM(BOTH FROM provider_subject)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "admin_accounts",
+    "name": "ck_admin_accounts_timestamps",
+    "definition": "CHECK (updated_at >= created_at)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "admin_accounts",
+    "name": "pk_admin_accounts",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "admin_accounts",
+    "name": "uq_admin_accounts_external_identity",
+    "definition": "UNIQUE (provider, issuer, provider_subject)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "admin_accounts",
+    "name": "uq_admin_accounts_singleton",
+    "definition": "UNIQUE (singleton_key)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "authorization_lock",
+    "name": "ck_authorization_lock_singleton",
+    "definition": "CHECK (id = 1)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "authorization_lock",
+    "name": "pk_authorization_lock",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercise_attempts",
+    "name": "ck_exercise_attempts_hash",
+    "definition": "CHECK (length(request_hash::text) = 64)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercise_attempts",
+    "name": "ck_exercise_attempts_key_nonblank",
+    "definition": "CHECK (length(TRIM(BOTH FROM idempotency_key)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercise_attempts",
+    "name": "ck_exercise_attempts_score",
+    "definition": "CHECK (score >= 0 AND score <= 100)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercise_attempts",
+    "name": "ck_exercise_attempts_status",
+    "definition": "CHECK (grading_status::text = 'GRADED'::text)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercise_attempts",
+    "name": "ck_exercise_attempts_versions",
+    "definition": "CHECK (answer_version > 0 AND grading_version > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercise_attempts",
+    "name": "fk_exercise_attempts_exercise",
+    "definition": "FOREIGN KEY (exercise_id) REFERENCES exercises(id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercise_attempts",
+    "name": "fk_exercise_attempts_user",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercise_attempts",
+    "name": "pk_exercise_attempts",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercise_attempts",
+    "name": "uq_exercise_attempts_user_key",
+    "definition": "UNIQUE (user_id, idempotency_key)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercise_translations",
+    "name": "ck_exercise_translations_locale",
+    "definition": "CHECK (locale::text = ANY (ARRAY['en'::character varying, 'vi'::character varying, 'es'::character varying]::text[]))"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercise_translations",
+    "name": "ck_exercise_translations_prompt_nonblank",
+    "definition": "CHECK (length(TRIM(BOTH FROM prompt)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercise_translations",
+    "name": "fk_exercise_translations_exercise",
+    "definition": "FOREIGN KEY (exercise_id) REFERENCES exercises(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercise_translations",
+    "name": "pk_exercise_translations",
+    "definition": "PRIMARY KEY (exercise_id, locale)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercises",
+    "name": "ck_exercises_answer_schema_nonblank",
+    "definition": "CHECK (length(TRIM(BOTH FROM answer_schema)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercises",
+    "name": "ck_exercises_content_key_nonblank",
+    "definition": "CHECK (length(TRIM(BOTH FROM content_key)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercises",
+    "name": "ck_exercises_grading_schema_nonblank",
+    "definition": "CHECK (length(TRIM(BOTH FROM grading_schema)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercises",
+    "name": "ck_exercises_kind",
+    "definition": "CHECK (kind::text = ANY (ARRAY['CHOICE'::character varying, 'SHORT_TEXT'::character varying]::text[]))"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercises",
+    "name": "ck_exercises_publication_state",
+    "definition": "CHECK (status::text = 'DRAFT'::text AND published_at IS NULL AND archived_at IS NULL OR status::text = 'PUBLISHED'::text AND published_at IS NOT NULL AND archived_at IS NULL OR status::text = 'ARCHIVED'::text AND published_at IS NOT NULL AND archived_at IS NOT NULL)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercises",
+    "name": "ck_exercises_status",
+    "definition": "CHECK (status::text = ANY (ARRAY['DRAFT'::character varying, 'PUBLISHED'::character varying, 'ARCHIVED'::character varying]::text[]))"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercises",
+    "name": "ck_exercises_version_positive",
+    "definition": "CHECK (version > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercises",
+    "name": "fk_exercises_lesson",
+    "definition": "FOREIGN KEY (lesson_id) REFERENCES lessons(id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercises",
+    "name": "pk_exercises",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "exercises",
+    "name": "uq_exercises_lesson_content_version",
+    "definition": "UNIQUE (lesson_id, content_key, version)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "ipa_completions",
+    "name": "ck_ipa_completions_sound_key",
+    "definition": "CHECK (sound_key::text = ANY (ARRAY['i-long'::character varying, 'i-short'::character varying, 'e'::character varying, 'ae'::character varying, 'uh'::character varying, 'a-long'::character varying, 'o-short'::character varying, 'o-long'::character varying, 'u-short'::character varying, 'u-long'::character varying, 'er-long'::character varying, 'schwa'::character varying, 'ei'::character varying, 'ai'::character varying, 'oi'::character varying, 'ou'::character varying, 'au'::character varying, 'ia'::character varying, 'ea'::character varying, 'ua'::character varying, 'f'::character varying, 'v'::character varying, 'th-voiceless'::character varying, 'th-voiced'::character varying, 's'::character varying, 'z'::character varying, 'sh'::character varying, 'zh'::character varying, 'h'::character varying, 'p'::character varying, 'b'::character varying, 't'::character varying, 'd'::character varying, 'k'::character varying, 'g'::character varying, 'ch'::character varying, 'jh'::character varying, 'r'::character varying, 'y'::character varying, 'w'::character varying, 'l'::character varying, 'm'::character varying, 'n'::character varying, 'ng'::character varying]::text[]))"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "ipa_completions",
+    "name": "fk_ipa_completions_user",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "ipa_completions",
+    "name": "pk_ipa_completions",
+    "definition": "PRIMARY KEY (user_id, sound_key)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "ipa_sounds",
+    "name": "ipa_sounds_category_check",
+    "definition": "CHECK (category::text = ANY (ARRAY['VOWEL'::character varying, 'CONSONANT'::character varying]::text[]))"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "ipa_sounds",
+    "name": "ipa_sounds_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "ipa_sounds",
+    "name": "ipa_sounds_symbol_key",
+    "definition": "UNIQUE (symbol)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "learning_activity_days",
+    "name": "ck_learning_activity_days_timezone",
+    "definition": "CHECK (length(TRIM(BOTH FROM effective_timezone)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "learning_activity_days",
+    "name": "fk_learning_activity_days_user",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "learning_activity_days",
+    "name": "pk_learning_activity_days",
+    "definition": "PRIMARY KEY (user_id, learning_date)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "learning_progress",
+    "name": "ck_learning_progress_completion",
+    "definition": "CHECK (status::text = 'completed'::text AND percentage = 100 AND completed_at IS NOT NULL OR status::text = 'in_progress'::text AND percentage < 100 AND completed_at IS NULL OR status::text = 'not_started'::text AND percentage = 0 AND completed_at IS NULL)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "learning_progress",
+    "name": "ck_learning_progress_percentage",
+    "definition": "CHECK (percentage >= 0 AND percentage <= 100)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "learning_progress",
+    "name": "ck_learning_progress_status",
+    "definition": "CHECK (status::text = ANY (ARRAY['not_started'::character varying, 'in_progress'::character varying, 'completed'::character varying]::text[]))"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "learning_progress",
+    "name": "ck_learning_progress_version",
+    "definition": "CHECK (version > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "learning_progress",
+    "name": "fk_learning_progress_lesson",
+    "definition": "FOREIGN KEY (lesson_id) REFERENCES lessons(id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "learning_progress",
+    "name": "fk_learning_progress_user",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "learning_progress",
+    "name": "pk_learning_progress",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "learning_progress",
+    "name": "uq_learning_progress_user_lesson",
+    "definition": "UNIQUE (user_id, lesson_id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "learning_streaks",
+    "name": "ck_learning_streaks_counts",
+    "definition": "CHECK (current_streak >= 0 AND longest_streak >= current_streak)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "learning_streaks",
+    "name": "ck_learning_streaks_timezone",
+    "definition": "CHECK (length(TRIM(BOTH FROM streak_timezone)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "learning_streaks",
+    "name": "ck_learning_streaks_version",
+    "definition": "CHECK (version > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "learning_streaks",
+    "name": "fk_learning_streaks_user",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "learning_streaks",
+    "name": "pk_learning_streaks",
+    "definition": "PRIMARY KEY (user_id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lesson_translations",
+    "name": "ck_lesson_translations_content_nonblank",
+    "definition": "CHECK (length(TRIM(BOTH FROM content)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lesson_translations",
+    "name": "ck_lesson_translations_locale",
+    "definition": "CHECK (locale::text = ANY (ARRAY['en'::character varying, 'vi'::character varying, 'es'::character varying]::text[]))"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lesson_translations",
+    "name": "ck_lesson_translations_title_nonblank",
+    "definition": "CHECK (length(TRIM(BOTH FROM title)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lesson_translations",
+    "name": "fk_lesson_translations_lesson",
+    "definition": "FOREIGN KEY (lesson_id) REFERENCES lessons(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lesson_translations",
+    "name": "pk_lesson_translations",
+    "definition": "PRIMARY KEY (lesson_id, locale)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lessons",
+    "name": "ck_lessons_content_key_nonblank",
+    "definition": "CHECK (length(TRIM(BOTH FROM content_key)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lessons",
+    "name": "ck_lessons_publication_state",
+    "definition": "CHECK (status::text = 'DRAFT'::text AND published_at IS NULL AND archived_at IS NULL OR status::text = 'PUBLISHED'::text AND published_at IS NOT NULL AND archived_at IS NULL OR status::text = 'ARCHIVED'::text AND published_at IS NOT NULL AND archived_at IS NOT NULL)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lessons",
+    "name": "ck_lessons_resume_schema_nonblank",
+    "definition": "CHECK (length(TRIM(BOTH FROM resume_schema)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lessons",
+    "name": "ck_lessons_status",
+    "definition": "CHECK (status::text = ANY (ARRAY['DRAFT'::character varying, 'PUBLISHED'::character varying, 'ARCHIVED'::character varying]::text[]))"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lessons",
+    "name": "ck_lessons_version_positive",
+    "definition": "CHECK (version > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lessons",
+    "name": "pk_lessons",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lessons",
+    "name": "uq_lessons_content_version",
+    "definition": "UNIQUE (content_key, version)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "next_oidc_transactions",
+    "name": "ck_next_oidc_intent",
+    "definition": "CHECK (intent::text = 'login'::text AND expected_user_id IS NULL OR intent::text = 'deletion_reauth'::text AND expected_user_id IS NOT NULL)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "next_oidc_transactions",
+    "name": "next_oidc_transactions_expected_user_id_fkey",
+    "definition": "FOREIGN KEY (expected_user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "next_oidc_transactions",
+    "name": "next_oidc_transactions_intent_check",
+    "definition": "CHECK (intent::text = ANY (ARRAY['login'::character varying, 'deletion_reauth'::character varying]::text[]))"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "next_oidc_transactions",
+    "name": "next_oidc_transactions_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "next_oidc_transactions",
+    "name": "next_oidc_transactions_state_digest_key",
+    "definition": "UNIQUE (state_digest)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "next_provider_leases",
+    "name": "next_provider_leases_pkey",
+    "definition": "PRIMARY KEY (lease_id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "next_rate_windows",
+    "name": "next_rate_windows_pkey",
+    "definition": "PRIMARY KEY (scope, bucket_digest, window_start)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "next_rate_windows",
+    "name": "next_rate_windows_request_count_check",
+    "definition": "CHECK (request_count >= 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "next_sessions",
+    "name": "ck_next_session_expiry",
+    "definition": "CHECK (idle_expires_at <= absolute_expires_at)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "next_sessions",
+    "name": "next_sessions_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "next_sessions",
+    "name": "next_sessions_token_digest_key",
+    "definition": "UNIQUE (token_digest)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "next_sessions",
+    "name": "next_sessions_user_id_fkey",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "saved_vocabulary",
+    "name": "fk_saved_vocabulary_user",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "saved_vocabulary",
+    "name": "fk_saved_vocabulary_vocabulary",
+    "definition": "FOREIGN KEY (vocabulary_id) REFERENCES vocabulary(id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "saved_vocabulary",
+    "name": "pk_saved_vocabulary",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "saved_vocabulary",
+    "name": "uq_saved_vocabulary_user_vocabulary",
+    "definition": "UNIQUE (user_id, vocabulary_id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "spring_session",
+    "name": "spring_session_pk",
+    "definition": "PRIMARY KEY (primary_id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "spring_session_attributes",
+    "name": "spring_session_attributes_fk",
+    "definition": "FOREIGN KEY (session_primary_id) REFERENCES spring_session(primary_id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "spring_session_attributes",
+    "name": "spring_session_attributes_pk",
+    "definition": "PRIMARY KEY (session_primary_id, attribute_name)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "user_identities",
+    "name": "ck_user_identities_issuer_nonblank",
+    "definition": "CHECK (char_length(TRIM(BOTH FROM issuer)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "user_identities",
+    "name": "ck_user_identities_provider_nonblank",
+    "definition": "CHECK (char_length(TRIM(BOTH FROM provider)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "user_identities",
+    "name": "ck_user_identities_subject_nonblank",
+    "definition": "CHECK (char_length(TRIM(BOTH FROM provider_subject)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "user_identities",
+    "name": "fk_user_identities_user",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "user_identities",
+    "name": "pk_user_identities",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "user_identities",
+    "name": "uq_user_identities_external",
+    "definition": "UNIQUE (provider, issuer, provider_subject)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "user_identities",
+    "name": "uq_user_identities_user_provider",
+    "definition": "UNIQUE (user_id, provider)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "user_roles",
+    "name": "ck_user_roles_role",
+    "definition": "CHECK (role::text = ANY (ARRAY['USER'::character varying, 'ADMIN'::character varying]::text[]))"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "user_roles",
+    "name": "fk_user_roles_grantor",
+    "definition": "FOREIGN KEY (granted_by_user_id) REFERENCES users(id) ON DELETE SET NULL"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "user_roles",
+    "name": "fk_user_roles_user",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "user_roles",
+    "name": "pk_user_roles",
+    "definition": "PRIMARY KEY (user_id, role)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "users",
+    "name": "ck_users_preferred_language",
+    "definition": "CHECK (preferred_language::text = ANY (ARRAY['en'::character varying, 'vi'::character varying, 'es'::character varying]::text[]))"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "users",
+    "name": "ck_users_status",
+    "definition": "CHECK (status::text = ANY (ARRAY['active'::character varying, 'deleting'::character varying, 'disabled'::character varying]::text[]))"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "users",
+    "name": "ck_users_timestamps",
+    "definition": "CHECK (updated_at >= created_at)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "users",
+    "name": "ck_users_timezone_nonblank",
+    "definition": "CHECK (timezone IS NULL OR char_length(TRIM(BOTH FROM timezone)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "users",
+    "name": "pk_users",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "vocabulary",
+    "name": "ck_vocabulary_audio_rights_complete",
+    "definition": "CHECK (reference_audio_url IS NULL AND reference_audio_source IS NULL AND reference_audio_license IS NULL AND reference_audio_attribution IS NULL AND reference_audio_rights_reviewed_at IS NULL OR reference_audio_url IS NOT NULL AND reference_audio_source IS NOT NULL AND reference_audio_license IS NOT NULL AND reference_audio_attribution IS NOT NULL AND reference_audio_url::text ~~ 'https://%'::text AND length(TRIM(BOTH FROM reference_audio_source)) > 0 AND length(TRIM(BOTH FROM reference_audio_license)) > 0 AND length(TRIM(BOTH FROM reference_audio_attribution)) > 0 AND reference_audio_rights_reviewed_at IS NOT NULL)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "vocabulary",
+    "name": "ck_vocabulary_content_key_nonblank",
+    "definition": "CHECK (length(TRIM(BOTH FROM content_key)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "vocabulary",
+    "name": "ck_vocabulary_headword_nonblank",
+    "definition": "CHECK (length(TRIM(BOTH FROM headword)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "vocabulary",
+    "name": "ck_vocabulary_publication_state",
+    "definition": "CHECK (status::text = 'DRAFT'::text AND published_at IS NULL AND archived_at IS NULL OR status::text = 'PUBLISHED'::text AND published_at IS NOT NULL AND archived_at IS NULL OR status::text = 'ARCHIVED'::text AND published_at IS NOT NULL AND archived_at IS NOT NULL)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "vocabulary",
+    "name": "ck_vocabulary_sense_key_nonblank",
+    "definition": "CHECK (length(TRIM(BOTH FROM sense_key)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "vocabulary",
+    "name": "ck_vocabulary_status",
+    "definition": "CHECK (status::text = ANY (ARRAY['DRAFT'::character varying, 'PUBLISHED'::character varying, 'ARCHIVED'::character varying]::text[]))"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "vocabulary",
+    "name": "ck_vocabulary_version_positive",
+    "definition": "CHECK (version > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "vocabulary",
+    "name": "pk_vocabulary",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "vocabulary",
+    "name": "uq_vocabulary_content_version",
+    "definition": "UNIQUE (content_key, version)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "vocabulary_translations",
+    "name": "ck_vocabulary_translations_definition_nonblank",
+    "definition": "CHECK (length(TRIM(BOTH FROM definition)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "vocabulary_translations",
+    "name": "ck_vocabulary_translations_locale",
+    "definition": "CHECK (locale::text = ANY (ARRAY['en'::character varying, 'vi'::character varying, 'es'::character varying]::text[]))"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "vocabulary_translations",
+    "name": "fk_vocabulary_translations_vocabulary",
+    "definition": "FOREIGN KEY (vocabulary_id) REFERENCES vocabulary(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "vocabulary_translations",
+    "name": "pk_vocabulary_translations",
+    "definition": "PRIMARY KEY (vocabulary_id, locale)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "word_notes",
+    "name": "ck_word_notes_meaning",
+    "definition": "CHECK ((char_length(TRIM(BOTH FROM meaning_en)) + char_length(TRIM(BOTH FROM meaning_vi)) + char_length(TRIM(BOTH FROM meaning_es))) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "word_notes",
+    "name": "ck_word_notes_term",
+    "definition": "CHECK (char_length(TRIM(BOTH FROM normalized_term)) > 0 AND char_length(TRIM(BOTH FROM term)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "word_notes",
+    "name": "uq_word_notes_owner_term",
+    "definition": "UNIQUE (user_id, normalized_term)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "word_notes",
+    "name": "word_notes_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "word_notes",
+    "name": "word_notes_user_id_fkey",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "index",
+    "table_name": "admin_accounts",
+    "name": "pk_admin_accounts",
+    "definition": "CREATE UNIQUE INDEX pk_admin_accounts ON public.admin_accounts USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "admin_accounts",
+    "name": "uq_admin_accounts_external_identity",
+    "definition": "CREATE UNIQUE INDEX uq_admin_accounts_external_identity ON public.admin_accounts USING btree (provider, issuer, provider_subject)"
+  },
+  {
+    "kind": "index",
+    "table_name": "admin_accounts",
+    "name": "uq_admin_accounts_singleton",
+    "definition": "CREATE UNIQUE INDEX uq_admin_accounts_singleton ON public.admin_accounts USING btree (singleton_key)"
+  },
+  {
+    "kind": "index",
+    "table_name": "authorization_lock",
+    "name": "pk_authorization_lock",
+    "definition": "CREATE UNIQUE INDEX pk_authorization_lock ON public.authorization_lock USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "exercise_attempts",
+    "name": "ix_exercise_attempts_user_exercise",
+    "definition": "CREATE INDEX ix_exercise_attempts_user_exercise ON public.exercise_attempts USING btree (user_id, exercise_id, submitted_at DESC)"
+  },
+  {
+    "kind": "index",
+    "table_name": "exercise_attempts",
+    "name": "ix_exercise_attempts_user_history",
+    "definition": "CREATE INDEX ix_exercise_attempts_user_history ON public.exercise_attempts USING btree (user_id, submitted_at DESC, id DESC)"
+  },
+  {
+    "kind": "index",
+    "table_name": "exercise_attempts",
+    "name": "pk_exercise_attempts",
+    "definition": "CREATE UNIQUE INDEX pk_exercise_attempts ON public.exercise_attempts USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "exercise_attempts",
+    "name": "uq_exercise_attempts_user_key",
+    "definition": "CREATE UNIQUE INDEX uq_exercise_attempts_user_key ON public.exercise_attempts USING btree (user_id, idempotency_key)"
+  },
+  {
+    "kind": "index",
+    "table_name": "exercise_translations",
+    "name": "pk_exercise_translations",
+    "definition": "CREATE UNIQUE INDEX pk_exercise_translations ON public.exercise_translations USING btree (exercise_id, locale)"
+  },
+  {
+    "kind": "index",
+    "table_name": "exercises",
+    "name": "ix_exercises_lesson",
+    "definition": "CREATE INDEX ix_exercises_lesson ON public.exercises USING btree (lesson_id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "exercises",
+    "name": "pk_exercises",
+    "definition": "CREATE UNIQUE INDEX pk_exercises ON public.exercises USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "exercises",
+    "name": "uq_exercises_lesson_content_version",
+    "definition": "CREATE UNIQUE INDEX uq_exercises_lesson_content_version ON public.exercises USING btree (lesson_id, content_key, version)"
+  },
+  {
+    "kind": "index",
+    "table_name": "ipa_completions",
+    "name": "pk_ipa_completions",
+    "definition": "CREATE UNIQUE INDEX pk_ipa_completions ON public.ipa_completions USING btree (user_id, sound_key)"
+  },
+  {
+    "kind": "index",
+    "table_name": "ipa_sounds",
+    "name": "ipa_sounds_pkey",
+    "definition": "CREATE UNIQUE INDEX ipa_sounds_pkey ON public.ipa_sounds USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "ipa_sounds",
+    "name": "ipa_sounds_symbol_key",
+    "definition": "CREATE UNIQUE INDEX ipa_sounds_symbol_key ON public.ipa_sounds USING btree (symbol)"
+  },
+  {
+    "kind": "index",
+    "table_name": "learning_activity_days",
+    "name": "ix_learning_activity_days_period",
+    "definition": "CREATE INDEX ix_learning_activity_days_period ON public.learning_activity_days USING btree (user_id, streak_period_id, learning_date)"
+  },
+  {
+    "kind": "index",
+    "table_name": "learning_activity_days",
+    "name": "pk_learning_activity_days",
+    "definition": "CREATE UNIQUE INDEX pk_learning_activity_days ON public.learning_activity_days USING btree (user_id, learning_date)"
+  },
+  {
+    "kind": "index",
+    "table_name": "learning_progress",
+    "name": "ix_learning_progress_user_resume",
+    "definition": "CREATE INDEX ix_learning_progress_user_resume ON public.learning_progress USING btree (user_id, last_accessed_at DESC, id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "learning_progress",
+    "name": "pk_learning_progress",
+    "definition": "CREATE UNIQUE INDEX pk_learning_progress ON public.learning_progress USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "learning_progress",
+    "name": "uq_learning_progress_user_lesson",
+    "definition": "CREATE UNIQUE INDEX uq_learning_progress_user_lesson ON public.learning_progress USING btree (user_id, lesson_id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "learning_streaks",
+    "name": "pk_learning_streaks",
+    "definition": "CREATE UNIQUE INDEX pk_learning_streaks ON public.learning_streaks USING btree (user_id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "lesson_translations",
+    "name": "pk_lesson_translations",
+    "definition": "CREATE UNIQUE INDEX pk_lesson_translations ON public.lesson_translations USING btree (lesson_id, locale)"
+  },
+  {
+    "kind": "index",
+    "table_name": "lessons",
+    "name": "pk_lessons",
+    "definition": "CREATE UNIQUE INDEX pk_lessons ON public.lessons USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "lessons",
+    "name": "uq_lessons_content_version",
+    "definition": "CREATE UNIQUE INDEX uq_lessons_content_version ON public.lessons USING btree (content_key, version)"
+  },
+  {
+    "kind": "index",
+    "table_name": "next_oidc_transactions",
+    "name": "ix_next_oidc_browser",
+    "definition": "CREATE INDEX ix_next_oidc_browser ON public.next_oidc_transactions USING btree (browser_digest, expires_at)"
+  },
+  {
+    "kind": "index",
+    "table_name": "next_oidc_transactions",
+    "name": "ix_next_oidc_expiry",
+    "definition": "CREATE INDEX ix_next_oidc_expiry ON public.next_oidc_transactions USING btree (expires_at)"
+  },
+  {
+    "kind": "index",
+    "table_name": "next_oidc_transactions",
+    "name": "next_oidc_transactions_pkey",
+    "definition": "CREATE UNIQUE INDEX next_oidc_transactions_pkey ON public.next_oidc_transactions USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "next_oidc_transactions",
+    "name": "next_oidc_transactions_state_digest_key",
+    "definition": "CREATE UNIQUE INDEX next_oidc_transactions_state_digest_key ON public.next_oidc_transactions USING btree (state_digest)"
+  },
+  {
+    "kind": "index",
+    "table_name": "next_provider_leases",
+    "name": "ix_next_leases_scope",
+    "definition": "CREATE INDEX ix_next_leases_scope ON public.next_provider_leases USING btree (scope, expires_at)"
+  },
+  {
+    "kind": "index",
+    "table_name": "next_provider_leases",
+    "name": "next_provider_leases_pkey",
+    "definition": "CREATE UNIQUE INDEX next_provider_leases_pkey ON public.next_provider_leases USING btree (lease_id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "next_rate_windows",
+    "name": "ix_next_rate_expiry",
+    "definition": "CREATE INDEX ix_next_rate_expiry ON public.next_rate_windows USING btree (expires_at)"
+  },
+  {
+    "kind": "index",
+    "table_name": "next_rate_windows",
+    "name": "next_rate_windows_pkey",
+    "definition": "CREATE UNIQUE INDEX next_rate_windows_pkey ON public.next_rate_windows USING btree (scope, bucket_digest, window_start)"
+  },
+  {
+    "kind": "index",
+    "table_name": "next_sessions",
+    "name": "ix_next_sessions_idle",
+    "definition": "CREATE INDEX ix_next_sessions_idle ON public.next_sessions USING btree (idle_expires_at)"
+  },
+  {
+    "kind": "index",
+    "table_name": "next_sessions",
+    "name": "ix_next_sessions_user",
+    "definition": "CREATE INDEX ix_next_sessions_user ON public.next_sessions USING btree (user_id, absolute_expires_at)"
+  },
+  {
+    "kind": "index",
+    "table_name": "next_sessions",
+    "name": "next_sessions_pkey",
+    "definition": "CREATE UNIQUE INDEX next_sessions_pkey ON public.next_sessions USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "next_sessions",
+    "name": "next_sessions_token_digest_key",
+    "definition": "CREATE UNIQUE INDEX next_sessions_token_digest_key ON public.next_sessions USING btree (token_digest)"
+  },
+  {
+    "kind": "index",
+    "table_name": "saved_vocabulary",
+    "name": "ix_saved_vocabulary_owner_page",
+    "definition": "CREATE INDEX ix_saved_vocabulary_owner_page ON public.saved_vocabulary USING btree (user_id, created_at DESC, id DESC)"
+  },
+  {
+    "kind": "index",
+    "table_name": "saved_vocabulary",
+    "name": "ix_saved_vocabulary_vocabulary",
+    "definition": "CREATE INDEX ix_saved_vocabulary_vocabulary ON public.saved_vocabulary USING btree (vocabulary_id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "saved_vocabulary",
+    "name": "pk_saved_vocabulary",
+    "definition": "CREATE UNIQUE INDEX pk_saved_vocabulary ON public.saved_vocabulary USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "saved_vocabulary",
+    "name": "uq_saved_vocabulary_user_vocabulary",
+    "definition": "CREATE UNIQUE INDEX uq_saved_vocabulary_user_vocabulary ON public.saved_vocabulary USING btree (user_id, vocabulary_id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "spring_session",
+    "name": "spring_session_ix1",
+    "definition": "CREATE UNIQUE INDEX spring_session_ix1 ON public.spring_session USING btree (session_id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "spring_session",
+    "name": "spring_session_ix2",
+    "definition": "CREATE INDEX spring_session_ix2 ON public.spring_session USING btree (expiry_time)"
+  },
+  {
+    "kind": "index",
+    "table_name": "spring_session",
+    "name": "spring_session_ix3",
+    "definition": "CREATE INDEX spring_session_ix3 ON public.spring_session USING btree (principal_name)"
+  },
+  {
+    "kind": "index",
+    "table_name": "spring_session",
+    "name": "spring_session_pk",
+    "definition": "CREATE UNIQUE INDEX spring_session_pk ON public.spring_session USING btree (primary_id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "spring_session_attributes",
+    "name": "spring_session_attributes_pk",
+    "definition": "CREATE UNIQUE INDEX spring_session_attributes_pk ON public.spring_session_attributes USING btree (session_primary_id, attribute_name)"
+  },
+  {
+    "kind": "index",
+    "table_name": "user_identities",
+    "name": "pk_user_identities",
+    "definition": "CREATE UNIQUE INDEX pk_user_identities ON public.user_identities USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "user_identities",
+    "name": "uq_user_identities_external",
+    "definition": "CREATE UNIQUE INDEX uq_user_identities_external ON public.user_identities USING btree (provider, issuer, provider_subject)"
+  },
+  {
+    "kind": "index",
+    "table_name": "user_identities",
+    "name": "uq_user_identities_user_provider",
+    "definition": "CREATE UNIQUE INDEX uq_user_identities_user_provider ON public.user_identities USING btree (user_id, provider)"
+  },
+  {
+    "kind": "index",
+    "table_name": "user_roles",
+    "name": "ix_user_roles_grantor",
+    "definition": "CREATE INDEX ix_user_roles_grantor ON public.user_roles USING btree (granted_by_user_id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "user_roles",
+    "name": "ix_user_roles_role_user",
+    "definition": "CREATE INDEX ix_user_roles_role_user ON public.user_roles USING btree (role, user_id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "user_roles",
+    "name": "pk_user_roles",
+    "definition": "CREATE UNIQUE INDEX pk_user_roles ON public.user_roles USING btree (user_id, role)"
+  },
+  {
+    "kind": "index",
+    "table_name": "users",
+    "name": "ix_users_deletion_requested_at",
+    "definition": "CREATE INDEX ix_users_deletion_requested_at ON public.users USING btree (status, deletion_requested_at, id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "users",
+    "name": "pk_users",
+    "definition": "CREATE UNIQUE INDEX pk_users ON public.users USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "vocabulary",
+    "name": "pk_vocabulary",
+    "definition": "CREATE UNIQUE INDEX pk_vocabulary ON public.vocabulary USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "vocabulary",
+    "name": "uq_vocabulary_content_version",
+    "definition": "CREATE UNIQUE INDEX uq_vocabulary_content_version ON public.vocabulary USING btree (content_key, version)"
+  },
+  {
+    "kind": "index",
+    "table_name": "vocabulary_translations",
+    "name": "pk_vocabulary_translations",
+    "definition": "CREATE UNIQUE INDEX pk_vocabulary_translations ON public.vocabulary_translations USING btree (vocabulary_id, locale)"
+  },
+  {
+    "kind": "index",
+    "table_name": "word_notes",
+    "name": "ix_word_notes_owner_page",
+    "definition": "CREATE INDEX ix_word_notes_owner_page ON public.word_notes USING btree (user_id, created_at DESC, id DESC)"
+  },
+  {
+    "kind": "index",
+    "table_name": "word_notes",
+    "name": "uq_word_notes_owner_term",
+    "definition": "CREATE UNIQUE INDEX uq_word_notes_owner_term ON public.word_notes USING btree (user_id, normalized_term)"
+  },
+  {
+    "kind": "index",
+    "table_name": "word_notes",
+    "name": "word_notes_pkey",
+    "definition": "CREATE UNIQUE INDEX word_notes_pkey ON public.word_notes USING btree (id)"
+  }
+]

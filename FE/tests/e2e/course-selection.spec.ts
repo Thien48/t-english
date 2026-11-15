@@ -20,8 +20,11 @@ for (const locale of ["vi", "en", "es", "ja"] as const) for (const guest of [tru
     const selector = page.getByRole("combobox", { name: t.change, exact: true }); await expect(selector).toContainText(t.japanese);
     await selector.click(); await expect(page.locator('[data-app-select-content]')).toBeVisible();
     await page.keyboard.press("Escape"); await expect(selector).toHaveAttribute("aria-expanded", "false");
-    await selector.click(); await page.locator('h1').click({ force: true });
+    await selector.click(); await page.getByRole("listbox").hover();
+    await page.getByRole("listbox").evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())));
+    await page.mouse.click(5, 5);
     await expect(selector).toHaveAttribute("aria-expanded", "false");
+    await expect(page).toHaveURL(new RegExp(`${base}/japanese$`));
     await page.reload(); await expect(selector).toContainText(t.japanese); await expect(page.locator("html")).toHaveAttribute("lang", locale);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: info.outputPath("japanese-course.png") });

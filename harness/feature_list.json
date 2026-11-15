@@ -8206,7 +8206,7 @@
       "name": "Decision: consolidate the Spring backend into Next.js",
       "description": "User request 2026-11-15. Mode: STRICT. Architecture decision only: decide how to move every backend responsibility in BE/ (Spring Boot 4, Java 21) into the FE/ Next.js 16 app as server-side code, superseding ADR 0001 (Spring owns authentication and sessions). No product code changes in this scope.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [],
       "acceptance_criteria": [
         {
@@ -8254,7 +8254,57 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "ARCH-001-V1",
+          "outcome": "skipped",
+          "checked_at": "2026-11-15T05:25:07.510Z",
+          "revision": "ce208fd351ef18f3bab050929957ffd581518a1a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "39c80348f9843bacfce1235a9fc9618f9036b230d6ee9b1ea1a3cc8a39fe1a6a",
+          "cwd": ".",
+          "scope": "ARCH-001 revision1; SHA256 ordered path+NUL+bytes+NUL: docs/decisions/0005-nextjs-backend-consolidation.md, docs/migrations/0012-arch-001-backend-to-nextjs.md",
+          "procedure": "Prepare ADR revision1, parity inventory, rollout/recovery and adjusted follow-ups for user approval.",
+          "summary": "Package ready; ADR0001 remains accepted.",
+          "reason": "Explicit approval of this concrete revision has not yet been received."
+        },
+        {
+          "requirement_id": "ARCH-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T05:25:07.510Z",
+          "revision": "ce208fd351ef18f3bab050929957ffd581518a1a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "39c80348f9843bacfce1235a9fc9618f9036b230d6ee9b1ea1a3cc8a39fe1a6a",
+          "cwd": ".",
+          "scope": "ARCH-001 revision1; SHA256 ordered path+NUL+bytes+NUL: docs/decisions/0005-nextjs-backend-consolidation.md, docs/migrations/0012-arch-001-backend-to-nextjs.md",
+          "command": "node harness/verify.mjs && node --test harness/verify.test.mjs && git diff --check",
+          "summary": "Harness PASS, 17/17 regression tests PASS, diff check PASS. Inventory covers all30 Java test files and all4 custom filters; no product/DB tests run."
+        },
+        {
+          "requirement_id": "ARCH-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T05:29:39.044Z",
+          "revision": "ce208fd351ef18f3bab050929957ffd581518a1a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "06539fdbaa83f895b3553036911b329a3546e5c4bfc2f1f58b25b4528ddb1837",
+          "cwd": ".",
+          "scope": "Approved ARCH-001 revision1; SHA256 ordered path+NUL+bytes+NUL: docs/decisions/0001-authentication-ownership.md, docs/decisions/0005-nextjs-backend-consolidation.md, docs/migrations/0012-arch-001-backend-to-nextjs.md",
+          "procedure": "Record explicit user reply “Tôi duyệt” approving submitted revision1 decision, parity inventory, rollout/recovery and follow-ups.",
+          "summary": "User approved. ADR0005 accepted; ADR0001 superseded for target architecture. Spring remains runtime authority until cutover."
+        },
+        {
+          "requirement_id": "ARCH-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T05:29:39.044Z",
+          "revision": "ce208fd351ef18f3bab050929957ffd581518a1a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "06539fdbaa83f895b3553036911b329a3546e5c4bfc2f1f58b25b4528ddb1837",
+          "cwd": ".",
+          "scope": "Approved ARCH-001 revision1; SHA256 ordered path+NUL+bytes+NUL: docs/decisions/0001-authentication-ownership.md, docs/decisions/0005-nextjs-backend-consolidation.md, docs/migrations/0012-arch-001-backend-to-nextjs.md",
+          "command": "node harness/verify.mjs && node --test harness/verify.test.mjs && git diff --check",
+          "summary": "PASS harness validation, 17/17 regression tests and whitespace check after approval annotations; documentation only."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {
@@ -8280,7 +8330,7 @@
       "name": "Next.js server data layer and schema adoption",
       "description": "Follow-up of ARCH-001. Mode: STRICT. Add the server-only data and HTTP foundation inside FE/ that later features build on. Browser-facing behaviour does not change: every API route is still served by Spring.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "ARCH-001"
       ],
@@ -8291,7 +8341,7 @@
         },
         {
           "id": "ARCH-002-AC2",
-          "description": "The migration tool chosen in ARCH-001 adopts the existing schema as a baseline equal to Flyway V1-V15; existing migration files are not edited or re-run, new migrations are forward-only, and the server layer fails fast at startup when the live schema does not match the expected one (parity with Hibernate ddl-auto: validate)."
+          "description": "Use Flyway CLI 12.4.0 with existing flyway_schema_history and unchanged V1-V15; validate existing history without baseline/repair/replay, apply preserved history once on fresh disposable databases, and allow only separately approved additive migrations. Validate the live PostgreSQL catalog before readiness, not only checksums. Prove Spring rollback compatibility with added migrations. Correct the stale AccountPersistenceIntegrationTests count against the migration manifest and rerun on disposable PostgreSQL. See ADR 0005 revision 1."
         },
         {
           "id": "ARCH-002-AC3",
@@ -8299,11 +8349,11 @@
         },
         {
           "id": "ARCH-002-AC4",
-          "description": "Shared server primitives exist with unit tests: application/problem+json errors matching ApiExceptionHandler shapes and status codes, request validation, request correlation IDs and structured logs that never contain secrets, tokens or personal data (parity with RequestCorrelationFilter and RequestLog), and an injectable clock for tests."
+          "description": "Shared server primitives in FE/src/server have meaningful tests: compatible Problem Details, zod validation, pg transactions, pino allowlisted logs and safe X-Request-ID correlation (OPS-001), exact-origin development CORS and default-deny operational routes (SEC-001), status-only health and injectable clock. Proposed versions/privacy boundaries are in ADR 0005; check advisories and compatibility before installation."
         },
         {
           "id": "ARCH-002-AC5",
-          "description": "No browser-facing change: the next.config.ts rewrites to Spring stay in place and the existing FE unit and e2e suites pass unchanged."
+          "description": "All APIs remain routed to Spring with next.config.ts rewrites unchanged. User-approved remediation on 2026-11-15 permits updating stale UI-test expectations and fixing keyboard access to the Reading question scroll region. Preserve session/account-isolation and guest no-personal-persistence assertions; full FE unit and e2e suites must pass. No other product behavior change."
         }
       ],
       "verification_requirements": [
@@ -8348,7 +8398,92 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "ARCH-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T05:59:43.398Z",
+          "revision": "ce208fd351ef18f3bab050929957ffd581518a1a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ae05465eccab4988fc0b90d56c2667933f6b56e5511d2d2cf363d54c6c0ed624",
+          "scope": "ARCH-002; SHA256 sorted path+NUL+bytes+NUL: BE/src/main/resources/db/migration/V16__create_next_server_foundation.sql, BE/src/test/java/com/tenglish/account/AccountPersistenceIntegrationTests.java, FE/.env.example, FE/AGENTS.md, FE/package-lock.json, FE/package.json, FE/src/server/clock.ts, FE/src/server/config.ts, FE/src/server/db.ts, FE/src/server/http.ts, FE/src/server/initialize.ts, FE/src/server/problem.ts, FE/src/server/request-context.ts, FE/src/server/schema-catalog.json, FE/src/server/schema.ts, FE/tests/server-only.ts, FE/tests/server/schema.test.ts, FE/tests/unit/server-primitives.test.ts, FE/vitest.config.mts, FE/vitest.server.config.mts, docs/migrations/0013-arch-002-next-server-foundation.md, docs/reviews/arch-002-server-foundation.md, docs/verification.md, harness/migration-manifest.json, harness/server-test-guard.mjs, harness/server-test-guard.test.mjs, harness/server-tests.mjs, harness/verify.mjs",
+          "cwd": "FE",
+          "command": "npm exec --yes --package=node@24.15.0 -- npm run lint && npm exec --yes --package=node@24.15.0 -- npm test && npm exec --yes --package=node@24.15.0 -- npm run typecheck && npm exec --yes --package=node@24.15.0 -- npm run build",
+          "summary": "Final isolated PASS: lint, 237/237 units (8 server primitives), strict types and build. All server TS modules retain server-only; 26 client chunks contain no configuration/catalog markers. Earlier concurrent full-unit run hit two timeouts; final isolated run supersedes those results."
+        },
+        {
+          "requirement_id": "ARCH-002-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T05:59:43.398Z",
+          "revision": "ce208fd351ef18f3bab050929957ffd581518a1a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ae05465eccab4988fc0b90d56c2667933f6b56e5511d2d2cf363d54c6c0ed624",
+          "scope": "ARCH-002; SHA256 sorted path+NUL+bytes+NUL: BE/src/main/resources/db/migration/V16__create_next_server_foundation.sql, BE/src/test/java/com/tenglish/account/AccountPersistenceIntegrationTests.java, FE/.env.example, FE/AGENTS.md, FE/package-lock.json, FE/package.json, FE/src/server/clock.ts, FE/src/server/config.ts, FE/src/server/db.ts, FE/src/server/http.ts, FE/src/server/initialize.ts, FE/src/server/problem.ts, FE/src/server/request-context.ts, FE/src/server/schema-catalog.json, FE/src/server/schema.ts, FE/tests/server-only.ts, FE/tests/server/schema.test.ts, FE/tests/unit/server-primitives.test.ts, FE/vitest.config.mts, FE/vitest.server.config.mts, docs/migrations/0013-arch-002-next-server-foundation.md, docs/reviews/arch-002-server-foundation.md, docs/verification.md, harness/migration-manifest.json, harness/server-test-guard.mjs, harness/server-test-guard.test.mjs, harness/server-tests.mjs, harness/verify.mjs",
+          "cwd": ".",
+          "command": "npm exec --yes --package=node@24.15.0 -- node harness/verify.mjs --server-integration --allow-test-migrations",
+          "summary": "PASS final V16: PostgreSQL17 existing V1-V15 adoption/checksum preservation and fresh V1-V16 migration, 3 Node integration tests on each DB (6 executions), schema missing-column rejection/rollback, and Spring AccountPersistenceIntegrationTests 9/9. Owned containers removed. No existing local/development database touched; legacy SQL byte-identical to HEAD."
+        },
+        {
+          "requirement_id": "ARCH-002-V3",
+          "outcome": "fail",
+          "checked_at": "2026-11-15T05:59:43.398Z",
+          "revision": "ce208fd351ef18f3bab050929957ffd581518a1a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ae05465eccab4988fc0b90d56c2667933f6b56e5511d2d2cf363d54c6c0ed624",
+          "scope": "ARCH-002; SHA256 sorted path+NUL+bytes+NUL: BE/src/main/resources/db/migration/V16__create_next_server_foundation.sql, BE/src/test/java/com/tenglish/account/AccountPersistenceIntegrationTests.java, FE/.env.example, FE/AGENTS.md, FE/package-lock.json, FE/package.json, FE/src/server/clock.ts, FE/src/server/config.ts, FE/src/server/db.ts, FE/src/server/http.ts, FE/src/server/initialize.ts, FE/src/server/problem.ts, FE/src/server/request-context.ts, FE/src/server/schema-catalog.json, FE/src/server/schema.ts, FE/tests/server-only.ts, FE/tests/server/schema.test.ts, FE/tests/unit/server-primitives.test.ts, FE/vitest.config.mts, FE/vitest.server.config.mts, docs/migrations/0013-arch-002-next-server-foundation.md, docs/reviews/arch-002-server-foundation.md, docs/verification.md, harness/migration-manifest.json, harness/server-test-guard.mjs, harness/server-test-guard.test.mjs, harness/server-tests.mjs, harness/verify.mjs",
+          "cwd": ".",
+          "command": "npm exec --yes --package=node@24.15.0 -- node harness/verify.mjs --frontend",
+          "summary": "Lint, initial236 units, typecheck/build passed; full browser run 670 passed, 33 failed, 128 configured skips (831 total). Failures in existing auth/course-select/gap-fill/Japanese-game/mobile-scroll/reading/vocabulary UI tests. UI source/specs/rewrites unchanged; no clean-HEAD baseline browser rerun. Details in docs/reviews/arch-002-server-foundation.md. Required browser gate remains unsatisfied."
+        },
+        {
+          "requirement_id": "ARCH-002-V4",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T05:59:43.398Z",
+          "revision": "ce208fd351ef18f3bab050929957ffd581518a1a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ae05465eccab4988fc0b90d56c2667933f6b56e5511d2d2cf363d54c6c0ed624",
+          "scope": "ARCH-002; SHA256 sorted path+NUL+bytes+NUL: BE/src/main/resources/db/migration/V16__create_next_server_foundation.sql, BE/src/test/java/com/tenglish/account/AccountPersistenceIntegrationTests.java, FE/.env.example, FE/AGENTS.md, FE/package-lock.json, FE/package.json, FE/src/server/clock.ts, FE/src/server/config.ts, FE/src/server/db.ts, FE/src/server/http.ts, FE/src/server/initialize.ts, FE/src/server/problem.ts, FE/src/server/request-context.ts, FE/src/server/schema-catalog.json, FE/src/server/schema.ts, FE/tests/server-only.ts, FE/tests/server/schema.test.ts, FE/tests/unit/server-primitives.test.ts, FE/vitest.config.mts, FE/vitest.server.config.mts, docs/migrations/0013-arch-002-next-server-foundation.md, docs/reviews/arch-002-server-foundation.md, docs/verification.md, harness/migration-manifest.json, harness/server-test-guard.mjs, harness/server-test-guard.test.mjs, harness/server-tests.mjs, harness/verify.mjs",
+          "cwd": ".",
+          "procedure": "Focused security-review of server-only imports, configuration, transaction/logging boundaries, SQL compatibility, Docker/DB guard and negative tests; see docs/reviews/arch-002-server-foundation.md.",
+          "summary": "No unresolved high/critical foundation finding in scoped review. Guards reject inherited external DB settings and remote Docker contexts; production CORS disabled; sanitized logging/correlation and rollback handling tested. Harness/guard tests20/20; npm production audit zero reported vulnerabilities. OIDC/ownership dispatch remains future scope; browser gate is separately failed."
+        },
+        {
+          "requirement_id": "ARCH-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T06:19:57.296Z",
+          "revision": "ce208fd351ef18f3bab050929957ffd581518a1a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "05da8229c46596c799c9534aca64e9d42ebb160738d77ffa815f68f08095e0a3",
+          "cwd": ".",
+          "scope": "ARCH-002 authorized UI/test follow-up; SHA256 sorted path+NUL+bytes+NUL: FE/package-lock.json, FE/package.json, FE/src/features/reading/components/reading-practice.module.css, FE/src/features/reading/components/reading-practice.tsx, FE/src/server/clock.ts, FE/src/server/config.ts, FE/src/server/db.ts, FE/src/server/http.ts, FE/src/server/initialize.ts, FE/src/server/problem.ts, FE/src/server/request-context.ts, FE/src/server/schema-catalog.json, FE/src/server/schema.ts, FE/tests/e2e/auth.spec.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/e2e/japanese-game.spec.ts, FE/tests/e2e/mobile-scroll.spec.ts, FE/tests/e2e/reading.spec.ts, FE/tests/e2e/saved-vocabulary.spec.ts, FE/tests/server/schema.test.ts, FE/tests/unit/server-primitives.test.ts, FE/vitest.config.mts, FE/vitest.server.config.mts, docs/reviews/arch-002-server-foundation.md, docs/reviews/evidence/arch-002-ui-2026-11-15-focused/manifest.json",
+          "command": "npm exec --yes --package=node@24.15.0 -- node harness/verify.mjs --frontend",
+          "summary": "Final tree PASS: lint,237/237 units,typecheck,build. Server-only boundary remains; only Reading region keyboard accessibility changed in UI. No new browser import of server foundation."
+        },
+        {
+          "requirement_id": "ARCH-002-V3",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T06:19:57.296Z",
+          "revision": "ce208fd351ef18f3bab050929957ffd581518a1a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "05da8229c46596c799c9534aca64e9d42ebb160738d77ffa815f68f08095e0a3",
+          "cwd": ".",
+          "scope": "ARCH-002 authorized UI/test follow-up; SHA256 sorted path+NUL+bytes+NUL: FE/package-lock.json, FE/package.json, FE/src/features/reading/components/reading-practice.module.css, FE/src/features/reading/components/reading-practice.tsx, FE/src/server/clock.ts, FE/src/server/config.ts, FE/src/server/db.ts, FE/src/server/http.ts, FE/src/server/initialize.ts, FE/src/server/problem.ts, FE/src/server/request-context.ts, FE/src/server/schema-catalog.json, FE/src/server/schema.ts, FE/tests/e2e/auth.spec.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/e2e/japanese-game.spec.ts, FE/tests/e2e/mobile-scroll.spec.ts, FE/tests/e2e/reading.spec.ts, FE/tests/e2e/saved-vocabulary.spec.ts, FE/tests/server/schema.test.ts, FE/tests/unit/server-primitives.test.ts, FE/vitest.config.mts, FE/vitest.server.config.mts, docs/reviews/arch-002-server-foundation.md, docs/reviews/evidence/arch-002-ui-2026-11-15-focused/manifest.json",
+          "command": "npm exec --yes --package=node@24.15.0 -- node harness/verify.mjs --frontend",
+          "summary": "PASS all frontend commands; browser704 passed,130 configured duplicate-matrix skips,0 failures (834 cases). User approved remediation with “có tôi đồng ý”. Fixed Reading focus/scroll access and stale UI expectations without weakening session, guest privacy or accessibility checks. Spring rewrites unchanged."
+        },
+        {
+          "requirement_id": "ARCH-002-V4",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T06:19:57.296Z",
+          "revision": "ce208fd351ef18f3bab050929957ffd581518a1a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "05da8229c46596c799c9534aca64e9d42ebb160738d77ffa815f68f08095e0a3",
+          "cwd": ".",
+          "scope": "ARCH-002 authorized UI/test follow-up; SHA256 sorted path+NUL+bytes+NUL: FE/package-lock.json, FE/package.json, FE/src/features/reading/components/reading-practice.module.css, FE/src/features/reading/components/reading-practice.tsx, FE/src/server/clock.ts, FE/src/server/config.ts, FE/src/server/db.ts, FE/src/server/http.ts, FE/src/server/initialize.ts, FE/src/server/problem.ts, FE/src/server/request-context.ts, FE/src/server/schema-catalog.json, FE/src/server/schema.ts, FE/tests/e2e/auth.spec.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/e2e/japanese-game.spec.ts, FE/tests/e2e/mobile-scroll.spec.ts, FE/tests/e2e/reading.spec.ts, FE/tests/e2e/saved-vocabulary.spec.ts, FE/tests/server/schema.test.ts, FE/tests/unit/server-primitives.test.ts, FE/vitest.config.mts, FE/vitest.server.config.mts, docs/reviews/arch-002-server-foundation.md, docs/reviews/evidence/arch-002-ui-2026-11-15-focused/manifest.json",
+          "procedure": "Re-reviewed authorized UI/test diff against scoped security and UI rules; checked actual identity, no-store, stale-account/expiry and guest no-personal-persistence assertions remain; inspected eight real Reading screenshots and measured focus contrast. See docs/reviews/arch-002-server-foundation.md.",
+          "summary": "No new security-boundary change; foundation guard/source review remains valid. Focused browser52 passes/2 skips; final full browser704 passes/130 skips. All eight reviewed captures retained with hashes. Actual focus contrast5.72:1 light and9.38:1 dark. PostgreSQL/Spring V2 evidence retained unchanged; no live provider or existing DB access."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {
@@ -8389,7 +8524,7 @@
         },
         {
           "id": "ARCH-003-AC3",
-          "description": "Sessions are stored server-side in PostgreSQL and referenced by an opaque HttpOnly cookie that is Secure in production with an explicit SameSite policy; the session ID rotates at login, idle and absolute expiry match docs/authentication.md, logout invalidates the session server-side, revocation matches SessionRevocationService and SessionPolicyFilter, and expired sessions are cleaned up."
+          "description": "Implement ADR 0005 opaque-session v1 in separately approved additive PostgreSQL tables: digest-only tokens, distinct HttpOnly/Secure/SameSite cookies, login/reauth rotation, seven-day idle and thirty-day absolute expiry, active-account checks, logout and account-wide revocation. A separate worker cleans expired sessions/OIDC transactions every minute. Never deserialize Spring sessions; switching backend requires re-login."
         },
         {
           "id": "ARCH-003-AC4",
@@ -8397,7 +8532,7 @@
         },
         {
           "id": "ARCH-003-AC5",
-          "description": "Deletion-aware login (DeletionAwareAuthorizationRequestResolver) and the OAuth misconfiguration guard (OAuthConfigurationGuardFilter) keep their behaviour; getAdminProfile and the /home and /admin server guards read the in-process session instead of calling BACKEND_URL when the switch is on."
+          "description": "Deletion-aware login and OAuth misconfiguration guard retain behavior. Introduce APP_BACKEND=spring|next, default spring, for all API/auth dispatch, private SSR and job ownership; test actual route precedence. Port the minimal existing profile read needed by getAdminProfile and /home and /admin guards here; ARCH-006 owns remaining profile/admin behavior. Incomplete Next-mode routes fail safely instead of falling back to Spring sessions. Production stays spring until ARCH-007."
         }
       ],
       "verification_requirements": [
@@ -8483,7 +8618,7 @@
         },
         {
           "id": "ARCH-004-AC3",
-          "description": "Per-client rate limiting of public dictionary lookups matches SEC-001 as decided in ARCH-001 (429 problem+json with no-store) without affecting authenticated limits; CORS is not treated as authorization."
+          "description": "Implement SEC-001 limits per ADR 0005 with atomic PostgreSQL counters/leases, separate anonymous and authenticated 20/minute buckets, existing 60/minute global provider bound, four concurrent leases and translation budget. Trust IP only from configured ingress; use expiring HMAC identifiers, safe 503 on limiter failure and 429 problem+json no-store. Preserve private senses authorization and test resets, replicas, forged forwarded headers and cache-hit accounting."
         }
       ],
       "verification_requirements": [
@@ -8651,7 +8786,7 @@
         },
         {
           "id": "ARCH-006-AC3",
-          "description": "POST /api/v1/me/deletion/reauth and DELETE /api/v1/me keep the V11 deletion lifecycle, require re-authentication, revoke all of the user's sessions and do not widen or narrow what AUTH-005 currently deletes."
+          "description": "POST /api/v1/me/deletion/reauth and DELETE /api/v1/me retain V11 behavior, same-user fresh OIDC reauthentication, CSRF and account-wide revocation. Port AccountDeletionPurgeScheduler to the selected-backend worker: every 60 seconds, thirty-day retention, batch100, SKIP LOCKED, idempotence and deletion-aware recovery. AUTH-005 remains blocked on its outstanding manual review; porting does not satisfy that gate."
         }
       ],
       "verification_requirements": [
@@ -8730,7 +8865,7 @@
         },
         {
           "id": "ARCH-007-AC2",
-          "description": "The BACKEND_URL rewrites in next.config.ts and all server-side calls to BACKEND_URL are removed, along with the cutover switch."
+          "description": "Next mode serves all APIs/auth/private SSR in-process. Keep APP_BACKEND and a compatible Spring fallback through at least seven stable observation days and successful rollback rehearsal. Remove BACKEND_URL paths and switch only at separately approved retirement after that window, preserving a deployable Spring rollback artifact. Initial cutover remains one reversible configuration switch."
         },
         {
           "id": "ARCH-007-AC3",

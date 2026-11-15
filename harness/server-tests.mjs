@@ -1,0 +1,96 @@
+import { spawnSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { assertIsolatedEnvironment, assertLocalDockerEndpoint } from './server-test-guard.mjs';
+import { createRequire } from 'node:module';
+const require=createRequire(new URL('../FE/package.json',import.meta.url));
+
+const root=fileURLToPath(new URL('../',import.meta.url));
+const postgresImage='postgres:17-alpine@sha256:d3244e8ce3f165ee3c93d9c4a4b1d0fe48b3a89e2287b717fdcbbde92d405065';
+const flywayImage='redgate/flyway:12.4.0@sha256:0472749995c526ef293a9d1651bc6af7e485def77fe7b9b23f223203af1cb5ac';
+function command(exe,args,options={}) {
+  const result=spawnSync(exe,args,{cwd:root,encoding:'utf8',...options});
+  if(result.status!==0) throw new Error(`${exe} failed: ${result.stderr || result.error?.message || 'nonzero exit'}`);
+  return result.stdout?.trim() ?? '';
+}
+
+export async function runServerTests() {
+  assertIsolatedEnvironment(process.env);
+  const dockerContext=command('docker',['context','show']);
+  const contextInfo=JSON.parse(command('docker',['context','inspect',dockerContext]))[0];
+  assertLocalDockerEndpoint(contextInfo.Endpoints?.docker?.Host);
+  const run=randomBytes(8).toString('hex'), name=`tenglish-arch002-${run}`, database=`test_${run}`, password=randomBytes(24).toString('hex');
+  let owned=false;
+  const migration=resolve(root,'BE/src/main/resources/db/migration');
+  const manifest=JSON.parse(readFileSync(resolve(root,'harness/migration-manifest.json'),'utf8'));
+  const actualFiles=readdirSync(migration).filter(file=>file.endsWith('.sql')).sort();
+  if(JSON.stringify(actualFiles)!==JSON.stringify(manifest.map(entry=>entry.name).sort()))throw new Error('Migration set differs from approved manifest');
+  for(const entry of manifest) {
+    const digest=createHash('sha256').update(readFileSync(resolve(migration,entry.name))).digest('hex');
+    if(digest!==entry.sha256)throw new Error('Migration file differs from approved manifest');
+  }
+  const env={...process.env};
+  try {
+    command('docker',['run','-d','--name',name,'--label',`tenglish.test.owner=${run}`,'-p','127.0.0.1::5432','-e',`POSTGRES_DB=${database}`,'-e','POSTGRES_USER=fixture','-e',`POSTGRES_PASSWORD=${password}`,postgresImage]); owned=true;
+    const info=JSON.parse(command('docker',['inspect',name]))[0];
+    if(info.Config.Labels['tenglish.test.owner']!==run)throw new Error('Container ownership mismatch');
+    const port=info.NetworkSettings.Ports['5432/tcp'][0];
+    if(port.HostIp!=='127.0.0.1')throw new Error('Non-loopback test binding');
+    let ready=false;
+    for(let attempt=0;attempt<100;attempt++) {
+      const check=spawnSync('docker',['exec',name,'pg_isready','-U','fixture','-d',database],{stdio:'ignore'});
+      if(check.status===0){ready=true;break;}
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,100);
+    }
+    if(!ready)throw new Error('Disposable PostgreSQL did not become ready');
+    function flyway(action,target,db=database) {
+      const job=command('docker',['create','--platform','linux/amd64','--network',`container:${name}`,'--label',`tenglish.test.owner=${run}`,'-e',`FLYWAY_URL=jdbc:postgresql://localhost:5432/${db}`,'-e','FLYWAY_USER=fixture','-e',`FLYWAY_PASSWORD=${password}`,flywayImage,...(target?[`-target=${target}`]:[]),action]);
+      try {
+        command('docker',['cp',`${migration}/.`,`${job}:/flyway/sql`]);
+        command('docker',['start','-a',job]);
+      } finally {command('docker',['rm','-f','-v',job]);}
+    }
+    flyway('migrate','15'); flyway('validate','15');
+    const before=command('docker',['exec',name,'psql','-U','fixture','-d',database,'-Atc','SELECT version || \'|\' || checksum FROM flyway_schema_history ORDER BY installed_rank']);
+    flyway('migrate'); flyway('validate');
+    const after=command('docker',['exec',name,'psql','-U','fixture','-d',database,'-Atc',"SELECT version || '|' || checksum FROM flyway_schema_history WHERE version <> '16' ORDER BY installed_rank"]);
+    if(before!==after)throw new Error('Existing migration history changed');
+    if(process.argv.includes('--capture-catalog')) {
+      const {Pool}=require('pg');
+      const pool=new Pool({host:'127.0.0.1',port:Number(port.HostPort),database,user:'fixture',password});
+      try {
+        const source=readFileSync(resolve(root,'FE/src/server/schema.ts'),'utf8');
+        const sql=source.match(/export const catalogSql = `([\s\S]*?)`;/)[1];
+        const rows=(await pool.query(sql)).rows;
+        const contents=JSON.stringify(rows,null,2);
+        console.log('*** Begin Patch\n*** Add File: '+resolve(root,'FE/src/server/schema-catalog.json')+'\n'+contents.split('\n').map(line=>'+'+line).join('\n')+'\n*** End Patch');
+      } finally {await pool.end();}
+      return;
+    }
+    env.ARCH_TEST_DATABASE_URL=`postgresql://fixture:${password}@127.0.0.1:${port.HostPort}/${database}`;
+    env.ARCH_TEST_RUN=run;
+    command('npm',['exec','--','vitest','run','--config','vitest.server.config.mts'],{cwd:resolve(root,'FE'),env,stdio:'inherit'});
+    command('docker',['exec',name,'createdb','-U','fixture',`${database}_fresh`]);
+    flyway('migrate',undefined,`${database}_fresh`);
+    const freshEnv={...env,ARCH_TEST_DATABASE_URL:env.ARCH_TEST_DATABASE_URL.replace(`/${database}`,`/${database}_fresh`),ARCH_TEST_FRESH:'1'};
+    command('npm',['exec','--','vitest','run','--config','vitest.server.config.mts'],{cwd:resolve(root,'FE'),env:freshEnv,stdio:'inherit'});
+    console.log('PASS isolated PostgreSQL history adoption, schema and transaction tests');
+    const javaEnv={...env,TEST_DB_URL:`jdbc:postgresql://127.0.0.1:${port.HostPort}/${database}`,TEST_DB_USERNAME:'fixture',TEST_DB_PASSWORD:password,TEST_DB_DRIVER:'org.postgresql.Driver',SPRING_PROFILES_ACTIVE:'test'};
+    delete javaEnv.ARCH_TEST_DATABASE_URL;
+    command('sh',['./mvnw','-B','-ntp','-Dtest=AccountPersistenceIntegrationTests','test'],{cwd:resolve(root,'BE'),env:javaEnv,stdio:'inherit'});
+    console.log('PASS Spring Flyway/Hibernate compatibility and account persistence');
+  } finally {
+    if(owned) {
+      const check=JSON.parse(command('docker',['inspect',name]))[0];
+      if(check.Config.Labels['tenglish.test.owner']===run)command('docker',['rm','-f','-v',name]);
+    }
+  }
+}
+
+if(process.argv[1]===fileURLToPath(import.meta.url)) {
+  if(!process.argv.includes('--allow-test-migrations'))throw new Error('Explicit --allow-test-migrations required');
+  await runServerTests();
+}

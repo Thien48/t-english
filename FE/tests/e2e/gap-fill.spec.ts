@@ -30,5 +30,5 @@ for(const locale of ["vi","en","es"] as const) test(`guest real-file timed gap p
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:testInfo.outputPath("timed-gaps.png"),fullPage:true});
  await gap.getByRole("button",{name:l.retry,exact:true}).click();await expect(gap.getByRole("textbox").first()).toHaveValue("");
  await gap.getByRole("button",{name:`${t.jump} 6`,exact:true}).click();await page.getByRole("button",{name:l.back,exact:true}).click();await expect(page.locator("audio")).toHaveCount(0);
- expect(privateRequests).toEqual([]);expect(await page.evaluate(()=>Object.keys(localStorage).filter(k=>!['tenglish-locale','theme'].includes(k)))).toEqual([]);
+ expect(privateRequests).toEqual([]);expect(await page.evaluate(()=>Object.keys(localStorage).filter(k=>!['tenglish-locale','theme','tenglish-text-size'].includes(k)))).toEqual([]);
 });

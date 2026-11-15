@@ -1,7 +1,7 @@
 # ADR 0001: Spring owns authentication and application sessions
 
 - Date: 2026-10-21
-- Status: accepted design direction through the user's harness-plan approval; implementation remains a separate task
+- Status: superseded for the target architecture by approved [ADR 0005](0005-nextjs-backend-consolidation.md), 2026-11-15. Spring remains the current runtime authentication/session authority until the staged ARCH-007 cutover. The original decision below is retained as history.
 - Scope: Next.js frontend, Spring Boot backend, Google OIDC, PostgreSQL
 
 ## Context

@@ -1,8 +1,8 @@
 # Session handoff
 
-- 2026-11-15; branch t-english-old, HEAD f6e4815b3cae45b8412554c8ae4a15f52279cf11; existing/concurrent dirty changes preserved. No commit/deploy.
-- UI-009 completed, approved T1–T4: shared sticky header and inline return areas, measured responsive offsets, tablet L header wrapping. OPS-001 pending with its prior implementation/failing backend evidence preserved; SEC-001 pending.
-- Final231/231 units,26/26 browser cases,lint,typecheck,production build17 pages PASS; Harness tests17/17 and diff check PASS.
--79 original PNGs inspected through contact sheets plus full-size representatives; report/files/commands/limits: docs/reviews/ui-009-sticky-navigation.md.
-- Initial timeouts occurred amid concurrent external Japanese tests; waited for their ports, stopped only owned stalled attempts, final checks passed. No new dependency/backend/schema/API changes.
-- Next feature requires its own scope/context/checklist. Known unrelated backend failure remains AccountPersistenceIntegrationTests:47 migration count14 vs15; no authorization to fix it here.
+- 2026-11-15; main; HEAD ce208fd351ef18f3bab050929957ffd581518a1a; initially clean. No commit/deployment.
+- ARCH-002 completed. User approved V16/test plan and then UI/test remediation (“có tôi đồng ý”). Existing local/development DB untouched; all owned test containers removed. Spring rewrites remain unchanged.
+- PASS final Node24.15 full frontend harness: lint,237/237 units,typecheck,build;704 browser passes,130 configured duplicate-matrix skips,zero failures (834 cases). Harness/guard tests20/20. Retained PostgreSQL17 adoption/fresh V1–V16 evidence:6 Node integration executions and Spring persistence9/9. V1–V15 unchanged; migration-count assertion fixed against resolved Flyway manifest.
+- Resolved prior33 browser failures by updating stale heading/storage/sticky-header expectations, waiting for select popup readiness before real outside clicks and making Reading's question scroll region keyboard-focusable after submission. Security/privacy assertions preserved. Prior failed/interrupted/concurrent-timeout runs are historical and superseded by final pass.
+- Review and final commands: docs/reviews/arch-002-server-foundation.md. Eight original inspected375/1440 light/dark M/L Reading images retained in docs/reviews/evidence/arch-002-ui-2026-11-15-focused/ with manifest/hashes. Physical-device/screen-reader/WebKit review not run.
+- Next startup must call FE/src/server/initialize.ts before Next-mode readiness; ARCH-003 owns dispatch wiring. SQL source remains BE/src/main/resources/db/migration during transition. AUTH-005 manual gate and IPA-003 deferral persist.

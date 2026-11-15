@@ -8,7 +8,9 @@ test("vocabulary page keeps only the personal reading notebook", async ({ page, 
 
   for (const locale of ["vi", "en", "es"] as const) {
     await chooseLocale(page, locale);
-    await expect(page.getByRole("heading", { name: readingWordCopy[locale].notebook })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Vocabulary", exact: true })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Vocabulary", exact: true })).toHaveAttribute("lang", locale);
+    await expect(page.getByRole("heading", { name: "Vocabulary", exact: true })).toBeVisible();
     await expect(page.getByText(readingWordCopy[locale].empty, { exact: true })).toBeVisible();
   }
 

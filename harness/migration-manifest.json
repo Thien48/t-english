@@ -1,0 +1,66 @@
+[
+  {
+    "name": "V1__create_ipa_sounds.sql",
+    "sha256": "53ebfc920a90732b858c17d579601095146fb9a0094ef3875fda432f822ae064"
+  },
+  {
+    "name": "V2__seed_ipa_sounds.sql",
+    "sha256": "9e2319b44c5abd04596fbb1645c5b3e17eaa4037977fdfff4c83552484c861b9"
+  },
+  {
+    "name": "V3__create_admin_account.sql",
+    "sha256": "7ae00a6e509bb3719376e00c654b8986fd9f34c0d1704cbe6c464b25e7a8ccd4"
+  },
+  {
+    "name": "V4__create_admin_sessions.sql",
+    "sha256": "c928790ce9431b7fee2a232021539f8c06fd4d7ec649a40c93b78817a5d0928d"
+  },
+  {
+    "name": "V5__create_users_and_user_identities.sql",
+    "sha256": "9a4d16d2d981234a4b3b45780bc9ad3683b0095597bdb68149d49bf82ac6ace9"
+  },
+  {
+    "name": "V6__create_learning_content_foundations.sql",
+    "sha256": "38db56002b0c4d570c7f450dea9ca2e9f35f2d9762bd9474efa43d98d7127a94"
+  },
+  {
+    "name": "V7__create_learning_progress.sql",
+    "sha256": "7d00f598f3a080e0626da0903d7ad0e7a5388b8de95a4d352d65387c01e71575"
+  },
+  {
+    "name": "V8__create_exercise_attempts.sql",
+    "sha256": "64a15e1016ddbce887c2106338ea1d005bcae304981ecd0f942097f661254fa1"
+  },
+  {
+    "name": "V9__create_learning_streaks.sql",
+    "sha256": "fc6248b50aede442bc9fb1dac23888aa900034f23efe55a1cbba5bfac851ca7d"
+  },
+  {
+    "name": "V10__create_saved_vocabulary.sql",
+    "sha256": "5f63f35d00be29957534f0d7ac5abf0f1416c0758fd0a1d5941da7a09d0b681f"
+  },
+  {
+    "name": "V11__add_account_deletion_lifecycle.sql",
+    "sha256": "7572ca947061fb1cb17a8ea58a5dbb3e306bff1453ef1e1c92a252017a12b26f"
+  },
+  {
+    "name": "V12__create_ipa_completions.sql",
+    "sha256": "2ef15252411af2a0e3f068b846e819d164307769129ea5c919a0618ee500bbb5"
+  },
+  {
+    "name": "V13__create_word_notes.sql",
+    "sha256": "dae44225a3f6cc077df35efd40ab0fba1235a6bbe1017f0c69eb16bd6160e52b"
+  },
+  {
+    "name": "V14__create_user_roles_and_migrate_admin.sql",
+    "sha256": "0d2f6ba6c93d5f84c6a35f94b9599fa65b8763cef78f281e78c6efd41d4a403a"
+  },
+  {
+    "name": "V15__add_word_note_part_of_speech.sql",
+    "sha256": "30c20527bdd910c229cfd0fd2bb7d6a8ca9d4b09fadb8e6121e3e72a42ff405d"
+  },
+  {
+    "name": "V16__create_next_server_foundation.sql",
+    "sha256": "928c5babf466f2458ae6960e70b1983e6c32f0599b6608dec93cc25ac0a77e41"
+  }
+]

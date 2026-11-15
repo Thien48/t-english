@@ -1067,3 +1067,35 @@ When at least one kanji is selected, a sticky bar at the bottom of the viewport 
 ## 2026-11-15 — Backlog: consolidate the Spring backend into Next.js
 
 Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-001 is a decision-only ADR (supersedes ADR 0001 only if approved) with a parity inventory and rollout/recovery plan; ARCH-002 data layer and schema adoption; ARCH-003 Next-owned Google OIDC, sessions and CSRF; ARCH-004 IPA and dictionary APIs; ARCH-005 personal learning APIs; ARCH-006 profile, admin and deletion APIs; ARCH-007 cutover, docs/harness/CI update and BE/ removal only with explicit approval. Spring stays the default backend until ARCH-007. node harness/verify.mjs PASS; harness tests 17/17. Backlog only, no product code changes. No commit.
+
+
+## 2026-11-15 — ARCH-001 decision package revision 1
+
+- Prepared docs/decisions/0005-nextjs-backend-consolidation.md and docs/migrations/0012-arch-001-backend-to-nextjs.md: technology choices, full parity inventory, focused design security review, staged rollout and recovery. All 30 Java tests and four custom filters covered by filename audit.
+- Adjusted ARCH-002..007 for additive schema, migration-count test correction, minimal auth profile reader, whole-backend selector and retirement after observation/rollback rehearsal. Existing feature states preserved.
+- PASS: harness, 17/17 harness tests, diff check. Product/DB tests not run. No product/dependency/DB changes, commit or deployment. ARCH-001 in_progress pending V1 user approval; ADR0001 still accepted.
+
+## 2026-11-15 — ARCH-001 approved and completed
+
+- User explicitly approved submitted revision 1 (“Tôi duyệt”), including ADR0005, parity inventory, rollout/recovery and adjusted follow-ups. Accepted ADR0005 and marked ADR0001 superseded for the target architecture; Spring remains current runtime authority until cutover.
+- Recorded passing V1 approval and fresh V2 evidence; ARCH-001 completed. Harness validator, 17/17 regression tests and diff check passed. No product changes, migration execution, commit or deployment. ARCH-002 is the next scoped implementation task.
+
+## 2026-11-15 — ARCH-002 foundation and migration plan prepared
+
+- Started ARCH-002. Installed pinned server dependencies pg 8.23.1, zod 4.6.7, pino 10.4.0, server-only 0.0.1 and @types/pg 8.15.6 after registry integrity checks. Added FE/src/server primitives for server configuration, pool/transaction lifecycle, Problem Details/validation, request ID/log context and HTTP security helpers. Next rewrites remain unchanged; no API route was added.
+- Added focused 5-test unit suite; PASS focused unit, lint, strict typecheck and production build. No database connection, migration, provider, browser e2e or backend test was run.
+- Prepared docs/migrations/0013-arch-002-next-server-foundation.md. It proposes additive V16 tables for future Next sessions, OIDC transactions and rate limits, a Flyway V1-V15 adoption catalog and owned PostgreSQL17 test boundary. Per root/BE migration rules, awaiting explicit plan approval before generating SQL, test harness or running Flyway. No commit/deployment.
+
+## 2026-11-15 — ARCH-002 migration approved, foundation verified; browser gate fails
+
+- User approved the concrete V16/test plan (“Tôi duyệt”). Added four additive Next foundation tables, unchanged V1–V15 SHA manifest, a353-entry PostgreSQL catalog over25 tables, initialization validator and owned local PostgreSQL17/Flyway12.4.0 runner. Images pinned by digest; Apple Silicon uses AMD64 Flyway emulation. Docker bind access failed under macOS Documents restrictions; switched to copying SQL into owned job containers. Fixed a runner stdout-null error encountered with inherited test output.
+- PASS final PostgreSQL run: V15 history adoption/checksum preservation plus V16, fresh V1–V16, six Node integration executions including missing-column/rollback negatives, and Spring Flyway/Hibernate/account persistence9/9. Corrected stale Java count14 to resolved Flyway manifest count. Test containers removed; no existing local DB, production data, provider credentials or live OIDC used.
+- Added server-only configuration/pool/transactions, clock, validation/Problem Details, safe request logging/correlation and CORS/operational helpers. PASS final isolated lint,237/237 units,strict typecheck,production build;20/20 harness/guard tests; client chunk scan and runtime dependency audit. Intermediate concurrent unit run timed out twice; isolated final run passed. Scoped review in docs/reviews/arch-002-server-foundation.md.
+- Required full frontend browser gate FAIL:670 passed,33 failed,128 configured skips. UI/source/browser specs/rewrites unchanged. Failures include stale headings, font-size storage allowance, sticky-header expectation, forced select outside-click behavior and desktop reading accessibility. No clean-HEAD baseline browser rerun. V3 recorded fail; ARCH-002 remains in_progress. No commit/push/deploy or ARCH-003 implementation.
+
+## 2026-11-15 — ARCH-002 approved UI/test follow-up and completion
+
+- User approved repairing the recorded UI/test failures (“có tôi đồng ý”). Made Reading's scroll body a named keyboard-focusable region with the existing theme focus token. Updated stale identity/heading/storage/sticky-header expectations; retained no-store, account isolation, expiry and guest no-personal-persistence checks. Outside select clicks now wait for the popup's render/listener readiness and use a genuine outside coordinate.
+- PASS final focused52 browser cases with2 duplicate-project skips; final full frontend harness lint,237/237 units,typecheck,build and704 browser passes/130 configured skips,zero failures. The extra Reading matrix adds one executed desktop case and two project skips. An earlier edit-loop run using stale loaded definitions was interrupted; it is not passing evidence.
+- Applied project UI/accessibility/React guidance without redesigning layouts. Captured and inspected eight Reading review states375/1440 light/dark M/L; original pixels and manifest retained under docs/reviews/evidence/arch-002-ui-2026-11-15-focused/. Verified Tab/Shift+Tab/End and axe; actual focus contrast5.72:1 light/9.38:1 dark. No physical-device/screen-reader/WebKit claim.
+- ARCH-002 completed with latest V1,V3,V4 pass evidence and unchanged PostgreSQL/Spring V2 pass evidence from the approved foundation stage. Root harness/guard tests20/20 and diff check passed. No local DB migration, commit,push,deploy or ARCH-003 implementation. Next scoped task: ARCH-003.

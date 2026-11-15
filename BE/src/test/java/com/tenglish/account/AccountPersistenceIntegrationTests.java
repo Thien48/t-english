@@ -32,6 +32,7 @@ class AccountPersistenceIntegrationTests {
     @Autowired private UserAccountRepository users;
     @Autowired private UserIdentityRepository identities;
     @Autowired private UserIdentityPersistenceService persistence;
+    @Autowired private org.flywaydb.core.Flyway flyway;
 
     @BeforeEach
     void clearAccountTables() {
@@ -44,7 +45,8 @@ class AccountPersistenceIntegrationTests {
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM ipa_sounds", Integer.class)).isEqualTo(6);
         assertThat(jdbc.queryForObject(
                 "SELECT COUNT(*) FROM flyway_schema_history WHERE success = true AND version IS NOT NULL", Integer.class))
-                .isEqualTo(14);
+                .isEqualTo((int) java.util.Arrays.stream(flyway.info().all())
+                        .filter(migration -> migration.getVersion() != null).count());
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM users", Integer.class)).isZero();
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM user_identities", Integer.class)).isZero();
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM user_roles", Integer.class)).isZero();

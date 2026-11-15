@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, resolve, relative, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { assertIsolatedEnvironment } from "./server-test-guard.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const REQUIRED_IDS = ["AUTH-001", "AUTH-002", "AUTH-003", "AUTH-004", "USER-001", "PROGRESS-001", "PROGRESS-002", "PROGRESS-003", "PROGRESS-004", "IPA-001", "IPA-002", "IPA-003"];
@@ -186,11 +187,14 @@ export function validateRepository(root = ROOT) {
 }
 
 export function parseOptions(args) {
-  const allowed = new Set(["--harness", "--frontend", "--backend", "--allow-test-migrations", "--help"]);
+  const allowed = new Set(["--harness", "--frontend", "--backend", "--server-integration", "--allow-test-migrations", "--help"]);
   for (const arg of args) if (!allowed.has(arg)) throw new Error(`Unknown option: ${arg}`);
-  if (args.includes("--allow-test-migrations") && !args.includes("--backend")) throw new Error("--allow-test-migrations requires --backend");
+  if (args.includes("--allow-test-migrations") && !args.includes("--backend") && !args.includes("--server-integration")) throw new Error("--allow-test-migrations requires --backend or --server-integration");
+  if (args.includes("--server-integration") && !args.includes("--allow-test-migrations")) throw new Error("Server integration requires --allow-test-migrations and an approved plan");
   if (args.includes("--backend") && !args.includes("--allow-test-migrations")) throw new Error("Backend tests run Flyway. Obtain an approved disposable test-migration plan, then explicitly use --backend --allow-test-migrations. Harness setup excludes this execution.");
-  return { frontend: args.includes("--frontend"), backend: args.includes("--backend"), help: args.includes("--help") };
+  const result = { frontend: args.includes("--frontend"), backend: args.includes("--backend"), help: args.includes("--help") };
+  if (args.includes("--server-integration")) result.serverIntegration = true;
+  return result;
 }
 
 export function backendEnvironment(parent) {
@@ -213,7 +217,7 @@ function main(args) {
   let options;
   try { options = parseOptions(args); } catch (error) { console.error(`FAIL ${error.message}`); return 1; }
   if (options.help) {
-    console.log("Usage: node harness/verify.mjs [--harness] [--frontend] [--backend --allow-test-migrations]\nDefault: read-only harness validation. Frontend runs lint, unit/component tests, typecheck, build, and isolated browser tests (install Chromium separately). Backend runs only fixed disposable H2 and executes existing Flyway migrations; separate authorization is required. No dependency installation or automatic feature-status changes.");
+    console.log("Usage: node harness/verify.mjs [--harness] [--frontend] [--backend --allow-test-migrations] [--server-integration --allow-test-migrations]\nDefault: read-only harness validation. Frontend runs lint, unit/component tests, typecheck, build, and isolated browser tests (install Chromium separately). Backend runs fixed disposable H2; server-integration creates owned local PostgreSQL17 containers. Approved migration plans are required. No dependency installation or automatic feature-status changes.");
     return 0;
   }
   const errors = validateRepository();
@@ -225,6 +229,12 @@ function main(args) {
   const pkg = JSON.parse(readFileSync(resolve(ROOT, "FE/package.json"), "utf8"));
   for (const name of ["lint", "test", "test:e2e"]) if (!pkg.scripts?.[name]) console.log(`SKIPPED FE ${name}: no configured script; see FOUNDATION-001`);
   let passed = true;
+  if (options.serverIntegration) {
+    try {
+      assertIsolatedEnvironment(process.env);
+      passed = run(process.execPath, ["harness/server-tests.mjs", "--allow-test-migrations"], ROOT) && passed;
+    } catch(error) { console.error(`FAIL ${error.message}`); passed=false; }
+  }
   const windows = process.platform === "win32";
   if (options.frontend) {
     if (!existsSync(resolve(ROOT, "FE/node_modules/.bin/next"))) { console.error("FAIL frontend dependencies absent; install the reviewed lockfile separately"); passed = false; }

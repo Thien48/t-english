@@ -21,6 +21,9 @@ test("read, review and retry without submitting learning records", async ({ page
   await page.getByRole("radio", { name: "To look for birds", exact: true }).check();
   await check.click();
   await expect(page.getByRole("heading", { name: "Kết quả lượt luyện: 3/3" })).toBeFocused();
+  const questions = page.getByRole("region", { name: "Kiểm tra đọc hiểu", exact: true });
+  await questions.focus();
+  await expect(questions).toBeFocused();
   expect((await new AxeBuilder({ page }).include('section[aria-labelledby="reading-lesson-title"]').analyze()).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -48,4 +51,35 @@ for (const locale of ["en", "es"] as const) test(`reading support works in ${loc
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: testInfo.outputPath("reading-dark.png"), fullPage: true });
+});
+
+test("review questions remain keyboard-scrollable in both themes and text sizes", async ({ page, context }, info) => {
+  test.setTimeout(90_000);
+  test.skip(info.project.name !== "desktop", "Matrix sets its own desktop/mobile viewports");
+  await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
+  for (const width of [375, 1440]) for (const theme of ["light", "dark"]) for (const size of ["M", "L"]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/home/reading");
+    await page.evaluate(({ theme, size }) => { localStorage.setItem("theme", theme); localStorage.setItem("tenglish-text-size", size); }, { theme, size });
+    await page.reload();
+    await expect(page.locator("html")).toHaveClass(new RegExp(theme));
+    await expect(page.locator("html")).toHaveAttribute("data-text-size", size);
+    await page.getByRole("button", { name: /Bắt đầu đọc: A morning/ }).click();
+    for (const answer of ["A cup of tea", "At nine o’clock", "To look for birds"]) await page.getByRole("radio", { name: answer, exact: true }).check();
+    await page.getByRole("button", { name: "Kiểm tra đáp án", exact: true }).click();
+    const questions = page.getByRole("region", { name: "Kiểm tra đọc hiểu", exact: true });
+    await questions.focus();
+    await expect(questions).toBeFocused();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Shift+Tab");
+    await expect(questions).toBeFocused();
+    const scrollable = await questions.evaluate(node => node.scrollHeight > node.clientHeight);
+    if (scrollable) {
+      await page.keyboard.press("End");
+      await expect.poll(() => questions.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+    }
+    expect((await new AxeBuilder({ page }).include('section[aria-labelledby="reading-lesson-title"]').analyze()).violations).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.screenshot({ path: `../docs/reviews/evidence/arch-002-ui-2026-11-15/reading-review-${width}-${theme}-${size}.png`, fullPage: true });
+  }
 });
