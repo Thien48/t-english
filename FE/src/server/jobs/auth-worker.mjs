@@ -48,11 +48,18 @@ export async function runLoop(pool, { intervalMs = DEFAULT_INTERVAL_MS, signal, 
   }
 }
 
-export async function main(env = process.env) {
+/**
+ * `--once` runs a single guarded pass and exits, for schedulers (cron, CI) where no long-lived process exists.
+ * @param {Record<string, string | undefined>} [env]
+ * @param {readonly string[]} [args]
+ */
+export async function main(env = process.env, args = process.argv.slice(2)) {
   const backend = env.APP_BACKEND?.trim() || "spring";
+  const once = args.includes("--once");
   const controller = new AbortController();
   for (const name of ["SIGINT", "SIGTERM"]) process.on(name, () => controller.abort());
   if (backend !== "next") {
+    if (once) { console.log(`auth worker skipped: APP_BACKEND=${backend === "spring" ? "spring" : "invalid"}`); return; }
     console.log(`auth worker idle: APP_BACKEND=${backend === "spring" ? "spring" : "invalid"}`);
     await new Promise(resolve => controller.signal.addEventListener("abort", resolve, { once: true }));
     return;
@@ -61,6 +68,12 @@ export async function main(env = process.env) {
   if (!url || !/^postgres(ql)?:\/\//.test(url)) throw new Error("DATABASE_URL must be a PostgreSQL URL.");
   const pool = new pg.Pool({ connectionString: url, max: 2, connectionTimeoutMillis: 3_000, statement_timeout: 5_000 });
   try {
+    if (once) {
+      const result = await runOnce(pool);
+      if (!result) console.log("auth worker: another worker holds the lock; nothing done");
+      else console.log(`auth worker: cleanup removed sessions=${result.sessions} oidcTransactions=${result.oidcTransactions} rateWindows=${result.rateWindows} providerLeases=${result.providerLeases} accountsPurged=${result.accounts}`);
+      return;
+    }
     await runLoop(pool, { signal: controller.signal, log: message => console.log(`auth worker: ${message}`) });
   } finally {
     await pool.end();

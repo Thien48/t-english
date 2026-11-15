@@ -1140,3 +1140,8 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 
 - Found and closed one parity gap: Next-mode API responses now send `X-Content-Type-Options: nosniff` and `X-Frame-Options: DENY` (asserted in the Next-mode browser suite). Wrote docs/reviews/arch-007-security.md as a preliminary self-review; it does not satisfy ARCH-007-V3 (independent review and the user's approval of `BE/` removal are still required).
 - PASS after the change: runner 155 tests x2 databases, 5/5 Next-mode browser tests, Spring 9/9 (exit 0); lint; typecheck. The recorded ARCH-007-V1 evidence (HEAD 580d60c) predates this small change; re-run `--frontend` and `--server-integration` on the final tree before relying on V1 at retirement time.
+
+## 2026-11-15 — ARCH-007 worker `--once` mode
+
+- Added `--once` to `auth-worker.mjs` (single guarded pass, then exit; idle modes exit immediately) for schedulers on platforms like Vercel; documented in docs/migrations/0014-arch-007-cutover-readiness.md. New test in tests/server/worker.test.ts (cleanup result, held lock, spring/invalid mode, bad URL).
+- PASS: runner 156 tests x2 databases, 5/5 Next-mode browser tests, Spring 9/9 (exit 0); lint; typecheck. No scheduler, workflow or deployment was created.

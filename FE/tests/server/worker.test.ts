@@ -1,7 +1,7 @@
-import { afterAll, beforeEach, expect, it } from "vitest";
+import { afterAll, beforeEach, expect, it, vi } from "vitest";
 import { Pool } from "pg";
 import { randomUUID } from "node:crypto";
-import { runLoop, runOnce, WORKER_LOCK_KEY } from "@/server/jobs/auth-worker.mjs";
+import { main, runLoop, runOnce, WORKER_LOCK_KEY } from "@/server/jobs/auth-worker.mjs";
 import { issueSession, resolveSession, sha256Hex } from "@/server/auth/session-store";
 import { fixedClock } from "@/server/clock";
 
@@ -75,4 +75,35 @@ it("keeps running and reports only an error code when the database fails", async
   await runLoop(broken as never, { intervalMs: 1, signal: controller.signal, now: () => { if (++attempts === 2) controller.abort(); return new Date(); }, log: m => logs.push(m) });
   expect(logs.length).toBeGreaterThanOrEqual(1);
   for (const line of logs) { expect(line).toBe("cleanup failed code=ECONNREFUSED"); expect(line).not.toContain("postgres://"); }
+});
+
+it("--once runs one guarded pass and exits; other modes and a held lock do nothing", async () => {
+  const env = { APP_BACKEND: "next", DATABASE_URL: url.toString() };
+  const lines: string[] = [];
+  const spy = vi.spyOn(console, "log").mockImplementation((message: string) => { lines.push(message); });
+  try {
+    await seed(); // everything seeded is long expired relative to the real clock
+    await main(env, ["--once"]);
+    expect((await pool.query("SELECT count(*)::int AS n FROM next_sessions")).rows[0].n).toBe(0);
+    expect(lines.at(-1)).toMatch(/^auth worker: cleanup removed sessions=2 oidcTransactions=2 rateWindows=2 providerLeases=2 accountsPurged=0$/);
+    await seed();
+    const holder = await pool.connect();
+    try {
+      await holder.query("SELECT pg_advisory_lock($1)", [WORKER_LOCK_KEY]);
+      await main(env, ["--once"]);
+      expect(lines.at(-1)).toBe("auth worker: another worker holds the lock; nothing done");
+      expect((await pool.query("SELECT count(*)::int AS n FROM next_sessions")).rows[0].n).toBe(2);
+      await holder.query("SELECT pg_advisory_unlock($1)", [WORKER_LOCK_KEY]);
+    } finally { holder.release(); }
+    await main({ APP_BACKEND: "spring", DATABASE_URL: url.toString() }, ["--once"]);
+    expect(lines.at(-1)).toBe("auth worker skipped: APP_BACKEND=spring");
+    await main({ APP_BACKEND: "bogus" }, ["--once"]);
+    expect(lines.at(-1)).toBe("auth worker skipped: APP_BACKEND=invalid");
+    await expect(main({ APP_BACKEND: "next", DATABASE_URL: "mysql://x" }, ["--once"])).rejects.toThrow("PostgreSQL URL");
+  } finally {
+    spy.mockRestore();
+    // Other test files share this database in parallel: leave no seeded rows behind.
+    for (const table of ["next_rate_windows", "next_provider_leases", "next_sessions", "next_oidc_transactions"]) await pool.query(`DELETE FROM ${table}`);
+    await pool.query("DELETE FROM users");
+  }
 });
