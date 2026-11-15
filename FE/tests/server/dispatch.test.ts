@@ -64,7 +64,7 @@ it("returns 401 without a session and never another user's profile", async () =>
 it("fails safely for endpoints not yet ported and never contacts Spring", async () => {
   const fetchSpy = vi.spyOn(globalThis, "fetch");
   const user = await account(["USER"]);
-  for (const [method, path] of [["GET", "/api/v1/admin/accounts"], ["POST", "/api/v1/me/deletion/start"], ["PATCH", "/api/v1/me"], ["GET", "/api"]]) {
+  for (const [method, path] of [["POST", "/api/v1/me/deletion/start"], ["GET", "/api/v1/not-ported"], ["GET", "/api"]]) {
     const response = await run(method, path, { cookie: user.cookie });
     expect(response.status, `${method} ${path}`).toBe(503);
     expect(response.headers.get("content-type")).toContain("application/problem+json");

@@ -58,6 +58,6 @@ export async function revokeUserSessions(db: SessionDb, userId: string): Promise
 }
 
 /** Worker entry point: removes expired sessions and OIDC transactions. */
-export async function cleanupExpired(db: SessionDb, clock: Clock): Promise<{ sessions: number; oidcTransactions: number; rateWindows: number; providerLeases: number }> {
+export async function cleanupExpired(db: SessionDb, clock: Clock): Promise<{ sessions: number; oidcTransactions: number; rateWindows: number; providerLeases: number; accounts: number }> {
   return runCleanup(db, clock.now());
 }

@@ -7,6 +7,7 @@ import { clearCookie, cookieNames, readTokenCookie, setTokenCookie } from "./coo
 import { CSRF_HEADER_NAME, CSRF_PARAMETER_NAME, csrfTokenFor, isSafeMethod, verifyCsrf } from "./csrf";
 import { AccountUnavailableError, loadActivePrincipal, loginFailureFor, signInWithIdentity, type LocalPrincipal, type Role } from "./identity";
 import { beginAuthorization, completeAuthorization, OidcFlowError, OIDC_TRANSACTION_TTL_MS } from "./oidc";
+import { clearDeletionProof, REAUTH_RETURN_PATH, startDeletionReauth, verifiedProofFor } from "../account/deletion";
 import { issueSession, resolveSession, revokeSession, SESSION_ABSOLUTE_MS } from "./session-store";
 
 // Framework-agnostic handlers (Request -> Response) so route files stay thin and tests need no Next runtime.
@@ -25,8 +26,9 @@ const loginError = (ctx: AuthContext, code: string) => `${ctx.config.origin}/log
 /** GET /oauth2/authorization/google */
 export async function startLogin(request: Request, ctx: AuthContext): Promise<Response> {
   if (request.method !== "GET") return problemResponse(problem(405, "Method Not Allowed"), { Allow: "GET" });
-  // Deletion reauthentication start is owned by ARCH-006 and must not be reachable as a plain login.
-  if (new URL(request.url).searchParams.has("reauth")) return problemResponse(problem(404, "Not Found"));
+  // Deletion re-authentication is reachable only through its own signed, session-bound challenge; any other value is a 404.
+  const reauth = new URL(request.url).searchParams.getAll("reauth");
+  if (reauth.length) return reauth.length === 1 && reauth[0] === "deletion" ? startDeletionReauth(request, ctx, redirect) : problemResponse(problem(404, "Not Found"));
   if (!ctx.config.oauthConfigured) return redirect(loginError(ctx, "configuration"));
   const names = cookieNames(ctx.config.secureCookies);
   try {
@@ -46,18 +48,44 @@ export async function completeLogin(request: Request, ctx: AuthContext): Promise
   const params = new URL(request.url).searchParams;
   const cookieHeader = request.headers.get("cookie");
   const failure = (code: string) => redirect(loginError(ctx, code), [clearOidc]);
+  let reauthenticating = false;
   try {
     // The one-time transaction is consumed (auto-commit) before any network call to the provider.
     const identity = await completeAuthorization(ctx.db, ctx.config.oidc, ctx.clock, { params, browserToken: readTokenCookie(cookieHeader, names.oidc) });
+    reauthenticating = identity.intent === "deletion_reauth";
     const account = await signInWithIdentity(ctx.db, identity, ctx.config.identity, ctx.clock);
     const previous = readTokenCookie(cookieHeader, names.session) ?? undefined;
+    if (account.intent === "deletion_reauth") return await completeDeletionReauth(ctx, cookieHeader, identity.authTime, account.principal.userId, identity.expectedUserId, clearOidc, failure);
     const session = await ctx.db.transaction(tx => issueSession(tx, account.principal.userId, ctx.clock, previous));
     return redirect(`${ctx.config.origin}${account.returnPath}`, [
       setTokenCookie(names.session, session.token, secureCookies, SESSION_ABSOLUTE_MS / 1000), clearOidc]);
   } catch (error) {
     if (error instanceof OidcFlowError) return failure(error.code === "provider_error" && params.get("error") === "access_denied" ? "canceled" : "oauth");
+    // Spring invalidates the session when a deletion re-authentication cannot be honored.
+    if (reauthenticating) return denyReauthentication(ctx, cookieHeader, failure("unavailable"));
     return failure(loginFailureFor(error));
   }
+}
+
+async function denyReauthentication(ctx: AuthContext, cookieHeader: string | null, denied: Response): Promise<Response> {
+  const names = cookieNames(ctx.config.secureCookies);
+  const sessionToken = readTokenCookie(cookieHeader, names.session);
+  if (sessionToken) await revokeSession(ctx.db, sessionToken);
+  denied.headers.append("Set-Cookie", clearCookie(names.session, ctx.config.secureCookies));
+  denied.headers.append("Set-Cookie", clearDeletionProof(ctx.config));
+  return denied;
+}
+
+/** Re-authentication never rotates or creates a session: it only proves the same user is present on this session. */
+async function completeDeletionReauth(ctx: AuthContext, cookieHeader: string | null, authTime: number | null, verifiedUserId: string, expectedUserId: string | null, clearOidc: string, failure: (code: string) => Response): Promise<Response> {
+  const names = cookieNames(ctx.config.secureCookies);
+  const sessionToken = readTokenCookie(cookieHeader, names.session);
+  const session = sessionToken ? await authenticate(new Request(ctx.config.origin, { headers: { cookie: cookieHeader ?? "" } }), ctx) : null;
+  const proof = session && sessionToken && expectedUserId === verifiedUserId
+    ? verifiedProofFor(cookieHeader, ctx.config, ctx.clock.now().getTime(), { sessionToken, sessionUserId: session.principal.userId, expectedUserId, authTimeSeconds: authTime })
+    : null;
+  if (!proof) return denyReauthentication(ctx, cookieHeader, failure("unavailable"));
+  return redirect(`${ctx.config.origin}${REAUTH_RETURN_PATH}`, [proof, clearOidc]);
 }
 
 export type Authenticated = Readonly<{ principal: LocalPrincipal; sessionToken: string }>;

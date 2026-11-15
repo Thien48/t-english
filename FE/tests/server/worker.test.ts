@@ -33,11 +33,11 @@ async function seed() {
 
 it("removes only expired sessions and OIDC transactions", async () => {
   const { userId, live } = await seed();
-  expect(await runOnce(pool, new Date(T0))).toEqual({ sessions: 1, oidcTransactions: 1, rateWindows: 1, providerLeases: 1 });
+  expect(await runOnce(pool, new Date(T0))).toEqual({ sessions: 1, oidcTransactions: 1, rateWindows: 1, providerLeases: 1, accounts: 0 });
   expect(await resolveSession(pool, live.token, fixedClock(new Date(T0 + 1000).toISOString()))).toEqual({ userId });
   expect((await pool.query("SELECT count(*)::int c FROM next_oidc_transactions")).rows[0].c).toBe(1);
   expect((await pool.query("SELECT (SELECT count(*) FROM next_rate_windows)::int w, (SELECT count(*) FROM next_provider_leases)::int l")).rows[0]).toEqual({ w: 1, l: 1 });
-  expect(await runOnce(pool, new Date(T0))).toEqual({ sessions: 0, oidcTransactions: 0, rateWindows: 0, providerLeases: 0 });
+  expect(await runOnce(pool, new Date(T0))).toEqual({ sessions: 0, oidcTransactions: 0, rateWindows: 0, providerLeases: 0, accounts: 0 });
 });
 
 it("does not run concurrently: a held advisory lock makes a second worker skip", async () => {
@@ -51,9 +51,9 @@ it("does not run concurrently: a held advisory lock makes a second worker skip",
     await holder.query("SELECT pg_advisory_unlock($1)", [WORKER_LOCK_KEY]);
     holder.release();
   }
-  expect(await runOnce(pool, new Date(T0))).toEqual({ sessions: 1, oidcTransactions: 1, rateWindows: 1, providerLeases: 1 });
+  expect(await runOnce(pool, new Date(T0))).toEqual({ sessions: 1, oidcTransactions: 1, rateWindows: 1, providerLeases: 1, accounts: 0 });
   // The lock is released after a normal pass, so a later pass can acquire it again.
-  expect(await runOnce(pool, new Date(T0))).toEqual({ sessions: 0, oidcTransactions: 0, rateWindows: 0, providerLeases: 0 });
+  expect(await runOnce(pool, new Date(T0))).toEqual({ sessions: 0, oidcTransactions: 0, rateWindows: 0, providerLeases: 0, accounts: 0 });
 });
 
 it("loops on the injected interval, stops on abort, and logs counts without row data", async () => {
@@ -64,7 +64,7 @@ it("loops on the injected interval, stops on abort, and logs counts without row 
   const done = runLoop(pool, { intervalMs: 5, signal: controller.signal, now: () => { if (++ticks === 3) controller.abort(); return new Date(T0); }, log: m => logs.push(m) });
   await done;
   expect(ticks).toBeGreaterThanOrEqual(3);
-  expect(logs).toEqual(["cleanup removed sessions=1 oidcTransactions=1 rateWindows=1 providerLeases=1"]);
+  expect(logs).toEqual(["cleanup removed sessions=1 oidcTransactions=1 rateWindows=1 providerLeases=1 accountsPurged=0"]);
 });
 
 it("keeps running and reports only an error code when the database fails", async () => {

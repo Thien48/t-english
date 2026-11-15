@@ -53,6 +53,6 @@ describe("APP_BACKEND dispatch", () => {
   });
 
   it("covers exactly the routes that next.config.ts forwards to Spring, plus the internal prefix", () => {
-    expect(config.matcher).toEqual(["/api/:path*", "/oauth2/:path*", "/login/oauth2/:path*", "/logout", "/next-backend/:path*"]);
+    expect(config.matcher).toEqual(["/api/:path*", "/oauth2/:path*", "/login/oauth2/:path*", "/logout", "/actuator/:path*", "/next-backend/:path*"]);
   });
 });

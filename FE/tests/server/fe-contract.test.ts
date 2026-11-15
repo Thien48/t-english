@@ -105,3 +105,26 @@ it("surfaces Spring-compatible problem responses to the FE client", async () => 
   const conflict = (await apiWrite("PUT", `/api/v1/me/progress/${await lesson("contract.conflict")}`, staleBody).catch((error: ApiError) => error)) as ApiError;
   expect([conflict.status, conflict.problem?.currentVersion]).toEqual([409, 0]);
 });
+
+it("profile, admin accounts and the deletion start call work through the FE's real client", async () => {
+  const learner = await account(["USER"], { timezone: null }), admin = await account(["USER", "ADMIN"]);
+  browserAs(learner);
+  const updated = await apiWrite<{ preferredLanguage: string; timezone: string | null; roles: string[] }>("PATCH", "/api/v1/me", { preferredLanguage: "es", timezone: "Asia/Ho_Chi_Minh" });
+  expect(updated).toMatchObject({ preferredLanguage: "es", timezone: "Asia/Ho_Chi_Minh", roles: ["USER"] });
+  const rejected = (await apiWrite("PATCH", "/api/v1/me", { preferredLanguage: "fr" }).catch((error: ApiError) => error)) as ApiError;
+  expect([rejected.status, rejected.problem?.title]).toEqual([400, "Invalid profile update"]);
+  const forbidden = (await apiGet("/api/v1/admin/accounts?page=0&size=20").catch((error: ApiError) => error)) as ApiError;
+  expect(forbidden.status).toBe(403);
+  const start = await apiWrite<{ authorizationUrl: string }>("POST", "/api/v1/me/deletion/reauth");
+  expect(start.authorizationUrl.startsWith("/oauth2/authorization/google?reauth=deletion")).toBe(true);
+  const early = (await apiWrite("DELETE", "/api/v1/me", undefined, { response: "none" }).catch((error: ApiError) => error)) as ApiError;
+  expect(early.status).toBe(428);
+  browserAs(admin);
+  const page = await apiGet<{ items: { id: string; roles: string[] }[]; total: number; hasMore: boolean }>("/api/v1/admin/accounts?query=&page=0&size=20");
+  expect(page.total).toBe(2);
+  await apiWrite("PUT", `/api/v1/admin/accounts/${learner.id}/roles/ADMIN`, undefined, { response: "none" });
+  expect((await apiGet<typeof page>("/api/v1/admin/accounts?query=&page=0&size=20")).items.find(item => item.id === learner.id)?.roles).toEqual(["ADMIN", "USER"]);
+  await apiWrite("DELETE", `/api/v1/admin/accounts/${learner.id}/roles/ADMIN`, undefined, { response: "none" });
+  const last = (await apiWrite("DELETE", `/api/v1/admin/accounts/${admin.id}/roles/ADMIN`, undefined, { response: "none" }).catch((error: ApiError) => error)) as ApiError;
+  expect(last.status).toBe(409);
+});

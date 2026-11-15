@@ -8873,7 +8873,7 @@
       "name": "Profile, admin and account deletion APIs in Next.js",
       "description": "Follow-up of ARCH-001. Mode: STRICT. Port the profile, administrator account/role and account deletion endpoints to Next.js Route Handlers behind the cutover switch.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "ARCH-003"
       ],
@@ -8924,7 +8924,45 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "ARCH-006-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T09:25:27.597Z",
+          "revision": "c05135ceda118a5555d2d452a8380473e88c002b",
+          "working_tree": "dirty",
+          "diff_fingerprint": "86e0b9292a213dbf04d43cebf98bc9b58ded72141a87b17a1114c7609dbc4103",
+          "cwd": ".",
+          "scope": "ARCH-006 working tree on top of committed ARCH-001..005 (19 files; SHA256 sorted path+NUL+bytes+NUL, excluding harness/feature_list.json, PROGRESS.md and session-handoff.md)",
+          "command": "node harness/verify.mjs --server-integration --allow-test-migrations (PowerShell, from D:\\); npm.cmd run lint; npm.cmd run typecheck (FE)",
+          "summary": "PASS owned disposable PostgreSQL 17 (never the dev DB): 18 Vitest files, 154 tests, run on both the adopted V1-V15 + V16 database and a fresh V1-V16 database; Spring AccountPersistenceIntegrationTests 9/9; runner exit 0; lint and typecheck clean. New tests/server/account-admin.test.ts (profile PATCH validation, owner scoping, deletion race; admin 401/403/forged headers, bounded filtered list without secrets, idempotent grant/revoke, session revocation only on change, last-administrator and inactive-target rules, acting-admin revoked mid-request, concurrent revocations) and account-deletion.test.ts (full fake-OIDC re-authentication through the handlers: same-user proof required, 428 for none/pending/expired/forged/other-session/other-account proofs, wrong identity or stale/missing/future auth_time denies and revokes the session, CSRF-401-403 order, account-wide session revocation, replay 401, User B untouched, deleting account cannot sign in, last administrator cannot self-delete; purge: 30-day boundary, only deleting rows with a request time, cascade, idempotent, batches of 100, concurrent SKIP LOCKED, worker pass). Ported from the Spring admin and account-deletion tests; User A versus User B and admin versus non-admin throughout."
+        },
+        {
+          "requirement_id": "ARCH-006-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T09:25:27.597Z",
+          "revision": "c05135ceda118a5555d2d452a8380473e88c002b",
+          "working_tree": "dirty",
+          "diff_fingerprint": "86e0b9292a213dbf04d43cebf98bc9b58ded72141a87b17a1114c7609dbc4103",
+          "cwd": ".",
+          "scope": "ARCH-006 working tree on top of committed ARCH-001..005 (19 files; SHA256 sorted path+NUL+bytes+NUL, excluding harness/feature_list.json, PROGRESS.md and session-handoff.md)",
+          "command": "node harness/verify.mjs --server-integration --allow-test-migrations (includes tests/server/fe-contract.test.ts); npm.cmd test; npx.cmd --no-install playwright test tests/e2e/next-backend-mode.spec.ts --project=desktop (FE)",
+          "summary": "PASS with a documented limit. The FE's real API client drives profile PATCH, the admin list and role grant/revoke, and the deletion start/428 calls through the Next-mode handlers on PostgreSQL (fe-contract 5/5); the /admin Server Component reads accounts in-process in Next mode (readAdminAccountsFromCookie) instead of Spring; 248/248 FE unit tests; Next-mode routing browser spec 4/4; the existing browser suite is unchanged and passed against Spring mode in ARCH-003 (708 passed). LIMIT: no logged-in browser flow or real Google re-authentication in Next mode (needs a disposable database and fake provider in the browser suite); deferred to ARCH-007 as for ARCH-003 and ARCH-005."
+        },
+        {
+          "requirement_id": "ARCH-006-V3",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T09:25:27.597Z",
+          "revision": "c05135ceda118a5555d2d452a8380473e88c002b",
+          "working_tree": "dirty",
+          "diff_fingerprint": "86e0b9292a213dbf04d43cebf98bc9b58ded72141a87b17a1114c7609dbc4103",
+          "cwd": ".",
+          "scope": "ARCH-006 working tree on top of committed ARCH-001..005 (19 files; SHA256 sorted path+NUL+bytes+NUL, excluding harness/feature_list.json, PROGRESS.md and session-handoff.md)",
+          "command": "Focused review of authorization, role management and the deletion flow; docs/reviews/arch-006-security.md",
+          "procedure": "Reviewed against docs/security-guidelines.md, ADR 0005, the Spring baseline and the ADMIN-002 and AUTH-005 notes: per-request role loading, role-mutation locking and invariants, data exposure and injection in the admin list, profile validation, binding of the deletion challenge and proof to session and user, auth_time freshness, deletion transaction and session revocation, purge scoping.",
+          "summary": "No exploitable finding. Hardening beyond Spring: the last active administrator cannot delete their own account (409). Accepted differences: signed-cookie challenge/proof instead of HTTP-session attributes, ICU timezone validation, millisecond timestamps. Self-review by the implementing agent; no independent reviewer. AUTH-005 manual review, a logged-in browser flow, real Google re-authentication and deployment not covered."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {
@@ -8954,7 +8992,7 @@
       "name": "Cut over to the Next.js backend and retire Spring",
       "description": "Follow-up of ARCH-001. Mode: STRICT. Make Next.js the only backend, remove the Spring proxy, update documentation, harness and CI, and remove BE/ only with explicit user approval in that session.",
       "priority": "P1",
-      "status": "pending",
+      "status": "in_progress",
       "dependencies": [
         "ARCH-004",
         "ARCH-005",

@@ -78,6 +78,9 @@ export async function runServerTests() {
     const freshEnv={...env,ARCH_TEST_DATABASE_URL:env.ARCH_TEST_DATABASE_URL.replace(`/${database}`,`/${database}_fresh`),ARCH_TEST_FRESH:'1'};
     command(process.execPath,['node_modules/vitest/vitest.mjs','run','--config','vitest.server.config.mts'],{cwd:resolve(root,'FE'),env:freshEnv,stdio:'inherit'});
     console.log('PASS isolated PostgreSQL history adoption, schema and transaction tests');
+    // Logged-in browser flows with APP_BACKEND=next against the same owned database (ARCH-007).
+    command(process.execPath,['node_modules/@playwright/test/cli.js','test','--config','playwright.next.config.ts'],{cwd:resolve(root,'FE'),env,stdio:'inherit'});
+    console.log('PASS Next-mode logged-in browser flows');
     const javaEnv={...env,TEST_DB_URL:`jdbc:postgresql://127.0.0.1:${port.HostPort}/${database}`,TEST_DB_USERNAME:'fixture',TEST_DB_PASSWORD:password,TEST_DB_DRIVER:'org.postgresql.Driver',SPRING_PROFILES_ACTIVE:'test'};
     delete javaEnv.ARCH_TEST_DATABASE_URL;
     const mavenArgs=['-B','-ntp','-Dtest=AccountPersistenceIntegrationTests','test'];

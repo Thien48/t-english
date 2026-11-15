@@ -1,9 +1,9 @@
 import "server-only";
-import type { Database } from "./db";
+import type { TransactionClient } from "./db";
 import { AccountUnavailableError, type Role } from "./auth/identity";
 
 // Minimal in-process port of AccountProfileService.get() for getAdminProfile and the /home and /admin guards.
-// Profile updates, account administration and deletion remain with ARCH-006.
+// Updates (account/profile.ts), administration and deletion live under server/account (ARCH-006).
 export type UserProfile = Readonly<{
   id: string; email: string | null; displayName: string | null; role: Role; roles: readonly Role[];
   avatarUrl: string | null; preferredLanguage: string; timezone: string | null;
@@ -20,7 +20,7 @@ export function safeAvatarUrl(candidate: string | null): string | null {
   return null;
 }
 
-export async function loadProfile(db: Database, userId: string): Promise<UserProfile> {
+export async function loadProfile(db: Pick<TransactionClient, "query">, userId: string): Promise<UserProfile> {
   const user = await db.query<{ contact_email: string | null; display_name: string | null; avatar_url: string | null; preferred_language: string; timezone: string | null; status: string }>(
     "SELECT contact_email,display_name,avatar_url,preferred_language,timezone,status FROM users WHERE id=$1", [userId]);
   const row = user.rows[0];

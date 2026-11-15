@@ -2,6 +2,7 @@
 FE/node_modules/
 FE/.next/
 FE/.next-e2e/
+FE/.next-e2e-next/
 FE/out/
 FE/*.tsbuildinfo
 FE/coverage/

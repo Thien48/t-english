@@ -38,5 +38,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/api/:path*", "/oauth2/:path*", "/login/oauth2/:path*", "/logout", "/next-backend/:path*"],
+  matcher: ["/api/:path*", "/oauth2/:path*", "/login/oauth2/:path*", "/logout", "/actuator/:path*", "/next-backend/:path*"],
 };

@@ -36,7 +36,7 @@ export async function runLoop(pool, { intervalMs = DEFAULT_INTERVAL_MS, signal, 
   while (!signal?.aborted) {
     try {
       const result = await runOnce(pool, now());
-      if (result && Object.values(result).some(Boolean)) log(`cleanup removed sessions=${result.sessions} oidcTransactions=${result.oidcTransactions} rateWindows=${result.rateWindows} providerLeases=${result.providerLeases}`);
+      if (result && Object.values(result).some(Boolean)) log(`cleanup removed sessions=${result.sessions} oidcTransactions=${result.oidcTransactions} rateWindows=${result.rateWindows} providerLeases=${result.providerLeases} accountsPurged=${result.accounts}`);
     } catch (error) {
       // Never log connection strings or row data; the error code is enough to triage.
       log(`cleanup failed code=${error && typeof error === "object" && "code" in error ? String(error.code) : "unknown"}`);

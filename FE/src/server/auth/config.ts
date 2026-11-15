@@ -26,19 +26,22 @@ function serverValue(env: Environment, name: string): string {
   return value;
 }
 
-function publicOrigin(value: string, production: boolean): string {
+const LOOPBACK_HOSTS = new Set(["127.0.0.1", "localhost", "[::1]"]);
+
+/** `allowLoopbackHttp` exists only so the browser test suite can run a production build on a loopback origin. */
+function publicOrigin(value: string, production: boolean, allowLoopbackHttp = false): string {
   const url = new URL(value);
   if (!/^https?:$/.test(url.protocol) || url.username || url.password || url.pathname !== "/" || url.search || url.hash) {
     throw new Error("APP_PUBLIC_ORIGIN must be an absolute origin.");
   }
-  if (production && url.protocol !== "https:") throw new Error("APP_PUBLIC_ORIGIN must use HTTPS in production.");
+  if (production && url.protocol !== "https:" && !(allowLoopbackHttp && LOOPBACK_HOSTS.has(url.hostname))) throw new Error("APP_PUBLIC_ORIGIN must use HTTPS in production.");
   return url.origin;
 }
 
 /** Strict, fail-fast configuration. Only called in Next mode, so Spring mode never requires these secrets. */
 export function authConfig(env: Environment = process.env): AuthConfig {
   const production = env.NODE_ENV === "production";
-  const origin = publicOrigin(env.APP_PUBLIC_ORIGIN?.trim() || "http://localhost:3000", production);
+  const origin = publicOrigin(env.APP_PUBLIC_ORIGIN?.trim() || "http://localhost:3000", production, env.AUTH_ALLOW_LOOPBACK_HTTP === "true");
   const master = parseKey(serverValue(env, "AUTH_SECRET_KEY"), "AUTH_SECRET_KEY");
   const configured = env.GOOGLE_OAUTH_CONFIGURED === "true";
   return Object.freeze({
