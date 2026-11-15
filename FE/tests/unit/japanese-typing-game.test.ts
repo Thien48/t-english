@@ -2,10 +2,16 @@ import { expect, it } from 'vitest';
 import { catalog } from '@/features/japanese/catalog';
 import { acceptsAnswer, buildTargets, createRound, kanaToRomaji, retryTargets, roundReducer, roundSummary, shuffleTargets } from '@/features/japanese/typing-game';
 
-it('builds unique complete category pools, excluding absent/bound readings', () => {
+it('builds unique category pools from common readings only, excluding absent/bound/rare readings', () => {
   const targets = buildTargets(catalog, 'mixed');
   expect(new Set(targets.map(target => target.id)).size).toBe(targets.length);
-  expect(targets).toHaveLength(190);
+  expect(targets.length).toBeGreaterThan(150);
+  // Rare KANJIDIC readings shown under 'Âm ít gặp' never become prompts or accepted answers.
+  const two = buildTargets(catalog.filter(item => item.character === '二'), 'mixed');
+  expect(two.find(target => target.kind === 'On')?.answers).toEqual(['に']);
+  expect(two.find(target => target.kind === 'Kun')?.answers).not.toContain('ふたたび');
+  // Kanji that only has rare readings in a category gets no target for it (校 has no Kun).
+  expect(buildTargets(catalog.filter(item => item.character === '校'), 'Kun')).toEqual([]);
   expect(buildTargets(catalog.filter(item => item.character === '曜'), 'Kun')).toEqual([]);
   expect(buildTargets([], 'On')).toEqual([]);
   for (const target of targets) for (const answer of target.answers) {
@@ -19,7 +25,8 @@ it('builds unique complete category pools, excluding absent/bound readings', () 
 
 it('normalizes width, case and kana while preserving long vowels, small kana and okurigana', () => {
   const target = buildTargets(catalog.filter(item => item.character === '一'), 'On')[0];
-  for (const answer of ['イチ', ' ｲﾁ ', 'ＩＣＨＩ', 'ichi', 'いつ', 'itsu']) expect(acceptsAnswer(target, answer)).toBe(true);
+  for (const answer of ['イチ', ' ｲﾁ ', 'ＩＣＨＩ', 'ichi']) expect(acceptsAnswer(target, answer)).toBe(true);
+  for (const rare of ['いつ', 'itsu']) expect(acceptsAnswer(target, rare)).toBe(false);
   expect(acceptsAnswer(target, 'ひとつ')).toBe(false);
   const kun = buildTargets(catalog.filter(item => item.character === '一'), 'Kun')[0];
   expect(acceptsAnswer(kun, 'ひとつ')).toBe(true);

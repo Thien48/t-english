@@ -3,7 +3,7 @@
 import { LessonBackBar } from "@/components/lesson-back-bar";
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
-import { ArrowLeft, Crosshair, Pause, Play, RotateCcw, Volume2 } from 'lucide-react';
+import { ArrowLeft, Check, Crosshair, Pause, Play, RotateCcw, Volume2, X } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
 import { AppSelect } from '@/components/app-select';
 import { useLocale } from '@/i18n/locale-provider';
@@ -43,6 +43,8 @@ function AnswerDetails({ target, speech, labels: t }: { target: GameTarget; spee
     })}
   </div>;
 }
+
+const HIT_MS = 1200;
 
 export default function JapaneseTypingGame({ selected, onExit }: { selected: string[]; onExit: () => void }) {
   const { locale } = useLocale();
@@ -87,7 +89,8 @@ export default function JapaneseTypingGame({ selected, onExit }: { selected: str
   }, [phase, index, duration, dispatch]);
   useEffect(() => {
     if (phase !== 'hit') return;
-    const timer = window.setTimeout(() => { stop(); dispatch({ type: 'next' }); }, 350);
+    // Keep the correct-answer state on screen long enough to read (green border + check).
+    const timer = window.setTimeout(() => { stop(); dispatch({ type: 'next' }); }, HIT_MS);
     return () => window.clearTimeout(timer);
   }, [phase, dispatch, stop]);
   useEffect(() => {
@@ -103,6 +106,8 @@ export default function JapaneseTypingGame({ selected, onExit }: { selected: str
   const eligible = useMemo(() => buildTargets(pool === 'all' ? catalog : catalog.filter(item => selected.includes(item.id)), category), [pool, selected, category]);
   const target = round?.targets[round.index];
   const latest = round?.results.at(-1);
+  // Any non-correct outcome (wrong, skipped, timed out) shows the red border and cross until the learner continues.
+  const wrong = round?.phase === 'feedback' && !!latest && latest.outcome !== 'correct';
   const outcomeText = (outcome: GameResult['outcome']) => outcome === 'timed-out' ? t.timedOut : t[outcome];
   function start(targets = eligible, preserveOriginal = false) {
     if (!targets.length) return;
@@ -161,7 +166,9 @@ export default function JapaneseTypingGame({ selected, onExit }: { selected: str
       <progress max={round.targets.length} value={round.results.length} aria-label={t.progress} />
       <div className={styles.controls}><button type="button" disabled={phase === 'hit' || phase === 'paused'} onClick={() => { stop(); dispatch({ type: 'pause' }); }}><Pause size={18} aria-hidden="true" />{t.pause}</button><button type="button" onClick={() => start(round.targets, !!original)}><RotateCcw size={18} aria-hidden="true" />{t.restart}</button></div>
       {phase === 'paused' ? <AppCard className={styles.paused}><h2>{t.paused}</h2><p>{t.pauseNote}</p><button ref={resumeButton} type="button" className={styles.primary} onClick={() => dispatch({ type: 'resume' })}>{t.resume}</button></AppCard> : target && <>
-        <AppCard className={`${styles.stage} ${phase === 'hit' ? styles.hit : ''}`} data-game-stage data-kind={target.kind}>
+        <AppCard className={`${styles.stage} ${phase === 'hit' ? `${styles.hit} ${styles.correct}` : wrong ? styles.wrong : ''}`} data-game-stage data-kind={target.kind} data-result={phase === 'hit' ? 'correct' : wrong ? 'wrong' : undefined}>
+          {phase === 'hit' && <span aria-hidden="true" className={`${styles.badge} ${styles.badgeCorrect}`}><Check size={26} strokeWidth={3} /></span>}
+          {wrong && <span aria-hidden="true" className={`${styles.badge} ${styles.badgeWrong}`}><X size={26} strokeWidth={3} /></span>}
           <p>{t.prompt} <b>{target.kind}</b></p><span lang="ja" className={styles.target} data-game-target>{target.item.character}</span>
           {phase === 'hit' ? <p role="status">{t.hit}</p> : <Crosshair size={26} aria-hidden="true" className={styles.crosshair} />}
           {phase === 'hit' && <span aria-hidden="true" className={styles.projectile} />}
