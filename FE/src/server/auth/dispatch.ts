@@ -6,8 +6,10 @@ import { completeLogin, csrf, logout, requireSession, startLogin, type AuthConte
 import { defaultDictionaryDeps } from "../dictionary/context";
 import { handleDictionary, handleSenses, type DictionaryDeps } from "../dictionary/handlers";
 import { handleSounds } from "../ipa/sounds";
+import { dispatchOwner } from "../owner/routes";
+import type { PronunciationDeps } from "../pronunciation/handlers";
 
-export type DispatchOverrides = Readonly<{ dictionary?: DictionaryDeps }>;
+export type DispatchOverrides = Readonly<{ dictionary?: DictionaryDeps; pronunciation?: PronunciationDeps }>;
 
 const NO_STORE = { "Cache-Control": "no-store" };
 
@@ -34,6 +36,8 @@ export async function dispatchNextBackend(request: Request, segments: readonly s
   const path = `/${segments.join("/")}`;
   const sound = /^\/api\/v1\/ipa\/sounds(?:\/([^/]+))?$/.exec(path);
   if (sound) return handleSounds(request, ctx.db, sound[1]);
+  const owner = await dispatchOwner(request, path, ctx, overrides);
+  if (owner) return owner;
   switch (path) {
     case "/api/v1/dictionary": return handleDictionary(request, ctx, overrides.dictionary ?? defaultDictionaryDeps(ctx));
     case "/api/v1/dictionary/senses": return handleSenses(request, ctx, overrides.dictionary ?? defaultDictionaryDeps(ctx));

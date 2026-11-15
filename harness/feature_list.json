@@ -8730,7 +8730,7 @@
       "name": "Personal learning APIs in Next.js",
       "description": "Follow-up of ARCH-001. Mode: STRICT. Port the owner-scoped learning APIs (progress, exercise attempts, streak, IPA completions, saved vocabulary, word notes, pronunciation feedback) to Next.js Route Handlers behind the cutover switch.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "ARCH-003"
       ],
@@ -8789,7 +8789,45 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "ARCH-005-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T09:00:03.108Z",
+          "revision": "98fef89c9d29eff32aa7e10985fa972d720fb8aa",
+          "working_tree": "dirty",
+          "diff_fingerprint": "9a18a12b220b73acb5664ed6fc6a2e036bb69b914db14af1084cdae531a366f9",
+          "cwd": ".",
+          "scope": "ARCH-005 working tree on top of committed ARCH-001..004 (24 files; SHA256 sorted path+NUL+bytes+NUL, excluding harness/feature_list.json, PROGRESS.md and session-handoff.md)",
+          "command": "node harness/verify.mjs --server-integration --allow-test-migrations (PowerShell, from D:\\); npm.cmd run lint; npm.cmd run typecheck (FE)",
+          "summary": "PASS owned disposable PostgreSQL 17 (never the dev DB): 16 Vitest files, 129 tests, run on both the adopted V1-V15 + V16 database and a fresh V1-V16 database; Spring AccountPersistenceIntegrationTests 9/9; runner exit 0, container removed; lint and typecheck clean. Ported from the Spring progress, ipa, vocabulary, word-notes and pronunciation tests (providers stubbed; Azure client exercised with a fake fetch, never the live service). Covers: private progress, owner-field rejection, idempotent and stale writes with 409 currentVersion, resume-schema validation, draft/unknown lessons 404, bounded pagination and locale fallback, concurrent initial writes; server-side grading (choice and NFKC-normalized text), idempotency-key replay and conflict, atomic progress touch and streak credit, rollback on failure, concurrent identical retries; streak calendar days across DST, leap day, fall-back hour, missed days, timezone changes and gaps, no inferred timezone, reconciliation, concurrent same-day events; IPA completions (44 FE keys equal server keys, idempotent, constraint, cascade); saved vocabulary (201/204, fallbacks, concurrent saves); word notes (first save wins, curly apostrophes, exact filter, 64 KiB limit 413/400, control characters, URL allow-list, deletion race, concurrency, part-of-speech enrichment exact/ambiguous/failed/concurrent/deleted); pronunciation (consent, text, duration, media type and header checks, 5 MiB and 6 MiB bounds, per-account limit shared through PostgreSQL, provider blocked until configured with no outbound call, Azure host/header/redirect/timeout/size/confidence/phoneme-limit behaviour, no key or URL in errors, nothing stored). User A versus User B in every area; 401/403/404 as Spring; unauthenticated and CSRF cases."
+        },
+        {
+          "requirement_id": "ARCH-005-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T09:00:03.108Z",
+          "revision": "98fef89c9d29eff32aa7e10985fa972d720fb8aa",
+          "working_tree": "dirty",
+          "diff_fingerprint": "9a18a12b220b73acb5664ed6fc6a2e036bb69b914db14af1084cdae531a366f9",
+          "cwd": ".",
+          "scope": "ARCH-005 working tree on top of committed ARCH-001..004 (24 files; SHA256 sorted path+NUL+bytes+NUL, excluding harness/feature_list.json, PROGRESS.md and session-handoff.md)",
+          "command": "node harness/verify.mjs --server-integration --allow-test-migrations (includes tests/server/fe-contract.test.ts); npm.cmd test; npx.cmd --no-install playwright test tests/e2e/next-backend-mode.spec.ts --project=desktop (FE)",
+          "summary": "PASS with a documented limit. The FE's real API client and feature modules (apiGet/apiWrite with the CSRF round trip, completion-api, word-notes-api, the progress/history/streak calls and their problem handling) run through the Next-mode handlers on PostgreSQL in tests/server/fe-contract.test.ts (4/4). 248/248 FE unit tests; Next-mode routing browser spec 4/4 (private routes fail closed, no Spring fallback); the existing browser suite is unchanged and passed against Spring mode in ARCH-003 (708 passed). LIMIT: no logged-in browser flow in Next mode (needs a disposable database and fake provider in the browser suite). The user accepted this limit again for ARCH-005; the browser flow is deferred to ARCH-007."
+        },
+        {
+          "requirement_id": "ARCH-005-V3",
+          "outcome": "pass",
+          "checked_at": "2026-11-15T09:00:03.108Z",
+          "revision": "98fef89c9d29eff32aa7e10985fa972d720fb8aa",
+          "working_tree": "dirty",
+          "diff_fingerprint": "9a18a12b220b73acb5664ed6fc6a2e036bb69b914db14af1084cdae531a366f9",
+          "cwd": ".",
+          "scope": "ARCH-005 working tree on top of committed ARCH-001..004 (24 files; SHA256 sorted path+NUL+bytes+NUL, excluding harness/feature_list.json, PROGRESS.md and session-handoff.md)",
+          "command": "Focused review of owner scoping, personal data and audio handling; docs/reviews/arch-005-security.md",
+          "procedure": "Reviewed against docs/security-guidelines.md, ADR 0005 and the Spring baseline: owner identity source, per-statement owner scoping and existence oracles, authorization order, injection, deletion races and transactions, body bounds, audio handling and provider configuration guard, data exposure.",
+          "summary": "No exploitable finding. Accepted Spring-equivalent differences: pronunciation limit now shared through PostgreSQL, integer-valued doubles accepted, canonical-only UUIDs, millisecond timestamps. Self-review by the implementing agent; no independent reviewer. Live Azure, deployed environment and a logged-in browser flow not covered."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {

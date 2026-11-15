@@ -33,7 +33,7 @@ const list = (value: Json): Json[] => (Array.isArray(value) ? value : []);
 function field(node: Json, key: string, max: number): string {
   const value = record(node)?.[key];
   if (typeof value !== "string") return "";
-  const text = value.trim().replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/g, "");
+  const text = value.trim().replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "");
   return text.slice(0, max);
 }
 const providerPart = (meaning: Json): string => { try { return partOfSpeech(field(meaning, "partOfSpeech", 80)); } catch { return ""; } };
@@ -196,7 +196,29 @@ export function createDictionaryService(deps: { limiter: Limiter; provider: Dict
     });
   }
 
-  return Object.freeze({ lookup, senses });
+  const normalizeDefinition = (value: string) => value.trim().replace(/\s+/g, " ").toLowerCase();
+
+  /**
+   * Enrichment for a saved word note: the part of speech when exactly one provider sense equals the saved definition,
+   * otherwise "". Applies the same per-owner and global provider bounds as a lookup.
+   */
+  async function matchPartOfSpeech(owner: string, term: string, savedDefinition: string): Promise<string> {
+    if (!savedDefinition.trim()) return "";
+    const primary = await lookup({ scope: "dictionary-user", id: owner }, term, "en");
+    if (!await limiter.consume("dictionary-global", "global", GLOBAL_LIMIT, WINDOW_MS)) throw limited();
+    return withLease(async () => {
+      const response = await provider.definition(primary.resolvedTerm);
+      if (response.status === 404) return "";
+      if (response.status !== 200 || !Array.isArray(response.body)) throw new WordProblem(503, "Dictionary unavailable.");
+      const matches = new Set<string>();
+      for (const entry of response.body) for (const meaning of list(record(entry)?.meanings)) for (const definition of list(record(meaning)?.definitions)) {
+        if (normalizeDefinition(field(definition, "definition", 2000)) === normalizeDefinition(savedDefinition)) matches.add(providerPart(meaning));
+      }
+      return matches.size === 1 ? [...matches][0] : "";
+    });
+  }
+
+  return Object.freeze({ lookup, senses, matchPartOfSpeech });
 }
 
 export { LimiterUnavailableError };

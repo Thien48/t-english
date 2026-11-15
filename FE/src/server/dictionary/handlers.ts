@@ -13,7 +13,7 @@ export type DictionaryDeps = Readonly<{ service: DictionaryService; trustedClien
 const REASONS: Record<number, string> = { 400: "Bad Request", 401: "Unauthorized", 403: "Forbidden", 404: "Not Found", 429: "Too Many Requests", 503: "Service Unavailable" };
 const fail = (status: number, detail: string) => problemResponse(problem(status, REASONS[status] ?? "Error", detail));
 
-function problemFor(error: unknown): Response {
+export function wordProblemResponse(error: unknown): Response {
   if (error instanceof InvalidWordError) return fail(400, "Invalid word request.");
   if (error instanceof WordProblem) return fail(error.status, error.message);
   if (error instanceof AccountUnavailableError) return fail(401, "Account unavailable.");
@@ -44,7 +44,7 @@ export async function handleDictionary(request: Request, ctx: AuthContext, deps:
     const { term, locale } = params(request);
     if (term === null) throw new InvalidWordError();
     return Response.json(await deps.service.lookup(client, term, locale), { headers: { "Cache-Control": "no-store" } });
-  } catch (error) { return problemFor(error); }
+  } catch (error) { return wordProblemResponse(error); }
 }
 
 /** GET /api/v1/dictionary/senses: private to signed-in learners (USER role), same CSRF/401/403 order as Spring. */
@@ -57,5 +57,5 @@ export async function handleSenses(request: Request, ctx: AuthContext, deps: Dic
     if (term === null) throw new InvalidWordError();
     const client: Client = { scope: "dictionary-user", id: guard.auth.principal.userId };
     return Response.json(await deps.service.senses(client, term, locale), { headers: { "Cache-Control": "no-store" } });
-  } catch (error) { return problemFor(error); }
+  } catch (error) { return wordProblemResponse(error); }
 }

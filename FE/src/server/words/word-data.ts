@@ -34,6 +34,33 @@ export function source(value: string): string {
   return /^[\x21-\x7e]+$/.test(value) ? value : url.href;
 }
 
+export type WordInput = Readonly<{
+  term: string; ipa: string; meaningEn: string; meaningVi: string; meaningEs: string; example: string; sourceTitle: string; sourceUrl: string;
+  licenseName: string; licenseUrl: string; translationSource: string; partOfSpeech: string;
+}>;
+const WORD_FIELDS = new Set(["term", "ipa", "meaningEn", "meaningVi", "meaningEs", "example", "sourceTitle", "sourceUrl", "licenseName", "licenseUrl", "translationSource", "partOfSpeech"]);
+
+/** Exact-field word note body (WordData.parse): unknown or non-text fields, oversize values and control characters are rejected. */
+export function parseWord(body: unknown): WordInput {
+  if (typeof body !== "object" || body === null || Array.isArray(body) || Object.keys(body).some(key => !WORD_FIELDS.has(key))) throw new InvalidWordError("Unsupported word fields.");
+  const record = body as Record<string, unknown>;
+  const text = (key: string, limit: number): string => {
+    const value = record[key];
+    if (value === undefined) return "";
+    if (typeof value !== "string") throw new InvalidWordError("Word fields must be text.");
+    const result = value.trim();
+    if (result.length > limit || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(result)) throw new InvalidWordError("Invalid word field length or characters.");
+    return result;
+  };
+  const input: WordInput = {
+    term: term(text("term", 80)), ipa: text("ipa", 160), meaningEn: text("meaningEn", 2000), meaningVi: text("meaningVi", 2000), meaningEs: text("meaningEs", 2000),
+    example: text("example", 600), sourceTitle: text("sourceTitle", 200), sourceUrl: source(text("sourceUrl", 500)), licenseName: text("licenseName", 120),
+    licenseUrl: source(text("licenseUrl", 500)), translationSource: text("translationSource", 80), partOfSpeech: partOfSpeech(text("partOfSpeech", 80)),
+  };
+  if (!input.meaningEn && !input.meaningVi && !input.meaningEs) throw new InvalidWordError("A meaning is required.");
+  return input;
+}
+
 /** Display-only provider URLs: invalid values are dropped rather than failing the lookup. */
 export function safeSource(value: string): string {
   try { return source(value); } catch { return ""; }
