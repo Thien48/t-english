@@ -1,4 +1,5 @@
 import { test, expect } from "./fixtures";
+import { showSection } from "./listening-sections";
 import AxeBuilder from "@axe-core/playwright";
 import { listeningLessons } from "@/features/listening/catalog";
 import { listeningCopy } from "@/i18n/listening";
@@ -28,5 +29,5 @@ for(const locale of ['vi','en','es'] as const)test(`human vocabulary preview bef
 test('missing preview audio does not block entering exercises',async({page})=>{
  await page.route('**/audio/listening/*.wav',route=>route.abort());await page.goto('/guest/listening');await page.getByRole('button',{name:`Bắt đầu nghe: ${listeningLessons[0].title}`,exact:true}).click();
  await page.getByRole('button',{name:'Nghe trong bài: hungry',exact:true}).click();await expect(page.locator('section[aria-labelledby="listening-preview-title"]').getByRole('alert')).toBeVisible();
- await page.getByRole('button',{name:'Vào bài nghe',exact:true}).click();await expect(page.getByRole('radio')).toHaveCount(15);
+ await page.getByRole('button',{name:'Vào bài nghe',exact:true}).click();await showSection(page,'quiz');await expect(page.getByRole('radio')).toHaveCount(15);
 });

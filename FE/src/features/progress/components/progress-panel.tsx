@@ -1,5 +1,6 @@
 "use client";
 
+import { BusyIcon } from "@/components/busy-icon";
 import { apiGet, apiWrite, ApiError } from "@/lib/api-client";
 import { AppCard } from "@/components/app-card";
 import { useEffect, useState } from "react";
@@ -171,9 +172,9 @@ export function ProgressPanel() {
               onClick={() => setExpandedId(expanded ? null : item.id)}>
               {t.progressResume}
             </button>}
-            {item.status !== "completed" && <button className={styles.secondaryButton} type="button" disabled={busy}
+            {item.status !== "completed" && <button className={styles.secondaryButton} type="button" disabled={busy} aria-busy={busy}
               onClick={() => void markComplete(item)}>
-              {busy ? t.progressSaving : t.progressComplete}
+              <BusyIcon busy={busy} size={16} />{busy ? t.progressSaving : t.progressComplete}
             </button>}
           </div>
           {item.status !== "completed" && expanded && <p className={styles.checkpoint} id={checkpointId} role="status">

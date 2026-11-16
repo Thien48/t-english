@@ -36,6 +36,15 @@ function field(node: Json, key: string, max: number): string {
   const text = value.trim().replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "");
   return text.slice(0, max);
 }
+/** First transcription across all provider entries: each entry's `phonetic`, then its `phonetics[].text`. */
+export function ipaFrom(entries: readonly Json[]): string {
+  for (const entry of entries) {
+    const direct = field(entry, "phonetic", 160);
+    if (direct) return direct;
+    for (const phonetic of list(record(entry)?.phonetics)) { const text = field(phonetic, "text", 160); if (text) return text; }
+  }
+  return "";
+}
 const providerPart = (meaning: Json): string => { try { return partOfSpeech(field(meaning, "partOfSpeech", 80)); } catch { return ""; } };
 
 // java.util.UUID.nameUUIDFromBytes: MD5 with version 3 and IETF variant, so ids match Spring's.
@@ -104,8 +113,18 @@ export function createDictionaryService(deps: { limiter: Limiter; provider: Dict
       }
       const body = list(definition.body);
       const entry = definition.status === 200 && body.length > 0 ? body[0] : null;
-      let ipa = field(entry, "phonetic", 160), meaningEn = "", example = "", part = "", licenseName = "", licenseUrl = "";
-      if (!ipa && entry) for (const phonetic of list(record(entry)?.phonetics)) { ipa = field(phonetic, "text", 160); if (ipa) break; }
+      let ipa = entry ? ipaFrom(body) : "", meaningEn = "", example = "", part = "", licenseName = "", licenseUrl = "";
+      // Fallback: borrow the base form's transcription, labelled with that form so it is never mistaken for the
+      // inflected pronunciation (the label is also kept if the learner saves the word).
+      if (!ipa && entry) {
+        const base = inflectionBase(resolved);
+        if (base !== resolved) {
+          const baseDefinition = await provider.definition(base);
+          const baseIpa = baseDefinition.status === 200 ? ipaFrom(list(baseDefinition.body)) : "";
+          const labelled = baseIpa ? `${baseIpa} (${base})` : "";
+          if (labelled.length <= 160) ipa = labelled;
+        }
+      }
       if (entry) {
         outer: for (const meaning of list(record(entry)?.meanings)) for (const item of list(record(meaning)?.definitions)) {
           meaningEn = field(item, "definition", 2000); example = field(item, "example", 600);

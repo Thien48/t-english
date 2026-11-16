@@ -1,5 +1,6 @@
 "use client";
 
+import { BusyIcon } from "@/components/busy-icon";
 import { useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Search, ShieldCheck, ShieldMinus } from "lucide-react";
@@ -44,7 +45,7 @@ export function AdminAccounts({ initial }: { initial: AdminAccountPage }) {
       {data.items.map(account => { const isAdmin = account.roles.includes("ADMIN"); return <AppCard key={account.id} className="admin-account-card">
         <div><strong>{account.displayName || t.profileUnavailable}</strong><span>{account.email || t.profileUnavailable}</span></div>
         <div className="admin-badges"><span>{account.status}</span>{account.roles.map(role => <span key={role}>{role}</span>)}</div>
-        <button type="button" disabled={busy === account.id || account.status !== "active"} onClick={() => void mutate(account.id, !isAdmin)}>{isAdmin ? <ShieldMinus size={16} /> : <ShieldCheck size={16} />}{busy === account.id ? t.adminAccountsSaving : isAdmin ? t.adminAccountsRevoke : t.adminAccountsGrant}</button>
+        <button type="button" disabled={busy === account.id || account.status !== "active"} aria-busy={busy === account.id} onClick={() => void mutate(account.id, !isAdmin)}><BusyIcon busy={busy === account.id} size={16}>{isAdmin ? <ShieldMinus size={16} /> : <ShieldCheck size={16} />}</BusyIcon>{busy === account.id ? t.adminAccountsSaving : isAdmin ? t.adminAccountsRevoke : t.adminAccountsGrant}</button>
       </AppCard>; })}
     </section>}
     <nav className="admin-pagination" aria-label={t.adminAccountsPagination}>

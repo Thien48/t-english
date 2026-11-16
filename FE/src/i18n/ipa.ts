@@ -1,5 +1,5 @@
 import type { Locale } from "./messages";
-import type { IpaQuizQuestion } from "@/features/ipa/quiz";
+import { targetPhoneme, type IpaQuizQuestion } from "@/features/ipa/quiz";
 
 // Vietnamese source phrases also serve as keys for catalog teaching content.
 const translations: Record<string, readonly [string, string]> = {
@@ -223,6 +223,16 @@ const translations: Record<string, readonly [string, string]> = {
   "{word} {transcription} chứa âm {sound}. Ba từ còn lại không chứa âm này theo phiên âm dùng trong bài.": ["{word} {transcription} contains {sound}. The other three words do not, according to the transcriptions used here.", "{word} {transcription} contiene {sound}. Las otras tres palabras no lo contienen según estas transcripciones."],
   "{word} {transcription} không chứa âm {sound}. Ba từ còn lại đều chứa âm này theo phiên âm dùng trong bài.": ["{word} {transcription} does not contain {sound}. The other three words do, according to the transcriptions used here.", "{word} {transcription} no contiene {sound}. Las otras tres palabras sí lo contienen según estas transcripciones."],
   "{word} {transcription} chứa âm {contrast}, không phải {sound}. Ba từ còn lại đều chứa {sound}.": ["{word} {transcription} contains {contrast}, not {sound}. The other three words contain {sound}.", "{word} {transcription} contiene {contrast}, no {sound}. Las otras tres palabras contienen {sound}."],
+  "Độ khó": ["Difficulty", "Dificultad"],
+  "Cơ bản": ["Basic", "Básico"],
+  "Nâng cao": ["Advanced", "Avanzado"],
+  "Từ quen thuộc, đáp án thường lộ qua chính tả.": ["Familiar words; spelling often hints at the answer.", "Palabras conocidas; la ortografía suele dar pistas."],
+  "Cặp từ gần âm và chính tả đánh lừa: phải nghe kỹ, không đoán theo chữ.": ["Near-identical words and misleading spellings: listen closely instead of reading the letters.", "Palabras casi idénticas y ortografía engañosa: escucha con atención en lugar de fiarte de las letras."],
+  "Bạn nghe thấy từ nào? Các lựa chọn đọc gần giống nhau; chú ý âm {sound}.": ["Which word do you hear? The options sound almost the same; focus on {sound}.", "¿Qué palabra oyes? Las opciones suenan casi igual; atención a {sound}."],
+  "Bạn nghe thấy từ nào? Chú ý phân biệt {sound} và {contrast}.": ["Which word do you hear? Tell {sound} apart from {contrast}.", "¿Qué palabra oyes? Distingue {sound} de {contrast}."],
+  "Từ được phát là {word} {transcription}; từ này có âm {sound}.": ["The word you heard is {word} {transcription}; it has {sound}.", "La palabra que oíste es {word} {transcription}; tiene {sound}."],
+  "Từ được phát là {word} {transcription}; từ này không có âm {sound}.": ["The word you heard is {word} {transcription}; it does not have {sound}.", "La palabra que oíste es {word} {transcription}; no tiene {sound}."],
+  "Dễ nhầm với {near} {nearTranscription}.": ["Easy to confuse with {near} {nearTranscription}.", "Se confunde fácilmente con {near} {nearTranscription}."],
 };
 
 const japaneseTranslations: Record<string, string> = {
@@ -248,6 +258,14 @@ const japaneseTranslations: Record<string, string> = {
   "Ba từ chứa âm {sound}. Từ nào không chứa âm này?": "3つの単語に{sound}が含まれています。含まれていない単語はどれですか？",
   "Bạn nghe thấy từ nào? Nghe từ có âm {sound}.": "どの単語が聞こえましたか？{sound}の音に注目してください。",
   "Ba trong bốn từ chứa âm {sound}. Hãy chọn từ khác biệt.": "4つの単語のうち3つに{sound}が含まれます。異なる単語を選んでください。",
+  "Độ khó": "難易度", "Cơ bản": "基本", "Nâng cao": "上級",
+  "Từ quen thuộc, đáp án thường lộ qua chính tả.": "身近な単語。つづりが答えのヒントになることがあります。",
+  "Cặp từ gần âm và chính tả đánh lừa: phải nghe kỹ, không đoán theo chữ.": "発音がよく似た単語と紛らわしいつづり。文字ではなく音をよく聞きましょう。",
+  "Bạn nghe thấy từ nào? Các lựa chọn đọc gần giống nhau; chú ý âm {sound}.": "どの単語が聞こえましたか？選択肢の発音はよく似ています。{sound}に注目してください。",
+  "Bạn nghe thấy từ nào? Chú ý phân biệt {sound} và {contrast}.": "どの単語が聞こえましたか？{sound}と{contrast}を聞き分けましょう。",
+  "Từ được phát là {word} {transcription}; từ này có âm {sound}.": "聞こえた単語は{word} {transcription}で、{sound}を含みます。",
+  "Từ được phát là {word} {transcription}; từ này không có âm {sound}.": "聞こえた単語は{word} {transcription}で、{sound}を含みません。",
+  "Dễ nhầm với {near} {nearTranscription}.": "{near} {nearTranscription}と間違えやすい単語です。",
 };
 
 export function ipaText(locale: Locale, message: string, values: Record<string, string | number> = {}) {
@@ -256,10 +274,20 @@ export function ipaText(locale: Locale, message: string, values: Record<string, 
 }
 
 export function quizPrompt(locale: Locale, question: IpaQuizQuestion) {
+  if (question.difficulty === "advanced" && question.type === "sound-identification") return question.contrastSymbol
+    ? ipaText(locale, "Bạn nghe thấy từ nào? Chú ý phân biệt {sound} và {contrast}.", { sound: question.symbol, contrast: question.contrastSymbol })
+    : ipaText(locale, "Bạn nghe thấy từ nào? Các lựa chọn đọc gần giống nhau; chú ý âm {sound}.", { sound: question.symbol });
   return ipaText(locale, question.type === "sound-identification" ? "Bạn nghe thấy từ nào? Nghe từ có âm {sound}." : "Ba trong bốn từ chứa âm {sound}. Hãy chọn từ khác biệt.", { sound: question.symbol });
 }
 
 export function quizExplanation(locale: Locale, question: IpaQuizQuestion) {
+  if (question.difficulty === "advanced" && question.type === "sound-identification") {
+    // The played word may sit on either side of the contrast, so state which side it is on.
+    const hasSound = question.options.find(option => option.word === question.answerWord)?.phonemes.includes(targetPhoneme(question.symbol)) ?? false;
+    const main = ipaText(locale, hasSound ? "Từ được phát là {word} {transcription}; từ này có âm {sound}." : "Từ được phát là {word} {transcription}; từ này không có âm {sound}.",
+      { word: question.answerWord, transcription: question.answerSymbol, sound: question.symbol });
+    return question.confusable ? `${main} ${ipaText(locale, "Dễ nhầm với {near} {nearTranscription}.", { near: question.confusable.word, nearTranscription: question.confusable.transcription })}` : main;
+  }
   const message = question.contrastSymbol
     ? question.type === "sound-identification"
       ? "Từ được phát là {word} {transcription}; từ này chứa âm {sound}, không phải {contrast}."

@@ -1,9 +1,11 @@
 "use client";
 
+import { BusyIcon } from "@/components/busy-icon";
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, Bookmark, BookOpen, Check, ChevronRight, Mic2, Search, Volume2, X } from "lucide-react";
+import { useMediaQuery } from "@/components/use-compact-layout";
 import { useLocale } from "@/i18n/locale-provider";
 import { floatingDictionaryCopy } from "@/i18n/floating-dictionary";
 import { endingPronunciationCopy } from "@/i18n/ending-pronunciation";
@@ -24,18 +26,23 @@ export function FloatingDictionary() {
   const [saved, setSaved] = useState(false); const [saving, setSaving] = useState(false); const [saveError, setSaveError] = useState(false);
   const [endingTerm, setEndingTerm] = useState(""); const [endingInvalid, setEndingInvalid] = useState(false); const [analysis, setAnalysis] = useState<EndingAnalysis>();
   const [scrolledDown, setScrolledDown] = useState(false);
+  // Phones: the launcher waits as a small tab on the right edge; one tap slides it out, a second opens the panel,
+  // so a stray tap near page-end buttons never opens the dictionary by accident.
+  const phone = useMediaQuery("(max-width: 560px)"); const [peek, setPeek] = useState(false); const tab = useRef<HTMLButtonElement>(null); const focusTab = useRef(false);
   useEffect(() => {
     let previous = window.scrollY;
     const onScroll = () => {
       const current = window.scrollY;
       if (Math.abs(current - previous) < 8) return;
       setScrolledDown(current > previous && current > 100);
+      setPeek(false);
       previous = current;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  useEffect(() => { if (!open && restoreFocus.current) { restoreFocus.current = false; launcher.current?.focus(); } }, [open]);
+  useEffect(() => { if (!open && restoreFocus.current) { restoreFocus.current = false; (launcher.current ?? tab.current)?.focus(); } }, [open]);
+  useEffect(() => { if (peek) launcher.current?.focus(); else if (focusTab.current) { focusTab.current = false; tab.current?.focus(); } }, [peek]);
   useEffect(() => {
     if (!open) return;
     const element = dialog.current;
@@ -46,7 +53,8 @@ export function FloatingDictionary() {
   }, [open]);
   useEffect(() => { if (open) (mode === "menu" ? firstMenu : mode === "dictionary" ? input : endingInput).current?.focus(); }, [open, mode]);
   function openPanel() { setOpen(true); setMode("menu"); }
-  function closePanel() { speech.stop(); restoreFocus.current = true; setOpen(false); setMode("menu"); }
+  function closePanel() { speech.stop(); restoreFocus.current = true; setPeek(false); setOpen(false); setMode("menu"); }
+  function tuck() { focusTab.current = true; setPeek(false); }
   function chooseMode(next: Exclude<Mode, "menu">) { speech.stop(); setMode(next); }
   function back() { speech.stop(); setMode("menu"); }
   async function search() {
@@ -68,8 +76,14 @@ export function FloatingDictionary() {
   const meaning = entry ? (locale === "vi" ? entry.meaningVi : locale === "es" ? entry.meaningEs : entry.meaningEn) : "";
   const header = mode === "menu" ? { title: e.menuTitle, hint: e.menuHint } : mode === "dictionary" ? { title: t.title, hint: t.hint } : { title: e.title, hint: e.hint };
   return <>
-    <aside className={`${styles.widget} ${scrolledDown ? styles.compact : ""}`} aria-label={t.title} lang={locale}>
-      {!open ? <button ref={launcher} className={`${styles.launcher} brand-action`} type="button" aria-label={t.open} onClick={openPanel}><BookOpen aria-hidden="true" /><span>{t.title}</span></button> : <dialog ref={dialog} className={styles.panel} data-floating-dictionary-panel aria-modal="true" aria-labelledby={titleId} onCancel={event => { event.preventDefault(); closePanel(); }} onClick={event => {
+    {/* A launcher the learner just slid out must stay visible even if the page was already scrolled down. */}
+    <aside className={`${styles.widget} ${scrolledDown && !peek ? styles.compact : ""} ${phone && !open ? styles.edge : ""}`} aria-label={t.title} lang={locale}>
+      {!open ? phone && !peek
+        ? <button ref={tab} className={`${styles.edgeTab} brand-action`} type="button" aria-label={t.reveal} aria-expanded={false} onClick={() => setPeek(true)}><BookOpen aria-hidden="true" /></button>
+        : <div className={styles.peek} onKeyDown={event => { if (phone && event.key === "Escape") { event.preventDefault(); tuck(); } }}>
+          <button ref={launcher} className={`${styles.launcher} brand-action`} type="button" aria-label={t.open} onClick={openPanel}><BookOpen aria-hidden="true" /><span>{t.title}</span></button>
+          {phone && <button ref={tab} className={styles.tuck} type="button" aria-label={t.tuck} aria-expanded onClick={tuck}><ChevronRight aria-hidden="true" /></button>}
+        </div> : <dialog ref={dialog} className={styles.panel} data-floating-dictionary-panel aria-modal="true" aria-labelledby={titleId} onCancel={event => { event.preventDefault(); closePanel(); }} onClick={event => {
         if (event.target !== event.currentTarget) return;
         const bounds = event.currentTarget.getBoundingClientRect();
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closePanel();
@@ -80,7 +94,7 @@ export function FloatingDictionary() {
           <button type="button" aria-label={e.endings} onClick={() => chooseMode("endings")}><span><Mic2 aria-hidden="true" /></span><span><strong>{e.endings}</strong><small>{e.endingsHint}</small></span><ChevronRight aria-hidden="true" /></button>
         </div>}
         {mode === "dictionary" && <>
-          <form onSubmit={event => { event.preventDefault(); void search(); }}><label htmlFor="floating-dictionary-term">{t.label}</label><div><input ref={input} id="floating-dictionary-term" value={term} maxLength={80} autoComplete="off" placeholder={t.placeholder} onChange={event => { setTerm(event.target.value); setInvalid(false); }} /><button type="submit" aria-label={t.search} disabled={state === "loading"}><Search aria-hidden="true" /><span>{t.search}</span></button></div>{invalid && <p role="alert">{t.invalid}</p>}</form>
+          <form onSubmit={event => { event.preventDefault(); void search(); }}><label htmlFor="floating-dictionary-term">{t.label}</label><div><input ref={input} id="floating-dictionary-term" value={term} maxLength={80} autoComplete="off" placeholder={t.placeholder} onChange={event => { setTerm(event.target.value); setInvalid(false); }} /><button type="submit" aria-label={t.search} disabled={state === "loading"} aria-busy={state === "loading"}><BusyIcon busy={state === "loading"} size={20}><Search aria-hidden="true" /></BusyIcon><span>{t.search}</span></button></div>{invalid && <p role="alert">{t.invalid}</p>}</form>
           <div className={styles.result} aria-live="polite">
             {state === "empty" && <p className={styles.muted}>{t.empty}</p>}{state === "loading" && <p role="status">{t.loading}</p>}
             {(["notFound", "rate", "unavailable"] as State[]).includes(state) && <div role="alert"><p>{t[state as "notFound" | "rate" | "unavailable"]}</p><button type="button" onClick={() => void search()}>{t.retry}</button></div>}
@@ -90,7 +104,7 @@ export function FloatingDictionary() {
               <div className={styles.word}><div><h2 lang="en">{entry.term}</h2><p>{entry.ipa || t.noIpa}</p></div><button type="button" aria-label={speech.playingWord ? t.playing : t.hear} disabled={!!speech.playingWord} onClick={() => speech.speak(entry.term)}><Volume2 aria-hidden="true" /></button></div>
               <section><strong>{t.meaning}</strong><p>{meaning || entry.meaningEn || t.noMeaning}</p></section>
               <section><strong>{t.example}</strong>{entry.example ? <><p lang="en">{entry.example}</p><details><summary>{t.exampleMeaning}</summary><p>{locale === "en" ? entry.meaningEn : entry.exampleTranslation || t.translationMissing}</p></details></> : <p className={styles.muted}>{t.noExample}</p>}</section>
-              {canSave && <div className={styles.actions}><button type="button" disabled={saved || saving} onClick={() => void save()}>{saved ? <Check aria-hidden="true" /> : <Bookmark aria-hidden="true" />}{saving ? t.saving : saved ? t.saved : t.save}</button><Link href="/home/vocabulary">{t.notebook}</Link></div>}
+              {canSave && <div className={styles.actions}><button type="button" disabled={saved || saving} aria-busy={saving} onClick={() => void save()}><BusyIcon busy={saving}>{saved ? <Check aria-hidden="true" /> : <Bookmark aria-hidden="true" />}</BusyIcon>{saving ? t.saving : saved ? t.saved : t.save}</button><Link href="/home/vocabulary">{t.notebook}</Link></div>}
               {saveError && <p role="alert">{t.saveError}</p>}{entry.partial && <p className={styles.muted}>{t.partial}</p>}
             </>}
           </div><p className={styles.privacy}>{t.privacy}</p>

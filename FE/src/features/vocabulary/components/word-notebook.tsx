@@ -1,4 +1,5 @@
 "use client";
+import { BusyIcon } from "@/components/busy-icon";
 import { AppCard } from "@/components/app-card";
 import { AppSelect } from "@/components/app-select";
 import { useEffect, useRef, useState } from "react";
@@ -63,12 +64,12 @@ export function WordNotebook() {
           <h3 lang="en">{item.term}</h3>
           <div className={styles.cardActions}>
             <button type="button" aria-label={t.play} title={t.play} disabled={speech.playingWord === item.term} onClick={() => speech.speak(item.term)}><Volume2 size={18} aria-hidden="true" /></button>
-            <button type="button" aria-label={busy === item.id ? t.removing : t.remove} title={t.remove} disabled={!!busy} onClick={() => void remove(item.id, item.term)}><Trash2 size={18} aria-hidden="true" /></button>
+            <button type="button" aria-label={busy === item.id ? t.removing : t.remove} title={t.remove} disabled={!!busy} aria-busy={busy === item.id} onClick={() => void remove(item.id, item.term)}><BusyIcon busy={busy === item.id} size={18}><Trash2 size={18} aria-hidden="true" /></BusyIcon></button>
           </div>
         </div>
         <p className={styles.ipa}><span>{t.ipaLabel}:</span> {item.ipa || t.noIpa}</p>
         <dl><dt>{t.vietnameseMeaning}</dt><dd lang="vi">{item.meaningVi || t.noVietnameseMeaning}</dd></dl>
-        <WordDetails term={item.term} initiallyExpanded={item.id === visibleWords[0]?.id} primary={<dl className={styles.meanings}><dt>{t.vietnameseMeaning}</dt><dd lang="vi">{item.meaningVi || t.noVietnameseMeaning}</dd></dl>} actions={<div className={styles.sheetActions}><p>{item.ipa || t.noIpa}</p><button aria-label={t.play} type="button" disabled={speech.playingWord === item.term} onClick={() => speech.speak(item.term)}><Volume2 size={18} aria-hidden="true" /></button><button aria-label={t.remove} type="button" disabled={!!busy} onClick={() => void remove(item.id, item.term)}><Trash2 size={18} aria-hidden="true" /></button></div>}>
+        <WordDetails term={item.term} initiallyExpanded={item.id === visibleWords[0]?.id} primary={<dl className={styles.meanings}><dt>{t.vietnameseMeaning}</dt><dd lang="vi">{item.meaningVi || t.noVietnameseMeaning}</dd></dl>} actions={<div className={styles.sheetActions}><p>{item.ipa || t.noIpa}</p><button aria-label={t.play} type="button" disabled={speech.playingWord === item.term} onClick={() => speech.speak(item.term)}><Volume2 size={18} aria-hidden="true" /></button><button aria-label={t.remove} type="button" disabled={!!busy} aria-busy={busy === item.id} onClick={() => void remove(item.id, item.term)}><BusyIcon busy={busy === item.id} size={18}><Trash2 size={18} aria-hidden="true" /></BusyIcon></button></div>}>
         <dl className={styles.meanings}>
           <div><dt>{t.englishMeaning}</dt><dd lang="en">{item.meaningEn || t.noEnglishMeaning}</dd></div>
 

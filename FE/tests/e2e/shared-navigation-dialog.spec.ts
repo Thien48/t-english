@@ -1,5 +1,6 @@
 import { test, expect } from "./fixtures";
 import { floatingDictionaryCopy } from "@/i18n/floating-dictionary";
+import { revealDictionaryLauncher } from "./dictionary-launcher";
 import { endingPronunciationCopy } from "@/i18n/ending-pronunciation";
 
 for (const theme of ["light", "dark"]) for (const width of [375, 768, 1024, 1440]) {
@@ -14,7 +15,7 @@ for (const theme of ["light", "dark"]) for (const width of [375, 768, 1024, 1440
       await page.keyboard.press("Enter");
       await expect(page.locator("#learning-main")).toBeFocused();
       await expect(page.locator(`.learning-sidebar a[href="${base}/ipa"]`)).toHaveAttribute("aria-current", "page");
-      const launcher = page.getByRole("button", { name: floatingDictionaryCopy.vi.open });
+      const launcher = await revealDictionaryLauncher(page);
       await launcher.click();
       const dialog = page.getByRole("dialog");
       await expect(dialog).toBeVisible();
@@ -30,12 +31,12 @@ for (const theme of ["light", "dark"]) for (const width of [375, 768, 1024, 1440
       if (base === "/guest") await page.screenshot({ path: testInfo.outputPath(`dialog-${theme}-${width}.png`) });
       await page.keyboard.press("Escape");
       await expect(dialog).toHaveCount(0);
-      await expect(launcher).toBeFocused();
+      await expect(launcher.or(page.getByRole("button", { name: floatingDictionaryCopy.vi.reveal, exact: true }))).toBeFocused();
       expect(await page.evaluate(() => document.body.style.overflow)).toBe("");
-      await launcher.click();
+      await (await revealDictionaryLauncher(page)).click();
       await page.mouse.click(2, 2);
       await expect(dialog).toHaveCount(0);
-      await expect(launcher).toBeFocused();
+      await expect(launcher.or(page.getByRole("button", { name: floatingDictionaryCopy.vi.reveal, exact: true }))).toBeFocused();
     }
   });
 }

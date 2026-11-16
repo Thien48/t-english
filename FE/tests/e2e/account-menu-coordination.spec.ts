@@ -57,7 +57,7 @@ test("authenticated header stays compact and single-line at 320px", async ({ pag
   const brand = header.locator(".learning-logo strong");
   const settings = header.locator("[data-mobile-preferences-trigger]");
 
-  await expect(brand).toHaveText("T-English");
+  await expect(brand).toHaveText("Tiny Steps");
   await expect(settings).toBeVisible();
   for (const control of [header.locator(".learning-logo"), settings, header.locator(".icon-button"), header.locator(".profile-trigger"), header.locator(".mobile-menu-button")]) await expect(control).toBeInViewport();
   const brandBox = await brand.boundingBox();

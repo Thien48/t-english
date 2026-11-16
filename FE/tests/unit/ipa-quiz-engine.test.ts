@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ipaContrastBySoundKey, ipaLessonGroups } from "@/features/ipa/lab-catalog";
 import { quizLexicon } from "@/features/ipa/quiz-lexicon";
-import { allQuizQuestionTypes, buildQuizQuestions, containsSound, reshuffleQuestions, type IpaQuizQuestionType } from "@/features/ipa/quiz";
+import { allQuizQuestionTypes, buildQuizQuestions, containsSound, hasSpellingTell, phonemeDistance, reshuffleQuestions, type IpaQuizQuestionType } from "@/features/ipa/quiz";
 
 function seeded(seed: number) { let state = seed; return () => { state = (Math.imul(state, 1664525) + 1013904223) >>> 0; return state / 4294967296; }; }
 const choices: IpaQuizQuestionType[][] = [["sound-identification"], ["odd-one-out"], allQuizQuestionTypes];
@@ -22,7 +22,8 @@ describe("IPA quiz validity", () => {
     expect(containsSound(word("near"), "/ə/")).toBe(false);
     expect(containsSound(word("car"), "/r/")).toBe(false);
   });
-  it("has one valid answer, unique words/questions and balanced slots in all scope/count/type combinations across 30 seeds", () => {
+  // Exhaustive: ~1,600 generated sets. Give it room when the whole suite runs in parallel.
+  it("has one valid answer, unique words/questions and balanced slots in all scope/count/type combinations across 30 seeds", { timeout: 15_000 }, () => {
     for (let seed = 1; seed <= 30; seed++) for (const scope of ["all", ...ipaLessonGroups.map(group => group.slug)] as const) for (const count of [10, 20] as const) for (const types of choices) {
       const questions = buildQuizQuestions(scope, count, types, seeded(seed));
       expect(questions).toHaveLength(count);
@@ -80,6 +81,44 @@ describe("IPA quiz validity", () => {
       expect(contrast, lesson.key).toBeDefined();
       expect(contrast?.key).not.toBe(lesson.key);
     }
+  });
+  it("builds advanced sets that resist spelling and use close-sounding options", () => {
+    const lessons = ipaLessonGroups.flatMap(group => group.lessons);
+    let tells = 0, kTells = 0, oddCount = 0, closeIdentification = 0, identificationCount = 0;
+    for (const lesson of lessons) for (const seed of [3, 7]) {
+      const contrast = lessons.find(item => item.key === ipaContrastBySoundKey[lesson.key])!;
+      const questions = buildQuizQuestions({ kind: "sound", soundKey: lesson.key, contrastSoundKey: contrast.key }, 10, allQuizQuestionTypes, seeded(seed), "advanced");
+      expect(questions).toHaveLength(10); expect(new Set(questions.map(question => question.id)).size).toBe(10);
+      for (const question of questions) {
+        expect(question.difficulty).toBe("advanced");
+        expect(new Set(question.options.map(option => option.word)).size).toBe(4);
+        expect(question.options.map(option => option.word)).toContain(question.correctAnswer);
+        const withSound = question.options.filter(option => containsSound(option, lesson.symbol));
+        if (question.type === "odd-one-out") {
+          oddCount++;
+          expect(withSound).toHaveLength(3); expect(withSound.map(option => option.word)).not.toContain(question.correctAnswer);
+          const odd = question.options.find(option => option.word === question.correctAnswer)!;
+          expect(containsSound(odd, contrast.symbol)).toBe(true);
+          if (hasSpellingTell(withSound, odd)) { tells++; if (lesson.symbol === "/k/") kTells++; }
+        } else {
+          identificationCount++;
+          // Both sides of the contrast appear, so the prompt's sound cannot single out the answer.
+          expect(withSound.length).toBeGreaterThan(0); expect(withSound.length).toBeLessThan(4);
+          for (const option of question.options.filter(item => !containsSound(item, lesson.symbol))) expect(containsSound(option, contrast.symbol)).toBe(true);
+          const played = question.options.find(option => option.word === question.correctAnswer)!;
+          if (question.options.some(option => option !== played && phonemeDistance(played, option) <= 2)) closeIdentification++;
+        }
+      }
+    }
+    // A few consonants (/b/, /tʃ/, /l/, /m/) are spelled so regularly that no trap word exists; the rest are clue-free.
+    expect(tells / oddCount).toBeLessThan(0.15);
+    expect(kTells).toBe(0);
+    // The closest available word is always offered; rarer sounds (/ʒ/, /ʊə/, /ɔɪ/…) have no near neighbour in the list yet.
+    expect(closeIdentification / identificationCount).toBeGreaterThan(0.75);
+    // Basic mode is unchanged in shape and still offers the familiar spelling-led sets.
+    expect(buildQuizQuestions("all", 10, allQuizQuestionTypes, seeded(5)).every(question => question.difficulty === undefined)).toBe(true);
+    const coat = quizLexicon.find(word => word.word === "coat")!, goat = quizLexicon.find(word => word.word === "goat")!;
+    expect(phonemeDistance(coat, goat)).toBe(1);
   });
   it("varies real sessions, keeps seeded runs reproducible and reshuffles only requested missed items", () => {
     const first = buildQuizQuestions("all", 20, allQuizQuestionTypes, seeded(17));

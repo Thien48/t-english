@@ -7,7 +7,7 @@ import { useIpaText } from "@/i18n/use-ipa-text";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, Check, LogOut, RotateCcw, Target, Volume2, X } from "lucide-react";
 import { ipaLessonGroups, type IpaGroupSlug, type IpaLesson } from "../lab-catalog";
-import { allQuizQuestionTypes, buildQuizQuestions, reshuffleQuestions, targetPhoneme, type IpaQuizAnswer, type IpaQuizOption, type IpaQuizQuestion, type IpaQuizQuestionType, type IpaQuizScope } from "../quiz";
+import { allQuizQuestionTypes, buildQuizQuestions, reshuffleQuestions, targetPhoneme, type IpaQuizAnswer, type IpaQuizDifficulty, type IpaQuizOption, type IpaQuizQuestion, type IpaQuizQuestionType, type IpaQuizScope } from "../quiz";
 import { useQuizSpeech } from "../use-quiz-speech";
 import { IpaGuideModal } from "./ipa-guide-modal";
 import { useLocale } from "@/i18n/locale-provider";
@@ -37,10 +37,11 @@ export function IpaQuiz({ scope, returnGroup, onExit }: { scope: IpaQuizScope; r
   const scopedContrast = typeof scope === "object" ? quizLessons.find(lesson => lesson.key === scope.contrastSoundKey) : undefined;
   const [questionCount, setQuestionCount] = useState<10 | 20>(10);
   const [questionTypes, setQuestionTypes] = useState<IpaQuizQuestionType[]>(allQuizQuestionTypes);
+  const [difficulty, setDifficulty] = useState<IpaQuizDifficulty>("basic");
   const [session, setSession] = useState<{ questions: IpaQuizQuestion[]; round: number; missed: boolean } | null>(null);
 
   function newSet() {
-    const questions = buildQuizQuestions(scope, questionCount, questionTypes);
+    const questions = buildQuizQuestions(scope, questionCount, questionTypes, Math.random, difficulty);
     setSession(current => ({ questions, round: (current?.round ?? 0) + 1, missed: false }));
   }
   function reviewMissed(questions: IpaQuizQuestion[]) {
@@ -58,6 +59,9 @@ export function IpaQuiz({ scope, returnGroup, onExit }: { scope: IpaQuizScope; r
       <fieldset className="ipa-quiz-types"><legend>{text("Loại câu hỏi")}</legend>
         <label><input type="checkbox" checked={questionTypes.includes("sound-identification")} onChange={() => toggleType("sound-identification")} /><span><strong>{text("Nghe và nhận diện")}</strong><small>{text("Nghe một từ, rồi chọn đáp án đúng.")}</small></span></label>
         <label><input type="checkbox" checked={questionTypes.includes("odd-one-out")} onChange={() => toggleType("odd-one-out")} /><span><strong>Odd One Out</strong><small>{text("Ba từ chứa âm được hỏi, chọn từ không chứa âm đó.")}</small></span></label>
+      </fieldset>
+      <fieldset className="ipa-quiz-types"><legend>{text("Độ khó")}</legend>
+        {(["basic", "advanced"] as const).map(value => <label key={value}><input type="radio" name="quiz-difficulty" checked={difficulty === value} onChange={() => setDifficulty(value)} /><span><strong>{text(value === "basic" ? "Cơ bản" : "Nâng cao")}</strong><small>{text(value === "basic" ? "Từ quen thuộc, đáp án thường lộ qua chính tả." : "Cặp từ gần âm và chính tả đánh lừa: phải nghe kỹ, không đoán theo chữ.")}</small></span></label>)}
       </fieldset>
       <fieldset className="ipa-quiz-count"><legend>{text("Số câu hỏi")}</legend>{([10, 20] as const).map(count => <label key={count}><input type="radio" name="question-count" checked={questionCount === count} onChange={() => setQuestionCount(count)} />{count}</label>)}</fieldset>
       <button className="ipa-quiz-start" type="button" disabled={!questionTypes.length} onClick={newSet}>{text("Bắt đầu")}</button>
@@ -113,7 +117,7 @@ function QuizSession({ questions, missed, onExit, onNewSet, onReview }: {
     speech.stop();
     setGuide(lessonForOption(option, question.symbol));
   }
-  const typeLabel = question.type === "sound-identification" ? text("Nghe và nhận diện") : "Odd One Out";
+  const typeLabel = `${question.type === "sound-identification" ? text("Nghe và nhận diện") : "Odd One Out"}${question.difficulty === "advanced" ? ` · ${text("Nâng cao")}` : ""}`;
   const nextLabel = currentIndex === questions.length - 1 && answered === questions.length ? text("Xem kết quả") : text("Câu sau");
   const cardState = checked ? response?.correct ? styles.questionCorrect : styles.questionWrong : "";
 

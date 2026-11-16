@@ -1,0 +1,2 @@
+.spin{flex-shrink:0}
+@media (prefers-reduced-motion: no-preference){.spin{animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}

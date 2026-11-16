@@ -1,5 +1,6 @@
 "use client";
 
+import { BusyIcon } from "@/components/busy-icon";
 import { useState } from "react";
 import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -22,7 +23,7 @@ export function LogoutButton() {
       router.replace("/login"); router.refresh();
     } catch { setFailed(true); setBusy(false); }
   }
-  return <div><button className="secondary-button logout-button" type="button" onClick={logout} disabled={busy}>
-    <LogOut size={16} aria-hidden="true" />{busy ? t.signingOut : t.signOut}
+  return <div><button className="secondary-button logout-button" type="button" onClick={logout} disabled={busy} aria-busy={busy}>
+    <BusyIcon busy={busy} size={16}><LogOut size={16} aria-hidden="true" /></BusyIcon>{busy ? t.signingOut : t.signOut}
   </button>{failed && <p className="logout-error" role="alert">{t.logoutFailed}</p>}</div>;
 }

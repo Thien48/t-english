@@ -1,5 +1,6 @@
 "use client";
 
+import { BusyIcon } from "@/components/busy-icon";
 import { apiWrite } from "@/lib/api-client";
 import { AppSelect } from "@/components/app-select";
 import { useEffect, useState, type FormEvent } from "react";
@@ -109,7 +110,7 @@ export function ProfileForm({ profile, deletionReauthComplete = false }: {
           autoComplete="off" placeholder="Asia/Ho_Chi_Minh" />
       </label>
       <p className="profile-hint">{t.profileTimezoneHint}</p>
-      <button className="primary-button" type="submit" disabled={busy}>{busy ? t.profileSaving : t.profileSave}</button>
+      <button className="primary-button" type="submit" disabled={busy} aria-busy={busy}><BusyIcon busy={busy} size={16} />{busy ? t.profileSaving : t.profileSave}</button>
       {saved && <p role="status">{t.profileSaved}</p>}
       {failed && <p role="alert">{t.profileSaveFailed}</p>}
     </form> : <p className="profile-hint">{t.profileReadOnly}</p>}
@@ -121,9 +122,9 @@ export function ProfileForm({ profile, deletionReauthComplete = false }: {
         <label className="profile-deletion-agreement"><input type="checkbox" checked={deletionAgreed}
           onChange={event => setDeletionAgreed(event.target.checked)} />{t.profileDeletionAgreement}</label>
         <button className="profile-deletion-button" type="button" disabled={!deletionAgreed || deletionBusy}
-          onClick={confirmDeletion}>{deletionBusy ? t.profileDeletionWorking : t.profileDeletionConfirm}</button>
+          aria-busy={deletionBusy} onClick={confirmDeletion}><BusyIcon busy={deletionBusy} size={16} />{deletionBusy ? t.profileDeletionWorking : t.profileDeletionConfirm}</button>
       </> : <button className="profile-deletion-button" type="button" disabled={deletionBusy}
-        onClick={beginDeletion}>{deletionBusy ? t.profileDeletionWorking : t.profileDeletionStart}</button>}
+        aria-busy={deletionBusy} onClick={beginDeletion}><BusyIcon busy={deletionBusy} size={16} />{deletionBusy ? t.profileDeletionWorking : t.profileDeletionStart}</button>}
       {deletionFailed && <p role="alert">{t.profileDeletionError}</p>}
     </section>}
     </>}

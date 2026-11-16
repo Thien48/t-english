@@ -1,5 +1,6 @@
 import { selectOption } from "./select-option";
 import { test, expect } from "./fixtures";
+import { showSection } from "./listening-sections";
 import AxeBuilder from "@axe-core/playwright";
 import { listeningCopy } from "@/i18n/listening";
 import { listeningAudioCopy } from "@/i18n/listening-audio";
@@ -26,7 +27,7 @@ for (const locale of ["vi", "en", "es"] as const) test(`real recording and volat
  expect(await audio.evaluate((a:HTMLAudioElement)=>a.currentTime)).toBeGreaterThan(.1);
  await page.getByText(t.transcript,{exact:true}).click(); await expect(page.getByText(lesson.audio.transcript[0].text,{exact:true})).toBeVisible();
  await page.getByText(locale==="en"?t.summary:t.translation,{exact:true}).click(); await expect(page.getByText(lesson.support[locale],{exact:true})).toBeVisible();
- await expect(page.getByRole("radio")).toHaveCount(15); await expect(page.getByRole("textbox")).toHaveCount(5);
+ await showSection(page,"gap"); await expect(page.getByRole("textbox")).toHaveCount(5); await showSection(page,"quiz"); await expect(page.getByRole("radio")).toHaveCount(15);
  for(const [i,q] of lesson.questions.entries()) await page.getByRole("group",{name:`${i+1}. ${q.prompt}`,exact:true}).getByRole("radio",{name:q.options[q.correctIndex],exact:true}).check();
  await page.getByRole("button",{name:t.check,exact:true}).click(); await expect(page.getByRole("heading",{name:`${t.result}: 5/5`,exact:true})).toBeFocused();
  expect((await new AxeBuilder({page}).include('section[aria-labelledby="listening-lesson-title"]').withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze()).violations).toEqual([]);
@@ -44,5 +45,5 @@ test("failed audio leaves transcript and questions usable in guest mode",async({
  await page.getByRole("button",{name:"Phát bài nghe",exact:true}).click();
  await expect(page.locator('section[aria-labelledby="listening-lesson-title"]').getByRole("alert").first()).toContainText("Không phát được");
  await page.getByText("Xem transcript tiếng Anh",{exact:true}).click();await expect(page.getByText(listeningLessons[0].audio.transcript[0].text,{exact:true})).toBeVisible();
- await page.getByRole("radio",{name:"Grapes",exact:true}).check();
+ await showSection(page,"quiz"); await page.getByRole("radio",{name:"Grapes",exact:true}).check();
 });

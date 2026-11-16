@@ -1,5 +1,6 @@
 import type { Locale } from "./messages";
 const en = {
+  exampleHint: "Tap the sentence to see what it means.", exampleMeaning: "Sentence meaning", machineNote: "Machine translation; it may be imprecise.", translate: "Translate", closeTip: "Close", guestTranslate: "Sign in to translate words outside the lesson vocabulary.",
   previousMeaning: "Your previously saved meaning is retained. Remove and save again to replace it.",
   hint: "Tap a highlighted word, or select a word or short phrase in the passage and choose Look up.", lookup: "Look up", input: "English word or short phrase", selection: "Selected text", invalid: "Use 1–5 English words, up to 80 characters.",
   close: "Close word lookup", title: "Word lookup", loading: "Looking up this word…", notFound: "No entry was found. Try another word or spelling.", unavailable: "Online lookup is unavailable or its quota has been reached. Try again later; highlighted lesson words remain available.",
@@ -12,6 +13,7 @@ type Copy = { [K in keyof typeof en]: string };
 export const readingWordCopy: Record<Locale, Copy> = {
   en,
   vi: {
+    exampleHint: "Nhấn vào câu để xem nghĩa.", exampleMeaning: "Nghĩa của câu", machineNote: "Bản dịch máy, có thể chưa chính xác.", translate: "Dịch", closeTip: "Đóng", guestTranslate: "Đăng nhập để dịch từ ngoài danh sách từ vựng của bài.",
     previousMeaning: "Giữ nghĩa bạn đã lưu trước đó. Bỏ lưu rồi lưu lại nếu muốn thay nghĩa.",
     hint: "Nhấn từ được đánh dấu, hoặc bôi chọn từ/cụm ngắn trong bài rồi nhấn Tra từ.", lookup: "Tra từ", input: "Từ hoặc cụm ngắn tiếng Anh", selection: "Đã chọn", invalid: "Dùng 1–5 từ tiếng Anh, tối đa 80 ký tự.",
     close: "Đóng tra từ", title: "Tra từ", loading: "Đang tra từ…", notFound: "Chưa tìm thấy từ này. Thử từ khác hoặc kiểm tra cách viết.", unavailable: "Dịch vụ tra trực tuyến đang không khả dụng hoặc đã hết hạn mức. Thử lại sau; từ được đánh dấu trong bài vẫn tra được.",
@@ -21,6 +23,7 @@ export const readingWordCopy: Record<Locale, Copy> = {
     notebook: "Từ đã lưu khi đọc", notebookHint: "Nghĩa đã chọn được đồng bộ theo tài khoản, tách riêng với kho từ vựng dùng chung.", empty: "Bạn chưa lưu từ khi đọc. Vào Reading và nhấn từ được đánh dấu để bắt đầu.", more: "Tải thêm từ", reading: "Đến Reading", englishFallback: "Nghĩa ở ngôn ngữ khác (chưa có bản dịch)",
   },
   es: {
+    exampleHint: "Toca la frase para ver qué significa.", exampleMeaning: "Significado de la frase", machineNote: "Traducción automática; puede no ser exacta.", translate: "Traducir", closeTip: "Cerrar", guestTranslate: "Inicia sesión para traducir palabras fuera del vocabulario de la lección.",
     previousMeaning: "Se conserva el significado guardado antes. Quítalo y guárdalo de nuevo para cambiarlo.",
     hint: "Pulsa una palabra destacada o selecciona una palabra o frase breve del texto y elige Consultar.", lookup: "Consultar", input: "Palabra o frase breve en inglés", selection: "Texto seleccionado", invalid: "Usa entre 1 y 5 palabras inglesas, hasta 80 caracteres.",
     close: "Cerrar consulta", title: "Consultar palabra", loading: "Consultando la palabra…", notFound: "No se encontró la palabra. Prueba otra o revisa la ortografía.", unavailable: "La consulta no está disponible o se agotó la cuota. Reintenta más tarde; las palabras destacadas siguen disponibles.",
@@ -30,6 +33,7 @@ export const readingWordCopy: Record<Locale, Copy> = {
     notebook: "Palabras de tus lecturas", notebookHint: "Los significados guardados se sincronizan con tu cuenta y están separados del catálogo compartido.", empty: "Aún no has guardado palabras de lectura. Abre Reading y pulsa una palabra destacada.", more: "Cargar más palabras", reading: "Ir a Reading", englishFallback: "Significado en otro idioma (sin traducción)",
   },
   ja: {
+    exampleHint: "文をタップすると意味が表示されます。", exampleMeaning: "文の意味", machineNote: "機械翻訳のため、不正確な場合があります。", translate: "翻訳", closeTip: "閉じる", guestTranslate: "レッスンの語彙以外を翻訳するにはサインインしてください。",
     previousMeaning: "以前保存した意味は保持されます。変更するには削除してから保存し直してください。",
     hint: "強調表示された単語をタップするか、本文の単語や短い語句を選択して「検索」を押してください。", lookup: "検索", input: "英単語または短い語句", selection: "選択した語句", invalid: "英語を1〜5語、最大80文字で入力してください。",
     close: "単語検索を閉じる", title: "単語検索", loading: "単語を検索中…", notFound: "見つかりません。別の単語を試すかスペルを確認してください。", unavailable: "オンライン検索を利用できないか、利用上限に達しました。後でもう一度お試しください。本文中の強調語は引き続き検索できます。",

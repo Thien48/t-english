@@ -17,6 +17,7 @@ for (const locale of ["vi", "en", "es", "ja"] as const) for (const guest of [tru
     await expect(page).toHaveURL(new RegExp(`${base}/japanese$`)); await expect(page.locator("[data-kanji-select]")).toHaveCount(10);
     await expect(page.locator(".learning-sidebar a")).toHaveCount(1); await expect(page.locator(".learning-sidebar a")).toHaveAttribute("href", `${base}/japanese`);
     await expect(page.getByRole("button", { name: floatingDictionaryCopy[locale].open, exact: true })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: floatingDictionaryCopy[locale].reveal, exact: true })).toHaveCount(0);
     const selector = page.getByRole("combobox", { name: t.change, exact: true }); await expect(selector).toContainText(t.japanese);
     await selector.click(); await expect(page.locator('[data-app-select-content]')).toBeVisible();
     await page.keyboard.press("Escape"); await expect(selector).toHaveAttribute("aria-expanded", "false");

@@ -1,4 +1,5 @@
 import { test, expect } from "./fixtures";
+import { showSection } from "./listening-sections";
 import AxeBuilder from "@axe-core/playwright";
 import { additionalListeningLessons } from "@/features/listening/additional-lessons";
 import { listeningLessons } from "@/features/listening/catalog";
@@ -25,10 +26,10 @@ for(const lesson of additionalListeningLessons) for(const locale of ['vi','en','
  expect((await new AxeBuilder({page}).include('section[aria-labelledby="listening-preview-title"]').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()).violations).toEqual([]);
  await preview.screenshot({path:testInfo.outputPath('new-lesson-vocabulary.png')});await preview.getByRole('button',{name:v.next,exact:true}).click();
  const audio=page.locator('audio');await expect.poll(()=>audio.evaluate((x:HTMLAudioElement)=>x.duration)).toBeCloseTo(lesson.audio.duration,2);expect(await audio.evaluate((x:HTMLAudioElement)=>x.paused)).toBe(true);
- await expect(page.getByRole('radio')).toHaveCount(15);await expect(page.getByRole('textbox')).toHaveCount(5);
+ await showSection(page,'gap');await expect(page.getByRole('textbox')).toHaveCount(5);await showSection(page,'quiz');await expect(page.getByRole('radio')).toHaveCount(15);
  for(const [i,q] of lesson.questions.entries())await page.getByRole('group',{name:`${i+1}. ${q.prompt}`,exact:true}).getByRole('radio',{name:q.options[q.correctIndex],exact:true}).check();
  await page.getByRole('button',{name:l.check,exact:true}).click();await expect(page.getByRole('heading',{name:`${l.result}: 5/5`,exact:true})).toBeFocused();
- const gap=page.getByRole('region',{name:`${g.inlineTitle} · 5`,exact:true});
+ await showSection(page,'gap');const gap=page.getByRole('region',{name:`${g.inlineTitle} · 5`,exact:true});
  for(const [i,item] of gapFillExercises[lesson.id].entries()){
   await gap.getByRole('textbox').nth(i).fill(item.answer.toUpperCase());await gap.getByRole('button',{name:`${g.jump} ${i+6}`,exact:true}).click();
   const cue=lesson.audio.cues.find(c=>c.text===item.clip)!;await expect(page.locator('[data-source-start]')).toHaveAttribute('data-source-start',String(cue.start));
@@ -36,7 +37,7 @@ for(const lesson of additionalListeningLessons) for(const locale of ['vi','en','
  }
  const last=lesson.audio.cues[4];await audio.evaluate((x:HTMLAudioElement,end)=>{x.currentTime=end-.15;},last.end);await expect.poll(()=>audio.evaluate((x:HTMLAudioElement)=>x.paused)).toBe(true);
  await gap.getByRole('button',{name:g.checkAll,exact:true}).click();await expect(gap.getByRole('heading',{name:`${g.complete}: 5/5`,exact:true})).toBeFocused();
- await page.getByText(l.transcript,{exact:true}).click();const transcript=page.getByRole('group',{name:a.transcriptSegments,exact:true});await expect(transcript.getByRole('button')).toHaveCount(lesson.audio.transcript.length);
+ await showSection(page,'listen');await page.getByText(l.transcript,{exact:true}).click();const transcript=page.getByRole('group',{name:a.transcriptSegments,exact:true});await expect(transcript.getByRole('button')).toHaveCount(lesson.audio.transcript.length);
  await transcript.getByRole('button').nth(1).click();await expect(transcript.getByRole('button').nth(1)).toHaveAttribute('aria-current','true');
  expect((await new AxeBuilder({page}).include('section[aria-labelledby="listening-lesson-title"]').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()).violations).toEqual([]);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await transcript.screenshot({path:testInfo.outputPath('new-lesson-transcript.png')});

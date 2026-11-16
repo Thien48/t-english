@@ -3,7 +3,7 @@ import { Providers } from "@/components/providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "T-English · A little practice, every day",
+  title: "Tiny Steps · A little practice, every day",
   description: "Không gian học tiếng Anh: IPA Lab, nghe, đọc và nói.",
 };
 

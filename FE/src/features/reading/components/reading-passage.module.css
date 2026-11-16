@@ -1,3 +1,25 @@
 .hint{font-size: calc((13px) + var(--font-size-offset, 0px)) !important;line-height:1.7!important;color:var(--muted)}.selection button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--text);font-size: calc((13px) + var(--font-size-offset, 0px))}.text .word{display:inline;width:auto;max-width:100%;min-height:0;margin:0;padding:1px 3px;border:0;border-bottom:2px dotted var(--accent);border-radius:3px;background:var(--soft);color:var(--text);font:inherit;line-height:inherit;cursor:pointer;box-decoration-break:clone}.text p{white-space:normal}.text .word:hover{background:var(--line)}.word:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.selection{position:sticky;top:78px;z-index:3;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px;border:1px solid var(--accent);border-radius:10px;background:var(--surface);margin:12px 0;font-size: calc((13px) + var(--font-size-offset, 0px))}
 /* Keep inline vocabulary on the passage's text baseline. */
 .text .word{padding:0 .15em;border-bottom:1.5px dotted var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);line-height:inherit;-webkit-box-decoration-break:clone}
+
+.heading{display:flex;flex-direction:column;gap:2px;padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:650}
+
+/* Selection tooltip: anchored under the selected text instead of a bar above the passage. */
+.frame{position:relative}
+.tip{position:absolute;z-index:6;width:min(320px,100%);box-sizing:border-box;padding:10px 12px 12px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:12px;background:var(--surface);color:var(--text);box-shadow:0 12px 32px rgba(0,0,0,.18);font-size:calc(15px + var(--font-size-offset,0px));line-height:1.55}
+.tipHead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.tipHead p{margin:4px 0 0;overflow-wrap:anywhere}
+.tipLabel{color:var(--muted);font-size:calc(13px + var(--font-size-offset,0px))}
+.tipClose{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;margin:-8px -8px 0 0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted)}
+.tipResult{margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--soft)}.tipResult p{margin:0}.tipIpa{color:var(--muted)}
+.tipError{margin:6px 0 0;color:var(--text)}
+.tipActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tipActions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--text);font:inherit;font-size:calc(14px + var(--font-size-offset,0px));cursor:pointer}
+.tipActions .tipPrimary{background:var(--action);border-color:var(--action);color:var(--on-action)}
+.tipActions button:disabled{opacity:.7;cursor:progress}
+.tip button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* The passage card styles every button as full width and every p as body text; the tooltip opts out. */
+.tip p{margin:0;font-size:inherit;line-height:1.55}
+.tip .tipHead p{flex:1 1 auto;min-width:0;margin-top:4px;overflow-wrap:break-word}
+.tip .tipClose{width:44px;min-width:44px;flex:0 0 44px}
+.tip .tipActions button{width:auto;flex:1 1 auto}
+.tip .tipResult{margin-top:6px}.tip .tipResult p+p{margin-top:2px}

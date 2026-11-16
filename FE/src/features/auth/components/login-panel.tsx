@@ -16,7 +16,7 @@ export function LoginPanel({ error }: { error?: string }) {
       : error === "canceled" ? t.authCanceled
         : error === "persistence" ? t.authPersistence : error ? t.authFailed : null;
   return <main className="auth-page">
-    <div className="auth-top"><Link className="brand auth-brand" href="/"><span className="brand-mark">T</span><span>T-English</span></Link><Preferences /></div>
+    <div className="auth-top"><Link className="brand auth-brand" href="/"><span className="brand-mark">T</span><span>Tiny Steps</span></Link><Preferences /></div>
     <section className="auth-card" aria-labelledby="login-title">
       <span className="auth-icon"><ShieldCheck aria-hidden="true" /></span>
       <p className="eyebrow">{t.authEyebrow}</p>

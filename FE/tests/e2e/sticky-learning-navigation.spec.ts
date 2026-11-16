@@ -3,6 +3,7 @@ import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import type { Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { showReadingSection, showSection } from "./listening-sections";
 
 const evidence = resolve(process.cwd(), "../docs/reviews/evidence/ui-009/2026-11-15-final");
 mkdirSync(evidence, { recursive: true });
@@ -42,6 +43,8 @@ for (const width of [375, 768, 1440]) for (const theme of ["light", "dark"]) for
       await expect(page.locator("html")).toHaveClass(new RegExp(theme));
       await pinned(page);
       await page.screenshot({ path: resolve(evidence, `${base}-${section}-${width}-${theme}-${size}.png`) });
+      // Phone listening shows one section at a time; the questions live in their own tab.
+      if (section === "listening") await showSection(page, "quiz"); else await showReadingSection(page, "questions");
       // Check page end too: sticky exits must not disappear while answering the final question.
       await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
       await expect(page.locator("[data-lesson-back-bar] button").first()).toBeInViewport();

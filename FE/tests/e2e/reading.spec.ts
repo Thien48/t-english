@@ -1,5 +1,6 @@
 import { test, expect } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
+import { showReadingSection } from "./listening-sections";
 
 test("reading remains protected", async ({ page }) => {
   await page.goto("/home/reading");
@@ -12,6 +13,7 @@ test("read, review and retry without submitting learning records", async ({ page
   await page.getByRole("button", { name: /Bắt đầu đọc: A morning/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
   await page.getByText("Xem bản dịch tham khảo", { exact: true }).click();
+  await showReadingSection(page, "questions");
   const check = page.getByRole("button", { name: "Kiểm tra đáp án" });
   await expect(check).toBeDisabled();
   await page.getByRole("radio", { name: "A cup of tea", exact: true }).focus();
@@ -65,6 +67,7 @@ test("review questions remain keyboard-scrollable in both themes and text sizes"
     await expect(page.locator("html")).toHaveClass(new RegExp(theme));
     await expect(page.locator("html")).toHaveAttribute("data-text-size", size);
     await page.getByRole("button", { name: /Bắt đầu đọc: A morning/ }).click();
+    await showReadingSection(page, "questions");
     for (const answer of ["A cup of tea", "At nine o’clock", "To look for birds"]) await page.getByRole("radio", { name: answer, exact: true }).check();
     await page.getByRole("button", { name: "Kiểm tra đáp án", exact: true }).click();
     const questions = page.getByRole("region", { name: "Kiểm tra đọc hiểu", exact: true });

@@ -11,7 +11,28 @@ import { useQuizSpeech } from "@/features/ipa/use-quiz-speech";
 import { authoredWord } from "../word-entries";
 import type { ReadingLesson } from "../catalog";
 import { listWordNotes, lookupWord, removeWordNote, saveWordNote, safeWordSource, WordApiError, type DictionaryEntry, type WordNote } from "@/features/vocabulary/word-notes-api";
+import { BusyIcon } from "@/components/busy-icon";
+import { learningContentLocale } from "@/i18n/messages";
+import { exampleTranslations } from "../example-translations";
 import styles from "./reading-word-dialog.module.css";
+
+/** The example sentence; tapping it toggles a bubble with the whole sentence's meaning when one is available. */
+function ExampleSentence({ entry }: { entry: DictionaryEntry }) {
+  const { locale } = useLocale(); const t = readingWordCopy[locale]; const content = learningContentLocale(locale); const id = useId();
+  const [open, setOpen] = useState(false);
+  // Lesson words use authored sentence translations; looked-up words carry the provider's machine translation.
+  const authored = entry.translationSource === "authored";
+  const meaning = content === "en" ? "" : authored ? exampleTranslations[entry.example]?.[content] ?? "" : entry.exampleTranslation;
+  if (!meaning) return <p lang="en">{entry.example}</p>;
+  return <div className={styles.example}>
+    <button type="button" className={styles.exampleSentence} lang="en" aria-expanded={open} aria-controls={`${id}-meaning`} aria-describedby={`${id}-hint`}
+      onClick={() => setOpen(value => !value)} onKeyDown={event => { if (open && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setOpen(false); } }}>{entry.example}</button>
+    <p id={`${id}-hint`} className={styles.exampleHint}>{t.exampleHint}</p>
+    <div id={`${id}-meaning`} className={styles.exampleBubble} hidden={!open} role="note" aria-label={t.exampleMeaning}>
+      <strong>{t.exampleMeaning}</strong><p lang={content}>{meaning}</p>{!authored && <small>{t.machineNote}</small>}
+    </div>
+  </div>;
+}
 
 export function ReadingWordDialog({ term, lesson, onClose }: { term: string; lesson: ReadingLesson; onClose: () => void }) {
   const { locale } = useLocale(); const t = readingWordCopy[locale]; const access = readingAccessCopy[locale]; const guest = useGuest(); const g = guestCopy[locale];
@@ -59,7 +80,7 @@ export function ReadingWordDialog({ term, lesson, onClose }: { term: string; les
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
   }}>
     <header><div><p className="eyebrow">{t.title}</p><h2 id={id} lang="en">{term}</h2></div><button ref={close} type="button" aria-label={t.close} onClick={onClose}><X aria-hidden="true" /></button></header>
-    {lookupStatus === "loading" && <p role="status">{t.loading}</p>}
+    {lookupStatus === "loading" && <p role="status" className={styles.loading}><BusyIcon busy />{t.loading}</p>}
     {(lookupStatus === "notFound" || lookupStatus === "unavailable") && <div role="alert"><p>{t[lookupStatus]}</p><button type="button" onClick={() => setAttempt(value => value + 1)}>{t.retry}</button></div>}
     {lookupStatus === "guest" && <p>{g.unknown} <Link href="/login" prefetch={false}>{g.login}</Link></p>}
     {entry && <>
@@ -67,11 +88,11 @@ export function ReadingWordDialog({ term, lesson, onClose }: { term: string; les
       <div className={styles.audio}><button type="button" disabled={!!speech.playingWord} onClick={() => speech.speak(entry.term)}><Volume2 size={17} aria-hidden="true" />{speech.playingWord ? t.playing : t.play}</button></div>
       <p className={styles.hint}>{t.voice}</p>{speech.audioError && <p role="alert">{t.audioError}</p>}
       <h3>{meaning ? t.meaning : t.englishFallback}</h3><p className={styles.meaning} lang={meaning ? locale : fallbackLocale}>{meaning || fallback}</p>
-      {entry.example && <><h3>{t.example}</h3><p lang="en">{entry.example}</p></>}
+      {entry.example && <><h3>{t.example}</h3><ExampleSentence entry={entry} /></>}
       {entry.translationSource === "authored" && <p className={styles.hint}>{t.authored}</p>}{entry.translationSource === "MyMemory" && <p className={styles.hint}>{t.machine}</p>}
       {entry.partial && <p className={styles.hint}>{t.partial}</p>}
       {source && <p className={styles.hint}>{t.source}: <a href={source} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{entry.sourceTitle || "Dictionary"}</a>{license && <> · <a href={license} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{entry.licenseName || "License"}</a></>}</p>}
-      {guest ? <p>{g.personal} <Link href="/login" prefetch={false}>{g.save}</Link></p> : <div className={styles.save}><button type="button" disabled={busy || status !== "ready"} onClick={() => void toggleSaved()}>{note ? <Check size={17} aria-hidden="true" /> : <Bookmark size={17} aria-hidden="true" />}{busy ? note ? t.removing : t.saving : note ? t.remove : t.save}</button><Link href="/home/vocabulary">{t.open}</Link></div>}
+      {guest ? <p>{g.personal} <Link href="/login" prefetch={false}>{g.save}</Link></p> : <div className={styles.save}><button type="button" disabled={busy || status !== "ready"} aria-busy={busy} onClick={() => void toggleSaved()}><BusyIcon busy={busy || status === "loading"}>{note ? <Check size={17} aria-hidden="true" /> : <Bookmark size={17} aria-hidden="true" />}</BusyIcon>{busy ? note ? t.removing : t.saving : note ? t.remove : t.save}</button><Link href="/home/vocabulary">{t.open}</Link></div>}
       {note && status === "ready" && <><p role="status">{t.saved}</p>{(note.meaningEn !== entry.meaningEn || note.meaningVi !== entry.meaningVi || note.meaningEs !== entry.meaningEs) && <p className={styles.hint}>{t.previousMeaning}</p>}</>}
     </>}
     {status === "loading" && <p role="status">{t.load}</p>}

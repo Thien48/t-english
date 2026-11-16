@@ -135,6 +135,23 @@ describe("IPA quiz learning flow", () => {
     unmount();
   });
 
+  it("offers an advanced level that plays either side of a minimal pair and names the near miss", async () => {
+    const advanced = original.buildQuizQuestions({ kind: "sound", soundKey: "k", contrastSoundKey: "g" }, 10, ["sound-identification"], seeded(9), "advanced");
+    vi.mocked(buildQuizQuestions).mockReturnValue(advanced);
+    const user = userEvent.setup();
+    render(<IpaQuiz scope={{ kind: "sound", soundKey: "k", contrastSoundKey: "g" }} returnGroup="plosives" onExit={vi.fn()} />);
+    expect(screen.getByRole("radio", { name: /Cơ bản/ })).toBeChecked();
+    await user.click(screen.getByRole("radio", { name: /Nâng cao/ }));
+    await user.click(screen.getByRole("button", { name: "Bắt đầu" }));
+    expect(vi.mocked(buildQuizQuestions).mock.calls.at(-1)?.[4]).toBe("advanced");
+    const question = advanced[0];
+    expect(screen.getByRole("heading", { name: `Bạn nghe thấy từ nào? Chú ý phân biệt ${question.symbol} và ${question.contrastSymbol}.` })).toHaveFocus();
+    expect(screen.getByText(/Nâng cao/, { selector: "span" })).toBeInTheDocument();
+    await user.click(screen.getByRole("radio", { name: `Chọn ${question.correctAnswer}` }));
+    await user.click(screen.getByRole("button", { name: "Kiểm tra đáp án" }));
+    expect(screen.getByRole("status")).toHaveTextContent(`Từ được phát là ${question.answerWord}`);
+    if (question.confusable) expect(screen.getByRole("status")).toHaveTextContent(`Dễ nhầm với ${question.confusable.word}`);
+  });
 });
 
 function render(ui: ReactNode) { return testingRender(<LocaleProvider>{ui}</LocaleProvider>); }

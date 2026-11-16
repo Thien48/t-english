@@ -1,5 +1,6 @@
 "use client";
 
+import { BusyIcon } from "@/components/busy-icon";
 import { AppCard } from "@/components/app-card";
 import { useGuest } from "@/features/guest/guest-context";
 import { guestCopy } from "@/i18n/guest";
@@ -169,7 +170,7 @@ export function IpaLab() {
                 disabled={guest || completionStatus !== "ready" || savingKey !== null}
                 aria-label={guest ? guestCopy[locale].save : savingKey === key ? t.ipaCompletionSaving : isDone ? t.ipaCompletionUnmark : t.ipaCompletionMark}
                 aria-pressed={isDone} aria-busy={savingKey === key}>
-                <Check size={18} aria-hidden="true" />
+                <BusyIcon busy={savingKey === key} size={18}><Check size={18} aria-hidden="true" /></BusyIcon>
               </button>
             </div>
           </div>

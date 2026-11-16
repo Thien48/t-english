@@ -4,8 +4,13 @@ import type { LearningContentLocale } from "@/i18n/messages";
 type Localized = Record<LearningContentLocale, string>;
 export type ReadingLesson = {
   id: string;
-  level: "A1" | "A2" | "B1";
+  level: "A1" | "A2" | "B1" | "B2" | "C1";
   title: string;
+  /** "toeic" lessons are original TOEIC-style Part 7 practice with four options (A–D). */
+  format?: "story" | "toeic" | "ielts";
+  textType?: "email" | "notice" | "advertisement" | "article" | "essay";
+  /** Header lines shown above the text, such as e-mail To/From/Subject lines. */
+  heading?: string[];
   paragraphs: string[];
   translation: Localized;
   vocabulary: { word: string; meaning: Localized }[];

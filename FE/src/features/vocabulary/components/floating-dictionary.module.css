@@ -17,3 +17,15 @@
 .compact .launcher span{display:none}.compact .launcher{width:52px;padding:0;justify-content:center}
 @media(max-width:560px){.widget:not(.open){bottom:calc(16px + env(safe-area-inset-bottom));right:calc(16px + env(safe-area-inset-right))}}
 @media(max-width:560px){.compact .launcher:not(:focus-visible){visibility:hidden}}
+
+/* Phone edge tab: tucked against the right edge, away from page-end buttons; slides out beside itself. */
+.peek{display:flex;align-items:center;gap:8px}
+.widget.edge{right:0;bottom:calc(38dvh + env(safe-area-inset-bottom))}
+.edgeTab{display:grid;place-items:center;width:44px;height:52px;padding:0;border:0;border-radius:14px 0 0 14px;background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba(18,65,49,.28)}
+.edgeTab svg{width:20px;height:20px}
+.edge .peek{padding-right:8px}
+.edge .launcher{width:auto;padding:0 18px;visibility:visible}
+.edge .launcher span{display:inline}
+.tuck{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--accent);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.edgeTab:focus-visible,.tuck:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.edge .peek{animation:slideIn .16s ease-out}@keyframes slideIn{from{opacity:.4;transform:translateX(24px)}}}
