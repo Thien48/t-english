@@ -8,10 +8,14 @@ import strokeData from './data/kanji-strokes.json';
 import styles from './japanese-minna.module.css';
 
 type StrokeSet = { paths: string[]; numbers: number[][] };
+type Pen = { x: number; y: number } | null;
 const strokes: Record<string, StrokeSet> = strokeData.strokes;
 export const hasStrokeOrder = (character: string) => character in strokes;
 
 const Guides = () => <g className={styles.guideLines}><line x1="54.5" y1="0" x2="54.5" y2="109" /><line x1="0" y1="54.5" x2="109" y2="54.5" /></g>;
+// Drawing speed in viewBox units per ms at 1×, and the pause between strokes (ms); slower than the source page for beginners.
+const DRAW_RATE = 0.06;
+const STROKE_PAUSE = 450;
 const prefersReducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 
 function Player({ data, t }: { data: StrokeSet; t: (typeof japaneseMinnaCopy)['vi']['strokes'] }) {
@@ -19,16 +23,22 @@ function Player({ data, t }: { data: StrokeSet; t: (typeof japaneseMinnaCopy)['v
   const pathRefs = useRef<(SVGPathElement | null)[]>([]);
   const [lengths, setLengths] = useState<number[]>(() => data.paths.map(() => 100));
   const position = useRef({ index: 0, progress: 0, wait: 0 });
-  const [pos, setPos] = useState({ index: 0, progress: 0 });
+  const [pos, setPos] = useState<{ index: number; progress: number; pen: Pen }>({ index: 0, progress: 0, pen: null });
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [numbers, setNumbers] = useState(true);
-  const move = useCallback((index: number, progress: number) => { position.current = { index, progress, wait: 0 }; setPos({ index, progress }); }, []);
+  // Pen tip: where the brush is on the current stroke (or where the next stroke starts while waiting).
+  const penAt = useCallback((index: number, progress: number, length: number): Pen => {
+    try { const point = pathRefs.current[index]?.getPointAtLength?.(length * progress); return point ? { x: point.x, y: point.y } : null; } catch { return null; }
+  }, []);
+  const move = useCallback((index: number, progress: number) => { position.current = { index, progress, wait: 0 }; setPos({ index, progress, pen: penAt(index, progress, lengths[index] ?? 0) }); }, [penAt, lengths]);
 
   useLayoutEffect(() => {
     // getTotalLength is unavailable outside real layout engines; keep the fallback length there.
-    setLengths(pathRefs.current.map(path => { try { return path?.getTotalLength?.() || 100; } catch { return 100; } }));
-  }, [data]);
+    const measured = pathRefs.current.map(path => { try { return path?.getTotalLength?.() || 100; } catch { return 100; } });
+    setLengths(measured);
+    setPos(value => ({ ...value, pen: penAt(value.index, value.progress, measured[value.index] ?? 0) }));
+  }, [data, penAt]);
   useEffect(() => {
     if (prefersReducedMotion()) return;
     const timer = window.setTimeout(() => setPlaying(true), 350);
@@ -36,24 +46,24 @@ function Player({ data, t }: { data: StrokeSet; t: (typeof japaneseMinnaCopy)['v
   }, []);
   useEffect(() => {
     if (!playing) return;
-    const reduced = prefersReducedMotion();
     let frame = 0, last = performance.now();
     const tick = (now: number) => {
       const elapsed = Math.min(64, now - last); last = now;
       const state = position.current;
       if (state.wait > 0) state.wait -= elapsed;
       else {
-        // Reduced motion reveals each whole stroke in turn instead of drawing it.
-        state.progress = reduced ? 1 : state.progress + elapsed * 0.11 * speed / lengths[state.index];
-        if (state.progress >= 1) { state.progress = 0; state.index++; state.wait = (reduced ? 700 : 260) / speed; }
+        // Each stroke is drawn from where the brush lands to where it lifts, then a pause before the next one.
+        // Autoplay is skipped under reduced motion; an explicit Play always draws so the direction stays visible.
+        state.progress = Math.min(1, state.progress + elapsed * DRAW_RATE * speed / lengths[state.index]);
+        if (state.progress >= 1) { state.progress = 0; state.index++; state.wait = STROKE_PAUSE / speed; }
       }
-      setPos({ index: state.index, progress: state.progress });
+      setPos({ index: state.index, progress: state.progress, pen: state.index < total ? penAt(state.index, state.progress, lengths[state.index]) : null });
       if (state.index >= total) { setPlaying(false); return; }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [playing, speed, lengths, total]);
+  }, [playing, speed, lengths, total, penAt]);
 
   const done = pos.index >= total;
   const stop = () => setPlaying(false);
@@ -68,6 +78,7 @@ function Player({ data, t }: { data: StrokeSet; t: (typeof japaneseMinnaCopy)['v
         const offset = i < pos.index ? 0 : i === pos.index ? length * (1 - pos.progress) : length;
         return <path key={i} ref={node => { pathRefs.current[i] = node; }} d={d} className={`${styles.ink} ${i === pos.index && pos.progress > 0 ? styles.inkActive : ''}`} style={{ strokeDasharray: length, strokeDashoffset: offset }} />;
       })}</g>
+      {!done && pos.pen && <circle className={pos.progress > 0 ? styles.pen : styles.penStart} cx={pos.pen.x} cy={pos.pen.y} r={pos.progress > 0 ? 2.8 : 2.4} />}
       {numbers && <g className={styles.numbers}>{data.numbers.map(([x, y], i) => (i < pos.index || (i === pos.index && pos.progress > 0)) && <text key={i} x={x} y={y}>{i + 1}</text>)}</g>}
     </svg>
     <p className={styles.muted} aria-live="polite">{t.progress(current, total)}</p>

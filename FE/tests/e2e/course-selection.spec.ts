@@ -14,7 +14,7 @@ for (const locale of ["vi", "en", "es", "ja"] as const) for (const guest of [tru
     await expect(page.locator(".learning-sidebar")).toBeHidden();
     await page.screenshot({ path: info.outputPath("course-choice.png") });
     await main.locator(`a[href="${base}/japanese"]`).focus(); await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(new RegExp(`${base}/japanese$`)); await expect(page.locator("[data-kanji-select]")).toHaveCount(10);
+    await expect(page).toHaveURL(new RegExp(`${base}/japanese$`)); await expect(page.locator("[data-kanji-select]")).toHaveCount(20);
     await expect(page.locator(".learning-sidebar a")).toHaveCount(4); expect(await page.locator(".learning-sidebar a").evaluateAll(links => links.map(link => link.getAttribute("href")))).toEqual(["japanese", "japanese-vocabulary", "japanese-grammar", "japanese-practice"].map(slug => `${base}/${slug}`));
     await expect(page.getByRole("button", { name: floatingDictionaryCopy[locale].open, exact: true })).toHaveCount(0);
     await expect(page.getByRole("button", { name: floatingDictionaryCopy[locale].reveal, exact: true })).toHaveCount(0);
@@ -33,7 +33,7 @@ for (const locale of ["vi", "en", "es", "ja"] as const) for (const guest of [tru
     await selector.click(); await page.locator('[role="option"][data-select-value="english"]').click(); await expect(page).toHaveURL(new RegExp(`${base}/english$`));
     await expect(page.locator(`main a[href="${base}/ipa"]`)).toBeVisible(); await expect(page.locator(`.learning-sidebar a[href="${base}/japanese"]`)).toHaveCount(0);
     await page.locator(`main a[href="${base}/ipa"]`).click(); await expect(selector).toContainText(t.english);
-    await selector.click(); await page.locator('[role="option"][data-select-value="japanese"]').click(); await expect(page.locator("[data-kanji-select]")).toHaveCount(10);
+    await selector.click(); await page.locator('[role="option"][data-select-value="japanese"]').click(); await expect(page.locator("[data-kanji-select]")).toHaveCount(20);
     await page.goBack(); await expect(selector).toContainText(t.english); await expect(page.locator(".learning-app")).toHaveAttribute("aria-busy", "false");
     await page.locator(".learning-logo").click(); await expect(page.getByRole("heading", { name: t.title })).toBeVisible();
     if (guest) expect(privateCalls).toEqual([]);

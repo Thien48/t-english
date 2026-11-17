@@ -157,9 +157,11 @@
 .stage { display: grid; gap: 8px; justify-items: center; }
 .anim { width: min(100%, 280px); aspect-ratio: 1; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text); }
 .guideLines { stroke: var(--line); stroke-width: .6; stroke-dasharray: 2 2; }
-.shadow { fill: none; stroke: var(--detail); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.shadow { fill: none; stroke: var(--line); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 .ink { fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
 .inkActive { stroke: var(--accent); }
+.pen { fill: var(--accent); }
+.penStart { fill: none; stroke: var(--accent); stroke-width: 1.2; }
 .numbers { fill: var(--accent); font: 700 7.5px var(--font-body); }
 .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .controls .button { padding-inline: 10px; }

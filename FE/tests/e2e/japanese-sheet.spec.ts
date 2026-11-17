@@ -9,15 +9,17 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
     await page.addInitScript(value => { localStorage.setItem('theme', value); localStorage.setItem('tenglish-locale', 'vi'); }, theme);
     await page.goto('/guest/japanese');
     const sheets = page.locator('[data-kanji-sheet]');
-    await expect(sheets).toHaveCount(10);
-    await expect(page.locator('[data-kanji-select]')).toHaveCount(10);
+    await expect(sheets).toHaveCount(20);
+    await expect(page.locator('[data-kanji-select]')).toHaveCount(20);
 
     const two = page.locator('[data-kanji-sheet="二"]');
-    await expect(two.getByRole('heading', { level: 2 })).toContainText('NHỊ');
-    // List card is compact at every width: one word per reading, no example, no extras.
-    await expect(two.locator('[data-sheet-column="on"] li')).toHaveCount(1);
-    await expect(two.locator('[data-sheet-column="kun"] li')).toHaveCount(1);
+    await expect(two.getByRole('heading', { level: 3 })).toContainText('NHỊ');
+    // Compact tile: kanji, Hán Việt, meaning and the two readings only; words and examples live in the dialog.
+    await expect(two.getByRole('definition')).toHaveText(['に', 'ふた']);
+    await expect(two.locator('[data-sheet-column]')).toHaveCount(0);
     await expect(two.getByText('Ví dụ', { exact: true })).toHaveCount(0);
+    // Tiles are grouped under their study-group heading.
+    await expect(page.getByRole('heading', { level: 2, name: /^1 Số 1-5 · 5$/ })).toBeVisible();
     await expect(page.getByText('Ít dùng ở trình độ N5')).toHaveCount(0);
 
     // The corner icon opens the complete sheet in a modal dialog; Escape closes it and restores focus.
@@ -32,7 +34,7 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
     await expect(dialog.getByText('Ví dụ', { exact: true })).toHaveCount(2);
     await expect(dialog.getByText('Âm ít gặp (3)')).toBeVisible();
     await expect(dialog.getByText('chưa tìm thấy ví dụ phù hợp')).toHaveCount(0);
-    expect(await dialog.locator('li').count()).toBe(await dialog.locator('li button[aria-label^="Nghe "]').count());
+    expect(await dialog.locator('[data-sheet-column] li').count()).toBe(await dialog.locator('[data-sheet-column] li button[aria-label^="Nghe "]').count());
     const dialogOk = await dialog.evaluate(node => {
       const box = node.getBoundingClientRect();
       // Centred horizontally with a visible margin on every width.
@@ -50,14 +52,14 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
 
     // Columns that used to be empty now carry real words (百 Kun もも).
     await page.getByRole('searchbox').fill('百');
-    await expect(page.locator('[data-kanji-sheet="百"] [data-sheet-column="kun"]')).toContainText('もも');
+    await expect(page.locator('[data-kanji-sheet="百"] dd').last()).toHaveText('もも');
     await page.getByRole('searchbox').fill('');
-    await expect(sheets).toHaveCount(10);
+    await expect(sheets).toHaveCount(20);
 
-    // Every word and example has exactly one 44px speaker inside its sheet; no overflow.
+    // Every tile control is a 44px target inside its tile; no overflow.
     const ok = await sheets.evaluateAll(nodes => nodes.every(sheet => {
       const box = sheet.getBoundingClientRect();
-      return [...sheet.querySelectorAll('button[aria-label^="Nghe "]')].every(button => {
+      return [...sheet.querySelectorAll('button')].every(button => {
         const b = button.getBoundingClientRect();
         return b.width >= 44 && b.height >= 44 && b.right <= box.right + 1 && b.left >= box.left - 1;
       });
@@ -65,23 +67,26 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
     expect(ok).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
-    // Tiles per row: 2 on phones, 3 on tablets, 4 on desktop.
-    const tops = await sheets.evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().top)));
-    expect(tops.filter(top => top === tops[0]).length).toBe(width === 1440 ? 4 : width === 768 ? 3 : 2);
+    // Groups per row: two side by side on desktop, one on tablets and phones; tiles stay compact (≥3 per row).
+    const groupTops = await page.locator('[aria-labelledby^="kanji-group-"]').evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().top)));
+    expect(groupTops.filter(top => top === groupTops[0]).length).toBe(width === 1440 ? 2 : 1);
+    const tops = await sheets.evaluateAll(nodes => nodes.slice(0, 5).map(node => Math.round(node.getBoundingClientRect().top)));
+    expect(tops.filter(top => top === tops[0]).length).toBeGreaterThanOrEqual(3);
 
-    // Tapping the tile body toggles selection; its speaker does not.
+    // Tapping the tile opens the full sheet; the circle selects without opening.
     const three = page.locator('[data-kanji-sheet="三"]');
-    await three.locator('[data-sheet-column="on"] [lang="vi"]').click();
+    await three.click();
+    await expect(page.getByRole('dialog', { name: /三/ })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await three.getByRole('button', { name: 'Chọn 三' }).click();
     await expect(three.getByRole('button', { name: 'Bỏ chọn 三' })).toHaveAttribute('aria-pressed', 'true');
-    await three.getByRole('button', { name: /^Nghe / }).first().click();
-    await expect(three.getByRole('button', { name: 'Bỏ chọn 三' })).toHaveAttribute('aria-pressed', 'true');
-    await three.locator('[lang="ja"]').first().click();
-    await expect(three.getByRole('button', { name: 'Chọn 三' })).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await three.getByRole('button', { name: 'Bỏ chọn 三' }).click();
     // One action selects the whole visible page.
     await page.getByRole('button', { name: 'Chọn cả trang', exact: true }).click();
-    await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('10 / 104');
+    await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('20 / 104');
     await expect(page.getByRole('button', { name: 'Chọn cả trang', exact: true })).toBeDisabled();
-    await page.getByRole('button', { name: 'Bỏ chọn tất cả', exact: true }).click();
+    await page.locator('[data-selection-bar]').getByRole('button', { name: 'Bỏ chọn', exact: true }).click();
 
     await two.getByRole('button', { name: 'Chọn 二' }).click();
     await expect(two.getByRole('button', { name: 'Bỏ chọn 二' })).toHaveAttribute('aria-pressed', 'true');
@@ -104,6 +109,14 @@ test('sticky selection bar starts the game without scrolling back up', async ({ 
   expect(box && box.y + box.height <= 800 && box.y >= 0).toBe(true);
   await page.screenshot({ path: info.outputPath('selection-bar.png') });
   for (const button of await bar.getByRole('button').all()) expect((await button.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
-  await bar.getByRole('button', { name: 'Chơi game · 10', exact: true }).click();
+  // The pager shares the pinned dock: next page from the bottom of the list, then back at the first tile.
+  const pager = page.getByRole('navigation', { name: 'Trang' });
+  const pagerBox = (await pager.boundingBox())!;
+  expect(pagerBox.y + pagerBox.height <= 800 && pagerBox.y >= 0).toBe(true);
+  await pager.getByRole('button', { name: 'Trang sau', exact: true }).click();
+  await expect(pager).toContainText('2 / 6');
+  expect(await page.locator('[data-kanji-sheet]').first().evaluate(node => node.getBoundingClientRect().top >= 0)).toBe(true);
+  await page.locator('[data-kanji-sheet]').last().scrollIntoViewIfNeeded();
+  await bar.getByRole('button', { name: 'Chơi game · 20', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Luyện bắn Kanji' })).toBeVisible();
 });

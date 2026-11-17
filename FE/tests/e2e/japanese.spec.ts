@@ -11,7 +11,7 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark']) for
     }, { theme, size });
     await page.goto('/guest/japanese');
     await expect(page.getByRole('heading', { name: 'Kanji N5', exact: true })).toBeVisible();
-    await expect(page.locator('[data-kanji-select]')).toHaveCount(10);
+    await expect(page.locator('[data-kanji-select]')).toHaveCount(20);
     await expect(page.locator('html')).toHaveAttribute('data-text-size', size);
     const readingBounds = await page.locator('[data-app-card] button[aria-label^="Nghe "]').evaluateAll(buttons => buttons.every(button => {
       const card = button.closest('[data-app-card]')!.getBoundingClientRect();
@@ -33,17 +33,17 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark']) for
     await page.keyboard.press('Tab');
     await expect(page.getByRole('combobox', { name: 'Cụm Kanji', exact: true })).toBeFocused();
     await page.keyboard.press('Tab');
-    await expect(page.getByRole('button', { name: 'Chọn kết quả tìm kiếm' })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Tất cả', exact: true })).toBeFocused();
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: info.outputPath('catalog.png'), fullPage: true });
     const sheet = page.locator('[data-kanji-sheet]').first();
-    await expect(sheet.locator('ruby').first()).toBeVisible();
+    await expect(sheet.getByRole('definition').first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: info.outputPath('sheet.png') });
     expect((await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze()).violations).toEqual([]);
     await context.addCookies([{ name: 'e2e_admin', value: '2', url: 'http://127.0.0.1:3100' }]);
     await page.goto('/home/japanese');
-    await expect(page.locator('[data-kanji-select]')).toHaveCount(10);
+    await expect(page.locator('[data-kanji-select]')).toHaveCount(20);
   });
 }
 
@@ -61,12 +61,12 @@ test('home redirects safely when the Spring profile endpoint cannot connect', as
 
 test('full catalog groups, pagination and filtered selection preserve the exact 104-character scope', async ({ page }) => {
   await page.goto('/guest/japanese');
-  await expect(page.getByText('Bộ kanji N5 tuyển chọn · 104', { exact: true })).toBeVisible();
+  await expect(page.getByText('104 chữ · 21 cụm', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Chọn kết quả tìm kiếm', exact: true }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('104 / 104');
   await page.getByRole('button', { name: 'Trang sau', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Bỏ chọn 百', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', { name: 'Bỏ chọn tất cả', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Bỏ chọn 金', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('[data-selection-bar]').getByRole('button', { name: 'Bỏ chọn', exact: true }).click();
   await page.getByRole('combobox', { name: 'Cụm Kanji', exact: true }).click();
   await page.getByRole('option', { name: '20 · Cụm cuối', exact: true }).click();
   await expect(page.locator('[data-kanji-select]')).toHaveCount(2);

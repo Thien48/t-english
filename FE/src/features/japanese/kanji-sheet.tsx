@@ -1,7 +1,7 @@
 "use client";
 
-import { lazy, Suspense, useEffect, useRef, useState, type MouseEvent } from 'react';
-import { Maximize2, Volume2, X } from 'lucide-react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Volume2, X } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
 import type { Locale } from '@/i18n/messages';
 import { KanjiFurigana } from './kanji-furigana';
@@ -16,10 +16,10 @@ type Speech = { playingId: string | null; speak: (id: string, text: string) => v
 type Copy = typeof kanjiSheetCopy.vi;
 
 export const kanjiSheetCopy = {
-  vi: { on: 'Âm On', kun: 'Âm Kun', meaning: 'Ý nghĩa', example: 'Ví dụ', special: 'Cách đọc đặc biệt', rare: 'Âm ít gặp', noOn: 'Chữ này không có âm On.', noKun: 'Chữ này không có âm Kun.', expand: 'Xem đầy đủ', close: 'Đóng', listen: 'Nghe', review: 'Hán Việt, nghĩa và bản dịch do AI soạn · Chưa được duyệt', choose: 'Chọn', unchoose: 'Bỏ chọn', source: 'Tatoeba', strokesLoading: 'Đang tải thứ tự nét…' },
-  en: { on: 'On reading', kun: 'Kun reading', meaning: 'Meaning', example: 'Example', special: 'Special readings', rare: 'Rare readings', noOn: 'This kanji has no On reading.', noKun: 'This kanji has no Kun reading.', expand: 'Show all', close: 'Close', listen: 'Listen to', review: 'Sino-Vietnamese, meanings and translations by AI · Awaiting review', choose: 'Select', unchoose: 'Deselect', source: 'Tatoeba', strokesLoading: 'Loading stroke order…' },
-  es: { on: 'Lectura On', kun: 'Lectura Kun', meaning: 'Significado', example: 'Ejemplo', special: 'Lecturas especiales', rare: 'Lecturas poco comunes', noOn: 'Este kanji no tiene lectura On.', noKun: 'Este kanji no tiene lectura Kun.', expand: 'Ver todo', close: 'Cerrar', listen: 'Escuchar', review: 'Sino-vietnamita, significados y traducciones por IA · Pendiente de revisión', choose: 'Seleccionar', unchoose: 'Deseleccionar', source: 'Tatoeba', strokesLoading: 'Cargando orden de trazos…' },
-  ja: { on: '音読み', kun: '訓読み', meaning: '意味', example: '例文', special: '特別な読み', rare: 'まれな読み', noOn: 'この漢字に音読みはありません。', noKun: 'この漢字に訓読みはありません。', expand: 'すべて表示', close: '閉じる', listen: '聞く', review: '漢越音・意味・翻訳はAI作成・確認待ち', choose: '選択', unchoose: '選択解除', source: 'Tatoeba', strokesLoading: '書き順を読み込んでいます…' },
+  vi: { onShort: 'On', kunShort: 'Kun', on: 'Âm On', kun: 'Âm Kun', meaning: 'Ý nghĩa', example: 'Ví dụ', special: 'Cách đọc đặc biệt', rare: 'Âm ít gặp', noOn: 'Chữ này không có âm On.', noKun: 'Chữ này không có âm Kun.', expand: 'Xem đầy đủ', close: 'Đóng', listen: 'Nghe', review: 'Hán Việt, nghĩa và bản dịch do AI soạn · Chưa được duyệt', choose: 'Chọn', unchoose: 'Bỏ chọn', source: 'Tatoeba', strokesLoading: 'Đang tải thứ tự nét…' },
+  en: { onShort: 'On', kunShort: 'Kun', on: 'On reading', kun: 'Kun reading', meaning: 'Meaning', example: 'Example', special: 'Special readings', rare: 'Rare readings', noOn: 'This kanji has no On reading.', noKun: 'This kanji has no Kun reading.', expand: 'Show all', close: 'Close', listen: 'Listen to', review: 'Sino-Vietnamese, meanings and translations by AI · Awaiting review', choose: 'Select', unchoose: 'Deselect', source: 'Tatoeba', strokesLoading: 'Loading stroke order…' },
+  es: { onShort: 'On', kunShort: 'Kun', on: 'Lectura On', kun: 'Lectura Kun', meaning: 'Significado', example: 'Ejemplo', special: 'Lecturas especiales', rare: 'Lecturas poco comunes', noOn: 'Este kanji no tiene lectura On.', noKun: 'Este kanji no tiene lectura Kun.', expand: 'Ver todo', close: 'Cerrar', listen: 'Escuchar', review: 'Sino-vietnamita, significados y traducciones por IA · Pendiente de revisión', choose: 'Seleccionar', unchoose: 'Deseleccionar', source: 'Tatoeba', strokesLoading: 'Cargando orden de trazos…' },
+  ja: { onShort: '音', kunShort: '訓', on: '音読み', kun: '訓読み', meaning: '意味', example: '例文', special: '特別な読み', rare: 'まれな読み', noOn: 'この漢字に音読みはありません。', noKun: 'この漢字に訓読みはありません。', expand: 'すべて表示', close: '閉じる', listen: '聞く', review: '漢越音・意味・翻訳はAI作成・確認待ち', choose: '選択', unchoose: '選択解除', source: 'Tatoeba', strokesLoading: '書き順を読み込んでいます…' },
 } satisfies Record<Locale, Record<string, string>>;
 
 // Readings are stored as KANJIDIC strings (イチ, ひと-, みっ.つ); learners see the plain kana stem.
@@ -97,28 +97,27 @@ function KanjiSheetDialog({ sheet, t, locale, speech, audioStatus, audioError, o
   </dialog>;
 }
 
+// The tile shows the main On and Kun reading (On in hiragana); every reading is in the full sheet.
+const tileReadings = (kind: 'on' | 'kun', readings: string[]) => readings.map(displayReading).filter((value, index, all) => all.indexOf(value) === index).slice(0, 1).map(value => kind === 'on' ? toHiragana(value) : value).join('') || '—';
+
+/** Compact list tile: kanji, Hán Việt, meaning and both readings. The tile opens the full sheet; the circle selects it. */
 export function KanjiSheet({ sheet, locale, selected, onToggle, speech, audioStatus = null, audioError = false }: { sheet: KanjiSheetData; locale: Locale; selected: boolean; onToggle: () => void; speech: Speech; audioStatus?: string | null; audioError?: boolean }) {
   const t = kanjiSheetCopy[locale];
   const [open, setOpen] = useState(false);
   function closeDialog() { speech.stop?.(); setOpen(false); }
-  // Tapping the tile (outside its own buttons/links) toggles selection; the circle button remains the keyboard control.
-  function handleTileClick(event: MouseEvent<HTMLElement>) {
-    if (open || (event.target as HTMLElement).closest('button, a, summary, dialog')) return;
-    onToggle();
-  }
-  return <AppCard as="article" className={`${styles.sheet} ${selected ? styles.selected : ''}`} aria-labelledby={`${sheet.id}-title`} data-kanji-sheet={sheet.character} onClick={handleTileClick}>
-    <div className={styles.identity}>
-      <button type="button" className={styles.select} data-kanji-select aria-pressed={selected} aria-label={`${selected ? t.unchoose : t.choose} ${sheet.character}`} aria-describedby={`${sheet.id}-review`} onClick={onToggle}>
-        <span aria-hidden="true" className={styles.check}>{selected ? '✓' : ''}</span>
-      </button>
-      <Identity sheet={sheet} t={t} titleId={`${sheet.id}-title`} />
-      <span id={`${sheet.id}-review`} role="img" className={styles.reviewBadge} aria-label={t.review} title={t.review}>AI</span>
-    </div>
-    <Column sheet={sheet} kind="on" column={sheet.on} t={t} speech={speech} full={false} idPrefix={sheet.id} />
-    <Column sheet={sheet} kind="kun" column={sheet.kun} t={t} speech={speech} full={false} idPrefix={sheet.id} />
-    <button type="button" className={styles.expand} aria-haspopup="dialog" aria-label={`${t.expand} ${sheet.character}`} title={t.expand} onClick={() => { speech.stop?.(); setOpen(true); }}>
-      <Maximize2 size={18} aria-hidden="true" />
+  return <AppCard as="article" className={`${styles.tile} ${selected ? styles.selected : ''}`} aria-labelledby={`${sheet.id}-title`} data-kanji-sheet={sheet.character}>
+    <button type="button" className={styles.select} data-kanji-select aria-pressed={selected} aria-label={`${selected ? t.unchoose : t.choose} ${sheet.character}`} aria-describedby={`${sheet.id}-review`} onClick={onToggle}>
+      <span aria-hidden="true" className={styles.check}>{selected ? '✓' : ''}</span>
     </button>
+    <h3 id={`${sheet.id}-title`} className={styles.tileTitle}><span lang="ja" className={styles.tileKanji}>{sheet.character}</span><span className={styles.hanViet}>{sheet.hanViet}</span></h3>
+    <p className={styles.tileMeaning} lang="vi">{sheet.meaningVi}</p>
+    <dl className={styles.tileReadings}>
+      <div><dt className={styles.on}>{t.onShort}</dt><dd lang="ja">{tileReadings('on', sheet.on.readings)}</dd></div>
+      <div><dt className={styles.kun}>{t.kunShort}</dt><dd lang="ja">{tileReadings('kun', sheet.kun.readings)}</dd></div>
+    </dl>
+    <span id={`${sheet.id}-review`} className={styles.srOnly}>{t.review}</span>
+    {/* Stretched button: the whole tile opens the full sheet (words, examples, stroke order). */}
+    <button type="button" className={styles.open} aria-haspopup="dialog" aria-label={`${t.expand} ${sheet.character}`} title={t.expand} onClick={() => { speech.stop?.(); setOpen(true); }} />
     {open && <KanjiSheetDialog sheet={sheet} t={t} locale={locale} speech={speech} audioStatus={audioStatus} audioError={audioError} onClose={closeDialog} />}
   </AppCard>;
 }

@@ -84,6 +84,8 @@ test("IPA tabs and inline exits stay below wrapped header; Japanese exit stays p
   await page.goto("/guest/japanese");
   await page.getByRole("button", { name: "Chọn 一", exact: true }).click();
   await page.getByRole("button", { name: "Chơi game", exact: true }).click();
+  // The game chunk loads lazily; scroll only once it has mounted and placed focus.
+  await expect(page.getByRole("heading", { name: "Luyện bắn Kanji" })).toBeVisible();
   await pinned(page);
   await page.screenshot({ path: resolve(evidence, "guest-japanese-game-375-dark-L.png") });
   await page.locator("[data-lesson-back-bar] button").first().click();

@@ -108,7 +108,9 @@ test('lesson screens work with large text, reduced motion and the account route'
   await expect(strokes.getByRole('button', { name: /Phát/ })).toHaveAttribute('aria-pressed', 'false');
   await expect(strokes.getByRole('img', { name: 'Nét 0 / 3' })).toBeVisible();
   await strokes.getByRole('button', { name: /Phát/ }).click();
-  await expect(strokes.getByRole('img', { name: 'Nét 3 / 3' })).toBeVisible({ timeout: 5000 });
+  // An explicit play still draws progressively: the first stroke is in progress before the last one is done.
+  await expect(strokes.getByRole('img', { name: 'Nét 1 / 3' })).toBeVisible();
+  await expect(strokes.getByRole('img', { name: 'Nét 3 / 3' })).toBeVisible({ timeout: 15000 });
 });
 
 test('header course selector keeps the Japanese course on lesson routes', async ({ page }) => {
