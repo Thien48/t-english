@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-15",
+  "updated_at": "2026-11-17",
   "features": [
     {
       "id": "UI-006",
@@ -9093,6 +9093,71 @@
           "observation": "REQUIRED_FILES includes BE/AGENTS.md; --backend mode runs Maven with H2."
         }
       ]
+    },
+    {
+      "id": "JPN-004",
+      "name": "Japanese Minna lesson vocabulary, grammar, practice and stroke order",
+      "description": "User-requested 2026-11-17: import the user-supplied Minna no Nihongo lesson 1–25 page into the Japanese course as separate Vocabulary, Grammar and Practice sections, add KanjiVG stroke order to the full kanji sheet and extend the catalog with 社駅魚道帰買立 (group 21). See docs/japanese-n5-plan.md.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "JPN-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-004-AC1",
+          "description": "Append the seven user-selected kanji as group 21 from the pinned OpenJLPT revision with hash-verified sources, exact example alignment and translations, leaving the original 97 records and their sheets unchanged."
+        },
+        {
+          "id": "JPN-004-AC2",
+          "description": "Vocabulary section lists the supplied verbs, adjectives, adverbs and expressions with category/group/lesson filters, search, meaning masking, verb/adjective forms and Japanese listening controls."
+        },
+        {
+          "id": "JPN-004-AC3",
+          "description": "Grammar section presents the seven form-based sections, rules, conjugation tables, patterns with examples and a verb conjugator; conjugation logic is unit tested across groups and irregular verbs."
+        },
+        {
+          "id": "JPN-004-AC4",
+          "description": "Practice section builds session-only mixed rounds by lesson and question type, prevents empty rounds, gives icon + text feedback, supports keyboard answering, results review and wrong-only retry."
+        },
+        {
+          "id": "JPN-004-AC5",
+          "description": "The full kanji sheet shows KanjiVG stroke animation, per-stroke steps and tracing practice with attribution, an explicit unavailable state and no autoplay under reduced motion."
+        },
+        {
+          "id": "JPN-004-AC6",
+          "description": "New routes work for guests and accounts inside the Japanese course navigation in EN/VI/ES/JA, light/dark, S/M/L at 375/768/1440px with 44px targets and no horizontal overflow."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-004-V1",
+          "description": "Focused content/logic/UI unit tests, full FE unit suite, lint, typecheck, production build and Japanese/course browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-004-AC1",
+            "JPN-004-AC2",
+            "JPN-004-AC3",
+            "JPN-004-AC4",
+            "JPN-004-AC5",
+            "JPN-004-AC6"
+          ]
+        },
+        {
+          "id": "JPN-004-V2",
+          "description": "User review of screenshots and the imported content/translations for the seven new kanji.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "JPN-004-AC1",
+            "JPN-004-AC6"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "existing_implementation": [],
+      "blocked_reason": null
     }
   ]
 }

@@ -1145,3 +1145,16 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 
 - Added `--once` to `auth-worker.mjs` (single guarded pass, then exit; idle modes exit immediately) for schedulers on platforms like Vercel; documented in docs/migrations/0014-arch-007-cutover-readiness.md. New test in tests/server/worker.test.ts (cleanup result, held lock, spring/invalid mode, bad URL).
 - PASS: runner 156 tests x2 databases, 5/5 Next-mode browser tests, Spring 9/9 (exit 0); lint; typecheck. No scheduler, workflow or deployment was created.
+
+## 2026-11-17 — eStudyMe IELTS/TOEIC research (documentation/data only)
+
+- Implemented the approved T1–T5 research checklist in [estudyme-research](../estudyme-research/README.md): nine Markdown/JSON files, 32 source records, eight skill profiles, three supporting foundations, six roadmaps / 19 stages and 23 linked resources. Thirty pages had readable descriptions; two personalized-path pages exposed only their shell. Official IELTS/ETS sources cross-check formats/scales; editorial activities and extensions are labeled separately.
+- PASS: Node data checks (JSON, IDs, references, skill coverage, score ranges, stage duration, eight-week total and Markdown links), plus existing harness validation. The initial validator conflated resource_ids with source_ids; fixed and reran successfully. Commands and limitations: [verification](../estudyme-research/verification.md).
+- No FE/BE, feature-status, migration, dependency, commit or deployment changes. Existing ARCH-007 and concurrent Japanese work preserved; no application checks claimed. Personalized exercises, accounts, pricing and AI scoring were not tested.
+
+## 2026-11-17 — JPN-004 Minna lesson content and stroke order (pending user review)
+
+- User request: merge the supplied "Học tiếng Nhật N5 – Minna no Nihongo" page into the Japanese course; user chose all four parts, 104 kanji, separate menu sections and "reviewed" content status. Details: docs/japanese-n5-plan.md (JPN-004).
+- Added `scripts/append-japanese-kanji.mjs` (hash-verified pinned OpenJLPT append; original 97 records and sheets byte-identical) and `scripts/import-minna-content.mjs`; new `/japanese-vocabulary`, `/japanese-grammar`, `/japanese-practice` routes; KanjiVG stroke order inside the full kanji sheet.
+- PASS on HEAD e12c480 (dirty tree): 286/286 unit tests (55 files), lint, typecheck, `next build` (first attempt stopped on a Next.js security-upgrade notice, retry succeeded; no upgrade run), 211 Playwright cases across japanese-minna/japanese/japanese-sheet/japanese-game/course-selection/guest/home-composition. Screenshots reviewed: vocabulary, grammar, practice setup/question/large text, stroke order. Fixed during review: unfocusable scrollable grammar tables (axe), dimmed answered options in dark mode, module text not scaling with S/M/L.
+- Not done: harness evidence records (JPN-004 stays pending; ARCH-007 remains in_progress), real speech/listening check, physical devices, user review of the 7 new kanji translations.

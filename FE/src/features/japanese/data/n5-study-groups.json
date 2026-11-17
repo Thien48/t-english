@@ -18,5 +18,6 @@
   {"id":17,"topic":"Cơ thể","kanji":["左","口","目","耳","手"]},
   {"id":18,"topic":"Cơ thể, tính từ","kanji":["足","高","長","安","新"]},
   {"id":19,"topic":"Tính từ, nơi chốn","kanji":["古","少","多","休","店"]},
-  {"id":20,"topic":"Cụm cuối","kanji":["間","会"]}
+  {"id":20,"topic":"Cụm cuối","kanji":["間","会"]},
+  {"id":21,"topic":"Nơi chốn, hành động (Minna)","kanji":["社","駅","魚","道","帰","買","立"]}
 ]

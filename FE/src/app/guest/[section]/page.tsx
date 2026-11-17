@@ -1,4 +1,7 @@
 import { JapaneseCatalog } from "@/features/japanese/japanese-catalog";
+import { JapaneseGrammar } from "@/features/japanese/japanese-grammar";
+import { JapanesePractice } from "@/features/japanese/japanese-practice";
+import { JapaneseVocabulary } from "@/features/japanese/japanese-vocabulary";
 import { notFound } from "next/navigation";
 import { IpaLab } from "@/features/ipa/components/ipa-lab";
 import { ReadingPractice } from "@/features/reading/components/reading-practice";
@@ -10,6 +13,9 @@ export default async function GuestSection({ params }: { params: Promise<{ secti
   const { section } = await params;
   if (section === "english") return <GuestHome />;
   if (section === "japanese") return <JapaneseCatalog />;
+  if (section === "japanese-vocabulary") return <JapaneseVocabulary />;
+  if (section === "japanese-grammar") return <JapaneseGrammar />;
+  if (section === "japanese-practice") return <JapanesePractice />;
   switch (section) {
     case "ipa": return <IpaLab />;
     case "reading": return <ReadingPractice />;

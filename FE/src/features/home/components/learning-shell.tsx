@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { ChevronDown, Clock3, Grid2X2, Menu, X } from "lucide-react";
 import { Preferences, ThemeToggle } from "@/components/preferences";
 import type { AdminProfile } from "@/features/auth/types";
-import { availableSections, featureGroups } from "../navigation";
+import { availableSections, featureGroups, isJapaneseSection } from "../navigation";
 import { GuestMobileMenu } from "@/features/guest/guest-mobile-menu";
 import guestMenuStyles from "@/features/guest/guest-mobile-menu.module.css";
 import { GuestBanner } from "@/features/guest/guest-pages";
@@ -32,8 +32,8 @@ export function LearningShell({ profile, children, guest = false }: ShellProps) 
   }, []);
   const pathname = usePathname(); const [mobileOpen, setMobileOpen] = useState(false); const [featuresOpen, setFeaturesOpen] = useState(false); const [profileOpen, setProfileOpen] = useState(false); const [pendingPath, setPendingPath] = useState<string>();
   const { t, locale } = useLocale(); const g = guestCopy[locale]; const base = guest ? "/guest" : "/home";
-  const router = useRouter(); const c = courseCopy[locale]; const choosing = pathname === base; const japanese = pathname === `${base}/japanese`;
-  const visibleSection = (slug: string) => japanese ? slug === "japanese" : slug !== "japanese";
+  const router = useRouter(); const c = courseCopy[locale]; const choosing = pathname === base; const japanese = pathname.startsWith(`${base}/`) && isJapaneseSection(pathname.slice(base.length + 1));
+  const visibleSection = (slug: string) => japanese === isJapaneseSection(slug);
   const navigating = pendingPath !== undefined && pendingPath !== pathname;
   useEffect(() => {
     // Route commits (including Back/Forward) end the previous navigation indicator.

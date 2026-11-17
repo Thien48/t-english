@@ -166,13 +166,15 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(150px, 190px) minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-areas: "id on kun" "id status status" "id extras extras";
+  grid-template-areas: "id on kun" "id status status" "id extras extras" "strokes strokes strokes";
 }
 .dialogSheet .column[data-sheet-column="kun"] { padding-right: 60px; }
+.strokeArea { grid-area: strokes; min-width: 0; padding: 0 var(--space-4) var(--space-4); }
+.strokeArea > p { margin: var(--space-3) 0; color: var(--muted); }
 
 /* Tablet and below: stack identity, On and Kun so large text never squeezes the columns. */
 @media (max-width: 900px) {
-  .dialogSheet { grid-template-columns: minmax(0, 1fr); grid-template-areas: "id" "on" "kun" "status" "extras"; }
+  .dialogSheet { grid-template-columns: minmax(0, 1fr); grid-template-areas: "id" "on" "kun" "status" "extras" "strokes"; }
   .dialogSheet .identity { grid-template-columns: auto 1fr; justify-items: start; text-align: left; border-right: 0; border-bottom: 1px solid var(--line); padding-left: 56px; padding-right: 108px; }
   .dialogSheet .identity { padding-left: var(--space-4); }
   .dialogSheet .title { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; align-items: center; gap: var(--space-3); }

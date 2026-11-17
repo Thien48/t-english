@@ -10,7 +10,8 @@
     "本":"sách; gốc", "学":"học; việc học", "校":"trường học; hiệu chỉnh", "生":"sự sống; sinh ra", "名":"tên; danh tiếng", "見":"nhìn; thấy", "聞":"nghe; hỏi", "読":"đọc", "書":"viết", "話":"câu chuyện; nói chuyện",
     "食":"ăn; thức ăn", "飲":"uống", "行":"đi; thực hiện; hàng", "出":"ra; xuất hiện", "入":"vào; đưa vào", "東":"đông", "西":"tây", "南":"nam", "北":"bắc", "右":"phải",
     "左":"trái", "口":"miệng", "目":"mắt", "耳":"tai", "手":"tay", "足":"chân; đủ", "高":"cao; đắt", "長":"dài; người đứng đầu", "安":"rẻ; yên ổn", "新":"mới",
-    "古":"cũ", "少":"ít", "多":"nhiều", "休":"nghỉ", "店":"cửa hàng", "間":"khoảng; không gian", "会":"gặp; cuộc họp"
+    "古":"cũ", "少":"ít", "多":"nhiều", "休":"nghỉ", "店":"cửa hàng", "間":"khoảng; không gian", "会":"gặp; cuộc họp",
+    "社":"công ty; đền", "駅":"nhà ga", "魚":"cá", "道":"con đường", "帰":"về", "買":"mua", "立":"đứng"
   },
   "sentences": {
     "218179":"Đây là nhà hàng Ấn Độ tốt nhất Tokyo.",
@@ -126,6 +127,11 @@
     "225838": "Bắp cải cũng có thể ăn sống.",
     "228416": "Người Inca là một dân tộc sùng đạo.",
     "229183": "Dù bao nhiêu tuổi, vẫn có điều để học.",
-    "519112": "Sắp sáu giờ rồi."
+    "519112": "Sắp sáu giờ rồi.",
+    "75827": "Hai con đường giao nhau ở đó.",
+    "121489": "Mua hay không là tùy bạn.",
+    "122254": "Người Nhật có ăn nhiều cá không?",
+    "199523": "Dù ít đến đâu cũng đều có ích.",
+    "225536": "Cho tôi đến ga Grand Central."
   }
 }

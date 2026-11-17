@@ -25,7 +25,7 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark']) for
     await page.getByRole('button', { name: 'Chọn kết quả tìm kiếm' }).click();
     await expect(page.getByRole('button', { name: 'Bỏ chọn 国' })).toHaveAttribute('aria-pressed', 'true');
     await search.fill('');
-    await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('1 / 97');
+    await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('1 / 104');
     await search.fill('zzzz');
     await expect(page.getByText('Không tìm thấy chữ phù hợp.')).toBeVisible();
     await search.fill('');
@@ -59,11 +59,11 @@ test('home redirects safely when the Spring profile endpoint cannot connect', as
   expect(browserErrors).toEqual([]);
 });
 
-test('full catalog groups, pagination and filtered selection preserve the exact 97-character scope', async ({ page }) => {
+test('full catalog groups, pagination and filtered selection preserve the exact 104-character scope', async ({ page }) => {
   await page.goto('/guest/japanese');
-  await expect(page.getByText('Bộ kanji N5 tuyển chọn · 97', { exact: true })).toBeVisible();
+  await expect(page.getByText('Bộ kanji N5 tuyển chọn · 104', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Chọn kết quả tìm kiếm', exact: true }).click();
-  await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('97 / 97');
+  await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('104 / 104');
   await page.getByRole('button', { name: 'Trang sau', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Bỏ chọn 百', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Bỏ chọn tất cả', exact: true }).click();
@@ -75,7 +75,7 @@ test('full catalog groups, pagination and filtered selection preserve the exact 
   await page.getByRole('button', { name: 'Chọn kết quả tìm kiếm', exact: true }).click();
   await page.getByRole('searchbox').fill('会');
   await expect(page.getByRole('button', { name: 'Bỏ chọn 会', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('2 / 97');
+  await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('2 / 104');
 });
 
 test('Japanese reading, word and sentence controls speak exact kana without selecting a card', async ({ page }) => {

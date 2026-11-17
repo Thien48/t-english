@@ -98,7 +98,14 @@
   "休": "HƯU",
   "店": "ĐIẾM",
   "間": "GIAN",
-  "会": "HỘI"
+  "会": "HỘI",
+  "社": "XÃ",
+  "駅": "DỊCH",
+  "魚": "NGƯ",
+  "道": "ĐẠO",
+  "帰": "QUY",
+  "買": "MÃI",
+  "立": "LẬP"
  },
  "excludeWords": {
   "一": [
@@ -900,7 +907,19 @@
   "天の川": "dải Ngân Hà",
   "気持ち": "cảm giác; tâm trạng",
   "語る": "kể; nói chuyện",
-  "学ぶ": "học; học hỏi"
+  "学ぶ": "học; học hỏi",
+  "社会": "xã hội",
+  "駅": "nhà ga",
+  "魚": "cá",
+  "柔道": "judo; nhu đạo",
+  "水道": "nước máy; đường ống nước",
+  "道": "con đường",
+  "帰る": "về; trở về",
+  "帰り": "lúc về; đường về",
+  "買う": "mua",
+  "買い物": "mua sắm",
+  "立つ": "đứng",
+  "立てる": "dựng; lập (kế hoạch)"
  },
  "sentences": {
   "76494": "Hãy hỏi ở quầy báo.",
@@ -1276,6 +1295,27 @@
     "sentence": "毎日日本語を学びます。",
     "furigana": "{毎日|まいにち}{日本語|にほんご}を{学|まな}びます。",
     "translation": "Tôi học tiếng Nhật mỗi ngày."
+   }
+  },
+  "社": {
+   "on": {
+    "sentence": "会社は駅の近くにあります。",
+    "furigana": "{会社|かいしゃ}は{駅|えき}の{近|ちか}くにあります。",
+    "translation": "Công ty ở gần nhà ga."
+   }
+  },
+  "道": {
+   "on": {
+    "sentence": "水道の水を飲みます。",
+    "furigana": "{水道|すいどう}の{水|みず}を{飲|の}みます。",
+    "translation": "Tôi uống nước máy."
+   }
+  },
+  "帰": {
+   "kun": {
+    "sentence": "七時にうちへ帰ります。",
+    "furigana": "{七時|しちじ}にうちへ{帰|かえ}ります。",
+    "translation": "Tôi về nhà lúc bảy giờ."
    }
   }
  }

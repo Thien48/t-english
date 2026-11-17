@@ -1,4 +1,4 @@
-import { BookOpen, GraduationCap, Headphones, Languages, Mic2, Music2, Radio, ScrollText } from "lucide-react";
+import { BookA, BookOpen, BookText, GraduationCap, ListChecks, Headphones, Languages, Mic2, Music2, Radio, ScrollText } from "lucide-react";
 
 // Labels and descriptions live in src/i18n/messages.ts. available:false sections are hidden from navigation.
 export const learningSections = [
@@ -11,11 +11,17 @@ export const learningSections = [
   { slug: "teleprompter", labelKey: "learningTeleprompterLabel", descriptionKey: "learningTeleprompterDescription", icon: ScrollText, available: true },
   { slug: "speaking", labelKey: "learningSpeakingLabel", descriptionKey: "learningSpeakingDescription", icon: Mic2, available: true },
   { slug: "japanese", labelKey: "learningJapaneseLabel", descriptionKey: "learningJapaneseDescription", icon: Languages, available: true },
+  { slug: "japanese-vocabulary", labelKey: "learningJapaneseVocabularyLabel", descriptionKey: "learningJapaneseVocabularyDescription", icon: BookA, available: true },
+  { slug: "japanese-grammar", labelKey: "learningJapaneseGrammarLabel", descriptionKey: "learningJapaneseGrammarDescription", icon: BookText, available: true },
+  { slug: "japanese-practice", labelKey: "learningJapanesePracticeLabel", descriptionKey: "learningJapanesePracticeDescription", icon: ListChecks, available: true },
 ] as const;
 
 export const availableSections = learningSections.filter(item => item.available);
 
+/** Japanese course sections live under /japanese and /japanese-*; everything else belongs to English. */
+export const isJapaneseSection = (slug: string) => slug === "japanese" || slug.startsWith("japanese-");
+
 export const featureGroups = [
   { titleKey: "learningSkills", items: availableSections.filter(item => ["listening", "reading", "ipa"].includes(item.slug)) },
-  { titleKey: "learningTools", items: availableSections.filter(item => ["vocabulary", "teleprompter", "speaking", "japanese"].includes(item.slug)) },
+  { titleKey: "learningTools", items: availableSections.filter(item => ["vocabulary", "teleprompter", "speaking", "japanese", "japanese-vocabulary", "japanese-grammar", "japanese-practice"].includes(item.slug)) },
 ] as const;

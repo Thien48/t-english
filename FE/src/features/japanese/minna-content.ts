@@ -1,0 +1,191 @@
+import vocabularyData from './data/minna-vocabulary.json';
+import grammarData from './data/minna-grammar.json';
+import { kanjiSheets } from './kanji-sheets';
+
+// Lesson content supplied by the user (Minna no Nihongo lesson order 1–25). Vietnamese text is content,
+// not interface copy, so it is rendered with lang="vi" in every interface locale.
+export type VerbGroup = '1' | '2' | '3' | '3k';
+export type Verb = { lesson: number; kana: string; kanji: string; meaning: string; group: VerbGroup; note?: string };
+export type Adjective = { lesson: number; kana: string; kanji: string; meaning: string; kind: 'i' | 'na' };
+export type Adverb = { lesson: number; kana: string; kanji: string; meaning: string; example: string; exampleMeaning: string };
+export type Phrase = { lesson: number; text: string; meaning: string; situation: string };
+export type GrammarItem = { lesson: number; pattern: string; meaning: string; note?: string; examples: { japanese: string; vietnamese: string }[] };
+export type GrammarSection = { id: string; title: string; japanese: string; intro: string; rules?: string[]; conjugation?: VerbForm; table?: { head: string[]; rows: string[][] }; items: GrammarItem[] };
+export type GrammarQuestion = { lesson: number; question: string; options: string[]; answer: number; explanation: string };
+
+export const verbs = vocabularyData.verbs as Verb[];
+export const adjectives = vocabularyData.adjectives as Adjective[];
+export const adverbs = vocabularyData.adverbs as Adverb[];
+export const phrases = vocabularyData.phrases as Phrase[];
+export const kanjiLessons: Record<string, number> = vocabularyData.kanjiLessons;
+export const grammarSections = grammarData.sections as GrammarSection[];
+export const grammarQuestions = grammarData.questions as GrammarQuestion[];
+export const lessons = Array.from({ length: 25 }, (_, index) => index + 1);
+export const contentSource = { ...vocabularyData.source, reviewStatus: vocabularyData.review_status };
+
+/* ---------- Conjugation ---------- */
+export type VerbForm = 'masu' | 'masen' | 'mashita' | 'te' | 'nai' | 'dict' | 'ta';
+export const baseForms = ['masu', 'te', 'nai', 'dict', 'ta'] as const satisfies readonly VerbForm[];
+const toU: Record<string, string> = { い: 'う', き: 'く', ぎ: 'ぐ', し: 'す', ち: 'つ', に: 'ぬ', び: 'ぶ', み: 'む', り: 'る' };
+const toA: Record<string, string> = { い: 'わ', き: 'か', ぎ: 'が', し: 'さ', ち: 'た', に: 'な', び: 'ば', み: 'ま', り: 'ら' };
+const toTe: Record<string, string> = { い: 'って', ち: 'って', り: 'って', み: 'んで', び: 'んで', に: 'んで', き: 'いて', ぎ: 'いで', し: 'して' };
+const ending = { 2: { dict: 'る', nai: 'ない', te: 'て', ta: 'た' }, 3: { dict: 'する', nai: 'しない', te: 'して', ta: 'した' }, '3kana': { dict: 'くる', nai: 'こない', te: 'きて', ta: 'きた' }, '3kanji': { dict: '来る', nai: '来ない', te: '来て', ta: '来た' } } as const;
+const teToTa = (te: string) => te.replace('て', 'た').replace('で', 'だ');
+const isIku = (masu: string) => /(いきます|行きます)$/.test(masu);
+
+/** Conjugates a ます-form string. `script` selects kana or kanji spelling for irregular 来ます. */
+export function conjugateForm(masu: string, group: VerbGroup, form: VerbForm, script: 'kana' | 'kanji' = 'kana'): string {
+  const stem = masu.slice(0, -2);
+  if (form === 'masu') return masu;
+  if (form === 'masen') return `${stem}ません`;
+  if (form === 'mashita') return `${stem}ました`;
+  if (group === '2') return stem + ending[2][form];
+  if (group === '3') return masu.slice(0, -3) + ending[3][form];
+  if (group === '3k') {
+    // 来ます/きます: drop the irregular syllable plus ます, then add the form in the requested script.
+    const prefix = masu.slice(0, -3);
+    return prefix + (script === 'kanji' && masu.endsWith('来ます') ? ending['3kanji'][form] : ending['3kana'][form]);
+  }
+  const last = stem.slice(-1), before = stem.slice(0, -1);
+  if (form === 'dict') return before + toU[last];
+  if (form === 'nai') return masu === 'あります' ? 'ない' : `${before}${toA[last]}ない`;
+  const te = isIku(masu) ? 'って' : toTe[last];
+  return before + (form === 'te' ? te : teToTa(te));
+}
+
+export function conjugate(verb: Verb, form: VerbForm) {
+  return { kana: conjugateForm(verb.kana, verb.group, form, 'kana'), kanji: conjugateForm(verb.kanji, verb.group, form, 'kanji') };
+}
+
+/** Vietnamese rule explanation (content language) for a conjugation. */
+export function conjugationRule(verb: Verb, form: VerbForm): string {
+  if (form === 'masu') return 'Thể lịch sự gốc.';
+  if (form === 'masen' || form === 'mashita') return `Đổi đuôi ます → ${form === 'masen' ? 'ません (phủ định)' : 'ました (quá khứ)'}.`;
+  if (verb.group === '2') return `Nhóm II: bỏ ます, thêm ${ending[2][form]}.`;
+  if (verb.group === '3') return `Nhóm III: します → ${ending[3][form]}.`;
+  if (verb.group === '3k') return `Nhóm III: きます → ${ending['3kana'][form]}.`;
+  const last = verb.kana.slice(-3, -2);
+  if (form === 'dict') return `Nhóm I: âm 「${last}」 (hàng い) → 「${toU[last]}」 (hàng う).`;
+  if (form === 'nai') return verb.kana === 'あります' ? 'Đặc biệt: あります → ない.' : `Nhóm I: 「${last}」 → 「${toA[last]}」 + ない${last === 'い' ? ' (い đổi thành わ).' : '.'}`;
+  if (isIku(verb.kana)) return `Ngoại lệ: いきます → ${form === 'te' ? 'いって' : 'いった'}.`;
+  return `Nhóm I: 「${last}」 → 「${form === 'te' ? toTe[last] : teToTa(toTe[last])}」.`;
+}
+
+export type AdjectiveFormKey = 'negative' | 'past' | 'pastNegative' | 'connective' | 'become' | 'noun';
+export function adjectiveForms(adjective: Adjective): { key: AdjectiveFormKey; kanji: string; kana: string }[] {
+  const make = (key: AdjectiveFormKey, build: (word: string) => string) => ({ key, kanji: build(adjective.kanji), kana: build(adjective.kana) });
+  if (adjective.kind === 'i') {
+    const stem = (word: string) => word === 'いい' ? 'よ' : word.slice(0, -1);
+    return [make('negative', w => `${stem(w)}くない`), make('past', w => `${stem(w)}かった`), make('pastNegative', w => `${stem(w)}くなかった`), make('connective', w => `${stem(w)}くて`), make('become', w => `${stem(w)}くなります`), make('noun', w => `${w} N`)];
+  }
+  return [make('negative', w => `${w}じゃない`), make('past', w => `${w}だった`), make('pastNegative', w => `${w}じゃなかった`), make('connective', w => `${w}で`), make('become', w => `${w}になります`), make('noun', w => `${w}な N`)];
+}
+
+/* ---------- Practice question bank ---------- */
+export const quizKinds = ['vocab', 'vocabReverse', 'reading', 'kanji', 'conjugation', 'grammar', 'phrase'] as const;
+export type QuizKind = (typeof quizKinds)[number];
+// Lesson where each tested verb form is introduced; later forms are not asked before that lesson.
+export const formLesson: Partial<Record<VerbForm, number>> = { masen: 4, mashita: 4, te: 14, nai: 17, dict: 18, ta: 19 };
+export type QuizPrompt =
+  | { type: 'meaningOf'; word: string; reading?: string }
+  | { type: 'wordFor'; meaning: string }
+  | { type: 'readingOf'; word: string; meaning: string }
+  | { type: 'kanji'; character: string }
+  | { type: 'kanjiWord'; word: string; meaning: string }
+  | { type: 'conjugate'; word: string; reading?: string; meaning: string; group: VerbGroup; form: VerbForm }
+  | { type: 'blank'; sentence: string }
+  | { type: 'phraseMeaning'; text: string; situation: string }
+  | { type: 'phraseFor'; meaning: string; situation: string };
+export type QuizQuestion = { id: string; kind: QuizKind; lesson: number; prompt: QuizPrompt; options: string[]; optionsLang: 'ja' | 'vi'; answer: number; explanation?: string; speak?: string };
+
+type Random = () => number;
+export function shuffle<T>(items: readonly T[], random: Random = Math.random): T[] {
+  const copy = items.slice();
+  for (let index = copy.length - 1; index > 0; index--) { const swap = Math.floor(random() * (index + 1)); [copy[index], copy[swap]] = [copy[swap], copy[index]]; }
+  return copy;
+}
+function distractors(correct: string, pool: readonly string[], random: Random, count = 3) {
+  const out: string[] = [];
+  const seen = new Set([correct]);
+  for (const value of shuffle(pool, random)) { if (value && !seen.has(value)) { seen.add(value); out.push(value); } if (out.length >= count) break; }
+  return out;
+}
+function choice(base: Omit<QuizQuestion, 'options' | 'answer'>, correct: string, wrong: string[], random: Random): QuizQuestion | null {
+  if (wrong.length < 3) return null;
+  const options = shuffle([correct, ...wrong.slice(0, 3)], random);
+  return { ...base, options, answer: options.indexOf(correct) };
+}
+const label = (word: { kana: string; kanji: string }) => word.kanji !== word.kana ? `${word.kanji}（${word.kana}）` : word.kana;
+
+function conjugationDistractors(verb: Verb, form: VerbForm, correct: string, random: Random) {
+  const masu = verb.kana, stem = masu.slice(0, -2), before = stem.slice(0, -1);
+  const pool: Record<VerbForm, string[]> = {
+    masu: [], masen: [`${stem}ました`, `${stem}ませんでした`, `${stem}ましょう`, `${stem}ませんか`], mashita: [`${stem}ません`, `${stem}ませんでした`, `${stem}ましょう`, `${stem}ます`],
+    te: [`${before}って`, `${before}んで`, `${before}いて`, `${before}して`, `${before}いで`, `${stem}て`, `${stem}って`],
+    ta: [`${before}った`, `${before}んだ`, `${before}いた`, `${before}した`, `${before}いだ`, `${stem}た`, `${stem}った`],
+    nai: [`${before}あない`, `${before}かない`, `${before}わない`, `${before}らない`, `${stem}ない`, `${before}さない`, `${before}ない`],
+    dict: [`${stem}る`, `${before}う`, `${before}く`, `${before}る`, `${before}す`, `${before}む`, `${stem}う`],
+  };
+  let candidates = pool[form];
+  if (verb.group === '3' || verb.group === '3k') {
+    const prefix = masu.slice(0, -3);
+    const irregular: Partial<Record<VerbForm, string[]>> = { te: ['して', 'しって', 'すて', 'きて', 'くて', 'こて'], ta: ['した', 'しった', 'すた', 'きた', 'くた', 'こた'], nai: ['しない', 'さない', 'すない', 'こない', 'きない', 'くない'], dict: ['する', 'しる', 'すう', 'くる', 'きる', 'こる'] };
+    candidates = [...candidates, ...(irregular[form] ?? []).map(value => prefix + value)];
+  }
+  return distractors(correct, [...new Set(candidates)], random);
+}
+
+export type QuizOptions = { lessons: readonly number[]; kinds: readonly QuizKind[]; count: number; random?: Random };
+
+/** Builds a mixed round, taking questions from each selected kind in turn so no kind dominates. */
+export function buildQuiz({ lessons: chosen, kinds, count, random = Math.random }: QuizOptions): QuizQuestion[] {
+  const selected = new Set(chosen);
+  if (!selected.size || !kinds.length) return [];
+  const maxLesson = Math.max(...selected);
+  const inLesson = (item: { lesson: number }) => selected.has(item.lesson);
+  const words = [...verbs.map(w => ({ ...w, type: 'verb' as const })), ...adjectives.map(w => ({ ...w, type: 'adj' as const })), ...adverbs.map(w => ({ ...w, type: 'adv' as const }))];
+  const sameType = (type: string) => words.filter(word => word.type === type);
+  const banks: Record<QuizKind, () => (QuizQuestion | null)[]> = {
+    vocab: () => words.filter(inLesson).map((word, index) => choice({ id: `vocab-${index}-${word.kana}`, kind: 'vocab', lesson: word.lesson, prompt: { type: 'meaningOf', word: word.kanji, reading: word.kanji !== word.kana ? word.kana : undefined }, optionsLang: 'vi', speak: word.kana }, word.meaning, distractors(word.meaning, sameType(word.type).map(other => other.meaning), random), random)),
+    vocabReverse: () => words.filter(inLesson).map((word, index) => choice({ id: `reverse-${index}-${word.kana}`, kind: 'vocabReverse', lesson: word.lesson, prompt: { type: 'wordFor', meaning: word.meaning }, optionsLang: 'ja', speak: word.kana }, label(word), distractors(label(word), sameType(word.type).filter(other => other.meaning !== word.meaning).map(label), random), random)),
+    reading: () => words.filter(word => inLesson(word) && word.kanji !== word.kana).map((word, index) => choice({ id: `reading-${index}-${word.kana}`, kind: 'reading', lesson: word.lesson, prompt: { type: 'readingOf', word: word.kanji, meaning: word.meaning }, optionsLang: 'ja', speak: word.kana }, word.kana, distractors(word.kana, words.filter(other => other.type === word.type && Math.abs(other.kana.length - word.kana.length) <= 2).map(other => other.kana), random), random)),
+    kanji: () => {
+      const sheets = kanjiSheets.filter(sheet => selected.has(kanjiLessons[sheet.character]));
+      const meaningLabel = (sheet: (typeof kanjiSheets)[number]) => `${sheet.hanViet} · ${sheet.meaningVi}`;
+      const allWords = kanjiSheets.flatMap(sheet => [...sheet.on.words, ...sheet.kun.words]);
+      return sheets.flatMap(sheet => {
+        const lesson = kanjiLessons[sheet.character];
+        const identity = choice({ id: `kanji-${sheet.character}`, kind: 'kanji', lesson, prompt: { type: 'kanji', character: sheet.character }, optionsLang: 'vi' }, meaningLabel(sheet), distractors(meaningLabel(sheet), kanjiSheets.map(meaningLabel), random), random);
+        const sheetWords = [...sheet.on.words, ...sheet.kun.words];
+        const word = sheetWords[Math.floor(random() * sheetWords.length)];
+        const reading = word && choice({ id: `kanji-word-${sheet.character}-${word.word}`, kind: 'kanji', lesson, prompt: { type: 'kanjiWord', word: word.word, meaning: word.meaningVi }, optionsLang: 'ja', speak: word.reading }, word.reading, distractors(word.reading, allWords.map(other => other.reading), random), random);
+        return [identity, reading ?? null];
+      });
+    },
+    conjugation: () => {
+      const forms = (Object.keys(formLesson) as VerbForm[]).filter(form => (formLesson[form] ?? 99) <= maxLesson);
+      if (!forms.length) return [];
+      const pool = verbs.filter(inLesson).length ? verbs.filter(inLesson) : verbs.filter(verb => verb.lesson <= maxLesson);
+      return pool.map((verb, index) => {
+        const form = forms[Math.floor(random() * forms.length)];
+        const correct = conjugateForm(verb.kana, verb.group, form);
+        return choice({ id: `conj-${index}-${verb.kana}-${form}`, kind: 'conjugation', lesson: verb.lesson, prompt: { type: 'conjugate', word: verb.kanji, reading: verb.kanji !== verb.kana ? verb.kana : undefined, meaning: verb.meaning, group: verb.group, form }, optionsLang: 'ja', explanation: conjugationRule(verb, form), speak: correct }, correct, conjugationDistractors(verb, form, correct, random), random);
+      });
+    },
+    grammar: () => grammarQuestions.filter(inLesson).map((question, index) => choice({ id: `grammar-${index}`, kind: 'grammar', lesson: question.lesson, prompt: { type: 'blank', sentence: question.question }, optionsLang: 'ja', explanation: question.explanation }, question.options[question.answer], question.options.filter((_, option) => option !== question.answer), random)),
+    phrase: () => phrases.filter(inLesson).map((phrase, index) => random() < 0.5
+      ? choice({ id: `phrase-${index}-meaning`, kind: 'phrase', lesson: phrase.lesson, prompt: { type: 'phraseMeaning', text: phrase.text, situation: phrase.situation }, optionsLang: 'vi', speak: phrase.text }, phrase.meaning, distractors(phrase.meaning, phrases.map(other => other.meaning), random), random)
+      : choice({ id: `phrase-${index}-text`, kind: 'phrase', lesson: phrase.lesson, prompt: { type: 'phraseFor', meaning: phrase.meaning, situation: phrase.situation }, optionsLang: 'ja', speak: phrase.text }, phrase.text, distractors(phrase.text, phrases.map(other => other.text), random), random)),
+  };
+  const active = kinds.map(kind => shuffle(banks[kind]().filter((question): question is QuizQuestion => question !== null), random)).filter(bank => bank.length);
+  const out: QuizQuestion[] = [];
+  for (let turn = 0; out.length < count && active.some(bank => bank.length); turn++) {
+    const bank = active[turn % active.length];
+    const next = bank.pop();
+    if (next) out.push(next);
+  }
+  return shuffle(out, random);
+}
+
+/** Text a learner hears for a prompt-free speak target: strip study markers and spacing. */
+export const speakable = (text: string) => text.replace(/[～\[\]［］()（）]/g, '').replace(/\s+/g, '');

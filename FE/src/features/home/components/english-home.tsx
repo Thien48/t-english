@@ -5,13 +5,13 @@ import { ArrowRight } from "lucide-react";
 import { AppCard } from "@/components/app-card";
 import { useLocale } from "@/i18n/locale-provider";
 import { courseCopy } from "@/i18n/courses";
-import { availableSections } from "../navigation";
+import { availableSections, isJapaneseSection } from "../navigation";
 import styles from "./english-home.module.css";
 
 export function EnglishHome() {
   const { locale, t } = useLocale();
   const copy = courseCopy[locale].englishHome;
-  const available = availableSections.filter(item => item.slug !== "ipa" && item.slug !== "japanese");
+  const available = availableSections.filter(item => item.slug !== "ipa" && !isJapaneseSection(item.slug));
 
   return <div className={styles.page} lang={locale}>
     <header className={styles.intro}>

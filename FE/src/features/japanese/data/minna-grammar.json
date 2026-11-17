@@ -1,0 +1,1742 @@
+{
+ "source": {
+  "name": "User-supplied lesson page (Minna no Nihongo lesson order 1–25)",
+  "sha256": "24d9f80010989f484725a608b344446b33bf4f2743716d381ced30e0dd57fc2d",
+  "importedAt": "2026-11-17"
+ },
+ "review_status": "reviewed",
+ "reviewNote": "Content supplied and confirmed by the user on 2026-11-17.",
+ "sections": [
+  {
+   "id": "danh-tu",
+   "title": "Câu danh từ & tính từ (thể lịch sự)",
+   "japanese": "です",
+   "intro": "Nền tảng của mọi câu tiếng Nhật: danh từ và tính từ đi với です. Thể lịch sự dùng khi nói với người không thân, cấp trên, khách hàng.",
+   "table": {
+    "head": [
+     "",
+     "Khẳng định",
+     "Phủ định",
+     "Quá khứ",
+     "Quá khứ phủ định"
+    ],
+    "rows": [
+     [
+      "Danh từ",
+      "がくせいです",
+      "がくせいじゃありません",
+      "がくせいでした",
+      "がくせいじゃありませんでした"
+     ],
+     [
+      "Tính từ な",
+      "しずかです",
+      "しずかじゃありません",
+      "しずかでした",
+      "しずかじゃありませんでした"
+     ],
+     [
+      "Tính từ い",
+      "たかいです",
+      "たかくないです",
+      "たかかったです",
+      "たかくなかったです"
+     ],
+     [
+      "いい (đặc biệt)",
+      "いいです",
+      "よくないです",
+      "よかったです",
+      "よくなかったです"
+     ]
+    ]
+   },
+   "items": [
+    {
+     "lesson": 1,
+     "pattern": "N1 は N2 です",
+     "meaning": "N1 là N2",
+     "examples": [
+      {
+       "japanese": "わたしは マイク・ミラーです。",
+       "vietnamese": "Tôi là Mike Miller."
+      }
+     ]
+    },
+    {
+     "lesson": 1,
+     "pattern": "N1 は N2 じゃ(では) ありません",
+     "meaning": "N1 không phải là N2",
+     "examples": [
+      {
+       "japanese": "サントスさんは がくせいじゃ ありません。",
+       "vietnamese": "Anh Santos không phải là sinh viên."
+      }
+     ]
+    },
+    {
+     "lesson": 1,
+     "pattern": "～ですか",
+     "meaning": "Câu hỏi: thêm か vào cuối câu",
+     "examples": [
+      {
+       "japanese": "ミラーさんは アメリカじんですか。",
+       "vietnamese": "Anh Miller là người Mỹ phải không?"
+      }
+     ]
+    },
+    {
+     "lesson": 1,
+     "pattern": "N も",
+     "meaning": "N cũng…",
+     "examples": [
+      {
+       "japanese": "わたしも かいしゃいんです。",
+       "vietnamese": "Tôi cũng là nhân viên công ty."
+      }
+     ]
+    },
+    {
+     "lesson": 1,
+     "pattern": "N1 の N2",
+     "meaning": "N2 của / thuộc N1",
+     "examples": [
+      {
+       "japanese": "IMCの しゃいん",
+       "vietnamese": "Nhân viên của công ty IMC"
+      }
+     ]
+    },
+    {
+     "lesson": 2,
+     "pattern": "これ / それ / あれ は N です",
+     "meaning": "Cái này / cái đó / cái kia là N",
+     "examples": [
+      {
+       "japanese": "これは じしょです。",
+       "vietnamese": "Đây là quyển từ điển."
+      }
+     ]
+    },
+    {
+     "lesson": 2,
+     "pattern": "この / その / あの + N",
+     "meaning": "N này / đó / kia",
+     "examples": [
+      {
+       "japanese": "この ほんは わたしのです。",
+       "vietnamese": "Quyển sách này là của tôi."
+      }
+     ]
+    },
+    {
+     "lesson": 3,
+     "pattern": "ここ / そこ / あそこ は N です",
+     "meaning": "Chỗ này / đó / kia là N",
+     "examples": [
+      {
+       "japanese": "ここは しょくどうです。",
+       "vietnamese": "Đây là nhà ăn."
+      }
+     ]
+    },
+    {
+     "lesson": 8,
+     "pattern": "N は Aい / Aな です",
+     "meaning": "N thì (tính từ)",
+     "examples": [
+      {
+       "japanese": "ふじさんは たかいです。",
+       "vietnamese": "Núi Phú Sĩ cao."
+      },
+      {
+       "japanese": "ハノイは にぎやかです。",
+       "vietnamese": "Hà Nội náo nhiệt."
+      }
+     ]
+    },
+    {
+     "lesson": 8,
+     "pattern": "Aい + N / Aな + な + N",
+     "meaning": "Tính từ bổ nghĩa cho danh từ",
+     "examples": [
+      {
+       "japanese": "たかい やま",
+       "vietnamese": "Ngọn núi cao"
+      },
+      {
+       "japanese": "しずかな まち",
+       "vietnamese": "Thành phố yên tĩnh"
+      }
+     ]
+    },
+    {
+     "lesson": 9,
+     "pattern": "N が すき / きらい / じょうず / へた です",
+     "meaning": "Thích / ghét / giỏi / kém N",
+     "examples": [
+      {
+       "japanese": "わたしは りょうりが すきです。",
+       "vietnamese": "Tôi thích nấu ăn."
+      }
+     ]
+    },
+    {
+     "lesson": 12,
+     "pattern": "N1 は N2 より Aです",
+     "meaning": "N1 (tính từ) hơn N2",
+     "examples": [
+      {
+       "japanese": "この くるまは あの くるまより たかいです。",
+       "vietnamese": "Xe này đắt hơn xe kia."
+      }
+     ]
+    },
+    {
+     "lesson": 12,
+     "pattern": "N1 と N2 と どちらが Aですか — N1 の ほうが Aです",
+     "meaning": "Giữa N1 và N2, cái nào hơn? — N1 hơn",
+     "examples": [
+      {
+       "japanese": "サッカーと やきゅうと どちらが すきですか。",
+       "vietnamese": "Bóng đá và bóng chày, bạn thích cái nào hơn?"
+      }
+     ]
+    },
+    {
+     "lesson": 12,
+     "pattern": "N1［の なか］で 何/どこ/だれ が いちばん Aですか",
+     "meaning": "Trong N1, cái gì/ở đâu/ai … nhất",
+     "examples": [
+      {
+       "japanese": "にほんで どこが いちばん きれいですか。",
+       "vietnamese": "Ở Nhật chỗ nào đẹp nhất?"
+      }
+     ]
+    },
+    {
+     "lesson": 16,
+     "pattern": "Aい → Aくて、 Aな/N → で、",
+     "meaning": "Nối tính từ / danh từ: và, lại…",
+     "examples": [
+      {
+       "japanese": "この へやは ひろくて、あかるいです。",
+       "vietnamese": "Phòng này rộng và sáng."
+      },
+      {
+       "japanese": "カリナさんは きれいで、しんせつです。",
+       "vietnamese": "Chị Karina đẹp và tốt bụng."
+      }
+     ]
+    },
+    {
+     "lesson": 19,
+     "pattern": "Aい → Aく なります / Aな・N → に なります",
+     "meaning": "Trở nên…",
+     "examples": [
+      {
+       "japanese": "さむく なりました。",
+       "vietnamese": "Trời đã trở lạnh."
+      },
+      {
+       "japanese": "げんきに なりました。",
+       "vietnamese": "Đã khỏe lại."
+      },
+      {
+       "japanese": "いしゃに なりたいです。",
+       "vietnamese": "Tôi muốn trở thành bác sĩ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-masu",
+   "title": "Thể ます",
+   "japanese": "ます形",
+   "intro": "Thể lịch sự của động từ. Bỏ ます đi ta được “gốc ます” (V-stem) — dùng để ghép với たい, に いきます…",
+   "rules": [
+    "Khẳng định: ～ます",
+    "Phủ định: ～ません",
+    "Quá khứ: ～ました",
+    "Quá khứ phủ định: ～ませんでした"
+   ],
+   "table": {
+    "head": [
+     "",
+     "Hiện tại/Tương lai",
+     "Phủ định",
+     "Quá khứ",
+     "Quá khứ phủ định"
+    ],
+    "rows": [
+     [
+      "Nhóm I",
+      "かきます",
+      "かきません",
+      "かきました",
+      "かきませんでした"
+     ],
+     [
+      "Nhóm II",
+      "たべます",
+      "たべません",
+      "たべました",
+      "たべませんでした"
+     ],
+     [
+      "Nhóm III",
+      "します / きます",
+      "しません / きません",
+      "しました / きました",
+      "しませんでした / きませんでした"
+     ]
+    ]
+   },
+   "items": [
+    {
+     "lesson": 4,
+     "pattern": "V ます / ません / ました / ませんでした",
+     "meaning": "Hành động hiện tại – tương lai – quá khứ",
+     "examples": [
+      {
+       "japanese": "まいあさ 6じに おきます。",
+       "vietnamese": "Mỗi sáng tôi dậy lúc 6 giờ."
+      },
+      {
+       "japanese": "きのう べんきょうしませんでした。",
+       "vietnamese": "Hôm qua tôi đã không học."
+      }
+     ]
+    },
+    {
+     "lesson": 4,
+     "pattern": "N(thời gian) に V ます",
+     "meaning": "Làm V vào lúc…",
+     "examples": [
+      {
+       "japanese": "7じ はんに ねます。",
+       "vietnamese": "Tôi ngủ lúc 7 giờ rưỡi."
+      }
+     ]
+    },
+    {
+     "lesson": 4,
+     "pattern": "N1 から N2 まで",
+     "meaning": "Từ N1 đến N2",
+     "examples": [
+      {
+       "japanese": "9じから 5じまで はたらきます。",
+       "vietnamese": "Tôi làm việc từ 9 giờ đến 5 giờ."
+      }
+     ]
+    },
+    {
+     "lesson": 5,
+     "pattern": "N(địa điểm) へ いきます / きます / かえります",
+     "meaning": "Đi / đến / về đâu",
+     "examples": [
+      {
+       "japanese": "きょうとへ いきます。",
+       "vietnamese": "Tôi đi Kyoto."
+      }
+     ]
+    },
+    {
+     "lesson": 5,
+     "pattern": "N(phương tiện) で いきます",
+     "meaning": "Đi bằng phương tiện",
+     "examples": [
+      {
+       "japanese": "でんしゃで いきます。",
+       "vietnamese": "Tôi đi bằng tàu điện."
+      }
+     ]
+    },
+    {
+     "lesson": 5,
+     "pattern": "N(người) と V ます",
+     "meaning": "Làm V cùng ai",
+     "examples": [
+      {
+       "japanese": "かぞくと にほんへ きました。",
+       "vietnamese": "Tôi đã đến Nhật cùng gia đình."
+      }
+     ]
+    },
+    {
+     "lesson": 6,
+     "pattern": "N を V ます",
+     "meaning": "Trợ từ を chỉ đối tượng của hành động",
+     "examples": [
+      {
+       "japanese": "ジュースを のみます。",
+       "vietnamese": "Tôi uống nước hoa quả."
+      }
+     ]
+    },
+    {
+     "lesson": 6,
+     "pattern": "N(địa điểm) で V ます",
+     "meaning": "Làm V ở đâu",
+     "examples": [
+      {
+       "japanese": "えきで しんぶんを かいます。",
+       "vietnamese": "Tôi mua báo ở ga."
+      }
+     ]
+    },
+    {
+     "lesson": 6,
+     "pattern": "V ませんか",
+     "meaning": "Mời / rủ: …không?",
+     "examples": [
+      {
+       "japanese": "いっしょに きょうとへ いきませんか。",
+       "vietnamese": "Cùng đi Kyoto không?"
+      }
+     ]
+    },
+    {
+     "lesson": 6,
+     "pattern": "V ましょう",
+     "meaning": "Cùng… nào (hưởng ứng, đề nghị)",
+     "examples": [
+      {
+       "japanese": "ちょっと やすみましょう。",
+       "vietnamese": "Nghỉ một chút nào."
+      }
+     ]
+    },
+    {
+     "lesson": 7,
+     "pattern": "N(công cụ) で V ます",
+     "meaning": "Làm V bằng công cụ / ngôn ngữ",
+     "examples": [
+      {
+       "japanese": "はしで たべます。",
+       "vietnamese": "Ăn bằng đũa."
+      },
+      {
+       "japanese": "にほんごで レポートを かきます。",
+       "vietnamese": "Viết báo cáo bằng tiếng Nhật."
+      }
+     ]
+    },
+    {
+     "lesson": 7,
+     "pattern": "N(người) に あげます / かします / おしえます",
+     "meaning": "Cho / cho mượn / dạy ai",
+     "examples": [
+      {
+       "japanese": "きむらさんに はなを あげました。",
+       "vietnamese": "Tôi đã tặng hoa cho chị Kimura."
+      }
+     ]
+    },
+    {
+     "lesson": 7,
+     "pattern": "N(người) に もらいます / かります / ならいます",
+     "meaning": "Nhận / mượn / học từ ai",
+     "examples": [
+      {
+       "japanese": "カリナさんに CDを かりました。",
+       "vietnamese": "Tôi đã mượn CD của chị Karina."
+      }
+     ]
+    },
+    {
+     "lesson": 13,
+     "pattern": "V(bỏ ます) たいです",
+     "meaning": "Muốn làm V",
+     "note": "Chia như tính từ い: ～たくないです, ～たかったです",
+     "examples": [
+      {
+       "japanese": "おきなわへ いきたいです。",
+       "vietnamese": "Tôi muốn đi Okinawa."
+      },
+      {
+       "japanese": "なにも たべたくないです。",
+       "vietnamese": "Tôi chẳng muốn ăn gì."
+      }
+     ]
+    },
+    {
+     "lesson": 13,
+     "pattern": "N(địa điểm) へ V(bỏ ます) / N に いきます",
+     "meaning": "Đi đâu để làm gì",
+     "examples": [
+      {
+       "japanese": "こうべへ インドりょうりを たべに いきます。",
+       "vietnamese": "Tôi đi Kobe để ăn món Ấn Độ."
+      }
+     ]
+    },
+    {
+     "lesson": 13,
+     "pattern": "N が ほしいです",
+     "meaning": "Muốn có N",
+     "examples": [
+      {
+       "japanese": "わたしは くるまが ほしいです。",
+       "vietnamese": "Tôi muốn có ô tô."
+      }
+     ]
+    },
+    {
+     "lesson": 14,
+     "pattern": "V ましょうか",
+     "meaning": "Tôi … giúp cho nhé? (đề nghị giúp)",
+     "examples": [
+      {
+       "japanese": "タクシーを よびましょうか。",
+       "vietnamese": "Để tôi gọi taxi cho nhé?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-te",
+   "title": "Thể て",
+   "japanese": "て形",
+   "intro": "Thể quan trọng nhất ở N5: dùng để nhờ vả, xin phép, cấm đoán, diễn tả trạng thái và nối các hành động.",
+   "rules": [
+    "Nhóm I: い・ち・り → って ｜ み・び・に → んで ｜ き → いて ｜ ぎ → いで ｜ し → して",
+    "Ngoại lệ: いきます → いって",
+    "Nhóm II: bỏ ます + て (たべます → たべて)",
+    "Nhóm III: します → して ｜ きます → きて"
+   ],
+   "conjugation": "te",
+   "items": [
+    {
+     "lesson": 14,
+     "pattern": "V て ください",
+     "meaning": "Hãy làm V / Làm ơn V",
+     "examples": [
+      {
+       "japanese": "すみませんが、しおを とって ください。",
+       "vietnamese": "Xin lỗi, làm ơn lấy giúp lọ muối."
+      }
+     ]
+    },
+    {
+     "lesson": 14,
+     "pattern": "V て います (đang)",
+     "meaning": "Đang làm V",
+     "examples": [
+      {
+       "japanese": "ミラーさんは いま でんわを かけて います。",
+       "vietnamese": "Anh Miller đang gọi điện thoại."
+      }
+     ]
+    },
+    {
+     "lesson": 15,
+     "pattern": "V て も いいです(か)",
+     "meaning": "Được phép làm V / Làm V có được không?",
+     "examples": [
+      {
+       "japanese": "しゃしんを とっても いいですか。",
+       "vietnamese": "Tôi chụp ảnh có được không?"
+      }
+     ]
+    },
+    {
+     "lesson": 15,
+     "pattern": "V ては いけません",
+     "meaning": "Không được làm V (cấm)",
+     "examples": [
+      {
+       "japanese": "ここで たばこを すっては いけません。",
+       "vietnamese": "Không được hút thuốc ở đây."
+      }
+     ]
+    },
+    {
+     "lesson": 15,
+     "pattern": "V て います (trạng thái, nghề nghiệp)",
+     "meaning": "Diễn tả trạng thái kết quả, thói quen, công việc",
+     "examples": [
+      {
+       "japanese": "わたしは けっこんして います。",
+       "vietnamese": "Tôi đã kết hôn."
+      },
+      {
+       "japanese": "おおさかに すんで います。",
+       "vietnamese": "Tôi đang sống ở Osaka."
+      }
+     ]
+    },
+    {
+     "lesson": 16,
+     "pattern": "V1 て、V2 て、V3 ます",
+     "meaning": "Làm V1, rồi V2, rồi V3 (liệt kê theo trình tự)",
+     "examples": [
+      {
+       "japanese": "あさ ジョギングを して、シャワーを あびて、かいしゃへ いきます。",
+       "vietnamese": "Sáng tôi chạy bộ, tắm rồi đi làm."
+      }
+     ]
+    },
+    {
+     "lesson": 16,
+     "pattern": "V1 て から、V2",
+     "meaning": "Sau khi làm V1 thì V2",
+     "examples": [
+      {
+       "japanese": "しごとが おわってから、のみに いきます。",
+       "vietnamese": "Sau khi xong việc tôi đi uống."
+      }
+     ]
+    },
+    {
+     "lesson": 24,
+     "pattern": "V て あげます / もらいます / くれます",
+     "meaning": "Làm V cho ai / được ai làm V cho / ai đó làm V cho mình",
+     "examples": [
+      {
+       "japanese": "わたしは きむらさんに ほんを かして あげました。",
+       "vietnamese": "Tôi đã cho chị Kimura mượn sách."
+      },
+      {
+       "japanese": "ははは セーターを おくって くれました。",
+       "vietnamese": "Mẹ đã gửi áo len cho tôi."
+      }
+     ]
+    },
+    {
+     "lesson": 25,
+     "pattern": "V て も / Aい くて も / Aな・N で も",
+     "meaning": "Dù… cũng / kể cả…",
+     "examples": [
+      {
+       "japanese": "あめが ふっても、せんたくします。",
+       "vietnamese": "Dù mưa tôi vẫn giặt đồ."
+      },
+      {
+       "japanese": "やすくても、かいません。",
+       "vietnamese": "Dù rẻ tôi cũng không mua."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-nai",
+   "title": "Thể ない",
+   "japanese": "ない形",
+   "intro": "Thể phủ định dạng thông thường. Dùng để cấm nhẹ nhàng, nói về nghĩa vụ và sự không cần thiết.",
+   "rules": [
+    "Nhóm I: âm い → âm あ + ない (かきます → かかない). Riêng い → わ: かいます → かわない",
+    "Đặc biệt: あります → ない",
+    "Nhóm II: bỏ ます + ない (たべます → たべない)",
+    "Nhóm III: します → しない ｜ きます → こない"
+   ],
+   "conjugation": "nai",
+   "items": [
+    {
+     "lesson": 17,
+     "pattern": "V ないで ください",
+     "meaning": "Xin đừng làm V",
+     "examples": [
+      {
+       "japanese": "ここで しゃしんを とらないで ください。",
+       "vietnamese": "Xin đừng chụp ảnh ở đây."
+      }
+     ]
+    },
+    {
+     "lesson": 17,
+     "pattern": "V なければ なりません",
+     "meaning": "Phải làm V",
+     "examples": [
+      {
+       "japanese": "くすりを のまなければ なりません。",
+       "vietnamese": "Tôi phải uống thuốc."
+      }
+     ]
+    },
+    {
+     "lesson": 17,
+     "pattern": "V なくても いいです",
+     "meaning": "Không cần làm V cũng được",
+     "examples": [
+      {
+       "japanese": "あした こなくても いいです。",
+       "vietnamese": "Ngày mai không cần đến cũng được."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-tu-dien",
+   "title": "Thể từ điển (thể る)",
+   "japanese": "辞書形",
+   "intro": "Dạng gốc của động từ — dạng tra trong từ điển, đồng thời là thể thông thường khẳng định ở hiện tại.",
+   "rules": [
+    "Nhóm I: âm い → âm う (かきます → かく, のみます → のむ)",
+    "Nhóm II: bỏ ます + る (たべます → たべる)",
+    "Nhóm III: します → する ｜ きます → くる"
+   ],
+   "conjugation": "dict",
+   "items": [
+    {
+     "lesson": 18,
+     "pattern": "N / V(từ điển) こと が できます",
+     "meaning": "Có thể làm V",
+     "examples": [
+      {
+       "japanese": "ミラーさんは かんじを よむ ことが できます。",
+       "vietnamese": "Anh Miller có thể đọc kanji."
+      },
+      {
+       "japanese": "カードで はらう ことが できます。",
+       "vietnamese": "Có thể trả bằng thẻ."
+      }
+     ]
+    },
+    {
+     "lesson": 18,
+     "pattern": "わたしの しゅみは V(từ điển) こと です",
+     "meaning": "Sở thích của tôi là V",
+     "examples": [
+      {
+       "japanese": "わたしの しゅみは えを かく ことです。",
+       "vietnamese": "Sở thích của tôi là vẽ tranh."
+      }
+     ]
+    },
+    {
+     "lesson": 18,
+     "pattern": "V(từ điển) / N の / số lượng まえに、V2",
+     "meaning": "Trước khi V thì V2",
+     "examples": [
+      {
+       "japanese": "ねる まえに、ほんを よみます。",
+       "vietnamese": "Trước khi ngủ tôi đọc sách."
+      },
+      {
+       "japanese": "しょくじの まえに、てを あらいます。",
+       "vietnamese": "Trước bữa ăn tôi rửa tay."
+      }
+     ]
+    },
+    {
+     "lesson": 23,
+     "pattern": "V(từ điển) と、～",
+     "meaning": "Hễ V thì (kết quả tất yếu)",
+     "examples": [
+      {
+       "japanese": "この ボタンを おすと、おつりが でます。",
+       "vietnamese": "Hễ bấm nút này thì tiền thừa sẽ ra."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-ta",
+   "title": "Thể た",
+   "japanese": "た形",
+   "intro": "Thể quá khứ dạng thông thường. Cách chia giống hệt thể て, chỉ đổi て→た, で→だ.",
+   "rules": [
+    "Giống thể て: て → た, で → だ (かいて → かいた, のんで → のんだ)",
+    "Ngoại lệ: いきます → いった",
+    "Nhóm III: します → した ｜ きます → きた"
+   ],
+   "conjugation": "ta",
+   "items": [
+    {
+     "lesson": 19,
+     "pattern": "V た ことが あります",
+     "meaning": "Đã từng làm V (kinh nghiệm)",
+     "examples": [
+      {
+       "japanese": "わたしは ふじさんに のぼった ことが あります。",
+       "vietnamese": "Tôi đã từng leo núi Phú Sĩ."
+      }
+     ]
+    },
+    {
+     "lesson": 19,
+     "pattern": "V1 たり、V2 たり します",
+     "meaning": "Lúc thì V1, lúc thì V2 (liệt kê tiêu biểu)",
+     "examples": [
+      {
+       "japanese": "にちようびは テニスを したり、えいがを みたり します。",
+       "vietnamese": "Chủ nhật tôi lúc thì chơi tennis, lúc thì xem phim."
+      }
+     ]
+    },
+    {
+     "lesson": 25,
+     "pattern": "V た ら / Aい かったら / Aな・N だったら",
+     "meaning": "Nếu… thì / Sau khi… thì",
+     "examples": [
+      {
+       "japanese": "あめが ふったら、いきません。",
+       "vietnamese": "Nếu mưa tôi sẽ không đi."
+      },
+      {
+       "japanese": "10じに なったら、でかけましょう。",
+       "vietnamese": "Đến 10 giờ thì ta ra ngoài nhé."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-thuong",
+   "title": "Thể thông thường (普通形)",
+   "japanese": "普通形",
+   "intro": "Cách nói thân mật với bạn bè, gia đình; đồng thời là dạng bắt buộc đứng trước と おもいます, と いいます, とき, bổ nghĩa cho danh từ…",
+   "table": {
+    "head": [
+     "",
+     "Hiện tại",
+     "Phủ định",
+     "Quá khứ",
+     "Quá khứ phủ định"
+    ],
+    "rows": [
+     [
+      "Động từ",
+      "かく",
+      "かかない",
+      "かいた",
+      "かかなかった"
+     ],
+     [
+      "Tính từ い",
+      "あつい",
+      "あつくない",
+      "あつかった",
+      "あつくなかった"
+     ],
+     [
+      "Tính từ な",
+      "しずかだ",
+      "しずかじゃない",
+      "しずかだった",
+      "しずかじゃなかった"
+     ],
+     [
+      "Danh từ",
+      "あめだ",
+      "あめじゃない",
+      "あめだった",
+      "あめじゃなかった"
+     ]
+    ]
+   },
+   "items": [
+    {
+     "lesson": 20,
+     "pattern": "Hội thoại thân mật",
+     "meaning": "Bỏ です/ます, dùng thể thông thường; câu hỏi lên giọng, thường lược か",
+     "examples": [
+      {
+       "japanese": "あした とうきょうへ いく？ — うん、いく。",
+       "vietnamese": "Mai đi Tokyo không? — Ừ, đi."
+      },
+      {
+       "japanese": "コーヒー、のむ？ — ううん、のまない。",
+       "vietnamese": "Uống cà phê không? — Không, không uống."
+      }
+     ]
+    },
+    {
+     "lesson": 21,
+     "pattern": "Thể thông thường と おもいます",
+     "meaning": "Tôi nghĩ là…",
+     "examples": [
+      {
+       "japanese": "あした あめが ふると おもいます。",
+       "vietnamese": "Tôi nghĩ mai trời sẽ mưa."
+      },
+      {
+       "japanese": "ミラーさんは もう かえったと おもいます。",
+       "vietnamese": "Tôi nghĩ anh Miller đã về rồi."
+      }
+     ]
+    },
+    {
+     "lesson": 21,
+     "pattern": "「câu nói」/ Thể thông thường と いいます",
+     "meaning": "Nói rằng…",
+     "examples": [
+      {
+       "japanese": "ねる まえに、「おやすみなさい」と いいます。",
+       "vietnamese": "Trước khi ngủ, nói “Chúc ngủ ngon”."
+      },
+      {
+       "japanese": "ミラーさんは らいしゅう とうきょうへ しゅっちょうすると いいました。",
+       "vietnamese": "Anh Miller nói tuần sau sẽ đi công tác Tokyo."
+      }
+     ]
+    },
+    {
+     "lesson": 21,
+     "pattern": "Thể thông thường でしょう？",
+     "meaning": "…nhỉ? (xác nhận, mong người nghe đồng tình)",
+     "examples": [
+      {
+       "japanese": "あした パーティーに いくでしょう？",
+       "vietnamese": "Mai cậu đi tiệc đúng không?"
+      }
+     ]
+    },
+    {
+     "lesson": 22,
+     "pattern": "Thể thông thường + N",
+     "meaning": "Mệnh đề bổ nghĩa cho danh từ",
+     "examples": [
+      {
+       "japanese": "これは ミラーさんが すんで いる うちです。",
+       "vietnamese": "Đây là ngôi nhà anh Miller đang sống."
+      },
+      {
+       "japanese": "きのう かった ほん",
+       "vietnamese": "Quyển sách đã mua hôm qua"
+      }
+     ]
+    },
+    {
+     "lesson": 23,
+     "pattern": "V(từ điển/ない/た)・Aい・Aな な・N の + とき、～",
+     "meaning": "Khi…",
+     "examples": [
+      {
+       "japanese": "としょかんで ほんを かりる とき、カードが いります。",
+       "vietnamese": "Khi mượn sách ở thư viện thì cần thẻ."
+      },
+      {
+       "japanese": "ひまな とき、ほんを よみます。",
+       "vietnamese": "Lúc rảnh tôi đọc sách."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "lesson": 1,
+   "question": "わたし＿＿ ベトナムじんです。",
+   "options": [
+    "は",
+    "を",
+    "へ",
+    "で"
+   ],
+   "answer": 0,
+   "explanation": "N1 は N2 です: は đánh dấu chủ đề."
+  },
+  {
+   "lesson": 1,
+   "question": "ミラーさんは かいしゃいんです。わたし＿＿ かいしゃいんです。",
+   "options": [
+    "も",
+    "は",
+    "の",
+    "が"
+   ],
+   "answer": 0,
+   "explanation": "も = cũng."
+  },
+  {
+   "lesson": 1,
+   "question": "テレサちゃんは なんさい＿＿。",
+   "options": [
+    "ですか",
+    "です",
+    "じゃありません",
+    "ますか"
+   ],
+   "answer": 0,
+   "explanation": "Câu hỏi: ～ですか."
+  },
+  {
+   "lesson": 2,
+   "question": "これは だれ＿＿ かさですか。",
+   "options": [
+    "の",
+    "は",
+    "が",
+    "も"
+   ],
+   "answer": 0,
+   "explanation": "N1 の N2: cái ô của ai."
+  },
+  {
+   "lesson": 2,
+   "question": "＿＿ ほんは わたしのです。",
+   "options": [
+    "この",
+    "これ",
+    "ここ",
+    "こちら"
+   ],
+   "answer": 0,
+   "explanation": "この + danh từ; これ đứng một mình."
+  },
+  {
+   "lesson": 3,
+   "question": "トイレは ＿＿ですか。",
+   "options": [
+    "どこ",
+    "どれ",
+    "だれ",
+    "なん"
+   ],
+   "answer": 0,
+   "explanation": "どこ = ở đâu."
+  },
+  {
+   "lesson": 3,
+   "question": "この ネクタイは ＿＿ですか。— 3,000えんです。",
+   "options": [
+    "いくら",
+    "いくつ",
+    "なんじ",
+    "どこ"
+   ],
+   "answer": 0,
+   "explanation": "いくら = bao nhiêu tiền."
+  },
+  {
+   "lesson": 4,
+   "question": "まいあさ 6じ＿＿ おきます。",
+   "options": [
+    "に",
+    "で",
+    "を",
+    "へ"
+   ],
+   "answer": 0,
+   "explanation": "Thời điểm cụ thể + に."
+  },
+  {
+   "lesson": 4,
+   "question": "9じ＿＿ 5じ＿＿ はたらきます。",
+   "options": [
+    "から／まで",
+    "まで／から",
+    "に／に",
+    "で／で"
+   ],
+   "answer": 0,
+   "explanation": "から～まで: từ… đến…"
+  },
+  {
+   "lesson": 4,
+   "question": "きのう べんきょう＿＿。",
+   "options": [
+    "しました",
+    "します",
+    "しません",
+    "しましょう"
+   ],
+   "answer": 0,
+   "explanation": "きのう (hôm qua) → quá khứ ～ました."
+  },
+  {
+   "lesson": 5,
+   "question": "あした きょうと＿＿ いきます。",
+   "options": [
+    "へ",
+    "を",
+    "で",
+    "の"
+   ],
+   "answer": 0,
+   "explanation": "Địa điểm + へ + いきます."
+  },
+  {
+   "lesson": 5,
+   "question": "タクシー＿＿ うちへ かえりました。",
+   "options": [
+    "で",
+    "に",
+    "を",
+    "と"
+   ],
+   "answer": 0,
+   "explanation": "Phương tiện + で."
+  },
+  {
+   "lesson": 5,
+   "question": "ともだち＿＿ デパートへ いきます。",
+   "options": [
+    "と",
+    "を",
+    "で",
+    "が"
+   ],
+   "answer": 0,
+   "explanation": "と = cùng với ai."
+  },
+  {
+   "lesson": 6,
+   "question": "いっしょに えいがを み＿＿か。",
+   "options": [
+    "ません",
+    "ます",
+    "ました",
+    "ましょう"
+   ],
+   "answer": 0,
+   "explanation": "Rủ rê: ～ませんか."
+  },
+  {
+   "lesson": 6,
+   "question": "えき＿＿ しんぶんを かいます。",
+   "options": [
+    "で",
+    "に",
+    "へ",
+    "を"
+   ],
+   "answer": 0,
+   "explanation": "Nơi diễn ra hành động + で."
+  },
+  {
+   "lesson": 6,
+   "question": "ちょっと やすみ＿＿。",
+   "options": [
+    "ましょう",
+    "ません",
+    "ませんでした",
+    "ませんか"
+   ],
+   "answer": 0,
+   "explanation": "～ましょう: cùng… nào."
+  },
+  {
+   "lesson": 7,
+   "question": "はし＿＿ ごはんを たべます。",
+   "options": [
+    "で",
+    "を",
+    "に",
+    "と"
+   ],
+   "answer": 0,
+   "explanation": "Công cụ + で."
+  },
+  {
+   "lesson": 7,
+   "question": "わたしは きむらさん＿＿ はなを あげました。",
+   "options": [
+    "に",
+    "を",
+    "で",
+    "が"
+   ],
+   "answer": 0,
+   "explanation": "Người nhận + に + あげます."
+  },
+  {
+   "lesson": 7,
+   "question": "もう レポートを かきましたか。— いいえ、＿＿です。",
+   "options": [
+    "まだ",
+    "もう",
+    "よく",
+    "とても"
+   ],
+   "answer": 0,
+   "explanation": "いいえ、まだです: chưa."
+  },
+  {
+   "lesson": 8,
+   "question": "ハノイは ＿＿ まちです。",
+   "options": [
+    "にぎやかな",
+    "にぎやか",
+    "にぎやかい",
+    "にぎやかの"
+   ],
+   "answer": 0,
+   "explanation": "Tính từ な + な + danh từ."
+  },
+  {
+   "lesson": 8,
+   "question": "きょうは あまり さむ＿＿。",
+   "options": [
+    "くないです",
+    "いじゃありません",
+    "くです",
+    "いないです"
+   ],
+   "answer": 0,
+   "explanation": "あまり + phủ định; tính từ い: ～くないです."
+  },
+  {
+   "lesson": 8,
+   "question": "この へやは しずか＿＿。",
+   "options": [
+    "じゃありません",
+    "くないです",
+    "ないです",
+    "くありません"
+   ],
+   "answer": 0,
+   "explanation": "Tính từ な phủ định: じゃありません."
+  },
+  {
+   "lesson": 9,
+   "question": "わたしは りょうり＿＿ すきです。",
+   "options": [
+    "が",
+    "を",
+    "に",
+    "で"
+   ],
+   "answer": 0,
+   "explanation": "N が すきです."
+  },
+  {
+   "lesson": 9,
+   "question": "じかんが ありません＿＿、いきません。",
+   "options": [
+    "から",
+    "が",
+    "と",
+    "も"
+   ],
+   "answer": 0,
+   "explanation": "～から: vì… nên…"
+  },
+  {
+   "lesson": 9,
+   "question": "えいごが ＿＿ わかりません。",
+   "options": [
+    "ぜんぜん",
+    "よく",
+    "たくさん",
+    "だいたい"
+   ],
+   "answer": 0,
+   "explanation": "ぜんぜん + phủ định."
+  },
+  {
+   "lesson": 10,
+   "question": "つくえの うえ＿＿ ほんが あります。",
+   "options": [
+    "に",
+    "で",
+    "を",
+    "へ"
+   ],
+   "answer": 0,
+   "explanation": "Nơi tồn tại + に あります."
+  },
+  {
+   "lesson": 10,
+   "question": "こうえんに こども＿＿ います。",
+   "options": [
+    "が",
+    "を",
+    "で",
+    "は"
+   ],
+   "answer": 0,
+   "explanation": "N が います (người, động vật)."
+  },
+  {
+   "lesson": 10,
+   "question": "ねこは どこに ＿＿か。",
+   "options": [
+    "います",
+    "あります",
+    "です",
+    "いきます"
+   ],
+   "answer": 0,
+   "explanation": "Động vật → います."
+  },
+  {
+   "lesson": 11,
+   "question": "りんごを ＿＿ かいました。",
+   "options": [
+    "みっつ",
+    "みっつに",
+    "みっつを",
+    "みっつで"
+   ],
+   "answer": 0,
+   "explanation": "Số lượng đứng trước động từ, không cần trợ từ."
+  },
+  {
+   "lesson": 11,
+   "question": "いえから えきまで どのくらい ＿＿か。",
+   "options": [
+    "かかります",
+    "あります",
+    "います",
+    "します"
+   ],
+   "answer": 0,
+   "explanation": "かかります: mất (thời gian)."
+  },
+  {
+   "lesson": 12,
+   "question": "きのうは さむ＿＿。",
+   "options": [
+    "かったです",
+    "いでした",
+    "くでした",
+    "いかったです"
+   ],
+   "answer": 0,
+   "explanation": "Quá khứ tính từ い: ～かったです."
+  },
+  {
+   "lesson": 12,
+   "question": "でんしゃは バス＿＿ はやいです。",
+   "options": [
+    "より",
+    "ほう",
+    "から",
+    "まで"
+   ],
+   "answer": 0,
+   "explanation": "N1 は N2 より A."
+  },
+  {
+   "lesson": 12,
+   "question": "きせつで いつが ＿＿ すきですか。",
+   "options": [
+    "いちばん",
+    "より",
+    "ほう",
+    "とても"
+   ],
+   "answer": 0,
+   "explanation": "いちばん = nhất."
+  },
+  {
+   "lesson": 13,
+   "question": "わたしは くるま＿＿ ほしいです。",
+   "options": [
+    "が",
+    "を",
+    "に",
+    "で"
+   ],
+   "answer": 0,
+   "explanation": "N が ほしいです."
+  },
+  {
+   "lesson": 13,
+   "question": "おきなわへ いき＿＿です。",
+   "options": [
+    "たい",
+    "たく",
+    "ます",
+    "て"
+   ],
+   "answer": 0,
+   "explanation": "V(bỏ ます) + たいです."
+  },
+  {
+   "lesson": 13,
+   "question": "デパートへ くつを かい＿＿ いきます。",
+   "options": [
+    "に",
+    "へ",
+    "で",
+    "を"
+   ],
+   "answer": 0,
+   "explanation": "V(bỏ ます) に いきます: đi để làm gì."
+  },
+  {
+   "lesson": 14,
+   "question": "すみませんが、しおを ＿＿ ください。",
+   "options": [
+    "とって",
+    "とりて",
+    "とて",
+    "とった"
+   ],
+   "answer": 0,
+   "explanation": "とります (I, り→って) → とって."
+  },
+  {
+   "lesson": 14,
+   "question": "ミラーさんは いま でんわを かけて ＿＿。",
+   "options": [
+    "います",
+    "あります",
+    "します",
+    "ください"
+   ],
+   "answer": 0,
+   "explanation": "V て います: đang làm."
+  },
+  {
+   "lesson": 14,
+   "question": "タクシーを よび＿＿か。",
+   "options": [
+    "ましょう",
+    "ません",
+    "ました",
+    "ます"
+   ],
+   "answer": 0,
+   "explanation": "V ましょうか: để tôi làm giúp nhé?"
+  },
+  {
+   "lesson": 15,
+   "question": "しゃしんを とっても ＿＿ですか。",
+   "options": [
+    "いい",
+    "いけない",
+    "だめ",
+    "よく"
+   ],
+   "answer": 0,
+   "explanation": "V ても いいですか: xin phép."
+  },
+  {
+   "lesson": 15,
+   "question": "ここで たばこを すっては ＿＿。",
+   "options": [
+    "いけません",
+    "いいです",
+    "ください",
+    "います"
+   ],
+   "answer": 0,
+   "explanation": "V ては いけません: cấm."
+  },
+  {
+   "lesson": 15,
+   "question": "わたしは とうきょうに すんで ＿＿。",
+   "options": [
+    "います",
+    "あります",
+    "ます",
+    "いきます"
+   ],
+   "answer": 0,
+   "explanation": "すんで います: (trạng thái) đang sống."
+  },
+  {
+   "lesson": 16,
+   "question": "この へやは ひろ＿＿、あかるいです。",
+   "options": [
+    "くて",
+    "いで",
+    "くで",
+    "いて"
+   ],
+   "answer": 0,
+   "explanation": "Tính từ い nối câu: ～くて."
+  },
+  {
+   "lesson": 16,
+   "question": "しごとが おわって＿＿、のみに いきます。",
+   "options": [
+    "から",
+    "まえに",
+    "とき",
+    "ながら"
+   ],
+   "answer": 0,
+   "explanation": "V て から: sau khi."
+  },
+  {
+   "lesson": 16,
+   "question": "カリナさんは きれい＿＿、しんせつです。",
+   "options": [
+    "で",
+    "くて",
+    "に",
+    "な"
+   ],
+   "answer": 0,
+   "explanation": "Tính từ な nối câu: ～で."
+  },
+  {
+   "lesson": 17,
+   "question": "ここで しゃしんを とら＿＿ ください。",
+   "options": [
+    "ないで",
+    "なくて",
+    "なければ",
+    "ない"
+   ],
+   "answer": 0,
+   "explanation": "V ないで ください: xin đừng."
+  },
+  {
+   "lesson": 17,
+   "question": "くすりを のま＿＿ なりません。",
+   "options": [
+    "なければ",
+    "ないで",
+    "なくても",
+    "ない"
+   ],
+   "answer": 0,
+   "explanation": "V なければ なりません: phải."
+  },
+  {
+   "lesson": 17,
+   "question": "あした こ＿＿ いいです。",
+   "options": [
+    "なくても",
+    "ないで",
+    "なければ",
+    "ない"
+   ],
+   "answer": 0,
+   "explanation": "きます → こない; V なくても いいです: không cần."
+  },
+  {
+   "lesson": 18,
+   "question": "ミラーさんは かんじを よむ ＿＿ できます。",
+   "options": [
+    "ことが",
+    "ことを",
+    "のが",
+    "ものが"
+   ],
+   "answer": 0,
+   "explanation": "V(từ điển) ことが できます."
+  },
+  {
+   "lesson": 18,
+   "question": "ねる ＿＿、はを みがきます。",
+   "options": [
+    "まえに",
+    "あとで",
+    "てから",
+    "とき"
+   ],
+   "answer": 0,
+   "explanation": "V(từ điển) まえに: trước khi."
+  },
+  {
+   "lesson": 18,
+   "question": "しょくじ＿＿ まえに、てを あらいます。",
+   "options": [
+    "の",
+    "を",
+    "が",
+    "に"
+   ],
+   "answer": 0,
+   "explanation": "N の まえに."
+  },
+  {
+   "lesson": 19,
+   "question": "ふじさんに のぼった ＿＿ あります。",
+   "options": [
+    "ことが",
+    "ことを",
+    "のが",
+    "ものが"
+   ],
+   "answer": 0,
+   "explanation": "V た ことが あります: đã từng."
+  },
+  {
+   "lesson": 19,
+   "question": "にちようびは テニスを したり、えいがを ＿＿ します。",
+   "options": [
+    "みたり",
+    "みて",
+    "みた",
+    "みる"
+   ],
+   "answer": 0,
+   "explanation": "～たり～たり します."
+  },
+  {
+   "lesson": 19,
+   "question": "だんだん さむ＿＿ なりました。",
+   "options": [
+    "く",
+    "に",
+    "くて",
+    "い"
+   ],
+   "answer": 0,
+   "explanation": "Tính từ い → ～く なります."
+  },
+  {
+   "lesson": 20,
+   "question": "(thân mật) あした ひま？ — うん、＿＿。",
+   "options": [
+    "ひまだ",
+    "ひまです",
+    "ひまな",
+    "ひまい"
+   ],
+   "answer": 0,
+   "explanation": "Thể thông thường của tính từ な: ～だ."
+  },
+  {
+   "lesson": 20,
+   "question": "(thân mật) コーヒー のむ？ — ううん、＿＿。",
+   "options": [
+    "のまない",
+    "のみません",
+    "のまなかった",
+    "のむ"
+   ],
+   "answer": 0,
+   "explanation": "Phủ định thông thường: ～ない."
+  },
+  {
+   "lesson": 21,
+   "question": "あした あめが ＿＿と おもいます。",
+   "options": [
+    "ふる",
+    "ふります",
+    "ふって",
+    "ふり"
+   ],
+   "answer": 0,
+   "explanation": "Trước と おもいます dùng thể thông thường."
+  },
+  {
+   "lesson": 21,
+   "question": "ミラーさんは にほんは べんり＿＿と いいました。",
+   "options": [
+    "だ",
+    "です",
+    "な",
+    "の"
+   ],
+   "answer": 0,
+   "explanation": "Tính từ な thể thông thường + と: べんりだ と."
+  },
+  {
+   "lesson": 22,
+   "question": "これは ミラーさんが ＿＿ かばんです。",
+   "options": [
+    "かった",
+    "かいました",
+    "かって",
+    "かいます"
+   ],
+   "answer": 0,
+   "explanation": "Mệnh đề bổ nghĩa danh từ dùng thể thông thường."
+  },
+  {
+   "lesson": 22,
+   "question": "めがねを ＿＿ いる ひとは だれですか。",
+   "options": [
+    "かけて",
+    "きて",
+    "はいて",
+    "かぶって"
+   ],
+   "answer": 0,
+   "explanation": "めがねを かけます: đeo kính."
+  },
+  {
+   "lesson": 23,
+   "question": "ひま＿＿ とき、ほんを よみます。",
+   "options": [
+    "な",
+    "の",
+    "だ",
+    "に"
+   ],
+   "answer": 0,
+   "explanation": "Tính từ な + な + とき."
+  },
+  {
+   "lesson": 23,
+   "question": "この ボタンを おす＿＿、おつりが でます。",
+   "options": [
+    "と",
+    "とき",
+    "たら",
+    "ても"
+   ],
+   "answer": 0,
+   "explanation": "V(từ điển) と: hễ… thì…"
+  },
+  {
+   "lesson": 23,
+   "question": "こども＿＿ とき、よく あそびました。",
+   "options": [
+    "の",
+    "な",
+    "だ",
+    "が"
+   ],
+   "answer": 0,
+   "explanation": "N の とき."
+  },
+  {
+   "lesson": 24,
+   "question": "ははは わたしに セーターを おくって ＿＿。",
+   "options": [
+    "くれました",
+    "あげました",
+    "もらいました",
+    "いました"
+   ],
+   "answer": 0,
+   "explanation": "Người khác làm cho mình: ～て くれます."
+  },
+  {
+   "lesson": 24,
+   "question": "わたしは やまださんに じしょを かして ＿＿。",
+   "options": [
+    "もらいました",
+    "くれました",
+    "いきました",
+    "あります"
+   ],
+   "answer": 0,
+   "explanation": "Được ai làm cho: N に ～て もらいます."
+  },
+  {
+   "lesson": 25,
+   "question": "あめが ふっ＿＿、いきません。",
+   "options": [
+    "たら",
+    "ても",
+    "て",
+    "たり"
+   ],
+   "answer": 0,
+   "explanation": "V たら: nếu… thì."
+  },
+  {
+   "lesson": 25,
+   "question": "いくら かんがえ＿＿、わかりません。",
+   "options": [
+    "ても",
+    "たら",
+    "て",
+    "ると"
+   ],
+   "answer": 0,
+   "explanation": "いくら ～ても: dù… bao nhiêu cũng."
+  },
+  {
+   "lesson": 25,
+   "question": "やす＿＿、かいません。",
+   "options": [
+    "くても",
+    "いても",
+    "かったら",
+    "くて"
+   ],
+   "answer": 0,
+   "explanation": "Tính từ い: ～くても."
+  }
+ ]
+}

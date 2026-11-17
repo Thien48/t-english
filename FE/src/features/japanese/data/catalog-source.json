@@ -1,7 +1,7 @@
 {
   "revision": "0d1d3410bec90bd4098a7c72de820543cb4f707c",
-  "catalogCount": 97,
-  "membershipSource": "User-selected 20 groups, 2026-11-14",
+  "catalogCount": 104,
+  "membershipSource": "User-selected 20 groups, 2026-11-14; group 21 added from the user's Minna no Nihongo lesson material, 2026-11-17",
   "metadata": {
     "name": "OpenJLPT",
     "version": "0.3.0",
@@ -4731,7 +4731,275 @@
       ],
       "meaningVi": "gặp; cuộc họp",
       "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "社",
+        "onyomi": [
+          "シャ"
+        ],
+        "kunyomi": [
+          "やしろ"
+        ],
+        "meanings": [
+          "company",
+          "firm",
+          "office",
+          "association",
+          "shrine"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 21,
+      "examples": [],
+      "meaningVi": "công ty; đền",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "駅",
+        "onyomi": [
+          "エキ"
+        ],
+        "kunyomi": [],
+        "meanings": [
+          "station"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 21,
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "エキ",
+          "word": "駅",
+          "wordReading": "えき",
+          "dictionaryId": 1175140,
+          "sentence": "グランド・セントラル駅までやってください。",
+          "furigana": "グランド・セントラル{駅|えき}までやってください。",
+          "kana": "グランド・セントラルえきまでやってください。",
+          "sentenceEn": "Grand Central Station, please.",
+          "sentenceId": 225536,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 10,
+          "targetEnd": 11,
+          "translation": "Cho tôi đến ga Grand Central.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "nhà ga",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "魚",
+        "onyomi": [
+          "ギョ"
+        ],
+        "kunyomi": [
+          "うお",
+          "さかな",
+          "-ざかな"
+        ],
+        "meanings": [
+          "fish"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 21,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "さかな",
+          "word": "魚",
+          "wordReading": "さかな",
+          "dictionaryId": 1578010,
+          "sentence": "日本人は魚をたくさん食べますか。",
+          "furigana": "{日本人|にほんじん}は{魚|さかな}をたくさん{食|た}べますか。",
+          "kana": "にほんじんはさかなをたくさんたべますか。",
+          "sentenceEn": "Do Japanese eat a lot of fish?",
+          "sentenceId": 122254,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 4,
+          "targetEnd": 5,
+          "translation": "Người Nhật có ăn nhiều cá không?",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "cá",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "道",
+        "onyomi": [
+          "ドウ",
+          "トウ"
+        ],
+        "kunyomi": [
+          "みち",
+          "いう"
+        ],
+        "meanings": [
+          "road-way",
+          "street",
+          "district",
+          "journey",
+          "course",
+          "moral",
+          "teachings"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 21,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "みち",
+          "word": "道",
+          "wordReading": "みち",
+          "dictionaryId": 1454080,
+          "sentence": "二本の道はそこでクロスしている。",
+          "furigana": "{二本|にほん}の{道|みち}はそこでクロスしている。",
+          "kana": "にほんのみちはそこでクロスしている。",
+          "sentenceEn": "The two roads cross there.",
+          "sentenceId": 75827,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 3,
+          "targetEnd": 4,
+          "translation": "Hai con đường giao nhau ở đó.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "con đường",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "帰",
+        "onyomi": [
+          "キ"
+        ],
+        "kunyomi": [
+          "かえ.る",
+          "かえ.す",
+          "おく.る",
+          "とつ.ぐ"
+        ],
+        "meanings": [
+          "homecoming",
+          "arrive at",
+          "lead to",
+          "result in"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 21,
+      "examples": [],
+      "meaningVi": "về",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "買",
+        "onyomi": [
+          "バイ"
+        ],
+        "kunyomi": [
+          "か.う"
+        ],
+        "meanings": [
+          "buy"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 21,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "か.う",
+          "word": "買う",
+          "wordReading": "かう",
+          "dictionaryId": 1473740,
+          "sentence": "買うかどうかはあなたしだいです。",
+          "furigana": "{買|か}うかどうかはあなたしだいです。",
+          "kana": "かうかどうかはあなたしだいです。",
+          "sentenceEn": "It is up to you whether to buy it or not.",
+          "sentenceId": 121489,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 0,
+          "targetEnd": 2,
+          "translation": "Mua hay không là tùy bạn.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "mua",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "立",
+        "onyomi": [
+          "リツ",
+          "リュウ",
+          "リットル"
+        ],
+        "kunyomi": [
+          "た.つ",
+          "-た.つ",
+          "た.ち-",
+          "た.てる",
+          "-た.てる",
+          "た.て-",
+          "たて-",
+          "-た.て",
+          "-だ.て",
+          "-だ.てる"
+        ],
+        "meanings": [
+          "stand up",
+          "rise",
+          "set up",
+          "erect"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 21,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "た.つ",
+          "word": "役に立つ",
+          "wordReading": "やくにたつ",
+          "dictionaryId": 1537980,
+          "sentence": "どんなに少しでもすべて役に立つ。",
+          "furigana": "どんなに{少|すこ}しでもすべて{役|やく}に{立|た}つ。",
+          "kana": "どんなにすこしでもすべてやくにたつ。",
+          "sentenceEn": "Every little bit helps.",
+          "sentenceId": 199523,
+          "sourcePath": "data/json/vocab/n4.json",
+          "targetStart": 13,
+          "targetEnd": 15,
+          "translation": "Dù ít đến đâu cũng đều có ích.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "đứng",
+      "review_status": "ai-generated"
     }
   ],
-  "enrichedAt": "2026-11-14T10:14:33.335Z"
+  "enrichedAt": "2026-11-14T10:14:33.335Z",
+  "appendedAt": "2026-11-17T11:33:54.701Z"
 }

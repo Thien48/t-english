@@ -4,14 +4,19 @@ import enrichment from '@/features/japanese/data/example-enrichment.json';
 import { catalog, snapshot, validateCatalog } from '@/features/japanese/catalog';
 import { alignEnrichmentExample, tatoebaFurigana } from '@/features/japanese/source-alignment';
 
-it('appends source-backed examples without changing the original 97 records or 76 examples', () => {
+it('appends the seven Minna lesson kanji after the original 97 records', () => {
+  // Records 98+ were appended later by scripts/append-japanese-kanji.mjs; the first 97 stay byte-identical.
+  expect(snapshot.records.slice(97).map(record => record.source.character)).toEqual(['社', '駅', '魚', '道', '帰', '買', '立']);
+});
+
+it('keeps the original 97 records and their enrichment unchanged', () => {
   const keys = new Set(Object.keys(enrichment.examples));
-  const original = snapshot.records.map(record => ({ ...record, examples: record.examples.filter(example => !keys.has(`${record.source.character}/${example.kind}/${example.reading}`)) }));
+  const original = snapshot.records.slice(0, 97).map(record => ({ ...record, examples: record.examples.filter(example => !keys.has(`${record.source.character}/${example.kind}/${example.reading}`)) }));
   expect(createHash('sha256').update(JSON.stringify(original)).digest('hex')).toBe('00461287d165f435afdbfd622435e3c8f235af96f79709bd1d2fcc06182cf445');
   expect(keys.size).toBe(48);
   expect(validateCatalog(catalog)).toEqual([]);
-  expect(catalog.flatMap(item => item.readings).filter(reading => reading.example)).toHaveLength(124);
-  expect(new Set(snapshot.records.flatMap(record => record.examples.map(example => example.sentenceId))).size).toBe(114);
+  expect(catalog.flatMap(item => item.readings).filter(reading => reading.example)).toHaveLength(129);
+  expect(new Set(snapshot.records.flatMap(record => record.examples.map(example => example.sentenceId))).size).toBe(119);
 });
 
 it('preserves provenance, review flags and exact target alignment for every addition', () => {

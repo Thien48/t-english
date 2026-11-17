@@ -10,7 +10,7 @@ import { TextSizeProvider } from "./text-size-provider";
 
 function CourseDictionary() {
   const pathname = usePathname();
-  if (pathname === "/" || pathname === "/home" || pathname === "/guest" || pathname.endsWith("/japanese")) return null;
+  if (pathname === "/" || pathname === "/home" || pathname === "/guest" || /\/japanese(-[a-z]+)?$/.test(pathname)) return null;
   return <FloatingDictionary />;
 }
 

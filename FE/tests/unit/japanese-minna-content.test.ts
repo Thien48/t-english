@@ -1,0 +1,86 @@
+import { describe, expect, it } from 'vitest';
+import { adjectiveForms, adjectives, buildQuiz, conjugate, conjugateForm, conjugationRule, grammarQuestions, grammarSections, kanjiLessons, phrases, quizKinds, verbs, adverbs, type Verb } from '@/features/japanese/minna-content';
+import { kanjiSheets } from '@/features/japanese/kanji-sheets';
+import strokes from '@/features/japanese/data/kanji-strokes.json';
+
+const verb = (kana: string, kanji?: string) => verbs.find(item => item.kana === kana && (!kanji || item.kanji === kanji))!;
+const seeded = (seed = 7) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+describe('Minna lesson content', () => {
+  it('loads the supplied lesson 1–25 content with reviewed provenance', () => {
+    expect([verbs.length, adjectives.length, adverbs.length, phrases.length]).toEqual([138, 69, 47, 70]);
+    expect(grammarSections.map(section => section.id)).toEqual(['danh-tu', 'the-masu', 'the-te', 'the-nai', 'the-tu-dien', 'the-ta', 'the-thuong']);
+    expect(grammarQuestions).toHaveLength(68);
+    for (const item of [...verbs, ...adjectives, ...adverbs, ...phrases, ...grammarQuestions]) expect(item.lesson).toBeGreaterThanOrEqual(1);
+    for (const question of grammarQuestions) expect(new Set(question.options).size).toBe(4);
+  });
+
+  it('conjugates every verb group, irregulars and kanji spellings', () => {
+    const cases: [Verb, Record<string, string>][] = [
+      [verb('かきます'), { te: 'かいて', ta: 'かいた', nai: 'かかない', dict: 'かく', masen: 'かきません' }],
+      [verb('いそぎます'), { te: 'いそいで', ta: 'いそいだ' }],
+      [verb('のみます'), { te: 'のんで', ta: 'のんだ', nai: 'のまない', dict: 'のむ' }],
+      [verb('かいます', '買います'), { te: 'かって', nai: 'かわない', dict: 'かう' }],
+      [verb('はなします'), { te: 'はなして', nai: 'はなさない', dict: 'はなす' }],
+      [verb('いきます'), { te: 'いって', ta: 'いった', nai: 'いかない' }],
+      [verb('あります'), { nai: 'ない', te: 'あって' }],
+      [verb('たべます'), { te: 'たべて', nai: 'たべない', dict: 'たべる', ta: 'たべた' }],
+      [verb('べんきょうします'), { te: 'べんきょうして', nai: 'べんきょうしない', dict: 'べんきょうする' }],
+      [verb('きます', '来ます'), { te: 'きて', nai: 'こない', dict: 'くる', ta: 'きた' }],
+      [verb('もってきます'), { dict: 'もってくる', nai: 'もってこない' }],
+    ];
+    for (const [item, forms] of cases) for (const [form, expected] of Object.entries(forms)) expect(conjugateForm(item.kana, item.group, form as never), `${item.kana} ${form}`).toBe(expected);
+    expect(conjugate(verb('きます', '来ます'), 'nai')).toEqual({ kana: 'こない', kanji: '来ない' });
+    expect(conjugate(verb('もってきます'), 'te')).toEqual({ kana: 'もってきて', kanji: '持って来て' });
+    expect(conjugate(verb('いきます'), 'te').kanji).toBe('行って');
+    expect(conjugationRule(verb('かいます', '買います'), 'nai')).toContain('わ');
+    expect(conjugationRule(verb('いきます'), 'te')).toContain('Ngoại lệ');
+  });
+
+  it('builds adjective forms including いい', () => {
+    expect(adjectiveForms(adjectives.find(item => item.kana === 'いい')!).map(form => form.kana).slice(0, 3)).toEqual(['よくない', 'よかった', 'よくなかった']);
+    expect(adjectiveForms(adjectives.find(item => item.kana === 'しずか')!).find(form => form.key === 'noun')?.kanji).toBe('静かな N');
+  });
+
+  it('keeps stroke data and lesson mapping aligned with the kanji catalog', () => {
+    const characters = new Set(kanjiSheets.map(sheet => sheet.character));
+    expect(kanjiSheets).toHaveLength(104);
+    for (const [character, data] of Object.entries(strokes.strokes)) {
+      expect(characters.has(character), character).toBe(true);
+      expect(data.paths.length).toBe(data.numbers.length);
+    }
+    expect(kanjiSheets.filter(sheet => !(sheet.character in strokes.strokes)).map(sheet => sheet.character)).toEqual(['曜', '田']);
+    expect(Object.keys(kanjiLessons)).toHaveLength(102);
+    expect(strokes.source).toMatchObject({ name: 'KanjiVG', license: 'CC BY-SA 3.0' });
+  });
+});
+
+describe('Minna practice rounds', () => {
+  it('mixes selected kinds, keeps lesson scope and has exactly one valid answer', () => {
+    const round = buildQuiz({ lessons: [14, 15], kinds: [...quizKinds], count: 30, random: seeded() });
+    expect(round).toHaveLength(30);
+    expect(new Set(round.map(question => question.kind)).size).toBeGreaterThanOrEqual(6);
+    for (const question of round) {
+      expect(question.options).toHaveLength(4);
+      expect(new Set(question.options).size).toBe(4);
+      expect(question.options[question.answer]).toBeDefined();
+      if (question.kind !== 'conjugation') expect([14, 15]).toContain(question.lesson);
+    }
+    expect(new Set(round.map(question => question.id)).size).toBe(round.length);
+  });
+
+  it('only asks verb forms already introduced by the highest selected lesson', () => {
+    const early = buildQuiz({ lessons: [5], kinds: ['conjugation'], count: 50, random: seeded(3) });
+    expect(early.length).toBeGreaterThan(0);
+    for (const question of early) {
+      expect(question.prompt.type).toBe('conjugate');
+      if (question.prompt.type === 'conjugate') expect(['masen', 'mashita']).toContain(question.prompt.form);
+    }
+    expect(buildQuiz({ lessons: [1], kinds: ['conjugation'], count: 10 })).toEqual([]);
+  });
+
+  it('returns an empty round for empty selections', () => {
+    expect(buildQuiz({ lessons: [], kinds: ['vocab'], count: 10 })).toEqual([]);
+    expect(buildQuiz({ lessons: [3], kinds: [], count: 10 })).toEqual([]);
+  });
+});
