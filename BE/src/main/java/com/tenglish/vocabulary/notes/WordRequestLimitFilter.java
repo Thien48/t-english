@@ -10,7 +10,9 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @Order(100)
 public class WordRequestLimitFilter extends OncePerRequestFilter {
     private static final int LIMIT=64*1024;
-    @Override protected boolean shouldNotFilter(HttpServletRequest request){return !"POST".equals(request.getMethod()) || !"/api/v1/me/word-notes".equals(request.getRequestURI());}
+    /** Bounds every word-notes body: saving a word and rating a review (VOCAB-008). */
+    private static final java.util.regex.Pattern REVIEW=java.util.regex.Pattern.compile("/api/v1/me/word-notes/[^/]+/review");
+    @Override protected boolean shouldNotFilter(HttpServletRequest request){String uri=request.getRequestURI();return !"POST".equals(request.getMethod()) || !("/api/v1/me/word-notes".equals(uri) || REVIEW.matcher(uri).matches());}
     @Override protected void doFilterInternal(HttpServletRequest request,HttpServletResponse response,FilterChain chain) throws ServletException,IOException {
         if(request.getContentLengthLong()>LIMIT){response.setStatus(413);response.setContentType("application/problem+json");response.setHeader("Cache-Control","no-store");response.getWriter().write("{\"title\":\"Word request exceeds limit\",\"status\":413}");return;}
         chain.doFilter(new HttpServletRequestWrapper(request){

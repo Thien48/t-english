@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "./fixtures";
 import { toeicListeningSets } from "@/features/listening/toeic-listening";
 import { listeningToeicCopy } from "@/i18n/listening-toeic";
+import { goToStep } from "./lesson-steps";
 
 const x = listeningToeicCopy.vi;
 // Controlled speech: every utterance starts and ends shortly after speak(); texts are recorded.
@@ -27,7 +28,7 @@ test("TOEIC Part 3 conversation: play the script, answer A–D, then see the tra
   await expect.poll(() => spoken(page)).toEqual(set.lines.map(line => line.text));
   await expect(page.getByRole("button", { name: x.playScript, exact: true })).toBeEnabled();
   await expect(page.getByText(x.transcriptAfter, { exact: true })).toHaveCount(0);
-  for (const [index, q] of set.questions.entries()) await page.getByRole("group", { name: `${index + 1}. ${q.prompt}`, exact: true }).getByRole("radio").nth(q.correctIndex).check();
+  for (const [index, q] of set.questions.entries()) { await goToStep(page, index + 1); await page.getByRole("group", { name: `${index + 1}. ${q.prompt}`, exact: true }).getByRole("radio").nth(q.correctIndex).check(); }
   await page.getByRole("button", { name: "Kiểm tra đáp án", exact: true }).click();
   await expect(page.getByRole("heading", { name: new RegExp(`3/3$`) })).toBeFocused();
   await page.getByText(x.transcriptAfter, { exact: true }).click(); await expect(page.getByText(set.lines[0].text)).toBeVisible();

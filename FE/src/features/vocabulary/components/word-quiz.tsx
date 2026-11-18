@@ -9,6 +9,8 @@ import { readingWordCopy } from "@/i18n/reading-words";
 import { useQuizSpeech } from "@/features/ipa/use-quiz-speech";
 import type { WordNote } from "../word-notes-api";
 import { createQuiz, distinctMeanings, quizReducer, quizScore, quizWords, startQuiz, type QuizMode, type QuizQuestion } from "../word-quiz";
+import { LessonActionBar } from "@/components/lesson-action-bar";
+import { lessonStepsCopy } from "@/i18n/lesson-steps";
 import styles from "./word-quiz.module.css";
 
 export function WordQuiz({ notes, onClose }: { notes: WordNote[]; onClose: () => void }) {
@@ -72,9 +74,9 @@ function QuizSession({ questions, locale, mode, onRestart, onSetup }: { question
       {mode === "choice" ? <fieldset disabled={state.checked}><legend>{t.answer}</legend>{question.options.map((option, index) => <label className={styles.option} key={option}>
         <input type="radio" name={`${id}-answer`} checked={answer === option} onChange={() => setAnswer(option)} /> <span>{"ABCD"[index]}. {option}</span>
       </label>)}</fieldset> : <><label htmlFor={`${id}-answer`}>{t.answer}</label><textarea id={`${id}-answer`} value={answer} maxLength={2000} disabled={state.checked} autoComplete="off" spellCheck={false} aria-describedby={`${id}-matching`} onChange={event => setAnswer(event.target.value)} /><p className={styles.hint} id={`${id}-matching`}>{t.matching}</p></>}
-      {!state.checked && <button className={styles.primary} disabled={!answer.trim()}>{t.check}</button>}
+      {!state.checked && <LessonActionBar contained label={lessonStepsCopy[locale].actions}><button className={styles.primary} data-action="primary" disabled={!answer.trim()}>{t.check}</button></LessonActionBar>}
     </form>
     {state.checked && <><div ref={feedback} tabIndex={-1} className={styles.feedback} role="status"><strong>{graded?.correct ? t.correct : t.incorrect}</strong><p>{t.expected}: {question.meaning}</p></div>
-      <button type="button" className={styles.primary} onClick={() => { speech.stop(); setAnswer(""); dispatch({ type: "next" }); }}>{state.index + 1 === questions.length ? t.finish : t.next}</button></>}
+      <LessonActionBar contained label={lessonStepsCopy[locale].actions}><button type="button" className={styles.primary} data-action="primary" onClick={() => { speech.stop(); setAnswer(""); dispatch({ type: "next" }); }}>{state.index + 1 === questions.length ? t.finish : t.next}</button></LessonActionBar></>}
   </section>;
 }

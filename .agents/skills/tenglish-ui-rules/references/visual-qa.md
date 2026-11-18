@@ -18,6 +18,8 @@ Use the existing Playwright CLI, fixtures and axe integration described in `FE/t
 - [ ] Notices remain compact and expandable; vocabulary expansion does not block the reading-to-answer flow.
 - [ ] Every affected touch target is ≥44×44px and answer rows activate their radio. Focus is visible and keyboard dismissal restores it.
 - [ ] Sticky headers/progress/footers do not collide; the last answer is reachable and not hidden under submit.
+- [ ] Scroll economy: at 375×667 (M), each affected step lies between the lesson bar and the action bar, and Next does not change `scrollY`. At 1440×900, a session's `scrollHeight / innerHeight` is ≤ 1.0. Explain any deviation (L size, long translation). Combined sticky chrome is ≤ 30% of the 375×667 viewport, and focused controls are never under a sticky layer. Use `dispatchEvent("click")` for sticky controls when measuring scroll: Playwright's `click()` scrolls them into view on its own.
+- [ ] Mobile actions: the primary action is in the bottom bar, ≥ 48px tall, clear of the safe area, the dictionary launcher and the on-screen keyboard. Exit/destructive actions are not adjacent to it.
 - [ ] No page overflow at the required widths; long definitions, IPA and ruby remain readable.
 - [ ] Correct/incorrect feedback has text/icons; disabled states are readable.
 - [ ] Secondary text is ≥14px at M. Measure computed contrast on rendered backgrounds in both themes; normal text ≥4.5:1. Run the existing axe A/AA checks, investigate violations and record any manual/unmeasured cases.

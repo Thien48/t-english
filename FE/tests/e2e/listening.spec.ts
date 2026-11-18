@@ -5,6 +5,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { listeningCopy } from "@/i18n/listening";
 import { listeningAudioCopy } from "@/i18n/listening-audio";
 import { listeningLessons } from "@/features/listening/catalog";
+import { goToStep, stepNavigator } from "./lesson-steps";
+import { lessonStepsCopy } from "@/i18n/lesson-steps";
 
 test("listening remains protected", async ({ page }) => {
  await page.goto("/home/listening"); await expect(page).toHaveURL(/\/login$/);
@@ -27,13 +29,14 @@ for (const locale of ["vi", "en", "es"] as const) test(`real recording and volat
  expect(await audio.evaluate((a:HTMLAudioElement)=>a.currentTime)).toBeGreaterThan(.1);
  await page.getByText(t.transcript,{exact:true}).click(); await expect(page.getByText(lesson.audio.transcript[0].text,{exact:true})).toBeVisible();
  await page.getByText(locale==="en"?t.summary:t.translation,{exact:true}).click(); await expect(page.getByText(lesson.support[locale],{exact:true})).toBeVisible();
- await showSection(page,"gap"); await expect(page.getByRole("textbox")).toHaveCount(5); await showSection(page,"quiz"); await expect(page.getByRole("radio")).toHaveCount(15);
- for(const [i,q] of lesson.questions.entries()) await page.getByRole("group",{name:`${i+1}. ${q.prompt}`,exact:true}).getByRole("radio",{name:q.options[q.correctIndex],exact:true}).check();
+ // One question per step (UI-010).
+ await showSection(page,"gap"); await expect(page.getByRole("textbox")).toHaveCount(1); await showSection(page,"quiz"); await expect(page.getByRole("radio")).toHaveCount(3); await expect(stepNavigator(page).getByRole("button")).toHaveCount(5);
+ for(const [i,q] of lesson.questions.entries()) { await goToStep(page,i+1); await page.getByRole("group",{name:`${i+1}. ${q.prompt}`,exact:true}).getByRole("radio",{name:q.options[q.correctIndex],exact:true}).check(); }
  await page.getByRole("button",{name:t.check,exact:true}).click(); await expect(page.getByRole("heading",{name:`${t.result}: 5/5`,exact:true})).toBeFocused();
  expect((await new AxeBuilder({page}).include('section[aria-labelledby="listening-lesson-title"]').withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze()).violations).toEqual([]);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.screenshot({path:testInfo.outputPath("human-listening.png"),fullPage:true});
- await page.getByRole("button",{name:t.retry,exact:true}).click(); await expect(page.getByRole("button",{name:t.check,exact:true})).toBeDisabled();
+ await page.getByRole("button",{name:t.retry,exact:true}).click(); await expect(page.getByRole("button",{name:t.check,exact:true})).toHaveCount(0); await expect(page.getByRole("button",{name:lessonStepsCopy[locale].next,exact:true})).toBeVisible();
  await page.getByRole("button",{name:t.play,exact:true}).click(); await page.getByRole("button",{name:t.back,exact:true}).click();
  await expect(page.locator("audio")).toHaveCount(0); await page.reload(); await expect(page.getByRole("heading",{name:t.title,exact:true})).toBeVisible();
  expect(progress.requests.filter(r=>r.method!=="GET")).toEqual([]);expect(completions.requests.filter(r=>r.method!=="GET")).toEqual([]);

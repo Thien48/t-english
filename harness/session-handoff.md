@@ -1,5 +1,36 @@
 # Session handoff
 
+## 2026-11-18 — ONBOARD-001 and WRITING-001 awaiting user V2; COURSE-002 completed
+
+- COURSE-002: completed after the user approved the catalog and authoring guide.
+- ONBOARD-001 (level check): blocked after V1 passed.
+  - User review needed: [onboard-001-level-check.md](../docs/reviews/onboard-001-level-check.md), the captures in docs/reviews/evidence/onboard-001/2026-11-18, and the item English and translations.
+- WRITING-001 (writing practice): blocked after V1 passed.
+  - User review needed: [writing-001-local-writing.md](../docs/reviews/writing-001-local-writing.md), the captures in docs/reviews/evidence/writing-001/2026-11-18, and the lesson English and VI/ES translations.
+- Still waiting for the user: UI-010 V2/V3 and ARCH-007 V3.
+- Content features (GRAMMAR-001, VOCAB-009, LISTENING-009, READING-004, SPEAKING-003, WRITING-003) depend on UI-010 being completed.
+- Next options:
+  - when the user approves a V2, record it and complete that feature;
+  - otherwise choose a pending feature whose dependencies are complete, for example VOCAB-008, LISTENING-008 or PROGRESS-005 (check with feature-context).
+- Before each full e2e run, back up docs/reviews/evidence and restore it afterwards.
+- docs/reviews is ignored by the user's pending .gitignore change, so the review docs and captures exist only locally.
+- No commit.
+
+## 2026-11-18 — COURSE-002 awaiting user approval (V2)
+
+- COURSE-002 V1 passed (validator 39/39, units 325/325, lint, typecheck). Next: the user reviews the item-type catalog in FE/src/features/course/item-types.ts and [course-authoring.md](course-authoring.md) (COURSE-002-V2). After approval, record V2 and complete COURSE-002. The next feature in plan order is ONBOARD-001 (M0), then the Phase 1 content features.
+- Still waiting for the user: UI-010 V2/V3 (visual matrix and real phone) and ARCH-007 V3.
+
+## 2026-11-18 — UI-010 paused for review; COURSE-002 in progress
+
+- UI-010 V1 passed on the final tree (units 286/286, full e2e 814/0, lint, typecheck, build). It is now blocked until the user does the V2 visual review (captures in docs/reviews/evidence/ui-010/2026-11-18-final; the 768px/S/EN-ES-JA/reduced-motion matrix is still missing) and the V3 real-phone check. ARCH-007 is also blocked, waiting for the user's V3. See [UI-010 review](../docs/reviews/ui-010-scroll-economy.md).
+- COURSE-002 (English path content model and validator) is in_progress. Before each full e2e run, back up docs/reviews/evidence and restore it afterwards, because older specs overwrite historical captures.
+
+## 2026-11-18 — English learning path plan (finished; planning only)
+
+- Plan: [english-path-plan.md](english-path-plan.md). Backlog gained 17 pending features and a refined COURSE-001; UI scroll-economy/sticky/mobile-action rules added to tenglish-ui-rules. Harness validation passed; no product code changed. HEAD d75560f, dirty tree (pre-existing .gitignore change preserved).
+- Next: the user reviews the plan and answers decisions D1–D6 (streak rule, CC BY-SA word lists, exam audio, IELTS default variant, AI feedback, content storage). Suggested first implementation: UI-010, then COURSE-002. ARCH-007 is still in_progress, so only one feature may become in_progress after it is resolved or paused.
+
 ## 2026-11-17 — JPN-004 Japanese Minna lessons (awaiting user review)
 - Uncommitted FE work: 104-kanji catalog (group 21), Vocabulary/Grammar/Practice routes, KanjiVG stroke order. Checks passed (see PROGRESS). Next: user reviews screens/content, then record JPN-004 evidence; Next.js printed a security-upgrade advisory during build (not acted on).
 

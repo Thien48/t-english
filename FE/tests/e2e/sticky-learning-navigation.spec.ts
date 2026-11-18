@@ -10,11 +10,15 @@ mkdirSync(evidence, { recursive: true });
 
 async function pinned(page: Page) {
   await page.evaluate(() => window.scrollTo({ top: 650, behavior: "instant" }));
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(80);
+  // UI-010 desktop lesson sessions fit the viewport (their panes scroll), so only scrollable pages must move.
+  if (await page.evaluate(() => document.documentElement.scrollHeight > innerHeight + 1)) await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(80);
   await expect.poll(async () => (await page.locator(".learning-header").boundingBox())!.y).toBeCloseTo(0, 0);
   const header = (await page.locator(".learning-header").boundingBox())!;
   const bar = (await page.locator("[data-lesson-back-bar]").boundingBox())!;
-  expect(Math.abs(bar.y - (header.y + header.height))).toBeLessThanOrEqual(2);
+  // Scrolled pages pin the bar flush under the header. Non-scrolling desktop sessions (UI-010) keep it in view
+  // below the header; on guest pages the guest-mode banner sits between them.
+  if (await page.evaluate(() => document.documentElement.scrollHeight > innerHeight + 1)) expect(Math.abs(bar.y - (header.y + header.height))).toBeLessThanOrEqual(2);
+  else expect(bar.y).toBeGreaterThanOrEqual(header.y + header.height - 2);
   expect(bar.y + bar.height).toBeLessThan((page.viewportSize()!.height) - 100);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const button = page.locator("[data-lesson-back-bar] button").first();

@@ -14,6 +14,7 @@ import { readingWordCopy } from "@/i18n/reading-words";
 import { useQuizSpeech } from "@/features/ipa/use-quiz-speech";
 import { listWordNotes, removeWordNote, safeWordSource, WordApiError, type WordNotePage } from "../word-notes-api";
 import { WordDetails } from "./word-details";
+import { DueReviewPanel } from "./due-summary";
 import styles from "./word-notebook.module.css";
 
 export function WordNotebook() {
@@ -46,6 +47,8 @@ export function WordNotebook() {
   }
   return <section className={styles.panel} aria-labelledby="word-notebook-title" lang={locale}>
     <header className={styles.heading}><div><h2 id="word-notebook-title"><BookOpen size={27} aria-hidden="true" />{copy.title}</h2><p>{copy.hint}</p></div></header>
+    {/* Only after the notebook loaded: a failed notebook already shows one error and one retry. */}
+    {status === "ready" && <DueReviewPanel onReviewed={() => { setPage(0); setAttempt(value => value + 1); }} />}
     {status === "ready" && !!result?.items.length && <div className={styles.review}><button type="button" disabled={!!busy} onClick={() => { speech.stop(); setReviewing(true); }}><Folders size={17} aria-hidden="true" />{wordReviewCopy[locale].open} · {result.items.length}</button><button type="button" disabled={!!busy} onClick={() => { speech.stop(); setQuizzing(true); }}><Trophy size={17} aria-hidden="true" />{wordQuizCopy[locale].open}</button><p>{wordReviewCopy[locale].scope}</p></div>}
     {status === "ready" && <div className={styles.toolbar}><label className={styles.search}><Search size={18} aria-hidden="true" /><input type="search" aria-label={copy.search} placeholder={copy.search} value={search} onChange={event => setSearch(event.target.value)} /></label><div className={styles.listMeta}><span>{copy.count} · {visibleWords.length} / {result?.items.length ?? 0}</span><AppSelect aria-label={copy.newest} value={sort} onValueChange={value => setSort(value)}><option value="newest">{copy.newest}</option><option value="alphabet">{copy.alphabet}</option></AppSelect></div>{visibleWords.length === 0 && !!result?.items.length && <p>{copy.empty}</p>}</div>}
     {quizzing && status === "ready" && result && <WordQuiz notes={result.items} onClose={() => setQuizzing(false)} />}

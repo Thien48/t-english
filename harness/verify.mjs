@@ -247,7 +247,7 @@ function main(args) {
   if (options.backend) {
     try {
       const env = backendEnvironment(process.env);
-      const ok = windows ? run("cmd.exe", ["/d", "/s", "/c", "mvnw.cmd -B -ntp verify"], resolve(ROOT, "BE"), env) : run("sh", ["./mvnw", "-B", "-ntp", "verify"], resolve(ROOT, "BE"), env);
+      const ok = windows ? run("cmd.exe", ["/d", "/s", "/c", ".\\mvnw.cmd -B -ntp verify"], resolve(ROOT, "BE"), env) : run("sh", ["./mvnw", "-B", "-ntp", "verify"], resolve(ROOT, "BE"), env);
       passed = ok && passed;
     } catch (error) { console.error(`FAIL ${error.message}`); passed = false; }
   } else console.log("SKIPPED backend tests/migrations: not selected; harness setup prohibits migration execution");

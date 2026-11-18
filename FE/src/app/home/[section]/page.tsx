@@ -7,6 +7,7 @@ import { SpeakingLab } from "@/features/speaking/speaking-lab";
 import { Teleprompter } from "@/features/teleprompter/components/teleprompter";
 import { ListeningPractice } from "@/features/listening/components/listening-practice";
 import { ReadingPractice } from "@/features/reading/components/reading-practice";
+import { WritingPractice } from "@/features/writing/writing-practice";
 import { notFound } from "next/navigation";
 import { SectionUnavailable } from "@/features/home/components/section-unavailable";
 import { learningSections } from "@/features/home/navigation";
@@ -31,6 +32,7 @@ export default async function LearningSectionPage({ params, searchParams }: {
   if (section === "speaking") { const profile = await getAdminProfile(); if (!profile) notFound(); return <SpeakingLab key={profile.id} />; }
   if (section === "teleprompter") return <Teleprompter />;
   if (section === "listening") return <ListeningPractice />;
+  if (section === "writing") return <WritingPractice />;
   if (section === "reading") { const profile = await getAdminProfile(); if (!profile) notFound(); return <ReadingPractice key={profile.id} />; }
   if (section === "history") return <ProgressPanel />;
   if (section === "profile") {

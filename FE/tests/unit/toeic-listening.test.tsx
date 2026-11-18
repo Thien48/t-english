@@ -15,6 +15,8 @@ beforeEach(() => {
 });
 const finishCurrent = () => act(() => { const u = spoken.at(-1)!; u.onstart?.(new Event("start") as SpeechSynthesisEvent); u.onend?.(new Event("end") as SpeechSynthesisEvent); });
 
+const goToStep = (user: ReturnType<typeof userEvent.setup>, n: number) => user.click(screen.getByRole("button", { name: new RegExp(`^Câu ${n}(,|$)`) }));
+
 it("keeps TOEIC listening content in exam shape", () => {
   expect(new Set(toeicListeningSets.map(s => s.part))).toEqual(new Set([2, 3, 4]));
   const positions = new Set<number>();
@@ -38,7 +40,7 @@ it("plays a Part 2 question then its three responses in order, hiding response t
   expect(spoken[0].text).toBe(set.items[0].prompt);
   for (let i = 0; i < 3; i++) { finishCurrent(); expect(spoken.at(-1)!.text).toBe(`${"ABC"[i]}. ${set.items[0].responses[i]}`); }
   finishCurrent(); expect(spoken).toHaveLength(4);
-  for (const [index, item] of set.items.entries()) await user.click(within(screen.getByRole("group", { name: `${x.question} ${index + 1}` })).getAllByRole("radio")[item.correctIndex]);
+  for (const [index, item] of set.items.entries()) { await goToStep(user, index + 1); await user.click(within(screen.getByRole("group", { name: `${x.question} ${index + 1}` })).getAllByRole("radio")[item.correctIndex]); }
   await user.click(screen.getByRole("button", { name: "Kiểm tra đáp án" }));
   expect(screen.getByRole("heading", { name: new RegExp(`${set.items.length}/${set.items.length}`) })).toHaveFocus();
   expect(screen.getAllByText(set.items[0].responses[0], { exact: false }).length).toBeGreaterThan(0);
@@ -51,7 +53,7 @@ it("shows the Part 3 transcript only after checking and reports unsupported spee
   await user.click(screen.getByRole("button", { name: `Bắt đầu nghe: ${set.title}` }));
   expect(screen.queryByText(x.transcriptAfter)).toBeNull();
   await user.click(screen.getByRole("button", { name: x.playScript })); expect(screen.getByRole("alert")).toBeInTheDocument();
-  for (const [index, q] of set.questions.entries()) await user.click(within(screen.getByRole("group", { name: `${index + 1}. ${q.prompt}` })).getAllByRole("radio")[q.correctIndex]);
+  for (const [index, q] of set.questions.entries()) { await goToStep(user, index + 1); await user.click(within(screen.getByRole("group", { name: `${index + 1}. ${q.prompt}` })).getAllByRole("radio")[q.correctIndex]); }
   await user.click(screen.getByRole("button", { name: "Kiểm tra đáp án" }));
   expect(screen.getByText(x.transcriptAfter)).toBeInTheDocument();
 });

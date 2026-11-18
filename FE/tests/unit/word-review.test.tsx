@@ -63,7 +63,9 @@ it("reviews only loaded notebook words, resets on close and keeps load failures/
   await user.click(screen.getByRole("button", { name: "Xem nghĩa" }));
   await user.click(screen.getByRole("button", { name: "Đóng ôn từ" })); expect(trigger).toHaveFocus();
   await user.click(trigger); expect(screen.queryByText("Nghĩa usually", { selector: "dialog p" })).not.toBeInTheDocument();
-  expect(fetch).toHaveBeenCalledTimes(1); view.unmount();
-  mode = "error"; const failure = render(<LocaleProvider><QueryClientProvider client={new QueryClient()}><WordNotebook /></QueryClientProvider></LocaleProvider>); await screen.findByRole("alert"); expect(screen.queryByRole("button", { name: /Ôn bằng/ })).not.toBeInTheDocument(); failure.unmount();
+  // The notebook list loads once; the separate VOCAB-008 due-summary request is not a list reload.
+  const listCalls = vi.mocked(fetch).mock.calls.filter(([url]) => !String(url).includes("/review"));
+  expect(listCalls).toHaveLength(1); view.unmount();
+  mode = "error"; const failure = render(<LocaleProvider><QueryClientProvider client={new QueryClient()}><WordNotebook /></QueryClientProvider></LocaleProvider>); expect((await screen.findAllByRole("alert")).length).toBeGreaterThan(0); expect(screen.queryByRole("button", { name: /Ôn bằng/ })).not.toBeInTheDocument(); failure.unmount();
   mode = "empty"; render(<LocaleProvider><QueryClientProvider client={new QueryClient()}><WordNotebook /></QueryClientProvider></LocaleProvider>); await waitFor(() => expect(screen.getByText(/Bạn chưa lưu từ khi đọc/)).toBeVisible()); expect(screen.queryByRole("button", { name: /Ôn bằng/ })).not.toBeInTheDocument();
 });

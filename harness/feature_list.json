@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-17",
+  "updated_at": "2026-11-18",
   "features": [
     {
       "id": "UI-006",
@@ -7523,7 +7523,7 @@
       "name": "Level check and suggested starting path",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Help absolute beginners to intermediate Vietnamese adults choose where to start across the four skills.",
       "priority": "P1",
-      "status": "pending",
+      "status": "blocked",
       "dependencies": [
         "LOCALE-001"
       ],
@@ -7564,8 +7564,21 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": null,
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-18T13:54:08Z",
+          "revision": "d75560f4850a3afc8fd8a25b0c0b62dc12f7c20d",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d5e271e86a757e55485df81ffd836637ab37aef96a704fa43e421d44a15301fc",
+          "cwd": "FE",
+          "scope": "FE/src/components/use-lesson-param.ts, FE/src/features/guest/guest-pages.tsx, FE/src/features/home/components/english-home.tsx, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/onboarding/level-check-panel.module.css, FE/src/features/onboarding/level-check-panel.tsx, FE/src/features/onboarding/level-check.ts, FE/src/features/onboarding/use-level-check-record.ts, FE/src/features/reading/components/reading-practice.tsx, FE/src/features/speaking/speaking-lab.tsx, FE/src/i18n/level-check.ts, FE/tests/e2e/level-check.spec.ts, FE/tests/unit/lesson-param.test.tsx, FE/tests/unit/level-check.test.tsx; sorted relative path/NUL/raw bytes/NUL SHA256",
+          "requirement_id": "ONBOARD-001-V1",
+          "outcome": "pass",
+          "command": "npx.cmd vitest run; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build; npm.cmd run test:e2e -- --reporter=line (plus focused: npx.cmd vitest run tests/unit/level-check.test.tsx tests/unit/lesson-param.test.tsx; npx.cmd --no-install playwright test tests/e2e/level-check.spec.ts and affected home/guest/reading/listening/speaking specs)",
+          "summary": "Unit 341/341 (58 files) incl. level-check (13: 8-item integrity, A0/A1/A2/B1 mapping with per-band guessing guard, suggestion ids/titles/levels checked against catalogs, versioned local record parsing, EN/VI/ES/JA copy, panel offer/skip/required answer/step focus/back/stop/result links/manual change/retake/guest links/blocked storage) and lesson-param (4: ?lesson= opens reading incl. TOEIC, listening preview, speaking, unknown id kept library). Lint 0 warnings, typecheck, production build. Full Playwright 830 passed, 0 failed, 163 skipped by project design (21.1m), incl. level-check.spec on desktop/tablet/mobile: guest take -> suggested lesson opens -> reload keeps result -> retake, axe clean light/dark on offer/quiz/result, skip remembered, signed-in /home links and manual level change, phone fixed bar >=48px with last option above it, desktop Next in view under guest banner. No fetch/API calls; result stored only in localStorage. Review-capture test skipped unless ONBOARD001_EVIDENCE is set. Historical evidence restored after the run (222 files)."
+        }
+      ],
+      "blocked_reason": "V1 passed 2026-11-18. Waiting for user V2 review of docs/reviews/evidence/onboard-001/2026-11-18 (375/768/1440 light/dark M, L at 375/1440, S at 375, EN/ES/JA at 375, reduced motion; offer/quiz/result) and the item English/translations in FE/src/features/onboarding/level-check.ts and FE/src/i18n/level-check.ts; notes in docs/reviews/onboard-001-level-check.md.",
       "existing_implementation": []
     },
     {
@@ -7573,7 +7586,7 @@
       "name": "Local writing practice",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Add the missing fourth skill with free, rule-based checking and no AI service.",
       "priority": "P1",
-      "status": "pending",
+      "status": "blocked",
       "dependencies": [
         "UI-008",
         "GUEST-001"
@@ -7621,8 +7634,21 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": null,
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-18T14:57:10Z",
+          "revision": "d75560f4850a3afc8fd8a25b0c0b62dc12f7c20d",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2a4aa7968e50d1425d0ddda194d942296d3346a17bdf0ade53b381f80e51f6df",
+          "cwd": "FE",
+          "scope": "FE/src/app/globals.css, FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/writing/check.ts, FE/src/features/writing/lessons.ts, FE/src/features/writing/writing-practice.module.css, FE/src/features/writing/writing-practice.tsx, FE/src/i18n/messages.ts, FE/src/i18n/writing.ts, FE/tests/e2e/ui-008-route-matrix.spec.ts, FE/tests/e2e/writing.spec.ts, FE/tests/unit/guest-learning.test.tsx, FE/tests/unit/writing-check.test.ts, FE/tests/unit/writing-practice.test.tsx; sorted relative path/NUL/raw bytes/NUL SHA256",
+          "requirement_id": "WRITING-001-V1",
+          "outcome": "pass",
+          "command": "npx.cmd vitest run; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build; npm.cmd run test:e2e -- --reporter=line (plus focused: npx.cmd vitest run tests/unit/writing-check.test.ts tests/unit/writing-practice.test.tsx tests/unit/guest-learning.test.tsx; npx.cmd --no-install playwright test tests/e2e/writing.spec.ts tests/e2e/ui-008-route-matrix.spec.ts tests/e2e/sticky-learning-navigation.spec.ts tests/e2e/scroll-economy.spec.ts tests/e2e/home-composition.spec.ts)",
+          "summary": "Unit 357/357 (60 files) incl. writing-check (12: normalization of case/punctuation/apostrophes/contractions, article/plural/verb-form/word-order/spelling/missing/extra/word-choice hints, nearest accepted form; data integrity: unique ids, 4 lessons A0-B1 with order/translate/dictation each, every accepted form passes and is distinct, tiles build each accepted sentence and are stored shuffled, localized fields complete) and writing-practice (4: library filter, tile word-order hint and fix, translation hints, missing speech -> skippable error, session summary and retry missed, ?lesson= deep link and focus return). Lint 0 warnings, typecheck, production build. Full Playwright 843 passed, 0 failed, 168 skipped by project design (18.7m), incl. writing.spec on desktop/tablet/mobile: guest journey through all three task types with axe light/dark, signed-in English-home link + level filter + deep link, phone fixed bar >=48px with feedback above it, desktop Next in view under the guest banner; UI-008 matrix includes /guest/writing and /home/writing. A first full run failed 6 sticky-learning-navigation cases at 1440px L (extra sidebar link made fit-viewport pages scroll 39px); fixed by a sticky, viewport-tall, self-scrolling desktop sidebar in globals.css before this run. No network calls; results are session-only. Historical evidence restored after the run (241 files)."
+        }
+      ],
+      "blocked_reason": "V1 passed 2026-11-18. Waiting for user V2 review of docs/reviews/evidence/writing-001/2026-11-18 (375/768/1440 light/dark M, L at 375/1440, S at 375, EN/ES/JA at 375, reduced motion; library/order/feedback/translation/dictation/results) and of the lesson English and VI/ES translations in FE/src/features/writing/lessons.ts and FE/src/i18n/writing.ts; notes in docs/reviews/writing-001-local-writing.md.",
       "existing_implementation": []
     },
     {
@@ -7630,7 +7656,7 @@
       "name": "Spaced repetition review for saved words",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STRICT. Turn the personal notebook into a daily review queue to improve retention.",
       "priority": "P1",
-      "status": "pending",
+      "status": "in_progress",
       "dependencies": [
         "VOCAB-004",
         "VOCAB-007"
@@ -7906,20 +7932,26 @@
     },
     {
       "id": "COURSE-001",
-      "name": "Four-skill learning path",
-      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Fill the course section with a level-based weekly path covering listening, speaking, reading and writing.",
+      "name": "Phase 1 four-skill learning path (units 1-20)",
+      "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md, refined 2026-11-18 by the user-requested English path plan. Mode: STANDARD. Fill the course section with Phase 1 stages 1A (units 1-8, A0 to A1) and 1B (units 9-20, A1 to A2): weekly units covering listening, speaking, reading and writing plus grammar, vocabulary and pronunciation. Stage 1C is COURSE-003. Plan: harness/english-path-plan.md.",
       "priority": "P2",
       "status": "pending",
       "dependencies": [
         "ONBOARD-001",
         "WRITING-001",
         "PROGRESS-005",
-        "LISTENING-008"
+        "LISTENING-008",
+        "COURSE-002",
+        "UI-010",
+        "GRAMMAR-001",
+        "VOCAB-009",
+        "LISTENING-009",
+        "READING-004"
       ],
       "acceptance_criteria": [
         {
           "id": "COURSE-001-AC1",
-          "description": "Each level shows weekly units with one lesson per skill, ordered from the level check result."
+          "description": "The path shows stages 1A and 1B with units 1-20; each unit lists listening, reading, speaking and writing lessons plus grammar, vocabulary and pronunciation slots with estimated study time, and the start unit follows the ONBOARD-001 result (A0 to unit 1, A1 to unit 9) or a manual choice."
         },
         {
           "id": "COURSE-001-AC2",
@@ -7928,34 +7960,54 @@
         {
           "id": "COURSE-001-AC3",
           "description": "Course navigation becomes available and is localized and accessible."
+        },
+        {
+          "id": "COURSE-001-AC4",
+          "description": "The path screen follows the scroll-economy rules: the current unit and one primary Continue action are visible without scrolling at 375x667, and other units are grouped by stage and collapsed."
         }
       ],
       "verification_requirements": [
         {
           "id": "COURSE-001-V1",
-          "description": "Unit and e2e tests for path ordering, completion marks and guest mode plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "description": "Unit and e2e tests for path ordering, start-unit mapping, completion marks and guest mode plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
           "kind": "automated",
           "required": true,
           "criteria": [
             "COURSE-001-AC1",
             "COURSE-001-AC2",
-            "COURSE-001-AC3"
+            "COURSE-001-AC3",
+            "COURSE-001-AC4"
           ]
         },
         {
           "id": "COURSE-001-V2",
-          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules.",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules, including the scroll-economy, sticky-layer and mobile-action checklist items.",
           "kind": "review",
           "required": true,
           "criteria": [
             "COURSE-001-AC1",
-            "COURSE-001-AC3"
+            "COURSE-001-AC3",
+            "COURSE-001-AC4"
+          ]
+        },
+        {
+          "id": "COURSE-001-V3",
+          "description": "Unit composition review: each unit's lessons match the plan's stage level and skill coverage; user approval.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "COURSE-001-AC1"
           ]
         }
       ],
       "verification_evidence": [],
       "blocked_reason": null,
-      "existing_implementation": []
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/home/navigation.ts",
+          "observation": "The course section exists with available:false and is hidden from navigation."
+        }
+      ]
     },
     {
       "id": "OPS-002",
@@ -8992,7 +9044,7 @@
       "name": "Cut over to the Next.js backend and retire Spring",
       "description": "Follow-up of ARCH-001. Mode: STRICT. Make Next.js the only backend, remove the Spring proxy, update documentation, harness and CI, and remove BE/ only with explicit user approval in that session.",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "blocked",
       "dependencies": [
         "ARCH-004",
         "ARCH-005",
@@ -9078,7 +9130,7 @@
           "summary": "The user reported the rehearsal done: Google sign-in worked in Next mode (after adding the redirect URI), admin enrollment was enabled, and the rollback to Spring was completed. The user gave no per-step pass/fail detail, so the individual smoke checks (IPA mark, notebook save, profile update, logout 401, admin page, data written by Spring read back in Next) are not itemised here. Limits: the database was the user's local one, not a separate disposable environment; no deployed environment, HTTPS origin or real ingress was exercised; the AUTH-005 deletion flow was not completed."
         }
       ],
-      "blocked_reason": null,
+      "blocked_reason": "Paused 2026-11-18 at the user's request to start UI-010 (one in_progress feature at a time). Waiting for the user: ARCH-007-V3 final security review and approval of BE/ removal; V1/V2 evidence is preserved. Resume by setting in_progress when UI-010 is no longer in progress.",
       "existing_implementation": [
         {
           "path": "FE/next.config.ts",
@@ -9158,6 +9210,1206 @@
       "verification_evidence": [],
       "existing_implementation": [],
       "blocked_reason": null
+    },
+    {
+      "id": "UI-010",
+      "name": "Scroll economy and mobile action bar for learning screens",
+      "description": "User-requested 2026-11-18. Mode: STANDARD. Apply the scroll-economy, sticky-layer and mobile-action rules in .agents/skills/tenglish-ui-rules/references/layout-rules.md to the existing Reading, Listening (including TOEIC sets), Speaking, vocabulary quiz and IPA quiz screens before new exam content multiplies them. Visual/interaction only; content, APIs and persistence unchanged. Plan: harness/english-path-plan.md.",
+      "priority": "P1",
+      "status": "blocked",
+      "dependencies": [
+        "UI-009"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "UI-010-AC1",
+          "description": "Exercise sets with more than one item show one item (or one shared-stimulus group) per step with step x/y, previous/next and a keyboard-accessible question navigator; after checking, a full-list review is shown."
+        },
+        {
+          "id": "UI-010-AC2",
+          "description": "At 760px and below, the primary action (Check/Next/Submit/Record) sits in a safe-area-aware bottom action bar with controls at least 48px tall; the last answer, the floating dictionary launcher and inputs under the on-screen keyboard are never covered."
+        },
+        {
+          "id": "UI-010-AC3",
+          "description": "A compact lesson bar (back, title, step, timer or audio mini-player where applicable) stays below the shared header and sets --lesson-navigation-height from its measured height; combined sticky chrome stays within 30% of a 375x667 viewport at M and focused elements are never obscured (WCAG 2.2 SC 2.4.11)."
+        },
+        {
+          "id": "UI-010-AC4",
+          "description": "At 375x667 (M) the current step lies between the sticky lesson bar and the action bar and moving to the next step does not scroll the page; at 1440x900 (M) desktop sessions measure scrollHeight/innerHeight at most 1 because passage/transcript and exercise panes scroll independently; on mobile a sticky Passage/Questions switch preserves each view's scroll position."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-010-V1",
+          "description": "Component and browser tests for stepper navigation, question navigator, action-bar placement, sticky offsets with keyboard focus, in-place stepping between the sticky layers at 375x667 and session scroll-height ratio at 1440x900, plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-010-AC1",
+            "UI-010-AC2",
+            "UI-010-AC3",
+            "UI-010-AC4"
+          ]
+        },
+        {
+          "id": "UI-010-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules, including the scroll-economy, sticky-layer and mobile-action checklist items. Include a short mobile viewport and the on-screen keyboard state.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "UI-010-AC2",
+            "UI-010-AC3",
+            "UI-010-AC4"
+          ]
+        },
+        {
+          "id": "UI-010-V3",
+          "description": "Real-device check on one phone browser (iOS Safari or Android Chrome) for thumb reach, safe area and on-screen keyboard; record device and limits honestly.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "UI-010-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-18T13:00:18Z",
+          "revision": "d75560f4850a3afc8fd8a25b0c0b62dc12f7c20d",
+          "working_tree": "dirty",
+          "diff_fingerprint": "7e59e892bba8d9e5887e960c0d235d0919cf35cad6ed6c7874196304375c16ab",
+          "cwd": "FE",
+          "scope": "FE/src/app/globals.css, FE/src/components/lesson-action-bar.module.css, FE/src/components/lesson-action-bar.tsx, FE/src/components/lesson-back-bar.module.css, FE/src/components/step-navigator.module.css, FE/src/components/step-navigator.tsx, FE/src/components/use-tab-scroll.ts, FE/src/features/ipa/components/ipa-quiz.module.css, FE/src/features/ipa/components/ipa-quiz.tsx, FE/src/features/listening/components/inline-gap-fill.tsx, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/components/toeic-listening-session.tsx, FE/src/features/reading/components/reading-practice.module.css, FE/src/features/reading/components/reading-practice.tsx, FE/src/features/speaking/speaking-lab.module.css, FE/src/features/speaking/speaking-lab.tsx, FE/src/features/vocabulary/components/word-quiz.tsx, FE/src/i18n/lesson-steps.ts, FE/src/i18n/listening-layout.ts, FE/tests/e2e/gap-fill.spec.ts, FE/tests/e2e/lesson-composition.spec.ts, FE/tests/e2e/lesson-steps.ts, FE/tests/e2e/listening-additions.spec.ts, FE/tests/e2e/listening-preview.spec.ts, FE/tests/e2e/listening-sections.ts, FE/tests/e2e/listening.spec.ts, FE/tests/e2e/reading-toeic.spec.ts, FE/tests/e2e/reading.spec.ts, FE/tests/e2e/scroll-economy.spec.ts, FE/tests/e2e/shadowing.spec.ts, FE/tests/e2e/speaking.spec.ts, FE/tests/e2e/sticky-learning-navigation.spec.ts, FE/tests/e2e/toeic-listening.spec.ts, FE/tests/unit/gap-fill.test.tsx, FE/tests/unit/gap-hint.test.tsx, FE/tests/unit/listening-practice.test.tsx, FE/tests/unit/reading-practice.test.tsx, FE/tests/unit/reading-toeic.test.tsx, FE/tests/unit/timed-transcript.test.tsx, FE/tests/unit/toeic-listening.test.tsx; sorted relative path/NUL/raw bytes/NUL SHA256",
+          "requirement_id": "UI-010-V1",
+          "outcome": "pass",
+          "command": "npx.cmd vitest run; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run test:e2e -- --reporter=line; npm.cmd run build; npx.cmd --no-install playwright test tests/e2e/scroll-economy.spec.ts --project=desktop --reporter=line (UI010_EVIDENCE=2026-11-18-final)",
+          "summary": "Final tree: 286/286 unit tests (55 files), lint 0 warnings, typecheck, full Playwright 814 passed / 0 failed / 158 project-skipped across desktop, tablet and mobile (18.4m), production build 20 pages, scroll-economy 20/20. New scroll-economy spec covers in-place stepping between sticky layers at 375x667, sticky chrome <=30%, >=48px bottom primary, focus not obscured, tab scroll restore, desktop session ratio <=1 (signed-in) and guest panel <= viewport, dictionary launcher clear of actions at 640/1440 M/L, L text overflow, scoped axe. Earlier full runs found and fixed: crushed panes for guest+L, launcher covering Next, lost mobile bottom padding, IPA wrong-state colour order dependency, gap step label. lesson-composition 375 launcher expectation was already obsolete since e12c480 (edge tab) and was updated. Historical evidence folders overwritten by older specs were restored from a backup after each full run. Review: docs/reviews/ui-010-scroll-economy.md."
+        }
+      ],
+      "blocked_reason": "Paused 2026-11-18 at the user's request so COURSE-002 can start. V1 passed. Waiting for the user: UI-010-V2 visual review of the full matrix (375/768/1440, S/M/L, light/dark, EN/VI/ES/JA, reduced motion; captures in docs/reviews/evidence/ui-010/2026-11-18-final) and UI-010-V3 real-phone check (thumb reach, safe area, on-screen keyboard). Resume when COURSE-002 is no longer in_progress.",
+      "existing_implementation": [
+        {
+          "path": "FE/src/app/globals.css",
+          "observation": "Declares --learning-header-height and --lesson-navigation-height and the shared scroll-margin offsets from UI-009."
+        },
+        {
+          "path": "docs/reviews/ui-009-sticky-navigation.md",
+          "observation": "Prior sticky header review and coordinate checks to reuse."
+        },
+        {
+          "path": "FE/src/features/reading/components/reading-practice.tsx",
+          "observation": "Reading practice entry point to adapt."
+        },
+        {
+          "path": "FE/src/features/listening/components/listening-practice.tsx",
+          "observation": "Listening practice entry point to adapt."
+        }
+      ]
+    },
+    {
+      "id": "COURSE-002",
+      "name": "English path content model and validator",
+      "description": "User-requested 2026-11-18. Mode: STANDARD. Define the typed, storage-agnostic data model for the English path (path, phase, stage, unit, lesson, item) and the item-type catalog, plus an automated content validator that every later content feature must pass. Static FE data for now; CONTENT-002 may move storage later. Plan: harness/english-path-plan.md.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "COURSE-002-AC1",
+          "description": "Typed schema covers the shared Phase 1 path, the TOEIC 650 and IELTS 6.5 tracks, stages, units, per-skill lessons and every item type in the plan catalog (L01-L13, R01-R12, W01-W08, S01-S07, F02-F08), with exam tags (TOEIC part, IELTS section/task and Academic/General Training variant) and CEFR level."
+        },
+        {
+          "id": "COURSE-002-AC2",
+          "description": "Each item records its answer key and accepted alternatives where applicable, EN/VI/ES explanations, an evidence span for reading/listening items, its content basis (original or format-adapted), rights and attribution for any third-party asset and a review status."
+        },
+        {
+          "id": "COURSE-002-AC3",
+          "description": "The Vitest validator fails on duplicate IDs, answer keys outside the options, evidence spans not found in the passage or transcript, missing localized explanations, invalid exam or CEFR tags, word limits outside the task rules, assets without rights data and unreviewed items marked as published."
+        },
+        {
+          "id": "COURSE-002-AC4",
+          "description": "An authoring guide in harness (pattern: harness/listening-authoring.md) documents item templates, the original-content and licensing rules, the audio and image policy and how the review record is kept."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "COURSE-002-V1",
+          "description": "Validator unit tests with passing and deliberately broken fixtures for every rule, plus focused unit tests while editing, then affected FE lint, typecheck and unit tests.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "COURSE-002-AC1",
+            "COURSE-002-AC2",
+            "COURSE-002-AC3"
+          ]
+        },
+        {
+          "id": "COURSE-002-V2",
+          "description": "Review of the schema and authoring guide against harness/english-path-plan.md and the official ETS/IELTS format sources; user approval of the item-type catalog.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "COURSE-002-AC1",
+            "COURSE-002-AC2",
+            "COURSE-002-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-18T13:08:46Z",
+          "revision": "d75560f4850a3afc8fd8a25b0c0b62dc12f7c20d",
+          "working_tree": "dirty",
+          "diff_fingerprint": "84f039e4308ce1903da0d4e39d0bacf4012dd2372d51f8215f4702db5461d787",
+          "cwd": "FE",
+          "scope": "FE/src/features/course/content.ts, FE/src/features/course/exam-formats.ts, FE/src/features/course/item-types.ts, FE/src/features/course/model.ts, FE/src/features/course/path.ts, FE/src/features/course/validate.ts, FE/tests/unit/course-validator.test.ts; sorted relative path/NUL/raw bytes/NUL SHA256",
+          "requirement_id": "COURSE-002-V1",
+          "outcome": "pass",
+          "command": "npx.cmd vitest run tests/unit/course-validator.test.ts; npx.cmd eslint src/features/course tests/unit/course-validator.test.ts --max-warnings=0; npx.cmd vitest run; npm.cmd run lint; npm.cmd run typecheck",
+          "summary": "39/39 validator tests: a complete valid fixture, the path skeleton and the shipped englishCourse validate clean; the catalog covers exactly L01-L13, R01-R12, W01-W08, S01-S07 and F02-F08 with lesson-level codes kept out of items; 34 deliberately broken fixtures each trigger their rule (duplicate-id, answer-out-of-range, evidence-missing/not-found, missing-translation, invalid-exam-tag, invalid-cefr, word-limit, task-timing, asset-rights, asset-alt, review-record, unreviewed-published, unknown-reference, stage-range, slot-mismatch, kind-mismatch, unknown-type), plus Not Given without evidence. Full unit suite 325/325 (56 files), lint 0 warnings, typecheck. No UI, API or persistence change, so browser tests and build were not required by V1. TOEIC Speaking preparation times for questions 5-10 are recorded as unverified (null), not guessed. Authoring guide: harness/course-authoring.md."
+        },
+        {
+          "checked_at": "2026-11-18T13:16:32Z",
+          "revision": "d75560f4850a3afc8fd8a25b0c0b62dc12f7c20d",
+          "working_tree": "dirty",
+          "diff_fingerprint": "914087cb1cbbcb726f9b23bf8afc0032ce67725c828b452785af5a8bb8d9f48c",
+          "cwd": ".",
+          "scope": "FE/src/features/course/{content,exam-formats,item-types,model,path,validate}.ts, FE/tests/unit/course-validator.test.ts, harness/course-authoring.md; sorted relative path/NUL/raw bytes/NUL SHA256 (course files unchanged since V1: same 84f039e4... fingerprint)",
+          "requirement_id": "COURSE-002-V2",
+          "outcome": "pass",
+          "summary": "User approved the item-type catalog (L01-L13, R01-R12, W01-W08, S01-S07, F02-F08) and the authoring guide on 2026-11-18. Agent review beforehand: catalog codes and skills match harness/english-path-plan.md section 4; exam-formats.ts follows the public ETS TOEIC L&R/S&W and IELTS format descriptions cited in the plan, with TOEIC Speaking Q5-10 preparation times left null (unverified) rather than guessed; the guide covers templates for every body kind, original-content and licence rules, audio and image policy, the review record and validator rules. No content items ship yet (englishCourse is empty); content features add and validate them.",
+          "procedure": "User review in the Claude Code session: read harness/course-authoring.md, FE/src/features/course/content.ts and path.ts, then answered 'Approve, close COURSE-002' when asked to approve the item-type catalog (item-types.ts) and the authoring guide."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/listening/toeic-listening.ts",
+          "observation": "Existing TOEIC Part 2-4 set types read by a disclosed browser voice; migrate into the shared model."
+        },
+        {
+          "path": "FE/src/features/reading/toeic-lessons.ts",
+          "observation": "Four TOEIC-style B1/B2 reading passages."
+        },
+        {
+          "path": "FE/src/features/reading/ielts-lessons.ts",
+          "observation": "Three IELTS-style B2/C1 reading passages."
+        },
+        {
+          "path": "estudyme-research/skills.json",
+          "observation": "Research profile of formats and task types per exam skill."
+        },
+        {
+          "path": "harness/listening-authoring.md",
+          "observation": "Existing authoring contract pattern for listening content."
+        }
+      ]
+    },
+    {
+      "id": "GRAMMAR-001",
+      "name": "Grammar foundation A1-A2",
+      "description": "User-requested 2026-11-18. Mode: STANDARD. Add a Grammar section with short lessons sequenced from A1 to A2 (reference: British Council/EAQUALS Core Inventory) and drills used by Phase 1 units 1-28, including TOEIC Part 5-style word-form and tense items. Plan: harness/english-path-plan.md.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "COURSE-002",
+        "UI-010"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "GRAMMAR-001-AC1",
+          "description": "At least 24 grammar points from A1 to A2, each with a short rule explanation in EN/VI/ES, examples and a contrast with common Vietnamese learner errors; the level and order of each point are checked against the Core Inventory and the check is recorded."
+        },
+        {
+          "id": "GRAMMAR-001-AC2",
+          "description": "Each point has at least 8 original drill items mixing multiple choice, gap fill, sentence reorder and error correction, with explanations; checking is local and session-only."
+        },
+        {
+          "id": "GRAMMAR-001-AC3",
+          "description": "Grammar lessons are linkable from path units, usable by guests and signed-in learners, localized, accessible and compliant with the scroll-economy rules."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "GRAMMAR-001-V1",
+          "description": "Validator and checking-engine unit tests, e2e journeys for each drill type and guest mode, plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "GRAMMAR-001-AC1",
+            "GRAMMAR-001-AC2",
+            "GRAMMAR-001-AC3"
+          ]
+        },
+        {
+          "id": "GRAMMAR-001-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules, including the scroll-economy, sticky-layer and mobile-action checklist items.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "GRAMMAR-001-AC3"
+          ]
+        },
+        {
+          "id": "GRAMMAR-001-V3",
+          "description": "Item-by-item content review by the user or a named qualified reviewer: answer keys, explanations, CEFR level and conformance with the official ETS/IELTS format; record reviewer, item count and issues found, with the COURSE-002 validator output. Include the Core Inventory level check.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "GRAMMAR-001-AC1",
+            "GRAMMAR-001-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "estudyme-research/skills.json",
+          "observation": "foundation-grammar profile: sentence structure, word forms, tenses, agreement, clauses and linking support the four skills."
+        }
+      ]
+    },
+    {
+      "id": "VOCAB-009",
+      "name": "Phase 1 level and topic word sets",
+      "description": "User-requested 2026-11-18. Mode: STANDARD. Curated A1-A2 word sets per unit topic with IPA, part of speech, original example and EN/VI/ES meaning, connected to the existing save, flashcard and quiz flows. Frequency lists (NGSL/TSL, CC BY-SA 4.0) are bundled only after the user approves the attribution/share-alike handling; Oxford 3000/5000 and English Vocabulary Profile are level references only, never bundled. Plan: harness/english-path-plan.md.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "COURSE-002",
+        "VOCAB-007",
+        "UI-010"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-009-AC1",
+          "description": "Units 1-28 each have a word set of about 25-40 items with IPA, part of speech, a short original example and EN/VI/ES meanings; cumulative size and level distribution are reported."
+        },
+        {
+          "id": "VOCAB-009-AC2",
+          "description": "The licensing decision is recorded before data ships; bundled list-derived data shows attribution and license, and no Oxford or English Vocabulary Profile list data is bundled."
+        },
+        {
+          "id": "VOCAB-009-AC3",
+          "description": "Learners study a set as cards, take a set quiz and (signed-in) save words to the existing notebook without new persistence; guests study without saving."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-009-V1",
+          "description": "Validator tests for every set, quiz and save/guest tests, plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-009-AC1",
+            "VOCAB-009-AC3"
+          ]
+        },
+        {
+          "id": "VOCAB-009-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules, including the scroll-economy, sticky-layer and mobile-action checklist items.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "VOCAB-009-AC3"
+          ]
+        },
+        {
+          "id": "VOCAB-009-V3",
+          "description": "License review and user approval of the word-list handling, plus content review of meanings, IPA and examples by the user or a named reviewer.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "VOCAB-009-AC1",
+            "VOCAB-009-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/vocabulary/word-quiz.ts",
+          "observation": "Existing saved-word quiz logic to reuse for set quizzes."
+        }
+      ]
+    },
+    {
+      "id": "IPA-009",
+      "name": "Word stress, sentence stress and linking drills",
+      "description": "User-requested 2026-11-18. Mode: STANDARD. Pronunciation drills beyond single sounds for Phase 1 stage 1B-1C: word stress, sentence stress and weak forms, and linking. Session-only; no automated scoring (IPA-003 stays blocked). Plan: harness/english-path-plan.md.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "COURSE-002",
+        "IPA-004"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "IPA-009-AC1",
+          "description": "At least 12 drills covering word stress (2-3 syllable patterns and suffix rules), sentence stress and weak forms, and linking, each with listen-and-choose items and local recording for self-comparison."
+        },
+        {
+          "id": "IPA-009-AC2",
+          "description": "Audio follows the listening audio policy (human recording with documented rights, or a disclosed browser voice where the plan allows it); stress is marked with text or symbols, not color alone."
+        },
+        {
+          "id": "IPA-009-AC3",
+          "description": "Localized, accessible, reduced-motion safe, guest-capable and session-only."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "IPA-009-V1",
+          "description": "Drill content and engine unit tests, controlled-media recording tests and e2e journeys, plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "IPA-009-AC1",
+            "IPA-009-AC2",
+            "IPA-009-AC3"
+          ]
+        },
+        {
+          "id": "IPA-009-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules, including the scroll-economy, sticky-layer and mobile-action checklist items.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "IPA-009-AC2",
+            "IPA-009-AC3"
+          ]
+        },
+        {
+          "id": "IPA-009-V3",
+          "description": "Content review of stress patterns and weak forms against a named dictionary reference, recording reviewer and item count.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "IPA-009-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/ipa/quiz.ts",
+          "observation": "Existing IPA quiz engine for single sounds."
+        }
+      ]
+    },
+    {
+      "id": "LISTENING-009",
+      "name": "Phase 1 exam-style listening items",
+      "description": "User-requested 2026-11-18. Mode: STANDARD. Numbers/spelling/time dictation, TOEIC Part 1 photographs, Part 2 question-response, short Part 3/4 sets without graphics and IELTS Section 1 form/note completion at A1-A2+ for units 9-28. Original scripts and images; audio per harness/listening-authoring.md or a disclosed browser voice as in toeic-listening.ts. Plan: harness/english-path-plan.md.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "COURSE-002",
+        "UI-010",
+        "LISTENING-007"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "LISTENING-009-AC1",
+          "description": "At least 6 number/spelling/time dictation sets, 6 Part 1 photo sets (four statements each; original or licensed images with provenance), 10 Part 2 sets, 6 short Part 3/4 sets and 6 IELTS Section 1 form-completion sets, all tagged A1-A2+."
+        },
+        {
+          "id": "LISTENING-009-AC2",
+          "description": "Answers are checked locally with normalization for numbers, dates, spelling and accepted alternatives; IELTS completion items enforce the stated word limit; feedback shows the transcript evidence."
+        },
+        {
+          "id": "LISTENING-009-AC3",
+          "description": "Each set labels its audio source (human recording with documented rights or disclosed synthesized voice); playback is single-instance and stops on navigation; audio failure keeps the transcript fallback."
+        },
+        {
+          "id": "LISTENING-009-AC4",
+          "description": "Sets use the UI-010 stepper, lesson-bar mini-player and action bar; localized, accessible, guest-capable and session-only."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "LISTENING-009-V1",
+          "description": "Validator and normalization unit tests, controlled-media playback tests and e2e journeys per item type, plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LISTENING-009-AC1",
+            "LISTENING-009-AC2",
+            "LISTENING-009-AC3",
+            "LISTENING-009-AC4"
+          ]
+        },
+        {
+          "id": "LISTENING-009-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules, including the scroll-economy, sticky-layer and mobile-action checklist items.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "LISTENING-009-AC3",
+            "LISTENING-009-AC4"
+          ]
+        },
+        {
+          "id": "LISTENING-009-V3",
+          "description": "Item-by-item content review by the user or a named qualified reviewer: answer keys, explanations, CEFR level and conformance with the official ETS/IELTS format; record reviewer, item count and issues found, with the COURSE-002 validator output. Include image rights and audio-source labels.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "LISTENING-009-AC1",
+            "LISTENING-009-AC2",
+            "LISTENING-009-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/listening/toeic-listening.ts",
+          "observation": "One Part 2 set and three Part 3/4 sets at B1/B2 using a disclosed browser voice."
+        },
+        {
+          "path": "FE/src/features/listening/dictation.ts",
+          "observation": "Existing sentence dictation helpers."
+        }
+      ]
+    },
+    {
+      "id": "READING-004",
+      "name": "Phase 1 exam-style reading items",
+      "description": "User-requested 2026-11-18. Mode: STANDARD. Short notices/messages with true/false, TOEIC Part 5 at A2 (word form, tense, prepositions, conjunctions, pronouns), basic Part 6 text completion, Part 7 single passages and IELTS-style true/false/not given on short texts, with an evidence-highlight mechanic. Plan: harness/english-path-plan.md.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "COURSE-002",
+        "UI-010",
+        "READING-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "READING-004-AC1",
+          "description": "At least 120 Part 5 items tagged by tested point, 8 Part 6 texts (four blanks each, without sentence insertion), 10 Part 7 single-passage sets, 8 short notice/message sets and 6 IELTS-style T/F/NG sets at A1-A2+."
+        },
+        {
+          "id": "READING-004-AC2",
+          "description": "After checking, each answer highlights its evidence span in the passage (or explains why it is Not Given) and links back to the item; Part 5 explanations name the tested point."
+        },
+        {
+          "id": "READING-004-AC3",
+          "description": "Uses the UI-010 two-pane layout, Passage/Questions switch and stepper; localized, accessible, guest-capable and session-only."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "READING-004-V1",
+          "description": "Validator tests including evidence-span checks, grading unit tests and e2e journeys per item type, plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "READING-004-AC1",
+            "READING-004-AC2",
+            "READING-004-AC3"
+          ]
+        },
+        {
+          "id": "READING-004-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules, including the scroll-economy, sticky-layer and mobile-action checklist items.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "READING-004-AC2",
+            "READING-004-AC3"
+          ]
+        },
+        {
+          "id": "READING-004-V3",
+          "description": "Item-by-item content review by the user or a named qualified reviewer: answer keys, explanations, CEFR level and conformance with the official ETS/IELTS format; record reviewer, item count and issues found, with the COURSE-002 validator output.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "READING-004-AC1",
+            "READING-004-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/reading/toeic-lessons.ts",
+          "observation": "Four TOEIC-style B1/B2 passages reusable as Phase 2 material."
+        },
+        {
+          "path": "FE/src/features/reading/word-entries.ts",
+          "observation": "Existing passage tokenization for word lookup."
+        }
+      ]
+    },
+    {
+      "id": "SPEAKING-003",
+      "name": "Exam-format speaking tasks with timers and self-check",
+      "description": "User-requested 2026-11-18. Mode: STANDARD. TOEIC Speaking questions 1-11 and IELTS Speaking Parts 1-3 with official preparation/response timings, local recording and replay, and a self-check rubric paraphrased from public criteria. No upload or automated scoring (SPEAKING-002 stays blocked). Plan: harness/english-path-plan.md.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "SPEAKING-001",
+        "COURSE-002",
+        "UI-010"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "SPEAKING-003-AC1",
+          "description": "Task templates cover read aloud, describe a picture, respond to questions, respond using information, express an opinion, IELTS Part 1, Part 2 cue card and Part 3, with timings verified against the current ETS and IELTS pages at implementation time and the check recorded."
+        },
+        {
+          "id": "SPEAKING-003-AC2",
+          "description": "At least 12 original A2 tasks for Phase 1 and 24 B1-B2 tasks for Phase 2, each with prompts, an original model answer and useful phrases."
+        },
+        {
+          "id": "SPEAKING-003-AC3",
+          "description": "Recording reuses the SPEAKING-001 recorder lifecycle (explicit start, local only, discard on exit); timers show text and countdown; practice mode can disable time limits."
+        },
+        {
+          "id": "SPEAKING-003-AC4",
+          "description": "Each task's self-check maps to public criteria (IELTS: fluency and coherence, lexical resource, grammatical range and accuracy, pronunciation; TOEIC: task-specific criteria) and is labelled self-assessment, not a score."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "SPEAKING-003-V1",
+          "description": "Controlled-media tests for start, prep-to-record handover, stop, deny and cleanup, timer tests and e2e journeys per task type, plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "SPEAKING-003-AC1",
+            "SPEAKING-003-AC3",
+            "SPEAKING-003-AC4"
+          ]
+        },
+        {
+          "id": "SPEAKING-003-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules, including the scroll-economy, sticky-layer and mobile-action checklist items.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "SPEAKING-003-AC3",
+            "SPEAKING-003-AC4"
+          ]
+        },
+        {
+          "id": "SPEAKING-003-V3",
+          "description": "Item-by-item content review by the user or a named qualified reviewer: answer keys, explanations, CEFR level and conformance with the official ETS/IELTS format; record reviewer, item count and issues found, with the COURSE-002 validator output. Include the timing check against official pages and the rubric wording.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "SPEAKING-003-AC1",
+            "SPEAKING-003-AC2",
+            "SPEAKING-003-AC4"
+          ]
+        },
+        {
+          "id": "SPEAKING-003-V4",
+          "description": "Real-device recording check on one mobile and one desktop browser; record devices and limits honestly.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "SPEAKING-003-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/speaking/speaking-lab.tsx",
+          "observation": "Existing guided speaking lab with three A1/A2 topics."
+        },
+        {
+          "path": "FE/src/features/speaking/use-speaking-recorder.ts",
+          "observation": "Bounded local recorder (60 s/8 MiB) to reuse."
+        }
+      ]
+    },
+    {
+      "id": "WRITING-003",
+      "name": "Exam-format writing tasks with planner and checklist",
+      "description": "User-requested 2026-11-18. Mode: STANDARD. Guided short messages, TOEIC Writing questions 1-8 (picture sentences, email responses, opinion essay) and IELTS Task 1 (General Training letter, Academic chart/process) and Task 2 essays with a planner, live word count, optional timer, rule-based checks and a checklist from public descriptors. Drafts stay local; AI feedback remains in blocked WRITING-002. Plan: harness/english-path-plan.md.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "WRITING-001",
+        "COURSE-002",
+        "UI-010"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "WRITING-003-AC1",
+          "description": "Picture-sentence tasks check locally that both given words (inflection-aware) appear in one sentence and flag common errors with the WRITING-001 rules; model sentences appear after an attempt."
+        },
+        {
+          "id": "WRITING-003-AC2",
+          "description": "Email, letter and essay tasks provide a collapsible planner, a live word count against the task minimum (IELTS 150/250 words, TOEIC essay about 300 words), an optional timer, an original model answer at the target level and a checklist mapped to task response, coherence and cohesion, lexical resource and grammatical range and accuracy."
+        },
+        {
+          "id": "WRITING-003-AC3",
+          "description": "Drafts stay in the browser session and nothing is sent to a server; any browser persistence of drafts needs explicit user approval within this scope and a visible delete control."
+        },
+        {
+          "id": "WRITING-003-AC4",
+          "description": "At least 8 Phase 1 tasks (A2 messages, emails, General Training letters and simple opinion paragraphs) and 16 Phase 2 tasks (B1-B2) across TOEIC and both IELTS variants."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "WRITING-003-V1",
+          "description": "Unit tests for word checks, word counting and timers, no-network assertions and e2e journeys per task type, plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "WRITING-003-AC1",
+            "WRITING-003-AC2",
+            "WRITING-003-AC3"
+          ]
+        },
+        {
+          "id": "WRITING-003-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules, including the scroll-economy, sticky-layer and mobile-action checklist items.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "WRITING-003-AC2",
+            "WRITING-003-AC3"
+          ]
+        },
+        {
+          "id": "WRITING-003-V3",
+          "description": "Item-by-item content review by the user or a named qualified reviewer: answer keys, explanations, CEFR level and conformance with the official ETS/IELTS format; record reviewer, item count and issues found, with the COURSE-002 validator output. Include model answers and checklist wording against the public IELTS writing descriptors (updated May 2023) and ETS task descriptions.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "WRITING-003-AC1",
+            "WRITING-003-AC2",
+            "WRITING-003-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "estudyme-research/skills.json",
+          "observation": "ielts-writing and toeic-writing profiles: task types, word minimums and assessment criteria."
+        }
+      ]
+    },
+    {
+      "id": "TEST-001",
+      "name": "Unit checkpoints, timed sections and Phase 1 mock",
+      "description": "User-requested 2026-11-18. Mode: STANDARD. Local checkpoints every four units, timed section practice, a Phase 1 mock for the TOEIC 450 / IELTS 4.0-4.5 targets and a session error log. Results show correct counts and a readiness label only: no predicted TOEIC score or IELTS band, no IELTS-TOEIC conversion and no server-side results in this scope. Plan: harness/english-path-plan.md.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "COURSE-002",
+        "LISTENING-009",
+        "READING-004"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "TEST-001-AC1",
+          "description": "Checkpoints after units 4, 8, 12, 16, 20 and 24 mix the item types of the preceding units; the result suggests continuing or names specific review units, labelled as a suggestion."
+        },
+        {
+          "id": "TEST-001-AC2",
+          "description": "The Phase 1 mock offers a TOEIC-format and an IELTS-format Listening/Reading short form with timers; results show correct counts per part and a readiness label (not yet / approaching / ready) whose thresholds are documented as editorial guidance; Speaking/Writing use self-assessment."
+        },
+        {
+          "id": "TEST-001-AC3",
+          "description": "Wrong answers can be added to a session error log grouped by item type or grammar point, with links to review lessons."
+        },
+        {
+          "id": "TEST-001-AC4",
+          "description": "Timers pause in practice mode, warn by text at thresholds and submit without confirmation only in an explicitly chosen exam mode."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "TEST-001-V1",
+          "description": "Unit tests for checkpoint composition, scoring, readiness thresholds, timers and error-log grouping, and e2e journeys for checkpoint, mock and review, plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "TEST-001-AC1",
+            "TEST-001-AC2",
+            "TEST-001-AC3",
+            "TEST-001-AC4"
+          ]
+        },
+        {
+          "id": "TEST-001-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules, including the scroll-economy, sticky-layer and mobile-action checklist items.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "TEST-001-AC2",
+            "TEST-001-AC3",
+            "TEST-001-AC4"
+          ]
+        },
+        {
+          "id": "TEST-001-V3",
+          "description": "User review of checkpoint/mock composition against the official formats and of the readiness wording, confirming that no score prediction or exam conversion is shown.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "TEST-001-AC1",
+            "TEST-001-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "COURSE-003",
+      "name": "Phase 1 exam bridge to TOEIC 450 / IELTS 4.0-4.5",
+      "description": "User-requested 2026-11-18. Mode: STANDARD. Stage 1C units 21-28: the learner picks a TOEIC or IELTS (Academic or General Training) focus, each unit adds exam-format lessons for all four skills, and unit 28 runs the Phase 1 mock and recommends a Phase 2 track. Plan: harness/english-path-plan.md.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "COURSE-001",
+        "TEST-001",
+        "SPEAKING-003",
+        "WRITING-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "COURSE-003-AC1",
+          "description": "Units 21-28 exist for the TOEIC and IELTS focus; each unit covers all four skills with the stage 1C item types in the plan, and switching focus keeps completion marks."
+        },
+        {
+          "id": "COURSE-003-AC2",
+          "description": "Unit 28 runs the TEST-001 Phase 1 mock and recommends the TOEIC 650 or IELTS 6.5 track with the plan's CEFR explanation (TOEIC 650 is about B1; IELTS 6.5 is upper B2), never a promised score."
+        },
+        {
+          "id": "COURSE-003-AC3",
+          "description": "Localized, accessible, scroll-economy compliant and guest-capable without persistence."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "COURSE-003-V1",
+          "description": "Unit and e2e tests for focus selection and switching, unit ordering, mock entry and the recommendation, plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "COURSE-003-AC1",
+            "COURSE-003-AC2",
+            "COURSE-003-AC3"
+          ]
+        },
+        {
+          "id": "COURSE-003-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules, including the scroll-economy, sticky-layer and mobile-action checklist items.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "COURSE-003-AC1",
+            "COURSE-003-AC3"
+          ]
+        },
+        {
+          "id": "COURSE-003-V3",
+          "description": "Unit composition review: each unit's lessons match the stage 1C level and skill coverage in the plan; user approval of the recommendation wording.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "COURSE-003-AC1",
+            "COURSE-003-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "GRAMMAR-002",
+      "name": "Grammar B1-B2",
+      "description": "User-requested 2026-11-18. Mode: STANDARD. Phase 2 grammar for both tracks: B1-B2 points checked against the Core Inventory, with TOEIC Part 5/6-style items and sentence transformation for IELTS writing. Plan: harness/english-path-plan.md.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "GRAMMAR-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "GRAMMAR-002-AC1",
+          "description": "At least 24 B1-B2 points (for example present perfect versus past simple, conditionals, passive forms, relative and participle clauses, reported speech, gerund/infinitive, cohesion devices and nominalisation) with EN/VI/ES explanations and a recorded Core Inventory level check."
+        },
+        {
+          "id": "GRAMMAR-002-AC2",
+          "description": "Each point has at least 10 original drills including TOEIC Part 5/6-style items and sentence transformation, checked locally with explanations."
+        },
+        {
+          "id": "GRAMMAR-002-AC3",
+          "description": "Localized, accessible, scroll-economy compliant, guest-capable and session-only."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "GRAMMAR-002-V1",
+          "description": "Validator and drill-engine unit tests and e2e journeys, plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "GRAMMAR-002-AC1",
+            "GRAMMAR-002-AC2",
+            "GRAMMAR-002-AC3"
+          ]
+        },
+        {
+          "id": "GRAMMAR-002-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules, including the scroll-economy, sticky-layer and mobile-action checklist items.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "GRAMMAR-002-AC3"
+          ]
+        },
+        {
+          "id": "GRAMMAR-002-V3",
+          "description": "Item-by-item content review by the user or a named qualified reviewer: answer keys, explanations, CEFR level and conformance with the official ETS/IELTS format; record reviewer, item count and issues found, with the COURSE-002 validator output.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "GRAMMAR-002-AC1",
+            "GRAMMAR-002-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "LISTENING-010",
+      "name": "Phase 2 listening item types",
+      "description": "User-requested 2026-11-18. Mode: STANDARD. TOEIC Part 3/4 with graphics and implied-meaning questions; IELTS Sections 2-4 with map/plan/diagram labelling, matching, multiple-answer choice and note/table/flow-chart completion at B1-B2. Plan: harness/english-path-plan.md.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "LISTENING-009"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "LISTENING-010-AC1",
+          "description": "At least 12 TOEIC sets (Part 3/4 with tables, schedules or maps and implied-meaning questions) and 12 IELTS sets (Sections 2-4 covering labelling, matching, multiple-answer choice and note/table/flow-chart completion) at B1-B2."
+        },
+        {
+          "id": "LISTENING-010-AC2",
+          "description": "Graphics have a text or table equivalent and work at 375px without horizontal page scroll; labelling and matching work by tap and keyboard, never drag-only."
+        },
+        {
+          "id": "LISTENING-010-AC3",
+          "description": "Each set labels its audio source; IELTS sets document accent variety, or state the limitation when browser voices are used."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "LISTENING-010-V1",
+          "description": "Validator, matching/labelling interaction and playback tests and e2e journeys per item type, plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "LISTENING-010-AC1",
+            "LISTENING-010-AC2",
+            "LISTENING-010-AC3"
+          ]
+        },
+        {
+          "id": "LISTENING-010-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules, including the scroll-economy, sticky-layer and mobile-action checklist items.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "LISTENING-010-AC2"
+          ]
+        },
+        {
+          "id": "LISTENING-010-V3",
+          "description": "Item-by-item content review by the user or a named qualified reviewer: answer keys, explanations, CEFR level and conformance with the official ETS/IELTS format; record reviewer, item count and issues found, with the COURSE-002 validator output.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "LISTENING-010-AC1",
+            "LISTENING-010-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "READING-005",
+      "name": "Phase 2 reading item types",
+      "description": "User-requested 2026-11-18. Mode: STANDARD. TOEIC Part 5 at B1, Part 6 with sentence insertion and Part 7 double/triple passages; IELTS Academic and General Training sets with T/F/NG, Y/N/NG, matching and completion types, with timed modes. Plan: harness/english-path-plan.md.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "READING-004"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "READING-005-AC1",
+          "description": "At least 150 B1 Part 5 items, 12 Part 6 texts with sentence insertion and 10 Part 7 double/triple-passage sets; at least 12 IELTS sets across Academic and General Training covering T/F/NG, Y/N/NG, matching headings/information/features, sentence/summary/table/flow-chart completion and short answer."
+        },
+        {
+          "id": "READING-005-AC2",
+          "description": "Multi-passage feedback states which passage supports the answer; matching items work by tap and keyboard without drag-only interaction; timed mode scales the official section timing to the set length."
+        },
+        {
+          "id": "READING-005-AC3",
+          "description": "Localized, accessible, scroll-economy compliant, guest-capable and session-only."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "READING-005-V1",
+          "description": "Validator tests including multi-passage evidence, timing and grading unit tests and e2e journeys per item type, plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "READING-005-AC1",
+            "READING-005-AC2",
+            "READING-005-AC3"
+          ]
+        },
+        {
+          "id": "READING-005-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules, including the scroll-economy, sticky-layer and mobile-action checklist items.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "READING-005-AC2",
+            "READING-005-AC3"
+          ]
+        },
+        {
+          "id": "READING-005-V3",
+          "description": "Item-by-item content review by the user or a named qualified reviewer: answer keys, explanations, CEFR level and conformance with the official ETS/IELTS format; record reviewer, item count and issues found, with the COURSE-002 validator output.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "READING-005-AC1",
+            "READING-005-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "VOCAB-010",
+      "name": "Phase 2 TOEIC and IELTS vocabulary sets with spaced review",
+      "description": "User-requested 2026-11-18. Mode: STANDARD. B1-B2 sets for the TOEIC track (TSL work topics) and the IELTS track (academic and general topics, NAWL only if the VOCAB-009 license decision allows), feeding the VOCAB-008 review queue. Plan: harness/english-path-plan.md.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "VOCAB-008",
+        "VOCAB-009"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-010-AC1",
+          "description": "TOEIC and IELTS track sets at B1-B2, each item with IPA, part of speech, a common collocation, an original example and EN/VI/ES meanings; sizes and sources are reported per set."
+        },
+        {
+          "id": "VOCAB-010-AC2",
+          "description": "Saved set words enter the VOCAB-008 review queue for signed-in learners; guests study sets without scheduling."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-010-V1",
+          "description": "Validator tests for every set and tests for queue entry and guest behavior, plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-010-AC1",
+            "VOCAB-010-AC2"
+          ]
+        },
+        {
+          "id": "VOCAB-010-V2",
+          "description": "License compliance check against the VOCAB-009 decision and content review of meanings and collocations by the user or a named reviewer.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "VOCAB-010-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "COURSE-004",
+      "name": "Phase 2 TOEIC 650 track",
+      "description": "User-requested 2026-11-18. Mode: STANDARD. Units 29-52 at B1: 2T-a part-by-part build (29-40), 2T-b eight-week 650 schedule from eStudyMe src-15 (41-48: diagnostic, Parts 1/2/5, Parts 3/4/6/7, timed practice, full test) and 2T-c remediation with a second full test (49-52). Optional TOEIC Speaking/Writing strand with separate 0-200 targets. Plan: harness/english-path-plan.md.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "COURSE-003",
+        "GRAMMAR-002",
+        "LISTENING-010",
+        "READING-005",
+        "VOCAB-010"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "COURSE-004-AC1",
+          "description": "Units 29-52 exist with the skills and item types per stage in the plan, ordered as the eStudyMe stages and eight-week schedule, with the source basis shown."
+        },
+        {
+          "id": "COURSE-004-AC2",
+          "description": "A full-length TOEIC-format Listening and Reading practice test (200 items; about 45 and 75 minutes) runs in exam mode with part-level results and a readiness label; no scaled score is claimed."
+        },
+        {
+          "id": "COURSE-004-AC3",
+          "description": "The optional Speaking/Writing strand uses SPEAKING-003 and WRITING-003 tasks and shows separate self-assessment, never combined with Listening/Reading."
+        },
+        {
+          "id": "COURSE-004-AC4",
+          "description": "Localized, accessible, scroll-economy compliant; completion marks for signed-in learners only."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "COURSE-004-V1",
+          "description": "Unit and e2e tests for track ordering, full-test timing and part results, strand separation and guest mode, plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "COURSE-004-AC1",
+            "COURSE-004-AC2",
+            "COURSE-004-AC3",
+            "COURSE-004-AC4"
+          ]
+        },
+        {
+          "id": "COURSE-004-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules, including the scroll-economy, sticky-layer and mobile-action checklist items.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "COURSE-004-AC2",
+            "COURSE-004-AC4"
+          ]
+        },
+        {
+          "id": "COURSE-004-V3",
+          "description": "Item-by-item content review by the user or a named qualified reviewer: answer keys, explanations, CEFR level and conformance with the official ETS/IELTS format; record reviewer, item count and issues found, with the COURSE-002 validator output. Include the full-test part counts (6/25/39/30/30/16/54).",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "COURSE-004-AC1",
+            "COURSE-004-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "estudyme-research/roadmaps.json",
+          "observation": "toeic-lr-foundation-900plus and toeic-lr-650-eight-weeks stages used for ordering."
+        }
+      ]
+    },
+    {
+      "id": "COURSE-005",
+      "name": "Phase 2 IELTS 6.5 track",
+      "description": "User-requested 2026-11-18. Mode: STANDARD. Units 29-72 from B1 to upper B2 with an Academic or General Training variant: 2I-a B1 consolidation (29-48), 2I-b B2 (49-64) and 2I-c full tests with descriptor-based self-review (65-72). Plan: harness/english-path-plan.md.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "COURSE-003",
+        "GRAMMAR-002",
+        "LISTENING-010",
+        "READING-005",
+        "VOCAB-010",
+        "SPEAKING-003",
+        "WRITING-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "COURSE-005-AC1",
+          "description": "Units 29-72 exist for the chosen variant with the skills and item types per stage in the plan; switching variant keeps shared-unit completion and swaps Reading and Writing Task 1 content."
+        },
+        {
+          "id": "COURSE-005-AC2",
+          "description": "Full-format Listening (40 items, 4 parts) and Reading (40 items, 3 sections, 60 minutes) practice tests per variant show correct counts and a readiness label; no band is shown unless an official raw-score table for full-length tests is cited and the form matches it."
+        },
+        {
+          "id": "COURSE-005-AC3",
+          "description": "Writing and Speaking self-review uses the public band descriptors (linked and paraphrased) and states that reliable band feedback needs a qualified teacher or the blocked AI features."
+        },
+        {
+          "id": "COURSE-005-AC4",
+          "description": "Localized, accessible, scroll-economy compliant; completion marks for signed-in learners only."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "COURSE-005-V1",
+          "description": "Unit and e2e tests for variant selection and switching, full-test timing and results, self-review flow and guest mode, plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "COURSE-005-AC1",
+            "COURSE-005-AC2",
+            "COURSE-005-AC3",
+            "COURSE-005-AC4"
+          ]
+        },
+        {
+          "id": "COURSE-005-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules, including the scroll-economy, sticky-layer and mobile-action checklist items.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "COURSE-005-AC2",
+            "COURSE-005-AC3",
+            "COURSE-005-AC4"
+          ]
+        },
+        {
+          "id": "COURSE-005-V3",
+          "description": "Item-by-item content review by the user or a named qualified reviewer: answer keys, explanations, CEFR level and conformance with the official ETS/IELTS format; record reviewer, item count and issues found, with the COURSE-002 validator output. Include the descriptor paraphrases and the band-claim rule.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "COURSE-005-AC1",
+            "COURSE-005-AC2",
+            "COURSE-005-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "estudyme-research/roadmaps.json",
+          "observation": "ielts-foundation-65 and ielts-academic-7plus stages, with the General Training adaptation note."
+        }
+      ]
     }
   ]
 }

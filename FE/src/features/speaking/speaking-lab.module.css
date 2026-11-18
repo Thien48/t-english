@@ -15,3 +15,16 @@
 .recordStatus{border:1px solid var(--line);border-radius:var(--radius-control);font-variant-numeric:tabular-nums}
 .checklist{border-top:1px solid var(--line);padding-top:var(--space-4)}
 .checklist input{accent-color:var(--accent)}
+
+/* UI-010: phone tabs share the lesson bar; desktop cards scroll inside one viewport. */
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.panel .tabs button{border-radius:999px;font-weight:650;padding:6px 8px;overflow-wrap:anywhere}
+.panel .tabs button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+.recordActions{margin:18px 0}
+@media(max-width:760px){.panel header{margin:var(--space-4) 0}.layout{margin:12px 0}}
+@media(min-width:1024px) and (min-height:640px){
+  .panel[data-fit-viewport]>header{margin:4px 0 8px}
+  .panel[data-fit-viewport]>.notice{margin:0 0 8px;padding:10px 16px}
+  .panel[data-fit-viewport]>.layout{flex:1 1 auto;min-height:0;margin:8px 0 0;grid-template-rows:minmax(0,1fr)}
+  .panel[data-fit-viewport]>.layout>.card{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+}

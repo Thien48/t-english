@@ -29,6 +29,18 @@ Owner: `FE/src/features/vocabulary/components/`.
 - Review displays one active card, one face at a time. Front: word, available part of speech, IPA and audio. Back: available meaning, definition and example. Never fake a missing part of speech.
 - Keep mobile detail/review overlays spacious, with safe-area-aware controls and scrolling on short screens. Desktop dialogs remain constrained to viewport width. Preserve entry point, review algorithm and progress behavior.
 
+## Exam-format practice and learning path
+
+Plan and item-type catalog: `harness/english-path-plan.md`. These are patterns for TOEIC/IELTS-style tasks, path screens and mock tests. Each one is still delivered through its own tracked feature.
+
+- Item sets use the step pattern from the layout rules. Shared-stimulus groups (TOEIC Part 3/4/6/7, IELTS question groups) show the stimulus together with its group. Multi-passage items label which passage supports the answer after checking.
+- Timers follow the official timing of the task and are shown as text plus countdown in the lesson bar, with threshold warnings announced politely. Practice mode can turn time limits off. Only an explicit exam mode auto-submits, and it says so before starting.
+- Speaking tasks start only after an explicit Start action, which grants that session's microphone use. The preparation countdown then hands over to recording, with a visible recording indicator and Stop. Recordings stay local, following SPEAKING-001.
+- Matching, labelling and insertion items work by tap and keyboard. Drag can be offered in addition, never as the only method. Maps, charts and schedules have a text or table equivalent and must not force horizontal page scroll at 375px.
+- Writing tasks show a live word count against the task minimum, an optional timer and a planner that collapses on mobile. The model answer appears only after an attempt or an explicit reveal.
+- Path screens put the current unit and a single Continue action above the fold at 375×667. Other units are grouped by stage, collapsed, and marked with checkpoint and mock badges. Completion marks come only from recorded activity. Guests see the path without marks.
+- Mock and checkpoint results show correct counts per part and a readiness label that is described as guidance. They never show a predicted TOEIC score or IELTS band, and never convert one exam's score to the other. Speaking/Writing results are labelled self-assessment.
+
 ## IPA, Japanese and other learning screens
 
 - IPA: reuse established card actions, completion toggle and instructional dialog; do not apply lesson-list height limits to these cards. Completion changes must not remount unrelated cards or trigger visual flashes.

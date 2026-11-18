@@ -9,11 +9,19 @@ import { listeningCopy } from "@/i18n/listening";
 import { useListeningSpeech } from "@/features/listening/use-listening-speech";
 import { speakingTopics, type SpeakingTopic } from "./catalog";
 import { useSpeakingRecorder } from "./use-speaking-recorder";
+import { LessonBackBar } from "@/components/lesson-back-bar";
+import { LessonActionBar } from "@/components/lesson-action-bar";
+import { useCompactLayout } from "@/components/use-compact-layout";
+import { useTabScroll } from "@/components/use-tab-scroll";
+import { lessonStepsCopy } from "@/i18n/lesson-steps";
+import { listeningLayoutCopy } from "@/i18n/listening-layout";
+import { useLessonParam } from "@/components/use-lesson-param";
 import styles from "./speaking-lab.module.css";
 
 export function SpeakingLab() {
   const { locale } = useLocale(); const t = speakingCopy[locale]; const [topic, setTopic] = useState<SpeakingTopic>(); const [returned, setReturned] = useState(false); const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (returned && !topic) heading.current?.focus(); }, [returned, topic]);
+  useLessonParam(id => { const found = speakingTopics.find(item => item.id === id); if (found) setTopic(found); return Boolean(found); });
   if (topic) return <SpeakingSession key={topic.id} topic={topic} onBack={() => { setTopic(undefined); setReturned(true); }} />;
   return <section className={styles.panel} aria-labelledby="speaking-title" lang={locale}>
     <header><p className="eyebrow">{t.eyebrow}</p><h1 ref={heading} id="speaking-title" tabIndex={-1}>{t.title}</h1><p>{t.description}</p></header>
@@ -26,24 +34,31 @@ function SpeakingSession({ topic, onBack }: { topic: SpeakingTopic; onBack: () =
   const { locale } = useLocale(); const t = speakingCopy[locale]; const contentLocale = learningContentLocale(locale); const speech = useListeningSpeech(); const audioRef = useRef<HTMLAudioElement>(null); const recording = useSpeakingRecorder(audioRef);
   const [checked, setChecked] = useState<number[]>([]), [removed, setRemoved] = useState(false); const heading = useRef<HTMLHeadingElement>(null);
   const modelBusy = speech.state === "starting" || speech.state === "playing"; const capturing = recording.state === "recording" || recording.state === "requesting";
+  const compact = useCompactLayout(); const [tab, setTab] = useState<"guide" | "recorder">("guide"); const hide = (section: typeof tab) => compact && tab !== section;
+  const rememberScroll = useTabScroll(tab, heading); const layout = listeningLayoutCopy[locale]; const s = lessonStepsCopy[locale];
   useEffect(() => { heading.current?.focus(); }, []);
-  return <section className={styles.panel} aria-labelledby="speaking-topic-title" lang={locale}>
-    <button type="button" onClick={onBack}><ArrowLeft size={17} aria-hidden="true" />{t.back}</button>
+  return <section className={styles.panel} data-fit-viewport="" aria-labelledby="speaking-topic-title" lang={locale}>
+    <LessonBackBar><button type="button" onClick={onBack}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.back}</span></button>
+      {compact && <nav className={styles.tabs} aria-label={layout.sections}>{(["guide", "recorder"] as const).map(section => <button key={section} type="button" aria-pressed={tab === section} onClick={() => { rememberScroll(); setTab(section); }}>{t[section]}</button>)}</nav>}</LessonBackBar>
+    {/* The prompt stays visible on both phone tabs: learners answer it while recording. */}
     <header><p className="eyebrow">{t.eyebrow} · {topic.level}</p><h1 ref={heading} id="speaking-topic-title" tabIndex={-1} lang="en">{topic.title}</h1><p lang="en">{topic.prompt}</p></header>
-    <p className={styles.notice}>{t.notice}</p>
+    <p className={styles.notice} hidden={hide("guide")}>{t.notice}</p>
     <div className={styles.layout}>
-      <AppCard as="section" className={styles.card} aria-labelledby="speaking-guide-title"><h2 id="speaking-guide-title">{t.guide}</h2><ol>{topic.guidance.map((point, index) => <li key={index}><p lang={contentLocale}>{point[contentLocale]}</p></li>)}</ol>
+      <AppCard as="section" className={styles.card} aria-labelledby="speaking-guide-title" hidden={hide("guide")}><h2 id="speaking-guide-title">{t.guide}</h2><ol>{topic.guidance.map((point, index) => <li key={index}><p lang={contentLocale}>{point[contentLocale]}</p></li>)}</ol>
         <details><summary>{t.sample}</summary><p lang="en">{topic.sample}</p></details>
         <div className={styles.actions}><button type="button" disabled={capturing || recording.playing || modelBusy} onClick={() => speech.play(topic.sample, 0.85)}><Play size={17} aria-hidden="true" />{modelBusy ? t.modelPlaying : t.model}</button>{modelBusy && <button type="button" onClick={speech.stop}><Square size={17} aria-hidden="true" />{t.modelStop}</button>}</div>
         <p className={styles.hint}>{listeningCopy[locale].voiceNote}</p>{speech.error && <p role="alert">{t.sampleFailed}</p>}
       </AppCard>
-      <AppCard as="section" className={styles.card} aria-labelledby="speaking-recorder-title"><h2 id="speaking-recorder-title">{t.recorder}</h2><p className={styles.hint}>{t.limit}</p>
+      <AppCard as="section" className={styles.card} aria-labelledby="speaking-recorder-title" hidden={hide("recorder")}><h2 id="speaking-recorder-title">{t.recorder}</h2><p className={styles.hint}>{t.limit}</p>
         <p role="status" className={styles.recordStatus}>{recording.playing ? t.playing : removed ? t.deleted : t[recording.state]}{recording.state === "recording" && <span> {recording.seconds}/60 s</span>}</p>
         {recording.error && <p role="alert">{t[recording.error]}</p>}
-        <div className={styles.actions}>
-          {recording.state === "recording" ? <button className={styles.primary} type="button" onClick={recording.stop}><Square size={17} aria-hidden="true" />{t.stop}</button> : <button className={styles.primary} type="button" disabled={recording.state === "requesting"} onClick={() => { speech.stop(); setRemoved(false); void recording.start(); }}><Mic size={17} aria-hidden="true" />{recording.url ? t.again : t.start}</button>}
-          {recording.url && !capturing && <><button type="button" disabled={recording.playing} onClick={() => { speech.stop(); void recording.play(); }}><Play size={17} aria-hidden="true" />{recording.playing ? t.playing : t.play}</button>{recording.playing && <button type="button" onClick={recording.pause}><Square size={17} aria-hidden="true" />{t.pause}</button>}<button type="button" onClick={() => { recording.remove(); setRemoved(true); }}><Trash2 size={17} aria-hidden="true" />{t.remove}</button></>}
-        </div>
+        {/* Record/Stop is the primary action; delete is kept apart from it (start of the bar vs. its end). */}
+        <LessonActionBar label={s.actions} className={styles.recordActions}>
+          {recording.url && !capturing && <button type="button" onClick={() => { recording.remove(); setRemoved(true); }}><Trash2 size={17} aria-hidden="true" /><span data-compact-hide="">{t.remove}</span></button>}
+          {recording.url && !capturing && <button type="button" disabled={recording.playing} onClick={() => { speech.stop(); void recording.play(); }}><Play size={17} aria-hidden="true" /><span data-compact-hide="">{recording.playing ? t.playing : t.play}</span></button>}
+          {recording.url && !capturing && recording.playing && <button type="button" onClick={recording.pause}><Square size={17} aria-hidden="true" /><span data-compact-hide="">{t.pause}</span></button>}
+          {recording.state === "recording" ? <button className={styles.primary} data-action="primary" type="button" onClick={recording.stop}><Square size={17} aria-hidden="true" />{t.stop}</button> : <button className={styles.primary} data-action="primary" type="button" disabled={recording.state === "requesting"} onClick={() => { speech.stop(); setRemoved(false); void recording.start(); }}><Mic size={17} aria-hidden="true" />{recording.url ? t.again : t.start}</button>}
+        </LessonActionBar>
         {recording.url && <audio ref={audioRef} src={recording.url} preload="metadata" onEnded={recording.finishPlayback} onPause={recording.finishPlayback} onError={recording.failPlayback} />}
         <fieldset className={styles.checklist}><legend>{t.checklist}</legend><p className={styles.hint}>{t.checklistHint}</p>{topic.guidance.map((point, index) => <label key={index}><input type="checkbox" checked={checked.includes(index)} onChange={event => setChecked(current => event.target.checked ? [...current, index] : current.filter(value => value !== index))} /><span>{point[contentLocale]}</span></label>)}</fieldset>
       </AppCard>

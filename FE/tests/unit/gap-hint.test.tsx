@@ -17,6 +17,8 @@ it("shows the letter count, reveals hints step by step and reports hint use", as
   mockListeningMedia(); const user = userEvent.setup(); const lesson = listeningLessons[0], first = gapFillExercises[lesson.id][0], h = gapHintCopy.vi;
   render(<LocaleProvider><ListeningPractice /></LocaleProvider>);
   await user.click(screen.getByRole("button", { name: `Bắt đầu nghe: ${lesson.title}` })); await user.click(screen.getByRole("button", { name: /^Vào bài nghe$/ }));
+  // The fill-in exercise sits beside the choice questions in the exercise pane (UI-010).
+  await user.click(screen.getByRole("button", { name: `Điền từ còn thiếu · ${gapFillExercises[lesson.id].length}` }));
   const number = lesson.questions.length + 1, block = document.querySelector(`[data-gap-question="${number}"]`) as HTMLElement;
   expect(within(block).getByText(`(${h.letters(first.answer.length)})`)).toBeInTheDocument(); expect(within(block).queryByText("G _ _ _ _ _")).toBeNull();
   await user.click(within(block).getByRole("button", { name: h.hint })); expect(within(block).getByText("G _ _ _ _ _")).toBeInTheDocument();

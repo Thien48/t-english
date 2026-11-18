@@ -3,6 +3,7 @@ import { test, expect } from "./fixtures";
 import { toeicReadingLessons } from "@/features/reading/toeic-lessons";
 import { readingToeicCopy } from "@/i18n/reading-toeic";
 import { showReadingSection } from "./listening-sections";
+import { goToStep } from "./lesson-steps";
 
 const x = readingToeicCopy.vi;
 test("TOEIC-style Part 7 set: switch, read, answer A–D and review without saving", async ({ page, context, progress }, testInfo) => {
@@ -15,6 +16,7 @@ test("TOEIC-style Part 7 set: switch, read, answer A–D and review without savi
   await expect(page.getByText(lesson.heading![0], { exact: true })).toBeVisible();
   await showReadingSection(page, "questions");
   for (const [index, question] of lesson.questions.entries()) {
+    await goToStep(page, index + 1);
     const group = page.getByRole("group", { name: `${index + 1}. ${question.prompt}`, exact: true });
     await expect(group.getByRole("radio")).toHaveCount(4);
     await group.getByRole("radio", { name: `(${"ABCD"[question.correctIndex]}) ${question.options[question.correctIndex]}`, exact: true }).check();
@@ -43,7 +45,7 @@ test("IELTS-style set shows TFNG and lettered multiple choice", async ({ page, c
   await expect(page.getByRole("heading", { name: x.ieltsTitle })).toBeVisible();
   const lesson = ieltsReadingLessons[0]; await page.getByRole("button", { name: `Bắt đầu đọc: ${lesson.title}`, exact: true }).click();
   await showReadingSection(page, "questions");
-  for (const [index, question] of lesson.questions.entries()) await page.getByRole("group", { name: `${index + 1}. ${question.prompt}`, exact: true }).getByRole("radio").nth(question.correctIndex).check();
+  for (const [index, question] of lesson.questions.entries()) { await goToStep(page, index + 1); await page.getByRole("group", { name: `${index + 1}. ${question.prompt}`, exact: true }).getByRole("radio").nth(question.correctIndex).check(); }
   await page.getByRole("button", { name: "Kiểm tra đáp án", exact: true }).click();
   await expect(page.getByRole("heading", { name: `Kết quả lượt luyện: ${lesson.questions.length}/${lesson.questions.length}` })).toBeFocused();
   expect((await new AxeBuilder({ page }).include('section[aria-labelledby="reading-lesson-title"]').withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations).toEqual([]);

@@ -12,6 +12,11 @@ import { toeicReadingLessons } from "../toeic-lessons";
 import { ieltsReadingLessons } from "../ielts-lessons";
 import { optionLetter, readingToeicCopy } from "@/i18n/reading-toeic";
 import { useCompactLayout } from "@/components/use-compact-layout";
+import { LessonActionBar } from "@/components/lesson-action-bar";
+import { StepNavigator, useStep } from "@/components/step-navigator";
+import { useTabScroll } from "@/components/use-tab-scroll";
+import { useLessonParam } from "@/components/use-lesson-param";
+import { lessonStepsCopy } from "@/i18n/lesson-steps";
 import { ReadingPassage } from "./reading-passage";
 import styles from "./reading-practice.module.css";
 
@@ -25,6 +30,14 @@ export function ReadingPractice() {
   const libraryTitle = useRef<HTMLHeadingElement>(null);
   const [returned, setReturned] = useState(false);
   useEffect(() => { if (returned && !lesson) libraryTitle.current?.focus(); }, [returned, lesson]);
+  useLessonParam(id => {
+    const collections = [["stories", readingLessons], ["toeic", toeicReadingLessons], ["ielts", ieltsReadingLessons]] as const;
+    for (const [name, list] of collections) {
+      const found = list.find(item => item.id === id);
+      if (found) { setCollection(name); setLesson(found); return true; }
+    }
+    return false;
+  });
   if (lesson) return <ReadingSession key={lesson.id} lesson={lesson} onExit={() => { setLesson(null); setReturned(true); }} />;
   return <section className={styles.panel} aria-labelledby="reading-title">
     <header className={styles.heading}>
@@ -51,7 +64,7 @@ export function ReadingPractice() {
 }
 
 function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () => void }) {
-  const { t, locale } = useLocale(); const x = readingToeicCopy[locale];
+  const { t, locale } = useLocale(); const x = readingToeicCopy[locale]; const s = lessonStepsCopy[locale];
   const exam = lesson.format === "toeic" || lesson.format === "ielts";
   // Exam sets label four-option questions (A)–(D); True / False / Not Given stays unlettered.
   const letter = (index: number, count = 4) => exam && count === 4 ? `${optionLetter(index)} ` : "";
@@ -62,53 +75,71 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
   const [submitted, setSubmitted] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const result = useRef<HTMLHeadingElement>(null);
+  const questions = lesson.questions;
+  // One question per step (UI-010) so each step fits the screen; the results keep the full list.
+  const stepped = questions.length > 1;
+  const step = useStep(questions.length);
+  const rememberScroll = useTabScroll(tab, heading);
   useEffect(() => { heading.current?.focus(); }, []);
   useEffect(() => { if (submitted) result.current?.focus(); }, [submitted]);
-  const answered = lesson.questions.filter(question => answers[question.id] !== undefined).length;
-  const correct = lesson.questions.filter(question => answers[question.id] === question.correctIndex).length;
+  const answered = questions.filter(question => answers[question.id] !== undefined).length;
+  const correct = questions.filter(question => answers[question.id] === question.correctIndex).length;
+  const complete = answered === questions.length;
 
-  function openTab(section: typeof tab) { setTab(section); heading.current?.scrollIntoView({ block: "start" }); }
+  function openTab(section: typeof tab) { rememberScroll(); setTab(section); }
   function retry() {
     setAnswers({});
     setSubmitted(false);
+    step.reset();
     heading.current?.focus();
   }
 
-  return <section className={styles.panel} aria-labelledby="reading-lesson-title">
-    <LessonBackBar><button className={styles.back} type="button" onClick={onExit}><ArrowLeft size={17} aria-hidden="true" />{t.readingBack}</button>
-      {compact && <nav className={styles.tabs} aria-label={x.sections}>{(["passage", "questions"] as const).map(section => <button key={section} type="button" aria-pressed={tab === section} onClick={() => openTab(section)}>{x[section]}{section === "questions" ? ` · ${answered}/${lesson.questions.length}` : ""}</button>)}</nav>}</LessonBackBar>
-    <header className={styles.heading}><p className="eyebrow">{t.readingEyebrow} · {lesson.format === "toeic" ? `${x.toeic} · ` : lesson.format === "ielts" ? `${x.ielts} · ` : ""}{lesson.level}{lesson.textType ? ` · ${x[lesson.textType]}` : ""}</p><h1 lang="en" id="reading-lesson-title" ref={heading} tabIndex={-1}>{lesson.title}</h1></header>
-    <details className={styles.notice}><summary>ⓘ {t.readingEyebrow}</summary><p>{t.readingLocalNotice}</p></details>
+  return <section className={styles.panel} data-fit-viewport="" aria-labelledby="reading-lesson-title">
+    <LessonBackBar><button className={styles.back} type="button" onClick={onExit}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.readingBack}</span></button>
+      {compact && <nav className={styles.tabs} aria-label={x.sections}>{(["passage", "questions"] as const).map(section => <button key={section} type="button" aria-pressed={tab === section} onClick={() => openTab(section)}>{x[section]}{section === "questions" ? ` · ${answered}/${questions.length}` : ""}</button>)}</nav>}</LessonBackBar>
+    {/* The question tab on phones keeps the title for screen readers but gives the screen to the question. */}
+    <header className={`${styles.heading} ${hide("passage") ? styles.srOnly : ""}`}><p className="eyebrow">{t.readingEyebrow} · {lesson.format === "toeic" ? `${x.toeic} · ` : lesson.format === "ielts" ? `${x.ielts} · ` : ""}{lesson.level}{lesson.textType ? ` · ${x[lesson.textType]}` : ""}</p><h1 lang="en" id="reading-lesson-title" ref={heading} tabIndex={-1}>{lesson.title}</h1></header>
     <div className={styles.layout}>
       <article className={styles.passage} aria-label={t.readingPassage} hidden={hide("passage")}>
+        {/* The local-only notice opens the passage pane so the session keeps its height for the panes. */}
+        <details className={styles.notice}><summary>ⓘ {t.readingEyebrow}</summary><p>{t.readingLocalNotice}</p></details>
         <ReadingPassage lesson={lesson} />
         <details><summary>{locale === "en" ? t.readingSummary : t.readingTranslation}</summary><p lang={contentLocale}>{lesson.translation[contentLocale]}</p></details>
         <details><summary>{t.readingVocabulary} · {lesson.vocabulary.length}</summary><dl>{lesson.vocabulary.map(item => <div key={item.word}><dt lang="en">{item.word}</dt><dd>{item.meaning[contentLocale]}</dd></div>)}</dl></details>
       </article>
-      <form className={styles.questions} hidden={hide("questions")} onSubmit={event => { event.preventDefault(); if (!submitted && answered === lesson.questions.length) setSubmitted(true); }}>
-        <h2 id="reading-questions-title">{t.readingQuestions}</h2>
-        <p className={styles.counter} aria-live="polite">{t.readingAnswered}: {answered}/{lesson.questions.length}</p>
-        <div className={styles.questionBody} role="region" aria-labelledby="reading-questions-title" tabIndex={0}>{lesson.questions.map((question, index) => <fieldset className={styles.question} key={question.id} disabled={submitted}>
-          <legend lang="en">{index + 1}. {question.prompt}</legend>
-          {question.options.map((option, optionIndex) => <label key={option}>
-            <input type="radio" name={question.id} value={optionIndex} checked={answers[question.id] === optionIndex} onChange={() => setAnswers(current => ({ ...current, [question.id]: optionIndex }))} />
-            <span lang="en">{letter(optionIndex, question.options.length)}{option}</span>
-          </label>)}
-        </fieldset>)}</div>
-        {!submitted && <div className={styles.questionActions}><p className={styles.hint}>{t.readingAnswerAll}</p><button className={styles.primary} type="submit" disabled={answered !== lesson.questions.length}>{t.readingCheck}</button></div>}
-      </form>
+      <div className={styles.questions} hidden={hide("questions")}>
+        {!submitted ? <form className={styles.questionForm} onSubmit={event => { event.preventDefault(); if (!submitted && complete) setSubmitted(true); }}>
+          <h2 id="reading-questions-title" className={compact ? styles.srOnly : undefined}>{t.readingQuestions}</h2>
+          {stepped ? <StepNavigator count={questions.length} current={step.index} onSelect={step.go} answered={questions.map(question => answers[question.id] !== undefined)} />
+            : <p className={styles.counter} aria-live="polite">{t.readingAnswered}: {answered}/{questions.length}</p>}
+          <div className={styles.questionBody} role="region" aria-labelledby="reading-questions-title" tabIndex={0}>{questions.map((question, index) => <fieldset className={styles.question} key={question.id}
+            hidden={stepped && index !== step.index} tabIndex={-1} ref={index === step.index ? node => { step.focusRef.current = node; } : undefined}>
+            <legend lang="en">{index + 1}. {question.prompt}</legend>
+            {question.options.map((option, optionIndex) => <label key={option}>
+              <input type="radio" name={question.id} value={optionIndex} checked={answers[question.id] === optionIndex} onChange={() => setAnswers(current => ({ ...current, [question.id]: optionIndex }))} />
+              <span lang="en">{letter(optionIndex, question.options.length)}{option}</span>
+            </label>)}
+          </fieldset>)}</div>
+          {!complete && <p className={styles.hint}>{t.readingAnswerAll}</p>}
+          <LessonActionBar label={s.actions}>
+            {stepped && <button type="button" disabled={step.first} onClick={() => step.go(step.index - 1)}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{s.previous}</span></button>}
+            {stepped && !complete && !step.last
+              ? <button className={styles.primary} data-action="primary" type="button" onClick={() => step.go(step.index + 1)}>{s.next}<ArrowRight size={17} aria-hidden="true" /></button>
+              : <button className={styles.primary} data-action="primary" type="submit" disabled={!complete}>{t.readingCheck}</button>}
+          </LessonActionBar>
+        </form> : <section className={styles.results} aria-labelledby="reading-result-title" tabIndex={0}>
+          <h2 id="reading-result-title" ref={result} tabIndex={-1}>{t.readingResult}: {correct}/{questions.length}</h2>
+          <p>{t.readingReview}</p>
+          {questions.map((question, index) => <article key={question.id} className={styles.review}>
+            <h3 lang="en">{index + 1}. {question.prompt}</h3>
+            <strong>{answers[question.id] === question.correctIndex ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{answers[question.id] === question.correctIndex ? t.readingCorrect : t.readingIncorrect}</strong>
+            <p>{t.readingYourAnswer}: <span lang="en">{letter(answers[question.id], question.options.length)}{question.options[answers[question.id]]}</span></p>
+            <p>{t.readingCorrectAnswer}: <span lang="en">{letter(question.correctIndex, question.options.length)}{question.options[question.correctIndex]}</span></p>
+            <p>{question.explanation[contentLocale]}</p>
+          </article>)}
+          <LessonActionBar label={s.actions}><button className={styles.primary} data-action="primary" type="button" onClick={retry}><RotateCcw size={17} aria-hidden="true" />{t.readingRetry}</button></LessonActionBar>
+        </section>}
+      </div>
     </div>
-    {submitted && !hide("questions") && <section className={styles.results} aria-labelledby="reading-result-title">
-      <h2 id="reading-result-title" ref={result} tabIndex={-1}>{t.readingResult}: {correct}/{lesson.questions.length}</h2>
-      <p>{t.readingReview}</p>
-      {lesson.questions.map((question, index) => <article key={question.id} className={styles.review}>
-        <h3 lang="en">{index + 1}. {question.prompt}</h3>
-        <strong>{answers[question.id] === question.correctIndex ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{answers[question.id] === question.correctIndex ? t.readingCorrect : t.readingIncorrect}</strong>
-        <p>{t.readingYourAnswer}: <span lang="en">{letter(answers[question.id], question.options.length)}{question.options[answers[question.id]]}</span></p>
-        <p>{t.readingCorrectAnswer}: <span lang="en">{letter(question.correctIndex, question.options.length)}{question.options[question.correctIndex]}</span></p>
-        <p>{question.explanation[contentLocale]}</p>
-      </article>)}
-      <button className={styles.primary} type="button" onClick={retry}><RotateCcw size={17} aria-hidden="true" />{t.readingRetry}</button>
-    </section>}
   </section>;
 }

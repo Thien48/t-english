@@ -62,5 +62,9 @@
   {
     "name": "V16__create_next_server_foundation.sql",
     "sha256": "928c5babf466f2458ae6960e70b1983e6c32f0599b6608dec93cc25ac0a77e41"
+  },
+  {
+    "name": "V17__add_word_note_review_schedule.sql",
+    "sha256": "596267fe28c5831aa5427fe362e57b10d878f15228527ad078a2abc1d5177c6c"
   }
 ]

@@ -55,9 +55,19 @@ export async function runServerTests() {
     }
     flyway('migrate','15'); flyway('validate','15');
     const before=command('docker',['exec',name,'psql','-U','fixture','-d',database,'-Atc','SELECT version || \'|\' || checksum FROM flyway_schema_history ORDER BY installed_rank']);
+    // VOCAB-008: stop at V16, add a synthetic owner and note, then upgrade and check the V17 defaults and kept content.
+    flyway('migrate','16');
+    const psql=sql=>command('docker',['exec',name,'psql','-U','fixture','-d',database,'-v','ON_ERROR_STOP=1','-Atc',sql]);
+    psql("INSERT INTO users(id,status) VALUES ('00000000-0000-4000-8000-0000000000a1','active'); INSERT INTO word_notes(id,user_id,normalized_term,term,meaning_en,created_at) VALUES ('00000000-0000-4000-8000-0000000000b1','00000000-0000-4000-8000-0000000000a1','harbor','harbor','a sheltered port','2026-01-01T00:00:00Z')");
     flyway('migrate'); flyway('validate');
-    const after=command('docker',['exec',name,'psql','-U','fixture','-d',database,'-Atc',"SELECT version || '|' || checksum FROM flyway_schema_history WHERE version <> '16' ORDER BY installed_rank"]);
-    if(before!==after)throw new Error('Existing migration history changed');
+    const upgraded=psql("SELECT count(*) || '|' || term || '|' || meaning_en || '|' || (review_due_on = CURRENT_DATE) || '|' || review_interval_days || '|' || review_repetitions || '|' || review_ease_permille || '|' || review_lapses || '|' || (last_reviewed_at IS NULL) FROM word_notes GROUP BY term,meaning_en,review_due_on,review_interval_days,review_repetitions,review_ease_permille,review_lapses,last_reviewed_at");
+    if(upgraded!=='1|harbor|a sheltered port|true|0|0|2500|0|true')throw new Error('V17 upgrade did not keep the note with SM-2 starting values');
+    psql("DELETE FROM users WHERE id='00000000-0000-4000-8000-0000000000a1'");
+    if(psql('SELECT count(*) FROM word_notes')!=='0')throw new Error('Deleting the owner did not remove the note and its schedule');
+    console.log('PASS V16 to V17 upgrade keeps notes, sets SM-2 defaults and cascades with the owner');
+    const after=command('docker',['exec',name,'psql','-U','fixture','-d',database,'-Atc',"SELECT version || '|' || checksum FROM flyway_schema_history ORDER BY installed_rank"]);
+    // V1–V15 history must be unchanged; later versions are appended after it.
+    if(!`${after}\n`.startsWith(`${before}\n`))throw new Error('Existing migration history changed');
     if(process.argv.includes('--capture-catalog')) {
       const {Pool}=require('pg');
       const pool=new Pool({host:'127.0.0.1',port:Number(port.HostPort),database,user:'fixture',password});
@@ -83,7 +93,8 @@ export async function runServerTests() {
     console.log('PASS Next-mode logged-in browser flows');
     const javaEnv={...env,TEST_DB_URL:`jdbc:postgresql://127.0.0.1:${port.HostPort}/${database}`,TEST_DB_USERNAME:'fixture',TEST_DB_PASSWORD:password,TEST_DB_DRIVER:'org.postgresql.Driver',SPRING_PROFILES_ACTIVE:'test'};
     delete javaEnv.ARCH_TEST_DATABASE_URL;
-    const mavenArgs=['-B','-ntp','-Dtest=AccountPersistenceIntegrationTests','test'];
+    // VOCAB-008 adds the word-notes suites so ownership, review and concurrency also run on PostgreSQL, not only H2.
+    const mavenArgs=['-B','-ntp','-Dtest=AccountPersistenceIntegrationTests,WordNotesIntegrationTests,WordNotesReviewIntegrationTests,ReviewScheduleTests','test'];
     if(process.platform==='win32') command('cmd.exe',['/d','/s','/c','.\\mvnw.cmd',...mavenArgs],{cwd:resolve(root,'BE'),env:javaEnv,stdio:'inherit'});
     else command('sh',['./mvnw',...mavenArgs],{cwd:resolve(root,'BE'),env:javaEnv,stdio:'inherit'});
     console.log('PASS Spring Flyway/Hibernate compatibility and account persistence');

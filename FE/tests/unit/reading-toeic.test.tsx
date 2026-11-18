@@ -61,5 +61,6 @@ it("shows the IELTS set with letters only on four-option questions", async () =>
   expect(screen.getAllByRole("button", { name: /Bắt đầu đọc:/ })).toHaveLength(3);
   const lesson = ieltsReadingLessons[2]; await user.click(screen.getByRole("button", { name: `Bắt đầu đọc: ${lesson.title}` }));
   expect(within(screen.getByRole("group", { name: `1. ${lesson.questions[0].prompt}` })).getByText(`(B) ${lesson.questions[0].options[1]}`)).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Câu 2" }));
   expect(within(screen.getByRole("group", { name: `2. ${lesson.questions[1].prompt}` })).getByText("Not Given")).toBeInTheDocument();
 });

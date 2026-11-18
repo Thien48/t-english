@@ -80,10 +80,10 @@ test("phone lessons show one section at a time with audio kept in reach", async 
   await page.getByRole("button", { name: "Vào bài nghe", exact: true }).click();
   const tabs = page.getByRole("navigation", { name: "Các phần của bài" }); await expect(tabs.getByRole("button", { name: "Nghe" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("radio")).toHaveCount(0); await expect(page.getByRole("region", { name: "Âm thanh bài nghe" })).toHaveCount(0);
-  await tabs.getByRole("button", { name: "Trắc nghiệm" }).click(); await expect(page.getByRole("radio")).toHaveCount(15);
+  await tabs.getByRole("button", { name: "Trắc nghiệm" }).click(); await expect(page.getByRole("radio")).toHaveCount(3); // one question per step (UI-010)
   const dock = page.getByRole("region", { name: "Âm thanh bài nghe" }); await expect(dock).toBeVisible();
   const plays = (await read(page)).plays; await dock.getByRole("button", { name: "Phát bài nghe" }).click(); await expect.poll(async () => (await read(page)).plays).toBe(plays + 1);
-  await tabs.getByRole("button", { name: "Điền từ" }).click(); await expect(page.getByRole("textbox")).toHaveCount(5); await expect(page.getByRole("radio")).toHaveCount(0);
+  await tabs.getByRole("button", { name: "Điền từ" }).click(); await expect(page.getByRole("textbox")).toHaveCount(1); await expect(page.getByRole("radio")).toHaveCount(0);
   await expect(tabs).toBeInViewport(); expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect((await new AxeBuilder({ page }).include('section[aria-labelledby="listening-lesson-title"]').withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations).toEqual([]);
   await page.screenshot({ path: testInfo.outputPath("phone-gap-tab.png") });

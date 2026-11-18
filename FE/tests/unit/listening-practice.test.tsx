@@ -22,6 +22,8 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 function Languages() { const { setLocale } = useLocale(); return <><button onClick={() => setLocale("en")}>English UI</button><button onClick={() => setLocale("es")}>Spanish UI</button></>; }
 function setup() { render(<LocaleProvider><Languages /><ListeningPractice /></LocaleProvider>); return userEvent.setup(); }
 
+const goToStep = (user: ReturnType<typeof userEvent.setup>, n: number) => user.click(screen.getByRole("button", { name: new RegExp(`^Câu ${n}(,|$)`) }));
+
 describe("recorded listening journeys", () => {
  it("filters levels, opens without autoplay, plays at chosen speed and stops on exit", async () => {
   const user = setup(); await user.click(screen.getByRole("radio", { name: "B1" }));
@@ -42,12 +44,13 @@ describe("recorded listening journeys", () => {
   const user = setup(), item = listeningLessons[0];
   await user.click(screen.getByRole("button", { name: `Bắt đầu nghe: ${item.title}` }));
  await user.click(screen.getByRole("button", { name: /^(Vào bài nghe|Continue to listening|Continuar a la escucha)$/ }));
-  expect(screen.getByRole("button", { name: "Kiểm tra đáp án" })).toBeDisabled();
-  for (const [i,q] of item.questions.entries()) await user.click(within(screen.getByRole("group", { name: `${i+1}. ${q.prompt}` })).getByRole("radio", { name: q.options[i===1 ? (q.correctIndex+1)%3 : q.correctIndex] }));
+  expect(screen.queryByRole("button", { name: "Kiểm tra đáp án" })).not.toBeInTheDocument();
+  for (const [i,q] of item.questions.entries()) { await goToStep(user, i + 1); await user.click(within(screen.getByRole("group", { name: `${i+1}. ${q.prompt}` })).getByRole("radio", { name: q.options[i===1 ? (q.correctIndex+1)%3 : q.correctIndex] })); }
   await user.click(screen.getByRole("button", { name: "English UI" }));
   await user.click(screen.getByRole("button", { name: "Check answers" }));
   expect(screen.getByRole("heading", { name: "Practice result: 4/5" })).toHaveFocus();
-  for (const radio of screen.getAllByRole("radio")) expect(radio).toBeDisabled();
+  // Graded answers are locked: the review list replaces the stepped form.
+  expect(screen.queryAllByRole("radio")).toHaveLength(0);
   await user.click(screen.getByRole("button", { name: "Spanish UI" }));
   expect(screen.getByRole("heading", { name: "Resultado de la práctica: 4/5" })).toBeVisible();
   await user.click(screen.getByRole("button", { name: "Reintentar" }));

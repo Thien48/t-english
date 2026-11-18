@@ -8,6 +8,7 @@ import { listeningCopy } from "@/i18n/listening";
 import { listeningPreviewCopy } from "@/i18n/listening-preview";
 import { listeningAudioCopy } from "@/i18n/listening-audio";
 import { gapFillCopy } from "@/i18n/gap-fill";
+import { goToStep, stepNavigator } from "./lesson-steps";
 for(const lesson of additionalListeningLessons) for(const locale of ['vi','en','es'] as const) test(`${lesson.id} real content journey in ${locale}`,async({page,context},testInfo)=>{
  const l=listeningCopy[locale],v=listeningPreviewCopy[locale],a=listeningAudioCopy[locale],g=gapFillCopy[locale];const guest=locale!=='vi';const privateRequests:string[]=[];
  if(!guest)await context.addCookies([{name:'e2e_admin',value:'2',url:'http://127.0.0.1:3100'}]);
@@ -26,12 +27,14 @@ for(const lesson of additionalListeningLessons) for(const locale of ['vi','en','
  expect((await new AxeBuilder({page}).include('section[aria-labelledby="listening-preview-title"]').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()).violations).toEqual([]);
  await preview.screenshot({path:testInfo.outputPath('new-lesson-vocabulary.png')});await preview.getByRole('button',{name:v.next,exact:true}).click();
  const audio=page.locator('audio');await expect.poll(()=>audio.evaluate((x:HTMLAudioElement)=>x.duration)).toBeCloseTo(lesson.audio.duration,2);expect(await audio.evaluate((x:HTMLAudioElement)=>x.paused)).toBe(true);
- await showSection(page,'gap');await expect(page.getByRole('textbox')).toHaveCount(5);await showSection(page,'quiz');await expect(page.getByRole('radio')).toHaveCount(15);
- for(const [i,q] of lesson.questions.entries())await page.getByRole('group',{name:`${i+1}. ${q.prompt}`,exact:true}).getByRole('radio',{name:q.options[q.correctIndex],exact:true}).check();
+ // One question per step (UI-010): five numbered steps per exercise, one visible at a time.
+ await showSection(page,'gap');await expect(page.getByRole('textbox')).toHaveCount(1);await expect(stepNavigator(page).getByRole('button')).toHaveCount(5);
+ await showSection(page,'quiz');await expect(page.getByRole('radio')).toHaveCount(3);await expect(stepNavigator(page).getByRole('button')).toHaveCount(5);
+ for(const [i,q] of lesson.questions.entries()) { await goToStep(page,i+1); await page.getByRole('group',{name:`${i+1}. ${q.prompt}`,exact:true}).getByRole('radio',{name:q.options[q.correctIndex],exact:true}).check(); }
  await page.getByRole('button',{name:l.check,exact:true}).click();await expect(page.getByRole('heading',{name:`${l.result}: 5/5`,exact:true})).toBeFocused();
  await showSection(page,'gap');const gap=page.getByRole('region',{name:`${g.inlineTitle} · 5`,exact:true});
  for(const [i,item] of gapFillExercises[lesson.id].entries()){
-  await gap.getByRole('textbox').nth(i).fill(item.answer.toUpperCase());await gap.getByRole('button',{name:`${g.jump} ${i+6}`,exact:true}).click();
+  await goToStep(gap,i+6);await gap.getByRole('textbox').fill(item.answer.toUpperCase());await gap.getByRole('button',{name:`${g.jump} ${i+6}`,exact:true}).click();
   const cue=lesson.audio.cues.find(c=>c.text===item.clip)!;await expect(page.locator('[data-source-start]')).toHaveAttribute('data-source-start',String(cue.start));
   await expect(page.locator('[data-audio-range]')).toHaveCount(0);
  }

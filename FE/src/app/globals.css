@@ -240,7 +240,17 @@ html[data-text-size="L"]{--font-size-offset:8px}
 .learning-app{--learning-header-height:68px;--lesson-navigation-height:0px}
 .ipa-group-tabs{top:var(--learning-header-height)}
 #learning-main{scroll-margin-top:calc(var(--learning-header-height) + 16px)}
-.learning-main :is(h1,h2,h3,[tabindex],button,input,textarea,summary){scroll-margin-top:calc(var(--learning-header-height) + var(--lesson-navigation-height) + 16px)}
+.learning-main :is(h1,h2,h3,[tabindex],button,input,textarea,summary){scroll-margin-top:calc(var(--learning-header-height) + var(--lesson-navigation-height) + 16px);scroll-margin-bottom:calc(var(--lesson-action-bar-height,0px) + 16px)}
+/* UI-010: phones reserve room under a fixed lesson action bar (measured by LessonActionBar). */
+@media(max-width:760px){.learning-main:has([data-lesson-action-bar]:not([data-contained])){padding-bottom:max(45px,calc(var(--lesson-action-bar-height,72px) + 24px))}}
+/* UI-010: a desktop lesson session is exactly one viewport tall below the header and its panes scroll on their own, so the
+   panes keep their room at every text size. Signed-in pages therefore do not scroll; on guest pages the guest-mode banner
+   above the session scrolls away once. The bottom padding keeps the floating dictionary launcher (~50px, bottom-right) clear
+   of the pane actions. */
+@media(min-width:1024px) and (min-height:640px){.learning-main:has([data-fit-viewport]){padding-top:8px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}.learning-main [data-fit-viewport]{display:flex;flex-direction:column;height:calc(100dvh - var(--learning-header-height,68px) - 82px - env(safe-area-inset-bottom));padding-bottom:0}}
 @media(max-width:760px){.learning-app{--learning-header-height:62px}.learning-sidebar{top:var(--learning-header-height);min-height:0}}
 .learning-sidebar{top:var(--learning-header-height,68px)}
 @media(min-width:761px) and (max-width:1100px){.course-aware .learning-logo{flex-shrink:0;white-space:nowrap}.course-aware .header-nav{flex-wrap:wrap;justify-content:flex-end;row-gap:8px;min-width:320px}.course-aware .header-nav>a,.course-aware .features-menu>button{white-space:nowrap}}
+/* WRITING-001 / UI-010: the desktop sidebar stays one viewport tall under the header and scrolls on its own, so a longer
+   section list or the L text size never makes a fit-viewport lesson page scroll. */
+@media(min-width:761px){.learning-sidebar{position:sticky;align-self:start;height:calc(100dvh - var(--learning-header-height,68px));min-height:0;overflow-y:auto;overscroll-behavior:contain}}

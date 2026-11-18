@@ -3,7 +3,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import type { DictionaryProvider, ProviderResult } from "@/server/dictionary/provider";
 import { createDictionaryService } from "@/server/dictionary/service";
 import { createLimiter } from "@/server/rate-limit";
-import { account, call, clock, idle, pool, rawDb, resetOwners, vocab, type Account } from "./owner-harness";
+import { account, at, call, clock, idle, pool, rawDb, resetOwners, vocab, type Account } from "./owner-harness";
 
 afterAll(async () => pool.end());
 beforeEach(resetOwners);
@@ -78,7 +78,8 @@ it("persists notes per owner, keeps the first save, and lets only the owner dele
   const first = await postNote(a, note());
   expect([first.status, first.headers.get("cache-control")]).toEqual([201, "no-store"]);
   const saved = await first.json();
-  expect(Object.keys(saved).sort()).toEqual(["createdAt", "example", "id", "ipa", "licenseName", "licenseUrl", "meaningEn", "meaningEs", "meaningVi", "partOfSpeech", "sourceTitle", "sourceUrl", "term", "translationSource"]);
+  expect(Object.keys(saved).sort()).toEqual(["createdAt", "example", "id", "ipa", "licenseName", "licenseUrl", "meaningEn", "meaningEs", "meaningVi", "partOfSpeech", "reviewDueOn", "reviewIntervalDays", "reviewRepetitions", "sourceTitle", "sourceUrl", "term", "translationSource"]);
+  expect(saved).toMatchObject({ reviewDueOn: "2026-03-10", reviewIntervalDays: 0, reviewRepetitions: 0 }); // VOCAB-008: a new word is due today
   expect(saved).toMatchObject({ term: "book", partOfSpeech: "", createdAt: "2026-03-10T09:00:00Z" });
   const repeat = await postNote(a, note({ term: "  BOOK ", meaningEn: "different later meaning" }));
   expect(repeat.status).toBe(200);
@@ -221,4 +222,89 @@ it("concurrent enrichment keeps the first write and cannot resurrect a deleted n
   const result = await pending;
   expect(result.status).toBe(404);
   expect(await count("SELECT count(*)::int n FROM word_notes WHERE id=$1", other.id)).toBe(0);
+});
+
+// --- VOCAB-008 spaced review -------------------------------------------------------------------------------------------
+const rate = (who: Account | null, id: string, body: unknown, init: { csrf?: boolean } = {}) => call(`/api/v1/me/word-notes/${id}/review`, who, { method: "POST", body, ...init });
+const summary = async (who: Account) => (await call("/api/v1/me/word-notes/review/summary", who)).json();
+const queue = async (who: Account, query = "") => (await call(`/api/v1/me/word-notes/review${query}`, who)).json();
+
+it("serves due words with interval previews and moves them forward by the SM-2 rule", async () => {
+  const a = await account();
+  const saved = await (await postNote(a, note())).json();
+  expect(await summary(a)).toEqual({ dueToday: 1, total: 1, today: "2026-03-10" });
+  const due = await queue(a);
+  expect(due).toMatchObject({ dueToday: 1, today: "2026-03-10" });
+  expect(due.items).toHaveLength(1);
+  expect(due.items[0].note.id).toBe(saved.id);
+  expect(due.items[0].reviewPreview).toEqual({ again: 1, hard: 1, good: 1, easy: 1 });
+  const rated = await rate(a, saved.id, { rating: "good" });
+  expect([rated.status, rated.headers.get("cache-control")]).toEqual([200, "no-store"]);
+  expect(await rated.json()).toMatchObject({ id: saved.id, reviewDueOn: "2026-03-11", reviewIntervalDays: 1, reviewRepetitions: 1 });
+  // Double submit or stale tab: not due any more, nothing changes.
+  const again = await rate(a, saved.id, { rating: "again" });
+  expect([again.status, again.headers.get("content-type")]).toEqual([409, "application/problem+json"]);
+  expect(await count("SELECT review_lapses::int n FROM word_notes WHERE id=$1", saved.id)).toBe(0);
+  expect(await summary(a)).toEqual({ dueToday: 0, total: 1, today: "2026-03-10" });
+  expect((await queue(a)).items).toEqual([]);
+  // Two repetitions and a six-day interval: Good gives 6 x 2.5 = 15 days; the preview says the same.
+  await pool.query("UPDATE word_notes SET review_due_on='2026-03-07', review_repetitions=2, review_interval_days=6 WHERE id=$1", [saved.id]);
+  expect((await queue(a)).items[0].reviewPreview).toEqual({ again: 1, hard: 15, good: 15, easy: 15 });
+  expect(await (await rate(a, saved.id, { rating: "good" })).json()).toMatchObject({ reviewDueOn: "2026-03-25", reviewIntervalDays: 15 });
+  expect(await count("SELECT (last_reviewed_at = '2026-03-10T09:00:00Z')::int n FROM word_notes WHERE id=$1", saved.id)).toBe(1);
+});
+
+it("orders the queue by due date, bounds its size and uses the learner's time zone", async () => {
+  const a = await account();
+  const ids: string[] = [];
+  for (const term of ["apple", "book", "camera"]) ids.push((await (await postNote(a, note({ term }))).json()).id);
+  await pool.query("UPDATE word_notes SET review_due_on='2026-03-08' WHERE id=$1", [ids[1]]);
+  await pool.query("UPDATE word_notes SET review_due_on='2026-03-11' WHERE id=$1", [ids[2]]);
+  const due = await queue(a);
+  expect(due.items.map((item: { note: { id: string } }) => item.note.id)).toEqual([ids[1], ids[0]]);
+  expect((await queue(a, "?size=1")).items).toHaveLength(1);
+  for (const size of ["0", "51", "-1", "abc", "1.5"]) expect((await call(`/api/v1/me/word-notes/review?size=${size}`, a)).status, size).toBe(400);
+  // 11:00 UTC on 10 March is already 01:00 on 11 March in Kiritimati (UTC+14), while UTC is still on the 10th.
+  at("2026-03-10T11:00:00Z");
+  const east = await account(["USER"], { timezone: "Pacific/Kiritimati" });
+  const saved = await (await postNote(east, note())).json();
+  expect(saved.reviewDueOn).toBe("2026-03-11");
+  expect(await summary(east)).toEqual({ dueToday: 1, total: 1, today: "2026-03-11" });
+  await pool.query("UPDATE users SET timezone='Not/AZone' WHERE id=$1", [east.id]);
+  expect((await summary(east)).today).toBe("2026-03-10"); // invalid zone falls back to UTC
+});
+
+it("keeps reviews owner-only and rejects anonymous, CSRF-less and malformed ratings", async () => {
+  const a = await account(), b = await account();
+  const saved = await (await postNote(a, note())).json();
+  expect((await call("/api/v1/me/word-notes/review/summary", null)).status).toBe(401);
+  expect((await call("/api/v1/me/word-notes/review", null)).status).toBe(401);
+  expect((await rate(null, saved.id, { rating: "good" })).status).toBe(403);
+  expect((await rate(a, saved.id, { rating: "good" }, { csrf: false })).status).toBe(403);
+  expect(await summary(b)).toEqual({ dueToday: 0, total: 0, today: "2026-03-10" });
+  expect((await queue(b)).items).toEqual([]);
+  expect((await rate(b, saved.id, { rating: "good" })).status).toBe(404);
+  expect((await rate(a, randomUUID(), { rating: "good" })).status).toBe(404);
+  for (const body of [null, [], {}, { rating: "perfect" }, { rating: "Good" }, { rating: 3 }, { rating: null }, { rating: "good", dueOn: "2099-01-01" }])
+    expect((await rate(a, saved.id, body)).status, JSON.stringify(body)).toBe(400);
+  expect((await rate(a, "not-a-uuid", { rating: "good" })).status).toBe(400);
+  const big = "x".repeat(65537);
+  expect((await call(`/api/v1/me/word-notes/${saved.id}/review`, a, { method: "POST", raw: big, headers: { "content-type": "application/json", "content-length": String(big.length) } })).status).toBe(413);
+  expect((await call("/api/v1/me/word-notes/review/summary", a, { method: "POST", body: {} })).status).toBe(405);
+  expect((await call(`/api/v1/me/word-notes/${saved.id}/review`, a)).status).toBe(405);
+  expect(await count("SELECT review_repetitions::int n FROM word_notes WHERE id=$1", saved.id)).toBe(0);
+});
+
+it("applies concurrent ratings once and stops reviews when the account is deleted", async () => {
+  const a = await account();
+  const saved = await (await postNote(a, note())).json();
+  const results = await Promise.all(Array.from({ length: 6 }, () => rate(a, saved.id, { rating: "good" })));
+  expect(results.map(r => r.status).sort()).toEqual([200, 409, 409, 409, 409, 409]);
+  expect(await count("SELECT review_repetitions::int n FROM word_notes WHERE id=$1", saved.id)).toBe(1);
+  await pool.query("UPDATE word_notes SET review_due_on='2026-03-10' WHERE id=$1", [saved.id]);
+  await pool.query("UPDATE users SET status='deleting' WHERE id=$1", [a.id]);
+  expect((await rate(a, saved.id, { rating: "good" })).status).toBe(401);
+  expect((await call("/api/v1/me/word-notes/review/summary", a)).status).toBe(401);
+  await pool.query("DELETE FROM users WHERE id=$1", [a.id]);
+  expect(await count("SELECT count(*)::int n FROM word_notes WHERE id=$1", saved.id)).toBe(0);
 });

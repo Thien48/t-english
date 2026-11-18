@@ -968,6 +968,12 @@
   {
     "kind": "column",
     "table_name": "word_notes",
+    "name": "last_reviewed_at",
+    "definition": "timestamp with time zone:false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
     "name": "license_name",
     "definition": "character varying(120):true:''::character varying"
   },
@@ -1006,6 +1012,36 @@
     "table_name": "word_notes",
     "name": "part_of_speech",
     "definition": "character varying(80):true:''::character varying"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "review_due_on",
+    "definition": "date:true:CURRENT_DATE"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "review_ease_permille",
+    "definition": "integer:true:2500"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "review_interval_days",
+    "definition": "integer:true:0"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "review_lapses",
+    "definition": "integer:true:0"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_notes",
+    "name": "review_repetitions",
+    "definition": "integer:true:0"
   },
   {
     "kind": "column",
@@ -1742,6 +1778,30 @@
   {
     "kind": "constraint",
     "table_name": "word_notes",
+    "name": "ck_word_notes_review_ease",
+    "definition": "CHECK (review_ease_permille >= 1300 AND review_ease_permille <= 3000)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "word_notes",
+    "name": "ck_word_notes_review_interval",
+    "definition": "CHECK (review_interval_days >= 0 AND review_interval_days <= 36500)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "word_notes",
+    "name": "ck_word_notes_review_lapses",
+    "definition": "CHECK (review_lapses >= 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "word_notes",
+    "name": "ck_word_notes_review_repetitions",
+    "definition": "CHECK (review_repetitions >= 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "word_notes",
     "name": "ck_word_notes_term",
     "definition": "CHECK (char_length(TRIM(BOTH FROM normalized_term)) > 0 AND char_length(TRIM(BOTH FROM term)) > 0)"
   },
@@ -2098,6 +2158,12 @@
     "table_name": "vocabulary_translations",
     "name": "pk_vocabulary_translations",
     "definition": "CREATE UNIQUE INDEX pk_vocabulary_translations ON public.vocabulary_translations USING btree (vocabulary_id, locale)"
+  },
+  {
+    "kind": "index",
+    "table_name": "word_notes",
+    "name": "ix_word_notes_owner_due",
+    "definition": "CREATE INDEX ix_word_notes_owner_due ON public.word_notes USING btree (user_id, review_due_on, created_at, id)"
   },
   {
     "kind": "index",

@@ -40,6 +40,7 @@ it("tracks whole-recording and gap replay through the same transcript", async ()
  await user.click(screen.getByRole("button", { name: /^(Vào bài nghe|Continue to listening|Continuar a la escucha)$/ }));await user.click(screen.getByText("Xem transcript tiếng Anh"));
  const rows=within(screen.getByRole("group",{name:"Transcript theo thời gian"})).getAllByRole("button");
  await user.click(screen.getByRole("button",{name:"Phát bài nghe"}));expect(rows[0]).toHaveAttribute("aria-current","true");
+ await user.click(screen.getByRole("button",{name:"Điền từ còn thiếu · 5"}));await user.click(screen.getByRole("button",{name:/^Câu 10(,|$)/}));
  await user.click(screen.getByRole("button",{name:"Nghe lại đoạn này 10"}));expect(rows.at(-1)).toHaveAttribute("aria-current","true");
  expect(screen.getByRole("region",{name:"Nghe nội dung bài"})).toHaveAttribute("data-source-start",String(lesson.audio.cues[4].start));
 });

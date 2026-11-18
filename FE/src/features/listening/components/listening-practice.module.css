@@ -62,13 +62,10 @@
 .tabs button{min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;font-size:calc(14px + var(--font-size-offset,0px));font-weight:650;cursor:pointer;overflow-wrap:anywhere}
 .tabs button[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
 .tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.dock{position:fixed;left:max(12px,env(safe-area-inset-left));right:calc(max(18px,env(safe-area-inset-right)) + 68px);bottom:max(12px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 8px 28px #0003}
-.dock button{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--text);font:inherit;cursor:pointer}
-.dock .primary{background:var(--action);border-color:var(--action);color:var(--on-action)}
-.dock span{font-size:calc(14px + var(--font-size-offset,0px));font-variant-numeric:tabular-nums}
-.dock [role="alert"]{flex-basis:100%;color:var(--danger,var(--text))}
+/* UI-010: phone mini-player inside the lesson action bar. */
+.miniPlayer{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.miniPlayer>span{font-size:calc(14px + var(--font-size-offset,0px));font-variant-numeric:tabular-nums;min-width:3.2em}
 @media(max-width:760px){
-  .panel:has(.dock){padding-bottom:96px}
   .gapSection{margin:16px 0}
   .inlineGap{padding:14px 0}
   .gapControls{margin:10px 0}
@@ -81,3 +78,25 @@
 .toeicIntro h2{font-size:calc(20px + var(--font-size-offset,0px));margin:0 0 6px}
 .toeicIntro p{color:var(--muted);margin:0 0 6px;line-height:1.7}
 .partTag{margin:4px 0 0;font-weight:650;font-size:calc(14px + var(--font-size-offset,0px))}
+
+/* UI-010: one exercise at a time beside the player; question steps instead of a long stacked form. */
+.srOnly{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.exercises{display:grid;gap:16px;min-width:0}
+.exercises>div{min-width:0}
+.panel .exercises .gapSection{margin:0}
+.paneTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.panel .paneTabs button{border-radius:999px;font-weight:650;overflow-wrap:anywhere}
+.panel .paneTabs button[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+.question:focus-visible,.inlineGap:focus-visible{outline:2px solid var(--focus-ring);outline-offset:4px;border-radius:8px}
+.toeicControls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 16px}
+.toeicControls .speed{margin:0}
+@media(min-width:1024px) and (min-height:640px){
+  .panel[data-fit-viewport]>.heading{margin:4px 0 8px}
+  .panel[data-fit-viewport]>.heading h1{font-size:calc(1.6rem + var(--font-size-offset,0px));margin:2px 0 0}
+  .panel[data-fit-viewport]>.heading .eyebrow{margin:0}
+  .panel[data-fit-viewport]>.layout{flex:1 1 auto;min-height:0;margin-top:8px;grid-template-rows:minmax(0,1fr);align-items:stretch}
+  .panel[data-fit-viewport] :is(.listening,.exercises){min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;align-content:start}
+  .panel[data-fit-viewport] .exercises{grid-template-rows:auto minmax(0,1fr)}
+  /* Pane actions stay at the bottom edge of their scrolling pane. */
+  .panel[data-fit-viewport] :is(.listening,.exercises,.questions) [data-lesson-action-bar]{position:sticky;bottom:0;z-index:1;margin-top:12px;padding:12px 0 4px;background:var(--surface)}
+}

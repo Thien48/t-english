@@ -1,6 +1,8 @@
 "use client";
 
 import { LessonBackBar } from "@/components/lesson-back-bar";
+import { LessonActionBar } from "@/components/lesson-action-bar";
+import { lessonStepsCopy } from "@/i18n/lesson-steps";
 
 import { useIpaText } from "@/i18n/use-ipa-text";
 
@@ -154,9 +156,12 @@ function QuizSession({ questions, missed, onExit, onNewSet, onReview }: {
         </div>}
       </article>
       <nav className={styles.questionNav} aria-label={text("Điều hướng câu hỏi")}>
-        <button type="button" disabled={currentIndex === 0} onClick={() => moveTo(currentIndex - 1)}><ArrowLeft size={17} />{text("Câu trước")}</button>
-        {!checked ? <button className={styles.check} type="submit" disabled={!selected}><Check size={17} />{text("Kiểm tra đáp án")}</button> : <span />}
-        <button type="button" disabled={currentIndex === questions.length - 1 && !checked} onClick={nextQuestion}>{nextLabel}<ArrowRight size={17} /></button>
+        {/* UI-010: the check/next action sits in the phone thumb zone; inline on larger screens. */}
+        <LessonActionBar label={lessonStepsCopy[locale].actions} className={styles.questionActions}>
+          <button type="button" disabled={currentIndex === 0} onClick={() => moveTo(currentIndex - 1)}><ArrowLeft size={17} /><span data-compact-hide="">{text("Câu trước")}</span></button>
+          {!checked && <button className={styles.check} data-action="primary" type="submit" disabled={!selected}><Check size={17} />{text("Kiểm tra đáp án")}</button>}
+          <button type="button" className={checked ? styles.check : undefined} data-action={checked ? "primary" : undefined} disabled={currentIndex === questions.length - 1 && !checked} onClick={nextQuestion}>{nextLabel}<ArrowRight size={17} /></button>
+        </LessonActionBar>
       </nav>
       <p className={styles.answered}>{text("Đã trả lời: {answered}/{total}", { answered, total: questions.length })}</p>
       <p className={styles.notice}>{text(accentNotice)}</p>

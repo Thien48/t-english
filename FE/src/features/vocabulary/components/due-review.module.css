@@ -1,0 +1,77 @@
+/* VOCAB-008 rating buttons. Four equal choices; 2 x 2 on phones so each stays at least 48px tall and readable. */
+.ratings {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ratings button {
+  display: grid;
+  min-height: 56px;
+  place-content: center;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.ratings button strong {
+  font-size: calc(15px + var(--font-size-offset, 0px));
+  font-weight: 700;
+}
+
+.ratings button span {
+  color: var(--muted);
+  font-size: calc(13px + var(--font-size-offset, 0px));
+}
+
+.ratings button[data-rating="again"] {
+  border-color: var(--danger);
+}
+
+.ratings button[data-rating="good"] {
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.ratings button[data-rating="good"] span {
+  color: inherit;
+}
+
+.ratings button:hover:not(:disabled) {
+  background: var(--soft);
+}
+
+.ratings button[data-rating="good"]:hover:not(:disabled) {
+  border-color: var(--action-hover);
+  background: var(--action-hover);
+}
+
+.ratings button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.ratings button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.message {
+  margin: 12px 0 0;
+  font-size: calc(14px + var(--font-size-offset, 0px));
+  line-height: 1.5;
+}
+
+@media (max-width: 560px) {
+  .ratings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

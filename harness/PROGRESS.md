@@ -1158,3 +1158,54 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 - Added `scripts/append-japanese-kanji.mjs` (hash-verified pinned OpenJLPT append; original 97 records and sheets byte-identical) and `scripts/import-minna-content.mjs`; new `/japanese-vocabulary`, `/japanese-grammar`, `/japanese-practice` routes; KanjiVG stroke order inside the full kanji sheet.
 - PASS on HEAD e12c480 (dirty tree): 286/286 unit tests (55 files), lint, typecheck, `next build` (first attempt stopped on a Next.js security-upgrade notice, retry succeeded; no upgrade run), 211 Playwright cases across japanese-minna/japanese/japanese-sheet/japanese-game/course-selection/guest/home-composition. Screenshots reviewed: vocabulary, grammar, practice setup/question/large text, stroke order. Fixed during review: unfocusable scrollable grammar tables (axe), dimmed answered options in dark mode, module text not scaling with S/M/L.
 - Not done: harness evidence records (JPN-004 stays pending; ARCH-007 remains in_progress), real speech/listening check, physical devices, user review of the 7 new kanji translations.
+
+## 2026-11-18 — English learning path plan (planning/harness only)
+
+- User request: design English paths from the eStudyMe research for beginner → TOEIC 450 / IELTS 4.0–4.5, then TOEIC 650 / IELTS 6.5, fill missing exercise types from standard sources, and add UI rules for less scrolling, thumb-friendly mobile buttons and fixed headers.
+- Added [english-path-plan.md](english-path-plan.md): verified score anchors (ETS CEFR mapping PDF read in full; Cambridge admissions guide IELTS→scale table read), so TOEIC 450 ≈ upper A2, IELTS 4.0–4.5 ≈ low B1, TOEIC 650 ≈ B1, IELTS 6.5 ≈ upper B2. Phase 1 is shared (U1–U28); Phase 2 splits into a TOEIC 650 track (U29–U52) and a longer IELTS 6.5 track (U29–U72). Includes the item-type catalog with app coverage, content/licensing rules, a five-layer verification standard, milestones M0–M4 and open user decisions D1–D6.
+- Backlog: 17 new pending features (UI-010, COURSE-002..005, GRAMMAR-001/002, VOCAB-009/010, IPA-009, LISTENING-009/010, READING-004/005, SPEAKING-003, WRITING-003, TEST-001); COURSE-001 refined to Phase 1 units 1–20 with new dependencies and a scroll-economy criterion. No status or evidence changes.
+- UI rules: new scroll-economy/sticky-layer/mobile-action section in tenglish-ui-rules layout rules, exam-format patterns in learning-ui, two visual-QA checklist items and two SKILL constraints.
+- PASS: `node harness/verify.mjs` (105 features), `node --test harness/verify.test.mjs` (17/17), `git diff --check`. No FE/BE code, dependency, migration, commit or deployment. Limits: Cambridge guided-learning-hours page returned 403 (figures taken from search citations); TOEIC S/W timings come from ETS page summaries and must be rechecked in SPEAKING-003.
+
+## 2026-11-18 — UI-010 scroll economy and mobile action bar (V1 pass; paused for user review)
+
+- ARCH-007 set to blocked (only waiting for the user's V3) so UI-010 could be in progress. Implemented shared LessonActionBar, StepNavigator/useStep, useTabScroll and lesson-steps copy. Applied them to Reading, Listening (quiz, gap fill, TOEIC), Speaking, IPA quiz and the saved-word quiz. Desktop sessions are one viewport tall with independently scrolling panes; phones step in place with a thumb-zone bar. Details: [UI-010 review](../docs/reviews/ui-010-scroll-economy.md).
+- Measurement-driven changes, made before any evidence: the phone criterion became "the step lies between the sticky layers and Next does not scroll" (the guest banner alone is 220px); stepping applies to sets with more than one item. The rules and AC4 were updated.
+- PASS on the final tree: 286/286 units, lint, typecheck, full Playwright 814/0 (158 project skips), build, scroll-economy 20/20. Fixed along the way: crushed panes for guest + L text, dictionary launcher covering Next, lost mobile bottom padding, an IPA colour that depended on stylesheet order, and the gap step label. The obsolete lesson-composition launcher expectation (pre-existing since e12c480) was updated.
+- Older specs overwrite fixed evidence folders (ui-009, locale-001, arch-002). They were restored from a backup after every full run. Recommend gating those writes behind an env var, as scroll-economy does.
+- The user chose to pause UI-010 (blocked: V2 full visual matrix and V3 real phone are pending) and start COURSE-002, which is now in_progress. No commit, push or deploy.
+
+## 2026-11-18 — COURSE-002 English path content model and validator (V1 pass; awaiting user V2)
+
+- Added `FE/src/features/course/`:
+  - `model.ts`: typed phase → stage → unit → lesson → item, stimuli, assets with rights, review record and exam tags (TOEIC part/question, IELTS section/task/part and Academic/General Training variant);
+  - `item-types.ts`: catalog L01–L13, R01–R12, W01–W08, S01–S07, F02–F08 with skill, kinds, allowed tags, app status and backlog feature;
+  - `exam-formats.ts`: official counts, timings and word minimums; unverified values are `null`;
+  - `path.ts`: phases and stages with unit ranges;
+  - `content.ts`: `englishCourse`, empty for now;
+  - `validate.ts`: 18 rules.
+- Authoring guide: [course-authoring.md](course-authoring.md).
+- PASS: 39/39 validator tests (valid fixture, skeleton and shipped content clean; 34 broken fixtures, one or more per rule), full units 325/325, lint, typecheck. No UI, API or persistence change.
+- COURSE-002 stays in_progress. V2 needs the user to approve the item-type catalog and review the schema and guide against the plan and official sources. UI-010 and ARCH-007 remain blocked waiting for the user. No commit.
+
+## 2026-11-18 — COURSE-002 completed; ONBOARD-001 and WRITING-001 V1 pass (awaiting user V2)
+
+- COURSE-002: the user approved the item-type catalog and authoring guide. V2 was recorded (course files unchanged since V1) and the feature completed.
+- ONBOARD-001 level check, in `FE/src/features/onboarding/`:
+  - 8 original items (2 A1, 3 A2, 3 B1) with an "I don't know yet" option;
+  - band rule with a per-level guessing guard that maps the result to A0, A1, A2 or B1;
+  - first lessons suggested per skill;
+  - result stored in localStorage only, with retake and manual level change.
+  - The check appears on the English home and the guest home.
+  - New `useLessonParam` hook: `?lesson=` deep links for Reading, Listening, Speaking (and Writing).
+  - PASS: units 341/341, lint, typecheck, build, full e2e 830/0. Review: [onboard-001-level-check.md](../docs/reviews/onboard-001-level-check.md).
+  - Status: blocked, waiting for the user's V2.
+- WRITING-001 local writing practice, in `FE/src/features/writing/` with routes `/home/writing` and `/guest/writing`:
+  - 4 lessons (A0–B1), 24 original tasks covering word order, Vietnamese→English translation and dictation (W01–W03);
+  - rule-based checking: contraction-aware normalization, nearest accepted form, and hints for articles, plurals, verb forms, word order, spelling, missing and extra words;
+  - session-only results.
+  - Shared change: from 761px up, the desktop sidebar is sticky, one viewport tall and scrolls on its own. A first full run had caught that the extra link made fit-viewport pages scroll at L text.
+  - PASS: units 357/357, lint, typecheck, build, full e2e 843/0 (168 project skips). Review: [writing-001-local-writing.md](../docs/reviews/writing-001-local-writing.md).
+  - Status: blocked, waiting for the user's V2.
+- Evidence folders were backed up before each full run and restored after it. The plan catalog marks W01–W03 as present.
+- No commit, push or deploy.

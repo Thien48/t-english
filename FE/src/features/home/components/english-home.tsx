@@ -6,6 +6,8 @@ import { AppCard } from "@/components/app-card";
 import { useLocale } from "@/i18n/locale-provider";
 import { courseCopy } from "@/i18n/courses";
 import { availableSections, isJapaneseSection } from "../navigation";
+import { LevelCheckGate } from "@/features/onboarding/level-check-panel";
+import { DueWordsLink } from "@/features/vocabulary/components/due-summary";
 import styles from "./english-home.module.css";
 
 export function EnglishHome() {
@@ -13,11 +15,11 @@ export function EnglishHome() {
   const copy = courseCopy[locale].englishHome;
   const available = availableSections.filter(item => item.slug !== "ipa" && !isJapaneseSection(item.slug));
 
-  return <div className={styles.page} lang={locale}>
-    <header className={styles.intro}>
+  return <div className={styles.page} lang={locale}><LevelCheckGate intro={<header className={styles.intro}>
       <h1>{courseCopy[locale].englishTitle}</h1>
       <p>{courseCopy[locale].englishIntro}</p>
-    </header>
+      <DueWordsLink />
+    </header>}>
 
     <div className={styles.layout}>
       <section aria-labelledby="english-course-title" className={styles.courseSection}>
@@ -52,5 +54,5 @@ export function EnglishHome() {
 
       </section>
     </div>
-  </div>;
+  </LevelCheckGate></div>;
 }

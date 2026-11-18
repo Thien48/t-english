@@ -2,12 +2,12 @@ import { test, expect } from "./fixtures";
 
 const guestRoutes = [
   "/guest", "/guest/english", "/guest/ipa", "/guest/reading", "/guest/listening",
-  "/guest/speaking", "/guest/teleprompter", "/guest/japanese", "/guest/vocabulary",
+  "/guest/speaking", "/guest/teleprompter", "/guest/japanese", "/guest/vocabulary", "/guest/writing",
 ];
 const learnerRoutes = [
   "/home", "/home/english", "/home/ipa", "/home/reading", "/home/listening",
   "/home/speaking", "/home/teleprompter", "/home/vocabulary", "/home/japanese",
-  "/home/history", "/home/profile", "/home/songs",
+  "/home/history", "/home/profile", "/home/songs", "/home/writing",
 ];
 const publicRoutes = ["/", "/login"];
 const administratorRoutes = ["/admin", "/admin/accounts"];

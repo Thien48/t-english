@@ -26,6 +26,18 @@ public class WordNotesController {
         String part=dictionary.matchPartOfSpeech(user.userId(),note.term(),note.meaningEn());
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.fillPartOfSpeech(user.userId(),id,note.meaningEn(),part));
     }
+    @GetMapping("/review/summary") public ResponseEntity<WordNotesService.ReviewSummary> reviewSummary(@AuthenticationPrincipal LearningOwnerPrincipal user) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.reviewSummary(user.userId()));
+    }
+    @GetMapping("/review") public ResponseEntity<WordNotesService.ReviewQueue> reviewQueue(@AuthenticationPrincipal LearningOwnerPrincipal user,@RequestParam(defaultValue="20") int size) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.reviewQueue(user.userId(),size));
+    }
+    /** Body must be exactly {"rating":"again"|"hard"|"good"|"easy"}. */
+    @PostMapping("/{id}/review") public ResponseEntity<WordNotesService.Note> review(@AuthenticationPrincipal LearningOwnerPrincipal user,@PathVariable String id,@RequestBody JsonNode body) {
+        if (body == null || !body.isObject() || body.size() != 1 || !body.has("rating") || !body.get("rating").isString()) throw new IllegalArgumentException("Invalid rating.");
+        var rating = ReviewSchedule.Rating.parse(body.get("rating").asString());
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.review(user.userId(),id,rating));
+    }
     @DeleteMapping("/{id}") public ResponseEntity<Void> remove(@AuthenticationPrincipal LearningOwnerPrincipal user,@PathVariable String id) {
         service.remove(user.userId(),id);return ResponseEntity.noContent().cacheControl(CacheControl.noStore()).build();
     }

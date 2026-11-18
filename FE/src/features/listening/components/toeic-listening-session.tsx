@@ -3,7 +3,11 @@
 import { LessonBackBar } from "@/components/lesson-back-bar";
 import { AppSelect } from "@/components/app-select";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Check, Play, RotateCcw, Square, Volume2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Play, RotateCcw, Square, Volume2, X } from "lucide-react";
+import { LessonActionBar } from "@/components/lesson-action-bar";
+import { StepNavigator, useStep } from "@/components/step-navigator";
+import { useCompactLayout } from "@/components/use-compact-layout";
+import { lessonStepsCopy } from "@/i18n/lesson-steps";
 import { useLocale } from "@/i18n/locale-provider";
 import { learningContentLocale } from "@/i18n/messages";
 import { listeningCopy } from "@/i18n/listening";
@@ -43,25 +47,42 @@ export function ToeicListeningSession({ set, onExit }: { set: ToeicListeningSet;
     {speech.playing === id && <button type="button" onClick={speech.stop}><Square size={17} aria-hidden="true" />{l.stop}</button>}
   </div>;
   const lines = set.part === 2 ? [] : set.lines;
+  const step = useStep(questions.length); const s = lessonStepsCopy[locale]; const compact = useCompactLayout();
+  const complete = answered === questions.length;
+  // Parts 3–4 share one script: on phones its play control follows the learner in the action bar.
+  const scriptPlayer = set.part !== 2 && compact ? <div className={styles.miniPlayer} role="region" aria-label={x.playScript}>
+    <button type="button" disabled={busy} onClick={() => play(set.id, lines)}>{speech.playing === set.id ? <Volume2 size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}<span data-compact-hide="">{speech.playing === set.id ? l[speech.state === "starting" ? "starting" : "playing"] : x.playScript}</span></button>
+    {speech.playing === set.id && <button type="button" onClick={speech.stop}><Square size={17} aria-hidden="true" /><span data-compact-hide="">{l.stop}</span></button>}
+  </div> : null;
+  function retry() { speech.stop(); setAnswers({}); setSubmitted(false); step.reset(); heading.current?.focus(); }
   return <section className={styles.panel} aria-labelledby="toeic-listening-title" lang={locale}>
     <LessonBackBar><button className={styles.back} type="button" onClick={() => { speech.stop(); onExit(); }}><ArrowLeft size={17} aria-hidden="true" />{l.back}</button></LessonBackBar>
     <header className={styles.heading}><p className="eyebrow">{x.toeic} · {set.level} · {x[`part${set.part}`]}</p><h1 id="toeic-listening-title" ref={heading} tabIndex={-1} lang="en">{set.title}</h1></header>
     <p className={styles.hint}>{set.part === 2 ? x.part2Hint : x.scriptHint}</p><p className={styles.hint}>{x.voice}</p>
-    <label className={styles.speed}>{l.speed}<AppSelect value={speed} disabled={busy} onValueChange={value => setSpeed(Number(value))}><option value={0.75}>{l.slow} · 0.75×</option><option value={1}>{l.normal} · 1×</option></AppSelect></label>
-    {set.part !== 2 && playButton(set.id, x.playScript, lines)}
+    <div className={styles.toeicControls}>
+      <label className={styles.speed}>{l.speed}<AppSelect value={speed} disabled={busy} onValueChange={value => setSpeed(Number(value))}><option value={0.75}>{l.slow} · 0.75×</option><option value={1}>{l.normal} · 1×</option></AppSelect></label>
+      {set.part !== 2 && !compact && playButton(set.id, x.playScript, lines)}
+    </div>
     {speech.error && <p role="alert" className={styles.error}>{l[speech.error]}</p>}
-    <form className={styles.questions} onSubmit={event => { event.preventDefault(); if (!submitted && answered === questions.length) { speech.stop(); setSubmitted(true); } }}>
-      <h2>{l.quiz}</h2><p className={styles.hint} aria-live="polite">{l.answered}: {answered}/{questions.length}</p>
-      {questions.map((question, index) => <fieldset className={styles.question} key={question.id} disabled={submitted}>
+    {!submitted && <form className={styles.questions} onSubmit={event => { event.preventDefault(); if (!submitted && complete) { speech.stop(); setSubmitted(true); } }}>
+      <h2 className={compact ? styles.srOnly : undefined}>{l.quiz}</h2>
+      <StepNavigator count={questions.length} current={step.index} onSelect={step.go} answered={questions.map(question => answers[question.id] !== undefined)} />
+      {questions.map((question, index) => <fieldset className={styles.question} key={question.id} hidden={index !== step.index} tabIndex={-1} ref={index === step.index ? node => { step.focusRef.current = node; } : undefined}>
         <legend lang={set.part === 2 ? locale : "en"}>{set.part === 2 ? question.prompt : `${index + 1}. ${question.prompt}`}</legend>
         {set.part === 2 && playButton(`${set.id}:${question.id}`, `${x.playItem} ${index + 1}`, part2Script(index))}
         {question.options.map((option, optionIndex) => <label key={optionIndex}>
           <input type="radio" name={`${set.id}-${question.id}`} checked={answers[question.id] === optionIndex} onChange={() => setAnswers(current => ({ ...current, [question.id]: optionIndex }))} />
-          <span lang="en">{optionLetter(optionIndex)}{set.part === 2 && !submitted ? "" : ` ${option}`}</span>
+          <span lang="en">{optionLetter(optionIndex)}{set.part === 2 ? "" : ` ${option}`}</span>
         </label>)}
       </fieldset>)}
-      {!submitted && <><p className={styles.hint}>{l.answerAll}</p><button className={styles.primary} type="submit" disabled={answered !== questions.length}>{l.check}</button></>}
-    </form>
+      {!complete && <p className={styles.hint}>{l.answerAll}</p>}
+      <LessonActionBar label={s.actions}>{scriptPlayer}
+        <button type="button" disabled={step.first} onClick={() => step.go(step.index - 1)}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{s.previous}</span></button>
+        {!complete && !step.last
+          ? <button className={styles.primary} data-action="primary" type="button" onClick={() => step.go(step.index + 1)}>{s.next}<ArrowRight size={17} aria-hidden="true" /></button>
+          : <button className={styles.primary} data-action="primary" type="submit" disabled={!complete}>{l.check}</button>}
+      </LessonActionBar>
+    </form>}
     {submitted && <section className={styles.results} aria-labelledby="toeic-listening-result">
       <h2 id="toeic-listening-result" ref={result} tabIndex={-1}>{l.result}: {correct}/{questions.length}</h2>
       {questions.map((question, index) => <article className={styles.review} key={question.id}>
@@ -72,7 +93,7 @@ export function ToeicListeningSession({ set, onExit }: { set: ToeicListeningSet;
         <p>{question.explanation[content]}</p>
       </article>)}
       {lines.length > 0 && <details><summary>{x.transcriptAfter}</summary>{lines.map((line, index) => <p key={index}><strong lang={locale}>{speaker(line)}:</strong> <span lang="en">{line.text}</span></p>)}</details>}
-      <button className={styles.primary} type="button" onClick={() => { speech.stop(); setAnswers({}); setSubmitted(false); heading.current?.focus(); }}><RotateCcw size={17} aria-hidden="true" />{l.retry}</button>
+      <LessonActionBar label={s.actions}><button className={styles.primary} data-action="primary" type="button" onClick={retry}><RotateCcw size={17} aria-hidden="true" />{l.retry}</button></LessonActionBar>
     </section>}
   </section>;
 }

@@ -110,6 +110,11 @@ export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFix
       if (url.origin !== baseURL) {
         unexpected.push(`${request.method()} ${url.origin}${url.pathname}`);
         await route.abort("blockedbyclient");
+      } else if (url.pathname === "/api/v1/me/word-notes/review/summary" && request.method() === "GET") {
+        // VOCAB-008 default: no saved words, nothing due. Specs that test review install their own routes.
+        await route.fulfill({ status: 200, json: { dueToday: 0, total: 0, today: "2026-11-18" }, headers: { "Cache-Control": "no-store" } });
+      } else if (url.pathname === "/api/v1/me/word-notes/review" && request.method() === "GET") {
+        await route.fulfill({ status: 200, json: { items: [], dueToday: 0, today: "2026-11-18" }, headers: { "Cache-Control": "no-store" } });
       } else if (url.pathname === "/api/v1/me/word-notes" && request.method() === "GET") {
         await route.fulfill({ status: 200, json: { items: [], page: 0, size: 50, hasMore: false }, headers: { "Cache-Control": "no-store" } });
       } else if (url.pathname === "/api/v1/me/progress" && request.method() === "GET") {

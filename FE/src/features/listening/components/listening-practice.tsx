@@ -23,6 +23,11 @@ import { gapFillExercises } from "../gap-fill";
 import { useListeningAudio, audioTime } from "../use-listening-audio";
 import { listeningAudioCopy } from "@/i18n/listening-audio";
 import { useCompactLayout } from "@/components/use-compact-layout";
+import { LessonActionBar } from "@/components/lesson-action-bar";
+import { StepNavigator, useStep } from "@/components/step-navigator";
+import { useTabScroll } from "@/components/use-tab-scroll";
+import { useLessonParam } from "@/components/use-lesson-param";
+import { lessonStepsCopy } from "@/i18n/lesson-steps";
 import { listeningLayoutCopy } from "@/i18n/listening-layout";
 import { toeicListeningSets, type ToeicListeningSet } from "../toeic-listening";
 import { ToeicListeningSession } from "./toeic-listening-session";
@@ -53,6 +58,11 @@ export function ListeningPractice() {
     returnButton.current = mode === "dictation" ? `listening-dictation-${item.id}` : mode === "shadowing" ? `listening-shadowing-${item.id}` : null;
     setReturned(false); setPreparation({ lesson: item, mode });
   }
+  useLessonParam(id => {
+    const found = listeningLessons.find(item => item.id === id);
+    if (found) prepare(found, "lesson");
+    return Boolean(found);
+  });
   if (preparation) return <VocabularyPreview lesson={preparation.lesson} onBack={() => { setPreparation(null); setReturned(true); }} onContinue={() => {
     if (preparation.mode === "dictation") setDictation(preparation.lesson);
     else if (preparation.mode === "shadowing") setShadowing(preparation.lesson);
@@ -106,22 +116,34 @@ function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLes
   const compact = useCompactLayout(); const layout = listeningLayoutCopy[locale];
   const [tab, setTab] = useState<"listen" | "quiz" | "gap">(initialGap ? "gap" : "listen");
   const hide = (section: typeof tab) => compact && tab !== section;
-  function openTab(section: typeof tab) { setTab(section); heading.current?.scrollIntoView({ block: "start" }); }
+  const rememberScroll = useTabScroll(tab, heading);
+  function openTab(section: typeof tab) { rememberScroll(); setTab(section); }
   useEffect(() => { (initialGap ? gapHeading.current : heading.current)?.focus(); }, [initialGap]);
   useEffect(() => { if (submitted) result.current?.focus(); }, [submitted]);
   const busy = speech.state === "starting" || speech.state === "playing";
   const answered = lesson.questions.filter(question => answers[question.id] !== undefined).length;
   const correct = lesson.questions.filter(question => answers[question.id] === question.correctIndex).length;
-  function retry() { speech.stop(); setAnswers({}); setSubmitted(false); heading.current?.focus(); }
+  const complete = answered === lesson.questions.length;
+  const step = useStep(lesson.questions.length); const s = lessonStepsCopy[locale];
+  // Desktop shows the player beside one exercise at a time; phones show one section at a time.
+  const exercise = tab === "gap" ? "gap" : "quiz";
+  function retry() { speech.stop(); setAnswers({}); setSubmitted(false); step.reset(); heading.current?.focus(); }
+  function openExercise(section: "quiz" | "gap") { setTab(section); if (section === "gap") requestAnimationFrame(() => gapHeading.current?.focus()); }
+  // Phones keep replay within thumb reach in the action bar while answering.
+  const miniPlayer = compact ? <div className={styles.miniPlayer} role="region" aria-label={layout.dock}>
+    <button type="button" disabled={busy} onClick={() => speech.play(speech.state === "ended" ? 0 : speech.currentTime, lesson.audio.duration, speed)}>{busy ? <Volume2 size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}<span data-compact-hide="">{busy ? t[speech.state] : speech.state === "ended" ? t.replay : t.play}</span></button>
+    {busy && <button type="button" onClick={speech.stop}><Square size={17} aria-hidden="true" /><span data-compact-hide="">{t.stop}</span></button>}
+    <span aria-live="off">{audioTime(speech.currentTime)}</span>
+  </div> : null;
 
-  return <section className={styles.panel} aria-labelledby="listening-lesson-title" lang={locale}>
-    <LessonBackBar><button className={styles.back} type="button" onClick={onExit}><ArrowLeft size={17} aria-hidden="true" />{t.back}</button>
+  return <section className={styles.panel} data-fit-viewport="" aria-labelledby="listening-lesson-title" lang={locale}>
+    <LessonBackBar><button className={styles.back} type="button" onClick={onExit}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.back}</span></button>
       {compact && <nav className={styles.tabs} aria-label={layout.sections}>{(["listen", "quiz", "gap"] as const).map(section => <button key={section} type="button" aria-pressed={tab === section} onClick={() => openTab(section)}>{layout[section]}</button>)}</nav>}</LessonBackBar>
-    <header className={styles.heading}><p className="eyebrow">{t.eyebrow} · {lesson.level}</p><h1 id="listening-lesson-title" ref={heading} tabIndex={-1} lang="en">{lesson.title}</h1></header>
-    <details className={styles.notice}><summary>ⓘ {t.eyebrow}</summary><p>{t.notice}</p></details>
-    {!compact && <div className={styles.exerciseNav}><span>{gapFillCopy[locale].choiceTitle}: {lesson.questions.length} · {gapFillCopy[locale].inlineTitle}: {gapFillExercises[lesson.id].length}</span><button type="button" onClick={() => { gapHeading.current?.focus(); gapHeading.current?.scrollIntoView({ block: "start" }); }}>{gapFillCopy[locale].inlineTitle}</button></div>}
+    <header className={`${styles.heading} ${hide("listen") ? styles.srOnly : ""}`}><p className="eyebrow">{t.eyebrow} · {lesson.level}</p><h1 id="listening-lesson-title" ref={heading} tabIndex={-1} lang="en">{lesson.title}</h1></header>
+    {speech.error && compact && tab !== "listen" && <p role="alert" className={styles.error}>{t[speech.error]}</p>}
     <div className={styles.layout}>
       <div className={styles.listening} hidden={hide("listen")}>
+        <details className={styles.notice}><summary>ⓘ {t.eyebrow}</summary><p>{t.notice}</p></details>
         <section className={styles.player} aria-labelledby="listening-player-title" data-source-start={speech.position?.start} data-source-end={speech.position?.end}>
           <div className={styles.playerIcon}><Headphones size={30} aria-hidden="true" /></div>
           <h2 id="listening-player-title">{t.player}</h2>
@@ -146,29 +168,35 @@ function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLes
           <details><summary>{locale === "en" ? t.summary : t.translation}</summary><p lang={contentLocale}>{lesson.support[contentLocale]}</p></details>
         </section>
       </div>
-      <form className={styles.questions} hidden={hide("quiz")} onSubmit={event => { event.preventDefault(); if (!submitted && answered === lesson.questions.length) { speech.stop(); setSubmitted(true); } }}>
-        <h2>{t.quiz}</h2><p className={styles.hint} aria-live="polite">{t.answered}: {answered}/{lesson.questions.length}</p>
-        {lesson.questions.map((question, index) => <fieldset className={styles.question} key={question.id} disabled={submitted}>
-          <legend lang="en">{index + 1}. {question.prompt}</legend>
-          {question.options.map((option, optionIndex) => <label key={option}><input type="radio" name={question.id} value={optionIndex} checked={answers[question.id] === optionIndex} onChange={() => setAnswers(current => ({ ...current, [question.id]: optionIndex }))} /><span lang="en">{option}</span></label>)}
-        </fieldset>)}
-        {!submitted && <><p className={styles.hint}>{t.answerAll}</p><button className={styles.primary} type="submit" disabled={answered !== lesson.questions.length}>{t.check}</button></>}
-      </form>
+      <div className={styles.exercises} hidden={hide("quiz") && hide("gap")}>
+        {!compact && <nav className={styles.paneTabs} aria-label={layout.exercises}>{(["quiz", "gap"] as const).map(section => <button key={section} type="button" aria-pressed={exercise === section} onClick={() => openExercise(section)}>
+          {section === "quiz" ? `${gapFillCopy[locale].choiceTitle} · ${lesson.questions.length}` : `${gapFillCopy[locale].inlineTitle} · ${gapFillExercises[lesson.id].length}`}</button>)}</nav>}
+        <div hidden={exercise !== "quiz"}>
+          {!submitted ? <form className={styles.questions} onSubmit={event => { event.preventDefault(); if (!submitted && complete) { speech.stop(); setSubmitted(true); } }}>
+            <h2 className={compact ? styles.srOnly : undefined}>{t.quiz}</h2>
+            <StepNavigator count={lesson.questions.length} current={step.index} onSelect={step.go} answered={lesson.questions.map(question => answers[question.id] !== undefined)} />
+            {lesson.questions.map((question, index) => <fieldset className={styles.question} key={question.id} hidden={index !== step.index} tabIndex={-1} ref={index === step.index ? node => { step.focusRef.current = node; } : undefined}>
+              <legend lang="en">{index + 1}. {question.prompt}</legend>
+              {question.options.map((option, optionIndex) => <label key={option}><input type="radio" name={question.id} value={optionIndex} checked={answers[question.id] === optionIndex} onChange={() => setAnswers(current => ({ ...current, [question.id]: optionIndex }))} /><span lang="en">{option}</span></label>)}
+            </fieldset>)}
+            {!complete && <p className={styles.hint}>{t.answerAll}</p>}
+            <LessonActionBar label={s.actions}>{miniPlayer}
+              <button type="button" disabled={step.first} onClick={() => step.go(step.index - 1)}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{s.previous}</span></button>
+              {!complete && !step.last
+                ? <button className={styles.primary} data-action="primary" type="button" onClick={() => step.go(step.index + 1)}>{s.next}<ArrowRight size={17} aria-hidden="true" /></button>
+                : <button className={styles.primary} data-action="primary" type="submit" disabled={!complete}>{t.check}</button>}
+            </LessonActionBar>
+          </form> : <section className={styles.results} aria-labelledby="listening-result-title">
+            <h2 id="listening-result-title" ref={result} tabIndex={-1}>{t.result}: {correct}/{lesson.questions.length}</h2><p className={styles.hint}>{t.review}</p>
+            {lesson.questions.map((question, index) => <article className={styles.review} key={question.id}>
+              <h3 lang="en">{index + 1}. {question.prompt}</h3><strong>{answers[question.id] === question.correctIndex ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{answers[question.id] === question.correctIndex ? t.correct : t.incorrect}</strong>
+              <p>{t.yourAnswer}: <span lang="en">{question.options[answers[question.id]]}</span></p><p>{t.answer}: <span lang="en">{question.options[question.correctIndex]}</span></p><p>{question.explanation[contentLocale]}</p>
+            </article>)}
+            <LessonActionBar label={s.actions}>{miniPlayer}<button className={styles.primary} data-action="primary" type="button" onClick={retry}><RotateCcw size={17} aria-hidden="true" />{t.retry}</button></LessonActionBar>
+          </section>}
+        </div>
+        <div hidden={exercise !== "gap"}><InlineGapFill lesson={lesson} speech={speech} speed={speed} headingRef={gapHeading} actionsPrefix={miniPlayer} /></div>
+      </div>
     </div>
-    <div hidden={hide("gap")}><InlineGapFill lesson={lesson} speech={speech} speed={speed} headingRef={gapHeading} /></div>
-    {submitted && !hide("quiz") && <section className={styles.results} aria-labelledby="listening-result-title">
-      <h2 id="listening-result-title" ref={result} tabIndex={-1}>{t.result}: {correct}/{lesson.questions.length}</h2><p className={styles.hint}>{t.review}</p>
-      {lesson.questions.map((question, index) => <article className={styles.review} key={question.id}>
-        <h3 lang="en">{index + 1}. {question.prompt}</h3><strong>{answers[question.id] === question.correctIndex ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{answers[question.id] === question.correctIndex ? t.correct : t.incorrect}</strong>
-        <p>{t.yourAnswer}: <span lang="en">{question.options[answers[question.id]]}</span></p><p>{t.answer}: <span lang="en">{question.options[question.correctIndex]}</span></p><p>{question.explanation[contentLocale]}</p>
-      </article>)}
-      <button className={styles.primary} type="button" onClick={retry}><RotateCcw size={17} aria-hidden="true" />{t.retry}</button>
-    </section>}
-    {compact && tab !== "listen" && <div className={styles.dock} role="region" aria-label={layout.dock}>
-      <button className={styles.primary} type="button" disabled={busy} onClick={() => speech.play(speech.state === "ended" ? 0 : speech.currentTime, lesson.audio.duration, speed)}>{busy ? <Volume2 size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}{busy ? t[speech.state] : speech.state === "ended" ? t.replay : t.play}</button>
-      {busy && <button type="button" onClick={speech.stop}><Square size={17} aria-hidden="true" />{t.stop}</button>}
-      <span aria-live="off">{audioTime(speech.currentTime)} / {audioTime(speech.duration || lesson.audio.duration)}</span>
-      {speech.error && <span role="alert">{t[speech.error]}</span>}
-    </div>}
   </section>;
 }
