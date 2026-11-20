@@ -11,7 +11,7 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark']) for
     }, { theme, size });
     await page.goto('/guest/japanese');
     await expect(page.getByRole('heading', { name: 'Kanji N5', exact: true })).toBeVisible();
-    await expect(page.locator('[data-kanji-select]')).toHaveCount(20);
+    await expect(page.locator('[data-kanji-select]')).toHaveCount(14);
     await expect(page.locator('html')).toHaveAttribute('data-text-size', size);
     const readingBounds = await page.locator('[data-app-card] button[aria-label^="Nghe "]').evaluateAll(buttons => buttons.every(button => {
       const card = button.closest('[data-app-card]')!.getBoundingClientRect();
@@ -25,13 +25,11 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark']) for
     await page.getByRole('button', { name: 'Chọn kết quả tìm kiếm' }).click();
     await expect(page.getByRole('button', { name: 'Bỏ chọn 国' })).toHaveAttribute('aria-pressed', 'true');
     await search.fill('');
-    await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('1 / 104');
+    await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('1 / 102');
     await search.fill('zzzz');
     await expect(page.getByText('Không tìm thấy chữ phù hợp.')).toBeVisible();
     await search.fill('');
     await search.focus();
-    await page.keyboard.press('Tab');
-    await expect(page.getByRole('combobox', { name: 'Cụm Kanji', exact: true })).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(page.getByRole('button', { name: 'Tất cả', exact: true })).toBeFocused();
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -43,7 +41,7 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark']) for
     expect((await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze()).violations).toEqual([]);
     await context.addCookies([{ name: 'e2e_admin', value: '2', url: 'http://127.0.0.1:3100' }]);
     await page.goto('/home/japanese');
-    await expect(page.locator('[data-kanji-select]')).toHaveCount(20);
+    await expect(page.locator('[data-kanji-select]')).toHaveCount(14);
   });
 }
 
@@ -59,23 +57,24 @@ test('home redirects safely when the Spring profile endpoint cannot connect', as
   expect(browserErrors).toEqual([]);
 });
 
-test('full catalog groups, pagination and filtered selection preserve the exact 104-character scope', async ({ page }) => {
+test('full catalog groups, pagination and filtered selection preserve the exact 102-character scope', async ({ page }) => {
   await page.goto('/guest/japanese');
-  await expect(page.getByText('104 chữ · 21 cụm', { exact: true })).toBeVisible();
+  await expect(page.getByText('102 chữ · 8 cụm', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Chọn kết quả tìm kiếm', exact: true }).click();
-  await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('104 / 104');
+  await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('102 / 102');
   await page.getByRole('button', { name: 'Trang sau', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Bỏ chọn 金', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Bỏ chọn 日', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.locator('[data-selection-bar]').getByRole('button', { name: 'Bỏ chọn', exact: true }).click();
-  await page.getByRole('combobox', { name: 'Cụm Kanji', exact: true }).click();
-  await page.getByRole('option', { name: '20 · Cụm cuối', exact: true }).click();
-  await expect(page.locator('[data-kanji-select]')).toHaveCount(2);
-  await expect(page.getByRole('button', { name: 'Chọn 間', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Chọn 会', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Chọn kết quả tìm kiếm', exact: true }).click();
+  await expect(page.locator('[data-kanji-select]')).toHaveCount(19);
+  for (let step = 0; step < 6; step++) await page.getByRole('button', { name: 'Trang sau', exact: true }).click();
+  await expect(page.locator('[data-kanji-select]')).toHaveCount(10);
+  await expect(page.getByRole('button', { name: 'Chọn 大', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Chọn 長', exact: true })).toBeVisible();
+  await expect(page.getByRole('combobox', { name: 'Cụm Kanji' })).toHaveCount(0);
   await page.getByRole('searchbox').fill('会');
+  await page.getByRole('button', { name: 'Chọn kết quả tìm kiếm', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Bỏ chọn 会', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('2 / 104');
+  await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('1 / 102');
 });
 
 test('Japanese reading, word and sentence controls speak exact kana without selecting a card', async ({ page }) => {

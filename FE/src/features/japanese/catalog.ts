@@ -16,10 +16,13 @@ function reviewStatus(value: string): ReviewStatus {
   return value;
 }
 
-export const catalog = snapshot.records.map(record => ({
+// The study groups define which kanji are taught and in what order; records outside them are not offered.
+const groupOf = new Map(studyGroups.flatMap(group => group.kanji.map((character, index) => [character, { id: group.id, order: group.id * 1000 + index }] as const)));
+
+export const catalog = snapshot.records.filter(record => groupOf.has(record.source.character)).sort((a, b) => groupOf.get(a.source.character)!.order - groupOf.get(b.source.character)!.order).map(record => ({
   id: `kanji-${record.source.character.codePointAt(0)?.toString(16)}`,
   character: record.source.character,
-  groupId: record.groupId,
+  groupId: groupOf.get(record.source.character)!.id,
   meaningVi: record.meaningVi,
   meanings: record.source.meanings,
   sourcePath: record.source.sourcePath,

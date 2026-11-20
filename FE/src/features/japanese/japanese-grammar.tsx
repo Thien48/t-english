@@ -22,6 +22,9 @@ export function JapaneseGrammar() {
   const speech = useJapaneseSpeech();
   const [verbIndex, setVerbIndex] = useState(defaultVerb);
   const verb = verbs[Number(verbIndex)];
+  // Only the chosen grammar form is rendered, so picking one swaps the content instead of scrolling a long page.
+  const [sectionId, setSectionId] = useState(grammarSections[0].id);
+  const activeSection = grammarSections.find(section => section.id === sectionId) ?? grammarSections[0];
   const conjugationTable = (form: VerbForm) => <div className={styles.tableWrap} role="region" aria-label={t.forms[form]} tabIndex={0}><table className={styles.table}>
     <thead><tr><th scope="col">{t.grammar.group}</th><th scope="col">{t.forms.masu}</th><th scope="col">{t.forms[form]}</th><th scope="col">{t.grammar.rule}</th></tr></thead>
     <tbody>{sampleVerbs.map(sample => { const result = conjugate(sample, form); return <tr key={sample.kana + sample.kanji}>
@@ -38,7 +41,7 @@ export function JapaneseGrammar() {
     <AudioStatus speech={speech} locale={locale} />
     <div className={styles.grammarLayout}>
       <nav aria-label={t.grammar.contents}>
-        <ul className={styles.contents}>{grammarSections.map(section => <li key={section.id}><a href={`#grammar-${section.id}`}><span lang="vi">{section.title.replace(/ \(.*\)/, '')}</span><span lang="ja" className={styles.jp}>{section.japanese}</span></a></li>)}</ul>
+        <ul className={styles.contents}>{grammarSections.map(section => <li key={section.id}><button type="button" aria-pressed={section.id === activeSection.id} onClick={() => { speech.stop(); setSectionId(section.id); }}><span lang="vi">{section.title.replace(/ \(.*\)/, '')}</span><span lang="ja" className={styles.jp}>{section.japanese}</span></button></li>)}</ul>
       </nav>
       <div className={styles.stack}>
         <AppCard as="section" className={styles.tool} aria-labelledby="minna-conjugator">
@@ -54,7 +57,7 @@ export function JapaneseGrammar() {
             {baseForms.map(form => { const result = conjugate(verb, form); return <div key={form}><dt>{t.forms[form]}</dt><dd lang="ja" className={styles.jp}>{result.kanji}{result.kanji !== result.kana && <span>{result.kana}</span>}</dd></div>; })}
           </dl>
         </AppCard>
-        {grammarSections.map(section => <AppCard as="section" key={section.id} id={`grammar-${section.id}`} className={styles.grammarSection} aria-labelledby={`grammar-${section.id}-title`}>
+        {[activeSection].map(section => <AppCard as="section" key={section.id} id={`grammar-${section.id}`} className={styles.grammarSection} aria-labelledby={`grammar-${section.id}-title`}>
           <h2 id={`grammar-${section.id}-title`}><span lang="vi">{section.title}</span><span lang="ja" className={styles.jp}>{section.japanese}</span></h2>
           <p lang="vi" className={styles.muted}>{section.intro}</p>
           {section.rules && <><p className={styles.label}>{t.grammar.howTo}</p><ul className={styles.rules}>{section.rules.map(rule => <li key={rule} lang="vi">{rule}</li>)}</ul></>}

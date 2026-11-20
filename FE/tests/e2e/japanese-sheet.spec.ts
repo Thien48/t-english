@@ -9,8 +9,8 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
     await page.addInitScript(value => { localStorage.setItem('theme', value); localStorage.setItem('tenglish-locale', 'vi'); }, theme);
     await page.goto('/guest/japanese');
     const sheets = page.locator('[data-kanji-sheet]');
-    await expect(sheets).toHaveCount(20);
-    await expect(page.locator('[data-kanji-select]')).toHaveCount(20);
+    await expect(sheets).toHaveCount(14);
+    await expect(page.locator('[data-kanji-select]')).toHaveCount(14);
 
     const two = page.locator('[data-kanji-sheet="二"]');
     await expect(two.getByRole('heading', { level: 3 })).toContainText('NHỊ');
@@ -19,7 +19,7 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
     await expect(two.locator('[data-sheet-column]')).toHaveCount(0);
     await expect(two.getByText('Ví dụ', { exact: true })).toHaveCount(0);
     // Tiles are grouped under their study-group heading.
-    await expect(page.getByRole('heading', { level: 2, name: /^1 Số 1-5 · 5$/ })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: /^1 Số đếm · 14$/ })).toBeVisible();
     await expect(page.getByText('Ít dùng ở trình độ N5')).toHaveCount(0);
 
     // The corner icon opens the complete sheet in a modal dialog; Escape closes it and restores focus.
@@ -54,7 +54,7 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
     await page.getByRole('searchbox').fill('百');
     await expect(page.locator('[data-kanji-sheet="百"] dd').last()).toHaveText('もも');
     await page.getByRole('searchbox').fill('');
-    await expect(sheets).toHaveCount(20);
+    await expect(sheets).toHaveCount(14);
 
     // Every tile control is a 44px target inside its tile; no overflow.
     const ok = await sheets.evaluateAll(nodes => nodes.every(sheet => {
@@ -69,7 +69,7 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
 
     // Groups per row: two side by side on desktop, one on tablets and phones; tiles stay compact (≥3 per row).
     const groupTops = await page.locator('[aria-labelledby^="kanji-group-"]').evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().top)));
-    expect(groupTops.filter(top => top === groupTops[0]).length).toBe(width === 1440 ? 2 : 1);
+    expect(groupTops.filter(top => top === groupTops[0]).length).toBe(1);
     const tops = await sheets.evaluateAll(nodes => nodes.slice(0, 5).map(node => Math.round(node.getBoundingClientRect().top)));
     expect(tops.filter(top => top === tops[0]).length).toBeGreaterThanOrEqual(3);
 
@@ -84,7 +84,7 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
     await three.getByRole('button', { name: 'Bỏ chọn 三' }).click();
     // One action selects the whole visible page.
     await page.getByRole('button', { name: 'Chọn cả trang', exact: true }).click();
-    await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('20 / 104');
+    await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('14 / 102');
     await expect(page.getByRole('button', { name: 'Chọn cả trang', exact: true })).toBeDisabled();
     await page.locator('[data-selection-bar]').getByRole('button', { name: 'Bỏ chọn', exact: true }).click();
 
@@ -114,9 +114,9 @@ test('sticky selection bar starts the game without scrolling back up', async ({ 
   const pagerBox = (await pager.boundingBox())!;
   expect(pagerBox.y + pagerBox.height <= 800 && pagerBox.y >= 0).toBe(true);
   await pager.getByRole('button', { name: 'Trang sau', exact: true }).click();
-  await expect(pager).toContainText('2 / 6');
+  await expect(pager).toContainText('2 / 8');
   expect(await page.locator('[data-kanji-sheet]').first().evaluate(node => node.getBoundingClientRect().top >= 0)).toBe(true);
   await page.locator('[data-kanji-sheet]').last().scrollIntoViewIfNeeded();
-  await bar.getByRole('button', { name: 'Chơi game · 20', exact: true }).click();
+  await bar.getByRole('button', { name: 'Chơi game · 14', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Luyện bắn Kanji' })).toBeVisible();
 });

@@ -2,17 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { catalog, sentenceKana, snapshot, studyGroups, validateCatalog } from '@/features/japanese/catalog';
 
 describe('Japanese source-backed sample', () => {
-  it('validates all 104 user-selected characters in the exact group order', () => {
-    expect(catalog).toHaveLength(104);
+  it('validates all 102 user-selected characters in the exact group order', () => {
+    expect(catalog).toHaveLength(102);
     expect(snapshot.catalogCount).toBe(104);
-    expect(studyGroups).toHaveLength(21);
-    expect(studyGroups.at(-1)?.kanji).toEqual(['社', '駅', '魚', '道', '帰', '買', '立']);
-    expect(studyGroups.flatMap(group => group.kanji)).toHaveLength(104);
-    expect(new Set(studyGroups.flatMap(group => group.kanji)).size).toBe(104);
+    expect(studyGroups).toHaveLength(8);
+    expect(studyGroups.at(-1)?.kanji).toEqual(['大', '小', '高', '安', '新', '古', '白', '多', '少', '長']);
+    expect(studyGroups.flatMap(group => group.kanji)).toHaveLength(102);
+    expect(new Set(studyGroups.flatMap(group => group.kanji)).size).toBe(102);
     expect(catalog.every(item => studyGroups.some(group => group.kanji.includes(item.character)))).toBe(true);
     expect(validateCatalog(catalog)).toEqual([]);
     expect(catalog.map(item => item.character)).toEqual(studyGroups.flatMap(group => group.kanji));
-    expect(catalog.flatMap(item => item.readings).filter(reading => reading.example)).toHaveLength(129);
+    expect(catalog.flatMap(item => item.readings).filter(reading => reading.example)).toHaveLength(128);
   });
   it('rejects duplicate IDs, missing translations and wrong assigned readings', () => {
     expect(validateCatalog([...catalog, catalog[0]]).join()).toContain('Duplicate');

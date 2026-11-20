@@ -86,7 +86,7 @@
 .audioStatus:empty, .audioError:empty { min-height: 0; margin: 0; }
 
 /* One search row: field with icon and clear button, group picker beside it (stacked on phones). */
-.toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 280px); gap: var(--space-2); margin-top: var(--space-4); }
+.toolbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); margin-top: var(--space-4); }
 .searchBox { position: relative; display: flex; align-items: center; min-width: 0; }
 .searchBox > svg { position: absolute; left: 14px; color: var(--muted); pointer-events: none; }
 .searchBox input { width: 100%; min-height: 48px; padding: 10px 48px 10px 42px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-size: max(16px, calc(16px + var(--font-size-offset, 0px))); appearance: none; }
@@ -96,8 +96,6 @@
 .searchBox input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 0; border-color: var(--accent); }
 .searchBox button { position: absolute; right: 2px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
 .searchBox button:hover { color: var(--text); background: var(--soft); }
-.group { min-width: 0; }
-.group > * { width: 100%; }
 
 .filterRow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-block: var(--space-3) var(--space-4); }
 .segmented { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--detail); }

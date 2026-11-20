@@ -27,10 +27,13 @@ it('filters vocabulary, reveals conjugations and masks meanings until revealed',
   expect(screen.getByText('Không tìm thấy từ phù hợp.')).toBeVisible();
 });
 
-it('renders grammar sections with a conjugation table and contents links', () => {
+it('shows only the chosen grammar form with its conjugation table', async () => {
+  const user = userEvent.setup();
   render(<LocaleProvider><JapaneseGrammar /></LocaleProvider>);
   const contents = screen.getByRole('navigation', { name: 'Mục lục ngữ pháp' });
-  expect(within(contents).getAllByRole('link')).toHaveLength(7);
+  expect(within(contents).getAllByRole('button')).toHaveLength(7);
+  expect(screen.getAllByRole('heading', { level: 2 }).filter(heading => heading.closest('section[id^="grammar-"]'))).toHaveLength(1);
+  await user.click(within(contents).getByRole('button', { name: /Thể て/ }));
   const te = screen.getByRole('heading', { name: /Thể て/, level: 2 }).closest('section')!;
   expect(within(te).getByRole('row', { name: /行きます/ })).toHaveTextContent('行って');
   expect(screen.getByRole('heading', { name: 'Máy chia động từ' })).toBeVisible();

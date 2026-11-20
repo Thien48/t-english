@@ -15,7 +15,7 @@ it('keeps the original 97 records and their enrichment unchanged', () => {
   expect(createHash('sha256').update(JSON.stringify(original)).digest('hex')).toBe('00461287d165f435afdbfd622435e3c8f235af96f79709bd1d2fcc06182cf445');
   expect(keys.size).toBe(48);
   expect(validateCatalog(catalog)).toEqual([]);
-  expect(catalog.flatMap(item => item.readings).filter(reading => reading.example)).toHaveLength(129);
+  expect(catalog.flatMap(item => item.readings).filter(reading => reading.example)).toHaveLength(128);
   expect(new Set(snapshot.records.flatMap(record => record.examples.map(example => example.sentenceId))).size).toBe(119);
 });
 
