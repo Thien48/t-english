@@ -190,7 +190,8 @@
 }
 @media (min-width: 1100px) {
   .grammarLayout { grid-template-columns: 240px minmax(0, 1fr); align-items: start; }
-  .contents { position: sticky; top: calc(var(--learning-header-height, 64px) + 16px); flex-direction: column; }
+  .grammarLayout > nav { position: sticky; top: calc(var(--learning-header-height, 64px) + 16px); max-height: calc(100dvh - var(--learning-header-height, 64px) - 32px); overflow-y: auto; }
+  .contents { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
   .progress span { transition: none; }

@@ -107,7 +107,8 @@
 .quickActions button:disabled { color: var(--muted); text-decoration: none; cursor: default; }
 .page .count { margin: 0 0 0 auto; color: var(--muted); font-size: max(14px, calc(14px + var(--font-size-offset, 0px))); }
 .page .empty { padding: var(--space-6) var(--space-4); border: 1px dashed var(--line); border-radius: var(--radius-panel); color: var(--muted); text-align: center; }
-.list { scroll-margin-top: 88px; }
+/* Tall enough that the pager dock sits at the same place on every page, however few kanji a group has. */
+.list { scroll-margin-top: 88px; min-height: calc(100dvh - 20rem); }
 
 /* Bottom dock: pager + selection, pinned so phones never scroll back up to change page. */
 .dock { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-4); padding: 6px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--surface) 94%, transparent); box-shadow: var(--shadow-overlay); backdrop-filter: blur(8px); width: fit-content; max-width: 100%; margin-inline: auto; }

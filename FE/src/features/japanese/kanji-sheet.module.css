@@ -1,6 +1,6 @@
 /* PDF-style kanji study sheet: identity | On column | Kun column. Columns stack below 760px. */
 /* Groups sit side by side on wide screens; each group is a grid of compact tiles. */
-.groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); gap: var(--space-6) var(--space-4); align-items: start; }
+.groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6) var(--space-4); align-items: start; }
 .group { min-width: 0; }
 .groupTitle { display: flex; align-items: baseline; gap: var(--space-2); margin: 0 0 var(--space-2); font-size: max(14px, calc(14px + var(--font-size-offset, 0px))); font-weight: 700; color: var(--muted); }
 .groupTitle b { color: var(--accent); font-variant-numeric: tabular-nums; }

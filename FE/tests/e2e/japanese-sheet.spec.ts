@@ -67,7 +67,7 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
     expect(ok).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
-    // Groups per row: two side by side on desktop, one on tablets and phones; tiles stay compact (≥3 per row).
+    // One group spans the full width; tiles stay compact (≥3 per row).
     const groupTops = await page.locator('[aria-labelledby^="kanji-group-"]').evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().top)));
     expect(groupTops.filter(top => top === groupTops[0]).length).toBe(1);
     const tops = await sheets.evaluateAll(nodes => nodes.slice(0, 5).map(node => Math.round(node.getBoundingClientRect().top)));
