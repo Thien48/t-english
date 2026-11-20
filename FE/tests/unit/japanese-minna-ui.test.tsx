@@ -31,7 +31,7 @@ it('shows only the chosen grammar form with its conjugation table', async () => 
   const user = userEvent.setup();
   render(<LocaleProvider><JapaneseGrammar /></LocaleProvider>);
   const contents = screen.getByRole('navigation', { name: 'Mục lục ngữ pháp' });
-  expect(within(contents).getAllByRole('button')).toHaveLength(7);
+  expect(within(contents).getAllByRole('button')).toHaveLength(8);
   expect(screen.getAllByRole('heading', { level: 2 }).filter(heading => heading.closest('section[id^="grammar-"]'))).toHaveLength(1);
   await user.click(within(contents).getByRole('button', { name: /Thể て/ }));
   const te = screen.getByRole('heading', { name: /Thể て/, level: 2 }).closest('section')!;

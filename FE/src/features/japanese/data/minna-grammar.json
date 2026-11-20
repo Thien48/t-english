@@ -251,6 +251,171 @@
    ]
   },
   {
+   "id": "tro-tu",
+   "title": "Phân biệt trợ từ は・が・を・に・で・へ",
+   "japanese": "助詞",
+   "intro": "Trợ từ đứng sau danh từ để cho biết danh từ đó giữ vai trò gì trong câu. Sáu trợ từ dưới đây dễ nhầm nhất khi mới học.",
+   "rules": [
+    "は (wa): đặt chủ đề (về cái gì).",
+    "が (ga): nhấn mạnh chủ ngữ (ai / cái gì thực hiện).",
+    "を (wo): đánh dấu tân ngữ (tác động vào ai / cái gì).",
+    "に (ni): chỉ đến đâu, khi nào, cho ai, để làm gì.",
+    "で (de): chỉ nơi chốn diễn ra hành động, phương tiện, cách thức.",
+    "へ (he): chỉ hướng di chuyển (đi về hướng…)."
+   ],
+   "table": {
+    "head": [
+     "Trợ từ",
+     "Ý nghĩa chính",
+     "Cách dùng"
+    ],
+    "rows": [
+     [
+      "は (wa)",
+      "Chủ đề (Topic)",
+      "Nêu chủ đề của câu; thường dịch: là, thì, về"
+     ],
+     [
+      "が (ga)",
+      "Chủ ngữ (Subject)",
+      "Nhấn mạnh chủ ngữ; dùng khi giới thiệu thông tin mới, nhấn mạnh hoặc so sánh"
+     ],
+     [
+      "を (wo)",
+      "Tân ngữ (Object)",
+      "Đánh dấu đối tượng trực tiếp chịu tác động của hành động"
+     ],
+     [
+      "に (ni)",
+      "Điểm đến / Thời điểm / Đối tượng",
+      "Chỉ điểm đến, thời điểm, đối tượng (cho ai), mục đích (để làm gì)"
+     ],
+     [
+      "で (de)",
+      "Địa điểm / Phương tiện / Cách thức",
+      "Chỉ nơi diễn ra hành động, phương tiện, cách thức"
+     ],
+     [
+      "へ (he)",
+      "Hướng (Direction)",
+      "Chỉ hướng di chuyển, nơi sẽ đến; thường đi với 行く、来る、帰る"
+     ]
+    ]
+   },
+   "items": [
+    {
+     "lesson": 1,
+     "pattern": "N は ～",
+     "meaning": "Chủ đề: là, thì, về",
+     "note": "Nêu chủ đề của câu. Đọc là “wa”.",
+     "examples": [
+      {
+       "japanese": "わたしは がくせいです。",
+       "vietnamese": "Tôi là học sinh."
+      }
+     ]
+    },
+    {
+     "lesson": 9,
+     "pattern": "N が ～",
+     "meaning": "Chủ ngữ: nhấn mạnh người / vật thực hiện",
+     "note": "Dùng khi giới thiệu thông tin mới, nhấn mạnh hoặc so sánh.",
+     "examples": [
+      {
+       "japanese": "ねこが います。",
+       "vietnamese": "Có một con mèo."
+      }
+     ]
+    },
+    {
+     "lesson": 6,
+     "pattern": "N を V",
+     "meaning": "Tân ngữ: đối tượng chịu tác động của hành động",
+     "note": "Đọc là “o” (viết là を).",
+     "examples": [
+      {
+       "japanese": "りんごを たべます。",
+       "vietnamese": "Tôi ăn táo."
+      }
+     ]
+    },
+    {
+     "lesson": 4,
+     "pattern": "N（nơi / thời điểm / người）に V",
+     "meaning": "Điểm đến, thời điểm, đối tượng, mục đích",
+     "examples": [
+      {
+       "japanese": "がっこうに いきます。",
+       "vietnamese": "Đi đến trường."
+      },
+      {
+       "japanese": "7じに おきます。",
+       "vietnamese": "Thức dậy lúc 7 giờ."
+      },
+      {
+       "japanese": "ははに でんわします。",
+       "vietnamese": "Gọi điện cho mẹ."
+      },
+      {
+       "japanese": "べんきょうに つかいます。",
+       "vietnamese": "Dùng để học."
+      }
+     ]
+    },
+    {
+     "lesson": 5,
+     "pattern": "N（nơi / phương tiện / cách thức）で V",
+     "meaning": "Nơi diễn ra hành động, phương tiện, cách thức",
+     "examples": [
+      {
+       "japanese": "としょかんで べんきょうします。",
+       "vietnamese": "Học ở thư viện."
+      },
+      {
+       "japanese": "バスで いきます。",
+       "vietnamese": "Đi bằng xe buýt."
+      },
+      {
+       "japanese": "にほんごで はなします。",
+       "vietnamese": "Nói bằng tiếng Nhật."
+      }
+     ]
+    },
+    {
+     "lesson": 5,
+     "pattern": "N へ V（いきます・きます・かえります）",
+     "meaning": "Hướng di chuyển, nơi sẽ đến",
+     "note": "Đọc là “e”. Dùng với động từ di chuyển.",
+     "examples": [
+      {
+       "japanese": "にほんへ いきます。",
+       "vietnamese": "Đi đến Nhật Bản."
+      },
+      {
+       "japanese": "がっこうへ きます。",
+       "vietnamese": "Đến trường."
+      }
+     ]
+    },
+    {
+     "lesson": 5,
+     "pattern": "に と へ",
+     "meaning": "So sánh: 日本に行きます / 日本へ行きます",
+     "note": "に nhấn mạnh “điểm đến”; へ nhấn mạnh “hướng đi”.",
+     "examples": [
+      {
+       "japanese": "にほんに いきます。",
+       "vietnamese": "Đi đến Nhật Bản – nhấn mạnh “điểm đến”."
+      },
+      {
+       "japanese": "にほんへ いきます。",
+       "vietnamese": "Đi về phía Nhật Bản – nhấn mạnh “hướng đi”."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "the-masu",
    "title": "Thể ます",
    "japanese": "ます形",
