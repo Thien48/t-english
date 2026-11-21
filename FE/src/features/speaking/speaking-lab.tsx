@@ -24,9 +24,9 @@ export function SpeakingLab() {
   useLessonParam(id => { const found = speakingTopics.find(item => item.id === id); if (found) setTopic(found); return Boolean(found); });
   if (topic) return <SpeakingSession key={topic.id} topic={topic} onBack={() => { setTopic(undefined); setReturned(true); }} />;
   return <section className={styles.panel} aria-labelledby="speaking-title" lang={locale}>
-    <header><p className="eyebrow">{t.eyebrow}</p><h1 ref={heading} id="speaking-title" tabIndex={-1}>{t.title}</h1><p>{t.description}</p></header>
-    <p className={styles.notice}>{t.notice}</p>
+    <header><h1 ref={heading} id="speaking-title" tabIndex={-1}>{t.title}</h1><p>{t.description}</p></header>
     <div className={styles.cards}>{speakingTopics.map(item => <AppCard className={styles.card} key={item.id}><span className={styles.level}>{item.level}</span><h2 lang="en">{item.title}</h2><p lang="en">{item.prompt}</p><button className={styles.primary} type="button" aria-label={`${t.open}: ${item.title}`} onClick={() => setTopic(item)}>{t.open}</button></AppCard>)}</div>
+  {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<p className={styles.notice}>{t.notice}</p>
   </section>;
 }
 

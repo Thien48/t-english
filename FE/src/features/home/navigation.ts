@@ -1,14 +1,16 @@
-import { BookA, BookOpen, BookText, GraduationCap, ListChecks, Headphones, Languages, Mic2, Music2, PenLine, Radio, ScrollText } from "lucide-react";
+import { BookA, BookOpen, BookText, GraduationCap, ListChecks, Headphones, Languages, Layers, Mic2, Music2, PenLine, Radio, Route, ScrollText } from "lucide-react";
 
 // Labels and descriptions live in src/i18n/messages.ts. available:false sections are hidden from navigation.
 export const learningSections = [
   { slug: "course", labelKey: "learningCourse", descriptionKey: "learningCourseDescription", icon: GraduationCap, available: false },
+  { slug: "toeic-path", labelKey: "learningToeicPathLabel", descriptionKey: "learningToeicPathDescription", icon: Route, available: true },
   { slug: "listening", labelKey: "learningListeningLabel", descriptionKey: "learningListeningDescription", icon: Headphones, available: true },
   { slug: "reading", labelKey: "learningReadingLabel", descriptionKey: "learningReadingDescription", icon: BookOpen, available: true },
   { slug: "writing", labelKey: "learningWritingLabel", descriptionKey: "learningWritingDescription", icon: PenLine, available: true },
   { slug: "songs", labelKey: "learningSongsLabel", descriptionKey: "learningSongsDescription", icon: Music2, available: false },
   { slug: "ipa", labelKey: "learningIpaLabel", descriptionKey: "learningIpaDescription", icon: Radio, available: true },
   { slug: "vocabulary", labelKey: "learningVocabularyLabel", descriptionKey: "learningVocabularyDescription", icon: Languages, available: true },
+  { slug: "word-sets", labelKey: "learningWordSetsLabel", descriptionKey: "learningWordSetsDescription", icon: Layers, available: true },
   { slug: "teleprompter", labelKey: "learningTeleprompterLabel", descriptionKey: "learningTeleprompterDescription", icon: ScrollText, available: true },
   { slug: "speaking", labelKey: "learningSpeakingLabel", descriptionKey: "learningSpeakingDescription", icon: Mic2, available: true },
   { slug: "japanese", labelKey: "learningJapaneseLabel", descriptionKey: "learningJapaneseDescription", icon: Languages, available: true },
@@ -22,7 +24,14 @@ export const availableSections = learningSections.filter(item => item.available)
 /** Japanese course sections live under /japanese and /japanese-*; everything else belongs to English. */
 export const isJapaneseSection = (slug: string) => slug === "japanese" || slug.startsWith("japanese-");
 
+/**
+ * Navigation groups shared by the sidebar and the Features menu (UX review 2026-11-20, proposal 4): the path first,
+ * then skills, vocabulary and tools. Japanese sections form their own course group.
+ */
+const group = (slugs: readonly string[]) => slugs.flatMap(slug => availableSections.filter(item => item.slug === slug));
 export const featureGroups = [
-  { titleKey: "learningSkills", items: availableSections.filter(item => ["listening", "reading", "writing", "ipa"].includes(item.slug)) },
-  { titleKey: "learningTools", items: availableSections.filter(item => ["vocabulary", "teleprompter", "speaking", "japanese", "japanese-vocabulary", "japanese-grammar", "japanese-practice"].includes(item.slug)) },
+  { titleKey: "learningPathGroup", items: group(["toeic-path"]) },
+  { titleKey: "learningSkills", items: group(["listening", "reading", "writing", "speaking", "ipa"]) },
+  { titleKey: "learningVocabularyGroup", items: group(["word-sets", "vocabulary"]) },
+  { titleKey: "learningTools", items: group(["teleprompter", "japanese", "japanese-vocabulary", "japanese-grammar", "japanese-practice"]) },
 ] as const;

@@ -19,7 +19,7 @@ function escapeRegex(value: string) { return value.replace(/[.*+?^${}()|[\]\\]/g
 test("lesson-card quiz keeps all ten questions on the selected sound and its contrast", async ({ page, context }) => {
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   await page.goto("/home/ipa");
-  await page.getByRole("button", { name: "Quiz âm /iː/", exact: true }).click();
+  await page.getByRole("button", { name: "Kiểm tra âm /iː/", exact: true }).click();
   await expect(page.getByText("Tập trung vào âm /iː/ và phân biệt với /ɪ/.", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Bắt đầu" }).click();
   for (let index = 0; index < 10; index++) {
@@ -40,7 +40,7 @@ test("the /eɪ/ video quiz contrasts /iː/ while keeping /eɪ/ as the target", a
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   await page.goto("/home/ipa");
   await page.getByRole("tab", { name: /Diphthongs/ }).click();
-  await page.getByRole("button", { name: "Quiz âm /eɪ/", exact: true }).click();
+  await page.getByRole("button", { name: "Kiểm tra âm /eɪ/", exact: true }).click();
   await expect(page.getByText("Tập trung vào âm /eɪ/ và phân biệt với /iː/.", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Bắt đầu" }).click();
   for (let index = 0; index < 10; index++) {
@@ -67,7 +67,7 @@ for (const theme of ["light", "dark"] as const) test(`balanced IPA quiz, wrong-a
     Object.defineProperty(window, "speechSynthesis", { configurable: true, value: { speak() {}, cancel() {} } });
   }, theme);
   await page.goto("/home/ipa");
-  await page.getByRole("button", { name: "Làm bài quiz" }).click();
+  await page.getByRole("button", { name: "Làm bài kiểm tra" }).click();
   await expect(page.getByRole("checkbox", { name: /Nghe và nhận diện/ })).toBeChecked();
   await page.getByRole("button", { name: "Bắt đầu" }).click();
   const missedPrompts: string[] = [];

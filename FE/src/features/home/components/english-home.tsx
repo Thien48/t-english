@@ -5,15 +5,14 @@ import { ArrowRight } from "lucide-react";
 import { AppCard } from "@/components/app-card";
 import { useLocale } from "@/i18n/locale-provider";
 import { courseCopy } from "@/i18n/courses";
-import { availableSections, isJapaneseSection } from "../navigation";
 import { LevelCheckGate } from "@/features/onboarding/level-check-panel";
 import { DueWordsLink } from "@/features/vocabulary/components/due-summary";
+import { ToeicPathCard } from "@/features/toeic-path/toeic-path-card";
 import styles from "./english-home.module.css";
 
 export function EnglishHome() {
-  const { locale, t } = useLocale();
+  const { locale } = useLocale();
   const copy = courseCopy[locale].englishHome;
-  const available = availableSections.filter(item => item.slug !== "ipa" && !isJapaneseSection(item.slug));
 
   return <div className={styles.page} lang={locale}><LevelCheckGate intro={<header className={styles.intro}>
       <h1>{courseCopy[locale].englishTitle}</h1>
@@ -21,9 +20,15 @@ export function EnglishHome() {
       <DueWordsLink />
     </header>}>
 
+    {/* Today first (UX review 2026-11-20, proposal 1): the path with its next tasks; the skill list lives in the sidebar. */}
     <div className={styles.layout}>
+      <section aria-labelledby="english-today-title" className={styles.courseSection}>
+        <h2 id="english-today-title" className={styles.sectionLabel}>{copy.pathLabel}</h2>
+        <ToeicPathCard base="/home" />
+      </section>
+
       <section aria-labelledby="english-course-title" className={styles.courseSection}>
-        <p className={styles.sectionLabel}>{copy.pathLabel}</p>
+        <p className={styles.sectionLabel}>{copy.foundationLabel}</p>
         <AppCard as="article" className={styles.featuredCourse}>
           <Link className={styles.featuredCourseLink} href="/home/ipa">
             <span className={styles.soundMark} aria-hidden="true">/iː/</span>
@@ -36,22 +41,6 @@ export function EnglishHome() {
             </span>
           </Link>
         </AppCard>
-      </section>
-
-      <section aria-labelledby="english-skills-title" className={styles.skillsSection}>
-        <h2 id="english-skills-title">{copy.skillsTitle}</h2>
-        <ul className={styles.skillList}>
-          {available.map(item => <li key={item.slug}>
-            <Link href={`/home/${item.slug}`}>
-              <span className={styles.skillText}>
-                <strong>{t[item.labelKey]}</strong>
-                <span>{t[item.descriptionKey]}</span>
-              </span>
-              <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-          </li>)}
-        </ul>
-
       </section>
     </div>
   </LevelCheckGate></div>;

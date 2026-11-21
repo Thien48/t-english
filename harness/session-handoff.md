@@ -1,5 +1,28 @@
 # Session handoff
 
+## 2026-11-20 — COURSE-006 TOEIC path in progress; VOCAB-011 blocked on user V2; new responsive-ui-ux skill
+
+- COURSE-006 (TOEIC 650 path) is in_progress with V1 passing; user V2 (plan, guidance, part strategies) pending.
+- VOCAB-011 is blocked, waiting for the user's V2.
+  - Review: glosses/topics in FE/scripts/word-lists/topics, AI-authored IPA in source/ipa-extra.tsv, attribution (NGSL/NAWL/TSL CC BY-SA, Britfone MIT).
+- UX review and proposals: docs/reviews/ux-review-2026-11-20.md. Proposals 1 and 3–9 need the user's go-ahead as separate features; 2 (guest banner) is done.
+- New skill: .agents/skills/responsive-ui-ux (registered in harness/verify.mjs).
+- Known red test outside scope: vocabulary-due-review phone rating buttons (VOCAB-008, paused).
+- Before commit: npm run build and node harness/verify.mjs --frontend. Do not edit UTF-8 files with Windows PowerShell 5.1 Get-Content/Set-Content (it corrupted a spec once; restored from git).
+- No commit.
+
+## 2026-11-20 — VOCAB-011 (word sets A1–C2 and TOEIC) awaiting user V2
+
+- VOCAB-011 is in_progress; V1 passed (see feature_list evidence).
+- User review needed (V2):
+  - Vietnamese glosses and topic grouping in FE/scripts/word-lists/topics/*.txt;
+  - attribution in FE/scripts/word-lists/README.md and FE/src/features/word-sets/data/LICENSE.md.
+- To change content: edit the topic files, then run node scripts/build-word-sets.mjs from FE.
+- Before commit: npm run build and node harness/verify.mjs --frontend.
+- VOCAB-008 was moved back to pending at the user's request; its code and the V17 migration are unchanged.
+- Still open from the same user request: the TOEIC 650 guided path inside the app, and new lessons for the four skills. Each needs its own scoped feature (see english-path-plan.md; COURSE-001/003/004 depend on UI-010 and other pending items).
+- No commit.
+
 ## 2026-11-18 — ONBOARD-001 and WRITING-001 awaiting user V2; COURSE-002 completed
 
 - COURSE-002: completed after the user approved the catalog and authoring guide.

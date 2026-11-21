@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { AppSelect } from "@/components/app-select";
 import { usePathname, useRouter } from "next/navigation";
 import { ChevronDown, Clock3, Grid2X2, Menu, X } from "lucide-react";
 import { Preferences, ThemeToggle } from "@/components/preferences";
 import type { AdminProfile } from "@/features/auth/types";
-import { availableSections, featureGroups, isJapaneseSection } from "../navigation";
+import { featureGroups, isJapaneseSection } from "../navigation";
 import { GuestMobileMenu } from "@/features/guest/guest-mobile-menu";
 import guestMenuStyles from "@/features/guest/guest-mobile-menu.module.css";
 import { GuestBanner } from "@/features/guest/guest-pages";
@@ -34,6 +34,8 @@ export function LearningShell({ profile, children, guest = false }: ShellProps) 
   const { t, locale } = useLocale(); const g = guestCopy[locale]; const base = guest ? "/guest" : "/home";
   const router = useRouter(); const c = courseCopy[locale]; const choosing = pathname === base; const japanese = pathname.startsWith(`${base}/`) && isJapaneseSection(pathname.slice(base.length + 1));
   const visibleSection = (slug: string) => japanese === isJapaneseSection(slug);
+  // English shows grouped navigation (path, skills, vocabulary, tools); the Japanese course is one short list.
+  const navGroups = featureGroups.map(group => ({ titleKey: group.titleKey, items: group.items.filter(item => visibleSection(item.slug)) })).filter(group => group.items.length);
   const navigating = pendingPath !== undefined && pendingPath !== pathname;
   useEffect(() => {
     // Route commits (including Back/Forward) end the previous navigation indicator.
@@ -63,8 +65,8 @@ export function LearningShell({ profile, children, guest = false }: ShellProps) 
       </nav>
     </header>
     <div className="learning-body">
-      <aside className={`learning-sidebar ${mobileOpen ? "open" : ""}`}><p>{t.learningExplore}</p>
-        <nav>{availableSections.filter(item => visibleSection(item.slug)).map(item => <Link key={item.slug} href={`${base}/${item.slug}`} aria-current={pathname === `${base}/${item.slug}` ? "page" : undefined} className={pathname === `${base}/${item.slug}` ? "active" : ""} onClick={() => setMobileOpen(false)}><span><item.icon size={18} /></span><div><strong>{t[item.labelKey]}</strong><small>{t[item.descriptionKey]}</small></div></Link>)}</nav>
+      <aside className={`learning-sidebar ${mobileOpen ? "open" : ""}`}>{navGroups.length > 1 ? null : <p>{t.learningExplore}</p>}
+        <nav>{navGroups.map(group => <Fragment key={group.titleKey}>{navGroups.length > 1 && <p className="learning-nav-group">{t[group.titleKey]}</p>}{group.items.map(item => <Link key={item.slug} href={`${base}/${item.slug}`} aria-current={pathname === `${base}/${item.slug}` ? "page" : undefined} className={pathname === `${base}/${item.slug}` ? "active" : ""} onClick={() => setMobileOpen(false)}><span><item.icon size={18} /></span><div><strong>{t[item.labelKey]}</strong><small>{t[item.descriptionKey]}</small></div></Link>)}</Fragment>)}</nav>
       </aside>
       <main id="learning-main" tabIndex={-1} className="learning-main">{guest && !choosing && <GuestBanner />}{children}{guest && <Link href="/login" prefetch={false}>{g.exit}</Link>}</main>
     </div>

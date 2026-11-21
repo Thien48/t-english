@@ -1,3 +1,4 @@
+import { openMoreModes } from "./listening-sections";
 import type { Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "./fixtures";
@@ -34,6 +35,7 @@ async function open(page: Page, context: import("@playwright/test").BrowserConte
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   await page.addInitScript(() => { localStorage.setItem("tenglish-locale", "vi"); localStorage.setItem("theme", "light"); });
   await page.goto("/home/listening");
+  await openMoreModes(page, lesson.title);
   await page.getByRole("button", { name: `${t.open}: ${lesson.title}`, exact: true }).click();
   await page.getByRole("button", { name: /^(Vào bài nghe|Continue to listening|Continuar a la escucha)$/ }).click();
   return page.getByRole("dialog");

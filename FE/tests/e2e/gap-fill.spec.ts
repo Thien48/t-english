@@ -1,3 +1,4 @@
+import { openMoreModes } from "./listening-sections";
 import { test, expect } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
 import { gapFillCopy } from "@/i18n/gap-fill";
@@ -9,7 +10,7 @@ for(const locale of ["vi","en","es"] as const) test(`guest real-file timed gap p
  const t=gapFillCopy[locale],l=listeningCopy[locale],lesson=listeningLessons[locale==="vi"?0:1],items=gapFillExercises[lesson.id];
  const privateRequests:string[]=[];page.on("request",r=>{if(r.url().includes("/api/v1/"))privateRequests.push(new URL(r.url()).pathname);});
  await page.addInitScript(locale=>{localStorage.setItem("tenglish-locale",locale);localStorage.setItem("theme",locale==="vi"?"light":"dark");},locale);
- await page.goto("/guest/listening");await page.getByRole("button",{name:`${t.open}: ${lesson.title}`,exact:true}).click();
+ await page.goto("/guest/listening");await openMoreModes(page, lesson.title);await page.getByRole("button",{name:`${t.open}: ${lesson.title}`,exact:true}).click();
  await page.getByRole("button",{name:/^(Vào bài nghe|Continue to listening|Continuar a la escucha)$/}).click();
  const gap=page.getByRole("region",{name:`${t.inlineTitle} · 5`,exact:true}),audio=page.locator("audio");await expect(page.getByRole("dialog")).toHaveCount(0);
  await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.readyState)).toBeGreaterThan(0);

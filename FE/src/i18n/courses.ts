@@ -1,6 +1,6 @@
 const englishHome = {
   vi: {
-    pathLabel: "Lộ trình học",
+    pathLabel: "Hôm nay học gì", foundationLabel: "Nền tảng phát âm",
     courseType: "Phát âm · nền tảng",
     courseTitle: "IPA Foundation",
     courseDescription: "Luyện 44 âm tiếng Anh qua ví dụ, hướng dẫn, nghe mẫu và bài tập tương tác.",
@@ -12,7 +12,7 @@ const englishHome = {
     comingSoon: "Sắp ra mắt",
   },
   en: {
-    pathLabel: "Learning path",
+    pathLabel: "What to study today", foundationLabel: "Pronunciation foundation",
     courseType: "Pronunciation · foundations",
     courseTitle: "IPA Foundation",
     courseDescription: "Practice 44 English sounds with examples, guides, audio and interactive exercises.",
@@ -24,7 +24,7 @@ const englishHome = {
     comingSoon: "Coming soon",
   },
   es: {
-    pathLabel: "Ruta de aprendizaje",
+    pathLabel: "Qué estudiar hoy", foundationLabel: "Base de pronunciación",
     courseType: "Pronunciación · fundamentos",
     courseTitle: "IPA Foundation",
     courseDescription: "Practica 44 sonidos del inglés con ejemplos, guías, audio y ejercicios interactivos.",
@@ -36,7 +36,7 @@ const englishHome = {
     comingSoon: "Próximamente",
   },
   ja: {
-    pathLabel: "学習コース",
+    pathLabel: "今日の学習", foundationLabel: "発音の基礎",
     courseType: "発音 · 基礎",
     courseTitle: "IPA Foundation",
     courseDescription: "例文、ガイド、音声、練習問題を使って英語の44音を練習します。",

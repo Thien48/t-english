@@ -100,3 +100,6 @@
   /* Pane actions stay at the bottom edge of their scrolling pane. */
   .panel[data-fit-viewport] :is(.listening,.exercises,.questions) [data-lesson-action-bar]{position:sticky;bottom:0;z-index:1;margin-top:12px;padding:12px 0 4px;background:var(--surface)}
 }
+
+/* UI-011: secondary practice modes behind one disclosure under the primary action. */
+.moreModes{margin-top:8px}.moreModes>summary{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;cursor:pointer}.panel .moreModes .cardActions{margin-top:0;padding-top:4px}

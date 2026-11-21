@@ -1,0 +1,4539 @@
+# Britfone 3.0.1 (britfone.main.3.0.1.csv), subset for the word-set words. https://github.com/JoseLlarena/Britfone
+# MIT License (MIT)
+# Copyright (c) 2017 by Jose Llarena
+# Permission is hereby granted, free of charge, to any person obtaining a copy of
+# this software and associated documentation files (the "Software"), to deal in
+# the Software without restriction, including without limitation the rights to
+# use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+# the Software, and to permit persons to whom the Software is furnished to do so,
+# subject to the following conditions:
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+# FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+# COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+# IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+# CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+# Format: word<TAB>phonemes separated by spaces, stress mark before the stressed vowel (as in the source).
+a	ə
+abandon	ə b ˈæ n d ə n
+abdominal	æ b d ˈɒ m ɪ n ə l
+abide	ə b ˈaɪ d
+ability	ə b ˈɪ l ɪ t i
+able	ˈeɪ b ə l
+aboard	ə b ˈɔː d
+abortion	ə b ˈɔː ʃ ə n
+about	ə b ˈaʊ t
+above	ə b ˈɐ v
+abroad	ə b ɹ ˈɔː d
+absence	ˈæ b s ə n s
+absent	ˈæ b s ə n t
+absolute	ˈæ b s ə l ˌuː t
+absolutely	ˌæ b s ə l ˈuː t l i
+absorb	ə b z ˈɔː b
+absorption	ə b z ˈɔː p ʃ ə n
+abstract	æ b s t ɹ ˈæ k t
+abuse	ə b j ˈuː z
+academic	ˌæ k ə d ˈɛ m ɪ k
+accelerate	æ k s ˈɛ l ə ɹ ˌeɪ t
+acceleration	æ k s ˌɛ l ə ɹ ˈeɪ ʃ ə n
+accent	ə k s ˈɛ n t
+accept	ə k s ˈɛ p t
+acceptable	ə k s ˈɛ p t ə b ə l
+acceptance	ə k s ˈɛ p t ə n s
+access	ˈæ k s ˌɛ s
+accessible	ə k s ˈɛ s ɪ b ə l
+accessory	æ k s ˈɛ s ə ɹ i
+accident	ˈæ k s ɪ d ə n t
+accommodate	ə k ˈɒ m ə d ˌeɪ t
+accommodation	ə k ˌɒ m ə d ˈeɪ ʃ ə n
+accompany	ə k ˈɐ m p ə n i
+accomplish	ə k ˈɒ m p l ɪ ʃ
+accord	ə k ˈɔː d
+accordingly	ə k ˈɔː d ɪ ŋ l i
+account	ə k ˈaʊ n t
+accountant	ə k ˈaʊ n t ə n t
+accumulate	ə k j ˈuː m j ʊ l ˌeɪ t
+accumulation	ə k j ˌuː m j ʊ l ˈeɪ ʃ ə n
+accuracy	ˈæ k j ʊ ɹ ə s i
+accurate	ˈæ k j ʊ ɹ ɪ t
+accurately	ˈæ k j ʊ ɹ ɪ t l i
+accuse	ə k j ˈuː z
+achieve	ə tʃ ˈiː v
+achievement	ə tʃ ˈiː v m ə n t
+acid	ˈæ s ɪ d
+acidic	ə s ˈɪ d ɪ k
+acknowledge	ə k n ˈɒ l ɪ dʒ
+acquire	ə k w ˈaɪ ə
+acquisition	ˌæ k w ɪ z ˈɪ ʃ ə n
+across	ə k ɹ ˈɒ s
+act	ˈæ k t
+action	ˈæ k ʃ ə n
+activate	ˈæ k t ɪ v ˌeɪ t
+active	ˈæ k t ɪ v
+actively	ˈæ k t ɪ v l i
+activity	æ k t ˈɪ v ɪ t i
+actor	ˈæ k t ə
+actress	ˈæ k t ɹ ɪ s
+actual	ˈæ k tʃ ʊə l
+actually	ˈæ k tʃ ʊə l i
+acute	ə k j ˈuː t
+ad	ˈæ d
+adapt	ə d ˈæ p t
+adaptation	ˌæ d ə p t ˈeɪ ʃ ə n
+adapter	ə d ˈæ p t ə
+adaptive	ə d ˈæ p t ɪ v
+add	ˈæ d
+addition	ə d ˈɪ ʃ ə n
+additional	ə d ˈɪ ʃ n ə l
+additionally	ə d ˈɪ ʃ n ə l i
+address	ə d ɹ ˈɛ s
+adequate	ˈæ d ɪ k w ɪ t
+adhere	ə d h ˈɪə
+adjacent	ə dʒ ˈeɪ s ə n t
+adjust	ə dʒ ˈɐ s t
+adjustment	ə dʒ ˈɐ s t m ə n t
+administer	ə d m ˈɪ n ɪ s t ə
+administration	ə d m ˌɪ n ɪ s t ɹ ˈeɪ ʃ ə n
+administrative	ə d m ˈɪ n ɪ s t ɹ ə t ɪ v
+administrator	ə d m ˈɪ n ɪ s t ɹ ˌeɪ t ə
+admire	ə d m ˈaɪ ə
+admission	ə d m ˈɪ ʃ ə n
+admit	ə d m ˈɪ t
+adolescent	ˌæ d ə l ˈɛ s ə n t
+adopt	ə d ˈɒ p t
+adult	ə d ˈɐ l t
+advance	ə d v ˈɑː n s
+advancement	ə d v ˈɑː n s m ə n t
+advantage	ə d v ˈɑː n t ɪ dʒ
+adventure	ə d v ˈɛ n tʃ ə
+adverse	ˈæ d v ɜː s
+advertise	ˈæ d v ə t ˌaɪ z
+advertisement	ə d v ˈɜː t ɪ s m ə n t
+advertiser	ˈæ d v ə t ˌaɪ z ə
+advice	ə d v ˈaɪ s
+advise	ə d v ˈaɪ z
+adviser	ə d v ˈaɪ z ə
+advisor	ə d v ˈaɪ z ə
+advisory	ə d v ˈaɪ z ə ɹ i
+advocate	ˈæ d v ə k ˌeɪ t
+aerosol	ˈɛə ɹ ə s ˌɒ l
+aesthetic	ɪ s θ ˈɛ t ɪ k
+affair	ə f ˈɛə
+affect	ə f ˈɛ k t
+affirm	ə f ˈɜː m
+afford	ə f ˈɔː d
+affordable	ə f ˈɔː d ə b ə l
+afraid	ə f ɹ ˈeɪ d
+after	ˈɑː f t ə
+afternoon	ˌɑː f t ə n ˈuː n
+afterward	ˈɑː f t ə w ə d
+again	ə g ˈɛ n
+against	ə g ˈɛ n s t
+age	ˈeɪ dʒ
+agency	ˈeɪ dʒ ə n s i
+agenda	ə dʒ ˈɛ n d ə
+agent	ˈeɪ dʒ ə n t
+aggregate	ˈæ g ɹ ɪ g ˌeɪ t
+aggressive	ə g ɹ ˈɛ s ɪ v
+ago	ə g ˈəʊ
+agree	ə g ɹ ˈiː
+agreement	ə g ɹ ˈiː m ə n t
+agricultural	ˌæ g ɹ ɪ k ˈɐ l tʃ ə ɹ ə l
+agriculture	ˈæ g ɹ ɪ k ˌɐ l tʃ ə
+ahead	ə h ˈɛ d
+aid	ˈeɪ d
+aim	ˈeɪ m
+air	ˈɛə
+aircraft	ˈɛə k ɹ ˌɑː f t
+airfare	ˈɛə f ˌɛə
+airline	ˈɛə l ˌaɪ n
+airplane	ˈɛə p l ˌeɪ n
+airport	ˈɛə p ˌɔː t
+aisle	ˈaɪ l
+alarm	ə l ˈɑː m
+album	ˈæ l b ə m
+alcohol	ˈæ l k ə h ˌɒ l
+alert	ə l ˈɜː t
+algebra	ˈæ l dʒ ɪ b ɹ ə
+algorithm	ˈæ l g ə ɹ ˌɪ ð ə m
+alien	ˈeɪ l ɪə n
+alike	ə l ˈaɪ k
+alive	ə l ˈaɪ v
+all	ˈɔː l
+allege	ə l ˈɛ dʒ
+allergy	ˈæ l ə dʒ i
+alliance	ə l ˈaɪ ə n s
+allocate	ˈæ l ə k ˌeɪ t
+allocation	ˌæ l ə k ˈeɪ ʃ ə n
+allow	ə l ˈaʊ
+ally	ə l ˈaɪ
+almost	ˈɔː l m ˌəʊ s t
+alone	ə l ˈəʊ n
+along	ə l ˈɒ ŋ
+alongside	ə l ˈɒ ŋ s ˌaɪ d
+already	ɔː l ɹ ˈɛ d i
+alright	ˌɔː l ɹ ˈaɪ t
+also	ˈɔː l s əʊ
+alter	ˈɔː l t ə
+alternate	ˈɔː l t ə n ˌeɪ t
+alternative	ɔː l t ˈɜː n ə t ɪ v
+alternatively	ɔː l t ˈɜː n ə t ɪ v l i
+although	ˌɔː l ð ˈəʊ
+altitude	ˈæ l t ɪ t j ˌuː d
+altogether	ˌɔː l t ə g ˈɛ ð ə
+aluminum	ə l ˈuː m ɪ n ə m
+always	ˈɔː l w ɪ z
+amateur	ˈæ m ə t ə
+amaze	ə m ˈeɪ z
+ambassador	æ m b ˈæ s ə d ə
+ambitious	æ m b ˈɪ ʃ ə s
+amendment	ə m ˈɛ n d m ə n t
+amino	ə m ˈiː n əʊ
+among	ə m ˈɐ ŋ
+amongst	ə m ˈɐ ŋ s t
+amount	ə m ˈaʊ n t
+ample	ˈæ m p ə l
+amplitude	ˈæ m p l ɪ t j ˌuː d
+amuse	ə m j ˈuː z
+analogy	ə n ˈæ l ə dʒ i
+analysis	ə n ˈæ l ɪ s ɪ s
+analyst	ˈæ n ə l ɪ s t
+analyze	ˈæ n ə l ˌaɪ z
+ancestor	ˈæ n s ˌɛ s t ə
+ancient	ˈeɪ n ʃ ə n t
+and	ə n d
+anew	ə n j ˈuː
+anger	ˈæ ŋ g ə
+angle	ˈæ ŋ g ə l
+angry	ˈæ ŋ g ɹ i
+animal	ˈæ n ɪ m ə l
+anniversary	ˌæ n ɪ v ˈɜː s ə ɹ i
+announce	ə n ˈaʊ n s
+announcement	ə n ˈaʊ n s m ə n t
+announcer	ə n ˈaʊ n s ə
+annoy	ə n ˈɔɪ
+annual	ˈæ n j ʊə l
+annually	ˈæ n j ʊə l i
+another	ə n ˈɐ ð ə
+answer	ˈɑː n s ə
+anthropology	ˌæ n θ ɹ ə p ˈɒ l ə dʒ i
+anti	ˈæ n t i
+antibiotic	ˌæ n t ɪ b aɪ ˈɒ t ɪ k
+antibody	ˈæ n t ɪ b ˌɒ d i
+anticipate	æ n t ˈɪ s ɪ p ˌeɪ t
+antique	æ n t ˈiː k
+antiquity	æ n t ˈɪ k w ɪ t i
+anxiety	æ ŋ z ˈaɪ ə t i
+anxious	ˈæ ŋ ʃ ə s
+any	ˈɛ n i
+anybody	ˈɛ n ɪ b ˌɒ d i
+anyhow	ˈɛ n ɪ h ˌaʊ
+anymore	ˌɛ n ɪ m ˈɔː
+anyone	ˈɛ n ɪ w ə n
+anything	ˈɛ n ɪ θ ˌɪ ŋ
+anytime	ˈɛ n ɪ t ˌaɪ m
+anyway	ˈɛ n ɪ w ˌeɪ
+anywhere	ˈɛ n ɪ w ˌɛə
+apart	ə p ˈɑː t
+apartment	ə p ˈɑː t m ə n t
+apologize	ə p ˈɒ l ə dʒ ˌaɪ z
+apology	ə p ˈɒ l ə dʒ i
+apparent	ə p ˈɛə ɹ ə n t
+apparently	ə p ˈɛə ɹ ə n t l i
+appeal	ə p ˈiː l
+appear	ə p ˈɪə
+appearance	ə p ˈɪə ɹ ə n s
+appendix	ə p ˈɛ n d ɪ k s
+applause	ə p l ˈɔː z
+apple	ˈæ p ə l
+appliance	ə p l ˈaɪ ə n s
+applicable	ˈæ p l ɪ k ə b ə l
+applicant	ˈæ p l ɪ k ə n t
+application	ˌæ p l ɪ k ˈeɪ ʃ ə n
+apply	ə p l ˈaɪ
+appoint	ə p ˈɔɪ n t
+appointment	ə p ˈɔɪ n t m ə n t
+appraisal	ə p ɹ ˈeɪ z ə l
+appreciate	ə p ɹ ˈiː ʃ ɪ ˌeɪ t
+appreciation	ə p ɹ ˌiː ʃ ɪ ˈeɪ ʃ ə n
+approach	ə p ɹ ˈəʊ tʃ
+appropriate	ə p ɹ ˈəʊ p ɹ ɪə t
+approval	ə p ɹ ˈuː v ə l
+approve	ə p ɹ ˈuː v
+approximate	ə p ɹ ˈɒ k s ɪ m ˌeɪ t
+approximately	ə p ɹ ˈɒ k s ɪ m ə t l i
+approximation	ə p ɹ ˈɒ k s ɪ m ˌeɪ ʃ ə n
+arbitrary	ˈɑː b ɪ t ɹ ə ɹ i
+arc	ˈɑː k
+archaeology	ˌɑː k ɪ ˈɒ l ə dʒ i
+architect	ˈɑː k ɪ t ˌɛ k t
+architectural	ˌɑː k ɪ t ˈɛ k tʃ ə ɹ ə l
+architecture	ˈɑː k ɪ t ˌɛ k tʃ ə
+archive	ˈɑː k ˌaɪ v
+area	ˈɛə ɹ ɪə
+argue	ˈɑː g j uː
+argument	ˈɑː g j ʊ m ə n t
+arise	ə ɹ ˈaɪ z
+arm	ˈɑː m
+army	ˈɑː m i
+around	ə ɹ ˈaʊ n d
+arrange	ə ɹ ˈeɪ n dʒ
+arrangement	ə ɹ ˈeɪ n dʒ m ə n t
+array	ə ɹ ˈeɪ
+arrest	ə ɹ ˈɛ s t
+arrival	ə ɹ ˈaɪ v ə l
+arrive	ə ɹ ˈaɪ v
+arrow	ˈæ ɹ əʊ
+art	ˈɑː t
+article	ˈɑː t ɪ k ə l
+articulate	ɑː t ˈɪ k j ʊ l ɪ t
+artifact	ˈɑː t ɪ f ˌæ k t
+artificial	ˌɑː t ɪ f ˈɪ ʃ ə l
+artist	ˈɑː t ɪ s t
+artistic	ˌɑː t ˈɪ s t ɪ k
+artwork	ˈɑː t w ˌɜː k
+as	ˈæ z
+ashamed	ə ʃ ˈeɪ m d
+aside	ə s ˈaɪ d
+ask	ˈɑː s k
+asleep	ə s l ˈiː p
+aspect	ˈæ s p ˌɛ k t
+assemble	ə s ˈɛ m b ə l
+assembly	ə s ˈɛ m b l i
+assert	ə s ˈɜː t
+assess	ə s ˈɛ s
+assessment	ə s ˈɛ s m ə n t
+asset	ˈæ s ˌɛ t
+assign	ə s ˈaɪ n
+assignment	ə s ˈaɪ n m ə n t
+assist	ə s ˈɪ s t
+assistance	ə s ˈɪ s t ə n s
+assistant	ə s ˈɪ s t ə n t
+associate	ə s ˈəʊ ʃ ɪ ˌeɪ t
+association	ə s ˌəʊ s ɪ ˈeɪ ʃ ə n
+assume	ə s j ˈuː m
+assumption	ə s ˈɐ m p ʃ ə n
+assurance	ə ʃ ˈʊə ɹ ə n s
+assure	ə ʃ ˈʊə
+at	ə t
+athlete	ˈæ θ l ˌiː t
+athletic	æ θ l ˈɛ t ɪ k
+atmosphere	ˈæ t m ə s f ˌɪə
+atom	ˈæ t ə m
+atomic	ə t ˈɒ m ɪ k
+attach	ə t ˈæ tʃ
+attachment	ə t ˈæ tʃ m ə n t
+attack	ə t ˈæ k
+attain	ə t ˈeɪ n
+attempt	ə t ˈɛ m p t
+attend	ə t ˈɛ n d
+attendance	ə t ˈɛ n d ə n s
+attention	ə t ˈɛ n ʃ ə n
+attitude	ˈæ t ɪ t j ˌuː d
+attorney	ə t ˈɜː n i
+attract	ə t ɹ ˈæ k t
+attraction	ə t ɹ ˈæ k ʃ ə n
+attractive	ə t ɹ ˈæ k t ɪ v
+attribute	ˈæ t ɹ ɪ b j ˌuː t
+auction	ˈɔː k ʃ ə n
+audience	ˈɔː d ɪə n s
+audio	ˈɔː d ɪ ˌəʊ
+audit	ˈɔː d ɪ t
+audition	ɔː d ˈɪ ʃ ə n
+auditor	ˈɔː d ɪ t ə
+auditorium	ˈɔː d ɪ t ˈɔː ɹ ɪə m
+aunt	ˈɑː n t
+authentic	ɔː θ ˈɛ n t ɪ k
+author	ˈɔː θ ə
+authority	ɔː θ ˈɒ ɹ ɪ t i
+authorization	ˌɔː θ ə ɹ aɪ z ˈeɪ ʃ ə n
+auto	ˈɔː t əʊ
+automatic	ˌɔː t ə m ˈæ t ɪ k
+automatically	ˌɔː t ə m ˈæ t ɪ k l i
+automobile	ˌɔː t ə m ə b ˈiː l
+automotive	ˌɔː t ə m ˈəʊ t ɪ v
+autonomy	ɔː t ˈɒ n ə m i
+autumn	ˈɔː t ə m
+availability	ə v ˌeɪ l ə b ˈɪ l ɪ t i
+available	ə v ˈeɪ l ə b ə l
+average	ˈæ v ɹ ɪ dʒ
+avoid	ə v ˈɔɪ d
+await	ə w ˈeɪ t
+award	ə w ˈɔː d
+aware	ə w ˈɛə
+awareness	ə w ˈɛə n ɪ s
+away	ə w ˈeɪ
+awful	ˈɔː f ə l
+axiom	ˈæ k s ɪə m
+axis	ˈæ k s ɪ s
+baby	b ˈeɪ b i
+back	b ˈæ k
+background	b ˈæ k g ɹ ˌaʊ n d
+backward	b ˈæ k w ə d
+bacteria	b æ k t ˈɪə ɹ ɪə
+bacterial	b æ k t ˈɪə ɹ ɪə l
+bad	b ˈæ d
+badge	b ˈæ dʒ
+badly	b ˈæ d l i
+bag	b ˈæ g
+bake	b ˈeɪ k
+baker	b ˈeɪ k ə
+balance	b ˈæ l ə n s
+balcony	b ˈæ l k ə n i
+ball	b ˈɔː l
+balloon	b ə l ˈuː n
+ban	b ˈæ n
+band	b ˈæ n d
+bang	b ˈæ ŋ
+bank	b ˈæ ŋ k
+banker	b ˈæ ŋ k ə
+bankruptcy	b ˈæ ŋ k ɹ ɐ p t s i
+banquet	b ˈæ ŋ k w ɪ t
+bar	b ˈɑː
+barbecue	b ˈɑː b ɪ k j ˌuː
+barely	b ˈɛə l i
+bargain	b ˈɑː g ɪ n
+barrel	b ˈæ ɹ ə l
+barrier	b ˈæ ɹ ɪə
+base	b ˈeɪ s
+baseball	b ˈeɪ s b ˌɔː l
+basement	b ˈeɪ s m ə n t
+basic	b ˈeɪ s ɪ k
+basically	b ˈeɪ s ɪ k l i
+basin	b ˈeɪ s ɪ n
+basis	b ˈeɪ s ɪ s
+basket	b ˈɑː s k ɪ t
+basketball	b ˈɑː s k ɪ t b ˌɔː l
+bat	b ˈæ t
+bath	b ˈɑː θ
+bathroom	b ˈɑː θ ɹ ˌuː m
+battery	b ˈæ t ə ɹ i
+battle	b ˈæ t ə l
+be	b ɪ
+beach	b ˈiː tʃ
+beam	b ˈiː m
+bean	b ˈiː n
+bear	b ˈɛə
+beat	b ˈiː t
+beautiful	b j ˈuː t ɪ f ə l
+beauty	b j ˈuː t i
+because	b ɪ k ˈɒ z
+become	b ɪ k ˈɐ m
+bed	b ˈɛ d
+bedroom	b ˈɛ d ɹ ˌuː m
+beer	b ˈɪə
+before	b ɪ f ˈɔː
+beforehand	b ɪ f ˈɔː h ˌæ n d
+begin	b ɪ g ˈɪ n
+beginner	b ɪ g ˈɪ n ə
+behalf	b ɪ h ˈɑː f
+behave	b ɪ h ˈeɪ v
+behavior	b ɪ h ˈeɪ v j ə
+behavioral	b ɪ h ˈeɪ v j ə ɹ ə l
+behind	b ɪ h ˈaɪ n d
+belief	b ɪ l ˈiː f
+believe	b ɪ l ˈiː v
+bell	b ˈɛ l
+belong	b ɪ l ˈɒ ŋ
+below	b ɪ l ˈəʊ
+belt	b ˈɛ l t
+bench	b ˈɛ n tʃ
+bend	b ˈɛ n d
+beneath	b ɪ n ˈiː θ
+beneficial	b ˌɛ n ɪ f ˈɪ ʃ ə l
+benefit	b ˈɛ n ɪ f ɪ t
+beside	b ɪ s ˈaɪ d
+besides	b ɪ s ˈaɪ d z
+bet	b ˈɛ t
+between	b ɪ t w ˈiː n
+beverage	b ˈɛ v ɹ ɪ dʒ
+beyond	b ɪ j ˈɒ n d
+bias	b ˈaɪ ə s
+bicycle	b ˈaɪ s ɪ k ə l
+bid	b ˈɪ d
+big	b ˈɪ g
+bike	b ˈaɪ k
+bilingual	b aɪ l ˈɪ ŋ g w ə l
+bill	b ˈɪ l
+bin	b ˈɪ n
+binary	b ˈaɪ n ə ɹ i
+bind	b ˈaɪ n d
+biodiversity	b ˌaɪ əʊ d aɪ v ˈɜː s ɪ t i
+biography	b aɪ ˈɒ g ɹ ə f i
+biological	b aɪ ə l ˈɒ dʒ ɪ k ə l
+biologist	b aɪ ˈɒ l ə dʒ ɪ s t
+biology	b aɪ ˈɒ l ə dʒ i
+bird	b ˈɜː d
+birth	b ˈɜː θ
+birthday	b ˈɜː θ d ˌeɪ
+bit	b ˈɪ t
+bite	b ˈaɪ t
+bizarre	b ɪ z ˈɑː
+black	b l ˈæ k
+blame	b l ˈeɪ m
+blank	b l ˈæ ŋ k
+blanket	b l ˈæ ŋ k ɪ t
+bleed	b l ˈiː d
+bless	b l ˈɛ s
+blind	b l ˈaɪ n d
+block	b l ˈɒ k
+blog	b l ˈɒ g
+blood	b l ˈɐ d
+bloody	b l ˈɐ d i
+blow	b l ˈəʊ
+blue	b l ˈuː
+board	b ˈɔː d
+boat	b ˈəʊ t
+bodily	b ˈɒ d ɪ l i
+body	b ˈɒ d i
+bomb	b ˈɒ m
+bond	b ˈɒ n d
+bone	b ˈəʊ n
+bonus	b ˈəʊ n ə s
+book	b ˈʊ k
+booklet	b ˈʊ k l ɪ t
+bookstore	b ˈʊ k s t ˌɔː
+boom	b ˈuː m
+boost	b ˈuː s t
+boot	b ˈuː t
+booth	b ˈuː θ
+border	b ˈɔː d ə
+bore	b ˈɔː
+borrow	b ˈɒ ɹ ˌəʊ
+boss	b ˈɒ s
+both	b ˈəʊ θ
+bother	b ˈɒ ð ə
+bottle	b ˈɒ t ə l
+bottom	b ˈɒ t ə m
+bound	b ˈaʊ n d
+boundary	b ˈaʊ n d ɹ i
+bowl	b ˈəʊ l
+box	b ˈɒ k s
+boy	b ˈɔɪ
+bracket	b ɹ ˈæ k ɪ t
+brain	b ɹ ˈeɪ n
+brake	b ɹ ˈeɪ k
+branch	b ɹ ˈɑː n tʃ
+brand	b ɹ ˈæ n d
+bread	b ɹ ˈɛ d
+break	b ɹ ˈeɪ k
+breakdown	b ɹ ˈeɪ k d ˌaʊ n
+breakfast	b ɹ ˈɛ k f ə s t
+breast	b ɹ ˈɛ s t
+breath	b ɹ ˈɛ θ
+breathe	b ɹ ˈiː ð
+breed	b ɹ ˈiː d
+bridge	b ɹ ˈɪ dʒ
+brief	b ɹ ˈiː f
+briefly	b ɹ ˈiː f l i
+bright	b ɹ ˈaɪ t
+brilliant	b ɹ ˈɪ l j ə n t
+bring	b ɹ ˈɪ ŋ
+broad	b ɹ ˈɔː d
+broadcast	b ɹ ˈɔː d k ˌɑː s t
+broadly	b ɹ ˈɔː d l i
+brochure	b ɹ ˈəʊ ʃ ə
+broker	b ɹ ˈəʊ k ə
+broom	b ɹ ˈuː m
+brother	b ɹ ˈɐ ð ə
+brown	b ɹ ˈaʊ n
+browse	b ɹ ˈaʊ z
+brush	b ɹ ˈɐ ʃ
+bubble	b ˈɐ b ə l
+bucket	b ˈɐ k ɪ t
+budget	b ˈɐ dʒ ɪ t
+buffet	b ˈɐ f ɪ t
+bug	b ˈɐ g
+build	b ˈɪ l d
+bulb	b ˈɐ l b
+bulk	b ˈɐ l k
+bullet	b ˈʊ l ɪ t
+bulletin	b ˈʊ l ɪ t ɪ n
+bunch	b ˈɐ n tʃ
+bundle	b ˈɐ n d ə l
+burden	b ˈɜː d ə n
+burn	b ˈɜː n
+burst	b ˈɜː s t
+bury	b ˈɛ ɹ i
+bus	b ˈɐ s
+business	b ˈɪ z n ɪ s
+businessman	b ˈɪ z n ɪ s m ˌæ n
+busy	b ˈɪ z i
+but	b ˈɐ t
+butter	b ˈɐ t ə
+button	b ˈɐ t ə n
+buy	b ˈaɪ
+buyer	b ˈaɪ ə
+by	b ˈaɪ
+bye	b ˈaɪ
+cab	k ˈæ b
+cabin	k ˈæ b ɪ n
+cabinet	k ˈæ b ɪ n ɪ t
+cable	k ˈeɪ b ə l
+cage	k ˈeɪ dʒ
+cake	k ˈeɪ k
+calcium	k ˈæ l s ɪə m
+calculate	k ˈæ l k j ʊ l ˌeɪ t
+calculation	k ˌæ l k j ʊ l ˈeɪ ʃ ə n
+calculator	k ˈæ l k j ʊ l ˌeɪ t ə
+calculus	k ˈæ l k j ʊ l ə s
+calendar	k ˈæ l ɪ n d ə
+call	k ˈɔː l
+calm	k ˈɑː m
+camera	k ˈæ m ɹ ə
+camp	k ˈæ m p
+campaign	k æ m p ˈeɪ n
+campus	k ˈæ m p ə s
+can	k ə n
+cancel	k ˈæ n s ə l
+cancellation	k ˌæ n s ə l ˈeɪ ʃ ə n
+cancer	k ˈæ n s ə
+candidate	k ˈæ n d ɪ d ɪ t
+candy	k ˈæ n d i
+cap	k ˈæ p
+capability	k ˌeɪ p ə b ˈɪ l ɪ t i
+capable	k ˈeɪ p ə b ə l
+capacity	k ə p ˈæ s ɪ t i
+capillary	k ə p ˈɪ l ə ɹ i
+capital	k ˈæ p ɪ t ə l
+capitalism	k ˈæ p ɪ t ə l ˌɪ z ə m
+capitalist	k ˈæ p ɪ t ə l ɪ s t
+captain	k ˈæ p t ɪ n
+capture	k ˈæ p tʃ ə
+car	k ˈɑː
+carbon	k ˈɑː b ə n
+card	k ˈɑː d
+care	k ˈɛə
+career	k ə ɹ ˈɪə
+careful	k ˈɛə f ə l
+carefully	k ˈɛə f ə l i
+cargo	k ˈɑː g ˌəʊ
+carpet	k ˈɑː p ɪ t
+carrier	k ˈæ ɹ ɪə
+carry	k ˈæ ɹ i
+cart	k ˈɑː t
+carton	k ˈɑː t ə n
+cartridge	k ˈɑː t ɹ ɪ dʒ
+case	k ˈeɪ s
+cash	k ˈæ ʃ
+cast	k ˈɑː s t
+castle	k ˈɑː s ə l
+casual	k ˈæ ʒ ʊə l
+cat	k ˈæ t
+catalog	k ˈæ t ə l ˌɒ g
+catch	k ˈæ tʃ
+category	k ˈæ t ɪ g ə ɹ i
+cater	k ˈeɪ t ə
+cattle	k ˈæ t ə l
+cause	k ˈɔː z
+caution	k ˈɔː ʃ ə n
+cautious	k ˈɔː ʃ ə s
+ceiling	s ˈiː l ɪ ŋ
+celebrate	s ˈɛ l ə b ɹ ˌeɪ t
+celebration	s ˌɛ l ə b ɹ ˈeɪ ʃ ə n
+celebrity	s ə l ˈɛ b ɹ ɪ t i
+cell	s ˈɛ l
+censor	s ˈɛ n s ə
+cent	s ˈɛ n t
+center	s ˈɛ n t ə
+central	s ˈɛ n t ɹ ə l
+century	s ˈɛ n tʃ ə ɹ i
+ceremony	s ˈɛ ɹ ɪ m ə n i
+certain	s ˈɜː t ə n
+certainly	s ˈɜː t ə n l i
+certificate	s ə t ˈɪ f ɪ k ɪ t
+certification	s ˌɜː t ɪ f ɪ k ˈeɪ ʃ ə n
+chain	tʃ ˈeɪ n
+chair	tʃ ˈɛə
+chairman	tʃ ˈɛə m ə n
+challenge	tʃ ˈæ l ɪ n dʒ
+chamber	tʃ ˈeɪ m b ə
+champion	tʃ ˈæ m p ɪə n
+championship	tʃ ˈæ m p ɪə n ʃ ˌɪ p
+chance	tʃ ˈɑː n s
+change	tʃ ˈeɪ n dʒ
+channel	tʃ ˈæ n ə l
+chapter	tʃ ˈæ p t ə
+character	k ˈæ ɹ ɪ k t ə
+characteristic	k ˌæ ɹ ɪ k t ə ɹ ˈɪ s t ɪ k
+characterization	k ˌæ ɹ æ k t ə ɹ aɪ z ˈeɪ ʃ ə n
+characterize	k ˈæ ɹ ɪ k t ə ɹ ˌaɪ z
+charge	tʃ ˈɑː dʒ
+charitable	tʃ ˈæ ɹ ɪ t ə b ə l
+charity	tʃ ˈæ ɹ ɪ t i
+charm	tʃ ˈɑː m
+chart	tʃ ˈɑː t
+chase	tʃ ˈeɪ s
+chat	tʃ ˈæ t
+cheap	tʃ ˈiː p
+cheat	tʃ ˈiː t
+check	tʃ ˈɛ k
+checkout	tʃ ˈɛ k ˌaʊ t
+cheek	tʃ ˈiː k
+cheer	tʃ ˈɪə
+cheese	tʃ ˈiː z
+chef	ʃ ˈɛ f
+chemical	k ˈɛ m ɪ k ə l
+chemistry	k ˈɛ m ɪ s t ɹ i
+chemotherapy	k ˌiː m əʊ θ ˈɛ ɹ ə p i
+chess	tʃ ˈɛ s
+chest	tʃ ˈɛ s t
+chicken	tʃ ˈɪ k ə n
+chief	tʃ ˈiː f
+child	tʃ ˈaɪ l d
+childhood	tʃ ˈaɪ l d h ˌʊ d
+chilly	tʃ ˈɪ l i
+chip	tʃ ˈɪ p
+chloride	k l ˈɔː ɹ aɪ d
+chocolate	tʃ ˈɒ k ə l ə t
+choice	tʃ ˈɔɪ s
+choose	tʃ ˈuː z
+chromosome	k ɹ ˈəʊ m ə s ˌəʊ m
+chronic	k ɹ ˈɒ n ɪ k
+chunk	tʃ ˈɐ ŋ k
+church	tʃ ˈɜː tʃ
+cigarette	s ˌɪ g ə ɹ ˈɛ t
+cinema	s ˈɪ n ə m ə
+circle	s ˈɜː k ə l
+circuit	s ˈɜː k ɪ t
+circulate	s ˈɜː k j ʊ l ˌeɪ t
+circulation	s ˌɜː k j ʊ l ˈeɪ ʃ ə n
+circumstance	s ˈɜː k ə m s t ˌɑː n s
+circus	s ˈɜː k ə s
+cite	s ˈaɪ t
+citizen	s ˈɪ t ɪ z ə n
+city	s ˈɪ t i
+civil	s ˈɪ v ə l
+civilian	s ɪ v ˈɪ l j ə n
+civilization	s ˌɪ v ɪ l aɪ z ˈeɪ ʃ ə n
+claim	k l ˈeɪ m
+clap	k l ˈæ p
+clarify	k l ˈæ ɹ ɪ f ˌaɪ
+class	k l ˈɑː s
+classic	k l ˈæ s ɪ k
+classical	k l ˈæ s ɪ k ə l
+classification	k l ˌæ s ɪ f ɪ k ˈeɪ ʃ ə n
+classify	k l ˈæ s ɪ f ˌaɪ
+classroom	k l ˈɑː s ɹ ˌuː m
+clause	k l ˈɔː z
+clay	k l ˈeɪ
+clean	k l ˈiː n
+cleaner	k l ˈiː n ə
+clear	k l ˈɪə
+clearly	k l ˈɪə l i
+clerk	k l ˈɑː k
+clever	k l ˈɛ v ə
+click	k l ˈɪ k
+client	k l ˈaɪ ə n t
+climate	k l ˈaɪ m ɪ t
+climb	k l ˈaɪ m
+clinic	k l ˈɪ n ɪ k
+clinical	k l ˈɪ n ɪ k ə l
+clip	k l ˈɪ p
+clock	k l ˈɒ k
+clone	k l ˈəʊ n
+close	k l ˈəʊ s
+closely	k l ˈəʊ s l i
+closet	k l ˈɒ z ɪ t
+closure	k l ˈəʊ ʒ ə
+cloth	k l ˈɒ θ
+clothes	k l ˈəʊ z
+clothing	k l ˈəʊ ð ɪ ŋ
+cloud	k l ˈaʊ d
+cloudy	k l ˈaʊ d i
+club	k l ˈɐ b
+clue	k l ˈuː
+cluster	k l ˈɐ s t ə
+coach	k ˈəʊ tʃ
+coal	k ˈəʊ l
+coast	k ˈəʊ s t
+coat	k ˈəʊ t
+code	k ˈəʊ d
+coefficient	k ˌəʊ ɪ f ˈɪ ʃ ə n t
+coffee	k ˈɒ f i
+cognitive	k ˈɒ g n ɪ t ɪ v
+coherent	k əʊ h ˈɪə ɹ ə n t
+coin	k ˈɔɪ n
+cold	k ˈəʊ l d
+collaboration	k ə l ˌæ b ə ɹ ˈeɪ ʃ ə n
+collapse	k ə l ˈæ p s
+colleague	k ˈɒ l iː g
+collect	k ə l ˈɛ k t
+collection	k ə l ˈɛ k ʃ ə n
+collective	k ə l ˈɛ k t ɪ v
+collector	k ə l ˈɛ k t ə
+college	k ˈɒ l ɪ dʒ
+colonial	k ə l ˈəʊ n ɪə l
+colony	k ˈɒ l ə n i
+color	k ˈɐ l ə
+column	k ˈɒ l ə m
+comb	k ˈəʊ m
+combination	k ˌɒ m b ɪ n ˈeɪ ʃ ə n
+combine	k ˈɒ m b aɪ n
+come	k ˈɐ m
+comedy	k ˈɒ m ə d i
+comfort	k ˈɐ m f ə t
+comfortable	k ˈɐ m f t ə b ə l
+comfortably	k ˈɐ m f t ə b l i
+comma	k ˈɒ m ə
+command	k ə m ˈɑː n d
+comment	k ˈɒ m ɛ n t
+commentary	k ˈɒ m ə n t ə ɹ i
+commerce	k ˈɒ m ɜː s
+commercial	k ə m ˈɜː ʃ ə l
+commission	k ə m ˈɪ ʃ ə n
+commit	k ə m ˈɪ t
+commitment	k ə m ˈɪ t m ə n t
+committee	k ə m ˈɪ t i
+commodity	k ə m ˈɒ d ɪ t i
+common	k ˈɒ m ə n
+commonly	k ˈɒ m ə n l i
+communicate	k ə m j ˈuː n ɪ k ˌeɪ t
+communication	k ə m j ˌuː n ɪ k ˈeɪ ʃ ə n
+communicative	k ə m j ˈuː n ɪ k ə t ɪ v
+communist	k ˈɒ m j ʊ n ɪ s t
+community	k ə m j ˈuː n ɪ t i
+compact	k ˈɒ m p æ k t
+company	k ˈɐ m p ə n i
+comparable	k ˈɒ m p ə ɹ ə b ə l
+comparative	k ə m p ˈæ ɹ ə t ɪ v
+compare	k ə m p ˈɛə
+comparison	k ə m p ˈæ ɹ ɪ s ə n
+compatible	k ə m p ˈæ t ɪ b ə l
+compensate	k ˈɒ m p ə n s ˌeɪ t
+compensation	k ˌɒ m p ə n s ˈeɪ ʃ ə n
+compete	k ə m p ˈiː t
+competence	k ˈɒ m p ɪ t ə n s
+competent	k ˈɒ m p ɪ t ə n t
+competition	k ˌɒ m p ɪ t ˈɪ ʃ ə n
+competitive	k ə m p ˈɛ t ɪ t ɪ v
+competitor	k ə m p ˈɛ t ɪ t ə
+compile	k ə m p ˈaɪ l
+complain	k ə m p l ˈeɪ n
+complaint	k ə m p l ˈeɪ n t
+complement	k ˈɒ m p l ɪ m ə n t
+complete	k ə m p l ˈiː t
+completely	k ə m p l ˈiː t l i
+completion	k ə m p l ˈiː ʃ ə n
+complex	k ə m p l ˈɛ k s
+complexity	k ə m p l ˈɛ k s ɪ t i
+compliance	k ə m p l ˈaɪ ə n s
+complication	k ˌɒ m p l ɪ k ˈeɪ ʃ ə n
+compliment	k ˈɒ m p l ɪ m ə n t
+complimentary	k ˌɒ m p l ɪ m ˈɛ n t ə ɹ i
+comply	k ə m p l ˈaɪ
+component	k ə m p ˈəʊ n ə n t
+compose	k ə m p ˈəʊ z
+composer	k ə m p ˈəʊ z ə
+composite	k ˈɒ m p ə z ɪ t
+composition	k ˌɒ m p ə z ˈɪ ʃ ə n
+compound	k ˈɒ m p aʊ n d
+comprehension	k ˌɒ m p ɹ ɪ h ˈɛ n ʃ ə n
+comprehensive	k ˌɒ m p ɹ ɪ h ˈɛ n s ɪ v
+comprise	k ə m p ɹ ˈaɪ z
+compromise	k ˈɒ m p ɹ ə m ˌaɪ z
+computation	k ˌɒ m p j ʊ t ˈeɪ ʃ ə n
+compute	k ə m p j ˈuː t
+computer	k ə m p j ˈuː t ə
+conceive	k ə n s ˈiː v
+concentrate	k ˈɒ n s ə n t ɹ ˌeɪ t
+concentration	k ˌɒ n s ə n t ɹ ˈeɪ ʃ ə n
+concept	k ˈɒ n s ɛ p t
+conception	k ə n s ˈɛ p ʃ ə n
+conceptual	k ə n s ˈɛ p tʃ ʊə l
+concern	k ə n s ˈɜː n
+concert	k ˈɒ n s ə t
+conclude	k ə n k l ˈuː d
+conclusion	k ə n k l ˈuː ʒ ə n
+concrete	k ə ŋ k ɹ ˈiː t
+condition	k ə n d ˈɪ ʃ ə n
+conditional	k ə n d ˈɪ ʃ ə n ə l
+conduct	k ə n d ˈɐ k t
+conduction	k ə n d ˈɐ k ʃ ə n
+cone	k ˈəʊ n
+conference	k ˈɒ n f ɹ ə n s
+confidence	k ˈɒ n f ɪ d ə n s
+confident	k ˈɒ n f ɪ d ə n t
+confidential	k ˌɒ n f ɪ d ˈɛ n ʃ ə l
+configuration	k ə n f ˌɪ g j ʊ ɹ ˈeɪ ʃ ə n
+confine	k ə n f ˈaɪ n
+confirm	k ə n f ˈɜː m
+confirmation	k ˌɒ n f ə m ˈeɪ ʃ ə n
+conflict	k ˈɒ n f l ɪ k t
+conform	k ə n f ˈɔː m
+confound	k ə n f ˈaʊ n d
+confuse	k ə n f j ˈuː z
+confusion	k ə n f j ˈuː ʒ ə n
+connect	k ə n ˈɛ k t
+connection	k ə n ˈɛ k ʃ ə n
+connector	k ə n ˈɛ k t ə
+connotation	k ˌɒ n ə t ˈeɪ ʃ ə n
+conscious	k ˈɒ n ʃ ə s
+consciousness	k ˈɒ n ʃ ə s n ɪ s
+consecutive	k ə n s ˈɛ k j ʊ t ɪ v
+consensus	k ə n s ˈɛ n s ə s
+consent	k ə n s ˈɛ n t
+consequence	k ˈɒ n s ɪ k w ə n s
+consequently	k ˈɒ n s ɪ k w ə n t l i
+conservation	k ˌɒ n s ə v ˈeɪ ʃ ə n
+conservative	k ə n s ˈɜː v ə t ɪ v
+conserve	k ə n s ˈɜː v
+consider	k ə n s ˈɪ d ə
+considerable	k ə n s ˈɪ d ə ɹ ə b ə l
+considerably	k ə n s ˈɪ d ə ɹ ə b l i
+consideration	k ə n s ˌɪ d ə ɹ ˈeɪ ʃ ə n
+consist	k ə n s ˈɪ s t
+consistent	k ə n s ˈɪ s t ə n t
+consistently	k ə n s ˈɪ s t ə n t l i
+consonant	k ˈɒ n s ə n ə n t
+constant	k ˈɒ n s t ə n t
+constantly	k ˈɒ n s t ə n t l i
+constitute	k ˈɒ n s t ɪ t j ˌuː t
+constitution	k ˌɒ n s t ɪ t j ˈuː ʃ ə n
+constrain	k ə n s t ɹ ˈeɪ n
+constraint	k ə n s t ɹ ˈeɪ n t
+construct	k ˈɒ n s t ɹ ɐ k t
+construction	k ə n s t ɹ ˈɐ k ʃ ə n
+consult	k ə n s ˈɐ l t
+consultant	k ə n s ˈɐ l t ə n t
+consultation	k ˌɒ n s ə l t ˈeɪ ʃ ə n
+consume	k ə n s j ˈuː m
+consumer	k ə n s j ˈuː m ə
+consumption	k ə n s ˈɐ m ʃ ə n
+contact	k ə n t ˈæ k t
+contain	k ə n t ˈeɪ n
+container	k ə n t ˈeɪ n ə
+contemporary	k ə n t ˈɛ m p ə ɹ ə ɹ i
+content	k ə n t ˈɛ n t
+contest	k ˈɒ n t ɛ s t
+context	k ˈɒ n t ɛ k s t
+continent	k ˈɒ n t ɪ n ə n t
+continental	k ˌɒ n t ɪ n ˈɛ n t ə l
+continue	k ə n t ˈɪ n j uː
+continuity	k ˌɒ n t ɪ n j ˈuː ɪ t i
+continuous	k ə n t ˈɪ n j uː ə s
+contour	k ˈɒ n t ʊə
+contract	k ə n t ɹ ˈæ k t
+contractor	k ˈɒ n t ɹ ˌæ k t ə
+contradict	k ˌɒ n t ɹ ə d ˈɪ k t
+contradiction	k ˌɒ n t ɹ ə d ˈɪ k ʃ ə n
+contradictory	k ˌɒ n t ɹ ə d ˈɪ k t ə ɹ i
+contrary	k ˈɒ n t ɹ ə ɹ i
+contrast	k ə n t ɹ ˈɑː s t
+contribute	k ə n t ɹ ˈɪ b j uː t
+contribution	k ˌɒ n t ɹ ɪ b j ˈuː ʃ ə n
+control	k ə n t ɹ ˈəʊ l
+controversial	k ˌɒ n t ɹ ə v ˈɜː ʃ ə l
+controversy	k ˈɒ n t ɹ ə v ˌɜː s i
+convenience	k ə n v ˈiː n ɪə n s
+convenient	k ə n v ˈiː n ɪə n t
+convention	k ə n v ˈɛ n ʃ ə n
+conventional	k ə n v ˈɛ n ʃ ə n ə l
+converge	k ə n v ˈɜː dʒ
+convergence	k ə n v ˈɜː dʒ ə n s
+conversation	k ˌɒ n v ə s ˈeɪ ʃ ə n
+convert	k ˈɒ n v ɜː t
+convey	k ə n v ˈeɪ
+convince	k ə n v ˈɪ n s
+cook	k ˈʊ k
+cookbook	k ˈʊ k b ˌʊ k
+cookie	k ˈʊ k i
+cool	k ˈuː l
+cooler	k ˈuː l ə
+cooperate	k əʊ ˈɒ p ə ɹ ˌeɪ t
+cooperation	k əʊ ˌɒ p ə ɹ ˈeɪ ʃ ə n
+coordinate	k əʊ ˈɔː d ɪ n ˌeɪ t
+coordination	k əʊ ˌɔː d ɪ n ˈeɪ ʃ ə n
+coordinator	k əʊ ˈɔː d ɪ n ˌeɪ t ə
+cope	k ˈəʊ p
+copier	k ˈɒ p ɪə
+copy	k ˈɒ p i
+copyright	k ˈɒ p iː ɹ ˌaɪ t
+cord	k ˈɔː d
+cordless	k ˈɔː d l ɪ s
+core	k ˈɔː
+corner	k ˈɔː n ə
+coronary	k ˈɒ ɹ ə n ə ɹ i
+corporate	k ˈɔː p ɹ ɪ t
+corporation	k ˌɔː p ə ɹ ˈeɪ ʃ ə n
+corpus	k ˈɔː p ə s
+correct	k ə ɹ ˈɛ k t
+correction	k ə ɹ ˈɛ k ʃ ə n
+correctly	k ə ɹ ˈɛ k t l i
+correlate	k ˈɒ ɹ ə l ˌeɪ t
+correlation	k ˌɒ ɹ ə l ˈeɪ ʃ ə n
+correspond	k ˌɒ ɹ ɪ s p ˈɒ n d
+correspondence	k ˌɒ ɹ ɪ s p ˈɒ n d ə n s
+corruption	k ə ɹ ˈɐ p ʃ ə n
+cortex	k ˈɔː t ɛ k s
+cosmetic	k ɒ z m ˈɛ t ɪ k
+cost	k ˈɒ s t
+costly	k ˈɒ s t l i
+costume	k ˈɒ s t j uː m
+cough	k ˈɒ f
+could	k ˈʊ d
+council	k ˈaʊ n s ə l
+counsel	k ˈaʊ n s ə l
+count	k ˈaʊ n t
+counter	k ˈaʊ n t ə
+country	k ˈɐ n t ɹ i
+countryside	k ˈɐ n t ɹ ɪ s ˌaɪ d
+county	k ˈaʊ n t i
+couple	k ˈɐ p ə l
+coupon	k ˈuː p ɒ n
+courier	k ˈʊ ɹ ɪə
+course	k ˈɔː s
+court	k ˈɔː t
+courtesy	k ˈɜː t ɪ s i
+cousin	k ˈɐ z ə n
+cover	k ˈɐ v ə
+coverage	k ˈɐ v ɹ ɪ dʒ
+cow	k ˈaʊ
+crack	k ɹ ˈæ k
+craft	k ɹ ˈɑː f t
+crane	k ɹ ˈeɪ n
+crash	k ɹ ˈæ ʃ
+crazy	k ɹ ˈeɪ z i
+cream	k ɹ ˈiː m
+create	k ɹ iː ˈeɪ t
+creation	k ɹ iː ˈeɪ ʃ ə n
+creative	k ɹ iː ˈeɪ t ɪ v
+creativity	k ɹ ˌiː eɪ t ˈɪ v ɪ t i
+creature	k ɹ ˈiː tʃ ə
+credibility	k ɹ ˌɛ d ɪ b ˈɪ l ɪ t i
+credit	k ɹ ˈɛ d ɪ t
+crew	k ɹ ˈuː
+crime	k ɹ ˈaɪ m
+criminal	k ɹ ˈɪ m ɪ n ə l
+crisis	k ɹ ˈaɪ s ɪ s
+criteria	k ɹ aɪ t ˈɪə ɹ ɪə
+critic	k ɹ ˈɪ t ɪ k
+critical	k ɹ ˈɪ t ɪ k ə l
+critically	k ɹ ˈɪ t ɪ k ə l i
+criticism	k ɹ ˈɪ t ɪ s ˌɪ z ə m
+criticize	k ɹ ˈɪ t ɪ s ˌaɪ z
+critique	k ɹ ɪ t ˈiː k
+crop	k ɹ ˈɒ p
+cross	k ɹ ˈɒ s
+crowd	k ɹ ˈaʊ d
+crucial	k ɹ ˈuː ʃ ə l
+crude	k ɹ ˈuː d
+cruise	k ɹ ˈuː z
+cry	k ɹ ˈaɪ
+crystal	k ɹ ˈɪ s t ə l
+cue	k j ˈuː
+cultural	k ˈɐ l tʃ ə ɹ ə l
+culture	k ˈɐ l tʃ ə
+cumulative	k j ˈuː m j ʊ l ə t ɪ v
+cup	k ˈɐ p
+cure	k j ˈʊə
+curious	k j ˈʊə ɹ ɪə s
+currency	k ˈɐ ɹ ə n s i
+current	k ˈɐ ɹ ə n t
+currently	k ˈɐ ɹ ə n t l i
+curriculum	k ə ɹ ˈɪ k j ʊ l ə m
+curtain	k ˈɜː t ə n
+curve	k ˈɜː v
+cushion	k ˈʊ ʃ ə n
+custom	k ˈɐ s t ə m
+customer	k ˈɐ s t ə m ə
+customize	k ˈɐ s t ə m ˌaɪ z
+cut	k ˈɐ t
+cycle	s ˈaɪ k ə l
+cyclic	s ˈaɪ k l ɪ k
+cylinder	s ˈɪ l ɪ n d ə
+dad	d ˈæ d
+daily	d ˈeɪ l i
+damage	d ˈæ m ɪ dʒ
+damn	d ˈæ m
+damp	d ˈæ m p
+dance	d ˈɑː n s
+danger	d ˈeɪ n dʒ ə
+dangerous	d ˈeɪ n dʒ ə ɹ ə s
+dare	d ˈɛə
+dark	d ˈɑː k
+darkness	d ˈɑː k n ɪ s
+data	d ˈeɪ t ə
+database	d ˈeɪ t ə b ˌeɪ s
+date	d ˈeɪ t
+daughter	d ˈɔː t ə
+day	d ˈeɪ
+dead	d ˈɛ d
+deadline	d ˈɛ d l ˌaɪ n
+deal	d ˈiː l
+dealer	d ˈiː l ə
+dear	d ˈɪə
+death	d ˈɛ θ
+debate	d ɪ b ˈeɪ t
+debit	d ˈɛ b ɪ t
+debt	d ˈɛ t
+decade	d ˈɛ k eɪ d
+decay	d ɪ k ˈeɪ
+deceive	d ɪ s ˈiː v
+decide	d ɪ s ˈaɪ d
+decision	d ɪ s ˈɪ ʒ ə n
+deck	d ˈɛ k
+declare	d ɪ k l ˈɛə
+decline	d ɪ k l ˈaɪ n
+decorate	d ˈɛ k ə ɹ ˌeɪ t
+decoration	d ˌɛ k ə ɹ ˈeɪ ʃ ə n
+decrease	d ˈiː k ɹ ˌiː s
+dedicate	d ˈɛ d ɪ k eɪ t
+deduct	d ɪ d ˈɐ k t
+deep	d ˈiː p
+deeply	d ˈiː p l i
+defeat	d ɪ f ˈiː t
+defect	d ˈiː f ɛ k t
+defective	d ɪ f ˈɛ k t ɪ v
+defend	d ɪ f ˈɛ n d
+defense	d ɪ f ˈɛ n s
+deficiency	d ɪ f ˈɪ ʃ ə n s i
+deficit	d ˈɛ f ɪ s ɪ t
+define	d ɪ f ˈaɪ n
+definite	d ˈɛ f ɪ n ɪ t
+definitely	d ˈɛ f ɪ n ɪ t l i
+definition	d ˌɛ f ɪ n ˈɪ ʃ ə n
+deflection	ɹ ɪ f l ˈɛ k ʃ ə n
+degrade	d ɪ g ɹ ˈeɪ d
+degree	d ɪ g ɹ ˈiː
+delay	d ɪ l ˈeɪ
+delegate	d ˈɛ l ɪ g ɪ t
+delete	d ɪ l ˈiː t
+deliberately	d ɪ l ˈɪ b ɹ ɪ t l i
+delicate	d ˈɛ l ɪ k ɪ t
+delicious	d ɪ l ˈɪ ʃ ə s
+delight	d ɪ l ˈaɪ t
+deliver	d ɪ l ˈɪ v ə
+delivery	d ɪ l ˈɪ v ə ɹ i
+delta	d ˈɛ l t ə
+deluxe	d ɪ l ˈɐ k s
+demand	d ɪ m ˈɑː n d
+democracy	d ɪ m ˈɒ k ɹ ə s i
+democratic	d ˌɛ m ə k ɹ ˈæ t ɪ k
+demolish	d ɪ m ˈɒ l ɪ ʃ
+demonstrate	d ˈɛ m ə n s t ɹ ˌeɪ t
+demonstration	d ˌɛ m ə n s t ɹ ˈeɪ ʃ ə n
+demonstrator	d ˈɛ m ə n s t ɹ ˌeɪ t ə
+denominator	d ɪ n ˈɒ m ɪ n ˌeɪ t ə
+denote	d ɪ n ˈəʊ t
+dense	d ˈɛ n s
+density	d ˈɛ n s ɪ t i
+dental	d ˈɛ n t ə l
+dentist	d ˈɛ n t ɪ s t
+deny	d ɪ n ˈaɪ
+depart	d ɪ p ˈɑː t
+department	d ɪ p ˈɑː t m ə n t
+departmental	d ˌiː p ɑː t m ˈɛ n t ə l
+departure	d ɪ p ˈɑː tʃ ə
+depend	d ɪ p ˈɛ n d
+dependence	d ɪ p ˈɛ n d ə n s
+dependent	d ɪ p ˈɛ n d ə n t
+depict	d ɪ p ˈɪ k t
+deposit	d ɪ p ˈɒ z ɪ t
+depression	d ɪ p ɹ ˈɛ ʃ ə n
+depth	d ˈɛ p θ
+derivative	d ə ɹ ˈɪ v ə t ɪ v
+derive	d ə ɹ ˈaɪ v
+descendent	d ɪ s ˈɛ n d ə n t
+describe	d ɪ s k ɹ ˈaɪ b
+description	d ɪ s k ɹ ˈɪ p ʃ ə n
+desert	d ɪ z ˈɜː t
+deserve	d ɪ z ˈɜː v
+design	d ɪ z ˈaɪ n
+designate	d ˈɛ z ɪ g n ˌeɪ t
+designer	d ɪ z ˈaɪ n ə
+desirable	d ɪ z ˈaɪ ə ɹ ə b ə l
+desire	d ɪ z ˈaɪ ə
+desk	d ˈɛ s k
+desktop	d ˈɛ s k t ˌɒ p
+desperate	d ˈɛ s p ɹ ɪ t
+despite	d ɪ s p ˈaɪ t
+dessert	d ɪ z ˈɜː t
+destination	d ˌɛ s t ɪ n ˈeɪ ʃ ə n
+destroy	d ɪ s t ɹ ˈɔɪ
+destruction	d ɪ s t ɹ ˈɐ k ʃ ə n
+detach	d ɪ t ˈæ tʃ
+detail	d ˈiː t eɪ l
+detect	d ɪ t ˈɛ k t
+detection	d ɪ t ˈɛ k ʃ ə n
+deteriorate	d ɪ t ˈɪə ɹ ɪə ɹ ˌeɪ t
+determination	d ɪ t ˌɜː m ɪ n ˈeɪ ʃ ə n
+determine	d ɪ t ˈɜː m ɪ n
+develop	d ɪ v ˈɛ l ə p
+developer	d ɪ v ˈɛ l ə p ə
+development	d ɪ v ˈɛ l ə p m ə n t
+developmental	d ɪ v ˌɛ l ə p m ˈɛ n t ə l
+deviation	d ˌiː v ɪ ˈeɪ ʃ ə n
+device	d ɪ v ˈaɪ s
+devote	d ɪ v ˈəʊ t
+diagnose	d ˈaɪ ə g n ˌəʊ z
+diagnosis	d ˌaɪ ə g n ˈəʊ s ɪ s
+diagnostic	d ˌaɪ ə g n ˈɒ s t ɪ k
+diagram	d ˈaɪ ə g ɹ ˌæ m
+dial	d ˈaɪ l
+dialect	d ˈaɪ ə l ɛ k t
+dialog	d ˈaɪ ə l ɒ g
+diameter	d aɪ ˈæ m ɪ t ə
+diamond	d ˈaɪ ə m ə n d
+diary	d ˈaɪ ə ɹ i
+dictate	d ɪ k t ˈeɪ t
+dictionary	d ˈɪ k ʃ ə n ə ɹ i
+die	d ˈaɪ
+diet	d ˈaɪ ə t
+differ	d ˈɪ f ə
+difference	d ˈɪ f ɹ ə n s
+different	d ˈɪ f ɹ ə n t
+differential	d ˌɪ f ə ɹ ˈɛ n ʃ ə l
+differentiate	d ˌɪ f ə ɹ ɛ n tʃ ɪ ˈeɪ t
+differentiation	d ˌɪ f ə ɹ ɛ n tʃ ɪ ˈeɪ ʃ ə n
+differently	d ˈɪ f ɹ ə n t l i
+difficult	d ˈɪ f ɪ k ə l t
+difficulty	d ˈɪ f ɪ k ə l t i
+diffusion	d ɪ f j ˈuː ʒ ə n
+dig	d ˈɪ g
+digital	d ˈɪ dʒ ɪ t ə l
+dilemma	d ɪ l ˈɛ m ə
+dilute	d aɪ l ˈuː t
+dimension	d aɪ m ˈɛ n ʃ ə n
+dimensional	d aɪ m ˈɛ n ʃ ə n ə l
+dine	d ˈaɪ n
+diner	d ˈaɪ n ə
+dinner	d ˈɪ n ə
+dioxide	d aɪ ˈɒ k s ˌaɪ d
+diploma	d ɪ p l ˈəʊ m ə
+direct	d aɪ ɹ ˈɛ k t
+direction	d aɪ ɹ ˈɛ k ʃ ə n
+directive	d aɪ ɹ ˈɛ k t ɪ v
+directly	d aɪ ɹ ˈɛ k t l i
+director	d aɪ ɹ ˈɛ k t ə
+directory	d aɪ ɹ ˈɛ k t ə ɹ i
+dirty	d ˈɜː t i
+disability	d ˌɪ s ə b ˈɪ l ɪ t i
+disable	d ɪ s ˈeɪ b ə l
+disadvantage	d ˌɪ s ə d v ˈɑː n t ɪ dʒ
+disagree	d ɪ s ə g ɹ ˈiː
+disagreement	d ɪ s ə g ɹ ˈiː m ə n t
+disappear	d ˌɪ s ə p ˈɪə
+disappointment	d ˌɪ s ə p ˈɔɪ n t m ə n t
+disaster	d ɪ z ˈɑː s t ə
+discard	d ɪ s k ˈɑː d
+discharge	d ˈɪ s tʃ ˌɑː dʒ
+discipline	d ˈɪ s ɪ p l ɪ n
+discount	d ˈɪ s k aʊ n t
+discourse	d ˈɪ s k ɔː s
+discover	d ɪ s k ˈɐ v ə
+discovery	d ɪ s k ˈɐ v ɹ i
+discrete	d ɪ s k ɹ ˈiː t
+discrimination	d ɪ s k ɹ ˌɪ m ɪ n ˈeɪ ʃ ə n
+discuss	d ɪ s k ˈɐ s
+discussion	d ɪ s k ˈɐ ʃ ə n
+disease	d ɪ z ˈiː z
+dish	d ˈɪ ʃ
+dishwasher	d ˈɪ ʃ w ˌɒ ʃ ə
+disk	d ˈɪ s k
+dislike	d ɪ s l ˈaɪ k
+dismiss	d ɪ s m ˈɪ s
+disorder	d ɪ s ˈɔː d ə
+dispatch	d ɪ s p ˈæ tʃ
+displacement	d ɪ s p l ˈeɪ s m ə n t
+display	d ɪ s p l ˈeɪ
+disposal	d ɪ s p ˈəʊ z ə l
+dispose	d ɪ s p ˈəʊ z
+dispute	d ɪ s p j ˈuː t
+disrupt	d ɪ s ɹ ˈɐ p t
+disruption	d ɪ s ɹ ˈɐ p ʃ ə n
+dissection	d aɪ s ˈɛ k ʃ ə n
+dissertation	d ɪ s ə t ˈeɪ ʃ ə n
+dissolve	d ɪ z ˈɒ l v
+distance	d ˈɪ s t ə n s
+distant	d ˈɪ s t ə n t
+distinct	d ɪ s t ˈɪ ŋ k t
+distinction	d ɪ s t ˈɪ ŋ k ʃ ə n
+distinguish	d ɪ s t ˈɪ ŋ g w ɪ ʃ
+distract	d ɪ s t ɹ ˈæ k t
+distribute	d ɪ s t ɹ ˈɪ b j uː t
+distribution	d ˌɪ s t ɹ ɪ b j ˈuː ʃ ə n
+distributor	d ɪ s t ɹ ˈɪ b j ʊ t ə
+district	d ˈɪ s t ɹ ɪ k t
+disturb	d ɪ s t ˈɜː b
+disturbance	d ɪ s t ˈɜː b ə n s
+dive	d ˈaɪ v
+diverse	d aɪ v ˈɜː s
+diversity	d aɪ v ˈɜː s ɪ t i
+divide	d ɪ v ˈaɪ d
+dividend	d ˈɪ v ɪ d ˌɛ n d
+division	d ɪ v ˈɪ ʒ ə n
+divorce	d ɪ v ˈɔː s
+do	d ˈuː
+dock	d ˈɒ k
+doctor	d ˈɒ k t ə
+document	d ˈɒ k j ʊ m ɛ n t
+documentary	d ˌɒ k j ʊ m ˈɛ n t ə ɹ i
+documentation	d ˌɒ k j ʊ m ɛ n t ˈeɪ ʃ ə n
+dog	d ˈɒ g
+dollar	d ˈɒ l ə
+domain	d ə m ˈeɪ n
+domestic	d ə m ˈɛ s t ɪ k
+dominance	d ˈɒ m ɪ n ə n s
+dominant	d ˈɒ m ɪ n ə n t
+dominate	d ˈɒ m ɪ n ˌeɪ t
+domination	d ˌɒ m ɪ n ˈeɪ ʃ ə n
+donate	d ˈəʊ n ˌeɪ t
+donation	d əʊ n ˈeɪ ʃ ə n
+donor	d ˈəʊ n ə
+donut	d ˈəʊ n ˌɐ t
+door	d ˈɔː
+dose	d ˈəʊ s
+double	d ˈɐ b ə l
+doubt	d ˈaʊ t
+down	d ˈaʊ n
+download	d ˈaʊ n l ˌəʊ d
+downstairs	d ˈaʊ n s t ˌɛə z
+downtown	d ˈaʊ n t ˌaʊ n
+dozen	d ˈɐ z ə n
+draft	d ɹ ˈɑː f t
+drag	d ɹ ˈæ g
+drain	d ɹ ˈeɪ n
+drama	d ɹ ˈɑː m ə
+dramatic	d ɹ ə m ˈæ t ɪ k
+dramatically	d ɹ ə m ˈæ t ɪ k l i
+draw	d ɹ ˈɔː
+drawer	d ɹ ˈɔː ə
+dream	d ɹ ˈiː m
+dress	d ɹ ˈɛ s
+drift	d ɹ ˈɪ f t
+drill	d ɹ ˈɪ l
+drink	d ɹ ˈɪ ŋ k
+drive	d ɹ ˈaɪ v
+driver	d ɹ ˈaɪ v ə
+drop	d ɹ ˈɒ p
+drought	d ɹ ˈaʊ t
+drug	d ɹ ˈɐ g
+drum	d ɹ ˈɐ m
+dry	d ɹ ˈaɪ
+due	d j ˈuː
+dull	d ˈɐ l
+duplicate	d j ˈuː p l ɪ k ɪ t
+durable	d j ˈʊə ɹ ə b ə l
+duration	d j ʊ ɹ ˈeɪ ʃ ə n
+during	d j ˈʊə ɹ ɪ ŋ
+dust	d ˈɐ s t
+duty	d j ˈuː t i
+dye	d aɪ
+dynamic	d aɪ n ˈæ m ɪ k
+each	ˈiː tʃ
+eager	ˈiː g ə
+ear	ˈɪə
+early	ˈɜː l i
+earn	ˈɜː n
+earth	ˈɜː θ
+earthquake	ˈɜː θ k w ˌeɪ k
+ease	ˈiː z
+easily	ˈiː z ɪ l i
+east	ˈiː s t
+eastern	ˈiː s t ə n
+easy	ˈiː z i
+eat	ˈiː t
+ecological	ˌiː k ə l ˈɒ dʒ ɪ k ə l
+ecology	ɪ k ˈɒ l ə dʒ i
+economic	ˌiː k ə n ˈɒ m ɪ k
+economically	ˌɛ k ə n ˈɒ m ɪ k l i
+economist	ɪ k ˈɒ n ə m ɪ s t
+economy	ɪ k ˈɒ n ə m i
+edge	ˈɛ dʒ
+edit	ˈɛ d ɪ t
+edition	ɪ d ˈɪ ʃ ə n
+editor	ˈɛ d ɪ t ə
+editorial	ˌɛ d ɪ t ˈɔː ɹ ɪə l
+educate	ˈɛ d j ʊ k ˌeɪ t
+education	ˌɛ d j ʊ k ˈeɪ ʃ ə n
+educational	ˌɛ d j ʊ k ˈeɪ ʃ ə n ə l
+effect	ɪ f ˈɛ k t
+effective	ɪ f ˈɛ k t ɪ v
+effectively	ɪ f ˈɛ k t ɪ v l i
+effectiveness	ɪ f ˈɛ k t ɪ v n ɪ s
+efficiency	ɪ f ˈɪ ʃ ə n s i
+efficient	ɪ f ˈɪ ʃ ə n t
+efficiently	ɪ f ˈɪ ʃ ə n t l i
+effort	ˈɛ f ə t
+egg	ˈɛ g
+either	ˈaɪ ð ə
+elaborate	ɪ l ˈæ b ə ɹ ɪ t
+elastic	ɪ l ˈæ s t ɪ k
+elasticity	ɪ l æ s t ˈɪ s ɪ t i
+elderly	ˈɛ l d ə l i
+elect	ɪ l ˈɛ k t
+election	ɪ l ˈɛ k ʃ ə n
+electric	ɪ l ˈɛ k t ɹ ɪ k
+electrical	ɪ l ˈɛ k t ɹ ɪ k ə l
+electricity	ɪ l ˌɛ k t ɹ ˈɪ s ɪ t i
+electron	ɪ l ˈɛ k t ɹ ɒ n
+electronic	ɪ l ˌɛ k t ɹ ˈɒ n ɪ k
+elegant	ˈɛ l ɪ g ə n t
+element	ˈɛ l ɪ m ə n t
+elementary	ˌɛ l ɪ m ˈɛ n t ə ɹ i
+elephant	ˈɛ l ɪ f ə n t
+elevate	ˈɛ l ɪ v ˌeɪ t
+elevation	ˌɛ l ɪ v ˈeɪ ʃ ə n
+elevator	ˈɛ l ɪ v ˌeɪ t ə
+eligible	ˈɛ l ɪ dʒ ɪ b ə l
+eliminate	ɪ l ˈɪ m ɪ n ˌeɪ t
+elimination	ɪ l ˌɪ m ɪ n ˈeɪ ʃ ə n
+elite	ɪ l ˈiː t
+else	ˈɛ l s
+elsewhere	ˈɛ l s w ˌɛə
+email	ˈiː m eɪ l
+embarrass	ɪ m b ˈæ ɹ ə s
+embassy	ˈɛ m b ə s i
+embed	ɛ m b ˈɛ d
+embrace	ɛ m b ɹ ˈeɪ s
+emerge	ɪ m ˈɜː dʒ
+emergence	ɪ m ˈɜː dʒ ə n s
+emergency	ɪ m ˈɜː dʒ ə n s i
+emission	ɪ m ˈɪ ʃ ə n
+emit	ɪ m ˈɪ t
+emotion	ɪ m ˈəʊ ʃ ə n
+emotional	ɪ m ˈəʊ ʃ ə n ə l
+emperor	ˈɛ m p ə ɹ ə
+emphasis	ˈɛ m f ə s ɪ s
+emphasize	ˈɛ m f ə s ˌaɪ z
+empire	ˈɛ m p aɪ ə
+empirical	ˌɛ m p ˈɪ ɹ ɪ k ə l
+employ	ɪ m p l ˈɔɪ
+employee	ɛ m p l ˈɔɪ i
+employer	ɛ m p l ˈɔɪ ə
+employment	ɛ m p l ˈɔɪ m ə n t
+empty	ˈɛ m p t i
+enable	ɛ n ˈeɪ b ə l
+enclose	ɪ n k l ˈəʊ z
+encode	ɪ n k ˈəʊ d
+encounter	ɪ n k ˈaʊ n t ə
+encourage	ɛ n k ˈɐ ɹ ɪ dʒ
+end	ˈɛ n d
+enemy	ˈɛ n ə m i
+energy	ˈɛ n ə dʒ i
+enforcement	ɪ n f ˈɔː s m ə n t
+engage	ɪ n g ˈeɪ dʒ
+engagement	ɪ n g ˈeɪ dʒ m ə n t
+engine	ˈɛ n dʒ ɪ n
+engineer	ˌɛ n dʒ ɪ n ˈɪə
+enhance	ɪ n h ˈɑː n s
+enjoy	ɛ n dʒ ˈɔɪ
+enjoyable	ɛ n dʒ ˈɔɪ ə b ə l
+enormous	ɪ n ˈɔː m ə s
+enormously	ɪ n ˈɔː m ə s l i
+enough	ɪ n ˈɐ f
+enroll	ɛ n ɹ ˈəʊ l
+enrollment	ɛ n ɹ ˈəʊ l m ə n t
+ensure	ɛ n ʃ ˈɔː
+enter	ˈɛ n t ə
+enterprise	ˈɛ n t ə p ɹ ˌaɪ z
+entertain	ˌɛ n t ə t ˈeɪ n
+entertainment	ˌɛ n t ə t ˈeɪ n m ə n t
+enthusiasm	ɪ n θ ˈuː z ɪ ˌæ z ə m
+enthusiast	ɪ n θ ˈuː z ɪ ˌæ s t
+enthusiastic	ɪ n θ j ˌuː z ɪ ˈæ s t ɪ k
+entire	ɪ n t ˈaɪ ə
+entirely	ɪ n t ˈaɪ ə l i
+entitle	ɛ n t ˈaɪ t ə l
+entity	ˈɛ n t ɪ t i
+entrance	ˈɛ n t ɹ ə n s
+entrepreneur	ˌɒ n t ɹ ə p ɹ ə n ˈɜː
+entry	ˈɛ n t ɹ i
+envelope	ˈɛ n v ə l ˌəʊ p
+environment	ɪ n v ˈaɪ ɹ ə n m ə n t
+environmental	ɪ n v ˌaɪ ɹ ə n m ˈɛ n t ə l
+enzyme	ˈɛ n z ˌaɪ m
+epidemic	ɛ p ɪ d ˈɛ m ɪ k
+epidemiology	ˌɛ p ɪ d ˌiː m ɪ ˈɒ l ə dʒ i
+episode	ˈɛ p ɪ s ˌəʊ d
+equal	ˈiː k w ə l
+equality	ɪ k w ˈɒ l ɪ t i
+equally	ˈiː k w ə l i
+equation	ɪ k w ˈeɪ ʒ ə n
+equilibrium	ˌiː k w ɪ l ˈɪ b ɹ ɪə m
+equip	ɪ k w ˈɪ p
+equipment	ɪ k w ˈɪ p m ə n t
+equivalence	ɪ k w ˈɪ v ə l ə n s
+equivalent	ɪ k w ˈɪ v ə l ə n t
+era	ˈɪə ɹ ə
+erase	ɪ ɹ ˈeɪ z
+error	ˈɛ ɹ ə
+escape	ɪ s k ˈeɪ p
+escort	ˈɛ s k ˌɔː t
+especially	ɪ s p ˈɛ ʃ l i
+essay	ˈɛ s ˌeɪ
+essence	ˈɛ s ə n s
+essential	ɪ s ˈɛ n ʃ ə l
+essentially	ɪ s ˈɛ n ʃ ə l i
+establish	ɪ s t ˈæ b l ɪ ʃ
+establishment	ɪ s t ˈæ b l ɪ ʃ m ə n t
+estate	ɪ s t ˈeɪ t
+estimate	ˈɛ s t ɪ m ɪ t
+estimation	ˌɛ s t ɪ m ˈeɪ ʃ ə n
+ethical	ˈɛ θ ɪ k ə l
+ethics	ˈɛ θ ɪ k s
+ethnic	ˈɛ θ n ɪ k
+euro	j ˈʊə ɹ əʊ
+evaluate	ɪ v ˈæ l j ʊ ˌeɪ t
+evaluation	ɪ v ˌæ l j ʊ ˈeɪ ʃ ə n
+even	ˈiː v ə n
+evening	ˈiː v n ɪ ŋ
+evenly	ˈiː v ə n l i
+event	ɪ v ˈɛ n t
+eventually	ɪ v ˈɛ n tʃ ʊə l i
+ever	ˈɛ v ə
+every	ˈɛ v ɹ i
+everybody	ˈɛ v ɹ ɪ b ˌɒ d i
+everyday	ˌɛ v ɹ ɪ d ˈeɪ
+everyone	ˈɛ v ɹ ɪ w ˌɐ n
+everything	ˈɛ v ɹ ɪ θ ˌɪ ŋ
+everywhere	ˈɛ v ɹ ɪ w ˌɛə
+evidence	ˈɛ v ɪ d ə n s
+evident	ˈɛ v ɪ d ə n t
+evil	ˈiː v ə l
+evolution	ˌiː v ə l ˈuː ʃ ə n
+evolutionary	ˌɛ v ə l ˈuː ʃ ə n ə ɹ i
+evolve	ɪ v ˈɒ l v
+ex	ˈɛ k s
+exact	ɪ g z ˈæ k t
+exactly	ɪ g z ˈæ k t l i
+exam	ɪ g z ˈæ m
+examination	ɪ g z ˌæ m ɪ n ˈeɪ ʃ ə n
+examine	ɪ g z ˈæ m ɪ n
+example	ɪ g z ˈɑː m p ə l
+exceed	ɪ k s ˈiː d
+excellence	ˈɛ k s ə l ə n s
+excellent	ˈɛ k s ə l ə n t
+except	ɪ k s ˈɛ p t
+exception	ɪ k s ˈɛ p ʃ ə n
+exceptional	ɪ k s ˈɛ p ʃ ə n ə l
+excess	ɪ k s ˈɛ s
+excessive	ɪ k s ˈɛ s ɪ v
+exchange	ɪ k s tʃ ˈeɪ n dʒ
+excite	ɪ k s ˈaɪ t
+excitement	ɪ k s ˈaɪ t m ə n t
+exclude	ɪ k s k l ˈuː d
+exclusive	ɪ k s k l ˈuː s ɪ v
+exclusively	ɪ k s k l ˈuː s ɪ v l i
+excuse	ɪ k s k j ˈuː s
+execute	ˈɛ k s ɪ k j ˌuː t
+execution	ˌɛ k s ɪ k j ˈuː ʃ ə n
+executive	ɪ g z ˈɛ k j ʊ t ɪ v
+exemption	ɪ g z ˈɛ m p ʃ ə n
+exercise	ˈɛ k s ə s ˌaɪ z
+exhaust	ɪ g z ˈɔː s t
+exhibit	ɪ g z ˈɪ b ɪ t
+exhibition	ˌɛ k s ɪ b ˈɪ ʃ ə n
+exist	ɪ g z ˈɪ s t
+existence	ɛ g z ˈɪ s t ə n s
+exit	ˈɛ g z ɪ t
+exotic	ɪ g z ˈɒ t ɪ k
+expand	ɪ k s p ˈæ n d
+expansion	ɪ k s p ˈæ n ʃ ə n
+expect	ɪ k s p ˈɛ k t
+expectation	ˌɛ k s p ɛ k t ˈeɪ ʃ ə n
+expenditure	ɪ k s p ˈɛ n d ɪ tʃ ə
+expense	ɪ k s p ˈɛ n s
+expensive	ɪ k s p ˈɛ n s ɪ v
+experience	ɪ k s p ˈɪə ɹ ɪə n s
+experiment	ɪ k s p ˈɛ ɹ ɪ m ə n t
+experimental	ɪ k s p ˌɛ ɹ ɪ m ˈɛ n t ə l
+expert	ˈɛ k s p ɜː t
+expertise	ˌɛ k s p ɜː t ˈiː z
+expiration	ˌɛ k s p ɪ ɹ ˈeɪ ʃ ə n
+expire	ɪ k s p ˈaɪ ə
+explain	ɪ k s p l ˈeɪ n
+explanation	ˌɛ k s p l ə n ˈeɪ ʃ ə n
+explicit	ɪ k s p l ˈɪ s ɪ t
+explicitly	ɪ k s p l ˈɪ s ɪ t l i
+exploit	ɪ k s p l ˈɔɪ t
+explore	ɪ k s p l ˈɔː
+explorer	ɪ k s p l ˈɔː ɹ ə
+exponential	ˌɛ k s p əʊ n ˈɛ n ʃ ə l
+export	ˈɛ k s p ˌɔː t
+expose	ɪ k s p ˈəʊ z
+exposure	ɪ k s p ˈəʊ ʒ ə
+express	ɪ k s p ɹ ˈɛ s
+expression	ɪ k s p ɹ ˈɛ ʃ ə n
+extend	ɪ k s t ˈɛ n d
+extension	ɪ k s t ˈɛ n ʃ ə n
+extensive	ɪ k s t ˈɛ n s ɪ v
+extent	ɪ k s t ˈɛ n t
+external	ɪ k s t ˈɜː n ə l
+extra	ˈɛ k s t ɹ ə
+extract	ˈɛ k s t ɹ ˌæ k t
+extraordinary	ɪ k s t ɹ ˈɔː d ɪ n ə ɹ i
+extreme	ɪ k s t ɹ ˈiː m
+extremely	ɪ k s t ɹ ˈiː m l i
+eye	ˈaɪ
+fabric	f ˈæ b ɹ ɪ k
+face	f ˈeɪ s
+facet	f ˈeɪ s ɪ t
+facilitate	f ə s ˈɪ l ɪ t ˌeɪ t
+facility	f ə s ˈɪ l ɪ t i
+fact	f ˈæ k t
+factor	f ˈæ k t ə
+factorial	f æ k t ˈɔː ɹ ɪə l
+factory	f ˈæ k t ə ɹ i
+factual	f ˈæ k tʃ ʊə l
+faculty	f ˈæ k ə l t i
+fade	f ˈeɪ d
+fail	f ˈeɪ l
+failure	f ˈeɪ l j ə
+fair	f ˈɛə
+fairly	f ˈɛə l i
+faith	f ˈeɪ θ
+fall	f ˈɔː l
+false	f ˈɔː l s
+familiar	f ə m ˈɪ l ɪə
+family	f ˈæ m l i
+famous	f ˈeɪ m ə s
+fan	f ˈæ n
+fancy	f ˈæ n s i
+fantastic	f æ n t ˈæ s t ɪ k
+far	f ˈɑː
+fare	f ˈɛə
+farewell	f ˌɛə w ˈɛ l
+farm	f ˈɑː m
+farmer	f ˈɑː m ə
+fascinate	f ˈæ s ɪ n ˌeɪ t
+fashion	f ˈæ ʃ ə n
+fast	f ˈɑː s t
+fasten	f ˈɑː s ə n
+fat	f ˈæ t
+father	f ˈɑː ð ə
+fatigue	f ə t ˈiː g
+fault	f ˈɔː l t
+faulty	f ˈɔː l t i
+favor	f ˈeɪ v ə
+favorable	f ˈeɪ v ɹ ə b ə l
+favorite	f ˈeɪ v ɹ ɪ t
+fax	f ˈæ k s
+fear	f ˈɪə
+feature	f ˈiː tʃ ə
+federal	f ˈɛ d ɹ ə l
+fee	f ˈiː
+feed	f ˈiː d
+feedback	f ˈiː d b ˌæ k
+feel	f ˈiː l
+fellow	f ˈɛ l əʊ
+female	f ˈiː m ˌeɪ l
+fence	f ˈɛ n s
+ferry	f ˈɛ ɹ i
+fertility	f ə t ˈɪ l ɪ t i
+festival	f ˈɛ s t ɪ v ə l
+fetal	f ˈiː t ə l
+fever	f ˈiː v ə
+few	f j ˈuː
+fiber	f ˈaɪ b ə
+fiction	f ˈɪ k ʃ ə n
+field	f ˈiː l d
+fight	f ˈaɪ t
+figure	f ˈɪ g ə
+file	f ˈaɪ l
+fill	f ˈɪ l
+film	f ˈɪ l m
+filter	f ˈɪ l t ə
+fin	f ˈɪ n
+final	f ˈaɪ n ə l
+finally	f ˈaɪ n ə l i
+finance	f ˈaɪ n ˌæ n s
+financial	f ˌaɪ n ˈæ n ʃ ə l
+find	f ˈaɪ n d
+fine	f ˈaɪ n
+finger	f ˈɪ ŋ g ə
+finish	f ˈɪ n ɪ ʃ
+finite	f ˈaɪ n ˌaɪ t
+fire	f ˈaɪ ə
+firm	f ˈɜː m
+firmly	f ˈɜː m l i
+first	f ˈɜː s t
+firstly	f ˈɜː s t l i
+fiscal	f ˈɪ s k ə l
+fish	f ˈɪ ʃ
+fit	f ˈɪ t
+fitness	f ˈɪ t n ɪ s
+fix	f ˈɪ k s
+fixture	f ˈɪ k s tʃ ə
+flag	f l ˈæ g
+flash	f l ˈæ ʃ
+flat	f l ˈæ t
+flavor	f l ˈeɪ v ə
+flaw	f l ˈɔː
+fleet	f l ˈiː t
+flesh	f l ˈɛ ʃ
+flexibility	f l ˌɛ k s ɪ b ˈɪ l ɪ t i
+flexible	f l ˈɛ k s ɪ b ə l
+flight	f l ˈaɪ t
+flip	f l ˈɪ p
+float	f l ˈəʊ t
+flood	f l ˈɐ d
+floor	f l ˈɔː
+flour	f l ˈaʊ ə
+flow	f l ˈəʊ
+flower	f l ˈaʊ ə
+flu	f l ˈuː
+fluid	f l ˈuː ɪ d
+flux	f l ˈɐ k s
+fly	f l ˈaɪ
+flyer	f l ˈaɪ ə
+focus	f ˈəʊ k ə s
+fog	f ˈɒ g
+fold	f ˈəʊ l d
+folder	f ˈəʊ l d ə
+folk	f ˈəʊ k
+follow	f ˈɒ l əʊ
+food	f ˈuː d
+fool	f ˈuː l
+foot	f ˈʊ t
+football	f ˈʊ t b ˌɔː l
+footnote	f ˈʊ t n ˌəʊ t
+footwear	f ˈʊ t w ˌɛə
+for	f ə
+forbid	f ə b ˈɪ d
+force	f ˈɔː s
+forecast	f ˈɔː k ˌɑː s t
+foreign	f ˈɒ ɹ ɪ n
+forest	f ˈɒ ɹ ɪ s t
+forever	f ə ɹ ˈɛ v ə
+forget	f ə g ˈɛ t
+fork	f ˈɔː k
+form	f ˈɔː m
+formal	f ˈɔː m ə l
+formally	f ˈɔː m ə l i
+format	f ˈɔː m ˌæ t
+formation	f ɔː m ˈeɪ ʃ ə n
+former	f ˈɔː m ə
+formula	f ˈɔː m j ʊ l ə
+formulation	f ˌɔː m j ʊ l ˈeɪ ʃ ə n
+forth	f ˈɔː θ
+fortunate	f ˈɔː tʃ ə n ɪ t
+fortunately	f ˈɔː tʃ ə n ɪ t l i
+fortune	f ˈɔː tʃ ə n
+forum	f ˈɔː ɹ ə m
+forward	f ˈɔː w ə d
+fossil	f ˈɒ s ə l
+foster	f ˈɒ s t ə
+found	f ˈaʊ n d
+foundation	f aʊ n d ˈeɪ ʃ ə n
+founder	f ˈaʊ n d ə
+fountain	f ˈaʊ n t ɪ n
+fraction	f ɹ ˈæ k ʃ ə n
+fracture	f ɹ ˈæ k tʃ ə
+fragment	f ɹ ˈæ g m ə n t
+frame	f ɹ ˈeɪ m
+framework	f ɹ ˈeɪ m w ˌɜː k
+franchise	f ɹ ˈæ n tʃ ˌaɪ z
+free	f ɹ ˈiː
+freedom	f ɹ ˈiː d ə m
+freelance	f ɹ ˈiː l ˌæ n s
+freely	f ɹ ˈiː l i
+freeze	f ɹ ˈiː z
+freight	f ɹ ˈeɪ t
+frequency	f ɹ ˈiː k w ə n s i
+frequent	f ɹ ˈiː k w ə n t
+frequently	f ɹ ˈiː k w ə n t l i
+fresh	f ɹ ˈɛ ʃ
+friction	f ɹ ˈɪ k ʃ ə n
+friend	f ɹ ˈɛ n d
+friendly	f ɹ ˈɛ n d l i
+friendship	f ɹ ˈɛ n ʃ ɪ p
+frighten	f ɹ ˈaɪ t ə n
+fringe	f ɹ ˈɪ n dʒ
+from	f ɹ ˈɒ m
+front	f ɹ ˈɐ n t
+fruit	f ɹ ˈuː t
+frustrate	f ɹ ɐ s t ɹ ˈeɪ t
+fry	f ɹ ˈaɪ
+fuel	f j ˈuː ə l
+full	f ˈʊ l
+fully	f ˈʊ l i
+fun	f ˈɐ n
+function	f ˈɐ ŋ k ʃ ə n
+functional	f ˈɐ ŋ k ʃ ə n ə l
+fund	f ˈɐ n d
+fundamental	f ˌɐ n d ə m ˈɛ n t ə l
+fundamentally	f ˌɐ n d ə m ˈɛ n t ə l i
+fungus	f ˈɐ ŋ g ə s
+funny	f ˈɐ n i
+furnish	f ˈɜː n ɪ ʃ
+furniture	f ˈɜː n ɪ tʃ ə
+further	f ˈɜː ð ə
+furthermore	f ˈɜː ð ə m ˌɔː
+fusion	f j ˈuː ʒ ə n
+future	f j ˈuː tʃ ə
+gain	g ˈeɪ n
+gallery	g ˈæ l ə ɹ i
+gallon	g ˈæ l ə n
+game	g ˈeɪ m
+gap	g ˈæ p
+garage	g ˈæ ɹ ɑː ʒ
+garbage	g ˈɑː b ɪ dʒ
+garden	g ˈɑː d ə n
+gardener	g ˈɑː d ə n ə
+garment	g ˈɑː m ə n t
+gas	g ˈæ s
+gasoline	g ˈæ s ə l ˌiː n
+gate	g ˈeɪ t
+gather	g ˈæ ð ə
+gauge	g ˈeɪ dʒ
+gay	g ˈeɪ
+gaze	g ˈeɪ z
+gear	g ˈɪə
+gender	dʒ ˈɛ n d ə
+gene	dʒ ˈiː n
+general	dʒ ˈɛ n ɹ ə l
+generalization	dʒ ˌɛ n ə ɹ ə l aɪ z ˈeɪ ʃ ə n
+generalize	dʒ ɛ n ə ɹ ə l aɪ z
+generally	dʒ ˈɛ n ɹ ə l i
+generate	dʒ ˈɛ n ə ɹ ˌeɪ t
+generation	dʒ ˌɛ n ə ɹ ˈeɪ ʃ ə n
+generator	dʒ ˈɛ n ə ɹ ˌeɪ t ə
+generic	dʒ ə n ˈɛ ɹ ɪ k
+generous	dʒ ˈɛ n ə ɹ ə s
+genetic	dʒ ə n ˈɛ t ɪ k
+genetically	dʒ ə n ˈɛ t ɪ k ə l i
+genetics	dʒ ə n ˈɛ t ɪ k s
+genre	ʒ ˈɒ n ɹ ə
+gentle	dʒ ˈɛ n t ə l
+gentleman	dʒ ˈɛ n t ə l m ə n
+gently	dʒ ˈɛ n t l i
+genuine	dʒ ˈɛ n j ʊ ɪ n
+gesture	dʒ ˈɛ s tʃ ə
+get	g ˈɛ t
+ghost	g ˈəʊ s t
+giant	dʒ ˈaɪ ə n t
+gift	g ˈɪ f t
+girl	g ˈɜː l
+give	g ˈɪ v
+glad	g l ˈæ d
+glance	g l ˈɑː n s
+glass	g l ˈɑː s
+global	g l ˈəʊ b ə l
+globalization	g l ˌəʊ b ə l aɪ z ˈeɪ ʃ ə n
+glove	g l ˈɐ v
+go	g ˈəʊ
+goal	g ˈəʊ l
+goat	g ˈəʊ t
+god	g ˈɒ d
+gold	g ˈəʊ l d
+golden	g ˈəʊ l d ə n
+golf	g ˈɒ l f
+good	g ˈʊ d
+goodness	g ˈʊ d n ɪ s
+goods	g ˈʊ d z
+gossip	g ˈɒ s ɪ p
+govern	g ˈɐ v ə n
+government	g ˈɐ v ə m ə n t
+governor	g ˈɐ v ə n ə
+grab	g ɹ ˈæ b
+grade	g ɹ ˈeɪ d
+gradient	g ɹ ˈeɪ d ɪə n t
+gradually	g ɹ ˈæ d j ʊ l i
+graduate	g ɹ ˈæ d j ʊ ˌeɪ t
+graduation	g ɹ ˌæ d j ʊ ˈeɪ ʃ ə n
+grain	g ɹ ˈeɪ n
+gram	g ɹ ˈæ m
+grammar	g ɹ ˈæ m ə
+grammatical	g ɹ ə m ˈæ t ɪ k ə l
+grand	g ɹ ˈæ n d
+grandmother	g ɹ ˈæ n m ˌɐ ð ə
+grant	g ɹ ˈɑː n t
+graph	g ɹ ˈɑː f
+graphic	g ɹ ˈæ f ɪ k
+graphics	g ɹ ˈæ f ɪ k s
+grasp	g ɹ ˈɑː s p
+grass	g ɹ ˈɑː s
+grateful	g ɹ ˈeɪ t f ə l
+gravity	g ɹ ˈæ v ɪ t i
+gray	g ɹ ˈeɪ
+great	g ɹ ˈeɪ t
+greatly	g ɹ ˈeɪ t l i
+green	g ɹ ˈiː n
+greet	g ɹ ˈiː t
+grid	g ɹ ˈɪ d
+grill	g ɹ ˈɪ l
+grin	g ɹ ˈɪ n
+grocery	g ɹ ˈəʊ s ə ɹ i
+gross	g ɹ ˈəʊ s
+ground	g ɹ ˈaʊ n d
+group	g ɹ ˈuː p
+grow	g ɹ ˈəʊ
+growth	g ɹ ˈəʊ θ
+guarantee	g ˌæ ɹ ə n t ˈiː
+guard	g ˈɑː d
+guess	g ˈɛ s
+guest	g ˈɛ s t
+guidance	g ˈaɪ d ə n s
+guide	g ˈaɪ d
+guideline	g ˈaɪ d l ˌaɪ n
+guilty	g ˈɪ l t i
+guitar	g ɪ t ˈɑː
+gum	g ˈɐ m
+gun	g ˈɐ n
+gut	g ˈɐ t
+guy	g ˈaɪ
+gym	dʒ ˈɪ m
+habit	h ˈæ b ɪ t
+habitat	h ˈæ b ɪ t ˌæ t
+hacker	h ˈæ k ə
+hair	h ˈɛə
+half	h ˈɑː f
+halfway	h ˈɑː f w eɪ
+hall	h ˈɔː l
+hand	h ˈæ n d
+handbook	h ˈæ n d b ˌʊ k
+handle	h ˈæ n d ə l
+handout	h ˈæ n d aʊ t
+handy	h ˈæ n d i
+hang	h ˈæ ŋ
+happen	h ˈæ p ə n
+happiness	h ˈæ p ɪ n ɪ s
+happy	h ˈæ p i
+harbor	h ˈɑː b ə
+hard	h ˈɑː d
+hardly	h ˈɑː d l i
+hardware	h ˈɑː d w ˌɛə
+harm	h ˈɑː m
+harmful	h ˈɑː m f ə l
+harvest	h ˈɑː v ɪ s t
+hat	h ˈæ t
+hate	h ˈeɪ t
+have	h ə v
+hawk	h ˈɔː k
+hazard	h ˈæ z ə d
+hazardous	h ˈæ z ə d ə s
+he	h ˈiː
+head	h ˈɛ d
+headache	h ˈɛ d ˌeɪ k
+headquarter	h ˌɛ d k w ˈɔː t ə
+headquarters	h ˌɛ d k w ˈɔː t ə z
+health	h ˈɛ l θ
+healthcare	h ˈɛ l θ k ˌɛə
+healthy	h ˈɛ l θ i
+hear	h ˈɪə
+heart	h ˈɑː t
+heat	h ˈiː t
+heater	h ˈiː t ə
+heavily	h ˈɛ v ɪ l i
+heavy	h ˈɛ v i
+hedge	h ˈɛ dʒ
+height	h ˈaɪ t
+helix	h ˈiː l ɪ k s
+hell	h ˈɛ l
+hello	h ɛ l ˈəʊ
+helmet	h ˈɛ l m ɪ t
+help	h ˈɛ l p
+helpful	h ˈɛ l p f ə l
+hence	h ˈɛ n s
+hepatitis	h ˌɛ p ə t ˈaɪ t ɪ s
+here	h ˈɪə
+hereby	h ˌɪə b ˈaɪ
+hero	h ˈɪə ɹ əʊ
+herself	h ɜː s ˈɛ l f
+hesitate	h ˈɛ z ɪ t ˌeɪ t
+hesitation	h ˌɛ z ɪ t ˈeɪ ʃ ə n
+hi	h ˈaɪ
+hide	h ˈaɪ d
+hierarchy	h ˈaɪ ə ɹ ˌɑː k i
+high	h ˈaɪ
+highlight	h ˈaɪ l ˌaɪ t
+highly	h ˈaɪ l i
+highway	h ˈaɪ w ˌeɪ
+hike	h ˈaɪ k
+hill	h ˈɪ l
+himself	h ɪ m s ˈɛ l f
+hint	h ˈɪ n t
+hip	h ˈɪ p
+hire	h ˈaɪ ə
+historian	h ɪ s t ˈɔː ɹ ɪə n
+historic	h ɪ s t ˈɒ ɹ ɪ k
+historical	h ɪ s t ˈɒ ɹ ɪ k ə l
+historically	h ɪ s t ˈɒ ɹ ɪ k l i
+history	h ˈɪ s t ɹ i
+hit	h ˈɪ t
+hobby	h ˈɒ b i
+hold	h ˈəʊ l d
+holder	h ˈəʊ l d ə
+hole	h ˈəʊ l
+holiday	h ˈɒ l ɪ d ˌeɪ
+home	h ˈəʊ m
+homeless	h ˈəʊ m l ɪ s
+homework	h ˈəʊ m w ˌɜː k
+honest	ˈɒ n ɪ s t
+honestly	ˈɒ n ɪ s t l i
+honor	ˈɒ n ə
+hook	h ˈʊ k
+hope	h ˈəʊ p
+hopefully	h ˈəʊ p f ə l i
+horizon	h ə ɹ ˈaɪ z ə n
+horizontal	h ˌɒ ɹ ɪ z ˈɒ n t ə l
+hormone	h ˈɔː m ˌəʊ n
+horrible	h ˈɒ ɹ ɪ b ə l
+horse	h ˈɔː s
+hospital	h ˈɒ s p ˌɪ t ə l
+hospitality	h ˌɒ s p ɪ t ˈæ l ɪ t i
+host	h ˈəʊ s t
+hot	h ˈɒ t
+hotel	h əʊ t ˈɛ l
+hour	ˈaʊ ə
+hourly	ˈaʊ ə l i
+house	h ˈaʊ s
+household	h ˈaʊ s h ˌəʊ l d
+how	h ˈaʊ
+however	h ˌaʊ ˈɛ v ə
+huge	h j ˈuː dʒ
+human	h j ˈuː m ə n
+humidity	h j uː m ˈɪ d ɪ t i
+humor	h j ˈuː m ə
+hunger	h ˈɐ ŋ g ə
+hungry	h ˈɐ ŋ g ɹ i
+hunt	h ˈɐ n t
+hurricane	h ˈɐ ɹ ɪ k ˌeɪ n
+hurry	h ˈɐ ɹ i
+hurt	h ˈɜː t
+husband	h ˈɐ z b ə n d
+hydrogen	h ˈaɪ d ɹ ə dʒ ə n
+hygiene	h ˈaɪ dʒ ˌiː n
+hypothesis	h aɪ p ˈɒ θ ɪ s ɪ s
+i	ˈaɪ
+ice	ˈaɪ s
+icy	ˈaɪ s i
+idea	aɪ d ˈɪə
+ideal	aɪ d ˈɪə l
+ideally	aɪ d ˈɪə l i
+identical	aɪ d ˈɛ n t ɪ k ə l
+identification	aɪ d ˌɛ n t ɪ f ɪ k ˈeɪ ʃ ə n
+identify	aɪ d ˈɛ n t ɪ f ˌaɪ
+identity	aɪ d ˈɛ n t ɪ t i
+ideology	aɪ d ɪ ˈɒ l ə dʒ i
+if	ɪ f
+ignore	ɪ g n ˈɔː
+ill	ˈɪ l
+illegal	ɪ l ˈiː g ə l
+illness	ˈɪ l n ɪ s
+illusion	ɪ l ˈuː ʒ ə n
+illustrate	ˈɪ l ə s t ɹ ˌeɪ t
+illustration	ˌɪ l ə s t ɹ ˈeɪ ʃ ə n
+image	ˈɪ m ɪ dʒ
+imagination	ɪ m ˌæ dʒ ɪ n ˈeɪ ʃ ə n
+imagine	ɪ m ˈæ dʒ ɪ n
+immediate	ɪ m ˈiː d ɪə t
+immediately	ɪ m ˈiː d ɪə t l i
+immigration	ˌɪ m ɪ g ɹ ˈeɪ ʃ ə n
+immune	ɪ m j ˈuː n
+impact	ˈɪ m p æ k t
+implement	ˈɪ m p l ɪ m ˌɛ n t
+implementation	ˌɪ m p l ɪ m ɛ n t ˈeɪ ʃ ə n
+implication	ˌɪ m p l ɪ k ˈeɪ ʃ ə n
+implicit	ɪ m p l ˈɪ s ɪ t
+imply	ɪ m p l ˈaɪ
+import	ˈɪ m p ˌɔː t
+importance	ɪ m p ˈɔː t ə n s
+important	ɪ m p ˈɔː t ə n t
+importantly	ɪ m p ˈɔː t ə n t l i
+impose	ɪ m p ˈəʊ z
+impossible	ɪ m p ˈɒ s ɪ b ə l
+impress	ɪ m p ɹ ˈɛ s
+impression	ɪ m p ɹ ˈɛ ʃ ə n
+impressive	ɪ m p ɹ ˈɛ s ɪ v
+improve	ɪ m p ɹ ˈuː v
+improvement	ɪ m p ɹ ˈuː v m ə n t
+impulse	ˈɪ m p ɐ l s
+in	ɪ n
+inappropriate	ˌɪ n ə p ɹ ˈəʊ p ɹ ɪə t
+incentive	ɪ n s ˈɛ n t ɪ v
+inch	ˈɪ n tʃ
+incidence	ˈɪ n s ɪ d ə n s
+incident	ˈɪ n s ɪ d ə n t
+incline	ɪ n k l ˈaɪ n
+include	ɪ n k l ˈuː d
+inclusion	ɪ n k l ˈuː ʒ ə n
+inclusive	ɪ n k l ˈuː s ɪ v
+income	ˈɪ n k ˌɐ m
+incoming	ˈɪ n k ˌɐ m ɪ ŋ
+incomplete	ɪ n k ə m p l ˈiː t
+incorporate	ɪ n k ˈɔː p ə ɹ ˌeɪ t
+increase	ˈɪ n k ɹ ˌiː s
+increasingly	ɪ n k ɹ ˈiː s ɪ ŋ l i
+incredible	ɪ n k ɹ ˈɛ d ɪ b ə l
+incredibly	ɪ n k ɹ ˈɛ d ɪ b l i
+incumbent	ɪ n k ˈɐ m b ə n t
+incur	ɪ n k ˈɜː
+indeed	ɪ n d ˈiː d
+independence	ˌɪ n d ɪ p ˈɛ n d ə n s
+independent	ˌɪ n d ɪ p ˈɛ n d ə n t
+independently	ˌɪ n d ɪ p ˈɛ n d ə n t l i
+index	ˈɪ n d ɛ k s
+indicate	ˈɪ n d ɪ k ˌeɪ t
+indication	ˌɪ n d ɪ k ˈeɪ ʃ ə n
+indicator	ˈɪ n d ɪ k ˌeɪ t ə
+indifference	ɪ n d ˈɪ f ɹ ə n s
+indigenous	ɪ n d ˈɪ dʒ ə n ə s
+indirect	ˌɪ n d ɪ ɹ ˈɛ k t
+individual	ˌɪ n d ɪ v ˈɪ d j ʊə l
+individually	ˌɪ n d ɪ v ˈɪ d j ʊə l i
+indoor	ˈɪ n d ˌɔː
+induce	ɪ n d j ˈuː s
+induction	ɪ n d ˈɐ k ʃ ə n
+industrial	ɪ n d ˈɐ s t ɹ ɪə l
+industrialization	ɪ n d ˌɐ s t ɹ ɪə l aɪ z ˈeɪ ʃ ə n
+industrialize	ɪ n d ˈɐ s t ɹ ɪə l ˌaɪ z
+industry	ˈɪ n d ə s t ɹ i
+inequality	ˌɪ n ɪ k w ˈɒ l ɪ t i
+inevitably	ɪ n ˈɛ v ɪ t ə b l i
+inexpensive	ˌɪ n ɪ k s p ˈɛ n s ɪ v
+infant	ˈɪ n f ə n t
+infect	ɪ n f ˈɛ k t
+infection	ɪ n f ˈɛ k ʃ ə n
+infectious	ɪ n f ˈɛ k ʃ ə s
+infer	ɪ n f ˈɜː
+inference	ɪ n f ɹ ə n s
+inferior	ɪ n f ˈɪə ɹ ɪə
+infinite	ˈɪ n f ɪ n ɪ t
+infinity	ɪ n f ˈɪ n ɪ t i
+inflation	ɪ n f l ˈeɪ ʃ ə n
+influence	ˈɪ n f l ʊə n s
+influential	ˌɪ n f l ʊ ˈɛ n ʃ ə l
+inform	ɪ n f ˈɔː m
+informal	ɪ n f ˈɔː m ə l
+information	ˌɪ n f ə m ˈeɪ ʃ ə n
+informative	ɪ n f ˈɔː m ə t ɪ v
+ingredient	ɪ n g ɹ ˈiː d ɪə n t
+inhibit	ɪ n h ˈɪ b ɪ t
+inhibition	ˌɪ n ɪ b ˈɪ ʃ ə n
+initial	ɪ n ˈɪ ʃ ə l
+initially	ɪ n ˈɪ ʃ ə l i
+initiate	ɪ n ˈɪ ʃ ɪ ˌeɪ t
+initiation	ɪ n ˌɪ ʃ ɪ ˈeɪ ʃ ə n
+initiative	ɪ n ˈɪ ʃ ə t ɪ v
+inject	ɪ n dʒ ˈɛ k t
+injection	ɪ n dʒ ˈɛ k ʃ ə n
+injure	ˈɪ n dʒ ə
+injury	ˈɪ n dʒ ə ɹ i
+ink	ˈɪ ŋ k
+innate	ˈɪ n eɪ t
+inner	ˈɪ n ə
+innocent	ˈɪ n ə s ə n t
+innovation	ˌɪ n ə v ˈeɪ ʃ ə n
+innovative	ˈɪ n ə v ə t ɪ v
+input	ˈɪ n p ˌʊ t
+inquire	ɪ n k w ˈaɪ ə
+inquiry	ɪ n k w ˈaɪ ə ɹ i
+insect	ˈɪ n s ˌɛ k t
+insert	ɪ n s ˈɜː t
+inside	ɪ n s ˈaɪ d
+insight	ˈɪ n s ˌaɪ t
+insist	ɪ n s ˈɪ s t
+inspect	ɪ n s p ˈɛ k t
+inspection	ɪ n s p ˈɛ k ʃ ə n
+inspector	ɪ n s p ˈɛ k t ə
+inspiration	ˌɪ n s p ɪ ɹ ˈeɪ ʃ ə n
+inspire	ɪ n s p ˈaɪ ə
+instability	ˌɪ n s t ə b ˈɪ l ɪ t i
+install	ɪ n s t ˈɔː l
+installation	ˌɪ n s t ə l ˈeɪ ʃ ə n
+instance	ˈɪ n s t ə n s
+instead	ɪ n s t ˈɛ d
+instinct	ˈɪ n s t ɪ ŋ k t
+institute	ˈɪ n s t ɪ t j ˌuː t
+institution	ˌɪ n s t ɪ t j ˈuː ʃ ə n
+institutional	ˌɪ n s t ɪ t j ˈuː ʃ ə n ə l
+instruct	ɪ n s t ɹ ˈɐ k t
+instruction	ɪ n s t ɹ ˈɐ k ʃ ə n
+instructor	ɪ n s t ɹ ˈɐ k t ə
+instrument	ˈɪ n s t ɹ ə m ə n t
+insufficient	ɪ n s ə f ˈɪ ʃ ə n t
+insurance	ɪ n ʃ ˈɔː ɹ ə n s
+insure	ɪ n ʃ ˈɔː
+integral	ˈɪ n t ɪ g ɹ ə l
+integrate	ˈɪ n t ɪ g ɹ ˌeɪ t
+integration	ˌɪ n t ɪ g ɹ ˈeɪ ʃ ə n
+intellectual	ˌɪ n t ə l ˈɛ k tʃ ʊə l
+intelligence	ɪ n t ˈɛ l ɪ dʒ ə n s
+intend	ɪ n t ˈɛ n d
+intense	ɪ n t ˈɛ n s
+intensity	ɪ n t ˈɛ n s ɪ t i
+intensive	ɪ n t ˈɛ n s ɪ v
+intention	ɪ n t ˈɛ n ʃ ə n
+interact	ˌɪ n t ə ɹ ˈæ k t
+interaction	ˌɪ n t ə ɹ ˈæ k ʃ ə n
+interactive	ˌɪ n t ə ɹ ˈæ k t ɪ v
+interest	ˈɪ n t ɹ ɪ s t
+interestingly	ˈɪ n t ɹ ɪ s t ɪ ŋ l i
+interface	ˈɪ n t ə f ˌeɪ s
+interfere	ˌɪ n t ə f ˈɪə
+interior	ɪ n t ˈɪə ɹ ɪə
+intermediate	ˌɪ n t ə m ˈiː d ɪə t
+intern	ɪ n t ˈɜː n
+internal	ɪ n t ˈɜː n ə l
+international	ˌɪ n t ə n ˈæ ʃ ə n ə l
+internationally	ˌɪ n t ə n ˈæ ʃ n ə l i
+internet	ˈɪ n t ə n ˌɛ t
+internship	ˈɪ n t ə n ʃ ˌɪ p
+interpret	ɪ n t ˈɜː p ɹ ɪ t
+interpretation	ɪ n t ˌɜː p ɹ ɪ t ˈeɪ ʃ ə n
+interrupt	ˌɪ n t ə ɹ ˈɐ p t
+intersection	ˌɪ n t ə s ˈɛ k ʃ ə n
+interval	ˈɪ n t ə v ə l
+intervene	ˌɪ n t ə v ˈiː n
+intervention	ˌɪ n t ə v ˈɛ n ʃ ə n
+interview	ˈɪ n t ə v j ˌuː
+interviewer	ˈɪ n t ə v j ˌuː ə
+into	ɪ n t ə
+introduce	ˌɪ n t ɹ ə d j ˈuː s
+introduction	ˌɪ n t ɹ ə d ˈɐ k ʃ ə n
+introductory	ˌɪ n t ɹ ə d ˈɐ k t ə ɹ i
+invade	ɪ n v ˈeɪ d
+invaluable	ɪ n v ˈæ l j ʊ b ə l
+invasion	ɪ n v ˈeɪ ʒ ə n
+invent	ɪ n v ˈɛ n t
+invention	ɪ n v ˈɛ n ʃ ə n
+inventory	ˈɪ n v ə n t ə ɹ i
+inversion	ɪ n v ˈɜː ʒ ə n
+invert	ɪ n v ˈɜː t
+invest	ɪ n v ˈɛ s t
+investigate	ɪ n v ˈɛ s t ɪ g ˌeɪ t
+investigation	ɪ n v ˌɛ s t ɪ g ˈeɪ ʃ ə n
+investment	ɪ n v ˈɛ s t m ə n t
+investor	ɪ n v ˈɛ s t ə
+invitation	ˌɪ n v ɪ t ˈeɪ ʃ ə n
+invite	ɪ n v ˈaɪ t
+invoice	ˈɪ n v ˌɔɪ s
+involve	ɪ n v ˈɒ l v
+involvement	ɪ n v ˈɒ l v m ə n t
+ion	ˈaɪ ə n
+iron	ˈaɪ ə n
+irregular	ɪ ɹ ˈɛ g j ʊ l ə
+irrelevant	ɪ ɹ ˈɛ l ə v ə n t
+irrigation	ˌɪ ɹ ɪ g ˈeɪ ʃ ə n
+island	ˈaɪ l ə n d
+isolate	ˈaɪ s ə l ˌeɪ t
+issue	ˈɪ ʃ uː
+it	ɪ t
+item	ˈaɪ t ə m
+itself	ɪ t s ˈɛ l f
+jacket	dʒ ˈæ k ɪ t
+jail	dʒ ˈeɪ l
+jam	dʒ ˈæ m
+jazz	dʒ ˈæ z
+jeans	dʒ ˈiː n z
+jet	dʒ ˈɛ t
+jewelry	dʒ ˈuː ə l ɹ i
+job	dʒ ˈɒ b
+jog	dʒ ˈɒ g
+join	dʒ ˈɔɪ n
+joint	dʒ ˈɔɪ n t
+joke	dʒ ˈəʊ k
+journal	dʒ ˈɜː n ə l
+journalism	dʒ ˈɜː n ə l ˌɪ z ə m
+journalist	dʒ ˈɜː n ə l ɪ s t
+journey	dʒ ˈɜː n i
+joy	dʒ ˈɔɪ
+judge	dʒ ˈɐ dʒ
+judgment	dʒ ˈɐ dʒ m ə n t
+juice	dʒ ˈuː s
+jump	dʒ ˈɐ m p
+junior	dʒ ˈuː n j ə
+junk	dʒ ˈɐ ŋ k
+jury	dʒ ˈʊə ɹ i
+just	dʒ ə s t
+justice	dʒ ˈɐ s t ɪ s
+justification	dʒ ˌɐ s t ɪ f ɪ k ˈeɪ ʃ ə n
+justify	dʒ ˈɐ s t ɪ f ˌaɪ
+keen	k ˈiː n
+keep	k ˈiː p
+key	k ˈiː
+keyboard	k ˈiː b ˌɔː d
+kick	k ˈɪ k
+kid	k ˈɪ d
+kidney	k ˈɪ d n i
+kill	k ˈɪ l
+kilometer	k ˈɪ l ə m ˌiː t ə
+kind	k ˈaɪ n d
+king	k ˈɪ ŋ
+kiss	k ˈɪ s
+kit	k ˈɪ t
+kitchen	k ˈɪ tʃ ə n
+knee	n ˈiː
+knife	n ˈaɪ f
+knock	n ˈɒ k
+know	n ˈəʊ
+knowledge	n ˈɒ l ɪ dʒ
+knowledgeable	n ˈɒ l ɪ dʒ ɪ b ə l
+lab	l ˈæ b
+label	l ˈeɪ b ə l
+labor	l ˈeɪ b ə
+laboratory	l ə b ˈɒ ɹ ə t ə ɹ i
+lack	l ˈæ k
+ladder	l ˈæ d ə
+lady	l ˈeɪ d i
+lake	l ˈeɪ k
+lamp	l ˈæ m p
+land	l ˈæ n d
+landlord	l ˈæ n d l ˌɔː d
+landscape	l ˈæ n s k ˌeɪ p
+lane	l ˈeɪ n
+language	l ˈæ ŋ g w ɪ dʒ
+laptop	l ˈæ p t ˌɒ p
+large	l ˈɑː dʒ
+largely	l ˈɑː dʒ l i
+last	l ˈɑː s t
+late	l ˈeɪ t
+lately	l ˈeɪ t l i
+lateral	l ˈæ t ə ɹ ə l
+latter	l ˈæ t ə
+laugh	l ˈɑː f
+laughter	l ˈɑː f t ə
+launch	l ˈɔː n tʃ
+laundry	l ˈɔː n d ɹ i
+law	l ˈɔː
+lawn	l ˈɔː n
+lawyer	l ˈɔɪ ə
+lay	l ˈeɪ
+layer	l ˈeɪ ə
+layout	l ˈeɪ ˌaʊ t
+lazy	l ˈeɪ z i
+lead	l ˈiː d
+leader	l ˈiː d ə
+leadership	l ˈiː d ə ʃ ˌɪ p
+leaf	l ˈiː f
+league	l ˈiː g
+leak	l ˈiː k
+lean	l ˈiː n
+leap	l ˈiː p
+learn	l ˈɜː n
+lease	l ˈiː s
+least	l ˈiː s t
+leather	l ˈɛ ð ə
+leave	l ˈiː v
+lecture	l ˈɛ k tʃ ə
+lecturer	l ˈɛ k tʃ ə ɹ ə
+left	l ˈɛ f t
+leg	l ˈɛ g
+legal	l ˈiː g ə l
+legend	l ˈɛ dʒ ə n d
+legislation	l ˌɛ dʒ ɪ s l ˈeɪ ʃ ə n
+legitimate	l ɪ dʒ ˈɪ t ɪ m ɪ t
+leisure	l ˈɛ ʒ ə
+lend	l ˈɛ n d
+length	l ˈɛ ŋ θ
+lengthy	l ˈɛ ŋ θ i
+less	l ˈɛ s
+lesson	l ˈɛ s ə n
+let	l ˈɛ t
+letter	l ˈɛ t ə
+level	l ˈɛ v ə l
+lever	l ˈiː v ə
+lexical	l ˈɛ k s ɪ k ə l
+liability	l ˌaɪ ə b ˈɪ l ɪ t i
+liable	l ˈaɪ ə b ə l
+liberal	l ˈɪ b ɹ ə l
+librarian	l aɪ b ɹ ˈɛə ɹ ɪə n
+library	l ˈaɪ b ɹ ə ɹ i
+license	l ˈaɪ s ə n s
+lie	l ˈaɪ
+life	l ˈaɪ f
+lifestyle	l ˈaɪ f s t ˌaɪ l
+lifetime	l ˈaɪ f t ˌaɪ m
+lift	l ˈɪ f t
+light	l ˈaɪ t
+lighter	l ˈaɪ t ə
+lightweight	l ˈaɪ t w ˌeɪ t
+like	l ˈaɪ k
+likelihood	l ˈaɪ k l ɪ h ˌʊ d
+likely	l ˈaɪ k l i
+likewise	l ˈaɪ k w ˌaɪ z
+limb	l ˈɪ m
+limit	l ˈɪ m ɪ t
+limitation	l ˌɪ m ɪ t ˈeɪ ʃ ə n
+line	l ˈaɪ n
+linear	l ˈɪ n ɪə
+linguistic	l ɪ ŋ g w ˈɪ s t ɪ k
+linguistics	l ɪ ŋ g w ˈɪ s t ɪ k s
+link	l ˈɪ ŋ k
+lip	l ˈɪ p
+liquid	l ˈɪ k w ɪ d
+list	l ˈɪ s t
+listen	l ˈɪ s ə n
+listener	l ˈɪ s ə n ə
+liter	l ˈiː t ə
+literally	l ˈɪ t ɹ ə l i
+literary	l ˈɪ t ə ɹ ə ɹ i
+literature	l ˈɪ t ə ɹ ə tʃ ə
+little	l ˈɪ t ə l
+live	l ˈɪ v
+liver	l ˈɪ v ə
+load	l ˈəʊ d
+loan	l ˈəʊ n
+lobby	l ˈɒ b i
+local	l ˈəʊ k ə l
+locally	l ˈəʊ k ə l i
+locate	l ˈəʊ k ˌeɪ t
+location	l əʊ k ˈeɪ ʃ ə n
+lock	l ˈɒ k
+locker	l ˈɒ k ə
+log	l ˈɒ g
+logic	l ˈɒ dʒ ɪ k
+logical	l ˈɒ dʒ ɪ k ə l
+login	l ˈɒ g ɪ n
+logo	l ˈəʊ g əʊ
+long	l ˈɒ ŋ
+longitudinal	l ˌɒ n dʒ ɪ t j ˈuː d ɪ n ə l
+look	l ˈʊ k
+loop	l ˈuː p
+loose	l ˈuː s
+lose	l ˈuː z
+loss	l ˈɒ s
+lot	l ˈɒ t
+loud	l ˈaʊ d
+loudly	l ˈaʊ d l i
+lounge	l ˈaʊ n dʒ
+love	l ˈɐ v
+lovely	l ˈɐ v l i
+lover	l ˈɐ v ə
+low	l ˈəʊ
+loyal	l ˈɔɪ ə l
+loyalty	l ˈɔɪ ə l t i
+luck	l ˈɐ k
+lucky	l ˈɐ k i
+luggage	l ˈɐ g ɪ dʒ
+lump	l ˈɐ m p
+lunch	l ˈɐ n tʃ
+lunchtime	l ˈɐ n tʃ t ˌaɪ m
+lung	l ˈɐ ŋ
+luxury	l ˈɐ k ʃ ə ɹ i
+ma'am	m ˈæ m
+machine	m ə ʃ ˈiː n
+machinery	m ə ʃ ˈiː n ɹ i
+mad	m ˈæ d
+magazine	m ˈæ g ə z ˌiː n
+magic	m ˈæ dʒ ɪ k
+magnetic	m æ g n ˈɛ t ɪ k
+magnitude	m ˈæ g n ɪ t j ˌuː d
+mail	m ˈeɪ l
+main	m ˈeɪ n
+mainly	m ˈeɪ n l i
+maintain	m eɪ n t ˈeɪ n
+maintenance	m ˈeɪ n t n ə n s
+major	m ˈeɪ dʒ ə
+majority	m ə dʒ ˈɒ ɹ ɪ t i
+make	m ˈeɪ k
+maker	m ˈeɪ k ə
+male	m ˈeɪ l
+mall	m ˈɔː l
+man	m ˈæ n
+manage	m ˈæ n ɪ dʒ
+management	m ˈæ n ɪ dʒ m ə n t
+manager	m ˈæ n ɪ dʒ ə
+managerial	m ˌæ n ɪ dʒ ˈɪə ɹ ɪə l
+mandatory	m ˈæ n d ə t ə ɹ i
+manipulate	m ə n ˈɪ p j ʊ l ˌeɪ t
+manipulation	m ə n ˌɪ p j ʊ l ˈeɪ ʃ ə n
+manner	m ˈæ n ə
+manual	m ˈæ n j ʊə l
+manufacture	m ˌæ n j ʊ f ˈæ k tʃ ə
+manufacturer	m ˌæ n j ʊ f ˈæ k tʃ ə ɹ ə
+manuscript	m ˈæ n j ʊ s k ɹ ˌɪ p t
+many	m ˈɛ n i
+map	m ˈæ p
+marble	m ˈɑː b ə l
+march	m ˈɑː tʃ
+margin	m ˈɑː dʒ ɪ n
+marginal	m ˈɑː dʒ ɪ n ə l
+mark	m ˈɑː k
+marker	m ˈɑː k ə
+market	m ˈɑː k ɪ t
+marriage	m ˈæ ɹ ɪ dʒ
+marrow	m ˈæ ɹ əʊ
+marry	m ˈæ ɹ i
+mask	m ˈɑː s k
+mass	m ˈæ s
+massage	m ə s ˈɑː ʒ
+massive	m ˈæ s ɪ v
+master	m ˈɑː s t ə
+match	m ˈæ tʃ
+mate	m ˈeɪ t
+material	m ə t ˈɪə ɹ ɪə l
+maternal	m ə t ˈɜː n ə l
+mathematical	m ˌæ θ ə m ˈæ t ɪ k ə l
+mathematics	m ˌæ θ ə m ˈæ t ɪ k s
+matrix	m ˈeɪ t ɹ ɪ k s
+matter	m ˈæ t ə
+mature	m ə tʃ ˈʊə
+maximize	m ˈæ k s ɪ m ˌaɪ z
+maximum	m ˈæ k s ɪ m ə m
+may	m ˈeɪ
+maybe	m ˈeɪ b i
+mayor	m ˈɛə
+meal	m ˈiː l
+mean	m ˈiː n
+meaningful	m ˈiː n ɪ ŋ f ə l
+meantime	m ˈiː n t ˌaɪ m
+meanwhile	m ˈiː n w ˌaɪ l
+measure	m ˈɛ ʒ ə
+measurement	m ˈɛ ʒ ə m ə n t
+meat	m ˈiː t
+mechanic	m ɪ k ˈæ n ɪ k
+mechanical	m ɪ k ˈæ n ɪ k ə l
+mechanism	m ˈɛ k ə n ˌɪ z ə m
+media	m ˈiː d ɪə
+mediate	m ˈiː d ɪ ˌeɪ t
+medical	m ˈɛ d ɪ k ə l
+medication	m ˌɛ d ɪ k ˈeɪ ʃ ə n
+medicine	m ˈɛ d ɪ s ɪ n
+medium	m ˈiː d ɪə m
+meet	m ˈiː t
+member	m ˈɛ m b ə
+membership	m ˈɛ m b ə ʃ ˌɪ p
+membrane	m ˈɛ m b ɹ ˌeɪ n
+memo	m ˈɛ m ˌəʊ
+memorandum	m ˌɛ m ə ɹ ˈæ n d ə m
+memorize	m ˈɛ m ə ɹ ˌaɪ z
+memory	m ˈɛ m ə ɹ i
+mental	m ˈɛ n t ə l
+mention	m ˈɛ n ʃ ə n
+mentor	m ˈɛ n t ˌɔː
+menu	m ˈɛ n j uː
+merchandise	m ˈɜː tʃ ə n d ˌaɪ z
+merchant	m ˈɜː tʃ ə n t
+mercury	m ˈɜː k j ʊ ɹ i
+mere	m ˈɪə
+merely	m ˈɪə l i
+merge	m ˈɜː dʒ
+merger	m ˈɜː dʒ ə
+merit	m ˈɛ ɹ ɪ t
+mess	m ˈɛ s
+message	m ˈɛ s ɪ dʒ
+messenger	m ˈɛ s ɪ n dʒ ə
+metabolism	m ɪ t ˈæ b ə l ˌɪ z ə m
+metal	m ˈɛ t ə l
+metaphor	m ˈɛ t ə f ɔː
+meter	m ˈiː t ə
+method	m ˈɛ θ ə d
+methodology	m ˌɛ θ ə d ˈɒ l ə dʒ i
+micro	m ˈaɪ k ɹ ˌəʊ
+microphone	m ˈaɪ k ɹ ə f ˌəʊ n
+microwave	m ˈaɪ k ɹ ə w ˌeɪ v
+middle	m ˈɪ d ə l
+midnight	m ˈɪ d n ˌaɪ t
+might	m ˈaɪ t
+migrate	m aɪ g ɹ ˈeɪ t
+migration	m aɪ g ɹ ˈeɪ ʃ ə n
+mild	m ˈaɪ l d
+mile	m ˈaɪ l
+mileage	m ˈaɪ l ɪ dʒ
+military	m ˈɪ l ɪ t ə ɹ i
+milk	m ˈɪ l k
+millimeter	m ˈɪ l ɪ m ˌiː t ə
+mind	m ˈaɪ n d
+mine	m ˈaɪ n
+mineral	m ˈɪ n ə ɹ ə l
+mini	m ˈɪ n i
+minimal	m ˈɪ n ɪ m ə l
+minimize	m ˈɪ n ɪ m ˌaɪ z
+minimum	m ˈɪ n ɪ m ə m
+minister	m ˈɪ n ɪ s t ə
+minor	m ˈaɪ n ə
+minority	m aɪ n ˈɒ ɹ ɪ t i
+minus	m ˈaɪ n ə s
+minute	m ˈɪ n ɪ t
+mirror	m ˈɪ ɹ ə
+miss	m ˈɪ s
+missile	m ˈɪ s aɪ l
+mission	m ˈɪ ʃ ə n
+mistake	m ɪ s t ˈeɪ k
+mister	m ˈɪ s t ə
+mix	m ˈɪ k s
+mixture	m ˈɪ k s tʃ ə
+mobile	m ˈəʊ b aɪ l
+mobility	m əʊ b ˈɪ l ɪ t i
+mode	m ˈəʊ d
+model	m ˈɒ d ə l
+modem	m ˈəʊ d ɛ m
+moderate	m ˈɒ d ə ɹ ˌeɪ t
+modern	m ˈɒ d ə n
+modification	m ˌɒ d ɪ f ɪ k ˈeɪ ʃ ə n
+modify	m ˈɒ d ɪ f ˌaɪ
+module	m ˈɒ dʒ uː l
+mole	m ˈəʊ l
+molecular	m ə l ˈɛ k j ʊ l ə
+molecule	m ˈɒ l ɪ k j ˌuː l
+mom	m ˈɒ m
+moment	m ˈəʊ m ə n t
+momentum	m ə m ˈɛ n t ə m
+monetary	m ˈɐ n ɪ t ə ɹ i
+money	m ˈɐ n i
+monitor	m ˈɒ n ɪ t ə
+monkey	m ˈɐ ŋ k i
+monopoly	m ə n ˈɒ p ə l i
+month	m ˈɐ n θ
+monthly	m ˈɐ n θ l i
+monument	m ˈɒ n j ʊ m ə n t
+mood	m ˈuː d
+moon	m ˈuː n
+moral	m ˈɒ ɹ ə l
+morale	m ɒ ɹ ˈɑː l
+morality	m ə ɹ ˈæ l ɪ t i
+more	m ˈɔː
+moreover	m ɔː ɹ ˈəʊ v ə
+morning	m ˈɔː n ɪ ŋ
+morphological	m ˌɔː f ə l ˈɒ dʒ ɪ k ə l
+morphology	m ɔː f ˈɒ l ə dʒ i
+mortality	m ˌɔː t ˈæ l ɪ t i
+mortgage	m ˈɔː g ɪ dʒ
+mosquito	m ə s k ˈiː t əʊ
+most	m ˈəʊ s t
+mostly	m ˈəʊ s t l i
+mother	m ˈɐ ð ə
+motif	m əʊ t ˈiː f
+motion	m ˈəʊ ʃ ə n
+motivate	m ˈəʊ t ɪ v ˌeɪ t
+motivation	m ˌəʊ t ɪ v ˈeɪ ʃ ə n
+motive	m ˈəʊ t ɪ v
+motor	m ˈəʊ t ə
+motorcycle	m ˈəʊ t ə s ˌaɪ k ə l
+mount	m ˈaʊ n t
+mountain	m ˈaʊ n t ɪ n
+mouse	m ˈaʊ s
+mouth	m ˈaʊ θ
+move	m ˈuː v
+movement	m ˈuː v m ə n t
+movie	m ˈuː v i
+much	m ˈɐ tʃ
+multinational	m ˌɐ l t ɪ n ˈæ ʃ ə n ə l
+multiple	m ˈɐ l t ɪ p ə l
+multiply	m ˈɐ l t ɪ p l aɪ
+murder	m ˈɜː d ə
+muscle	m ˈɐ s ə l
+museum	m j uː z ˈɪə m
+music	m j ˈuː z ɪ k
+musical	m j ˈuː z ɪ k ə l
+musician	m j uː z ˈɪ ʃ ə n
+must	m ˈɐ s t
+mutation	m j uː t ˈeɪ ʃ ə n
+mutual	m j ˈuː tʃ ʊə l
+myself	m ˌaɪ s ˈɛ l f
+mystery	m ˈɪ s t ə ɹ i
+myth	m ˈɪ θ
+nail	n ˈeɪ l
+naked	n ˈeɪ k ɪ d
+name	n ˈeɪ m
+namely	n ˈeɪ m l i
+nap	n ˈæ p
+narrative	n ˈæ ɹ ə t ɪ v
+narrow	n ˈæ ɹ əʊ
+nasty	n ˈɑː s t i
+nation	n ˈeɪ ʃ ə n
+national	n ˈæ ʃ n ə l
+nationalism	n ˈæ ʃ ə n ə l ˌɪ z ə m
+nationwide	n ˈeɪ ʃ ə n w ˌaɪ d
+native	n ˈeɪ t ɪ v
+natural	n ˈæ tʃ ɹ ə l
+naturally	n ˈæ tʃ ɹ ə l i
+nature	n ˈeɪ tʃ ə
+near	n ˈɪə
+nearby	n ˈɪə b ˌaɪ
+nearly	n ˈɪə l i
+neat	n ˈiː t
+necessarily	n ˌɛ s ə s ˈɛ ɹ ɪ l i
+necessary	n ˈɛ s ə s ə ɹ i
+necessity	n ɪ s ˈɛ s ɪ t i
+neck	n ˈɛ k
+necklace	n ˈɛ k l ɪ s
+need	n ˈiː d
+needy	n ˈiː d i
+negative	n ˈɛ g ə t ɪ v
+neglect	n ɪ g l ˈɛ k t
+negotiate	n ɪ g ˈəʊ ʃ ɪ ˌeɪ t
+negotiation	n ɪ g ˌəʊ ʃ ɪ ˈeɪ ʃ ə n
+neighbor	n ˈeɪ b ə
+neighborhood	n ˈeɪ b ə h ˌʊ d
+neither	n ˈaɪ ð ə
+neo	n ˈiː əʊ
+nerve	n ˈɜː v
+nervous	n ˈɜː v ə s
+nest	n ˈɛ s t
+net	n ˈɛ t
+network	n ˈɛ t w ˌɜː k
+neural	n j ˈʊə ɹ ə l
+neuron	n j ˈʊə ɹ ɒ n
+neutral	n j ˈuː t ɹ ə l
+never	n ˈɛ v ə
+nevertheless	n ˌɛ v ə ð ə l ˈɛ s
+new	n j ˈuː
+newly	n j ˈuː l i
+news	n j ˈuː z
+newsletter	n j ˈuː z l ˌɛ t ə
+newspaper	n j ˈuː z p ˌeɪ p ə
+next	n ˈɛ k s t
+nice	n ˈaɪ s
+nicely	n ˈaɪ s l i
+niche	n ˈiː ʃ
+night	n ˈaɪ t
+nitrogen	n ˈaɪ t ɹ ə dʒ ə n
+no	n ˈəʊ
+noble	n ˈəʊ b ə l
+nobody	n ˈəʊ b ə d i
+node	n ˈəʊ d
+noise	n ˈɔɪ z
+noisy	n ˈɔɪ z i
+nominal	n ˈɒ m ɪ n ə l
+nominate	n ˈɒ m ɪ n ˌeɪ t
+nomination	n ˌɒ m ɪ n ˈeɪ ʃ ə n
+non	n ˈɒ n
+none	n ˈɐ n
+nonetheless	n ˌɐ n ð ə l ˈɛ s
+noon	n ˈuː n
+nor	n ˈɔː
+norm	n ˈɔː m
+normal	n ˈɔː m ə l
+normally	n ˈɔː m l i
+north	n ˈɔː θ
+northern	n ˈɔː ð ə n
+nose	n ˈəʊ z
+not	n ˈɒ t
+notation	n əʊ t ˈeɪ ʃ ə n
+note	n ˈəʊ t
+nothing	n ˈɐ θ ɪ ŋ
+notice	n ˈəʊ t ɪ s
+notify	n ˈəʊ t ɪ f ˌaɪ
+notion	n ˈəʊ ʃ ə n
+noun	n ˈaʊ n
+novel	n ˈɒ v ə l
+novice	n ˈɒ v ɪ s
+now	n ˈaʊ
+nowadays	n ˈaʊ ə d ˌeɪ z
+nowhere	n ˈəʊ w ˌɛə
+nuclear	n j ˈuː k l ɪə
+nucleus	n j ˈuː k l ɪə s
+null	n ˈɐ l
+number	n ˈɐ m b ə
+numerical	n j uː m ˈɛ ɹ ɪ k ə l
+numerous	n j ˈuː m ə ɹ ə s
+nurse	n ˈɜː s
+nutrient	n j ˈuː t ɹ ɪə n t
+nutrition	n j uː t ɹ ˈɪ ʃ ə n
+o'clock	ə k l ˈɒ k
+object	ə b dʒ ˈɛ k t
+objection	ə b dʒ ˈɛ k ʃ ə n
+objective	ə b dʒ ˈɛ k t ɪ v
+obligation	ˌɒ b l ɪ g ˈeɪ ʃ ə n
+oblige	ə b l ˈaɪ dʒ
+obscure	ə b s k j ˈʊə
+observation	ˌɒ b z ə v ˈeɪ ʃ ə n
+observe	ə b z ˈɜː v
+observer	ə b z ˈɜː v ə
+obtain	ə b t ˈeɪ n
+obvious	ˈɒ b v ɪə s
+obviously	ˈɒ b v ɪə s l i
+occasion	ə k ˈeɪ ʒ ə n
+occasionally	ə k ˈeɪ ʒ n ə l i
+occupation	ˌɒ k j ʊ p ˈeɪ ʃ ə n
+occupy	ˈɒ k j ʊ p ˌaɪ
+occur	ə k ˈɜː
+occurrence	ə k ˈɐ ɹ ə n s
+ocean	ˈəʊ ʃ ə n
+odd	ˈɒ d
+of	ə v
+off	ˈɒ f
+offense	ə f ˈɛ n s
+offer	ˈɒ f ə
+office	ˈɒ f ɪ s
+officer	ˈɒ f ɪ s ə
+official	ə f ˈɪ ʃ ə l
+officially	ə f ˈɪ ʃ ə l i
+offspring	ˈɒ f s p ɹ ˌɪ ŋ
+often	ˈɒ f ə n
+oil	ˈɔɪ l
+okay	ˌəʊ k ˈeɪ
+old	ˈəʊ l d
+omit	əʊ m ˈɪ t
+on	ˈɒ n
+once	w ˈɐ n s
+one	w ˈɐ n
+ongoing	ˈɒ n g ˌəʊ ɪ ŋ
+online	ˈɒ n l ˌaɪ n
+only	ˈəʊ n l i
+onset	ˈɒ n s ˌɛ t
+onto	ˈɒ n t uː
+onwards	ˈɒ n w ə d z
+open	ˈəʊ p ə n
+opera	ˈɒ p ɹ ə
+operate	ˈɒ p ə ɹ ˌeɪ t
+operation	ˌɒ p ə ɹ ˈeɪ ʃ ə n
+operational	ˌɒ p ə ɹ ˈeɪ ʃ ə n ə l
+operator	ˈɒ p ə ɹ ˌeɪ t ə
+opinion	ə p ˈɪ n j ə n
+opponent	ə p ˈəʊ n ə n t
+opportunity	ˌɒ p ə t j ˈuː n ɪ t i
+oppose	ə p ˈəʊ z
+opposite	ˈɒ p ə z ɪ t
+opposition	ˌɒ p ə z ˈɪ ʃ ə n
+opt	ˈɒ p t
+optical	ˈɒ p t ɪ k ə l
+optimal	ˈɒ p t ɪ m ə l
+optimistic	ˌɒ p t ɪ m ˈɪ s t ɪ k
+optimum	ˈɒ p t ɪ m ə m
+option	ˈɒ p ʃ ə n
+optional	ˈɒ p ʃ ə n ə l
+or	ɔː
+oral	ˈɒ ɹ ə l
+orange	ˈɒ ɹ ɪ n dʒ
+orchestra	ˈɔː k ɪ s t ɹ ə
+order	ˈɔː d ə
+ordinary	ˈɔː d ɪ n ə ɹ i
+organ	ˈɔː g ə n
+organic	ˌɔː g ˈæ n ɪ k
+organism	ˈɔː g ə n ˌɪ z ə m
+organization	ˌɔː g ə n aɪ z ˈeɪ ʃ ə n
+organizational	ˌɔː g ə n aɪ z ˈeɪ ʃ ə n ə l
+organize	ˈɔː g ə n ˌaɪ z
+organizer	ˈɔː g ə n ˌaɪ z ə
+orient	ˈɔː ɹ ɪə n t
+orientation	ˌɔː ɹ ɪ ɛ n t ˈeɪ ʃ ə n
+origin	ˈɒ ɹ ɪ dʒ ɪ n
+original	ə ɹ ˈɪ dʒ ɪ n ə l
+originally	ə ɹ ˈɪ dʒ n ə l i
+oscillation	ˌɒ s ɪ l ˈeɪ ʃ ə n
+other	ˈɐ ð ə
+otherwise	ˈɐ ð ə w ˌaɪ z
+ought	ˈɔː t
+ourselves	ˌaʊ ə s ˈɛ l v z
+out	ˈaʊ t
+outcome	ˈaʊ t k ˌɐ m
+outdoor	ˈaʊ t d ˌɔː
+outer	ˈaʊ t ə
+outfit	ˈaʊ t f ˌɪ t
+outlet	ˈaʊ t l ˌɛ t
+outline	ˈaʊ t l ˌaɪ n
+outlook	ˈaʊ t l ˌʊ k
+output	ˈaʊ t p ˌʊ t
+outside	ˈaʊ t s aɪ d
+outstanding	ˌaʊ t s t ˈæ n d ɪ ŋ
+oval	ˈəʊ v ə l
+oven	ˈɐ v ə n
+over	ˈəʊ v ə
+overall	ˈəʊ v ə ɹ ɔː l
+overcome	ˈəʊ v ə k ˌɐ m
+overhead	ˈəʊ v ə h ˌɛ d
+overlap	ˈəʊ v ə l ˌæ p
+overlook	əʊ v ə l ˈʊ k
+overnight	ˈəʊ v ə n aɪ t
+overseas	əʊ v ə s ˈiː z
+overtime	ˈəʊ v ə t ˌaɪ m
+overview	ˈəʊ v ə v j ˌuː
+owe	ˈəʊ
+own	ˈəʊ n
+owner	ˈəʊ n ə
+ownership	ˈəʊ n ə ʃ ˌɪ p
+oxidize	ˈɒ k s ɪ d ˌaɪ z
+oxygen	ˈɒ k s ɪ dʒ ə n
+pace	p ˈeɪ s
+pack	p ˈæ k
+package	p ˈæ k ɪ dʒ
+packet	p ˈæ k ɪ t
+pad	p ˈæ d
+page	p ˈeɪ dʒ
+pain	p ˈeɪ n
+painful	p ˈeɪ n f ə l
+paint	p ˈeɪ n t
+painter	p ˈeɪ n t ə
+pair	p ˈɛə
+pale	p ˈeɪ l
+pamphlet	p ˈæ m f l ɪ t
+pan	p ˈæ n
+panel	p ˈæ n ə l
+panic	p ˈæ n ɪ k
+pant	p ˈæ n t
+paper	p ˈeɪ p ə
+paperback	p ˈeɪ p ə b ˌæ k
+paperwork	p ˈeɪ p ə w ˌɜː k
+par	p ˈɑː
+parade	p ə ɹ ˈeɪ d
+paradigm	p ˈæ ɹ ə d ˌaɪ m
+paradox	p ˈæ ɹ ə d ɒ k s
+paragraph	p ˈæ ɹ ə g ɹ ˌɑː f
+parallel	p ˈæ ɹ ə l ˌɛ l
+parameter	p ə ɹ ˈæ m ɪ t ə
+parcel	p ˈɑː s ə l
+pardon	p ˈɑː d ə n
+parent	p ˈɛə ɹ ə n t
+parental	p ə ɹ ˈɛ n t ə l
+parenthesis	p ə ɹ ˈɛ n θ ɪ s ɪ s
+park	p ˈɑː k
+part	p ˈɑː t
+partial	p ˈɑː ʃ ə l
+partially	p ˈɑː ʃ ə l i
+participant	p ɑː t ˈɪ s ɪ p ə n t
+participate	p ɑː t ˈɪ s ɪ p ˌeɪ t
+participation	p ɑː t ˌɪ s ɪ p ˈeɪ ʃ ə n
+particle	p ˈɑː t ɪ k ə l
+particular	p ə t ˈɪ k j ʊ l ə
+particularly	p ə t ˈɪ k j ʊ l ə l i
+partition	p ɑː t ˈɪ ʃ ə n
+partly	p ˈɑː t l i
+partner	p ˈɑː t n ə
+partnership	p ˈɑː t n ə ʃ ˌɪ p
+party	p ˈɑː t i
+pass	p ˈɑː s
+passage	p ˈæ s ɪ dʒ
+passenger	p ˈæ s ə n dʒ ə
+passion	p ˈæ ʃ ə n
+passport	p ˈɑː s p ˌɔː t
+password	p ˈɑː s w ˌɜː d
+past	p ˈɑː s t
+pasta	p ˈæ s t ə
+pastry	p ˈeɪ s t ɹ i
+patent	p ˈæ t ə n t
+path	p ˈɑː θ
+pathway	p ˈɑː θ w ˌeɪ
+patience	p ˈeɪ ʃ ə n s
+patient	p ˈeɪ ʃ ə n t
+patron	p ˈeɪ t ɹ ə n
+pattern	p ˈæ t ə n
+pause	p ˈɔː z
+pay	p ˈeɪ
+payable	p ˈeɪ ə b ə l
+payment	p ˈeɪ m ə n t
+payroll	p ˈeɪ ɹ ˌəʊ l
+peace	p ˈiː s
+peak	p ˈiː k
+peasant	p ˈɛ z ə n t
+pedestrian	p ɪ d ˈɛ s t ɹ ɪə n
+peer	p ˈɪə
+pen	p ˈɛ n
+penalty	p ˈɛ n ə l t i
+pension	p ˈɛ n ʃ ə n
+people	p ˈiː p ə l
+pepper	p ˈɛ p ə
+per	p ə
+perceive	p ə s ˈiː v
+percent	p ə s ˈɛ n t
+percentage	p ə s ˈɛ n t ɪ dʒ
+perception	p ə s ˈɛ p ʃ ə n
+perfect	p ˈɜː f ˌɪ k t
+perfectly	p ˈɜː f ɪ k t l i
+perform	p ə f ˈɔː m
+performance	p ə f ˈɔː m ə n s
+performer	p ə f ˈɔː m ə
+perhaps	p ə h ˈæ p s
+period	p ˈɪə ɹ ɪə d
+periodic	p ˌɪə ɹ ɪ ˈɒ d ɪ k
+periodically	p ˌɪə ɹ ɪ ˈɒ d ɪ k ə l i
+peripheral	p ə ɹ ˈɪ f ɹ ə l
+permanent	p ˈɜː m ə n ə n t
+permanently	p ˈɜː m ə n ə n t l i
+permission	p ə m ˈɪ ʃ ə n
+permit	p ˈɜː m ˌɪ t
+person	p ˈɜː s ə n
+personal	p ˈɜː s ə n ə l
+personality	p ˌɜː s ə n ˈæ l ɪ t i
+personally	p ˈɜː s ə n l i
+personnel	p ˌɜː s ə n ˈɛ l
+perspective	p ə s p ˈɛ k t ɪ v
+persuade	p ə s w ˈeɪ d
+pest	p ˈɛ s t
+pesticide	p ˈɛ s t ɪ s ˌaɪ d
+pet	p ˈɛ t
+petition	p ɪ t ˈɪ ʃ ə n
+pharmaceutical	f ˌɑː m ə s j ˈuː t ɪ k ə l
+pharmacy	f ˈɑː m ə s i
+phase	f ˈeɪ z
+phenomenal	f ɪ n ˈɒ m ɪ n ə l
+phenomenon	f ɪ n ˈɒ m ɪ n ə n
+philosopher	f ɪ l ˈɒ s ə f ə
+philosophical	f ˌɪ l ə s ˈɒ f ɪ k ə l
+philosophy	f ɪ l ˈɒ s ə f i
+phone	f ˈəʊ n
+phonological	f ˌɒ n ə l ˈɒ dʒ ɪ k ə l
+phosphate	f ˈɒ s f eɪ t
+photo	f ˈəʊ t ˌəʊ
+photograph	f ˈəʊ t ə g ɹ ˌɑː f
+photographer	f ə t ˈɒ g ɹ ə f ə
+photographic	f ˌəʊ t ə g ɹ ˈæ f ɪ k
+photography	f ə t ˈɒ g ɹ ə f i
+phrase	f ɹ ˈeɪ z
+physical	f ˈɪ z ɪ k ə l
+physically	f ˈɪ z ɪ k l i
+physician	f ɪ z ˈɪ ʃ ə n
+physics	f ˈɪ z ɪ k s
+physiological	f ˌɪ z ɪə l ˈɒ dʒ ɪ k ə l
+pi	p ˈaɪ
+piano	p ɪ ˈæ n əʊ
+pick	p ˈɪ k
+picnic	p ˈɪ k n ˌɪ k
+picture	p ˈɪ k tʃ ə
+pie	p ˈaɪ
+piece	p ˈiː s
+pig	p ˈɪ g
+pile	p ˈaɪ l
+pill	p ˈɪ l
+pillow	p ˈɪ l əʊ
+pilot	p ˈaɪ l ə t
+pink	p ˈɪ ŋ k
+pipe	p ˈaɪ p
+pitch	p ˈɪ tʃ
+pizza	p ˈiː t s ə
+place	p l ˈeɪ s
+placement	p l ˈeɪ s m ə n t
+plain	p l ˈeɪ n
+plan	p l ˈæ n
+plane	p l ˈeɪ n
+planet	p l ˈæ n ɪ t
+planner	p l ˈæ n ə
+plant	p l ˈɑː n t
+plantation	p l æ n t ˈeɪ ʃ ə n
+plastic	p l ˈæ s t ɪ k
+plate	p l ˈeɪ t
+platform	p l ˈæ t f ˌɔː m
+plausible	p l ˈɔː z ɪ b ə l
+play	p l ˈeɪ
+player	p l ˈeɪ ə
+pleasant	p l ˈɛ z ə n t
+please	p l ˈiː z
+pleasure	p l ˈɛ ʒ ə
+plenty	p l ˈɛ n t i
+plot	p l ˈɒ t
+plug	p l ˈɐ g
+plumber	p l ˈɐ m ə
+plural	p l ˈʊə ɹ ə l
+plus	p l ˈɐ s
+pocket	p ˈɒ k ɪ t
+poem	p ˈəʊ ɪ m
+poet	p ˈəʊ ɪ t
+poetry	p ˈəʊ ɪ t ɹ i
+point	p ˈɔɪ n t
+polar	p ˈəʊ l ə
+pole	p ˈəʊ l
+police	p ə l ˈiː s
+policy	p ˈɒ l ɪ s i
+polish	p ˈɒ l ɪ ʃ
+polite	p ə l ˈaɪ t
+political	p ə l ˈɪ t ɪ k ə l
+politically	p ə l ˈɪ t ɪ k ə l i
+politician	p ˌɒ l ɪ t ˈɪ ʃ ə n
+politics	p ˈɒ l ɪ t ˌɪ k s
+poll	p ˈəʊ l
+pollute	p ə l ˈuː t
+pollution	p ə l ˈuː ʃ ə n
+pool	p ˈuː l
+poor	p ˈɔː
+poorly	p ˈɔː l i
+pop	p ˈɒ p
+popcorn	p ˈɒ p k ˌɔː n
+popular	p ˈɒ p j ʊ l ə
+popularity	p ˌɒ p j ʊ l ˈæ ɹ ɪ t i
+population	p ˌɒ p j ʊ l ˈeɪ ʃ ə n
+port	p ˈɔː t
+portable	p ˈɔː t ə b ə l
+portfolio	p ɔː t f ˈəʊ l ɪ əʊ
+portion	p ˈɔː ʃ ə n
+portrait	p ˈɔː t ɹ ɪ t
+portray	p ɔː t ɹ ˈeɪ
+portrayal	p ɔː t ɹ ˈeɪ ə l
+pose	p ˈəʊ z
+position	p ə z ˈɪ ʃ ə n
+positive	p ˈɒ z ɪ t ɪ v
+positively	p ˈɒ z ɪ t ɪ v l i
+possess	p ə z ˈɛ s
+possession	p ə z ˈɛ ʃ ə n
+possibility	p ˌɒ s ɪ b ˈɪ l ɪ t i
+possible	p ˈɒ s ɪ b ə l
+possibly	p ˈɒ s ɪ b l i
+post	p ˈəʊ s t
+postage	p ˈəʊ s t ɪ dʒ
+postal	p ˈəʊ s t ə l
+postcard	p ˈəʊ s k ˌɑː d
+poster	p ˈəʊ s t ə
+postgraduate	p əʊ s t g ɹ ˈæ d j ʊə t
+postpone	p əʊ s t p ˈəʊ n
+pot	p ˈɒ t
+potassium	p ə t ˈæ s ɪə m
+potato	p ə t ˈeɪ t ˌəʊ
+potential	p ə t ˈɛ n ʃ ə l
+potentially	p ə t ˈɛ n ʃ ə l i
+pottery	p ˈɒ t ə ɹ i
+pound	p ˈaʊ n d
+pour	p ˈɔː
+poverty	p ˈɒ v ə t i
+powder	p ˈaʊ d ə
+power	p ˈaʊ ə
+powerful	p ˈaʊ ə f ə l
+practical	p ɹ ˈæ k t ɪ k ə l
+practice	p ɹ ˈæ k t ɪ s
+practitioner	p ɹ æ k t ˈɪ ʃ n ə
+pragmatic	p ɹ æ g m ˈæ t ɪ k
+praise	p ɹ ˈeɪ z
+pray	p ɹ ˈeɪ
+precede	p ɹ ɪ s ˈiː d
+precipitate	p ɹ ɪ s ˈɪ p ɪ t ˌeɪ t
+precipitation	p ɹ ɪ s ˌɪ p ɪ t ˈeɪ ʃ ə n
+precise	p ɹ ɪ s ˈaɪ s
+precisely	p ɹ ɪ s ˈaɪ s l i
+predator	p ɹ ˈɛ d ə t ə
+predict	p ɹ ɪ d ˈɪ k t
+prediction	p ɹ ɪ d ˈɪ k ʃ ə n
+predominantly	p ɹ ɪ d ˈɒ m ɪ n ə n t l i
+prefer	p ɹ ɪ f ˈɜː
+preference	p ɹ ˈɛ f ɹ ə n s
+pregnancy	p ɹ ˈɛ g n ə n s i
+pregnant	p ɹ ˈɛ g n ə n t
+prejudice	p ɹ ˈɛ dʒ ə d ɪ s
+preliminary	p ɹ ɪ l ˈɪ m ɪ n ə ɹ i
+premise	p ɹ ˈɛ m ɪ s
+premium	p ɹ ˈiː m ɪə m
+preparation	p ɹ ˌɛ p ə ɹ ˈeɪ ʃ ə n
+prepare	p ɹ ɪ p ˈɛə
+prescribe	p ɹ ɪ s k ɹ ˈaɪ b
+prescription	p ɹ ɪ s k ɹ ˈɪ p ʃ ə n
+presence	p ɹ ˈɛ z ə n s
+present	p ɹ ɪ z ˈɛ n t
+presentation	p ɹ ˌɛ z ə n t ˈeɪ ʃ ə n
+preserve	p ɹ ɪ z ˈɜː v
+president	p ɹ ˈɛ z ɪ d ə n t
+presidential	p ɹ ˌɛ z ɪ d ˈɛ n ʃ ə l
+press	p ɹ ˈɛ s
+pressure	p ɹ ˈɛ ʃ ə
+prestigious	p ɹ ɛ s t ˈɪ dʒ ə s
+presumably	p ɹ ɪ z j ˈuː m ə b l i
+presume	p ɹ ɪ z j ˈuː m
+pretend	p ɹ ɪ t ˈɛ n d
+pretty	p ɹ ˈɪ t i
+prevalence	p ɹ ˈɛ v ə l ə n s
+prevent	p ɹ ɪ v ˈɛ n t
+preview	p ɹ ˈiː v j ˌuː
+previous	p ɹ ˈiː v ɪə s
+previously	p ɹ ˈiː v ɪə s l i
+prey	p ɹ ˈeɪ
+price	p ɹ ˈaɪ s
+pride	p ɹ ˈaɪ d
+primarily	p ɹ ˈaɪ m ə ɹ ɪ l i
+primary	p ɹ ˈaɪ m ə ɹ i
+prime	p ɹ ˈaɪ m
+primer	p ɹ ˈaɪ m ə
+primitive	p ɹ ˈɪ m ɪ t ɪ v
+principal	p ɹ ˈɪ n s ɪ p ə l
+principle	p ɹ ˈɪ n s ɪ p ə l
+print	p ɹ ˈɪ n t
+printer	p ɹ ˈɪ n t ə
+prior	p ɹ ˈaɪ ə
+priority	p ɹ aɪ ˈɒ ɹ ɪ t i
+prison	p ɹ ˈɪ z ə n
+prisoner	p ɹ ˈɪ z n ə
+private	p ɹ ˈaɪ v ɪ t
+privilege	p ɹ ˈɪ v l ɪ dʒ
+prize	p ɹ ˈaɪ z
+pro	p ɹ ˈəʊ
+probability	p ɹ ˌɒ b ə b ˈɪ l ɪ t i
+probable	p ɹ ˈɒ b ə b ə l
+probably	p ɹ ˈɒ b ə b l i
+probe	p ɹ ˈəʊ b
+problem	p ɹ ˈɒ b l ə m
+problematic	p ɹ ˌɒ b l ə m ˈæ t ɪ k
+procedure	p ɹ ə s ˈiː dʒ ə
+proceed	p ɹ ə s ˈiː d
+process	p ɹ ˈəʊ s ˌɛ s
+processor	p ɹ ˈəʊ s ˌɛ s ə
+produce	p ɹ ə d j ˈuː s
+producer	p ɹ ə d j ˈuː s ə
+product	p ɹ ˈɒ d ɐ k t
+production	p ɹ ə d ˈɐ k ʃ ə n
+productive	p ɹ ə d ˈɐ k t ɪ v
+productivity	p ɹ ˌɒ d ɐ k t ˈɪ v ɪ t i
+profession	p ɹ ə f ˈɛ ʃ ə n
+professional	p ɹ ə f ˈɛ ʃ ə n ə l
+professionally	p ɹ ə f ˈɛ ʃ ə n ə l i
+professor	p ɹ ə f ˈɛ s ə
+profile	p ɹ ˈəʊ f ˌaɪ l
+profit	p ɹ ˈɒ f ɪ t
+profitable	p ɹ ˈɒ f ɪ t ə b ə l
+profound	p ɹ ə f ˈaʊ n d
+program	p ɹ ˈəʊ g ɹ ˌæ m
+programmer	p ɹ ˈəʊ g ɹ ˌæ m ə
+progress	p ɹ ˈəʊ g ɹ ˌɛ s
+progression	p ɹ ə g ɹ ˈɛ ʃ ə n
+progressive	p ɹ ə g ɹ ˈɛ s ɪ v
+prohibit	p ɹ əʊ h ˈɪ b ɪ t
+project	p ɹ ˈɒ dʒ ɛ k t
+projection	p ɹ ə dʒ ˈɛ k ʃ ə n
+projector	p ɹ ə dʒ ˈɛ k t ə
+prominent	p ɹ ˈɒ m ɪ n ə n t
+promise	p ɹ ˈɒ m ɪ s
+promote	p ɹ ə m ˈəʊ t
+promotion	p ɹ ə m ˈəʊ ʃ ə n
+promotional	p ɹ ə m ˈəʊ ʃ ə n ə l
+prompt	p ɹ ˈɒ m p t
+promptly	p ɹ ˈɒ m p l i
+pronounce	p ɹ ə n ˈaʊ n s
+proof	p ɹ ˈuː f
+proper	p ɹ ˈɒ p ə
+properly	p ɹ ˈɒ p ə l i
+property	p ɹ ˈɒ p ə t i
+proportion	p ɹ ə p ˈɔː ʃ ə n
+proposal	p ɹ ə p ˈəʊ z ə l
+propose	p ɹ ə p ˈəʊ z
+proposition	p ɹ ˌɒ p ə z ˈɪ ʃ ə n
+prospect	p ɹ ˈɒ s p ɛ k t
+prospective	p ɹ ə s p ˈɛ k t ɪ v
+protect	p ɹ ə t ˈɛ k t
+protection	p ɹ ə t ˈɛ k ʃ ə n
+protective	p ɹ ə t ˈɛ k t ɪ v
+protein	p ɹ ˈəʊ t ˌiː n
+protest	p ɹ ˈəʊ t ɛ s t
+protocol	p ɹ ˈəʊ t ə k ˌɒ l
+proton	p ɹ ˈəʊ t ɒ n
+proud	p ɹ ˈaʊ d
+prove	p ɹ ˈuː v
+provide	p ɹ ə v ˈaɪ d
+provider	p ɹ ə v ˈaɪ d ə
+province	p ɹ ˈɒ v ɪ n s
+provision	p ɹ ə v ˈɪ ʒ ə n
+psychiatric	s ˌaɪ k ɪ ˈæ t ɹ ɪ k
+psychological	s ˌaɪ k ə l ˈɒ dʒ ɪ k ə l
+psychologist	s aɪ k ˈɒ l ə dʒ ɪ s t
+psychology	s aɪ k ˈɒ l ə dʒ i
+pub	p ˈɐ b
+public	p ˈɐ b l ɪ k
+publication	p ˌɐ b l ɪ k ˈeɪ ʃ ə n
+publicity	p ə b l ˈɪ s ɪ t i
+publish	p ˈɐ b l ɪ ʃ
+publisher	p ˈɐ b l ɪ ʃ ə
+pull	p ˈʊ l
+pulse	p ˈɐ l s
+pump	p ˈɐ m p
+punch	p ˈɐ n tʃ
+punish	p ˈɐ n ɪ ʃ
+punishment	p ˈɐ n ɪ ʃ m ə n t
+pupil	p j ˈuː p ə l
+purchase	p ˈɜː tʃ ɪ s
+purchaser	p ˈɜː tʃ ɪ s ə
+pure	p j ˈʊə
+purely	p j ˈʊə l i
+purpose	p ˈɜː p ə s
+purse	p ˈɜː s
+pursue	p ə s j ˈuː
+push	p ˈʊ ʃ
+put	p ˈʊ t
+puzzle	p ˈɐ z ə l
+qualification	k w ˌɒ l ɪ f ɪ k ˈeɪ ʃ ə n
+qualify	k w ˈɒ l ɪ f ˌaɪ
+qualitative	k w ˈɒ l ɪ t ə t ɪ v
+quality	k w ˈɒ l ɪ t i
+quantitative	k w ˈɒ n t ɪ t ə t ɪ v
+quantity	k w ˈɒ n t ɪ t i
+quantum	k w ˈɒ n t ə m
+quarter	k w ˈɔː t ə
+quarterly	k w ˈɔː t ə l i
+query	k w ˈɪə ɹ i
+question	k w ˈɛ s tʃ ə n
+questionnaire	k w ˌɛ s tʃ ə n ˈɛə
+quick	k w ˈɪ k
+quickly	k w ˈɪ k l i
+quiet	k w ˈaɪ ə t
+quietly	k w ˈaɪ ə t l i
+quit	k w ˈɪ t
+quite	k w ˈaɪ t
+quiz	k w ˈɪ z
+quotation	k w əʊ t ˈeɪ ʃ ə n
+quote	k w ˈəʊ t
+race	ɹ ˈeɪ s
+racial	ɹ ˈeɪ ʃ ə l
+rack	ɹ ˈæ k
+radar	ɹ ˈeɪ d ˌɑː
+radiation	ɹ ˌeɪ d ɪ ˈeɪ ʃ ə n
+radical	ɹ ˈæ d ɪ k ə l
+radio	ɹ ˈeɪ d ɪ ˌəʊ
+radius	ɹ ˈeɪ d ɪə s
+rail	ɹ ˈeɪ l
+railway	ɹ ˈeɪ l w ˌeɪ
+rain	ɹ ˈeɪ n
+rainfall	ɹ ˈeɪ n f ˌɔː l
+rainy	ɹ ˈeɪ n i
+raise	ɹ ˈeɪ z
+random	ɹ ˈæ n d ə m
+randomize	ɹ ˈæ n d ə m ˌaɪ z
+randomly	ɹ ˈæ n d ə m l i
+range	ɹ ˈeɪ n dʒ
+rank	ɹ ˈæ ŋ k
+rapid	ɹ ˈæ p ɪ d
+rapidly	ɹ ˈæ p ɪ d l i
+rare	ɹ ˈɛə
+rarely	ɹ ˈɛə l i
+rat	ɹ ˈæ t
+rate	ɹ ˈeɪ t
+rather	ɹ ˈɑː ð ə
+ratio	ɹ ˈeɪ ʃ ɪ ˌəʊ
+rational	ɹ ˈæ ʃ n ə l
+rationality	ɹ ˌæ ʃ ə n ˈæ l ɪ t i
+raw	ɹ ˈɔː
+ray	ɹ ˈeɪ
+reach	ɹ ˈiː tʃ
+react	ɹ ɪ ˈæ k t
+reaction	ɹ ɪ ˈæ k ʃ ə n
+reactor	ɹ ɪ ˈæ k t ə
+read	ɹ ˈiː d
+reader	ɹ ˈiː d ə
+readily	ɹ ˈɛ d ɪ l i
+ready	ɹ ˈɛ d i
+real	ɹ ˈɪə l
+realism	ɹ ˈɪə l ɪ z ə m
+realistic	ɹ ˌɪə l ˈɪ s t ɪ k
+reality	ɹ ɪ ˈæ l ɪ t i
+realize	ɹ ˈɪə l ˌaɪ z
+really	ɹ ˈɪə l i
+realm	ɹ ˈɛ l m
+realtor	ɹ ˈɪə l t ə
+rear	ɹ ˈɪə
+reason	ɹ ˈiː z ə n
+reasonable	ɹ ˈiː z n ə b ə l
+reasonably	ɹ ˈiː z ə n ə b l i
+reassure	ɹ ˌiː ə ʃ ˈʊə
+rebate	ɹ ˈiː b ˌeɪ t
+recall	ɹ ɪ k ˈɔː l
+receipt	ɹ ɪ s ˈiː t
+receive	ɹ ɪ s ˈiː v
+recent	ɹ ˈiː s ə n t
+recently	ɹ ˈiː s ə n t l i
+reception	ɹ ɪ s ˈɛ p ʃ ə n
+receptor	ɹ ɪ s ˈɛ p t ə
+recession	ɹ ɪ s ˈɛ ʃ ə n
+recipe	ɹ ˈɛ s ɪ p i
+recipient	ɹ ɪ s ˈɪ p ɪə n t
+reckon	ɹ ˈɛ k ə n
+recognition	ɹ ˌɛ k ə g n ˈɪ ʃ ə n
+recognize	ɹ ˈɛ k ə g n ˌaɪ z
+recommend	ɹ ˌɛ k ə m ˈɛ n d
+recommendation	ɹ ˌɛ k ə m ə n d ˈeɪ ʃ ə n
+reconstruct	ɹ ˌiː k ə n s t ɹ ˈɐ k t
+record	ɹ ˈɛ k ɔː d
+recover	ɹ ɪ k ˈɐ v ə
+recovery	ɹ ɪ k ˈɐ v ɹ i
+recreation	ɹ ˌɛ k ɹ ɪ ˈeɪ ʃ ə n
+recreational	ɹ ˌɛ k ɹ ɪ ˈeɪ ʃ ə n ə l
+recruit	ɹ ɪ k ɹ ˈuː t
+recruitment	ɹ ɪ k ɹ ˈuː t m ə n t
+recur	ɹ ɪ k ˈɜː
+red	ɹ ˈɛ d
+reduce	ɹ ɪ d j ˈuː s
+reduction	ɹ ɪ d ˈɐ k ʃ ə n
+refer	ɹ ɪ f ˈɜː
+referee	ɹ ˌɛ f ə ɹ ˈiː
+reference	ɹ ˈɛ f ɹ ə n s
+referral	ɹ ɪ f ˈɛ ɹ ə l
+reflect	ɹ ɪ f l ˈɛ k t
+reflection	ɹ ɪ f l ˈɛ k ʃ ə n
+reform	ɹ ɪ f ˈɔː m
+refresh	ɹ ɪ f ɹ ˈɛ ʃ
+refrigerator	ɹ ɪ f ɹ ˈɪ dʒ ə ɹ ˌeɪ t ə
+refugee	ɹ ˈɛ f j uː dʒ i
+refund	ɹ ˈiː f ˌɐ n d
+refuse	ɹ ɪ f j ˈuː z
+regard	ɹ ɪ g ˈɑː d
+regardless	ɹ ɪ g ˈɑː d l ɪ s
+regime	ɹ eɪ ʒ ˈiː m
+region	ɹ ˈiː dʒ ə n
+regional	ɹ ˈiː dʒ ə n ə l
+register	ɹ ˈɛ dʒ ɪ s t ə
+registration	ɹ ˌɛ dʒ ɪ s t ɹ ˈeɪ ʃ ə n
+regression	ɹ ɪ g ɹ ˈɛ ʃ ə n
+regret	ɹ ɪ g ɹ ˈɛ t
+regular	ɹ ˈɛ g j ʊ l ə
+regularly	ɹ ˈɛ g j ʊ l ə l i
+regulate	ɹ ˈɛ g j ʊ l ˌeɪ t
+regulation	ɹ ˌɛ g j ʊ l ˈeɪ ʃ ə n
+rehabilitation	ɹ ˌiː ə b ɪ l ɪ t ˈeɪ ʃ ə n
+rehearsal	ɹ ɪ h ˈɜː s ə l
+reinforce	ɹ ˌiː ɪ n f ˈɔː s
+reject	ɹ ɪ dʒ ˈɛ k t
+rejection	ɹ ɪ dʒ ˈɛ k ʃ ə n
+relate	ɹ ɪ l ˈeɪ t
+relation	ɹ ɪ l ˈeɪ ʃ ə n
+relationship	ɹ ɪ l ˈeɪ ʃ ə n ʃ ˌɪ p
+relative	ɹ ˈɛ l ə t ɪ v
+relatively	ɹ ˈɛ l ə t ɪ v l i
+relax	ɹ ɪ l ˈæ k s
+relaxation	ɹ ˌiː l æ k s ˈeɪ ʃ ə n
+release	ɹ ɪ l ˈiː s
+relevant	ɹ ˈɛ l ɪ v ə n t
+reliability	ɹ ɪ l ˌaɪ ə b ˈɪ l ɪ t i
+reliable	ɹ ɪ l ˈaɪ ə b ə l
+relief	ɹ ɪ l ˈiː f
+relieve	ɹ ɪ l ˈiː v
+religion	ɹ ɪ l ˈɪ dʒ ə n
+religious	ɹ ɪ l ˈɪ dʒ ə s
+relocation	ɹ ɪ l əʊ k ˈeɪ ʃ ə n
+reluctant	ɹ ɪ l ˈɐ k t ə n t
+rely	ɹ ɪ l ˈaɪ
+remain	ɹ ɪ m ˈeɪ n
+remainder	ɹ ɪ m ˈeɪ n d ə
+remark	ɹ ɪ m ˈɑː k
+remarkable	ɹ ɪ m ˈɑː k ə b ə l
+remember	ɹ ɪ m ˈɛ m b ə
+remind	ɹ ɪ m ˈaɪ n d
+reminder	ɹ ɪ m ˈaɪ n d ə
+remote	ɹ ɪ m ˈəʊ t
+removal	ɹ ɪ m ˈuː v ə l
+remove	ɹ ɪ m ˈuː v
+render	ɹ ˈɛ n d ə
+renew	ɹ ɪ n j ˈuː
+renewal	ɹ ɪ n j ˈuː ə l
+rent	ɹ ˈɛ n t
+rental	ɹ ˈɛ n t ə l
+repair	ɹ ɪ p ˈɛə
+repeat	ɹ ɪ p ˈiː t
+repeatedly	ɹ ɪ p ˈiː t ɪ d l i
+repertoire	ɹ ˈɛ p ə t w ˌɑː
+repetition	ɹ ˌɛ p ɪ t ˈɪ ʃ ə n
+replace	ɹ ɪ p l ˈeɪ s
+replacement	ɹ ɪ p l ˈeɪ s m ə n t
+replicate	ɹ ˈɛ p l ɪ k ˌeɪ t
+replication	ɹ ˌɛ p l ɪ k ˈeɪ ʃ ə n
+reply	ɹ ɪ p l ˈaɪ
+report	ɹ ɪ p ˈɔː t
+reporter	ɹ ɪ p ˈɔː t ə
+represent	ɹ ˌɛ p ɹ ɪ z ˈɛ n t
+representation	ɹ ˌɛ p ɹ ɪ z ɛ n t ˈeɪ ʃ ə n
+representative	ɹ ˌɛ p ɹ ɪ z ˈɛ n t ə t ɪ v
+reproduce	ɹ ˌiː p ɹ ə d j ˈuː s
+reproduction	ɹ ˌiː p ɹ ə d ˈɐ k ʃ ə n
+republic	ɹ ɪ p ˈɐ b l ɪ k
+reputation	ɹ ˌɛ p j ʊ t ˈeɪ ʃ ə n
+request	ɹ ɪ k w ˈɛ s t
+require	ɹ ɪ k w ˈaɪ ə
+requirement	ɹ ɪ k w ˈaɪ ə m ə n t
+rescue	ɹ ˈɛ s k j uː
+research	ɹ ɪ s ˈɜː tʃ
+researcher	ɹ ɪ s ˈɜː tʃ ə
+resemble	ɹ ɪ z ˈɛ m b ə l
+reservation	ɹ ˌɛ z ə v ˈeɪ ʃ ə n
+reserve	ɹ ɪ z ˈɜː v
+reservoir	ɹ ˈɛ z ə v w ˌɑː
+residence	ɹ ˈɛ z ɪ d ə n s
+resident	ɹ ˈɛ z ɪ d ə n t
+residential	ɹ ˌɛ z ɪ d ˈɛ n ʃ ə l
+residual	ɹ ɪ z ˈɪ d j ʊə l
+residue	ɹ ˈɛ z ɪ d j ˌuː
+resign	ɹ ɪ z ˈaɪ n
+resignation	ɹ ˌɛ z ɪ g n ˈeɪ ʃ ə n
+resist	ɹ ɪ z ˈɪ s t
+resistance	ɹ ɪ z ˈɪ s t ə n s
+resistant	ɹ ɪ z ˈɪ s t ə n t
+resolution	ɹ ˌɛ z ə l ˈuː ʃ ə n
+resolve	ɹ ɪ z ˈɒ l v
+resort	ɹ ɪ z ˈɔː t
+resource	ɹ ɪ s ˈɔː s
+respect	ɹ ɪ s p ˈɛ k t
+respectively	ɹ ɪ s p ˈɛ k t ɪ v l i
+respiratory	ɹ ɪ s p ˈɪ ɹ ə t ə ɹ i
+respond	ɹ ɪ s p ˈɒ n d
+respondent	ɹ ɪ s p ˈɒ n d ə n t
+response	ɹ ɪ s p ˈɒ n s
+responsibility	ɹ ɪ s p ˌɒ n s ɪ b ˈɪ l ɪ t i
+responsible	ɹ ɪ s p ˈɒ n s ɪ b ə l
+rest	ɹ ˈɛ s t
+restaurant	ɹ ˈɛ s t ɹ ˌɒ n t
+restore	ɹ ɪ s t ˈɔː
+restrict	ɹ ɪ s t ɹ ˈɪ k t
+restriction	ɹ ɪ s t ɹ ˈɪ k ʃ ə n
+result	ɹ ɪ z ˈɐ l t
+resume	ɹ ɪ z j ˈuː m
+retail	ɹ ˈiː t ˌeɪ l
+retailer	ɹ ˈiː t ˌeɪ l ə
+retain	ɹ ɪ t ˈeɪ n
+retire	ɹ ɪ t ˈaɪ ə
+retirement	ɹ ɪ t ˈaɪ ə m ə n t
+retreat	ɹ ɪ t ɹ ˈiː t
+retrieve	ɹ ɪ t ɹ ˈiː v
+return	ɹ ɪ t ˈɜː n
+reunion	ɹ iː j ˈuː n j ə n
+reveal	ɹ ɪ v ˈiː l
+revenue	ɹ ˈɛ v ə n j ˌuː
+reverse	ɹ ɪ v ˈɜː s
+review	ɹ ɪ v j ˈuː
+reviewer	ɹ ɪ v j ˈuː ə
+revise	ɹ ɪ v ˈaɪ z
+revision	ɹ ɪ v ˈɪ ʒ ə n
+revolution	ɹ ˌɛ v ə l ˈuː ʃ ə n
+revolutionary	ɹ ˌɛ v ə l ˈuː ʃ ə n ə ɹ i
+reward	ɹ ɪ w ˈɔː d
+rewrite	ɹ iː ɹ ˈaɪ t
+rhetoric	ɹ ˈɛ t ə ɹ ɪ k
+rhythm	ɹ ˈɪ ð ə m
+rice	ɹ ˈaɪ s
+rich	ɹ ˈɪ tʃ
+rid	ɹ ˈɪ d
+ride	ɹ ˈaɪ d
+rider	ɹ ˈaɪ d ə
+ridiculous	ɹ ɪ d ˈɪ k j ʊ l ə s
+right	ɹ ˈaɪ t
+ring	ɹ ˈɪ ŋ
+rise	ɹ ˈaɪ z
+risk	ɹ ˈɪ s k
+ritual	ɹ ˈɪ tʃ ʊə l
+rival	ɹ ˈaɪ v ə l
+river	ɹ ˈɪ v ə
+road	ɹ ˈəʊ d
+robot	ɹ ˈəʊ b ˌɒ t
+rock	ɹ ˈɒ k
+role	ɹ ˈəʊ l
+roll	ɹ ˈəʊ l
+romantic	ɹ ə m ˈæ n t ɪ k
+roof	ɹ ˈuː f
+room	ɹ ˈuː m
+root	ɹ ˈuː t
+rope	ɹ ˈəʊ p
+rose	ɹ ˈəʊ z
+rotate	ɹ əʊ t ˈeɪ t
+rotation	ɹ əʊ t ˈeɪ ʃ ə n
+rough	ɹ ˈɐ f
+roughly	ɹ ˈɐ f l i
+round	ɹ ˈaʊ n d
+route	ɹ ˈuː t
+routine	ɹ uː t ˈiː n
+row	ɹ ˈəʊ
+royal	ɹ ˈɔɪ ə l
+rub	ɹ ˈɐ b
+rubber	ɹ ˈɐ b ə
+rug	ɹ ˈɐ g
+ruin	ɹ ˈuː ɪ n
+rule	ɹ ˈuː l
+ruler	ɹ ˈuː l ə
+rumor	ɹ ˈuː m ə
+run	ɹ ˈɐ n
+runner	ɹ ˈɐ n ə
+rural	ɹ ˈʊə ɹ ə l
+rush	ɹ ˈɐ ʃ
+sad	s ˈæ d
+safe	s ˈeɪ f
+safely	s ˈeɪ f l i
+safety	s ˈeɪ f t i
+sail	s ˈeɪ l
+sake	s ˈeɪ k
+salad	s ˈæ l ə d
+salary	s ˈæ l ə ɹ i
+sale	s ˈeɪ l
+salesman	s ˈeɪ l z m ə n
+salon	s ə l ˈɒ n
+salt	s ˈɒ l t
+same	s ˈeɪ m
+sample	s ˈæ m p ə l
+sanction	s ˈæ ŋ ʃ ə n
+sand	s ˈæ n d
+sandwich	s ˈæ n w ɪ tʃ
+satellite	s ˈæ t ə l ˌaɪ t
+satisfaction	s ˌæ t ɪ s f ˈæ k ʃ ə n
+satisfactory	s ˌæ t ɪ s f ˈæ k t ɹ i
+satisfy	s ˈæ t ɪ s f ˌaɪ
+sauna	s ˈɔː n ə
+save	s ˈeɪ v
+say	s ˈeɪ
+scale	s k ˈeɪ l
+scan	s k ˈæ n
+scare	s k ˈɛə
+scarf	s k ˈɑː f
+scatter	s k ˈæ t ə
+scenario	s ɪ n ˈɑː ɹ ɪ əʊ
+scene	s ˈiː n
+scenery	s ˈiː n ə ɹ i
+schedule	ʃ ˈɛ dʒ uː l
+scheme	s k ˈiː m
+scholar	s k ˈɒ l ə
+scholarship	s k ˈɒ l ə ʃ ˌɪ p
+school	s k ˈuː l
+science	s ˈaɪ ə n s
+scientific	s ˌaɪ ə n t ˈɪ f ɪ k
+scientist	s ˈaɪ ə n t ɪ s t
+scope	s k ˈəʊ p
+score	s k ˈɔː
+scream	s k ɹ ˈiː m
+screen	s k ɹ ˈiː n
+scripture	s k ɹ ˈɪ p tʃ ə
+scroll	s k ɹ ˈəʊ l
+sculpture	s k ˈɐ l p tʃ ə
+sea	s ˈiː
+seafood	s ˈiː f ˌuː d
+seal	s ˈiː l
+search	s ˈɜː tʃ
+season	s ˈiː z ə n
+seasonal	s ˈiː z ə n ə l
+seat	s ˈiː t
+second	s ˈɛ k ə n d
+secondary	s ˈɛ k ə n d ə ɹ i
+secondly	s ˈɛ k ə n d l i
+secret	s ˈiː k ɹ ɪ t
+secretary	s ˈɛ k ɹ ɪ t ə ɹ i
+secrete	s ɪ k ɹ ˈiː t
+section	s ˈɛ k ʃ ə n
+sector	s ˈɛ k t ə
+secure	s ɪ k j ˈʊə
+security	s ɪ k j ˈʊə ɹ ɪ t i
+sediment	s ˈɛ d ɪ m ə n t
+see	s ˈiː
+seed	s ˈiː d
+seek	s ˈiː k
+seeker	s ˈiː k ə
+seem	s ˈiː m
+segment	s ˈɛ g m ə n t
+seldom	s ˈɛ l d ə m
+select	s ɪ l ˈɛ k t
+selection	s ɪ l ˈɛ k ʃ ə n
+selective	s ɪ l ˈɛ k t ɪ v
+self	s ˈɛ l f
+sell	s ˈɛ l
+seller	s ˈɛ l ə
+semantic	s ɪ m ˈæ n t ɪ k
+semester	s ə m ˈɛ s t ə
+semi	s ˈɛ m i
+seminar	s ˈɛ m ɪ n ˌɑː
+send	s ˈɛ n d
+sender	s ˈɛ n d ə
+senior	s ˈiː n j ə
+sensation	s ɛ n s ˈeɪ ʃ ə n
+sense	s ˈɛ n s
+sensible	s ˈɛ n s ɪ b ə l
+sensitive	s ˈɛ n s ɪ t ɪ v
+sensitivity	s ˌɛ n s ɪ t ˈɪ v ɪ t i
+sensory	s ˈɛ n s ə ɹ i
+sentence	s ˈɛ n t ə n s
+separate	s ˈɛ p ɹ ɪ t
+separately	s ˈɛ p ɹ ɪ t l i
+separation	s ˌɛ p ə ɹ ˈeɪ ʃ ə n
+sequence	s ˈiː k w ə n s
+serial	s ˈɪə ɹ ɪə l
+series	s ˈɪə ɹ iː z
+serious	s ˈɪə ɹ ɪə s
+seriously	s ˈɪə ɹ ɪə s l i
+servant	s ˈɜː v ə n t
+serve	s ˈɜː v
+server	s ˈɜː v ə
+service	s ˈɜː v ɪ s
+session	s ˈɛ ʃ ə n
+set	s ˈɛ t
+settle	s ˈɛ t ə l
+settlement	s ˈɛ t ə l m ə n t
+several	s ˈɛ v ɹ ə l
+severe	s ə v ˈɪə
+sew	s ˈəʊ
+sewer	s ˈuː ə
+sex	s ˈɛ k s
+sexual	s ˈɛ k ʃ ʊə l
+sexuality	s ˌɛ k ʃ ʊ ˈæ l ɪ t i
+shade	ʃ ˈeɪ d
+shadow	ʃ ˈæ d ˌəʊ
+shake	ʃ ˈeɪ k
+shall	ʃ ə l
+shallow	ʃ ˈæ l əʊ
+shape	ʃ ˈeɪ p
+share	ʃ ˈɛə
+shareholder	ʃ ˈɛə h ˌəʊ l d ə
+sharp	ʃ ˈɑː p
+sharply	ʃ ˈɑː p l i
+she	ʃ ˈiː
+sheep	ʃ ˈiː p
+sheet	ʃ ˈiː t
+shelf	ʃ ˈɛ l f
+shell	ʃ ˈɛ l
+shelter	ʃ ˈɛ l t ə
+shift	ʃ ˈɪ f t
+shine	ʃ ˈaɪ n
+ship	ʃ ˈɪ p
+shipment	ʃ ˈɪ p m ə n t
+shirt	ʃ ˈɜː t
+shock	ʃ ˈɒ k
+shoe	ʃ ˈuː
+shoot	ʃ ˈuː t
+shop	ʃ ˈɒ p
+shopper	ʃ ˈɒ p ə
+shore	ʃ ˈɔː
+short	ʃ ˈɔː t
+shortage	ʃ ˈɔː t ɪ dʒ
+shorten	ʃ ˈɔː t ə n
+shortly	ʃ ˈɔː t l i
+shot	ʃ ˈɒ t
+should	ʃ ˈʊ d
+shoulder	ʃ ˈəʊ l d ə
+shout	ʃ ˈaʊ t
+show	ʃ ˈəʊ
+shower	ʃ ˈaʊ ə
+shut	ʃ ˈɐ t
+shuttle	ʃ ˈɐ t ə l
+sick	s ˈɪ k
+side	s ˈaɪ d
+sigh	s ˈaɪ
+sight	s ˈaɪ t
+sign	s ˈaɪ n
+signal	s ˈɪ g n ə l
+signature	s ˈɪ g n ə tʃ ə
+significance	s ɪ g n ˈɪ f ɪ k ə n s
+significant	s ɪ g n ˈɪ f ɪ k ə n t
+significantly	s ɪ g n ˈɪ f ɪ k ə n t l i
+silence	s ˈaɪ l ə n s
+silent	s ˈaɪ l ə n t
+silently	s ˈaɪ l ə n t l i
+silly	s ˈɪ l i
+silver	s ˈɪ l v ə
+similar	s ˈɪ m ɪ l ə
+similarity	s ˌɪ m ɪ l ˈæ ɹ ɪ t i
+similarly	s ˈɪ m ɪ l ə l i
+simple	s ˈɪ m p ə l
+simplify	s ˈɪ m p l ɪ f ˌaɪ
+simply	s ˈɪ m p l i
+simulate	s ˈɪ m j ʊ l ˌeɪ t
+simulation	s ˌɪ m j ʊ l ˈeɪ ʃ ə n
+simultaneously	s ˌɪ m ə l t ˈeɪ n ɪə s l i
+sin	s ˈɪ n
+since	s ˈɪ n s
+sincerely	s ɪ n s ˈɪə l i
+sing	s ˈɪ ŋ
+singer	s ˈɪ ŋ ə
+single	s ˈɪ ŋ g ə l
+singular	s ˈɪ ŋ g j ʊ l ə
+sink	s ˈɪ ŋ k
+sir	s ˈɜː
+sister	s ˈɪ s t ə
+sit	s ˈɪ t
+site	s ˈaɪ t
+situate	s ˈɪ tʃ ʊə t
+situation	s ˌɪ tʃ ʊ ˈeɪ ʃ ə n
+size	s ˈaɪ z
+skate	s k ˈeɪ t
+sketch	s k ˈɛ tʃ
+ski	s k ˈiː
+skill	s k ˈɪ l
+skim	s k ˈɪ m
+skin	s k ˈɪ n
+skip	s k ˈɪ p
+skirt	s k ˈɜː t
+sky	s k ˈaɪ
+slab	s l ˈæ b
+slash	s l ˈæ ʃ
+slave	s l ˈeɪ v
+slavery	s l ˈeɪ v ə ɹ i
+sleep	s l ˈiː p
+sleepy	s l ˈiː p i
+sleeve	s l ˈiː v
+slice	s l ˈaɪ s
+slide	s l ˈaɪ d
+slight	s l ˈaɪ t
+slightly	s l ˈaɪ t l i
+slip	s l ˈɪ p
+slope	s l ˈəʊ p
+slot	s l ˈɒ t
+slow	s l ˈəʊ
+slowly	s l ˈəʊ l i
+small	s m ˈɔː l
+smart	s m ˈɑː t
+smell	s m ˈɛ l
+smile	s m ˈaɪ l
+smoke	s m ˈəʊ k
+smooth	s m ˈuː ð
+smoothly	s m ˈuː ð l i
+snack	s n ˈæ k
+snake	s n ˈeɪ k
+snap	s n ˈæ p
+sneeze	s n ˈiː z
+sniff	s n ɪ f
+snow	s n ˈəʊ
+snowy	s n ˈəʊ i
+so	s ˈəʊ
+soap	s ˈəʊ p
+soar	s ˈɔː
+soccer	s ˈɒ k ə
+social	s ˈəʊ ʃ ə l
+socialize	s ˈəʊ ʃ ə l ˌaɪ z
+socially	s ˈəʊ ʃ ə l i
+society	s ə s ˈaɪ ə t i
+sock	s ˈɒ k
+sodium	s ˈəʊ d ɪə m
+sofa	s ˈəʊ f ə
+soft	s ˈɒ f t
+software	s ˈɒ f w ˌɛə
+soil	s ˈɔɪ l
+solar	s ˈəʊ l ə
+soldier	s ˈəʊ l dʒ ə
+solid	s ˈɒ l ɪ d
+solution	s ə l ˈuː ʃ ə n
+solve	s ˈɒ l v
+solvent	s ˈɒ l v ə n t
+some	s ˈɐ m
+somebody	s ˈɐ m b ə d i
+someday	s ˈɐ m d ˌeɪ
+somehow	s ˈɐ m h ˌaʊ
+someone	s ˈɐ m w ˌɐ n
+something	s ˈɐ m θ ɪ ŋ
+sometime	s ˈɐ m t ˌaɪ m
+sometimes	s ə m t ˈaɪ m z
+somewhat	s ˌɐ m w ˈɒ t
+somewhere	s ˈɐ m w ˌɛə
+son	s ˈɐ n
+song	s ˈɒ ŋ
+soon	s ˈuː n
+sorry	s ˈɒ ɹ i
+sort	s ˈɔː t
+soul	s ˈəʊ l
+sound	s ˈaʊ n d
+soup	s ˈuː p
+source	s ˈɔː s
+south	s ˈaʊ θ
+southern	s ˈɐ ð ə n
+spa	s p ˈɑː
+space	s p ˈeɪ s
+spam	s p ˈæ m
+span	s p ˈæ n
+spare	s p ˈɛə
+spatial	s p ˈeɪ ʃ ə l
+speak	s p ˈiː k
+speaker	s p ˈiː k ə
+special	s p ˈɛ ʃ ə l
+specialist	s p ˈɛ ʃ ə l ɪ s t
+specialize	s p ˈɛ ʃ ə l ˌaɪ z
+specially	s p ˈɛ ʃ l i
+specialty	s p ˈɛ ʃ ə l t i
+species	s p ˈiː ʃ i z
+specific	s p ɪ s ˈɪ f ɪ k
+specifically	s p ɪ s ˈɪ f ɪ k l i
+specification	s p ˌɛ s ɪ f ɪ k ˈeɪ ʃ ə n
+specify	s p ˈɛ s ɪ f ˌaɪ
+specimen	s p ˈɛ s ɪ m ə n
+spectator	s p ɛ k t ˈeɪ t ə
+spectrum	s p ˈɛ k t ɹ ə m
+speech	s p ˈiː tʃ
+speed	s p ˈiː d
+spell	s p ˈɛ l
+spend	s p ˈɛ n d
+sperm	s p ˈɜː m
+sphere	s f ˈɪə
+spill	s p ˈɪ l
+spin	s p ˈɪ n
+spirit	s p ˈɪ ɹ ɪ t
+spite	s p ˈaɪ t
+splice	s p l ˈaɪ s
+split	s p l ˈɪ t
+sponsor	s p ˈɒ n s ə
+sponsorship	s p ˈɒ n s ə ʃ ˌɪ p
+spontaneous	s p ɒ n t ˈeɪ n ɪə s
+sport	s p ˈɔː t
+spot	s p ˈɒ t
+spouse	s p ˈaʊ s
+spray	s p ɹ ˈeɪ
+spread	s p ɹ ˈɛ d
+spreadsheet	s p ɹ ˈɛ d ʃ ˌiː t
+spring	s p ɹ ˈɪ ŋ
+square	s k w ˈɛə
+stability	s t ə b ˈɪ l ɪ t i
+stabilize	s t ˈeɪ b ɪ l ˌaɪ z
+stable	s t ˈeɪ b ə l
+stack	s t ˈæ k
+stadium	s t ˈeɪ d ɪə m
+staff	s t ˈɑː f
+stage	s t ˈeɪ dʒ
+stain	s t ˈeɪ n
+stair	s t ˈɛə
+stake	s t ˈeɪ k
+stamp	s t ˈæ m p
+stance	s t ˈɑː n s
+stand	s t ˈæ n d
+standard	s t ˈæ n d ə d
+standardize	s t ˈæ n d ə d ˌaɪ z
+staple	s t ˈeɪ p ə l
+star	s t ˈɑː
+stare	s t ˈɛə
+start	s t ˈɑː t
+state	s t ˈeɪ t
+statement	s t ˈeɪ t m ə n t
+static	s t ˈæ t ɪ k
+station	s t ˈeɪ ʃ ə n
+stationery	s t ˈeɪ ʃ ə n ə ɹ i
+statistical	s t ə t ˈɪ s t ɪ k ə l
+statistically	s t ə t ˈɪ s t ɪ k l i
+statistics	s t ə t ˈɪ s t ɪ k s
+statue	s t ˈæ tʃ uː
+status	s t ˈeɪ t ə s
+stay	s t ˈeɪ
+steadily	s t ˈɛ d ɪ l i
+steady	s t ˈɛ d i
+steak	s t ˈeɪ k
+steal	s t ˈiː l
+steel	s t ˈiː l
+steer	s t ˈɪə
+stem	s t ˈɛ m
+step	s t ˈɛ p
+stereo	s t ˈɛ ɹ ɪ ˌəʊ
+stereotype	s t ˈɛ ɹ ɪə t ˌaɪ p
+stick	s t ˈɪ k
+sticker	s t ˈɪ k ə
+still	s t ˈɪ l
+stimulate	s t ˈɪ m j ʊ l ˌeɪ t
+stimulus	s t ˈɪ m j ʊ l ə s
+stir	s t ˈɜː
+stock	s t ˈɒ k
+stomach	s t ˈɐ m ə k
+stone	s t ˈəʊ n
+stop	s t ˈɒ p
+storage	s t ˈɒ ɹ ɪ dʒ
+store	s t ˈɔː
+storm	s t ˈɔː m
+story	s t ˈɔː ɹ i
+straight	s t ɹ ˈeɪ t
+straightforward	s t ɹ ˌeɪ t f ˈɔː w ə d
+strain	s t ɹ ˈeɪ n
+strand	s t ɹ ˈæ n d
+strange	s t ɹ ˈeɪ n dʒ
+stranger	s t ɹ ˈeɪ n dʒ ə
+strategic	s t ɹ ə t ˈiː dʒ ɪ k
+strategy	s t ɹ ˈæ t ɪ dʒ i
+stream	s t ɹ ˈiː m
+street	s t ɹ ˈiː t
+strength	s t ɹ ˈɛ ŋ θ
+strengthen	s t ɹ ˈɛ ŋ θ ə n
+stress	s t ɹ ˈɛ s
+stretch	s t ɹ ˈɛ tʃ
+strict	s t ɹ ˈɪ k t
+strictly	s t ɹ ˈɪ k t l i
+strike	s t ɹ ˈaɪ k
+string	s t ɹ ˈɪ ŋ
+strip	s t ɹ ˈɪ p
+stripe	s t ɹ ˈaɪ p
+stroke	s t ɹ ˈəʊ k
+strong	s t ɹ ˈɒ ŋ
+strongly	s t ɹ ˈɒ ŋ l i
+structural	s t ɹ ˈɐ k tʃ ə ɹ ə l
+structure	s t ɹ ˈɐ k tʃ ə
+struggle	s t ɹ ˈɐ g ə l
+student	s t j ˈuː d ə n t
+studio	s t j ˈuː d ɪ ˌəʊ
+study	s t ˈɐ d i
+stuff	s t ˈɐ f
+stupid	s t j ˈuː p ɪ d
+style	s t ˈaɪ l
+sub	s ˈɐ b
+subject	s ə b dʒ ˈɛ k t
+subjective	s ə b dʒ ˈɛ k t ɪ v
+submission	s ə b m ˈɪ ʃ ə n
+submit	s ə b m ˈɪ t
+subscribe	s ə b s k ɹ ˈaɪ b
+subscriber	s ə b s k ɹ ˈaɪ b ə
+subscription	s ə b s k ɹ ˈɪ p ʃ ə n
+subsequent	s ˈɐ b s ɪ k w ə n t
+subsequently	s ˈɐ b s ɪ k w ə n t l i
+subset	s ˈɐ b s ˌɛ t
+substance	s ˈɐ b s t ə n s
+substantial	s ə b s t ˈæ n ʃ ə l
+substantially	s ə b s t ˈæ n ʃ ə l i
+substitute	s ˈɐ b s t ɪ t j ˌuː t
+substitution	s ˌɐ b s t ɪ t j ˈuː ʃ ə n
+substrate	s ˈɐ b s t ɹ eɪ t
+subtle	s ˈɐ t ə l
+subtract	s ə b t ɹ ˈæ k t
+suburb	s ˈɐ b ɜː b
+subway	s ˈɐ b w ˌeɪ
+succeed	s ə k s ˈiː d
+success	s ə k s ˈɛ s
+successful	s ə k s ˈɛ s f ə l
+successfully	s ə k s ˈɛ s f ə l i
+such	s ˈɐ tʃ
+sudden	s ˈɐ d ə n
+suddenly	s ˈɐ d ə n l i
+sue	s ˈuː
+suffer	s ˈɐ f ə
+sufficient	s ə f ˈɪ ʃ ə n t
+sufficiently	s ə f ˈɪ ʃ ə n t l i
+sugar	ʃ ˈʊ g ə
+suggest	s ə dʒ ˈɛ s t
+suggestion	s ə dʒ ˈɛ s tʃ ə n
+suicide	s ˈuː ɪ s ˌaɪ d
+suit	s ˈuː t
+suitable	s ˈuː t ə b ə l
+suitcase	s ˈuː t k ˌeɪ s
+suite	s w ˈiː t
+sum	s ˈɐ m
+summary	s ˈɐ m ə ɹ i
+summer	s ˈɐ m ə
+sun	s ˈɐ n
+sunny	s ˈɐ n i
+sunshine	s ˈɐ n ʃ ˌaɪ n
+super	s ˈuː p ə
+superb	s ʊ p ˈɜː b
+superior	s uː p ˈɪə ɹ ɪə
+supermarket	s ˈuː p ə m ˌɑː k ɪ t
+supervise	s ˈuː p ə v ˌaɪ z
+supervisor	s ˈuː p ə v ˌaɪ z ə
+supplement	s ˈɐ p l ɪ m ə n t
+supplier	s ə p l ˈaɪ ə
+supply	s ə p l ˈaɪ
+support	s ə p ˈɔː t
+supporter	s ə p ˈɔː t ə
+suppose	s ə p ˈəʊ z
+supposedly	s ə p ˈəʊ z ə d l i
+sure	ʃ ˈɔː
+surely	ʃ ˈɔː l i
+surf	s ˈɜː f
+surface	s ˈɜː f ɪ s
+surgeon	s ˈɜː dʒ ə n
+surgery	s ˈɜː dʒ ə ɹ i
+surgical	s ˈɜː dʒ ɪ k ə l
+surplus	s ˈɜː p l ə s
+surprise	s ə p ɹ ˈaɪ z
+surprisingly	s ə p ɹ ˈaɪ z ɪ ŋ l i
+surround	s ə ɹ ˈaʊ n d
+survey	s ə v ˈeɪ
+survival	s ə v ˈaɪ v ə l
+survive	s ə v ˈaɪ v
+susceptible	s ə s ˈɛ p t ɪ b ə l
+suspect	s ə s p ˈɛ k t
+suspend	s ə s p ˈɛ n d
+suspicious	s ə s p ˈɪ ʃ ə s
+sustain	s ə s t ˈeɪ n
+sustainable	s ə s t ˈeɪ n ə b ə l
+swap	s w ˈɒ p
+swear	s w ˈɛə
+sweep	s w ˈiː p
+sweet	s w ˈiː t
+swell	s w ˈɛ l
+swim	s w ˈɪ m
+swing	s w ˈɪ ŋ
+switch	s w ˈɪ tʃ
+sword	s ˈɔː d
+syllable	s ˈɪ l ə b ə l
+syllabus	s ˈɪ l ə b ə s
+symbol	s ˈɪ m b ə l
+symbolic	s ɪ m b ˈɒ l ɪ k
+symptom	s ˈɪ m p t ə m
+syndrome	s ˈɪ n d ɹ ˌəʊ m
+syntactic	s ˈɪ n t ˌæ k t ɪ k
+syntax	s ˈɪ n t ˌæ k s
+synthesis	s ˈɪ n θ ɪ s ɪ s
+synthetic	s ɪ n θ ˈɛ t ɪ k
+system	s ˈɪ s t ə m
+systematic	s ˌɪ s t ə m ˈæ t ɪ k
+table	t ˈeɪ b ə l
+tablet	t ˈæ b l ɪ t
+tackle	t ˈæ k ə l
+tactic	t ˈæ k t ɪ k
+tag	t ˈæ g
+tail	t ˈeɪ l
+tailor	t ˈeɪ l ə
+take	t ˈeɪ k
+takeover	t ˈeɪ k ˌəʊ v ə
+taker	t ˈeɪ k ə
+tale	t ˈeɪ l
+talent	t ˈæ l ə n t
+talk	t ˈɔː k
+tall	t ˈɔː l
+tank	t ˈæ ŋ k
+tap	t ˈæ p
+tape	t ˈeɪ p
+target	t ˈɑː g ɪ t
+task	t ˈɑː s k
+taste	t ˈeɪ s t
+tasty	t ˈeɪ s t i
+tax	t ˈæ k s
+taxi	t ˈæ k s i
+tea	t ˈiː
+teach	t ˈiː tʃ
+teacher	t ˈiː tʃ ə
+team	t ˈiː m
+tear	t ˈɪə
+tech	t ˈɛ k
+technical	t ˈɛ k n ɪ k ə l
+technically	t ˈɛ k n ɪ k l i
+technician	t ɛ k n ˈɪ ʃ ə n
+technique	t ɛ k n ˈiː k
+technology	t ɛ k n ˈɒ l ə dʒ i
+teen	t ˈiː n
+teenager	t ˈiː n ˌeɪ dʒ ə
+telecommunication	t ˌɛ l ɪ k ə m j uː n ɪ k ˈeɪ ʃ ə n
+telephone	t ˈɛ l ɪ f ˌəʊ n
+television	t ˈɛ l ɪ v ˌɪ ʒ ə n
+tell	t ˈɛ l
+temperature	t ˈɛ m p ɹ ə tʃ ə
+temporal	t ˈɛ m p ə ɹ ə l
+temporarily	t ˈɛ m p ɹ ə ɹ ɪ l i
+temporary	t ˈɛ m p ə ɹ ə ɹ i
+tempt	t ˈɛ m p t
+tenant	t ˈɛ n ə n t
+tend	t ˈɛ n d
+tendency	t ˈɛ n d ə n s i
+tender	t ˈɛ n d ə
+tennis	t ˈɛ n ɪ s
+tense	t ˈɛ n s
+tension	t ˈɛ n ʃ ə n
+tent	t ˈɛ n t
+term	t ˈɜː m
+terminal	t ˈɜː m ɪ n ə l
+terminate	t ˈɜː m ɪ n ˌeɪ t
+termination	t ˌɜː m ɪ n ˈeɪ ʃ ə n
+terminology	t ˌɜː m ɪ n ˈɒ l ə dʒ i
+terrible	t ˈɛ ɹ ɪ b ə l
+terribly	t ˈɛ ɹ ɪ b l i
+terrific	t ə ɹ ˈɪ f ɪ k
+territory	t ˈɛ ɹ ɪ t ə ɹ i
+terrorist	t ˈɛ ɹ ə ɹ ɪ s t
+test	t ˈɛ s t
+text	t ˈɛ k s t
+textbook	t ˈɛ k s t b ˌʊ k
+than	ð ə n
+thank	θ ˈæ ŋ k
+that	ð ə t
+the	ð ə
+theater	θ ˈɪə t ə
+theft	θ ˈɛ f t
+theme	θ ˈiː m
+themselves	ð ə m s ˈɛ l v z
+then	ð ˈɛ n
+theorem	θ ˈɪə ɹ ə m
+theoretical	θ ɪə ɹ ˈɛ t ɪ k ə l
+theory	θ ˈɪə ɹ i
+therapy	θ ˈɛ ɹ ə p i
+there	ð ˈɛə
+thereby	ð ˌɛə b ˈaɪ
+therefore	ð ˈɛə f ˌɔː
+thermal	θ ˈɜː m ə l
+thesis	θ ˈiː s ɪ s
+they	ð ˈeɪ
+thick	θ ˈɪ k
+thickness	θ ˈɪ k n ɪ s
+thin	θ ˈɪ n
+thing	θ ˈɪ ŋ
+think	θ ˈɪ ŋ k
+thirst	θ ˈɜː s t
+thirsty	θ ˈɜː s t i
+this	ð ɪ s
+thorough	θ ˈɐ ɹ ə
+thoroughly	θ ˈɐ ɹ ə l i
+though	ð ˈəʊ
+thread	θ ɹ ˈɛ d
+threat	θ ɹ ˈɛ t
+threaten	θ ɹ ˈɛ t ə n
+threshold	θ ɹ ˈɛ ʃ ˌəʊ l d
+thrill	θ ɹ ˈɪ l
+throat	θ ɹ ˈəʊ t
+through	θ ɹ ˈuː
+throughout	θ ɹ uː ˈaʊ t
+throw	θ ɹ ˈəʊ
+thumb	θ ˈɐ m
+thus	ð ˈɐ s
+ticket	t ˈɪ k ɪ t
+tidy	t ˈaɪ d i
+tie	t ˈaɪ
+tight	t ˈaɪ t
+tile	t ˈaɪ l
+till	t ˈɪ l
+time	t ˈaɪ m
+timeline	t ˈaɪ m l aɪ n
+timely	t ˈaɪ m l i
+timer	t ˈaɪ m ə
+timetable	t ˈaɪ m t ˌeɪ b ə l
+tiny	t ˈaɪ n i
+tip	t ˈɪ p
+tire	t ˈaɪ ə
+tissue	t ˈɪ ʃ uː
+title	t ˈaɪ t ə l
+to	t ə
+today	t ə d ˈeɪ
+together	t ə g ˈɛ ð ə
+tolerance	t ˈɒ l ə ɹ ə n s
+toll	t ˈəʊ l
+tomato	t ə m ˈɑː t ˌəʊ
+tomorrow	t ə m ˈɒ ɹ ˌəʊ
+ton	t ˈɐ n
+tone	t ˈəʊ n
+toner	t ˈəʊ n ə
+tongue	t ˈɐ ŋ
+tonight	t ə n ˈaɪ t
+too	t ˈuː
+tool	t ˈuː l
+tooth	t ˈuː θ
+top	t ˈɒ p
+topic	t ˈɒ p ɪ k
+total	t ˈəʊ t ə l
+totally	t ˈəʊ t ə l i
+touch	t ˈɐ tʃ
+tough	t ˈɐ f
+tour	t ˈʊə
+tourism	t ˈʊə ɹ ˌɪ z ə m
+tourist	t ˈʊə ɹ ɪ s t
+tournament	t ˈɔː n ə m ə n t
+tow	t ˈəʊ
+toward	t ə w ˈɔː d
+towel	t ˈaʊ ə l
+tower	t ˈaʊ ə
+town	t ˈaʊ n
+toxic	t ˈɒ k s ɪ k
+toy	t ˈɔɪ
+trace	t ɹ ˈeɪ s
+track	t ɹ ˈæ k
+tract	t ɹ ˈæ k t
+trade	t ɹ ˈeɪ d
+trademark	t ɹ ˈeɪ d m ˌɑː k
+tradition	t ɹ ə d ˈɪ ʃ ə n
+traditional	t ɹ ə d ˈɪ ʃ ə n ə l
+traditionally	t ɹ ə d ˈɪ ʃ n ə l i
+traffic	t ɹ ˈæ f ɪ k
+trail	t ɹ ˈeɪ l
+train	t ɹ ˈeɪ n
+trainee	t ɹ eɪ n ˈiː
+trainer	t ɹ ˈeɪ n ə
+trait	t ɹ ˈeɪ t
+trajectory	t ɹ ə dʒ ˈɛ k t ə ɹ i
+trans	t ɹ ˈæ n z
+transaction	t ɹ æ n z ˈæ k ʃ ə n
+transcribe	t ɹ æ n s k ɹ ˈaɪ b
+transcription	t ɹ ˌæ n s k ɹ ˈɪ p ʃ ə n
+transfer	t ɹ æ n s f ˈɜː
+transform	t ɹ æ n s f ˈɔː m
+transformation	t ɹ ˌæ n s f ə m ˈeɪ ʃ ə n
+transit	t ɹ ˈæ n z ɪ t
+transition	t ɹ æ n z ˈɪ ʃ ə n
+translate	t ɹ ˌæ n s l ˈeɪ t
+translation	t ɹ ˌæ n s l ˈeɪ ʃ ə n
+translator	t ɹ ˌæ n s l ˈeɪ t ə
+transmission	t ɹ ˌæ n s m ˈɪ ʃ ə n
+transmit	t ɹ æ n z m ˈɪ t
+transparency	t ɹ æ n s p ˈæ ɹ ə n s i
+transplant	t ɹ ˈæ n s p l ˌɑː n t
+transport	t ɹ æ n s p ˈɔː t
+transportation	t ɹ ˌæ n s p ə t ˈeɪ ʃ ə n
+trap	t ɹ ˈæ p
+trash	t ɹ ˈæ ʃ
+trauma	t ɹ ˈɔː m ə
+travel	t ɹ ˈæ v ə l
+traveler	t ɹ ˈæ v ə l ə
+tray	t ɹ ˈeɪ
+treat	t ɹ ˈiː t
+treatment	t ɹ ˈiː t m ə n t
+treaty	t ɹ ˈiː t i
+tree	t ɹ ˈiː
+tremendous	t ɹ ɪ m ˈɛ n d ə s
+trend	t ɹ ˈɛ n d
+trial	t ɹ ˈaɪ l
+triangle	t ɹ ˈaɪ ˌæ ŋ g ə l
+tribe	t ɹ ˈaɪ b
+trick	t ɹ ˈɪ k
+tricky	t ɹ ˈɪ k i
+trigger	t ɹ ˈɪ g ə
+trip	t ɹ ˈɪ p
+trivial	t ɹ ˈɪ v ɪə l
+troop	t ɹ ˈuː p
+tropical	t ɹ ˈɒ p ɪ k ə l
+trouble	t ɹ ˈɐ b ə l
+truck	t ɹ ˈɐ k
+true	t ɹ ˈuː
+truly	t ɹ ˈuː l i
+trust	t ɹ ˈɐ s t
+truth	t ɹ ˈuː θ
+try	t ɹ ˈaɪ
+tube	t j ˈuː b
+tuition	t j uː ˈɪ ʃ ə n
+tumor	t j ˈuː m ə
+tuna	t j ˈuː n ə
+tune	t j ˈuː n
+tunnel	t ˈɐ n ə l
+turbulent	t ˈɜː b j ʊ l ə n t
+turn	t ˈɜː n
+turnover	t ˈɜː n ˌəʊ v ə
+tutor	t j ˈuː t ə
+twice	t w ˈaɪ s
+twin	t w ˈɪ n
+twist	t w ˈɪ s t
+type	t ˈaɪ p
+typical	t ˈɪ p ɪ k ə l
+typically	t ˈɪ p ɪ k l i
+ugly	ˈɐ g l i
+ultimate	ˈɐ l t ɪ m ɪ t
+ultimately	ˈɐ l t ɪ m ɪ t l i
+umbrella	ɐ m b ɹ ˈɛ l ə
+unable	ɐ n ˈeɪ b ə l
+unauthorized	ɐ n ˈɔː θ ə ɹ ˌaɪ z d
+unavailable	ˌɐ n ə v ˈeɪ l ə b ə l
+uncertainty	ɐ n s ˈɜː t ə n t i
+uncle	ˈɐ ŋ k ə l
+unclear	ɐ n k l ˈɪə
+uncomfortable	ɐ n k ˈɐ m f ə t ə b ə l
+under	ˈɐ n d ə
+undergo	ˌɐ n d ə g ˈəʊ
+undergraduate	ˌɐ n d ə g ɹ ˈæ d j ʊə t
+underground	ˈɐ n d ə g ɹ ˌaʊ n d
+underlie	ˌɐ n d ə l ˈaɪ
+underline	ˌɐ n d ə l ˈaɪ n
+undermine	ˌɐ n d ə m ˈaɪ n
+underneath	ˌɐ n d ə n ˈiː θ
+understand	ˌɐ n d ə s t ˈæ n d
+undertake	ˈɐ n d ə t ˌeɪ k
+unemployed	ˌɐ n ɛ m p l ˈɔɪ d
+unemployment	ˌɐ n ɪ m p l ˈɔɪ m ə n t
+unexpected	ˌɐ n ɪ k s p ˈɛ k t ɪ d
+unfamiliar	ˌɐ n f ə m ˈɪ l j ə
+unfortunately	ɐ n f ˈɔː tʃ ə n ɪ t l i
+unhappy	ɐ n h ˈæ p i
+uniform	j ˈuː n ɪ f ˌɔː m
+unify	j ˈuː n ɪ f ˌaɪ
+unintelligible	ˌɐ n ɪ n t ˈɛ l ɪ dʒ ɪ b ə l
+union	j ˈuː n j ə n
+unique	j uː n ˈiː k
+unit	j ˈuː n ɪ t
+unite	j uː n ˈaɪ t
+unity	j ˈuː n ɪ t i
+universal	j ˌuː n ɪ v ˈɜː s ə l
+universe	j ˈuː n ɪ v ˌɜː s
+university	j ˌuː n ɪ v ˈɜː s ɪ t i
+unknown	ɐ n n ˈəʊ n
+unless	ɐ n l ˈɛ s
+unlike	ɐ n l ˈaɪ k
+unlikely	ɐ n l ˈaɪ k l i
+unlimited	ɐ n l ˈɪ m ɪ t ɪ d
+unload	ɐ n l ˈəʊ d
+unnecessary	ɐ n n ˈɛ s ə s ə ɹ i
+unpleasant	ɐ n p l ˈɛ z ə n t
+unreliable	ˌɐ n ɹ ɪ l ˈaɪ ə b ə l
+unstable	ɐ n s t ˈeɪ b ə l
+unsure	ɐ n ʃ ˈɔː
+until	ɐ n t ˈɪ l
+unused	ɐ n j ˈuː z d
+unusual	ɐ n j ˈuː ʒ ʊə l
+unusually	ɐ n j ˈuː ʒ ʊə l i
+up	ˈɐ p
+upcoming	ˈɐ p k ˌɐ m ɪ ŋ
+update	ˈɐ p d ˌeɪ t
+upgrade	ˈɐ p g ɹ ˌeɪ d
+uplift	ˈɐ p l ˌɪ f t
+upon	ə p ˈɒ n
+upper	ˈɐ p ə
+upset	ɐ p s ˈɛ t
+upstairs	ɐ p s t ˈɛə z
+upward	ˈɐ p w ə d
+urban	ˈɜː b ə n
+urge	ˈɜː dʒ
+urgent	ˈɜː dʒ ə n t
+urgently	ˈɜː dʒ ə n t l i
+urine	j ˈʊə ɹ ɪ n
+usage	j ˈuː s ɪ dʒ
+use	j ˈuː s
+useful	j ˈuː s f ə l
+user	j ˈuː z ə
+usual	j ˈuː ʒ ʊə l
+usually	j ˈuː ʒ ʊə l i
+utility	j uː t ˈɪ l ɪ t i
+utilize	j ˈuː t ɪ l ˌaɪ z
+utterance	ˈɐ t ə ɹ ə n s
+vacancy	v ˈeɪ k ə n s i
+vacant	v ˈeɪ k ə n t
+vacation	v eɪ k ˈeɪ ʃ ə n
+vacuum	v ˈæ k j uː m
+vague	v ˈeɪ g
+valid	v ˈæ l ɪ d
+validity	v ə l ˈɪ d ɪ t i
+valley	v ˈæ l i
+valuable	v ˈæ l j ʊ b ə l
+value	v ˈæ l j uː
+valve	v ˈæ l v
+van	v ˈæ n
+vanilla	v ə n ˈɪ l ə
+variability	v ˌɛə ɹ ɪə b ˈɪ l ɪ t i
+variable	v ˈɛə ɹ ɪə b ə l
+variance	v ˈɛə ɹ ɪə n s
+variant	v ˈɛə ɹ ɪə n t
+variation	v ˌɛə ɹ ɪ ˈeɪ ʃ ə n
+variety	v ə ɹ ˈaɪ ə t i
+various	v ˈɛə ɹ ɪə s
+vary	v ˈɛə ɹ i
+vase	v ˈɑː s
+vast	v ˈɑː s t
+vector	v ˈɛ k t ə
+vegetable	v ˈɛ dʒ t ə b ə l
+vegetarian	v ˌɛ dʒ ɪ t ˈɛə ɹ ɪə n
+vegetation	v ˌɛ dʒ ɪ t ˈeɪ ʃ ə n
+vehicle	v ˈiː ɪ k ə l
+vein	v ˈeɪ n
+velocity	v ə l ˈɒ s ɪ t i
+vendor	v ˈɛ n d ə
+venture	v ˈɛ n tʃ ə
+venue	v ˈɛ n j uː
+verb	v ˈɜː b
+verbal	v ˈɜː b ə l
+verify	v ˈɛ ɹ ɪ f ˌaɪ
+version	v ˈɜː ʒ ə n
+versus	v ˈɜː s ə s
+vertical	v ˈɜː t ɪ k ə l
+very	v ˈɛ ɹ i
+vessel	v ˈɛ s ə l
+veteran	v ˈɛ t ə ɹ ə n
+via	v ˈaɪ ə
+viable	v ˈaɪ ə b ə l
+vice	v ˈaɪ s
+victim	v ˈɪ k t ɪ m
+victory	v ˈɪ k t ɹ i
+video	v ˈɪ d ɪ əʊ
+view	v j ˈuː
+village	v ˈɪ l ɪ dʒ
+violation	v aɪ ə l ˈeɪ ʃ ə n
+violence	v ˈaɪ ə l ə n s
+violent	v ˈaɪ l ə n t
+violin	v aɪ ə l ˈɪ n
+virtually	v ˈɜː tʃ ʊə l i
+virtue	v ˈɜː tʃ uː
+virus	v ˈaɪ ɹ ə s
+visa	v ˈiː z ə
+visible	v ˈɪ z ɪ b ə l
+vision	v ˈɪ ʒ ə n
+visit	v ˈɪ z ɪ t
+visitor	v ˈɪ z ɪ t ə
+visual	v ˈɪ ʒ ʊə l
+vital	v ˈaɪ t ə l
+vitamin	v ˈɪ t ə m ɪ n
+vocabulary	v əʊ k ˈæ b j ʊ l ə ɹ i
+voice	v ˈɔɪ s
+volleyball	v ˈɒ l iː b ˌɔː l
+volume	v ˈɒ l j uː m
+voluntary	v ˈɒ l ə n t ə ɹ i
+volunteer	v ˌɒ l ə n t ˈɪə
+vote	v ˈəʊ t
+voter	v ˈəʊ t ə
+voucher	v ˈaʊ tʃ ə
+vowel	v ˈaʊ ə l
+wage	w ˈeɪ dʒ
+wait	w ˈeɪ t
+waiter	w ˈeɪ t ə
+waive	w ˈeɪ v
+wake	w ˈeɪ k
+walk	w ˈɔː k
+wall	w ˈɔː l
+wallet	w ˈɒ l ɪ t
+wander	w ˈɒ n d ə
+want	w ˈɒ n t
+war	w ˈɔː
+ward	w ˈɔː d
+warehouse	w ˈɛə h ˌaʊ s
+warm	w ˈɔː m
+warn	w ˈɔː n
+warranty	w ˈɒ ɹ ə n t i
+wash	w ˈɒ ʃ
+waste	w ˈeɪ s t
+watch	w ˈɒ tʃ
+water	w ˈɔː t ə
+watershed	w ˈɔː t ə ʃ ˌɛ d
+wave	w ˈeɪ v
+wavelength	w ˈeɪ v l ˌɛ ŋ θ
+way	w ˈeɪ
+we	w ˈiː
+weak	w ˈiː k
+weakness	w ˈiː k n ɪ s
+wealth	w ˈɛ l θ
+wealthy	w ˈɛ l θ i
+weapon	w ˈɛ p ə n
+wear	w ˈɛə
+weather	w ˈɛ ð ə
+weave	w ˈiː v
+web	w ˈɛ b
+webpage	w ˈɛ b p ˌeɪ dʒ
+website	w ˈɛ b s ˌaɪ t
+wed	w ˈɛ d
+week	w ˈiː k
+weekend	w ˈiː k ˌɛ n d
+weekly	w ˈiː k l i
+weigh	w ˈeɪ
+weight	w ˈeɪ t
+weird	w ˈɪə d
+welcome	w ˈɛ l k ə m
+welfare	w ˈɛ l f ˌɛə
+well	w ˈɛ l
+wellness	w ˈɛ l n ɪ s
+west	w ˈɛ s t
+western	w ˈɛ s t ə n
+wet	w ˈɛ t
+whale	w ˈeɪ l
+what	w ˈɒ t
+whatever	w ˌɒ t ˈɛ v ə
+wheat	w ˈiː t
+wheel	w ˈiː l
+wheelchair	w ˈiː l tʃ ˌɛə
+when	w ˈɛ n
+whenever	w ɛ n ˈɛ v ə
+where	w ˈɛə
+whereas	w ˌɛə ɹ ˈæ z
+whereby	w ˌɛə b ˈaɪ
+wherever	w ˌɛə ɹ ˈɛ v ə
+whether	w ˈɛ ð ə
+which	w ˈɪ tʃ
+whichever	w ɪ tʃ ˈɛ v ə
+while	w ˈaɪ l
+whilst	w ˈaɪ l s t
+whisper	w ˈɪ s p ə
+white	w ˈaɪ t
+who	h ˈuː
+whoever	h uː ˈɛ v ə
+whole	h ˈəʊ l
+why	w ˈaɪ
+wide	w ˈaɪ d
+widely	w ˈaɪ d l i
+widespread	w ˈaɪ d s p ɹ ˌɛ d
+wife	w ˈaɪ f
+wild	w ˈaɪ l d
+wildlife	w ˈaɪ l d l ˌaɪ f
+will	w ə l
+willingness	w ˈɪ l ɪ ŋ n ɪ s
+win	w ˈɪ n
+wind	w ˈɪ n d
+window	w ˈɪ n d əʊ
+windy	w ˈɪ n d i
+wine	w ˈaɪ n
+wing	w ˈɪ ŋ
+winner	w ˈɪ n ə
+winter	w ˈɪ n t ə
+wipe	w ˈaɪ p
+wire	w ˈaɪ ə
+wireless	w ˈaɪ ə l ɪ s
+wisdom	w ˈɪ z d ə m
+wise	w ˈaɪ z
+wish	w ˈɪ ʃ
+with	w ɪ ð
+withdraw	w ɪ ð d ɹ ˈɔː
+withdrawal	w ɪ ð d ɹ ˈɔː ə l
+within	w ɪ ð ˈɪ n
+without	w ɪ ð ˈaʊ t
+witness	w ˈɪ t n ɪ s
+woman	w ˈʊ m ə n
+wonder	w ˈɐ n d ə
+wonderful	w ˈɐ n d ə f ə l
+wood	w ˈʊ d
+wooden	w ˈʊ d ə n
+wool	w ˈʊ l
+word	w ˈɜː d
+work	w ˈɜː k
+worker	w ˈɜː k ə
+workforce	w ˈɜː k f ˌɔː s
+workplace	w ˈɜː k p l ˌeɪ s
+workshop	w ˈɜː k ʃ ˌɒ p
+world	w ˈɜː l d
+worldwide	w ˈɜː l d w aɪ d
+worry	w ˈɐ ɹ i
+worth	w ˈɜː θ
+worthwhile	w ˌɜː θ w ˈaɪ l
+would	w ˈʊ d
+wound	w ˈuː n d
+wrap	ɹ ˈæ p
+write	ɹ ˈaɪ t
+writer	ɹ ˈaɪ t ə
+wrong	ɹ ˈɒ ŋ
+yard	j ˈɑː d
+yeah	j ˈɛə
+year	j ˈɪə
+yearly	j ˈɪə l i
+yeast	j ˈiː s t
+yellow	j ˈɛ l əʊ
+yen	j ˈɛ n
+yes	j ˈɛ s
+yesterday	j ˈɛ s t ə d i
+yet	j ˈɛ t
+yield	j ˈiː l d
+yoga	j ˈəʊ g ə
+you	j ə
+young	j ˈɐ ŋ
+yourself	j ə s ˈɛ l f
+youth	j ˈuː θ
+zone	z ˈəʊ n
+zoo	z ˈuː

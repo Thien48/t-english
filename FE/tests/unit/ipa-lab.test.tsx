@@ -30,13 +30,13 @@ describe("authenticated IPA course", () => {
     for (const group of ipaLessonGroups) {
       await user.click(screen.getByRole("tab", { name: new RegExp(group.title) }));
       for (const lesson of group.lessons) {
-        expect(screen.getByRole("button", { name: `Guide cho âm ${lesson.symbol}` })).toHaveTextContent("Guide");
+        expect(screen.getByRole("button", { name: `Hướng dẫn âm ${lesson.symbol}` })).toHaveTextContent("Hướng dẫn");
         const profile = ipaArticulation[lesson.symbol];
         expect(tongueShapes[profile.start.tongue]).toBeDefined();
         if (group.slug === "diphthongs") expect(profile.end).toBeDefined();
       }
     }
-    const trigger = screen.getByRole("button", { name: "Guide cho âm /ŋ/" });
+    const trigger = screen.getByRole("button", { name: "Hướng dẫn âm /ŋ/" });
     await user.click(trigger);
     const guide = screen.getByRole("dialog", { name: "Hướng dẫn âm /ŋ/" });
     expect(within(guide).getByText(ipaLessonGroups[7].lessons[2].guide)).toBeVisible();
@@ -54,7 +54,7 @@ describe("authenticated IPA course", () => {
     const user = userEvent.setup();
     render(<LocaleProvider><IpaLab /></LocaleProvider>);
     await user.click(screen.getByRole("tab", { name: /Diphthongs/ }));
-    await user.click(screen.getByRole("button", { name: "Guide cho âm /aʊ/" }));
+    await user.click(screen.getByRole("button", { name: "Hướng dẫn âm /aʊ/" }));
     const guide = screen.getByRole("dialog", { name: "Hướng dẫn âm /aʊ/" });
     expect(within(guide).getByRole("img", { name: /Sơ đồ môi/ })).toHaveAccessibleName(/Hạ hàm/);
     await user.click(within(guide).getByRole("button", { name: "Lướt tới /ʊ/" }));
@@ -127,7 +127,7 @@ describe("authenticated IPA course", () => {
     await waitFor(() => expect(within(card!).getByRole("button", { name: "Đánh dấu hoàn thành" })).toBeEnabled());
     await user.click(within(card!).getByRole("button", { name: "Đánh dấu hoàn thành" }));
     await waitFor(() => expect(within(card!).getByRole("button", { name: "Bỏ đánh dấu hoàn thành" })).toBeEnabled());
-    expect(screen.getByRole("tab", { name: /Monophthongs.*1\/12 done/ })).toBeVisible();
+    expect(screen.getByRole("tab", { name: /Monophthongs.*1\/12 đã xong/ })).toBeVisible();
   });
 
   it("offers 10 or 20 questions and reports weak skills before returning to the same group", async () => {
@@ -137,7 +137,7 @@ describe("authenticated IPA course", () => {
     vi.stubGlobal("SpeechSynthesisUtterance", class { lang = ""; rate = 1; constructor(public text: string) {} });
     render(<LocaleProvider><IpaLab /></LocaleProvider>);
     await user.click(screen.getByRole("tab", { name: /Fricatives/ }));
-    await user.click(screen.getByRole("button", { name: "Quiz nhóm" }));
+    await user.click(screen.getByRole("button", { name: "Kiểm tra nhóm" }));
     expect(screen.getByRole("checkbox", { name: /Nghe và nhận diện/ })).toBeChecked();
     expect(screen.getByRole("checkbox", { name: /Odd One Out/ })).toBeChecked();
     expect(screen.getByRole("radio", { name: "10" })).toBeChecked();
@@ -174,7 +174,7 @@ describe("authenticated IPA course", () => {
     render(<LocaleProvider><IpaLab /></LocaleProvider>);
     const card = screen.getByText("/iː/", { selector: "strong" }).closest("article");
     expect(card).not.toBeNull();
-    await user.click(within(card!).getByRole("button", { name: "Quiz âm /iː/" }));
+    await user.click(within(card!).getByRole("button", { name: "Kiểm tra âm /iː/" }));
     expect(screen.getByText("Tập trung vào âm /iː/ và phân biệt với /ɪ/.")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Bắt đầu" }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("/iː/");
@@ -184,7 +184,7 @@ describe("authenticated IPA course", () => {
     const user = userEvent.setup();
     render(<LocaleProvider><IpaLab /></LocaleProvider>);
     await user.click(screen.getByRole("tab", { name: /Diphthongs/ }));
-    await user.click(screen.getByRole("button", { name: "Quiz âm /eɪ/" }));
+    await user.click(screen.getByRole("button", { name: "Kiểm tra âm /eɪ/" }));
     expect(screen.getByText("Tập trung vào âm /eɪ/ và phân biệt với /iː/.")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Bắt đầu" }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("/eɪ/");
@@ -193,7 +193,7 @@ describe("authenticated IPA course", () => {
   it("allows one or both question types and prevents an empty selection", async () => {
     const user = userEvent.setup();
     render(<LocaleProvider><IpaLab /></LocaleProvider>);
-    await user.click(screen.getByRole("button", { name: "Làm bài quiz" }));
+    await user.click(screen.getByRole("button", { name: "Làm bài kiểm tra" }));
     const minimalPair = screen.getByRole("checkbox", { name: /Nghe và nhận diện/ });
     const oddOneOut = screen.getByRole("checkbox", { name: /Odd One Out/ });
     await user.click(minimalPair);

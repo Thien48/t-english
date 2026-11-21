@@ -10,6 +10,8 @@ import { WritingPractice } from "@/features/writing/writing-practice";
 import { SpeakingLab } from "@/features/speaking/speaking-lab";
 import { Teleprompter } from "@/features/teleprompter/components/teleprompter";
 import { GuestHome, GuestPersonalGate } from "@/features/guest/guest-pages";
+import { WordSets } from "@/features/word-sets/word-sets";
+import { ToeicPath } from "@/features/toeic-path/toeic-path";
 export default async function GuestSection({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
   if (section === "english") return <GuestHome />;
@@ -24,6 +26,8 @@ export default async function GuestSection({ params }: { params: Promise<{ secti
     case "writing": return <WritingPractice />;
     case "speaking": return <SpeakingLab />;
     case "teleprompter": return <Teleprompter />;
+    case "word-sets": return <WordSets />;
+    case "toeic-path": return <ToeicPath />;
     case "vocabulary": return <GuestPersonalGate />;
     default: notFound();
   }

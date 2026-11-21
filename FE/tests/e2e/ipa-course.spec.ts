@@ -204,10 +204,10 @@ test("guide popup has sound-specific diagrams, keyboard close and no recording",
   let count = 0;
   for (const group of groups) {
     await page.getByRole("tab", { name: new RegExp(group) }).click();
-    count += await page.getByRole("button", { name: /Guide cho âm/ }).count();
+    count += await page.getByRole("button", { name: /Hướng dẫn âm/ }).count();
   }
   expect(count).toBe(44);
-  const trigger = page.getByRole("button", { name: "Guide cho âm /ŋ/" });
+  const trigger = page.getByRole("button", { name: "Hướng dẫn âm /ŋ/" });
   await trigger.focus();
   await page.keyboard.press("Enter");
   const guide = page.getByRole("dialog", { name: "Hướng dẫn âm /ŋ/" });
@@ -225,7 +225,7 @@ test("guide popup has sound-specific diagrams, keyboard close and no recording",
   await expect(guide).toHaveCount(0);
   await expect(trigger).toBeFocused();
   await page.getByRole("tab", { name: /Diphthongs/ }).click();
-  await page.getByRole("button", { name: "Guide cho âm /aʊ/" }).click();
+  await page.getByRole("button", { name: "Hướng dẫn âm /aʊ/" }).click();
   const diphthong = page.getByRole("dialog", { name: "Hướng dẫn âm /aʊ/" });
   await expect(diphthong.getByRole("img", { name: /Sơ đồ môi/ })).toHaveAccessibleName(/Hạ hàm/);
   await diphthong.getByRole("button", { name: "Lướt tới /ʊ/" }).click();

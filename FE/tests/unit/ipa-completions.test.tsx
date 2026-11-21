@@ -33,11 +33,11 @@ describe("account IPA completion", () => {
     expect(screen.getByRole("tab", { name: /Monophthongs.*Đang tải/ })).toBeVisible();
     expect(screen.queryByText(/…\/12/)).not.toBeInTheDocument();
     await waitFor(() => expect(firstCard().getByRole("button", { name: "Đánh dấu hoàn thành" })).toBeEnabled());
-    expect(screen.getByRole("tab", { name: /Monophthongs.*0\/12 done/ })).toBeVisible();
+    expect(screen.getByRole("tab", { name: /Monophthongs.*0\/12 đã xong/ })).toBeVisible();
     await user.click(firstCard().getByRole("button", { name: "Đánh dấu hoàn thành" }));
-    await waitFor(() => expect(screen.getByRole("tab", { name: /Monophthongs.*1\/12 done/ })).toBeVisible());
+    await waitFor(() => expect(screen.getByRole("tab", { name: /Monophthongs.*1\/12 đã xong/ })).toBeVisible());
     await user.click(firstCard().getByRole("button", { name: "Bỏ đánh dấu hoàn thành" }));
-    await waitFor(() => expect(screen.getByRole("tab", { name: /Monophthongs.*0\/12 done/ })).toBeVisible());
+    await waitFor(() => expect(screen.getByRole("tab", { name: /Monophthongs.*0\/12 đã xong/ })).toBeVisible());
   });
 
   it("restores the account state, saves explicit unmark/mark and restores again on remount", async () => {

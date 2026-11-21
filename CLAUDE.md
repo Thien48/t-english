@@ -66,7 +66,7 @@ Verification ladder: single test file while editing → lint + affected unit/e2e
 
 ## UI work
 
-Apply `.agents/skills/tenglish-ui-rules/SKILL.md` (plus `web-design-guidelines`, `design-taste-frontend`, `vercel-react-best-practices` under `.agents/skills/`). Project-specific constraints include: 44×44px touch targets, ≥14px secondary text, ≥4.5:1 contrast in both themes, feedback that does not rely on color alone, and starting layouts at 375px before checking tablet/desktop and the L text size. Preserve keyboard/focus, reduced motion, light/dark, EN/VI/ES, and loading/error/empty states.
+Apply `.agents/skills/tenglish-ui-rules/SKILL.md` (plus `responsive-ui-ux` for phone/tablet/desktop layout and the viewport test matrix, `web-design-guidelines`, `design-taste-frontend`, `vercel-react-best-practices` under `.agents/skills/`). Project-specific constraints include: 44×44px touch targets, ≥14px secondary text, ≥4.5:1 contrast in both themes, feedback that does not rely on color alone, and starting layouts at 375px before checking tablet/desktop and the L text size. Preserve keyboard/focus, reduced motion, light/dark, EN/VI/ES, and loading/error/empty states.
 
 ## Harness workflow skills
 

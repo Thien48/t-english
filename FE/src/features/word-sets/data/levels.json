@@ -1,0 +1,72 @@
+[
+ {
+  "id": "a1",
+  "cefr": "A1",
+  "list": "ngsl",
+  "from": 1,
+  "to": 500,
+  "words": 500,
+  "topics": 16,
+  "sets": 32
+ },
+ {
+  "id": "a2",
+  "cefr": "A2",
+  "list": "ngsl",
+  "from": 501,
+  "to": 1200,
+  "words": 700,
+  "topics": 14,
+  "sets": 41
+ },
+ {
+  "id": "b1",
+  "cefr": "B1",
+  "list": "ngsl",
+  "from": 1201,
+  "to": 2000,
+  "words": 800,
+  "topics": 12,
+  "sets": 46
+ },
+ {
+  "id": "b2",
+  "cefr": "B2",
+  "list": "ngsl",
+  "from": 2001,
+  "to": 2809,
+  "words": 809,
+  "topics": 10,
+  "sets": 46
+ },
+ {
+  "id": "c1",
+  "cefr": "C1",
+  "list": "nawl",
+  "from": 1,
+  "to": 480,
+  "words": 480,
+  "topics": 7,
+  "sets": 28
+ },
+ {
+  "id": "c2",
+  "cefr": "C2",
+  "list": "nawl",
+  "from": 481,
+  "to": 957,
+  "words": 477,
+  "topics": 7,
+  "sets": 27
+ },
+ {
+  "id": "toeic",
+  "cefr": "TOEIC",
+  "list": "tsl",
+  "from": 1,
+  "to": 1250,
+  "words": 1250,
+  "topics": 13,
+  "sets": 68
+ }
+]

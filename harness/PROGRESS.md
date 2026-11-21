@@ -1209,3 +1209,41 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
   - Status: blocked, waiting for the user's V2.
 - Evidence folders were backed up before each full run and restored after it. The plan catalog marks W01–W03 as present.
 - No commit, push or deploy.
+
+## 2026-11-20 — VOCAB-011 word sets A1–C2 and TOEIC (V1 pass, awaiting user V2)
+
+- User request: a beginner-to-TOEIC-650 plan, new lessons for the four skills with in-app guidance, and A1–C2 vocabulary by topic with Easy/Hard practice. The user chose to start with vocabulary, bundle NGSL/TSL under CC BY-SA 4.0, use 45 s per item in Hard mode, and move VOCAB-008 back to pending.
+- New feature VOCAB-011, routes `/home/word-sets` and `/guest/word-sets`, code in `FE/src/features/word-sets/`:
+  - 5,016 words: A1–B2 from NGSL 1.2 frequency bands, C1–C2 from NAWL 1.2, and TOEIC from TSL 1.2;
+  - 79 topic clusters, 288 sets of at most 20 words, each word with an AI-authored Vietnamese gloss (awaiting review) and the source easy-English definition;
+  - built by `FE/scripts/build-word-sets.mjs` from `FE/scripts/word-lists/` (source CSVs plus topic files); the build fails on missing, extra or repeated words;
+  - practice items are four-option choices (meaning→word and word→meaning) and read-the-definition-then-type;
+  - Easy repeats wrong items after the last item until all are right; Hard restarts from item 1 on a wrong answer or after 45 s;
+  - completion badges and the last level are kept in localStorage only.
+- PASS: units 377/377, lint, typecheck, word-sets e2e with axe 9/9 (desktop/tablet/mobile, light/dark), navigation regressions 19/19.
+- Not run: npm run build on its own, node harness/verify.mjs --frontend, the full e2e suite.
+- VOCAB-011 stays in_progress until the user's V2 review of the license attribution, glosses and topic grouping.
+- Not started from the request: the TOEIC 650 guided path (COURSE-001/003/004 plan exists in english-path-plan.md) and new four-skill lessons.
+- No commit.
+
+## 2026-11-20 — COURSE-006 TOEIC 650 path, UX review, word-set IPA, responsive-ui-ux skill
+
+- VOCAB-011 set to blocked (V1 pass, waiting for the user's V2). New feature COURSE-006 (TOEIC 650 guided path), in_progress.
+- COURSE-006, routes `/home/toeic-path` and `/guest/toeic-path`, code in `FE/src/features/toeic-path/`:
+  - 52 weeks over stages 1A–2T-c;
+  - each week schedules 3–5 word sets (levels start at weeks 1/9/21), IPA groups in weeks 1–8, existing listening/reading/writing/speaking lessons (repeats marked review), one grammar focus, TOEIC part strategies from week 21 and mock-test sessions pointing to the official ETS sample test;
+  - start week from the level check or a manual choice; one Continue action; deep links `?set=`, `?group=` (IPA) and TOEIC listening `?lesson=`;
+  - progress stays in localStorage; English home card added.
+  - Guidance text (52 grammar points, 7 part strategies, 6 stage guides) is AI-authored in VI/EN, awaiting V2.
+- UX review with sources and prioritized proposals: docs/reviews/ux-review-2026-11-20.md.
+- Word sets now show British IPA: Britfone 3.0.1 (MIT) subset plus 266 AI-authored transcriptions marked "AI". Listen buttons use an en-GB voice. ipa-dict en_UK was rejected (GPL 3.0).
+- New project skill `.agents/skills/responsive-ui-ux` (device classes, input/platform, viewport matrix):
+  - registered in harness/verify.mjs PROJECT_SKILLS and referenced from tenglish-ui-rules and CLAUDE.md;
+  - its matrix found the guest banner blocking the first screen, so GuestBanner is now a one-line disclosure;
+  - it also found that the word-set Easy button had lost its primary colour; fixed.
+- PASS: units 385/385, lint, typecheck, harness verify and verify.test 17/17, toeic-path e2e 7/7, regressions 27 + 100.
+- The full e2e suite was started after the banner change; see the next entry or session-handoff for its result.
+- No commit.
+- Full e2e after the banner change: 860 passed, 11 failed, 173 skipped.
+  - 8 failures fixed in tests (now 96/96): japanese-game still expected 104 kanji/197 targets and the removed 曜; guest-mobile-menu's outside-click target moved under the panel.
+  - 3 remaining failures belong to the paused VOCAB-008 (vocabulary-due-review: phone rating buttons are 44px, the test requires 48px). They are untouched and left for that feature.

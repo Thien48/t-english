@@ -1,5 +1,7 @@
 "use client";
 
+import { FinishedBadge } from "@/components/finished-badge";
+import { markLessonFinished } from "@/components/use-finished-lessons";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 
 import { AppCard } from "@/components/app-card";
@@ -40,12 +42,10 @@ export function ReadingPractice() {
   });
   if (lesson) return <ReadingSession key={lesson.id} lesson={lesson} onExit={() => { setLesson(null); setReturned(true); }} />;
   return <section className={styles.panel} aria-labelledby="reading-title">
-    <header className={styles.heading}>
-      <p className="eyebrow">{t.readingEyebrow}</p>
+    <header className={styles.heading}>
       <h1 id="reading-title" ref={libraryTitle} tabIndex={-1}>{t.readingTitle}</h1>
       <p>{t.readingDescription}</p>
-    </header>
-    <details className={styles.notice}><summary>ⓘ {t.readingEyebrow}</summary><p>{t.readingLocalNotice}</p></details>
+    </header>
     <div className={styles.stickyFilters}>
       <fieldset className={styles.filters}><legend>{x.collection}</legend>
         {(["stories", "toeic", "ielts"] as const).map(value => <label key={value}><input type="radio" name="reading-collection" checked={collection === value} onChange={() => { setCollection(value); setLevel("all"); }} />{x[value]}</label>)}
@@ -56,10 +56,11 @@ export function ReadingPractice() {
     </div>
     {collection !== "stories" && <section className={styles.toeicIntro} aria-labelledby="reading-toeic-title"><h2 id="reading-toeic-title">{collection === "toeic" ? x.toeicTitle : x.ieltsTitle}</h2><p>{collection === "toeic" ? x.toeicNotice : x.ieltsNotice}</p></section>}
     <div className={styles.cards}>{source.filter(item => level === "all" || item.level === level).toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <AppCard className={styles.card} key={item.id}>
-      <BookOpen aria-hidden="true" size={24} /><span className={styles.level}>{item.level}</span>{item.textType && <span className={styles.textType}>{x[item.textType]}</span>}
+      <BookOpen aria-hidden="true" size={24} /><span className={styles.level}>{item.level}</span><FinishedBadge section="reading" id={item.id} />{item.textType && <span className={styles.textType}>{x[item.textType]}</span>}
       <h2 lang="en">{item.title}</h2><p>{item.questions.length} {t.readingQuestionsCount} · ~{Math.max(1, Math.ceil(item.paragraphs.join(" ").split(/\s+/).length / 180))} min · {item.vocabulary.length} {t.readingVocabulary.toLowerCase()}</p>
       <button type="button" onClick={() => setLesson(item)} aria-label={`${t.readingStart}: ${item.title}`}>{t.readingStart}<ArrowRight size={17} aria-hidden="true" /></button>
     </AppCard>)}</div>
+  {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<details className={styles.notice}><summary>ⓘ {t.readingEyebrow}</summary><p>{t.readingLocalNotice}</p></details>
   </section>;
 }
 
@@ -81,7 +82,8 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
   const step = useStep(questions.length);
   const rememberScroll = useTabScroll(tab, heading);
   useEffect(() => { heading.current?.focus(); }, []);
-  useEffect(() => { if (submitted) result.current?.focus(); }, [submitted]);
+  // Finishing the questions marks the lesson in this browser (lesson cards, TOEIC path); no server progress.
+  useEffect(() => { if (submitted) { result.current?.focus(); markLessonFinished("reading", lesson.id); } }, [submitted, lesson.id]);
   const answered = questions.filter(question => answers[question.id] !== undefined).length;
   const correct = questions.filter(question => answers[question.id] === question.correctIndex).length;
   const complete = answered === questions.length;

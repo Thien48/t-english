@@ -163,7 +163,7 @@ for (const theme of ["light", "dark"]) test.describe(`phone 375x667 ${theme}`, (
 
   test("IPA quiz keeps check and next in the action bar", async ({ page }) => {
     await page.goto("/guest/ipa");
-    await page.getByRole("button", { name: "Làm bài quiz" }).click();
+    await page.getByRole("button", { name: "Làm bài kiểm tra" }).click();
     await page.getByRole("button", { name: "Bắt đầu" }).click();
     await expect(actionBar(page).getByRole("button", { name: "Kiểm tra đáp án" })).toBeInViewport();
     const layers = await chrome(page);

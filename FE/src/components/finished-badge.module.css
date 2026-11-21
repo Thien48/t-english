@@ -1,0 +1,1 @@
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--accent); font-size: max(14px, calc(var(--text-sm) + var(--font-size-offset, 0px))); font-weight: 600; white-space: nowrap; }

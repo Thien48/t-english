@@ -16,6 +16,8 @@ import { getAdminProfile } from "@/features/auth/server";
 import { ProfileForm } from "@/features/account/components/profile-form";
 import { ProgressPanel } from "@/features/progress/components/progress-panel";
 import { WordNotebook } from "@/features/vocabulary/components/word-notebook";
+import { WordSets } from "@/features/word-sets/word-sets";
+import { ToeicPath } from "@/features/toeic-path/toeic-path";
 
 export function generateStaticParams() { return [...learningSections.map(item => ({ section: item.slug })), { section: "history" }, { section: "profile" }]; }
 
@@ -31,6 +33,8 @@ export default async function LearningSectionPage({ params, searchParams }: {
   if (section === "japanese-practice") return <JapanesePractice />;
   if (section === "speaking") { const profile = await getAdminProfile(); if (!profile) notFound(); return <SpeakingLab key={profile.id} />; }
   if (section === "teleprompter") return <Teleprompter />;
+  if (section === "word-sets") return <WordSets />;
+  if (section === "toeic-path") return <ToeicPath />;
   if (section === "listening") return <ListeningPractice />;
   if (section === "writing") return <WritingPractice />;
   if (section === "reading") { const profile = await getAdminProfile(); if (!profile) notFound(); return <ReadingPractice key={profile.id} />; }

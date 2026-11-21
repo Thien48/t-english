@@ -1,5 +1,6 @@
 "use client";
 
+import { markLessonFinished } from "@/components/use-finished-lessons";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 import { AppSelect } from "@/components/app-select";
 import { useEffect, useRef, useState } from "react";
@@ -25,7 +26,8 @@ export function ToeicListeningSession({ set, onExit }: { set: ToeicListeningSet;
   const [answers, setAnswers] = useState<Record<string, number>>({}); const [submitted, setSubmitted] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null); const result = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
-  useEffect(() => { if (submitted) result.current?.focus(); }, [submitted]);
+  // Finishing the questions marks the lesson in this browser (lesson cards, TOEIC path); no server progress.
+  useEffect(() => { if (submitted) { result.current?.focus(); markLessonFinished("listening", set.id); } }, [submitted, set.id]);
   // Part 2 hides the spoken responses until checking; Parts 3–4 print the question and four options.
   const questions: Question[] = set.part === 2
     ? set.items.map((item, index) => ({ id: item.id, prompt: `${x.question} ${index + 1}`, options: item.responses, correctIndex: item.correctIndex, explanation: item.explanation }))

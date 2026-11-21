@@ -29,3 +29,9 @@
 .tuck{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--accent);box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .edgeTab:focus-visible,.tuck:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.edge .peek{animation:slideIn .16s ease-out}@keyframes slideIn{from{opacity:.4;transform:translateX(24px)}}}
+
+/* UI-011: outside the phone edge tab the launcher is a 52px icon button, so it never covers page text; with a
+   fine pointer the label slides out on hover or keyboard focus. Its accessible name comes from aria-label. */
+.widget:not(.edge) .launcher span{display:none}
+.widget:not(.edge) .launcher{width:52px;padding:0;justify-content:center}
+@media (hover:hover) and (pointer:fine){.widget:not(.edge):not(.compact) .launcher:is(:hover,:focus-visible){width:auto;padding:0 18px}.widget:not(.edge):not(.compact) .launcher:is(:hover,:focus-visible) span{display:inline}}

@@ -8,7 +8,7 @@ for (const theme of ["light", "dark"]) test(`IPA and Speaking composition ${them
     for (const base of ["home", "guest"]) for (const section of ["ipa", "speaking"]) {
       await page.goto(`/${base}/${section}`);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-      const primary = section === "ipa" ? page.getByRole("button", { name: "Làm bài quiz" }) : page.getByRole("button", { name: /^Luyện chủ đề:/ }).first();
+      const primary = section === "ipa" ? page.getByRole("button", { name: "Làm bài kiểm tra" }) : page.getByRole("button", { name: /^Luyện chủ đề:/ }).first();
       await expect(primary).toBeVisible();
       expect((await primary.boundingBox())!.height).toBeGreaterThanOrEqual(44);
       if (section === "ipa") await expect(page.locator(".ipa-lesson-card").first()).toBeVisible();

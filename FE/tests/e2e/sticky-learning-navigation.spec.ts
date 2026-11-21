@@ -100,7 +100,7 @@ test("IPA quiz exit stays pinned on the question screen", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 640 });
   await page.addInitScript(() => { localStorage.setItem("theme", "light"); localStorage.setItem("tenglish-locale", "vi"); localStorage.setItem("tenglish-text-size", "L"); });
   await page.goto("/guest/ipa");
-  await page.getByRole("button", { name: "Quiz âm /iː/", exact: true }).click();
+  await page.getByRole("button", { name: "Kiểm tra âm /iː/", exact: true }).click();
   await expect(page.locator("[data-lesson-back-bar]")).toBeVisible();
   await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
   await pinned(page);

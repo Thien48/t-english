@@ -1,0 +1,103 @@
+import type { Locale } from './messages';
+import type { LevelId } from '@/features/word-sets/data-types';
+
+type Copy = {
+  title: string; intro: string; levels: string; levelNames: Record<LevelId, string>;
+  levelBasis: (list: string, from: number, to: number) => string; summary: (words: number, topics: number, sets: number) => string;
+  howTitle: string; how: [string, string, string, string];
+  set: (n: number) => string; words: (n: number) => string; doneEasy: string; doneHard: string; loading: string; loadError: string; retry: string;
+  back: string; study: string; listen: string; meaning: string; definition: string;
+  easy: string; easyHint: string; hard: string; hardHint: (seconds: number) => string;
+  progress: (current: number, total: number) => string; round: (n: number) => string; attempt: (n: number) => string;
+  promptMeaning: string; promptWord: string; promptFill: string; fillLabel: string; fillHint: (first: string, length: number) => string; check: string;
+  correct: string; incorrect: string; timeout: string; answerWas: string; next: string; finish: string; seconds: (n: number) => string;
+  failedTitle: string; failedBody: (best: number, total: number) => string; restart: string;
+  doneTitle: string; doneEasyBody: (total: number, missed: number) => string; doneHardBody: (attempts: number) => string; missedList: string; again: string; tryHard: string; quit: string;
+  review: string; license: string; keyboard: string; ipaAi: string; ipaCredit: string;
+};
+
+const vi: Copy = {
+  title: 'Từ vựng A1–C2 & TOEIC', intro: 'Từ được chia theo cấp độ, mỗi cấp chia thành các cụm chủ đề, mỗi cụm có bộ từ tối đa 20 từ kèm bài luyện tập.', levels: 'Cấp độ',
+  levelNames: { a1: 'A1', a2: 'A2', b1: 'B1', b2: 'B2', c1: 'C1', c2: 'C2', toeic: 'TOEIC' },
+  levelBasis: (list, from, to) => `${list} hạng ${from}–${to}. Cấp độ CEFR là ước lượng theo tần suất, không phải xếp loại chính thức.`,
+  summary: (words, topics, sets) => `${words} từ · ${topics} chủ đề · ${sets} bộ`,
+  howTitle: 'Cách học một bộ từ',
+  how: ['Đọc lượt danh sách, bấm loa để nghe cách đọc.', 'Làm bài Dễ: câu sai sẽ được hỏi lại ở cuối bài cho đến khi đúng hết.', 'Làm bài Khó: sai một câu hoặc quá 45 giây là làm lại từ đầu.', 'Qua bài Khó thì chuyển sang bộ tiếp theo.'],
+  set: n => `Bộ ${n}`, words: n => `${n} từ`, doneEasy: 'Đã qua Dễ', doneHard: 'Đã qua Khó', loading: 'Đang tải bộ từ…', loadError: 'Không tải được bộ từ.', retry: 'Thử lại',
+  back: 'Quay lại danh sách', study: 'Danh sách từ', listen: 'Nghe', meaning: 'Nghĩa', definition: 'Định nghĩa',
+  easy: 'Luyện tập Dễ', easyHint: 'Câu sai được làm lại ở cuối bài', hard: 'Luyện tập Khó', hardHint: s => `Sai hoặc quá ${s} giây là làm lại từ đầu`,
+  progress: (c, t) => `Câu ${c} / ${t}`, round: n => n > 1 ? `Lượt làm lại ${n - 1}` : 'Lượt đầu', attempt: n => `Lần thử ${n}`,
+  promptMeaning: 'Chọn nghĩa đúng của từ', promptWord: 'Chọn từ có nghĩa này', promptFill: 'Đọc định nghĩa và điền từ', fillLabel: 'Từ cần điền', fillHint: (first, length) => `Bắt đầu bằng “${first}”, ${length} ký tự`, check: 'Kiểm tra',
+  correct: 'Chính xác!', incorrect: 'Chưa đúng.', timeout: 'Hết giờ.', answerWas: 'Đáp án đúng', next: 'Câu tiếp', finish: 'Xem kết quả', seconds: n => `Còn ${n} giây`,
+  failedTitle: 'Làm lại từ đầu', failedBody: (best, total) => `Bạn đã làm đúng liên tiếp ${best} / ${total} câu. Bài Khó cần đúng hết trong một lượt.`, restart: 'Làm lại từ đầu',
+  doneTitle: 'Hoàn thành bộ từ', doneEasyBody: (total, missed) => missed ? `Bạn đã đúng hết ${total} câu sau khi làm lại ${missed} câu sai.` : `Bạn đúng cả ${total} câu ngay lần đầu.`,
+  doneHardBody: attempts => `Bạn qua bài Khó sau ${attempts} lần thử.`, missedList: 'Từ cần ôn thêm', again: 'Làm lại', tryHard: 'Thử bài Khó', quit: 'Thoát',
+  review: 'Nghĩa tiếng Việt do AI soạn · Chưa được duyệt', license: 'Danh sách từ và định nghĩa: NGSL, NAWL, TSL 1.2 của Browne, Culligan và Phillips, giấy phép CC BY-SA 4.0. Dữ liệu phái sinh ở trang này dùng cùng giấy phép.',
+  keyboard: 'Phím 1–4 để chọn đáp án, Enter để sang câu tiếp.',
+  ipaAi: 'Phiên âm do AI soạn, chưa được duyệt', ipaCredit: 'Phiên âm IPA giọng Anh–Anh:',
+};
+
+const en: Copy = {
+  title: 'Vocabulary A1–C2 & TOEIC', intro: 'Words are grouped by level, each level into topic clusters, and each cluster into sets of up to 20 words with practice.', levels: 'Level',
+  levelNames: { a1: 'A1', a2: 'A2', b1: 'B1', b2: 'B2', c1: 'C1', c2: 'C2', toeic: 'TOEIC' },
+  levelBasis: (list, from, to) => `${list} ranks ${from}–${to}. CEFR levels are a frequency-based estimate, not an official grading.`,
+  summary: (words, topics, sets) => `${words} words · ${topics} topics · ${sets} sets`,
+  howTitle: 'How to study a set',
+  how: ['Read through the list and use the speaker to hear each word.', 'Do Easy practice: wrong items come back at the end until all are right.', 'Do Hard practice: one wrong answer or 45 seconds restarts the set.', 'Pass Hard, then move on to the next set.'],
+  set: n => `Set ${n}`, words: n => `${n} words`, doneEasy: 'Easy passed', doneHard: 'Hard passed', loading: 'Loading word sets…', loadError: 'The word sets could not be loaded.', retry: 'Try again',
+  back: 'Back to sets', study: 'Word list', listen: 'Listen to', meaning: 'Meaning', definition: 'Definition',
+  easy: 'Easy practice', easyHint: 'Wrong items are repeated at the end', hard: 'Hard practice', hardHint: s => `A wrong answer or ${s} seconds restarts the set`,
+  progress: (c, t) => `Question ${c} / ${t}`, round: n => n > 1 ? `Retry round ${n - 1}` : 'First round', attempt: n => `Attempt ${n}`,
+  promptMeaning: 'Choose the meaning of the word', promptWord: 'Choose the word with this meaning', promptFill: 'Read the definition and type the word', fillLabel: 'Missing word', fillHint: (first, length) => `Starts with “${first}”, ${length} characters`, check: 'Check',
+  correct: 'Correct!', incorrect: 'Not quite.', timeout: 'Time is up.', answerWas: 'Correct answer', next: 'Next question', finish: 'See results', seconds: n => `${n} seconds left`,
+  failedTitle: 'Start again', failedBody: (best, total) => `You got ${best} of ${total} right in a row. Hard practice needs every item right in one run.`, restart: 'Restart from item 1',
+  doneTitle: 'Set complete', doneEasyBody: (total, missed) => missed ? `All ${total} items right after retrying ${missed}.` : `All ${total} items right on the first try.`,
+  doneHardBody: attempts => `You passed Hard practice in ${attempts} attempt(s).`, missedList: 'Words to review', again: 'Practise again', tryHard: 'Try Hard practice', quit: 'Exit',
+  review: 'Vietnamese meanings by AI · Awaiting review', license: 'Word lists and definitions: NGSL, NAWL and TSL 1.2 by Browne, Culligan and Phillips, CC BY-SA 4.0. Derived data on this page uses the same license.',
+  keyboard: 'Keys 1–4 choose an answer; Enter goes to the next question.',
+  ipaAi: 'Transcription written by AI, awaiting review', ipaCredit: 'British IPA:',
+};
+
+const es: Copy = {
+  ...en,
+  title: 'Vocabulario A1–C2 y TOEIC', intro: 'Las palabras se agrupan por nivel, cada nivel en temas y cada tema en series de hasta 20 palabras con práctica.', levels: 'Nivel',
+  levelBasis: (list, from, to) => `${list}, rangos ${from}–${to}. El nivel MCER es una estimación por frecuencia, no una clasificación oficial.`,
+  summary: (words, topics, sets) => `${words} palabras · ${topics} temas · ${sets} series`,
+  howTitle: 'Cómo estudiar una serie',
+  how: ['Lee la lista y usa el altavoz para escuchar cada palabra.', 'Práctica fácil: los fallos se repiten al final hasta acertarlos todos.', 'Práctica difícil: un fallo o 45 segundos reinician la serie.', 'Supera la difícil y pasa a la siguiente serie.'],
+  set: n => `Serie ${n}`, words: n => `${n} palabras`, doneEasy: 'Fácil superada', doneHard: 'Difícil superada', loading: 'Cargando series…', loadError: 'No se pudieron cargar las series.', retry: 'Reintentar',
+  back: 'Volver a las series', study: 'Lista de palabras', listen: 'Escuchar', meaning: 'Significado', definition: 'Definición',
+  easy: 'Práctica fácil', easyHint: 'Los fallos se repiten al final', hard: 'Práctica difícil', hardHint: s => `Un fallo o ${s} segundos reinician la serie`,
+  progress: (c, t) => `Pregunta ${c} / ${t}`, round: n => n > 1 ? `Repaso ${n - 1}` : 'Primera ronda', attempt: n => `Intento ${n}`,
+  promptMeaning: 'Elige el significado de la palabra', promptWord: 'Elige la palabra con este significado', promptFill: 'Lee la definición y escribe la palabra', fillLabel: 'Palabra que falta', fillHint: (first, length) => `Empieza por «${first}», ${length} caracteres`, check: 'Comprobar',
+  correct: '¡Correcto!', incorrect: 'No es correcto.', timeout: 'Se acabó el tiempo.', answerWas: 'Respuesta correcta', next: 'Siguiente', finish: 'Ver resultado', seconds: n => `Quedan ${n} segundos`,
+  failedTitle: 'Empieza de nuevo', failedBody: (best, total) => `Acertaste ${best} de ${total} seguidas. La práctica difícil exige acertar todo en una ronda.`, restart: 'Reiniciar desde el 1',
+  doneTitle: 'Serie completada', doneEasyBody: (total, missed) => missed ? `Acertaste las ${total} tras repetir ${missed}.` : `Acertaste las ${total} a la primera.`,
+  doneHardBody: attempts => `Superaste la práctica difícil en ${attempts} intento(s).`, missedList: 'Palabras para repasar', again: 'Practicar de nuevo', tryHard: 'Probar la difícil', quit: 'Salir',
+  review: 'Significados en vietnamita por IA · Pendiente de revisión', license: 'Listas y definiciones: NGSL, NAWL y TSL 1.2 de Browne, Culligan y Phillips, CC BY-SA 4.0. Los datos derivados usan la misma licencia.',
+  keyboard: 'Teclas 1–4 para elegir; Enter para continuar.',
+  ipaAi: 'Transcripción redactada por IA, pendiente de revisión', ipaCredit: 'AFI británico:',
+};
+
+const ja: Copy = {
+  ...en,
+  title: '英単語 A1–C2・TOEIC', intro: 'レベル別、さらにテーマ別に分け、各テーマを最大20語のセットにして練習できます。', levels: 'レベル',
+  levelBasis: (list, from, to) => `${list} 順位 ${from}–${to}。CEFRレベルは頻度による目安で、公式の判定ではありません。`,
+  summary: (words, topics, sets) => `${words}語・${topics}テーマ・${sets}セット`,
+  howTitle: 'セットの学び方',
+  how: ['一覧を読み、スピーカーで発音を聞きます。', 'やさしい練習：間違えた問題は最後に全問正解まで出題されます。', 'むずかしい練習：1問でも間違えるか45秒過ぎると最初からやり直しです。', 'むずかしい練習に合格したら次のセットへ。'],
+  set: n => `セット${n}`, words: n => `${n}語`, doneEasy: 'やさしい合格', doneHard: 'むずかしい合格', loading: '読み込み中…', loadError: 'セットを読み込めませんでした。', retry: '再試行',
+  back: 'セット一覧に戻る', study: '単語一覧', listen: '聞く', meaning: '意味', definition: '定義',
+  easy: 'やさしい練習', easyHint: '間違えた問題を最後にもう一度', hard: 'むずかしい練習', hardHint: s => `1問ミスか${s}秒で最初から`,
+  progress: (c, t) => `${c} / ${t}問`, round: n => n > 1 ? `やり直し${n - 1}回目` : '1回目', attempt: n => `挑戦${n}回目`,
+  promptMeaning: '単語の意味を選んでください', promptWord: 'この意味の単語を選んでください', promptFill: '定義を読んで単語を入力してください', fillLabel: '入る単語', fillHint: (first, length) => `「${first}」で始まる${length}文字`, check: '確認',
+  correct: '正解！', incorrect: '不正解。', timeout: '時間切れ。', answerWas: '正解', next: '次へ', finish: '結果を見る', seconds: n => `残り${n}秒`,
+  failedTitle: '最初からやり直し', failedBody: (best, total) => `${total}問中${best}問連続で正解しました。むずかしい練習は1回で全問正解が必要です。`, restart: '1問目からやり直す',
+  doneTitle: 'セット完了', doneEasyBody: (total, missed) => missed ? `${missed}問をやり直して全${total}問正解。` : `全${total}問を一度で正解。`,
+  doneHardBody: attempts => `${attempts}回の挑戦でむずかしい練習に合格しました。`, missedList: '復習する単語', again: 'もう一度', tryHard: 'むずかしい練習へ', quit: '終了',
+  review: 'ベトナム語の意味はAI作成・確認待ち', license: '単語リストと定義：NGSL・NAWL・TSL 1.2（Browne, Culligan, Phillips、CC BY-SA 4.0）。このページの派生データも同じライセンスです。',
+  keyboard: '1〜4キーで選択、Enterで次へ。',
+  ipaAi: 'AI作成の発音記号・確認待ち', ipaCredit: 'イギリス英語のIPA：',
+};
+
+export const wordSetsCopy: Record<Locale, Copy> = { vi, en, es, ja };

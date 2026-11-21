@@ -32,3 +32,10 @@ export async function showSpeakingSection(page: Page, key: "guide" | "recorder")
   if (!(await nav.count())) return;
   await nav.getByRole("button", { name: new RegExp(`^(${Object.values(speakingCopy).map(c => escape(c[key])).join("|")})$`) }).click();
 }
+
+/** Listening cards keep gap fill, dictation and shadowing in a "more ways to practise" disclosure (UI-011); open it for one lesson. */
+export async function openMoreModes(page: Page, title: string) {
+  const card = page.locator("div, article").filter({ has: page.getByRole("heading", { level: 2, name: title, exact: true }) }).filter({ has: page.locator("details") }).last();
+  const details = card.locator("details").first();
+  if (!(await details.evaluate(node => (node as HTMLDetailsElement).open))) await details.locator("summary").click();
+}

@@ -4,18 +4,21 @@ import { EnglishHome } from "@/features/home/components/english-home";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { courseCopy } from "@/i18n/courses";
 import { messages } from "@/i18n/messages";
+import { toeicPathCopy } from "@/i18n/toeic-path";
 
 describe("English learning home", () => {
   for (const locale of ["vi", "en", "es", "ja"] as const) {
-    it(`renders the localized course and skills in ${locale}`, async () => {
+    it(`renders today first and the localized course in ${locale}`, async () => {
       localStorage.setItem("tenglish-locale", locale);
       render(<LocaleProvider><EnglishHome /></LocaleProvider>);
 
       await waitFor(() => expect(screen.getByRole("heading", { level: 1, name: courseCopy[locale].englishTitle })).toBeVisible());
       expect(screen.getByRole("heading", { level: 2, name: courseCopy[locale].englishHome.courseTitle })).toBeVisible();
       expect(screen.getByRole("link", { name: new RegExp(courseCopy[locale].englishHome.openCourse) })).toHaveAttribute("href", "/home/ipa");
-      expect(screen.getByRole("heading", { level: 2, name: courseCopy[locale].englishHome.skillsTitle })).toBeVisible();
-      expect(screen.getByRole("link", { name: new RegExp(messages[locale].learningReadingLabel) })).toHaveAttribute("href", "/home/reading");
+      // Today first; the skill list is not repeated here (it lives in the sidebar).
+      expect(screen.getByRole("heading", { level: 2, name: courseCopy[locale].englishHome.pathLabel })).toBeVisible();
+      expect(screen.getByRole("link", { name: new RegExp(toeicPathCopy[locale].startTitle) })).toHaveAttribute("href", "/home/toeic-path");
+      expect(screen.queryByRole("link", { name: new RegExp(messages[locale].learningReadingLabel) })).toBeNull();
       // LOCALE-001: unavailable sections (course, songs) are not advertised.
       expect(screen.queryByText(courseCopy[locale].englishHome.comingSoonTitle)).toBeNull();
       expect(screen.queryByRole("link", { name: new RegExp(messages[locale].learningSongsLabel) })).toBeNull();

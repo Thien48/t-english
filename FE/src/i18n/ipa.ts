@@ -268,8 +268,14 @@ const japaneseTranslations: Record<string, string> = {
   "Dễ nhầm với {near} {nearTranscription}.": "{near} {nearTranscription}と間違えやすい単語です。",
 };
 
+// Source keys are Vietnamese, but a few were left in English; Vietnamese learners see these labels instead (UI-011).
+const vietnameseLabels: Record<string, string> = {
+  "Guide": "Hướng dẫn", "Quiz": "Kiểm tra", "Quiz nhóm": "Kiểm tra nhóm", "Làm bài quiz": "Làm bài kiểm tra",
+  "Quiz âm {sound}": "Kiểm tra âm {sound}", "Guide cho âm {sound}": "Hướng dẫn âm {sound}",
+};
+
 export function ipaText(locale: Locale, message: string, values: Record<string, string | number> = {}) {
-  const translated = locale === "vi" ? message : locale === "ja" ? japaneseTranslations[message] ?? translations[message]?.[0] ?? message : translations[message]?.[locale === "en" ? 0 : 1] ?? message;
+  const translated = locale === "vi" ? vietnameseLabels[message] ?? message : locale === "ja" ? japaneseTranslations[message] ?? translations[message]?.[0] ?? message : translations[message]?.[locale === "en" ? 0 : 1] ?? message;
   return translated.replace(/\{(\w+)\}/g, (token, key: string) => String(values[key] ?? token));
 }
 

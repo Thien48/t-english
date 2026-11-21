@@ -3,10 +3,11 @@ export type Locale = (typeof locales)[number];
 export type LearningContentLocale = Exclude<Locale, "ja">;
 export const learningContentLocale = (locale: Locale): LearningContentLocale => locale === "ja" ? "en" : locale;
 const vi = {
+  "lessonFinished": "Đã học", "learningPathGroup": "Lộ trình", "learningVocabularyGroup": "Từ vựng",
   "learningExplore": "KHÁM PHÁ",
   "learningSoon": "Sớm",
-  "learningListeningLabel": "Listening", "learningReadingLabel": "Reading", "learningSongsLabel": "Songs", "learningIpaLabel": "IPA Lab",
-  "learningVocabularyLabel": "Vocabulary", "learningTeleprompterLabel": "Teleprompter", "learningSpeakingLabel": "Speaking Lab", "learningJapaneseLabel": "Kanji N5",
+  "learningListeningLabel": "Luyện nghe", "learningReadingLabel": "Luyện đọc", "learningSongsLabel": "Songs", "learningIpaLabel": "Phát âm IPA",
+  "learningVocabularyLabel": "Sổ từ của tôi", "learningTeleprompterLabel": "Đọc to", "learningSpeakingLabel": "Luyện nói", "learningJapaneseLabel": "Kanji N5",
   "learningUnavailableTitle": "Nội dung này chưa sẵn sàng", "learningUnavailableBody": "Mục này đang được xây dựng. Hãy chọn một kỹ năng đang có để tiếp tục học.", "learningUnavailableBack": "Về trang học",
   "learningSkills": "Kỹ năng",
   "learningTools": "Công cụ",
@@ -17,7 +18,7 @@ const vi = {
   "learningCourseDescription": "Lộ trình tiếng Anh nền tảng",
   "learningListeningDescription": "Nghe và trả lời theo chủ đề",
   "learningReadingDescription": "Đọc hiểu theo ngữ cảnh",
-  "learningWritingLabel": "Writing", "learningWritingDescription": "Sắp xếp câu, dịch và nghe viết",
+  "learningWritingLabel": "Luyện viết", "learningWritingDescription": "Sắp xếp câu, dịch và nghe viết",
   "learningSongsDescription": "Học tiếng Anh qua bài hát",
   "learningIpaDescription": "Luyện phát âm với 44 âm tiếng Anh",
   "learningVocabularyDescription": "Từ vựng và ôn tập cách quãng",
@@ -26,6 +27,8 @@ const vi = {
   "learningJapaneseVocabularyLabel": "Từ vựng N5", "learningJapaneseVocabularyDescription": "Động từ, tính từ, câu giao tiếp bài 1–25",
   "learningJapaneseGrammarLabel": "Ngữ pháp N5", "learningJapaneseGrammarDescription": "Mẫu câu theo thể và máy chia động từ",
   "learningJapanesePracticeLabel": "Bài tập", "learningJapanesePracticeDescription": "Trắc nghiệm theo bài 1–25",
+  "learningToeicPathLabel": "Lộ trình TOEIC 650", "learningToeicPathDescription": "52 tuần, việc cần làm mỗi tuần",
+  "learningWordSetsLabel": "Bộ từ A1–C2 & TOEIC", "learningWordSetsDescription": "Bộ từ theo cấp độ, chủ đề và TOEIC",
   "learningSpeakingDescription": "Độc thoại và hội thoại",
   "learningProfileMenu": "Mở menu tài khoản",
   "learningLearner": "Người học",
@@ -163,10 +166,11 @@ const vi = {
 };
 type Messages = { [Key in keyof typeof vi]: string };
 const en: Messages = {
+  "lessonFinished": "Finished", "learningPathGroup": "Path", "learningVocabularyGroup": "Vocabulary",
   "learningExplore": "EXPLORE",
   "learningSoon": "Soon",
   "learningListeningLabel": "Listening", "learningReadingLabel": "Reading", "learningSongsLabel": "Songs", "learningIpaLabel": "IPA Lab",
-  "learningVocabularyLabel": "Vocabulary", "learningTeleprompterLabel": "Teleprompter", "learningSpeakingLabel": "Speaking Lab", "learningJapaneseLabel": "Kanji N5",
+  "learningVocabularyLabel": "My word notebook", "learningTeleprompterLabel": "Teleprompter", "learningSpeakingLabel": "Speaking Lab", "learningJapaneseLabel": "Kanji N5",
   "learningUnavailableTitle": "This section isn't ready yet", "learningUnavailableBody": "We're still building this section. Choose an available skill to keep learning.", "learningUnavailableBack": "Back to learning home",
   "learningSkills": "Skills",
   "learningTools": "Tools",
@@ -186,6 +190,8 @@ const en: Messages = {
   "learningJapaneseVocabularyLabel": "N5 Vocabulary", "learningJapaneseVocabularyDescription": "Verbs, adjectives and expressions, lessons 1–25",
   "learningJapaneseGrammarLabel": "N5 Grammar", "learningJapaneseGrammarDescription": "Patterns by verb form and a conjugator",
   "learningJapanesePracticeLabel": "Practice", "learningJapanesePracticeDescription": "Quizzes by lesson 1–25",
+  "learningToeicPathLabel": "TOEIC 650 path", "learningToeicPathDescription": "52 weeks with weekly tasks",
+  "learningWordSetsLabel": "Word sets A1–C2 & TOEIC", "learningWordSetsDescription": "Word sets by level, topic and TOEIC",
   "learningSpeakingDescription": "Monologues and conversations",
   "learningProfileMenu": "Open account menu",
   "learningLearner": "Learner",
@@ -322,10 +328,11 @@ const en: Messages = {
   , "profileEyebrow": "ACCOUNT", "profileTitle": "Your profile", "profileDescription": "Verified account details and your learning preferences.", "profileName": "Display name", "profileEmail": "Contact email", "profileAvatar": "Profile photo", "profileUnavailable": "Not provided", "profileLanguage": "Preferred language", "profileTimezone": "Timezone", "profileTimezoneHint": "Use an IANA timezone name, for example Asia/Ho_Chi_Minh.", "profileSave": "Save preferences", "profileSaving": "Saving…", "profileSaved": "Profile preferences saved.", "profileSaveFailed": "Could not save. Check the timezone and try again.", "profileReadOnly": "Administrator profiles are read-only.", "profileDeletionTitle": "Delete account", "profileDeletionDescription": "Your account will be locked immediately and personal data will be deleted after 30 days. A confirmed request cannot be cancelled. Shared learning content will remain.", "profileDeletionStart": "Continue to verification", "profileDeletionReauthDone": "Your account is verified. Review the details and confirm one last time.", "profileDeletionAgreement": "I understand my account will be locked immediately, cannot be restored during the 30-day waiting period, and my personal data will then be deleted.", "profileDeletionConfirm": "Delete my account", "profileDeletionWorking": "Submitting request…", "profileDeletionError": "The deletion request could not be submitted. Sign in again and try once more.", "profileDeletionComplete": "Your deletion request was recorded. You are signed out; your account will be deleted after 30 days.", "profileDeletionDoneTitle": "Account deletion request completed"
 };
 const es: Messages = {
+  "lessonFinished": "Completada", "learningPathGroup": "Ruta", "learningVocabularyGroup": "Vocabulario",
   "learningExplore": "EXPLORAR",
   "learningSoon": "Pronto",
-  "learningListeningLabel": "Listening", "learningReadingLabel": "Reading", "learningSongsLabel": "Songs", "learningIpaLabel": "IPA Lab",
-  "learningVocabularyLabel": "Vocabulary", "learningTeleprompterLabel": "Teleprompter", "learningSpeakingLabel": "Speaking Lab", "learningJapaneseLabel": "Kanji N5",
+  "learningListeningLabel": "Comprensión auditiva", "learningReadingLabel": "Lectura", "learningSongsLabel": "Songs", "learningIpaLabel": "Pronunciación IPA",
+  "learningVocabularyLabel": "Mi cuaderno de palabras", "learningTeleprompterLabel": "Lectura en voz alta", "learningSpeakingLabel": "Expresión oral", "learningJapaneseLabel": "Kanji N5",
   "learningUnavailableTitle": "Esta sección aún no está lista", "learningUnavailableBody": "Todavía estamos creando esta sección. Elige una habilidad disponible para seguir aprendiendo.", "learningUnavailableBack": "Volver al inicio",
   "learningSkills": "Habilidades",
   "learningTools": "Herramientas",
@@ -336,7 +343,7 @@ const es: Messages = {
   "learningCourseDescription": "Ruta de inglés básico",
   "learningListeningDescription": "Escucha y responde por tema",
   "learningReadingDescription": "Comprensión lectora en contexto",
-  "learningWritingLabel": "Writing", "learningWritingDescription": "Ordenar frases, traducir y dictado",
+  "learningWritingLabel": "Escritura", "learningWritingDescription": "Ordenar frases, traducir y dictado",
   "learningSongsDescription": "Aprende inglés con canciones",
   "learningIpaDescription": "Practica 44 sonidos del inglés",
   "learningVocabularyDescription": "Vocabulario y repaso espaciado",
@@ -345,6 +352,8 @@ const es: Messages = {
   "learningJapaneseVocabularyLabel": "Vocabulario N5", "learningJapaneseVocabularyDescription": "Verbos, adjetivos y expresiones, lecciones 1–25",
   "learningJapaneseGrammarLabel": "Gramática N5", "learningJapaneseGrammarDescription": "Estructuras por forma verbal y conjugador",
   "learningJapanesePracticeLabel": "Práctica", "learningJapanesePracticeDescription": "Cuestionarios por lección 1–25",
+  "learningToeicPathLabel": "Ruta TOEIC 650", "learningToeicPathDescription": "52 semanas con tareas semanales",
+  "learningWordSetsLabel": "Series A1–C2 y TOEIC", "learningWordSetsDescription": "Series por nivel, tema y TOEIC",
   "learningSpeakingDescription": "Monólogos y conversaciones",
   "learningProfileMenu": "Abrir menú de cuenta",
   "learningLearner": "Estudiante",
@@ -482,8 +491,9 @@ const es: Messages = {
 };
 const ja: Messages = {
   ...en,
+  "lessonFinished": "学習済み", "learningPathGroup": "ロードマップ", "learningVocabularyGroup": "語彙",
   learningExplore: "学習を始める", learningSoon: "近日公開", learningSkills: "スキル", learningTools: "ツール",
-  learningListeningLabel: "リスニング", learningReadingLabel: "読解", learningSongsLabel: "歌", learningVocabularyLabel: "語彙", learningTeleprompterLabel: "音読", learningSpeakingLabel: "スピーキング",
+  learningListeningLabel: "リスニング", learningReadingLabel: "読解", learningSongsLabel: "歌", learningVocabularyLabel: "単語ノート", learningTeleprompterLabel: "音読", learningSpeakingLabel: "スピーキング",
   learningUnavailableTitle: "このセクションはまだ準備中です", learningUnavailableBody: "現在このセクションを準備しています。利用できるスキルを選んで学習を続けてください。", learningUnavailableBack: "学習ホームに戻る",
   learningAccountNav: "アカウントナビゲーション", learningToggleNav: "学習メニューを開く", learningFeatures: "機能",
   learningCourse: "コース", learningCourseDescription: "英語の基礎学習コース", learningListeningDescription: "テーマ別に聞いて答える",
@@ -494,6 +504,8 @@ const ja: Messages = {
   "learningJapaneseVocabularyLabel": "N5 語彙", "learningJapaneseVocabularyDescription": "第1〜25課の動詞・形容詞・会話表現",
   "learningJapaneseGrammarLabel": "N5 文法", "learningJapaneseGrammarDescription": "活用形別の文型と活用ツール",
   "learningJapanesePracticeLabel": "練習問題", "learningJapanesePracticeDescription": "第1〜25課の選択問題",
+  "learningToeicPathLabel": "TOEIC 650 ロードマップ", "learningToeicPathDescription": "52週間・毎週のタスク",
+  "learningWordSetsLabel": "単語セット A1–C2・TOEIC", "learningWordSetsDescription": "レベル・テーマ・TOEIC別の単語セット",
   learningSpeakingDescription: "スピーチと会話", learningProfileMenu: "アカウントメニューを開く", learningLearner: "学習者", learningProfile: "プロフィール",
   adminAccountsMenu: "アカウント管理", adminAccountsEyebrow: "管理", adminAccountsTitle: "アカウント管理", adminAccountsDescription: "確認済みアカウントを検索し、管理者権限を設定します。",
   adminAccountsBack: "学習に戻る", adminAccountsSearch: "名前またはメールで検索", adminAccountsSearchButton: "検索", adminAccountsEmpty: "一致するアカウントはありません。",

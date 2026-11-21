@@ -289,3 +289,7 @@
     transition: none;
   }
 }
+
+/* The TOEIC path card and the IPA course stack in the path column. */
+.courseSection { display: grid; gap: 12px; }
+.courseSection .sectionLabel { margin-bottom: 0; }

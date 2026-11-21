@@ -9,7 +9,7 @@ import { assertIsolatedEnvironment } from "./server-test-guard.mjs";
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const REQUIRED_IDS = ["AUTH-001", "AUTH-002", "AUTH-003", "AUTH-004", "USER-001", "PROGRESS-001", "PROGRESS-002", "PROGRESS-003", "PROGRESS-004", "IPA-001", "IPA-002", "IPA-003"];
 const CORE_SKILLS = ["implement-feature", "verify-feature", "security-review", "session-handoff"];
-const PROJECT_SKILLS = [...CORE_SKILLS, "tenglish-ui-rules"];
+const PROJECT_SKILLS = [...CORE_SKILLS, "tenglish-ui-rules", "responsive-ui-ux"];
 // Vendor skills use standard YAML (nested metadata/folded descriptions); preserve
 // their upstream format rather than applying our deliberately minimal core schema.
 const SKILLS = [...PROJECT_SKILLS, "design-taste-frontend", "vercel-react-best-practices", "web-design-guidelines"];

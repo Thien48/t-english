@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-18",
+  "updated_at": "2026-11-20",
   "features": [
     {
       "id": "UI-006",
@@ -7656,7 +7656,7 @@
       "name": "Spaced repetition review for saved words",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STRICT. Turn the personal notebook into a daily review queue to improve retention.",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "pending",
       "dependencies": [
         "VOCAB-004",
         "VOCAB-007"
@@ -10410,6 +10410,259 @@
           "observation": "ielts-foundation-65 and ielts-academic-7plus stages, with the General Training adaptation note."
         }
       ]
+    },
+    {
+      "id": "VOCAB-011",
+      "name": "A1-C2 level and topic word sets with easy/hard practice",
+      "description": "User-requested 2026-11-20. Mode: STANDARD. Public static word sets: A1-B2 from NGSL 1.2 frequency bands, C1-C2 from NAWL 1.2 and a TOEIC set from TSL 1.2 (all CC BY-SA 4.0, Browne/Culligan/Phillips; user approved bundling with attribution and share-alike on 2026-11-20). Each level is grouped into topic clusters with a Vietnamese gloss (AI-authored, awaiting review) and the source easy-English definition. Practice per set: four-option choice and read-and-fill items; Easy repeats only the wrong items at the end, Hard restarts from item 1 on any wrong answer or after 45 seconds per item. CEFR levels are a frequency-band estimate, not an official mapping. Supersedes the word-list part of VOCAB-009 for the free-standing word sets; unit-linked sets stay in VOCAB-009. 2026-11-20 (user request): each word shows British (RP) IPA from Britfone 3.0.1 (Jose Llarena, MIT); 266 words Britfone lacks have AI-authored IPA marked \"AI\" in the UI; the GPL-licensed en_UK data of ipa-dict was rejected.",
+      "priority": "P1",
+      "status": "blocked",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-011-AC1",
+          "description": "Levels A1, A2, B1, B2, C1, C2 and TOEIC each show topic clusters split into sets of at most 20 words; every word has British IPA, a Vietnamese gloss and an English definition, and the level basis (frequency band estimate) is stated."
+        },
+        {
+          "id": "VOCAB-011-AC2",
+          "description": "Bundled list data shows NGSL/TSL/NAWL attribution and the CC BY-SA 4.0 license, and the derived data file is published under the same license; no Oxford or English Vocabulary Profile data is bundled."
+        },
+        {
+          "id": "VOCAB-011-AC3",
+          "description": "Each set has practice with four-option choice and read-and-fill items. Easy: wrong items are repeated after the last item until all are correct. Hard: a wrong answer or 45 seconds without an answer restarts the set from item 1 in a new order."
+        },
+        {
+          "id": "VOCAB-011-AC4",
+          "description": "Available to guests and signed-in learners without new persistence; localized, keyboard accessible, reduced-motion safe and usable at 375px."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-011-V1",
+          "description": "Validator tests for the bundled data, unit tests for the easy/hard practice engine (retry queue, restart on wrong and on timeout), component tests, plus FE lint, typecheck, unit tests and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-011-AC1",
+            "VOCAB-011-AC3",
+            "VOCAB-011-AC4"
+          ]
+        },
+        {
+          "id": "VOCAB-011-V2",
+          "description": "License attribution review and content review of the Vietnamese glosses, topic grouping and the AI-authored IPA, plus the Britfone MIT attribution by the user or a named reviewer.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "VOCAB-011-AC1",
+            "VOCAB-011-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "VOCAB-011-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-20T15:22:13.710Z",
+          "revision": "eaad436a9580df73363f3996b1706cb637d2558e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b3a5d6fcbc1779189db7bfc21a8d86ec7c5efa637c9f7ad3f54a52920a8c71ba",
+          "cwd": "FE",
+          "scope": "36 VOCAB-011 files (scripts/word-lists, src/features/word-sets, navigation, messages, guest/home section pages, tests); sorted path + NUL + bytes + NUL SHA-256",
+          "command": "node scripts/build-word-sets.mjs; npm test (full, 64 files); npm run lint; npm run typecheck; npx playwright test tests/e2e/word-sets.spec.ts (desktop/tablet/mobile); npx playwright test tests/e2e/course-selection.spec.ts tests/e2e/shared-navigation-dialog.spec.ts tests/e2e/account-menu-coordination.spec.ts --project=desktop",
+          "summary": "PASS data build (5,016 words; every band word in exactly one topic), 10 focused tests (easy retry queue, hard restart on wrong answer and on 45 s timeout, question building, data shape, page flow and focus), full unit suite 377/377, lint, typecheck, word-sets browser journeys with axe in light/dark on desktop/tablet/mobile (9/9), and navigation regressions (19/19 desktop). Production build only via the e2e build; npm run build and node harness/verify.mjs --frontend not run. V2 (license attribution and content review of glosses/topics) is pending the user."
+        },
+        {
+          "requirement_id": "VOCAB-011-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-20T15:48:29.710Z",
+          "revision": "eaad436a9580df73363f3996b1706cb637d2558e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "3ef2e4b57d97bb1252f1f4872a8b6274f6666611ac562bacebf3dd2e21bb4eb8",
+          "cwd": "FE",
+          "scope": "37 VOCAB-011 files after adding the ?set= deep link and the sets.json index; sorted path + NUL + bytes + NUL SHA-256",
+          "command": "npm test (full); npm run lint; npm run typecheck; npx playwright test tests/e2e/word-sets.spec.ts --project=desktop",
+          "summary": "Re-run after COURSE-006 touched word-sets (deep link, set index): units 383/383, lint, typecheck, word-sets browser journeys pass. V2 still pending."
+        },
+        {
+          "requirement_id": "VOCAB-011-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-20T16:43:28.990Z",
+          "revision": "eaad436a9580df73363f3996b1706cb637d2558e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a5ced4d89523bdc5415475d3c1dc4d86ce821087eb5de4bc209e8d94108e903f",
+          "cwd": "FE",
+          "scope": "37 VOCAB-011 files after adding British IPA; sorted path + NUL + bytes + NUL SHA-256",
+          "command": "node scripts/build-word-sets.mjs; npm test; npm run lint; npm run typecheck; npx playwright test (full)",
+          "summary": "IPA build: every one of the 5,016 words has British IPA (Britfone conversion tests, no ɹ/ɐ/ɛ left, 266 AI-marked). Units 385/385, lint, typecheck; word-sets journeys pass in the full e2e run. Responsive matrix 320–1920 px: no horizontal overflow; Easy button primary colour fixed."
+        }
+      ],
+      "blocked_reason": "V1 passed 2026-11-20; waiting for the user V2 review of the license attribution, Vietnamese glosses and topic grouping.",
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/word-sets/word-sets.tsx",
+          "observation": "Guest and signed-in page: level picker, topic clusters, sets of up to 20 words, set detail with Easy/Hard practice."
+        },
+        {
+          "path": "FE/src/features/word-sets/practice.ts",
+          "observation": "Pure practice engine: Easy repeats wrong items after the last item; Hard restarts on a wrong answer or 45 s timeout."
+        },
+        {
+          "path": "FE/scripts/build-word-sets.mjs",
+          "observation": "Builds per-level JSON from NGSL/NAWL/TSL CSVs and topic files; fails on missing, extra or repeated words."
+        }
+      ]
+    },
+    {
+      "id": "COURSE-006",
+      "name": "TOEIC 650 guided study path in the app",
+      "description": "User-requested 2026-11-20. Mode: STANDARD. A week-by-week path from beginner to TOEIC 650 (52 weeks, stages 1A-1C and 2T-a to 2T-c from harness/english-path-plan.md) that schedules the content the app already has: word sets (VOCAB-011 code, whose content review is still pending), IPA groups, listening, reading, writing and speaking lessons, plus grammar focus and TOEIC part strategies as guidance. Weeks without dedicated new lessons reuse earlier lessons and say so; full timed mock tests are not in the app yet and are pointed to official practice material. Progress is local to the browser (no new persistence). Does not replace COURSE-001/003/004, which still own authored units and exam-mode tests.",
+      "priority": "P1",
+      "status": "blocked",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "COURSE-006-AC1",
+          "description": "A path page shows the six stages and 52 weeks with stage goals, the current week first with one primary Continue action, and each week lists tasks (word sets, pronunciation, skill lessons, grammar focus, strategy) with estimated minutes; score targets are labelled as estimates."
+        },
+        {
+          "id": "COURSE-006-AC2",
+          "description": "The start week follows the level check result (A0 week 1, A1 week 9, A2 week 21, B1 week 29) or a manual choice, and can be changed."
+        },
+        {
+          "id": "COURSE-006-AC3",
+          "description": "Each task opens the matching place in the app (deep link to the word set, IPA group or lesson); word-set tasks complete from word-set practice, other tasks are marked done by the learner; progress stays in this browser for guests and signed-in learners."
+        },
+        {
+          "id": "COURSE-006-AC4",
+          "description": "The path is reachable from navigation and the English home, localized (interface EN/VI/ES/JA), keyboard accessible, and keeps the current week and Continue visible without scrolling at 375x667."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "COURSE-006-V1",
+          "description": "Unit tests for the schedule (52 weeks, every word set scheduled once in level order, deep links resolve to existing ids), start-week mapping and completion, component tests, plus FE lint, typecheck, unit tests, production build and browser journeys with axe in light/dark.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "COURSE-006-AC1",
+            "COURSE-006-AC2",
+            "COURSE-006-AC3",
+            "COURSE-006-AC4"
+          ]
+        },
+        {
+          "id": "COURSE-006-V2",
+          "description": "User review of the weekly plan, the guidance text and the TOEIC part strategies against the plan and official ETS format.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "COURSE-006-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "COURSE-006-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-20T15:48:29.710Z",
+          "revision": "eaad436a9580df73363f3996b1706cb637d2558e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "eb2b14649b001b21418294774c734353fe1ab4774862fa28b04474d8f0909c9b",
+          "cwd": "FE",
+          "scope": "35 COURSE-006 files (toeic-path feature, copy, deep links in word-sets/IPA/listening, English home card, navigation, section pages, tests); sorted path + NUL + bytes + NUL SHA-256",
+          "command": "npm test (full, 65 files); npm run lint; npm run typecheck; npx playwright test tests/e2e/toeic-path.spec.ts (desktop/tablet/mobile); npx playwright test word-sets, course-selection, shared-navigation-dialog, account-menu-coordination, ipa-localization --project=desktop; npx playwright test home-composition, level-check, ipa-course, ipa-card-layout, ipa-completion, listening, toeic-listening, listening-preview (all projects)",
+          "summary": "PASS 6 focused tests (52 weeks and stages, every A1/A2/B1/B2/TOEIC word set once in level order with level starts at weeks 1/9/21, all lesson/IPA/strategy links resolve to catalog ids, start mapping, current week from progress, page start/continue/mark-done/week navigation/change start), full unit suite 383/383, lint, typecheck, TOEIC path journeys with axe light/dark on 3 projects plus Continue above the fold at 375x667 and deep links into word sets, IPA group and TOEIC listening (7/7, 2 skips by design), and regressions 27/27 + 100/100. Production build only through the e2e build; npm run build and node harness/verify.mjs --frontend not run. V2 (user review of the plan, guidance and part strategies) pending."
+        },
+        {
+          "requirement_id": "COURSE-006-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-20T16:43:28.990Z",
+          "revision": "eaad436a9580df73363f3996b1706cb637d2558e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "76ac71e4256d99eb0a5bc79c276dcb1c494f6ec504e72a12cd787be0cc034639",
+          "cwd": "FE",
+          "scope": "22 COURSE-006 files incl. compact guest banner and updated specs; sorted path + NUL + bytes + NUL SHA-256",
+          "command": "npm test; npm run lint; npm run typecheck; npx playwright test (full); npx playwright test tests/e2e/guest-mobile-menu.spec.ts tests/e2e/japanese-game.spec.ts",
+          "summary": "Units 385/385, lint, typecheck. Full e2e (all projects, after the compact guest banner): 860 passed, 11 failed, 173 skipped. Fixed and re-run 96/96: japanese-game (expected 104 kanji/197 targets and the removed 曜; now 102/194 and 駅) and guest-mobile-menu (outside click target moved under the panel once the banner became one line). Still failing, unrelated and untouched: vocabulary-due-review phone rating buttons 44px < 48px (paused VOCAB-008). npm run build and verify --frontend not run separately."
+        }
+      ],
+      "blocked_reason": "V1 passed 2026-11-20; waiting for the user V2 review of the weekly plan, guidance and TOEIC part strategies.",
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/toeic-path/schedule.ts",
+          "observation": "52-week schedule over stages 1A–2T-c linking word sets, IPA groups and existing lessons; repeats marked as review."
+        },
+        {
+          "path": "FE/src/features/toeic-path/guide.ts",
+          "observation": "Weekly grammar focus, TOEIC part strategies (ETS format) and stage guides in VI/EN."
+        },
+        {
+          "path": "FE/src/features/toeic-path/toeic-path.tsx",
+          "observation": "Path page: start picker, current week with one Continue action, task list with deep links and local done marks, collapsible stages."
+        }
+      ]
+    },
+    {
+      "id": "UI-011",
+      "name": "UX review follow-ups: today-first home, compact headers, Vietnamese grouped navigation, one primary action per card",
+      "description": "User-requested 2026-11-20 from docs/reviews/ux-review-2026-11-20.md proposals 1, 3, 4, 5, 6 (local only) and 7. Mode: STANDARD. Visual/interaction changes using .agents/skills/responsive-ui-ux and tenglish-ui-rules; APIs, content, streak and server progress unchanged. Proposal 6 is limited to a per-browser \"finished\" mark on lesson cards (no server progress, no streak; PROGRESS-005 still owns that). Proposals 8 (TOEIC exam mode, COURSE-004) and 9 (daily goal, PROGRESS-006) stay with their STRICT/content features.",
+      "priority": "P1",
+      "status": "in_progress",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "UI-011-AC1",
+          "description": "The English home leads with today: the TOEIC path card with the next tasks and due words, without repeating the sidebar skill list."
+        },
+        {
+          "id": "UI-011-AC2",
+          "description": "Listening, Reading, Writing and Speaking headers show a title and one line; the first lesson card is visible at 375x667 for signed-in learners; explanations remain available in a disclosure."
+        },
+        {
+          "id": "UI-011-AC3",
+          "description": "Navigation labels are localized (no English labels in VI/ES/JA) and the sidebar is grouped (path, skills, vocabulary, tools); the two vocabulary entries have distinct names."
+        },
+        {
+          "id": "UI-011-AC4",
+          "description": "Listening lesson cards have one primary action and the other practice modes in a secondary menu in the suggested order; IPA card labels are localized; cards show a finished mark kept in this browser."
+        },
+        {
+          "id": "UI-011-AC5",
+          "description": "The floating dictionary launcher never covers content or actions at 320-1920px, including the end of the page."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-011-V1",
+          "description": "Unit and e2e tests for the changed components and navigation, the responsive-ui-ux viewport matrix with screenshots, axe in light/dark, plus FE lint, typecheck, unit tests and the affected browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-011-AC1",
+            "UI-011-AC2",
+            "UI-011-AC3",
+            "UI-011-AC4",
+            "UI-011-AC5"
+          ]
+        },
+        {
+          "id": "UI-011-V2",
+          "description": "User visual review of the captures.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "UI-011-AC1",
+            "UI-011-AC2",
+            "UI-011-AC3",
+            "UI-011-AC4",
+            "UI-011-AC5"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
     }
   ]
 }

@@ -84,6 +84,6 @@ for (const theme of ["light", "dark"]) {
     expect(await page.locator(".ipa-quiz-shell").innerText()).not.toMatch(vietnamese);
     await page.getByRole("button", { name: "Back to IPA Lab" }).click();
     await chooseLocale(page, "vi");
-    await expect(page.getByRole("button", { name: "Làm bài quiz" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Làm bài kiểm tra" })).toBeVisible();
   });
 }

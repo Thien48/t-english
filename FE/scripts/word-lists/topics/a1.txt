@@ -1,0 +1,50 @@
+# A1 · NGSL 1.2 rank 1–500. Vietnamese glosses are AI-authored and awaiting review.
+# Format: "@id | Vietnamese title | English title" then "word=gloss" items separated by ";".
+
+@pronouns | Đại từ | Pronouns
+i=tôi; you=bạn; he=anh ấy; she=cô ấy; it=nó; we=chúng tôi; they=họ; himself=chính anh ấy; themselves=chính họ; someone=ai đó; something=cái gì đó; anything=bất cứ thứ gì; nothing=không có gì; everything=mọi thứ; who=ai; what=cái gì; which=cái nào; this=này; that=đó, rằng; own=của riêng mình; another=một cái khác; else=khác
+
+@grammar-words | Từ ngữ pháp cơ bản | Grammar words
+the=mạo từ xác định; a=một; be=thì, là, ở; have=có; do=làm; will=sẽ; would=sẽ (giả định); can=có thể; could=có thể (quá khứ); may=có thể, được phép; might=có lẽ; must=phải; should=nên; not=không; no=không; yes=vâng, có; please=làm ơn; thank=cảm ơn; there=ở đó; here=ở đây; to=đến, để; of=của; let=để, cho phép
+
+@linking | Liên từ | Linking words
+and=và; but=nhưng; or=hoặc; so=vì vậy; because=bởi vì; if=nếu; when=khi; while=trong khi; than=hơn; as=như, khi; though=dù vậy; although=mặc dù; however=tuy nhiên; whether=liệu; either=một trong hai; yet=chưa, tuy nhiên; then=sau đó; also=cũng; too=cũng, quá; only=chỉ; even=thậm chí; just=chỉ, vừa mới; until=cho đến khi; since=từ khi; why=tại sao; how=như thế nào; where=ở đâu
+
+@prepositions | Giới từ | Prepositions
+in=trong; on=trên; at=tại; for=cho; with=với; from=từ; by=bởi, bằng; about=về; into=vào trong; over=qua, trên; after=sau; before=trước; through=xuyên qua; down=xuống; up=lên; out=ra ngoài; off=tắt, rời khỏi; between=giữa; under=dưới; against=chống lại; without=không có; during=trong suốt; within=trong vòng; toward=về phía; across=băng qua; along=dọc theo; among=giữa (nhiều); above=phía trên; behind=phía sau; near=gần; per=mỗi; around=xung quanh; away=đi xa; outside=bên ngoài; front=phía trước; forward=về phía trước
+
+@quantity | Số lượng | Quantity
+all=tất cả; one=một; some=một vài; any=bất kỳ; more=nhiều hơn; most=nhiều nhất; other=khác; many=nhiều; much=nhiều; lot=nhiều; each=mỗi; every=mọi; both=cả hai; few=ít, vài; less=ít hơn; least=ít nhất; several=vài; enough=đủ; half=một nửa; number=con số; second=thứ hai; first=đầu tiên; last=cuối cùng; next=tiếp theo; whole=toàn bộ; same=giống nhau; such=như vậy; bit=một chút; part=phần; rather=khá, thà; quite=khá; very=rất; really=thật sự; almost=gần như; further=xa hơn, thêm nữa; full=đầy; certain=chắc chắn, nhất định
+
+@time | Thời gian | Time
+time=thời gian; year=năm; day=ngày; week=tuần; month=tháng; hour=giờ; minute=phút; moment=khoảnh khắc; morning=buổi sáng; night=ban đêm; today=hôm nay; now=bây giờ; soon=sớm; ago=trước đây; late=muộn; early=sớm; once=một lần; again=lại; always=luôn luôn; never=không bao giờ; often=thường; sometimes=đôi khi; ever=từng; already=đã rồi; still=vẫn; past=quá khứ; future=tương lai; present=hiện tại; period=giai đoạn; date=ngày tháng; age=tuổi; finally=cuối cùng; long=dài, lâu; end=kết thúc; start=bắt đầu; begin=bắt đầu; history=lịch sử
+
+@people-family | Con người & gia đình | People and family
+people=mọi người; man=đàn ông; woman=phụ nữ; child=trẻ em; girl=cô gái; family=gia đình; mother=mẹ; father=bố; parent=cha mẹ; friend=bạn bè; person=người; human=con người; member=thành viên; young=trẻ; old=già, cũ; life=cuộc sống; live=sống; die=chết; bear=sinh ra; love=yêu; body=cơ thể; head=đầu; face=khuôn mặt; eye=mắt; hand=bàn tay; health=sức khỏe; individual=cá nhân
+
+@school-work | Học tập & công việc | School and work
+school=trường học; student=học sinh; teacher=giáo viên; class=lớp học; course=khóa học; study=học; learn=học; book=sách; paper=giấy, bài báo; read=đọc; write=viết; letter=lá thư; word=từ; language=ngôn ngữ; question=câu hỏi; answer=câu trả lời; test=bài kiểm tra; example=ví dụ; subject=môn học, chủ đề; research=nghiên cứu; work=làm việc; job=công việc; office=văn phòng; staff=nhân viên; team=đội, nhóm; program=chương trình; computer=máy tính; phone=điện thoại; meet=gặp; plan=kế hoạch; practice=luyện tập; experience=kinh nghiệm; level=cấp độ; note=ghi chú; detail=chi tiết; step=bước
+
+@business-money | Kinh doanh & tiền bạc | Business and money
+company=công ty; business=kinh doanh; market=thị trường; money=tiền; pay=trả tiền; buy=mua; sell=bán; sale=việc bán; cost=chi phí; price=giá; customer=khách hàng; product=sản phẩm; service=dịch vụ; shop=cửa hàng; offer=đề nghị; deal=thỏa thuận; account=tài khoản; rate=tỷ lệ; value=giá trị; increase=tăng; charge=tính phí; economic=thuộc kinh tế; development=sự phát triển; develop=phát triển; produce=sản xuất; result=kết quả
+
+@society | Xã hội & nhà nước | Society and state
+country=đất nước; world=thế giới; government=chính phủ; state=bang, nhà nước; political=thuộc chính trị; policy=chính sách; law=luật; public=công cộng; social=thuộc xã hội; community=cộng đồng; party=bữa tiệc, đảng; local=địa phương; city=thành phố; town=thị trấn; war=chiến tranh; power=quyền lực; control=kiểm soát; system=hệ thống; group=nhóm; issue=vấn đề; report=báo cáo; information=thông tin; story=câu chuyện; event=sự kiện; situation=tình huống; case=trường hợp; fact=sự thật; process=quá trình; rule=quy tắc; position=vị trí; role=vai trò; major=chính, lớn; general=chung; special=đặc biệt; particular=cụ thể; especially=đặc biệt là
+
+@places-things | Nơi chốn & đồ vật | Places and things
+place=nơi; home=nhà; house=ngôi nhà; room=căn phòng; door=cửa; table=cái bàn; car=xe ô tô; area=khu vực; land=đất; water=nước; food=thức ăn; light=ánh sáng; color=màu sắc; music=âm nhạc; film=phim; game=trò chơi; site=địa điểm; center=trung tâm; side=bên; top=đỉnh; line=đường kẻ, hàng; point=điểm; thing=đồ vật; type=loại; kind=loại, tử tế; sort=loại; form=mẫu đơn, hình thức; model=mô hình; design=thiết kế; sign=biển báo, ký tên; base=nền tảng; sound=âm thanh
+
+@thinking | Suy nghĩ & cảm nhận | Thinking and feeling
+think=nghĩ; know=biết; mean=có nghĩa là; understand=hiểu; believe=tin; feel=cảm thấy; hope=hy vọng; want=muốn; need=cần; like=thích; seem=có vẻ; expect=mong đợi; consider=cân nhắc; remember=nhớ; decide=quyết định; decision=quyết định; choose=chọn; agree=đồng ý; concern=mối lo ngại; care=quan tâm; interest=sự quan tâm; mind=tâm trí; idea=ý tưởng; reason=lý do; view=quan điểm; sense=giác quan, ý nghĩa; matter=vấn đề, có ý nghĩa; problem=vấn đề; sure=chắc chắn; suggest=gợi ý; explain=giải thích; describe=mô tả; figure=con số, hình dáng; perhaps=có lẽ; maybe=có lẽ; probably=có lẽ, chắc là; actually=thực ra
+
+@communication | Giao tiếp | Communication
+say=nói; tell=kể, bảo; talk=nói chuyện; speak=nói; ask=hỏi; call=gọi; hear=nghe; see=nhìn thấy; look=nhìn; watch=xem; show=cho xem; send=gửi; receive=nhận; share=chia sẻ; name=tên
+
+@actions | Hành động hằng ngày | Everyday actions
+go=đi; come=đến; get=nhận, lấy; make=làm, tạo ra; take=cầm, lấy; give=cho; use=sử dụng; find=tìm thấy; put=đặt; keep=giữ; bring=mang đến; leave=rời đi; stay=ở lại; move=di chuyển; turn=quay, rẽ; run=chạy; walk=đi bộ; sit=ngồi; stand=đứng; drive=lái xe; carry=mang, vác; hold=cầm, giữ; open=mở; close=đóng; stop=dừng lại; wait=chờ đợi; help=giúp đỡ; try=cố gắng; play=chơi; eat=ăn; visit=thăm; return=trở lại; reach=đạt tới, với tới; pass=vượt qua; break=làm vỡ, giờ nghỉ; cut=cắt; draw=vẽ; raise=nâng lên; fall=ngã, rơi; rise=tăng lên; grow=lớn lên; win=thắng; lose=thua, mất; follow=theo sau; join=tham gia; add=thêm; set=đặt, thiết lập; change=thay đổi; happen=xảy ra; become=trở thành; build=xây dựng; create=tạo ra; spend=tiêu, dành; train=tàu hỏa, huấn luyện
+
+@process-verbs | Động từ tiến trình | Process verbs
+include=bao gồm; provide=cung cấp; allow=cho phép; require=yêu cầu; involve=liên quan; continue=tiếp tục; remain=vẫn còn; appear=xuất hiện; cause=gây ra; effect=ảnh hưởng; support=hỗ trợ; lead=dẫn dắt; order=đặt hàng, thứ tự; record=ghi lại; cover=che phủ; force=lực, ép buộc; approach=tiếp cận; action=hành động; activity=hoạt động; condition=điều kiện; difference=sự khác biệt; term=thuật ngữ, kỳ hạn; way=cách, con đường
+
+@describing | Tính từ miêu tả | Describing words
+good=tốt; bad=tệ; great=tuyệt vời; new=mới; big=to; small=nhỏ; little=nhỏ, ít; large=lớn; high=cao; low=thấp; short=ngắn; hard=khó, chăm chỉ; easy=dễ; difficult=khó; important=quan trọng; different=khác biệt; possible=có thể; able=có khả năng; free=miễn phí, tự do; clear=rõ ràng; real=thật; true=đúng; right=đúng, bên phải; strong=mạnh; black=màu đen; white=màu trắng; main=chính; available=có sẵn; far=xa; together=cùng nhau; well=tốt, khỏe; back=trở lại, lưng

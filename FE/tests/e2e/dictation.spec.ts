@@ -1,3 +1,4 @@
+import { openMoreModes } from "./listening-sections";
 import { test, expect } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
 import { dictationCopy } from "@/i18n/dictation";
@@ -7,7 +8,7 @@ import { dictationSentences } from "@/features/listening/dictation";
 for(const locale of ["vi","en","es"] as const)test(`human dictation popup in ${locale}`,async({page,context},testInfo)=>{
  const t=dictationCopy[locale],l=listeningCopy[locale],lesson=listeningLessons[locale==="vi"?0:1],sentences=dictationSentences[lesson.id];
  await context.addCookies([{name:"e2e_admin",value:"2",url:"http://127.0.0.1:3100"}]);await page.addInitScript(locale=>{localStorage.setItem("tenglish-locale",locale);localStorage.setItem("theme",locale==="vi"?"light":"dark");},locale);
- await page.goto("/home/listening");const trigger=page.getByRole("button",{name:`${t.open}: ${lesson.title}`,exact:true});await trigger.focus();await trigger.press("Enter");
+ await page.goto("/home/listening");await openMoreModes(page, lesson.title);const trigger=page.getByRole("button",{name:`${t.open}: ${lesson.title}`,exact:true});await trigger.focus();await trigger.press("Enter");
  await page.getByRole("button",{name:/^(Vào bài nghe|Continue to listening|Continuar a la escucha)$/}).click();
  const dialog=page.getByRole("dialog",{name:t.title,exact:true}),audio=dialog.locator("audio");await expect(dialog.getByRole("button",{name:t.close,exact:true})).toBeFocused();
  expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);await dialog.getByRole("button",{name:l.play,exact:true}).click();await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(false);

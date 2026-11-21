@@ -1,5 +1,7 @@
 "use client";
 
+import { FinishedBadge } from "@/components/finished-badge";
+import { markLessonFinished } from "@/components/use-finished-lessons";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 
 import { AppCard } from "@/components/app-card";
@@ -52,6 +54,8 @@ export function ListeningPractice() {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (returned && !lesson && !preparation && !dictation && !shadowing && !toeicSet) {
     const target = returnButton.current ? document.getElementById(returnButton.current) : heading.current;
+    // Returning from a secondary mode reopens its menu so focus lands on the button that started it.
+    const menu = target?.closest("details"); if (menu) menu.open = true;
     target?.focus();
   } }, [returned, lesson, preparation, dictation, shadowing, toeicSet]);
   function prepare(item: ListeningLesson, mode: "lesson" | "gap" | "dictation" | "shadowing") {
@@ -60,8 +64,11 @@ export function ListeningPractice() {
   }
   useLessonParam(id => {
     const found = listeningLessons.find(item => item.id === id);
-    if (found) prepare(found, "lesson");
-    return Boolean(found);
+    if (found) { prepare(found, "lesson"); return true; }
+    // TOEIC sets (linked from the TOEIC path) open in their own session.
+    const toeic = toeicListeningSets.find(item => item.id === id);
+    if (toeic) { setCollection("toeic"); setToeicSet(toeic); }
+    return Boolean(toeic);
   });
   if (preparation) return <VocabularyPreview lesson={preparation.lesson} onBack={() => { setPreparation(null); setReturned(true); }} onContinue={() => {
     if (preparation.mode === "dictation") setDictation(preparation.lesson);
@@ -72,8 +79,7 @@ export function ListeningPractice() {
   if (toeicSet) return <ToeicListeningSession key={toeicSet.id} set={toeicSet} onExit={() => { setToeicSet(null); setReturned(true); }} />;
   if (lesson) return <ListeningSession key={lesson.id} lesson={lesson} initialGap={startAtGap} onExit={() => { setLesson(null); setReturned(true); }} />;
   return <section className={styles.panel} aria-labelledby="listening-title" lang={locale}>
-    <header className={styles.heading}><p className="eyebrow">{t.eyebrow}</p><h1 id="listening-title" ref={heading} tabIndex={-1}>{t.title}</h1><p>{t.description}</p></header>
-    <details className={styles.notice}><summary>ⓘ {t.eyebrow}</summary><p>{t.notice}</p></details><p className={styles.hint}>{listeningAudioCopy[locale].level}</p>
+    <header className={styles.heading}><h1 id="listening-title" ref={heading} tabIndex={-1}>{t.title}</h1><p>{t.description}</p></header>
     <div className={styles.stickyFilters}>
       <fieldset className={styles.filters}><legend>{x.collection}</legend>{(["fables", "toeic"] as const).map(value => <label key={value}><input type="radio" name="listening-collection" checked={value === collection} onChange={() => { setCollection(value); setLevel("all"); }} />{x[value]}</label>)}</fieldset>
       <fieldset className={styles.filters}><legend>{t.level}</legend>{(["all", ...levels] as const).map(value => <label key={value}><input type="radio" name="listening-level" checked={value === level} onChange={() => setLevel(value)} />{value === "all" ? t.all : value}</label>)}</fieldset>
@@ -81,23 +87,27 @@ export function ListeningPractice() {
     {collection === "toeic" ? <>
       <section className={styles.toeicIntro} aria-labelledby="listening-toeic-title"><h2 id="listening-toeic-title">{x.title}</h2><p>{x.notice}</p><p>{x.voice}</p></section>
       <div className={styles.cards}>{toeicListeningSets.filter(item => level === "all" || item.level === level).map(item => <AppCard className={styles.card} key={item.id}>
-        <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><span>{item.level}</span></div>
+        <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><FinishedBadge section="listening" id={item.id} /><span>{item.level}</span></div>
         <p className={styles.partTag}>{x[`part${item.part}`]}</p>
         <h2 lang="en">{item.title}</h2><p>{item.part === 2 ? item.items.length : item.questions.length} {t.questions}</p>
         <div className={styles.cardActions}><button className={styles.primary} type="button" id={`listening-toeic-${item.id}`} aria-label={`${t.start}: ${item.title}`} onClick={() => { returnButton.current = `listening-toeic-${item.id}`; setReturned(false); setToeicSet(item); }}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button></div>
       </AppCard>)}</div>
     </> : <>
     <div className={styles.cards}>{listeningLessons.filter(item => level === "all" || item.level === level).toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <AppCard className={styles.card} key={item.id}>
-      <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><span>{item.level}</span></div>
+      <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><FinishedBadge section="listening" id={item.id} /><span>{item.level}</span></div>
       <h2 lang="en">{item.title}</h2><p>{item.questions.length + gapFillExercises[item.id].length} {t.questions} · {audioTime(item.audio.duration)}</p>
       <div className={styles.cardActions}><button className={styles.primary} type="button" onClick={() => prepare(item, "lesson")} aria-label={`${t.start}: ${item.title}`}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button>
+      </div>
+      {/* One primary action; the other modes follow in the suggested order: gap fill → dictation → shadowing (UI-011). */}
+      <details className={styles.moreModes}><summary>{t.moreModes}</summary><div className={styles.cardActions}>
+      <button type="button" aria-label={`${gapFillCopy[locale].open}: ${item.title}`} onClick={() => prepare(item, "gap")}>{gapFillCopy[locale].open}</button>
       {dictationSentences[item.id]?.length > 0 && <button className={styles.dictation} type="button" aria-label={`${dictationCopy[locale].open}: ${item.title}`} id={`listening-dictation-${item.id}`} onClick={() => prepare(item, "dictation")}>{dictationCopy[locale].open}</button>}
-      {dictationSentences[item.id]?.length > 0 && <button type="button" aria-label={`${shadowingCopy[locale].open}: ${item.title}`} id={`listening-shadowing-${item.id}`} onClick={() => prepare(item, "shadowing")}>{shadowingCopy[locale].open}</button>}
-      <button type="button" aria-label={`${gapFillCopy[locale].open}: ${item.title}`} onClick={() => prepare(item, "gap")}>{gapFillCopy[locale].open}</button></div>
+      {dictationSentences[item.id]?.length > 0 && <button type="button" aria-label={`${shadowingCopy[locale].open}: ${item.title}`} id={`listening-shadowing-${item.id}`} onClick={() => prepare(item, "shadowing")}>{shadowingCopy[locale].open}</button>}</div></details>
     </AppCard>)}</div>
     <p className={styles.hint}>{listeningAudioCopy[locale].note}</p></>}
     {shadowing && <ShadowingDialog lesson={shadowing} onClose={() => { setShadowing(null); setReturned(true); }} />}
     {dictation && <DictationDialog lesson={dictation} onClose={() => { setDictation(null); setReturned(true); }} />}
+  {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<details className={styles.notice}><summary>ⓘ {t.eyebrow}</summary><p>{t.notice}</p></details><p className={styles.hint}>{listeningAudioCopy[locale].level}</p>
   </section>;
 }
 
@@ -119,7 +129,8 @@ function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLes
   const rememberScroll = useTabScroll(tab, heading);
   function openTab(section: typeof tab) { rememberScroll(); setTab(section); }
   useEffect(() => { (initialGap ? gapHeading.current : heading.current)?.focus(); }, [initialGap]);
-  useEffect(() => { if (submitted) result.current?.focus(); }, [submitted]);
+  // Finishing the questions marks the lesson in this browser (lesson cards, TOEIC path); no server progress.
+  useEffect(() => { if (submitted) { result.current?.focus(); markLessonFinished("listening", lesson.id); } }, [submitted, lesson.id]);
   const busy = speech.state === "starting" || speech.state === "playing";
   const answered = lesson.questions.filter(question => answers[question.id] !== undefined).length;
   const correct = lesson.questions.filter(question => answers[question.id] === question.correctIndex).length;

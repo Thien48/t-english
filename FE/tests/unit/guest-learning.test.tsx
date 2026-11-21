@@ -20,14 +20,14 @@ beforeEach(() => {
 });
 it("offers guest entry and only guest learning links without fabricated identity", () => {
   const login = render(<LocaleProvider><TextSizeProvider><LoginPanel /></TextSizeProvider></LocaleProvider>); expect(screen.getByRole("link", { name: guestCopy.vi.enter })).toHaveAttribute("href", "/guest"); login.unmount();
-  render(<Guest><GuestHome /></Guest>); expect(screen.getAllByRole("link")).toHaveLength(7); expect(screen.getByRole("link", { name: /Writing/ })).toHaveAttribute("href", "/guest/writing"); for (const link of screen.getAllByRole("link")) expect(link.getAttribute("href")).toMatch(/^\/guest\//); expect(fetch).not.toHaveBeenCalled();
+  render(<Guest><GuestHome /></Guest>); expect(screen.getAllByRole("link")).toHaveLength(9); expect(screen.getByRole("link", { name: /Lộ trình TOEIC 650/ })).toHaveAttribute("href", "/guest/toeic-path"); expect(screen.getByRole("link", { name: /Bộ từ A1–C2 & TOEIC/ })).toHaveAttribute("href", "/guest/word-sets"); expect(screen.getByRole("link", { name: /Luyện viết/ })).toHaveAttribute("href", "/guest/writing"); for (const link of screen.getAllByRole("link")) expect(link.getAttribute("href")).toMatch(/^\/guest\//); expect(fetch).not.toHaveBeenCalled();
 });
 it("does not load IPA flags or send marks even on focus/toggle/reload", () => {
   const { result } = renderHook(useIpaCompletions, { wrapper: Guest }); expect(result.current.status).toBe("ready"); expect(result.current.completed?.size).toBe(0);
   act(() => { void result.current.toggle("i-long"); result.current.reload(); window.dispatchEvent(new Event("focus")); }); expect(result.current.completed?.size).toBe(0); expect(fetch).not.toHaveBeenCalled();
 });
 it("renders 0/12 incomplete status and disables save controls in guest IPA", () => {
-  render(<Guest><IpaLab /></Guest>); expect(screen.getAllByText("0/12 done").length).toBeGreaterThan(0); expect(screen.getAllByText("Chưa xong").length).toBe(12); for (const button of screen.getAllByRole("button", { name: guestCopy.vi.save })) expect(button).toBeDisabled(); expect(fetch).not.toHaveBeenCalled();
+  render(<Guest><IpaLab /></Guest>); expect(screen.getAllByText("0/12 đã xong").length).toBeGreaterThan(0); expect(screen.getAllByText("Chưa xong").length).toBe(12); for (const button of screen.getAllByRole("button", { name: guestCopy.vi.save })) expect(button).toBeDisabled(); expect(fetch).not.toHaveBeenCalled();
 });
 it("keeps IPA guest recording in memory and never touches existing cache", async () => {
   const stopTrack = vi.fn(); Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: { getUserMedia: vi.fn().mockResolvedValue({ getTracks: () => [{ stop: stopTrack }] }) } });

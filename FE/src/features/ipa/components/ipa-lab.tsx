@@ -19,6 +19,7 @@ import styles from "./ipa-lab.module.css";
 import { useLocale } from "@/i18n/locale-provider";
 import { useIpaCompletions } from "../use-ipa-completions";
 import { IpaPracticeModal } from "./ipa-practice-modal";
+import { useLessonParam } from "@/components/use-lesson-param";
 
 export function IpaLab() {
   const text = useIpaText(); const guest = useGuest();
@@ -48,7 +49,7 @@ export function IpaLab() {
   ])), [completed]);
 
   function completionCount(item: IpaLessonGroup) {
-    if (completed) return `${completedByGroup.get(item.slug) ?? 0}/${item.lessons.length} ${locale === "es" ? "completados" : "done"}`;
+    if (completed) return `${completedByGroup.get(item.slug) ?? 0}/${item.lessons.length} ${locale === "es" ? "completados" : locale === "vi" ? "đã xong" : locale === "ja" ? "完了" : "done"}`;
     return completionStatus === "loading" ? t.ipaCompletionPendingCount : t.ipaCompletionUnavailableCount;
   }
 
@@ -57,6 +58,13 @@ export function IpaLab() {
     setActiveGroup(slug);
     setPracticeLesson(undefined);
   }
+
+  // `?group=<slug>` (from the TOEIC path) opens that sound group.
+  useLessonParam(slug => {
+    const found = ipaLessonGroups.find(item => item.slug === slug);
+    if (found) selectGroup(found.slug);
+    return Boolean(found);
+  }, "group");
 
   function lessonKey(sound: IpaLesson) { return sound.key; }
 
@@ -183,7 +191,7 @@ export function IpaLab() {
             <button type="button" onClick={() => { stopAudio(); setVideoLesson(sound); }} aria-label={text("Xem video cho âm {sound}", { sound: sound.symbol })}><Play size={18} aria-hidden="true" />{text("Video")}</button>
             <button type="button" onClick={() => { stopAudio(); setGuideLesson(sound); }} aria-label={text("Guide cho âm {sound}", { sound: sound.symbol })} aria-haspopup="dialog"><BookOpen size={18} aria-hidden="true" />{text("Guide")}</button>
             <button type="button" onClick={() => { stopAudio(); setPracticeLesson(sound); }} aria-haspopup="dialog"><Mic2 size={15} aria-hidden="true" />{text("Luyện tập")}</button>
-            <button type="button" onClick={() => startQuiz(soundQuizScope(sound))} aria-label={text("Quiz âm {sound}", { sound: sound.symbol })}><Brain size={15} aria-hidden="true" /> Quiz</button>
+            <button type="button" onClick={() => startQuiz(soundQuizScope(sound))} aria-label={text("Quiz âm {sound}", { sound: sound.symbol })}><Brain size={15} aria-hidden="true" /> {text("Quiz")}</button>
           </div>
         </AppCard>;
       })}

@@ -5,7 +5,7 @@ const t = floatingDictionaryCopy.vi;
 test("phone dictionary tab stays clear of the quiz's page-end buttons", async ({ page, context }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "phone-only edge tab");
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
-  await page.goto("/home/ipa"); await page.getByRole("button", { name: "Làm bài quiz" }).click();
+  await page.goto("/home/ipa"); await page.getByRole("button", { name: "Làm bài kiểm tra" }).click();
   await page.getByRole("radio", { name: /Nâng cao/ }).check(); await page.getByRole("button", { name: "Bắt đầu" }).click();
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   const tab = page.getByRole("button", { name: t.reveal, exact: true }); await expect(tab).toBeVisible();

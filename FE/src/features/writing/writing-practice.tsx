@@ -1,5 +1,7 @@
 "use client";
 
+import { FinishedBadge } from "@/components/finished-badge";
+import { markLessonFinished } from "@/components/use-finished-lessons";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Delete, PenLine, Play, RotateCcw, Square, Turtle, X } from "lucide-react";
 import { AppCard } from "@/components/app-card";
@@ -33,21 +35,20 @@ export function WritingPractice() {
 
   return <section className={styles.panel} aria-labelledby="writing-title" lang={locale}>
     <header className={styles.heading}>
-      <p className="eyebrow">{t.eyebrow}</p>
       <h1 id="writing-title" ref={heading} tabIndex={-1}>{t.title}</h1>
       <p>{t.description}</p>
     </header>
-    <details className={styles.notice}><summary>ⓘ {t.eyebrow}</summary><p>{t.notice}</p></details>
     <fieldset className={styles.filters}><legend>{t.level}</legend>
       {(["all", ...levels] as const).map(value => <label key={value}><input type="radio" name="writing-level" checked={level === value} onChange={() => setLevel(value)} />{value === "all" ? t.all : value}</label>)}
     </fieldset>
     {shown.length ? <div className={styles.cards}>{shown.map(item => <AppCard className={styles.card} key={item.id}>
-      <PenLine size={24} aria-hidden="true" /><span className={styles.level}>{item.level}</span>
+      <PenLine size={24} aria-hidden="true" /><span className={styles.level}>{item.level}</span><FinishedBadge section="writing" id={item.id} />
       <h2>{item.title[content]}</h2>
       <p>{item.focus[content]}</p>
       <p className={styles.meta}>{t.tasks(item.tasks.length)} · {[...new Set(item.tasks.map(task => t.kinds[task.kind]))].join(" · ")}</p>
       <button type="button" className={styles.primary} aria-label={`${t.start}: ${item.title[content]}`} onClick={() => setLesson(item)}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button>
     </AppCard>)}</div> : <p className={styles.empty} role="status">{t.emptyLevel}</p>}
+  {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<details className={styles.notice}><summary>ⓘ {t.eyebrow}</summary><p>{t.notice}</p></details>
   </section>;
 }
 
@@ -81,7 +82,7 @@ function WritingSession({ lesson, onExit }: { lesson: WritingLesson; onExit: () 
     heading?.focus({ preventScroll: true });
     heading?.closest("section")?.scrollIntoView?.({ block: "nearest", behavior: "instant" });
   });
-  useEffect(() => { if (finished) resultsRef.current?.focus(); }, [finished]);
+  useEffect(() => { if (finished) { resultsRef.current?.focus(); markLessonFinished("writing", lesson.id); } }, [finished, lesson.id]);
 
   const update = (change: (current: Attempt) => Attempt) => setAttempts(list => list.map((item, index) => index === current ? change(item) : item));
   function go(index: number) { speech.stop(); setEmptyWarning(false); goTo(index); }

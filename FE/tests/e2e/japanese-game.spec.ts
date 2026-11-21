@@ -114,8 +114,8 @@ test('Kanji game has an explicit all-catalog choice and no empty start', async (
   await expect(page.getByRole('combobox', { name: 'Chọn bộ chữ', exact: true })).toHaveAttribute('aria-expanded', 'false');
   await expect(page.getByRole('button', { name: 'Bắt đầu', exact: true })).toBeDisabled();
   await page.getByRole('combobox', { name: 'Chọn bộ chữ', exact: true }).click();
-  await page.getByRole('option', { name: 'Toàn bộ catalog · 104', exact: true }).click();
-  await expect(page.getByRole('status').filter({ hasText: '197 mục tiêu' })).toBeVisible();
+  await page.getByRole('option', { name: 'Toàn bộ catalog · 102', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: '194 mục tiêu' })).toBeVisible();
   await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
   await page.getByRole('button', { name: 'Chưa nhớ', exact: true }).click();
   await page.getByRole('button', { name: 'Chơi lại từ đầu', exact: true }).click();
@@ -162,8 +162,8 @@ test('Kanji game feedback/review audio uses source kana and cleans up independen
 test('Kanji game account enters with selected pool and excludes missing Kun', async ({ page, context }) => {
   await context.addCookies([{ name: 'e2e_admin', value: '2', url: 'http://127.0.0.1:3100' }]);
   await page.goto('/home/japanese');
-  await page.getByRole('searchbox').fill('曜');
-  await page.getByRole('button', { name: 'Chọn 曜', exact: true }).click();
+  await page.getByRole('searchbox').fill('駅');
+  await page.getByRole('button', { name: 'Chọn 駅', exact: true }).click();
   await page.getByRole('button', { name: 'Chơi game', exact: true }).click();
   await page.getByRole('combobox', { name: 'Âm cần luyện', exact: true }).click();
   await page.getByRole('option', { name: 'Kun', exact: true }).click();
@@ -172,9 +172,9 @@ test('Kanji game account enters with selected pool and excludes missing Kun', as
   await page.getByRole('option', { name: 'On', exact: true }).click();
   await expect(page.getByRole('status').filter({ hasText: '1 mục tiêu' })).toBeVisible();
   await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
-  await expect(page.locator('[data-game-target]')).toHaveText('曜');
+  await expect(page.locator('[data-game-target]')).toHaveText('駅');
   await page.getByRole('button', { name: 'Thoát game', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Bỏ chọn 曜', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Bỏ chọn 駅', exact: true })).toBeVisible();
 });
 
 for (const [locale, open, title, start] of [

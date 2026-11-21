@@ -254,3 +254,10 @@ html[data-text-size="L"]{--font-size-offset:8px}
 /* WRITING-001 / UI-010: the desktop sidebar stays one viewport tall under the header and scrolls on its own, so a longer
    section list or the L text size never makes a fit-viewport lesson page scroll. */
 @media(min-width:761px){.learning-sidebar{position:sticky;align-self:start;height:calc(100dvh - var(--learning-header-height,68px));min-height:0;overflow-y:auto;overscroll-behavior:contain}}
+
+/* UI-011: grouped learning navigation (path, skills, vocabulary, tools). */
+.learning-sidebar nav>.learning-nav-group{margin:14px 12px 2px;color:var(--muted);font-size:calc(14px + var(--font-size-offset, 0px));font-weight:700}
+.learning-sidebar nav>.learning-nav-group:first-child{margin-top:0}
+
+/* UI-011: page end clears the floating dictionary launcher (52px + 16px offset + safe area). */
+@media(min-width:761px){.learning-main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}

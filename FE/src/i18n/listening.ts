@@ -1,7 +1,7 @@
 import type { Locale } from "./messages";
 
 const en = {
-  eyebrow: "LISTENING PRACTICE", title: "Listen for the details", description: "Practice English with short human-read fables at suggested A2 and B1 levels.",
+  moreModes: "Other ways to practise", eyebrow: "LISTENING PRACTICE", title: "Listen for the details", description: "Practice English with short human-read fables at suggested A2 and B1 levels.",
   notice: "Sample practice: answers and results last only for this session. Leaving or reloading clears them. This practice does not update progress or study streaks.",
   voiceNote: "Synthesized English speech, not a human recording. Voice quality, accent and connection requirements depend on your browser and available voices.",
   level: "Level", all: "All", questions: "questions", start: "Start listening", back: "Back to listening lessons",
@@ -16,7 +16,7 @@ type Copy = { [K in keyof typeof en]: string };
 export const listeningCopy: Record<Locale, Copy> = {
   en,
   vi: {
-    eyebrow: "LUYỆN NGHE", title: "Nghe kỹ, hiểu rõ hơn", description: "Luyện nghe truyện ngụ ngôn qua bản thu người thật, trình độ gợi ý A2 và B1.",
+    moreModes: "Cách luyện khác", eyebrow: "LUYỆN NGHE", title: "Nghe kỹ, hiểu rõ hơn", description: "Luyện nghe truyện ngụ ngôn qua bản thu người thật, trình độ gợi ý A2 và B1.",
     notice: "Bài luyện mẫu: câu trả lời và kết quả chỉ có trong lượt này. Rời bài hoặc tải lại sẽ xóa kết quả; bài luyện không cập nhật tiến độ hay chuỗi ngày học.",
     voiceNote: "Giọng đọc tiếng Anh tổng hợp, không phải bản thu người thật. Chất lượng, giọng và yêu cầu kết nối phụ thuộc trình duyệt và giọng đọc sẵn có.",
     level: "Trình độ", all: "Tất cả", questions: "câu hỏi", start: "Bắt đầu nghe", back: "Về danh sách bài nghe",
@@ -28,7 +28,7 @@ export const listeningCopy: Record<Locale, Copy> = {
     correct: "Đúng", incorrect: "Cần xem lại", yourAnswer: "Bạn chọn", answer: "Đáp án đúng", retry: "Luyện lại", review: "Xem giải thích rồi thử lại hoặc chọn bài nghe khác.",
   },
   es: {
-    eyebrow: "PRÁCTICA AUDITIVA", title: "Escucha los detalles", description: "Practica inglés con fábulas narradas por personas, de nivel orientativo A2 y B1.",
+    moreModes: "Otras formas de practicar", eyebrow: "PRÁCTICA AUDITIVA", title: "Escucha los detalles", description: "Practica inglés con fábulas narradas por personas, de nivel orientativo A2 y B1.",
     notice: "Práctica de muestra: las respuestas y los resultados solo duran esta sesión. Salir o recargar los borra. No se actualizan el progreso ni las rachas.",
     voiceNote: "Voz inglesa sintetizada, no una grabación humana. La calidad, el acento y la conexión necesaria dependen del navegador y de las voces disponibles.",
     level: "Nivel", all: "Todos", questions: "preguntas", start: "Empezar a escuchar", back: "Volver a las lecciones",
@@ -40,7 +40,7 @@ export const listeningCopy: Record<Locale, Copy> = {
     correct: "Correcta", incorrect: "Revisa esta respuesta", yourAnswer: "Elegiste", answer: "Respuesta correcta", retry: "Reintentar", review: "Revisa las explicaciones y vuelve a intentarlo o elige otra lección.",
   },
   ja: {
-    eyebrow: "リスニング練習", title: "細部まで聞き取る", description: "A2・B1の目安レベルの寓話を、人の朗読で練習します。",
+    moreModes: "ほかの練習方法", eyebrow: "リスニング練習", title: "細部まで聞き取る", description: "A2・B1の目安レベルの寓話を、人の朗読で練習します。",
     notice: "サンプル練習です。回答と結果はこのセッションのみ保持されます。移動または再読み込みすると消去され、学習進捗や連続学習日数には反映されません。",
     voiceNote: "合成英語音声で、人による録音ではありません。音質、アクセント、接続要件はブラウザーと利用可能な音声によって異なります。",
     level: "レベル", all: "すべて", questions: "問", start: "リスニングを開始", back: "レッスン一覧に戻る", player: "本文を聞く", play: "音声を再生", replay: "もう一度聞く", stop: "再生を停止", speed: "再生速度", slow: "遅い", normal: "標準",

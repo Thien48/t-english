@@ -20,7 +20,9 @@ describe("LearningShell", () => {
     render(<ThemeProvider attribute="class"><QueryClientProvider client={client}><LocaleProvider><TextSizeProvider>
       <LearningShell profile={profile}><h1>Trang chủ</h1></LearningShell>
     </TextSizeProvider></LocaleProvider></QueryClientProvider></ThemeProvider>);
-    expect(screen.getByRole("link", { name: /IPA Lab/ })).toHaveAttribute("href", "/home/ipa");
+    expect(screen.getByRole("link", { name: /Phát âm IPA/ })).toHaveAttribute("href", "/home/ipa");
+    // UI-011: English navigation is grouped and localized.
+    for (const group of ["Lộ trình", "Kỹ năng", "Từ vựng", "Công cụ"]) expect(screen.getByText(group, { selector: ".learning-nav-group" })).toBeVisible();
     expect(screen.getByRole("link", { name: /Tiến độ/ })).toHaveAttribute("href", "/home/history");
     await user.click(screen.getByRole("button", { name: "Mở menu tài khoản" }));
     expect(screen.getByText("Thiên Lê")).toBeVisible();
