@@ -7757,7 +7757,7 @@
       "name": "Shadowing practice with self-assessment",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Combine listening and speaking for free: listen to a sentence, record locally, compare and self-rate. No automated scoring.",
       "priority": "P2",
-      "status": "pending",
+      "status": "blocked",
       "dependencies": [
         "LISTENING-007",
         "SPEAKING-001"
@@ -7799,8 +7799,21 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": null,
+      "verification_evidence": [
+        {
+          "requirement_id": "LISTENING-008-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-21T09:49:11.000Z",
+          "revision": "417e630213ff4e50b52a6ec6e76190ce1cb76284",
+          "working_tree": "dirty",
+          "diff_fingerprint": "aea073d1c774be0df77d646338c064cd1a6649b70b4f3ae1f9cb3716310cac38",
+          "cwd": "FE",
+          "scope": "Existing ShadowingDialog (src/features/listening/components/shadowing-dialog.tsx), useSpeakingRecorder and useListeningAudio at HEAD; only the unrelated pre-existing .gitignore change is dirty (fingerprinted).",
+          "command": "npm test -- tests/unit/shadowing.test.tsx; npx playwright test tests/e2e/shadowing.spec.ts (desktop/tablet/mobile); full node harness/verify.mjs --frontend run on the same source before commit 417e630",
+          "summary": "PASS units 5/5 with controlled MediaRecorder/getUserMedia/audio (record then model-then-attempt compare, ratings session-only and gated on a recording, localized denied alert with nothing uploaded, unsupported state without MediaRecorder, unmount pauses audio and revokes the object URL); e2e 16 passed / 2 skipped by design on 3 projects (local record, compare, rate and cleanup with track stop and URL revoke counts, denied and unsupported states, protected route, phone layout); full FE gate earlier the same day: lint, typecheck, build, units 395/395, e2e 886/0. Not covered here: real devices (V2)."
+        }
+      ],
+      "blocked_reason": "V1 passed 2026-11-21. Waiting for the user's V2 real-device check (one phone and one desktop browser): open Nghe > a lesson > Shadowing, allow the mic, record, Compare, rate; also deny the mic once.",
       "existing_implementation": []
     },
     {
