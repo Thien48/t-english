@@ -9590,7 +9590,7 @@
       "name": "Word stress, sentence stress and linking drills",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Pronunciation drills beyond single sounds for Phase 1 stage 1B-1C: word stress, sentence stress and weak forms, and linking. Session-only; no automated scoring (IPA-003 stays blocked). Plan: harness/english-path-plan.md.",
       "priority": "P2",
-      "status": "pending",
+      "status": "blocked",
       "dependencies": [
         "COURSE-002",
         "IPA-004"
@@ -9641,8 +9641,21 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": null,
+      "verification_evidence": [
+        {
+          "requirement_id": "IPA-009-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-21T10:47:59.000Z",
+          "revision": "70bcbbde79b9c769203d8c06b633d4817ec59359",
+          "working_tree": "dirty",
+          "diff_fingerprint": "671b0100ae9460418fa6ad4d1fc974d8abf07ffa5da94e6a53daca44d274a5b7",
+          "cwd": "FE",
+          "scope": "9 FE files (prosody content/engine, i18n copy, ProsodyDrills component + CSS, IPA lab entry, unit and e2e specs); sorted path + NUL + bytes + NUL SHA-256. Pre-existing .gitignore change and harness files excluded.",
+          "command": "node harness/verify.mjs --frontend (lint; npm test; typecheck; build; test:e2e desktop/tablet/mobile)",
+          "summary": "PASS lint, units 416/416 (prosody-content: 12 drills / 72 items across word stress, sentence stress + weak forms and linking; syllables join to the word, answers appear in the sentence, IPA carries the stress mark, 4 locales, varied answer positions; prosody-drills: browser voice plays the item, check gives icon+text feedback with the marked form, session-only score and retry, local recording replay and object-URL release for signed-in and guest, denied/unsupported mic and missing voice alerts, focus return), typecheck, build, full e2e 895 passed / 191 skipped / 0 failed incl. prosody-drills.spec (signed-in linking drill end to end with no server writes, guest access, axe WCAG A/AA light/dark at 375 and 1440, 44px controls, no overflow, capture matrix 375/768/1440 x light/dark x S/M/L with reduced motion, EN/ES/JA list). Captures copied to docs/reviews/evidence/ipa-009/2026-11-21 (local, gitignored). Content is AI-authored; V3 dictionary review pending."
+        }
+      ],
+      "blocked_reason": "V1 passed 2026-11-21. Waiting for the user: V2 visual review of docs/reviews/evidence/ipa-009/2026-11-21 and V3 content review of FE/src/features/ipa/prosody.ts (72 items) against a named UK dictionary.",
       "existing_implementation": [
         {
           "path": "FE/src/features/ipa/quiz.ts",

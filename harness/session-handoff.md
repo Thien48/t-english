@@ -1,5 +1,10 @@
 # Session handoff
 
+## 2026-11-21 — IPA-009 awaiting user review
+
+- IPA-009 V1 passed and committed. User to do V2 (docs/reviews/evidence/ipa-009/2026-11-21) and V3 (check FE/src/features/ipa/prosody.ts against Cambridge/Oxford UK).
+- Remaining M1 items GRAMMAR-001, VOCAB-009, LISTENING-009, READING-004 depend on UI-010 (user V2/V3). WRITING-001 waits for user V2. Other ready work: PROGRESS-006 (STRICT, migration), SEC-001, OPS-001, SEO-001, LOCALE-002, JPN-003/004.
+
 ## 2026-11-21 — PROGRESS-005 completed and pushed
 
 - Static Reading/Listening/Speaking/Writing lessons now earn a completion-only streak credit (V18, plan docs/migrations/0016). Allowlist: regenerate with UPDATE_LESSON_KEYS=1 npm test -- lesson-activity-keys when catalogs change.

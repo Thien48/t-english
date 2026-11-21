@@ -1263,3 +1263,8 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 
 - User approved D1 and migration plan 0016 (history list dropped). V18 adds lesson_activity_credits; POST /api/v1/me/lesson-activities on Spring and Next; useLessonCompletion sends one completion-only credit per finished lesson when signed in, guests get a sign-in hint.
 - PASS Spring 160/0, PostgreSQL 17 runner (V18 upgrade keeps streak data, Next server 167/167, Next-mode browser 5/5), FE gate (units 395/395, e2e 886/0). Committed and pushed.
+
+## 2026-11-21 — IPA-009 V1 passed; LISTENING-008 V1 recorded
+
+- IPA-009 stress and linking drills (12 drills, 72 items) added to the IPA page; session-only, browser voice disclosed, local recording. PASS FE gate (units 416/416, e2e 895/0). Blocked on user V2 (captures) and V3 (dictionary content review).
+- LISTENING-008 shadowing was already implemented; V1 recorded, blocked on the real-device check.

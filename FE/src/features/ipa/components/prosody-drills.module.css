@@ -1,0 +1,58 @@
+/* IPA-009 stress and linking drills. Tokens only; feedback uses icon + text, never color alone; no motion. */
+.page { display: grid; gap: 16px; min-width: 0; max-width: 960px; margin: 0 auto; line-height: 1.7; }
+.header h1 { margin: 4px 0 8px; font-size: calc(28px + var(--font-size-offset, 0px)); line-height: 1.3; }
+.header h1:focus { outline: none; }
+.header h1:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.header p { margin: 0; }
+.note, .hint { color: var(--muted); font-size: max(14px, calc(14px + var(--font-size-offset, 0px))); margin: 0; }
+.section { display: grid; gap: 12px; }
+.section h2 { margin: 8px 0 0; font-size: calc(20px + var(--font-size-offset, 0px)); }
+.cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.card { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 16px; }
+.card h3 { margin: 0; font-size: calc(17px + var(--font-size-offset, 0px)); line-height: 1.4; }
+.card p { margin: 0; }
+.card .primary { margin-top: auto; align-self: flex-start; }
+.count { margin: 0; font-weight: 650; color: var(--muted); font-size: max(14px, calc(14px + var(--font-size-offset, 0px))); }
+
+.page button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 14px;
+  border: 1px solid var(--line); border-radius: var(--radius-control, 10px); background: var(--soft); color: var(--text); font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.page button:disabled { opacity: .55; cursor: not-allowed; }
+.page .primary { background: var(--text); color: var(--surface); border-color: var(--text); font-weight: 650; }
+.page :is(button, input, h1, h2, p[tabindex]):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.back { justify-self: start; }
+
+.item, .result { display: grid; gap: 12px; min-width: 0; padding: 18px; }
+.context { margin: 0; }
+.context span:first-child { font-weight: 650; }
+.text { margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); font-size: calc(20px + var(--font-size-offset, 0px)); line-height: 1.5; overflow-wrap: anywhere; }
+.target { background: none; color: inherit; font-weight: 750; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.options { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.options legend { padding: 0; margin-bottom: 8px; }
+.options h2 { margin: 0; font-size: calc(18px + var(--font-size-offset, 0px)); line-height: 1.5; }
+.options h2:focus { outline: none; }
+.options h2:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.options label { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font-size: calc(18px + var(--font-size-offset, 0px)); }
+.options input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.options:disabled label { cursor: default; }
+.answerOption { border-width: 2px !important; border-color: var(--text) !important; }
+.badge { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; padding: 2px 8px; border-radius: 999px; background: var(--soft); font-size: max(14px, calc(14px + var(--font-size-offset, 0px))); font-weight: 650; }
+.right, .wrong { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0; padding: 10px 12px; border-left: 4px solid; border-radius: 8px; background: var(--soft); }
+.right { border-color: var(--accent); }
+.wrong { border-color: var(--danger); }
+.right strong, .wrong strong { font-weight: 750; }
+.practice { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.practice h3 { margin: 0; font-size: calc(16px + var(--font-size-offset, 0px)); }
+.footer { display: flex; justify-content: flex-end; }
+.result h2 { margin: 0; font-size: calc(22px + var(--font-size-offset, 0px)); }
+.result h2:focus { outline: none; }
+.result h2:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.result p { margin: 0; }
+.review { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.review li { display: grid; gap: 4px; padding: 10px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.review .right, .review .wrong { padding: 2px 8px; justify-self: start; font-size: max(14px, calc(14px + var(--font-size-offset, 0px))); }
+
+@media (max-width: 480px) {
+  .item, .result { padding: 14px; }
+  .actions > button, .footer > button { flex: 1 1 100%; }
+}

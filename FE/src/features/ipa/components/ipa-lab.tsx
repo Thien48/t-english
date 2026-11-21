@@ -7,7 +7,9 @@ import { guestCopy } from "@/i18n/guest";
 import { useIpaText } from "@/i18n/use-ipa-text";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen, Brain, Check, Mic2, Pause, Play, Volume2 } from "lucide-react";
+import { AudioLines, BookOpen, Brain, Check, Mic2, Pause, Play, Volume2 } from "lucide-react";
+import { prosodyCopy } from "@/i18n/prosody";
+import { ProsodyDrills } from "./prosody-drills";
 import { ipaContrastBySoundKey, ipaLessonGroups, type IpaGroupSlug, type IpaLessonGroup, type IpaLesson } from "../lab-catalog";
 import type { IpaQuizScope } from "../quiz";
 import { IpaQuiz } from "./ipa-quiz";
@@ -40,6 +42,10 @@ export function IpaLab() {
   const [guideLesson, setGuideLesson] = useState<IpaLesson>();
   const [videoLesson, setVideoLesson] = useState<IpaLesson>();
   const [quizScope, setQuizScope] = useState<IpaQuizScope>();
+  // IPA-009: stress and linking drills open in place of the sound list and return focus to their button.
+  const [prosodyOpen, setProsodyOpen] = useState(false);
+  const prosodyButton = useRef<HTMLButtonElement>(null); const prosodyReturned = useRef(false);
+  useEffect(() => { if (!prosodyOpen && prosodyReturned.current) { prosodyReturned.current = false; prosodyButton.current?.focus(); } }, [prosodyOpen]);
   const [quizReturnGroup, setQuizReturnGroup] = useState<IpaGroupSlug>("monophthongs");
   const group = ipaLessonGroups.find(item => item.slug === activeGroup) ?? ipaLessonGroups[0];
 
@@ -130,6 +136,7 @@ export function IpaLab() {
     return { kind: "sound", soundKey: sound.key, contrastSoundKey: ipaContrastBySoundKey[sound.key] };
   }
 
+  if (prosodyOpen) return <ProsodyDrills onExit={() => { prosodyReturned.current = true; setProsodyOpen(false); }} />;
   if (quizScope) return <IpaQuiz scope={quizScope} returnGroup={quizReturnGroup} onExit={returnGroup => { setActiveGroup(returnGroup); setQuizScope(undefined); }} />;
 
   // Vietnamese learners see Vietnamese names first; the English term stays beside them for reference (UI-011).
@@ -137,7 +144,8 @@ export function IpaLab() {
   return <section className={`ipa-course ${styles.lab}`} lang={locale} aria-labelledby="ipa-course-title" data-completion-saving={savingKey !== null}>
     <header className="ipa-course-header">
       <div><p className="eyebrow">{text("PHÁT ÂM TIẾNG ANH")}</p><h1 id="ipa-course-title">{vi ? "Luyện phát âm IPA" : "IPA Pronunciation Lab"}</h1><p>{text("Học và luyện tập 44 âm tiếng Anh theo từng nhóm.")}</p></div>
-      <button className="ipa-primary-action" type="button" onClick={() => startQuiz("all")}><Brain size={18} />{text("Làm bài quiz")}</button>
+      <div className="ipa-header-actions"><button className="ipa-primary-action" type="button" onClick={() => startQuiz("all")}><Brain size={18} />{text("Làm bài quiz")}</button>
+        <button ref={prosodyButton} className="ipa-secondary-action" type="button" onClick={() => setProsodyOpen(true)}><AudioLines size={18} aria-hidden="true" />{prosodyCopy[locale].open}</button></div>
     </header>
     <div className="ipa-completion-status">
       {completionStatus === "loading" && <p role="status">{t.ipaCompletionLoading}</p>}
