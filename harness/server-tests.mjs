@@ -58,10 +58,14 @@ export async function runServerTests() {
     // VOCAB-008: stop at V16, add a synthetic owner and note, then upgrade and check the V17 defaults and kept content.
     flyway('migrate','16');
     const psql=sql=>command('docker',['exec',name,'psql','-U','fixture','-d',database,'-v','ON_ERROR_STOP=1','-Atc',sql]);
-    psql("INSERT INTO users(id,status) VALUES ('00000000-0000-4000-8000-0000000000a1','active'); INSERT INTO word_notes(id,user_id,normalized_term,term,meaning_en,created_at) VALUES ('00000000-0000-4000-8000-0000000000b1','00000000-0000-4000-8000-0000000000a1','harbor','harbor','a sheltered port','2026-01-01T00:00:00Z')");
+    psql("INSERT INTO users(id,status) VALUES ('00000000-0000-4000-8000-0000000000a1','active'); INSERT INTO word_notes(id,user_id,normalized_term,term,meaning_en,created_at) VALUES ('00000000-0000-4000-8000-0000000000b1','00000000-0000-4000-8000-0000000000a1','harbor','harbor','a sheltered port','2026-01-01T00:00:00Z'); INSERT INTO learning_activity_days(user_id,learning_date,streak_period_id,effective_timezone,first_qualified_at) VALUES ('00000000-0000-4000-8000-0000000000a1','2026-01-01','00000000-0000-4000-8000-0000000000c1','UTC','2026-01-01T08:00:00Z'); INSERT INTO learning_streaks(user_id,current_streak,longest_streak,last_learning_date,current_period_id,streak_timezone,version) VALUES ('00000000-0000-4000-8000-0000000000a1',1,3,'2026-01-01','00000000-0000-4000-8000-0000000000c1','UTC',4)");
     flyway('migrate'); flyway('validate');
     const upgraded=psql("SELECT count(*) || '|' || term || '|' || meaning_en || '|' || (review_due_on = CURRENT_DATE) || '|' || review_interval_days || '|' || review_repetitions || '|' || review_ease_permille || '|' || review_lapses || '|' || (last_reviewed_at IS NULL) FROM word_notes GROUP BY term,meaning_en,review_due_on,review_interval_days,review_repetitions,review_ease_permille,review_lapses,last_reviewed_at");
     if(upgraded!=='1|harbor|a sheltered port|true|0|0|2500|0|true')throw new Error('V17 upgrade did not keep the note with SM-2 starting values');
+    // PROGRESS-005: V18 only adds lesson_activity_credits; the existing streak day and counters stay exactly as they were.
+    const streak=psql("SELECT current_streak || '|' || longest_streak || '|' || last_learning_date || '|' || version || '|' || (SELECT count(*) FROM learning_activity_days) || '|' || (SELECT count(*) FROM lesson_activity_credits) FROM learning_streaks");
+    if(streak!=='1|3|2026-01-01|4|1|0')throw new Error('V18 upgrade changed existing streak data: '+streak);
+    console.log('PASS V18 upgrade keeps existing streak rows and starts with no lesson credits');
     psql("DELETE FROM users WHERE id='00000000-0000-4000-8000-0000000000a1'");
     if(psql('SELECT count(*) FROM word_notes')!=='0')throw new Error('Deleting the owner did not remove the note and its schedule');
     console.log('PASS V16 to V17 upgrade keeps notes, sets SM-2 defaults and cascades with the owner');

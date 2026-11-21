@@ -397,6 +397,30 @@
   },
   {
     "kind": "column",
+    "table_name": "lesson_activity_credits",
+    "name": "completed_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lesson_activity_credits",
+    "name": "learning_date",
+    "definition": "date:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lesson_activity_credits",
+    "name": "lesson_key",
+    "definition": "character varying(96):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lesson_activity_credits",
+    "name": "user_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
     "table_name": "lesson_translations",
     "name": "content",
     "definition": "text:true:"
@@ -1411,6 +1435,24 @@
   },
   {
     "kind": "constraint",
+    "table_name": "lesson_activity_credits",
+    "name": "ck_lesson_activity_credits_key",
+    "definition": "CHECK (char_length(lesson_key::text) >= 9 AND char_length(lesson_key::text) <= 96 AND (lesson_key::text ~~ 'reading:%'::text OR lesson_key::text ~~ 'listening:%'::text OR lesson_key::text ~~ 'speaking:%'::text OR lesson_key::text ~~ 'writing:%'::text))"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lesson_activity_credits",
+    "name": "fk_lesson_activity_credits_user",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lesson_activity_credits",
+    "name": "pk_lesson_activity_credits",
+    "definition": "PRIMARY KEY (user_id, lesson_key, learning_date)"
+  },
+  {
+    "kind": "constraint",
     "table_name": "lesson_translations",
     "name": "ck_lesson_translations_content_nonblank",
     "definition": "CHECK (length(TRIM(BOTH FROM content)) > 0)"
@@ -1948,6 +1990,18 @@
     "table_name": "learning_streaks",
     "name": "pk_learning_streaks",
     "definition": "CREATE UNIQUE INDEX pk_learning_streaks ON public.learning_streaks USING btree (user_id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "lesson_activity_credits",
+    "name": "ix_lesson_activity_credits_owner_recent",
+    "definition": "CREATE INDEX ix_lesson_activity_credits_owner_recent ON public.lesson_activity_credits USING btree (user_id, completed_at DESC)"
+  },
+  {
+    "kind": "index",
+    "table_name": "lesson_activity_credits",
+    "name": "pk_lesson_activity_credits",
+    "definition": "CREATE UNIQUE INDEX pk_lesson_activity_credits ON public.lesson_activity_credits USING btree (user_id, lesson_key, learning_date)"
   },
   {
     "kind": "index",

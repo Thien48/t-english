@@ -24,7 +24,8 @@ export type ReadingLesson = {
 };
 
 // Original practice material. These local exercises are not published DB lesson
-// versions and must not submit trusted scores, progress, or streak credits.
+// versions and must not submit trusted scores or progress. Since PROGRESS-005 (D1, approved 2026-11-21) finishing
+// one earns a completion-only streak credit through POST /api/v1/me/lesson-activities; the score stays local.
 export const readingLessons: readonly ReadingLesson[] = [
   {
     id: "morning-at-the-cafe", level: "A1", title: "A morning at the café",

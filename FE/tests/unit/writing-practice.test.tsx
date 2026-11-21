@@ -1,4 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
+import { expectOnlyLessonCredit } from "./lesson-credit-calls";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { WritingPractice } from "@/features/writing/writing-practice";
@@ -94,7 +95,7 @@ describe("writing practice", () => {
     expect(screen.getByText(new RegExp(v.statuses.incorrect))).toBeVisible();
     await user.click(bar().getByRole("button", { name: v.retryMissed }));
     expect(screen.getByText(vs.step(1, 4))).toBeVisible();
-    expect(fetch).not.toHaveBeenCalled();
+    expectOnlyLessonCredit();
   });
 
   it("opens a lesson from ?lesson= and returns focus to the library", async () => {

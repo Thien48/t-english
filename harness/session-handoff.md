@@ -1,5 +1,11 @@
 # Session handoff
 
+## 2026-11-21 — PROGRESS-005 completed and pushed
+
+- Static Reading/Listening/Speaking/Writing lessons now earn a completion-only streak credit (V18, plan docs/migrations/0016). Allowlist: regenerate with UPDATE_LESSON_KEYS=1 npm test -- lesson-activity-keys when catalogs change.
+- Unblocked by this: PROGRESS-006 (daily goal) and CONTENT-002. Still waiting for the user: UI-010 V2/V3, ONBOARD-001 V2, WRITING-001 V2, COURSE-006 V2, VOCAB-011 V2, ARCH-007 V3.
+- Pre-existing .gitignore change left uncommitted.
+
 ## 2026-11-21 — UI-011 completed and committed
 
 - UI-011 (UX review follow-ups) is completed: user approved V2; full verify.mjs --frontend passed (e2e 877/0).

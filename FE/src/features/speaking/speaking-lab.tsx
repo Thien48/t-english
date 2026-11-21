@@ -1,7 +1,7 @@
 "use client";
 import { AppCard } from "@/components/app-card";
 import { FinishedBadge } from "@/components/finished-badge";
-import { markLessonFinished } from "@/components/use-finished-lessons";
+import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Mic, Play, Square, Trash2 } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
@@ -39,9 +39,9 @@ function SpeakingSession({ topic, onBack }: { topic: SpeakingTopic; onBack: () =
   const compact = useCompactLayout(); const [tab, setTab] = useState<"guide" | "recorder">("guide"); const hide = (section: typeof tab) => compact && tab !== section;
   const rememberScroll = useTabScroll(tab, heading); const layout = listeningLayoutCopy[locale]; const s = lessonStepsCopy[locale];
   useEffect(() => { heading.current?.focus(); }, []);
-  // A recording plus every self-check ticked marks the topic in this browser (lesson cards); no server progress.
+  // A recording plus every self-check ticked marks the topic (this browser) and earns the day's streak credit when signed in (PROGRESS-005).
   const complete = Boolean(recording.url) && checked.length === topic.guidance.length;
-  useEffect(() => { if (complete) markLessonFinished("speaking", topic.id); }, [complete, topic.id]);
+  const creditHint = useLessonCompletion("speaking", topic.id, complete);
   return <section className={styles.panel} data-fit-viewport="" aria-labelledby="speaking-topic-title" lang={locale}>
     <LessonBackBar><button type="button" onClick={onBack}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.back}</span></button>
       {compact && <nav className={styles.tabs} aria-label={layout.sections}>{(["guide", "recorder"] as const).map(section => <button key={section} type="button" aria-pressed={tab === section} onClick={() => { rememberScroll(); setTab(section); }}>{t[section]}</button>)}</nav>}</LessonBackBar>
@@ -56,7 +56,7 @@ function SpeakingSession({ topic, onBack }: { topic: SpeakingTopic; onBack: () =
       </AppCard>
       <AppCard as="section" className={styles.card} aria-labelledby="speaking-recorder-title" hidden={hide("recorder")}><h2 id="speaking-recorder-title">{t.recorder}</h2><p className={styles.hint}>{t.limit}</p>
         <p role="status" className={styles.recordStatus}>{recording.playing ? t.playing : removed ? t.deleted : t[recording.state]}{recording.state === "recording" && <span> {recording.seconds}/60 s</span>}</p>
-        {recording.error && <p role="alert">{t[recording.error]}</p>}
+        {recording.error && <p role="alert">{t[recording.error]}</p>}{creditHint}
         {/* Record/Stop is the primary action; delete is kept apart from it (start of the bar vs. its end). */}
         <LessonActionBar label={s.actions} className={styles.recordActions}>
           {recording.url && !capturing && <button type="button" onClick={() => { recording.remove(); setRemoved(true); }}><Trash2 size={17} aria-hidden="true" /><span data-compact-hide="">{t.remove}</span></button>}

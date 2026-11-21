@@ -4,8 +4,8 @@ import { useSyncExternalStore } from "react";
 
 /**
  * Lessons finished in this browser (UI-011), keyed "section:lessonId". A per-viewer convenience for the "finished"
- * mark on lesson cards and the TOEIC path; it never reaches the server and is not progress or streak credit
- * (PROGRESS-005 owns that). With storage blocked the marks last for this page view.
+ * mark on lesson cards and the TOEIC path. It never reaches the server itself; the streak credit for signed-in
+ * learners is sent by useLessonCompletion (PROGRESS-005). With storage blocked the marks last for this page view.
  */
 export type LessonSection = "listening" | "reading" | "writing" | "speaking";
 const storageKey = "tenglish.finishedLessons";

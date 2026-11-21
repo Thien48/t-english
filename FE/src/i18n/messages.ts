@@ -3,7 +3,7 @@ export type Locale = (typeof locales)[number];
 export type LearningContentLocale = Exclude<Locale, "ja">;
 export const learningContentLocale = (locale: Locale): LearningContentLocale => locale === "ja" ? "en" : locale;
 const vi = {
-  "lessonFinished": "Đã học", "learningPathGroup": "Lộ trình", "learningVocabularyGroup": "Từ vựng",
+  "lessonFinished": "Đã học", "lessonCreditSignIn": "Đăng nhập để tính bài này vào chuỗi ngày học", "learningPathGroup": "Lộ trình", "learningVocabularyGroup": "Từ vựng",
   "learningExplore": "KHÁM PHÁ",
   "learningSoon": "Sớm",
   "learningListeningLabel": "Luyện nghe", "learningReadingLabel": "Luyện đọc", "learningSongsLabel": "Songs", "learningIpaLabel": "Phát âm IPA",
@@ -166,7 +166,7 @@ const vi = {
 };
 type Messages = { [Key in keyof typeof vi]: string };
 const en: Messages = {
-  "lessonFinished": "Finished", "learningPathGroup": "Path", "learningVocabularyGroup": "Vocabulary",
+  "lessonFinished": "Finished", "lessonCreditSignIn": "Sign in to count this lesson toward your streak", "learningPathGroup": "Path", "learningVocabularyGroup": "Vocabulary",
   "learningExplore": "EXPLORE",
   "learningSoon": "Soon",
   "learningListeningLabel": "Listening", "learningReadingLabel": "Reading", "learningSongsLabel": "Songs", "learningIpaLabel": "IPA Lab",
@@ -328,7 +328,7 @@ const en: Messages = {
   , "profileEyebrow": "ACCOUNT", "profileTitle": "Your profile", "profileDescription": "Verified account details and your learning preferences.", "profileName": "Display name", "profileEmail": "Contact email", "profileAvatar": "Profile photo", "profileUnavailable": "Not provided", "profileLanguage": "Preferred language", "profileTimezone": "Timezone", "profileTimezoneHint": "Use an IANA timezone name, for example Asia/Ho_Chi_Minh.", "profileSave": "Save preferences", "profileSaving": "Saving…", "profileSaved": "Profile preferences saved.", "profileSaveFailed": "Could not save. Check the timezone and try again.", "profileReadOnly": "Administrator profiles are read-only.", "profileDeletionTitle": "Delete account", "profileDeletionDescription": "Your account will be locked immediately and personal data will be deleted after 30 days. A confirmed request cannot be cancelled. Shared learning content will remain.", "profileDeletionStart": "Continue to verification", "profileDeletionReauthDone": "Your account is verified. Review the details and confirm one last time.", "profileDeletionAgreement": "I understand my account will be locked immediately, cannot be restored during the 30-day waiting period, and my personal data will then be deleted.", "profileDeletionConfirm": "Delete my account", "profileDeletionWorking": "Submitting request…", "profileDeletionError": "The deletion request could not be submitted. Sign in again and try once more.", "profileDeletionComplete": "Your deletion request was recorded. You are signed out; your account will be deleted after 30 days.", "profileDeletionDoneTitle": "Account deletion request completed"
 };
 const es: Messages = {
-  "lessonFinished": "Completada", "learningPathGroup": "Ruta", "learningVocabularyGroup": "Vocabulario",
+  "lessonFinished": "Completada", "lessonCreditSignIn": "Inicia sesión para que esta lección cuente en tu racha", "learningPathGroup": "Ruta", "learningVocabularyGroup": "Vocabulario",
   "learningExplore": "EXPLORAR",
   "learningSoon": "Pronto",
   "learningListeningLabel": "Comprensión auditiva", "learningReadingLabel": "Lectura", "learningSongsLabel": "Songs", "learningIpaLabel": "Pronunciación IPA",
@@ -491,7 +491,7 @@ const es: Messages = {
 };
 const ja: Messages = {
   ...en,
-  "lessonFinished": "学習済み", "learningPathGroup": "ロードマップ", "learningVocabularyGroup": "語彙",
+  "lessonFinished": "学習済み", "lessonCreditSignIn": "ログインするとこのレッスンが連続学習日数に記録されます", "learningPathGroup": "ロードマップ", "learningVocabularyGroup": "語彙",
   learningExplore: "学習を始める", learningSoon: "近日公開", learningSkills: "スキル", learningTools: "ツール",
   learningListeningLabel: "リスニング", learningReadingLabel: "読解", learningSongsLabel: "歌", learningVocabularyLabel: "単語ノート", learningTeleprompterLabel: "音読", learningSpeakingLabel: "スピーキング",
   learningUnavailableTitle: "このセクションはまだ準備中です", learningUnavailableBody: "現在このセクションを準備しています。利用できるスキルを選んで学習を続けてください。", learningUnavailableBack: "学習ホームに戻る",

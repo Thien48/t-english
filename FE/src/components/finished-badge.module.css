@@ -1,1 +1,4 @@
 .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--accent); font-size: max(14px, calc(var(--text-sm) + var(--font-size-offset, 0px))); font-weight: 600; white-space: nowrap; }
+/* PROGRESS-005 guest hint after a finished lesson: a real link with a 44px target, icon plus text. */
+.creditHint { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; color: var(--muted); font-size: max(14px, calc(var(--text-sm) + var(--font-size-offset, 0px))); }
+.creditHint a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

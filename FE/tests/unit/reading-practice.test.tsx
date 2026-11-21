@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { expectOnlyLessonCredit } from "./lesson-credit-calls";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ReadingPractice } from "@/features/reading/components/reading-practice";
@@ -61,7 +62,7 @@ describe("reading practice", () => {
     expect(screen.getByText("Câu 1/3")).toBeInTheDocument();
     expect(screen.getAllByRole("radio").every(input => !(input as HTMLInputElement).checked)).toBe(true);
     expect(screen.getByRole("button", { name: "Câu tiếp" })).toBeEnabled();
-    expect(fetch).not.toHaveBeenCalled();
+    expectOnlyLessonCredit();
   });
   it("keeps answers on locale change and clears them when changing lessons", async () => {
     const user = setup();

@@ -1,6 +1,6 @@
 "use client";
 
-import { markLessonFinished } from "@/components/use-finished-lessons";
+import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 import { AppSelect } from "@/components/app-select";
 import { useEffect, useRef, useState } from "react";
@@ -26,8 +26,9 @@ export function ToeicListeningSession({ set, onExit }: { set: ToeicListeningSet;
   const [answers, setAnswers] = useState<Record<string, number>>({}); const [submitted, setSubmitted] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null); const result = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
-  // Finishing the questions marks the lesson in this browser (lesson cards, TOEIC path); no server progress.
-  useEffect(() => { if (submitted) { result.current?.focus(); markLessonFinished("listening", set.id); } }, [submitted, set.id]);
+  // Finishing the questions marks the lesson (this browser) and earns the day's streak credit when signed in (PROGRESS-005).
+  const creditHint = useLessonCompletion("listening", set.id, submitted);
+  useEffect(() => { if (submitted) result.current?.focus(); }, [submitted]);
   // Part 2 hides the spoken responses until checking; Parts 3–4 print the question and four options.
   const questions: Question[] = set.part === 2
     ? set.items.map((item, index) => ({ id: item.id, prompt: `${x.question} ${index + 1}`, options: item.responses, correctIndex: item.correctIndex, explanation: item.explanation }))
@@ -86,7 +87,7 @@ export function ToeicListeningSession({ set, onExit }: { set: ToeicListeningSet;
       </LessonActionBar>
     </form>}
     {submitted && <section className={styles.results} aria-labelledby="toeic-listening-result">
-      <h2 id="toeic-listening-result" ref={result} tabIndex={-1}>{l.result}: {correct}/{questions.length}</h2>
+      <h2 id="toeic-listening-result" ref={result} tabIndex={-1}>{l.result}: {correct}/{questions.length}</h2>{creditHint}
       {questions.map((question, index) => <article className={styles.review} key={question.id}>
         <h3 lang="en">{set.part === 2 ? `${index + 1}. ${set.items[index].prompt}` : `${index + 1}. ${question.prompt}`}</h3>
         <strong>{answers[question.id] === question.correctIndex ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{answers[question.id] === question.correctIndex ? l.correct : l.incorrect}</strong>

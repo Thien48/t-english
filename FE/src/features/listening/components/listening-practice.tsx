@@ -1,7 +1,7 @@
 "use client";
 
 import { FinishedBadge } from "@/components/finished-badge";
-import { markLessonFinished } from "@/components/use-finished-lessons";
+import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 
 import { AppCard } from "@/components/app-card";
@@ -129,8 +129,9 @@ function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLes
   const rememberScroll = useTabScroll(tab, heading);
   function openTab(section: typeof tab) { rememberScroll(); setTab(section); }
   useEffect(() => { (initialGap ? gapHeading.current : heading.current)?.focus(); }, [initialGap]);
-  // Finishing the questions marks the lesson in this browser (lesson cards, TOEIC path); no server progress.
-  useEffect(() => { if (submitted) { result.current?.focus(); markLessonFinished("listening", lesson.id); } }, [submitted, lesson.id]);
+  // Finishing the questions marks the lesson (this browser) and earns the day's streak credit when signed in (PROGRESS-005).
+  const creditHint = useLessonCompletion("listening", lesson.id, submitted);
+  useEffect(() => { if (submitted) result.current?.focus(); }, [submitted]);
   const busy = speech.state === "starting" || speech.state === "playing";
   const answered = lesson.questions.filter(question => answers[question.id] !== undefined).length;
   const correct = lesson.questions.filter(question => answers[question.id] === question.correctIndex).length;
@@ -198,7 +199,7 @@ function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLes
                 : <button className={styles.primary} data-action="primary" type="submit" disabled={!complete}>{t.check}</button>}
             </LessonActionBar>
           </form> : <section className={styles.results} aria-labelledby="listening-result-title">
-            <h2 id="listening-result-title" ref={result} tabIndex={-1}>{t.result}: {correct}/{lesson.questions.length}</h2><p className={styles.hint}>{t.review}</p>
+            <h2 id="listening-result-title" ref={result} tabIndex={-1}>{t.result}: {correct}/{lesson.questions.length}</h2>{creditHint}<p className={styles.hint}>{t.review}</p>
             {lesson.questions.map((question, index) => <article className={styles.review} key={question.id}>
               <h3 lang="en">{index + 1}. {question.prompt}</h3><strong>{answers[question.id] === question.correctIndex ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{answers[question.id] === question.correctIndex ? t.correct : t.incorrect}</strong>
               <p>{t.yourAnswer}: <span lang="en">{question.options[answers[question.id]]}</span></p><p>{t.answer}: <span lang="en">{question.options[question.correctIndex]}</span></p><p>{question.explanation[contentLocale]}</p>

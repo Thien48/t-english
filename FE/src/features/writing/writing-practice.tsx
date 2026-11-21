@@ -1,7 +1,7 @@
 "use client";
 
 import { FinishedBadge } from "@/components/finished-badge";
-import { markLessonFinished } from "@/components/use-finished-lessons";
+import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Delete, PenLine, Play, RotateCcw, Square, Turtle, X } from "lucide-react";
 import { AppCard } from "@/components/app-card";
@@ -82,7 +82,9 @@ function WritingSession({ lesson, onExit }: { lesson: WritingLesson; onExit: () 
     heading?.focus({ preventScroll: true });
     heading?.closest("section")?.scrollIntoView?.({ block: "nearest", behavior: "instant" });
   });
-  useEffect(() => { if (finished) { resultsRef.current?.focus(); markLessonFinished("writing", lesson.id); } }, [finished, lesson.id]);
+  // Finishing marks the lesson (this browser) and earns the day's streak credit when signed in (PROGRESS-005).
+  const creditHint = useLessonCompletion("writing", lesson.id, finished);
+  useEffect(() => { if (finished) resultsRef.current?.focus(); }, [finished]);
 
   const update = (change: (current: Attempt) => Attempt) => setAttempts(list => list.map((item, index) => index === current ? change(item) : item));
   function go(index: number) { speech.stop(); setEmptyWarning(false); goTo(index); }
@@ -110,7 +112,7 @@ function WritingSession({ lesson, onExit }: { lesson: WritingLesson; onExit: () 
       <h1 id="writing-lesson-title">{lesson.title[content]}</h1>
     </header>
     {finished ? <AppCard as="section" className={styles.results} aria-labelledby="writing-results-title">
-      <h2 id="writing-results-title" ref={resultsRef} tabIndex={-1}>{t.summary}: {t.score(correctCount, tasks.length)}</h2>
+      <h2 id="writing-results-title" ref={resultsRef} tabIndex={-1}>{t.summary}: {t.score(correctCount, tasks.length)}</h2>{creditHint}
       <p className={styles.hint}>{t.sessionNote}</p>
       <ol className={styles.resultList}>{tasks.map((item, index) => {
         const status = statusOf(attempts[index]);

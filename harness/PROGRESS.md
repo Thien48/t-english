@@ -1258,3 +1258,8 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 - UI-011 is blocked waiting for the user's V2. Not run: verify.mjs --frontend, full e2e. No commit.
 - Follow-up (user request): Vietnamese IPA page now reads "Luyện phát âm IPA"; group tabs, group heading and quiz results lead with Vietnamese names (English term kept as the secondary line). VI strings "Quay lại IPA Lab", "KẾT QUẢ QUIZ", "Mở IPA Lab" and legacy "IPA Lab" labels localized. EN/ES/JA unchanged. PASS units 390/390, lint, typecheck, IPA/guest/path/home/UI-011 browser specs 109 passed + 15 passed after the tab-line fix. Not yet re-fingerprinted into UI-011 evidence.
 - 2026-11-21 completion: user approved V2. First verify.mjs --frontend run failed 6 tests (writing spec looked for the removed home skill link; VOCAB-008 rating buttons were 44px because word-review .dialog button overrode .ratings button). Fixed both (sidebar href navigation; doubled .ratings class). Re-run PASS: harness, lint, units 390/390, typecheck, build, e2e 877 passed / 185 skipped / 0 failed. V1+V2 evidence recorded at HEAD c07d8b8, fingerprint c1106e7c…11d3 (26 files). UI-011 completed and committed.
+
+## 2026-11-21 — PROGRESS-005 completed
+
+- User approved D1 and migration plan 0016 (history list dropped). V18 adds lesson_activity_credits; POST /api/v1/me/lesson-activities on Spring and Next; useLessonCompletion sends one completion-only credit per finished lesson when signed in, guests get a sign-in hint.
+- PASS Spring 160/0, PostgreSQL 17 runner (V18 upgrade keeps streak data, Next server 167/167, Next-mode browser 5/5), FE gate (units 395/395, e2e 886/0). Committed and pushed.

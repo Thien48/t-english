@@ -7445,7 +7445,7 @@
       "name": "Learning activity credit for local lessons",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STRICT. Let finishing static Reading, Listening, Speaking and Writing lessons count toward the daily activity streak without trusted scores. Reverses the earlier rule in FE/src/features/reading/catalog.ts and needs explicit user approval of that change.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "PROGRESS-003",
         "READING-003",
@@ -7505,7 +7505,44 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "PROGRESS-005-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-21T09:47:33.000Z",
+          "revision": "2c320c85796e9edd9f014e914fe015cc7600d64e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b9cf8d9134da7cfa32f38da028c0f7a8c0b1d80da5cf63a3fc5332576d109095",
+          "cwd": ".",
+          "scope": "35 files (V18 migration, Spring LessonActivity service/controller/handler/security matcher, Next server handler/route/schema catalog, allowlist JSON copies, FE useLessonCompletion + 5 lesson screens, i18n hint, e2e fixture, tests, api-contracts, migration plan 0016, migration manifest, server-tests V18 upgrade check); sorted path + NUL + bytes + NUL SHA-256. Pre-existing .gitignore change and harness/feature_list.json excluded.",
+          "command": "node harness/verify.mjs --backend --allow-test-migrations; node harness/verify.mjs --server-integration --allow-test-migrations",
+          "summary": "PASS Spring 160 tests / 0 failures (13 skipped by design) incl. LessonActivityIntegrationTests 9/9: first credit 201 + streak qualified, same-day replays 200 with no extra rows, earlier-day credit does not block today, existing streak rows kept and extended, forged/malformed/scored/extra-field bodies 400 with nothing written, DB check rejects non-lesson keys, guest 401, missing/invalid CSRF 403, User A vs User B and owner cascade, 16 concurrent submits -> 1 credit and 1 streak day, deleting account rejected, unset timezone -> UTC credit without streak day, allowlist equals FE copy. Disposable PostgreSQL 17: V18 upgrade keeps existing streak data (1|3|2026-01-01|4|1|0), history/schema/transaction tests and Next server Vitest 167/167 (twice: adopted and fresh DB) incl. owner-lesson-activities, Next-mode logged-in browser flows 5/5, Spring Flyway/Hibernate compatibility 29/29."
+        },
+        {
+          "requirement_id": "PROGRESS-005-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-21T09:47:33.000Z",
+          "revision": "2c320c85796e9edd9f014e914fe015cc7600d64e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b9cf8d9134da7cfa32f38da028c0f7a8c0b1d80da5cf63a3fc5332576d109095",
+          "cwd": "FE",
+          "scope": "35 files (V18 migration, Spring LessonActivity service/controller/handler/security matcher, Next server handler/route/schema catalog, allowlist JSON copies, FE useLessonCompletion + 5 lesson screens, i18n hint, e2e fixture, tests, api-contracts, migration plan 0016, migration manifest, server-tests V18 upgrade check); sorted path + NUL + bytes + NUL SHA-256. Pre-existing .gitignore change and harness/feature_list.json excluded.",
+          "command": "node harness/verify.mjs --frontend (lint; npm test; typecheck; build; test:e2e desktop/tablet/mobile)",
+          "summary": "PASS lint, units 395/395 (lesson-completion: signed-in sends exactly one { lessonKey } POST per page view, failure silent with local mark kept and retry, guests send nothing and see a localized /login hint; lesson-activity-keys allowlist sync; four lesson tests now allow only the credit call), typecheck, build, full e2e 886 passed / 185 skipped / 0 failed incl. lesson-activity-credit.spec (signed-in one credit and no score, retry does not resend; guest hint 44px, axe WCAG A/AA light/dark, no overflow) on 3 projects."
+        },
+        {
+          "requirement_id": "PROGRESS-005-V3",
+          "outcome": "pass",
+          "checked_at": "2026-11-21T09:47:33.000Z",
+          "revision": "2c320c85796e9edd9f014e914fe015cc7600d64e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b9cf8d9134da7cfa32f38da028c0f7a8c0b1d80da5cf63a3fc5332576d109095",
+          "cwd": ".",
+          "scope": "35 files (V18 migration, Spring LessonActivity service/controller/handler/security matcher, Next server handler/route/schema catalog, allowlist JSON copies, FE useLessonCompletion + 5 lesson screens, i18n hint, e2e fixture, tests, api-contracts, migration plan 0016, migration manifest, server-tests V18 upgrade check); sorted path + NUL + bytes + NUL SHA-256. Pre-existing .gitignore change and harness/feature_list.json excluded.",
+          "procedure": "User reviewed and approved migration plan docs/migrations/0016-progress-005-lesson-activity-credit.md on 2026-11-21 (answer \"Duyet, bo trang Lich su\"); Claude performed the focused security review defined in that plan over the diff.",
+          "summary": "PASS plan approved by the user (GET/history list dropped by their choice). Security review: owner only from the authenticated session on both backends; CSRF enforced (Spring filter, Next guardOwner incl. origin check); exact single-field body with allowlisted key, 64 KiB body limit on Next; no score, duration or answers stored; idempotency by primary key plus owner-row FOR UPDATE lock shared with account deletion; ON DELETE CASCADE; growth bounded by 28 keys per day. Not done: independent human security review, penetration testing."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {

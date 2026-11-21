@@ -1,4 +1,5 @@
 import { selectOption } from "../select-option";
+import { expectOnlyLessonCredit } from "./lesson-credit-calls";
 import { act, render, renderHook, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -55,7 +56,7 @@ describe("recorded listening journeys", () => {
   expect(screen.getByRole("heading", { name: "Resultado de la práctica: 4/5" })).toBeVisible();
   await user.click(screen.getByRole("button", { name: "Reintentar" }));
   expect(screen.getAllByRole("radio").every(r => !(r as HTMLInputElement).checked)).toBe(true);
-  expect(fetch).not.toHaveBeenCalled();
+  expectOnlyLessonCredit();
  });
  it("keeps the transcript and localized support usable after an audio failure", async () => {
   media.play.mockRejectedValueOnce(new Error("blocked")); const user = setup();

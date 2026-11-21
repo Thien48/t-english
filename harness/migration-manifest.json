@@ -66,5 +66,9 @@
   {
     "name": "V17__add_word_note_review_schedule.sql",
     "sha256": "596267fe28c5831aa5427fe362e57b10d878f15228527ad078a2abc1d5177c6c"
+  },
+  {
+    "name": "V18__create_lesson_activity_credits.sql",
+    "sha256": "7d6ba77212f6b9fd0026eb7f433cdaa5800252311aa1ce41d5e9c80ff0dc58e7"
   }
 ]

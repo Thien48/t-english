@@ -1,7 +1,7 @@
 "use client";
 
 import { FinishedBadge } from "@/components/finished-badge";
-import { markLessonFinished } from "@/components/use-finished-lessons";
+import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 
 import { AppCard } from "@/components/app-card";
@@ -82,8 +82,9 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
   const step = useStep(questions.length);
   const rememberScroll = useTabScroll(tab, heading);
   useEffect(() => { heading.current?.focus(); }, []);
-  // Finishing the questions marks the lesson in this browser (lesson cards, TOEIC path); no server progress.
-  useEffect(() => { if (submitted) { result.current?.focus(); markLessonFinished("reading", lesson.id); } }, [submitted, lesson.id]);
+  // Finishing the questions marks the lesson (this browser) and earns the day's streak credit when signed in (PROGRESS-005).
+  const creditHint = useLessonCompletion("reading", lesson.id, submitted);
+  useEffect(() => { if (submitted) result.current?.focus(); }, [submitted]);
   const answered = questions.filter(question => answers[question.id] !== undefined).length;
   const correct = questions.filter(question => answers[question.id] === question.correctIndex).length;
   const complete = answered === questions.length;
@@ -130,7 +131,7 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
               : <button className={styles.primary} data-action="primary" type="submit" disabled={!complete}>{t.readingCheck}</button>}
           </LessonActionBar>
         </form> : <section className={styles.results} aria-labelledby="reading-result-title" tabIndex={0}>
-          <h2 id="reading-result-title" ref={result} tabIndex={-1}>{t.readingResult}: {correct}/{questions.length}</h2>
+          <h2 id="reading-result-title" ref={result} tabIndex={-1}>{t.readingResult}: {correct}/{questions.length}</h2>{creditHint}
           <p>{t.readingReview}</p>
           {questions.map((question, index) => <article key={question.id} className={styles.review}>
             <h3 lang="en">{index + 1}. {question.prompt}</h3>

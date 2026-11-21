@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { expectOnlyLessonCredit } from "./lesson-credit-calls";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, afterEach, expect, it, vi } from "vitest";
 import { LocaleProvider } from "@/i18n/locale-provider";
@@ -40,7 +41,7 @@ it("records, replays once with visible status, replaces/deletes and writes no pr
   const play = screen.getByRole("button", { name: "Nghe bản ghi của tôi" }); await user.click(play); expect(screen.getByRole("button", { name: "Đang phát bản ghi…" })).toBeDisabled(); expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
   fireEvent.ended(document.querySelector("audio")!); expect(play).toBeEnabled();
   await user.click(screen.getByRole("button", { name: "Ghi âm lại" })); await user.click(screen.getByRole("button", { name: "Dừng ghi âm" })); expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:speaking-1");
-  await user.click(screen.getByRole("button", { name: "Xóa bản ghi" })); expect(document.querySelector("audio")).toBeNull(); expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:speaking-2"); expect(fetch).not.toHaveBeenCalled(); expect(localStorage.length).toBe(0);
+  await user.click(screen.getByRole("button", { name: "Xóa bản ghi" })); expect(document.querySelector("audio")).toBeNull(); expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:speaking-2"); expectOnlyLessonCredit(); expect(localStorage.length).toBe(0);
 });
 it("interlocks sample, capture and replay, preserving checklist only in the topic visit", async () => {
   const { user } = await setup(); await user.click(screen.getByRole("button", { name: "Nghe câu mẫu" })); expect(utterance.text).toBe(speakingTopics[0].sample);
@@ -54,7 +55,7 @@ it("marks the topic finished on its card only after a recording and every self-c
   expect(localStorage.getItem("tenglish.finishedLessons")).toBeNull();
   await user.click(boxes[2]); await user.click(screen.getByRole("button", { name: "Về danh sách chủ đề" }));
   const finished = screen.getAllByText("Đã học"); expect(finished).toHaveLength(1);
-  expect(finished[0].closest("[class*=\"card\"]")).toHaveTextContent("Introduce yourself"); expect(fetch).not.toHaveBeenCalled();
+  expect(finished[0].closest("[class*=\"card\"]")).toHaveTextContent("Introduce yourself"); expectOnlyLessonCredit();
 });
 it("releases late permission after exit without creating a blob URL", async () => {
   let grant!: (stream: MediaStream) => void; getMedia.mockImplementation(() => new Promise<MediaStream>(resolve => { grant = resolve; })); const { user } = await setup();

@@ -15,6 +15,8 @@ type ProgressFixture = {
   attempts: ExerciseAttempt[];
   vocabulary: SavedVocabulary[];
   requests: Array<{ method: string; path: string; body?: unknown }>;
+  /** PROGRESS-005: bodies of POST /api/v1/me/lesson-activities (completion-only streak credit). */
+  lessonCredits: unknown[];
 };
 
 type IpaCompletionFixture = {
@@ -102,6 +104,7 @@ export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFix
         contentKey: "word.clear", version: 1, headword: "clear", definition: "easy to understand",
         examples: "a clear explanation", createdAt: "2026-10-24T01:00:00Z" }],
       requests: [],
+      lessonCredits: [],
     };
     const unexpected: string[] = [];
     await context.route("**/*", async route => {
@@ -159,6 +162,10 @@ export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFix
           };
           await route.fulfill({ status: 200, json: response, headers: { "Cache-Control": "no-store" } });
         }
+      } else if (url.pathname === "/api/v1/me/lesson-activities" && request.method() === "POST") {
+        const body = request.postDataJSON() as { lessonKey?: unknown };
+        progress.lessonCredits.push(body);
+        await route.fulfill({ status: 201, json: { lessonKey: body.lessonKey, learningDate: "2026-11-21", alreadyRecorded: false }, headers: { "Cache-Control": "no-store" } });
       } else if (url.pathname === "/api/v1/auth/csrf" && request.method() === "GET") {
         await route.fulfill({ status: 200, json: { token: "fixture-csrf", headerName: "X-XSRF-TOKEN" }, headers: { "Cache-Control": "no-store" } });
       } else if (url.pathname === "/api/v1/me/saved-vocabulary" && request.method() === "GET") {
