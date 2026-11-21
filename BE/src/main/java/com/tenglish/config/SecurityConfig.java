@@ -72,6 +72,7 @@ public class SecurityConfig {
                 .hasAnyAuthority("ROLE_USER", "VOCABULARY_OWNER")
                 .requestMatchers("/api/v1/me/streak").hasRole("USER")
                 .requestMatchers("/api/v1/me/lesson-activities").hasRole("USER")
+                .requestMatchers("/api/v1/me/daily-goal").hasRole("USER")
                 .requestMatchers("/api/v1/me/saved-vocabulary", "/api/v1/me/saved-vocabulary/**").hasRole("USER")
                 .requestMatchers("/api/v1/me/pronunciation-feedback", "/api/v1/me/pronunciation-feedback/**").hasRole("USER")
                 .requestMatchers("/api/v1/admin/accounts", "/api/v1/admin/accounts/**").hasRole("ADMIN")

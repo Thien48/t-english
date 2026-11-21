@@ -8,6 +8,7 @@ import { courseCopy } from "@/i18n/courses";
 import { LevelCheckGate } from "@/features/onboarding/level-check-panel";
 import { DueWordsLink } from "@/features/vocabulary/components/due-summary";
 import { ToeicPathCard } from "@/features/toeic-path/toeic-path-card";
+import { DailyGoalCard } from "@/features/progress/components/daily-goal-card";
 import styles from "./english-home.module.css";
 
 export function EnglishHome() {
@@ -24,6 +25,7 @@ export function EnglishHome() {
     <div className={styles.layout}>
       <section aria-labelledby="english-today-title" className={styles.courseSection}>
         <h2 id="english-today-title" className={styles.sectionLabel}>{copy.pathLabel}</h2>
+        <DailyGoalCard />
         <ToeicPathCard base="/home" />
       </section>
 

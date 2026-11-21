@@ -1268,3 +1268,7 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 
 - IPA-009 stress and linking drills (12 drills, 72 items) added to the IPA page; session-only, browser voice disclosed, local recording. PASS FE gate (units 416/416, e2e 895/0). Blocked on user V2 (captures) and V3 (dictionary content review).
 - LISTENING-008 shadowing was already implemented; V1 recorded, blocked on the real-device check.
+
+## 2026-11-21 — PROGRESS-006 completed
+
+- Daily goal (1-3 activities) on the English home; V19 users.daily_goal; GET/PUT /api/v1/me/daily-goal on Spring and Next. PASS backend 166/0, PostgreSQL runner (Next 172/172), FE gate (420 units, e2e 903/0).

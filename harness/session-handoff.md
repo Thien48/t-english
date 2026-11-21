@@ -1,5 +1,9 @@
 # Session handoff
 
+## 2026-11-21 — PROGRESS-006 completed
+
+- Daily goal done (plan docs/migrations/0017). Waiting for the user: IPA-009 V2/V3, LISTENING-008 V2, UI-010 V2/V3, ONBOARD-001 V2, WRITING-001 V2, COURSE-006 V2, VOCAB-011 V2, ARCH-007 V3. Next ready work: CONTENT-002, SEC-001, OPS-001, SEO-001, LOCALE-002, JPN-003/004.
+
 ## 2026-11-21 — IPA-009 awaiting user review
 
 - IPA-009 V1 passed and committed. User to do V2 (docs/reviews/evidence/ipa-009/2026-11-21) and V3 (check FE/src/features/ipa/prosody.ts against Cambridge/Oxford UK).

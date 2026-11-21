@@ -818,6 +818,12 @@
   {
     "kind": "column",
     "table_name": "users",
+    "name": "daily_goal",
+    "definition": "smallint:false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "users",
     "name": "deletion_requested_at",
     "definition": "timestamp with time zone:false:"
   },
@@ -1702,6 +1708,12 @@
     "table_name": "user_roles",
     "name": "pk_user_roles",
     "definition": "PRIMARY KEY (user_id, role)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "users",
+    "name": "ck_users_daily_goal",
+    "definition": "CHECK (daily_goal IS NULL OR daily_goal >= 1 AND daily_goal <= 3)"
   },
   {
     "kind": "constraint",

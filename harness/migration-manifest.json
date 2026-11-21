@@ -70,5 +70,9 @@
   {
     "name": "V18__create_lesson_activity_credits.sql",
     "sha256": "7d6ba77212f6b9fd0026eb7f433cdaa5800252311aa1ce41d5e9c80ff0dc58e7"
+  },
+  {
+    "name": "V19__add_users_daily_goal.sql",
+    "sha256": "db5a9a75be082f91d5a50f03ca879c5617b6421f57fc9ef8fe956114cac296aa"
   }
 ]

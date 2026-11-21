@@ -66,6 +66,10 @@ export async function runServerTests() {
     const streak=psql("SELECT current_streak || '|' || longest_streak || '|' || last_learning_date || '|' || version || '|' || (SELECT count(*) FROM learning_activity_days) || '|' || (SELECT count(*) FROM lesson_activity_credits) FROM learning_streaks");
     if(streak!=='1|3|2026-01-01|4|1|0')throw new Error('V18 upgrade changed existing streak data: '+streak);
     console.log('PASS V18 upgrade keeps existing streak rows and starts with no lesson credits');
+    // PROGRESS-006: V19 adds a nullable daily_goal; existing users keep NULL and their other fields.
+    const goal=psql("SELECT (daily_goal IS NULL) || '|' || status FROM users WHERE id='00000000-0000-4000-8000-0000000000a1'");
+    if(goal!=='true|active')throw new Error('V19 upgrade changed the existing user: '+goal);
+    console.log('PASS V19 upgrade leaves existing users without a daily goal');
     psql("DELETE FROM users WHERE id='00000000-0000-4000-8000-0000000000a1'");
     if(psql('SELECT count(*) FROM word_notes')!=='0')throw new Error('Deleting the owner did not remove the note and its schedule');
     console.log('PASS V16 to V17 upgrade keeps notes, sets SM-2 defaults and cascades with the owner');

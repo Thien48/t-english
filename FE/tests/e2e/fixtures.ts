@@ -17,6 +17,9 @@ type ProgressFixture = {
   requests: Array<{ method: string; path: string; body?: unknown }>;
   /** PROGRESS-005: bodies of POST /api/v1/me/lesson-activities (completion-only streak credit). */
   lessonCredits: unknown[];
+  /** PROGRESS-006: the signed-in daily goal served by GET/PUT /api/v1/me/daily-goal. */
+  dailyGoal: { goal: 1 | 2 | 3 | null; completedToday: number; learningDate: string };
+  dailyGoalWrites: unknown[];
 };
 
 type IpaCompletionFixture = {
@@ -105,6 +108,8 @@ export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFix
         examples: "a clear explanation", createdAt: "2026-10-24T01:00:00Z" }],
       requests: [],
       lessonCredits: [],
+      dailyGoal: { goal: null, completedToday: 0, learningDate: "2026-11-21" },
+      dailyGoalWrites: [],
     };
     const unexpected: string[] = [];
     await context.route("**/*", async route => {
@@ -162,6 +167,13 @@ export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFix
           };
           await route.fulfill({ status: 200, json: response, headers: { "Cache-Control": "no-store" } });
         }
+      } else if (url.pathname === "/api/v1/me/daily-goal" && (request.method() === "GET" || request.method() === "PUT")) {
+        if (request.method() === "PUT") {
+          const body = request.postDataJSON() as { goal: 1 | 2 | 3 | null };
+          progress.dailyGoalWrites.push(body);
+          progress.dailyGoal = { ...progress.dailyGoal, goal: body.goal };
+        }
+        await route.fulfill({ status: 200, json: progress.dailyGoal, headers: { "Cache-Control": "no-store" } });
       } else if (url.pathname === "/api/v1/me/lesson-activities" && request.method() === "POST") {
         const body = request.postDataJSON() as { lessonKey?: unknown };
         progress.lessonCredits.push(body);

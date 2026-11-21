@@ -4,6 +4,7 @@ import { defaultDictionaryDeps } from "../dictionary/context";
 import type { DictionaryDeps } from "../dictionary/handlers";
 import { handleIpaCompletions } from "../ipa/completions";
 import { handleAttempts } from "../progress/attempts";
+import { handleDailyGoal } from "../progress/daily-goal";
 import { handleLessonActivities } from "../progress/lesson-activities";
 import { handleProgress } from "../progress/progress";
 import { handleStreak } from "../progress/streak";
@@ -25,6 +26,7 @@ export async function dispatchOwner(request: Request, path: string, ctx: AuthCon
   if (attempts) return handleAttempts(request, ctx, attempts[1]);
   if (path === "/api/v1/me/streak") return handleStreak(request, ctx);
   if (path === "/api/v1/me/lesson-activities") return handleLessonActivities(request, ctx);
+  if (path === "/api/v1/me/daily-goal") return handleDailyGoal(request, ctx);
   const saved = /^\/api\/v1\/me\/saved-vocabulary(?:\/([^/]+))?$/.exec(path);
   if (saved) return handleSavedVocabulary(request, ctx, saved[1]);
   const notes = /^\/api\/v1\/me\/word-notes((?:\/[^/]+){0,2})$/.exec(path);

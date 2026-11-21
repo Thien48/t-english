@@ -41,6 +41,7 @@ Paths below are the planned contract. Final DTO details must be reviewed with th
 | `POST /api/v1/me/exercise-attempts` | Exercise id + validated answer + idempotency key; score and owner determined by server |
 | `GET /api/v1/me/streak` | Effective current/longest streak, last qualifying date, and streak timezone |
 | `POST /api/v1/me/lesson-activities` | PROGRESS-005: body exactly `{ "lessonKey": "<section>:<lessonId>" }` from the static-lesson allowlist; records one completion credit per lesson and local day (no score) and qualifies the streak. `201` first time today, `200` with `alreadyRecorded: true` on replay, `400` unknown key or extra fields, `401`/`403` without session or CSRF |
+| `GET`/`PUT /api/v1/me/daily-goal` | PROGRESS-006: `{ goal: 1|2|3|null, completedToday, learningDate }`; PUT takes exactly `{ "goal": 1|2|3|null }` with CSRF. `completedToday` = static lessons credited today + accepted exercise attempts submitted today in the profile time zone (UTC when unset). The streak rule is unchanged |
 
 Do not introduce owner `userId` fields into mutation DTOs. Reject protected fields, such as role/score/owner, rather than accepting mass assignment. If resource ids or nested paths are added, query them with the authenticated owner; return 404 for another user's record to avoid confirming existence.
 
