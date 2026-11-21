@@ -104,7 +104,10 @@ test("signed-in learner reaches writing from the English home, filters by level 
   await prepare(page);
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   await page.goto("/home/english");
-  await page.locator("#learning-main").getByRole("link", { name: /Writing/ }).first().click();
+  // UI-011 AC1: the home no longer repeats the skill list, so go through the grouped sidebar (behind the menu on phones).
+  const menu = page.locator(".mobile-menu-button");
+  if (await menu.isVisible()) await menu.click();
+  await page.locator('a[href="/home/writing"]:visible').first().click();
   await expect(page).toHaveURL(/\/home\/writing$/);
   for (const level of ["A0", "A1", "A2", "B1"]) {
     await page.locator("label", { hasText: new RegExp(`^${level}$`) }).click();

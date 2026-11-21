@@ -6,7 +6,7 @@ const englishHome = {
     courseDescription: "Luyện 44 âm tiếng Anh qua ví dụ, hướng dẫn, nghe mẫu và bài tập tương tác.",
     groupCount: "8 nhóm âm",
     soundCount: "44 âm",
-    openCourse: "Mở IPA Lab",
+    openCourse: "Mở phần phát âm IPA",
     skillsTitle: "Luyện theo kỹ năng",
     comingSoonTitle: "Đang được xây dựng",
     comingSoon: "Sắp ra mắt",

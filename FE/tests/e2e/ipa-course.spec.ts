@@ -21,7 +21,7 @@ test("authenticated IPA course supports keyboard navigation, speech, locale, and
     } });
   });
   await page.goto("/home/ipa");
-  await expect(page.getByRole("heading", { name: "IPA Pronunciation Lab" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Luyện phát âm IPA" })).toBeVisible();
   const fricatives = page.getByRole("tab", { name: /Fricatives/ });
   await fricatives.focus(); await page.keyboard.press("Enter");
   await expect(fricatives).toHaveAttribute("aria-selected", "true");

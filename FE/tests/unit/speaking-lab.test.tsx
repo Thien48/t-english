@@ -6,6 +6,7 @@ import { SpeakingLab } from "@/features/speaking/speaking-lab";
 import { speakingTopics } from "@/features/speaking/catalog";
 import { speakingCopy } from "@/i18n/speaking";
 import { SPEAKING_MAX_BYTES } from "@/features/speaking/use-speaking-recorder";
+import { resetFinishedLessons } from "@/components/use-finished-lessons";
 let latest: FakeRecorder, utterance: SpeechSynthesisUtterance;
 const stopTrack = vi.fn(), getMedia = vi.fn(); let urls = 0;
 class FakeRecorder {
@@ -26,7 +27,7 @@ beforeEach(() => {
   vi.stubGlobal("SpeechSynthesisUtterance", class { lang = ""; rate = 1; voice = null; onstart = null; onend = null; onerror = null; constructor(public text: string) {} });
   vi.stubGlobal("speechSynthesis", { cancel: vi.fn(), getVoices: () => [], speak: vi.fn((value: SpeechSynthesisUtterance) => { utterance = value; }) });
 });
-afterEach(() => vi.useRealTimers());
+afterEach(() => { vi.useRealTimers(); resetFinishedLessons(); });
 async function setup() { const user = userEvent.setup(); const view = render(<LocaleProvider><SpeakingLab /></LocaleProvider>); await user.click(screen.getByRole("button", { name: "Luyện chủ đề: Introduce yourself" })); return { user, view }; }
 async function record(user: ReturnType<typeof userEvent.setup>) { await user.click(screen.getByRole("button", { name: "Bắt đầu ghi âm" })); await user.click(await screen.findByRole("button", { name: "Dừng ghi âm" })); }
 it("has three original A1/A2 topics with localized guidance and no automatic media", async () => {
@@ -46,6 +47,14 @@ it("interlocks sample, capture and replay, preserving checklist only in the topi
   await user.click(screen.getByRole("button", { name: "Bắt đầu ghi âm" })); expect(speechSynthesis.cancel).toHaveBeenCalledTimes(1); expect(screen.getByRole("button", { name: "Nghe câu mẫu" })).toBeDisabled();
   await user.click(screen.getByRole("button", { name: "Dừng ghi âm" })); await user.click(screen.getByRole("button", { name: "Nghe bản ghi của tôi" })); expect(screen.getByRole("button", { name: "Nghe câu mẫu" })).toBeDisabled(); await user.click(screen.getByRole("button", { name: "Dừng bản ghi" }));
   await user.click(screen.getAllByRole("checkbox")[0]); await user.click(screen.getByRole("button", { name: "Về danh sách chủ đề" })); expect(screen.getByRole("heading", { level: 1 })).toHaveFocus(); await user.click(screen.getByRole("button", { name: "Luyện chủ đề: Introduce yourself" })); expect(screen.getAllByRole("checkbox")[0]).not.toBeChecked(); expect(screen.queryByRole("button", { name: "Nghe bản ghi của tôi" })).not.toBeInTheDocument();
+});
+it("marks the topic finished on its card only after a recording and every self-check (UI-011)", async () => {
+  const { user } = await setup(); await record(user);
+  const boxes = screen.getAllByRole("checkbox"); await user.click(boxes[0]); await user.click(boxes[1]);
+  expect(localStorage.getItem("tenglish.finishedLessons")).toBeNull();
+  await user.click(boxes[2]); await user.click(screen.getByRole("button", { name: "Về danh sách chủ đề" }));
+  const finished = screen.getAllByText("Đã học"); expect(finished).toHaveLength(1);
+  expect(finished[0].closest("[class*=\"card\"]")).toHaveTextContent("Introduce yourself"); expect(fetch).not.toHaveBeenCalled();
 });
 it("releases late permission after exit without creating a blob URL", async () => {
   let grant!: (stream: MediaStream) => void; getMedia.mockImplementation(() => new Promise<MediaStream>(resolve => { grant = resolve; })); const { user } = await setup();

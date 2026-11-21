@@ -13,6 +13,7 @@ import guestMenuStyles from "@/features/guest/guest-mobile-menu.module.css";
 import { GuestBanner } from "@/features/guest/guest-pages";
 import { guestCopy } from "@/i18n/guest";
 import { ProfileMenu } from "./profile-menu";
+import { QuickDictionaryButton } from "@/features/vocabulary/components/quick-dictionary-button";
 import { useLocale } from "@/i18n/locale-provider";
 import { courseCopy } from "@/i18n/courses";
 import navigationStyles from "./navigation-pending.module.css";
@@ -60,6 +61,7 @@ export function LearningShell({ profile, children, guest = false }: ShellProps) 
         {!choosing && <div className="features-menu"><button type="button" onClick={() => { setMobileOpen(false); setProfileOpen(false); setFeaturesOpen(value => !value); }} aria-expanded={featuresOpen}><Grid2X2 size={17} />{t.learningFeatures}<ChevronDown size={14} /></button>
           {featuresOpen && <div className="features-popover">{featureGroups.filter(group => group.items.some(item => visibleSection(item.slug))).map(group => <div key={group.titleKey}><strong>{t[group.titleKey]}</strong>{group.items.filter(item => visibleSection(item.slug)).map(item => <Link key={item.slug} href={`${base}/${item.slug}`} onClick={() => setFeaturesOpen(false)}><item.icon size={16} />{t[item.labelKey]}</Link>)}</div>)}</div>}
         </div>}
+        {!choosing && !japanese && <QuickDictionaryButton />}
         {guest ? <><div className={guestMenuStyles.desktop}><Preferences onLanguageOpen={() => { setMobileOpen(false); setFeaturesOpen(false); }} /><Link href="/login" prefetch={false}>{g.login}</Link></div><GuestMobileMenu onOpen={() => { setMobileOpen(false); setFeaturesOpen(false); }} /><ThemeToggle className="icon-button guest-mobile-theme" /></> : <>{!japanese && !choosing && <Link href="/home/history"><Clock3 size={17} />{t.progressNav}</Link>}<Preferences onLanguageOpen={() => { setMobileOpen(false); setFeaturesOpen(false); setProfileOpen(false); }} />{profile && <ProfileMenu profile={profile} open={profileOpen} onOpenChange={open => { setProfileOpen(open); if (open) { setMobileOpen(false); setFeaturesOpen(false); } }} />}</>}
         <button className="mobile-menu-button" type="button" aria-label={t.learningToggleNav} aria-expanded={mobileOpen} onClick={() => { setProfileOpen(false); setFeaturesOpen(false); setMobileOpen(value => !value); }}>{mobileOpen ? <X /> : <Menu />}</button>
       </nav>

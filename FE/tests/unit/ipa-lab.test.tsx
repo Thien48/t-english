@@ -79,7 +79,9 @@ describe("authenticated IPA course", () => {
     const user = userEvent.setup();
     render(<LocaleProvider><IpaLab /></LocaleProvider>);
     await user.click(screen.getByRole("tab", { name: /Fricatives/ }));
-    expect(screen.getByRole("heading", { name: "Fricatives" })).toBeVisible();
+    // Vietnamese UI leads with the Vietnamese group name; the English term stays beside it.
+    expect(screen.getByRole("heading", { name: "Phụ âm xát" })).toBeVisible();
+    expect(screen.getAllByText("Fricatives").length).toBeGreaterThan(0);
     await user.click(screen.getByRole("button", { name: "Xem video cho âm /θ/" }));
     const dialog = screen.getByRole("dialog", { name: "Luyện âm /θ/" });
     const video = ipaVideoBySymbol["/θ/"];
@@ -163,9 +165,9 @@ describe("authenticated IPA course", () => {
     }
 
     expect(screen.getByRole("heading", { name: "Bạn đang tiến bộ" })).toBeVisible();
-    expect(screen.getByText(/Nên luyện thêm: Fricatives/)).toBeVisible();
+    expect(screen.getByText(/Nên luyện thêm: Phụ âm xát/)).toBeVisible();
     expect(screen.getByText("6/10 đúng")).toBeVisible();
-    await user.click(screen.getByRole("button", { name: "Quay lại IPA Lab" }));
+    await user.click(screen.getByRole("button", { name: "Quay lại Phát âm IPA" }));
     expect(screen.getByRole("tab", { name: /Fricatives/ })).toHaveAttribute("aria-selected", "true");
   });
 

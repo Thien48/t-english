@@ -28,3 +28,5 @@
   .panel[data-fit-viewport]>.layout{flex:1 1 auto;min-height:0;margin:8px 0 0;grid-template-rows:minmax(0,1fr)}
   .panel[data-fit-viewport]>.layout>.card{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 }
+/* UI-011: the "finished" mark keeps its own width in the column card. */
+.cards .card>[data-lesson-finished]{align-self:flex-start;margin-top:8px}

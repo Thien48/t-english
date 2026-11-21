@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-20",
+  "updated_at": "2026-11-21",
   "features": [
     {
       "id": "UI-006",
@@ -10608,7 +10608,7 @@
       "name": "UX review follow-ups: today-first home, compact headers, Vietnamese grouped navigation, one primary action per card",
       "description": "User-requested 2026-11-20 from docs/reviews/ux-review-2026-11-20.md proposals 1, 3, 4, 5, 6 (local only) and 7. Mode: STANDARD. Visual/interaction changes using .agents/skills/responsive-ui-ux and tenglish-ui-rules; APIs, content, streak and server progress unchanged. Proposal 6 is limited to a per-browser \"finished\" mark on lesson cards (no server progress, no streak; PROGRESS-005 still owns that). Proposals 8 (TOEIC exam mode, COURSE-004) and 9 (daily goal, PROGRESS-006) stay with their STRICT/content features.",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "completed",
       "dependencies": [],
       "acceptance_criteria": [
         {
@@ -10660,9 +10660,34 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": null,
-      "existing_implementation": []
+      "verification_evidence": [
+        {
+          "requirement_id": "UI-011-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-21T08:15:03.000Z",
+          "revision": "c07d8b85b48d00821a3c0c82335659c1cba04a71",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c1106e7c45c2e73ad7d3eb2e02abea6aa199fbfeb7388457f9500528eeef11d3",
+          "cwd": "FE",
+          "scope": "26 FE files changed on top of c07d8b8 (header dictionary button, FloatingDictionary/CSS, learning-shell, globals.css, speaking finished mark, IPA VI/JA localization in ipa-lab/ipa-quiz/i18n, due-review rating specificity fix, writing spec navigation update, dictionary/IPA/ui-011 unit and browser specs); sorted path + NUL + bytes + NUL SHA-256. Pre-existing .gitignore change and harness files excluded.",
+          "command": "node harness/verify.mjs --frontend (npm run lint; npm test; npm run typecheck; npm run build; npm run test:e2e on desktop/tablet/mobile)",
+          "summary": "PASS harness validation, lint, units 390/390, typecheck, build, full e2e 877 passed / 185 skipped by design / 0 failed (21.5m), including ui-011-ux-followups 6/6 covering AC1-AC5 (today-first home, compact headers with first lesson visible at 375x667, localized grouped navigation, one primary listening action and finished marks, header dictionary button with no overlap at 320-1920px and L text, axe light/dark). Includes the VI IPA localization (h1 Luyen phat am IPA, Vietnamese group names first with English secondary) and two fixes found by the first full run: writing spec now reaches Writing via the sidebar (AC1 removed the home skill list), and VOCAB-008 rating buttons regained their 56px min-height (word-review .dialog button was overriding by load order). Not run: physical devices, screen readers, non-Chromium browsers."
+        },
+        {
+          "requirement_id": "UI-011-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-21T08:15:03.000Z",
+          "revision": "c07d8b85b48d00821a3c0c82335659c1cba04a71",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c1106e7c45c2e73ad7d3eb2e02abea6aa199fbfeb7388457f9500528eeef11d3",
+          "cwd": "FE",
+          "scope": "Same UI-011 scope; captures in docs/reviews/evidence/ui-011/2026-11-21 and FE/test-results/ui-011-ux-followups-*",
+          "summary": "PASS user approved the V2 visual review on 2026-11-21 (\"Duyet V2 roi\") after reviewing the header dictionary button design and the Vietnamese IPA page.",
+          "procedure": "User visual review of the UI-011 captures"
+        }
+      ],
+      "existing_implementation": [],
+      "blocked_reason": null
     }
   ]
 }

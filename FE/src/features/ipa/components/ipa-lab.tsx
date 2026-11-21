@@ -132,9 +132,11 @@ export function IpaLab() {
 
   if (quizScope) return <IpaQuiz scope={quizScope} returnGroup={quizReturnGroup} onExit={returnGroup => { setActiveGroup(returnGroup); setQuizScope(undefined); }} />;
 
+  // Vietnamese learners see Vietnamese names first; the English term stays beside them for reference (UI-011).
+  const vi = locale === "vi";
   return <section className={`ipa-course ${styles.lab}`} lang={locale} aria-labelledby="ipa-course-title" data-completion-saving={savingKey !== null}>
     <header className="ipa-course-header">
-      <div><p className="eyebrow">{text("PHÁT ÂM TIẾNG ANH")}</p><h1 id="ipa-course-title">IPA Pronunciation Lab</h1><p>{text("Học và luyện tập 44 âm tiếng Anh theo từng nhóm.")}</p></div>
+      <div><p className="eyebrow">{text("PHÁT ÂM TIẾNG ANH")}</p><h1 id="ipa-course-title">{vi ? "Luyện phát âm IPA" : "IPA Pronunciation Lab"}</h1><p>{text("Học và luyện tập 44 âm tiếng Anh theo từng nhóm.")}</p></div>
       <button className="ipa-primary-action" type="button" onClick={() => startQuiz("all")}><Brain size={18} />{text("Làm bài quiz")}</button>
     </header>
     <div className="ipa-completion-status">
@@ -149,12 +151,12 @@ export function IpaLab() {
     <div className="ipa-group-tabs" role="tablist" aria-label={text("Nhóm âm IPA")}>
       {ipaLessonGroups.map(item => <button key={item.slug} type="button" role="tab" aria-selected={item.slug === activeGroup}
         className={item.slug === activeGroup ? "active" : ""} onClick={() => selectGroup(item.slug)}>
-        <strong>{item.title}</strong><span>{text(item.vietnamese)} · {completionCount(item)}</span>
+        <strong>{vi ? item.vietnamese : item.title}</strong><span>{vi ? item.title : text(item.vietnamese)} · {completionCount(item)}</span>
       </button>)}
     </div>
 
     <div className="ipa-group-heading">
-      <div><div className="ipa-title-line"><h2>{group.title}</h2><span>{text(group.vietnamese)}</span><span aria-live="polite">{completionCount(group)}</span></div><p>{text(group.description)}</p></div>
+      <div><div className="ipa-title-line"><h2>{vi ? group.vietnamese : group.title}</h2><span lang={vi ? "en" : undefined}>{vi ? group.title : text(group.vietnamese)}</span><span aria-live="polite">{completionCount(group)}</span></div><p>{text(group.description)}</p></div>
       <div className="ipa-group-actions"><button type="button" onClick={startPractice}><Mic2 size={17} />{text("Luyện cả nhóm")}</button><button type="button" onClick={() => startQuiz(activeGroup)}><Brain size={17} />{text("Quiz nhóm")}</button></div>
     </div>
 

@@ -1,5 +1,7 @@
 "use client";
 import { AppCard } from "@/components/app-card";
+import { FinishedBadge } from "@/components/finished-badge";
+import { markLessonFinished } from "@/components/use-finished-lessons";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Mic, Play, Square, Trash2 } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
@@ -24,8 +26,8 @@ export function SpeakingLab() {
   useLessonParam(id => { const found = speakingTopics.find(item => item.id === id); if (found) setTopic(found); return Boolean(found); });
   if (topic) return <SpeakingSession key={topic.id} topic={topic} onBack={() => { setTopic(undefined); setReturned(true); }} />;
   return <section className={styles.panel} aria-labelledby="speaking-title" lang={locale}>
-    <header><h1 ref={heading} id="speaking-title" tabIndex={-1}>{t.title}</h1><p>{t.description}</p></header>
-    <div className={styles.cards}>{speakingTopics.map(item => <AppCard className={styles.card} key={item.id}><span className={styles.level}>{item.level}</span><h2 lang="en">{item.title}</h2><p lang="en">{item.prompt}</p><button className={styles.primary} type="button" aria-label={`${t.open}: ${item.title}`} onClick={() => setTopic(item)}>{t.open}</button></AppCard>)}</div>
+    <header><h1 ref={heading} id="speaking-title" tabIndex={-1}>{t.title}</h1><p>{t.description}</p></header>
+    <div className={styles.cards}>{speakingTopics.map(item => <AppCard className={styles.card} key={item.id}><span className={styles.level}>{item.level}</span><FinishedBadge section="speaking" id={item.id} /><h2 lang="en">{item.title}</h2><p lang="en">{item.prompt}</p><button className={styles.primary} type="button" aria-label={`${t.open}: ${item.title}`} onClick={() => setTopic(item)}>{t.open}</button></AppCard>)}</div>
   {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<p className={styles.notice}>{t.notice}</p>
   </section>;
 }
@@ -37,6 +39,9 @@ function SpeakingSession({ topic, onBack }: { topic: SpeakingTopic; onBack: () =
   const compact = useCompactLayout(); const [tab, setTab] = useState<"guide" | "recorder">("guide"); const hide = (section: typeof tab) => compact && tab !== section;
   const rememberScroll = useTabScroll(tab, heading); const layout = listeningLayoutCopy[locale]; const s = lessonStepsCopy[locale];
   useEffect(() => { heading.current?.focus(); }, []);
+  // A recording plus every self-check ticked marks the topic in this browser (lesson cards); no server progress.
+  const complete = Boolean(recording.url) && checked.length === topic.guidance.length;
+  useEffect(() => { if (complete) markLessonFinished("speaking", topic.id); }, [complete, topic.id]);
   return <section className={styles.panel} data-fit-viewport="" aria-labelledby="speaking-topic-title" lang={locale}>
     <LessonBackBar><button type="button" onClick={onBack}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.back}</span></button>
       {compact && <nav className={styles.tabs} aria-label={layout.sections}>{(["guide", "recorder"] as const).map(section => <button key={section} type="button" aria-pressed={tab === section} onClick={() => { rememberScroll(); setTab(section); }}>{t[section]}</button>)}</nav>}</LessonBackBar>

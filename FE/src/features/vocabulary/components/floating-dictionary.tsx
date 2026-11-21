@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, Bookmark, BookOpen, Check, ChevronRight, Mic2, Search, Volume2, X } from "lucide-react";
-import { useMediaQuery } from "@/components/use-compact-layout";
+import { openQuickDictionaryEvent } from "./quick-dictionary-button";
 import { useLocale } from "@/i18n/locale-provider";
 import { floatingDictionaryCopy } from "@/i18n/floating-dictionary";
 import { endingPronunciationCopy } from "@/i18n/ending-pronunciation";
@@ -19,30 +19,20 @@ type Mode = "menu" | "dictionary" | "endings";
 
 export function FloatingDictionary() {
   const pathname = usePathname(); const canSave = pathname === "/home" || pathname.startsWith("/home/"); const { locale } = useLocale(); const t = floatingDictionaryCopy[locale]; const e = endingPronunciationCopy[locale]; const speech = useQuizSpeech();
-  const titleId = useId(), launcher = useRef<HTMLButtonElement>(null), firstMenu = useRef<HTMLButtonElement>(null), input = useRef<HTMLInputElement>(null), endingInput = useRef<HTMLInputElement>(null);
+  const titleId = useId(), firstMenu = useRef<HTMLButtonElement>(null), input = useRef<HTMLInputElement>(null), endingInput = useRef<HTMLInputElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const restoreFocus = useRef(false); const [open, setOpen] = useState(false); const [mode, setMode] = useState<Mode>("menu"); const [term, setTerm] = useState("");
   const [state, setState] = useState<State>("empty"); const [entry, setEntry] = useState<DictionaryEntry>(); const [invalid, setInvalid] = useState(false);
   const [saved, setSaved] = useState(false); const [saving, setSaving] = useState(false); const [saveError, setSaveError] = useState(false);
   const [endingTerm, setEndingTerm] = useState(""); const [endingInvalid, setEndingInvalid] = useState(false); const [analysis, setAnalysis] = useState<EndingAnalysis>();
-  const [scrolledDown, setScrolledDown] = useState(false);
-  // Phones: the launcher waits as a small tab on the right edge; one tap slides it out, a second opens the panel,
-  // so a stray tap near page-end buttons never opens the dictionary by accident.
-  const phone = useMediaQuery("(max-width: 560px)"); const [peek, setPeek] = useState(false); const tab = useRef<HTMLButtonElement>(null); const focusTab = useRef(false);
+  // The panel opens from the header button (UI-011), so nothing floats over lesson content; closing returns focus there.
+  const trigger = useRef<HTMLElement | null>(null);
   useEffect(() => {
-    let previous = window.scrollY;
-    const onScroll = () => {
-      const current = window.scrollY;
-      if (Math.abs(current - previous) < 8) return;
-      setScrolledDown(current > previous && current > 100);
-      setPeek(false);
-      previous = current;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const onOpen = (event: Event) => { trigger.current = (event as CustomEvent<HTMLElement | null>).detail ?? null; setMode("menu"); setOpen(true); };
+    window.addEventListener(openQuickDictionaryEvent, onOpen);
+    return () => window.removeEventListener(openQuickDictionaryEvent, onOpen);
   }, []);
-  useEffect(() => { if (!open && restoreFocus.current) { restoreFocus.current = false; (launcher.current ?? tab.current)?.focus(); } }, [open]);
-  useEffect(() => { if (peek) launcher.current?.focus(); else if (focusTab.current) { focusTab.current = false; tab.current?.focus(); } }, [peek]);
+  useEffect(() => { if (!open && restoreFocus.current) { restoreFocus.current = false; if (trigger.current?.isConnected) trigger.current.focus(); } }, [open]);
   useEffect(() => {
     if (!open) return;
     const element = dialog.current;
@@ -52,9 +42,7 @@ export function FloatingDictionary() {
     return () => { element?.close(); document.body.style.overflow = previousOverflow; };
   }, [open]);
   useEffect(() => { if (open) (mode === "menu" ? firstMenu : mode === "dictionary" ? input : endingInput).current?.focus(); }, [open, mode]);
-  function openPanel() { setOpen(true); setMode("menu"); }
-  function closePanel() { speech.stop(); restoreFocus.current = true; setPeek(false); setOpen(false); setMode("menu"); }
-  function tuck() { focusTab.current = true; setPeek(false); }
+  function closePanel() { speech.stop(); restoreFocus.current = true; setOpen(false); setMode("menu"); }
   function chooseMode(next: Exclude<Mode, "menu">) { speech.stop(); setMode(next); }
   function back() { speech.stop(); setMode("menu"); }
   async function search() {
@@ -75,15 +63,8 @@ export function FloatingDictionary() {
   function analyze() { const result = analyzeEnding(endingTerm); setEndingInvalid(!result); setAnalysis(result); if (!result) endingInput.current?.focus(); speech.stop(); }
   const meaning = entry ? (locale === "vi" ? entry.meaningVi : locale === "es" ? entry.meaningEs : entry.meaningEn) : "";
   const header = mode === "menu" ? { title: e.menuTitle, hint: e.menuHint } : mode === "dictionary" ? { title: t.title, hint: t.hint } : { title: e.title, hint: e.hint };
-  return <>
-    {/* A launcher the learner just slid out must stay visible even if the page was already scrolled down. */}
-    <aside className={`${styles.widget} ${scrolledDown && !peek ? styles.compact : ""} ${phone && !open ? styles.edge : ""}`} aria-label={t.title} lang={locale}>
-      {!open ? phone && !peek
-        ? <button ref={tab} className={`${styles.edgeTab} brand-action`} type="button" aria-label={t.reveal} aria-expanded={false} onClick={() => setPeek(true)}><BookOpen aria-hidden="true" /></button>
-        : <div className={styles.peek} onKeyDown={event => { if (phone && event.key === "Escape") { event.preventDefault(); tuck(); } }}>
-          <button ref={launcher} className={`${styles.launcher} brand-action`} type="button" aria-label={t.open} onClick={openPanel}><BookOpen aria-hidden="true" /><span>{t.title}</span></button>
-          {phone && <button ref={tab} className={styles.tuck} type="button" aria-label={t.tuck} aria-expanded onClick={tuck}><ChevronRight aria-hidden="true" /></button>}
-        </div> : <dialog ref={dialog} className={styles.panel} data-floating-dictionary-panel aria-modal="true" aria-labelledby={titleId} onCancel={event => { event.preventDefault(); closePanel(); }} onClick={event => {
+  if (!open) return null;
+  return <dialog ref={dialog} className={styles.panel} data-floating-dictionary-panel aria-modal="true" aria-labelledby={titleId} lang={locale} onCancel={event => { event.preventDefault(); closePanel(); }} onClick={event => {
         if (event.target !== event.currentTarget) return;
         const bounds = event.currentTarget.getBoundingClientRect();
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closePanel();
@@ -114,9 +95,7 @@ export function FloatingDictionary() {
           {!analysis ? <p className={styles.endingsEmpty}>{e.empty}</p> : <EndingResults value={analysis} copy={e} playingWord={speech.playingWord} speak={speech.speak} />}
           {speech.audioError && <p role="alert" className={styles.endingsError}>{e.audioError}</p>}
         </div>}
-      </dialog>}
-    </aside>
-  </>;
+      </dialog>;
 }
 
 function EndingResults({ value, copy, playingWord, speak }: { value: EndingAnalysis; copy: typeof endingPronunciationCopy.en; playingWord?: string; speak: (word: string) => void }) {

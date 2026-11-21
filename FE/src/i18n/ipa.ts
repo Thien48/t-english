@@ -237,7 +237,7 @@ const translations: Record<string, readonly [string, string]> = {
 
 const japaneseTranslations: Record<string, string> = {
   "Tạm dừng": "一時停止", "Tiếp tục nghe": "再開",
-  Todo: "未完了", Done: "完了", Video: "動画", Guide: "ガイド", "PHÁT ÂM TIẾNG ANH": "英語の発音",
+  Todo: "未完了", Done: "完了", Video: "動画", Guide: "ガイド", Quiz: "クイズ","PHÁT ÂM TIẾNG ANH": "英語の発音",
   "Làm bài quiz": "クイズに挑戦", "Nhóm âm IPA": "IPA音グループ", "Luyện cả nhóm": "グループ練習", "Quiz nhóm": "グループクイズ",
   "Quiz âm {sound}": "{sound}のクイズ", "Luyện tập": "練習", "Chưa xong": "未完了", "Đã xong": "完了", "Nghe mẫu": "聞く",
   "Nghe từ mẫu": "例を聞く", "Guide cho âm {sound}": "{sound}のガイド", "Xem video cho âm {sound}": "{sound}の動画を見る",
@@ -272,6 +272,7 @@ const japaneseTranslations: Record<string, string> = {
 const vietnameseLabels: Record<string, string> = {
   "Guide": "Hướng dẫn", "Quiz": "Kiểm tra", "Quiz nhóm": "Kiểm tra nhóm", "Làm bài quiz": "Làm bài kiểm tra",
   "Quiz âm {sound}": "Kiểm tra âm {sound}", "Guide cho âm {sound}": "Hướng dẫn âm {sound}",
+  "Quay lại IPA Lab": "Quay lại Phát âm IPA", "KẾT QUẢ QUIZ": "KẾT QUẢ KIỂM TRA",
 };
 
 export function ipaText(locale: Locale, message: string, values: Record<string, string | number> = {}) {

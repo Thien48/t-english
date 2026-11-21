@@ -137,7 +137,7 @@ for (const theme of ["light", "dark"] as const) test(`balanced IPA quiz, wrong-a
   await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "1");
   await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Thoát quiz" }).click();
-  await expect(page.getByRole("heading", { name: "IPA Pronunciation Lab" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Luyện phát âm IPA" })).toBeVisible();
   expect(progress.requests.filter(request => request.method !== "GET")).toEqual([]);
   expect(completions.requests.filter(request => request.method === "PUT")).toEqual([]);
 });

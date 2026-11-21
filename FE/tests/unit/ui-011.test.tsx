@@ -38,4 +38,7 @@ it('shows Vietnamese IPA control labels', () => {
   expect(ipaText('vi', 'Guide')).toBe('Hướng dẫn');
   expect(ipaText('vi', 'Quiz âm {sound}', { sound: '/iː/' })).toBe('Kiểm tra âm /iː/');
   expect(ipaText('en', 'Quiz nhóm')).toBe('Group quiz');
+  // Japanese UI shows no English control labels on IPA cards.
+  expect(ipaText('ja', 'Quiz')).toBe('クイズ');
+  expect(ipaText('ja', 'Guide')).toBe('ガイド');
 });

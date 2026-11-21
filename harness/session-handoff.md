@@ -1,5 +1,21 @@
 # Session handoff
 
+## 2026-11-21 — UI-011 completed and committed
+
+- UI-011 (UX review follow-ups) is completed: user approved V2; full verify.mjs --frontend passed (e2e 877/0).
+- Also fixed: VOCAB-008 phone rating buttons back to 56px (the known red test is now green).
+- Captures (local only, docs/reviews is gitignored): docs/reviews/evidence/ui-011/2026-11-21.
+- Still open: COURSE-006 and VOCAB-011 waiting for user V2; proposals 8 (COURSE-004) and 9 (PROGRESS-006) stay separate features.
+- Pre-existing .gitignore change left uncommitted. Not pushed.
+
+## 2026-11-21 — UI-011 V1 passed; waiting for the user's V2
+
+- UI-011 (UX review follow-ups) is blocked waiting for the user's visual review of docs/reviews/evidence/ui-011/2026-11-21 (64 captures).
+- The quick dictionary opens from a header button now (user's choice for AC5); the floating launcher and phone edge tab are gone.
+- Still open from the UX review: the IPA page title and sound-group names stay English in VI ("IPA Pronunciation Lab", "Monophthongs"); proposals 8 (COURSE-004) and 9 (PROGRESS-006) remain separate features.
+- Before commit: node harness/verify.mjs --frontend and the full e2e suite (back up docs/reviews/evidence first). The rename dictionary-edge-tab → dictionary-header-button is staged in the git index.
+- No commit.
+
 ## 2026-11-20 — COURSE-006 TOEIC path in progress; VOCAB-011 blocked on user V2; new responsive-ui-ux skill
 
 - COURSE-006 (TOEIC 650 path) is in_progress with V1 passing; user V2 (plan, guidance, part strategies) pending.

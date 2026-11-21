@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { FloatingDictionary } from "@/features/vocabulary/components/floating-dictionary";
+import { QuickDictionaryButton } from "@/features/vocabulary/components/quick-dictionary-button";
 import { analyzeEnding } from "@/features/vocabulary/inflection-pronunciation";
 
 let pathname = "/home";
@@ -28,7 +29,7 @@ beforeEach(() => {
 afterEach(() => { cleanup(); Reflect.deleteProperty(HTMLDialogElement.prototype, "showModal"); Reflect.deleteProperty(HTMLDialogElement.prototype, "close"); vi.unstubAllGlobals(); });
 
 it("expands, explains a resolved plural, reveals the sentence meaning and saves with CSRF", async () => {
-  const user = userEvent.setup(); render(<LocaleProvider><FloatingDictionary /></LocaleProvider>);
+  const user = userEvent.setup(); render(<LocaleProvider><QuickDictionaryButton /><FloatingDictionary /></LocaleProvider>);
   await user.click(screen.getByRole("button", { name: "Mở tra từ nhanh" }));
   await user.click(screen.getByRole("button", { name: "Tra từ" }));
   const input = screen.getByRole("textbox", { name: "Từ tiếng Anh" }); expect(input).toHaveFocus();
@@ -39,11 +40,13 @@ it("expands, explains a resolved plural, reveals the sentence meaning and saves 
   await user.click(screen.getByRole("button", { name: "Nghe từ" })); expect(speechSynthesis.speak).toHaveBeenCalledTimes(1);
   await user.click(screen.getByRole("button", { name: "Lưu từ" })); await waitFor(() => expect(screen.getByRole("button", { name: "Đã lưu" })).toBeDisabled());
   const post = requests.find(request => request.init?.method === "POST")!; expect(new Headers(post.init?.headers).get("X-XSRF-TOKEN")).toBe("fixture"); expect(JSON.parse(String(post.init?.body))).not.toHaveProperty("userId");
-  await user.click(screen.getByRole("button", { name: "Đóng công cụ tra nhanh" })); expect(screen.getByRole("button", { name: "Mở tra từ nhanh" })).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Đóng công cụ tra nhanh" })); expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  // UI-011: the header button reopens the panel and gets focus back on close.
+  expect(screen.getByRole("button", { name: "Mở tra từ nhanh" })).toHaveFocus();
 });
 
 it("rejects phrases locally and reports provider rate limits", async () => {
-  const user = userEvent.setup(); render(<LocaleProvider><FloatingDictionary /></LocaleProvider>); await user.click(screen.getByRole("button", { name: "Mở tra từ nhanh" })); await user.click(screen.getByRole("button", { name: "Tra từ" }));
+  const user = userEvent.setup(); render(<LocaleProvider><QuickDictionaryButton /><FloatingDictionary /></LocaleProvider>); await user.click(screen.getByRole("button", { name: "Mở tra từ nhanh" })); await user.click(screen.getByRole("button", { name: "Tra từ" }));
   const input = screen.getByRole("textbox", { name: "Từ tiếng Anh" }); await user.type(input, "two words"); await user.click(screen.getByRole("button", { name: "Tra từ" }));
   expect(screen.getByRole("alert")).toHaveTextContent("Nhập một từ tiếng Anh"); expect(requests).toHaveLength(0);
   await user.clear(input); await user.type(input, "busy"); vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 429 })); await user.click(screen.getByRole("button", { name: "Tra từ" }));
@@ -52,7 +55,7 @@ it("rejects phrases locally and reports provider rate limits", async () => {
 
 it("lets guests look up words without checking or saving personal vocabulary", async () => {
   pathname = "/guest/ipa";
-  const user = userEvent.setup(); render(<LocaleProvider><FloatingDictionary /></LocaleProvider>);
+  const user = userEvent.setup(); render(<LocaleProvider><QuickDictionaryButton /><FloatingDictionary /></LocaleProvider>);
   await user.click(screen.getByRole("button", { name: "Mở tra từ nhanh" })); await user.click(screen.getByRole("button", { name: "Tra từ" }));
   await user.type(screen.getByRole("textbox", { name: "Từ tiếng Anh" }), "stories"); await user.click(screen.getByRole("button", { name: "Tra từ" }));
   expect(await screen.findByRole("heading", { name: "story" })).toBeVisible(); expect(screen.queryByRole("button", { name: "Lưu từ" })).not.toBeInTheDocument();
@@ -64,7 +67,7 @@ it("classifies regular ending sounds, shows the caveat and exposes speech for ea
   expect(analyzeEnding("watch")).toMatchObject({ sForm: "watches", sSound: "/ɪz/", edForm: "watched", edSound: "/t/" });
   expect(analyzeEnding("love")).toMatchObject({ sForm: "loves", sSound: "/z/", edForm: "loved", edSound: "/d/" });
   expect(analyzeEnding("want")).toMatchObject({ edForm: "wanted", edSound: "/ɪd/" }); expect(analyzeEnding("two words")).toBeUndefined();
-  const user = userEvent.setup(); render(<LocaleProvider><FloatingDictionary /></LocaleProvider>); await user.click(screen.getByRole("button", { name: "Mở tra từ nhanh" })); await user.click(screen.getByRole("button", { name: "Đọc s/es/ed" }));
+  const user = userEvent.setup(); render(<LocaleProvider><QuickDictionaryButton /><FloatingDictionary /></LocaleProvider>); await user.click(screen.getByRole("button", { name: "Mở tra từ nhanh" })); await user.click(screen.getByRole("button", { name: "Đọc s/es/ed" }));
   const input = screen.getByRole("textbox", { name: "Nhập động từ hoặc danh từ gốc" }); expect(input).toHaveFocus(); await user.type(input, "walk"); await user.click(screen.getByRole("button", { name: "Xem cách đọc đuôi" }));
   expect(screen.getByText("walks")).toBeVisible(); expect(screen.getByText("/s/")).toBeVisible(); expect(screen.getByText("walked")).toBeVisible(); expect(screen.getByText("/t/")).toBeVisible(); expect(screen.getByText(/gợi ý học dựa trên chính tả/)).toBeVisible();
   expect(screen.getByRole("button", { name: "Nghe: walk" })).toBeVisible(); expect(screen.getByRole("button", { name: "Nghe: walks" })).toBeVisible(); expect(screen.getByRole("button", { name: "Nghe: walked" })).toBeVisible(); await user.click(screen.getByRole("button", { name: "Nghe: walks" })); expect(speechSynthesis.speak).toHaveBeenCalledTimes(1);

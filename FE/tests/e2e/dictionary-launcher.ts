@@ -2,10 +2,7 @@ import type { Page } from "@playwright/test";
 import { floatingDictionaryCopy } from "@/i18n/floating-dictionary";
 import type { Locale } from "@/i18n/messages";
 
-/** On phones the dictionary launcher waits as an edge tab; slide it out first. Returns the launcher button. */
+/** The quick dictionary opens from a button in the learning header (UI-011). Returns that button. */
 export async function revealDictionaryLauncher(page: Page, locale: Locale = "vi") {
-  const copy = floatingDictionaryCopy[locale];
-  const reveal = page.getByRole("button", { name: copy.reveal, exact: true });
-  if (await reveal.isVisible()) await reveal.click();
-  return page.getByRole("button", { name: copy.open, exact: true });
+  return page.locator(".learning-header").getByRole("button", { name: floatingDictionaryCopy[locale].open, exact: true });
 }

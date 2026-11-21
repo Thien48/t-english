@@ -37,17 +37,10 @@ for (const theme of ["light", "dark"]) test(`reading compact study flow ${theme}
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: info.outputPath(`reading-session-${width}-${theme}.png`), fullPage: true });
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    const launcher = page.locator("aside").getByRole("button").filter({ has: page.locator("svg.lucide-book-open") });
-    if (width === 375) {
-      // Phones (≤560px) keep the dictionary as a tab tucked against the right edge at ~38% height, clear of
-      // page-end controls, instead of hiding it on scroll (see dictionary-edge-tab.spec.ts).
-      await expect(page.getByRole("button", { name: "Hiện nút từ điển", exact: true })).toBeVisible();
-      await page.evaluate(() => window.scrollBy(0, -120));
-      await expect(launcher).toBeVisible();
-    }
-    if (await launcher.count() && await launcher.isVisible()) {
-      const box = await launcher.boundingBox();
-      expect(box!.y + box!.height).toBeLessThanOrEqual(884);
-    }
+    // UI-011: the dictionary stays reachable in the sticky header at the end of the lesson, covering nothing.
+    const launcher = page.locator(".learning-header").getByRole("button", { name: "Mở tra từ nhanh", exact: true });
+    await expect(launcher).toBeInViewport({ ratio: 1 });
+    const box = (await launcher.boundingBox())!, header = (await page.locator(".learning-header").boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(header.y + header.height);
   }
 });

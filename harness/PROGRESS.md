@@ -1247,3 +1247,14 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 - Full e2e after the banner change: 860 passed, 11 failed, 173 skipped.
   - 8 failures fixed in tests (now 96/96): japanese-game still expected 104 kanji/197 targets and the removed 曜; guest-mobile-menu's outside-click target moved under the panel.
   - 3 remaining failures belong to the paused VOCAB-008 (vocabulary-due-review: phone rating buttons are 44px, the test requires 48px). They are untouched and left for that feature.
+
+## 2026-11-21 — UI-011 UX follow-ups: V1 passed, awaiting user V2
+
+- The user asked to redesign the site's UI/UX; continued the in-progress UI-011 (ux-review-2026-11-20 proposals 1, 3–7), whose main code had landed in c07d8b8 without evidence.
+- Added: Speaking "finished" mark (recording + all self-checks, browser-only); JA labels for the IPA nav item and Quiz button.
+- AC5 redesign chosen by the user: the quick dictionary now opens from a header button (QuickDictionaryButton) instead of the floating launcher/phone edge tab; the wordmark is visually hidden at ≤480px to make room. Login/admin/404 no longer expose the dictionary.
+- New browser spec tests/e2e/ui-011-ux-followups.spec.ts (9-size matrix, M/L, light/dark axe); dictionary-edge-tab.spec.ts became dictionary-header-button.spec.ts.
+- PASS units 390/390, lint, typecheck, build, UI-011 spec 6/6, 12 affected specs on 3 projects (224 passed, 0 failed). Captures: docs/reviews/evidence/ui-011/2026-11-21.
+- UI-011 is blocked waiting for the user's V2. Not run: verify.mjs --frontend, full e2e. No commit.
+- Follow-up (user request): Vietnamese IPA page now reads "Luyện phát âm IPA"; group tabs, group heading and quiz results lead with Vietnamese names (English term kept as the secondary line). VI strings "Quay lại IPA Lab", "KẾT QUẢ QUIZ", "Mở IPA Lab" and legacy "IPA Lab" labels localized. EN/ES/JA unchanged. PASS units 390/390, lint, typecheck, IPA/guest/path/home/UI-011 browser specs 109 passed + 15 passed after the tab-line fix. Not yet re-fingerprinted into UI-011 evidence.
+- 2026-11-21 completion: user approved V2. First verify.mjs --frontend run failed 6 tests (writing spec looked for the removed home skill link; VOCAB-008 rating buttons were 44px because word-review .dialog button overrode .ratings button). Fixed both (sidebar href navigation; doubled .ratings class). Re-run PASS: harness, lint, units 390/390, typecheck, build, e2e 877 passed / 185 skipped / 0 failed. V1+V2 evidence recorded at HEAD c07d8b8, fingerprint c1106e7c…11d3 (26 files). UI-011 completed and committed.

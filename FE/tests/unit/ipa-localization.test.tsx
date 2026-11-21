@@ -86,5 +86,5 @@ it("switches existing cards and open dialogs live, retains completion and transl
   expect(screen.getByText("QUIZ RESULTS")).toBeVisible();
   expect(view.container.querySelector(".ipa-quiz-shell")!.textContent).not.toMatch(vietnamese);
   await user.click(screen.getByRole("button", { name: "Tiếng Việt" }));
-  expect(screen.getByText("KẾT QUẢ QUIZ")).toBeVisible();
+  expect(screen.getByText("KẾT QUẢ KIỂM TRA")).toBeVisible();
 }, 10_000);

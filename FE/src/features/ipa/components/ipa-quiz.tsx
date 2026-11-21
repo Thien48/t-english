@@ -178,7 +178,8 @@ function QuizResult({ answers, missed, onNewSet, onExit, onReview }: { answers: 
   const correct = answers.filter(answer => answer.correct).length;
   const percent = Math.round(correct / answers.length * 100);
   const wrong = answers.filter(answer => !answer.correct);
-  const groupStats = ipaLessonGroups.map(group => ({ ...group, answers: answers.filter(answer => answer.question.group === group.slug) })).filter(group => group.answers.length);
+  // Vietnamese learners see Vietnamese group names (UI-011).
+  const groupStats = ipaLessonGroups.map(group => ({ ...group, title: locale === "vi" ? group.vietnamese : group.title, answers: answers.filter(answer => answer.question.group === group.slug) })).filter(group => group.answers.length);
   const weakGroups = groupStats.filter(group => group.answers.filter(answer => answer.correct).length / group.answers.length < .7);
   const missedSounds = [...new Set(wrong.map(answer => answer.question.symbol))];
   return <section className={`${styles.shell} ipa-quiz-shell`} aria-labelledby="quiz-result-title" lang={locale}><div className="ipa-result-card">
