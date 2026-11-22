@@ -1,5 +1,17 @@
 # Progress
 
+## 2026-11-22 — OPS-001 completed (structured logging and request IDs)
+
+- No product code change: correlation filter, last-resort 5xx logging and production ECS JSON allowlist were already at HEAD (3c48212). Earlier V1 failure was the fixed migration-count test.
+- PASS node harness/verify.mjs --backend --allow-test-migrations on the user-approved disposable H2 DB: 166 tests, 0 failures, 13 skipped (PostgreSQL-only); RequestLoggingTests 8/8. V2 log-field review re-checked with no new defects.
+- OPS-002 dependencies (OPS-001, SEC-001) are now complete.
+
+## 2026-11-22 — SEC-001 completed (public API hardening)
+
+- No product code change: the CORS exact-origin config and the dictionary rate limit were already at HEAD. The 2026-11-14 V1 failure (old migration-count assertion) had been fixed since.
+- PASS node harness/verify.mjs --backend --allow-test-migrations on the user-approved disposable H2 DB: 166 tests, 0 failures, 13 skipped (PostgreSQL-only). PublicDictionarySecurityTests 5/5. V2 security review re-checked against HEAD with no new defects.
+- Limitations unchanged (docs/reviews/sec-001-public-api.md): process-local limiter, remoteAddr behind a proxy needs trusted forwarded headers at OPS-002. PostgreSQL CI not run locally.
+
 ## 2026-11-01 — UI-006 progress/history composition
 
 - Applied shared light/dark typography, card, status, meter and action tokens to progress, streak and exercise history. Preserved private API requests, checkpoint behavior, completion, pagination and all states; CSS-only product change.

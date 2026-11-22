@@ -1,5 +1,17 @@
 # Session handoff
 
+## 2026-11-22 — OPS-001 completed
+
+- OPS-001 verified (backend 166/0, RequestLoggingTests 8/8, log-field review) and marked completed. Only harness files changed; nothing committed.
+- OPS-002 (production hosting) is now unblocked by dependencies but is still marked blocked; it needs the user to choose hosting before work starts. Note ARCH-007 plans to retire Spring, which affects OPS-002 scope.
+- Still waiting for the user: IPA-009 V2/V3, LISTENING-008 V2, UI-010 V2/V3, ONBOARD-001 V2, WRITING-001 V2, COURSE-006 V2, VOCAB-011 V2, ARCH-007 V3. Pre-existing .gitignore change left uncommitted.
+
+## 2026-11-22 — SEC-001 completed
+
+- SEC-001 verified (backend 166/0, security review) and marked completed; evidence in feature_list. Only harness files changed; nothing committed.
+- OPS-002 now waits only on OPS-001. OPS-001 code is also at HEAD and failed earlier only on the same fixed test, so it can likely be verified the same way (needs the user to approve the test DB again).
+- Still waiting for the user: IPA-009 V2/V3, LISTENING-008 V2, UI-010 V2/V3, ONBOARD-001 V2, WRITING-001 V2, COURSE-006 V2, VOCAB-011 V2, ARCH-007 V3. Pre-existing .gitignore change left uncommitted.
+
 ## 2026-11-21 — PROGRESS-006 completed
 
 - Daily goal done (plan docs/migrations/0017). Waiting for the user: IPA-009 V2/V3, LISTENING-008 V2, UI-010 V2/V3, ONBOARD-001 V2, WRITING-001 V2, COURSE-006 V2, VOCAB-011 V2, ARCH-007 V3. Next ready work: CONTENT-002, SEC-001, OPS-001, SEO-001, LOCALE-002, JPN-003/004.

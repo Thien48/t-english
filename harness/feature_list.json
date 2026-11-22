@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-21",
+  "updated_at": "2026-11-22",
   "features": [
     {
       "id": "UI-006",
@@ -7233,7 +7233,7 @@
       "name": "Harden public API surface",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STRICT. Tighten CORS to what the same-origin frontend needs and rate-limit the public dictionary lookup.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "API-001"
       ],
@@ -7299,6 +7299,30 @@
           "outcome": "pass",
           "procedure": "Applied security-review: reviewed WebConfig, real SecurityConfig/SessionPolicyFilter, DictionaryController/Service and exception handler; tested CORS grants versus authentication/CSRF, exact origins, client-IP spoofing, owner-isolated quota and reset; preserved private senses and all auth/session/role rules.",
           "summary": "No confirmed scoped defect. Existing limiter retained, no duplicate limiter. Process-local bounded map/global quota and proxy-IP limitations documented; no distributed/proxy/OIDC/PostgreSQL proof claimed. No schema or dependency change. docs/reviews/sec-001-public-api.md."
+        },
+        {
+          "checked_at": "2026-11-22T03:55:19Z",
+          "revision": "cde8b3862841ba0c181b74f2f88da6a5e1079a2c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2b86baa79f8e91e2b9e38a4ce30bc8051daa79f91ef7f5968628716d27f3c2a3",
+          "cwd": ".",
+          "scope": "Dirty files .gitignore (pre-existing, unrelated) and harness/feature_list.json (SEC-001 status only); all SEC-001 product files clean at HEAD; SHA256 sorted relative path/NUL/raw bytes/NUL",
+          "requirement_id": "SEC-001-V1",
+          "outcome": "pass",
+          "command": "node harness/verify.mjs --backend --allow-test-migrations (user-approved disposable H2 test DB, 2026-11-22)",
+          "summary": "BUILD SUCCESS: 166 tests, 0 failures, 0 errors, 13 skipped (PostgreSQL-only classes without a disposable PostgreSQL). PublicDictionarySecurityTests 5/5 (CORS preflight for all API methods, foreign origin/header/method rejection, exact-origin config, anonymous 429 problem+json no-store with spoof-resistant IP key and window reset, User A vs User B vs guest independent limits, private senses 401). DictionarySensesSecurityTests 3/3, DictionaryServiceTests 13/13. Earlier AccountPersistenceIntegrationTests migration-count failure is fixed (9/9). PostgreSQL CI and production proxy behaviour not claimed."
+        },
+        {
+          "checked_at": "2026-11-22T03:55:19Z",
+          "revision": "cde8b3862841ba0c181b74f2f88da6a5e1079a2c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2b86baa79f8e91e2b9e38a4ce30bc8051daa79f91ef7f5968628716d27f3c2a3",
+          "cwd": ".",
+          "scope": "Dirty files .gitignore (pre-existing, unrelated) and harness/feature_list.json (SEC-001 status only); all SEC-001 product files clean at HEAD; SHA256 sorted relative path/NUL/raw bytes/NUL",
+          "requirement_id": "SEC-001-V2",
+          "outcome": "pass",
+          "procedure": "Re-ran security-review against HEAD: diffed WebConfig, SecurityConfig, DictionaryController/Service, WordNotesExceptionHandler and application.yml since the 2026-11-14 review (f6e4815). Only unrelated changes: two hasRole(USER) matchers for PROGRESS-005/006 and the OPS-001 log pattern. CORS stays exact-origin with credentials and the CSRF header; it does not grant authentication. The limiter keys on remoteAddr or the verified principal userId.",
+          "summary": "No new defects. Known limitations unchanged and documented in docs/reviews/sec-001-public-api.md: process-local bounded limiter map, shared global upstream quota, and remoteAddr behind a reverse proxy needs trusted forwarded-header config at OPS-002. No auth/CSRF/session/role changes."
         }
       ],
       "blocked_reason": null,
@@ -7318,7 +7342,7 @@
       "name": "Structured backend logging and request correlation",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Add free, self-hosted operational visibility: structured logs with a request ID and logged server errors.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "FOUNDATION-001"
       ],
@@ -7382,6 +7406,30 @@
           "outcome": "pass",
           "procedure": "security-review: inspected input UUID validation, outer filter placement, MDC restore, MVC resolver ordering, matched route-template fields, generic problem+json and current logger inventory. Encoded captured events with Boot StructuredLogEncoder and actual production YAML; tested allowlist excludes raw exception messages/stack traces and sensitive extra fields.",
           "summary": "No confirmed scoped defect. No principal/session/CSRF/OAuth/cookie/body/query/raw URL logged by new application events; only safe route/class/status/event fields. Production console JSON allowlist suppresses free-form content. Existing auth/session/CSRF/roles and deletion behavior unchanged. External appenders/proxy logs, committed transport failures, async APIs, actual deployment and OIDC/PostgreSQL are not claimed. See docs/reviews/ops-001-logging.md."
+        },
+        {
+          "checked_at": "2026-11-22T05:05:57Z",
+          "revision": "cde8b3862841ba0c181b74f2f88da6a5e1079a2c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6335421f7cfea2dc5987919e3887b83eb57b93e69e10a93673c9bc1a51073225",
+          "cwd": ".",
+          "scope": "Dirty files .gitignore, harness/PROGRESS.md, harness/feature_list.json, harness/session-handoff.md (harness tracking and pre-existing .gitignore only); all OPS-001 product files clean at HEAD; SHA256 sorted relative path/NUL/raw bytes/NUL",
+          "requirement_id": "OPS-001-V1",
+          "outcome": "pass",
+          "command": "node harness/verify.mjs --backend --allow-test-migrations (user-approved disposable H2 test DB, 2026-11-22)",
+          "summary": "BUILD SUCCESS: 166 tests, 0 failures, 0 errors, 13 skipped (PostgreSQL-only). RequestLoggingTests 8/8: UUID-only X-Request-ID accept/regenerate/repeated-header, response propagation, 5xx logged once with request_id/route pattern/exception type, generic no-store problem+json without stack traces, 400/401/403/404/405 preserved, production ECS JSON allowlist redaction, MDC cleanup and User A/B separation. The earlier migration-count failure is fixed. PostgreSQL CI and production packaging not claimed."
+        },
+        {
+          "checked_at": "2026-11-22T05:05:57Z",
+          "revision": "cde8b3862841ba0c181b74f2f88da6a5e1079a2c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6335421f7cfea2dc5987919e3887b83eb57b93e69e10a93673c9bc1a51073225",
+          "cwd": ".",
+          "scope": "Dirty files .gitignore, harness/PROGRESS.md, harness/feature_list.json, harness/session-handoff.md (harness tracking and pre-existing .gitignore only); all OPS-001 product files clean at HEAD; SHA256 sorted relative path/NUL/raw bytes/NUL",
+          "requirement_id": "OPS-001-V2",
+          "outcome": "pass",
+          "procedure": "Re-checked against HEAD: OPS-001 files committed in 3c48212 and unchanged since the 2026-11-14 review. Listed every logger call in BE/src/main/java: only RequestLog (event, path as route pattern, status, exception_type) and AccountDeletionService (event, purged_count). The production JSON include allowlist drops message-bearing fields, so exception messages, URLs, cookies, sessions, CSRF/OAuth tokens and emails are not emitted. Compared against docs/security-guidelines.md.",
+          "summary": "No new defects. Limitation: development profile uses the plain-text pattern with the human-readable message, so the allowlist protection applies to production only. No auth/session/schema change."
         }
       ],
       "blocked_reason": null,
