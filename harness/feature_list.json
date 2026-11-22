@@ -7453,7 +7453,7 @@
       "name": "Public guest metadata, sitemap and robots",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: FAST. Make public guest learning pages discoverable without exposing signed-in routes.",
       "priority": "P2",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "LOCALE-001"
       ],
@@ -7479,7 +7479,20 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-22T15:36:08Z",
+          "revision": "8c11d3cf7c15b64d0d9eb168e8816c9cb6abd3e5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "4f92ca418fe6077e7589cc65efbcaf9558f8ec8062fb14dd7dbd69538d65f7cf",
+          "cwd": "FE",
+          "scope": "SEO-001 nine FE files: src/app/{layout.tsx,robots.ts,sitemap.ts,guest/page.tsx,guest/[section]/page.tsx}, src/features/seo/public-routes.ts, src/i18n/seo.ts, tests/unit/seo-public-routes.test.ts, tests/e2e/seo.spec.ts; sorted path/NUL/bytes/NUL SHA256. Pre-existing root .gitignore change excluded.",
+          "requirement_id": "SEO-001-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/seo-public-routes.test.ts; npm.cmd run lint; npm.cmd run typecheck; npx.cmd --no-install playwright test tests/e2e/seo.spec.ts tests/e2e/guest.spec.ts --project=desktop --output=test-results/seo-001 --reporter=line; npm.cmd test -- --maxWorkers=2; npm.cmd run build",
+          "summary": "PASS 7 focused SEO units, 427/427 full FE units (73 files), lint, typecheck, production build (/robots.txt and /sitemap.xml static, /guest static, /guest/[section] dynamic) and 8 desktop browser journeys (3 new SEO + 5 existing guest). Guest home and every public guest section export title/description/canonical in vi/en/es/ja (server default vi, matching first paint until LOCALE-002); /guest/vocabulary sign-in gate and unknown slugs are noindex. Sitemap lists only /guest and its public sections with absolute APP_PUBLIC_ORIGIN URLs; robots disallows /home, /admin, /api, /oauth2, /login/oauth2, /logout, /next-backend and served 200 ahead of the catch-all route."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {

@@ -1,5 +1,12 @@
 # Session handoff
 
+## 2026-11-22 — SEO-001 completed
+
+- Guest pages now have localized title/description/canonical; /robots.txt and /sitemap.xml exist. Evidence in feature_list. Committed after verify.mjs --frontend passed.
+- Note for OPS-002: sitemap, robots and canonical URLs are built at build time from APP_PUBLIC_ORIGIN, so set it before next build in production.
+- Note for LOCALE-002: pass the server locale to guestSectionMetadata/guestHomeMetadata (they take a locale argument) and drop defaultMetadataLocale.
+- Next ready work: LOCALE-002 (STANDARD), CONTENT-002 (needs a user decision). Still waiting for the user: JPN-003/JPN-004 reviews, IPA-009 V2/V3, LISTENING-008 V2, UI-010 V2/V3, ONBOARD-001 V2, WRITING-001 V2, COURSE-006 V2, VOCAB-011 V2, ARCH-007 V3. Pre-existing .gitignore change left uncommitted.
+
 ## 2026-11-22 — OPS-001 completed
 
 - OPS-001 verified (backend 166/0, RequestLoggingTests 8/8, log-field review) and marked completed. Only harness files changed; nothing committed.

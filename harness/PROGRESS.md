@@ -1,4 +1,10 @@
 # Progress
+## 2026-11-22 — SEO-001 completed (guest metadata, sitemap, robots)
+
+- New FE/src/features/seo/public-routes.ts and src/i18n/seo.ts; robots.ts and sitemap.ts in src/app; generateMetadata on guest pages; root title template "%s · Tiny Steps" and metadataBase from APP_PUBLIC_ORIGIN.
+- Titles/descriptions reuse navigation labels in vi/en/es/ja; the server uses vi (same as first paint) until LOCALE-002. /guest/vocabulary (sign-in gate) is noindex and left out of the sitemap.
+- PASS 7 focused units, 427/427 FE units, lint, typecheck, build, 8 desktop e2e (seo + guest). Before commit: node harness/verify.mjs --frontend PASS (e2e 912 passed, 195 skipped, 0 failed).
+
 
 ## 2026-11-22 — OPS-001 completed (structured logging and request IDs)
 

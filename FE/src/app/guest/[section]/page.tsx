@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { guestSectionMetadata } from "@/features/seo/public-routes";
 import { JapaneseCatalog } from "@/features/japanese/japanese-catalog";
 import { JapaneseGrammar } from "@/features/japanese/japanese-grammar";
 import { JapanesePractice } from "@/features/japanese/japanese-practice";
@@ -12,6 +14,9 @@ import { Teleprompter } from "@/features/teleprompter/components/teleprompter";
 import { GuestHome, GuestPersonalGate } from "@/features/guest/guest-pages";
 import { WordSets } from "@/features/word-sets/word-sets";
 import { ToeicPath } from "@/features/toeic-path/toeic-path";
+export async function generateMetadata({ params }: { params: Promise<{ section: string }> }): Promise<Metadata> {
+  return guestSectionMetadata((await params).section);
+}
 export default async function GuestSection({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
   if (section === "english") return <GuestHome />;
