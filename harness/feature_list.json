@@ -7882,7 +7882,7 @@
       "name": "Server-rendered interface locale",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Render the chosen locale on the server to remove the Vietnamese-first flash and set the correct html lang.",
       "priority": "P2",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "LOCALE-001"
       ],
@@ -7908,7 +7908,20 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-22T16:55:25Z",
+          "revision": "fbc2f96bc3e5b6bf13f7ec7b8edbc4e7b84b3dfc",
+          "working_tree": "dirty",
+          "diff_fingerprint": "abdab7ba44873b11fb785a8eaf71e02bf0a1435e55f25982f915d8db745a8136",
+          "cwd": "FE",
+          "scope": "LOCALE-002 ten FE files: src/app/{layout.tsx,guest/page.tsx,guest/[section]/page.tsx}, src/components/providers.tsx, src/features/seo/public-routes.ts, src/i18n/{locale-provider.tsx,locale-cookie.ts,server-locale.ts}, tests/unit/locale-cookie.test.tsx, tests/e2e/locale-ssr.spec.ts; sorted path/NUL/bytes/NUL SHA256. Pre-existing root .gitignore change excluded.",
+          "requirement_id": "LOCALE-002-V1",
+          "outcome": "pass",
+          "command": "npm.cmd test -- --run tests/unit/locale-cookie.test.tsx tests/unit/seo-public-routes.test.ts; npm.cmd run lint; npm.cmd run typecheck; npx.cmd --no-install playwright test tests/e2e/locale-ssr.spec.ts tests/e2e/admin-accounts.spec.ts tests/e2e/ui-011-ux-followups.spec.ts tests/e2e/prosody-drills.spec.ts --output=test-results/locale-002-fix --reporter=line; node harness/verify.mjs --frontend",
+          "summary": "PASS verify.mjs --frontend: lint, 434/434 units, typecheck, build, e2e 930 passed/195 skipped/0 failed (desktop/tablet/mobile). Root layout reads the non-sensitive tenglish-locale cookie (allowlisted vi/en/es/ja, invalid -> vi) and server-renders html lang, UI copy and metadata in that locale; raw-HTML e2e checks per locale and no hydration errors. localStorage-only or differing choices are applied after hydration and copied into the cookie (Path=/, 1 year, SameSite=Lax, Secure on HTTPS). An earlier full run failed 6 tests that change locale via localStorage+reload; fixed in code by letting a differing stored choice re-sync the cookie. Trade-off: /guest is now request-rendered."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {

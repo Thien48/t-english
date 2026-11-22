@@ -1,5 +1,10 @@
 # Session handoff
 
+## 2026-11-22 — LOCALE-002 completed and committed
+
+- Locale cookie read on the server; html lang and first paint match. Evidence in feature_list. SEO-001 also committed (fbc2f96).
+- Next ready work: CONTENT-002 (needs a user decision). Still waiting for the user: JPN-003/JPN-004 reviews, IPA-009 V2/V3, LISTENING-008 V2, UI-010 V2/V3, ONBOARD-001 V2, WRITING-001 V2, COURSE-006 V2, VOCAB-011 V2, ARCH-007 V3. Pre-existing .gitignore change left uncommitted. Not pushed.
+
 ## 2026-11-22 — SEO-001 completed
 
 - Guest pages now have localized title/description/canonical; /robots.txt and /sitemap.xml exist. Evidence in feature_list. Committed after verify.mjs --frontend passed.

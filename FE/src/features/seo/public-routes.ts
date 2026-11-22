@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
 import { availableSections } from "@/features/home/navigation";
 import { courseCopy } from "@/i18n/courses";
+import { DEFAULT_LOCALE } from "@/i18n/locale-cookie";
 import { messages, type Locale } from "@/i18n/messages";
 import { seoCopy } from "@/i18n/seo";
-
-/**
- * The server always renders the Vietnamese interface first (the chosen locale is restored in the browser).
- * Metadata follows the same default until LOCALE-002 makes the locale known on the server.
- */
-export const defaultMetadataLocale: Locale = "vi";
 
 const FALLBACK_ORIGIN = "http://localhost:3000";
 
@@ -47,12 +42,13 @@ function sectionCopy(slug: string, locale: Locale): { title: string; description
   return { title: t[section.labelKey], description: t[section.descriptionKey] };
 }
 
-export function guestHomeMetadata(locale: Locale = defaultMetadataLocale): Metadata {
+/** Pages pass the locale from the locale cookie; without one the server renders the default (Vietnamese) interface. */
+export function guestHomeMetadata(locale: Locale = DEFAULT_LOCALE): Metadata {
   return { title: seoCopy[locale].guestTitle, description: seoCopy[locale].guestDescription, alternates: { canonical: "/guest" } };
 }
 
 /** Localized title/description for a guest section; gated or unknown sections are kept out of search results. */
-export function guestSectionMetadata(slug: string, locale: Locale = defaultMetadataLocale): Metadata {
+export function guestSectionMetadata(slug: string, locale: Locale = DEFAULT_LOCALE): Metadata {
   const copy = isPublicGuestSection(slug) ? sectionCopy(slug, locale) : null;
   if (!copy) {
     const gated = sectionCopy(slug, locale);

@@ -1,4 +1,10 @@
 # Progress
+
+## 2026-11-22 — LOCALE-002 completed (server-rendered interface locale)
+
+- Cookie tenglish-locale (non-sensitive, allowlisted) is read in the root layout: html lang, first paint and guest metadata match the chosen locale. New src/i18n/locale-cookie.ts and server-locale.ts.
+- localStorage stays in sync: a stored choice that differs (no cookie yet or another tab) is applied after hydration and rewrites the cookie. First full run failed 6 specs that switch locale via localStorage+reload; fixed in code.
+- PASS node harness/verify.mjs --frontend (434 units, e2e 930 passed, 195 skipped, 0 failed). /guest is now request-rendered.
 ## 2026-11-22 — SEO-001 completed (guest metadata, sitemap, robots)
 
 - New FE/src/features/seo/public-routes.ts and src/i18n/seo.ts; robots.ts and sitemap.ts in src/app; generateMetadata on guest pages; root title template "%s · Tiny Steps" and metadataBase from APP_PUBLIC_ORIGIN.
