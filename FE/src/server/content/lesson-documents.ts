@@ -1,0 +1,82 @@
+// CONTENT-004: turns the static four-skill catalogs into versionable lesson documents for the lessons table (V20).
+// Pure data code, no database access and no secrets, so the offline import command and unit tests can load it.
+// Keys must stay equal to the PROGRESS-005 allowlist (src/server/progress/lesson-activity-keys.json).
+import { readingLessons } from "@/features/reading/catalog";
+import { toeicReadingLessons } from "@/features/reading/toeic-lessons";
+import { ieltsReadingLessons } from "@/features/reading/ielts-lessons";
+import { listeningLessons } from "@/features/listening/catalog";
+import { toeicListeningSets } from "@/features/listening/toeic-listening";
+import { gapFillExercises } from "@/features/listening/gap-fill";
+import { dictationSentences } from "@/features/listening/dictation";
+import { extraListeningQuestions } from "@/features/listening/extra-questions";
+import { speakingTopics } from "@/features/speaking/catalog";
+import { writingLessons } from "@/features/writing/lessons";
+import { contentHash } from "./canonical";
+
+export type LessonSection = "reading" | "listening" | "speaking" | "writing";
+export type ResumeSchema = { schemaVersion: 1; stepKeys: string[]; itemCount?: number };
+
+/** One lesson as stored in `lessons`: `body` keeps the catalog shape with EN/VI/ES text inline. */
+export type LessonDocument = {
+  key: string;
+  section: LessonSection;
+  cefr: string;
+  format: string;
+  bodySchemaVersion: 1;
+  body: Record<string, unknown>;
+  resumeSchema: ResumeSchema;
+  /** SHA-256 of the canonical JSON of everything above except the key; stored as body_sha256. */
+  sha256: string;
+};
+
+type Draft = Omit<LessonDocument, "sha256">;
+
+/** The hash covers every stored document field, so any content change produces a new version. */
+export function documentHash(document: Pick<LessonDocument, "section" | "cefr" | "format" | "bodySchemaVersion" | "body" | "resumeSchema">) {
+  const { section, cefr, format, bodySchemaVersion, body, resumeSchema } = document;
+  return contentHash({ section, cefr, format, bodySchemaVersion, body, resumeSchema });
+}
+
+const finish = (draft: Draft): LessonDocument => ({ ...draft, sha256: documentHash(draft) });
+
+// Resume positions are not written for these lessons yet (CONTENT-007 decides); the schema keeps that option open and
+// is accepted by the existing progress services ({schemaVersion, stepKeys, itemCount}).
+export function collectLessonDocuments(): LessonDocument[] {
+  const documents: Draft[] = [];
+  for (const lesson of [...readingLessons, ...toeicReadingLessons, ...ieltsReadingLessons]) {
+    documents.push({
+      key: `reading:${lesson.id}`, section: "reading", cefr: lesson.level, format: lesson.format ?? "story", bodySchemaVersion: 1,
+      body: { lesson }, resumeSchema: { schemaVersion: 1, stepKeys: ["read", "questions"], itemCount: lesson.questions.length },
+    });
+  }
+  for (const lesson of listeningLessons) {
+    const gaps = gapFillExercises[lesson.id] ?? [], dictation = dictationSentences[lesson.id] ?? [];
+    const extraQuestions = extraListeningQuestions[lesson.id] ?? [];
+    documents.push({
+      key: `listening:${lesson.id}`, section: "listening", cefr: lesson.level, format: "recorded", bodySchemaVersion: 1,
+      body: { lesson, gaps, dictation, extraQuestions },
+      resumeSchema: { schemaVersion: 1, stepKeys: ["listen", "questions", "practice"], itemCount: lesson.questions.length + extraQuestions.length },
+    });
+  }
+  for (const set of toeicListeningSets) {
+    const items = set.part === 2 ? set.items.length : set.questions.length;
+    documents.push({
+      key: `listening:${set.id}`, section: "listening", cefr: set.level, format: `toeic-part${set.part}`, bodySchemaVersion: 1,
+      body: { set }, resumeSchema: { schemaVersion: 1, stepKeys: ["listen", "questions"], itemCount: items },
+    });
+  }
+  for (const topic of speakingTopics) {
+    documents.push({
+      key: `speaking:${topic.id}`, section: "speaking", cefr: topic.level, format: "topic", bodySchemaVersion: 1,
+      body: { topic }, resumeSchema: { schemaVersion: 1, stepKeys: ["prepare", "record"] },
+    });
+  }
+  for (const lesson of writingLessons) {
+    documents.push({
+      key: `writing:${lesson.id}`, section: "writing", cefr: lesson.level, format: "practice", bodySchemaVersion: 1,
+      body: { lesson }, resumeSchema: { schemaVersion: 1, stepKeys: ["tasks"], itemCount: lesson.tasks.length },
+    });
+  }
+  // Catalog arrays are frozen in some modules; a JSON round trip gives plain, detached data with no undefined fields.
+  return documents.map(document => finish(JSON.parse(JSON.stringify(document)) as Draft));
+}

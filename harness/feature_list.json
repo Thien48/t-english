@@ -8170,7 +8170,7 @@
       "name": "Lesson content import command",
       "description": "Offline command that validates the static four-skill catalogs and publishes them into the database. Mode: STANDARD. Decision: docs/decisions/0006-content-002-lesson-content-source.md.",
       "priority": "P2",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "CONTENT-003"
       ],
@@ -8201,7 +8201,20 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "CONTENT-004-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-23T14:38:56Z",
+          "revision": "5dd06dd20fc252d90779e4a5d4beff4ea02d87b7",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b663f399e305aaf08a015ab613cf714d950508f1672ca832aecdd1bdd8ad5b3a",
+          "cwd": ".",
+          "scope": "FE/scripts/import-lessons.mjs, FE/src/server/content/canonical.ts, FE/src/server/content/document-schemas.ts, FE/src/server/content/import-lessons.ts, FE/src/server/content/import-plan.ts, FE/src/server/content/lesson-documents.ts, FE/tests/server/content-import.test.ts, FE/tests/unit/content-import.test.ts, FE/tests/unit/ipa-lab.test.tsx, FE/tests/unit/japanese-minna-ui.test.tsx, docs/verification.md, harness/course-authoring.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE: node scripts/import-lessons.mjs --check; npm.cmd run lint; npm.cmd run typecheck; npm.cmd test (twice); root: node harness/verify.mjs --server-integration --allow-test-migrations (PowerShell, D:)",
+          "summary": "Import --check: 28 documents valid, keys equal to the PROGRESS-005 allowlist, validateCourse clean. Unit content-import 11/11 (documents, section schemas, canonical hash, planner new/changed/restored/archived/unchanged, refusal on tamper/draft/legacy collision, no web-app importer). Disposable PostgreSQL 17 content-import suite on upgraded and fresh databases: idempotent re-run, read-only dry run writes nothing, changed lesson -> v2 with v1 archived and untouched, removal archives and re-adding restores as a newer version, SQL-edited row refuses the import with no writes, concurrent imports serialized, CLI defaults to dry run and never prints the URL. Whole runner: Next server 179/179 twice, Next-mode browser 5/5, Spring on PostgreSQL 35/0. Full FE units 447/447 twice, lint and typecheck clean. Failures found and fixed: dry run used SELECT FOR UPDATE in a READ ONLY transaction (caught by the PostgreSQL suite); three heavy existing UI tests (ipa-lab x2, japanese-minna-ui) hit the 5 s default under parallel load once a 75th file was added (2.1-2.4 s alone), so they get an explicit 15 s timeout."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": []
     },

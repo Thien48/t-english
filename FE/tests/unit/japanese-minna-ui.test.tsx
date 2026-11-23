@@ -25,7 +25,7 @@ it('filters vocabulary, reveals conjugations and masks meanings until revealed',
   expect(screen.getByRole('heading', { name: 'Chào hỏi', level: 2 })).toBeVisible();
   await user.type(screen.getByRole('searchbox', { name: 'Tìm từ' }), 'zzzz');
   expect(screen.getByText('Không tìm thấy từ phù hợp.')).toBeVisible();
-});
+}, 15_000); // Heavy UI flow; the default 5 s is too tight when the suite runs files in parallel.
 
 it('shows only the chosen grammar form with its conjugation table', async () => {
   const user = userEvent.setup();

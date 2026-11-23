@@ -48,7 +48,7 @@ describe("authenticated IPA course", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
     vi.unstubAllGlobals();
-  });
+  }, 15_000); // Heavy UI flow (about 2 s alone); the default 5 s is too tight when the suite runs files in parallel.
 
   it("shows distinct start/end mouth positions for diphthongs", async () => {
     const user = userEvent.setup();
@@ -169,7 +169,7 @@ describe("authenticated IPA course", () => {
     expect(screen.getByText("6/10 đúng")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Quay lại Phát âm IPA" }));
     expect(screen.getByRole("tab", { name: /Fricatives/ })).toHaveAttribute("aria-selected", "true");
-  });
+  }, 15_000); // Heavy UI flow (about 2.4 s alone); see the Guide test above.
 
   it("starts each lesson-card quiz with only that sound as the target", async () => {
     const user = userEvent.setup();

@@ -1,0 +1,84 @@
+// CONTENT-004: shape of each section's lesson document body, version 1. The import validates every document with
+// these before it touches the database; the content API (CONTENT-005) will reuse them on read.
+import { z } from "zod";
+import type { LessonDocument } from "./lesson-documents";
+
+const text = z.string().trim().min(1);
+const localized = z.strictObject({ en: text, vi: text, es: text });
+const id = z.string().regex(/^[a-z0-9-]{1,80}$/);
+const index = z.number().int().nonnegative();
+const seconds = z.number().finite().nonnegative();
+
+const readingLesson = z.strictObject({
+  id, level: z.enum(["A1", "A2", "B1", "B2", "C1"]), title: text,
+  format: z.enum(["story", "toeic", "ielts"]).optional(),
+  textType: z.enum(["email", "notice", "advertisement", "article", "essay"]).optional(),
+  heading: z.array(text).optional(),
+  paragraphs: z.array(text).min(1),
+  translation: localized,
+  vocabulary: z.array(z.strictObject({ word: text, meaning: localized })),
+  questions: z.array(z.strictObject({ id: text, prompt: text, options: z.array(text).min(2), correctIndex: index, explanation: localized })).min(1),
+}).refine(lesson => lesson.questions.every(question => question.correctIndex < question.options.length), "correctIndex is out of range");
+
+const cue = z.strictObject({ text, start: seconds, end: seconds });
+const listeningWord = z.strictObject({ word: text, ipa: text, meaning: localized, clip: text, start: seconds, end: seconds, reference: text });
+const listeningQuestion = z.strictObject({
+  id: text, prompt: text, options: z.tuple([text, text, text]), correctIndex: z.number().int().min(0).max(2), evidence: text, explanation: localized,
+});
+const recordedListening = z.strictObject({
+  lesson: z.strictObject({
+    id, level: z.enum(["A2", "B1"]), title: text, script: text, vocabulary: z.array(listeningWord), support: localized,
+    audio: z.strictObject({ src: text, duration: seconds, reader: text, source: text, rights: text, cues: z.array(cue), transcript: z.array(cue) }),
+    questions: z.array(listeningQuestion).min(1),
+  }),
+  gaps: z.array(z.strictObject({ id: text, clip: text, sentence: text, answer: text, acceptedAnswers: z.array(text).optional() })),
+  dictation: z.array(text),
+  extraQuestions: z.array(listeningQuestion),
+});
+
+const toeicQuestion = z.strictObject({ id: text, prompt: text, options: z.tuple([text, text, text, text]), correctIndex: z.number().int().min(0).max(3), explanation: localized });
+const segment = z.strictObject({ text, speaker: z.enum(["man", "woman", "narrator"]).optional() });
+const toeicListening = z.strictObject({
+  set: z.union([
+    z.strictObject({
+      id, level: z.enum(["B1", "B2"]), title: text, part: z.literal(2),
+      items: z.array(z.strictObject({ id: text, prompt: text, responses: z.tuple([text, text, text]), correctIndex: z.number().int().min(0).max(2), explanation: localized })).min(1),
+    }),
+    z.strictObject({ id, level: z.enum(["B1", "B2"]), title: text, part: z.union([z.literal(3), z.literal(4)]), lines: z.array(segment).min(1), questions: z.array(toeicQuestion).min(1) }),
+  ]),
+});
+
+const speaking = z.strictObject({
+  topic: z.strictObject({ id, level: z.enum(["A1", "A2"]), title: text, prompt: text, guidance: z.array(localized).min(1), sample: text }),
+});
+
+const accepted = z.array(text).min(1);
+const writing = z.strictObject({
+  lesson: z.strictObject({
+    id, level: z.enum(["A0", "A1", "A2", "B1"]), title: localized, focus: localized,
+    tasks: z.array(z.discriminatedUnion("kind", [
+      z.strictObject({ id: text, kind: z.literal("order"), words: z.array(text).min(2), meaning: z.strictObject({ vi: text, es: text }), accepted }),
+      z.strictObject({ id: text, kind: z.literal("translate"), source: text, gloss: z.strictObject({ es: text }), accepted }),
+      z.strictObject({ id: text, kind: z.literal("dictation"), accepted }),
+    ])).min(1),
+  }),
+});
+
+export const MAX_DOCUMENT_BYTES = 256 * 1024;
+
+export function documentIssues(document: LessonDocument): string[] {
+  const issues: string[] = [];
+  const [section, lessonId] = document.key.split(":");
+  if (section !== document.section || !/^[a-z0-9-]{1,80}$/.test(lessonId ?? "") || document.key.length > 96) issues.push("key must be <section>:<id> with [a-z0-9-], at most 96 characters");
+  if (!["A0", "A1", "A2", "B1", "B2", "C1", "C2"].includes(document.cefr)) issues.push(`unknown CEFR level ${document.cefr}`);
+  if (!/^[a-z0-9-]{1,24}$/.test(document.format)) issues.push("format must be [a-z0-9-], at most 24 characters");
+  const bytes = Buffer.byteLength(JSON.stringify(document.body));
+  if (bytes > MAX_DOCUMENT_BYTES) issues.push(`body is ${bytes} bytes; the limit is ${MAX_DOCUMENT_BYTES}`);
+  const schema = document.section === "reading" ? z.strictObject({ lesson: readingLesson })
+    : document.section === "speaking" ? speaking
+      : document.section === "writing" ? writing
+        : document.format === "recorded" ? recordedListening : toeicListening;
+  const parsed = schema.safeParse(document.body);
+  if (!parsed.success) for (const issue of parsed.error.issues.slice(0, 5)) issues.push(`${issue.path.join(".") || "body"}: ${issue.message}`);
+  return issues;
+}

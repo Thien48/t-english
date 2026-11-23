@@ -1318,3 +1318,9 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
   - Docs updated.
 - PASS: harness self-tests 17/0; `--frontend` (units 436/436, e2e 930/0, 195 skipped by design); `--server-integration` (Next 172/172, browser 5/5, Spring on PostgreSQL 35/0).
 - ARCH-007 is blocked for the observation window: day 1 is 2026-11-23, earliest retirement 2026-11-30. Not committed.
+
+## 2026-11-23 — CONTENT-004 completed
+
+- The offline lesson import is `FE/scripts/import-lessons.mjs`. It has three modes: `--check`, the default dry run, and `--apply`. It publishes the 28 four-skill lessons as versioned documents into `lessons`. A changed lesson gets a new version, and nothing is edited in place.
+- PASS: units 447/447, lint, typecheck, and the PostgreSQL runner (Next 179/179, browser 5/5, Spring 35/0).
+- Fixed along the way: the dry run used FOR UPDATE inside a read-only transaction. Also, three heavy existing UI tests now have a 15 s timeout.

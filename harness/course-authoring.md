@@ -87,6 +87,25 @@ body: { kind: "speaking-task", prompt: "…", prepSeconds: 45, responseSeconds: 
 | `asset-rights` / `asset-alt` | Incomplete rights or missing image alt text | Complete the record |
 | `review-record` / `unreviewed-published` | Reviewed item without reviewer and date, or published content with drafts | Review first |
 
+## Publishing four-skill lessons to the database (CONTENT-004)
+
+The Reading, Listening, Speaking and Writing catalogs are the authoring source. The database copy in `lessons` (V20, [ADR 0006](../docs/decisions/0006-content-002-lesson-content-source.md)) is written only by the import command, from `FE`:
+
+| Command | Effect |
+| --- | --- |
+| `node scripts/import-lessons.mjs --check` | Validates every document (section schema, EN/VI/ES text, 256 KiB limit, keys equal to the PROGRESS-005 allowlist) and `validateCourse(englishCourse)`. No database. |
+| `node scripts/import-lessons.mjs` | Dry run (the default). Reads `DATABASE_URL` in a read-only transaction and prints new / changed / restored / archived / unchanged keys. Writes nothing. |
+| `node scripts/import-lessons.mjs --apply` | Publishes in one transaction under an advisory lock. |
+
+What `--apply` does:
+- A new lesson is published as version 1.
+- A changed lesson becomes version n+1, and the old version is archived with its body untouched.
+- A lesson removed from the catalogs is archived. Its key stays reserved, and adding it back publishes a newer version.
+
+Any source error, unexpected DRAFT row, legacy key collision, or row whose `body_sha256` no longer matches its content (edited outside the import) refuses the whole run. Then nothing is written.
+
+Never rename a shipped lesson id: progress and streak credits use the key. The command is not part of the web app and never runs at startup. Run it after Flyway, against a migrated database.
+
 ## Evidence in Harness
 
 Content features record:

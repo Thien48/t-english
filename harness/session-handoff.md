@@ -1,5 +1,11 @@
 # Session handoff
 
+## 2026-11-23 — CONTENT-004 completed
+
+- The import command is FE/scripts/import-lessons.mjs (see harness/course-authoring.md). No real database has been imported yet. Running it with --apply against a real database is a deployment step for the user.
+- Next content step: CONTENT-005 (public read API, STRICT). It is blocked on ARCH-007 retirement (earliest 2026-11-30).
+- The user asked next for a grammar search on the site. Scope it as a new tracked feature first.
+
 ## 2026-11-23 — ARCH-007: Next is now the default backend (observation window running)
 
 - Default cutover is done and V1 passed on this tree (evidence in feature_list; plan "Default cutover to Next" in docs/migrations/0014). Rollback is `APP_BACKEND=spring` plus a fresh login.

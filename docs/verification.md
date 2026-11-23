@@ -21,6 +21,7 @@ Run from the repository root unless the table specifies another directory. FE to
 | `npm.cmd run test:e2e` | FE, Windows | Builds/starts a fresh loopback production server and runs Chromium desktop/tablet/mobile tests against synthetic API fixtures |
 | `npm.cmd run typecheck` | FE, Windows | `next typegen && tsc --noEmit --incremental false`; generates Next declarations/types |
 | `npm.cmd run build` | FE, Windows | Production Next build; not a frontend unit, lint, or browser test |
+| `node scripts/import-lessons.mjs --check` | FE | CONTENT-004 source validation of the four-skill lesson documents; no database. The default dry run and `--apply` need `DATABASE_URL` and are deployment steps, not tests. Database behavior is covered by `tests/server/content-import.test.ts` in `--server-integration` |
 | `node harness/verify.mjs --backend --allow-test-migrations` | Root | Only after a separately approved test-migration plan; existing Maven verify with a fixed disposable H2 test environment |
 | `.\mvnw.cmd -B -ntp verify` | BE, Windows | Existing raw Maven command; starts test server and runs Flyway; inspect environment before use |
 | `sh ./mvnw -B -ntp verify` | BE, Linux/macOS | Existing CI command; same migration effects; CI explicitly supplies disposable PostgreSQL settings |
