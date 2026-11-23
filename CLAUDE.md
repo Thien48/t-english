@@ -37,7 +37,7 @@ node harness/verify.mjs --frontend    # harness + all five FE checks (commit/mer
 git diff --check
 ```
 
-Backend (`BE/`): `.\mvnw.cmd spring-boot:run` (needs `docker compose up -d postgres` and `.env`). Backend tests (`mvnw verify`, `-Dtest=<Class> test`) **run Flyway migrations** — only run them under an approved disposable test-DB plan, via `node harness/verify.mjs --backend --allow-test-migrations`. There is no safe single-class shortcut: don't run `-Dtest=...` directly unless that plan is approved and points at a disposable DB.
+Backend: since the ARCH-007 cutover (2026-11-23) Next.js serves all API/auth in-process by default (`APP_BACKEND` unset or `next`; needs `DATABASE_URL`, `AUTH_SECRET_KEY` etc. from `FE/.env.example`). Next does not migrate at startup: run `docker compose --profile migrate run --rm flyway migrate`. `BE/` (Spring) is only the `APP_BACKEND=spring` fallback until retirement, no earlier than 2026-11-30 (see `docs/migrations/0014-arch-007-cutover-readiness.md`): `.\mvnw.cmd spring-boot:run` (needs `docker compose up -d postgres` and `.env`). Backend tests (`mvnw verify`, `-Dtest=<Class> test`) **run Flyway migrations** — only run them under an approved disposable test-DB plan, via `node harness/verify.mjs --backend --allow-test-migrations`. There is no safe single-class shortcut: don't run `-Dtest=...` directly unless that plan is approved and points at a disposable DB.
 
 Verification ladder: single test file while editing → lint + affected unit/e2e before feature handoff → `--frontend` (or approved backend) before commit. Don't run both stacks for an isolated change.
 
@@ -45,7 +45,7 @@ Verification ladder: single test file while editing → lint + affected unit/e2e
 
 **Monorepo:** `FE/` Next.js 16 App Router (React 19, Tailwind 4, TanStack Query, next-themes, Radix Select, Lucide) and `BE/` Spring Boot 4 modular monolith (Java 21, JPA, Flyway, PostgreSQL 17, Spring Security OAuth2 client, JDBC sessions).
 
-**Request path:** `FE/next.config.ts` rewrites `/api/*`, `/oauth2/*`, `/login/oauth2/*`, `/logout` to `BACKEND_URL`, so the browser talks same-origin and Spring owns OIDC login and the session cookie. Next server code reads the verified session via `src/features/auth/server` (`getAdminProfile`); `/home` layout redirects to `/login` when there is no profile. `/guest` is a public route tree with a `GuestProvider` that restricts shared learning components and has no identity.
+**Request path:** `FE/src/proxy.ts` rewrites `/api/*`, `/oauth2/*`, `/login/oauth2/*`, `/logout`, `/actuator/*` to the internal `/next-backend` route handler (server code in `FE/src/server/`), so the browser talks same-origin and Next owns OIDC login and the session cookie. With `APP_BACKEND=spring` the proxy passes through and `FE/next.config.ts` rewrites them to `BACKEND_URL` instead (fallback until retirement). Next server code reads the verified session via `src/features/auth/server` (`getAdminProfile`); `/home` layout redirects to `/login` when there is no profile. `/guest` is a public route tree with a `GuestProvider` that restricts shared learning components and has no identity.
 
 **FE routing:** `src/app/home/[section]/page.tsx` (and the guest equivalent) dispatches a section slug (`english`, `japanese`, `ipa`, `listening`, `reading`, `speaking`, `vocabulary`, `history`, `profile`, …) to a feature component; the slug list comes from `src/features/home/navigation.ts`. Some sections additionally require a profile server-side.
 

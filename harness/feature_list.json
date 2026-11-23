@@ -9540,9 +9540,21 @@
           "scope": "Manual rehearsal on the user's local machine with a local PostgreSQL database and a real Google OAuth test client; performed and reported by the user, not observed by the implementing agent. Tree at HEAD bd0a4f3.",
           "procedure": "Next mode (APP_BACKEND=next) with Google sign-in, admin enrollment, personal data writes, logout, then rollback to Spring (backup, stop Next and worker, delete next_sessions, APP_BACKEND=spring, start Spring, re-login, verify data) following the checklist in docs/migrations/0014-arch-007-cutover-readiness.md.",
           "summary": "The user reported the rehearsal done: Google sign-in worked in Next mode (after adding the redirect URI), admin enrollment was enabled, and the rollback to Spring was completed. The user gave no per-step pass/fail detail, so the individual smoke checks (IPA mark, notebook save, profile update, logout 401, admin page, data written by Spring read back in Next) are not itemised here. Limits: the database was the user's local one, not a separate disposable environment; no deployed environment, HTTPS origin or real ingress was exercised; the AUTH-005 deletion flow was not completed."
+        },
+        {
+          "requirement_id": "ARCH-007-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-23T13:54:22Z",
+          "revision": "54204aa5ce82d97ab2dd3bbd5b36fe65019e1e2c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "f302da3cc6d450f1c5863df8ab54d90dcf835a9560791e1de5bc9e3905eba304",
+          "cwd": ".",
+          "scope": "Default-cutover tree (Next is the default backend; BE/ and BACKEND_URL paths still present): CLAUDE.md, FE/.env.example, FE/AGENTS.md, FE/src/server/backend.ts, FE/src/server/jobs/auth-worker.mjs, FE/tests/e2e/server.mjs, FE/tests/server/worker.test.ts, FE/tests/unit/proxy.test.ts, compose.yaml, docs/architecture.md, docs/authentication.md, docs/migrations/0014-arch-007-cutover-readiness.md, docs/verification.md; sorted path/NUL/bytes/NUL SHA-256. Tree also contains completed CONTENT-002/003 changes. Retirement will change the tree again and needs a fresh V1.",
+          "command": "node --test harness/verify.test.mjs; node harness/verify.mjs --frontend; node harness/verify.mjs --server-integration --allow-test-migrations (PowerShell, D:); git diff --check",
+          "summary": "harness self-tests 17/0. Frontend gate: lint, units 436/436, typecheck, build, e2e 930 passed / 0 failed / 195 skipped by design (viewport-conditional, baseline 185-191). Disposable PostgreSQL 17: V18-V20 upgrade checks, Next server Vitest 172/172 on upgraded and fresh databases, Next-mode logged-in browser 5/5, Spring on PostgreSQL 35/0. New coverage: proxy unset/empty selector -> Next handler, unset without AUTH_SECRET_KEY -> 503 (never Spring); worker active when the selector is unset. compose config validated for default, spring and migrate profiles."
         }
       ],
-      "blocked_reason": "Paused 2026-11-18 at the user's request to start UI-010 (one in_progress feature at a time). Waiting for the user: ARCH-007-V3 final security review and approval of BE/ removal; V1/V2 evidence is preserved. Resume by setting in_progress when UI-010 is no longer in progress.",
+      "blocked_reason": "Default cutover to Next landed 2026-11-23 (day 1 of the observation window; plan in docs/migrations/0014). Retirement no earlier than 2026-11-30, and only if no rollback to Spring was needed, the security review is refreshed for V17-V20 (V3), and the user approves BE/ removal in that session. At retirement: move migrations to FE/db/migration, keep BE/.env.local, remove BACKEND_URL paths and --backend, update docs/CI, re-run V1, record the last BE/ commit.",
       "existing_implementation": [
         {
           "path": "FE/next.config.ts",

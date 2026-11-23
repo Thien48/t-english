@@ -1,4 +1,4 @@
-# ARCH-007 cutover readiness (in progress)
+# ARCH-007 cutover readiness (default switched to Next 2026-11-23; retirement pending)
 
 Status 2026-11-15: the safe, reversible slice of ARCH-007 is done. Nothing here changes the default (`APP_BACKEND` unset means Spring), removes `BE/` or `BACKEND_URL`, deploys, or touches a non-disposable database. The items under "Still required" cannot be completed in one session and need the user.
 
@@ -47,3 +47,41 @@ The authoritative runbook is "Cutover and recovery runbook" in [ARCH-001](0012-a
 ## Worker on platforms without a long-lived process (Vercel)
 
 `node jobs/auth-worker.mjs --once` (from `FE/src/server/jobs/` in the source tree) runs one advisory-locked cleanup pass (expired sessions, OIDC transactions, limiter data, 30-day account purge) and exits; it needs `APP_BACKEND=next` and a **direct** (non-pooler) `DATABASE_URL`, because the lock is session-level. With another worker holding the lock it logs and exits 0; with `APP_BACKEND=spring` it exits immediately. Schedule it every minute to match Spring's cadence, or less often at first (expired sessions are rejected regardless of cleanup; only the account purge and table size depend on it). The scheduler (a cron host or a CI schedule with the database URL stored as a secret) is not part of the repository yet and needs the owner's decision.
+
+## Default cutover to Next (approved and landed 2026-11-23)
+
+Requested by the user on 2026-11-23: move everything to Next now, but keep the seven-stable-day rule before `BE/` is removed. At retirement, migrations move to `FE/db/migration` and `BE/.env.local` stays in place. No production exists yet (OPS-002), so this cutover is a **code-default switch**, not a deployment.
+
+**Changes**
+1. `FE/src/server/backend.ts`: an unset `APP_BACKEND` now means `next`. `spring` stays an explicit opt-in fallback, and an unknown value still fails closed (503). `FE/src/server/jobs/auth-worker.mjs` uses the same default, so the Node worker owns jobs unless `APP_BACKEND=spring`.
+2. Tests:
+   - `tests/unit/proxy.test.ts`: unset → Next rewrite; `spring` → pass-through. An unset value without `AUTH_SECRET_KEY` → 503.
+   - The main e2e server (port 3100, synthetic API fixtures on 3101) sets `APP_BACKEND=spring` explicitly, because those UI specs replace the backend with a fixture server by design. Next-mode behavior stays covered by the 3102 instance and the PostgreSQL browser suite.
+3. `compose.yaml`:
+   - The `be` service moves behind the `spring` profile, so it starts only with `--profile spring`.
+   - `fe` gets `APP_BACKEND: ${APP_BACKEND:-next}`, a `DATABASE_URL` pointing at the compose PostgreSQL, and `FE/.env.local` as an optional env file for the secrets.
+   - Flyway is not run by compose. Schema changes stay a separate, explicit step.
+4. `.env.example`, `FE/AGENTS.md`, `CLAUDE.md`, `docs/authentication.md`, `docs/architecture.md` and `docs/verification.md` now say "Next is the default; Spring is the fallback until retirement". Removing BE/ paths and the `--backend` mode is still part of retirement.
+
+**Unchanged:** `BE/`, the `BACKEND_URL` rewrites, the `--backend` harness mode, the database and the sessions. Rolling back is one setting: `APP_BACKEND=spring` (plus a fresh login).
+
+**Security notes**
+- A deployment without the Next secrets now answers 503 on API/auth paths instead of reaching Spring. It fails closed, never open.
+- Only one backend may run jobs. Whoever runs the Spring fallback must set `APP_BACKEND=spring` for both the web process and the worker.
+
+**Verification (V1 on the final tree):**
+- `node harness/verify.mjs --frontend`: lint, units, typecheck, build, full e2e.
+- `node harness/verify.mjs --server-integration --allow-test-migrations` (disposable PostgreSQL only).
+- `node --test harness/verify.test.mjs` and `git diff --check`.
+
+**Observation window:** day 1 is the date this change lands. Retirement is no earlier than seven days later, and only if:
+- no rollback to Spring was needed;
+- the ARCH-007 security review is refreshed for V17–V20 (V3);
+- the user approves `BE/` removal in that session.
+
+The first and last day are recorded here.
+
+**Status (2026-11-23):** the user approved this plan ("Duyệt") and it is implemented. V1 passed on the cutover tree; evidence is in `harness/feature_list.json`. One addition beyond the list above: compose gained an opt-in `flyway` service (`--profile migrate`, same pinned image as the harness), because Next does not migrate at startup and a fresh compose database would otherwise fail readiness.
+- Observation window: **day 1 = 2026-11-23; earliest retirement = 2026-11-30.**
+- Rollback used: none so far.
+- Not committed.

@@ -1308,3 +1308,13 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 - PASS: backend H2 172/0; PostgreSQL 17 runner (V20 upgrade, Next 172/172, Next-mode browser 5/5, Spring on PostgreSQL 35/0); FE typecheck; units 434/434. The schema catalog was regenerated and contains only V20 objects.
 - The user asked to move everything to Next and delete the Java code, but chose to keep the 7-day stable-observation rule. So the next step is the ARCH-007 cutover (default becomes Next); BE/ is deleted only after 7 stable days. At retirement: migrations go to FE/db/migration and BE/.env.local stays.
 
+## 2026-11-23 — ARCH-007 default cutover to Next
+
+- With the user's approval, an unset `APP_BACKEND` now means Next. Spring is an explicit fallback (`APP_BACKEND=spring`).
+- Changes:
+  - The worker uses the same default.
+  - The main e2e instance pins `spring` because its specs use fixtures.
+  - In compose, `be` runs only with `--profile spring`; `fe` runs Next with the optional `FE/.env.local`; there is a new opt-in `flyway` service (`--profile migrate`).
+  - Docs updated.
+- PASS: harness self-tests 17/0; `--frontend` (units 436/436, e2e 930/0, 195 skipped by design); `--server-integration` (Next 172/172, browser 5/5, Spring on PostgreSQL 35/0).
+- ARCH-007 is blocked for the observation window: day 1 is 2026-11-23, earliest retirement 2026-11-30. Not committed.

@@ -1,5 +1,22 @@
 # Session handoff
 
+## 2026-11-23 — ARCH-007: Next is now the default backend (observation window running)
+
+- Default cutover is done and V1 passed on this tree (evidence in feature_list; plan "Default cutover to Next" in docs/migrations/0014). Rollback is `APP_BACKEND=spring` plus a fresh login.
+- Local use:
+  - Migrate a fresh database with `docker compose --profile migrate run --rm flyway migrate`. Next does not migrate at startup.
+  - Start Spring only with `docker compose --profile spring up` and `APP_BACKEND=spring`.
+- ARCH-007 is blocked until the window ends. Retirement is no earlier than 2026-11-30 and needs all of:
+  - no rollback was needed;
+  - the security review (docs/reviews/arch-007-security.md) is refreshed for V17–V20 (V3);
+  - the user approves BE/ removal in that session.
+
+  Retirement then: move migrations to FE/db/migration, keep BE/.env.local, remove BACKEND_URL paths and the --backend mode, update docs and CI, re-run V1, and record the last commit that contains BE/.
+- Also uncommitted in this tree: CONTENT-002 and CONTENT-003 (both completed). Next content work: CONTENT-004 (import command, STANDARD; depends on CONTENT-003).
+- Run Vitest and the harness runners from PowerShell at D:\. Back up docs/reviews/evidence before full e2e runs (restored this session).
+- A stale container from 2026-11-15 (tenglish-arch002-ed97b7d3d6dd6a86) is still there.
+- Still waiting for the user: JPN-003/JPN-004 reviews, IPA-009 V2/V3, LISTENING-008 V2, UI-010 V2/V3, ONBOARD-001 V2, WRITING-001 V2, COURSE-006 V2, VOCAB-011 V2. The pre-existing .gitignore change is uncommitted.
+
 ## 2026-11-23 — CONTENT-003 completed; ARCH-007 cutover requested
 
 - V20 (lesson document columns) is done and verified. Evidence is in feature_list; plan docs/migrations/0018. Not committed.

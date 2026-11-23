@@ -1,5 +1,5 @@
 // Separate Node worker command (ADR 0005): `node jobs/auth-worker.mjs`. Not timers spawned by request handlers.
-// Active only when APP_BACKEND=next; in Spring mode it idles so exactly one backend owns jobs. Logs counts only.
+// Active when APP_BACKEND is next or unset; with APP_BACKEND=spring it idles so exactly one backend owns jobs. Logs counts only.
 import { pathToFileURL } from "node:url";
 import pg from "pg";
 import { runCleanup } from "./cleanup.mjs";
@@ -54,7 +54,7 @@ export async function runLoop(pool, { intervalMs = DEFAULT_INTERVAL_MS, signal, 
  * @param {readonly string[]} [args]
  */
 export async function main(env = process.env, args = process.argv.slice(2)) {
-  const backend = env.APP_BACKEND?.trim() || "spring";
+  const backend = env.APP_BACKEND?.trim() || "next"; // same default as src/server/backend.ts (ARCH-007 cutover)
   const once = args.includes("--once");
   const controller = new AbortController();
   for (const name of ["SIGINT", "SIGTERM"]) process.on(name, () => controller.abort());

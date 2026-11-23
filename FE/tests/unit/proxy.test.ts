@@ -14,10 +14,18 @@ function call(path: string, backend: string | undefined, init: { key?: string | 
 afterEach(() => vi.unstubAllEnvs());
 
 describe("APP_BACKEND dispatch", () => {
-  it.each([undefined, "spring", " spring "])("passes through to the Spring rewrites when APP_BACKEND is %j (no secret needed)", backend => {
+  it.each(["spring", " spring "])("passes through to the Spring fallback rewrites when APP_BACKEND is %j (no secret needed)", backend => {
     const response = call("/api/v1/me?x=1", backend, { key: null });
     expect(response.headers.get("x-middleware-next")).toBe("1");
     expect(response.headers.get("x-middleware-rewrite")).toBeNull();
+  });
+
+  it.each([undefined, "", " next "])("defaults to the Next handler when APP_BACKEND is %j (ARCH-007 cutover)", backend => {
+    const response = call("/api/v1/me?x=1", backend);
+    expect(new URL(response.headers.get("x-middleware-rewrite")!).pathname).toBe("/next-backend/api/v1/me");
+    expect(response.headers.get("x-middleware-next")).toBeNull();
+    // Without the server secret the default fails closed instead of reaching Spring.
+    expect(call("/api/v1/me", backend, { key: null }).status).toBe(503);
   });
 
   it.each(["/api/v1/me?x=1", "/oauth2/authorization/google", "/login/oauth2/code/google?code=a&state=b", "/logout", "/api/v1/unknown/endpoint"])(
@@ -42,8 +50,9 @@ describe("APP_BACKEND dispatch", () => {
     const marker = call("/api/v1/me", "next").headers.get(MARKER_RESPONSE_HEADER)!;
     const internal = "/next-backend/api/v1/me";
     expect(call(internal, "next", { marker }).headers.get("x-middleware-next")).toBe("1");
+    expect(call(internal, undefined, { marker }).headers.get("x-middleware-next")).toBe("1");
     for (const attempt of [call(internal, "next"), call(internal, "next", { marker: "forged" }), call(internal, "next", { marker: marker.slice(1) + "A" }),
-      call(internal, "spring", { marker }), call(internal, undefined, { marker }), call("/next-backend", "next")]) {
+      call(internal, "spring", { marker }), call(internal, " spring ", { marker }), call("/next-backend", "next")]) {
       expect(attempt.status).toBe(404);
       expect(attempt.headers.get("cache-control")).toBe("no-store");
     }

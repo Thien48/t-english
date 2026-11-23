@@ -12,6 +12,9 @@ const environment = Object.fromEntries(
 );
 Object.assign(environment, {
   NODE_ENV: "production",
+  // The UI specs replace the backend with the synthetic fixture server on 3101, so this instance opts into the Spring
+  // fallback explicitly (ARCH-007 made Next the default). Next-mode routing is covered by the 3102 instance below.
+  APP_BACKEND: "spring",
   NEXT_PUBLIC_API_URL: "http://127.0.0.1:3100",
   NEXT_TELEMETRY_DISABLED: "1",
   // Separate build directory: `npm run dev` keeps using .next on port 3000 while these tests run.

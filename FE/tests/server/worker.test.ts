@@ -100,6 +100,8 @@ it("--once runs one guarded pass and exits; other modes and a held lock do nothi
     await main({ APP_BACKEND: "bogus" }, ["--once"]);
     expect(lines.at(-1)).toBe("auth worker skipped: APP_BACKEND=invalid");
     await expect(main({ APP_BACKEND: "next", DATABASE_URL: "mysql://x" }, ["--once"])).rejects.toThrow("PostgreSQL URL");
+    // ARCH-007 cutover: an unset selector means Next, so the worker is active (and validates its database URL).
+    await expect(main({ DATABASE_URL: "mysql://x" }, ["--once"])).rejects.toThrow("PostgreSQL URL");
   } finally {
     spy.mockRestore();
     // Other test files share this database in parallel: leave no seeded rows behind.
