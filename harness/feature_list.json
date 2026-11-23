@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-22",
+  "updated_at": "2026-11-23",
   "features": [
     {
       "id": "UI-006",
@@ -8044,7 +8044,7 @@
       "name": "Canonical lesson content source decision",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STRICT. Decide whether lesson content stays as static FE catalogs or moves to the database lessons/exercises tables. Architecture decision only.",
       "priority": "P2",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "PROGRESS-005"
       ],
@@ -8070,7 +8070,20 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-23T11:05:18Z",
+          "revision": "54204aa5ce82d97ab2dd3bbd5b36fe65019e1e2c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "882811a9fbfbc605034bb89ee80deb777f23bb0d990e44acac6df5b149014acd",
+          "cwd": ".",
+          "scope": "docs/decisions/0006-content-002-lesson-content-source.md; sorted relative path/NUL/raw bytes/NUL SHA256. Pre-existing .gitignore change not in scope.",
+          "requirement_id": "CONTENT-002-V1",
+          "outcome": "pass",
+          "summary": "User chose Option B (lesson content moves into the database) over the agent-recommended Option A, with sub-decisions: import from files (COURSE-002 validator) as the authoring path, a public read API for guests and learners, four-skill lessons first (word sets and Japanese stay static), and the content API on the Next server only after ARCH-007. Decision record compares authoring, progress linkage, migration cost and guest access; follow-ups CONTENT-003..007 added to the backlog. No product code changed.",
+          "procedure": "User review in the Claude Code session: was shown the decision record and asked to choose A/B/hybrid, then answered four follow-up questions (authoring, guest access, scope, backend) on 2026-11-23."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {
@@ -8078,6 +8091,231 @@
           "observation": "Creates lessons, exercises and vocabulary tables while FE content is static."
         }
       ]
+    },
+    {
+      "id": "CONTENT-003",
+      "name": "DB content schema for four-skill lessons",
+      "description": "Extend the dormant V6 lessons/exercises tables so they can hold COURSE-002 item bodies for Reading, Listening, Speaking and Writing. Mode: STRICT. Decision: docs/decisions/0006-content-002-lesson-content-source.md.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "CONTENT-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-003-AC1",
+          "description": "A migration plan in docs/migrations (impact, rollout, verification, recovery) is approved by the user before any migration file is written."
+        },
+        {
+          "id": "CONTENT-003-AC2",
+          "description": "A new forward-only Flyway migration stores structured lesson/exercise bodies (section, item type, JSON body, EN/VI/ES text) keyed by content key and version; existing V* files are unchanged and Spring ddl-auto validate still passes."
+        },
+        {
+          "id": "CONTENT-003-AC3",
+          "description": "Constraints keep published versions immutable and content keys unique per version; the Next schema catalog is updated."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-003-V1",
+          "description": "Approved migration plan plus backend tests and Next schema checks on a disposable test database only.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-003-AC2",
+            "CONTENT-003-AC3"
+          ]
+        },
+        {
+          "id": "CONTENT-003-V2",
+          "description": "User approval of the migration plan.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "CONTENT-003-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "CONTENT-004",
+      "name": "Lesson content import command",
+      "description": "Offline command that validates the static four-skill catalogs and publishes them into the database. Mode: STANDARD. Decision: docs/decisions/0006-content-002-lesson-content-source.md.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "CONTENT-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-004-AC1",
+          "description": "The command validates every lesson with the COURSE-002 validator and refuses to import on any error."
+        },
+        {
+          "id": "CONTENT-004-AC2",
+          "description": "Import is idempotent: unchanged lessons are skipped, changed lessons get a new published version, published rows are never edited in place."
+        },
+        {
+          "id": "CONTENT-004-AC3",
+          "description": "A dry-run mode prints a report of new/changed/unchanged/archived keys; the command never runs at web startup."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-004-V1",
+          "description": "Unit tests for the import planner plus an integration run against a disposable test database.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-004-AC1",
+            "CONTENT-004-AC2",
+            "CONTENT-004-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "CONTENT-005",
+      "name": "Public content read API (Next)",
+      "description": "Public read API on the Next server for published four-skill lesson content, used by guests and signed-in learners. Mode: STRICT. Decision: docs/decisions/0006-content-002-lesson-content-source.md.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "CONTENT-004",
+        "ARCH-007"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-005-AC1",
+          "description": "GET endpoints under /api/v1 return only published content with locale fallback to English; drafts and archived-only rows are never returned."
+        },
+        {
+          "id": "CONTENT-005-AC2",
+          "description": "Responses carry HTTP caching headers; requests are rate limited; errors are application/problem+json."
+        },
+        {
+          "id": "CONTENT-005-AC3",
+          "description": "A security review confirms no private data, draft content or server-only grading data is exposed."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-005-V1",
+          "description": "Route handler unit and integration tests, including negative cases (draft, unknown key, bad locale, rate limit).",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-005-AC1",
+            "CONTENT-005-AC2"
+          ]
+        },
+        {
+          "id": "CONTENT-005-V2",
+          "description": "Focused security review.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "CONTENT-005-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "CONTENT-006",
+      "name": "Four-skill lessons load from the API",
+      "description": "Reading, Listening, Speaking and Writing screens (home and guest) load lesson content from the content API. Mode: STANDARD. Decision: docs/decisions/0006-content-002-lesson-content-source.md.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "CONTENT-005"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-006-AC1",
+          "description": "Home and guest lesson screens fetch content from the API with loading, error and empty states in EN/VI/ES and light/dark."
+        },
+        {
+          "id": "CONTENT-006-AC2",
+          "description": "The static four-skill catalogs are no longer in the client bundle; they remain only as the import source."
+        },
+        {
+          "id": "CONTENT-006-AC3",
+          "description": "PROGRESS-005 lesson keys and streak credits keep working unchanged."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-006-V1",
+          "description": "Affected FE lint, typecheck, unit tests, production build and browser journeys with content API fixtures; before/after bundle size.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-006-AC1",
+            "CONTENT-006-AC2",
+            "CONTENT-006-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "CONTENT-007",
+      "name": "Link learner progress to DB lessons",
+      "description": "Connect learner progress to the database lessons now that they are canonical. Mode: STRICT. Decision: docs/decisions/0006-content-002-lesson-content-source.md.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "CONTENT-006"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-007-AC1",
+          "description": "Lesson activity credits validate keys against published lessons instead of the generated allowlist."
+        },
+        {
+          "id": "CONTENT-007-AC2",
+          "description": "A user-approved decision states whether learning_progress and exercise_attempts become live (resume, server grading) or are retired, with its own migration plan if schema changes."
+        },
+        {
+          "id": "CONTENT-007-AC3",
+          "description": "User A cannot read or write User B progress (negative tests)."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-007-V1",
+          "description": "Backend/Next integration and negative tests on a disposable test database.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-007-AC1",
+            "CONTENT-007-AC3"
+          ]
+        },
+        {
+          "id": "CONTENT-007-V2",
+          "description": "User approval of the progress decision.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "CONTENT-007-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
     },
     {
       "id": "COURSE-001",

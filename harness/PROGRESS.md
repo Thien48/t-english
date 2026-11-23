@@ -1296,3 +1296,9 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 ## 2026-11-21 — PROGRESS-006 completed
 
 - Daily goal (1-3 activities) on the English home; V19 users.daily_goal; GET/PUT /api/v1/me/daily-goal on Spring and Next. PASS backend 166/0, PostgreSQL runner (Next 172/172), FE gate (420 units, e2e 903/0).
+
+## 2026-11-23 — CONTENT-002 completed
+
+- ADR 0006: lesson content moves into the database (user chose Option B over the agent's recommended Option A). The authoring path is file import, guests use a public read API, the four-skill lessons move first (word sets and Japanese stay static), and the API is built on Next only, after ARCH-007.
+- Follow-ups CONTENT-003..007 added. PASS harness verify. Docs/harness only; no product code.
+

@@ -1,5 +1,11 @@
 # Session handoff
 
+## 2026-11-23 — CONTENT-002 completed (decision only)
+
+- ADR 0006 (docs/decisions/0006-content-002-lesson-content-source.md): lesson content goes into the DB. Authoring stays in files and an import command publishes them. Guests use a public read API. Four-skill lessons move first. The API goes on Next only, after ARCH-007.
+- Next ready work: CONTENT-003 (STRICT, write the migration plan first and get user approval before any migration file). CONTENT-005 waits on ARCH-007 (user V3).
+- Still waiting for the user: JPN-003/JPN-004 reviews, IPA-009 V2/V3, LISTENING-008 V2, UI-010 V2/V3, ONBOARD-001 V2, WRITING-001 V2, COURSE-006 V2, VOCAB-011 V2, ARCH-007 V3. Pre-existing .gitignore change left uncommitted. Nothing committed.
+
 ## 2026-11-22 — LOCALE-002 completed and committed
 
 - Locale cookie read on the server; html lang and first paint match. Evidence in feature_list. SEO-001 also committed (fbc2f96).

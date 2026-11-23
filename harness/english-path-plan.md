@@ -221,7 +221,7 @@ Quyết định cần người dùng:
 - **D3:** Audio kiểu đề thi: chấp nhận giọng trình duyệt có ghi rõ, hay đầu tư thu âm giọng người.
 - **D4:** Biến thể IELTS mặc định (Academic hay General Training).
 - **D5:** Giữ phản hồi AI ở trạng thái blocked (hiện tại) hay duyệt chi phí.
-- **D6:** Nơi lưu nội dung (CONTENT-002), quyết định sau ARCH-007.
+- **D6:** Nơi lưu nội dung (CONTENT-002): đã quyết định 2026-11-23, chuyển bài 4 kỹ năng vào DB (ADR 0006).
 
 ## 8. Quy tắc giao diện: ít cuộn, nút thuận tay, header cố định
 
