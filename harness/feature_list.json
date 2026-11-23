@@ -2142,7 +2142,7 @@
           "observation": "Historical audit observation made on FE/src/features/ipa/components/learning-dashboard.tsx (selection, category filters, examples, multilingual guidance, request states; no runtime/UI verification during audit). That file was retired by NAV-002 on 2026-11-14; the IPA chart now lives in ipa-lab.tsx."
         },
         {
-          "path": "BE/src/main/resources/db/migration/V2__seed_ipa_sounds.sql",
+          "path": "FE/db/migration/V2__seed_ipa_sounds.sql",
           "observation": "Six sample sounds are seeded. Reference pronunciation audio is absent; this is not completion evidence."
         }
       ]
@@ -5251,11 +5251,11 @@
           "observation": "A verified bootstrap administrator receives additive ADMIN and mandatory USER authorities plus the vocabulary compatibility authority, while retaining an exact provider/issuer/subject-backed learner owner ID."
         },
         {
-          "path": "BE/src/main/resources/db/migration/V3__create_admin_account.sql",
+          "path": "FE/db/migration/V3__create_admin_account.sql",
           "observation": "The bootstrap administrator is persisted separately from learner users."
         },
         {
-          "path": "BE/src/main/resources/db/migration/V5__create_users_and_user_identities.sql",
+          "path": "FE/db/migration/V5__create_users_and_user_identities.sql",
           "observation": "Verified learner identities are already keyed by provider, issuer and case-sensitive subject."
         },
         {
@@ -7808,7 +7808,7 @@
       "blocked_reason": null,
       "existing_implementation": [
         {
-          "path": "BE/src/main/resources/db/migration/V13__create_word_notes.sql",
+          "path": "FE/db/migration/V13__create_word_notes.sql",
           "observation": "Personal word notes table owned by user with cascade delete."
         }
       ]
@@ -8087,7 +8087,7 @@
       "blocked_reason": null,
       "existing_implementation": [
         {
-          "path": "BE/src/main/resources/db/migration/V6__create_learning_content_foundations.sql",
+          "path": "FE/db/migration/V6__create_learning_content_foundations.sql",
           "observation": "Creates lessons, exercises and vocabulary tables while FE content is static."
         }
       ]
@@ -8964,7 +8964,7 @@
       "blocked_reason": null,
       "existing_implementation": [
         {
-          "path": "BE/src/main/resources/db/migration/V15__add_word_note_part_of_speech.sql",
+          "path": "FE/db/migration/V15__add_word_note_part_of_speech.sql",
           "observation": "Latest of 15 forward-only Flyway migrations (V1-V15) that the new tool must adopt as baseline."
         },
         {
@@ -9104,7 +9104,7 @@
           "observation": "Changes the authorization request for accounts in the deletion lifecycle."
         },
         {
-          "path": "BE/src/main/resources/db/migration/V5__create_users_and_user_identities.sql",
+          "path": "FE/db/migration/V5__create_users_and_user_identities.sql",
           "observation": "users and user_identities tables (provider/issuer/subject identity)."
         },
         {
@@ -9469,7 +9469,7 @@
       "name": "Cut over to the Next.js backend and retire Spring",
       "description": "Follow-up of ARCH-001. Mode: STRICT. Make Next.js the only backend, remove the Spring proxy, update documentation, harness and CI, and remove BE/ only with explicit user approval in that session.",
       "priority": "P1",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "ARCH-004",
         "ARCH-005",
@@ -9565,9 +9565,33 @@
           "scope": "Default-cutover tree (Next is the default backend; BE/ and BACKEND_URL paths still present): CLAUDE.md, FE/.env.example, FE/AGENTS.md, FE/src/server/backend.ts, FE/src/server/jobs/auth-worker.mjs, FE/tests/e2e/server.mjs, FE/tests/server/worker.test.ts, FE/tests/unit/proxy.test.ts, compose.yaml, docs/architecture.md, docs/authentication.md, docs/migrations/0014-arch-007-cutover-readiness.md, docs/verification.md; sorted path/NUL/bytes/NUL SHA-256. Tree also contains completed CONTENT-002/003 changes. Retirement will change the tree again and needs a fresh V1.",
           "command": "node --test harness/verify.test.mjs; node harness/verify.mjs --frontend; node harness/verify.mjs --server-integration --allow-test-migrations (PowerShell, D:); git diff --check",
           "summary": "harness self-tests 17/0. Frontend gate: lint, units 436/436, typecheck, build, e2e 930 passed / 0 failed / 195 skipped by design (viewport-conditional, baseline 185-191). Disposable PostgreSQL 17: V18-V20 upgrade checks, Next server Vitest 172/172 on upgraded and fresh databases, Next-mode logged-in browser 5/5, Spring on PostgreSQL 35/0. New coverage: proxy unset/empty selector -> Next handler, unset without AUTH_SECRET_KEY -> 503 (never Spring); worker active when the selector is unset. compose config validated for default, spring and migrate profiles."
+        },
+        {
+          "requirement_id": "ARCH-007-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-23T15:52:48Z",
+          "revision": "b71acb483901f25c3935900ca0ca8a6a8500a9a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "13428b45d3408fa61773cf0919da30d9a73c5237913afa4cf573e056208fcc97",
+          "cwd": ".",
+          "scope": "Spring retirement on top of b71acb4: 243 changed paths (BE/ deleted, migrations moved to FE/db/migration with unchanged bytes, BACKEND_URL/rewrite/Spring pass-through removed, loopback-only e2e profile fixture, harness/compose/CI/docs updated, V20 constraint tests ported to FE/tests/server); sorted path + NUL + bytes + NUL SHA-256 (deleted files hashed as <deleted>). Pre-existing .gitignore change, harness/feature_list.json and the VOCAB-012 plan excluded. docs/api-contracts.md wording was updated during the run (docs only).",
+          "command": "node harness/verify.mjs --frontend; node harness/verify.mjs --server-integration --allow-test-migrations; node --test harness/verify.test.mjs; git diff --check",
+          "summary": "PASS after BE/ removal. Frontend gate: harness validation, lint, units 457/457 (77 files), typecheck, build, e2e 937 passed / 0 failed / 209 skipped by design (21.9m, desktop/tablet/mobile). Disposable PostgreSQL 17 from FE/db/migration: manifest match, V15 history kept, V16-V20 upgrade checks, 23 server files / 185 tests on the upgraded and on a fresh database (including the ported V20 lesson-document constraints), Next-mode logged-in browser flows 5/5. Harness self-tests 17/0, git diff --check clean. Not run: GitHub CI server-integration job (first run happens on push), real Google sign-in."
+        },
+        {
+          "requirement_id": "ARCH-007-V3",
+          "outcome": "pass",
+          "checked_at": "2026-11-23T15:52:48Z",
+          "revision": "b71acb483901f25c3935900ca0ca8a6a8500a9a5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "13428b45d3408fa61773cf0919da30d9a73c5237913afa4cf573e056208fcc97",
+          "cwd": ".",
+          "scope": "Spring retirement on top of b71acb4: 243 changed paths (BE/ deleted, migrations moved to FE/db/migration with unchanged bytes, BACKEND_URL/rewrite/Spring pass-through removed, loopback-only e2e profile fixture, harness/compose/CI/docs updated, V20 constraint tests ported to FE/tests/server); sorted path + NUL + bytes + NUL SHA-256 (deleted files hashed as <deleted>). Pre-existing .gitignore change, harness/feature_list.json and the VOCAB-012 plan excluded. docs/api-contracts.md wording was updated during the run (docs only).",
+          "procedure": "Retirement security review appended to docs/reviews/arch-007-security.md (local) plus explicit user approval of BE/ removal",
+          "summary": "PASS. The user deleted BE/ and confirmed on 2026-11-23: \"Tôi cố ý xóa: gỡ Spring luôn\", which also waives the remaining seven-day Spring observation window of AC2. Review: no Spring path remains (APP_BACKEND other than unset/next answers 503, rewrites and BACKEND_URL removed); the replacement e2e profile fixture is off unless TENGLISH_E2E_FIXTURES=1 and accepts only a plain http://127.0.0.1:<port> origin (unit-tested); migrations keep their bytes and manifest hashes; the rollback point is commit b71acb4. Residual: Spring session tables remain in the schema until ARCH-008 (STRICT migration)."
         }
       ],
-      "blocked_reason": "Default cutover to Next landed 2026-11-23 (day 1 of the observation window; plan in docs/migrations/0014). Retirement no earlier than 2026-11-30, and only if no rollback to Spring was needed, the security review is refreshed for V17-V20 (V3), and the user approves BE/ removal in that session. At retirement: move migrations to FE/db/migration, keep BE/.env.local, remove BACKEND_URL paths and --backend, update docs/CI, re-run V1, record the last BE/ commit.",
+      "blocked_reason": null,
       "existing_implementation": [
         {
           "path": "FE/next.config.ts",
@@ -9580,6 +9604,50 @@
         {
           "path": "harness/verify.mjs",
           "observation": "REQUIRED_FILES includes BE/AGENTS.md; --backend mode runs Maven with H2."
+        }
+      ]
+    },
+    {
+      "id": "ARCH-008",
+      "name": "Drop the retired Spring session tables",
+      "description": "Follow-up of ARCH-007 retirement. Mode: STRICT (migration). spring_session and spring_session_attributes are unused since Spring was retired and may hold old serialized sessions with profile data; remove them with an approved forward migration.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "ARCH-007"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "ARCH-008-AC1",
+          "description": "An approved migration plan deletes the rows and drops spring_session and spring_session_attributes; history files stay unchanged; the schema catalog, manifest and database design are updated."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "ARCH-008-V1",
+          "description": "Disposable PostgreSQL upgrade check and the full server-integration runner.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "ARCH-008-AC1"
+          ]
+        },
+        {
+          "id": "ARCH-008-V2",
+          "description": "User approval of the migration plan.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "ARCH-008-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/db/migration/V4__create_admin_sessions.sql",
+          "observation": "Spring session tables from the Spring era."
         }
       ]
     },

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { addDays, isReviewRating, localDate, nextReview, previewIntervals, type ReviewState } from "@/server/vocabulary/review-schedule";
 
-// Same table of cases as BE/src/test/java/com/tenglish/vocabulary/notes/ReviewScheduleTests.java (VOCAB-008).
+// Same table of cases the retired Spring ReviewScheduleTests used (VOCAB-008; Spring removed by ARCH-007).
 const state = (repetitions: number, intervalDays: number, easePermille: number, lapses = 0): ReviewState => ({ repetitions, intervalDays, easePermille, lapses });
 const START = state(0, 0, 2500);
 

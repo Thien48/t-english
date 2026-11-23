@@ -85,3 +85,26 @@ The first and last day are recorded here.
 - Observation window: **day 1 = 2026-11-23; earliest retirement = 2026-11-30.**
 - Rollback used: none so far.
 - Not committed.
+
+## Retirement (2026-11-23)
+
+The user deleted `BE/` from the working tree and then confirmed: "Tôi cố ý xóa: gỡ Spring luôn". With that, the seven-day observation window was **waived by the user**, and retirement was done in the same session. Rollback point: **b71acb4**, the last commit that contains `BE/`. It can be restored with `git checkout b71acb4 -- BE`. `BE/.env.local` was untracked and is gone; the user keeps their own copy.
+
+**What changed**
+- Flyway history: V1–V20 restored from git into `FE/db/migration`, byte-for-byte (manifest hashes verified). Compose's `flyway` service and the runner now read that directory.
+- Spring paths removed:
+  - the `BACKEND_URL` rewrites in `next.config.ts`;
+  - the proxy pass-through: `APP_BACKEND` other than unset/`next` now answers 503;
+  - the Spring branches of the Server Component readers;
+  - the worker's `spring` idle mode;
+  - the e2e Spring recorder (port 3103);
+  - the compose `be` service;
+  - `BACKEND_URL` / `NEXT_PUBLIC_API_URL` in the Dockerfile and `.env.example`.
+- The UI e2e suite's server-rendered profile comes from the loopback-only test hook `FE/src/server/e2e-fixture.ts`.
+- Harness: `--backend` mode removed (it now errors and points to `--server-integration`). The Spring phase of `server-tests.mjs` is removed. `BE/AGENTS.md` is no longer required. Backlog observations that point at Spring sources are accepted as history only if they exist at b71acb4.
+- The V20 constraint tests were ported to `FE/tests/server/lesson-document-schema.test.ts`.
+- CI: the Maven job was replaced by a `server-integration` job.
+- Docs: `AGENTS.md`, `FE/AGENTS.md`, `CLAUDE.md`, architecture, authentication, database design, security guidelines, verification, and `FE/tests/README.md`.
+- Security review: "Retirement review" in `docs/reviews/arch-007-security.md`.
+
+**Follow-up:** the `spring_session*` tables are unused and may hold old serialized sessions. Drop them through a separately approved migration (ARCH-008).

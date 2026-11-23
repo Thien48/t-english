@@ -1,20 +1,20 @@
 import "server-only";
 import { cookies } from "next/headers";
-import { appBackend } from "@/server/backend";
+import { e2eFixtureOrigin } from "@/server/e2e-fixture";
 import type { AdminProfile } from "./types";
-
-const backend = (process.env.BACKEND_URL ?? "http://localhost:8080").replace(/\/$/, "");
 
 export async function getAdminProfile(): Promise<AdminProfile | null> {
   const cookieStore = await cookies();
-  if (appBackend() === "next") {
-    // Lazy import keeps Spring mode from loading Next-owned configuration. Verified session, no Spring call.
+  const fixture = e2eFixtureOrigin();
+  if (!fixture) {
+    // Verified session read in-process from PostgreSQL.
     const { readProfileFromCookie } = await import("@/server/profile-reader");
     return (await readProfileFromCookie(cookieStore.toString())) as AdminProfile | null;
   }
+  // Browser-test fixture only (see src/server/e2e-fixture.ts).
   let response: Response;
   try {
-    response = await fetch(`${backend}/api/v1/me`, {
+    response = await fetch(`${fixture}/api/v1/me`, {
       headers: { Accept: "application/json", Cookie: cookieStore.toString() },
       cache: "no-store",
       redirect: "manual",
@@ -33,7 +33,7 @@ export async function getOptionalAdminProfile(): Promise<AdminProfile | null> {
   try {
     return await getAdminProfile();
   } catch {
-    // Public entry routes stay usable while the backend is starting or unavailable.
+    // Public entry routes stay usable while the database is starting or unavailable.
     return null;
   }
 }

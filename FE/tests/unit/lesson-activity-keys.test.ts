@@ -9,7 +9,7 @@ import { toeicListeningSets } from "@/features/listening/toeic-listening";
 import { speakingTopics } from "@/features/speaking/catalog";
 import { writingLessons } from "@/features/writing/lessons";
 
-// PROGRESS-005: the server accepts streak credit only for these static lesson keys. Both backends read a generated copy;
+// PROGRESS-005: the server accepts streak credit only for these static lesson keys. The Next server reads a generated copy;
 // this test keeps the copies equal to the catalogs. Regenerate with UPDATE_LESSON_KEYS=1 npm test -- lesson-activity-keys.
 const expected = [
   ...[...readingLessons, ...toeicReadingLessons, ...ieltsReadingLessons].map(lesson => `reading:${lesson.id}`),
@@ -17,7 +17,7 @@ const expected = [
   ...speakingTopics.map(topic => `speaking:${topic.id}`),
   ...writingLessons.map(lesson => `writing:${lesson.id}`),
 ];
-const copies = [resolve(__dirname, "../../src/server/progress/lesson-activity-keys.json"), resolve(__dirname, "../../../BE/src/main/resources/lesson-activity-keys.json")];
+const copies = [resolve(__dirname, "../../src/server/progress/lesson-activity-keys.json")];
 
 it("lesson keys are unique, well formed and match the server allowlists", () => {
   const sorted = [...new Set(expected)].sort();

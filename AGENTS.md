@@ -15,7 +15,7 @@
 
 ## Scope and safety
 
-- Preserve the `FE/` Next.js App Router and `BE/` Spring Boot modular monolith. Read the applicable nested `AGENTS.md` before editing either application.
+- Preserve the `FE/` Next.js App Router application; it is also the whole backend (`FE/src/server/`, Flyway history in `FE/db/migration`). The `BE/` Spring Boot service was retired by ARCH-007 (last commit with `BE/`: b71acb4). Read `FE/AGENTS.md` before editing.
 - Inspect Git status and relevant source first. Preserve existing changes. Do not commit, push, deploy, reset, or perform destructive operations without explicit authorization.
 - Work on one tracked feature at a time. Product authorization does not silently include prerequisites, migrations, or unrelated refactoring. Harness/documentation work does not authorize product changes.
 - Prefer one small feature per session; finish material work with `$session-handoff`, then start a fresh session for the next feature.
@@ -37,11 +37,11 @@ When the client exposes reasoning control, use low effort for FAST, normal effor
 - Do not read `README.md`, lockfiles, generated output, or dependency trees by default. Inspect lockfiles only for dependency/version work; exclude `node_modules/`, `.next/`, `target/`, `coverage/`, `playwright-report/`, and `test-results/` from searches.
 - Locate files with `rg`/`rg --files`, then read only the relevant sections. Do not reopen unchanged files, and summarize long command output instead of copying it into chat or evidence.
 - Use MCP tools only when repository/local evidence is insufficient. Do not use subagents unless the user or an applicable instruction explicitly requests delegation.
-- Prefer repository Playwright CLI tests; use Playwright MCP only for visual or interactive debugging that tests cannot establish. Use Context7 only for narrow, version-dependent Next.js 16, Spring Boot 4, or Tailwind 4 questions unresolved by repository evidence.
+- Prefer repository Playwright CLI tests; use Playwright MCP only for visual or interactive debugging that tests cannot establish. Use Context7 only for narrow, version-dependent Next.js 16 or Tailwind 4 questions unresolved by repository evidence.
 
 ## Security and verification
 
-- Spring owns OIDC authentication and application sessions. Use trusted framework verification; never custom JWT verification, browser-stored sensitive tokens, or secrets in `NEXT_PUBLIC_*`, committed files, logs, or evidence.
+- The Next server (`FE/src/server/auth`) owns OIDC authentication and application sessions. Use trusted framework verification; never custom JWT verification, browser-stored sensitive tokens, or secrets in `NEXT_PUBLIC_*`, committed files, logs, or evidence.
 - Resolve users from verified security context. Scope personal data to that user, identify external accounts by provider + validated issuer + subject, and test User A against User B. Never merge accounts by email alone.
 - Cookie authentication requires CSRF, session rotation, secure production cookies, bounded expiry, and server-side invalidation. Client guards and CORS are not authorization.
 - Tests use disposable local/CI databases and controlled providers. Never use production data or require live Google credentials for ordinary tests.

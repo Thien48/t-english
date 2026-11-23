@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // Internal target of proxy.ts in APP_BACKEND=next mode. Direct requests are rejected by proxy.ts, and this
-// handler refuses to serve unless Next mode is selected, so Spring mode never touches Next-owned state.
+// handler also refuses to serve when the backend selector is invalid.
 async function dispatch(request: Request, segments: readonly string[]): Promise<Response> {
   try {
     if (appBackend() !== "next") return problemResponse(problem(404, "Not Found"));

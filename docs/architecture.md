@@ -35,8 +35,8 @@ The gateway, authentication, and private reads in this diagram are approved desi
 
 - Keep a modular monolith: controllers -> services -> repositories, with DTOs at the HTTP boundary. Add modules only with approved features; keep identity/session logic separate from learning logic.
 - Keep HTTP transport in `FE/src/lib`, feature calls/types under `FE/src/features`, and shared locale/theme providers in their current locations. Prefer Server Components where useful; retain client boundaries for browser interaction.
-- **ARCH-007 cutover (2026-11-23):** Next.js now serves all API, auth and private SSR in-process by default (ADR 0005). Spring below is the explicit `APP_BACKEND=spring` fallback until retirement (no earlier than 2026-11-30; [plan](migrations/0014-arch-007-cutover-readiness.md)). The rest of this section describes the fallback path.
-- Spring owns identity and sessions in the fallback; Next.js consumes verified session information. See [ADR 0001](decisions/0001-authentication-ownership.md) and [authentication](authentication.md).
+- **ARCH-007 (2026-11-23): Spring is retired.** Next.js serves all API, auth and private SSR in-process (ADR 0005); `BE/` was removed with the user's approval (last commit containing it: b71acb4) and the Flyway history moved byte-for-byte to `FE/db/migration` ([plan](migrations/0014-arch-007-cutover-readiness.md)). The Spring-era descriptions in this document are historical.
+- The Next server owns identity and sessions; Server Components read the verified session in-process. See [ADR 0001](decisions/0001-authentication-ownership.md) and [authentication](authentication.md).
 - Preserve `/api/v1` contracts. New personal APIs derive ownership from the security context. [API contracts](api-contracts.md) separates present routes from proposed routes.
 - Use Flyway and PostgreSQL constraints for new persistence. Existing V1/V2 remain unchanged. [Database design](database-design.md) is a logical design, not executable migration material.
 

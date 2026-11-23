@@ -38,7 +38,7 @@ function publicOrigin(value: string, production: boolean, allowLoopbackHttp = fa
   return url.origin;
 }
 
-/** Strict, fail-fast configuration. Only called in Next mode, so Spring mode never requires these secrets. */
+/** Strict, fail-fast configuration, read when the Next backend first serves a request. */
 export function authConfig(env: Environment = process.env): AuthConfig {
   const production = env.NODE_ENV === "production";
   const origin = publicOrigin(env.APP_PUBLIC_ORIGIN?.trim() || "http://localhost:3000", production, env.AUTH_ALLOW_LOOPBACK_HTTP === "true");

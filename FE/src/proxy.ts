@@ -21,15 +21,14 @@ function hasMarker(request: NextRequest): boolean {
   return timingSafeEqual(Buffer.from(supplied), Buffer.from(expected));
 }
 
-// Runtime backend dispatch. Spring mode passes through to the existing next.config.ts rewrites (unchanged).
-// Next mode rewrites the same public paths to the internal handler; no path ever falls back to Spring.
+// Backend dispatch: the public API/auth paths are rewritten to the internal Next handler. Spring is retired (ARCH-007),
+// so there is no pass-through mode; an invalid APP_BACKEND value or a missing server secret answers 503.
 // The rewritten URL is routed through this proxy again, so the internal prefix is only let through with the marker.
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   let mode;
   try { mode = appBackend(); } catch { return problem(503, "Service Unavailable"); }
   if (isInternalPath(pathname)) return mode === "next" && hasMarker(request) ? NextResponse.next() : problem(404, "Not Found");
-  if (mode === "spring") return NextResponse.next();
   const marker = dispatchMarker();
   if (!marker) return problem(503, "Service Unavailable");
   const headers = new Headers(request.headers);

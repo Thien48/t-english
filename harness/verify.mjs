@@ -14,8 +14,7 @@ const PROJECT_SKILLS = [...CORE_SKILLS, "tenglish-ui-rules", "responsive-ui-ux"]
 // their upstream format rather than applying our deliberately minimal core schema.
 const SKILLS = [...PROJECT_SKILLS, "design-taste-frontend", "vercel-react-best-practices", "web-design-guidelines"];
 const DOCS = ["architecture", "product-requirements", "api-contracts", "authentication", "database-design", "security-guidelines", "verification"].map(name => `docs/${name}.md`);
-const REQUIRED_FILES = ["AGENTS.md", "FE/AGENTS.md", "BE/AGENTS.md", ...DOCS, "docs/decisions/0001-authentication-ownership.md", "harness/feature_list.json", "harness/feature-context.mjs", "harness/PROGRESS.md", "harness/session-handoff.md", "harness/verify.test.mjs", ...SKILLS.map(name => `.agents/skills/${name}/SKILL.md`)];
-const H2_URL = "jdbc:h2:mem:tenglish;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE";
+const REQUIRED_FILES = ["AGENTS.md", "FE/AGENTS.md", ...DOCS, "docs/decisions/0001-authentication-ownership.md", "harness/feature_list.json", "harness/feature-context.mjs", "harness/PROGRESS.md", "harness/session-handoff.md", "harness/verify.test.mjs", ...SKILLS.map(name => `.agents/skills/${name}/SKILL.md`)];
 const nonempty = value => typeof value === "string" && value.trim().length > 0;
 const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const localPath = value => nonempty(value) && !isAbsolute(value) && !/^[A-Za-z]:|\\/.test(value) && !value.split("/").includes("..");
@@ -143,7 +142,7 @@ export function validateRepository(root = ROOT) {
     if (!existsSync(resolve(root, path)) || !readFileSync(resolve(root, path), "utf8").trim()) errors.push(`Missing/empty required file: ${path}`);
   }
   if (errors.length) return errors;
-  for (const scope of ["FE", "BE"]) {
+  for (const scope of ["FE"]) {
     const instructionBytes = readFileSync(resolve(root, "AGENTS.md")).length + readFileSync(resolve(root, scope, "AGENTS.md")).length;
     if (instructionBytes > 32768) errors.push(`${scope}: root plus scoped instructions exceed the default 32 KiB discovery budget`);
   }
@@ -174,7 +173,12 @@ export function validateRepository(root = ROOT) {
     }
   }
   for (const f of Array.isArray(backlog?.features) ? backlog.features : []) {
-    for (const observation of Array.isArray(f?.existing_implementation) ? f.existing_implementation : []) if (localPath(observation?.path) && !existsSync(resolve(root, observation.path))) errors.push(`Missing observation source: ${observation.path}`);
+    for (const observation of Array.isArray(f?.existing_implementation) ? f.existing_implementation : []) {
+      if (!localPath(observation?.path) || existsSync(resolve(root, observation.path))) continue;
+      // Spring sources removed by ARCH-007 stay valid history only if they exist in the last commit that contained BE/.
+      if (observation.path.startsWith("BE/") && retiredBackendFiles(root).has(observation.path)) continue;
+      errors.push(`Missing observation source: ${observation.path}`);
+    }
   }
   try {
     const pkg = JSON.parse(readFileSync(resolve(root, "FE/package.json"), "utf8"));
@@ -182,26 +186,36 @@ export function validateRepository(root = ROOT) {
     for (const name of ["lint", "test", "test:e2e", "typecheck", "build"]) if (!nonempty(pkg.scripts?.[name])) errors.push(`Documented FE script is missing: ${name}`);
     for (const kind of ["dependencies", "devDependencies"]) for (const [name, value] of Object.entries(pkg[kind] ?? {})) if (lock.packages?.[""]?.[kind]?.[name] !== value) errors.push(`Manifest/lockfile mismatch: ${name}`);
   } catch (error) { errors.push(`Cannot inspect frontend commands/lockfile: ${error.message}`); }
-  for (const file of ["BE/pom.xml", "BE/mvnw", "BE/mvnw.cmd", "BE/src/test/resources/application-test.yml"]) if (!existsSync(resolve(root, file))) errors.push(`Missing documented backend input: ${file}`);
+  // Spring was retired by ARCH-007; the Flyway history now lives in FE/db/migration and must match the approved manifest names.
+  try {
+    const manifest = JSON.parse(readFileSync(resolve(root, "harness/migration-manifest.json"), "utf8")).map(entry => entry.name).sort();
+    const files = readdirSync(resolve(root, "FE/db/migration")).filter(name => name.endsWith(".sql")).sort();
+    if (JSON.stringify(files) !== JSON.stringify(manifest)) errors.push("FE/db/migration differs from harness/migration-manifest.json");
+  } catch (error) { errors.push(`Cannot inspect FE/db/migration: ${error.message}`); }
   return errors;
 }
 
-export function parseOptions(args) {
-  const allowed = new Set(["--harness", "--frontend", "--backend", "--server-integration", "--allow-test-migrations", "--help"]);
-  for (const arg of args) if (!allowed.has(arg)) throw new Error(`Unknown option: ${arg}`);
-  if (args.includes("--allow-test-migrations") && !args.includes("--backend") && !args.includes("--server-integration")) throw new Error("--allow-test-migrations requires --backend or --server-integration");
-  if (args.includes("--server-integration") && !args.includes("--allow-test-migrations")) throw new Error("Server integration requires --allow-test-migrations and an approved plan");
-  if (args.includes("--backend") && !args.includes("--allow-test-migrations")) throw new Error("Backend tests run Flyway. Obtain an approved disposable test-migration plan, then explicitly use --backend --allow-test-migrations. Harness setup excludes this execution.");
-  const result = { frontend: args.includes("--frontend"), backend: args.includes("--backend"), help: args.includes("--help") };
-  if (args.includes("--server-integration")) result.serverIntegration = true;
-  return result;
+/** Files of the retired Spring backend at its last commit (ARCH-007). Empty when git history is unavailable. */
+export const RETIRED_BACKEND_COMMIT = "b71acb4";
+let retiredBackendCache;
+function retiredBackendFiles(root) {
+  if (retiredBackendCache) return retiredBackendCache;
+  const result = spawnSync("git", ["ls-tree", "-r", "--name-only", RETIRED_BACKEND_COMMIT, "--", "BE/"], { cwd: root, encoding: "utf8", windowsHide: true });
+  retiredBackendCache = new Set(result.status === 0 ? result.stdout.split(/\r?\n/).filter(Boolean) : []);
+  return retiredBackendCache;
 }
 
-export function backendEnvironment(parent) {
-  if (parent.TEST_DB_URL && parent.TEST_DB_URL !== H2_URL) throw new Error("Refusing inherited TEST_DB_URL; this runner only supports its fixed disposable H2 database. Use the reviewed PostgreSQL CI job for PostgreSQL verification.");
-  // Prevent inherited standard Spring/JVM overrides from redirecting the fixture connection.
-  for (const key of Object.keys(parent)) if (/^(?:SPRING_|JAVA_TOOL_OPTIONS$|JDK_JAVA_OPTIONS$|_JAVA_OPTIONS$|MAVEN_OPTS$|MAVEN_ARGS$)/i.test(key) && parent[key]) throw new Error(`Refusing inherited ${key}; clear external Spring/JVM/Maven overrides for the isolated test run.`);
-  return { ...parent, DB_URL: H2_URL, DB_USERNAME: "sa", DB_PASSWORD: "", TEST_DB_URL: H2_URL, TEST_DB_USERNAME: "sa", TEST_DB_PASSWORD: "", TEST_DB_DRIVER: "org.h2.Driver", SPRING_PROFILES_ACTIVE: "test" };
+export function parseOptions(args) {
+  const allowed = new Set(["--harness", "--frontend", "--server-integration", "--allow-test-migrations", "--help"]);
+  for (const arg of args) {
+    if (arg === "--backend") throw new Error("--backend was removed with Spring (ARCH-007); use --server-integration --allow-test-migrations");
+    if (!allowed.has(arg)) throw new Error(`Unknown option: ${arg}`);
+  }
+  if (args.includes("--allow-test-migrations") && !args.includes("--server-integration")) throw new Error("--allow-test-migrations requires --server-integration");
+  if (args.includes("--server-integration") && !args.includes("--allow-test-migrations")) throw new Error("Server integration requires --allow-test-migrations and an approved plan");
+  const result = { frontend: args.includes("--frontend"), help: args.includes("--help") };
+  if (args.includes("--server-integration")) result.serverIntegration = true;
+  return result;
 }
 
 function run(command, args, cwd, env = process.env) {
@@ -217,7 +231,7 @@ function main(args) {
   let options;
   try { options = parseOptions(args); } catch (error) { console.error(`FAIL ${error.message}`); return 1; }
   if (options.help) {
-    console.log("Usage: node harness/verify.mjs [--harness] [--frontend] [--backend --allow-test-migrations] [--server-integration --allow-test-migrations]\nDefault: read-only harness validation. Frontend runs lint, unit/component tests, typecheck, build, and isolated browser tests (install Chromium separately). Backend runs fixed disposable H2; server-integration creates owned local PostgreSQL17 containers. Approved migration plans are required. No dependency installation or automatic feature-status changes.");
+    console.log("Usage: node harness/verify.mjs [--harness] [--frontend] [--server-integration --allow-test-migrations]\nDefault: read-only harness validation. Frontend runs lint, unit/component tests, typecheck, build, and isolated browser tests (install Chromium separately). Server-integration creates owned local PostgreSQL17 containers and applies FE/db/migration. Approved migration plans are required. No dependency installation or automatic feature-status changes.");
     return 0;
   }
   const errors = validateRepository();
@@ -244,13 +258,6 @@ function main(args) {
       passed = ok && passed;
     }
   } else console.log("SKIPPED frontend lint/unit/typecheck/build/browser: harness-only unless --frontend is selected");
-  if (options.backend) {
-    try {
-      const env = backendEnvironment(process.env);
-      const ok = windows ? run("cmd.exe", ["/d", "/s", "/c", ".\\mvnw.cmd -B -ntp verify"], resolve(ROOT, "BE"), env) : run("sh", ["./mvnw", "-B", "-ntp", "verify"], resolve(ROOT, "BE"), env);
-      passed = ok && passed;
-    } catch (error) { console.error(`FAIL ${error.message}`); passed = false; }
-  } else console.log("SKIPPED backend tests/migrations: not selected; harness setup prohibits migration execution");
   console.log("INFO Browser/security/PostgreSQL/manual verification must be recorded per feature; this runner does not infer those checks passed.");
   return passed ? 0 : 1;
 }

@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-// Next-mode (APP_BACKEND=next) browser suite. Needs the owned disposable PostgreSQL from harness/server-tests.mjs.
+// Logged-in Next backend browser suite. Needs the owned disposable PostgreSQL from harness/server-tests.mjs.
 const origin = "http://127.0.0.1:3104";
 
 export default defineConfig({

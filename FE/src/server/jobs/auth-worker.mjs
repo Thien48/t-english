@@ -1,5 +1,5 @@
 // Separate Node worker command (ADR 0005): `node jobs/auth-worker.mjs`. Not timers spawned by request handlers.
-// Active when APP_BACKEND is next or unset; with APP_BACKEND=spring it idles so exactly one backend owns jobs. Logs counts only.
+// Active when APP_BACKEND is unset or next (the only backend since ARCH-007); any other value idles. Logs counts only.
 import { pathToFileURL } from "node:url";
 import pg from "pg";
 import { runCleanup } from "./cleanup.mjs";
@@ -59,8 +59,8 @@ export async function main(env = process.env, args = process.argv.slice(2)) {
   const controller = new AbortController();
   for (const name of ["SIGINT", "SIGTERM"]) process.on(name, () => controller.abort());
   if (backend !== "next") {
-    if (once) { console.log(`auth worker skipped: APP_BACKEND=${backend === "spring" ? "spring" : "invalid"}`); return; }
-    console.log(`auth worker idle: APP_BACKEND=${backend === "spring" ? "spring" : "invalid"}`);
+    if (once) { console.log("auth worker skipped: APP_BACKEND=invalid"); return; }
+    console.log("auth worker idle: APP_BACKEND=invalid");
     await new Promise(resolve => controller.signal.addEventListener("abort", resolve, { once: true }));
     return;
   }

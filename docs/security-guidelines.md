@@ -8,9 +8,9 @@ Treat browser inputs, path IDs, profile fields, provider metadata, uploaded audi
 
 | Boundary | Required control and evidence |
 | --- | --- |
-| Google -> Spring | Trusted library verification; code/PKCE/state/nonce binding; issuer/audience/signature/expiry checks; callback replay and rejection tests |
+| Google -> Next server | Trusted library verification; code/PKCE/state/nonce binding; issuer/audience/signature/expiry checks; callback replay and rejection tests |
 | Browser -> session | HTTPS production cookie flags, bounded persistence, rotation, logout invalidation, CSRF, exact-origin policy |
-| Next -> Spring | Forward session only to configured backend; validate on server; no arbitrary forwarded identity; no shared personal cache |
+| Server Components -> Next server | Read the verified session in-process; never forward cookies to another service; no arbitrary forwarded identity; no shared personal cache. The e2e profile hook (`FE/src/server/e2e-fixture.ts`) is loopback-only and must never be enabled in a deployment |
 | Service -> personal data | Owner-scoped read/update/delete and nested-object checks; User A versus User B tests; server-owned scores/roles/IDs |
 | Database -> lifecycle | Unique identity, transactional creation, retry/idempotency constraints, revocation/deletion, isolated migration verification |
 

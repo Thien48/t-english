@@ -14,17 +14,20 @@ function call(path: string, backend: string | undefined, init: { key?: string | 
 afterEach(() => vi.unstubAllEnvs());
 
 describe("APP_BACKEND dispatch", () => {
-  it.each(["spring", " spring "])("passes through to the Spring fallback rewrites when APP_BACKEND is %j (no secret needed)", backend => {
-    const response = call("/api/v1/me?x=1", backend, { key: null });
-    expect(response.headers.get("x-middleware-next")).toBe("1");
-    expect(response.headers.get("x-middleware-rewrite")).toBeNull();
+  it.each(["spring", " spring ", "SPRING"])("fails closed for the retired Spring selector %j instead of passing through (ARCH-007)", backend => {
+    for (const path of ["/api/v1/me?x=1", "/oauth2/authorization/google", "/next-backend/api/v1/me"]) {
+      const response = call(path, backend);
+      expect(response.status, path).toBe(503);
+      expect(response.headers.get("x-middleware-next")).toBeNull();
+      expect(response.headers.get("x-middleware-rewrite")).toBeNull();
+    }
   });
 
-  it.each([undefined, "", " next "])("defaults to the Next handler when APP_BACKEND is %j (ARCH-007 cutover)", backend => {
+  it.each([undefined, "", " next "])("serves from the Next handler when APP_BACKEND is %j", backend => {
     const response = call("/api/v1/me?x=1", backend);
     expect(new URL(response.headers.get("x-middleware-rewrite")!).pathname).toBe("/next-backend/api/v1/me");
     expect(response.headers.get("x-middleware-next")).toBeNull();
-    // Without the server secret the default fails closed instead of reaching Spring.
+    // Without the server secret it fails closed.
     expect(call("/api/v1/me", backend, { key: null }).status).toBe(503);
   });
 
@@ -46,13 +49,13 @@ describe("APP_BACKEND dispatch", () => {
     expect(call("/api/v1/me", "next", { key: null }).status).toBe(503);
   });
 
-  it("only lets the internal prefix through with the proxy-issued marker, and only in Next mode", () => {
+  it("only lets the internal prefix through with the proxy-issued marker", () => {
     const marker = call("/api/v1/me", "next").headers.get(MARKER_RESPONSE_HEADER)!;
     const internal = "/next-backend/api/v1/me";
     expect(call(internal, "next", { marker }).headers.get("x-middleware-next")).toBe("1");
     expect(call(internal, undefined, { marker }).headers.get("x-middleware-next")).toBe("1");
     for (const attempt of [call(internal, "next"), call(internal, "next", { marker: "forged" }), call(internal, "next", { marker: marker.slice(1) + "A" }),
-      call(internal, "spring", { marker }), call(internal, " spring ", { marker }), call("/next-backend", "next")]) {
+      call("/next-backend", "next")]) {
       expect(attempt.status).toBe(404);
       expect(attempt.headers.get("cache-control")).toBe("no-store");
     }
@@ -61,7 +64,7 @@ describe("APP_BACKEND dispatch", () => {
     expect(call(internal, "next", { marker: other }).status).toBe(404);
   });
 
-  it("covers exactly the routes that next.config.ts forwards to Spring, plus the internal prefix", () => {
+  it("covers the public API/auth routes plus the internal prefix", () => {
     expect(config.matcher).toEqual(["/api/:path*", "/oauth2/:path*", "/login/oauth2/:path*", "/logout", "/actuator/:path*", "/next-backend/:path*"]);
   });
 });

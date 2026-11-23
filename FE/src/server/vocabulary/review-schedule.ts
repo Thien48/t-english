@@ -1,8 +1,8 @@
 import "server-only";
 
 /**
- * SM-2 style spaced review (VOCAB-008, docs/migrations/0015-vocab-008-word-review-schedule.md). Mirrors
- * BE/src/main/java/com/tenglish/vocabulary/notes/ReviewSchedule.java; both are tested against the same table of cases.
+ * SM-2 style spaced review (VOCAB-008, docs/migrations/0015-vocab-008-word-review-schedule.md). It mirrored the Spring
+ * ReviewSchedule.java until Spring was retired (ARCH-007); tests/unit/review-schedule.test.ts keeps the shared case table.
  * Pure: no I/O. The review queue sends each card's next intervals, so the client never needs a copy of this rule.
  */
 export const reviewRatings = ["again", "hard", "good", "easy"] as const;

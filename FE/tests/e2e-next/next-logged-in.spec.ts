@@ -2,7 +2,7 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import pg from "pg";
 
-// Logged-in browser flows against APP_BACKEND=next on the harness-owned disposable PostgreSQL. The Google leg is covered
+// Logged-in browser flows against the Next backend on the harness-owned disposable PostgreSQL. The Google leg is covered
 // by the handler tests (fake OIDC provider); here a session row is seeded exactly as the callback would create it.
 const database = new pg.Pool({ connectionString: process.env.ARCH_TEST_DATABASE_URL, max: 2 });
 test.afterAll(async () => { await database.end(); });

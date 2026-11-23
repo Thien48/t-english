@@ -1,4 +1,4 @@
-// Browser-test server for APP_BACKEND=next against the harness-owned disposable PostgreSQL (never any other database).
+// Browser-test server for the Next backend against the harness-owned disposable PostgreSQL (never any other database).
 // Started by playwright.next.config.ts; refuses to run without the harness's owned-run variables.
 import { spawn } from "node:child_process";
 import { cpSync } from "node:fs";
@@ -21,8 +21,6 @@ Object.assign(environment, {
   NEXT_DIST_DIR: distDir,
   HOSTNAME: "127.0.0.1",
   PORT: "3104",
-  // Spring is deliberately unreachable: any fallback to it would fail the test instead of being answered.
-  BACKEND_URL: "http://127.0.0.1:1",
 });
 
 let child;

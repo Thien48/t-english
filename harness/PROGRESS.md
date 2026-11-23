@@ -1,5 +1,11 @@
 # Progress
 
+## 2026-11-23 — ARCH-007 completed (Spring BE/ retired)
+
+- The user deleted BE/ and approved retirement ("Tôi cố ý xóa: gỡ Spring luôn"), waiving the rest of the 7-day window. Rollback point: b71acb4 (last commit with BE/).
+- Migrations now live in FE/db/migration (same bytes and manifest). BACKEND_URL, the rewrites and the Spring pass-through are gone; APP_BACKEND other than unset/next answers 503. SSR e2e reads the profile through a loopback-only fixture (TENGLISH_E2E_FIXTURES=1). verify.mjs --backend was removed, CI runs --server-integration instead. The V20 constraint tests were ported to FE/tests/server.
+- PASS --frontend (457 units, e2e 937 passed / 0 failed / 209 skipped) and --server-integration (185/185 twice, Next browser flows 5/5). New backlog item ARCH-008: drop the Spring session tables (STRICT).
+
 ## 2026-11-22 — LOCALE-002 completed (server-rendered interface locale)
 
 - Cookie tenglish-locale (non-sensitive, allowlisted) is read in the root layout: html lang, first paint and guest metadata match the chosen locale. New src/i18n/locale-cookie.ts and server-locale.ts.

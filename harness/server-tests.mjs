@@ -24,7 +24,7 @@ export async function runServerTests() {
   assertLocalDockerEndpoint(contextInfo.Endpoints?.docker?.Host);
   const run=randomBytes(8).toString('hex'), name=`tenglish-arch002-${run}`, database=`test_${run}`, password=randomBytes(24).toString('hex');
   let owned=false;
-  const migration=resolve(root,'BE/src/main/resources/db/migration');
+  const migration=resolve(root,'FE/db/migration'); // moved from BE/ when Spring was retired (ARCH-007); bytes unchanged
   const manifest=JSON.parse(readFileSync(resolve(root,'harness/migration-manifest.json'),'utf8'));
   const actualFiles=readdirSync(migration).filter(file=>file.endsWith('.sql')).sort();
   if(JSON.stringify(actualFiles)!==JSON.stringify(manifest.map(entry=>entry.name).sort()))throw new Error('Migration set differs from approved manifest');
@@ -103,14 +103,7 @@ export async function runServerTests() {
     // Logged-in browser flows with APP_BACKEND=next against the same owned database (ARCH-007).
     command(process.execPath,['node_modules/@playwright/test/cli.js','test','--config','playwright.next.config.ts'],{cwd:resolve(root,'FE'),env,stdio:'inherit'});
     console.log('PASS Next-mode logged-in browser flows');
-    const javaEnv={...env,TEST_DB_URL:`jdbc:postgresql://127.0.0.1:${port.HostPort}/${database}`,TEST_DB_USERNAME:'fixture',TEST_DB_PASSWORD:password,TEST_DB_DRIVER:'org.postgresql.Driver',SPRING_PROFILES_ACTIVE:'test'};
-    delete javaEnv.ARCH_TEST_DATABASE_URL;
-    // CONTENT-003 adds the lesson document schema rules, which H2 alone does not prove.
-    // VOCAB-008 adds the word-notes suites so ownership, review and concurrency also run on PostgreSQL, not only H2.
-    const mavenArgs=['-B','-ntp','-Dtest=AccountPersistenceIntegrationTests,WordNotesIntegrationTests,WordNotesReviewIntegrationTests,ReviewScheduleTests,LessonDocumentSchemaIntegrationTests','test'];
-    if(process.platform==='win32') command('cmd.exe',['/d','/s','/c','.\\mvnw.cmd',...mavenArgs],{cwd:resolve(root,'BE'),env:javaEnv,stdio:'inherit'});
-    else command('sh',['./mvnw',...mavenArgs],{cwd:resolve(root,'BE'),env:javaEnv,stdio:'inherit'});
-    console.log('PASS Spring Flyway/Hibernate compatibility and account persistence');
+    // Spring was retired by ARCH-007 (last commit with BE/: b71acb4), so there is no Spring compatibility phase.
   } finally {
     if(owned) {
       const check=JSON.parse(command('docker',['inspect',name]))[0];

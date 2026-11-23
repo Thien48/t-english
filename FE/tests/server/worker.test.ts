@@ -95,12 +95,13 @@ it("--once runs one guarded pass and exits; other modes and a held lock do nothi
       expect((await pool.query("SELECT count(*)::int AS n FROM next_sessions")).rows[0].n).toBe(2);
       await holder.query("SELECT pg_advisory_unlock($1)", [WORKER_LOCK_KEY]);
     } finally { holder.release(); }
+    // Spring is retired (ARCH-007): a stale "spring" selector is just invalid and does nothing.
     await main({ APP_BACKEND: "spring", DATABASE_URL: url.toString() }, ["--once"]);
-    expect(lines.at(-1)).toBe("auth worker skipped: APP_BACKEND=spring");
+    expect(lines.at(-1)).toBe("auth worker skipped: APP_BACKEND=invalid");
     await main({ APP_BACKEND: "bogus" }, ["--once"]);
     expect(lines.at(-1)).toBe("auth worker skipped: APP_BACKEND=invalid");
     await expect(main({ APP_BACKEND: "next", DATABASE_URL: "mysql://x" }, ["--once"])).rejects.toThrow("PostgreSQL URL");
-    // ARCH-007 cutover: an unset selector means Next, so the worker is active (and validates its database URL).
+    // An unset selector means Next, so the worker is active (and validates its database URL).
     await expect(main({ DATABASE_URL: "mysql://x" }, ["--once"])).rejects.toThrow("PostgreSQL URL");
   } finally {
     spy.mockRestore();

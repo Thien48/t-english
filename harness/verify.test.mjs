@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { validateFeatureList, validateSkill, parseOptions, backendEnvironment } from "./verify.mjs";
+import { validateFeatureList, validateSkill, parseOptions } from "./verify.mjs";
 import { selectFeatureContext } from "./feature-context.mjs";
 
 const source = JSON.parse(readFileSync(new URL("./feature_list.json", import.meta.url), "utf8"));
@@ -126,20 +126,13 @@ test("skill names must match folders and descriptions must be usable metadata", 
   assert.notDeepEqual(validateSkill("---\nname: wrong\ndescription: \n---\nBody\n", "example"), []);
   assert.notDeepEqual(validateSkill("---\nname: example\nname: duplicate\ndescription: Review changes.\n---\nBody\n", "example"), []);
 });
-test("default runner selects no applications; backend requires the explicit migration flag", () => {
-  assert.deepEqual(parseOptions([]), {frontend: false, backend: false, help: false});
-  assert.throws(() => parseOptions(["--backend"]), /Flyway/);
-  assert.throws(() => parseOptions(["--allow-test-migrations"]), /requires --backend/);
+test("default runner selects no applications; server integration requires the explicit migration flag", () => {
+  assert.deepEqual(parseOptions([]), {frontend: false, help: false});
+  assert.throws(() => parseOptions(["--server-integration"]), /requires --allow-test-migrations/);
+  assert.throws(() => parseOptions(["--allow-test-migrations"]), /requires --server-integration/);
   assert.throws(() => parseOptions(["--unknown"]), /Unknown option/);
-  assert.equal(parseOptions(["--backend", "--allow-test-migrations"]).backend, true);
+  assert.equal(parseOptions(["--server-integration", "--allow-test-migrations"]).serverIntegration, true);
 });
-test("backend environment refuses external databases and configuration overrides", () => {
-  assert.throws(() => backendEnvironment({TEST_DB_URL: "jdbc:postgresql://remote.example/production"}), /Refusing inherited TEST_DB_URL/);
-  for (const key of ["SPRING_DATASOURCE_URL", "SPRING_CONFIG_LOCATION", "JAVA_TOOL_OPTIONS", "MAVEN_ARGS"]) assert.throws(() => backendEnvironment({[key]: "override"}), /Refusing inherited/);
-  const env = backendEnvironment({DB_URL: "jdbc:postgresql://remote.example/production", DB_PASSWORD: "fixture", PATH: "fixture-path"});
-  assert.match(env.TEST_DB_URL, /^jdbc:h2:mem:/);
-  assert.equal(env.DB_URL, env.TEST_DB_URL);
-  assert.equal(env.DB_PASSWORD, "");
-  assert.equal(env.TEST_DB_DRIVER, "org.h2.Driver");
-  assert.equal(env.PATH, "fixture-path");
+test("the retired Spring backend mode is refused with a pointer to its replacement", () => {
+  assert.throws(() => parseOptions(["--backend", "--allow-test-migrations"]), /removed with Spring.*--server-integration/);
 });

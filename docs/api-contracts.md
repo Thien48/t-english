@@ -1,5 +1,7 @@
 # API contracts
 
+Next.js serves every route below in-process (`FE/src/server`). Spring `BE/` was retired by ARCH-007 on 2026-11-23 (last commit with it: b71acb4); "same as Spring" in the ARCH-004 to ARCH-006 sections records the parity those features kept.
+
 ## Existing routes
 
 | Route | Access | Behavior |
@@ -27,7 +29,7 @@ Paths below are the planned contract. Final DTO details must be reviewed with th
 | Route | Purpose and required behavior |
 | --- | --- |
 | `GET /oauth2/authorization/google` | Start a state-bound, PKCE-protected OIDC redirect; browser navigation, not an AJAX API |
-| `GET /login/oauth2/code/google` | Spring callback; validate one-time authorization context and token claims |
+| `GET /login/oauth2/code/google` | OIDC callback handled by Next (`FE/src/server/auth`); validate one-time authorization context and token claims |
 | `GET /api/v1/auth/csrf` | Same-origin CSRF bootstrap; session-backed token and expected header name; no-store; refresh after login/logout |
 | `GET /api/v1/me` | Authenticated local profile; 401 when no valid app session; no provider tokens |
 | `PATCH /api/v1/me` | Validated allowed profile fields only; language/timezone allowlists; no role/owner/identity changes |
@@ -62,13 +64,13 @@ See [authentication](authentication.md) for redirects/cookies and [verification]
 
 ## Manual IPA completion (IPA-005)
 
-`GET /api/v1/me/ipa-completions` returns `{ "completedSoundKeys": ["i-long", "ng"] }` for the authenticated learner (at most 44 stable keys). `PUT /api/v1/me/ipa-completions/{soundKey}` accepts exactly `{ "completed": true }` or `{ "completed": false }`, requires CSRF and returns 204, including repeated requests. The local owner is derived only from Spring Security. Unsupported keys, missing/null/nonboolean completion and extra fields return 400 problem details; unavailable sessions are rejected. All responses are no-store.
+`GET /api/v1/me/ipa-completions` returns `{ "completedSoundKeys": ["i-long", "ng"] }` for the authenticated learner (at most 44 stable keys). `PUT /api/v1/me/ipa-completions/{soundKey}` accepts exactly `{ "completed": true }` or `{ "completed": false }`, requires CSRF and returns 204, including repeated requests. The local owner is derived only from the verified session. Unsupported keys, missing/null/nonboolean completion and extra fields return 400 problem details; unavailable sessions are rejected. All responses are no-store.
 
 Marking alone determines completion; no quiz result, audio, time gate or score is required or stored. Unmarking removes that owner's row. These flags do not create lesson/exercise history or streak credits. UI reads fresh account state on mount/focus, disables mark controls until state is available, and keeps the prior confirmed state if an update cannot be confirmed. See [the approved V12 plan](migrations/0008-ipa-005-completion-status.md) for the stable keys, lifecycle and verification boundary.
 
 ## Reading word notebook (READING-002, V13)
 
-All routes require an active USER session, derive the owner from Spring Security and return `Cache-Control: no-store`. ADMIN alone is not a learner. POST/DELETE require the existing CSRF token.
+All routes require an active USER session, derive the owner from the verified session and return `Cache-Control: no-store`. ADMIN alone is not a learner. POST/DELETE require the existing CSRF token.
 
 | Route | Contract |
 | --- | --- |

@@ -4,17 +4,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Read first
 
-`AGENTS.md` (root) is the binding working agreement: task modes (FAST / STANDARD / STRICT), security rules, Harness tracking, and context routing. `FE/AGENTS.md` and `BE/AGENTS.md` add per-app rules and must be read before editing that app. This file summarizes; it does not override them.
+`AGENTS.md` (root) is the binding working agreement: task modes (FAST / STANDARD / STRICT), security rules, Harness tracking, and context routing. `FE/AGENTS.md` adds app rules and must be read before editing `FE/`. This file summarizes; it does not override them.
 
 Key non-obvious rules from those files:
 - Never commit, push, deploy, reset, or run migrations without explicit authorization. The working tree is often intentionally dirty — preserve existing changes. Check `git status`/`git diff` on shared files (e.g. `src/i18n/messages.ts`, `src/features/japanese/data/catalog-source.json`) before editing them.
 - One tracked feature at a time. Feature status/criteria/evidence live in `harness/feature_list.json`; load a feature's context with `node harness/feature-context.mjs <FEATURE-ID>` instead of reading the whole backlog.
 - **Next.js 16 has breaking changes vs. training data.** Read the relevant guide in `FE/node_modules/next/dist/docs/` before writing Next code.
-- Do not read `README.md`, lockfiles, or generated dirs (`node_modules/`, `.next/`, `target/`, `playwright-report/`, `test-results/`) by default. The `*.log` files in `FE/` and `BE/` are old check outputs, not source.
+- Do not read `README.md`, lockfiles, or generated dirs (`node_modules/`, `.next/`, `target/`, `playwright-report/`, `test-results/`) by default. The `*.log` files in `FE/` are old check outputs, not source.
 
 ## Commands
 
-On Windows use `npm.cmd` / `npx.cmd` / `.\mvnw.cmd`; on Linux/macOS use `npm` / `npx` / `sh ./mvnw`. Full table: `docs/verification.md`.
+On Windows use `npm.cmd` / `npx.cmd`; on Linux/macOS use `npm` / `npx`. Full table: `docs/verification.md`.
 
 Frontend (run in `FE/`, Node `^22.22.2 || ^24.15.0 || >=26`):
 ```
@@ -34,18 +34,19 @@ Root:
 node harness/verify.mjs               # harness/schema/evidence validation only (no app)
 node --test harness/verify.test.mjs
 node harness/verify.mjs --frontend    # harness + all five FE checks (commit/merge level)
+node harness/verify.mjs --server-integration --allow-test-migrations   # disposable PostgreSQL 17 + Next server tests (approved plan only)
 git diff --check
 ```
 
-Backend: since the ARCH-007 cutover (2026-11-23) Next.js serves all API/auth in-process by default (`APP_BACKEND` unset or `next`; needs `DATABASE_URL`, `AUTH_SECRET_KEY` etc. from `FE/.env.example`). Next does not migrate at startup: run `docker compose --profile migrate run --rm flyway migrate`. `BE/` (Spring) is only the `APP_BACKEND=spring` fallback until retirement, no earlier than 2026-11-30 (see `docs/migrations/0014-arch-007-cutover-readiness.md`): `.\mvnw.cmd spring-boot:run` (needs `docker compose up -d postgres` and `.env`). Backend tests (`mvnw verify`, `-Dtest=<Class> test`) **run Flyway migrations** — only run them under an approved disposable test-DB plan, via `node harness/verify.mjs --backend --allow-test-migrations`. There is no safe single-class shortcut: don't run `-Dtest=...` directly unless that plan is approved and points at a disposable DB.
+Backend: Next.js is the whole backend (`FE/src/server/`, served in-process; Spring `BE/` was retired by ARCH-007 on 2026-11-23, last commit with it b71acb4). It needs `DATABASE_URL`, `AUTH_SECRET_KEY` etc. from `FE/.env.example`. Next does not migrate at startup: run `docker compose --profile migrate run --rm flyway migrate` (migrations in `FE/db/migration`). The server-integration runner **runs Flyway migrations** on owned disposable containers — only run it under an approved test-DB plan.
 
-Verification ladder: single test file while editing → lint + affected unit/e2e before feature handoff → `--frontend` (or approved backend) before commit. Don't run both stacks for an isolated change.
+Verification ladder: single test file while editing → lint + affected unit/e2e before feature handoff → `--frontend` (plus `--server-integration` under an approved plan when server/database code changed) before commit.
 
 ## Architecture
 
-**Monorepo:** `FE/` Next.js 16 App Router (React 19, Tailwind 4, TanStack Query, next-themes, Radix Select, Lucide) and `BE/` Spring Boot 4 modular monolith (Java 21, JPA, Flyway, PostgreSQL 17, Spring Security OAuth2 client, JDBC sessions).
+**App:** `FE/` Next.js 16 App Router (React 19, Tailwind 4, TanStack Query, next-themes, Radix Select, Lucide) that is also the backend: server-only modules in `FE/src/server/` (PostgreSQL 17 via `pg`, `openid-client` OIDC, opaque database sessions, `zod`, `pino`), Flyway history in `FE/db/migration`.
 
-**Request path:** `FE/src/proxy.ts` rewrites `/api/*`, `/oauth2/*`, `/login/oauth2/*`, `/logout`, `/actuator/*` to the internal `/next-backend` route handler (server code in `FE/src/server/`), so the browser talks same-origin and Next owns OIDC login and the session cookie. With `APP_BACKEND=spring` the proxy passes through and `FE/next.config.ts` rewrites them to `BACKEND_URL` instead (fallback until retirement). Next server code reads the verified session via `src/features/auth/server` (`getAdminProfile`); `/home` layout redirects to `/login` when there is no profile. `/guest` is a public route tree with a `GuestProvider` that restricts shared learning components and has no identity.
+**Request path:** `FE/src/proxy.ts` rewrites `/api/*`, `/oauth2/*`, `/login/oauth2/*`, `/logout`, `/actuator/*` to the internal `/next-backend` route handler (server code in `FE/src/server/`), so the browser talks same-origin and Next owns OIDC login and the session cookie. Any `APP_BACKEND` value other than unset/`next` answers 503. Next server code reads the verified session via `src/features/auth/server` (`getAdminProfile`); `/home` layout redirects to `/login` when there is no profile. `/guest` is a public route tree with a `GuestProvider` that restricts shared learning components and has no identity.
 
 **FE routing:** `src/app/home/[section]/page.tsx` (and the guest equivalent) dispatches a section slug (`english`, `japanese`, `ipa`, `listening`, `reading`, `speaking`, `vocabulary`, `history`, `profile`, …) to a feature component; the slug list comes from `src/features/home/navigation.ts`. Some sections additionally require a profile server-side.
 
@@ -57,12 +58,12 @@ Verification ladder: single test file while editing → lint + affected unit/e2e
 - Theme tokens: `src/app/design-tokens.css` and `src/app/card-surfaces.css` (card palette; see `docs/frontend-card-surfaces.md`). Do not create parallel palettes or type scales.
 - Japanese course content is static JSON in `src/features/japanese/data/`, generated/updated by `FE/scripts/*.mjs` (import + example enrichment).
 
-**BE layout:** `com.tenglish.<domain>` (account, admin, content, dictionary, ipa, progress, pronunciation, vocabulary, common, config), each with controller/api → service → repository → domain. Controllers validate DTOs, services own transactions and authorization, repositories scope personal data to the authenticated owner, entities never leave the HTTP boundary. API is versioned under `/api/v1` and errors are `application/problem+json`. Flyway migrations in `BE/src/main/resources/db/migration` are forward-only (never edit existing `V*` files); Hibernate is `ddl-auto: validate`.
+**Server layout:** `FE/src/server/<domain>` (account, auth, dictionary, ipa, owner, progress, pronunciation, vocabulary, content, jobs). Handlers validate requests with `zod`, own transactions and authorization, scope personal data to the session owner, and never expose rows directly. API is versioned under `/api/v1` and errors are `application/problem+json`. Flyway migrations in `FE/db/migration` are forward-only (never edit an applied `V*` file); readiness checks the schema against `FE/src/server/schema-catalog.json`.
 
 **Tests:**
 - FE unit: Vitest + Testing Library in jsdom, `tests/unit/setup.ts` resets state; API origin is `http://api.test` and fetch rejects unless the test stubs it. Use role/name queries, not snapshots.
 - FE e2e: import `test`/`expect` from `tests/e2e/fixtures.ts`; synthetic API fixtures, unexpected requests fail the test, axe checks in light/dark. Conventions: `FE/tests/README.md`.
-- BE: Spring Boot HTTP integration tests, H2 by default; CI uses a disposable PostgreSQL. H2 passing does not prove PostgreSQL constraint/locking behavior.
+- Server: `FE/tests/server` runs on the disposable PostgreSQL 17 runner (`--server-integration`), including User A versus User B, CSRF and constraint tests.
 
 ## UI work
 

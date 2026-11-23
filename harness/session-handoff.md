@@ -1,5 +1,12 @@
 # Session handoff
 
+## 2026-11-23 — ARCH-007 completed; next: UI-012 TOEIC path redesign pilot
+
+- Spring is gone. Next.js is the only backend. Migrate with `docker compose --profile migrate run --rm flyway migrate` (FE/db/migration). Server tests: `node harness/verify.mjs --server-integration --allow-test-migrations` (Docker, from PowerShell at D:\).
+- The GitHub CI server-integration job has not run yet; check it after the push.
+- The user asked for a UI/UX redesign pilot on the TOEIC 650 Path (UI-012, STANDARD, presentation only). VOCAB-012 (learned words + word-sets redesign, plan 0019 approved) is still pending; the plan still mentions the Spring fallback and the H2 suite and must be updated before it starts.
+- ARCH-008 (drop spring_session tables, STRICT) needs its own migration plan.
+
 ## 2026-11-23 — JPN-006 grammar search waiting for the user's V2; next: word-sets redesign
 
 - JPN-006 is blocked only on the user's screenshot review (docs/reviews/evidence/jpn-006/2026-11-23). JPN-004 V1 is recorded; JPN-004 V2 is still open.
