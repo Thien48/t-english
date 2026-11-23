@@ -452,6 +452,30 @@
   {
     "kind": "column",
     "table_name": "lessons",
+    "name": "body",
+    "definition": "jsonb:false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lessons",
+    "name": "body_schema_version",
+    "definition": "smallint:false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lessons",
+    "name": "body_sha256",
+    "definition": "character(64):false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lessons",
+    "name": "cefr",
+    "definition": "character varying(2):false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lessons",
     "name": "content_key",
     "definition": "character varying(120):true:"
   },
@@ -460,6 +484,12 @@
     "table_name": "lessons",
     "name": "created_at",
     "definition": "timestamp with time zone:true:CURRENT_TIMESTAMP"
+  },
+  {
+    "kind": "column",
+    "table_name": "lessons",
+    "name": "format",
+    "definition": "character varying(24):false:"
   },
   {
     "kind": "column",
@@ -476,8 +506,20 @@
   {
     "kind": "column",
     "table_name": "lessons",
+    "name": "published_key",
+    "definition": "character varying(120):false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lessons",
     "name": "resume_schema",
     "definition": "text:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "lessons",
+    "name": "section",
+    "definition": "character varying(16):false:"
   },
   {
     "kind": "column",
@@ -1490,8 +1532,20 @@
   {
     "kind": "constraint",
     "table_name": "lessons",
+    "name": "ck_lessons_cefr",
+    "definition": "CHECK (cefr IS NULL OR (cefr::text = ANY (ARRAY['A0'::character varying, 'A1'::character varying, 'A2'::character varying, 'B1'::character varying, 'B2'::character varying, 'C1'::character varying, 'C2'::character varying]::text[])))"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lessons",
     "name": "ck_lessons_content_key_nonblank",
     "definition": "CHECK (length(TRIM(BOTH FROM content_key)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lessons",
+    "name": "ck_lessons_document_complete",
+    "definition": "CHECK (section IS NULL AND cefr IS NULL AND format IS NULL AND body_schema_version IS NULL AND body IS NULL AND body_sha256 IS NULL OR section IS NOT NULL AND cefr IS NOT NULL AND body_schema_version IS NOT NULL AND body_schema_version > 0 AND body IS NOT NULL AND body_sha256 IS NOT NULL AND char_length(body_sha256) = 64 AND char_length(content_key::text) >= 9 AND char_length(content_key::text) <= 96 AND content_key::text ~~ (section::text || ':%'::text))"
   },
   {
     "kind": "constraint",
@@ -1502,8 +1556,20 @@
   {
     "kind": "constraint",
     "table_name": "lessons",
+    "name": "ck_lessons_published_key",
+    "definition": "CHECK (section IS NULL AND published_key IS NULL OR section IS NOT NULL AND status::text = 'PUBLISHED'::text AND published_key IS NOT NULL AND published_key::text = content_key::text OR section IS NOT NULL AND status::text <> 'PUBLISHED'::text AND published_key IS NULL)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lessons",
     "name": "ck_lessons_resume_schema_nonblank",
     "definition": "CHECK (length(TRIM(BOTH FROM resume_schema)) > 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lessons",
+    "name": "ck_lessons_section",
+    "definition": "CHECK (section IS NULL OR (section::text = ANY (ARRAY['reading'::character varying, 'listening'::character varying, 'speaking'::character varying, 'writing'::character varying]::text[])))"
   },
   {
     "kind": "constraint",
@@ -1528,6 +1594,12 @@
     "table_name": "lessons",
     "name": "uq_lessons_content_version",
     "definition": "UNIQUE (content_key, version)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "lessons",
+    "name": "uq_lessons_published_key",
+    "definition": "UNIQUE (published_key)"
   },
   {
     "kind": "constraint",
@@ -2024,6 +2096,12 @@
   {
     "kind": "index",
     "table_name": "lessons",
+    "name": "ix_lessons_section_status",
+    "definition": "CREATE INDEX ix_lessons_section_status ON public.lessons USING btree (section, status, content_key)"
+  },
+  {
+    "kind": "index",
+    "table_name": "lessons",
     "name": "pk_lessons",
     "definition": "CREATE UNIQUE INDEX pk_lessons ON public.lessons USING btree (id)"
   },
@@ -2032,6 +2110,12 @@
     "table_name": "lessons",
     "name": "uq_lessons_content_version",
     "definition": "CREATE UNIQUE INDEX uq_lessons_content_version ON public.lessons USING btree (content_key, version)"
+  },
+  {
+    "kind": "index",
+    "table_name": "lessons",
+    "name": "uq_lessons_published_key",
+    "definition": "CREATE UNIQUE INDEX uq_lessons_published_key ON public.lessons USING btree (published_key)"
   },
   {
     "kind": "index",

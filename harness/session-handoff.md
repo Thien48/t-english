@@ -1,5 +1,16 @@
 # Session handoff
 
+## 2026-11-23 — CONTENT-003 completed; ARCH-007 cutover requested
+
+- V20 (lesson document columns) is done and verified. Evidence is in feature_list; plan docs/migrations/0018. Not committed.
+- User decisions for ARCH-007 (2026-11-23):
+  - Make Next the default backend now, but keep the rule of 7 stable days before deleting BE/.
+  - At retirement, move Flyway migrations to FE/db/migration and keep BE/.env.local (a local secret file; do not read or delete it).
+  - Next step: resume ARCH-007 (set in_progress), plan the default switch (FE/src/proxy.ts default, .env.example, e2e fixtures that rely on BACKEND_URL, docs), record the cutover start date, then do the separately listed retirement after 7 days with an updated security review (V3).
+- Run FE Vitest and the --server-integration runner from PowerShell at D:\ (a lower-case d: path makes Vitest fail with "failed to find the current suite").
+- A stale container from 2026-11-15 (tenglish-arch002-ed97b7d3d6dd6a86, exited) is still there; it was left as is.
+- Still waiting for the user: JPN-003/JPN-004 reviews, IPA-009 V2/V3, LISTENING-008 V2, UI-010 V2/V3, ONBOARD-001 V2, WRITING-001 V2, COURSE-006 V2, VOCAB-011 V2. The pre-existing .gitignore change is left uncommitted.
+
 ## 2026-11-23 — CONTENT-002 completed (decision only)
 
 - ADR 0006 (docs/decisions/0006-content-002-lesson-content-source.md): lesson content goes into the DB. Authoring stays in files and an import command publishes them. Guests use a public read API. Four-skill lessons move first. The API goes on Next only, after ARCH-007.

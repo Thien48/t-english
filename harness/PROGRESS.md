@@ -1302,3 +1302,9 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 - ADR 0006: lesson content moves into the database (user chose Option B over the agent's recommended Option A). The authoring path is file import, guests use a public read API, the four-skill lessons move first (word sets and Japanese stay static), and the API is built on Next only, after ARCH-007.
 - Follow-ups CONTENT-003..007 added. PASS harness verify. Docs/harness only; no product code.
 
+## 2026-11-23 — CONTENT-003 completed
+
+- V20 adds versioned four-skill lesson document columns to `lessons` (plan docs/migrations/0018, approved). No rows are written. Two NULL/UNKNOWN gaps in the CHECKs were caught by tests and fixed before release.
+- PASS: backend H2 172/0; PostgreSQL 17 runner (V20 upgrade, Next 172/172, Next-mode browser 5/5, Spring on PostgreSQL 35/0); FE typecheck; units 434/434. The schema catalog was regenerated and contains only V20 objects.
+- The user asked to move everything to Next and delete the Java code, but chose to keep the 7-day stable-observation rule. So the next step is the ARCH-007 cutover (default becomes Next); BE/ is deleted only after 7 stable days. At retirement: migrations go to FE/db/migration and BE/.env.local stays.
+

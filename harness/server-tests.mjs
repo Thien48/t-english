@@ -70,6 +70,10 @@ export async function runServerTests() {
     const goal=psql("SELECT (daily_goal IS NULL) || '|' || status FROM users WHERE id='00000000-0000-4000-8000-0000000000a1'");
     if(goal!=='true|active')throw new Error('V19 upgrade changed the existing user: '+goal);
     console.log('PASS V19 upgrade leaves existing users without a daily goal');
+    // CONTENT-003: V20 only adds nullable document columns to the empty lessons table; nothing is backfilled.
+    const lessons=psql("SELECT (SELECT count(*) FROM lessons) || '|' || (SELECT count(*) FROM information_schema.columns WHERE table_name='lessons' AND column_name IN ('section','cefr','format','body_schema_version','body','body_sha256','published_key') AND is_nullable='YES')");
+    if(lessons!=='0|7')throw new Error('V20 upgrade did not add the nullable document columns to an empty lessons table: '+lessons);
+    console.log('PASS V20 upgrade adds lesson document columns without writing rows');
     psql("DELETE FROM users WHERE id='00000000-0000-4000-8000-0000000000a1'");
     if(psql('SELECT count(*) FROM word_notes')!=='0')throw new Error('Deleting the owner did not remove the note and its schedule');
     console.log('PASS V16 to V17 upgrade keeps notes, sets SM-2 defaults and cascades with the owner');
@@ -101,8 +105,9 @@ export async function runServerTests() {
     console.log('PASS Next-mode logged-in browser flows');
     const javaEnv={...env,TEST_DB_URL:`jdbc:postgresql://127.0.0.1:${port.HostPort}/${database}`,TEST_DB_USERNAME:'fixture',TEST_DB_PASSWORD:password,TEST_DB_DRIVER:'org.postgresql.Driver',SPRING_PROFILES_ACTIVE:'test'};
     delete javaEnv.ARCH_TEST_DATABASE_URL;
+    // CONTENT-003 adds the lesson document schema rules, which H2 alone does not prove.
     // VOCAB-008 adds the word-notes suites so ownership, review and concurrency also run on PostgreSQL, not only H2.
-    const mavenArgs=['-B','-ntp','-Dtest=AccountPersistenceIntegrationTests,WordNotesIntegrationTests,WordNotesReviewIntegrationTests,ReviewScheduleTests','test'];
+    const mavenArgs=['-B','-ntp','-Dtest=AccountPersistenceIntegrationTests,WordNotesIntegrationTests,WordNotesReviewIntegrationTests,ReviewScheduleTests,LessonDocumentSchemaIntegrationTests','test'];
     if(process.platform==='win32') command('cmd.exe',['/d','/s','/c','.\\mvnw.cmd',...mavenArgs],{cwd:resolve(root,'BE'),env:javaEnv,stdio:'inherit'});
     else command('sh',['./mvnw',...mavenArgs],{cwd:resolve(root,'BE'),env:javaEnv,stdio:'inherit'});
     console.log('PASS Spring Flyway/Hibernate compatibility and account persistence');
