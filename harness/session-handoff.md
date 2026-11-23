@@ -1,5 +1,10 @@
 # Session handoff
 
+## 2026-11-23 — JPN-006 grammar search waiting for the user's V2; next: word-sets redesign
+
+- JPN-006 is blocked only on the user's screenshot review (docs/reviews/evidence/jpn-006/2026-11-23). JPN-004 V1 is recorded; JPN-004 V2 is still open.
+- The user asked next to restyle the word-sets screen after a supplied mockup. Scope it as a new tracked feature (the mockup's sidebar items such as "Upgrade to Pro" and "Teleprompter" do not exist in the app).
+
 ## 2026-11-23 — CONTENT-004 completed
 
 - The import command is FE/scripts/import-lessons.mjs (see harness/course-authoring.md). No real database has been imported yet. Running it with --apply against a real database is a deployment step for the user.

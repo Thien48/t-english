@@ -9644,9 +9644,92 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "JPN-004-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-23T14:59:10Z",
+          "revision": "3277c55e3922a82d6c594eebd123bb6e5c96d780",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c0bf0fc77b2d4512a1e53a6f46e7d00870719cc91515bd9ac4e078cfef0eceb1",
+          "cwd": ".",
+          "scope": "JPN-004 code at HEAD plus the JPN-006 grammar search changes listed for JPN-006 (fingerprint covers those files only)",
+          "command": "FE (PowerShell, D:): npm.cmd run lint; npm.cmd run typecheck; npm.cmd test; npx.cmd --no-install playwright test tests/e2e/japanese-grammar-search.spec.ts tests/e2e/japanese-minna.spec.ts tests/e2e/japanese.spec.ts tests/e2e/japanese-game.spec.ts tests/e2e/japanese-sheet.spec.ts tests/e2e/preferences-japanese-size.spec.ts tests/e2e/course-selection.spec.ts (production build, desktop/tablet/mobile)",
+          "summary": "JPN-004 Minna vocabulary/grammar/practice/stroke-order pages: japanese-minna-ui unit tests in the 454/454 suite; lint, typecheck and production build pass; Japanese browser journeys (japanese-minna, japanese, japanese-game, japanese-sheet, preferences-japanese-size, course-selection) pass on desktop/tablet/mobile. V2 (user review of screens and the seven new kanji) is still open."
+        }
+      ],
       "existing_implementation": [],
       "blocked_reason": null
+    },
+    {
+      "id": "JPN-006",
+      "name": "Japanese grammar search with JLPT level and type filters",
+      "description": "User-requested 2026-11-23. Mode: STANDARD. Search every Minna grammar pattern from the Japanese grammar page, filtered by JLPT level (N5/N4/N3) and grammar type (the grammar sections). Levels come from the Minna lesson number (1-25 N5, 26-50 N4; a common convention, not an official JLPT list); N4/N3 show an honest empty state until such content exists. English grammar joins when GRAMMAR-001 ships. No dependency on JPN-004 by the user's choice (2026-11-23): the search reads the same grammar data, so a JPN-004 content change flows into it.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-006-AC1",
+          "description": "A search field on the Japanese grammar page (home and guest) finds patterns by Japanese pattern (kana/katakana/full- or half-width, ignoring spaces and 〜), Vietnamese meaning with or without diacritics, examples and lesson number."
+        },
+        {
+          "id": "JPN-006-AC2",
+          "description": "Level filter All/N5/N4/N3 and type filter All/grammar sections are radio groups; results show pattern, meaning, level, lesson, type and examples with audio, a result count, and a way back to the full section view. N4/N3 say that no content exists yet at that level."
+        },
+        {
+          "id": "JPN-006-AC3",
+          "description": "Localized in VI/EN/ES/JA; 44px targets, visible focus, no horizontal overflow at 375/768/1440, light/dark, S/M/L text; no change to grammar content or other Japanese pages."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-006-V1",
+          "description": "Search/filter unit tests, component test, full FE unit suite, lint, typecheck, build and a grammar-search browser journey on desktop/tablet/mobile with axe in light and dark.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-006-AC1",
+            "JPN-006-AC2",
+            "JPN-006-AC3"
+          ]
+        },
+        {
+          "id": "JPN-006-V2",
+          "description": "User review of grammar-search screenshots (phone, tablet, desktop; light/dark).",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "JPN-006-AC2",
+            "JPN-006-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "JPN-006-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-23T14:59:10Z",
+          "revision": "3277c55e3922a82d6c594eebd123bb6e5c96d780",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c0bf0fc77b2d4512a1e53a6f46e7d00870719cc91515bd9ac4e078cfef0eceb1",
+          "cwd": ".",
+          "scope": "FE/src/features/japanese/grammar-search.ts, FE/src/features/japanese/japanese-grammar.tsx, FE/src/features/japanese/japanese-minna.module.css, FE/src/i18n/japanese-minna.ts, FE/tests/e2e/japanese-grammar-search.spec.ts, FE/tests/unit/japanese-grammar-search.test.tsx; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (PowerShell, D:): npm.cmd run lint; npm.cmd run typecheck; npm.cmd test; npx.cmd --no-install playwright test tests/e2e/japanese-grammar-search.spec.ts tests/e2e/japanese-minna.spec.ts tests/e2e/japanese.spec.ts tests/e2e/japanese-game.spec.ts tests/e2e/japanese-sheet.spec.ts tests/e2e/preferences-japanese-size.spec.ts tests/e2e/course-selection.spec.ts (production build, desktop/tablet/mobile)",
+          "summary": "Lint and typecheck clean; units 454/454 incl. japanese-grammar-search 7/7 (level mapping, normalization incl. kana voicing kept, pattern/meaning/example/lesson search, level+type filters, paging, open group, EN copy). Browser: 200 passed / 0 failed / 40 skipped by design across the Japanese and course specs, incl. grammar search at 375/768/1440 in light and dark (axe clean, no overflow, 44px targets, keyboard radio, empty N3 state, clear and open-group focus) and 375 at L text. Visual QA of captures led to 5 results per page (was 10) and a larger results heading. Captures (local, docs/reviews is gitignored): docs/reviews/evidence/jpn-006/2026-11-23."
+        }
+      ],
+      "blocked_reason": "V1 passed; waiting for the user V2 review of docs/reviews/evidence/jpn-006/2026-11-23 (phone/tablet/desktop, light/dark, L text).",
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/japanese/japanese-grammar.tsx",
+          "observation": "Grammar page shows one section at a time; no search."
+        },
+        {
+          "path": "FE/src/features/japanese/japanese-vocabulary.tsx",
+          "observation": "Existing search/filter toolbar pattern to reuse."
+        }
+      ]
     },
     {
       "id": "UI-010",

@@ -1324,3 +1324,8 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 - The offline lesson import is `FE/scripts/import-lessons.mjs`. It has three modes: `--check`, the default dry run, and `--apply`. It publishes the 28 four-skill lessons as versioned documents into `lessons`. A changed lesson gets a new version, and nothing is edited in place.
 - PASS: units 447/447, lint, typecheck, and the PostgreSQL runner (Next 179/179, browser 5/5, Spring 35/0).
 - Fixed along the way: the dry run used FOR UPDATE inside a read-only transaction. Also, three heavy existing UI tests now have a 15 s timeout.
+
+## 2026-11-23 — JPN-006 grammar search (V1 passed, waiting for the user's V2)
+
+- The Japanese grammar page has a search: pattern, meaning (with or without diacritics), example or lesson number. It filters by JLPT level (N5/N4/N3; Minna lessons 1–25 ≈ N5, 26–50 ≈ N4) and by grammar type. Results show 5 at a time, with a link to open the whole group.
+- PASS: units 454/454; e2e 200/0 across the Japanese and course specs. JPN-004 V1 was also recorded. Captures are in docs/reviews/evidence/jpn-006/2026-11-23.
