@@ -11115,6 +11115,65 @@
       ]
     },
     {
+      "id": "VOCAB-012",
+      "name": "Word-set study screen redesign with learned words saved to the account",
+      "description": "User-requested 2026-11-23 with a mockup. Mode: STRICT (new table and API). Plan: docs/migrations/0019-vocab-012-learned-words.md (approved). No dependency on VOCAB-011 by the user's choice; that feature still waits for its V2.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-012-AC1",
+          "description": "V21 adds word_set_learned_words (owner, set, word; cascade with the account); existing V* files unchanged; schema catalog, manifest and database design updated."
+        },
+        {
+          "id": "VOCAB-012-AC2",
+          "description": "Next-only GET/PUT /api/v1/me/word-sets/learned: owner from the session, CSRF on PUT, allowlist of shipped set/word data, idempotent, problem+json errors, User A cannot read or change User B."
+        },
+        {
+          "id": "VOCAB-012-AC3",
+          "description": "Set screen follows the mockup within the app shell: gradient header with level badge, title, word count and level name; progress card with ring; Study list / Statistics tabs; Start learning card; rows with learned checkbox, word, IPA, meaning, audio, text+icon status, expandable definition; 5 per page with pagination and View all. Guests store learned words in the browser."
+        },
+        {
+          "id": "VOCAB-012-AC4",
+          "description": "Localized VI/EN/ES/JA; 44px targets, keyboard and focus, light/dark, S/M/L, no horizontal overflow at 375/768/1440; loading, error (incl. save failure) and empty states."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-012-V1",
+          "description": "Next server tests on disposable PostgreSQL 17 (incl. V20->V21 upgrade, A vs B, cascade), Spring H2 suite, FE lint/typecheck/units, and node harness/verify.mjs --frontend with word-set browser journeys at 375/768/1440 light/dark with axe.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-012-AC1",
+            "VOCAB-012-AC2",
+            "VOCAB-012-AC3",
+            "VOCAB-012-AC4"
+          ]
+        },
+        {
+          "id": "VOCAB-012-V2",
+          "description": "User approval of the migration plan and review of the screenshots; focused security review of the new owner API.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "VOCAB-012-AC2",
+            "VOCAB-012-AC3",
+            "VOCAB-012-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/word-sets/word-sets.tsx",
+          "observation": "Set detail shows modes and a flat word list; progress per set (easy/hard) is browser-only."
+        }
+      ]
+    },
+    {
       "id": "COURSE-006",
       "name": "TOEIC 650 guided study path in the app",
       "description": "User-requested 2026-11-20. Mode: STANDARD. A week-by-week path from beginner to TOEIC 650 (52 weeks, stages 1A-1C and 2T-a to 2T-c from harness/english-path-plan.md) that schedules the content the app already has: word sets (VOCAB-011 code, whose content review is still pending), IPA groups, listening, reading, writing and speaking lessons, plus grammar focus and TOEIC part strategies as guidance. Weeks without dedicated new lessons reuse earlier lessons and say so; full timed mock tests are not in the app yet and are pointed to official practice material. Progress is local to the browser (no new persistence). Does not replace COURSE-001/003/004, which still own authored units and exam-mode tests.",
