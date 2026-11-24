@@ -11348,6 +11348,93 @@
       ],
       "existing_implementation": [],
       "blocked_reason": null
+    },
+    {
+      "id": "JPN-007",
+      "name": "Japanese translator (Japanese <-> Vietnamese) with N5 word forms and a level selector",
+      "description": "User-requested 2026-11-24: a Google-Translate-style tool for the Japanese course. Decisions confirmed by the user: translation through the existing MyMemory provider (no new provider or API key), both directions Japanese <-> Vietnamese with a swap control, a new section (japanese-translate) in the Japanese group that is available on /home and /guest, and a level selector that scopes which words get a conjugation/forms table (only N5 enabled now; N4-N1 shown as unavailable). Mode: STANDARD with a focused security review, because user-typed text is sent to an external service and guests can call the endpoint. Planned while UI-012 is in_progress; start only after UI-012 is completed or paused.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "JPN-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-007-AC1",
+          "description": "A japanese-translate section in the Japanese navigation group on /home and /guest shows a source box and a result box with a Japanese <-> Vietnamese swap control, character limit with a visible counter, an explicit Translate action (no request per keystroke and none during IME composition), copy-to-clipboard and Japanese playback for Japanese text via the existing speech hook."
+        },
+        {
+          "id": "JPN-007-AC2",
+          "description": "A new same-origin endpoint under /api/v1 validates direction and text with zod (bounded length, no empty text), calls only the fixed MyMemory host with langpair ja|vi or vi|ja through the existing provider rules (fixed host, no cookies or identity, no redirects, bounded time and size), applies the existing database rate limiter per session owner or per trusted client IP for guests, returns no-store JSON, and answers problem+json 400/429/503 without logging the text or provider payload."
+        },
+        {
+          "id": "JPN-007-AC3",
+          "description": "When the Japanese input (after trimming polite/plain endings) is a single N5 verb or adjective from src/features/japanese/data/minna-vocabulary.json, a forms table is shown next to the translation: verbs (group 1/2/3 and irregular する/くる/いく) in dictionary, ます, ます negative/past, て, た, ない, なかった, potential, volitional and conditional forms; i/na adjectives in present/past and affirmative/negative. Forms are computed locally from the curated group/kind, show kana and kanji, the Vietnamese meaning and Minna lesson, and are covered by table-driven unit tests including exceptions (いい, いく, する/くる, ある)."
+        },
+        {
+          "id": "JPN-007-AC4",
+          "description": "The level selector (AppSelect) defaults to N5; N4-N1 are present but disabled with an 'available later' label. Words outside the chosen level, multi-word text and Vietnamese input show the translation only with a short note that forms are not available. Translation never depends on the level."
+        },
+        {
+          "id": "JPN-007-AC5",
+          "description": "Loading, provider-unavailable, rate-limited, too-long and empty states; EN/VI/ES/JA copy; light/dark; S/M/L text; 375/768/1440px without horizontal overflow; 44x44 targets; secondary text at least 14px; keyboard and focus order; reduced motion; the provider attribution and a note that typed text is sent to MyMemory are visible."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-007-V1",
+          "description": "Unit tests for the conjugation engine and N5 lookup, request validation and the handler (provider stubbed, 400/429/503, no text in logs), the translator component (swap, IME, limit, states), plus lint, typecheck and build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-007-AC2",
+            "JPN-007-AC3",
+            "JPN-007-AC4",
+            "JPN-007-AC5"
+          ]
+        },
+        {
+          "id": "JPN-007-V2",
+          "description": "Playwright journeys on desktop/tablet/mobile with synthetic API fixtures for /home and /guest: translate both directions, forms table for an N5 verb and adjective, disabled levels, error states, axe light/dark; then node harness/verify.mjs --frontend.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-007-AC1",
+            "JPN-007-AC4",
+            "JPN-007-AC5"
+          ]
+        },
+        {
+          "id": "JPN-007-V3",
+          "description": "Focused security review of the new endpoint: fixed provider host, guest rate limiting, no forwarding of cookies or identity, no logging of typed text, and the privacy note in the UI.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "JPN-007-AC2",
+            "JPN-007-AC5"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "existing_implementation": [
+        {
+          "path": "FE/src/server/dictionary/provider.ts",
+          "observation": "MyMemory translate(text, locale) is fixed to the en|<locale> langpair; the fixed-host, no-redirect, bounded fetch rules can be reused for ja|vi and vi|ja."
+        },
+        {
+          "path": "FE/src/server/dictionary/handlers.ts",
+          "observation": "Dictionary handlers already resolve the client for the rate limiter and the trusted client IP header; terms are limited to Latin letters, so they cannot serve Japanese text."
+        },
+        {
+          "path": "FE/src/features/japanese/data/minna-vocabulary.json",
+          "observation": "138 verbs with group 1/2/3 and 69 adjectives with kind i/na (kana, kanji, Vietnamese meaning, lesson), reviewed Minna lessons 1-25 data."
+        },
+        {
+          "path": "FE/src/components/providers.tsx",
+          "observation": "The English floating dictionary is hidden on /japanese and /japanese-* pages; JPN-007 adds a separate section instead of reusing it."
+        }
+      ],
+      "blocked_reason": null
     }
   ]
 }
