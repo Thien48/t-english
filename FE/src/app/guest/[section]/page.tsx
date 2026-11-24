@@ -4,6 +4,7 @@ import { savedLocale } from "@/i18n/server-locale";
 import { JapaneseCatalog } from "@/features/japanese/japanese-catalog";
 import { JapaneseGrammar } from "@/features/japanese/japanese-grammar";
 import { JapanesePractice } from "@/features/japanese/japanese-practice";
+import { JapaneseTranslate } from "@/features/japanese/japanese-translate";
 import { JapaneseVocabulary } from "@/features/japanese/japanese-vocabulary";
 import { notFound } from "next/navigation";
 import { IpaLab } from "@/features/ipa/components/ipa-lab";
@@ -25,6 +26,7 @@ export default async function GuestSection({ params }: { params: Promise<{ secti
   if (section === "japanese-vocabulary") return <JapaneseVocabulary />;
   if (section === "japanese-grammar") return <JapaneseGrammar />;
   if (section === "japanese-practice") return <JapanesePractice />;
+  if (section === "japanese-translate") return <JapaneseTranslate />;
   switch (section) {
     case "ipa": return <IpaLab />;
     case "reading": return <ReadingPractice />;

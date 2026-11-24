@@ -11446,7 +11446,7 @@
       "name": "Japanese translator (Japanese <-> Vietnamese) with N5 word forms and a level selector",
       "description": "User-requested 2026-11-24: a Google-Translate-style tool for the Japanese course. Decisions confirmed by the user: translation through the existing MyMemory provider (no new provider or API key), both directions Japanese <-> Vietnamese with a swap control, a new section (japanese-translate) in the Japanese group that is available on /home and /guest, and a level selector that scopes which words get a conjugation/forms table (only N5 enabled now; N4-N1 shown as unavailable). Mode: STANDARD with a focused security review, because user-typed text is sent to an external service and guests can call the endpoint. Planned while UI-012 is in_progress; start only after UI-012 is completed or paused.",
       "priority": "P2",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "JPN-001"
       ],
@@ -11507,7 +11507,44 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "JPN-007-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-24T09:18:29Z",
+          "revision": "73e9f0a155bfd87df4084495129018cedf34a8e5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d9b56da6f08379e115767cd1dd7a08420aa2615c924820cc73ecb96c612124e0",
+          "cwd": ".",
+          "scope": "FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/japanese/japanese-forms.ts, FE/src/features/japanese/japanese-translate.module.css, FE/src/features/japanese/japanese-translate.tsx, FE/src/features/japanese/translate-api.ts, FE/src/i18n/japanese-translate.ts, FE/src/i18n/messages.ts, FE/src/server/auth/dispatch.ts, FE/src/server/dictionary/provider.ts, FE/src/server/dictionary/service.ts, FE/src/server/translate/context.ts, FE/src/server/translate/handlers.ts, FE/src/server/translate/service.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-translate.spec.ts, FE/tests/unit/japanese-forms.test.ts, FE/tests/unit/japanese-translate.test.tsx, FE/tests/unit/translate-handler.test.ts, docs/api-contracts.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (PowerShell, D:): npm.cmd test -- tests/unit/japanese-forms.test.ts tests/unit/translate-handler.test.ts tests/unit/japanese-translate.test.tsx; npm.cmd run lint; npm.cmd run typecheck; root: node harness/verify.mjs --frontend",
+          "summary": "japanese-forms 20/20 (group I/II/III, する/くる incl. kanji 来る, いく, ある without potential/volitional, い/な adjectives incl. いい, lookup from any form, homograph ordering, non-N5 levels empty), translate-handler 15/15 (both directions, cache counts against caller, CSRF/origin/cross-site 403, 405, 400 for empty/151 chars/unknown direction/extra fields/non-JSON/oversized/wrong content type with no provider call, 429 caller/daily/lease, 503 quota warning/provider/limiter failure, provider URL fixed host+langpair, no cookies, no redirects, timeout), japanese-translate 9/9 (translate + forms, adjective forms and no-forms note, swap carries translation, Ctrl+Enter blocked during IME, local empty/too-long checks, 429/503/400 messages, N4-N1 disabled). Full --frontend: lint, units 501/501, typecheck, build PASS."
+        },
+        {
+          "requirement_id": "JPN-007-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-24T09:18:29Z",
+          "revision": "73e9f0a155bfd87df4084495129018cedf34a8e5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d9b56da6f08379e115767cd1dd7a08420aa2615c924820cc73ecb96c612124e0",
+          "cwd": ".",
+          "scope": "FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/japanese/japanese-forms.ts, FE/src/features/japanese/japanese-translate.module.css, FE/src/features/japanese/japanese-translate.tsx, FE/src/features/japanese/translate-api.ts, FE/src/i18n/japanese-translate.ts, FE/src/i18n/messages.ts, FE/src/server/auth/dispatch.ts, FE/src/server/dictionary/provider.ts, FE/src/server/dictionary/service.ts, FE/src/server/translate/context.ts, FE/src/server/translate/handlers.ts, FE/src/server/translate/service.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-translate.spec.ts, FE/tests/unit/japanese-forms.test.ts, FE/tests/unit/japanese-translate.test.tsx, FE/tests/unit/translate-handler.test.ts, docs/api-contracts.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE: npx.cmd --no-install playwright test tests/e2e/japanese-translate.spec.ts; root: node harness/verify.mjs --frontend",
+          "summary": "japanese-translate spec 15 passed / 12 skipped by design (viewport matrix on desktop): /guest and /home, 375/768/1440 light/dark, both directions, verb and adjective forms, disabled levels via keyboard, 503 state at 320px with L text, axe clean, no overflow, 44px targets, two panes side by side only at 1440. First full run failed only course-selection (24 combos) because the Japanese sidebar gained a fifth link; the expectation was updated and the re-run passed: browser 960 passed / 0 failed / 237 skipped (22.1 min). Screenshots inspected at 1440 light and 375 dark; forms heading weight raised after review."
+        },
+        {
+          "requirement_id": "JPN-007-V3",
+          "outcome": "pass",
+          "checked_at": "2026-11-24T09:18:29Z",
+          "revision": "73e9f0a155bfd87df4084495129018cedf34a8e5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d9b56da6f08379e115767cd1dd7a08420aa2615c924820cc73ecb96c612124e0",
+          "cwd": ".",
+          "scope": "FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/japanese/japanese-forms.ts, FE/src/features/japanese/japanese-translate.module.css, FE/src/features/japanese/japanese-translate.tsx, FE/src/features/japanese/translate-api.ts, FE/src/i18n/japanese-translate.ts, FE/src/i18n/messages.ts, FE/src/server/auth/dispatch.ts, FE/src/server/dictionary/provider.ts, FE/src/server/dictionary/service.ts, FE/src/server/translate/context.ts, FE/src/server/translate/handlers.ts, FE/src/server/translate/service.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-translate.spec.ts, FE/tests/unit/japanese-forms.test.ts, FE/tests/unit/japanese-translate.test.tsx, FE/tests/unit/translate-handler.test.ts, docs/api-contracts.md; sorted path/NUL/bytes/NUL SHA-256",
+          "procedure": "Focused review of FE/src/server/translate and the provider change: fixed MyMemory host and langpair from a two-value enum, no cookies/identity/redirects, 4 s timeout and 128 KiB cap reused; CSRF token plus origin and sec-fetch-site checks for every POST including guests; per-account or trusted-IP buckets, global, shared daily character budget and provider lease, limiter failure answers 503; strict zod body, 2 KiB body cap, text only in the POST body; no logging of text (request logs carry only the route template, problem bodies omit the text); translation rendered as React text; privacy note and provider link in the UI.",
+          "summary": "PASS. Residual: up to 256 translated texts stay in process memory for 30 minutes (never persisted); MyMemory receives the typed text by design, which the UI states. No new secrets or configuration."
+        }
+      ],
       "existing_implementation": [
         {
           "path": "FE/src/server/dictionary/provider.ts",

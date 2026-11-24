@@ -24,7 +24,9 @@ export class WordProblem extends Error { constructor(readonly status: number, me
 export type Client = Readonly<{ scope: "dictionary-anon" | "dictionary-user"; id: string }>;
 
 const limited = () => new WordProblem(429, "Word lookup rate limit reached.");
-const CLIENT_LIMIT = 20, GLOBAL_LIMIT = 60, WINDOW_MS = 60_000, CONCURRENT = 4, LEASE_TTL_MS = 30_000, DAILY_CHARACTERS = 4500;
+const CLIENT_LIMIT = 20, GLOBAL_LIMIT = 60, WINDOW_MS = 60_000, CONCURRENT = 4, LEASE_TTL_MS = 30_000;
+/** MyMemory's anonymous daily quota, shared with the JPN-007 translator (same "translation-chars" budget and provider lease). */
+export const DAILY_CHARACTERS = 4500, PROVIDER_LEASE = { scope: "dictionary-provider", max: CONCURRENT, ttlMs: LEASE_TTL_MS } as const;
 const ENTRY_TTL_MS = 15 * 60_000, SENSE_TTL_MS = 30 * 60_000, ENTRY_CACHE = 512, SENSE_CACHE = 512;
 
 type Json = unknown;
@@ -80,7 +82,7 @@ export function createDictionaryService(deps: { limiter: Limiter; provider: Dict
   const reserveTranslation = (count: number) => limiter.reserveDaily("translation-chars", count, DAILY_CHARACTERS);
 
   async function withLease<T>(work: () => Promise<T>): Promise<T> {
-    const release = await limiter.acquireLease("dictionary-provider", CONCURRENT, LEASE_TTL_MS);
+    const release = await limiter.acquireLease(PROVIDER_LEASE.scope, PROVIDER_LEASE.max, PROVIDER_LEASE.ttlMs);
     if (!release) throw limited();
     try { return await work(); } finally { await release(); }
   }

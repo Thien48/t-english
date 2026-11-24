@@ -29,9 +29,10 @@ async function readLimited(response: Response): Promise<Uint8Array | null> {
   return Buffer.concat(chunks);
 }
 
-export function createHttpProvider(dictionaryBase = "https://api.dictionaryapi.dev/api/v2/entries/en/",
-  translationBase = "https://api.mymemory.translated.net/get", fetcher: typeof fetch = fetch): DictionaryProvider {
-  async function get(url: string): Promise<ProviderResult> {
+const MYMEMORY_BASE = "https://api.mymemory.translated.net/get";
+
+function boundedGetter(fetcher: typeof fetch) {
+  return async function get(url: string): Promise<ProviderResult> {
     try {
       const response = await fetcher(url, {
         method: "GET", redirect: "manual", cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -44,7 +45,22 @@ export function createHttpProvider(dictionaryBase = "https://api.dictionaryapi.d
     } catch {
       return UNAVAILABLE;
     }
-  }
+  };
+}
+
+/** JPN-007: MyMemory between two fixed languages. Same rules as the dictionary provider (fixed host, no identity). */
+export type TranslationProvider = Readonly<{ translate(text: string, from: string, to: string): Promise<ProviderResult> }>;
+
+export function createTranslationProvider(translationBase = MYMEMORY_BASE, fetcher: typeof fetch = fetch): TranslationProvider {
+  const get = boundedGetter(fetcher);
+  return Object.freeze({
+    translate: (text: string, from: string, to: string) => get(`${translationBase}?q=${encode(text)}&langpair=${encode(`${from}|${to}`)}`),
+  });
+}
+
+export function createHttpProvider(dictionaryBase = "https://api.dictionaryapi.dev/api/v2/entries/en/",
+  translationBase = MYMEMORY_BASE, fetcher: typeof fetch = fetch): DictionaryProvider {
+  const get = boundedGetter(fetcher);
   return Object.freeze({
     definition: (term: string) => get(`${dictionaryBase}${encode(term)}`),
     translate: (text: string, locale: string) => get(`${translationBase}?q=${encode(text)}&langpair=${encode(`en|${locale}`)}`),

@@ -1,5 +1,10 @@
 # Session handoff
 
+## 2026-11-24 — JPN-007 completed; nothing in progress
+
+- Next candidates need the user first: VOCAB-012 (plan 0019 still mentions the Spring fallback/H2 and must be updated) and ARCH-008 (STRICT migration plan).
+- The .gitignore change (/estudyme-research) is still uncommitted.
+
 ## 2026-11-24 — UI-012 completed; next: JPN-007 Japanese translator
 
 - Next: JPN-007 (pending, plan in feature_list). Reuse the provider rules in FE/src/server/dictionary (fixed MyMemory host, limiter, anonymous client id) with a new langpair ja|vi / vi|ja endpoint; forms from FE/src/features/japanese/data/minna-vocabulary.json (verbs group 1/2/3, adjectives i/na). Add the section in navigation.ts and both [section] pages.

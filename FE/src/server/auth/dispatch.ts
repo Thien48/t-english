@@ -9,8 +9,10 @@ import { handleDictionary, handleSenses, type DictionaryDeps } from "../dictiona
 import { handleSounds } from "../ipa/sounds";
 import { dispatchOwner } from "../owner/routes";
 import type { PronunciationDeps } from "../pronunciation/handlers";
+import { defaultTranslateDeps } from "../translate/context";
+import { handleTranslate, type TranslateDeps } from "../translate/handlers";
 
-export type DispatchOverrides = Readonly<{ dictionary?: DictionaryDeps; pronunciation?: PronunciationDeps }>;
+export type DispatchOverrides = Readonly<{ dictionary?: DictionaryDeps; pronunciation?: PronunciationDeps; translate?: TranslateDeps }>;
 
 const notYetAvailable = () => problemResponse(problem(503, "Service Unavailable", "This endpoint is not yet available in the Next.js backend."));
 
@@ -26,6 +28,7 @@ export async function dispatchNextBackend(request: Request, segments: readonly s
   switch (path) {
     case "/api/v1/dictionary": return handleDictionary(request, ctx, overrides.dictionary ?? defaultDictionaryDeps(ctx));
     case "/api/v1/dictionary/senses": return handleSenses(request, ctx, overrides.dictionary ?? defaultDictionaryDeps(ctx));
+    case "/api/v1/translate": return handleTranslate(request, ctx, overrides.translate ?? defaultTranslateDeps(ctx));
     case "/oauth2/authorization/google": return startLogin(request, ctx);
     case "/login/oauth2/code/google": return completeLogin(request, ctx);
     case "/logout": return logout(request, ctx);

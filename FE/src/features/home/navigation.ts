@@ -1,4 +1,4 @@
-import { BookA, BookOpen, BookText, GraduationCap, ListChecks, Headphones, Languages, Layers, Mic2, Music2, PenLine, Radio, Route, ScrollText } from "lucide-react";
+import { ArrowLeftRight, BookA, BookOpen, BookText, GraduationCap, ListChecks, Headphones, Languages, Layers, Mic2, Music2, PenLine, Radio, Route, ScrollText } from "lucide-react";
 
 // Labels and descriptions live in src/i18n/messages.ts. available:false sections are hidden from navigation.
 export const learningSections = [
@@ -17,6 +17,7 @@ export const learningSections = [
   { slug: "japanese-vocabulary", labelKey: "learningJapaneseVocabularyLabel", descriptionKey: "learningJapaneseVocabularyDescription", icon: BookA, available: true },
   { slug: "japanese-grammar", labelKey: "learningJapaneseGrammarLabel", descriptionKey: "learningJapaneseGrammarDescription", icon: BookText, available: true },
   { slug: "japanese-practice", labelKey: "learningJapanesePracticeLabel", descriptionKey: "learningJapanesePracticeDescription", icon: ListChecks, available: true },
+  { slug: "japanese-translate", labelKey: "learningJapaneseTranslateLabel", descriptionKey: "learningJapaneseTranslateDescription", icon: ArrowLeftRight, available: true },
 ] as const;
 
 export const availableSections = learningSections.filter(item => item.available);
@@ -33,5 +34,5 @@ export const featureGroups = [
   { titleKey: "learningPathGroup", items: group(["toeic-path"]) },
   { titleKey: "learningSkills", items: group(["listening", "reading", "writing", "speaking", "ipa"]) },
   { titleKey: "learningVocabularyGroup", items: group(["word-sets", "vocabulary"]) },
-  { titleKey: "learningTools", items: group(["teleprompter", "japanese", "japanese-vocabulary", "japanese-grammar", "japanese-practice"]) },
+  { titleKey: "learningTools", items: group(["teleprompter", "japanese", "japanese-vocabulary", "japanese-grammar", "japanese-practice", "japanese-translate"]) },
 ] as const;

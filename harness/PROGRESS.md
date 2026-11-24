@@ -1,5 +1,10 @@
 # Progress
 
+## 2026-11-24 — JPN-007 completed (Japanese <-> Vietnamese translator)
+
+- New japanese-translate section on /home and /guest: POST /api/v1/translate (MyMemory ja|vi, vi|ja; shared limits and daily budget), swap, IME-safe Ctrl+Enter, 150-character limit, copy and Japanese playback. Forms for N5 verbs and adjectives are computed locally from the Minna list; the level selector enables only N5.
+- PASS --frontend (units 501/501, e2e 960 passed / 0 failed / 237 skipped) after updating course-selection for the fifth Japanese sidebar link. Security review recorded as JPN-007-V3.
+
 ## 2026-11-24 — UI-012 completed (TOEIC 650 path redesign pilot); local DB migrated; JPN-007 planned
 
 - Login and dictionary answered 503 locally: the dev database was at V17 (Spring used to migrate at startup). Applied V18–V20 with the compose Flyway profile after user approval; no code change. README, FE/README and root .env.example now describe the Next-only backend (cfebade).
