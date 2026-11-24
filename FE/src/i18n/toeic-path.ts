@@ -15,6 +15,7 @@ type Copy = {
   goal: string; routine: string; focus: string; howTo: string; stagesTitle: string; weekButton: (n: number, done: number, total: number) => string; current: string;
   formatTitle: string; part: string; section: string; questions: string; listening: string; reading: string; formatNote: string;
   localNote: string; reviewNote: string; contentLang: string;
+  facts: { label: string; value: string }[]; tasksHint: string; pickStage: string; weeksOf: (id: string) => string; beforeStart: string;
 };
 
 const vi: Copy = {
@@ -23,9 +24,9 @@ const vi: Copy = {
   startTitle: 'Bạn bắt đầu từ đâu?', startIntro: 'Chọn trình độ hiện tại để bắt đầu đúng tuần. Bạn có thể đổi sau.',
   startOptions: [
     { level: 'A0', label: 'Mất gốc', description: 'Bắt đầu từ phát âm và từ đầu tiên · Tuần 1' },
-    { level: 'A1', label: 'Biết cơ bản (A1)', description: 'Đã biết câu đơn giản · Tuần 9' },
-    { level: 'A2', label: 'Khá (A2)', description: 'Làm quen đề TOEIC · Tuần 21' },
-    { level: 'B1', label: 'Khoảng 450+ (B1)', description: 'Luyện thẳng lên 650 · Tuần 29' },
+    { level: 'A1', label: 'Biết cơ bản', description: 'Đã biết câu đơn giản · Tuần 9' },
+    { level: 'A2', label: 'Khá', description: 'Làm quen đề TOEIC · Tuần 21' },
+    { level: 'B1', label: 'Khoảng 450+', description: 'Luyện thẳng lên 650 · Tuần 29' },
   ],
   suggested: level => `Theo bài kiểm tra trình độ, bạn ở mức ${level}.`, suggestedBadge: 'Gợi ý', takeCheck: 'Làm bài kiểm tra trình độ (8 câu)', changeStart: 'Đổi điểm bắt đầu', cancel: 'Hủy',
   week: n => `Tuần ${n}`, weekOf: (n, total) => `Tuần ${n}/${total}`, stage: id => `Chặng ${id}`,
@@ -44,6 +45,8 @@ const vi: Copy = {
   formatTitle: 'Cấu trúc đề TOEIC Listening & Reading', part: 'Part', section: 'Phần', questions: 'Số câu', listening: 'Nghe · 45 phút', reading: 'Đọc · 75 phút',
   formatNote: 'Theo ETS: 200 câu, điểm 10–990. Speaking/Writing là bài thi riêng.',
   localNote: 'Tiến độ lộ trình được lưu trong trình duyệt này.', reviewNote: 'Lộ trình và hướng dẫn do AI soạn theo kế hoạch · Chưa được duyệt', contentLang: 'vi',
+  facts: [{ label: 'Thời lượng', value: '52 tuần' }, { label: 'Mỗi ngày', value: '~1 giờ' }, { label: 'Lộ trình', value: '6 chặng' }],
+  tasksHint: 'Bộ từ tự đánh dấu xong khi bạn qua bài Dễ. Việc khác, bạn tự đánh dấu.', pickStage: 'Chọn chặng để xem các tuần', weeksOf: id => `Các tuần của chặng ${id}`, beforeStart: 'Trước điểm bắt đầu',
 };
 
 const en: Copy = {
@@ -53,9 +56,9 @@ const en: Copy = {
   startTitle: 'Where do you start?', startIntro: 'Pick your current level to start at the right week. You can change it later.',
   startOptions: [
     { level: 'A0', label: 'Beginner', description: 'Start with sounds and first words · Week 1' },
-    { level: 'A1', label: 'Basic (A1)', description: 'You know simple sentences · Week 9' },
-    { level: 'A2', label: 'Elementary (A2)', description: 'Get to know the TOEIC test · Week 21' },
-    { level: 'B1', label: 'About 450+ (B1)', description: 'Straight to 650 · Week 29' },
+    { level: 'A1', label: 'Basic', description: 'You know simple sentences · Week 9' },
+    { level: 'A2', label: 'Elementary', description: 'Get to know the TOEIC test · Week 21' },
+    { level: 'B1', label: 'About 450+', description: 'Straight to 650 · Week 29' },
   ],
   suggested: level => `Your level check suggests ${level}.`, suggestedBadge: 'Suggested', takeCheck: 'Take the level check (8 items)', changeStart: 'Change start', cancel: 'Cancel',
   week: n => `Week ${n}`, weekOf: (n, total) => `Week ${n} of ${total}`, stage: id => `Stage ${id}`,
@@ -74,6 +77,8 @@ const en: Copy = {
   formatTitle: 'TOEIC Listening & Reading format', part: 'Part', section: 'Section', questions: 'Items', listening: 'Listening · 45 min', reading: 'Reading · 75 min',
   formatNote: 'Per ETS: 200 items, scores 10–990. Speaking/Writing is a separate test.',
   localNote: 'Path progress is saved in this browser.', reviewNote: 'Path and guidance written by AI from the plan · Awaiting review', contentLang: 'en',
+  facts: [{ label: 'Length', value: '52 weeks' }, { label: 'Each day', value: '~1 hour' }, { label: 'Path', value: '6 stages' }],
+  tasksHint: 'Word sets complete when you pass Easy practice; tick the other tasks yourself.', pickStage: 'Choose a stage to see its weeks', weeksOf: id => `Weeks in stage ${id}`, beforeStart: 'Before your start',
 };
 
 const es: Copy = {
@@ -83,9 +88,9 @@ const es: Copy = {
   startTitle: '¿Desde dónde empiezas?', startIntro: 'Elige tu nivel actual para empezar en la semana adecuada. Puedes cambiarlo después.',
   startOptions: [
     { level: 'A0', label: 'Desde cero', description: 'Sonidos y primeras palabras · Semana 1' },
-    { level: 'A1', label: 'Básico (A1)', description: 'Conoces frases sencillas · Semana 9' },
-    { level: 'A2', label: 'Elemental (A2)', description: 'Conoce el examen TOEIC · Semana 21' },
-    { level: 'B1', label: 'Unos 450+ (B1)', description: 'Directo a 650 · Semana 29' },
+    { level: 'A1', label: 'Básico', description: 'Conoces frases sencillas · Semana 9' },
+    { level: 'A2', label: 'Elemental', description: 'Conoce el examen TOEIC · Semana 21' },
+    { level: 'B1', label: 'Unos 450+', description: 'Directo a 650 · Semana 29' },
   ],
   suggested: level => `Tu prueba de nivel sugiere ${level}.`, suggestedBadge: 'Sugerido', takeCheck: 'Hacer la prueba de nivel (8 preguntas)', changeStart: 'Cambiar inicio', cancel: 'Cancelar',
   week: n => `Semana ${n}`, weekOf: (n, total) => `Semana ${n} de ${total}`, stage: id => `Etapa ${id}`,
@@ -102,6 +107,8 @@ const es: Copy = {
   formatTitle: 'Formato TOEIC Listening & Reading', part: 'Parte', section: 'Sección', questions: 'Preguntas', listening: 'Listening · 45 min', reading: 'Reading · 75 min',
   formatNote: 'Según ETS: 200 preguntas, puntuación 10–990. Speaking/Writing es otro examen.',
   localNote: 'El progreso de la ruta se guarda en este navegador.', reviewNote: 'Ruta y guía redactadas por IA según el plan · Pendiente de revisión',
+  facts: [{ label: 'Duración', value: '52 semanas' }, { label: 'Cada día', value: '~1 hora' }, { label: 'Ruta', value: '6 etapas' }],
+  tasksHint: 'Las series de palabras se completan al superar la práctica fácil; marca tú las demás tareas.', pickStage: 'Elige una etapa para ver sus semanas', weeksOf: id => `Semanas de la etapa ${id}`, beforeStart: 'Antes de tu inicio',
 };
 
 const ja: Copy = {
@@ -111,9 +118,9 @@ const ja: Copy = {
   startTitle: 'どこから始めますか？', startIntro: '今のレベルを選ぶと、適した週から始まります。あとで変更できます。',
   startOptions: [
     { level: 'A0', label: '初心者', description: '発音と最初の単語から · 第1週' },
-    { level: 'A1', label: '基礎（A1）', description: '簡単な文がわかる · 第9週' },
-    { level: 'A2', label: '初級（A2）', description: 'TOEICに慣れる · 第21週' },
-    { level: 'B1', label: '約450点以上（B1）', description: '650を目指す · 第29週' },
+    { level: 'A1', label: '基礎', description: '簡単な文がわかる · 第9週' },
+    { level: 'A2', label: '初級', description: 'TOEICに慣れる · 第21週' },
+    { level: 'B1', label: '約450点以上', description: '650を目指す · 第29週' },
   ],
   suggested: level => `レベルチェックの結果は ${level} です。`, suggestedBadge: 'おすすめ', takeCheck: 'レベルチェックを受ける（8問）', changeStart: '開始週を変更', cancel: 'キャンセル',
   week: n => `第${n}週`, weekOf: (n, total) => `第${n}週 / ${total}週`, stage: id => `ステージ ${id}`,
@@ -131,6 +138,8 @@ const ja: Copy = {
   formatTitle: 'TOEIC L&R の形式', part: 'パート', section: 'セクション', questions: '問題数', listening: 'リスニング · 45分', reading: 'リーディング · 75分',
   formatNote: 'ETSによる：200問、スコア10–990。Speaking/Writingは別試験です。',
   localNote: '進捗はこのブラウザに保存されます。', reviewNote: 'ロードマップとガイドは計画に基づきAIが作成 · 確認待ち',
+  facts: [{ label: '期間', value: '52週間' }, { label: '毎日', value: '約1時間' }, { label: '構成', value: '6ステージ' }],
+  tasksHint: '単語セットはやさしい練習に合格すると完了します。ほかのタスクは自分でチェックします。', pickStage: 'ステージを選ぶと週が表示されます', weeksOf: id => `ステージ ${id} の週`, beforeStart: '開始週より前',
 };
 
 export const toeicPathCopy: Record<Locale, Copy> = { vi, en, es, ja };

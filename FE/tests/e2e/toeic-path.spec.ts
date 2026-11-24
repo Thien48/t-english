@@ -9,7 +9,7 @@ for (const theme of ['light', 'dark'] as const) {
     await page.goto('/guest/toeic-path');
     await expect(page.getByRole('heading', { level: 1, name: 'Lộ trình TOEIC 650' })).toBeVisible();
     expect(await axe(page)).toEqual([]);
-    await page.getByRole('button', { name: /Biết cơ bản \(A1\)/ }).click();
+    await page.getByRole('button', { name: /Biết cơ bản/ }).click();
     await expect(page.getByRole('heading', { level: 2, name: 'Tuần 9/52' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(await axe(page)).toEqual([]);
@@ -23,8 +23,8 @@ for (const theme of ['light', 'dark'] as const) {
 
     // The TOEIC listening set opens directly from a later week.
     await page.goto('/guest/toeic-path');
-    // Only the current stage is expanded; open stage 1C to reach week 21.
-    await page.locator('summary', { hasText: 'Cầu nối bài thi' }).click();
+    // The week grid shows the current stage; pick stage 1C to reach week 21.
+    await page.getByRole('radio', { name: /Cầu nối bài thi/ }).check();
     await page.getByRole('button', { name: /^Tuần 21,/ }).click();
     await page.getByRole('link', { name: 'Mở bài: Part 2 · Question–response at the office' }).click();
     await expect(page.getByRole('heading', { name: /Question–response at the office/ }).first()).toBeVisible();

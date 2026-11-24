@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-23",
+  "updated_at": "2026-11-24",
   "features": [
     {
       "id": "UI-006",
@@ -11347,6 +11347,98 @@
         }
       ],
       "existing_implementation": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "UI-012",
+      "name": "TOEIC 650 path redesign pilot: two-column journey layout, progress, stage picker and todo-style task rows",
+      "description": "User-requested 2026-11-23 (\"Autonomous UI/UX Redesign\" brief, pilot on the TOEIC 650 Path). Mode: STANDARD. Presentation-only redesign of the COURSE-006 page using tenglish-ui-rules, responsive-ui-ux and design-taste-frontend (app-screen rules): layout, hierarchy, progress display, stage navigation, task rows and the start picker. Schedule, deep links, completion rules, start-week mapping and browser-local persistence are unchanged; no new dependencies, APIs or storage. The English home card (ToeicPathCard) is out of scope. The pilot result decides whether the same approach is applied to other screens.",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "UI-012-AC1",
+          "description": "The path page is redesigned: this week leads with stage, week number, a progress ring with the same numbers as text and one primary Continue; tasks read as a todo list (status first, the whole title area opens the lesson); from a wide content area (about 880px) the path overview (stage track, stage picker as a radio group, week grid with a legend) sits in a side column; the start picker shows the level codes, key facts and the suggested level."
+        },
+        {
+          "id": "UI-012-AC2",
+          "description": "Every COURSE-006 behaviour is kept: start-week mapping and change, deep links, word-set auto completion, manual marks, viewing another week and returning, guidance disclosures, ETS format table, browser-local progress, and the current week with Continue visible at 375x667."
+        },
+        {
+          "id": "UI-012-AC3",
+          "description": "No horizontal overflow at 320, 375, 768 and 1440px or with L text; targets at least 44x44 (Continue at least 48px tall); secondary copy at least 14px; axe WCAG A/AA clean in light and dark; keyboard use of the stage picker, week grid and task checkboxes; motion only under prefers-reduced-motion: no-preference; EN/VI/ES/JA copy."
+        },
+        {
+          "id": "UI-012-AC4",
+          "description": "Before and after captures at 375/768/1440 in light and dark (plus L text) are stored under docs/reviews/evidence/ui-012/<run-id> and reviewed, and remaining limitations are documented."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-012-V1",
+          "description": "Updated COURSE-006 unit and browser tests, the new toeic-path-design browser spec (viewport matrix, targets, font sizes, layout columns, keyboard, axe light/dark), plus node harness/verify.mjs --frontend.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-012-AC1",
+            "UI-012-AC2",
+            "UI-012-AC3"
+          ]
+        },
+        {
+          "id": "UI-012-V2",
+          "description": "User visual review of the before/after captures.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "UI-012-AC1",
+            "UI-012-AC2",
+            "UI-012-AC3",
+            "UI-012-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "UI-012-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-24T08:13:18Z",
+          "revision": "fc12e33c4ff2c9bc0539c075b26e72a6a4bee9ed",
+          "working_tree": "dirty",
+          "diff_fingerprint": "83db071c8ae32b1ce93362b204440782776bf464991a5f16318622cee96698c0",
+          "cwd": ".",
+          "scope": "FE/src/features/toeic-path/toeic-path.module.css, FE/src/features/toeic-path/toeic-path.tsx, FE/src/i18n/toeic-path.ts, FE/tests/e2e/toeic-path-design.spec.ts, FE/tests/e2e/toeic-path.spec.ts, FE/tests/unit/toeic-path.test.tsx; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (PowerShell, D:): npm.cmd test -- tests/unit/toeic-path.test.tsx; npm.cmd run lint; npx.cmd --no-install playwright test tests/e2e/toeic-path.spec.ts tests/e2e/toeic-path-design.spec.ts; root: node harness/verify.mjs --frontend",
+          "summary": "Focused: toeic-path units 6/6, lint clean, toeic-path + toeic-path-design browser specs 15 passed / 18 skipped by design (viewport matrix runs on desktop only). Full --frontend: harness PASS, lint PASS, units 457/457 (77 files), typecheck PASS, build PASS, browser 945 passed / 0 failed / 225 skipped by design (23.7 min, desktop/tablet/mobile). Home card (home* styles) unchanged."
+        },
+        {
+          "requirement_id": "UI-012-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-24T08:13:18Z",
+          "revision": "fc12e33c4ff2c9bc0539c075b26e72a6a4bee9ed",
+          "working_tree": "dirty",
+          "diff_fingerprint": "83db071c8ae32b1ce93362b204440782776bf464991a5f16318622cee96698c0",
+          "cwd": ".",
+          "scope": "FE/src/features/toeic-path/toeic-path.module.css, FE/src/features/toeic-path/toeic-path.tsx, FE/src/i18n/toeic-path.ts, FE/tests/e2e/toeic-path-design.spec.ts, FE/tests/e2e/toeic-path.spec.ts, FE/tests/unit/toeic-path.test.tsx; sorted path/NUL/bytes/NUL SHA-256",
+          "procedure": "The user reviewed the before/after captures in docs/reviews/evidence/ui-012/2026-11-23 (start picker, week 9, viewing week 21, 375/768/1440, light/dark, L text) and approved them on 2026-11-24 (\"ảnh ổn rồi\").",
+          "summary": "User visual review PASS; no further changes requested. Captures are local (docs/reviews is gitignored). Not covered: physical phones, screen readers, non-Chromium browsers."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/toeic-path/toeic-path.tsx",
+          "observation": "COURSE-006 page: single column, week card with chips, bar and task rows, six <details> stages with week grids, guide/format panels and footer."
+        },
+        {
+          "path": "FE/src/features/toeic-path/toeic-path.module.css",
+          "observation": "Page styles plus the English home card styles (homeCard, homeTasks) that stay unchanged."
+        },
+        {
+          "path": "FE/src/i18n/toeic-path.ts",
+          "observation": "VI/EN/ES/JA copy for the path, start options include the level in the label."
+        }
+      ],
       "blocked_reason": null
     },
     {

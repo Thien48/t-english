@@ -1,5 +1,11 @@
 # Progress
 
+## 2026-11-24 — UI-012 completed (TOEIC 650 path redesign pilot); local DB migrated; JPN-007 planned
+
+- Login and dictionary answered 503 locally: the dev database was at V17 (Spring used to migrate at startup). Applied V18–V20 with the compose Flyway profile after user approval; no code change. README, FE/README and root .env.example now describe the Next-only backend (cfebade).
+- JPN-007 (Japanese <-> Vietnamese translator via MyMemory, N5 forms, level selector, /home and /guest) added as pending (fc12e33).
+- UI-012: PASS --frontend (457 units, e2e 945 passed / 0 failed / 225 skipped); user approved the captures (docs/reviews/evidence/ui-012/2026-11-23). The user now asks for the full --frontend only at commit time; per feature run focused checks.
+
 ## 2026-11-23 — ARCH-007 completed (Spring BE/ retired)
 
 - The user deleted BE/ and approved retirement ("Tôi cố ý xóa: gỡ Spring luôn"), waiving the rest of the 7-day window. Rollback point: b71acb4 (last commit with BE/).

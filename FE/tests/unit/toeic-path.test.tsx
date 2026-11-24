@@ -83,7 +83,7 @@ describe('TOEIC path page', () => {
     const user = userEvent.setup();
     render(<LocaleProvider><ToeicPath /></LocaleProvider>);
     expect(screen.getByRole('heading', { level: 2, name: 'Bạn bắt đầu từ đâu?' })).toBeVisible();
-    await user.click(screen.getByRole('button', { name: /Biết cơ bản \(A1\)/ }));
+    await user.click(screen.getByRole('button', { name: /Biết cơ bản/ }));
     expect(screen.getByRole('heading', { level: 2, name: 'Tuần 9/52' })).toBeVisible();
     expect(screen.getByText(/Chặng 1B · Đời sống và công việc cơ bản/)).toBeVisible();
     const cont = screen.getByRole('link', { name: /^Tiếp tục:/ });
@@ -91,7 +91,7 @@ describe('TOEIC path page', () => {
     const listening = screen.getByRole('link', { name: 'Mở bài: The Fox and the Grapes' });
     expect(listening).toHaveAttribute('href', '/home/listening?lesson=fox-grapes');
     const grammar = screen.getByText('Quá khứ đơn (động từ có quy tắc)').closest('li')!;
-    await user.click(within(grammar).getByRole('checkbox', { name: 'Đánh dấu đã xong' }));
+    await user.click(within(grammar).getByRole('checkbox', { name: 'Đánh dấu đã xong: Quá khứ đơn (động từ có quy tắc)' }));
     expect(within(grammar).getByRole('checkbox')).toBeChecked();
     expect(screen.getByText(/1\/\d+ việc/)).toBeVisible();
   });
@@ -109,7 +109,7 @@ describe('TOEIC path page', () => {
     await user.click(screen.getByRole('button', { name: 'Về tuần hiện tại' }));
     expect(screen.getByRole('heading', { level: 2, name: 'Tuần 1/52' })).toBeVisible();
     await user.click(screen.getByRole('button', { name: 'Đổi điểm bắt đầu' }));
-    await user.click(screen.getByRole('button', { name: /Khoảng 450\+ \(B1\)/ }));
+    await user.click(screen.getByRole('button', { name: /Khoảng 450\+/ }));
     expect(screen.getByRole('heading', { level: 2, name: 'Tuần 29/52' })).toBeVisible();
   });
 });

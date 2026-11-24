@@ -1,5 +1,12 @@
 # Session handoff
 
+## 2026-11-24 — UI-012 completed; next: JPN-007 Japanese translator
+
+- Next: JPN-007 (pending, plan in feature_list). Reuse the provider rules in FE/src/server/dictionary (fixed MyMemory host, limiter, anonymous client id) with a new langpair ja|vi / vi|ja endpoint; forms from FE/src/features/japanese/data/minna-vocabulary.json (verbs group 1/2/3, adjectives i/na). Add the section in navigation.ts and both [section] pages.
+- Run focused checks per feature; the user triggers the full --frontend at commit time.
+- Local DB is at V20. Remember to run the Flyway migrate profile after new V* files.
+- The .gitignore change (/estudyme-research) is still uncommitted and not part of any feature.
+
 ## 2026-11-23 — ARCH-007 completed; next: UI-012 TOEIC path redesign pilot
 
 - Spring is gone. Next.js is the only backend. Migrate with `docker compose --profile migrate run --rm flyway migrate` (FE/db/migration). Server tests: `node harness/verify.mjs --server-integration --allow-test-migrations` (Docker, from PowerShell at D:\).
