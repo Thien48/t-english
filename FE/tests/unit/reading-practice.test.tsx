@@ -19,7 +19,7 @@ describe("reading practice", () => {
   beforeEach(() => { localStorage.clear(); vi.stubGlobal("fetch", vi.fn()); });
   it("filters levels, opens English content and restores library focus", async () => {
     const user = setup();
-    expect(screen.getAllByRole("button", { name: /Bắt đầu đọc:/ })).toHaveLength(6);
+    expect(screen.getAllByRole("button", { name: /Bắt đầu đọc:/ })).toHaveLength(7);
     await user.click(screen.getByRole("radio", { name: "A2" }));
     expect(screen.queryByText("A morning at the café")).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Bắt đầu đọc: A different/ }));
@@ -72,11 +72,14 @@ describe("reading practice", () => {
     expect(screen.getByLabelText("A cup of tea")).toBeChecked();
     expect(screen.getByText("View summary")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Spanish UI" }));
-    expect(screen.getByText("Ver traducción de referencia")).toBeInTheDocument();
-    const summary = screen.getByText("llega").closest("details")?.querySelector("summary");
-    expect(summary).toBeTruthy();
-    await user.click(summary!);
-    expect(screen.getByText("llega")).toBeVisible();
+    // Spanish and Vietnamese translations are inline: one paragraph on demand, or the whole passage by sentence.
+    expect(screen.queryByText("Ver traducción de referencia")).not.toBeInTheDocument();
+    await user.click(screen.getAllByRole("button", { name: "Traducir párrafo" })[0]);
+    expect(screen.getByText(/^Todos los sábados, Mia camina/)).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Por frase" }));
+    expect(screen.getByRole("button", { name: "Por frase" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("Llega a las nueve y pide una taza de té.")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "No" }));
     await user.click(screen.getByRole("button", { name: "Volver a las lecturas" }));
     await user.click(screen.getByRole("button", { name: /Empezar a leer: A different/ }));
     expect(screen.getAllByRole("radio").every(input => !(input as HTMLInputElement).checked)).toBe(true);

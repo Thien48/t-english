@@ -13,6 +13,8 @@ const phonetics: Record<string, string> = {
   underprivileged: "/ˌʌndəˈprɪvəlɪdʒd/", "disadvantaged backgrounds": "/ˌdɪsədˈvɑːntɪdʒd ˈbækɡraʊndz/", affluent: "/ˈæfluənt/", "financial burden": "/faɪˈnænʃəl ˈbɜːdən/",
   "career prospects": "/kəˈrɪə ˈprɒspekts/", "escape the cycle of poverty": "/ɪˈskeɪp ðə ˈsaɪkəl əv ˈpɒvəti/", arrogance: "/ˈærəɡəns/", "exercise restraint": "/ˈeksəsaɪz rɪˈstreɪnt/",
   humble: "/ˈhʌmbəl/", "comes at a price": "/kʌmz ət ə praɪs/", scrutinized: "/ˈskruːtɪnaɪzd/", "sense of belonging": "/sens əv bɪˈlɒŋɪŋ/",
+  // "The lost art of doing nothing" (essay excerpt).
+  bystander: "/ˈbaɪstændə/", paradox: "/ˈpærədɒks/", stimulation: "/ˌstɪmjəˈleɪʃən/", accustomed: "/əˈkʌstəmd/", intention: "/ɪnˈtenʃən/",
   "unrealistic expectations": "/ˌʌnrɪəˈlɪstɪk ˌekspekˈteɪʃənz/", "meaningful relationships": "/ˈmiːnɪŋfəl rɪˈleɪʃənʃɪps/", "genuine connection": "/ˈdʒenjuɪn kəˈnekʃən/", intentionally: "/ɪnˈtenʃənəli/",
 };
 /** Sentences of a paragraph; titles such as "Ms." and times such as "8:00 A.M." do not end a sentence. */

@@ -42,10 +42,12 @@ export function ReadingPractice() {
   });
   if (lesson) return <ReadingSession key={lesson.id} lesson={lesson} onExit={() => { setLesson(null); setReturned(true); }} />;
   return <section className={styles.panel} aria-labelledby="reading-title">
-    <header className={styles.heading}>
+    <header className={styles.heading}>
+
       <h1 id="reading-title" ref={libraryTitle} tabIndex={-1}>{t.readingTitle}</h1>
       <p>{t.readingDescription}</p>
-    </header>
+    </header>
+
     <div className={styles.stickyFilters}>
       <fieldset className={styles.filters}><legend>{x.collection}</legend>
         {(["stories", "toeic", "ielts"] as const).map(value => <label key={value}><input type="radio" name="reading-collection" checked={collection === value} onChange={() => { setCollection(value); setLevel("all"); }} />{x[value]}</label>)}
@@ -107,7 +109,8 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
         {/* The local-only notice opens the passage pane so the session keeps its height for the panes. */}
         <details className={styles.notice}><summary>ⓘ {t.readingEyebrow}</summary><p>{t.readingLocalNotice}</p></details>
         <ReadingPassage lesson={lesson} />
-        <details><summary>{locale === "en" ? t.readingSummary : t.readingTranslation}</summary><p lang={contentLocale}>{lesson.translation[contentLocale]}</p></details>
+        {/* Vietnamese and Spanish translations sit inline in the passage; English readers keep the summary. */}
+        {contentLocale === "en" && <details><summary>{t.readingSummary}</summary><p lang="en">{lesson.translation.en}</p></details>}
         <details><summary>{t.readingVocabulary} · {lesson.vocabulary.length}</summary><dl>{lesson.vocabulary.map(item => <div key={item.word}><dt lang="en">{item.word}</dt><dd>{item.meaning[contentLocale]}</dd></div>)}</dl></details>
       </article>
       <div className={styles.questions} hidden={hide("questions")}>

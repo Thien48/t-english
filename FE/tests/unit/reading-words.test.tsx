@@ -30,9 +30,9 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-it("has six complete lessons, covers their highlighted IPA entries and preserves exact text/boundaries", () => {
-  expect(readingLessons).toHaveLength(6);
-  expect(new Set(readingLessons.map(lesson => lesson.level))).toEqual(new Set(["A1", "A2", "B1"]));
+it("has seven complete lessons, covers their highlighted IPA entries and preserves exact text/boundaries", () => {
+  expect(readingLessons).toHaveLength(7);
+  expect(new Set(readingLessons.map(lesson => lesson.level))).toEqual(new Set(["A1", "A2", "B1", "B2"]));
   for (const lesson of readingLessons) {
     for (const item of lesson.vocabulary) {
       const word = authoredWord(item.word, lesson)!;

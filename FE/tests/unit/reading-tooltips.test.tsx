@@ -54,7 +54,7 @@ it("toggles the example sentence's meaning in a bubble and closes it with Escape
 it("shows a tooltip by the selection that translates with a loading state, then opens full details", async () => {
   const user = userEvent.setup(); const lesson = toeicReadingLessons[0];
   render(<LocaleProvider><ReadingPassage lesson={lesson} /></LocaleProvider>);
-  const text = document.querySelector("[data-reading-passage] p:nth-of-type(2)")!.firstChild!;
+  const text = document.querySelector("[data-reading-passage] > div p")!.firstChild!;
   act(() => { const range = document.createRange(); range.setStart(text, 3); range.setEnd(text, 12); window.getSelection()?.removeAllRanges(); window.getSelection()?.addRange(range); document.dispatchEvent(new Event("selectionchange")); });
   const tip = screen.getByRole("group", { name: /announced/ });
   await user.click(within(tip).getByRole("button", { name: t.translate }));

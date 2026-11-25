@@ -4,14 +4,23 @@ import { Languages, X } from "lucide-react";
 import { BusyIcon } from "@/components/busy-icon";
 import { useGuest } from "@/features/guest/guest-context";
 import { useLocale } from "@/i18n/locale-provider";
+import { learningContentLocale } from "@/i18n/messages";
 import { readingWordCopy } from "@/i18n/reading-words";
 import { lookupWord, normalizeTerm, validTerm, WordApiError, type DictionaryEntry } from "@/features/vocabulary/word-notes-api";
-import { authoredWord, readingParts } from "../word-entries";
+import { authoredWord, readingParts, splitSentences } from "../word-entries";
+import { sentenceTranslations } from "../sentence-translations";
 import type { ReadingLesson } from "../catalog";
 import { ReadingWordDialog } from "./reading-word-dialog";
 import styles from "./reading-passage.module.css";
 
 type Tip = { term: string; top: number; left: number };
+export type TranslationMode = "off" | "paragraph" | "sentence";
+const MODE_KEY = "tenglish.readingTranslation";
+const modes: readonly TranslationMode[] = ["off", "paragraph", "sentence"];
+/** The chosen mode is a per-browser convenience; storage may be unavailable, so every access is guarded. */
+function storedMode(): TranslationMode {
+  try { const value = localStorage.getItem(MODE_KEY); return modes.includes(value as TranslationMode) ? value as TranslationMode : "off"; } catch { return "off"; }
+}
 
 export function ReadingPassage({ lesson }: { lesson: ReadingLesson }) {
   const { locale } = useLocale(); const t = readingWordCopy[locale];
@@ -19,11 +28,26 @@ export function ReadingPassage({ lesson }: { lesson: ReadingLesson }) {
   const [tip, setTip] = useState<Tip>();
   const [term, setTerm] = useState<string>();
   const seen = new Set<string>();
+  // Inline translations (vi/es): the whole passage by paragraph or by sentence, or one paragraph at a time.
+  const contentLocale = learningContentLocale(locale);
+  const translations = contentLocale === "en" ? undefined : sentenceTranslations[lesson.id]?.[contentLocale];
+  // The passage only renders after the learner opens a lesson (client-side), so reading storage here is safe.
+  const [mode, setModeState] = useState<TranslationMode>(storedMode);
+  const setMode = (next: TranslationMode) => { setModeState(next); setOpenParagraphs(new Set()); try { localStorage.setItem(MODE_KEY, next); } catch { /* per-browser convenience only */ } };
+  const [openParagraphs, setOpenParagraphs] = useState<Set<number>>(() => new Set());
+  const toggleParagraph = (index: number) => setOpenParagraphs(current => { const next = new Set(current); if (next.has(index)) next.delete(index); else next.add(index); return next; });
+  const words = lesson.vocabulary.map(word => word.word);
+  const parts = (text: string) => readingParts(text, words, seen).map((part, partIndex) => part.word
+    ? <button className={styles.word} key={partIndex} type="button" aria-haspopup="dialog" onClick={() => open(part.word!)}>{part.text}</button>
+    : part.text);
   useEffect(() => {
     const change = () => {
       const selection = window.getSelection(); const node = passage.current; const box = frame.current;
       if (!selection || !node || !box || selection.isCollapsed || !selection.rangeCount) return;
       if (!node.contains(selection.anchorNode) || !node.contains(selection.focusNode)) { setTip(undefined); return; }
+      // Selecting inside a translation is not an English lookup.
+      const inTranslation = (target: Node | null) => Boolean((target instanceof Element ? target : target?.parentElement)?.closest("[data-translation]"));
+      if (inTranslation(selection.anchorNode) || inTranslation(selection.focusNode)) { setTip(undefined); return; }
       const value = normalizeTerm(selection.toString().replace(/^[\s.,!?;:"“”()]+|[\s.,!?;:"“”()]+$/g, ""));
       if (!validTerm(value)) { setTip(undefined); return; }
       // Anchor the tooltip just below the selection (phones show their own copy menu above it).
@@ -40,10 +64,25 @@ export function ReadingPassage({ lesson }: { lesson: ReadingLesson }) {
   function open(value: string) { if (!validTerm(value)) return; setTerm(normalizeTerm(value)); setTip(undefined); }
   return <>
     <p className={styles.hint}>{t.hint}</p>
+    {translations && <div className={styles.modes} role="group" aria-label={t.transLabel}>
+      <span aria-hidden="true">{t.transLabel}</span>
+      {modes.map(value => <button key={value} type="button" aria-pressed={mode === value} onClick={() => setMode(value)}>{value === "off" ? t.transOff : value === "paragraph" ? t.transParagraph : t.transSentence}</button>)}
+    </div>}
     <div ref={frame} className={styles.frame}>
-      <div ref={passage} lang="en" className={styles.text} data-reading-passage>{lesson.heading && <p className={styles.heading}>{lesson.heading.map((line, index) => <span key={index}>{line}</span>)}</p>}{lesson.paragraphs.map((paragraph, index) => <p key={index}>{readingParts(paragraph, lesson.vocabulary.map(word => word.word), seen).map((part, partIndex) => part.word
-        ? <button className={styles.word} key={partIndex} type="button" aria-haspopup="dialog" onClick={() => open(part.word!)}>{part.text}</button>
-        : part.text)}</p>)}</div>
+      <div ref={passage} lang="en" className={styles.text} data-reading-passage>{lesson.heading && <p className={styles.heading}>{lesson.heading.map((line, index) => <span key={index}>{line}</span>)}</p>}{lesson.paragraphs.map((paragraph, index) => {
+        const translated = translations?.[index];
+        if (mode === "sentence" && translated) return <div key={index} className={styles.sentences}>{splitSentences(paragraph).map((sentence, sentenceIndex) => <div key={sentenceIndex} className={styles.pair}>
+          <p>{parts(sentence)}</p>
+          <p lang={contentLocale} className={styles.translation} data-translation>{translated[sentenceIndex]}</p>
+        </div>)}</div>;
+        const shown = mode === "paragraph" || openParagraphs.has(index);
+        const id = `${lesson.id}-translation-${index}`;
+        return <div key={index} className={styles.block}>
+          <p>{parts(paragraph)}</p>
+          {translated && shown && <p id={id} lang={contentLocale} className={styles.translation} data-translation>{translated.join(" ")}</p>}
+          {translated && mode === "off" && <button type="button" className={styles.paragraphToggle} aria-expanded={shown} aria-controls={shown ? id : undefined} onClick={() => toggleParagraph(index)}><Languages size={16} aria-hidden="true" />{shown ? t.transHide : t.transShow}</button>}
+        </div>;
+      })}</div>
       {tip && <SelectionTip key={tip.term} tip={tip} lesson={lesson} onDetails={() => open(tip.term)} onClose={() => setTip(undefined)} />}
     </div>
     {term && <ReadingWordDialog key={`${term}:${locale}`} term={term} lesson={lesson} onClose={() => setTerm(undefined)} />}

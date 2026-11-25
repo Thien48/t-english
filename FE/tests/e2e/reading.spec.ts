@@ -13,7 +13,9 @@ test("read, review and retry without submitting learning records", async ({ page
   await page.goto("/home/reading");
   await page.getByRole("button", { name: /Bắt đầu đọc: A morning/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
-  await page.getByText("Xem bản dịch tham khảo", { exact: true }).click();
+  // Inline translation: sentence mode puts the Vietnamese line under each English sentence.
+  await page.getByRole("button", { name: "Theo câu", exact: true }).click();
+  await expect(page.getByText("Cô đến lúc chín giờ và gọi một tách trà.")).toBeVisible();
   await showReadingSection(page, "questions");
   // One question per step (UI-010): Check appears once every question has an answer.
   const check = page.getByRole("button", { name: "Kiểm tra đáp án" }), next = page.getByRole("button", { name: "Câu tiếp", exact: true });
@@ -50,7 +52,8 @@ for (const locale of ["en", "es"] as const) test(`reading support works in ${loc
   await page.getByRole("radio", { name: "A2", exact: true }).check();
   await expect(page.getByRole("button", { name: /A morning at the café/ })).toHaveCount(0);
   await page.getByRole("button", { name: /A different way to travel/ }).click();
-  await page.getByText(locale === "en" ? "View summary" : "Ver traducción de referencia", { exact: true }).click();
+  if (locale === "en") await page.getByText("View summary", { exact: true }).click();
+  else { await page.getByRole("button", { name: "Por párrafo", exact: true }).click(); await expect(page.getByText(/^El mes pasado, Daniel empezó/)).toBeVisible(); }
   await expect(page.locator("html")).toHaveAttribute("lang", locale);
   await expect(page.locator("html")).toHaveClass(/dark/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveAttribute("lang", "en");
