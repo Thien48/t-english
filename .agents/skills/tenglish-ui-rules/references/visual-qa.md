@@ -25,6 +25,14 @@ Use the existing Playwright CLI, fixtures and axe integration described in `FE/t
 - [ ] Secondary text is ≥14px at M. Measure computed contrast on rendered backgrounds in both themes; normal text ≥4.5:1. Run the existing axe A/AA checks, investigate violations and record any manual/unmeasured cases.
 - [ ] Labels follow the selected locale; feature names intentionally kept in English are consistent.
 
+## Capture technique (UI-013/UI-014)
+
+- Write one capture spec per UI feature (`FE/tests/e2e/ui-0NN-*.spec.ts`). Run it on the desktop project only and set widths explicitly (390/768/1280/1440, light and dark). Write the images straight into `docs/reviews/evidence/<ID>/<run-id>/`. In the same spec, assert no overflow, axe A/AA on the changed region and ≥44px targets, so every capture run is also a check. Seed browser state through `addInitScript` instead of clicking through setup.
+- Capture a baseline before editing, then name runs `after-N`. Read the images at each width before the next change, and batch the fixes found in one look.
+- Full-page captures of a scrolled page draw the sticky header (and the off-screen skip link) in the middle of the image. That is a capture artifact, not a layout bug. For paged or scrolled states, take a viewport capture after `scrollIntoViewIfNeeded`.
+- When a layout offset has no obvious cause, read the matched rules through CDP (`CSS.getMatchedStylesForNode`) in a throwaway spec. `getComputedStyle` margins can read 0 for `margin:auto` inside grids. This is how the global `main{margin:auto}` was found.
+- If the first Playwright run reports "webServer exited", rerun once before debugging. A second build racing the first is the usual cause, and a build or port check settles it.
+
 ## Keep evidence stable
 
 - Store selected reviewed captures under `docs/reviews/evidence/<scope>/<run-id>/`, outside `FE/test-results` and `FE/playwright-report`. Use an explicit run ID and filenames containing screen/state, width, theme and text size.

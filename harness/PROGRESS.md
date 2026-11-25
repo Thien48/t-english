@@ -1346,3 +1346,57 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 
 - The Japanese grammar page has a search: pattern, meaning (with or without diacritics), example or lesson number. It filters by JLPT level (N5/N4/N3; Minna lessons 1–25 ≈ N5, 26–50 ≈ N4) and by grammar type. Results show 5 at a time, with a link to open the whole group.
 - PASS: units 454/454; e2e 200/0 across the Japanese and course specs. JPN-004 V1 was also recorded. Captures are in docs/reviews/evidence/jpn-006/2026-11-23.
+
+## 2026-11-25 — UI-013 design foundation + app shell (V1 passed, waiting for V2)
+
+- The user installed the UI/UX Pro Max, Impeccable, shadcn and Playwright CLI skills, then asked for a production-polish pass. They chose this scope: shell + tokens first, adopt shadcn/ui, tracked as a feature.
+- shadcn/ui was set up by hand (`init` would have rewritten globals.css). The setup is components.json (new-york, Radix, lucide) plus Button and Skeleton. An `@theme inline` block maps background, primary, muted, border, ring and the other semantic colors onto the existing green tokens. New tokens: the system UI font stack, `--text-secondary`, `--radius-tight`/`--radius-full`, weights and `--duration-fast`.
+- Shell changes:
+  - The tablet header (761–1180px) stays on one row with icon buttons that keep their accessible names.
+  - The sidebar drops its 10px descriptions. Labels are 15px and groups 14px. The active item has a tint, an inset bar and a heavier label.
+  - The features menu groups flow in columns.
+  - Radius and shadow come from tokens. The avatar and logo mark are solid primary.
+  - On the login page, the guest entry is now a secondary action. The text-size segments are 34px.
+- PASS: lint, typecheck, units 501/501, shell browser specs 222/0 (then 79/0 after the final CSS change), and the new ui-013-shell-review spec (390/768/1280/1440 light/dark, axe on header and sidebar, no overflow). Captures and notes are in docs/reviews/evidence/UI-013. Full --frontend was not run.
+
+## 2026-11-25 — UI-014 word-set detail polish (V1 passed, waiting for V2)
+
+- The user asked for "all FE skills" on the word-set screen and chose a presentation-only polish (UI-014) over starting VOCAB-012. UI-013 is now blocked only on its V2 review.
+- impeccable polish/craft-floor, design-taste and web-design-guidelines were applied:
+  - 880px measure.
+  - Easy/Hard as action rows: Easy gets a tint, an accent border and a filled icon, instead of a solid half-screen block.
+  - Semibold h1 with no ring under programmatic focus, and an aligned meta row.
+  - Two-column word rows from 768px with a round 44px speaker.
+  - The clue box has a full border instead of a left bar.
+  - Shell: short pages are no longer vertically centred.
+- PASS: units 501/501, typecheck, lint, 13 browser specs 172/0 (14 skipped by design), the ui-014 capture spec (axe, targets, overflow), and the impeccable detector with no findings.
+
+## 2026-11-25 — UI-014 mockup rebuild and UI skill retrospective
+
+- The user found the polished desktop "still ugly and too empty" and supplied the VOCAB-012 mockup. UI-014 scope was extended: the layout is built now, and learned words are kept in the existing browser store. VOCAB-012 still owns the account persistence (V21 plus API).
+- Built: a header band with a progress card (count, bar, ring), a tablist, a start card with Easy/Hard, and learned rows (checkbox, word, IPA, meaning, audio, status chip, expandable definition). Rows switch layout with a container query; paging is 5 per page with View all. Copy is in VI/EN/ES/JA. The old detail styles were removed.
+- PASS: typecheck, lint, units 502/502, browser 49/0 (14 skipped by design), ui-014 capture (axe, targets, overflow), and the impeccable detector with no findings.
+- Retrospective written into the tenglish-ui-rules skill. It now covers the sibling-skill roles (impeccable, ui-ux-pro-max, shadcn without init, playwright-cli), mockup intake, the desktop composition rules, the main{margin:auto} trap, and capture technique (per-feature capture spec, full-page sticky artifact, CDP matched-rule probing).
+
+## 2026-11-25 — VOCAB-013 example sentences from Tatoeba (V1 passed, waiting for V2)
+
+- The user asked for a full example sentence per word and chose Tatoeba for all 7 levels. UI-014 is now blocked on its V2 review.
+- The offline script scripts/add-word-examples.mjs (helpers in word-examples-lib.mjs, unit-tested) picks real sentences:
+  - plain English, 4–16 words, whole-word or regular-inflection match;
+  - a blocklist for violence, profanity and alcohol;
+  - a linked Vietnamese translation preferred;
+  - no sentence repeated within a set.
+- Coverage is 5,000 of 5,016 words, 3,090 with Vietnamese. The level JSON grew to 1.4 MB in total; each level is still loaded on demand.
+- PASS: units 506/506, lint, typecheck, 5 browser specs 42/0 (6 skipped by design), and the capture spec with the example link, overflow and axe checks.
+
+## 2026-11-25 — JPN-008 started
+
+- Added minna-supplement.json (571 nouns, 58 patterns, draft), Nouns category, quiz nouns; JPN-007 follow-ups (romaji, 0.5 s auto-translate, notes removed). V1 pass (80 unit, 23 desktop e2e, lint, typecheck). VOCAB-013 set to blocked pending its V2.
+
+## 2026-11-25 — UI-015 started
+
+- Live romaji endpoint; impeccable dual-agent critique; shared header band, vocabulary rows + pager, practice setup panel. Grammar/kanji/translator body still pending.
+
+## 2026-11-25 — UI-015 V1 passed
+
+- Grammar, kanji and translator bodies reworked; sticky view switches; phone row bug fixed. 99 unit, 56 e2e (3 projects), detector clean. Waiting for V2.

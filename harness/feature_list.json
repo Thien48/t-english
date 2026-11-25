@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-24",
+  "updated_at": "2026-11-25",
   "features": [
     {
       "id": "UI-006",
@@ -11563,6 +11563,388 @@
           "observation": "The English floating dictionary is hidden on /japanese and /japanese-* pages; JPN-007 adds a separate section instead of reusing it."
         }
       ],
+      "blocked_reason": null
+    },
+    {
+      "id": "UI-013",
+      "name": "Design foundation and app shell polish: shadcn/ui foundation mapped to the green tokens, header, sidebar and menus",
+      "description": "User-requested 2026-11-25 (\"production-ready polish\" brief; scope chosen: shell + tokens first, adopt shadcn/ui, tracked). Mode: STANDARD. Adds the shadcn/ui foundation (components.json, Radix base, semantic Tailwind colors mapped onto design-tokens.css so the green brand and light/dark themes stay the single palette) and polishes the shared learning shell: one-row header at tablet width, calmer sidebar (14px+ labels, no 10px descriptions, flat active state), features/profile menus, consistent radius/type tokens. Business logic, APIs, auth, routing, state and individual section pages are unchanged; later sections follow as their own features.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "UI-013-AC1",
+          "description": "shadcn/ui is set up without a parallel palette: components.json (Radix base, lucide), Button and Skeleton primitives, and Tailwind semantic colors (background, foreground, primary, muted, border, ring, destructive, card, popover) resolve to the existing design tokens in light and dark."
+        },
+        {
+          "id": "UI-013-AC2",
+          "description": "The shell header stays on one row at 768, 1280 and 1440px and stays compact at 320-390px; the sidebar shows grouped labels at 14px or more with a flat, non-color-only active state; menus use the shared radius, overlay shadow and type tokens; the brand mark uses the body font stack."
+        },
+        {
+          "id": "UI-013-AC3",
+          "description": "Existing shell behavior is kept: course switch, features menu, mobile drawer, profile menu, preferences, quick dictionary, navigation pending indicator, skip link, guest shell; no horizontal overflow at 390/768/1280/1440 in light and dark; targets at least 44x44; axe A/AA clean."
+        },
+        {
+          "id": "UI-013-AC4",
+          "description": "Baseline and after captures (login, course chooser, English home, open menus, history normal/empty/error) at 390/768/1280/1440 in light and dark are stored under docs/reviews/evidence/UI-013/<run-id> and reviewed."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-013-V1",
+          "description": "learning-shell unit tests, shell-related browser specs (account-menu-coordination, course-selection, guest-mobile-menu, home-composition, shared-navigation-dialog, ui-011-ux-followups, ui-013-shell-review), lint, typecheck and build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-013-AC1",
+            "UI-013-AC2",
+            "UI-013-AC3"
+          ]
+        },
+        {
+          "id": "UI-013-V2",
+          "description": "User visual review of the before/after captures.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "UI-013-AC2",
+            "UI-013-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "UI-013-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-25T11:34:09Z",
+          "revision": "5d76242cf32f253dc5deb82c516ebd46c9cfb149",
+          "working_tree": "dirty",
+          "diff_fingerprint": "81814dba0e60dba0c86ee3be2ddf0771ff8153663cecea5a18f13ebc643d771b",
+          "cwd": ".",
+          "scope": "FE/components.json, FE/package.json, FE/package-lock.json, FE/src/app/design-tokens.css, FE/src/app/globals.css, FE/src/components/ui/button.tsx, FE/src/components/ui/skeleton.tsx, FE/src/features/home/components/learning-shell.tsx, FE/tests/e2e/ui-013-shell-review.spec.ts, harness/verify.mjs; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (D:): npm.cmd run lint; npm.cmd run typecheck; npm.cmd test; npx.cmd --no-install playwright test (account-menu-coordination, course-selection, guest-mobile-menu, home-composition, shared-navigation-dialog, ui-011-ux-followups, design-foundation, card-surfaces, auth, guest, dictionary-header-button, ipa-localization, mobile-scroll, scroll-economy, section-unavailable specs); rerun of auth, account-menu-coordination, preferences-japanese-size, home-composition, guest-mobile-menu, course-selection, locale-visual-review after the final CSS change; UI013_RUN=after-3 ui-013-shell-review.spec.ts --project=desktop. Root: node harness/verify.mjs; node --test harness/verify.test.mjs",
+          "summary": "Lint and typecheck clean; units 501/501 (80 files); shell browser specs 222 passed / 24 skipped by design, final rerun 79 passed / 8 skipped; ui-013-shell-review 2/2 (no overflow at 390/768/1280/1440 light+dark, axe wcag2a/aa on header+sidebar clean, tablet/desktop header targets >= 32px); the e2e production build succeeded. Full --frontend (all browser specs) was NOT run: per the batch-verification preference it is left for commit time."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/home/components/learning-shell.tsx",
+          "observation": "Shared header/sidebar/menus for /home and /guest; sidebar items carried 10px descriptions; header labels were bare text nodes."
+        },
+        {
+          "path": "FE/src/app/globals.css",
+          "observation": "73KB of layered, minified page/shell rules; shell header wrapped to three rows at 761-1100px; mixed 9-18px radii; Arial body font."
+        },
+        {
+          "path": "FE/src/app/design-tokens.css",
+          "observation": "Green light/dark token set (bg, surface, text, muted, line, accent, action, radius, space); no Tailwind semantic color mapping."
+        },
+        {
+          "path": "FE/components.json",
+          "observation": "Absent before UI-013: no shadcn/ui setup."
+        }
+      ],
+      "blocked_reason": "Waiting only for the user visual review (UI-013-V2) of docs/reviews/evidence/UI-013/after-3 versus baseline; V1 passed."
+    },
+    {
+      "id": "UI-014",
+      "name": "Word-set detail screen redesign after the user mockup: header with progress, Study list / Statistics tabs, start card, learned rows with pagination",
+      "description": "User-requested 2026-11-25 (screenshot of the B1 set screen, \"apply all FE skills\"). Mode: STANDARD, presentation only, chosen over starting VOCAB-012. Polishes the word-set detail and practice views (impeccable polish, design-taste-frontend, web-design-guidelines, responsive-ui-ux, vercel-react-best-practices) on the UI-013 tokens. Set data, practice rules, progress storage, ?set= deep links, focus behavior and copy are unchanged; VOCAB-012 (learned words, tabs, pagination) stays pending and later builds on this. Scope extended 2026-11-25 by the user (\"still too empty on desktop, make it like the mockup\"): the VOCAB-012 mockup layout is built now with learned words kept in the existing browser store (tenglish.wordSets); VOCAB-012 later moves that state to the account (V21 + API) without changing the layout. Mockup items without a product counterpart (illustrated torii artwork, Upgrade to Pro, notifications) are omitted.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "UI-014-AC1",
+          "description": "The set detail and practice views keep a readable measure (about 880px max) at 1280/1440 and wider; the title keeps its text with a single aligned meta row (word count and pass badges)."
+        },
+        {
+          "id": "UI-014-AC2",
+          "description": "The two practice choices read as actions with an icon, title and hint; Easy stays the primary choice without a half-screen filled block; both remain reachable above the word list."
+        },
+        {
+          "id": "UI-014-AC3",
+          "description": "Word rows: audio control visibly interactive (44x44), word + IPA in one column and meaning (VI) + definition in a second column from 768px, stacked on phones; heading weights consistent."
+        },
+        {
+          "id": "UI-014-AC4",
+          "description": "No horizontal overflow at 390/768/1280/1440 in light and dark; axe A/AA clean; existing word-sets unit and browser tests pass; captures stored under docs/reviews/evidence/UI-014/<run-id>."
+        },
+        {
+          "id": "UI-014-AC5",
+          "description": "Mockup layout: header with level badge, title, word count/level meta and a progress card (learned / total, bar and percentage); Study list / Statistics tabs (keyboard tablist); start card with Easy (primary) and Hard; rows with a learned checkbox, word, IPA, meaning, audio, text+icon status and an expandable definition; 5 words per page with pagination, a range label and View all. Learned state persists in browser storage and survives reload; the page still works when storage is blocked."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-014-V1",
+          "description": "word-sets unit tests, word-sets/word-quiz/word-review browser specs, a ui-014 capture spec with axe, lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-014-AC1",
+            "UI-014-AC2",
+            "UI-014-AC3",
+            "UI-014-AC4",
+            "UI-014-AC5"
+          ]
+        },
+        {
+          "id": "UI-014-V2",
+          "description": "User visual review of the before/after captures.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "UI-014-AC1",
+            "UI-014-AC2",
+            "UI-014-AC3",
+            "UI-014-AC5"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "UI-014-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-25T12:33:29Z",
+          "revision": "5d76242cf32f253dc5deb82c516ebd46c9cfb149",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6acff75bf66076640ee85a1519e147f69a46c12f669b8e623f5480b9b2d14b8a",
+          "cwd": ".",
+          "scope": "FE/src/app/globals.css, FE/src/features/word-sets/speak.ts, FE/src/features/word-sets/use-word-set-store.ts, FE/src/features/word-sets/word-set-detail.module.css, FE/src/features/word-sets/word-set-detail.tsx, FE/src/features/word-sets/word-sets.module.css, FE/src/features/word-sets/word-sets.tsx, FE/src/i18n/word-sets.ts, FE/tests/e2e/ui-014-word-set-review.spec.ts, FE/tests/unit/word-sets.test.tsx; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (D:): npm.cmd run typecheck; npm.cmd run lint; npm.cmd test (full); UI014_RUN=mockup-3 npx.cmd --no-install playwright test ui-014-word-set-review, word-sets, word-quiz, word-review, toeic-path, locale-visual-review, preferences-japanese-size specs (desktop/tablet/mobile); earlier in the session the shell-related specs after the margin fix (172/0). Root: impeccable detect on the word-sets files",
+          "summary": "Typecheck and lint clean; units 502/502 (80 files, incl. new learned/paging/tabs test); browser 49 passed / 14 skipped by design / 0 failed; ui-014 capture: no overflow at 390/768/1280/1440 light+dark, axe wcag2a/aa clean on detail and statistics, main-content buttons >= 44px; impeccable detector: no findings. Full --frontend not run (left for commit time)."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/word-sets/word-sets.tsx",
+          "observation": "Set detail: bordered back button, h1 \"Level · Topic · Set n\", count + pass badges, two full-width mode buttons (Easy filled), h2 list title, word rows of speaker + word/IPA/VI/definition stacked."
+        },
+        {
+          "path": "FE/src/features/word-sets/word-sets.module.css",
+          "observation": "Page has no max width, so rows and definitions span the full content area on wide screens."
+        },
+        {
+          "path": "FE/src/features/word-sets/use-word-set-store.ts",
+          "observation": "Browser-only store (tenglish.wordSets) with level and Easy/Hard pass flags; no learned-word state before UI-014."
+        }
+      ],
+      "blocked_reason": "Waiting only for the user visual review (UI-014-V2) of docs/reviews/evidence/UI-014/mockup-3; V1 passed."
+    },
+    {
+      "id": "VOCAB-013",
+      "name": "Example sentences for the A1-C2 and TOEIC word sets from Tatoeba",
+      "description": "User-requested 2026-11-25 (\"add a complete example sentence\" in the expanded word row). Mode: STANDARD (static content + presentation; no API, schema or auth). Source chosen by the user: Tatoeba exports (CC BY 2.0 FR) for all 7 levels at once. An offline script picks, per word, a short real sentence containing the word (Vietnamese translation preferred when linked), stores the Tatoeba ids for attribution, and the set screen shows it in the expanded row. Words without a suitable sentence show none. Builds on the UI-014 set screen (awaiting its V2) without depending on its status.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-013-AC1",
+          "description": "FE/scripts/add-word-examples.mjs reads the downloaded Tatoeba TSV exports (not committed) and writes example {en, id, vi?, viId?} into the 7 level JSON files deterministically; whole-word matching (exact form preferred, then regular inflections), 4-16 words, sentence punctuation, a small blocklist for offensive or violent content, no repeated sentence within a set; prints coverage per level."
+        },
+        {
+          "id": "VOCAB-013-AC2",
+          "description": "The expanded word row shows the example (word emphasised) and its Vietnamese translation when present, with a Tatoeba source link; all locales; the expand control is available for every locale when an example exists."
+        },
+        {
+          "id": "VOCAB-013-AC3",
+          "description": "Attribution: data LICENSE.md, the word-lists README and the page footer credit Tatoeba (CC BY 2.0 FR) next to the existing NGSL and Britfone credits."
+        },
+        {
+          "id": "VOCAB-013-AC4",
+          "description": "Existing word-set behaviour, practice, tests and layout are unchanged; no overflow at 390/768/1280/1440 with long examples; axe clean."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-013-V1",
+          "description": "Script run output (coverage), a unit test for the matcher, word-sets unit and browser specs, the ui-014 capture spec, lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-013-AC1",
+            "VOCAB-013-AC2",
+            "VOCAB-013-AC3",
+            "VOCAB-013-AC4"
+          ]
+        },
+        {
+          "id": "VOCAB-013-V2",
+          "description": "User review of a sample of examples per level.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "VOCAB-013-AC1",
+            "VOCAB-013-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "VOCAB-013-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-25T12:46:25Z",
+          "revision": "5d76242cf32f253dc5deb82c516ebd46c9cfb149",
+          "working_tree": "dirty",
+          "diff_fingerprint": "5239304e8f2571781106f13b8b0a86b97b413936e6cfe54a3547300d1351ffaa",
+          "cwd": ".",
+          "scope": "FE/scripts/add-word-examples.mjs, FE/scripts/word-examples-lib.mjs, FE/scripts/word-lists/README.md, FE/src/features/word-sets/data-types.ts, FE/src/features/word-sets/data/LICENSE.md, FE/src/features/word-sets/data/a1.json, FE/src/features/word-sets/data/a2.json, FE/src/features/word-sets/data/b1.json, FE/src/features/word-sets/data/b2.json, FE/src/features/word-sets/data/c1.json, FE/src/features/word-sets/data/c2.json, FE/src/features/word-sets/data/toeic.json, FE/src/features/word-sets/word-set-detail.module.css, FE/src/features/word-sets/word-set-detail.tsx, FE/src/features/word-sets/word-sets.tsx, FE/src/i18n/word-sets.ts, FE/tests/e2e/ui-014-word-set-review.spec.ts, FE/tests/unit/word-examples-lib.test.ts; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (D:): node scripts/add-word-examples.mjs --source <scratch Tatoeba exports 2026-11-25>; npm.cmd test (full); npm.cmd run lint; npm.cmd run typecheck; npx.cmd --no-install playwright test ui-014-word-set-review, word-sets, word-quiz, word-review, toeic-path specs; UI014_RUN=examples-2 ui-014 capture",
+          "summary": "Coverage: A1 500/500 (498 VI), A2 700/700 (647), B1 800/800 (650), B2 809/809 (533), C1 477/480 (107), C2 476/477 (151), TOEIC 1238/1250 (504). Full units pass incl. the new matcher test; lint and typecheck clean; browser 42 passed / 6 skipped by design; capture spec checks the example link, overflow and axe at 390/768/1280/1440 light+dark. Full --frontend not run."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/word-sets/data/a1.json",
+          "observation": "Words carry word, ipa, vi, definition, rank; no examples."
+        },
+        {
+          "path": "FE/scripts/build-word-sets.mjs",
+          "observation": "Generates the level JSON from the NGSL/NAWL/TSL lists; examples are added by a separate step."
+        }
+      ],
+      "blocked_reason": "Waiting for the user to sample examples per level (VOCAB-013-V2); paused on 2026-11-25 so JPN-008 can be in progress."
+    },
+    {
+      "id": "JPN-008",
+      "name": "Complete Minna no Nihongo lessons 1-25 (N5) vocabulary and grammar",
+      "description": "User-requested 2026-11-25: the N5 vocabulary and grammar pages are incomplete compared with the full Minna no Nihongo lesson 1-25 syllabus (vnjpclub.com/minna-no-nihongo was named as the reference). The current data (minna-vocabulary.json, minna-grammar.json, user-supplied 2026-11-17) has no nouns and lacks grammar points (lessons 3, 10 and 11 among others). Decision: third-party site text (VNJPCLUB, (c)) is not copied; the lesson order, headwords and pattern names follow the Minna syllabus, and the Vietnamese meanings, explanations and examples are written for T-English in a separate supplement file marked draft until the user reviews it. Mode: STANDARD (static content + presentation; no API, schema or auth). Also records the JPN-007 follow-ups from the same day: romaji under Japanese translations and auto-translate after a 0.5 s pause.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [
+        "JPN-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-008-AC1",
+          "description": "A supplement data file adds the nouns (including pronouns, question words, counters and places) of every Minna lesson 1-25, plus missing verbs/adjectives/adverbs, each with lesson, kana, kanji (or kana) and an original Vietnamese meaning; no duplicates of the existing curated entries; review_status is draft with a visible note until the user confirms."
+        },
+        {
+          "id": "JPN-008-AC2",
+          "description": "The vocabulary page gets a Nouns category (first pill) with search, lesson filter, hide-meaning and speech working like the other categories; EN/VI/ES/JA copy."
+        },
+        {
+          "id": "JPN-008-AC3",
+          "description": "Missing grammar points for lessons 1-25 (at least one per lesson, including 3, 10 and 11) are added with an original Vietnamese explanation and examples, shown in the existing grammar page and its search."
+        },
+        {
+          "id": "JPN-008-AC4",
+          "description": "Practice and forms features keep working: the conjugation engine ignores nouns, quiz vocab questions may include nouns, and existing unit/e2e tests pass."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-008-V1",
+          "description": "Unit tests for data integrity (every lesson 1-25 has nouns and grammar, no duplicate kana+kanji, required fields) and the Nouns category; lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-008-AC1",
+            "JPN-008-AC2",
+            "JPN-008-AC3",
+            "JPN-008-AC4"
+          ]
+        },
+        {
+          "id": "JPN-008-V2",
+          "description": "The user samples lessons and confirms the content (review_status becomes reviewed).",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "JPN-008-AC1",
+            "JPN-008-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "JPN-008-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-25T13:43:03Z",
+          "revision": "5d76242cf32f253dc5deb82c516ebd46c9cfb149",
+          "working_tree": "dirty",
+          "diff_fingerprint": "eaa1b00243f2f144b5e9a4aebbbebdb94d43c0f20a561416932c7dbc344ead38",
+          "cwd": "FE",
+          "command": "npm.cmd test -- tests/unit/japanese tests/unit/translate; npx.cmd eslint src/features/japanese src/i18n/japanese-minna.ts <tests>; npx.cmd tsc --noEmit -p .; npx.cmd --no-install playwright test tests/e2e/japanese-minna.spec.ts tests/e2e/japanese-grammar-search.spec.ts tests/e2e/japanese-translate.spec.ts --project=desktop",
+          "scope": "Fingerprint covers: FE/src/features/japanese FE/src/i18n/japanese-minna.ts FE/src/i18n/japanese-translate.ts FE/src/i18n/reading-words.ts FE/src/features/reading/components/reading-word-dialog.tsx FE/src/server/translate FE/next.config.ts FE/package.json FE/tests/unit/japanese-minna-supplement.test.ts FE/tests/unit/japanese-minna-content.test.ts FE/tests/unit/japanese-minna-ui.test.tsx FE/tests/unit/japanese-grammar-search.test.tsx FE/tests/unit/japanese-translate.test.tsx FE/tests/unit/translate-reading.test.ts FE/tests/unit/translate-handler.test.ts FE/tests/e2e/japanese-minna.spec.ts FE/tests/e2e/japanese-grammar-search.spec.ts",
+          "summary": "PASS 80/80 Japanese unit tests (incl. new supplement integrity test) + translate reading/handler tests; lint and typecheck clean; 23 desktop e2e passed (1 intentional skip), including the production build with kuromoji as a server external package. Data: 571 nouns and 58 grammar patterns, every lesson 1-25 covered. Full --frontend not run."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/japanese/minna-content.ts",
+          "observation": "Loads minna-vocabulary.json (verbs, adjectives, adverbs, phrases) and minna-grammar.json (8 thematic sections, 65 items)."
+        }
+      ],
+      "blocked_reason": "V1 passed; waiting for the user to sample the draft nouns and patterns (JPN-008-V2). Paused 2026-11-25 so UI-015 can be in progress."
+    },
+    {
+      "id": "UI-015",
+      "name": "Redesign the Japanese course screens (kanji catalog, vocabulary, grammar, practice, translator)",
+      "description": "User-requested 2026-11-25: use all the UI/UX skills to rework every page of the Japanese section first (the vocabulary card grid was shown as the example). Follows tenglish-ui-rules: impeccable critique from real screenshots, then structure (header band, view switch, bordered work panel, table-like rows with pagination, width caps) per the desktop-composition rules, 375px first, light/dark, S/M/L, EN/VI/ES/JA. Content, progress, APIs and the translator behaviour stay as they are. Also records the JPN-007 follow-up of the same day: live romaji while typing Japanese through POST /api/v1/translate/reading (local kuromoji, CSRF, zod, own 120/min bucket, never the MyMemory provider or its daily budget). Mode: STANDARD. Builds on the UI-013 shell tokens already in the tree without depending on its status (UI-013 awaits its V2).",
+      "priority": "P2",
+      "status": "in_progress",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "UI-015-AC1",
+          "description": "Each Japanese screen (japanese, japanese-vocabulary, japanese-grammar, japanese-practice, japanese-translate) has a structured header band and one bordered work panel on desktop, capped width, no empty half-screens, and a compact phone layout starting at 375px."
+        },
+        {
+          "id": "UI-015-AC2",
+          "description": "Vocabulary renders as table-like rows on wide panels (term, reading, meaning, tags, actions) with an expandable forms row and pagination instead of a 500+ card grid; phones collapse rows to two lines."
+        },
+        {
+          "id": "UI-015-AC3",
+          "description": "44x44 targets, secondary text >= 14px, >= 4.5:1 contrast in both themes, keyboard/focus order, reduced motion, S/M/L text and EN/VI/ES/JA preserved; no horizontal overflow at 320/375/768/1024/1440."
+        },
+        {
+          "id": "UI-015-AC4",
+          "description": "Typing Japanese in the translator shows romaji under the source after a short pause without any translation request; the reading endpoint validates, requires CSRF, has its own rate limit and never calls the provider."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-015-V1",
+          "description": "Unit and Playwright specs for the changed screens (desktop/tablet/mobile, axe light/dark), a review capture spec under docs/reviews/evidence/UI-015, impeccable detect on changed files, lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-015-AC1",
+            "UI-015-AC2",
+            "UI-015-AC3",
+            "UI-015-AC4"
+          ]
+        },
+        {
+          "id": "UI-015-V2",
+          "description": "The user reviews the before/after captures.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "UI-015-AC1",
+            "UI-015-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "UI-015-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-25T14:28:37Z",
+          "revision": "5d76242cf32f253dc5deb82c516ebd46c9cfb149",
+          "working_tree": "dirty",
+          "diff_fingerprint": "3d247d0d85d706462ff3015af1e47996b5bc64a839acaea5768e1c95711ee11d",
+          "cwd": "FE",
+          "command": "npm.cmd test -- tests/unit/japanese tests/unit/translate; npx.cmd eslint src/features/japanese src/i18n; npx.cmd tsc --noEmit -p .; npx.cmd --no-install playwright test tests/e2e/japanese-minna.spec.ts tests/e2e/japanese-grammar-search.spec.ts tests/e2e/japanese-translate.spec.ts tests/e2e/japanese-catalog.spec.ts tests/e2e/course-selection.spec.ts (desktop, tablet, mobile); UI015_RUN=after-5 review capture; impeccable detect --json FE/src/features/japanese",
+          "scope": "Fingerprint covers: FE/src/features/japanese FE/src/features/guest/guest.module.css FE/src/i18n/japanese-minna.ts FE/src/i18n/japanese-translate.ts FE/src/server/translate FE/src/server/auth/dispatch.ts FE/tests/unit/japanese-translate.test.tsx FE/tests/unit/translate-handler.test.ts FE/tests/e2e/japanese-minna.spec.ts FE/tests/e2e/japanese-translate.spec.ts FE/tests/e2e/ui-015-japanese-review.spec.ts",
+          "summary": "PASS 99 unit tests (Japanese + translate handler incl. the reading endpoint); lint and typecheck clean; 56 e2e passed across desktop/tablet/mobile (40 intentional project skips) with axe in light/dark; detector 0 findings (text scan only). Captures inspected: docs/reviews/evidence/UI-015/before and after-1..after-5 (incl. scrolled sticky switches and phone verb rows). Full --frontend not run. Follow-up the same day: the kanji select circle got a visible 'Chọn / Bỏ chọn' label with a drawn check icon (accessible name unchanged), and the noun draft note was removed from the vocabulary band at the user's request; 80 Japanese unit tests and 118 e2e (kanji game, catalog, course selection, Minna; 3 projects) passed, detector 0 findings, captures in after-6."
+        }
+      ],
+      "existing_implementation": [],
       "blocked_reason": null
     }
   ]

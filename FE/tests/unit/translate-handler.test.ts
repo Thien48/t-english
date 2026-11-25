@@ -48,7 +48,7 @@ describe('POST /api/v1/translate', () => {
     const response = await post({ text: ' こんにちは ', direction: 'ja-vi' }, { 'x-real-ip': '198.51.100.7' });
     expect(response.status).toBe(200);
     expect(response.headers.get('cache-control')).toBe('no-store');
-    expect(await response.json()).toEqual({ direction: 'ja-vi', text: 'こんにちは', translation: 'xin chào', source: 'MyMemory', sourceUrl: 'https://mymemory.translated.net/' });
+    expect(await response.json()).toEqual({ direction: 'ja-vi', text: 'こんにちは', translation: 'xin chào', reading: null, source: 'MyMemory', sourceUrl: 'https://mymemory.translated.net/' });
     reply = mymemory('こんにちは');
     expect((await post({ text: 'xin chào', direction: 'vi-ja' })).status).toBe(200);
     expect(calls).toEqual([['こんにちは', 'ja', 'vi'], ['xin chào', 'vi', 'ja']]);
@@ -115,6 +115,35 @@ describe('POST /api/v1/translate', () => {
     }
     limits.broken = true;
     expect((await post({ text: '机', direction: 'ja-vi' })).status).toBe(503);
+  });
+});
+
+describe('POST /api/v1/translate/reading', () => {
+  const read = (body: unknown, headers: Record<string, string> = {}) => dispatchNextBackend(new Request(`${ORIGIN}/api/v1/translate/reading`, {
+    method: 'POST', headers: { 'content-type': 'application/json', origin: ORIGIN, 'x-xsrf-token': token, ...headers }, body: JSON.stringify(body),
+  }), ['api', 'v1', 'translate', 'reading'], ctx, { translate: deps });
+
+  it('returns romaji from the local reader without calling the provider or its daily budget', async () => {
+    const reader = async (text: string) => `romaji:${text}`;
+    let daily = 0;
+    deps = { ...deps, service: createTranslateService({ limiter: { ...limiter, async reserveDaily() { daily++; return true; } }, provider, clock, reader }) };
+    const response = await read({ text: ' 食べます ' }, { 'x-real-ip': '198.51.100.7' });
+    expect(response.status).toBe(200);
+    expect(response.headers.get('cache-control')).toBe('no-store');
+    expect(await response.json()).toEqual({ reading: 'romaji:食べます' });
+    expect(calls).toEqual([]);
+    expect(daily).toBe(0);
+    expect(consumed).toEqual(['reading-anon:198.51.100.7']);
+  });
+
+  it('validates the body, requires CSRF and answers 429 when the reading bucket is full', async () => {
+    expect((await read({ text: '' })).status).toBe(400);
+    expect((await read({ text: 'あ'.repeat(151) })).status).toBe(400);
+    expect((await read({ text: 'あ', direction: 'ja-vi' })).status).toBe(400);
+    expect((await read({ text: 'あ' }, { 'x-xsrf-token': 'wrong' })).status).toBe(403);
+    expect(consumed).toEqual([]);
+    limits.consume = false;
+    expect((await read({ text: 'あ' })).status).toBe(429);
   });
 });
 

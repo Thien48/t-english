@@ -4,6 +4,7 @@ import { dictionaryConfig } from "../dictionary/config";
 import { createTranslationProvider } from "../dictionary/provider";
 import { createLimiter } from "../rate-limit";
 import type { TranslateDeps } from "./handlers";
+import { readingOf } from "./reading";
 import { createTranslateService } from "./service";
 
 let deps: TranslateDeps | undefined;
@@ -13,7 +14,7 @@ export function defaultTranslateDeps(ctx: AuthContext): TranslateDeps {
   if (!deps) {
     const config = dictionaryConfig();
     deps = Object.freeze({
-      service: createTranslateService({ limiter: createLimiter(ctx.db, config.limiterKey, ctx.clock), provider: createTranslationProvider(), clock: ctx.clock }),
+      service: createTranslateService({ limiter: createLimiter(ctx.db, config.limiterKey, ctx.clock), provider: createTranslationProvider(), clock: ctx.clock, reader: readingOf }),
       trustedClientIpHeader: config.trustedClientIpHeader,
     });
   }

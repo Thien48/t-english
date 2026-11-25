@@ -12,9 +12,18 @@ Use this skill for T-English UI implementation and visual review. Keep feature a
 1. Follow root and `FE/AGENTS.md`; load only the authorized feature context. Use `approve-todo` when requested, reusing the approved checklist. UI work is usually FAST/STANDARD; API/auth/data changes require the applicable existing authorization and stricter checks, not automatic permission from this skill.
 2. Inspect the actual tokens/components before editing. Use `FE/src/app/design-tokens.css`, `FE/src/components/app-card.tsx`, `FE/src/components/app-select.tsx` and existing Lucide icons. Preserve Light/Dark and text-size preferences. Do not invent a parallel palette, type scale or design system.
 3. Read [layout rules](references/layout-rules.md) and only the relevant section of [learning patterns](references/learning-ui.md).
-4. Use `responsive-ui-ux` for phone/tablet/desktop decisions and its viewport test matrix, `design-taste-frontend` for visual decisions, `web-design-guidelines` for UI/accessibility review, and `vercel-react-best-practices` when changing React/Next code. Read their actual instructions when applying them; do not copy them here. These installed skills live in sibling directories under `.agents/skills/`.
-5. Start layout work at 375px; then verify tablet/desktop and enlarged text. Follow [visual QA](references/visual-qa.md): capture real screens, inspect, fix significant issues and recapture changed states. Never infer visual success from a build or screenshots not inspected.
-6. Report scoped changes, commands, image paths and remaining failures/skips. Keep product status/evidence in Harness, not in this skill.
+4. Use the sibling skills under `.agents/skills/` for their own jobs, and read their actual instructions when applying them; do not copy them here:
+   - `impeccable`: critique first (name concrete problems from a real screenshot), then `polish` and its craft floor. Run `.claude/skills/impeccable/scripts/impeccable detect --json <changed files>` once at the end.
+   - `design-taste-frontend`: visual decisions.
+   - `responsive-ui-ux`: phone/tablet/desktop decisions and its viewport matrix.
+   - `web-design-guidelines`: UI and accessibility review.
+   - `vercel-react-best-practices`: React/Next code.
+   - `ui-ux-pro-max`: patterns and references only. Never import its palettes or fonts: the green tokens are the palette.
+   - `shadcn`: primitives in `FE/src/components/ui`, with semantic colors already mapped onto the tokens. Never run `shadcn init`, because it rewrites `globals.css`. Add items with `add <item>` after a `--dry-run`.
+   - `playwright-cli`: interactive debugging only. Evidence comes from repository Playwright specs.
+5. When the user supplies a mockup, follow [desktop composition](references/layout-rules.md#desktop-composition-and-mockups): map each element to an existing product capability, list what is omitted and why, and check whether a pending tracked feature already owns that design before building.
+6. Start layout work at 375px; then verify tablet/desktop and enlarged text. Follow [visual QA](references/visual-qa.md): capture real screens, inspect, fix significant issues and recapture changed states. Never infer visual success from a build or screenshots not inspected.
+7. Report scoped changes, commands, image paths and remaining failures/skips. Keep product status/evidence in Harness, not in this skill.
 
 ## Project constraints
 
@@ -25,4 +34,5 @@ Use this skill for T-English UI implementation and visual review. Keep feature a
 - Interactive targets are at least 44×44px; entire answer rows activate their radio. Full-card actions retain one keyboard-accessible semantic action without nested interactive elements.
 - Reading highlights preserve line height/text and mark only the first occurrence of each authored term across the passage. Do not infer that adjacent terms share a meaning.
 - Correct/incorrect feedback includes an icon and text, not color alone. Secondary learner-facing text is at least 14px; normal text contrast is at least 4.5:1 in both themes. Measure actual rendered colors; axe alone is insufficient.
+- Desktop must not look empty: from 1024px a detail screen has a structured header (identity + status) and one bordered work panel, not a full-width stack of loose rows. See the desktop-composition rules.
 - Keep existing APIs, content, progress and persistence behavior unless separately included in the approved scope. Do not install dependencies or rewrite working components as a side effect of UI polish.

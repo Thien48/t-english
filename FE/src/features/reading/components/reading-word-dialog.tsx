@@ -29,7 +29,7 @@ function ExampleSentence({ entry }: { entry: DictionaryEntry }) {
       onClick={() => setOpen(value => !value)} onKeyDown={event => { if (open && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setOpen(false); } }}>{entry.example}</button>
     <p id={`${id}-hint`} className={styles.exampleHint}>{t.exampleHint}</p>
     <div id={`${id}-meaning`} className={styles.exampleBubble} hidden={!open} role="note" aria-label={t.exampleMeaning}>
-      <strong>{t.exampleMeaning}</strong><p lang={content}>{meaning}</p>{!authored && <small>{t.machineNote}</small>}
+      <strong>{t.exampleMeaning}</strong><p lang={content}>{meaning}</p>
     </div>
   </div>;
 }

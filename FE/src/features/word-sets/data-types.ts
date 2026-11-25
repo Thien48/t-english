@@ -1,7 +1,9 @@
 import levels from './data/levels.json';
 
 /** `ipa` is British (RP) IPA from Britfone; `ipaAi` marks the few transcriptions written for this project. */
-export type SetWord = { word: string; ipa?: string; ipaAi?: boolean; vi: string; definition: string; rank: number };
+/** `example` is a Tatoeba sentence (CC BY 2.0 FR) with its id, plus a linked Vietnamese translation when one exists (VOCAB-013). */
+export type WordExample = { en: string; id: number; vi?: string; viId?: number };
+export type SetWord = { word: string; ipa?: string; ipaAi?: boolean; vi: string; definition: string; rank: number; example?: WordExample };
 export type WordSet = { id: string; words: SetWord[] };
 export type Topic = { id: string; titleVi: string; titleEn: string; sets: WordSet[] };
 export type LevelId = 'a1' | 'a2' | 'b1' | 'b2' | 'c1' | 'c2' | 'toeic';

@@ -36,7 +36,7 @@ body .brand-action{background:var(--action);color:var(--on-action)}
 body :is(.google-button,.profile-form .primary-button,.brand-action):hover:not(:disabled){background:var(--action-hover)}
 body :is(.learning-logo>span,.profile-trigger){background:var(--action);color:var(--on-action)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body *,body *::before,body *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:32px}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size: calc((14px) + var(--font-size-offset, 0px));-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:32px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size: calc((14px) + var(--font-size-offset, 0px));-webkit-font-smoothing:antialiased}
 button,select{font:inherit}button,a,select{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:wait;opacity:.5}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:4px}h1,h2,h3,p{margin:0}
 .app-shell{display:flex;min-height:100vh}.sidebar{position:fixed;width:238px;height:100dvh;padding:35px 24px 24px;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:10}
 .brand{display:flex;align-items:center;gap:11px;font-size: calc((23px) + var(--font-size-offset, 0px));font-weight:750;letter-spacing:-.8px;white-space:nowrap}.brand-mark{background:#205b43;color:#fff;width:39px;height:39px;border-radius:12px;display:grid;place-items:center}.brand-dot{color:var(--accent)}
@@ -267,3 +267,66 @@ html[data-text-size="L"]{--font-size-offset:8px}
 @media(max-width:1100px){.header-dictionary{width:44px;padding:0;justify-content:center}.header-dictionary span{display:none}}
 /* Narrow phones keep the brand mark and give the wordmark's room to the dictionary button (still read by screen readers). */
 @media(max-width:480px){.course-aware .learning-header:has(.header-dictionary) .learning-logo strong{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* UI-013 app shell: flat surfaces, one radius/type scale, tokens only. Owns header, sidebar and shell menus. */
+.learning-header{background:var(--surface);backdrop-filter:none}
+@media(min-width:761px){.learning-header{height:64px;padding:0 24px;gap:16px}.learning-logo>span{width:34px;height:34px}.learning-logo strong{font-size:calc(17px + var(--font-size-offset, 0px))}.profile-trigger{width:40px;height:40px}}
+.learning-logo{gap:10px;border-radius:var(--radius-control)}
+.learning-logo>span{border-radius:var(--radius-control);background:var(--action);color:var(--on-action);font-family:var(--font-body);font-weight:700}
+.learning-logo strong{font-family:var(--font-body);font-style:normal;font-weight:700;letter-spacing:-.01em}
+@media(min-width:761px){.header-nav{gap:4px}}
+.header-nav>a,.features-menu>button{min-height:44px;padding:0 12px;gap:8px;border-radius:var(--radius-control);color:var(--text);font-size:calc(14px + var(--font-size-offset, 0px));font-weight:var(--weight-medium);transition:background-color var(--duration-fast)}
+.header-nav>a:hover,.features-menu>button:hover,.features-menu>button[aria-expanded="true"]{background:var(--soft)}
+.header-nav>a[aria-current="page"]{background:var(--soft);color:var(--accent);font-weight:var(--weight-strong)}
+.header-nav a:focus-visible,.header-nav button:focus-visible,.learning-logo:focus-visible,.learning-sidebar a:focus-visible,.features-popover a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.course-switch{margin:0 0 0 8px;gap:8px;font-size:calc(14px + var(--font-size-offset, 0px));color:var(--muted)}
+.course-switch button[role="combobox"]{border-radius:var(--radius-control);background:var(--surface);font-weight:var(--weight-medium)}
+.features-popover{top:52px;width:440px;gap:16px 20px;padding:16px;border-radius:var(--radius-panel);box-shadow:var(--shadow-overlay)}
+.features-popover{display:block;columns:2;column-gap:20px}
+.features-popover>div{gap:2px;break-inside:avoid;margin-bottom:12px}
+.features-popover>div:last-child{margin-bottom:0}
+.features-popover strong{margin:0 8px 4px;color:var(--muted);font-size:calc(14px + var(--font-size-offset, 0px));font-weight:var(--weight-strong);letter-spacing:0}
+.features-popover a{min-height:44px;padding:8px;border-radius:var(--radius-control);font-size:calc(14px + var(--font-size-offset, 0px))}
+.features-popover a svg{color:var(--accent);flex:none}
+.features-popover a:hover{background:var(--soft);color:var(--text)}
+.profile-trigger{border:0;outline:0;background:var(--action);color:var(--on-action);font-size:calc(15px + var(--font-size-offset, 0px))}
+.profile-trigger:hover{background:var(--action-hover)}
+.profile-popover{top:52px;border-radius:var(--radius-panel);box-shadow:var(--shadow-overlay)}
+.learning-sidebar{padding:24px 16px;background:var(--bg)}
+.learning-sidebar>p{margin:0 12px 8px;font-size:calc(14px + var(--font-size-offset, 0px));font-weight:var(--weight-strong);letter-spacing:0}
+.learning-sidebar nav{gap:2px}
+.learning-sidebar nav>.learning-nav-group{margin:20px 12px 6px;font-size:calc(14px + var(--font-size-offset, 0px));font-weight:var(--weight-strong)}
+.learning-sidebar a{grid-template-columns:20px minmax(0,1fr);gap:12px;min-height:44px;padding:10px 12px;border-radius:var(--radius-control);transition:background-color var(--duration-fast)}
+.learning-sidebar a>span{width:20px;height:20px;border-radius:0;background:none;color:var(--muted)}
+.learning-sidebar a strong{font-size:calc(15px + var(--font-size-offset, 0px));font-weight:var(--weight-medium);line-height:1.35}
+.learning-sidebar a:hover{background:var(--soft);box-shadow:none}
+/* Active page: tinted row plus an indicator bar and heavier label, so it is not signalled by color alone. */
+.learning-sidebar a.active{background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)}
+.learning-sidebar a.active>span,.learning-sidebar a.active strong{color:var(--accent)}
+.learning-sidebar a.active strong{font-weight:var(--weight-strong)}
+.learning-main{padding:32px 40px 64px}
+/* A global `main{margin:auto}` centred short pages vertically inside the shell grid; content starts at the top. */
+.learning-body>.learning-main{margin-block:0}
+@media(min-width:761px) and (max-width:1180px){
+  .learning-header{padding:0 16px;gap:8px}
+  .header-label,.course-switch>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .header-nav>a,.features-menu>button{width:44px;padding:0;justify-content:center}
+  .features-menu>button>svg:last-child{display:none}
+  .header-nav>.preferences .language-control>svg,.header-nav>.preferences .language-trigger-label{display:none}
+  .header-nav>.preferences .language-trigger-short{display:inline}
+  .course-aware .learning-header{height:64px;min-height:0;flex-wrap:nowrap;padding-top:0;padding-bottom:0}
+  .course-switch{order:0;flex-basis:auto;margin:0 auto 0 4px}
+  .course-switch>span{display:inline}
+  .learning-body{grid-template-columns:232px minmax(0,1fr)}
+  .learning-sidebar{padding:20px 12px}
+  .learning-main{padding:28px 24px 56px}
+}
+@media(max-width:760px){
+  .learning-sidebar{background:var(--surface);box-shadow:var(--shadow-overlay);padding:16px 12px}
+  .learning-main{padding:22px 16px 45px}
+}
+/* UI-013: one primary action on the login card; guest entry is the secondary (outline) action. */
+body .auth-card a.google-button.guest-entry{background:var(--surface);color:var(--accent);border:1px solid var(--line);margin-top:0}
+body .auth-card a.google-button.guest-entry:hover{background:var(--soft)}
+body .auth-brand .brand-mark{border-radius:var(--radius-control);background:var(--action);color:var(--on-action);font-family:var(--font-body)}
+/* UI-013: larger text-size segments in the tablet/desktop header (were 28px). */
+@media(min-width:761px){.header-nav .text-size-option{width:34px;height:34px;font-size:calc(13px + var(--font-size-offset, 0px))}}

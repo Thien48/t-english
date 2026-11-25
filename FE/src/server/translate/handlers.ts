@@ -35,8 +35,27 @@ async function readBody(request: Request): Promise<unknown> {
   try { return JSON.parse(Buffer.concat(chunks).toString("utf8")) as unknown; } catch { return undefined; }
 }
 
+export const readingRequest = z.object({
+  text: z.string().trim().min(1).max(MAX_TRANSLATE_CHARS).refine(text => Buffer.byteLength(text, "utf8") <= MAX_TRANSLATE_BYTES, "Text is too long."),
+}).strict();
+
 /** POST /api/v1/translate: public (guests too). A valid session switches the caller to its own per-user bucket. */
-export async function handleTranslate(request: Request, ctx: AuthContext, deps: TranslateDeps): Promise<Response> {
+export function handleTranslate(request: Request, ctx: AuthContext, deps: TranslateDeps): Promise<Response> {
+  return handle(request, ctx, deps, body => {
+    const { text, direction } = parseRequest(translateRequest, body);
+    return client => deps.service.translate(client, text, direction);
+  });
+}
+
+/** POST /api/v1/translate/reading: romaji of typed Japanese, same guards as translation, computed locally. */
+export function handleReading(request: Request, ctx: AuthContext, deps: TranslateDeps): Promise<Response> {
+  return handle(request, ctx, deps, body => {
+    const { text } = parseRequest(readingRequest, body);
+    return client => deps.service.romanize(client, text);
+  });
+}
+
+async function handle(request: Request, ctx: AuthContext, deps: TranslateDeps, prepare: (body: unknown) => (client: TranslateClient) => Promise<unknown>): Promise<Response> {
   const sessionToken = readTokenCookie(request.headers.get("cookie"), cookieNames(ctx.config.secureCookies).session);
   if (request.method !== "POST") return problemResponse(problem(405, "Method Not Allowed"), { Allow: "POST" });
   if (!verifyCsrf(request, { key: ctx.config.csrfKey, origin: ctx.config.origin }, sessionToken)) return problemResponse(problem(403, "Forbidden", "Access denied"));
@@ -44,12 +63,13 @@ export async function handleTranslate(request: Request, ctx: AuthContext, deps: 
   try {
     const body = await readBody(request);
     if (body === undefined) return invalid();
-    const { text, direction } = parseRequest(translateRequest, body);
+    // Validate before authenticating, so malformed requests never touch the session store.
+    const run = prepare(body);
     const auth = await authenticate(request, ctx);
     const client: TranslateClient = auth
       ? { scope: "translate-user", id: auth.principal.userId }
       : { scope: "translate-anon", id: anonymousClientId(request.headers, deps.trustedClientIpHeader) };
-    return Response.json(await deps.service.translate(client, text, direction), { headers: { "Cache-Control": "no-store" } });
+    return Response.json(await run(client), { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     // Limiter failure is a bounded refusal, never a bypass; the cause (database details) is not exposed.
     if (error instanceof LimiterUnavailableError) return problemResponse(problem(503, "Service Unavailable", "Translation is unavailable."));

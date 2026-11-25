@@ -2,10 +2,11 @@
 .page h1 { margin: 0; font-size: calc(var(--text-title) + var(--font-size-offset, 0px)); line-height: 1.3; }
 .page h2, .page h3 { margin: 0; }
 .page a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-.page :is(button, a, input, summary, h1, h2):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.page :is(button, a, input, summary):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+/* Headings take focus programmatically (tabindex=-1) to announce a view change; they are not controls, so no ring. */
+.page [tabindex="-1"]:focus { outline: none; }
 .intro { max-width: 70ch; margin: 0; color: var(--muted); line-height: 1.7; }
 .muted { margin: 0; color: var(--muted); font-size: max(14px, calc(var(--text-sm) + var(--font-size-offset, 0px))); }
-.note { margin: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--soft); font-size: max(14px, calc(var(--text-sm) + var(--font-size-offset, 0px))); }
 .error { color: var(--danger); }
 .crumb { margin: 0; color: var(--muted); font-size: max(14px, calc(var(--text-sm) + var(--font-size-offset, 0px))); }
 
@@ -40,22 +41,8 @@
 .done { display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px; border-radius: 999px; background: var(--soft); color: var(--accent); font-size: max(14px, calc(var(--text-sm) + var(--font-size-offset, 0px))); font-weight: 600; }
 .doneHard { border: 1px solid var(--accent); }
 
-/* Set detail */
-.setTitle { font-size: calc(1.4rem + var(--font-size-offset, 0px)) !important; }
-.modes { display: grid; gap: 8px; }
-.mode { display: grid; gap: 2px; min-height: 56px; padding: 10px 16px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
-.mode span { font-size: max(14px, calc(var(--text-sm) + var(--font-size-offset, 0px))); opacity: .9; }
-.mode:hover { border-color: var(--accent); }
-.mode.primary { border-color: var(--action); background: var(--action); color: var(--on-action); }
-.mode.primary:hover { border-color: var(--action-hover); background: var(--action-hover); }
-.listTitle { font-size: calc(1.05rem + var(--font-size-offset, 0px)); }
-.wordList { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.wordList li { display: flex; gap: 8px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.wordList p { margin: 0; line-height: 1.5; }
-.word { font-size: calc(1.1rem + var(--font-size-offset, 0px)); font-weight: 700; }
-.speak { display: inline-grid; flex: 0 0 44px; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--muted); cursor: pointer; }
-.speak:hover { background: var(--soft); color: var(--accent); }
-
+/* Practice: a readable measure instead of the full content width. */
+.narrow { width: 100%; max-width: 880px; }
 /* Practice */
 .practice { display: grid; gap: 14px; padding: 16px; }
 .practiceHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
@@ -66,10 +53,10 @@
 .clockLow { color: var(--danger) !important; }
 .bar { height: 6px; overflow: hidden; border-radius: 999px; background: var(--line); }
 .bar span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
-.prompt { font-size: calc(1.05rem + var(--font-size-offset, 0px)); }
+.prompt { font-size: calc(1.1rem + var(--font-size-offset, 0px)); font-weight: var(--weight-strong); }
 .term { margin: 0; font-size: calc(1.9rem + var(--font-size-offset, 0px)); font-weight: 700; line-height: 1.2; }
 .clue { margin: 0; font-size: calc(1.25rem + var(--font-size-offset, 0px)); font-weight: 600; line-height: 1.4; }
-.clueBox { display: grid; gap: 6px; padding: 12px 14px; border-left: 4px solid var(--accent); border-radius: var(--radius-control); background: var(--detail); }
+.clueBox { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--detail); }
 .clueBox p { margin: 0; line-height: 1.6; }
 .options { display: grid; gap: 8px; }
 .option { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
@@ -97,14 +84,12 @@
 .footer p { margin: 0; }
 
 @media (min-width: 768px) {
-  .modes { grid-template-columns: 1fr 1fr; }
   .options { grid-template-columns: 1fr 1fr; }
   .practice { padding: 24px; }
   .topic { padding: 20px; }
 }
 
 /* IPA (British) next to each word */
-.wordLine { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .ipa { display: inline-flex; align-items: baseline; gap: 4px; color: var(--muted); font-family: "Segoe UI", "Noto Sans", "Lucida Sans Unicode", "Arial Unicode MS", Arial, sans-serif; font-size: max(15px, calc(15px + var(--font-size-offset, 0px))); letter-spacing: .01em; }
 .ipaAi { padding: 0 5px; border: 1px solid var(--line); border-radius: 999px; font-size: max(12px, calc(12px + var(--font-size-offset, 0px))); font-weight: 600; text-decoration: none; cursor: help; }
 .termIpa { margin: -6px 0 0; }

@@ -12,6 +12,11 @@ const smallTargets = (page: Page) => page.locator('main form button, main [role=
 async function translator(page: Page, { status = 200 }: { status?: number } = {}) {
   const posts: unknown[] = [];
   await page.route('**/api/v1/auth/csrf', route => route.fulfill({ status: 200, json: { token: 'fixture-csrf', headerName: 'X-XSRF-TOKEN' }, headers: { 'Cache-Control': 'no-store' } }));
+  await page.route('**/api/v1/translate/reading', async route => {
+    expect(route.request().headers()['x-xsrf-token']).toBe('fixture-csrf');
+    const { text } = route.request().postDataJSON() as { text: string };
+    return route.fulfill({ status: 200, json: { reading: `Romaji ${text}` }, headers: { 'Cache-Control': 'no-store' } });
+  });
   await page.route('**/api/v1/translate', async route => {
     const request = route.request();
     expect(request.method()).toBe('POST');
@@ -44,6 +49,9 @@ for (const [width, height] of [[375, 667], [768, 1024], [1440, 900]] as const) f
     expect(await axe(page)).toEqual([]);
 
     await page.getByRole('textbox', { name: 'Văn bản Tiếng Nhật' }).fill('食べます');
+    // Romaji appears while typing, before any translation request.
+    await expect(page.getByText('Romaji 食べます')).toBeVisible();
+    expect(posts).toHaveLength(0);
     await page.getByRole('button', { name: 'Dịch', exact: true }).click();
     await expect(page.getByText('ăn (食べます)')).toBeVisible();
     const forms = page.getByRole('region', { name: '食べます たべます' });
@@ -55,7 +63,7 @@ for (const [width, height] of [[375, 667], [768, 1024], [1440, 900]] as const) f
     await page.screenshot({ path: info.outputPath(`translate-${width}-${theme}.png`), fullPage: true });
 
     // Two panes side by side only when there is room.
-    const [left, right] = await page.locator('main form [data-app-card]').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().toJSON()));
+    const [left, right] = await page.locator('main form [data-translate-pane]').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().toJSON()));
     if (width === 1440) expect(Math.abs(left.y - right.y)).toBeLessThan(2); else expect(right.y).toBeGreaterThan(left.y + left.height - 1);
 
     await page.getByRole('button', { name: 'Đổi chiều: dịch Tiếng Việt sang Tiếng Nhật' }).click();

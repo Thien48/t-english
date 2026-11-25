@@ -21,7 +21,15 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
     await page.goto('/guest/japanese-vocabulary');
     await expect(page.getByRole('heading', { level: 1, name: 'Từ vựng N5 theo nhóm' })).toBeVisible();
     await expect(page.locator('.learning-sidebar a[aria-current="page"]')).toHaveAttribute('href', '/guest/japanese-vocabulary');
-    await expect(page.locator('[data-minna-word]')).toHaveCount(138);
+    // JPN-008: nouns are the first category; verbs keep the curated 138 words.
+    await expect(page.getByRole('button', { name: /Danh từ/ })).toHaveAttribute('aria-pressed', 'true');
+    // UI-015: rows are paged (10 per page) with a range label; verbs keep the curated 138 words.
+    await expect(page.getByText('571 / 571 từ')).toBeVisible();
+    await expect(page.locator('[data-minna-word]')).toHaveCount(10);
+    await expect(page.getByText('Hiển thị 1–10 / 571 từ')).toBeVisible();
+    await page.getByRole('button', { name: /Động từ/ }).click();
+    await expect(page.getByText('138 / 138 từ')).toBeVisible();
+    await page.getByRole('searchbox', { name: 'Tìm từ' }).fill('viết');
     const card = page.locator('[data-minna-word="書きます"]');
     await card.getByRole('button', { name: 'Xem cách chia' }).click();
     await expect(card.getByRole('row', { name: /Thể ない/ })).toContainText('書かない');
@@ -30,12 +38,13 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
     await card.scrollIntoViewIfNeeded();
     await page.screenshot({ path: info.outputPath(`vocabulary-${width}-${theme}.png`) });
     expect((await axe(page, 'main')).violations).toEqual([]);
+    await page.getByRole('searchbox', { name: 'Tìm từ' }).fill('');
     await page.getByRole('button', { name: /Câu giao tiếp/ }).click();
     await expect(page.getByRole('heading', { level: 2, name: 'Chào hỏi' })).toBeVisible();
 
     // Grammar: contents, conjugator and per-form tables.
     await page.goto('/guest/japanese-grammar');
-    await expect(page.getByRole('navigation', { name: 'Mục lục ngữ pháp' }).getByRole('button')).toHaveCount(8);
+    await expect(page.getByRole('navigation', { name: 'Mục lục ngữ pháp' }).getByRole('button')).toHaveCount(9);
     await page.getByRole('combobox', { name: 'Động từ' }).click();
     await page.getByRole('option', { name: /^飲みます（のみます）/ }).click();
     await expect(page.locator('dd', { hasText: '飲んで' })).toBeVisible();

@@ -1,5 +1,7 @@
 import vocabularyData from './data/minna-vocabulary.json';
 import grammarData from './data/minna-grammar.json';
+// JPN-008: nouns and the remaining lesson patterns, written for T-English in Minna lesson order (draft until reviewed).
+import supplementData from './data/minna-supplement.json';
 import { kanjiSheets } from './kanji-sheets';
 
 // Lesson content supplied by the user (Minna no Nihongo lesson order 1–25). Vietnamese text is content,
@@ -7,21 +9,24 @@ import { kanjiSheets } from './kanji-sheets';
 export type VerbGroup = '1' | '2' | '3' | '3k';
 export type Verb = { lesson: number; kana: string; kanji: string; meaning: string; group: VerbGroup; note?: string };
 export type Adjective = { lesson: number; kana: string; kanji: string; meaning: string; kind: 'i' | 'na' };
+export type Noun = { lesson: number; kana: string; kanji: string; meaning: string };
 export type Adverb = { lesson: number; kana: string; kanji: string; meaning: string; example: string; exampleMeaning: string };
 export type Phrase = { lesson: number; text: string; meaning: string; situation: string };
 export type GrammarItem = { lesson: number; pattern: string; meaning: string; note?: string; examples: { japanese: string; vietnamese: string }[] };
 export type GrammarSection = { id: string; title: string; japanese: string; intro: string; rules?: string[]; conjugation?: VerbForm; table?: { head: string[]; rows: string[][] }; items: GrammarItem[] };
 export type GrammarQuestion = { lesson: number; question: string; options: string[]; answer: number; explanation: string };
 
+export const nouns = supplementData.nouns as Noun[];
 export const verbs = vocabularyData.verbs as Verb[];
 export const adjectives = vocabularyData.adjectives as Adjective[];
 export const adverbs = vocabularyData.adverbs as Adverb[];
 export const phrases = vocabularyData.phrases as Phrase[];
 export const kanjiLessons: Record<string, number> = vocabularyData.kanjiLessons;
-export const grammarSections = grammarData.sections as GrammarSection[];
+export const grammarSections = [...grammarData.sections, supplementData.grammar] as GrammarSection[];
 export const grammarQuestions = grammarData.questions as GrammarQuestion[];
 export const lessons = Array.from({ length: 25 }, (_, index) => index + 1);
 export const contentSource = { ...vocabularyData.source, reviewStatus: vocabularyData.review_status };
+export const supplementSource = { ...supplementData.source, reviewStatus: supplementData.review_status };
 
 /* ---------- Conjugation ---------- */
 export type VerbForm = 'masu' | 'masen' | 'mashita' | 'te' | 'nai' | 'dict' | 'ta';
@@ -143,7 +148,7 @@ export function buildQuiz({ lessons: chosen, kinds, count, random = Math.random 
   if (!selected.size || !kinds.length) return [];
   const maxLesson = Math.max(...selected);
   const inLesson = (item: { lesson: number }) => selected.has(item.lesson);
-  const words = [...verbs.map(w => ({ ...w, type: 'verb' as const })), ...adjectives.map(w => ({ ...w, type: 'adj' as const })), ...adverbs.map(w => ({ ...w, type: 'adv' as const }))];
+  const words = [...nouns.map(w => ({ ...w, type: 'noun' as const })), ...verbs.map(w => ({ ...w, type: 'verb' as const })), ...adjectives.map(w => ({ ...w, type: 'adj' as const })), ...adverbs.map(w => ({ ...w, type: 'adv' as const }))];
   const sameType = (type: string) => words.filter(word => word.type === type);
   const banks: Record<QuizKind, () => (QuizQuestion | null)[]> = {
     vocab: () => words.filter(inLesson).map((word, index) => choice({ id: `vocab-${index}-${word.kana}`, kind: 'vocab', lesson: word.lesson, prompt: { type: 'meaningOf', word: word.kanji, reading: word.kanji !== word.kana ? word.kana : undefined }, optionsLang: 'vi', speak: word.kana }, word.meaning, distractors(word.meaning, sameType(word.type).map(other => other.meaning), random), random)),

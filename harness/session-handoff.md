@@ -1,5 +1,55 @@
 # Session handoff
 
+## 2026-11-25 — UI-015 all five Japanese screens reworked (V1 passed, waiting for the user's V2)
+
+- Grammar: compact search toolbar (level segment, hint + JLPT note), contents as a sticky sideways strip on phones / uniform left list on wide panels, patterns paged 5 at a time with the shared Pager, conjugator after the section.
+- Kanji: sticky horizontal group tabs above the tiles (dock pager kept); game button + selected count in the band.
+- Translator: one work panel (direction bar, panes without nested cards, privacy line), sample sentences in the empty result (fill only, no request), sticky Translate bar on phones.
+- Vocabulary: category switch sticky under the header; phone rows fixed (forms button no longer squeezed into the 44px speaker column).
+- Captures: docs/reviews/evidence/UI-015/after-6. Kanji select circle now has a visible label; the noun draft note was removed at the user's request (minna-supplement.json still says review_status draft until JPN-008-V2). Nothing committed; full --frontend not run.
+
+## 2026-11-25 — UI-015 Japanese screens redesign in progress (first pass); JPN-008 blocked on its V2
+
+- Live romaji while typing: POST /api/v1/translate/reading (local kuromoji, CSRF, zod, own 120/min bucket, no provider call); translator fetches it 300 ms after typing stops (not during IME composition).
+- impeccable critique ran as two isolated sub-agents (design review 25/40; detector: 0 findings in FE/src/features/japanese, text scan only). Before images: docs/reviews/evidence/UI-015/before; after: after-2.
+- Done: shared PageHead band (N5 badge, title, meta, intro, status card) on all 5 screens, 1040px cap (practice 880px); vocabulary as paged table-like rows (10/page, window pager, View all) with segmented categories and a one-row toolbar; practice setup as one panel of steps with tinted lesson chips, two-column question types, count segment and a summary + Start bar that is sticky on phones; guest banner side bar removed.
+- Still to do (critique P2/P3): grammar body (search card ahead of content, ragged section list), kanji (group tabs instead of the 1/8 dock, labelled selection), translator (direction segmented control inside the panel, examples in the empty result).
+- Checks: 80 Japanese unit tests, Japanese e2e desktop 31 / tablet+mobile 25 passed; lint, typecheck; detector clean. No V1 evidence recorded yet (feature incomplete). Nothing committed.
+
+## 2026-11-25 — JPN-008 Minna N5 supplement in progress (V1 passed, waiting for the user's V2); VOCAB-013 paused
+
+- FE/src/features/japanese/data/minna-supplement.json (draft): 571 nouns and 58 extra grammar patterns (new section `bo-sung`), every lesson 1-25 covered. Meanings, explanations and examples are original T-English text in Minna lesson order; vnjpclub text was not copied (site is (c) and renders by script).
+- The vocabulary page opens on the new Nouns category with a "draft" note; practice questions include nouns.
+- JPN-007 follow-ups made the same day: romaji under vi->ja results (kuromoji@0.1.2 server-side, serverExternalPackages + dict tracing in next.config.ts), auto-translate after 0.5 s with a per-visit cache, machine-translation notes removed from the translator and the Reading example bubble.
+- Risk: auto-translate spends the translator rate limit (10/min per client) faster; watch for 429s.
+- Next: the user samples lessons (JPN-008-V2) and corrections go into minna-supplement.json; then set review_status to reviewed. VOCAB-013/UI-013/UI-014 still wait for their V2. Nothing committed; full --frontend not run.
+
+## 2026-11-25 — VOCAB-013 Tatoeba example sentences (V1 passed, waiting for V2); UI-013/UI-014 blocked on V2
+
+- Every word-set word except 16 has one Tatoeba example; 3,090 have a linked Vietnamese translation. The expanded row shows the example with the word emphasised, the VI translation (vi locale) and a "Tatoeba #id" source link. Credits are in the footer, the data LICENSE.md and scripts/word-lists/README.md.
+- To regenerate: download the 3 per-language exports, then run `node scripts/add-word-examples.mjs --source <dir>`. Always run it after build-word-sets.mjs, which drops examples.
+- Next: the user samples examples per level (VOCAB-013-V2) and reviews UI-013/UI-014 captures. Nothing committed; full --frontend not run.
+
+## 2026-11-25 — UI-014 rebuilt after the user's mockup (V1 passed, waiting for V2); UI-013 blocked on V2
+
+- UI-014 now follows the user's mockup:
+  - a header band with a progress card;
+  - Study list / Statistics tabs;
+  - a start card;
+  - learned checkbox rows with a status chip and an expandable definition;
+  - 5 per page with View all.
+- Learned words live in the browser store (tenglish.wordSets, `learned`). VOCAB-012 keeps its V21 plan and swaps the storage later.
+- New files: FE/src/features/word-sets/word-set-detail.tsx, word-set-detail.module.css and speak.ts. Copy is in src/i18n/word-sets.ts (`detail`, VI/EN/ES/JA).
+- Skill retrospective: tenglish-ui-rules now carries the skill orchestration order, mockup intake, the desktop composition rules and capture technique.
+- Review: docs/reviews/evidence/UI-014/mockup-3 and UI-013/after-3. Nothing committed; full --frontend not run.
+
+## 2026-11-25 — UI-013 shell + tokens in progress (V1 passed, waiting for the user's V2)
+
+- UI-013 (STANDARD): shadcn/ui foundation (components.json with Radix base; Button and Skeleton in FE/src/components/ui; deps cn, radix-ui, class-variance-authority). Tailwind semantic colors alias design-tokens.css. The shell header, sidebar and menus are polished. The UI-013 block lives at the end of globals.css.
+- Next: the user reviews docs/reviews/evidence/UI-013/after-3 against baseline/ (V2). Then the next screen goes through its own feature. Candidates: the English home card at 768px, and the history page (raw content-key eyebrows).
+- New vendor skills (ui-ux-pro-max, impeccable, shadcn, playwright-cli) are registered in harness/verify.mjs. The link check now ignores inline code.
+- Nothing is committed. Full --frontend was not run; run it at commit time. The .gitignore change is still unrelated.
+
 ## 2026-11-24 — JPN-007 completed; nothing in progress
 
 - Next candidates need the user first: VOCAB-012 (plan 0019 still mentions the Spring fallback/H2 and must be updated) and ARCH-008 (STRICT migration plan).

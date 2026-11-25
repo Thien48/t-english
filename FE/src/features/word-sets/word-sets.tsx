@@ -1,32 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Check, Volume2 } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
 import { useLessonParam } from '@/components/use-lesson-param';
 import { useLocale } from '@/i18n/locale-provider';
 import { wordSetsCopy } from '@/i18n/word-sets';
 import { levelSummaries, loadLevel, type Level, type LevelId, type WordSet } from './data-types';
-import { Ipa } from './word-ipa';
 import type { PracticeMode } from './practice';
 import { useWordSetStore } from './use-word-set-store';
+import { WordSetDetail } from './word-set-detail';
 import { WordSetPractice } from './word-set-practice';
 import styles from './word-sets.module.css';
 
 const sourceName = { ngsl: 'NGSL 1.2', nawl: 'NAWL 1.2', tsl: 'TSL 1.2' } as const;
 type Loaded = { id: LevelId; level: Level | null; failed: boolean };
-
-// British voice, to match the British (RP) IPA shown with each word.
-function speak(word: string) {
-  try {
-    if (!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(word);
-    utterance.lang = 'en-GB'; utterance.rate = 0.9;
-    utterance.voice = window.speechSynthesis.getVoices().find(voice => voice.lang.toLowerCase() === 'en-gb') ?? null;
-    window.speechSynthesis.speak(utterance);
-  } catch { /* speech unavailable */ }
-}
 
 export function WordSets() {
   const { locale } = useLocale();
@@ -92,30 +80,11 @@ export function WordSets() {
   if (located && level) {
     const { topic, set, number } = located;
     const title = `${locale === 'vi' ? topic.titleVi : topic.titleEn} · ${t.set(number)}`;
-    if (mode) return <section className={styles.page} aria-label={title}>
+    if (mode) return <section className={`${styles.page} ${styles.narrow}`} aria-label={title}>
       <p className={styles.crumb}>{t.levelNames[level.id]} · {title}</p>
       <WordSetPractice key={`${set.id}-${mode}-${run}`} words={set.words} pool={pool} mode={mode} locale={locale} onExit={() => setMode(null)} onPassed={onPassed} onSwitchMode={startMode} />
     </section>;
-    return <section className={styles.page} aria-labelledby="word-set-title">
-      <button type="button" className={styles.button} onClick={() => { setSetId(null); setMode(null); }}><ArrowLeft size={18} aria-hidden="true" />{t.back}</button>
-      <h1 id="word-set-title" ref={topRef} tabIndex={-1} className={styles.setTitle}>{t.levelNames[level.id]} · {title}</h1>
-      <p className={styles.muted}>{t.words(set.words.length)} {badges(set.id)}</p>
-      {/* The two practice modes stay above the list so they are reachable without scrolling through 20 words. */}
-      <div className={styles.modes}>
-        <button type="button" className={`${styles.mode} ${styles.primary}`} onClick={() => startMode('easy')}><strong>{t.easy}</strong><span>{t.easyHint}</span></button>
-        <button type="button" className={styles.mode} onClick={() => startMode('hard')}><strong>{t.hard}</strong><span>{t.hardHint(45)}</span></button>
-      </div>
-      <h2 className={styles.listTitle}>{t.study}</h2>
-      <ul className={styles.wordList}>{set.words.map(word => <li key={word.word}>
-        <button type="button" className={styles.speak} aria-label={`${t.listen} ${word.word}`} onClick={() => speak(word.word)}><Volume2 size={18} aria-hidden="true" /></button>
-        <div>
-          <p className={styles.wordLine}><span className={styles.word} lang="en">{word.word}</span><Ipa word={word} label={t.ipaAi} /></p>
-          {locale === 'vi' && <p lang="vi">{word.vi}</p>}
-          <p className={styles.muted} lang="en">{word.definition}</p>
-        </div>
-      </li>)}</ul>
-      <p className={styles.note}>{t.review}</p>
-    </section>;
+    return <WordSetDetail set={set} levelName={t.levelNames[level.id]} title={title} locale={locale} store={store} titleRef={topRef} onBack={() => { setSetId(null); setMode(null); }} onStart={startMode} />;
   }
 
   return <section className={styles.page} aria-labelledby="word-sets-title">
@@ -148,6 +117,7 @@ export function WordSets() {
       <p>{t.review}</p>
       <p>{t.license} <a href="https://www.newgeneralservicelist.com/">newgeneralservicelist.com</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
       <p>{t.ipaCredit} <a href="https://github.com/JoseLlarena/Britfone">Britfone</a> · MIT</p>
+      <p>{t.detail.tatoebaCredit}</p>
     </footer>
   </section>;
 }

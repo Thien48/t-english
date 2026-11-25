@@ -1,7 +1,7 @@
 "use client";
 
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Volume2, X } from 'lucide-react';
+import { Check, Volume2, X } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
 import type { Locale } from '@/i18n/messages';
 import { KanjiFurigana } from './kanji-furigana';
@@ -107,7 +107,9 @@ export function KanjiSheet({ sheet, locale, selected, onToggle, speech, audioSta
   function closeDialog() { speech.stop?.(); setOpen(false); }
   return <AppCard as="article" className={`${styles.tile} ${selected ? styles.selected : ''}`} aria-labelledby={`${sheet.id}-title`} data-kanji-sheet={sheet.character}>
     <button type="button" className={styles.select} data-kanji-select aria-pressed={selected} aria-label={`${selected ? t.unchoose : t.choose} ${sheet.character}`} aria-describedby={`${sheet.id}-review`} onClick={onToggle}>
-      <span aria-hidden="true" className={styles.check}>{selected ? '✓' : ''}</span>
+      {/* UI-015: a visible label says what the circle does; the accessible name starts with the same words. */}
+      <span aria-hidden="true" className={styles.check}>{selected && <Check size={14} strokeWidth={3} />}</span>
+      <span aria-hidden="true" className={styles.selectText}>{selected ? t.unchoose : t.choose}</span>
     </button>
     <h3 id={`${sheet.id}-title`} className={styles.tileTitle}><span lang="ja" className={styles.tileKanji}>{sheet.character}</span><span className={styles.hanViet}>{sheet.hanViet}</span></h3>
     <p className={styles.tileMeaning} lang="vi">{sheet.meaningVi}</p>

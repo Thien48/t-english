@@ -7,5 +7,8 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   devIndicators: false,
+  // kuromoji loads its dictionary from node_modules at runtime (romaji under Japanese translations).
+  serverExternalPackages: ["kuromoji"],
+  outputFileTracingIncludes: { "/next-backend/**": ["./node_modules/kuromoji/dict/**"] },
 };
 export default nextConfig;

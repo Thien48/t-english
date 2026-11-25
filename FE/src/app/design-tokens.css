@@ -14,7 +14,8 @@
   --on-action: #ffffff;
   --focus-ring: #187456;
   --danger: #b42335;
-  --font-body: Arial, Helvetica, sans-serif;
+  /* System UI stack: native on every platform, full Vietnamese/Japanese coverage, no font download. */
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
   --font-symbol: Georgia, 'Times New Roman', serif;
   --text-sm: .8125rem;
   --text-body: .9375rem;
@@ -25,8 +26,14 @@
   --space-4: 16px;
   --space-6: 24px;
   --space-8: 32px;
+  --text-secondary: .875rem; /* minimum for learner-facing secondary text */
+  --weight-medium: 500;
+  --weight-strong: 650;
+  --radius-tight: 8px;
   --radius-control: 10px;
   --radius-panel: 16px;
+  --radius-full: 999px;
+  --duration-fast: 150ms;
   --control-height: 44px;
   --shadow-overlay: 0 16px 48px rgb(16 40 29 / 16%);
   color-scheme: light;
@@ -49,4 +56,34 @@
   --danger: #ff9aa5;
   --shadow-overlay: 0 16px 48px rgb(0 0 0 / 36%);
   color-scheme: dark;
+}
+
+/*
+ * shadcn/ui + Tailwind semantic colors (UI-013). They alias the tokens above, so `bg-primary`,
+ * `text-muted-foreground`, `border-border`, `ring-ring` etc. follow the green brand and the
+ * light/dark switch automatically. Never assign raw colors here: change the source token instead.
+ */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--action);
+  --color-primary-foreground: var(--on-action);
+  --color-secondary: var(--soft);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--soft);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--soft);
+  --color-accent-foreground: var(--accent);
+  --color-destructive: var(--danger);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--focus-ring);
+  --radius-sm: var(--radius-tight);
+  --radius-md: var(--radius-control);
+  --radius-lg: var(--radius-panel);
+  --font-sans: var(--font-body);
 }

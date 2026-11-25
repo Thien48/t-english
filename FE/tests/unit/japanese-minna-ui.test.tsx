@@ -10,7 +10,9 @@ import KanjiStrokeOrder from '@/features/japanese/kanji-stroke-order';
 it('filters vocabulary, reveals conjugations and masks meanings until revealed', async () => {
   const user = userEvent.setup();
   render(<LocaleProvider><JapaneseVocabulary /></LocaleProvider>);
-  expect(screen.getByRole('button', { name: /Động từ/ })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('button', { name: /Danh từ/ })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.queryByText(/Danh từ do T-English biên soạn/)).toBeNull();
+  await user.click(screen.getByRole('button', { name: /Động từ/ }));
   expect(screen.getByText('138 / 138 từ')).toBeVisible();
   await user.type(screen.getByRole('searchbox', { name: 'Tìm từ' }), 'viết');
   const card = screen.getByRole('heading', { name: '書きます' }).closest('article')!;
@@ -31,7 +33,7 @@ it('shows only the chosen grammar form with its conjugation table', async () => 
   const user = userEvent.setup();
   render(<LocaleProvider><JapaneseGrammar /></LocaleProvider>);
   const contents = screen.getByRole('navigation', { name: 'Mục lục ngữ pháp' });
-  expect(within(contents).getAllByRole('button')).toHaveLength(8);
+  expect(within(contents).getAllByRole('button')).toHaveLength(9);
   expect(screen.getAllByRole('heading', { level: 2 }).filter(heading => heading.closest('section[id^="grammar-"]'))).toHaveLength(1);
   await user.click(within(contents).getByRole('button', { name: /Thể て/ }));
   const te = screen.getByRole('heading', { name: /Thể て/, level: 2 }).closest('section')!;

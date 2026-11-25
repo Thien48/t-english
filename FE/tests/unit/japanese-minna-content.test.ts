@@ -9,7 +9,7 @@ const seeded = (seed = 7) => () => { seed = (seed * 16807) % 2147483647; return 
 describe('Minna lesson content', () => {
   it('loads the supplied lesson 1–25 content with reviewed provenance', () => {
     expect([verbs.length, adjectives.length, adverbs.length, phrases.length]).toEqual([138, 69, 47, 70]);
-    expect(grammarSections.map(section => section.id)).toEqual(['danh-tu', 'tro-tu', 'the-masu', 'the-te', 'the-nai', 'the-tu-dien', 'the-ta', 'the-thuong']);
+    expect(grammarSections.map(section => section.id)).toEqual(['danh-tu', 'tro-tu', 'the-masu', 'the-te', 'the-nai', 'the-tu-dien', 'the-ta', 'the-thuong', 'bo-sung']);
     expect(grammarQuestions).toHaveLength(68);
     for (const item of [...verbs, ...adjectives, ...adverbs, ...phrases, ...grammarQuestions]) expect(item.lesson).toBeGreaterThanOrEqual(1);
     for (const question of grammarQuestions) expect(new Set(question.options).size).toBe(4);

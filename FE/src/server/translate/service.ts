@@ -15,8 +15,11 @@ export const MAX_TRANSLATE_BYTES = 500;
 export const TRANSLATION_SOURCE = Object.freeze({ name: "MyMemory", url: "https://mymemory.translated.net/" });
 
 export type TranslateClient = Readonly<{ scope: "translate-anon" | "translate-user"; id: string }>;
-export type Translation = Readonly<{ direction: Direction; text: string; translation: string; source: string; sourceUrl: string }>;
+/** reading: romaji of the Japanese side (the source for ja-vi, the translation for vi-ja), null when unavailable. */
+export type Translation = Readonly<{ direction: Direction; text: string; translation: string; reading: string | null; source: string; sourceUrl: string }>;
 
+/** Romaji is computed in-process (no provider), so it gets its own, larger per-client bucket for typing. */
+const READING_LIMIT = 120;
 const CLIENT_LIMIT = 10, GLOBAL_LIMIT = 30, WINDOW_MS = 60_000, CACHE_TTL_MS = 30 * 60_000, CACHE_SIZE = 256, MAX_RESULT = 2000;
 
 const limited = () => new ProblemError(problem(429, "Too Many Requests", "Translation rate limit reached."));
@@ -38,13 +41,16 @@ export function translatedText(status: number, body: unknown): string | null {
 
 export type TranslateService = ReturnType<typeof createTranslateService>;
 
-export function createTranslateService(deps: { limiter: Limiter; provider: TranslationProvider; clock: Clock }) {
-  const { limiter, provider, clock } = deps;
+export function createTranslateService(deps: { limiter: Limiter; provider: TranslationProvider; clock: Clock; reader?: (japanese: string) => Promise<string | null> }) {
+  const { limiter, provider, clock, reader } = deps;
   const cache = new Map<string, { translation: string; until: number }>();
   const now = () => clock.now().getTime();
 
   async function translate(client: TranslateClient, text: string, direction: Direction): Promise<Translation> {
-    const result = (translation: string): Translation => ({ direction, text, translation, source: TRANSLATION_SOURCE.name, sourceUrl: TRANSLATION_SOURCE.url });
+    const result = async (translation: string): Promise<Translation> => ({
+      direction, text, translation, reading: reader ? await reader(direction === "vi-ja" ? translation : text) : null,
+      source: TRANSLATION_SOURCE.name, sourceUrl: TRANSLATION_SOURCE.url,
+    });
     // Every request counts against the caller, including cache hits.
     if (!await limiter.consume(client.scope, client.id, CLIENT_LIMIT, WINDOW_MS)) throw limited();
     const key = `${direction}\u0000${text}`;
@@ -67,5 +73,12 @@ export function createTranslateService(deps: { limiter: Limiter; provider: Trans
     return result(translation);
   }
 
-  return Object.freeze({ translate });
+  /** JPN-008 follow-up: live romaji of typed Japanese. Never calls the provider and never spends its daily budget. */
+  async function romanize(client: TranslateClient, text: string): Promise<{ reading: string | null }> {
+    const scope = client.scope === "translate-user" ? "reading-user" : "reading-anon";
+    if (!await limiter.consume(scope, client.id, READING_LIMIT, WINDOW_MS)) throw limited();
+    return { reading: reader ? await reader(text) : null };
+  }
+
+  return Object.freeze({ translate, romanize });
 }

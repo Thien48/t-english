@@ -14,6 +14,16 @@ type Copy = {
   failedTitle: string; failedBody: (best: number, total: number) => string; restart: string;
   doneTitle: string; doneEasyBody: (total: number, missed: number) => string; doneHardBody: (attempts: number) => string; missedList: string; again: string; tryHard: string; quit: string;
   review: string; license: string; keyboard: string; ipaAi: string; ipaCredit: string;
+  detail: DetailCopy;
+};
+
+/** UI-014 set screen: progress, tabs, start card, learned rows and pagination. */
+type DetailCopy = {
+  levelLabel: (level: string) => string; yourProgress: string; learnedOf: (learned: number, total: number) => string;
+  tabs: string; listTab: string; statsTab: string; startTitle: string; startHint: string;
+  learned: string; notLearned: string; markLearned: (word: string) => string; showDetails: (word: string) => string;
+  showing: (from: number, to: number, total: number) => string; pages: string; page: (n: number) => string; previous: string; next: string;
+  viewAll: string; viewPages: string; example: string; exampleSource: string; tatoebaCredit: string; statsLearned: string; statsLeft: string; statsEasy: string; statsHard: string; passed: string; notYet: string; storageNote: string;
 };
 
 const vi: Copy = {
@@ -35,6 +45,14 @@ const vi: Copy = {
   review: 'Nghĩa tiếng Việt do AI soạn · Chưa được duyệt', license: 'Danh sách từ và định nghĩa: NGSL, NAWL, TSL 1.2 của Browne, Culligan và Phillips, giấy phép CC BY-SA 4.0. Dữ liệu phái sinh ở trang này dùng cùng giấy phép.',
   keyboard: 'Phím 1–4 để chọn đáp án, Enter để sang câu tiếp.',
   ipaAi: 'Phiên âm do AI soạn, chưa được duyệt', ipaCredit: 'Phiên âm IPA giọng Anh–Anh:',
+  detail: {
+    levelLabel: l => `Cấp độ ${l}`, yourProgress: 'Tiến độ của bạn', learnedOf: (l, t) => `${l} / ${t} từ`,
+    tabs: 'Chế độ xem bộ từ', listTab: 'Danh sách từ', statsTab: 'Thống kê', startTitle: 'Bắt đầu học', startHint: 'Luyện tất cả từ trong bộ: Dễ trước, rồi Khó.',
+    learned: 'Đã học', notLearned: 'Chưa học', markLearned: w => `Đánh dấu đã học: ${w}`, showDetails: w => `Xem định nghĩa: ${w}`,
+    showing: (f, t, n) => `Hiển thị ${f}–${t} / ${n} từ`, pages: 'Trang danh sách từ', page: n => `Trang ${n}`, previous: 'Trang trước', next: 'Trang sau',
+    viewAll: 'Xem tất cả', viewPages: 'Xem theo trang', example: 'Ví dụ', exampleSource: 'Nguồn câu ví dụ trên Tatoeba', tatoebaCredit: 'Câu ví dụ: Tatoeba (tatoeba.org), CC BY 2.0 FR.', statsLearned: 'Từ đã học', statsLeft: 'Từ chưa học', statsEasy: 'Luyện tập Dễ', statsHard: 'Luyện tập Khó', passed: 'Đã qua', notYet: 'Chưa qua',
+    storageNote: 'Đánh dấu đã học được lưu trên trình duyệt này.',
+  },
 };
 
 const en: Copy = {
@@ -56,6 +74,14 @@ const en: Copy = {
   review: 'Vietnamese meanings by AI · Awaiting review', license: 'Word lists and definitions: NGSL, NAWL and TSL 1.2 by Browne, Culligan and Phillips, CC BY-SA 4.0. Derived data on this page uses the same license.',
   keyboard: 'Keys 1–4 choose an answer; Enter goes to the next question.',
   ipaAi: 'Transcription written by AI, awaiting review', ipaCredit: 'British IPA:',
+  detail: {
+    levelLabel: l => `Level ${l}`, yourProgress: 'Your progress', learnedOf: (l, t) => `${l} / ${t} words`,
+    tabs: 'Set views', listTab: 'Study list', statsTab: 'Statistics', startTitle: 'Start learning', startHint: 'Practise every word in this set: Easy first, then Hard.',
+    learned: 'Learned', notLearned: 'Not learned', markLearned: w => `Mark as learned: ${w}`, showDetails: w => `Show definition: ${w}`,
+    showing: (f, t, n) => `Showing ${f}–${t} of ${n} words`, pages: 'Word list pages', page: n => `Page ${n}`, previous: 'Previous page', next: 'Next page',
+    viewAll: 'View all words', viewPages: 'View by page', example: 'Example', exampleSource: 'Example sentence source on Tatoeba', tatoebaCredit: 'Example sentences: Tatoeba (tatoeba.org), CC BY 2.0 FR.', statsLearned: 'Learned words', statsLeft: 'Words to learn', statsEasy: 'Easy practice', statsHard: 'Hard practice', passed: 'Passed', notYet: 'Not yet',
+    storageNote: 'Learned marks are saved in this browser.',
+  },
 };
 
 const es: Copy = {
@@ -77,6 +103,14 @@ const es: Copy = {
   review: 'Significados en vietnamita por IA · Pendiente de revisión', license: 'Listas y definiciones: NGSL, NAWL y TSL 1.2 de Browne, Culligan y Phillips, CC BY-SA 4.0. Los datos derivados usan la misma licencia.',
   keyboard: 'Teclas 1–4 para elegir; Enter para continuar.',
   ipaAi: 'Transcripción redactada por IA, pendiente de revisión', ipaCredit: 'AFI británico:',
+  detail: {
+    levelLabel: l => `Nivel ${l}`, yourProgress: 'Tu progreso', learnedOf: (l, t) => `${l} / ${t} palabras`,
+    tabs: 'Vistas de la serie', listTab: 'Lista de estudio', statsTab: 'Estadísticas', startTitle: 'Empezar a estudiar', startHint: 'Practica todas las palabras: primero la fácil, luego la difícil.',
+    learned: 'Aprendida', notLearned: 'Sin aprender', markLearned: w => `Marcar como aprendida: ${w}`, showDetails: w => `Ver definición: ${w}`,
+    showing: (f, t, n) => `Mostrando ${f}–${t} de ${n} palabras`, pages: 'Páginas de la lista', page: n => `Página ${n}`, previous: 'Página anterior', next: 'Página siguiente',
+    viewAll: 'Ver todas', viewPages: 'Ver por páginas', example: 'Ejemplo', exampleSource: 'Fuente del ejemplo en Tatoeba', tatoebaCredit: 'Frases de ejemplo: Tatoeba (tatoeba.org), CC BY 2.0 FR.', statsLearned: 'Palabras aprendidas', statsLeft: 'Palabras por aprender', statsEasy: 'Práctica fácil', statsHard: 'Práctica difícil', passed: 'Superada', notYet: 'Pendiente',
+    storageNote: 'Las marcas se guardan en este navegador.',
+  },
 };
 
 const ja: Copy = {
@@ -98,6 +132,14 @@ const ja: Copy = {
   review: 'ベトナム語の意味はAI作成・確認待ち', license: '単語リストと定義：NGSL・NAWL・TSL 1.2（Browne, Culligan, Phillips、CC BY-SA 4.0）。このページの派生データも同じライセンスです。',
   keyboard: '1〜4キーで選択、Enterで次へ。',
   ipaAi: 'AI作成の発音記号・確認待ち', ipaCredit: 'イギリス英語のIPA：',
+  detail: {
+    levelLabel: l => `レベル ${l}`, yourProgress: 'あなたの進み具合', learnedOf: (l, t) => `${l} / ${t}語`,
+    tabs: 'セットの表示', listTab: '学習リスト', statsTab: '統計', startTitle: '学習を始める', startHint: 'セットの全単語を練習：まずやさしい、次にむずかしい。',
+    learned: '学習済み', notLearned: '未学習', markLearned: w => `学習済みにする：${w}`, showDetails: w => `定義を見る：${w}`,
+    showing: (f, t, n) => `${n}語中 ${f}–${t}語を表示`, pages: '単語リストのページ', page: n => `${n}ページ`, previous: '前のページ', next: '次のページ',
+    viewAll: 'すべて表示', viewPages: 'ページごとに表示', example: '例文', exampleSource: 'Tatoebaの例文の出典', tatoebaCredit: '例文：Tatoeba（tatoeba.org）、CC BY 2.0 FR。', statsLearned: '学習済みの単語', statsLeft: '未学習の単語', statsEasy: 'やさしい練習', statsHard: 'むずかしい練習', passed: '合格', notYet: '未合格',
+    storageNote: '学習済みの印はこのブラウザに保存されます。',
+  },
 };
 
 export const wordSetsCopy: Record<Locale, Copy> = { vi, en, es, ja };

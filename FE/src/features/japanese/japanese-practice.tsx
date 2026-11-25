@@ -6,7 +6,7 @@ import { AppCard } from '@/components/app-card';
 import { useLocale } from '@/i18n/locale-provider';
 import { japaneseMinnaCopy } from '@/i18n/japanese-minna';
 import { buildQuiz, lessons, quizKinds, shuffle, type QuizKind, type QuizQuestion } from './minna-content';
-import { AudioStatus, SpeakButton } from './minna-ui';
+import { AudioStatus, PageHead, SpeakButton } from './minna-ui';
 import { useJapaneseSpeech } from './use-japanese-speech';
 import styles from './japanese-minna.module.css';
 
@@ -171,36 +171,51 @@ export function JapanesePractice() {
 
   const sorted = [...selected].sort((a, b) => a - b);
   const toggleLesson = (lesson: number) => setSelected(current => { const next = new Set(current); if (next.has(lesson)) next.delete(lesson); else next.add(lesson); return next; });
-  return <section className={styles.page} aria-labelledby="minna-practice-title">
-    <h1 id="minna-practice-title">{t.practice.title}</h1>
-    <p className={styles.intro}>{t.practice.intro}</p>
-    <p className={styles.note}>{t.reviewed}</p>
-    <div className={styles.setup}>
-      <AppCard as="section" className={styles.panel} aria-labelledby="minna-lessons">
+  // "Bài 1–5, 8" rather than a truncated list of numbers.
+  const lessonText = sorted.length === lessons.length ? `${t.allLessons}` : sorted.reduce<[number, number][]>((runs, lesson) => {
+    const last = runs.at(-1);
+    if (last && lesson === last[1] + 1) last[1] = lesson; else runs.push([lesson, lesson]);
+    return runs;
+  }, []).map(([from, to]) => from === to ? t.lesson(from) : `${t.lesson(from)}–${to}`).join(', ');
+  const isRange = (from: number, to: number) => sorted.length === to - from + 1 && sorted[0] === from && sorted.at(-1) === to;
+  const summary = sorted.length ? t.practice.summary(lessonText, kinds.size, count) : t.practice.noLessons;
+  return <section className={`${styles.page} ${styles.narrow}`} aria-labelledby="minna-practice-title">
+    <PageHead id="minna-practice-title" title={t.practice.title} intro={t.practice.intro}
+      aside={<><span className={styles.asideLabel}>{t.practice.choice}</span><span className={styles.asideValue} aria-live="polite">{summary}</span><span className={styles.asideNote}>{t.reviewed}</span></>} />
+    <div className={`${styles.workPanel} ${styles.setup}`}>
+      <section className={styles.step} aria-labelledby="minna-lessons">
         <h2 id="minna-lessons">{t.practice.lessons}</h2>
-        <p>{t.practice.lessonsHint}</p>
-        <div className={styles.lessonGrid} role="group" aria-labelledby="minna-lessons">
-          {lessons.map(lesson => <button key={lesson} type="button" className={styles.lessonChip} aria-pressed={selected.has(lesson)} aria-label={t.lesson(lesson)} onClick={() => { setHint(null); toggleLesson(lesson); }}>{lesson}</button>)}
-        </div>
+        <p className={styles.stepHint}>{t.practice.lessonsHint}</p>
         <div className={styles.quick}>
-          {ranges.map(([from, to]) => <button key={from} type="button" className={styles.button} onClick={() => { setHint(null); setSelected(new Set(lessons.filter(lesson => lesson >= from && lesson <= to))); }}>{t.lesson(from)}–{to}</button>)}
-          <button type="button" className={styles.button} onClick={() => { setHint(null); setSelected(new Set(lessons)); }}>{t.practice.quickAll}</button>
-          <button type="button" className={styles.button} onClick={() => setSelected(new Set())}>{t.practice.quickNone}</button>
+          {ranges.map(([from, to]) => <button key={from} type="button" className={styles.pill} aria-pressed={isRange(from, to)} onClick={() => { setHint(null); setSelected(new Set(lessons.filter(lesson => lesson >= from && lesson <= to))); }}>{t.lesson(from)}–{to}</button>)}
+          <button type="button" className={styles.pill} aria-pressed={sorted.length === lessons.length} onClick={() => { setHint(null); setSelected(new Set(lessons)); }}>{t.practice.quickAll}</button>
+          <button type="button" className={styles.pill} onClick={() => setSelected(new Set())}>{t.practice.quickNone}</button>
         </div>
-        <p aria-live="polite">{sorted.length ? `${t.practice.selected(sorted.length)}: ${sorted.length > 10 ? `${sorted.slice(0, 10).join(', ')}…` : sorted.join(', ')}` : t.practice.noLessons}</p>
-      </AppCard>
-      <AppCard as="section" className={styles.panel} aria-labelledby="minna-kinds">
+        <div className={styles.lessonGrid} role="group" aria-labelledby="minna-lessons">
+          {lessons.map(lesson => <button key={lesson} type="button" className={styles.lessonChip} aria-pressed={selected.has(lesson)} aria-label={t.lesson(lesson)} onClick={() => { setHint(null); toggleLesson(lesson); }}>
+            {selected.has(lesson) && <Check size={14} aria-hidden="true" />}{lesson}
+          </button>)}
+        </div>
+        <p className={styles.stepHint} aria-live="polite">{sorted.length ? `${t.practice.selected(sorted.length)}: ${lessonText}` : t.practice.noLessons}</p>
+      </section>
+      <section className={styles.step} aria-labelledby="minna-kinds">
         <h2 id="minna-kinds">{t.practice.kinds}</h2>
-        <p>{t.practice.kindsHint}</p>
+        <p className={styles.stepHint}>{t.practice.kindsHint}</p>
         <fieldset className={styles.kinds}><legend className="sr-only">{t.practice.kinds}</legend>
           {quizKinds.map(kind => <label key={kind} className={styles.kind}><input type="checkbox" checked={kinds.has(kind)} onChange={event => { setHint(null); setKinds(current => { const next = new Set(current); if (event.target.checked) next.add(kind); else next.delete(kind); return next; }); }} /><span><b>{t.practice.kindNames[kind].name}</b><small>{t.practice.kindNames[kind].description}</small></span></label>)}
         </fieldset>
-        <div className={styles.pills} role="group" aria-label={t.practice.count}>
-          {counts.map(value => <button key={value} type="button" className={styles.pill} aria-pressed={count === value} onClick={() => setCount(value)}>{t.practice.questions(value)}</button>)}
+      </section>
+      <section className={styles.step} aria-labelledby="minna-count">
+        <h2 id="minna-count">{t.practice.count}</h2>
+        <div className={styles.segment} role="group" aria-labelledby="minna-count">
+          {counts.map(value => <button key={value} type="button" className={styles.segmentButton} aria-pressed={count === value} onClick={() => setCount(value)}>{t.practice.questions(value)}</button>)}
         </div>
-        <button ref={startButton} type="button" className={`${styles.button} ${styles.primary}`} onClick={() => start()}>{t.practice.start}</button>
+      </section>
+      <div className={styles.startBar}>
+        <p className={styles.startSummary}>{summary}</p>
+        <button ref={startButton} type="button" className={`${styles.button} ${styles.primary} ${styles.startButton}`} onClick={() => start()}>{t.practice.start}</button>
         <p role="status" className={`${styles.hint} ${hint ? styles.hintError : ''}`}>{hint}</p>
-      </AppCard>
+      </div>
     </div>
     <p className={styles.footer}>{t.sourceNote}</p>
   </section>;

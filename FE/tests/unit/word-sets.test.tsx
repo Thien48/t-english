@@ -42,6 +42,9 @@ it('lists levels and topic sets, then opens a set with both practice modes above
   await openFirstSet(user);
   expect(screen.getByRole('button', { name: /Luyện tập Dễ/ })).toBeVisible();
   expect(screen.getByRole('button', { name: /Luyện tập Khó/ })).toBeVisible();
+  // UI-014: five words per page; View all shows the whole set.
+  expect(screen.getAllByRole('button', { name: /^Nghe / })).toHaveLength(Math.min(5, firstSet.words.length));
+  await user.click(screen.getByRole('button', { name: 'Xem tất cả' }));
   expect(screen.getAllByRole('button', { name: /^Nghe / })).toHaveLength(firstSet.words.length);
   await user.click(screen.getByRole('button', { name: 'Quay lại danh sách' }));
   expect(screen.getByRole('button', { name: /^A1\s*500 từ$/ })).toHaveAttribute('aria-pressed', 'true');
@@ -92,4 +95,32 @@ it('hard practice fails after 45 seconds and restarts from item 1', async () => 
   await user.click(restart);
   expect(screen.getByText(/Lần thử 2/)).toBeVisible();
   expect(screen.getByText(`Câu 1 / ${firstSet.words.length}`)).toBeVisible();
+});
+
+it('marks words as learned, pages the list and switches to statistics (UI-014)', async () => {
+  const user = userEvent.setup();
+  await openFirstSet(user);
+  const [first, second] = firstSet.words;
+  expect(screen.getByRole('progressbar', { name: 'Tiến độ của bạn' })).toHaveAttribute('aria-valuetext', `0 / ${firstSet.words.length} từ`);
+  await user.click(screen.getByRole('checkbox', { name: `Đánh dấu đã học: ${first.word}` }));
+  expect(screen.getByRole('progressbar', { name: 'Tiến độ của bạn' })).toHaveAttribute('aria-valuetext', `1 / ${firstSet.words.length} từ`);
+  expect(JSON.parse(localStorage.getItem('tenglish.wordSets')!).learned[firstSet.id]).toEqual([first.word]);
+  // Expanding a row reveals its English definition.
+  const more = screen.getByRole('button', { name: `Xem định nghĩa: ${second.word}` });
+  expect(more).toHaveAttribute('aria-expanded', 'false');
+  await user.click(more);
+  expect(more).toHaveAttribute('aria-expanded', 'true');
+  expect(document.getElementById(more.getAttribute('aria-controls')!)).toBeVisible();
+  if (firstSet.words.length > 5) {
+    expect(screen.getByText(`Hiển thị 1–5 / ${firstSet.words.length} từ`)).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'Trang 2' }));
+    expect(screen.getByRole('button', { name: 'Trang 2' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('checkbox', { name: `Đánh dấu đã học: ${firstSet.words[5].word}` })).toBeVisible();
+  }
+  const stats = screen.getByRole('tab', { name: 'Thống kê' });
+  await user.click(stats);
+  expect(stats).toHaveAttribute('aria-selected', 'true');
+  expect(screen.getByRole('tabpanel', { name: 'Thống kê' })).toHaveTextContent(`1 / ${firstSet.words.length} từ`);
+  await user.keyboard('{ArrowLeft}');
+  expect(screen.getByRole('tab', { name: 'Danh sách từ' })).toHaveFocus();
 });

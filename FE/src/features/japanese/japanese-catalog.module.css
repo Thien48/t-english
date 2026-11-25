@@ -77,11 +77,9 @@
 .dialogHeader button { font: inherit; min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius-control); padding: 8px 16px; background: var(--soft); color: var(--text); cursor: pointer; }
 
 /* Compact header: title + one summary line on the left, the main action on the right. */
-.header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-3) var(--space-4); }
-.header h1 { margin: 0; font-size: var(--text-title); line-height: 1.2; }
 .page .summary { margin: 6px 0 0; font-size: max(15px, calc(16px + var(--font-size-offset, 0px))); line-height: 1.5; }
 .page .note { margin: 2px 0 0; color: var(--muted); font-size: max(14px, calc(14px + var(--font-size-offset, 0px))); line-height: 1.5; }
-.play { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border: 1px solid var(--action); border-radius: 999px; background: var(--action); color: var(--on-action); font: inherit; font-weight: 650; cursor: pointer; touch-action: manipulation; }
+.play { justify-self: start; margin-block: 4px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border: 1px solid var(--action); border-radius: 999px; background: var(--action); color: var(--on-action); font: inherit; font-weight: 650; cursor: pointer; touch-action: manipulation; }
 .play:hover { background: var(--action-hover); border-color: var(--action-hover); }
 .audioStatus:empty, .audioError:empty { min-height: 0; margin: 0; }
 

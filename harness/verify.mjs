@@ -12,7 +12,7 @@ const CORE_SKILLS = ["implement-feature", "verify-feature", "security-review", "
 const PROJECT_SKILLS = [...CORE_SKILLS, "tenglish-ui-rules", "responsive-ui-ux"];
 // Vendor skills use standard YAML (nested metadata/folded descriptions); preserve
 // their upstream format rather than applying our deliberately minimal core schema.
-const SKILLS = [...PROJECT_SKILLS, "design-taste-frontend", "vercel-react-best-practices", "web-design-guidelines"];
+const SKILLS = [...PROJECT_SKILLS, "design-taste-frontend", "vercel-react-best-practices", "web-design-guidelines", "ui-ux-pro-max", "impeccable", "shadcn", "playwright-cli"];
 const DOCS = ["architecture", "product-requirements", "api-contracts", "authentication", "database-design", "security-guidelines", "verification"].map(name => `docs/${name}.md`);
 const REQUIRED_FILES = ["AGENTS.md", "FE/AGENTS.md", ...DOCS, "docs/decisions/0001-authentication-ownership.md", "harness/feature_list.json", "harness/feature-context.mjs", "harness/PROGRESS.md", "harness/session-handoff.md", "harness/verify.test.mjs", ...SKILLS.map(name => `.agents/skills/${name}/SKILL.md`)];
 const nonempty = value => typeof value === "string" && value.trim().length > 0;
@@ -161,8 +161,8 @@ export function validateRepository(root = ROOT) {
   for (const path of markdownFiles(root)) {
     const content = readFileSync(path, "utf8");
     if (/AGENTS\.override\.md$/.test(path)) errors.push(`Instruction override needs explicit hierarchy review: ${relative(root, path)}`);
-    // Ignore examples inside fenced code; validate local file links, not remote URLs or heading anchors.
-    const prose = content.replace(/^```[^\n]*\n[\s\S]*?^```\s*$/gm, "");
+    // Ignore examples inside fenced or inline code; validate local file links, not remote URLs or heading anchors.
+    const prose = content.replace(/^```[^\n]*\n[\s\S]*?^```\s*$/gm, "").replace(/`[^`\n]*`/g, "");
     for (const match of prose.matchAll(/\[[^\]\n]*\]\(([^)\n]+)\)/g)) {
       const target = match[1].trim().replace(/^<|>$/g, "");
       if (/^(?:https?:|mailto:|#)/i.test(target)) continue;
