@@ -1,6 +1,7 @@
 "use client";
 
 import { useIpaText } from "@/i18n/use-ipa-text";
+import { useLocale } from "@/i18n/locale-provider";
 
 import { useState } from "react";
 import { ExternalLink, RotateCcw } from "lucide-react";
@@ -14,9 +15,13 @@ export function IpaVideoModal({ lesson, onClose }: { lesson: IpaLesson; onClose:
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const video = ipaVideoBySymbol[lesson.symbol];
+  // Captions start on in the learner's interface language (Vietnamese by default); YouTube auto-translates when the
+  // video has no track in that language. hl also localizes the player menus.
+  const { locale } = useLocale();
+  const captions = `&cc_load_policy=1&cc_lang_pref=${locale}&hl=${locale}`;
   return <IpaModal closeOnBackdrop title={text("Luyện âm {sound}", { sound: lesson.symbol })} eyebrow={text("VIDEO BÀI HỌC")} description={lesson.examples.join(" · ")} closeLabel={text("Đóng video")} onClose={onClose}>
     <div className={`${styles.frame} ipa-video-frame`}>
-      <iframe key={attempt} src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&playsinline=1&autoplay=0`}
+      <iframe key={attempt} src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&playsinline=1&autoplay=0${captions}`}
         title={`${video.title} — ${video.source}`} loading="eager" referrerPolicy="strict-origin-when-cross-origin"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen
         onLoad={() => setLoaded(true)} onError={() => { setFailed(true); setLoaded(true); }} />

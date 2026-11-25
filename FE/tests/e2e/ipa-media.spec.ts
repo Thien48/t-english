@@ -46,7 +46,7 @@ test("mobile video player receives touch inline with a valid viewport and suppor
   await trigger.click();
   const popup = page.getByRole("dialog", { name: "Luyện âm /iː/" });
   const iframe = popup.locator("iframe");
-  await expect(iframe).toHaveAttribute("src", new RegExp(`/${video.id}\\?rel=0&playsinline=1&autoplay=0$`));
+  await expect(iframe).toHaveAttribute("src", new RegExp(`/${video.id}\\?rel=0&playsinline=1&autoplay=0&cc_load_policy=1&cc_lang_pref=vi&hl=vi$`));
   await expect(iframe).toHaveAttribute("loading", "eager");
   await expect(iframe).toHaveAttribute("referrerpolicy", "strict-origin-when-cross-origin");
   const box = await iframe.boundingBox(); expect(box!.width).toBeGreaterThanOrEqual(200); expect(box!.height).toBeGreaterThanOrEqual(200);

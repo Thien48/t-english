@@ -85,7 +85,7 @@ describe("authenticated IPA course", () => {
     await user.click(screen.getByRole("button", { name: "Xem video cho âm /θ/" }));
     const dialog = screen.getByRole("dialog", { name: "Luyện âm /θ/" });
     const video = ipaVideoBySymbol["/θ/"];
-    expect(within(dialog).getByTitle(`${video.title} — ${video.source}`)).toHaveAttribute("src", `https://www.youtube-nocookie.com/embed/${video.id}?rel=0&playsinline=1&autoplay=0`);
+    expect(within(dialog).getByTitle(`${video.title} — ${video.source}`)).toHaveAttribute("src", `https://www.youtube-nocookie.com/embed/${video.id}?rel=0&playsinline=1&autoplay=0&cc_load_policy=1&cc_lang_pref=vi&hl=vi`);
     expect(within(dialog).getByText("Video riêng cho âm /θ/ · BBC Learning English")).toBeVisible();
     fireEvent(dialog, new Event("cancel", { cancelable: true }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
