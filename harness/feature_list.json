@@ -7983,7 +7983,7 @@
       "name": "Measure and split heavy static course data",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Keep mobile load fast as static course data grows.",
       "priority": "P2",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "JPN-003"
       ],
@@ -8009,7 +8009,20 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-26T13:33:26.019Z",
+          "revision": "67e4fbccc5692cfbb68337663288094a6cb4eb0e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "bca03bbea647e7a57cf67b22cd97fdca1ed3401b5ce39868f1c03979eb19808e",
+          "cwd": ".",
+          "scope": "PERF-001 staged diff (fingerprint = SHA-256 of git diff --cached before recording): section-components.tsx, [section] pages, section-loading i18n, perf-001 spec, two e2e waits, docs/perf/perf-001-route-js.md.",
+          "requirement_id": "PERF-001-V1",
+          "outcome": "pass",
+          "command": "PERF001_OUT=... npx playwright test tests/e2e/perf-001-route-js.spec.ts --project=desktop (before and after); node harness/verify.mjs --frontend",
+          "summary": "Before/after table in docs/perf/perf-001-route-js.md: English routes 1857->719 KiB (-61%), other routes -38..-55%; only /guest/japanese ships Kanji catalog data. Full --frontend PASS: harness, lint, unit, typecheck, build, 970 browser journeys. lesson-composition and shadowing layout tests now wait for the section to appear (chunk loads after hydration, localized loading status)."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {

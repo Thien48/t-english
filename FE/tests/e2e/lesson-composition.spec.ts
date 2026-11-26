@@ -25,6 +25,7 @@ for (const theme of ["light", "dark"]) test(`reading compact study flow ${theme}
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/home/reading");
     const start = page.getByRole("button", { name: /^Bắt đầu đọc:/ }).first();
+    await expect(start).toBeVisible(); // PERF-001: the section chunk loads after hydration
     // The entire card, including its title, activates the single semantic button.
     const title = await start.locator("..").getByRole("heading").boundingBox();
     await page.mouse.click(title!.x + 12, title!.y + 12);

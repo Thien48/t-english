@@ -1420,3 +1420,7 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 - VOCAB-012: V21 `word_set_learned_words`, Next owner API `GET/PUT /api/v1/me/word-sets/learned` (allowlist from shipped word-set data, CSRF, idempotent), signed-in screen reads/saves via the API, guests keep the browser store; topic/level stats. Catalog regenerated (+9 rows). Focused FE checks and all VOCAB-012 server cases pass.
 - Blocker outside this feature: `tests/server/content-import.test.ts` fails because lesson keys differ from the PROGRESS-005 allowlist since 52b44b7 (regenerate with UPDATE_LESSON_KEYS=1 after review). It stops the server runner before the fresh-DB and Next-mode browser phases.
 - Regenerated the PROGRESS-005 lesson-key allowlist (+reading:lost-art-of-doing-nothing from 52b44b7); server integration now passes end to end: 190/190 on upgraded and fresh databases, 5 Next-mode logged-in flows.
+
+## 2026-11-26 — PERF-001 completed
+
+- Learning sections load through `FE/src/features/home/section-components.tsx` (next/dynamic) instead of static imports in the `[section]` pages. JS per route: English 1857→719 KiB, other routes −38…−55%; non-Japanese routes no longer ship Japanese course data. Table: `docs/perf/perf-001-route-js.md`. Full `--frontend` PASS (970 journeys).

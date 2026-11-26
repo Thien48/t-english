@@ -1,24 +1,8 @@
-import { EnglishHome } from "@/features/home/components/english-home";
-import { JapaneseCatalog } from "@/features/japanese/japanese-catalog";
-import { JapaneseGrammar } from "@/features/japanese/japanese-grammar";
-import { JapanesePractice } from "@/features/japanese/japanese-practice";
-import { JapaneseTranslate } from "@/features/japanese/japanese-translate";
-import { JapaneseVocabulary } from "@/features/japanese/japanese-vocabulary";
-import { SpeakingLab } from "@/features/speaking/speaking-lab";
-import { Teleprompter } from "@/features/teleprompter/components/teleprompter";
-import { ListeningPractice } from "@/features/listening/components/listening-practice";
-import { ReadingPractice } from "@/features/reading/components/reading-practice";
-import { WritingPractice } from "@/features/writing/writing-practice";
 import { notFound } from "next/navigation";
+import { EnglishHome, IpaLab, JapaneseCatalog, JapaneseGrammar, JapanesePractice, JapaneseTranslate, JapaneseVocabulary, ListeningPractice, ProfileForm, ProgressPanel, ReadingPractice, SpeakingLab, Teleprompter, ToeicPath, WordNotebook, WordSets, WritingPractice } from "@/features/home/section-components";
 import { SectionUnavailable } from "@/features/home/components/section-unavailable";
 import { learningSections } from "@/features/home/navigation";
-import { IpaLab } from "@/features/ipa/components/ipa-lab";
 import { getAdminProfile } from "@/features/auth/server";
-import { ProfileForm } from "@/features/account/components/profile-form";
-import { ProgressPanel } from "@/features/progress/components/progress-panel";
-import { WordNotebook } from "@/features/vocabulary/components/word-notebook";
-import { WordSets } from "@/features/word-sets/word-sets";
-import { ToeicPath } from "@/features/toeic-path/toeic-path";
 
 export function generateStaticParams() { return [...learningSections.map(item => ({ section: item.slug })), { section: "history" }, { section: "profile" }]; }
 

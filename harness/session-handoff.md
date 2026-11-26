@@ -1,5 +1,10 @@
 # Session handoff
 
+## 2026-11-26 — PERF-001 completed, VOCAB-012 awaiting V2
+
+- VOCAB-012 committed (67e4fbc); V2 (user screen review + security note) still pending. PERF-001 completed: sections are code-split per route.
+- Next candidates need user approval first: VOCAB-008/ARCH-008 (STRICT migrations) or JPN-004 (large).
+
 ## 2026-11-26 — VOCAB-012 in progress
 
 - HEAD `07a2304`, dirty tree: JPN-003 completion records, Kanji catalog "Clear selection" button, and the VOCAB-012 migration/API/UI/tests/docs (see harness/PROGRESS.md).
