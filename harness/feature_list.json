@@ -7802,7 +7802,7 @@
       "name": "Spaced repetition review for saved words",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STRICT. Turn the personal notebook into a daily review queue to improve retention.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "VOCAB-004",
         "VOCAB-007"
@@ -7852,7 +7852,44 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-26T16:23:20.214Z",
+          "revision": "27e66cc577413b55ec5b85fc02516eb8c45a85fe",
+          "working_tree": "dirty",
+          "diff_fingerprint": "1c71be98798ea70398e72d830d83df083a8a27d68eaee5685d60cd172b0da5b8",
+          "outcome": "pass",
+          "cwd": ".",
+          "scope": "VOCAB-008 at HEAD (fingerprint = SHA-256 of local git-ignored docs/reviews/vocab-008-security-review.md; product code equals HEAD)",
+          "requirement_id": "VOCAB-008-V1",
+          "command": "node harness/verify.mjs --server-integration --allow-test-migrations; (FE) npm.cmd test -- tests/unit/review-schedule.test.ts",
+          "summary": "PASS disposable PostgreSQL 17 runner: history prefix, V16->V17 upgrade and owner cascade, schema catalog, full server suite including the four VOCAB-008 owner cases (SM-2 progression, ordering/size/time zone, User A vs B, anonymous/CSRF/malformed ratings 401/403/400, concurrent rating once, account deletion), and 5 Next-mode browser flows. SM-2 rule table unit tests pass."
+        },
+        {
+          "checked_at": "2026-11-26T16:23:20.214Z",
+          "revision": "27e66cc577413b55ec5b85fc02516eb8c45a85fe",
+          "working_tree": "dirty",
+          "diff_fingerprint": "1c71be98798ea70398e72d830d83df083a8a27d68eaee5685d60cd172b0da5b8",
+          "outcome": "pass",
+          "cwd": "FE",
+          "scope": "VOCAB-008 at HEAD (fingerprint = SHA-256 of local git-ignored docs/reviews/vocab-008-security-review.md; product code equals HEAD)",
+          "requirement_id": "VOCAB-008-V2",
+          "command": "npm.cmd test -- tests/unit/review-schedule.test.ts tests/unit/word-review.test.tsx; npm.cmd run lint; npm.cmd run typecheck; npx.cmd --no-install playwright test tests/e2e/vocabulary-due-review.spec.ts",
+          "summary": "PASS 11 units, lint, typecheck, production e2e build and 12 browser journeys on desktop/tablet/mobile (home due count -> due-only session light/dark with axe, stale 409 skip, phone rating targets); 3 capture-only tests skipped by design."
+        },
+        {
+          "checked_at": "2026-11-26T16:23:20.214Z",
+          "revision": "27e66cc577413b55ec5b85fc02516eb8c45a85fe",
+          "working_tree": "dirty",
+          "diff_fingerprint": "1c71be98798ea70398e72d830d83df083a8a27d68eaee5685d60cd172b0da5b8",
+          "outcome": "pass",
+          "cwd": ".",
+          "scope": "VOCAB-008 review (fingerprint = SHA-256 of local git-ignored docs/reviews/vocab-008-security-review.md; product code equals HEAD)",
+          "requirement_id": "VOCAB-008-V3",
+          "summary": "PASS docs/reviews/vocab-008-security-review.md (2026-11-18 review + 2026-11-26 recheck): owner-only scope, cascade deletion, no other reader or logging, strict input, 409 for not-due, no unresolved finding.",
+          "procedure": "review of docs/migrations/0015-vocab-008-word-review-schedule.md (approved 2026-11-18) and FE/src/server/vocabulary/{notes,review-schedule}.ts"
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {
@@ -9673,7 +9710,7 @@
       "name": "Drop the retired Spring session tables",
       "description": "Follow-up of ARCH-007 retirement. Mode: STRICT (migration). spring_session and spring_session_attributes are unused since Spring was retired and may hold old serialized sessions with profile data; remove them with an approved forward migration.",
       "priority": "P2",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "ARCH-007"
       ],
@@ -9703,7 +9740,32 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-26T16:38:04.817Z",
+          "revision": "27e66cc577413b55ec5b85fc02516eb8c45a85fe",
+          "working_tree": "dirty",
+          "diff_fingerprint": "1923b947bf127c298711e7e4358e3baf76401c778d671a9a4c7448538408f22c",
+          "scope": "ARCH-008 files (fingerprint = SHA-256 of git diff over schema-catalog.json, migration-manifest.json, server-tests.mjs, database-design.md plus the new V22 file)",
+          "outcome": "pass",
+          "cwd": ".",
+          "requirement_id": "ARCH-008-V1",
+          "command": "node harness/verify.mjs --server-integration --allow-test-migrations",
+          "summary": "PASS disposable PostgreSQL 17: V16->V22 upgrade with a synthetic spring_session + attribute row drops both tables and keeps users; history prefix unchanged; catalog (-18 spring rows only) validates; server suite 190/190 twice; 5 Next-mode browser flows."
+        },
+        {
+          "checked_at": "2026-11-26T16:38:04.817Z",
+          "revision": "27e66cc577413b55ec5b85fc02516eb8c45a85fe",
+          "working_tree": "dirty",
+          "diff_fingerprint": "1923b947bf127c298711e7e4358e3baf76401c778d671a9a4c7448538408f22c",
+          "scope": "ARCH-008 files (fingerprint = SHA-256 of git diff over schema-catalog.json, migration-manifest.json, server-tests.mjs, database-design.md plus the new V22 file)",
+          "outcome": "pass",
+          "cwd": ".",
+          "requirement_id": "ARCH-008-V2",
+          "procedure": "User answered \"Approve the plan\" for docs/migrations/0020-arch-008-drop-spring-session.md on 2026-11-26 (dev database not included).",
+          "summary": "PASS plan approved."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {

@@ -1,5 +1,16 @@
 # Session handoff
 
+## 2026-11-26 — ARCH-008 completed
+
+- V22 drops spring_session/spring_session_attributes; catalog, manifest, runner check and database design updated; disposable PostgreSQL runner passes.
+- **Local dev database is still at V21** and the Next server will refuse it (SchemaMismatchError) until V22 is applied: needs user approval, pg_dump backup first, then Flyway migrate + validate.
+- Still open: VOCAB-012 V2. Next candidate: JPN-004.
+
+## 2026-11-26 — VOCAB-008 completed
+
+- HEAD 27e66cc. VOCAB-008 was already implemented (V17, review API, due panel/session) and paused; this session verified it: server integration on disposable PostgreSQL, 11 units, lint, typecheck, 12 browser journeys, and the security review docs/reviews/vocab-008-security-review.md (git-ignored, recheck appended). Status completed; harness records are uncommitted.
+- Still open: VOCAB-012 V2 (user screen review + security note). Next candidates: ARCH-008 (STRICT migration, needs plan approval) or JPN-004 (large).
+
 ## 2026-11-26 — PERF-001 completed, VOCAB-012 awaiting V2
 
 - VOCAB-012 committed (67e4fbc); V2 (user screen review + security note) still pending. PERF-001 completed: sections are code-split per route.

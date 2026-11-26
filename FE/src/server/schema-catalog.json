@@ -721,66 +721,6 @@
   },
   {
     "kind": "column",
-    "table_name": "spring_session",
-    "name": "creation_time",
-    "definition": "bigint:true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "spring_session",
-    "name": "expiry_time",
-    "definition": "bigint:true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "spring_session",
-    "name": "last_access_time",
-    "definition": "bigint:true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "spring_session",
-    "name": "max_inactive_interval",
-    "definition": "integer:true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "spring_session",
-    "name": "primary_id",
-    "definition": "character(36):true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "spring_session",
-    "name": "principal_name",
-    "definition": "character varying(100):false:"
-  },
-  {
-    "kind": "column",
-    "table_name": "spring_session",
-    "name": "session_id",
-    "definition": "character(36):true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "spring_session_attributes",
-    "name": "attribute_bytes",
-    "definition": "bytea:true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "spring_session_attributes",
-    "name": "attribute_name",
-    "definition": "character varying(200):true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "spring_session_attributes",
-    "name": "session_primary_id",
-    "definition": "character(36):true:"
-  },
-  {
-    "kind": "column",
     "table_name": "user_identities",
     "name": "created_at",
     "definition": "timestamp with time zone:true:CURRENT_TIMESTAMP"
@@ -1723,24 +1663,6 @@
   },
   {
     "kind": "constraint",
-    "table_name": "spring_session",
-    "name": "spring_session_pk",
-    "definition": "PRIMARY KEY (primary_id)"
-  },
-  {
-    "kind": "constraint",
-    "table_name": "spring_session_attributes",
-    "name": "spring_session_attributes_fk",
-    "definition": "FOREIGN KEY (session_primary_id) REFERENCES spring_session(primary_id) ON DELETE CASCADE"
-  },
-  {
-    "kind": "constraint",
-    "table_name": "spring_session_attributes",
-    "name": "spring_session_attributes_pk",
-    "definition": "PRIMARY KEY (session_primary_id, attribute_name)"
-  },
-  {
-    "kind": "constraint",
     "table_name": "user_identities",
     "name": "ck_user_identities_issuer_nonblank",
     "definition": "CHECK (char_length(TRIM(BOTH FROM issuer)) > 0)"
@@ -2260,36 +2182,6 @@
     "table_name": "saved_vocabulary",
     "name": "uq_saved_vocabulary_user_vocabulary",
     "definition": "CREATE UNIQUE INDEX uq_saved_vocabulary_user_vocabulary ON public.saved_vocabulary USING btree (user_id, vocabulary_id)"
-  },
-  {
-    "kind": "index",
-    "table_name": "spring_session",
-    "name": "spring_session_ix1",
-    "definition": "CREATE UNIQUE INDEX spring_session_ix1 ON public.spring_session USING btree (session_id)"
-  },
-  {
-    "kind": "index",
-    "table_name": "spring_session",
-    "name": "spring_session_ix2",
-    "definition": "CREATE INDEX spring_session_ix2 ON public.spring_session USING btree (expiry_time)"
-  },
-  {
-    "kind": "index",
-    "table_name": "spring_session",
-    "name": "spring_session_ix3",
-    "definition": "CREATE INDEX spring_session_ix3 ON public.spring_session USING btree (principal_name)"
-  },
-  {
-    "kind": "index",
-    "table_name": "spring_session",
-    "name": "spring_session_pk",
-    "definition": "CREATE UNIQUE INDEX spring_session_pk ON public.spring_session USING btree (primary_id)"
-  },
-  {
-    "kind": "index",
-    "table_name": "spring_session_attributes",
-    "name": "spring_session_attributes_pk",
-    "definition": "CREATE UNIQUE INDEX spring_session_attributes_pk ON public.spring_session_attributes USING btree (session_primary_id, attribute_name)"
   },
   {
     "kind": "index",

@@ -1424,3 +1424,13 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 ## 2026-11-26 — PERF-001 completed
 
 - Learning sections load through `FE/src/features/home/section-components.tsx` (next/dynamic) instead of static imports in the `[section]` pages. JS per route: English 1857→719 KiB, other routes −38…−55%; non-Japanese routes no longer ship Japanese course data. Table: `docs/perf/perf-001-route-js.md`. Full `--frontend` PASS (970 journeys).
+
+## 2026-11-26 — VOCAB-008 verified and completed
+
+- User asked to do VOCAB-008. Found it fully implemented under the 2026-11-18 approved plan (0015) and paused before verification. No product code changed.
+- PASS: node harness/verify.mjs --server-integration --allow-test-migrations (disposable PostgreSQL 17, VOCAB-008 owner cases, 5 Next-mode flows); review-schedule + word-review units 11/11; lint; typecheck; vocabulary-due-review e2e 12 passed / 3 capture skips on desktop/tablet/mobile.
+- Added docs/reviews/vocab-008-security-review.md (git-ignored, recheck appended) (no unresolved finding). V1/V2/V3 evidence recorded at 27e66cc; status completed. Nothing committed, pushed or migrated outside disposable containers.
+
+## 2026-11-26 — ARCH-008 completed
+
+- User approved plan 0020. Added V22 (DROP the two Spring session tables), manifest entry, catalog minus 18 spring rows, V22 upgrade check in harness/server-tests.mjs, database-design row. PASS server-integration runner (190/190 twice, 5 Next flows). Dev database not migrated.

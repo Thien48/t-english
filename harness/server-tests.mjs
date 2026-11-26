@@ -59,7 +59,12 @@ export async function runServerTests() {
     flyway('migrate','16');
     const psql=sql=>command('docker',['exec',name,'psql','-U','fixture','-d',database,'-v','ON_ERROR_STOP=1','-Atc',sql]);
     psql("INSERT INTO users(id,status) VALUES ('00000000-0000-4000-8000-0000000000a1','active'); INSERT INTO word_notes(id,user_id,normalized_term,term,meaning_en,created_at) VALUES ('00000000-0000-4000-8000-0000000000b1','00000000-0000-4000-8000-0000000000a1','harbor','harbor','a sheltered port','2026-01-01T00:00:00Z'); INSERT INTO learning_activity_days(user_id,learning_date,streak_period_id,effective_timezone,first_qualified_at) VALUES ('00000000-0000-4000-8000-0000000000a1','2026-01-01','00000000-0000-4000-8000-0000000000c1','UTC','2026-01-01T08:00:00Z'); INSERT INTO learning_streaks(user_id,current_streak,longest_streak,last_learning_date,current_period_id,streak_timezone,version) VALUES ('00000000-0000-4000-8000-0000000000a1',1,3,'2026-01-01','00000000-0000-4000-8000-0000000000c1','UTC',4)");
+    // ARCH-008: a leftover Spring session (with its attribute row) must be gone after V22.
+    psql("INSERT INTO spring_session VALUES ('00000000-0000-4000-8000-0000000000d1','00000000-0000-4000-8000-0000000000d2',0,0,1800,1800000,'old-admin'); INSERT INTO spring_session_attributes VALUES ('00000000-0000-4000-8000-0000000000d1','SPRING_SECURITY_CONTEXT',decode('00','hex'))");
     flyway('migrate'); flyway('validate');
+    if(psql("SELECT count(*) FROM information_schema.tables WHERE table_name IN ('spring_session','spring_session_attributes')")!=='0')throw new Error('V22 upgrade did not drop the Spring session tables');
+    if(psql('SELECT count(*) FROM users')!=='1')throw new Error('V22 upgrade changed users');
+    console.log('PASS V22 upgrade drops the Spring session tables and keeps users');
     const upgraded=psql("SELECT count(*) || '|' || term || '|' || meaning_en || '|' || (review_due_on = CURRENT_DATE) || '|' || review_interval_days || '|' || review_repetitions || '|' || review_ease_permille || '|' || review_lapses || '|' || (last_reviewed_at IS NULL) FROM word_notes GROUP BY term,meaning_en,review_due_on,review_interval_days,review_repetitions,review_ease_permille,review_lapses,last_reviewed_at");
     if(upgraded!=='1|harbor|a sheltered port|true|0|0|2500|0|true')throw new Error('V17 upgrade did not keep the note with SM-2 starting values');
     // PROGRESS-005: V18 only adds lesson_activity_credits; the existing streak day and counters stay exactly as they were.
