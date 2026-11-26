@@ -6586,7 +6586,7 @@
       "name": "Japanese Kanji typing shooter review",
       "description": "Planned Japanese N5 learning scope defined in docs/japanese-n5-plan.md. Implement one scope at a time; planning does not claim product completion.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "JPN-002"
       ],
@@ -6871,6 +6871,54 @@
           "reason": "The remaining PDFs and missing-reading report were not processed; PDF license was not identified; this sample is catalog-dialog-only and has not been reviewed/listened to by the user.",
           "procedure": "Reviewed FE/src/features/japanese/data/course-reading-examples.json, the catalog detail rendering, source PDF inventory, and the 375px dark screenshot; compared scope against the full JPN-003-V6 acceptance requirement.",
           "command": "npm.cmd test -- --maxWorkers=2; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build; npx.cmd --no-install playwright test tests/e2e/japanese-enrichment.spec.ts --project=desktop --grep explains-bound --output=test-results/japanese-pdf-example --reporter=line"
+        },
+        {
+          "checked_at": "2026-11-26T11:40:43.245Z",
+          "revision": "07a23044b48bb763274056a66ec57ff39c045968",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "requirement_id": "JPN-003-V1",
+          "outcome": "pass",
+          "scope": "JPN-003 regression check after UI-015; catalog adds a Clear selection quick action (japanese-catalog.tsx). Fingerprint: SHA-256 of git diff -- FE/src/features/japanese/japanese-catalog.tsx.",
+          "command": "npm.cmd test -- --run tests/unit/japanese-typing-game.test.ts tests/unit/japanese-typing-game-ui.test.tsx; npx.cmd --no-install playwright test tests/e2e/japanese-game.spec.ts --project=desktop; npx.cmd eslint src/features/japanese/japanese-catalog.tsx; npm.cmd test -- --run tests/unit/japanese",
+          "summary": "PASS 7 game units, 28 desktop game journeys, focused ESLint and 80 Japanese units.",
+          "diff_fingerprint": "7d2410401b1272ba3be7d7f392e137292e409a6767b790cd0adf8a2b8e714f67"
+        },
+        {
+          "checked_at": "2026-11-26T11:40:43.245Z",
+          "revision": "07a23044b48bb763274056a66ec57ff39c045968",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "requirement_id": "JPN-003-V2",
+          "outcome": "pass",
+          "scope": "User acceptance Fingerprint: SHA-256 of git diff -- FE/src/features/japanese/japanese-catalog.tsx.",
+          "procedure": "User reviewed the Kanji catalog/game in the running app and chose to mark JPN-003 completed on 2026-11-26.",
+          "summary": "User accepted the screen and the documented romaji convention.",
+          "diff_fingerprint": "7d2410401b1272ba3be7d7f392e137292e409a6767b790cd0adf8a2b8e714f67"
+        },
+        {
+          "checked_at": "2026-11-26T11:40:43.245Z",
+          "revision": "07a23044b48bb763274056a66ec57ff39c045968",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "requirement_id": "JPN-003-V5",
+          "outcome": "pass",
+          "scope": "User acceptance Fingerprint: SHA-256 of git diff -- FE/src/features/japanese/japanese-catalog.tsx.",
+          "procedure": "User accepted the feature including audio on 2026-11-26.",
+          "summary": "User acceptance recorded; no specific voice, browser or device was reported, so no per-device listening claim is made.",
+          "diff_fingerprint": "7d2410401b1272ba3be7d7f392e137292e409a6767b790cd0adf8a2b8e714f67"
+        },
+        {
+          "checked_at": "2026-11-26T11:40:43.245Z",
+          "revision": "07a23044b48bb763274056a66ec57ff39c045968",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "requirement_id": "JPN-003-V6",
+          "outcome": "pass",
+          "scope": "JPN-003 regression check after UI-015; catalog adds a Clear selection quick action (japanese-catalog.tsx). Fingerprint: SHA-256 of git diff -- FE/src/features/japanese/japanese-catalog.tsx.",
+          "command": "npm.cmd test -- --run tests/unit/japanese",
+          "summary": "PASS 80 Japanese units including japanese-enrichment, japanese-catalog and japanese-example-notes content tests; catalog/example data unchanged since the 2026-11-14 V6 pass; game journeys (28 desktop) render enriched examples and audio unchanged.",
+          "diff_fingerprint": "7d2410401b1272ba3be7d7f392e137292e409a6767b790cd0adf8a2b8e714f67"
         }
       ],
       "existing_implementation": [],
@@ -11119,7 +11167,7 @@
       "name": "Word-set study screen redesign with learned words saved to the account",
       "description": "User-requested 2026-11-23 with a mockup. Mode: STRICT (new table and API). Plan: docs/migrations/0019-vocab-012-learned-words.md (approved). No dependency on VOCAB-011 by the user's choice; that feature still waits for its V2.",
       "priority": "P2",
-      "status": "pending",
+      "status": "in_progress",
       "dependencies": [],
       "acceptance_criteria": [
         {
@@ -11164,7 +11212,44 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "checked_at": "2026-11-26T11:49:27.516Z",
+          "revision": "07a23044b48bb763274056a66ec57ff39c045968",
+          "working_tree": "dirty",
+          "diff_fingerprint": "1e0ae8f154e932e9cc6c928683742994283fc1313fd946a11a9c1a70557d9117",
+          "cwd": "FE",
+          "scope": "VOCAB-012 files (fingerprint = SHA-256 of git diff over): FE/db/migration/V21__create_word_set_learned_words.sql FE/src/server/vocabulary/learned-words.ts FE/src/server/owner/routes.ts FE/src/server/schema-catalog.json FE/src/features/word-sets/use-learned-words.ts FE/src/features/word-sets/word-set-detail.tsx FE/src/features/word-sets/word-set-detail.module.css FE/src/features/word-sets/word-sets.tsx FE/src/i18n/word-sets.ts FE/tests/unit/word-sets.test.tsx FE/tests/server/owner-word-set-learned.test.ts FE/tests/e2e/vocab-012-word-set-learned.spec.ts FE/tests/e2e/ui-014-word-set-review.spec.ts harness/migration-manifest.json harness/server-tests.mjs docs/database-design.md docs/api-contracts.md",
+          "requirement_id": "VOCAB-012-V1",
+          "outcome": "fail",
+          "command": "npx.cmd tsc --noEmit --incremental false; npx.cmd eslint src/features/word-sets src/server/vocabulary src/server/owner src/i18n/word-sets.ts tests/server/owner-word-set-learned.test.ts --max-warnings=0; npm.cmd test -- --run tests/unit/word-sets; npx.cmd --no-install playwright test tests/e2e/vocab-012-word-set-learned.spec.ts tests/e2e/ui-014-word-set-review.spec.ts tests/e2e/word-sets.spec.ts --project=desktop --project=tablet --project=mobile; from root: node harness/server-tests.mjs --allow-test-migrations --capture-catalog; node harness/server-tests.mjs --allow-test-migrations",
+          "summary": "PASS typecheck, focused ESLint, 15 word-set units, 12+3 word-set browser journeys (375/768/1440 light/dark, L text, axe, overflow, save error), V21 upgrade + owner cascade, regenerated catalog (+9 rows only) and all 5 VOCAB-012 server cases (mark/clear/idempotent, level counts, 400 allowlist/extra fields/queries, 401/403/405, User A vs B, cascade). Server suite 189/190: content-import.test.ts fails before and independent of this change (lesson keys differ from the PROGRESS-005 allowlist after 52b44b7), so the runner stopped before the fresh-database and Next-mode browser phases. Full --frontend not run yet (commit-level). Spring H2 step no longer applies (Spring retired by ARCH-007)."
+        },
+        {
+          "checked_at": "2026-11-26T11:53:26.664Z",
+          "revision": "07a23044b48bb763274056a66ec57ff39c045968",
+          "working_tree": "dirty",
+          "diff_fingerprint": "8d8396101db97d3ac343a1c2a8f6400bd89e05b02c9e4a2e0b359336ac831d27",
+          "cwd": ".",
+          "scope": "VOCAB-012 files plus the regenerated PROGRESS-005 lesson-key allowlist (fingerprint = SHA-256 of git diff over): FE/db/migration/V21__create_word_set_learned_words.sql FE/src/server/vocabulary/learned-words.ts FE/src/server/owner/routes.ts FE/src/server/schema-catalog.json FE/src/features/word-sets/use-learned-words.ts FE/src/features/word-sets/word-set-detail.tsx FE/src/features/word-sets/word-set-detail.module.css FE/src/features/word-sets/word-sets.tsx FE/src/i18n/word-sets.ts FE/tests/unit/word-sets.test.tsx FE/tests/server/owner-word-set-learned.test.ts FE/tests/e2e/vocab-012-word-set-learned.spec.ts FE/tests/e2e/ui-014-word-set-review.spec.ts harness/migration-manifest.json harness/server-tests.mjs docs/database-design.md docs/api-contracts.md FE/src/server/progress/lesson-activity-keys.json",
+          "requirement_id": "VOCAB-012-V1",
+          "outcome": "fail",
+          "command": "UPDATE_LESSON_KEYS=1 npm.cmd test -- --run tests/unit/lesson-activity-keys (FE); node harness/server-tests.mjs --allow-test-migrations",
+          "summary": "Server integration now PASS end to end: V18-V21 upgrade checks, 190/190 server tests on the upgraded and on a fresh database, 5 Next-mode logged-in browser flows. Allowlist gained only reading:lost-art-of-doing-nothing (added by 52b44b7). V1 stays open until node harness/verify.mjs --frontend runs at commit level."
+        },
+        {
+          "checked_at": "2026-11-26T12:37:19.610Z",
+          "revision": "07a23044b48bb763274056a66ec57ff39c045968",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b2f99d8dc994029304b1c0626925bb62e98e27d31372fd4e8f3a25576ddaf5e2",
+          "cwd": ".",
+          "scope": "All pending FE, docs and harness changes (fingerprint = SHA-256 of git diff -- FE harness/migration-manifest.json harness/server-tests.mjs docs).",
+          "requirement_id": "VOCAB-012-V1",
+          "outcome": "pass",
+          "command": "node harness/verify.mjs --frontend; node harness/server-tests.mjs --allow-test-migrations",
+          "summary": "PASS harness, lint, unit, typecheck, build and 969 browser journeys (desktop/tablet/mobile) plus the earlier end-to-end server integration (190/190 twice, 5 Next-mode flows). V2 (user screenshot review and security note) still pending."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {
@@ -11891,7 +11976,7 @@
       "acceptance_criteria": [
         {
           "id": "UI-015-AC1",
-        "description": "Each Japanese screen (japanese, japanese-vocabulary, japanese-grammar, japanese-practice, japanese-translate) has a structured header band and one bordered work panel on desktop, fills the available content column while keeping intro copy readable, avoids empty half-screens, and has a compact phone layout starting at 375px."
+          "description": "Each Japanese screen (japanese, japanese-vocabulary, japanese-grammar, japanese-practice, japanese-translate) has a structured header band and one bordered work panel on desktop, fills the available content column while keeping intro copy readable, avoids empty half-screens, and has a compact phone layout starting at 375px."
         },
         {
           "id": "UI-015-AC2",

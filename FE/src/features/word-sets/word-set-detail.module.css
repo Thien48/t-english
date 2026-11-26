@@ -109,3 +109,5 @@
 .stats dd { display: flex; align-items: center; gap: 6px; margin: 0; font-size: calc(1.25rem + var(--font-size-offset, 0px)); font-weight: 650; }
 
 .note { color: var(--muted); font-size: calc(14px + var(--font-size-offset, 0px)); }
+.state { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; color: var(--text); font-size: calc(14px + var(--font-size-offset, 0px)); }
+.state svg { color: var(--danger, currentColor); flex-shrink: 0; }

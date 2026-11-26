@@ -1,12 +1,13 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
-import { ArrowLeft, BookOpenText, Check, ChevronDown, ChevronLeft, ChevronRight, Circle, LayoutList, ListChecks, Play, Timer, Volume2, Zap } from 'lucide-react';
+import { ArrowLeft, BookOpenText, Check, CircleAlert, ChevronDown, ChevronLeft, ChevronRight, Circle, LayoutList, ListChecks, Play, Timer, Volume2, Zap } from 'lucide-react';
 import type { Locale } from '@/i18n/messages';
 import { wordSetsCopy } from '@/i18n/word-sets';
 import type { SetWord, WordSet } from './data-types';
 import type { PracticeMode } from './practice';
 import { speak } from './speak';
+import { useLearnedWords } from './use-learned-words';
 import type { useWordSetStore } from './use-word-set-store';
 import { Ipa } from './word-ipa';
 import styles from './word-set-detail.module.css';
@@ -14,7 +15,7 @@ import styles from './word-set-detail.module.css';
 const PAGE_SIZE = 5;
 type Store = ReturnType<typeof useWordSetStore>;
 type Props = {
-  set: WordSet; levelName: string; title: string; locale: Locale; store: Store;
+  set: WordSet; levelId: string; topicSetIds: readonly string[]; levelName: string; title: string; locale: Locale; store: Store;
   titleRef: RefObject<HTMLHeadingElement | null>; onBack: () => void; onStart: (mode: PracticeMode) => void;
 };
 
@@ -29,13 +30,17 @@ function emphasise(sentence: string, word: SetWord) {
 }
 
 /** Set screen (UI-014): header with progress, Study list / Statistics tabs, start card and learned rows. */
-export function WordSetDetail({ set, levelName, title, locale, store, titleRef, onBack, onStart }: Props) {
+export function WordSetDetail({ set, levelId, topicSetIds, levelName, title, locale, store, titleRef, onBack, onStart }: Props) {
   const t = wordSetsCopy[locale];
   const d = t.detail;
   const id = useId();
   const [tab, setTab] = useState<'list' | 'stats'>('list');
   const tabRefs = useRef<Record<'list' | 'stats', HTMLButtonElement | null>>({ list: null, stats: null });
-  const learned = new Set(store.learned[set.id] ?? []);
+  const memory = useLearnedWords(set.id, levelId, store);
+  const learned = memory.words;
+  const countOf = (ids: readonly string[]) => ids.reduce((sum, setId) => sum + (memory.counts[setId] ?? 0), 0);
+  const topicLearned = countOf(topicSetIds);
+  const levelLearned = countOf(Object.keys(memory.counts));
   const learnedCount = set.words.filter(word => learned.has(word.word)).length;
   const total = set.words.length;
   const percent = total ? Math.round((learnedCount / total) * 100) : 0;
@@ -88,22 +93,27 @@ export function WordSetDetail({ set, levelName, title, locale, store, titleRef, 
         </div>
       </div>
       <div role="tabpanel" id={`${id}-panel-list`} aria-labelledby={`${id}-tab-list`} hidden={tab !== 'list'} className={styles.tabPanel}>
-        <WordRows key={set.id} set={set} locale={locale} learned={learned} onToggle={word => store.toggleLearned(set.id, word)} />
+        {memory.status === 'loading' && <p role="status" className={styles.state}>{d.learnedLoading}</p>}
+        {memory.status === 'error' && <p role="alert" className={styles.state}><CircleAlert size={18} aria-hidden="true" />{d.learnedError} <button type="button" className={styles.action} onClick={memory.reload}>{t.retry}</button></p>}
+        {memory.saveError && <p role="alert" className={styles.state}><CircleAlert size={18} aria-hidden="true" />{d.saveError}</p>}
+        {memory.status === 'ready' && <WordRows key={set.id} set={set} locale={locale} learned={learned} saving={memory.saving} onToggle={memory.toggle} />}
       </div>
       <div role="tabpanel" id={`${id}-panel-stats`} aria-labelledby={`${id}-tab-stats`} hidden={tab !== 'stats'} className={styles.tabPanel}>
         <dl className={styles.stats}>
           <div><dt>{d.statsLearned}</dt><dd>{d.learnedOf(learnedCount, total)}</dd></div>
           <div><dt>{d.statsLeft}</dt><dd>{t.words(total - learnedCount)}</dd></div>
           <div><dt>{d.statsEasy}</dt><dd>{passed.easy ? <><Check size={16} aria-hidden="true" />{d.passed}</> : d.notYet}</dd></div>
+          {memory.status === 'ready' && <div><dt>{d.statsTopic}</dt><dd>{t.words(topicLearned)}</dd></div>}
+          {memory.status === 'ready' && <div><dt>{d.statsLevel}</dt><dd>{t.words(levelLearned)}</dd></div>}
           <div><dt>{d.statsHard}</dt><dd>{passed.hard ? <><Check size={16} aria-hidden="true" />{d.passed}</> : d.notYet}</dd></div>
         </dl>
       </div>
     </div>
-    <p className={styles.note}>{t.review} · {d.storageNote} {d.tatoebaCredit}</p>
+    <p className={styles.note}>{t.review} · {memory.storage === 'account' ? d.accountNote : d.storageNote} {d.tatoebaCredit}</p>
   </section>;
 }
 
-function WordRows({ set, locale, learned, onToggle }: { set: WordSet; locale: Locale; learned: Set<string>; onToggle: (word: string) => void }) {
+function WordRows({ set, locale, learned, saving, onToggle }: { set: WordSet; locale: Locale; learned: ReadonlySet<string>; saving: string | null; onToggle: (word: string) => void }) {
   const t = wordSetsCopy[locale];
   const d = t.detail;
   const id = useId();
@@ -125,7 +135,7 @@ function WordRows({ set, locale, learned, onToggle }: { set: WordSet; locale: Lo
       const expanded = open === word.word;
       const detailId = `${id}-${word.word}`;
       return <li key={word.word} className={styles.row} data-learned={done || undefined}>
-        <label className={styles.check}><input type="checkbox" checked={done} onChange={() => onToggle(word.word)} /><span className="sr-only">{d.markLearned(word.word)}</span></label>
+        <label className={styles.check}><input type="checkbox" checked={done} disabled={saving !== null} aria-busy={saving === word.word || undefined} onChange={() => onToggle(word.word)} /><span className="sr-only">{d.markLearned(word.word)}</span></label>
         <span className={styles.wordCell}><span className={styles.word} lang="en">{word.word}</span><span className={styles.ipaCell}><Ipa word={word} label={t.ipaAi} /></span></span>
         <span className={styles.meaning} lang={vietnamese ? 'vi' : 'en'}>{vietnamese ? word.vi : word.definition}</span>
         <button type="button" className={styles.icon} aria-label={`${t.listen} ${word.word}`} onClick={() => speak(word.word)}><Volume2 size={18} aria-hidden="true" /></button>

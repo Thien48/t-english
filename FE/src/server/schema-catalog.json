@@ -1146,6 +1146,30 @@
     "definition": "uuid:true:"
   },
   {
+    "kind": "column",
+    "table_name": "word_set_learned_words",
+    "name": "learned_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_set_learned_words",
+    "name": "set_id",
+    "definition": "character varying(64):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_set_learned_words",
+    "name": "user_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "word_set_learned_words",
+    "name": "word",
+    "definition": "character varying(80):true:"
+  },
+  {
     "kind": "constraint",
     "table_name": "admin_accounts",
     "name": "ck_admin_accounts_issuer_nonblank",
@@ -1950,6 +1974,30 @@
     "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
   },
   {
+    "kind": "constraint",
+    "table_name": "word_set_learned_words",
+    "name": "ck_word_set_learned_words_set",
+    "definition": "CHECK (char_length(set_id::text) >= 3 AND char_length(set_id::text) <= 64 AND set_id::text ~~ '%-%'::text)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "word_set_learned_words",
+    "name": "ck_word_set_learned_words_word",
+    "definition": "CHECK (char_length(word::text) >= 1 AND char_length(word::text) <= 80)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "word_set_learned_words",
+    "name": "fk_word_set_learned_words_user",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "word_set_learned_words",
+    "name": "pk_word_set_learned_words",
+    "definition": "PRIMARY KEY (user_id, set_id, word)"
+  },
+  {
     "kind": "index",
     "table_name": "admin_accounts",
     "name": "pk_admin_accounts",
@@ -2332,5 +2380,11 @@
     "table_name": "word_notes",
     "name": "word_notes_pkey",
     "definition": "CREATE UNIQUE INDEX word_notes_pkey ON public.word_notes USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "table_name": "word_set_learned_words",
+    "name": "pk_word_set_learned_words",
+    "definition": "CREATE UNIQUE INDEX pk_word_set_learned_words ON public.word_set_learned_words USING btree (user_id, set_id, word)"
   }
 ]

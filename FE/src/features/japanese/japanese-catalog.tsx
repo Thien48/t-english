@@ -115,6 +115,7 @@ export function JapaneseCatalog() {
       <div className={styles.quickActions}>
         <button type="button" disabled={!filtered.length || filtered.every(item => selected.includes(item.id))} onClick={() => setSelected(current => [...new Set([...current, ...filtered.map(item => item.id)])])}>{t.select}</button>
         <button type="button" disabled={!visible.length || visible.every(item => selected.includes(item.id))} onClick={() => setSelected(current => [...new Set([...current, ...visible.map(item => item.id)])])}>{t.selectPage}</button>
+        <button type="button" disabled={!selected.length} onClick={() => setSelected([])}>{t.clear}</button>
       </div>
       <p role="status" className={styles.count}>{t.results(filtered.length)} · {t.selected} {selected.length} / {catalog.length}</p>
     </div>

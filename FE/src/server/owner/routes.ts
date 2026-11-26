@@ -12,6 +12,7 @@ import { defaultPronunciationDeps } from "../pronunciation/context";
 import { handlePronunciation, type PronunciationDeps } from "../pronunciation/handlers";
 import { handleSavedVocabulary } from "../vocabulary/saved";
 import { handleWordNotes } from "../vocabulary/notes";
+import { handleLearnedWords } from "../vocabulary/learned-words";
 
 /**
  * Owner-scoped `/api/v1/me/**` routes ported in ARCH-005. Returns null for paths this feature does not own so the
@@ -27,6 +28,7 @@ export async function dispatchOwner(request: Request, path: string, ctx: AuthCon
   if (path === "/api/v1/me/streak") return handleStreak(request, ctx);
   if (path === "/api/v1/me/lesson-activities") return handleLessonActivities(request, ctx);
   if (path === "/api/v1/me/daily-goal") return handleDailyGoal(request, ctx);
+  if (path === "/api/v1/me/word-sets/learned") return handleLearnedWords(request, ctx);
   const saved = /^\/api\/v1\/me\/saved-vocabulary(?:\/([^/]+))?$/.exec(path);
   if (saved) return handleSavedVocabulary(request, ctx, saved[1]);
   const notes = /^\/api\/v1\/me\/word-notes((?:\/[^/]+){0,2})$/.exec(path);

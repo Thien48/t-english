@@ -78,5 +78,9 @@
   {
     "name": "V20__add_lesson_documents.sql",
     "sha256": "a53a6fece31873744773f21fae5dfa57eaa547e63bd18edde5f4d7b967e39659"
+  },
+  {
+    "name": "V21__create_word_set_learned_words.sql",
+    "sha256": "a36ed815f552ea078271c0e9c8d44774838d50871e05a0f18196d969f8e4ad60"
   }
 ]

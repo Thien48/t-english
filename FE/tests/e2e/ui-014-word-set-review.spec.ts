@@ -15,8 +15,11 @@ for (const theme of ["light", "dark"] as const) test(`UI-014 word-set capture ${
   mkdirSync(out, { recursive: true });
   await page.addInitScript(value => {
     localStorage.setItem("theme", value);
-    localStorage.setItem("tenglish.wordSets", JSON.stringify({ level: "b1", progress: { "b1-people-relations-2": { hard: true } }, learned: { "b1-people-relations-2": ["lovely", "youth", "dad"] } }));
+    localStorage.setItem("tenglish.wordSets", JSON.stringify({ level: "b1", progress: { "b1-people-relations-2": { hard: true } }, learned: {} }));
   }, theme);
+  // VOCAB-012: signed-in learned words come from the owner API.
+  await page.route("**/api/v1/me/word-sets/learned?**", route => route.fulfill({ status: 200, headers: { "Cache-Control": "no-store" },
+    json: new URL(route.request().url()).searchParams.has("set") ? { setId: "b1-people-relations-2", words: ["lovely", "youth", "dad"] } : { level: "b1", counts: { "b1-people-relations-2": 3 } } }));
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   for (const width of widths) {
     await page.setViewportSize({ width, height: width < 700 ? 844 : 900 });

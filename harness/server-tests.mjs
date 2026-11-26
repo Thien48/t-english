@@ -74,8 +74,13 @@ export async function runServerTests() {
     const lessons=psql("SELECT (SELECT count(*) FROM lessons) || '|' || (SELECT count(*) FROM information_schema.columns WHERE table_name='lessons' AND column_name IN ('section','cefr','format','body_schema_version','body','body_sha256','published_key') AND is_nullable='YES')");
     if(lessons!=='0|7')throw new Error('V20 upgrade did not add the nullable document columns to an empty lessons table: '+lessons);
     console.log('PASS V20 upgrade adds lesson document columns without writing rows');
+    // VOCAB-012: V21 only adds the empty word_set_learned_words table, which cascades with its owner.
+    psql("INSERT INTO word_set_learned_words(user_id,set_id,word,learned_at) VALUES ('00000000-0000-4000-8000-0000000000a1','a1-pronouns-1','it',now())");
+    if(psql('SELECT count(*) FROM word_set_learned_words')!=='1')throw new Error('V21 upgrade did not create word_set_learned_words');
+    console.log('PASS V21 upgrade adds word_set_learned_words');
     psql("DELETE FROM users WHERE id='00000000-0000-4000-8000-0000000000a1'");
     if(psql('SELECT count(*) FROM word_notes')!=='0')throw new Error('Deleting the owner did not remove the note and its schedule');
+    if(psql('SELECT count(*) FROM word_set_learned_words')!=='0')throw new Error('Deleting the owner did not remove learned words');
     console.log('PASS V16 to V17 upgrade keeps notes, sets SM-2 defaults and cascades with the owner');
     const after=command('docker',['exec',name,'psql','-U','fixture','-d',database,'-Atc',"SELECT version || '|' || checksum FROM flyway_schema_history ORDER BY installed_rank"]);
     // V1–V15 history must be unchanged; later versions are appended after it.
