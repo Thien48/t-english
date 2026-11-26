@@ -1,7 +1,7 @@
 "use client";
 
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Check, Volume2, X } from 'lucide-react';
+import { Expand, Volume2, X } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
 import type { Locale } from '@/i18n/messages';
 import { KanjiFurigana } from './kanji-furigana';
@@ -100,16 +100,13 @@ function KanjiSheetDialog({ sheet, t, locale, speech, audioStatus, audioError, o
 // The tile shows the main On and Kun reading (On in hiragana); every reading is in the full sheet.
 const tileReadings = (kind: 'on' | 'kun', readings: string[]) => readings.map(displayReading).filter((value, index, all) => all.indexOf(value) === index).slice(0, 1).map(value => kind === 'on' ? toHiragana(value) : value).join('') || '—';
 
-/** Compact list tile: kanji, Hán Việt, meaning and both readings. The tile opens the full sheet; the circle selects it. */
+/** Compact list tile: tap the card to select it; use the corner icon to open the full sheet. */
 export function KanjiSheet({ sheet, locale, selected, onToggle, speech, audioStatus = null, audioError = false }: { sheet: KanjiSheetData; locale: Locale; selected: boolean; onToggle: () => void; speech: Speech; audioStatus?: string | null; audioError?: boolean }) {
   const t = kanjiSheetCopy[locale];
   const [open, setOpen] = useState(false);
   function closeDialog() { speech.stop?.(); setOpen(false); }
   return <AppCard as="article" className={`${styles.tile} ${selected ? styles.selected : ''}`} aria-labelledby={`${sheet.id}-title`} data-kanji-sheet={sheet.character}>
-    <button type="button" className={styles.select} data-kanji-select aria-pressed={selected} aria-label={`${selected ? t.unchoose : t.choose} ${sheet.character}`} aria-describedby={`${sheet.id}-review`} onClick={onToggle}>
-      {/* UI-015: a visible label says what the circle does; the accessible name starts with the same words. */}
-      <span aria-hidden="true" className={styles.check}>{selected && <Check size={14} strokeWidth={3} />}</span>
-      <span aria-hidden="true" className={styles.selectText}>{selected ? t.unchoose : t.choose}</span>
+    <button type="button" className={styles.tileAction} data-kanji-select aria-pressed={selected} aria-label={`${selected ? t.unchoose : t.choose} ${sheet.character}`} title={`${selected ? t.unchoose : t.choose} ${sheet.character}`} aria-describedby={`${sheet.id}-review`} onClick={onToggle}>
     </button>
     <h3 id={`${sheet.id}-title`} className={styles.tileTitle}><span lang="ja" className={styles.tileKanji}>{sheet.character}</span><span className={styles.hanViet}>{sheet.hanViet}</span></h3>
     <p className={styles.tileMeaning} lang="vi">{sheet.meaningVi}</p>
@@ -118,8 +115,7 @@ export function KanjiSheet({ sheet, locale, selected, onToggle, speech, audioSta
       <div><dt className={styles.kun}>{t.kunShort}</dt><dd lang="ja">{tileReadings('kun', sheet.kun.readings)}</dd></div>
     </dl>
     <span id={`${sheet.id}-review`} className={styles.srOnly}>{t.review}</span>
-    {/* Stretched button: the whole tile opens the full sheet (words, examples, stroke order). */}
-    <button type="button" className={styles.open} aria-haspopup="dialog" aria-label={`${t.expand} ${sheet.character}`} title={t.expand} onClick={() => { speech.stop?.(); setOpen(true); }} />
+    <button type="button" className={styles.expand} aria-haspopup="dialog" aria-label={`${t.expand} ${sheet.character}`} title={t.expand} onClick={() => { speech.stop?.(); setOpen(true); }}><Expand size={18} aria-hidden="true" /></button>
     {open && <KanjiSheetDialog sheet={sheet} t={t} locale={locale} speech={speech} audioStatus={audioStatus} audioError={audioError} onClose={closeDialog} />}
   </AppCard>;
 }

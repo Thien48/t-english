@@ -38,6 +38,7 @@ export function JapaneseCatalog() {
   const { locale } = useLocale();
   const t = copy[locale];
   const [gameOpen, setGameOpen] = useState(false);
+  const [dockPinned, setDockPinned] = useState(false);
   // The catalog unmounts while the game runs, so remember which control opened it and refocus its new node.
   const gameTrigger = useRef<HTMLButtonElement>(null);
   const barTrigger = useRef<HTMLButtonElement>(null);
@@ -69,6 +70,17 @@ export function JapaneseCatalog() {
   const currentPage = Math.min(page, pageCount - 1);
   const pageGroups = shownGroups.slice(currentPage * GROUPS_PER_PAGE, currentPage * GROUPS_PER_PAGE + GROUPS_PER_PAGE);
   const visible = pageGroups.flatMap(entry => entry.items);
+  useEffect(() => {
+    const updateDock = () => {
+      const bounds = listTop.current?.getBoundingClientRect();
+      const shouldPin = bounds !== undefined && bounds.top < 0 && bounds.bottom > 0;
+      setDockPinned(current => current === shouldPin ? current : shouldPin);
+    };
+    updateDock();
+    window.addEventListener('scroll', updateDock, { passive: true });
+    window.addEventListener('resize', updateDock);
+    return () => { window.removeEventListener('scroll', updateDock); window.removeEventListener('resize', updateDock); };
+  }, [currentPage, filtered.length, pageCount, selectedOnly]);
   function openGame(from: 'top' | 'bar') { speech.stop(); openedFrom.current = from; restoreGameFocus.current = true; setGameOpen(true); }
   function toggle(id: string) { setSelected(current => current.includes(id) ? current.filter(value => value !== id) : [...current, id]); }
   function reset(update: () => void) { speech.stop(); update(); setPage(0); }
@@ -114,12 +126,12 @@ export function JapaneseCatalog() {
     </div>}
     {!filtered.length && <p role="status" className={styles.empty}>{selectedOnly && !selected.length ? study.empty : t.empty}</p>}
     {selectedOnly && !selected.length && <button className={styles.backButton} type="button" onClick={() => reset(() => setSelectedOnly(false))}>{study.back}</button>}
-    <div ref={listTop} className={`${sheetStyles.groups} ${styles.list}`}>{pageGroups.map(({ group, items }) => <section key={group.id} className={sheetStyles.group} aria-labelledby={`kanji-group-${group.id}`}>
+    <div ref={listTop} className={`${sheetStyles.groups} ${styles.list}`} data-ui-015-catalog-list>{pageGroups.map(({ group, items }) => <section key={group.id} className={sheetStyles.group} aria-labelledby={`kanji-group-${group.id}`}>
       <h2 id={`kanji-group-${group.id}`} className={sheetStyles.groupTitle}><b>{group.id}</b> {group.topic} · {items.length}</h2>
       <div className={sheetStyles.list}>{items.map(item => { const sheet = sheetById.get(item.id); return sheet ? <KanjiSheet key={item.id} sheet={sheet} locale={locale} selected={selected.includes(item.id)} onToggle={() => toggle(item.id)} speech={speech} audioStatus={audioStatus} audioError={Boolean(speech.error)} /> : null; })}</div>
     </section>)}</div>
-    {/* Bottom dock: paging and the selection stay within thumb reach instead of at the top of a long list. */}
-    {(pageCount > 1 || selected.length > 0) && <div className={styles.dock}>
+    {/* The phone dock pins only while learners are inside the Kanji list, never before its first row. */}
+    {(pageCount > 1 || selected.length > 0) && <div className={styles.dock} data-ui-015-catalog-dock data-sticky={dockPinned}>
       {pageCount > 1 && <nav className={styles.pager} aria-label={t.page}>
         <button type="button" aria-label={t.previous} title={t.previous} disabled={currentPage === 0} onClick={() => goTo(currentPage - 1)}><ChevronLeft size={20} aria-hidden="true" /></button>
         <span aria-live="polite">{currentPage + 1} / {pageCount}</span>

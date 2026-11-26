@@ -1400,3 +1400,16 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 ## 2026-11-25 — UI-015 V1 passed
 
 - Grammar, kanji and translator bodies reworked; sticky view switches; phone row bug fixed. 99 unit, 56 e2e (3 projects), detector clean. Waiting for V2.
+
+## 2026-11-26 — UI-015 review captures and Kanji interaction
+
+- Before captures from `110888a`: 66 images. Current after captures: 132 images at 320/375/768/1024/1440/1920px, light/dark, scrolled states and expanded verb forms. Review index: [UI-015 captures](../docs/reviews/evidence/UI-015/README.md).
+- Japanese work panels now fill the available content column; intro copy remains readable. The full Kanji tile toggles selection by color, desktop cards are wider, and a separate expand icon sits in a reserved strip clear of the character. The pager dock waits for the catalog list before pinning.
+- PASS: 99 Japanese/translate units; focused ESLint and TypeScript; Japanese E2E 56 passed / 40 project skips across desktop/tablet/mobile; Kanji E2E 7/7; review captures 2/2; `git diff --check`. Screenshots inspected at 320/1024/1440/1920.
+- UI-015-V2 is PASS from the user's approval of the updated review. UI-015-V1 remains incomplete because the required Impeccable detector was skipped: its launcher is not executable. The feature remains `in_progress` until that required check can run.
+- `node harness/verify.mjs` reports pre-existing missing local review/research links and observation sources outside this feature. No commit.
+
+## 2026-11-26 — UI-015 completed
+
+- Ran Impeccable through `sh`. The launcher restored its executable bit and the source scan found zero issues in the five changed Japanese UI files.
+- Product and test changes match the previously verified fingerprint. V1 now passes alongside the user's V2 approval. Marked UI-015 completed.

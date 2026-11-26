@@ -22,9 +22,20 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
     await expect(page.getByRole('heading', { level: 2, name: /^1 Số đếm · 14$/ })).toBeVisible();
     await expect(page.getByText('Ít dùng ở trình độ N5')).toHaveCount(0);
 
-    // The corner icon opens the complete sheet in a modal dialog; Escape closes it and restores focus.
+    const selectTwo = two.getByRole('button', { name: 'Chọn 二', exact: true });
+    await expect(selectTwo).toHaveText('');
+    await expect(selectTwo).toHaveAttribute('title', 'Chọn 二');
+    await expect(selectTwo.locator('svg')).toHaveCount(0);
+
+    // The corner expand icon opens the complete sheet; Escape closes it and restores focus.
     const expand = two.getByRole('button', { name: 'Xem đầy đủ 二', exact: true });
-    expect((await expand.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    await expect(expand).toHaveText('');
+    await expect(expand.locator('svg')).toHaveCount(1);
+    const expandBox = await expand.boundingBox();
+    expect(expandBox?.height ?? 0).toBeGreaterThanOrEqual(44);
+    const kanjiBox = await two.locator('h3 [lang="ja"]').boundingBox();
+    expect(expandBox && kanjiBox && expandBox.y + expandBox.height <= kanjiBox.y).toBe(true);
+    if (width >= 1024) expect((await two.boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(112);
     await expand.click();
     const dialog = page.getByRole('dialog', { name: /二/ });
     await expect(dialog).toBeVisible();
@@ -73,23 +84,24 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
     const tops = await sheets.evaluateAll(nodes => nodes.slice(0, 5).map(node => Math.round(node.getBoundingClientRect().top)));
     expect(tops.filter(top => top === tops[0]).length).toBeGreaterThanOrEqual(3);
 
-    // Tapping the tile opens the full sheet; the circle selects without opening.
+    // Tapping anywhere on the card toggles selection; the separate corner icon opens details.
     const three = page.locator('[data-kanji-sheet="三"]');
-    await three.click();
-    await expect(page.getByRole('dialog', { name: /三/ })).toBeVisible();
-    await page.keyboard.press('Escape');
-    await three.getByRole('button', { name: 'Chọn 三' }).click();
+    await three.getByRole('button', { name: 'Chọn 三' }).click({ position: { x: 55, y: 100 } });
     await expect(three.getByRole('button', { name: 'Bỏ chọn 三' })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await three.getByRole('button', { name: 'Bỏ chọn 三' }).click();
+    await expect(three.getByRole('button', { name: 'Chọn 三' })).toHaveAttribute('aria-pressed', 'false');
     // One action selects the whole visible page.
     await page.getByRole('button', { name: 'Chọn cả trang', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('14 / 102');
     await expect(page.getByRole('button', { name: 'Chọn cả trang', exact: true })).toBeDisabled();
     await page.locator('[data-selection-bar]').getByRole('button', { name: 'Bỏ chọn', exact: true }).click();
 
+    const unselectedColor = await three.evaluate(node => getComputedStyle(node).backgroundColor);
     await two.getByRole('button', { name: 'Chọn 二' }).click();
     await expect(two.getByRole('button', { name: 'Bỏ chọn 二' })).toHaveAttribute('aria-pressed', 'true');
+    const selectedColor = await two.evaluate(node => getComputedStyle(node).backgroundColor);
+    expect(selectedColor).not.toBe(unselectedColor);
     await two.scrollIntoViewIfNeeded();
     await page.screenshot({ path: info.outputPath(`sheet-${width}-${theme}.png`) });
     const result = await new AxeBuilder({ page }).include('[data-kanji-sheet]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();

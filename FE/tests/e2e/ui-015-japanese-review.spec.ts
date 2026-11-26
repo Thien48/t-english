@@ -6,7 +6,7 @@ import { test, expect } from "./fixtures";
 // images land in docs/reviews/evidence/UI-015/<run-id>/ (outside test-results).
 const run = process.env.UI015_RUN ?? "local";
 const out = resolve(__dirname, "../../../docs/reviews/evidence/UI-015", run);
-const widths = [375, 768, 1440];
+const widths = [320, 375, 768, 1024, 1440, 1920];
 // Vocabulary on a phone opens the verbs, whose rows carry the "show forms" button.
 const screens = [
   ["catalog", "/guest/japanese"], ["vocabulary", "/guest/japanese-vocabulary"], ["grammar", "/guest/japanese-grammar"],
@@ -26,6 +26,15 @@ for (const theme of ["light", "dark"] as const) test(`UI-015 Japanese capture ${
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name} overflow ${width}`).toBe(true);
+      if (name === "catalog") {
+        const geometry = await page.evaluate(() => {
+          const dock = document.querySelector("[data-ui-015-catalog-dock]")!.getBoundingClientRect();
+          const list = document.querySelector("[data-ui-015-catalog-list]")!.getBoundingClientRect();
+          return { dock: [dock.top, dock.bottom], list: [list.top, list.bottom], sticky: document.querySelector("[data-ui-015-catalog-dock]")!.getAttribute("data-sticky") };
+        });
+        const overlaps = geometry.dock[0] < geometry.list[1] && geometry.dock[1] > geometry.list[0];
+        expect(overlaps, `catalog dock overlaps list on initial view at ${width}px: ${JSON.stringify(geometry)}`).toBe(false);
+      }
       await page.screenshot({ path: resolve(out, `${name}-${width}-${theme}.png`) });
       // Sticky view switches: scroll down and check what stays under the header.
       await page.mouse.wheel(0, 1200);

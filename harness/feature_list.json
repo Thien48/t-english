@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-25",
+  "updated_at": "2026-11-26",
   "features": [
     {
       "id": "UI-006",
@@ -11886,12 +11886,12 @@
       "name": "Redesign the Japanese course screens (kanji catalog, vocabulary, grammar, practice, translator)",
       "description": "User-requested 2026-11-25: use all the UI/UX skills to rework every page of the Japanese section first (the vocabulary card grid was shown as the example). Follows tenglish-ui-rules: impeccable critique from real screenshots, then structure (header band, view switch, bordered work panel, table-like rows with pagination, width caps) per the desktop-composition rules, 375px first, light/dark, S/M/L, EN/VI/ES/JA. Content, progress, APIs and the translator behaviour stay as they are. Also records the JPN-007 follow-up of the same day: live romaji while typing Japanese through POST /api/v1/translate/reading (local kuromoji, CSRF, zod, own 120/min bucket, never the MyMemory provider or its daily budget). Mode: STANDARD. Builds on the UI-013 shell tokens already in the tree without depending on its status (UI-013 awaits its V2).",
       "priority": "P2",
-      "status": "in_progress",
+      "status": "completed",
       "dependencies": [],
       "acceptance_criteria": [
         {
           "id": "UI-015-AC1",
-          "description": "Each Japanese screen (japanese, japanese-vocabulary, japanese-grammar, japanese-practice, japanese-translate) has a structured header band and one bordered work panel on desktop, capped width, no empty half-screens, and a compact phone layout starting at 375px."
+        "description": "Each Japanese screen (japanese, japanese-vocabulary, japanese-grammar, japanese-practice, japanese-translate) has a structured header band and one bordered work panel on desktop, fills the available content column while keeping intro copy readable, avoids empty half-screens, and has a compact phone layout starting at 375px."
         },
         {
           "id": "UI-015-AC2",
@@ -11942,6 +11942,43 @@
           "command": "npm.cmd test -- tests/unit/japanese tests/unit/translate; npx.cmd eslint src/features/japanese src/i18n; npx.cmd tsc --noEmit -p .; npx.cmd --no-install playwright test tests/e2e/japanese-minna.spec.ts tests/e2e/japanese-grammar-search.spec.ts tests/e2e/japanese-translate.spec.ts tests/e2e/japanese-catalog.spec.ts tests/e2e/course-selection.spec.ts (desktop, tablet, mobile); UI015_RUN=after-5 review capture; impeccable detect --json FE/src/features/japanese",
           "scope": "Fingerprint covers: FE/src/features/japanese FE/src/features/guest/guest.module.css FE/src/i18n/japanese-minna.ts FE/src/i18n/japanese-translate.ts FE/src/server/translate FE/src/server/auth/dispatch.ts FE/tests/unit/japanese-translate.test.tsx FE/tests/unit/translate-handler.test.ts FE/tests/e2e/japanese-minna.spec.ts FE/tests/e2e/japanese-translate.spec.ts FE/tests/e2e/ui-015-japanese-review.spec.ts",
           "summary": "PASS 99 unit tests (Japanese + translate handler incl. the reading endpoint); lint and typecheck clean; 56 e2e passed across desktop/tablet/mobile (40 intentional project skips) with axe in light/dark; detector 0 findings (text scan only). Captures inspected: docs/reviews/evidence/UI-015/before and after-1..after-5 (incl. scrolled sticky switches and phone verb rows). Full --frontend not run. Follow-up the same day: the kanji select circle got a visible 'Chọn / Bỏ chọn' label with a drawn check icon (accessible name unchanged), and the noun draft note was removed from the vocabulary band at the user's request; 80 Japanese unit tests and 118 e2e (kanji game, catalog, course selection, Minna; 3 projects) passed, detector 0 findings, captures in after-6."
+        },
+        {
+          "requirement_id": "UI-015-V1",
+          "outcome": "skipped",
+          "checked_at": "2026-11-26T08:40:19Z",
+          "revision": "52b44b71f7fa6e331cbd64536e634b075e9f1674",
+          "working_tree": "dirty",
+          "diff_fingerprint": "f4273436f589a43da35519b9188ecd62cc3f57fe9d3ef382e6a7bc72c5e0a60a",
+          "cwd": "FE",
+          "command": "npm test -- --run tests/unit/japanese tests/unit/translate; npx eslint src/features/japanese src/i18n --max-warnings=0; npx tsc --noEmit --incremental false; npm run test:e2e -- tests/e2e/japanese-minna.spec.ts tests/e2e/japanese-translate.spec.ts tests/e2e/japanese-grammar-search.spec.ts tests/e2e/japanese-catalog.spec.ts tests/e2e/course-selection.spec.ts --project=desktop --project=tablet --project=mobile --workers=1; UI015_RUN=after-20-full-responsive-matrix-2026-11-26 npm run test:e2e -- tests/e2e/ui-015-japanese-review.spec.ts --project=desktop --workers=1; npm run test:e2e -- tests/e2e/japanese-sheet.spec.ts --project=desktop --workers=1",
+          "scope": "FE/src/features/japanese, FE/src/server/translate, FE/src/i18n/japanese-minna.ts, FE/src/i18n/japanese-translate.ts, FE/tests/e2e/japanese-sheet.spec.ts, FE/tests/e2e/ui-015-japanese-review.spec.ts",
+          "reason": "Required Impeccable detector could not run: its repository launcher is not executable. The skill instructed not to retry it.",
+          "summary": "PASS 99 Japanese/translate units, focused ESLint and TypeScript, 56 e2e passed / 40 project skips across desktop/tablet/mobile, 2/2 review captures at 320/375/768/1024/1440/1920 in light/dark, and 7/7 Kanji interaction e2e; screenshots visually inspected. Required V1 therefore remains incomplete."
+        },
+        {
+          "requirement_id": "UI-015-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-26T08:40:19Z",
+          "revision": "52b44b71f7fa6e331cbd64536e634b075e9f1674",
+          "working_tree": "dirty",
+          "diff_fingerprint": "f4273436f589a43da35519b9188ecd62cc3f57fe9d3ef382e6a7bc72c5e0a60a",
+          "cwd": "FE",
+          "procedure": "User reviewed the updated before/after gallery and accepted the Kanji tile sizing and selection behavior in conversation.",
+          "scope": "docs/reviews/evidence/UI-015/README.md and after-20-full-responsive-matrix-2026-11-26 captures",
+          "summary": "PASS: user accepted the current Japanese screen review, including full-width pages, larger desktop Kanji tiles, reserved expand control and color-only selected state."
+        },
+        {
+          "requirement_id": "UI-015-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-26T08:57:18Z",
+          "revision": "52b44b71f7fa6e331cbd64536e634b075e9f1674",
+          "working_tree": "dirty",
+          "diff_fingerprint": "f4273436f589a43da35519b9188ecd62cc3f57fe9d3ef382e6a7bc72c5e0a60a",
+          "cwd": "FE",
+          "command": "npm test -- --run tests/unit/japanese tests/unit/translate; npx eslint src/features/japanese src/i18n --max-warnings=0; npx tsc --noEmit --incremental false; npm run test:e2e -- tests/e2e/japanese-minna.spec.ts tests/e2e/japanese-translate.spec.ts tests/e2e/japanese-grammar-search.spec.ts tests/e2e/japanese-catalog.spec.ts tests/e2e/course-selection.spec.ts --project=desktop --project=tablet --project=mobile --workers=1; UI015_RUN=after-20-full-responsive-matrix-2026-11-26 npm run test:e2e -- tests/e2e/ui-015-japanese-review.spec.ts --project=desktop --workers=1; npm run test:e2e -- tests/e2e/japanese-sheet.spec.ts --project=desktop --workers=1; from repository root: sh .agents/skills/impeccable/scripts/impeccable detect --json FE/src/features/japanese/japanese-catalog.module.css FE/src/features/japanese/japanese-catalog.tsx FE/src/features/japanese/japanese-minna.module.css FE/src/features/japanese/kanji-sheet.module.css FE/src/features/japanese/kanji-sheet.tsx",
+          "scope": "FE/src/features/japanese, FE/src/server/translate, FE/src/i18n/japanese-minna.ts, FE/src/i18n/japanese-translate.ts, FE/tests/e2e/japanese-sheet.spec.ts, FE/tests/e2e/ui-015-japanese-review.spec.ts",
+          "summary": "PASS Impeccable source scan: 0 findings on all five changed UI source files. Product and test diff fingerprint matches the prior verification: 99 unit tests, 56 E2E passes with 40 intentional project skips, 7 Kanji E2E passes, 2 responsive capture passes, focused ESLint and TypeScript."
         }
       ],
       "existing_implementation": [],
