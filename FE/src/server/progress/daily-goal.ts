@@ -3,10 +3,10 @@ import type { AuthContext } from "../auth/handlers";
 import { AccountUnavailableError } from "../auth/identity";
 import { badRequest, guardOwner, isPlainObject, jsonNoStore, lockActiveOwner, methodNotAllowed, ownerProblemFor, readJsonBody } from "../owner/http";
 import type { TransactionClient } from "../db";
-import { addDays, dateIn } from "./streak";
+import { dateIn } from "./streak";
 
 // Port of DailyGoalController/DailyGoalService (PROGRESS-006): an optional goal of 1-3 activities; today's count is
-// distinct static lessons credited today plus accepted exercise attempts submitted today, in the profile zone (UTC).
+// distinct static lessons credited today in the profile zone (UTC). CONTENT-007 retired exercise attempts (V23).
 const INVALID = "Invalid daily goal request.";
 type Tx = Pick<TransactionClient, "query">;
 
@@ -20,12 +20,9 @@ async function read(tx: Tx, owner: string, now: Date) {
   if (!row || row.status !== "active") throw new AccountUnavailableError();
   const zone = zoneOf(row.timezone);
   const today = dateIn(now, zone);
-  const counts = (await tx.query<{ lessons: string; attempts: string }>(
-    `SELECT (SELECT COUNT(*) FROM lesson_activity_credits WHERE user_id=$1 AND learning_date=$2::date) AS lessons,
-            (SELECT COUNT(*) FROM exercise_attempts WHERE user_id=$1
-               AND submitted_at >= ($2::date)::timestamp AT TIME ZONE $4 AND submitted_at < ($3::date)::timestamp AT TIME ZONE $4) AS attempts`,
-    [owner, today, addDays(today, 1), zone])).rows[0];
-  return { goal: row.daily_goal, completedToday: Number(counts.lessons) + Number(counts.attempts), learningDate: today };
+  const counts = (await tx.query<{ lessons: string }>(
+    "SELECT COUNT(*) AS lessons FROM lesson_activity_credits WHERE user_id=$1 AND learning_date=$2::date", [owner, today])).rows[0];
+  return { goal: row.daily_goal, completedToday: Number(counts.lessons), learningDate: today };
 }
 
 export async function handleDailyGoal(request: Request, ctx: AuthContext): Promise<Response> {

@@ -86,5 +86,9 @@
   {
     "name": "V22__drop_spring_session_tables.sql",
     "sha256": "bf37b873528ec2282beebe2472ce206945e8a8f919f1430f48ab7c900859a0d2"
+  },
+  {
+    "name": "V23__drop_exercise_attempts.sql",
+    "sha256": "5dbb9017e1466504a96554056766f560babf49a7307552b177cde29218bd0b86"
   }
 ]

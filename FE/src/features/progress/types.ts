@@ -29,24 +29,6 @@ export type CsrfResponse = {
   headerName: string;
 };
 
-export type ExerciseAttempt = {
-  id: string;
-  exerciseId: string;
-  contentKey: string;
-  exerciseVersion: number;
-  prompt: string;
-  score: number;
-  gradingStatus: "GRADED";
-  submittedAt: string;
-};
-
-export type ExerciseAttemptPage = {
-  items: ExerciseAttempt[];
-  page: number;
-  size: number;
-  hasMore: boolean;
-};
-
 export type StreakSummary = {
   currentStreak: number;
   longestStreak: number;

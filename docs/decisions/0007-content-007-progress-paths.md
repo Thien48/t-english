@@ -1,7 +1,7 @@
 # CONTENT-007 proposal: progress and exercise attempt paths
 
-- Status: **Proposed — awaiting user approval**.
-- Scope: choose the future of `learning_progress` and `exercise_attempts` after four-skill lesson documents became canonical in the database. This proposal does not authorize or apply a migration.
+- Status: **Accepted — the user approved the recommended split on 2026-11-30**. Implemented by V23 and the matching app release; see the [migration plan](../migrations/0021-content-007-progress-paths.md) for rollout order and verification.
+- Scope: choose the future of `learning_progress` and `exercise_attempts` after four-skill lesson documents became canonical in the database.
 - Related: [ADR 0006](0006-content-002-lesson-content-source.md), [database design](../database-design.md), [migration proposal](../migrations/0021-content-007-progress-paths.md).
 
 ## Current facts
@@ -23,6 +23,8 @@
 - **Retire both paths:** remove the progress and exercise-history screens/APIs and archive the tables. This would discard the planned resume capability and needs a product-data retention decision.
 - **Recommended split above:** retain the resume capability; retire attempts until server grading can be trusted.
 
-## Approval requested
+## Outcome
 
-Approve or replace the recommendation for `learning_progress` and `exercise_attempts`. After approval, this record will be updated to accepted, the matching migration plan will be finalized, and any schema or UI/API retirement work will proceed under that approved scope. Until then there is no DDL change.
+- `learning_progress` stays; lesson checkpoint writes/resume remain separate product work.
+- `exercise_attempts` is dropped by V23. `/api/v1/me/exercise-attempts` answers `410 Gone`, the exercise-history panel is removed, and the daily goal counts lesson credits only.
+- Bringing attempts back needs a new decision covering structured exercises and server-only answer keys.

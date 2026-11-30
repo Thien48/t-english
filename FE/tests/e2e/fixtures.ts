@@ -1,7 +1,7 @@
 import type { BrowserContext } from "@playwright/test";
 import { test as base, expect } from "@playwright/test";
 import { sounds } from "../fixtures/ipa";
-import type { ExerciseAttempt, ExerciseAttemptPage, ProgressItem, ProgressPage, StreakSummary } from "@/features/progress/types";
+import type { ProgressItem, ProgressPage, StreakSummary } from "@/features/progress/types";
 import type { SavedVocabulary, SavedVocabularyPage } from "@/features/vocabulary/types";
 import { getLessonContentDocuments, localizeLessonContent } from "./lesson-content-fixture";
 
@@ -13,7 +13,6 @@ type CatalogFixture = {
 type ProgressFixture = {
   mode: "success" | "empty" | "unavailable" | "unauthenticated";
   items: ProgressItem[];
-  attempts: ExerciseAttempt[];
   vocabulary: SavedVocabulary[];
   requests: Array<{ method: string; path: string; body?: unknown }>;
   /** PROGRESS-005: bodies of POST /api/v1/me/lesson-activities (completion-only streak credit). */
@@ -115,9 +114,6 @@ export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFix
         lastAccessedAt: "2026-10-23T12:00:00Z",
         completedAt: null,
       }],
-      attempts: [{ id: "attempt-fixture-1", exerciseId: "00000000-0000-0000-0000-000000000456",
-        contentKey: "exercise.short-i", exerciseVersion: 1, prompt: "Choose the short i sound", score: 100,
-        gradingStatus: "GRADED", submittedAt: "2026-10-23T12:00:00Z" }],
       vocabulary: [{ id: "saved-fixture-1", vocabularyId: "00000000-0000-0000-0000-000000000789",
         contentKey: "word.clear", version: 1, headword: "clear", definition: "easy to understand",
         examples: "a clear explanation", createdAt: "2026-10-24T01:00:00Z" }],
@@ -151,19 +147,6 @@ export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFix
             : url.searchParams.get("locale") === "es" ? "i corta" : "Short i";
           const items = progress.mode === "empty" ? [] : progress.items.map(item => ({ ...item, title }));
           const response: ProgressPage = { items, page: 0, size: 50, hasMore: false };
-          await route.fulfill({ status: 200, json: response, headers: { "Cache-Control": "no-store" } });
-        }
-      } else if (url.pathname === "/api/v1/me/exercise-attempts" && request.method() === "GET") {
-        progress.requests.push({ method: request.method(), path: url.pathname + url.search });
-        if (progress.mode === "unauthenticated") {
-          await route.fulfill({ status: 401, json: { title: "Authentication required" }, headers: { "Cache-Control": "no-store" } });
-        } else if (progress.mode === "unavailable") {
-          await route.fulfill({ status: 503, json: { title: "Unavailable" }, headers: { "Cache-Control": "no-store" } });
-        } else {
-          const locale = url.searchParams.get("locale");
-          const items = progress.mode === "empty" ? [] : progress.attempts.map(item => ({ ...item,
-            prompt: locale === "vi" ? "Chọn âm i ngắn" : locale === "es" ? "Elige el sonido i corto" : item.prompt }));
-          const response: ExerciseAttemptPage = { items, page: 0, size: 10, hasMore: false };
           await route.fulfill({ status: 200, json: response, headers: { "Cache-Control": "no-store" } });
         }
       } else if (url.pathname === "/api/v1/me/streak" && request.method() === "GET") {

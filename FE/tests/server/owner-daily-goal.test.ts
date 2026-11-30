@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, expect, it } from "vitest";
 import { randomUUID } from "node:crypto";
-import { account, at, call, exercise, lesson, pool, resetOwners, type Account } from "./owner-harness";
+import { account, at, call, pool, resetOwners, type Account } from "./owner-harness";
 
 // PROGRESS-006 on the Next server, mirroring DailyGoalIntegrationTests.
 afterAll(async () => pool.end());
@@ -20,10 +20,8 @@ beforeEach(async () => {
 const get = async (who: Account | null) => call("/api/v1/me/daily-goal", who);
 const put = (who: Account | null, body: unknown, init: Record<string, unknown> = {}) => call("/api/v1/me/daily-goal", who, { method: "PUT", body, ...init });
 const credit = (who: Account, lessonKey: string) => call("/api/v1/me/lesson-activities", who, { method: "POST", body: { lessonKey } });
-const attempt = (who: Account, exerciseId: string) => call("/api/v1/me/exercise-attempts", who, { method: "POST", headers: { "idempotency-key": randomUUID() },
-  body: { exerciseId, answer: { schemaVersion: 1, type: "CHOICE", choiceId: "a" } } });
 
-it("sets, reads and clears the goal; today's count is lesson credits plus accepted attempts", async () => {
+it("sets, reads and clears the goal; today's count is distinct lesson credits (CONTENT-007 retired attempts)", async () => {
   at("2026-03-10T09:00:00Z");
   const a = await account(["USER"], { timezone: "Asia/Ho_Chi_Minh" });
   const empty = await get(a);
@@ -33,10 +31,8 @@ it("sets, reads and clears the goal; today's count is lesson credits plus accept
   expect((await credit(a, "reading:morning-at-the-cafe")).status).toBe(201);
   expect((await credit(a, "reading:morning-at-the-cafe")).status).toBe(200);
   expect((await credit(a, "writing:my-day")).status).toBe(201);
-  const exerciseId = await exercise(await lesson("goal"), "goal.choice", "CHOICE", ["a"]);
-  expect((await attempt(a, exerciseId)).status).toBe(200); // the attempts API answers 200 for an accepted attempt
-  expect(await (await get(a)).json()).toMatchObject({ goal: 2, completedToday: 3 });
-  expect(await (await put(a, { goal: null })).json()).toMatchObject({ goal: null, completedToday: 3 });
+  expect(await (await get(a)).json()).toMatchObject({ goal: 2, completedToday: 2 });
+  expect(await (await put(a, { goal: null })).json()).toMatchObject({ goal: null, completedToday: 2 });
 });
 
 it("counts only the learner's local day", async () => {

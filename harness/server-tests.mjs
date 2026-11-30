@@ -65,6 +65,9 @@ export async function runServerTests() {
     if(psql("SELECT count(*) FROM information_schema.tables WHERE table_name IN ('spring_session','spring_session_attributes')")!=='0')throw new Error('V22 upgrade did not drop the Spring session tables');
     if(psql('SELECT count(*) FROM users')!=='1')throw new Error('V22 upgrade changed users');
     console.log('PASS V22 upgrade drops the Spring session tables and keeps users');
+    // CONTENT-007: V23 drops only exercise_attempts; exercises, learning_progress and the streak tables stay.
+    if(psql("SELECT (to_regclass('public.exercise_attempts') IS NULL) || '|' || (SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('exercises','exercise_translations','learning_progress','lesson_activity_credits','learning_streaks','learning_activity_days'))")!=='true|6')throw new Error('V23 upgrade did not drop only exercise_attempts');
+    console.log('PASS V23 upgrade drops exercise_attempts and keeps progress, exercises and streak tables');
     const upgraded=psql("SELECT count(*) || '|' || term || '|' || meaning_en || '|' || (review_due_on = CURRENT_DATE) || '|' || review_interval_days || '|' || review_repetitions || '|' || review_ease_permille || '|' || review_lapses || '|' || (last_reviewed_at IS NULL) FROM word_notes GROUP BY term,meaning_en,review_due_on,review_interval_days,review_repetitions,review_ease_permille,review_lapses,last_reviewed_at");
     if(upgraded!=='1|harbor|a sheltered port|true|0|0|2500|0|true')throw new Error('V17 upgrade did not keep the note with SM-2 starting values');
     // PROGRESS-005: V18 only adds lesson_activity_credits; the existing streak day and counters stay exactly as they were.

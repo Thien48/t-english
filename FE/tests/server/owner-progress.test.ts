@@ -1,7 +1,7 @@
 import { afterAll, beforeEach, expect, it } from "vitest";
 import { randomUUID } from "node:crypto";
 import { reconcile } from "@/server/progress/streak";
-import { account, at, call, exercise, lesson, pool, rawDb, resetOwners, type Account } from "./owner-harness";
+import { account, at, call, lesson, pool, rawDb, resetOwners, skillLesson, type Account } from "./owner-harness";
 
 afterAll(async () => pool.end());
 beforeEach(resetOwners);
@@ -9,10 +9,8 @@ beforeEach(resetOwners);
 const RESUME = { schemaVersion: 1, stepKey: "practice.sound-1", itemIndex: 1 };
 const save = (who: Account | null, lessonId: string, expectedVersion: number, percentage: number, resumePosition: unknown, extra: object = {}) =>
   call(`/api/v1/me/progress/${lessonId}`, who, { method: "PUT", body: { expectedVersion, percentage, resumePosition, ...extra } });
-const attempt = (who: Account | null, exerciseId: string, answer: unknown, key: string = randomUUID(), extra: object = {}) =>
-  call("/api/v1/me/exercise-attempts", who, { method: "POST", headers: { "idempotency-key": key }, body: { exerciseId, answer, ...extra } });
-const choice = (choiceId: string) => ({ schemaVersion: 1, type: "CHOICE", choiceId });
-const text = (value: string) => ({ schemaVersion: 1, type: "SHORT_TEXT", text: value });
+/** A static lesson completion credit: since CONTENT-007 retired exercise attempts it is the qualifying streak event. */
+const credit = (who: Account | null, lessonKey: string) => call("/api/v1/me/lesson-activities", who, { method: "POST", body: { lessonKey } });
 const count = async (sql: string, ...values: unknown[]) => (await pool.query(sql, values)).rows[0].n as number;
 const streak = async (who: Account) => (await call("/api/v1/me/streak", who)).json();
 
@@ -111,108 +109,38 @@ it("concurrent initial writes cannot lose an update: one creates version 1, iden
   expect(await count("SELECT count(*)::int n FROM learning_progress WHERE lesson_id=$1", other)).toBe(1);
 });
 
-// --- Exercise attempts ----------------------------------------------------------------------------------------------
-it("grades server-side, retries safely, and updates progress atomically", async () => {
-  const a = await account(), lessonId = await lesson("attempt.lesson");
-  const exerciseId = await exercise(lessonId, "attempt.choice", "CHOICE", ["b"]);
-  const key = "retry-key-1";
-  const wrong = await attempt(a, exerciseId, choice("a"), key);
-  expect(wrong.status).toBe(200);
-  expect(wrong.headers.get("cache-control")).toBe("no-store");
-  const first = await wrong.json();
-  expect(first).toMatchObject({ exerciseId, contentKey: "test.attempt.choice", exerciseVersion: 1, prompt: "Prompt", score: 0, gradingStatus: "GRADED", answerVersion: 1, gradingVersion: 1,
-    answer: { schemaVersion: 1, type: "CHOICE", choiceId: "a", text: null }, submittedAt: "2026-03-10T09:00:00Z" });
-  expect(Object.keys(first).sort()).toEqual(["answer", "answerVersion", "contentKey", "exerciseId", "exerciseVersion", "gradingStatus", "gradingVersion", "id", "prompt", "score", "submittedAt"]);
-  expect(await (await attempt(a, exerciseId, choice("a"), key)).json()).toEqual(first);
-  expect(await count("SELECT count(*)::int n FROM exercise_attempts")).toBe(1);
-  const reused = await attempt(a, exerciseId, choice("b"), key);
-  expect(await reused.json()).toMatchObject({ status: 409, title: "Idempotency conflict" });
-  expect((await (await attempt(a, exerciseId, choice("b"))).json()).score).toBe(100);
-  expect(await count("SELECT count(*)::int n FROM exercise_attempts")).toBe(2);
-  const progress = (await pool.query("SELECT status,percentage,version FROM learning_progress")).rows;
-  expect(progress).toEqual([{ status: "in_progress", percentage: 1, version: "2" }]);
-  await pool.query("UPDATE learning_progress SET status='completed',percentage=100,completed_at=now()");
-  await attempt(a, exerciseId, choice("a"));
-  expect((await pool.query("SELECT version FROM learning_progress")).rows[0].version).toBe("2"); // completed progress is not touched
-});
-
-it("normalizes short text, keeps history private and stable, and hides other users' attempts", async () => {
-  const a = await account(), b = await account(), lessonId = await lesson("attempt.text");
-  const exerciseId = await exercise(lessonId, "attempt.text", "SHORT_TEXT", ["Hello  World", "ＨＥＬＬＯ"], "PUBLISHED", { en: "Say hello", vi: "Noi xin chao" });
-  for (const [value, score] of [["hello world", 100], ["  HELLO\t world ", 100], ["hello", 100], ["goodbye", 0]] as const) {
-    expect((await (await attempt(a, exerciseId, text(value))).json()).score, value).toBe(score);
+// --- Retired exercise attempts (CONTENT-007) ---------------------------------------------------------------------
+it("no longer serves exercise attempts and V23 removed their table", async () => {
+  const a = await account();
+  for (const path of ["/api/v1/me/exercise-attempts", `/api/v1/me/exercise-attempts/${randomUUID()}`]) {
+    const read = await call(path, a);
+    expect([read.status, read.headers.get("content-type")], path).toEqual([410, "application/problem+json"]);
+    expect((await call(path, a, { method: "POST", headers: { "idempotency-key": "k" }, body: {} })).status, path).toBe(410);
+    expect((await call(path, null)).status, path).toBe(410); // nothing to protect: no data is read or written
   }
-  const submitted = await (await attempt(b, exerciseId, text("hello"))).json();
-  const history = await (await call("/api/v1/me/exercise-attempts?size=3&locale=vi", a)).json();
-  expect(history).toMatchObject({ page: 0, size: 3, hasMore: true });
-  expect(history.items.every((i: { prompt: string }) => i.prompt === "Noi xin chao")).toBe(true);
-  expect(new Set(history.items.map((i: { id: string }) => i.id)).size).toBe(3);
-  expect((await (await call("/api/v1/me/exercise-attempts?size=3&page=1", a)).json()).items).toHaveLength(1);
-  expect((await call(`/api/v1/me/exercise-attempts/${submitted.id}`, a)).status).toBe(404);
-  expect((await call(`/api/v1/me/exercise-attempts/${submitted.id}`, b)).status).toBe(200);
-  expect((await call(`/api/v1/me/exercise-attempts/${submitted.id}`, b, { method: "DELETE" })).status).toBe(405);
-  expect((await call(`/api/v1/me/exercise-attempts/${submitted.id}`, b, { method: "PUT", body: {} })).status).toBe(405);
-  expect((await call("/api/v1/me/exercise-attempts/not-a-uuid", a)).status).toBe(400);
-  expect((await call(`/api/v1/me/exercise-attempts/${submitted.id}?locale=fr`, b)).status).toBe(400);
-  expect(await count("SELECT count(*)::int n FROM exercise_attempts WHERE user_id=$1", b.id)).toBe(1);
-});
-
-it("rejects missing authentication, CSRF, key problems, injection and invalid answers", async () => {
-  const a = await account(), lessonId = await lesson("attempt.invalid");
-  const choiceId = await exercise(lessonId, "attempt.invalid.choice", "CHOICE", ["a"]);
-  const draft = await exercise(lessonId, "attempt.invalid.draft", "CHOICE", ["a"], "DRAFT");
-  expect((await attempt(null, choiceId, choice("a"))).status).toBe(403);
-  expect((await call("/api/v1/me/exercise-attempts", a, { method: "POST", body: { exerciseId: choiceId, answer: choice("a") }, headers: { "idempotency-key": "k" }, csrf: false })).status).toBe(403);
-  expect((await call("/api/v1/me/exercise-attempts", a, { method: "POST", body: { exerciseId: choiceId, answer: choice("a") } })).status).toBe(400); // missing key
-  for (const key of ["", "   ", "k".repeat(121)]) expect((await attempt(a, choiceId, choice("a"), key)).status, key.length.toString()).toBe(400);
-  expect((await attempt(a, choiceId, choice("a"), "k".repeat(120))).status).toBe(200);
-  const invalidCases: Array<[string, unknown, object]> = [
-    ["unknown field", choice("a"), { userId: a.id }], ["owner field", choice("a"), { owner: a.id }],
-    ["not object", "a", {}], ["bad version", { ...choice("a"), schemaVersion: 2 }, {}], ["bad type", { ...choice("a"), type: "ESSAY" }, {}],
-    ["choice with text", { ...choice("a"), text: "x" }, {}], ["blank choice", choice("  "), {}], ["long choice", choice("x".repeat(101)), {}],
-    ["text type on choice exercise", text("a"), {}], ["numeric choice", { ...choice("a"), choiceId: 7 }, {}],
-  ];
-  for (const [label, answer, extra] of invalidCases) expect((await attempt(a, choiceId, answer, randomUUID(), extra)).status, label).toBe(400);
-  expect((await attempt(a, "not-a-uuid", choice("a"))).status).toBe(400);
-  expect((await attempt(a, "1' OR '1'='1", choice("a"))).status).toBe(400);
-  expect((await attempt(a, draft, choice("a"))).status).toBe(404);
-  expect((await attempt(a, randomUUID(), choice("a"))).status).toBe(404);
-  for (const raw of ["", "{", "[]"]) expect((await call("/api/v1/me/exercise-attempts", a, { method: "POST", raw, headers: { "content-type": "application/json", "idempotency-key": "k2" } })).status, raw).toBe(400);
-  expect(await count("SELECT count(*)::int n FROM exercise_attempts")).toBe(1);
-});
-
-it("concurrent identical retries create one attempt and one progress row, and failures roll everything back", async () => {
-  const a = await account(), lessonId = await lesson("attempt.race");
-  const exerciseId = await exercise(lessonId, "attempt.race", "CHOICE", ["a"]);
-  const burst = await Promise.all(Array.from({ length: 10 }, () => attempt(a, exerciseId, choice("a"), "same-key")));
-  expect(burst.map(r => r.status)).toEqual(Array(10).fill(200));
-  expect(new Set(await Promise.all(burst.map(async r => (await r.json()).id))).size).toBe(1);
-  expect(await count("SELECT count(*)::int n FROM exercise_attempts")).toBe(1);
-  expect(await count("SELECT count(*)::int n FROM learning_progress")).toBe(1);
-  const broken = await account(["USER"], { timezone: "Not/AZone" });
-  await expect(attempt(broken, exerciseId, choice("a"), "boom")).rejects.toThrow(); // streak step fails after the insert
-  expect(await count("SELECT count(*)::int n FROM exercise_attempts WHERE user_id=$1", broken.id)).toBe(0);
-  expect(await count("SELECT count(*)::int n FROM learning_progress WHERE user_id=$1", broken.id)).toBe(0);
+  expect((await pool.query("SELECT to_regclass('public.exercise_attempts') AS t")).rows[0].t).toBeNull();
 });
 
 // --- Learning streak ------------------------------------------------------------------------------------------------
-async function submitAt(who: Account, exerciseId: string, iso: string, answer = choice("wrong")) {
+/** Completes a different published lesson, so every call is a fresh qualifying event like the retired attempts were. */
+const learn = async (who: Account | null) => credit(who, await skillLesson());
+async function submitAt(who: Account, iso: string) {
   at(iso);
-  const response = await attempt(who, exerciseId, answer);
-  expect(response.status, iso).toBe(200);
+  const response = await learn(who);
+  expect(response.status, iso).toBe(201);
 }
 async function streakFixture(timezone: string | null, iso = "2026-03-10T09:00:00Z") {
   at(iso);
   const who = await account(["USER"], { timezone });
-  return { who, exerciseId: await exercise(await lesson(`streak.${randomUUID().slice(0, 8)}`), `streak.${randomUUID().slice(0, 8)}`, "CHOICE", ["right"]) };
+  return { who };
 }
 
-it("credits one private day for an accepted wrong answer and ignores client-owned fields", async () => {
-  const { who, exerciseId } = await streakFixture("Asia/Ho_Chi_Minh");
+it("credits one private day for completed lessons and ignores client-owned fields", async () => {
+  const { who } = await streakFixture("Asia/Ho_Chi_Minh");
   const other = await account(["USER"], { timezone: "UTC" });
   expect(await streak(who)).toEqual({ currentStreak: 0, longestStreak: 0, lastLearningDate: null, timezone: "Asia/Ho_Chi_Minh", timezoneSelected: true });
-  await attempt(who, exerciseId, choice("wrong"));
-  await attempt(who, exerciseId, choice("wrong"));
+  await learn(who);
+  await learn(who);
   const response = await call("/api/v1/me/streak?userId=" + other.id, who, { headers: { "x-user-id": other.id } });
   expect(response.headers.get("cache-control")).toBe("no-store");
   expect(await response.json()).toEqual({ currentStreak: 1, longestStreak: 1, lastLearningDate: "2026-03-10", timezone: "Asia/Ho_Chi_Minh", timezoneSelected: true });
@@ -233,8 +161,8 @@ it("qualifies a newly validated lesson completion exactly once", async () => {
 });
 
 it("uses calendar days in the stored zone across DST, leap days and missed days", async () => {
-  const { who, exerciseId } = await streakFixture("America/New_York", "2026-03-08T04:30:00Z");
-  for (const iso of ["2026-03-08T04:30:00Z", "2026-03-08T12:00:00Z", "2026-03-09T03:59:00Z", "2026-03-09T04:00:00Z"]) await submitAt(who, exerciseId, iso);
+  const { who } = await streakFixture("America/New_York", "2026-03-08T04:30:00Z");
+  for (const iso of ["2026-03-08T04:30:00Z", "2026-03-08T12:00:00Z", "2026-03-09T03:59:00Z", "2026-03-09T04:00:00Z"]) await submitAt(who, iso);
   expect(await count("SELECT count(*)::int n FROM learning_activity_days")).toBe(3); // 03-07, 03-08 (EDT), 03-09
   at("2026-03-09T12:00:00Z");
   expect(await streak(who)).toMatchObject({ currentStreak: 3, longestStreak: 3, lastLearningDate: "2026-03-09", timezone: "America/New_York" });
@@ -244,29 +172,29 @@ it("uses calendar days in the stored zone across DST, leap days and missed days"
   expect(await streak(who)).toMatchObject({ currentStreak: 0, longestStreak: 3, lastLearningDate: "2026-03-09" });
 
   const leap = await streakFixture("UTC", "2028-02-28T10:00:00Z");
-  for (const iso of ["2028-02-28T10:00:00Z", "2028-02-29T10:00:00Z", "2028-03-01T10:00:00Z"]) await submitAt(leap.who, leap.exerciseId, iso);
+  for (const iso of ["2028-02-28T10:00:00Z", "2028-02-29T10:00:00Z", "2028-03-01T10:00:00Z"]) await submitAt(leap.who, iso);
   expect(await streak(leap.who)).toMatchObject({ currentStreak: 3, longestStreak: 3, lastLearningDate: "2028-03-01" });
-  await submitAt(leap.who, leap.exerciseId, "2028-03-03T10:00:00Z");
+  await submitAt(leap.who, "2028-03-03T10:00:00Z");
   expect(await streak(leap.who)).toMatchObject({ currentStreak: 1, longestStreak: 3, lastLearningDate: "2028-03-03" });
 });
 
 it("credits a repeated fall-back hour once", async () => {
-  const { who, exerciseId } = await streakFixture("America/New_York", "2026-10-31T16:00:00Z");
-  for (const iso of ["2026-10-31T16:00:00Z", "2026-11-01T05:30:00Z", "2026-11-01T06:30:00Z"]) await submitAt(who, exerciseId, iso);
+  const { who } = await streakFixture("America/New_York", "2026-10-31T16:00:00Z");
+  for (const iso of ["2026-10-31T16:00:00Z", "2026-11-01T05:30:00Z", "2026-11-01T06:30:00Z"]) await submitAt(who, iso);
   const days = (await pool.query("SELECT learning_date::text d FROM learning_activity_days ORDER BY learning_date")).rows.map(r => r.d);
   expect(days).toEqual(["2026-10-31", "2026-11-01"]);
   expect(await streak(who)).toMatchObject({ currentStreak: 2, lastLearningDate: "2026-11-01" });
 });
 
 it("changes timezone only after expiry, never joins periods across a gap, and cannot duplicate a credited date", async () => {
-  const { who, exerciseId } = await streakFixture("America/New_York", "2026-03-10T03:30:00Z");
-  await submitAt(who, exerciseId, "2026-03-10T03:30:00Z"); // NY 03-09 23:30
+  const { who } = await streakFixture("America/New_York", "2026-03-10T03:30:00Z");
+  await submitAt(who, "2026-03-10T03:30:00Z"); // NY 03-09 23:30
   await pool.query("UPDATE users SET timezone='Asia/Tokyo' WHERE id=$1", [who.id]);
-  await submitAt(who, exerciseId, "2026-03-10T03:45:00Z"); // still NY 03-09: no second credit
+  await submitAt(who, "2026-03-10T03:45:00Z"); // still NY 03-09: no second credit
   expect(await count("SELECT count(*)::int n FROM learning_activity_days")).toBe(1);
-  await submitAt(who, exerciseId, "2026-03-10T12:00:00Z"); // NY 03-10, run still active in NY
+  await submitAt(who, "2026-03-10T12:00:00Z"); // NY 03-10, run still active in NY
   expect((await pool.query("SELECT DISTINCT effective_timezone z FROM learning_activity_days")).rows).toEqual([{ z: "America/New_York" }]);
-  await submitAt(who, exerciseId, "2026-03-14T12:00:00Z"); // gap: new period in the new zone
+  await submitAt(who, "2026-03-14T12:00:00Z"); // gap: new period in the new zone
   expect((await pool.query("SELECT effective_timezone z, count(*)::int n FROM learning_activity_days GROUP BY 1 ORDER BY 1")).rows).toEqual([{ z: "America/New_York", n: 2 }, { z: "Asia/Tokyo", n: 1 }]);
   expect(await streak(who)).toMatchObject({ currentStreak: 1, longestStreak: 2, lastLearningDate: "2026-03-14", timezone: "Asia/Tokyo" });
   at("2026-03-20T12:00:00Z");
@@ -274,8 +202,8 @@ it("changes timezone only after expiry, never joins periods across a gap, and ca
 });
 
 it("does not infer a timezone, grants no activity without one, and reconciliation repairs the cache", async () => {
-  const { who, exerciseId } = await streakFixture(null);
-  await attempt(who, exerciseId, choice("wrong"));
+  const { who } = await streakFixture(null);
+  await learn(who);
   expect(await count("SELECT count(*)::int n FROM learning_activity_days")).toBe(0);
   expect(await streak(who)).toEqual({ currentStreak: 0, longestStreak: 0, lastLearningDate: null, timezone: null, timezoneSelected: false });
   const period = randomUUID();
@@ -290,21 +218,21 @@ it("does not infer a timezone, grants no activity without one, and reconciliatio
 });
 
 it("serializes concurrent same-day events and consecutive days into single credits", async () => {
-  const { who, exerciseId } = await streakFixture("UTC", "2026-03-10T09:00:00Z");
-  const burst = await Promise.all(Array.from({ length: 12 }, () => attempt(who, exerciseId, choice("wrong"))));
-  expect(burst.every(r => r.status === 200)).toBe(true);
+  const { who } = await streakFixture("UTC", "2026-03-10T09:00:00Z");
+  const burst = await Promise.all(Array.from({ length: 12 }, () => learn(who)));
+  expect(burst.every(r => r.status === 201)).toBe(true);
   expect(await count("SELECT count(*)::int n FROM learning_activity_days")).toBe(1);
-  await submitAt(who, exerciseId, "2026-03-11T09:00:00Z");
-  const days = await Promise.all(Array.from({ length: 6 }, () => attempt(who, exerciseId, choice("wrong"))));
-  expect(days.every(r => r.status === 200)).toBe(true);
+  await submitAt(who, "2026-03-11T09:00:00Z");
+  const days = await Promise.all(Array.from({ length: 6 }, () => learn(who)));
+  expect(days.every(r => r.status === 201)).toBe(true);
   expect(await count("SELECT count(*)::int n FROM learning_activity_days")).toBe(2);
   expect(await streak(who)).toMatchObject({ currentStreak: 2, longestStreak: 2 });
 });
 
 it("answers 401 for accounts that are no longer active, on every progress surface", async () => {
-  const { who, exerciseId } = await streakFixture("UTC");
-  await attempt(who, exerciseId, choice("wrong"));
+  const { who } = await streakFixture("UTC");
+  await learn(who);
   await pool.query("UPDATE users SET status='deleting' WHERE id=$1", [who.id]);
-  for (const path of ["/api/v1/me/progress", "/api/v1/me/exercise-attempts", "/api/v1/me/streak"]) expect((await call(path, who)).status, path).toBe(401);
-  expect((await attempt(who, exerciseId, choice("wrong"))).status).toBe(401);
+  for (const path of ["/api/v1/me/progress", "/api/v1/me/streak"]) expect((await call(path, who)).status, path).toBe(401);
+  expect((await learn(who)).status).toBe(401);
 });

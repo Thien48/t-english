@@ -1,5 +1,13 @@
 # Progress
 
+## 2026-11-30 — CONTENT-007 completed (exercise_attempts retired by V23); N5 all-words tab shipped
+
+- N5 vocabulary now opens on an "All words" tab that merges every category into one searchable list (c76579d, pushed). PASS --frontend: e2e 996/997; the one failure (shadowing level-filter sticky, mobile) passed 3/3 on rerun.
+- User approved decision 0007: keep learning_progress, retire exercise_attempts. V23 drops the table; /api/v1/me/exercise-attempts answers 410 Gone; the exercise-history panel and its copy are removed; daily goal counts lesson credits only. Streak/daily-goal/contract server tests now use lesson credits.
+- Rollout correction: readiness needs an exact catalog match, so V23 and the new build ship together (drain → backup → migrate → start). Operator must check production row count/retention first; no shared or production DB was touched.
+- JPN-004 completed: the user approved the seven group-21 kanji (社駅魚道帰買立) meanings/examples/translations and closed the feature; the old screenshot gallery was gone and not re-reviewed.
+- PASS lint, typecheck, unit 520/520, progress e2e 18/18, --server-integration (V23 upgrade check, catalog -24 rows only, 190/190 upgraded and fresh, browser flows 5/5).
+
 ## 2026-11-24 — JPN-007 completed (Japanese <-> Vietnamese translator)
 
 - New japanese-translate section on /home and /guest: POST /api/v1/translate (MyMemory ja|vi, vi|ja; shared limits and daily budget), swap, IME-safe Ctrl+Enter, 150-character limit, copy and Japanese playback. Forms for N5 verbs and adjectives are computed locally from the Minna list; the level selector enables only N5.

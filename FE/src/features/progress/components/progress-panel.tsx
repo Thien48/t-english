@@ -8,7 +8,6 @@ import Link from "next/link";
 import { useLocale } from "@/i18n/locale-provider";
 import styles from "./progress-panel.module.css";
 import type { ProgressItem, ProgressPage, StreakSummary } from "../types";
-import { ExerciseHistory } from "./exercise-history";
 
 type LoadResult = {
   locale: string;
@@ -187,6 +186,5 @@ export function ProgressPanel() {
         </AppCard>;
       })}
     </div>}
-    {result?.status === "ready" && <ExerciseHistory />}
   </section>;
 }

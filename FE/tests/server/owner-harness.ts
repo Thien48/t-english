@@ -58,13 +58,13 @@ export function call(path: string, who: Account | null, init: { method?: string;
 export async function resetOwners() {
   state.now = Date.parse("2026-03-10T09:00:00Z");
   await pool.query("DELETE FROM next_sessions");
-  await pool.query("DELETE FROM users"); // cascades completions, attempts, progress, streaks and activity days
+  await pool.query("DELETE FROM users"); // cascades completions, lesson credits, progress, streaks and activity days
   await pool.query("DELETE FROM next_rate_windows");
   await pool.query("DELETE FROM next_provider_leases");
   await pool.query("DELETE FROM exercise_translations WHERE exercise_id IN (SELECT id FROM exercises WHERE content_key LIKE 'test.%')");
   await pool.query("DELETE FROM exercises WHERE content_key LIKE 'test.%'");
   await pool.query("DELETE FROM lesson_translations WHERE lesson_id IN (SELECT id FROM lessons WHERE content_key LIKE 'test.%')");
-  await pool.query("DELETE FROM lessons WHERE content_key LIKE 'test.%'");
+  await pool.query("DELETE FROM lessons WHERE content_key LIKE 'test.%' OR content_key LIKE 'reading:test-%'");
   await pool.query("DELETE FROM vocabulary WHERE content_key LIKE 'test.%'"); // translations cascade; saved rows went with their users
 }
 export const idle = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
@@ -80,17 +80,13 @@ export async function lesson(key: string, status = "PUBLISHED", resumeSchema = R
   }
   return id;
 }
-export async function exercise(lessonId: string, key: string, kind: "CHOICE" | "SHORT_TEXT", accepted: string[], status = "PUBLISHED", prompts: Record<string, string> = { en: "Prompt" }) {
-  const id = randomUUID();
-  const mode = kind === "CHOICE" ? "EXACT_CHOICE" : "NORMALIZED_TEXT";
-  await pool.query(
-    "INSERT INTO exercises(id,lesson_id,content_key,version,kind,status,answer_schema,grading_schema,published_at,archived_at) VALUES ($1,$2,$3,1,$4,$5,$6,$7,$8,$9)",
-    [id, lessonId, `test.${key}`, kind, status, JSON.stringify({ schemaVersion: 1, type: kind }), JSON.stringify({ schemaVersion: 1, mode, acceptedAnswers: accepted }),
-      status === "DRAFT" ? null : new Date(), status === "ARCHIVED" ? new Date() : null]);
-  for (const [locale, prompt] of Object.entries(prompts)) {
-    await pool.query("INSERT INTO exercise_translations(exercise_id,locale,prompt) VALUES ($1,$2,$3)", [id, locale, prompt]);
-  }
-  return id;
+/** A published four-skill lesson whose `reading:test-…` key POST /api/v1/me/lesson-activities accepts. */
+export async function skillLesson(): Promise<string> {
+  const key = `reading:test-${randomUUID().slice(0, 8)}`;
+  await pool.query(`INSERT INTO lessons (id,content_key,version,status,resume_schema,published_at,section,cefr,format,body_schema_version,body,body_sha256,published_key)
+    VALUES ($1,$2,1,'PUBLISHED','{"schemaVersion":1,"stepKeys":["practice"]}',now(),'reading','A1','story',1,$3::jsonb,$4,$2)`,
+  [randomUUID(), key, JSON.stringify({ lesson: { id: key.slice("reading:".length) } }), "a".repeat(64)]);
+  return key;
 }
 
 export async function vocab(key: string, status = "PUBLISHED", translations: Record<string, { definition: string; examples?: string }> = { en: { definition: "English definition", examples: "An example." } }, headword = `Word ${key}`) {

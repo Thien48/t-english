@@ -14,9 +14,9 @@ test("learner restores a checkpoint, completes it, and sees translated progress"
   await expect(page.getByText("America/New_York", { exact: true })).toBeVisible();
   await expect(page.getByText("This timezone stays fixed while your streak is active.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Short i", exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Exercise history" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Choose the short i sound" })).toBeVisible();
-  await expect(page.getByText("Score: 100%")).toBeVisible();
+  // CONTENT-007 retired server-graded exercise attempts, so the history list is gone and never requested.
+  await expect(page.getByRole("heading", { name: "Exercise history" })).toHaveCount(0);
+  expect(progress.requests.some(request => request.path.includes("exercise-attempts"))).toBe(false);
   const resume = page.getByRole("button", { name: "Resume lesson" });
   await resume.focus();
   await expect(resume).toBeFocused();
@@ -28,11 +28,9 @@ test("learner restores a checkpoint, completes it, and sees translated progress"
   await chooseLocale(page, "vi");
   await expect(page.getByRole("heading", { name: "Tiến độ học tập" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Âm i ngắn", exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Chọn âm i ngắn" })).toBeVisible();
   await chooseLocale(page, "es");
   await expect(page.getByRole("heading", { name: "Tu progreso" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "i corta" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Elige el sonido i corto" })).toBeVisible();
   await chooseLocale(page, "en");
 
   await page.getByRole("button", { name: "Mark complete" }).click();

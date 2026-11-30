@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-11-30",
   "features": [
     {
       "id": "UI-006",
@@ -8449,7 +8449,7 @@
       "name": "Link learner progress to DB lessons",
       "description": "Connect learner progress to the database lessons now that they are canonical. Mode: STRICT. Decision: docs/decisions/0006-content-002-lesson-content-source.md.",
       "priority": "P2",
-      "status": "in_progress",
+      "status": "completed",
       "dependencies": [
         "CONTENT-006"
       ],
@@ -8500,6 +8500,30 @@
           "scope": "CONTENT-007 published lesson-key validation and owner isolation source/tests, with decision and migration proposals; SHA-256 over sorted relative path + NUL + raw file bytes + NUL.",
           "command": "npm run lint; npm run typecheck; npm test -- --run tests/unit/lesson-activity-keys.test.ts; node harness/server-tests.mjs --allow-test-migrations",
           "summary": "PASS lint, typecheck, allowlist consistency unit (1/1), disposable PostgreSQL server suite (193/193 on upgraded and fresh DBs), and Next-mode browser flows (5/5). Activity credits now check key format and require a matching PUBLISHED current lesson row inside the owner transaction. Negative cases reject unknown/draft/archived keys and verify User A/B isolation. Focused security review: no confirmed finding; session-derived owner, existing CSRF/no-store guards, parameterized key lookup, and per-owner transactional lock remain in force. No schema migration applied."
+        },
+        {
+          "requirement_id": "CONTENT-007-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-30T14:37:48.177Z",
+          "revision": "c76579dd9a506667d143ceb877384bc249579320",
+          "working_tree": "dirty",
+          "diff_fingerprint": "402b3d3789f929e4ae209ce7ca1081a6468e4d5171b355c800cc5f3581e25986",
+          "cwd": ".",
+          "scope": "CONTENT-007 V23 retirement: FE/db/migration/V23__drop_exercise_attempts.sql, FE/src/features/progress/components/progress-panel.tsx, FE/src/features/progress/types.ts, FE/src/i18n/messages.ts, FE/src/server/owner/routes.ts, FE/src/server/progress/daily-goal.ts, FE/src/server/schema-catalog.json, FE/tests/e2e/fixtures.ts, FE/tests/e2e/progress-composition.spec.ts, FE/tests/e2e/progress.spec.ts, FE/tests/server/fe-contract.test.ts, FE/tests/server/owner-daily-goal.test.ts, FE/tests/server/owner-harness.ts, FE/tests/server/owner-progress.test.ts, FE/tests/server/owner-pronunciation.test.ts, docs/api-contracts.md, docs/database-design.md, docs/decisions/0007-content-007-progress-paths.md, docs/migrations/0021-content-007-progress-paths.md, harness/migration-manifest.json, harness/server-tests.mjs; deleted FE/src/features/progress/components/exercise-history.tsx, FE/src/server/progress/attempts.ts, FE/tests/unit/exercise-history.test.tsx; sorted path/NUL/bytes/NUL SHA-256 over present files",
+          "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test; npx.cmd --no-install playwright test tests/e2e/progress.spec.ts tests/e2e/progress-composition.spec.ts; node harness/verify.mjs --server-integration --allow-test-migrations",
+          "summary": "PASS lint, typecheck, unit 520/520 (84 files), progress e2e 18/18 (desktop/tablet/mobile), disposable PostgreSQL 17: V16->V23 upgrade drops only exercise_attempts (exercises, learning_progress, credits and streak tables kept, history prefix unchanged), catalog regenerated (-24 exercise_attempts rows only), server suite 190/190 on upgraded and fresh DBs, Next-mode browser flows 5/5. Retired path answers 410 problem+json for every method, signed in or not; streak, daily-goal and A/B isolation tests now use lesson credits. Focused security review: removal shrinks the owner API; the 410 branch reads and writes nothing; daily-goal query stays parameterized and owner-scoped; no new secrets or config."
+        },
+        {
+          "requirement_id": "CONTENT-007-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-30T14:37:48.177Z",
+          "revision": "c76579dd9a506667d143ceb877384bc249579320",
+          "working_tree": "dirty",
+          "diff_fingerprint": "402b3d3789f929e4ae209ce7ca1081a6468e4d5171b355c800cc5f3581e25986",
+          "cwd": ".",
+          "scope": "CONTENT-007 V23 retirement: FE/db/migration/V23__drop_exercise_attempts.sql, FE/src/features/progress/components/progress-panel.tsx, FE/src/features/progress/types.ts, FE/src/i18n/messages.ts, FE/src/server/owner/routes.ts, FE/src/server/progress/daily-goal.ts, FE/src/server/schema-catalog.json, FE/tests/e2e/fixtures.ts, FE/tests/e2e/progress-composition.spec.ts, FE/tests/e2e/progress.spec.ts, FE/tests/server/fe-contract.test.ts, FE/tests/server/owner-daily-goal.test.ts, FE/tests/server/owner-harness.ts, FE/tests/server/owner-progress.test.ts, FE/tests/server/owner-pronunciation.test.ts, docs/api-contracts.md, docs/database-design.md, docs/decisions/0007-content-007-progress-paths.md, docs/migrations/0021-content-007-progress-paths.md, harness/migration-manifest.json, harness/server-tests.mjs; deleted FE/src/features/progress/components/exercise-history.tsx, FE/src/server/progress/attempts.ts, FE/tests/unit/exercise-history.test.tsx; sorted path/NUL/bytes/NUL SHA-256 over present files",
+          "procedure": "User answered \"Đồng ý với đề xuất, làm CONTENT-007 đi\" on 2026-11-30 approving docs/decisions/0007-content-007-progress-paths.md (keep learning_progress, retire exercise_attempts) and the migration proposal. Decision record set to Accepted; docs/migrations/0021 finalized with corrected rollout order (exact-catalog readiness means V23 and the new build ship together) and an operator retention gate. No shared/production database touched.",
+          "summary": "PASS decision approved and recorded."
         }
       ],
       "blocked_reason": null,
@@ -9831,7 +9855,7 @@
       "name": "Japanese Minna lesson vocabulary, grammar, practice and stroke order",
       "description": "User-requested 2026-11-17: import the user-supplied Minna no Nihongo lesson 1–25 page into the Japanese course as separate Vocabulary, Grammar and Practice sections, add KanjiVG stroke order to the full kanji sheet and extend the catalog with 社駅魚道帰買立 (group 21). See docs/japanese-n5-plan.md.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "JPN-001"
       ],
@@ -9911,6 +9935,18 @@
           "command": "npm test (518/518); npm run lint; npm run typecheck; npm run build; npm run test:e2e -- tests/e2e/japanese-minna.spec.ts tests/e2e/japanese.spec.ts tests/e2e/japanese-game.spec.ts tests/e2e/japanese-sheet.spec.ts tests/e2e/preferences-japanese-size.spec.ts tests/e2e/course-selection.spec.ts --project=desktop --project=tablet --project=mobile --workers=1; isolated retry: npm run test:e2e -- tests/e2e/japanese-sheet.spec.ts --project=desktop --workers=1 --grep \"Kanji sheets 1440px dark\"",
           "summary": "PASS FE unit suite 518/518 (84 files), lint, typecheck, production build. Browser matrix: 192 passed, 26 expected project skips; one Japanese sheet dark desktop run timed out during the long matrix, then the same case passed in isolated retry (2.3s). Seven Kanji review sheet captures completed (1/1 capture flow). V2 remains pending user review of the gallery and imported meanings/translations.",
           "diff_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "requirement_id": "JPN-004-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-30T14:46:53.869Z",
+          "revision": "c76579dd9a506667d143ceb877384bc249579320",
+          "working_tree": "dirty",
+          "diff_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "cwd": ".",
+          "scope": "JPN-004 group-21 kanji records in FE/src/features/japanese/data/catalog-source.json; no source change in this review (empty-diff fingerprint).",
+          "procedure": "On 2026-11-30 the user was shown the seven group-21 kanji (社 駅 魚 道 帰 買 立) with Vietnamese meanings, example sentences and AI-generated Vietnamese translations (社 and 帰 have no example) and answered \"duyệt 7 kanji, đóng JPN-004 luôn\". The 2026-11-27 screenshot gallery no longer existed and was not re-reviewed; the user chose to close the feature on the content review and the passing V1 browser matrix.",
+          "summary": "PASS user approved the seven kanji content and closed JPN-004."
         }
       ],
       "existing_implementation": [],

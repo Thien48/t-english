@@ -3,12 +3,12 @@ import { randomBytes } from "node:crypto";
 import { ApiError, apiGet, apiWrite } from "@/lib/api-client";
 import { getIpaCompletions, setIpaCompletion } from "@/features/ipa/completion-api";
 import { enrichWordPartOfSpeech, listWordNotes, lookupWord, removeWordNote, saveWordNote } from "@/features/vocabulary/word-notes-api";
-import type { ExerciseAttemptPage, ProgressItem, ProgressPage, StreakSummary } from "@/features/progress/types";
+import type { ProgressItem, ProgressPage, StreakSummary } from "@/features/progress/types";
 import { dispatchNextBackend } from "@/server/auth/dispatch";
 import type { DictionaryProvider, ProviderResult } from "@/server/dictionary/provider";
 import { createDictionaryService } from "@/server/dictionary/service";
 import { createLimiter } from "@/server/rate-limit";
-import { account, at, clock, ctx, exercise, lesson, ORIGIN, pool, rawDb, resetOwners, type Account } from "./owner-harness";
+import { account, at, clock, ctx, lesson, ORIGIN, pool, rawDb, resetOwners, skillLesson, type Account } from "./owner-harness";
 
 // The FE's real API client and feature modules talk to the Next-mode handlers through a browser-like fetch
 // (same-origin cookie, Origin header, CSRF bootstrap). This is the contract the existing UI depends on.
@@ -69,25 +69,21 @@ it("reading notebook: lookup, save, list, filter, enrich and remove through the 
   await expect(lookupWord("zzzz", "en")).rejects.toMatchObject({ status: 404 });
 });
 
-it("progress, history and streak payloads load with the shapes the progress UI reads", async () => {
+it("lesson credit, progress and streak payloads load with the shapes the progress UI reads", async () => {
   at("2026-03-10T09:00:00Z");
   const who = await account(["USER"], { timezone: "Asia/Ho_Chi_Minh" });
   const lessonId = await lesson("contract.lesson", "PUBLISHED", JSON.stringify({ schemaVersion: 1, stepKeys: ["practice.sound-1"] }), { en: "Lesson", vi: "Bai hoc" });
-  const exerciseId = await exercise(lessonId, "contract.exercise", "CHOICE", ["a"]);
+  const lessonKey = await skillLesson();
   browserAs(who);
   const csrf = await apiGet<{ headerName: string; token: string }>("/api/v1/auth/csrf");
   expect(csrf.headerName).toBe("X-XSRF-TOKEN");
-  const posted = await fetch("/api/v1/me/exercise-attempts", { method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": "contract-1", [csrf.headerName]: csrf.token },
-    body: JSON.stringify({ exerciseId, answer: { schemaVersion: 1, type: "CHOICE", choiceId: "a" } }) });
-  expect(posted.status).toBe(200);
-  const saved = await apiWrite<ProgressItem>("PUT", `/api/v1/me/progress/${encodeURIComponent(lessonId)}`, { expectedVersion: 1, percentage: 40, resumePosition: { schemaVersion: 1, stepKey: "practice.sound-1", itemIndex: null } });
-  expect(saved).toMatchObject({ lessonId, status: "in_progress", percentage: 40, version: 2, title: "Lesson" });
+  const posted = await fetch("/api/v1/me/lesson-activities", { method: "POST", headers: { "Content-Type": "application/json", [csrf.headerName]: csrf.token }, body: JSON.stringify({ lessonKey }) });
+  expect(posted.status).toBe(201);
+  const saved = await apiWrite<ProgressItem>("PUT", `/api/v1/me/progress/${encodeURIComponent(lessonId)}`, { expectedVersion: 0, percentage: 40, resumePosition: { schemaVersion: 1, stepKey: "practice.sound-1", itemIndex: null } });
+  expect(saved).toMatchObject({ lessonId, status: "in_progress", percentage: 40, version: 1, title: "Lesson" });
   const progress = await apiGet<ProgressPage>("/api/v1/me/progress?page=0&size=50&locale=vi");
   expect(progress).toMatchObject({ page: 0, size: 50, hasMore: false });
   expect(progress.items[0]).toMatchObject({ lessonId, title: "Bai hoc", percentage: 40 });
-  const history = await apiGet<ExerciseAttemptPage>("/api/v1/me/exercise-attempts?page=0&size=10&locale=vi");
-  expect(history.items).toHaveLength(1);
-  expect(history.items[0]).toMatchObject({ exerciseId, score: 100, gradingStatus: "GRADED" });
   const streak = await apiGet<StreakSummary>("/api/v1/me/streak");
   expect(streak).toMatchObject({ currentStreak: 1, longestStreak: 1, lastLearningDate: "2026-03-10", timezone: "Asia/Ho_Chi_Minh", timezoneSelected: true });
 });

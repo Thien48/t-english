@@ -67,72 +67,6 @@
   },
   {
     "kind": "column",
-    "table_name": "exercise_attempts",
-    "name": "answer_version",
-    "definition": "integer:true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "exercise_attempts",
-    "name": "exercise_id",
-    "definition": "uuid:true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "exercise_attempts",
-    "name": "grading_status",
-    "definition": "character varying(16):true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "exercise_attempts",
-    "name": "grading_version",
-    "definition": "integer:true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "exercise_attempts",
-    "name": "id",
-    "definition": "uuid:true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "exercise_attempts",
-    "name": "idempotency_key",
-    "definition": "character varying(120):true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "exercise_attempts",
-    "name": "request_hash",
-    "definition": "character varying(64):true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "exercise_attempts",
-    "name": "score",
-    "definition": "smallint:true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "exercise_attempts",
-    "name": "submitted_answer",
-    "definition": "jsonb:true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "exercise_attempts",
-    "name": "submitted_at",
-    "definition": "timestamp with time zone:true:"
-  },
-  {
-    "kind": "column",
-    "table_name": "exercise_attempts",
-    "name": "user_id",
-    "definition": "uuid:true:"
-  },
-  {
-    "kind": "column",
     "table_name": "exercise_translations",
     "name": "exercise_id",
     "definition": "uuid:true:"
@@ -1177,60 +1111,6 @@
   },
   {
     "kind": "constraint",
-    "table_name": "exercise_attempts",
-    "name": "ck_exercise_attempts_hash",
-    "definition": "CHECK (length(request_hash::text) = 64)"
-  },
-  {
-    "kind": "constraint",
-    "table_name": "exercise_attempts",
-    "name": "ck_exercise_attempts_key_nonblank",
-    "definition": "CHECK (length(TRIM(BOTH FROM idempotency_key)) > 0)"
-  },
-  {
-    "kind": "constraint",
-    "table_name": "exercise_attempts",
-    "name": "ck_exercise_attempts_score",
-    "definition": "CHECK (score >= 0 AND score <= 100)"
-  },
-  {
-    "kind": "constraint",
-    "table_name": "exercise_attempts",
-    "name": "ck_exercise_attempts_status",
-    "definition": "CHECK (grading_status::text = 'GRADED'::text)"
-  },
-  {
-    "kind": "constraint",
-    "table_name": "exercise_attempts",
-    "name": "ck_exercise_attempts_versions",
-    "definition": "CHECK (answer_version > 0 AND grading_version > 0)"
-  },
-  {
-    "kind": "constraint",
-    "table_name": "exercise_attempts",
-    "name": "fk_exercise_attempts_exercise",
-    "definition": "FOREIGN KEY (exercise_id) REFERENCES exercises(id)"
-  },
-  {
-    "kind": "constraint",
-    "table_name": "exercise_attempts",
-    "name": "fk_exercise_attempts_user",
-    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
-  },
-  {
-    "kind": "constraint",
-    "table_name": "exercise_attempts",
-    "name": "pk_exercise_attempts",
-    "definition": "PRIMARY KEY (id)"
-  },
-  {
-    "kind": "constraint",
-    "table_name": "exercise_attempts",
-    "name": "uq_exercise_attempts_user_key",
-    "definition": "UNIQUE (user_id, idempotency_key)"
-  },
-  {
-    "kind": "constraint",
     "table_name": "exercise_translations",
     "name": "ck_exercise_translations_locale",
     "definition": "CHECK (locale::text = ANY (ARRAY['en'::character varying, 'vi'::character varying, 'es'::character varying]::text[]))"
@@ -1942,30 +1822,6 @@
     "table_name": "authorization_lock",
     "name": "pk_authorization_lock",
     "definition": "CREATE UNIQUE INDEX pk_authorization_lock ON public.authorization_lock USING btree (id)"
-  },
-  {
-    "kind": "index",
-    "table_name": "exercise_attempts",
-    "name": "ix_exercise_attempts_user_exercise",
-    "definition": "CREATE INDEX ix_exercise_attempts_user_exercise ON public.exercise_attempts USING btree (user_id, exercise_id, submitted_at DESC)"
-  },
-  {
-    "kind": "index",
-    "table_name": "exercise_attempts",
-    "name": "ix_exercise_attempts_user_history",
-    "definition": "CREATE INDEX ix_exercise_attempts_user_history ON public.exercise_attempts USING btree (user_id, submitted_at DESC, id DESC)"
-  },
-  {
-    "kind": "index",
-    "table_name": "exercise_attempts",
-    "name": "pk_exercise_attempts",
-    "definition": "CREATE UNIQUE INDEX pk_exercise_attempts ON public.exercise_attempts USING btree (id)"
-  },
-  {
-    "kind": "index",
-    "table_name": "exercise_attempts",
-    "name": "uq_exercise_attempts_user_key",
-    "definition": "CREATE UNIQUE INDEX uq_exercise_attempts_user_key ON public.exercise_attempts USING btree (user_id, idempotency_key)"
   },
   {
     "kind": "index",

@@ -3,7 +3,7 @@ import type { AuthContext } from "../auth/handlers";
 import { defaultDictionaryDeps } from "../dictionary/context";
 import type { DictionaryDeps } from "../dictionary/handlers";
 import { handleIpaCompletions } from "../ipa/completions";
-import { handleAttempts } from "../progress/attempts";
+import { problem, problemResponse } from "../problem";
 import { handleDailyGoal } from "../progress/daily-goal";
 import { handleLessonActivities } from "../progress/lesson-activities";
 import { handleProgress } from "../progress/progress";
@@ -23,8 +23,8 @@ export async function dispatchOwner(request: Request, path: string, ctx: AuthCon
   if (completions) return handleIpaCompletions(request, ctx, completions[1]);
   const progress = /^\/api\/v1\/me\/progress(?:\/([^/]+))?$/.exec(path);
   if (progress) return handleProgress(request, ctx, progress[1]);
-  const attempts = /^\/api\/v1\/me\/exercise-attempts(?:\/([^/]+))?$/.exec(path);
-  if (attempts) return handleAttempts(request, ctx, attempts[1]);
+  // CONTENT-007 retired server-graded attempts (V23); answer 410 so clients do not treat it as a transient 503.
+  if (/^\/api\/v1\/me\/exercise-attempts(?:\/[^/]+)?$/.test(path)) return problemResponse(problem(410, "Gone", "Exercise attempts were retired."));
   if (path === "/api/v1/me/streak") return handleStreak(request, ctx);
   if (path === "/api/v1/me/lesson-activities") return handleLessonActivities(request, ctx);
   if (path === "/api/v1/me/daily-goal") return handleDailyGoal(request, ctx);

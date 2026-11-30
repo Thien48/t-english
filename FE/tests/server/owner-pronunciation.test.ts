@@ -29,7 +29,7 @@ function form(fields: Record<string, string | null> = {}, audio: { bytes: Uint8A
 }
 const send = (who: Account | null, deps: PronunciationDeps, data: FormData, extra: { csrf?: boolean; headers?: Record<string, string> } = {}) =>
   call("/api/v1/me/pronunciation-feedback", who, { method: "POST", form: data, overrides: { pronunciation: deps }, ...extra });
-const tables = async () => (await pool.query("SELECT (SELECT count(*) FROM users)::int u, (SELECT count(*) FROM word_notes)::int w, (SELECT count(*) FROM exercise_attempts)::int a, (SELECT count(*) FROM learning_progress)::int p")).rows[0];
+const tables = async () => (await pool.query("SELECT (SELECT count(*) FROM users)::int u, (SELECT count(*) FROM word_notes)::int w, (SELECT count(*) FROM lesson_activity_credits)::int a, (SELECT count(*) FROM learning_progress)::int p")).rows[0];
 
 it("assesses valid webm, ogg and wav audio with no-store and no owner leak, storing nothing", async () => {
   const a = await account(), other = await account(), stub = new Stub(), deps = makeDeps(stub);
