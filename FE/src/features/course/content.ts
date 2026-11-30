@@ -1,5 +1,6 @@
 import type { CourseContent } from "./model";
 import { englishPhases, englishStages } from "./path";
+import { grammarItems, grammarLessons } from "@/features/grammar/points";
 
 /**
  * The shipped English course. Content features append their units, lessons, stimuli and items here (or in modules
@@ -10,7 +11,7 @@ export const englishCourse: CourseContent = {
   phases: [...englishPhases],
   stages: [...englishStages],
   units: [],
-  lessons: [],
+  lessons: [...grammarLessons],
   stimuli: [],
-  items: [],
+  items: [...grammarItems],
 };

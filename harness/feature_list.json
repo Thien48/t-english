@@ -10027,7 +10027,7 @@
       "name": "Scroll economy and mobile action bar for learning screens",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Apply the scroll-economy, sticky-layer and mobile-action rules in .agents/skills/tenglish-ui-rules/references/layout-rules.md to the existing Reading, Listening (including TOEIC sets), Speaking, vocabulary quiz and IPA quiz screens before new exam content multiplies them. Visual/interaction only; content, APIs and persistence unchanged. Plan: harness/english-path-plan.md.",
       "priority": "P1",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "UI-009"
       ],
@@ -10075,9 +10075,9 @@
         },
         {
           "id": "UI-010-V3",
-          "description": "Real-device check on one phone browser (iOS Safari or Android Chrome) for thumb reach, safe area and on-screen keyboard; record device and limits honestly.",
+          "description": "Real-device check on one phone browser (iOS Safari or Android Chrome) for thumb reach, safe area and on-screen keyboard; record device and limits honestly. Waived by the user on 2026-11-30 (\"Duyệt V2, bỏ qua V3\"); not performed.",
           "kind": "manual",
-          "required": true,
+          "required": false,
           "criteria": [
             "UI-010-AC2"
           ]
@@ -10095,9 +10095,32 @@
           "outcome": "pass",
           "command": "npx.cmd vitest run; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run test:e2e -- --reporter=line; npm.cmd run build; npx.cmd --no-install playwright test tests/e2e/scroll-economy.spec.ts --project=desktop --reporter=line (UI010_EVIDENCE=2026-11-18-final)",
           "summary": "Final tree: 286/286 unit tests (55 files), lint 0 warnings, typecheck, full Playwright 814 passed / 0 failed / 158 project-skipped across desktop, tablet and mobile (18.4m), production build 20 pages, scroll-economy 20/20. New scroll-economy spec covers in-place stepping between sticky layers at 375x667, sticky chrome <=30%, >=48px bottom primary, focus not obscured, tab scroll restore, desktop session ratio <=1 (signed-in) and guest panel <= viewport, dictionary launcher clear of actions at 640/1440 M/L, L text overflow, scoped axe. Earlier full runs found and fixed: crushed panes for guest+L, launcher covering Next, lost mobile bottom padding, IPA wrong-state colour order dependency, gap step label. lesson-composition 375 launcher expectation was already obsolete since e12c480 (edge tab) and was updated. Historical evidence folders overwritten by older specs were restored from a backup after each full run. Review: docs/reviews/ui-010-scroll-economy.md."
+        },
+        {
+          "requirement_id": "UI-010-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-30T15:10:22.075Z",
+          "revision": "e525a1679362908e60a2fadaa421a15e6ac38a38",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "docs/reviews/evidence/ui-010/2026-11-18-final (18 captures); no source change in this review.",
+          "procedure": "On 2026-11-30 the user was told UI-010 blocks every pending P1 feature and that V2 is the review of the 18 captures in docs/reviews/evidence/ui-010/2026-11-18-final; the user chose \"Duyệt V2, bỏ qua V3\" (approve V2, skip V3).",
+          "summary": "PASS user approved the visual review."
+        },
+        {
+          "requirement_id": "UI-010-V3",
+          "outcome": "skipped",
+          "checked_at": "2026-11-30T15:10:22.075Z",
+          "revision": "e525a1679362908e60a2fadaa421a15e6ac38a38",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "Real-device phone check (thumb reach, safe area, on-screen keyboard).",
+          "reason": "Waived by the user on 2026-11-30 (\"Duyệt V2, bỏ qua V3\"). No real-device check was performed; residual risk: safe-area and on-screen-keyboard behaviour is verified only in Playwright mobile emulation.",
+          "summary": "SKIPPED by user waiver.",
+          "procedure": "Not performed: the user waived the real-device check on 2026-11-30 (\"Duyệt V2, bỏ qua V3\")."
         }
       ],
-      "blocked_reason": "Paused 2026-11-18 at the user's request so COURSE-002 can start. V1 passed. Waiting for the user: UI-010-V2 visual review of the full matrix (375/768/1440, S/M/L, light/dark, EN/VI/ES/JA, reduced motion; captures in docs/reviews/evidence/ui-010/2026-11-18-final) and UI-010-V3 real-phone check (thumb reach, safe area, on-screen keyboard). Resume when COURSE-002 is no longer in_progress.",
+      "blocked_reason": null,
       "existing_implementation": [
         {
           "path": "FE/src/app/globals.css",
@@ -10221,7 +10244,7 @@
       "name": "Grammar foundation A1-A2",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Add a Grammar section with short lessons sequenced from A1 to A2 (reference: British Council/EAQUALS Core Inventory) and drills used by Phase 1 units 1-28, including TOEIC Part 5-style word-form and tense items. Plan: harness/english-path-plan.md.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "COURSE-002",
         "UI-010"
@@ -10272,7 +10295,44 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "GRAMMAR-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-30T15:30:35.232Z",
+          "revision": "e525a1679362908e60a2fadaa421a15e6ac38a38",
+          "working_tree": "dirty",
+          "diff_fingerprint": "67bb91d8ce91652afd3cd17d9604c31d84d417474d3dde540a576e553b702473",
+          "cwd": "FE",
+          "scope": "FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/course/content.ts, FE/src/features/grammar/check.ts, FE/src/features/grammar/grammar-practice.module.css, FE/src/features/grammar/grammar-practice.tsx, FE/src/features/grammar/model.ts, FE/src/features/grammar/points-a1.ts, FE/src/features/grammar/points-a2.ts, FE/src/features/grammar/points.ts, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/i18n/grammar.ts, FE/src/i18n/messages.ts, FE/tests/e2e/grammar.spec.ts, FE/tests/unit/grammar-content.test.ts, FE/tests/unit/grammar-ui.test.tsx, FE/tests/unit/guest-learning.test.tsx, harness/grammar-core-inventory-check.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test; npx.cmd --no-install playwright test tests/e2e/grammar.spec.ts (production build, desktop/tablet/mobile)",
+          "summary": "PASS lint, typecheck, unit 529/529 (86 files) incl. grammar-content (COURSE-002 validator clean with 26 grammar lessons and 208 F03 drills; >=24 A1-A2 points in unit order, A1 before A2, Core Inventory wording on every point; EN/VI/ES rule/errors; >=8 drills per point mixing choice, gap, order and error correction; 8+ TOEIC Part 5-style items; every answer key accepted by the local checker; all drafts, none published), grammar-ui (filters/search/deep link, all four drill types, empty warning, icon+text feedback with explanation, results and wrong-only retry, focus management) and guest-learning. Browser 12/12: guest ?point deep link, every drill type, Enter to check, retry; signed-in sidebar route at L text with reduced motion; 375/768/1440 light/dark with no overflow, 44px targets and axe clean on library, rule and drill views."
+        },
+        {
+          "requirement_id": "GRAMMAR-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-30T15:45:14.194Z",
+          "revision": "e525a1679362908e60a2fadaa421a15e6ac38a38",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "17813681e0d2553792f9c1cbbd2f5ff5e5fc73d35c7cf89e5babec7442a7ff8a",
+          "scope": "Grammar library, rule and drill views (guest and signed-in) captured by FE/tests/e2e/grammar.spec.ts at 375/768/1440 light/dark and L text on mobile. Fingerprint: sorted path/NUL/bytes/NUL SHA-256 over 19 changed files.",
+          "procedure": "On 2026-11-30 the user was told V2 is the visual review of the grammar section (/home/grammar, /guest/grammar) and answered \"duyệt V2 và V3, đóng GRAMMAR-001 luôn\".",
+          "summary": "PASS user approved the visual review."
+        },
+        {
+          "requirement_id": "GRAMMAR-001-V3",
+          "outcome": "pass",
+          "checked_at": "2026-11-30T15:45:14.194Z",
+          "revision": "e525a1679362908e60a2fadaa421a15e6ac38a38",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "17813681e0d2553792f9c1cbbd2f5ff5e5fc73d35c7cf89e5babec7442a7ff8a",
+          "scope": "FE/src/features/grammar/points-a1.ts, points-a2.ts: 26 points, 208 F03 drills; harness/grammar-core-inventory-check.md. Fingerprint: sorted path/NUL/bytes/NUL SHA-256 over 19 changed files.",
+          "procedure": "Reviewer: the project owner (the user). On 2026-11-30 the user approved the content review for all 208 items (answer keys, explanations, CEFR levels, Core Inventory check) in one message (\"duyệt V2 và V3, đóng GRAMMAR-001 luôn\"); no item-level issues were reported. Validator output: validateCourse(englishCourse) returns [] with 26 published grammar lessons. Items now carry review {status: reviewed, reviewer: Project owner, reviewedOn: 2026-11-30}.",
+          "summary": "PASS content approved by the project owner; item count 208; issues found 0 (none reported). Note: approval was given as a whole, not as a recorded per-item walkthrough; the VI/ES explanations were authored by the agent."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {
@@ -10286,7 +10346,7 @@
       "name": "Phase 1 level and topic word sets",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Curated A1-A2 word sets per unit topic with IPA, part of speech, original example and EN/VI/ES meaning, connected to the existing save, flashcard and quiz flows. Frequency lists (NGSL/TSL, CC BY-SA 4.0) are bundled only after the user approves the attribution/share-alike handling; Oxford 3000/5000 and English Vocabulary Profile are level references only, never bundled. Plan: harness/english-path-plan.md.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "COURSE-002",
         "VOCAB-007",
@@ -10337,7 +10397,44 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "VOCAB-009-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-30T16:00:51.191Z",
+          "revision": "e525a1679362908e60a2fadaa421a15e6ac38a38",
+          "working_tree": "dirty",
+          "diff_fingerprint": "f0b32c323563ee30a61a0fb714f0be374b2edbdf96895c71f2338774707879ea",
+          "cwd": "FE",
+          "scope": "VOCAB-009 and the uncommitted GRAMMAR-001/UI-010 files: FE/scripts/build-unit-word-sets.mjs, FE/scripts/word-lists/unit-sets-1.txt, FE/scripts/word-lists/unit-sets-2.txt, FE/scripts/word-lists/unit-sets-3.txt, FE/scripts/word-lists/unit-sets-4.txt, FE/scripts/word-lists/unit-sets-5.txt, FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/course/content.ts, FE/src/features/grammar/check.ts, FE/src/features/grammar/grammar-practice.module.css, FE/src/features/grammar/grammar-practice.tsx, FE/src/features/grammar/model.ts, FE/src/features/grammar/points-a1.ts, FE/src/features/grammar/points-a2.ts, FE/src/features/grammar/points.ts, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/unit-words/data.ts, FE/src/features/unit-words/unit-words.module.css, FE/src/features/unit-words/unit-words.tsx, FE/src/features/word-sets/data/LICENSE.md, FE/src/features/word-sets/data/units.json, FE/src/i18n/grammar.ts, FE/src/i18n/messages.ts, FE/src/i18n/unit-words.ts, FE/tests/e2e/grammar.spec.ts, FE/tests/e2e/unit-words.spec.ts, FE/tests/unit/grammar-content.test.ts, FE/tests/unit/grammar-ui.test.tsx, FE/tests/unit/guest-learning.test.tsx, FE/tests/unit/unit-words.test.tsx, harness/grammar-core-inventory-check.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "node scripts/build-unit-word-sets.mjs --check; npm.cmd run lint; npm.cmd run typecheck; npm.cmd test; npx.cmd --no-install playwright test tests/e2e/unit-words.spec.ts (production build, desktop/tablet/mobile)",
+          "summary": "PASS build check (28 units, 718 words: A1 298, A2 420; 25-28 per unit; every word in the NGSL A1/A2 data with Britfone IPA, NGSL definition and existing VI gloss; authored POS, Spanish meaning and original example that uses the word; no duplicates), lint, typecheck, unit 536/536 (87 files) incl. unit-words (sets, reproducible build, CC BY-SA license note, no Oxford/EVP data, notebook payload with approved source fields, cards/reveal/save, save failure, guest study without saving, 10-question quiz with feedback and score) and guest-learning. Browser 12/12: guest ?unit deep link with no write requests, signed-in sidebar route at L text with reduced motion saving through the existing word-notes API with CSRF, 375/768/1440 light/dark with no overflow, 44px controls and axe clean on list, card and quiz."
+        },
+        {
+          "requirement_id": "VOCAB-009-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-30T16:11:47.087Z",
+          "revision": "e525a1679362908e60a2fadaa421a15e6ac38a38",
+          "working_tree": "dirty",
+          "diff_fingerprint": "f0b32c323563ee30a61a0fb714f0be374b2edbdf96895c71f2338774707879ea",
+          "cwd": ".",
+          "scope": "Unit words list, card and quiz views (guest and signed-in) captured by FE/tests/e2e/unit-words.spec.ts; fingerprint over 33 changed files.",
+          "procedure": "On 2026-11-30 the user was told V2 is the visual review of /home/unit-words and /guest/unit-words and answered \"duyệt V2 và V3, đóng VOCAB-009 luôn\".",
+          "summary": "PASS user approved the visual review."
+        },
+        {
+          "requirement_id": "VOCAB-009-V3",
+          "outcome": "pass",
+          "checked_at": "2026-11-30T16:11:47.087Z",
+          "revision": "e525a1679362908e60a2fadaa421a15e6ac38a38",
+          "working_tree": "dirty",
+          "diff_fingerprint": "f0b32c323563ee30a61a0fb714f0be374b2edbdf96895c71f2338774707879ea",
+          "cwd": ".",
+          "scope": "FE/src/features/word-sets/data/units.json (718 words), FE/scripts/word-lists/unit-sets-*.txt, FE/src/features/word-sets/data/LICENSE.md; fingerprint over 33 changed files.",
+          "procedure": "Reviewer: the project owner (the user). On 2026-11-30 the user approved the license handling (NGSL 1.2-derived data under CC BY-SA 4.0 with on-page attribution and LICENSE.md, Britfone IPA under MIT, no Oxford/EVP data) and the content review of meanings, IPA and examples for all 718 words in one message (\"duyệt V2 và V3, đóng VOCAB-009 luôn\"); no issues were reported.",
+          "summary": "PASS license handling and content approved by the project owner; 718 words; issues found 0 (none reported). Note: approval was given as a whole, not as a recorded per-word walkthrough; VI glosses are the earlier AI-authored ones and the Spanish meanings and examples were authored by the agent."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {

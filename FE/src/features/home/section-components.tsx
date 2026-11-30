@@ -24,6 +24,8 @@ export const SpeakingLab = dynamic(() => import("@/features/speaking/speaking-la
 export const Teleprompter = dynamic(() => import("@/features/teleprompter/components/teleprompter").then(m => m.Teleprompter), { loading: SectionLoading });
 export const ListeningPractice = dynamic(() => import("@/features/listening/components/listening-practice").then(m => m.ListeningPractice), { loading: SectionLoading });
 export const ReadingPractice = dynamic(() => import("@/features/reading/components/reading-practice").then(m => m.ReadingPractice), { loading: SectionLoading });
+export const GrammarPractice = dynamic(() => import("@/features/grammar/grammar-practice").then(m => m.GrammarPractice), { loading: SectionLoading });
+export const UnitWords = dynamic(() => import("@/features/unit-words/unit-words").then(m => m.UnitWords), { loading: SectionLoading });
 export const WritingPractice = dynamic(() => import("@/features/writing/writing-practice").then(m => m.WritingPractice), { loading: SectionLoading });
 export const IpaLab = dynamic(() => import("@/features/ipa/components/ipa-lab").then(m => m.IpaLab), { loading: SectionLoading });
 export const ProfileForm = dynamic(() => import("@/features/account/components/profile-form").then(m => m.ProfileForm), { loading: SectionLoading });

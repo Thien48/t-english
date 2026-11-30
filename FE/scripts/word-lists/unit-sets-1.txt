@@ -1,0 +1,386 @@
+# VOCAB-009 unit word sets, units 1–14 (A0→A1/A2). Authored for this project.
+# Header: ## <unit> | <cefr> | <title en> | <title vi> | <title es>
+# Line:   word | part of speech | Spanish meaning | original example sentence (must contain the word or a form of it)
+# IPA, the Vietnamese gloss and the English definition come from the NGSL-derived word-set data (see data/LICENSE.md).
+
+## 1 | A1 | People and introductions | Con người và giới thiệu | Personas y presentaciones
+name | noun | nombre | My name is Lan.
+people | noun | gente, personas | Many people live in this city.
+man | noun | hombre | The man at the door is my teacher.
+woman | noun | mujer | That woman works in a bank.
+boy | noun | chico, niño | The boy is ten years old.
+girl | noun | chica, niña | The girl next to me is from Hue.
+friend | noun | amigo | This is my friend Nam.
+person | noun | persona | She is a very kind person.
+child | noun | niño, niña | Each child has a book.
+baby | noun | bebé | The baby is sleeping.
+adult | noun | adulto | The ticket is for one adult.
+young | adjective | joven | My teacher is young.
+old | adjective | viejo; mayor | How old are you?
+live | verb | vivir | I live in Da Nang.
+meet | verb | conocer; quedar con | Nice to meet you.
+country | noun | país | Vietnam is a beautiful country.
+city | noun | ciudad | Hanoi is a big city.
+language | noun | idioma | English is an international language.
+speak | verb | hablar | Do you speak English?
+say | verb | decir | How do you say this word?
+yes | adverb | sí | Yes, I am a student.
+thank | verb | agradecer | Thank you for your help.
+please | adverb | por favor | Please sit down.
+welcome | adjective | bienvenido | You are welcome here.
+everyone | pronoun | todos | Hello, everyone!
+
+## 2 | A1 | Family | Gia đình | La familia
+family | noun | familia | I have a small family.
+mother | noun | madre | My mother is a nurse.
+father | noun | padre | My father cooks dinner.
+parent | noun | padre o madre | Both parents work in the city.
+brother | noun | hermano | My brother is older than me.
+sister | noun | hermana | My sister is a student.
+son | noun | hijo | They have one son.
+daughter | noun | hija | Their daughter is five.
+husband | noun | marido | Her husband is a doctor.
+wife | noun | esposa | His wife speaks French.
+kid | noun | niño, crío | The kids are playing outside.
+couple | noun | pareja | The couple live near the park.
+relative | noun | pariente | We visit our relatives at Tet.
+marry | verb | casarse con | They want to marry next year.
+member | noun | miembro | There are four members in my family.
+love | verb | querer, amar | I love my grandparents.
+together | adverb | juntos | We eat dinner together.
+home | noun | casa, hogar | I am at home now.
+house | noun | casa | Our house has two floors.
+dog | noun | perro | We have a small dog.
+myself | pronoun | yo mismo | I made this cake myself.
+own | adjective | propio | I have my own room.
+both | determiner | ambos | Both my sisters are tall.
+happy | adjective | feliz | My parents look happy.
+face | noun | cara | The baby has a round face.
+
+## 3 | A1 | Daily routine | Sinh hoạt hằng ngày | La rutina diaria
+day | noun | día | I study every day.
+morning | noun | mañana | I drink tea in the morning.
+night | noun | noche | I go to bed at eleven at night.
+evening | noun | tarde, noche | We watch TV in the evening.
+afternoon | noun | tarde | I have a class this afternoon.
+sleep | verb | dormir | I sleep for seven hours.
+eat | verb | comer | We eat rice every day.
+drink | verb | beber | She drinks coffee after lunch.
+work | verb | trabajar | My mother works at a hospital.
+go | verb | ir | I go to school by bus.
+come | verb | venir | Come home early, please.
+leave | verb | salir de; irse | I leave the house at seven.
+start | verb | empezar | Class starts at eight.
+finish | verb | terminar | I finish work at five.
+usually | adverb | normalmente | I usually walk to work.
+always | adverb | siempre | She always gets up early.
+often | adverb | a menudo | We often eat out on Sundays.
+sometimes | adverb | a veces | I sometimes cook for my family.
+never | adverb | nunca | He never drinks coffee.
+early | adverb | temprano | I get up early.
+late | adjective | tarde; con retraso | Sorry, I am late.
+daily | adjective | diario | Exercise is part of my daily life.
+clean | verb | limpiar | I clean my room on Saturday.
+cook | verb | cocinar | My father cooks very well.
+bed | noun | cama | The cat is on my bed.
+
+## 4 | A1 | Home and things | Nhà cửa và đồ vật | La casa y los objetos
+room | noun | habitación | My room is small but bright.
+door | noun | puerta | Please close the door.
+window | noun | ventana | Open the window, please.
+wall | noun | pared | There is a clock on the wall.
+floor | noun | suelo; planta | The bag is on the floor.
+table | noun | mesa | The keys are on the table.
+chair | noun | silla | There are four chairs in the kitchen.
+box | noun | caja | Put the books in the box.
+key | noun | llave | I can't find my key.
+clock | noun | reloj | The clock in the hall is slow.
+television | noun | televisión | There is a television in the living room.
+garden | noun | jardín | There are flowers in the garden.
+glass | noun | vaso; cristal | Can I have a glass of water?
+card | noun | tarjeta | I wrote a card for my friend.
+picture | noun | imagen, cuadro | There is a picture above the bed.
+light | noun | luz | Turn on the light, please.
+thing | noun | cosa | What is that thing on the table?
+place | noun | lugar | This is a nice place to live.
+inside | adverb | dentro | It's cold. Let's go inside.
+near | preposition | cerca de | My house is near the station.
+behind | preposition | detrás de | The bike is behind the house.
+under | preposition | debajo de | The cat is under the chair.
+between | preposition | entre | The bank is between the shop and the café.
+here | adverb | aquí | Your phone is here.
+there | adverb | allí | There is a park near my home.
+
+## 5 | A1 | Abilities and free time | Khả năng và thời gian rảnh | Habilidades y tiempo libre
+can | verb | poder, saber | I can swim.
+play | verb | jugar; tocar | We play football on Sundays.
+sing | verb | cantar | She can sing very well.
+dance | verb | bailar | They dance at every party.
+draw | verb | dibujar | My son draws animals.
+paint | verb | pintar | I paint pictures in my free time.
+run | verb | correr | He runs in the park every morning.
+ride | verb | montar | Can you ride a bike?
+fly | verb | volar | Birds can fly.
+drive | verb | conducir | My mother can drive a car.
+music | noun | música | I listen to music on the bus.
+song | noun | canción | This is my favorite song.
+sport | noun | deporte | Football is a popular sport.
+game | noun | juego; partido | Let's play a game.
+film | noun | película | We watched a film last night.
+fun | noun | diversión | The party was a lot of fun.
+enjoy | verb | disfrutar | I enjoy reading books.
+able | adjective | capaz | She is able to speak three languages.
+skill | noun | habilidad | Cooking is a useful skill.
+practice | noun | práctica | Practice helps you improve.
+learn | verb | aprender | I want to learn the guitar.
+easy | adjective | fácil | This game is easy.
+hard | adjective | difícil | Swimming is hard for me.
+well | adverb | bien | You speak English well.
+player | noun | jugador | He is a good tennis player.
+
+## 6 | A1 | Jobs and things around us | Nghề nghiệp và đồ vật quanh ta | Trabajos y cosas que nos rodean
+job | noun | trabajo, empleo | What is your job?
+teacher | noun | profesor | Her teacher is very kind.
+student | noun | estudiante | I am a student at a university.
+doctor | noun | médico | The doctor works at the hospital.
+driver | noun | conductor | The bus driver is friendly.
+worker | noun | trabajador | The factory has 200 workers.
+manager | noun | gerente | The manager is in a meeting.
+officer | noun | agente; funcionario | A police officer helped us.
+artist | noun | artista | My uncle is an artist.
+writer | noun | escritor | She is a famous writer.
+office | noun | oficina | Her office is on the fifth floor.
+school | noun | escuela | My school is near my house.
+hospital | noun | hospital | My aunt is a nurse at the hospital.
+farm | noun | granja | They grow rice on their farm.
+shop | noun | tienda | The shop opens at nine.
+book | noun | libro | I have an English book.
+phone | noun | teléfono | My phone is in my bag.
+computer | noun | ordenador | I use a computer at work.
+car | noun | coche | Their car is red.
+bus | noun | autobús | I take the bus to work.
+dress | noun | vestido | She is wearing a blue dress.
+paper | noun | papel | Write your name on the paper.
+machine | noun | máquina | The coffee machine is broken.
+equipment | noun | equipo, material | The office has new equipment.
+staff | noun | personal, plantilla | The hotel staff are very helpful.
+
+## 7 | A1 | In town | Trong thành phố | En la ciudad
+town | noun | pueblo, ciudad | I grew up in a small town.
+street | noun | calle | The café is on this street.
+road | noun | carretera; calle | Be careful when you cross the road.
+park | noun | parque | Children play in the park.
+bank | noun | banco | The bank closes at four.
+station | noun | estación | The station is near the river.
+hotel | noun | hotel | Our hotel is next to the beach.
+restaurant | noun | restaurante | This restaurant serves good noodles.
+library | noun | biblioteca | I study in the library.
+church | noun | iglesia | There is an old church in the village.
+village | noun | pueblo, aldea | My grandparents live in a village.
+store | noun | tienda | The store sells fresh fruit.
+club | noun | club | He joined a football club.
+corner | noun | esquina | The shop is on the corner.
+area | noun | zona | This area is quiet at night.
+site | noun | sitio, lugar | This is the site of the new school.
+local | adjective | local | We buy vegetables at the local market.
+market | noun | mercado | The market is busy in the morning.
+public | adjective | público | Is there a public toilet here?
+outside | adverb | fuera | Let's eat outside today.
+across | preposition | al otro lado de | The bank is across the street.
+along | preposition | a lo largo de | Walk along the river.
+around | preposition | alrededor de | There are shops around the station.
+community | noun | comunidad | Our community has a new library.
+spot | noun | lugar, sitio | This is a nice spot for a photo.
+
+## 8 | A1 | Time, days and months | Thời gian, ngày và tháng | El tiempo, los días y los meses
+time | noun | tiempo; hora | What time is it?
+hour | noun | hora | The film is two hours long.
+minute | noun | minuto | Wait a minute, please.
+week | noun | semana | I go swimming twice a week.
+month | noun | mes | My birthday is next month.
+year | noun | año | We moved here last year.
+today | adverb | hoy | Today is Monday.
+tomorrow | adverb | mañana | See you tomorrow.
+yesterday | adverb | ayer | I was at home yesterday.
+weekend | noun | fin de semana | What do you do at the weekend?
+date | noun | fecha | What is the date today?
+now | adverb | ahora | I am busy now.
+soon | adverb | pronto | The bus will come soon.
+before | preposition | antes de | Wash your hands before dinner.
+after | preposition | después de | We go out after class.
+during | preposition | durante | Don't talk during the test.
+until | preposition | hasta | The shop is open until ten.
+ago | adverb | hace | I came here two years ago.
+once | adverb | una vez | I visit my aunt once a month.
+moment | noun | momento | Please wait a moment.
+season | noun | estación | Summer is my favorite season.
+summer | noun | verano | It is very hot in summer.
+century | noun | siglo | The temple is from the 15th century.
+holiday | noun | vacaciones; día festivo | Tet is a long holiday.
+first | adjective | primero | January is the first month of the year.
+last | adjective | último; pasado | I saw her last week.
+next | adjective | próximo, siguiente | The next train is at six.
+
+## 9 | A1 | Weather and clothes | Thời tiết và quần áo | El clima y la ropa
+weather | noun | tiempo (clima) | The weather is nice today.
+hot | adjective | caluroso, caliente | It is very hot in July.
+cold | adjective | frío | Take a coat. It's cold outside.
+warm | adjective | templado, cálido | The water is warm.
+cool | adjective | fresco | Da Lat is cool all year.
+dry | adjective | seco | The dry season starts in November.
+wind | noun | viento | The wind is very strong today.
+air | noun | aire | The air in the mountains is clean.
+heat | noun | calor | I can't sleep in this heat.
+dark | adjective | oscuro | It gets dark at six.
+clothes | noun | ropa | I need new clothes for work.
+wear | verb | llevar puesto | She wears glasses.
+change | verb | cambiar | The weather changes quickly here.
+black | adjective | negro | He has a black jacket.
+white | adjective | blanco | The walls are white.
+red | adjective | rojo | Her dress is red.
+blue | adjective | azul | The sky is blue today.
+green | adjective | verde | The trees are green in spring.
+color | noun | color | What color is your bag?
+nature | noun | naturaleza | I love nature and quiet places.
+sea | noun | mar | The sea is calm today.
+river | noun | río | We walked along the river.
+tree | noun | árbol | There is a big tree in front of our house.
+fire | noun | fuego | Don't play with fire.
+star | noun | estrella | You can see many stars tonight.
+
+## 10 | A1 | Food and drink | Đồ ăn và thức uống | Comida y bebida
+food | noun | comida | Vietnamese food is delicious.
+amount | noun | cantidad | Add a small amount of salt.
+water | noun | agua | Drink more water when it is hot.
+dinner | noun | cena | Dinner is ready.
+fish | noun | pescado; pez | We have fish for lunch.
+order | verb | pedir | Can I order now?
+pay | verb | pagar | Can I pay by card?
+bill | noun | cuenta, factura | Can we have the bill, please?
+price | noun | precio | The price is on the menu.
+cheap | adjective | barato | This restaurant is cheap.
+expensive | adjective | caro | Coffee here is expensive.
+some | determiner | algo de, unos | I'd like some rice, please.
+any | determiner | algún, nada de | Is there any milk?
+much | determiner | mucho | We don't have much time.
+many | determiner | muchos | How many eggs do you need?
+lot | noun | montón | I eat a lot of fruit.
+more | determiner | más | Can I have more tea?
+enough | determiner | suficiente | There is enough food for everyone.
+piece | noun | trozo, pieza | Would you like a piece of cake?
+half | noun | mitad | I ate half of the pizza.
+full | adjective | lleno | I'm full, thank you.
+plant | noun | planta | We grow plants on the balcony.
+animal | noun | animal | Cows are farm animals.
+feed | verb | alimentar, dar de comer | I feed the cat every morning.
+mix | verb | mezclar | Mix the eggs and the sugar.
+nice | adjective | bonito; rico | This soup is really nice.
+
+## 11 | A1 | Likes and dislikes | Thích và không thích | Gustos
+like | verb | gustar | I like green tea.
+want | verb | querer | I want a new phone.
+need | verb | necesitar | We need more chairs.
+prefer | verb | preferir | I prefer tea to coffee.
+favorite | adjective | favorito | Blue is my favorite color.
+popular | adjective | popular | This café is popular with students.
+interest | noun | interés | I have an interest in art.
+movie | noun | película | Let's watch a movie tonight.
+dream | noun | sueño | My dream is to visit Japan.
+famous | adjective | famoso | He is a famous singer.
+beautiful | adjective | bonito, hermoso | Ha Long Bay is beautiful.
+wonderful | adjective | maravilloso | We had a wonderful day.
+perfect | adjective | perfecto | The weather is perfect for a picnic.
+excellent | adjective | excelente | Your English is excellent.
+great | adjective | genial | That's a great idea.
+good | adjective | bueno | This is a good book.
+bad | adjective | malo | The film was bad.
+fine | adjective | bien; bueno | I'm fine, thanks.
+okay | adjective | bien, vale | Is it okay if I sit here?
+mind | verb | importar | Do you mind if I open the window?
+listen | verb | escuchar | I listen to the radio in the car.
+watch | verb | mirar, ver | We watch football on TV.
+read | verb | leer | She reads before bed.
+art | noun | arte | She studies art at college.
+photograph | noun | fotografía | This photograph is from 1990.
+
+## 12 | A1 | Directions and transport | Chỉ đường và phương tiện | Direcciones y transporte
+way | noun | camino | Is this the way to the station?
+turn | verb | girar | Turn left at the bank.
+right | adjective | derecho; correcto | The hotel is on the right.
+straight | adverb | recto | Go straight for 200 metres.
+cross | verb | cruzar | Cross the road at the lights.
+stop | verb | parar | The bus stops here.
+walk | verb | caminar | I walk to school.
+travel | verb | viajar | We travel by train.
+arrive | verb | llegar | The plane arrives at nine.
+taxi | noun | taxi | Let's take a taxi.
+ship | noun | barco | The ship leaves at noon.
+trip | noun | viaje | Our trip to Hue was great.
+direction | noun | dirección | Which direction is the beach?
+far | adjective | lejos | Is the airport far from here?
+distance | noun | distancia | The distance is about five kilometres.
+mile | noun | milla | The farm is two miles away.
+ahead | adverb | adelante | The station is just ahead.
+through | preposition | a través de | The train goes through a tunnel.
+toward | preposition | hacia | Walk toward the bridge.
+into | preposition | en, dentro de | Get into the car.
+out | adverb | fuera | Let's go out tonight.
+up | adverb | arriba | Go up the stairs.
+down | adverb | abajo | Sit down, please.
+south | noun | sur | Can Tho is in the south of Vietnam.
+address | noun | dirección | What is your address?
+seat | noun | asiento | Is this seat free?
+
+## 13 | A1 | Last weekend | Cuối tuần trước | El fin de semana pasado
+visit | verb | visitar | We visited our grandparents.
+stay | verb | quedarse | We stayed at home on Sunday.
+spend | verb | pasar (tiempo); gastar | I spent the weekend with my family.
+party | noun | fiesta | There was a party at Minh's house.
+again | adverb | otra vez | Let's meet again next week.
+already | adverb | ya | I have already eaten.
+ever | adverb | alguna vez | Have you ever been to Sa Pa?
+past | noun | pasado | Don't think about the past.
+recently | adverb | recientemente | I recently started a new job.
+finally | adverb | por fin | We finally found the hotel.
+suddenly | adverb | de repente | Suddenly it started to rain.
+happen | verb | pasar, ocurrir | What happened yesterday?
+lose | verb | perder | I lost my wallet on the bus.
+find | verb | encontrar | Did you find your keys?
+forget | verb | olvidar | I forgot my umbrella.
+remember | verb | recordar | Do you remember her name?
+tell | verb | contar, decir | Tell me about your trip.
+story | noun | historia | He told us a funny story.
+surprise | noun | sorpresa | The party was a big surprise.
+laugh | verb | reírse | We laughed all evening.
+smile | verb | sonreír | The baby smiled at me.
+tour | noun | visita, recorrido | We took a tour of the old town.
+camp | verb | acampar | We camped near the lake.
+event | noun | evento | The event was in the town hall.
+news | noun | noticias | Did you hear the news about Lan?
+
+## 14 | A2 | Travel and holidays | Du lịch và kỳ nghỉ | Viajes y vacaciones
+world | noun | mundo | I want to travel around the world.
+foreign | adjective | extranjero | She speaks two foreign languages.
+international | adjective | internacional | This is an international airport.
+view | noun | vista | The view from the hotel is amazing.
+return | verb | volver | We return home on Friday.
+reach | verb | llegar a | We reached the top at noon.
+bring | verb | traer | Bring a jacket. It's cold at night.
+carry | verb | llevar | I can carry your bag.
+guide | noun | guía | Our guide spoke good English.
+culture | noun | cultura | I love learning about other cultures.
+traditional | adjective | tradicional | We tried some traditional food.
+modern | adjective | moderno | The airport is very modern.
+image | noun | imagen | The image on the screen is too small.
+scene | noun | escena; paisaje | The mountain scene was beautiful.
+region | noun | región | This region is famous for coffee.
+ground | noun | suelo | The ground was wet after the rain.
+rock | noun | roca | We sat on a big rock.
+wave | noun | ola | The waves are high today.
+land | noun | tierra | The plane will land in ten minutes.
+apart | adverb | separado | The two villages are 5 km apart.
+beyond | preposition | más allá de | There is a lake beyond the hills.
+throughout | preposition | por todo | It rained throughout our trip.
+upon | preposition | sobre, al | Upon arrival, call the hotel.
+edge | noun | borde | Our hotel is at the edge of the forest.
+space | noun | espacio | Is there space in the car for one more bag?

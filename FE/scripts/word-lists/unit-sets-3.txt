@@ -1,0 +1,114 @@
+# VOCAB-009 unit word sets, units 20–28 (A2→B1 bridge). Same format as unit-sets-1.txt.
+
+## 20 | A2 | Phones, messages and technology | Điện thoại, tin nhắn và công nghệ | Teléfonos, mensajes y tecnología
+call | verb | llamar | Call me when you arrive.
+send | verb | enviar | I sent you a message.
+message | noun | mensaje | Did you get my message?
+email | noun | correo electrónico | I will reply to your email today.
+reply | verb | responder | Please reply before Friday.
+receive | verb | recibir | I received a letter from my bank.
+share | verb | compartir | Can you share the photo with me?
+contact | verb | contactar | Contact us if you have a question.
+telephone | noun | teléfono | The telephone is ringing.
+screen | noun | pantalla | My phone screen is broken.
+video | noun | vídeo | We watched a funny video.
+radio | noun | radio | I listen to the radio in the morning.
+software | noun | software, programa | You need new software for this.
+technology | noun | tecnología | Technology changes very fast.
+network | noun | red | The network is down this morning.
+link | noun | enlace | Click the link in the email.
+page | noun | página | Open the book at page 20.
+file | noun | archivo | Save the file before you close it.
+search | verb | buscar | Search for the hotel on the map.
+print | verb | imprimir | Can you print this page for me?
+copy | noun | copia | Keep a copy of your passport.
+post | verb | publicar | She posted a photo of her dog.
+access | noun | acceso | We have internet access in every room.
+user | noun | usuario | The app has two million users.
+record | verb | grabar | I recorded the lesson on my phone.
+talk | verb | hablar | We talked for an hour.
+
+## 21 | A2 | Work and rules | Công việc và quy định | El trabajo y las normas
+company | noun | empresa | She works for a big company.
+business | noun | negocio | My uncle has a small business.
+employee | noun | empleado | The company has fifty employees.
+department | noun | departamento | He works in the sales department.
+director | noun | director | The director will visit our office.
+leader | noun | líder | She is a good team leader.
+team | noun | equipo | Our team works well together.
+career | noun | carrera profesional | He wants a career in banking.
+interview | noun | entrevista | I have a job interview on Monday.
+earn | verb | ganar (dinero) | She earns a good salary.
+task | noun | tarea | My first task is to answer emails.
+rule | noun | norma, regla | The rules are on the wall.
+law | noun | ley | It is against the law to drive without a licence.
+allow | verb | permitir | You are not allowed to smoke here.
+require | verb | requerir | The job requires good English.
+must | verb | deber | You must wear a uniform at work.
+should | verb | deber (consejo) | You should arrive ten minutes early.
+necessary | adjective | necesario | Is it necessary to book a table?
+responsible | adjective | responsable | Who is responsible for this project?
+responsibility | noun | responsabilidad | Safety is everyone's responsibility.
+professional | adjective | profesional | He gave a very professional answer.
+perform | verb | realizar; actuar | She performs well under pressure.
+manage | verb | gestionar, dirigir | She manages a team of ten people.
+organize | verb | organizar | Who will organize the meeting?
+document | noun | documento | Please sign this document.
+application | noun | solicitud | I sent my job application yesterday.
+conference | noun | conferencia | The conference is in Da Nang this year.
+
+## 22 | A2 | Problems and advice | Vấn đề và lời khuyên | Problemas y consejos
+problem | noun | problema | We have a small problem with the car.
+advice | noun | consejo | Can you give me some advice?
+suggest | verb | sugerir | I suggest a short walk after lunch.
+recommend | verb | recomendar | I recommend this restaurant.
+help | verb | ayudar | Can you help me with my homework?
+solution | noun | solución | We need a quick solution.
+mistake | noun | error | I made a mistake in my email.
+fix | verb | arreglar | Can you fix my bike?
+wrong | adjective | equivocado, incorrecto | Sorry, I have the wrong number.
+correct | adjective | correcto | Is this the correct answer?
+check | verb | comprobar | Check your work before you send it.
+avoid | verb | evitar | Avoid the main road at rush hour.
+warn | verb | advertir | I warned him about the dog.
+prevent | verb | prevenir, impedir | Washing your hands prevents illness.
+protect | verb | proteger | Sunglasses protect your eyes.
+improve | verb | mejorar | I want to improve my English.
+try | verb | intentar | Try to sleep more.
+important | adjective | importante | It is important to drink water.
+useful | adjective | útil | This app is very useful.
+effective | adjective | eficaz | This medicine is very effective.
+simple | adjective | sencillo | The answer is simple.
+difficult | adjective | difícil | This question is difficult.
+difficulty | noun | dificultad | She had difficulty finding a job.
+matter | verb | importar | It doesn't matter if you are late.
+handle | verb | manejar, gestionar | He handles problems calmly.
+
+## 23 | A2 | News and the world | Tin tức và thế giới | Las noticias y el mundo
+report | noun | informe; reportaje | Did you read the report on the flood?
+government | noun | gobierno | The government built a new bridge.
+police | noun | policía | Call the police!
+crime | noun | delito | Crime is falling in our city.
+election | noun | elecciones | The election is next month.
+vote | verb | votar | Who did you vote for?
+war | noun | guerra | The war ended in 1975.
+peace | noun | paz | Everyone wants peace.
+nation | noun | nación | The whole nation watched the final.
+national | adjective | nacional | Today is a national holiday.
+society | noun | sociedad | Technology changes society.
+global | adjective | global | Climate change is a global problem.
+security | noun | seguridad | There is tight security at the airport.
+court | noun | tribunal | The case went to court.
+president | noun | presidente | The president gave a speech.
+official | adjective | oficial | English is an official language in Singapore.
+press | noun | prensa | The press asked many questions.
+newspaper | noun | periódico | My father reads the newspaper every morning.
+article | noun | artículo | I read an interesting article about sleep.
+announce | verb | anunciar | They announced the winner on TV.
+statement | noun | declaración | The company made a short statement.
+politics | noun | política | She is interested in politics.
+military | adjective | militar | He did military service.
+attack | noun | ataque | The attack happened at night.
+fight | verb | luchar, pelearse | The two boys were fighting.
+conflict | noun | conflicto | The conflict lasted for years.
+population | noun | población | The population of the city is growing.

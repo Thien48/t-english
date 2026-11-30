@@ -1,5 +1,19 @@
 # Progress
 
+## 2026-11-30 — VOCAB-009 completed
+
+- New /home/unit-words and /guest/unit-words section: word sets for path units 1–28 (718 words, A1 298, A2 420, 25–28 per unit) with cards (IPA, part of speech, original example, meaning reveal, listen), a 10-question meaning quiz (reuses createQuiz) and, when signed in, saving to the existing notebook through the word-notes API (no new persistence). Guests study without saving. `?unit=<n>` deep-links a unit.
+- Licensing: words are selected from the NGSL 1.2-derived A1/A2 data the user approved for bundling on 2026-11-20 (VOCAB-011); IPA from Britfone (MIT). units.json is CC BY-SA 4.0 and documented in word-sets/data/LICENSE.md; no Oxford or English Vocabulary Profile data. The notebook only accepts approved source hosts, so saved notes carry the NGSL name in the source title and the Creative Commons license link.
+- Sources: FE/scripts/word-lists/unit-sets-*.txt (authored POS, Spanish meaning, example), FE/scripts/build-unit-word-sets.mjs. VI glosses are the existing AI-authored word-set glosses.
+- PASS V1: build check, lint, typecheck, unit 536/536, unit-words e2e 12/12. The user approved V2 and V3 (license handling and content of the 718 words) as a whole: "duyệt V2 và V3, đóng VOCAB-009 luôn".
+
+## 2026-11-30 — UI-010 closed (V3 waived); GRAMMAR-001 completed
+
+- UI-010: the user approved V2 and waived the real-phone check V3 ("Duyệt V2, bỏ qua V3"). V3 is now optional with skipped evidence; residual risk: safe area and on-screen keyboard are only checked in emulation. This unblocks the P1 content features.
+- GRAMMAR-001 (in_progress): new /home/grammar and /guest/grammar section with 26 A1–A2 points (units 1–26), EN/VI/ES rules, examples, Vietnamese-learner errors and 208 original F03 drills (choice, gap, reorder, error correction; 9 TOEIC Part 5-style), checked locally and session-only. Drills are course items in englishCourse and pass the COURSE-002 validator. `?point=<id>` deep-links a point for COURSE-001.
+- Core Inventory check recorded in harness/grammar-core-inventory-check.md from the British Council/EAQUALS PDF (ISBN 978-086355-653-1). Passive (B1) and relative clauses (B2) moved out of A1–A2 scope; five missing A1–A2 items added.
+- PASS V1: lint, typecheck, unit 529/529, grammar e2e 12/12. The user approved V2 and V3 ("duyệt V2 và V3, đóng GRAMMAR-001 luôn") as a whole; the 208 drills are now reviewed (reviewer: project owner, 2026-11-30), the 26 lessons are published and the draft badge only shows for unreviewed points.
+
 ## 2026-11-30 — CONTENT-007 completed (exercise_attempts retired by V23); N5 all-words tab shipped
 
 - N5 vocabulary now opens on an "All words" tab that merges every category into one searchable list (c76579d, pushed). PASS --frontend: e2e 996/997; the one failure (shadowing level-filter sticky, mobile) passed 3/3 on rerun.
