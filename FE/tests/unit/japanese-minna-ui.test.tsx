@@ -10,7 +10,13 @@ import KanjiStrokeOrder from '@/features/japanese/kanji-stroke-order';
 it('filters vocabulary, reveals conjugations and masks meanings until revealed', async () => {
   const user = userEvent.setup();
   render(<LocaleProvider><JapaneseVocabulary /></LocaleProvider>);
-  expect(screen.getByRole('button', { name: /Danh từ/ })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('button', { name: /Tất cả từ/ })).toHaveAttribute('aria-pressed', 'true');
+  // The merged list searches every category at once and labels each row with its category.
+  await user.type(screen.getByRole('searchbox', { name: 'Tìm từ' }), 'viết');
+  const merged = screen.getByRole('heading', { name: '書きます' }).closest('article')!;
+  expect(within(merged).getByText('Động từ')).toBeVisible();
+  await user.clear(screen.getByRole('searchbox', { name: 'Tìm từ' }));
+  await user.click(screen.getByRole('button', { name: /^Danh từ/ }));
   expect(screen.queryByText(/Danh từ do T-English biên soạn/)).toBeNull();
   await user.click(screen.getByRole('button', { name: /Động từ/ }));
   expect(screen.getByText('138 / 138 từ')).toBeVisible();

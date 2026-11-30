@@ -16,19 +16,23 @@ type Entry = { category: 'noun'; item: Noun } | { category: 'verb'; item: Verb }
 
 /** UI-015: rows per page; long lists stay scannable and the pager replaces a 500-card wall. */
 export const VOCABULARY_PAGE_SIZE = 10;
+/** `all` merges every category into one searchable list; the other tabs narrow it. */
+type View = 'all' | Category;
 const categories: Category[] = ['noun', 'verb', 'adj', 'adv', 'phrase'];
-const entries: Record<Category, Entry[]> = {
+const views: View[] = ['all', ...categories];
+const byCategory: Record<Category, Entry[]> = {
   noun: nouns.map(item => ({ category: 'noun', item })),
   verb: verbs.map(item => ({ category: 'verb', item })),
   adj: adjectives.map(item => ({ category: 'adj', item })),
   adv: adverbs.map(item => ({ category: 'adv', item })),
   phrase: phrases.map(item => ({ category: 'phrase', item })),
 };
-const total = categories.reduce((sum, key) => sum + entries[key].length, 0);
+const entries: Record<View, Entry[]> = { all: categories.flatMap(key => byCategory[key]), ...byCategory };
+const total = entries.all.length;
 const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase();
 const searchText = (entry: Entry) => normalize(entry.category === 'phrase' ? `${entry.item.text} ${entry.item.meaning} ${entry.item.situation}` : `${entry.item.kana} ${entry.item.kanji} ${entry.item.meaning}`);
 
-function WordRow({ entry, index, t, speech, hideMeaning }: { entry: Entry; index: number; t: Copy; speech: Speech; hideMeaning: boolean }) {
+function WordRow({ entry, index, t, speech, hideMeaning, showCategory }: { entry: Entry; index: number; t: Copy; speech: Speech; hideMeaning: boolean; showCategory: boolean }) {
   const [open, setOpen] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const detailId = useId();
@@ -51,6 +55,7 @@ function WordRow({ entry, index, t, speech, hideMeaning }: { entry: Entry; index
         {masked && <button type="button" className={styles.reveal} onClick={() => setRevealed(true)}>{t.vocabulary.reveal}</button>}
       </div>
       <div className={styles.rowTags}>
+        {showCategory && <span className={styles.tag}>{t.vocabulary.categories[entry.category]}</span>}
         {entry.category === 'verb' && <span className={styles.tag}>{t.groups[entry.item.group]}</span>}
         {entry.category === 'adj' && <span className={styles.tag}>{t.adjKinds[entry.item.kind]}</span>}
         <span className={styles.tag}>{t.lesson(item.lesson)}</span>
@@ -73,7 +78,7 @@ export function JapaneseVocabulary() {
   const t = japaneseMinnaCopy[locale];
   const v = t.vocabulary;
   const speech = useJapaneseSpeech();
-  const [category, setCategory] = useState<Category>('noun');
+  const [category, setCategory] = useState<View>('all');
   const [sub, setSub] = useState('all');
   const [lesson, setLesson] = useState('all');
   const [query, setQuery] = useState('');
@@ -96,7 +101,7 @@ export function JapaneseVocabulary() {
   const filter = <T,>(set: (value: T) => void) => (value: T) => { set(value); setPage(0); };
   const indexOf = (entry: Entry) => entries[category].indexOf(entry);
   // Hiding meanings remounts the rows so every meaning starts covered again.
-  const rows = (items: Entry[]) => <ul className={styles.rows}>{items.map(entry => <WordRow key={`${indexOf(entry)}-${hideMeaning}`} entry={entry} index={indexOf(entry)} t={t} speech={speech} hideMeaning={hideMeaning} />)}</ul>;
+  const rows = (items: Entry[]) => <ul className={styles.rows}>{items.map(entry => <WordRow key={`${indexOf(entry)}-${hideMeaning}`} entry={entry} index={indexOf(entry)} t={t} speech={speech} hideMeaning={hideMeaning} showCategory={category === 'all'} />)}</ul>;
   const situations = category === 'phrase' ? [...new Set(shown.map(entry => (entry.item as Phrase).situation))] : [];
 
   return <section className={styles.page} aria-labelledby="minna-vocabulary-title">
@@ -107,7 +112,7 @@ export function JapaneseVocabulary() {
         {category !== 'noun' && <span className={styles.asideNote}>{t.reviewed}</span>}
       </>} />
     <div className={styles.segment} role="group" aria-label={v.category}>
-      {categories.map(key => <button key={key} type="button" className={styles.segmentButton} aria-pressed={category === key}
+      {views.map(key => <button key={key} type="button" className={styles.segmentButton} aria-pressed={category === key}
         onClick={() => { speech.stop(); setCategory(key); setSub('all'); setPage(0); setAll(false); }}>{v.categories[key]}<small>{entries[key].length}</small></button>)}
     </div>
     <div className={styles.workPanel}>

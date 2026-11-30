@@ -21,8 +21,9 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
     await page.goto('/guest/japanese-vocabulary');
     await expect(page.getByRole('heading', { level: 1, name: 'Từ vựng N5 theo nhóm' })).toBeVisible();
     await expect(page.locator('.learning-sidebar a[aria-current="page"]')).toHaveAttribute('href', '/guest/japanese-vocabulary');
-    // JPN-008: nouns are the first category; verbs keep the curated 138 words.
-    await expect(page.getByRole('button', { name: /Danh từ/ })).toHaveAttribute('aria-pressed', 'true');
+    // The merged "all words" list opens first; the category tabs narrow it.
+    await expect(page.getByRole('button', { name: /Tất cả từ/ })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: /^Danh từ/ }).click();
     // UI-015: rows are paged (10 per page) with a range label; verbs keep the curated 138 words.
     await expect(page.getByText('571 / 571 từ')).toBeVisible();
     await expect(page.locator('[data-minna-word]')).toHaveCount(10);
