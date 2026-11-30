@@ -11,17 +11,16 @@ import { ArrowLeft, ArrowRight, Headphones, Play, RotateCcw, Square, Volume2, Ch
 import { useLocale } from "@/i18n/locale-provider";
 import { learningContentLocale } from "@/i18n/messages";
 import { listeningCopy } from "@/i18n/listening";
-import { listeningLessons, type ListeningLesson } from "../catalog";
+import type { ListeningLesson } from "../catalog";
+import { lessonFromRow, useLessonContent } from "@/features/lesson-content";
 import { DictationDialog } from "./dictation-dialog";
 import { ShadowingDialog } from "./shadowing-dialog";
 import { shadowingCopy } from "@/i18n/shadowing";
 import { gapFillCopy } from "@/i18n/gap-fill";
 import { dictationCopy } from "@/i18n/dictation";
-import { dictationSentences } from "../dictation";
 import { VocabularyPreview } from "./vocabulary-preview";
 import { TimedTranscript } from "./timed-transcript";
 import { InlineGapFill } from "./inline-gap-fill";
-import { gapFillExercises } from "../gap-fill";
 import { useListeningAudio, audioTime } from "../use-listening-audio";
 import { listeningAudioCopy } from "@/i18n/listening-audio";
 import { useCompactLayout } from "@/components/use-compact-layout";
@@ -31,13 +30,17 @@ import { useTabScroll } from "@/components/use-tab-scroll";
 import { useLessonParam } from "@/components/use-lesson-param";
 import { lessonStepsCopy } from "@/i18n/lesson-steps";
 import { listeningLayoutCopy } from "@/i18n/listening-layout";
-import { toeicListeningSets, type ToeicListeningSet } from "../toeic-listening";
+import type { ToeicListeningSet } from "../toeic-listening";
 import { ToeicListeningSession } from "./toeic-listening-session";
 import { listeningToeicCopy } from "@/i18n/listening-toeic";
 import styles from "./listening-practice.module.css";
 
 export function ListeningPractice() {
   const { locale } = useLocale();
+  const content = useLessonContent("listening");
+  const rows = content.data ?? [];
+  const listeningLessons = rows.filter(row => row.format === "recorded").map(row => lessonFromRow<ListeningLesson>(row));
+  const toeicListeningSets = rows.filter(row => row.format.startsWith("toeic-part")).map(row => lessonFromRow<ToeicListeningSet>(row));
   const t = listeningCopy[locale];
   const x = listeningToeicCopy[locale];
   const [level, setLevel] = useState<"all" | "A2" | "B1" | "B2">("all");
@@ -69,7 +72,7 @@ export function ListeningPractice() {
     const toeic = toeicListeningSets.find(item => item.id === id);
     if (toeic) { setCollection("toeic"); setToeicSet(toeic); }
     return Boolean(toeic);
-  });
+  }, "lesson", content.isSuccess);
   if (preparation) return <VocabularyPreview lesson={preparation.lesson} onBack={() => { setPreparation(null); setReturned(true); }} onContinue={() => {
     if (preparation.mode === "dictation") setDictation(preparation.lesson);
     else if (preparation.mode === "shadowing") setShadowing(preparation.lesson);
@@ -80,29 +83,30 @@ export function ListeningPractice() {
   if (lesson) return <ListeningSession key={lesson.id} lesson={lesson} initialGap={startAtGap} onExit={() => { setLesson(null); setReturned(true); }} />;
   return <section className={styles.panel} aria-labelledby="listening-title" lang={locale}>
     <header className={styles.heading}><h1 id="listening-title" ref={heading} tabIndex={-1}>{t.title}</h1><p>{t.description}</p></header>
+    {content.isPending ? <p role="status" className={styles.hint}>{locale === "vi" ? "Đang tải bài nghe…" : locale === "es" ? "Cargando audios…" : "Loading listening lessons…"}</p> : content.isError ? <p role="alert" className={styles.hint}>{locale === "vi" ? "Không thể tải bài nghe. Hãy thử tải lại trang." : locale === "es" ? "No se pudieron cargar los audios. Recarga la página." : "Listening lessons could not be loaded. Please reload the page."}</p> : rows.length === 0 ? <p role="status" className={styles.hint}>{locale === "vi" ? "Chưa có bài nghe nào được xuất bản." : locale === "es" ? "Todavía no hay audios publicados." : "No listening lessons have been published yet."}</p> : null}
     <div className={styles.stickyFilters}>
       <fieldset className={styles.filters}><legend>{x.collection}</legend>{(["fables", "toeic"] as const).map(value => <label key={value}><input type="radio" name="listening-collection" checked={value === collection} onChange={() => { setCollection(value); setLevel("all"); }} />{x[value]}</label>)}</fieldset>
       <fieldset className={styles.filters}><legend>{t.level}</legend>{(["all", ...levels] as const).map(value => <label key={value}><input type="radio" name="listening-level" checked={value === level} onChange={() => setLevel(value)} />{value === "all" ? t.all : value}</label>)}</fieldset>
     </div>
     {collection === "toeic" ? <>
       <section className={styles.toeicIntro} aria-labelledby="listening-toeic-title"><h2 id="listening-toeic-title">{x.title}</h2><p>{x.notice}</p><p>{x.voice}</p></section>
-      <div className={styles.cards}>{toeicListeningSets.filter(item => level === "all" || item.level === level).map(item => <AppCard className={styles.card} key={item.id}>
+      <div key={`${collection}:${level}`} className={styles.cards}>{content.isSuccess && toeicListeningSets.filter(item => level === "all" || item.level === level).map(item => <AppCard className={styles.card} key={item.id}>
         <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><FinishedBadge section="listening" id={item.id} /><span>{item.level}</span></div>
         <p className={styles.partTag}>{x[`part${item.part}`]}</p>
         <h2 lang="en">{item.title}</h2><p>{item.part === 2 ? item.items.length : item.questions.length} {t.questions}</p>
         <div className={styles.cardActions}><button className={styles.primary} type="button" id={`listening-toeic-${item.id}`} aria-label={`${t.start}: ${item.title}`} onClick={() => { returnButton.current = `listening-toeic-${item.id}`; setReturned(false); setToeicSet(item); }}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button></div>
       </AppCard>)}</div>
     </> : <>
-    <div className={styles.cards}>{listeningLessons.filter(item => level === "all" || item.level === level).toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <AppCard className={styles.card} key={item.id}>
+    <div key={`${collection}:${level}`} className={styles.cards}>{content.isSuccess && listeningLessons.filter(item => level === "all" || item.level === level).toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <AppCard className={styles.card} key={item.id}>
       <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><FinishedBadge section="listening" id={item.id} /><span>{item.level}</span></div>
-      <h2 lang="en">{item.title}</h2><p>{item.questions.length + gapFillExercises[item.id].length} {t.questions} · {audioTime(item.audio.duration)}</p>
+      <h2 lang="en">{item.title}</h2><p>{item.questions.length + (item.gapExercises ?? []).length} {t.questions} · {audioTime(item.audio.duration)}</p>
       <div className={styles.cardActions}><button className={styles.primary} type="button" onClick={() => prepare(item, "lesson")} aria-label={`${t.start}: ${item.title}`}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button>
       </div>
       {/* One primary action; the other modes follow in the suggested order: gap fill → dictation → shadowing (UI-011). */}
       <details className={styles.moreModes}><summary>{t.moreModes}</summary><div className={styles.cardActions}>
       <button type="button" aria-label={`${gapFillCopy[locale].open}: ${item.title}`} onClick={() => prepare(item, "gap")}>{gapFillCopy[locale].open}</button>
-      {dictationSentences[item.id]?.length > 0 && <button className={styles.dictation} type="button" aria-label={`${dictationCopy[locale].open}: ${item.title}`} id={`listening-dictation-${item.id}`} onClick={() => prepare(item, "dictation")}>{dictationCopy[locale].open}</button>}
-      {dictationSentences[item.id]?.length > 0 && <button type="button" aria-label={`${shadowingCopy[locale].open}: ${item.title}`} id={`listening-shadowing-${item.id}`} onClick={() => prepare(item, "shadowing")}>{shadowingCopy[locale].open}</button>}</div></details>
+      {(item.dictationSentences?.length ?? 0) > 0 && <button className={styles.dictation} type="button" aria-label={`${dictationCopy[locale].open}: ${item.title}`} id={`listening-dictation-${item.id}`} onClick={() => prepare(item, "dictation")}>{dictationCopy[locale].open}</button>}
+      {(item.dictationSentences?.length ?? 0) > 0 && <button type="button" aria-label={`${shadowingCopy[locale].open}: ${item.title}`} id={`listening-shadowing-${item.id}`} onClick={() => prepare(item, "shadowing")}>{shadowingCopy[locale].open}</button>}</div></details>
     </AppCard>)}</div>
     <p className={styles.hint}>{listeningAudioCopy[locale].note}</p></>}
     {shadowing && <ShadowingDialog lesson={shadowing} onClose={() => { setShadowing(null); setReturned(true); }} />}
@@ -182,7 +186,7 @@ function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLes
       </div>
       <div className={styles.exercises} hidden={hide("quiz") && hide("gap")}>
         {!compact && <nav className={styles.paneTabs} aria-label={layout.exercises}>{(["quiz", "gap"] as const).map(section => <button key={section} type="button" aria-pressed={exercise === section} onClick={() => openExercise(section)}>
-          {section === "quiz" ? `${gapFillCopy[locale].choiceTitle} · ${lesson.questions.length}` : `${gapFillCopy[locale].inlineTitle} · ${gapFillExercises[lesson.id].length}`}</button>)}</nav>}
+          {section === "quiz" ? `${gapFillCopy[locale].choiceTitle} · ${lesson.questions.length}` : `${gapFillCopy[locale].inlineTitle} · ${(lesson.gapExercises ?? []).length}`}</button>)}</nav>}
         <div hidden={exercise !== "quiz"}>
           {!submitted ? <form className={styles.questions} onSubmit={event => { event.preventDefault(); if (!submitted && complete) { speech.stop(); setSubmitted(true); } }}>
             <h2 className={compact ? styles.srOnly : undefined}>{t.quiz}</h2>

@@ -63,6 +63,12 @@ Progress PUT derives the owner, status, timestamps, and next version on the serv
 
 See [authentication](authentication.md) for redirects/cookies and [verification](verification.md) for compatibility and negative tests.
 
+## Published four-skill lesson content (CONTENT-005)
+
+Public `GET /api/v1/lessons?section=reading|listening|speaking|writing&locale=en|vi|es&cursor=<contentKey>&size=20` returns `{ items, nextCursor, locale }`. `section`, `cursor`, and `size` are optional; locale defaults to `en`, size is 1–50, cursor is a stable public content key, and the ordering is ascending by key. `nextCursor` is the last returned key when another page exists, otherwise `null`. `GET /api/v1/lessons/{section}/{lessonId}?locale=en|vi|es` returns one published document. Locale-specific text resolves to the requested locale and falls back to English when available. A missing, draft-only, or archived-only key returns 404. Unknown/duplicate parameters, unsupported locale/section, invalid cursor, or out-of-range size return 400 problem details.
+
+Both routes are public and read only. They select `PUBLISHED` rows with their current published key and no archive timestamp, validate the stored schema and content hash, and serialize only the stable content key, version, section, level, format, body schema version, selected locale, title, body, and resume schema. They do not read or return the separate `exercises.grading_schema`. The published lesson body contains the answer indices already used by the browser's local grading; this is not secret server grading data. Success responses use `ETag` and `Cache-Control: public, max-age=60, s-maxage=300, must-revalidate`. The API applies a shared per-trusted-client limit of 120 requests per minute; without a configured trusted client-IP header, anonymous requests share one bucket. Limiter failure fails closed with 503, and limit exhaustion returns 429 problem+json with `Retry-After: 60`.
+
 ## Manual IPA completion (IPA-005)
 
 `GET /api/v1/me/ipa-completions` returns `{ "completedSoundKeys": ["i-long", "ng"] }` for the authenticated learner (at most 44 stable keys). `PUT /api/v1/me/ipa-completions/{soundKey}` accepts exactly `{ "completed": true }` or `{ "completed": false }`, requires CSRF and returns 204, including repeated requests. The local owner is derived only from the verified session. Unsupported keys, missing/null/nonboolean completion and extra fields return 400 problem details; unavailable sessions are rejected. All responses are no-store.

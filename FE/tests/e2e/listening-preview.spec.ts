@@ -8,7 +8,7 @@ import { stepNavigator } from "./lesson-steps";
 for(const locale of ['vi','en','es'] as const)test(`human vocabulary preview before listening in ${locale}`,async({page,context},testInfo)=>{
  const lesson=listeningLessons[locale==='vi'?0:1],t=listeningPreviewCopy[locale],l=listeningCopy[locale];
  if(locale==='vi')await context.addCookies([{name:'e2e_admin',value:'2',url:'http://127.0.0.1:3100'}]);
- const privateRequests:string[]=[];page.on('request',r=>{if(r.url().includes('/api/v1/')&&locale!=='vi')privateRequests.push(new URL(r.url()).pathname);});
+ const privateRequests:string[]=[];page.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/api/v1/me/')&&locale!=='vi')privateRequests.push(new URL(r.url()).pathname);});
  await page.addInitScript(locale=>{localStorage.setItem('tenglish-locale',locale);localStorage.setItem('theme',locale==='vi'?'light':'dark');class Utterance{lang="";rate=1;constructor(public text:string){}}Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:Utterance});Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{cancel(){},speak(){}}});},locale);
  await page.goto(locale==='vi'?'/home/listening':'/guest/listening');await page.getByRole('radio',{name:lesson.level,exact:true}).check();
  await page.getByRole('button',{name:`${l.start}: ${lesson.title}`,exact:true}).click();await expect(page.getByRole('heading',{name:t.title,exact:true})).toBeFocused();

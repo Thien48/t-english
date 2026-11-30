@@ -1434,3 +1434,44 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 ## 2026-11-26 — ARCH-008 completed
 
 - User approved plan 0020. Added V22 (DROP the two Spring session tables), manifest entry, catalog minus 18 spring rows, V22 upgrade check in harness/server-tests.mjs, database-design row. PASS server-integration runner (190/190 twice, 5 Next flows). Dev database not migrated.
+
+## 2026-11-27 — VOCAB-012 completed; JPN-004 review prepared
+
+- VOCAB-012 V2 approved by the user. The 2026-11-27 desktop/mobile word-set review screenshots and focused owner API security note are recorded; status is completed.
+- JPN-004 remains in progress pending user review of the seven added Kanji and translations. Current FE checks: 518 unit tests, lint, typecheck and production build pass. Japanese browser matrix: 192 passed and 26 expected project skips; one dark desktop sheet case timed out in the long matrix and passed on isolated retry.
+- Captured the seven full Kanji sheets at `docs/reviews/evidence/JPN-004/2026-11-27/` for user review. No product source changed during this verification session. `node harness/verify.mjs` continues to report pre-existing broken local review/research links and missing observation sources.
+
+## 2026-11-27 — CONTENT-005 started; JPN-004 deferred for user review
+
+- The user asked to continue to the next feature. JPN-004 still needs V2 review of the seven Kanji meanings/translations, so it returned to `pending`; its existing implementation and review gallery are preserved. CONTENT-005 is the only `in_progress` feature.
+- CONTENT-005 is STRICT, with both direct dependencies complete and ADR 0006 already approved. Scope: read-only published four-skill lesson documents on the Next backend, locale resolution, bounded caching and rate limits, negative route/integration tests, and a focused security review. No schema migration is planned.
+
+## 2026-11-27 — CONTENT-005 completed
+
+- Added public `GET /api/v1/lessons` and `GET /api/v1/lessons/{section}/{lessonId}` on the Next server. Only current published lesson documents are returned. Responses localize to `en`/`vi`/`es`, fall back to English where a translation is absent, use stable bounded cursor pagination, ETag/304 and public cache headers with `must-revalidate`.
+- Rate limit is 120 requests/minute per configured trusted client address. A limiter outage fails closed with 503; malformed queries return 400 problem details. Reads validate the document schema, resume metadata, content digest and body/key alignment. The DTO omits row UUIDs/timestamps and does not query separate exercise grading schemas.
+- PASS: 523 FE units, lint, typecheck, build, `node scripts/import-lessons.mjs --check` (29 documents), disposable PostgreSQL server suite 193/193 on upgraded and fresh databases, 5 Next-mode browser flows. Focused security review found no confirmed defect; ingress trusted-header assumption is recorded.
+- CONTENT-005 completed with V1/V2 pass evidence. Next ready feature: CONTENT-006. JPN-004 remains pending user review of its seven Kanji gallery.
+
+## 2026-11-27 — CONTENT-006 started
+
+- CONTENT-005 is completed. The user asked to continue with the highest-priority feature that is ready; CONTENT-006 is next because its only dependency is complete. JPN-004 remains pending user review.
+- Scope: home and guest Reading/Listening/Speaking/Writing screens consume CONTENT-005 API responses with loading/error/empty states across EN/VI/ES and light/dark; remove static lesson catalogs from the client bundle while keeping import sources; preserve PROGRESS-005 lesson keys and streak credits.
+
+## 2026-11-27 — CONTENT-006 completed
+
+- Reading, Listening, Speaking and Writing home/guest screens now load localized lesson pages from `/api/v1/lessons`, with loading, error and empty states. The client stitches EN/VI/ES API pages into lesson DTOs and keeps listening supplemental exercises and reading authored vocabulary/translations in the API payload.
+- Removed runtime catalog imports from four-skill screens; static catalogs remain the offline import source. The client bundle scan checked 1,084 lesson text markers: matching chunks dropped from 4 (320,527 raw / 108,527 gzip bytes) to 0.
+- PASS: lesson import check (29 documents), lint, typecheck, 523 FE unit tests, production build; focused four-skill/API browser suite 116/116 across desktop/tablet/mobile; expanded home+guest EN/VI/ES API journeys and loading/error/empty coverage 27/27; streak credit regression 9/9; lesson composition desktop 4/4. API fixture pagination now sorts keys before cursor paging; guest tests assert no personal `/api/v1/me/` calls while allowing public lesson reads.
+- Full repository E2E run was stopped after 354 completed tests because the 1,245-test matrix exceeded the useful session window. That partial run also reported Japanese grammar and UI-011 checks; focused feature and related regression suites pass. No database or migration changes, commit, push or deployment.
+
+## 2026-11-27 — CONTENT-007 started
+
+- CONTENT-006 is complete, so CONTENT-007 is dependency-ready. JPN-004 remains pending user review.
+- STRICT scope: replace PROGRESS-005's runtime generated allowlist with validation against currently published database lessons, preserve owner isolation and existing keys, and prepare the required user review for whether the legacy `learning_progress` and `exercise_attempts` paths should become live or be retired. No migration is authorized before the required decision is approved.
+
+## 2026-11-27 — CONTENT-007 V1 passed; decision approval pending
+
+- `POST /api/v1/me/lesson-activities` now validates format, then checks a matching currently published four-skill document (`published_key=content_key`, not archived) inside the owner-locked transaction. It no longer uses the generated runtime allowlist. Tests seed published/draft/archived database documents, including keys absent from the old allowlist; the daily-goal fixtures were updated for the DB-backed contract.
+- PASS V1: lint, typecheck, allowlist consistency unit (1/1), disposable PostgreSQL integration (193/193 on upgraded and fresh databases), Next-mode flows (5/5). Focused security review found no confirmed defect; the existing session-derived owner, CSRF/no-store guards, owner lock and parameterized queries remain intact.
+- No migration or production database access. CONTENT-007 remains `in_progress` because V2 explicitly requires user approval. Proposed decision and forward-only retirement rollout/recovery plan: `docs/decisions/0007-content-007-progress-paths.md` and `docs/migrations/0021-content-007-progress-paths.md`.

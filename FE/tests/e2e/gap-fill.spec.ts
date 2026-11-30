@@ -8,7 +8,7 @@ import { gapFillExercises } from "@/features/listening/gap-fill";
 import { goToStep } from "./lesson-steps";
 for(const locale of ["vi","en","es"] as const) test(`guest real-file timed gap playback in ${locale}`,async({page},testInfo)=>{
  const t=gapFillCopy[locale],l=listeningCopy[locale],lesson=listeningLessons[locale==="vi"?0:1],items=gapFillExercises[lesson.id];
- const privateRequests:string[]=[];page.on("request",r=>{if(r.url().includes("/api/v1/"))privateRequests.push(new URL(r.url()).pathname);});
+ const privateRequests:string[]=[];page.on("request",r=>{if(new URL(r.url()).pathname.startsWith("/api/v1/me/"))privateRequests.push(new URL(r.url()).pathname);});
  await page.addInitScript(locale=>{localStorage.setItem("tenglish-locale",locale);localStorage.setItem("theme",locale==="vi"?"light":"dark");},locale);
  await page.goto("/guest/listening");await openMoreModes(page, lesson.title);await page.getByRole("button",{name:`${t.open}: ${lesson.title}`,exact:true}).click();
  await page.getByRole("button",{name:/^(Vào bài nghe|Continue to listening|Continuar a la escucha)$/}).click();

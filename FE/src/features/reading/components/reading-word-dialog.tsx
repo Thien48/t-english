@@ -8,21 +8,19 @@ import { useLocale } from "@/i18n/locale-provider";
 import { readingAccessCopy } from "@/i18n/reading-access";
 import { readingWordCopy } from "@/i18n/reading-words";
 import { useQuizSpeech } from "@/features/ipa/use-quiz-speech";
-import { authoredWord } from "../word-entries";
 import type { ReadingLesson } from "../catalog";
-import { listWordNotes, lookupWord, removeWordNote, saveWordNote, safeWordSource, WordApiError, type DictionaryEntry, type WordNote } from "@/features/vocabulary/word-notes-api";
+import { listWordNotes, lookupWord, removeWordNote, saveWordNote, safeWordSource, WordApiError, type DictionaryEntry, type WordNote, normalizeTerm } from "@/features/vocabulary/word-notes-api";
 import { BusyIcon } from "@/components/busy-icon";
 import { learningContentLocale } from "@/i18n/messages";
-import { exampleTranslations } from "../example-translations";
 import styles from "./reading-word-dialog.module.css";
 
 /** The example sentence; tapping it toggles a bubble with the whole sentence's meaning when one is available. */
-function ExampleSentence({ entry }: { entry: DictionaryEntry }) {
+function ExampleSentence({ entry, lesson }: { entry: DictionaryEntry; lesson: ReadingLesson }) {
   const { locale } = useLocale(); const t = readingWordCopy[locale]; const content = learningContentLocale(locale); const id = useId();
   const [open, setOpen] = useState(false);
   // Lesson words use authored sentence translations; looked-up words carry the provider's machine translation.
   const authored = entry.translationSource === "authored";
-  const meaning = content === "en" ? "" : authored ? exampleTranslations[entry.example]?.[content] ?? "" : entry.exampleTranslation;
+  const meaning = content === "en" ? "" : authored ? lesson.exampleTranslations?.[entry.example]?.[content] ?? "" : entry.exampleTranslation;
   if (!meaning) return <p lang="en">{entry.example}</p>;
   return <div className={styles.example}>
     <button type="button" className={styles.exampleSentence} lang="en" aria-expanded={open} aria-controls={`${id}-meaning`} aria-describedby={`${id}-hint`}
@@ -53,7 +51,7 @@ export function ReadingWordDialog({ term, lesson, onClose }: { term: string; les
   }, []);
   useEffect(() => {
     const controller = new AbortController(); let active = true;
-    const known = authoredWord(term, lesson);
+    const known = knownWord(term, lesson);
     // Both requests are private/no-store; no lookup history is written.
     const resolve = known ? Promise.resolve(known) : guest ? Promise.reject(new Error("guest-lookup")) : lookupWord(term, locale, controller.signal);
     void resolve.then(value => { if (active) { setEntry(value); setLookupStatus("ready"); } }).catch(error => { if (active && !controller.signal.aborted) setLookupStatus(guest ? "guest" : error instanceof WordApiError && error.status === 404 ? "notFound" : "unavailable"); });
@@ -88,7 +86,7 @@ export function ReadingWordDialog({ term, lesson, onClose }: { term: string; les
       <div className={styles.audio}><button type="button" disabled={!!speech.playingWord} onClick={() => speech.speak(entry.term)}><Volume2 size={17} aria-hidden="true" />{speech.playingWord ? t.playing : t.play}</button></div>
       <p className={styles.hint}>{t.voice}</p>{speech.audioError && <p role="alert">{t.audioError}</p>}
       <h3>{meaning ? t.meaning : t.englishFallback}</h3><p className={styles.meaning} lang={meaning ? locale : fallbackLocale}>{meaning || fallback}</p>
-      {entry.example && <><h3>{t.example}</h3><ExampleSentence entry={entry} /></>}
+      {entry.example && <><h3>{t.example}</h3><ExampleSentence entry={entry} lesson={lesson} /></>}
       {entry.translationSource === "authored" && <p className={styles.hint}>{t.authored}</p>}{entry.translationSource === "MyMemory" && <p className={styles.hint}>{t.machine}</p>}
       {entry.partial && <p className={styles.hint}>{t.partial}</p>}
       {source && <p className={styles.hint}>{t.source}: <a href={source} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{entry.sourceTitle || "Dictionary"}</a>{license && <> · <a href={license} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{entry.licenseName || "License"}</a></>}</p>}
@@ -100,6 +98,10 @@ export function ReadingWordDialog({ term, lesson, onClose }: { term: string; les
     {status === "expired" && <p role="alert">{t.expired} <Link href="/login" prefetch={false}>{t.login}</Link></p>}
     {status === "forbidden" && <p role="alert">{access.learnerRequired}</p>}
     {actionError && <p role="alert">{t.actionError}</p>}
-    {!guest && !authoredWord(term, lesson) && <p className={styles.hint}>{t.privacy}</p>}
+    {!guest && !knownWord(term, lesson) && <p className={styles.hint}>{t.privacy}</p>}
   </dialog>;
+}
+
+function knownWord(term: string, lesson: ReadingLesson) {
+  return lesson.authoredWords?.[normalizeTerm(term)];
 }

@@ -1,15 +1,15 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "./react-testing";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, it, vi } from "vitest";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { ShadowingDialog } from "@/features/listening/components/shadowing-dialog";
-import { listeningLessons } from "@/features/listening/catalog";
+import { listeningLessonFixture } from "./listening-lesson-fixture";
 import { dictationSentences } from "@/features/listening/dictation";
 import { shadowingCopy } from "@/i18n/shadowing";
 import { speakingCopy } from "@/i18n/speaking";
 import { mockListeningMedia } from "../fixtures/listening-media";
 
-const t = shadowingCopy.vi, s = speakingCopy.vi, lesson = listeningLessons[0];
+const t = shadowingCopy.vi, s = speakingCopy.vi, lesson = listeningLessonFixture("fox-grapes");
 const stopTrack = vi.fn(), getMedia = vi.fn(); let urls = 0; let media: ReturnType<typeof mockListeningMedia>;
 class FakeRecorder {
   state: RecordingState = "inactive"; mimeType = "audio/webm";

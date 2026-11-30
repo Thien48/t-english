@@ -1,6 +1,6 @@
 import { selectOption } from "../select-option";
 import { expectOnlyLessonCredit } from "./lesson-credit-calls";
-import { act, render, renderHook, screen, within } from "@testing-library/react";
+import { act, render, renderHook, screen, within } from "./react-testing";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LocaleProvider, useLocale } from "@/i18n/locale-provider";

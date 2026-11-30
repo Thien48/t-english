@@ -3,6 +3,7 @@ import { test as base, expect } from "@playwright/test";
 import { sounds } from "../fixtures/ipa";
 import type { ExerciseAttempt, ExerciseAttemptPage, ProgressItem, ProgressPage, StreakSummary } from "@/features/progress/types";
 import type { SavedVocabulary, SavedVocabularyPage } from "@/features/vocabulary/types";
+import { getLessonContentDocuments, localizeLessonContent } from "./lesson-content-fixture";
 
 type CatalogFixture = {
   mode: "success" | "empty" | "unavailable";
@@ -75,6 +76,20 @@ export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFix
           status: catalog.mode === "unavailable" ? 503 : 200,
           json: catalog.mode === "success" ? sounds.filter(sound => !category || sound.category === category) : [],
         });
+      } else if (url.pathname === "/api/v1/lessons" && request.method() === "GET") {
+        const documents = await getLessonContentDocuments();
+        const section = url.searchParams.get("section");
+        const locale = url.searchParams.get("locale") ?? "en";
+        const size = Number(url.searchParams.get("size") ?? 20);
+        const cursor = url.searchParams.get("cursor") ?? "";
+        const rows = documents.filter(document => document.section === section && document.key > cursor).toSorted((a, b) => a.key.localeCompare(b.key)).slice(0, size);
+        const hasMore = documents.some(document => document.section === section && document.key > (rows.at(-1)?.key ?? cursor));
+        await route.fulfill({ status: 200, json: {
+          items: rows.map(document => ({ key: document.key, version: 1, section: document.section, cefr: document.cefr,
+            format: document.format, bodySchemaVersion: 1, locale, title: document.key,
+            body: localizeLessonContent(document.body, locale as "en" | "vi" | "es"), resumeSchema: document.resumeSchema })),
+          nextCursor: hasMore ? rows.at(-1)?.key ?? null : null, locale,
+        } });
       } else if (/^\/(?:api|oauth2)(?:\/|$)/.test(url.pathname) || /^\/login\/oauth2(?:\/|$)/.test(url.pathname) || url.pathname === "/logout") {
         unexpected.push(`${request.method()} ${url.pathname}`);
         await route.abort("blockedbyclient");

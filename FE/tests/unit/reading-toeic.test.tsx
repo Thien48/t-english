@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "./react-testing";
 import userEvent from "@testing-library/user-event";
 import { expect, it } from "vitest";
 import { LocaleProvider } from "@/i18n/locale-provider";

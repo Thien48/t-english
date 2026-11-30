@@ -11,6 +11,9 @@ import { dictationSentences } from "@/features/listening/dictation";
 import { extraListeningQuestions } from "@/features/listening/extra-questions";
 import { speakingTopics } from "@/features/speaking/catalog";
 import { writingLessons } from "@/features/writing/lessons";
+import { authoredWord, splitSentences } from "@/features/reading/word-entries";
+import { sentenceTranslations } from "@/features/reading/sentence-translations";
+import { exampleTranslations } from "@/features/reading/example-translations";
 import { contentHash } from "./canonical";
 
 export type LessonSection = "reading" | "listening" | "speaking" | "writing";
@@ -44,9 +47,15 @@ const finish = (draft: Draft): LessonDocument => ({ ...draft, sha256: documentHa
 export function collectLessonDocuments(): LessonDocument[] {
   const documents: Draft[] = [];
   for (const lesson of [...readingLessons, ...toeicReadingLessons, ...ieltsReadingLessons]) {
+    const authoredWords = Object.fromEntries(lesson.vocabulary.flatMap(item => {
+      const entry = authoredWord(item.word, lesson);
+      return entry ? [[item.word.toLowerCase(), entry]] : [];
+    }));
+    const examples = new Set(lesson.paragraphs.flatMap(splitSentences));
+    const lessonExampleTranslations = Object.fromEntries(Object.entries(exampleTranslations).filter(([example]) => examples.has(example)));
     documents.push({
       key: `reading:${lesson.id}`, section: "reading", cefr: lesson.level, format: lesson.format ?? "story", bodySchemaVersion: 1,
-      body: { lesson }, resumeSchema: { schemaVersion: 1, stepKeys: ["read", "questions"], itemCount: lesson.questions.length },
+      body: { lesson, authoredWords, sentenceTranslations: sentenceTranslations[lesson.id] ?? {}, exampleTranslations: lessonExampleTranslations }, resumeSchema: { schemaVersion: 1, stepKeys: ["read", "questions"], itemCount: lesson.questions.length },
     });
   }
   for (const lesson of listeningLessons) {

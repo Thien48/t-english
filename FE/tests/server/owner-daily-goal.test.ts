@@ -4,7 +4,18 @@ import { account, at, call, exercise, lesson, pool, resetOwners, type Account } 
 
 // PROGRESS-006 on the Next server, mirroring DailyGoalIntegrationTests.
 afterAll(async () => pool.end());
-beforeEach(resetOwners);
+const lessonKeys = ["reading:morning-at-the-cafe", "writing:my-day", "reading:library-bag", "speaking:daily-routine"];
+async function insertPublishedLesson(key: string) {
+  const id = randomUUID(), section = key.slice(0, key.indexOf(":")), lessonId = key.slice(key.indexOf(":") + 1);
+  await pool.query(`INSERT INTO lessons (id,content_key,version,status,resume_schema,published_at,section,cefr,format,body_schema_version,body,body_sha256,published_key)
+    VALUES ($1,$2,1,'PUBLISHED','{"schemaVersion":1,"stepKeys":["practice"]}',now(),$3,'A1','story',1,$4::jsonb,$5,$2)`,
+  [id, key, section, JSON.stringify({ lesson: { id: lessonId } }), "a".repeat(64)]);
+}
+beforeEach(async () => {
+  await resetOwners();
+  await pool.query("DELETE FROM lessons WHERE content_key = ANY($1::varchar[])", [lessonKeys]);
+  for (const key of lessonKeys) await insertPublishedLesson(key);
+});
 
 const get = async (who: Account | null) => call("/api/v1/me/daily-goal", who);
 const put = (who: Account | null, body: unknown, init: Record<string, unknown> = {}) => call("/api/v1/me/daily-goal", who, { method: "PUT", body, ...init });

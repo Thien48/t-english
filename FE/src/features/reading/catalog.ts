@@ -1,5 +1,6 @@
 import { extraReadingLessons } from "./extra-lessons";
 import type { LearningContentLocale } from "@/i18n/messages";
+import type { DictionaryEntry } from "@/features/vocabulary/word-notes-api";
 
 type Localized = Record<LearningContentLocale, string>;
 export type ReadingLesson = {
@@ -21,6 +22,9 @@ export type ReadingLesson = {
     correctIndex: number;
     explanation: Localized;
   }[];
+  authoredWords?: Record<string, DictionaryEntry>;
+  sentenceTranslations?: { vi?: string[][]; es?: string[][] };
+  exampleTranslations?: Record<string, { vi: string; es: string }>;
 };
 
 // Original practice material. These local exercises are not published DB lesson

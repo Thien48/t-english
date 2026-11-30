@@ -1,5 +1,5 @@
 import { additionalGapExercises } from "./additional-lessons";
-import { normalizeDictation } from "./dictation";
+export { matchesGapFill, gapParts } from "./audio-logic";
 export type GapFillExercise = { id: string; clip: string; sentence: string; answer: string; acceptedAnswers?: readonly string[] };
 // Excerpts aligned to bundled human recordings.
 export const gapFillExercises: Record<string, readonly GapFillExercise[]> = {
@@ -69,14 +69,6 @@ export const gapFillExercises: Record<string, readonly GapFillExercise[]> = {
     }
   ]
 };
-export function gapParts(item: GapFillExercise) {
-  const at = item.sentence.toLowerCase().indexOf(item.answer.toLowerCase());
-  return { before: item.sentence.slice(0, at), after: item.sentence.slice(at + item.answer.length) };
-}
-export function matchesGapFill(value: string, item: GapFillExercise) {
-  return value.length <= 80 && [item.answer, ...(item.acceptedAnswers ?? [])].some(answer => normalizeDictation(value) === normalizeDictation(answer));
-}
-
 export function sourceClipRange(script: string, clip: string) {
   const start = script.indexOf(clip);
   if (start < 0 || !clip.trim()) throw new Error("Listening excerpt must belong to the lesson script.");

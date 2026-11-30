@@ -1,11 +1,14 @@
 import { additionalListeningLessons } from "./additional-lessons";
 import { listeningVocabulary, type ListeningWord } from "./vocabulary";
 import type { LearningContentLocale } from "@/i18n/messages";
+import type { GapFillExercise } from "./gap-fill";
 export type AudioCue = { text: string; start: number; end: number };
 export interface ListeningLesson {
  id: string; level: "A2" | "B1"; title: string; script: string; vocabulary: ListeningWord[]; support: Record<LearningContentLocale,string>;
  audio: { src: string; duration: number; reader: string; source: string; rights: string; cues: AudioCue[]; transcript: AudioCue[] };
  questions: { id: string; prompt: string; options: [string,string,string]; correctIndex: number; evidence: string; explanation: Record<LearningContentLocale,string> }[];
+ gapExercises?: readonly GapFillExercise[];
+ dictationSentences?: readonly string[];
 }
 // Human LibriVox recordings; preparation and provenance: docs/listening-audio.md.
 export const listeningLessons: ListeningLesson[] = [
@@ -351,8 +354,4 @@ export const listeningLessons: ListeningLesson[] = [
   },
   ...additionalListeningLessons,
 ];
-export function audioCue(lesson: ListeningLesson, text: string) {
- const cue = lesson.audio.cues.find(item => item.text === text);
- if (!cue) throw new Error("Missing recorded-audio cue");
- return cue;
-}
+export { audioCue } from "./audio-logic";

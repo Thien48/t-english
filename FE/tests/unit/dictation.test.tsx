@@ -1,11 +1,12 @@
 import { selectOption } from "../select-option";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "./react-testing";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, it } from "vitest";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { ListeningPractice } from "@/features/listening/components/listening-practice";
-import { DictationDialog } from "@/features/listening/components/dictation-dialog";
 import { listeningLessons } from "@/features/listening/catalog";
+import { DictationDialog } from "@/features/listening/components/dictation-dialog";
+import { listeningLessonFixture } from "./listening-lesson-fixture";
 import { dictationSentences, matchesDictation, normalizeDictation } from "@/features/listening/dictation";
 import { mockListeningMedia } from "../fixtures/listening-media";
 import { dictationCopy } from "@/i18n/dictation";
@@ -27,7 +28,7 @@ it("uses three exact original excerpts per lesson and compares content rather th
   expect(matchesDictation("meet at park", "meet at the park")).toBe(false); expect(matchesDictation("a".repeat(501), "a".repeat(501))).toBe(false);
 });
 it("checks, retries wrong words, preserves support honesty, completes and restarts without persistence", async () => {
-  const user = userEvent.setup(); const lesson = listeningLessons[0]; render(<LocaleProvider><DictationDialog lesson={lesson} onClose={() => {}} /></LocaleProvider>);
+  const user = userEvent.setup(); const lesson = listeningLessonFixture("fox-grapes"); render(<LocaleProvider><DictationDialog lesson={lesson} onClose={() => {}} /></LocaleProvider>);
   expect(screen.getByRole("button", { name: "Đóng chép chính tả" })).toHaveFocus(); expect(screen.getByRole("button", { name: "Kiểm tra câu" })).toBeDisabled();
   await user.type(screen.getByRole("textbox"), "wrong words"); await user.click(screen.getByRole("button", { name: "Kiểm tra câu" }));
   expect(screen.getByRole("status")).toHaveTextContent("Có từ còn thiếu"); expect(screen.queryByRole("button", { name: "Câu tiếp theo" })).not.toBeInTheDocument();
@@ -44,7 +45,7 @@ it("checks, retries wrong words, preserves support honesty, completes and restar
   expect(fetch).not.toHaveBeenCalled(); expect(localStorage.length).toBe(0);
 });
 it("plays only explicitly at selected speed, rejects duplicate playback and cancels on next/unmount", async () => {
-  const user = userEvent.setup(); const view = render(<LocaleProvider><DictationDialog lesson={listeningLessons[1]} onClose={() => {}} /></LocaleProvider>);
+  const user = userEvent.setup(); const view = render(<LocaleProvider><DictationDialog lesson={listeningLessonFixture(listeningLessons[1].id)} onClose={() => {}} /></LocaleProvider>);
   expect(media.play).not.toHaveBeenCalled(); await selectOption(user, screen.getByRole("combobox"), "1");
   await user.click(screen.getByRole("button", { name: "Phát bài nghe" })); expect(media.audio().currentTime).toBe(0); expect(media.audio().playbackRate).toBe(1);
   expect(screen.getByRole("combobox")).toBeDisabled();
@@ -53,14 +54,14 @@ it("plays only explicitly at selected speed, rejects duplicate playback and canc
 });
 it.each(["en", "es"] as const)("has localized %s controls and allows support when speech fails", async locale => {
   localStorage.setItem("tenglish-locale", locale); const t = dictationCopy[locale]; const user = userEvent.setup();
-  render(<LocaleProvider><DictationDialog lesson={listeningLessons[0]} onClose={() => {}} /></LocaleProvider>);
+  render(<LocaleProvider><DictationDialog lesson={listeningLessonFixture("fox-grapes")} onClose={() => {}} /></LocaleProvider>);
   expect(await screen.findByRole("heading", { name: t.title })).toBeVisible();
   await user.click(screen.getByRole("button", { name: locale === "en" ? "Play passage" : "Reproducir texto" })); fireEvent.error(media.audio());
   expect(screen.getByRole("alert")).toBeVisible(); await user.click(screen.getByRole("button", { name: t.reveal })); expect(screen.getByText(dictationSentences["fox-grapes"][0])).toHaveAttribute("lang", "en");
 });
 it("does not accept punctuation-only input, bounds answer size and supports missing speech", async () => {
   const user = userEvent.setup(); media.play.mockRejectedValueOnce(new Error("unsupported"));
-  render(<LocaleProvider><DictationDialog lesson={listeningLessons[0]} onClose={() => {}} /></LocaleProvider>);
+  render(<LocaleProvider><DictationDialog lesson={listeningLessonFixture("fox-grapes")} onClose={() => {}} /></LocaleProvider>);
   await user.click(screen.getByRole("button", { name: "Phát bài nghe" })); expect(await screen.findByRole("alert")).toBeVisible();
   await user.type(screen.getByRole("textbox"), "!? "); expect(screen.getByRole("button", { name: "Kiểm tra câu" })).toBeDisabled();
   fireEvent.change(screen.getByRole("textbox"), { target: { value: "a".repeat(600) } }); expect(String((screen.getByRole("textbox") as HTMLTextAreaElement).value)).toHaveLength(500);

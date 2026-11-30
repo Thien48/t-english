@@ -15,13 +15,16 @@ import { lessonStepsCopy } from "@/i18n/lesson-steps";
 import { learningContentLocale } from "@/i18n/messages";
 import { writingCopy } from "@/i18n/writing";
 import { checkAnswer, type CheckResult } from "./check";
-import { writingLessons, type WritingLesson, type WritingTask } from "./lessons";
+import type { WritingLesson, WritingTask } from "./lessons";
+import { lessonFromRow, useLessonContent } from "@/features/lesson-content";
 import styles from "./writing-practice.module.css";
 
 const levels = ["A0", "A1", "A2", "B1"] as const;
 
 export function WritingPractice() {
   const { locale } = useLocale();
+  const contentQuery = useLessonContent("writing");
+  const writingLessons = (contentQuery.data ?? []).map(row => lessonFromRow<WritingLesson>(row));
   const t = writingCopy[locale];
   const content = learningContentLocale(locale);
   const [level, setLevel] = useState<"all" | WritingLesson["level"]>("all");
@@ -29,7 +32,7 @@ export function WritingPractice() {
   const [returned, setReturned] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (returned && !lesson) heading.current?.focus(); }, [returned, lesson]);
-  useLessonParam(id => { const found = writingLessons.find(item => item.id === id); if (found) setLesson(found); return Boolean(found); });
+  useLessonParam(id => { const found = writingLessons.find(item => item.id === id); if (found) setLesson(found); return Boolean(found); }, "lesson", contentQuery.isSuccess);
   if (lesson) return <WritingSession key={lesson.id} lesson={lesson} onExit={() => { setLesson(null); setReturned(true); }} />;
   const shown = writingLessons.filter(item => level === "all" || item.level === level);
 
@@ -41,13 +44,16 @@ export function WritingPractice() {
     <fieldset className={styles.filters}><legend>{t.level}</legend>
       {(["all", ...levels] as const).map(value => <label key={value}><input type="radio" name="writing-level" checked={level === value} onChange={() => setLevel(value)} />{value === "all" ? t.all : value}</label>)}
     </fieldset>
-    {shown.length ? <div className={styles.cards}>{shown.map(item => <AppCard className={styles.card} key={item.id}>
+    {contentQuery.isPending ? <p role="status" className={styles.empty}>{locale === "vi" ? "Đang tải bài viết…" : locale === "es" ? "Cargando ejercicios…" : "Loading writing lessons…"}</p>
+      : contentQuery.isError ? <p role="alert" className={styles.empty}>{locale === "vi" ? "Không thể tải bài viết. Hãy thử tải lại trang." : locale === "es" ? "No se pudieron cargar los ejercicios. Recarga la página." : "Writing lessons could not be loaded. Please reload the page."}</p>
+        : writingLessons.length === 0 ? <p role="status" className={styles.empty}>{locale === "vi" ? "Chưa có bài viết nào được xuất bản." : locale === "es" ? "Todavía no hay ejercicios publicados." : "No writing lessons have been published yet."}</p> : null}
+    {contentQuery.isSuccess && shown.length ? <div className={styles.cards}>{shown.map(item => <AppCard className={styles.card} key={item.id}>
       <PenLine size={24} aria-hidden="true" /><span className={styles.level}>{item.level}</span><FinishedBadge section="writing" id={item.id} />
       <h2>{item.title[content]}</h2>
       <p>{item.focus[content]}</p>
       <p className={styles.meta}>{t.tasks(item.tasks.length)} · {[...new Set(item.tasks.map(task => t.kinds[task.kind]))].join(" · ")}</p>
       <button type="button" className={styles.primary} aria-label={`${t.start}: ${item.title[content]}`} onClick={() => setLesson(item)}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button>
-    </AppCard>)}</div> : <p className={styles.empty} role="status">{t.emptyLevel}</p>}
+    </AppCard>)}</div> : contentQuery.isSuccess ? <p className={styles.empty} role="status">{t.emptyLevel}</p> : null}
   {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<details className={styles.notice}><summary>ⓘ {t.eyebrow}</summary><p>{t.notice}</p></details>
   </section>;
 }

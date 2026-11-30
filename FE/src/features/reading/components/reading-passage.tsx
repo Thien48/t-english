@@ -7,8 +7,7 @@ import { useLocale } from "@/i18n/locale-provider";
 import { learningContentLocale } from "@/i18n/messages";
 import { readingWordCopy } from "@/i18n/reading-words";
 import { lookupWord, normalizeTerm, validTerm, WordApiError, type DictionaryEntry } from "@/features/vocabulary/word-notes-api";
-import { authoredWord, readingParts, splitSentences } from "../word-entries";
-import { sentenceTranslations } from "../sentence-translations";
+import { readingParts, splitSentences } from "../reading-text";
 import type { ReadingLesson } from "../catalog";
 import { ReadingWordDialog } from "./reading-word-dialog";
 import styles from "./reading-passage.module.css";
@@ -30,7 +29,7 @@ export function ReadingPassage({ lesson }: { lesson: ReadingLesson }) {
   const seen = new Set<string>();
   // Inline translations (vi/es): the whole passage by paragraph or by sentence, or one paragraph at a time.
   const contentLocale = learningContentLocale(locale);
-  const translations = contentLocale === "en" ? undefined : sentenceTranslations[lesson.id]?.[contentLocale];
+  const translations = contentLocale === "en" ? undefined : lesson.sentenceTranslations?.[contentLocale];
   // The passage only renders after the learner opens a lesson (client-side), so reading storage here is safe.
   const [mode, setModeState] = useState<TranslationMode>(storedMode);
   const setMode = (next: TranslationMode) => { setModeState(next); setOpenParagraphs(new Set()); try { localStorage.setItem(MODE_KEY, next); } catch { /* per-browser convenience only */ } };
@@ -101,7 +100,7 @@ function SelectionTip({ tip, lesson, onDetails, onClose }: { tip: Tip; lesson: R
     controller.current?.abort(); const current = new AbortController(); controller.current = current;
     setState("loading");
     try {
-      const known = authoredWord(tip.term, lesson);
+      const known = knownWord(tip.term, lesson);
       if (!known && guest) { setState("guest"); return; }
       const result = known ?? await lookupWord(tip.term, locale, current.signal);
       if (current.signal.aborted) return;
@@ -125,4 +124,8 @@ function SelectionTip({ tip, lesson, onDetails, onClose }: { tip: Tip; lesson: R
       <button type="button" aria-haspopup="dialog" onClick={onDetails}>{t.lookup} “{tip.term}”</button>
     </div>
   </div>;
+}
+
+function knownWord(term: string, lesson: ReadingLesson) {
+  return lesson.authoredWords?.[normalizeTerm(term)];
 }

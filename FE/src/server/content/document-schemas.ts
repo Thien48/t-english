@@ -4,7 +4,8 @@ import { z } from "zod";
 import type { LessonDocument } from "./lesson-documents";
 
 const text = z.string().trim().min(1);
-const localized = z.strictObject({ en: text, vi: text, es: text });
+// English is required as the public API's fallback; other locale copies may be absent in a published version.
+const localized = z.strictObject({ en: text, vi: text.optional(), es: text.optional() });
 const id = z.string().regex(/^[a-z0-9-]{1,80}$/);
 const index = z.number().int().nonnegative();
 const seconds = z.number().finite().nonnegative();
@@ -74,7 +75,17 @@ export function documentIssues(document: LessonDocument): string[] {
   if (!/^[a-z0-9-]{1,24}$/.test(document.format)) issues.push("format must be [a-z0-9-], at most 24 characters");
   const bytes = Buffer.byteLength(JSON.stringify(document.body));
   if (bytes > MAX_DOCUMENT_BYTES) issues.push(`body is ${bytes} bytes; the limit is ${MAX_DOCUMENT_BYTES}`);
-  const schema = document.section === "reading" ? z.strictObject({ lesson: readingLesson })
+  const authoredWord = z.strictObject({
+    term: text, ipa: z.string(), meaningEn: text, meaningVi: text, meaningEs: text, example: z.string(), sourceTitle: text,
+    sourceUrl: z.string(), licenseName: z.string(), licenseUrl: z.string(), translationSource: z.literal("authored"), partial: z.boolean(),
+    searchedTerm: text, resolvedTerm: text, exampleTranslation: z.string(),
+  });
+  const schema = document.section === "reading" ? z.strictObject({
+    lesson: readingLesson,
+    authoredWords: z.record(z.string(), authoredWord),
+    sentenceTranslations: z.strictObject({ vi: z.array(z.array(text)).optional(), es: z.array(z.array(text)).optional() }),
+    exampleTranslations: z.record(z.string(), z.strictObject({ vi: text, es: text })),
+  })
     : document.section === "speaking" ? speaking
       : document.section === "writing" ? writing
         : document.format === "recorded" ? recordedListening : toeicListening;

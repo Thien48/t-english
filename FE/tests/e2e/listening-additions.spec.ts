@@ -12,7 +12,7 @@ import { goToStep, stepNavigator } from "./lesson-steps";
 for(const lesson of additionalListeningLessons) for(const locale of ['vi','en','es'] as const) test(`${lesson.id} real content journey in ${locale}`,async({page,context},testInfo)=>{
  const l=listeningCopy[locale],v=listeningPreviewCopy[locale],a=listeningAudioCopy[locale],g=gapFillCopy[locale];const guest=locale!=='vi';const privateRequests:string[]=[];
  if(!guest)await context.addCookies([{name:'e2e_admin',value:'2',url:'http://127.0.0.1:3100'}]);
- page.on('request',r=>{if(guest&&r.url().includes('/api/v1/'))privateRequests.push(new URL(r.url()).pathname);});
+ page.on('request',r=>{if(guest&&new URL(r.url()).pathname.startsWith('/api/v1/me/'))privateRequests.push(new URL(r.url()).pathname);});
  await page.addInitScript(locale=>{localStorage.setItem('tenglish-locale',locale);localStorage.setItem('theme',locale==='vi'?'light':'dark');},locale);
  await page.goto(guest?'/guest/listening':'/home/listening');await expect(page.getByRole('button',{name:new RegExp(`^${l.start}:`)})).toHaveCount(listeningLessons.length);
  await page.getByRole('radio',{name:lesson.level,exact:true}).check();await expect(page.getByRole('button',{name:new RegExp(`^${l.start}:`)})).toHaveCount(listeningLessons.filter(x=>x.level===lesson.level).length);

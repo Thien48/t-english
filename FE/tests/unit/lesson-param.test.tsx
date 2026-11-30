@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor } from "./react-testing";
 import { beforeEach, describe, expect, it } from "vitest";
 import { ReadingPractice } from "@/features/reading/components/reading-practice";
 import { ListeningPractice } from "@/features/listening/components/listening-practice";

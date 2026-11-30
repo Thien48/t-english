@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-11-27",
   "features": [
     {
       "id": "UI-006",
@@ -8321,7 +8321,7 @@
       "name": "Public content read API (Next)",
       "description": "Public read API on the Next server for published four-skill lesson content, used by guests and signed-in learners. Mode: STRICT. Decision: docs/decisions/0006-content-002-lesson-content-source.md.",
       "priority": "P2",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "CONTENT-004",
         "ARCH-007"
@@ -8361,7 +8361,33 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "CONTENT-005-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-27T04:18:30Z",
+          "revision": "1da265dae7b3a67578657b21f7ae6737d4212007",
+          "working_tree": "dirty",
+          "diff_fingerprint": "f51adcc1a6ada8360d6e685ce0d50194832e7c5000a827a4548a7f2675d0c6f3",
+          "cwd": "FE",
+          "scope": "CONTENT-005 product, contract, and route-test paths; SHA-256 over sorted relative path + NUL + raw file bytes + NUL.",
+          "command": "npm test (85 files, 523 passed); npm run lint; npm run typecheck; npm run build; node scripts/import-lessons.mjs --check; node harness/server-tests.mjs --allow-test-migrations",
+          "summary": "PASS full FE unit suite 523/523; lint, typecheck, production build; lesson import check validates 29 documents; disposable PostgreSQL server suite 193/193 on upgraded and fresh databases, including CONTENT-005 published-only, locale fallback, cache validators, rate limits and negative cases; 5/5 Next-mode browser flows. No migrations or production databases used."
+        },
+        {
+          "requirement_id": "CONTENT-005-V2",
+          "outcome": "pass",
+          "checked_at": "2026-11-27T04:18:30Z",
+          "revision": "1da265dae7b3a67578657b21f7ae6737d4212007",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d50bc5ed4f842a7776867789a2c4ed5522ffef61facd0c06aa4c412d44e98097",
+          "cwd": ".",
+          "scope": "CONTENT-005 product/test/contract paths and focused security note docs/reviews/content-005-security-review.md; SHA-256 over sorted relative path + NUL + raw file bytes + NUL.",
+          "command": "Focused security review of public route dispatch, database selection, cache/rate limit configuration and response DTO; see docs/reviews/content-005-security-review.md.",
+          "summary": "PASS no confirmed security defect found. Published-only queries, explicit public DTO, English fallback, body/schema/hash and key alignment checks, shared trusted-client limiter and fail-closed behavior were reviewed. Deployment assumption: ingress must strip and set TRUSTED_CLIENT_IP_HEADER; if unset, anonymous callers share one bucket.",
+          "procedure": "Read docs/security-guidelines.md and docs/reviews/content-005-security-review.md. Traced dispatch, read handler, parameterized published-row queries, schema/digest checks, response DTO, shared limiter and caching. Reviewed negative PostgreSQL tests for draft/archive exclusion, absent keys, locale fallback, forged forwarding headers, per-client limits and limiter failures. No production data or ingress was accessed."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": []
     },
@@ -8370,7 +8396,7 @@
       "name": "Four-skill lessons load from the API",
       "description": "Reading, Listening, Speaking and Writing screens (home and guest) load lesson content from the content API. Mode: STANDARD. Decision: docs/decisions/0006-content-002-lesson-content-source.md.",
       "priority": "P2",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "CONTENT-005"
       ],
@@ -8401,7 +8427,20 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "CONTENT-006-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-27T05:25:00Z",
+          "revision": "1da265dae7b3a67578657b21f7ae6737d4212007",
+          "working_tree": "dirty",
+          "diff_fingerprint": "bd2551bc8b3a8fd1f80368756896af54b99bc7ae80129941e26ebde95a5ca610",
+          "cwd": "FE",
+          "scope": "CONTENT-006 four-skill API client, lesson screen, API document and focused unit/browser fixture paths; SHA-256 over sorted relative path + NUL + raw file bytes + NUL.",
+          "command": "node scripts/import-lessons.mjs --check; npm run lint; npm run typecheck; npm test -- --run; npm run build; npm run test:e2e -- tests/e2e/gap-fill.spec.ts tests/e2e/listening-additions.spec.ts tests/e2e/listening-preview.spec.ts tests/e2e/listening.spec.ts tests/e2e/reading.spec.ts tests/e2e/speaking.spec.ts tests/e2e/writing.spec.ts tests/e2e/lesson-content-api.spec.ts; npm run test:e2e -- tests/e2e/lesson-activity-credit.spec.ts; npm run test:e2e -- tests/e2e/lesson-composition.spec.ts --project=desktop; before/after client chunk content scan.",
+          "summary": "PASS: 29 lesson documents valid; lint, typecheck, 523/523 FE unit tests and production build. Focused four-skill/API E2E: 116/116 across desktop/tablet/mobile; expanded home+guest API fixture journeys and state tests: 27/27; streak-credit: 9/9; desktop lesson composition: 4/4. Before/after scan of 1,084 lesson text markers: catalog-bearing chunks 4 (320,527 raw / 108,527 gzip bytes) to 0 (0 bytes). Full repository E2E run was stopped after 354 tests due suite duration; unrelated Japanese grammar and UI-011 failures were reported in that partial run."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": []
     },
@@ -8410,7 +8449,7 @@
       "name": "Link learner progress to DB lessons",
       "description": "Connect learner progress to the database lessons now that they are canonical. Mode: STRICT. Decision: docs/decisions/0006-content-002-lesson-content-source.md.",
       "priority": "P2",
-      "status": "pending",
+      "status": "in_progress",
       "dependencies": [
         "CONTENT-006"
       ],
@@ -8449,7 +8488,20 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "CONTENT-007-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-27T08:16:51Z",
+          "revision": "1da265dae7b3a67578657b21f7ae6737d4212007",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b29e5f8a9227682636d3c2a1665ed1d2d5eea59e29fdb03dd91006c8ea1712a9",
+          "cwd": "FE",
+          "scope": "CONTENT-007 published lesson-key validation and owner isolation source/tests, with decision and migration proposals; SHA-256 over sorted relative path + NUL + raw file bytes + NUL.",
+          "command": "npm run lint; npm run typecheck; npm test -- --run tests/unit/lesson-activity-keys.test.ts; node harness/server-tests.mjs --allow-test-migrations",
+          "summary": "PASS lint, typecheck, allowlist consistency unit (1/1), disposable PostgreSQL server suite (193/193 on upgraded and fresh DBs), and Next-mode browser flows (5/5). Activity credits now check key format and require a matching PUBLISHED current lesson row inside the owner transaction. Negative cases reject unknown/draft/archived keys and verify User A/B isolation. Focused security review: no confirmed finding; session-derived owner, existing CSRF/no-store guards, parameterized key lookup, and per-owner transactional lock remain in force. No schema migration applied."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": []
     },
@@ -9847,6 +9899,18 @@
           "scope": "JPN-004 code at HEAD plus the JPN-006 grammar search changes listed for JPN-006 (fingerprint covers those files only)",
           "command": "FE (PowerShell, D:): npm.cmd run lint; npm.cmd run typecheck; npm.cmd test; npx.cmd --no-install playwright test tests/e2e/japanese-grammar-search.spec.ts tests/e2e/japanese-minna.spec.ts tests/e2e/japanese.spec.ts tests/e2e/japanese-game.spec.ts tests/e2e/japanese-sheet.spec.ts tests/e2e/preferences-japanese-size.spec.ts tests/e2e/course-selection.spec.ts (production build, desktop/tablet/mobile)",
           "summary": "JPN-004 Minna vocabulary/grammar/practice/stroke-order pages: japanese-minna-ui unit tests in the 454/454 suite; lint, typecheck and production build pass; Japanese browser journeys (japanese-minna, japanese, japanese-game, japanese-sheet, preferences-japanese-size, course-selection) pass on desktop/tablet/mobile. V2 (user review of screens and the seven new kanji) is still open."
+        },
+        {
+          "requirement_id": "JPN-004-V1",
+          "outcome": "pass",
+          "checked_at": "2026-11-27T03:59:48Z",
+          "revision": "1da265dae7b3a67578657b21f7ae6737d4212007",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "scope": "JPN-004 implementation at HEAD; no product source changes in this review session.",
+          "command": "npm test (518/518); npm run lint; npm run typecheck; npm run build; npm run test:e2e -- tests/e2e/japanese-minna.spec.ts tests/e2e/japanese.spec.ts tests/e2e/japanese-game.spec.ts tests/e2e/japanese-sheet.spec.ts tests/e2e/preferences-japanese-size.spec.ts tests/e2e/course-selection.spec.ts --project=desktop --project=tablet --project=mobile --workers=1; isolated retry: npm run test:e2e -- tests/e2e/japanese-sheet.spec.ts --project=desktop --workers=1 --grep \"Kanji sheets 1440px dark\"",
+          "summary": "PASS FE unit suite 518/518 (84 files), lint, typecheck, production build. Browser matrix: 192 passed, 26 expected project skips; one Japanese sheet dark desktop run timed out during the long matrix, then the same case passed in isolated retry (2.3s). Seven Kanji review sheet captures completed (1/1 capture flow). V2 remains pending user review of the gallery and imported meanings/translations.",
+          "diff_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         }
       ],
       "existing_implementation": [],
@@ -11242,7 +11306,7 @@
       "name": "Word-set study screen redesign with learned words saved to the account",
       "description": "User-requested 2026-11-23 with a mockup. Mode: STRICT (new table and API). Plan: docs/migrations/0019-vocab-012-learned-words.md (approved). No dependency on VOCAB-011 by the user's choice; that feature still waits for its V2.",
       "priority": "P2",
-      "status": "in_progress",
+      "status": "completed",
       "dependencies": [],
       "acceptance_criteria": [
         {
@@ -11323,6 +11387,17 @@
           "outcome": "pass",
           "command": "node harness/verify.mjs --frontend; node harness/server-tests.mjs --allow-test-migrations",
           "summary": "PASS harness, lint, unit, typecheck, build and 969 browser journeys (desktop/tablet/mobile) plus the earlier end-to-end server integration (190/190 twice, 5 Next-mode flows). V2 (user screenshot review and security note) still pending."
+        },
+        {
+          "checked_at": "2026-11-27T00:00:00Z",
+          "revision": "1da265dae7b3a67578657b21f7ae6737d4212007",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "VOCAB-012 plan, UI-014 word-set review captures and focused security review at docs/reviews/vocab-012-security-review.md.",
+          "requirement_id": "VOCAB-012-V2",
+          "outcome": "pass",
+          "procedure": "The user approved VOCAB-012 in conversation on 2026-11-27 after the migration plan, desktop/mobile screenshots and focused owner-API security review were made available.",
+          "summary": "PASS user approval recorded. The V21 plan was approved previously, the current word-set screenshots were reviewed, and the focused owner API review found no confirmed defects."
         }
       ],
       "blocked_reason": null,

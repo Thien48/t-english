@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "./react-testing";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, it, vi } from "vitest";
 import { LocaleProvider } from "@/i18n/locale-provider";
@@ -7,6 +7,7 @@ import { readingLessons } from "@/features/reading/catalog";
 import { toeicReadingLessons } from "@/features/reading/toeic-lessons";
 import { ieltsReadingLessons } from "@/features/reading/ielts-lessons";
 import { exampleTranslations } from "@/features/reading/example-translations";
+import { readingLessonFixture } from "./reading-lesson-fixture";
 import { authoredWord, splitSentences } from "@/features/reading/word-entries";
 import { readingWordCopy } from "@/i18n/reading-words";
 
@@ -41,7 +42,7 @@ it("has a Vietnamese and Spanish translation for every lesson-vocabulary example
   }
 });
 it("toggles the example sentence's meaning in a bubble and closes it with Escape", async () => {
-  const user = userEvent.setup(); const lesson = ieltsReadingLessons[1];
+  const user = userEvent.setup(); const lesson = readingLessonFixture(ieltsReadingLessons[1].id);
   render(<LocaleProvider><ReadingPassage lesson={lesson} /></LocaleProvider>);
   await user.click(screen.getByRole("button", { name: "arrogance" }));
   const sentence = screen.getByRole("button", { name: "The line between confidence and arrogance is often very thin." });

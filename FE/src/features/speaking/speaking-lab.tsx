@@ -9,7 +9,8 @@ import { learningContentLocale } from "@/i18n/messages";
 import { speakingCopy } from "@/i18n/speaking";
 import { listeningCopy } from "@/i18n/listening";
 import { useListeningSpeech } from "@/features/listening/use-listening-speech";
-import { speakingTopics, type SpeakingTopic } from "./catalog";
+import type { SpeakingTopic } from "./catalog";
+import { lessonFromRow, useLessonContent } from "@/features/lesson-content";
 import { useSpeakingRecorder } from "./use-speaking-recorder";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 import { LessonActionBar } from "@/components/lesson-action-bar";
@@ -21,13 +22,14 @@ import { useLessonParam } from "@/components/use-lesson-param";
 import styles from "./speaking-lab.module.css";
 
 export function SpeakingLab() {
-  const { locale } = useLocale(); const t = speakingCopy[locale]; const [topic, setTopic] = useState<SpeakingTopic>(); const [returned, setReturned] = useState(false); const heading = useRef<HTMLHeadingElement>(null);
+  const { locale } = useLocale(); const t = speakingCopy[locale]; const content = useLessonContent("speaking"); const rows = content.data ?? []; const topics = rows.map(row => lessonFromRow<SpeakingTopic>(row)); const [topic, setTopic] = useState<SpeakingTopic>(); const [returned, setReturned] = useState(false); const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (returned && !topic) heading.current?.focus(); }, [returned, topic]);
-  useLessonParam(id => { const found = speakingTopics.find(item => item.id === id); if (found) setTopic(found); return Boolean(found); });
+  useLessonParam(id => { const found = topics.find(item => item.id === id); if (found) setTopic(found); return Boolean(found); }, "lesson", content.isSuccess);
   if (topic) return <SpeakingSession key={topic.id} topic={topic} onBack={() => { setTopic(undefined); setReturned(true); }} />;
   return <section className={styles.panel} aria-labelledby="speaking-title" lang={locale}>
     <header><h1 ref={heading} id="speaking-title" tabIndex={-1}>{t.title}</h1><p>{t.description}</p></header>
-    <div className={styles.cards}>{speakingTopics.map(item => <AppCard className={styles.card} key={item.id}><span className={styles.level}>{item.level}</span><FinishedBadge section="speaking" id={item.id} /><h2 lang="en">{item.title}</h2><p lang="en">{item.prompt}</p><button className={styles.primary} type="button" aria-label={`${t.open}: ${item.title}`} onClick={() => setTopic(item)}>{t.open}</button></AppCard>)}</div>
+    {content.isPending ? <p role="status" className={styles.notice}>{locale === "vi" ? "Đang tải bài nói…" : locale === "es" ? "Cargando temas…" : "Loading speaking topics…"}</p> : content.isError ? <p role="alert" className={styles.notice}>{locale === "vi" ? "Không thể tải chủ đề nói. Hãy thử tải lại trang." : locale === "es" ? "No se pudieron cargar los temas. Recarga la página." : "Speaking topics could not be loaded. Please reload the page."}</p> : topics.length === 0 ? <p role="status" className={styles.notice}>{locale === "vi" ? "Chưa có chủ đề nói nào được xuất bản." : locale === "es" ? "Todavía no hay temas publicados." : "No speaking topics have been published yet."}</p> : null}
+    <div className={styles.cards}>{content.isSuccess && topics.map(item => <AppCard className={styles.card} key={item.id}><span className={styles.level}>{item.level}</span><FinishedBadge section="speaking" id={item.id} /><h2 lang="en">{item.title}</h2><p lang="en">{item.prompt}</p><button className={styles.primary} type="button" aria-label={`${t.open}: ${item.title}`} onClick={() => setTopic(item)}>{t.open}</button></AppCard>)}</div>
   {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<p className={styles.notice}>{t.notice}</p>
   </section>;
 }

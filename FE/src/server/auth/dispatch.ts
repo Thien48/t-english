@@ -11,8 +11,10 @@ import { dispatchOwner } from "../owner/routes";
 import type { PronunciationDeps } from "../pronunciation/handlers";
 import { defaultTranslateDeps } from "../translate/context";
 import { handleReading, handleTranslate, type TranslateDeps } from "../translate/handlers";
+import { defaultLessonContentDeps } from "../content/read-context";
+import { handleLessonContent, type LessonContentDeps } from "../content/read-api";
 
-export type DispatchOverrides = Readonly<{ dictionary?: DictionaryDeps; pronunciation?: PronunciationDeps; translate?: TranslateDeps }>;
+export type DispatchOverrides = Readonly<{ dictionary?: DictionaryDeps; pronunciation?: PronunciationDeps; translate?: TranslateDeps; lessonContent?: LessonContentDeps }>;
 
 const notYetAvailable = () => problemResponse(problem(503, "Service Unavailable", "This endpoint is not yet available in the Next.js backend."));
 
@@ -21,6 +23,11 @@ export async function dispatchNextBackend(request: Request, segments: readonly s
   const path = `/${segments.join("/")}`;
   const sound = /^\/api\/v1\/ipa\/sounds(?:\/([^/]+))?$/.exec(path);
   if (sound) return handleSounds(request, ctx.db, sound[1]);
+  if (path === "/api/v1/lessons") return handleLessonContent(request, overrides.lessonContent ?? defaultLessonContentDeps(ctx));
+  if (path.startsWith("/api/v1/lessons/")) {
+    const lessonPath = path.slice("/api/v1/lessons/".length).split("/");
+    return handleLessonContent(request, overrides.lessonContent ?? defaultLessonContentDeps(ctx), lessonPath);
+  }
   const owner = await dispatchOwner(request, path, ctx, overrides);
   if (owner) return owner;
   const admin = /^\/api\/v1\/admin\/accounts((?:\/[^/]+){0,3})$/.exec(path);

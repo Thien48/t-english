@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, within } from './react-testing';
 import { beforeEach, expect, it } from 'vitest';
 import { LocaleProvider } from '@/i18n/locale-provider';
 import { markLessonFinished, resetFinishedLessons } from '@/components/use-finished-lessons';

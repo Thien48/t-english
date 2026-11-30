@@ -9,9 +9,8 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, RotateCcw, Check, X } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
 import { learningContentLocale } from "@/i18n/messages";
-import { readingLessons, type ReadingLesson } from "../catalog";
-import { toeicReadingLessons } from "../toeic-lessons";
-import { ieltsReadingLessons } from "../ielts-lessons";
+import type { ReadingLesson } from "../catalog";
+import { lessonFromRow, useLessonContent } from "@/features/lesson-content";
 import { optionLetter, readingToeicCopy } from "@/i18n/reading-toeic";
 import { useCompactLayout } from "@/components/use-compact-layout";
 import { LessonActionBar } from "@/components/lesson-action-bar";
@@ -24,22 +23,29 @@ import styles from "./reading-practice.module.css";
 
 export function ReadingPractice() {
   const { t, locale } = useLocale(); const x = readingToeicCopy[locale];
+  const content = useLessonContent("reading");
+  const rows = content.data ?? [];
+  const collections = {
+    stories: rows.filter(row => row.format === "story").map(row => lessonFromRow<ReadingLesson>(row)),
+    toeic: rows.filter(row => row.format === "toeic").map(row => lessonFromRow<ReadingLesson>(row)),
+    ielts: rows.filter(row => row.format === "ielts").map(row => lessonFromRow<ReadingLesson>(row)),
+  };
   const [level, setLevel] = useState<"all" | ReadingLesson["level"]>("all");
   const [collection, setCollection] = useState<"stories" | "toeic" | "ielts">("stories");
-  const source = collection === "toeic" ? toeicReadingLessons : collection === "ielts" ? ieltsReadingLessons : readingLessons;
+  const source = collections[collection];
   const levels = [...new Set(source.map(item => item.level))].toSorted();
+  const shown = level === "all" ? source : source.filter(item => item.level === level);
   const [lesson, setLesson] = useState<ReadingLesson | null>(null);
   const libraryTitle = useRef<HTMLHeadingElement>(null);
   const [returned, setReturned] = useState(false);
   useEffect(() => { if (returned && !lesson) libraryTitle.current?.focus(); }, [returned, lesson]);
   useLessonParam(id => {
-    const collections = [["stories", readingLessons], ["toeic", toeicReadingLessons], ["ielts", ieltsReadingLessons]] as const;
-    for (const [name, list] of collections) {
+    for (const [name, list] of [["stories", collections.stories], ["toeic", collections.toeic], ["ielts", collections.ielts]] as const) {
       const found = list.find(item => item.id === id);
       if (found) { setCollection(name); setLesson(found); return true; }
     }
     return false;
-  });
+  }, "lesson", content.isSuccess);
   if (lesson) return <ReadingSession key={lesson.id} lesson={lesson} onExit={() => { setLesson(null); setReturned(true); }} />;
   return <section className={styles.panel} aria-labelledby="reading-title">
     <header className={styles.heading}>
@@ -47,6 +53,10 @@ export function ReadingPractice() {
       <h1 id="reading-title" ref={libraryTitle} tabIndex={-1}>{t.readingTitle}</h1>
       <p>{t.readingDescription}</p>
     </header>
+
+    {content.isPending ? <p role="status" className={styles.hint}>{locale === "vi" ? "Đang tải bài đọc…" : locale === "es" ? "Cargando lecturas…" : "Loading reading lessons…"}</p>
+      : content.isError ? <p role="alert" className={styles.hint}>{locale === "vi" ? "Không thể tải bài đọc. Hãy thử tải lại trang." : locale === "es" ? "No se pudieron cargar las lecturas. Recarga la página." : "Reading lessons could not be loaded. Please reload the page."}</p>
+        : rows.length === 0 ? <p role="status" className={styles.hint}>{locale === "vi" ? "Chưa có bài đọc nào được xuất bản." : locale === "es" ? "Todavía no hay lecturas publicadas." : "No reading lessons have been published yet."}</p> : null}
 
     <div className={styles.stickyFilters}>
       <fieldset className={styles.filters}><legend>{x.collection}</legend>
@@ -57,7 +67,7 @@ export function ReadingPractice() {
       </fieldset>
     </div>
     {collection !== "stories" && <section className={styles.toeicIntro} aria-labelledby="reading-toeic-title"><h2 id="reading-toeic-title">{collection === "toeic" ? x.toeicTitle : x.ieltsTitle}</h2><p>{collection === "toeic" ? x.toeicNotice : x.ieltsNotice}</p></section>}
-    <div className={styles.cards}>{source.filter(item => level === "all" || item.level === level).toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <AppCard className={styles.card} key={item.id}>
+    <div key={`${collection}:${level}`} className={styles.cards}>{content.isSuccess && shown.toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <AppCard className={styles.card} key={item.id}>
       <BookOpen aria-hidden="true" size={24} /><span className={styles.level}>{item.level}</span><FinishedBadge section="reading" id={item.id} />{item.textType && <span className={styles.textType}>{x[item.textType]}</span>}
       <h2 lang="en">{item.title}</h2><p>{item.questions.length} {t.readingQuestionsCount} · ~{Math.max(1, Math.ceil(item.paragraphs.join(" ").split(/\s+/).length / 180))} min · {item.vocabulary.length} {t.readingVocabulary.toLowerCase()}</p>
       <button type="button" onClick={() => setLesson(item)} aria-label={`${t.readingStart}: ${item.title}`}>{t.readingStart}<ArrowRight size={17} aria-hidden="true" /></button>
