@@ -12489,6 +12489,87 @@
       ],
       "existing_implementation": [],
       "blocked_reason": null
+    },
+    {
+      "id": "UI-016",
+      "name": "Flip flashcards on the Words by unit cards",
+      "description": "User-requested 2026-12-04 (screenshot of the memo card, \"làm flashcard lật có vẻ hay hơn\"). Mode: STANDARD, presentation only. The Words by unit card becomes a two-sided flashcard: the front shows the word, IPA, part of speech, level and audio; the back shows the meaning, English definition, collocation and example. Word data, the quiz, deep links (?unit=), notebook saving and guest behaviour are unchanged. Follows tenglish-ui-rules (one semantic flip action without nested controls, 44x44 targets, 375px first, light/dark, S/M/L, EN/VI/ES/JA, reduced motion).",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [
+        "VOCAB-009",
+        "VOCAB-010"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "UI-016-AC1",
+          "description": "Each card has a front (word, IPA, part of speech, level, audio, flip hint) and a back (meaning, English definition when the locale is not English or Japanese, collocation, example); tapping or clicking the card face, or the one flip button with Space/Enter, turns it; the audio control does not flip the card."
+        },
+        {
+          "id": "UI-016-AC2",
+          "description": "Only the visible face is in the accessibility tree and focus order; focus moves to the flip control of the new face; Previous/Next show the next word's front without revealing its back during the transition."
+        },
+        {
+          "id": "UI-016-AC3",
+          "description": "The flip animates in 3D only when reduced motion is not requested; with prefers-reduced-motion the faces swap without movement. The card keeps one height for both faces, never clips text at L, and save/sign-in stays reachable on both faces."
+        },
+        {
+          "id": "UI-016-AC4",
+          "description": "44x44 targets, secondary text >= 14px, >= 4.5:1 contrast in both themes, axe clean; no horizontal overflow at 375/768/1440; on a 375x667 phone at M a card step fits between the sticky layers."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-016-V1",
+          "description": "Unit and Playwright specs for the flip (click, keyboard, audio does not flip, reset on next, reduced motion, guest and signed-in save) on desktop/tablet/mobile with axe in light/dark, plus captures under docs/reviews/evidence/UI-016; lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-016-AC1",
+            "UI-016-AC2",
+            "UI-016-AC3",
+            "UI-016-AC4"
+          ]
+        },
+        {
+          "id": "UI-016-V2",
+          "description": "The user reviews the captures at 375/768/1440, light/dark, S/M/L text.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "UI-016-AC1",
+            "UI-016-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "UI-016-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-04T20:02:33+07:00",
+          "revision": "7a05d578182fd7ce1c21046384e7c256e5acf4b2",
+          "working_tree": "dirty",
+          "diff_fingerprint": "81c938d5f7f0835df7e0339b86a7be80dc1c2c3021b7cfce0e4e9fb7ad66f9da",
+          "cwd": "FE",
+          "scope": "FE/src/features/unit-words/unit-words.module.css, FE/src/features/unit-words/unit-words.tsx, FE/tests/e2e/unit-words-flip.spec.ts, FE/tests/e2e/unit-words.spec.ts, FE/tests/unit/unit-words.test.tsx; sorted path/NUL/bytes/NUL SHA-256. Captures: docs/reviews/evidence/ui-016/2026-12-04 (36 PNG: 375/768/1440 x light/dark x S/M/L x front/back)",
+          "command": "npm.cmd run lint; npm.cmd run typecheck; npx.cmd vitest run tests/unit/unit-words.test.tsx tests/unit/track-word-sets.test.tsx tests/unit/guest-learning.test.tsx; UI016_EVIDENCE=2026-12-04 npx.cmd --no-install playwright test tests/e2e/unit-words-flip.spec.ts tests/e2e/unit-words.spec.ts tests/e2e/scroll-economy.spec.ts (desktop/tablet/mobile); .claude/skills/impeccable/scripts/impeccable.cmd detect --json (unit-words.tsx, unit-words.module.css)",
+          "summary": "PASS lint, typecheck; unit 26/26 incl. the flip journey (audio speaks without turning, the flip button turns the card and moves focus to the back's button, Space turns it back, back hidden via aria-hidden, save stays on both faces, the next card starts on its front). Browser 94 passed / 29 skipped across desktop/tablet/mobile: a tap on the face turns it, audio does not, focus follows, Enter/Space turn it, Next mounts the next word on its front with its back never shown; reduced motion swaps faces with no transition; signed-in save works from the back; on a 375x667 phone at M both faces (440px) fit between the sticky lesson bar and the fixed action bar (479px), and nothing clips at M or L; axe clean in light and dark on both faces; existing unit-words matrix and scroll-economy specs pass. impeccable detect: no findings. Not in scope and not changed: the header wrapping at 768px with L text (app shell), and the TSL source typo 'somethng' in the memo definition (scripts/word-lists/source/tsl.csv). V2 (user review of captures) open."
+        },
+        {
+          "requirement_id": "UI-016-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-04T13:09:04.694Z",
+          "revision": "7a05d578182fd7ce1c21046384e7c256e5acf4b2",
+          "working_tree": "dirty",
+          "diff_fingerprint": "81c938d5f7f0835df7e0339b86a7be80dc1c2c3021b7cfce0e4e9fb7ad66f9da",
+          "cwd": ".",
+          "scope": "FE/src/features/unit-words/unit-words.module.css, FE/src/features/unit-words/unit-words.tsx, FE/tests/e2e/unit-words-flip.spec.ts, FE/tests/e2e/unit-words.spec.ts, FE/tests/unit/unit-words.test.tsx; sorted path/NUL/bytes/NUL SHA-256. Captures: docs/reviews/evidence/ui-016/2026-12-04 (36 PNG: 375/768/1440 x light/dark x S/M/L x front/back)",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-04 the user approved V2 in one message (\"Duyệt V2, sửa lỗi chính tả rồi commit push luôn\") after the 36 captures in docs/reviews/evidence/ui-016/2026-12-04 (375/768/1440, light/dark, S/M/L, front and back) were listed for review. The typo they asked to fix is word data (TSL memo definition), not part of the reviewed UI files.",
+          "summary": "PASS captures approved by the project owner; issues found 0 in the UI. Note: approval was given as a whole, not as a recorded per-capture walkthrough. The app-shell header wrap at 768px with L text stays out of scope."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": []
     }
   ]
 }

@@ -1573,3 +1573,17 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 
 - `node harness/verify.mjs --frontend` passed on the third run (lint, unit 658/658, typecheck, build, browser 1132 passed / 326 skipped / 0 failed). Fixed on the way: guest-learning unit test now expects 12 guest links (the new Tests section) and checks /guest/tests; ipa-media waits for the card before measuring it (boundingBox null under load); the shadowing sticky-filter test waits for the lesson list and a real scroll before measuring (it scrolled an unloaded, short page).
 - TEST-001: V1 recorded (fingerprint over the tests feature, its routing/nav/i18n and its tests). Set to `blocked` waiting for the user's V2 (visual review) and V3 (composition and readiness wording).
+
+## 2026-12-04 — Batch commit 7a05d57 pushed; UI-016 flip flashcards implemented (V1 pass, V2 open)
+
+- Committed and pushed 7a05d57 (all 2026-12-02 work, TEST-001 V1, the localizedText fix and the test-race fixes) after a clean `verify --frontend`.
+- UI-016 (new, user request from a screenshot of the memo card): Words by unit cards are now flip flashcards. Front: word, IPA, part of speech, level, audio, "Show meaning"; back: the word, meaning, English definition (VI/ES), collocation, example, "Hide meaning". One flip button per face is stretched over the face (tap anywhere), audio sits above it; the hidden face is inert, aria-hidden and, after the 450ms turn, visibility: hidden; focus moves to the other face's button; cards are keyed by word so Next never shows the next back; reduced motion swaps without a turn. Faces share a grid cell (one height); the front leads with the word on phones and centres it (38px) from 768px. Save/sign-in stays below the faces.
+- PASS V1: lint, typecheck, unit 26/26, browser 94 passed (new unit-words-flip spec + unit-words + scroll-economy), impeccable detect clean; 36 captures in docs/reviews/evidence/ui-016/2026-12-04. V2 (user review) open.
+- Noticed, not changed: the app header wraps at 768px with L text; the TSL source defines memo as "a written reminder to do somethng" (scripts/word-lists/source/tsl.csv, third-party data).
+
+## 2026-12-04 — UI-016 completed; TSL typo fixed; local database migrated to V23
+
+- UI-016 V2 approved by the user ("Duyệt V2, sửa lỗi chính tả rồi commit push luôn"); status completed.
+- Typo fix: the TSL definition of `memo` ("somethng" → "something") in scripts/word-lists/source/tsl.csv, toeic.json and tracks.json, noted in scripts/word-lists/README.md. Do not rebuild toeic.json/a1–c2.json with `build-word-sets.mjs` to apply small source fixes: it drops the Tatoeba `example` fields added later by the example enrichment; the rebuilt files were restored from git and toeic.json was edited directly. tracks.json was rebuilt with build-track-word-sets.mjs (only that line changed).
+- With the user's authorization, the local development database (compose `postgres`, localhost:5432) was migrated with `docker compose --profile migrate run --rm flyway migrate`: V20 → V23 (V21 word-set learned words, V22 drop Spring session tables, V23 drop exercise attempts). No shared or production database was touched. The dev login error was the stopped Docker Desktop (no database), not app code.
+- `node harness/verify.mjs --frontend` passed (unit 659/659, browser 1145 passed / 331 skipped / 0 failed) before the commit.

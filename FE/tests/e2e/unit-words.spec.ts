@@ -119,6 +119,8 @@ for (const width of [375, 768, 1440]) for (const theme of ["light", "dark"] as c
 
     await page.goto("/guest/unit-words?unit=ielts-32");
     await expect(page.getByRole("heading", { level: 1, name: "Sức khỏe và cơ thể" })).toBeVisible();
+    await expect(page.getByText("a common symptom", { exact: true })).toBeHidden(); // UI-016: collocations are on the back
+    await page.getByRole("button", { name: "Hiện nghĩa" }).click();
     await expect(page.getByText("a common symptom", { exact: true })).toBeVisible();
     expect(await noOverflow(page)).toBe(true);
     expect((await axe(page, "main")).violations).toEqual([]);

@@ -271,6 +271,148 @@
   line-height: 1.5;
 }
 
+/* UI-016: two faces share one grid cell, so the card keeps the height of the taller face and does not jump on a turn. */
+.flipCard {
+  --flip-duration: 450ms;
+  perspective: 1400px;
+}
+
+.faces {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform var(--flip-duration) cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.flipCard[data-flipped] .faces {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: relative;
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: center;
+  gap: 10px;
+  min-height: 200px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  backface-visibility: hidden;
+  /* The face being left stays painted until the turn ends, then leaves the page (and the accessibility tree). */
+  visibility: visible;
+  transition: border-color 150ms ease, visibility 0s;
+}
+
+.face[inert] {
+  visibility: hidden;
+  transition: visibility 0s linear var(--flip-duration);
+}
+
+/* Front: the word leads at the top, the flip prompt sits at the foot, like a printed flashcard; the space between is
+   what the taller back needs, so the card does not change height when it turns. */
+.frontFace {
+  grid-template-rows: auto auto 1fr;
+  align-content: stretch;
+}
+
+.frontFace .flip {
+  align-self: end;
+}
+
+/* From tablet width the card is wide and mostly empty on its front, so the word sits in the middle, larger. */
+@media (min-width: 768px) {
+  .frontFace {
+    grid-template-rows: 1fr auto auto 1fr;
+    padding: 18px 24px;
+  }
+
+  .frontFace::before {
+    content: "";
+  }
+
+  .frontFace .termRow h2 {
+    font-size: calc(38px + var(--font-size-offset, 0px));
+  }
+}
+
+.backFace {
+  align-content: start;
+  transform: rotateY(180deg);
+}
+
+.face:hover {
+  border-color: var(--accent);
+}
+
+.face:has(.flip:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* One flip action per face: the button's ::after covers the whole face, so a tap anywhere turns the card. */
+.flip {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  justify-self: center;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.flip::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+
+.flip:focus-visible {
+  outline: none;
+}
+
+/* Controls that sit on a face (audio) stay above the stretched flip button. */
+.raised {
+  position: relative;
+  z-index: 1;
+}
+
+/* On the back, the examples sit tighter than on the old single-face card so the back fits a phone step. */
+.backFace .example {
+  padding: 8px 12px;
+}
+
+.backFace .meaning {
+  gap: 6px;
+}
+
+.backFace .flip {
+  min-height: 44px;
+  margin-top: -2px;
+}
+
+.backWord {
+  margin: 0;
+  color: var(--muted);
+  font-size: calc(16px + var(--font-size-offset, 0px));
+  font-weight: 650;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faces,
+  .face,
+  .face[inert] {
+    transition: none;
+  }
+}
+
 .saveRow {
   display: grid;
   gap: 6px;

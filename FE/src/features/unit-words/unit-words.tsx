@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, BookmarkCheck, BookmarkPlus, Check, Eye, EyeOff, Layers, ListChecks, RotateCcw, Volume2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookmarkCheck, BookmarkPlus, Check, Layers, ListChecks, RotateCcw, RotateCw, Volume2, X } from "lucide-react";
 import { AppCard } from "@/components/app-card";
 import { LessonActionBar } from "@/components/lesson-action-bar";
 import { LessonBackBar } from "@/components/lesson-back-bar";
@@ -134,20 +134,8 @@ function Cards({ words, path }: { words: UnitWord[]; path: WordPath }) {
   return <>
     <p className={styles.progress} aria-live="polite">{t.card(index + 1, words.length)}</p>
     <AppCard as="section" className={styles.flash} aria-labelledby="unit-word-term" data-unit-word={word.word}>
-      <div className={styles.termRow}>
-        <h2 id="unit-word-term" lang="en">{word.word}</h2>
-        <button type="button" className={styles.icon} aria-label={`${t.listen}: ${word.word}`} onClick={() => speak(word.word)}><Volume2 size={20} aria-hidden="true" /></button>
-      </div>
-      <p className={styles.meta}><span lang="en-GB" className={styles.ipa}>/{word.ipa}/</span><span>{t.partOfSpeech}: <span lang="en">{word.pos}</span></span><span className={styles.level}>{word.level}</span></p>
-      {word.collocation && <p className={styles.example}><span className={styles.label}>{t.collocation}</span><span lang="en">{word.collocation}</span></p>}
-      <p className={styles.example}><span className={styles.label}>{t.example}</span><span lang="en">{word.example}</span></p>
-      <button type="button" className={styles.secondary} aria-expanded={shown} aria-controls="unit-word-meaning" onClick={() => setShown(value => !value)}>
-        {shown ? <EyeOff size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}{shown ? t.hide : t.show}
-      </button>
-      {shown && <dl id="unit-word-meaning" className={styles.meaning}>
-        <div><dt>{t.meaning}</dt><dd lang={locale === "ja" ? "en" : locale}>{meaningIn(word, locale === "ja" ? "en" : locale)}</dd></div>
-        {locale !== "en" && locale !== "ja" && <div><dt>{t.definition}</dt><dd lang="en">{word.en}</dd></div>}
-      </dl>}
+      {/* UI-016: keyed by word, so the next card starts on its front without turning (and without showing its back). */}
+      <FlipCard key={word.word} word={word} shown={shown} onFlip={() => setShown(value => !value)} />
       <div className={styles.saveRow}>
         {guest ? <p className={styles.muted}>{t.guestSave} <Link href="/login" prefetch={false}>{t.signIn}</Link></p>
           : <>
@@ -164,6 +152,49 @@ function Cards({ words, path }: { words: UnitWord[]; path: WordPath }) {
       <button type="button" className={styles.primary} data-action="primary" disabled={index === words.length - 1} onClick={() => go(index + 1)}>{t.next}<ArrowRight size={17} aria-hidden="true" /></button>
     </LessonActionBar>
   </>;
+}
+
+/**
+ * UI-016: a two-sided flashcard. Each face has one flip button stretched over the face, so a tap anywhere on the card
+ * turns it while the audio button stays its own control. The hidden face is inert and aria-hidden; once the turn ends
+ * it is also visibility: hidden (CSS), so only the visible face is read, tabbed to or matched.
+ */
+function FlipCard({ word, shown, onFlip }: { word: UnitWord; shown: boolean; onFlip: () => void }) {
+  const { locale } = useLocale();
+  const t = unitWordsCopy[locale];
+  const meaningLocale = locale === "ja" ? "en" : locale;
+  const front = useRef<HTMLButtonElement>(null);
+  const back = useRef<HTMLButtonElement>(null);
+  const turned = useRef(false);
+  // Focus follows the learner to the face they turned to; a new card (remount) keeps focus where it was.
+  useEffect(() => {
+    if (!turned.current) return;
+    turned.current = false;
+    (shown ? back : front).current?.focus();
+  }, [shown]);
+  const flip = () => { turned.current = true; onFlip(); };
+  return <div className={styles.flipCard} data-flipped={shown ? "" : undefined}>
+    <div className={styles.faces}>
+      <div className={`${styles.face} ${styles.frontFace}`} data-face="front" inert={shown} aria-hidden={shown || undefined}>
+        <div className={styles.termRow}>
+          <h2 id="unit-word-term" lang="en">{word.word}</h2>
+          <button type="button" className={`${styles.icon} ${styles.raised}`} aria-label={`${t.listen}: ${word.word}`} onClick={() => speak(word.word)}><Volume2 size={20} aria-hidden="true" /></button>
+        </div>
+        <p className={styles.meta}><span lang="en-GB" className={styles.ipa}>/{word.ipa}/</span><span>{t.partOfSpeech}: <span lang="en">{word.pos}</span></span><span className={styles.level}>{word.level}</span></p>
+        <button type="button" ref={front} className={styles.flip} onClick={flip}><RotateCw size={17} aria-hidden="true" />{t.show}</button>
+      </div>
+      <div className={`${styles.face} ${styles.backFace}`} data-face="back" inert={!shown} aria-hidden={!shown || undefined}>
+        <p className={styles.backWord} lang="en">{word.word}</p>
+        <dl className={styles.meaning}>
+          <div><dt>{t.meaning}</dt><dd lang={meaningLocale}>{meaningIn(word, meaningLocale)}</dd></div>
+          {locale !== "en" && locale !== "ja" && <div><dt>{t.definition}</dt><dd lang="en">{word.en}</dd></div>}
+        </dl>
+        {word.collocation && <p className={styles.example}><span className={styles.label}>{t.collocation}</span><span lang="en">{word.collocation}</span></p>}
+        <p className={styles.example}><span className={styles.label}>{t.example}</span><span lang="en">{word.example}</span></p>
+        <button type="button" ref={back} className={styles.flip} onClick={flip}><RotateCcw size={17} aria-hidden="true" />{t.hide}</button>
+      </div>
+    </div>
+  </div>;
 }
 
 function Quiz({ words, onCards }: { words: UnitWord[]; onCards: () => void }) {

@@ -10,7 +10,7 @@ Source lists (`source/*.csv`, columns `word,rank,definition`):
 
 Downloaded on 2026-11-20 from https://www.newgeneralservicelist.com/ (stats CSV for ranks, the easy-English definition files for definitions). License: https://creativecommons.org/licenses/by-sa/4.0/. The user approved bundling under these terms on 2026-11-20 (VOCAB-011).
 
-Changes made to the source data: lower-cased words, whitespace in definitions normalized, TSL decoded from Latin-1, and definitions written for this project where the source file had none: `email` (NGSL); `e-book`, `résumé`, `café`, `entrée`, `smartphone`, `by-law` (TSL); `headquarters`, `cheer`, `descendent` (NAWL).
+Changes made to the source data: lower-cased words, whitespace in definitions normalized, TSL decoded from Latin-1, and definitions written for this project where the source file had none: `email` (NGSL); `e-book`, `résumé`, `café`, `entrée`, `smartphone`, `by-law` (TSL); `headquarters`, `cheer`, `descendent` (NAWL). One typo in the TSL definition of `memo` is corrected in `tsl.csv` itself ("somethng" → "something", 2026-12-04).
 
 Topic files (`topics/*.txt`) group each level into topics and add a short Vietnamese gloss per word. The glosses and groupings are AI-authored and awaiting review. They are derived from the lists above, so they are shared under the same CC BY-SA 4.0 license, as is the generated data in `src/features/word-sets/data/`.
 

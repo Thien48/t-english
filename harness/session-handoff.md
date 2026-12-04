@@ -1,5 +1,12 @@
 # Session handoff
 
+## 2026-12-04 — UI-016 completed and pushed; local database at V23
+
+- Branch `main`, everything committed and pushed (see `git log`): UI-016 flip flashcards (completed after the user's V2) and the TSL `memo` typo fix. No feature is `in_progress`.
+- `blocked` on the user's review: GRAMMAR-002 (V2, V3), SPEAKING-003 (V2, V3, V4), TEST-001 (V2, V3).
+- Local dev database migrated to V23 with the user's authorization. Shared/production databases still need V21–V23 (see docs/migrations) and the lesson-document import for LISTENING-009, READING-004 and SPEAKING-003; both need authorization.
+- Known, not tracked yet: the app header wraps at 768px with L text.
+
 ## 2026-12-04 — Batch committed and pushed; TEST-001 waits on review; next: flashcard flip (new UI feature)
 
 - Branch `main`. Everything from the 2026-12-02 sessions plus today's fixes is in one commit (see `git log`): LISTENING-009, READING-004, VOCAB-010 (completed), GRAMMAR-002, SPEAKING-003 and TEST-001 (V1 only, `blocked` on the user's review), the lesson-content `localizedText` fix and three test-race fixes. `node harness/verify.mjs --frontend` passed before the commit.

@@ -72,7 +72,39 @@ describe("unit words page", () => {
     expect(saveWordNote).toHaveBeenCalledWith(expect.objectContaining({ term: "family", meaningEs: "familia", licenseName: "CC BY-SA 4.0" }));
     await user.click(screen.getByRole("button", { name: /^Tiếp/ }));
     expect(screen.getByRole("heading", { level: 2, name: "mother" })).toBeVisible();
-    expect(screen.queryByRole("button", { name: "Hiện nghĩa", expanded: true })).toBeNull();
+    // UI-016: the next card starts on its front.
+    expect(screen.getByRole("button", { name: "Hiện nghĩa" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Ẩn nghĩa" })).toBeNull();
+  });
+
+  // UI-016-AC1/AC2: one flip action per face, focus follows the turn, only the visible face is exposed.
+  it("turns the flashcard with the flip button, moves focus to the shown face and keeps audio separate", async () => {
+    const user = userEvent.setup();
+    const speech = { speak: vi.fn(), cancel: vi.fn(), getVoices: () => [] };
+    vi.stubGlobal("speechSynthesis", speech);
+    vi.stubGlobal("SpeechSynthesisUtterance", class { constructor(public text: string) {} });
+    render(<LocaleProvider><UnitWords /></LocaleProvider>);
+    await user.click(await screen.findByRole("button", { name: "Mở: Unit 2 – Gia đình" }));
+    const card = screen.getByRole("region", { name: "family" });
+    expect(card.querySelector("[data-flipped]")).toBeNull();
+    expect(screen.getByText("Định nghĩa tiếng Anh").closest("[aria-hidden=\"true\"]")).not.toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Nghe: family" }));
+    expect(speech.speak).toHaveBeenCalledTimes(1);
+    expect(card.querySelector("[data-flipped]")).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Hiện nghĩa" }));
+    expect(card.querySelector("[data-flipped]")).not.toBeNull();
+    expect(screen.getByRole("button", { name: "Ẩn nghĩa" })).toHaveFocus();
+    expect(screen.getByText("Định nghĩa tiếng Anh").closest("[aria-hidden]")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Nghe: family" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Lưu vào sổ từ" })).toBeVisible();
+
+    await user.keyboard(" ");
+    expect(card.querySelector("[data-flipped]")).toBeNull();
+    expect(screen.getByRole("button", { name: "Hiện nghĩa" })).toHaveFocus();
+    expect(screen.getByText("Định nghĩa tiếng Anh").closest("[aria-hidden=\"true\"]")).not.toBeNull();
+    vi.unstubAllGlobals();
   });
 
   it("shows a save failure and lets guests study without saving", async () => {
