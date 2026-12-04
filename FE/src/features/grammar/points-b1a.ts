@@ -1,13 +1,13 @@
-import { grammarDraft, point, type GrammarPoint } from "./model";
+import { grammarReviewB1B2, point, type GrammarPoint } from "./model";
 
 // GRAMMAR-002: B1 points, part 1 (units 29–34). Original content; Core Inventory wording per harness/grammar-core-inventory-check.md.
-// Every drill is a draft until the owner reviews it (GRAMMAR-002-V3). Composition per point: 3 choice (2 TOEIC Part 5/6 style),
+// Reviewed by the project owner on 2026-12-04 (GRAMMAR-002-V3). Composition per point: 3 choice (2 TOEIC Part 5/6 style),
 // 2 gap, 1 reorder, 1 error correction and 3 sentence transformations.
 const L = (en: string, vi: string, es: string) => ({ en, vi, es });
-const draft = (spec: Parameters<typeof point>[0]): GrammarPoint => point(spec, grammarDraft);
+const reviewed = (spec: Parameters<typeof point>[0]): GrammarPoint => point(spec, grammarReviewB1B2);
 
 export const b1aPoints: GrammarPoint[] = [
-  draft({
+  reviewed({
     id: "grammar.b1.present-perfect-vs-past-simple", unit: 29, cefr: "B1", coreInventory: { level: "B1", wording: "Present perfect/past simple" },
     title: L("Present perfect or past simple", "Hiện tại hoàn thành hay quá khứ đơn", "Present perfect o pasado simple"),
     rule: L(
@@ -37,7 +37,7 @@ export const b1aPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“The last time I saw him was in May.” → “I haven't ___ him since May.”", accepted: ["seen"], why: L("Haven't + seen + since.", "Haven't + seen + since.", "Haven't + seen + since.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b1.present-perfect-continuous", unit: 30, cefr: "B1", coreInventory: { level: "B1", wording: "Present perfect continuous" },
     title: L("Present perfect continuous", "Hiện tại hoàn thành tiếp diễn", "Present perfect continuous"),
     rule: L(
@@ -67,7 +67,7 @@ export const b1aPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“Her eyes are red. She cried a lot earlier.” → “Her eyes are red because she ___.”", accepted: ["has been crying"], why: L("A recent activity with a result now.", "Hoạt động vừa xong có kết quả hiện tại.", "Actividad reciente con resultado ahora.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b1.past-perfect", unit: 31, cefr: "B1", coreInventory: { level: "B1", wording: "Past perfect" },
     title: L("Past perfect", "Quá khứ hoàn thành", "Pasado perfecto (past perfect)"),
     rule: L(
@@ -97,7 +97,7 @@ export const b1aPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“It was my first time on a plane.” → “I ___ never flown before.”", accepted: ["had"], why: L("Had never + participle.", "Had never + quá khứ phân từ.", "Had never + participio.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b1.used-to-would", unit: 32, cefr: "B1", coreInventory: { level: "B1", wording: "Used to; Would expressing habit in the past" },
     title: L("Used to and would for past habits", "Used to và would cho thói quen trong quá khứ", "Used to y would para hábitos pasados"),
     rule: L(
@@ -127,7 +127,7 @@ export const b1aPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“He doesn't smoke now, but he smoked before.” → “He ___ smoke.”", accepted: ["used to"], why: L("A past habit that stopped.", "Thói quen quá khứ đã chấm dứt.", "Hábito pasado que terminó.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b1.future-prediction-continuous", unit: 33, cefr: "B1", coreInventory: { level: "B1", wording: "Will and going to, for prediction; Future continuous" },
     title: L("Predictions and the future continuous", "Dự đoán và tương lai tiếp diễn", "Predicciones y futuro continuo"),
     rule: L(
@@ -157,7 +157,7 @@ export const b1aPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“Don't phone at eight, because I'll be in the middle of dinner.” → “Don't phone at eight. I ___ dinner.”", accepted: ["will be having", "'ll be having"], why: L("In progress at eight: will be having.", "Đang diễn ra lúc tám giờ: will be having.", "En curso a las ocho: will be having.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b1.second-third-conditionals", unit: 34, cefr: "B1", coreInventory: { level: "B1", wording: "Conditionals, 2nd and 3rd" },
     title: L("Second and third conditionals", "Câu điều kiện loại 2 và loại 3", "Condicionales segundo y tercero"),
     rule: L(

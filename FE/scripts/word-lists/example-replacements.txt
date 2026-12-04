@@ -1,0 +1,1817 @@
+# VOCAB-014: word-set examples replaced because the Tatoeba sentence did not fit the word's definition.
+# level|word|reason|old Tatoeba id|en|vi  (reason: S other sense or idiom, V wrong Vietnamese, T unsuitable). Sentences are original, written for this project, awaiting review.
+a1|it|S|1347|I bought a new bag, but it is too small.|Tôi đã mua một chiếc túi mới, nhưng nó quá nhỏ.
+a1|that|SV|1315|Can you pass me that book on the shelf?|Bạn đưa giúp tôi quyển sách kia trên kệ được không?
+a1|which|S|29432|Which colour do you like, red or blue?|Bạn thích màu nào, đỏ hay xanh?
+a1|who|S|1577|Who is that man at the door?|Người đàn ông ở cửa là ai vậy?
+a1|another|V|1313|Can I have another cup of tea?|Cho tôi thêm một tách trà nữa được không?
+a1|else|S|24783|Hurry up, or else you will miss the bus.|Nhanh lên, nếu không bạn sẽ lỡ xe buýt.
+a1|themselves|S|306804|The children made dinner by themselves.|Bọn trẻ tự nấu bữa tối.
+a1|the|S|1292|I bought a shirt and a hat. The shirt was cheap.|Tôi mua một cái áo sơ mi và một cái mũ. Cái áo sơ mi thì rẻ.
+a1|of|SV|1315|She is a friend of my sister.|Cô ấy là bạn của chị tôi.
+a1|to|S|1277|We walked to the station.|Chúng tôi đi bộ đến nhà ga.
+a1|a|S|1286|I have a brother and two sisters.|Tôi có một anh trai và hai chị gái.
+a1|have|V|1345|I have a small car.|Tôi có một chiếc ô tô nhỏ.
+a1|will|T|1400|I will call you tomorrow.|Ngày mai tôi sẽ gọi cho bạn.
+a1|there|V|1390|Put the box over there, please.|Làm ơn đặt cái hộp ở đằng kia.
+a1|no|S|1427|There is no milk in the fridge.|Trong tủ lạnh không còn sữa.
+a1|should|V|1577|You should drink more water.|Bạn nên uống nhiều nước hơn.
+a1|may|S|15908|It may rain this afternoon.|Chiều nay trời có thể mưa.
+a1|must|S|1584|You must wear a helmet on a motorbike.|Bạn phải đội mũ bảo hiểm khi đi xe máy.
+a1|and|S|1553|I bought bread and milk.|Tôi đã mua bánh mì và sữa.
+a1|as|S|1637|My brother is as tall as my father.|Anh trai tôi cao bằng bố tôi.
+a1|so|S|1424|It was raining, so we stayed at home.|Trời mưa nên chúng tôi ở nhà.
+a1|if|S|1292|If it rains, we will stay inside.|Nếu trời mưa, chúng tôi sẽ ở trong nhà.
+a1|when|S|1309|When does the next train leave?|Khi nào chuyến tàu tiếp theo khởi hành?
+a1|just|S|1288|I have just finished my homework.|Tôi vừa làm xong bài tập về nhà.
+a1|then|S|1535|I lived in Hue then, so I didn't know him.|Hồi đó tôi sống ở Huế nên tôi không biết anh ấy.
+a1|only|V|1581|She is the only person who knows the answer.|Cô ấy là người duy nhất biết câu trả lời.
+a1|how|V|1599|Can you show me how this machine works?|Bạn chỉ cho tôi cách cái máy này hoạt động được không?
+a1|even|S|1399|Everyone was tired, even the teacher.|Ai cũng mệt, ngay cả thầy giáo.
+a1|since|S|35433|I have lived here since 2015.|Tôi đã sống ở đây từ năm 2015.
+a1|though|S|1447|Though it was late, she kept working.|Dù đã muộn, cô ấy vẫn tiếp tục làm việc.
+a1|yet|S|1637|The bus hasn't arrived yet.|Xe buýt vẫn chưa đến.
+a1|in|V|1360|The keys are in my bag.|Chìa khóa ở trong túi của tôi.
+a1|for|S|1286|This knife is for cutting bread.|Con dao này dùng để cắt bánh mì.
+a1|up|S|1337|She climbed up the ladder.|Cô ấy trèo lên cái thang.
+a1|out|T|1722|He took the phone out of his pocket.|Anh ấy lấy điện thoại ra khỏi túi.
+a1|over|SV|1599|A plane flew over our house.|Một chiếc máy bay bay qua nhà chúng tôi.
+a1|off|S|21209|The cup fell off the table.|Cái cốc rơi khỏi bàn.
+a1|under|S|1826|The cat is sleeping under the table.|Con mèo đang ngủ dưới gầm bàn.
+a1|against|S|241925|Most people voted against the new plan.|Phần lớn mọi người bỏ phiếu chống lại kế hoạch mới.
+a1|per|V|561807|The speed limit here is 50 kilometres per hour.|Giới hạn tốc độ ở đây là 50 ki-lô-mét một giờ.
+a1|along|SV|28492|We walked along the river.|Chúng tôi đi bộ dọc bờ sông.
+a1|toward|S|315253|The dog ran toward the boy.|Con chó chạy về phía cậu bé.
+a1|above|S|56941|There is a clock above the door.|Có một cái đồng hồ phía trên cửa ra vào.
+a1|forward|S|2106|Please take one step forward.|Vui lòng bước lên phía trước một bước.
+a1|behind|SV|24406|The garden is behind the house.|Khu vườn ở phía sau ngôi nhà.
+a1|all|S|1467|She was all alone in the house.|Cô ấy hoàn toàn một mình trong nhà.
+a1|one|T|1544|There is only one apple left.|Chỉ còn lại một quả táo.
+a1|some|S|25383|Some man called you this morning.|Sáng nay có một người đàn ông nào đó gọi cho bạn.
+a1|first|S|24916|January is the first month of the year.|Tháng Một là tháng đầu tiên của năm.
+a1|any|V|1610|Do you have any questions?|Bạn có câu hỏi nào không?
+a1|most|S|1627|Most students walk to school.|Hầu hết học sinh đi bộ đến trường.
+a1|such|V|1898|It was such a lovely day.|Đó là một ngày thật đẹp.
+a1|last|S|1318|I saw her last week.|Tôi gặp cô ấy tuần trước.
+a1|really|T|1680|This soup is really hot.|Món súp này thật sự rất nóng.
+a1|lot|V|2083|There are a lot of people at the market.|Ở chợ có rất nhiều người.
+a1|number|S|22196|Write the number 7 on the board.|Hãy viết số 7 lên bảng.
+a1|part|V|2150|I only read the first part of the book.|Tôi mới đọc phần đầu của cuốn sách.
+a1|each|S|26095|Each student has a desk.|Mỗi học sinh có một cái bàn.
+a1|every|V|1360|I drink coffee every morning.|Sáng nào tôi cũng uống cà phê.
+a1|few|T|30778|I have a few friends in Hanoi.|Tôi có vài người bạn ở Hà Nội.
+a1|second|S|27236|She won second prize in the contest.|Cô ấy giành giải nhì trong cuộc thi.
+a1|less|S|40393|I spend less money on food now.|Bây giờ tôi tiêu ít tiền hơn cho đồ ăn.
+a1|least|SV|2162|This is the least expensive phone in the shop.|Đây là chiếc điện thoại rẻ nhất trong cửa hàng.
+a1|rather|S|2474|The test was rather difficult.|Bài kiểm tra khá khó.
+a1|bit|S|48422|She ate a bit of cake.|Cô ấy ăn một chút bánh.
+a1|full|T|53131|The bus was full, so we waited.|Xe buýt đã đầy nên chúng tôi đợi.
+a1|certain|V|2862824|I am certain that he will come.|Tôi chắc chắn rằng anh ấy sẽ đến.
+a1|long|S|1438|This is a very long road.|Đây là một con đường rất dài.
+a1|start|S|33253|We missed the start of the film.|Chúng tôi đã lỡ phần đầu của bộ phim.
+a1|late|S|2061|We arrived in the late afternoon.|Chúng tôi đến vào cuối buổi chiều.
+a1|end|S|1287|Turn left at the end of the street.|Rẽ trái ở cuối con đường.
+a1|week|V|1474|I go swimming twice a week.|Tôi đi bơi hai lần một tuần.
+a1|always|V|1345|She always walks to work.|Cô ấy luôn đi bộ đi làm.
+a1|early|S|2348|The train arrived early today.|Hôm nay tàu đến sớm.
+a1|once|V|1316|I have been to Japan once.|Tôi đã đến Nhật Bản một lần.
+a1|present|V|1753|I bought a present for my mother.|Tôi đã mua một món quà cho mẹ.
+a1|often|V|255061|I often read before bed.|Tôi thường đọc sách trước khi ngủ.
+a1|ever|T|1335|Have you ever seen snow?|Bạn đã bao giờ nhìn thấy tuyết chưa?
+a1|past|S|39315|In the past, people wrote letters by hand.|Ngày xưa, người ta viết thư bằng tay.
+a1|morning|V|1360|The shop opens at nine in the morning.|Cửa hàng mở cửa lúc chín giờ sáng.
+a1|sometimes|V|25866|I sometimes take the bus to school.|Thỉnh thoảng tôi đi xe buýt đến trường.
+a1|people|T|1544|Many people visit this park on Sundays.|Nhiều người đến công viên này vào Chủ nhật.
+a1|life|SV|1315|There is no life on the moon.|Không có sự sống trên mặt trăng.
+a1|love|S|28737|I love my grandparents very much.|Tôi rất yêu ông bà của mình.
+a1|face|S|28765|She washed her face with cold water.|Cô ấy rửa mặt bằng nước lạnh.
+a1|individual|S|31853|Every individual has the right to vote.|Mỗi cá nhân đều có quyền bầu cử.
+a1|human|S|28876|Dogs can hear sounds that humans cannot.|Chó có thể nghe những âm thanh mà con người không nghe được.
+a1|die|T|1315990|My old dog died last year.|Con chó già của tôi đã chết năm ngoái.
+a1|bear|T|781039|We saw a brown bear in the forest.|Chúng tôi đã nhìn thấy một con gấu nâu trong rừng.
+a1|work|S|16358|She goes to work by bus.|Cô ấy đi làm bằng xe buýt.
+a1|school|V|1360|Our school has a big library.|Trường chúng tôi có một thư viện lớn.
+a1|course|S|31849|The river changed its course after the flood.|Con sông đã đổi dòng chảy sau trận lũ.
+a1|question|S|1417|The police questioned the driver for an hour.|Cảnh sát đã thẩm vấn người tài xế trong một giờ.
+a1|plan|S|30608|We are planning a trip to Da Lat.|Chúng tôi đang lên kế hoạch cho một chuyến đi Đà Lạt.
+a1|example|V|3232531|This house is a good example of old Hanoi homes.|Ngôi nhà này là một ví dụ điển hình về nhà cổ Hà Nội.
+a1|program|V|57470|The school has a new reading program for children.|Trường có một chương trình đọc sách mới cho trẻ em.
+a1|learn|V|1474|Children learn quickly by playing.|Trẻ em học rất nhanh qua việc chơi.
+a1|level|S|2116714|They had to level the ground before building the house.|Họ phải san phẳng mặt đất trước khi xây nhà.
+a1|class|S|2338|Her family belonged to the middle class.|Gia đình cô ấy thuộc tầng lớp trung lưu.
+a1|research|S|49634|She is researching the history of her town.|Cô ấy đang nghiên cứu lịch sử thị trấn của mình.
+a1|step|S|2005|Be careful, the top step is broken.|Cẩn thận, bậc thang trên cùng bị hỏng.
+a1|phone|S|279364|I'll phone you when I get home.|Tôi sẽ gọi điện cho bạn khi về đến nhà.
+a1|practice|S|46703|You need to practice speaking every day.|Bạn cần luyện nói mỗi ngày.
+a1|money|T|1855|I don't have enough money for a new phone.|Tôi không có đủ tiền để mua điện thoại mới.
+a1|market|S|21204|We buy fresh fish at the market every Sunday.|Chủ nhật nào chúng tôi cũng mua cá tươi ở chợ.
+a1|service|S|35335|We service our car every six months.|Chúng tôi bảo dưỡng ô tô sáu tháng một lần.
+a1|result|S|13724893|The accident resulted from a broken brake.|Vụ tai nạn xảy ra do phanh bị hỏng.
+a1|offer|S|16829|She offered me a job at her company.|Cô ấy đã đề nghị cho tôi một công việc ở công ty cô ấy.
+a1|cost|V|1632|The cost of the trip was higher than we expected.|Chi phí chuyến đi cao hơn chúng tôi nghĩ.
+a1|price|S|18604|The new phone is priced at 500 dollars.|Chiếc điện thoại mới được định giá 500 đô la.
+a1|deal|S|2031940|It's your turn to deal the cards.|Đến lượt bạn chia bài.
+a1|value|S|13872712|The expert valued the old painting at ten thousand dollars.|Chuyên gia định giá bức tranh cổ là mười nghìn đô la.
+a1|sale|T|14026117|The sale of the house took three months.|Việc bán căn nhà mất ba tháng.
+a1|produce|S|13603029|This factory produces ten thousand bikes a year.|Nhà máy này sản xuất mười nghìn chiếc xe đạp mỗi năm.
+a1|account|S|303731|I opened a bank account last week.|Tôi đã mở một tài khoản ngân hàng tuần trước.
+a1|customer|V|29511|The shop gives every customer a small gift.|Cửa hàng tặng mỗi khách hàng một món quà nhỏ.
+a1|charge|S|303346|The hotel charges 50 dollars a night.|Khách sạn tính giá 50 đô la một đêm.
+a1|case|S|3735940|In this case, the driver was not to blame.|Trong trường hợp này, người lái xe không có lỗi.
+a1|fact|V|16509|It is a fact that the earth goes around the sun.|Trái đất quay quanh mặt trời là một sự thật.
+a1|process|S|2938671|The bank will process your application in two days.|Ngân hàng sẽ xử lý hồ sơ của bạn trong hai ngày.
+a1|public|S|1027030|This is a public park, so anyone can use it.|Đây là công viên công cộng nên ai cũng có thể vào.
+a1|story|V|1898|He told us the story of how he met his wife.|Anh ấy kể cho chúng tôi nghe câu chuyện anh đã gặp vợ mình như thế nào.
+a1|power|S|39190|The police have the power to stop any car.|Cảnh sát có quyền dừng bất kỳ chiếc xe nào.
+a1|town|V|53844|Our town has a small market and a school.|Thị trấn của chúng tôi có một khu chợ nhỏ và một ngôi trường.
+a1|social|S|265341|The club organises social events every Friday evening.|Câu lạc bộ tổ chức các buổi giao lưu vào mỗi tối thứ Sáu.
+a1|political|V|244726|There are two main political parties in the country.|Nước này có hai đảng chính trị chính.
+a1|general|S|2380|There is a general feeling that prices are too high.|Nhìn chung mọi người đều cảm thấy giá cả quá cao.
+a1|law|V|295669|In this country, the law says you must wear a seat belt.|Ở nước này, luật quy định bạn phải thắt dây an toàn.
+a1|position|S|30806|Check the position of the ship on the map.|Hãy kiểm tra vị trí của con tàu trên bản đồ.
+a1|major|S|6658549|Traffic is a major problem in big cities.|Giao thông là một vấn đề lớn ở các thành phố lớn.
+a1|especially|T|13858162|It is especially cold this winter.|Mùa đông năm nay đặc biệt lạnh.
+a1|particular|S|33531|Is there a particular book you want to read?|Có cuốn sách cụ thể nào bạn muốn đọc không?
+a1|thing|S|1335|What's that thing on the table?|Cái thứ trên bàn kia là gì vậy?
+a1|point|S|25808|It's rude to point at people.|Chỉ tay vào người khác là bất lịch sự.
+a1|home|V|24038|Their home is near the river.|Nhà của họ ở gần con sông.
+a1|kind|V|1315|What kind of music do you like?|Bạn thích thể loại nhạc nào?
+a1|form|S|58338|Ice is a form of water.|Băng là một dạng của nước.
+a1|line|S|30564|Draw a straight line under your name.|Hãy kẻ một đường thẳng dưới tên của bạn.
+a1|side|S|1642|A square has four equal sides.|Hình vuông có bốn cạnh bằng nhau.
+a1|base|S|24916|Rice is the base of many Asian dishes.|Gạo là nền tảng của nhiều món ăn châu Á.
+a1|center|S|8411713|There is a fountain in the center of the square.|Có một đài phun nước ở giữa quảng trường.
+a1|light|S|25824|This bag is light enough for a child to carry.|Cái túi này đủ nhẹ để một đứa trẻ mang.
+a1|top|S|33850|We climbed to the top of the hill.|Chúng tôi leo lên đỉnh đồi.
+a1|model|S|58722|My son built a model of a plane.|Con trai tôi đã làm một mô hình máy bay.
+a1|door|V|1897|Someone is knocking at the door.|Có ai đó đang gõ cửa.
+a1|land|S|1481|The farmer bought more land to grow rice.|Người nông dân mua thêm đất để trồng lúa.
+a1|sign|S|30208|Dark clouds are a sign of rain.|Mây đen là dấu hiệu sắp mưa.
+a1|like|SV|1345|I like reading books in the evening.|Tôi thích đọc sách vào buổi tối.
+a1|mean|S|1408|What does this word mean?|Từ này có nghĩa là gì?
+a1|feel|V|1701|I feel happy when I'm with my family.|Tôi cảm thấy hạnh phúc khi ở bên gia đình.
+a1|interest|S|294631|History has always interested me.|Lịch sử luôn khiến tôi thấy hứng thú.
+a1|sure|SV|16509|Are you sure you locked the door?|Bạn có chắc là đã khóa cửa không?
+a1|concern|S|1561355|There is growing concern about air pollution.|Mối lo ngại về ô nhiễm không khí ngày càng tăng.
+a1|care|S|1392|She cares for her sick mother at home.|Cô ấy chăm sóc người mẹ bị ốm ở nhà.
+a1|expect|S|15829|We expect the train to arrive at noon.|Chúng tôi dự kiến tàu sẽ đến vào buổi trưa.
+a1|matter|S|2106|Is something the matter? You look worried.|Có chuyện gì vậy? Trông bạn có vẻ lo lắng.
+a1|figure|S|243085|I can't figure out how to open this box.|Tôi không nghĩ ra cách mở cái hộp này.
+a1|sense|S|16344|The dog sensed danger and started barking.|Con chó cảm nhận được nguy hiểm và bắt đầu sủa.
+a1|agree|S|68029|I agree with you about the plan.|Tôi đồng ý với bạn về kế hoạch đó.
+a1|explain|V|1347|Can you explain this rule to me again?|Bạn có thể giải thích lại quy tắc này cho tôi không?
+a1|see|S|1390|I can see the sea from my window.|Tôi có thể nhìn thấy biển từ cửa sổ.
+a1|look|S|2106|Look at the board, please.|Các em hãy nhìn lên bảng.
+a1|tell|V|2123|Can you tell me the way to the station?|Bạn có thể chỉ cho tôi đường đến nhà ga không?
+a1|show|S|1464|Can you show me how to use this app?|Bạn có thể chỉ cho tôi cách dùng ứng dụng này không?
+a1|ask|S|1397|She asked me for some help.|Cô ấy nhờ tôi giúp một chút.
+a1|hear|V|1736|I can hear birds singing outside.|Tôi có thể nghe thấy tiếng chim hót bên ngoài.
+a1|send|V|1313|I will send a package to my brother in Canada.|Tôi sẽ gửi một gói hàng cho anh trai ở Canada.
+a1|watch|S|17106|We watched the children play in the park.|Chúng tôi ngắm bọn trẻ chơi trong công viên.
+a1|share|S|2178|She bought shares in a technology company.|Cô ấy đã mua cổ phần của một công ty công nghệ.
+a1|receive|T|11373516|Did you receive my letter?|Bạn đã nhận được thư của tôi chưa?
+a1|go|S|1277|We go to the beach every summer.|Mùa hè nào chúng tôi cũng đi biển.
+a1|get|ST|1400|I get a letter from my aunt every month.|Tháng nào tôi cũng nhận được thư của cô tôi.
+a1|make|V|1610|My mother likes to make cakes for our birthdays.|Mẹ tôi thích làm bánh cho sinh nhật của chúng tôi.
+a1|take|S|1347|Please don't take my umbrella without asking.|Làm ơn đừng lấy ô của tôi mà không hỏi.
+a1|come|S|1309|Come here and look at this!|Lại đây mà xem cái này!
+a1|use|S|23651|Can I use your pen for a moment?|Tôi dùng bút của bạn một lát được không?
+a1|give|V|1753|Please give this book to your sister.|Làm ơn đưa cuốn sách này cho em gái bạn.
+a1|change|V|1599|The town has changed a lot in ten years.|Thị trấn đã thay đổi rất nhiều trong mười năm.
+a1|try|SV|29210|I tried to open the window, but it was stuck.|Tôi đã cố mở cửa sổ nhưng nó bị kẹt.
+a1|leave|V|1897|The bus leaves at seven o'clock.|Xe buýt khởi hành lúc bảy giờ.
+a1|put|SV|24783|Put your bag on the chair.|Hãy đặt túi của bạn lên ghế.
+a1|play|S|20065|The children play football after school.|Bọn trẻ chơi bóng đá sau giờ học.
+a1|keep|S|2125|You can keep the book; I don't need it.|Bạn cứ giữ cuốn sách, tôi không cần nữa.
+a1|set|S|34860|My uncle gave me a chess set.|Chú tôi tặng tôi một bộ cờ vua.
+a1|turn|S|23186|Turn the car around at the next corner.|Hãy quay đầu xe ở góc đường tiếp theo.
+a1|bring|S|305180|Please bring your friend to the party.|Hãy dẫn bạn của bạn đến bữa tiệc nhé.
+a1|move|S|35810|Can you help me move this table?|Bạn giúp tôi chuyển cái bàn này được không?
+a1|open|S|1575|The window is open, so it's cold in here.|Cửa sổ đang mở nên trong này lạnh.
+a1|hold|S|2087|Hold the cup with both hands.|Hãy cầm cốc bằng cả hai tay.
+a1|close|S|1897|Our house is close to the school.|Nhà chúng tôi ở gần trường.
+a1|spend|S|1598|I spend most of my money on books.|Tôi tiêu phần lớn tiền của mình vào sách.
+a1|train|S|1555|The train to Hanoi leaves at eight.|Chuyến tàu đi Hà Nội khởi hành lúc tám giờ.
+a1|lose|S|1538983|I always lose my keys in the morning.|Buổi sáng tôi lúc nào cũng làm mất chìa khóa.
+a1|stand|S|28142|We had to stand on the bus because there were no seats.|Chúng tôi phải đứng trên xe buýt vì không còn ghế.
+a1|fall|S|43510|She hurt her arm in a fall from her bike.|Cô ấy bị đau tay sau một cú ngã xe đạp.
+a1|visit|S|29407|We visited our grandparents last weekend.|Cuối tuần trước chúng tôi đã đến thăm ông bà.
+a1|grow|S|1337|These trees grow very fast.|Những cái cây này lớn rất nhanh.
+a1|return|SV|20457|He returned to his hometown after ten years.|Anh ấy trở về quê sau mười năm.
+a1|stop|S|25808|The bus stopped in front of the hotel.|Xe buýt dừng lại trước khách sạn.
+a1|break|S|1882|Be careful not to break the glasses.|Cẩn thận đừng làm vỡ mấy cái ly.
+a1|add|S|56093|If you add 2 and 3, you get 5.|Nếu cộng 2 với 3, bạn được 5.
+a1|pass|S|33629|We pass the old church on our way to school.|Chúng tôi đi ngang qua nhà thờ cổ trên đường đến trường.
+a1|rise|S|13858848|The sun rises in the east.|Mặt trời mọc ở hướng đông.
+a1|join|S|30629|Join the two pieces of wood with glue.|Hãy nối hai miếng gỗ lại bằng keo.
+a1|raise|S|1581|The shop raised its prices last month.|Cửa hàng đã tăng giá vào tháng trước.
+a1|way|V|1356|This is the easiest way to cook rice.|Đây là cách nấu cơm dễ nhất.
+a1|include|V|26127|The price includes breakfast.|Giá phòng đã bao gồm bữa sáng.
+a1|order|S|1366|We ordered pizza for dinner.|Chúng tôi đã gọi pizza cho bữa tối.
+a1|lead|S|29128|The guide will lead us through the old town.|Hướng dẫn viên sẽ dẫn chúng tôi đi qua khu phố cổ.
+a1|continue|V|57470|We will continue the meeting after lunch.|Chúng ta sẽ tiếp tục cuộc họp sau bữa trưa.
+a1|cause|S|238234|The heavy rain caused floods in the city.|Mưa lớn đã gây ngập lụt trong thành phố.
+a1|record|S|267993|She ran the race in record time.|Cô ấy chạy xong cuộc đua trong thời gian kỷ lục.
+a1|force|S|291523|The police forced him to leave the building.|Cảnh sát buộc anh ta rời khỏi tòa nhà.
+a1|remain|S|1989819|Only a few old houses remain in the village.|Trong làng chỉ còn lại vài ngôi nhà cổ.
+a1|appear|T|28532|A rainbow appeared after the rain.|Một cầu vồng xuất hiện sau cơn mưa.
+a1|cover|S|13915992|Put a cover on the pot to keep the soup hot.|Hãy đậy nắp nồi để giữ súp nóng.
+a1|condition|S|1826|The old car is still in good condition.|Chiếc ô tô cũ vẫn còn trong tình trạng tốt.
+a1|action|V|296360|Quick action by the driver saved many lives.|Hành động nhanh chóng của người tài xế đã cứu nhiều người.
+a1|right|S|2197|Turn right at the traffic lights.|Rẽ phải ở chỗ đèn giao thông.
+a1|great|S|17993|We had a great time at the beach.|Chúng tôi đã có khoảng thời gian tuyệt vời ở bãi biển.
+a1|little|S|1882|They live in a little house by the sea.|Họ sống trong một ngôi nhà nhỏ cạnh biển.
+a1|high|S|1360|That mountain is very high.|Ngọn núi đó rất cao.
+a1|important|V|2162|It is important to drink enough water.|Uống đủ nước là điều quan trọng.
+a1|possible|V|28905|Is it possible to finish the work by Friday?|Có thể hoàn thành công việc trước thứ Sáu không?
+a1|hard|S|1477|The bread was too hard to eat.|Bánh mì cứng quá không ăn được.
+a1|real|S|318661|Is that a real diamond?|Đó có phải kim cương thật không?
+a1|clear|S|271550|The teacher gave us clear instructions.|Cô giáo đã đưa ra hướng dẫn rõ ràng cho chúng tôi.
+a1|free|S|2158|Entry to the museum is free on Sundays.|Vào bảo tàng miễn phí vào Chủ nhật.
+a1|easy|T|28494|The first question was easy.|Câu hỏi đầu tiên rất dễ.
+a1|strong|S|19229|He is strong enough to lift that box.|Anh ấy đủ khỏe để nhấc cái hộp đó lên.
+a1|true|V|1637|Is it true that you are moving to Da Nang?|Có đúng là bạn sắp chuyển đến Đà Nẵng không?
+a2|boy|V|44656|The boy is playing with his dog.|Cậu bé đang chơi với con chó của mình.
+a2|itself|T|29225|The house itself is small, but the garden is big.|Bản thân ngôi nhà thì nhỏ, nhưng khu vườn thì rộng.
+a2|myself|S|20365|I made myself a cup of tea.|Tôi tự pha cho mình một tách trà.
+a2|character|S|718030|She has a kind and honest character.|Cô ấy có tính cách tốt bụng và trung thực.
+a2|guy|T|1542541|He's a nice guy who always helps his friends.|Anh ấy là một người tốt, luôn giúp đỡ bạn bè.
+a2|marry|T|5881237|They plan to marry next spring.|Họ dự định kết hôn vào mùa xuân tới.
+a2|yourself|SV|239675|Did you make this cake yourself?|Bạn tự làm chiếc bánh này à?
+a2|adult|S|4282381|Children must come with an adult.|Trẻ em phải đi cùng một người lớn.
+a2|male|V|43526|Most of the male students play football.|Hầu hết nam sinh đều chơi bóng đá.
+a2|daughter|V|20457|Their daughter is studying in Hanoi.|Con gái của họ đang học ở Hà Nội.
+a2|female|S|1213521|In this species, the female is larger than the male.|Ở loài này, con cái lớn hơn con đực.
+a2|somebody|V|1570|Somebody left a bag on the bus.|Ai đó đã để quên một chiếc túi trên xe buýt.
+a2|generation|S|1714995|Three generations live together in this house.|Ba thế hệ sống cùng nhau trong ngôi nhà này.
+a2|none|S|292625|None of my friends came to the party.|Không ai trong số bạn bè tôi đến bữa tiệc.
+a2|relative|S|403295|After the storm, the town returned to relative calm.|Sau cơn bão, thị trấn trở lại yên bình tương đối.
+a2|partner|V|71031|She started the shop with her business partner.|Cô ấy mở cửa hàng cùng với đối tác kinh doanh của mình.
+a2|kill|T|1359|This spray will kill the insects in the garden.|Loại thuốc xịt này sẽ diệt côn trùng trong vườn.
+a2|foot|S|49882|I hurt my foot while playing football.|Tôi bị đau chân khi chơi bóng đá.
+a2|heart|S|2118|Exercise keeps your heart healthy.|Tập thể dục giúp tim bạn khỏe mạnh.
+a2|drug|ST|6072466|This new drug can help people with heart problems.|Loại thuốc mới này có thể giúp người bị bệnh tim.
+a2|hospital|T|1850|She works as a nurse at the city hospital.|Cô ấy làm y tá ở bệnh viện thành phố.
+a2|treatment|S|13813516|The new workers complained about their unfair treatment.|Những công nhân mới phàn nàn về việc bị đối xử bất công.
+a2|energy|S|49302|I don't have the energy to go out tonight.|Tối nay tôi không còn sức để ra ngoài.
+a2|hair|V|16927|She has long black hair.|Cô ấy có mái tóc đen dài.
+a2|exercise|S|875639|I exercise in the park every morning.|Sáng nào tôi cũng tập thể dục trong công viên.
+a2|dead|S|46175|The plant is dead because nobody watered it.|Cái cây đã chết vì không ai tưới nước.
+a2|smile|S|312836|The baby smiled at her mother.|Em bé mỉm cười với mẹ.
+a2|blood|ST|23552|The nurse took some blood from my arm.|Y tá lấy một ít máu ở cánh tay tôi.
+a2|stress|S|253705|Don't stress about the exam; you are ready.|Đừng căng thẳng về kỳ thi, bạn đã sẵn sàng rồi.
+a2|sex|ST|402599|Please write your name, age and sex on the form.|Vui lòng ghi tên, tuổi và giới tính của bạn vào mẫu đơn.
+a2|drink|T|59839|You should drink a glass of water before breakfast.|Bạn nên uống một cốc nước trước bữa sáng.
+a2|key|V|1555004|I can't find the key to my car.|Tôi không tìm thấy chìa khóa xe ô tô.
+a2|plant|S|1938798|This plant needs a lot of sun.|Cái cây này cần nhiều ánh nắng.
+a2|wall|T|1766|There is a picture of my family on the wall.|Trên tường có một bức ảnh gia đình tôi.
+a2|window|V|2045|Please open the window; it's hot in here.|Làm ơn mở cửa sổ, trong này nóng quá.
+a2|tree|S|245644|There is a big tree in front of our house.|Có một cái cây lớn trước nhà chúng tôi.
+a2|card|S|1562143|Please show your ID card at the door.|Vui lòng xuất trình thẻ căn cước ở cửa.
+a2|fish|V|2474|There are many fish in this river.|Có rất nhiều cá trong con sông này.
+a2|file|S|1270315|You must file your tax form by the end of March.|Bạn phải nộp tờ khai thuế trước cuối tháng Ba.
+a2|bar|ST|1092352|The new rules bar students from using phones in class.|Quy định mới cấm học sinh dùng điện thoại trong lớp.
+a2|telephone|S|68171|We don't have a telephone in our holiday house.|Ngôi nhà nghỉ của chúng tôi không có điện thoại.
+a2|glass|S|1577|This bottle is made of glass.|Cái chai này được làm bằng thủy tinh.
+a2|hang|S|24466|Let's hang this photo on the wall.|Chúng ta treo bức ảnh này lên tường đi.
+a2|software|V|6766378|You need new software to open this file.|Bạn cần phần mềm mới để mở tệp này.
+a2|cook|S|309701|My father cooks dinner on Sundays.|Bố tôi nấu bữa tối vào Chủ nhật.
+a2|former|S|280827|The former president visited our school.|Cựu tổng thống đã đến thăm trường chúng tôi.
+a2|fire|S|34860|We sat around the fire and told stories.|Chúng tôi ngồi quanh đống lửa và kể chuyện.
+a2|nature|S|13603048|We love walking in nature at the weekend.|Chúng tôi thích đi dạo giữa thiên nhiên vào cuối tuần.
+a2|cold|V|21136|It's cold today, so wear a coat.|Hôm nay trời lạnh, nên hãy mặc áo khoác.
+a2|oil|S|253864|The country earns a lot of money from oil.|Đất nước này kiếm được nhiều tiền từ dầu mỏ.
+a2|dark|S|2350|It gets dark very early in winter.|Mùa đông trời tối rất sớm.
+a2|daily|S|21981|Reading the news is part of my daily routine.|Đọc tin tức là một phần thói quen hằng ngày của tôi.
+a2|rock|S|29352|The children sat on a big rock by the sea.|Bọn trẻ ngồi trên một tảng đá lớn cạnh biển.
+a2|immediately|T|299304|Please call me immediately if you need help.|Hãy gọi tôi ngay lập tức nếu bạn cần giúp đỡ.
+a2|wind|S|1519|The wind blew my hat off.|Gió thổi bay chiếc mũ của tôi.
+a2|dry|S|41093|Keep the bread in a dry place.|Hãy để bánh mì ở nơi khô ráo.
+a2|heat|S|262981|Heat the soup for five minutes.|Hâm nóng súp trong năm phút.
+a2|cool|S|921793|The evening air was cool and fresh.|Không khí buổi tối mát mẻ và trong lành.
+a2|wave|S|459123|The children waved goodbye to their grandmother.|Bọn trẻ vẫy tay chào tạm biệt bà.
+a2|river|V|45746|We swam in the river last summer.|Mùa hè năm ngoái chúng tôi bơi ở sông.
+a2|annual|V|22607|The school holds an annual sports day in May.|Trường tổ chức ngày hội thể thao hằng năm vào tháng Năm.
+a2|gas|S|7796085|Oxygen is a gas that we need to live.|Ô-xy là một chất khí mà chúng ta cần để sống.
+a2|space|S|534626|There is not enough space in the car for five people.|Trong xe không đủ chỗ cho năm người.
+a2|bank|T|238406|I need to go to the bank to get some money.|Tôi cần đến ngân hàng để rút ít tiền.
+a2|park|S|41032|You can park your bike behind the school.|Bạn có thể đỗ xe đạp phía sau trường.
+a2|region|T|2514687|This region is famous for its coffee.|Vùng này nổi tiếng về cà phê.
+a2|station|V|1555|The station is a ten-minute walk from here.|Nhà ga cách đây mười phút đi bộ.
+a2|hotel|V|46127|We stayed at a small hotel near the beach.|Chúng tôi ở một khách sạn nhỏ gần bãi biển.
+a2|beyond|S|48051|There is a small village beyond the hills.|Có một ngôi làng nhỏ phía bên kia những ngọn đồi.
+a2|restaurant|V|29511|This restaurant serves very good pho.|Nhà hàng này phục vụ món phở rất ngon.
+a2|welcome|S|273768|They gave us a warm welcome at the airport.|Họ chào đón chúng tôi nồng nhiệt ở sân bay.
+a2|farm|S|281477|My uncle has a farm with cows and chickens.|Chú tôi có một trang trại nuôi bò và gà.
+a2|ship|V|489744|The ship carries goods across the sea.|Con tàu chở hàng hóa qua biển.
+a2|apart|S|45409|The two towns are ten kilometres apart.|Hai thị trấn cách nhau mười ki-lô-mét.
+a2|spot|S|13483519|I spotted my teacher in the crowd.|Tôi tình cờ nhìn thấy cô giáo trong đám đông.
+a2|distance|V|25824|The distance from my house to school is two kilometres.|Khoảng cách từ nhà tôi đến trường là hai ki-lô-mét.
+a2|south|S|2721827|Some birds fly south in the winter.|Một số loài chim bay về phương nam vào mùa đông.
+a2|edge|V|20534|Don't put your cup near the edge of the table.|Đừng đặt cốc gần mép bàn.
+a2|camp|T|2958768|We set up camp near the lake.|Chúng tôi dựng trại gần hồ.
+a2|teach|S|1547677|My mother teaches English at a high school.|Mẹ tôi dạy tiếng Anh ở một trường cấp ba.
+a2|data|VT|327348|The scientists collected data from a thousand students.|Các nhà khoa học đã thu thập dữ liệu từ một nghìn học sinh.
+a2|evidence|T|393913|The police found new evidence at the scene.|Cảnh sát đã tìm thấy bằng chứng mới tại hiện trường.
+a2|source|V|2815087|The river is the main source of water for the village.|Con sông là nguồn nước chính của ngôi làng.
+a2|article|T|9414526|I read an interesting article about healthy food.|Tôi đã đọc một bài báo thú vị về đồ ăn lành mạnh.
+a2|analysis|V|22676|The analysis of the water showed no problems.|Kết quả phân tích nước không cho thấy vấn đề gì.
+a2|degree|S|13928927|Water boils at 100 degrees Celsius.|Nước sôi ở 100 độ C.
+a2|score|S|35602|He scored two goals in the match.|Anh ấy ghi hai bàn thắng trong trận đấu.
+a2|reference|S|11439129|In her essay, she referenced three studies.|Trong bài luận, cô ấy đã trích dẫn ba nghiên cứu.
+a2|search|S|274592|I searched everywhere for my glasses.|Tôi đã tìm kính của mình khắp nơi.
+a2|define|V|257388|A dictionary defines the meaning of words.|Từ điển định nghĩa nghĩa của các từ.
+a2|communication|S|59992|Good communication is important in a team.|Giao tiếp tốt rất quan trọng trong một nhóm.
+a2|correct|S|1535|Is this the correct answer?|Đây có phải là câu trả lời đúng không?
+a2|principle|V|42368|It is against my principles to lie.|Nói dối là trái với nguyên tắc của tôi.
+a2|examine|T|13841824|The doctor examined my eyes carefully.|Bác sĩ đã khám mắt cho tôi rất kỹ.
+a2|employee|V|1093432|The company has two hundred employees.|Công ty có hai trăm nhân viên.
+a2|manage|S|13493058|She manages a small hotel by the sea.|Cô ấy quản lý một khách sạn nhỏ cạnh biển.
+a2|firm|S|294631|This bed is too firm for me.|Cái giường này quá cứng đối với tôi.
+a2|management|V|22360|The management decided to open a new office.|Ban quản lý đã quyết định mở một văn phòng mới.
+a2|department|S|39360|She works in the sales department of a bank.|Cô ấy làm việc ở phòng kinh doanh của một ngân hàng.
+a2|interview|S|8052651|A reporter interviewed the new mayor yesterday.|Hôm qua một phóng viên đã phỏng vấn ông thị trưởng mới.
+a2|network|T|13580674|The city has a good network of buses.|Thành phố có một mạng lưới xe buýt tốt.
+a2|operation|SV|12855479|The new machine will be in operation next month.|Chiếc máy mới sẽ đi vào hoạt động vào tháng sau.
+a2|task|V|299091|My first task every morning is to check my email.|Việc đầu tiên tôi làm mỗi sáng là kiểm tra email.
+a2|operate|S|4356928|The lift does not operate during a fire.|Thang máy không hoạt động khi có hỏa hoạn.
+a2|professional|S|1904597|You should ask a professional accountant for advice.|Bạn nên hỏi ý kiến một kế toán chuyên nghiệp.
+a2|responsibility|S|259144|The job needs a person with a sense of responsibility.|Công việc này cần một người có tinh thần trách nhiệm.
+a2|agency|V|240847|We booked our holiday through a travel agency.|Chúng tôi đặt kỳ nghỉ qua một công ty du lịch.
+a2|agent|V|18803|Her agent finds work for her as an actress.|Người đại diện tìm việc diễn xuất cho cô ấy.
+a2|administration|V|21471|She works in the hospital administration.|Cô ấy làm việc trong bộ phận hành chính của bệnh viện.
+a2|executive|VT|68020|She is a senior executive at a bank.|Cô ấy là một giám đốc điều hành cấp cao ở một ngân hàng.
+a2|institution|V|48702|The university is an old institution with many famous teachers.|Trường đại học là một học viện lâu đời với nhiều giáo viên nổi tiếng.
+a2|chief|SV|16242|Rice is the chief crop of this area.|Lúa là cây trồng chính của vùng này.
+a2|labor|SV|20471|The workers labor in the fields all day.|Những người công nhân làm việc vất vả ngoài đồng cả ngày.
+a2|fund|SV|55398|The city will fund a new library.|Thành phố sẽ cấp vốn xây một thư viện mới.
+a2|industry|SV|23772|The car industry employs many people in this city.|Ngành công nghiệp ô tô sử dụng nhiều lao động ở thành phố này.
+a2|benefit|S|11377230|One benefit of the job is free lunch.|Một lợi ích của công việc này là bữa trưa miễn phí.
+a2|trade|S|805465|The two countries trade rice and coffee.|Hai nước buôn bán gạo và cà phê với nhau.
+a2|save|S|30513|The firefighters saved a child from the burning house.|Lính cứu hỏa đã cứu một đứa trẻ khỏi ngôi nhà đang cháy.
+a2|total|S|3152017|The total for the meal was forty dollars.|Tổng tiền bữa ăn là bốn mươi đô la.
+a2|poor|S|275389|His family was too poor to buy books.|Gia đình anh ấy quá nghèo nên không mua nổi sách.
+a2|campaign|S|273147|Parents are campaigning for a safer road near the school.|Các phụ huynh đang vận động để có con đường an toàn hơn gần trường.
+a2|average|T|3167530|He is of average height.|Anh ấy có chiều cao trung bình.
+a2|gain|SV|5002649|She gained a lot of experience in her first job.|Cô ấy đã tích lũy được nhiều kinh nghiệm trong công việc đầu tiên.
+a2|advantage|V|23276|Speaking two languages is a big advantage in this job.|Nói được hai thứ tiếng là một lợi thế lớn trong công việc này.
+a2|agreement|S|3152017|After a long talk, we finally reached an agreement.|Sau cuộc nói chuyện dài, cuối cùng chúng tôi đã đạt được thỏa thuận.
+a2|loss|S|1286|The company made a loss last year.|Năm ngoái công ty bị lỗ.
+a2|supply|S|279408|The farm supplies fresh milk to local shops.|Trang trại cung cấp sữa tươi cho các cửa hàng địa phương.
+a2|worth|V|4014256|This old watch is worth a lot of money.|Chiếc đồng hồ cũ này đáng giá rất nhiều tiền.
+a2|investment|V|21198|Buying a house is a good investment.|Mua nhà là một khoản đầu tư tốt.
+a2|quarter|SV|276021|I ate a quarter of the cake.|Tôi đã ăn một phần tư cái bánh.
+a2|bill|S|34456|Can we have the bill, please?|Cho chúng tôi xin hóa đơn được không?
+a2|profit|S|28848|The shop profited from the hot summer.|Cửa hàng đã kiếm lời nhờ mùa hè nóng bức.
+a2|property|T|665535|This land is the property of the city.|Mảnh đất này là tài sản của thành phố.
+a2|pound|S|73036|This bag of rice weighs ten pounds.|Bao gạo này nặng mười pao.
+a2|estimate|S|271940|The builder gave us an estimate for the new roof.|Người thợ xây đã đưa cho chúng tôi bản ước tính chi phí làm mái mới.
+a2|exchange|S|21981|We exchanged phone numbers after the class.|Chúng tôi đã trao đổi số điện thoại sau buổi học.
+a2|count|T|667948|Can you count the chairs in the room?|Bạn có thể đếm số ghế trong phòng không?
+a2|sample|S|13953120|You can sample the cheese before you buy it.|Bạn có thể nếm thử phô mai trước khi mua.
+a2|cheap|S|28473|Fruit is cheap at the market in summer.|Mùa hè trái cây ở chợ rất rẻ.
+a2|transfer|SV|18411|I will transfer the money to your account today.|Hôm nay tôi sẽ chuyển tiền vào tài khoản của bạn.
+a2|percentage|V|1440832|A large percentage of the students live near the school.|Một tỷ lệ lớn học sinh sống gần trường.
+a2|launch|STV|275731|They will launch a new rocket next month.|Họ sẽ phóng một tên lửa mới vào tháng tới.
+a2|consumer|V|30449|Consumers want cheaper and better products.|Người tiêu dùng muốn sản phẩm rẻ hơn và tốt hơn.
+a2|sector|V|240406|Many young people work in the tourism sector.|Nhiều người trẻ làm việc trong ngành du lịch.
+a2|advertise|S|273147|The shop advertises its sales in the local newspaper.|Cửa hàng quảng cáo các đợt giảm giá trên báo địa phương.
+a2|scale|V|23678|Please put your bag on the scale.|Vui lòng đặt túi của bạn lên cân.
+a2|security|S|326400|Security at the airport is very strict.|An ninh ở sân bay rất nghiêm ngặt.
+a2|personal|S|2242326|Please don't read my personal letters.|Làm ơn đừng đọc thư riêng của tôi.
+a2|fight|ST|258022|Two boys had a fight in the playground.|Hai cậu bé đã đánh nhau ở sân chơi.
+a2|court|SV|22728|The tennis court is behind the hotel.|Sân quần vợt ở phía sau khách sạn.
+a2|police|T|1400|Call the police if you see anything strange.|Hãy gọi cảnh sát nếu bạn thấy điều gì lạ.
+a2|attack|S|3360275|A big dog attacked our cat.|Một con chó lớn đã tấn công con mèo của chúng tôi.
+a2|section|V|16242|The sports section is at the back of the newspaper.|Mục thể thao nằm ở cuối tờ báo.
+a2|press|S|28765|Press the red button to stop the machine.|Nhấn nút đỏ để dừng máy.
+a2|nation|V|328610|The whole nation watched the football final.|Cả nước đã xem trận chung kết bóng đá.
+a2|link|S|8562543|This bridge links the island to the city.|Cây cầu này nối hòn đảo với thành phố.
+a2|unit|S|38398|Each unit of the book has a short test.|Mỗi bài của cuốn sách có một bài kiểm tra ngắn.
+a2|access|S|367132|The only access to the beach is down these steps.|Lối duy nhất xuống bãi biển là đi xuống những bậc thang này.
+a2|movement|S|279076|The second movement of the symphony is slow and quiet.|Chương hai của bản giao hưởng chậm và nhẹ nhàng.
+a2|modern|S|30564|They live in a modern flat in the city centre.|Họ sống trong một căn hộ hiện đại ở trung tâm thành phố.
+a2|post|S|301561|I'll post the letter on my way to work.|Tôi sẽ gửi lá thư trên đường đi làm.
+a2|survey|SV|44708|We surveyed 200 students about their reading habits.|Chúng tôi đã khảo sát 200 học sinh về thói quen đọc sách.
+a2|majority|T|13917797|The majority of students passed the exam.|Đa số học sinh đã đỗ kỳ thi.
+a2|content|S|11325179|The content of the website changes every week.|Nội dung của trang web thay đổi hằng tuần.
+a2|element|S|8767543|Trust is an important element of friendship.|Sự tin tưởng là một yếu tố quan trọng của tình bạn.
+a2|federal|SV|54987|The country has a federal system of government.|Đất nước này có hệ thống chính quyền liên bang.
+a2|peace|S|28495|After many years of war, the country is at peace.|Sau nhiều năm chiến tranh, đất nước đã có hòa bình.
+a2|conflict|S|44126|His story conflicts with what the witness said.|Lời kể của anh ta mâu thuẫn với những gì nhân chứng nói.
+a2|category|V|286350|The books are sorted into three categories.|Sách được chia thành ba loại.
+a2|enjoy|V|28905|We enjoyed the concert very much.|Chúng tôi rất thích buổi hòa nhạc.
+a2|surprise|S|18911|Let's surprise Mum with breakfast in bed.|Hãy làm mẹ bất ngờ bằng bữa sáng tại giường.
+a2|pause|V|25439|She paused for a moment before answering.|Cô ấy ngừng lại một chút trước khi trả lời.
+a2|race|V|49720|Fifty runners took part in the race.|Năm mươi vận động viên đã tham gia cuộc đua.
+a2|popular|T|1006075|Football is the most popular sport in Vietnam.|Bóng đá là môn thể thao phổ biến nhất ở Việt Nam.
+a2|beautiful|S|1480|What a beautiful garden you have!|Khu vườn của bạn đẹp quá!
+a2|match|S|307057|Our team won the match three to one.|Đội chúng tôi đã thắng trận đấu với tỷ số ba một.
+a2|fun|V|1599|The party was really fun.|Bữa tiệc thật sự rất vui.
+a2|dream|V|257837|I had a strange dream about flying last night.|Đêm qua tôi mơ một giấc mơ lạ về việc bay lượn.
+a2|scene|S|72496|In the first scene, two friends meet at a station.|Trong cảnh đầu tiên, hai người bạn gặp nhau ở nhà ga.
+a2|wonderful|V|54650|We had a wonderful holiday in Da Nang.|Chúng tôi đã có một kỳ nghỉ tuyệt vời ở Đà Nẵng.
+a2|band|T|4324054|My brother plays the guitar in a band.|Anh trai tôi chơi ghi-ta trong một ban nhạc.
+a2|excite|S|5073601|The news of the trip excited the children.|Tin về chuyến đi khiến bọn trẻ phấn khích.
+a2|photograph|V|46876|This photograph of my grandparents is fifty years old.|Bức ảnh ông bà tôi này đã năm mươi năm tuổi.
+a2|regard|S|1128180|He regarded the stranger carefully before opening the door.|Anh ấy quan sát kỹ người lạ trước khi mở cửa.
+a2|miss|S|54650|Hurry up or we'll miss the bus.|Nhanh lên kẻo chúng ta lỡ xe buýt.
+a2|forget|V|29320|Don't forget to bring your umbrella.|Đừng quên mang theo ô nhé.
+a2|notice|S|264815|Did you notice the new painting in the hall?|Bạn có để ý bức tranh mới ở sảnh không?
+a2|respect|S|2338|I respect my teacher for her hard work.|Tôi kính trọng cô giáo vì sự chăm chỉ của cô.
+a2|argue|S|1551627|She argued that the school day should start later.|Cô ấy lập luận rằng giờ học nên bắt đầu muộn hơn.
+a2|sorry|S|1541|I'm sorry I broke your cup.|Tôi xin lỗi vì đã làm vỡ cốc của bạn.
+a2|fear|S|248525|She has a fear of dogs.|Cô ấy sợ chó.
+a2|express|V|53502|It's hard to express my feelings in English.|Thật khó để diễn tả cảm xúc của tôi bằng tiếng Anh.
+a2|promise|S|324181|He promised to call me every day.|Anh ấy hứa sẽ gọi cho tôi mỗi ngày.
+a2|doubt|V|304067|I have no doubt that she will pass.|Tôi không nghi ngờ gì việc cô ấy sẽ đỗ.
+a2|argument|S|298021|My parents had an argument about money.|Bố mẹ tôi đã cãi nhau về chuyện tiền bạc.
+a2|imagine|V|264828|Imagine you are on a quiet beach.|Hãy tưởng tượng bạn đang ở trên một bãi biển yên tĩnh.
+a2|okay|V|21136|Is it okay if I sit here?|Tôi ngồi đây được không?
+a2|request|S|1848913|Guests can request a room with a sea view.|Khách có thể yêu cầu phòng nhìn ra biển.
+a2|appeal|S|1549288|He will appeal against the judge's decision.|Anh ấy sẽ kháng cáo quyết định của thẩm phán.
+a2|trust|V|1467|You can trust him with your secret.|Bạn có thể tin tưởng giao bí mật cho anh ấy.
+a2|reply|S|8170364|Please reply to my email as soon as possible.|Vui lòng trả lời email của tôi sớm nhất có thể.
+a2|favor|V|272501|Could you do me a favor and close the window?|Bạn có thể giúp tôi đóng cửa sổ được không?
+a2|satisfy|S|13600281|Nothing satisfies him; he always wants more.|Không có gì làm anh ấy hài lòng, anh ấy luôn muốn nhiều hơn.
+a2|accept|T|1826|She accepted the job offer.|Cô ấy đã nhận lời mời làm việc.
+a2|mention|S|5404508|Did she mention her new job?|Cô ấy có nhắc đến công việc mới không?
+a2|demand|SV|70058|The customer demanded to see the manager.|Người khách đòi gặp quản lý.
+a2|limit|S|70832|There is a limit to how much I can carry.|Số đồ tôi có thể mang cũng có giới hạn.
+a2|complete|S|3914441|I completed the course last year.|Tôi đã hoàn thành khóa học vào năm ngoái.
+a2|lie|S|293115|Don't lie to me; tell me the truth.|Đừng nói dối tôi, hãy nói sự thật.
+a2|pick|SV|1625|You can pick any book you like.|Bạn có thể chọn bất kỳ cuốn sách nào bạn thích.
+a2|finish|S|2051|The race had an exciting finish.|Cuộc đua có một màn về đích đầy kịch tính.
+a2|apply|S|367530|She applied for a job at the bank.|Cô ấy đã nộp đơn xin việc ở ngân hàng.
+a2|drop|S|72857|Be careful not to drop the plates.|Cẩn thận đừng làm rơi đĩa.
+a2|wonder|S|1604|The children looked at the elephant in wonder.|Bọn trẻ nhìn con voi với vẻ kinh ngạc.
+a2|catch|S|22146|Catch the ball with both hands.|Hãy bắt bóng bằng cả hai tay.
+a2|attempt|VT|292074|She attempted to climb the mountain alone.|Cô ấy đã thử leo núi một mình.
+a2|hit|ST|1680|The ball hit the window and broke it.|Quả bóng đập vào cửa sổ và làm vỡ nó.
+a2|fail|V|2109|Many students fail the driving test the first time.|Nhiều người trượt kỳ thi lái xe ở lần đầu.
+a2|purpose|S|293411|What is the purpose of your visit?|Mục đích chuyến thăm của bạn là gì?
+a2|strike|SV|51884|Be careful, the branch may strike your head.|Cẩn thận, cành cây có thể đập vào đầu bạn.
+a2|seek|T|13428960|Many young people seek work in the city.|Nhiều người trẻ tìm việc ở thành phố.
+a2|aim|S|256934|His aim was good, and the ball hit the target.|Anh ấy ngắm chuẩn, và quả bóng trúng đích.
+a2|target|V|60934|Our target is to sell 500 books this month.|Mục tiêu của chúng tôi là bán 500 cuốn sách trong tháng này.
+a2|attend|T|292229|About fifty people attended the meeting.|Khoảng năm mươi người đã tham dự cuộc họp.
+a2|touch|S|244769|Please don't touch the paintings.|Vui lòng không chạm vào các bức tranh.
+a2|fill|S|58338|Fill the bottle with water before you leave.|Hãy đổ đầy nước vào chai trước khi đi.
+a2|throw|S|1577|Throw the ball to me!|Ném bóng cho tôi đi!
+a2|maintain|V|21081|It is hard to maintain a high speed on this road.|Rất khó để duy trì tốc độ cao trên con đường này.
+a2|extend|SV|21555|Extend your arms and touch your toes.|Hãy duỗi thẳng tay và chạm vào ngón chân.
+a2|track|S|60558|Scientists track the birds with small radios.|Các nhà khoa học theo dõi những con chim bằng máy phát vô tuyến nhỏ.
+a2|cross|S|61872|The two roads cross near the market.|Hai con đường cắt nhau gần chợ.
+a2|shoot|ST|1341|Shoot when you are close to the goal.|Hãy sút khi bạn ở gần khung thành.
+a2|stick|S|46879|The old man walks with a stick.|Ông cụ đi bộ bằng gậy.
+a2|mix|T|13917838|Mix the flour and the eggs in a bowl.|Trộn bột mì và trứng trong một cái bát.
+a2|beat|S|22322|Vietnam beat Thailand in the final.|Việt Nam đã đánh bại Thái Lan trong trận chung kết.
+a2|copy|S|4084379|Please copy the sentences into your notebook.|Hãy chép các câu vào vở của bạn.
+a2|flow|V|45746|This river flows into the sea.|Con sông này chảy ra biển.
+a2|print|S|10310424|Can you print this page for me?|Bạn có thể in trang này giúp tôi không?
+a2|lay|S|1420770|Lay the baby gently on the bed.|Hãy đặt em bé nhẹ nhàng lên giường.
+a2|display|S|6976508|The shop displays its new shoes in the window.|Cửa hàng trưng bày giày mới trong tủ kính.
+a2|guide|S|322252|A local man guided us through the forest.|Một người dân địa phương đã dẫn đường cho chúng tôi qua khu rừng.
+a2|grant|S|11467221|The school granted her permission to leave early.|Nhà trường cho phép cô ấy về sớm.
+a2|ensure|T|13479921|Please ensure that all windows are closed.|Vui lòng đảm bảo tất cả cửa sổ đều đã đóng.
+a2|lift|ST|6977534|Can you help me lift this box?|Bạn giúp tôi nâng cái hộp này lên được không?
+a2|select|V|36586|Select the correct answer from the list.|Hãy chọn câu trả lời đúng trong danh sách.
+a2|roll|S|13954291|The ball rolled down the hill.|Quả bóng lăn xuống đồi.
+a2|shift|S|9992403|Could you shift your chair a little to the left?|Bạn có thể dịch ghế sang trái một chút không?
+a2|spread|S|50099|Spread the butter on the bread.|Phết bơ lên bánh mì.
+a2|claim|T|13155176|He claims that he saw a ghost.|Anh ta khẳng định rằng mình đã nhìn thấy ma.
+a2|range|V|65768|The shop sells a wide range of shoes.|Cửa hàng bán nhiều loại giày khác nhau.
+a2|project|V|2150|Our class is doing a project on clean water.|Lớp chúng tôi đang làm một dự án về nước sạch.
+a2|round|S|43605|We sat at a round table.|Chúng tôi ngồi quanh một chiếc bàn tròn.
+a2|accord|S|19536|The two leaders signed a peace accord.|Hai nhà lãnh đạo đã ký một hiệp định hòa bình.
+a2|therefore|T|50269|It was raining; therefore, the match was cancelled.|Trời mưa, vì vậy trận đấu bị hủy.
+a2|rest|S|1598|After the long walk, we stopped for a rest.|Sau quãng đường đi bộ dài, chúng tôi dừng lại nghỉ.
+a2|risk|S|11229434|He risked his life to save the child.|Anh ấy đã liều mạng để cứu đứa trẻ.
+a2|focus|S|2955731|The focus of the meeting was the new budget.|Trọng tâm của cuộc họp là ngân sách mới.
+a2|chance|S|32529|There is a good chance that it will rain tonight.|Nhiều khả năng tối nay trời sẽ mưa.
+a2|material|V|1552272|This dress is made of a soft material.|Chiếc váy này được làm từ một loại vải mềm.
+a2|cell|S|12896187|Call me on my cell after six.|Gọi vào di động của tôi sau sáu giờ nhé.
+a2|factor|V|9571808|Price is an important factor when people buy a car.|Giá cả là một yếu tố quan trọng khi người ta mua ô tô.
+a2|relate|S|277154|I can relate to her problems because I had the same ones.|Tôi đồng cảm được với những khó khăn của cô ấy vì tôi cũng từng như vậy.
+a2|represent|V|18465|She will represent our school at the competition.|Cô ấy sẽ đại diện cho trường chúng tôi tại cuộc thi.
+a2|structure|V|48312|The structure of the old bridge is still strong.|Kết cấu của cây cầu cũ vẫn còn vững chắc.
+a2|influence|S|13791156|Friends can influence the way you think.|Bạn bè có thể ảnh hưởng đến cách bạn suy nghĩ.
+a2|establish|V|23432|The school was established in 1950.|Ngôi trường được thành lập năm 1950.
+a2|behavior|V|403606|The teacher was pleased with the children's behavior.|Cô giáo hài lòng với cách cư xử của bọn trẻ.
+a2|determine|SV|36667|The weather will determine whether we go to the beach.|Thời tiết sẽ quyết định việc chúng tôi có đi biển hay không.
+a2|mark|S|33001|Mark your answers with a pencil.|Hãy đánh dấu câu trả lời bằng bút chì.
+a2|solution|V|1899|We need to find a solution to this problem.|Chúng ta cần tìm ra giải pháp cho vấn đề này.
+a2|identify|V|7762155|Can you identify the man in this photo?|Bạn có nhận ra người đàn ông trong bức ảnh này không?
+a2|potential|S|11737978|The company is looking for potential customers in Asia.|Công ty đang tìm kiếm khách hàng tiềm năng ở châu Á.
+a2|advance|S|273622|The soldiers advanced slowly towards the river.|Những người lính tiến chậm về phía con sông.
+a2|associate|S|2315190|He is a business associate of my father.|Ông ấy là đối tác làm ăn của bố tôi.
+a2|instance|V|2299|Many fruits, for instance mangoes, grow well here.|Nhiều loại trái cây, ví dụ như xoài, mọc tốt ở đây.
+a2|pattern|V|23232|His sleep pattern changed when he started working at night.|Thói quen ngủ của anh ấy thay đổi khi anh bắt đầu làm ca đêm.
+a2|balance|S|2457330|It's hard to balance work and family life.|Thật khó để cân bằng giữa công việc và cuộc sống gia đình.
+a2|basis|S|13874493|These facts are the basis of his argument.|Những sự thật này là cơ sở cho lập luận của anh ấy.
+a2|reflect|S|20169|The lake reflects the blue sky.|Mặt hồ phản chiếu bầu trời xanh.
+a2|object|S|11356276|Many people objected to the new airport.|Nhiều người phản đối sân bay mới.
+a2|variety|T|329601|The market sells a variety of fresh fruit.|Chợ bán nhiều loại trái cây tươi khác nhau.
+a2|shape|S|41976|The cake was in the shape of a heart.|Chiếc bánh có hình trái tim.
+a2|difficulty|V|28844|She had difficulty finding a job.|Cô ấy gặp khó khăn trong việc tìm việc làm.
+a2|block|S|45081|A fallen tree blocked the road.|Một cái cây đổ đã chắn ngang con đường.
+a2|trial|S|264966|You can use the app free for a trial period of one month.|Bạn có thể dùng thử ứng dụng miễn phí trong một tháng.
+a2|connection|V|21191|There is a connection between diet and health.|Có mối liên hệ giữa chế độ ăn uống và sức khỏe.
+a2|additional|V|23429|There is an additional charge for breakfast.|Bữa sáng được tính thêm phí.
+a2|progress|S|18647|The work is progressing well.|Công việc đang tiến triển tốt.
+a2|suit|S|687568|This hot weather doesn't suit me.|Thời tiết nóng này không hợp với tôi.
+a2|decline|S|21215|She declined the invitation to the party.|Cô ấy đã từ chối lời mời dự tiệc.
+a2|surface|SV|19556|The car only has some surface damage.|Chiếc xe chỉ bị một vài vết xước bên ngoài.
+a2|extent|V|17207|We don't yet know the full extent of the damage.|Chúng tôi chưa biết hết mức độ thiệt hại.
+a2|contrast|SV|18332|Contrast the two pictures and find the differences.|Hãy đối chiếu hai bức tranh và tìm ra điểm khác nhau.
+a2|presence|V|20696|Your presence at the meeting is important.|Sự có mặt của bạn tại cuộc họp rất quan trọng.
+a2|common|S|3171776|Rice is a common food in Asia.|Gạo là thực phẩm phổ biến ở châu Á.
+a2|due|S|19230|The next train is due at ten o'clock.|Chuyến tàu tiếp theo dự kiến đến lúc mười giờ.
+a2|fine|V|1642|Don't worry, everything is fine.|Đừng lo, mọi thứ đều ổn.
+a2|particularly|V|19734|I like all fruit, particularly mangoes.|Tôi thích mọi loại trái cây, đặc biệt là xoài.
+a2|simply|S|30194|Please explain it simply so the children understand.|Hãy giải thích thật đơn giản để bọn trẻ hiểu.
+a2|fast|S|2129|He has a very fast car.|Anh ấy có một chiếc xe rất nhanh.
+a2|thus|V|50272|He worked hard and thus passed the exam.|Anh ấy học chăm chỉ và nhờ vậy đã đỗ kỳ thi.
+a2|simple|V|1424|The instructions are short and simple.|Hướng dẫn ngắn gọn và đơn giản.
+a2|lack|S|31745|The team lacks a good leader.|Đội đang thiếu một người lãnh đạo giỏi.
+a2|specific|V|22730|Can you give me a specific example?|Bạn có thể cho tôi một ví dụ cụ thể không?
+a2|middle|V|931125|There is a small island in the middle of the lake.|Có một hòn đảo nhỏ ở giữa hồ.
+a2|deep|S|289533|Be careful, the water is deep here.|Cẩn thận, nước ở đây sâu.
+a2|except|S|1424|Everyone came except Tom.|Mọi người đều đến trừ Tom.
+a2|positive|V|10046814|She always has a positive attitude.|Cô ấy luôn có thái độ tích cực.
+a2|huge|S|1984|They live in a huge house near the sea.|Họ sống trong một ngôi nhà rất lớn gần biển.
+a2|anyway|S|13904184|Anyway, let's talk about something else.|Dù sao thì, chúng ta nói chuyện khác đi.
+a2|useful|V|1581|This dictionary is very useful for students.|Cuốn từ điển này rất hữu ích cho học sinh.
+a2|unless|T|1855|You can't go out unless you finish your homework.|Con không được ra ngoài trừ khi làm xong bài tập.
+a2|appropriate|SV|24516|Jeans are not appropriate for a job interview.|Quần bò không phù hợp để đi phỏng vấn xin việc.
+a2|effective|V|20803|Exercise is an effective way to reduce stress.|Tập thể dục là một cách hiệu quả để giảm căng thẳng.
+a2|complex|S|1547682|The rules of this game are too complex for children.|Luật chơi này quá phức tạp đối với trẻ em.
+a2|directly|S|277154|Please speak directly and tell me what you think.|Hãy nói thẳng và cho tôi biết bạn nghĩ gì.
+a2|heavy|S|29231|This suitcase is too heavy for me to carry.|Chiếc vali này quá nặng, tôi không mang nổi.
+a2|otherwise|S|254745|Wear a coat; otherwise you'll catch a cold.|Hãy mặc áo khoác, nếu không bạn sẽ bị cảm lạnh.
+a2|straight|S|28142|Draw a straight line with a ruler.|Hãy kẻ một đường thẳng bằng thước.
+a2|absolutely|T|794934|You are absolutely right.|Bạn hoàn toàn đúng.
+a2|negative|V|315253|The new law had a negative effect on small shops.|Luật mới có tác động tiêu cực đến các cửa hàng nhỏ.
+a2|alternative|TV|22810|If the bus is late, the train is a good alternative.|Nếu xe buýt đến muộn, đi tàu là một lựa chọn khác tốt.
+a2|slightly|T|39132|The shoes are slightly too big for me.|Đôi giày hơi rộng so với chân tôi.
+a2|regular|V|16550|Regular exercise is good for your health.|Tập thể dục thường xuyên tốt cho sức khỏe.
+a2|surround|V|22252|Tall trees surround the old house.|Những cây cao bao quanh ngôi nhà cũ.
+b1|senior|S|52739|She is a senior manager at the bank.|Cô ấy là quản lý cấp cao tại ngân hàng.
+b1|neighbor|S|403295|Our neighbor looks after our cat when we travel.|Hàng xóm trông con mèo giúp chúng tôi khi chúng tôi đi xa.
+b1|marriage|T|238740|Their marriage has lasted fifty years.|Cuộc hôn nhân của họ đã kéo dài năm mươi năm.
+b1|colleague|T|13869549|I had lunch with a colleague from work.|Tôi đã ăn trưa với một đồng nghiệp ở chỗ làm.
+b1|dear|SV|56936|She is a dear friend of mine.|Cô ấy là một người bạn thân thiết của tôi.
+b1|guest|V|46127|We have two guests staying with us this week.|Tuần này có hai vị khách ở nhà chúng tôi.
+b1|wed|S|238734|They will wed in June.|Họ sẽ kết hôn vào tháng Sáu.
+b1|identity|V|21369|Please bring a document that shows your identity.|Vui lòng mang theo giấy tờ chứng minh nhân thân của bạn.
+b1|dad|T|1552238|My dad taught me how to ride a bike.|Bố tôi đã dạy tôi đi xe đạp.
+b1|personality|S|13647629|She has a warm and friendly personality.|Cô ấy có tính cách ấm áp và thân thiện.
+b1|folk|S|7733656|Country folk often get up very early.|Người dân quê thường dậy rất sớm.
+b1|kiss|T|1867878|She kissed her son goodnight.|Cô ấy hôn chúc con trai ngủ ngon.
+b1|enemy|T|29192|He has no enemies because he is kind to everyone.|Anh ấy không có kẻ thù nào vì anh tốt bụng với mọi người.
+b1|self|S|1552513|After a long rest, he was his old self again.|Sau thời gian nghỉ ngơi dài, anh ấy lại là chính mình như trước.
+b1|king|V|1337|The king lived in a large palace.|Nhà vua sống trong một cung điện lớn.
+b1|engineer|V|2549886|My sister is an engineer who designs bridges.|Chị tôi là kỹ sư thiết kế cầu.
+b1|host|V|33456|Our host cooked a wonderful dinner for us.|Chủ nhà đã nấu cho chúng tôi một bữa tối tuyệt vời.
+b1|editor|V|44080|The editor checked every page of the book.|Biên tập viên đã kiểm tra từng trang của cuốn sách.
+b1|representative|S|275387|Is this photo representative of the area?|Bức ảnh này có tiêu biểu cho khu vực đó không?
+b1|leadership|V|20999|The team did well under her leadership.|Đội đã làm tốt dưới sự lãnh đạo của cô ấy.
+b1|hire|S|267591|The company will hire ten new workers.|Công ty sẽ tuyển mười công nhân mới.
+b1|master|S|1596|He is a master of Chinese cooking.|Ông ấy là một bậc thầy về nấu ăn Trung Hoa.
+b1|investor|V|275862|A rich investor gave money to the young company.|Một nhà đầu tư giàu có đã rót tiền cho công ty trẻ.
+b1|employment|V|20649|Employment in the city has grown this year.|Số người có việc làm trong thành phố đã tăng trong năm nay.
+b1|employer|V|31774|Her employer gave her a pay rise.|Người chủ đã tăng lương cho cô ấy.
+b1|voter|V|43533|Every voter must show an ID card.|Mỗi cử tri phải xuất trình thẻ căn cước.
+b1|professor|S|13860613|Our professor gave a long talk about history.|Giáo sư của chúng tôi đã có một bài giảng dài về lịch sử.
+b1|critic|V|18701|The film critic loved the new movie.|Nhà phê bình phim rất thích bộ phim mới.
+b1|talent|V|3726780|She has a talent for music.|Cô ấy có năng khiếu âm nhạc.
+b1|producer|V|681944|Vietnam is a major producer of coffee.|Việt Nam là một nước sản xuất cà phê lớn.
+b1|salary|V|28492|She earns a good salary as a nurse.|Cô ấy có mức lương tốt khi làm y tá.
+b1|manufacturer|V|23181|This manufacturer makes cars and motorbikes.|Nhà sản xuất này làm ra ô tô và xe máy.
+b1|reporter|V|18369|A reporter asked the minister some questions.|Một phóng viên đã hỏi bộ trưởng vài câu.
+b1|journalist|T|681294|The journalist wrote an article about the floods.|Nhà báo đã viết một bài về lũ lụt.
+b1|volunteer|SV|4497605|She works as a volunteer at the animal shelter.|Cô ấy làm tình nguyện viên ở trại cứu hộ động vật.
+b1|cry|T|1538172|The baby started to cry when she was hungry.|Em bé bắt đầu khóc khi đói.
+b1|desire|S|287164|Many people desire a simple life.|Nhiều người mong muốn một cuộc sống giản dị.
+b1|spirit|S|2454|Her spirit stayed strong during her illness.|Tinh thần của bà vẫn mạnh mẽ trong thời gian bị bệnh.
+b1|afraid|S|56378|My little sister is afraid of the dark.|Em gái tôi sợ bóng tối.
+b1|cancer|V|49634|Smoking can cause lung cancer.|Hút thuốc có thể gây ung thư phổi.
+b1|glad|V|1736|I'm glad you came to the party.|Tôi rất vui vì bạn đã đến bữa tiệc.
+b1|shock|V|11373516|The news of the accident was a shock to everyone.|Tin về vụ tai nạn là một cú sốc với mọi người.
+b1|skin|S|35868|Use sun cream to protect your skin.|Hãy dùng kem chống nắng để bảo vệ làn da.
+b1|relax|V|2091|I like to relax with a book after work.|Tôi thích thư giãn với một cuốn sách sau giờ làm.
+b1|breath|S|47726|Take a deep breath and relax.|Hãy hít một hơi thật sâu và thư giãn.
+b1|mental|V|21250|Exercise is good for your mental health.|Tập thể dục tốt cho sức khỏe tinh thần.
+b1|fat|S|2396|Cut the fat off the meat before cooking.|Cắt bỏ phần mỡ khỏi thịt trước khi nấu.
+b1|weak|S|2454|The old bridge is too weak for heavy trucks.|Cây cầu cũ quá yếu đối với xe tải nặng.
+b1|bore|S|301186|His long stories bore everyone.|Những câu chuyện dài dòng của anh ta làm mọi người chán.
+b1|sad|V|1898|She felt sad when her friend moved away.|Cô ấy cảm thấy buồn khi bạn mình chuyển đi.
+b1|medicine|V|46072|Take this medicine three times a day.|Hãy uống thuốc này ba lần một ngày.
+b1|bone|S|1625|He broke a bone in his foot.|Anh ấy bị gãy một chiếc xương ở bàn chân.
+b1|diet|T|46143|A healthy diet includes fruit and vegetables.|Một chế độ ăn lành mạnh bao gồm trái cây và rau củ.
+b1|soul|S|300774|Many people believe the soul lives on after death.|Nhiều người tin rằng linh hồn vẫn tồn tại sau khi chết.
+b1|proud|V|2150|Her parents are very proud of her.|Bố mẹ cô ấy rất tự hào về cô.
+b1|breast|T|3068268|Breast milk is the best food for babies.|Sữa mẹ là thức ăn tốt nhất cho trẻ sơ sinh.
+b1|confuse|S|6676426|These two words often confuse learners.|Hai từ này thường làm người học nhầm lẫn.
+b1|illness|V|320601|She missed school because of a long illness.|Cô ấy nghỉ học vì một trận ốm kéo dài.
+b1|gene|V|39580|Eye colour is controlled by more than one gene.|Màu mắt do nhiều hơn một gen quyết định.
+b1|neck|T|6097123|The giraffe has a very long neck.|Hươu cao cổ có cái cổ rất dài.
+b1|delight|T|309169|To our delight, the sun came out.|Chúng tôi rất vui khi mặt trời ló dạng.
+b1|ball|V|33629|The children are playing with a ball in the yard.|Bọn trẻ đang chơi bóng trong sân.
+b1|bird|S|2348|A small bird is singing in the tree.|Một chú chim nhỏ đang hót trên cây.
+b1|kitchen|S|258915|My mother is cooking in the kitchen.|Mẹ tôi đang nấu ăn trong bếp.
+b1|fresh|S|25726|We bought fresh bread from the bakery.|Chúng tôi đã mua bánh mì mới ra lò ở tiệm bánh.
+b1|lunch|V|1882|We usually have lunch at twelve.|Chúng tôi thường ăn trưa lúc mười hai giờ.
+b1|tape|S|11260605|Tape the poster to the wall.|Hãy dán tấm áp phích lên tường bằng băng dính.
+b1|stone|T|46399|The old house is built of stone.|Ngôi nhà cổ được xây bằng đá.
+b1|pack|S|11413993|Don't forget to pack your toothbrush.|Đừng quên xếp bàn chải đánh răng vào hành lý.
+b1|wine|T|29225|Wine is made from grapes.|Rượu vang được làm từ nho.
+b1|taste|S|31745|This soup has a strange taste.|Món súp này có vị lạ.
+b1|gift|S|404824|She gave me a book as a birthday gift.|Cô ấy tặng tôi một cuốn sách làm quà sinh nhật.
+b1|rent|S|13692588|We rent a small flat near the university.|Chúng tôi thuê một căn hộ nhỏ gần trường đại học.
+b1|sheet|SV|16226|I put clean sheets on the bed.|Tôi trải ga giường sạch lên giường.
+b1|fruit|S|245644|Eat more fruit and vegetables.|Hãy ăn nhiều trái cây và rau hơn.
+b1|cat|S|20065|Our cat sleeps on the sofa all day.|Con mèo nhà tôi ngủ trên ghế sofa cả ngày.
+b1|plate|S|456641|Put the plates on the table, please.|Làm ơn đặt đĩa lên bàn.
+b1|household|V|24099|Every household in the village has a garden.|Mỗi hộ gia đình trong làng đều có một khu vườn.
+b1|sweet|S|35550|These mangoes are very sweet.|Những quả xoài này rất ngọt.
+b1|milk|S|23651|Children need milk for strong bones.|Trẻ em cần sữa để có xương chắc khỏe.
+b1|smell|S|259569|I can smell something burning.|Tôi ngửi thấy mùi gì đó đang cháy.
+b1|metal|S|4324054|The gate is made of metal.|Cái cổng được làm bằng kim loại.
+b1|pocket|V|1555004|He put his phone in his pocket.|Anh ấy bỏ điện thoại vào túi.
+b1|north|ST|11067038|The wind is blowing from the north.|Gió đang thổi từ hướng bắc.
+b1|smoke|S|25879|My grandfather stopped smoking ten years ago.|Ông tôi đã bỏ hút thuốc mười năm trước.
+b1|mountain|V|29003|We walked up the mountain in three hours.|Chúng tôi đi bộ lên núi mất ba tiếng.
+b1|burn|S|313759|They burn dry leaves in the garden.|Họ đốt lá khô trong vườn.
+b1|quiet|V|2338|The library is a quiet place to study.|Thư viện là một nơi yên tĩnh để học.
+b1|root|S|18505|The roots of this tree go deep into the ground.|Rễ của cây này ăn sâu xuống đất.
+b1|freeze|V|1398|Water freezes at zero degrees Celsius.|Nước đóng băng ở không độ C.
+b1|climate|V|22252|The climate in Da Lat is cool all year.|Khí hậu ở Đà Lạt mát mẻ quanh năm.
+b1|silence|S|13861277|There was a long silence after his question.|Sau câu hỏi của anh ấy là một khoảng lặng dài.
+b1|crop|V|38398|Rice is the main crop in the Mekong Delta.|Lúa là cây trồng chính ở đồng bằng sông Cửu Long.
+b1|transport|S|13484902|Trucks transport the fruit to the city.|Xe tải chở trái cây vào thành phố.
+b1|left|S|1555|The bank is on the left side of the street.|Ngân hàng ở bên trái con đường.
+b1|traffic|S|30768|Internet traffic is highest in the evening.|Lưu lượng truy cập Internet cao nhất vào buổi tối.
+b1|ticket|V|1313|I bought two tickets for the concert.|Tôi đã mua hai vé xem hòa nhạc.
+b1|path|S|1662031|A narrow path leads to the river.|Một lối đi hẹp dẫn ra sông.
+b1|tire|ST|1092434|Long walks tire me these days.|Dạo này những chuyến đi bộ dài làm tôi mệt.
+b1|accident|S|23508|He broke his leg in a car accident.|Anh ấy bị gãy chân trong một vụ tai nạn ô tô.
+b1|opposite|S|11278034|The bank is opposite the post office.|Ngân hàng nằm đối diện bưu điện.
+b1|theater|V|238473|We saw a play at the city theater.|Chúng tôi đã xem một vở kịch ở nhà hát thành phố.
+b1|onto|T|13893213|The cat jumped onto the table.|Con mèo nhảy lên bàn.
+b1|vehicle|T|6018721|Only one vehicle can cross the bridge at a time.|Mỗi lần chỉ một xe được qua cầu.
+b1|square|S|70323|Draw a square with sides of five centimetres.|Hãy vẽ một hình vuông có cạnh năm xăng-ti-mét.
+b1|locate|S|1270315|I couldn't locate the hotel on the map.|Tôi không tìm thấy khách sạn trên bản đồ.
+b1|prison|T|2009|He spent two years in prison for stealing.|Anh ta đã ngồi tù hai năm vì tội ăn cắp.
+b1|border|SV|23194|We crossed the border into Laos.|Chúng tôi đã qua biên giới sang Lào.
+b1|hall|S|456341|The bathroom is at the end of the hall.|Phòng tắm ở cuối hành lang.
+b1|factory|V|40584|My father works in a shoe factory.|Bố tôi làm việc ở một nhà máy giày.
+b1|yard|S|1818|The children are playing in the yard.|Bọn trẻ đang chơi ngoài sân.
+b1|via|V|33271|We flew to London via Dubai.|Chúng tôi bay đến London qua Dubai.
+b1|county|V|59245|He lives in a small county in the west of England.|Anh ấy sống ở một hạt nhỏ phía tây nước Anh.
+b1|estate|S|318661|The family owns a large estate in the countryside.|Gia đình đó sở hữu một điền trang lớn ở nông thôn.
+b1|aircraft|V|46075|The aircraft landed safely in the storm.|Chiếc máy bay đã hạ cánh an toàn trong cơn bão.
+b1|elsewhere|V|61805|This shop is too expensive; let's look elsewhere.|Cửa hàng này đắt quá, chúng ta đi tìm chỗ khác thôi.
+b1|forth|V|23867|He walked back and forth across the room.|Anh ấy đi tới đi lui trong phòng.
+b1|crash|S|3930938|The car crashed into a tree.|Chiếc ô tô đâm vào một cái cây.
+b1|slide|S|10257337|The children slide down the hill on the snow.|Bọn trẻ trượt xuống đồi trên tuyết.
+b1|accommodation|V|49898|The price includes flights and accommodation.|Giá đã bao gồm vé máy bay và chỗ ở.
+b1|urban|V|279076|More people now live in urban areas than in the countryside.|Ngày nay nhiều người sống ở thành thị hơn ở nông thôn.
+b1|wheel|V|26593|One wheel of my bike is broken.|Một bánh xe đạp của tôi bị hỏng.
+b1|funny|V|257837|He told us a funny story about his dog.|Anh ấy kể cho chúng tôi một câu chuyện vui về con chó của mình.
+b1|cultural|V|49314|Hue has many cultural festivals every year.|Huế có nhiều lễ hội văn hóa mỗi năm.
+b1|fan|S|1984|It was so hot that everyone used a paper fan.|Trời nóng đến mức ai cũng dùng quạt giấy.
+b1|award|SV|34583|The school awarded her a prize for her drawing.|Nhà trường đã trao giải cho bức vẽ của cô ấy.
+b1|religious|T|8264942|There are many religious buildings in the old town.|Có nhiều công trình tôn giáo ở khu phố cổ.
+b1|camera|S|63548|I took my camera on holiday.|Tôi mang theo máy ảnh khi đi nghỉ.
+b1|shot|ST|1867911|His first shot went over the goal.|Cú sút đầu tiên của anh ấy đi vọt xà.
+b1|theme|V|43943|The theme of the story is friendship.|Chủ đề của câu chuyện là tình bạn.
+b1|musical|S|1095245|We went to see a musical in the city.|Chúng tôi đã đi xem một vở nhạc kịch trong thành phố.
+b1|religion|V|266305|Many people in the village follow the same religion.|Nhiều người trong làng theo cùng một tôn giáo.
+b1|joke|S|13971643|Don't worry, I was only joking.|Đừng lo, tôi chỉ đùa thôi.
+b1|kick|S|2957395|The boy kicked the ball over the wall.|Cậu bé đá quả bóng qua bức tường.
+b1|victory|V|267366|The team celebrated their victory in the final.|Cả đội ăn mừng chiến thắng trong trận chung kết.
+b1|exhibition|V|39360|The museum has an exhibition of old photographs.|Bảo tàng đang có một cuộc triển lãm ảnh cũ.
+b1|classic|S|21024|This film is a classic that everyone should see.|Bộ phim này là một tác phẩm kinh điển mà ai cũng nên xem.
+b1|luck|S|321728|Good luck with your exam tomorrow!|Chúc bạn may mắn với kỳ thi ngày mai!
+b1|swing|SV|25940|The children swing on the old tree in the garden.|Bọn trẻ đu đưa trên cây cổ thụ trong vườn.
+b1|plot|S|1740929|The police found out about a plot to rob the bank.|Cảnh sát đã phát hiện một âm mưu cướp ngân hàng.
+b1|exhibit|V|49190|The gallery will exhibit paintings by young artists.|Phòng tranh sẽ trưng bày tranh của các họa sĩ trẻ.
+b1|introduction|V|35001|After the introductions, the meeting began.|Sau phần giới thiệu, cuộc họp bắt đầu.
+b1|solve|V|24023|Can you solve this math problem?|Bạn có giải được bài toán này không?
+b1|technique|V|42509|She learned a new technique for painting with water.|Cô ấy đã học một kỹ thuật vẽ màu nước mới.
+b1|demonstrate|S|1418|The salesman demonstrated how to use the new phone.|Người bán hàng đã hướng dẫn cách dùng chiếc điện thoại mới.
+b1|quote|S|873859|The writer quoted a famous poem in his speech.|Nhà văn đã trích dẫn một bài thơ nổi tiếng trong bài phát biểu.
+b1|assessment|TV|435392|The teacher made an assessment of each student's reading.|Giáo viên đã đánh giá khả năng đọc của từng học sinh.
+b1|description|S|48051|The police asked for a description of the thief.|Cảnh sát yêu cầu mô tả tên trộm.
+b1|assess|V|268550|Doctors will assess his injuries tomorrow.|Ngày mai các bác sĩ sẽ đánh giá thương tích của anh ấy.
+b1|predict|V|2289|Nobody can predict the weather a month ahead.|Không ai có thể dự đoán thời tiết trước một tháng.
+b1|comparison|V|49972|This year's sales are good in comparison with last year.|Doanh số năm nay tốt so với năm ngoái.
+b1|characteristic|SV|30135|Patience is an important characteristic of a good teacher.|Kiên nhẫn là một đặc điểm quan trọng của một giáo viên giỏi.
+b1|analyze|V|709076|Scientists analyze the water every month.|Các nhà khoa học phân tích nước mỗi tháng.
+b1|vision|V|20793|Eating carrots is good for your vision.|Ăn cà rốt tốt cho thị lực của bạn.
+b1|instruction|V|23484|Read the instructions before you use the machine.|Hãy đọc hướng dẫn trước khi sử dụng máy.
+b1|index|S|21209|Look up the word in the index at the back of the book.|Hãy tra từ đó trong bảng chú dẫn ở cuối sách.
+b1|column|V|20832|The old temple has six stone columns.|Ngôi đền cổ có sáu cây cột đá.
+b1|chart|V|45991|The chart shows the rainfall for each month.|Biểu đồ cho thấy lượng mưa mỗi tháng.
+b1|academic|V|39668|She has a good academic record at university.|Cô ấy có thành tích học tập tốt ở đại học.
+b1|scientific|V|1742|They used a scientific method to test the idea.|Họ đã dùng phương pháp khoa học để kiểm tra ý tưởng.
+b1|resolution|V|40723|The meeting passed a resolution to build a new school.|Cuộc họp đã thông qua nghị quyết xây một trường học mới.
+b1|draft|V|28238|I wrote the first draft of my essay last night.|Tối qua tôi đã viết bản nháp đầu tiên của bài luận.
+b1|illustrate|S|704155|The teacher used a map to illustrate the lesson.|Giáo viên dùng bản đồ để minh họa bài học.
+b1|emphasize|V|33531|The coach emphasized the importance of rest.|Huấn luyện viên nhấn mạnh tầm quan trọng của việc nghỉ ngơi.
+b1|assumption|V|285241|We made the assumption that the shop would be open.|Chúng tôi đã cho rằng cửa hàng sẽ mở cửa.
+b1|observation|V|20913|Careful observation of birds is his hobby.|Quan sát chim một cách cẩn thận là sở thích của anh ấy.
+b1|concentration|ST|2958768|This work needs a lot of concentration.|Công việc này đòi hỏi sự tập trung cao.
+b1|educational|V|19106|The museum is fun and educational for children.|Bảo tàng vừa vui vừa bổ ích cho trẻ em.
+b1|highlight|V|605836|The highlight of our trip was a boat ride on the river.|Điểm nhấn của chuyến đi là chuyến đi thuyền trên sông.
+b1|mathematics|V|367530|Mathematics is my favourite subject at school.|Toán là môn học yêu thích của tôi ở trường.
+b1|outline|V|1549|Write a short outline before you start your essay.|Hãy viết một dàn ý ngắn trước khi bắt đầu bài luận.
+b1|criteria|V|641283|The judges used three criteria to choose the winner.|Ban giám khảo dùng ba tiêu chí để chọn người thắng cuộc.
+b1|sequence|V|32281|Put the pictures in the correct sequence.|Hãy sắp xếp các bức tranh theo đúng thứ tự.
+b1|premise|V|45644|The whole plan is based on a wrong premise.|Toàn bộ kế hoạch dựa trên một tiền đề sai.
+b1|intellectual|V|40253|Reading helps children's intellectual growth.|Đọc sách giúp trẻ phát triển trí tuệ.
+b1|interpretation|V|43745|There is more than one interpretation of this poem.|Bài thơ này có nhiều hơn một cách hiểu.
+b1|educate|V|30044|The school educates children from five to eleven.|Trường dạy học cho trẻ em từ năm đến mười một tuổi.
+b1|requirement|V|245239|A good level of English is a requirement for this job.|Trình độ tiếng Anh tốt là một yêu cầu cho công việc này.
+b1|tool|S|13895242|You need a special tool to open this box.|Bạn cần một dụng cụ đặc biệt để mở cái hộp này.
+b1|schedule|S|836987|Let's schedule the meeting for Monday morning.|Chúng ta hãy lên lịch họp vào sáng thứ Hai.
+b1|commercial|S|13602918|I saw a funny commercial for a new drink.|Tôi đã xem một quảng cáo hài hước cho một loại đồ uống mới.
+b1|scheme|V|17254|He lost all his money in a scheme to get rich quickly.|Anh ta mất hết tiền vì một mánh làm giàu nhanh.
+b1|union|SV|19258|She joined the teachers' union last year.|Cô ấy đã gia nhập công đoàn giáo viên năm ngoái.
+b1|cash|V|5904763|Do you want to pay in cash or by card?|Bạn muốn trả bằng tiền mặt hay bằng thẻ?
+b1|code|S|6823576|Enter the four-number code to open the door.|Nhập mã bốn số để mở cửa.
+b1|revenue|V|272432|The hotel's revenue grew by ten percent this year.|Doanh thu của khách sạn đã tăng mười phần trăm trong năm nay.
+b1|invest|V|1567903|My parents invested their savings in a small shop.|Bố mẹ tôi đã đầu tư tiền tiết kiệm vào một cửa hàng nhỏ.
+b1|monitor|S|269850|My computer monitor is too small.|Màn hình máy tính của tôi quá nhỏ.
+b1|finance|S|8567549|She studied finance at university.|Cô ấy học ngành tài chính ở đại học.
+b1|objective|S|1789|Our main objective is to finish the bridge this year.|Mục tiêu chính của chúng tôi là hoàn thành cây cầu trong năm nay.
+b1|branch|S|49047|A bird is sitting on the branch.|Một con chim đang đậu trên cành cây.
+b1|council|V|21014|The city council will build a new park.|Hội đồng thành phố sẽ xây một công viên mới.
+b1|delivery|T|14039017|Delivery is free for orders over 200,000 dong.|Miễn phí giao hàng cho đơn hàng trên 200.000 đồng.
+b1|arrangement|V|18873|We made an arrangement to meet at the station.|Chúng tôi đã hẹn gặp nhau ở nhà ga.
+b1|corporate|V|20726|He works as a corporate lawyer in Hanoi.|Anh ấy làm luật sư doanh nghiệp ở Hà Nội.
+b1|capacity|SV|328610|The stadium has a capacity of 40,000 people.|Sân vận động có sức chứa 40.000 người.
+b1|ad|S|56093|I saw an ad for a cheap flight to Bangkok.|Tôi thấy một quảng cáo vé máy bay rẻ đi Bangkok.
+b1|fee|S|245044|The entrance fee is fifty thousand dong.|Phí vào cửa là năm mươi nghìn đồng.
+b1|regulation|V|48780|New safety regulations start next month.|Các quy định an toàn mới bắt đầu từ tháng sau.
+b1|component|V|1171088|The factory makes components for cars.|Nhà máy sản xuất linh kiện cho ô tô.
+b1|asset|V|241184|Her language skills are a great asset to the team.|Kỹ năng ngoại ngữ của cô ấy là tài sản quý của cả đội.
+b1|provision|V|2337166|We took enough provisions for a week in the mountains.|Chúng tôi mang đủ lương thực cho một tuần trên núi.
+b1|export|V|23014|Vietnam exports rice to many countries.|Việt Nam xuất khẩu gạo sang nhiều nước.
+b1|brand|SV|37805|Which brand of phone do you use?|Bạn dùng điện thoại hãng nào?
+b1|guarantee|T|2355481|The shop guarantees the TV for two years.|Cửa hàng bảo hành chiếc TV trong hai năm.
+b1|commission|V|28244|A commission was set up to study the problem.|Một ủy ban đã được thành lập để nghiên cứu vấn đề.
+b1|association|V|13860048|She is a member of the teachers' association.|Cô ấy là thành viên của hiệp hội giáo viên.
+b1|mail|S|29234|Did we get any mail today?|Hôm nay chúng ta có thư không?
+b1|discount|V|13872712|Students get a ten percent discount at this shop.|Học sinh được giảm giá mười phần trăm ở cửa hàng này.
+b1|electronic|V|18646|Please turn off all electronic devices.|Vui lòng tắt tất cả các thiết bị điện tử.
+b1|priority|V|20174|Safety is our first priority.|An toàn là ưu tiên hàng đầu của chúng tôi.
+b1|disk|T|11364009|The children threw a plastic disk in the park.|Bọn trẻ ném đĩa nhựa trong công viên.
+b1|panel|V|273161|A panel of three teachers chose the best essay.|Một hội đồng gồm ba giáo viên đã chọn ra bài luận hay nhất.
+b1|initiative|S|4431673|She showed initiative and solved the problem herself.|Cô ấy đã chủ động tự giải quyết vấn đề.
+b1|negotiation|V|23415|After long negotiations, the two companies signed a deal.|Sau những cuộc đàm phán kéo dài, hai công ty đã ký thỏa thuận.
+b1|mechanism|V|48804|The lock has a simple mechanism.|Ổ khóa có cơ chế đơn giản.
+b1|corporation|V|59992|She works for a large international corporation.|Cô ấy làm việc cho một tập đoàn quốc tế lớn.
+b1|chip|S|11303207|There is a chip in the edge of this cup.|Mép chiếc cốc này bị sứt một miếng.
+b1|output|V|241191|The factory's output has doubled this year.|Sản lượng của nhà máy đã tăng gấp đôi trong năm nay.
+b1|install|T|1094170|A man came to install our new air conditioner.|Một người đàn ông đến lắp máy điều hòa mới cho chúng tôi.
+b1|mouse|T|13330912|A mouse ran across the kitchen floor.|Một con chuột chạy ngang qua sàn bếp.
+b1|advertisement|V|1218275|I saw an advertisement for the job in the newspaper.|Tôi đã thấy quảng cáo tuyển dụng trên báo.
+b1|reform|S|13895886|The new law aims to reform the school system.|Luật mới nhằm cải cách hệ thống trường học.
+b1|consequence|V|305180|Think about the consequences before you act.|Hãy nghĩ đến hậu quả trước khi hành động.
+b1|equal|S|299091|Cut the cake into eight equal pieces.|Hãy cắt bánh thành tám phần bằng nhau.
+b1|aid|SV|25374|Volunteers aided the families after the flood.|Các tình nguyện viên đã hỗ trợ các gia đình sau trận lũ.
+b1|safety|V|24783|Wear a helmet for your own safety.|Hãy đội mũ bảo hiểm vì sự an toàn của chính bạn.
+b1|weapon|T|13861102|The soldiers put down their weapons.|Những người lính hạ vũ khí xuống.
+b1|oppose|V|30806|Many villagers oppose the new factory.|Nhiều dân làng phản đối nhà máy mới.
+b1|danger|V|51180|The sign warns of danger from falling rocks.|Biển báo cảnh báo nguy hiểm do đá lở.
+b1|bomb|T|2358662|The old bomb was found under a school.|Quả bom cũ được tìm thấy dưới một ngôi trường.
+b1|dangerous|V|61872|It is dangerous to swim in this river.|Bơi ở con sông này rất nguy hiểm.
+b1|decrease|SV|44176|The number of students has decreased this year.|Số học sinh đã giảm trong năm nay.
+b1|deny|S|7228450|They denied him entry to the club.|Họ không cho anh ấy vào câu lạc bộ.
+b1|violence|T|3541338|The film has too much violence for children.|Bộ phim có quá nhiều bạo lực đối với trẻ em.
+b1|gun|T|303744|Police officers in this country do not carry a gun.|Cảnh sát ở nước này không mang súng.
+b1|affair|S|6306115|The wedding was a big family affair.|Đám cưới là một sự kiện lớn của gia đình.
+b1|civil|V|46520|He left the army and got a civil job.|Anh ấy rời quân đội và làm một công việc dân sự.
+b1|domestic|V|19939|Domestic flights leave from Terminal 1.|Các chuyến bay nội địa khởi hành từ Nhà ga 1.
+b1|secure|SV|16714|Secure your bike with a strong lock.|Hãy khóa xe đạp của bạn bằng một ổ khóa chắc chắn.
+b1|moral|V|22725|Doctors have a moral duty to help sick people.|Bác sĩ có bổn phận đạo đức phải giúp người bệnh.
+b1|protection|V|13787240|Sunglasses give protection against strong light.|Kính râm giúp bảo vệ mắt khỏi ánh sáng mạnh.
+b1|honor|T|1510797|It is an honor to meet you.|Thật vinh dự được gặp bạn.
+b1|guard|S|238406|Two dogs guard the farm at night.|Hai con chó canh giữ trang trại vào ban đêm.
+b1|poll|SV|45967|The newspaper polled 1,000 people about the new law.|Tờ báo đã thăm dò ý kiến 1.000 người về luật mới.
+b1|reduction|V|23031|There is a big reduction in price this week.|Tuần này giá được giảm mạnh.
+b1|ban|S|805465|The city plans to ban cars from the old town.|Thành phố dự định cấm ô tô vào khu phố cổ.
+b1|command|S|292625|The captain commanded the soldiers to stop.|Viên đại úy ra lệnh cho binh lính dừng lại.
+b1|impose|T|6977534|The school imposed a new rule on mobile phones.|Nhà trường áp đặt quy định mới về điện thoại di động.
+b1|criminal|V|295669|The police caught the criminal at the airport.|Cảnh sát đã bắt tên tội phạm ở sân bay.
+b1|legislation|V|34378|New legislation protects workers' rights.|Luật mới bảo vệ quyền lợi của người lao động.
+b1|accuse|V|238360|She accused him of taking her money.|Cô ấy buộc tội anh ta lấy tiền của mình.
+b1|settlement|V|22328|The two sides reached a settlement after a long dispute.|Hai bên đã đạt được thỏa thuận sau một cuộc tranh chấp kéo dài.
+b1|incident|TV|21613|The police are looking into the incident.|Cảnh sát đang điều tra vụ việc.
+b1|liberal|S|306804|My parents have liberal ideas about education.|Bố mẹ tôi có tư tưởng cởi mở về giáo dục.
+b1|reputation|V|1928|This restaurant has a good reputation.|Nhà hàng này có danh tiếng tốt.
+b1|presidential|V|67570|The presidential election takes place every four years.|Cuộc bầu cử tổng thống diễn ra bốn năm một lần.
+b1|revolution|V|21657|The internet started a revolution in communication.|Internet đã tạo ra một cuộc cách mạng trong giao tiếp.
+b1|minority|T|13918378|Only a minority of students failed the test.|Chỉ một số ít học sinh trượt bài kiểm tra.
+b1|emerge|V|238576|The sun emerged from behind the clouds.|Mặt trời ló ra từ sau những đám mây.
+b1|survive|S|13647617|These plants can survive without water for weeks.|Những cây này có thể sống sót mà không cần nước trong nhiều tuần.
+b1|contribution|V|21590|Thank you for your contribution to the project.|Cảm ơn bạn đã đóng góp cho dự án.
+b1|gather|S|11296891|A crowd gathered to watch the fireworks.|Một đám đông tụ tập để xem pháo hoa.
+b1|pop|S|33399|The balloon popped when it touched the tree.|Quả bóng bay nổ khi chạm vào cái cây.
+b1|promote|V|23556|The company is promoting its new phone on TV.|Công ty đang quảng bá chiếc điện thoại mới trên TV.
+b1|attract|T|13675604|The beautiful beaches attract many tourists.|Những bãi biển đẹp thu hút nhiều khách du lịch.
+b1|settle|S|3724344|After the war, the family settled in Canada.|Sau chiến tranh, gia đình đó định cư ở Canada.
+b1|delay|S|24488|Heavy rain delayed our flight.|Mưa lớn đã làm chuyến bay của chúng tôi bị hoãn.
+b1|enable|T|1075881|The new road enables us to reach the city faster.|Con đường mới giúp chúng tôi đến thành phố nhanh hơn.
+b1|conclude|SV|45957|The concert concluded with a famous song.|Buổi hòa nhạc kết thúc bằng một bài hát nổi tiếng.
+b1|vary|V|265341|Prices vary from shop to shop.|Giá cả khác nhau tùy cửa hàng.
+b1|cycle|S|1211488|The life cycle of a butterfly has four stages.|Vòng đời của con bướm có bốn giai đoạn.
+b1|bind|S|27134|They bind the old books with string.|Họ buộc những cuốn sách cũ lại bằng dây.
+b1|belong|S|29329|After a year in the club, I really felt I belonged.|Sau một năm ở câu lạc bộ, tôi thật sự thấy mình thuộc về nơi đó.
+b1|ignore|V|489544|Ignore him; he is just trying to make you angry.|Đừng để ý đến anh ta, anh ta chỉ muốn chọc bạn tức giận thôi.
+b1|destroy|T|49677|The storm destroyed many houses near the coast.|Cơn bão đã phá hủy nhiều ngôi nhà gần bờ biển.
+b1|acquire|V|50369|She acquired a good knowledge of French in Paris.|Cô ấy đã có được vốn tiếng Pháp tốt ở Paris.
+b1|shake|SV|1435848|Shake the bottle before you open it.|Hãy lắc chai trước khi mở.
+b1|escape|S|2148868|The bird escaped from its cage.|Con chim đã thoát khỏi lồng.
+b1|rank|SV|22042|The university ranks among the best in Asia.|Trường đại học này được xếp vào hàng tốt nhất châu Á.
+b1|consist|T|14024857|Breakfast consisted of bread and eggs.|Bữa sáng gồm có bánh mì và trứng.
+b1|recover|V|1280961|It took him a month to recover from the flu.|Anh ấy mất một tháng để khỏi bệnh cúm.
+b1|stretch|SV|27045|Don't stretch my sweater by pulling it.|Đừng kéo làm giãn áo len của tôi.
+b1|capture|S|11535530|The police captured the thief after a long chase.|Cảnh sát đã bắt được tên trộm sau một cuộc truy đuổi dài.
+b1|shout|V|45292|Please don't shout; I can hear you.|Làm ơn đừng hét lên, tôi nghe thấy mà.
+b1|yield|S|21198|Drivers must yield to people crossing the road.|Người lái xe phải nhường đường cho người đi bộ qua đường.
+b1|implement|V|430092|The school will implement the new plan next year.|Nhà trường sẽ triển khai kế hoạch mới vào năm sau.
+b1|attach|S|3525061|People attach great importance to family here.|Người dân ở đây rất coi trọng gia đình.
+b1|acknowledge|V|64422|He acknowledged that he had made a mistake.|Anh ấy thừa nhận rằng mình đã mắc lỗi.
+b1|reward|S|2891453|The company rewarded her for her hard work.|Công ty đã khen thưởng cô ấy vì sự chăm chỉ.
+b1|construct|V|287554|They plan to construct a new bridge over the river.|Họ dự định xây một cây cầu mới bắc qua sông.
+b1|remark|SV|17196|She remarked that the room was very cold.|Cô ấy nhận xét rằng căn phòng rất lạnh.
+b1|expose|V|22936|Don't expose the photos to strong light.|Đừng để ảnh tiếp xúc với ánh sáng mạnh.
+b1|shut|ST|47452|Please shut the door when you go out.|Làm ơn đóng cửa khi bạn ra ngoài.
+b1|appoint|V|28284|The company appointed a new manager last week.|Công ty đã bổ nhiệm một quản lý mới vào tuần trước.
+b1|accompany|S|1030007|Children must be accompanied by an adult.|Trẻ em phải có người lớn đi cùng.
+b1|knock|S|837021|Please knock before you come in.|Vui lòng gõ cửa trước khi vào.
+b1|qualify|STV|61011|This course will qualify you to teach English.|Khóa học này sẽ giúp bạn đủ điều kiện dạy tiếng Anh.
+b1|bother|S|2389878|Don't bother to cook; we'll eat out tonight.|Đừng mất công nấu nướng, tối nay chúng ta ăn ngoài.
+b1|motion|S|13603058|The motion of the boat made me feel sick.|Sự chuyển động của con thuyền làm tôi thấy say sóng.
+b1|deserve|T|13942854|You worked hard and you deserve a rest.|Bạn đã làm việc chăm chỉ và xứng đáng được nghỉ ngơi.
+b1|repair|S|48305|Can you repair my bike by Friday?|Bạn có thể sửa xe đạp cho tôi trước thứ Sáu không?
+b1|defeat|S|14088656|Our team defeated the champions last night.|Đội chúng tôi đã đánh bại nhà vô địch tối qua.
+b1|enhance|V|3345268|Good lighting can enhance the look of a room.|Ánh sáng tốt có thể làm căn phòng trông đẹp hơn.
+b1|distinguish|S|2601269|Can you distinguish between these two colours?|Bạn có phân biệt được hai màu này không?
+b1|excuse|V|239675|He excused his lateness by blaming the traffic.|Anh ta bào chữa cho việc đến muộn bằng cách đổ lỗi cho giao thông.
+b1|occupy|ST|237812|Reading occupies most of my free time.|Việc đọc sách chiếm phần lớn thời gian rảnh của tôi.
+b1|split|S|63171|Let's split the bill between the four of us.|Chúng ta chia đều hóa đơn cho bốn người nhé.
+b1|integrate|V|6045792|The new students soon integrated into the class.|Các học sinh mới sớm hòa nhập với lớp.
+b1|bet|S|3042337|He bet ten dollars that his team would win.|Anh ấy cược mười đô la rằng đội mình sẽ thắng.
+b1|retain|V|8562543|Pottery retains heat for a long time.|Đồ gốm giữ nhiệt rất lâu.
+b1|abandon|T|712345|They had to abandon the car in the snow.|Họ đã phải bỏ lại chiếc xe trong tuyết.
+b1|lean|VT|3634121|Don't lean on the door; it might open.|Đừng dựa vào cửa, nó có thể bật ra.
+b1|reaction|S|2470562|What was your mother's reaction to the news?|Mẹ bạn phản ứng thế nào trước tin đó?
+b1|busy|V|16760|I'm busy this week, but I'm free on Sunday.|Tuần này tôi bận, nhưng Chủ nhật tôi rảnh.
+b1|bottom|S|9709934|The keys fell to the bottom of the pool.|Chùm chìa khóa rơi xuống đáy bể bơi.
+b1|waste|S|28473|Don't waste water when you brush your teeth.|Đừng lãng phí nước khi đánh răng.
+b1|expression|V|19557|A smile is an expression of happiness.|Nụ cười là sự biểu lộ niềm vui.
+b1|strength|V|2125|He doesn't have the strength to lift the box.|Anh ấy không đủ sức nhấc cái hộp lên.
+b1|brief|S|10187694|She gave a brief speech at the wedding.|Cô ấy đã có một bài phát biểu ngắn trong đám cưới.
+b1|apparently|T|2366896|Apparently, the shop is closed on Mondays.|Nghe nói cửa hàng đóng cửa vào thứ Hai.
+b1|initial|S|1428414|The initial results of the test look good.|Kết quả ban đầu của bài kiểm tra trông khả quan.
+b1|length|S|248093|The length of the river is about 300 kilometres.|Chiều dài của con sông khoảng 300 ki-lô-mét.
+b1|broad|S|2503070|The river is broad and deep here.|Con sông ở đây rộng và sâu.
+b1|possibly|V|40584|The work will possibly take two weeks.|Công việc có thể sẽ mất hai tuần.
+b1|active|S|21204|My grandmother is still very active at eighty.|Bà tôi vẫn còn rất năng động ở tuổi tám mươi.
+b1|whereas|V|261474|I like tea, whereas my wife prefers coffee.|Tôi thích trà, trong khi vợ tôi thích cà phê hơn.
+b1|moreover|V|24151|The hotel was cheap; moreover, it was near the beach.|Khách sạn rẻ, hơn nữa lại gần bãi biển.
+b1|basically|V|20647|Basically, the plan is simple.|Về cơ bản, kế hoạch rất đơn giản.
+b1|mainly|V|23973|The people here work mainly in farming.|Người dân ở đây chủ yếu làm nông nghiệp.
+b1|manner|V|2355481|She spoke in a calm and friendly manner.|Cô ấy nói chuyện với thái độ điềm tĩnh và thân thiện.
+b1|occasion|T|59839|A birthday is a special occasion for children.|Sinh nhật là một dịp đặc biệt đối với trẻ em.
+b1|ought|V|35335|You ought to call your mother more often.|Bạn nên gọi điện cho mẹ thường xuyên hơn.
+b1|proper|SV|26127|It is not proper to talk loudly in a temple.|Nói to trong chùa là không đúng mực.
+b1|error|S|264966|There is an error in the second line of your essay.|Có một lỗi ở dòng thứ hai trong bài luận của bạn.
+b1|bond|S|11266846|There is a strong bond between the two sisters.|Hai chị em có một sự gắn bó bền chặt.
+b1|recommendation|V|252686|I bought this book on my teacher's recommendation.|Tôi mua cuốn sách này theo lời giới thiệu của thầy giáo.
+b1|plenty|V|6409362|Don't hurry; we have plenty of time.|Đừng vội, chúng ta còn nhiều thời gian.
+b1|combination|V|456641|The dish is a combination of rice, fish and herbs.|Món ăn là sự kết hợp giữa cơm, cá và rau thơm.
+b1|abuse|T|13530504|He was fired for abusing his power.|Anh ta bị sa thải vì lạm dụng quyền lực.
+b1|nevertheless|V|2062|It was raining; nevertheless, we went for a walk.|Trời mưa, tuy nhiên chúng tôi vẫn đi dạo.
+b1|previously|V|240937|She previously worked as a teacher.|Trước đây cô ấy từng làm giáo viên.
+b1|empty|S|28142|The fridge is empty, so let's go shopping.|Tủ lạnh trống rỗng, chúng ta đi mua sắm thôi.
+b1|soft|V|18237|This pillow is very soft.|Chiếc gối này rất mềm.
+b1|row|S|2128|We sat in the front row of the cinema.|Chúng tôi ngồi ở hàng ghế đầu trong rạp chiếu phim.
+b1|expectation|V|20511|The film was better than my expectations.|Bộ phim hay hơn tôi mong đợi.
+b1|sexual|T|243799|The doctor gave a talk on sexual health to the parents.|Bác sĩ đã có buổi nói chuyện về sức khỏe tình dục cho các phụ huynh.
+b1|increasingly|T|13868745|It is becoming increasingly hot in summer.|Mùa hè ngày càng nóng hơn.
+b1|relief|SV|16608|It was a relief to hear that she was safe.|Thật nhẹ nhõm khi nghe tin cô ấy an toàn.
+b1|suitable|V|3445323|This film is not suitable for young children.|Bộ phim này không phù hợp với trẻ nhỏ.
+b1|selection|V|2355481|The shop has a good selection of books for children.|Cửa hàng có nhiều lựa chọn sách cho trẻ em.
+b1|specifically|V|19577|The book was written specifically for beginners.|Cuốn sách được viết riêng cho người mới học.
+b1|entry|SV|49720|Entry to the park is through the north gate.|Lối vào công viên là qua cổng phía bắc.
+b1|chemical|S|2470562|Some chemicals in cleaning products are harmful.|Một số hóa chất trong sản phẩm tẩy rửa có hại.
+b1|tip|SV|33740|Here is a useful tip for learning new words.|Đây là một mẹo hữu ích để học từ mới.
+b1|peak|V|44024|Traffic is worst at peak hours.|Giao thông tệ nhất vào giờ cao điểm.
+b1|proportion|S|281223|A large proportion of the town's people are farmers.|Một phần lớn người dân thị trấn là nông dân.
+b1|ideal|S|1924|This is an ideal place for a picnic.|Đây là một nơi lý tưởng để đi dã ngoại.
+b1|surely|V|56093|Surely you don't believe that story?|Chắc chắn bạn không tin câu chuyện đó chứ?
+b1|somewhat|V|1362|The test was somewhat easier than I expected.|Bài kiểm tra có phần dễ hơn tôi nghĩ.
+b1|joint|V|34799|The two schools held a joint concert.|Hai trường đã tổ chức một buổi hòa nhạc chung.
+b1|complaint|V|16911|We received a complaint about the noise.|Chúng tôi đã nhận được một lời phàn nàn về tiếng ồn.
+b1|neighborhood|V|2933692|There are two good schools in our neighborhood.|Có hai trường học tốt trong khu phố của chúng tôi.
+b1|phase|S|11535502|The first phase of the project will take six months.|Giai đoạn đầu của dự án sẽ mất sáu tháng.
+b1|latter|V|280827|Of tea and coffee, I prefer the latter.|Giữa trà và cà phê, tôi thích thứ sau hơn.
+b1|circle|T|13391972|The children sat in a circle on the floor.|Bọn trẻ ngồi thành vòng tròn trên sàn.
+b1|properly|T|13888123|Make sure the door is properly locked.|Hãy chắc chắn rằng cửa đã được khóa cẩn thận.
+b1|closely|SV|19103|The two buildings stand closely together.|Hai tòa nhà đứng sát cạnh nhau.
+b1|multiple|T|1075881|The word has multiple meanings.|Từ này có nhiều nghĩa.
+b1|meanwhile|V|29672|Dinner will be ready soon; meanwhile, set the table.|Bữa tối sắp xong rồi, trong lúc đó hãy dọn bàn đi.
+b1|furthermore|V|306495|The flat is small; furthermore, it is far from work.|Căn hộ nhỏ, hơn nữa lại xa chỗ làm.
+b1|gap|V|35812|Mind the gap between the train and the platform.|Hãy chú ý khoảng trống giữa tàu và sân ga.
+b1|widely|V|26263|English is widely spoken in Singapore.|Tiếng Anh được sử dụng rộng rãi ở Singapore.
+b1|variable|V|67262|The weather here is very variable in spring.|Thời tiết ở đây rất thay đổi vào mùa xuân.
+b1|enormous|V|268255|They live in an enormous house on the hill.|Họ sống trong một ngôi nhà khổng lồ trên đồi.
+b1|prior|V|17072|Please arrive ten minutes prior to the meeting.|Vui lòng đến trước cuộc họp mười phút.
+b1|stable|V|47890|The patient's condition is now stable.|Tình trạng của bệnh nhân hiện đã ổn định.
+b1|merely|V|38075|It was merely a small mistake.|Đó chỉ là một lỗi nhỏ.
+b1|vast|V|47992|The desert is a vast area of sand.|Sa mạc là một vùng cát rộng lớn.
+b1|immediate|V|46072|The new rule will take immediate effect.|Quy định mới sẽ có hiệu lực ngay lập tức.
+b1|core|S|378624|Cut the apple and remove the core.|Cắt quả táo và bỏ lõi đi.
+b1|prime|S|299272|Price is the prime reason people shop here.|Giá cả là lý do chính khiến người ta mua sắm ở đây.
+b1|discipline|V|21570|Learning a language needs discipline and patience.|Học ngoại ngữ cần kỷ luật và kiên nhẫn.
+b1|passage|V|23196|A narrow passage leads to the garden.|Một lối đi hẹp dẫn ra khu vườn.
+b1|implication|SV|308065|Think about the implications of your decision.|Hãy nghĩ đến những hệ quả từ quyết định của bạn.
+b1|unusual|V|1020963|It is unusual for him to be late.|Anh ấy hiếm khi đến muộn.
+b1|interaction|V|51003|Children learn through interaction with others.|Trẻ em học hỏi qua việc tương tác với người khác.
+b1|perfectly|V|2261588|The dress fits her perfectly.|Chiếc váy vừa vặn hoàn hảo với cô ấy.
+b1|substantial|V|20490|He earns a substantial salary.|Anh ấy có mức lương đáng kể.
+b1|valuable|S|280239|Keep your valuable jewellery in a safe.|Hãy cất đồ trang sức quý giá trong két sắt.
+b1|personally|T|3052512|Personally, I prefer the mountains to the beach.|Cá nhân tôi thích núi hơn biển.
+b1|approximately|V|25345|The trip takes approximately three hours.|Chuyến đi mất khoảng ba tiếng.
+b1|exception|V|17049|Everyone passed the test, with one exception.|Tất cả mọi người đều đỗ, chỉ trừ một người.
+b1|massive|V|22824|A massive rock fell onto the road.|Một tảng đá khổng lồ rơi xuống đường.
+b1|upper|V|27060|The upper floors of the hotel have a sea view.|Các tầng trên của khách sạn nhìn ra biển.
+b1|creation|V|23965|The creation of the new park took two years.|Việc xây dựng công viên mới mất hai năm.
+b1|originally|T|12978329|The building was originally a school.|Tòa nhà ban đầu là một trường học.
+b1|secondly|V|329225|Firstly, it is cheap; secondly, it is easy to use.|Thứ nhất, nó rẻ; thứ hai, nó dễ sử dụng.
+b1|prospect|V|20072|The prospect of a holiday made her happy.|Viễn cảnh được đi nghỉ khiến cô ấy vui.
+b1|primarily|V|58832|The course is primarily for adult learners.|Khóa học này chủ yếu dành cho người học trưởng thành.
+b1|convention|S|2575912|Thousands of doctors attended the convention in Hanoi.|Hàng nghìn bác sĩ đã tham dự hội nghị ở Hà Nội.
+b1|plain|V|17324|Please write in plain English.|Vui lòng viết bằng tiếng Anh đơn giản dễ hiểu.
+b1|efficient|V|61064|This new car is very efficient with fuel.|Chiếc xe mới này rất tiết kiệm nhiên liệu.
+b1|dramatic|V|19623|There has been a dramatic rise in house prices.|Giá nhà đã tăng đột biến.
+b1|minor|V|40064|There are a few minor mistakes in your essay.|Bài luận của bạn có vài lỗi nhỏ.
+b1|thick|S|44350|The walls of the old castle are very thick.|Tường của lâu đài cổ rất dày.
+b2|peer|S|25631|Teenagers often care a lot about what their peers think.|Thanh thiếu niên thường rất quan tâm đến suy nghĩ của bạn bè đồng trang lứa.
+b2|terrorist|T|1542534|Police arrested the terrorist at the airport.|Cảnh sát đã bắt giữ tên khủng bố tại sân bay.
+b2|analyst|S|2147566|The analyst studied the sales data for weeks.|Nhà phân tích đã nghiên cứu số liệu bán hàng suốt nhiều tuần.
+b2|god|S|269631|The ancient Greeks believed in many gods.|Người Hy Lạp cổ đại tin vào nhiều vị thần.
+b2|sponsor|S|1771695|A local bank sponsors the school football team.|Một ngân hàng địa phương tài trợ cho đội bóng đá của trường.
+b2|mate|S|300811|I went to the cinema with my mates from school.|Tôi đi xem phim với mấy người bạn cùng trường.
+b2|infant|T|43515|The infant slept quietly in her mother's arms.|Đứa trẻ sơ sinh ngủ yên trong vòng tay mẹ.
+b2|rival|V|843949|Our team finally beat its old rival.|Đội chúng tôi cuối cùng đã đánh bại đối thủ cũ.
+b2|twin|S|280945|My sister and I are twins.|Chị tôi và tôi là chị em sinh đôi.
+b2|champion|S|29238|She has long been a champion of women's rights.|Bà ấy từ lâu đã là người đấu tranh cho quyền phụ nữ.
+b2|greet|S|310574|She greeted us with a warm smile.|Cô ấy chào chúng tôi bằng một nụ cười ấm áp.
+b2|maker|S|427023|My uncle is a furniture maker.|Chú tôi là thợ làm đồ nội thất.
+b2|servant|S|317871|The old servant had worked for the family for forty years.|Người hầu già đã làm việc cho gia đình ấy suốt bốn mươi năm.
+b2|veteran|S|251175|She is a veteran teacher with thirty years of experience.|Cô ấy là một giáo viên lâu năm với ba mươi năm kinh nghiệm.
+b2|lover|ST|1280967|My father is a great lover of jazz.|Bố tôi là người cực kỳ mê nhạc jazz.
+b2|royal|S|24627|The royal family lives in a large palace.|Gia đình hoàng gia sống trong một cung điện lớn.
+b2|upset|S|1554707|She was upset because she missed the bus.|Cô ấy buồn bực vì lỡ chuyến xe buýt.
+b2|mood|T|39132|I'm in a good mood today.|Hôm nay tôi đang có tâm trạng tốt.
+b2|depression|S|44035|After losing his job, he suffered from depression.|Sau khi mất việc, anh ấy bị trầm cảm.
+b2|satisfaction|S|51165|She felt great satisfaction when she finished the race.|Cô ấy cảm thấy rất mãn nguyện khi hoàn thành cuộc đua.
+b2|anger|S|33165|His rude reply angered the teacher.|Câu trả lời thô lỗ của cậu ta làm cô giáo tức giận.
+b2|muscle|SV|35810|Swimming is good for the muscles in your back.|Bơi lội tốt cho các cơ ở lưng.
+b2|wound|S|1470823|The nurse cleaned the wound on his arm.|Y tá đã làm sạch vết thương trên tay anh ấy.
+b2|frighten|V|307491|Loud thunder frightens my little dog.|Tiếng sấm lớn làm chú chó nhỏ của tôi sợ hãi.
+b2|infection|T|327909|Wash your hands to prevent infection.|Hãy rửa tay để phòng tránh nhiễm trùng.
+b2|crazy|S|18931|It was crazy to drive so fast in the rain.|Lái xe nhanh như thế dưới trời mưa thật là điên rồ.
+b2|stupid|T|1857|It was a stupid mistake, and I won't make it again.|Đó là một lỗi ngớ ngẩn, và tôi sẽ không mắc lại nữa.
+b2|regret|S|1477370|I regret not studying harder at school.|Tôi hối tiếc vì hồi đi học đã không chăm chỉ hơn.
+b2|glance|S|4255363|She glanced at her watch and stood up.|Cô ấy liếc nhìn đồng hồ rồi đứng dậy.
+b2|bless|SV|239016|The priest blessed the new ship before its first trip.|Vị linh mục ban phước cho con tàu mới trước chuyến đi đầu tiên.
+b2|romantic|TV|13479905|They had a romantic dinner by the sea.|Họ đã có một bữa tối lãng mạn bên bờ biển.
+b2|nerve|SV|9735654|The nerves in your fingers are very sensitive.|Các dây thần kinh ở ngón tay rất nhạy cảm.
+b2|grin|S|13701276|My little brother always grins when he gets a gift.|Em trai tôi luôn cười toe toét mỗi khi được quà.
+b2|ashamed|V|288234|He felt ashamed of lying to his mother.|Anh ấy cảm thấy xấu hổ vì đã nói dối mẹ.
+b2|thirst|S|29186|After the long walk, we drank water to satisfy our thirst.|Sau chuyến đi bộ dài, chúng tôi uống nước cho đỡ khát.
+b2|silver|S|36678|She wore a silver ring on her finger.|Cô ấy đeo một chiếc nhẫn bạc trên ngón tay.
+b2|wire|SV|310957|The bird sat on the electric wire.|Con chim đậu trên dây điện.
+b2|apartment|V|2049|We rent a small apartment near the station.|Chúng tôi thuê một căn hộ nhỏ gần nhà ga.
+b2|tank|S|273252|Fill the fuel tank before the long trip.|Hãy đổ đầy bình xăng trước chuyến đi dài.
+b2|entrance|S|1547646|Meet me at the main entrance of the museum.|Hãy gặp tôi ở lối vào chính của bảo tàng.
+b2|iron|S|240718|This old gate is made of iron.|Cái cổng cũ này được làm bằng sắt.
+b2|dig|T|13428960|The dog likes to dig holes in the garden.|Con chó thích đào hố trong vườn.
+b2|wrap|S|2978147|Please wrap the gift in red paper.|Làm ơn gói món quà bằng giấy đỏ.
+b2|cream|S|1370839|Add a little cream to the soup.|Thêm một ít kem tươi vào món súp.
+b2|dust|S|2645908|The old books were covered in dust.|Những cuốn sách cũ phủ đầy bụi.
+b2|clothing|S|920874|Bring warm clothing for the trip to the mountains.|Hãy mang theo quần áo ấm cho chuyến đi lên núi.
+b2|pot|S|13247720|Put the pot of water on the stove.|Hãy đặt nồi nước lên bếp.
+b2|species|V|46731|Many species of birds live in this forest.|Nhiều loài chim sống trong khu rừng này.
+b2|bunch|S|24466|She bought a bunch of flowers for her mother.|Cô ấy mua một bó hoa tặng mẹ.
+b2|belt|V|313644|He needs a new belt for his trousers.|Anh ấy cần một chiếc thắt lưng mới cho quần tây.
+b2|interior|S|11377679|The interior of the house is bright and modern.|Bên trong ngôi nhà sáng sủa và hiện đại.
+b2|bite|S|1040741|Be careful, that dog might bite.|Cẩn thận, con chó đó có thể cắn đấy.
+b2|cluster|S|2355482|The children clustered around the teacher.|Bọn trẻ tụ lại quanh cô giáo.
+b2|wipe|S|10191098|Please wipe the table after dinner.|Làm ơn lau bàn sau bữa tối.
+b2|inch|SV|1818|The snow is six inches deep.|Tuyết dày sáu inch.
+b2|cloud|S|36678|Dark clouds mean it will rain soon.|Mây đen có nghĩa là trời sắp mưa.
+b2|meter|S|441962|The pool is twenty-five meters long.|Hồ bơi dài hai mươi lăm mét.
+b2|sail|S|19224|We sail to the island every summer.|Mùa hè nào chúng tôi cũng đi thuyền ra đảo.
+b2|trail|S|46839|We followed the trail through the forest.|Chúng tôi đi theo con đường mòn xuyên qua khu rừng.
+b2|van|S|34412|The delivery van stopped outside our house.|Chiếc xe tải giao hàng dừng lại trước nhà chúng tôi.
+b2|depth|S|13912212|The depth of the lake is about ten meters.|Độ sâu của hồ khoảng mười mét.
+b2|resort|S|16005|We stayed at a beach resort for a week.|Chúng tôi ở một khu nghỉ dưỡng ven biển trong một tuần.
+b2|orange|T|13482567|She painted her bedroom orange.|Cô ấy sơn phòng ngủ của mình màu cam.
+b2|shelter|T|20613|We took shelter from the rain under a bridge.|Chúng tôi trú mưa dưới gầm cầu.
+b2|rear|T|35534|Please leave the bus by the rear door.|Vui lòng xuống xe buýt bằng cửa sau.
+b2|nowhere|S|292011|There is nowhere to park near the station.|Gần nhà ga không có chỗ nào để đỗ xe.
+b2|vessel|S|45713|This ancient vessel was used to hold water or oil.|Chiếc bình cổ này từng được dùng để đựng nước hoặc dầu.
+b2|distant|S|403295|We could see a distant mountain from the window.|Từ cửa sổ, chúng tôi có thể nhìn thấy một ngọn núi xa.
+b2|ugly|S|1501962|The old building is ugly, but the rooms inside are lovely.|Tòa nhà cũ trông xấu xí, nhưng các phòng bên trong thì rất đẹp.
+b2|solar|S|13603029|Solar panels on the roof produce electricity for the house.|Các tấm pin mặt trời trên mái tạo ra điện cho ngôi nhà.
+b2|rose|S|13880863|He gave her a red rose on her birthday.|Anh ấy tặng cô ấy một bông hồng đỏ vào ngày sinh nhật.
+b2|entertainment|V|11353616|The hotel offers live music and other entertainment.|Khách sạn có nhạc sống và các hình thức giải trí khác.
+b2|input|S|489573|Users can input their data on this page.|Người dùng có thể nhập dữ liệu của mình trên trang này.
+b2|symbol|S|8767543|The dove is a symbol of peace.|Chim bồ câu là biểu tượng của hòa bình.
+b2|web|S|961601|A spider built a web in the corner of the room.|Một con nhện đã giăng tơ ở góc phòng.
+b2|digital|T|11291222|I took these pictures with a digital camera.|Tôi chụp những bức ảnh này bằng máy ảnh kỹ thuật số.
+b2|translate|T|874745|Can you translate this letter into English?|Bạn có thể dịch lá thư này sang tiếng Anh không?
+b2|league|S|836985|Our team plays in the local football league.|Đội chúng tôi chơi ở giải bóng đá địa phương.
+b2|dialog|T|47784|The book has a long dialog between two old friends.|Cuốn sách có một đoạn hội thoại dài giữa hai người bạn cũ.
+b2|journal|S|58159|She writes in her journal every night.|Cô ấy viết nhật ký mỗi tối.
+b2|brush|S|62515|I need a new brush for my hair.|Tôi cần một chiếc lược chải tóc mới.
+b2|fantastic|S|19529|The castle in the film had fantastic towers and bridges.|Lâu đài trong phim có những tòa tháp và cây cầu kỳ ảo.
+b2|fancy|S|31837|We had dinner at a fancy restaurant.|Chúng tôi ăn tối ở một nhà hàng sang trọng.
+b2|poetry|T|553931|She has loved reading poetry since she was a child.|Cô ấy thích đọc thơ từ khi còn nhỏ.
+b2|chat|S|4042097|We often chat over coffee after work.|Chúng tôi thường trò chuyện bên tách cà phê sau giờ làm.
+b2|craft|S|22600|He crafts small boxes out of wood.|Anh ấy làm thủ công những chiếc hộp nhỏ bằng gỗ.
+b2|magic|T|13855478|The magician used magic to make the coin disappear.|Ảo thuật gia dùng phép thuật làm đồng xu biến mất.
+b2|mystery|S|7860646|She loves reading mystery novels at night.|Cô ấy thích đọc tiểu thuyết trinh thám vào buổi tối.
+b2|comedy|V|1984|We watched a funny comedy at the cinema last night.|Tối qua chúng tôi đã xem một bộ phim hài vui nhộn ở rạp.
+b2|server|S|1270315|Our server brought the drinks to the table quickly.|Người phục vụ của chúng tôi mang đồ uống ra bàn rất nhanh.
+b2|submit|S|20507|In the end, the rebels had to submit to the army.|Cuối cùng, quân nổi dậy phải khuất phục trước quân đội.
+b2|coverage|ST|812051|The news coverage of the election was fair.|Việc đưa tin về cuộc bầu cử khá công bằng.
+b2|welfare|S|24019|Many poor families depend on welfare.|Nhiều gia đình nghèo sống nhờ vào trợ cấp xã hội.
+b2|foundation|S|11017617|Workers are laying the foundation for the new house.|Công nhân đang đổ móng cho ngôi nhà mới.
+b2|bid|SV|3446488|She made a bid of fifty dollars for the old lamp.|Cô ấy trả giá năm mươi đô la cho chiếc đèn cũ.
+b2|quantity|T|242477|Check the quantity of each item before you pay.|Hãy kiểm tra số lượng từng món trước khi trả tiền.
+b2|poverty|SV|23772|Many families in the area live in poverty.|Nhiều gia đình trong vùng sống trong cảnh nghèo đói.
+b2|involvement|TV|4629975|Parents' involvement in school activities helps children learn.|Sự tham gia của cha mẹ vào các hoạt động ở trường giúp con học tốt hơn.
+b2|deposit|S|317061|We paid a deposit of two hundred dollars for the flat.|Chúng tôi đã đặt cọc hai trăm đô la cho căn hộ.
+b2|establishment|S|22273|The hotel is a well-known establishment in the city.|Khách sạn này là một cơ sở kinh doanh nổi tiếng trong thành phố.
+b2|charity|S|28714|She gives money to a children's charity every year.|Mỗi năm cô ấy đều quyên góp tiền cho một tổ chức từ thiện vì trẻ em.
+b2|dismiss|S|32738|The teacher dismissed the class early.|Cô giáo cho lớp tan học sớm.
+b2|margin|S|23000|Write your notes in the margin of the page.|Hãy viết ghi chú vào lề trang giấy.
+b2|promotion|V|8532531|She got a promotion after two years at the company.|Cô ấy được thăng chức sau hai năm làm việc ở công ty.
+b2|fortune|S|294891|By good fortune, we found a taxi in the rain.|May mắn thay, chúng tôi bắt được taxi giữa trời mưa.
+b2|stake|SV|2210653|He pushed a wooden stake into the ground to hold the tent.|Anh ấy cắm một cái cọc gỗ xuống đất để giữ lều.
+b2|possession|S|20512|The police found him in possession of a stolen phone.|Cảnh sát phát hiện anh ta đang giữ một chiếc điện thoại bị đánh cắp.
+b2|boom|S|281634|We heard the thunder boom across the valley.|Chúng tôi nghe tiếng sấm vang rền khắp thung lũng.
+b2|maintenance|S|11377325|The lift is closed today for maintenance.|Thang máy hôm nay tạm dừng để bảo trì.
+b2|registration|T|35662|Online registration for the course closes on Friday.|Việc đăng ký trực tuyến cho khóa học kết thúc vào thứ Sáu.
+b2|recognition|S|10359395|There is growing recognition that sleep is important for health.|Ngày càng có nhiều người thừa nhận rằng giấc ngủ quan trọng đối với sức khỏe.
+b2|representation|S|59975|Workers need fair representation when the company makes decisions.|Người lao động cần có đại diện công bằng khi công ty đưa ra quyết định.
+b2|trace|SV|2096|Police traced the stolen car to a small town.|Cảnh sát đã lần ra chiếc xe bị đánh cắp ở một thị trấn nhỏ.
+b2|exclude|S|23030|Children under twelve are excluded from the competition.|Trẻ em dưới mười hai tuổi không được tham gia cuộc thi.
+b2|justify|S|26656|How can you justify spending so much money on shoes?|Làm sao bạn có thể biện minh cho việc tiêu nhiều tiền như vậy vào giày dép?
+b2|advocate|S|1093383|Many doctors advocate a diet with less sugar.|Nhiều bác sĩ ủng hộ chế độ ăn ít đường.
+b2|counsel|S|243865|The school nurse counsels students who feel stressed.|Y tá trường tư vấn cho những học sinh bị căng thẳng.
+b2|violent|TV|23104|The violent storm broke many windows.|Cơn bão dữ dội đã làm vỡ nhiều cửa sổ.
+b2|clause|S|14042385|Read every clause of the contract before you sign it.|Hãy đọc kỹ từng điều khoản của hợp đồng trước khi ký.
+b2|penalty|T|22948|The penalty for parking here is fifty dollars.|Mức phạt cho việc đỗ xe ở đây là năm mươi đô la.
+b2|constraint|S|662968|Lack of money is a major constraint on the project.|Thiếu tiền là một hạn chế lớn đối với dự án.
+b2|allege|S|2760284|The newspaper alleged that the mayor had taken money.|Tờ báo cáo buộc rằng thị trưởng đã nhận tiền.
+b2|sanction|S|42283|The sanctions have hurt the country's trade.|Các lệnh trừng phạt đã gây tổn hại cho thương mại của nước đó.
+b2|string|S|14025651|Tie the box with a piece of string.|Hãy buộc chiếc hộp bằng một sợi dây.
+b2|phenomenon|T|18930|A rainbow is a natural phenomenon.|Cầu vồng là một hiện tượng tự nhiên.
+b2|trap|S|1641897|The farmer set a trap to catch the rats.|Người nông dân đặt bẫy để bắt chuột.
+b2|loose|S|18572|One of the buttons on my coat is loose.|Một chiếc cúc trên áo khoác của tôi bị lỏng.
+b2|breed|S|35480|Some farmers breed horses for racing.|Một số nông dân nhân giống ngựa để đua.
+b2|stem|S|23986|Cut the stems before you put the flowers in water.|Hãy cắt cuống trước khi cắm hoa vào nước.
+b2|curve|S|46400|The road follows the curve of the river.|Con đường uốn theo khúc cong của dòng sông.
+b2|log|S|6177871|We put another log on the fire.|Chúng tôi cho thêm một khúc gỗ vào đống lửa.
+b2|strip|S|135791|They will strip him of his title if he cheats.|Họ sẽ tước danh hiệu của anh ta nếu anh ta gian lận.
+b2|pure|S|367530|This shirt is made of pure cotton.|Chiếc áo này làm bằng cotton nguyên chất.
+b2|parallel|S|13515893|The two studies ran in parallel and reached similar results.|Hai nghiên cứu được tiến hành song song và cho kết quả tương tự nhau.
+b2|seal|S|66226|Seal the jar tightly to keep the food fresh.|Hãy đậy kín lọ để giữ thức ăn tươi lâu.
+b2|mount|S|11352203|They mounted the TV on the living room wall.|Họ gắn chiếc tivi lên tường phòng khách.
+b2|compound|S|319862|Water is a compound of hydrogen and oxygen.|Nước là hợp chất của hydro và oxy.
+b2|evolution|T|13786730|The evolution of the phone has been very fast.|Sự phát triển của điện thoại diễn ra rất nhanh.
+b2|measurement|T|1386876|The tailor took my measurements for a new suit.|Người thợ may đã lấy số đo của tôi để may bộ vest mới.
+b2|gear|S|47855|Don't forget to bring your camping gear.|Đừng quên mang theo đồ cắm trại của bạn.
+b2|mixture|T|7963589|Pour the cake mixture into the pan.|Đổ hỗn hợp bột bánh vào khuôn.
+b2|evolve|T|14035026|Languages evolve slowly over many years.|Ngôn ngữ thay đổi dần dần qua nhiều năm.
+b2|hook|S|1787433|Hang your coat on the hook behind the door.|Hãy treo áo khoác lên cái móc sau cửa.
+b2|functional|S|4409847|The kitchen is small but functional.|Căn bếp nhỏ nhưng tiện dụng.
+b2|organic|S|13521802|We buy organic vegetables from a local farm.|Chúng tôi mua rau hữu cơ từ một nông trại địa phương.
+b2|pitch|S|266076|Her voice has a very high pitch.|Giọng của cô ấy có cao độ rất cao.
+b2|restore|T|273342|They restored the old church to its original beauty.|Họ đã phục dựng nhà thờ cổ về vẻ đẹp ban đầu.
+b2|alter|V|4728072|We had to alter our plans because of the rain.|Chúng tôi phải thay đổi kế hoạch vì trời mưa.
+b2|sink|S|6927550|Heavy stones sink quickly in water.|Những hòn đá nặng chìm nhanh trong nước.
+b2|convert|S|14025651|They converted the old barn into a house.|Họ đã cải tạo nhà kho cũ thành một ngôi nhà.
+b2|incorporate|S|3555077|The new design incorporates many of your ideas.|Thiết kế mới bao gồm nhiều ý tưởng của bạn.
+b2|extension|S|11260607|My teacher gave me an extension on the essay.|Thầy giáo đã cho tôi thêm thời gian để nộp bài luận.
+b2|pose|S|59912|The models posed for photos on the beach.|Các người mẫu tạo dáng chụp ảnh trên bãi biển.
+b2|interpret|S|1337901|She interpreted for the visitors from Japan.|Cô ấy phiên dịch cho những vị khách đến từ Nhật Bản.
+b2|sustain|S|18981|It is hard to sustain interest in a long lecture.|Thật khó để duy trì sự chú ý trong một bài giảng dài.
+b2|cite|S|312403|Please cite your sources at the end of the essay.|Hãy trích dẫn nguồn ở cuối bài luận.
+b2|tap|S|14032102|Tap the screen twice to open the photo.|Chạm nhẹ vào màn hình hai lần để mở ảnh.
+b2|attribute|S|65330|Patience is an important attribute for a teacher.|Kiên nhẫn là một phẩm chất quan trọng của giáo viên.
+b2|characterize|T|1070356|Long, cold winters characterize this region.|Mùa đông dài và lạnh là đặc trưng của vùng này.
+b2|stroke|S|2986592|She stroked the cat gently.|Cô ấy nhẹ nhàng vuốt ve con mèo.
+b2|dare|T|2765279|I didn't dare to tell my father the truth.|Tôi không dám nói sự thật với bố.
+b2|bury|T|1837533|The dog buried a bone in the garden.|Con chó chôn một khúc xương trong vườn.
+b2|burst|T|1174135|The balloon burst with a loud bang.|Quả bóng bay nổ đánh bốp.
+b2|march|S|269134|The band marched through the streets of the town.|Ban nhạc diễu hành qua các con phố của thị trấn.
+b2|embrace|SV|13019860|She embraced her son at the airport.|Cô ấy ôm chầm lấy con trai ở sân bay.
+b2|praise|T|323505|The teacher praised her for her excellent work.|Cô giáo khen ngợi bạn ấy vì bài làm xuất sắc.
+b2|pump|S|33030|We had to pump water out of the basement.|Chúng tôi phải bơm nước ra khỏi tầng hầm.
+b2|twist|V|5223286|Twist the lid to open the jar.|Vặn nắp để mở lọ.
+b2|undergo|T|13841523|The old bridge will undergo repairs next month.|Cây cầu cũ sẽ được sửa chữa vào tháng tới.
+b2|compose|S|2481561|The team is composed of ten players.|Đội gồm mười cầu thủ.
+b2|trick|S|254326|He tricked me into paying for his lunch.|Anh ta lừa tôi trả tiền bữa trưa cho anh ta.
+b2|consume|SV|4177615|Older cars consume more fuel.|Những chiếc xe cũ tiêu tốn nhiều nhiên liệu hơn.
+b2|exhaust|T|4604248|The long walk exhausted the children.|Chuyến đi bộ dài khiến bọn trẻ kiệt sức.
+b2|reckon|S|19595|I reckon it will rain this afternoon.|Tôi đoán chiều nay trời sẽ mưa.
+b2|adjustment|T|325184|I made a small adjustment to the seat.|Tôi đã chỉnh lại ghế một chút.
+b2|leap|S|10676130|The cat leaped onto the table.|Con mèo nhảy phốc lên bàn.
+b2|snap|S|56401|Be careful not to snap the pencil.|Cẩn thận đừng làm gãy bút chì.
+b2|swear|ST|667948|I swear I will tell the truth.|Tôi thề sẽ nói sự thật.
+b2|comprise|T|474252|The house comprises three bedrooms and a kitchen.|Ngôi nhà gồm ba phòng ngủ và một nhà bếp.
+b2|stir|S|13875255|Stir the soup slowly with a wooden spoon.|Khuấy súp từ từ bằng thìa gỗ.
+b2|suspend|S|4463252|The school suspended classes because of the storm.|Nhà trường tạm ngừng các lớp học vì cơn bão.
+b2|stain|V|3045831|Coffee can stain your white shirt.|Cà phê có thể làm ố chiếc áo sơ mi trắng của bạn.
+b2|unite|T|13593743|The final match united the whole country.|Trận chung kết đã gắn kết cả đất nước.
+b2|found|S|20457|His grandfather founded the company in 1950.|Ông của anh ấy đã thành lập công ty vào năm 1950.
+b2|typically|T|1468115|Typically, the bus arrives every ten minutes.|Thông thường, xe buýt đến mỗi mười phút một chuyến.
+b2|respectively|T|695234|Anna and Ben are ten and twelve years old, respectively.|Anna và Ben lần lượt mười tuổi và mười hai tuổi.
+b2|gay|V|2107|My cousin is gay, and his family is proud of him.|Anh họ tôi là người đồng tính, và gia đình rất tự hào về anh ấy.
+b2|unknown|S|1549284|The singer was unknown before the show.|Ca sĩ ấy chưa được ai biết đến trước chương trình.
+b2|secondary|S|13881298|Price is secondary; quality comes first.|Giá cả là thứ yếu, chất lượng mới là quan trọng nhất.
+b2|hence|S|42024|The meeting will take place two weeks hence.|Cuộc họp sẽ diễn ra sau hai tuần nữa.
+b2|steady|S|11291314|Hold the ladder steady while I climb up.|Giữ chắc cái thang trong khi tôi trèo lên.
+b2|pace|S|20273|She walked at a fast pace to catch the bus.|Cô ấy rảo bước nhanh để kịp chuyến xe buýt.
+b2|spare|S|63463|Always carry a spare key.|Hãy luôn mang theo một chiếc chìa khóa dự phòng.
+b2|naturally|S|312345|Naturally, she was happy to win the prize.|Dĩ nhiên, cô ấy rất vui khi giành được giải thưởng.
+b2|constantly|T|12767016|The baby cries constantly at night.|Em bé khóc liên tục vào ban đêm.
+b2|badly|S|34749|He played badly in the final game.|Anh ấy đã chơi tệ trong trận đấu cuối cùng.
+b2|everyday|S|11318312|These shoes are good for everyday use.|Đôi giày này phù hợp để dùng hằng ngày.
+b2|demonstration|S|73282|The salesman gave a demonstration of the new vacuum cleaner.|Người bán hàng đã trình diễn cách dùng chiếc máy hút bụi mới.
+b2|mode|T|60560|Switch your phone to silent mode during the film.|Hãy chuyển điện thoại sang chế độ im lặng khi xem phim.
+b2|intervention|T|1392322|Quick intervention by the teacher stopped the fight.|Sự can thiệp kịp thời của cô giáo đã ngăn được cuộc ẩu đả.
+b2|vice|T|20061|Laziness is his only vice.|Lười biếng là thói xấu duy nhất của anh ấy.
+b2|behave|T|41276|The children behaved very well at the party.|Bọn trẻ cư xử rất ngoan ở bữa tiệc.
+b2|subsequent|T|238565|Subsequent tests showed that the water was safe.|Các kiểm tra sau đó cho thấy nước an toàn.
+b2|bloody|S|1092352|He had a bloody nose after the fall.|Anh ấy bị chảy máu mũi sau cú ngã.
+b2|mature|S|48514|Mature trees can grow over thirty meters tall.|Cây trưởng thành có thể cao hơn ba mươi mét.
+b2|formation|T|1190888|Ice formation on the road makes driving dangerous.|Băng hình thành trên đường khiến việc lái xe trở nên nguy hiểm.
+b2|dependent|S|34316|He has three dependents: his wife and two children.|Anh ấy có ba người phụ thuộc: vợ và hai con.
+b2|significance|T|17181|Few people understood the significance of the discovery.|Ít người hiểu được tầm quan trọng của khám phá đó.
+b2|keen|S|20898|She is keen to learn Japanese.|Cô ấy rất háo hức học tiếng Nhật.
+b2|charm|S|139778|The old town has a special charm.|Thị trấn cổ có một sức hút đặc biệt.
+b2|mess|S|1185310|Your room is a mess; please clean it up.|Phòng của con bừa bộn quá, dọn dẹp đi nhé.
+b2|successfully|T|13709683|She successfully passed her driving test.|Cô ấy đã thi đỗ bằng lái xe.
+b2|roughly|S|41465|The trip takes roughly two hours.|Chuyến đi mất khoảng hai tiếng.
+b2|aggressive|V|292098|The dog next door is aggressive toward strangers.|Con chó nhà bên rất hung dữ với người lạ.
+b2|versus|T|10893427|Tonight's game is Brazil versus Japan.|Trận đấu tối nay là Brazil gặp Nhật Bản.
+b2|forever|V|1347|I will remember this trip forever.|Tôi sẽ nhớ mãi chuyến đi này.
+b2|sake|SV|2790240|They moved to the countryside for the sake of their children.|Họ chuyển về nông thôn vì lợi ích của các con.
+b2|potentially|T|1331902|This plan could potentially save a lot of money.|Kế hoạch này có khả năng tiết kiệm được rất nhiều tiền.
+b2|shell|V|7799976|We collected shells on the beach.|Chúng tôi nhặt vỏ sò trên bãi biển.
+b2|damn|ST|13521803|The report damned the company for its unsafe factories.|Bản báo cáo lên án công ty vì các nhà máy không an toàn.
+b2|mere|T|1342|The tickets cost a mere five dollars.|Vé chỉ có giá vỏn vẹn năm đô la.
+b2|composition|S|1299420|The composition of the team has changed this year.|Thành phần của đội đã thay đổi trong năm nay.
+b2|barely|V|403606|I was so tired that I could barely walk.|Tôi mệt đến mức gần như không đi nổi.
+b2|pro|S|13886551|After years of practice, she became a tennis pro.|Sau nhiều năm luyện tập, cô ấy đã trở thành vận động viên quần vợt chuyên nghiệp.
+b2|differently|V|13517307|Everyone learns differently, so try many methods.|Mỗi người học theo một cách khác nhau, vì vậy hãy thử nhiều phương pháp.
+b2|golden|T|502380|She wore a golden necklace to the party.|Cô ấy đeo một chiếc vòng cổ bằng vàng đến bữa tiệc.
+b2|attraction|S|34026|The old castle is the main tourist attraction in the town.|Lâu đài cổ là điểm thu hút khách du lịch chính của thị trấn.
+b2|institutional|T|5282433|Universities need stable institutional funding.|Các trường đại học cần nguồn kinh phí ổn định từ tổ chức.
+b2|subsequently|T|3988734|He fell ill and subsequently missed the exam.|Anh ấy bị ốm và sau đó đã lỡ kỳ thi.
+b2|tender|S|59704|She gave the baby a tender kiss.|Cô ấy hôn em bé một cách trìu mến.
+c1|domain|S|953389|Grammar is her main domain of research.|Ngữ pháp là lĩnh vực nghiên cứu chính của cô ấy.
+c1|simulation|T|268276|Pilots train on a flight simulation before flying real planes.|Phi công luyện tập trên mô phỏng bay trước khi lái máy bay thật.
+c1|identification|T|1848895|Please bring photo identification to the exam.|Vui lòng mang theo giấy tờ tùy thân có ảnh khi đi thi.
+c1|partial|T|2459183|The plan was only a partial success.|Kế hoạch chỉ thành công một phần.
+c1|approximation|T|2099613|The map gives only an approximation of the coastline.|Bản đồ chỉ thể hiện gần đúng đường bờ biển.
+c1|threshold|T|1256555|The noise level was above the safe threshold.|Mức tiếng ồn đã vượt quá ngưỡng an toàn.
+c1|paradigm|T|3053963|The internet created a new paradigm for business.|Internet đã tạo ra một mô hình mới cho kinh doanh.
+c1|probe|S|47145|The doctor used a thin probe to look inside the ear.|Bác sĩ dùng một que thăm dò mảnh để khám bên trong tai.
+c1|inference|S|1360819|From her smile, I made the inference that she had passed.|Từ nụ cười của cô ấy, tôi suy ra rằng cô ấy đã thi đỗ.
+c1|validity|T|5914778|Scientists questioned the validity of the test results.|Các nhà khoa học đặt nghi vấn về tính hợp lệ của kết quả thử nghiệm.
+c1|scenario|S|26474|In the worst scenario, we will have to cancel the trip.|Trong tình huống xấu nhất, chúng tôi sẽ phải hủy chuyến đi.
+c1|approximate|S|286750|The approximate cost of the trip is five hundred dollars.|Chi phí ước tính của chuyến đi là khoảng năm trăm đô la.
+c1|appendix|S|21983|The answers are in the appendix at the back of the book.|Đáp án nằm trong phụ lục ở cuối sách.
+c1|partially|S|387140|The road is partially closed for repairs.|Con đường bị đóng một phần để sửa chữa.
+c1|critique|S|1265675|Her critique of the novel was fair and detailed.|Bài phê bình của cô ấy về cuốn tiểu thuyết công bằng và chi tiết.
+c1|availability|T|283833|Please check the availability of rooms for next weekend.|Vui lòng kiểm tra xem cuối tuần tới còn phòng trống không.
+c1|generalization|T|529034|It is a generalization to say that all teenagers are lazy.|Nói rằng mọi thanh thiếu niên đều lười biếng là một sự khái quát hóa.
+c1|simulate|T|13390318|This machine can simulate the feeling of flying.|Cỗ máy này có thể mô phỏng cảm giác bay.
+c1|reliability|T|61547|Customers value the reliability of this car.|Khách hàng đánh giá cao độ tin cậy của chiếc xe này.
+c1|matrix|T|396116|A matrix is a table of numbers in rows and columns.|Ma trận là một bảng số được xếp theo hàng và cột.
+c1|graph|S|10893427|The graph shows how sales grew last year.|Biểu đồ cho thấy doanh số đã tăng như thế nào vào năm ngoái.
+c1|interval|T|264340|The trains leave at intervals of twenty minutes.|Các chuyến tàu khởi hành cách nhau hai mươi phút.
+c1|theorem|T|327089|Every student learns the Pythagorean theorem at school.|Học sinh nào cũng được học định lý Pythagore ở trường.
+c1|equilibrium|T|941011|The ball rests in equilibrium at the bottom of the bowl.|Quả bóng nằm ở trạng thái cân bằng dưới đáy bát.
+c1|node|S|7038150|Each node in the network is connected to two others.|Mỗi nút trong mạng được kết nối với hai nút khác.
+c1|temporal|S|7096571|The study looks at temporal changes in the weather.|Nghiên cứu xem xét những thay đổi theo thời gian của thời tiết.
+c1|particle|S|284854|Dust particles floated in the sunlight.|Những hạt bụi lơ lửng trong ánh nắng.
+c1|duration|T|2042067|Please stay seated for the duration of the flight.|Vui lòng ngồi yên tại chỗ trong suốt chuyến bay.
+c1|calculation|T|42843|My calculation shows we need three more buses.|Theo tính toán của tôi, chúng ta cần thêm ba xe buýt.
+c1|subset|T|8297994|The test uses a subset of the questions from the book.|Bài kiểm tra dùng một phần nhỏ các câu hỏi trong sách.
+c1|differential|S|9198564|There is a large price differential between the two shops.|Giá ở hai cửa hàng chênh lệch rất nhiều.
+c1|configuration|T|1270315|The configuration of the seats can be changed for each event.|Cách bố trí ghế có thể thay đổi cho từng sự kiện.
+c1|numerical|T|268276|The pages are in numerical order.|Các trang được xếp theo thứ tự số.
+c1|axis|S|269862|The earth turns on its axis once a day.|Trái Đất tự quay quanh trục của nó mỗi ngày một lần.
+c1|trajectory|S|6489117|The camera followed the trajectory of the ball.|Máy quay theo dõi quỹ đạo của quả bóng.
+c1|horizontal|T|845772|Draw a horizontal line across the page.|Hãy kẻ một đường nằm ngang trên trang giấy.
+c1|integral|T|615599|Practice is an integral part of learning a language.|Luyện tập là một phần không thể thiếu của việc học ngôn ngữ.
+c1|sphere|S|41727|The earth is not a perfect sphere.|Trái Đất không phải là một hình cầu hoàn hảo.
+c1|compact|S|20548|This compact camera fits easily in my pocket.|Chiếc máy ảnh nhỏ gọn này vừa khít trong túi tôi.
+c1|convergence|S|-|The convergence of the two rivers forms a large lake.|Nơi hai con sông hợp lưu tạo thành một hồ lớn.
+c1|radiation|T|1148248|The sun gives off radiation in the form of light and heat.|Mặt trời phát ra bức xạ dưới dạng ánh sáng và nhiệt.
+c1|mathematical|T|1792|She solved the mathematical problem in a few minutes.|Cô ấy giải bài toán đó trong vài phút.
+c1|array|T|237805|The shop sells a wide array of fresh fruit.|Cửa hàng bán rất nhiều loại trái cây tươi.
+c1|rotation|S|72499|The rotation of the earth causes day and night.|Sự tự quay của Trái Đất tạo ra ngày và đêm.
+c1|periodic|S|8767543|The machine needs periodic checks.|Cỗ máy cần được kiểm tra định kỳ.
+c1|discrete|T|2654785|The course is divided into three discrete parts.|Khóa học được chia thành ba phần riêng biệt.
+c1|lateral|S|3958921|The lateral walls of the building are made of glass.|Các bức tường bên của tòa nhà được làm bằng kính.
+c1|singular|S|303532|The word 'child' is singular, and 'children' is plural.|Từ 'child' ở dạng số ít, còn 'children' ở dạng số nhiều.
+c1|converge|T|566120|The two roads converge near the bridge.|Hai con đường gặp nhau gần cây cầu.
+c1|derivative|S|2619460|Plastic is a derivative of oil.|Nhựa là một sản phẩm được tạo ra từ dầu mỏ.
+c1|pi|S|6243319|Pi is roughly equal to 3.14.|Số pi xấp xỉ bằng 3,14.
+c1|peripheral|S|9102015|Let's focus on the main issue, not peripheral details.|Hãy tập trung vào vấn đề chính, đừng sa vào các chi tiết bên lề.
+c1|circulation|S|46079|Walking every day improves your circulation.|Đi bộ mỗi ngày giúp cải thiện tuần hoàn máu.
+c1|contour|S|6023216|The map shows the contour of the coast.|Bản đồ thể hiện đường viền của bờ biển.
+c1|acceleration|T|9499077|This car has excellent acceleration.|Chiếc xe này có khả năng tăng tốc tuyệt vời.
+c1|molecular|T|1126523|She works in a molecular biology lab.|Cô ấy làm việc trong một phòng thí nghiệm sinh học phân tử.
+c1|neuron|T|11280856|A neuron sends signals to other cells.|Nơ-ron truyền tín hiệu tới các tế bào khác.
+c1|marker|S|7767403|A stone marker shows where the old road began.|Một cột mốc bằng đá đánh dấu nơi con đường cũ bắt đầu.
+c1|mortality|T|13739397|Better hospitals have reduced child mortality.|Bệnh viện tốt hơn đã làm giảm tỷ lệ tử vong ở trẻ em.
+c1|nucleus|S|17624|The nucleus controls the activity of the cell.|Nhân tế bào điều khiển hoạt động của tế bào.
+c1|infect|S|1488733|One sick child can infect the whole class.|Một em bé bị ốm có thể lây bệnh cho cả lớp.
+c1|adolescent|T|245170|Adolescent boys often grow very quickly.|Các cậu bé tuổi vị thành niên thường lớn rất nhanh.
+c1|incidence|S|1359146|There is a high incidence of flu in winter.|Tỷ lệ mắc cúm vào mùa đông rất cao.
+c1|sperm|S|32542|Each sperm cell carries half of the father's genes.|Mỗi tinh trùng mang một nửa bộ gen của người cha.
+c1|diagnostic|T|328863|The garage ran a diagnostic test on my car.|Xưởng sửa xe đã chạy kiểm tra chẩn đoán cho xe của tôi.
+c1|fetal|T|6717278|Doctors check fetal growth during pregnancy.|Bác sĩ theo dõi sự phát triển của thai nhi trong thai kỳ.
+c1|physiological|S|-|Hunger is a physiological need.|Đói là một nhu cầu sinh lý.
+c1|fertility|ST|5170779|Age can affect a woman's fertility.|Tuổi tác có thể ảnh hưởng đến khả năng sinh sản của phụ nữ.
+c1|nutrient|T|10856502|Plants take nutrients from the soil.|Cây hấp thụ chất dinh dưỡng từ đất.
+c1|ecological|T|1528986|Plastic waste causes serious ecological damage.|Rác thải nhựa gây ra thiệt hại sinh thái nghiêm trọng.
+c1|residue|T|1923422|Wash the fruit to remove any chemical residue.|Hãy rửa trái cây để loại bỏ dư lượng hóa chất.
+c1|monkey|T|13786730|A monkey climbed up the tree to get a banana.|Một con khỉ trèo lên cây để lấy chuối.
+c1|hormone|T|329367|Growth hormone helps children grow taller.|Hormone tăng trưởng giúp trẻ em cao lớn hơn.
+c1|substrate|S|10607699|The enzyme changes its substrate into a new substance.|Enzym biến đổi cơ chất của nó thành một chất mới.
+c1|clone|S|3075050|Scientists cloned a sheep in 1996.|Các nhà khoa học đã nhân bản một con cừu vào năm 1996.
+c1|reproduction|T|393572|Bees play an important role in plant reproduction.|Ong đóng vai trò quan trọng trong quá trình sinh sản của thực vật.
+c1|tract|S|681665|They bought a large tract of land near the river.|Họ đã mua một khu đất rộng gần con sông.
+c1|phonological|T|7742006|The study looks at phonological changes in children's speech.|Nghiên cứu xem xét những thay đổi về âm vị trong lời nói của trẻ em.
+c1|vocabulary|T|704155|Reading every day helps you build your vocabulary.|Đọc sách mỗi ngày giúp bạn mở rộng vốn từ vựng.
+c1|utterance|T|313201|The child's first utterance was a single word.|Lời nói đầu tiên của đứa bé chỉ là một từ duy nhất.
+c1|morphological|T|5379424|Linguists study the morphological structure of words.|Các nhà ngôn ngữ học nghiên cứu cấu trúc hình thái của từ.
+c1|cue|S|252867|The actor waited for his cue to walk on stage.|Nam diễn viên chờ tín hiệu để bước lên sân khấu.
+c1|tense|S|328741|His muscles were tense after the long run.|Các cơ của anh ấy căng cứng sau khi chạy đường dài.
+c1|aesthetic|T|239068|The old building has great aesthetic value.|Tòa nhà cổ có giá trị thẩm mỹ cao.
+c1|articulate|S|1991|She articulated her ideas clearly in the meeting.|Cô ấy trình bày ý tưởng của mình rõ ràng trong cuộc họp.
+c1|myth|S|46053|It is a myth that goldfish only remember things for three seconds.|Việc cá vàng chỉ nhớ được ba giây là một quan niệm sai lầm.
+c1|workshop|S|265636|I attended a two-day writing workshop.|Tôi đã tham gia một khóa thực hành viết kéo dài hai ngày.
+c1|authority|SV|295669|You should report the problem to the local authorities.|Bạn nên báo vấn đề này cho chính quyền địa phương.
+c1|colonial|T|13964255|The city still has many colonial buildings.|Thành phố vẫn còn nhiều tòa nhà từ thời thuộc địa.
+c1|ideology|T|56208|The party's ideology has changed over the years.|Hệ tư tưởng của đảng đã thay đổi qua nhiều năm.
+c1|collective|T|1055786|The success of the project was a collective effort.|Thành công của dự án là nỗ lực chung của cả tập thể.
+c1|consciousness|ST|13550248|He lost consciousness after hitting his head.|Anh ấy bất tỉnh sau khi bị đập đầu.
+c1|virtue|S|18846|Patience is a virtue.|Kiên nhẫn là một đức tính tốt.
+c1|philosophical|S|296375|They had a long philosophical discussion about happiness.|Họ đã có một cuộc thảo luận triết học dài về hạnh phúc.
+c1|indigenous|T|796815|Kangaroos are indigenous to Australia.|Chuột túi là loài bản địa của Úc.
+c1|consensus|V|2012|After a long talk, the group reached a consensus.|Sau một cuộc thảo luận dài, cả nhóm đã đạt được sự đồng thuận.
+c1|dominance|T|2148543|The team's dominance of the league lasted ten years.|Sự thống trị của đội bóng ở giải đấu kéo dài mười năm.
+c1|subjective|T|5834159|Taste in music is very subjective.|Gu âm nhạc rất mang tính chủ quan.
+c1|tolerance|S|245724|We should show tolerance toward people with different opinions.|Chúng ta nên thể hiện sự khoan dung với những người có ý kiến khác.
+c1|nationalism|T|36501|Strong nationalism can lead to conflict between countries.|Chủ nghĩa dân tộc cực đoan có thể dẫn đến xung đột giữa các quốc gia.
+c1|strategic|S|881962|Building the airport near the port was a strategic decision.|Xây sân bay gần cảng là một quyết định mang tính chiến lược.
+c1|justification|T|2838714|There is no justification for being rude to customers.|Không có lý do gì để biện minh cho việc thô lỗ với khách hàng.
+c1|lifetime|T|1532|My grandmother has seen many changes in her lifetime.|Bà tôi đã chứng kiến nhiều thay đổi trong cuộc đời mình.
+c1|distribution|S|1006075|The distribution of food to the villages began this morning.|Việc phân phát lương thực đến các làng đã bắt đầu từ sáng nay.
+c1|impact|S|13876033|The new law had a big impact on small businesses.|Luật mới đã tác động lớn đến các doanh nghiệp nhỏ.
+c1|transformation|T|1516487|The town has gone through a complete transformation.|Thị trấn đã trải qua một sự thay đổi hoàn toàn.
+c1|integration|T|4380763|The integration of new students into the school went smoothly.|Việc hòa nhập học sinh mới vào trường diễn ra suôn sẻ.
+c1|coordinate|S|2097389|She coordinates the work of the three teams.|Cô ấy điều phối công việc của ba nhóm.
+c1|occurrence|T|42196|Earthquakes are a common occurrence in Japan.|Động đất là hiện tượng thường xảy ra ở Nhật Bản.
+c1|locus|S|-|The kitchen was the locus of family life.|Căn bếp là trung tâm của cuộc sống gia đình.
+c1|dependence|S|6324273|The country wants to reduce its dependence on foreign oil.|Đất nước muốn giảm sự phụ thuộc vào dầu mỏ nước ngoài.
+c1|emergence|T|737312|The emergence of smartphones changed how we live.|Sự xuất hiện của điện thoại thông minh đã thay đổi cách chúng ta sống.
+c1|substitution|T|10139085|The coach made a substitution in the second half.|Huấn luyện viên đã thay người trong hiệp hai.
+c1|detection|T|3289035|Early detection of the disease saves lives.|Phát hiện bệnh sớm giúp cứu sống nhiều người.
+c1|interact|T|1990348|Children learn by interacting with each other.|Trẻ em học hỏi qua việc tương tác với nhau.
+c1|embed|S|953729|The stone was embedded in the wall.|Hòn đá được gắn chặt vào bức tường.
+c1|complement|S|328554|The sauce is a perfect complement to the fish.|Nước sốt là thứ kết hợp hoàn hảo với món cá.
+c1|initiate|T|9297483|The school initiated a new reading program.|Nhà trường đã khởi xướng một chương trình đọc sách mới.
+c1|loop|S|13965528|Tie the string in a loop around the box.|Hãy buộc sợi dây thành một vòng quanh chiếc hộp.
+c1|constrain|T|5095219|Lack of money constrained us to stay at home.|Thiếu tiền buộc chúng tôi phải ở nhà.
+c1|render|S|281802|The heavy rain rendered the road unusable.|Mưa lớn khiến con đường không thể đi lại được.
+c1|assembly|S|46693|The engine assembly is checked before it leaves the factory.|Cụm động cơ được kiểm tra trước khi rời nhà máy.
+c1|differentiation|S|2459183|There is little differentiation between the two products.|Hai sản phẩm gần như không có sự khác biệt.
+c1|selective|T|5361850|She is very selective about the films she watches.|Cô ấy rất kén chọn những bộ phim mình xem.
+c1|depict|T|3464550|The painting depicts a busy market.|Bức tranh miêu tả một khu chợ đông đúc.
+c1|discharge|T|64817|The hospital will discharge her tomorrow.|Bệnh viện sẽ cho cô ấy xuất viện vào ngày mai.
+c1|arrow|TV|349900|The arrow on the sign points to the exit.|Mũi tên trên biển báo chỉ về phía lối ra.
+c1|elaborate|S|6568176|She made an elaborate cake for the wedding.|Cô ấy làm một chiếc bánh cầu kỳ cho đám cưới.
+c1|manipulation|T|3948617|He used manipulation to get what he wanted from his friends.|Anh ta dùng thủ đoạn thao túng để đạt được điều mình muốn từ bạn bè.
+c1|elevate|T|11874842|Elevate your leg to reduce the swelling.|Hãy kê cao chân để giảm sưng.
+c1|undermine|T|6861750|Constant criticism can undermine a child's confidence.|Bị chỉ trích liên tục có thể làm suy giảm sự tự tin của trẻ.
+c1|strand|T|871985|She pushed a strand of hair from her face.|Cô ấy vén một lọn tóc khỏi mặt.
+c1|bound|SV|249366|The dog bounded across the field.|Con chó nhảy vọt qua cánh đồng.
+c1|behavioral|T|6577703|The school offers help for behavioral problems.|Nhà trường hỗ trợ các vấn đề về hành vi.
+c1|onset|T|2354264|The onset of winter brought heavy snow.|Mùa đông đến kéo theo tuyết rơi dày.
+c1|trait|T|267299|Honesty is her best trait.|Trung thực là nét tính cách tốt nhất của cô ấy.
+c1|ex|V|2712614|Her ex-husband still lives in the same town.|Chồng cũ của cô ấy vẫn sống ở cùng thị trấn.
+c1|defect|T|1636|The car was returned because of a defect in the brakes.|Chiếc xe bị trả lại vì phanh có lỗi.
+c1|entity|T|2903504|The two companies will join to form a single entity.|Hai công ty sẽ hợp nhất thành một thực thể duy nhất.
+c1|diverse|T|45908|The city has a diverse population.|Thành phố có dân cư đa dạng.
+c1|contrary|TV|1637|Contrary to what I expected, the test was easy.|Trái với điều tôi nghĩ, bài kiểm tra lại dễ.
+c1|prominent|T|45090|She is a prominent doctor in the city.|Bà ấy là một bác sĩ nổi tiếng trong thành phố.
+c1|strictly|S|11268645|This information is strictly for staff members.|Thông tin này chỉ dành riêng cho nhân viên.
+c1|readily|T|52278|She readily agreed to help us.|Cô ấy sẵn lòng đồng ý giúp chúng tôi.
+c1|unstable|S|907463|Don't stand on that chair; it's unstable.|Đừng đứng lên cái ghế đó, nó không vững đâu.
+c1|likewise|T|37043|Tom left early, and Mary did likewise.|Tom về sớm, và Mary cũng làm như vậy.
+c1|ultimate|V|249738|Our ultimate goal is to open a school in every village.|Mục tiêu cuối cùng của chúng tôi là mở một trường học ở mỗi làng.
+c2|basin|S|23908|Fill the basin with warm water and wash your face.|Đổ đầy nước ấm vào chậu rửa và rửa mặt.
+c2|grid|S|11535424|Rain water runs through the metal grid in the road.|Nước mưa chảy qua tấm lưới kim loại trên mặt đường.
+c2|crystal|S|63525|Salt forms small white crystals as the water dries.|Muối tạo thành những tinh thể nhỏ màu trắng khi nước khô đi.
+c2|fossil|S|25341|We found the fossil of a small fish in the rock.|Chúng tôi tìm thấy hóa thạch của một con cá nhỏ trong tảng đá.
+c2|turbulent|S|8905813|The boat crossed the turbulent water slowly.|Con thuyền chậm rãi băng qua vùng nước động dữ dội.
+c2|quantum|T|669752|Scientists study quantum physics to understand very small particles.|Các nhà khoa học nghiên cứu vật lý lượng tử để hiểu các hạt rất nhỏ.
+c2|ray|S|18945|A ray of light came through the window.|Một tia sáng chiếu qua cửa sổ.
+c2|momentum|S|281041|The ball gained momentum as it rolled down the hill.|Quả bóng lấy đà nhanh dần khi lăn xuống đồi.
+c2|multiply|S|13580126|Rabbits multiply very quickly.|Thỏ sinh sôi rất nhanh.
+c2|proton|T|3957916|A hydrogen atom has one proton.|Nguyên tử hydro có một proton.
+c2|phosphate|T|8905257|Farmers add phosphate to the soil to help crops grow.|Nông dân bón phân phốt phát vào đất để giúp cây trồng phát triển.
+c2|physics|TV|1392|Physics explains why objects fall to the ground.|Vật lý giải thích vì sao các vật rơi xuống đất.
+c2|shallow|S|29025|The water here is shallow, so children can swim safely.|Nước ở đây nông nên trẻ em có thể bơi an toàn.
+c2|ton|SV|7214306|The elephant weighs about five tons.|Con voi nặng khoảng năm tấn.
+c2|bubble|S|35101|Bubbles rose to the top of the glass of water.|Những bong bóng khí nổi lên mặt cốc nước.
+c2|bracket|S|6932190|He fixed the shelf to the wall with two metal brackets.|Anh ấy gắn kệ lên tường bằng hai giá đỡ kim loại.
+c2|elasticity|T|13728632|This fabric has good elasticity.|Loại vải này có độ co giãn tốt.
+c2|cyclic|T|868123|The economy goes through cyclic periods of growth and decline.|Nền kinh tế trải qua các giai đoạn tăng trưởng và suy giảm theo chu kỳ.
+c2|friction|SV|239569|Friction between the tires and the road helps the car stop.|Ma sát giữa lốp xe và mặt đường giúp xe dừng lại.
+c2|reactive|T|4537008|Some metals are very reactive with water.|Một số kim loại phản ứng rất mạnh với nước.
+c2|crude|SV|1202192|The child made a crude drawing of a house.|Đứa trẻ vẽ một ngôi nhà rất đơn sơ.
+c2|capillary|T|1174135|Capillaries carry oxygen to every part of the body.|Các mao mạch mang oxy đến mọi bộ phận của cơ thể.
+c2|altitude|T|13564096|The plane is flying at an altitude of ten thousand meters.|Máy bay đang bay ở độ cao mười nghìn mét.
+c2|precipitate|S|7744152|The crisis precipitated the fall of the government.|Cuộc khủng hoảng đã đẩy nhanh sự sụp đổ của chính phủ.
+c2|conduction|T|11147095|Metal pans heat quickly because of good heat conduction.|Chảo kim loại nóng nhanh nhờ khả năng dẫn nhiệt tốt.
+c2|gram|T|327591|Add two hundred grams of flour to the bowl.|Thêm hai trăm gam bột mì vào bát.
+c2|denominator|S|5598776|In the fraction three quarters, the denominator is four.|Trong phân số ba phần tư, mẫu số là bốn.
+c2|solvent|S|22407|Water is the most common solvent.|Nước là dung môi phổ biến nhất.
+c2|slab|T|718440|The path is made of large stone slabs.|Lối đi được lát bằng những phiến đá lớn.
+c2|watershed|S|10455253|The invention of the printing press was a watershed in history.|Việc phát minh ra máy in là một bước ngoặt trong lịch sử.
+c2|reactor|T|243788|The nuclear reactor produces electricity for the city.|Lò phản ứng hạt nhân sản xuất điện cho thành phố.
+c2|millimeter|T|9970438|The crack in the glass is about four millimeters wide.|Vết nứt trên kính rộng khoảng bốn milimét.
+c2|diagnose|T|36598|The doctor diagnosed her illness quickly.|Bác sĩ đã nhanh chóng chẩn đoán bệnh của cô ấy.
+c2|susceptible|S|307664|Young children are susceptible to colds in winter.|Trẻ nhỏ dễ bị cảm lạnh vào mùa đông.
+c2|coronary|T|2114592|Coronary heart disease is common in older people.|Bệnh mạch vành phổ biến ở người lớn tuổi.
+c2|inject|S|3581884|The nurse injected the medicine into his arm.|Y tá đã tiêm thuốc vào tay anh ấy.
+c2|genetics|T|1171192|Genetics explains why children look like their parents.|Di truyền học giải thích vì sao con cái giống cha mẹ.
+c2|respiratory|T|329143|Smoking can cause respiratory problems.|Hút thuốc có thể gây ra các vấn đề về hô hấp.
+c2|trauma|T|792701|The accident left him with deep emotional trauma.|Vụ tai nạn để lại cho anh ấy một chấn thương tâm lý sâu sắc.
+c2|limb|T|37428|After the long walk, every limb in my body ached.|Sau chuyến đi bộ dài, chân tay tôi đều đau nhức.
+c2|fracture|T|319862|The X-ray showed a small fracture in her wrist.|Phim chụp X-quang cho thấy cổ tay cô ấy bị rạn xương nhẹ.
+c2|epidemiology|T|7015375|Epidemiology helps us understand how diseases spread.|Dịch tễ học giúp chúng ta hiểu bệnh lây lan như thế nào.
+c2|psychologist|T|18920|She talked to a psychologist about her stress.|Cô ấy đã nói chuyện với một nhà tâm lý học về sự căng thẳng của mình.
+c2|bat|SV|20794|He hit the ball hard with his bat.|Anh ấy dùng gậy đánh mạnh vào quả bóng.
+c2|migrate|S|13855401|Many young people migrate to cities to find work.|Nhiều người trẻ di cư lên thành phố để tìm việc làm.
+c2|sensation|S|34863|I felt a burning sensation in my throat.|Tôi cảm thấy cổ họng nóng rát.
+c2|prey|SV|6088803|The lion watched its prey from the tall grass.|Con sư tử quan sát con mồi từ đám cỏ cao.
+c2|goat|S|20304|The farmer keeps goats for their milk.|Người nông dân nuôi dê để lấy sữa.
+c2|bleed|TV|3735009|Your finger will bleed if you cut it on that paper.|Ngón tay của bạn sẽ chảy máu nếu bị tờ giấy đó cứa vào.
+c2|gut|SV|3447576|Fiber helps to keep your gut healthy.|Chất xơ giúp giữ cho đường ruột khỏe mạnh.
+c2|swell|S|275554|My ankle began to swell after I fell.|Mắt cá chân của tôi bắt đầu sưng lên sau khi ngã.
+c2|fin|S|1372|The shark's fin cut through the water.|Vây cá mập rẽ nước lao đi.
+c2|flesh|SV|2454|The flesh of this fish is white and soft.|Thịt của loài cá này trắng và mềm.
+c2|marrow|T|1402792|Bone marrow makes new cells for the body.|Tủy xương tạo ra các tế bào mới cho cơ thể.
+c2|thumb|SV|258915|He hurt his thumb while cooking.|Anh ấy bị đau ngón cái khi nấu ăn.
+c2|mole|S|68093|A mole dug tunnels under our garden.|Một con chuột chũi đã đào đường hầm dưới vườn nhà chúng tôi.
+c2|hawk|T|27201|A hawk flew high above the field.|Một con diều hâu bay lượn trên cánh đồng.
+c2|sneeze|V|13868927|Cover your nose when you sneeze.|Hãy che mũi khi bạn hắt hơi.
+c2|sniff|T|13919826|The dog sniffed the bag carefully.|Con chó đánh hơi chiếc túi một cách cẩn thận.
+c2|realm|S|2032573|The king ruled his realm for forty years.|Nhà vua cai trị vương quốc của mình suốt bốn mươi năm.
+c2|admission|S|27665|His admission of guilt surprised everyone.|Việc anh ta nhận tội khiến mọi người bất ngờ.
+c2|socially|T|1796|He is shy and finds it hard to mix socially.|Anh ấy nhút nhát và thấy khó hòa nhập với mọi người.
+c2|punishment|TV|3052512|The punishment for being late is extra homework.|Hình phạt cho việc đi muộn là làm thêm bài tập về nhà.
+c2|rhetoric|T|51261|The politician's speech was full of empty rhetoric.|Bài phát biểu của chính trị gia đầy những lời hoa mỹ sáo rỗng.
+c2|artifact|T|1325251|The museum displays artifacts from ancient Egypt.|Bảo tàng trưng bày các hiện vật từ Ai Cập cổ đại.
+c2|revolutionary|S|21656|The smartphone was a revolutionary invention.|Điện thoại thông minh là một phát minh mang tính cách mạng.
+c2|architect|SV|13808024|The architect designed a house with large windows.|Kiến trúc sư đã thiết kế một ngôi nhà có cửa sổ lớn.
+c2|physically|T|27339|Running every day keeps you physically fit.|Chạy bộ mỗi ngày giúp bạn khỏe mạnh về thể chất.
+c2|capitalism|T|433656|Capitalism is based on private ownership and free markets.|Chủ nghĩa tư bản dựa trên quyền sở hữu tư nhân và thị trường tự do.
+c2|ruler|S|30346|The young ruler promised to bring peace to the country.|Vị vua trẻ hứa sẽ mang lại hòa bình cho đất nước.
+c2|corruption|T|27284|The new mayor promised to fight corruption.|Thị trưởng mới hứa sẽ chống tham nhũng.
+c2|sexuality|T|1137083|The course covers health, relationships and sexuality.|Khóa học bao gồm sức khỏe, các mối quan hệ và giới tính.
+c2|diary|T|9701181|I write in my diary every night.|Tối nào tôi cũng viết nhật ký.
+c2|wisdom|SV|13508192|My grandmother shared her wisdom with us.|Bà tôi đã truyền lại cho chúng tôi sự khôn ngoan của bà.
+c2|tribe|T|30008|The tribe has lived in the forest for centuries.|Bộ tộc đã sống trong khu rừng hàng thế kỷ.
+c2|economically|S|257158|We need to use our water more economically.|Chúng ta cần sử dụng nước một cách tiết kiệm hơn.
+c2|jazz|V|30564|My father loves listening to jazz.|Bố tôi rất thích nghe nhạc jazz.
+c2|antiquity|T|464134|The temple dates from antiquity.|Ngôi đền có từ thời cổ đại.
+c2|unemployed|T|407196|He has been unemployed since the factory closed.|Anh ấy thất nghiệp từ khi nhà máy đóng cửa.
+c2|punish|T|1497591|The teacher punished the boys for cheating.|Thầy giáo đã phạt các cậu bé vì gian lận.
+c2|goodness|S|20772|Fresh vegetables are full of goodness.|Rau tươi rất giàu dinh dưỡng.
+c2|invade|S|69131|The army invaded the country in 1939.|Quân đội đã xâm lược đất nước đó vào năm 1939.
+c2|weave|S|62965|She weaves baskets from dry grass.|Cô ấy đan giỏ từ cỏ khô.
+c2|censor|T|729709|The government censored the news about the protest.|Chính phủ đã kiểm duyệt tin tức về cuộc biểu tình.
+c2|photographic|T|6167927|The museum has a large photographic collection.|Bảo tàng có một bộ sưu tập ảnh lớn.
+c2|bullet|TV|1400|The police found two bullets at the scene.|Cảnh sát tìm thấy hai viên đạn tại hiện trường.
+c2|stack|S|27532|Please stack the chairs by the wall.|Vui lòng xếp chồng ghế cạnh bức tường.
+c2|commodity|T|60204|Coffee is one of the world's most traded commodities.|Cà phê là một trong những mặt hàng được giao dịch nhiều nhất thế giới.
+c2|bargain|T|31791|This coat was a real bargain at twenty dollars.|Chiếc áo khoác này giá hai mươi đô la thật là món hời.
+c2|sustainable|T|932022|We need more sustainable ways to produce energy.|Chúng ta cần thêm những cách sản xuất năng lượng bền vững.
+c2|directive|T|2220041|The manager sent a directive to all staff about safety.|Người quản lý đã gửi chỉ thị về an toàn đến toàn bộ nhân viên.
+c2|portfolio|S|2354248|Her investment portfolio includes shares in five companies.|Danh mục đầu tư của cô ấy gồm cổ phiếu của năm công ty.
+c2|processor|S|2059937|The food processor chops vegetables in seconds.|Máy chế biến thực phẩm cắt rau chỉ trong vài giây.
+c2|slot|S|34100|Put a coin in the slot to start the machine.|Bỏ một đồng xu vào khe để khởi động máy.
+c2|drain|S|45422|The kitchen drain is blocked again.|Ống thoát nước nhà bếp lại bị tắc.
+c2|planner|S|1103067|I write all my meetings in a planner.|Tôi ghi tất cả các cuộc họp vào sổ kế hoạch.
+c2|poster|T|60741|There is a poster of a famous singer on her wall.|Trên tường phòng cô ấy có tấm áp phích của một ca sĩ nổi tiếng.
+c2|auction|S|19263|They will auction the old paintings next week.|Họ sẽ bán đấu giá những bức tranh cũ vào tuần tới.
+c2|specialty|S|823638|Her specialty is children's medicine.|Chuyên môn của bà ấy là y khoa nhi.
+c2|athletic|S|19279|He is tall and athletic.|Anh ấy cao ráo và khỏe mạnh.
+c2|handout|S|5729655|The teacher gave us a handout with the main points.|Giáo viên phát cho chúng tôi một tờ tài liệu tóm tắt các ý chính.
+c2|rack|SV|831353|Put your bags on the luggage rack above your seat.|Hãy để túi của bạn lên giá hành lý phía trên chỗ ngồi.
+c2|demonstrator|S|328754|The demonstrator showed us how to use the new blender.|Người trình diễn đã chỉ cho chúng tôi cách dùng chiếc máy xay mới.
+c2|replication|T|10185009|Replication of the experiment gave the same results.|Việc lặp lại thí nghiệm cho ra kết quả giống nhau.
+c2|clarify|T|64664|Could you clarify what you mean by that?|Bạn có thể giải thích rõ hơn ý bạn là gì không?
+c2|coherent|T|29182|She gave a clear and coherent answer.|Cô ấy đưa ra một câu trả lời rõ ràng và mạch lạc.
+c2|primer|T|13723756|Paint a coat of primer on the wall before the color.|Hãy sơn một lớp sơn lót lên tường trước khi sơn màu.
+c2|backward|S|11223946|He took a step backward and almost fell.|Anh ấy lùi lại một bước và suýt ngã.
+c2|communicative|T|934966|The new student is friendly and communicative.|Học sinh mới thân thiện và cởi mở.
+c2|whereby|S|-|We made a plan whereby each person pays a small amount.|Chúng tôi lập ra một kế hoạch theo đó mỗi người trả một khoản nhỏ.
+c2|clue|S|1476486|The police found an important clue at the scene.|Cảnh sát đã tìm thấy một manh mối quan trọng tại hiện trường.
+c2|anti|TV|10789596|Many people joined the anti-war march.|Nhiều người đã tham gia cuộc tuần hành phản đối chiến tranh.
+c2|sub|T|1671651|The work was done by a sub-contractor.|Công việc được thực hiện bởi một nhà thầu phụ.
+c2|lab|T|326982|The students did an experiment in the science lab.|Các học sinh làm thí nghiệm trong phòng thí nghiệm khoa học.
+c2|facet|T|390059|Music is an important facet of her life.|Âm nhạc là một khía cạnh quan trọng trong cuộc sống của cô ấy.
+c2|chunk|T|19394|He cut a large chunk of bread.|Anh ấy cắt một miếng bánh mì lớn.
+c2|fringe|S|1030605|The scarf has a long fringe at both ends.|Chiếc khăn có tua dài ở cả hai đầu.
+c2|descriptor|T|7575732|The word 'tall' is a useful descriptor for a person.|Từ 'tall' là một từ mô tả hữu ích cho một người.
+c2|whoever|V|276457|Whoever arrives first should open the windows.|Ai đến trước thì mở cửa sổ ra.
+c2|semi|T|304842|The semi-final will be played on Saturday.|Trận bán kết sẽ diễn ra vào thứ Bảy.
+c2|drift|S|13664986|The boat drifted slowly toward the shore.|Con thuyền trôi chầm chậm về phía bờ.
+c2|grasp|S|19958|She grasped the rope with both hands.|Cô ấy nắm chặt sợi dây bằng cả hai tay.
+c2|execute|V|2540360|The king ordered the soldiers to execute the traitor.|Nhà vua ra lệnh cho binh lính xử tử kẻ phản bội.
+c2|reconstruct|S|271468|The town reconstructed the bridge after the flood.|Thị trấn đã xây dựng lại cây cầu sau trận lụt.
+c2|breakdown|SV|1525655|There was a breakdown in talks between the two sides.|Các cuộc đàm phán giữa hai bên đã đổ vỡ.
+c2|intervene|S|44639|The teacher intervened to stop the argument.|Cô giáo đã can thiệp để ngăn cuộc cãi vã.
+c2|circulate|T|9671520|Fans help the air circulate in the room.|Quạt giúp không khí lưu thông trong phòng.
+c2|presume|S|71906|I presume you have already eaten.|Tôi đoán là bạn đã ăn rồi.
+c2|portray|T|3661106|The actor portrays a kind old doctor.|Nam diễn viên đóng vai một bác sĩ già tốt bụng.
+c2|inversion|T|3348148|In questions, English uses inversion of the subject and verb.|Trong câu hỏi, tiếng Anh đảo vị trí chủ ngữ và động từ.
+c2|dictate|S|259381|The manager dictated a letter to her assistant.|Người quản lý đọc một bức thư cho trợ lý chép lại.
+c2|incline|SV|310574|The car moved slowly up the steep incline.|Chiếc xe chậm chạp leo lên con dốc đứng.
+c2|confound|T|667919|The strange results confounded the scientists.|Những kết quả kỳ lạ khiến các nhà khoa học bối rối.
+c2|gauge|S|2311288|Check the fuel gauge before you leave.|Hãy kiểm tra đồng hồ đo nhiên liệu trước khi đi.
+c2|hedge|S|20896|We planted a hedge along the edge of the garden.|Chúng tôi trồng một hàng rào cây dọc theo mép vườn.
+c2|spray|S|13483443|Spray the plants with water every morning.|Hãy phun nước cho cây mỗi sáng.
+c2|erase|S|13506136|Please erase the board after class.|Vui lòng xóa bảng sau giờ học.
+c2|skip|V|1392|Don't skip breakfast before an exam.|Đừng bỏ bữa sáng trước kỳ thi.
+c2|swap|S|325457|Can we swap seats so I can sit by the window?|Chúng ta đổi chỗ được không để tôi ngồi cạnh cửa sổ?
+c2|cheat|SV|1542530|He was caught trying to cheat on the test.|Cậu ta bị bắt quả tang khi đang cố gian lận trong bài kiểm tra.
+c2|punch|T|71876|He punched the air with joy.|Anh ấy vung nắm đấm lên trời vì vui sướng.
+c2|bang|S|23727|Please don't bang the door when you leave.|Làm ơn đừng đóng sầm cửa khi bạn ra ngoài.
+c2|slash|S|8985286|Someone slashed the tires of my bike.|Có ai đó đã rạch lốp xe đạp của tôi.
+c2|cheer|SV|610688|The crowd cheered when the team scored.|Đám đông reo hò khi đội ghi bàn.
+c2|descendent|T|6932285|She is a descendent of a famous painter.|Cô ấy là hậu duệ của một họa sĩ nổi tiếng.
+c2|positively|S|2863729|I am positively sure that I locked the door.|Tôi hoàn toàn chắc chắn là mình đã khóa cửa.
+c2|carrier|S|318638|The airline is the country's largest carrier.|Hãng hàng không này là hãng vận chuyển lớn nhất của đất nước.
+c2|intensive|S|237987|She took an intensive English course over the summer.|Cô ấy đã học một khóa tiếng Anh cấp tốc vào mùa hè.
+c2|inevitably|T|1125376|Prices inevitably rise when fuel costs go up.|Giá cả chắc chắn sẽ tăng khi chi phí nhiên liệu tăng.
+c2|flexibility|S|266565|Yoga improves the flexibility of your body.|Yoga cải thiện độ dẻo dai của cơ thể.
+c2|shortly|T|489573|The train will arrive shortly.|Tàu sẽ đến ngay thôi.
+c2|optimum|T|1283609|The optimum temperature for this plant is twenty degrees.|Nhiệt độ tối ưu cho loại cây này là hai mươi độ.
+c2|supposedly|T|864468|This restaurant is supposedly the best in town.|Nghe nói nhà hàng này là ngon nhất thị trấn.
+c2|transparency|S|1416636|The transparency of the glass lets in plenty of light.|Độ trong suốt của kính giúp ánh sáng tràn vào nhiều.
+c2|junior|S|30226|He is a junior in the law firm.|Anh ấy là nhân viên cấp dưới trong công ty luật.
+c2|clever|V|53806|She is clever enough to solve the puzzle alone.|Cô ấy đủ thông minh để tự giải câu đố.
+c2|neat|T|63390|Keep your desk neat and tidy.|Hãy giữ bàn học gọn gàng ngăn nắp.
+c2|incredible|V|34860|The view from the top of the mountain is incredible.|Quang cảnh từ đỉnh núi thật không thể tin nổi.
+c2|unintelligible|T|1987880|His handwriting is almost unintelligible.|Chữ viết tay của anh ấy gần như không thể đọc được.
+toeic|fax|S|20181|Please fax the contract to our office today.|Vui lòng gửi fax hợp đồng đến văn phòng chúng tôi hôm nay.
+toeic|lobby|V|240055|Please wait for me in the hotel lobby.|Hãy đợi tôi ở sảnh khách sạn.
+toeic|manual|S|20471|Read the manual before you use the machine.|Hãy đọc sách hướng dẫn trước khi sử dụng máy.
+toeic|receptionist|T|266187|The receptionist asked me to sign in at the front desk.|Nhân viên lễ tân yêu cầu tôi ký tên ở quầy lễ tân.
+toeic|cabinet|S|21661|Keep the files in the metal cabinet.|Hãy cất hồ sơ trong tủ kim loại.
+toeic|download|S|489573|You can download the report from our website.|Bạn có thể tải báo cáo xuống từ trang web của chúng tôi.
+toeic|paperwork|V|909561|I spend every Friday afternoon doing paperwork.|Chiều thứ Sáu nào tôi cũng dành để làm giấy tờ.
+toeic|suite|S|13580101|We booked a suite on the top floor of the hotel.|Chúng tôi đã đặt một phòng suite ở tầng cao nhất của khách sạn.
+toeic|graph|S|10893427|The graph shows our sales for the last six months.|Biểu đồ thể hiện doanh số của chúng tôi trong sáu tháng qua.
+toeic|behalf|V|1549295|I am writing on behalf of my manager.|Tôi viết thư này thay mặt cho quản lý của tôi.
+toeic|directory|S|1270315|Look up the phone number in the staff directory.|Hãy tra số điện thoại trong danh bạ nhân viên.
+toeic|overview|T|2972164|The first chapter gives an overview of the company.|Chương đầu tiên giới thiệu tổng quan về công ty.
+toeic|desktop|T|14025724|Save the file to your desktop so you can find it easily.|Hãy lưu tệp ra màn hình nền để dễ tìm.
+toeic|wireless|S|288295|The hotel offers free wireless internet in every room.|Khách sạn có internet không dây miễn phí ở mọi phòng.
+toeic|badge|S|276914|All visitors must wear a name badge.|Tất cả khách tham quan phải đeo thẻ tên.
+toeic|proofread|T|1114068|Please proofread the letter before you send it.|Vui lòng đọc soát lỗi lá thư trước khi gửi đi.
+toeic|editorial|S|34467|Today's editorial criticizes the new tax plan.|Bài xã luận hôm nay chỉ trích kế hoạch thuế mới.
+toeic|clip|S|44114|Please clip the coupon from the newspaper.|Vui lòng cắt phiếu giảm giá từ tờ báo.
+toeic|duplicate|T|10191098|Please duplicate this key for the new staff member.|Vui lòng làm thêm một chiếc chìa khóa này cho nhân viên mới.
+toeic|kit|T|328997|Every office should have a first aid kit.|Văn phòng nào cũng nên có một bộ sơ cứu.
+toeic|mister|T|4602160|Excuse me, mister, you dropped your wallet.|Xin lỗi ông, ông đánh rơi ví rồi.
+toeic|technician|V|279408|A technician will come to repair the printer this afternoon.|Chiều nay một kỹ thuật viên sẽ đến sửa máy in.
+toeic|coworker|T|554939|My coworker helped me finish the report.|Đồng nghiệp đã giúp tôi hoàn thành bản báo cáo.
+toeic|architect|SV|13808024|The architect showed us the plans for the new office.|Kiến trúc sư cho chúng tôi xem bản thiết kế văn phòng mới.
+toeic|contractor|T|324710|We hired a contractor to build the new warehouse.|Chúng tôi đã thuê một nhà thầu xây nhà kho mới.
+toeic|cleaner|S|32543|The office cleaner comes every evening at seven.|Nhân viên dọn dẹp văn phòng đến lúc bảy giờ mỗi tối.
+toeic|developer|SV|14025841|The developer plans to build two hundred new homes.|Chủ đầu tư dự định xây hai trăm ngôi nhà mới.
+toeic|captain|SV|248288|The captain welcomed the passengers on board.|Cơ trưởng chào mừng hành khách lên máy bay.
+toeic|trainer|T|36875|The trainer showed new staff how to use the system.|Người huấn luyện đã hướng dẫn nhân viên mới cách sử dụng hệ thống.
+toeic|delegate|S|253035|A good manager knows how to delegate tasks.|Một quản lý giỏi biết cách giao việc.
+toeic|taker|S|418450|In every team there are givers and takers.|Trong nhóm nào cũng có người cho đi và người chỉ biết nhận.
+toeic|organizer|S|8985170|The organizer of the conference thanked all the speakers.|Người tổ chức hội nghị đã cảm ơn tất cả các diễn giả.
+toeic|administrator|T|326786|Ask the office administrator for a new key card.|Hãy xin quản trị viên văn phòng một thẻ ra vào mới.
+toeic|caterer|T|2710870|We hired a caterer for the company dinner.|Chúng tôi thuê một đơn vị cung cấp đồ ăn cho bữa tối của công ty.
+toeic|realtor|T|5131210|The realtor showed us three apartments in one afternoon.|Người môi giới bất động sản cho chúng tôi xem ba căn hộ trong một buổi chiều.
+toeic|programmer|V|8570191|The company is hiring two new programmers.|Công ty đang tuyển hai lập trình viên mới.
+toeic|recruiter|T|5257523|A recruiter called me about a sales job.|Một chuyên viên tuyển dụng đã gọi cho tôi về một công việc bán hàng.
+toeic|workforce|S|5796761|The company plans to reduce its workforce by ten percent.|Công ty dự định cắt giảm mười phần trăm nhân lực.
+toeic|eligible|S|33925|Only full-time staff are eligible for the bonus.|Chỉ nhân viên toàn thời gian mới đủ điều kiện nhận thưởng.
+toeic|submission|S|23486|The deadline for submission of reports is Friday.|Hạn chót nộp báo cáo là thứ Sáu.
+toeic|coordinate|S|2097389|Ms. Lee will coordinate the training program.|Cô Lee sẽ điều phối chương trình đào tạo.
+toeic|designate|S|277241|The manager designated Sarah as team leader.|Người quản lý đã chỉ định Sarah làm trưởng nhóm.
+toeic|confirmation|S|268234|You will receive a confirmation email after you book.|Bạn sẽ nhận được email xác nhận sau khi đặt chỗ.
+toeic|orientation|S|246071|New employees attend an orientation on their first day.|Nhân viên mới tham gia buổi định hướng vào ngày làm việc đầu tiên.
+toeic|instruct|T|1366370|The manager instructed us to finish the report by noon.|Người quản lý chỉ thị chúng tôi hoàn thành báo cáo trước buổi trưa.
+toeic|appreciation|S|20135|We gave her flowers as a sign of our appreciation.|Chúng tôi tặng hoa cho cô ấy để bày tỏ lòng biết ơn.
+toeic|resignation|T|22371|She handed in her resignation on Monday.|Cô ấy đã nộp đơn xin nghỉ việc vào thứ Hai.
+toeic|terminate|T|13868917|The company may terminate the contract early.|Công ty có thể chấm dứt hợp đồng sớm.
+toeic|congratulate|V|8532531|We congratulated the team on their excellent results.|Chúng tôi chúc mừng cả nhóm vì kết quả xuất sắc.
+toeic|unsure|T|430668|I'm unsure which train to take.|Tôi không chắc nên đi chuyến tàu nào.
+toeic|turnover|S|243740|The company had a turnover of five million dollars last year.|Doanh thu của công ty năm ngoái là năm triệu đô la.
+toeic|venue|T|6534635|The venue for the conference has changed.|Địa điểm tổ chức hội nghị đã thay đổi.
+toeic|picnic|T|11395648|We had a picnic in the park at lunchtime.|Chúng tôi đi dã ngoại trong công viên vào giờ trưa.
+toeic|accommodate|T|51501|The hotel can accommodate up to three hundred guests.|Khách sạn có thể phục vụ tới ba trăm khách.
+toeic|hike|V|11454151|We hiked to the top of the hill.|Chúng tôi đi bộ đường dài lên đỉnh đồi.
+toeic|cab|T|8762117|Let's take a cab to the airport.|Chúng ta bắt taxi ra sân bay đi.
+toeic|brake|S|292645|The driver braked suddenly to avoid the dog.|Người lái xe phanh gấp để tránh con chó.
+toeic|excursion|V|30601|The hotel offers a free excursion to the old town.|Khách sạn tổ chức một chuyến tham quan miễn phí đến khu phố cổ.
+toeic|escort|S|301131|A guide will escort the visitors around the factory.|Một hướng dẫn viên sẽ đưa khách đi tham quan nhà máy.
+toeic|fasten|T|20951|Please fasten your seat belt.|Vui lòng thắt dây an toàn.
+toeic|lease|S|240879|We lease our office space from a large company.|Chúng tôi thuê văn phòng từ một công ty lớn.
+toeic|inventory|T|2264629|The store takes an inventory every month.|Cửa hàng kiểm kê hàng hóa mỗi tháng.
+toeic|renovation|S|265357|The hotel is closed for renovation until May.|Khách sạn đóng cửa để cải tạo đến tháng Năm.
+toeic|electrical|V|2549886|Turn off the power before doing any electrical work.|Hãy ngắt điện trước khi làm bất kỳ công việc nào liên quan đến điện.
+toeic|renew|T|297650|I need to renew my passport before the trip.|Tôi cần gia hạn hộ chiếu trước chuyến đi.
+toeic|closet|T|19206|Hang your coat in the closet by the door.|Hãy treo áo khoác vào tủ cạnh cửa.
+toeic|convenience|V|70900|Please reply at your earliest convenience.|Vui lòng phản hồi sớm nhất khi bạn thuận tiện.
+toeic|donate|T|10108593|Many employees donate money to the local hospital.|Nhiều nhân viên quyên góp tiền cho bệnh viện địa phương.
+toeic|cart|S|34055|Put your bags in the shopping cart.|Hãy để túi của bạn vào xe đẩy mua hàng.
+toeic|bargain|T|31791|The sofa was a bargain at half price.|Chiếc ghế sofa giảm nửa giá thật là món hời.
+toeic|complimentary|T|2334863|The hotel offers a complimentary breakfast.|Khách sạn có bữa sáng miễn phí.
+toeic|exclusive|S|50737|This offer is exclusive to our members.|Ưu đãi này chỉ dành riêng cho thành viên của chúng tôi.
+toeic|defect|S|1636|Please return any product with a defect within thirty days.|Vui lòng trả lại sản phẩm bị lỗi trong vòng ba mươi ngày.
+toeic|garbage|SV|11278056|Please take the garbage out tonight.|Tối nay làm ơn đem rác đi đổ nhé.
+toeic|disposal|S|21389|The city is responsible for the disposal of household waste.|Thành phố chịu trách nhiệm xử lý rác thải sinh hoạt.
+toeic|conditioner|S|7180192|Use conditioner after you wash your hair.|Hãy dùng dầu xả sau khi gội đầu.
+toeic|outlet|S|62614|I bought these shoes at a factory outlet.|Tôi mua đôi giày này ở một cửa hàng giảm giá của nhà máy.
+toeic|pant|S|1553|The dogs panted after running in the heat.|Những chú chó thở hổn hển sau khi chạy dưới trời nóng.
+toeic|showroom|TV|23550|Visit our showroom to see the new car models.|Hãy ghé phòng trưng bày để xem các mẫu xe mới.
+toeic|furnish|S|249504|They furnished the office with new desks.|Họ đã trang bị bàn làm việc mới cho văn phòng.
+toeic|assemble|S|873913|All staff should assemble in the main hall at nine.|Toàn bộ nhân viên tập trung tại hội trường chính lúc chín giờ.
+toeic|glove|T|11377682|I lost one glove on the train.|Tôi đánh rơi một chiếc găng tay trên tàu.
+toeic|malfunction|T|1259631|A computer malfunction delayed all the flights.|Sự cố máy tính đã làm chậm tất cả các chuyến bay.
+toeic|rearrange|T|403859|Let's rearrange the desks for the meeting.|Chúng ta hãy sắp xếp lại bàn cho cuộc họp.
+toeic|dine|S|11223952|We will dine at the hotel restaurant tonight.|Tối nay chúng tôi sẽ ăn tối ở nhà hàng của khách sạn.
+toeic|sandwich|V|953602|I usually have a sandwich for lunch.|Tôi thường ăn bánh mì kẹp vào bữa trưa.
+toeic|ingredient|S|11093898|Flour is the main ingredient in bread.|Bột mì là nguyên liệu chính để làm bánh mì.
+toeic|cater|S|21338|A local restaurant will cater the office party.|Một nhà hàng địa phương sẽ cung cấp đồ ăn cho bữa tiệc văn phòng.
+toeic|luncheon|T|271165|The company held a luncheon for its retiring staff.|Công ty tổ chức một bữa tiệc trưa cho các nhân viên sắp nghỉ hưu.
+toeic|jam|S|435623|Don't jam too many papers into the folder.|Đừng nhét quá nhiều giấy tờ vào bìa hồ sơ.
+toeic|culinary|S|823638|Paris is famous for its culinary traditions.|Paris nổi tiếng với truyền thống ẩm thực.
+toeic|tactic|T|715783|Offering free samples is a common sales tactic.|Tặng mẫu dùng thử là một chiến thuật bán hàng phổ biến.
+toeic|unreal|T|250917|The view from the hotel was so beautiful it seemed unreal.|Quang cảnh từ khách sạn đẹp đến mức trông như không có thật.
+toeic|outstanding|S|66408|Please pay the outstanding balance by Friday.|Vui lòng thanh toán số tiền còn nợ trước thứ Sáu.
+toeic|protective|T|270327|Workers must wear protective glasses in the factory.|Công nhân phải đeo kính bảo hộ trong nhà máy.
+toeic|franchise|S|1544024|She bought a coffee shop franchise last year.|Năm ngoái cô ấy đã mua nhượng quyền một quán cà phê.
+toeic|profitable|T|17952|The new store became profitable in its first year.|Cửa hàng mới đã có lãi ngay trong năm đầu tiên.
+toeic|dividend|T|5725724|Shareholders will receive a dividend in June.|Các cổ đông sẽ nhận cổ tức vào tháng Sáu.
+toeic|quarterly|S|21714|The company publishes a quarterly report.|Công ty công bố báo cáo hằng quý.
+toeic|withdrawal|S|663739|You can make a cash withdrawal at any ATM.|Bạn có thể rút tiền mặt tại bất kỳ máy ATM nào.
+toeic|lengthy|T|241150|After a lengthy meeting, they finally agreed.|Sau một cuộc họp kéo dài, cuối cùng họ cũng đồng ý.
+toeic|merge|S|8657108|The two banks will merge next year.|Hai ngân hàng sẽ sáp nhập vào năm tới.
+toeic|portfolio|S|2354248|She manages a large portfolio of stocks.|Cô ấy quản lý một danh mục cổ phiếu lớn.
+toeic|irregular|S|1802|He works irregular hours at the hospital.|Anh ấy làm việc theo giờ giấc thất thường ở bệnh viện.
+toeic|steadily|T|18818|Sales have risen steadily this year.|Doanh số đã tăng đều đặn trong năm nay.
+toeic|takeover|T|11213237|The takeover of the company was completed in March.|Việc tiếp quản công ty đã hoàn tất vào tháng Ba.
+toeic|unspecified|T|5265670|The meeting was postponed to an unspecified date.|Cuộc họp đã bị hoãn đến một ngày chưa xác định.
+toeic|harmful|T|29225|Too much sun can be harmful to your skin.|Phơi nắng quá nhiều có thể gây hại cho da.
+toeic|seasonal|T|323103|The hotel hires seasonal workers every summer.|Khách sạn thuê lao động thời vụ vào mỗi mùa hè.
+toeic|accordingly|T|329403|The rules have changed, so please act accordingly.|Quy định đã thay đổi, vì vậy hãy hành động cho phù hợp.
+toeic|dental|T|11277770|I have a dental appointment on Tuesday.|Tôi có lịch hẹn khám răng vào thứ Ba.
+toeic|clinic|T|269223|The clinic is open from nine to five.|Phòng khám mở cửa từ chín giờ đến năm giờ.
+toeic|jazz|V|30564|The hotel bar has live jazz on Fridays.|Quầy bar của khách sạn có nhạc jazz sống vào các tối thứ Sáu.
+toeic|massage|V|2091|The hotel spa offers a relaxing massage.|Spa của khách sạn có dịch vụ mát-xa thư giãn.
+toeic|runner|T|27181|The runner crossed the finish line first.|Vận động viên chạy đã về đích đầu tiên.
+toeic|diagnose|T|36598|The mechanic diagnosed the problem with my car.|Người thợ đã tìm ra lỗi trên xe của tôi.
+toeic|recreation|T|20649|The park is a popular place for recreation.|Công viên là nơi vui chơi giải trí được yêu thích.
+toeic|relieve|S|284200|This medicine will relieve your headache.|Thuốc này sẽ làm giảm cơn đau đầu của bạn.
+toeic|healthcare|T|4292850|Good healthcare should be available to everyone.|Dịch vụ chăm sóc sức khỏe tốt nên dành cho tất cả mọi người.
+toeic|collector|S|56405|My uncle is a stamp collector.|Chú tôi là người sưu tầm tem.
+toeic|dive|S|13664140|The children love to dive into the pool.|Bọn trẻ thích lặn xuống hồ bơi.
+toeic|teen|T|13739397|The library has a special section for teen readers.|Thư viện có một khu vực dành riêng cho độc giả tuổi teen.
+toeic|whale|SV|22146|We saw a whale near the boat.|Chúng tôi nhìn thấy một con cá voi gần thuyền.
+toeic|drum|S|37265|My son plays the drum in the school band.|Con trai tôi chơi trống trong ban nhạc của trường.
+toeic|circus|T|6671915|We took the children to the circus.|Chúng tôi đưa bọn trẻ đi xem xiếc.
+toeic|diagnostic|T|328863|The technician ran a diagnostic test on the network.|Kỹ thuật viên đã chạy kiểm tra chẩn đoán trên hệ thống mạng.
+toeic|wellness|T|3303128|The company runs a wellness program for its staff.|Công ty tổ chức một chương trình chăm sóc sức khỏe cho nhân viên.
+toeic|cloudy|V|938310|It was cloudy all morning, but it didn't rain.|Trời nhiều mây cả buổi sáng nhưng không mưa.
+toeic|bathroom|T|1551757|The bathroom is at the end of the hall.|Phòng tắm ở cuối hành lang.
+toeic|rack|SV|831353|There is a bike rack in front of the office.|Có giá để xe đạp ở phía trước văn phòng.
+toeic|nail|S|39755|He hammered a nail into the wall to hang the picture.|Anh ấy đóng một cây đinh lên tường để treo bức tranh.
+toeic|mild|V|22252|The weather is usually mild in spring.|Thời tiết mùa xuân thường ôn hòa.
+toeic|aboard|T|35437|Welcome aboard flight 207 to Singapore.|Chào mừng quý khách lên chuyến bay 207 đi Singapore.
+toeic|tow|T|1573750|The police towed the car away because it was parked illegally.|Cảnh sát đã kéo chiếc xe đi vì nó đỗ trái phép.
+toeic|ton|SV|7214306|The truck can carry up to ten tons.|Chiếc xe tải có thể chở tới mười tấn.
+toeic|restroom|T|564390|Excuse me, where is the restroom?|Xin lỗi, nhà vệ sinh ở đâu ạ?
+toeic|toll|S|32290|We paid a toll to cross the bridge.|Chúng tôi đã trả phí để qua cầu.
+toeic|walkway|T|8983317|A covered walkway connects the two buildings.|Một lối đi có mái che nối hai tòa nhà.
+toeic|snowy|T|62346|It was a snowy morning, so the roads were closed.|Đó là một buổi sáng tuyết rơi nên các con đường bị đóng.
+toeic|cooler|S|21134|We packed drinks and ice in the cooler for the picnic.|Chúng tôi cho đồ uống và đá vào thùng giữ lạnh cho buổi dã ngoại.
+toeic|crane|S|888647|A crane lifted the steel beams onto the roof.|Một chiếc cần cẩu nâng các thanh thép lên mái nhà.
+toeic|architectural|T|239068|The old library is an architectural treasure.|Thư viện cổ là một báu vật kiến trúc.
+toeic|hallway|T|11231609|The meeting room is at the end of the hallway.|Phòng họp ở cuối hành lang.
+toeic|pillow|T|7543110|I need an extra pillow, please.|Làm ơn cho tôi thêm một chiếc gối.
+toeic|ray|S|18945|The first rays of the sun lit up the room.|Những tia nắng đầu tiên chiếu sáng căn phòng.
+toeic|gram|T|327591|This letter weighs about twenty grams.|Lá thư này nặng khoảng hai mươi gam.
+toeic|lighter|S|14035548|This new laptop is lighter than my old one.|Chiếc máy tính xách tay mới này nhẹ hơn chiếc cũ của tôi.
+toeic|steer|S|67786|He steered the boat toward the dock.|Anh ấy lái con thuyền về phía bến tàu.
+toeic|rider|T|803296|The rider stopped his bicycle at the red light.|Người đi xe đạp dừng lại ở đèn đỏ.
+toeic|countryside|V|307026|We spent the weekend in the countryside.|Chúng tôi đã dành cuối tuần ở vùng nông thôn.
+toeic|plow|S|19508|The ship plowed through the rough sea.|Con tàu rẽ sóng lao qua vùng biển động.
+toeic|daytime|T|19192|The museum is open only in the daytime.|Bảo tàng chỉ mở cửa vào ban ngày.
+toeic|fixture|S|715769|The new owners replaced all the bathroom fixtures.|Chủ mới đã thay toàn bộ thiết bị trong phòng tắm.
+toeic|plug|S|11227027|We used cloth to plug the hole in the pipe.|Chúng tôi dùng vải để bịt lỗ thủng trên đường ống.
+toeic|advertiser|T|687100|The magazine lost several advertisers this year.|Tạp chí đã mất một số nhà quảng cáo trong năm nay.
+toeic|checkout|S|4475925|Checkout is at eleven o'clock in the morning.|Giờ trả phòng là mười một giờ sáng.
+toeic|cookie|SV|270528|She baked chocolate chip cookies for the office.|Cô ấy nướng bánh quy sô-cô-la chip cho cả văn phòng.
+toeic|spill|S|8170595|Be careful not to spill your coffee on the keyboard.|Cẩn thận đừng làm đổ cà phê lên bàn phím.
+toeic|carton|T|47452|Please buy a carton of milk on your way home.|Trên đường về nhà, nhớ mua một hộp sữa nhé.
+toeic|compatible|T|13627794|This charger is compatible with most phones.|Bộ sạc này tương thích với hầu hết các loại điện thoại.
+toeic|pad|S|29375|Keep a pad and pen next to the phone.|Hãy để một tập giấy và cây bút cạnh điện thoại.
+toeic|repairperson|S|-|A repairperson is coming to fix the elevator today.|Hôm nay một thợ sửa chữa sẽ đến sửa thang máy.
+toeic|teller|S|68022|The bank teller counted the money carefully.|Nhân viên giao dịch ngân hàng đếm tiền cẩn thận.
+toeic|tidy|S|44084|Please tidy your desk before you leave.|Vui lòng dọn gọn bàn làm việc trước khi về.
+toeic|gum|S|3312529|Use some gum to stick the label on the box.|Hãy dùng một ít keo để dán nhãn lên hộp.
+toeic|sticker|S|3147959|Put a sticker with your name on your lunch box.|Hãy dán nhãn có tên bạn lên hộp cơm trưa.
+toeic|dealership|T|595864|We bought our new car from a local dealership.|Chúng tôi đã mua chiếc xe mới ở một đại lý địa phương.
+toeic|staple|S|320206|I need more staples for this machine.|Tôi cần thêm ghim cho cái máy này.
+toeic|tailor|S|44508|We can tailor the course to your company's needs.|Chúng tôi có thể điều chỉnh khóa học theo nhu cầu của công ty bạn.
+toeic|baker|S|34036|The baker gets up at four to make fresh bread.|Người thợ làm bánh dậy lúc bốn giờ để làm bánh mì tươi.
+toeic|deluxe|T|1992230|We stayed in a deluxe room with a sea view.|Chúng tôi ở một phòng hạng sang nhìn ra biển.
+toeic|comb|S|63034|Comb your hair before the interview.|Hãy chải tóc trước buổi phỏng vấn.
+toeic|necklace|T|4113283|She wore a pearl necklace to the dinner.|Cô ấy đeo một chiếc vòng cổ ngọc trai đến bữa tối.
+toeic|overpay|S|-|Check the bill so that you don't overpay.|Hãy kiểm tra hóa đơn để không trả thừa tiền.
+toeic|rubber|S|13860492|These gloves are made of rubber.|Đôi găng tay này được làm bằng cao su.
+toeic|salespeople|T|265492|Our salespeople visit customers every week.|Nhân viên bán hàng của chúng tôi đến thăm khách hàng mỗi tuần.
+toeic|wrinkle|S|2811771|Hang up your shirt so it doesn't get wrinkles.|Hãy treo áo sơ mi lên để nó không bị nhăn.
+toeic|donut|T|1027055|I bought a box of donuts for the meeting.|Tôi đã mua một hộp bánh vòng cho buổi họp.
+toeic|euro|V|1789129|The ticket costs ten euros.|Vé có giá mười euro.
+toeic|tuna|T|1228143|I had a tuna sandwich for lunch.|Tôi ăn bánh mì kẹp cá ngừ vào bữa trưa.
+toeic|wristwatch|T|14037861|He checked his wristwatch and left the meeting.|Anh ấy xem đồng hồ đeo tay rồi rời cuộc họp.
+toeic|cleanliness|T|271705|The hotel is known for its cleanliness.|Khách sạn nổi tiếng về sự sạch sẽ.
+toeic|contradict|T|238616|His statement contradicts what he said yesterday.|Lời khai của anh ấy mâu thuẫn với những gì anh ấy nói hôm qua.
+toeic|explanatory|T|12805954|Each chart comes with a short explanatory note.|Mỗi biểu đồ đi kèm một ghi chú giải thích ngắn.
+toeic|distractor|S|-|Each question has one answer and three distractors.|Mỗi câu hỏi có một đáp án đúng và ba phương án gây nhiễu.
+toeic|skim|S|23547|The birds skimmed over the surface of the lake.|Những con chim bay lướt trên mặt hồ.
+toeic|poster|T|60741|We put up posters to advertise the event.|Chúng tôi dán áp phích để quảng cáo sự kiện.
+toeic|spam|T|8681031|My inbox is full of spam.|Hộp thư của tôi đầy thư rác.
+toeic|descriptive|T|264260|Please write a short descriptive title for each photo.|Vui lòng viết một tiêu đề mô tả ngắn cho mỗi bức ảnh.
+toeic|hotline|T|7246591|Call our customer hotline if you have any questions.|Hãy gọi đường dây nóng chăm sóc khách hàng nếu bạn có thắc mắc.
+toeic|translator|S|1578817|The company hired a translator for the meeting.|Công ty đã thuê một biên dịch viên cho cuộc họp.
+toeic|ambitious|T|43576|She is ambitious and wants to run her own company.|Cô ấy rất tham vọng và muốn điều hành công ty của riêng mình.
+toeic|appendix|S|21983|The full price list is in the appendix.|Bảng giá đầy đủ nằm trong phần phụ lục.
+toeic|publicity|T|42190|The new film got a lot of publicity.|Bộ phim mới được quảng bá rộng rãi.
+toeic|contradiction|T|23442|There is a contradiction between the two reports.|Có sự mâu thuẫn giữa hai bản báo cáo.
+toeic|contrary|TV|1637|Contrary to our forecast, sales went up.|Trái với dự báo của chúng tôi, doanh số đã tăng.
+toeic|dependable|T|327165|We need a dependable supplier.|Chúng tôi cần một nhà cung cấp đáng tin cậy.
+toeic|clap|S|280666|Everyone clapped when she finished her speech.|Mọi người vỗ tay khi cô ấy kết thúc bài phát biểu.
+toeic|convey|V|13480601|This email conveys the main points of the meeting.|Email này truyền đạt những ý chính của cuộc họp.
+toeic|enthusiast|T|72929|He is a keen golf enthusiast.|Anh ấy là một người rất đam mê golf.
+toeic|reluctant|T|8249636|He was reluctant to speak in front of the group.|Anh ấy ngại phát biểu trước cả nhóm.
+toeic|handbook|T|9854932|New staff receive an employee handbook.|Nhân viên mới được phát sổ tay nhân viên.
+toeic|loyalty|T|44659|The company rewards customer loyalty with discounts.|Công ty thưởng cho sự trung thành của khách hàng bằng các ưu đãi giảm giá.
+toeic|honestly|S|50590|Honestly, I don't know the answer.|Thật lòng mà nói, tôi không biết câu trả lời.
+toeic|copyright|T|329514|The photos are protected by copyright.|Những bức ảnh này được bảo vệ bản quyền.
+toeic|disgust|S|4300763|She looked at the dirty kitchen in disgust.|Cô ấy nhìn căn bếp bẩn thỉu với vẻ ghê tởm.
+toeic|enrollment|T|413795|Enrollment for the training course closes on Friday.|Hạn đăng ký khóa đào tạo kết thúc vào thứ Sáu.
+toeic|impatient|V|1314|Customers get impatient when they wait too long.|Khách hàng trở nên mất kiên nhẫn khi phải chờ quá lâu.
+toeic|letterhead|T|5379926|Please print the letter on company letterhead.|Vui lòng in thư trên giấy có tiêu đề công ty.
+toeic|smartphone|V|6258710|I can check my email on my smartphone.|Tôi có thể kiểm tra email trên điện thoại thông minh.
+toeic|hesitation|V|16509|She accepted the job offer without hesitation.|Cô ấy nhận lời mời làm việc mà không chút do dự.
+toeic|restatement|S|-|The summary is a restatement of the main points.|Phần tóm tắt là sự diễn đạt lại các ý chính.
+toeic|recruitment|T|2349840|The recruitment of new staff will start in May.|Việc tuyển dụng nhân viên mới sẽ bắt đầu vào tháng Năm.
+toeic|authorization|T|286441|You need authorization to enter this room.|Bạn cần được cấp phép để vào phòng này.
+toeic|certify|T|9065190|This document certifies that you have completed the course.|Tài liệu này chứng nhận rằng bạn đã hoàn thành khóa học.
+toeic|detach|T|10860255|Please detach the form and return it to us.|Vui lòng tách tờ đơn ra và gửi lại cho chúng tôi.
+toeic|allocate|T|239257|The company will allocate more money to training.|Công ty sẽ phân bổ thêm tiền cho đào tạo.
+toeic|compile|T|505431|We compiled a list of all our customers.|Chúng tôi đã tổng hợp danh sách tất cả khách hàng.
+toeic|customize|T|13470059|You can customize the settings to suit your needs.|Bạn có thể tùy chỉnh cài đặt theo nhu cầu của mình.
+toeic|hazardous|T|23614|Wear gloves when you handle hazardous chemicals.|Hãy đeo găng tay khi xử lý hóa chất nguy hiểm.
+toeic|administer|S|2888807|She administers the company's training budget.|Cô ấy quản lý ngân sách đào tạo của công ty.
+toeic|dispose|T|329601|Please dispose of old batteries safely.|Vui lòng xử lý pin cũ một cách an toàn.
+toeic|recur|S|2943333|Call us if the problem recurs.|Hãy gọi cho chúng tôi nếu sự cố tái diễn.
+toeic|downsize|T|11886686|The company plans to downsize its sales team.|Công ty dự định thu hẹp đội ngũ bán hàng.
+toeic|flextime|S|-|Our office offers flextime, so I start work at ten.|Văn phòng chúng tôi áp dụng giờ làm linh hoạt nên tôi bắt đầu làm việc lúc mười giờ.
+toeic|modification|T|814168|We made a small modification to the design.|Chúng tôi đã điều chỉnh nhỏ bản thiết kế.
+toeic|oversee|T|10329936|Ms. Kim will oversee the new project.|Cô Kim sẽ giám sát dự án mới.
+toeic|reimbursement|S|5941874|Keep your receipts to claim reimbursement for travel costs.|Hãy giữ hóa đơn để yêu cầu hoàn trả chi phí đi lại.
+toeic|theft|V|238360|Report any theft to the hotel security desk.|Hãy báo mọi vụ trộm cắp cho bộ phận an ninh khách sạn.
+toeic|waive|T|6206004|The bank agreed to waive the late fee.|Ngân hàng đã đồng ý miễn phí trả chậm.
+toeic|drawback|T|9525025|The only drawback of the job is the long commute.|Nhược điểm duy nhất của công việc là quãng đường đi làm xa.
+toeic|fiscal|T|18485|The fiscal year ends on March 31.|Năm tài chính kết thúc vào ngày 31 tháng Ba.
+toeic|misidentify|S|-|The report misidentified the author of the study.|Bản báo cáo đã ghi nhầm tác giả của nghiên cứu.
+toeic|sue|S|31026|The customer threatened to sue the company.|Khách hàng dọa sẽ kiện công ty.
+toeic|ward|S|539141|She was elected to represent our ward on the city council.|Bà ấy được bầu làm đại diện cho phường chúng tôi trong hội đồng thành phố.
+toeic|merit|S|22541|Her proposal merits careful thought.|Đề xuất của cô ấy đáng được cân nhắc kỹ lưỡng.
+toeic|relocation|T|12768511|The company will pay for your relocation to Tokyo.|Công ty sẽ chi trả chi phí chuyển công tác của bạn đến Tokyo.
+toeic|unpaid|S|36503|She did an unpaid internship last summer.|Mùa hè năm ngoái cô ấy đã thực tập không lương.
+toeic|whoever|V|276457|Whoever arrives first should open the windows.|Ai đến trước thì mở cửa sổ ra.
+toeic|consignment|S|11535982|The consignment of computers arrived this morning.|Lô hàng máy tính đã đến sáng nay.
+toeic|engagement|S|13886689|Employee engagement is important for productivity.|Sự gắn kết của nhân viên rất quan trọng đối với năng suất.
+toeic|obligate|S|7664131|The contract obligates us to deliver by June.|Hợp đồng bắt buộc chúng tôi phải giao hàng trước tháng Sáu.
+toeic|abide|S|16601|I can't abide people who are always late.|Tôi không chịu nổi những người lúc nào cũng đến muộn.
+toeic|discard|T|3441312|Please discard any old files you no longer need.|Vui lòng loại bỏ những tệp cũ bạn không còn cần đến.
+toeic|erase|S|13506136|Please erase the old files from the computer.|Vui lòng xóa các tệp cũ khỏi máy tính.
+toeic|violate|T|2575912|Drivers who violate the speed limit will be fined.|Tài xế vi phạm giới hạn tốc độ sẽ bị phạt.
+toeic|clue|S|1476486|Can you give me a clue to the answer?|Bạn có thể cho tôi một gợi ý về câu trả lời không?
+toeic|obtain|T|22672|You must obtain permission before using the room.|Bạn phải xin phép trước khi sử dụng căn phòng.
+toeic|inference|S|1360819|From her smile, I made the inference that she had passed.|Từ nụ cười của cô ấy, tôi suy ra rằng cô ấy đã thi đỗ.
+toeic|compact|S|20548|This compact camera fits easily in my pocket.|Chiếc máy ảnh nhỏ gọn này vừa khít trong túi tôi.
+toeic|identification|T|1848895|Please bring photo identification to the exam.|Vui lòng mang theo giấy tờ tùy thân có ảnh khi đi thi.
+toeic|exit|S|323757|Please exit the building by the side door.|Vui lòng ra khỏi tòa nhà bằng cửa bên.
+toeic|shortly|T|489573|The train will arrive shortly.|Tàu sẽ đến ngay thôi.
+toeic|lab|T|326982|The students did an experiment in the science lab.|Các học sinh làm thí nghiệm trong phòng thí nghiệm khoa học.
+toeic|impact|S|13876033|The new law had a big impact on small businesses.|Luật mới đã tác động lớn đến các doanh nghiệp nhỏ.
+toeic|distribution|S|1006075|The distribution of the new catalog begins next week.|Việc phát hành danh mục sản phẩm mới bắt đầu vào tuần tới.
+toeic|authority|SV|295669|Only the manager has the authority to approve refunds.|Chỉ người quản lý mới có quyền phê duyệt hoàn tiền.
+toeic|availability|T|283833|Please check the availability of rooms for next weekend.|Vui lòng kiểm tra xem cuối tuần tới còn phòng trống không.
+toeic|duration|T|2042067|Please stay seated for the duration of the flight.|Vui lòng ngồi yên tại chỗ trong suốt chuyến bay.
+toeic|stack|T|27532|There is a stack of letters on your desk.|Có một chồng thư trên bàn làm việc của bạn.
+toeic|spite|S|26774|He broke the window out of spite.|Anh ta cố tình làm vỡ cửa sổ chỉ vì ác ý.
+toeic|calculation|T|42843|My calculation shows we need three more buses.|Theo tính toán của tôi, chúng ta cần thêm ba xe buýt.
+toeic|alternate|S|20644|If the main road is closed, take the alternate route.|Nếu đường chính bị đóng, hãy đi theo tuyến đường thay thế.
+toeic|overhead|S|39806|Moving to a smaller office will reduce our overhead.|Chuyển sang văn phòng nhỏ hơn sẽ giảm chi phí hoạt động của chúng tôi.
+toeic|planner|S|1103067|The event planner booked a hotel for the conference.|Người lên kế hoạch sự kiện đã đặt khách sạn cho hội nghị.
+toeic|projection|S|1081885|Sales projections for next year look good.|Dự báo doanh số cho năm tới trông khả quan.
+toeic|simplify|T|1623965|The new software will simplify the ordering process.|Phần mềm mới sẽ đơn giản hóa quy trình đặt hàng.
+toeic|specialty|S|823638|Seafood is the specialty of this restaurant.|Hải sản là món đặc sản của nhà hàng này.
+toeic|polish|S|13628350|Polish your shoes before the interview.|Hãy đánh bóng giày trước buổi phỏng vấn.
+toeic|removal|T|1343868|The removal of the old furniture took all morning.|Việc dọn bỏ đồ nội thất cũ mất cả buổi sáng.
+toeic|lifetime|T|1532|This warranty lasts for the lifetime of the product.|Chế độ bảo hành này kéo dài suốt vòng đời sản phẩm.
+toeic|deck|S|1536|We had dinner on the deck behind the house.|Chúng tôi ăn tối trên sàn gỗ phía sau nhà.
+toeic|clarify|T|64664|Could you clarify what you mean by that?|Bạn có thể giải thích rõ hơn ý bạn là gì không?
+toeic|authentic|T|285260|This restaurant serves authentic Italian food.|Nhà hàng này phục vụ món Ý chính gốc.
+toeic|substantially|T|2217672|Costs have increased substantially this year.|Chi phí đã tăng đáng kể trong năm nay.
+toeic|generalization|T|529034|It is a generalization to say that all teenagers are lazy.|Nói rằng mọi thanh thiếu niên đều lười biếng là một sự khái quát hóa.
+toeic|guidance|T|29130|New staff work under the guidance of a senior manager.|Nhân viên mới làm việc dưới sự hướng dẫn của một quản lý cấp cao.
+toeic|likewise|T|37043|Tom left early, and Mary did likewise.|Tom về sớm, và Mary cũng làm như vậy.
+toeic|physics|TV|1392|Physics explains why objects fall to the ground.|Vật lý giải thích vì sao các vật rơi xuống đất.
+toeic|approximate|S|286750|The approximate cost of the repair is two hundred dollars.|Chi phí sửa chữa ước tính khoảng hai trăm đô la.
+toeic|reproduce|T|1805|You may not reproduce this report without permission.|Bạn không được sao chép bản báo cáo này khi chưa được phép.
+toeic|spray|S|13483443|Spray the plants with water every morning.|Hãy phun nước cho cây mỗi sáng.
+toeic|strategic|S|881962|Opening a branch in Hanoi was a strategic decision.|Mở chi nhánh ở Hà Nội là một quyết định chiến lược.
+toeic|timer|S|272309|Set the timer for twenty minutes.|Hãy hẹn giờ hai mươi phút.
+toeic|delicate|S|21688|Pack the glasses carefully because they are delicate.|Hãy đóng gói các ly cẩn thận vì chúng rất dễ vỡ.
+toeic|dependence|S|6324273|We want to reduce our dependence on one supplier.|Chúng tôi muốn giảm sự phụ thuộc vào một nhà cung cấp duy nhất.
+toeic|distraction|T|1033603|Noise from the street is a distraction for workers.|Tiếng ồn từ đường phố gây xao nhãng cho nhân viên.
+toeic|reliability|T|61547|Customers value the reliability of this car.|Khách hàng đánh giá cao độ tin cậy của chiếc xe này.
+toeic|additionally|T|3581771|Additionally, all staff must attend a safety course.|Ngoài ra, tất cả nhân viên phải tham gia một khóa học an toàn.
+toeic|dull|S|39190|The meeting was so dull that I almost fell asleep.|Cuộc họp chán đến mức tôi suýt ngủ gật.
+toeic|evenly|T|13361013|The profits were divided evenly among the partners.|Lợi nhuận được chia đều cho các đối tác.
+toeic|exclusively|T|13655314|This discount is available exclusively to members.|Ưu đãi giảm giá này chỉ dành riêng cho thành viên.
+toeic|neat|T|63390|Keep your desk neat and tidy.|Hãy giữ bàn làm việc gọn gàng ngăn nắp.
+toeic|slot|S|34100|Put a coin in the slot to start the machine.|Bỏ một đồng xu vào khe để khởi động máy.
+toeic|assurance|T|308812|We give you our assurance that the order will arrive on time.|Chúng tôi cam đoan đơn hàng sẽ đến đúng hạn.
+toeic|bulk|S|275265|We buy paper in bulk to save money.|Chúng tôi mua giấy số lượng lớn để tiết kiệm tiền.
+toeic|circulate|T|9671520|Fans help the air circulate in the room.|Quạt giúp không khí lưu thông trong phòng.
+toeic|embed|S|953729|The microchip is embedded in the card.|Con chip được gắn bên trong thẻ.
+toeic|familiarity|T|13201096|Familiarity with Excel is required for this job.|Công việc này yêu cầu thành thạo Excel.
+toeic|integral|T|615599|Customer service is an integral part of our business.|Dịch vụ khách hàng là một phần không thể thiếu trong hoạt động kinh doanh của chúng tôi.
+toeic|partial|T|2459183|The plan was only a partial success.|Kế hoạch chỉ thành công một phần.
+toeic|prominent|T|45090|She is a prominent doctor in the city.|Bà ấy là một bác sĩ nổi tiếng trong thành phố.
+toeic|terrific|T|36917|You did a terrific job on the presentation.|Bạn đã làm bài thuyết trình rất tuyệt vời.
+toeic|bound|S|249366|The old letters were bound together with string.|Những bức thư cũ được buộc lại với nhau bằng dây.
+toeic|electronically|T|3493051|You can pay your bills electronically.|Bạn có thể thanh toán hóa đơn bằng phương thức điện tử.
+toeic|elevate|T|11874842|Elevate the screen so it is at eye level.|Hãy nâng màn hình lên ngang tầm mắt.
+toeic|foster|S|60112|The program aims to foster teamwork among staff.|Chương trình nhằm thúc đẩy tinh thần làm việc nhóm giữa các nhân viên.
+toeic|occurrence|T|42196|Earthquakes are a common occurrence in Japan.|Động đất là hiện tượng thường xảy ra ở Nhật Bản.
+toeic|partially|S|387140|The road is partially closed for repairs.|Con đường bị đóng một phần để sửa chữa.
+toeic|permanently|T|415312|The store on Main Street has closed permanently.|Cửa hàng trên phố Main đã đóng cửa vĩnh viễn.
+toeic|unemployed|T|407196|He has been unemployed since the factory closed.|Anh ấy thất nghiệp từ khi nhà máy đóng cửa.
+toeic|cheer|SV|610688|The fans cheered the team on throughout the match.|Người hâm mộ cổ vũ đội bóng suốt trận đấu.
+toeic|complication|T|9126448|Bad weather caused a complication in our shipping schedule.|Thời tiết xấu đã gây trở ngại cho lịch giao hàng của chúng tôi.
+toeic|drastically|V|1632|The company drastically reduced its prices.|Công ty đã giảm giá mạnh.
+toeic|induction|S|4903086|New employees attend a two-day induction.|Nhân viên mới tham gia buổi giới thiệu hội nhập kéo dài hai ngày.
+toeic|inefficient|T|840116|The old heating system is very inefficient.|Hệ thống sưởi cũ hoạt động rất kém hiệu quả.
+toeic|timeline|S|9141329|The project timeline shows each step until June.|Tiến độ dự án thể hiện từng bước cho đến tháng Sáu.

@@ -52,3 +52,15 @@ export function pickExample(word, candidateList, used) {
   used.add(best.id);
   return best.viText ? { en: best.text, id: best.id, vi: best.viText, viId: best.viId } : { en: best.text, id: best.id };
 }
+
+/** VOCAB-014: problems with one line of scripts/word-lists/example-replacements.txt, or an empty list. */
+export function lineProblems({ word, reason, en, vi }) {
+  const problems = [];
+  if (!/^[SVT]+$/.test(reason)) problems.push(`reason "${reason}" is not S, V or T`);
+  if (!acceptableShape(en)) problems.push('sentence is not 4-16 words of plain prose ending with . ? or !');
+  const own = forms(word);
+  if (!tokens(en).some(token => own.includes(token))) problems.push(`sentence does not contain "${word}" or a regular inflection`);
+  if (blocked(tokens(en), word)) problems.push('sentence uses a blocked word');
+  if (!vi || vi.length < 4) problems.push('missing Vietnamese translation');
+  return problems;
+}

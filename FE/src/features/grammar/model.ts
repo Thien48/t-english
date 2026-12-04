@@ -41,7 +41,12 @@ export const grammarReview: ReviewRecord = {
   status: "reviewed", reviewer: "Project owner", reviewedOn: "2026-11-30",
   notes: "GRAMMAR-001-V3: approved all 208 drills, answer keys, explanations and levels as presented; no issues reported.",
 };
-/** GRAMMAR-002 drills are new original content: they stay drafts (and their lessons unpublished) until the owner reviews them (GRAMMAR-002-V3). */
+/** The project owner approved all 240 GRAMMAR-002 (B1–B2) drills on 2026-12-04 (GRAMMAR-002-V3); their lessons are published. */
+export const grammarReviewB1B2: ReviewRecord = {
+  status: "reviewed", reviewer: "Project owner", reviewedOn: "2026-12-04",
+  notes: "GRAMMAR-002-V3: approved all 240 B1–B2 drills, answer keys, explanations, levels and the Core Inventory check as presented; no issues reported.",
+};
+/** New or changed drills go back to this record until the owner reviews them again. */
 export const grammarDraft: ReviewRecord = { status: "draft" };
 const base = (id: string, cefr: Cefr, explanation: Localized, exam: ExamTag = { exam: "general" }, review: ReviewRecord = grammarReview) =>
   ({ id, type: "F03" as const, cefr, exam, basis: exam.exam === "toeic" ? "format-adapted" as const : "original" as const, explanation, review });

@@ -1593,3 +1593,24 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 - Found during UI-016 review and requested by the user. A new matrix spec (tests/e2e/header-fit.spec.ts: 9 widths x S/M/L x vi/en/es/ja x guest/member, wrapping measured per text node) showed wrapped, clipped labels at 761-900px and at 1280-1440px with L text: the old rules hid labels by width only, and L adds 8px to every size.
 - Fix (globals.css, UI-017 block at the end): header text never wraps from 761px; labels give way by tier with text-size-aware breakpoints (course caption; Features/Progress labels; dictionary label and logo wordmark; short language code; for guests at L below 900px the sign-in label). Hidden labels stay in the accessibility tree. The guest sign-in link gains a LogIn icon (learning-shell.tsx), like the guest mobile menu.
 - V1 pass (full verify --frontend, 1154 browser tests) and V2 approved by the user; 48 captures in docs/reviews/evidence/ui-017/2026-12-04.
+
+## 2026-12-04 — GRAMMAR-002, SPEAKING-003 and TEST-001 completed after the user's review
+
+- The user approved, in one message, GRAMMAR-002 V2/V3, SPEAKING-003 V2/V3/V4 and TEST-001 V2/V3 ("Duyệt: GRAMMAR-002 (V2, V3), SPEAKING-003 (V2, V3, V4) và TEST-001 (V2, V3)."). Recorded as approval given as a whole, with no issues reported.
+- GRAMMAR-002: the 240 B1–B2 drills now carry `grammarReviewB1B2` (reviewer: project owner, 2026-12-04) instead of `grammarDraft`, so the 24 lessons are published and the draft badge is gone. Tests updated to pin the reviewed state. Unit 659/659, lint, typecheck, and grammar/tests/guest e2e 32 passed / 28 skipped.
+- Limits recorded honestly: GRAMMAR-002 V2 had no dedicated S/M/L capture set; SPEAKING-003 V2 captures predate the .passage style fix; SPEAKING-003 V4 devices were not named by the user; the timing pages were read by the agent through search summaries.
+- Still open: the lesson-document import for LISTENING-009, READING-004 and SPEAKING-003 and V21–V23 on shared/production databases (both need authorization).
+
+## 2026-12-04 — VOCAB-014 implemented: word-set examples match the defined sense (V1 pass, V2 open)
+
+- The user showed the A1 "it" row, whose Tatoeba sentence used "it" as a dummy subject, and asked to check every example and fix them all ("kiểm tra lại tất cả và triển khai ngang giúp tôi nhé"). Opened VOCAB-014 (STANDARD; static content and presentation).
+- Agent review of all 5,016 A1–C2/TOEIC examples against their definitions. `FE/scripts/word-lists/example-replacements.txt` replaces 1,815 of them (A1 231, A2 325, B1 406, B2 230, C1 147, C2 159, TOEIC 317) with original sentences plus Vietnamese, for reasons S (other sense or idiom), V (wrong Vietnamese) and T (unsuitable). The new `apply-word-example-replacements.mjs` writes them as `{ en, vi, original: true }`. `add-word-examples.mjs` now keeps them. `lineProblems` in word-examples-lib.mjs enforces the same shape and blocklist rules.
+- Twelve broken or misleading definitions corrected in the source CSVs (including C1 distribution, which was `#NAME?`); tracks.json picked them up.
+- UI: an original example shows the label "Câu ví dụ tự biên soạn" (EN/ES/JA too) instead of the Tatoeba link; the credit line notes the exception. LICENSE.md and the word-lists README describe the change.
+- V1: unit 25/25 (4 files), lint, typecheck, and desktop word-set browser specs 31 passed / 1 skipped, including ui-014 with axe in light and dark. Status `blocked` on V2, the user's review of the list. Not committed.
+
+## 2026-12-04 — VOCAB-014 completed after review
+
+- The user approved the example replacements ("Duyệt"); V2 recorded as approval given as a whole, with no issues reported. VOCAB-014 is `completed`. LICENSE.md, the word-lists README and the apply script now say the sentences were approved on 2026-12-04. Not committed.
+- The user asked to stop running the full `verify.mjs --frontend` every time and to run only what a change affects. This is now a standing preference (see the session handoff).
+- Verification rule changed at the user's request: AGENTS.md, CLAUDE.md and docs/verification.md level 3 now run affected checks before commit; full --frontend only on request or for shared-code changes. Pre-commit checks at HEAD 9367a2c (dirty): lint, typecheck, unit 663/663 (104 files), harness verify and verify.test 17/17, desktop browser specs grammar, toeic-path-design, word-sets, ui-014, vocab-012, toeic-path, ui-011, unit-words: 49 passed / 2 skipped. Full --frontend not run. Committed by the user's request.

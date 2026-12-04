@@ -1,7 +1,7 @@
 word,rank,definition
 repertoire,1,a collection of skills or accomplishments.
 obtain,2,To be given or to earn something through efforts
-distribution,3,#NAME?
+distribution,3,the way something is shared out or spread over an area
 parameter,4,"a characteristic or constant factor, a limit."
 aspect,5,"an element, feature, or quality of something"
 dynamic,6,always active or changing; in physics: a force related to motion
@@ -367,7 +367,7 @@ unstable,365,likely to move from its position or fall
 consensus,366,a decision that is shared by most of the members of a group
 simplify,367,"to make something easier to do, use or understand"
 radius,368,a given area or a range around a certain point; a line from the center of a circle to its edge
-artificial,369,not made by people; not created by nature
+artificial,369,made by people; not created by nature
 harvest,370,the time of year to bring crops in from the fields
 suicide,371,the act of purposely killing yourself because you no longer wish to live
 pi,372,the ratio of the circumference to the diameter of a circle; approximately equal to 3.14

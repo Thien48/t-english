@@ -1,12 +1,12 @@
-import { grammarDraft, point, type GrammarPoint } from "./model";
+import { grammarReviewB1B2, point, type GrammarPoint } from "./model";
 
 // GRAMMAR-002: B2 points, part 1 (units 41–46). Original content; Core Inventory wording per harness/grammar-core-inventory-check.md.
-// Every drill is a draft until the owner reviews it (GRAMMAR-002-V3).
+// Reviewed by the project owner on 2026-12-04 (GRAMMAR-002-V3).
 const L = (en: string, vi: string, es: string) => ({ en, vi, es });
-const draft = (spec: Parameters<typeof point>[0]): GrammarPoint => point(spec, grammarDraft);
+const reviewed = (spec: Parameters<typeof point>[0]): GrammarPoint => point(spec, grammarReviewB1B2);
 
 export const b2aPoints: GrammarPoint[] = [
-  draft({
+  reviewed({
     id: "grammar.b2.mixed-conditionals", unit: 41, cefr: "B2", coreInventory: { level: "B2", wording: "Mixed conditionals" },
     title: L("Mixed conditionals", "Câu điều kiện hỗn hợp", "Condicionales mixtos"),
     rule: L(
@@ -36,7 +36,7 @@ export const b2aPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“She was ill yesterday, so she isn't at work today.” → “If she hadn't been ill yesterday, she ___ at work today.”", accepted: ["would be"], why: L("Result today: would be.", "Kết quả hôm nay: would be.", "Resultado hoy: would be.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b2.wish-if-only", unit: 42, cefr: "B2", coreInventory: { level: "B2", wording: "Wish" },
     title: L("Wish and if only", "Wish và if only", "Wish e if only"),
     rule: L(
@@ -66,7 +66,7 @@ export const b2aPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“It annoys me that he always arrives late.” → “I wish he ___ arrive on time.”", accepted: ["would"], why: L("Wish + would.", "Wish + would.", "Wish + would.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b2.passive-all-forms", unit: 43, cefr: "B2", coreInventory: { level: "B2", wording: "Passives (the Inventory lists all passive forms at C1; the common forms are taught here)" },
     title: L("Passives in every tense and with modals", "Bị động ở mọi thì và với động từ khuyết thiếu", "La pasiva en todos los tiempos y con modales"),
     rule: L(
@@ -96,7 +96,7 @@ export const b2aPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“You must sign the form.” → “The form ___ signed.”", accepted: ["must be"], why: L("Modal passive.", "Bị động với modal.", "Pasiva modal.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b2.relative-clauses", unit: 44, cefr: "B2", coreInventory: { level: "B2", wording: "Relative clauses" },
     title: L("Defining and non-defining relative clauses", "Mệnh đề quan hệ xác định và không xác định", "Oraciones de relativo especificativas y explicativas"),
     rule: L(
@@ -126,7 +126,7 @@ export const b2aPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“Hanoi is my home town. It is very busy.” → “Hanoi, ___ is very busy, is my home town.”", accepted: ["which"], why: L("Extra information: which.", "Thông tin thêm: which.", "Información extra: which.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b2.future-perfect", unit: 45, cefr: "B2", coreInventory: { level: "B2", wording: "Future perfect; Future perfect continuous" },
     title: L("Future perfect and future perfect continuous", "Tương lai hoàn thành và tương lai hoàn thành tiếp diễn", "Futuro perfecto y futuro perfecto continuo"),
     rule: L(
@@ -156,7 +156,7 @@ export const b2aPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“The meeting will end at noon. After that you can call me.” → “By noon the meeting ___ ended.”", accepted: ["will have"], why: L("Will have ended.", "Will have ended.", "Will have ended.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b2.narrative-tenses", unit: 46, cefr: "B2", coreInventory: { level: "B2", wording: "Narrative tenses; Past perfect continuous" },
     title: L("Narrative tenses", "Các thì dùng để kể chuyện", "Tiempos narrativos"),
     rule: L(

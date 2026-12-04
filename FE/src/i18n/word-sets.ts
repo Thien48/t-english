@@ -23,7 +23,7 @@ type DetailCopy = {
   tabs: string; listTab: string; statsTab: string; startTitle: string; startHint: string;
   learned: string; notLearned: string; markLearned: (word: string) => string; showDetails: (word: string) => string;
   showing: (from: number, to: number, total: number) => string; pages: string; page: (n: number) => string; previous: string; next: string;
-  viewAll: string; viewPages: string; example: string; exampleSource: string; tatoebaCredit: string; statsLearned: string; statsLeft: string; statsEasy: string; statsHard: string; passed: string; notYet: string; storageNote: string;
+  viewAll: string; viewPages: string; example: string; exampleSource: string; ownExample: string; tatoebaCredit: string; statsLearned: string; statsLeft: string; statsEasy: string; statsHard: string; passed: string; notYet: string; storageNote: string;
   accountNote: string; learnedLoading: string; learnedError: string; saveError: string; statsTopic: string; statsLevel: string;
 };
 
@@ -51,7 +51,7 @@ const vi: Copy = {
     tabs: 'Chế độ xem bộ từ', listTab: 'Danh sách từ', statsTab: 'Thống kê', startTitle: 'Bắt đầu học', startHint: 'Luyện tất cả từ trong bộ: Dễ trước, rồi Khó.',
     learned: 'Đã học', notLearned: 'Chưa học', markLearned: w => `Đánh dấu đã học: ${w}`, showDetails: w => `Xem định nghĩa: ${w}`,
     showing: (f, t, n) => `Hiển thị ${f}–${t} / ${n} từ`, pages: 'Trang danh sách từ', page: n => `Trang ${n}`, previous: 'Trang trước', next: 'Trang sau',
-    viewAll: 'Xem tất cả', viewPages: 'Xem theo trang', example: 'Ví dụ', exampleSource: 'Nguồn câu ví dụ trên Tatoeba', tatoebaCredit: 'Câu ví dụ: Tatoeba (tatoeba.org), CC BY 2.0 FR.', statsLearned: 'Từ đã học', statsLeft: 'Từ chưa học', statsEasy: 'Luyện tập Dễ', statsHard: 'Luyện tập Khó', passed: 'Đã qua', notYet: 'Chưa qua',
+    viewAll: 'Xem tất cả', viewPages: 'Xem theo trang', example: 'Ví dụ', exampleSource: 'Nguồn câu ví dụ trên Tatoeba', ownExample: 'Câu ví dụ tự biên soạn', tatoebaCredit: 'Câu ví dụ: Tatoeba (tatoeba.org), CC BY 2.0 FR, trừ các câu ghi “tự biên soạn”.', statsLearned: 'Từ đã học', statsLeft: 'Từ chưa học', statsEasy: 'Luyện tập Dễ', statsHard: 'Luyện tập Khó', passed: 'Đã qua', notYet: 'Chưa qua',
     storageNote: 'Đánh dấu đã học được lưu trên trình duyệt này. Đăng nhập để lưu vào tài khoản.', accountNote: 'Đánh dấu đã học được lưu vào tài khoản của bạn.', learnedLoading: 'Đang tải các từ đã học…', learnedError: 'Không tải được các từ đã học.', saveError: 'Chưa lưu được thay đổi. Hãy thử lại.', statsTopic: 'Đã học trong chủ đề', statsLevel: 'Đã học trong cấp độ',
   },
 };
@@ -80,7 +80,7 @@ const en: Copy = {
     tabs: 'Set views', listTab: 'Study list', statsTab: 'Statistics', startTitle: 'Start learning', startHint: 'Practise every word in this set: Easy first, then Hard.',
     learned: 'Learned', notLearned: 'Not learned', markLearned: w => `Mark as learned: ${w}`, showDetails: w => `Show definition: ${w}`,
     showing: (f, t, n) => `Showing ${f}–${t} of ${n} words`, pages: 'Word list pages', page: n => `Page ${n}`, previous: 'Previous page', next: 'Next page',
-    viewAll: 'View all words', viewPages: 'View by page', example: 'Example', exampleSource: 'Example sentence source on Tatoeba', tatoebaCredit: 'Example sentences: Tatoeba (tatoeba.org), CC BY 2.0 FR.', statsLearned: 'Learned words', statsLeft: 'Words to learn', statsEasy: 'Easy practice', statsHard: 'Hard practice', passed: 'Passed', notYet: 'Not yet',
+    viewAll: 'View all words', viewPages: 'View by page', example: 'Example', exampleSource: 'Example sentence source on Tatoeba', ownExample: 'Example written for this app', tatoebaCredit: 'Example sentences: Tatoeba (tatoeba.org), CC BY 2.0 FR, except those marked as written for this app.', statsLearned: 'Learned words', statsLeft: 'Words to learn', statsEasy: 'Easy practice', statsHard: 'Hard practice', passed: 'Passed', notYet: 'Not yet',
     storageNote: 'Learned marks are saved in this browser. Sign in to save them to your account.', accountNote: 'Learned marks are saved to your account.', learnedLoading: 'Loading learned words…', learnedError: 'Could not load your learned words.', saveError: 'Your change was not saved. Try again.', statsTopic: 'Learned in this topic', statsLevel: 'Learned in this level',
   },
 };
@@ -109,7 +109,7 @@ const es: Copy = {
     tabs: 'Vistas de la serie', listTab: 'Lista de estudio', statsTab: 'Estadísticas', startTitle: 'Empezar a estudiar', startHint: 'Practica todas las palabras: primero la fácil, luego la difícil.',
     learned: 'Aprendida', notLearned: 'Sin aprender', markLearned: w => `Marcar como aprendida: ${w}`, showDetails: w => `Ver definición: ${w}`,
     showing: (f, t, n) => `Mostrando ${f}–${t} de ${n} palabras`, pages: 'Páginas de la lista', page: n => `Página ${n}`, previous: 'Página anterior', next: 'Página siguiente',
-    viewAll: 'Ver todas', viewPages: 'Ver por páginas', example: 'Ejemplo', exampleSource: 'Fuente del ejemplo en Tatoeba', tatoebaCredit: 'Frases de ejemplo: Tatoeba (tatoeba.org), CC BY 2.0 FR.', statsLearned: 'Palabras aprendidas', statsLeft: 'Palabras por aprender', statsEasy: 'Práctica fácil', statsHard: 'Práctica difícil', passed: 'Superada', notYet: 'Pendiente',
+    viewAll: 'Ver todas', viewPages: 'Ver por páginas', example: 'Ejemplo', exampleSource: 'Fuente del ejemplo en Tatoeba', ownExample: 'Ejemplo escrito para esta app', tatoebaCredit: 'Frases de ejemplo: Tatoeba (tatoeba.org), CC BY 2.0 FR, salvo las marcadas como escritas para esta app.', statsLearned: 'Palabras aprendidas', statsLeft: 'Palabras por aprender', statsEasy: 'Práctica fácil', statsHard: 'Práctica difícil', passed: 'Superada', notYet: 'Pendiente',
     storageNote: 'Las marcas se guardan en este navegador. Inicia sesión para guardarlas en tu cuenta.', accountNote: 'Las marcas se guardan en tu cuenta.', learnedLoading: 'Cargando palabras aprendidas…', learnedError: 'No se pudieron cargar tus palabras aprendidas.', saveError: 'No se guardó el cambio. Inténtalo de nuevo.', statsTopic: 'Aprendidas en este tema', statsLevel: 'Aprendidas en este nivel',
   },
 };
@@ -138,7 +138,7 @@ const ja: Copy = {
     tabs: 'セットの表示', listTab: '学習リスト', statsTab: '統計', startTitle: '学習を始める', startHint: 'セットの全単語を練習：まずやさしい、次にむずかしい。',
     learned: '学習済み', notLearned: '未学習', markLearned: w => `学習済みにする：${w}`, showDetails: w => `定義を見る：${w}`,
     showing: (f, t, n) => `${n}語中 ${f}–${t}語を表示`, pages: '単語リストのページ', page: n => `${n}ページ`, previous: '前のページ', next: '次のページ',
-    viewAll: 'すべて表示', viewPages: 'ページごとに表示', example: '例文', exampleSource: 'Tatoebaの例文の出典', tatoebaCredit: '例文：Tatoeba（tatoeba.org）、CC BY 2.0 FR。', statsLearned: '学習済みの単語', statsLeft: '未学習の単語', statsEasy: 'やさしい練習', statsHard: 'むずかしい練習', passed: '合格', notYet: '未合格',
+    viewAll: 'すべて表示', viewPages: 'ページごとに表示', example: '例文', exampleSource: 'Tatoebaの例文の出典', ownExample: 'このアプリのために作成した例文', tatoebaCredit: '例文：Tatoeba（tatoeba.org）、CC BY 2.0 FR。「このアプリのために作成した例文」と表示されたものを除きます。', statsLearned: '学習済みの単語', statsLeft: '未学習の単語', statsEasy: 'やさしい練習', statsHard: 'むずかしい練習', passed: '合格', notYet: '未合格',
     storageNote: '学習済みの印はこのブラウザに保存されます。ログインするとアカウントに保存できます。', accountNote: '学習済みの印はアカウントに保存されます。', learnedLoading: '学習済みの単語を読み込み中…', learnedError: '学習済みの単語を読み込めませんでした。', saveError: '変更を保存できませんでした。もう一度お試しください。', statsTopic: 'このトピックで学習済み', statsLevel: 'このレベルで学習済み',
   },
 };

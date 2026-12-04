@@ -6,7 +6,9 @@
 //   https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.bz2
 //   https://downloads.tatoeba.org/exports/per_language/vie/vie_sentences.tsv.bz2
 //   https://downloads.tatoeba.org/exports/per_language/eng/eng-vie_links.tsv.bz2
-// Run it after scripts/build-word-sets.mjs, which rewrites the level files without examples.
+// Run it after scripts/build-word-sets.mjs, which rewrites the level files without examples, and then run
+// scripts/apply-word-example-replacements.mjs, which writes the reviewed original sentences (VOCAB-014).
+// Words that already carry an original sentence ({ original: true }) are kept as they are.
 // Tatoeba sentences are CC BY 2.0 FR; the ids are stored so each sentence links back to its source.
 import { createReadStream } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -62,6 +64,7 @@ for (const id of levels) {
     const used = new Set();
     for (const word of set.words) {
       total += 1;
+      if (word.example?.original) { found += 1; withVi += 1; continue; }
       delete word.example;
       const candidates = [...new Set(forms(word.word).flatMap(form => index.get(form) ?? []))];
       const example = pickExample(word.word, candidates, used);

@@ -147,7 +147,9 @@ function WordRows({ set, locale, learned, saving, onToggle }: { set: WordSet; lo
             <figcaption>{d.example}</figcaption>
             <blockquote lang="en">{emphasise(word.example.en, word)}</blockquote>
             {vietnamese && word.example.vi && <p lang="vi" className={styles.exampleVi}>{word.example.vi}</p>}
-            <a href={`https://tatoeba.org/${locale === 'vi' ? 'vi' : locale === 'ja' ? 'ja' : locale === 'es' ? 'es' : 'en'}/sentences/show/${word.example.id}`} target="_blank" rel="noopener noreferrer" className={styles.source} aria-label={`${d.exampleSource} #${word.example.id}`}>Tatoeba #{word.example.id}</a>
+            {'original' in word.example
+              ? <p className={styles.ownSource}>{d.ownExample}</p>
+              : <a href={`https://tatoeba.org/${locale === 'vi' ? 'vi' : locale === 'ja' ? 'ja' : locale === 'es' ? 'es' : 'en'}/sentences/show/${word.example.id}`} target="_blank" rel="noopener noreferrer" className={styles.source} aria-label={`${d.exampleSource} #${word.example.id}`}>Tatoeba #{word.example.id}</a>}
           </figure>}
         </div>}
       </li>;

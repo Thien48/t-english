@@ -35,7 +35,9 @@ Use the narrowest level that can catch the current mistake, and keep command out
 | --- | --- | --- | --- |
 | 1: edit loop | After a relevant change | Target one Vitest file (`npm.cmd test -- <file>`); run `npm.cmd run typecheck` for TypeScript/API-shape changes | Pure server logic: a targeted unit test; database behavior needs the approved disposable runner |
 | 2: feature handoff | Before claiming feature criteria | Lint plus affected unit/browser scenarios; add build when routing, rendering, or bundling is affected | Affected unit/integration/security tests, including required negative cases |
-| 3: commit/merge | Final verification of the affected stack | `node harness/verify.mjs --frontend` | `node harness/verify.mjs --server-integration --allow-test-migrations` under an approved plan |
+| 3: commit/merge | Final verification of the affected stack | `npm.cmd run lint`, `npm.cmd run typecheck`, the full `npm.cmd test`, and the browser specs the change affects (`npx.cmd --no-install playwright test <specs>`; desktop, plus tablet/mobile for layout changes); add `npm.cmd run build` when routing, config or server code changed. Full `node harness/verify.mjs --frontend` only on request or for shared-code changes | `node harness/verify.mjs --server-integration --allow-test-migrations` under an approved plan |
+
+Affected browser specs are found by searching `FE/tests/e2e` for the changed feature's components, routes and copy, plus specs for existing pages that use the changed code. Shared code (`src/lib/api-client.ts`, `src/components/providers.tsx`, `src/i18n/messages.ts`, design tokens, the learning layout or navigation) affects every page, so a change there calls for the full `--frontend` suite. Evidence lists the specs that ran and states "full --frontend not run" when it did not (decided by the project owner on 2026-12-04 to keep commits fast).
 
 Level 3 does not authorize migrations, production services, live credentials, or unrelated-stack verification. Feature criteria and STRICT rules can require broader checks earlier.
 

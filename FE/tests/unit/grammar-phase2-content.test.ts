@@ -5,7 +5,7 @@ import { allGrammarPoints, grammarPoints, phase2GrammarPoints } from "@/features
 import { isReviewed, scramble, type Drill } from "@/features/grammar/model";
 import { checkDrill, expectedAnswer, normalizeAnswer } from "@/features/grammar/check";
 
-// GRAMMAR-002-AC1/AC2: the B1–B2 inventory, its drills and the COURSE-002 validator. Every drill is a draft until GRAMMAR-002-V3.
+// GRAMMAR-002-AC1/AC2: the B1–B2 inventory, its drills and the COURSE-002 validator. The owner reviewed every drill on 2026-12-04 (GRAMMAR-002-V3).
 const locales = ["en", "vi", "es"] as const;
 
 /** The tile indexes that spell `accepted[0]`, handling repeated words (each tile is used once). */
@@ -89,14 +89,14 @@ describe("phase 2 grammar content (GRAMMAR-002)", () => {
     expect(scramble(["a", "b", "c"])).not.toEqual(["a", "b", "c"]);
   });
 
-  it("stays unpublished until reviewed and still passes the course validator", () => {
+  it("is reviewed and published, and still passes the course validator", () => {
     for (const point of phase2GrammarPoints) {
-      expect(isReviewed(point), point.id).toBe(false);
-      for (const drill of point.drills) expect(drill.item.review, drill.item.id).toEqual({ status: "draft" });
+      expect(isReviewed(point), point.id).toBe(true);
+      for (const drill of point.drills) expect(drill.item.review, drill.item.id).toMatchObject({ status: "reviewed", reviewer: "Project owner", reviewedOn: "2026-12-04" });
     }
     const lessons = englishCourse.lessons.filter(lesson => phase2GrammarPoints.some(point => point.id === lesson.id));
     expect(lessons).toHaveLength(phase2GrammarPoints.length);
-    expect(lessons.every(lesson => !lesson.published)).toBe(true);
+    expect(lessons.every(lesson => lesson.published)).toBe(true);
     expect(validateCourse(englishCourse)).toEqual([]);
   });
 });

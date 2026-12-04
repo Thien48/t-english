@@ -70,7 +70,7 @@ it("checks all four drill types locally, explains answers and retries only the m
   expect(screen.getByText("Câu 1/3")).toBeVisible();
 });
 
-it("lists the B1–B2 points as drafts and checks a sentence-transformation drill locally (GRAMMAR-002)", async () => {
+it("lists the reviewed B1–B2 points and checks a sentence-transformation drill locally (GRAMMAR-002)", async () => {
   const user = userEvent.setup();
   renderGrammar();
   await user.click(screen.getByRole("radio", { name: "B1" }));
@@ -79,7 +79,7 @@ it("lists the B1–B2 points as drafts and checks a sentence-transformation dril
   expect(screen.getAllByRole("button", { name: /^Mở:/ })).toHaveLength(phase2GrammarPoints.filter(point => point.cefr === "B2").length);
   await user.click(screen.getByRole("button", { name: "Mở: Câu điều kiện hỗn hợp" }));
   expect(screen.getByRole("heading", { level: 1, name: "Câu điều kiện hỗn hợp" })).toHaveFocus();
-  expect(screen.getByText("Bản nháp: đang chờ giáo viên duyệt")).toBeVisible();
+  expect(screen.queryByText("Bản nháp: đang chờ giáo viên duyệt")).toBeNull();
   await user.click(screen.getByRole("button", { name: /Luyện tập · 10 bài tập/ }));
   const point = phase2GrammarPoints.find(entry => entry.id === "grammar.b2.mixed-conditionals")!;
   const next = () => user.click(screen.getByRole("button", { name: /^Tiếp|Xem kết quả/ }));

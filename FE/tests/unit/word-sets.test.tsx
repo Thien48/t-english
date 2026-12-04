@@ -126,6 +126,23 @@ it('marks words as learned, pages the list and switches to statistics (UI-014)',
   expect(screen.getByRole('tab', { name: 'Danh sách từ' })).toHaveFocus();
 });
 
+// VOCAB-014: a sentence written for this app shows its Vietnamese translation and a label instead of a Tatoeba link.
+it('labels own example sentences and links Tatoeba ones (VOCAB-014)', async () => {
+  const user = userEvent.setup();
+  await openFirstSet(user);
+  const own = firstSet.words.slice(0, 5).find(item => item.example && 'original' in item.example)!;
+  const tatoeba = firstSet.words.slice(0, 5).find(item => item.example && 'id' in item.example)!;
+  await user.click(screen.getByRole('button', { name: `Xem định nghĩa: ${own.word}` }));
+  const ownPanel = document.getElementById(screen.getByRole('button', { name: `Xem định nghĩa: ${own.word}` }).getAttribute('aria-controls')!)!;
+  expect(within(ownPanel).getByText('Câu ví dụ tự biên soạn')).toBeVisible();
+  expect(within(ownPanel).getByText(own.example!.vi!)).toBeVisible();
+  expect(within(ownPanel).queryByRole('link')).toBeNull();
+  await user.click(screen.getByRole('button', { name: `Xem định nghĩa: ${tatoeba.word}` }));
+  const tatoebaPanel = document.getElementById(screen.getByRole('button', { name: `Xem định nghĩa: ${tatoeba.word}` }).getAttribute('aria-controls')!)!;
+  expect(within(tatoebaPanel).getByRole('link', { name: /Nguồn câu ví dụ trên Tatoeba #\d+/ })).toBeVisible();
+  expect(within(tatoebaPanel).queryByText('Câu ví dụ tự biên soạn')).toBeNull();
+});
+
 // VOCAB-012: signed-in learners read and write learned words through the owner API, never the browser store.
 function stubLearnedApi(options: { failLoad?: boolean; failSave?: boolean } = {}) {
   const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'content-type': status >= 400 ? 'application/problem+json' : 'application/json' } });

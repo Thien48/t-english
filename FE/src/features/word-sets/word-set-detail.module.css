@@ -79,6 +79,7 @@
 .example blockquote { margin: 0; color: var(--text); font-size: calc(15px + var(--font-size-offset, 0px)); line-height: 1.55; }
 .example blockquote strong { color: var(--accent); }
 .exampleVi { color: var(--muted); }
+.ownSource { justify-self: start; color: var(--muted); font-size: calc(14px + var(--font-size-offset, 0px)); }
 .source { justify-self: start; display: inline-flex; align-items: center; min-height: 32px; color: var(--accent); font-size: calc(14px + var(--font-size-offset, 0px)); text-decoration: underline; text-underline-offset: 3px; }
 .icon { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-full); background: var(--surface); color: var(--accent); cursor: pointer; }
 .icon:hover:not(:disabled) { border-color: var(--accent); background: var(--soft); }

@@ -1,5 +1,20 @@
 # Session handoff
 
+## 2026-12-04 — VOCAB-014 completed after review; nothing committed
+
+- The user approved VOCAB-014 V2; the feature is `completed`. No feature is `in_progress`. Verification: per feature and at commit, run the affected checks (lint, typecheck, full unit run, affected e2e specs) instead of the full `--frontend` suite, unless the user asks for it.
+
+### Earlier: VOCAB-014 V1
+
+- Branch `main`, HEAD 9367a2c, nothing committed. VOCAB-014 is `blocked` on V2: the user reviews `FE/scripts/word-lists/example-replacements.txt` (1,815 original sentences with Vietnamese, format `level|word|reason|oldId|en|vi`), the 12 corrected definitions listed in the word-lists README, and a sample of kept Tatoeba examples.
+- To change a sentence: edit the list, then run `node scripts/apply-word-example-replacements.mjs` from FE/ (`--check` first). Rebuild order if level files are regenerated: build-word-sets → add-word-examples --source <dir> → apply-word-example-replacements.
+- Known limits: six words still have no example (résumé, café, entrée, ice cream, e-book, by-law), because the shape regex is ASCII-only and single-token. The form matcher still allows some false matches (ad/add style). There has been no full `--frontend` run since UI-017.
+
+## 2026-12-04 — GRAMMAR-002, SPEAKING-003 and TEST-001 completed after review
+
+- Branch `main`. The user approved GRAMMAR-002 (V2, V3), SPEAKING-003 (V2, V3, V4) and TEST-001 (V2, V3); all three are `completed`. GRAMMAR-002's B1–B2 drills are now reviewed and their lessons published (`grammarReviewB1B2` in grammar/model.ts). No feature is `in_progress`. Pending backlog that waited on these reviews (COURSE-001/003/004/005, LISTENING-010, READING-005, WRITING-003) can now be checked for readiness with `node harness/feature-context.mjs <ID>`.
+- Shared/production databases still need V21–V23 (see docs/migrations) and the lesson-document import for LISTENING-009, READING-004 and SPEAKING-003; both need authorization. Learners do not see the new speaking tasks until that import runs.
+
 ## 2026-12-04 — UI-016 and UI-017 completed and pushed; local database at V23
 
 - Branch `main`, everything committed and pushed (see `git log`): UI-016 flip flashcards and UI-017 header fit (both completed after the user's V2) and the TSL `memo` typo fix. No feature is `in_progress`.

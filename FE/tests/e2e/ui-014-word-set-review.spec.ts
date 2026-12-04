@@ -38,6 +38,10 @@ for (const theme of ["light", "dark"] as const) test(`UI-014 word-set capture ${
     await page.getByRole("button", { name: "Xem định nghĩa: youth" }).click();
     // VOCAB-013: the expanded row carries the Tatoeba example with its source link.
     await expect(page.getByRole("link", { name: /Nguồn câu ví dụ trên Tatoeba #\d+/ })).toBeVisible();
+    // VOCAB-014: a sentence written for this app is labelled instead of linked (one row is open at a time).
+    await page.getByRole("button", { name: "Xem định nghĩa: dad" }).click();
+    await expect(page.getByText("Câu ví dụ tự biên soạn")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Nguồn câu ví dụ trên Tatoeba #\d+/ })).toHaveCount(0);
     expect((await new AxeBuilder({ page }).include("#learning-main").withTags(["wcag2a", "wcag2aa"]).analyze()).violations, `example axe ${width}`).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `example overflow ${width}`).toBe(true);
     await page.getByRole("button", { name: "Xem định nghĩa: youth" }).scrollIntoViewIfNeeded();

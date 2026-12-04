@@ -25,7 +25,7 @@ clerk,23,someone who works at a counter
 lobby,24,the main area of a hotel just inside the entrance
 publish,25,to print and distribute
 résumé,26,a short written list of your education and work experience
-enclose,27,to surround fully
+enclose,27,to put something in an envelope with a letter; to surround fully
 applicant,28,"a person who submits papers in order to do something, e.g. job applicant"
 seminar,29,"a discussion session or class led by a teacher, or expert"
 technician,30,someone who is trained with special skills to do practical work
@@ -65,7 +65,7 @@ destination,63,the place you want to be at the end of a journey
 occupation,64,profession or job
 postpone,65,put off until a later time
 contradict,66,to say the opposite of
-umbrella,67,"something, like an organization, that covers a similar range of things"
+umbrella,67,a device that keeps rain off you; something that covers a group of similar things
 inference,68,the act of guessing something with given information
 cellphone,69,phone that connects to the system by radio so that you can use it anywhere
 compact,70,tightly packed in a small size
@@ -328,7 +328,7 @@ soup,326,"a liquid meal, usually hot"
 transit,327,on the move from one place to another
 wallet,328,"a small case that can fit in a pocket, used by men to hold money and credit cards"
 cashier,329,the person whose job it is to take the money you pay for goods or services
-casual,330,"uncertain, unplanned"
+casual,330,relaxed and informal; not planned
 drill,331,to bore a hole into something
 fountain,332,a man-made spray of water that shoots upwards
 juice,333,the natural liquid from a plant or fruit
@@ -423,7 +423,7 @@ mandatory,421,something that has to be done
 mechanical,422,to do with machines
 pharmacy,423,a store where medicines are prepared and sold
 promotional,424,to do with encouraging sales
-quarterly,425,every 4 months
+quarterly,425,every three months; four times a year
 residential,426,an area where people live
 scholarship,427,an amount of money given to an able student to help pay for their studies
 seeker,428,someone looking for something
@@ -434,7 +434,7 @@ accessible,432,"available, easy to reach"
 afterward,433,after an event or action
 apology,434,saying you are sorry for something
 assemble,435,to gather people together
-automatic,436,done without thinking
+automatic,436,working by itself without a person controlling it
 boardroom,437,a room where the board of directors of a company hold meetings
 carpenter,438,a person makes and mends things made of wood for a liviing
 caterer,439,the person who makes food and delivers it for a living
@@ -537,7 +537,7 @@ statue,535,"a work of art, usually a model of a person or animal, made from hard
 steadily,536,in a slow and even manner
 stockholder,537,someone who holds shares of stock in a corporation
 vacant,538,empty
-accessory,539,partner in crime
+accessory,539,"an extra item, such as a bag or belt, that goes with clothes or a device"
 assembly,540,when people are gathered together
 basket,541,a container made of pieces of wood
 certification,542,written proof that you did something or that something is good enough
@@ -1079,7 +1079,7 @@ rider,1077,someone who uses an animal or a bicycle or motorcycle for transport
 rubber,1078,the stretchy material that elastic bands are made of
 rug,1079,a small loose floor covering
 salespeople,1080,men and women whose job it is get people to buy things from their company
-sharply,1081,harshly
+sharply,1081,suddenly and by a large amount; harshly
 similarity,1082,the state of being almost the same
 someday,1083,At some unspecified time in the future
 spectator,1084,a person who watches something happening
@@ -1171,7 +1171,7 @@ relaxation,1169,the act of resting
 repetition,1170,to do something over and over again
 retreat,1171,to move back or withdraw from a place
 salon,1172,"a store where you can get a particular service, like getting your hair styled"
-satellite,1173,another branch of an office elsewhere
+satellite,1173,an object sent into space to travel around the earth; a smaller office connected to a main one
 scenery,1174,the view of natural surroundings
 serial,1175,"ongoing, happening more than once in a particular order"
 sew,1176,to use a needle and thread

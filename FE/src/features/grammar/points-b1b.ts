@@ -1,12 +1,12 @@
-import { grammarDraft, point, type GrammarPoint } from "./model";
+import { grammarReviewB1B2, point, type GrammarPoint } from "./model";
 
 // GRAMMAR-002: B1 points, part 2 (units 35–40). Original content; Core Inventory wording per harness/grammar-core-inventory-check.md.
-// Every drill is a draft until the owner reviews it (GRAMMAR-002-V3).
+// Reviewed by the project owner on 2026-12-04 (GRAMMAR-002-V3).
 const L = (en: string, vi: string, es: string) => ({ en, vi, es });
-const draft = (spec: Parameters<typeof point>[0]): GrammarPoint => point(spec, grammarDraft);
+const reviewed = (spec: Parameters<typeof point>[0]): GrammarPoint => point(spec, grammarReviewB1B2);
 
 export const b1bPoints: GrammarPoint[] = [
-  draft({
+  reviewed({
     id: "grammar.b1.simple-passive", unit: 35, cefr: "B1", coreInventory: { level: "B1", wording: "Simple passive" },
     title: L("The simple passive", "Câu bị động đơn", "La pasiva simple"),
     rule: L(
@@ -36,7 +36,7 @@ export const b1bPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“A famous architect designed the bridge.” → “The bridge ___ by a famous architect.”", accepted: ["was designed"], why: L("Past passive with by.", "Bị động quá khứ với by.", "Pasiva pasada con by.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b1.reported-speech", unit: 36, cefr: "B1", coreInventory: { level: "B1", wording: "Reported speech (range of tenses)" },
     title: L("Reported speech: statements and questions", "Câu tường thuật: câu kể và câu hỏi", "Estilo indirecto: afirmaciones y preguntas"),
     rule: L(
@@ -66,7 +66,7 @@ export const b1bPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“I'll send the file tomorrow,” said Tom. → Tom said he ___ send the file the next day.", accepted: ["would"], why: L("Will → would; tomorrow → the next day.", "Will → would; tomorrow → the next day.", "Will → would; tomorrow → the next day.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b1.modals-deduction", unit: 37, cefr: "B1", coreInventory: { level: "B1", wording: "Modals - must/can't deduction; Modals - might, may, will, probably" },
     title: L("Deduction: must, can't, might", "Suy đoán: must, can't, might", "Deducción: must, can't, might"),
     rule: L(
@@ -96,7 +96,7 @@ export const b1bPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“Perhaps they are stuck in traffic.” → “They ___ be stuck in traffic.”", accepted: ["might", "may", "could"], why: L("Possible: might, may or could.", "Có khả năng: might, may hoặc could.", "Posible: might, may o could.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b1.modals-past", unit: 38, cefr: "B1", coreInventory: { level: "B1", wording: "Modals - should have/might have/etc" },
     title: L("Should have, might have, could have", "Should have, might have, could have", "Should have, might have, could have"),
     rule: L(
@@ -126,7 +126,7 @@ export const b1bPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“I ate too much and now I feel ill. That was a mistake.” → “I shouldn't have ___ so much.”", accepted: ["eaten"], why: L("Participle of eat: eaten.", "Phân từ của eat: eaten.", "Participio de eat: eaten.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b1.obligation-modals", unit: 39, cefr: "B1", coreInventory: { level: "B1", wording: "Modals: must/have to; ought to; need to" },
     title: L("Must, have to, ought to, need to", "Must, have to, ought to, need to", "Must, have to, ought to, need to"),
     rule: L(
@@ -156,7 +156,7 @@ export const b1bPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“It's a good idea for you to see a doctor.” → “You ought ___ see a doctor.”", accepted: ["to"], why: L("Ought to + base verb.", "Ought to + động từ nguyên mẫu.", "Ought to + verbo base.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b1.question-tags", unit: 40, cefr: "B1", coreInventory: { level: "B1", wording: "Complex question tags" },
     title: L("Question tags", "Câu hỏi đuôi", "Question tags"),
     rule: L(

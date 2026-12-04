@@ -10748,7 +10748,7 @@
       "name": "Exam-format speaking tasks with timers and self-check",
       "description": "User-requested 2026-11-18. Mode: STANDARD. TOEIC Speaking questions 1-11 and IELTS Speaking Parts 1-3 with official preparation/response timings, local recording and replay, and a self-check rubric paraphrased from public criteria. No upload or automated scoring (SPEAKING-002 stays blocked). Plan: harness/english-path-plan.md.",
       "priority": "P1",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "SPEAKING-001",
         "COURSE-002",
@@ -10827,9 +10827,42 @@
           "scope": "FE/src/features/lesson-content.ts, FE/src/features/speaking/exam-speaking-session.tsx, FE/src/features/speaking/exam-speaking-tasks.ts, FE/src/features/speaking/exam-speaking.ts, FE/src/features/speaking/speaking-lab.module.css, FE/src/features/speaking/speaking-lab.tsx, FE/src/features/speaking/use-countdown.ts, FE/src/features/speaking/use-speaking-recorder.ts, FE/src/i18n/speaking-exam.ts, FE/src/server/content/document-schemas.ts, FE/src/server/content/lesson-documents.ts, FE/src/server/progress/lesson-activity-keys.json, FE/tests/e2e/speaking-exam.spec.ts, FE/tests/unit/exam-speaking-content.test.ts, FE/tests/unit/exam-speaking.test.tsx, FE/tests/unit/lesson-activity-keys.test.ts, harness/speaking-timings-check.md; sorted path/NUL/bytes/NUL SHA-256",
           "command": "npm.cmd test (94 files); npm.cmd run lint; npm.cmd run typecheck; node scripts/import-lessons.mjs --check; npx.cmd --no-install playwright test tests/e2e/speaking-exam.spec.ts tests/e2e/speaking.spec.ts tests/e2e/ipa-speaking-composition.spec.ts tests/e2e/guest.spec.ts tests/e2e/scroll-economy.spec.ts tests/e2e/perf-001-route-js.spec.ts tests/e2e/reading-exam-starter.spec.ts tests/e2e/listening-exam-starter.spec.ts (desktop/tablet/mobile)",
           "summary": "PASS unit 596/596 (94 files) incl. exam-speaking-content (36 original tasks: 12 A2 for Phase 1 and 24 B1-B2 for Phase 2; every task type present; prompts, original model answers and at least four phrases; validator clean incl. model answers that fit their response time; official timings pinned: TOEIC read aloud 45/45, picture 45/30, questions 3 s prep and 15/15/30, information 45 s reading then 3 s prep and 15/15/30, opinion 45/60, IELTS Part 2 60/120 and Parts 1 and 3 only practice guides; IELTS self-check uses the four public areas, TOEIC task-specific areas) and exam-speaking (controlled MediaRecorder and fake timers: explicit start, preparation countdown that opens the microphone only when it ends, auto-stop at the official limit with a time-is-up status, skip-preparation without a second take, practice mode without countdown or limit, denied microphone with alert and retry, moving to another question discards the take, leaving releases the microphone, reading countdown for information tasks, self-assessment note with no score, model answer and phrases on request); lint and typecheck clean; offline import check 143 documents valid (107 + 36). Browser 182 passed / 19 skipped across desktop/tablet/mobile: new journeys per task type in light and dark with a controlled microphone and clock, axe, no overflow and no write requests; guest practice; practice mode; microphone released on leaving; L text on a phone; plus existing speaking, guest, scroll-economy, route-JS, reading and listening specs. Timings were checked against ETS and IELTS pages on 2026-12-02 and recorded in harness/speaking-timings-check.md (read through search summaries; a reviewer should reopen the pages). NOT verified: real-device recording (V4 is manual), V2 captures not fully reviewed, V3 content review; nothing was imported into any database."
+        },
+        {
+          "requirement_id": "SPEAKING-003-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-04T15:32:22.785Z",
+          "revision": "9367a2c18f22154548e661648373390670c6eca7",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "Exam speaking task views; captures in docs/reviews/evidence/SPEAKING-003/2026-12-02.",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-04 the user approved V2 in one message (\"Duyệt: GRAMMAR-002 (V2, V3), SPEAKING-003 (V2, V3, V4) và TEST-001 (V2, V3).\").",
+          "summary": "PASS visual review approved by the project owner; issues found 0. Note: approval was given as a whole; the captures were not retaken after the 2026-12-02 .passage style fix."
+        },
+        {
+          "requirement_id": "SPEAKING-003-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-04T15:32:22.785Z",
+          "revision": "9367a2c18f22154548e661648373390670c6eca7",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "36 exam speaking tasks (FE/src/features/speaking/exam-speaking-tasks.ts), model answers, phrases, self-check wording and the timings in harness/speaking-timings-check.md.",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-04 the user approved the content, rubric wording and timing review in one message (\"Duyệt: GRAMMAR-002 (V2, V3), SPEAKING-003 (V2, V3, V4) và TEST-001 (V2, V3).\"); no issues were reported. Validator: the exam-speaking-content unit test (part of 659/659 on 2026-12-04) is clean.",
+          "summary": "PASS content approved by the project owner; item count 36; issues found 0 (none reported). Note: approval was given as a whole; the timing pages were read by the agent through search summaries and the record does not show that the reviewer reopened them."
+        },
+        {
+          "requirement_id": "SPEAKING-003-V4",
+          "outcome": "pass",
+          "checked_at": "2026-12-04T15:32:22.785Z",
+          "revision": "9367a2c18f22154548e661648373390670c6eca7",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "Recording on a real phone and a real desktop browser.",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-04 the user approved V4 in one message (\"Duyệt: GRAMMAR-002 (V2, V3), SPEAKING-003 (V2, V3, V4) và TEST-001 (V2, V3).\").",
+          "summary": "PASS manual check approved by the project owner. Limits: the devices and browsers used were not stated by the user, so they are not recorded here; the automated tests use a fake microphone."
         }
       ],
-      "blocked_reason": "Implemented and V1 passed (2026-12-02). Waiting for the user: V2 review of docs/reviews/evidence/SPEAKING-003/ (recapture after the 2026-12-02 .passage style fix), V3 content and timing-page review of the 36 tasks, and V4 manual recording check on one real phone and one real desktop browser. Set back to in_progress to finish after review.",
+      "blocked_reason": null,
       "existing_implementation": [
         {
           "path": "FE/src/features/speaking/speaking-lab.tsx",
@@ -10918,7 +10951,7 @@
       "name": "Unit checkpoints, timed sections and Phase 1 mock",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Local checkpoints every four units, timed section practice, a Phase 1 mock for the TOEIC 450 / IELTS 4.0-4.5 targets and a session error log. Results show correct counts and a readiness label only: no predicted TOEIC score or IELTS band, no IELTS-TOEIC conversion and no server-side results in this scope. Plan: harness/english-path-plan.md.",
       "priority": "P1",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "COURSE-002",
         "LISTENING-009",
@@ -10989,9 +11022,31 @@
           "scope": "FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/tests/test-banks.ts, FE/src/features/tests/test-logic.ts, FE/src/features/tests/tests-practice.module.css, FE/src/features/tests/tests-practice.tsx, FE/src/i18n/messages.ts, FE/src/i18n/tests.ts, FE/tests/e2e/tests-checkpoints.spec.ts, FE/tests/unit/guest-learning.test.tsx, FE/tests/unit/test-banks.test.ts, FE/tests/unit/test-logic.test.ts, FE/tests/unit/tests-ui.test.tsx; sorted path/NUL/bytes/NUL SHA-256",
           "command": "node harness/verify.mjs --frontend (npm.cmd run lint; npm.cmd run test; npm.cmd run typecheck; npm.cmd run build; npm.cmd run test:e2e on desktop/tablet/mobile)",
           "summary": "PASS lint; unit 658/658 (103 files) incl. test-logic (11: checkpoints after units 4/8/12/16/20/24 cover the four units before each; continue suggestion from 80% or up to three review units; per-part counts; readiness not yet <50%, approaching 50-74%, ready >=75% as documented editorial thresholds; short-mock section lengths; text warnings at half, quarter and last minute; pause only in practice mode; submit without confirmation and auto-submit at zero only in exam mode; error log adds wrong answers once and groups by item type or grammar point), test-banks (6: mixed grammar item types, TOEIC Listening Parts 2-4 and Reading Parts 5-7 forms, IELTS form completion and TFNG, varied attempts) and tests-ui (5: checkpoint journey with suggestion and error log, review links, practice vs exam timers, Listening then Reading with per-part results and Speaking/Writing self-assessment); typecheck and production build clean; browser 1132 passed / 326 skipped / 0 failed across desktop/tablet/mobile incl. tests-checkpoints (exam-mode Reading on a controlled clock with logged misses, practice pause and finish confirmation, L text on a phone with question, timer and actions in reach). Results show counts and a readiness label only: no predicted score, band or IELTS-TOEIC conversion. NOT verified here: V2 visual review and V3 user review of composition and readiness wording."
+        },
+        {
+          "requirement_id": "TEST-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-04T15:32:22.785Z",
+          "revision": "9367a2c18f22154548e661648373390670c6eca7",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "Tests page, checkpoint, mock and results views exercised by FE/tests/e2e/tests-checkpoints.spec.ts (375/768/1440 light/dark, L text on a phone).",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-04 the user approved V2 in one message (\"Duyệt: GRAMMAR-002 (V2, V3), SPEAKING-003 (V2, V3, V4) và TEST-001 (V2, V3).\").",
+          "summary": "PASS visual review approved by the project owner; issues found 0. Note: approval was given as a whole, not as a recorded per-capture walkthrough."
+        },
+        {
+          "requirement_id": "TEST-001-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-04T15:32:22.785Z",
+          "revision": "9367a2c18f22154548e661648373390670c6eca7",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "Checkpoint and mock composition (FE/src/features/tests) and the readiness wording.",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-04 the user approved the composition and readiness wording in one message (\"Duyệt: GRAMMAR-002 (V2, V3), SPEAKING-003 (V2, V3, V4) và TEST-001 (V2, V3).\"); no issues were reported.",
+          "summary": "PASS approved by the project owner; issues found 0. Results show counts and a readiness label only: no predicted score, band or exam conversion."
         }
       ],
-      "blocked_reason": "Implemented and V1 passed (2026-12-04). Waiting for the user: V2 review of screenshots at 375/768/1440, light/dark, S/M/L text, keyboard and reduced motion, and V3 review of checkpoint/mock composition against the official formats and of the readiness wording. Set back to in_progress to finish after review.",
+      "blocked_reason": null,
       "existing_implementation": []
     },
     {
@@ -11062,7 +11117,7 @@
       "name": "Grammar B1-B2",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Phase 2 grammar for both tracks: B1-B2 points checked against the Core Inventory, with TOEIC Part 5/6-style items and sentence transformation for IELTS writing. Plan: harness/english-path-plan.md.",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "GRAMMAR-001"
       ],
@@ -11124,9 +11179,33 @@
           "scope": "FE/src/features/grammar/grammar-practice.tsx, FE/src/features/grammar/model.ts, FE/src/features/grammar/points-b1.ts, FE/src/features/grammar/points-b1a.ts, FE/src/features/grammar/points-b1b.ts, FE/src/features/grammar/points-b2.ts, FE/src/features/grammar/points-b2a.ts, FE/src/features/grammar/points-b2b.ts, FE/src/features/grammar/points.ts, FE/src/i18n/grammar.ts, FE/tests/e2e/grammar.spec.ts, FE/tests/unit/grammar-content.test.ts, FE/tests/unit/grammar-phase2-content.test.ts, FE/tests/unit/grammar-ui.test.tsx, harness/grammar-core-inventory-check-b1-b2.md; sorted path/NUL/bytes/NUL SHA-256",
           "command": "npm.cmd test (95 files); npm.cmd run lint; npm.cmd run typecheck; npx.cmd --no-install playwright test tests/e2e/grammar.spec.ts tests/e2e/perf-001-route-js.spec.ts tests/e2e/guest.spec.ts tests/e2e/scroll-economy.spec.ts tests/e2e/toeic-path.spec.ts (desktop/tablet/mobile)",
           "summary": "PASS unit 604/604 (95 files) incl. grammar-phase2-content (24 B1-B2 points in units 29-52 after the A1-A2 points; Core Inventory level and wording recorded, editorial points pinned; EN/VI/ES title, rule, examples, learner-error notes and per-drill explanations; 240 drills, ten per point mixing choice, gap, reorder, error correction and sentence transformation with at least two TOEIC Part 5/6-style items and three transformations per point; well-formed drills; every answer key accepted by the local checker and a wrong answer rejected; all drafts, lessons unpublished; COURSE-002 validator clean for the whole English course), the unchanged GRAMMAR-001 content test, and grammar-ui (B1/B2 filters, draft badge, rewrite-the-sentence drill checked locally). Browser: grammar spec 19 passed / 14 skipped across desktop/tablet/mobile incl. a guest finishing a B2 point with all five drill types in light and dark with axe and no overflow, and large text on a phone; route-JS budget, guest, scroll-economy and TOEIC path specs 83 passed. The Core Inventory level check is in harness/grammar-core-inventory-check-b1-b2.md. NOT verified: V2 captures, V3 item-by-item review; no production deployment."
+        },
+        {
+          "requirement_id": "GRAMMAR-002-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-04T15:32:22.785Z",
+          "revision": "9367a2c18f22154548e661648373390670c6eca7",
+          "working_tree": "dirty",
+          "diff_fingerprint": "4ac5d4579f2723f0afbd085d1b841f33df421f552f9835a6b9d7f662adbf09d5",
+          "cwd": ".",
+          "scope": "Grammar library, B1/B2 filters, rule page and the five drill types (guest and signed-in) as exercised by FE/tests/e2e/grammar.spec.ts at desktop/tablet/mobile, light/dark, and L text on a phone. Fingerprint: FE/src/features/grammar/model.ts, FE/src/features/grammar/points-b1a.ts, FE/src/features/grammar/points-b1b.ts, FE/src/features/grammar/points-b2a.ts, FE/src/features/grammar/points-b2b.ts, FE/src/features/grammar/points.ts, FE/tests/e2e/grammar.spec.ts, FE/tests/unit/grammar-phase2-content.test.ts, FE/tests/unit/grammar-ui.test.tsx; sorted path/NUL/bytes/NUL SHA-256.",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-04 the user approved V2 in one message (\"Duyệt: GRAMMAR-002 (V2, V3), SPEAKING-003 (V2, V3, V4) và TEST-001 (V2, V3).\"). Re-checked after the approval: grammar, tests-checkpoints and guest e2e 32 passed / 28 skipped (light/dark axe, no overflow, five drill types on a B2 point, B1 deep link with L text on a phone).",
+          "summary": "PASS visual review approved by the project owner; issues found 0. Note: approval was given as a whole; no dedicated S/M/L x 375/768/1440 capture set was taken for B1-B2, the review relied on the app and the spec's journeys."
+        },
+        {
+          "requirement_id": "GRAMMAR-002-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-04T15:32:22.785Z",
+          "revision": "9367a2c18f22154548e661648373390670c6eca7",
+          "working_tree": "dirty",
+          "diff_fingerprint": "4ac5d4579f2723f0afbd085d1b841f33df421f552f9835a6b9d7f662adbf09d5",
+          "cwd": ".",
+          "scope": "FE/src/features/grammar/points-b1a/b1b/b2a/b2b.ts: 24 B1-B2 points, 240 drills; harness/grammar-core-inventory-check-b1-b2.md. Fingerprint: FE/src/features/grammar/model.ts, FE/src/features/grammar/points-b1a.ts, FE/src/features/grammar/points-b1b.ts, FE/src/features/grammar/points-b2a.ts, FE/src/features/grammar/points-b2b.ts, FE/src/features/grammar/points.ts, FE/tests/e2e/grammar.spec.ts, FE/tests/unit/grammar-phase2-content.test.ts, FE/tests/unit/grammar-ui.test.tsx; sorted path/NUL/bytes/NUL SHA-256.",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-04 the user approved the content review in one message (\"Duyệt: GRAMMAR-002 (V2, V3), SPEAKING-003 (V2, V3, V4) và TEST-001 (V2, V3).\"); no item-level issues were reported. The drills now carry review {status: reviewed, reviewer: Project owner, reviewedOn: 2026-12-04} (grammarReviewB1B2) and their lessons are published. Validator output: validateCourse(englishCourse) returns [] (grammar-phase2-content test). Unit 659/659, lint and typecheck clean after the change.",
+          "summary": "PASS content approved by the project owner; item count 240; issues found 0 (none reported). Note: approval was given as a whole, not as a recorded per-item walkthrough; the VI/ES explanations were authored by the agent."
         }
       ],
-      "blocked_reason": "Implemented and V1 passed (2026-12-02); rule text and extra-practice changes made after. Waiting for the user: V2 captures and V3 item-by-item review of the 240 B1-B2 drills and harness/grammar-core-inventory-check-b1-b2.md. Set back to in_progress to finish after review.",
+      "blocked_reason": null,
       "existing_implementation": []
     },
     {
@@ -12313,6 +12392,88 @@
         }
       ],
       "blocked_reason": "Waiting for the user to sample examples per level (VOCAB-013-V2); paused on 2026-11-25 so JPN-008 can be in progress."
+    },
+    {
+      "id": "VOCAB-014",
+      "name": "Word-set examples match the defined sense",
+      "description": "User-requested 2026-12-04 while sampling VOCAB-013 examples: the A1 'it' row (definition 'a thing that has been previously mentioned') showed the Tatoeba sentence 'It would take forever for me to explain everything.', where 'it' is a dummy subject. add-word-examples.mjs matches the word form only, not the sense. Mode: STANDARD (static content + presentation; no API, schema or auth). Review every one of the 5,016 A1-C2 and TOEIC examples against the word's definition; keep a Tatoeba sentence that uses the defined sense, otherwise replace it with an original example (with a Vietnamese translation) that uses that sense, marked as written for this project and awaiting review. Builds on VOCAB-013 without depending on its status.",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-014-AC1",
+          "description": "Every example in a1/a2/b1/b2/c1/c2/toeic.json uses the word in the sense given by its definition (one agent pass over all 5,016 rows; replacements listed in a committed review file with word, old sentence and reason)."
+        },
+        {
+          "id": "VOCAB-014-AC2",
+          "description": "Replacement examples are original, 4-16 words, contain the word as a whole token (exact form or regular inflection), carry a natural Vietnamese translation, and are marked {original: true} with no Tatoeba id; the add-word-examples.mjs run keeps them (it no longer overwrites a reviewed replacement)."
+        },
+        {
+          "id": "VOCAB-014-AC3",
+          "description": "The expanded word row shows no Tatoeba link for an original example and labels it as written for this project in all locales; LICENSE.md and the word-lists README describe the replacements; layout, axe and existing word-set behaviour unchanged."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-014-V1",
+          "description": "Data check (every example contains its word; originals have vi and no id), word-sets unit tests, word-set browser specs incl. ui-014 capture spec, lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-014-AC1",
+            "VOCAB-014-AC2",
+            "VOCAB-014-AC3"
+          ]
+        },
+        {
+          "id": "VOCAB-014-V2",
+          "description": "User review of the replacement list and a sample of kept examples per level.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "VOCAB-014-AC1",
+            "VOCAB-014-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "VOCAB-014-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-04T23:11:41+07:00",
+          "revision": "9367a2c18f22154548e661648373390670c6eca7",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d6c7c67c06b28b1177e5f6defff3cb2287301240afc9def78d933edb49c037a5",
+          "cwd": ".",
+          "scope": "FE/scripts/add-word-examples.mjs, FE/scripts/apply-word-example-replacements.mjs, FE/scripts/word-examples-lib.mjs, FE/scripts/word-lists/README.md, FE/scripts/word-lists/example-replacements.txt, FE/scripts/word-lists/source/nawl.csv, FE/scripts/word-lists/source/ngsl.csv, FE/scripts/word-lists/source/tsl.csv, FE/src/features/word-sets/data-types.ts, FE/src/features/word-sets/data/LICENSE.md, FE/src/features/word-sets/data/a1.json, FE/src/features/word-sets/data/a2.json, FE/src/features/word-sets/data/b1.json, FE/src/features/word-sets/data/b2.json, FE/src/features/word-sets/data/c1.json, FE/src/features/word-sets/data/c2.json, FE/src/features/word-sets/data/toeic.json, FE/src/features/word-sets/data/tracks.json, FE/src/features/word-sets/word-set-detail.module.css, FE/src/features/word-sets/word-set-detail.tsx, FE/src/i18n/word-sets.ts, FE/tests/e2e/ui-014-word-set-review.spec.ts, FE/tests/unit/word-example-replacements.test.ts, FE/tests/unit/word-sets.test.tsx; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "cd FE; node scripts/apply-word-example-replacements.mjs --check; node scripts/build-word-sets.mjs --check; node scripts/build-track-word-sets.mjs --check; npm.cmd test -- tests/unit/word-sets.test.tsx tests/unit/word-examples-lib.test.ts tests/unit/word-example-replacements.test.ts tests/unit/track-word-sets.test.tsx; npm.cmd run lint; npm.cmd run typecheck; npx.cmd --no-install playwright test tests/e2e/word-sets.spec.ts tests/e2e/ui-014-word-set-review.spec.ts tests/e2e/vocab-012-word-set-learned.spec.ts tests/e2e/toeic-path.spec.ts tests/e2e/ui-011-ux-followups.spec.ts tests/e2e/unit-words.spec.ts --project=desktop; npx.cmd --no-install playwright test tests/e2e/ui-014-word-set-review.spec.ts --project=mobile",
+          "summary": "PASS. Agent review of all 5,016 A1-C2/TOEIC examples against their definitions; example-replacements.txt lists 1,815 replacements (A1 231/500, A2 325/700, B1 406/800, B2 230/809, C1 147/480, C2 159/477, TOEIC 317/1250; reasons S other sense/idiom, V wrong Vietnamese, T unsuitable) with the old Tatoeba id. apply --check: every line passes lineProblems (shape 4-16 words, contains the word form, not blocklisted, Vietnamese present), matches the level file and no set repeats a sentence. 12 definitions corrected in the source CSVs (a1 he, a2 software, c1 artificial, distribution #NAME?, toeic enclose, accessory, casual, quarterly, automatic, satellite, umbrella, sharply); build-word-sets and build-track-word-sets --check clean. add-word-examples.mjs keeps original examples. Unit 25/25 in 4 files incl. word-example-replacements (lineProblems cases; every list line equals the level file {en, vi, original:true}; only listed words are original; Tatoeba examples keep integer ids) and word-sets (own example shows Vietnamese and the 'Câu ví dụ tự biên soạn' label with no link; a Tatoeba example keeps its link). Lint and typecheck clean. Browser desktop 31 passed / 1 skipped incl. ui-014 (light/dark: Tatoeba link for youth, own-example label and no link for dad, axe clean, no overflow); ui-014 mobile skipped by the spec's project filter. Coverage after: A1 500/499 vi, A2 700/700, B1 800/800, B2 809/609, C1 480/226, C2 477/260, TOEIC 1244/712. NOT verified here: V2 user review of the replacement sentences, translations and definitions; full --frontend run; tablet/mobile capture of the new label."
+        },
+        {
+          "requirement_id": "VOCAB-014-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-04T23:43:00+07:00",
+          "revision": "9367a2c18f22154548e661648373390670c6eca7",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d6c7c67c06b28b1177e5f6defff3cb2287301240afc9def78d933edb49c037a5",
+          "cwd": ".",
+          "scope": "FE/scripts/word-lists/example-replacements.txt (1,815 original example sentences with Vietnamese), the 12 corrected definitions in the source CSVs and level files, and the kept Tatoeba examples; same file set as VOCAB-014-V1",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-04 the user approved the replacements in one message (\"Duyệt\"), after the agent reported per-level counts, the corrected definitions and the list location; no issues were reported.",
+          "summary": "PASS approved by the project owner; issues found 0. Original sentences stay marked {original: true} and labelled as written for this app."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/scripts/add-word-examples.mjs",
+          "observation": "Picks one Tatoeba sentence per word by form (exact or inflection), ranked by Vietnamese link and length; no sense check."
+        },
+        {
+          "path": "FE/src/features/word-sets/word-set-detail.tsx",
+          "observation": "Expanded row always renders a Tatoeba link from example.id."
+        }
+      ]
     },
     {
       "id": "JPN-008",

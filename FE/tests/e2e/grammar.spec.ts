@@ -91,7 +91,7 @@ test("signed-in learner reaches grammar from the sidebar and keeps it working at
   if (info.project.name === "mobile") await page.screenshot({ path: info.outputPath("grammar-drill-large-text-mobile.png") });
 });
 
-// GRAMMAR-002: B1–B2 points are drafts; every drill type, including sentence transformation, works for a guest.
+// GRAMMAR-002: B1–B2 points are reviewed (no draft badge); every drill type, including sentence transformation, works for a guest.
 for (const theme of ["light", "dark"] as const) {
   test(`guest finishes a B2 point with all five drill types (${theme})`, async ({ page }) => {
     await vi(page, theme);
@@ -100,7 +100,8 @@ for (const theme of ["light", "dark"] as const) {
     await page.getByRole("radio", { name: "B2" }).check({ force: true });
     await expect(page.getByRole("button", { name: /^Mở:/ })).toHaveCount(phase2GrammarPoints.filter(entry => entry.cefr === "B2").length);
     await page.getByRole("button", { name: "Mở: Câu điều kiện hỗn hợp" }).click();
-    await expect(page.getByText("Bản nháp: đang chờ giáo viên duyệt")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Câu điều kiện hỗn hợp" })).toBeVisible();
+    await expect(page.getByText("Bản nháp: đang chờ giáo viên duyệt")).toHaveCount(0);
     expect(await noOverflow(page)).toBe(true);
     expect((await axe(page, "main")).violations).toEqual([]);
     await page.getByRole("button", { name: /Luyện tập · 10 bài tập/ }).click();

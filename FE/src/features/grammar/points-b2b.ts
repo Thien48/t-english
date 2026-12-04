@@ -1,13 +1,13 @@
-import { grammarDraft, point, type GrammarPoint } from "./model";
+import { grammarReviewB1B2, point, type GrammarPoint } from "./model";
 
 // GRAMMAR-002: B2 points, part 2 (units 47–52). Original content; Core Inventory wording per harness/grammar-core-inventory-check.md.
 // Units 49, 51 and 52 are editorial: the Core Inventory does not list them as separate items (they serve TOEIC Part 5/6 and IELTS writing).
-// Every drill is a draft until the owner reviews it (GRAMMAR-002-V3).
+// Reviewed by the project owner on 2026-12-04 (GRAMMAR-002-V3).
 const L = (en: string, vi: string, es: string) => ({ en, vi, es });
-const draft = (spec: Parameters<typeof point>[0]): GrammarPoint => point(spec, grammarDraft);
+const reviewed = (spec: Parameters<typeof point>[0]): GrammarPoint => point(spec, grammarReviewB1B2);
 
 export const b2bPoints: GrammarPoint[] = [
-  draft({
+  reviewed({
     id: "grammar.b2.modals-past-speculation", unit: 47, cefr: "B2", coreInventory: { level: "B2", wording: "Modals - can't have, needn't have; Modals of deduction and speculation" },
     title: L("Speculating about the past: must have, can't have, needn't have", "Suy đoán về quá khứ: must have, can't have, needn't have", "Especular sobre el pasado: must have, can't have, needn't have"),
     rule: L(
@@ -37,7 +37,7 @@ export const b2bPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“It's impossible that they got my message.” → “They ___ have got my message.”", accepted: ["can't", "cannot"], why: L("Sure it did not: can't have.", "Chắc chắn không: can't have.", "Seguro de que no: can't have.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b2.reporting-verbs", unit: 48, cefr: "B2", coreInventory: { level: "B2", wording: "Reported speech (range of tenses; reporting verbs extend the B1 item)" },
     title: L("Reporting verbs", "Động từ tường thuật", "Verbos de estilo indirecto"),
     rule: L(
@@ -67,7 +67,7 @@ export const b2bPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“Don't touch the wire!” the teacher said. → The teacher warned us ___ touch the wire.", accepted: ["not to"], why: L("Warn + person + not to.", "Warn + người + not to.", "Warn + persona + not to.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b2.gerund-infinitive", unit: 49, cefr: "B2", coreInventory: { level: "B2", wording: "Editorial: extends the A2 items “Gerunds” and “Verb + ing/infinitive”; not a separate B2 item in the Core Inventory" },
     title: L("Gerund or infinitive", "Danh động từ hay động từ nguyên mẫu có to", "Gerundio o infinitivo"),
     rule: L(
@@ -97,7 +97,7 @@ export const b2bPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“She said she would help us.” → “She promised ___ us.”", accepted: ["to help"], why: L("Promise + to.", "Promise + to.", "Promise + to.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b2.cohesion-linkers", unit: 50, cefr: "B2", coreInventory: { level: "B2", wording: "Connecting words expressing cause and effect, contrast etc." },
     title: L("Linking ideas: contrast, cause and result", "Nối ý: tương phản, nguyên nhân và kết quả", "Conectar ideas: contraste, causa y resultado"),
     rule: L(
@@ -127,7 +127,7 @@ export const b2bPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“Tom is quiet, but his sister is very talkative.” → “Tom is quiet, ___ his sister is very talkative.”", accepted: ["whereas", "while"], why: L("Two different things: whereas.", "Hai điều khác nhau: whereas.", "Dos cosas distintas: whereas.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b2.participle-clauses", unit: 51, cefr: "B2", coreInventory: { level: "B2", wording: "Editorial: not listed in the Core Inventory (it appears in TOEIC and IELTS texts at B2)" },
     title: L("Participle clauses", "Mệnh đề phân từ", "Oraciones de participio"),
     rule: L(
@@ -157,7 +157,7 @@ export const b2bPoints: GrammarPoint[] = [
       { mode: "transform", prompt: "“Because it was built in 1900, the hotel looks old.” → “___ in 1900, the hotel looks old.”", accepted: ["Built"], why: L("Passive meaning: built.", "Nghĩa bị động: built.", "Sentido pasivo: built.") },
     ],
   }),
-  draft({
+  reviewed({
     id: "grammar.b2.nominalisation", unit: 52, cefr: "B2", coreInventory: { level: "B2", wording: "Editorial: not listed in the Core Inventory (a formal-writing skill for IELTS Task 1 and 2)" },
     title: L("Nominalisation for formal writing", "Danh từ hóa trong văn viết trang trọng", "Nominalización para la escritura formal"),
     rule: L(
