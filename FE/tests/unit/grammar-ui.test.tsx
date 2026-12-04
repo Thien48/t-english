@@ -1,16 +1,16 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { GrammarPractice } from "@/features/grammar/grammar-practice";
-import { grammarPoints } from "@/features/grammar/points";
+import { allGrammarPoints as grammarPoints, phase2GrammarPoints } from "@/features/grammar/points";
 
 const renderGrammar = () => render(<LocaleProvider><GrammarPractice /></LocaleProvider>);
 
 it("lists every point, filters by level and search, and opens a rule page", async () => {
   const user = userEvent.setup();
   renderGrammar();
-  expect(screen.getByRole("heading", { level: 1, name: "Ngữ pháp A1–A2" })).toBeVisible();
+  expect(screen.getByRole("heading", { level: 1, name: "Ngữ pháp A1–B2" })).toBeVisible();
   expect(screen.getAllByRole("button", { name: /^Mở:/ })).toHaveLength(grammarPoints.length);
   await user.click(screen.getByRole("radio", { name: "A2" }));
   expect(screen.getAllByRole("button", { name: /^Mở:/ })).toHaveLength(grammarPoints.filter(point => point.cefr === "A2").length);
@@ -42,8 +42,8 @@ it("checks all four drill types locally, explains answers and retries only the m
   await user.click(screen.getByRole("radio", { name: "am" }));
   await check();
   const feedback = screen.getByRole("heading", { name: "Chưa đúng" }).closest("section")!;
-  expect(within(feedback).getByText("is")).toBeVisible();
-  expect(within(feedback).getByText("My brother = he nên dùng is.")).toBeVisible();
+  expect(within(feedback).getAllByText("is").length).toBeGreaterThan(0);
+  expect(feedback).toHaveTextContent("My brother = he nên dùng is.");
   await next();
   // 2–3 choice, answered correctly.
   await user.click(screen.getByRole("radio", { name: "Are" })); await check();
@@ -68,4 +68,46 @@ it("checks all four drill types locally, explains answers and retries only the m
   expect(screen.getByRole("heading", { name: "Kết quả: Đúng 5/8 câu" })).toHaveFocus();
   await user.click(screen.getByRole("button", { name: "Làm lại các câu sai" }));
   expect(screen.getByText("Câu 1/3")).toBeVisible();
+});
+
+it("lists the B1–B2 points as drafts and checks a sentence-transformation drill locally (GRAMMAR-002)", async () => {
+  const user = userEvent.setup();
+  renderGrammar();
+  await user.click(screen.getByRole("radio", { name: "B1" }));
+  expect(screen.getAllByRole("button", { name: /^Mở:/ })).toHaveLength(phase2GrammarPoints.filter(point => point.cefr === "B1").length);
+  await user.click(screen.getByRole("radio", { name: "B2" }));
+  expect(screen.getAllByRole("button", { name: /^Mở:/ })).toHaveLength(phase2GrammarPoints.filter(point => point.cefr === "B2").length);
+  await user.click(screen.getByRole("button", { name: "Mở: Câu điều kiện hỗn hợp" }));
+  expect(screen.getByRole("heading", { level: 1, name: "Câu điều kiện hỗn hợp" })).toHaveFocus();
+  expect(screen.getByText("Bản nháp: đang chờ giáo viên duyệt")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: /Luyện tập · 10 bài tập/ }));
+  const point = phase2GrammarPoints.find(entry => entry.id === "grammar.b2.mixed-conditionals")!;
+  const next = () => user.click(screen.getByRole("button", { name: /^Tiếp|Xem kết quả/ }));
+  // Walk to the first transformation drill by answering the earlier ones correctly.
+  const first = point.drills.findIndex(drill => drill.mode === "transform");
+  for (const drill of point.drills.slice(0, first)) {
+    const body = drill.item.body;
+    if (body.kind === "choice") await user.click(screen.getAllByRole("radio")[body.answer]);
+    else if (body.kind === "gap") await user.type(screen.getByRole("textbox"), body.accepted[0]);
+    else if (body.kind === "order") for (const word of body.accepted[0]) { const used = new Set<HTMLElement>(); const tile = screen.getAllByRole("button", { name: `Thêm “${word}”` }).find(button => !used.has(button) && !(button as HTMLButtonElement).disabled); if (tile) await user.click(tile); }
+    await user.click(screen.getByRole("button", { name: "Kiểm tra" })); await next();
+  }
+  expect(screen.getByRole("heading", { name: "Viết lại câu" })).toBeVisible();
+  expect(screen.getByText("Hoàn thành câu thứ hai sao cho nghĩa giống câu thứ nhất.")).toBeVisible();
+  await user.type(screen.getByRole("textbox"), "had studied");
+  await user.click(screen.getByRole("button", { name: "Kiểm tra" }));
+  expect(screen.getByRole("heading", { name: "Chính xác" })).toBeVisible();
+});
+
+// Drill explanations in Vietnamese carry glossary terms in bold (batch marking of the explanations).
+import { allGrammarPoints } from "@/features/grammar/points";
+import { viGrammarTerms } from "@/features/grammar/glossary";
+describe("Vietnamese explanation glossary", () => {
+  it("matches a grammar term in most drill explanations and never lists a term twice", () => {
+    const whys = allGrammarPoints.flatMap(point => point.drills.map(drill => drill.item.explanation.vi));
+    const hit = whys.filter(text => viGrammarTerms.some(term => text.toLowerCase().includes(term))).length;
+    expect(whys.length).toBeGreaterThan(400);
+    expect(hit / whys.length).toBeGreaterThan(0.6);
+    expect(new Set(viGrammarTerms).size).toBe(viGrammarTerms.length);
+  });
 });

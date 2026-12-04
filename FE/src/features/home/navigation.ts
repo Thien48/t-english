@@ -1,4 +1,4 @@
-import { ArrowLeftRight, BookA, BookOpen, BookText, GraduationCap, ListChecks, Headphones, Languages, Layers, Mic2, Music2, PenLine, Radio, Route, ScrollText, SpellCheck, WholeWord } from "lucide-react";
+import { ArrowLeftRight, BookA, ClipboardCheck, BookOpen, BookText, GraduationCap, ListChecks, Headphones, Languages, Layers, Mic2, Music2, PenLine, Radio, Route, ScrollText, SpellCheck, WholeWord } from "lucide-react";
 
 // Labels and descriptions live in src/i18n/messages.ts. available:false sections are hidden from navigation.
 export const learningSections = [
@@ -6,6 +6,7 @@ export const learningSections = [
   { slug: "toeic-path", labelKey: "learningToeicPathLabel", descriptionKey: "learningToeicPathDescription", icon: Route, available: true },
   { slug: "listening", labelKey: "learningListeningLabel", descriptionKey: "learningListeningDescription", icon: Headphones, available: true },
   { slug: "reading", labelKey: "learningReadingLabel", descriptionKey: "learningReadingDescription", icon: BookOpen, available: true },
+  { slug: "tests", labelKey: "learningTestsLabel", descriptionKey: "learningTestsDescription", icon: ClipboardCheck, available: true },
   { slug: "grammar", labelKey: "learningGrammarLabel", descriptionKey: "learningGrammarDescription", icon: SpellCheck, available: true },
   { slug: "writing", labelKey: "learningWritingLabel", descriptionKey: "learningWritingDescription", icon: PenLine, available: true },
   { slug: "songs", labelKey: "learningSongsLabel", descriptionKey: "learningSongsDescription", icon: Music2, available: false },
@@ -33,7 +34,7 @@ export const isJapaneseSection = (slug: string) => slug === "japanese" || slug.s
  */
 const group = (slugs: readonly string[]) => slugs.flatMap(slug => availableSections.filter(item => item.slug === slug));
 export const featureGroups = [
-  { titleKey: "learningPathGroup", items: group(["toeic-path"]) },
+  { titleKey: "learningPathGroup", items: group(["toeic-path", "tests"]) },
   { titleKey: "learningSkills", items: group(["grammar", "listening", "reading", "writing", "speaking", "ipa"]) },
   { titleKey: "learningVocabularyGroup", items: group(["unit-words", "word-sets", "vocabulary"]) },
   { titleKey: "learningTools", items: group(["teleprompter", "japanese", "japanese-vocabulary", "japanese-grammar", "japanese-practice", "japanese-translate"]) },

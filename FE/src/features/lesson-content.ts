@@ -70,7 +70,7 @@ export function useLessonContent(section: Section) {
 }
 
 export function lessonFromRow<T>(row: LessonRow): T {
-  const candidate = row.section === "speaking" ? row.body.topic : row.section === "listening" && "set" in row.body ? row.body.set : row.body.lesson;
+  const candidate = row.section === "speaking" ? (row.body.topic ?? row.body.task) : (row.section === "listening" || row.section === "reading") && "set" in row.body ? row.body.set : row.body.lesson;
   if (!candidate || typeof candidate !== "object") throw new Error("Lesson content is invalid");
   if (row.section === "listening" && "lesson" in row.body) {
     return { ...(candidate as Record<string, unknown>), gapExercises: row.body.gaps ?? [], dictationSentences: row.body.dictation ?? [] } as T;
@@ -91,3 +91,12 @@ export function lessonExtras<T>(row: LessonRow, name: string): T {
   return (Array.isArray(value) ? value : []) as T;
 }
 
+
+/**
+ * Text for one locale from lesson content. `combine` keeps a string as-is when every locale has the same text, so a
+ * localized field such as an explanation can arrive either as `{ en, vi, es }` or as one shared string.
+ */
+export function localizedText(value: string | Partial<Record<LearningContentLocale, string>> | undefined, locale: LearningContentLocale): string {
+  if (typeof value === "string") return value;
+  return value?.[locale] ?? value?.en ?? "";
+}

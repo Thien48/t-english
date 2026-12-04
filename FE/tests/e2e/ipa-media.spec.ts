@@ -12,12 +12,15 @@ test("practice popup leaves cards compact and releases recording on close", asyn
   });
   await page.goto("/home/ipa");
   const card = page.locator("#ipa-monophthongs-0");
+  // boundingBox() returns null while the card is not rendered, so wait for it before each measurement.
+  await expect(card).toBeVisible();
   const before = await card.boundingBox();
   const trigger = card.getByRole("button", { name: "Luyện tập", exact: true });
   await trigger.click();
   const popup = page.getByRole("dialog", { name: "Luyện tập âm /iː/" });
   await expect(popup.getByRole("button", { name: "Đóng luyện tập" })).toBeFocused();
   await expect(card.locator(".ipa-recorder")).toHaveCount(0);
+  await expect(card).toBeVisible();
   expect((await card.boundingBox())!.height).toBeLessThanOrEqual(before!.height + 2);
   expect(await page.evaluate(() => (window as typeof window & { __practice: { requests: number } }).__practice.requests)).toBe(0);
   expect((await new AxeBuilder({ page }).include("dialog").analyze()).violations).toEqual([]);

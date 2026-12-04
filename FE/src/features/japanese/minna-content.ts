@@ -12,7 +12,7 @@ export type Adjective = { lesson: number; kana: string; kanji: string; meaning: 
 export type Noun = { lesson: number; kana: string; kanji: string; meaning: string };
 export type Adverb = { lesson: number; kana: string; kanji: string; meaning: string; example: string; exampleMeaning: string };
 export type Phrase = { lesson: number; text: string; meaning: string; situation: string };
-export type GrammarItem = { lesson: number; pattern: string; meaning: string; note?: string; examples: { japanese: string; vietnamese: string }[] };
+export type GrammarItem = { lesson: number; pattern: string; meaning: string; note?: string; /** Written for T-English and not yet reviewed. */ draft?: boolean; examples: { japanese: string; vietnamese: string }[] };
 export type GrammarSection = { id: string; title: string; japanese: string; intro: string; rules?: string[]; conjugation?: VerbForm; table?: { head: string[]; rows: string[][] }; items: GrammarItem[] };
 export type GrammarQuestion = { lesson: number; question: string; options: string[]; answer: number; explanation: string };
 
@@ -100,7 +100,8 @@ export type QuizPrompt =
   | { type: 'conjugate'; word: string; reading?: string; meaning: string; group: VerbGroup; form: VerbForm }
   | { type: 'blank'; sentence: string }
   | { type: 'phraseMeaning'; text: string; situation: string }
-  | { type: 'phraseFor'; meaning: string; situation: string };
+  | { type: 'phraseFor'; meaning: string; situation: string }
+  | { type: 'sentenceFor'; meaning: string; pattern: string };
 export type QuizQuestion = { id: string; kind: QuizKind; lesson: number; prompt: QuizPrompt; options: string[]; optionsLang: 'ja' | 'vi'; answer: number; explanation?: string; speak?: string };
 
 type Random = () => number;
@@ -140,6 +141,11 @@ function conjugationDistractors(verb: Verb, form: VerbForm, correct: string, ran
   return distractors(correct, [...new Set(candidates)], random);
 }
 
+function conjugationQuestion(verb: Verb, form: VerbForm, index: number, random: Random): QuizQuestion | null {
+  const correct = conjugateForm(verb.kana, verb.group, form);
+  return choice({ id: `conj-${index}-${verb.kana}-${form}`, kind: 'conjugation', lesson: verb.lesson, prompt: { type: 'conjugate', word: verb.kanji, reading: verb.kanji !== verb.kana ? verb.kana : undefined, meaning: verb.meaning, group: verb.group, form }, optionsLang: 'ja', explanation: conjugationRule(verb, form), speak: correct }, correct, conjugationDistractors(verb, form, correct, random), random);
+}
+
 export type QuizOptions = { lessons: readonly number[]; kinds: readonly QuizKind[]; count: number; random?: Random };
 
 /** Builds a mixed round, taking questions from each selected kind in turn so no kind dominates. */
@@ -171,11 +177,7 @@ export function buildQuiz({ lessons: chosen, kinds, count, random = Math.random 
       const forms = (Object.keys(formLesson) as VerbForm[]).filter(form => (formLesson[form] ?? 99) <= maxLesson);
       if (!forms.length) return [];
       const pool = verbs.filter(inLesson).length ? verbs.filter(inLesson) : verbs.filter(verb => verb.lesson <= maxLesson);
-      return pool.map((verb, index) => {
-        const form = forms[Math.floor(random() * forms.length)];
-        const correct = conjugateForm(verb.kana, verb.group, form);
-        return choice({ id: `conj-${index}-${verb.kana}-${form}`, kind: 'conjugation', lesson: verb.lesson, prompt: { type: 'conjugate', word: verb.kanji, reading: verb.kanji !== verb.kana ? verb.kana : undefined, meaning: verb.meaning, group: verb.group, form }, optionsLang: 'ja', explanation: conjugationRule(verb, form), speak: correct }, correct, conjugationDistractors(verb, form, correct, random), random);
-      });
+      return pool.map((verb, index) => conjugationQuestion(verb, forms[Math.floor(random() * forms.length)], index, random));
     },
     grammar: () => grammarQuestions.filter(inLesson).map((question, index) => choice({ id: `grammar-${index}`, kind: 'grammar', lesson: question.lesson, prompt: { type: 'blank', sentence: question.question }, optionsLang: 'ja', explanation: question.explanation }, question.options[question.answer], question.options.filter((_, option) => option !== question.answer), random)),
     phrase: () => phrases.filter(inLesson).map((phrase, index) => random() < 0.5
@@ -194,3 +196,24 @@ export function buildQuiz({ lessons: chosen, kinds, count, random = Math.random 
 
 /** Text a learner hears for a prompt-free speak target: strip study markers and spacing. */
 export const speakable = (text: string) => text.replace(/[～\[\]［］()（）]/g, '').replace(/\s+/g, '');
+
+/* ---------- Questions for one grammar section ("Hỏi – đáp" under each form) ---------- */
+/** Verb forms practised in each section; sections without an entry (nouns, particles) use sentence and fill-in questions only. */
+export const sectionForms: Record<string, VerbForm[]> = { 'the-masu': ['masen', 'mashita'], 'the-te': ['te'], 'the-nai': ['nai'], 'the-tu-dien': ['dict'], 'the-ta': ['ta'], 'the-thuong': ['dict', 'nai', 'ta'] };
+const firstSentence = (text: string) => text.split(' — ')[0];
+
+/** A short mixed round for one section: change a verb to the section's form, fill the blank, and pick the Japanese sentence for a Vietnamese one. */
+export function buildSectionQuiz(section: GrammarSection, count = 8, random: Random = Math.random): QuizQuestion[] {
+  const forms = sectionForms[section.id] ?? [];
+  const lessonsInSection = new Set(section.items.map(item => item.lesson));
+  const conjugation = forms.length ? shuffle(verbs, random).map((verb, index) => conjugationQuestion(verb, forms[index % forms.length], index, random)) : [];
+  const fill = grammarQuestions.filter(question => lessonsInSection.has(question.lesson)).map((question, index) => choice({ id: `${section.id}-fill-${index}`, kind: 'grammar', lesson: question.lesson, prompt: { type: 'blank', sentence: question.question }, optionsLang: 'ja', explanation: question.explanation }, question.options[question.answer], question.options.filter((_, option) => option !== question.answer), random));
+  const own = section.items.flatMap(item => item.examples.map(example => ({ item, sentence: firstSentence(example.japanese), meaning: example.vietnamese })));
+  const everySentence = grammarSections.flatMap(other => other.items.flatMap(item => item.examples.map(example => firstSentence(example.japanese))));
+  const sentences = own.map(({ item, sentence, meaning }, index) => choice({ id: `${section.id}-sentence-${index}`, kind: 'phrase', lesson: item.lesson, prompt: { type: 'sentenceFor', meaning, pattern: item.pattern }, optionsLang: 'ja', explanation: `${item.pattern} — ${item.meaning}`, speak: sentence },
+    sentence, [...distractors(sentence, own.map(entry => entry.sentence), random), ...distractors(sentence, everySentence, random)].filter((value, at, all) => all.indexOf(value) === at), random));
+  const banks = [conjugation, fill, sentences].map(bank => shuffle(bank.filter((question): question is QuizQuestion => question !== null), random)).filter(bank => bank.length);
+  const out: QuizQuestion[] = [];
+  for (let turn = 0; out.length < count && banks.some(bank => bank.length); turn++) { const next = banks[turn % banks.length].pop(); if (next) out.push(next); }
+  return shuffle(out, random);
+}

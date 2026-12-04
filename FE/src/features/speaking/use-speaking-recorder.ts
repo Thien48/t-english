@@ -4,7 +4,8 @@ export const SPEAKING_DURATION_MS = 60_000;
 export const SPEAKING_MAX_BYTES = 8 * 1024 * 1024;
 type State = "idle" | "requesting" | "recording" | "ready";
 type Failure = "unsupported" | "denied" | "interrupted" | "tooLarge" | "playback";
-export function useSpeakingRecorder(audioRef: RefObject<HTMLAudioElement | null>) {
+/** `maxSeconds` bounds one take (default 60 s); SPEAKING-003 passes each task's response time or the practice cap. */
+export function useSpeakingRecorder(audioRef: RefObject<HTMLAudioElement | null>, maxSeconds = SPEAKING_DURATION_MS / 1000) {
   const [state, setState] = useState<State>("idle"), [error, setError] = useState<Failure>(), [url, setUrl] = useState<string>(), [playing, setPlaying] = useState(false), [seconds, setSeconds] = useState(0);
   const mounted = useRef(false), pending = useRef(false), version = useRef(0), playVersion = useRef(0), playingRef = useRef(false);
   const recorder = useRef<MediaRecorder | null>(null), stream = useRef<MediaStream | null>(null), objectUrl = useRef<string | null>(null);
@@ -50,8 +51,8 @@ export function useSpeakingRecorder(audioRef: RefObject<HTMLAudioElement | null>
         } catch { setError("interrupted"); setState(objectUrl.current ? "ready" : "idle"); }
       };
       current.start(250); setSeconds(0); setState("recording");
-      ticker.current = setInterval(() => setSeconds(value => Math.min(60, value + 1)), 1000);
-      timer.current = setTimeout(() => { if (current.state === "recording") current.stop(); }, SPEAKING_DURATION_MS);
+      ticker.current = setInterval(() => setSeconds(value => Math.min(maxSeconds, value + 1)), 1000);
+      timer.current = setTimeout(() => { if (current.state === "recording") { setSeconds(maxSeconds); current.stop(); } }, maxSeconds * 1000);
     } catch { release(); if (mounted.current && attempt === version.current) { setError("denied"); setState(objectUrl.current ? "ready" : "idle"); } }
     finally { if (attempt === version.current) pending.current = false; }
   }

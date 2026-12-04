@@ -12,7 +12,7 @@ const saveWordNote = vi.fn();
 vi.mock("@/features/vocabulary/word-notes-api", async original => ({ ...(await original<object>()), saveWordNote: (...args: unknown[]) => saveWordNote(...args) }));
 const { UnitWords } = await import("@/features/unit-words/unit-words");
 
-const sets = data as UnitSets;
+const sets = data as unknown as UnitSets & { source: string };
 const all = sets.units.flatMap(unit => unit.words);
 
 // VOCAB-009-AC1/AC2: every unit set and the licensing rules.

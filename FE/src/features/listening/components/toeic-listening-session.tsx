@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/features/lesson-content";
+import { Emphasis } from "@/components/emphasis";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 import { AppSelect } from "@/components/app-select";
@@ -93,7 +95,7 @@ export function ToeicListeningSession({ set, onExit }: { set: ToeicListeningSet;
         <strong>{answers[question.id] === question.correctIndex ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{answers[question.id] === question.correctIndex ? l.correct : l.incorrect}</strong>
         <p>{l.yourAnswer}: <span lang="en">{optionLetter(answers[question.id])} {question.options[answers[question.id]]}</span></p>
         <p>{l.answer}: <span lang="en">{optionLetter(question.correctIndex)} {question.options[question.correctIndex]}</span></p>
-        <p>{question.explanation[content]}</p>
+        <p><Emphasis text={localizedText(question.explanation, content)} /></p>
       </article>)}
       {lines.length > 0 && <details><summary>{x.transcriptAfter}</summary>{lines.map((line, index) => <p key={index}><strong lang={locale}>{speaker(line)}:</strong> <span lang="en">{line.text}</span></p>)}</details>}
       <LessonActionBar label={s.actions}><button className={styles.primary} data-action="primary" type="button" onClick={retry}><RotateCcw size={17} aria-hidden="true" />{l.retry}</button></LessonActionBar>

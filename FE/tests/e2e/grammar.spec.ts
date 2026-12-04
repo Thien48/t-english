@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
-import { grammarPoints } from "@/features/grammar/points";
+import { allGrammarPoints as grammarPoints, phase2GrammarPoints } from "@/features/grammar/points";
 
 // GRAMMAR-001: A1–A2 grammar for guests and signed-in learners, every drill type, deep links and the layout matrix.
 const axe = (page: Page, include: string) => new AxeBuilder({ page }).include(include).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
@@ -21,7 +21,7 @@ for (const width of [375, 768, 1440]) for (const theme of ["light", "dark"] as c
     await page.setViewportSize({ width, height: 900 });
     await vi(page, theme);
     await page.goto("/guest/grammar");
-    await expect(page.getByRole("heading", { level: 1, name: "Ngữ pháp A1–A2" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Ngữ pháp A1–B2" })).toBeVisible();
     await expect(page.getByRole("button", { name: /^Mở:/ })).toHaveCount(grammarPoints.length);
     expect(await noOverflow(page)).toBe(true);
     expect(await smallTargets(page, "main button, main input[type=search], main label:has(input[type=radio])")).toEqual([]);
@@ -89,4 +89,46 @@ test("signed-in learner reaches grammar from the sidebar and keeps it working at
   await expect(page.getByText("Câu 1/8")).toBeVisible();
   expect(await noOverflow(page)).toBe(true);
   if (info.project.name === "mobile") await page.screenshot({ path: info.outputPath("grammar-drill-large-text-mobile.png") });
+});
+
+// GRAMMAR-002: B1–B2 points are drafts; every drill type, including sentence transformation, works for a guest.
+for (const theme of ["light", "dark"] as const) {
+  test(`guest finishes a B2 point with all five drill types (${theme})`, async ({ page }) => {
+    await vi(page, theme);
+    const point = phase2GrammarPoints.find(entry => entry.id === "grammar.b2.mixed-conditionals")!;
+    await page.goto("/guest/grammar");
+    await page.getByRole("radio", { name: "B2" }).check({ force: true });
+    await expect(page.getByRole("button", { name: /^Mở:/ })).toHaveCount(phase2GrammarPoints.filter(entry => entry.cefr === "B2").length);
+    await page.getByRole("button", { name: "Mở: Câu điều kiện hỗn hợp" }).click();
+    await expect(page.getByText("Bản nháp: đang chờ giáo viên duyệt")).toBeVisible();
+    expect(await noOverflow(page)).toBe(true);
+    expect((await axe(page, "main")).violations).toEqual([]);
+    await page.getByRole("button", { name: /Luyện tập · 10 bài tập/ }).click();
+    const check = () => page.getByRole("button", { name: "Kiểm tra" }).click();
+    for (const [index, drill] of point.drills.entries()) {
+      const body = drill.item.body;
+      if (body.kind === "choice") await page.locator("label", { has: page.getByRole("radio", { name: body.options[body.answer], exact: true }) }).click();
+      else if (body.kind === "gap") await page.getByRole("textbox", { name: "Câu trả lời" }).fill(body.accepted[0]);
+      else if (body.kind === "order") for (const word of body.accepted[0]) await page.getByRole("button", { name: `Thêm “${word}”`, disabled: false }).first().click();
+      if (drill.mode === "transform") { await expect(page.getByRole("heading", { name: "Viết lại câu" })).toBeVisible(); expect((await axe(page, "main")).violations).toEqual([]); }
+      await check();
+      await expect(page.getByRole("heading", { name: "Chính xác" })).toBeVisible();
+      expect(await noOverflow(page)).toBe(true);
+      await page.getByRole("button", { name: index === point.drills.length - 1 ? "Xem kết quả" : /^Tiếp/ }).click();
+    }
+    await expect(page.getByRole("heading", { name: "Kết quả: Đúng 10/10 câu" })).toBeFocused();
+    expect((await axe(page, "main")).violations).toEqual([]);
+  });
+}
+
+test("a B1 point opens from a deep link and large text on a phone keeps the drill usable", async ({ page }, info) => {
+  test.skip(info.project.name !== "mobile", "Phone layout only");
+  await vi(page, "dark", "L");
+  await page.goto("/guest/grammar?point=grammar.b1.second-third-conditionals");
+  await expect(page.getByRole("heading", { level: 1, name: "Câu điều kiện loại 2 và loại 3" })).toBeVisible();
+  expect(await noOverflow(page)).toBe(true);
+  await page.getByRole("button", { name: /Luyện tập · 10 bài tập/ }).click();
+  expect(await noOverflow(page)).toBe(true);
+  await expect(page.locator("[data-action=primary]").first()).toBeInViewport();
+  expect(await smallTargets(page, "main button, main label:has(input[type=radio])")).toEqual([]);
 });

@@ -37,20 +37,82 @@ const recordedListening = z.strictObject({
   extraQuestions: z.array(listeningQuestion),
 });
 
-const toeicQuestion = z.strictObject({ id: text, prompt: text, options: z.tuple([text, text, text, text]), correctIndex: z.number().int().min(0).max(3), explanation: localized });
+// LISTENING-009: A1–A2+ sets share the TOEIC-style shapes. "A2+" is an editorial tag kept in the body; the lessons.cefr column stays A2.
+const setLevel = z.enum(["A1", "A2", "A2+", "B1", "B2"]);
+const starterLevel = z.enum(["A1", "A2", "A2+"]);
+const audioSource = z.literal("browser-voice");
+const toeicQuestion = z.strictObject({ id: text, prompt: text, options: z.tuple([text, text, text, text]), correctIndex: z.number().int().min(0).max(3), explanation: localized, evidence: text.optional() });
 const segment = z.strictObject({ text, speaker: z.enum(["man", "woman", "narrator"]).optional() });
 const toeicListening = z.strictObject({
   set: z.union([
     z.strictObject({
-      id, level: z.enum(["B1", "B2"]), title: text, part: z.literal(2),
+      id, level: setLevel, title: text, part: z.literal(2), audioSource: audioSource.optional(),
       items: z.array(z.strictObject({ id: text, prompt: text, responses: z.tuple([text, text, text]), correctIndex: z.number().int().min(0).max(2), explanation: localized })).min(1),
     }),
-    z.strictObject({ id, level: z.enum(["B1", "B2"]), title: text, part: z.union([z.literal(3), z.literal(4)]), lines: z.array(segment).min(1), questions: z.array(toeicQuestion).min(1) }),
+    z.strictObject({ id, level: setLevel, title: text, part: z.union([z.literal(3), z.literal(4)]), audioSource: audioSource.optional(), lines: z.array(segment).min(1), questions: z.array(toeicQuestion).min(1) }),
   ]),
+});
+
+const dictationListening = z.strictObject({
+  set: z.strictObject({
+    id, level: starterLevel, kind: z.literal("dictation"), title: text, audioSource,
+    items: z.array(z.strictObject({ id: text, kind: z.enum(["number", "spelling", "time", "date"]), label: localized, say: text, accepted: z.array(text).min(1) })).min(1),
+  }),
+});
+const photoListening = z.strictObject({
+  set: z.strictObject({
+    id, level: starterLevel, kind: z.literal("photo"), part: z.literal(1), title: text, audioSource,
+    items: z.array(z.strictObject({ id: text, scene: z.string().regex(/^[a-z0-9-]{1,40}$/), description: localized, statements: z.tuple([text, text, text, text]), correctIndex: z.number().int().min(0).max(3) })).min(1),
+  }),
+});
+const formListening = z.strictObject({
+  set: z.strictObject({
+    id, level: starterLevel, kind: z.literal("form"), title: text, audioSource, lines: z.array(segment).min(1),
+    fields: z.array(z.strictObject({
+      id: text, label: text, before: text.optional(), after: text.optional(), accepted: z.array(text).min(1),
+      limit: z.strictObject({ words: z.number().int().min(0).max(3), number: z.boolean() }), evidence: text,
+    })).min(1),
+  }),
+});
+
+// READING-004: A1–A2+ exam-style reading sets. "A2+" is an editorial tag kept in the body; the lessons.cefr column stays A2.
+const examLevel = z.enum(["A1", "A2", "A2+"]);
+const examPoint = z.enum(["word-form", "tense", "preposition", "conjunction", "pronoun", "vocabulary"]);
+const examTextType = z.enum(["email", "notice", "advertisement", "article", "message"]);
+const four = z.tuple([text, text, text, text]);
+const examPart5 = z.strictObject({
+  set: z.strictObject({
+    id, kind: z.literal("part5"), level: examLevel, title: text,
+    items: z.array(z.strictObject({ id: text, point: examPoint, sentence: text, options: four, correctIndex: z.number().int().min(0).max(3), clue: text })).min(1),
+  }),
+});
+const examPart6 = z.strictObject({
+  set: z.strictObject({
+    id, kind: z.literal("part6"), level: examLevel, title: text, textType: examTextType, heading: z.array(text).optional(), paragraphs: z.array(text).min(1),
+    blanks: z.array(z.strictObject({ id: text, point: examPoint, options: four, correctIndex: z.number().int().min(0).max(3), clue: text })).min(1),
+  }),
+});
+const examPassage = z.strictObject({
+  set: z.strictObject({
+    id, kind: z.literal("passage"), variant: z.enum(["part7", "notice", "tfng"]), level: examLevel, title: text, textType: examTextType, heading: z.array(text).optional(), paragraphs: z.array(text).min(1),
+    questions: z.array(z.strictObject({ id: text, prompt: text, options: z.array(text).min(2).max(4), correctIndex: z.number().int().nonnegative(), evidence: text.nullable(), explanation: localized })).min(1),
+  }),
 });
 
 const speaking = z.strictObject({
   topic: z.strictObject({ id, level: z.enum(["A1", "A2"]), title: text, prompt: text, guidance: z.array(localized).min(1), sample: text }),
+});
+
+// SPEAKING-003: exam-format speaking tasks.
+const examSpeaking = z.strictObject({
+  task: z.strictObject({
+    id, kind: z.enum(["read-aloud", "describe-picture", "respond-questions", "respond-info", "opinion", "ielts-part1", "ielts-part2", "ielts-part3"]),
+    level: z.enum(["A2", "B1", "B2"]), phase: z.union([z.literal(1), z.literal(2)]), title: text,
+    text: text.optional(), scene: z.string().regex(/^[a-z0-9-]{1,40}$/).optional(),
+    info: z.strictObject({ title: text, lines: z.array(text).min(1) }).optional(),
+    cue: z.strictObject({ topic: text, points: z.array(text).min(1) }).optional(),
+    questions: z.array(text), modelAnswers: z.array(text).min(1), phrases: z.array(text).min(1),
+  }),
 });
 
 const accepted = z.array(text).min(1);
@@ -80,15 +142,19 @@ export function documentIssues(document: LessonDocument): string[] {
     sourceUrl: z.string(), licenseName: z.string(), licenseUrl: z.string(), translationSource: z.literal("authored"), partial: z.boolean(),
     searchedTerm: text, resolvedTerm: text, exampleTranslation: z.string(),
   });
-  const schema = document.section === "reading" ? z.strictObject({
+  const examReading = document.section === "reading" && document.format.startsWith("exam-");
+  const schema = examReading ? (document.format === "exam-part5" ? examPart5 : document.format === "exam-part6" ? examPart6 : examPassage) : document.section === "reading" ? z.strictObject({
     lesson: readingLesson,
     authoredWords: z.record(z.string(), authoredWord),
     sentenceTranslations: z.strictObject({ vi: z.array(z.array(text)).optional(), es: z.array(z.array(text)).optional() }),
     exampleTranslations: z.record(z.string(), z.strictObject({ vi: text, es: text })),
   })
-    : document.section === "speaking" ? speaking
+    : document.section === "speaking" ? (document.format === "exam-speaking" ? examSpeaking : speaking)
       : document.section === "writing" ? writing
-        : document.format === "recorded" ? recordedListening : toeicListening;
+        : document.format === "recorded" ? recordedListening
+          : document.format === "listening-dictation" ? dictationListening
+            : document.format === "ielts-section1-form" ? formListening
+              : document.format === "toeic-part1" ? photoListening : toeicListening;
   const parsed = schema.safeParse(document.body);
   if (!parsed.success) for (const issue of parsed.error.issues.slice(0, 5)) issues.push(`${issue.path.join(".") || "body"}: ${issue.message}`);
   return issues;

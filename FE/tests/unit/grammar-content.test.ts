@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { englishCourse } from "@/features/course/content";
 import { validateCourse } from "@/features/course/validate";
-import { grammarPoints } from "@/features/grammar/points";
+import { allGrammarPoints, grammarPoints } from "@/features/grammar/points";
 import { isReviewed, scramble } from "@/features/grammar/model";
 import { checkDrill, expectedAnswer } from "@/features/grammar/check";
 
@@ -9,13 +9,13 @@ import { checkDrill, expectedAnswer } from "@/features/grammar/check";
 describe("grammar content", () => {
   it("passes the course validator with every grammar lesson and drill", () => {
     expect(validateCourse(englishCourse)).toEqual([]);
-    expect(englishCourse.lessons.filter(lesson => lesson.slot === "grammar")).toHaveLength(grammarPoints.length);
+    expect(englishCourse.lessons.filter(lesson => lesson.slot === "grammar")).toHaveLength(allGrammarPoints.length); // A1–A2 (GRAMMAR-001) plus B1–B2 (GRAMMAR-002)
   });
 
   it("has at least 24 A1–A2 points in unit order with a recorded Core Inventory level", () => {
     expect(grammarPoints.length).toBeGreaterThanOrEqual(24);
     expect(grammarPoints.map(point => point.unit)).toEqual(grammarPoints.map((_, index) => index + 1));
-    const order = { A1: 1, A2: 2 } as const;
+    const order = { A1: 1, A2: 2, B1: 3, B2: 4 } as const;
     grammarPoints.forEach((point, index) => {
       expect(["A1", "A2"]).toContain(point.cefr);
       expect(point.coreInventory.wording.trim()).not.toBe("");
@@ -55,7 +55,7 @@ describe("grammar content", () => {
       for (const drill of point.drills) expect(drill.item.review, drill.item.id).toMatchObject({ status: "reviewed", reviewer: "Project owner", reviewedOn: "2026-11-30" });
       expect(isReviewed(point)).toBe(true);
     }
-    const grammarLessons = englishCourse.lessons.filter(lesson => lesson.slot === "grammar");
+    const grammarLessons = englishCourse.lessons.filter(lesson => lesson.slot === "grammar" && grammarPoints.some(point => point.id === lesson.id)); // GRAMMAR-001 only
     expect(grammarLessons.every(lesson => lesson.published)).toBe(true);
     // A draft drill would make the validator reject the published lesson.
     const [first] = grammarLessons;

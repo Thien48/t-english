@@ -40,3 +40,7 @@ Rebuild: `node scripts/build-word-sets.mjs` (`--check` validates only). The buil
   | TOEIC | 1238/1250 | 504 |
 
 The helpers live in `word-examples-lib.mjs` and are tested in `tests/unit/word-examples-lib.test.ts`. Licence and attribution are covered in `src/features/word-sets/data/LICENSE.md`.
+
+## Phase 2 track sets (VOCAB-010)
+
+`node scripts/build-track-word-sets.mjs` (`--check` validates only) builds `src/features/word-sets/data/tracks.json` from `track-sets-toeic.txt` and `track-sets-ielts.txt`: ten sets of 25 words each per track for units 29–38. A line is `word | part of speech | Spanish meaning | collocation | example`. The build fails when a word is not in the TSL (TOEIC) or NGSL B1/B2 (IELTS) data, repeats within a track, when a set does not have 25 words, or when the collocation or example does not use the word. The IPA, English definition and Vietnamese gloss are copied from the existing word-set data. Levels: IELTS keeps the NGSL band (B1 or B2); TOEIC takes the stage 2T target B1 (a TSL word that NGSL bands B2 would stay B2). Licensing is in `src/features/word-sets/data/LICENSE.md`.

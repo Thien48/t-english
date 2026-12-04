@@ -247,6 +247,69 @@
        "vietnamese": "Tôi muốn trở thành bác sĩ."
       }
      ]
+    },
+    {
+     "lesson": 19,
+     "pattern": "A な (bỏ な) / N + に なります",
+     "meaning": "**Trở nên / trở thành** A/N",
+     "examples": [
+      {
+       "japanese": "まちは よるに にぎやかに なります。",
+       "vietnamese": "Thành phố trở nên nhộn nhịp vào buổi tối."
+      },
+      {
+       "japanese": "らいねん だいがくせいに なります。",
+       "vietnamese": "Năm sau tôi sẽ trở thành sinh viên đại học."
+      },
+      {
+       "japanese": "まいにち れんしゅうすれば じょうずに なります。",
+       "vietnamese": "Nếu luyện tập mỗi ngày thì sẽ giỏi lên."
+      }
+     ],
+     "note": "Dùng để nêu lên **sự thay đổi trạng thái** của một sự vật, sự việc. Tính từ な **bỏ な** rồi thêm **に**; danh từ thêm **に** trực tiếp; sau đó là **なります** (sẽ trở nên / trở thành). Tính từ い đổi い → く + なります.",
+     "draft": true
+    },
+    {
+     "lesson": 19,
+     "pattern": "N に なります / なりました",
+     "meaning": "**Trở thành** N / **đến lúc** N",
+     "examples": [
+      {
+       "japanese": "わたしは いしゃに なりました。",
+       "vietnamese": "Tôi đã trở thành bác sĩ."
+      },
+      {
+       "japanese": "もう 12じに なりました。",
+       "vietnamese": "Đã 12 giờ rồi."
+      },
+      {
+       "japanese": "らいげつ にじゅっさいに なります。",
+       "vietnamese": "Tháng sau tôi sẽ tròn 20 tuổi."
+      }
+     ],
+     "note": "N + **に** + なります nói về sự thay đổi thành N hoặc đến một thời điểm; **なりました** là thay đổi đã xảy ra.",
+     "draft": true
+    },
+    {
+     "lesson": 19,
+     "pattern": "Aい → Aく なりました / Aな → に なりました",
+     "meaning": "**Đã trở nên**…",
+     "examples": [
+      {
+       "japanese": "きょうは きのうより あつく なりました。",
+       "vietnamese": "Hôm nay đã nóng hơn hôm qua."
+      },
+      {
+       "japanese": "へやが きれいに なりました。",
+       "vietnamese": "Căn phòng đã trở nên sạch đẹp."
+      },
+      {
+       "japanese": "にほんごが じょうずに なりました。",
+       "vietnamese": "Tiếng Nhật của tôi đã giỏi lên."
+      }
+     ],
+     "note": "Tính từ い **bỏ い thêm く**; tính từ な **thêm に**; rồi + なります (sẽ trở nên) hoặc **なりました** (đã trở nên).",
+     "draft": true
     }
    ]
   },
@@ -923,6 +986,48 @@
        "vietnamese": "Tôi đã từng leo núi Phú Sĩ."
       }
      ]
+    },
+    {
+     "lesson": 19,
+     "pattern": "V た ことが ありません",
+     "meaning": "**Chưa từng** làm V",
+     "examples": [
+      {
+       "japanese": "わたしは ふじさんに のぼった ことが ありません。",
+       "vietnamese": "Tôi chưa từng leo núi Phú Sĩ."
+      },
+      {
+       "japanese": "まだ さしみを たべた ことが ありません。",
+       "vietnamese": "Tôi vẫn chưa từng ăn sashimi."
+      },
+      {
+       "japanese": "いちども ひこうきに のった ことが ありません。",
+       "vietnamese": "Tôi chưa một lần nào đi máy bay."
+      }
+     ],
+     "note": "Phủ định của V たことが あります: **chưa có trải nghiệm** V nào trong quá khứ. Hay đi với まだ (vẫn chưa) hoặc いちども (chưa một lần).",
+     "draft": true
+    },
+    {
+     "lesson": 19,
+     "pattern": "V た ことが ありますか",
+     "meaning": "Bạn **đã từng** làm V **chưa**?",
+     "examples": [
+      {
+       "japanese": "にほんへ いった ことが ありますか。",
+       "vietnamese": "Bạn đã từng đến Nhật Bản chưa?"
+      },
+      {
+       "japanese": "はい、いちど あります。",
+       "vietnamese": "Vâng, tôi đã từng một lần."
+      },
+      {
+       "japanese": "いいえ、まだ ありません。",
+       "vietnamese": "Không, tôi vẫn chưa từng."
+      }
+     ],
+     "note": "Hỏi về **kinh nghiệm**. Trả lời はい、あります (đã từng) hoặc いいえ、ありません (chưa từng).",
+     "draft": true
     },
     {
      "lesson": 19,

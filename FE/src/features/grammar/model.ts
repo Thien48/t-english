@@ -7,7 +7,8 @@ import type { Cefr, ExamTag, Item, Lesson, Localized, ReviewRecord } from "@/fea
  */
 
 /** How a drill is presented. "error" is error correction: pick the wrong part of the sentence (a choice item). */
-export type DrillMode = "choice" | "gap" | "order" | "error";
+/** "transform" is sentence transformation (GRAMMAR-002): finish a second sentence so it means the same; it is checked like a gap. */
+export type DrillMode = "choice" | "gap" | "order" | "error" | "transform";
 
 export type GrammarExample = { en: string; vi: string; es: string };
 /** A typical Vietnamese-learner error and its fix. */
@@ -17,7 +18,7 @@ export type GrammarPoint = {
   id: string;
   /** Suggested Phase 1 unit (harness/english-path-plan.md); COURSE-001 links units to these lesson ids. */
   unit: number;
-  cefr: Extract<Cefr, "A1" | "A2">;
+  cefr: Extract<Cefr, "A1" | "A2" | "B1" | "B2">;
   /** The Core Inventory level and its exact wording for this point. */
   coreInventory: { level: Cefr; wording: string };
   title: Localized;
@@ -40,14 +41,18 @@ export const grammarReview: ReviewRecord = {
   status: "reviewed", reviewer: "Project owner", reviewedOn: "2026-11-30",
   notes: "GRAMMAR-001-V3: approved all 208 drills, answer keys, explanations and levels as presented; no issues reported.",
 };
-const base = (id: string, cefr: Cefr, explanation: Localized, exam: ExamTag = { exam: "general" }) =>
-  ({ id, type: "F03" as const, cefr, exam, basis: exam.exam === "toeic" ? "format-adapted" as const : "original" as const, explanation, review: grammarReview });
+/** GRAMMAR-002 drills are new original content: they stay drafts (and their lessons unpublished) until the owner reviews them (GRAMMAR-002-V3). */
+export const grammarDraft: ReviewRecord = { status: "draft" };
+const base = (id: string, cefr: Cefr, explanation: Localized, exam: ExamTag = { exam: "general" }, review: ReviewRecord = grammarReview) =>
+  ({ id, type: "F03" as const, cefr, exam, basis: exam.exam === "toeic" ? "format-adapted" as const : "original" as const, explanation, review });
 
 export type DrillSpec =
   /** Multiple choice; `toeic` marks a TOEIC Part 5-style incomplete sentence. */
   | { mode: "choice"; prompt: string; options: string[]; answer: number; why: Localized; toeic?: boolean }
   /** Gap fill: the prompt contains "___"; any accepted answer is correct (case and spacing ignored). */
   | { mode: "gap"; prompt: string; accepted: string[]; why: Localized }
+  /** Sentence transformation: the prompt gives the original sentence and a second sentence with one "___"; any accepted answer is correct. */
+  | { mode: "transform"; prompt: string; accepted: string[]; why: Localized }
   /** Sentence reorder: `answer` is the correct sentence; tiles are its words in a fixed scrambled order. */
   | { mode: "order"; answer: string; why: Localized; also?: string[] }
   /** Error correction: the sentence split into parts; `wrong` is the index of the incorrect part. */
@@ -62,24 +67,26 @@ export function scramble(words: string[]): string[] {
 }
 const tokens = (sentence: string) => sentence.split(" ");
 
-export function drill(pointId: string, cefr: Cefr, index: number, spec: DrillSpec): Drill {
+export function drill(pointId: string, cefr: Cefr, index: number, spec: DrillSpec, review: ReviewRecord = grammarReview): Drill {
   const id = `${pointId}.${String(index + 1).padStart(2, "0")}`;
   switch (spec.mode) {
     case "choice":
-      return { mode: "choice", item: { ...base(id, cefr, spec.why, spec.toeic ? { exam: "toeic", section: "reading", part: 5 } : undefined), body: { kind: "choice", prompt: spec.prompt, options: spec.options, answer: spec.answer } } };
+      return { mode: "choice", item: { ...base(id, cefr, spec.why, spec.toeic ? { exam: "toeic", section: "reading", part: 5 } : undefined, review), body: { kind: "choice", prompt: spec.prompt, options: spec.options, answer: spec.answer } } };
     case "gap":
-      return { mode: "gap", item: { ...base(id, cefr, spec.why), body: { kind: "gap", prompt: spec.prompt, accepted: spec.accepted } } };
+      return { mode: "gap", item: { ...base(id, cefr, spec.why, undefined, review), body: { kind: "gap", prompt: spec.prompt, accepted: spec.accepted } } };
+    case "transform":
+      return { mode: "transform", item: { ...base(id, cefr, spec.why, undefined, review), body: { kind: "gap", prompt: spec.prompt, accepted: spec.accepted } } };
     case "order": {
       const words = tokens(spec.answer);
-      return { mode: "order", item: { ...base(id, cefr, spec.why), body: { kind: "order", prompt: "", tokens: scramble(words), accepted: [words, ...(spec.also ?? []).map(tokens)] } } };
+      return { mode: "order", item: { ...base(id, cefr, spec.why, undefined, review), body: { kind: "order", prompt: "", tokens: scramble(words), accepted: [words, ...(spec.also ?? []).map(tokens)] } } };
     }
     case "error":
-      return { mode: "error", item: { ...base(id, cefr, spec.why), body: { kind: "choice", prompt: spec.fix, options: spec.parts, answer: spec.wrong } } };
+      return { mode: "error", item: { ...base(id, cefr, spec.why, undefined, review), body: { kind: "choice", prompt: spec.fix, options: spec.parts, answer: spec.wrong } } };
   }
 }
 
 type PointSpec = Omit<GrammarPoint, "drills"> & { drills: DrillSpec[] };
-export const point = (spec: PointSpec): GrammarPoint => ({ ...spec, drills: spec.drills.map((d, index) => drill(spec.id, spec.cefr, index, d)) });
+export const point = (spec: PointSpec, review: ReviewRecord = grammarReview): GrammarPoint => ({ ...spec, drills: spec.drills.map((d, index) => drill(spec.id, spec.cefr, index, d, review)) });
 
 /** A point is reviewed when none of its drills is still a draft. */
 export const isReviewed = (point: GrammarPoint) => point.drills.every(d => d.item.review.status !== "draft");

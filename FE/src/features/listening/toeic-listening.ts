@@ -1,14 +1,17 @@
 import type { LearningContentLocale } from "@/i18n/messages";
 import type { Segment } from "./use-script-speech";
+import type { AudioSource } from "./exam-listening-logic";
 
 // Original practice scripts in the style of TOEIC Listening Parts 2–4. They are read by the browser's
 // synthesized voice (no human recording) and are not official test material or affiliated with ETS.
 type Localized = Record<LearningContentLocale, string>;
 export type Part2Item = { id: string; prompt: string; responses: [string, string, string]; correctIndex: number; explanation: Localized };
-export type ToeicQuestion = { id: string; prompt: string; options: [string, string, string, string]; correctIndex: number; explanation: Localized };
+export type ToeicQuestion = { id: string; prompt: string; options: [string, string, string, string]; correctIndex: number; explanation: Localized; /** Exact script text that supports the answer (LISTENING-009 sets; checked by unit tests). */ evidence?: string };
+/** Editorial study level; the A1–A2+ sets (LISTENING-009) also say how they are voiced. */
+type SetLevel = "A1" | "A2" | "A2+" | "B1" | "B2";
 export type ToeicListeningSet =
-  | { id: string; level: "B1" | "B2"; title: string; part: 2; items: Part2Item[] }
-  | { id: string; level: "B1" | "B2"; title: string; part: 3 | 4; lines: Segment[]; questions: ToeicQuestion[] };
+  | { id: string; level: SetLevel; title: string; part: 2; items: Part2Item[]; audioSource?: AudioSource }
+  | { id: string; level: SetLevel; title: string; part: 3 | 4; lines: Segment[]; questions: ToeicQuestion[]; audioSource?: AudioSource };
 
 export const toeicListeningSets: readonly ToeicListeningSet[] = [
   {

@@ -85,7 +85,7 @@
 .table mark { background: none; color: var(--accent); font-weight: 700; }
 .pattern { padding-block: 12px; border-top: 1px solid var(--line); }
 .patternHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.patternHead strong { color: var(--accent); font-size: calc(1.05rem + var(--font-size-offset, 0px)); }
+.patternHead strong { color: var(--text); font-size: calc(1.05rem + var(--font-size-offset, 0px)); }
 .patternHead .tag { margin-left: auto; }
 .patternNote { margin: 4px 0; color: var(--muted); font-size: max(14px, calc(var(--text-sm) + var(--font-size-offset, 0px))); }
 .exampleRow { display: flex; align-items: flex-start; gap: 4px; margin-top: 6px; }
@@ -325,3 +325,14 @@
   .grammarNav { position: sticky; top: calc(var(--learning-header-height, 64px) + 16px); }
 }
 .step .segment, .levelSegment { position: static; }
+
+.ruleStep { display: block; padding: 2px 0; }
+.ruleStep + .ruleStep { margin-top: 2px; padding-top: 4px; border-top: 1px dashed var(--line); }
+.sectionQuiz { display: grid; gap: 12px; margin: 8px 0 16px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--detail); }
+.sectionQuiz h3, .sectionQuiz h4 { margin: 0; font-size: calc(1.05rem + var(--font-size-offset, 0px)); }
+.sectionQuiz h3:focus, .sectionQuiz h4:focus { outline: none; }
+.quizBody { display: grid; gap: 14px; }
+
+.mark { color: var(--accent); font-weight: 700; }
+.patternHead strong .mark { font-weight: 800; }
+.patternNote .mark { color: var(--accent); }

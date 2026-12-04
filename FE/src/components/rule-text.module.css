@@ -1,0 +1,6 @@
+.single { margin: 8px 0 0; line-height: 1.6; }
+
+.lines { display: grid; gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; line-height: 1.6; }
+.lines li { display: grid; gap: 6px; padding-left: 12px; border-left: 3px solid var(--line); }
+.label { color: var(--text); font-weight: 650; }
+.example { padding: 6px 10px; border-radius: var(--radius-control); background: var(--soft, var(--detail)); font-size: .95em; overflow-wrap: anywhere; }

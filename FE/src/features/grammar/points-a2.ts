@@ -9,7 +9,7 @@ export const a2Points: GrammarPoint[] = [
     title: L("Past simple: regular and irregular verbs", "Quá khứ đơn: động từ có quy tắc và bất quy tắc", "Pasado simple: verbos regulares e irregulares"),
     rule: L(
       "Use the past simple for finished actions at a past time (yesterday, last week, in 2020). Regular verbs add -ed; irregular verbs have their own form (go → went). Use didn't + base verb for negatives and Did … + base verb? for questions.",
-      "Dùng quá khứ đơn cho hành động đã kết thúc tại một thời điểm trong quá khứ (yesterday, last week, in 2020). Động từ có quy tắc thêm -ed; bất quy tắc có dạng riêng (go → went). Phủ định dùng didn't + động từ nguyên mẫu, câu hỏi Did … + động từ nguyên mẫu?",
+      "Dùng quá khứ đơn cho hành động **đã kết thúc tại một thời điểm trong quá khứ** (yesterday, last week, in 2020). **Động từ có quy tắc** thêm -ed; **bất quy tắc** có dạng riêng (go → went). Phủ định dùng didn't + động từ nguyên mẫu, câu hỏi Did … + động từ nguyên mẫu?",
       "Usa el pasado simple para acciones terminadas en un momento pasado (yesterday, last week, in 2020). Los regulares añaden -ed; los irregulares tienen su forma (go → went). El negativo es didn't + verbo base y la pregunta Did … + verbo base?"),
     forms: ["worked · studied · stopped", "go → went · buy → bought · see → saw", "I didn't go.", "Did you see it? — Yes, I did."],
     examples: [
@@ -37,7 +37,7 @@ export const a2Points: GrammarPoint[] = [
     title: L("Countable and uncountable: some, any, much, many", "Đếm được và không đếm được: some, any, much, many", "Contables e incontables: some, any, much, many"),
     rule: L(
       "Countable nouns have plurals (apples); uncountable nouns don't (water, rice, money, information). Use many with plurals and much with uncountables, mostly in questions and negatives; a lot of works with both. Use some in positive sentences and any in negatives and questions.",
-      "Danh từ đếm được có số nhiều (apples); không đếm được thì không (water, rice, money, information). Many đi với số nhiều, much với không đếm được, chủ yếu trong câu hỏi và phủ định; a lot of dùng cho cả hai. Some dùng trong câu khẳng định, any trong phủ định và câu hỏi.",
+      "**Danh từ đếm được** có số nhiều (apples); không đếm được thì không (water, rice, money, information). Many đi với số nhiều, much với không đếm được, **chủ yếu trong câu hỏi và phủ định**; a lot of dùng cho cả hai. Some dùng **trong câu khẳng định**, any trong phủ định và câu hỏi.",
       "Los contables tienen plural (apples); los incontables no (water, rice, money, information). Many va con plurales y much con incontables, sobre todo en preguntas y negativos; a lot of sirve para ambos. Some en afirmativas, any en negativas y preguntas."),
     forms: ["How many people…? · How much money…?", "not many cars · not much time", "a lot of friends / a lot of rice", "some bread · any eggs?"],
     examples: [
@@ -65,7 +65,7 @@ export const a2Points: GrammarPoint[] = [
     title: L("And, but, because, so", "And, but, because, so", "And, but, because, so"),
     rule: L(
       "And adds information. But shows contrast. Because gives a reason. So gives a result. Don't use because and so together in one sentence.",
-      "And bổ sung thông tin. But diễn tả sự đối lập. Because nêu lý do. So nêu kết quả. Không dùng because và so cùng lúc trong một câu.",
+      "And **bổ sung thông tin**. But diễn tả **sự đối lập**. Because nêu **lý do**. So nêu **kết quả**. **Không dùng because và so cùng lúc** trong một câu.",
       "And añade información. But muestra contraste. Because da una razón. So da un resultado. No uses because y so juntos en la misma frase."),
     forms: ["I like tea and coffee.", "It's cheap but slow.", "I stayed home because I was ill.", "I was ill, so I stayed home."],
     examples: [
@@ -93,7 +93,7 @@ export const a2Points: GrammarPoint[] = [
     title: L("Going to for plans", "Going to cho dự định", "Going to para planes"),
     rule: L(
       "Use am/is/are going to + base verb for plans you have already decided and for predictions you can see now (Look at the clouds. It's going to rain).",
-      "Dùng am/is/are going to + động từ nguyên mẫu cho dự định đã quyết định và dự đoán dựa trên dấu hiệu hiện tại (Look at the clouds. It's going to rain).",
+      "Dùng am/is/are going to + động từ nguyên mẫu cho **dự định đã quyết định** và **dự đoán dựa trên dấu hiệu hiện tại** (Look at the clouds. It's going to rain).",
       "Usa am/is/are going to + verbo base para planes ya decididos y predicciones que se ven ahora (Look at the clouds. It's going to rain)."),
     forms: ["I'm going to study tonight.", "She isn't going to come.", "Are you going to buy it?"],
     examples: [
@@ -121,7 +121,7 @@ export const a2Points: GrammarPoint[] = [
     title: L("Comparative adjectives", "So sánh hơn", "Comparativos"),
     rule: L(
       "Compare two things with a comparative + than. Short adjectives add -er (cheaper); long adjectives use more (more expensive). Irregular: good → better, bad → worse, far → further.",
-      "So sánh hai đối tượng dùng dạng so sánh hơn + than. Tính từ ngắn thêm -er (cheaper); tính từ dài dùng more (more expensive). Bất quy tắc: good → better, bad → worse, far → further.",
+      "**So sánh hai đối tượng** dùng **dạng so sánh hơn** + than. **Tính từ ngắn** thêm -er (cheaper); **tính từ dài** dùng more (more expensive). **Bất quy tắc**: good → better, bad → worse, far → further.",
       "Compara dos cosas con el comparativo + than. Los adjetivos cortos añaden -er (cheaper); los largos usan more (more expensive). Irregulares: good → better, bad → worse, far → further."),
     forms: ["cheap → cheaper than", "big → bigger · easy → easier", "expensive → more expensive than", "good → better · bad → worse"],
     examples: [
@@ -149,7 +149,7 @@ export const a2Points: GrammarPoint[] = [
     title: L("Superlative adjectives", "So sánh nhất", "Superlativos"),
     rule: L(
       "Use the + superlative to compare one thing with a whole group. Short adjectives add -est (the cheapest); long adjectives use the most (the most popular). Irregular: the best, the worst, the furthest.",
-      "Dùng the + so sánh nhất để so sánh một đối tượng với cả nhóm. Tính từ ngắn thêm -est (the cheapest); tính từ dài dùng the most (the most popular). Bất quy tắc: the best, the worst, the furthest.",
+      "Dùng the + so sánh nhất để **so sánh một đối tượng với cả nhóm**. **Tính từ ngắn** thêm -est (the cheapest); **tính từ dài** dùng the most (the most popular). Bất quy tắc: the best, the worst, the furthest.",
       "Usa the + superlativo para comparar una cosa con todo un grupo. Los cortos añaden -est (the cheapest); los largos usan the most (the most popular). Irregulares: the best, the worst, the furthest."),
     forms: ["the tallest · the biggest · the happiest", "the most beautiful", "the best · the worst", "…in the world / of all"],
     examples: [
@@ -177,7 +177,7 @@ export const a2Points: GrammarPoint[] = [
     title: L("Possessive 's and s'", "Sở hữu cách 's và s'", "El posesivo 's y s'"),
     rule: L(
       "Add 's to a person or animal to show possession: Minh's phone. Plural nouns ending in -s take only an apostrophe: my parents' house. Irregular plurals take 's: the children's room.",
-      "Thêm 's sau người hoặc con vật để chỉ sở hữu: Minh's phone. Danh từ số nhiều tận cùng -s chỉ thêm dấu nháy: my parents' house. Số nhiều bất quy tắc thêm 's: the children's room.",
+      "Thêm 's sau người hoặc con vật để **chỉ sở hữu**: Minh's phone. **Danh từ số nhiều tận cùng -s chỉ thêm dấu nháy**: my parents' house. **Số nhiều bất quy tắc** thêm 's: the children's room.",
       "Añade 's a una persona o animal para indicar posesión: Minh's phone. Los plurales en -s solo llevan apóstrofo: my parents' house. Los plurales irregulares llevan 's: the children's room."),
     forms: ["Lan's book", "my sister's car", "my parents' house", "the children's toys · people's ideas"],
     examples: [
@@ -205,7 +205,7 @@ export const a2Points: GrammarPoint[] = [
     title: L("Have to / don't have to / must", "Have to / don't have to / must", "Have to / don't have to / must"),
     rule: L(
       "Have to (has to) + base verb means it is necessary. Don't have to means it is not necessary. Must is a strong rule or the speaker's own feeling; mustn't means it is not allowed.",
-      "Have to (has to) + động từ nguyên mẫu: cần thiết phải làm. Don't have to: không cần làm. Must: quy định mạnh hoặc cảm nhận của người nói; mustn't: không được phép.",
+      "Have to (has to) + động từ nguyên mẫu: **cần thiết phải làm**. Don't have to: **không cần làm**. Must: **quy định mạnh** hoặc cảm nhận của người nói; mustn't: **không được phép**.",
       "Have to (has to) + verbo base: es necesario. Don't have to: no es necesario. Must: una norma fuerte o la opinión del hablante; mustn't: no está permitido."),
     forms: ["I have to work. · She has to wear a uniform.", "You don't have to pay. (not necessary)", "You must stop. · You mustn't smoke. (not allowed)", "Do you have to…?"],
     examples: [
@@ -233,7 +233,7 @@ export const a2Points: GrammarPoint[] = [
     title: L("Should for advice", "Should (lời khuyên)", "Should (consejo)"),
     rule: L(
       "Use should + base verb to give advice or say what is a good idea; shouldn't for a bad idea. Ask for advice with Should I…?",
-      "Dùng should + động từ nguyên mẫu để khuyên hoặc nói điều nên làm; shouldn't cho điều không nên. Xin lời khuyên: Should I…?",
+      "Dùng should + động từ nguyên mẫu để **khuyên** hoặc nói **điều nên làm**; shouldn't cho **điều không nên**. Xin lời khuyên: Should I…?",
       "Usa should + verbo base para aconsejar o decir qué es buena idea; shouldn't para una mala idea. Para pedir consejo: Should I…?"),
     forms: ["You should rest.", "He shouldn't drink so much coffee.", "Should I call her?", "I think you should…"],
     examples: [
@@ -261,7 +261,7 @@ export const a2Points: GrammarPoint[] = [
     title: L("Will and going to", "Will và going to", "Will y going to"),
     rule: L(
       "Use will + base verb for decisions made at the moment of speaking, offers and promises, and general predictions. Use going to for plans decided before. Won't = will not.",
-      "Dùng will + động từ nguyên mẫu cho quyết định ngay lúc nói, lời đề nghị, lời hứa và dự đoán chung. Dùng going to cho dự định đã có trước. Won't = will not.",
+      "Dùng will + động từ nguyên mẫu cho **quyết định ngay lúc nói**, **lời đề nghị**, **lời hứa** và **dự đoán chung**. Dùng going to cho **dự định đã có trước**. Won't = will not.",
       "Usa will + verbo base para decisiones tomadas al hablar, ofrecimientos, promesas y predicciones generales. Usa going to para planes decididos antes. Won't = will not."),
     forms: ["I'll help you. (offer)", "I'll have the chicken. (decision now)", "It will be sunny tomorrow. (prediction)", "I'm going to… (plan already made)"],
     examples: [
@@ -289,7 +289,7 @@ export const a2Points: GrammarPoint[] = [
     title: L("Past continuous", "Quá khứ tiếp diễn", "Pasado continuo"),
     rule: L(
       "Use was/were + verb-ing for an action in progress at a time in the past. With the past simple it shows a longer action interrupted by a short one: I was cooking when the phone rang.",
-      "Dùng was/were + động từ-ing cho hành động đang diễn ra tại một thời điểm trong quá khứ. Kết hợp với quá khứ đơn để diễn tả hành động dài bị hành động ngắn xen vào: I was cooking when the phone rang.",
+      "Dùng was/were + động từ-ing cho hành động **đang diễn ra tại một thời điểm trong quá khứ**. Kết hợp với quá khứ đơn để diễn tả **hành động dài bị hành động ngắn xen vào**: I was cooking when the phone rang.",
       "Usa was/were + verbo-ing para una acción en curso en un momento pasado. Con el pasado simple muestra una acción larga interrumpida por otra corta: I was cooking when the phone rang."),
     forms: ["I / he / she / it was working", "you / we / they were working", "…when + past simple", "while + past continuous"],
     examples: [
@@ -317,7 +317,7 @@ export const a2Points: GrammarPoint[] = [
     title: L("Present perfect", "Thì hiện tại hoàn thành", "Pretérito perfecto"),
     rule: L(
       "Use have/has + past participle for experiences in your life up to now (ever, never) and for past actions with a result now (I've lost my key). Don't use it with a finished time like yesterday or in 2020; use the past simple there.",
-      "Dùng have/has + quá khứ phân từ cho trải nghiệm tính đến hiện tại (ever, never) và hành động trong quá khứ có kết quả ở hiện tại (I've lost my key). Không dùng với thời điểm đã kết thúc như yesterday, in 2020; khi đó dùng quá khứ đơn.",
+      "Dùng have/has + quá khứ phân từ cho **trải nghiệm tính đến hiện tại** (ever, never) và hành động trong quá khứ có **kết quả ở hiện tại** (I've lost my key). Không dùng với thời điểm đã kết thúc như yesterday, in 2020; khi đó dùng **quá khứ đơn**.",
       "Usa have/has + participio para experiencias hasta ahora (ever, never) y acciones pasadas con resultado presente (I've lost my key). No lo uses con un tiempo terminado como yesterday o in 2020; ahí va el pasado simple."),
     forms: ["I've / you've / we've / they've visited", "he's / she's / it's finished", "Have you ever…? — Yes, I have.", "I've never… · She hasn't…"],
     examples: [
@@ -345,7 +345,7 @@ export const a2Points: GrammarPoint[] = [
     title: L("Zero and first conditional", "Câu điều kiện loại 0 và loại 1", "Condicional cero y primer condicional"),
     rule: L(
       "Zero conditional: If + present, present — for things that are always true (If you heat ice, it melts). First conditional: If + present, will + base verb — for a real possibility in the future (If it rains, we'll stay home). Don't use will after if.",
-      "Điều kiện loại 0: If + hiện tại, hiện tại — cho sự thật luôn đúng (If you heat ice, it melts). Loại 1: If + hiện tại, will + động từ nguyên mẫu — cho khả năng có thật ở tương lai (If it rains, we'll stay home). Không dùng will sau if.",
+      "Điều kiện loại 0: If + hiện tại, hiện tại — cho **sự thật luôn đúng** (If you heat ice, it melts). Loại 1: If + hiện tại, will + động từ nguyên mẫu — cho **khả năng có thật ở tương lai** (If it rains, we'll stay home). **Không dùng will sau if**.",
       "Condicional cero: If + presente, presente — para verdades generales (If you heat ice, it melts). Primer condicional: If + presente, will + verbo base — para una posibilidad real futura (If it rains, we'll stay home). No uses will después de if."),
     forms: ["If you press this, the light comes on.", "If you study, you'll pass.", "We'll be late if we don't hurry.", "unless = if … not"],
     examples: [

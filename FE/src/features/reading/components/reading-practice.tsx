@@ -1,5 +1,6 @@
 "use client";
 
+import { Emphasis } from "@/components/emphasis";
 import { FinishedBadge } from "@/components/finished-badge";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { LessonBackBar } from "@/components/lesson-back-bar";
@@ -10,7 +11,7 @@ import { ArrowLeft, ArrowRight, BookOpen, RotateCcw, Check, X } from "lucide-rea
 import { useLocale } from "@/i18n/locale-provider";
 import { learningContentLocale } from "@/i18n/messages";
 import type { ReadingLesson } from "../catalog";
-import { lessonFromRow, useLessonContent } from "@/features/lesson-content";
+import { lessonFromRow, localizedText, useLessonContent } from "@/features/lesson-content";
 import { optionLetter, readingToeicCopy } from "@/i18n/reading-toeic";
 import { useCompactLayout } from "@/components/use-compact-layout";
 import { LessonActionBar } from "@/components/lesson-action-bar";
@@ -19,6 +20,9 @@ import { useTabScroll } from "@/components/use-tab-scroll";
 import { useLessonParam } from "@/components/use-lesson-param";
 import { lessonStepsCopy } from "@/i18n/lesson-steps";
 import { ReadingPassage } from "./reading-passage";
+import { ExamReadingSession } from "./exam-reading-session";
+import { examReadingFormats, questionCount, type ExamReadingSet } from "../exam-reading";
+import { readingExamCopy } from "@/i18n/reading-exam";
 import styles from "./reading-practice.module.css";
 
 export function ReadingPractice() {
@@ -30,22 +34,29 @@ export function ReadingPractice() {
     toeic: rows.filter(row => row.format === "toeic").map(row => lessonFromRow<ReadingLesson>(row)),
     ielts: rows.filter(row => row.format === "ielts").map(row => lessonFromRow<ReadingLesson>(row)),
   };
-  const [level, setLevel] = useState<"all" | ReadingLesson["level"]>("all");
-  const [collection, setCollection] = useState<"stories" | "toeic" | "ielts">("stories");
-  const source = collections[collection];
-  const levels = [...new Set(source.map(item => item.level))].toSorted();
+  // READING-004: A1–A2+ exam-style sets form the "Exam starter" collection.
+  const e = readingExamCopy[locale];
+  const starterSets = rows.filter(row => (examReadingFormats as readonly string[]).includes(row.format)).map(row => lessonFromRow<ExamReadingSet>(row));
+  const [level, setLevel] = useState<string>("all");
+  const [collection, setCollection] = useState<"stories" | "toeic" | "ielts" | "starter">("stories");
+  const [examSet, setExamSet] = useState<ExamReadingSet | null>(null);
+  const source: readonly ReadingLesson[] = collection === "starter" ? [] : collections[collection];
+  const levels = collection === "starter" ? [...new Set(starterSets.map(item => item.level))].toSorted() : [...new Set(source.map(item => item.level))].toSorted();
   const shown = level === "all" ? source : source.filter(item => item.level === level);
   const [lesson, setLesson] = useState<ReadingLesson | null>(null);
   const libraryTitle = useRef<HTMLHeadingElement>(null);
   const [returned, setReturned] = useState(false);
-  useEffect(() => { if (returned && !lesson) libraryTitle.current?.focus(); }, [returned, lesson]);
+  useEffect(() => { if (returned && !lesson && !examSet) libraryTitle.current?.focus(); }, [returned, lesson, examSet]);
   useLessonParam(id => {
     for (const [name, list] of [["stories", collections.stories], ["toeic", collections.toeic], ["ielts", collections.ielts]] as const) {
       const found = list.find(item => item.id === id);
       if (found) { setCollection(name); setLesson(found); return true; }
     }
+    const exam = starterSets.find(item => item.id === id);
+    if (exam) { setCollection("starter"); setExamSet(exam); return true; }
     return false;
   }, "lesson", content.isSuccess);
+  if (examSet) return <ExamReadingSession key={examSet.id} set={examSet} onExit={() => { setExamSet(null); setReturned(true); }} />;
   if (lesson) return <ReadingSession key={lesson.id} lesson={lesson} onExit={() => { setLesson(null); setReturned(true); }} />;
   return <section className={styles.panel} aria-labelledby="reading-title">
     <header className={styles.heading}>
@@ -60,14 +71,21 @@ export function ReadingPractice() {
 
     <div className={styles.stickyFilters}>
       <fieldset className={styles.filters}><legend>{x.collection}</legend>
-        {(["stories", "toeic", "ielts"] as const).map(value => <label key={value}><input type="radio" name="reading-collection" checked={collection === value} onChange={() => { setCollection(value); setLevel("all"); }} />{x[value]}</label>)}
+        {(["stories", "toeic", "ielts", "starter"] as const).map(value => <label key={value}><input type="radio" name="reading-collection" checked={collection === value} onChange={() => { setCollection(value); setLevel("all"); }} />{value === "starter" ? e.starter : x[value]}</label>)}
       </fieldset>
       <fieldset className={styles.filters}><legend>{t.readingLevel}</legend>
         {(["all", ...levels] as const).map(value => <label key={value}><input type="radio" name="reading-level" checked={level === value} onChange={() => setLevel(value)} />{value === "all" ? t.readingAll : value}</label>)}
       </fieldset>
     </div>
-    {collection !== "stories" && <section className={styles.toeicIntro} aria-labelledby="reading-toeic-title"><h2 id="reading-toeic-title">{collection === "toeic" ? x.toeicTitle : x.ieltsTitle}</h2><p>{collection === "toeic" ? x.toeicNotice : x.ieltsNotice}</p></section>}
-    <div key={`${collection}:${level}`} className={styles.cards}>{content.isSuccess && shown.toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <AppCard className={styles.card} key={item.id}>
+    {(collection === "toeic" || collection === "ielts") && <section className={styles.toeicIntro} aria-labelledby="reading-toeic-title"><h2 id="reading-toeic-title">{collection === "toeic" ? x.toeicTitle : x.ieltsTitle}</h2><p>{collection === "toeic" ? x.toeicNotice : x.ieltsNotice}</p></section>}
+    {collection === "starter" && <>
+      <section className={styles.toeicIntro} aria-labelledby="reading-starter-title"><h2 id="reading-starter-title">{e.starterTitle}</h2><p>{e.starterNotice}</p></section>
+      <div key={`starter:${level}`} className={styles.cards}>{content.isSuccess && starterSets.filter(item => level === "all" || item.level === level).map(item => <AppCard className={styles.card} key={item.id}>
+        <BookOpen aria-hidden="true" size={24} /><span className={styles.level}>{item.level}</span><FinishedBadge section="reading" id={item.id} /><span className={styles.textType}>{starterTag(item, e)}</span>
+        <h2 lang="en">{item.title}</h2><p>{questionCount(item)} {t.readingQuestionsCount}</p>
+        <button type="button" onClick={() => setExamSet(item)} aria-label={`${t.readingStart}: ${item.title}`}>{t.readingStart}<ArrowRight size={17} aria-hidden="true" /></button>
+      </AppCard>)}</div></>}
+    <div key={`${collection}:${level}`} className={styles.cards}>{content.isSuccess && collection !== "starter" && shown.toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <AppCard className={styles.card} key={item.id}>
       <BookOpen aria-hidden="true" size={24} /><span className={styles.level}>{item.level}</span><FinishedBadge section="reading" id={item.id} />{item.textType && <span className={styles.textType}>{x[item.textType]}</span>}
       <h2 lang="en">{item.title}</h2><p>{item.questions.length} {t.readingQuestionsCount} · ~{Math.max(1, Math.ceil(item.paragraphs.join(" ").split(/\s+/).length / 180))} min · {item.vocabulary.length} {t.readingVocabulary.toLowerCase()}</p>
       <button type="button" onClick={() => setLesson(item)} aria-label={`${t.readingStart}: ${item.title}`}>{t.readingStart}<ArrowRight size={17} aria-hidden="true" /></button>
@@ -121,7 +139,7 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
         <ReadingPassage lesson={lesson} />
         {/* Vietnamese and Spanish translations sit inline in the passage; English readers keep the summary. */}
         {contentLocale === "en" && <details><summary>{t.readingSummary}</summary><p lang="en">{lesson.translation.en}</p></details>}
-        <details><summary>{t.readingVocabulary} · {lesson.vocabulary.length}</summary><dl>{lesson.vocabulary.map(item => <div key={item.word}><dt lang="en">{item.word}</dt><dd>{item.meaning[contentLocale]}</dd></div>)}</dl></details>
+        <details><summary>{t.readingVocabulary} · {lesson.vocabulary.length}</summary><dl>{lesson.vocabulary.map(item => <div key={item.word}><dt lang="en">{item.word}</dt><dd>{localizedText(item.meaning, contentLocale)}</dd></div>)}</dl></details>
       </article>
       <div className={styles.questions} hidden={hide("questions")}>
         {!submitted ? <form className={styles.questionForm} onSubmit={event => { event.preventDefault(); if (!submitted && complete) setSubmitted(true); }}>
@@ -151,11 +169,17 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
             <strong>{answers[question.id] === question.correctIndex ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{answers[question.id] === question.correctIndex ? t.readingCorrect : t.readingIncorrect}</strong>
             <p>{t.readingYourAnswer}: <span lang="en">{letter(answers[question.id], question.options.length)}{question.options[answers[question.id]]}</span></p>
             <p>{t.readingCorrectAnswer}: <span lang="en">{letter(question.correctIndex, question.options.length)}{question.options[question.correctIndex]}</span></p>
-            <p>{question.explanation[contentLocale]}</p>
+            <p><Emphasis text={localizedText(question.explanation, contentLocale)} /></p>
           </article>)}
           <LessonActionBar label={s.actions}><button className={styles.primary} data-action="primary" type="button" onClick={retry}><RotateCcw size={17} aria-hidden="true" />{t.readingRetry}</button></LessonActionBar>
         </section>}
       </div>
     </div>
   </section>;
+}
+
+function starterTag(item: ExamReadingSet, e: (typeof readingExamCopy)["en"]) {
+  if (item.kind === "part5") return e.part5;
+  if (item.kind === "part6") return e.part6;
+  return item.variant === "part7" ? e.part7 : item.variant === "notice" ? e.notice : e.tfng;
 }

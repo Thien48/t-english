@@ -6,10 +6,14 @@ import { toeicReadingLessons } from "@/features/reading/toeic-lessons";
 import { ieltsReadingLessons } from "@/features/reading/ielts-lessons";
 import { listeningLessons } from "@/features/listening/catalog";
 import { toeicListeningSets } from "@/features/listening/toeic-listening";
+import { isExamSet, starterListeningSets } from "@/features/listening/exam-starter-sets";
+import { examReadingFormat, examReadingSets, questionCount } from "@/features/reading/exam-reading-sets";
 import { gapFillExercises } from "@/features/listening/gap-fill";
 import { dictationSentences } from "@/features/listening/dictation";
 import { extraListeningQuestions } from "@/features/listening/extra-questions";
 import { speakingTopics } from "@/features/speaking/catalog";
+import { speakingTasks } from "@/features/speaking/exam-speaking-tasks";
+import { stepCount } from "@/features/speaking/exam-speaking";
 import { writingLessons } from "@/features/writing/lessons";
 import { authoredWord, splitSentences } from "@/features/reading/word-entries";
 import { sentenceTranslations } from "@/features/reading/sentence-translations";
@@ -40,6 +44,8 @@ export function documentHash(document: Pick<LessonDocument, "section" | "cefr" |
   return contentHash({ section, cefr, format, bodySchemaVersion, body, resumeSchema });
 }
 
+// The lessons.cefr column (V20) allows A0–C2 only; the editorial "A2+" tag stays in the body and is stored as A2.
+const storedCefr = (level: string) => level === "A2+" ? "A2" : level;
 const finish = (draft: Draft): LessonDocument => ({ ...draft, sha256: documentHash(draft) });
 
 // Resume positions are not written for these lessons yet (CONTENT-007 decides); the schema keeps that option open and
@@ -58,6 +64,13 @@ export function collectLessonDocuments(): LessonDocument[] {
       body: { lesson, authoredWords, sentenceTranslations: sentenceTranslations[lesson.id] ?? {}, exampleTranslations: lessonExampleTranslations }, resumeSchema: { schemaVersion: 1, stepKeys: ["read", "questions"], itemCount: lesson.questions.length },
     });
   }
+  // READING-004: A1–A2+ exam-style reading sets (Part 5, Part 6, Part 7, notices, True / False / Not Given).
+  for (const set of examReadingSets) {
+    documents.push({
+      key: `reading:${set.id}`, section: "reading", cefr: storedCefr(set.level), format: examReadingFormat(set), bodySchemaVersion: 1,
+      body: { set }, resumeSchema: { schemaVersion: 1, stepKeys: set.kind === "part5" ? ["questions"] : ["read", "questions"], itemCount: questionCount(set) },
+    });
+  }
   for (const lesson of listeningLessons) {
     const gaps = gapFillExercises[lesson.id] ?? [], dictation = dictationSentences[lesson.id] ?? [];
     const extraQuestions = extraListeningQuestions[lesson.id] ?? [];
@@ -74,10 +87,31 @@ export function collectLessonDocuments(): LessonDocument[] {
       body: { set }, resumeSchema: { schemaVersion: 1, stepKeys: ["listen", "questions"], itemCount: items },
     });
   }
+  // LISTENING-009: A1–A2+ exam-style sets. Parts 2–4 keep the TOEIC-style format names; the other kinds get their own.
+  for (const set of starterListeningSets) {
+    if (!isExamSet(set)) {
+      documents.push({
+        key: `listening:${set.id}`, section: "listening", cefr: storedCefr(set.level), format: `toeic-part${set.part}`, bodySchemaVersion: 1,
+        body: { set }, resumeSchema: { schemaVersion: 1, stepKeys: ["listen", "questions"], itemCount: set.part === 2 ? set.items.length : set.questions.length },
+      });
+      continue;
+    }
+    documents.push({
+      key: `listening:${set.id}`, section: "listening", cefr: storedCefr(set.level), format: set.kind === "photo" ? "toeic-part1" : set.kind === "dictation" ? "listening-dictation" : "ielts-section1-form", bodySchemaVersion: 1,
+      body: { set }, resumeSchema: { schemaVersion: 1, stepKeys: ["listen", "questions"], itemCount: set.kind === "form" ? set.fields.length : set.items.length },
+    });
+  }
   for (const topic of speakingTopics) {
     documents.push({
       key: `speaking:${topic.id}`, section: "speaking", cefr: topic.level, format: "topic", bodySchemaVersion: 1,
       body: { topic }, resumeSchema: { schemaVersion: 1, stepKeys: ["prepare", "record"] },
+    });
+  }
+  // SPEAKING-003: exam-format speaking tasks (TOEIC Speaking questions 1–11, IELTS Speaking Parts 1–3).
+  for (const task of speakingTasks) {
+    documents.push({
+      key: `speaking:${task.id}`, section: "speaking", cefr: task.level, format: "exam-speaking", bodySchemaVersion: 1,
+      body: { task }, resumeSchema: { schemaVersion: 1, stepKeys: ["prepare", "record"], itemCount: stepCount(task) },
     });
   }
   for (const lesson of writingLessons) {

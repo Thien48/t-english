@@ -1,0 +1,272 @@
+# VOCAB-010 IELTS track sets (units 29-38), words from the NGSL 1.2 B1/B2 band data. Same format as track-sets-toeic.txt:
+# word | part of speech | Spanish meaning | common collocation | original example sentence
+
+## 29 | ielts | Education and research | Giáo dục và nghiên cứu | Educación e investigación
+concept | noun | concepto | a basic concept | The teacher explained the concept with a simple picture.
+technique | noun | técnica | a study technique | A good study technique saves a lot of time.
+demonstrate | verb | demostrar | demonstrate a skill | The students demonstrated their skills in the final project.
+investigation | noun | investigación | a detailed investigation | A detailed investigation found the cause of the problem.
+experiment | noun | experimento | carry out an experiment | We carried out an experiment in the school laboratory.
+assess | verb | evaluar | assess progress | Teachers assess progress with a short test each month.
+explore | verb | explorar | explore an idea | The essay explores the idea of lifelong learning.
+concentrate | verb | concentrarse | concentrate on a task | It is hard to concentrate on a task in a noisy room.
+predict | verb | predecir | predict the result | Scientists cannot always predict the result of a study.
+definition | noun | definición | give a definition | Please give a definition of the word in your own words.
+comparison | noun | comparación | make a comparison | The table makes a comparison between two groups of students.
+characteristic | noun | característica | a typical characteristic | Curiosity is a typical characteristic of good learners.
+explanation | noun | explicación | a clear explanation | She gave a clear explanation of the rules.
+analyze | verb | analizar | analyze the data | The class analyzed the data from the survey.
+intelligence | noun | inteligencia | artificial intelligence | Artificial intelligence is changing how we study languages.
+presentation | noun | presentación | give a presentation | Each student gives a presentation at the end of the course.
+academic | adjective | académico | academic writing | Academic writing needs a clear and formal style.
+scientific | adjective | científico | a scientific method | They used a scientific method to test the idea.
+outline | noun | esquema | write an outline | Write an outline before you start your essay.
+criteria | noun | criterios | meet the criteria | Your essay must meet all the criteria in the guide.
+examination | noun | examen | pass an examination | He passed the final examination with a high mark.
+interpretation | noun | interpretación | a different interpretation | The graph allows more than one interpretation.
+assumption | noun | suposición | make an assumption | The study makes the assumption that all groups are equal.
+observation | noun | observación | careful observation | Careful observation is the first step of the study.
+educational | adjective | educativo | an educational system | The country has a strong educational system.
+
+## 30 | ielts | Environment and nature | Môi trường và thiên nhiên | Medio ambiente y naturaleza
+climate | noun | clima | climate change | Climate change affects farmers around the world.
+environmental | adjective | medioambiental | environmental damage | Cars cause serious environmental damage in big cities.
+pollution | noun | contaminación | air pollution | Air pollution is a growing problem in many cities.
+disaster | noun | desastre | a natural disaster | The village was hit by a natural disaster last year.
+flood | noun | inundación | a flood warning | A flood destroyed many homes along the river.
+desert | noun | desierto | cross a desert | Few plants can grow in the desert.
+storm | noun | tormenta | a heavy storm | A heavy storm closed the airport for two days.
+forest | noun | bosque | a tropical forest | The forest is home to thousands of animals.
+coast | noun | costa | along the coast | The road runs along the coast for fifty kilometers.
+landscape | noun | paisaje | a rural landscape | Wind farms have changed the rural landscape.
+crop | noun | cultivo | grow a crop | Farmers grow a different crop each year.
+temperature | noun | temperatura | a high temperature | The average temperature has risen by one degree.
+planet | noun | planeta | protect the planet | We all share responsibility for protecting the planet.
+soil | noun | suelo | rich soil | Rich soil helps crops grow well.
+ocean | noun | océano | the Pacific Ocean | The Pacific Ocean is the largest ocean on Earth.
+universe | noun | universo | the universe | Scientists study how the universe began.
+solar | adjective | solar | solar energy | Solar energy is becoming cheaper every year.
+shelter | noun | refugio | find shelter | People found shelter from the storm in the school.
+preserve | verb | conservar | preserve the environment | Laws help preserve the environment for future generations.
+destroy | verb | destruir | destroy a habitat | Building a road can destroy a habitat.
+survive | verb | sobrevivir | survive in the wild | Some animals cannot survive in the wild any more.
+hunt | verb | cazar | hunt for food | Early humans hunted for food in groups.
+freeze | verb | helarse | freeze in winter | The lake freezes every winter.
+territory | noun | territorio | a large territory | Each wolf pack defends a large territory.
+rural | adjective | rural | rural areas | Fewer young people want to live in rural areas.
+
+## 31 | ielts | Technology and science | Công nghệ và khoa học | Tecnología y ciencia
+discovery | noun | descubrimiento | a major discovery | The discovery of antibiotics saved millions of lives.
+formula | noun | fórmula | a chemical formula | The teacher wrote the formula on the board.
+phenomenon | noun | fenómeno | a natural phenomenon | A rainbow is a natural phenomenon.
+evolution | noun | evolución | the theory of evolution | The book explains the theory of evolution simply.
+measurement | noun | medición | an accurate measurement | An accurate measurement is essential in this experiment.
+genetic | adjective | genético | genetic research | Genetic research may help to cure some diseases.
+hypothesis | noun | hipótesis | test a hypothesis | The team tested the hypothesis in three countries.
+automatically | adverb | automáticamente | change automatically | The lights turn on automatically at night.
+device | noun | dispositivo | an electronic device | Many people carry more than one electronic device.
+electronic | adjective | electrónico | electronic equipment | Recycling electronic equipment protects the environment.
+digital | adjective | digital | digital technology | Digital technology has changed the way we shop.
+database | noun | base de datos | store in a database | The results are stored in a database.
+platform | noun | plataforma | an online platform | Many teachers now use an online platform for homework.
+website | noun | sitio web | visit a website | You can find the full report on our website.
+server | noun | servidor | a network server | The server was down for two hours.
+mechanism | noun | mecanismo | a simple mechanism | The clock has a very simple mechanism.
+generate | verb | generar | generate electricity | Wind turbines generate electricity without producing smoke.
+extract | verb | extraer | extract information | The program can extract information from any document.
+convert | verb | convertir | convert energy | Plants convert sunlight into energy.
+transform | verb | transformar | transform society | The internet has transformed society in thirty years.
+invent | verb | inventar | invent a machine | Who invented the first telephone?
+substance | noun | sustancia | a harmful substance | The test found a harmful substance in the water.
+filter | noun | filtro | a water filter | A simple filter can clean the water.
+psychological | adjective | psicológico | psychological effects | The study looks at the psychological effects of noise.
+biological | adjective | biológico | a biological process | Digestion is a biological process.
+
+## 32 | ielts | Health and the body | Sức khỏe và cơ thể | Salud y cuerpo
+symptom | noun | síntoma | a common symptom | A cough is a common symptom of the flu.
+infection | noun | infección | a bacterial infection | The doctor gave him medicine for the infection.
+virus | noun | virus | spread a virus | The virus spreads quickly in crowded places.
+surgery | noun | cirugía | have surgery | She had surgery on her knee last spring.
+therapy | noun | terapia | physical therapy | Physical therapy helped him walk again.
+injury | noun | lesión | a serious injury | A serious injury ended his career.
+illness | noun | enfermedad | a long illness | After a long illness, she returned to work.
+diet | noun | dieta | a balanced diet | A balanced diet includes fruit and vegetables.
+protein | noun | proteína | rich in protein | Fish and beans are rich in protein.
+cancer | noun | cáncer | cancer research | Cancer research has made great progress.
+medicine | noun | medicina | take medicine | Take this medicine twice a day.
+mental | adjective | mental | mental health | Exercise is good for your mental health.
+depression | noun | depresión | suffer from depression | Many people suffer from depression at some point.
+anxiety | noun | ansiedad | feel anxiety | Exams can cause a lot of anxiety.
+muscle | noun | músculo | build muscle | Regular exercise helps to build muscle.
+wound | noun | herida | clean a wound | Clean the wound with water before you cover it.
+recovery | noun | recuperación | a quick recovery | He made a quick recovery after the operation.
+injure | verb | herir, lesionar | injure a leg | Two players were injured in the match.
+clinical | adjective | clínico | a clinical trial | The drug is now in a clinical trial.
+gene | noun | gen | a gene for | Scientists found a gene linked to the disease.
+breath | noun | aliento, respiración | take a deep breath | Take a deep breath and relax your shoulders.
+emotion | noun | emoción | show emotion | He found it hard to show emotion in public.
+fat | noun | grasa | reduce fat | Doctors advise people to reduce fat in their diet.
+weak | adjective | débil | feel weak | After the illness, she still felt weak.
+comfort | noun | consuelo, comodidad | provide comfort | Music can provide comfort in difficult times.
+
+## 33 | ielts | Society and law | Xã hội và pháp luật | Sociedad y ley
+justice | noun | justicia | a sense of justice | Everyone has the right to justice.
+criminal | noun | delincuente | catch a criminal | The police caught the criminal after two weeks.
+legislation | noun | legislación | new legislation | New legislation protects workers from unfair treatment.
+regulate | verb | regular | regulate prices | The government tries to regulate the price of medicine.
+restriction | noun | restricción | impose a restriction | The city placed a restriction on large trucks.
+freedom | noun | libertad | freedom of speech | Freedom of speech is protected by law.
+equal | adjective | igual | equal rights | All citizens should have equal rights.
+democracy | noun | democracia | a modern democracy | A strong press is important in a democracy.
+violence | noun | violencia | reduce violence | The program aims to reduce violence among young people.
+protest | noun | protesta | a peaceful protest | Thousands joined a peaceful protest in the capital.
+reform | noun | reforma | tax reform | Tax reform was the main subject of the debate.
+consequence | noun | consecuencia | a serious consequence | Climate change has serious consequences for farmers.
+crisis | noun | crisis | an economic crisis | The country faced an economic crisis in 2008.
+trend | noun | tendencia | a growing trend | Working from home is a growing trend.
+safety | noun | seguridad | road safety | Road safety is a priority for the city.
+threat | noun | amenaza | a serious threat | Plastic is a serious threat to sea animals.
+protection | noun | protección | environmental protection | The law gives better protection to young workers.
+minority | noun | minoría | a minority group | The report looks at the rights of every minority group.
+immigration | noun | inmigración | immigration policy | The new immigration policy was widely discussed.
+diversity | noun | diversidad | cultural diversity | Cultural diversity makes our city more interesting.
+ban | noun | prohibición | a ban on | There is a ban on smoking in public buildings.
+penalty | noun | sanción | a heavy penalty | Drivers face a heavy penalty for speeding.
+illegal | adjective | ilegal | an illegal act | Parking here is illegal after six in the evening.
+obligation | noun | obligación | a legal obligation | Employers have a legal obligation to keep staff safe.
+privilege | noun | privilegio | a rare privilege | Studying abroad is a privilege that few people have.
+
+## 34 | ielts | Work and the economy | Công việc và kinh tế | Trabajo y economía
+revenue | noun | ingresos | annual revenue | The firm's annual revenue grew by ten percent.
+invest | verb | invertir | invest in education | Governments should invest in education.
+finance | noun | finanzas | personal finance | A course in personal finance is useful for students.
+manufacture | verb | fabricar | manufacture goods | The factory manufactures goods for export.
+industrial | adjective | industrial | industrial growth | Industrial growth has raised living standards.
+export | noun | exportación | rice exports | Rice exports increased last year.
+import | noun | importación | imports of oil | The country depends on imports of oil.
+debt | noun | deuda | pay off a debt | Many students leave university with a large debt.
+insurance | noun | seguro | health insurance | Health insurance covers most of the cost.
+payment | noun | pago | make a payment | You can make a payment online.
+fee | noun | tarifa, cuota | a membership fee | The membership fee is paid once a year.
+asset | noun | activo, ventaja | a valuable asset | Good communication is a valuable asset at work.
+expense | noun | gasto | cut an expense | Housing is the biggest expense for most families.
+loan | noun | préstamo | take out a loan | They took out a loan to buy a house.
+negotiate | verb | negociar | negotiate a deal | The two firms negotiated a deal over three days.
+supplier | noun | proveedor | a main supplier | The shop changed its main supplier last year.
+retirement | noun | jubilación | retirement age | The retirement age will rise to sixty-seven.
+poverty | noun | pobreza | reduce poverty | The program helped to reduce poverty in the region.
+wealth | noun | riqueza | create wealth | New industries create wealth for the whole region.
+inflation | noun | inflación | high inflation | High inflation makes everyday goods more expensive.
+currency | noun | moneda | a foreign currency | Tourists can change money into the local currency.
+innovation | noun | innovación | technological innovation | Technological innovation drives economic growth.
+efficiency | noun | eficiencia | improve efficiency | New machines improved the efficiency of the factory.
+retail | noun | comercio minorista | the retail industry | The retail industry employs millions of people.
+enterprise | noun | empresa | a small enterprise | A small enterprise can grow quickly with good ideas.
+
+## 35 | ielts | Travel, tourism and transport | Du lịch và giao thông | Viajes, turismo y transporte
+transport | noun | transporte | public transport | Public transport reduces traffic in the city.
+vehicle | noun | vehículo | an electric vehicle | An electric vehicle produces no smoke.
+route | noun | ruta | a direct route | The direct route takes about two hours.
+journey | noun | viaje | a long journey | The journey from the coast takes three hours.
+accommodation | noun | alojamiento | find accommodation | Students often find accommodation near the campus.
+abroad | adverb | en el extranjero | study abroad | Many young people want to study abroad.
+nearby | adjective | cercano | a nearby town | We stayed in a nearby town for the night.
+urban | adjective | urbano | urban areas | Urban areas are growing faster than the countryside.
+tourism | noun | turismo | rural tourism | Tourism is the main source of income for the island.
+resort | noun | complejo turístico | a beach resort | The beach resort is full in the summer.
+adventure | noun | aventura | an adventure holiday | They went on an adventure holiday in the mountains.
+transportation | noun | transporte | public transportation | Public transportation is cheap and reliable here.
+airline | noun | aerolínea | an airline ticket | The airline cancelled several flights because of the storm.
+arrival | noun | llegada | the arrival time | The arrival time is ten past six.
+border | noun | frontera | cross a border | They crossed the border early in the morning.
+district | noun | distrito | a business district | The hotel is in the business district.
+location | noun | ubicación | a central location | The school has a central location.
+traffic | noun | tráfico | heavy traffic | Heavy traffic made me late for work.
+accident | noun | accidente | a road accident | A road accident blocked the highway.
+fuel | noun | combustible | save fuel | Smaller cars use less fuel.
+engine | noun | motor | a car engine | The engine of the boat is very quiet.
+bridge | noun | puente | build a bridge | They plan to build a bridge across the river.
+overseas | adverb | en el extranjero | travel overseas | She travels overseas twice a year for work.
+remote | adjective | remoto | a remote village | The remote village has no road.
+harbor | noun | puerto | a busy harbor | The harbor is busy with fishing boats at dawn.
+
+## 36 | ielts | Arts, media and culture | Nghệ thuật, truyền thông và văn hóa | Arte, medios y cultura
+tradition | noun | tradición | a local tradition | Eating together is a local tradition.
+cultural | adjective | cultural | cultural events | The city holds cultural events all year.
+literature | noun | literatura | modern literature | She studies modern literature at university.
+novel | noun | novela | write a novel | He wrote his first novel at twenty-five.
+exhibition | noun | exposición | an art exhibition | The art exhibition opens on Saturday.
+festival | noun | festival | a music festival | The music festival attracts visitors from abroad.
+broadcast | noun | emisión | a live broadcast | The live broadcast was watched by millions.
+publication | noun | publicación | a recent publication | The study is a recent publication of the university.
+entertainment | noun | entretenimiento | a form of entertainment | Films are a popular form of entertainment.
+creative | adjective | creativo | a creative idea | She had a creative idea for the poster.
+classical | adjective | clásico | classical music | He listens to classical music while he studies.
+ceremony | noun | ceremonia | an opening ceremony | The opening ceremony began at eight in the evening.
+poetry | noun | poesía | write poetry | She started to write poetry as a teenager.
+narrative | noun | narración | a short narrative | The film tells a simple narrative about a family.
+fiction | noun | ficción | science fiction | I prefer science fiction to history books.
+celebrate | verb | celebrar | celebrate a holiday | Families celebrate the holiday with a big meal.
+religious | adjective | religioso | a religious festival | A religious festival is held in the town each spring.
+ancient | adjective | antiguo | ancient history | The museum has a large collection of ancient coins.
+historical | adjective | histórico | a historical event | The film is based on a historical event.
+fashion | noun | moda | the fashion industry | The fashion industry employs many young designers.
+concert | noun | concierto | attend a concert | We attended a concert in the park.
+journal | noun | revista científica, diario | a scientific journal | The results were published in a scientific journal.
+literary | adjective | literario | a literary prize | The author won a famous literary prize.
+theme | noun | tema | the main theme | The main theme of the book is friendship.
+drama | noun | drama | a television drama | The television drama about a doctor was very popular.
+
+## 37 | ielts | Feelings and personal qualities | Cảm xúc và phẩm chất | Sentimientos y cualidades
+confident | adjective | seguro de sí mismo | feel confident | After the practice, she felt confident about the interview.
+anxious | adjective | ansioso | feel anxious | Many students feel anxious before an exam.
+nervous | adjective | nervioso | a nervous smile | He gave a nervous smile before his speech.
+curious | adjective | curioso | be curious about | Children are curious about everything around them.
+proud | adjective | orgulloso | be proud of | Parents are proud of their children's success.
+grateful | adjective | agradecido | be grateful for | I am grateful for your help with the project.
+honest | adjective | honesto | an honest answer | Please give an honest answer to the question.
+embarrass | verb | avergonzar | embarrass someone | His mistake embarrassed him in front of the class.
+admire | verb | admirar | admire a person | Many young people admire famous scientists.
+regret | noun | arrepentimiento | a deep regret | He felt a deep regret about leaving school early.
+passion | noun | pasión | a passion for | She has a passion for teaching languages.
+pride | noun | orgullo | take pride in | They take pride in their work.
+joy | noun | alegría | jump for joy | The children jumped for joy when they heard the news.
+anger | noun | enfado | express anger | She tried not to express her anger at the meeting.
+guilty | adjective | culpable | feel guilty | I feel guilty about forgetting her birthday.
+satisfaction | noun | satisfacción | job satisfaction | Job satisfaction is higher in small teams.
+excitement | noun | emoción | great excitement | The news was received with great excitement.
+panic | noun | pánico | in a panic | The crowd ran out of the hall in a panic.
+gentle | adjective | amable, suave | a gentle voice | The nurse spoke in a gentle voice.
+lazy | adjective | perezoso | feel lazy | On Sundays I often feel lazy and stay in bed.
+wise | adjective | sabio | a wise decision | Saving money was a wise decision.
+silly | adjective | tonto | a silly mistake | I made a silly mistake in the first question.
+horrible | adjective | horrible | a horrible noise | A horrible noise woke us at midnight.
+fortunate | adjective | afortunado | be fortunate to | We were fortunate to find a seat on the train.
+hesitate | verb | dudar | hesitate to ask | Please do not hesitate to ask for help.
+
+## 38 | ielts | Academic verbs for arguments | Động từ học thuật để lập luận | Verbos académicos para argumentar
+contribute | verb | contribuir | contribute to | Exercise contributes to better sleep.
+adopt | verb | adoptar | adopt a policy | The city adopted a new policy on waste.
+combine | verb | combinar | combine two methods | The study combined two methods of teaching.
+promote | verb | promover | promote health | Schools should promote healthy eating.
+expand | verb | ampliar | expand a business | The firm plans to expand its business abroad.
+enable | verb | permitir | enable people to | New technology enables people to work from home.
+conclude | verb | concluir | conclude that | The researchers concluded that the method works.
+convince | verb | convencer | convince someone | The data convinced many people to change their habits.
+vary | verb | variar | vary from | Prices vary from one region to another.
+acknowledge | verb | reconocer | acknowledge a problem | The government acknowledged the problem last year.
+imply | verb | implicar | imply that | The figures imply that sales will rise.
+distinguish | verb | distinguir | distinguish between | It is important to distinguish between fact and opinion.
+emphasize | verb | enfatizar | emphasize the importance | The speaker emphasized the importance of sleep.
+illustrate | verb | ilustrar | illustrate a point | The chart illustrates the changes over ten years.
+criticize | verb | criticar | criticize a policy | Experts criticized the policy for being too slow.
+cite | verb | citar | cite a source | Always cite a source when you use someone's idea.
+specify | verb | especificar | specify a date | Please specify a date for the meeting.
+anticipate | verb | anticipar | anticipate a problem | We anticipate a rise in prices next year.
+adapt | verb | adaptarse | adapt to change | Workers must adapt to change quickly.
+enhance | verb | mejorar | enhance quality | New equipment will enhance the quality of the product.
+encounter | verb | encontrar, toparse con | encounter difficulties | Many learners encounter difficulties with spelling.
+integrate | verb | integrar | integrate into society | New arrivals need help to integrate into society.
+derive | verb | derivar | derive from | The word derives from an old Latin term.
+justify | verb | justificar | justify a decision | The manager had to justify the decision to the board.
+sustain | verb | sostener | sustain growth | A strong economy can sustain growth for many years.

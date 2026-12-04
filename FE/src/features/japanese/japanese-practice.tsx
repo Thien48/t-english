@@ -1,5 +1,6 @@
 "use client";
 
+import { Emphasis } from "@/components/emphasis";
 import { useEffect, useRef, useState } from 'react';
 import { Check, X } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
@@ -14,7 +15,7 @@ type Copy = (typeof japaneseMinnaCopy)['vi'];
 const ranges: [number, number][] = [[1, 5], [6, 10], [11, 15], [16, 20], [21, 25]];
 const counts = [10, 20, 30, 50];
 
-function Prompt({ question, t }: { question: QuizQuestion; t: Copy }) {
+export function Prompt({ question, t }: { question: QuizQuestion; t: Copy }) {
   const p = question.prompt;
   const lead = (text: string) => <p className={styles.promptLead}>{text}</p>;
   switch (p.type) {
@@ -26,6 +27,7 @@ function Prompt({ question, t }: { question: QuizQuestion; t: Copy }) {
     case 'conjugate': return <>{lead(`${t.practice.prompts.conjugate} ${t.forms[p.form]}`)}<p lang="ja" className={`${styles.promptBig} ${styles.jp}`}>{p.word}</p>{p.reading && <p lang="ja" className={`${styles.muted} ${styles.jp}`}>{p.reading}</p>}<p className={styles.muted}><span lang="vi">{p.meaning}</span> · {t.groups[p.group]}</p></>;
     case 'blank': return <>{lead(t.practice.prompts.blank)}<p lang="ja" className={`${styles.promptText} ${styles.jp}`}>{p.sentence}</p></>;
     case 'phraseMeaning': return <>{lead(t.practice.prompts.phraseMeaning)}<p lang="ja" className={`${styles.promptText} ${styles.jp}`}>{p.text}</p><p className={styles.muted}>{t.practice.prompts.situation}: <span lang="vi">{p.situation}</span></p></>;
+    case 'sentenceFor': return <>{lead(t.practice.prompts.phraseFor)}<p lang="vi" className={styles.promptText}>“{p.meaning}”</p><p lang="ja" className={`${styles.muted} ${styles.jp}`}>{p.pattern}</p></>;
     case 'phraseFor': return <>{lead(t.practice.prompts.phraseFor)}<p lang="vi" className={styles.promptText}>“{p.meaning}”</p><p className={styles.muted}>{t.practice.prompts.situation}: <span lang="vi">{p.situation}</span></p></>;
   }
 }
@@ -40,7 +42,7 @@ function promptSummary(question: QuizQuestion, t: Copy) {
     case 'conjugate': return `${p.word} → ${t.forms[p.form]}`;
     case 'blank': return p.sentence;
     case 'phraseMeaning': return p.text;
-    case 'phraseFor': return p.meaning;
+    case 'phraseFor': case 'sentenceFor': return p.meaning;
   }
 }
 
@@ -118,9 +120,9 @@ export function JapanesePractice() {
           {wrong.length > 0 && <>
             <h2 className={styles.label}>{t.practice.review}</h2>
             <ul className={styles.reviewList}>{wrong.map(([item, answer]) => <li key={item.id} className={styles.reviewItem}>
-              <p lang={item.prompt.type === 'wordFor' || item.prompt.type === 'phraseFor' ? 'vi' : 'ja'} className={styles.jp}>{promptSummary(item, t)}</p>
+              <p lang={item.prompt.type === 'wordFor' || item.prompt.type === 'phraseFor' || item.prompt.type === 'sentenceFor' ? 'vi' : 'ja'} className={styles.jp}>{promptSummary(item, t)}</p>
               <p><span className="sr-only">{t.practice.yourAnswer}: </span><span lang={item.optionsLang} className={styles.reviewWrong}>{item.options[answer]}</span> → <span className="sr-only">{t.practice.answer}: </span><span lang={item.optionsLang} className={styles.reviewRight}>{item.options[item.answer]}</span></p>
-              {item.explanation && <p lang="vi" className={styles.muted}>{item.explanation}</p>}
+              {item.explanation && <p lang="vi" className={styles.muted}><Emphasis text={item.explanation} /></p>}
             </li>)}</ul>
           </>}
         </AppCard>
@@ -156,7 +158,7 @@ export function JapanesePractice() {
           <div aria-live="polite">{answered && <div className={styles.feedback}>
             <p className={`${styles.feedbackTitle} ${correct ? styles.feedbackCorrect : styles.feedbackWrong}`}>{correct ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{correct ? t.practice.correct : t.practice.incorrect}</p>
             {!correct && <p>{t.practice.answer}: <strong lang={question.optionsLang} className={question.optionsLang === 'ja' ? styles.jp : ''}>{question.options[question.answer]}</strong></p>}
-            {question.explanation && <p lang="vi">{question.explanation}</p>}
+            {question.explanation && <p lang="vi"><Emphasis text={question.explanation} /></p>}
           </div>}</div>
           {answered && <div className={styles.actionsRow}>
             {question.speak && <SpeakButton id={`practice-${question.id}`} text={question.speak} label={`${t.listen} ${question.speak}`} speech={speech} />}

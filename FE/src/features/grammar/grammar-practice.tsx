@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, BookText, Check, Delete, RotateCcw, Search, X } from "lucide-react";
 import { AppCard } from "@/components/app-card";
+import { Emphasis } from "@/components/emphasis";
+import { RuleText } from "@/components/rule-text";
 import { LessonActionBar } from "@/components/lesson-action-bar";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 import { StepNavigator, useStep } from "@/components/step-navigator";
@@ -12,11 +14,13 @@ import { grammarCopy } from "@/i18n/grammar";
 import { lessonStepsCopy } from "@/i18n/lesson-steps";
 import { learningContentLocale, type Locale } from "@/i18n/messages";
 import { checkDrill, type DrillAnswer, type DrillResult } from "./check";
+import { extraDrills } from "./extra-drills";
+import { viGrammarTerms } from "./glossary";
 import { isReviewed, type Drill, type GrammarPoint } from "./model";
-import { grammarPointById, grammarPoints } from "./points";
+import { allGrammarPoints as grammarPoints, grammarPointById } from "./points";
 import styles from "./grammar-practice.module.css";
 
-const levels = ["A1", "A2"] as const;
+const levels = ["A1", "A2", "B1", "B2"] as const;
 const normalize = (value: string) => value.normalize("NFKC").toLocaleLowerCase();
 
 /** GRAMMAR-001: A1–A2 grammar library. `?point=<id>` opens a point directly (links from path units). */
@@ -99,7 +103,7 @@ function GrammarLesson({ point, onExit }: { point: GrammarPoint; onExit: () => v
     </header>
     <AppCard as="section" className={styles.block} aria-labelledby="grammar-rule">
       <h2 id="grammar-rule">{t.rule}</h2>
-      <p className={styles.rule}>{point.rule[content]}</p>
+      <RuleText text={point.rule[content]} lang={content} className={styles.rule} />
       <h3>{t.forms}</h3>
       <ul className={styles.forms} lang="en">{point.forms.map(form => <li key={form}>{form}</li>)}</ul>
     </AppCard>
@@ -114,7 +118,7 @@ function GrammarLesson({ point, onExit }: { point: GrammarPoint; onExit: () => v
       <ul className={styles.errors}>{point.errors.map(error => <li key={error.wrong}>
         <p className={styles.wrong}><X size={18} aria-hidden="true" /><span className={styles.tag}>{t.wrong}</span><s lang="en">{error.wrong}</s></p>
         <p className={styles.right}><Check size={18} aria-hidden="true" /><span className={styles.tag}>{t.right}</span><span lang="en">{error.right}</span></p>
-        <p className={styles.note}>{error.note[content]}</p>
+        <p className={styles.note}><Emphasis text={error.note[content]} english={content === "vi"} terms={content === "vi" ? viGrammarTerms : undefined} /></p>
       </li>)}</ul>
     </AppCard>
     <LessonActionBar label={lessonStepsCopy[locale].actions} className={styles.actions}>
@@ -130,6 +134,8 @@ function DrillSession({ point, onRule }: { point: GrammarPoint; onRule: () => vo
   const { locale } = useLocale();
   const t = grammarCopy[locale];
   const s = lessonStepsCopy[locale];
+  const extras = useMemo(() => extraDrills(point), [point]);
+  const [inExtra, setInExtra] = useState(false);
   const [drills, setDrills] = useState<readonly Drill[]>(point.drills);
   const [attempts, setAttempts] = useState<Attempt[]>(() => point.drills.map(() => ({})));
   const [finished, setFinished] = useState(false);
@@ -158,7 +164,7 @@ function DrillSession({ point, onRule }: { point: GrammarPoint; onRule: () => vo
     update(value => ({ ...value, result, skipped: false }));
   }
   const advance = () => last ? setFinished(true) : go(current + 1);
-  function retry(subset: readonly Drill[]) { setDrills(subset); setAttempts(subset.map(() => ({}))); setFinished(false); reset(); }
+  function retry(subset: readonly Drill[], extra = inExtra) { setInExtra(extra); setDrills(subset); setAttempts(subset.map(() => ({}))); setFinished(false); reset(); }
   const correctCount = attempts.filter(item => item.result?.status === "correct").length;
   const statusOf = (item: Attempt) => item.result?.status ?? (item.skipped ? "skipped" : "unanswered");
 
@@ -176,7 +182,8 @@ function DrillSession({ point, onRule }: { point: GrammarPoint; onRule: () => vo
       <button type="button" className={styles.secondary} onClick={onRule}>{t.backToRule}</button>
       {correctCount < drills.length
         ? <button type="button" className={styles.primary} data-action="primary" onClick={() => retry(drills.filter((_, index) => attempts[index].result?.status !== "correct"))}><RotateCcw size={17} aria-hidden="true" />{t.retryMissed}</button>
-        : <button type="button" className={styles.primary} data-action="primary" onClick={() => retry(point.drills)}><RotateCcw size={17} aria-hidden="true" />{t.restart}</button>}
+        : <button type="button" className={styles.primary} data-action="primary" onClick={() => retry(inExtra ? extras : point.drills)}><RotateCcw size={17} aria-hidden="true" />{t.restart}</button>}
+      {!inExtra && extras.length > 0 && <button type="button" className={styles.secondary} onClick={() => retry(extras, true)}>{t.moreDrills(extras.length)}</button>}
     </LessonActionBar>
   </AppCard>;
 
@@ -274,7 +281,7 @@ function Feedback({ drill, result, answer, locale, headingRef }: {
     <dl>
       <div><dt>{t.yourAnswer}</dt><dd lang="en">{given}</dd></div>
       {(!right || drill.mode === "error") && <div><dt>{drill.mode === "error" ? t.corrected : t.expected}</dt><dd lang="en">{result.expected}</dd></div>}
-      <div><dt>{t.why}</dt><dd>{drill.item.explanation[learningContentLocale(locale)]}</dd></div>
+      <div><dt>{t.why}</dt><dd><Emphasis text={drill.item.explanation[learningContentLocale(locale)]} english={learningContentLocale(locale) === "vi"} terms={learningContentLocale(locale) === "vi" ? viGrammarTerms : undefined} /></dd></div>
     </dl>
   </section>;
 }

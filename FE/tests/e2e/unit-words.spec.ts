@@ -85,3 +85,60 @@ test("signed-in learner saves a unit word to the notebook at large text", async 
   expect(await noOverflow(page)).toBe(true);
   if (info.project.name === "mobile") await page.screenshot({ path: info.outputPath("unit-words-card-large-text-mobile.png") });
 });
+
+// VOCAB-010: TOEIC and IELTS track sets (units 29–38) use the same page, with a collocation on each card.
+for (const width of [375, 768, 1440]) for (const theme of ["light", "dark"] as const) {
+  test(`track word sets list, card and quiz ${width}px ${theme}`, async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop", "Explicit width matrix");
+    await page.setViewportSize({ width, height: 900 });
+    await vi(page, theme);
+    await page.goto("/guest/unit-words");
+    await page.getByRole("radio", { name: "TOEIC (B1)" }).check({ force: true });
+    await expect(page.getByRole("button", { name: /^Mở: Unit/ })).toHaveCount(10);
+    await expect(page.getByText(/10 bộ · 250 từ/)).toBeVisible();
+    expect(await noOverflow(page)).toBe(true);
+    expect(await smallTargets(page, targets)).toEqual([]);
+    expect((await axe(page, "main")).violations).toEqual([]);
+    if (width !== 768) await page.screenshot({ path: info.outputPath(`track-words-list-${width}-${theme}.png`) });
+
+    await page.getByRole("button", { name: "Mở: Unit 29 – Văn phòng và giấy tờ" }).click();
+    await page.getByRole("button", { name: "Hiện nghĩa" }).click();
+    await expect(page.getByText("send a memo", { exact: true })).toBeVisible();
+    expect(await noOverflow(page)).toBe(true);
+    expect(await smallTargets(page, targets)).toEqual([]);
+    expect((await axe(page, "main")).violations).toEqual([]);
+    if (width !== 768) await page.screenshot({ path: info.outputPath(`track-words-card-${width}-${theme}.png`) });
+
+    await page.getByRole("button", { name: "Bài kiểm tra" }).click();
+    await page.getByRole("button", { name: "Bắt đầu" }).click();
+    await page.locator("main fieldset label").first().click();
+    await page.getByRole("button", { name: "Kiểm tra", exact: true }).click();
+    await expect(page.getByRole("heading", { name: /Chính xác|Chưa đúng/ })).toBeFocused();
+    expect(await noOverflow(page)).toBe(true);
+    expect((await axe(page, "main")).violations).toEqual([]);
+
+    await page.goto("/guest/unit-words?unit=ielts-32");
+    await expect(page.getByRole("heading", { level: 1, name: "Sức khỏe và cơ thể" })).toBeVisible();
+    await expect(page.getByText("a common symptom", { exact: true })).toBeVisible();
+    expect(await noOverflow(page)).toBe(true);
+    expect((await axe(page, "main")).violations).toEqual([]);
+    if (width !== 768) await page.screenshot({ path: info.outputPath(`track-words-ielts-${width}-${theme}.png`) });
+  });
+}
+
+test("signed-in learner saves a TOEIC word to the notebook (it joins the review queue) at large text", async ({ page, context }) => {
+  await vi(page, "light", "L");
+  await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
+  const saved: unknown[] = [];
+  await context.route("**/api/v1/me/word-notes", async route => {
+    if (route.request().method() !== "POST") return route.fallback();
+    saved.push({ body: route.request().postDataJSON(), csrf: route.request().headers()["x-xsrf-token"] });
+    await route.fulfill({ status: 201, json: { id: "fixture-note", term: "memo", createdAt: "2026-12-02T00:00:00Z" }, headers: { "Cache-Control": "no-store" } });
+  });
+  await page.goto("/home/unit-words?unit=toeic-29");
+  await expect(page.getByRole("heading", { level: 1, name: "Văn phòng và giấy tờ" })).toBeVisible();
+  await page.getByRole("button", { name: "Lưu vào sổ từ" }).click();
+  await expect(page.getByRole("button", { name: "Đã lưu vào sổ từ" })).toBeDisabled();
+  expect(saved).toEqual([{ csrf: "fixture-csrf", body: expect.objectContaining({ term: "memo", meaningEs: "nota interna", sourceTitle: "TSL 1.2 – T-English TOEIC words", licenseName: "CC BY-SA 4.0", sourceUrl: "", partOfSpeech: "noun" }) }]);
+  expect(await noOverflow(page)).toBe(true);
+});

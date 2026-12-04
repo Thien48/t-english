@@ -1,4 +1,5 @@
 "use client";
+import { localizedText } from "@/features/lesson-content";
 import { AppCard } from "@/components/app-card";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 import { useEffect, useRef } from "react";
@@ -25,7 +26,7 @@ export function VocabularyPreview({ lesson, onContinue, onBack }: { lesson: List
    <div className={styles.cards}>{lesson.vocabulary.map(word => {
      const active = busy && player.position?.start === word.start && player.position.end === word.end;
      return <AppCard className={styles.card} key={word.word}>
-       <h2 lang="en">{word.word}</h2><div className={styles.ipaRow}><p lang="en" className={styles.wordIpa}>{word.ipa}</p><button className={styles.wordSpeak} type="button" aria-label={`${speech.playingWord === word.word ? t.playingWord : t.hearWord}: ${word.word}`} disabled={!!speech.playingWord} onClick={() => { player.stop(); speech.speak(word.word); }}><Volume2 size={17} aria-hidden="true" /></button></div><p>{word.meaning[contentLocale]}</p>
+       <h2 lang="en">{word.word}</h2><div className={styles.ipaRow}><p lang="en" className={styles.wordIpa}>{word.ipa}</p><button className={styles.wordSpeak} type="button" aria-label={`${speech.playingWord === word.word ? t.playingWord : t.hearWord}: ${word.word}`} disabled={!!speech.playingWord} onClick={() => { player.stop(); speech.speak(word.word); }}><Volume2 size={17} aria-hidden="true" /></button></div><p>{localizedText(word.meaning, contentLocale)}</p>
        <p lang="en" className={styles.wordContext}>“{word.clip}”</p>
        <div className={styles.cardActions}><button type="button" disabled={active} aria-label={`${t.listen}: ${word.word}`} onClick={() => { speech.stop(); player.play(word.start, word.end, 1); }}><Volume2 size={17} aria-hidden="true" />{t.listen}<span className="sr-only">: {word.word}</span></button>
        </div>

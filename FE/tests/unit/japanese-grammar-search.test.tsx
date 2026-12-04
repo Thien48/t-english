@@ -13,7 +13,7 @@ const find = (filter: Partial<GrammarFilter>) => searchGrammar(entries, { ...all
 describe('grammar search logic', () => {
   it('maps Minna lessons to JLPT levels by the stated convention', () => {
     expect([levelOfLesson(1), levelOfLesson(25), levelOfLesson(26), levelOfLesson(50), levelOfLesson(51), levelOfLesson(0)]).toEqual(['N5', 'N5', 'N4', 'N4', null, null]);
-    expect(entries.length).toBe(123);
+    expect(entries.length).toBe(128);
     expect(entries.every(entry => entry.level === 'N5')).toBe(true);
   });
 
@@ -41,7 +41,7 @@ describe('grammar search logic', () => {
   });
 
   it('combines level and type filters, and N4/N3 are empty with today\'s content', () => {
-    expect(find({ level: 'N5' })).toHaveLength(123);
+    expect(find({ level: 'N5' })).toHaveLength(128);
     expect(find({ level: 'N4' })).toEqual([]);
     expect(find({ level: 'N3' })).toEqual([]);
     const te = find({ sectionId: 'the-te' });
@@ -63,7 +63,7 @@ describe('grammar search on the page', () => {
     expect(screen.queryByRole('navigation', { name: 'Mục lục ngữ pháp' })).toBeNull();
     const results = screen.getByRole('region', { name: 'Kết quả tìm kiếm' });
     const count = find({ query: 'bài 14' }).length;
-    expect(within(results).getByText(`${count} / 123 mẫu ngữ pháp`)).toBeVisible();
+    expect(within(results).getByText(`${count} / 128 mẫu ngữ pháp`)).toBeVisible();
     expect(within(results).getAllByRole('listitem').length).toBe(Math.min(count, 5));
     expect(within(results).getAllByText('Bài 14').length).toBe(Math.min(count, 5));
 
@@ -83,7 +83,7 @@ describe('grammar search on the page', () => {
     await user.click(within(search).getByRole('radio', { name: 'N5' }));
     const results = screen.getByRole('region', { name: 'Kết quả tìm kiếm' });
     expect(within(results).getAllByRole('listitem')).toHaveLength(5);
-    await user.click(within(results).getByRole('button', { name: 'Xem thêm (118)' }));
+    await user.click(within(results).getByRole('button', { name: 'Xem thêm (123)' }));
     expect(within(results).getAllByRole('listitem')).toHaveLength(10);
 
     const first = within(results).getAllByRole('listitem')[0];

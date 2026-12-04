@@ -1,5 +1,51 @@
 # Session handoff
 
+## 2026-12-04 — Batch committed and pushed; TEST-001 waits on review; next: flashcard flip (new UI feature)
+
+- Branch `main`. Everything from the 2026-12-02 sessions plus today's fixes is in one commit (see `git log`): LISTENING-009, READING-004, VOCAB-010 (completed), GRAMMAR-002, SPEAKING-003 and TEST-001 (V1 only, `blocked` on the user's review), the lesson-content `localizedText` fix and three test-race fixes. `node harness/verify.mjs --frontend` passed before the commit.
+- `blocked` on the user's review: GRAMMAR-002 (V2, V3), SPEAKING-003 (V2, V3, V4), TEST-001 (V2, V3). Set one back to `in_progress` to finish it.
+- Still not done: importing the new lesson documents (LISTENING-009, READING-004, SPEAKING-003) into a database, and applying V23 (CONTENT-007) to any shared database. Both need authorization.
+- Next: the user asked for a new UI feature that turns the Words by unit card into a flip flashcard (front: word, IPA, part of speech, level, audio; back: meaning, collocation, example, save).
+
+## 2026-12-02 — VOCAB-010 in progress (V1 pass; V2 pending); five features wait on review
+
+- Branch `main`, working tree dirty, nothing committed. `in_progress`: VOCAB-010. `blocked` on the user's review: GRAMMAR-002, LISTENING-009, READING-004, SPEAKING-003 (set one back to `in_progress` to finish it after review). Most remaining backlog (COURSE-001/003/004/005, TEST-001, LISTENING-010, READING-005) depends on those reviews.
+- VOCAB-010: TOEIC and IELTS track sets (units 29–38, 25 words each) are on /home|/guest/unit-words with a path switch. V2: the user or a named reviewer checks the meanings, collocations, Spanish and examples (all AI-authored) in FE/scripts/word-lists/track-sets-*.txt, then rebuild with `node scripts/build-track-word-sets.mjs` and update LICENSE.md wording ("awaiting review"). The data is static, so no database import is needed; the queue entry reuses the VOCAB-008 notebook. A server-integration run was not done.
+- Shared files changed across features (`lesson-documents.ts`, `document-schemas.ts`, `lesson-activity-keys.*`, `lesson-content.ts`): run `node harness/verify.mjs --frontend` at commit level and re-record evidence if needed. Content for LISTENING-009, READING-004 and SPEAKING-003 still needs the database import before learners see it.
+- Also changed today (GRAMMAR-002 and Japanese grammar polish, see PROGRESS.md): rule-text splitter, English extra-practice round, Japanese per-form Q&A. GRAMMAR-002's recorded evidence predates them.
+
+## 2026-12-02 — GRAMMAR-002 in progress (V1 pass; V2 and V3 pending); four features blocked on review
+
+- Branch `main`, working tree dirty, nothing committed. `in_progress`: GRAMMAR-002. `blocked` on the user's review: LISTENING-009, READING-004 and SPEAKING-003 (V1 evidence recorded for all four; V2/V3 open for each, plus V4 for SPEAKING-003). Set a blocked feature back to `in_progress` to finish it after review. Most remaining backlog items (COURSE-001/003/004/005, TEST-001, LISTENING-010, READING-005) depend on those reviews.
+- Dependency-ready and untouched: VOCAB-010 (P2).
+- GRAMMAR-002: the 24 B1–B2 points and their 240 drills are **drafts**. V2: capture and review the library, a rule page and each drill type at 375/768/1440, light/dark, S/M/L (no captures taken yet; the grammar spec has a width matrix for A1–A2 that can be copied). V3: the user or a named reviewer checks the 240 drills, answer keys and explanations, and `harness/grammar-core-inventory-check-b1-b2.md` (incl. the partial and editorial points). After approval swap `grammarDraft` for a review record in `points-b1a/b1b/b2a/b2b.ts` and update `grammar-phase2-content.test.ts`, which pins the draft status.
+- Shared files changed across all four features (`lesson-documents.ts`, `document-schemas.ts`, `lesson-activity-keys.*`, `lesson-content.ts`): run `node harness/verify.mjs --frontend` at commit level and re-record evidence if needed. Content for LISTENING-009, READING-004 and SPEAKING-003 still needs the database import before learners see it (grammar is static and needs none).
+
+## 2026-12-02 — SPEAKING-003 in progress (V1 pass; V2, V3, V4 pending); LISTENING-009 and READING-004 blocked on review
+
+- Branch `main`, working tree dirty, nothing committed. `in_progress`: SPEAKING-003. `blocked` on the user's review: LISTENING-009 and READING-004 (V1 evidence recorded for all three; V2/V3 open, and V4 for SPEAKING-003). Set a blocked feature back to `in_progress` to finish it after review. No dependency-ready P1 feature is left.
+- Shared files (`lesson-documents.ts`, `document-schemas.ts`, `lesson-activity-keys.*`, `lesson-content.ts`) changed across all three features after the earlier fingerprints were taken: run `node harness/verify.mjs --frontend` at commit level and re-record if needed.
+- **Before the new tasks show for learners** the lessons must be imported into the database (`node scripts/import-lessons.mjs --check` validates 143 documents offline; the apply step touches a database and was not run).
+- **SPEAKING-003 open:** V2 (review `docs/reviews/evidence/SPEAKING-003/2026-12-02/`, S/M/L text, keyboard, reduced motion, JA copy), V3 (user or named reviewer: 36 tasks, model answers, rubric wording, timings against the official pages listed in `harness/speaking-timings-check.md`) and V4 (record on one real phone and one real desktop browser and note devices and limits; the automated tests use a fake microphone). Re-run captures with `SPEAKING003_RUN=<id>` (PowerShell on Windows).
+- Edit tasks in `exam-speaking-tasks.ts`; `npm test -- tests/unit/exam-speaking-content.test.ts` checks shape and that each model answer fits its time. Timings live in `exam-speaking.ts` (`timingFor`). Never import the tasks file from client components; use `exam-speaking.ts`.
+
+## 2026-12-02 — READING-004 in progress (V1 pass; V2 and V3 pending); LISTENING-009 still open
+
+- Branch `main`, working tree dirty, nothing committed. READING-004 is `in_progress` and LISTENING-009 is `blocked` on the user's review (the harness allows only one `in_progress`); both have V1 evidence recorded and V2/V3 open. The shared files `lesson-documents.ts`, `document-schemas.ts` and `lesson-activity-keys.*` changed after LISTENING-009's fingerprint was taken, so re-run the checks at commit level (`node harness/verify.mjs --frontend`) and re-record if needed.
+- READING-004 added 44 sets (see PROGRESS). **Before they show for learners** the lessons must be imported into the database (`node scripts/import-lessons.mjs --check` validates 107 documents offline; the apply step touches a database and was not run). Part 5 sets ship as 12 sets of 10 sentences.
+- **Open:** V2 (review `docs/reviews/evidence/READING-004/2026-12-02/`, S/M/L text, keyboard, reduced motion, JA copy) and V3 (the user or a named reviewer checks keys, explanations, CEFR level, evidence spans and format conformance for all 44 sets; record reviewer, item count and issues). Re-run captures with `READING004_RUN=<id>` (PowerShell on Windows).
+- Edit content in `exam-reading-part5.ts` / `exam-reading-texts.ts`; `npm test -- tests/unit/exam-reading-content.test.ts` checks structure and that every evidence quote is in its passage. Never import those two content files (or `exam-reading-sets.ts`) from client components; use `exam-reading.ts`.
+- Remaining dependency-ready P1 feature: SPEAKING-003.
+
+## 2026-12-02 — LISTENING-009 in progress (V1 pass; V2 and V3 pending)
+
+- Branch `main`, working tree dirty, nothing committed (see `git status`). Previous commit c305058.
+- Implemented and verified (V1): 34 A1–A2+ exam-style listening sets, an "Exam starter" collection, SVG scenes, answer normalization and a validator. Evidence is in `harness/feature_list.json`.
+- **Before the sets show up for learners:** the Listening screen reads lessons from `/api/v1/lessons`, so the 34 new documents must be imported into the lessons table. `node scripts/import-lessons.mjs --check` validates 63 documents offline; the apply step touches a database and was not run. Nothing was applied to any database.
+- **Open:** V2 (review the captures in `docs/reviews/evidence/LISTENING-009/2026-12-02/` plus keyboard, reduced motion and JA copy) and V3 (the user or a named reviewer checks answer keys, explanations, CEFR level, format conformance, image rights — all scenes are original SVG — and the browser-voice labels). Re-run captures with `LISTENING009_RUN=<id>` set (use PowerShell on Windows).
+- When LISTENING-009 completes, flip item types L02, L06, L07, L08 and L09 in `FE/src/features/course/item-types.ts` from `missing`/`partial` to `available`. Not done yet because V3 is open.
+- Edit content in `exam-starter-sets.ts` and `starter-toeic-sets.ts`; `npm test -- tests/unit/exam-starter-sets.test.ts` catches keys that are not in the speech and evidence that is not in the script. Remaining dependency-ready P1 features: READING-004, SPEAKING-003.
+
 ## 2026-11-30 — VOCAB-009 completed
 
 - Branch `main`. Pushed today: c76579d (N5 all-words tab), e525a16 (CONTENT-007, JPN-004). The next commit contains UI-010 (closed, V3 waived), GRAMMAR-001 and VOCAB-009 (both completed after user approval); see `git log`.

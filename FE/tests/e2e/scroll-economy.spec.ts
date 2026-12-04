@@ -90,6 +90,8 @@ async function axe(page: Page) {
 
 async function openIeltsReading(page: Page, base: "guest" | "home" = "guest") {
   await page.goto(`/${base}/reading`);
+  // The library is hydrated and its layout settled once the lesson cards exist; clicking earlier races hydration and the loading line.
+  await expect(page.getByRole("button", { name: /^Bắt đầu đọc:/ }).first()).toBeVisible();
   await page.getByRole("radio", { name: reading.ielts }).check({ force: true });
   await page.getByRole("button", { name: `Bắt đầu đọc: ${ieltsReadingLessons[0].title}` }).click();
 }

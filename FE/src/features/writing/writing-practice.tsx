@@ -16,7 +16,7 @@ import { learningContentLocale } from "@/i18n/messages";
 import { writingCopy } from "@/i18n/writing";
 import { checkAnswer, type CheckResult } from "./check";
 import type { WritingLesson, WritingTask } from "./lessons";
-import { lessonFromRow, useLessonContent } from "@/features/lesson-content";
+import { lessonFromRow, localizedText, useLessonContent } from "@/features/lesson-content";
 import styles from "./writing-practice.module.css";
 
 const levels = ["A0", "A1", "A2", "B1"] as const;
@@ -49,10 +49,10 @@ export function WritingPractice() {
         : writingLessons.length === 0 ? <p role="status" className={styles.empty}>{locale === "vi" ? "Chưa có bài viết nào được xuất bản." : locale === "es" ? "Todavía no hay ejercicios publicados." : "No writing lessons have been published yet."}</p> : null}
     {contentQuery.isSuccess && shown.length ? <div className={styles.cards}>{shown.map(item => <AppCard className={styles.card} key={item.id}>
       <PenLine size={24} aria-hidden="true" /><span className={styles.level}>{item.level}</span><FinishedBadge section="writing" id={item.id} />
-      <h2>{item.title[content]}</h2>
-      <p>{item.focus[content]}</p>
+      <h2>{localizedText(item.title, content)}</h2>
+      <p>{localizedText(item.focus, content)}</p>
       <p className={styles.meta}>{t.tasks(item.tasks.length)} · {[...new Set(item.tasks.map(task => t.kinds[task.kind]))].join(" · ")}</p>
-      <button type="button" className={styles.primary} aria-label={`${t.start}: ${item.title[content]}`} onClick={() => setLesson(item)}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button>
+      <button type="button" className={styles.primary} aria-label={`${t.start}: ${localizedText(item.title, content)}`} onClick={() => setLesson(item)}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button>
     </AppCard>)}</div> : contentQuery.isSuccess ? <p className={styles.empty} role="status">{t.emptyLevel}</p> : null}
   {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<details className={styles.notice}><summary>ⓘ {t.eyebrow}</summary><p>{t.notice}</p></details>
   </section>;
@@ -115,7 +115,7 @@ function WritingSession({ lesson, onExit }: { lesson: WritingLesson; onExit: () 
     <LessonBackBar><button className={styles.back} type="button" onClick={() => { speech.stop(); onExit(); }}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.back}</span></button></LessonBackBar>
     <header className={styles.sessionHeading}>
       <p className="eyebrow">{t.eyebrow} · {lesson.level}</p>
-      <h1 id="writing-lesson-title">{lesson.title[content]}</h1>
+      <h1 id="writing-lesson-title">{localizedText(lesson.title, content)}</h1>
     </header>
     {finished ? <AppCard as="section" className={styles.results} aria-labelledby="writing-results-title">
       <h2 id="writing-results-title" ref={resultsRef} tabIndex={-1}>{t.summary}: {t.score(correctCount, tasks.length)}</h2>{creditHint}

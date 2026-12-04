@@ -33,7 +33,7 @@ export function normalizeSearch(value: string): string {
 export function grammarEntries(sections: readonly GrammarSection[] = grammarSections): GrammarEntry[] {
   return sections.flatMap(section => section.items.map((item, index) => ({
     key: `${section.id}:${index}`, section, item, level: levelOfLesson(item.lesson),
-    text: normalizeSearch([item.pattern, item.meaning, item.note ?? '', section.title, section.japanese,
+    text: normalizeSearch([item.pattern, item.meaning.replace(/\*\*/g, ''), (item.note ?? '').replace(/\*\*/g, ''), section.title, section.japanese,
       ...item.examples.flatMap(example => [example.japanese, example.vietnamese])].join(' ')),
   })));
 }

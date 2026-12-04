@@ -72,7 +72,10 @@ test("level filter stays under the header while scrolling the lesson list", asyn
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   await page.goto("/home/listening"); const filters = page.locator("fieldset").first();
   await expect(filters).toBeVisible(); // PERF-001: the section chunk loads after hydration
+  // The lesson list arrives from the lessons API after the filters; scrolling before it renders leaves the page short and unscrolled.
+  await expect(page.getByRole("button", { name: /Bắt đầu nghe/ }).first()).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await expect(filters).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   const header = await page.locator(".learning-header").boundingBox(), box = await filters.boundingBox();
   expect(box!.y).toBeGreaterThanOrEqual(header!.y + header!.height - 1); expect(box!.y).toBeLessThan(header!.y + header!.height + 40);
 });

@@ -6,6 +6,9 @@ import { useLocale } from '@/i18n/locale-provider';
 import { japaneseMinnaCopy } from '@/i18n/japanese-minna';
 import { baseForms, conjugate, conjugationRule, grammarSections, verbs, type VerbForm } from './minna-content';
 import { grammarEntries, isFiltering, jlptLevels, searchGrammar, type GrammarFilter } from './grammar-search';
+import { RuleText } from '@/components/rule-text';
+import { Marked, PatternText } from './emphasis';
+import { GrammarSectionQuiz } from './japanese-grammar-quiz';
 import { AudioStatus, PageHead, Pager, SpeakButton } from './minna-ui';
 import { useJapaneseSpeech } from './use-japanese-speech';
 import styles from './japanese-minna.module.css';
@@ -98,11 +101,11 @@ export function JapaneseGrammar() {
           : <ul className={styles.resultList}>
             {results.slice(0, shown).map(({ key, item, section, level }) => <li key={key} className={styles.pattern}>
               <div className={styles.patternHead}>
-                <strong lang="ja" className={styles.jp}>{item.pattern}</strong><span lang="vi">{item.meaning}</span>
-                <span className={styles.tags}>{level && <span className={styles.tag}>{level}</span>}<span className={styles.tag}>{t.lesson(item.lesson)}</span></span>
+                <strong lang="ja" className={styles.jp}><PatternText text={item.pattern} /></strong><span lang="vi"><Marked text={item.meaning} /></span>
+                <span className={styles.tags}>{level && <span className={styles.tag}>{level}</span>}<span className={styles.tag}>{t.lesson(item.lesson)}</span>{item.draft && <span className={styles.tag}>{t.grammar.draft}</span>}</span>
               </div>
               <p className={styles.resultType}>{s.typeLabel}: <span lang="vi">{sectionName(section.title)}</span> <span lang="ja" className={styles.jp}>{section.japanese}</span></p>
-              {item.note && <p lang="vi" className={styles.patternNote}>{item.note}</p>}
+              {item.note && <p lang="vi" className={styles.patternNote}><Marked text={item.note} /></p>}
               {item.examples.map((example, exampleIndex) => <div key={example.japanese} className={styles.exampleRow}>
                 <SpeakButton id={`grammar-search-${key}-${exampleIndex}`} text={example.japanese.split(' — ')[0]} label={`${t.listen} ${example.japanese}`} speech={speech} />
                 <div><p lang="ja" className={styles.jp}>{example.japanese}</p><p lang="vi" className={styles.muted}>{example.vietnamese}</p></div>
@@ -120,8 +123,8 @@ export function JapaneseGrammar() {
         <div className={styles.stack}>
           {[activeSection].map(section => <section key={section.id} id={`grammar-${section.id}`} className={styles.grammarSection} aria-labelledby={`grammar-${section.id}-title`}>
             <h2 id={`grammar-${section.id}-title`} tabIndex={-1}><span lang="vi">{section.title}</span><span lang="ja" className={styles.jp}>{section.japanese}</span></h2>
-            <p lang="vi" className={styles.muted}>{section.intro}</p>
-            {section.rules && <><p className={styles.label}>{t.grammar.howTo}</p><ul className={styles.rules}>{section.rules.map(rule => <li key={rule} lang="vi">{rule}</li>)}</ul></>}
+            <RuleText text={section.intro} lang="vi" className={styles.muted} />
+            {section.rules && <><p className={styles.label}>{t.grammar.howTo}</p><ul className={styles.rules}>{section.rules.map(rule => <li key={rule} lang="vi">{rule.split(/\s*｜\s*/).map((part, at) => <span key={at} className={styles.ruleStep}>{part}</span>)}</li>)}</ul></>}
             {section.conjugation && conjugationTable(section.conjugation)}
             {section.table && <div className={styles.tableWrap} role="region" aria-label={section.title} tabIndex={0}><table className={styles.table}>
               <thead><tr>{section.table.head.map((cell, index) => <th scope="col" key={index} lang="vi">{cell}</th>)}</tr></thead>
@@ -129,8 +132,8 @@ export function JapaneseGrammar() {
             </table></div>}
             <p className={styles.label}>{t.grammar.patterns}</p>
             {section.items.slice(patternFrom, patternFrom + PAGE).map((item, offset) => { const itemIndex = patternFrom + offset; return <div key={item.pattern} className={styles.pattern}>
-              <div className={styles.patternHead}><strong lang="ja" className={styles.jp}>{item.pattern}</strong><span lang="vi">{item.meaning}</span><span className={styles.tag}>{t.lesson(item.lesson)}</span></div>
-              {item.note && <p lang="vi" className={styles.patternNote}>{item.note}</p>}
+              <div className={styles.patternHead}><strong lang="ja" className={styles.jp}><PatternText text={item.pattern} /></strong><span lang="vi"><Marked text={item.meaning} /></span><span className={styles.tag}>{t.lesson(item.lesson)}</span>{item.draft && <span className={styles.tag}>{t.grammar.draft}</span>}</div>
+              {item.note && <p lang="vi" className={styles.patternNote}><Marked text={item.note} /></p>}
               {item.examples.map((example, exampleIndex) => <div key={example.japanese} className={styles.exampleRow}>
                 <SpeakButton id={`grammar-${section.id}-${itemIndex}-${exampleIndex}`} text={example.japanese.split(' — ')[0]} label={`${t.listen} ${example.japanese}`} speech={speech} />
                 <div><p lang="ja" className={styles.jp}>{example.japanese}</p><p lang="vi" className={styles.muted}>{example.vietnamese}</p></div>
@@ -140,6 +143,7 @@ export function JapaneseGrammar() {
               <p className={styles.range}>{t.grammar.range(patternFrom + 1, Math.min(patternFrom + PAGE, section.items.length), section.items.length)}</p>
               <Pager page={patternPage} pages={patternPages} onChange={next => { speech.stop(); setSectionPage(next); }} labels={{ ...t.vocabulary, pages: t.grammar.pages }} />
             </div>}
+            <GrammarSectionQuiz key={section.id} section={section} speech={speech} />
           </section>)}
           {/* The conjugator follows the content it supports instead of standing in front of it. */}
           <section className={styles.tool} aria-labelledby="minna-conjugator">

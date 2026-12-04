@@ -1,0 +1,2 @@
+/* Key grammar in bold colour. The accent token passes 4.5:1 on the card surfaces in both themes; bold keeps the cue without relying on colour alone. */
+.mark { color: var(--accent); font-weight: 700; }

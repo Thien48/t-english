@@ -9,7 +9,7 @@ export const a1Points: GrammarPoint[] = [
     title: L("The verb to be", "Động từ to be", "El verbo to be"),
     rule: L(
       "Use am, is or are to say who or what something is, where it is, or how it is. Make negatives with not (isn't, aren't) and questions by putting the verb first.",
-      "Dùng am, is, are để nói ai/cái gì là gì, ở đâu hoặc thế nào. Phủ định thêm not (isn't, aren't); câu hỏi đưa động từ lên đầu.",
+      "Dùng am, is, are để nói ai/cái gì là gì, ở đâu hoặc thế nào. **Phủ định** thêm not (isn't, aren't); **câu hỏi đưa động từ lên đầu**.",
       "Usa am, is o are para decir quién o qué es algo, dónde está o cómo está. El negativo lleva not (isn't, aren't) y la pregunta pone el verbo delante."),
     forms: ["I am (I'm)", "you / we / they are ('re)", "he / she / it is ('s)", "Are you…? Is she…?", "I'm not · he isn't · they aren't"],
     examples: [
@@ -37,7 +37,7 @@ export const a1Points: GrammarPoint[] = [
     title: L("Pronouns and possessive adjectives", "Đại từ và tính từ sở hữu", "Pronombres y adjetivos posesivos"),
     rule: L(
       "Subject pronouns (I, you, he, she, it, we, they) do the action. Possessive adjectives (my, your, his, her, its, our, their) go before a noun to show who it belongs to.",
-      "Đại từ chủ ngữ (I, you, he, she, it, we, they) làm chủ hành động. Tính từ sở hữu (my, your, his, her, its, our, their) đứng trước danh từ để chỉ sở hữu.",
+      "**Đại từ chủ ngữ** (I, you, he, she, it, we, they) làm chủ hành động. **Tính từ sở hữu** (my, your, his, her, its, our, their) **đứng trước danh từ** để chỉ sở hữu.",
       "Los pronombres sujeto (I, you, he, she, it, we, they) hacen la acción. Los posesivos (my, your, his, her, its, our, their) van antes del sustantivo."),
     forms: ["I → my", "you → your", "he → his · she → her · it → its", "we → our · they → their"],
     examples: [
@@ -65,7 +65,7 @@ export const a1Points: GrammarPoint[] = [
     title: L("Present simple", "Thì hiện tại đơn", "Presente simple"),
     rule: L(
       "Use the present simple for habits, routines and facts. Add -s or -es to the verb after he, she and it. Use do/does + not for negatives and Do/Does … ? for questions; the main verb then has no -s.",
-      "Dùng hiện tại đơn cho thói quen, việc lặp lại và sự thật. Thêm -s/-es vào động từ sau he, she, it. Phủ định dùng do/does + not, câu hỏi Do/Does …?; khi đó động từ chính không thêm -s.",
+      "Dùng hiện tại đơn cho **thói quen, việc lặp lại và sự thật**. Thêm -s/-es vào động từ sau he, she, it. Phủ định dùng do/does + not, câu hỏi Do/Does …?; khi đó **động từ chính không thêm -s**.",
       "Usa el presente simple para hábitos, rutinas y hechos. Añade -s o -es al verbo con he, she, it. El negativo usa do/does + not y la pregunta Do/Does …?; entonces el verbo no lleva -s."),
     forms: ["I / you / we / they work", "he / she / it works · watches · goes", "I don't work · she doesn't work", "Do you work? · Does he work?"],
     examples: [
@@ -93,7 +93,7 @@ export const a1Points: GrammarPoint[] = [
     title: L("There is / there are", "There is / there are", "There is / there are"),
     rule: L(
       "Use there is with one thing or an uncountable noun and there are with plural nouns to say something exists or is in a place. Questions: Is there…? Are there…?",
-      "Dùng there is với một vật hoặc danh từ không đếm được, there are với danh từ số nhiều để nói có cái gì ở đâu. Câu hỏi: Is there…? Are there…?",
+      "Dùng there is với **một vật hoặc danh từ không đếm được**, there are với **danh từ số nhiều** để nói có cái gì ở đâu. Câu hỏi: Is there…? Are there…?",
       "Usa there is con una cosa o un sustantivo incontable y there are con plurales para decir que algo existe o está en un lugar. Preguntas: Is there…? Are there…?"),
     forms: ["There is a bank. · There's some milk.", "There are two cafés.", "There isn't / aren't…", "Is there…? · Are there any…?"],
     examples: [
@@ -121,7 +121,7 @@ export const a1Points: GrammarPoint[] = [
     title: L("Can / can't for ability", "Can / can't (khả năng)", "Can / can't (capacidad)"),
     rule: L(
       "Use can + base verb for ability and possibility, can't (cannot) for the negative. Can is the same for every person and never takes to or -s.",
-      "Dùng can + động từ nguyên mẫu để nói khả năng, can't (cannot) cho phủ định. Can giống nhau với mọi ngôi, không có to và không thêm -s.",
+      "Dùng can + động từ nguyên mẫu để nói **khả năng**, can't (cannot) cho phủ định. **Can giống nhau với mọi ngôi**, không có to và không thêm -s.",
       "Usa can + verbo base para la capacidad y la posibilidad, can't (cannot) para el negativo. Can es igual para todas las personas, sin to ni -s."),
     forms: ["I / she / they can swim.", "He can't drive.", "Can you cook? — Yes, I can. / No, I can't."],
     examples: [
@@ -149,7 +149,7 @@ export const a1Points: GrammarPoint[] = [
     title: L("A / an / the and plural nouns", "A / an / the và danh từ số nhiều", "A / an / the y plurales"),
     rule: L(
       "Use a before a consonant sound and an before a vowel sound with one countable thing. Use the when the listener knows which one. Plurals usually add -s or -es; some are irregular (man → men, child → children).",
-      "Dùng a trước âm phụ âm, an trước âm nguyên âm với một vật đếm được. Dùng the khi người nghe biết là cái nào. Số nhiều thường thêm -s/-es; một số bất quy tắc (man → men, child → children).",
+      "Dùng a trước **âm phụ âm**, an trước **âm nguyên âm** với một vật đếm được. Dùng the **khi người nghe biết là cái nào**. Số nhiều thường thêm -s/-es; một số bất quy tắc (man → men, child → children).",
       "Usa a ante sonido consonante y an ante sonido vocal con una cosa contable. Usa the cuando el oyente sabe cuál es. El plural suele añadir -s o -es; algunos son irregulares (man → men, child → children)."),
     forms: ["a book · an apple · an hour · a university", "the book (the one we know)", "box → boxes · city → cities · man → men"],
     examples: [
@@ -177,7 +177,7 @@ export const a1Points: GrammarPoint[] = [
     title: L("Prepositions of place", "Giới từ chỉ nơi chốn", "Preposiciones de lugar"),
     rule: L(
       "In = inside a space (in the box, in Hanoi). On = on a surface or a street (on the table, on Le Loi Street). At = at a point or place for an activity (at the door, at school). Also: under, next to, between, opposite, behind.",
-      "In = bên trong (in the box, in Hanoi). On = trên bề mặt hoặc tên đường (on the table, on Le Loi Street). At = tại một điểm, nơi hoạt động (at the door, at school). Ngoài ra: under, next to, between, opposite, behind.",
+      "In = **bên trong** (in the box, in Hanoi). On = **trên bề mặt hoặc tên đường** (on the table, on Le Loi Street). At = **tại một điểm, nơi hoạt động** (at the door, at school). Ngoài ra: under, next to, between, opposite, behind.",
       "In = dentro (in the box, in Hanoi). On = sobre una superficie o en una calle (on the table, on Le Loi Street). At = en un punto o lugar de actividad (at the door, at school). También: under, next to, between, opposite, behind."),
     forms: ["in the room / in Da Nang", "on the wall / on Tran Phu Street", "at the station / at work", "next to · between A and B · opposite · under"],
     examples: [
@@ -205,7 +205,7 @@ export const a1Points: GrammarPoint[] = [
     title: L("In / on / at for time", "In / on / at chỉ thời gian", "In / on / at para el tiempo"),
     rule: L(
       "At + clock times and night (at 7 o'clock, at night). On + days and dates (on Monday, on 2 September). In + months, years, seasons and parts of the day (in May, in 2025, in the morning).",
-      "At + giờ và night (at 7 o'clock, at night). On + thứ và ngày (on Monday, on 2 September). In + tháng, năm, mùa và buổi trong ngày (in May, in 2025, in the morning).",
+      "At + **giờ và night** (at 7 o'clock, at night). On + **thứ và ngày** (on Monday, on 2 September). In + **tháng, năm, mùa và buổi trong ngày** (in May, in 2025, in the morning).",
       "At + horas y night (at 7 o'clock, at night). On + días y fechas (on Monday, on 2 September). In + meses, años, estaciones y partes del día (in May, in 2025, in the morning)."),
     forms: ["at 6:30 · at noon · at night", "on Friday · on 20 November · on my birthday", "in July · in 2026 · in the evening"],
     examples: [
@@ -233,7 +233,7 @@ export const a1Points: GrammarPoint[] = [
     title: L("Present continuous", "Thì hiện tại tiếp diễn", "Presente continuo"),
     rule: L(
       "Use am/is/are + verb-ing for actions happening now or around now. Compare: I work in a bank (always) / I'm working from home this week (now). Verbs like know, like and want are not usually used in the continuous.",
-      "Dùng am/is/are + động từ-ing cho hành động đang diễn ra lúc này hoặc quanh thời điểm này. So sánh: I work in a bank (thường xuyên) / I'm working from home this week (hiện tại). Các động từ như know, like, want thường không chia tiếp diễn.",
+      "Dùng am/is/are + động từ-ing cho hành động **đang diễn ra lúc này hoặc quanh thời điểm này**. So sánh: I work in a bank (thường xuyên) / I'm working from home this week (hiện tại). Các động từ như know, like, want **thường không chia tiếp diễn**.",
       "Usa am/is/are + verbo-ing para acciones que ocurren ahora o en este periodo. Compara: I work in a bank (siempre) / I'm working from home this week (ahora). Verbos como know, like y want no suelen ir en continuo."),
     forms: ["I'm reading.", "She's / he's / it's raining.", "We're / they're waiting.", "Are you listening? · He isn't sleeping."],
     examples: [
@@ -261,7 +261,7 @@ export const a1Points: GrammarPoint[] = [
     title: L("Adverbs of frequency", "Trạng từ chỉ tần suất", "Adverbios de frecuencia"),
     rule: L(
       "Always, usually, often, sometimes, rarely and never say how often. They go before the main verb but after be: I often walk; she is never late.",
-      "Always, usually, often, sometimes, rarely, never cho biết mức độ thường xuyên. Chúng đứng trước động từ chính nhưng sau be: I often walk; she is never late.",
+      "Always, usually, often, sometimes, rarely, never cho biết mức độ thường xuyên. Chúng đứng **trước động từ chính** nhưng **sau be**: I often walk; she is never late.",
       "Always, usually, often, sometimes, rarely y never indican la frecuencia. Van antes del verbo principal pero después de be: I often walk; she is never late."),
     forms: ["always 100% · usually · often · sometimes · rarely · never 0%", "I usually get up at six.", "He is always busy.", "How often do you…?"],
     examples: [
@@ -289,7 +289,7 @@ export const a1Points: GrammarPoint[] = [
     title: L("Like / love / hate + -ing", "Like / love / hate + -ing", "Like / love / hate + -ing"),
     rule: L(
       "After like, love, enjoy and hate, use verb + -ing to talk about activities: I like swimming. Would like is different: it means want and takes to + verb (I'd like to swim).",
-      "Sau like, love, enjoy, hate dùng động từ + -ing để nói về hoạt động: I like swimming. Would like khác: nghĩa là muốn, đi với to + động từ (I'd like to swim).",
+      "Sau like, love, enjoy, hate dùng **động từ + -ing** để nói về hoạt động: I like swimming. Would like khác: nghĩa là **muốn**, đi với to + động từ (I'd like to swim).",
       "Después de like, love, enjoy y hate usa verbo + -ing para actividades: I like swimming. Would like es distinto: significa querer y lleva to + verbo (I'd like to swim)."),
     forms: ["like / love / enjoy / hate + verb-ing", "I don't like getting up early.", "Do you enjoy cooking?", "I'd like to… (= I want to…)"],
     examples: [
@@ -317,7 +317,7 @@ export const a1Points: GrammarPoint[] = [
     title: L("Imperatives", "Câu mệnh lệnh", "Imperativo"),
     rule: L(
       "Use the base verb to give instructions, directions and warnings: Turn left. Use Don't + base verb for the negative: Don't run. Add please to be polite.",
-      "Dùng động từ nguyên mẫu để hướng dẫn, chỉ đường, cảnh báo: Turn left. Phủ định dùng Don't + động từ nguyên mẫu: Don't run. Thêm please cho lịch sự.",
+      "Dùng động từ nguyên mẫu để **hướng dẫn, chỉ đường, cảnh báo**: Turn left. **Phủ định** dùng Don't + động từ nguyên mẫu: Don't run. Thêm please cho lịch sự.",
       "Usa el verbo base para instrucciones, indicaciones y avisos: Turn left. El negativo es Don't + verbo base: Don't run. Añade please para ser cortés."),
     forms: ["Open your books.", "Please sit down.", "Don't touch that.", "Let's go! (we)"],
     examples: [
@@ -345,7 +345,7 @@ export const a1Points: GrammarPoint[] = [
     title: L("Was / were", "Was / were (quá khứ của to be)", "Was / were (pasado de to be)"),
     rule: L(
       "The past of be is was (I, he, she, it) and were (you, we, they). Negatives: wasn't, weren't. Questions: Was he…? Were you…?",
-      "Quá khứ của be là was (I, he, she, it) và were (you, we, they). Phủ định: wasn't, weren't. Câu hỏi: Was he…? Were you…?",
+      "**Quá khứ của be** là was (I, he, she, it) và were (you, we, they). Phủ định: wasn't, weren't. Câu hỏi: Was he…? Were you…?",
       "El pasado de be es was (I, he, she, it) y were (you, we, they). Negativo: wasn't, weren't. Pregunta: Was he…? Were you…?"),
     forms: ["I / he / she / it was", "you / we / they were", "wasn't · weren't", "Was it…? · Were they…?"],
     examples: [

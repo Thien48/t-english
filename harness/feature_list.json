@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-04",
   "features": [
     {
       "id": "UI-006",
@@ -10526,7 +10526,7 @@
       "name": "Phase 1 exam-style listening items",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Numbers/spelling/time dictation, TOEIC Part 1 photographs, Part 2 question-response, short Part 3/4 sets without graphics and IELTS Section 1 form/note completion at A1-A2+ for units 9-28. Original scripts and images; audio per harness/listening-authoring.md or a disclosed browser voice as in toeic-listening.ts. Plan: harness/english-path-plan.md.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "COURSE-002",
         "UI-010",
@@ -10585,7 +10585,44 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "LISTENING-009-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-02T11:34:58.193Z",
+          "revision": "c30505897bb54346ea8ffba0d15e6898c5303052",
+          "working_tree": "dirty",
+          "diff_fingerprint": "fbcbd7a5be7efc0ca635f542873bf3ce0aa6d71333f5a9dd07bda52e377fdf4f",
+          "cwd": "FE",
+          "scope": "FE/src/features/listening/components/exam-listening-session.tsx, FE/src/features/listening/components/listening-practice.module.css, FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/components/photo-scenes.tsx, FE/src/features/listening/exam-listening-logic.ts, FE/src/features/listening/exam-starter-sets.ts, FE/src/features/listening/starter-toeic-sets.ts, FE/src/features/listening/toeic-listening.ts, FE/src/i18n/listening-exam.ts, FE/src/server/content/document-schemas.ts, FE/src/server/content/lesson-documents.ts, FE/src/server/progress/lesson-activity-keys.json, FE/tests/e2e/listening-exam-starter.spec.ts, FE/tests/unit/exam-listening-logic.test.ts, FE/tests/unit/exam-listening.test.tsx, FE/tests/unit/exam-starter-sets.test.ts, FE/tests/unit/lesson-activity-keys.test.ts; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm.cmd test (90 files); npm.cmd run lint; npm.cmd run typecheck; node scripts/import-lessons.mjs --check; npx.cmd --no-install playwright test tests/e2e/listening-exam-starter.spec.ts tests/e2e/toeic-listening.spec.ts tests/e2e/scroll-economy.spec.ts tests/e2e/listening.spec.ts tests/e2e/toeic-path.spec.ts (desktop/tablet/mobile)",
+          "summary": "PASS unit 563/563 (90 files) incl. exam-listening-logic (number words, digit strings, spelled letters, times, dates, word limits, validator negative cases), exam-starter-sets (6 dictation, 6 photo, 10 Part 2, 6 Part 3/4 and 6 form sets, all A1-A2+, validator clean, every form evidence quote in its script, every spoken key present in its speech, answer positions spread, 12 distinct scenes, audio source labelled on every set) and exam-listening (controlled speech: one playback at a time, lettered statements spoken but not printed, word-limit feedback with transcript evidence, unsupported speech keeps the form usable, speech cancelled on leaving); lint and typecheck clean; offline import check 63 documents valid (29 + 34 new). Browser: 109 passed / 5 skipped across desktop/tablet/mobile incl. the new journeys in light and dark with axe, no horizontal overflow, no write requests, guest study, L text on a phone with the action bar in view, plus the existing TOEIC listening, scroll-economy, listening and TOEIC path specs. NOT verified: a real human or physical-device listening pass (the browser voice is disclosed, not recorded), and nothing was imported into any database."
+        },
+        {
+          "requirement_id": "LISTENING-009-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-02T15:19:30.800Z",
+          "revision": "c30505897bb54346ea8ffba0d15e6898c5303052",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ecc95a79397c89fa11be5a52e30c619ac2704a94e345ad757e1ed25df09c8dbc",
+          "cwd": ".",
+          "scope": "FE/src/features/course/item-types.ts, FE/src/features/listening/components/exam-listening-session.tsx, FE/src/features/listening/components/photo-scenes.tsx, FE/src/features/listening/exam-listening-logic.ts, FE/src/features/listening/exam-starter-sets.ts, FE/src/features/listening/starter-toeic-sets.ts, FE/src/i18n/listening-exam.ts, FE/tests/e2e/listening-exam-starter.spec.ts; sorted path/NUL/bytes/NUL SHA-256",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-02 the user approved the visual and interaction review (captures in docs/reviews/evidence/LISTENING-009/2026-12-02/, 375/768/1440px, light/dark, S/M/L, keyboard/focus, reduced motion, EN/VI/ES/JA copy) in one message (\"Duyệt V2 và V3, đóng LISTENING-009 và READING-004 luôn\"); no issues were reported.",
+          "summary": "PASS approved by the project owner; issues found 0 (none reported). Note: Approval was given as a whole, not as a recorded per-item walkthrough. The browser voice is a synthesized voice and the scenes are original SVG drawings. Content still needs the database import before learners see it."
+        },
+        {
+          "requirement_id": "LISTENING-009-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-02T15:19:30.800Z",
+          "revision": "c30505897bb54346ea8ffba0d15e6898c5303052",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ecc95a79397c89fa11be5a52e30c619ac2704a94e345ad757e1ed25df09c8dbc",
+          "cwd": ".",
+          "scope": "FE/src/features/course/item-types.ts, FE/src/features/listening/components/exam-listening-session.tsx, FE/src/features/listening/components/photo-scenes.tsx, FE/src/features/listening/exam-listening-logic.ts, FE/src/features/listening/exam-starter-sets.ts, FE/src/features/listening/starter-toeic-sets.ts, FE/src/i18n/listening-exam.ts, FE/tests/e2e/listening-exam-starter.spec.ts; sorted path/NUL/bytes/NUL SHA-256",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-02 the user approved the item-by-item content (34 sets: answer keys, explanations, CEFR level, conformance with the ETS/IELTS formats), the image rights of the 12 original SVG scenes and the audio labels (disclosed browser voice, not a human recording) in the same message; no issues were reported.",
+          "summary": "PASS approved by the project owner; issues found 0 (none reported). Note: Approval was given as a whole, not as a recorded per-item walkthrough. The browser voice is a synthesized voice and the scenes are original SVG drawings. Content still needs the database import before learners see it."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {
@@ -10603,7 +10640,7 @@
       "name": "Phase 1 exam-style reading items",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Short notices/messages with true/false, TOEIC Part 5 at A2 (word form, tense, prepositions, conjunctions, pronouns), basic Part 6 text completion, Part 7 single passages and IELTS-style true/false/not given on short texts, with an evidence-highlight mechanic. Plan: harness/english-path-plan.md.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "COURSE-002",
         "UI-010",
@@ -10656,7 +10693,44 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "READING-004-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-02T12:16:47.389Z",
+          "revision": "c30505897bb54346ea8ffba0d15e6898c5303052",
+          "working_tree": "dirty",
+          "diff_fingerprint": "579f116444412f9f3f090a8dfccc6837e87466d888a8ec721ab04211b3541610",
+          "cwd": "FE",
+          "scope": "FE/src/features/lesson-content.ts, FE/src/features/reading/components/exam-reading-session.tsx, FE/src/features/reading/components/reading-passage.module.css, FE/src/features/reading/components/reading-passage.tsx, FE/src/features/reading/components/reading-practice.module.css, FE/src/features/reading/components/reading-practice.tsx, FE/src/features/reading/exam-reading-part5.ts, FE/src/features/reading/exam-reading-sets.ts, FE/src/features/reading/exam-reading-texts.ts, FE/src/features/reading/exam-reading.ts, FE/src/i18n/reading-exam.ts, FE/src/server/content/document-schemas.ts, FE/src/server/content/lesson-documents.ts, FE/src/server/progress/lesson-activity-keys.json, FE/tests/e2e/reading-exam-starter.spec.ts, FE/tests/e2e/scroll-economy.spec.ts, FE/tests/unit/exam-reading-content.test.ts, FE/tests/unit/exam-reading.test.tsx, FE/tests/unit/lesson-activity-keys.test.ts; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm.cmd test (92 files); npm.cmd run lint; npm.cmd run typecheck; node scripts/import-lessons.mjs --check; npx.cmd --no-install playwright test tests/e2e/reading-exam-starter.spec.ts tests/e2e/reading-toeic.spec.ts tests/e2e/reading.spec.ts tests/e2e/reading-mobile-access.spec.ts tests/e2e/reading-tooltips.spec.ts tests/e2e/reading-words.spec.ts tests/e2e/toeic-path.spec.ts tests/e2e/perf-001-route-js.spec.ts tests/e2e/listening-exam-starter.spec.ts tests/e2e/listening.spec.ts tests/e2e/scroll-economy.spec.ts (desktop/tablet/mobile)",
+          "summary": "PASS unit 578/578 (92 files) incl. exam-reading-content (120 Part 5 items, 24 per tested point and two per point in every set of ten, answer letters spread over A-D; 8 Part 6 texts with four blanks each and no sentence insertion; 10 Part 7, 8 notice and 6 True/False/Not Given sets, all A1-A2+; validator clean; every evidence quote found in its passage; Not Given answers quote nothing; each T/F/NG set has True, False and Not Given; validator negative cases) and exam-reading (collection and level filter, Part 5 single column naming the tested point and completed sentence, Part 6 numbered blanks then filled text with four highlighted sentences, T/F/NG highlights for True/False only and links review to passage and back with focus, notices as True/False without letters); lint and typecheck clean; offline import check 107 documents valid (63 + 44 new). Browser 126 passed / 18 skipped across desktop/tablet/mobile: new journeys per item type in light and dark with axe, no horizontal overflow and no write requests; guest study; L text on a phone; phone Passage/Questions switch for show-evidence and back; existing reading, TOEIC path, route-JS budget, listening and scroll-economy specs. Also fixed in this change: the client no longer imports the content modules (only the server and tests do, keeping CONTENT-006's no-catalogs-in-the-bundle rule) and scroll-economy now waits for the hydrated reading library before clicking its collection radio (it raced hydration once the content payload grew). NOT verified: nothing was imported into any database; V2 captures were not all reviewed; no production build run in this session apart from the Playwright fixture builds."
+        },
+        {
+          "requirement_id": "READING-004-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-02T15:19:30.802Z",
+          "revision": "c30505897bb54346ea8ffba0d15e6898c5303052",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2418ecba46bd15b5106889dde07f667551172e4c3543323726cd178c031e4c8a",
+          "cwd": ".",
+          "scope": "FE/src/features/course/item-types.ts, FE/src/features/reading/components/exam-reading-session.tsx, FE/src/features/reading/exam-reading-part5.ts, FE/src/features/reading/exam-reading-sets.ts, FE/src/features/reading/exam-reading-texts.ts, FE/src/features/reading/exam-reading.ts, FE/src/i18n/reading-exam.ts, FE/tests/e2e/reading-exam-starter.spec.ts; sorted path/NUL/bytes/NUL SHA-256",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-02 the user approved the visual and interaction review (captures in docs/reviews/evidence/READING-004/2026-12-02/, 375/768/1440px, light/dark, S/M/L, keyboard/focus, reduced motion, EN/VI/ES/JA copy) in one message (\"Duyệt V2 và V3, đóng LISTENING-009 và READING-004 luôn\"); no issues were reported.",
+          "summary": "PASS approved by the project owner; issues found 0 (none reported). Note: Approval was given as a whole, not as a recorded per-item walkthrough. Content still needs the database import before learners see it."
+        },
+        {
+          "requirement_id": "READING-004-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-02T15:19:30.802Z",
+          "revision": "c30505897bb54346ea8ffba0d15e6898c5303052",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2418ecba46bd15b5106889dde07f667551172e4c3543323726cd178c031e4c8a",
+          "cwd": ".",
+          "scope": "FE/src/features/course/item-types.ts, FE/src/features/reading/components/exam-reading-session.tsx, FE/src/features/reading/exam-reading-part5.ts, FE/src/features/reading/exam-reading-sets.ts, FE/src/features/reading/exam-reading-texts.ts, FE/src/features/reading/exam-reading.ts, FE/src/i18n/reading-exam.ts, FE/tests/e2e/reading-exam-starter.spec.ts; sorted path/NUL/bytes/NUL SHA-256",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-02 the user approved the item-by-item content (44 sets: 120 Part 5 items, 8 Part 6, 10 Part 7, 8 notices, 6 True/False/Not Given: answer keys, evidence spans, explanations, CEFR level, conformance with the ETS/IELTS formats) in the same message; no issues were reported.",
+          "summary": "PASS approved by the project owner; issues found 0 (none reported). Note: Approval was given as a whole, not as a recorded per-item walkthrough. Content still needs the database import before learners see it."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {
@@ -10674,7 +10748,7 @@
       "name": "Exam-format speaking tasks with timers and self-check",
       "description": "User-requested 2026-11-18. Mode: STANDARD. TOEIC Speaking questions 1-11 and IELTS Speaking Parts 1-3 with official preparation/response timings, local recording and replay, and a self-check rubric paraphrased from public criteria. No upload or automated scoring (SPEAKING-002 stays blocked). Plan: harness/english-path-plan.md.",
       "priority": "P1",
-      "status": "pending",
+      "status": "blocked",
       "dependencies": [
         "SPEAKING-001",
         "COURSE-002",
@@ -10741,8 +10815,21 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": null,
+      "verification_evidence": [
+        {
+          "requirement_id": "SPEAKING-003-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-02T12:56:06.742Z",
+          "revision": "c30505897bb54346ea8ffba0d15e6898c5303052",
+          "working_tree": "dirty",
+          "diff_fingerprint": "8ae6b83b5b28942958e111575b88b646223473f39878c7d284bf768abfa99b5a",
+          "cwd": "FE",
+          "scope": "FE/src/features/lesson-content.ts, FE/src/features/speaking/exam-speaking-session.tsx, FE/src/features/speaking/exam-speaking-tasks.ts, FE/src/features/speaking/exam-speaking.ts, FE/src/features/speaking/speaking-lab.module.css, FE/src/features/speaking/speaking-lab.tsx, FE/src/features/speaking/use-countdown.ts, FE/src/features/speaking/use-speaking-recorder.ts, FE/src/i18n/speaking-exam.ts, FE/src/server/content/document-schemas.ts, FE/src/server/content/lesson-documents.ts, FE/src/server/progress/lesson-activity-keys.json, FE/tests/e2e/speaking-exam.spec.ts, FE/tests/unit/exam-speaking-content.test.ts, FE/tests/unit/exam-speaking.test.tsx, FE/tests/unit/lesson-activity-keys.test.ts, harness/speaking-timings-check.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm.cmd test (94 files); npm.cmd run lint; npm.cmd run typecheck; node scripts/import-lessons.mjs --check; npx.cmd --no-install playwright test tests/e2e/speaking-exam.spec.ts tests/e2e/speaking.spec.ts tests/e2e/ipa-speaking-composition.spec.ts tests/e2e/guest.spec.ts tests/e2e/scroll-economy.spec.ts tests/e2e/perf-001-route-js.spec.ts tests/e2e/reading-exam-starter.spec.ts tests/e2e/listening-exam-starter.spec.ts (desktop/tablet/mobile)",
+          "summary": "PASS unit 596/596 (94 files) incl. exam-speaking-content (36 original tasks: 12 A2 for Phase 1 and 24 B1-B2 for Phase 2; every task type present; prompts, original model answers and at least four phrases; validator clean incl. model answers that fit their response time; official timings pinned: TOEIC read aloud 45/45, picture 45/30, questions 3 s prep and 15/15/30, information 45 s reading then 3 s prep and 15/15/30, opinion 45/60, IELTS Part 2 60/120 and Parts 1 and 3 only practice guides; IELTS self-check uses the four public areas, TOEIC task-specific areas) and exam-speaking (controlled MediaRecorder and fake timers: explicit start, preparation countdown that opens the microphone only when it ends, auto-stop at the official limit with a time-is-up status, skip-preparation without a second take, practice mode without countdown or limit, denied microphone with alert and retry, moving to another question discards the take, leaving releases the microphone, reading countdown for information tasks, self-assessment note with no score, model answer and phrases on request); lint and typecheck clean; offline import check 143 documents valid (107 + 36). Browser 182 passed / 19 skipped across desktop/tablet/mobile: new journeys per task type in light and dark with a controlled microphone and clock, axe, no overflow and no write requests; guest practice; practice mode; microphone released on leaving; L text on a phone; plus existing speaking, guest, scroll-economy, route-JS, reading and listening specs. Timings were checked against ETS and IELTS pages on 2026-12-02 and recorded in harness/speaking-timings-check.md (read through search summaries; a reviewer should reopen the pages). NOT verified: real-device recording (V4 is manual), V2 captures not fully reviewed, V3 content review; nothing was imported into any database."
+        }
+      ],
+      "blocked_reason": "Implemented and V1 passed (2026-12-02). Waiting for the user: V2 review of docs/reviews/evidence/SPEAKING-003/ (recapture after the 2026-12-02 .passage style fix), V3 content and timing-page review of the 36 tasks, and V4 manual recording check on one real phone and one real desktop browser. Set back to in_progress to finish after review.",
       "existing_implementation": [
         {
           "path": "FE/src/features/speaking/speaking-lab.tsx",
@@ -10831,7 +10918,7 @@
       "name": "Unit checkpoints, timed sections and Phase 1 mock",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Local checkpoints every four units, timed section practice, a Phase 1 mock for the TOEIC 450 / IELTS 4.0-4.5 targets and a session error log. Results show correct counts and a readiness label only: no predicted TOEIC score or IELTS band, no IELTS-TOEIC conversion and no server-side results in this scope. Plan: harness/english-path-plan.md.",
       "priority": "P1",
-      "status": "pending",
+      "status": "blocked",
       "dependencies": [
         "COURSE-002",
         "LISTENING-009",
@@ -10890,8 +10977,21 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": null,
+      "verification_evidence": [
+        {
+          "requirement_id": "TEST-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-04T19:46:26+07:00",
+          "revision": "c30505897bb54346ea8ffba0d15e6898c5303052",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c594dfd5ea416925a34ef67921763268b0a87cb14149344316908dc3842f5d5b",
+          "cwd": ".",
+          "scope": "FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/tests/test-banks.ts, FE/src/features/tests/test-logic.ts, FE/src/features/tests/tests-practice.module.css, FE/src/features/tests/tests-practice.tsx, FE/src/i18n/messages.ts, FE/src/i18n/tests.ts, FE/tests/e2e/tests-checkpoints.spec.ts, FE/tests/unit/guest-learning.test.tsx, FE/tests/unit/test-banks.test.ts, FE/tests/unit/test-logic.test.ts, FE/tests/unit/tests-ui.test.tsx; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "node harness/verify.mjs --frontend (npm.cmd run lint; npm.cmd run test; npm.cmd run typecheck; npm.cmd run build; npm.cmd run test:e2e on desktop/tablet/mobile)",
+          "summary": "PASS lint; unit 658/658 (103 files) incl. test-logic (11: checkpoints after units 4/8/12/16/20/24 cover the four units before each; continue suggestion from 80% or up to three review units; per-part counts; readiness not yet <50%, approaching 50-74%, ready >=75% as documented editorial thresholds; short-mock section lengths; text warnings at half, quarter and last minute; pause only in practice mode; submit without confirmation and auto-submit at zero only in exam mode; error log adds wrong answers once and groups by item type or grammar point), test-banks (6: mixed grammar item types, TOEIC Listening Parts 2-4 and Reading Parts 5-7 forms, IELTS form completion and TFNG, varied attempts) and tests-ui (5: checkpoint journey with suggestion and error log, review links, practice vs exam timers, Listening then Reading with per-part results and Speaking/Writing self-assessment); typecheck and production build clean; browser 1132 passed / 326 skipped / 0 failed across desktop/tablet/mobile incl. tests-checkpoints (exam-mode Reading on a controlled clock with logged misses, practice pause and finish confirmation, L text on a phone with question, timer and actions in reach). Results show counts and a readiness label only: no predicted score, band or IELTS-TOEIC conversion. NOT verified here: V2 visual review and V3 user review of composition and readiness wording."
+        }
+      ],
+      "blocked_reason": "Implemented and V1 passed (2026-12-04). Waiting for the user: V2 review of screenshots at 375/768/1440, light/dark, S/M/L text, keyboard and reduced motion, and V3 review of checkpoint/mock composition against the official formats and of the readiness wording. Set back to in_progress to finish after review.",
       "existing_implementation": []
     },
     {
@@ -10962,7 +11062,7 @@
       "name": "Grammar B1-B2",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Phase 2 grammar for both tracks: B1-B2 points checked against the Core Inventory, with TOEIC Part 5/6-style items and sentence transformation for IELTS writing. Plan: harness/english-path-plan.md.",
       "priority": "P2",
-      "status": "pending",
+      "status": "blocked",
       "dependencies": [
         "GRAMMAR-001"
       ],
@@ -11012,8 +11112,21 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": null,
+      "verification_evidence": [
+        {
+          "requirement_id": "GRAMMAR-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-02T13:26:04.937Z",
+          "revision": "c30505897bb54346ea8ffba0d15e6898c5303052",
+          "working_tree": "dirty",
+          "diff_fingerprint": "9847626e6c81d85b4598a5b03b4a753a7f3bedc9f406c8551f1f9897ff3bbb4d",
+          "cwd": "FE",
+          "scope": "FE/src/features/grammar/grammar-practice.tsx, FE/src/features/grammar/model.ts, FE/src/features/grammar/points-b1.ts, FE/src/features/grammar/points-b1a.ts, FE/src/features/grammar/points-b1b.ts, FE/src/features/grammar/points-b2.ts, FE/src/features/grammar/points-b2a.ts, FE/src/features/grammar/points-b2b.ts, FE/src/features/grammar/points.ts, FE/src/i18n/grammar.ts, FE/tests/e2e/grammar.spec.ts, FE/tests/unit/grammar-content.test.ts, FE/tests/unit/grammar-phase2-content.test.ts, FE/tests/unit/grammar-ui.test.tsx, harness/grammar-core-inventory-check-b1-b2.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm.cmd test (95 files); npm.cmd run lint; npm.cmd run typecheck; npx.cmd --no-install playwright test tests/e2e/grammar.spec.ts tests/e2e/perf-001-route-js.spec.ts tests/e2e/guest.spec.ts tests/e2e/scroll-economy.spec.ts tests/e2e/toeic-path.spec.ts (desktop/tablet/mobile)",
+          "summary": "PASS unit 604/604 (95 files) incl. grammar-phase2-content (24 B1-B2 points in units 29-52 after the A1-A2 points; Core Inventory level and wording recorded, editorial points pinned; EN/VI/ES title, rule, examples, learner-error notes and per-drill explanations; 240 drills, ten per point mixing choice, gap, reorder, error correction and sentence transformation with at least two TOEIC Part 5/6-style items and three transformations per point; well-formed drills; every answer key accepted by the local checker and a wrong answer rejected; all drafts, lessons unpublished; COURSE-002 validator clean for the whole English course), the unchanged GRAMMAR-001 content test, and grammar-ui (B1/B2 filters, draft badge, rewrite-the-sentence drill checked locally). Browser: grammar spec 19 passed / 14 skipped across desktop/tablet/mobile incl. a guest finishing a B2 point with all five drill types in light and dark with axe and no overflow, and large text on a phone; route-JS budget, guest, scroll-economy and TOEIC path specs 83 passed. The Core Inventory level check is in harness/grammar-core-inventory-check-b1-b2.md. NOT verified: V2 captures, V3 item-by-item review; no production deployment."
+        }
+      ],
+      "blocked_reason": "Implemented and V1 passed (2026-12-02); rule text and extra-practice changes made after. Waiting for the user: V2 captures and V3 item-by-item review of the 240 B1-B2 drills and harness/grammar-core-inventory-check-b1-b2.md. Set back to in_progress to finish after review.",
       "existing_implementation": []
     },
     {
@@ -11140,7 +11253,7 @@
       "name": "Phase 2 TOEIC and IELTS vocabulary sets with spaced review",
       "description": "User-requested 2026-11-18. Mode: STANDARD. B1-B2 sets for the TOEIC track (TSL work topics) and the IELTS track (academic and general topics, NAWL only if the VOCAB-009 license decision allows), feeding the VOCAB-008 review queue. Plan: harness/english-path-plan.md.",
       "priority": "P2",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "VOCAB-008",
         "VOCAB-009"
@@ -11176,7 +11289,32 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "VOCAB-010-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-02T14:11:30.210Z",
+          "revision": "c30505897bb54346ea8ffba0d15e6898c5303052",
+          "working_tree": "dirty",
+          "diff_fingerprint": "8a9c3494413f3eaa81ee746dafc37ee2f8b33c8c46a3e93d3c4d56e0cf49c7af",
+          "cwd": "FE",
+          "scope": "FE/scripts/build-track-word-sets.mjs, FE/scripts/word-lists/README.md, FE/scripts/word-lists/track-sets-ielts.txt, FE/scripts/word-lists/track-sets-toeic.txt, FE/src/features/unit-words/data.ts, FE/src/features/unit-words/unit-words.tsx, FE/src/features/word-sets/data/LICENSE.md, FE/src/features/word-sets/data/tracks.json, FE/src/i18n/unit-words.ts, FE/tests/e2e/unit-words.spec.ts, FE/tests/unit/track-word-sets.test.tsx, FE/tests/unit/unit-words.test.tsx; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test (98 files); node scripts/build-track-word-sets.mjs --check; npx.cmd --no-install playwright test tests/e2e/unit-words.spec.ts tests/e2e/perf-001-route-js.spec.ts (desktop/tablet/mobile; the e2e run builds the production app)",
+          "summary": "PASS unit 622/622 (98 files) incl. track-word-sets: TOEIC and IELTS each have ten sets (units 29-38) of 25 words with IPA, part of speech, collocation, original example and EN/VI/ES meanings, no duplicates, levels B1/B2 (TOEIC 250 B1; IELTS 136 B1, 114 B2), summary matches the data, the build script reproduces the file, LICENSE.md names tracks.json and the TSL, no Oxford/EVP data, every word is accepted by the server notebook parser (so it becomes a normal note due on the learner's own today in the VOCAB-008 queue, covered by tests/server/owner-vocabulary.test.ts), track deep links, guest sees no save, signed-in save sends the TSL/NGSL-tagged note; unit-words (VOCAB-009) tests unchanged. Browser: unit-words spec 21 passed / 24 skipped incl. TOEIC list, card, quiz and an IELTS deep link at 375/768/1440 in light and dark with axe, no overflow and 44px targets, and a signed-in TOEIC save at large text with CSRF; route-JS budget passes. NOT verified: V2 content review of meanings, collocations and examples (all AI-authored); server-integration run for queue entry (disposable DB not used); no production deployment."
+        },
+        {
+          "requirement_id": "VOCAB-010-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-02T14:31:00.258Z",
+          "revision": "c30505897bb54346ea8ffba0d15e6898c5303052",
+          "working_tree": "dirty",
+          "diff_fingerprint": "619565d1f4f9bfb09516291353be3ceb3cd5041f78743765cc2266ccb3d40c8c",
+          "cwd": ".",
+          "scope": "FE/scripts/build-track-word-sets.mjs, FE/scripts/word-lists/README.md, FE/scripts/word-lists/track-sets-ielts.txt, FE/scripts/word-lists/track-sets-toeic.txt, FE/src/features/unit-words/data.ts, FE/src/features/unit-words/unit-words.tsx, FE/src/features/word-sets/data/LICENSE.md, FE/src/features/word-sets/data/tracks.json, FE/src/i18n/unit-words.ts, FE/tests/e2e/unit-words.spec.ts, FE/tests/unit/track-word-sets.test.tsx, FE/tests/unit/unit-words.test.tsx; sorted path/NUL/bytes/NUL SHA-256",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-02 the user approved the license handling (TSL 1.2 and NGSL 1.2 derived data under CC BY-SA 4.0 with on-page attribution and LICENSE.md, Britfone IPA under MIT, no Oxford/EVP data) and the content review of meanings, collocations, Spanish meanings and examples for all 500 track words in one message (\"Duyệt V2 và V3, đóng VOCAB-010 luôn\"). The feature has no V3 requirement; the user's mention of V3 was treated as covering the same review. No issues were reported.",
+          "summary": "PASS license handling and content approved by the project owner; 500 words (TOEIC 250, IELTS 250); issues found 0 (none reported). Note: approval was given as a whole, not as a recorded per-word walkthrough; collocations, Spanish meanings and examples were authored by the agent and the Vietnamese glosses are the earlier AI-authored ones."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": []
     },
