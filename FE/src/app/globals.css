@@ -330,3 +330,35 @@ body .auth-card a.google-button.guest-entry:hover{background:var(--soft)}
 body .auth-brand .brand-mark{border-radius:var(--radius-control);background:var(--action);color:var(--on-action);font-family:var(--font-body)}
 /* UI-013: larger text-size segments in the tablet/desktop header (were 28px). */
 @media(min-width:761px){.header-nav .text-size-option{width:34px;height:34px;font-size:calc(13px + var(--font-size-offset, 0px))}}
+
+/* UI-017: from 761px the header is one fixed row, so its text never wraps (wrapped labels were clipped by the 64px bar).
+   When the row is short of space, labels give way in a fixed order; every control keeps its accessible name.
+   Tier 1: course-switch caption. Tier 2: Features/Progress labels (icon only). Tier 3: quick-dictionary label and
+   the logo wordmark. Tier 4: the short language code. L text adds 8px to every size, so it reaches each tier sooner. */
+@media(min-width:761px){
+  .learning-header{flex-wrap:nowrap}
+  .learning-header :is(a,button,label,strong,span){white-space:nowrap}
+  .learning-header>*,.header-nav>*{flex-shrink:0}
+  .header-nav{min-width:0}
+}
+@media(min-width:761px) and (max-width:1279px){html[data-text-size="M"] .course-switch>span{display:none}}
+@media(min-width:761px){html[data-text-size="L"] .course-switch>span{display:none}}
+@media(min-width:761px) and (max-width:1023px){html[data-text-size="M"] :is(.features-menu>button,.header-nav>a) .header-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(min-width:761px) and (max-width:1599px){html[data-text-size="L"] :is(.features-menu>button,.header-nav>a) .header-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(min-width:761px) and (max-width:1279px){html[data-text-size="L"] :is(.header-dictionary>span,.learning-logo strong){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(min-width:761px) and (max-width:1023px){
+  html[data-text-size="L"] .header-nav .language-trigger-label{display:none}
+  html[data-text-size="L"] .header-nav .language-trigger-short{display:inline}
+}
+@media(min-width:761px) and (max-width:899px){
+  html[data-text-size="M"] :is(.header-dictionary>span,.learning-logo strong){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  html[data-text-size="M"] .header-nav .language-trigger-label{display:none}
+  html[data-text-size="M"] .header-nav .language-trigger-short{display:inline}
+}
+/* Tier 5 (guests, L text, narrow tablet): the sign-in link keeps its icon, name and tooltip; the guest banner below
+   still shows the full "Sign in" link. */
+@media(min-width:761px){.learning-header .guest-login{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}}
+@media(min-width:761px) and (max-width:899px){
+  html[data-text-size="L"] .learning-header .guest-login{min-width:44px}
+  html[data-text-size="L"] .learning-header .guest-login-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}

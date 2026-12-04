@@ -12570,6 +12570,79 @@
       ],
       "blocked_reason": null,
       "existing_implementation": []
+    },
+    {
+      "id": "UI-017",
+      "name": "Learning header keeps every control on one line at every width and text size",
+      "description": "User-requested 2026-12-04 (\"Tạo feature sửa header xuống dòng luôn\"), found during UI-016 review: from 761px the shared learning header wraps its labels inside the fixed 64px bar (course switch, Sign in at 761-900px; almost every label at 1280-1440px with L text), so text is clipped. Mode: STANDARD, presentation only. CSS for the existing header in globals.css; navigation, menus, preferences, guest/member behaviour and the phone header (<=760px) are unchanged. Follows tenglish-ui-rules (44x44 targets where they already were, accessible names kept when a label is hidden, light/dark, S/M/L, EN/VI/ES/JA).",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "UI-017-AC1",
+          "description": "From 761px to 1440px (761, 768, 820, 900, 1024, 1100, 1180, 1280, 1440) with S, M and L text, in Vietnamese, English, Spanish and Japanese, for guests and signed-in learners, no header text wraps, no control lies outside the header, the page has no horizontal overflow and the header stays one row (<= 72px)."
+        },
+        {
+          "id": "UI-017-AC2",
+          "description": "When space is short, lower-priority visible labels are hidden in a fixed order (course-switch caption, then feature/progress labels, then the logo wordmark) while each control keeps its accessible name; the course select, quick dictionary, language, text size, theme and sign-in/profile stay visible and operable."
+        },
+        {
+          "id": "UI-017-AC3",
+          "description": "axe clean in the header in light and dark; existing header, navigation, guest, locale-visual-review and scroll-economy specs pass."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-017-V1",
+          "description": "Playwright width x text-size x locale x role matrix (header-fit.spec.ts) plus the existing shell specs on desktop/tablet/mobile; captures under docs/reviews/evidence/ui-017; lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-017-AC1",
+            "UI-017-AC2",
+            "UI-017-AC3"
+          ]
+        },
+        {
+          "id": "UI-017-V2",
+          "description": "The user reviews the header captures (768/1024/1280/1440, S/M/L, light/dark).",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "UI-017-AC1",
+            "UI-017-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "UI-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-04T21:54:28+07:00",
+          "revision": "dcf83b69a181209fa8d7a5c8fea635fce0ffe7eb",
+          "working_tree": "dirty",
+          "diff_fingerprint": "92a57fc65fc42b6c44c2183aedd6d170264d201d48cbacde6e2e93fbd8c0128e",
+          "cwd": ".",
+          "scope": "FE/src/app/globals.css, FE/src/features/home/components/learning-shell.tsx, FE/tests/e2e/header-fit.spec.ts; sorted path/NUL/bytes/NUL SHA-256. Captures: docs/reviews/evidence/ui-017/2026-12-04 (48 header PNG: guest/member x 768/1024/1280/1440 x light/dark x S/M/L)",
+          "command": "node harness/verify.mjs --frontend (lint, unit, typecheck, build, test:e2e desktop/tablet/mobile); UI017_EVIDENCE=2026-12-04 npx playwright test tests/e2e/header-fit.spec.ts --project=desktop",
+          "summary": "PASS lint; unit 659/659; typecheck; build; browser 1154 passed / 352 skipped / 0 failed across desktop/tablet/mobile, incl. header-fit: 761/768/820/900/1024/1100/1180/1280/1440 px x S/M/L x vi/en/es/ja x guest/member with no wrapped header text (measured per text node), no control outside the header, no horizontal overflow and a 64px one-row header; labels hidden by tier keep accessible names (logo 'T Tiny Steps', 'Tính năng', 'Mở tra từ nhanh', 'Ngôn ngữ Tiếng Việt VI', 'Đăng nhập tài khoản'), the icon-only sign-in link is >= 44x44 with a tooltip; axe clean on the header in light and dark. Before the fix the same matrix found wrapped labels at 761-900 px (M/L) and at 1280-1440 px with L text. Existing header, guest menu, dictionary, locale review, scroll-economy and shell specs pass."
+        },
+        {
+          "requirement_id": "UI-017-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-04T14:54:45.184Z",
+          "revision": "dcf83b69a181209fa8d7a5c8fea635fce0ffe7eb",
+          "working_tree": "dirty",
+          "diff_fingerprint": "92a57fc65fc42b6c44c2183aedd6d170264d201d48cbacde6e2e93fbd8c0128e",
+          "cwd": ".",
+          "scope": "FE/src/app/globals.css, FE/src/features/home/components/learning-shell.tsx, FE/tests/e2e/header-fit.spec.ts; sorted path/NUL/bytes/NUL SHA-256. Captures: docs/reviews/evidence/ui-017/2026-12-04 (48 header PNG: guest/member x 768/1024/1280/1440 x light/dark x S/M/L)",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-04 the user approved V2 in one message (\"Duyệt V2, verify xong thì commit push luôn\") after the 48 header captures in docs/reviews/evidence/ui-017/2026-12-04 were listed for review.",
+          "summary": "PASS captures approved by the project owner; issues found 0. Note: approval was given as a whole, not as a recorded per-capture walkthrough. Visible change at wide widths: the guest sign-in link now has a LogIn icon."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": []
     }
   ]
 }

@@ -4,7 +4,7 @@ import { Fragment, useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { AppSelect } from "@/components/app-select";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronDown, Clock3, Grid2X2, Menu, X } from "lucide-react";
+import { ChevronDown, Clock3, Grid2X2, LogIn, Menu, X } from "lucide-react";
 import { Preferences, ThemeToggle } from "@/components/preferences";
 import type { AdminProfile } from "@/features/auth/types";
 import { featureGroups, isJapaneseSection } from "../navigation";
@@ -62,7 +62,7 @@ export function LearningShell({ profile, children, guest = false }: ShellProps) 
           {featuresOpen && <div className="features-popover">{featureGroups.filter(group => group.items.some(item => visibleSection(item.slug))).map(group => <div key={group.titleKey}><strong>{t[group.titleKey]}</strong>{group.items.filter(item => visibleSection(item.slug)).map(item => <Link key={item.slug} href={`${base}/${item.slug}`} onClick={() => setFeaturesOpen(false)}><item.icon size={16} aria-hidden />{t[item.labelKey]}</Link>)}</div>)}</div>}
         </div>}
         {!choosing && !japanese && <QuickDictionaryButton />}
-        {guest ? <><div className={guestMenuStyles.desktop}><Preferences onLanguageOpen={() => { setMobileOpen(false); setFeaturesOpen(false); }} /><Link href="/login" prefetch={false}>{g.login}</Link></div><GuestMobileMenu onOpen={() => { setMobileOpen(false); setFeaturesOpen(false); }} /><ThemeToggle className="icon-button guest-mobile-theme" /></> : <>{!japanese && !choosing && <Link href="/home/history" aria-current={pathname === "/home/history" ? "page" : undefined}><Clock3 size={18} aria-hidden /><span className="header-label">{t.progressNav}</span></Link>}<Preferences onLanguageOpen={() => { setMobileOpen(false); setFeaturesOpen(false); setProfileOpen(false); }} />{profile && <ProfileMenu profile={profile} open={profileOpen} onOpenChange={open => { setProfileOpen(open); if (open) { setMobileOpen(false); setFeaturesOpen(false); } }} />}</>}
+        {guest ? <><div className={guestMenuStyles.desktop}><Preferences onLanguageOpen={() => { setMobileOpen(false); setFeaturesOpen(false); }} /><Link href="/login" prefetch={false} className="guest-login" title={g.login}><LogIn size={18} aria-hidden /><span className="guest-login-label">{g.login}</span></Link></div><GuestMobileMenu onOpen={() => { setMobileOpen(false); setFeaturesOpen(false); }} /><ThemeToggle className="icon-button guest-mobile-theme" /></> : <>{!japanese && !choosing && <Link href="/home/history" aria-current={pathname === "/home/history" ? "page" : undefined}><Clock3 size={18} aria-hidden /><span className="header-label">{t.progressNav}</span></Link>}<Preferences onLanguageOpen={() => { setMobileOpen(false); setFeaturesOpen(false); setProfileOpen(false); }} />{profile && <ProfileMenu profile={profile} open={profileOpen} onOpenChange={open => { setProfileOpen(open); if (open) { setMobileOpen(false); setFeaturesOpen(false); } }} />}</>}
         <button className="mobile-menu-button" type="button" aria-label={t.learningToggleNav} aria-expanded={mobileOpen} onClick={() => { setProfileOpen(false); setFeaturesOpen(false); setMobileOpen(value => !value); }}>{mobileOpen ? <X /> : <Menu />}</button>
       </nav>
     </header>

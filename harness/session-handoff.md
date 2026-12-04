@@ -1,11 +1,10 @@
 # Session handoff
 
-## 2026-12-04 — UI-016 completed and pushed; local database at V23
+## 2026-12-04 — UI-016 and UI-017 completed and pushed; local database at V23
 
-- Branch `main`, everything committed and pushed (see `git log`): UI-016 flip flashcards (completed after the user's V2) and the TSL `memo` typo fix. No feature is `in_progress`.
+- Branch `main`, everything committed and pushed (see `git log`): UI-016 flip flashcards and UI-017 header fit (both completed after the user's V2) and the TSL `memo` typo fix. No feature is `in_progress`.
 - `blocked` on the user's review: GRAMMAR-002 (V2, V3), SPEAKING-003 (V2, V3, V4), TEST-001 (V2, V3).
 - Local dev database migrated to V23 with the user's authorization. Shared/production databases still need V21–V23 (see docs/migrations) and the lesson-document import for LISTENING-009, READING-004 and SPEAKING-003; both need authorization.
-- Known, not tracked yet: the app header wraps at 768px with L text.
 
 ## 2026-12-04 — Batch committed and pushed; TEST-001 waits on review; next: flashcard flip (new UI feature)
 
