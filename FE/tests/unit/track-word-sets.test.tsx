@@ -29,7 +29,8 @@ describe("Phase 2 track word sets", () => {
         for (const locale of ["en", "vi", "es"] as const) expect(set.title[locale].trim()).not.toBe("");
         for (const word of set.words) {
           for (const field of ["word", "pos", "ipa", "en", "vi", "es", "collocation", "example"] as const) expect(word[field]?.trim(), `${word.word}.${field}`).toBeTruthy();
-          expect(["B1", "B2"], word.word).toContain(word.level);
+          // CONTENT-010: each track word shows its CEFR level (exam words are kept, so the range is wide).
+          expect(["A1", "A2", "B1", "B2", "C1", "C2"], word.word).toContain(word.level);
           expect(parts, word.word).toContain(word.pos);
           expect(word.example, word.word).toMatch(/^[A-Z].*[.?!]$/);
           expect(word.collocation.split(" ").length, word.word).toBeLessThanOrEqual(4);
@@ -77,9 +78,10 @@ describe("Phase 2 track word sets", () => {
   it("loads each track in the shape the page uses", async () => {
     const toeic = await loadUnitSets("toeic");
     expect(toeic.units.map(unit => unit.key)).toEqual(Array.from({ length: 10 }, (_, index) => `toeic-${29 + index}`));
-    expect(toeic.units[0].cefr).toBe("B1");
-    const ielts = await loadUnitSets("ielts");
-    expect(ielts.units.some(unit => unit.cefr === "B1–B2")).toBe(true);
+    for (const unit of [...toeic.units, ...(await loadUnitSets("ielts")).units]) {
+      const levels = [...new Set(unit.words.map(word => word.level))].sort();
+      expect(unit.cefr).toBe(levels.length > 1 ? `${levels[0]}–${levels.at(-1)}` : levels[0]);
+    }
   });
 });
 

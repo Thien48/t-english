@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from 'react';
+import { remapToeicPathDone, TOEIC_PATH_VERSION } from '@/features/word-sets/relevel-remap';
 
 // Per-viewer progress for the TOEIC path (start week and tasks marked done). Lives in this browser only; when storage
 // is blocked it lasts for this page view.
@@ -28,14 +29,15 @@ function snapshot(): Stored {
     const parsed = raw ? JSON.parse(raw) : null;
     if (parsed && typeof parsed === 'object') value = {
       start: Number.isInteger(parsed.start) && parsed.start >= 1 && parsed.start <= 52 ? parsed.start : undefined,
-      done: parsed.done && typeof parsed.done === 'object' ? parsed.done : {},
+      // CONTENT-010: word-set task marks saved before the CEFR re-level referred to other sets and are dropped.
+      done: parsed.done && typeof parsed.done === 'object' ? ((parsed.version ?? 1) < TOEIC_PATH_VERSION ? remapToeicPathDone(parsed.done) : parsed.done) : {},
     };
   } catch { /* corrupt value: start fresh */ }
   cache.raw = raw; cache.value = value;
   return value;
 }
 function write(next: Stored) {
-  const raw = JSON.stringify(next);
+  const raw = JSON.stringify({ ...next, version: TOEIC_PATH_VERSION });
   cache.memory = raw;
   try { localStorage.setItem(storageKey, raw); } catch { cache.blocked = true; }
   window.dispatchEvent(new Event(changeEvent));

@@ -40,7 +40,7 @@ export const b1bPoints: GrammarPoint[] = [
     id: "grammar.b1.reported-speech", unit: 36, cefr: "B1", coreInventory: { level: "B1", wording: "Reported speech (range of tenses)" },
     title: L("Reported speech: statements and questions", "Câu tường thuật: câu kể và câu hỏi", "Estilo indirecto: afirmaciones y preguntas"),
     rule: L(
-      "In reported speech the verb usually moves one tense back (am → was, work → worked, will → would, have worked → had worked). Pronouns and time words change too (now → then, tomorrow → the next day). Reported questions use if/whether or a wh-word in statement order: She asked if I liked it.",
+      "In reported speech the verb usually moves one tense back (am → was, work → worked, will → would, have worked → had worked). Pronouns and time words change too (now → then, tomorrow → the next day). Reported questions use if/whether or a question word (who, what, where…) in statement order: She asked if I liked it.",
       "Trong câu tường thuật, động từ thường **lùi một thì** (am → was, work → worked, will → would, have worked → had worked). **Đại từ và từ chỉ thời gian cũng đổi** (now → then, tomorrow → the next day). Câu hỏi tường thuật dùng if/whether hoặc từ để hỏi với **trật tự câu kể**: She asked if I liked it.",
       "En el estilo indirecto el verbo suele retroceder un tiempo (am → was, work → worked, will → would, have worked → had worked). Cambian también los pronombres y las palabras de tiempo (now → then, tomorrow → the next day). Las preguntas indirectas usan if/whether o una palabra interrogativa con orden de afirmación: She asked if I liked it."),
     forms: ["“I like tea.” → She said she liked tea.", "“I will call.” → He said he would call.", "“Are you ready?” → She asked if I was ready.", "“Where do you live?” → He asked where I lived."],
@@ -54,13 +54,13 @@ export const b1bPoints: GrammarPoint[] = [
       { wrong: "He said me he was tired.", right: "He told me he was tired.", note: L("Say + (that); tell + person.", "Say + (that); tell + người nghe.", "Say + (that); tell + persona.") },
     ],
     drills: [
-      { mode: "choice", prompt: "“I am tired,” he said. → He said he ___ tired.", options: ["was", "were", "had"], answer: 0, why: L("Am moves back to was.", "Am lùi thành was.", "Am retrocede a was.") },
-      { mode: "choice", prompt: "The assistant said that the report ___ ready by noon.", options: ["would be", "will been", "is being", "has be"], answer: 0, why: L("Will moves back to would.", "Will lùi thành would.", "Will retrocede a would."), toeic: true },
+      { mode: "choice", prompt: "“I am tired,” he said. → He said he ___ tired.", options: ["was", "were", "had"], answer: 0, why: L("**Am** moves back to **was**.", "Am lùi thành was.", "Am retrocede a was.") },
+      { mode: "choice", prompt: "The assistant said that the report ___ ready by noon.", options: ["would be", "will been", "is being", "has be"], answer: 0, why: L("**Will** moves back to **would**.", "Will lùi thành would.", "Will retrocede a would."), toeic: true },
       { mode: "choice", prompt: "She asked me ___ I had finished the invoice.", options: ["if", "that", "what", "do"], answer: 0, why: L("A yes/no question: if or whether.", "Câu hỏi Yes/No: if hoặc whether.", "Pregunta sí/no: if o whether."), toeic: true },
       { mode: "gap", prompt: "“Where do you live?” → He asked me where I ___ (live).", accepted: ["lived"], why: L("Present simple moves to past simple.", "Hiện tại đơn lùi thành quá khứ đơn.", "Presente simple pasa a pasado simple.") },
-      { mode: "gap", prompt: "“I will help you.” → She said she ___ help me.", accepted: ["would"], why: L("Will moves back to would.", "Will lùi thành would.", "Will retrocede a would.") },
+      { mode: "gap", prompt: "“I will help you.” → She said she ___ help me.", accepted: ["would"], why: L("**Will** moves back to **would**.", "Will lùi thành would.", "Will retrocede a would.") },
       { mode: "order", answer: "She asked me if I liked the film.", why: L("Statement order after if.", "Trật tự câu kể sau if.", "Orden de afirmación tras if.") },
-      { mode: "error", parts: ["She asked me", "where did I", "go on holiday."], wrong: 1, fix: "She asked me where I went on holiday.", why: L("No question order in reported speech.", "Không dùng trật tự câu hỏi khi tường thuật.", "Sin orden de pregunta en estilo indirecto.") },
+      { mode: "error", parts: ["She asked me", "where did I", "go on holiday."], wrong: 1, fix: "She asked me where I went on holiday.", why: L("Reported questions use statement order, not question order.", "Không dùng trật tự câu hỏi khi tường thuật.", "Sin orden de pregunta en estilo indirecto.") },
       { mode: "transform", prompt: "“I am working late,” she said. → She said she ___ working late.", accepted: ["was"], why: L("Am → was.", "Am → was.", "Am → was.") },
       { mode: "transform", prompt: "“Do you speak French?” he asked me. → He asked me ___ I spoke French.", accepted: ["if", "whether"], why: L("Yes/no question: if or whether.", "Câu hỏi Yes/No: if hoặc whether.", "Pregunta sí/no: if o whether.") },
       { mode: "transform", prompt: "“I'll send the file tomorrow,” said Tom. → Tom said he ___ send the file the next day.", accepted: ["would"], why: L("Will → would; tomorrow → the next day.", "Will → would; tomorrow → the next day.", "Will → would; tomorrow → the next day.") },
@@ -80,7 +80,7 @@ export const b1bPoints: GrammarPoint[] = [
       { en: "She might be in the library.", vi: "Có thể cô ấy đang ở thư viện.", es: "Puede que esté en la biblioteca." },
     ],
     errors: [
-      { wrong: "He must to be rich.", right: "He must be rich.", note: L("No to after a modal.", "Không có to sau modal.", "Sin to después de un modal.") },
+      { wrong: "He must to be rich.", right: "He must be rich.", note: L("Don't use **to** after a modal verb.", "Không có to sau modal.", "Sin to después de un modal.") },
       { wrong: "She mustn't be at home. Her car isn't there.", right: "She can't be at home. Her car isn't there.", note: L("For a negative deduction use can't, not mustn't.", "Suy đoán phủ định dùng can't, không dùng mustn't.", "Para la deducción negativa usa can't, no mustn't.") },
     ],
     drills: [
@@ -98,7 +98,7 @@ export const b1bPoints: GrammarPoint[] = [
   }),
   reviewed({
     id: "grammar.b1.modals-past", unit: 38, cefr: "B1", coreInventory: { level: "B1", wording: "Modals - should have/might have/etc" },
-    title: L("Should have, might have, could have", "Should have, might have, could have", "Should have, might have, could have"),
+    title: L("Should have, might have, could have", "Tiếc nuối và khả năng trong quá khứ: should have, might have, could have", "Lamentos y posibilidades en el pasado: should have, might have, could have"),
     rule: L(
       "Use should have + past participle to criticise or regret something in the past (You should have called me). Use might have or could have + past participle for a past possibility (He might have missed the bus). The negative shouldn't have means the action was a mistake.",
       "Dùng should have + quá khứ phân từ để **chê trách hoặc tiếc nuối** việc trong quá khứ (You should have called me). Dùng might have hoặc could have + quá khứ phân từ cho **khả năng trong quá khứ** (He might have missed the bus). Phủ định shouldn't have nghĩa là **việc làm đó là sai lầm**.",
@@ -120,7 +120,7 @@ export const b1bPoints: GrammarPoint[] = [
       { mode: "gap", prompt: "I'm sorry. I shouldn't have ___ (speak) so loudly.", accepted: ["spoken"], why: L("Participle of speak: spoken.", "Phân từ của speak: spoken.", "Participio de speak: spoken.") },
       { mode: "gap", prompt: "We could have ___ (win) the game, but we made too many mistakes.", accepted: ["won"], why: L("Participle of win: won.", "Phân từ của win: won.", "Participio de win: won.") },
       { mode: "order", answer: "You should have told me the truth.", why: L("Should have + participle.", "Should have + phân từ.", "Should have + participio.") },
-      { mode: "error", parts: ["You should", "have went", "to the doctor."], wrong: 1, fix: "You should have gone to the doctor.", why: L("Participle gone.", "Phân từ gone.", "Participio gone.") },
+      { mode: "error", parts: ["You should", "have went", "to the doctor."], wrong: 1, fix: "You should have gone to the doctor.", why: L("The participle is **gone**.", "Phân từ gone.", "Participio gone.") },
       { mode: "transform", prompt: "“It was a mistake not to book a hotel.” → “We ___ have booked a hotel.”", accepted: ["should"], why: L("A regret about the past: should have.", "Tiếc nuối quá khứ: should have.", "Lamento pasado: should have.") },
       { mode: "transform", prompt: "“Perhaps she lost her phone.” → “She ___ have lost her phone.”", accepted: ["might", "may", "could"], why: L("Past possibility.", "Khả năng quá khứ.", "Posibilidad pasada.") },
       { mode: "transform", prompt: "“I ate too much and now I feel ill. That was a mistake.” → “I shouldn't have ___ so much.”", accepted: ["eaten"], why: L("Participle of eat: eaten.", "Phân từ của eat: eaten.", "Participio de eat: eaten.") },
@@ -128,9 +128,9 @@ export const b1bPoints: GrammarPoint[] = [
   }),
   reviewed({
     id: "grammar.b1.obligation-modals", unit: 39, cefr: "B1", coreInventory: { level: "B1", wording: "Modals: must/have to; ought to; need to" },
-    title: L("Must, have to, ought to, need to", "Must, have to, ought to, need to", "Must, have to, ought to, need to"),
+    title: L("Must, have to, ought to, need to", "Bắt buộc và lời khuyên: must, have to, ought to, need to", "Obligación y consejo: must, have to, ought to, need to"),
     rule: L(
-      "Must expresses strong obligation, often from the speaker or a sign. Have to is an obligation from rules or circumstances. Mustn't means it is forbidden, but don't have to means it is not necessary. Ought to gives advice, like should. Need to shows something is necessary.",
+      "**Must** expresses strong obligation, often from the speaker or a sign. **Have to** is an obligation from rules or circumstances. **Mustn't** means it is forbidden, but **don't have to** means it is not necessary. **Ought to** gives advice, like **should**. **Need to** shows something is necessary.",
       "Must diễn tả **bắt buộc mạnh**, thường từ người nói hoặc biển báo. Have to là bắt buộc **do quy định hoặc hoàn cảnh**. Mustn't nghĩa là **bị cấm**, còn don't have to nghĩa là **không cần thiết**. Ought to đưa **lời khuyên**, giống should. Need to cho thấy điều gì đó là cần thiết.",
       "Must expresa obligación fuerte, a menudo del hablante o de una señal. Have to es una obligación por normas o circunstancias. Mustn't significa que está prohibido, pero don't have to significa que no es necesario. Ought to da un consejo, como should. Need to indica que algo es necesario."),
     forms: ["You must wear a seat belt.", "I have to work tomorrow.", "You don't have to come.", "You mustn't smoke here.", "You ought to see a doctor."],
@@ -140,8 +140,8 @@ export const b1bPoints: GrammarPoint[] = [
       { en: "You ought to rest more.", vi: "Bạn nên nghỉ ngơi nhiều hơn.", es: "Deberías descansar más." },
     ],
     errors: [
-      { wrong: "You don't must park here.", right: "You mustn't park here.", note: L("Must has no don't form: use mustn't for forbidden.", "Must không có dạng don't: dùng mustn't cho điều bị cấm.", "Must no admite don't: usa mustn't para lo prohibido.") },
-      { wrong: "I must to go now.", right: "I must go now.", note: L("No to after must.", "Không có to sau must.", "Sin to después de must.") },
+      { wrong: "You don't must park here.", right: "You mustn't park here.", note: L("**Must** has no **don't** form: use **mustn't** for something that is forbidden.", "Must không có dạng don't: dùng mustn't cho điều bị cấm.", "Must no admite don't: usa mustn't para lo prohibido.") },
+      { wrong: "I must to go now.", right: "I must go now.", note: L("Don't use **to** after **must**.", "Không có to sau must.", "Sin to después de must.") },
     ],
     drills: [
       { mode: "choice", prompt: "You ___ park here. It's forbidden.", options: ["mustn't", "don't have to", "needn't to"], answer: 0, why: L("Forbidden: mustn't.", "Bị cấm: mustn't.", "Prohibido: mustn't.") },
@@ -158,7 +158,7 @@ export const b1bPoints: GrammarPoint[] = [
   }),
   reviewed({
     id: "grammar.b1.question-tags", unit: 40, cefr: "B1", coreInventory: { level: "B1", wording: "Complex question tags" },
-    title: L("Question tags", "Câu hỏi đuôi", "Question tags"),
+    title: L("Question tags", "Câu hỏi đuôi", "Preguntas coletilla (question tags)"),
     rule: L(
       "A tag repeats the auxiliary of the statement with the opposite sign: positive statement → negative tag, negative statement → positive tag. Use do/does/did when the statement has no auxiliary. Special cases: I am → aren't I?; Let's → shall we?; commands → will you? A falling voice checks; a rising voice asks.",
       "Phần đuôi lặp lại trợ động từ của câu chính với **dạng ngược lại**: câu khẳng định → **đuôi phủ định**, câu phủ định → **đuôi khẳng định**. Dùng do/does/did khi câu không có trợ động từ. Trường hợp đặc biệt: I am → aren't I?; Let's → shall we?; câu mệnh lệnh → will you? **Giọng xuống là xác nhận**; **giọng lên là hỏi thật**.",
@@ -180,7 +180,7 @@ export const b1bPoints: GrammarPoint[] = [
       { mode: "gap", prompt: "He built the house himself, ___ he?", accepted: ["didn't"], why: L("Past simple: didn't he.", "Quá khứ đơn: didn't he.", "Pasado simple: didn't he.") },
       { mode: "gap", prompt: "I'm late, ___ I?", accepted: ["aren't"], why: L("I am → aren't I.", "I am → aren't I.", "I am → aren't I.") },
       { mode: "order", answer: "They haven't arrived yet, have they?", why: L("Negative statement, positive tag.", "Câu phủ định, đuôi khẳng định.", "Frase negativa, coletilla afirmativa.") },
-      { mode: "error", parts: ["You like coffee,", "don't", "it?"], wrong: 2, fix: "You like coffee, don't you?", why: L("The tag needs you.", "Phần đuôi cần you.", "La coletilla necesita you.") },
+      { mode: "error", parts: ["You like coffee,", "don't", "it?"], wrong: 2, fix: "You like coffee, don't you?", why: L("The tag needs **you**.", "Phần đuôi cần you.", "La coletilla necesita you.") },
       { mode: "transform", prompt: "“I think you know the answer.” → “You know the answer, ___ you?”", accepted: ["don't"], why: L("Do-verb: don't you.", "Động từ thường: don't you.", "Verbo con do: don't you.") },
       { mode: "transform", prompt: "“Let's go to the cinema.” → “Let's go to the cinema, ___ we?”", accepted: ["shall"], why: L("Let's → shall we.", "Let's → shall we.", "Let's → shall we.") },
       { mode: "transform", prompt: "“Please open the window.” → “Open the window, ___ you?”", accepted: ["will", "would", "can", "could"], why: L("Command: will you.", "Mệnh lệnh: will you.", "Orden: will you.") },

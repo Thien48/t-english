@@ -1,0 +1,92 @@
+{
+  "base": "HEAD 9107f7c (before CONTENT-008)",
+  "entries": {
+    "before": 11690,
+    "after": 11672
+  },
+  "rows": {
+    "vi": 203,
+    "es": 357
+  },
+  "byBatch": {
+    "vi": {
+      "CONTENT-009/010": {
+        "word-sets": {
+          "added": 1,
+          "changed": 5,
+          "english-changed": 34
+        },
+        "unit-words": {
+          "added": 11,
+          "changed": 0,
+          "english-changed": 7
+        }
+      },
+      "CONTENT-010": {
+        "ui-word-sets": {
+          "added": 2,
+          "changed": 3,
+          "english-changed": 0
+        }
+      },
+      "CONTENT-011": {
+        "lesson-reading": {
+          "added": 2,
+          "changed": 11,
+          "english-changed": 0
+        }
+      },
+      "CONTENT-012": {
+        "grammar": {
+          "added": 0,
+          "changed": 15,
+          "english-changed": 106
+        }
+      },
+      "CONTENT-013": {
+        "toeic-guide": {
+          "added": 0,
+          "changed": 5,
+          "english-changed": 1
+        }
+      }
+    },
+    "es": {
+      "CONTENT-009/010": {
+        "unit-words": {
+          "added": 11,
+          "changed": 0,
+          "english-changed": 7
+        }
+      },
+      "CONTENT-010": {
+        "ui-word-sets": {
+          "added": 2,
+          "changed": 3,
+          "english-changed": 0
+        }
+      },
+      "CONTENT-011": {
+        "lesson-reading": {
+          "added": 2,
+          "changed": 12,
+          "english-changed": 0
+        }
+      },
+      "CONTENT-012": {
+        "grammar": {
+          "added": 0,
+          "changed": 17,
+          "english-changed": 106
+        }
+      },
+      "CONTENT-013": {
+        "toeic-guide": {
+          "added": 197,
+          "changed": 0,
+          "english-changed": 0
+        }
+      }
+    }
+  }
+}

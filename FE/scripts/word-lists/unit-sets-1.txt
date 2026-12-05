@@ -189,7 +189,7 @@ outside | adverb | fuera | Let's eat outside today.
 across | preposition | al otro lado de | The bank is across the street.
 along | preposition | a lo largo de | Walk along the river.
 around | preposition | alrededor de | There are shops around the station.
-community | noun | comunidad | Our community has a new library.
+bridge | noun | puente | There is an old bridge over the river.
 spot | noun | lugar, sitio | This is a nice spot for a photo.
 
 ## 8 | A1 | Time, days and months | Thời gian, ngày và tháng | El tiempo, los días y los meses

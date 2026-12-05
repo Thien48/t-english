@@ -1,0 +1,56 @@
+# CONTENT-009: LanguageTool hits in word-set definitions and examples reviewed as correct English.
+# rule<TAB>hit<TAB>full text<TAB>why it is kept
+ALLOW_TO	to happen	to cause to happen	"to cause to happen" is standard dictionary wording
+ALLOW_TO	to visit	person invited to visit or stay in someone's home	"invited to visit" is correct
+ALL_MOST_SOME_OF_NOUN	all of something	to use all of something such as energy, resources, or possibilities; to make someone very, very tired	"all of something" is correct
+ALL_MOST_SOME_OF_NOUN	all of space	all of space and everything in it	"all of space" is correct English
+A_UNCOUNTABLE	a food	a food made of flour, fat and water and baked with other food inside it	"a food" (a kind of food) is correct
+A_UNCOUNTABLE	a sweet brown food	a sweet brown food made from cocoa beans	"a sweet brown food" is correct
+A_UNCOUNTABLE	a travel	a travel itinerary	"a travel itinerary": travel is a noun modifier
+CA_BRAND_NEW	brand new	The elderly couple drive a brand new sedan.	open spelling is accepted
+CONSEQUENCES_OF_FOR	consequences before	Think about the consequences before you act.	"before you act" is a clause, not a preposition after consequences
+HAND_COMPOUNDS	Hand washing	Hand washing is one way to control bacteria.	open spelling is accepted
+MONTH_OF_XXXX	October of 2015	The Canadian unemployment rate was 7 percent in October of 2015.	accepted American usage (Tatoeba sentence)
+MORFOLOGIK_RULE_EN_GB	izakaya	An izakaya is a Japanese-style pub.	loanword, explained in the sentence
+MORFOLOGIK_RULE_EN_GB	mooncakes	You eat mooncakes during the Mid-Autumn Festival.	standard spelling of the festival food
+MORFOLOGIK_RULE_EN_GB	repairperson	A repairperson is coming to fix the elevator today.	standard word (Merriam-Webster)
+MORFOLOGIK_RULE_EN_GB	slowish	to move with your legs at a slowish pace	"slowish" is a standard word (in Collins and Merriam-Webster)
+MORFOLOGIK_RULE_EN_GB	tomalley	Lobster tomalley can be toxic and it's best not to eat it.	correct English word (lobster liver)
+OR_WAY_IT	way	a path or way that you can walk	"a path or way" is correct
+OVER_COMPOUNDS	over heated	a Finnish steam bath; steam is produced by pouring water over heated rocks	"over heated rocks" = over + heated (not "overheated")
+PROBLEM_SOLVE_HYPHEN	problem solving	a brief intensive course for a small group; emphasizes problem solving	open spelling is accepted as a noun
+ROOM_COMPOUNDS	work room	He could deduct the furnishing of his work room from his taxes.	open spelling is accepted
+SUBJECT_VERB_AGREEMENT	are	the stretchy material that elastic bands are made of	"elastic bands are made of" agrees with the plural
+SUBJECT_VERB_AGREEMENT	stand	The letters STEP stand for the Society for Testing English Proficiency.	"the letters stand for" agrees with the plural
+THERE_RE_MANY	cm	a form of measurement, e.g. there are 100 cm in a meter	abbreviation used correctly
+THERE_S_MANY	here is 50 kilometres	The speed limit here is 50 kilometres per hour.	subject is "the speed limit", so "is" is correct
+THERE_S_MANY	here is fifty dollars	The penalty for parking here is fifty dollars.	subject is "the penalty", so "is" is correct
+THEY_THEM	they	reflexive form of they	quotes the word "they"
+UNDER_COMPOUNDS	under water	jump in or swim under water	adverb phrase "swim under water" is correct
+# CONTENT-011: lesson hits reviewed in context.
+ADMIT_ENJOY_VB	used to make	They are used to make new products.	passive "are used to make" (= are used in order to make) is correct
+CD_NN	eight	My phone number is oh seven one two, three four five, six seven eight.	spoken phone number digits, not a plural noun
+CD_NN	five	Call me on oh seven nine, eight one four, two six five.	spoken phone number digits, not a plural noun
+CD_NN	six	It's oh seven nine, four five one, two three six.	spoken phone number digits, not a plural noun
+EN_DATE_WEEKDAY_CURRENTYEAR	Thursday, 21	As announced last month, the Marketing Department will move from the second floor to the fourth floor of the Hanley Building next week. The movers will arrive on Thursday, 21 March, at 8:00 A.M.	no year is stated; 21 March is a Thursday in 2024 and 2030
+EN_DATE_WEEKDAY_CURRENTYEAR	Thursday, 21	What is indicated about Thursday, 21 March?	no year is stated; 21 March is a Thursday in 2024 and 2030
+EN_DATE_WEEKDAY_CURRENTYEAR	Thursday, 9	Dear parents, our class trip to the science museum will be on Thursday, 9 October. The bus leaves school at 8:30 a.m. and returns at 3:00 p.m.	no year is stated; 9 October is a Thursday in 2025
+MENTION_ABOUT	mentioned about the	What is NOT mentioned about the closure period?	standard TOEIC question wording "What is NOT mentioned about…"
+RETURN_IN_THE	returned in	The main reading room closes for most of June for new lighting and furniture. The children's section and computer area stay open, books can be returned in the drop box, and items due during the closure are renewed automatically without late fees.	"returned in the drop box" (= put into the box) is correct
+THE_SUPERLATIVE	soonest	A dispute arose between the North Wind and the Sun, each claiming that he was stronger than the other. At last they agreed to try their powers upon a traveller, to see which could soonest strip him of his cloak. The North Wind had the first try; and, gathering up all his force for the attack, he came whirling furiously down upon the man, and caught up his cloak as though he would wrest it from him by one single effort: but the harder he blew, the more closely the man wrapped it around himself. Then came the turn of the Sun. At first he beamed gently upon the traveller, who soon unclasped his cloak and walked on with it hanging loosely about his shoulders: then he shone forth in his full strength, and the man, before he had gone many steps, was glad to throw his cloak right off and complete his journey more lightly clad. Persuasion is better than force.	1867 public-domain fable text that matches the recording (locked)
+THE_SUPERLATIVE	soonest	At last they agreed to try their powers upon a traveller, to see which could soonest strip him of his cloak.	1867 public-domain fable text that matches the recording (locked)
+YOUR	Your	Subject: Your booking	email subject line "Your booking" is correct
+# CONTENT-012: grammar explanations and the TOEIC path grammar guide, reviewed as correct.
+AM_I	am	am going to	the correct answer option "am going to" is a verb phrase, not a sentence
+MD_BASEFORM	expressing	Used to; Would expressing habit in the past	exact Core Inventory wording of two items ("Used to"; "Would expressing habit in the past")
+PAST_TIME	past time	Singular subject, past time: was.	"a past time" is correct English (a time in the past), not "pastime"
+PAST_TIME	past time	A past time needs a past verb; Vietnamese uses only time words.	"a past time" is correct English (a time in the past), not "pastime"
+EN_DIACRITICS_REPLACE_ORTHOGRAPHY_HOI_AN	Hoi An	We visited Hoi An last summer.	English texts write the place name without Vietnamese diacritics
+PAST_TIME	past time	Use the past simple for finished actions at a past time (yesterday, last week, in 2020). Regular verbs add -ed; irregular verbs have their own form (go → went). Use didn't + base verb for negatives and Did … + base verb? for questions.	"a past time" is correct English (a time in the past), not "pastime"
+PAST_TIME	past time	Before a past time (2023), use the past perfect: **had never been**.	"a past time" is correct English (a time in the past), not "pastime"
+PAST_TIME	past time	Use had + past participle for an action that was completed before another past action or a past time. It shows which event happened first. The past simple describes the later event.	"a past time" is correct English (a time in the past), not "pastime"
+PAST_TIME	past time	Use the past simple for a finished action at a stated or known past time (yesterday, in 2020, last week). Use the present perfect (have/has + past participle) when the time is not stated or the action connects with now: experience (ever, never), result (just, already, yet) or unfinished time (since, for, so far, this week).	"a past time" is correct English (a time in the past), not "pastime"
+MORFOLOGIK_RULE_EN_GB	là	English sentences need a verb; Vietnamese often leaves 'là' out.	quotes the Vietnamese word là on purpose
+MORFOLOGIK_RULE_EN_GB	ing	Editorial: extends the A2 items “Gerunds” and “Verb + ing/infinitive”; not a separate B2 item in the Core Inventory	exact Core Inventory item wording ("Verb + ing/infinitive")
+PAST_TIME	past time	A finished past time (yesterday, in 2020) → past simple; no time given → present perfect.	"a past time" is correct English (a time in the past), not "pastime"
+PAST_TIME	past time	Add -ed for finished actions at a past time (yesterday, last week).	"a past time" is correct English (a time in the past), not "pastime"

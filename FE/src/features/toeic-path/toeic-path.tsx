@@ -10,14 +10,14 @@ import { useWordSetStore } from '@/features/word-sets/use-word-set-store';
 import { useFinishedLessons } from '@/components/use-finished-lessons';
 import { useLocale } from '@/i18n/locale-provider';
 import { toeicPathCopy } from '@/i18n/toeic-path';
-import { stageGuides, strategyTips, toeicParts } from './guide';
+import { guideLang, stageGuides, strategyTips, toeicParts, type GuideLang } from './guide';
 import { buildSchedule, currentWeek, ETS_FORMAT_URL, grammarFor, isTaskDone, pathStages, setInfo, stageOf, startWeekForLevel, TOTAL_WEEKS, type PathTask, type StageId, type TaskKind } from './schedule';
 import { useToeicPathStore } from './use-toeic-path-store';
 import { taskLabel } from './task-label';
 import styles from './toeic-path.module.css';
 
 type Copy = typeof toeicPathCopy.vi;
-type Lang = 'vi' | 'en';
+type Lang = GuideLang;
 const icons: Record<TaskKind, LucideIcon> = { words: Layers, pronunciation: Radio, listening: Headphones, reading: BookOpen, writing: PenLine, speaking: Mic2, grammar: BookText, strategy: Lightbulb, mock: Timer };
 const englishContent = (kind: TaskKind) => kind === 'listening' || kind === 'reading' || kind === 'speaking';
 
@@ -29,7 +29,7 @@ const englishContent = (kind: TaskKind) => kind === 'listening' || kind === 'rea
 export function ToeicPath() {
   const { locale } = useLocale();
   const t = toeicPathCopy[locale];
-  const lang: Lang = locale === 'vi' ? 'vi' : 'en';
+  const lang: Lang = guideLang(locale);
   const base = useGuest() ? '/guest' : '/home';
   const store = useToeicPathStore();
   const words = useWordSetStore();

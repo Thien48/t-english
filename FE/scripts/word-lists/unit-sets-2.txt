@@ -9,7 +9,7 @@ save | verb | ahorrar | I save some money every month.
 customer | noun | cliente | The shop has many customers on Saturday.
 sale | noun | venta; rebajas | These shoes are on sale.
 product | noun | producto | This product is made in Vietnam.
-purchase | noun | compra | Keep the receipt for your purchase.
+cash | noun | dinero en efectivo | Do you want to pay in cash or by card?
 exchange | verb | cambiar | Can I exchange this for a smaller size?
 size | noun | talla, tamaño | Do you have this in a bigger size?
 cent | noun | céntimo | It costs ninety-nine cents.
@@ -129,7 +129,7 @@ treat | verb | tratar | Doctors treat many patients every day.
 medical | adjective | médico | She needs medical help.
 physical | adjective | físico | Physical exercise makes you stronger.
 exercise | noun | ejercicio | I do exercise three times a week.
-energy | noun | energía | I have no energy today.
+fever | noun | fiebre | My son has a high fever today.
 suffer | verb | sufrir | He suffers from headaches.
 voice | noun | voz | She has a beautiful voice.
 dead | adjective | muerto | The plant is dead.

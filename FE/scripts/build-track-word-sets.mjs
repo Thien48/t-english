@@ -13,13 +13,15 @@ const errors = [];
 const fail = message => errors.push(message);
 
 const load = async id => JSON.parse(await readFile(new URL(`${id}.json`, dataDir), 'utf8'));
-const flatten = level => level.topics.flatMap(topic => topic.sets.flatMap(set => set.words.map(word => ({ ...word, cefr: level.cefr, list: level.list }))));
+// CONTENT-010: word.cefr is the CEFR-J/Octanove level (or the frequency band for words CEFR-J does not list).
+const flatten = level => level.topics.flatMap(topic => topic.sets.flatMap(set => set.words.map(word => ({ ...word, cefr: word.cefr ?? level.cefr, list: level.list }))));
 const ngsl = {};
-for (const id of ['a1', 'a2', 'b1', 'b2']) for (const word of flatten(await load(id))) ngsl[word.word] = word;
+for (const id of ['a1', 'a2', 'b1', 'b2', 'c1', 'c2']) for (const word of flatten(await load(id))) ngsl[word.word] = word;
 const tsl = {};
-for (const word of flatten(await load('toeic'))) tsl[word.word] = word;
-// TOEIC stage 2T is B1: a TSL word that is also in NGSL keeps B2 only when NGSL bands it B2; every other TSL word takes the track's B1 target level.
-const levelOf = (track, word) => track === 'ielts' ? ngsl[word.word].cefr : ngsl[word.word]?.cefr === 'B2' ? 'B2' : 'B1';
+for (const level of [await load('toeic')]) for (const topic of level.topics) for (const set of topic.sets) for (const word of set.words) tsl[word.word] = word;
+// The tracks keep their exam words (CONTENT-010 decision 3a); each word shows its CEFR level. IELTS words take the general
+// word-set level. A TOEIC word takes its CEFR-J level; one CEFR-J does not list falls back to the track's B1 target.
+const levelOf = (track, word) => track === 'ielts' ? ngsl[word.word].cefr : word.cefr ?? 'B1';
 
 const tracks = { toeic: [], ielts: [] };
 const seen = { toeic: new Map(), ielts: new Map() };
@@ -42,8 +44,7 @@ for (const track of Object.keys(tracks)) {
     if (!set || cells.length !== 5) return fail(`${where}: expected "word | part of speech | Spanish | collocation | example"`);
     const [word, pos, es, collocation, example] = cells;
     const source = track === 'toeic' ? tsl[word] : ngsl[word];
-    if (!source) return fail(`${where}: "${word}" is not in the ${track === 'toeic' ? 'TSL' : 'NGSL B1/B2'} data`);
-    if (track === 'ielts' && !['B1', 'B2'].includes(source.cefr)) return fail(`${where}: "${word}" is ${source.cefr}, not B1/B2`);
+    if (!source) return fail(`${where}: "${word}" is not in the ${track === 'toeic' ? 'TSL' : 'general word-set'} data`);
     if (seen[track].has(word)) return fail(`${where}: "${word}" is already in unit ${seen[track].get(word)}`);
     seen[track].set(word, set.unit);
     if (!parts.has(pos)) fail(`${where}: unknown part of speech "${pos}"`);
@@ -68,9 +69,12 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
+const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const summary = Object.fromEntries(Object.entries(tracks).map(([track, sets]) => {
   const words = sets.flatMap(entry => entry.words);
-  return [track, { sets: sets.length, words: words.length, byLevel: { B1: words.filter(w => w.level === 'B1').length, B2: words.filter(w => w.level === 'B2').length }, sets_: sets.map(entry => ({ unit: entry.unit, words: entry.words.length, B1: entry.words.filter(w => w.level === 'B1').length, B2: entry.words.filter(w => w.level === 'B2').length })) }];
+  // Word counts per CEFR level (CONTENT-010: every level that occurs, not only B1/B2).
+  const count = list => Object.fromEntries(LEVEL_ORDER.map(level => [level, list.filter(w => w.level === level).length]).filter(([, n]) => n));
+  return [track, { sets: sets.length, words: words.length, byLevel: count(words), sets_: sets.map(entry => ({ unit: entry.unit, words: entry.words.length, ...count(entry.words) })) }];
 }));
 for (const value of Object.values(summary)) { value.perSet = value.sets_; delete value.sets_; }
 console.log(JSON.stringify({ toeic: { ...summary.toeic, perSet: undefined }, ielts: { ...summary.ielts, perSet: undefined } }));

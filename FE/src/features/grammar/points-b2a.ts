@@ -21,7 +21,7 @@ export const b2aPoints: GrammarPoint[] = [
     ],
     errors: [
       { wrong: "If I had won the lottery, I would have been rich now.", right: "If I had won the lottery, I would be rich now.", note: L("The result is about now: would + base verb.", "Kết quả ở hiện tại: would + nguyên mẫu.", "El resultado es de ahora: would + verbo base.") },
-      { wrong: "If I would be rich, I would have bought it.", right: "If I were rich, I would have bought it.", note: L("No would in the if-clause.", "Không dùng would trong mệnh đề if.", "No uses would en la cláusula if.") },
+      { wrong: "If I would be rich, I would have bought it.", right: "If I were rich, I would have bought it.", note: L("Don't use **would** in the if-clause.", "Không dùng would trong mệnh đề if.", "No uses would en la cláusula if.") },
     ],
     drills: [
       { mode: "choice", prompt: "If I had saved more money, I ___ a car now.", options: ["would have", "would have had", "had"], answer: 0, why: L("Result now: would + base verb.", "Kết quả hiện tại: would + nguyên mẫu.", "Resultado ahora: would + verbo base.") },
@@ -30,7 +30,7 @@ export const b2aPoints: GrammarPoint[] = [
       { mode: "gap", prompt: "If she hadn't missed her flight, she ___ (be) here now.", accepted: ["would be"], why: L("Result now: would be.", "Kết quả hiện tại: would be.", "Resultado ahora: would be.") },
       { mode: "gap", prompt: "If I ___ (know) Italian, I would have taken the job in Rome.", accepted: ["knew"], why: L("A present state: past simple.", "Trạng thái hiện tại: quá khứ đơn.", "Estado presente: pasado simple.") },
       { mode: "order", answer: "If I had taken the job, I would be living in Hue now.", why: L("Past perfect, then would be + -ing.", "Quá khứ hoàn thành, rồi would be + -ing.", "Past perfect, luego would be + -ing.") },
-      { mode: "error", parts: ["If I had", "won the lottery,", "I would have been rich now."], wrong: 2, fix: "If I had won the lottery, I would be rich now.", why: L("Now needs would be.", "Hiện tại cần would be.", "Ahora pide would be.") },
+      { mode: "error", parts: ["If I had", "won the lottery,", "I would have been rich now."], wrong: 2, fix: "If I had won the lottery, I would be rich now.", why: L("**Now** needs **would be**.", "Hiện tại cần would be.", "Ahora pide would be.") },
       { mode: "transform", prompt: "“I didn't study medicine, so I'm not a doctor now.” → “If I ___ medicine, I would be a doctor now.”", accepted: ["had studied"], why: L("Past condition: had studied.", "Điều kiện quá khứ: had studied.", "Condición pasada: had studied.") },
       { mode: "transform", prompt: "“He isn't fit, so he didn't win the race.” → “If he were fit, he ___ the race.”", accepted: ["would have won"], why: L("Past result: would have won.", "Kết quả quá khứ: would have won.", "Resultado pasado: would have won.") },
       { mode: "transform", prompt: "“She was ill yesterday, so she isn't at work today.” → “If she hadn't been ill yesterday, she ___ at work today.”", accepted: ["would be"], why: L("Result today: would be.", "Kết quả hôm nay: would be.", "Resultado hoy: would be.") },
@@ -40,7 +40,7 @@ export const b2aPoints: GrammarPoint[] = [
     id: "grammar.b2.wish-if-only", unit: 42, cefr: "B2", coreInventory: { level: "B2", wording: "Wish" },
     title: L("Wish and if only", "Wish và if only", "Wish e if only"),
     rule: L(
-      "Wish + past simple expresses regret about the present (I wish I had more time). Wish + past perfect expresses regret about the past (I wish I had studied). Wish + would shows you want someone or something to change (I wish it would stop raining). If only is a stronger form.",
+      "**Wish + past simple** expresses regret about the present (I wish I had more time). **Wish + past perfect** expresses regret about the past (I wish I had studied). **Wish + would** shows you want someone or something to change (I wish it would stop raining). **If only** is a stronger form.",
       "Wish + quá khứ đơn diễn tả **tiếc nuối về hiện tại** (I wish I had more time). Wish + quá khứ hoàn thành diễn tả **tiếc nuối về quá khứ** (I wish I had studied). Wish + would cho thấy bạn **muốn ai đó hoặc điều gì đó thay đổi** (I wish it would stop raining). If only là dạng **mạnh hơn**.",
       "Wish + pasado simple expresa lamento por el presente (I wish I had more time). Wish + past perfect expresa lamento por el pasado (I wish I had studied). Wish + would indica que quieres que algo o alguien cambie (I wish it would stop raining). If only es una forma más fuerte."),
     forms: ["I wish I had more time.", "I wish I had studied harder.", "I wish it would stop raining.", "If only I knew the answer!"],
@@ -50,7 +50,7 @@ export const b2aPoints: GrammarPoint[] = [
       { en: "I wish you would listen to me.", vi: "Ước gì bạn chịu lắng nghe tôi.", es: "Ojalá me escucharas." },
     ],
     errors: [
-      { wrong: "I wish I have a car.", right: "I wish I had a car.", note: L("Wish about the present takes the past simple.", "Wish về hiện tại dùng quá khứ đơn.", "Wish sobre el presente lleva pasado simple.") },
+      { wrong: "I wish I have a car.", right: "I wish I had a car.", note: L("**Wish** about the present takes the past simple.", "Wish về hiện tại dùng quá khứ đơn.", "Wish sobre el presente lleva pasado simple.") },
       { wrong: "I wish it will stop.", right: "I wish it would stop.", note: L("Use would, not will, after wish.", "Dùng would, không dùng will, sau wish.", "Usa would, no will, tras wish.") },
     ],
     drills: [
@@ -80,17 +80,17 @@ export const b2aPoints: GrammarPoint[] = [
       { en: "The report should be sent by Friday.", vi: "Báo cáo nên được gửi trước thứ Sáu.", es: "El informe debería enviarse antes del viernes." },
     ],
     errors: [
-      { wrong: "The building is building now.", right: "The building is being built now.", note: L("A passive continuous needs being + participle.", "Bị động tiếp diễn cần being + phân từ.", "La pasiva continua necesita being + participio.") },
+      { wrong: "The building is building now.", right: "The building is being built now.", note: L("The passive continuous needs **being** + past participle.", "Bị động tiếp diễn cần being + phân từ.", "La pasiva continua necesita being + participio.") },
       { wrong: "The letter has sent.", right: "The letter has been sent.", note: L("Present perfect passive: has been + participle.", "Bị động hiện tại hoàn thành: has been + phân từ.", "Pasiva de present perfect: has been + participio.") },
     ],
     drills: [
       { mode: "choice", prompt: "The new library ___ at the moment.", options: ["is being built", "is built", "has built"], answer: 0, why: L("In progress now: is being + participle.", "Đang diễn ra: is being + phân từ.", "En curso ahora: is being + participio.") },
       { mode: "choice", prompt: "All invoices must ___ by the end of the month.", options: ["be paid", "pay", "be paying", "been paid"], answer: 0, why: L("Modal passive: must be + participle.", "Bị động với modal: must be + phân từ.", "Pasiva modal: must be + participio."), toeic: true },
       { mode: "choice", prompt: "The survey results have ___ sent to all departments.", options: ["been", "being", "be", "was"], answer: 0, why: L("Present perfect passive: have been.", "Bị động hiện tại hoàn thành: have been.", "Pasiva de present perfect: have been."), toeic: true },
-      { mode: "gap", prompt: "The patient ___ (operate) on right now.", accepted: ["is being operated"], why: L("Is being operated.", "Is being operated.", "Is being operated.") },
+      { mode: "gap", prompt: "The patient ___ (operate) on right now.", accepted: ["is being operated"], why: L("A passive action in progress now: **is being operated** (on).", "Hành động bị động đang diễn ra lúc này: is being operated (on).", "Una acción pasiva en curso ahora: is being operated (on).") },
       { mode: "gap", prompt: "The project ___ (complete) by next June.", accepted: ["will be completed"], why: L("Future passive.", "Bị động tương lai.", "Pasiva futura.") },
       { mode: "order", answer: "The documents have been sent to the client.", why: L("Have been + participle.", "Have been + phân từ.", "Have been + participio.") },
-      { mode: "error", parts: ["The bridge", "is building", "at the moment."], wrong: 1, fix: "The bridge is being built at the moment.", why: L("Is being built.", "Is being built.", "Is being built.") },
+      { mode: "error", parts: ["The bridge", "is building", "at the moment."], wrong: 1, fix: "The bridge is being built at the moment.", why: L("The bridge does not build itself: use the passive continuous **is being built**.", "Cây cầu không tự xây: dùng bị động tiếp diễn is being built.", "El puente no se construye solo: va la pasiva continua, is being built.") },
       { mode: "transform", prompt: "“They are repairing the road.” → “The road ___ repaired.”", accepted: ["is being"], why: L("Continuous passive.", "Bị động tiếp diễn.", "Pasiva continua.") },
       { mode: "transform", prompt: "“Someone has cleaned the office.” → “The office ___ cleaned.”", accepted: ["has been"], why: L("Perfect passive.", "Bị động hoàn thành.", "Pasiva perfecta.") },
       { mode: "transform", prompt: "“You must sign the form.” → “The form ___ signed.”", accepted: ["must be"], why: L("Modal passive.", "Bị động với modal.", "Pasiva modal.") },
@@ -111,7 +111,7 @@ export const b2aPoints: GrammarPoint[] = [
     ],
     errors: [
       { wrong: "The man which lives there is kind.", right: "The man who lives there is kind.", note: L("Use who (or that) for people.", "Dùng who (hoặc that) cho người.", "Usa who (o that) para personas.") },
-      { wrong: "My sister, that lives in Hue, is a nurse.", right: "My sister, who lives in Hue, is a nurse.", note: L("No that in a non-defining clause.", "Không dùng that trong mệnh đề không xác định.", "No uses that en una explicativa.") },
+      { wrong: "My sister, that lives in Hue, is a nurse.", right: "My sister, who lives in Hue, is a nurse.", note: L("Don't use **that** in a non-defining clause.", "Không dùng that trong mệnh đề không xác định.", "No uses that en una explicativa.") },
     ],
     drills: [
       { mode: "choice", prompt: "The woman ___ lives next door is a nurse.", options: ["who", "which", "whose"], answer: 0, why: L("People: who.", "Người: who.", "Personas: who.") },
@@ -120,7 +120,7 @@ export const b2aPoints: GrammarPoint[] = [
       { mode: "gap", prompt: "This is the restaurant ___ we had dinner last night.", accepted: ["where", "in which"], why: L("A place: where.", "Nơi chốn: where.", "Un lugar: where.") },
       { mode: "gap", prompt: "The phone ___ I bought last week is already broken.", accepted: ["that", "which"], why: L("A thing: that or which.", "Vật: that hoặc which.", "Una cosa: that o which.") },
       { mode: "order", answer: "The man whose car was stolen called the police.", why: L("Whose + noun.", "Whose + danh từ.", "Whose + sustantivo.") },
-      { mode: "error", parts: ["My sister,", "that lives in Hue,", "is a nurse."], wrong: 1, fix: "My sister, who lives in Hue, is a nurse.", why: L("No that after a comma.", "Không dùng that sau dấu phẩy.", "No that tras coma.") },
+      { mode: "error", parts: ["My sister,", "that lives in Hue,", "is a nurse."], wrong: 1, fix: "My sister, who lives in Hue, is a nurse.", why: L("Don't use **that** after a comma.", "Không dùng that sau dấu phẩy.", "No that tras coma.") },
       { mode: "transform", prompt: "“I met a man. He works for NASA.” → “I met a man ___ works for NASA.”", accepted: ["who", "that"], why: L("Join with who or that.", "Nối bằng who hoặc that.", "Une con who o that.") },
       { mode: "transform", prompt: "“That is the girl. Her bag was lost.” → “That is the girl ___ bag was lost.”", accepted: ["whose"], why: L("Possession: whose.", "Sở hữu: whose.", "Posesión: whose.") },
       { mode: "transform", prompt: "“Hanoi is my home town. It is very busy.” → “Hanoi, ___ is very busy, is my home town.”", accepted: ["which"], why: L("Extra information: which.", "Thông tin thêm: which.", "Información extra: which.") },
@@ -141,19 +141,19 @@ export const b2aPoints: GrammarPoint[] = [
     ],
     errors: [
       { wrong: "By next year I will finish my degree.", right: "By next year I will have finished my degree.", note: L("By + future time: will have + participle.", "By + thời điểm tương lai: will have + phân từ.", "By + momento futuro: will have + participio.") },
-      { wrong: "By 2030 I will have been know him for ten years.", right: "By 2030 I will have known him for ten years.", note: L("Know is a state verb: will have known.", "Know là động từ trạng thái: will have known.", "Know es un verbo de estado: will have known.") },
+      { wrong: "By 2030 I will have been know him for ten years.", right: "By 2030 I will have known him for ten years.", note: L("**Know** is a state verb, so use **will have known**.", "Know là động từ trạng thái: will have known.", "Know es un verbo de estado: will have known.") },
     ],
     drills: [
       { mode: "choice", prompt: "By this time next year, I ___ my degree.", options: ["will have finished", "will finish", "finish"], answer: 0, why: L("Finished before a future time.", "Hoàn tất trước thời điểm tương lai.", "Terminado antes de un momento futuro.") },
       { mode: "choice", prompt: "By the time the board meets, the team ___ the report.", options: ["will have completed", "completes", "has been completing", "will completing"], answer: 0, why: L("By the time: future perfect.", "By the time: tương lai hoàn thành.", "By the time: futuro perfecto."), toeic: true },
       { mode: "choice", prompt: "Next month, Ms. Tran ___ for this company for twenty years.", options: ["will have been working", "works", "has worked", "will work"], answer: 0, why: L("Duration up to a future time.", "Thời gian kéo dài đến một mốc tương lai.", "Duración hasta un momento futuro."), toeic: true },
-      { mode: "gap", prompt: "I'll call you at six. I ___ (finish) work by then.", accepted: ["will have finished", "'ll have finished"], why: L("Will have finished.", "Will have finished.", "Will have finished.") },
+      { mode: "gap", prompt: "I'll call you at six. I ___ (finish) work by then.", accepted: ["will have finished", "'ll have finished"], why: L("Finished before a future time (six): **will have finished**.", "Xong trước một mốc tương lai (sáu giờ): tương lai hoàn thành will have finished.", "Terminado antes de un momento futuro (las seis): futuro perfecto, will have finished.") },
       { mode: "gap", prompt: "In June we ___ (live) here for five years.", accepted: ["will have been living", "will have lived"], why: L("Duration: will have been living.", "Thời gian: will have been living.", "Duración: will have been living.") },
-      { mode: "order", answer: "They will have left before we arrive.", why: L("Will have left.", "Will have left.", "Will have left.") },
-      { mode: "error", parts: ["By next Friday", "I will finish", "the project."], wrong: 1, fix: "By next Friday I will have finished the project.", why: L("By Friday: will have finished.", "By Friday: will have finished.", "By Friday: will have finished.") },
+      { mode: "order", answer: "They will have left before we arrive.", why: L("They leave before we arrive: **will have left**.", "Họ rời đi trước khi chúng ta đến: tương lai hoàn thành will have left.", "Se van antes de que lleguemos: futuro perfecto, will have left.") },
+      { mode: "error", parts: ["By next Friday", "I will finish", "the project."], wrong: 1, fix: "By next Friday I will have finished the project.", why: L("**By** + a future time needs the future perfect: **will have finished**.", "By + mốc tương lai cần tương lai hoàn thành: will have finished.", "By + un momento futuro pide el futuro perfecto: will have finished.") },
       { mode: "transform", prompt: "“I'll finish the report at five. You'll call at six.” → “By six o'clock, I ___ the report.”", accepted: ["will have finished"], why: L("Finished before six.", "Xong trước sáu giờ.", "Terminado antes de las seis.") },
       { mode: "transform", prompt: "“She started teaching in 2010. In 2030 it will be twenty years.” → “By 2030 she ___ for twenty years.”", accepted: ["will have been teaching", "will have taught"], why: L("Duration up to 2030.", "Thời gian kéo dài đến 2030.", "Duración hasta 2030.") },
-      { mode: "transform", prompt: "“The meeting will end at noon. After that you can call me.” → “By noon the meeting ___ ended.”", accepted: ["will have"], why: L("Will have ended.", "Will have ended.", "Will have ended.") },
+      { mode: "transform", prompt: "“The meeting will end at noon. After that you can call me.” → “By noon the meeting ___ ended.”", accepted: ["will have"], why: L("It ends before noon: **will have ended**.", "Cuộc họp kết thúc trước mốc trưa: tương lai hoàn thành will have ended.", "Termina antes del mediodía: futuro perfecto, will have ended.") },
     ],
   }),
   reviewed({

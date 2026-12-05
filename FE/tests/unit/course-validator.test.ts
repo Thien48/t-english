@@ -105,6 +105,7 @@ describe("course content model and validator", () => {
     ["word-limit", "accepted answer over the word limit", course => { const body = item(course, "l-form").body; if (body.kind === "gap") body.accepted = ["number twelve Baker Street"]; }],
     ["word-limit", "IELTS completion without a stated limit", course => { const body = item(course, "l-form").body; if (body.kind === "gap") delete body.wordLimit; }],
     ["task-timing", "TOEIC read-aloud with the wrong response time", course => { const body = item(course, "s-read").body; if (body.kind === "speaking-task") body.responseSeconds = 30; }],
+    ["task-timing", "TOEIC question 5 without the 3-second preparation (CONTENT-013)", course => { const read = item(course, "s-read"); read.exam = { exam: "toeic", section: "speaking", question: 5 }; if (read.body.kind === "speaking-task") { read.body.prepSeconds = 0; read.body.responseSeconds = 15; } }],
     ["task-timing", "IELTS cue card without one minute to prepare", course => { const body = item(course, "s-cue").body; if (body.kind === "speaking-task") body.prepSeconds = 30; }],
     ["asset-rights", "third-party image without a licence", course => { const asset = item(course, "l-photo").assets![0]; asset.rights = { source: "third-party", license: "", attribution: "Someone", url: "https://example.org" }; }],
     ["asset-rights", "synthesized voice not disclosed", course => { item(course, "l-photo").assets![1].rights = { source: "browser-speech", disclosed: false as true }; }],

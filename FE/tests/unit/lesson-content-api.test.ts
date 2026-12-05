@@ -71,6 +71,19 @@ it("returns problem details for missing documents, wrong methods, limits and lim
   expect([unavailable.status, unavailable.headers.get("content-type")]).toEqual([503, "application/problem+json"]);
 });
 
+it("serves every published document shape: lesson, exam set, speaking topic and exam task", async () => {
+  // Reading exam sets ({ set }) and speaking exam tasks ({ task }) were rejected as 503 by the id check before this case existed.
+  const all = collectLessonDocuments();
+  for (const item of all) {
+    const id = item.key.split(":")[1];
+    const response = await handleLessonContent(request(`/api/v1/lessons/${item.section}/${id}?locale=vi`), fake([rowFor(item)]), [item.section, id]);
+    expect([item.key, response.status]).toEqual([item.key, 200]);
+    const body = await response.json();
+    expect([item.key, body.title]).not.toEqual([item.key, item.key]);
+  }
+  expect(new Set(all.map(item => Object.keys(item.body).find(key => ["lesson", "set", "topic", "task"].includes(key))))).toEqual(new Set(["lesson", "set", "topic", "task"]));
+});
+
 it("fails closed when a stored published body no longer matches its schema or digest", async () => {
   const altered = { ...row, body_sha256: "0".repeat(64) };
   const response = await handleLessonContent(request(`/api/v1/lessons/${document.section}/${document.key.split(":")[1]}`), fake([altered]), [document.section, document.key.split(":")[1]]);

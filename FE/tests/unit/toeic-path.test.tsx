@@ -6,7 +6,7 @@ import { ToeicPath } from '@/features/toeic-path/toeic-path';
 import { resetToeicPathStore } from '@/features/toeic-path/use-toeic-path-store';
 import { resetWordSetStore } from '@/features/word-sets/use-word-set-store';
 import { buildSchedule, currentWeek, lessonTitles, pathStages, startWeekForLevel, TOTAL_WEEKS, wordSetOrder } from '@/features/toeic-path/schedule';
-import { grammarByWeek, strategyTips } from '@/features/toeic-path/guide';
+import { grammarByWeek, guideLang, stageGuides, strategyTips, toeicParts } from '@/features/toeic-path/guide';
 import sets from '@/features/word-sets/data/sets.json';
 import { listeningLessons } from '@/features/listening/catalog';
 import { toeicListeningSets } from '@/features/listening/toeic-listening';
@@ -30,7 +30,7 @@ describe('TOEIC path schedule', () => {
     expect(new Set(tasks.map(task => task.id)).size).toBe(tasks.length);
   });
 
-  it('schedules the A1, A2, B1, B2 and TOEIC word sets exactly once, in level order, 3–5 a week', () => {
+  it('schedules the A1, A2, B1, B2 and TOEIC word sets exactly once, in level order, 4–7 a week', () => {
     const scheduled = tasks.filter(task => task.kind === 'words').map(task => task.ref);
     const expected = sets.filter(set => ['a1', 'a2', 'b1', 'b2', 'toeic'].includes(set.level));
     expect(scheduled).toHaveLength(expected.length);
@@ -39,8 +39,9 @@ describe('TOEIC path schedule', () => {
     const levelRank = { a1: 0, a2: 1, b1: 2, b2: 3, toeic: 3 } as Record<string, number>;
     const ranks = scheduled.map(id => levelRank[id.split('-')[0]]);
     expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
-    for (const week of weeks) expect(week.filter(task => task.kind === 'words').length).toBeGreaterThanOrEqual(3);
-    for (const week of weeks) expect(week.filter(task => task.kind === 'words').length).toBeLessThanOrEqual(5);
+    for (const week of weeks) expect(week.filter(task => task.kind === 'words').length).toBeGreaterThanOrEqual(4);
+    // CONTENT-010: A1 holds 827 words (CEFR-J), so weeks 1–8 take 6–7 sets.
+    for (const week of weeks) expect(week.filter(task => task.kind === 'words').length).toBeLessThanOrEqual(7);
     // Each level-check start week begins a new level.
     const firstSet = (week: number) => weeks[week - 1].find(task => task.kind === 'words')!.ref;
     expect(firstSet(1)).toBe(sets.find(set => set.level === 'a1')!.id);
@@ -65,6 +66,22 @@ describe('TOEIC path schedule', () => {
     // Repeats are marked as review.
     expect(tasks.find(task => task.id === 'w12-listening-fox-grapes')?.review).toBe(true);
     expect(tasks.find(task => task.id === 'w9-listening-fox-grapes')?.review).toBe(false);
+  });
+
+  it('has Vietnamese, English and Spanish for every guide text (CONTENT-013)', () => {
+    const texts = [
+      ...grammarByWeek.flatMap(point => [point.title, point.rule]),
+      ...Object.values(strategyTips).flatMap(tip => [tip.title, ...tip.tips]),
+      ...Object.values(stageGuides).flatMap(guide => [guide.goal, guide.routine, ...guide.focus]),
+      ...pathStages.flatMap(stage => [stage.title, stage.target]),
+      ...toeicParts.map(part => part.name),
+      ...Object.values(lessonTitles).filter(title => typeof title !== 'string'),
+    ];
+    for (const text of texts) for (const lang of ['vi', 'en', 'es'] as const) expect(text[lang]?.trim(), JSON.stringify(text)).toBeTruthy();
+    // Titles of English-content lessons are one English string; writing lessons keep the writing catalog's titles.
+    expect(lessonTitles['fox-grapes']).toBe('The Fox and the Grapes');
+    for (const lesson of writingLessons) if (lessonTitles[lesson.id]) expect(lessonTitles[lesson.id]).toEqual({ vi: lesson.title.vi, en: lesson.title.en, es: lesson.title.es });
+    expect([guideLang('vi'), guideLang('en'), guideLang('es'), guideLang('ja')]).toEqual(['vi', 'en', 'es', 'en']);
   });
 
   it('maps level check results to start weeks and finds the current week from progress', () => {
@@ -94,6 +111,25 @@ describe('TOEIC path page', () => {
     await user.click(within(grammar).getByRole('checkbox', { name: 'Đánh dấu đã xong: Quá khứ đơn (động từ có quy tắc)' }));
     expect(within(grammar).getByRole('checkbox')).toBeChecked();
     expect(screen.getByText(/1\/\d+ việc/)).toBeVisible();
+  });
+
+  it('shows the guide in Spanish for the Spanish interface (CONTENT-013)', async () => {
+    const user = userEvent.setup();
+    render(<LocaleProvider initialLocale="es"><ToeicPath /></LocaleProvider>);
+    await user.click(screen.getByRole('button', { name: /Básico/ }));
+    expect(screen.getByText(/Etapa 1B · Vida diaria y trabajo básico/)).toBeVisible();
+    expect(screen.getByText('Pasado simple (verbos regulares)')).toBeVisible();
+    // English-content lessons keep their English title and are marked as English.
+    expect(screen.getByRole('link', { name: 'Abrir: The Fox and the Grapes' })).toBeVisible();
+    expect(screen.getAllByText('The Fox and the Grapes')[0]).toHaveAttribute('lang', 'en');
+  });
+
+  it('shows the English guide for the Japanese interface (CONTENT-013)', async () => {
+    const user = userEvent.setup();
+    render(<LocaleProvider initialLocale="ja"><ToeicPath /></LocaleProvider>);
+    await user.click(screen.getByRole('button', { name: /基礎/ }));
+    expect(screen.getByText(/ステージ 1B · Daily life and work basics/)).toBeVisible();
+    expect(screen.getByText('Past simple (regular verbs)')).toBeVisible();
   });
 
   it('lets the learner look at another week and come back, and change the start', async () => {

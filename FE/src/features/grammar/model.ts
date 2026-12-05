@@ -39,12 +39,12 @@ export type Drill = { mode: DrillMode; item: Item };
  */
 export const grammarReview: ReviewRecord = {
   status: "reviewed", reviewer: "Project owner", reviewedOn: "2026-11-30",
-  notes: "GRAMMAR-001-V3: approved all 208 drills, answer keys, explanations and levels as presented; no issues reported.",
+  notes: "GRAMMAR-001-V3: approved all 208 drills, answer keys, explanations and levels as presented; no issues reported. CONTENT-012-V2 (2026-12-05): the owner approved the reworded explanations, notes, rules and titles (harness/content-audit/content-012-changes.md).",
 };
 /** The project owner approved all 240 GRAMMAR-002 (B1–B2) drills on 2026-12-04 (GRAMMAR-002-V3); their lessons are published. */
 export const grammarReviewB1B2: ReviewRecord = {
   status: "reviewed", reviewer: "Project owner", reviewedOn: "2026-12-04",
-  notes: "GRAMMAR-002-V3: approved all 240 B1–B2 drills, answer keys, explanations, levels and the Core Inventory check as presented; no issues reported.",
+  notes: "GRAMMAR-002-V3: approved all 240 B1–B2 drills, answer keys, explanations, levels and the Core Inventory check as presented; no issues reported. CONTENT-012-V2 (2026-12-05): the owner approved the reworded explanations, notes, rules and titles (harness/content-audit/content-012-changes.md).",
 };
 /** New or changed drills go back to this record until the owner reviews them again. */
 export const grammarDraft: ReviewRecord = { status: "draft" };

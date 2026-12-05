@@ -61,7 +61,27 @@ export async function runServerTests() {
     psql("INSERT INTO users(id,status) VALUES ('00000000-0000-4000-8000-0000000000a1','active'); INSERT INTO word_notes(id,user_id,normalized_term,term,meaning_en,created_at) VALUES ('00000000-0000-4000-8000-0000000000b1','00000000-0000-4000-8000-0000000000a1','harbor','harbor','a sheltered port','2026-01-01T00:00:00Z'); INSERT INTO learning_activity_days(user_id,learning_date,streak_period_id,effective_timezone,first_qualified_at) VALUES ('00000000-0000-4000-8000-0000000000a1','2026-01-01','00000000-0000-4000-8000-0000000000c1','UTC','2026-01-01T08:00:00Z'); INSERT INTO learning_streaks(user_id,current_streak,longest_streak,last_learning_date,current_period_id,streak_timezone,version) VALUES ('00000000-0000-4000-8000-0000000000a1',1,3,'2026-01-01','00000000-0000-4000-8000-0000000000c1','UTC',4)");
     // ARCH-008: a leftover Spring session (with its attribute row) must be gone after V22.
     psql("INSERT INTO spring_session VALUES ('00000000-0000-4000-8000-0000000000d1','00000000-0000-4000-8000-0000000000d2',0,0,1800,1800000,'old-admin'); INSERT INTO spring_session_attributes VALUES ('00000000-0000-4000-8000-0000000000d1','SPRING_SECURITY_CONTEXT',decode('00','hex'))");
+    // CONTENT-010: stop at V23 with learned words in pre-re-level set ids for two owners, then check V24, the inverse
+    // recovery script (docs/migrations/0022-content-010-inverse.sql) and a re-run of V24's statements.
+    flyway('migrate','23');
+    const ownerA='00000000-0000-4000-8000-0000000000a1', ownerB='00000000-0000-4000-8000-0000000000a2';
+    psql(`INSERT INTO users(id,status) VALUES ('${ownerB}','active');
+      INSERT INTO word_set_learned_words(user_id,set_id,word,learned_at) VALUES
+        ('${ownerA}','a1-people-family-2','bear',now()), ('${ownerA}','toeic-hiring-hr-4','absent',now()), ('${ownerA}','a1-pronouns-1','it',now()),
+        ('${ownerA}','zz-old-1','bear',now()), ('${ownerB}','a1-people-family-2','bear',now())`);
+    const learnedRows=()=>psql("SELECT string_agg(right(user_id::text,2) || ':' || set_id || ':' || word, ',' ORDER BY user_id, set_id, word) FROM word_set_learned_words");
+    const oldIds='a1:a1-people-family-2:bear,a1:a1-pronouns-1:it,a1:toeic-hiring-hr-4:absent,a1:zz-old-1:bear,a2:a1-people-family-2:bear';
+    const newIds='a1:a1-people-2:bear,a1:a1-pronouns-1:it,a1:toeic-hiring-hr-2:absent,a1:zz-old-1:bear,a2:a1-people-2:bear';
+    if(learnedRows()!==oldIds)throw new Error('CONTENT-010 fixture rows not as written: '+learnedRows());
     flyway('migrate'); flyway('validate');
+    if(learnedRows()!==newIds)throw new Error('V24 did not move learned words per owner as mapped: '+learnedRows());
+    const runSqlFile=(file,single)=>command('docker',['exec','-i',name,'psql','-U','fixture','-d',database,'-v','ON_ERROR_STOP=1','-q',...(single?['-1']:[])],{input:readFileSync(file,'utf8')});
+    runSqlFile(resolve(root,'docs/migrations/0022-content-010-inverse.sql'),false);
+    if(learnedRows()!==oldIds)throw new Error('The CONTENT-010 inverse script did not restore the old set ids: '+learnedRows());
+    runSqlFile(resolve(migration,'V24__content_010_relevel_learned_words.sql'),true);
+    if(learnedRows()!==newIds)throw new Error('Re-running V24 after the inverse script did not move the rows again: '+learnedRows());
+    psql(`DELETE FROM word_set_learned_words; DELETE FROM users WHERE id='${ownerB}'`);
+    console.log('PASS V24 moves learned words per owner to the CEFR re-level set ids, leaves unknown pairs, and the inverse script restores them');
     if(psql("SELECT count(*) FROM information_schema.tables WHERE table_name IN ('spring_session','spring_session_attributes')")!=='0')throw new Error('V22 upgrade did not drop the Spring session tables');
     if(psql('SELECT count(*) FROM users')!=='1')throw new Error('V22 upgrade changed users');
     console.log('PASS V22 upgrade drops the Spring session tables and keeps users');

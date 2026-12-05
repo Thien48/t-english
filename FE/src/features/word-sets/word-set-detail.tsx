@@ -9,7 +9,7 @@ import type { PracticeMode } from './practice';
 import { speak } from './speak';
 import { useLearnedWords } from './use-learned-words';
 import type { useWordSetStore } from './use-word-set-store';
-import { Ipa } from './word-ipa';
+import { CefrBadge, Ipa } from './word-ipa';
 import styles from './word-set-detail.module.css';
 
 const PAGE_SIZE = 5;
@@ -136,7 +136,7 @@ function WordRows({ set, locale, learned, saving, onToggle }: { set: WordSet; lo
       const detailId = `${id}-${word.word}`;
       return <li key={word.word} className={styles.row} data-learned={done || undefined}>
         <label className={styles.check}><input type="checkbox" checked={done} disabled={saving !== null} aria-busy={saving === word.word || undefined} onChange={() => onToggle(word.word)} /><span className="sr-only">{d.markLearned(word.word)}</span></label>
-        <span className={styles.wordCell}><span className={styles.word} lang="en">{word.word}</span><span className={styles.ipaCell}><Ipa word={word} label={t.ipaAi} /></span></span>
+        <span className={styles.wordCell}><span className={styles.word} lang="en">{word.word}</span><span className={styles.ipaCell}><Ipa word={word} label={t.ipaAi} /><CefrBadge word={word} label={t.cefr} /></span></span>
         <span className={styles.meaning} lang={vietnamese ? 'vi' : 'en'}>{vietnamese ? word.vi : word.definition}</span>
         <button type="button" className={styles.icon} aria-label={`${t.listen} ${word.word}`} onClick={() => speak(word.word)}><Volume2 size={18} aria-hidden="true" /></button>
         <span className={`${styles.status} ${done ? styles.statusDone : ''}`}>{done ? <Check size={14} aria-hidden="true" /> : <Circle size={12} aria-hidden="true" />}{done ? d.learned : d.notLearned}</span>

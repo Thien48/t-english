@@ -25,12 +25,13 @@ describe("unit word sets", () => {
       for (const locale of ["en", "vi", "es"] as const) expect(unit.title[locale].trim()).not.toBe("");
       for (const word of unit.words) {
         for (const field of ["word", "pos", "ipa", "en", "vi", "es", "example"] as const) expect(word[field]?.trim(), `${word.word}.${field}`).toBeTruthy();
-        expect(["A1", "A2"]).toContain(word.level);
+        // CONTENT-010: units take A1–A2 words; B1 words stay as stretch words, nothing above B1.
+        expect(["A1", "A2", "B1"]).toContain(word.level);
         expect(word.example, word.word).toMatch(/^[A-Z].*[.?!]$/);
       }
     }
     expect(new Set(all.map(word => word.word)).size).toBe(all.length);
-    expect(sets.summary).toEqual({ units: 28, words: all.length, byLevel: { A1: all.filter(w => w.level === "A1").length, A2: all.filter(w => w.level === "A2").length } });
+    expect(sets.summary).toEqual({ units: 28, words: all.length, byLevel: { A1: all.filter(w => w.level === "A1").length, A2: all.filter(w => w.level === "A2").length, B1: all.filter(w => w.level === "B1").length } });
   });
 
   it("is reproducible from the authored lists and the NGSL data", () => {

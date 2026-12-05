@@ -1,9 +1,9 @@
 import type { toeicPathCopy } from '@/i18n/toeic-path';
-import { strategyTips } from './guide';
+import { strategyTips, type GuideLang } from './guide';
 import { grammarFor, lessonTitles, setInfo, type PathTask } from './schedule';
 
 type Copy = typeof toeicPathCopy.vi;
-type Lang = 'vi' | 'en';
+type Lang = GuideLang;
 
 /** Short label for a path task (word set, IPA group, lesson, grammar point, strategy or mock test). */
 export function taskLabel(task: PathTask, t: Copy, lang: Lang) {
@@ -13,7 +13,7 @@ export function taskLabel(task: PathTask, t: Copy, lang: Lang) {
     case 'grammar': return grammarFor(task).title[lang];
     case 'strategy': return strategyTips[task.ref].title[lang];
     case 'mock': return t.mock[task.ref as keyof Copy['mock']];
-    default: return lessonTitles[task.ref][lang];
+    default: { const title = lessonTitles[task.ref]; return typeof title === 'string' ? title : title[lang]; }
   }
 }
 

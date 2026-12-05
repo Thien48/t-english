@@ -22,7 +22,7 @@ export const b2bPoints: GrammarPoint[] = [
     ],
     errors: [
       { wrong: "He must had forgotten.", right: "He must have forgotten.", note: L("Use have after the modal, not had.", "Sau modal dùng have, không dùng had.", "Tras el modal va have, no had.") },
-      { wrong: "You needn't to have waited.", right: "You needn't have waited.", note: L("No to after needn't.", "Không có to sau needn't.", "Sin to tras needn't.") },
+      { wrong: "You needn't to have waited.", right: "You needn't have waited.", note: L("Don't use **to** after **needn't**.", "Không có to sau needn't.", "Sin to tras needn't.") },
     ],
     drills: [
       { mode: "choice", prompt: "The windows are open. Someone ___ in.", options: ["must have broken", "must have break", "can't have broke"], answer: 0, why: L("Sure from evidence: must have + participle.", "Chắc chắn từ bằng chứng: must have + phân từ.", "Seguro por las pruebas: must have + participio.") },
@@ -33,7 +33,7 @@ export const b2bPoints: GrammarPoint[] = [
       { mode: "order", answer: "You needn't have bought so much food.", why: L("Needn't have + participle.", "Needn't have + phân từ.", "Needn't have + participio.") },
       { mode: "error", parts: ["The lights", "are off. They", "must had gone out."], wrong: 2, fix: "The lights are off. They must have gone out.", why: L("Must have, not must had.", "Must have, không phải must had.", "Must have, no must had.") },
       { mode: "transform", prompt: "“I'm sure he forgot the meeting.” → “He ___ have forgotten the meeting.”", accepted: ["must"], why: L("Sure it happened: must have.", "Chắc chắn đã xảy ra: must have.", "Seguro de que ocurrió: must have.") },
-      { mode: "transform", prompt: "“It was not necessary for you to wait for me.” → “You needn't ___ waited for me.”", accepted: ["have"], why: L("Needn't have waited.", "Needn't have waited.", "Needn't have waited.") },
+      { mode: "transform", prompt: "“It was not necessary for you to wait for me.” → “You needn't ___ waited for me.”", accepted: ["have"], why: L("It was not necessary, but you did it: **needn't have waited**.", "Việc đó không cần thiết nhưng bạn đã làm: needn't have waited.", "No era necesario, pero lo hiciste: needn't have waited.") },
       { mode: "transform", prompt: "“It's impossible that they got my message.” → “They ___ have got my message.”", accepted: ["can't", "cannot"], why: L("Sure it did not: can't have.", "Chắc chắn không: can't have.", "Seguro de que no: can't have.") },
     ],
   }),
@@ -41,9 +41,9 @@ export const b2bPoints: GrammarPoint[] = [
     id: "grammar.b2.reporting-verbs", unit: 48, cefr: "B2", coreInventory: { level: "B2", wording: "Reported speech (range of tenses; reporting verbs extend the B1 item)" },
     title: L("Reporting verbs", "Động từ tường thuật", "Verbos de estilo indirecto"),
     rule: L(
-      "Many reporting verbs show what the speaker meant and take a fixed pattern: suggest + -ing (or that); advise, tell, warn, remind + person + to; promise, refuse, offer + to; admit, deny + -ing; apologise for + -ing; accuse sb of + -ing.",
-      "Nhiều động từ tường thuật cho biết **ý định của người nói** và đi với **cấu trúc cố định**: suggest + -ing (hoặc that); advise, tell, warn, remind + người + to; promise, refuse, offer + to; admit, deny + -ing; apologise for + -ing; accuse sb of + -ing.",
-      "Muchos verbos de estilo indirecto muestran la intención del hablante y siguen un patrón fijo: suggest + -ing (o that); advise, tell, warn, remind + persona + to; promise, refuse, offer + to; admit, deny + -ing; apologise for + -ing; accuse sb of + -ing."),
+      "Many reporting verbs show what the speaker meant and take a fixed pattern: suggest + -ing (or that); advise, tell, warn, remind + person + to; promise, refuse, offer + to; admit, deny + -ing; apologise for + -ing; accuse + person + of + -ing.",
+      "Nhiều động từ tường thuật cho biết **ý định của người nói** và đi với **cấu trúc cố định**: suggest + -ing (hoặc that); advise, tell, warn, remind + người + to; promise, refuse, offer + to; admit, deny + -ing; apologise for + -ing; accuse + người + of + -ing.",
+      "Muchos verbos de estilo indirecto muestran la intención del hablante y siguen un patrón fijo: suggest + -ing (o that); advise, tell, warn, remind + persona + to; promise, refuse, offer + to; admit, deny + -ing; apologise for + -ing; accuse + persona + of + -ing."),
     forms: ["He suggested going to the cinema.", "She advised me to wait.", "They refused to pay.", "He admitted breaking the window.", "She apologised for being late."],
     examples: [
       { en: "She warned us not to touch the wire.", vi: "Cô ấy cảnh báo chúng tôi đừng chạm vào dây điện.", es: "Nos advirtió de que no tocáramos el cable." },
@@ -81,7 +81,7 @@ export const b2bPoints: GrammarPoint[] = [
       { en: "I'm interested in learning Japanese.", vi: "Tôi quan tâm đến việc học tiếng Nhật.", es: "Me interesa aprender japonés." },
     ],
     errors: [
-      { wrong: "I look forward to see you.", right: "I look forward to seeing you.", note: L("Here to is a preposition: use -ing.", "Ở đây to là giới từ: dùng -ing.", "Aquí to es una preposición: usa -ing.") },
+      { wrong: "I look forward to see you.", right: "I look forward to seeing you.", note: L("Here **to** is a preposition, so use **-ing**.", "Ở đây to là giới từ: dùng -ing.", "Aquí to es una preposición: usa -ing.") },
       { wrong: "He avoided to answer.", right: "He avoided answering.", note: L("Avoid + -ing.", "Avoid + -ing.", "Avoid + -ing.") },
     ],
     drills: [
@@ -112,7 +112,7 @@ export const b2bPoints: GrammarPoint[] = [
     ],
     errors: [
       { wrong: "Despite it was cold, we swam.", right: "Although it was cold, we swam.", note: L("Despite is followed by a noun or -ing, not a clause.", "Despite đi với danh từ hoặc -ing, không đi với mệnh đề.", "Despite va con sustantivo o -ing, no con oración.") },
-      { wrong: "However he was tired, he worked.", right: "Although he was tired, he worked.", note: L("However links sentences; use although inside one.", "However nối hai câu; dùng although trong một câu.", "However une frases; usa although dentro de una.") },
+      { wrong: "However he was tired, he worked.", right: "Although he was tired, he worked.", note: L("**However** links two sentences; use **although** inside one sentence.", "However nối hai câu; dùng although trong một câu.", "However une frases; usa although dentro de una.") },
     ],
     drills: [
       { mode: "choice", prompt: "___ it was cold, we went for a walk.", options: ["Although", "Despite", "However"], answer: 0, why: L("A clause follows: although.", "Theo sau là mệnh đề: although.", "Sigue una oración: although.") },
@@ -141,7 +141,7 @@ export const b2bPoints: GrammarPoint[] = [
       { en: "Having missed the bus, we took a taxi.", vi: "Vì lỡ xe buýt, chúng tôi đi taxi.", es: "Como perdimos el autobús, cogimos un taxi." },
     ],
     errors: [
-      { wrong: "Walking home, the rain started.", right: "Walking home, I got caught in the rain.", note: L("The subject of walking must be the subject of the main clause.", "Chủ ngữ của walking phải là chủ ngữ của mệnh đề chính.", "El sujeto de walking debe ser el de la oración principal.") },
+      { wrong: "Walking home, the rain started.", right: "Walking home, I got caught in the rain.", note: L("The subject of **walking** must be the subject of the main clause.", "Chủ ngữ của walking phải là chủ ngữ của mệnh đề chính.", "El sujeto de walking debe ser el de la oración principal.") },
       { wrong: "Built in 1900, they restored the hotel.", right: "Built in 1900, the hotel was restored.", note: L("The hotel was built, so the hotel must be the subject.", "Khách sạn là thứ được xây, nên khách sạn phải là chủ ngữ.", "El hotel fue construido, así que el hotel debe ser el sujeto.") },
     ],
     drills: [
@@ -172,16 +172,16 @@ export const b2bPoints: GrammarPoint[] = [
     ],
     errors: [
       { wrong: "The developing of technology changed our lives.", right: "The development of technology changed our lives.", note: L("Use the noun development, not the -ing form.", "Dùng danh từ development, không dùng dạng -ing.", "Usa el sustantivo development, no la forma -ing.") },
-      { wrong: "There is a big different between them.", right: "There is a big difference between them.", note: L("After big use the noun difference.", "Sau big dùng danh từ difference.", "Tras big usa el sustantivo difference.") },
+      { wrong: "There is a big different between them.", right: "There is a big difference between them.", note: L("After **big**, use the noun **difference**.", "Sau big dùng danh từ difference.", "Tras big usa el sustantivo difference.") },
     ],
     drills: [
-      { mode: "choice", prompt: "The ___ of new technology has changed how we work.", options: ["development", "develop", "developing"], answer: 0, why: L("A noun after the.", "Danh từ sau the.", "Un sustantivo tras the.") },
+      { mode: "choice", prompt: "The ___ of new technology has changed how we work.", options: ["development", "develop", "developing"], answer: 0, why: L("A noun comes after **the**.", "Danh từ sau the.", "Un sustantivo tras the.") },
       { mode: "choice", prompt: "The company's ___ to expand abroad surprised investors.", options: ["decision", "decide", "decisive", "deciding"], answer: 0, why: L("A noun: decision to + verb.", "Danh từ: decision to + động từ.", "Sustantivo: decision to + verbo."), toeic: true },
       { mode: "choice", prompt: "A sharp ___ in fuel prices has affected many businesses.", options: ["rise", "rose", "rises", "raise"], answer: 0, why: L("A noun: a rise in.", "Danh từ: a rise in.", "Sustantivo: a rise in."), toeic: true },
       { mode: "gap", prompt: "Many people are worried about the ___ (grow) of cities.", accepted: ["growth"], why: L("Noun form: growth.", "Dạng danh từ: growth.", "Forma de sustantivo: growth.") },
       { mode: "gap", prompt: "Her ___ (important) in the team is clear.", accepted: ["importance"], why: L("Noun form: importance.", "Dạng danh từ: importance.", "Forma de sustantivo: importance.") },
       { mode: "order", answer: "The rapid growth of cities has caused serious problems.", why: L("Noun phrase as the subject.", "Cụm danh từ làm chủ ngữ.", "Sintagma nominal como sujeto.") },
-      { mode: "error", parts: ["The developing", "of technology", "changed our lives."], wrong: 0, fix: "The development of technology changed our lives.", why: L("Use development.", "Dùng development.", "Usa development.") },
+      { mode: "error", parts: ["The developing", "of technology", "changed our lives."], wrong: 0, fix: "The development of technology changed our lives.", why: L("Use the noun **development**.", "Dùng development.", "Usa development.") },
       { mode: "transform", prompt: "“Prices rose sharply, which worried shoppers.” → “The sharp ___ in prices worried shoppers.”", accepted: ["rise", "increase"], why: L("A noun: rise or increase.", "Danh từ: rise hoặc increase.", "Sustantivo: rise o increase.") },
       { mode: "transform", prompt: "“Many people lose their jobs, which is a serious problem.” → “Job ___ is a serious problem.”", accepted: ["losses", "loss"], why: L("A noun: job losses.", "Danh từ: job losses.", "Sustantivo: job losses.") },
       { mode: "transform", prompt: "“The government decided to build a road, and people protested.” → “The ___ to build a road led to protests.”", accepted: ["decision"], why: L("A noun: decision.", "Danh từ: decision.", "Sustantivo: decision.") },

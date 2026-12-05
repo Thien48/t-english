@@ -195,8 +195,8 @@ export function validateCourse(content: CourseContent): CourseIssue[] {
         if (body.responseSeconds <= 0 || body.prepSeconds < 0) report("task-timing", bodyPath, "timings must be positive");
         if (item.exam.exam === "toeic" && item.exam.section === "speaking") {
           const official = toeicSpeakingQuestions[item.exam.question];
-          if (official && (body.responseSeconds !== official.responseSeconds || (official.prepSeconds !== null && body.prepSeconds !== official.prepSeconds)))
-            report("task-timing", bodyPath, `TOEIC Speaking question ${item.exam.question} uses ${official.prepSeconds ?? "?"} s preparation and ${official.responseSeconds} s response`);
+          if (official && (body.responseSeconds !== official.responseSeconds || body.prepSeconds !== official.prepSeconds))
+            report("task-timing", bodyPath, `TOEIC Speaking question ${item.exam.question} uses ${official.prepSeconds} s preparation and ${official.responseSeconds} s response`);
         }
         if (item.exam.exam === "ielts" && item.exam.module === "speaking" && item.exam.part === 2
           && (body.prepSeconds !== ieltsSpeakingPart2.prepSeconds || body.responseSeconds > ieltsSpeakingPart2.maxResponseSeconds))

@@ -83,11 +83,14 @@ function localized(value: unknown, locale: Locale): unknown {
   return Object.fromEntries(entries.map(([key, item]) => [key, localized(item, locale)]));
 }
 
+/** The lesson object inside a document body: speaking `topic` or exam `task`; listening/reading exam `set`; otherwise `lesson`. */
+function bodyItem(section: LessonSection, body: Record<string, unknown>): Record<string, unknown> | undefined {
+  const item = section === "speaking" ? body.topic ?? body.task : "set" in body ? body.set : body.lesson;
+  return item && typeof item === "object" ? item as Record<string, unknown> : undefined;
+}
+
 function bodyTitle(section: LessonSection, body: Record<string, unknown>, key: string): string {
-  const child = (value: unknown, name: string): unknown => value && typeof value === "object" ? (value as Record<string, unknown>)[name] : undefined;
-  const title = section === "speaking" ? child(child(body, "topic"), "title")
-    : section === "listening" && "set" in body ? child(child(body, "set"), "title")
-      : child(child(body, "lesson"), "title");
+  const title = bodyItem(section, body)?.title;
   return typeof title === "string" && title.trim() ? title : key;
 }
 
@@ -102,10 +105,7 @@ function isResumeSchema(value: unknown): value is LessonDocument["resumeSchema"]
 }
 
 function bodyLessonId(section: LessonSection, body: Record<string, unknown>): unknown {
-  const nested = (value: unknown, key: string): unknown => value && typeof value === "object" ? (value as Record<string, unknown>)[key] : undefined;
-  if (section === "speaking") return nested(nested(body, "topic"), "id");
-  if (section === "listening" && "set" in body) return nested(nested(body, "set"), "id");
-  return nested(nested(body, "lesson"), "id");
+  return bodyItem(section, body)?.id;
 }
 
 function toDto(row: StoredRow, locale: Locale): LessonDto {

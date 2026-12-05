@@ -3,7 +3,7 @@ import type { LevelId } from '@/features/word-sets/data-types';
 
 type Copy = {
   title: string; intro: string; levels: string; levelNames: Record<LevelId, string>;
-  levelBasis: (list: string, from: number, to: number) => string; summary: (words: number, topics: number, sets: number) => string;
+  levelBasis: (list: 'general' | 'tsl') => string; cefr: (level: string, band: boolean) => string; summary: (words: number, topics: number, sets: number) => string;
   howTitle: string; how: [string, string, string, string];
   set: (n: number) => string; words: (n: number) => string; doneEasy: string; doneHard: string; loading: string; loadError: string; retry: string;
   back: string; study: string; listen: string; meaning: string; definition: string;
@@ -30,7 +30,7 @@ type DetailCopy = {
 const vi: Copy = {
   title: 'Từ vựng A1–C2 & TOEIC', intro: 'Từ được chia theo cấp độ, mỗi cấp chia thành các cụm chủ đề, mỗi cụm có bộ từ tối đa 20 từ kèm bài luyện tập.', levels: 'Cấp độ',
   levelNames: { a1: 'A1', a2: 'A2', b1: 'B1', b2: 'B2', c1: 'C1', c2: 'C2', toeic: 'TOEIC' },
-  levelBasis: (list, from, to) => `${list} hạng ${from}–${to}. Cấp độ CEFR là ước lượng theo tần suất, không phải xếp loại chính thức.`,
+  levelBasis: list => list === 'tsl' ? 'Danh sách TOEIC Service List 1.2, nhóm theo chủ đề; trong mỗi chủ đề, từ được xếp từ dễ đến khó theo cấp CEFR-J.' : 'Cấp độ theo CEFR-J Wordlist (A1–B2) và Octanove (C1–C2). Từ không có trong hai danh sách này dùng cấp ước lượng theo tần suất (NGSL/NAWL), đánh dấu *.', cefr: (level, band) => band ? `Cấp ${level}, ước lượng theo tần suất` : `Cấp CEFR-J ${level}`,
   summary: (words, topics, sets) => `${words} từ · ${topics} chủ đề · ${sets} bộ`,
   howTitle: 'Cách học một bộ từ',
   how: ['Đọc lượt danh sách, bấm loa để nghe cách đọc.', 'Làm bài Dễ: câu sai sẽ được hỏi lại ở cuối bài cho đến khi đúng hết.', 'Làm bài Khó: sai một câu hoặc quá 45 giây là làm lại từ đầu.', 'Qua bài Khó thì chuyển sang bộ tiếp theo.'],
@@ -43,7 +43,7 @@ const vi: Copy = {
   failedTitle: 'Làm lại từ đầu', failedBody: (best, total) => `Bạn đã làm đúng liên tiếp ${best} / ${total} câu. Bài Khó cần đúng hết trong một lượt.`, restart: 'Làm lại từ đầu',
   doneTitle: 'Hoàn thành bộ từ', doneEasyBody: (total, missed) => missed ? `Bạn đã đúng hết ${total} câu sau khi làm lại ${missed} câu sai.` : `Bạn đúng cả ${total} câu ngay lần đầu.`,
   doneHardBody: attempts => `Bạn qua bài Khó sau ${attempts} lần thử.`, missedList: 'Từ cần ôn thêm', again: 'Làm lại', tryHard: 'Thử bài Khó', quit: 'Thoát',
-  review: 'Nghĩa tiếng Việt do AI soạn · Chưa được duyệt', license: 'Danh sách từ và định nghĩa: NGSL, NAWL, TSL 1.2 của Browne, Culligan và Phillips, giấy phép CC BY-SA 4.0. Dữ liệu phái sinh ở trang này dùng cùng giấy phép.',
+  review: 'Nghĩa tiếng Việt do AI soạn · Chưa được duyệt', license: 'Danh sách từ và định nghĩa: NGSL, NAWL, TSL 1.2 của Browne, Culligan và Phillips, giấy phép CC BY-SA 4.0. Dữ liệu phái sinh ở trang này dùng cùng giấy phép. Cấp độ: CEFR-J Wordlist 1.5 (Tono Laboratory, Đại học Ngoại ngữ Tokyo) và Octanove C1/C2 (CC BY-SA 4.0).',
   keyboard: 'Phím 1–4 để chọn đáp án, Enter để sang câu tiếp.',
   ipaAi: 'Phiên âm do AI soạn, chưa được duyệt', ipaCredit: 'Phiên âm IPA giọng Anh–Anh:',
   detail: {
@@ -59,7 +59,7 @@ const vi: Copy = {
 const en: Copy = {
   title: 'Vocabulary A1–C2 & TOEIC', intro: 'Words are grouped by level, each level into topic clusters, and each cluster into sets of up to 20 words with practice.', levels: 'Level',
   levelNames: { a1: 'A1', a2: 'A2', b1: 'B1', b2: 'B2', c1: 'C1', c2: 'C2', toeic: 'TOEIC' },
-  levelBasis: (list, from, to) => `${list} ranks ${from}–${to}. CEFR levels are a frequency-based estimate, not an official grading.`,
+  levelBasis: list => list === 'tsl' ? 'TOEIC Service List 1.2, grouped by topic; within a topic, words go from easy to hard by CEFR-J level.' : 'Levels from the CEFR-J Wordlist (A1–B2) and the Octanove C1/C2 profile. Words those lists do not include keep a frequency-based estimate (NGSL/NAWL), marked *.', cefr: (level, band) => band ? `Level ${level}, frequency-based estimate` : `CEFR-J level ${level}`,
   summary: (words, topics, sets) => `${words} words · ${topics} topics · ${sets} sets`,
   howTitle: 'How to study a set',
   how: ['Read through the list and use the speaker to hear each word.', 'Do Easy practice: wrong items come back at the end until all are right.', 'Do Hard practice: one wrong answer or 45 seconds restarts the set.', 'Pass Hard, then move on to the next set.'],
@@ -72,7 +72,7 @@ const en: Copy = {
   failedTitle: 'Start again', failedBody: (best, total) => `You got ${best} of ${total} right in a row. Hard practice needs every item right in one run.`, restart: 'Restart from item 1',
   doneTitle: 'Set complete', doneEasyBody: (total, missed) => missed ? `All ${total} items right after retrying ${missed}.` : `All ${total} items right on the first try.`,
   doneHardBody: attempts => `You passed Hard practice in ${attempts} attempt(s).`, missedList: 'Words to review', again: 'Practise again', tryHard: 'Try Hard practice', quit: 'Exit',
-  review: 'Vietnamese meanings by AI · Awaiting review', license: 'Word lists and definitions: NGSL, NAWL and TSL 1.2 by Browne, Culligan and Phillips, CC BY-SA 4.0. Derived data on this page uses the same license.',
+  review: 'Vietnamese meanings by AI · Awaiting review', license: 'Word lists and definitions: NGSL, NAWL and TSL 1.2 by Browne, Culligan and Phillips, CC BY-SA 4.0. Derived data on this page uses the same license. Levels: CEFR-J Wordlist 1.5 (Tono Laboratory, TUFS) and the Octanove C1/C2 profile (CC BY-SA 4.0).',
   keyboard: 'Keys 1–4 choose an answer; Enter goes to the next question.',
   ipaAi: 'Transcription written by AI, awaiting review', ipaCredit: 'British IPA:',
   detail: {
@@ -88,7 +88,7 @@ const en: Copy = {
 const es: Copy = {
   ...en,
   title: 'Vocabulario A1–C2 y TOEIC', intro: 'Las palabras se agrupan por nivel, cada nivel en temas y cada tema en series de hasta 20 palabras con práctica.', levels: 'Nivel',
-  levelBasis: (list, from, to) => `${list}, rangos ${from}–${to}. El nivel MCER es una estimación por frecuencia, no una clasificación oficial.`,
+  levelBasis: list => list === 'tsl' ? 'TOEIC Service List 1.2, agrupada por temas; dentro de cada tema, las palabras van de fácil a difícil según el nivel CEFR-J.' : 'Niveles del CEFR-J Wordlist (A1–B2) y del perfil Octanove C1/C2. Las palabras que no figuran en esas listas conservan una estimación por frecuencia (NGSL/NAWL), marcada con *.', cefr: (level, band) => band ? `Nivel ${level}, estimación por frecuencia` : `Nivel CEFR-J ${level}`,
   summary: (words, topics, sets) => `${words} palabras · ${topics} temas · ${sets} series`,
   howTitle: 'Cómo estudiar una serie',
   how: ['Lee la lista y usa el altavoz para escuchar cada palabra.', 'Práctica fácil: los fallos se repiten al final hasta acertarlos todos.', 'Práctica difícil: un fallo o 45 segundos reinician la serie.', 'Supera la difícil y pasa a la siguiente serie.'],
@@ -101,7 +101,7 @@ const es: Copy = {
   failedTitle: 'Empieza de nuevo', failedBody: (best, total) => `Acertaste ${best} de ${total} seguidas. La práctica difícil exige acertar todo en una ronda.`, restart: 'Reiniciar desde el 1',
   doneTitle: 'Serie completada', doneEasyBody: (total, missed) => missed ? `Acertaste las ${total} tras repetir ${missed}.` : `Acertaste las ${total} a la primera.`,
   doneHardBody: attempts => `Superaste la práctica difícil en ${attempts} intento(s).`, missedList: 'Palabras para repasar', again: 'Practicar de nuevo', tryHard: 'Probar la difícil', quit: 'Salir',
-  review: 'Significados en vietnamita por IA · Pendiente de revisión', license: 'Listas y definiciones: NGSL, NAWL y TSL 1.2 de Browne, Culligan y Phillips, CC BY-SA 4.0. Los datos derivados usan la misma licencia.',
+  review: 'Significados en vietnamita por IA · Pendiente de revisión', license: 'Listas y definiciones: NGSL, NAWL y TSL 1.2 de Browne, Culligan y Phillips, CC BY-SA 4.0. Los datos derivados usan la misma licencia. Niveles: CEFR-J Wordlist 1.5 (Tono Laboratory, TUFS) y perfil Octanove C1/C2 (CC BY-SA 4.0).',
   keyboard: 'Teclas 1–4 para elegir; Enter para continuar.',
   ipaAi: 'Transcripción redactada por IA, pendiente de revisión', ipaCredit: 'AFI británico:',
   detail: {
@@ -117,7 +117,7 @@ const es: Copy = {
 const ja: Copy = {
   ...en,
   title: '英単語 A1–C2・TOEIC', intro: 'レベル別、さらにテーマ別に分け、各テーマを最大20語のセットにして練習できます。', levels: 'レベル',
-  levelBasis: (list, from, to) => `${list} 順位 ${from}–${to}。CEFRレベルは頻度による目安で、公式の判定ではありません。`,
+  levelBasis: list => list === 'tsl' ? 'TOEIC Service List 1.2（トピック別）。各トピック内ではCEFR-Jレベル順にやさしい語から並びます。' : 'レベルはCEFR-J Wordlist（A1–B2）とOctanove C1/C2プロファイルによります。これらに含まれない語は頻度による目安（NGSL/NAWL）で、*で示します。', cefr: (level, band) => band ? `レベル${level}（頻度による目安）` : `CEFR-Jレベル${level}`,
   summary: (words, topics, sets) => `${words}語・${topics}テーマ・${sets}セット`,
   howTitle: 'セットの学び方',
   how: ['一覧を読み、スピーカーで発音を聞きます。', 'やさしい練習：間違えた問題は最後に全問正解まで出題されます。', 'むずかしい練習：1問でも間違えるか45秒過ぎると最初からやり直しです。', 'むずかしい練習に合格したら次のセットへ。'],
@@ -130,7 +130,7 @@ const ja: Copy = {
   failedTitle: '最初からやり直し', failedBody: (best, total) => `${total}問中${best}問連続で正解しました。むずかしい練習は1回で全問正解が必要です。`, restart: '1問目からやり直す',
   doneTitle: 'セット完了', doneEasyBody: (total, missed) => missed ? `${missed}問をやり直して全${total}問正解。` : `全${total}問を一度で正解。`,
   doneHardBody: attempts => `${attempts}回の挑戦でむずかしい練習に合格しました。`, missedList: '復習する単語', again: 'もう一度', tryHard: 'むずかしい練習へ', quit: '終了',
-  review: 'ベトナム語の意味はAI作成・確認待ち', license: '単語リストと定義：NGSL・NAWL・TSL 1.2（Browne, Culligan, Phillips、CC BY-SA 4.0）。このページの派生データも同じライセンスです。',
+  review: 'ベトナム語の意味はAI作成・確認待ち', license: '単語リストと定義：NGSL・NAWL・TSL 1.2（Browne, Culligan, Phillips、CC BY-SA 4.0）。このページの派生データも同じライセンスです。 レベル：CEFR-J Wordlist 1.5（東京外国語大学 投野研究室）、Octanove C1/C2（CC BY-SA 4.0）。',
   keyboard: '1〜4キーで選択、Enterで次へ。',
   ipaAi: 'AI作成の発音記号・確認待ち', ipaCredit: 'イギリス英語のIPA：',
   detail: {

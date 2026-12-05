@@ -11,12 +11,12 @@ export type StageId = '1A' | '1B' | '1C' | '2T-a' | '2T-b' | '2T-c';
 export type PathStage = { id: StageId; weeks: [number, number]; cefr: string; target: GuideText; title: GuideText };
 
 export const pathStages: PathStage[] = [
-  { id: '1A', weeks: [1, 8], cefr: 'A0 → A1', title: { vi: 'Nền tảng sinh tồn', en: 'Survival foundations' }, target: { vi: 'Phát âm và 500 từ đầu tiên', en: 'Sounds and the first 500 words' } },
-  { id: '1B', weeks: [9, 20], cefr: 'A1 → A2', title: { vi: 'Đời sống và công việc cơ bản', en: 'Daily life and work basics' }, target: { vi: 'Khoảng 1.200 từ, hội thoại ngắn', en: 'About 1,200 words, short conversations' } },
-  { id: '1C', weeks: [21, 28], cefr: 'A2 → B1−', title: { vi: 'Cầu nối bài thi', en: 'Exam bridge' }, target: { vi: 'Làm quen 7 Part · ước tính ~450', en: 'All seven parts · estimate ~450' } },
-  { id: '2T-a', weeks: [29, 40], cefr: 'B1', title: { vi: 'Xây theo từng Part', en: 'Part-by-part build' }, target: { vi: 'Part 5–7 mức B1, từ vựng TOEIC', en: 'Parts 5–7 at B1, TOEIC vocabulary' } },
-  { id: '2T-b', weeks: [41, 48], cefr: 'B1', title: { vi: 'Lịch 8 tuần đến 650', en: 'Eight weeks to 650' }, target: { vi: 'Bấm giờ và đề đầy đủ', en: 'Timed practice and a full test' } },
-  { id: '2T-c', weeks: [49, 52], cefr: 'B1', title: { vi: 'Sửa lỗi lặp lại', en: 'Fix recurring errors' }, target: { vi: 'Đề lần hai · ước tính ~650', en: 'Second full test · estimate ~650' } },
+  { id: '1A', weeks: [1, 8], cefr: 'A0 → A1', title: { vi: 'Nền tảng sinh tồn', en: 'Survival foundations', es: 'Bases para desenvolverse' }, target: { vi: 'Phát âm và khoảng 830 từ A1', en: 'Sounds and about 830 A1 words', es: 'Sonidos y unas 830 palabras A1' } },
+  { id: '1B', weeks: [9, 20], cefr: 'A1 → A2', title: { vi: 'Đời sống và công việc cơ bản', en: 'Daily life and work basics', es: 'Vida diaria y trabajo básico' }, target: { vi: 'Khoảng 1.600 từ A1–A2, hội thoại ngắn', en: 'About 1,600 A1–A2 words, short conversations', es: 'Unas 1.600 palabras A1–A2, conversaciones breves' } },
+  { id: '1C', weeks: [21, 28], cefr: 'A2 → B1−', title: { vi: 'Cầu nối bài thi', en: 'Exam bridge', es: 'Puente hacia el examen' }, target: { vi: 'Làm quen 7 Part · ước tính ~450', en: 'All seven parts · estimate ~450', es: 'Las siete partes · estimación ~450' } },
+  { id: '2T-a', weeks: [29, 40], cefr: 'B1', title: { vi: 'Xây theo từng Part', en: 'Part-by-part build', es: 'Avance parte por parte' }, target: { vi: 'Part 5–7 mức B1, từ vựng TOEIC', en: 'Parts 5–7 at B1, TOEIC vocabulary', es: 'Partes 5–7 de nivel B1, vocabulario TOEIC' } },
+  { id: '2T-b', weeks: [41, 48], cefr: 'B1', title: { vi: 'Lịch 8 tuần đến 650', en: 'Eight weeks to 650', es: 'Ocho semanas hasta 650' }, target: { vi: 'Bấm giờ và đề đầy đủ', en: 'Timed practice and a full test', es: 'Práctica cronometrada y un examen completo' } },
+  { id: '2T-c', weeks: [49, 52], cefr: 'B1', title: { vi: 'Sửa lỗi lặp lại', en: 'Fix recurring errors', es: 'Corregir errores repetidos' }, target: { vi: 'Đề lần hai · ước tính ~650', en: 'Second full test · estimate ~650', es: 'Segundo examen completo · estimación ~650' } },
 ];
 
 export const stageOf = (week: number) => pathStages.find(stage => week >= stage.weeks[0] && week <= stage.weeks[1])!;
@@ -38,32 +38,34 @@ export type PathTask = {
 };
 
 // Lessons the path links to, with their titles (tests check every id against the lesson catalogs).
-export const lessonTitles: Record<string, GuideText> = {
-  'fox-grapes': { vi: 'The Fox and the Grapes', en: 'The Fox and the Grapes' },
-  'horse-groom': { vi: 'The Horse and the Groom', en: 'The Horse and the Groom' },
-  'wind-sun': { vi: 'The North Wind and the Sun', en: 'The North Wind and the Sun' },
-  'goose-golden-eggs': { vi: 'The Goose That Laid the Golden Eggs', en: 'The Goose That Laid the Golden Eggs' },
-  'toeic-l-part2-office': { vi: 'Part 2 · Question–response at the office', en: 'Part 2 · Question–response at the office' },
-  'toeic-l-meeting-room': { vi: 'Part 3 · Booking a meeting room', en: 'Part 3 · Booking a meeting room' },
-  'toeic-l-late-delivery': { vi: 'Part 3 · A late delivery', en: 'Part 3 · A late delivery' },
-  'toeic-l-store-announcement': { vi: 'Part 4 · A store announcement', en: 'Part 4 · A store announcement' },
-  'morning-at-the-cafe': { vi: 'A morning at the café', en: 'A morning at the café' },
-  'library-bag': { vi: 'A bag at the library', en: 'A bag at the library' },
-  'a-different-way-to-travel': { vi: 'A different way to travel', en: 'A different way to travel' },
-  'repair-cafe': { vi: 'Repair before you replace', en: 'Repair before you replace' },
-  'garden-experiment': { vi: 'A garden that changed the plan', en: 'A garden that changed the plan' },
-  'phone-free-hour': { vi: 'An hour without notifications', en: 'An hour without notifications' },
-  'toeic-office-move': { vi: 'Part 7 · Moving to the fourth floor', en: 'Part 7 · Moving to the fourth floor' },
-  'toeic-library-notice': { vi: 'Part 7 · Notice to library visitors', en: 'Part 7 · Notice to library visitors' },
-  'toeic-bike-rental': { vi: 'Part 7 · Greenway Bicycle Rentals', en: 'Part 7 · Greenway Bicycle Rentals' },
-  'toeic-cafe-waste': { vi: 'Part 7 · A café that cut its waste', en: 'Part 7 · A café that cut its waste' },
-  'first-sentences': { vi: 'Chào hỏi và giới thiệu', en: 'Hello and introductions' },
-  'my-day': { vi: 'Một ngày của tôi', en: 'My day' },
-  'last-weekend': { vi: 'Cuối tuần trước', en: 'Last weekend' },
-  'work-and-study': { vi: 'Công việc và học tập', en: 'Work and study' },
-  'introduce-yourself': { vi: 'Introduce yourself', en: 'Introduce yourself' },
-  'daily-routine': { vi: 'Describe your daily routine', en: 'Describe your daily routine' },
-  'weekend-plans': { vi: 'Make weekend plans', en: 'Make weekend plans' },
+// Listening, reading and speaking lessons are English content: their title is one English string, shown with lang="en" in
+// every locale (CONTENT-013). Writing lessons have localized titles (same text as features/writing/lessons.ts).
+export const lessonTitles: Record<string, GuideText | string> = {
+  'fox-grapes': 'The Fox and the Grapes',
+  'horse-groom': 'The Horse and the Groom',
+  'wind-sun': 'The North Wind and the Sun',
+  'goose-golden-eggs': 'The Goose That Laid the Golden Eggs',
+  'toeic-l-part2-office': 'Part 2 · Question–response at the office',
+  'toeic-l-meeting-room': 'Part 3 · Booking a meeting room',
+  'toeic-l-late-delivery': 'Part 3 · A late delivery',
+  'toeic-l-store-announcement': 'Part 4 · A store announcement',
+  'morning-at-the-cafe': 'A morning at the café',
+  'library-bag': 'A bag at the library',
+  'a-different-way-to-travel': 'A different way to travel',
+  'repair-cafe': 'Repair before you replace',
+  'garden-experiment': 'A garden that changed the plan',
+  'phone-free-hour': 'An hour without notifications',
+  'toeic-office-move': 'Part 7 · Moving to the fourth floor',
+  'toeic-library-notice': 'Part 7 · Notice to library visitors',
+  'toeic-bike-rental': 'Part 7 · Greenway Bicycle Rentals',
+  'toeic-cafe-waste': 'Part 7 · A café that cut its waste',
+  'first-sentences': { vi: 'Chào hỏi và giới thiệu', en: 'Hello and introductions', es: 'Saludos y presentaciones' },
+  'my-day': { vi: 'Một ngày của tôi', en: 'My day', es: 'Mi día' },
+  'last-weekend': { vi: 'Cuối tuần trước', en: 'Last weekend', es: 'El fin de semana pasado' },
+  'work-and-study': { vi: 'Công việc và học tập', en: 'Work and study', es: 'Trabajo y estudios' },
+  'introduce-yourself': 'Introduce yourself',
+  'daily-routine': 'Describe your daily routine',
+  'weekend-plans': 'Make weekend plans',
 };
 
 const ipaGroups: IpaGroupSlug[] = ['monophthongs', 'diphthongs', 'fricatives', 'plosives', 'affricates', 'approximants', 'lateral', 'nasals'];
@@ -122,7 +124,7 @@ export function wordSetOrder(sets: SetEntry[] = setIndex): SetEntry[] {
 
 /**
  * Word sets per week. Each start week of the level check (1, 9, 21) begins a new level, so a learner who starts at
- * week 9 meets the first A2 set: weeks 1–8 A1 (4 a week), 9–20 A2 (3–4), 21–52 B1 then TOEIC/B2 (5).
+ * week 9 meets the first A2 set: weeks 1–8 A1 (6–7 a week since the CEFR-J re-level, CONTENT-010), 9–20 A2 (4), 21–52 B1 then TOEIC/B2 (5–6).
  */
 function wordSetsForWeek(order: SetEntry[], week: number) {
   const segments: { from: number; to: number; sets: SetEntry[] }[] = [

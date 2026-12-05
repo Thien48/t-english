@@ -90,5 +90,9 @@
   {
     "name": "V23__drop_exercise_attempts.sql",
     "sha256": "5dbb9017e1466504a96554056766f560babf49a7307552b177cde29218bd0b86"
+  },
+  {
+    "name": "V24__content_010_relevel_learned_words.sql",
+    "sha256": "6345d9fd8356d0667e65a8bc78971c47aad9ecfaec90b0f98d10dcbb056c57d4"
   }
 ]

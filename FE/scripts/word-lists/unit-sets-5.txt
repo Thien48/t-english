@@ -1,7 +1,7 @@
 # VOCAB-009 unit word sets, units 26–28 (A2→B1 bridge). Same format as unit-sets-1.txt.
 
 ## 26 | A2 | Environment and causes | Môi trường và nguyên nhân | El medio ambiente y las causas
-environment | noun | medio ambiente | We must protect the environment.
+pollution | noun | contaminación | Air pollution is a big problem in many cities.
 natural | adjective | natural | This park is a natural home for birds.
 oil | noun | petróleo; aceite | The ship was carrying oil.
 gas | noun | gas | We cook with gas.
@@ -61,21 +61,21 @@ step | noun | paso | Follow these steps carefully.
 
 ## 28 | A2 | Business and the office | Kinh doanh và văn phòng | Los negocios y la oficina
 service | noun | servicio | The service in this hotel is excellent.
-contract | noun | contrato | Please read the contract before you sign it.
+deal | noun | acuerdo | We made a deal with a new supplier.
 agreement | noun | acuerdo | The two companies reached an agreement.
-profit | noun | beneficio | The shop made a small profit this year.
+bonus | noun | bonificación | Every worker got a bonus at the end of the year.
 budget | noun | presupuesto | We have a small budget for the party.
 income | noun | ingresos | Her monthly income is good.
 tax | noun | impuesto | Everyone has to pay tax.
 trade | noun | comercio | Trade between the two countries is growing.
 industry | noun | industria | Tourism is an important industry here.
 economy | noun | economía | The economy is growing fast.
-project | noun | proyecto | Our team is working on a new project.
+appointment | noun | cita | I have an appointment with a client at ten.
 management | noun | dirección, gestión | The management decided to open a new office.
 firm | noun | empresa, firma | He works for a law firm.
 board | noun | junta; tablero | The board meets every month.
 secretary | noun | secretario | The secretary will call you back.
-candidate | noun | candidato | We interviewed five candidates.
+assistant | noun | asistente | My assistant will call you tomorrow.
 expert | noun | experto | She is an expert in marketing.
 growth | noun | crecimiento | The company had strong growth this year.
 advantage | noun | ventaja | Speaking English is a big advantage.

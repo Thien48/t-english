@@ -14,7 +14,7 @@ Changes made to the source data: lower-cased words, whitespace in definitions no
 
 Topic files (`topics/*.txt`) group each level into topics and add a short Vietnamese gloss per word. The glosses and groupings are AI-authored and awaiting review. They are derived from the lists above, so they are shared under the same CC BY-SA 4.0 license, as is the generated data in `src/features/word-sets/data/`.
 
-Level bands (an estimate from frequency, not an official CEFR mapping): A1 NGSL 1–500, A2 501–1200, B1 1201–2000, B2 2001–2809, C1 NAWL 1–480, C2 NAWL 481–957, TOEIC = all of TSL. Oxford 3000/5000 and English Vocabulary Profile data are not used.
+**Levels (CONTENT-010).** A word's level is its CEFR level from `source/cefr-levels.tsv` (see below). Words that table does not list keep the frequency band used before: A1 NGSL 1–500, A2 501–1200, B1 1201–2000, B2 2001–2809, C1 NAWL 1–480, C2 NAWL 481–957 (`cefrBand: true`, shown with *). TOEIC = all of TSL, ordered inside each topic by CEFR level. Oxford 3000/5000 and English Vocabulary Profile data are not used.
 
 IPA (British RP): `source/ipa-britfone.tsv` is the subset of Britfone 3.0.1 (Jose Llarena, MIT License, https://github.com/JoseLlarena/Britfone) covering the word-set words, with the license text in its header. `britfone-ipa.mjs` converts it to the symbols the IPA Lab teaches (/r/, /ʌ/, /e/, /eə/), moves stress marks to the start of the syllable and drops them in one-syllable words. The 266 words Britfone lacks (mostly TOEIC compounds and job titles) are in `source/ipa-extra.tsv`, AI-authored and awaiting review; the app marks them "AI". The British IPA dataset in open-dict-data/ipa-dict was not used because it is GPL 3.0.
 
@@ -68,3 +68,26 @@ Words still without an example contain characters or spaces the shape rules do n
 ## Phase 2 track sets (VOCAB-010)
 
 `node scripts/build-track-word-sets.mjs` (`--check` validates only) builds `src/features/word-sets/data/tracks.json` from `track-sets-toeic.txt` and `track-sets-ielts.txt`: ten sets of 25 words each per track for units 29–38. A line is `word | part of speech | Spanish meaning | collocation | example`. The build fails when a word is not in the TSL (TOEIC) or NGSL B1/B2 (IELTS) data, repeats within a track, when a set does not have 25 words, or when the collocation or example does not use the word. The IPA, English definition and Vietnamese gloss are copied from the existing word-set data. Levels: IELTS keeps the NGSL band (B1 or B2); TOEIC takes the stage 2T target B1 (a TSL word that NGSL bands B2 would stay B2). Licensing is in `src/features/word-sets/data/LICENSE.md`.
+
+## Corrections from the content audit (CONTENT-009)
+
+The CONTENT-008 audit (`node scripts/content-audit.mjs`, see `harness/content-audit/assessment.md`) checked every definition and example with LanguageTool and every IPA value against WikiPron UK (Wiktionary) and CMUdict. CONTENT-009 fixed what it found, at the source:
+
+- **Definitions.** 34 typos and grammar errors corrected in `ngsl.csv`, `nawl.csv` and `tsl.csv` (for example `stuent`, `somethiing`, `mamal`, `a messages`, `their is in the air`, `to your the table`), lower-case `tv`/`us` capitalised.
+- **Examples.** Four Tatoeba sentences with a misspelling or an unsuitable technical word were replaced in `example-replacements.txt` (reason `T`).
+- **IPA.** `source/ipa-overrides.tsv` (word, IPA, reason with reference) wins over Britfone and `ipa-extra.tsv`. It fixes transcription errors (*sometimes*, *anxious*, *storage*, *facet* and others), picks the stress that matches the definition's word class, because Britfone has one pronunciation per spelling (*increase*, *export*, *permit* as verbs; *present*, *contract*, *desert* as nouns), and uses the **strong (dictionary) form for function words** (*the* /ðiː/, *and* /ænd/, *can* /kæn/), as approved on 2026-12-05. An override is not marked "AI". Variants kept after review are listed in `scripts/content-audit/ipa-reviewed.tsv`, and grammar hits judged correct English in `scripts/content-audit/text-reviewed.tsv`.
+
+The full before/after list is `harness/content-audit/content-009-changes.md`.
+
+**Rebuild order.** `build-word-sets.mjs` now keeps the examples already in each level file (matched by word), so a definition or IPA fix only needs: `node scripts/build-word-sets.mjs`, `node scripts/apply-word-example-replacements.mjs`, `node scripts/build-unit-word-sets.mjs`, `node scripts/build-track-word-sets.mjs`. Run `add-word-examples.mjs --source <dir>` only when the Tatoeba examples themselves should be re-picked.
+
+## CEFR re-level (CONTENT-010)
+
+Approved plan: `docs/migrations/0022-content-010-cefr-relevel.md`.
+
+- **Level table.** `source/cefr-levels.tsv` gives the lowest CEFR level across parts of speech for the 4,018 of 4,787 words in the sets, units and tracks that are listed in the CEFR-J Wordlist 1.5 (A1–B2; Tono Laboratory, Tokyo University of Foreign Studies; free for research and commercial use with citation) or the Octanove Vocabulary Profile C1/C2 1.0 (Octanove Labs, CC BY-SA 4.0), both from github.com/openlanguageprofiles/olp-en-cefrj.
+- **Sets.** `node scripts/relevel-word-topics.mjs` (run once) moved each A1–C2 word to its CEFR level and merged the 66 level-specific topics into 20 shared themes plus "More words". Vietnamese glosses were kept, and `example-replacements.txt` lines took the word's new level. New sizes: A1 827, A2 793, B1 1,054, B2 591, C1 286, C2 215. Each word carries `cefr` (and `cefrBand` for estimates).
+- **Units 1–28.** Units take A1–A2 words; B1 words stay as stretch words. The 11 CEFR-J B2 words were replaced by same-theme A1/A2 words: community → bridge, purchase → cash, energy → fever, user → printer, employee → boss, conference → schedule, environment → pollution, contract → deal, profit → bonus, project → appointment, candidate → assistant.
+- **Tracks.** The TOEIC/IELTS track words are unchanged. Each word shows its CEFR level; a TOEIC word that CEFR-J does not list keeps the track's B1 target.
+- **Set ids.** `node scripts/content-010-set-map.mjs --old <previous data>` wrote `set-id-map.tsv`, the browser move list `src/features/word-sets/data/set-moves.json`, `FE/db/migration/V24__content_010_relevel_learned_words.sql` and the recovery script `docs/migrations/0022-content-010-inverse.sql`. 4,470 of 5,016 words changed set.
+- **Rebuild order** (unchanged): `build-word-sets` → `apply-word-example-replacements` → `build-unit-word-sets` → `build-track-word-sets`. Two Tatoeba sentences that became shared within one set were replaced (`slow`, `consonant`).

@@ -15,15 +15,15 @@ for (const theme of ["light", "dark"] as const) test(`UI-014 word-set capture ${
   mkdirSync(out, { recursive: true });
   await page.addInitScript(value => {
     localStorage.setItem("theme", value);
-    localStorage.setItem("tenglish.wordSets", JSON.stringify({ level: "b1", progress: { "b1-people-relations-2": { hard: true } }, learned: {} }));
+    localStorage.setItem("tenglish.wordSets", JSON.stringify({ version: 2, level: "b1", progress: { "b1-home-food-2": { hard: true } }, learned: {} }));
   }, theme);
   // VOCAB-012: signed-in learned words come from the owner API.
   await page.route("**/api/v1/me/word-sets/learned?**", route => route.fulfill({ status: 200, headers: { "Cache-Control": "no-store" },
-    json: new URL(route.request().url()).searchParams.has("set") ? { setId: "b1-people-relations-2", words: ["lovely", "youth", "dad"] } : { level: "b1", counts: { "b1-people-relations-2": 3 } } }));
+    json: new URL(route.request().url()).searchParams.has("set") ? { setId: "b1-home-food-2", words: ["boot", "sand", "wrap"] } : { level: "b1", counts: { "b1-home-food-2": 3 } } }));
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   for (const width of widths) {
     await page.setViewportSize({ width, height: width < 700 ? 844 : 900 });
-    await page.goto("/home/word-sets?set=b1-people-relations-2");
+    await page.goto("/home/word-sets?set=b1-home-food-2");
     const title = page.getByRole("heading", { level: 1, name: /B1 · .* · Bộ 2/ });
     await expect(title).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `detail overflow ${width}`).toBe(true);
@@ -35,16 +35,16 @@ for (const theme of ["light", "dark"] as const) test(`UI-014 word-set capture ${
     await page.screenshot({ path: resolve(out, `detail-${width}-${theme}.png`) });
     await page.screenshot({ path: resolve(out, `detail-full-${width}-${theme}.png`), fullPage: true });
     await expect(page.getByRole("progressbar", { name: "Tiến độ của bạn" })).toHaveAttribute("aria-valuetext", /^3 \/ \d+ từ$/);
-    await page.getByRole("button", { name: "Xem định nghĩa: youth" }).click();
+    await page.getByRole("button", { name: "Xem định nghĩa: boot" }).click();
     // VOCAB-013: the expanded row carries the Tatoeba example with its source link.
     await expect(page.getByRole("link", { name: /Nguồn câu ví dụ trên Tatoeba #\d+/ })).toBeVisible();
     // VOCAB-014: a sentence written for this app is labelled instead of linked (one row is open at a time).
-    await page.getByRole("button", { name: "Xem định nghĩa: dad" }).click();
-    await expect(page.getByText("Câu ví dụ tự biên soạn")).toBeVisible();
+    await page.getByRole("button", { name: "Xem định nghĩa: wrap" }).click();
+    await expect(page.getByText("Câu ví dụ tự biên soạn").filter({ visible: true })).toBeVisible();
     await expect(page.getByRole("link", { name: /Nguồn câu ví dụ trên Tatoeba #\d+/ })).toHaveCount(0);
     expect((await new AxeBuilder({ page }).include("#learning-main").withTags(["wcag2a", "wcag2aa"]).analyze()).violations, `example axe ${width}`).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `example overflow ${width}`).toBe(true);
-    await page.getByRole("button", { name: "Xem định nghĩa: youth" }).scrollIntoViewIfNeeded();
+    await page.getByRole("button", { name: "Xem định nghĩa: boot" }).scrollIntoViewIfNeeded();
     await page.screenshot({ path: resolve(out, `example-${width}-${theme}.png`) });
     await page.getByRole("button", { name: "Trang 2" }).click();
     await expect(page.getByRole("button", { name: "Trang 2" })).toHaveAttribute("aria-current", "page");

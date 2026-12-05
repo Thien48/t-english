@@ -1,5 +1,40 @@
 # Progress
 
+## 2026-12-05 — Local lessons imported; read API served only half of them (fixed)
+
+- The user asked where their lessons went (Reading/Listening empty in the browser). Cause: the local dev database (localhost:5432/tenglish) had never been given lesson documents. Since CONTENT-006 the pages read only `/api/v1/lessons`, and `import-lessons --apply` had never run. Dry run before the import: 143 new, 0 archived, 0 unchanged. No migration deletes lessons; V24 is still not applied.
+- With the user's authorization ("OK import"), ran `node scripts/import-lessons.mjs --apply` on the local dev database only: 143 published (reading 58, listening 42, speaking 39, writing 4, including the CONTENT-011 changes). A dry run afterwards shows 143 unchanged.
+- Bug found: `src/server/content/read-api.ts` checked the body id only for `lesson`, listening `set` and speaking `topic`. Reading exam sets (`set`, READING-004) and speaking exam tasks (`task`, SPEAKING-003) failed the check, and 83 documents answered 503. Fixed with one `bodyItem` helper, matching `lessonFromRow`. Unit test added: every published document is served with its own title.
+- PASS: lesson-content-api unit 6/6, eslint on the changed files, typecheck. Live dev API now returns reading 58, listening 42, speaking 39, writing 4 in vi and es. Not run: the server-integration suite (needs the approved disposable-database plan).
+
+## 2026-12-05 — CONTENT-011 reading corrections (V1 pass; V2 waits on the user); CONTENT-010 completed
+
+- CONTENT-010 completed after the user's V4. V24 is not applied to any non-disposable database.
+- CONTENT-011: re-checking batch 3 in context showed the weekday/date and collocation hits were false positives (assessment corrected; 12 hits added to text-reviewed.tsv). Real fixes: repair-cafe reworded to A2 (library, things from home, lamp, fix; questions and VI/ES translations updated), exam-notice-pizza avoids "deliver", exam-tfng-recycling relabelled A2, four IELTS explanations now explain in VI/ES. Audit: Part 5/6 clue text no longer counted as passage vocabulary; A0 lessons measured against A1.
+- PASS V1: import-lessons --check (143), unit 78/78, lint, typecheck, reading e2e 81 passed. Review list: harness/content-audit/content-011-changes.md. Database import not run.
+
+## 2026-12-05 — CONTENT-010 CEFR-J re-level (V1–V3 pass; V4 waits on the user); CONTENT-009 completed
+
+- The user approved the plan (docs/migrations/0022-content-010-cefr-relevel.md, options 1a, 2a, 3a, 4, 5, 6).
+- Word sets now follow CEFR-J/Octanove (bundled level table `source/cefr-levels.tsv` with attribution; unlisted words keep their band, marked *): A1 827, A2 793, B1 1,054, B2 591, C1 286, C2 215. The 66 topics became 20 shared themes. TOEIC words are ordered by CEFR inside each topic. Units 1–28: 11 B2 words replaced, 82 B1 stretch words kept. Tracks keep their words with CEFR labels. TOEIC path: stage copy updated; weeks 1–8 hold 6–7 sets.
+- V24 (data only) moves `word_set_learned_words` rows to the new set ids (4,470 words changed set); inverse script in docs/migrations; browser `tenglish.wordSets` remapped once (version 2) and TOEIC path word-task marks cleared.
+- PASS: unit 686/686, lint, typecheck, affected e2e 63 passed, server integration incl. the V24 upgrade/inverse check (191 server tests), focused security review (no findings). Review list: harness/content-audit/content-010-review.md. Not applied to any non-disposable database.
+
+## 2026-12-05 — CONTENT-009 word data corrections (V1 pass; V2 waits on the user); CONTENT-008 completed
+
+- CONTENT-008 completed after the user's V2 ("Duyệt V2, làm đợt CONTENT-009 trước"), taken as approval of the batch order and of the strong-form-first IPA policy; CEFR-J re-levelling stays in CONTENT-010.
+- CONTENT-009: 34 definition typos/grammar errors fixed in the NGSL/NAWL/TSL CSVs, 4 Tatoeba examples replaced (example-replacements.txt, reason T), 76 IPA corrections in the new source/ipa-overrides.tsv (transcription errors, word-class stress that Britfone cannot express, strong forms for function words). build-word-sets.mjs now keeps existing examples by word, so data fixes no longer need a Tatoeba export; a no-op rebuild reproduced the files exactly.
+- Audit refinements: UK-file rhotic noise, /ʌɪ/, /jʊ/~/jə/, CURE ordering; reviewed allowlists content-audit/ipa-reviewed.tsv and text-reviewed.tsv. Word data now has no spelling, high/medium grammar or high/medium IPA findings.
+- PASS V1: unit 677/677, lint, typecheck, word-data e2e 24/24 run (3 skipped by spec conditions). Review list: harness/content-audit/content-009-changes.md.
+
+## 2026-12-05 — CONTENT-008 audit done (V1 pass; V2 waits on the user); 12 learning-domain skills added
+
+- Added 12 learning-domain knowledge skills in .agents/skills (registered in harness/verify.mjs as project skills, listed in CLAUDE.md, linked into .claude/skills as directory junctions because symlinks need admin rights on this machine).
+- The user asked to re-assess and rewrite all English content without hallucination. Decisions (2026-12-05): rewrite everything, use local reference data (LanguageTool, IPA dictionaries, CEFR word lists, official exam pages), Vietnamese/Spanish flagged for human review, audit all areas first.
+- CONTENT-008: FE/scripts/content-audit.mjs (+ content-audit/collect.ts, lib.mjs, load.mjs) audits 6,696 units offline. References live in tmp/english-refs (gitignored): LanguageTool 6.6 server, WikiPron UK/US, CMUdict, CEFR-J 1.5 + Octanove C1/C2, exam-facts.json from the ETS TOEIC handbooks (PDF; ets.org pages fail through WebFetch, curl works) and ielts.org.
+- Result (harness/content-audit/assessment.md): grammar issues in 0.5% of 15,369 strings, 45 real typos (mostly TSL/NGSL definitions), IPA errors and a weak/strong-form inconsistency, frequency-based word levels that disagree with CEFR-J (74 harder, 821 easier), two weekday/date mismatches in reading passages, unquoted forms in grammar explanations, TOEIC guide without Spanish, exam formats correct. Six rewrite batches proposed (CONTENT-009..013 + review).
+- PASS V1: audit run, content-audit unit tests 12/12, lint, typecheck. No content file changed.
+
 ## 2026-11-30 — VOCAB-009 completed
 
 - New /home/unit-words and /guest/unit-words section: word sets for path units 1–28 (718 words, A1 298, A2 420, 25–28 per unit) with cards (IPA, part of speech, original example, meaning reveal, listen), a 10-question meaning quiz (reuses createQuiz) and, when signed in, saving to the existing notebook through the word-notes API (no new persistence). Guests study without saving. `?unit=<n>` deep-links a unit.
@@ -1614,3 +1649,26 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 - The user approved the example replacements ("Duyệt"); V2 recorded as approval given as a whole, with no issues reported. VOCAB-014 is `completed`. LICENSE.md, the word-lists README and the apply script now say the sentences were approved on 2026-12-04. Not committed.
 - The user asked to stop running the full `verify.mjs --frontend` every time and to run only what a change affects. This is now a standing preference (see the session handoff).
 - Verification rule changed at the user's request: AGENTS.md, CLAUDE.md and docs/verification.md level 3 now run affected checks before commit; full --frontend only on request or for shared-code changes. Pre-commit checks at HEAD 9367a2c (dirty): lint, typecheck, unit 663/663 (104 files), harness verify and verify.test 17/17, desktop browser specs grammar, toeic-path-design, word-sets, ui-014, vocab-012, toeic-path, ui-011, unit-words: 49 passed / 2 skipped. Full --frontend not run. Committed by the user's request.
+
+## 2026-12-05 — CONTENT-011 completed; CONTENT-012 implemented, blocked on V2
+
+- The user approved CONTENT-011 V2 ("Duyệt V2, làm tiếp CONTENT-012"); recorded as approval given as a whole, no issues reported. CONTENT-011 is `completed`; the changed lesson documents are not imported into any database (separate approval).
+- CONTENT-012 (STANDARD, static grammar content): 126 lines in `FE/src/features/grammar/points-*.ts` and one TOEIC-guide line changed. English explanations that quoted forms as broken English ("We takes are.", "No to after can.", "Students is countable: many.") now read as sentences with the forms in `**bold**` (rendered by Emphasis/RuleText in every locale); 12 explanations and 4 titles whose VI/ES only repeated English were translated; `verb-ing`, `uncountables`, `wh-word`, `sb` reworded. Prompts, options and answers unchanged. The two Core Inventory level differences stay (documented editorial decisions).
+- Audit: `maskQuotedForms` hides bold forms from LanguageTool, arrow formulas count as formulas; 13 reviewed false positives added to text-reviewed.tsv. Grammar/TOEIC-guide areas: 0 high/medium; grammar translation findings 60 → 0.
+- V1: unit 72/72 (10 files), lint, typecheck, e2e grammar/tests-checkpoints/toeic-path/toeic-path-design/course-selection 71 passed / 46 skipped. Review list: `harness/content-audit/content-012-changes.md`. Not committed.
+
+## 2026-12-05 — CONTENT-012 completed; CONTENT-013 implemented, blocked on V2
+
+- The user approved CONTENT-012 V2 ("Duyệt V2, làm tiếp CONTENT-013"); the approval is noted in `grammarReview` and `grammarReviewB1B2` (FE/src/features/grammar/model.ts). CONTENT-012 is `completed`.
+- CONTENT-013 (STANDARD, static): the TOEIC path guide gains Spanish for all 197 texts (`GuideText` now vi/en/es; `guideLang` maps es → es, ja → en); listening/reading/speaking lesson titles become single English strings; week 11 Vietnamese title "Dự định với be going to"; TOEIC Speaking Q5–10 prepSeconds 3 (ETS S&W handbook), `Timed.prepSeconds` is now always a number and the validator checks it.
+- V1: unit 109/109, lint, typecheck, e2e 55 passed / 23 skipped, route JS budget passed, audit exam-formats 0 and toeic-guide translation 0. Spanish checked with LanguageTool es; flagged for a Spanish-speaking reviewer. Review list `harness/content-audit/content-013-changes.md`. Not committed.
+
+## 2026-12-05 — CONTENT-013 completed; CONTENT-014 review list ready, blocked on V2
+
+- The user approved CONTENT-013 V2 ("Duyệt V2, làm tiếp danh sách review VI/ES"). CONTENT-013 is `completed`.
+- CONTENT-014 (review only): `FE/scripts/content-audit/translation-review.mjs` + `collect-translations.ts` compare every VI/ES text at HEAD 9107f7c (exported with git archive) with the working tree. Output in `harness/content-audit/translation-review/`: README (reviewer instructions and criteria), vi.csv 203 rows, es.csv 357 rows, summary.json. Kinds: added, changed, english-changed (translation kept after an English rewording).
+- V1: counts match the batch change lists; lint and typecheck clean. Not committed.
+
+## 2026-12-05 — CONTENT-014 completed
+
+- The user approved V2 and asked whether old lessons were deleted. Checked against HEAD 9107f7c: no file deleted; 143 lesson documents with identical keys (reading 58, listening 42, speaking 39, writing 4), 50 grammar points / 448 drills, 5,016 word-set words (288 → 293 sets after the CEFR regrouping), 28 units / 718 unit words. Nothing imported into or deleted from any database.

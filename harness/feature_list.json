@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-05",
   "features": [
     {
       "id": "UI-006",
@@ -12800,6 +12800,564 @@
           "scope": "FE/src/app/globals.css, FE/src/features/home/components/learning-shell.tsx, FE/tests/e2e/header-fit.spec.ts; sorted path/NUL/bytes/NUL SHA-256. Captures: docs/reviews/evidence/ui-017/2026-12-04 (48 header PNG: guest/member x 768/1024/1280/1440 x light/dark x S/M/L)",
           "procedure": "Reviewer: the project owner (the user). On 2026-12-04 the user approved V2 in one message (\"Duyệt V2, verify xong thì commit push luôn\") after the 48 header captures in docs/reviews/evidence/ui-017/2026-12-04 were listed for review.",
           "summary": "PASS captures approved by the project owner; issues found 0. Note: approval was given as a whole, not as a recorded per-capture walkthrough. Visible change at wide widths: the guest sign-in link now has a LogIn icon."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "CONTENT-008",
+      "name": "English content audit against local reference data",
+      "description": "User-requested 2026-12-05 (\"đánh giá lại toàn bộ kiến thức english của hệ thống và làm lại toàn bộ\"). Mode: STANDARD (read-only audit tooling and report; no content, API, schema or auth change). First step of the user's full English content rewrite: every English content area (word sets, unit/track words, grammar A1-B2, reading, listening, speaking, writing, IPA, TOEIC/IELTS exam formats) is checked by script against reference data held locally in tmp/english-refs (not committed): LanguageTool 6.6 server on localhost (grammar/spelling of English text), CMUdict and WikiPron UK/US (IPA), NGSL and CEFR-J/Octanove vocabulary profiles (level coverage), CEFR-J grammar profile (grammar level), and the official ETS/IELTS format pages. Vietnamese/Spanish translations get objective checks only and are listed for human review (user decision 2026-12-05). The report ranks findings by area and severity and proposes the rewrite batches, each a separate tracked feature.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-008-AC1",
+          "description": "FE/scripts/content-audit/ reads the bundled English content (no database, no network except the local LanguageTool server) and writes a deterministic JSON findings file plus a Markdown summary to harness/; reference paths are passed as arguments and missing references are reported, not silently skipped."
+        },
+        {
+          "id": "CONTENT-008-AC2",
+          "description": "Checks cover: English grammar/spelling of every example, passage, model answer and explanation (LanguageTool, with a reviewed allowlist for intentional errors such as 'common mistake' examples); IPA against WikiPron UK/US and CMUdict with the IPA Lab symbol mapping; CEFR level of words and of reading/listening texts against NGSL/CEFR-J coverage; grammar point levels against the CEFR-J grammar profile; exam part counts/timings against the official pages; translation objective checks (missing, empty, identical to English)."
+        },
+        {
+          "id": "CONTENT-008-AC3",
+          "description": "The summary states per area: items checked, findings by severity, false-positive notes, and a proposed rewrite batch order; no content file changes in this feature."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-008-V1",
+          "description": "Audit run output with reference versions, a unit test for the IPA normalizer and the LanguageTool allowlist filter, lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-008-AC1",
+            "CONTENT-008-AC2"
+          ]
+        },
+        {
+          "id": "CONTENT-008-V2",
+          "description": "User review of the report and approval of the rewrite batch order.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "CONTENT-008-AC2",
+            "CONTENT-008-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "CONTENT-008-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T07:04:30Z",
+          "revision": "9107f7c0a7a2a465bc0b73d71460b0a44180869e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ba2de67ce9aa0ce7a15e661ab3f76062dfd507f0b08857273501b46138a6cae2",
+          "cwd": "FE",
+          "scope": ".gitignore, FE/scripts/content-audit.mjs, FE/scripts/content-audit/collect.ts, FE/scripts/content-audit/lib.mjs, FE/scripts/content-audit/load.mjs, FE/tests/unit/content-audit.test.ts, harness/content-audit/assessment.md, harness/content-audit/findings.json, harness/content-audit/report.md, harness/verify.mjs; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "node scripts/content-audit.mjs --refs ../tmp/english-refs (LanguageTool 6.6 server on localhost:8081; WikiPron UK/US, CMUdict, CEFR-J 1.5 + Octanove C1/C2, exam-facts.json from the ETS handbooks and ielts.org, retrieved 2026-12-05); npm.cmd test -- tests/unit/content-audit.test.ts; npm.cmd run lint; npm.cmd run typecheck (run from D:).",
+          "summary": "PASS: 6,696 content units audited, 1,902 findings written to harness/content-audit (report.md, findings.json, assessment.md); 12/12 unit tests for the IPA normalizer, text collection, gap filling, CEFR parsing, LanguageTool filter and translation checks; lint and typecheck clean. No content file changed. Precision limits are listed in assessment.md."
+        },
+        {
+          "requirement_id": "CONTENT-008-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T07:13:55Z",
+          "revision": "9107f7c0a7a2a465bc0b73d71460b0a44180869e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ba2de67ce9aa0ce7a15e661ab3f76062dfd507f0b08857273501b46138a6cae2",
+          "cwd": ".",
+          "scope": "harness/content-audit/assessment.md and report.md (same files as V1)",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-05 the user approved V2 in one message (\"Duyệt V2, làm đợt CONTENT-009 trước\") after the assessment, its precision limits and the six proposed batches were presented. Taken as approval of the batch order and of batch 1's scope, including the IPA strong-form-first policy; CEFR-J re-levelling stays in CONTENT-010 for its own approval.",
+          "summary": "PASS approved by the project owner; start with CONTENT-009. Note: approval was given as a whole, not as a per-finding walkthrough."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "CONTENT-009",
+      "name": "Word data corrections (spelling, grammar, IPA) from the CONTENT-008 audit",
+      "description": "User-requested 2026-12-05 (\"làm đợt CONTENT-009 trước\"), batch 1 of the plan in harness/content-audit/assessment.md. Mode: STANDARD (static content and build tooling; no API, schema, auth or database). Fixes the audit's spelling and grammar findings in word-set definitions and examples (TSL/NGSL/NAWL source CSVs, AI-written examples) and the IPA errors in word sets, unit/track words and the IPA quiz lexicon, with the strong-form-first policy for function words (dictionary/citation form; weak forms are not used as the headword IPA). Each IPA change is backed by at least one reference (WikiPron UK, Britfone or CMUdict). Word levels are out of scope (CONTENT-010).",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "CONTENT-008"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-009-AC1",
+          "description": "Corrections are made in the sources (word-lists/source/*.csv, ipa-extra.tsv or a documented IPA override file, example-replacements.txt, unit/track set files, quiz-lexicon.ts) and the generated JSON is rebuilt; build-word-sets keeps existing examples by word so a rebuild needs no Tatoeba export."
+        },
+        {
+          "id": "CONTENT-009-AC2",
+          "description": "Re-running the audit shows no remaining spelling findings and no high/medium grammar findings in word-sets/unit-words definitions and examples except ones documented as false positives, and no high IPA findings; every changed IPA value is listed with its reference in the word-lists README."
+        },
+        {
+          "id": "CONTENT-009-AC3",
+          "description": "Word-set membership, ranks, levels, Vietnamese glosses and example ids are unchanged except the corrected fields; existing word-set, unit-words, IPA quiz and example tests pass."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-009-V1",
+          "description": "Build --check runs, a diff summary of changed fields, the content audit re-run, the word-sets/unit-words/track/IPA-quiz/word-example unit tests, lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-009-AC1",
+            "CONTENT-009-AC2",
+            "CONTENT-009-AC3"
+          ]
+        },
+        {
+          "id": "CONTENT-009-V2",
+          "description": "User review of the list of changed definitions, examples and IPA values.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "CONTENT-009-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "CONTENT-009-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T07:25:56Z",
+          "revision": "9107f7c0a7a2a465bc0b73d71460b0a44180869e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "74580f37194da99e2cb450798d23aea1e40d3b57070c17877ac4c6a43fa5f3d1",
+          "cwd": "FE",
+          "scope": "FE/scripts/build-word-sets.mjs, FE/scripts/content-audit.mjs, FE/scripts/content-audit/ipa-reviewed.tsv, FE/scripts/content-audit/lib.mjs, FE/scripts/content-audit/text-reviewed.tsv, FE/scripts/word-lists/README.md, FE/scripts/word-lists/example-replacements.txt, FE/scripts/word-lists/source/ipa-overrides.tsv, FE/scripts/word-lists/source/nawl.csv, FE/scripts/word-lists/source/ngsl.csv, FE/scripts/word-lists/source/tsl.csv, FE/src/features/word-sets/data/LICENSE.md, FE/src/features/word-sets/data/a1.json, FE/src/features/word-sets/data/a2.json, FE/src/features/word-sets/data/b1.json, FE/src/features/word-sets/data/b2.json, FE/src/features/word-sets/data/c1.json, FE/src/features/word-sets/data/c2.json, FE/src/features/word-sets/data/toeic.json, FE/src/features/word-sets/data/tracks.json, FE/src/features/word-sets/data/units.json, FE/tests/unit/content-audit.test.ts, FE/tests/unit/word-sets-ipa.test.ts, harness/content-audit/content-009-changes.md, harness/content-audit/findings.json, harness/content-audit/report.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "node scripts/build-word-sets.mjs; node scripts/apply-word-example-replacements.mjs; node scripts/build-unit-word-sets.mjs; node scripts/build-track-word-sets.mjs (then each with --check); node scripts/content-audit.mjs --refs ../tmp/english-refs (LanguageTool 6.6 on localhost:8081); npm.cmd test (full); npm.cmd run lint; npm.cmd run typecheck; npx.cmd --no-install playwright test tests/e2e/word-sets.spec.ts tests/e2e/unit-words.spec.ts tests/e2e/unit-words-flip.spec.ts tests/e2e/vocab-012-word-set-learned.spec.ts --project=desktop (run from D:)",
+          "summary": "PASS: a no-op rebuild first reproduced the level files byte for byte (only units.json changed, picking up the VOCAB-014 software definition that had not been rebuilt). After the fixes: 34 definitions, 4 examples and 76 IPA words changed; word membership, ranks, levels and glosses unchanged in all 9 data files. Audit re-run: word-sets/unit-words/ipa-quiz have 0 spelling, 0 high/medium grammar and 0 high/medium IPA findings (57 IPA variants and 27 grammar hits documented as reviewed); remaining findings there are word levels (CONTENT-010) and low-severity IPA without a reference. Unit 677/677 (incl. new override and normalizer tests), lint and typecheck clean, e2e 24 passed / 3 skipped by the specs' own conditions (desktop project only)."
+        },
+        {
+          "requirement_id": "CONTENT-009-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T07:26:48Z",
+          "revision": "9107f7c0a7a2a465bc0b73d71460b0a44180869e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "74580f37194da99e2cb450798d23aea1e40d3b57070c17877ac4c6a43fa5f3d1",
+          "cwd": ".",
+          "scope": "harness/content-audit/content-009-changes.md (34 definitions, 4 examples with Vietnamese, 76 IPA changes); same files as V1",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-05 the user approved V2 in one message (\"Duyệt V2, làm tiếp CONTENT-010\") after the change list was presented, including the strong-form function words and the AI-written Vietnamese of the four examples.",
+          "summary": "PASS approved by the project owner; issues reported 0. Note: approval was given as a whole, not as a per-row walkthrough."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "CONTENT-010",
+      "name": "CEFR-J re-levelling of all word lists with learned-word migration",
+      "description": "User-requested 2026-12-05 (\"làm tiếp CONTENT-010\"; chose a full re-level with migration, covering every list including the TOEIC/IELTS tracks). Mode: STRICT (data migration of word_set_learned_words set ids, browser storage remap). Batch 2 of harness/content-audit/assessment.md. Plan and decisions: docs/migrations/0022-content-010-cefr-relevel.md; approved by the user on 2026-12-05 (\"Duyệt kế hoạch\").",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "CONTENT-009"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-010-AC1",
+          "description": "Word levels come from the bundled CEFR-J/Octanove level table per the approved plan, with attribution; every list keeps each word exactly once, sets have at most 20 words and topics at least 4, and units/tracks follow the approved decisions."
+        },
+        {
+          "id": "CONTENT-010-AC2",
+          "description": "A forward migration moves learned words to the set that now holds the word, without collisions and without touching other users' rows; the server accepts only the new (set, word) pairs."
+        },
+        {
+          "id": "CONTENT-010-AC3",
+          "description": "Browser data is remapped once (learned words kept; stale easy/hard marks and TOEIC path word-task marks cleared); copy, level badges and the TOEIC path stage targets match the new data in EN/VI/ES/JA."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-010-V1",
+          "description": "Unit tests (level assignment, regrouping, map completeness, browser remap, path clearing), lint, typecheck, build, affected e2e, content audit re-run.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-010-AC1",
+            "CONTENT-010-AC3"
+          ]
+        },
+        {
+          "id": "CONTENT-010-V2",
+          "description": "Server integration on disposable PostgreSQL 17 under the approved plan: V24 upgrade from V23 with data, User A versus User B, old-id rejection.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-010-AC2"
+          ]
+        },
+        {
+          "id": "CONTENT-010-V3",
+          "description": "Focused security review of the migration and the unchanged validation.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "CONTENT-010-AC2"
+          ]
+        },
+        {
+          "id": "CONTENT-010-V4",
+          "description": "User review of the new level sizes, a sample of moved words per level, replaced unit words and copy.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "CONTENT-010-AC1",
+            "CONTENT-010-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "CONTENT-010-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T07:54:53Z",
+          "revision": "9107f7c0a7a2a465bc0b73d71460b0a44180869e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "86dc1c87d803978632b0a6eaf14fbc2e6c48366230df4a09b7a56c05b8c86668",
+          "scope": "FE/db/migration/V24__content_010_relevel_learned_words.sql, FE/scripts/build-track-word-sets.mjs, FE/scripts/build-unit-word-sets.mjs, FE/scripts/build-word-sets.mjs, FE/scripts/content-010-set-map.mjs, FE/scripts/content-audit.mjs, FE/scripts/content-audit/collect.ts, FE/scripts/relevel-word-topics.mjs, FE/scripts/word-lists/README.md, FE/scripts/word-lists/example-replacements.txt, FE/scripts/word-lists/set-id-map.tsv, FE/scripts/word-lists/source/cefr-levels.tsv, FE/scripts/word-lists/topics/a1.txt, FE/scripts/word-lists/topics/a2.txt, FE/scripts/word-lists/topics/b1.txt, FE/scripts/word-lists/topics/b2.txt, FE/scripts/word-lists/topics/c1.txt, FE/scripts/word-lists/topics/c2.txt, FE/scripts/word-lists/unit-sets-1.txt, FE/scripts/word-lists/unit-sets-2.txt, FE/scripts/word-lists/unit-sets-3.txt, FE/scripts/word-lists/unit-sets-5.txt, FE/src/features/toeic-path/guide.ts, FE/src/features/toeic-path/schedule.ts, FE/src/features/toeic-path/use-toeic-path-store.ts, FE/src/features/unit-words/data.ts, FE/src/features/word-sets/data-types.ts, FE/src/features/word-sets/data/LICENSE.md, FE/src/features/word-sets/data/a1.json, FE/src/features/word-sets/data/a2.json, FE/src/features/word-sets/data/b1.json, FE/src/features/word-sets/data/b2.json, FE/src/features/word-sets/data/c1.json, FE/src/features/word-sets/data/c2.json, FE/src/features/word-sets/data/levels.json, FE/src/features/word-sets/data/set-moves.json, FE/src/features/word-sets/data/sets.json, FE/src/features/word-sets/data/toeic.json, FE/src/features/word-sets/data/tracks.json, FE/src/features/word-sets/data/units.json, FE/src/features/word-sets/relevel-remap.ts, FE/src/features/word-sets/use-word-set-store.ts, FE/src/features/word-sets/word-ipa.tsx, FE/src/features/word-sets/word-set-detail.tsx, FE/src/features/word-sets/word-sets.module.css, FE/src/features/word-sets/word-sets.tsx, FE/src/i18n/word-sets.ts, FE/tests/e2e/ui-014-word-set-review.spec.ts, FE/tests/server/owner-word-set-learned.test.ts, FE/tests/unit/content-010-relevel.test.ts, FE/tests/unit/toeic-path.test.tsx, FE/tests/unit/track-word-sets.test.tsx, FE/tests/unit/unit-words.test.tsx, FE/tests/unit/word-sets-ipa.test.ts, FE/tests/unit/word-sets-practice.test.ts, FE/tests/unit/word-sets.test.tsx, docs/migrations/0022-content-010-cefr-relevel.md, docs/migrations/0022-content-010-inverse.sql, harness/migration-manifest.json, harness/server-tests.mjs; sorted path/NUL/bytes/NUL SHA-256",
+          "cwd": "FE",
+          "command": "node scripts/relevel-word-topics.mjs; node scripts/build-word-sets.mjs; node scripts/apply-word-example-replacements.mjs; node scripts/build-unit-word-sets.mjs; node scripts/build-track-word-sets.mjs; node scripts/content-010-set-map.mjs --old ../tmp/english-refs/word-sets-before-content-010 (HEAD data); npm.cmd test (full); npm.cmd run lint; npm.cmd run typecheck; npx.cmd --no-install playwright test tests/e2e/word-sets.spec.ts tests/e2e/unit-words.spec.ts tests/e2e/unit-words-flip.spec.ts tests/e2e/vocab-012-word-set-learned.spec.ts tests/e2e/toeic-path.spec.ts tests/e2e/toeic-path-design.spec.ts tests/e2e/ui-014-word-set-review.spec.ts (production build, all projects); node scripts/content-audit.mjs --refs ../tmp/english-refs (run from D:)",
+          "summary": "PASS: levels A1 827, A2 793, B1 1,054, B2 591, C1 286, C2 215, TOEIC 1,250 (ordered by CEFR inside topics); 20 shared themes; examples kept (two shared sentences replaced); units 1-28 A1 423 / A2 213 / B1 82 with the 11 B2 words replaced; tracks keep their words with CEFR labels. Unit 686/686 incl. the new content-010 tests (data vs level table, set map, V24/inverse shape, browser remap, TOEIC path clearing); lint and typecheck clean; e2e 63 passed / 57 skipped by the specs' own project conditions after re-pointing the UI-014 capture spec to b1-home-food-2 (captures checked at 390 light and 1440 dark: CEFR badge fits next to the IPA). Audit: 0 word-level mismatches for CEFR-J-listed words; 12 low findings are unlisted words keeping their band."
+        },
+        {
+          "requirement_id": "CONTENT-010-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T07:54:53Z",
+          "revision": "9107f7c0a7a2a465bc0b73d71460b0a44180869e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "86dc1c87d803978632b0a6eaf14fbc2e6c48366230df4a09b7a56c05b8c86668",
+          "scope": "FE/db/migration/V24__content_010_relevel_learned_words.sql, FE/scripts/build-track-word-sets.mjs, FE/scripts/build-unit-word-sets.mjs, FE/scripts/build-word-sets.mjs, FE/scripts/content-010-set-map.mjs, FE/scripts/content-audit.mjs, FE/scripts/content-audit/collect.ts, FE/scripts/relevel-word-topics.mjs, FE/scripts/word-lists/README.md, FE/scripts/word-lists/example-replacements.txt, FE/scripts/word-lists/set-id-map.tsv, FE/scripts/word-lists/source/cefr-levels.tsv, FE/scripts/word-lists/topics/a1.txt, FE/scripts/word-lists/topics/a2.txt, FE/scripts/word-lists/topics/b1.txt, FE/scripts/word-lists/topics/b2.txt, FE/scripts/word-lists/topics/c1.txt, FE/scripts/word-lists/topics/c2.txt, FE/scripts/word-lists/unit-sets-1.txt, FE/scripts/word-lists/unit-sets-2.txt, FE/scripts/word-lists/unit-sets-3.txt, FE/scripts/word-lists/unit-sets-5.txt, FE/src/features/toeic-path/guide.ts, FE/src/features/toeic-path/schedule.ts, FE/src/features/toeic-path/use-toeic-path-store.ts, FE/src/features/unit-words/data.ts, FE/src/features/word-sets/data-types.ts, FE/src/features/word-sets/data/LICENSE.md, FE/src/features/word-sets/data/a1.json, FE/src/features/word-sets/data/a2.json, FE/src/features/word-sets/data/b1.json, FE/src/features/word-sets/data/b2.json, FE/src/features/word-sets/data/c1.json, FE/src/features/word-sets/data/c2.json, FE/src/features/word-sets/data/levels.json, FE/src/features/word-sets/data/set-moves.json, FE/src/features/word-sets/data/sets.json, FE/src/features/word-sets/data/toeic.json, FE/src/features/word-sets/data/tracks.json, FE/src/features/word-sets/data/units.json, FE/src/features/word-sets/relevel-remap.ts, FE/src/features/word-sets/use-word-set-store.ts, FE/src/features/word-sets/word-ipa.tsx, FE/src/features/word-sets/word-set-detail.tsx, FE/src/features/word-sets/word-sets.module.css, FE/src/features/word-sets/word-sets.tsx, FE/src/i18n/word-sets.ts, FE/tests/e2e/ui-014-word-set-review.spec.ts, FE/tests/server/owner-word-set-learned.test.ts, FE/tests/unit/content-010-relevel.test.ts, FE/tests/unit/toeic-path.test.tsx, FE/tests/unit/track-word-sets.test.tsx, FE/tests/unit/unit-words.test.tsx, FE/tests/unit/word-sets-ipa.test.ts, FE/tests/unit/word-sets-practice.test.ts, FE/tests/unit/word-sets.test.tsx, docs/migrations/0022-content-010-cefr-relevel.md, docs/migrations/0022-content-010-inverse.sql, harness/migration-manifest.json, harness/server-tests.mjs; sorted path/NUL/bytes/NUL SHA-256",
+          "cwd": ".",
+          "command": "node harness/verify.mjs --server-integration --allow-test-migrations (Docker Desktop started locally; owned disposable PostgreSQL 17 containers)",
+          "summary": "PASS: V24 upgrade from V23 moves learned words of two owners to the new set ids, leaves an unknown (set, word) pair untouched, the inverse script restores the old ids and a re-run of V24 moves them again; all earlier upgrade checks pass; server tests 191/191 incl. the new retired-id rejection test; logged-in browser flows pass."
+        },
+        {
+          "requirement_id": "CONTENT-010-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T07:54:53Z",
+          "revision": "9107f7c0a7a2a465bc0b73d71460b0a44180869e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "86dc1c87d803978632b0a6eaf14fbc2e6c48366230df4a09b7a56c05b8c86668",
+          "scope": "FE/db/migration/V24__content_010_relevel_learned_words.sql, FE/scripts/build-track-word-sets.mjs, FE/scripts/build-unit-word-sets.mjs, FE/scripts/build-word-sets.mjs, FE/scripts/content-010-set-map.mjs, FE/scripts/content-audit.mjs, FE/scripts/content-audit/collect.ts, FE/scripts/relevel-word-topics.mjs, FE/scripts/word-lists/README.md, FE/scripts/word-lists/example-replacements.txt, FE/scripts/word-lists/set-id-map.tsv, FE/scripts/word-lists/source/cefr-levels.tsv, FE/scripts/word-lists/topics/a1.txt, FE/scripts/word-lists/topics/a2.txt, FE/scripts/word-lists/topics/b1.txt, FE/scripts/word-lists/topics/b2.txt, FE/scripts/word-lists/topics/c1.txt, FE/scripts/word-lists/topics/c2.txt, FE/scripts/word-lists/unit-sets-1.txt, FE/scripts/word-lists/unit-sets-2.txt, FE/scripts/word-lists/unit-sets-3.txt, FE/scripts/word-lists/unit-sets-5.txt, FE/src/features/toeic-path/guide.ts, FE/src/features/toeic-path/schedule.ts, FE/src/features/toeic-path/use-toeic-path-store.ts, FE/src/features/unit-words/data.ts, FE/src/features/word-sets/data-types.ts, FE/src/features/word-sets/data/LICENSE.md, FE/src/features/word-sets/data/a1.json, FE/src/features/word-sets/data/a2.json, FE/src/features/word-sets/data/b1.json, FE/src/features/word-sets/data/b2.json, FE/src/features/word-sets/data/c1.json, FE/src/features/word-sets/data/c2.json, FE/src/features/word-sets/data/levels.json, FE/src/features/word-sets/data/set-moves.json, FE/src/features/word-sets/data/sets.json, FE/src/features/word-sets/data/toeic.json, FE/src/features/word-sets/data/tracks.json, FE/src/features/word-sets/data/units.json, FE/src/features/word-sets/relevel-remap.ts, FE/src/features/word-sets/use-word-set-store.ts, FE/src/features/word-sets/word-ipa.tsx, FE/src/features/word-sets/word-set-detail.tsx, FE/src/features/word-sets/word-sets.module.css, FE/src/features/word-sets/word-sets.tsx, FE/src/i18n/word-sets.ts, FE/tests/e2e/ui-014-word-set-review.spec.ts, FE/tests/server/owner-word-set-learned.test.ts, FE/tests/unit/content-010-relevel.test.ts, FE/tests/unit/toeic-path.test.tsx, FE/tests/unit/track-word-sets.test.tsx, FE/tests/unit/unit-words.test.tsx, FE/tests/unit/word-sets-ipa.test.ts, FE/tests/unit/word-sets-practice.test.ts, FE/tests/unit/word-sets.test.tsx, docs/migrations/0022-content-010-cefr-relevel.md, docs/migrations/0022-content-010-inverse.sql, harness/migration-manifest.json, harness/server-tests.mjs; sorted path/NUL/bytes/NUL SHA-256",
+          "cwd": ".",
+          "procedure": "Focused security review by the assistant of V24, the inverse script, the unchanged learned-words handler and the browser remap, recorded in docs/migrations/0022-content-010-cefr-relevel.md (section Security review).",
+          "summary": "PASS, no findings: generated literals only, owner isolation unchanged, retired ids rejected, no destructive statements, browser data limited to this origin; rollout note: V24 ships with the new build."
+        },
+        {
+          "requirement_id": "CONTENT-010-V4",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T07:56:48Z",
+          "revision": "9107f7c0a7a2a465bc0b73d71460b0a44180869e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "86dc1c87d803978632b0a6eaf14fbc2e6c48366230df4a09b7a56c05b8c86668",
+          "cwd": ".",
+          "scope": "harness/content-audit/content-010-review.md (level sizes, sample of moved words per move, 11 replaced unit words, 2 new examples, copy); same files as V1",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-05 the user approved V4 in one message (\"Duyệt V4, làm tiếp CONTENT-011\") after the review list was presented.",
+          "summary": "PASS approved by the project owner; issues reported 0. Note: approval was given as a whole, not as a per-word walkthrough. V24 has not been applied to any non-disposable database; that rollout needs separate approval."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "CONTENT-011",
+      "name": "Reading lesson corrections from the content audit",
+      "description": "User-requested 2026-12-05 (\"làm tiếp CONTENT-011\"), batch 3 of harness/content-audit/assessment.md. Mode: STANDARD (static lesson content; the lesson documents also live in the database, so the import is a separate, authorized step). Re-checking the audit findings in context showed that the weekday/date and collocation hits are false positives (no year is stated; 'returned in the drop box' and 'What is NOT mentioned about…' are correct); the assessment is corrected. Real fixes: the A2 reading repair-cafe uses CEFR-J B1/B2 words outside its glossed vocabulary; the A1 notice exam-notice-pizza uses 'deliver' (B1); the A1 T/F/NG set exam-tfng-recycling depends on 'bin'/'rubbish' (B1) and is relabelled A2; three IELTS explanations only repeat the English quote in Vietnamese/Spanish.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "CONTENT-010"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-011-AC1",
+          "description": "repair-cafe reaches at least 95% A2 coverage outside its glossed words, with its sentence translations, word examples, questions and VI/ES explanations updated consistently; exam-notice-pizza uses A1 words for delivery; exam-tfng-recycling is labelled A2; question ids and correct answers keep their meaning."
+        },
+        {
+          "id": "CONTENT-011-AC2",
+          "description": "The three IELTS explanations give a Vietnamese and Spanish explanation, not only the English quote."
+        },
+        {
+          "id": "CONTENT-011-AC3",
+          "description": "The audit no longer counts Part 5/6 clue metalanguage as passage vocabulary; the assessment records which batch-3 findings were false positives."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-011-V1",
+          "description": "import-lessons --check (offline), the reading content/unit tests, lint, typecheck, affected reading e2e, content audit re-run.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-011-AC1",
+            "CONTENT-011-AC2",
+            "CONTENT-011-AC3"
+          ]
+        },
+        {
+          "id": "CONTENT-011-V2",
+          "description": "User review of the changed sentences, questions and translations.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "CONTENT-011-AC1",
+            "CONTENT-011-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "CONTENT-011-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T08:04:10Z",
+          "revision": "9107f7c0a7a2a465bc0b73d71460b0a44180869e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "61ee4b453cb5e0d8791ea75565608c98cab6060917ab86ea1cda92e1bdca01fe",
+          "cwd": "FE",
+          "scope": "FE/scripts/content-audit.mjs, FE/scripts/content-audit/text-reviewed.tsv, FE/src/features/reading/exam-reading-texts.ts, FE/src/features/reading/example-translations.ts, FE/src/features/reading/extra-lessons.ts, FE/src/features/reading/ielts-lessons.ts, FE/src/features/reading/sentence-translations.ts, harness/content-audit/assessment.md, harness/content-audit/content-011-changes.md, harness/content-audit/findings.json, harness/content-audit/report.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "node scripts/import-lessons.mjs --check; npm.cmd test -- (14 reading/lesson/TOEIC-path/test files); npm.cmd run lint; npm.cmd run typecheck; npx.cmd --no-install playwright test tests/e2e/reading-exam-starter.spec.ts tests/e2e/reading-mobile-access.spec.ts tests/e2e/reading-toeic.spec.ts tests/e2e/reading-tooltips.spec.ts tests/e2e/reading-words.spec.ts tests/e2e/reading.spec.ts; node scripts/content-audit.mjs --refs ../tmp/english-refs (run from D:)",
+          "summary": "PASS: import check 143 documents valid; unit 78/78; lint and typecheck clean; reading e2e 81 passed / 9 skipped by the specs' own conditions. Audit: lesson areas have 0 high/medium grammar or translation findings (12 hits reviewed as correct English in text-reviewed.tsv) and one medium text-level finding (exam-tfng-recycling at A2, 89.7%, repeated topic word bin), documented. Not imported into any database."
+        },
+        {
+          "requirement_id": "CONTENT-011-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T09:49:07Z",
+          "revision": "9107f7c0a7a2a465bc0b73d71460b0a44180869e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "61ee4b453cb5e0d8791ea75565608c98cab6060917ab86ea1cda92e1bdca01fe",
+          "cwd": ".",
+          "scope": "harness/content-audit/content-011-changes.md (changed sentences, questions, options and VI/ES translations); same files as V1, unchanged since V1 (same fingerprint)",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-05 the user approved V2 in one message (\"Duyệt V2, làm tiếp CONTENT-012\") after the change list was presented.",
+          "summary": "PASS approved by the project owner; issues reported 0. Note: approval was given as a whole, not line by line. The changed lesson documents are not imported into any database; import-lessons --apply needs separate approval."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "CONTENT-012",
+      "name": "Grammar explanation wording from the content audit",
+      "description": "User-requested 2026-12-05 (\"Duyệt V2, làm tiếp CONTENT-012\"), batch 4 of harness/content-audit/assessment.md. Mode: STANDARD (static grammar content in FE/src/features/grammar and the TOEIC path grammar guide; no database, no migration). English explanations that quote word forms read as broken English (\"We takes are.\", \"No to after can.\", \"Decided plan: am going to.\"); they are reworded, with the quoted forms in **bold** (the Emphasis/RuleText renderers already show **…** as bold in every locale). Vietnamese/Spanish explanations that only repeat the English answer get a short explanation. The two Core Inventory level differences are documented editorial decisions in harness/grammar-core-inventory-check.md and stay. Prompts, options and answer keys do not change.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "CONTENT-011"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-012-AC1",
+          "description": "Every English grammar explanation, error note and rule that quotes a form reads as correct English: forms are marked with ** (bold in the app) or put in quotes where the text is shown without the Emphasis renderer (TOEIC path guide); fragment rules such as \"No to after can.\" and \"verb-ing\" are rewritten; prompts, options, accepted answers and answer indexes are unchanged."
+        },
+        {
+          "id": "CONTENT-012-AC2",
+          "description": "Vietnamese and Spanish drill explanations and titles that only repeat English (other than short arrow formulas) explain the answer in Vietnamese/Spanish."
+        },
+        {
+          "id": "CONTENT-012-AC3",
+          "description": "The audit treats **…** as quoted forms and short arrow formulas as formulas; the grammar area has no high/medium grammar, spelling or translation findings left unreviewed, and the reviewed false positives (Core Inventory wording, British spellings, place names) are recorded."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-012-V1",
+          "description": "Grammar content/UI unit tests, content-audit tests, lint, typecheck, affected grammar and TOEIC path e2e, content audit re-run.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-012-AC1",
+            "CONTENT-012-AC2",
+            "CONTENT-012-AC3"
+          ]
+        },
+        {
+          "id": "CONTENT-012-V2",
+          "description": "User review of the changed explanations, notes, rules and VI/ES text (harness/content-audit/content-012-changes.md).",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "CONTENT-012-AC1",
+            "CONTENT-012-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "CONTENT-012-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T09:58:38Z",
+          "revision": "9107f7c0a7a2a465bc0b73d71460b0a44180869e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "e6f87a87dd6c5f1638a32ff9f3c6c0daf298428ac207f0bd93efded4e589581d",
+          "cwd": "FE",
+          "scope": "FE/scripts/content-audit/lib.mjs, FE/scripts/content-audit/text-reviewed.tsv, FE/tests/unit/content-audit.test.ts, FE/src/features/grammar/points-{a1,a2,b1a,b1b,b2a,b2b}.ts, FE/src/features/toeic-path/guide.ts, harness/content-audit/{assessment.md,content-012-changes.md,findings.json,report.md}; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm.cmd test -- tests/unit/content-audit.test.ts tests/unit/grammar-content.test.ts tests/unit/grammar-phase2-content.test.ts tests/unit/grammar-ui.test.tsx tests/unit/emphasis.test.tsx tests/unit/rule-lines.test.ts tests/unit/test-banks.test.ts tests/unit/tests-ui.test.tsx tests/unit/toeic-path.test.tsx tests/unit/test-logic.test.ts; npm.cmd run lint; npm.cmd run typecheck; npx.cmd --no-install playwright test tests/e2e/grammar.spec.ts tests/e2e/tests-checkpoints.spec.ts tests/e2e/toeic-path.spec.ts tests/e2e/toeic-path-design.spec.ts tests/e2e/course-selection.spec.ts; node scripts/content-audit.mjs --refs ../tmp/english-refs (run from D:, LanguageTool 6.6 on localhost:8081); runnerImport check that every **…** pair in rules, notes and explanations survives ruleLines splitting",
+          "summary": "PASS: unit 72/72 (10 files); lint and typecheck clean; e2e 71 passed / 46 skipped by the specs' own viewport conditions; 0 unpaired ** markers (56 rule texts use bold). Audit: grammar and TOEIC-guide areas have 0 high/medium findings (13 reviewed false positives added to text-reviewed.tsv: 'a past time', the answer option 'am going to', Core Inventory wording, Hoi An, là) and 0 grammar translation findings (was 60 low). 126 changed lines, prompts/options/answers unchanged."
+        },
+        {
+          "requirement_id": "CONTENT-012-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T10:01:22Z",
+          "revision": "9107f7c0a7a2a465bc0b73d71460b0a44180869e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ebe325d95bf074714d751ff38b4726af29c07d3fa01fcc5a7176ef46a5334516",
+          "cwd": ".",
+          "scope": "harness/content-audit/content-012-changes.md (98 English explanations/notes, 12 three-language explanations, 11 rules, 4 titles, 1 TOEIC guide line); same files as V1 plus the CONTENT-012-V2 note in FE/src/features/grammar/model.ts",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-05 the user approved V2 in one message (\"Duyệt V2, làm tiếp CONTENT-013\") after the change list was presented. The drills kept their reviewed status during the review (no reply to the draft question, so the default stayed); the approval is now noted in grammarReview and grammarReviewB1B2.",
+          "summary": "PASS approved by the project owner; issues reported 0. Note: approval was given as a whole, not line by line."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "CONTENT-013",
+      "name": "TOEIC path guide localization and TOEIC Speaking preparation times",
+      "description": "User-requested 2026-12-05 (\"Duyệt V2, làm tiếp CONTENT-013\"), batch 5 of harness/content-audit/assessment.md. Mode: STANDARD (static content in FE/src/features/toeic-path and FE/src/features/course/exam-formats.ts; no database). The TOEIC path guide (grammar by week, Part strategy tips, stage guides, stage titles, Part names, writing-lesson titles) had Vietnamese and English only and Spanish learners saw English; Spanish is added and the Spanish interface uses it (Japanese keeps English). Listening/reading/speaking lesson titles are English by design (the lesson itself is English and the row is marked lang=en), so they become plain English strings instead of Vietnamese copies of the English. TOEIC Speaking questions 5–10 get the official 3 s preparation (ETS S&W examinee handbook). Per the user's earlier decision, Spanish text is flagged for a human reviewer.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "CONTENT-012"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-013-AC1",
+          "description": "Every TOEIC path guide text has Spanish; the path page and the home card show Spanish when the interface is Spanish and English when it is Japanese; Vietnamese and English text is unchanged except the 'Be going to' Vietnamese title."
+        },
+        {
+          "id": "CONTENT-013-AC2",
+          "description": "Lesson titles of English-content lessons are single English strings rendered with lang=en in every locale; writing-lesson titles stay localized (vi/en/es); no lesson id is lost."
+        },
+        {
+          "id": "CONTENT-013-AC3",
+          "description": "toeicSpeakingQuestions 5–10 have prepSeconds 3, matching the ETS handbook; the course validator enforces it and no existing item breaks; the audit reports 0 exam-format and 0 TOEIC-guide translation findings."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-013-V1",
+          "description": "TOEIC path unit tests (Spanish and Japanese locale rendering, completeness of es), course validator tests, lint, typecheck, affected TOEIC path e2e, content audit re-run.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-013-AC1",
+            "CONTENT-013-AC2",
+            "CONTENT-013-AC3"
+          ]
+        },
+        {
+          "id": "CONTENT-013-V2",
+          "description": "User review of the Vietnamese title change, the lesson-title decision, the timing change and the Spanish list (Spanish flagged for a Spanish-speaking reviewer).",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "CONTENT-013-AC1",
+            "CONTENT-013-AC2",
+            "CONTENT-013-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "CONTENT-013-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T10:08:56Z",
+          "revision": "9107f7c0a7a2a465bc0b73d71460b0a44180869e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "00c2dfdf7a32d56977abfcf83e9140f286e9fea0a52f7d1d6e190dbcd0ae1c25",
+          "cwd": "FE",
+          "scope": "FE/src/features/toeic-path/{guide.ts,schedule.ts,task-label.ts,toeic-path.tsx,toeic-path-card.tsx}, FE/src/features/course/{exam-formats.ts,validate.ts}, FE/tests/unit/{toeic-path.test.tsx,course-validator.test.ts}, harness/content-audit/{assessment.md,content-013-changes.md,findings.json,report.md}; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm.cmd test -- tests/unit/toeic-path.test.tsx tests/unit/course-validator.test.ts tests/unit/english-home.test.tsx tests/unit/guest-learning.test.tsx tests/unit/ui-011.test.tsx tests/unit/content-audit.test.ts tests/unit/exam-speaking-content.test.ts tests/unit/exam-speaking.test.tsx tests/unit/grammar-content.test.ts tests/unit/grammar-phase2-content.test.ts; npm.cmd run lint; npm.cmd run typecheck; npx.cmd --no-install playwright test tests/e2e/toeic-path.spec.ts tests/e2e/toeic-path-design.spec.ts tests/e2e/speaking-exam.spec.ts tests/e2e/home-composition.spec.ts; npx.cmd --no-install playwright test tests/e2e/perf-001-route-js.spec.ts; node scripts/content-audit.mjs --refs ../tmp/english-refs (run from D:); LanguageTool 6.6 language=es over the 197 Spanish texts",
+          "summary": "PASS: unit 109/109 (10 files, incl. new es/ja rendering, es completeness and Q5 timing tests); lint and typecheck clean; e2e 55 passed / 23 skipped by the specs' own conditions; route JS budget spec passed. Audit: exam-formats 0 findings (was 6), toeic-guide translation 0 (was 35), VI/ES coverage 178/178 localized objects (21 English-lesson titles are now plain strings). LanguageTool es: every hit was a quoted English word or a false positive ('Primer condicional'); one line reworded ('haz un dictado') after the audit run; the audit does not check Spanish text, so its result is unaffected. Spanish is flagged for a Spanish-speaking reviewer."
+        },
+        {
+          "requirement_id": "CONTENT-013-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T10:28:23Z",
+          "revision": "9107f7c0a7a2a465bc0b73d71460b0a44180869e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "00c2dfdf7a32d56977abfcf83e9140f286e9fea0a52f7d1d6e190dbcd0ae1c25",
+          "cwd": ".",
+          "scope": "harness/content-audit/content-013-changes.md (TOEIC Speaking Q5–10 timing, English-lesson titles, the Vietnamese week-11 title, the Spanish list); same files as V1, unchanged since V1",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-05 the user approved V2 in one message (\"Duyệt V2, làm tiếp danh sách review VI/ES\") after the change list was presented.",
+          "summary": "PASS approved by the project owner; issues reported 0. The approval covers the four listed changes; the Spanish text stays flagged for a Spanish-speaking reviewer (CONTENT-014 review list)."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "CONTENT-014",
+      "name": "VI/ES translation review list for the content-audit batches",
+      "description": "User-requested 2026-12-05 (\"làm tiếp danh sách review VI/ES\"), batch 6 of harness/content-audit/assessment.md (review only). Per the user's decision to flag Vietnamese/Spanish for human review, every Vietnamese or Spanish string that CONTENT-009…013 added or changed is listed for native-speaker reviewers, with the English source, where it appears, and a verdict column. Mode: FAST/STANDARD (documents and a generator script; no app code, no database). Corrections the reviewers return are a later, separate change.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "CONTENT-013"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-014-AC1",
+          "description": "The list is generated from the content itself (HEAD 9107f7c, before CONTENT-008, versus the working tree), so it includes every added or changed Vietnamese/Spanish string in lessons, grammar, the TOEIC guide, unit/word-set data and the word-set UI copy, and nothing unchanged; each row has a stable id, the English source and its location."
+        },
+        {
+          "id": "CONTENT-014-AC2",
+          "description": "Reviewers get separate Vietnamese and Spanish files they can fill in (verdict OK/FIX, corrected text, note) plus short instructions with the review criteria (meaning, register, level-appropriate wording, English target items left in English)."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-014-V1",
+          "description": "Generator run: counts per batch and area match the batch change lists; spot checks that known changes (repair-cafe, the 12 grammar explanations, the 197 Spanish guide texts) are present and unchanged strings are absent; harness verify.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-014-AC1",
+            "CONTENT-014-AC2"
+          ]
+        },
+        {
+          "id": "CONTENT-014-V2",
+          "description": "The user accepts the review list as the hand-off to the reviewers.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "CONTENT-014-AC1",
+            "CONTENT-014-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "CONTENT-014-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T10:31:51Z",
+          "revision": "9107f7c0a7a2a465bc0b73d71460b0a44180869e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a0c2adbf49fedceb4a14b2a41884a956a1c3785e04147ca1b4e4abf3601cc53c",
+          "cwd": "FE",
+          "scope": "FE/scripts/content-audit/{collect-translations.ts,translation-review.mjs}, harness/content-audit/assessment.md, harness/content-audit/translation-review/{README.md,vi.csv,es.csv,summary.json}; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "git archive HEAD FE/src FE/tests/server-only.ts FE/tsconfig.json FE/package.json (extracted to a scratch folder, node_modules junction); node scripts/content-audit/translation-review.mjs --base <scratch>/FE --out ../harness/content-audit/translation-review; CSV shape/id/known-row checks with node; npm.cmd run lint; npm.cmd run typecheck; node harness/verify.mjs",
+          "summary": "PASS: 11,690 base vs 11,672 current translation entries compared; vi 203 rows, es 357 rows, 12 columns each, unique ids, no empty translation. Counts match the batch change lists: word-set examples 6 (4 CONTENT-009 + 2 CONTENT-010), definitions with kept Vietnamese 34, replaced unit words 11, reading lesson rows incl. repair-cafe sentences, pizza and IELTS explanations, grammar 15 vi / 17 es rewritten plus 106 English-reworded, TOEIC guide 197 Spanish added and 5 Vietnamese changed. Known unchanged translations are absent. Lint and typecheck clean. First run found the word-data comparison reading the current JSON for both trees (collect.ts reads from the working directory) and missed aligned sentence translations; both fixed before this run."
+        },
+        {
+          "requirement_id": "CONTENT-014-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T10:47:03Z",
+          "revision": "9107f7c0a7a2a465bc0b73d71460b0a44180869e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a0c2adbf49fedceb4a14b2a41884a956a1c3785e04147ca1b4e4abf3601cc53c",
+          "cwd": ".",
+          "scope": "harness/content-audit/translation-review/ (README, vi.csv 203 rows, es.csv 357 rows); same files as V1, unchanged",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-05 the user approved V2 (\"Duyệt V2…\") and asked whether old lessons had been deleted. A before/after count (HEAD 9107f7c vs working tree) showed none were: 143 lesson documents with the same keys, 50 grammar points and 448 drills, 5,016 word-set words, 28 units with 718 words.",
+          "summary": "PASS: the user accepts the list as the hand-off to native-speaker reviewers; issues reported 0. Applying the reviewers' corrections is a later change."
         }
       ],
       "blocked_reason": null,

@@ -24,14 +24,14 @@ print | verb | imprimir | Can you print this page for me?
 copy | noun | copia | Keep a copy of your passport.
 post | verb | publicar | She posted a photo of her dog.
 access | noun | acceso | We have internet access in every room.
-user | noun | usuario | The app has two million users.
+printer | noun | impresora | The printer in our office is not working.
 record | verb | grabar | I recorded the lesson on my phone.
 talk | verb | hablar | We talked for an hour.
 
 ## 21 | A2 | Work and rules | Công việc và quy định | El trabajo y las normas
 company | noun | empresa | She works for a big company.
 business | noun | negocio | My uncle has a small business.
-employee | noun | empleado | The company has fifty employees.
+boss | noun | jefe | My boss gave me a day off.
 department | noun | departamento | He works in the sales department.
 director | noun | director | The director will visit our office.
 leader | noun | líder | She is a good team leader.
@@ -55,7 +55,7 @@ manage | verb | gestionar, dirigir | She manages a team of ten people.
 organize | verb | organizar | Who will organize the meeting?
 document | noun | documento | Please sign this document.
 application | noun | solicitud | I sent my job application yesterday.
-conference | noun | conferencia | The conference is in Da Nang this year.
+schedule | noun | horario | Can you send me the meeting schedule?
 
 ## 22 | A2 | Problems and advice | Vấn đề và lời khuyên | Problemas y consejos
 problem | noun | problema | We have a small problem with the car.

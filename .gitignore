@@ -29,3 +29,5 @@ tmp/pdfs
 # Next.js generated declarations
 FE/next-env.d.ts
 /estudyme-research
+# Downloaded reference data for the English content audit (licenses vary; not committed)
+tmp/english-refs

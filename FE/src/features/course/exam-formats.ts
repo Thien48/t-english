@@ -17,19 +17,22 @@ export const toeicListeningReadingParts = {
 
 export const toeicSectionMinutes = { listening: 45, reading: 75 } as const;
 
-type Timed = { prepSeconds: number | null; responseSeconds: number };
-/** TOEIC Speaking questions 1–11 (ETS "About the TOEIC Speaking and Writing tests"). Prep for 5–10 is not verified yet. */
+type Timed = { prepSeconds: number; responseSeconds: number };
+/**
+ * TOEIC Speaking questions 1–11 (ETS "About the TOEIC Speaking and Writing tests" and the S&W examinee handbook).
+ * Questions 5–10 give 3 seconds to prepare each answer; 8–10 also give 45 seconds to read the information first (CONTENT-013).
+ */
 export const toeicSpeakingQuestions: Record<number, Timed & { task: string }> = {
   1: { task: "read-aloud", prepSeconds: 45, responseSeconds: 45 },
   2: { task: "read-aloud", prepSeconds: 45, responseSeconds: 45 },
   3: { task: "describe-picture", prepSeconds: 45, responseSeconds: 30 },
   4: { task: "describe-picture", prepSeconds: 45, responseSeconds: 30 },
-  5: { task: "respond-questions", prepSeconds: null, responseSeconds: 15 },
-  6: { task: "respond-questions", prepSeconds: null, responseSeconds: 15 },
-  7: { task: "respond-questions", prepSeconds: null, responseSeconds: 30 },
-  8: { task: "respond-using-information", prepSeconds: null, responseSeconds: 15 },
-  9: { task: "respond-using-information", prepSeconds: null, responseSeconds: 15 },
-  10: { task: "respond-using-information", prepSeconds: null, responseSeconds: 30 },
+  5: { task: "respond-questions", prepSeconds: 3, responseSeconds: 15 },
+  6: { task: "respond-questions", prepSeconds: 3, responseSeconds: 15 },
+  7: { task: "respond-questions", prepSeconds: 3, responseSeconds: 30 },
+  8: { task: "respond-using-information", prepSeconds: 3, responseSeconds: 15 },
+  9: { task: "respond-using-information", prepSeconds: 3, responseSeconds: 15 },
+  10: { task: "respond-using-information", prepSeconds: 3, responseSeconds: 30 },
   11: { task: "express-opinion", prepSeconds: 45, responseSeconds: 60 },
 };
 

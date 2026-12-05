@@ -91,5 +91,6 @@
 
 /* IPA (British) next to each word */
 .ipa { display: inline-flex; align-items: baseline; gap: 4px; color: var(--muted); font-family: "Segoe UI", "Noto Sans", "Lucida Sans Unicode", "Arial Unicode MS", Arial, sans-serif; font-size: max(15px, calc(15px + var(--font-size-offset, 0px))); letter-spacing: .01em; }
+.cefr { display: inline-flex; align-items: center; margin-left: 6px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: max(14px, calc(14px + var(--font-size-offset, 0px))); font-weight: 600; line-height: 1.5; cursor: help; }
 .ipaAi { padding: 0 5px; border: 1px solid var(--line); border-radius: 999px; font-size: max(12px, calc(12px + var(--font-size-offset, 0px))); font-weight: 600; text-decoration: none; cursor: help; }
 .termIpa { margin: -6px 0 0; }

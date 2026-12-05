@@ -36,12 +36,12 @@ export const sentenceTranslations: Record<string, SentenceTranslations> = {
   },
   "repair-cafe": {
     vi: [
-      ["Khi chiếc đèn bàn của Elena hỏng, cô định mua một chiếc khác.", "Rồi một người hàng xóm kể cho cô về một buổi sửa đồ ở trung tâm cộng đồng.", "Các tình nguyện viên gặp nhau ở đó mỗi tháng một lần để giúp mọi người sửa đồ gia dụng nhỏ.", "Elena quyết định mang chiếc đèn đến."],
-      ["Một tình nguyện viên kiểm tra dây điện và tìm thấy một chỗ nối bị lỏng.", "Việc sửa chỉ mất mười lăm phút.", "Trong lúc chờ, Elena xem một người vá chiếc áo khoác bị rách.", "Khách không phải trả tiền công cho tình nguyện viên, dù họ có thể để lại một khoản quyên góp để mua dụng cụ mới.", "Elena về nhà với chiếc đèn đã chạy lại và dự định tự học vài cách sửa đồ cơ bản."],
+      ["Khi chiếc đèn bàn của Elena hỏng, cô định mua một chiếc khác.", "Rồi một người hàng xóm kể cho cô về một buổi sửa đồ ở thư viện gần nhà.", "Các tình nguyện viên gặp nhau ở đó mỗi tháng một lần để giúp mọi người sửa những đồ nhỏ trong nhà.", "Elena quyết định mang chiếc đèn đến."],
+      ["Một tình nguyện viên kiểm tra chiếc đèn và tìm thấy một chỗ nối bị lỏng.", "Việc sửa chỉ mất mười lăm phút.", "Trong lúc chờ, Elena xem một người sửa chiếc áo khoác bị rách.", "Khách không phải trả tiền công cho tình nguyện viên, dù họ có thể để lại một khoản quyên góp để mua dụng cụ mới.", "Elena về nhà với chiếc đèn đã chạy lại và dự định tự học vài cách sửa đồ cơ bản."],
     ],
     es: [
-      ["Cuando la lámpara de escritorio de Elena dejó de funcionar, pensó en comprar otra.", "Entonces una vecina le habló de un taller de reparación en el centro comunitario.", "Allí se reunían voluntarios una vez al mes para ayudar a arreglar pequeños objetos de casa.", "Elena decidió llevar su lámpara."],
-      ["Un voluntario revisó el cable y encontró una conexión suelta.", "La reparación duró solo quince minutos.", "Mientras esperaba, Elena vio a alguien remendar una chaqueta rota.", "Los visitantes no pagaban el tiempo de los voluntarios, aunque podían dejar una donación para herramientas nuevas.", "Elena volvió a casa con la lámpara funcionando y la idea de aprender algunas reparaciones básicas por sí misma."],
+      ["Cuando la lámpara de escritorio de Elena dejó de funcionar, pensó en comprar otra.", "Entonces una vecina le habló de un taller de reparación en la biblioteca del barrio.", "Allí se reunían voluntarios una vez al mes para ayudar a arreglar cosas pequeñas de casa.", "Elena decidió llevar su lámpara."],
+      ["Un voluntario revisó la lámpara y encontró una conexión suelta.", "La reparación duró solo quince minutos.", "Mientras esperaba, Elena vio a alguien arreglar una chaqueta rota.", "Los visitantes no pagaban el tiempo de los voluntarios, aunque podían dejar una donación para herramientas nuevas.", "Elena volvió a casa con la lámpara funcionando y la idea de aprender algunas reparaciones básicas por sí misma."],
     ],
   },
   "garden-experiment": {

@@ -227,12 +227,12 @@ export const noticeSets: readonly PassageSet[] = [
     tf("until", "Staff must use the meeting-room printer until Monday.", "False", "until Wednesday"),
   ]),
   passage("exam-notice-pizza", "notice", "A1", "Sign: Mario's Pizza", "advertisement", ["Mario's Pizza"], [
-    "Mario's Pizza is open from noon to midnight on weekends. On weekdays we close at ten. We deliver for free if your order is over twenty dollars.",
+    "Mario's Pizza is open from noon to midnight on weekends. On weekdays we close at ten. We bring your pizza to your home for free if your order is over twenty dollars.",
   ], [
     tf("weekend", "The shop is open until midnight on weekends.", "True", "open from noon to midnight on weekends"),
     tf("weekday", "The shop closes at ten on weekdays.", "True", "On weekdays we close at ten."),
-    tf("always", "Delivery is always free.", "False", "We deliver for free if your order is over twenty dollars."),
-    tf("small", "Orders under twenty dollars get free delivery.", "False", "if your order is over twenty dollars"),
+    tf("always", "The shop always brings pizza to your home for free.", "False", "We bring your pizza to your home for free if your order is over twenty dollars."),
+    tf("small", "Orders under twenty dollars come to your home for free.", "False", "if your order is over twenty dollars"),
   ]),
   passage("exam-notice-water-off", "notice", "A2", "Message: the water will be off", "message", ["Message to neighbors"], [
     "Hi everyone, the water will be off tomorrow from nine to twelve because workers are fixing a pipe. Please fill a bottle or two the night before. Sorry for the trouble!",
@@ -299,7 +299,8 @@ export const tfngSets: readonly PassageSet[] = [
     tfng("near", "Ravi lives near the hotel.", "Not Given", null),
     tfng("restaurant", "Ravi wants a different job this year.", "True", "wants to work at a restaurant instead"),
   ]),
-  passage("exam-tfng-recycling", "tfng", "A1", "True / False / Not Given: recycling in our town", "notice", ["Recycling in our town"], [
+  // CONTENT-011: A2, not A1: the notice needs "bin" and "rubbish" (CEFR-J B1).
+  passage("exam-tfng-recycling", "tfng", "A2", "True / False / Not Given: recycling in our town", "notice", ["Recycling in our town"], [
     "Our town has three recycling bins on every street. The green bin is for glass, the blue bin is for paper and the yellow bin is for plastic. Rubbish trucks come on Mondays and Thursdays. People who do not recycle must pay a small fine.",
   ], [
     tfng("paper", "Paper goes in the blue bin.", "True", "the blue bin is for paper"),

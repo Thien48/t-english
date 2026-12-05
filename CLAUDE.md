@@ -69,6 +69,13 @@ Verification ladder: single test file while editing → lint + affected unit/e2e
 
 Apply `.agents/skills/tenglish-ui-rules/SKILL.md` (plus `responsive-ui-ux` for phone/tablet/desktop layout and the viewport test matrix, `web-design-guidelines`, `design-taste-frontend`, `vercel-react-best-practices` under `.agents/skills/`). Project-specific constraints include: 44×44px touch targets, ≥14px secondary text, ≥4.5:1 contrast in both themes, feedback that does not rely on color alone, and starting layouts at 375px before checking tablet/desktop and the L text size. Preserve keyboard/focus, reduced motion, light/dark, EN/VI/ES, and loading/error/empty states.
 
+## Learning-domain skills
+
+Knowledge skills in `.agents/skills/` (also linked from `.claude/skills/`) for pedagogy and content decisions. Load the ones a change touches; they add domain judgment and never grant feature authorization:
+- `english-language-teaching`, `cefr-curriculum-design`, `english-grammar`, `vocabulary-acquisition`, `phonetics-ipa` — lesson, level, grammar, word and pronunciation design.
+- `learning-science`, `adaptive-learning`, `language-assessment` — review scheduling, personalization, scoring and tests.
+- `educational-ux` (with `tenglish-ui-rules`), `educational-content-generation`, `ielts-toeic-preparation` (exam tracks only), `ai-tutor-design` (any LLM feature; also needs `security-review`).
+
 ## Harness workflow skills
 
 `.agents/skills/` also contains `implement-feature`, `verify-feature`, `security-review`, and `session-handoff`, which are the named procedures referenced in `AGENTS.md`. Material sessions end by updating `harness/PROGRESS.md` (log) and `harness/session-handoff.md` (current restart point). Evidence records need the real `git rev-parse HEAD`, a timestamp, the command, and, when the tree is dirty, a diff fingerprint; never fabricate passing results.

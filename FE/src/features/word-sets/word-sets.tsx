@@ -13,7 +13,6 @@ import { WordSetDetail } from './word-set-detail';
 import { WordSetPractice } from './word-set-practice';
 import styles from './word-sets.module.css';
 
-const sourceName = { ngsl: 'NGSL 1.2', nawl: 'NAWL 1.2', tsl: 'TSL 1.2' } as const;
 type Loaded = { id: LevelId; level: Level | null; failed: boolean };
 
 export function WordSets() {
@@ -95,7 +94,7 @@ export function WordSets() {
         <strong>{t.levelNames[item.id]}</strong><span>{t.words(item.words)}</span>
       </button>)}
     </div>
-    <p className={styles.muted}>{t.summary(summary.words, summary.topics, summary.sets)} · {t.levelBasis(sourceName[summary.list], summary.from, summary.to)}</p>
+    <p className={styles.muted}>{t.summary(summary.words, summary.topics, summary.sets)} · {t.levelBasis(summary.list)}</p>
     <details className={styles.how}>
       <summary>{t.howTitle}</summary>
       <ol>{t.how.map(step => <li key={step}>{step}</li>)}</ol>

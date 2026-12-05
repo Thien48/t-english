@@ -48,7 +48,7 @@ it('lists levels and topic sets, then opens a set with both practice modes above
   await user.click(screen.getByRole('button', { name: 'Xem tất cả' }));
   expect(screen.getAllByRole('button', { name: /^Nghe / })).toHaveLength(firstSet.words.length);
   await user.click(screen.getByRole('button', { name: 'Quay lại danh sách' }));
-  expect(screen.getByRole('button', { name: /^A1\s*500 từ$/ })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('button', { name: /^A1\s*827 từ$/ })).toHaveAttribute('aria-pressed', 'true');
   expect(document.activeElement).toBe(document.querySelector(`[data-word-set="${firstSet.id}"]`));
   expect(screen.getByText(/CC BY-SA 4.0/, { selector: 'p' })).toBeVisible();
 });
@@ -148,12 +148,14 @@ function stubLearnedApi(options: { failLoad?: boolean; failSave?: boolean } = {}
   const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'content-type': status >= 400 ? 'application/problem+json' : 'application/json' } });
   const words = new Set<string>([firstSet.words[1].word]);
   const puts: unknown[] = [];
+  // Another set of the first set's topic, if the topic has one (CONTENT-010 regrouped the sets).
+  const sibling = a1.topics[0].sets[1]?.id;
   vi.stubGlobal('fetch', vi.fn(async (input: string, init: RequestInit = {}) => {
     const url = String(input);
     if (url === '/api/v1/auth/csrf') return json(200, { token: 'csrf', headerName: 'X-XSRF-TOKEN' });
     if (options.failLoad && url.startsWith('/api/v1/me/word-sets/learned?')) return json(503, { status: 503, title: 'Unavailable' });
     if (url === `/api/v1/me/word-sets/learned?set=${firstSet.id}`) return json(200, { setId: firstSet.id, words: [...words] });
-    if (url === '/api/v1/me/word-sets/learned?level=a1') return json(200, { level: 'a1', counts: { [firstSet.id]: words.size, 'a1-pronouns-2': 2, [a1.topics[1].sets[0].id]: 4 } });
+    if (url === '/api/v1/me/word-sets/learned?level=a1') return json(200, { level: 'a1', counts: { [firstSet.id]: words.size, ...(sibling ? { [sibling]: 2 } : {}), [a1.topics[1].sets[0].id]: 4 } });
     if (url === '/api/v1/me/word-sets/learned' && init.method === 'PUT') {
       const body = JSON.parse(String(init.body)) as { setId: string; word: string; learned: boolean };
       puts.push(body);
@@ -180,9 +182,10 @@ it('signed-in learners load and save learned words in their account (VOCAB-012)'
   expect(screen.getByText(/lưu vào tài khoản của bạn/)).toBeVisible();
   await user.click(screen.getByRole('tab', { name: 'Thống kê' }));
   const stats = screen.getByRole('tabpanel', { name: 'Thống kê' });
-  // Topic: this set (2) + its sibling (2); level adds the other topic's set (4).
-  expect(within(stats).getByText('Đã học trong chủ đề').nextElementSibling).toHaveTextContent('4 từ');
-  expect(within(stats).getByText('Đã học trong cấp độ').nextElementSibling).toHaveTextContent('8 từ');
+  // Topic: this set (2) + its sibling (2) when the topic has one; level adds the other topic's set (4).
+  const topic = 2 + (a1.topics[0].sets[1] ? 2 : 0);
+  expect(within(stats).getByText('Đã học trong chủ đề').nextElementSibling).toHaveTextContent(`${topic} từ`);
+  expect(within(stats).getByText('Đã học trong cấp độ').nextElementSibling).toHaveTextContent(`${topic + 4} từ`);
 });
 
 it('shows load and save errors without changing the marks (VOCAB-012)', async () => {

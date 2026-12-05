@@ -1,0 +1,80 @@
+# CONTENT-009: reviewed IPA corrections. word<TAB>IPA (IPA Lab symbols, stress before the syllable)<TAB>reason and reference.
+# Clear transcription errors (reference: WikiPron UK broad from Wiktionary; CMUdict where noted)
+anxious	ˈæŋkʃəs	missing /k/; WikiPron UK, CMUdict
+sometimes	ˈsʌmtaɪmz	stress on the first syllable; WikiPron UK, CMUdict
+enable	ɪˈneɪbəl	first vowel /ɪ/; WikiPron UK, CMUdict
+enroll	ɪnˈrəʊl	first vowel /ɪ/; WikiPron UK
+enrollment	ɪnˈrəʊlmənt	first vowel /ɪ/; WikiPron UK
+ensure	ɪnˈʃɔː	first vowel /ɪ/; WikiPron UK
+referral	rɪˈfɜːrəl	stressed vowel /ɜː/; WikiPron UK, CMUdict
+publicity	pʌbˈlɪsɪti	first vowel /ʌ/; WikiPron UK
+deflection	dɪˈflekʃən	starts with /d/; WikiPron UK, CMUdict
+vocabulary	vəˈkæbjʊləri	first vowel /ə/; WikiPron UK
+characterization	ˌkærəktəraɪˈzeɪʃən	second vowel /ə/; WikiPron UK
+facet	ˈfæsɪt	vowel /æ/; WikiPron UK, CMUdict
+internship	ˈɪntɜːnʃɪp	second vowel /ɜː/; WikiPron UK
+promptly	ˈprɒmptli	keeps /t/; WikiPron UK, CMUdict
+salon	ˈsælɒn	stress on the first syllable; WikiPron UK
+situate	ˈsɪtʃʊeɪt	final syllable /eɪt/; WikiPron UK, CMUdict
+storage	ˈstɔːrɪdʒ	vowel /ɔː/; WikiPron UK, CMUdict
+vase	vɑːz	final /z/; WikiPron UK
+sample	ˈsɑːmpəl	BATH vowel /ɑː/ (RP); WikiPron UK
+freelance	ˈfriːlɑːns	BATH vowel /ɑː/ (RP); WikiPron UK
+congratulation	kənˌgrætʃʊˈleɪʃən	final /ʃən/ like the other -tion words; CMUdict (was AI-written)
+businessman	ˈbɪznɪsmæn	misplaced secondary stress; WikiPron UK
+perfect	ˈpɜːfɪkt	adjective, no secondary stress on the weak syllable; WikiPron UK
+essay	ˈeseɪ	no secondary stress; WikiPron UK, CMUdict
+yourself	jɔːˈself	strong form; WikiPron UK
+satisfactory	ˌsætɪsˈfæktəri	syllable break before the stressed syllable; WikiPron UK
+transfer	trænsˈfɜː	verb (definition: to move something); syllable break as in dictionaries
+transform	trænsˈfɔːm	verb; syllable break as in dictionaries
+# Stress that follows the word class of the definition (Britfone has one pronunciation per spelling)
+increase	ɪnˈkriːs	verb; CMUdict verb stress
+decrease	dɪˈkriːs	verb; CMUdict verb stress
+export	ɪkˈspɔːt	verb; WikiPron UK verb form
+import	ɪmˈpɔːt	verb; WikiPron UK verb form
+permit	pəˈmɪt	verb; WikiPron UK verb form
+protest	prəˈtest	verb; WikiPron UK verb form
+progress	prəˈgres	verb; WikiPron UK verb form
+update	ʌpˈdeɪt	verb; CMUdict verb stress
+upgrade	ʌpˈgreɪd	verb; CMUdict verb stress
+refund	rɪˈfʌnd	verb; CMUdict verb stress
+escort	ɪˈskɔːt	verb; WikiPron UK verb form
+extract	ɪkˈstrækt	verb; WikiPron UK verb form
+convert	kənˈvɜːt	verb; WikiPron UK, CMUdict
+conflict	kənˈflɪkt	verb; WikiPron UK verb form
+combine	kəmˈbaɪn	verb; CMUdict
+construct	kənˈstrʌkt	verb; CMUdict
+discharge	dɪsˈtʃɑːdʒ	verb; CMUdict
+separate	ˈsepəreɪt	verb (definition: to divide into parts); CMUdict
+present	ˈprezənt	noun (gift); WikiPron UK noun form
+contract	ˈkɒntrækt	noun; WikiPron UK noun form
+desert	ˈdezət	noun (dry land); WikiPron UK noun form
+subject	ˈsʌbdʒɪkt	noun; WikiPron UK, CMUdict
+content	ˈkɒntent	noun (information); WikiPron UK noun form
+concrete	ˈkɒŋkriːt	noun; WikiPron UK, CMUdict
+abstract	ˈæbstrækt	adjective; WikiPron UK, CMUdict
+complex	ˈkɒmpleks	adjective (British); WikiPron UK, CMUdict
+ally	ˈælaɪ	noun; WikiPron UK, CMUdict
+incline	ˈɪnklaɪn	noun (slope); CMUdict
+buffet	ˈbʊfeɪ	noun (meal); WikiPron UK (/ˈbʌfɪt/ is the verb "to strike")
+compact	kəmˈpækt	adjective (British); WikiPron UK adjective form
+accent	ˈæksənt	noun; WikiPron UK, CMUdict
+# Function words: dictionary (strong) form first, per the CONTENT-008 plan approved 2026-12-05
+a	eɪ	strong form
+the	ðiː	strong form
+of	ɒv	strong form
+to	tuː	strong form
+for	fɔː	strong form
+can	kæn	strong form
+than	ðæn	strong form
+that	ðæt	strong form
+you	juː	strong form
+shall	ʃæl	strong form
+will	wɪl	strong form
+be	biː	strong form
+at	æt	strong form
+and	ænd	strong form
+have	hæv	strong form
+per	pɜː	strong form
+into	ˈɪntuː	strong form

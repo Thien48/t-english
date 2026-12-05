@@ -47,6 +47,17 @@ it("rejects unknown sets, words, levels, extra fields and malformed queries", as
   await expect(pool.query("INSERT INTO word_set_learned_words(user_id,set_id,word,learned_at) VALUES ($1,'xx','it',now())", [a.id])).rejects.toThrow();
 });
 
+it("accepts only the set ids of the CEFR re-level (CONTENT-010)", async () => {
+  const a = await account();
+  // "bear" was in a1-people-family-2 before the re-level and is in a1-people-2 now; the old id no longer exists.
+  expect((await put(a, { setId: "a1-people-family-2", word: "bear", learned: true })).status).toBe(400);
+  expect((await get(a, "set=a1-people-family-2")).status).toBe(400);
+  expect(await (await put(a, { setId: "a1-people-2", word: "bear", learned: true })).json()).toEqual({ setId: "a1-people-2", words: ["bear"] });
+  // A word that moved level: "absorb" was C1 by frequency and is CEFR-J B1 now.
+  expect((await put(a, { setId: "c1-life-science-4", word: "absorb", learned: true })).status).toBe(400);
+  expect((await put(a, { setId: "b1-body-health-6", word: "absorb", learned: true })).status).toBe(200);
+});
+
 it("requires a session and CSRF", async () => {
   const a = await account();
   expect((await get(null, "set=a1-pronouns-1")).status).toBe(401);

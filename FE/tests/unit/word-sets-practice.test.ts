@@ -12,7 +12,9 @@ const wrong = (state: PracticeState) => { const q = currentQuestion(state)!; ret
 describe('word set data', () => {
   it('covers every source band with sets of at most 20 words and complete glosses', () => {
     expect(levels.map(level => level.id)).toEqual(['a1', 'a2', 'b1', 'b2', 'c1', 'c2', 'toeic']);
-    expect(levels.map(level => level.words)).toEqual([500, 700, 800, 809, 480, 477, 1250]);
+    // CONTENT-010: CEFR-J levels (frequency band for unlisted words); every NGSL/NAWL/TSL word exactly once.
+    expect(levels.map(level => level.words)).toEqual([827, 793, 1054, 591, 286, 215, 1250]);
+    expect(levels.slice(0, 6).reduce((sum, level) => sum + level.words, 0)).toBe(2809 + 957);
     for (const topic of a1.topics) for (const set of topic.sets) {
       expect(set.words.length).toBeGreaterThanOrEqual(4);
       expect(set.words.length).toBeLessThanOrEqual(20);

@@ -32,8 +32,9 @@ export async function loadUnitSets(path: WordPath = "units"): Promise<UnitSets> 
   return {
     path, license: raw.license, summary: { units: raw.summary[path].sets, words: raw.summary[path].words, byLevel: raw.summary[path].byLevel },
     units: sets.map(set => {
+      // CONTENT-010: words carry their CEFR level, so a track set spans a range; the card shows lowest–highest.
       const levels = [...new Set(set.words.map(word => word.level))].sort();
-      return { ...set, key: `${path}-${set.unit}`, path, cefr: levels.join("–") };
+      return { ...set, key: `${path}-${set.unit}`, path, cefr: levels.length > 1 ? `${levels[0]}–${levels.at(-1)}` : levels[0] };
     }),
   };
 }

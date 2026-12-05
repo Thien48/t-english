@@ -1,5 +1,68 @@
 # Session handoff
 
+## 2026-12-05 — Local lessons imported; read-API shape fix
+
+- The local dev database now holds all 143 lesson documents (`import-lessons --apply`, authorized by the user). `src/server/content/read-api.ts` now serves reading exam sets and speaking exam tasks (they were 503); a unit test covers every document shape. Uncommitted, like the rest of the tree.
+- Still pending, separate approvals: apply V24 (CONTENT-010) with the new build. Re-run `import-lessons --apply` after any later lesson content change.
+
+## 2026-12-05 — CONTENT-008…014 completed; nothing committed
+
+- CONTENT-014 completed (V2 approved). It produced `harness/content-audit/translation-review/` (vi.csv 203 rows, es.csv 357 rows, README for reviewers). When reviewers return the files, open a new feature to apply the FIX rows, then re-run the generator to confirm nothing is left.
+- To regenerate: export the base with `git archive 9107f7c FE/src FE/tests/server-only.ts FE/tsconfig.json FE/package.json`, extract it, add a node_modules junction to FE/node_modules, then from FE/ run `node scripts/content-audit/translation-review.mjs --base <dir>/FE`.
+- Still pending, separate approvals: apply V24 (CONTENT-010) with the new build; `node scripts/import-lessons.mjs --apply` for CONTENT-011 and the earlier lesson imports. Nothing committed; a commit needs the user's request.
+- Docker Desktop and LanguageTool (port 8081) are still running. Branch `main`, HEAD 9107f7c, working tree dirty.
+
+## 2026-12-05 — CONTENT-013 blocked on V2 (user review); no database changed; nothing committed
+
+- CONTENT-012 completed (V2 approved). CONTENT-013 has V1 passing; V2 is the user's review of `harness/content-audit/content-013-changes.md`. After V2, complete CONTENT-013. All five audit batches (CONTENT-009…013) are then done; what is left from the assessment is the VI/ES human-review list (batch 6) and a Spanish-speaking reviewer for the CONTENT-013 Spanish.
+- Still pending, separate approvals: apply V24 (CONTENT-010) with the new build; `node scripts/import-lessons.mjs --apply` for CONTENT-011 and the earlier lesson imports.
+- Docker Desktop and LanguageTool (port 8081) are still running. Branch `main`, HEAD 9107f7c, working tree dirty; nothing committed.
+
+## 2026-12-05 — CONTENT-012 blocked on V2 (user review); no database changed; nothing committed
+
+- CONTENT-011 completed (V2 approved). CONTENT-012 has V1 passing; V2 is the user's review of `harness/content-audit/content-012-changes.md`.
+- Decision to confirm with the user: the changed drills keep their GRAMMAR-001-V3/GRAMMAR-002-V3 review records during the review (so the lessons stay published). On V2 approval, add a CONTENT-012-V2 note to `grammarReview` and `grammarReviewB1B2` in `FE/src/features/grammar/model.ts` and complete the feature; if the user wants drafts instead, switch the changed drills to `grammarDraft`.
+- Still pending, separate approvals: apply V24 (CONTENT-010) with the new build; `node scripts/import-lessons.mjs --apply` for CONTENT-011 and the earlier lesson imports.
+- Next batch: CONTENT-013 (TOEIC guide localization: 35 English-only VI titles, Spanish for 199 strings or a recorded fallback; TOEIC Speaking Q5–10 prep 3 s), then the VI/ES human-review list.
+- Docker Desktop and LanguageTool (port 8081) are still running. Branch `main`, HEAD 9107f7c, working tree dirty; nothing committed.
+
+## 2026-12-05 — CONTENT-011 blocked on V2 (user review); no database changed; nothing committed
+
+- CONTENT-010 completed (V24 written and tested on disposable PostgreSQL; not applied to dev/shared databases). CONTENT-011 has V1 passing; V2 is the user's review of `harness/content-audit/content-011-changes.md`.
+- Pending approvals that are separate from the reviews: apply V24 (with the new build), and run `node scripts/import-lessons.mjs --apply` for the changed lesson documents (and the earlier LISTENING-009/READING-004/SPEAKING-003 imports).
+- Next batches: CONTENT-012 (grammar explanation wording), CONTENT-013 (TOEIC guide localization and TOEIC speaking prep seconds).
+- Docker Desktop and possibly LanguageTool (port 8081) are still running. Branch `main`, HEAD 9107f7c, working tree dirty; nothing committed.
+
+## 2026-12-05 — CONTENT-010 blocked on V4 (user review); no database migrated; nothing committed
+
+- CONTENT-009 completed. CONTENT-010 has V1 (automated), V2 (server integration on disposable PostgreSQL) and V3 (security review) passing; V4 is the user's review of `harness/content-audit/content-010-review.md`.
+- After V4: complete CONTENT-010. Applying V24 to the local dev database or any shared database needs separate approval (backup → migrate → start the new build together; inverse script `docs/migrations/0022-content-010-inverse.sql`).
+- Docker Desktop was started for the server tests and is still running. LanguageTool may still run on port 8081 (tmp/english-refs).
+- Next batches from the assessment: CONTENT-011 (lesson text fixes, DB import), CONTENT-012 (grammar explanation wording), CONTENT-013 (TOEIC guide localization).
+- Branch `main`, HEAD 9107f7c, working tree dirty (skills, audit tool, CONTENT-008/009/010). Nothing committed. `.claude/skills/<new skill>` are junctions: commit `.agents/skills` only.
+
+## 2026-12-05 — CONTENT-009 completed; CONTENT-010 planned (STRICT), waiting on plan approval; nothing committed
+
+- CONTENT-009 completed after the user's V2 ("Duyệt V2, làm tiếp CONTENT-010").
+- CONTENT-010 is `pending`: the user chose a full re-level with migration for every list. Plan: `docs/migrations/0022-content-010-cefr-relevel.md` (measured impact: 2,156 of 3,766 general words change level; learned words in `word_set_learned_words` need V24; browser `tenglish.wordSets` remap; TOEIC path word-task marks cleared). Six decisions are listed with recommendations. Do not implement until the user approves the plan.
+- Branch `main`, HEAD 9107f7c, working tree dirty (skills, audit tool, CONTENT-008/009 changes). Nothing committed.
+
+## 2026-12-05 — CONTENT-009 blocked on V2 (user reviews the change list); nothing committed
+
+- Branch `main`, HEAD 9107f7c, working tree dirty (skills, audit tool, CONTENT-008/009). Nothing committed. No feature is `in_progress`. CONTENT-008 is completed.
+- Next: the user reviews `harness/content-audit/content-009-changes.md` (definitions, the four new examples and their Vietnamese, IPA). After approval record CONTENT-009-V2 and complete it; then CONTENT-010 (CEFR-J re-levelling) needs its own policy approval before work starts.
+- Word data rebuild order: build-word-sets → apply-word-example-replacements → build-unit-word-sets → build-track-word-sets. IPA corrections go in `FE/scripts/word-lists/source/ipa-overrides.tsv` with a reason.
+- Audit: start LanguageTool (`java -cp languagetool-server.jar org.languagetool.server.HTTPServer --port 8081` in tmp/english-refs/LanguageTool-6.6), then from FE/ `node scripts/content-audit.mjs --refs ../tmp/english-refs`.
+- If committing: `.claude/skills/<new skill>` are junctions; commit `.agents/skills` only, or recreate them as symlinks with Developer Mode on.
+
+## 2026-12-05 — CONTENT-008 blocked on V2 (user reviews the audit); nothing committed
+
+- Branch `main`, HEAD 9107f7c, working tree dirty (skills, audit tool, harness). Nothing committed. No feature is `in_progress`.
+- Next: the user reviews `harness/content-audit/assessment.md` (summary, precision limits, proposed batches) and `report.md`, then approves or changes the batch order and the two policy points: IPA strong form first, and re-levelling words from CEFR-J. After approval record V2, complete CONTENT-008 and add CONTENT-009 (word data corrections) as the first rewrite batch.
+- To re-run the audit: start LanguageTool (`java -cp languagetool-server.jar org.languagetool.server.HTTPServer --port 8081` in tmp/english-refs/LanguageTool-6.6), then from FE/ `node scripts/content-audit.mjs --refs ../tmp/english-refs`. Use `--no-lt` to skip grammar. tmp/english-refs is gitignored; re-download sources as listed in assessment.md if it is lost.
+- Lessons that live in the database (reading/listening/speaking) need `import-lessons` with authorization after any content batch touches them. Recorded LibriVox transcripts are locked.
+- If committing: `.claude/skills/<new skill>` are junctions; git sees them as plain folders and would store the skills twice. Commit `.agents/skills` only, or recreate them as symlinks with Developer Mode on.
+
 ## 2026-12-04 — VOCAB-014 completed after review; nothing committed
 
 - The user approved VOCAB-014 V2; the feature is `completed`. No feature is `in_progress`. Verification: per feature and at commit, run the affected checks (lint, typecheck, full unit run, affected e2e specs) instead of the full `--frontend` suite, unless the user asks for it.

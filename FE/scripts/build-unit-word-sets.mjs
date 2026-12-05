@@ -1,5 +1,6 @@
-// VOCAB-009: builds the unit word sets (units 1–28) from scripts/word-lists/unit-sets-*.txt and the NGSL-derived
-// A1/A2 word-set data (IPA from Britfone, Vietnamese gloss, English definition; see src/features/word-sets/data/LICENSE.md).
+// VOCAB-009: builds the unit word sets (units 1–28) from scripts/word-lists/unit-sets-*.txt and the general
+// word-set data. CONTENT-010: a word's level is its CEFR level from the word sets; units take A1–A2 words, and B1 words
+// are allowed as stretch words. The data (IPA from Britfone, Vietnamese gloss, English definition; see src/features/word-sets/data/LICENSE.md).
 // Fails on unknown or duplicate words, wrong set sizes, empty fields and examples that do not use the word.
 // Usage: node scripts/build-unit-word-sets.mjs [--check]   (--check validates without writing)
 import { readFile, readdir, writeFile } from 'node:fs/promises';
@@ -15,10 +16,11 @@ const errors = [];
 const fail = message => errors.push(message);
 
 const levels = {};
-for (const id of ['a1', 'a2']) {
+for (const id of ['a1', 'a2', 'b1', 'b2', 'c1', 'c2']) {
   const level = JSON.parse(await readFile(new URL(`${id}.json`, dataDir), 'utf8'));
-  for (const topic of level.topics) for (const set of topic.sets) for (const word of set.words) levels[word.word] = { ...word, level: level.cefr };
+  for (const topic of level.topics) for (const set of topic.sets) for (const word of set.words) levels[word.word] = { ...word, level: word.cefr ?? level.cefr };
 }
+const UNIT_LEVELS = ['A1', 'A2', 'B1'];
 
 const files = (await readdir(listDir)).filter(name => /^unit-sets-\d+\.txt$/.test(name)).sort();
 const units = [];
@@ -41,7 +43,8 @@ for (const file of files) {
     if (!unit || cells.length !== 4) return fail(`${where}: expected "word | part of speech | Spanish | example"`);
     const [word, pos, es, example] = cells;
     const source = levels[word];
-    if (!source) return fail(`${where}: "${word}" is not in the NGSL A1/A2 data`);
+    if (!source) return fail(`${where}: "${word}" is not in the general word sets`);
+    if (!UNIT_LEVELS.includes(source.level)) return fail(`${where}: "${word}" is ${source.level}; units take A1–A2 words (B1 as stretch)`);
     if (seen.has(word)) return fail(`${where}: "${word}" is already in unit ${seen.get(word)}`);
     seen.set(word, unit.unit);
     if (!parts.has(pos)) fail(`${where}: unknown part of speech "${pos}"`);
@@ -67,6 +70,6 @@ if (errors.length) {
   process.exit(1);
 }
 const words = units.flatMap(unit => unit.words);
-const summary = { units: units.length, words: words.length, byLevel: Object.fromEntries(['A1', 'A2'].map(level => [level, words.filter(w => w.level === level).length])) };
+const summary = { units: units.length, words: words.length, byLevel: Object.fromEntries(UNIT_LEVELS.map(level => [level, words.filter(w => w.level === level).length])) };
 console.log(JSON.stringify(summary));
 if (!check) await writeFile(new URL('units.json', dataDir), `${JSON.stringify({ source: 'ngsl', license: 'CC BY-SA 4.0', summary, units }, null, 1)}\n`);

@@ -7,6 +7,7 @@ import { useWordSetStore } from '@/features/word-sets/use-word-set-store';
 import { useFinishedLessons } from '@/components/use-finished-lessons';
 import { useLocale } from '@/i18n/locale-provider';
 import { toeicPathCopy } from '@/i18n/toeic-path';
+import { guideLang } from './guide';
 import { buildSchedule, currentWeek, isTaskDone, stageOf, TOTAL_WEEKS } from './schedule';
 import { taskLabel } from './task-label';
 import { useToeicPathStore } from './use-toeic-path-store';
@@ -19,7 +20,7 @@ import styles from './toeic-path.module.css';
 export function ToeicPathCard({ base }: { base: '/home' | '/guest' }) {
   const { locale } = useLocale();
   const t = toeicPathCopy[locale];
-  const lang = locale === 'vi' ? 'vi' : 'en';
+  const lang = guideLang(locale);
   const store = useToeicPathStore();
   const words = useWordSetStore();
   const { finished } = useFinishedLessons();

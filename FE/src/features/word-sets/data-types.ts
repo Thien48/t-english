@@ -6,12 +6,14 @@ import levels from './data/levels.json';
 export type TatoebaExample = { en: string; id: number; vi?: string; viId?: number };
 export type OwnExample = { en: string; vi: string; original: true };
 export type WordExample = TatoebaExample | OwnExample;
-export type SetWord = { word: string; ipa?: string; ipaAi?: boolean; vi: string; definition: string; rank: number; example?: WordExample };
+/** `cefr` (CONTENT-010) is the word's CEFR-J/Octanove level; `cefrBand` marks a frequency-band estimate for words those lists lack. */
+export type SetWord = { word: string; ipa?: string; ipaAi?: boolean; vi: string; definition: string; rank: number; cefr?: string; cefrBand?: boolean; example?: WordExample };
 export type WordSet = { id: string; words: SetWord[] };
 export type Topic = { id: string; titleVi: string; titleEn: string; sets: WordSet[] };
 export type LevelId = 'a1' | 'a2' | 'b1' | 'b2' | 'c1' | 'c2' | 'toeic';
-export type SourceList = 'ngsl' | 'nawl' | 'tsl';
-export type Level = { id: LevelId; cefr: string; list: SourceList; from: number; to: number; topics: Topic[] };
+/** `general`: NGSL + NAWL words placed by CEFR level (A1–C2); `tsl`: the TOEIC Service List. */
+export type SourceList = 'general' | 'tsl';
+export type Level = { id: LevelId; cefr: string; list: SourceList; topics: Topic[] };
 export type LevelSummary = Omit<Level, 'topics'> & { words: number; topics: number; sets: number };
 
 export const levelSummaries = levels as LevelSummary[];
