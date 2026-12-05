@@ -1,5 +1,17 @@
 # Session handoff
 
+## 2026-12-05 — CONTENT-016 waiting on V2 (user review after deploy)
+
+- All 50 grammar points have step-by-step theory (CONTENT-015 completed for A1; CONTENT-016 A2–B2 has V1 passing). At the user's request the work was committed and pushed to main before their review; V2 is the user's reading of harness/content-audit/content-016-changes.md and the deployed app. Changes they ask for go into a follow-up; after V2, complete CONTENT-016.
+- Static content: Vercel deploys from main; no database step.
+- The user asked to shut the computer down after the push (scheduled with a 120 s delay; `shutdown /a` cancels). Docker, LanguageTool and the dev server stop with it.
+
+## 2026-12-05 — CONTENT-015 blocked on V2 (user review); nothing committed
+
+- CONTENT-015 (A1 step-by-step grammar theory, EN+VI) has V1 passing; V2 is the user's review of the app and harness/content-audit/content-015-changes.md. After V2: complete CONTENT-015, then A2, B1, B2 as separate features (add a loader entry per level in theory/index.ts).
+- Production: main at 6b36115 deployed on Vercel; Neon has 143 lessons and V24 applied. This change is static (no import needed).
+- Branch main, working tree dirty with CONTENT-015 only; nothing committed since 6b36115.
+
 ## 2026-12-05 — Local lessons imported; read-API shape fix
 
 - The local dev database now holds all 143 lesson documents (`import-lessons --apply`, authorized by the user). `src/server/content/read-api.ts` now serves reading exam sets and speaking exam tasks (they were 503); a unit test covers every document shape. Uncommitted, like the rest of the tree.

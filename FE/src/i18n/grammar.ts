@@ -2,7 +2,7 @@ import type { DrillMode } from "@/features/grammar/model";
 import type { Locale } from "./messages";
 
 type Status = "correct" | "incorrect" | "skipped" | "unanswered";
-type Copy = {
+export type GrammarCopy = {
   eyebrow: string; title: string; description: string; notice: string; draft: string;
   level: string; all: string; search: string; searchPlaceholder: string; noResults: string;
   unit: (unit: number) => string; drills: (count: number) => string; open: string; coreInventory: string;
@@ -13,10 +13,11 @@ type Copy = {
   check: string; tryAgain: string; next: string; finish: string; skip: string; empty: string;
   correct: string; incorrect: string; yourAnswer: string; expected: string; corrected: string; why: string;
   summary: string; score: (correct: number, total: number) => string; statuses: Record<Status, string>;
+  theory: string; idea: string; step: (n: number) => string; tip: string; recap: string;
   retryMissed: string; moreDrills: (n: number) => string; restart: string; backToRule: string; sessionNote: string;
 };
 
-export const grammarCopy: Record<Locale, Copy> = {
+export const grammarCopy: Record<Locale, GrammarCopy> = {
   en: {
     eyebrow: "Grammar", title: "Grammar A1–B2",
     description: "Short rules in the order of the English path, with examples, common mistakes and practice.",
@@ -39,6 +40,7 @@ export const grammarCopy: Record<Locale, Copy> = {
     correct: "Correct", incorrect: "Not quite", yourAnswer: "Your answer", expected: "Correct answer", corrected: "Correct sentence", why: "Why",
     summary: "Results", score: (correct, total) => `${correct} of ${total} correct`,
     statuses: { correct: "correct", incorrect: "wrong", skipped: "skipped", unanswered: "not answered" },
+    theory: "Learn step by step", idea: "The idea first", step: n => `Step ${n}`, tip: "Memory tip", recap: "Summary",
     retryMissed: "Retry the ones I missed", moreDrills: n => `Extra practice (${n} more)`, restart: "Practise again", backToRule: "Back to the rule",
     sessionNote: "Results stay on this page only.",
   },
@@ -64,6 +66,7 @@ export const grammarCopy: Record<Locale, Copy> = {
     correct: "Chính xác", incorrect: "Chưa đúng", yourAnswer: "Bạn trả lời", expected: "Đáp án đúng", corrected: "Câu đúng", why: "Giải thích",
     summary: "Kết quả", score: (correct, total) => `Đúng ${correct}/${total} câu`,
     statuses: { correct: "đúng", incorrect: "sai", skipped: "bỏ qua", unanswered: "chưa trả lời" },
+    theory: "Học từng bước", idea: "Hiểu ý trước", step: n => `Bước ${n}`, tip: "Mẹo nhớ", recap: "Tóm tắt",
     retryMissed: "Làm lại các câu sai", moreDrills: n => `Luyện thêm (${n} bài nữa)`, restart: "Luyện lại", backToRule: "Quay lại quy tắc",
     sessionNote: "Kết quả chỉ hiển thị trên trang này.",
   },
@@ -89,6 +92,7 @@ export const grammarCopy: Record<Locale, Copy> = {
     correct: "Correcto", incorrect: "No del todo", yourAnswer: "Tu respuesta", expected: "Respuesta correcta", corrected: "Frase correcta", why: "Por qué",
     summary: "Resultados", score: (correct, total) => `${correct} de ${total} correctas`,
     statuses: { correct: "correcta", incorrect: "incorrecta", skipped: "saltada", unanswered: "sin responder" },
+    theory: "Aprende paso a paso", idea: "Primero, la idea", step: n => `Paso ${n}`, tip: "Truco para recordar", recap: "Resumen",
     retryMissed: "Repetir las que fallé", moreDrills: n => `Más práctica (${n} más)`, restart: "Practicar de nuevo", backToRule: "Volver a la regla",
     sessionNote: "Los resultados solo se muestran en esta página.",
   },
@@ -114,6 +118,7 @@ export const grammarCopy: Record<Locale, Copy> = {
     correct: "正解", incorrect: "不正解", yourAnswer: "あなたの解答", expected: "正しい答え", corrected: "正しい文", why: "解説",
     summary: "結果", score: (correct, total) => `${total} 問中 ${correct} 問正解`,
     statuses: { correct: "正解", incorrect: "不正解", skipped: "スキップ", unanswered: "未解答" },
+    theory: "ステップで学ぶ", idea: "まずイメージ", step: n => `ステップ ${n}`, tip: "覚え方のコツ", recap: "まとめ",
     retryMissed: "間違えた問題をやり直す", moreDrills: n => `追加の練習（あと${n}問）`, restart: "もう一度練習", backToRule: "ルールに戻る",
     sessionNote: "結果はこのページにのみ表示されます。",
   },

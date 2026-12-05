@@ -18,6 +18,9 @@ import { extraDrills } from "./extra-drills";
 import { viGrammarTerms } from "./glossary";
 import { isReviewed, type Drill, type GrammarPoint } from "./model";
 import { allGrammarPoints as grammarPoints, grammarPointById } from "./points";
+import { loadTheory } from "./theory";
+import type { GrammarTheory } from "./theory/types";
+import { TheoryView } from "./theory-view";
 import styles from "./grammar-practice.module.css";
 
 const levels = ["A1", "A2", "B1", "B2"] as const;
@@ -80,6 +83,14 @@ function GrammarLesson({ point, onExit }: { point: GrammarPoint; onExit: () => v
   const t = grammarCopy[locale];
   const content = learningContentLocale(locale);
   const [practising, setPractising] = useState(false);
+  // CONTENT-015: step-by-step theory arrives with its level chunk; until then (or without one) the lesson shows the rule first.
+  const [loaded, setLoaded] = useState<{ id: string; theory: GrammarTheory | null } | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadTheory(point.cefr, point.id).then(theory => { if (live) setLoaded({ id: point.id, theory }); }, () => { if (live) setLoaded({ id: point.id, theory: null }); });
+    return () => { live = false; };
+  }, [point.cefr, point.id]);
+  const theory = loaded?.id === point.id ? loaded.theory : null;
   const title = useRef<HTMLHeadingElement>(null);
   // The card that opened this page is gone, so move focus to the title (on open and when leaving the drills).
   useEffect(() => { if (!practising) title.current?.focus(); }, [practising]);
@@ -93,6 +104,12 @@ function GrammarLesson({ point, onExit }: { point: GrammarPoint; onExit: () => v
     <DrillSession point={point} onRule={() => setPractising(false)} />
   </section>;
 
+  const ruleCard = <AppCard as="section" className={styles.block} aria-labelledby="grammar-rule">
+    <h2 id="grammar-rule">{theory ? t.recap : t.rule}</h2>
+    <RuleText text={point.rule[content]} lang={content} className={styles.rule} />
+    <h3>{t.forms}</h3>
+    <ul className={styles.forms} lang="en">{point.forms.map(form => <li key={form}>{form}</li>)}</ul>
+  </AppCard>;
   const translation = (example: GrammarPoint["examples"][number]) => locale === "vi" ? example.vi : locale === "es" ? example.es : null;
   return <section className={styles.session} aria-labelledby="grammar-lesson-title" lang={locale}>
     {back}
@@ -101,12 +118,7 @@ function GrammarLesson({ point, onExit }: { point: GrammarPoint; onExit: () => v
       <h1 id="grammar-lesson-title" ref={title} tabIndex={-1}>{point.title[content]}</h1>
       <p className={styles.badges}>{!isReviewed(point) && <span className={styles.draft}>{t.draft}</span>}<span>{t.coreInventory}: {point.coreInventory.level} — <span lang="en">{point.coreInventory.wording}</span></span></p>
     </header>
-    <AppCard as="section" className={styles.block} aria-labelledby="grammar-rule">
-      <h2 id="grammar-rule">{t.rule}</h2>
-      <RuleText text={point.rule[content]} lang={content} className={styles.rule} />
-      <h3>{t.forms}</h3>
-      <ul className={styles.forms} lang="en">{point.forms.map(form => <li key={form}>{form}</li>)}</ul>
-    </AppCard>
+    {theory ? <TheoryView theory={theory} vietnamese={content === "vi"} t={t} /> : ruleCard}
     <AppCard as="section" className={styles.block} aria-labelledby="grammar-examples">
       <h2 id="grammar-examples">{t.examples}</h2>
       <ul className={styles.examples}>{point.examples.map(example => <li key={example.en}>
@@ -121,6 +133,7 @@ function GrammarLesson({ point, onExit }: { point: GrammarPoint; onExit: () => v
         <p className={styles.note}><Emphasis text={error.note[content]} english={content === "vi"} terms={content === "vi" ? viGrammarTerms : undefined} /></p>
       </li>)}</ul>
     </AppCard>
+    {theory && ruleCard}
     <LessonActionBar label={lessonStepsCopy[locale].actions} className={styles.actions}>
       <button type="button" className={styles.primary} data-action="primary" onClick={() => setPractising(true)}>{t.practise} · {t.drills(point.drills.length)}<ArrowRight size={17} aria-hidden="true" /></button>
     </LessonActionBar>

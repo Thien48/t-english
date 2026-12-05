@@ -13362,6 +13362,144 @@
       ],
       "blocked_reason": null,
       "existing_implementation": []
+    },
+    {
+      "id": "CONTENT-015",
+      "name": "Step-by-step grammar theory that children can follow (A1 pilot)",
+      "description": "User-requested 2026-12-05 (\"thấy bản lí thuyết hơi ngắn gọn giống summarize bạn hãy làm sao mà trẻ em cũng có thể học được\"; sample for the verb to be approved with \"tiếng Tây Ban Nha bỏ đi còn lại tôi đồng ý\"). Mode: STANDARD (static grammar content and the grammar lesson view; no database, no migration). Each grammar point gains a \"Learn step by step\" section in English and Vietnamese only: the idea first (compared with Vietnamese), 3–5 steps with one idea and examples each, wrong/right pairs marked with text and icons, and one memory tip. The existing short rule stays as the summary. Spanish learners see the English text (the user dropped Spanish for this section). Drills, answers and progress do not change. Batches: A1 (13 points, this feature) first; A2, B1 and B2 follow as separate features after the user approves A1.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "CONTENT-014"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-015-AC1",
+          "description": "All 13 A1 grammar points have step-by-step theory in English and Vietnamese: an idea, 3–5 steps each with at least one example and its Vietnamese translation, and a memory tip. Sentences are short (one idea per step), grammar terms are explained at first use, examples come from a child’s world (family, pets, school), and every rule is accurate for the point’s level."
+        },
+        {
+          "id": "CONTENT-015-AC2",
+          "description": "The grammar lesson view shows the step-by-step section before practice, with the existing rule as the summary; wrong/right examples are marked by icon and text, not color alone; Vietnamese learners see Vietnamese, English and Spanish learners see English; points without theory still show the old layout; the theory loads only when a lesson opens, not with the lesson list; keyboard, light/dark, 375px and the L text size work."
+        },
+        {
+          "id": "CONTENT-015-AC3",
+          "description": "Drills, answer keys, grammar progress and the existing rules, forms, examples and error notes are unchanged; the English theory passes the content audit (LanguageTool) with no unreviewed high/medium findings."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-015-V1",
+          "description": "Grammar unit tests (theory completeness and rendering), content audit on the new text, lint, typecheck, grammar e2e (desktop/tablet/mobile, axe light/dark).",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-015-AC1",
+            "CONTENT-015-AC2",
+            "CONTENT-015-AC3"
+          ]
+        },
+        {
+          "id": "CONTENT-015-V2",
+          "description": "User review of the A1 theory text and layout (harness/content-audit/content-015-changes.md and the app).",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "CONTENT-015-AC1",
+            "CONTENT-015-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "CONTENT-015-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T12:21:00Z",
+          "revision": "6b361157e5977e32ce05445e9a8f8d67011ac270",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b0842f90863103a8f560c055211c7cd58e9e32a7fb2e70f348eba34f07822452",
+          "cwd": "FE",
+          "scope": "FE/src/features/grammar/theory/types.ts, FE/src/features/grammar/theory/a1.ts, FE/src/features/grammar/theory/index.ts, FE/src/features/grammar/theory-view.tsx, FE/src/features/grammar/theory-view.module.css, FE/src/features/grammar/grammar-practice.tsx, FE/src/i18n/grammar.ts, FE/tests/unit/grammar-theory.test.tsx, FE/tests/e2e/grammar.spec.ts, harness/content-audit/content-015-changes.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npx.cmd --no-install eslint --max-warnings 0 src/features/grammar src/i18n/grammar.ts tests/unit/grammar-theory.test.tsx tests/e2e/grammar.spec.ts; npm.cmd run typecheck; npm.cmd test -- tests/unit/grammar-theory.test.tsx tests/unit/grammar-ui.test.tsx tests/unit/grammar-content.test.ts tests/unit/grammar-phase2-content.test.ts tests/unit/emphasis.test.tsx tests/unit/rule-lines.test.ts (from D:); npx.cmd --no-install playwright test tests/e2e/grammar.spec.ts (all projects) and -g step-by-step --project=desktop after the last change; LanguageTool 6.6 en-GB picky on all 247 English theory strings (localhost:8081)",
+          "summary": "PASS: 30 grammar unit tests incl. theory completeness for all 13 A1 points (EN+VI, 3–5 steps, examples, balanced bold marks, short lead sentences) and rendering in vi/es; grammar e2e 19 passed/14 skipped by project on desktop/tablet/mobile, plus the new A1 theory matrix 6/6 (375/768/1440, light/dark, large text: no overflow, no axe violations, heading order Học từng bước → Ví dụ → Lỗi thường gặp → Tóm tắt); lint and typecheck clean. LanguageTool: 83 hits reviewed, 7 lines reworded, the rest are quoted forms, lowercase list lines, names and British comma style. Screenshots checked: Vietnamese words were bolded by English-word guessing, fixed by bolding only marked text."
+        },
+        {
+          "requirement_id": "CONTENT-015-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T12:22:38Z",
+          "revision": "6b361157e5977e32ce05445e9a8f8d67011ac270",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b0842f90863103a8f560c055211c7cd58e9e32a7fb2e70f348eba34f07822452",
+          "cwd": ".",
+          "scope": "FE/src/features/grammar/theory/types.ts, FE/src/features/grammar/theory/a1.ts, FE/src/features/grammar/theory/index.ts, FE/src/features/grammar/theory-view.tsx, FE/src/features/grammar/theory-view.module.css, FE/src/features/grammar/grammar-practice.tsx, FE/src/i18n/grammar.ts, FE/tests/unit/grammar-theory.test.tsx, FE/tests/e2e/grammar.spec.ts, harness/content-audit/content-015-changes.md; sorted path/NUL/bytes/NUL SHA-256",
+          "procedure": "The user reviewed the A1 step-by-step theory (app and harness/content-audit/content-015-changes.md) and replied \"Duyệt V2, làm tiếp A2\".",
+          "summary": "Approved as a whole; no changes requested. A2 continues as CONTENT-016."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "CONTENT-016",
+      "name": "Step-by-step grammar theory that children can follow (A2, B1, B2)",
+      "description": "User-requested 2026-12-05 (\"Duyệt V2, làm tiếp A2\"), batch 2 of the CONTENT-015 plan; extended the same day to B1 and B2 (\"Sau đó làm tiếp tất cả. Làm xong thì commit push vào main\"). Mode: STANDARD (static grammar content; no database, no migration). The 13 A2, 12 B1 and 12 B2 grammar points get the same step-by-step theory as A1 (English and Vietnamese only; Spanish dropped by the user): the idea first, 3–5 steps with examples and Vietnamese translations, wrong/right pairs, a memory tip; the old rule becomes the summary. Each level chunk loads only when one of its lessons opens. Drills, answers and progress do not change.",
+      "priority": "P1",
+      "status": "in_progress",
+      "dependencies": [
+        "CONTENT-015"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-016-AC1",
+          "description": "All 37 A2–B2 grammar points have step-by-step theory in English and Vietnamese (idea, 3–5 steps each with examples and Vietnamese translations, memory tip), written in short sentences with terms explained at first use and examples from a child’s world, and accurate for the point’s level."
+        },
+        {
+          "id": "CONTENT-016-AC2",
+          "description": "A2–B2 lessons show Học từng bước → Ví dụ → Lỗi thường gặp → Tóm tắt; Vietnamese learners see Vietnamese, others English; each level’s theory loads only when one of its lessons opens; no overflow or accessibility violations at 375/768/1440 in light/dark with large text."
+        },
+        {
+          "id": "CONTENT-016-AC3",
+          "description": "Drills, answer keys and the existing rules, forms, examples and error notes are unchanged; the English theory passes LanguageTool with every high/medium hit reviewed."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-016-V1",
+          "description": "Grammar theory unit tests for every level, LanguageTool on the new English text, lint, typecheck, full unit run, grammar e2e.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-016-AC1",
+            "CONTENT-016-AC2",
+            "CONTENT-016-AC3"
+          ]
+        },
+        {
+          "id": "CONTENT-016-V2",
+          "description": "User review of the A2–B2 theory (harness/content-audit/content-016-changes.md and the app).",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "CONTENT-016-AC1",
+            "CONTENT-016-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "CONTENT-016-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-05T12:33:18Z",
+          "revision": "6b361157e5977e32ce05445e9a8f8d67011ac270",
+          "working_tree": "dirty",
+          "diff_fingerprint": "29c0d7878fe0a4e0a0ea9b35a96febc65af2c61278f546773d878929a5bef578",
+          "cwd": "FE",
+          "scope": "FE/src/features/grammar/theory/a2.ts, FE/src/features/grammar/theory/b1.ts, FE/src/features/grammar/theory/b2.ts, FE/src/features/grammar/theory/index.ts, FE/tests/unit/grammar-theory.test.tsx, harness/content-audit/content-016-changes.md; sorted path/NUL/bytes/NUL SHA-256 (CONTENT-015 files are in its own evidence)",
+          "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test (from D:, full run); npx.cmd --no-install playwright test tests/e2e/grammar.spec.ts (desktop, tablet, mobile); LanguageTool 6.6 en-GB picky on all 623 A2–B2 English theory strings (localhost:8081)",
+          "summary": "PASS: lint, typecheck, 699/699 unit tests (107 files) incl. theory completeness for all 50 points at every level, per-level loading and es rendering of a B2 point; grammar e2e 25 passed / 26 skipped by project, with axe on the B1 present perfect lesson (now with theory) at 375/768/1440 light/dark and the A1 theory matrix. LanguageTool: 30 hits reviewed after filtering list lines, names, -ing forms, serial comma and a/an metalanguage; 3 lines reworded. Two wrong sentences changed so they do not repeat the lesson’s existing error list."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": []
     }
   ]
 }

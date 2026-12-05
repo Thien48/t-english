@@ -1,5 +1,17 @@
 # Progress
 
+## 2026-12-05 — CONTENT-015 completed; CONTENT-016 A2–B2 theory (V1 pass; V2 after commit, at the user's request)
+
+- The user approved CONTENT-015 V2 ("Duyệt V2, làm tiếp A2"), then asked to do all remaining levels, commit and push to main, and shut the computer down ("Sau đó làm tiếp tất cả. Làm xong thì commit push vào main rồi tắt máy tính của tôi nhé").
+- CONTENT-016: theory/a2.ts (13), b1.ts (12), b2.ts (12) in EN+VI; all 50 grammar points now have step-by-step theory, loaded per level. Two wrong sentences changed so they don't repeat the lesson's existing error list.
+- PASS V1: lint, typecheck, 699/699 unit tests, grammar e2e 25 passed / 26 skipped by project, LanguageTool on 623 strings (3 lines reworded). Review list: harness/content-audit/content-016-changes.md. CONTENT-016 stays in_progress until the user's V2 review.
+
+## 2026-12-05 — CONTENT-015 A1 step-by-step grammar theory (V1 pass; V2 waits on the user)
+
+- The user found the grammar theory too short ("giống summarize") and asked for theory a child can follow. Sample approved with Spanish dropped ("tiếng Tây Ban Nha bỏ đi còn lại tôi đồng ý").
+- New `FE/src/features/grammar/theory/` (types, a1.ts with 13 points in EN+VI, a per-level lazy loader) and `theory-view.tsx`. A lesson with theory shows Học từng bước → Ví dụ → Lỗi thường gặp → Tóm tắt (the old rule and forms). Vietnamese learners get Vietnamese with translated examples; other locales see English. A2–B2 keep the old layout. Drills, answers and progress are unchanged.
+- PASS V1: 30 grammar unit tests, grammar e2e on all projects plus a new A1 theory matrix (375/768/1440, light/dark, large text, axe), lint, typecheck, LanguageTool on 247 English strings (7 lines reworded). Review list: harness/content-audit/content-015-changes.md. Earlier today: production (Neon) got the 143 lessons and V24; main deployed at 6b36115.
+
 ## 2026-12-05 — Local lessons imported; read API served only half of them (fixed)
 
 - The user asked where their lessons went (Reading/Listening empty in the browser). Cause: the local dev database (localhost:5432/tenglish) had never been given lesson documents. Since CONTENT-006 the pages read only `/api/v1/lessons`, and `import-lessons --apply` had never run. Dry run before the import: 143 new, 0 archived, 0 unchanged. No migration deletes lessons; V24 is still not applied.

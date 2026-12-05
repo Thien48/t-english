@@ -133,3 +133,21 @@ test("a B1 point opens from a deep link and large text on a phone keeps the dril
   await expect(page.locator("[data-action=primary]").first()).toBeInViewport();
   expect(await smallTargets(page, "main button, main label:has(input[type=radio])")).toEqual([]);
 });
+
+// CONTENT-015: the A1 step-by-step theory at every width, both themes and the largest text size.
+for (const width of [375, 768, 1440]) for (const theme of ["light", "dark"] as const) {
+  test(`A1 step-by-step theory ${width}px ${theme}, large text`, async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop", "Explicit width matrix");
+    await page.setViewportSize({ width, height: 900 });
+    await vi(page, theme, "L");
+    await page.goto("/guest/grammar");
+    await page.getByRole("button", { name: "Mở: Động từ to be" }).click();
+    const theory = page.getByRole("region", { name: "Học từng bước" });
+    await expect(theory.getByRole("heading", { name: "Bước 1: Ba dạng: am, is, are" })).toBeVisible();
+    await expect(theory.getByRole("heading", { name: "Mẹo nhớ" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Học từng bước", "Ví dụ", "Lỗi thường gặp", "Tóm tắt"]);
+    expect(await noOverflow(page)).toBe(true);
+    expect((await axe(page, "main")).violations).toEqual([]);
+    if (width !== 768) await page.screenshot({ path: info.outputPath(`grammar-theory-${width}-${theme}.png`), fullPage: true });
+  });
+}
