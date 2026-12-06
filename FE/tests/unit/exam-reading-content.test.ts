@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { examReadingSets, noticeSets, part5Sets, part6Sets, part7Sets, tfngSets } from "@/features/reading/exam-reading-sets";
+import { starterReadingSets as examReadingSets, noticeSets, part5Sets, part6Sets, part7Sets, tfngSets } from "@/features/reading/exam-reading-sets";
 import { blankSentence, fillPart5, grammarPoints, passageText, renderBlanks, validateExamReading } from "@/features/reading/exam-reading";
 
 // READING-004-AC1: every set is checked, not a hand-picked one.

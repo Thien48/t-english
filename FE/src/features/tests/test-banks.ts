@@ -1,5 +1,7 @@
 import { allGrammarPoints } from "@/features/grammar/points";
 import { expectedAnswer } from "@/features/grammar/check";
+import { gapHint } from "@/features/grammar/gap-hint";
+import { grammarCopy } from "@/i18n/grammar";
 import type { GrammarPoint } from "@/features/grammar/model";
 import { formSets } from "@/features/listening/exam-starter-sets";
 import { starterToeicSets } from "@/features/listening/starter-toeic-sets";
@@ -7,7 +9,7 @@ import { toeicListeningSets, type ToeicListeningSet } from "@/features/listening
 import { renderBlanks, trueFalseNotGiven, trueFalse, fillPart5, type PassageSet } from "@/features/reading/exam-reading";
 import { noticeSets, part5Sets, part6Sets, part7Sets, tfngSets } from "@/features/reading/exam-reading-sets";
 import { loadUnitSets } from "@/features/unit-words/data";
-import { CHECKPOINT, checkpointRange, shuffle, type Localized, type MockFormat, type SectionId, type TestQuestion } from "./test-logic";
+import { CHECKPOINT, checkpointRange, marksWrongPart, shuffle, type Localized, type MockFormat, type SectionId, type TestQuestion } from "./test-logic";
 
 // TEST-001 question banks, built from the content the English path already ships (grammar points, unit words, the
 // exam-style listening and reading sets). Loaded on demand because it imports all of that content.
@@ -15,20 +17,30 @@ type Random = () => number;
 
 const grammarType = (point: GrammarPoint): Localized => point.title;
 const tagged = (en: string, vi: string, es: string): Localized => ({ en, vi, es });
+const findTheMistake = tagged("Choose the part of the sentence that is wrong.", "Chọn phần sai trong câu.", "Elige la parte de la frase que es incorrecta.");
+
+/** What to do with a typed gap, in the learner's language, plus the note for its bracket tag ("(negative)", "(100%)"). */
+function gapInstruction(mode: "gap" | "transform", prompt: string): Localized {
+  const hint = gapHint(prompt);
+  const line = (locale: keyof Localized) => [grammarCopy[locale].instructions[mode], hint?.[locale]].filter(Boolean).join(" ");
+  return { en: line("en"), vi: line("vi"), es: line("es") };
+}
 
 /** Grammar drills that the page can show: choice, error finding, gap and sentence transformation (reorder needs tiles and is left out). */
 function grammarQuestions(unitFrom: number, unitTo: number, count: number, random: Random): TestQuestion[] {
-  const pool = allGrammarPoints.filter(point => point.unit >= unitFrom && point.unit <= unitTo).flatMap(point => point.drills.filter(drill => drill.mode !== "order").map(drill => ({ point, drill })));
+  // Error items whose mistake is a missing word (no option shows it) stay in grammar practice, where the corrected sentence follows.
+  const fair = (drill: GrammarPoint["drills"][number]) => drill.mode !== "order" && !(drill.mode === "error" && drill.item.body.kind === "choice" && !marksWrongPart(drill.item.body.options, drill.item.body.answer, expectedAnswer(drill)));
+  const pool = allGrammarPoints.filter(point => point.unit >= unitFrom && point.unit <= unitTo).flatMap(point => point.drills.filter(fair).map(drill => ({ point, drill })));
   const picked: typeof pool = [];
   // Take turns between the points so every unit of the checkpoint is tested.
   const byPoint = shuffle([...new Set(pool.map(entry => entry.point.id))], random).map(id => shuffle(pool.filter(entry => entry.point.id === id), random));
   for (let turn = 0; picked.length < count && byPoint.some(list => list.length); turn++) { const next = byPoint[turn % byPoint.length].pop(); if (next) picked.push(next); }
   return picked.map(({ point, drill }): TestQuestion => {
     const body = drill.item.body, base = { id: drill.item.id, skill: "grammar" as const, part: "grammar" as const, type: grammarType(point), point: point.title, explanation: drill.item.explanation, review: { section: "grammar" as const, param: point.id, unit: point.unit } };
-    if (body.kind === "gap") return { ...base, kind: "gap", prompt: body.prompt, accepted: body.accepted };
+    if (body.kind === "gap") return { ...base, kind: "gap", prompt: body.prompt, instruction: gapInstruction(drill.mode === "transform" ? "transform" : "gap", body.prompt), accepted: body.accepted };
     if (body.kind !== "choice") throw new Error(`unsupported drill ${drill.item.id}`);
     // Error correction is a choice item whose options are the parts of the sentence.
-    if (drill.mode === "error") return { ...base, kind: "choice", prompt: `${body.options.join(" ")}`, options: body.options, answer: body.answer, evidence: expectedAnswer(drill), context: undefined };
+    if (drill.mode === "error") return { ...base, kind: "choice", prompt: `${body.options.join(" ")}`, instruction: findTheMistake, options: body.options, answer: body.answer, evidence: expectedAnswer(drill), context: undefined };
     return { ...base, kind: "choice", prompt: body.prompt, options: body.options, answer: body.answer };
   });
 }
@@ -42,12 +54,17 @@ async function vocabularyQuestions(unitFrom: number, unitTo: number, count: numb
   const bySet = shuffle(inRange, random).map(set => shuffle(pool.filter(entry => entry.set.unit === set.unit), random));
   for (let turn = 0; picked.length < count * 2 && bySet.some(list => list.length); turn++) { const next = bySet[turn % bySet.length].pop(); if (next) picked.push(next); }
   const questions = picked.map(({ set, word }): TestQuestion => {
-    // Distractors share the part of speech when enough words do, and never repeat a meaning.
-    const others = everyone.filter(other => other.word !== word.word && other.en !== word.en);
-    const wrong = [...shuffle(others.filter(other => other.pos === word.pos), random), ...shuffle(others.filter(other => other.pos !== word.pos), random)].filter((other, at, all) => all.findIndex(item => item.en === other.en) === at).slice(0, 3);
+    // Distractors share the part of speech when enough words do, and never repeat a meaning in any language.
+    const same = (a: typeof word, b: typeof word) => a.en === b.en || a.vi === b.vi || a.es === b.es;
+    const others = everyone.filter(other => other.word !== word.word && !same(other, word));
+    const wrong = [...shuffle(others.filter(other => other.pos === word.pos), random), ...shuffle(others.filter(other => other.pos !== word.pos), random)].filter((other, at, all) => all.findIndex(item => same(item, other)) === at).slice(0, 3);
     const options = shuffle([word, ...wrong], random);
+    // The word stays English; the question and the meanings are in the learner's language, so an A1 learner is not
+    // tested on reading English definitions harder than the word itself.
     return {
       id: `vocab-${set.unit}-${word.word}`, skill: "vocabulary", part: "vocabulary", kind: "choice", prompt: `What does “${word.word}” mean?`,
+      ask: tagged(`What does “${word.word}” mean?`, `“${word.word}” nghĩa là gì?`, `¿Qué significa “${word.word}”?`),
+      optionText: options.map(option => tagged(option.en, option.vi, option.es)),
       type: tagged(`Vocabulary · Unit ${set.unit}`, `Từ vựng · Unit ${set.unit}`, `Vocabulario · Unidad ${set.unit}`), point: null,
       options: options.map(option => option.en), answer: options.indexOf(word),
       explanation: { en: `${word.word} (${word.pos}): ${word.en}. Example: ${word.example}`, vi: `${word.word} (${word.pos}): ${word.vi}. Ví dụ: ${word.example}`, es: `${word.word} (${word.pos}): ${word.es}. Ejemplo: ${word.example}` },

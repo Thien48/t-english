@@ -96,3 +96,32 @@
 .layoutSingle{grid-template-columns:minmax(0,1fr)!important;max-width:760px}
 .review button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--text);font:inherit;cursor:pointer}
 .review button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* READING-005: timed mode clock, double/triple passage labels, IELTS question groups and typed answers. */
+.timer{display:inline-flex;align-items:center;gap:6px;margin:0 0 0 auto;font-size:calc(17px + var(--font-size-offset,0px));font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.passage h2.textLabel{margin:0 0 8px;padding-top:4px;font-size:calc(1rem + var(--font-size-offset,0px))}
+.passage h2.textLabel:not(:first-child){margin-top:28px;padding-top:20px;border-top:2px solid var(--line)}
+.groupInfo{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);line-height:1.6}
+.groupInfo>p{margin:0 0 6px}
+.groupInfo>p:last-child{margin-bottom:0}
+.question label.typed{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:0}
+.question label.typed:has(input:checked){background:none}
+.panel .typed input{width:100%;height:auto;min-height:48px;box-sizing:border-box;padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius-control);background:var(--surface);color:var(--text);font:inherit;font-size:calc(16px + var(--font-size-offset,0px))}
+.panel .typed input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.gap{font-weight:700;white-space:normal;overflow-wrap:anywhere}
+.gap[data-current]{padding:0 4px;border-bottom:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.tableWrap{max-width:100%;margin:10px 0 0;overflow-x:auto}
+.tableWrap:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tableWrap table{width:100%;border-collapse:collapse;font-size:calc(15px + var(--font-size-offset,0px))}
+.tableWrap :is(th,td){padding:6px 8px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.5}
+.tableWrap thead th{background:var(--surface)}
+.flow{margin:10px 0 0;padding:0;list-style:none;counter-reset:none}
+.flow li{position:relative;margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);line-height:1.5}
+.flow li+li{margin-top:22px}
+.flow li+li::before{content:"↓";position:absolute;top:-21px;left:50%;transform:translateX(-50%);color:var(--muted);font-weight:700}
+.summary{margin:10px 0 0;line-height:1.7}
+.summary p{margin:0 0 4px}
+/* The Start button stretches over the whole card (::after); the timed start sits above that layer as its own 44px target. */
+.card > button.timedStart{position:relative;z-index:1;min-height:44px;margin-top:-4px;padding:8px 14px;border:1px solid var(--line)!important;border-radius:10px;background:var(--soft)!important;color:var(--text);font-size:calc(14px + var(--font-size-offset,0px))}
+.card > button.timedStart::after{content:none}
+.card > button.timedStart:hover:not(:disabled){border-color:var(--accent)!important}
+.passage[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-06",
   "features": [
     {
       "id": "UI-006",
@@ -11272,7 +11272,7 @@
       "name": "Phase 2 reading item types",
       "description": "User-requested 2026-11-18. Mode: STANDARD. TOEIC Part 5 at B1, Part 6 with sentence insertion and Part 7 double/triple passages; IELTS Academic and General Training sets with T/F/NG, Y/N/NG, matching and completion types, with timed modes. Plan: harness/english-path-plan.md.",
       "priority": "P2",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "READING-004"
       ],
@@ -11323,9 +11323,55 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": null,
-      "existing_implementation": []
+      "verification_evidence": [
+        {
+          "requirement_id": "READING-005-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-06T02:54:48Z",
+          "revision": "b4bc05faa2be5c5eb9965ee1affe1ef916ede3a2",
+          "working_tree": "dirty",
+          "diff_fingerprint": "1df06ec62069ae36c9710f611e7cd7abdba61eca8917f6b0da5c04b15e7d3b82",
+          "cwd": "FE",
+          "scope": "19 FE files (exam-reading model/validator, b1-part5, phase2-texts, ielts content, exam-reading-session, reading-practice, reading-passage, i18n reading-exam(-phase2), document-schemas, lesson-activity-keys.json, unit and e2e tests); sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test (from D:, full run); node scripts/import-lessons.mjs --check; npx.cmd --no-install playwright test reading-exam-phase2, reading-exam-starter, reading, reading-mobile-access, reading-toeic, reading-tooltips, reading-words, scroll-economy, perf-001-route-js (desktop, tablet, mobile; READING005_RUN=2026-12-06 for captures)",
+          "summary": "PASS: lint and typecheck clean; 722/722 unit tests (109 files) incl. exam-reading-phase2-content (150 B1 Part 5 items, 15 per each of ten points and one per point per set, answer letters spread; 12 Part 6 texts with exactly one stand-alone sentence blank; 10 Part 7 sets, 4 triple, each with a two-text question and every text used, every quote found in the text it names; 12 IELTS sets in both modules covering T/F/NG, Y/N/NG, headings, information, features, sentence, summary, table, flow-chart and short answer; matching evidence in the named paragraph; accepted answers within the word limit; no half-overlapping evidence spans; timing 0.75/1.5 min per question rounded up; validator negative cases) and exam-reading-phase2 UI (collection, type filter and timed start; sentence insertion highlight; multi-text labels and named-text feedback both ways; IELTS lettered paragraphs, roman headings, typed gaps with over-limit marked wrong; table gaps fill as typed; timed mode warns, auto-checks at zero, unanswered count wrong). Import check 192 documents valid (143 + 49). Browser 142 passed / 8 skipped by project across the reading specs, scroll-economy and route-JS budget; new journeys per item type in light and dark with axe, no horizontal overflow, no write requests, keyboard selection, guest study, L text on a phone, timed hand-in. Fixed during the run: the timed start button sat under the card stretched-link layer, long passage panes were not keyboard-focusable, Not Given text showed twice for IELTS, timed mode could only hand in on the last step. 91 V2 captures in docs/reviews/evidence/READING-005/2026-12-06. NOT done: no database import (192 documents need import-lessons --apply with authorization); production build only as the Playwright fixture build; full --frontend suite not run (no shared code changed); item types R06/R08–R10 stay missing until completion."
+        },
+        {
+          "requirement_id": "READING-005-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-06T03:33:00Z",
+          "revision": "b4bc05faa2be5c5eb9965ee1affe1ef916ede3a2",
+          "working_tree": "dirty",
+          "diff_fingerprint": "1df06ec62069ae36c9710f611e7cd7abdba61eca8917f6b0da5c04b15e7d3b82",
+          "cwd": ".",
+          "scope": "The 19 READING-005 files fingerprinted in V1 (unchanged since), the 91 captures in docs/reviews/evidence/READING-005/2026-12-06 and the running app",
+          "procedure": "The user reviewed the B1–B2 exam reading screens (captures and app) and answered \"Tôi đã duyệt xong, hoàn tất đi\".",
+          "summary": "Approved as presented; no layout, text-size, keyboard, reduced-motion or EN/VI/ES/JA copy issues reported."
+        },
+        {
+          "requirement_id": "READING-005-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-06T03:33:00Z",
+          "revision": "b4bc05faa2be5c5eb9965ee1affe1ef916ede3a2",
+          "working_tree": "dirty",
+          "diff_fingerprint": "1df06ec62069ae36c9710f611e7cd7abdba61eca8917f6b0da5c04b15e7d3b82",
+          "cwd": ".",
+          "scope": "exam-reading-b1-part5.ts (150 items), exam-reading-phase2-texts.ts (12 Part 6 texts, 10 Part 7 sets), exam-reading-ielts.ts (12 IELTS sets), with the COURSE-002 validator output (import-lessons --check: 192 documents valid)",
+          "procedure": "The user reviewed the AI-authored content and answered \"Tôi đã duyệt xong, hoàn tất đi\". The 49 lessons were imported earlier the same day at the user's request.",
+          "summary": "Approved as a whole: answer keys, explanations, CEFR levels and format; no issues reported. Reviewer: project owner."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/reading/exam-reading.ts",
+          "observation": "Model and validator extended to B1–B2, sentence blanks, multi-passage and IELTS sets, timed pacing."
+        },
+        {
+          "path": "FE/src/features/reading/components/exam-reading-session.tsx",
+          "observation": "One session for every exam reading set, including typed IELTS gaps and timed mode."
+        }
+      ],
+      "blocked_reason": null
     },
     {
       "id": "VOCAB-010",
@@ -13443,7 +13489,7 @@
       "name": "Step-by-step grammar theory that children can follow (A2, B1, B2)",
       "description": "User-requested 2026-12-05 (\"Duyệt V2, làm tiếp A2\"), batch 2 of the CONTENT-015 plan; extended the same day to B1 and B2 (\"Sau đó làm tiếp tất cả. Làm xong thì commit push vào main\"). Mode: STANDARD (static grammar content; no database, no migration). The 13 A2, 12 B1 and 12 B2 grammar points get the same step-by-step theory as A1 (English and Vietnamese only; Spanish dropped by the user): the idea first, 3–5 steps with examples and Vietnamese translations, wrong/right pairs, a memory tip; the old rule becomes the summary. Each level chunk loads only when one of its lessons opens. Drills, answers and progress do not change.",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "completed",
       "dependencies": [
         "CONTENT-015"
       ],
@@ -13496,6 +13542,17 @@
           "scope": "FE/src/features/grammar/theory/a2.ts, FE/src/features/grammar/theory/b1.ts, FE/src/features/grammar/theory/b2.ts, FE/src/features/grammar/theory/index.ts, FE/tests/unit/grammar-theory.test.tsx, harness/content-audit/content-016-changes.md; sorted path/NUL/bytes/NUL SHA-256 (CONTENT-015 files are in its own evidence)",
           "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test (from D:, full run); npx.cmd --no-install playwright test tests/e2e/grammar.spec.ts (desktop, tablet, mobile); LanguageTool 6.6 en-GB picky on all 623 A2–B2 English theory strings (localhost:8081)",
           "summary": "PASS: lint, typecheck, 699/699 unit tests (107 files) incl. theory completeness for all 50 points at every level, per-level loading and es rendering of a B2 point; grammar e2e 25 passed / 26 skipped by project, with axe on the B1 present perfect lesson (now with theory) at 375/768/1440 light/dark and the A1 theory matrix. LanguageTool: 30 hits reviewed after filtering list lines, names, -ing forms, serial comma and a/an metalanguage; 3 lines reworded. Two wrong sentences changed so they do not repeat the lesson’s existing error list."
+        },
+        {
+          "requirement_id": "CONTENT-016-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-06T02:08:04Z",
+          "revision": "b4bc05faa2be5c5eb9965ee1affe1ef916ede3a2",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "A2–B2 step-by-step grammar theory as committed in b4bc05f and deployed from main",
+          "procedure": "The user reviewed the A2–B2 theory (app and harness/content-audit/content-016-changes.md) and answered \"Đã duyệt, hoàn tất\" when asked how to handle CONTENT-016.",
+          "summary": "Approved as a whole; no changes requested."
         }
       ],
       "blocked_reason": null,

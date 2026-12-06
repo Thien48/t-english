@@ -44,6 +44,21 @@ describe("tests page", () => {
     expect(screen.getByText("Chưa có gì. Sau khi làm bài, hãy thêm các câu bạn làm sai.")).toBeVisible();
   });
 
+  it("asks every checkpoint question in Vietnamese where the stem is not English content", async () => {
+    const user = userEvent.setup();
+    open();
+    await user.click(screen.getByRole("button", { name: "Làm checkpoint: Checkpoint sau unit 4" }));
+    let vocabulary = 0;
+    for (let at = 1; at <= 20; at++) {
+      expect(await screen.findByRole("heading", { level: 1, name: `Câu ${at}/20` })).toBeVisible();
+      expect(screen.queryByText(/^What does “/)).toBeNull();
+      const meaning = screen.queryByText(/^“.+” nghĩa là gì\?$/);
+      if (meaning) { vocabulary++; expect(meaning).toHaveAttribute("lang", "vi"); }
+      if (at < 20) await user.click(screen.getByRole("button", { name: /^Tiếp/ }));
+    }
+    expect(vocabulary).toBe(8);
+  });
+
   it("links the review lessons of a missed question", async () => {
     const user = userEvent.setup();
     open();

@@ -21,10 +21,14 @@ function storedMode(): TranslationMode {
   try { const value = localStorage.getItem(MODE_KEY); return modes.includes(value as TranslationMode) ? value as TranslationMode : "off"; } catch { return "off"; }
 }
 
-/** READING-004: an evidence span to mark in the passage after checking; `id` is the question number it links back to. */
-export type EvidenceMark = { id: number; text: string; label: string; link: string };
+/**
+ * READING-004: an evidence span to mark in the passage after checking; `id` is the question number it links back to.
+ * READING-005: `anchor` names the element when a question has a second span (another text); identical spans of several
+ * questions share one mark with one link per question.
+ */
+export type EvidenceMark = { id: number; text: string; label: string; link: string; anchor?: string };
 
-export function ReadingPassage({ lesson, evidence, activeEvidence, onEvidence }: { lesson: ReadingLesson; evidence?: readonly EvidenceMark[]; activeEvidence?: number | null; onEvidence?: (id: number) => void }) {
+export function ReadingPassage({ lesson, evidence, activeEvidence, onEvidence, labels, hideHint }: { lesson: ReadingLesson; evidence?: readonly EvidenceMark[]; activeEvidence?: number | null; onEvidence?: (id: number) => void; labels?: readonly string[]; hideHint?: boolean }) {
   const { locale } = useLocale(); const t = readingWordCopy[locale];
   const frame = useRef<HTMLDivElement>(null); const passage = useRef<HTMLDivElement>(null);
   const [tip, setTip] = useState<Tip>();
@@ -43,20 +47,28 @@ export function ReadingPassage({ lesson, evidence, activeEvidence, onEvidence }:
     ? <button className={styles.word} key={partIndex} type="button" aria-haspopup="dialog" onClick={() => open(part.word!)}>{part.text}</button>
     : part.text);
   /** Paragraph text with the evidence spans wrapped in <mark>; a numbered link goes back to the question's review. */
-  const renderText = (text: string) => {
+  /** `plain` (heading lines) marks evidence but never turns words into lookup buttons. */
+  const renderText = (text: string, plain = false) => {
+    const words_ = plain ? (value: string) => value : parts;
     const found = (evidence ?? []).map(mark => ({ mark, at: text.indexOf(mark.text) })).filter(item => item.at >= 0).sort((a, b) => a.at - b.at);
-    const marks: typeof found = []; let reach = 0;
-    for (const item of found) if (item.at >= reach) { marks.push(item); reach = item.at + item.mark.text.length; }
-    if (!marks.length) return parts(text);
-    const out = []; let position = 0;
-    for (const { mark, at } of marks) {
-      if (at > position) out.push(<Fragment key={`t${position}`}>{parts(text.slice(position, at))}</Fragment>);
-      out.push(<mark key={`m${mark.id}`} id={`evidence-${mark.id}`} className={styles.evidence} data-active={activeEvidence === mark.id ? "" : undefined}>
-        <span className="sr-only">{mark.label}: </span>{parts(mark.text)}
-        <button type="button" className={styles.evidenceLink} aria-label={mark.link} onClick={() => onEvidence?.(mark.id)}>{mark.id}</button></mark>);
-      position = at + mark.text.length;
+    const marks: { at: number; text: string; list: EvidenceMark[] }[] = []; let reach = 0;
+    for (const item of found) {
+      const last = marks.at(-1);
+      if (last && last.at === item.at && last.text === item.mark.text) last.list.push(item.mark);
+      else if (item.at >= reach) { marks.push({ at: item.at, text: item.mark.text, list: [item.mark] }); reach = item.at + item.mark.text.length; }
     }
-    if (position < text.length) out.push(<Fragment key="tail">{parts(text.slice(position))}</Fragment>);
+    if (!marks.length) return words_(text);
+    const out = []; let position = 0;
+    for (const { at, text: span, list } of marks) {
+      const [first] = list;
+      if (at > position) out.push(<Fragment key={`t${position}`}>{words_(text.slice(position, at))}</Fragment>);
+      out.push(<mark key={`m${first.anchor ?? first.id}`} id={first.anchor ?? `evidence-${first.id}`} className={styles.evidence} data-active={list.some(mark => activeEvidence === mark.id) ? "" : undefined}>
+        <span className="sr-only">{list.map(mark => mark.label).join(", ")}: </span>{words_(span)}
+        {/* A shared span keeps one id on the <mark>; the other questions' links carry their own ids so jumps still land. */}
+        {list.map((mark, index) => <button key={mark.id} id={index > 0 ? mark.anchor ?? `evidence-${mark.id}` : undefined} type="button" className={styles.evidenceLink} aria-label={mark.link} onClick={() => onEvidence?.(mark.id)}>{mark.id}</button>)}</mark>);
+      position = at + span.length;
+    }
+    if (position < text.length) out.push(<Fragment key="tail">{words_(text.slice(position))}</Fragment>);
     return out;
   };
   useEffect(() => {
@@ -82,13 +94,13 @@ export function ReadingPassage({ lesson, evidence, activeEvidence, onEvidence }:
   }, []);
   function open(value: string) { if (!validTerm(value)) return; setTerm(normalizeTerm(value)); setTip(undefined); }
   return <>
-    <p className={styles.hint}>{t.hint}</p>
+    {!hideHint && <p className={styles.hint}>{t.hint}</p>}
     {translations && <div className={styles.modes} role="group" aria-label={t.transLabel}>
       <span aria-hidden="true">{t.transLabel}</span>
       {modes.map(value => <button key={value} type="button" aria-pressed={mode === value} onClick={() => setMode(value)}>{value === "off" ? t.transOff : value === "paragraph" ? t.transParagraph : t.transSentence}</button>)}
     </div>}
     <div ref={frame} className={styles.frame}>
-      <div ref={passage} lang="en" className={styles.text} data-reading-passage>{lesson.heading && <p className={styles.heading}>{lesson.heading.map((line, index) => <span key={index}>{line}</span>)}</p>}{lesson.paragraphs.map((paragraph, index) => {
+      <div ref={passage} lang="en" className={styles.text} data-reading-passage>{lesson.heading && <p className={styles.heading}>{lesson.heading.map((line, index) => <span key={index}>{renderText(line, true)}</span>)}</p>}{lesson.paragraphs.map((paragraph, index) => {
         const translated = translations?.[index];
         if (mode === "sentence" && translated) return <div key={index} className={styles.sentences}>{splitSentences(paragraph).map((sentence, sentenceIndex) => <div key={sentenceIndex} className={styles.pair}>
           <p>{renderText(sentence)}</p>
@@ -97,7 +109,7 @@ export function ReadingPassage({ lesson, evidence, activeEvidence, onEvidence }:
         const shown = mode === "paragraph" || openParagraphs.has(index);
         const id = `${lesson.id}-translation-${index}`;
         return <div key={index} className={styles.block}>
-          <p>{renderText(paragraph)}</p>
+          <p>{labels?.[index] && <strong className={styles.paragraphLabel}>{labels[index]}</strong>}{renderText(paragraph)}</p>
           {translated && shown && <p id={id} lang={contentLocale} className={styles.translation} data-translation>{translated.join(" ")}</p>}
           {translated && mode === "off" && <button type="button" className={styles.paragraphToggle} aria-expanded={shown} aria-controls={shown ? id : undefined} onClick={() => toggleParagraph(index)}><Languages size={16} aria-hidden="true" />{shown ? t.transHide : t.transShow}</button>}
         </div>;

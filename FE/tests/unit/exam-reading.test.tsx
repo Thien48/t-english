@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { expect, it } from "vitest";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { ReadingPractice } from "@/features/reading/components/reading-practice";
-import { examReadingSets, part5Sets, part6Sets, tfngSets, noticeSets } from "@/features/reading/exam-reading-sets";
+import { starterReadingSets as examReadingSets, part5Sets, part6Sets, tfngSets, noticeSets } from "@/features/reading/exam-reading-sets";
 import { readingExamCopy } from "@/i18n/reading-exam";
 import { optionLetter } from "@/i18n/reading-toeic";
 

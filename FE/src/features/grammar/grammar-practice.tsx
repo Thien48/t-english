@@ -13,6 +13,7 @@ import { useLocale } from "@/i18n/locale-provider";
 import { grammarCopy } from "@/i18n/grammar";
 import { lessonStepsCopy } from "@/i18n/lesson-steps";
 import { learningContentLocale, type Locale } from "@/i18n/messages";
+import { gapHint } from "./gap-hint";
 import { checkDrill, type DrillAnswer, type DrillResult } from "./check";
 import { extraDrills } from "./extra-drills";
 import { viGrammarTerms } from "./glossary";
@@ -227,7 +228,9 @@ function DrillInput({ drill, answer, locked, invalid, onAnswer }: { drill: Drill
   const { locale } = useLocale();
   const t = grammarCopy[locale];
   const body = drill.item.body;
-  const describedBy = invalid ? "grammar-empty" : undefined;
+  const hint = body.kind === "gap" ? gapHint(body.prompt) : null;
+  const hintText = hint ? `${t.hintLabel}: ${hint[learningContentLocale(locale)]}` : null;
+  const describedBy = [invalid ? "grammar-empty" : null, hintText ? "grammar-gap-hint" : null].filter(Boolean).join(" ") || undefined;
 
   if (body.kind === "choice") {
     const chosen = answer?.kind === "index" ? answer.value : null;
@@ -248,6 +251,7 @@ function DrillInput({ drill, answer, locked, invalid, onAnswer }: { drill: Drill
     const text = answer?.kind === "text" ? answer.value : "";
     return <div className={styles.choice}>
       <p className={styles.prompt} lang="en">{body.prompt}</p>
+      {hintText && <p className={styles.hint} id="grammar-gap-hint">{hintText}</p>}
       <label className={styles.field}><span className={styles.label}>{t.answer}</span>
         <input type="text" lang="en" value={text} readOnly={locked} spellCheck={false} autoCapitalize="none" autoComplete="off" autoCorrect="off"
           aria-invalid={invalid || undefined} aria-describedby={describedBy}

@@ -16,7 +16,7 @@ import { useLocale } from "@/i18n/locale-provider";
 import { learningContentLocale } from "@/i18n/messages";
 import { testsCopy } from "@/i18n/tests";
 import {
-  CHECKPOINT, READINESS, addWrong, autoSubmitsAtZero, canPause, checkpointRange, checkpointUnits, clockText, groupLog, isAnswered, isCorrect, mockSections, readiness, scoreTest, submitsWithoutConfirmation,
+  CHECKPOINT, READINESS, addWrong, autoSubmitsAtZero, canPause, checkpointRange, checkpointUnits, clockText, groupLog, isAnswered, isCorrect, mockSections, optionLabel, readiness, scoreTest, stemText, submitsWithoutConfirmation,
   suggestFor, tick, timerWarning, type Answers, type LogEntry, type MockFormat, type Mode, type Review, type SectionId, type TestQuestion,
 } from "./test-logic";
 import styles from "./tests-practice.module.css";
@@ -168,6 +168,8 @@ function TestRun({ session, mode, onFinish, onQuit }: { session: Session; mode: 
   const sectionName = section.id === "checkpoint" ? "" : t.result.skills[section.id];
   const transcript = question.audio?.map(segment => `${segment.speaker ? `${segment.speaker}: ` : ""}${segment.text}`) ?? [];
   const playing = speech.playing === question.id;
+  const content = learningContentLocale(locale);
+  const stem = stemText(question, content);
 
   return <section className={styles.session} aria-labelledby="test-run-title" lang={locale}>
     <LessonBackBar><button className={styles.secondary} type="button" onClick={() => { speech.stop(); onQuit(); }}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.run.quit}</span></button></LessonBackBar>
@@ -196,12 +198,13 @@ function TestRun({ session, mode, onFinish, onQuit }: { session: Session; mode: 
       </div>}
       {speech.error && <p role="alert" className={styles.muted}>{speech.error === "unsupported" ? t.run.audioUnsupported : t.run.audioFailed}</p>}
       {question.audio && showTranscript === question.id && <div className={styles.transcript} lang="en"><p className={styles.label}>{t.run.transcript}</p>{transcript.map((line, at) => <span key={at}>{line}</span>)}</div>}
-      <p className={styles.prompt} lang="en">{question.prompt}</p>
+      {question.instruction && <p className={styles.label}>{question.instruction[content]}</p>}
+      <p className={styles.prompt} lang={stem.lang}>{stem.text}</p>
       {question.kind === "choice" ? <fieldset className={styles.options}>
         <legend className={styles.label}>{t.run.options}</legend>
-        {question.options!.map((option, at) => <label key={`${question.id}-${at}`} data-chosen={answers[question.id] === at ? "" : undefined}>
-          <input type="radio" name={`test-${question.id}`} checked={answers[question.id] === at} onChange={() => answer(at)} /><span lang="en">{option}</span>
-        </label>)}
+        {question.options!.map((_, at) => { const option = optionLabel(question, at, content); return <label key={`${question.id}-${at}`} data-chosen={answers[question.id] === at ? "" : undefined}>
+          <input type="radio" name={`test-${question.id}`} checked={answers[question.id] === at} onChange={() => answer(at)} /><span lang={option.lang}>{option.text}</span>
+        </label>; })}
       </fieldset> : <label className={styles.field}><span className={styles.label}>{t.run.answer}</span>
         <input type="text" lang="en" value={typeof answers[question.id] === "string" ? answers[question.id] as string : ""} spellCheck={false} autoCapitalize="none" autoComplete="off" autoCorrect="off"
           aria-describedby={question.limit ? "test-limit" : undefined} onChange={event => answer(event.target.value)} />
@@ -227,7 +230,9 @@ function TestRun({ session, mode, onFinish, onQuit }: { session: Session; mode: 
 function AnswerText({ question, answer }: { question: TestQuestion; answer: number | string | undefined }) {
   const { locale } = useLocale();
   if (!isAnswered(answer)) return <>{testsCopy[locale].result.blank}</>;
-  return <span lang="en">{question.kind === "choice" ? question.options![answer as number] : String(answer)}</span>;
+  if (question.kind !== "choice") return <span lang="en">{String(answer)}</span>;
+  const option = optionLabel(question, answer as number, learningContentLocale(locale));
+  return <span lang={option.lang}>{option.text}</span>;
 }
 
 function QuestionReview({ question, answer, log, setLog }: { question: TestQuestion; answer: number | string | undefined; log?: readonly LogEntry[]; setLog?: (next: LogEntry[]) => void }) {
@@ -235,12 +240,13 @@ function QuestionReview({ question, answer, log, setLog }: { question: TestQuest
   const t = testsCopy[locale];
   const content = learningContentLocale(locale);
   const logged = log?.some(entry => entry.question.id === question.id);
-  const expected = question.kind === "choice" ? question.options![question.answer!] : question.accepted![0];
+  const expected = question.kind === "choice" ? optionLabel(question, question.answer!, content) : { text: question.accepted![0], lang: "en" };
+  const stem = stemText(question, content);
   return <li className={styles.review}>
     <p className={styles.label}>{t.result.skills[question.skill]} · {question.type[content]}</p>
-    <p lang="en">{question.prompt}</p>
+    <p lang={stem.lang}>{stem.text}</p>
     <p className={styles.wrong}><X size={16} aria-hidden="true" /> {t.result.your}: <AnswerText question={question} answer={answer} /></p>
-    <p className={styles.right}><Check size={16} aria-hidden="true" /> {t.result.correct}: <span lang="en">{expected}</span></p>
+    <p className={styles.right}><Check size={16} aria-hidden="true" /> {t.result.correct}: <span lang={expected.lang}>{expected.text}</span></p>
     {question.explanation && <p>{t.result.explanation}: <Emphasis text={question.explanation[content]} english={content === "vi"} terms={content === "vi" ? viGrammarTerms : undefined} /></p>}
     {question.evidence && <p>{t.result.evidence}: <span lang="en">“{question.evidence}”</span></p>}
     <div className={styles.links}>
@@ -324,10 +330,13 @@ function ErrorLog({ log, setLog }: { log: LogEntry[]; setLog: (next: LogEntry[])
 function QuestionLogRow({ entry, onRemove }: { entry: LogEntry; onRemove: () => void }) {
   const { locale } = useLocale();
   const t = testsCopy[locale];
-  const expected = entry.question.kind === "choice" ? entry.question.options![entry.question.answer!] : entry.question.accepted![0];
+  const content = learningContentLocale(locale);
+  const { question } = entry;
+  const expected = question.kind === "choice" ? optionLabel(question, question.answer!, content) : { text: question.accepted![0], lang: "en" };
+  const stem = stemText(question, content);
   return <li className={styles.review}>
-    <p lang="en">{entry.question.prompt}</p>
-    <p className={styles.right}>{t.result.correct}: <span lang="en">{expected}</span></p>
+    <p lang={stem.lang}>{stem.text}</p>
+    <p className={styles.right}>{t.result.correct}: <span lang={expected.lang}>{expected.text}</span></p>
     <div className={styles.links}><ReviewLink review={entry.question.review} /><button type="button" className={styles.secondary} onClick={onRemove}>{t.log.remove}</button></div>
   </li>;
 }

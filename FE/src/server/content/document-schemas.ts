@@ -76,9 +76,10 @@ const formListening = z.strictObject({
 });
 
 // READING-004: A1–A2+ exam-style reading sets. "A2+" is an editorial tag kept in the body; the lessons.cefr column stays A2.
-const examLevel = z.enum(["A1", "A2", "A2+"]);
-const examPoint = z.enum(["word-form", "tense", "preposition", "conjunction", "pronoun", "vocabulary"]);
-const examTextType = z.enum(["email", "notice", "advertisement", "article", "message"]);
+// READING-005 adds B1–B2 sets, four B1 grammar points, the Part 6 sentence blank and more text types.
+const examLevel = z.enum(["A1", "A2", "A2+", "B1", "B2"]);
+const examPoint = z.enum(["word-form", "tense", "preposition", "conjunction", "pronoun", "vocabulary", "passive", "relative-clause", "gerund-infinitive", "comparison"]);
+const examTextType = z.enum(["email", "notice", "advertisement", "article", "message", "memo", "schedule", "form", "review", "webpage", "invoice"]);
 const four = z.tuple([text, text, text, text]);
 const examPart5 = z.strictObject({
   set: z.strictObject({
@@ -89,8 +90,36 @@ const examPart5 = z.strictObject({
 const examPart6 = z.strictObject({
   set: z.strictObject({
     id, kind: z.literal("part6"), level: examLevel, title: text, textType: examTextType, heading: z.array(text).optional(), paragraphs: z.array(text).min(1),
-    blanks: z.array(z.strictObject({ id: text, point: examPoint, options: four, correctIndex: z.number().int().min(0).max(3), clue: text })).min(1),
+    blanks: z.array(z.strictObject({ id: text, point: z.union([examPoint, z.literal("sentence")]), options: four, correctIndex: z.number().int().min(0).max(3), clue: text })).min(1),
   }),
+});
+const phase2Level = z.enum(["B1", "B2"]);
+const examMulti = z.strictObject({
+  set: z.strictObject({
+    id, kind: z.literal("multi"), level: phase2Level, title: text,
+    passages: z.array(z.strictObject({ textType: examTextType, heading: z.array(text).optional(), paragraphs: z.array(text).min(1) })).min(2).max(3),
+    questions: z.array(z.strictObject({ id: text, prompt: text, options: four, correctIndex: z.number().int().min(0).max(3), evidence: z.array(z.strictObject({ passage: z.number().int().min(0).max(2), text })).min(1).max(2) })).min(1),
+  }),
+});
+const choiceItem = z.strictObject({ id: text, prompt: text, answer: z.number().int().nonnegative(), evidence: text.nullable() });
+const ieltsGroup = z.discriminatedUnion("type", [
+  z.strictObject({ type: z.enum(["tfng", "ynng"]), items: z.array(choiceItem).min(1) }),
+  z.strictObject({ type: z.literal("headings"), headings: z.array(text).min(2).max(10), items: z.array(choiceItem.extend({ paragraph: z.number().int().nonnegative() })).min(1) }),
+  z.strictObject({ type: z.literal("information"), items: z.array(choiceItem).min(1) }),
+  z.strictObject({ type: z.literal("features"), features: z.array(text).min(2).max(8), items: z.array(choiceItem).min(1) }),
+  z.strictObject({
+    type: z.literal("completion"), form: z.enum(["sentence", "summary", "table", "flow-chart", "short-answer"]),
+    limit: z.strictObject({ words: z.number().int().min(0).max(3), number: z.boolean() }),
+    context: z.discriminatedUnion("kind", [
+      z.strictObject({ kind: z.literal("table"), headers: z.array(text).min(2), rows: z.array(z.array(text).min(2)).min(1) }),
+      z.strictObject({ kind: z.literal("flow"), steps: z.array(text).min(2) }),
+      z.strictObject({ kind: z.literal("summary"), title: text, text }),
+    ]).optional(),
+    items: z.array(z.strictObject({ id: text, prompt: text.optional(), accepted: z.array(text).min(1), evidence: text })).min(1),
+  }),
+]);
+const examIelts = z.strictObject({
+  set: z.strictObject({ id, kind: z.literal("ielts"), module: z.enum(["academic", "general"]), level: phase2Level, title: text, paragraphs: z.array(text).min(2).max(10), groups: z.array(ieltsGroup).min(1) }),
 });
 const examPassage = z.strictObject({
   set: z.strictObject({
@@ -143,7 +172,7 @@ export function documentIssues(document: LessonDocument): string[] {
     searchedTerm: text, resolvedTerm: text, exampleTranslation: z.string(),
   });
   const examReading = document.section === "reading" && document.format.startsWith("exam-");
-  const schema = examReading ? (document.format === "exam-part5" ? examPart5 : document.format === "exam-part6" ? examPart6 : examPassage) : document.section === "reading" ? z.strictObject({
+  const schema = examReading ? (document.format === "exam-part5" ? examPart5 : document.format === "exam-part6" ? examPart6 : document.format === "exam-part7-multi" ? examMulti : document.format === "exam-ielts" ? examIelts : examPassage) : document.section === "reading" ? z.strictObject({
     lesson: readingLesson,
     authoredWords: z.record(z.string(), authoredWord),
     sentenceTranslations: z.strictObject({ vi: z.array(z.array(text)).optional(), es: z.array(z.array(text)).optional() }),

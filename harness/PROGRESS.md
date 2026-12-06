@@ -1,5 +1,26 @@
 # Progress
 
+## 2026-12-06 — READING-005 completed
+
+- The user reviewed the B1–B2 exam reading screens and content and the 20 reworded grammar drills and answered "Tôi đã duyệt xong, hoàn tất đi". Recorded READING-005-V2 and V3 (pass, fingerprint of the 19 reviewed files unchanged from V1), status `completed`.
+- Flipped item types R06, R08, R09, R10 to `available` in item-types.ts. PASS: lint, typecheck, unit course-validator, content-audit, exam-reading-phase2-content and lesson keys 71/71, `node harness/verify.mjs` (135 features, 112 completed). Nothing committed.
+
+## 2026-12-06 — Checkpoint fix (TEST-001 follow-up, user report)
+
+- The user reported an unclear checkpoint item ("He teacher at my school." with the parts as options) and English vocabulary questions in the Vietnamese interface.
+- Error-finding items now show "Chọn phần sai trong câu." (EN/VI/ES), and items whose mistake is a missing word are left out of checkpoints (`marksWrongPart`): 6 of the error drills, 2 at A1 (He teacher…, My father is doctor…), 2 at A2, 2 at B2. They stay in grammar practice, where the corrected sentence follows.
+- Vocabulary items ask "“word” nghĩa là gì?" / "¿Qué significa…?" with the meanings in the learner's language (English for EN and JA); distractors never repeat a meaning in any language. Reviews and the error log show the same text.
+- PASS: lint, typecheck, unit test-banks/test-logic/tests-ui 30/30, e2e tests-checkpoints 13 passed / 14 skipped. Nothing committed.
+- Typed gaps (second report: "The shops ___ open on Sunday. (negative)" marked "are" wrong): `gapHint` explains each bracket tag in EN/VI/ES under the prompt (grammar page and checkpoint); `sameAnswer` accepts short and full forms (aren't = are not, 've = have) in grammar and checkpoints, never a missing possessive apostrophe; 20 ambiguous drills reworded or given extra accepted answers, listed in harness/content-audit/grammar-gap-clarity-changes.md for re-approval.
+- PASS: lint, typecheck, import check 192 documents, unit grammar-gap-answers + test-banks + tests-ui + grammar content/ui + lesson keys 54/54 and 18/18, e2e grammar + tests-checkpoints 38 passed / 40 skipped. No database import; nothing committed.
+- Import run at the user's request ("Chạy import lessons đi"): `import-lessons --dry-run` showed 49 new (READING-005 B1–B2 exam sets), 0 changed, 0 archived; `--apply` published the 49; a second dry run shows 0 changes (192 unchanged). The reworded grammar drills are static catalogs, not lesson documents, so the import has nothing to change for them. Nothing committed.
+
+## 2026-12-06 — CONTENT-016 completed; READING-005 Phase 2 reading (V1 pass; V2 and V3 wait on the user)
+
+- The user approved CONTENT-016 V2 ("Đã duyệt, hoàn tất") and chose READING-005 as the next feature.
+- READING-005: a new "Exam B1–B2" reading collection with a task-type filter. 150 B1 Part 5 items (ten points incl. passive, relative clauses, gerund/infinitive, comparison), 12 Part 6 texts each with one sentence-insertion blank, 10 Part 7 double/triple-passage sets whose feedback names the text, 12 IELTS sets (6 Academic, 6 General Training) with T/F/NG, Y/N/NG, matching headings/information/features (tap or keyboard) and sentence/summary/table/flow-chart/short-answer gaps with word limits. Timed mode scales TOEIC 75 min/100 and IELTS 60 min/40 to the set and checks answers at zero. All content is original and AI-authored.
+- PASS V1: lint, typecheck, 722/722 unit, import check 192 documents, browser 142 passed / 8 skipped (reading specs, scroll-economy, route-JS). 91 captures in docs/reviews/evidence/READING-005/2026-12-06. No database import; nothing committed.
+
 ## 2026-12-05 — CONTENT-015 completed; CONTENT-016 A2–B2 theory (V1 pass; V2 after commit, at the user's request)
 
 - The user approved CONTENT-015 V2 ("Duyệt V2, làm tiếp A2"), then asked to do all remaining levels, commit and push to main, and shut the computer down ("Sau đó làm tiếp tất cả. Làm xong thì commit push vào main rồi tắt máy tính của tôi nhé").

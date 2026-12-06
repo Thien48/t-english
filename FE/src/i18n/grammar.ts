@@ -8,7 +8,7 @@ export type GrammarCopy = {
   unit: (unit: number) => string; drills: (count: number) => string; open: string; coreInventory: string;
   back: string; rule: string; forms: string; examples: string; errors: string; wrong: string; right: string; practise: string;
   modes: Record<DrillMode, string>; instructions: Record<DrillMode, string>;
-  options: string; answer: string; tiles: string; built: string; builtEmpty: string;
+  hintLabel: string; options: string; answer: string; tiles: string; built: string; builtEmpty: string;
   addWord: (word: string) => string; removeWord: (word: string) => string; undo: string; clear: string;
   check: string; tryAgain: string; next: string; finish: string; skip: string; empty: string;
   correct: string; incorrect: string; yourAnswer: string; expected: string; corrected: string; why: string;
@@ -27,6 +27,7 @@ export const grammarCopy: Record<Locale, GrammarCopy> = {
     unit: unit => `Unit ${unit}`, drills: count => `${count} exercises`, open: "Open", coreInventory: "Core Inventory",
     back: "All grammar", rule: "Rule", forms: "Forms", examples: "Examples", errors: "Common mistakes", wrong: "Wrong", right: "Right", practise: "Practise",
     modes: { choice: "Choose the answer", gap: "Fill the gap", order: "Put the words in order", error: "Find the mistake", transform: "Rewrite the sentence" },
+    hintLabel: "Hint",
     instructions: {
       choice: "Choose the word or sentence that fits.",
       gap: "Type the missing word or words.",
@@ -53,6 +54,7 @@ export const grammarCopy: Record<Locale, GrammarCopy> = {
     unit: unit => `Unit ${unit}`, drills: count => `${count} bài tập`, open: "Mở", coreInventory: "Core Inventory",
     back: "Tất cả ngữ pháp", rule: "Quy tắc", forms: "Cấu trúc", examples: "Ví dụ", errors: "Lỗi thường gặp", wrong: "Sai", right: "Đúng", practise: "Luyện tập",
     modes: { choice: "Chọn đáp án", gap: "Điền vào chỗ trống", order: "Sắp xếp câu", error: "Tìm lỗi sai", transform: "Viết lại câu" },
+    hintLabel: "Gợi ý",
     instructions: {
       choice: "Chọn từ hoặc câu phù hợp.",
       gap: "Gõ từ còn thiếu.",
@@ -79,6 +81,7 @@ export const grammarCopy: Record<Locale, GrammarCopy> = {
     unit: unit => `Unidad ${unit}`, drills: count => `${count} ejercicios`, open: "Abrir", coreInventory: "Core Inventory",
     back: "Toda la gramática", rule: "Regla", forms: "Formas", examples: "Ejemplos", errors: "Errores frecuentes", wrong: "Incorrecto", right: "Correcto", practise: "Practicar",
     modes: { choice: "Elige la respuesta", gap: "Completa el hueco", order: "Ordena las palabras", error: "Encuentra el error", transform: "Reescribe la frase" },
+    hintLabel: "Pista",
     instructions: {
       choice: "Elige la palabra o frase correcta.",
       gap: "Escribe la palabra o palabras que faltan.",
@@ -105,6 +108,7 @@ export const grammarCopy: Record<Locale, GrammarCopy> = {
     unit: unit => `ユニット ${unit}`, drills: count => `${count} 問`, open: "開く", coreInventory: "Core Inventory",
     back: "文法一覧", rule: "ルール", forms: "形", examples: "例文", errors: "よくある間違い", wrong: "誤", right: "正", practise: "練習する",
     modes: { choice: "答えを選ぶ", gap: "空所補充", order: "並べ替え", error: "誤りを探す", transform: "書き換え" },
+    hintLabel: "ヒント",
     instructions: {
       choice: "合う語または文を選んでください。",
       gap: "空所に入る語を入力してください。",

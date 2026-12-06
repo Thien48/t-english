@@ -7,7 +7,7 @@ import { LessonBackBar } from "@/components/lesson-back-bar";
 
 import { AppCard } from "@/components/app-card";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, RotateCcw, Check, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, RotateCcw, Check, Timer, X } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
 import { learningContentLocale } from "@/i18n/messages";
 import type { ReadingLesson } from "../catalog";
@@ -21,8 +21,9 @@ import { useLessonParam } from "@/components/use-lesson-param";
 import { lessonStepsCopy } from "@/i18n/lesson-steps";
 import { ReadingPassage } from "./reading-passage";
 import { ExamReadingSession } from "./exam-reading-session";
-import { examReadingFormats, questionCount, type ExamReadingSet } from "../exam-reading";
+import { examReadingFormats, isPhase2, questionCount, timedMinutes, type ExamReadingSet } from "../exam-reading";
 import { readingExamCopy } from "@/i18n/reading-exam";
+import { readingPhase2Copy, type ReadingPhase2Filter } from "@/i18n/reading-exam-phase2";
 import styles from "./reading-practice.module.css";
 
 export function ReadingPractice() {
@@ -36,12 +37,20 @@ export function ReadingPractice() {
   };
   // READING-004: A1–A2+ exam-style sets form the "Exam starter" collection.
   const e = readingExamCopy[locale];
-  const starterSets = rows.filter(row => (examReadingFormats as readonly string[]).includes(row.format)).map(row => lessonFromRow<ExamReadingSet>(row));
+  // READING-005: B1–B2 sets form the "Exam B1–B2" collection with a task-type filter and an optional timed mode.
+  const p = readingPhase2Copy[locale];
+  const examSets = rows.filter(row => (examReadingFormats as readonly string[]).includes(row.format)).map(row => lessonFromRow<ExamReadingSet>(row));
+  const starterSets = examSets.filter(item => !isPhase2(item)); const phase2Sets = examSets.filter(isPhase2);
   const [level, setLevel] = useState<string>("all");
-  const [collection, setCollection] = useState<"stories" | "toeic" | "ielts" | "starter">("stories");
-  const [examSet, setExamSet] = useState<ExamReadingSet | null>(null);
-  const source: readonly ReadingLesson[] = collection === "starter" ? [] : collections[collection];
-  const levels = collection === "starter" ? [...new Set(starterSets.map(item => item.level))].toSorted() : [...new Set(source.map(item => item.level))].toSorted();
+  const [kind, setKind] = useState<ReadingPhase2Filter>("all");
+  const [collection, setCollection] = useState<"stories" | "toeic" | "ielts" | "starter" | "phase2">("stories");
+  const [examSet, setExamSet] = useState<ExamReadingSet | null>(null); const [timed, setTimed] = useState(false);
+  const exam = collection === "starter" || collection === "phase2";
+  const examList = collection === "phase2" ? phase2Sets : starterSets;
+  const source: readonly ReadingLesson[] = exam ? [] : collections[collection];
+  const levels = exam ? [...new Set(examList.map(item => item.level))].toSorted() : [...new Set(source.map(item => item.level))].toSorted();
+  const shownExam = examList.filter(item => (level === "all" || item.level === level) && (collection !== "phase2" || kind === "all" || item.kind === kind));
+  const startExam = (item: ExamReadingSet, withClock: boolean) => { setTimed(withClock); setExamSet(item); };
   const shown = level === "all" ? source : source.filter(item => item.level === level);
   const [lesson, setLesson] = useState<ReadingLesson | null>(null);
   const libraryTitle = useRef<HTMLHeadingElement>(null);
@@ -52,11 +61,11 @@ export function ReadingPractice() {
       const found = list.find(item => item.id === id);
       if (found) { setCollection(name); setLesson(found); return true; }
     }
-    const exam = starterSets.find(item => item.id === id);
-    if (exam) { setCollection("starter"); setExamSet(exam); return true; }
+    const found = examSets.find(item => item.id === id);
+    if (found) { setCollection(isPhase2(found) ? "phase2" : "starter"); startExam(found, false); return true; }
     return false;
   }, "lesson", content.isSuccess);
-  if (examSet) return <ExamReadingSession key={examSet.id} set={examSet} onExit={() => { setExamSet(null); setReturned(true); }} />;
+  if (examSet) return <ExamReadingSession key={`${examSet.id}:${timed}`} set={examSet} timed={timed} onExit={() => { setExamSet(null); setReturned(true); }} />;
   if (lesson) return <ReadingSession key={lesson.id} lesson={lesson} onExit={() => { setLesson(null); setReturned(true); }} />;
   return <section className={styles.panel} aria-labelledby="reading-title">
     <header className={styles.heading}>
@@ -71,19 +80,23 @@ export function ReadingPractice() {
 
     <div className={styles.stickyFilters}>
       <fieldset className={styles.filters}><legend>{x.collection}</legend>
-        {(["stories", "toeic", "ielts", "starter"] as const).map(value => <label key={value}><input type="radio" name="reading-collection" checked={collection === value} onChange={() => { setCollection(value); setLevel("all"); }} />{value === "starter" ? e.starter : x[value]}</label>)}
+        {(["stories", "toeic", "ielts", "starter", "phase2"] as const).map(value => <label key={value}><input type="radio" name="reading-collection" checked={collection === value} onChange={() => { setCollection(value); setLevel("all"); setKind("all"); }} />{value === "starter" ? e.starter : value === "phase2" ? p.phase2 : x[value]}</label>)}
       </fieldset>
+      {collection === "phase2" && <fieldset className={styles.filters}><legend>{p.typeLegend}</legend>
+        {(["all", "part5", "part6", "multi", "ielts"] as const).map(value => <label key={value}><input type="radio" name="reading-kind" checked={kind === value} onChange={() => setKind(value)} />{p.filters[value]}</label>)}
+      </fieldset>}
       <fieldset className={styles.filters}><legend>{t.readingLevel}</legend>
         {(["all", ...levels] as const).map(value => <label key={value}><input type="radio" name="reading-level" checked={level === value} onChange={() => setLevel(value)} />{value === "all" ? t.readingAll : value}</label>)}
       </fieldset>
     </div>
     {(collection === "toeic" || collection === "ielts") && <section className={styles.toeicIntro} aria-labelledby="reading-toeic-title"><h2 id="reading-toeic-title">{collection === "toeic" ? x.toeicTitle : x.ieltsTitle}</h2><p>{collection === "toeic" ? x.toeicNotice : x.ieltsNotice}</p></section>}
-    {collection === "starter" && <>
-      <section className={styles.toeicIntro} aria-labelledby="reading-starter-title"><h2 id="reading-starter-title">{e.starterTitle}</h2><p>{e.starterNotice}</p></section>
-      <div key={`starter:${level}`} className={styles.cards}>{content.isSuccess && starterSets.filter(item => level === "all" || item.level === level).map(item => <AppCard className={styles.card} key={item.id}>
-        <BookOpen aria-hidden="true" size={24} /><span className={styles.level}>{item.level}</span><FinishedBadge section="reading" id={item.id} /><span className={styles.textType}>{starterTag(item, e)}</span>
+    {exam && <>
+      <section className={styles.toeicIntro} aria-labelledby="reading-starter-title"><h2 id="reading-starter-title">{collection === "phase2" ? p.phase2Title : e.starterTitle}</h2><p>{collection === "phase2" ? p.phase2Notice : e.starterNotice}</p></section>
+      <div key={`${collection}:${level}:${kind}`} className={styles.cards}>{content.isSuccess && shownExam.map(item => <AppCard className={styles.card} key={item.id}>
+        <BookOpen aria-hidden="true" size={24} /><span className={styles.level}>{item.level}</span><FinishedBadge section="reading" id={item.id} /><span className={styles.textType}>{starterTag(item, e, p)}</span>
         <h2 lang="en">{item.title}</h2><p>{questionCount(item)} {t.readingQuestionsCount}</p>
-        <button type="button" onClick={() => setExamSet(item)} aria-label={`${t.readingStart}: ${item.title}`}>{t.readingStart}<ArrowRight size={17} aria-hidden="true" /></button>
+        <button type="button" onClick={() => startExam(item, false)} aria-label={`${t.readingStart}: ${item.title}`}>{t.readingStart}<ArrowRight size={17} aria-hidden="true" /></button>
+        {isPhase2(item) && <button type="button" className={styles.timedStart} onClick={() => startExam(item, true)} aria-label={`${p.timed(timedMinutes(item))}: ${item.title}`}><Timer size={17} aria-hidden="true" />{p.timed(timedMinutes(item))}</button>}
       </AppCard>)}</div></>}
     <div key={`${collection}:${level}`} className={styles.cards}>{content.isSuccess && collection !== "starter" && shown.toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <AppCard className={styles.card} key={item.id}>
       <BookOpen aria-hidden="true" size={24} /><span className={styles.level}>{item.level}</span><FinishedBadge section="reading" id={item.id} />{item.textType && <span className={styles.textType}>{x[item.textType]}</span>}
@@ -178,8 +191,10 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
   </section>;
 }
 
-function starterTag(item: ExamReadingSet, e: (typeof readingExamCopy)["en"]) {
+function starterTag(item: ExamReadingSet, e: (typeof readingExamCopy)["en"], p: (typeof readingPhase2Copy)["en"]) {
   if (item.kind === "part5") return e.part5;
   if (item.kind === "part6") return e.part6;
+  if (item.kind === "multi") return p.multi;
+  if (item.kind === "ielts") return p.ielts[item.module];
   return item.variant === "part7" ? e.part7 : item.variant === "notice" ? e.notice : e.tfng;
 }

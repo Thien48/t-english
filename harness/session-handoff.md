@@ -1,5 +1,11 @@
 # Session handoff
 
+## 2026-12-06 — READING-005 completed; checkpoint and grammar-gap fixes; nothing committed
+
+- READING-005 (B1–B2 exam reading) is `completed`: V1 pass, V2 and V3 approved by the user. The 49 lessons are imported (a dry run shows 0 changes, 192 unchanged). R06, R08, R09, R10 are `available` in FE/src/features/course/item-types.ts.
+- Also done this session at the user's request: checkpoint fixes (localized vocabulary question and meanings, error-finding instruction, missing-word items left out) and typed-gap clarity (gapHint, sameAnswer, 20 reworded drills approved with the batch; list in harness/content-audit/grammar-gap-clarity-changes.md). Grammar drills are static catalogs, not imported lessons.
+- No feature is in progress. Working tree is dirty and nothing is committed (HEAD b4bc05f); commit, push and deploy only on the user's explicit request.
+
 ## 2026-12-05 — CONTENT-016 waiting on V2 (user review after deploy)
 
 - All 50 grammar points have step-by-step theory (CONTENT-015 completed for A1; CONTENT-016 A2–B2 has V1 passing). At the user's request the work was committed and pushed to main before their review; V2 is the user's reading of harness/content-audit/content-016-changes.md and the deployed app. Changes they ask for go into a follow-up; after V2, complete CONTENT-016.

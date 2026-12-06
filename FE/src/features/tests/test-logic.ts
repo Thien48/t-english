@@ -1,6 +1,6 @@
 import type { LearningContentLocale } from "@/i18n/messages";
 import { matchesExamAnswer, withinWordLimit, type WordLimit } from "@/features/listening/exam-listening-logic";
-import { normalizeAnswer } from "@/features/grammar/check";
+import { sameAnswer } from "@/features/grammar/check";
 import type { Segment } from "@/features/listening/use-script-speech";
 
 // TEST-001: unit checkpoints, timed section practice and a Phase 1 mock. This module holds no content, so the page can
@@ -25,19 +25,48 @@ export type TestQuestion = {
   type: Localized;
   /** Tested grammar point, for the error log's second grouping; empty when none applies. */
   point: Localized | null;
+  /** The question in English: shown during the test unless `ask` gives it in the learner's language, and used in reviews. */
   prompt: string;
+  /** The question in the learner's language, for items whose stem is not English content (vocabulary meaning). */
+  ask?: Localized;
+  /** What to do, in the learner's language, for item types that the stem alone does not explain (error finding). */
+  instruction?: Localized;
   /** Passage paragraphs shown with the question. */
   context?: string[];
   /** Read aloud by the browser's voice; the text is only shown after the test (and on request when audio fails). */
   audio?: Segment[];
   kind: "choice" | "gap";
   options?: string[]; answer?: number;
+  /** Options in the learner's language, index for index with `options` (vocabulary meanings); `options` stays English. */
+  optionText?: Localized[];
   accepted?: string[]; limit?: WordLimit;
   explanation?: Localized;
   /** Text that supports the answer, shown in the review. */
   evidence?: string;
   review: Review;
 };
+
+/** The text and language of a choice option for a learner whose content language is `content`. */
+export function optionLabel(question: TestQuestion, at: number, content: LearningContentLocale): { text: string; lang: string } {
+  const local = question.optionText?.[at];
+  return local ? { text: local[content], lang: content } : { text: question.options![at], lang: "en" };
+}
+
+/** The stem to show while testing: the localized question when there is one, otherwise the English prompt. */
+export function stemText(question: TestQuestion, content: LearningContentLocale): { text: string; lang: string } {
+  return question.ask ? { text: question.ask[content], lang: content } : { text: question.prompt, lang: "en" };
+}
+
+/**
+ * An error-finding item is fair in a test only when the marked part is itself wrong. When the marked part appears unchanged
+ * in the corrected sentence ("He teacher" → "He is a teacher"), the mistake is a missing word that no option shows.
+ */
+export function marksWrongPart(parts: readonly string[], wrong: number, corrected: string): boolean {
+  const part = parts[wrong]?.trim().replace(/[.!?,]+$/, "");
+  if (!part) return false;
+  const escaped = part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return !new RegExp(`(^|[^A-Za-z'])${escaped}([^A-Za-z']|$)`).test(corrected);
+}
 
 export type Answer = number | string | undefined;
 export type Answers = Record<string, Answer>;
@@ -49,7 +78,7 @@ export function isCorrect(question: TestQuestion, answer: Answer): boolean {
   if (question.kind === "choice") return answer === question.answer;
   const text = String(answer), accepted = question.accepted ?? [];
   if (question.limit) return withinWordLimit(text, question.limit) && matchesExamAnswer(text, accepted);
-  return accepted.some(item => normalizeAnswer(item) === normalizeAnswer(text)) || matchesExamAnswer(text, accepted);
+  return accepted.some(item => sameAnswer(item, text)) || matchesExamAnswer(text, accepted);
 }
 
 export type PartScore = { part: PartId; correct: number; total: number };
