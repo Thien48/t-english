@@ -136,3 +136,35 @@ test("default runner selects no applications; server integration requires the ex
 test("the retired Spring backend mode is refused with a pointer to its replacement", () => {
   assert.throws(() => parseOptions(["--backend", "--allow-test-migrations"]), /removed with Spring.*--server-integration/);
 });
+
+test("review queue counts only features blocked on a review", async () => {
+  const { reviewQueue, REVIEW_QUEUE_LIMIT } = await import("./verify.mjs");
+  const data = fresh();
+  const [a, b, c] = data.features;
+  Object.assign(a, { status: "blocked", blocked_reason: "V1 passes; waiting for the user V2 review of captures." });
+  Object.assign(b, { status: "blocked", blocked_reason: "Deferred by the user: requires a paid service." });
+  Object.assign(c, { status: "pending", blocked_reason: null });
+  assert.deepEqual(reviewQueue(data).map(f => f.id), [a.id]);
+  assert.equal(REVIEW_QUEUE_LIMIT, 5);
+});
+
+test("evidence manifest: open features fail on unrecorded evidence, completed ones warn, changed bytes fail", async () => {
+  const { checkEvidence, referencedEvidence } = await import("./evidence-manifest.mjs");
+  const entry = { path: "docs/reviews/evidence/X-001/run/a.png", bytes: 1, sha256: "a".repeat(64) };
+  const open = { id: "X-001", status: "blocked", blocked_reason: "Waiting for review of docs/reviews/evidence/X-001/run." };
+  const missing = { id: "X-002", status: "blocked", blocked_reason: "Review docs/reviews/evidence/X-002/run; and docs/reviews/evidence/X-002/<run-id>." };
+  const done = { ...missing, id: "X-003", status: "completed" };
+  assert.deepEqual(referencedEvidence(missing), ["docs/reviews/evidence/X-002/run"]);
+  assert.deepEqual(checkEvidence([entry], { features: [open] }, null), { errors: [], warnings: [] });
+  assert.equal(checkEvidence([entry], { features: [missing] }, null).errors.length, 1);
+  const history = checkEvidence([entry], { features: [done] }, null);
+  assert.equal(history.errors.length, 0);
+  assert.equal(history.warnings.length, 1);
+  // Paths compare case-sensitively, as on Linux CI.
+  assert.equal(checkEvidence([entry], { features: [{ ...open, blocked_reason: "docs/reviews/evidence/x-001/run" }] }, null).errors.length, 1);
+  assert.equal(checkEvidence([entry], { features: [] }, [{ ...entry, sha256: "b".repeat(64) }]).errors.length, 1);
+  assert.equal(checkEvidence([entry], { features: [] }, []).errors.length, 1);
+  const extra = checkEvidence([entry], { features: [] }, [entry, { ...entry, path: "docs/reviews/evidence/new.png" }]);
+  assert.deepEqual([extra.errors.length, extra.warnings.length], [0, 1]);
+});
+

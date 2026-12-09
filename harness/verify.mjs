@@ -5,6 +5,7 @@ import { dirname, resolve, relative, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { assertIsolatedEnvironment } from "./server-test-guard.mjs";
+import { checkEvidence, readManifest, scanEvidence, MANIFEST_PATH } from "./evidence-manifest.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const REQUIRED_IDS = ["AUTH-001", "AUTH-002", "AUTH-003", "AUTH-004", "USER-001", "PROGRESS-001", "PROGRESS-002", "PROGRESS-003", "PROGRESS-004", "IPA-001", "IPA-002", "IPA-003"];
@@ -196,6 +197,14 @@ export function validateRepository(root = ROOT) {
   return errors;
 }
 
+/** More features than this waiting on a user review means work is piling up faster than it is accepted. */
+export const REVIEW_QUEUE_LIMIT = 5;
+
+/** Blocked features whose reason says they wait on a review: the queue the user has to clear. */
+export function reviewQueue(backlog) {
+  return (backlog.features ?? []).filter(f => f.status === "blocked" && /\breview|waiting (?:only )?for (?:the )?user|awaiting required manual/i.test(f.blocked_reason ?? ""));
+}
+
 /** Files of the retired Spring backend at its last commit (ARCH-007). Empty when git history is unavailable. */
 export const RETIRED_BACKEND_COMMIT = "b71acb4";
 let retiredBackendCache;
@@ -236,10 +245,18 @@ function main(args) {
     return 0;
   }
   const errors = validateRepository();
+  const backlog = errors.length ? null : JSON.parse(readFileSync(resolve(ROOT, "harness/feature_list.json"), "utf8"));
+  const manifest = readManifest();
+  if (backlog && !manifest) errors.push(`Missing ${MANIFEST_PATH}; run node harness/evidence-manifest.mjs --write where the evidence is`);
+  const evidence = backlog && manifest ? checkEvidence(manifest, backlog, scanEvidence()) : { errors: [], warnings: [] };
+  errors.push(...evidence.errors);
   for (const error of errors) console.error(`FAIL ${error}`);
   if (errors.length) return 1;
-  console.log("PASS harness structure, local links, skill metadata, feature dependencies/evidence, and existing command inputs");
-  const backlog = JSON.parse(readFileSync(resolve(ROOT, "harness/feature_list.json"), "utf8"));
+  console.log("PASS harness structure, local links, skill metadata, feature dependencies/evidence, review evidence manifest, and existing command inputs");
+  for (const warning of evidence.warnings) console.log(`WARN ${warning}`);
+  const queue = reviewQueue(backlog);
+  console.log(`INFO review queue: ${queue.length} feature(s) blocked on a review${queue.length ? ` (${queue.map(f => f.id).join(", ")})` : ""}`);
+  if (queue.length > REVIEW_QUEUE_LIMIT) console.log(`WARN review queue exceeds ${REVIEW_QUEUE_LIMIT}; clear reviews before starting new features (AGENTS.md checkpoint rule)`);
   console.log(`INFO ${backlog.features.length} features; ${backlog.features.filter(f => f.status === "completed").length} completed. Harness validity is not product verification.`);
   const pkg = JSON.parse(readFileSync(resolve(ROOT, "FE/package.json"), "utf8"));
   for (const name of ["lint", "test", "test:e2e"]) if (!pkg.scripts?.[name]) console.log(`SKIPPED FE ${name}: no configured script; see FOUNDATION-001`);
