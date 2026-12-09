@@ -34,3 +34,6 @@ tmp/english-refs
 
 # Personal Claude Code settings; shared hooks live in .claude/settings.json
 .claude/settings.local.json
+
+# Local reference data for content audits (CEFR-J, cmudict, exam handbooks); never committed
+tmp/

@@ -192,3 +192,20 @@ test("skill mirror: .claude copies must match .agents sources except per-client 
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
+test("metrics: review wait, verification span, first-attempt pass rate", async () => {
+  const { computeMetrics } = await import("./metrics.mjs");
+  const ev = (id, outcome, at, tree = "clean") => ({ requirement_id: id, outcome, checked_at: at, working_tree: tree });
+  const backlog = { features: [
+    { id: "A-001", status: "completed", verification_evidence: [ev("A-001-V1", "fail", "2026-01-01T00:00:00Z"), ev("A-001-V1", "pass", "2026-01-03T00:00:00Z", "dirty")] },
+    { id: "B-001", status: "blocked", blocked_reason: "V1 passes; waiting for the user V2 review.", verification_evidence: [ev("B-001-V1", "pass", "2026-01-05T00:00:00Z")] },
+    { id: "C-001", status: "blocked", blocked_reason: "Deferred by the user: paid service.", verification_evidence: [] },
+  ] };
+  const m = computeMetrics(backlog, Date.parse("2026-01-10T00:00:00Z"));
+  assert.deepEqual(m.status, { completed: 1, blocked: 2 });
+  assert.equal(m.reviewQueue.size, 1);
+  assert.equal(m.reviewQueue.maxWaitDays, 5);
+  assert.equal(m.completed.medianCycleDays, 2);
+  assert.deepEqual(m.completed.byMonth, { "2026-01": 1 });
+  assert.equal(m.evidence.firstAttemptPassRate, 50);
+  assert.equal(m.evidence.dirtyTreeShare, 33.3);
+});

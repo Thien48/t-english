@@ -13,6 +13,7 @@ Run from the repository root unless the table specifies another directory. FE to
 | `node harness/verify.mjs` | Root | Read-only harness/schema/metadata/reference/command validation; no application or database startup |
 | `node --test harness/verify.test.mjs` | Root | Node built-in tests of state validation and database-execution guards; no migrations or network |
 | `node harness/evidence-manifest.mjs --write` | Root | Records path, size and SHA-256 of every file under the gitignored `docs/reviews/evidence` in tracked `harness/evidence-manifest.json`. `verify.mjs` then fails when an open feature references unrecorded evidence or a recorded file changed or is missing locally, warns about unrecorded files, and reports the review queue (warning above 5) |
+| `node harness/metrics.mjs [--json]` | Root | Read-only delivery metrics from `feature_list.json` evidence: status counts, review queue size and wait, verification span of completed features, completions per month, evidence outcomes, first-attempt pass rate and dirty-tree share |
 | `node harness/feature-context.mjs <FEATURE-ID>` | Root | Prints the selected feature and compact direct-dependency status/evidence; does not print unrelated or transitive feature records |
 | `npm.cmd ci --no-audit --no-fund` | FE, Windows | Clean installation of the committed lockfile; downloads npm packages |
 | `npx.cmd --no-install playwright install chromium` | FE, Windows | Downloads the pinned runner's Chromium browser; CI uses `--with-deps chromium` for Linux libraries |
