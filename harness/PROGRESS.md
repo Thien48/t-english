@@ -277,3 +277,7 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 
 - User request: in Thể thông thường the changing ending was hard to see. `features/japanese/conjugation-ending.ts` splits each conjugation row into shared stem + ending; `japanese-grammar.tsx` marks the ending (`.table mark`: accent + bold). Rolled out to every conjugation table (danh-tu, the-masu, the-thuong); the particle table is left alone. ます/ません stay whole; いい row is irregular and is coloured whole. Test `tests/unit/conjugation-ending.test.ts` enumerates the tables. japanese-minna + grammar-search e2e passed. Not committed.
 - New skill `.agents/skills/horizontal-rollout` (mirrored in `.claude/skills`, registered in harness/verify.mjs and README, referenced from CLAUDE.md).
+## 2026-12-09 — Japanese search accepts romaji (horizontal rollout)
+
+- `features/japanese/romaji.ts`: romaji → hiragana (Hepburn + Kunrei, っ, ん, macrons) and a kana key (katakana → hiragana, ー → vowel). Used by all three Japanese searches: vocabulary (kana of words/phrases), Kanji N5 (readings) and grammar search; Latin queries still match meanings as before, romaji only adds results.
+- Test `tests/unit/japanese-romaji.test.tsx`; lint, Japanese unit tests (92) and e2e japanese/minna/grammar-search (80) passed. Not committed.

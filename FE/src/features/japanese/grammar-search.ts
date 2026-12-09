@@ -1,3 +1,4 @@
+import { matchesRomaji } from './romaji';
 // JPN-006: search across every Minna grammar pattern, filtered by JLPT level and grammar type (section).
 import { grammarSections, type GrammarItem, type GrammarSection } from './minna-content';
 
@@ -50,5 +51,5 @@ export function searchGrammar(entries: readonly GrammarEntry[], filter: GrammarF
   const lesson = lessonQuery(filter.query), term = normalizeSearch(filter.query);
   return entries.filter(entry => (filter.level === 'all' || entry.level === filter.level)
     && (filter.sectionId === 'all' || entry.section.id === filter.sectionId)
-    && (!term || (lesson !== null ? entry.item.lesson === lesson : entry.text.includes(term))));
+    && (!term || (lesson !== null ? entry.item.lesson === lesson : entry.text.includes(term) || matchesRomaji(entry.text, filter.query))));
 }

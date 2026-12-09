@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from 'react';
+import { matchesRomaji } from './romaji';
 import { ChevronDown, LayoutList } from 'lucide-react';
 import { AppSelect } from '@/components/app-select';
 import { useLocale } from '@/i18n/locale-provider';
@@ -30,6 +31,8 @@ const byCategory: Record<Category, Entry[]> = {
 const entries: Record<View, Entry[]> = { all: categories.flatMap(key => byCategory[key]), ...byCategory };
 const total = entries.all.length;
 const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase();
+// Romaji queries ("taberu", "terebi") also match the kana of a word or phrase.
+const kanaText = (entry: Entry) => entry.category === 'phrase' ? entry.item.text : entry.item.kana;
 const searchText = (entry: Entry) => normalize(entry.category === 'phrase' ? `${entry.item.text} ${entry.item.meaning} ${entry.item.situation}` : `${entry.item.kana} ${entry.item.kanji} ${entry.item.meaning}`);
 
 function WordRow({ entry, index, t, speech, hideMeaning, showCategory }: { entry: Entry; index: number; t: Copy; speech: Speech; hideMeaning: boolean; showCategory: boolean }) {
@@ -91,7 +94,7 @@ export function JapaneseVocabulary() {
     if (sub !== 'all' && entry.category === 'verb' && entry.item.group.charAt(0) !== sub) return false;
     if (sub !== 'all' && entry.category === 'adj' && entry.item.kind !== sub) return false;
     if (lesson !== 'all' && entry.item.lesson !== Number(lesson)) return false;
-    return !term || searchText(entry).includes(term);
+    return !term || searchText(entry).includes(term) || matchesRomaji(kanaText(entry), term);
   });
   const pages = Math.max(1, Math.ceil(list.length / VOCABULARY_PAGE_SIZE));
   const current = Math.min(page, pages - 1);

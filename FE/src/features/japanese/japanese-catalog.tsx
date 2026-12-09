@@ -1,6 +1,7 @@
 "use client";
 
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { matchesRomaji } from './romaji';
 import { ChevronLeft, ChevronRight, Gamepad2, Search, X } from "lucide-react";
 import { useLocale } from '@/i18n/locale-provider';
 import { catalog, snapshot, studyGroups } from './catalog';
@@ -31,7 +32,9 @@ const searchText = new Map(catalog.map(item => {
   const sheet = sheetById.get(item.id);
   const words = sheet ? [...sheet.on.words, ...sheet.kun.words].flatMap(word => [word.reading, word.meaningVi]) : [];
   const text = [item.character, item.meaningVi, sheet?.hanViet ?? '', ...words, ...item.meanings, ...item.readings.flatMap(reading => [reading.reading, reading.answer])].join(' ').normalize('NFKC').toLocaleLowerCase();
-  return [item.id, { text, folded: fold(text) }];
+  // Readings only, for romaji queries ("mizu", "sui").
+  const kana = [...item.readings.flatMap(reading => [reading.reading, reading.answer]), ...(sheet ? [...sheet.on.words, ...sheet.kun.words].map(word => word.reading) : [])].join(' ');
+  return [item.id, { text, folded: fold(text), kana }];
 }));
 
 export function JapaneseCatalog() {
@@ -63,7 +66,7 @@ export function JapaneseCatalog() {
   const filtered = catalog.filter(item => {
     if (selectedOnly && !selected.includes(item.id)) return false;
     const entry = searchText.get(item.id)!;
-    return (latin ? entry.folded : entry.text).includes(term);
+    return (latin ? entry.folded : entry.text).includes(term) || (latin && matchesRomaji(entry.kana, term));
   });
   const shownGroups = studyGroups.map(group => ({ group, items: filtered.filter(item => item.groupId === group.id) })).filter(entry => entry.items.length);
   const pageCount = Math.max(1, Math.ceil(shownGroups.length / GROUPS_PER_PAGE));
