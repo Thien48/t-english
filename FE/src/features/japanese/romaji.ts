@@ -24,7 +24,8 @@ const keys = Object.keys(syllables).filter(key => !key.endsWith("_")).sort((a, b
 /** Hiragana for a romaji query, or null when the text is not romaji (other letters, digits, kana). */
 export function romajiToHiragana(input: string): string | null {
   const text = input.normalize("NFKC").toLowerCase().replace(/[āâ]/g, "aa").replace(/[īî]/g, "ii").replace(/[ūû]/g, "uu").replace(/[ēê]/g, "ee").replace(/[ōô]/g, "ou").replace(/\s+/g, "");
-  if (!/^[a-z'\-]+$/.test(text) || !/[aeiou]/.test(text)) return null;
+  // A query needs a vowel to be romaji, except ん alone ("n", "nn").
+  if (!/^[a-z'\-]+$/.test(text) || !(/[aeiou]/.test(text) || /^n+'?$/.test(text))) return null;
   let out = "", at = 0;
   while (at < text.length) {
     const rest = text.slice(at), char = rest[0];

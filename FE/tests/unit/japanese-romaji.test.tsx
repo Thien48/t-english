@@ -20,6 +20,7 @@ describe("romaji to kana", () => {
     expect(romajiToHiragana("benkyou")).toBe("べんきょう");
     expect(romajiToHiragana("Tōkyō")).toBe("とうきょう");
     expect(romajiToHiragana("shimbun")).toBe("しんぶん");
+    expect(romajiToHiragana("n")).toBe("ん");
   });
   it("returns null for text that is not romaji", () => {
     for (const text of ["nước", "123", "みず", "xyz"]) expect(romajiToHiragana(text), text).toBeNull();

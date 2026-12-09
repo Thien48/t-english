@@ -19,6 +19,7 @@ export const JapaneseCatalog = dynamic(() => import("@/features/japanese/japanes
 export const JapaneseGrammar = dynamic(() => import("@/features/japanese/japanese-grammar").then(m => m.JapaneseGrammar), { loading: SectionLoading });
 export const JapanesePractice = dynamic(() => import("@/features/japanese/japanese-practice").then(m => m.JapanesePractice), { loading: SectionLoading });
 export const JapaneseTranslate = dynamic(() => import("@/features/japanese/japanese-translate").then(m => m.JapaneseTranslate), { loading: SectionLoading });
+export const JapaneseKana = dynamic(() => import("@/features/japanese/japanese-kana").then(m => m.JapaneseKana), { loading: SectionLoading });
 export const JapaneseVocabulary = dynamic(() => import("@/features/japanese/japanese-vocabulary").then(m => m.JapaneseVocabulary), { loading: SectionLoading });
 export const SpeakingLab = dynamic(() => import("@/features/speaking/speaking-lab").then(m => m.SpeakingLab), { loading: SectionLoading });
 export const Teleprompter = dynamic(() => import("@/features/teleprompter/components/teleprompter").then(m => m.Teleprompter), { loading: SectionLoading });

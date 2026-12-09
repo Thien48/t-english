@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { EnglishHome, GrammarPractice, TestsPractice, UnitWords, IpaLab, JapaneseCatalog, JapaneseGrammar, JapanesePractice, JapaneseTranslate, JapaneseVocabulary, ListeningPractice, ProfileForm, ProgressPanel, ReadingPractice, SpeakingLab, Teleprompter, ToeicPath, CoursePath, WordNotebook, WordSets, WritingPractice } from "@/features/home/section-components";
+import { EnglishHome, GrammarPractice, TestsPractice, UnitWords, IpaLab, JapaneseCatalog, JapaneseGrammar, JapanesePractice, JapaneseTranslate, JapaneseVocabulary, JapaneseKana, ListeningPractice, ProfileForm, ProgressPanel, ReadingPractice, SpeakingLab, Teleprompter, ToeicPath, CoursePath, WordNotebook, WordSets, WritingPractice } from "@/features/home/section-components";
 import { SectionUnavailable } from "@/features/home/components/section-unavailable";
 import { learningSections } from "@/features/home/navigation";
 import { getAdminProfile } from "@/features/auth/server";
@@ -13,6 +13,7 @@ export default async function LearningSectionPage({ params, searchParams }: {
   const { section } = await params;
   if (section === "english") return <EnglishHome />;
   if (section === "japanese") return <JapaneseCatalog />;
+  if (section === "japanese-kana") return <JapaneseKana />;
   if (section === "japanese-vocabulary") return <JapaneseVocabulary />;
   if (section === "japanese-grammar") return <JapaneseGrammar />;
   if (section === "japanese-practice") return <JapanesePractice />;

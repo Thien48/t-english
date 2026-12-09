@@ -13773,6 +13773,76 @@
           "observation": "Expanded row shows the single meaning, definition and example; no synonyms, word family or collocations."
         }
       ]
+    },
+    {
+      "id": "JPN-009",
+      "name": "Kana chart: hiragana and katakana side by side",
+      "description": "User-requested 2026-12-09. Mode: STANDARD. A new Japanese section \"Bảng chữ cái\" (first in the Japanese menu) with the 46 basic sounds (gojūon), 25 voiced/semi-voiced sounds and 33 contracted sounds, shown as hiragana, katakana or both side by side with romaji and browser audio; a self-test option hides romaji; notes on small っ/ッ, the long mark ー and the katakana pairs that are easy to confuse (シ/ツ, ソ/ン, ク/ケ, ...). Static content, no server change.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-009-AC1",
+          "description": "Home and guest have a Japanese kana section listing gojūon (46), dakuten/handakuten (25) and yōon (33) in the traditional order; each katakana is the exact counterpart of its hiragana and each romaji (Hepburn) converts back to the same kana."
+        },
+        {
+          "id": "JPN-009-AC2",
+          "description": "The learner switches between Hiragana, Katakana and Both (side by side), can hide romaji to test themselves and can hear a kana with the browser voice; notes explain small tsu, the long-vowel mark and the look-alike katakana pairs."
+        },
+        {
+          "id": "JPN-009-AC3",
+          "description": "Localized in VI/EN/ES/JA; 44px targets, visible focus, no horizontal overflow at 375/768/1440, light/dark, S/M/L text."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-009-V1",
+          "description": "Kana data unit tests (counts, order, katakana mapping, romaji round trip), component test, lint, typecheck, build and a browser journey on desktop/tablet/mobile with axe in light and dark.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-009-AC1",
+            "JPN-009-AC2",
+            "JPN-009-AC3"
+          ]
+        },
+        {
+          "id": "JPN-009-V2",
+          "description": "User review of kana-chart screenshots (phone, tablet, desktop; light/dark).",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "JPN-009-AC2",
+            "JPN-009-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "JPN-009-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-09T14:01:50Z",
+          "revision": "e036bf9e315b0265d933efbefac133cb068f4263",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c90d2740beffcceebc2f7687d906c6c5159340a2452621c80e931b3037fa6edf",
+          "command": "FE: eslint . --max-warnings=0; npm run typecheck; npm test (856 passed); npm run build; playwright tests/e2e/japanese-kana.spec.ts (8 passed, 1 skipped), japanese, japanese-minna, navigation-copy, guest-learning (73 passed)",
+          "cwd": ".",
+          "summary": "Kana data, chart screen, navigation and axe light/dark on desktop/tablet/mobile pass.",
+          "scope": "JPN-009 files: FE/src/features/japanese/kana.ts, japanese-kana.tsx, japanese-kana.module.css, romaji.ts (lone n), FE/src/i18n/japanese-kana.ts, messages.ts, navigation.ts, section-components.tsx, app home/guest section pages, tests; plus the uncommitted romaji search change; SHA-256 of git diff + untracked files"
+        }
+      ],
+      "blocked_reason": "V1 passed 2026-12-09; waiting for the user V2 review of docs/reviews/evidence/JPN-009/2026-12-09 (phone/tablet/desktop, light/dark; Hiragana, Both + combined with romaji hidden, Katakana voiced).",
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/japanese/japanese-vocabulary.tsx",
+          "observation": "Existing Japanese page layout (PageHead, segment, workPanel, pills) reused for the kana chart."
+        },
+        {
+          "path": "FE/src/features/japanese/romaji.ts",
+          "observation": "Romaji converter reused to check that every kana romaji types back to the same kana."
+        }
+      ]
     }
   ]
 }
