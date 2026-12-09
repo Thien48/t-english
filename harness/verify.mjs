@@ -160,6 +160,7 @@ export function validateRepository(root = ROOT) {
   }
   const skillFolders = readdirSync(resolve(root, ".agents/skills"), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name);
   for (const name of skillFolders) if (!SKILLS.includes(name)) errors.push(`Unregistered local skill: ${name}; update the harness catalog when adding a skill`);
+  errors.push(...skillMirrorErrors(root));
   for (const path of markdownFiles(root)) {
     const content = readFileSync(path, "utf8");
     if (/AGENTS\.override\.md$/.test(path)) errors.push(`Instruction override needs explicit hierarchy review: ${relative(root, path)}`);
@@ -194,6 +195,30 @@ export function validateRepository(root = ROOT) {
     const files = readdirSync(resolve(root, "FE/db/migration")).filter(name => name.endsWith(".sql")).sort();
     if (JSON.stringify(files) !== JSON.stringify(manifest)) errors.push("FE/db/migration differs from harness/migration-manifest.json");
   } catch (error) { errors.push(`Cannot inspect FE/db/migration: ${error.message}`); }
+  return errors;
+}
+
+// Skills the vendor builds per client (Claude Code wording vs Codex wording); their .claude copy may differ.
+export const CLIENT_VARIANT_SKILLS = ["impeccable"];
+
+/**
+ * .agents/skills is the source; .claude/skills holds copies for Claude Code. A copy must exist in the source and,
+ * unless it is a per-client vendor build, match it file for file (line endings ignored), so the two cannot drift.
+ */
+export function skillMirrorErrors(root = ROOT) {
+  const mirror = resolve(root, ".claude/skills");
+  if (!existsSync(mirror)) return [];
+  const errors = [];
+  const tree = dir => readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? tree(resolve(dir, e.name)).map(p => `${e.name}/${p}`) : e.isFile() ? [e.name] : []);
+  const text = path => readFileSync(path, "utf8").replace(/\r\n/g, "\n");
+  for (const entry of readdirSync(mirror, { withFileTypes: true }).filter(e => e.isDirectory())) {
+    const name = entry.name, source = resolve(root, ".agents/skills", name);
+    if (!existsSync(source)) { errors.push(`.claude/skills/${name} has no source in .agents/skills`); continue; }
+    if (CLIENT_VARIANT_SKILLS.includes(name)) continue;
+    const copy = resolve(mirror, name), copyFiles = tree(copy).sort(), sourceFiles = tree(source).sort();
+    const differing = [...new Set([...copyFiles, ...sourceFiles])].filter(f => !copyFiles.includes(f) || !sourceFiles.includes(f) || text(resolve(copy, f)) !== text(resolve(source, f)));
+    if (differing.length) errors.push(`.claude/skills/${name} differs from .agents/skills/${name} (${differing.slice(0, 3).join(", ")}); copy the source over it`);
+  }
   return errors;
 }
 

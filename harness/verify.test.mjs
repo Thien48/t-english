@@ -168,3 +168,27 @@ test("evidence manifest: open features fail on unrecorded evidence, completed on
   assert.deepEqual([extra.errors.length, extra.warnings.length], [0, 1]);
 });
 
+test("skill mirror: .claude copies must match .agents sources except per-client vendor builds", async () => {
+  const { skillMirrorErrors } = await import("./verify.mjs");
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const root = mkdtempSync(join(tmpdir(), "skill-mirror-"));
+  const put = (path, text) => { mkdirSync(join(root, path, ".."), { recursive: true }); writeFileSync(join(root, path), text); };
+  try {
+    put(".agents/skills/a/SKILL.md", "one\n");
+    put(".claude/skills/a/SKILL.md", "one\r\n");
+    assert.deepEqual(skillMirrorErrors(root), []);
+    put(".claude/skills/a/SKILL.md", "two\n");
+    assert.match(skillMirrorErrors(root)[0], /a differs/);
+    put(".claude/skills/a/SKILL.md", "one\n");
+    put(".agents/skills/a/extra.md", "x");
+    assert.match(skillMirrorErrors(root)[0], /extra\.md/);
+    put(".claude/skills/orphan/SKILL.md", "x");
+    assert.ok(skillMirrorErrors(root).some(e => /orphan has no source/.test(e)));
+    put(".agents/skills/impeccable/SKILL.md", "codex");
+    put(".claude/skills/impeccable/SKILL.md", "claude");
+    assert.ok(!skillMirrorErrors(root).some(e => /impeccable/.test(e)));
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+

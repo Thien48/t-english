@@ -5,6 +5,17 @@ on:
 permissions:
   contents: read
 jobs:
+  # Scans the commits of each push/pull request for committed credentials (not the whole history).
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   harness:
     runs-on: ubuntu-latest
     steps:

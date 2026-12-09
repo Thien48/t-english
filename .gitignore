@@ -31,3 +31,6 @@ FE/next-env.d.ts
 /estudyme-research
 # Downloaded reference data for the English content audit (licenses vary; not committed)
 tmp/english-refs
+
+# Personal Claude Code settings; shared hooks live in .claude/settings.json
+.claude/settings.local.json
