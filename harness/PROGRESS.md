@@ -262,3 +262,18 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 - TEST-002 (full-length IELTS Listening 40 + Reading 40 for Academic and General Training, original content) has V1 passing. Tests → "Đề IELTS đầy đủ"; course units 65–72 link to `tests?full=<variant>`. No band is shown.
 - Open: V2 captures `docs/reviews/evidence/TEST-002/2026-12-06` (48 PNG); V3 item review `harness/content-audit/test-002-review.md` (120 items, keys and evidence). It also needs LISTENING-010 completed before it can be completed.
 - Only COURSE-004 is left pending (TOEIC 650 track, needs a scope decision vs COURSE-006). HEAD 083f50b, tree dirty, nothing committed.
+## 2026-12-09 — COURSE-004 part 1 implemented (TOEIC 650 track in the course), blocked on AC2 and review
+
+- The user chose to build COURSE-004 without duplicating COURSE-006: course unit N (29–52) is week N of the TOEIC path schedule (word sets, L/R lessons, part strategy, timed practice); 2T-a adds one B1 grammar point per unit. `features/course/toeic-track-units.ts`; `courseUnits("toeic")` now ends at 52.
+- AC3: optional TOEIC Speaking & Writing strand per unit (SPEAKING-003/WRITING-003 tasks) with a self-assessment stored as `u<n>-sw-*` marks, never counted in unit progress. Strategy tips open in-page (`#course-strategy`).
+- AC2 (full 200-item TOEIC L&R test) not started; timed rows open the TEST-001 short mock and say so.
+- V1: lint, typecheck, build, unit 830/830 (new tests/unit/course-toeic-track.test.tsx), course-path e2e on three viewports with axe. Captures `docs/reviews/evidence/COURSE-004/2026-12-09` (84 PNG). Not committed.
+## 2026-12-09 — COURSE-004 AC2: full 200-item TOEIC test; feature blocked on review
+
+- Original full-length TOEIC-format L&R form: `features/tests/full-toeic.ts` (types, builders, 45 + 75 min), `full-toeic-listening.ts` (1–100: 6 photos on existing scenes, 25 Q–R, 13 conversations, 10 talks, graphics and implied-meaning items), `full-toeic-reading.ts` (101–200: 30 Part 5, 4 Part 6 texts with insertion items, 29 single + 2 double + 3 triple Part 7). New part id `toeic-l1`, `TestQuestion.scene`.
+- Tests → "Đề đầy đủ" now has an Exam choice (IELTS/TOEIC); `?full=toeic` opens it; course units 48 and 51 link there. Results: per-part counts and readiness label, no scaled score.
+- V1: lint, typecheck, build, unit 839/839 (new full-toeic.test.ts), e2e tests-full-toeic (matrix + axe), tests-full-ielts, course-path TOEIC journey. Captures added to `docs/reviews/evidence/COURSE-004/2026-12-09`; V3 list `harness/content-audit/course-004-review.md`. Not committed.
+## 2026-12-09 — Japanese grammar tables: coloured endings; horizontal-rollout skill
+
+- User request: in Thể thông thường the changing ending was hard to see. `features/japanese/conjugation-ending.ts` splits each conjugation row into shared stem + ending; `japanese-grammar.tsx` marks the ending (`.table mark`: accent + bold). Rolled out to every conjugation table (danh-tu, the-masu, the-thuong); the particle table is left alone. ます/ません stay whole; いい row is irregular and is coloured whole. Test `tests/unit/conjugation-ending.test.ts` enumerates the tables. japanese-minna + grammar-search e2e passed. Not committed.
+- New skill `.agents/skills/horizontal-rollout` (mirrored in `.claude/skills`, registered in harness/verify.mjs and README, referenced from CLAUDE.md).

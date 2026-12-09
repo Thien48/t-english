@@ -11,6 +11,7 @@ import { Marked, PatternText } from './emphasis';
 import { GrammarSectionQuiz } from './japanese-grammar-quiz';
 import { AudioStatus, PageHead, Pager, SpeakButton } from './minna-ui';
 import { useJapaneseSpeech } from './use-japanese-speech';
+import { splitRow } from './conjugation-ending';
 import styles from './japanese-minna.module.css';
 
 // One representative verb per conjugation pattern, as in the supplied lesson page.
@@ -128,7 +129,8 @@ export function JapaneseGrammar() {
             {section.conjugation && conjugationTable(section.conjugation)}
             {section.table && <div className={styles.tableWrap} role="region" aria-label={section.title} tabIndex={0}><table className={styles.table}>
               <thead><tr>{section.table.head.map((cell, index) => <th scope="col" key={index} lang="vi">{cell}</th>)}</tr></thead>
-              <tbody>{section.table.rows.map(row => <tr key={row[0]}>{row.map((cell, index) => index === 0 ? <th scope="row" key={index} lang="vi">{cell}</th> : <td key={index} lang="ja" className={styles.jp}>{cell}</td>)}</tr>)}</tbody>
+              <tbody>{section.table.rows.map(row => { const parts = splitRow(row.slice(1)); return <tr key={row[0]}>{row.map((cell, index) => index === 0 ? <th scope="row" key={index} lang="vi">{cell}</th>
+                : <td key={index} lang="ja" className={styles.jp}>{parts ? parts[index - 1].map((part, at) => <span key={at}>{at > 0 && ' / '}{part.stem}{part.ending && <mark>{part.ending}</mark>}</span>) : cell}</td>)}</tr>; })}</tbody>
             </table></div>}
             <p className={styles.label}>{t.grammar.patterns}</p>
             {section.items.slice(patternFrom, patternFrom + PAGE).map((item, offset) => { const itemIndex = patternFrom + offset; return <div key={item.pattern} className={styles.pattern}>
