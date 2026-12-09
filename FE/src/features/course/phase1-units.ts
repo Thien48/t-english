@@ -2,6 +2,7 @@ import { buildSchedule } from "@/features/toeic-path/schedule";
 import { checkpointUnits } from "@/features/tests/test-logic";
 import type { LessonSlot } from "./model";
 import { ieltsStages, ieltsTrackUnits, type IeltsVariant } from "./ielts-track-units";
+import { toeicStages, toeicTrackUnits } from "./toeic-track-units";
 
 /**
  * COURSE-001: the general (not exam-specific) course path, Phase 1 stages 1A (units 1–8, A0→A1) and 1B (units 9–20,
@@ -18,7 +19,8 @@ export type UnitLesson =
   | { slot: "pronunciation"; section: "ipa"; id: string; minutes: number; review: boolean }
   | { slot: "vocabulary"; section: "word-sets"; id: string; minutes: number; review: false }
   | { slot: "review"; section: "tests"; id: string; minutes: number; review: false };
-export type CourseUnit = { number: number; stage: "1A" | "1B" | "1C" | "2I-a" | "2I-b" | "2I-c"; cefr: string; title: Text; lessons: UnitLesson[]; checkpoint: boolean };
+/** `strand`: the optional TOEIC Speaking & Writing tasks (COURSE-004), kept out of the unit's progress. */
+export type CourseUnit = { number: number; stage: "1A" | "1B" | "1C" | "2I-a" | "2I-b" | "2I-c" | "2T-a" | "2T-b" | "2T-c"; cefr: string; title: Text; lessons: UnitLesson[]; checkpoint: boolean; strand?: UnitLesson[] };
 
 export const COURSE_UNITS = 20;
 /** Units 1–28: Phase 1 with the exam bridge (stage 1C). */
@@ -174,17 +176,18 @@ export function examBridgeUnits(focus: ExamFocus): CourseUnit[] {
 }
 const bridgeCache: Partial<Record<ExamFocus, CourseUnit[]>> = {};
 const ieltsCache: Partial<Record<IeltsVariant, CourseUnit[]>> = {};
+let toeicCache: CourseUnit[] | undefined;
 /**
- * The whole course for a focus: units 1–20 (shared), 21–28 (focus-specific) and, for IELTS, the 6.5 track (29–72,
- * COURSE-005) in the chosen variant. The TOEIC 650 track lives on its own path page (COURSE-006).
+ * The whole course for a focus: units 1–20 (shared), 21–28 (focus-specific), then the TOEIC 650 track (29–52, COURSE-004,
+ * built from the COURSE-006 weeks) or the IELTS 6.5 track (29–72, COURSE-005) in the chosen variant.
  */
 export function courseUnits(focus: ExamFocus, variant: IeltsVariant = "academic"): readonly CourseUnit[] {
   const bridge = bridgeCache[focus] ??= examBridgeUnits(focus);
-  if (focus !== "ielts") return [...phase1Units, ...bridge];
   const seen = new Set([...phase1Units, ...bridge].flatMap(unit => unit.lessons.flatMap(lesson => { const key = activityKey(lesson); return key ? [key] : []; })));
+  if (focus === "toeic") return [...phase1Units, ...bridge, ...(toeicCache ??= toeicTrackUnits(seen))];
   return [...phase1Units, ...bridge, ...(ieltsCache[variant] ??= ieltsTrackUnits(variant, seen))];
 }
 /** Stages shown for a focus. */
-export const stagesFor = (focus: ExamFocus) => focus === "ielts" ? [...courseStages, ...ieltsStages] : courseStages;
+export const stagesFor = (focus: ExamFocus) => [...courseStages, ...(focus === "ielts" ? ieltsStages : toeicStages)];
 export type { IeltsVariant };
 export const isMock = (lesson: UnitLesson) => lesson.slot === "review" && lesson.id.startsWith("mock-");

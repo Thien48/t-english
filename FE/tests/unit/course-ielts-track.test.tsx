@@ -22,12 +22,12 @@ const documents = new Map(collectLessonDocuments().map(document => [document.key
 const track = (variant: "academic" | "general_training") => courseUnits("ielts", variant).filter(unit => unit.number >= 29);
 
 describe("IELTS 6.5 track units (AC1)", () => {
-  it("adds units 29–72 in three stages for IELTS only; TOEIC ends at unit 28", () => {
-    expect(courseUnits("toeic").at(-1)!.number).toBe(28);
+  it("adds units 29–72 in three stages for IELTS; TOEIC has its own track to unit 52 (COURSE-004)", () => {
+    expect(courseUnits("toeic").at(-1)!.number).toBe(52);
     expect(courseUnits("ielts").map(unit => unit.number)).toEqual(Array.from({ length: IELTS_LAST_UNIT }, (_, index) => index + 1));
     expect(ieltsStages.map(stage => stage.units)).toEqual([[29, 48], [49, 64], [65, 72]]);
     expect(stagesFor("ielts").map(stage => stage.id)).toEqual(["1A", "1B", "1C", "2I-a", "2I-b", "2I-c"]);
-    expect(stagesFor("toeic").map(stage => stage.id)).toEqual(["1A", "1B", "1C"]);
+    expect(stagesFor("toeic").map(stage => stage.id)).toEqual(["1A", "1B", "1C", "2T-a", "2T-b", "2T-c"]);
   });
   for (const variant of ["academic", "general_training"] as const) it(`${variant}: every unit has the plan's skills with IELTS content of the right kind`, () => {
     for (const unit of track(variant)) {

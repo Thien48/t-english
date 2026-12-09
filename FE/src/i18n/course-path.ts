@@ -18,6 +18,10 @@ export type CoursePathCopy = {
   practiceTest: string; selfReviewLabel: string; variantLegend: string; variantNames: Record<"academic" | "general_training", string>; variantNote: string; variantDefault: string;
   descriptorsTitle: string; descriptorsIntro: string; noBand: string; descriptorsWriting: string; descriptorsSpeaking: string; band: (n: number) => string; descriptorsLink: { writing: string; speaking: string };
   progressNote: string; guestNote: string; syncFailed: string; vocabularyNote: string;
+  /** COURSE-004: the TOEIC 650 track (units 29–52). */
+  toeicTrackHere: string; toeicSource: string; formatLink: string; strategyLabel: (title: string) => string; strategyPanel: string;
+  timed: Record<"diagnostic" | "timed" | "full", string>; timedNote: string;
+  strandTitle: string; strandIntro: string; strandSelf: string; strandChecks: { speaking: string[]; writing: string[] };
 };
 
 const minutesEn = (total: number) => { const h = Math.floor(total / 60), m = total % 60; return h ? `about ${h} h${m ? ` ${m} min` : ""}` : `about ${m} min`; };
@@ -52,6 +56,11 @@ export const coursePathCopy: Record<Locale, CoursePathCopy> = {
     descriptorsLink: { writing: "Full Writing band descriptors (IELTS, PDF)", speaking: "Full Speaking band descriptors (PDF)" },    progressNote: "Skill lessons are marked when you finish them; word sets when you mark every word easy. Tick grammar, sounds and checkpoints yourself.",
     guestNote: "Guest mode: your start unit and ticks last until you close this page.", syncFailed: "Lessons finished on other devices could not be loaded; marks from this browser are shown.",
     vocabularyNote: "Word sets are shared with the TOEIC path.",
+    toeicTrackHere: "The TOEIC 650 track continues here from unit 29 (Listening & Reading).", toeicSource: "Units 29–52 follow the weeks of the TOEIC 650 path: part-by-part work, then the eight-week schedule to 650 (eStudyMe) and a final review. Same lessons and word sets as that path.", formatLink: "Official TOEIC Listening & Reading format (ETS)",
+    strategyLabel: title => `Strategy: ${title}`, strategyPanel: "Part strategy for this unit",
+    timed: { diagnostic: "Diagnostic: timed TOEIC Listening & Reading practice", timed: "Timed TOEIC Listening & Reading practice", full: "Full TOEIC Listening & Reading test (200 questions)" }, timedNote: "The diagnostic and timed practice use the short TOEIC mock; full-test units open the 200-question test. Results are counts per part and a readiness label, not a score.",
+    strandTitle: "Optional: TOEIC Speaking & Writing", strandIntro: "A separate test with its own 0–200 scales. These tasks are not counted in this unit's Listening & Reading progress.", strandSelf: "Self-assessment (only you see it; it is not a score)",
+    strandChecks: { speaking: ["I answered within the time limit.", "I used the information given and answered every question.", "Someone could follow my answer without asking me to repeat."], writing: ["I used both words / answered every point the task asked for.", "My sentences are grammatically correct.", "I organised my ideas with clear linking words."] },
   },
   vi: {
     title: "Khoá học tiếng Anh", intro: "Unit 1–28 đưa bạn từ A0 đến A2+ và kết thúc bằng bài thi thử TOEIC hoặc IELTS. Mỗi unit khoảng một tuần: từ vựng, phát âm, một điểm ngữ pháp và một bài cho mỗi kỹ năng.", loading: "Đang tải khoá học…",
@@ -79,6 +88,11 @@ export const coursePathCopy: Record<Locale, CoursePathCopy> = {
     descriptorsLink: { writing: "Band descriptors Writing đầy đủ (IELTS, PDF)", speaking: "Band descriptors Speaking đầy đủ (PDF)" },    progressNote: "Bài kỹ năng tự đánh dấu khi bạn học xong; bộ từ khi mọi từ được đánh dấu dễ. Ngữ pháp, phát âm và bài kiểm tra thì bạn tự đánh dấu.",
     guestNote: "Chế độ khách: unit bắt đầu và dấu đã xong chỉ giữ đến khi bạn đóng trang.", syncFailed: "Không tải được bài đã học trên thiết bị khác; đang hiện dấu của trình duyệt này.",
     vocabularyNote: "Bộ từ dùng chung với lộ trình TOEIC.",
+    toeicTrackHere: "Lộ trình TOEIC 650 tiếp tục ngay tại đây từ unit 29 (Nghe & Đọc).", toeicSource: "Unit 29–52 đi theo các tuần của lộ trình TOEIC 650: luyện từng Part, rồi lịch 8 tuần đến 650 (eStudyMe) và phần ôn cuối. Dùng chung bài học và bộ từ với lộ trình đó.", formatLink: "Cấu trúc đề TOEIC Listening & Reading chính thức (ETS)",
+    strategyLabel: title => `Chiến lược: ${title}`, strategyPanel: "Chiến lược Part của unit này",
+    timed: { diagnostic: "Kiểm tra đầu vào: luyện TOEIC Nghe & Đọc có bấm giờ", timed: "Luyện TOEIC Nghe & Đọc có bấm giờ", full: "Đề TOEIC Nghe & Đọc đầy đủ (200 câu)" }, timedNote: "Kiểm tra đầu vào và luyện có bấm giờ dùng đề TOEIC rút gọn; các unit làm đề mở đề đầy đủ 200 câu. Kết quả là số câu đúng theo Part và mức sẵn sàng, không phải điểm.",
+    strandTitle: "Tùy chọn: TOEIC Nói & Viết", strandIntro: "Đây là bài thi riêng với thang điểm 0–200 riêng. Các bài này không tính vào tiến độ Nghe & Đọc của unit.", strandSelf: "Tự đánh giá (chỉ bạn thấy; không phải điểm)",
+    strandChecks: { speaking: ["Tôi trả lời trong thời gian cho phép.", "Tôi dùng thông tin đã cho và trả lời mọi câu hỏi.", "Người nghe hiểu được câu trả lời mà không cần hỏi lại."], writing: ["Tôi dùng đủ hai từ / trả lời mọi ý đề yêu cầu.", "Câu của tôi đúng ngữ pháp.", "Tôi sắp xếp ý với từ nối rõ ràng."] },
   },
   es: {
     title: "Curso de inglés", intro: "Las unidades 1–28 te llevan de A0 a A2+ y terminan con un simulacro de TOEIC o IELTS. Cada unidad dura una semana: palabras, sonidos, un punto de gramática y una lección por destreza.", loading: "Cargando el curso…",
@@ -106,6 +120,11 @@ export const coursePathCopy: Record<Locale, CoursePathCopy> = {
     descriptorsLink: { writing: "Descriptores completos de Writing (IELTS, PDF)", speaking: "Descriptores completos de Speaking (PDF)" },    progressNote: "Las lecciones de destrezas se marcan al terminarlas; las series de palabras, al marcar todas como fáciles. La gramática, los sonidos y los controles los marcas tú.",
     guestNote: "Modo invitado: la unidad inicial y las marcas duran hasta que cierres esta página.", syncFailed: "No se pudieron cargar las lecciones terminadas en otros dispositivos; se muestran las de este navegador.",
     vocabularyNote: "Las series de palabras se comparten con el itinerario TOEIC.",
+    toeicTrackHere: "El itinerario TOEIC 650 continúa aquí desde la unidad 29 (comprensión auditiva y lectura).", toeicSource: "Las unidades 29–52 siguen las semanas del itinerario TOEIC 650: trabajo parte por parte, después el plan de ocho semanas hasta 650 (eStudyMe) y un repaso final. Mismas lecciones y series de palabras que ese itinerario.", formatLink: "Formato oficial del TOEIC Listening & Reading (ETS)",
+    strategyLabel: title => `Estrategia: ${title}`, strategyPanel: "Estrategia de la parte en esta unidad",
+    timed: { diagnostic: "Diagnóstico: práctica cronometrada de TOEIC Listening & Reading", timed: "Práctica cronometrada de TOEIC Listening & Reading", full: "Examen TOEIC Listening & Reading completo (200 preguntas)" }, timedNote: "El diagnóstico y la práctica cronometrada usan el simulacro corto de TOEIC; las unidades de examen completo abren el examen de 200 preguntas. El resultado son aciertos por parte y un nivel de preparación, no una puntuación.",
+    strandTitle: "Opcional: TOEIC Speaking & Writing", strandIntro: "Es un examen aparte con sus propias escalas de 0 a 200. Estas tareas no cuentan en el progreso de comprensión auditiva y lectura de la unidad.", strandSelf: "Autoevaluación (solo la ves tú; no es una puntuación)",
+    strandChecks: { speaking: ["Respondí dentro del tiempo.", "Usé la información dada y respondí a todas las preguntas.", "Se podía seguir mi respuesta sin pedirme que la repitiera."], writing: ["Usé las dos palabras / respondí a cada punto de la tarea.", "Mis frases son gramaticalmente correctas.", "Organicé las ideas con conectores claros."] },
   },
   ja: {
     title: "英語コース", intro: "ユニット 1〜28 で A0 から A2+ まで進み、TOEIC か IELTS の模擬テストで締めくくります。各ユニットは約 1 週間：単語、発音、文法 1 項目、各技能のレッスンです。", loading: "コースを読み込んでいます…",
@@ -133,5 +152,10 @@ export const coursePathCopy: Record<Locale, CoursePathCopy> = {
     descriptorsLink: { writing: "ライティングのバンド記述（全文、IELTS、PDF）", speaking: "スピーキングのバンド記述（全文、PDF）" },    progressNote: "技能レッスンは終えると完了になります。単語セットはすべての語を「簡単」にすると完了です。文法・発音・確認テストは自分でチェックします。",
     guestNote: "ゲストモード：開始ユニットとチェックはこのページを閉じるまで保持されます。", syncFailed: "他の端末で終えたレッスンを読み込めませんでした。このブラウザの記録を表示しています。",
     vocabularyNote: "単語セットは TOEIC の道筋と共通です。",
+    toeicTrackHere: "TOEIC 650 の道筋はユニット 29 からここで続きます（リスニング＆リーディング）。", toeicSource: "ユニット 29〜52 は TOEIC 650 の道筋の週に沿っています。パートごとの練習、650 までの 8 週間の計画（eStudyMe）、最後の復習です。レッスンと単語セットはその道筋と共通です。", formatLink: "TOEIC Listening & Reading の公式形式（ETS）",
+    strategyLabel: title => `戦略：${title}`, strategyPanel: "このユニットのパート戦略",
+    timed: { diagnostic: "診断：時間を計る TOEIC リスニング＆リーディング練習", timed: "時間を計る TOEIC リスニング＆リーディング練習", full: "TOEIC リスニング＆リーディング フルテスト（200 問）" }, timedNote: "診断と時間を計る練習は短い TOEIC 模擬テストを使います。フルテストのユニットでは 200 問のテストを開きます。結果はパートごとの正答数と準備度で、スコアではありません。",
+    strandTitle: "任意：TOEIC スピーキング＆ライティング", strandIntro: "0〜200 の独自の尺度をもつ別の試験です。これらの課題はこのユニットのリスニング＆リーディングの進み具合に数えません。", strandSelf: "自己評価（あなただけが見ます。スコアではありません）",
+    strandChecks: { speaking: ["制限時間内に答えた。", "与えられた情報を使い、すべての質問に答えた。", "聞き返されなくても伝わる答えだった。"], writing: ["2 つの語を使った／課題の指示すべてに答えた。", "文法的に正しい文を書いた。", "わかりやすいつなぎの言葉で考えを整理した。"] },
   },
 };

@@ -14,7 +14,7 @@ export type MockFormat = "toeic" | "ielts";
 export type SectionId = "listening" | "reading";
 
 /** Parts reported separately in a result; checkpoints use "grammar" and "vocabulary". */
-export type PartId = "grammar" | "vocabulary" | "toeic-l2" | "toeic-l3" | "toeic-l4" | "toeic-r5" | "toeic-r6" | "toeic-r7" | "ielts-l1" | "ielts-r"
+export type PartId = "grammar" | "vocabulary" | "toeic-l1" | "toeic-l2" | "toeic-l3" | "toeic-l4" | "toeic-r5" | "toeic-r6" | "toeic-r7" | "ielts-l1" | "ielts-r"
   | "ielts-s1" | "ielts-s2" | "ielts-s3" | "ielts-s4" | "ielts-p1" | "ielts-p2" | "ielts-p3";
 
 /** Where a learner can review: a grammar point, the words of a unit, or a skill page. */
@@ -38,6 +38,8 @@ export type TestQuestion = {
   audio?: Segment[];
   /** Questions that share one recording (a full-test part) share this key, so moving between them keeps it playing. */
   audioKey?: string;
+  /** A Part 1 picture (features/listening/components/photo-scenes). */
+  scene?: string;
   kind: "choice" | "gap";
   options?: string[]; answer?: number;
   /** Options in the learner's language, index for index with `options` (vocabulary meanings); `options` stays English. */

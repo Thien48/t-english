@@ -201,3 +201,43 @@ test("COURSE-005 review captures", async ({ page, context }, info) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
+// COURSE-004 (part 1): the TOEIC 650 track, units 29–52 from the TOEIC path weeks, part strategy and the optional
+// Speaking & Writing strand with its own self-assessment.
+for (const theme of ["light", "dark"] as const) {
+  test(`TOEIC track: strategy panel, strand self-assessment, timed practice (${theme})`, async ({ page, context }) => {
+    await asLearner(context); await page.addInitScript(value => localStorage.setItem("theme", value), theme);
+    await page.addInitScript(() => { if (!localStorage.getItem("tenglish.coursePath")) localStorage.setItem("tenglish.coursePath", JSON.stringify({ start: 29, focus: "toeic", marks: {} })); });
+    await page.goto("/home/course");
+    await expect(page.getByRole("heading", { level: 2, name: /^Unit 29:/ })).toBeVisible();
+    await page.getByRole("link", { name: /^Chiến lược:/ }).click();
+    await expect(page.locator("#course-strategy")).toHaveAttribute("open", "");
+    const strand = page.getByRole("region", { name: t.strandTitle });
+    await strand.getByText(t.strandChecks.speaking[0]).click();
+    await expect(strand.getByRole("checkbox", { name: t.strandChecks.speaking[0] })).toBeChecked();
+    await clean(page, "unit 29");
+    await page.getByText(`${t.stage("2T-b")}:`, { exact: false }).click();
+    await page.getByRole("button", { name: /Bài kiểm tra đầu vào/ }).click();
+    await expect(page.getByRole("heading", { level: 2, name: /^Unit 41:/ })).toBeFocused();
+    await expect(page.getByText(t.timedNote)).toBeVisible();
+    await clean(page, "unit 41");
+    await page.locator("[data-action=primary]").click();
+    await expect(page).toHaveURL(/\/home\/tests\?mock=toeic/);
+  });
+}
+
+test("COURSE-004 review captures", async ({ page, context }, info) => {
+  test.skip(!process.env.COURSE004_RUN || info.project.name !== "desktop", "Set COURSE004_RUN to capture; one project is enough.");
+  test.setTimeout(300_000);
+  const dir = resolve(__dirname, "../../../docs/reviews/evidence/COURSE-004", process.env.COURSE004_RUN ?? "local"); mkdirSync(dir, { recursive: true });
+  await asLearner(context);
+  for (const theme of ["light", "dark"] as const) for (const width of [375, 768, 1440]) for (const size of ["M", ...(width !== 768 ? ["L", "S"] : [])]) for (const unit of [29, 41, 51] as const) {
+    await page.addInitScript(([th, s, u]) => { localStorage.setItem("theme", th); localStorage.setItem("tenglish-text-size", s); localStorage.setItem("tenglish.coursePath", JSON.stringify({ start: u, focus: "toeic", marks: {} })); }, [theme, size, unit] as const);
+    await page.setViewportSize({ width, height: width < 700 ? 667 : 900 });
+    await page.goto("/home/course");
+    await expect(page.getByRole("heading", { level: 2, name: new RegExp(`^Unit ${unit}:`) })).toBeVisible();
+    if (unit === 29) await page.getByText(t.strategyPanel).click();
+    await page.screenshot({ path: resolve(dir, `unit${unit}-${width}-${theme}-${size}-fold.png`) });
+    await page.screenshot({ path: resolve(dir, `unit${unit}-${width}-${theme}-${size}-full.png`), fullPage: true });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});

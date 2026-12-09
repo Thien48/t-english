@@ -22,9 +22,11 @@ import {
 import { useLessonParam } from "@/components/use-lesson-param";
 import { recordMockResult } from "./mock-result";
 import { FULL_MINUTES, fullVariants, type FullVariant } from "./full-ielts";
+import { TOEIC_FULL_MINUTES } from "./full-toeic";
+import { PhotoScene } from "@/features/listening/components/photo-scenes";
 import styles from "./tests-practice.module.css";
 
-type Config = { kind: "checkpoint"; unit: number } | { kind: "mock"; format: MockFormat; mode: Mode; sections: SectionId[] } | { kind: "full"; variant: FullVariant; mode: Mode; sections: SectionId[] };
+type Config = { kind: "checkpoint"; unit: number } | { kind: "mock"; format: MockFormat; mode: Mode; sections: SectionId[] } | { kind: "full"; exam: "ielts" | "toeic"; variant: FullVariant; mode: Mode; sections: SectionId[] };
 type Section = { id: SectionId | "checkpoint"; minutes: number | null; questions: TestQuestion[] };
 type Session = { config: Config; sections: Section[] };
 type Tab = "checkpoints" | "mock" | "full" | "log";
@@ -38,6 +40,7 @@ export function TestsPractice() {
   const [mode, setMode] = useState<Mode>("practice");
   const [sections, setSections] = useState<"both" | SectionId>("both");
   const [variant, setVariant] = useState<FullVariant>("academic");
+  const [fullExam, setFullExam] = useState<"ielts" | "toeic">("ielts");
   const [log, setLog] = useState<LogEntry[]>([]);
   const [session, setSession] = useState<Session | null>(null);
   const [outcome, setOutcome] = useState<{ session: Session; answers: Answers; timedOut: boolean } | null>(null);
@@ -48,7 +51,10 @@ export function TestsPractice() {
     setState("loading");
     try {
       let built: Section[];
-      if (config.kind === "full") {
+      if (config.kind === "full" && config.exam === "toeic") {
+        const { buildToeicFullSection } = await import("./full-toeic");
+        built = await Promise.all(config.sections.map(async id => ({ id, minutes: TOEIC_FULL_MINUTES[id], questions: await buildToeicFullSection(id) })));
+      } else if (config.kind === "full") {
         const { buildFullSection } = await import("./full-ielts");
         built = await Promise.all(config.sections.map(async id => ({ id, minutes: FULL_MINUTES[id], questions: await buildFullSection(config.variant, id) })));
       } else {
@@ -64,7 +70,11 @@ export function TestsPractice() {
   // COURSE-003: the course's unit 28 opens the mock tab with its focus (?mock=toeic|ielts).
   useLessonParam(value => { if (value !== "toeic" && value !== "ielts") return false; setTab("mock"); setFormat(value); return true; }, "mock");
   // TEST-002: the course's test-stage units open the full test with the learner's variant (?full=academic|general_training).
-  useLessonParam(value => { if (!fullVariants.includes(value as FullVariant)) return false; setTab("full"); setVariant(value as FullVariant); return true; }, "full");
+  // COURSE-004: the TOEIC track's full-test units open it with ?full=toeic.
+  useLessonParam(value => {
+    if (value === "toeic") { setTab("full"); setFullExam("toeic"); return true; }
+    if (!fullVariants.includes(value as FullVariant)) return false; setTab("full"); setFullExam("ielts"); setVariant(value as FullVariant); return true;
+  }, "full");
   const back = () => { setSession(null); setOutcome(null); requestAnimationFrame(() => heading.current?.focus()); };
 
   if (session) return <TestRun key={session.sections[0].questions[0].id} session={session} mode={session.config.kind === "checkpoint" ? "practice" : session.config.mode}
@@ -121,10 +131,13 @@ export function TestsPractice() {
 
     {tab === "full" && <AppCard as="section" className={styles.block} aria-labelledby="full-title">
       <h2 id="full-title">{t.tabs.full}</h2>
-      <p className={styles.muted}>{t.full.intro}</p>
-      <fieldset className={styles.filters}><legend>{t.full.variant}</legend>
-        {fullVariants.map(value => <label key={value}><input type="radio" name="full-variant" checked={variant === value} onChange={() => setVariant(value)} />{t.full.variants[value]}</label>)}
+      <fieldset className={styles.filters}><legend>{t.full.exam}</legend>
+        {(["ielts", "toeic"] as const).map(value => <label key={value}><input type="radio" name="full-exam" checked={fullExam === value} onChange={() => setFullExam(value)} />{t.mock.formats[value]}</label>)}
       </fieldset>
+      <p className={styles.muted}>{fullExam === "toeic" ? t.full.toeic.intro : t.full.intro}</p>
+      {fullExam === "ielts" && <fieldset className={styles.filters}><legend>{t.full.variant}</legend>
+        {fullVariants.map(value => <label key={value}><input type="radio" name="full-variant" checked={variant === value} onChange={() => setVariant(value)} />{t.full.variants[value]}</label>)}
+      </fieldset>}
       <fieldset className={styles.filters}><legend>{t.mock.mode}</legend>
         {(["practice", "exam"] as const).map(value => <label key={value}><input type="radio" name="full-mode" checked={mode === value} onChange={() => setMode(value)} />{t.mock.modes[value]}</label>)}
       </fieldset>
@@ -132,12 +145,12 @@ export function TestsPractice() {
       <fieldset className={styles.filters}><legend>{t.mock.section}</legend>
         {(["both", "listening", "reading"] as const).map(value => <label key={value}><input type="radio" name="full-section" checked={sections === value} onChange={() => setSections(value)} />{t.mock.sections[value]}</label>)}
       </fieldset>
-      <p className={styles.muted}>{t.full.timing(FULL_MINUTES.listening, FULL_MINUTES.reading)} {t.full.composition}</p>
+      <p className={styles.muted}>{fullExam === "toeic" ? `${t.full.toeic.timing(TOEIC_FULL_MINUTES.listening, TOEIC_FULL_MINUTES.reading)} ${t.full.toeic.composition}` : `${t.full.timing(FULL_MINUTES.listening, FULL_MINUTES.reading)} ${t.full.composition}`}</p>
       <p className={styles.muted}>{t.full.audioNote}</p>
       <p className={styles.muted}>{t.mock.thresholds(Math.round(READINESS.approachingFrom * 100), Math.round(READINESS.readyFrom * 100))}</p>
-      <p className={styles.muted}>{t.full.noBand}</p>
+      <p className={styles.muted}>{fullExam === "toeic" ? t.full.toeic.noScore : t.full.noBand}</p>
       <div className={styles.actions}>
-        <button type="button" className={styles.primary} disabled={state === "loading"} onClick={() => start({ kind: "full", variant, mode, sections: sections === "both" ? ["listening", "reading"] : [sections] })}>{t.full.start}<ArrowRight size={17} aria-hidden="true" /></button>
+        <button type="button" className={styles.primary} disabled={state === "loading"} onClick={() => start({ kind: "full", exam: fullExam, variant, mode, sections: sections === "both" ? ["listening", "reading"] : [sections] })}>{t.full.start}<ArrowRight size={17} aria-hidden="true" /></button>
       </div>
     </AppCard>}
 
@@ -216,7 +229,7 @@ function TestRun({ session, mode, onFinish, onQuit }: { session: Session; mode: 
   return <section className={styles.session} aria-labelledby="test-run-title" lang={locale}>
     <LessonBackBar><button className={styles.secondary} type="button" onClick={() => { speech.stop(); onQuit(); }}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.run.quit}</span></button></LessonBackBar>
     <header className={styles.sessionHeading}>
-      <p className="eyebrow">{session.config.kind === "checkpoint" ? t.checkpoints.unit(session.config.unit) : session.config.kind === "full" ? `${t.full.eyebrow(t.full.variants[session.config.variant])} · ${t.mock.modes[session.config.mode]}` : `${t.mock.formats[session.config.format]} · ${t.mock.modes[session.config.mode]}`}</p>
+      <p className="eyebrow">{session.config.kind === "checkpoint" ? t.checkpoints.unit(session.config.unit) : session.config.kind === "full" ? `${session.config.exam === "toeic" ? t.full.toeic.eyebrow : t.full.eyebrow(t.full.variants[session.config.variant])} · ${t.mock.modes[session.config.mode]}` : `${t.mock.formats[session.config.format]} · ${t.mock.modes[session.config.mode]}`}</p>
       <h1 id="test-run-title" tabIndex={-1} ref={focusRef as React.RefObject<HTMLHeadingElement | null>}>{section.id === "checkpoint" ? t.run.question(index + 1, questions.length) : `${t.run.section(sectionIndex + 1, session.sections.length, sectionName)} · ${t.run.question(index + 1, questions.length)}`}</h1>
     </header>
     {total > 0 && <div className={styles.bar}>
@@ -231,6 +244,7 @@ function TestRun({ session, mode, onFinish, onQuit }: { session: Session; mode: 
     <StepNavigator count={questions.length} current={index} answered={questions.map(item => isAnswered(answers[item.id]))} onSelect={move} />
     <AppCard as="section" className={styles.block} aria-labelledby="test-question">
       <h2 id="test-question" className="sr-only">{t.run.question(index + 1, questions.length)}</h2>
+      {question.scene && <PhotoScene scene={question.scene} label={t.full.toeic.photo(index + 1)} className={styles.photo} />}
       {question.context && <div className={styles.passage} lang="en"><p className={styles.label}>{t.run.passage}</p>{question.context.map((paragraph, at) => <p key={at}>{paragraph}</p>)}</div>}
       {question.audio && <div className={styles.links}>
         <button type="button" className={styles.secondary} aria-pressed={playing} onClick={() => playing ? speech.stop() : speech.speak(audioKey, question.audio!, 0.9)}>

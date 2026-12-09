@@ -1,5 +1,10 @@
 # Session handoff
 
+## 2026-12-09 — COURSE-004 complete in code, blocked on V2/V3; nothing committed
+
+- TOEIC 650 track units 29–52 in the course (from COURSE-006 weeks), strategy panel, optional S&W strand, and the original full 200-item TOEIC L&R test (Tests → Đề đầy đủ → TOEIC, `?full=toeic`; units 48/51 link to it). V1 passing.
+- Open: V2 captures `docs/reviews/evidence/COURSE-004/2026-12-09`; V3 item review `harness/content-audit/course-004-review.md` (200 items). After approval, set COURSE-004 completed. HEAD 9f0c3d0, tree dirty.
+
 ## 2026-12-08 — VOCAB-015 blocked on V2 (user review); nothing committed
 
 - VOCAB-015 (A1 word rows by part of speech + extended entry) has V1 passing. V2: the user reviews `harness/content-audit/vocab-015-review.md` (79 row fixes, 26 example replacements — 22 rewrite VOCAB-014-approved sentences — 55 unit-set meaning changes, samples) and the screens `docs/reviews/evidence/VOCAB-015/2026-12-08` (Từ vựng → A1 → open a word).

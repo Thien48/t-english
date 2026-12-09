@@ -11500,7 +11500,7 @@
       "name": "Phase 2 TOEIC 650 track",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Units 29-52 at B1: 2T-a part-by-part build (29-40), 2T-b eight-week 650 schedule from eStudyMe src-15 (41-48: diagnostic, Parts 1/2/5, Parts 3/4/6/7, timed practice, full test) and 2T-c remediation with a second full test (49-52). Optional TOEIC Speaking/Writing strand with separate 0-200 targets. Plan: harness/english-path-plan.md.",
       "priority": "P2",
-      "status": "pending",
+      "status": "blocked",
       "dependencies": [
         "COURSE-003",
         "GRAMMAR-002",
@@ -11561,7 +11561,7 @@
         }
       ],
       "verification_evidence": [],
-      "blocked_reason": null,
+      "blocked_reason": "2026-12-09: AC1–AC4 implemented with V1 passing: units 29-52 from COURSE-006 weeks (features/course/toeic-track-units.ts), strategy panel, optional Speaking & Writing strand, and the original full 200-item TOEIC L&R test (features/tests/full-toeic*.ts; units 48 and 51 open it). Waiting for V2 (captures docs/reviews/evidence/COURSE-004/2026-12-09) and V3 item review (harness/content-audit/course-004-review.md).",
       "existing_implementation": [
         {
           "path": "estudyme-research/roadmaps.json",
