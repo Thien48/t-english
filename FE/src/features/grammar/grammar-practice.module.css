@@ -154,6 +154,11 @@
   outline: none;
 }
 
+/* The whole box shows the focus ring (:focus-within above); the global input:focus-visible rule would draw a second one inside it. */
+.searchBox input:focus-visible {
+  outline: none;
+}
+
 .count {
   margin: 0 0 12px;
   color: var(--muted);

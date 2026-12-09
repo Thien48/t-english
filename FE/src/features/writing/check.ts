@@ -61,12 +61,12 @@ function regularForms(base: string) {
   ]);
 }
 
-const isPluralPair = (a: string, b: string) => {
+export const isPluralPair = (a: string, b: string) => {
   const [short, long] = a.length <= b.length ? [a, b] : [b, a];
   if (irregularPlurals[short] === long) return true;
   return long === `${short}s` || long === `${short}es` || (/[^aeiou]y$/.test(short) && long === `${short.slice(0, -1)}ies`);
 };
-const isVerbPair = (a: string, b: string) => {
+export const isVerbPair = (a: string, b: string) => {
   if (verbFamilies.some(family => family.has(a) && family.has(b))) return true;
   const [short, long] = a.length <= b.length ? [a, b] : [b, a];
   return short.length >= 2 && regularForms(short).has(long);

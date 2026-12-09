@@ -17,8 +17,15 @@ function zoneOf(timezone: string | null): string {
 export async function handleLessonActivities(request: Request, ctx: AuthContext): Promise<Response> {
   const guard = await guardOwner(request, ctx);
   if (!guard.ok) return guard.response;
-  if (request.method !== "POST") return methodNotAllowed("POST");
   const owner = guard.auth.principal.userId;
+  // COURSE-001: the course path marks lessons this owner has finished on any device. Only the owner's own distinct keys
+  // are returned (no dates, no other user); keys of lessons that were later unpublished stay, so a mark never disappears.
+  if (request.method === "GET") {
+    if (new URL(request.url).search) return ownerProblemFor(badRequest(INVALID));
+    const rows = await ctx.db.query<{ lesson_key: string }>("SELECT DISTINCT lesson_key FROM lesson_activity_credits WHERE user_id=$1 ORDER BY lesson_key", [owner]);
+    return jsonNoStore({ lessonKeys: rows.rows.map(row => row.lesson_key) });
+  }
+  if (request.method !== "POST") return methodNotAllowed("GET", "POST");
   try {
     const body = await readJsonBody(request, INVALID);
     if (!isPlainObject(body) || Object.keys(body).length !== 1 || typeof body.lessonKey !== "string" || !LESSON_KEY.test(body.lessonKey)) throw badRequest(INVALID);

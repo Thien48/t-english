@@ -34,7 +34,7 @@ study | verb | estudiar | I study English every evening.
 teach | verb | enseñar | She teaches maths at a high school.
 course | noun | curso | I am taking an English course.
 class | noun | clase | Our class starts at eight.
-subject | noun | asignatura | My favorite subject is history.
+subject | noun | asignatura | My favorite subject is history. | 2
 test | noun | prueba, examen | We have a test on Friday.
 question | noun | pregunta | Can I ask a question?
 answer | noun | respuesta | Write your answer here.

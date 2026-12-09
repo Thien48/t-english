@@ -8,7 +8,7 @@ for (const [locale, title, backLabel] of [["vi", "Nội dung này chưa sẵn s�
     await page.addInitScript(value => { localStorage.setItem("tenglish-locale", value); localStorage.setItem("theme", value === "en" ? "dark" : "light"); }, locale);
     await page.goto("/home/songs");
     await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
-    await expect(page.locator("a[href='/home/songs'], a[href='/home/course']")).toHaveCount(0);
+    await expect(page.locator("a[href='/home/songs']")).toHaveCount(0);
     const back = page.getByRole("link", { name: backLabel }); expect((await back.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
     await page.screenshot({ path: test.info().outputPath(`unavailable-${locale}.png`) });
     await back.click();

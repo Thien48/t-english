@@ -91,25 +91,25 @@ a2|die|T|1315990|My old dog died last year.|Con chó già của tôi đã chết
 a1|bear|T|781039|We saw a brown bear in the forest.|Chúng tôi đã nhìn thấy một con gấu nâu trong rừng.
 a1|work|S|16358|She goes to work by bus.|Cô ấy đi làm bằng xe buýt.
 a1|school|V|1360|Our school has a big library.|Trường chúng tôi có một thư viện lớn.
-a1|course|S|31849|The river changed its course after the flood.|Con sông đã đổi dòng chảy sau trận lũ.
-a1|question|S|1417|The police questioned the driver for an hour.|Cảnh sát đã thẩm vấn người tài xế trong một giờ.
-a1|plan|S|30608|We are planning a trip to Da Lat.|Chúng tôi đang lên kế hoạch cho một chuyến đi Đà Lạt.
+a1|course|S|31849|I'm taking an English course this summer.|Mùa hè này tôi học một khóa tiếng Anh.
+a1|question|S|1417|Can I ask you a question?|Tôi hỏi bạn một câu được không?
+a1|plan|S|30608|What are your plans for the weekend?|Kế hoạch cuối tuần của bạn là gì?
 a1|example|V|3232531|This house is a good example of old Hanoi homes.|Ngôi nhà này là một ví dụ điển hình về nhà cổ Hà Nội.
 a1|program|V|57470|The school has a new reading program for children.|Trường có một chương trình đọc sách mới cho trẻ em.
 a1|learn|V|1474|Children learn quickly by playing.|Trẻ em học rất nhanh qua việc chơi.
 a2|level|S|2116714|They had to level the ground before building the house.|Họ phải san phẳng mặt đất trước khi xây nhà.
-a1|class|S|2338|Her family belonged to the middle class.|Gia đình cô ấy thuộc tầng lớp trung lưu.
+a1|class|S|2338|There are thirty students in my class.|Lớp tôi có ba mươi học sinh.
 a2|research|S|49634|She is researching the history of her town.|Cô ấy đang nghiên cứu lịch sử thị trấn của mình.
 a1|step|S|2005|Be careful, the top step is broken.|Cẩn thận, bậc thang trên cùng bị hỏng.
-a1|phone|S|279364|I'll phone you when I get home.|Tôi sẽ gọi điện cho bạn khi về đến nhà.
+a1|phone|S|279364|My phone is in my bag.|Điện thoại của tôi ở trong túi.
 a1|practice|S|46703|You need to practice speaking every day.|Bạn cần luyện nói mỗi ngày.
 a1|money|T|1855|I don't have enough money for a new phone.|Tôi không có đủ tiền để mua điện thoại mới.
 a2|market|S|21204|We buy fresh fish at the market every Sunday.|Chủ nhật nào chúng tôi cũng mua cá tươi ở chợ.
 b1|service|S|35335|We service our car every six months.|Chúng tôi bảo dưỡng ô tô sáu tháng một lần.
-a1|result|S|13724893|The accident resulted from a broken brake.|Vụ tai nạn xảy ra do phanh bị hỏng.
+a1|result|S|13724893|The test results will come out tomorrow.|Kết quả bài kiểm tra sẽ có vào ngày mai.
 a2|offer|S|16829|She offered me a job at her company.|Cô ấy đã đề nghị cho tôi một công việc ở công ty cô ấy.
 a2|cost|V|1632|The cost of the trip was higher than we expected.|Chi phí chuyến đi cao hơn chúng tôi nghĩ.
-a1|price|S|18604|The new phone is priced at 500 dollars.|Chiếc điện thoại mới được định giá 500 đô la.
+a1|price|S|18604|The price of this shirt is too high.|Giá chiếc áo này quá cao.
 a2|deal|S|2031940|It's your turn to deal the cards.|Đến lượt bạn chia bài.
 a2|value|S|13872712|The expert valued the old painting at ten thousand dollars.|Chuyên gia định giá bức tranh cổ là mười nghìn đô la.
 a1|sale|T|14026117|The sale of the house took three months.|Việc bán căn nhà mất ba tháng.
@@ -133,7 +133,7 @@ a2|major|S|6658549|Traffic is a major problem in big cities.|Giao thông là m�
 a2|especially|T|13858162|It is especially cold this winter.|Mùa đông năm nay đặc biệt lạnh.
 b2|particular|S|33531|Is there a particular book you want to read?|Có cuốn sách cụ thể nào bạn muốn đọc không?
 a1|thing|S|1335|What's that thing on the table?|Cái thứ trên bàn kia là gì vậy?
-a1|point|S|25808|It's rude to point at people.|Chỉ tay vào người khác là bất lịch sự.
+a1|point|S|25808|That's a good point.|Đó là một ý hay.
 a1|home|V|24038|Their home is near the river.|Nhà của họ ở gần con sông.
 a1|kind|V|1315|What kind of music do you like?|Bạn thích thể loại nhạc nào?
 a1|form|S|58338|Ice is a form of water.|Băng là một dạng của nước.
@@ -168,7 +168,7 @@ a1|ask|S|1397|She asked me for some help.|Cô ấy nhờ tôi giúp một chút.
 a1|hear|V|1736|I can hear birds singing outside.|Tôi có thể nghe thấy tiếng chim hót bên ngoài.
 a2|send|V|1313|I will send a package to my brother in Canada.|Tôi sẽ gửi một gói hàng cho anh trai ở Canada.
 a1|watch|S|17106|We watched the children play in the park.|Chúng tôi ngắm bọn trẻ chơi trong công viên.
-a1|share|S|2178|She bought shares in a technology company.|Cô ấy đã mua cổ phần của một công ty công nghệ.
+a1|share|S|2178|Can I share your umbrella?|Tôi đi chung ô với bạn được không?
 a2|receive|T|11373516|Did you receive my letter?|Bạn đã nhận được thư của tôi chưa?
 a1|go|S|1277|We go to the beach every summer.|Mùa hè nào chúng tôi cũng đi biển.
 a1|get|ST|1400|I get a letter from my aunt every month.|Tháng nào tôi cũng nhận được thư của cô tôi.
@@ -189,7 +189,7 @@ a1|bring|S|305180|Please bring your friend to the party.|Hãy dẫn bạn của 
 a1|move|S|35810|Can you help me move this table?|Bạn giúp tôi chuyển cái bàn này được không?
 a1|open|S|1575|The window is open, so it's cold in here.|Cửa sổ đang mở nên trong này lạnh.
 a1|hold|S|2087|Hold the cup with both hands.|Hãy cầm cốc bằng cả hai tay.
-a1|close|S|1897|Our house is close to the school.|Nhà chúng tôi ở gần trường.
+a1|close|S|1897|Please close the door.|Làm ơn đóng cửa.
 a1|spend|S|1598|I spend most of my money on books.|Tôi tiêu phần lớn tiền của mình vào sách.
 a1|train|S|1555|The train to Hanoi leaves at eight.|Chuyến tàu đi Hà Nội khởi hành lúc tám giờ.
 a2|lose|S|1538983|I always lose my keys in the morning.|Buổi sáng tôi lúc nào cũng làm mất chìa khóa.
@@ -215,7 +215,7 @@ a2|record|S|267993|She ran the race in record time.|Cô ấy chạy xong cuộc 
 a2|force|S|291523|The police forced him to leave the building.|Cảnh sát buộc anh ta rời khỏi tòa nhà.
 a2|remain|S|1989819|Only a few old houses remain in the village.|Trong làng chỉ còn lại vài ngôi nhà cổ.
 a2|appear|T|28532|A rainbow appeared after the rain.|Một cầu vồng xuất hiện sau cơn mưa.
-a1|cover|S|13915992|Put a cover on the pot to keep the soup hot.|Hãy đậy nắp nồi để giữ súp nóng.
+a1|cover|S|13915992|Cover the pot to keep the soup hot.|Đậy nồi lại để súp được nóng.
 a2|condition|S|1826|The old car is still in good condition.|Chiếc ô tô cũ vẫn còn trong tình trạng tốt.
 a1|action|V|296360|Quick action by the driver saved many lives.|Hành động nhanh chóng của người tài xế đã cứu nhiều người.
 a1|right|S|2197|Turn right at the traffic lights.|Rẽ phải ở chỗ đèn giao thông.
@@ -269,8 +269,8 @@ a1|window|V|2045|Please open the window; it's hot in here.|Làm ơn mở cửa s
 a1|tree|S|245644|There is a big tree in front of our house.|Có một cái cây lớn trước nhà chúng tôi.
 a1|card|S|1562143|Please show your ID card at the door.|Vui lòng xuất trình thẻ căn cước ở cửa.
 a1|fish|V|2474|There are many fish in this river.|Có rất nhiều cá trong con sông này.
-a1|file|S|1270315|You must file your tax form by the end of March.|Bạn phải nộp tờ khai thuế trước cuối tháng Ba.
-a1|bar|ST|1092352|The new rules bar students from using phones in class.|Quy định mới cấm học sinh dùng điện thoại trong lớp.
+a1|file|S|1270315|Save the file before you close the program.|Hãy lưu tệp trước khi đóng chương trình.
+a1|bar|ST|1092352|We met at a small bar near the beach.|Chúng tôi gặp nhau ở một quán bar nhỏ gần bãi biển.
 a1|telephone|S|68171|We don't have a telephone in our holiday house.|Ngôi nhà nghỉ của chúng tôi không có điện thoại.
 a1|glass|S|1577|This bottle is made of glass.|Cái chai này được làm bằng thủy tinh.
 b1|hang|S|24466|Let's hang this photo on the wall.|Chúng ta treo bức ảnh này lên tường đi.
@@ -295,7 +295,7 @@ b1|annual|V|22607|The school holds an annual sports day in May.|Trường tổ c
 a2|gas|S|7796085|Oxygen is a gas that we need to live.|Ô-xy là một chất khí mà chúng ta cần để sống.
 a2|space|S|534626|There is not enough space in the car for five people.|Trong xe không đủ chỗ cho năm người.
 a1|bank|T|238406|I need to go to the bank to get some money.|Tôi cần đến ngân hàng để rút ít tiền.
-a1|park|S|41032|You can park your bike behind the school.|Bạn có thể đỗ xe đạp phía sau trường.
+a1|park|S|41032|We played football in the park.|Chúng tôi chơi bóng đá trong công viên.
 b1|region|T|2514687|This region is famous for its coffee.|Vùng này nổi tiếng về cà phê.
 a1|station|V|1555|The station is a ten-minute walk from here.|Nhà ga cách đây mười phút đi bộ.
 a1|hotel|V|46127|We stayed at a small hotel near the beach.|Chúng tôi ở một khách sạn nhỏ gần bãi biển.
@@ -379,7 +379,7 @@ b1|advertise|S|273147|The shop advertises its sales in the local newspaper.|Cử
 a2|scale|V|23678|Please put your bag on the scale.|Vui lòng đặt túi của bạn lên cân.
 b1|security|S|326400|Security at the airport is very strict.|An ninh ở sân bay rất nghiêm ngặt.
 a1|personal|S|2242326|Please don't read my personal letters.|Làm ơn đừng đọc thư riêng của tôi.
-a1|fight|ST|258022|Two boys had a fight in the playground.|Hai cậu bé đã đánh nhau ở sân chơi.
+a1|fight|ST|258022|The two cats often fight in the garden.|Hai con mèo hay đánh nhau trong vườn.
 a2|court|SV|22728|The tennis court is behind the hotel.|Sân quần vợt ở phía sau khách sạn.
 a2|police|T|1400|Call the police if you see anything strange.|Hãy gọi cảnh sát nếu bạn thấy điều gì lạ.
 a2|attack|S|3360275|A big dog attacked our cat.|Một con chó lớn đã tấn công con mèo của chúng tôi.
@@ -392,7 +392,7 @@ b1|access|S|367132|The only access to the beach is down these steps.|Lối duy n
 b1|movement|S|279076|The second movement of the symphony is slow and quiet.|Chương hai của bản giao hưởng chậm và nhẹ nhàng.
 a2|modern|S|30564|They live in a modern flat in the city centre.|Họ sống trong một căn hộ hiện đại ở trung tâm thành phố.
 a1|post|S|301561|I'll post the letter on my way to work.|Tôi sẽ gửi lá thư trên đường đi làm.
-a1|survey|SV|44708|We surveyed 200 students about their reading habits.|Chúng tôi đã khảo sát 200 học sinh về thói quen đọc sách.
+a1|survey|SV|44708|We did a survey of 200 students.|Chúng tôi đã làm một cuộc khảo sát 200 học sinh.
 b1|majority|T|13917797|The majority of students passed the exam.|Đa số học sinh đã đỗ kỳ thi.
 b1|content|S|11325179|The content of the website changes every week.|Nội dung của trang web thay đổi hằng tuần.
 b1|element|S|8767543|Trust is an important element of friendship.|Sự tin tưởng là một yếu tố quan trọng của tình bạn.
@@ -401,13 +401,13 @@ a1|peace|S|28495|After many years of war, the country is at peace.|Sau nhiều n
 b1|conflict|S|44126|His story conflicts with what the witness said.|Lời kể của anh ta mâu thuẫn với những gì nhân chứng nói.
 b1|category|V|286350|The books are sorted into three categories.|Sách được chia thành ba loại.
 a1|enjoy|V|28905|We enjoyed the concert very much.|Chúng tôi rất thích buổi hòa nhạc.
-a1|surprise|S|18911|Let's surprise Mum with breakfast in bed.|Hãy làm mẹ bất ngờ bằng bữa sáng tại giường.
+a1|surprise|S|18911|The party was a big surprise for her.|Bữa tiệc là một bất ngờ lớn với cô ấy.
 b1|pause|V|25439|She paused for a moment before answering.|Cô ấy ngừng lại một chút trước khi trả lời.
 b1|race|V|49720|Fifty runners took part in the race.|Năm mươi vận động viên đã tham gia cuộc đua.
 a2|popular|T|1006075|Football is the most popular sport in Vietnam.|Bóng đá là môn thể thao phổ biến nhất ở Việt Nam.
 a1|beautiful|S|1480|What a beautiful garden you have!|Khu vườn của bạn đẹp quá!
 a1|match|S|307057|Our team won the match three to one.|Đội chúng tôi đã thắng trận đấu với tỷ số ba một.
-a1|fun|V|1599|The party was really fun.|Bữa tiệc thật sự rất vui.
+a1|fun|V|1599|We had a lot of fun at the beach.|Chúng tôi đã rất vui ở bãi biển.
 a1|dream|V|257837|I had a strange dream about flying last night.|Đêm qua tôi mơ một giấc mơ lạ về việc bay lượn.
 a2|scene|S|72496|In the first scene, two friends meet at a station.|Trong cảnh đầu tiên, hai người bạn gặp nhau ở nhà ga.
 a1|wonderful|V|54650|We had a wonderful holiday in Da Nang.|Chúng tôi đã có một kỳ nghỉ tuyệt vời ở Đà Nẵng.
@@ -441,7 +441,7 @@ b1|limit|S|70832|There is a limit to how much I can carry.|Số đồ tôi có t
 a2|complete|S|3914441|I completed the course last year.|Tôi đã hoàn thành khóa học vào năm ngoái.
 a2|lie|S|293115|Don't lie to me; tell me the truth.|Đừng nói dối tôi, hãy nói sự thật.
 a1|pick|SV|1625|You can pick any book you like.|Bạn có thể chọn bất kỳ cuốn sách nào bạn thích.
-a1|finish|S|2051|The race had an exciting finish.|Cuộc đua có một màn về đích đầy kịch tính.
+a1|finish|S|2051|I finish work at five.|Tôi tan làm lúc năm giờ.
 a2|apply|S|367530|She applied for a job at the bank.|Cô ấy đã nộp đơn xin việc ở ngân hàng.
 a1|drop|S|72857|Be careful not to drop the plates.|Cẩn thận đừng làm rơi đĩa.
 a2|wonder|S|1604|The children looked at the elephant in wonder.|Bọn trẻ nhìn con voi với vẻ kinh ngạc.
@@ -487,7 +487,7 @@ a2|accord|S|19536|The two leaders signed a peace accord.|Hai nhà lãnh đạo �
 a2|therefore|T|50269|It was raining; therefore, the match was cancelled.|Trời mưa, vì vậy trận đấu bị hủy.
 b1|rest|S|1598|After the long walk, we stopped for a rest.|Sau quãng đường đi bộ dài, chúng tôi dừng lại nghỉ.
 b1|risk|S|11229434|He risked his life to save the child.|Anh ấy đã liều mạng để cứu đứa trẻ.
-a1|focus|S|2955731|The focus of the meeting was the new budget.|Trọng tâm của cuộc họp là ngân sách mới.
+a1|focus|S|2955731|Try to focus on your work.|Hãy cố tập trung vào công việc.
 a2|chance|S|32529|There is a good chance that it will rain tonight.|Nhiều khả năng tối nay trời sẽ mưa.
 a2|material|V|1552272|This dress is made of a soft material.|Chiếc váy này được làm từ một loại vải mềm.
 b1|cell|S|12896187|Call me on my cell after six.|Gọi vào di động của tôi sau sáu giờ nhé.
@@ -640,7 +640,7 @@ a1|smell|S|259569|I can smell something burning.|Tôi ngửi thấy mùi gì đ�
 a2|metal|S|4324054|The gate is made of metal.|Cái cổng được làm bằng kim loại.
 a1|pocket|V|1555004|He put his phone in his pocket.|Anh ấy bỏ điện thoại vào túi.
 a2|north|ST|11067038|The wind is blowing from the north.|Gió đang thổi từ hướng bắc.
-a1|smoke|S|25879|My grandfather stopped smoking ten years ago.|Ông tôi đã bỏ hút thuốc mười năm trước.
+a1|smoke|S|25879|Smoke was coming out of the kitchen.|Khói bốc ra từ nhà bếp.
 a1|mountain|V|29003|We walked up the mountain in three hours.|Chúng tôi đi bộ lên núi mất ba tiếng.
 a2|burn|S|313759|They burn dry leaves in the garden.|Họ đốt lá khô trong vườn.
 a1|quiet|V|2338|The library is a quiet place to study.|Thư viện là một nơi yên tĩnh để học.
@@ -680,7 +680,7 @@ b2|urban|V|279076|More people now live in urban areas than in the countryside.|N
 a1|wheel|V|26593|One wheel of my bike is broken.|Một bánh xe đạp của tôi bị hỏng.
 a1|funny|V|257837|He told us a funny story about his dog.|Anh ấy kể cho chúng tôi một câu chuyện vui về con chó của mình.
 b1|cultural|V|49314|Hue has many cultural festivals every year.|Huế có nhiều lễ hội văn hóa mỗi năm.
-a1|fan|S|1984|It was so hot that everyone used a paper fan.|Trời nóng đến mức ai cũng dùng quạt giấy.
+a1|fan|S|1984|He is a big fan of football.|Anh ấy là một người rất hâm mộ bóng đá.
 a2|award|SV|34583|The school awarded her a prize for her drawing.|Nhà trường đã trao giải cho bức vẽ của cô ấy.
 b1|religious|T|8264942|There are many religious buildings in the old town.|Có nhiều công trình tôn giáo ở khu phố cổ.
 a1|camera|S|63548|I took my camera on holiday.|Tôi mang theo máy ảnh khi đi nghỉ.
@@ -1823,3 +1823,7 @@ toeic|eager|T|23117|New employees are often eager to learn about the company.|Nh
 # CONTENT-010: after re-levelling, these Tatoeba sentences were shared by two words of the same set (reason T).
 a1|slow|T|274508|The bus is very slow in the morning traffic.|Xe buýt chạy rất chậm khi kẹt xe buổi sáng.
 b1|consonant|T|9940645|In the word sun, the letter s is a consonant.|Trong từ sun, chữ s là một phụ âm.
+a1|ring|S|2802202|I heard the doorbell ring.|Tôi nghe thấy chuông cửa reo.
+a1|place|S|1536|Hanoi is a beautiful place to visit.|Hà Nội là một nơi đẹp để tham quan.
+a1|note|S|243697|I left a note on the table.|Tôi để lại một mẩu ghi chú trên bàn.
+a1|hope|S|25383|There is still hope.|Vẫn còn hy vọng.

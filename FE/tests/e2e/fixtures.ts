@@ -172,6 +172,9 @@ export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFix
           progress.dailyGoal = { ...progress.dailyGoal, goal: body.goal };
         }
         await route.fulfill({ status: 200, json: progress.dailyGoal, headers: { "Cache-Control": "no-store" } });
+      } else if (url.pathname === "/api/v1/me/lesson-activities" && request.method() === "GET") {
+        // COURSE-001: lessons credited on any device (the keys posted in this test, plus any a spec preloads).
+        await route.fulfill({ status: 200, json: { lessonKeys: [...new Set(progress.lessonCredits.flatMap(body => typeof (body as { lessonKey?: unknown }).lessonKey === "string" ? [(body as { lessonKey: string }).lessonKey] : []))].sort() }, headers: { "Cache-Control": "no-store" } });
       } else if (url.pathname === "/api/v1/me/lesson-activities" && request.method() === "POST") {
         const body = request.postDataJSON() as { lessonKey?: unknown };
         progress.lessonCredits.push(body);

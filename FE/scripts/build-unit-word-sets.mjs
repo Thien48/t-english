@@ -22,6 +22,25 @@ for (const id of ['a1', 'a2', 'b1', 'b2', 'c1', 'c2']) {
 }
 const UNIT_LEVELS = ['A1', 'A2', 'B1'];
 
+// VOCAB-015: a unit teaches one part of speech of a word, which is not always the word-set row's own sense
+// ("light" in a unit is the noun, the A1 row is the adjective). When the word has an extended entry, the Vietnamese
+// meaning and English definition come from that part of speech; an optional 5th cell picks its nth sense (default 1).
+const entries = {};
+for (const id of ['a1', 'a2', 'b1', 'b2', 'c1', 'c2']) {
+  try { Object.assign(entries, JSON.parse(await readFile(new URL(`entries/${id}.json`, dataDir), 'utf8'))); } catch { /* level not extended yet */ }
+}
+// Units call modal verbs "verb" and answer words such as "yes" "adverb".
+const ENTRY_POS = { noun: ['noun'], verb: ['verb', 'modal'], adjective: ['adj'], adverb: ['adv', 'intj'], preposition: ['prep'], pronoun: ['pron'], determiner: ['det'], conjunction: ['conj'], number: ['num'] };
+function senseOf(word, source, pos, number, where) {
+  const entry = entries[word];
+  if (!entry) return { en: source.definition, vi: source.vi };
+  const group = entry.groups.find(item => ENTRY_POS[pos]?.includes(item.pos));
+  if (!group) { fail(`${where}: "${word}" has no ${pos} use in its extended entry`); return { en: source.definition, vi: source.vi }; }
+  const senses = group.senses.map((sense, index) => group.main && index === 0 ? { en: source.definition, vi: source.vi } : { en: sense.definition, vi: sense.vi.join(', ') });
+  if (!Number.isInteger(number) || number < 1 || number > senses.length) { fail(`${where}: "${word}" ${pos} has no sense ${number}`); return senses[0]; }
+  return senses[number - 1];
+}
+
 const files = (await readdir(listDir)).filter(name => /^unit-sets-\d+\.txt$/.test(name)).sort();
 const units = [];
 const seen = new Map();
@@ -40,8 +59,8 @@ for (const file of files) {
       return;
     }
     const cells = line.split('|').map(cell => cell.trim());
-    if (!unit || cells.length !== 4) return fail(`${where}: expected "word | part of speech | Spanish | example"`);
-    const [word, pos, es, example] = cells;
+    if (!unit || (cells.length !== 4 && cells.length !== 5)) return fail(`${where}: expected "word | part of speech | Spanish | example [| sense]"`);
+    const [word, pos, es, example, senseCell] = cells;
     const source = levels[word];
     if (!source) return fail(`${where}: "${word}" is not in the general word sets`);
     if (!UNIT_LEVELS.includes(source.level)) return fail(`${where}: "${word}" is ${source.level}; units take A1–A2 words (B1 as stretch)`);
@@ -54,7 +73,8 @@ for (const file of files) {
     const forms = irregular[word] ?? [];
     if (!tokens.some(token => token.startsWith(stem) || forms.includes(token))) fail(`${where}: the example does not use "${word}"`);
     if (!/^[A-Z].*[.?!]$/.test(example)) fail(`${where}: the example must be a full sentence`);
-    unit.words.push({ word, pos, ipa: source.ipa, ...(source.ipaAi ? { ipaAi: true } : {}), level: source.level, rank: source.rank, en: source.definition, vi: source.vi, es, example });
+    const sense = senseOf(word, source, pos, senseCell ? Number(senseCell) : 1, where);
+    unit.words.push({ word, pos, ipa: source.ipa, ...(source.ipaAi ? { ipaAi: true } : {}), level: source.level, rank: source.rank, en: sense.en, vi: sense.vi, es, example });
   });
 }
 

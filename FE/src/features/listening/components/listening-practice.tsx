@@ -33,6 +33,9 @@ import { listeningLayoutCopy } from "@/i18n/listening-layout";
 import type { ToeicListeningSet } from "../toeic-listening";
 import { ToeicListeningSession } from "./toeic-listening-session";
 import { ExamListeningSession } from "./exam-listening-session";
+import { IeltsListeningSession } from "./ielts-listening-session";
+import { isIeltsSet, type IeltsListeningSet } from "../phase2-listening";
+import { listeningPhase2Copy } from "@/i18n/listening-phase2";
 import type { ExamListeningSet } from "../exam-listening-logic";
 import { listeningExamCopy } from "@/i18n/listening-exam";
 import { listeningToeicCopy } from "@/i18n/listening-toeic";
@@ -44,16 +47,18 @@ export function ListeningPractice() {
   const rows = content.data ?? [];
   const listeningLessons = rows.filter(row => row.format === "recorded").map(row => lessonFromRow<ListeningLesson>(row));
   // LISTENING-009: A1–A2+ sets form the "Exam starter" collection; the B1/B2 TOEIC-style sets keep theirs.
-  const examRows = rows.filter(row => row.format.startsWith("toeic-part") || row.format === "listening-dictation" || row.format === "ielts-section1-form").map(row => lessonFromRow<ListeningAnySet>(row));
+  const examRows = rows.filter(row => row.format.startsWith("toeic-part") || row.format === "listening-dictation" || row.format === "ielts-section1-form" || row.format.startsWith("ielts-listening-")).map(row => lessonFromRow<ListeningAnySet>(row));
   const isStarterLevel = (value: string) => value === "A1" || value === "A2" || value === "A2+";
   const toeicListeningSets = examRows.filter((item): item is ToeicListeningSet => !("kind" in item) && !isStarterLevel(item.level));
-  const starterSets = examRows.filter(item => isStarterLevel(item.level));
+  // LISTENING-010: B1–B2 IELTS-style sets (plan labelling, matching, multiple answers, completion).
+  const ieltsSets = examRows.filter((item): item is IeltsListeningSet => isIeltsSet(item));
+  const starterSets = examRows.filter(item => isStarterLevel(item.level) && !isIeltsSet(item));
   const t = listeningCopy[locale];
-  const x = listeningToeicCopy[locale]; const e = listeningExamCopy[locale];
+  const x = listeningToeicCopy[locale]; const e = listeningExamCopy[locale]; const p2 = listeningPhase2Copy[locale];
   const [level, setLevel] = useState<string>("all");
-  const [collection, setCollection] = useState<"fables" | "toeic" | "starter">("fables");
+  const [collection, setCollection] = useState<"fables" | "toeic" | "starter" | "ielts">("fables");
   const [toeicSet, setToeicSet] = useState<ListeningAnySet | null>(null);
-  const levels: readonly string[] = collection === "toeic" ? [...new Set(toeicListeningSets.map(item => item.level))].toSorted() : collection === "starter" ? [...new Set(starterSets.map(item => item.level))].toSorted() : ["A2", "B1"];
+  const levels: readonly string[] = collection === "toeic" ? [...new Set(toeicListeningSets.map(item => item.level))].toSorted() : collection === "starter" ? [...new Set(starterSets.map(item => item.level))].toSorted() : collection === "ielts" ? [...new Set(ieltsSets.map(item => item.level))].toSorted() : ["A2", "B1"];
   const [lesson, setLesson] = useState<ListeningLesson | null>(null);
   const [startAtGap, setStartAtGap] = useState(false);
   const [dictation, setDictation] = useState<ListeningLesson | null>(null);
@@ -76,8 +81,8 @@ export function ListeningPractice() {
     const found = listeningLessons.find(item => item.id === id);
     if (found) { prepare(found, "lesson"); return true; }
     // TOEIC sets (linked from the TOEIC path) open in their own session.
-    const toeic = [...toeicListeningSets, ...starterSets].find(item => item.id === id);
-    if (toeic) { setCollection(isStarterLevel(toeic.level) ? "starter" : "toeic"); setToeicSet(toeic); }
+    const toeic = [...toeicListeningSets, ...starterSets, ...ieltsSets].find(item => item.id === id);
+    if (toeic) { setCollection(isIeltsSet(toeic) ? "ielts" : isStarterLevel(toeic.level) ? "starter" : "toeic"); setToeicSet(toeic); }
     return Boolean(toeic);
   }, "lesson", content.isSuccess);
   if (preparation) return <VocabularyPreview lesson={preparation.lesson} onBack={() => { setPreparation(null); setReturned(true); }} onContinue={() => {
@@ -88,6 +93,7 @@ export function ListeningPractice() {
   }} />;
   if (toeicSet) {
     const exit = () => { setToeicSet(null); setReturned(true); };
+    if (isIeltsSet(toeicSet)) return <IeltsListeningSession key={toeicSet.id} set={toeicSet} onExit={exit} />;
     return "kind" in toeicSet ? <ExamListeningSession key={toeicSet.id} set={toeicSet} onExit={exit} /> : <ToeicListeningSession key={toeicSet.id} set={toeicSet} onExit={exit} />;
   }
   if (lesson) return <ListeningSession key={lesson.id} lesson={lesson} initialGap={startAtGap} onExit={() => { setLesson(null); setReturned(true); }} />;
@@ -95,10 +101,18 @@ export function ListeningPractice() {
     <header className={styles.heading}><h1 id="listening-title" ref={heading} tabIndex={-1}>{t.title}</h1><p>{t.description}</p></header>
     {content.isPending ? <p role="status" className={styles.hint}>{locale === "vi" ? "Đang tải bài nghe…" : locale === "es" ? "Cargando audios…" : "Loading listening lessons…"}</p> : content.isError ? <p role="alert" className={styles.hint}>{locale === "vi" ? "Không thể tải bài nghe. Hãy thử tải lại trang." : locale === "es" ? "No se pudieron cargar los audios. Recarga la página." : "Listening lessons could not be loaded. Please reload the page."}</p> : rows.length === 0 ? <p role="status" className={styles.hint}>{locale === "vi" ? "Chưa có bài nghe nào được xuất bản." : locale === "es" ? "Todavía no hay audios publicados." : "No listening lessons have been published yet."}</p> : null}
     <div className={styles.stickyFilters}>
-      <fieldset className={styles.filters}><legend>{x.collection}</legend>{(["fables", "toeic", "starter"] as const).map(value => <label key={value}><input type="radio" name="listening-collection" checked={value === collection} onChange={() => { setCollection(value); setLevel("all"); }} />{value === "starter" ? e.starter : x[value]}</label>)}</fieldset>
+      <fieldset className={styles.filters}><legend>{x.collection}</legend>{(["fables", "toeic", "ielts", "starter"] as const).map(value => <label key={value}><input type="radio" name="listening-collection" checked={value === collection} onChange={() => { setCollection(value); setLevel("all"); }} />{value === "starter" ? e.starter : value === "ielts" ? p2.ielts : x[value]}</label>)}</fieldset>
       <fieldset className={styles.filters}><legend>{t.level}</legend>{(["all", ...levels] as const).map(value => <label key={value}><input type="radio" name="listening-level" checked={value === level} onChange={() => setLevel(value)} />{value === "all" ? t.all : value}</label>)}</fieldset>
     </div>
-    {collection === "starter" ? <>
+    {collection === "ielts" ? <>
+      <section className={styles.toeicIntro} aria-labelledby="listening-ielts-title"><h2 id="listening-ielts-title">{p2.ieltsTitle}</h2><p>{p2.ieltsNotice}</p><p>{p2.accentLimit}</p></section>
+      <div key={`${collection}:${level}`} className={styles.cards}>{content.isSuccess && ieltsSets.filter(item => level === "all" || item.level === level).map(item => <AppCard className={styles.card} key={item.id}>
+        <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><FinishedBadge section="listening" id={item.id} /><span>{item.level}</span></div>
+        <p className={styles.partTag}>{p2.section} {item.section} · {ieltsTag(item, p2)}</p>
+        <h2 lang="en">{item.title}</h2><p>{ieltsCount(item)} {t.questions}</p>
+        <div className={styles.cardActions}><button className={styles.primary} type="button" id={`listening-toeic-${item.id}`} aria-label={`${t.start}: ${item.title}`} onClick={() => { returnButton.current = `listening-toeic-${item.id}`; setReturned(false); setToeicSet(item); }}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button></div>
+      </AppCard>)}</div>
+    </> : collection === "starter" ? <>
       <section className={styles.toeicIntro} aria-labelledby="listening-starter-title"><h2 id="listening-starter-title">{e.starterTitle}</h2><p>{e.starterNotice}</p><p>{x.voice}</p></section>
       <div key={`${collection}:${level}`} className={styles.cards}>{content.isSuccess && starterSets.filter(item => level === "all" || item.level === level).map(item => <AppCard className={styles.card} key={item.id}>
         <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><FinishedBadge section="listening" id={item.id} /><span>{item.level}</span></div>
@@ -110,7 +124,7 @@ export function ListeningPractice() {
       <section className={styles.toeicIntro} aria-labelledby="listening-toeic-title"><h2 id="listening-toeic-title">{x.title}</h2><p>{x.notice}</p><p>{x.voice}</p></section>
       <div key={`${collection}:${level}`} className={styles.cards}>{content.isSuccess && toeicListeningSets.filter(item => level === "all" || item.level === level).map(item => <AppCard className={styles.card} key={item.id}>
         <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><FinishedBadge section="listening" id={item.id} /><span>{item.level}</span></div>
-        <p className={styles.partTag}>{x[`part${item.part}`]}</p>
+        <p className={styles.partTag}>{x[`part${item.part}`]}{item.part !== 2 && item.graphic ? ` · ${p2.graphic}` : ""}</p>
         <h2 lang="en">{item.title}</h2><p>{item.part === 2 ? item.items.length : item.questions.length} {t.questions}</p>
         <div className={styles.cardActions}><button className={styles.primary} type="button" id={`listening-toeic-${item.id}`} aria-label={`${t.start}: ${item.title}`} onClick={() => { returnButton.current = `listening-toeic-${item.id}`; setReturned(false); setToeicSet(item); }}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button></div>
       </AppCard>)}</div>
@@ -235,13 +249,22 @@ function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLes
   </section>;
 }
 
-type ListeningAnySet = ToeicListeningSet | ExamListeningSet;
+type ListeningAnySet = ToeicListeningSet | ExamListeningSet | IeltsListeningSet;
 type ExamCopy = (typeof listeningExamCopy)["en"]; type ToeicCopy = (typeof listeningToeicCopy)["en"];
+type Phase2Copy = (typeof listeningPhase2Copy)["en"];
+function ieltsTag(item: IeltsListeningSet, p: Phase2Copy) {
+  return item.kind === "match" ? (item.plan ? p.label : p.match) : item.kind === "multi" ? p.multi : p[item.structure.layout === "notes" ? "notes" : item.structure.layout === "table" ? "table" : "flow"];
+}
+function ieltsCount(item: IeltsListeningSet) {
+  return item.kind === "match" ? item.items.length : item.kind === "multi" ? item.items.reduce((sum, row) => sum + row.answers.length, 0) : item.fields.length;
+}
 function starterTag(item: ListeningAnySet, e: ExamCopy, x: ToeicCopy) {
+  if (isIeltsSet(item)) return "";
   if ("kind" in item) return item.kind === "dictation" ? e.dictation : item.kind === "photo" ? e.part1 : e.form;
   return x[`part${item.part}`];
 }
 function starterCount(item: ListeningAnySet) {
+  if (isIeltsSet(item)) return ieltsCount(item);
   if ("kind" in item) return item.kind === "form" ? item.fields.length : item.items.length;
   return item.part === 2 ? item.items.length : item.questions.length;
 }

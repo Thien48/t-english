@@ -1,0 +1,991 @@
+# VOCAB-015: synonyms, antonyms, collocations and word family for the A1 entries, written for this project (awaiting review).
+# word|+pos|synonyms (comma)|antonyms (comma)|collocations (semicolon)    one line per part of speech that has any
+# word|~|word family (comma)
+own|+adj|personal||my own; on your own; your own room
+own|+verb|have, possess||own a house; own a business
+own|~|owner, ownership
+something|+pron|||something else; something to eat; or something
+anything|+pron|||anything else; not anything
+nothing|+pron||everything|nothing else; for nothing; nothing special
+everything|+pron||nothing|everything else; everything is fine
+someone|+pron|somebody|no one|someone else
+another|+det|one more||another day; another time; one another
+else|+adv|||what else; someone else; or else
+will|+noun|wish|| free will; against your will
+can|+noun|tin||a can of cola
+no|+det||some|no problem; no idea; no time
+here|+adv||there|over here; come here; here you are
+let|+verb|allow|stop|let me know; let go; let's go
+yes|+intj|yeah, sure|no|say yes
+thank|+verb|||thank you; thank goodness
+thank|~|thanks, thankful, thankfully
+please|+verb|||please someone
+please|~|pleased, pleasant, pleasure
+so|+adv|very, really||so much; so far; so many
+when|+conj|while||just when
+just|+adv|only, simply||just now; just in time; just a minute
+also|+adv|too, as well||
+only|+adj|single, sole||the only one; an only child
+too|+adv|also, as well||too much; too late; me too
+yet|+adv|||not yet; yet again
+either|+adv|||me either; not either
+in|+prep||out|in the morning; in time; in fact
+on|+adv||off|turn on; on time; on and on
+with|+prep||without|with friends; along with; agree with
+from|+prep||to|from now on; come from; far from
+about|+adv|around, roughly, nearly||about five; just about
+up|+adv||down|get up; go up; stand up; give up
+out|+adv||in|go out; find out; out of
+into|+prep||out of|go into; get into; turn into
+over|+prep|above, across|under|over there; all over; over the road
+over|+adv|finished||it's over; over and over
+after|+prep||before|after school; after all; look after
+before|+prep||after|before dinner; the day before
+through|+prep|across||walk through; go through; through the window
+down|+adv||up|sit down; calm down; slow down
+between|+prep|||between you and me; in between
+off|+adv||on|turn off; take off; get off
+around|+prep|about||around the world; around the corner
+around|+adv|about, approximately||around ten o'clock
+under|+prep|below, beneath|over, above|under the table; under control
+away|+adv|||go away; far away; right away; give away
+along|+prep|||along the road; get along; come along
+near|+prep|close to|far from|near here; near the station
+near|+adj|close|far|the nearest shop; in the near future
+above|+prep|over|below|above the door; above all
+front|+noun||back|in front of; the front door; front row
+outside|+noun|exterior|inside|from the outside
+outside|+adv||inside|play outside; wait outside
+behind|+prep||in front of|behind the house; fall behind; leave behind
+all|+det|every, whole|none|all day; all the time; all right
+one|+num|single||one by one; one day; at one time
+more|+det||less, fewer|more than; once more; more and more
+some|+det||no, none|some time; some people; for some reason
+other|+adj|different||the other day; each other; on the other hand
+very|+adv|really, extremely||very much; very well
+first|+adj||last|first time; first name; at first
+any|+det|||any time; at any rate; in any case
+most|+det||least|most people; at most; make the most of
+much|+det|a lot of|little|too much; so much; how much
+many|+det|a lot of, lots of|few|how many; too many; so many
+really|+adv|truly, very||not really; really good
+same|+adj|identical, similar|different|the same as; at the same time; all the same
+lot|+noun|plenty||a lot of; lots of; thanks a lot
+number|+noun|figure, amount||phone number; a number of; large number
+both|+det|||both of; both sides
+each|+det|every||each other; each time; each one
+every|+det|each, all||every day; every time; every other
+second|+adj|||second time; second place; second hand
+second|+noun|moment, instant||just a second; wait a second
+almost|+adv|nearly, about||almost all; almost never
+half|+noun|||half an hour; half past; half price
+full|+adj|filled|empty|full of; full name; full time
+full|~|fully, fill
+time|+noun|||on time; in time; free time; have a good time
+year|+noun|||last year; next year; new year; all year round
+year|~|yearly
+now|+adv|at present, currently|then|right now; for now; from now on
+day|+noun||night|every day; one day; the other day; day off
+day|~|daily
+long|+adj|lengthy|short|long time; long way; long hair
+long|+adv|||how long; long ago; as long as
+long|~|length, lengthen
+still|+adv|yet||still not
+still|+adj|motionless|moving|stand still; keep still
+start|+noun|beginning|end, finish|from the start; at the start
+start|+verb|begin|end, finish, stop|start work; start school; get started
+late|+adj||early|be late; late for school; too late
+late|~|lately, later, latest
+end|+noun|finish|start, beginning|at the end; in the end; end of the day
+end|+verb|finish, stop|begin, start|end up; end with
+end|~|ending, endless
+week|+noun|||last week; next week; this week
+week|~|weekly, weekend
+never|+adv||always, ever|never mind; never again
+again|+adv|once more||again and again; never again
+always|+adv|every time|never|as always; always on time
+begin|+verb|start|end, finish|begin with; to begin with
+begin|~|beginning, beginner
+early|+adj||late|early morning; early bird
+early|+adv|soon|late|get up early; early on
+month|+noun|||last month; next month; once a month
+month|~|monthly
+today|+adv||yesterday, tomorrow|until today
+hour|+noun|||an hour ago; for hours; rush hour; office hours
+hour|~|hourly
+once|+adv|||at once; once again; once a week
+night|+noun||day|at night; last night; good night; night shift
+night|~|nightly, tonight
+present|+noun|gift||birthday present; Christmas present; give a present
+present|+adj|here, current|absent, past|at present; the present day; be present
+present|+verb|give, show||present a prize; present an idea
+present|~|presentation, presenter, presence
+age|+noun|||at the age of; old age; under age
+often|+adv|frequently, usually|seldom, rarely|how often; quite often
+already|+adv|||already done
+soon|+adv|shortly|late|as soon as; see you soon; soon after
+past|+noun|history|future|in the past
+past|+prep|||half past; walk past
+minute|+noun|moment||a few minutes; wait a minute; last minute
+future|+noun||past|in the future; near future; the future
+future|+adj||past|future plans
+period|+noun|time, stage||a short period; period of time
+history|+noun|past||history lesson; world history; make history
+history|~|historic, historical, historian
+moment|+noun|minute, second||at the moment; for a moment; just a moment
+morning|+noun||evening|in the morning; good morning; this morning
+date|+noun|day||date of birth; up to date; out of date
+date|+verb|||date back
+usually|+adv|normally, often|rarely|
+usually|~|usual, unusual
+fire|+noun|flame||on fire; catch fire; fire alarm; make a fire
+fire|+verb|dismiss|hire|fire a gun; get fired
+summer|+noun||winter|summer holiday; last summer
+evening|+noun||morning|in the evening; good evening; this evening
+yesterday|+adv||tomorrow|yesterday morning; the day before yesterday
+tomorrow|+adv||yesterday|tomorrow morning; see you tomorrow; the day after tomorrow
+holiday|+noun|vacation, break||on holiday; summer holiday; public holiday
+quickly|+adv|fast|slowly|as quickly as possible
+quickly|~|quick
+star|+noun|||movie star; shooting star; star sign
+cold|+adj|cool, chilly|hot, warm|feel cold; cold water; cold weather
+cold|+noun|||catch a cold; have a cold
+hot|+adj|warm|cold|hot weather; hot water; hot drink
+dark|+adj||light, bright|dark blue; get dark; dark hair
+dark|+noun|darkness|light|in the dark; after dark
+dark|~|darkness, darken
+weekend|+noun|||at the weekend; long weekend; this weekend
+afternoon|+noun|||in the afternoon; good afternoon; this afternoon
+sea|+noun|ocean||by the sea; at sea; sea level
+wind|+noun|breeze||strong wind; cold wind
+wind|~|windy
+warm|+adj||cool, cold|warm weather; keep warm; warm welcome
+warm|+verb|heat|cool|warm up
+warm|~|warmth, warmly
+weather|+noun|||good weather; bad weather; weather forecast
+dry|+adj||wet|dry season; dry clothes
+dry|+verb||wet|dry off; dry your hair
+cool|+adj|cold|warm|keep cool; cool drink
+cool|+verb||heat, warm|cool down
+river|+noun|stream||river bank; along the river
+people|+noun|persons, humans||young people; most people; many people
+child|+noun|kid|adult|only child; child care
+child|~|childhood, childish
+life|+noun||death|real life; daily life; all my life
+life|~|live, lively, alive
+man|+noun|gentleman|woman|old man; young man
+old|+adj|elderly, aged|young, new|old friend; how old; grow old
+live|+verb|stay|die|live in; live with; live alone
+live|+adj|alive|dead|live music; live show
+live|~|life, living, lively, alive
+woman|+noun|lady|man|young woman; old woman
+family|+noun|relatives||family name; family member; start a family
+hand|+noun|||shake hands; on the other hand; give a hand; by hand
+hand|+verb|give, pass||hand in; hand out
+friend|+noun|mate, buddy|enemy|best friend; make friends; old friend
+friend|~|friendly, friendship
+love|+verb|adore|hate|fall in love; love doing something
+love|+noun||hate|in love; with love; first love
+love|~|lovely, lover
+young|+adj||old|young people; young man; at a young age
+young|~|youth, younger
+face|+noun|||face to face; make a face
+face|+verb|||face a problem; face up to
+head|+noun|||head teacher; head of; from head to toe
+head|+verb|go||head for; head home
+person|+noun|individual||in person; a nice person
+person|~|personal, personally
+parent|+noun|||single parent
+mother|+noun|mum, mom|father|mother tongue; single mother
+eye|+noun|||keep an eye on; close your eyes; eye contact
+body|+noun|||body language; human body
+father|+noun|dad|mother|
+bear|+noun|||brown bear; teddy bear
+bear|+verb|stand, accept||can't bear
+girl|+noun||boy|little girl; baby girl
+health|+noun|fitness|illness|good health; health care; mental health
+health|~|healthy, unhealthy
+boy|+noun||girl|little boy; baby boy
+kid|+noun|child|adult|
+kid|+verb|joke||just kidding
+wife|+noun||husband|
+everyone|+pron|everybody|no one|
+son|+noun||daughter|
+character|+noun|personality||main character
+guy|+noun|man||nice guy; you guys
+anyone|+pron|anybody||
+husband|+noun||wife|
+yourself|+pron|||by yourself; help yourself; enjoy yourself
+brother|+noun||sister|older brother; younger brother
+baby|+noun|||have a baby; baby boy; baby girl
+daughter|+noun||son|
+everybody|+pron|everyone|nobody|
+sister|+noun||brother|older sister; younger sister
+partner|+noun|||business partner
+reader|+noun|||
+reader|~|read, reading
+neighbor|+noun|||next-door neighbor
+neighbor|~|neighborhood
+owner|+noun|||car owner; shop owner
+owner|~|own, ownership
+lady|+noun|woman|gentleman|old lady; ladies and gentlemen
+dear|+adj|darling||Dear Sir; my dear
+guest|+noun|visitor|host|
+anybody|+pron|anyone||
+birth|+noun||death|date of birth; give birth
+lovely|+adj|beautiful, nice, pretty|ugly|lovely day
+dad|+noun|father|mum|
+kiss|+verb|||kiss goodbye
+hi|+intj|hello|bye|say hi
+self|+noun|||
+king|+noun||queen|
+mom|+noun|mother|dad|
+sir|+noun||madam|yes, sir
+singer|+noun|||pop singer; lead singer
+singer|~|sing, song
+musician|+noun|||
+musician|~|music, musical
+cousin|+noun|||
+grandmother|+noun|grandma|grandfather|
+greet|+verb|welcome||
+greet|~|greeting
+uncle|+noun||aunt|
+aunt|+noun||uncle|
+hello|+intj|hi|goodbye|say hello
+kill|+verb|||kill time
+laugh|+verb||cry|laugh at; burst out laughing
+laugh|~|laughter
+arm|+noun|||arm in arm; broken arm
+heart|+noun|||by heart; heart attack; break someone's heart
+doctor|+noun|||see a doctor; go to the doctor
+hospital|+noun|||in hospital; go to hospital
+sleep|+verb||wake|go to sleep; sleep well; sleep late
+sleep|~|sleepy, asleep
+hair|+noun|||long hair; short hair; brush your hair
+exercise|+verb|work out||
+exercise|+noun|||do exercise; take exercise
+smile|+verb|grin|frown|smile at
+smile|+noun|||big smile; with a smile
+leg|+noun|||broken leg
+cry|+verb|weep|laugh|cry for help; cry out
+brain|+noun|mind||
+pleasure|+noun|enjoyment, joy||my pleasure; with pleasure
+afraid|+adj|scared, frightened|brave|afraid of; I'm afraid
+healthy|+adj|fit, well|ill, unhealthy|healthy food; stay healthy
+glad|+adj|happy, pleased|sad|glad to
+hurt|+verb|harm, injure||get hurt
+mouth|+noun|||open your mouth
+shoulder|+noun|||
+fat|+noun|||low fat
+fat|+adj|overweight|thin, slim|get fat
+ear|+noun|||
+thin|+adj|slim, skinny|thick, fat|thin book
+sad|+adj|unhappy|happy, glad|feel sad
+sad|~|sadness, sadly
+sick|+adj|ill, unwell|well, healthy|feel sick; sick leave
+medicine|+noun|drug||take medicine
+tall|+adj|high|short|
+angry|+adj|cross, mad|calm|angry with; get angry
+angry|~|anger
+bone|+noun|||
+lucky|+adj|fortunate|unlucky|lucky day; lucky number
+lucky|~|luck, luckily
+breathe|+verb|||breathe in; breathe out
+breathe|~|breath
+neck|+noun|||
+tooth|+noun|||brush your teeth
+nose|+noun|||
+knee|+noun|||
+pray|+verb|||
+lazy|+adj|idle|hard-working, active|
+leaf|+noun|||
+monkey|+noun|||
+bat|+noun|||baseball bat
+fever|+noun|temperature||have a fever
+apple|+noun|||apple juice
+snake|+noun|||
+ghost|+noun|spirit||ghost story
+wear|+verb|have on, put on||wear glasses; wear a hat
+animal|+noun|creature||wild animal; farm animal
+drink|+verb|||drink water; drink coffee
+drink|+noun|beverage||soft drink; cold drink
+key|+noun|||car key; key to
+key|+adj|main, important||key point
+bed|+noun|||go to bed; make the bed; in bed
+wall|+noun|||
+window|+noun|||open the window
+tree|+noun|||apple tree; climb a tree
+item|+noun|thing, object||
+floor|+noun|||on the floor; first floor; ground floor
+card|+noun|||credit card; birthday card; play cards
+television|+noun|TV||watch television; on television
+fish|+noun|||fish and chips
+fish|+verb|||go fishing
+file|+noun|document||save a file; open a file
+bar|+noun|pub||chocolate bar
+clean|+adj||dirty|clean water; keep clean
+clean|+verb|wash|dirty|clean up; clean the house
+clean|~|cleaner, cleaning
+box|+noun|||lunch box; box of
+dog|+noun|||walk the dog
+dress|+noun|||wedding dress
+dress|+verb||undress|get dressed; dress up
+clock|+noun|||alarm clock; clock face
+ring|+verb|call||ring the bell; ring back
+ring|+noun|||wedding ring
+clothes|+noun|clothing||put on clothes; take off clothes
+garden|+noun|||in the garden
+telephone|+noun|phone||telephone number; on the telephone
+glass|+noun|||glass bottle
+glass|~|glasses
+radio|+noun|||on the radio; listen to the radio
+chair|+noun|seat||sit on a chair
+video|+noun|||video game; watch a video
+dinner|+noun|supper||have dinner; dinner time
+horse|+noun|||ride a horse
+feed|+verb|||feed the cat
+feed|~|food
+cook|+verb|||cook dinner; cook a meal
+cook|~|cooker, cooking
+ball|+noun|||play ball; kick a ball
+meal|+noun|||have a meal; main meal
+bag|+noun|||school bag; shopping bag
+bird|+noun|||
+kitchen|+noun|||kitchen table
+lunch|+noun|||have lunch; lunch break
+wash|+verb|clean||wash your hands; wash up; wash the dishes
+stone|+noun|rock||
+egg|+noun|||boiled egg; fried egg
+coffee|+noun|||a cup of coffee; black coffee
+gift|+noun|present||birthday gift
+bedroom|+noun|||
+gold|+noun|||gold medal
+shoe|+noun|||a pair of shoes
+cup|+noun|mug||a cup of tea; World Cup
+ice|+noun|||ice cream
+desk|+noun|||
+tea|+noun|||a cup of tea; green tea
+bottle|+noun|||a bottle of water
+fruit|+noun|||fruit juice
+cat|+noun|||
+hat|+noun|cap||wear a hat
+sweet|+adj||sour, bitter|sweet tooth
+sweet|+noun|candy||
+milk|+noun|||a glass of milk
+smell|+verb|||smell good; smell of
+smell|+noun|scent||bad smell
+breakfast|+noun|||have breakfast
+coat|+noun|jacket||put on your coat
+pocket|+noun|||pocket money
+meat|+noun|||
+dish|+noun|||main dish; side dish
+dish|~|dishwasher
+shirt|+noun|||T-shirt
+toy|+noun|||toy car
+cake|+noun|||birthday cake; a piece of cake
+vegetable|+noun|||fresh vegetables
+sugar|+noun|||
+jacket|+noun|coat||
+dirty|+adj||clean|dirty clothes
+dirty|~|dirt
+bread|+noun|||a piece of bread
+button|+noun|||press a button
+bowl|+noun|||a bowl of rice
+bath|+noun|||have a bath; take a bath
+bath|~|bathroom, bathe
+pen|+noun|||
+tube|+noun|||
+dig|+verb|||dig a hole
+chicken|+noun|||fried chicken
+shower|+noun|||take a shower; have a shower
+cap|+noun|hat||
+cream|+noun|||ice cream
+skirt|+noun|||
+pig|+noun|||
+shelf|+noun|||on the shelf
+cow|+noun|||
+cheese|+noun|||
+chocolate|+noun|||hot chocolate
+potato|+noun|||
+knife|+noun|||knife and fork
+rice|+noun|||boiled rice; fried rice
+sheep|+noun|||
+rat|+noun|||
+thing|+noun|object, item||the same thing; first thing; do your own thing
+place|+noun|location, spot||take place; in place of; first place
+place|+verb|put, set||place an order
+point|+noun|||point of view; good point; at this point
+point|+verb|||point at; point out
+home|+noun|house||at home; go home; feel at home
+house|+noun|home||at my house
+kind|+noun|type, sort||what kind of; kind of
+kind|+adj|nice, friendly|unkind, cruel|kind to
+kind|~|kindness, kindly, unkind
+room|+noun|||living room; make room for
+form|+noun|shape, type||fill in a form; in the form of
+form|+verb|make, create||
+car|+noun|||by car; car park
+line|+noun|row, queue||in line; on line; straight line
+side|+noun|||on the other side; side by side; by the side of
+water|+noun|||drinking water; a glass of water
+water|+verb|||water the plants
+light|+adj||heavy|light bag; travel light
+light|+noun||dark|turn on the light; traffic lights
+light|+verb||put out|light a fire
+food|+noun|||fast food; junk food
+top|+noun||bottom|on top of; at the top
+color|+noun|||favorite color
+color|~|colorful
+type|+noun|kind, sort||blood type
+music|+noun|||listen to music; pop music
+music|~|musical, musician
+game|+noun|match||play a game; video game
+design|+verb|plan, create||
+design|+noun|||
+design|~|designer
+table|+noun|||set the table; at the table
+door|+noun|||open the door; next door
+site|+noun|place, location||web site; building site
+sign|+noun|||road sign; sign of
+sign|+verb|||sign up; sign in
+sign|~|signature
+travel|+verb|go, journey||travel abroad; travel by train
+travel|~|traveler
+field|+noun|||football field
+address|+noun|||email address; home address
+ground|+noun|land, earth|sky|on the ground; ground floor
+arrive|+verb|come, reach|leave, depart|arrive at; arrive in
+arrive|~|arrival
+street|+noun|road||main street; across the street
+store|+noun|shop||department store
+bank|+noun|||bank account
+park|+noun|||car park; theme park
+park|+verb|||parking lot
+inside|+adv||outside|go inside
+station|+noun|||train station; bus station
+college|+noun|university||go to college
+church|+noun|||go to church
+hotel|+noun|||stay at a hotel; hotel room
+club|+noun|||join a club
+below|+prep|under|above|below zero
+bus|+noun|||by bus; bus stop; take the bus
+trip|+noun|journey||go on a trip; school trip; business trip
+seat|+noun|chair||take a seat
+fly|+verb|||fly a kite
+restaurant|+noun|||eat at a restaurant
+welcome|+noun|||warm welcome
+welcome|+verb|greet||welcome someone
+welcome|+intj|||you're welcome; welcome home
+ride|+verb|||ride a bike; ride a horse
+farm|+noun|||farm animal
+farm|~|farmer, farming
+ship|+noun|boat||by ship
+spot|+verb|notice, see||
+taxi|+noun|cab||take a taxi; call a taxi
+library|+noun|||library book
+camp|+noun|||summer camp
+camp|+verb|||go camping
+camp|~|camping
+corner|+noun|||around the corner; in the corner
+map|+noun|||road map
+left|+noun||right|on the left; turn left
+ticket|+noun|||buy a ticket; bus ticket
+plane|+noun|airplane||by plane; catch a plane
+boat|+noun|ship||by boat
+jump|+verb|leap||jump up; jump into
+pool|+noun|||swimming pool
+swim|+verb|||go swimming
+swim|~|swimmer, swimming
+theater|+noun|||
+climb|+verb|go up||climb a mountain; climb up
+hall|+noun|||town hall
+factory|+noun|plant||
+bridge|+noun|||cross a bridge
+yard|+noun|garden||back yard
+everywhere|+adv||nowhere|
+bike|+noun|bicycle||ride a bike; by bike
+wheel|+noun|||
+island|+noun|||
+smoke|+noun|||
+smoke|+verb|||stop smoking
+rain|+noun|||heavy rain; in the rain
+rain|+verb|||
+rain|~|rainy, rainbow
+mountain|+noun|||mountain bike
+beach|+noun|||on the beach
+flower|+noun|||
+quiet|+adj|silent, calm|noisy, loud|keep quiet; be quiet
+quiet|~|quietly
+winter|+noun||summer|
+spring|+noun|||in spring
+sun|+noun|||in the sun
+sun|~|sunny, sunshine
+blow|+verb|||blow out; blow up
+noise|+noun|sound|silence|make a noise
+noise|~|noisy
+bright|+adj|light|dark, dull|bright color
+bright|~|brightly
+hill|+noun|||
+sky|+noun|||in the sky
+yellow|+noun|||
+gray|+adj|||
+brown|+adj|||
+snow|+noun|||
+snow|~|snowy
+cloud|+noun|||
+cloud|~|cloudy
+truck|+noun|lorry||
+beside|+prep|next to||
+pollution|+noun|||air pollution
+pollution|~|pollute
+grass|+noun|||
+pink|+noun|||
+tower|+noun|||
+orange|+noun|||orange juice
+flag|+noun|||
+moon|+noun|||full moon
+ugly|+adj||beautiful, pretty|
+autumn|+noun|fall|spring|
+rose|+noun|||
+work|+noun|job||go to work; at work; hard work
+work|+verb|||work hard; work out
+work|~|worker
+write|+verb|||write down; write to
+write|~|writer, writing
+meet|+verb|||meet up; nice to meet you
+meet|~|meeting
+school|+noun|||go to school; after school; at school
+course|+noun|class||of course; English course
+book|+noun|||read a book
+book|+verb|reserve||book a table; book a ticket
+question|+noun|||ask a question; answer a question
+study|+verb|learn||study for an exam
+study|~|student
+read|+verb|||read a book; read aloud
+read|~|reader, reading
+word|+noun|||in other words; word for word
+job|+noun|work||get a job; part-time job; good job
+plan|+noun|idea||make a plan
+plan|+verb|||plan a trip
+example|+noun|||for example; set an example
+program|+noun|show||TV program
+student|+noun|pupil|teacher|
+learn|+verb|study||learn about; learn how to
+learn|~|learner
+test|+noun|exam||take a test; pass a test
+office|+noun|||post office; at the office
+answer|+noun|reply|question|the right answer
+answer|+verb|reply|ask|answer the phone
+letter|+noun|||write a letter
+language|+noun|||foreign language; body language
+subject|+noun|topic||
+class|+noun|||in class; class teacher
+note|+noun|||take notes
+team|+noun|group||football team
+paper|+noun|||a piece of paper
+computer|+noun|||computer game
+step|+noun|||step by step
+phone|+noun|telephone||on the phone; mobile phone; phone number
+practice|+verb|train||
+practice|+noun|training||
+teacher|+noun||student|
+teach|+verb||learn|
+teach|~|teacher
+article|+noun|||newspaper article
+page|+noun|||web page
+skill|+noun|ability||
+skill|~|skilled, skillful
+speech|+noun|talk||give a speech
+science|+noun|||
+science|~|scientist, scientific
+newspaper|+noun|paper||read the newspaper
+memory|+noun|||
+memory|~|memorize
+conversation|+noun|talk, chat||have a conversation
+magazine|+noun|||
+writer|+noun|author||
+correct|+adj|right|wrong, incorrect|correct answer
+correct|~|correction, correctly
+sentence|+noun|||
+solve|+verb|||solve a problem
+solve|~|solution
+lesson|+noun|class||English lesson
+topic|+noun|subject||
+grade|+noun|||
+classroom|+noun|||
+dictionary|+noun|||look up in a dictionary
+elementary|+adj|basic||elementary school
+super|+adj|great||
+homework|+noun|||do homework
+money|+noun|cash||make money; spend money; save money
+business|+noun|company||on business; do business
+pay|+verb|||pay for; pay attention to; pay back
+pay|~|payment
+result|+noun|||as a result
+buy|+verb|purchase|sell|buy something for someone
+buy|~|buyer
+price|+noun|cost||high price; low price
+sale|+noun|||for sale; on sale
+sell|+verb||buy|sell out
+sell|~|seller
+shop|+noun|store||
+shop|+verb|||go shopping
+leader|+noun|||team leader
+leader|~|lead
+poor|+adj||rich|
+worker|+noun|||
+size|+noun|||
+board|+noun|||
+machine|+noun|||washing machine
+interview|+verb|||
+interview|+noun|||job interview
+interview|~|interviewer
+quarter|+noun|||a quarter past; a quarter to
+officer|+noun|||police officer
+dollar|+noun|||
+rich|+adj|wealthy|poor|
+expensive|+adj|costly|cheap|
+tool|+noun|||
+engineer|+noun|||
+engineer|~|engineering
+nurse|+noun|||
+coach|+noun|trainer||
+code|+noun|||
+actor|+noun|||
+actor|~|act, actress, action
+scientist|+noun|||
+farmer|+noun|||
+mail|+noun|post||
+mobile|+adj|||mobile phone
+borrow|+verb||lend|borrow from
+reporter|+noun|journalist||
+reporter|~|report
+mouse|+noun|||
+interviewer|+noun|||
+poster|+noun|||
+bucket|+noun|||
+airplane|+noun|plane||
+world|+noun|||all over the world
+group|+noun|team||a group of; in groups
+case|+noun|example||in case; in any case
+information|+noun|facts||
+city|+noun|town||city center
+party|+noun|||birthday party; have a party
+story|+noun|tale||tell a story; short story
+town|+noun|city||in town
+social|+adj|||social media
+rule|+noun|law||break the rules; follow the rules
+war|+noun||peace|
+event|+noun|||
+special|+adj|unusual|ordinary, normal|
+role|+noun|part||play a role
+vote|+verb|||vote for
+technology|+noun|||
+culture|+noun|||
+personal|+adj|private||
+fight|+verb|||fight for
+fight|~|fighter
+foreign|+adj||local|foreign language
+foreign|~|foreigner
+section|+noun|part||
+message|+noun|||send a message; text message
+post|+verb|send||
+judge|+verb|||
+survey|+noun|||
+peace|+noun||war|
+peace|~|peaceful
+email|+noun|||send an email
+ruler|+noun|||
+cinema|+noun|||go to the cinema
+enjoy|+verb|like, love|hate|enjoy yourself
+enjoy|~|enjoyable, enjoyment
+nice|+adj|kind, pleasant|nasty|nice to meet you
+picture|+noun|photo, image||take a picture
+happy|+adj|glad, pleased|sad, unhappy|happy birthday
+happy|~|happiness, happily, unhappy
+sport|+noun|||play sport
+surprise|+noun|||
+art|+noun|||
+art|~|artist
+paint|+verb|||
+paint|~|painter, painting
+player|+noun|||football player
+movie|+noun|film||watch a movie
+beautiful|+adj|pretty, lovely|ugly|
+beautiful|~|beauty, beautifully
+match|+noun|game||football match
+sing|+verb|||sing a song
+sing|~|singer, song
+fun|+noun|enjoyment||have fun; for fun
+song|+noun|||sing a song
+dance|+verb|||dance to music
+dance|~|dancer
+dream|+noun||reality|have a dream
+favorite|+adj|||favorite food
+famous|+adj|well-known|unknown|famous for
+famous|~|fame
+wonderful|+adj|great, amazing|terrible, awful|
+band|+noun|group||rock band
+excellent|+adj|great, perfect|poor, bad|
+photo|+noun|picture||take a photo
+football|+noun|soccer||play football
+funny|+adj||serious|
+fan|+noun|||football fan
+concert|+noun|||go to a concert
+camera|+noun|||
+tonight|+adv|||
+celebrate|+verb|||celebrate a birthday
+celebrate|~|celebration
+kick|+verb|||kick a ball
+tennis|+noun|||play tennis
+luck|+noun||bad luck|good luck
+luck|~|lucky, luckily
+drama|+noun|||
+album|+noun|||photo album
+poem|+noun|||write a poem
+festival|+noun|||music festival
+opera|+noun|||
+contest|+noun|competition||
+brush|+noun|||
+celebration|+noun|party||
+guitar|+noun|||play the guitar
+piano|+noun|||play the piano
+paragraph|+noun|||
+grammar|+noun|||
+know|+verb|||get to know; you know
+know|~|knowledge, known
+like|+verb|enjoy|dislike, hate|would like
+like|+prep|||look like; feel like
+think|+verb|||think about; think of
+think|~|thought
+want|+verb|wish||
+need|+verb|require||
+mean|+verb|||I mean
+mean|~|meaning
+feel|+verb|||feel like; feel better
+feel|~|feeling
+problem|+noun|trouble||no problem; solve a problem
+believe|+verb|trust|doubt|believe in
+believe|~|belief
+hope|+noun|||
+hope|+verb|||hope so
+idea|+noun|thought||good idea; no idea
+reason|+noun|cause||for some reason
+sure|+adj|certain|unsure|make sure
+care|+verb|look after||care about; care for
+care|+noun|||take care; take care of
+matter|+noun|||what's the matter
+mind|+noun|||change your mind; make up your mind
+mind|+verb|||never mind; do you mind
+remember|+verb|recall|forget|
+agree|+verb||disagree|agree with
+agree|~|agreement
+choose|+verb|pick, select||
+choose|~|choice
+describe|+verb|||
+describe|~|description
+maybe|+adv|perhaps||
+wish|+verb|hope, want||
+discuss|+verb|talk about||
+discuss|~|discussion
+miss|+verb||catch|miss the bus
+forget|+verb||remember|
+forget|~|forgetful
+worry|+verb|||worry about; don't worry
+sorry|+adj|||sorry for; feel sorry for
+guess|+verb|||
+imagine|+verb|||
+imagine|~|imagination
+okay|+adj|fine, all right||
+say|+verb|||say goodbye; say hello
+see|+verb|||see you later; let me see
+look|+verb|||look at; look for; look after; look like
+tell|+verb|||tell a story; tell the truth
+call|+verb|phone||call back
+show|+verb|||show around; show up
+ask|+verb||answer|ask for; ask a question
+talk|+verb|speak, chat||talk to; talk about
+hear|+verb|||hear about; hear from
+name|+noun|||first name; last name
+speak|+verb|talk||speak English; speak to
+watch|+verb|look at||watch TV; watch out
+share|+verb|||
+go|+verb||come|go home; go out; go to bed
+get|+verb|receive||get up; get home; get better
+make|+verb|create||make a mistake; make friends
+take|+verb||give|take a photo; take a bus; take care
+come|+verb||go|come back; come in; come from
+use|+verb|||
+give|+verb||take|give up; give back
+way|+noun|path, road||by the way; on the way; the way to
+find|+verb||lose|find out
+change|+verb|||change your mind; change clothes
+try|+verb|attempt||try on; try your best
+leave|+verb|go|arrive, stay|leave home
+help|+verb|||help with
+put|+verb|place||put on; put away
+become|+verb|||
+play|+verb|||play football; play games
+keep|+verb|||keep going; keep in touch
+set|+noun|||
+run|+verb|||run away; run out of
+turn|+verb|||turn left; turn on; turn off
+bring|+verb|||bring back
+move|+verb|||move house; move in
+open|+adj||closed, shut|
+open|+verb||close|
+order|+verb|||
+build|+verb|make||
+build|~|building, builder
+hold|+verb|keep||hold on
+happen|+verb|occur||
+close|+verb|shut|open|
+spend|+verb|||spend money; spend time
+train|+noun|||by train
+stand|+verb||sit|stand up
+visit|+verb|||
+visit|~|visitor
+grow|+verb|||grow up
+grow|~|growth
+walk|+verb|||go for a walk
+stay|+verb|remain|leave|stay at home; stay up
+stop|+verb||start|bus stop
+sit|+verb||stand|sit down
+break|+verb|||
+win|+verb||lose|
+win|~|winner
+drive|+verb|||
+drive|~|driver
+wait|+verb|||wait for
+add|+verb|||add up
+cover|+verb|||
+activity|+noun|||
+activity|~|active
+carry|+verb|||carry on
+cut|+verb|||cut off
+join|+verb|||join a club
+difference|+noun||similarity|make a difference
+difference|~|different
+action|+noun|act||take action
+action|~|act, active, actor
+eat|+verb|||eat out
+draw|+verb|||draw a picture
+draw|~|drawing
+list|+noun|||shopping list; make a list
+news|+noun|||good news; bad news
+focus|+verb|||focus on
+stage|+noun|||
+listen|+verb|||listen to
+check|+verb|||check in; check out
+pick|+verb|choose||pick up
+piece|+noun|part, bit||a piece of
+finish|+verb|end, complete|start, begin|
+drop|+verb|||drop off
+catch|+verb||miss|catch a bus; catch a cold
+introduce|+verb|||
+introduce|~|introduction
+touch|+verb|||keep in touch
+fill|+verb||empty|fill in; fill up
+throw|+verb|||throw away
+goal|+noun|aim||score a goal
+push|+verb||pull|
+successful|+adj||unsuccessful|
+successful|~|success, succeed
+block|+verb|stop||
+copy|+verb|||
+collect|+verb|gather||
+collect|~|collection, collector
+collection|+noun|||
+pair|+noun|||a pair of
+driver|+noun|||
+hide|+verb||show|
+repeat|+verb|||
+pop|+verb|||
+shake|+verb|||shake hands
+wake|+verb|||wake up
+excuse|+verb|forgive||excuse me
+spell|+verb|||
+march|+verb|||
+hurry|+verb|rush||hurry up
+pardon|+verb|forgive||
+good|+adj|nice, fine|bad|good at; good for
+good|~|goodness
+well|+adv|||as well
+new|+adj||old|
+right|+adj|||on the right; turn right
+back|+adv|||come back; go back
+great|+adj|wonderful|terrible|
+little|+adj|small|big|
+high|+adj|tall|low|
+high|~|height, highly
+different|+adj||same, similar|different from
+different|~|difference
+big|+adj|large|small, little|
+small|+adj|little|big, large|
+important|+adj||unimportant|
+important|~|importance
+large|+adj|big|small|
+bad|+adj|poor|good|bad at
+together|+adv||apart|get together
+hard|+adj|||
+real|+adj|true|false, fake|
+real|~|really, reality
+free|+adj|||free time; for free
+easy|+adj|simple|difficult, hard|
+easy|~|easily
+black|+adj||white|
+short|+adj||long, tall|
+strong|+adj|powerful|weak|
+strong|~|strength
+difficult|+adj|hard|easy|
+difficult|~|difficulty
+true|+adj|right, correct|false|come true
+true|~|truth, truly
+white|+adj||black|
+due|+adj|||due to
+wrong|+adj|incorrect|right, correct|go wrong
+fine|+adj|okay, all right||
+fast|+adj|quick|slow|
+pretty|+adj|beautiful|ugly|
+alone|+adj|||leave alone
+review|+verb|||
+ready|+adj|prepared||get ready
+red|+adj|||
+middle|+noun|center||in the middle of
+blue|+adj|||
+mine|+pron|||
+green|+adj|||
+heavy|+adj||light|heavy rain
+straight|+adj||curved|
+flat|+adj|level||
+fair|+adj|just|unfair|
+fair|~|fairly
+slow|+adj||fast, quick|
+slow|~|slowly
+busy|+adj||free|busy with
+bottom|+noun||top|at the bottom
+suggestion|+noun|idea||
+suggestion|~|suggest
+strange|+adj|odd, unusual|normal|
+strange|~|stranger
+sum|+noun|total||
+carefully|+adv||carelessly|
+sight|+noun|||
+sight|~|see
+hole|+noun|||
+row|+noun|line||in a row
+careful|+adj||careless|be careful
+careful|~|care, carefully
+terrible|+adj|awful|great, wonderful|
+ideal|+adj|perfect||
+circle|+noun|ring||
+habit|+noun|||
+thick|+adj||thin|
+smart|+adj|clever|stupid|
+tight|+adj||loose|
+false|+adj|untrue, wrong|true|
+everyday|+adj|daily||
+strict|+adj|||
+bell|+noun|||
+blank|+adj|empty||
+clever|+adj|smart|stupid|

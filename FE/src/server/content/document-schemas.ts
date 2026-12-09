@@ -41,7 +41,21 @@ const recordedListening = z.strictObject({
 const setLevel = z.enum(["A1", "A2", "A2+", "B1", "B2"]);
 const starterLevel = z.enum(["A1", "A2", "A2+"]);
 const audioSource = z.literal("browser-voice");
-const toeicQuestion = z.strictObject({ id: text, prompt: text, options: z.tuple([text, text, text, text]), correctIndex: z.number().int().min(0).max(3), explanation: localized, evidence: text.optional() });
+const toeicQuestion = z.strictObject({
+  id: text, prompt: text, options: z.tuple([text, text, text, text]), correctIndex: z.number().int().min(0).max(3), explanation: localized, evidence: text.optional(),
+  kind: z.enum(["detail", "graphic", "implied"]).optional(), graphicEvidence: text.optional(),
+});
+// LISTENING-010: a plan is drawn in a 100-wide box; every plan and table keeps a text version.
+const planArea = z.strictObject({ key: text, name: text, x: z.number().min(0).max(100), y: z.number().min(0).max(120), w: z.number().min(1).max(100), h: z.number().min(1).max(120), where: text });
+const plan = z.strictObject({
+  caption: text, height: z.number().min(20).max(120), showNames: z.boolean(), areas: z.array(planArea).min(4).max(12),
+  fixtures: z.array(z.strictObject({ label: text, x: z.number().min(0).max(100), y: z.number().min(0).max(120), w: z.number().min(1).max(100), h: z.number().min(1).max(120) })).max(12),
+  notes: z.array(text).min(1).max(8),
+});
+const graphic = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: z.literal("table"), caption: text, headers: z.array(text).min(2).max(6), rows: z.array(z.array(text).min(2).max(6)).min(2).max(12) }),
+  z.strictObject({ kind: z.literal("plan"), plan }),
+]);
 const segment = z.strictObject({ text, speaker: z.enum(["man", "woman", "narrator"]).optional() });
 const toeicListening = z.strictObject({
   set: z.union([
@@ -49,7 +63,7 @@ const toeicListening = z.strictObject({
       id, level: setLevel, title: text, part: z.literal(2), audioSource: audioSource.optional(),
       items: z.array(z.strictObject({ id: text, prompt: text, responses: z.tuple([text, text, text]), correctIndex: z.number().int().min(0).max(2), explanation: localized })).min(1),
     }),
-    z.strictObject({ id, level: setLevel, title: text, part: z.union([z.literal(3), z.literal(4)]), audioSource: audioSource.optional(), lines: z.array(segment).min(1), questions: z.array(toeicQuestion).min(1) }),
+    z.strictObject({ id, level: setLevel, title: text, part: z.union([z.literal(3), z.literal(4)]), audioSource: audioSource.optional(), graphic: graphic.optional(), lines: z.array(segment).min(1), questions: z.array(toeicQuestion).min(1) }),
   ]),
 });
 
@@ -72,6 +86,37 @@ const formListening = z.strictObject({
       id: text, label: text, before: text.optional(), after: text.optional(), accepted: z.array(text).min(1),
       limit: z.strictObject({ words: z.number().int().min(0).max(3), number: z.boolean() }), evidence: text,
     })).min(1),
+  }),
+});
+
+// LISTENING-010: B1–B2 IELTS-style sets. Every set says how it is voiced; the plan of a labelling set hides its place names.
+const ieltsBase = { id, level: z.enum(["B1", "B2"]), section: z.union([z.literal(2), z.literal(3), z.literal(4)]), title: text, audioSource, lines: z.array(segment).min(1) };
+const optionKey = z.string().regex(/^[A-J]$/);
+const matchOption = z.strictObject({ key: optionKey, text: z.string().max(200) });
+const matchListening = z.strictObject({
+  set: z.strictObject({
+    ...ieltsBase, kind: z.literal("match"), plan: plan.optional(), reuse: z.boolean(), options: z.array(matchOption).min(3).max(10),
+    items: z.array(z.strictObject({ id: text, prompt: text, answer: optionKey, evidence: text })).min(5),
+  }).refine(set => set.items.every(item => set.options.some(option => option.key === item.answer)), "an answer is not one of the options"),
+});
+const multiListening = z.strictObject({
+  set: z.strictObject({
+    ...ieltsBase, kind: z.literal("multi"),
+    items: z.array(z.strictObject({ id: text, prompt: text, options: z.array(matchOption).min(4).max(10), answers: z.array(optionKey).min(2).max(4), evidence: z.array(text).min(2).max(4) })).min(2),
+  }).refine(set => set.items.every(item => item.evidence.length === item.answers.length && item.answers.every(key => item.options.some(option => option.key === key))), "answers and evidence do not line up with the options"),
+});
+const completionListening = z.strictObject({
+  set: z.strictObject({
+    ...ieltsBase, kind: z.literal("completion"), heading: text,
+    structure: z.discriminatedUnion("layout", [
+      z.strictObject({ layout: z.literal("notes"), groups: z.array(z.strictObject({ title: text, rows: z.array(text).min(1) })).min(1) }),
+      z.strictObject({ layout: z.literal("table"), headers: z.array(text).min(2).max(6), rows: z.array(z.array(text).min(2).max(6)).min(2) }),
+      z.strictObject({ layout: z.literal("flow"), steps: z.array(text).min(3) }),
+    ]),
+    fields: z.array(z.strictObject({
+      id: text, label: text, before: text.optional(), after: text.optional(), accepted: z.array(text).min(1),
+      limit: z.strictObject({ words: z.number().int().min(0).max(3), number: z.boolean() }), evidence: text,
+    })).min(5),
   }),
 });
 
@@ -156,6 +201,37 @@ const writing = z.strictObject({
   }),
 });
 
+// WRITING-003: exam-format writing tasks (TOEIC Writing questions 1–8, IELTS Task 1 and Task 2, short messages).
+const writingFormat = z.discriminatedUnion("exam", [
+  z.strictObject({ exam: z.literal("general") }),
+  z.strictObject({ exam: z.literal("toeic"), questions: z.tuple([z.number().int().min(1).max(8), z.number().int().min(1).max(8)]) }),
+  z.strictObject({ exam: z.literal("ielts"), task: z.union([z.literal(1), z.literal(2)]), variant: z.enum(["academic", "general_training"]) }),
+]);
+const writingBase = {
+  id, level: z.enum(["A2", "B1", "B2"]), phase: z.union([z.literal(1), z.literal(2)]), title: text,
+  brief: localized, format: writingFormat, minutes: z.number().int().positive().max(60),
+};
+const chart = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: z.literal("bar"), caption: text, unit: z.string(), categories: z.array(text).min(2), series: z.array(z.strictObject({ name: text, values: z.array(z.number().finite()) })).min(1).max(3) }),
+  z.strictObject({ kind: z.literal("table"), caption: text, headers: z.array(text).min(2), rows: z.array(z.array(text)).min(1) }),
+  z.strictObject({ kind: z.literal("process"), caption: text, steps: z.array(text).min(3) }),
+]);
+const examWriting = z.strictObject({
+  task: z.discriminatedUnion("kind", [
+    z.strictObject({
+      ...writingBase, kind: z.literal("picture"),
+      items: z.array(z.strictObject({ id: text, scene: z.string().regex(/^[a-z0-9-]{1,40}$/), alt: text, words: z.tuple([text, text]), models: z.array(text).min(1) })).length(5),
+    }),
+    z.strictObject({
+      ...writingBase, kind: z.enum(["message", "email", "letter", "chart", "essay"]),
+      prompt: z.array(text).min(1), points: z.array(text).min(1),
+      email: z.strictObject({ from: text, to: text, subject: text, body: z.array(text).min(1) }).optional(), chart: chart.optional(),
+      minWords: z.number().int().positive(), maxWords: z.number().int().positive().optional(), formal: z.boolean(), paragraphs: z.number().int().positive(),
+      model: z.array(text).min(1),
+    }),
+  ]),
+});
+
 export const MAX_DOCUMENT_BYTES = 256 * 1024;
 
 export function documentIssues(document: LessonDocument): string[] {
@@ -179,8 +255,11 @@ export function documentIssues(document: LessonDocument): string[] {
     exampleTranslations: z.record(z.string(), z.strictObject({ vi: text, es: text })),
   })
     : document.section === "speaking" ? (document.format === "exam-speaking" ? examSpeaking : speaking)
-      : document.section === "writing" ? writing
+      : document.section === "writing" ? (document.format === "exam-writing" ? examWriting : writing)
         : document.format === "recorded" ? recordedListening
+          : document.format === "ielts-listening-match" ? matchListening
+            : document.format === "ielts-listening-multi" ? multiListening
+              : document.format === "ielts-listening-notes" ? completionListening
           : document.format === "listening-dictation" ? dictationListening
             : document.format === "ielts-section1-form" ? formListening
               : document.format === "toeic-part1" ? photoListening : toeicListening;

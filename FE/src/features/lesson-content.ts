@@ -70,7 +70,7 @@ export function useLessonContent(section: Section) {
 }
 
 export function lessonFromRow<T>(row: LessonRow): T {
-  const candidate = row.section === "speaking" ? (row.body.topic ?? row.body.task) : (row.section === "listening" || row.section === "reading") && "set" in row.body ? row.body.set : row.body.lesson;
+  const candidate = row.section === "speaking" || row.section === "writing" ? (row.body.topic ?? row.body.task ?? row.body.lesson) : (row.section === "listening" || row.section === "reading") && "set" in row.body ? row.body.set : row.body.lesson;
   if (!candidate || typeof candidate !== "object") throw new Error("Lesson content is invalid");
   if (row.section === "listening" && "lesson" in row.body) {
     return { ...(candidate as Record<string, unknown>), gapExercises: row.body.gaps ?? [], dictationSentences: row.body.dictation ?? [] } as T;

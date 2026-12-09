@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { EnglishHome, GrammarPractice, TestsPractice, UnitWords, IpaLab, JapaneseCatalog, JapaneseGrammar, JapanesePractice, JapaneseTranslate, JapaneseVocabulary, ListeningPractice, ProfileForm, ProgressPanel, ReadingPractice, SpeakingLab, Teleprompter, ToeicPath, WordNotebook, WordSets, WritingPractice } from "@/features/home/section-components";
+import { EnglishHome, GrammarPractice, TestsPractice, UnitWords, IpaLab, JapaneseCatalog, JapaneseGrammar, JapanesePractice, JapaneseTranslate, JapaneseVocabulary, ListeningPractice, ProfileForm, ProgressPanel, ReadingPractice, SpeakingLab, Teleprompter, ToeicPath, CoursePath, WordNotebook, WordSets, WritingPractice } from "@/features/home/section-components";
 import { SectionUnavailable } from "@/features/home/components/section-unavailable";
 import { learningSections } from "@/features/home/navigation";
 import { getAdminProfile } from "@/features/auth/server";
@@ -21,6 +21,7 @@ export default async function LearningSectionPage({ params, searchParams }: {
   if (section === "teleprompter") return <Teleprompter />;
   if (section === "word-sets") return <WordSets />;
   if (section === "toeic-path") return <ToeicPath />;
+  if (section === "course") return <CoursePath />;
   if (section === "listening") return <ListeningPractice />;
   if (section === "grammar") return <GrammarPractice />;
   if (section === "unit-words") return <UnitWords />;

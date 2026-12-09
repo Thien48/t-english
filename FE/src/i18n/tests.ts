@@ -3,7 +3,11 @@ import type { Locale } from "./messages";
 
 type Copy = {
   eyebrow: string; title: string; description: string; loading: string; loadFailed: string;
-  tabs: { checkpoints: string; mock: string; log: string }; tabsLabel: string;
+  tabs: { checkpoints: string; mock: string; full: string; log: string }; tabsLabel: string;
+  full: {
+    intro: string; variant: string; variants: Record<"academic" | "general_training", string>; timing: (listening: number, reading: number) => string;
+    composition: string; audioNote: string; noBand: string; start: string; eyebrow: (variant: string) => string;
+  };
   checkpoints: { intro: string; unit: (unit: number) => string; covers: (from: number, to: number) => string; composition: (grammar: number, vocabulary: number) => string; untimed: string; start: string };
   mock: {
     intro: string; format: string; formats: Record<"toeic" | "ielts", string>; mode: string; modes: Record<"practice" | "exam", string>; modeHelp: Record<"practice" | "exam", string>;
@@ -34,7 +38,16 @@ const en: Copy = {
   eyebrow: "Practice tests", title: "Checkpoints and mock tests",
   description: "A checkpoint after every four units, timed Listening and Reading sections in TOEIC or IELTS format, and a log of the questions you missed.",
   loading: "Preparing your test…", loadFailed: "The test could not be prepared. Go back and try again.",
-  tabs: { checkpoints: "Checkpoints", mock: "Mock test", log: "Error log" }, tabsLabel: "Test type",
+  tabs: { checkpoints: "Checkpoints", mock: "Mock test", full: "Full IELTS test", log: "Error log" }, tabsLabel: "Test type",
+  full: {
+    intro: "A full-length IELTS-format practice test for the 6.5 target: Listening has 40 questions in 4 parts, Reading has 40 questions in 3 sections. The Listening test is the same for both variants.",
+    variant: "Variant", variants: { academic: "Academic", general_training: "General Training" },
+    timing: (listening, reading) => `Listening: ${listening} minutes (about 30 minutes of audio plus 2 minutes to check). Reading: ${reading} minutes, as in the official test.`,
+    composition: "Results show correct answers for each part and a readiness label.",
+    audioNote: "The audio is read by your browser's voice. In the real test you hear each part once; to practise that, play each part only once.",
+    noBand: "No IELTS band is shown: these forms are original practice material, and no official raw-score table applies to them.",
+    start: "Start full test", eyebrow: variant => `Full IELTS test · ${variant}`,
+  },
   checkpoints: {
     intro: "Twenty mixed questions from the four units before each checkpoint. The result is a suggestion about what to do next, not a grade.",
     unit: unit => `Checkpoint after unit ${unit}`, covers: (from, to) => `Units ${from}–${to}`,
@@ -54,7 +67,7 @@ const en: Copy = {
     speaking: "Speaking: I can answer a simple question with two or three connected sentences.", writing: "Writing: I can write a short message or paragraph with few mistakes.",
     levels: ["Not yet", "Sometimes", "Usually"],
   },
-  parts: { grammar: "Grammar", vocabulary: "Vocabulary", "toeic-l2": "TOEIC Part 2", "toeic-l3": "TOEIC Part 3", "toeic-l4": "TOEIC Part 4", "toeic-r5": "TOEIC Part 5", "toeic-r6": "TOEIC Part 6", "toeic-r7": "TOEIC Part 7", "ielts-l1": "IELTS Section 1", "ielts-r": "IELTS True/False/Not Given" },
+  parts: { grammar: "Grammar", vocabulary: "Vocabulary", "toeic-l2": "TOEIC Part 2", "toeic-l3": "TOEIC Part 3", "toeic-l4": "TOEIC Part 4", "toeic-r5": "TOEIC Part 5", "toeic-r6": "TOEIC Part 6", "toeic-r7": "TOEIC Part 7", "ielts-l1": "IELTS Section 1", "ielts-r": "IELTS True/False/Not Given", "ielts-s1": "Listening Part 1", "ielts-s2": "Listening Part 2", "ielts-s3": "Listening Part 3", "ielts-s4": "Listening Part 4", "ielts-p1": "Reading Section 1", "ielts-p2": "Reading Section 2", "ielts-p3": "Reading Section 3" },
   run: {
     question: (index, total) => `Question ${index} of ${total}`, section: (index, total, name) => `Section ${index} of ${total}: ${name}`, previous: "Previous", next: "Next", finish: "Finish", quit: "Leave the test",
     play: "Play audio", stop: "Stop audio", audioFailed: "The audio could not be played. Read the transcript instead.", audioUnsupported: "This browser cannot read the audio aloud. Read the transcript instead.",
@@ -87,7 +100,16 @@ const vi: Copy = {
   eyebrow: "Bài kiểm tra", title: "Checkpoint và thi thử",
   description: "Checkpoint sau mỗi bốn unit, phần Nghe và Đọc có bấm giờ theo dạng TOEIC hoặc IELTS, và sổ lỗi cho các câu bạn làm sai.",
   loading: "Đang chuẩn bị bài…", loadFailed: "Không chuẩn bị được bài. Hãy quay lại và thử lại.",
-  tabs: { checkpoints: "Checkpoint", mock: "Thi thử", log: "Sổ lỗi" }, tabsLabel: "Loại bài",
+  tabs: { checkpoints: "Checkpoint", mock: "Thi thử", full: "Đề IELTS đầy đủ", log: "Sổ lỗi" }, tabsLabel: "Loại bài",
+  full: {
+    intro: "Đề luyện IELTS dài đủ cho mục tiêu 6.5: Listening 40 câu trong 4 phần, Reading 40 câu trong 3 phần. Bài Listening giống nhau cho cả hai biến thể.",
+    variant: "Biến thể", variants: { academic: "Academic", general_training: "General Training" },
+    timing: (listening, reading) => `Listening: ${listening} phút (khoảng 30 phút nghe và 2 phút soát lại). Reading: ${reading} phút, như đề chính thức.`,
+    composition: "Kết quả gồm số câu đúng từng phần và một nhãn sẵn sàng.",
+    audioNote: "Phần nghe do giọng đọc của trình duyệt phát. Trong đề thật bạn chỉ nghe mỗi phần một lần; để luyện như vậy, chỉ phát mỗi phần một lần.",
+    noBand: "Không hiển thị band IELTS: đây là đề luyện tự soạn và không có bảng quy đổi điểm chính thức nào áp dụng cho chúng.",
+    start: "Làm đề đầy đủ", eyebrow: variant => `Đề IELTS đầy đủ · ${variant}`,
+  },
   checkpoints: {
     intro: "Hai mươi câu trộn từ bốn unit trước mỗi checkpoint. Kết quả là gợi ý nên làm gì tiếp, không phải điểm số.",
     unit: unit => `Checkpoint sau unit ${unit}`, covers: (from, to) => `Unit ${from}–${to}`,
@@ -107,7 +129,7 @@ const vi: Copy = {
     speaking: "Nói: tôi trả lời được một câu hỏi đơn giản bằng hai hoặc ba câu liên kết.", writing: "Viết: tôi viết được tin nhắn hoặc đoạn văn ngắn ít lỗi.",
     levels: ["Chưa được", "Thỉnh thoảng", "Thường xuyên"],
   },
-  parts: { grammar: "Ngữ pháp", vocabulary: "Từ vựng", "toeic-l2": "TOEIC Part 2", "toeic-l3": "TOEIC Part 3", "toeic-l4": "TOEIC Part 4", "toeic-r5": "TOEIC Part 5", "toeic-r6": "TOEIC Part 6", "toeic-r7": "TOEIC Part 7", "ielts-l1": "IELTS Section 1", "ielts-r": "IELTS True/False/Not Given" },
+  parts: { grammar: "Ngữ pháp", vocabulary: "Từ vựng", "toeic-l2": "TOEIC Part 2", "toeic-l3": "TOEIC Part 3", "toeic-l4": "TOEIC Part 4", "toeic-r5": "TOEIC Part 5", "toeic-r6": "TOEIC Part 6", "toeic-r7": "TOEIC Part 7", "ielts-l1": "IELTS Section 1", "ielts-r": "IELTS True/False/Not Given", "ielts-s1": "Listening Part 1", "ielts-s2": "Listening Part 2", "ielts-s3": "Listening Part 3", "ielts-s4": "Listening Part 4", "ielts-p1": "Reading Section 1", "ielts-p2": "Reading Section 2", "ielts-p3": "Reading Section 3" },
   run: {
     question: (index, total) => `Câu ${index}/${total}`, section: (index, total, name) => `Phần ${index}/${total}: ${name}`, previous: "Trước", next: "Tiếp", finish: "Nộp bài", quit: "Rời bài kiểm tra",
     play: "Phát âm thanh", stop: "Dừng âm thanh", audioFailed: "Không phát được âm thanh. Hãy đọc bản ghi chữ.", audioUnsupported: "Trình duyệt này không đọc to được. Hãy đọc bản ghi chữ.",
@@ -140,7 +162,16 @@ const es: Copy = {
   eyebrow: "Pruebas", title: "Puntos de control y simulacros",
   description: "Un punto de control cada cuatro unidades, secciones cronometradas de Listening y Reading en formato TOEIC o IELTS y un registro de las preguntas falladas.",
   loading: "Preparando la prueba…", loadFailed: "No se pudo preparar la prueba. Vuelve e inténtalo de nuevo.",
-  tabs: { checkpoints: "Puntos de control", mock: "Simulacro", log: "Registro de errores" }, tabsLabel: "Tipo de prueba",
+  tabs: { checkpoints: "Puntos de control", mock: "Simulacro", full: "IELTS completo", log: "Registro de errores" }, tabsLabel: "Tipo de prueba",
+  full: {
+    intro: "Un examen de práctica IELTS de longitud completa para el objetivo 6.5: Listening tiene 40 preguntas en 4 partes y Reading 40 preguntas en 3 secciones. El Listening es el mismo en ambas modalidades.",
+    variant: "Modalidad", variants: { academic: "Academic", general_training: "General Training" },
+    timing: (listening, reading) => `Listening: ${listening} minutos (unos 30 minutos de audio y 2 minutos para revisar). Reading: ${reading} minutos, como en el examen oficial.`,
+    composition: "Los resultados muestran los aciertos de cada parte y una etiqueta de preparación.",
+    audioNote: "El audio lo lee la voz de tu navegador. En el examen real oyes cada parte una sola vez; para practicarlo, reproduce cada parte solo una vez.",
+    noBand: "No se muestra banda IELTS: estos exámenes son material de práctica original y no se les aplica ninguna tabla oficial de puntuación.",
+    start: "Empezar examen completo", eyebrow: variant => `IELTS completo · ${variant}`,
+  },
   checkpoints: {
     intro: "Veinte preguntas mixtas de las cuatro unidades anteriores. El resultado es una sugerencia sobre qué hacer después, no una nota.",
     unit: unit => `Punto de control tras la unidad ${unit}`, covers: (from, to) => `Unidades ${from}–${to}`,
@@ -160,7 +191,7 @@ const es: Copy = {
     speaking: "Speaking: puedo responder una pregunta sencilla con dos o tres frases enlazadas.", writing: "Writing: puedo escribir un mensaje o párrafo corto con pocos errores.",
     levels: ["Todavía no", "A veces", "Normalmente"],
   },
-  parts: { grammar: "Gramática", vocabulary: "Vocabulario", "toeic-l2": "TOEIC Part 2", "toeic-l3": "TOEIC Part 3", "toeic-l4": "TOEIC Part 4", "toeic-r5": "TOEIC Part 5", "toeic-r6": "TOEIC Part 6", "toeic-r7": "TOEIC Part 7", "ielts-l1": "IELTS Section 1", "ielts-r": "IELTS True/False/Not Given" },
+  parts: { grammar: "Gramática", vocabulary: "Vocabulario", "toeic-l2": "TOEIC Part 2", "toeic-l3": "TOEIC Part 3", "toeic-l4": "TOEIC Part 4", "toeic-r5": "TOEIC Part 5", "toeic-r6": "TOEIC Part 6", "toeic-r7": "TOEIC Part 7", "ielts-l1": "IELTS Section 1", "ielts-r": "IELTS True/False/Not Given", "ielts-s1": "Listening Parte 1", "ielts-s2": "Listening Parte 2", "ielts-s3": "Listening Parte 3", "ielts-s4": "Listening Parte 4", "ielts-p1": "Reading Sección 1", "ielts-p2": "Reading Sección 2", "ielts-p3": "Reading Sección 3" },
   run: {
     question: (index, total) => `Pregunta ${index} de ${total}`, section: (index, total, name) => `Sección ${index} de ${total}: ${name}`, previous: "Anterior", next: "Siguiente", finish: "Terminar", quit: "Salir de la prueba",
     play: "Reproducir audio", stop: "Detener audio", audioFailed: "No se pudo reproducir el audio. Lee la transcripción.", audioUnsupported: "Este navegador no puede leer el audio en voz alta. Lee la transcripción.",
@@ -193,7 +224,16 @@ const ja: Copy = {
   eyebrow: "確認テスト", title: "チェックポイントと模擬テスト",
   description: "4ユニットごとのチェックポイント、TOEIC形式・IELTS形式の時間制限つきリスニング／リーディング、間違えた問題の記録です。",
   loading: "テストを準備しています…", loadFailed: "テストを準備できませんでした。戻ってもう一度お試しください。",
-  tabs: { checkpoints: "チェックポイント", mock: "模擬テスト", log: "間違いノート" }, tabsLabel: "テストの種類",
+  tabs: { checkpoints: "チェックポイント", mock: "模擬テスト", full: "IELTS フルテスト", log: "間違いノート" }, tabsLabel: "テストの種類",
+  full: {
+    intro: "目標 6.5 向けの IELTS 形式フルテストです。Listening は 4 パート 40 問、Reading は 3 セクション 40 問です。Listening は両方の種類で共通です。",
+    variant: "種類", variants: { academic: "Academic", general_training: "General Training" },
+    timing: (listening, reading) => `Listening：${listening} 分（音声約 30 分＋見直し 2 分）。Reading：${reading} 分（公式と同じ）。`,
+    composition: "結果はパートごとの正解数と準備ラベルを表示します。",
+    audioNote: "音声はブラウザの読み上げで再生されます。本番では各パートを一度しか聞けません。本番に近づけるには各パートを一度だけ再生してください。",
+    noBand: "IELTS のバンドは表示しません。これはオリジナルの練習問題で、公式の素点換算表は当てはまりません。",
+    start: "フルテストを始める", eyebrow: variant => `IELTS フルテスト · ${variant}`,
+  },
   checkpoints: {
     intro: "直前の4ユニットから20問を混ぜて出題します。結果は点数ではなく、次に何をするかの提案です。",
     unit: unit => `ユニット${unit}のあとのチェックポイント`, covers: (from, to) => `ユニット${from}〜${to}`,
@@ -213,7 +253,7 @@ const ja: Copy = {
     speaking: "スピーキング：簡単な質問に2〜3文でつなげて答えられる。", writing: "ライティング：短いメッセージや段落を、ほぼ間違いなく書ける。",
     levels: ["まだ", "ときどき", "たいてい"],
   },
-  parts: { grammar: "文法", vocabulary: "語彙", "toeic-l2": "TOEIC Part 2", "toeic-l3": "TOEIC Part 3", "toeic-l4": "TOEIC Part 4", "toeic-r5": "TOEIC Part 5", "toeic-r6": "TOEIC Part 6", "toeic-r7": "TOEIC Part 7", "ielts-l1": "IELTS Section 1", "ielts-r": "IELTS True/False/Not Given" },
+  parts: { grammar: "文法", vocabulary: "語彙", "toeic-l2": "TOEIC Part 2", "toeic-l3": "TOEIC Part 3", "toeic-l4": "TOEIC Part 4", "toeic-r5": "TOEIC Part 5", "toeic-r6": "TOEIC Part 6", "toeic-r7": "TOEIC Part 7", "ielts-l1": "IELTS Section 1", "ielts-r": "IELTS True/False/Not Given", "ielts-s1": "Listening パート1", "ielts-s2": "Listening パート2", "ielts-s3": "Listening パート3", "ielts-s4": "Listening パート4", "ielts-p1": "Reading セクション1", "ielts-p2": "Reading セクション2", "ielts-p3": "Reading セクション3" },
   run: {
     question: (index, total) => `${index} / ${total} 問`, section: (index, total, name) => `セクション ${index} / ${total}：${name}`, previous: "前へ", next: "次へ", finish: "提出", quit: "テストをやめる",
     play: "音声を再生", stop: "音声を停止", audioFailed: "音声を再生できませんでした。スクリプトをお読みください。", audioUnsupported: "このブラウザは音声読み上げに対応していません。スクリプトをお読みください。",

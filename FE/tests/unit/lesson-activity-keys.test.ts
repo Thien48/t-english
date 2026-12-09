@@ -7,18 +7,21 @@ import { ieltsReadingLessons } from "@/features/reading/ielts-lessons";
 import { listeningLessons } from "@/features/listening/catalog";
 import { toeicListeningSets } from "@/features/listening/toeic-listening";
 import { starterListeningSets } from "@/features/listening/exam-starter-sets";
+import { graphicToeicSets } from "@/features/listening/toeic-graphic-sets";
+import { ieltsListeningSets } from "@/features/listening/ielts-listening-sets";
 import { examReadingSets } from "@/features/reading/exam-reading-sets";
 import { speakingTasks } from "@/features/speaking/exam-speaking-tasks";
 import { speakingTopics } from "@/features/speaking/catalog";
 import { writingLessons } from "@/features/writing/lessons";
+import { examWritingTasks } from "@/features/writing/exam-writing-tasks";
 
 // PROGRESS-005: the server accepts streak credit only for these static lesson keys. The Next server reads a generated copy;
 // this test keeps the copies equal to the catalogs. Regenerate with UPDATE_LESSON_KEYS=1 npm test -- lesson-activity-keys.
 const expected = [
   ...[...readingLessons, ...toeicReadingLessons, ...ieltsReadingLessons, ...examReadingSets].map(lesson => `reading:${lesson.id}`),
-  ...[...listeningLessons, ...toeicListeningSets, ...starterListeningSets].map(lesson => `listening:${lesson.id}`),
+  ...[...listeningLessons, ...toeicListeningSets, ...starterListeningSets, ...graphicToeicSets, ...ieltsListeningSets].map(lesson => `listening:${lesson.id}`),
   ...[...speakingTopics, ...speakingTasks].map(topic => `speaking:${topic.id}`),
-  ...writingLessons.map(lesson => `writing:${lesson.id}`),
+  ...[...writingLessons, ...examWritingTasks].map(lesson => `writing:${lesson.id}`),
 ];
 const copies = [resolve(__dirname, "../../src/server/progress/lesson-activity-keys.json")];
 

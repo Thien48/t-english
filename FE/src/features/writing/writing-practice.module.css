@@ -68,6 +68,8 @@
 }
 
 .filters label {
+  /* Anchors the visually hidden radio inside its own pill, so a click on the radio never lands on a neighbour. */
+  position: relative;
   display: inline-flex;
   min-width: 48px;
   min-height: 44px;
@@ -462,4 +464,298 @@
   .results {
     padding: 16px;
   }
+}
+
+/* WRITING-003: exam-format tasks. Same tokens as the rest of the writing screens; no new palette. */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.draftNote {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: calc(14px + var(--font-size-offset, 0px));
+  line-height: 1.5;
+}
+
+.timerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.timerRow > .hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.timer {
+  font-size: calc(17px + var(--font-size-offset, 0px));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.timerStatus {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: calc(14px + var(--font-size-offset, 0px));
+  font-weight: 600;
+}
+
+.timerStatus:empty {
+  display: none;
+}
+
+.picture {
+  margin: 14px 0;
+}
+
+.picture figcaption,
+.chart figcaption,
+.process figcaption {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: calc(14px + var(--font-size-offset, 0px));
+  line-height: 1.5;
+}
+
+.given {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.given span {
+  padding: 6px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-size: calc(16px + var(--font-size-offset, 0px));
+  font-weight: 650;
+}
+
+.checkLines {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(15px + var(--font-size-offset, 0px));
+  line-height: 1.5;
+}
+
+.checkLines li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.checkLines svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: var(--danger);
+}
+
+.checkLines li[data-ok] svg {
+  color: var(--accent);
+}
+
+.prompt p,
+.prompt li {
+  margin: 10px 0 0;
+  font-size: calc(16px + var(--font-size-offset, 0px));
+  line-height: 1.6;
+}
+
+.prompt ul {
+  margin: 6px 0 0;
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.email {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--soft);
+}
+
+.email dl {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 6px;
+  font-size: calc(14px + var(--font-size-offset, 0px));
+}
+
+.email dl div {
+  display: flex;
+  gap: 6px;
+}
+
+.email dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.email dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.planner {
+  margin-top: 12px;
+  padding: 4px 20px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.planner > summary,
+.model > summary,
+.chartText > summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.planner .field {
+  display: grid;
+  gap: 2px;
+  margin-top: 12px;
+}
+
+.planner .field .label {
+  margin: 0;
+}
+
+.planner textarea {
+  min-height: 60px;
+}
+
+.field .longAnswer {
+  min-height: 260px;
+}
+
+.wordCount {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 12px;
+  color: var(--muted);
+  font-size: calc(15px + var(--font-size-offset, 0px));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.wordCount[data-reached] {
+  color: var(--text);
+}
+
+.wordCount[data-reached] svg {
+  color: var(--accent);
+}
+
+.checklist {
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.checklist legend {
+  margin-bottom: 4px;
+  font-size: calc(15px + var(--font-size-offset, 0px));
+  font-weight: 650;
+}
+
+.checklist label {
+  display: flex;
+  min-height: 44px;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  font-size: calc(15px + var(--font-size-offset, 0px));
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.checklist input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+
+.model p {
+  margin: 10px 0 0;
+  font-size: calc(16px + var(--font-size-offset, 0px));
+  line-height: 1.65;
+}
+
+.chart,
+.process {
+  margin: 14px 0 0;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  border-radius: 10px;
+}
+
+.process ol {
+  display: grid;
+  gap: 0;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.process li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 0 0 18px;
+  font-size: calc(16px + var(--font-size-offset, 0px));
+  line-height: 1.5;
+}
+
+.process li:not(:last-child)::after {
+  position: absolute;
+  top: 34px;
+  bottom: 2px;
+  left: 15px;
+  width: 2px;
+  background: var(--line);
+  content: "";
+}
+
+.stepNumber {
+  display: inline-flex;
+  flex: 0 0 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.process li > span:last-child {
+  padding-top: 4px;
 }

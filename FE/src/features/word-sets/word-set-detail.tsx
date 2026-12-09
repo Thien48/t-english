@@ -4,12 +4,13 @@ import { useId, useRef, useState, type KeyboardEvent, type RefObject } from 'rea
 import { ArrowLeft, BookOpenText, Check, CircleAlert, ChevronDown, ChevronLeft, ChevronRight, Circle, LayoutList, ListChecks, Play, Timer, Volume2, Zap } from 'lucide-react';
 import type { Locale } from '@/i18n/messages';
 import { wordSetsCopy } from '@/i18n/word-sets';
-import type { SetWord, WordSet } from './data-types';
+import type { LevelId, SetWord, WordSet } from './data-types';
 import type { PracticeMode } from './practice';
 import { speak } from './speak';
 import { useLearnedWords } from './use-learned-words';
 import type { useWordSetStore } from './use-word-set-store';
 import { CefrBadge, Ipa } from './word-ipa';
+import { WordEntryView } from './word-entry';
 import styles from './word-set-detail.module.css';
 
 const PAGE_SIZE = 5;
@@ -96,7 +97,7 @@ export function WordSetDetail({ set, levelId, topicSetIds, levelName, title, loc
         {memory.status === 'loading' && <p role="status" className={styles.state}>{d.learnedLoading}</p>}
         {memory.status === 'error' && <p role="alert" className={styles.state}><CircleAlert size={18} aria-hidden="true" />{d.learnedError} <button type="button" className={styles.action} onClick={memory.reload}>{t.retry}</button></p>}
         {memory.saveError && <p role="alert" className={styles.state}><CircleAlert size={18} aria-hidden="true" />{d.saveError}</p>}
-        {memory.status === 'ready' && <WordRows key={set.id} set={set} locale={locale} learned={learned} saving={memory.saving} onToggle={memory.toggle} />}
+        {memory.status === 'ready' && <WordRows key={set.id} set={set} levelId={levelId as LevelId} locale={locale} learned={learned} saving={memory.saving} onToggle={memory.toggle} />}
       </div>
       <div role="tabpanel" id={`${id}-panel-stats`} aria-labelledby={`${id}-tab-stats`} hidden={tab !== 'stats'} className={styles.tabPanel}>
         <dl className={styles.stats}>
@@ -113,7 +114,7 @@ export function WordSetDetail({ set, levelId, topicSetIds, levelName, title, loc
   </section>;
 }
 
-function WordRows({ set, locale, learned, saving, onToggle }: { set: WordSet; locale: Locale; learned: ReadonlySet<string>; saving: string | null; onToggle: (word: string) => void }) {
+function WordRows({ set, levelId, locale, learned, saving, onToggle }: { set: WordSet; levelId: LevelId; locale: Locale; learned: ReadonlySet<string>; saving: string | null; onToggle: (word: string) => void }) {
   const t = wordSetsCopy[locale];
   const d = t.detail;
   const id = useId();
@@ -137,7 +138,7 @@ function WordRows({ set, locale, learned, saving, onToggle }: { set: WordSet; lo
       return <li key={word.word} className={styles.row} data-learned={done || undefined}>
         <label className={styles.check}><input type="checkbox" checked={done} disabled={saving !== null} aria-busy={saving === word.word || undefined} onChange={() => onToggle(word.word)} /><span className="sr-only">{d.markLearned(word.word)}</span></label>
         <span className={styles.wordCell}><span className={styles.word} lang="en">{word.word}</span><span className={styles.ipaCell}><Ipa word={word} label={t.ipaAi} /><CefrBadge word={word} label={t.cefr} /></span></span>
-        <span className={styles.meaning} lang={vietnamese ? 'vi' : 'en'}>{vietnamese ? word.vi : word.definition}</span>
+        <span className={styles.meaning}>{word.pos && <span className={styles.pos}>{d.pos[word.pos]}</span>}<span lang={vietnamese ? 'vi' : 'en'}>{vietnamese ? word.vi : word.definition}</span></span>
         <button type="button" className={styles.icon} aria-label={`${t.listen} ${word.word}`} onClick={() => speak(word.word)}><Volume2 size={18} aria-hidden="true" /></button>
         <span className={`${styles.status} ${done ? styles.statusDone : ''}`}>{done ? <Check size={14} aria-hidden="true" /> : <Circle size={12} aria-hidden="true" />}{done ? d.learned : d.notLearned}</span>
         {vietnamese || word.example ? <button type="button" className={`${styles.icon} ${styles.more}`} aria-expanded={expanded} aria-controls={detailId} aria-label={d.showDetails(word.word)} onClick={() => setOpen(expanded ? null : word.word)}><ChevronDown size={18} aria-hidden="true" /></button> : <span aria-hidden="true" className={styles.more} />}
@@ -151,6 +152,7 @@ function WordRows({ set, locale, learned, saving, onToggle }: { set: WordSet; lo
               ? <p className={styles.ownSource}>{d.ownExample}</p>
               : <a href={`https://tatoeba.org/${locale === 'vi' ? 'vi' : locale === 'ja' ? 'ja' : locale === 'es' ? 'es' : 'en'}/sentences/show/${word.example.id}`} target="_blank" rel="noopener noreferrer" className={styles.source} aria-label={`${d.exampleSource} #${word.example.id}`}>Tatoeba #{word.example.id}</a>}
           </figure>}
+          {expanded && <WordEntryView word={word.word} levelId={levelId} locale={locale} />}
         </div>}
       </li>;
     })}</ul>

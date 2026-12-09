@@ -97,7 +97,7 @@ key | noun | llave | I can't find my key.
 clock | noun | reloj | The clock in the hall is slow.
 television | noun | televisión | There is a television in the living room.
 garden | noun | jardín | There are flowers in the garden.
-glass | noun | vaso; cristal | Can I have a glass of water?
+glass | noun | vaso; cristal | Can I have a glass of water? | 2
 card | noun | tarjeta | I wrote a card for my friend.
 picture | noun | imagen, cuadro | There is a picture above the bed.
 light | noun | luz | Turn on the light, please.
@@ -134,7 +134,7 @@ skill | noun | habilidad | Cooking is a useful skill.
 practice | noun | práctica | Practice helps you improve.
 learn | verb | aprender | I want to learn the guitar.
 easy | adjective | fácil | This game is easy.
-hard | adjective | difícil | Swimming is hard for me.
+hard | adjective | difícil | Swimming is hard for me. | 2
 well | adverb | bien | You speak English well.
 player | noun | jugador | He is a good tennis player.
 

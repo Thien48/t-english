@@ -112,7 +112,7 @@ show,110,to explain or teach how something is done
 life,111,"all the living things (e.g., animals, plants, humans)"
 man,112,an adult male human being
 change,113,"to make or become different, or into something else"
-place,114,to put something in a certain location or position
+place,114,"a particular area, building or position"
 long,115,large distance from one end to the other
 between,116,in the space that separates two objects
 feel,117,to be aware of or experience an emotion or sensation
@@ -129,7 +129,7 @@ number,127,"symbols such as 1, 2, 56, 793"
 both,128,used to refer to two things at the same time
 own,129,"yours, his, hers, etc.; not belonging to another"
 part,130,"some, but not all of a specific thing"
-point,131,to indicate something with your finger to others
+point,131,a single fact or idea; a mark for a score; the sharp end of something
 little,132,"not great in size, amount, or degree; small"
 help,133,to act to enable a person to do something; assist
 ask,134,to say to someone that you want something
@@ -162,7 +162,7 @@ must,160,used to say that something is required or necessary
 home,161,place where a person or a family lives
 never,162,not ever; not at any time
 include,163,to make someone/something part of a group
-course,164,"route or direction that a river, etc., moves along"
+course,164,a set of lessons about a subject
 house,165,"building in which a family, person lives"
 report,166,account of something which gives the necessary facts and information
 group,167,number of people or things gathered together
@@ -179,7 +179,7 @@ keep,177,to have and continue to hold something
 hear,178,to be aware of sound; to perceive with the ear
 system,179,"set of organized, planned ideas that work together"
 every,180,including each person or thing in a group
-question,181,to ask for or try to get information
+question,181,a sentence or word that asks for information
 during,182,at some point in the course of an event or thing
 always,183,at all times; in every situation
 big,184,large
@@ -230,14 +230,14 @@ yes,228,way to say you agree or will do something
 love,229,to care for and like someone very strong and deeply
 increase,230,to make or become something larger in size or amount
 job,231,regular work of earning money
-plan,232,to decide a set of actions to do something
-result,233,to be the outcome of other causes and effects
+plan,232,an idea about how to do something in the future
+result,233,what happens because of something else
 away,234,not here; far from here; in a different direction
 example,235,something or someone who represents a group
 happen,236,to take place or occur
 offer,237,to give the opportunity to accept something
 young,238,at an early stage of existence; not mature
-close,239,next to; only a short distance away
+close,239,to shut something
 program,240,planned set of actions; a schematic system
 lead,241,to show the way or guide others
 buy,242,to get something by paying money for it
@@ -294,7 +294,7 @@ rather,292,somewhat; fairly; not that much
 view,293,things you are able to see from a specific place
 together,294,near close in the same place not far in a family or group
 consider,295,to think carefully about something
-price,296,to determine or set the cost of something
+price,296,the amount of money you pay for something
 parent,297,person's mother or father
 hard,298,"difficult to bend, break or cut; solid"
 party,299,"social event often with food, drinks, and dancing"
@@ -351,7 +351,7 @@ light,349,not heavy; weighing only a little
 develop,350,"to grow bigger, more complex, or more advanced"
 remember,351,to bring a previous image or idea to your mind
 bit,352,small piece of something
-share,353,"part of a company you own, shown by a certificate"
+share,353,to have or use something together with other people
 real,354,"actually existing or happening, not imagined"
 answer,355,solution to a problem or test question
 sit,356,to be in a resting position on a chair
@@ -360,7 +360,7 @@ letter,358,message you put in an envelope and send by post
 decide,359,to make a choice about something or choose after thinking
 language,360,words or signs used to communicate messages
 subject,361,"the person, or thing that is being talked, or written about"
-class,362,"rank or level in society, ranked from high (rich professional people) to low (ordinary people)"
+class,362,a group of students who are taught together
 development,363,act or process of growing bigger or more advanced
 town,364,small city
 half,365,the part you get when one is divided into two; ½
@@ -382,7 +382,7 @@ reach,380,to come to or arrive at a goal or destination
 social,381,involving activities among people especially free time activities
 period,382,set amount of time during which events take place
 across,383,from one side to the other of something
-note,384,to make mention of something; to make a remark
+note,384,a short piece of writing to help you remember something
 history,385,study of past event
 create,386,"to make, cause, or bring into existence"
 drive,387,to control a vehicle so that it moves somewhere
@@ -422,7 +422,7 @@ agree,420,to have the same opinion as someone else
 law,421,system or rules made by the government
 everything,422,all of the things mentioned
 research,423,to carefully study to find and report new knowledge
-cover,424,thing you put over something to close or hide it
+cover,424,to put something over something to hide or protect it
 paper,425,pages of a book are made from this
 position,426,specific location where someone or something is
 near,427,with a small distance between things
@@ -477,7 +477,7 @@ health,475,being in a good condition; being well
 eat,476,to put food in your mouth
 step,477,flat horizontal piece that forms stairs
 true,478,agreeing with the facts; not false; real or actual
-phone,479,to talk to someone using a telephone
+phone,479,a device for talking to someone who is far away
 themselves,480,reflexive form of they
 draw,481,to create an image using pen or pencil and paper
 white,482,lightest color; the color of fresh snow and milk
@@ -548,7 +548,7 @@ news,546,information about recent events
 standard,547,accepted level of quality; an official measurement
 vote,548,"to make a choice for or against, as in an election"
 percent,549,one one-hundredth of a whole
-focus,550,main purpose or center of interest or activity
+focus,550,to give all your attention to something
 stage,551,place where actors or musician perform for others
 space,552,empty area with nothing in it
 instead,553,when one thing is replaced by another
@@ -593,7 +593,7 @@ century,591,period of 100 years
 evidence,592,factual proof that helps to establish the truth
 exist,593,"to be present, alive or real"
 similar,594,nearly the same
-fight,595,act of trying to hurt someone by hitting them
+fight,595,to try to hurt someone by hitting them; to argue
 leader,596,person who is in charge of a group or task
 fine,597,"good, acceptable or satisfactory"
 street,598,road in a city with buildings and places to walk
@@ -607,7 +607,7 @@ discuss,605,to talk about something seriously or in great detail
 response,606,something said or written as an answer to something
 voice,607,sound made when you speak or sing
 piece,608,small part that of something larger
-finish,609,end of something; completion
+finish,609,to complete something; to come to an end
 suppose,610,to imagine or guess what might happen
 apply,611,"to ask formally for (a job, building permission, etc.)"
 president,612,"person in charge of a country, company, or organization"
@@ -632,7 +632,7 @@ article,630,piece of writing about a particular subject
 fast,631,moving or able to move quickly
 attack,632,"to try to destroy, beat, or injure"
 foreign,633,being of a different place or country
-surprise,634,to do something that another person didn't expect
+surprise,634,something you did not expect; the feeling it gives you
 feature,635,distinctive or important point of something
 factor,636,something that influences a result
 pretty,637,being attractive to the eye in a simple way
@@ -655,7 +655,7 @@ worry,653,to feel concerned or troubled about something
 summer,654,part of the year when the weather is hot
 drink,655,to put water in your body through your mouth
 opinion,656,a person's thoughts on a topic
-park,657,to put your car or bike in a certain place for a time
+park,657,a public area with grass and trees where people walk and play
 represent,658,to stand in the place or to act the part of
 key,659,something you use to open a lock or start a car
 inside,660,being in something
@@ -833,9 +833,9 @@ energy,831,physical or mental strength
 trouble,832,state of difficulty or stress
 relation,833,"manner in which people, groups, or countries behave toward one another"
 touch,834,"to feel an object with your fingers, etc."
-file,835,"to submit documents to an authority (e.g., city hall)"
+file,835,a set of papers or computer data kept together under one name
 middle,836,place that is halfway between two things
-bar,837,"to prevent entry, exit, or an action"
+bar,837,"a place that sells drinks; a long, thin piece of something hard"
 suffer,838,"to experience pain, illness, or injury"
 strategy,839,careful plan or method for achieving a goal
 deep,840,going far down from the surface
@@ -900,7 +900,7 @@ oil,898,"thick, black liquid in the ground used as fuel"
 dress,899,women's garment with a top part and a skirt
 profit,900,to earn money from something
 guess,901,to give an answer without knowing if it is correct
-fun,902,amusing and enjoyable
+fun,902,enjoyment; something that is enjoyable
 protect,903,to defend someone or something from harm or danger
 resource,904,essential supply of something
 science,905,knowledge of the physical world based on facts
@@ -1006,7 +1006,7 @@ announce,1004,"to make a public statement about a plan, decision"
 unless,1005,negative of 'if'
 independent,1006,making your own decisions; not controlled by others
 recommend,1007,to say something is good and deserves to be chosen
-survey,1008,to ask people a question about a particular topic
+survey,1008,a set of questions asked to many people to learn what they think
 majority,1009,amount that is more than half of a group
 stick,1010,long thin piece of wood from a tree
 request,1011,to ask for something
@@ -1228,7 +1228,7 @@ improvement,1226,addition or change that makes something better
 tool,1227,"device used to make things (e.g., a hammer or driver)"
 consequence,1228,outcome of an event; result
 circumstance,1229,condition or fact that affects a situation
-smoke,1230,to breathe in through a cigarette and then blow it out
+smoke,1230,the grey or black gas that comes from something burning
 reaction,1231,feeling or action in response to something
 rain,1232,drops of water that fall out of clouds in the sky
 busy,1233,working hard doing something; full of activity
@@ -1304,7 +1304,7 @@ crisis,1302,unstable situation of extreme danger or difficulty
 settle,1303,to move to a new environment and become accustomed to it
 boat,1304,small form of transport for traveling on water
 aid,1305,to provide things useful or needed by others
-fan,1306,thing you wave in front of your face to stay cool
+fan,1306,"a person who likes a singer, team or activity very much"
 kitchen,1307,place where food is cooked
 twice,1308,two times
 fresh,1309,newly made or gathered
@@ -1880,7 +1880,7 @@ repair,1878,to fix something that is broken; fix
 collapse,1879,to suddenly fall down or break apart
 borrow,1880,to receive something from someone and later return it
 fundamental,1881,relating to the most important parts of something
-dish,1882,a shallow container for cooking or serving food
+dish,1882,food prepared in a particular way
 abroad,1883,in or to a foreign country
 soul,1884,the spiritual part of a person
 capable,1885,able to do something; can do

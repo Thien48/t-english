@@ -1,0 +1,1051 @@
+# VOCAB-015: extended word entries for the A1 word sets, one line per word and part of speech.
+# word|*pos|vi                              main part of speech: the row's own definition and example, vi empty keeps the row's meaning
+# word|pos|vi|definition|example en|example vi   another part of speech a learner meets often
+# pos: noun verb adj adv pron det prep conj modal intj num. Meanings, definitions and examples are written for this project
+# and await review; synonyms, antonyms, word family and collocations come from Wiktionary (see build-word-entries.mjs).
+# A word whose row mixed two parts of speech is fixed at its source and listed in pos-fixes.txt.
+it|*pron|
+you|*pron|
+he|*pron|
+they|*pron|
+that|*det|đó, kia
+that|pron|cái đó, điều đó|the thing or idea already mentioned or pointed to|That is my favourite song.|Đó là bài hát yêu thích của tôi.
+that|conj|rằng|used to introduce what someone says, thinks or knows|I know that you are busy.|Tôi biết rằng bạn đang bận.
+we|*pron|
+this|*det|này
+this|pron|cái này, điều này|the thing near you or the one you are talking about|This is my new phone.|Đây là điện thoại mới của tôi.
+i|*pron|
+she|*pron|
+which|*det|nào
+which|pron|cái mà, người mà|used to add information about a thing already mentioned|The book which I bought is very good.|Cuốn sách mà tôi mua rất hay.
+who|*pron|
+what|*pron|
+own|*adj|
+own|verb|sở hữu|to have something that belongs to you|They own a small shop in town.|Họ sở hữu một cửa hàng nhỏ trong thị trấn.
+something|*pron|
+another|*det|
+anything|*pron|
+nothing|*pron|
+everything|*pron|
+someone|*pron|
+else|*adv|
+the|*det|
+be|*verb|
+of|*prep|
+to|*prep|
+a|*det|
+have|*verb|
+not|*adv|
+do|*verb|
+will|*modal|
+will|noun|ý chí; di chúc|the strong wish to do something; a paper saying who gets your things after you die|She has a strong will to win.|Cô ấy có ý chí chiến thắng mạnh mẽ.
+would|*modal|
+can|*modal|
+can|noun|lon, hộp|a metal container for food or drink|He opened a can of beans.|Anh ấy mở một lon đậu.
+there|*adv|
+no|*det|
+no|intj|không|used to give a negative answer|"Are you tired?" "No, I'm fine."|"Bạn mệt không?" "Không, tôi ổn."
+could|*modal|
+should|*modal|
+may|*modal|
+here|*adv|
+must|*modal|
+let|*verb|
+yes|*intj|
+thank|*verb|
+please|*adv|
+please|verb|làm hài lòng|to make someone happy|It is hard to please everyone.|Thật khó làm hài lòng tất cả mọi người.
+and|*conj|
+as|*conj|
+as|prep|với vai trò là|in the job or role of|She works as a nurse.|Cô ấy làm y tá.
+but|*conj|
+or|*conj|
+so|*conj|
+so|adv|rất, quá|very; to such a degree|I am so happy to see you.|Tôi rất vui được gặp bạn.
+if|*conj|
+when|*adv|
+when|conj|khi|at the time that something happens|Call me when you get home.|Gọi cho tôi khi bạn về đến nhà.
+because|*conj|
+just|*adv|
+just|adj|công bằng|fair and right|It was a just decision.|Đó là một quyết định công bằng.
+than|*conj|
+then|*adv|
+also|*adv|
+only|*adv|
+only|adj|duy nhất|being the single one|She is the only child in her family.|Cô ấy là con một trong gia đình.
+where|*adv|
+how|*adv|
+too|*adv|
+why|*adv|
+until|*prep|
+yet|*adv|
+yet|conj|nhưng, tuy vậy|but at the same time|The test was hard, yet she passed.|Bài kiểm tra khó, nhưng cô ấy vẫn đỗ.
+either|*det|
+either|adv|cũng (không)|used after a negative to mean "also"|I don't like it either.|Tôi cũng không thích nó.
+in|*prep|
+for|*prep|
+on|*prep|
+on|adv|đang bật|working or turned on|Is the TV still on?|TV vẫn đang bật à?
+with|*prep|
+at|*prep|
+from|*prep|
+by|*prep|
+about|*prep|
+about|adv|khoảng|a little more or less than|It takes about ten minutes.|Mất khoảng mười phút.
+up|*adv|
+out|*adv|
+into|*prep|
+over|*prep|
+over|adv|kết thúc|finished|The game is over.|Trận đấu đã kết thúc.
+after|*prep|
+after|conj|sau khi|later than the time when|We ate after the film ended.|Chúng tôi ăn sau khi bộ phim kết thúc.
+before|*prep|
+before|adv|trước đây|at an earlier time|I have seen this film before.|Tôi đã xem bộ phim này trước đây.
+before|conj|trước khi|earlier than the time when|Wash your hands before you eat.|Rửa tay trước khi ăn.
+through|*prep|
+down|*adv|
+down|prep|xuống, dọc theo|from higher to lower along something; along|She walked down the street.|Cô ấy đi bộ dọc con phố.
+between|*prep|
+off|*adv|
+around|*prep|
+around|adv|khoảng|a little more or less than|We arrived around six o'clock.|Chúng tôi đến vào khoảng sáu giờ.
+under|*prep|
+away|*adv|
+along|*prep|
+near|*prep|
+near|adj|gần|not far away|The nearest shop is five minutes away.|Cửa hàng gần nhất cách năm phút.
+above|*prep|
+front|*noun|
+front|adj|phía trước|at the front of something|We sat in the front row.|Chúng tôi ngồi ở hàng ghế đầu.
+outside|*noun|
+outside|adv|ở bên ngoài|not in a building|The children are playing outside.|Bọn trẻ đang chơi ở bên ngoài.
+outside|prep|bên ngoài|not inside something|I'll wait outside the shop.|Tôi sẽ đợi bên ngoài cửa hàng.
+behind|*prep|
+all|*det|
+all|pron|tất cả mọi người, mọi thứ|everyone or everything|All of us went to the party.|Tất cả chúng tôi đều đến bữa tiệc.
+one|*num|
+one|pron|cái, người|used instead of a noun already mentioned|I like the blue one.|Tôi thích cái màu xanh.
+more|*det|
+more|adv|hơn|to a greater degree|Please speak more slowly.|Làm ơn nói chậm hơn.
+some|*det|
+some|pron|một số|a number or amount of something|Some of my friends live abroad.|Một số bạn của tôi sống ở nước ngoài.
+other|*adj|
+very|*adv|
+first|*adj|
+first|adv|trước tiên|before anything else|First, read the question carefully.|Trước tiên, hãy đọc kỹ câu hỏi.
+any|*det|
+most|*det|nhiều nhất, hầu hết
+most|adv|nhất|used to make the superlative of long adjectives|It is the most beautiful place I know.|Đó là nơi đẹp nhất mà tôi biết.
+much|*det|
+many|*det|
+really|*adv|
+same|*adj|
+lot|*noun|
+number|*noun|
+number|verb|đánh số|to give a number to each thing in a list|Please number the pages.|Hãy đánh số các trang.
+both|*det|
+each|*det|
+every|*det|
+second|*adj|
+second|noun|giây|one sixtieth of a minute|Wait a second, please.|Làm ơn đợi một giây.
+almost|*adv|
+half|*noun|
+half|adj|một nửa|being one of two equal parts|I waited half an hour.|Tôi đã đợi nửa tiếng.
+full|*adj|
+time|*noun|
+time|verb|bấm giờ, tính thời gian|to measure how long something takes|The teacher timed our test.|Giáo viên bấm giờ bài kiểm tra của chúng tôi.
+year|*noun|
+now|*adv|
+day|*noun|
+long|*adj|
+long|adv|lâu|for a long time|Have you waited long?|Bạn đã đợi lâu chưa?
+still|*adv|
+still|adj|đứng yên|not moving|Please stand still for the photo.|Làm ơn đứng yên để chụp ảnh.
+start|*noun|sự bắt đầu
+start|verb|bắt đầu|to begin doing something|The class starts at nine.|Lớp học bắt đầu lúc chín giờ.
+late|*adj|
+late|adv|muộn|after the usual or expected time|He got up late this morning.|Sáng nay anh ấy dậy muộn.
+end|*noun|phần cuối, sự kết thúc
+end|verb|kết thúc|to finish|The film ends at ten.|Bộ phim kết thúc lúc mười giờ.
+week|*noun|
+never|*adv|
+again|*adv|
+always|*adv|
+begin|*verb|
+early|*adj|
+early|adv|sớm|before the usual or expected time|She always arrives early.|Cô ấy luôn đến sớm.
+month|*noun|
+today|*adv|
+today|noun|ngày hôm nay|this day|Today is my birthday.|Hôm nay là sinh nhật tôi.
+hour|*noun|
+once|*adv|
+night|*noun|
+present|*noun|món quà
+present|adj|có mặt; hiện tại|being in a place; happening now|Ten students were present today.|Hôm nay có mười học sinh có mặt.
+present|verb|trao tặng; trình bày|to give something formally; to show or explain to a group|She presented her plan to the class.|Cô ấy trình bày kế hoạch trước lớp.
+age|*noun|
+often|*adv|
+already|*adv|
+soon|*adv|
+past|*noun|
+past|prep|qua, quá|after a time; going by a place|It's half past seven.|Bây giờ là bảy giờ rưỡi.
+past|adj|đã qua|gone by in time|I've been busy for the past week.|Tuần qua tôi rất bận.
+minute|*noun|
+future|*noun|
+future|adj|trong tương lai|happening later|We talked about our future plans.|Chúng tôi nói về kế hoạch tương lai.
+ago|*adv|
+period|*noun|
+history|*noun|
+moment|*noun|
+morning|*noun|
+date|*noun|
+date|verb|ghi ngày; hẹn hò|to write the date on something; to go out with someone|Please date and sign the form.|Hãy ghi ngày và ký vào mẫu đơn.
+usually|*adv|
+fire|*noun|
+fire|verb|sa thải; bắn|to make someone leave their job; to shoot a gun|The company fired three workers.|Công ty đã sa thải ba công nhân.
+summer|*noun|
+evening|*noun|
+yesterday|*adv|
+tomorrow|*adv|
+holiday|*noun|
+quickly|*adv|
+star|*noun|
+star|verb|đóng vai chính|to have the main part in a film or play|She stars in a new film.|Cô ấy đóng vai chính trong một bộ phim mới.
+cold|*adj|
+cold|noun|cảm lạnh|a common illness with a runny nose|I have a bad cold.|Tôi bị cảm lạnh nặng.
+hot|*adj|
+dark|*adj|
+dark|noun|bóng tối|the lack of light|Many children are afraid of the dark.|Nhiều trẻ em sợ bóng tối.
+weekend|*noun|
+afternoon|*noun|
+sea|*noun|
+wind|*noun|
+wind|verb|cuộn; quanh co|to turn or wrap round and round; to bend many times|The road winds up the hill.|Con đường uốn quanh lên đồi.
+warm|*adj|
+warm|verb|làm ấm|to make something warmer|Warm your hands by the fire.|Hơ ấm tay bên đống lửa.
+weather|*noun|
+dry|*adj|
+dry|verb|làm khô, phơi khô|to make something dry|Dry your hair before you go out.|Sấy khô tóc trước khi ra ngoài.
+cool|*adj|
+cool|verb|làm mát, nguội đi|to become or make something colder|Let the soup cool for a minute.|Để súp nguội một phút.
+river|*noun|
+people|*noun|
+child|*noun|
+life|*noun|
+man|*noun|
+old|*adj|
+live|*verb|
+live|adj|trực tiếp; còn sống|happening now, not recorded; alive|We watched the match live on TV.|Chúng tôi xem trực tiếp trận đấu trên TV.
+woman|*noun|
+family|*noun|
+hand|*noun|
+hand|verb|đưa, trao|to give something to someone with your hand|Can you hand me that book?|Bạn đưa tôi quyển sách đó được không?
+friend|*noun|
+love|*verb|
+love|noun|tình yêu|a strong feeling of liking someone very much|Their love for each other is strong.|Tình yêu của họ dành cho nhau rất bền chặt.
+young|*adj|
+face|*noun|
+face|verb|đối mặt; quay mặt về|to look toward; to deal with something difficult|Our house faces the sea.|Nhà chúng tôi quay mặt ra biển.
+head|*noun|
+head|verb|đi về phía|to go in a direction|We headed home after lunch.|Chúng tôi về nhà sau bữa trưa.
+person|*noun|
+parent|*noun|
+mother|*noun|
+eye|*noun|
+body|*noun|
+father|*noun|
+bear|*noun|con gấu
+bear|verb|chịu đựng|to accept something bad or unpleasant|I can't bear this noise.|Tôi không thể chịu nổi tiếng ồn này.
+girl|*noun|
+health|*noun|
+boy|*noun|
+kid|*noun|
+kid|verb|đùa|to say something that is not true as a joke|Don't worry, I'm only kidding.|Đừng lo, tôi chỉ đùa thôi.
+wife|*noun|
+everyone|*pron|
+son|*noun|
+character|*noun|
+guy|*noun|
+anyone|*pron|
+husband|*noun|
+yourself|*pron|
+brother|*noun|
+baby|*noun|
+daughter|*noun|
+everybody|*pron|
+sister|*noun|
+partner|*noun|
+reader|*noun|
+neighbor|*noun|
+owner|*noun|
+lady|*noun|
+dear|*adj|
+dear|intj|trời ơi|used to show you are surprised or sad|Oh dear, I've lost my keys.|Ôi trời, tôi làm mất chìa khóa rồi.
+guest|*noun|
+anybody|*pron|
+birth|*noun|
+lovely|*adj|
+dad|*noun|
+kiss|*verb|
+kiss|noun|nụ hôn|a touch with the lips|She gave her son a kiss.|Cô ấy hôn con trai một cái.
+hi|*intj|
+self|*noun|
+king|*noun|
+mom|*noun|
+sir|*noun|
+singer|*noun|
+musician|*noun|
+cousin|*noun|
+grandmother|*noun|
+greet|*verb|
+uncle|*noun|
+aunt|*noun|
+hello|*intj|
+kill|*verb|
+laugh|*verb|
+laugh|noun|tiếng cười|the sound you make when you laugh|She has a loud laugh.|Cô ấy có tiếng cười to.
+arm|*noun|
+heart|*noun|
+doctor|*noun|
+hospital|*noun|
+sleep|*verb|
+sleep|noun|giấc ngủ|the state of sleeping|I need more sleep.|Tôi cần ngủ nhiều hơn.
+hair|*noun|
+exercise|*verb|
+exercise|noun|bài tập; sự tập luyện|physical activity; a piece of work to practise something|Swimming is good exercise.|Bơi lội là bài tập tốt.
+smile|*verb|
+smile|noun|nụ cười|the happy look of your mouth when you smile|She has a beautiful smile.|Cô ấy có nụ cười đẹp.
+leg|*noun|
+cry|*verb|
+cry|noun|tiếng kêu, tiếng khóc|a loud sound of fear, pain or sadness|We heard a cry for help.|Chúng tôi nghe thấy tiếng kêu cứu.
+brain|*noun|
+pleasure|*noun|
+afraid|*adj|
+healthy|*adj|
+glad|*adj|
+hurt|*verb|
+hurt|adj|bị thương; bị tổn thương|injured or upset|Nobody was hurt in the accident.|Không ai bị thương trong vụ tai nạn.
+mouth|*noun|
+shoulder|*noun|
+fat|*noun|chất béo
+fat|adj|béo, mập|having too much flesh on the body|The cat is getting fat.|Con mèo đang béo lên.
+ear|*noun|
+thin|*adj|
+sad|*adj|
+sick|*adj|
+medicine|*noun|
+tall|*adj|
+angry|*adj|
+bone|*noun|
+lucky|*adj|
+breathe|*verb|
+neck|*noun|
+tooth|*noun|
+nose|*noun|
+knee|*noun|
+pray|*verb|
+lazy|*adj|
+leaf|*noun|
+monkey|*noun|
+bat|*noun|cây gậy (đánh bóng)
+bat|noun|con dơi|a small animal that flies at night|A bat flew out of the cave.|Một con dơi bay ra khỏi hang.
+fever|*noun|
+apple|*noun|
+snake|*noun|
+ghost|*noun|
+wear|*verb|
+animal|*noun|
+drink|*verb|
+drink|noun|đồ uống|a liquid that you drink|Would you like a drink?|Bạn có muốn uống gì không?
+key|*noun|
+key|adj|then chốt, chủ chốt|very important|Practice is the key part of learning.|Luyện tập là phần then chốt của việc học.
+bed|*noun|
+wall|*noun|
+window|*noun|
+tree|*noun|
+item|*noun|
+floor|*noun|
+card|*noun|
+television|*noun|
+fish|*noun|
+fish|verb|câu cá|to try to catch fish|We went fishing in the lake.|Chúng tôi đi câu cá ở hồ.
+file|*noun|tệp, hồ sơ|a set of papers or computer data kept together under one name
+file|verb|lưu hồ sơ; nộp|to put papers in order or send them officially|Please file these letters by date.|Hãy sắp xếp lưu những lá thư này theo ngày.
+bar|*noun|quán bar, thanh|a place that sells drinks; a long, thin piece of something hard
+clean|*adj|sạch
+clean|verb|lau dọn, làm sạch|to remove dirt from something|I clean my room every Sunday.|Tôi dọn phòng mỗi Chủ nhật.
+box|*noun|
+dog|*noun|
+dress|*noun|váy
+dress|verb|mặc quần áo|to put clothes on|She dressed quickly and left.|Cô ấy mặc đồ nhanh rồi đi.
+clock|*noun|
+ring|*verb|reo, đổ chuông
+ring|noun|chiếc nhẫn|a round piece of metal worn on a finger|He bought her a gold ring.|Anh ấy mua cho cô ấy một chiếc nhẫn vàng.
+clothes|*noun|
+garden|*noun|
+telephone|*noun|
+glass|*noun|thủy tinh
+glass|noun|cái cốc, ly|a container made of glass for drinking|Can I have a glass of water?|Cho tôi một cốc nước được không?
+radio|*noun|
+chair|*noun|
+video|*noun|
+dinner|*noun|
+horse|*noun|
+feed|*verb|
+cook|*verb|
+cook|noun|đầu bếp|a person who prepares food|My father is a good cook.|Bố tôi là một người nấu ăn giỏi.
+ball|*noun|
+meal|*noun|
+bag|*noun|
+bird|*noun|
+kitchen|*noun|
+lunch|*noun|
+wash|*verb|
+stone|*noun|
+egg|*noun|
+coffee|*noun|
+gift|*noun|
+bedroom|*noun|
+gold|*noun|
+gold|adj|bằng vàng; màu vàng kim|made of gold or having its colour|She wore a gold necklace.|Cô ấy đeo một chiếc vòng cổ bằng vàng.
+shoe|*noun|
+cup|*noun|
+ice|*noun|
+desk|*noun|
+tea|*noun|
+bottle|*noun|
+fruit|*noun|
+cat|*noun|
+hat|*noun|
+sweet|*adj|
+sweet|noun|kẹo|a small piece of sugary food|Don't eat too many sweets.|Đừng ăn quá nhiều kẹo.
+milk|*noun|
+smell|*verb|ngửi
+smell|noun|mùi|what you notice with your nose|I love the smell of fresh bread.|Tôi thích mùi bánh mì mới nướng.
+breakfast|*noun|
+coat|*noun|
+pocket|*noun|
+meat|*noun|
+dish|*noun|món ăn|food prepared in a particular way
+dish|noun|đĩa; bát đĩa|a shallow container for serving food; plates and bowls to wash|Please wash the dishes after dinner.|Làm ơn rửa bát đĩa sau bữa tối.
+shirt|*noun|
+toy|*noun|
+cake|*noun|
+vegetable|*noun|
+sugar|*noun|
+jacket|*noun|
+dirty|*adj|
+bread|*noun|
+button|*noun|
+bowl|*noun|
+bath|*noun|
+pen|*noun|
+tube|*noun|
+dig|*verb|
+chicken|*noun|
+shower|*noun|
+shower|verb|tắm vòi sen|to wash under a shower|I shower every morning.|Tôi tắm vòi sen mỗi sáng.
+cap|*noun|
+cream|*noun|
+skirt|*noun|
+pig|*noun|
+shelf|*noun|
+cow|*noun|
+cheese|*noun|
+chocolate|*noun|
+potato|*noun|
+knife|*noun|
+rice|*noun|
+sheep|*noun|
+rat|*noun|
+thing|*noun|
+place|*noun||a particular area, building or position
+place|verb|đặt, để|to put something somewhere carefully|Place the cup on the table.|Đặt cái cốc lên bàn.
+point|*noun||a single fact or idea; a mark for a score; the sharp end of something
+point|verb|chỉ|to show something with your finger|She pointed at the map.|Cô ấy chỉ vào bản đồ.
+home|*noun|
+home|adv|về nhà, ở nhà|to or at the place where you live|I walk home after school.|Tôi đi bộ về nhà sau giờ học.
+house|*noun|
+kind|*noun|loại
+kind|adj|tử tế|friendly and caring to others|It was kind of you to help.|Bạn thật tử tế khi giúp đỡ.
+room|*noun|
+form|*noun|
+form|verb|hình thành, tạo thành|to make or become something|The students formed a circle.|Các học sinh xếp thành một vòng tròn.
+car|*noun|
+line|*noun|
+side|*noun|
+water|*noun|
+water|verb|tưới nước|to give water to plants|Don't forget to water the flowers.|Đừng quên tưới hoa.
+light|*adj|nhẹ
+light|noun|ánh sáng; đèn|the brightness from the sun or a lamp; a lamp|Please turn off the light.|Làm ơn tắt đèn.
+light|verb|thắp, đốt|to make something start burning|He lit a candle.|Anh ấy thắp một ngọn nến.
+food|*noun|
+top|*noun|
+color|*noun|
+color|verb|tô màu|to put colour on something|The children colored the pictures.|Bọn trẻ tô màu các bức tranh.
+type|*noun|
+type|verb|đánh máy|to write with a keyboard|She can type very fast.|Cô ấy có thể đánh máy rất nhanh.
+music|*noun|
+game|*noun|
+design|*verb|
+design|noun|bản thiết kế; kiểu dáng|a drawing or plan; the way something looks|I like the design of this chair.|Tôi thích kiểu dáng của chiếc ghế này.
+table|*noun|
+door|*noun|
+site|*noun|
+sign|*noun|dấu hiệu, biển báo
+sign|verb|ký tên|to write your name on something|Please sign here.|Vui lòng ký tên ở đây.
+travel|*verb|
+travel|noun|việc đi lại, du lịch|the activity of going to other places|Air travel is fast.|Đi lại bằng máy bay rất nhanh.
+field|*noun|cánh đồng
+field|noun|lĩnh vực|an area of study or work|She works in the field of medicine.|Cô ấy làm việc trong lĩnh vực y học.
+address|*noun|
+ground|*noun|
+arrive|*verb|
+street|*noun|
+store|*noun|
+store|verb|lưu trữ, cất giữ|to keep something for later|Store the rice in a dry place.|Bảo quản gạo ở nơi khô ráo.
+bank|*noun|
+park|*noun||a public area with grass and trees where people walk and play
+park|verb|đỗ xe|to leave a car in a place for a time|You can park here.|Bạn có thể đỗ xe ở đây.
+inside|*adv|
+inside|prep|bên trong|in or into something|The keys are inside the bag.|Chìa khóa ở bên trong túi.
+station|*noun|
+college|*noun|
+church|*noun|
+hotel|*noun|
+club|*noun|
+below|*prep|
+bus|*noun|
+trip|*noun|
+seat|*noun|
+fly|*verb|
+fly|noun|con ruồi|a small insect with two wings|There is a fly in my soup.|Có một con ruồi trong bát súp của tôi.
+restaurant|*noun|
+welcome|*noun|sự chào đón
+welcome|verb|chào đón|to greet someone in a friendly way|They welcomed us at the door.|Họ chào đón chúng tôi ở cửa.
+welcome|intj|chào mừng|used to greet someone who arrives|Welcome to our school!|Chào mừng đến với trường của chúng tôi!
+ride|*verb|
+ride|noun|chuyến đi (xe)|a trip on a bike, horse or in a car|Let's go for a ride.|Chúng ta đi một vòng nhé.
+farm|*noun|
+ship|*noun|
+spot|*verb|phát hiện, nhận ra
+spot|noun|chỗ, địa điểm; đốm|a place; a small round mark|This is a nice spot for a picnic.|Đây là một chỗ đẹp để dã ngoại.
+taxi|*noun|
+library|*noun|
+camp|*noun|
+camp|verb|cắm trại|to stay in a tent for a short time|We camped by the river.|Chúng tôi cắm trại bên sông.
+corner|*noun|
+map|*noun|
+left|*noun|bên trái
+left|adj|bên trái|on the left side|He hurt his left hand.|Anh ấy bị đau tay trái.
+ticket|*noun|
+plane|*noun|
+boat|*noun|
+jump|*verb|
+pool|*noun|
+swim|*verb|
+theater|*noun|
+climb|*verb|
+hall|*noun|
+factory|*noun|
+bridge|*noun|
+yard|*noun|
+everywhere|*adv|
+bike|*noun|
+wheel|*noun|
+island|*noun|
+smoke|*noun||the grey or black gas that comes from something burning
+smoke|verb|hút thuốc|to breathe in smoke from a cigarette|He stopped smoking last year.|Anh ấy đã bỏ hút thuốc năm ngoái.
+rain|*noun|
+rain|verb|mưa|to fall as water from clouds|It is raining again.|Trời lại đang mưa.
+mountain|*noun|
+beach|*noun|
+flower|*noun|
+quiet|*adj|
+winter|*noun|
+spring|*noun|mùa xuân
+spring|noun|lò xo; suối|a twisted piece of metal that jumps back; water coming out of the ground|The old bed has broken springs.|Chiếc giường cũ có lò xo bị gãy.
+sun|*noun|
+blow|*verb|
+noise|*noun|
+bright|*adj|
+hill|*noun|
+sky|*noun|
+yellow|*noun|
+yellow|adj|màu vàng|having the colour of lemons|She has a yellow dress.|Cô ấy có một chiếc váy màu vàng.
+gray|*adj|
+brown|*adj|
+snow|*noun|
+snow|verb|tuyết rơi|to fall as snow|It snowed all night.|Tuyết rơi suốt đêm.
+cloud|*noun|
+truck|*noun|
+beside|*prep|
+pollution|*noun|
+grass|*noun|
+pink|*noun|
+pink|adj|màu hồng|having a pale red colour|She has pink shoes.|Cô ấy có đôi giày màu hồng.
+tower|*noun|
+orange|*noun|màu cam
+orange|noun|quả cam|a round, juicy fruit with a thick skin|I eat an orange every day.|Tôi ăn một quả cam mỗi ngày.
+flag|*noun|
+moon|*noun|
+ugly|*adj|
+autumn|*noun|
+rose|*noun|
+work|*noun|công việc
+work|verb|làm việc; hoạt động|to do a job; to function correctly|My phone doesn't work.|Điện thoại của tôi không hoạt động.
+write|*verb|
+meet|*verb|
+school|*noun|
+course|*noun||a set of lessons about a subject
+book|*noun|
+book|verb|đặt trước|to arrange to have a seat, room or ticket|I booked a table for two.|Tôi đã đặt bàn cho hai người.
+question|*noun||a sentence or word that asks for information
+question|verb|hỏi, chất vấn|to ask someone questions|The police questioned the driver.|Cảnh sát thẩm vấn người lái xe.
+study|*verb|
+study|noun|việc học; nghiên cứu|learning; a piece of research|A new study shows that sleep is important.|Một nghiên cứu mới cho thấy giấc ngủ rất quan trọng.
+read|*verb|
+word|*noun|
+job|*noun|
+plan|*noun||an idea about how to do something in the future
+plan|verb|lên kế hoạch|to decide what you will do|We are planning a trip.|Chúng tôi đang lên kế hoạch cho một chuyến đi.
+example|*noun|
+program|*noun|
+student|*noun|
+learn|*verb|
+test|*noun|
+test|verb|kiểm tra|to check how good or correct something is|The teacher tested our English.|Giáo viên kiểm tra tiếng Anh của chúng tôi.
+office|*noun|
+answer|*noun|
+answer|verb|trả lời|to say or write something back|Please answer the question.|Hãy trả lời câu hỏi.
+letter|*noun|
+letter|noun|chữ cái|a sign used in writing, such as A or B|The word "cat" has three letters.|Từ "cat" có ba chữ cái.
+language|*noun|
+subject|*noun|chủ đề
+subject|noun|môn học|something you study at school|Math is my favourite subject.|Toán là môn học yêu thích của tôi.
+class|*noun|lớp học|a group of students who are taught together
+note|*noun||a short piece of writing to help you remember something
+note|verb|ghi chú, lưu ý|to notice or write something down|Note the time of the meeting.|Ghi lại thời gian cuộc họp.
+team|*noun|
+paper|*noun|giấy
+computer|*noun|
+step|*noun|
+step|verb|bước|to move your foot to walk|Please step back.|Làm ơn lùi lại một bước.
+phone|*noun||a device for talking to someone who is far away
+phone|verb|gọi điện|to call someone by phone|I'll phone you later.|Tôi sẽ gọi điện cho bạn sau.
+practice|*verb|
+practice|noun|sự luyện tập|doing something again and again to improve|Practice makes perfect.|Có công mài sắt có ngày nên kim.
+teacher|*noun|
+teach|*verb|
+article|*noun|
+page|*noun|
+skill|*noun|
+speech|*noun|
+science|*noun|
+newspaper|*noun|
+memory|*noun|
+conversation|*noun|
+magazine|*noun|
+writer|*noun|
+correct|*adj|đúng
+correct|verb|sửa|to make something right|Please correct my mistakes.|Làm ơn sửa lỗi cho tôi.
+sentence|*noun|
+solve|*verb|
+lesson|*noun|
+topic|*noun|
+grade|*noun|lớp, cấp học
+grade|noun|điểm số|a mark for school work|She got a good grade in English.|Cô ấy được điểm tốt môn tiếng Anh.
+classroom|*noun|
+dictionary|*noun|
+elementary|*adj|
+super|*adj|
+homework|*noun|
+money|*noun|
+business|*noun|
+pay|*verb|
+pay|noun|tiền lương|money you get for work|The pay is good.|Lương khá tốt.
+result|*noun||what happens because of something else
+buy|*verb|
+price|*noun||the amount of money you pay for something
+sale|*noun|
+sell|*verb|
+shop|*noun|
+shop|verb|mua sắm|to go to shops to buy things|We shop on Saturdays.|Chúng tôi đi mua sắm vào thứ Bảy.
+save|*verb|cứu
+save|verb|tiết kiệm|to keep money for later|I'm saving for a new bike.|Tôi đang để dành tiền mua xe đạp mới.
+leader|*noun|
+poor|*adj|
+worker|*noun|
+size|*noun|
+board|*noun|
+machine|*noun|
+interview|*verb|
+interview|noun|cuộc phỏng vấn|a meeting where someone is asked questions|I have a job interview tomorrow.|Ngày mai tôi có buổi phỏng vấn xin việc.
+quarter|*noun|
+officer|*noun|
+dollar|*noun|
+rich|*adj|
+expensive|*adj|
+tool|*noun|
+engineer|*noun|
+nurse|*noun|
+coach|*noun|
+code|*noun|
+actor|*noun|
+scientist|*noun|
+farmer|*noun|
+mail|*noun|
+mobile|*adj|
+borrow|*verb|
+reporter|*noun|
+mouse|*noun|
+interviewer|*noun|
+poster|*noun|
+bucket|*noun|
+airplane|*noun|
+world|*noun|
+group|*noun|
+case|*noun|
+information|*noun|
+city|*noun|
+party|*noun|bữa tiệc
+party|noun|đảng (chính trị)|a political group|Which party won the election?|Đảng nào thắng cuộc bầu cử?
+story|*noun|
+town|*noun|
+social|*adj|
+rule|*noun|
+rule|verb|cai trị|to control a country|The king ruled for forty years.|Nhà vua trị vì bốn mươi năm.
+war|*noun|
+event|*noun|
+special|*adj|
+role|*noun|
+vote|*verb|
+vote|noun|lá phiếu|a choice made in an election|Every vote counts.|Mỗi lá phiếu đều có giá trị.
+technology|*noun|
+culture|*noun|
+personal|*adj|
+fight|*verb||to try to hurt someone by hitting them; to argue
+fight|noun|cuộc đánh nhau; cuộc cãi vã|an act of fighting or arguing|The two boys had a fight.|Hai cậu bé đã đánh nhau.
+foreign|*adj|
+section|*noun|
+message|*noun|
+post|*verb|gửi (thư), đăng (bài)
+post|noun|bài đăng; bưu điện|a message put online; the system for sending letters|I read your post on the forum.|Tôi đã đọc bài đăng của bạn trên diễn đàn.
+judge|*verb|đánh giá
+judge|noun|thẩm phán; giám khảo|a person who decides cases in court or who chooses a winner|The judge listened to both sides.|Thẩm phán đã lắng nghe cả hai bên.
+survey|*noun||a set of questions asked to many people to learn what they think
+survey|verb|khảo sát|to ask many people questions|We surveyed 100 students.|Chúng tôi đã khảo sát 100 học sinh.
+peace|*noun|
+email|*noun|
+email|verb|gửi email|to send a message by email|Please email me the file.|Làm ơn gửi email tệp đó cho tôi.
+ruler|*noun|người cai trị
+ruler|noun|thước kẻ|a flat stick for measuring and drawing lines|Draw a line with a ruler.|Kẻ một đường bằng thước kẻ.
+cinema|*noun|
+enjoy|*verb|
+nice|*adj|
+picture|*noun|
+happy|*adj|
+sport|*noun|
+surprise|*noun||something you did not expect; the feeling it gives you
+surprise|verb|làm ngạc nhiên|to make someone feel surprised|The news surprised everyone.|Tin tức làm mọi người ngạc nhiên.
+art|*noun|
+paint|*verb|sơn, vẽ (màu)
+paint|noun|sơn, màu vẽ|a coloured liquid you put on walls or pictures|The paint is still wet.|Sơn vẫn còn ướt.
+player|*noun|
+movie|*noun|
+beautiful|*adj|
+match|*noun|
+match|verb|hợp với|to look good together; to be the same|Your shoes match your bag.|Giày của bạn hợp với túi.
+match|noun|que diêm|a small stick that makes fire|He lit a match.|Anh ấy quẹt một que diêm.
+sing|*verb|
+fun|*noun||enjoyment; something that is enjoyable
+fun|adj|vui|enjoyable|It was a fun day.|Đó là một ngày vui.
+song|*noun|
+dance|*verb|
+dance|noun|điệu nhảy; buổi khiêu vũ|a set of movements to music; a party for dancing|Can I have this dance?|Tôi có thể mời bạn nhảy điệu này không?
+dream|*noun|
+dream|verb|mơ; mơ ước|to see pictures in your sleep; to hope for something|I dream of visiting Japan.|Tôi mơ được đến Nhật Bản.
+favorite|*adj|
+famous|*adj|
+wonderful|*adj|
+band|*noun|
+excellent|*adj|
+photo|*noun|
+football|*noun|
+funny|*adj|
+fan|*noun|người hâm mộ|a person who likes a singer, team or activity very much
+fan|noun|cái quạt|a machine or object that moves air|Turn on the fan, it's hot.|Bật quạt lên, nóng quá.
+concert|*noun|
+camera|*noun|
+tonight|*adv|
+celebrate|*verb|
+kick|*verb|
+kick|noun|cú đá|a hit with the foot|He gave the ball a kick.|Anh ấy đá quả bóng một cú.
+tennis|*noun|
+luck|*noun|
+drama|*noun|
+album|*noun|
+poem|*noun|
+festival|*noun|
+opera|*noun|
+contest|*noun|
+brush|*noun|
+brush|verb|chải; đánh (răng)|to clean or tidy with a brush|Brush your teeth twice a day.|Đánh răng hai lần mỗi ngày.
+celebration|*noun|
+guitar|*noun|
+piano|*noun|
+paragraph|*noun|
+grammar|*noun|
+know|*verb|
+like|*verb|
+like|prep|giống như|similar to|She looks like her mother.|Cô ấy trông giống mẹ.
+think|*verb|
+want|*verb|
+need|*verb|
+need|noun|nhu cầu|something you must have|There is a need for more teachers.|Cần có thêm giáo viên.
+mean|*verb|
+mean|adj|xấu tính, keo kiệt|unkind|Don't be mean to your brother.|Đừng xấu tính với em trai.
+feel|*verb|
+problem|*noun|
+believe|*verb|
+hope|*noun|niềm hy vọng
+hope|verb|hy vọng|to want something to happen|I hope you feel better soon.|Tôi hy vọng bạn sớm khỏe lại.
+idea|*noun|
+reason|*noun|
+sure|*adj|
+care|*verb|chăm sóc, quan tâm
+care|noun|sự chăm sóc; sự cẩn thận|looking after someone; attention to avoid mistakes|Handle the box with care.|Cầm cái hộp cẩn thận.
+matter|*noun|vấn đề
+matter|verb|quan trọng, có ý nghĩa|to be important|It doesn't matter.|Không sao đâu.
+mind|*noun|
+mind|verb|phiền, bận tâm|to be unhappy about something|Do you mind if I sit here?|Bạn có phiền nếu tôi ngồi đây không?
+remember|*verb|
+agree|*verb|
+choose|*verb|
+describe|*verb|
+maybe|*adv|
+wish|*verb|
+wish|noun|điều ước|a hope for something|Make a wish!|Ước một điều đi!
+discuss|*verb|
+miss|*verb|lỡ
+miss|verb|nhớ (ai, cái gì)|to feel sad because someone is not with you|I miss my family.|Tôi nhớ gia đình.
+forget|*verb|
+worry|*verb|
+worry|noun|nỗi lo|a feeling of being worried; a problem|Money is a big worry for them.|Tiền bạc là nỗi lo lớn của họ.
+sorry|*adj|
+guess|*verb|
+guess|noun|sự phỏng đoán|an answer you are not sure of|Have a guess!|Đoán thử xem!
+imagine|*verb|
+okay|*adj|
+say|*verb|
+see|*verb|
+look|*verb|
+look|noun|cái nhìn; vẻ ngoài|the act of looking; the way something seems|Take a look at this.|Nhìn cái này đi.
+tell|*verb|
+call|*verb|
+call|noun|cuộc gọi|the act of phoning someone|I'll give you a call.|Tôi sẽ gọi cho bạn.
+show|*verb|
+show|noun|chương trình; buổi biểu diễn|a programme on TV or a performance|We watched a show on TV.|Chúng tôi xem một chương trình trên TV.
+ask|*verb|
+talk|*verb|
+talk|noun|cuộc nói chuyện; bài nói|a conversation; a speech|She gave a talk about health.|Cô ấy có bài nói chuyện về sức khỏe.
+hear|*verb|
+name|*noun|
+name|verb|đặt tên|to give a name to someone|They named their son Nam.|Họ đặt tên con trai là Nam.
+speak|*verb|
+watch|*verb|
+watch|noun|đồng hồ đeo tay|a small clock worn on the wrist|My watch is five minutes fast.|Đồng hồ của tôi chạy nhanh năm phút.
+share|*verb||to have or use something together with other people
+share|noun|phần; cổ phần|a part of something; a part of a company you own|Everyone did their share of the work.|Mọi người đều làm phần việc của mình.
+go|*verb|
+get|*verb|
+make|*verb|
+take|*verb|
+come|*verb|
+use|*verb|
+use|noun|sự sử dụng; công dụng|the act of using; a purpose|This tool has many uses.|Công cụ này có nhiều công dụng.
+give|*verb|
+way|*noun|
+find|*verb|
+change|*verb|
+change|noun|sự thay đổi; tiền thừa|a difference; money you get back|Here is your change.|Đây là tiền thừa của bạn.
+try|*verb|
+leave|*verb|
+help|*verb|
+help|noun|sự giúp đỡ|support that makes something easier|Thank you for your help.|Cảm ơn sự giúp đỡ của bạn.
+put|*verb|
+become|*verb|
+play|*verb|
+play|noun|vở kịch|a story performed in a theatre|We saw a play last night.|Tối qua chúng tôi đi xem một vở kịch.
+keep|*verb|
+set|*noun|bộ
+set|verb|đặt; lặn (mặt trời)|to put somewhere; to go down in the sky|The sun sets at six.|Mặt trời lặn lúc sáu giờ.
+run|*verb|
+turn|*verb|
+turn|noun|lượt|the time when it is someone's chance to do something|It's your turn.|Đến lượt bạn.
+bring|*verb|
+move|*verb|
+open|*adj|
+open|verb|mở|to make something not closed|Open the window, please.|Làm ơn mở cửa sổ.
+order|*verb|gọi món, đặt hàng
+order|noun|thứ tự; đơn hàng|the way things are arranged; a request to buy|Put the words in the right order.|Sắp xếp các từ theo đúng thứ tự.
+build|*verb|
+hold|*verb|
+happen|*verb|
+close|*verb||to shut something
+close|adj|gần; thân thiết|near; knowing someone very well|She is my close friend.|Cô ấy là bạn thân của tôi.
+spend|*verb|
+train|*noun|tàu hỏa
+train|verb|huấn luyện, tập luyện|to teach or practise a skill|He trains every day for the race.|Anh ấy tập luyện mỗi ngày cho cuộc đua.
+stand|*verb|
+visit|*verb|
+visit|noun|chuyến thăm|a short stay at a place or with someone|This is my first visit to Hanoi.|Đây là lần đầu tôi đến Hà Nội.
+grow|*verb|
+walk|*verb|
+walk|noun|cuộc đi bộ|a trip on foot|Let's go for a walk.|Chúng ta đi dạo đi.
+stay|*verb|
+stop|*verb|
+stop|noun|trạm dừng|a place where a bus or train stops|Get off at the next stop.|Xuống ở trạm tiếp theo.
+sit|*verb|
+break|*verb|làm vỡ
+break|noun|giờ nghỉ|a short rest|Let's take a break.|Chúng ta nghỉ một chút đi.
+win|*verb|
+drive|*verb|
+drive|noun|chuyến đi bằng xe|a trip in a car|It's a two-hour drive to the beach.|Lái xe ra biển mất hai giờ.
+wait|*verb|
+add|*verb|
+cover|*verb||to put something over something to hide or protect it
+cover|noun|vỏ bọc; bìa|something put over something; the outside of a book|I like the cover of this book.|Tôi thích bìa của cuốn sách này.
+activity|*noun|
+carry|*verb|
+cut|*verb|
+cut|noun|vết cắt|a small wound from something sharp|He has a cut on his finger.|Anh ấy có một vết cắt trên ngón tay.
+join|*verb|
+difference|*noun|
+action|*noun|
+eat|*verb|
+draw|*verb|
+list|*noun|
+news|*noun|
+focus|*verb||to give all your attention to something
+focus|noun|trọng tâm|the main point of interest|The focus of the lesson is grammar.|Trọng tâm của bài học là ngữ pháp.
+stage|*noun|sân khấu
+stage|noun|giai đoạn|a step in a process|We are at an early stage.|Chúng ta đang ở giai đoạn đầu.
+listen|*verb|
+check|*verb|
+check|noun|sự kiểm tra|a look to see if something is right|Do a quick check of your answers.|Kiểm tra nhanh các câu trả lời của bạn.
+pick|*verb|
+piece|*noun|
+finish|*verb||to complete something; to come to an end
+finish|noun|đích; phần kết thúc|the end of a race or activity|She was first at the finish.|Cô ấy về đích đầu tiên.
+drop|*verb|
+drop|noun|giọt|a small amount of liquid|A drop of rain fell on my face.|Một giọt mưa rơi trên mặt tôi.
+catch|*verb|
+introduce|*verb|
+touch|*verb|
+fill|*verb|
+throw|*verb|
+goal|*noun|
+push|*verb|
+successful|*adj|
+block|*verb|chặn
+block|noun|khối; tòa nhà|a solid piece; a large building|They live in a block of flats.|Họ sống trong một tòa chung cư.
+copy|*verb|
+copy|noun|bản sao; cuốn (sách)|a thing made the same as another; one book of many|Can I have a copy of the report?|Cho tôi một bản sao báo cáo được không?
+collect|*verb|
+collection|*noun|
+pair|*noun|
+driver|*noun|
+hide|*verb|
+repeat|*verb|
+pop|*verb|nổ, làm bể
+pop|noun|nhạc pop|modern popular music|She likes pop music.|Cô ấy thích nhạc pop.
+shake|*verb|
+wake|*verb|
+excuse|*verb|tha lỗi
+excuse|noun|lời bào chữa|a reason you give for something you did wrong|That's not a good excuse.|Đó không phải lời bào chữa hay.
+spell|*verb|
+march|*verb|
+hurry|*verb|
+pardon|*verb|
+good|*adj|
+well|*adv|
+well|adj|khỏe|healthy|I don't feel well today.|Hôm nay tôi thấy không khỏe.
+new|*adj|
+right|*adj|bên phải
+right|adj|đúng|correct|That's the right answer.|Đó là câu trả lời đúng.
+right|noun|quyền|something you are allowed to have or do by law|Everyone has the right to education.|Ai cũng có quyền được học hành.
+back|*adv|trở lại, về phía sau
+back|noun|cái lưng; phía sau|the part of the body behind you; the rear part|My back hurts.|Lưng tôi bị đau.
+great|*adj|
+little|*adj|
+high|*adj|
+different|*adj|
+big|*adj|
+small|*adj|
+important|*adj|
+large|*adj|
+bad|*adj|
+together|*adv|
+hard|*adj|cứng
+hard|adj|khó|difficult|The test was very hard.|Bài kiểm tra rất khó.
+hard|adv|chăm chỉ|with a lot of effort|She works very hard.|Cô ấy làm việc rất chăm chỉ.
+real|*adj|
+free|*adj|miễn phí
+free|adj|tự do; rảnh|not controlled; not busy|Are you free this evening?|Tối nay bạn rảnh không?
+easy|*adj|
+black|*adj|
+short|*adj|
+strong|*adj|
+difficult|*adj|
+true|*adj|
+white|*adj|
+due|*adj|
+wrong|*adj|
+fine|*adj|
+fine|noun|tiền phạt|money you pay because you broke a rule|He paid a fine for parking there.|Anh ấy bị phạt tiền vì đỗ xe ở đó.
+fast|*adj|
+fast|adv|nhanh|quickly|Don't drive so fast.|Đừng lái xe nhanh thế.
+pretty|*adj|xinh xắn
+pretty|adv|khá|quite; fairly|The film was pretty good.|Bộ phim khá hay.
+alone|*adj|
+review|*verb|
+review|noun|bài đánh giá; sự ôn tập|an article giving an opinion; a look at something again|I read a review of the film.|Tôi đã đọc một bài đánh giá về bộ phim.
+ready|*adj|
+red|*adj|
+middle|*noun|
+blue|*adj|
+mine|*pron|của tôi
+green|*adj|
+heavy|*adj|
+straight|*adj|
+straight|adv|thẳng|in a straight line; directly|Go straight on.|Đi thẳng.
+flat|*adj|
+flat|noun|căn hộ|a set of rooms to live in, in a building|They live in a small flat.|Họ sống trong một căn hộ nhỏ.
+fair|*adj|
+fair|noun|hội chợ|an event with rides, games or goods for sale|We went to the book fair.|Chúng tôi đi hội chợ sách.
+slow|*adj|
+busy|*adj|
+bottom|*noun|
+suggestion|*noun|
+strange|*adj|
+sum|*noun|
+carefully|*adv|
+sight|*noun|
+hole|*noun|
+row|*noun|
+careful|*adj|
+terrible|*adj|
+ideal|*adj|
+circle|*noun|
+habit|*noun|
+thick|*adj|
+smart|*adj|
+tight|*adj|
+false|*adj|
+everyday|*adj|
+strict|*adj|
+bell|*noun|
+blank|*adj|
+clever|*adj|
+welcome|adj|được chào đón|gladly received by others|You are always welcome in our home.|Bạn luôn được chào đón ở nhà chúng tôi.

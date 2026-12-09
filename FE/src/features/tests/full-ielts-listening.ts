@@ -1,0 +1,178 @@
+import type { FullListeningForm } from "./full-ielts";
+
+// TEST-002: one original full-length IELTS-format Listening form (4 parts, 40 items). Original practice material in the
+// style of the public task formats; it is not official IELTS material. Every answer is said in the script.
+const oneWordNumber = { words: 1, number: true } as const;
+const oneWord = { words: 1, number: false } as const;
+
+export const fullListeningForm: FullListeningForm = {
+  id: "ielts-full-l1",
+  parts: [
+    {
+      id: "s1",
+      title: "Part 1 · Booking an evening course",
+      lines: [
+        { speaker: "woman", text: "Good morning, Greenfield Community Centre. How can I help you?" },
+        { speaker: "man", text: "Hi. I'd like to book a place on one of your evening courses, please." },
+        { speaker: "woman", text: "Of course. I'll just fill in the booking form for you. Can I have your name?" },
+        { speaker: "man", text: "Yes, it's Daniel Kowalski." },
+        { speaker: "woman", text: "Could you spell your surname for me?" },
+        { speaker: "man", text: "Sure. K, O, W, A, L, S, K, I." },
+        { speaker: "woman", text: "Thank you. And your address?" },
+        { speaker: "man", text: "It's 18 Orchard Street. That's in Hillbrook." },
+        { speaker: "woman", text: "18 Orchard Street. Lovely. Now, which course are you interested in?" },
+        { speaker: "man", text: "I was looking at the cooking course, but my friend said it's already full. So I'd like Introduction to Photography." },
+        { speaker: "woman", text: "Yes, cooking is full, I'm afraid, but there are places on photography. That course used to run on Tuesdays, but this term it's on Wednesday evenings." },
+        { speaker: "man", text: "Wednesday is fine for me. How long does the course last?" },
+        { speaker: "woman", text: "It runs for ten weeks, starting next month. Each class is two hours." },
+        { speaker: "man", text: "And where are the classes held?" },
+        { speaker: "woman", text: "Not in the main hall. They're in the art room, which is on the second floor. There's a lift next to reception." },
+        { speaker: "man", text: "Great. What's the cost?" },
+        { speaker: "woman", text: "The full price is ninety-five pounds. But we offer ten pounds off for students, and for people who volunteer at the centre." },
+        { speaker: "man", text: "Oh, I'm not a student any more, but I do help at the Saturday café here. I'm a volunteer." },
+        { speaker: "woman", text: "Then you get the discount, so that's eighty-five pounds in total." },
+        { speaker: "man", text: "Do I need to bring anything? I don't have an expensive camera." },
+        { speaker: "woman", text: "You can use your phone for the first few weeks. The only thing the tutor asks is that you bring a notebook to every class." },
+        { speaker: "man", text: "No problem." },
+        { speaker: "woman", text: "And one last question for our records. How did you hear about the course? Was it our website?" },
+        { speaker: "man", text: "No, actually, I saw an advert in the local newspaper." },
+        { speaker: "woman", text: "Thank you, that's very helpful. You're all booked." },
+      ],
+      groups: [
+        {
+          instruction: { en: "Complete the form. Write ONE WORD AND/OR A NUMBER for each answer.", vi: "Hoàn thành biểu mẫu. Viết MỘT TỪ VÀ/HOẶC MỘT SỐ cho mỗi câu trả lời.", es: "Completa el formulario. Escribe UNA PALABRA Y/O UN NÚMERO en cada respuesta." },
+          items: [
+            { id: "q1", kind: "gap", prompt: "Name: Daniel ____", accepted: ["Kowalski"], limit: oneWordNumber, evidence: "K, O, W, A, L, S, K, I." },
+            { id: "q2", kind: "gap", prompt: "Address: 18 ____ Street, Hillbrook", accepted: ["Orchard"], limit: oneWordNumber, evidence: "It's 18 Orchard Street." },
+            { id: "q3", kind: "gap", prompt: "Course: Introduction to ____", accepted: ["Photography"], limit: oneWordNumber, evidence: "So I'd like Introduction to Photography." },
+            { id: "q4", kind: "gap", prompt: "Day: ____ evenings", accepted: ["Wednesday", "Wednesdays"], limit: oneWordNumber, evidence: "this term it's on Wednesday evenings." },
+            { id: "q5", kind: "gap", prompt: "Length of course: ____ weeks", accepted: ["ten", "10"], limit: oneWordNumber, evidence: "It runs for ten weeks" },
+            { id: "q6", kind: "gap", prompt: "Room: the art room, on the ____ floor", accepted: ["second", "2nd"], limit: oneWordNumber, evidence: "the art room, which is on the second floor." },
+            { id: "q7", kind: "gap", prompt: "Price to pay: £____", accepted: ["85", "eighty-five"], limit: oneWordNumber, evidence: "so that's eighty-five pounds in total." },
+            { id: "q8", kind: "gap", prompt: "Discount given because he is a ____", accepted: ["volunteer"], limit: oneWordNumber, evidence: "I'm a volunteer." },
+            { id: "q9", kind: "gap", prompt: "Bring a ____ to every class", accepted: ["notebook"], limit: oneWordNumber, evidence: "bring a notebook to every class." },
+            { id: "q10", kind: "gap", prompt: "Heard about the course from: the local ____", accepted: ["newspaper"], limit: oneWordNumber, evidence: "I saw an advert in the local newspaper." },
+          ],
+        },
+      ],
+    },
+    {
+      id: "s2",
+      title: "Part 2 · A guide to Westbank Riverside Park",
+      lines: [
+        { speaker: "narrator", text: "Good afternoon, everyone, and welcome to Westbank Riverside Park. My name is Laura and I'm one of the park rangers. Before you start exploring, I'd like to tell you a little about the park and what you can see today." },
+        { speaker: "narrator", text: "The park opened twelve years ago on land that used to be a busy port. Most people assume the old warehouses were knocked down, but in fact the council kept two of them, and you'll see them near the main gate. What really changed the area, though, was the decision to clean the river. When the water became clean again, fish returned, and then the birds followed. That's why the park is now known mainly for its wildlife." },
+        { speaker: "narrator", text: "A few practical points. The park is free to enter, and it stays open until sunset every day. The car park, however, closes at six in the evening, so if you came by car, please keep an eye on the time. Bicycles are welcome on the main paths, but not on the wooden walkways over the wetland, because they are too narrow." },
+        { speaker: "narrator", text: "We often get asked about dogs. Dogs are allowed in the park, but they must be kept on a lead in the bird area between March and July, when the birds are nesting. Outside those months, the only rule is that owners clean up after their pets." },
+        { speaker: "narrator", text: "If you'd like to help the park, the best thing you can do is join our Saturday volunteer group. We don't ask for money, and you don't need any experience. Most of the work involves planting trees and clearing paths." },
+        { speaker: "narrator", text: "Now let me tell you about some of the places you can visit. First, the Boathouse. It was the old harbour master's office, and today it's where you can hire canoes. Just remember that you'll need to book a canoe in advance at weekends." },
+        { speaker: "narrator", text: "Next to it is the Wetland Hide. This is a small wooden hut where you can watch the birds without disturbing them. It's very popular with photographers, and it's the only place in the park where you're asked to stay completely silent." },
+        { speaker: "narrator", text: "Further along the river you'll find the Old Mill. The building itself is closed to visitors at the moment because of repair work to the roof, but you can still walk around the garden outside." },
+        { speaker: "narrator", text: "Children usually love the Discovery Centre. There are interactive displays about river life, and every afternoon at three o'clock one of the rangers gives a short talk there. It's free, and there's no need to book." },
+        { speaker: "narrator", text: "Finally, the Orchard Café, near the south gate, sells hot drinks and snacks. Many of the fruit and vegetables it uses are grown in the park's own garden, and the café is the place where you can pick up a printed map of the walking trails." },
+      ],
+      groups: [
+        {
+          instruction: { en: "Choose the correct letter, A, B or C.", vi: "Chọn đáp án đúng A, B hoặc C.", es: "Elige la letra correcta, A, B o C." },
+          items: [
+            { id: "q11", kind: "choice", prompt: "What is the park mainly known for today?", options: ["A its old warehouses", "B its wildlife", "C its busy port"], answer: 1, evidence: "That's why the park is now known mainly for its wildlife." },
+            { id: "q12", kind: "choice", prompt: "What closes at six in the evening?", options: ["A the park", "B the main gate", "C the car park"], answer: 2, evidence: "The car park, however, closes at six in the evening" },
+            { id: "q13", kind: "choice", prompt: "Where are bicycles not allowed?", options: ["A on the main paths", "B on the wooden walkways", "C near the main gate"], answer: 1, evidence: "but not on the wooden walkways over the wetland" },
+            { id: "q14", kind: "choice", prompt: "What is the rule about dogs between March and July?", options: ["A They must be kept on a lead in the bird area.", "B They are not allowed in the park.", "C Owners must pay a small fee."], answer: 0, evidence: "they must be kept on a lead in the bird area between March and July" },
+            { id: "q15", kind: "choice", prompt: "What do most volunteers do?", options: ["A raise money for the park", "B plant trees and clear paths", "C guide visitors around the park"], answer: 1, evidence: "Most of the work involves planting trees and clearing paths." },
+          ],
+        },
+        {
+          instruction: { en: "What does the speaker say about each place? Choose the correct letter, A–G. You will not use every letter.", vi: "Người nói nói gì về mỗi địa điểm? Chọn chữ cái đúng A–G. Có chữ cái không được dùng.", es: "¿Qué dice la guía de cada lugar? Elige la letra correcta, A–G. No usarás todas las letras." },
+          shared: ["A You must book ahead at weekends.", "B Visitors must not speak there.", "C It is currently closed inside.", "D It has a daily free talk.", "E It offers printed trail maps.", "F It is open after sunset.", "G It sells fishing equipment."],
+          items: [
+            { id: "q16", kind: "choice", prompt: "the Boathouse", answer: 0, evidence: "you'll need to book a canoe in advance at weekends." },
+            { id: "q17", kind: "choice", prompt: "the Wetland Hide", answer: 1, evidence: "it's the only place in the park where you're asked to stay completely silent." },
+            { id: "q18", kind: "choice", prompt: "the Old Mill", answer: 2, evidence: "The building itself is closed to visitors at the moment" },
+            { id: "q19", kind: "choice", prompt: "the Discovery Centre", answer: 3, evidence: "every afternoon at three o'clock one of the rangers gives a short talk there. It's free" },
+            { id: "q20", kind: "choice", prompt: "the Orchard Café", answer: 4, evidence: "the café is the place where you can pick up a printed map of the walking trails." },
+          ],
+        },
+      ],
+    },
+    {
+      id: "s3",
+      title: "Part 3 · Planning a project on food waste",
+      lines: [
+        { speaker: "woman", text: "Hi Tom. Have you had a chance to think about our project on food waste in the university canteen?" },
+        { speaker: "man", text: "I have, Maya. At first I thought we should focus on what students throw away, but I've changed my mind. I think the bigger problem is how much food the kitchen prepares and never serves." },
+        { speaker: "woman", text: "I agree. The manager told me they cook for the maximum number of students every day, even on Fridays, when half the students go home early." },
+        { speaker: "man", text: "Right. So how are we going to measure it? I suggested a questionnaire, but I don't think students will tell us the truth." },
+        { speaker: "woman", text: "No, people always say they waste less than they really do. I think we should weigh the waste ourselves. The kitchen has agreed to let us use their scales for two weeks." },
+        { speaker: "man", text: "Two weeks is enough, I think. Our tutor said one week might be unusual, because of holidays or exams, but two gives a fairer picture." },
+        { speaker: "woman", text: "What did you think of the article Dr Hughes recommended?" },
+        { speaker: "man", text: "The one from the hotel industry? The data was interesting, but it's quite old. It's from fifteen years ago, so I'm not sure we can compare it with today." },
+        { speaker: "woman", text: "That's true. But the method they used is still useful. We could copy their way of sorting the waste into groups." },
+        { speaker: "man", text: "Good idea. And what about the presentation? Dr Hughes said it should be no more than twenty minutes." },
+        { speaker: "woman", text: "Yes, and she wants us to finish with practical recommendations, not just numbers." },
+        { speaker: "man", text: "OK. So let's divide the work. Who's going to contact the canteen manager to arrange the weighing times?" },
+        { speaker: "woman", text: "I'll do that. I've already met her, so it makes sense." },
+        { speaker: "man", text: "Then I'll design the record sheet we use every day. I'm quite good with spreadsheets." },
+        { speaker: "woman", text: "Fine. And the weighing itself, we should both do that, because it has to happen at lunch and at dinner." },
+        { speaker: "man", text: "Agreed. What about reading the background research? There are about ten articles." },
+        { speaker: "woman", text: "Can you do that? I'm doing the statistics course this term, so I'd rather analyse the results." },
+        { speaker: "man", text: "Sure, I'll take the reading, and you can analyse the data. Then we'll both write the final report together." },
+      ],
+      groups: [
+        {
+          instruction: { en: "Choose the correct letter, A, B or C.", vi: "Chọn đáp án đúng A, B hoặc C.", es: "Elige la letra correcta, A, B o C." },
+          items: [
+            { id: "q21", kind: "choice", prompt: "Tom now thinks the main problem is", options: ["A food that students throw away.", "B food that is cooked but never served.", "C food that goes bad in storage."], answer: 1, evidence: "the bigger problem is how much food the kitchen prepares and never serves." },
+            { id: "q22", kind: "choice", prompt: "Why do they decide not to use a questionnaire?", options: ["A Students may not answer honestly.", "B It would take too long.", "C The kitchen does not allow it."], answer: 0, evidence: "people always say they waste less than they really do." },
+            { id: "q23", kind: "choice", prompt: "Why will they collect data for two weeks?", options: ["A The kitchen only has the scales for two weeks.", "B One week may not be typical.", "C Their tutor wants a long project."], answer: 1, evidence: "one week might be unusual, because of holidays or exams, but two gives a fairer picture." },
+            { id: "q24", kind: "choice", prompt: "What do they think of the hotel industry article?", options: ["A Its data is too old but its method is useful.", "B It is not related to their topic.", "C Its results are more reliable than theirs."], answer: 0, evidence: "But the method they used is still useful." },
+            { id: "q25", kind: "choice", prompt: "Dr Hughes wants the presentation to end with", options: ["A a summary of the numbers.", "B questions from the audience.", "C practical recommendations."], answer: 2, evidence: "she wants us to finish with practical recommendations, not just numbers." },
+          ],
+        },
+        {
+          instruction: { en: "Who will do each task? Choose A, B or C.", vi: "Ai sẽ làm mỗi việc? Chọn A, B hoặc C.", es: "¿Quién hará cada tarea? Elige A, B o C." },
+          shared: ["A Maya", "B Tom", "C both Maya and Tom"],
+          items: [
+            { id: "q26", kind: "choice", prompt: "contact the canteen manager", answer: 0, evidence: "I'll do that. I've already met her, so it makes sense." },
+            { id: "q27", kind: "choice", prompt: "design the daily record sheet", answer: 1, evidence: "Then I'll design the record sheet we use every day." },
+            { id: "q28", kind: "choice", prompt: "weigh the waste", answer: 2, evidence: "the weighing itself, we should both do that" },
+            { id: "q29", kind: "choice", prompt: "read the background research", answer: 1, evidence: "Sure, I'll take the reading" },
+            { id: "q30", kind: "choice", prompt: "analyse the results", answer: 0, evidence: "you can analyse the data." },
+          ],
+        },
+      ],
+    },
+    {
+      id: "s4",
+      title: "Part 4 · A lecture on how animals sleep",
+      lines: [
+        { speaker: "narrator", text: "Good morning. Today's lecture is about sleep in animals, a topic that has surprised scientists many times in the last fifty years." },
+        { speaker: "narrator", text: "Let's start with a basic question: how do we know an animal is asleep? Researchers usually look for three signs. The animal stays still, it takes longer to react to sounds or touch, and it usually sleeps in a particular position. With mammals and birds we can also record brain activity, but for many small creatures, behaviour is all we have." },
+        { speaker: "narrator", text: "Using these signs, scientists have found sleep in almost every animal they have studied, including insects. Even a simple worm has periods of rest that look very much like sleep. This suggests that sleep developed very early in the history of life." },
+        { speaker: "narrator", text: "The amount of sleep varies enormously. Large plant-eating animals, such as elephants and giraffes, sleep very little, often less than four hours a day. One explanation is that they need to spend most of their time eating, because plants contain relatively little energy. Another is safety: a large animal lying down is slow to get up if a predator arrives." },
+        { speaker: "narrator", text: "Some animals have found remarkable solutions to the problem of sleeping safely. Dolphins, for example, sleep with one half of the brain at a time. While one side rests, the other side controls breathing and watches for danger. Some birds do the same thing during long flights, which means they can sleep in the air." },
+        { speaker: "narrator", text: "Why do animals sleep at all? There is still no single answer, but there are two main ideas. The first is that sleep saves energy. The second, which has much more support today, is that sleep allows the brain to clean and repair itself. Studies in mice have shown that during sleep, waste products are removed from the brain more quickly than when the animal is awake." },
+        { speaker: "narrator", text: "Sleep also seems to be important for memory. In one well-known experiment, rats that ran through a maze showed the same pattern of brain activity again while they slept, as if they were practising the route." },
+        { speaker: "narrator", text: "Finally, what happens when animals don't get enough sleep? In laboratory studies, fruit flies that were kept awake made more mistakes in simple learning tasks. And in the wild, light pollution from cities is now affecting the sleep of many birds, which may start singing in the middle of the night." },
+        { speaker: "narrator", text: "Next week, we'll look more closely at sleep in human babies." },
+      ],
+      groups: [
+        {
+          instruction: { en: "Complete the notes. Write ONE WORD ONLY for each answer.", vi: "Hoàn thành ghi chú. Chỉ viết MỘT TỪ cho mỗi câu trả lời.", es: "Completa las notas. Escribe SOLO UNA PALABRA en cada respuesta." },
+          items: [
+            { id: "q31", kind: "gap", prompt: "Signs of sleep: the animal is still, reacts slowly and sleeps in a particular ____", accepted: ["position"], limit: oneWord, evidence: "it usually sleeps in a particular position." },
+            { id: "q32", kind: "gap", prompt: "For many small creatures, scientists can only study ____", accepted: ["behaviour", "behavior"], limit: oneWord, evidence: "but for many small creatures, behaviour is all we have." },
+            { id: "q33", kind: "gap", prompt: "Sleep has been found in animals as simple as a ____", accepted: ["worm"], limit: oneWord, evidence: "Even a simple worm has periods of rest that look very much like sleep." },
+            { id: "q34", kind: "gap", prompt: "Large plant-eaters sleep little because they spend most of their time ____", accepted: ["eating"], limit: oneWord, evidence: "they need to spend most of their time eating" },
+            { id: "q35", kind: "gap", prompt: "Plants contain relatively little ____", accepted: ["energy"], limit: oneWord, evidence: "because plants contain relatively little energy." },
+            { id: "q36", kind: "gap", prompt: "While half of a dolphin's brain sleeps, the other half controls ____", accepted: ["breathing"], limit: oneWord, evidence: "the other side controls breathing and watches for danger." },
+            { id: "q37", kind: "gap", prompt: "Some birds can sleep during long ____", accepted: ["flights"], limit: oneWord, evidence: "Some birds do the same thing during long flights" },
+            { id: "q38", kind: "gap", prompt: "Main theory today: sleep lets the brain clean and ____ itself", accepted: ["repair"], limit: oneWord, evidence: "sleep allows the brain to clean and repair itself." },
+            { id: "q39", kind: "gap", prompt: "Rats repeated the brain activity of running through a ____", accepted: ["maze"], limit: oneWord, evidence: "rats that ran through a maze showed the same pattern of brain activity again while they slept" },
+            { id: "q40", kind: "gap", prompt: "Light ____ from cities affects the sleep of many birds", accepted: ["pollution"], limit: oneWord, evidence: "light pollution from cities is now affecting the sleep of many birds" },
+          ],
+        },
+      ],
+    },
+  ],
+};

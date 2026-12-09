@@ -145,7 +145,8 @@ for (const theme of ["light", "dark"]) test.describe(`phone 375x667 ${theme}`, (
   test("TOEIC part 3 steps stay in place with the script player at hand", async ({ page }) => {
     const set = toeicListeningSets.find(item => item.part === 3)!;
     await page.goto("/guest/listening");
-    await page.getByRole("radio", { name: listeningToeicCopy.vi.toeic }).check({ force: true });
+    // The click can land before the page has hydrated; retry until the collection really switched.
+    await expect(async () => { await page.getByRole("radio", { name: listeningToeicCopy.vi.toeic }).check({ force: true }); }).toPass();
     await page.getByRole("button", { name: `Bắt đầu nghe: ${set.title}` }).click();
     await expect(page.getByRole("region", { name: listeningToeicCopy.vi.playScript })).toBeVisible();
     await expectPhoneStep(page, "fieldset[tabindex]");

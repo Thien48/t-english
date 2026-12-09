@@ -86,6 +86,14 @@ async function existingExamples(ids) {
 }
 const examplesByList = { general: await existingExamples(['a1', 'a2', 'b1', 'b2', 'c1', 'c2']), tsl: await existingExamples(['toeic']) };
 
+// VOCAB-015: a word's main part of speech, from the first column pair of entries/<level>.txt (`word|*pos|...`).
+async function mainPartsOfSpeech(id) {
+  try {
+    const text = await readFile(new URL(`entries/${id}.txt`, root), 'utf8');
+    return new Map(text.split(/\r?\n/).filter(line => /^[^#|]+\|\*/.test(line)).map(line => { const [word, pos] = line.split('|'); return [word, pos.slice(1)]; }));
+  } catch { return new Map(); }
+}
+
 const sources = {};
 for (const list of ['ngsl', 'nawl', 'tsl']) sources[list] = parseCsv(await readFile(new URL(`source/${list}.csv`, root), 'utf8')).map(entry => ({ ...entry, list }));
 const cefrTable = new Map((await readFile(new URL('source/cefr-levels.tsv', root), 'utf8')).split(/\r?\n/)
@@ -122,6 +130,7 @@ for (const level of levels) {
   if (noIpa.length) problems.push(`${level.id}: ${noIpa.length} words without IPA: ${noIpa.join(' ')}`);
 
   const examples = examplesByList[level.list];
+  const partOfSpeech = await mainPartsOfSpeech(level.id);
   const data = {
     id: level.id, cefr: level.cefr, list: level.list,
     topics: topics.map(topic => {
@@ -130,7 +139,7 @@ for (const level of levels) {
         id: topic.id, titleVi: topic.titleVi, titleEn: topic.titleEn,
         sets: chunk(words).map((part, number) => ({
           id: `${level.id}-${topic.id}-${number + 1}`,
-          words: part.map(({ word, vi, entry }) => ({ word, ...ipaOf(word), vi, definition: entry.definition, rank: entry.rank,
+          words: part.map(({ word, vi, entry }) => ({ word, ...ipaOf(word), ...(partOfSpeech.has(word) ? { pos: partOfSpeech.get(word) } : {}), vi, definition: entry.definition, rank: entry.rank,
             ...(entry.cefr ? { cefr: entry.cefr } : {}), ...(entry.cefrBand ? { cefrBand: true } : {}), ...(examples.has(word) ? { example: examples.get(word) } : {}) })),
         })),
       };

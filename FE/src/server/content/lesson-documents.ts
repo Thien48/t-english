@@ -7,6 +7,8 @@ import { ieltsReadingLessons } from "@/features/reading/ielts-lessons";
 import { listeningLessons } from "@/features/listening/catalog";
 import { toeicListeningSets } from "@/features/listening/toeic-listening";
 import { isExamSet, starterListeningSets } from "@/features/listening/exam-starter-sets";
+import { graphicToeicSets } from "@/features/listening/toeic-graphic-sets";
+import { ieltsListeningSets } from "@/features/listening/ielts-listening-sets";
 import { examReadingFormat, examReadingSets, questionCount } from "@/features/reading/exam-reading-sets";
 import { gapFillExercises } from "@/features/listening/gap-fill";
 import { dictationSentences } from "@/features/listening/dictation";
@@ -15,6 +17,7 @@ import { speakingTopics } from "@/features/speaking/catalog";
 import { speakingTasks } from "@/features/speaking/exam-speaking-tasks";
 import { stepCount } from "@/features/speaking/exam-speaking";
 import { writingLessons } from "@/features/writing/lessons";
+import { examWritingTasks } from "@/features/writing/exam-writing-tasks";
 import { authoredWord, splitSentences } from "@/features/reading/word-entries";
 import { sentenceTranslations } from "@/features/reading/sentence-translations";
 import { exampleTranslations } from "@/features/reading/example-translations";
@@ -101,6 +104,20 @@ export function collectLessonDocuments(): LessonDocument[] {
       body: { set }, resumeSchema: { schemaVersion: 1, stepKeys: ["listen", "questions"], itemCount: set.kind === "form" ? set.fields.length : set.items.length },
     });
   }
+  // LISTENING-010: B1–B2 TOEIC Part 3/4 sets with a graphic, and IELTS Sections 2–4 style sets.
+  for (const set of graphicToeicSets) {
+    documents.push({
+      key: `listening:${set.id}`, section: "listening", cefr: set.level, format: `toeic-part${set.part}`, bodySchemaVersion: 1,
+      body: { set }, resumeSchema: { schemaVersion: 1, stepKeys: ["listen", "questions"], itemCount: set.questions.length },
+    });
+  }
+  for (const set of ieltsListeningSets) {
+    documents.push({
+      key: `listening:${set.id}`, section: "listening", cefr: set.level, bodySchemaVersion: 1,
+      format: set.kind === "match" ? "ielts-listening-match" : set.kind === "multi" ? "ielts-listening-multi" : "ielts-listening-notes",
+      body: { set }, resumeSchema: { schemaVersion: 1, stepKeys: ["listen", "questions"], itemCount: set.kind === "completion" ? set.fields.length : set.items.length },
+    });
+  }
   for (const topic of speakingTopics) {
     documents.push({
       key: `speaking:${topic.id}`, section: "speaking", cefr: topic.level, format: "topic", bodySchemaVersion: 1,
@@ -118,6 +135,13 @@ export function collectLessonDocuments(): LessonDocument[] {
     documents.push({
       key: `writing:${lesson.id}`, section: "writing", cefr: lesson.level, format: "practice", bodySchemaVersion: 1,
       body: { lesson }, resumeSchema: { schemaVersion: 1, stepKeys: ["tasks"], itemCount: lesson.tasks.length },
+    });
+  }
+  // WRITING-003: exam-format writing tasks. Drafts never reach the server; only the task content is stored.
+  for (const task of examWritingTasks) {
+    documents.push({
+      key: `writing:${task.id}`, section: "writing", cefr: task.level, format: "exam-writing", bodySchemaVersion: 1,
+      body: { task }, resumeSchema: { schemaVersion: 1, stepKeys: task.kind === "picture" ? ["pictures"] : ["plan", "write", "check"], itemCount: task.kind === "picture" ? task.items.length : 1 },
     });
   }
   // Catalog arrays are frozen in some modules; a JSON round trip gives plain, detached data with no undefined fields.

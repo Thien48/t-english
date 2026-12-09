@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-08",
   "features": [
     {
       "id": "UI-006",
@@ -8534,7 +8534,7 @@
       "name": "Phase 1 four-skill learning path (units 1-20)",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md, refined 2026-11-18 by the user-requested English path plan. Mode: STANDARD. Fill the course section with Phase 1 stages 1A (units 1-8, A0 to A1) and 1B (units 9-20, A1 to A2): weekly units covering listening, speaking, reading and writing plus grammar, vocabulary and pronunciation. Stage 1C is COURSE-003. Plan: harness/english-path-plan.md.",
       "priority": "P2",
-      "status": "pending",
+      "status": "blocked",
       "dependencies": [
         "ONBOARD-001",
         "WRITING-001",
@@ -8599,8 +8599,21 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": null,
+      "verification_evidence": [
+        {
+          "requirement_id": "COURSE-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-06T07:23:58Z",
+          "revision": "083f50be46a4a57b4eb3cdf9f737606f7dec665f",
+          "working_tree": "dirty",
+          "diff_fingerprint": "98a38344d6e78b4a162a22bb1b8fbc7168fa947f481f3b10b8ca6bb7950df5be",
+          "cwd": "FE",
+          "scope": "19 files (course units data, progress logic and store, course screen and styles, i18n, navigation and routes, GET lesson-activities handler and its server test, unit and e2e tests, e2e fixture, hidden-section specs, API contract); sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test (from D:, full run); npm.cmd run build; npx.cmd --no-install playwright test (full suite, desktop/tablet/mobile) then section-unavailable, locale-visual-review and course-path after fixes; COURSE001_RUN=2026-12-06 for captures. NOT run: node harness/verify.mjs --server-integration (needs an approved test-DB plan)",
+          "summary": "PASS for the FE: lint, typecheck and build clean. Unit: full run 786 tests with 2 navigation tests failing because they asserted the course was hidden; both updated for AC3 and re-run (20 passed with course-path). course-path unit tests: 20 units in order, 1A units 1-8 and 1B 9-20, checkpoints at 4/8/12/16/20, every unit has words, pronunciation, grammar and one lesson per skill (4 h 25 min to 5 h 15 min), every skill lesson exists as a published document with the same title and a level within its stage, 20 different grammar points, repeats marked review; progress from browser marks, server credits, word-set practice and manual ticks; current unit and Continue; start from the level check (A1 -> unit 9); guests send nothing and store nothing. E2E full suite: 1268 passed, 10 failed (section-unavailable and locale-visual-review expected /home/course to be hidden); fixed and re-run (29 passed incl. course-path on 3 viewports with axe light/dark, current unit and Continue in view at 375x667 with stages collapsed, server credits shown, keyboard tick, guest without writes, navigation link). After the word-set label change: course-path e2e 19 passed, unit 20 passed. New endpoint GET /api/v1/me/lesson-activities (owner's distinct keys, no-store, no query) with a server test that has NOT been run: it needs the PostgreSQL runner under an approved plan. No migration, no database change. Captures docs/reviews/evidence/COURSE-001/2026-12-06 (30 files). Started before ONBOARD-001, WRITING-001 and LISTENING-008 were reviewed, on the user's instruction."
+        }
+      ],
+      "blocked_reason": "V1 FE checks pass; the server test for the new GET /api/v1/me/lesson-activities still needs an approved --server-integration run. V2 (user review of docs/reviews/evidence/COURSE-001/2026-12-06) and V3 (unit composition approval: harness/content-audit/course-001-units.md) are open; dependencies ONBOARD-001, WRITING-001 and LISTENING-008 still wait for their own review.",
       "existing_implementation": [
         {
           "path": "FE/src/features/home/navigation.ts",
@@ -10879,7 +10892,7 @@
       "name": "Exam-format writing tasks with planner and checklist",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Guided short messages, TOEIC Writing questions 1-8 (picture sentences, email responses, opinion essay) and IELTS Task 1 (General Training letter, Academic chart/process) and Task 2 essays with a planner, live word count, optional timer, rule-based checks and a checklist from public descriptors. Drafts stay local; AI feedback remains in blocked WRITING-002. Plan: harness/english-path-plan.md.",
       "priority": "P1",
-      "status": "pending",
+      "status": "blocked",
       "dependencies": [
         "WRITING-001",
         "COURSE-002",
@@ -10937,8 +10950,21 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": null,
+      "verification_evidence": [
+        {
+          "requirement_id": "WRITING-003-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-06T06:30:23Z",
+          "revision": "083f50be46a4a57b4eb3cdf9f737606f7dec665f",
+          "working_tree": "dirty",
+          "diff_fingerprint": "f5a0448dafb777f0edf9f0a2296d3698d7299d0c8a9ae5e024a98a6c85afe22d",
+          "cwd": "FE",
+          "scope": "16 files (exam writing logic/tasks/session, writing page collection, i18n, lesson-content and read-api body lookup, document schema, lesson documents, activity keys, unit and e2e tests); sorted path/NUL/bytes/NUL SHA-256. Note: the overlapping LISTENING-010 changes to document-schemas.ts, lesson-documents.ts and lesson-activity-keys.json are in the same uncommitted tree",
+          "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test (from D:, full run); node scripts/import-lessons.mjs --check; npm.cmd run build; npx.cmd --no-install playwright test writing-exam, writing, lesson-content-api, scroll-economy (desktop, tablet, mobile); WRITING003_RUN=2026-12-06 for captures",
+          "summary": "PASS: lint, typecheck and build clean; 776/776 unit tests (114 files) incl. exam-writing (validator with no issues on 24 tasks: 8 Phase 1 A2, 16 Phase 2 B1-B2; TOEIC Q1-5 picture sets, Q6-7 emails, Q8 essays, IELTS GT letters, Academic bar/table/process, Task 2 essays; official minimums IELTS 150/250 and TOEIC Q8 300; picture check accepts inflected forms and phrases, needs one sentence, flags a/an, agreement, base verb after be, a + plural, capitals, final stop, lower-case i; word count, paragraphs, linking, contractions, repetition) and exam-writing-session (collection and level filter, picture feedback and models after an attempt, planner, live count, draft checks, checklist, model locked until about 20 words or on request, delete control, no fetch and no browser storage, optional timer that never locks the answer); import-lessons --check 240 documents valid (216 + 24). E2E 125 passed with 10 intended skips across desktop, tablet and mobile (axe light and dark, no horizontal scroll, keyboard checklist, guest and signed-in with no non-GET request, L text on a phone). After the run the bar chart ticks/legend and three checklist lines were fixed; re-checked with lint, typecheck, the affected unit files (34 passed), import check, writing-exam e2e on all projects (25 passed) and the full unit suite (776 passed). Captures: docs/reviews/evidence/WRITING-003/2026-12-06 (54 files, not committed). No database changed; lesson documents not imported. Started before WRITING-001 V2 on the user's instruction."
+        }
+      ],
+      "blocked_reason": "V1 passes. V2 (user review of docs/reviews/evidence/WRITING-003/2026-12-06) and V3 (user or named reviewer: harness/content-audit/writing-003-review.md, 24 tasks) are open; dependency WRITING-001 still waits for its own V2. Set back to in_progress to finish after review, then mark W04-W08 available in course/item-types.ts.",
       "existing_implementation": [
         {
           "path": "estudyme-research/skills.json",
@@ -11054,7 +11080,7 @@
       "name": "Phase 1 exam bridge to TOEIC 450 / IELTS 4.0-4.5",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Stage 1C units 21-28: the learner picks a TOEIC or IELTS (Academic or General Training) focus, each unit adds exam-format lessons for all four skills, and unit 28 runs the Phase 1 mock and recommends a Phase 2 track. Plan: harness/english-path-plan.md.",
       "priority": "P1",
-      "status": "pending",
+      "status": "blocked",
       "dependencies": [
         "COURSE-001",
         "TEST-001",
@@ -11108,8 +11134,21 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": null,
+      "verification_evidence": [
+        {
+          "requirement_id": "COURSE-003-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-06T07:54:33Z",
+          "revision": "083f50be46a4a57b4eb3cdf9f737606f7dec665f",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a88b2ee2b18e359c94240f6ad7b77cf82befff690a340ba21f3dd24749fa9dae",
+          "cwd": "FE",
+          "scope": "10 files (stage 1C unit data by focus, progress and store with focus, course screen focus picker and unit 28 recommendation, copy EN/VI/ES/JA, in-memory mock result, tests page ?mock deep link and result hand-off, unit and e2e tests). The COURSE-001 files are in the same uncommitted tree; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test (from D:, full run); npm.cmd run build; npx.cmd --no-install playwright test course-path, tests (desktop, tablet, mobile); COURSE003_RUN=2026-12-06 for captures",
+          "summary": "PASS: lint, typecheck and build clean; 794/794 unit tests (116 files) incl. course-bridge (units 21-28 for TOEIC and IELTS, four skills each, units 21-27 with listening/reading/grammar and unit 28 with the focus mock, every lesson a published document with the plan's 1C format per focus and level A2-B1, checkpoint at 24, units 1-20 and 1C words/grammar shared; switching focus keeps marks; unit 28 shows the track with the CEFR explanation, the mock result of the same focus only, and a no-promise line; tests page opens the mock tab from ?mock=ielts; guests keep the focus in memory). E2E course-path and tests: 28 passed across desktop, tablet and mobile with axe in light and dark (focus switch keeps marks, unit 28 Continue opens the mock tab with the focus, guest without writes). After the self-review the mock was moved first in unit 28 (Continue opens it); course unit tests, course-path e2e (28 passed) and lint re-run. Captures docs/reviews/evidence/COURSE-003/2026-12-06 (not committed). The mock result is kept in memory for the page view only; nothing is sent. Started before COURSE-001 and WRITING-003 were reviewed, on the user's instruction."
+        }
+      ],
+      "blocked_reason": "V1 passes. V2 (user review of docs/reviews/evidence/COURSE-003/2026-12-06) and V3 (unit composition and recommendation wording: harness/content-audit/course-003-units.md) are open; dependencies COURSE-001 and WRITING-003 still wait for review.",
       "existing_implementation": []
     },
     {
@@ -11213,7 +11252,7 @@
       "name": "Phase 2 listening item types",
       "description": "User-requested 2026-11-18. Mode: STANDARD. TOEIC Part 3/4 with graphics and implied-meaning questions; IELTS Sections 2-4 with map/plan/diagram labelling, matching, multiple-answer choice and note/table/flow-chart completion at B1-B2. Plan: harness/english-path-plan.md.",
       "priority": "P2",
-      "status": "pending",
+      "status": "blocked",
       "dependencies": [
         "LISTENING-009"
       ],
@@ -11263,8 +11302,21 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": null,
+      "verification_evidence": [
+        {
+          "requirement_id": "LISTENING-010-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-06T05:16:43Z",
+          "revision": "083f50be46a4a57b4eb3cdf9f737606f7dec665f",
+          "working_tree": "dirty",
+          "diff_fingerprint": "33fba666a5b817667069a6c5766bba9b4ec5089ae0ee7b00b21140834f732b2f",
+          "cwd": "FE",
+          "scope": "19 files (listening phase 2 types/validator/plans/sets, ielts and graphic TOEIC sessions, graphics, i18n, document-schemas, lesson-documents, lesson-activity-keys.json, unit and e2e tests, scroll-economy hydration retry); sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test (from D:, full run); node scripts/import-lessons.mjs --check; npm.cmd run build; npx.cmd --no-install playwright test listening, listening-exam-starter, toeic-listening, listening-additions, listening-preview, lesson-content-api, scroll-economy, listening-phase2 (desktop, tablet, mobile; LISTENING010_RUN=2026-12-06 for captures)",
+          "summary": "PASS: lint, typecheck and build clean; 760/760 unit tests (112 files) incl. phase2-listening (12 B1-B2 TOEIC Part 3/4 sets with a table or plan, each with a graphic question and an implied-meaning question, answers spread over A-D, graphic evidence found in the graphic; 12 IELTS sets: 3 plan labelling, 3 matching, 3 multiple-answer, notes/table/flow-chart completion, sections 2-4, letters unique unless reuse, plan text version never names a place, evidence in the script, accepted answers within the word limit; validator negative cases; every plan fits its box and has a text version) and phase2-listening-session (collection and accent note, plan with text version, picker with taken letters disabled, checkbox limit and one mark per letter, three completion layouts, TOEIC graphic and question tags); import-lessons --check 216 documents valid (192 + 24). E2E 207+ passed across desktop, tablet and mobile with axe (light and dark), no horizontal page scroll, keyboard picker, guest without save requests, L text on a phone; scroll-economy 60/60 three times after making its TOEIC step retry until the collection switches (hydration race, not related to the new sets). Review captures: docs/reviews/evidence/LISTENING-010/2026-12-06 (not committed). No database changed; lesson documents not imported. After the run the accent note lost its side border (design hook); re-checked with lint and listening-phase2 on mobile (17 passed), not the full suite."
+        }
+      ],
+      "blocked_reason": "V1 passes. V2 (user review of the captures and the new screens) and V3 (user or named reviewer: harness/content-audit/listening-010-review.md, 24 sets) are open. Set back to in_progress to finish after review.",
       "existing_implementation": []
     },
     {
@@ -11518,11 +11570,85 @@
       ]
     },
     {
+      "id": "TEST-002",
+      "name": "IELTS full-length Listening and Reading practice tests",
+      "description": "Split from COURSE-005-AC2 by the user on 2026-12-06. Mode: STANDARD. Original full-format IELTS practice tests: Listening 40 items in 4 parts (one form) and Reading 40 items in 3 sections with 60 minutes per variant (Academic and General Training), run by the TEST-001 timer, with correct counts and a readiness label. No band unless an official raw-score table for full-length tests is cited and the form matches it. Plan: harness/english-path-plan.md (stage 2I-c).",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [
+        "TEST-001",
+        "LISTENING-010",
+        "READING-005"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "TEST-002-AC1",
+          "description": "One Listening form with 40 items over 4 parts (Sections 1–4 types) and one Reading form per variant with 40 items over 3 sections, all original, validated (unique ids, answer keys, evidence in the script or passage, word limits)."
+        },
+        {
+          "id": "TEST-002-AC2",
+          "description": "The forms run in TEST-001 exam and practice modes with the official timing (Reading 60 minutes) and show correct counts per part and a readiness label; no band is shown unless an official raw-score table is cited and the form matches it."
+        },
+        {
+          "id": "TEST-002-AC3",
+          "description": "The COURSE-005 test-stage units (65–72) link the full forms instead of the short form; localized, accessible and guest-capable without persistence."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "TEST-002-V1",
+          "description": "Validator and unit tests for every item, timing and scoring tests, e2e journeys per variant, plus Focused unit tests while editing, then affected FE lint, typecheck, unit tests, production build and browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "TEST-002-AC1",
+            "TEST-002-AC2",
+            "TEST-002-AC3"
+          ]
+        },
+        {
+          "id": "TEST-002-V2",
+          "description": "Review 375/768/1440px light/dark screenshots at S/M/L text sizes, keyboard/focus, reduced motion and EN/VI/ES/JA copy per tenglish-ui-rules.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "TEST-002-AC2",
+            "TEST-002-AC3"
+          ]
+        },
+        {
+          "id": "TEST-002-V3",
+          "description": "Item-by-item content review by the user or a named qualified reviewer: answer keys, evidence, CEFR level (B1–B2) and conformance with the public IELTS format; record reviewer, item count and issues found.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "TEST-002-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "TEST-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-06T15:49:07Z",
+          "revision": "083f50be46a4a57b4eb3cdf9f737606f7dec665f",
+          "working_tree": "dirty",
+          "diff_fingerprint": "babbc40eb778acebffe4487665af25878cb99ffb2a1aa0f80f582408569ed696",
+          "cwd": "FE",
+          "scope": "13 files (full-ielts types/converter, Listening form, Reading forms per variant, test-logic part ids and audioKey, tests-practice full tab, tests and course-path i18n, course-path link with variant, ielts-track-units comment, unit and e2e tests); sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test (from D:, full run); npm.cmd run build; npx.cmd --no-install playwright test tests-full-ielts, tests-checkpoints, course-path (desktop, tablet, mobile)",
+          "summary": "PASS: lint, typecheck and build clean; 814/814 unit tests incl. full-ielts (Listening 40 items in 4 parts of 10, Reading 40 items over 3 sections per variant, ids q1-q40, every evidence quoted from the script or passage, choice keys in range with unique options, gap keys within the word limit and supported by the evidence, per-part scoring, 60-minute Reading) and tests-ui (course ?full= variant opens the tab, exam-mode Reading 60:00 auto-submits, 3 section scores, readiness label, no band, no Phase 1 self-assessment; Listening 32:00, 40 questions); e2e 62 passed (48 captures 375/768/1440 light/dark, L text at 375, axe, no overflow, 44px targets, keyboard start)."
+        }
+      ],
+      "blocked_reason": "V1 passes. V2 (user review of docs/reviews/evidence/TEST-002/2026-12-06 and Tests → \"Đề IELTS đầy đủ\") and V3 (user or named reviewer: harness/content-audit/test-002-review.md, 120 items) are open; dependency LISTENING-010 still waits for its own review. Set back to in_progress to finish after review.",
+      "existing_implementation": []
+    },
+    {
       "id": "COURSE-005",
       "name": "Phase 2 IELTS 6.5 track",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Units 29-72 from B1 to upper B2 with an Academic or General Training variant: 2I-a B1 consolidation (29-48), 2I-b B2 (49-64) and 2I-c full tests with descriptor-based self-review (65-72). Plan: harness/english-path-plan.md.",
       "priority": "P2",
-      "status": "pending",
+      "status": "blocked",
       "dependencies": [
         "COURSE-003",
         "GRAMMAR-002",
@@ -11530,7 +11656,8 @@
         "READING-005",
         "VOCAB-010",
         "SPEAKING-003",
-        "WRITING-003"
+        "WRITING-003",
+        "TEST-002"
       ],
       "acceptance_criteria": [
         {
@@ -11586,8 +11713,21 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": null,
+      "verification_evidence": [
+        {
+          "requirement_id": "COURSE-005-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-06T08:10:01Z",
+          "revision": "083f50be46a4a57b4eb3cdf9f737606f7dec665f",
+          "working_tree": "dirty",
+          "diff_fingerprint": "294fc14bb588c64d8b55ad4b8b1cfc03f5b6f6275a248c59aea8c03fcbca3318",
+          "cwd": "FE",
+          "scope": "10 files (IELTS track units 29-72 and variants, descriptor paraphrases, course data and store, course screen with variant picker and self-review, copy EN/VI/ES/JA, unit and e2e tests); COURSE-001/003 files are in the same uncommitted tree; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test (from D:, full run); npm.cmd run build; npx.cmd --no-install playwright test course-path, tests (desktop, tablet, mobile); COURSE005_RUN=2026-12-06 for captures",
+          "summary": "PARTIAL SCOPE (AC1, AC3, AC4; AC2 split into TEST-002 by the user). PASS: lint, typecheck and build clean; 802/802 unit tests (117 files) incl. course-ielts-track (units 29-72 only for the IELTS focus, stages 2I-a/b/c, every unit with speaking and writing, 2I-a/b with B1/B2 grammar, IELTS listening, variant reading and word sets, 2I-c with the timed practice and self-review; every lesson a published document with the right IELTS type; Task 1 matches the variant; switching variant changes only reading and Task 1 and keeps the other marks; descriptors for 4+4 criteria, bands 5-7, EN/VI/ES, linked; screen: variant switch keeps the grammar tick, self-review opens and states that no band is given, unit 28 points IELTS learners to unit 29). E2E course-path and tests 34 passed on 3 viewports with axe light/dark (variant switch, self-review via its in-page link, timed practice link). Fixed during the run: Next Link does not fire hashchange, so in-page links are plain anchors. Captures docs/reviews/evidence/COURSE-005/2026-12-06 (not committed)."
+        }
+      ],
+      "blocked_reason": "Part 1 (AC1, AC3, AC4) has V1 passing. AC2 waits for TEST-002 (full-length tests, split out on the user's decision). V2 (docs/reviews/evidence/COURSE-005/2026-12-06) and V3 (harness/content-audit/course-005-review.md: unit composition, descriptor paraphrases, band-claim rule) are open; dependencies COURSE-003, LISTENING-010 and WRITING-003 still wait for review.",
       "existing_implementation": [
         {
           "path": "estudyme-research/roadmaps.json",
@@ -13557,6 +13697,82 @@
       ],
       "blocked_reason": null,
       "existing_implementation": []
+    },
+    {
+      "id": "VOCAB-015",
+      "name": "Word-set rows by part of speech with an extended entry (A1 pilot)",
+      "description": "User-requested 2026-12-08 (example: desert as noun/verb/adjective). Each word-set row shows one Vietnamese meaning and one definition with no part of speech, and some rows mix parts of speech (present: vi 'hien tai' vs definition 'gift'; light: 'anh sang' vs 'not heavy'; record: 'ghi lai' vs a record-time adjective). Mode: STANDARD (static content + presentation; no API, schema or auth). User choices: full entry (per part of speech: Vietnamese meanings, learner definition, example, synonyms, antonyms, word family, collocations), source first Wiktionary (kaikki.org), then, after its relations proved unusable, entries written for this project (user decision 2026-12-08), A1 (827 words) as a pilot before A2-C2 and TOEIC.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-015-AC1",
+          "description": "Every A1 row's Vietnamese meaning, definition and example share one part of speech, and the row shows that part of speech; mismatches found are fixed and listed in a review file with word, old values and reason."
+        },
+        {
+          "id": "VOCAB-015-AC2",
+          "description": "Every A1 word has an extended entry grouped by the parts of speech an A1-C1 learner needs (noun, verb, adjective, adverb, ...): 1-3 Vietnamese meanings, a short English definition, one example with Vietnamese translation, up to 5 level-appropriate synonyms, antonyms when they exist, word family and common collocations; rare, archaic, slang and proper-noun senses are left out."
+        },
+        {
+          "id": "VOCAB-015-AC3",
+          "description": "Entries are generated by a reproducible, validated script (build-word-entries.mjs --check) from files written for this project: meanings, definitions, examples, synonyms, opposites, phrases and word family are marked as AI-written and awaiting review in the UI, LICENSE.md and the word-lists README. Wiktionary was tried as the relation source and rejected by the user on 2026-12-08 (relations not tied to the taught sense, non-learner phrases); it is a reference only. Unit sets take the meaning of their own part of speech from the entry."
+        },
+        {
+          "id": "VOCAB-015-AC4",
+          "description": "The expanded word row shows the entry per part of speech in all locales, at 375px through desktop and at text size L, with keyboard access, light/dark contrast and axe clean; the level chunk stays lazily loaded and existing word-set practice, learned state and TOEIC path behaviour are unchanged."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-015-V1",
+          "description": "Data check script (shape, part-of-speech consistency, sources and marks), word-sets unit tests, word-set browser specs on desktop and mobile, lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-015-AC1",
+            "VOCAB-015-AC2",
+            "VOCAB-015-AC3",
+            "VOCAB-015-AC4"
+          ]
+        },
+        {
+          "id": "VOCAB-015-V2",
+          "description": "User review of the A1 mismatch fixes, a sample of extended entries and the expanded-row screens before A2-C2 and TOEIC are extended.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "VOCAB-015-AC1",
+            "VOCAB-015-AC2",
+            "VOCAB-015-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "VOCAB-015-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-08T20:30:00+07:00",
+          "revision": "083f50be46a4a57b4eb3cdf9f737606f7dec665f",
+          "working_tree": "dirty",
+          "diff_fingerprint": "f85809d7f6ce66e49ecff3ba4146f19391e9c641347f3f7ba7652867527fb676",
+          "cwd": ".",
+          "scope": "FE/scripts/build-unit-word-sets.mjs, FE/scripts/build-word-entries.mjs, FE/scripts/build-word-sets.mjs, FE/scripts/word-lists/README.md, FE/scripts/word-lists/entries/a1-relations.txt, FE/scripts/word-lists/entries/a1.txt, FE/scripts/word-lists/entries/pos-fixes.txt, FE/scripts/word-lists/example-replacements.txt, FE/scripts/word-lists/source/ngsl.csv, FE/scripts/word-lists/topics/a1.txt, FE/scripts/word-lists/unit-sets-1.txt, FE/scripts/word-lists/unit-sets-2.txt, FE/scripts/word-lists/unit-sets-5.txt, FE/src/features/word-sets/data-types.ts, FE/src/features/word-sets/data/LICENSE.md, FE/src/features/word-sets/data/a1.json, FE/src/features/word-sets/data/entries/a1.json, FE/src/features/word-sets/data/tracks.json, FE/src/features/word-sets/data/units.json, FE/src/features/word-sets/word-entry.tsx, FE/src/features/word-sets/word-set-detail.module.css, FE/src/features/word-sets/word-set-detail.tsx, FE/src/i18n/word-sets.ts, FE/tests/e2e/vocab-015-word-entries.spec.ts, FE/tests/unit/word-entries.test.tsx, harness/content-audit/vocab-015-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "cd FE; node scripts/build-word-entries.mjs a1 --check; node scripts/build-word-sets.mjs --check; node scripts/apply-word-example-replacements.mjs --check; node scripts/build-unit-word-sets.mjs --check; node scripts/build-track-word-sets.mjs --check; npm.cmd test; npm.cmd run lint; npm.cmd run typecheck; npx.cmd --no-install playwright test tests/e2e/vocab-015-word-entries.spec.ts tests/e2e/word-sets.spec.ts tests/e2e/ui-014-word-set-review.spec.ts tests/e2e/unit-words.spec.ts tests/e2e/vocab-012-word-set-learned.spec.ts tests/e2e/toeic-path.spec.ts --project=desktop; npx.cmd --no-install playwright test tests/e2e/word-sets.spec.ts tests/e2e/ui-014-word-set-review.spec.ts tests/e2e/unit-words.spec.ts --project=mobile",
+          "summary": "PASS. Data checks: entries up to date (827 words, 1,045 senses, 0 pending source fixes); word sets, example replacements, unit and track sets up to date. Unit: 119 files / 817 tests passed (incl. tests/unit/word-entries.test.tsx: every A1 row has pos and an entry whose main group matches it; present/light/place fixes). Lint and typecheck clean. E2E desktop 29 passed, 1 skipped (pre-existing skip), incl. VOCAB-015 capture at 375/768/1280, light/dark, text size M/L: no overflow, axe wcag2a/aa clean, controls >= 44px, keyboard toggle keeps focus; mobile 6 passed (14 desktop-only skipped). Screens in docs/reviews/evidence/VOCAB-015/2026-12-08 (24 PNG). Review list harness/content-audit/vocab-015-review.md: 79 row fixes, 26 example replacements (22 rewrite VOCAB-014-approved lines), 55 unit-set meanings now follow the unit part of speech."
+        }
+      ],
+      "blocked_reason": "Waiting for VOCAB-015-V2: the user reviews harness/content-audit/vocab-015-review.md (79 row fixes, 26 example replacements of which 22 rewrite VOCAB-014-approved sentences, 55 unit-set meaning changes, sample entries) and the screens in docs/reviews/evidence/VOCAB-015/2026-12-08. A2-C2 and TOEIC are extended only after approval.",
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/word-sets/data-types.ts",
+          "observation": "SetWord holds one vi, one definition and one example with no part of speech."
+        },
+        {
+          "path": "FE/src/features/word-sets/word-set-detail.tsx",
+          "observation": "Expanded row shows the single meaning, definition and example; no synonyms, word family or collocations."
+        }
+      ]
     }
   ]
 }

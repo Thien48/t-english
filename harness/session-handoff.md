@@ -1,5 +1,43 @@
 # Session handoff
 
+## 2026-12-08 — VOCAB-015 blocked on V2 (user review); nothing committed
+
+- VOCAB-015 (A1 word rows by part of speech + extended entry) has V1 passing. V2: the user reviews `harness/content-audit/vocab-015-review.md` (79 row fixes, 26 example replacements — 22 rewrite VOCAB-014-approved sentences — 55 unit-set meaning changes, samples) and the screens `docs/reviews/evidence/VOCAB-015/2026-12-08` (Từ vựng → A1 → open a word).
+- After approval: complete VOCAB-015, then extend A2–C2 and TOEIC the same way (`entries/<level>.txt` + `<level>-relations.txt`, add the level to `entryLoaders` in data-types.ts). Rebuild order is in `FE/scripts/word-lists/README.md`.
+- Earlier reviews still waiting are listed in the 2026-12-06 entries below. HEAD 083f50b, tree dirty, nothing committed.
+
+## 2026-12-06 — TEST-002 blocked on review; nothing committed
+
+- TEST-002 (full-length IELTS Listening 40 + Reading 40 for Academic and General Training, original content) has V1 passing. Tests → "Đề IELTS đầy đủ"; course units 65–72 link to `tests?full=<variant>`. No band is shown.
+- Open: V2 captures `docs/reviews/evidence/TEST-002/2026-12-06` (48 PNG); V3 item review `harness/content-audit/test-002-review.md` (120 items, keys and evidence). It also needs LISTENING-010 completed before it can be completed.
+- Only COURSE-004 is left pending (TOEIC 650 track, needs a scope decision vs COURSE-006). HEAD 083f50b, tree dirty, nothing committed.
+## 2026-12-06 — COURSE-005 part 1 blocked on review; TEST-002 added; nothing committed
+
+- COURSE-005 part 1 (IELTS 6.5 track, units 29–72, variant, descriptor self-review) has V1 passing. Open: V2 `docs/reviews/evidence/COURSE-005/2026-12-06`; V3 `harness/content-audit/course-005-review.md`; AC2 waits for the new TEST-002 (full-length IELTS Listening 40 + Reading 40 per variant, original content).
+- Only pending features left: TEST-002 (content creation, startable: TEST-001, LISTENING-010, READING-005 — LISTENING-010 still blocked on review) and COURSE-004 (TOEIC 650 track; overlaps the existing TOEIC path COURSE-006, needs a scope decision).
+- Reviews waiting: ONBOARD-001, WRITING-001, LISTENING-008, LISTENING-010, WRITING-003, COURSE-001 (+ approved server test run), COURSE-003, COURSE-005. HEAD 083f50b, tree dirty, nothing committed or imported.
+## 2026-12-06 — COURSE-003 blocked on review; chain waits on user reviews; nothing committed
+
+- COURSE-003 (stage 1C, units 21–28, TOEIC/IELTS focus, unit 28 mock and recommendation) has V1 passing. Open: V2 captures `docs/reviews/evidence/COURSE-003/2026-12-06`; V3 `harness/content-audit/course-003-units.md` (unit composition and recommendation wording).
+- Remaining pending features COURSE-004/005 need COURSE-003, LISTENING-010 and WRITING-003 completed. Reviews waiting: ONBOARD-001, WRITING-001, LISTENING-008, LISTENING-010, WRITING-003, COURSE-001 (plus its server test run), COURSE-003.
+- HEAD 083f50b, working tree dirty, nothing committed, nothing imported.
+## 2026-12-06 — COURSE-001, WRITING-003 and LISTENING-010 blocked on user review; nothing committed
+
+- COURSE-001 (general course path, units 1–20) has FE V1 passing. Open: V2 captures `docs/reviews/evidence/COURSE-001/2026-12-06`; V3 unit composition `harness/content-audit/course-001-units.md`; and an approved `node harness/verify.mjs --server-integration --allow-test-migrations` run for the new GET `/api/v1/me/lesson-activities` test (not run yet).
+- Its dependencies ONBOARD-001, WRITING-001 and LISTENING-008 still wait for their own V2. WRITING-003 and LISTENING-010 wait for V2/V3 (see below). Every remaining pending feature (COURSE-003/004/005) depends on these reviews.
+- Navigation now shows "Khóa học". HEAD 083f50b, working tree dirty, nothing committed, nothing imported.
+## 2026-12-06 — WRITING-003 and LISTENING-010 blocked on user review; nothing committed
+
+- WRITING-003 (exam writing tasks) has V1 passing. V2: the user looks at `docs/reviews/evidence/WRITING-003/2026-12-06` and the screens (Writing → "Đề thi"). V3: the user or a named reviewer checks `harness/content-audit/writing-003-review.md` (24 tasks, model answers, checklist wording). Its dependency WRITING-001 still waits for its own V2 (started early on the user's instruction).
+- After review: complete WRITING-003 and flip W04–W08 in `FE/src/features/course/item-types.ts` to `available`; same for LISTENING-010 (L10–L13). Then COURSE-003 (needs WRITING-003) is next.
+- Lesson documents are not in any database: `import-lessons --check` validates 240 offline; `--apply` needs the user's authorization. Re-capture with `$env:WRITING003_RUN`. HEAD 083f50b, working tree dirty, nothing committed.
+## 2026-12-06 — LISTENING-010 blocked on V2 and V3 (user review); nothing committed
+
+- LISTENING-010 has V1 passing (lint, typecheck, build, 760 unit tests, e2e on three viewports). V2: the user looks at `docs/reviews/evidence/LISTENING-010/2026-12-06` and the new screens (Listening → "Kiểu IELTS" collection, and TOEIC sets tagged "Đồ họa"). V3: the user or a named reviewer checks `harness/content-audit/listening-010-review.md` (24 sets: keys, evidence, B1/B2 level, format).
+- After V3: complete the feature and flip item types L10–L13 in `FE/src/features/course/item-types.ts` from `missing` to `available`. Then COURSE-004/005 (waiting on COURSE-003) and WRITING-003 are the next dependency chain; WRITING-001 is `blocked`.
+- The lesson documents are not in any database: `node scripts/import-lessons.mjs --check` validates 216 documents offline; `--apply` needs the user's authorization. Learners do not see the sets until that import runs.
+- Re-capture with `LISTENING010_RUN=<id>` (PowerShell: `$env:LISTENING010_RUN`). Regenerate the review list with a script like the one in this session (imports both set files through vite `runnerImport`). Working tree is dirty and nothing is committed (HEAD 083f50b).
+
 ## 2026-12-06 — READING-005 completed; checkpoint and grammar-gap fixes; nothing committed
 
 - READING-005 (B1–B2 exam reading) is `completed`: V1 pass, V2 and V3 approved by the user. The 49 lessons are imported (a dry run shows 0 changes, 192 unchanged). R06, R08, R09, R10 are `available` in FE/src/features/course/item-types.ts.

@@ -1,0 +1,81 @@
+# VOCAB-015: rows whose Vietnamese meaning and definition were different parts of speech (or the meaning listed two).
+# level|word|field|old|new. Written for this project; awaiting review.
+a1|that|vi|đó, rằng|đó, kia
+a1|which|vi|cái nào|nào
+a1|most|vi|nhiều nhất|nhiều nhất, hầu hết
+a1|start|vi|bắt đầu|sự bắt đầu
+a1|end|vi|kết thúc|phần cuối, sự kết thúc
+a1|present|vi|hiện tại|món quà
+a1|bear|vi|sinh ra|con gấu
+a1|fat|vi|béo, chất béo|chất béo
+a1|bat|vi|con dơi|cây gậy (đánh bóng)
+a1|file|vi|tệp|tệp, hồ sơ
+a1|file|definition|to submit documents to an authority (e.g., city hall)|a set of papers or computer data kept together under one name
+a1|bar|vi|quán bar, thanh|quán bar, thanh
+a1|bar|definition|to prevent entry, exit, or an action|a place that sells drinks; a long, thin piece of something hard
+a1|clean|vi|sạch, lau dọn|sạch
+a1|dress|vi|váy, mặc đồ|váy
+a1|ring|vi|chiếc nhẫn, reo|reo, đổ chuông
+a1|glass|vi|thủy tinh, cốc|thủy tinh
+a1|smell|vi|ngửi, mùi|ngửi
+a1|dish|vi|món ăn, đĩa|món ăn
+a1|dish|definition|a shallow container for cooking or serving food|food prepared in a particular way
+a1|place|definition|to put something in a certain location or position|a particular area, building or position
+a1|point|definition|to indicate something with your finger to others|a single fact or idea; a mark for a score; the sharp end of something
+a1|kind|vi|loại, tử tế|loại
+a1|light|vi|ánh sáng|nhẹ
+a1|sign|vi|biển báo, ký tên|dấu hiệu, biển báo
+a1|field|vi|cánh đồng, lĩnh vực|cánh đồng
+a1|park|definition|to put your car or bike in a certain place for a time|a public area with grass and trees where people walk and play
+a1|welcome|vi|chào mừng|sự chào đón
+a1|spot|vi|chỗ, phát hiện|phát hiện, nhận ra
+a1|smoke|definition|to breathe in through a cigarette and then blow it out|the grey or black gas that comes from something burning
+a1|spring|vi|mùa xuân, lò xo|mùa xuân
+a1|orange|vi|màu cam, quả cam|màu cam
+a1|work|vi|làm việc|công việc
+a1|course|definition|route or direction that a river, etc., moves along|a set of lessons about a subject
+a1|question|definition|to ask for or try to get information|a sentence or word that asks for information
+a1|plan|definition|to decide a set of actions to do something|an idea about how to do something in the future
+a1|subject|vi|môn học, chủ đề|chủ đề
+a1|class|definition|rank or level in society, ranked from high (rich professional people) to low (ordinary people)|a group of students who are taught together
+a1|note|definition|to make mention of something; to make a remark|a short piece of writing to help you remember something
+a1|paper|vi|giấy, bài báo|giấy
+a1|phone|definition|to talk to someone using a telephone|a device for talking to someone who is far away
+a1|correct|vi|đúng, sửa|đúng
+a1|grade|vi|điểm, lớp|lớp, cấp học
+a1|result|definition|to be the outcome of other causes and effects|what happens because of something else
+a1|price|definition|to determine or set the cost of something|the amount of money you pay for something
+a1|save|vi|tiết kiệm, cứu|cứu
+a1|party|vi|bữa tiệc, đảng|bữa tiệc
+a1|fight|definition|act of trying to hurt someone by hitting them|to try to hurt someone by hitting them; to argue
+a1|post|vi|bài đăng, gửi thư|gửi (thư), đăng (bài)
+a1|judge|vi|thẩm phán, đánh giá|đánh giá
+a1|survey|definition|to ask people a question about a particular topic|a set of questions asked to many people to learn what they think
+a1|ruler|vi|người cai trị, thước kẻ|người cai trị
+a1|surprise|definition|to do something that another person didn't expect|something you did not expect; the feeling it gives you
+a1|paint|vi|sơn, vẽ|sơn, vẽ (màu)
+a1|fun|definition|amusing and enjoyable|enjoyment; something that is enjoyable
+a1|fan|definition|thing you wave in front of your face to stay cool|a person who likes a singer, team or activity very much
+a1|hope|vi|hy vọng|niềm hy vọng
+a1|care|vi|quan tâm|chăm sóc, quan tâm
+a1|matter|vi|vấn đề, có ý nghĩa|vấn đề
+a1|miss|vi|nhớ, lỡ|lỡ
+a1|share|definition|part of a company you own, shown by a certificate|to have or use something together with other people
+a1|set|vi|đặt, thiết lập|bộ
+a1|order|vi|đặt hàng, thứ tự|gọi món, đặt hàng
+a1|close|definition|next to; only a short distance away|to shut something
+a1|train|vi|tàu hỏa, huấn luyện|tàu hỏa
+a1|break|vi|làm vỡ, giờ nghỉ|làm vỡ
+a1|cover|definition|thing you put over something to close or hide it|to put something over something to hide or protect it
+a1|focus|definition|main purpose or center of interest or activity|to give all your attention to something
+a1|stage|vi|giai đoạn, sân khấu|sân khấu
+a1|finish|definition|end of something; completion|to complete something; to come to an end
+a1|block|vi|khối, chặn|chặn
+a1|pop|vi|nổ, nhạc pop|nổ, làm bể
+a1|excuse|vi|lời xin lỗi, tha lỗi|tha lỗi
+a1|right|vi|đúng, bên phải|bên phải
+a1|back|vi|trở lại, lưng|trở lại, về phía sau
+a1|hard|vi|khó, chăm chỉ|cứng
+a1|free|vi|miễn phí, tự do|miễn phí
+a1|pretty|vi|khá, xinh|xinh xắn
+a1|mine|vi|của tôi, mỏ|của tôi

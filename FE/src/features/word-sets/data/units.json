@@ -279,8 +279,8 @@
      "ipa": "ˈwelkəm",
      "level": "A1",
      "rank": 989,
-     "en": "friendly greeting to someone who has arrived",
-     "vi": "chào mừng",
+     "en": "gladly received by others",
+     "vi": "được chào đón",
      "es": "bienvenido",
      "example": "You are welcome here."
     },
@@ -686,8 +686,8 @@
      "ipa": "wɜːk",
      "level": "A1",
      "rank": 67,
-     "en": "activity you do in order to make money",
-     "vi": "làm việc",
+     "en": "to do a job; to function correctly",
+     "vi": "làm việc, hoạt động",
      "es": "trabajar",
      "example": "My mother works at a hospital."
     },
@@ -730,7 +730,7 @@
      "ipa": "stɑːt",
      "level": "A1",
      "rank": 136,
-     "en": "first time or place that a thing exists; beginning",
+     "en": "to begin doing something",
      "vi": "bắt đầu",
      "es": "empezar",
      "example": "Class starts at eight."
@@ -741,7 +741,7 @@
      "ipa": "ˈfɪnɪʃ",
      "level": "A1",
      "rank": 609,
-     "en": "end of something; completion",
+     "en": "to complete something; to come to an end",
      "vi": "hoàn thành",
      "es": "terminar",
      "example": "I finish work at five."
@@ -807,7 +807,7 @@
      "ipa": "ˈɜːli",
      "level": "A1",
      "rank": 197,
-     "en": "happening sooner than expected",
+     "en": "before the usual or expected time",
      "vi": "sớm",
      "es": "temprano",
      "example": "I get up early."
@@ -840,8 +840,8 @@
      "ipa": "kliːn",
      "level": "A1",
      "rank": 842,
-     "en": "being free from dirt or marks because it was washed",
-     "vi": "sạch, lau dọn",
+     "en": "to remove dirt from something",
+     "vi": "lau dọn, làm sạch",
      "es": "limpiar",
      "example": "I clean my room on Saturday."
     },
@@ -1016,8 +1016,8 @@
      "ipa": "glɑːs",
      "level": "A1",
      "rank": 1042,
-     "en": "hard transparent material used for making windows",
-     "vi": "thủy tinh, cốc",
+     "en": "a container made of glass for drinking",
+     "vi": "cái cốc, ly",
      "es": "vaso; cristal",
      "example": "Can I have a glass of water?"
     },
@@ -1049,8 +1049,8 @@
      "ipa": "laɪt",
      "level": "A1",
      "rank": 349,
-     "en": "not heavy; weighing only a little",
-     "vi": "ánh sáng",
+     "en": "the brightness from the sun or a lamp; a lamp",
+     "vi": "ánh sáng, đèn",
      "es": "luz",
      "example": "Turn on the light, please."
     },
@@ -1071,7 +1071,7 @@
      "ipa": "pleɪs",
      "level": "A1",
      "rank": 114,
-     "en": "to put something in a certain location or position",
+     "en": "a particular area, building or position",
      "vi": "nơi",
      "es": "lugar",
      "example": "This is a nice place to live."
@@ -1226,7 +1226,7 @@
      "level": "A1",
      "rank": 672,
      "en": "to apply something; coat",
-     "vi": "sơn, vẽ",
+     "vi": "sơn, vẽ (màu)",
      "es": "pintar",
      "example": "I paint pictures in my free time."
     },
@@ -1335,7 +1335,7 @@
      "ipa": "fʌn",
      "level": "A1",
      "rank": 902,
-     "en": "amusing and enjoyable",
+     "en": "enjoyment; something that is enjoyable",
      "vi": "niềm vui",
      "es": "diversión",
      "example": "The party was a lot of fun."
@@ -1379,8 +1379,8 @@
      "ipa": "ˈpræktɪs",
      "level": "A1",
      "rank": 484,
-     "en": "to do something many times to improve a skill",
-     "vi": "luyện tập",
+     "en": "doing something again and again to improve",
+     "vi": "sự luyện tập",
      "es": "práctica",
      "example": "Practice helps you improve."
     },
@@ -1412,8 +1412,8 @@
      "ipa": "hɑːd",
      "level": "A1",
      "rank": 298,
-     "en": "difficult to bend, break or cut; solid",
-     "vi": "khó, chăm chỉ",
+     "en": "difficult",
+     "vi": "khó",
      "es": "difícil",
      "example": "Swimming is hard for me."
     },
@@ -1632,7 +1632,7 @@
      "ipa": "fəʊn",
      "level": "A1",
      "rank": 479,
-     "en": "to talk to someone using a telephone",
+     "en": "a device for talking to someone who is far away",
      "vi": "điện thoại",
      "es": "teléfono",
      "example": "My phone is in my bag."
@@ -1677,7 +1677,7 @@
      "level": "A1",
      "rank": 899,
      "en": "women's garment with a top part and a skirt",
-     "vi": "váy, mặc đồ",
+     "vi": "váy",
      "es": "vestido",
      "example": "She is wearing a blue dress."
     },
@@ -1688,7 +1688,7 @@
      "level": "A1",
      "rank": 425,
      "en": "pages of a book are made from this",
-     "vi": "giấy, bài báo",
+     "vi": "giấy",
      "es": "papel",
      "example": "Write your name on the paper."
     },
@@ -1775,7 +1775,7 @@
      "ipa": "pɑːk",
      "level": "A1",
      "rank": 657,
-     "en": "to put your car or bike in a certain place for a time",
+     "en": "a public area with grass and trees where people walk and play",
      "vi": "công viên",
      "es": "parque",
      "example": "Children play in the park."
@@ -1951,8 +1951,8 @@
      "ipa": "ˈaʊtsaɪd",
      "level": "A1",
      "rank": 491,
-     "en": "area around or near something, such as a building",
-     "vi": "bên ngoài",
+     "en": "not in a building",
+     "vi": "ở bên ngoài",
      "es": "fuera",
      "example": "Let's eat outside today."
     },
@@ -2006,8 +2006,8 @@
      "ipa": "spɒt",
      "level": "A1",
      "rank": 1138,
-     "en": "see someone by chance",
-     "vi": "chỗ, phát hiện",
+     "en": "a place; a small round mark",
+     "vi": "chỗ, địa điểm, đốm",
      "es": "lugar, sitio",
      "example": "This is a nice spot for a photo."
     }
@@ -2678,7 +2678,7 @@
      "level": "A1",
      "rank": 215,
      "en": "to ask for something you want to buy (e.g., a meal)",
-     "vi": "đặt hàng, thứ tự",
+     "vi": "gọi món, đặt hàng",
      "es": "pedir",
      "example": "Can I order now?"
     },
@@ -2710,7 +2710,7 @@
      "ipa": "praɪs",
      "level": "A1",
      "rank": 296,
-     "en": "to determine or set the cost of something",
+     "en": "the amount of money you pay for something",
      "vi": "giá",
      "es": "precio",
      "example": "The price is on the menu."
@@ -3128,8 +3128,8 @@
      "ipa": "maɪnd",
      "level": "A1",
      "rank": 341,
-     "en": "part of humans that allows us to think or feel",
-     "vi": "tâm trí",
+     "en": "to be unhappy about something",
+     "vi": "phiền, bận tâm",
      "es": "importar",
      "example": "Do you mind if I open the window?"
     },
@@ -3228,7 +3228,7 @@
      "level": "A1",
      "rank": 92,
      "en": "on side where the hand that most people write with",
-     "vi": "đúng, bên phải",
+     "vi": "bên phải",
      "es": "derecho; correcto",
      "example": "The hotel is on the right."
     },
@@ -3238,7 +3238,7 @@
      "ipa": "streɪt",
      "level": "A1",
      "rank": 1072,
-     "en": "not having curves, bends, or angles",
+     "en": "in a straight line; directly",
      "vi": "thẳng",
      "es": "recto",
      "example": "Go straight for 200 metres."
@@ -3536,7 +3536,7 @@
      "level": "A1",
      "rank": 299,
      "en": "social event often with food, drinks, and dancing",
-     "vi": "bữa tiệc, đảng",
+     "vi": "bữa tiệc",
      "es": "fiesta",
      "example": "There was a party at Minh's house."
     },
@@ -3700,7 +3700,7 @@
      "ipa": "səˈpraɪz",
      "level": "A1",
      "rank": 634,
-     "en": "to do something that another person didn't expect",
+     "en": "something you did not expect; the feeling it gives you",
      "vi": "sự ngạc nhiên",
      "es": "sorpresa",
      "example": "The party was a big surprise."
@@ -3744,8 +3744,8 @@
      "ipa": "kæmp",
      "level": "A1",
      "rank": 1165,
-     "en": "place where people live for a short time in tents",
-     "vi": "trại",
+     "en": "to stay in a tent for a short time",
+     "vi": "cắm trại",
      "es": "acampar",
      "example": "We camped near the lake."
     },
@@ -4118,8 +4118,8 @@
      "ipa": "seɪv",
      "level": "A1",
      "rank": 566,
-     "en": "to rescue someone or something from a bad situation",
-     "vi": "tiết kiệm, cứu",
+     "en": "to keep money for later",
+     "vi": "tiết kiệm",
      "es": "ahorrar",
      "example": "I save some money every month."
     },
@@ -4481,8 +4481,8 @@
      "ipa": "mɪs",
      "level": "A1",
      "rank": 645,
-     "en": "to be too late to ride on something (e.g., train or bus)",
-     "vi": "nhớ, lỡ",
+     "en": "to feel sad because someone is not with you",
+     "vi": "nhớ (ai, cái gì)",
      "es": "echar de menos; perder",
      "example": "I miss my family."
     },
@@ -4492,7 +4492,7 @@
      "ipa": "həʊp",
      "level": "A1",
      "rank": 250,
-     "en": "when you wish something would happen; what you wish",
+     "en": "to want something to happen",
      "vi": "hy vọng",
      "es": "esperar",
      "example": "I hope you feel better soon."
@@ -4515,7 +4515,7 @@
      "level": "A1",
      "rank": 313,
      "en": "to look after someone or something",
-     "vi": "quan tâm",
+     "vi": "chăm sóc, quan tâm",
      "es": "importar",
      "example": "I really care about my friends."
     },
@@ -4657,7 +4657,7 @@
      "ipa": "plæn",
      "level": "A1",
      "rank": 232,
-     "en": "to decide a set of actions to do something",
+     "en": "an idea about how to do something in the future",
      "vi": "kế hoạch",
      "es": "plan",
      "example": "What are your plans for the summer?"
@@ -5163,8 +5163,8 @@
      "ipa": "məʊst",
      "level": "A1",
      "rank": 88,
-     "en": "nearly all of something",
-     "vi": "nhiều nhất",
+     "en": "used to make the superlative of long adjectives",
+     "vi": "nhất",
      "es": "más",
      "example": "This is the most beautiful beach in the area."
     },
@@ -5185,8 +5185,8 @@
      "ipa": "ˈprɪti",
      "level": "A1",
      "rank": 637,
-     "en": "being attractive to the eye in a simple way",
-     "vi": "khá, xinh",
+     "en": "quite; fairly",
+     "vi": "khá",
      "es": "bastante",
      "example": "The hotel was pretty good."
     },
@@ -5427,8 +5427,8 @@
      "ipa": "ˈeksəˌsaɪz",
      "level": "A1",
      "rank": 917,
-     "en": "to work out to become stronger and healthier",
-     "vi": "tập thể dục",
+     "en": "physical activity; a piece of work to practise something",
+     "vi": "bài tập, sự tập luyện",
      "es": "ejercicio",
      "example": "I do exercise three times a week."
     },
@@ -5592,7 +5592,7 @@
      "ipa": "ʃeə",
      "level": "A1",
      "rank": 353,
-     "en": "part of a company you own, shown by a certificate",
+     "en": "to have or use something together with other people",
      "vi": "chia sẻ",
      "es": "compartir",
      "example": "Can you share the photo with me?"
@@ -5713,8 +5713,8 @@
      "ipa": "faɪl",
      "level": "A1",
      "rank": 835,
-     "en": "to submit documents to an authority (e.g., city hall)",
-     "vi": "tệp",
+     "en": "a set of papers or computer data kept together under one name",
+     "vi": "tệp, hồ sơ",
      "es": "archivo",
      "example": "Save the file before you close it."
     },
@@ -5746,8 +5746,8 @@
      "ipa": "ˈkɒpi",
      "level": "A1",
      "rank": 1037,
-     "en": "to make something that looks the same as the original",
-     "vi": "sao chép",
+     "en": "a thing made the same as another; one book of many",
+     "vi": "bản sao, cuốn (sách)",
      "es": "copia",
      "example": "Keep a copy of your passport."
     },
@@ -5758,7 +5758,7 @@
      "level": "A1",
      "rank": 928,
      "en": "to send a letter or package using the post office",
-     "vi": "bài đăng, gửi thư",
+     "vi": "gửi (thư), đăng (bài)",
      "es": "publicar",
      "example": "She posted a photo of her dog."
     },
@@ -5911,8 +5911,8 @@
      "ipa": "ˈɪntəˌvjuː",
      "level": "A1",
      "rank": 784,
-     "en": "to formally ask questions about a given topic",
-     "vi": "phỏng vấn",
+     "en": "a meeting where someone is asked questions",
+     "vi": "cuộc phỏng vấn",
      "es": "entrevista",
      "example": "I have a job interview on Monday."
     },
@@ -6231,7 +6231,7 @@
      "level": "A1",
      "rank": 1032,
      "en": "true or accurate",
-     "vi": "đúng, sửa",
+     "vi": "đúng",
      "es": "correcto",
      "example": "Is this the correct answer?"
     },
@@ -6384,8 +6384,8 @@
      "ipa": "ˈmætə",
      "level": "A1",
      "rank": 340,
-     "en": "problem or reason for concern",
-     "vi": "vấn đề, có ý nghĩa",
+     "en": "to be important",
+     "vi": "quan trọng, có ý nghĩa",
      "es": "importar",
      "example": "It doesn't matter if you are late."
     },
@@ -6681,7 +6681,7 @@
      "ipa": "faɪt",
      "level": "A1",
      "rank": 595,
-     "en": "act of trying to hurt someone by hitting them",
+     "en": "to try to hurt someone by hitting them; to argue",
      "vi": "đánh nhau",
      "es": "luchar, pelearse",
      "example": "The two boys were fighting."
@@ -6736,7 +6736,7 @@
      "ipa": "wen",
      "level": "A1",
      "rank": 46,
-     "en": "word you use to ask about the time or day",
+     "en": "at the time that something happens",
      "vi": "khi",
      "es": "cuando",
      "example": "It started to rain when we left."
@@ -6759,7 +6759,7 @@
      "level": "A1",
      "rank": 368,
      "en": "to separate into pieces by force, or by dropping",
-     "vi": "làm vỡ, giờ nghỉ",
+     "vi": "làm vỡ",
      "es": "romper",
      "example": "I broke a glass this morning."
     },
@@ -6857,7 +6857,7 @@
      "ipa": "ˈəʊpən",
      "level": "A1",
      "rank": 214,
-     "en": "not closed or shut",
+     "en": "to make something not closed",
      "vi": "mở",
      "es": "abrir",
      "example": "She opened the box slowly."
@@ -6868,7 +6868,7 @@
      "ipa": "kləʊs",
      "level": "A1",
      "rank": 239,
-     "en": "next to; only a short distance away",
+     "en": "to shut something",
      "vi": "đóng",
      "es": "cerrar",
      "example": "The shop closed early yesterday."
@@ -6990,7 +6990,7 @@
      "level": "A1",
      "rank": 152,
      "en": "a point that marks the limit of something; finish",
-     "vi": "kết thúc",
+     "vi": "phần cuối, sự kết thúc",
      "es": "final",
      "example": "I didn't like the end of the film."
     }
@@ -7385,7 +7385,7 @@
      "ipa": "rɪˈzʌlt",
      "level": "A1",
      "rank": 233,
-     "en": "to be the outcome of other causes and effects",
+     "en": "what happens because of something else",
      "vi": "kết quả",
      "es": "resultado",
      "example": "The result of the test was good."
@@ -7584,7 +7584,7 @@
      "level": "A1",
      "rank": 540,
      "en": "open area of land, especially without buildings",
-     "vi": "cánh đồng, lĩnh vực",
+     "vi": "cánh đồng",
      "es": "campo",
      "example": "Cows are eating grass in the field."
     }
@@ -7627,7 +7627,7 @@
      "ipa": "kɔːs",
      "level": "A1",
      "rank": 164,
-     "en": "route or direction that a river, etc., moves along",
+     "en": "a set of lessons about a subject",
      "vi": "khóa học",
      "es": "curso",
      "example": "I am taking an English course."
@@ -7638,7 +7638,7 @@
      "ipa": "klɑːs",
      "level": "A1",
      "rank": 362,
-     "en": "rank or level in society, ranked from high (rich professional people) to low (ordinary people)",
+     "en": "a group of students who are taught together",
      "vi": "lớp học",
      "es": "clase",
      "example": "Our class starts at eight."
@@ -7649,8 +7649,8 @@
      "ipa": "ˈsʌbdʒɪkt",
      "level": "A1",
      "rank": 361,
-     "en": "the person, or thing that is being talked, or written about",
-     "vi": "môn học, chủ đề",
+     "en": "something you study at school",
+     "vi": "môn học",
      "es": "asignatura",
      "example": "My favorite subject is history."
     },
@@ -7671,7 +7671,7 @@
      "ipa": "ˈkwestʃən",
      "level": "A1",
      "rank": 181,
-     "en": "to ask for or try to get information",
+     "en": "a sentence or word that asks for information",
      "vi": "câu hỏi",
      "es": "pregunta",
      "example": "Can I ask a question?"
@@ -7770,7 +7770,7 @@
      "ipa": "nəʊt",
      "level": "A1",
      "rank": 384,
-     "en": "to make mention of something; to make a remark",
+     "en": "a short piece of writing to help you remember something",
      "vi": "ghi chú",
      "es": "nota, apunte",
      "example": "I take notes in class."

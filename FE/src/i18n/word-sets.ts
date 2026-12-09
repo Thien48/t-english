@@ -1,5 +1,5 @@
 import type { Locale } from './messages';
-import type { LevelId } from '@/features/word-sets/data-types';
+import type { LevelId, PartOfSpeech } from '@/features/word-sets/data-types';
 
 type Copy = {
   title: string; intro: string; levels: string; levelNames: Record<LevelId, string>;
@@ -25,6 +25,8 @@ type DetailCopy = {
   showing: (from: number, to: number, total: number) => string; pages: string; page: (n: number) => string; previous: string; next: string;
   viewAll: string; viewPages: string; example: string; exampleSource: string; ownExample: string; tatoebaCredit: string; statsLearned: string; statsLeft: string; statsEasy: string; statsHard: string; passed: string; notYet: string; storageNote: string;
   accountNote: string; learnedLoading: string; learnedError: string; saveError: string; statsTopic: string; statsLevel: string;
+  /** VOCAB-015 extended entry. */
+  pos: Record<PartOfSpeech, string>; partOfSpeech: string; synonyms: string; antonyms: string; collocations: string; family: string; otherUses: string; entryLoading: string; entryError: string; entryNote: string;
 };
 
 const vi: Copy = {
@@ -53,6 +55,7 @@ const vi: Copy = {
     showing: (f, t, n) => `Hiển thị ${f}–${t} / ${n} từ`, pages: 'Trang danh sách từ', page: n => `Trang ${n}`, previous: 'Trang trước', next: 'Trang sau',
     viewAll: 'Xem tất cả', viewPages: 'Xem theo trang', example: 'Ví dụ', exampleSource: 'Nguồn câu ví dụ trên Tatoeba', ownExample: 'Câu ví dụ tự biên soạn', tatoebaCredit: 'Câu ví dụ: Tatoeba (tatoeba.org), CC BY 2.0 FR, trừ các câu ghi “tự biên soạn”.', statsLearned: 'Từ đã học', statsLeft: 'Từ chưa học', statsEasy: 'Luyện tập Dễ', statsHard: 'Luyện tập Khó', passed: 'Đã qua', notYet: 'Chưa qua',
     storageNote: 'Đánh dấu đã học được lưu trên trình duyệt này. Đăng nhập để lưu vào tài khoản.', accountNote: 'Đánh dấu đã học được lưu vào tài khoản của bạn.', learnedLoading: 'Đang tải các từ đã học…', learnedError: 'Không tải được các từ đã học.', saveError: 'Chưa lưu được thay đổi. Hãy thử lại.', statsTopic: 'Đã học trong chủ đề', statsLevel: 'Đã học trong cấp độ',
+    pos: { noun: 'danh từ', verb: 'động từ', adj: 'tính từ', adv: 'trạng từ', pron: 'đại từ', det: 'từ hạn định', prep: 'giới từ', conj: 'liên từ', modal: 'động từ khuyết thiếu', intj: 'thán từ', num: 'số từ' }, partOfSpeech: 'Từ loại', synonyms: 'Đồng nghĩa', antonyms: 'Trái nghĩa', collocations: 'Cụm từ thường gặp', family: 'Họ từ', otherUses: 'Các cách dùng khác', entryLoading: 'Đang tải phần mở rộng…', entryError: 'Không tải được phần mở rộng.', entryNote: 'Phần mở rộng (nghĩa theo từ loại, đồng nghĩa, cụm từ) tự biên soạn · Chờ duyệt',
   },
 };
 
@@ -82,6 +85,7 @@ const en: Copy = {
     showing: (f, t, n) => `Showing ${f}–${t} of ${n} words`, pages: 'Word list pages', page: n => `Page ${n}`, previous: 'Previous page', next: 'Next page',
     viewAll: 'View all words', viewPages: 'View by page', example: 'Example', exampleSource: 'Example sentence source on Tatoeba', ownExample: 'Example written for this app', tatoebaCredit: 'Example sentences: Tatoeba (tatoeba.org), CC BY 2.0 FR, except those marked as written for this app.', statsLearned: 'Learned words', statsLeft: 'Words to learn', statsEasy: 'Easy practice', statsHard: 'Hard practice', passed: 'Passed', notYet: 'Not yet',
     storageNote: 'Learned marks are saved in this browser. Sign in to save them to your account.', accountNote: 'Learned marks are saved to your account.', learnedLoading: 'Loading learned words…', learnedError: 'Could not load your learned words.', saveError: 'Your change was not saved. Try again.', statsTopic: 'Learned in this topic', statsLevel: 'Learned in this level',
+    pos: { noun: 'noun', verb: 'verb', adj: 'adjective', adv: 'adverb', pron: 'pronoun', det: 'determiner', prep: 'preposition', conj: 'conjunction', modal: 'modal verb', intj: 'interjection', num: 'number' }, partOfSpeech: 'Part of speech', synonyms: 'Synonyms', antonyms: 'Opposites', collocations: 'Common phrases', family: 'Word family', otherUses: 'Other uses', entryLoading: 'Loading more about this word…', entryError: 'Could not load more about this word.', entryNote: 'Extended entry (uses by part of speech, synonyms, phrases) written for this app · Awaiting review',
   },
 };
 
@@ -111,6 +115,7 @@ const es: Copy = {
     showing: (f, t, n) => `Mostrando ${f}–${t} de ${n} palabras`, pages: 'Páginas de la lista', page: n => `Página ${n}`, previous: 'Página anterior', next: 'Página siguiente',
     viewAll: 'Ver todas', viewPages: 'Ver por páginas', example: 'Ejemplo', exampleSource: 'Fuente del ejemplo en Tatoeba', ownExample: 'Ejemplo escrito para esta app', tatoebaCredit: 'Frases de ejemplo: Tatoeba (tatoeba.org), CC BY 2.0 FR, salvo las marcadas como escritas para esta app.', statsLearned: 'Palabras aprendidas', statsLeft: 'Palabras por aprender', statsEasy: 'Práctica fácil', statsHard: 'Práctica difícil', passed: 'Superada', notYet: 'Pendiente',
     storageNote: 'Las marcas se guardan en este navegador. Inicia sesión para guardarlas en tu cuenta.', accountNote: 'Las marcas se guardan en tu cuenta.', learnedLoading: 'Cargando palabras aprendidas…', learnedError: 'No se pudieron cargar tus palabras aprendidas.', saveError: 'No se guardó el cambio. Inténtalo de nuevo.', statsTopic: 'Aprendidas en este tema', statsLevel: 'Aprendidas en este nivel',
+    pos: { noun: 'sustantivo', verb: 'verbo', adj: 'adjetivo', adv: 'adverbio', pron: 'pronombre', det: 'determinante', prep: 'preposición', conj: 'conjunción', modal: 'verbo modal', intj: 'interjección', num: 'numeral' }, partOfSpeech: 'Categoría gramatical', synonyms: 'Sinónimos', antonyms: 'Antónimos', collocations: 'Expresiones frecuentes', family: 'Familia de palabras', otherUses: 'Otros usos', entryLoading: 'Cargando más sobre esta palabra…', entryError: 'No se pudo cargar más sobre esta palabra.', entryNote: 'Entrada ampliada (usos por categoría, sinónimos, expresiones) escrita para esta app · Pendiente de revisión',
   },
 };
 
@@ -140,6 +145,7 @@ const ja: Copy = {
     showing: (f, t, n) => `${n}語中 ${f}–${t}語を表示`, pages: '単語リストのページ', page: n => `${n}ページ`, previous: '前のページ', next: '次のページ',
     viewAll: 'すべて表示', viewPages: 'ページごとに表示', example: '例文', exampleSource: 'Tatoebaの例文の出典', ownExample: 'このアプリのために作成した例文', tatoebaCredit: '例文：Tatoeba（tatoeba.org）、CC BY 2.0 FR。「このアプリのために作成した例文」と表示されたものを除きます。', statsLearned: '学習済みの単語', statsLeft: '未学習の単語', statsEasy: 'やさしい練習', statsHard: 'むずかしい練習', passed: '合格', notYet: '未合格',
     storageNote: '学習済みの印はこのブラウザに保存されます。ログインするとアカウントに保存できます。', accountNote: '学習済みの印はアカウントに保存されます。', learnedLoading: '学習済みの単語を読み込み中…', learnedError: '学習済みの単語を読み込めませんでした。', saveError: '変更を保存できませんでした。もう一度お試しください。', statsTopic: 'このトピックで学習済み', statsLevel: 'このレベルで学習済み',
+    pos: { noun: '名詞', verb: '動詞', adj: '形容詞', adv: '副詞', pron: '代名詞', det: '限定詞', prep: '前置詞', conj: '接続詞', modal: '助動詞', intj: '間投詞', num: '数詞' }, partOfSpeech: '品詞', synonyms: '類義語', antonyms: '反意語', collocations: 'よく使う表現', family: '派生語', otherUses: 'ほかの使い方', entryLoading: 'この単語の詳細を読み込み中…', entryError: 'この単語の詳細を読み込めませんでした。', entryNote: '詳細（品詞別の使い方・類義語・表現）はこのアプリのために作成 · 確認待ち',
   },
 };
 

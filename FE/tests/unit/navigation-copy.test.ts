@@ -13,7 +13,7 @@ describe("learning navigation copy", () => {
   });
 
   it("exposes only available sections to navigation", () => {
-    expect(availableSections.map(item => item.slug)).not.toContain("course");
+    expect(availableSections.map(item => item.slug)).toContain("course"); // COURSE-001-AC3: the course path is available
     expect(availableSections.map(item => item.slug)).not.toContain("songs");
     for (const group of featureGroups) for (const item of group.items) expect(item.available).toBe(true);
     expect(featureGroups.flatMap(group => group.items).length).toBe(availableSections.length);

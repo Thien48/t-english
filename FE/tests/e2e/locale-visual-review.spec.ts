@@ -22,7 +22,7 @@ for (const locale of ["vi", "en", "es", "ja"] as const) {
         await expect(page.locator("html")).toHaveClass(new RegExp(theme));
         await expect(page.locator("main").first()).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-        await expect(page.locator("a[href='/home/songs'],a[href='/home/course']")).toHaveCount(0);
+        await expect(page.locator("a[href='/home/songs']")).toHaveCount(0);
         expect(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true);
         if (state === "navigation") {
           const title = page.getByRole("heading", { name: "IPA Foundation", exact: true });
@@ -48,7 +48,7 @@ for (const locale of ["vi", "en", "es", "ja"] as const) {
         if (state === "navigation" && width === 375) {
           await page.locator(".mobile-menu-button").click();
           await expect(page.locator(".mobile-menu-button")).toHaveAttribute("aria-expanded", "true");
-          await expect(page.locator("a[href='/home/songs'],a[href='/home/course']")).toHaveCount(0);
+          await expect(page.locator("a[href='/home/songs']")).toHaveCount(0);
           await page.screenshot({ path: resolve(output, `${locale}-${width}-${theme}-${size}-menu.png`), fullPage: true });
         }
       }

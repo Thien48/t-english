@@ -19,12 +19,15 @@ import {
   CHECKPOINT, READINESS, addWrong, autoSubmitsAtZero, canPause, checkpointRange, checkpointUnits, clockText, groupLog, isAnswered, isCorrect, mockSections, optionLabel, readiness, scoreTest, stemText, submitsWithoutConfirmation,
   suggestFor, tick, timerWarning, type Answers, type LogEntry, type MockFormat, type Mode, type Review, type SectionId, type TestQuestion,
 } from "./test-logic";
+import { useLessonParam } from "@/components/use-lesson-param";
+import { recordMockResult } from "./mock-result";
+import { FULL_MINUTES, fullVariants, type FullVariant } from "./full-ielts";
 import styles from "./tests-practice.module.css";
 
-type Config = { kind: "checkpoint"; unit: number } | { kind: "mock"; format: MockFormat; mode: Mode; sections: SectionId[] };
+type Config = { kind: "checkpoint"; unit: number } | { kind: "mock"; format: MockFormat; mode: Mode; sections: SectionId[] } | { kind: "full"; variant: FullVariant; mode: Mode; sections: SectionId[] };
 type Section = { id: SectionId | "checkpoint"; minutes: number | null; questions: TestQuestion[] };
 type Session = { config: Config; sections: Section[] };
-type Tab = "checkpoints" | "mock" | "log";
+type Tab = "checkpoints" | "mock" | "full" | "log";
 
 /** TEST-001: checkpoints, timed mock sections and a session error log. The question banks are loaded when a test starts. */
 export function TestsPractice() {
@@ -34,6 +37,7 @@ export function TestsPractice() {
   const [format, setFormat] = useState<MockFormat>("toeic");
   const [mode, setMode] = useState<Mode>("practice");
   const [sections, setSections] = useState<"both" | SectionId>("both");
+  const [variant, setVariant] = useState<FullVariant>("academic");
   const [log, setLog] = useState<LogEntry[]>([]);
   const [session, setSession] = useState<Session | null>(null);
   const [outcome, setOutcome] = useState<{ session: Session; answers: Answers; timedOut: boolean } | null>(null);
@@ -43,18 +47,32 @@ export function TestsPractice() {
   async function start(config: Config) {
     setState("loading");
     try {
+      let built: Section[];
+      if (config.kind === "full") {
+        const { buildFullSection } = await import("./full-ielts");
+        built = await Promise.all(config.sections.map(async id => ({ id, minutes: FULL_MINUTES[id], questions: await buildFullSection(config.variant, id) })));
+      } else {
       const banks = await import("./test-banks");
-      const built: Section[] = config.kind === "checkpoint"
+      built = config.kind === "checkpoint"
         ? [{ id: "checkpoint", minutes: null, questions: await banks.buildCheckpoint(config.unit) }]
         : config.sections.map(id => ({ id, minutes: mockSections[config.format].find(item => item.id === id)!.minutes, questions: banks.buildMockSection(config.format, id) }));
+      }
       if (built.some(section => !section.questions.length)) throw new Error("empty test");
       setOutcome(null); setSession({ config, sections: built }); setState("idle");
     } catch { setState("failed"); }
   }
+  // COURSE-003: the course's unit 28 opens the mock tab with its focus (?mock=toeic|ielts).
+  useLessonParam(value => { if (value !== "toeic" && value !== "ielts") return false; setTab("mock"); setFormat(value); return true; }, "mock");
+  // TEST-002: the course's test-stage units open the full test with the learner's variant (?full=academic|general_training).
+  useLessonParam(value => { if (!fullVariants.includes(value as FullVariant)) return false; setTab("full"); setVariant(value as FullVariant); return true; }, "full");
   const back = () => { setSession(null); setOutcome(null); requestAnimationFrame(() => heading.current?.focus()); };
 
-  if (session) return <TestRun key={session.sections[0].questions[0].id} session={session} mode={session.config.kind === "mock" ? session.config.mode : "practice"}
-    onFinish={(answers, timedOut) => { setOutcome({ session, answers, timedOut }); setSession(null); }} onQuit={back} />;
+  if (session) return <TestRun key={session.sections[0].questions[0].id} session={session} mode={session.config.kind === "checkpoint" ? "practice" : session.config.mode}
+    onFinish={(answers, timedOut) => {
+      // A full mock (both sections) is remembered for this page view so the course can word its recommendation (COURSE-003).
+      if (session.config.kind === "mock" && session.sections.length === 2) { const score = scoreTest(session.sections.flatMap(section => section.questions), answers); recordMockResult({ format: session.config.format, correct: score.correct, total: score.total, readiness: readiness(score.correct, score.total) }); }
+      setOutcome({ session, answers, timedOut }); setSession(null);
+    }} onQuit={back} />;
   if (outcome) return <TestResults session={outcome.session} answers={outcome.answers} timedOut={outcome.timedOut} log={log} setLog={setLog} onAgain={() => start(outcome.session.config)} onBack={back} />;
 
   return <section className={styles.panel} aria-labelledby="tests-title" lang={locale}>
@@ -64,7 +82,7 @@ export function TestsPractice() {
       <p>{t.description}</p>
     </header>
     <div className={styles.tabs} role="group" aria-label={t.tabsLabel}>
-      {(["checkpoints", "mock", "log"] as const).map(value => <button key={value} type="button" aria-pressed={tab === value} onClick={() => setTab(value)}>{t.tabs[value]}{value === "log" && log.length > 0 ? ` (${log.length})` : ""}</button>)}
+      {(["checkpoints", "mock", "full", "log"] as const).map(value => <button key={value} type="button" aria-pressed={tab === value} onClick={() => setTab(value)}>{t.tabs[value]}{value === "log" && log.length > 0 ? ` (${log.length})` : ""}</button>)}
     </div>
     {state === "loading" && <p role="status" className={styles.muted}>{t.loading}</p>}
     {state === "failed" && <p role="alert" className={styles.muted}>{t.loadFailed}</p>}
@@ -98,6 +116,28 @@ export function TestsPractice() {
       <p className={styles.muted}>{t.mock.noPrediction}</p>
       <div className={styles.actions}>
         <button type="button" className={styles.primary} disabled={state === "loading"} onClick={() => start({ kind: "mock", format, mode, sections: sections === "both" ? ["listening", "reading"] : [sections] })}>{t.mock.start}<ArrowRight size={17} aria-hidden="true" /></button>
+      </div>
+    </AppCard>}
+
+    {tab === "full" && <AppCard as="section" className={styles.block} aria-labelledby="full-title">
+      <h2 id="full-title">{t.tabs.full}</h2>
+      <p className={styles.muted}>{t.full.intro}</p>
+      <fieldset className={styles.filters}><legend>{t.full.variant}</legend>
+        {fullVariants.map(value => <label key={value}><input type="radio" name="full-variant" checked={variant === value} onChange={() => setVariant(value)} />{t.full.variants[value]}</label>)}
+      </fieldset>
+      <fieldset className={styles.filters}><legend>{t.mock.mode}</legend>
+        {(["practice", "exam"] as const).map(value => <label key={value}><input type="radio" name="full-mode" checked={mode === value} onChange={() => setMode(value)} />{t.mock.modes[value]}</label>)}
+      </fieldset>
+      <p className={styles.muted}>{t.mock.modeHelp[mode]}</p>
+      <fieldset className={styles.filters}><legend>{t.mock.section}</legend>
+        {(["both", "listening", "reading"] as const).map(value => <label key={value}><input type="radio" name="full-section" checked={sections === value} onChange={() => setSections(value)} />{t.mock.sections[value]}</label>)}
+      </fieldset>
+      <p className={styles.muted}>{t.full.timing(FULL_MINUTES.listening, FULL_MINUTES.reading)} {t.full.composition}</p>
+      <p className={styles.muted}>{t.full.audioNote}</p>
+      <p className={styles.muted}>{t.mock.thresholds(Math.round(READINESS.approachingFrom * 100), Math.round(READINESS.readyFrom * 100))}</p>
+      <p className={styles.muted}>{t.full.noBand}</p>
+      <div className={styles.actions}>
+        <button type="button" className={styles.primary} disabled={state === "loading"} onClick={() => start({ kind: "full", variant, mode, sections: sections === "both" ? ["listening", "reading"] : [sections] })}>{t.full.start}<ArrowRight size={17} aria-hidden="true" /></button>
       </div>
     </AppCard>}
 
@@ -161,20 +201,22 @@ function TestRun({ session, mode, onFinish, onQuit }: { session: Session; mode: 
   }, [sectionIndex, total, mode]);
 
   const answer = (value: number | string) => setAnswers(current => ({ ...current, [question.id]: value }));
-  const move = (to: number) => { speech.stop(); setConfirming(false); go(to); };
+  // A shared recording keeps playing while the learner moves between the questions of its part.
+  const move = (to: number) => { if (questions[to]?.audioKey === undefined || questions[to].audioKey !== question.audioKey) speech.stop(); setConfirming(false); go(to); };
   const unanswered = questions.filter(item => !isAnswered(answers[item.id])).length;
   const finish = () => { if (submitsWithoutConfirmation(mode)) submit(); else setConfirming(true); };
   const warning = total && !expired ? timerWarning(remaining, total) : null;
   const sectionName = section.id === "checkpoint" ? "" : t.result.skills[section.id];
   const transcript = question.audio?.map(segment => `${segment.speaker ? `${segment.speaker}: ` : ""}${segment.text}`) ?? [];
-  const playing = speech.playing === question.id;
+  const audioKey = question.audioKey ?? question.id;
+  const playing = speech.playing === audioKey;
   const content = learningContentLocale(locale);
   const stem = stemText(question, content);
 
   return <section className={styles.session} aria-labelledby="test-run-title" lang={locale}>
     <LessonBackBar><button className={styles.secondary} type="button" onClick={() => { speech.stop(); onQuit(); }}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.run.quit}</span></button></LessonBackBar>
     <header className={styles.sessionHeading}>
-      <p className="eyebrow">{session.config.kind === "checkpoint" ? t.checkpoints.unit(session.config.unit) : `${t.mock.formats[session.config.format]} · ${t.mock.modes[session.config.mode]}`}</p>
+      <p className="eyebrow">{session.config.kind === "checkpoint" ? t.checkpoints.unit(session.config.unit) : session.config.kind === "full" ? `${t.full.eyebrow(t.full.variants[session.config.variant])} · ${t.mock.modes[session.config.mode]}` : `${t.mock.formats[session.config.format]} · ${t.mock.modes[session.config.mode]}`}</p>
       <h1 id="test-run-title" tabIndex={-1} ref={focusRef as React.RefObject<HTMLHeadingElement | null>}>{section.id === "checkpoint" ? t.run.question(index + 1, questions.length) : `${t.run.section(sectionIndex + 1, session.sections.length, sectionName)} · ${t.run.question(index + 1, questions.length)}`}</h1>
     </header>
     {total > 0 && <div className={styles.bar}>
@@ -191,13 +233,13 @@ function TestRun({ session, mode, onFinish, onQuit }: { session: Session; mode: 
       <h2 id="test-question" className="sr-only">{t.run.question(index + 1, questions.length)}</h2>
       {question.context && <div className={styles.passage} lang="en"><p className={styles.label}>{t.run.passage}</p>{question.context.map((paragraph, at) => <p key={at}>{paragraph}</p>)}</div>}
       {question.audio && <div className={styles.links}>
-        <button type="button" className={styles.secondary} aria-pressed={playing} onClick={() => playing ? speech.stop() : speech.speak(question.id, question.audio!, 0.9)}>
+        <button type="button" className={styles.secondary} aria-pressed={playing} onClick={() => playing ? speech.stop() : speech.speak(audioKey, question.audio!, 0.9)}>
           {playing ? <VolumeX size={17} aria-hidden="true" /> : <Volume2 size={17} aria-hidden="true" />}{playing ? t.run.stop : t.run.play}
         </button>
-        <button type="button" className={styles.secondary} aria-expanded={showTranscript === question.id} onClick={() => setShowTranscript(value => value === question.id ? null : question.id)}>{showTranscript === question.id ? t.run.hideTranscript : t.run.showTranscript}</button>
+        <button type="button" className={styles.secondary} aria-expanded={showTranscript === audioKey} onClick={() => setShowTranscript(value => value === audioKey ? null : audioKey)}>{showTranscript === audioKey ? t.run.hideTranscript : t.run.showTranscript}</button>
       </div>}
       {speech.error && <p role="alert" className={styles.muted}>{speech.error === "unsupported" ? t.run.audioUnsupported : t.run.audioFailed}</p>}
-      {question.audio && showTranscript === question.id && <div className={styles.transcript} lang="en"><p className={styles.label}>{t.run.transcript}</p>{transcript.map((line, at) => <span key={at}>{line}</span>)}</div>}
+      {question.audio && showTranscript === audioKey && <div className={styles.transcript} lang="en"><p className={styles.label}>{t.run.transcript}</p>{transcript.map((line, at) => <span key={at}>{line}</span>)}</div>}
       {question.instruction && <p className={styles.label}>{question.instruction[content]}</p>}
       <p className={styles.prompt} lang={stem.lang}>{stem.text}</p>
       {question.kind === "choice" ? <fieldset className={styles.options}>
@@ -286,7 +328,7 @@ function TestResults({ session, answers, timedOut, log, setLog, onAgain, onBack 
           <ul className={styles.stack}>{suggestion.units.map(entry => <li key={entry.unit}>{t.result.unit(entry.unit, entry.wrong)} · <Link href={`${base}/unit-words?unit=${entry.unit}`} prefetch={false}>{t.result.links["unit-words"]}</Link></li>)}</ul></>}
         <p className={styles.muted}>{t.result.suggestionNote}</p></>}
     </AppCard>
-    {!checkpoint && <AppCard as="section" className={styles.block} aria-labelledby="self-title">
+    {session.config.kind === "mock" && <AppCard as="section" className={styles.block} aria-labelledby="self-title">
       <h2 id="self-title">{t.selfAssess.title}</h2>
       <p className={styles.muted}>{t.selfAssess.intro}</p>
       {(["speaking", "writing"] as const).map(skill => <fieldset key={skill} className={styles.filters}><legend>{t.selfAssess[skill]}</legend>

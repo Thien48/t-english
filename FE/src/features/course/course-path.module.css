@@ -1,0 +1,97 @@
+/* COURSE-001 course path. Same tokens and look as the TOEIC path (toeic-path.module.css); no new palette. Secondary copy
+   stays at 14px or more and follows the S/M/L text size. */
+.page { --path-small: max(14px, calc(var(--text-sm) + var(--font-size-offset, 0px)));
+  display: grid; align-content: start; gap: 16px; width: 100%; max-width: 860px; min-width: 0; margin-inline: auto; padding-bottom: 72px; color: var(--text); overflow-wrap: anywhere; }
+.page :is(button, a, input, summary, h2):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.page h2:focus:not(:focus-visible) { outline: none; }
+.page a { color: var(--accent); }
+.header { display: grid; gap: 6px; }
+.header h1 { margin: 0; font-size: calc(var(--text-title) + var(--font-size-offset, 0px)); font-weight: 700; line-height: 1.2; }
+.muted { margin: 0; color: var(--muted); font-size: var(--path-small); line-height: 1.5; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.textLink { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+.button:hover { border-color: var(--accent); }
+.primary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 18px; border: 1px solid var(--action); border-radius: var(--radius-control); background: var(--action); color: var(--on-action) !important; font-weight: 700; text-decoration: none; }
+.primary:hover { border-color: var(--action-hover); background: var(--action-hover); }
+.primary > span { min-width: 0; }
+.nextName { font-weight: 600; }
+
+/* Start picker */
+.card { display: grid; gap: 14px; padding: 20px; }
+.card h2 { margin: 0; font-size: calc(1.3rem + var(--font-size-offset, 0px)); }
+.startOptions { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.startOption { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px 10px 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.startOption:hover, .startOption[data-suggested] { border-color: var(--accent); }
+.startOption[data-suggested] { box-shadow: inset 0 0 0 1px var(--accent); }
+.startOption > span:nth-child(2) { display: grid; gap: 2px; }
+.startOption > span:nth-child(2) > span { color: var(--muted); font-size: var(--path-small); }
+.levelCode { display: grid; place-items: center; height: 44px; border-radius: 8px; background: var(--soft); color: var(--accent); font-weight: 700; }
+
+/* Current unit */
+.unitCard { display: grid; gap: 12px; padding: 18px; }
+.eyebrow { margin: 0; color: var(--accent); font-size: var(--path-small); font-weight: 600; }
+.unitCard h2 { margin: 0; font-size: calc(1.45rem + var(--font-size-offset, 0px)); font-weight: 700; line-height: 1.2; }
+.meta { margin: 0; color: var(--muted); font-size: var(--path-small); font-variant-numeric: tabular-nums; }
+.meter { height: 8px; overflow: hidden; border-radius: 999px; background: var(--line); }
+.meter > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.doneNote { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 14px; border-radius: var(--radius-control); background: var(--soft); color: var(--accent); font-weight: 600; }
+.lessons { display: grid; margin: 0; padding: 0; list-style: none; }
+.lesson { display: grid; grid-template-columns: 28px minmax(0, 1fr) 44px; align-items: center; gap: 8px; min-height: 60px; padding: 6px 0; border-top: 1px solid var(--line); }
+.lesson:first-child { border-top: 0; }
+.lessonIcon { color: var(--accent); }
+.lessonText { display: grid; gap: 2px; min-width: 0; }
+.slot { color: var(--muted); font-size: var(--path-small); }
+.lessonLink { display: inline-flex; align-items: center; min-height: 32px; color: var(--text) !important; font-weight: 600; line-height: 1.35; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.lessonLink:hover { color: var(--accent) !important; text-decoration-color: currentColor; }
+.lesson[data-done] .lessonLink { color: var(--muted) !important; }
+.tick, .state { display: grid; place-items: center; width: 44px; height: 44px; color: var(--accent); }
+.tick { cursor: pointer; }
+.tick input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+
+/* All units, grouped by stage and collapsed */
+.stages { display: grid; gap: 10px; }
+.stages > h2 { margin: 0; font-size: calc(1.15rem + var(--font-size-offset, 0px)); }
+.stage { padding: 2px 14px; border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--surface); }
+.stage > summary { display: flex; align-items: center; min-height: 56px; cursor: pointer; }
+.stage > summary > span { display: grid; gap: 2px; padding-block: 6px; }
+.unitList { display: grid; gap: 4px; margin: 0 0 12px; padding: 0; list-style: none; }
+.unitButton { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 6px 10px 6px 6px; border: 1px solid transparent; border-radius: var(--radius-control); background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.unitButton:hover { background: var(--detail); }
+.unitButton[aria-current] { border-color: var(--accent); }
+.unitButton > svg { color: var(--accent); }
+.unitNumber { display: grid; place-items: center; height: 36px; border-radius: 8px; background: var(--soft); color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.unitText { display: grid; gap: 1px; min-width: 0; }
+.unitText > span { color: var(--muted); font-size: var(--path-small); }
+.badge { padding: 1px 8px; border-radius: 999px; background: var(--soft); color: var(--accent); font-size: var(--path-small); font-weight: 600; }
+
+@media (max-width: 480px) {
+  .unitCard { padding: 14px; }
+  .unitCard h2 { font-size: calc(1.25rem + var(--font-size-offset, 0px)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .meter > span { transition: width 200ms ease-out; }
+}
+
+/* COURSE-003: exam focus and the unit 28 recommendation */
+.focus { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; }
+.focus legend { margin-bottom: 4px; padding: 0; font-size: var(--path-small); font-weight: 600; }
+.focusOptions { display: flex; flex-wrap: wrap; gap: 8px; }
+.focusOptions label { position: relative; display: inline-flex; align-items: center; min-width: 88px; min-height: 44px; justify-content: center; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-weight: 600; cursor: pointer; }
+.focusOptions label:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
+.focusOptions label:has(input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.focusOptions input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.recommendation { display: grid; gap: 6px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--detail); }
+.recommendation h3 { margin: 0; font-size: calc(1.05rem + var(--font-size-offset, 0px)); }
+.recommendation > p:not(.muted) { margin: 0; line-height: 1.55; }
+/* COURSE-005: descriptor self-review */
+.selfReview { padding: 2px 14px 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); }
+.selfReview > summary { display: flex; align-items: center; min-height: 48px; font-weight: 650; cursor: pointer; }
+.selfReview .notice { margin: 8px 0; padding: 10px 12px; border-radius: var(--radius-control); background: var(--detail); font-size: var(--path-small); line-height: 1.5; }
+.descriptorBlock { display: grid; gap: 8px; margin-top: 10px; }
+.descriptorBlock h4 { margin: 0; font-size: calc(1rem + var(--font-size-offset, 0px)); }
+.descriptors { display: grid; gap: 12px; margin: 0; }
+.descriptors dt { font-weight: 650; }
+.descriptors dd { margin: 4px 0 0; color: var(--text); font-size: var(--path-small); line-height: 1.55; }

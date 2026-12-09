@@ -17,6 +17,9 @@ import { writingCopy } from "@/i18n/writing";
 import { checkAnswer, type CheckResult } from "./check";
 import type { WritingLesson, WritingTask } from "./lessons";
 import { lessonFromRow, localizedText, useLessonContent } from "@/features/lesson-content";
+import { writingExamCopy } from "@/i18n/writing-exam";
+import { ExamWritingSession } from "./exam-writing-session";
+import type { ExamWritingLevel, ExamWritingTask } from "./exam-writing";
 import styles from "./writing-practice.module.css";
 
 const levels = ["A0", "A1", "A2", "B1"] as const;
@@ -24,29 +27,60 @@ const levels = ["A0", "A1", "A2", "B1"] as const;
 export function WritingPractice() {
   const { locale } = useLocale();
   const contentQuery = useLessonContent("writing");
-  const writingLessons = (contentQuery.data ?? []).map(row => lessonFromRow<WritingLesson>(row));
+  const rows = contentQuery.data ?? [];
+  const writingLessons = rows.filter(row => row.format !== "exam-writing").map(row => lessonFromRow<WritingLesson>(row));
+  // WRITING-003: exam-format tasks form their own collection with a level filter.
+  const examTasks = rows.filter(row => row.format === "exam-writing").map(row => lessonFromRow<ExamWritingTask>(row));
   const t = writingCopy[locale];
+  const e = writingExamCopy[locale];
   const content = learningContentLocale(locale);
+  const [collection, setCollection] = useState<"guided" | "exam">("guided");
   const [level, setLevel] = useState<"all" | WritingLesson["level"]>("all");
+  const [examLevel, setExamLevel] = useState<"all" | ExamWritingLevel>("all");
   const [lesson, setLesson] = useState<WritingLesson | null>(null);
+  const [examTask, setExamTask] = useState<ExamWritingTask | null>(null);
   const [returned, setReturned] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { if (returned && !lesson) heading.current?.focus(); }, [returned, lesson]);
-  useLessonParam(id => { const found = writingLessons.find(item => item.id === id); if (found) setLesson(found); return Boolean(found); }, "lesson", contentQuery.isSuccess);
+  useEffect(() => { if (returned && !lesson && !examTask) heading.current?.focus(); }, [returned, lesson, examTask]);
+  useLessonParam(id => {
+    const found = writingLessons.find(item => item.id === id); if (found) { setLesson(found); return true; }
+    const exam = examTasks.find(item => item.id === id); if (exam) { setCollection("exam"); setExamTask(exam); return true; }
+    return false;
+  }, "lesson", contentQuery.isSuccess);
+  if (examTask) return <ExamWritingSession key={examTask.id} task={examTask} onBack={() => { setExamTask(null); setReturned(true); }} />;
   if (lesson) return <WritingSession key={lesson.id} lesson={lesson} onExit={() => { setLesson(null); setReturned(true); }} />;
   const shown = writingLessons.filter(item => level === "all" || item.level === level);
+  const shownExam = examTasks.filter(item => examLevel === "all" || item.level === examLevel);
+  const loadState = contentQuery.isPending ? <p role="status" className={styles.empty}>{locale === "vi" ? "Đang tải bài viết…" : locale === "es" ? "Cargando ejercicios…" : "Loading writing lessons…"}</p>
+    : contentQuery.isError ? <p role="alert" className={styles.empty}>{locale === "vi" ? "Không thể tải bài viết. Hãy thử tải lại trang." : locale === "es" ? "No se pudieron cargar los ejercicios. Recarga la página." : "Writing lessons could not be loaded. Please reload the page."}</p> : null;
 
   return <section className={styles.panel} aria-labelledby="writing-title" lang={locale}>
     <header className={styles.heading}>
       <h1 id="writing-title" ref={heading} tabIndex={-1}>{t.title}</h1>
       <p>{t.description}</p>
     </header>
+    <fieldset className={styles.filters}><legend>{e.collection}</legend>
+      {(["guided", "exam"] as const).map(value => <label key={value}><input type="radio" name="writing-collection" checked={collection === value} onChange={() => setCollection(value)} />{value === "guided" ? e.guided : e.exam}</label>)}
+    </fieldset>
+    {collection === "exam" ? <>
+      <fieldset className={styles.filters}><legend>{t.level}</legend>
+        {(["all", "A2", "B1", "B2"] as const).map(value => <label key={value}><input type="radio" name="writing-exam-level" checked={examLevel === value} onChange={() => setExamLevel(value)} />{value === "all" ? t.all : value}</label>)}
+      </fieldset>
+      {loadState}
+      {contentQuery.isSuccess && (examTasks.length === 0 ? <p role="status" className={styles.empty}>{e.empty}</p> : <div className={styles.cards}>{shownExam.map(item => <AppCard className={styles.card} key={item.id}>
+        <PenLine size={24} aria-hidden="true" /><span className={styles.level}>{item.level}</span><FinishedBadge section="writing" id={item.id} />
+        <p className={styles.meta}>{e.kinds[item.kind]}{item.format.exam !== "general" ? ` · ${e.format(item.format)}` : ""}</p>
+        <h2 lang="en">{item.title}</h2>
+        <p lang={content}>{localizedText(item.brief, content)}</p>
+        <p className={styles.meta}>{item.phase === 1 ? e.phase1 : e.phase2} · {e.suggested(item.minutes)}</p>
+        <button type="button" className={styles.primary} aria-label={`${e.open}: ${item.title}`} onClick={() => setExamTask(item)}>{e.open}<ArrowRight size={17} aria-hidden="true" /></button>
+      </AppCard>)}</div>)}
+      <details className={styles.notice}><summary>ⓘ {e.examTitle}</summary><p>{e.examNotice}</p></details>
+    </> : <>
     <fieldset className={styles.filters}><legend>{t.level}</legend>
       {(["all", ...levels] as const).map(value => <label key={value}><input type="radio" name="writing-level" checked={level === value} onChange={() => setLevel(value)} />{value === "all" ? t.all : value}</label>)}
     </fieldset>
-    {contentQuery.isPending ? <p role="status" className={styles.empty}>{locale === "vi" ? "Đang tải bài viết…" : locale === "es" ? "Cargando ejercicios…" : "Loading writing lessons…"}</p>
-      : contentQuery.isError ? <p role="alert" className={styles.empty}>{locale === "vi" ? "Không thể tải bài viết. Hãy thử tải lại trang." : locale === "es" ? "No se pudieron cargar los ejercicios. Recarga la página." : "Writing lessons could not be loaded. Please reload the page."}</p>
-        : writingLessons.length === 0 ? <p role="status" className={styles.empty}>{locale === "vi" ? "Chưa có bài viết nào được xuất bản." : locale === "es" ? "Todavía no hay ejercicios publicados." : "No writing lessons have been published yet."}</p> : null}
+    {loadState ?? (writingLessons.length === 0 ? <p role="status" className={styles.empty}>{locale === "vi" ? "Chưa có bài viết nào được xuất bản." : locale === "es" ? "Todavía no hay ejercicios publicados." : "No writing lessons have been published yet."}</p> : null)}
     {contentQuery.isSuccess && shown.length ? <div className={styles.cards}>{shown.map(item => <AppCard className={styles.card} key={item.id}>
       <PenLine size={24} aria-hidden="true" /><span className={styles.level}>{item.level}</span><FinishedBadge section="writing" id={item.id} />
       <h2>{localizedText(item.title, content)}</h2>
@@ -55,6 +89,7 @@ export function WritingPractice() {
       <button type="button" className={styles.primary} aria-label={`${t.start}: ${localizedText(item.title, content)}`} onClick={() => setLesson(item)}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button>
     </AppCard>)}</div> : contentQuery.isSuccess ? <p className={styles.empty} role="status">{t.emptyLevel}</p> : null}
   {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<details className={styles.notice}><summary>ⓘ {t.eyebrow}</summary><p>{t.notice}</p></details>
+    </>}
   </section>;
 }
 

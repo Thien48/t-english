@@ -91,3 +91,15 @@ Approved plan: `docs/migrations/0022-content-010-cefr-relevel.md`.
 - **Tracks.** The TOEIC/IELTS track words are unchanged. Each word shows its CEFR level; a TOEIC word that CEFR-J does not list keeps the track's B1 target.
 - **Set ids.** `node scripts/content-010-set-map.mjs --old <previous data>` wrote `set-id-map.tsv`, the browser move list `src/features/word-sets/data/set-moves.json`, `FE/db/migration/V24__content_010_relevel_learned_words.sql` and the recovery script `docs/migrations/0022-content-010-inverse.sql`. 4,470 of 5,016 words changed set.
 - **Rebuild order** (unchanged): `build-word-sets` → `apply-word-example-replacements` → `build-unit-word-sets` → `build-track-word-sets`. Two Tatoeba sentences that became shared within one set were replaced (`slow`, `consonant`).
+
+## Extended entries by part of speech (VOCAB-015)
+
+Each word-set row taught one meaning with no part of speech, and some rows mixed two (A1 *present*: Vietnamese "hiện tại" with the definition "gift"; *light*: "ánh sáng" with "not heavy"). A1 is the pilot; the other levels follow after review.
+
+- `entries/<level>.txt`: one line per word and part of speech. `word|*pos|vi|definition` is the row's own sense (empty cells keep the row); `word|pos|vi|definition|example en|example vi` adds another use. Parts of speech: noun verb adj adv pron det prep conj modal intj num.
+- `entries/<level>-relations.txt`: `word|+pos|synonyms|opposites|phrases` per part of speech and `word|~|family` per word. Phrases must contain the word or a regular form of it.
+- `node scripts/build-word-entries.mjs <level> [--check] [--apply-fixes]` validates both files and writes `src/features/word-sets/data/entries/<level>.json`, loaded only when a row is expanded. `--apply-fixes` writes a main line's meaning or definition back to `topics/<level>.txt` and `source/ngsl.csv` and logs it in `entries/pos-fixes.txt`; an example that no longer fits goes in `example-replacements.txt` (reason `S`).
+- `build-word-sets.mjs` copies each row's main part of speech (`pos`) from `entries/<level>.txt`, and `build-unit-word-sets.mjs` takes a unit word's meaning and definition from the extended entry for the unit's part of speech (an optional 5th cell picks the nth sense).
+- **Rebuild order:** `build-word-entries <level> --apply-fixes` (only after changing a main line) → `build-word-sets` → `apply-word-example-replacements` → `build-word-entries <level>` → `build-unit-word-sets` → `build-track-word-sets`.
+
+Wiktionary (kaikki.org extraction) was tried as the source of synonyms and phrases. Its relations are not tied to the sense being taught (*light* "not heavy" got *bright* and *dark*) and its phrases are rarely learner phrases (*net present value*), so the relations were written for this project instead. Everything in these files is AI-written and awaiting review (VOCAB-015-V2).

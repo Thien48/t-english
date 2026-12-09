@@ -67,7 +67,7 @@ it("requires a session, CSRF and POST", async () => {
   expect((await post(a, { lessonKey: KEY }, { csrf: false })).status).toBe(403);
   expect((await post(a, { lessonKey: KEY }, { headers: { origin: "https://evil.example" } })).status).toBe(403);
   expect((await call("/api/v1/me/lesson-activities", null)).status).toBe(401);
-  expect((await call("/api/v1/me/lesson-activities", a)).status).toBe(405);
+  expect((await call("/api/v1/me/lesson-activities", a, { method: "DELETE" })).status).toBe(405);
   expect(await count("lesson_activity_credits WHERE user_id=$1", [a.id])).toBe(0);
 });
 
@@ -87,6 +87,19 @@ it("concurrent duplicate submits create one credit and one streak day", async ()
   expect(responses.every(response => response.status === 201 || response.status === 200)).toBe(true);
   expect(await count("lesson_activity_credits WHERE user_id=$1", [a.id])).toBe(1);
   expect(await count("learning_activity_days WHERE user_id=$1", [a.id])).toBe(1);
+});
+
+it("GET lists only the owner's own distinct finished lesson keys (COURSE-001)", async () => {
+  const a = await account(["USER"], { timezone: "Asia/Ho_Chi_Minh" }), b = await account(["USER"], { timezone: "Asia/Ho_Chi_Minh" });
+  const empty = await call("/api/v1/me/lesson-activities", a);
+  expect(empty.status).toBe(200);
+  expect(empty.headers.get("cache-control")).toBe("no-store");
+  expect(await empty.json()).toEqual({ lessonKeys: [] });
+  await post(a, { lessonKey: SECOND_KEY }); await post(a, { lessonKey: KEY }); await post(a, { lessonKey: KEY });
+  await post(b, { lessonKey: KEY });
+  expect(await (await call("/api/v1/me/lesson-activities", a)).json()).toEqual({ lessonKeys: [KEY, SECOND_KEY].sort() });
+  expect(await (await call("/api/v1/me/lesson-activities", b)).json()).toEqual({ lessonKeys: [KEY] });
+  expect((await call(`/api/v1/me/lesson-activities?userId=${b.id}`, a)).status).toBe(400);
 });
 
 it("without a profile time zone the credit uses UTC and starts no streak day", async () => {

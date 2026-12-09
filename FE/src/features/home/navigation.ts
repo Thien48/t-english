@@ -2,7 +2,7 @@ import { ArrowLeftRight, BookA, ClipboardCheck, BookOpen, BookText, GraduationCa
 
 // Labels and descriptions live in src/i18n/messages.ts. available:false sections are hidden from navigation.
 export const learningSections = [
-  { slug: "course", labelKey: "learningCourse", descriptionKey: "learningCourseDescription", icon: GraduationCap, available: false },
+  { slug: "course", labelKey: "learningCourse", descriptionKey: "learningCourseDescription", icon: GraduationCap, available: true },
   { slug: "toeic-path", labelKey: "learningToeicPathLabel", descriptionKey: "learningToeicPathDescription", icon: Route, available: true },
   { slug: "listening", labelKey: "learningListeningLabel", descriptionKey: "learningListeningDescription", icon: Headphones, available: true },
   { slug: "reading", labelKey: "learningReadingLabel", descriptionKey: "learningReadingDescription", icon: BookOpen, available: true },
@@ -34,7 +34,7 @@ export const isJapaneseSection = (slug: string) => slug === "japanese" || slug.s
  */
 const group = (slugs: readonly string[]) => slugs.flatMap(slug => availableSections.filter(item => item.slug === slug));
 export const featureGroups = [
-  { titleKey: "learningPathGroup", items: group(["toeic-path", "tests"]) },
+  { titleKey: "learningPathGroup", items: group(["course", "toeic-path", "tests"]) },
   { titleKey: "learningSkills", items: group(["grammar", "listening", "reading", "writing", "speaking", "ipa"]) },
   { titleKey: "learningVocabularyGroup", items: group(["unit-words", "word-sets", "vocabulary"]) },
   { titleKey: "learningTools", items: group(["teleprompter", "japanese", "japanese-vocabulary", "japanese-grammar", "japanese-practice", "japanese-translate"]) },

@@ -33,4 +33,5 @@ export const ProfileForm = dynamic(() => import("@/features/account/components/p
 export const ProgressPanel = dynamic(() => import("@/features/progress/components/progress-panel").then(m => m.ProgressPanel), { loading: SectionLoading });
 export const WordNotebook = dynamic(() => import("@/features/vocabulary/components/word-notebook").then(m => m.WordNotebook), { loading: SectionLoading });
 export const WordSets = dynamic(() => import("@/features/word-sets/word-sets").then(m => m.WordSets), { loading: SectionLoading });
+export const CoursePath = dynamic(() => import("@/features/course/course-path").then(m => m.CoursePath), { loading: SectionLoading });
 export const ToeicPath = dynamic(() => import("@/features/toeic-path/toeic-path").then(m => m.ToeicPath), { loading: SectionLoading });

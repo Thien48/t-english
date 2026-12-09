@@ -5,7 +5,7 @@ money | noun | dinero | I don't have much money with me.
 buy | verb | comprar | I bought a new bag yesterday.
 sell | verb | vender | They sell fruit at the market.
 cost | verb | costar | How much does this shirt cost?
-save | verb | ahorrar | I save some money every month.
+save | verb | ahorrar | I save some money every month. | 2
 customer | noun | cliente | The shop has many customers on Saturday.
 sale | noun | venta; rebajas | These shoes are on sale.
 product | noun | producto | This product is made in Vietnam.
@@ -39,7 +39,7 @@ worry | verb | preocuparse | Don't worry about the test.
 fear | noun | miedo | She has a fear of dogs.
 trouble | noun | problema, apuro | He is in trouble at work.
 excite | verb | emocionar | The news excited the children.
-miss | verb | echar de menos; perder | I miss my family.
+miss | verb | echar de menos; perder | I miss my family. | 2
 hope | verb | esperar | I hope you feel better soon.
 wish | verb | desear | I wish you a happy birthday.
 care | verb | importar | I really care about my friends.

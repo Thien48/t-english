@@ -1,5 +1,12 @@
 # Progress
 
+## 2026-12-08 — VOCAB-015 A1 entries by part of speech (V1 pass; V2 waits on the user)
+
+- Checked the system after an unexpected shutdown: git fsck clean, no lock files, no truncated or NUL-filled working files, JSON valid, harness/lint/typecheck pass.
+- User request: word rows by part of speech with an extended entry (example *desert*). Choices: full entry, Wiktionary source, A1 pilot. Wiktionary (kaikki.org) relations proved unusable (not tied to the taught sense, non-learner phrases); the user chose entries written for this project.
+- A1: 827 words, 1,045 senses in `FE/scripts/word-lists/entries/a1.txt` and `a1-relations.txt`; `build-word-entries.mjs` writes `data/entries/a1.json` (lazy chunk). Rows carry `pos`; 79 rows that mixed parts of speech fixed at the source (`entries/pos-fixes.txt`), 26 examples replaced (22 rewrite VOCAB-014-approved lines), unit sets take the meaning of their own part of speech (55 changed).
+- UI: part-of-speech tag on the row; expanded row shows relations, other uses per part of speech and the word family, EN/VI/ES/JA. V1 PASS (817 unit tests, lint, typecheck, e2e desktop + mobile, axe). Nothing committed.
+
 ## 2026-12-06 — READING-005 completed
 
 - The user reviewed the B1–B2 exam reading screens and content and the 20 reworded grammar drills and answered "Tôi đã duyệt xong, hoàn tất đi". Recorded READING-005-V2 and V3 (pass, fingerprint of the 19 reviewed files unchanged from V1), status `completed`.
@@ -1705,3 +1712,49 @@ Added ARCH-001..ARCH-007 (all pending, P1, STRICT) at the user's request. ARCH-0
 ## 2026-12-05 — CONTENT-014 completed
 
 - The user approved V2 and asked whether old lessons were deleted. Checked against HEAD 9107f7c: no file deleted; 143 lesson documents with identical keys (reading 58, listening 42, speaking 39, writing 4), 50 grammar points / 448 drills, 5,016 word-set words (288 → 293 sets after the CEFR regrouping), 28 units / 718 unit words. Nothing imported into or deleted from any database.
+
+## 2026-12-06 — LISTENING-010 implemented, blocked on V2 and V3
+
+- LISTENING-010 (STANDARD, static content, no database or migration): 12 B1–B2 TOEIC Part 3/4 sets that come with a graphic (8 tables or schedules, 4 plans) and one graphic question plus one implied-meaning question each; 12 IELTS-style sets for Sections 2–4 (3 plan labelling, 3 matching, 3 multiple-answer choice, 3 note/table/flow-chart completion). All are original and read by the browser voice; the interface says there is a single accent.
+- New: `phase2-listening.ts` (types, scoring, validators), `listening-plans.ts` (7 SVG plans with text versions; the text of a labelling plan never names a place), `toeic-graphic-sets.ts`, `ielts-listening-sets.ts`, `ielts-listening-session.tsx`, `listening-graphics.tsx`, `i18n/listening-phase2.ts` (EN/VI/ES/JA), schemas and registration for formats `ielts-listening-match|multi|notes` and for `graphic`/`kind` on TOEIC Part 3/4. Letters are picked with a picker or checkboxes (tap and keyboard, never drag).
+- Review found and fixed: the first plan text revealed place names (validator rule added), a completion table broke at 375px (rows now stack), the entrance label was invisible, and match rows were far apart on desktop (plan beside the pickers from 1000px).
+- Also changed: `scroll-economy.spec.ts` TOEIC step retries until the collection switches (it clicked before hydration and failed at random, unrelated to this feature); `lesson-activity-keys.json` regenerated (+24 keys).
+- V1: lint, typecheck, build, unit 760/760, `import-lessons --check` 216 valid, e2e across desktop/tablet/mobile with axe. Not done: item types L10–L13 in `course/item-types.ts` stay `missing` until V3 passes; lesson documents are not imported into any database. Review list: `harness/content-audit/listening-010-review.md`. Captures: `docs/reviews/evidence/LISTENING-010/2026-12-06`. Not committed.
+
+## 2026-12-06 — WRITING-003 implemented, blocked on V2 and V3
+
+- Started at the user's request before WRITING-001 V2 (dependency still blocked). STANDARD, static content, no database or migration.
+- 24 original tasks in `features/writing/exam-writing-tasks.ts`: Phase 1 A2 (2 short messages, 1 picture set, 2 TOEIC emails, 1 GT letter, 2 opinion paragraphs) and Phase 2 B1–B2 (2 picture sets, 3 TOEIC emails, 2 TOEIC Q8 essays, 3 GT letters, Academic bar chart / table / process, 3 Task 2 essays). Pictures reuse the LISTENING-009 illustrations.
+- `exam-writing.ts`: inflection-aware picture-sentence check (one sentence, both words, a/an, agreement, base verb after be, capitals), word count, rule-based draft checks, validator (official minimums 150/250/300). `exam-writing-session.tsx`: optional timer, planner, live count, draft checks, IELTS-criteria self-check, model after about 20 words or on request, delete control. Drafts live only in React state: no request, no browser storage.
+- Server: format `exam-writing` with a zod schema, registered in lesson documents (`import-lessons --check` 240 valid); `read-api.ts` and `lesson-content.ts` read a writing `task` body. Writing page has a "Đề thi" collection with a level filter. The writing filter pills now anchor their hidden radio (`position: relative`).
+- Self-review fixes: bar chart axis ticks and legend overlap; three negative checklist points reworded.
+- V1 pass (lint, typecheck, build, unit 776/776, e2e on three viewports with axe). Review list `harness/content-audit/writing-003-review.md`; captures `docs/reviews/evidence/WRITING-003/2026-12-06`. Item types W04–W08 stay `missing` until review. Not committed.
+## 2026-12-06 — COURSE-001 implemented, blocked on review and a server test run
+
+- Started at the user's request before ONBOARD-001, WRITING-001 and LISTENING-008 were reviewed. The user chose a general course path that reuses the TOEIC path's weekly word sets and IPA groups (one content source); the TOEIC path is unchanged.
+- `features/course/phase1-units.ts`: units 1–20 (1A 1–8, 1B 9–20), each with word sets, pronunciation, one GRAMMAR-001 point and one listening/reading/speaking/writing lesson from the published catalogs, checkpoints at 4/8/12/16/20, estimated time. `course-progress.ts`: done from this browser, from server credits, from word-set practice, or by tick; guests keep everything in memory. `course-path.tsx`: current unit with one Continue action first, stages collapsed below. Navigation: "Khóa học" is now available (home and guest).
+- Server: new `GET /api/v1/me/lesson-activities` returns the owner's distinct credited keys (no migration). Its test in `tests/server/owner-lesson-activities.test.ts` is written but not run (needs the PostgreSQL runner under an approved plan). `docs/api-contracts.md` updated; e2e fixture serves it.
+- Tests updated because they asserted the course was hidden: navigation-copy, guest-learning, section-unavailable, locale-visual-review.
+- V1 (FE): lint, typecheck, build, unit, full e2e (after fixes). Review: `harness/content-audit/course-001-units.md`, captures `docs/reviews/evidence/COURSE-001/2026-12-06`. Not committed.
+## 2026-12-06 — COURSE-003 implemented, blocked on review
+
+- Started at the user's request before COURSE-001 and WRITING-003 were reviewed. The course path now runs units 1–28: stage 1C (units 21–28) depends on an exam focus (TOEIC or IELTS) picked on the unit card; switching keeps every mark. Level check A2 → unit 21, B1 → unit 28.
+- Unit 28 starts with the TEST-001 Phase 1 mock (`/tests?mock=toeic|ielts` opens the mock tab) and shows the next track with the plan's CEFR explanation (TOEIC 650 ≈ B1, IELTS 6.5 upper B2), the result of a full mock of the same focus taken in this page view (memory only, `features/tests/mock-result.ts`) and a no-promise line. The IELTS 6.5 track does not exist yet and the copy says so.
+- Gaps noted for review: no grammar points for passive, relative clauses and word forms; IELTS focus mixes GT and Academic.
+- V1: lint, typecheck, build, unit 794/794, course-path and tests e2e on three viewports. Review `harness/content-audit/course-003-units.md`; captures `docs/reviews/evidence/COURSE-003/2026-12-06`. Not committed.
+## 2026-12-06 — COURSE-005 part 1 implemented (IELTS 6.5 track), AC2 split into TEST-002
+
+- The user chose to split COURSE-005: part 1 (AC1, AC3, AC4) now; the full-length IELTS tests (AC2) became TEST-002 (pending; COURSE-005 depends on it).
+- `features/course/ielts-track-units.ts`: units 29–72 for the IELTS focus (2I-a 29–48 B1, 2I-b 49–64 B2, 2I-c 65–72 tests), Academic or General Training picked on the unit card; only reading and Task 1 differ, other marks stay. Units are named after their grammar point. Lessons repeat because the app has few IELTS B1–B2 lessons (marked review).
+- `ielts-descriptors.ts`: our paraphrases of the public Writing (May 2023) and Speaking descriptors, bands 5–7, EN/VI/ES, linked; the self-review states that no band is given and that a reliable band needs a qualified teacher.
+- Next `Link` does not fire `hashchange`, so in-page course links are plain anchors.
+- V1: lint, typecheck, build, unit 802/802, course-path and tests e2e on 3 viewports. Review `harness/content-audit/course-005-review.md`; captures `docs/reviews/evidence/COURSE-005/2026-12-06`. Not committed.
+## 2026-12-06 — Grammar search: one focus ring
+
+- The grammar search showed two focus rings: the global `body :is(input):focus-visible` rule outranked `.searchBox input { outline: none }`. Added `.searchBox input:focus-visible { outline: none }`; the box keeps its `:focus-within` ring. Lint clean, grammar e2e 25 passed. Not committed. The user asked to shut the computer down afterwards.
+
+### 2026-12-06 — TEST-002 blocked on review; nothing committed
+
+- TEST-002 (full-length IELTS Listening 40 + Reading 40 for Academic and General Training, original content) has V1 passing. Tests → "Đề IELTS đầy đủ"; course units 65–72 link to `tests?full=<variant>`. No band is shown.
+- Open: V2 captures `docs/reviews/evidence/TEST-002/2026-12-06` (48 PNG); V3 item review `harness/content-audit/test-002-review.md` (120 items, keys and evidence). It also needs LISTENING-010 completed before it can be completed.
+- Only COURSE-004 is left pending (TOEIC 650 track, needs a scope decision vs COURSE-006). HEAD 083f50b, tree dirty, nothing committed.

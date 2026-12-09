@@ -15,15 +15,17 @@ import { useLocale } from "@/i18n/locale-provider";
 import { learningContentLocale } from "@/i18n/messages";
 import { listeningCopy } from "@/i18n/listening";
 import { listeningToeicCopy } from "@/i18n/listening-toeic";
+import { listeningPhase2Copy } from "@/i18n/listening-phase2";
 import { optionLetter } from "@/i18n/reading-toeic";
 import { useScriptSpeech, type Segment } from "../use-script-speech";
 import type { ToeicListeningSet } from "../toeic-listening";
+import { ListeningGraphic } from "./listening-graphics";
 import styles from "./listening-practice.module.css";
 
 type Question = { id: string; prompt: string; options: readonly string[]; correctIndex: number; explanation: Record<string, string> };
 
 export function ToeicListeningSession({ set, onExit }: { set: ToeicListeningSet; onExit: () => void }) {
-  const { locale } = useLocale(); const l = listeningCopy[locale]; const x = listeningToeicCopy[locale]; const content = learningContentLocale(locale);
+  const { locale } = useLocale(); const l = listeningCopy[locale]; const x = listeningToeicCopy[locale]; const p2 = listeningPhase2Copy[locale]; const content = learningContentLocale(locale);
   const speech = useScriptSpeech(); const [speed, setSpeed] = useState(1);
   const [answers, setAnswers] = useState<Record<string, number>>({}); const [submitted, setSubmitted] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null); const result = useRef<HTMLHeadingElement>(null);
@@ -69,11 +71,12 @@ export function ToeicListeningSession({ set, onExit }: { set: ToeicListeningSet;
       {set.part !== 2 && !compact && playButton(set.id, x.playScript, lines)}
     </div>
     {speech.error && <p role="alert" className={styles.error}>{l[speech.error]}</p>}
+    {set.part !== 2 && set.graphic && <><p className={styles.hint}>{p2.graphicHint}</p><ListeningGraphic graphic={set.graphic} /></>}
     {!submitted && <form className={styles.questions} onSubmit={event => { event.preventDefault(); if (!submitted && complete) { speech.stop(); setSubmitted(true); } }}>
       <h2 className={compact ? styles.srOnly : undefined}>{l.quiz}</h2>
       <StepNavigator count={questions.length} current={step.index} onSelect={step.go} answered={questions.map(question => answers[question.id] !== undefined)} />
       {questions.map((question, index) => <fieldset className={styles.question} key={question.id} hidden={index !== step.index} tabIndex={-1} ref={index === step.index ? node => { step.focusRef.current = node; } : undefined}>
-        <legend lang={set.part === 2 ? locale : "en"}>{set.part === 2 ? question.prompt : `${index + 1}. ${question.prompt}`}</legend>
+        <legend lang={set.part === 2 ? locale : "en"}>{set.part === 2 ? question.prompt : `${index + 1}. ${question.prompt}`}{set.part !== 2 && set.questions[index].kind && set.questions[index].kind !== "detail" && <span className={styles.kindTag} lang={locale}>{set.questions[index].kind === "graphic" ? p2.graphicQuestion : p2.impliedQuestion}</span>}</legend>
         {set.part === 2 && playButton(`${set.id}:${question.id}`, `${x.playItem} ${index + 1}`, part2Script(index))}
         {question.options.map((option, optionIndex) => <label key={optionIndex}>
           <input type="radio" name={`${set.id}-${question.id}`} checked={answers[question.id] === optionIndex} onChange={() => setAnswers(current => ({ ...current, [question.id]: optionIndex }))} />

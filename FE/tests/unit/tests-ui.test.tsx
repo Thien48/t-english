@@ -142,3 +142,43 @@ describe("mock test timers", () => {
     expect(screen.getByText(/Kết quả chỉ gồm số câu đúng|Gợi ý học tập của biên tập viên/)).toBeVisible();
   });
 });
+
+// TEST-002: the full-length IELTS test, opened from the course with the learner's variant.
+describe("full IELTS test", () => {
+  beforeEach(() => { vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] }); });
+  afterEach(() => { vi.useRealTimers(); window.history.replaceState(null, "", "/"); });
+
+  it("opens with the course's variant, runs Reading in exam mode for 60 minutes and reports three sections without a band", async () => {
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    window.history.replaceState(null, "", "/guest/tests?full=general_training");
+    open();
+    expect(await screen.findByRole("heading", { name: "Đề IELTS đầy đủ" })).toBeVisible();
+    expect(screen.getByRole("radio", { name: "General Training" })).toBeChecked();
+    expect(screen.getByText(/Không hiển thị band IELTS/)).toBeVisible();
+    await user.click(screen.getByRole("radio", { name: "Thi" }));
+    await user.click(screen.getByRole("radio", { name: "Chỉ phần Đọc" }));
+    await user.click(screen.getByRole("button", { name: "Làm đề đầy đủ" }));
+    expect(await screen.findByRole("heading", { level: 1, name: /Câu 1\/40/ })).toBeVisible();
+    expect(timerText()).toBe("60:00");
+    expect(screen.getByText(/Đề IELTS đầy đủ · General Training · Thi/)).toBeVisible();
+    expect(screen.getByText(/Bike repair shops in Kingsford/)).toBeVisible();
+    await user.click(screen.getByRole("radio", { name: "B Pedal Doctor" }));
+    await act(async () => { vi.advanceTimersByTime(60 * 60_000); });
+    expect(await screen.findByRole("heading", { level: 1, name: "Kết quả" })).toBeVisible();
+    expect(screen.getByText("Đúng 1/40 câu")).toBeVisible();
+    for (const part of ["Reading Section 1", "Reading Section 2", "Reading Section 3"]) expect(screen.getByText(part)).toBeVisible();
+    expect(screen.getByText("Nhãn sẵn sàng")).toBeVisible();
+    expect(screen.queryByText("Tự đánh giá Nói và Viết")).toBeNull();
+  });
+
+  it("Listening has 40 questions over four parts", async () => {
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    open();
+    await user.click(screen.getByRole("button", { name: "Đề IELTS đầy đủ" }));
+    await user.click(screen.getByRole("radio", { name: "Chỉ phần Nghe" }));
+    await user.click(screen.getByRole("button", { name: "Làm đề đầy đủ" }));
+    expect(await screen.findByRole("heading", { level: 1, name: /Câu 1\/40/ })).toBeVisible();
+    expect(timerText()).toBe("32:00");
+    expect(screen.getByText("1. Name: Daniel ____")).toBeVisible();
+  });
+});

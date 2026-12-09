@@ -83,9 +83,9 @@ function localized(value: unknown, locale: Locale): unknown {
   return Object.fromEntries(entries.map(([key, item]) => [key, localized(item, locale)]));
 }
 
-/** The lesson object inside a document body: speaking `topic` or exam `task`; listening/reading exam `set`; otherwise `lesson`. */
+/** The lesson object inside a document body: speaking `topic` or exam `task`; writing exam `task` (WRITING-003); listening/reading exam `set`; otherwise `lesson`. */
 function bodyItem(section: LessonSection, body: Record<string, unknown>): Record<string, unknown> | undefined {
-  const item = section === "speaking" ? body.topic ?? body.task : "set" in body ? body.set : body.lesson;
+  const item = section === "speaking" ? body.topic ?? body.task : section === "writing" && "task" in body ? body.task : "set" in body ? body.set : body.lesson;
   return item && typeof item === "object" ? item as Record<string, unknown> : undefined;
 }
 
