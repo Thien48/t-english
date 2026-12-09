@@ -1,0 +1,963 @@
+{
+  "schema_version": 1,
+  "researched_on": "2026-11-17",
+  "locale": "vi",
+  "purpose": "research_only",
+  "policy_vi": "source_summary_vi và duration là nội dung nguồn; learning_focus, entry_vi, target_vi và review_suggestion_vi là biên tập để sử dụng. Các nhóm điểm không phải kiểm tra xếp lớp được chuẩn hóa. '0' ở tên bài là cách nói người mới học, không phải điểm TOEIC tối thiểu.",
+  "roadmaps": [
+    {
+      "id": "ielts-foundation-65",
+      "exam": "ielts",
+      "title_vi": "Nền tảng đến IELTS 6.5",
+      "basis": "source_summary_with_editorial_practice",
+      "skill_ids": [
+        "ielts-listening",
+        "ielts-reading",
+        "ielts-speaking",
+        "ielts-writing"
+      ],
+      "variants": [
+        "academic"
+      ],
+      "general_training_adaptation": {
+        "basis": "editorial_adaptation",
+        "source_ids": [
+          "src-25",
+          "src-28"
+        ],
+        "note_vi": "Có thể dùng thứ tự học chung; thay nội dung Reading bằng General Training và Task 1 bằng viết thư. Đây là điều chỉnh của bộ nghiên cứu, không phải lộ trình General Training công bố bởi eStudyMe."
+      },
+      "source_ids": [
+        "src-03",
+        "src-04"
+      ],
+      "resource_ids": [
+        "res-03",
+        "res-04",
+        "res-06",
+        "res-07",
+        "res-08",
+        "res-09",
+        "res-10",
+        "res-11",
+        "res-21"
+      ],
+      "target_scores": {
+        "scale": "ielts_overall_band",
+        "values": [
+          6.5
+        ]
+      },
+      "source_timing_notes": [
+        {
+          "source_ids": [
+            "src-04"
+          ],
+          "estimate": {
+            "min": 9,
+            "max": 12,
+            "unit": "months",
+            "source_ids": [
+              "src-04"
+            ],
+            "is_estimate": true
+          },
+          "note_vi": "Ước tính toàn lộ trình của bài 2026; giai đoạn cuối khoảng hai tháng. Không cộng vào ước tính của bài 2021."
+        }
+      ],
+      "stages": [
+        {
+          "id": "ielts-foundation-65-1",
+          "title_vi": "Xây nền",
+          "entry_vi": "Mới bắt đầu hoặc hổng nền tảng",
+          "target_vi": "Sẵn sàng học theo dạng bài",
+          "source_summary_vi": "Ôn ngữ pháp, từ vựng, nghe cơ bản và phát âm.",
+          "source_ids": [
+            "src-03"
+          ],
+          "duration": {
+            "min": 2,
+            "max": 3,
+            "unit": "months",
+            "source_ids": [
+              "src-03"
+            ],
+            "is_estimate": true
+          },
+          "duration_unknown_reason": null,
+          "learning_focus": [
+            {
+              "skill_id": "ielts-listening",
+              "focus_vi": "Nghe câu ngắn và kiểm tra từ đã nhận ra.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-reading",
+              "focus_vi": "Đọc đoạn vừa sức, ghi lại câu chưa hiểu.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-speaking",
+              "focus_vi": "Thu âm từ và câu ngắn.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-writing",
+              "focus_vi": "Viết câu có chủ ngữ, động từ và ý rõ ràng.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "Dùng một đoạn mới để kiểm tra hiểu ý; chưa gán band chỉ từ số từ đã học.",
+          "review_basis": "editorial_synthesis"
+        },
+        {
+          "id": "ielts-foundation-65-2",
+          "title_vi": "Tiếp cận bài thi",
+          "entry_vi": "Đã có kiến thức cơ bản",
+          "target_vi": "Làm quen bốn kỹ năng theo nhiệm vụ",
+          "source_summary_vi": "Luyện riêng kỹ năng; viết và nói cần phản hồi.",
+          "source_ids": [
+            "src-03"
+          ],
+          "duration": {
+            "min": 3,
+            "max": 4,
+            "unit": "months",
+            "source_ids": [
+              "src-03"
+            ],
+            "is_estimate": true
+          },
+          "duration_unknown_reason": null,
+          "learning_focus": [
+            {
+              "skill_id": "ielts-listening",
+              "focus_vi": "Thử từng phần nghe.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-reading",
+              "focus_vi": "Tìm bằng chứng cho đáp án.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-speaking",
+              "focus_vi": "Mở rộng câu trả lời từ trải nghiệm cá nhân.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-writing",
+              "focus_vi": "Viết đoạn có ý chính và câu hỗ trợ.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "Nhận diện dạng bài còn yếu, ghi lỗi và cách sửa; xin phản hồi cho bài nói/viết.",
+          "review_basis": "editorial_synthesis"
+        },
+        {
+          "id": "ielts-foundation-65-3",
+          "title_vi": "Luyện đề hướng tới 6.5",
+          "entry_vi": "Đã làm được từng dạng bài",
+          "target_vi": "IELTS overall 6.5",
+          "source_summary_vi": "Luyện đề, cải thiện tốc độ và tăng mức độ chủ động.",
+          "source_ids": [
+            "src-03",
+            "src-04"
+          ],
+          "duration": null,
+          "duration_unknown_reason": "Nguồn không nêu thời lượng cho riêng giai đoạn này; không tự gán.",
+          "learning_focus": [
+            {
+              "skill_id": "ielts-listening",
+              "focus_vi": "Làm bài đầy đủ, nghe lại phần sai sau khi chấm.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-reading",
+              "focus_vi": "Đọc có bấm giờ rồi phân tích lỗi.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-speaking",
+              "focus_vi": "Tập nói dài và trả lời câu hỏi tiếp nối.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-writing",
+              "focus_vi": "Hoàn thành cả hai nhiệm vụ rồi sửa theo tiêu chí.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "Đánh giá từng kỹ năng trên nhiều lần làm bài; điểm luyện tập không phải chứng chỉ.",
+          "review_basis": "editorial_synthesis"
+        }
+      ]
+    },
+    {
+      "id": "ielts-academic-7plus",
+      "exam": "ielts",
+      "title_vi": "IELTS Academic theo nhóm nền tảng → 4.5–6.0 → 6.0–7.0+",
+      "basis": "source_summary_with_editorial_practice",
+      "skill_ids": [
+        "ielts-listening",
+        "ielts-reading",
+        "ielts-speaking",
+        "ielts-writing"
+      ],
+      "variants": [
+        "academic"
+      ],
+      "general_training_adaptation": {
+        "basis": "editorial_adaptation",
+        "source_ids": [
+          "src-25",
+          "src-28"
+        ],
+        "note_vi": "Có thể dùng thứ tự học chung; thay nội dung Reading bằng General Training và Task 1 bằng viết thư. Đây là điều chỉnh của bộ nghiên cứu, không phải lộ trình General Training công bố bởi eStudyMe."
+      },
+      "source_ids": [
+        "src-05"
+      ],
+      "resource_ids": [
+        "res-05",
+        "res-06",
+        "res-07",
+        "res-08",
+        "res-09",
+        "res-21"
+      ],
+      "target_scores": {
+        "scale": "ielts_overall_band",
+        "values": [
+          6.5,
+          7
+        ]
+      },
+      "source_timing_notes": [],
+      "stages": [
+        {
+          "id": "ielts-academic-7plus-1",
+          "title_vi": "Nền tảng, nhãn nguồn 0–4.5",
+          "entry_vi": "Mới học",
+          "target_vi": "Củng cố trước khi luyện thi",
+          "source_summary_vi": "IPA, ngữ pháp, từ thông dụng, nghe và đọc ngắn.",
+          "source_ids": [
+            "src-05"
+          ],
+          "duration": {
+            "min": 1,
+            "max": 2,
+            "unit": "months",
+            "source_ids": [
+              "src-05"
+            ],
+            "is_estimate": true
+          },
+          "duration_unknown_reason": null,
+          "learning_focus": [
+            {
+              "skill_id": "ielts-listening",
+              "focus_vi": "Chọn đoạn chậm, chủ đề quen.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-reading",
+              "focus_vi": "Đọc đoạn ngắn rồi tóm tắt ý.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-speaking",
+              "focus_vi": "Nói câu ngắn dễ hiểu.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-writing",
+              "focus_vi": "Viết câu đúng cấu trúc.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "Kiểm tra bằng nội dung mới, không suy ra band chính thức từ nhãn giai đoạn.",
+          "review_basis": "editorial_synthesis"
+        },
+        {
+          "id": "ielts-academic-7plus-2",
+          "title_vi": "Nhóm 4.5–6.0",
+          "entry_vi": "Có nền tảng",
+          "target_vi": "Hiểu dạng bài và cách xử lý",
+          "source_summary_vi": "Luyện theo dạng câu hỏi và nhiệm vụ của bốn kỹ năng.",
+          "source_ids": [
+            "src-05"
+          ],
+          "duration": {
+            "min": 2,
+            "max": 3,
+            "unit": "months",
+            "source_ids": [
+              "src-05"
+            ],
+            "is_estimate": true
+          },
+          "duration_unknown_reason": null,
+          "learning_focus": [
+            {
+              "skill_id": "ielts-listening",
+              "focus_vi": "Luyện điền thông tin và chọn đáp án.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-reading",
+              "focus_vi": "Phân biệt ý chính với chi tiết.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-speaking",
+              "focus_vi": "Tập cả ba phần nói.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-writing",
+              "focus_vi": "Phân tích đề và tổ chức đoạn.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "So sánh lỗi lặp giữa các lần luyện, ưu tiên phần còn chưa hiểu.",
+          "review_basis": "editorial_synthesis"
+        },
+        {
+          "id": "ielts-academic-7plus-3",
+          "title_vi": "Nhóm 6.0–7.0+",
+          "entry_vi": "Đã quen bài thi",
+          "target_vi": "Củng cố 6.5 rồi hướng tới 7+",
+          "source_summary_vi": "Làm đề đầy đủ, phân tích lỗi và mở rộng diễn đạt.",
+          "source_ids": [
+            "src-05"
+          ],
+          "duration": {
+            "min": 2,
+            "max": 3,
+            "unit": "months",
+            "source_ids": [
+              "src-05"
+            ],
+            "is_estimate": true
+          },
+          "duration_unknown_reason": null,
+          "learning_focus": [
+            {
+              "skill_id": "ielts-listening",
+              "focus_vi": "Luyện tập trung suốt bài.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-reading",
+              "focus_vi": "Kiểm soát thời gian và suy luận.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-speaking",
+              "focus_vi": "Phát triển lý do, ví dụ cho ý kiến.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-writing",
+              "focus_vi": "Sửa tính rõ ràng và độ chính xác.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "Nhờ đánh giá nói/viết theo tiêu chí; theo dõi kết quả từng phần, không chỉ overall.",
+          "review_basis": "editorial_synthesis"
+        }
+      ]
+    },
+    {
+      "id": "ielts-7-to-8-extension",
+      "exam": "ielts",
+      "title_vi": "Mở rộng IELTS 7.0–8.0: định hướng biên tập",
+      "basis": "editorial_synthesis",
+      "skill_ids": [
+        "ielts-listening",
+        "ielts-reading",
+        "ielts-speaking",
+        "ielts-writing"
+      ],
+      "variants": [
+        "academic"
+      ],
+      "general_training_adaptation": {
+        "basis": "editorial_adaptation",
+        "source_ids": [
+          "src-25",
+          "src-28"
+        ],
+        "note_vi": "Có thể dùng thứ tự học chung; thay nội dung Reading bằng General Training và Task 1 bằng viết thư. Đây là điều chỉnh của bộ nghiên cứu, không phải lộ trình General Training công bố bởi eStudyMe."
+      },
+      "source_ids": [
+        "src-22",
+        "src-32"
+      ],
+      "resource_ids": [
+        "res-22",
+        "res-08",
+        "res-09"
+      ],
+      "target_scores": {
+        "scale": "ielts_overall_band",
+        "values": [
+          7,
+          7.5,
+          8
+        ]
+      },
+      "source_timing_notes": [],
+      "stages": [
+        {
+          "id": "ielts-7-to-8-extension-1",
+          "title_vi": "Tăng độ chính xác và chiều sâu",
+          "entry_vi": "Đã ở quanh mục tiêu 6.5–7 qua đánh giá phù hợp",
+          "target_vi": "Định hướng 7–8, chưa có lịch cố định",
+          "source_summary_vi": "Band cao đòi hỏi kiểm soát ngôn ngữ và lập luận tốt hơn.",
+          "source_ids": [
+            "src-22",
+            "src-32"
+          ],
+          "duration": null,
+          "duration_unknown_reason": "Nguồn không nêu thời lượng cho riêng giai đoạn này; không tự gán.",
+          "learning_focus": [
+            {
+              "skill_id": "ielts-listening",
+              "focus_vi": "Phân tích nguyên nhân bỏ sót ý và cách diễn đạt lại.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-reading",
+              "focus_vi": "Kiểm tra lập luận, quan điểm và chi tiết khó.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-speaking",
+              "focus_vi": "Phát triển lập luận thay vì kéo dài câu máy móc.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "ielts-writing",
+              "focus_vi": "Sửa cách hỗ trợ luận điểm, liên kết ý và lỗi hệ thống.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "Đối chiếu mô tả band và phản hồi chuyên môn; đây không phải khóa 8.0 đã xác minh của eStudyMe.",
+          "review_basis": "editorial_synthesis"
+        }
+      ]
+    },
+    {
+      "id": "toeic-lr-foundation-900plus",
+      "exam": "toeic",
+      "title_vi": "TOEIC Listening/Reading từ nền tảng đến 900+",
+      "basis": "source_summary_with_editorial_practice",
+      "skill_ids": [
+        "toeic-listening",
+        "toeic-reading"
+      ],
+      "variants": [
+        "listening_reading"
+      ],
+      "source_ids": [
+        "src-14"
+      ],
+      "resource_ids": [
+        "res-14",
+        "res-13",
+        "res-17",
+        "res-18",
+        "res-20"
+      ],
+      "target_scores": {
+        "scale": "toeic_lr_total",
+        "values": [
+          350,
+          550,
+          650,
+          750,
+          900
+        ],
+        "milestones_basis": "editorial_selection",
+        "note_vi": "650 nằm trong chặng 550–750; 900+ thuộc chặng cuối, không phải hai chặng mới do nguồn định nghĩa."
+      },
+      "source_timing_notes": [
+        {
+          "source_ids": [
+            "src-14"
+          ],
+          "estimate": null,
+          "note_vi": "Bài cũ trộn nhãn 750–990 và 750–950; khoảng thời gian 350–550 cũng có diễn đạt không nhất quán. Giữ nhãn, không hứa điểm đầu ra."
+        }
+      ],
+      "stages": [
+        {
+          "id": "toeic-lr-foundation-900plus-1",
+          "title_vi": "Nền tảng đến 350",
+          "entry_vi": "Mới học",
+          "target_vi": "Làm quen câu và âm cơ bản",
+          "source_summary_vi": "Xây từ vựng, ngữ pháp, nghe đơn giản trước luyện đề.",
+          "source_ids": [
+            "src-14"
+          ],
+          "duration": {
+            "min": 1.5,
+            "max": 3,
+            "unit": "months",
+            "source_ids": [
+              "src-14"
+            ],
+            "is_estimate": true
+          },
+          "duration_unknown_reason": null,
+          "learning_focus": [
+            {
+              "skill_id": "toeic-listening",
+              "focus_vi": "Nghe câu ngắn để nhận âm và ý.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "toeic-reading",
+              "focus_vi": "Phân tích cấu trúc câu đơn giản.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "Luyện tài liệu vừa sức, kiểm tra hiểu câu mới.",
+          "review_basis": "editorial_synthesis"
+        },
+        {
+          "id": "toeic-lr-foundation-900plus-2",
+          "title_vi": "350–550",
+          "entry_vi": "Đã có nền",
+          "target_vi": "Củng cố hiểu câu và phản hồi",
+          "source_summary_vi": "Mở rộng cụm từ; luyện Part 1–2 rồi tiếp cận hội thoại.",
+          "source_ids": [
+            "src-14"
+          ],
+          "duration": {
+            "min": 1.5,
+            "max": 2,
+            "unit": "months",
+            "source_ids": [
+              "src-14"
+            ],
+            "is_estimate": true
+          },
+          "duration_unknown_reason": null,
+          "learning_focus": [
+            {
+              "skill_id": "toeic-listening",
+              "focus_vi": "Tìm lý do phản hồi phù hợp.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "toeic-reading",
+              "focus_vi": "Học từ trong câu và sửa lỗi chọn từ loại.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "Ghi lỗi và kiểm tra lại bằng câu khác.",
+          "review_basis": "editorial_synthesis"
+        },
+        {
+          "id": "toeic-lr-foundation-900plus-3",
+          "title_vi": "550–750, có mục tiêu 650",
+          "entry_vi": "Đã quen bài cơ bản",
+          "target_vi": "Tăng độ chính xác và tốc độ",
+          "source_summary_vi": "Bắt đầu luyện đề, mở rộng nghe sang bài nói.",
+          "source_ids": [
+            "src-14"
+          ],
+          "duration": {
+            "min": 2,
+            "max": 2,
+            "unit": "months",
+            "source_ids": [
+              "src-14"
+            ],
+            "is_estimate": true
+          },
+          "duration_unknown_reason": null,
+          "learning_focus": [
+            {
+              "skill_id": "toeic-listening",
+              "focus_vi": "Kết hợp nghe hội thoại và bài nói dài.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "toeic-reading",
+              "focus_vi": "Luyện câu và đoạn trong giới hạn thời gian.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "Dùng kết quả đề thử để kiểm tra khoảng cách đến 650 hoặc 750.",
+          "review_basis": "editorial_synthesis"
+        },
+        {
+          "id": "toeic-lr-foundation-900plus-4",
+          "title_vi": "750–990 theo tiêu đề nguồn",
+          "entry_vi": "Nền tảng khá vững",
+          "target_vi": "Hướng tới 900+, không cam kết 990",
+          "source_summary_vi": "Luyện đề, ghi lỗi và xử lý thông tin nhanh hơn.",
+          "source_ids": [
+            "src-14"
+          ],
+          "duration": {
+            "min": 1,
+            "max": 2,
+            "unit": "months",
+            "source_ids": [
+              "src-14"
+            ],
+            "is_estimate": true
+          },
+          "duration_unknown_reason": null,
+          "learning_focus": [
+            {
+              "skill_id": "toeic-listening",
+              "focus_vi": "Theo dõi ý định và thông tin dễ nhầm.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "toeic-reading",
+              "focus_vi": "Đối chiếu thông tin ở nhiều văn bản.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "Theo dõi điểm thành phần và độ ổn định; chưa dùng bảng quy đổi cố định từ số câu đúng.",
+          "review_basis": "editorial_synthesis"
+        }
+      ]
+    },
+    {
+      "id": "toeic-lr-650-eight-weeks",
+      "exam": "toeic",
+      "title_vi": "Lịch tham khảo TOEIC 650+ trong tám tuần",
+      "basis": "source_summary_with_editorial_practice",
+      "skill_ids": [
+        "toeic-listening",
+        "toeic-reading"
+      ],
+      "variants": [
+        "listening_reading"
+      ],
+      "source_ids": [
+        "src-15"
+      ],
+      "resource_ids": [
+        "res-15",
+        "res-17",
+        "res-18",
+        "res-20"
+      ],
+      "target_scores": {
+        "scale": "toeic_lr_total",
+        "values": [
+          650
+        ]
+      },
+      "source_timing_notes": [
+        {
+          "source_ids": [
+            "src-15"
+          ],
+          "estimate": {
+            "min": 8,
+            "max": 8,
+            "unit": "weeks",
+            "source_ids": [
+              "src-15"
+            ],
+            "is_estimate": true
+          },
+          "note_vi": "Nguồn không đặt điểm đầu vào tối thiểu; cần kiểm tra đầu vào, không áp dụng mặc định cho người mất gốc."
+        }
+      ],
+      "stages": [
+        {
+          "id": "toeic-lr-650-eight-weeks-1",
+          "title_vi": "Tuần 1",
+          "entry_vi": "Chưa biết điểm xuất phát",
+          "target_vi": "Xác định điểm mạnh/yếu",
+          "source_summary_vi": "Làm đề chẩn đoán.",
+          "source_ids": [
+            "src-15"
+          ],
+          "duration": {
+            "min": 1,
+            "max": 1,
+            "unit": "weeks",
+            "source_ids": [
+              "src-15"
+            ],
+            "is_estimate": true
+          },
+          "duration_unknown_reason": null,
+          "learning_focus": [
+            {
+              "skill_id": "toeic-listening",
+              "focus_vi": "Ghi phần nghe khó.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "toeic-reading",
+              "focus_vi": "Ghi phần đọc khó.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "Chọn chặng nền tảng nếu bài thi hiện quá khó.",
+          "review_basis": "editorial_synthesis"
+        },
+        {
+          "id": "toeic-lr-650-eight-weeks-2",
+          "title_vi": "Tuần 2–3",
+          "entry_vi": "Đã chẩn đoán",
+          "target_vi": "Giảm lỗi cơ bản",
+          "source_summary_vi": "Ôn từ vựng, ngữ pháp; Part 1, 2, 5.",
+          "source_ids": [
+            "src-15"
+          ],
+          "duration": {
+            "min": 2,
+            "max": 2,
+            "unit": "weeks",
+            "source_ids": [
+              "src-15"
+            ],
+            "is_estimate": true
+          },
+          "duration_unknown_reason": null,
+          "learning_focus": [
+            {
+              "skill_id": "toeic-listening",
+              "focus_vi": "Luyện phần ngắn.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "toeic-reading",
+              "focus_vi": "Củng cố hoàn thành câu.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "Kiểm tra lại lỗi đã ghi.",
+          "review_basis": "editorial_synthesis"
+        },
+        {
+          "id": "toeic-lr-650-eight-weeks-3",
+          "title_vi": "Tuần 4–5",
+          "entry_vi": "Đã củng cố nền",
+          "target_vi": "Xử lý bài dài hơn",
+          "source_summary_vi": "Luyện Part 3, 4, 6, 7.",
+          "source_ids": [
+            "src-15"
+          ],
+          "duration": {
+            "min": 2,
+            "max": 2,
+            "unit": "weeks",
+            "source_ids": [
+              "src-15"
+            ],
+            "is_estimate": true
+          },
+          "duration_unknown_reason": null,
+          "learning_focus": [
+            {
+              "skill_id": "toeic-listening",
+              "focus_vi": "Theo dõi hội thoại và bài nói.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "toeic-reading",
+              "focus_vi": "Hiểu đoạn và liên kết thông tin.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "Đánh dấu câu sai do hiểu hay thời gian.",
+          "review_basis": "editorial_synthesis"
+        },
+        {
+          "id": "toeic-lr-650-eight-weeks-4",
+          "title_vi": "Tuần 6–7",
+          "entry_vi": "Đã luyện từng Part",
+          "target_vi": "Cải thiện tốc độ và độ chính xác",
+          "source_summary_vi": "Luyện theo thời gian thi và chữa lỗi.",
+          "source_ids": [
+            "src-15"
+          ],
+          "duration": {
+            "min": 2,
+            "max": 2,
+            "unit": "weeks",
+            "source_ids": [
+              "src-15"
+            ],
+            "is_estimate": true
+          },
+          "duration_unknown_reason": null,
+          "learning_focus": [
+            {
+              "skill_id": "toeic-listening",
+              "focus_vi": "Ghép phần nghe.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "toeic-reading",
+              "focus_vi": "Ghép phần đọc.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "So sánh nhiều lần luyện, tránh chỉ nhớ đáp án.",
+          "review_basis": "editorial_synthesis"
+        },
+        {
+          "id": "toeic-lr-650-eight-weeks-5",
+          "title_vi": "Tuần 8",
+          "entry_vi": "Đã thử bài đầy đủ",
+          "target_vi": "Ổn định kết quả",
+          "source_summary_vi": "Làm đề hoàn chỉnh và ôn lỗi thường gặp.",
+          "source_ids": [
+            "src-15"
+          ],
+          "duration": {
+            "min": 1,
+            "max": 1,
+            "unit": "weeks",
+            "source_ids": [
+              "src-15"
+            ],
+            "is_estimate": true
+          },
+          "duration_unknown_reason": null,
+          "learning_focus": [
+            {
+              "skill_id": "toeic-listening",
+              "focus_vi": "Ôn lỗi còn lặp.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "toeic-reading",
+              "focus_vi": "Ôn lỗi còn lặp.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "Đánh giá lại mức sẵn sàng; kéo dài việc học nếu cần.",
+          "review_basis": "editorial_synthesis"
+        }
+      ]
+    },
+    {
+      "id": "toeic-sw-foundation-advanced",
+      "exam": "toeic",
+      "title_vi": "TOEIC Speaking/Writing: khung ôn từ cơ bản đến nâng cao",
+      "basis": "editorial_synthesis",
+      "skill_ids": [
+        "toeic-speaking",
+        "toeic-writing"
+      ],
+      "variants": [
+        "speaking_writing"
+      ],
+      "source_ids": [
+        "src-16",
+        "src-31"
+      ],
+      "resource_ids": [
+        "res-16",
+        "res-31"
+      ],
+      "target_scores": {
+        "scale": "toeic_sw_separate",
+        "speaking": null,
+        "writing": null,
+        "note_vi": "Chưa tìm được lộ trình công khai theo điểm S/W cụ thể; không suy ra từ 650/900 L/R."
+      },
+      "source_timing_notes": [],
+      "stages": [
+        {
+          "id": "toeic-sw-foundation-advanced-1",
+          "title_vi": "Câu rõ nghĩa",
+          "entry_vi": "Mới luyện nói/viết",
+          "target_vi": "Đủ ý, dễ hiểu",
+          "source_summary_vi": "Nguồn mô tả nhiệm vụ đọc, tả tranh và viết câu.",
+          "source_ids": [
+            "src-16",
+            "src-31"
+          ],
+          "duration": null,
+          "duration_unknown_reason": "Nguồn không nêu thời lượng cho riêng giai đoạn này; không tự gán.",
+          "learning_focus": [
+            {
+              "skill_id": "toeic-speaking",
+              "focus_vi": "Đọc rõ và tả điều quan sát được.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "toeic-writing",
+              "focus_vi": "Viết câu theo gợi ý.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "Nhờ phản hồi về độ dễ hiểu và cấu trúc câu.",
+          "review_basis": "editorial_synthesis"
+        },
+        {
+          "id": "toeic-sw-foundation-advanced-2",
+          "title_vi": "Phản hồi tình huống",
+          "entry_vi": "Đã diễn đạt câu đơn",
+          "target_vi": "Trả lời đúng yêu cầu",
+          "source_summary_vi": "Nguồn có nhiệm vụ trả lời câu hỏi và yêu cầu bằng văn bản.",
+          "source_ids": [
+            "src-16",
+            "src-31"
+          ],
+          "duration": null,
+          "duration_unknown_reason": "Nguồn không nêu thời lượng cho riêng giai đoạn này; không tự gán.",
+          "learning_focus": [
+            {
+              "skill_id": "toeic-speaking",
+              "focus_vi": "Trả lời dựa trên thông tin cho sẵn.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "toeic-writing",
+              "focus_vi": "Viết email đủ các yêu cầu.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "Đối chiếu yêu cầu với từng ý đã trả lời.",
+          "review_basis": "editorial_synthesis"
+        },
+        {
+          "id": "toeic-sw-foundation-advanced-3",
+          "title_vi": "Trình bày quan điểm",
+          "entry_vi": "Đã xử lý tình huống",
+          "target_vi": "Lập luận rõ trong thời gian giới hạn",
+          "source_summary_vi": "Nguồn có nhiệm vụ nêu ý kiến nói và bài luận.",
+          "source_ids": [
+            "src-16",
+            "src-31"
+          ],
+          "duration": null,
+          "duration_unknown_reason": "Nguồn không nêu thời lượng cho riêng giai đoạn này; không tự gán.",
+          "learning_focus": [
+            {
+              "skill_id": "toeic-speaking",
+              "focus_vi": "Nêu quan điểm và lý do.",
+              "basis": "editorial_synthesis"
+            },
+            {
+              "skill_id": "toeic-writing",
+              "focus_vi": "Viết lập luận có ví dụ.",
+              "basis": "editorial_synthesis"
+            }
+          ],
+          "review_suggestion_vi": "Nhận đánh giá nói và viết riêng; không tự chấm quy đổi sang L/R.",
+          "review_basis": "editorial_synthesis"
+        }
+      ]
+    }
+  ]
+}

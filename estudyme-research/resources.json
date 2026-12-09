@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "researched_on": "2026-11-17",
+  "locale": "vi",
+  "purpose": "research_only",
+  "notes_vi": "Catalog liên kết, không phải bộ đề tải về. Giá trị null là chưa xác minh, không đồng nghĩa miễn phí. skill_tags rỗng ở trang cá nhân hóa chưa đọc được, không suy đoán phạm vi.",
+  "resources": [
+    {
+      "id": "res-03",
+      "title": "Lộ trình học IELTS 6.5, chinh phục tiếng Anh ngay cả khi mất gốc",
+      "url": "https://estudyme.com/lo-trinh-hoc-ielts-6-5/",
+      "exam": "ielts",
+      "skill_tags": [
+        "listening",
+        "reading",
+        "speaking",
+        "writing"
+      ],
+      "kind": "roadmap",
+      "source_ids": [
+        "src-03"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-04",
+      "title": "IELTS Study Plan for Beginners: How to Reach Band 6.5 and Above",
+      "url": "https://ielts-testpro.com/blog/ielts-study-plan-for-beginners/",
+      "exam": "ielts",
+      "skill_tags": [
+        "listening",
+        "reading",
+        "speaking",
+        "writing"
+      ],
+      "kind": "roadmap",
+      "source_ids": [
+        "src-04"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-05",
+      "title": "Kinh nghiệm và lộ trình luyện thi IELTS tại nhà từ 0-7+",
+      "url": "https://ielts-testpro.com/vi/blog/luyen-thi-ielts-tai-nha/",
+      "exam": "ielts",
+      "skill_tags": [
+        "listening",
+        "reading",
+        "speaking",
+        "writing"
+      ],
+      "kind": "roadmap",
+      "source_ids": [
+        "src-05"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-06",
+      "title": "Start IELTS Listening Practice Tests now",
+      "url": "https://ielts-testpro.com/practice/listening/",
+      "exam": "ielts",
+      "skill_tags": [
+        "listening"
+      ],
+      "kind": "practice",
+      "source_ids": [
+        "src-06"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-07",
+      "title": "Start IELTS Reading Practice Tests now",
+      "url": "https://ielts-testpro.com/practice/reading/",
+      "exam": "ielts",
+      "skill_tags": [
+        "reading"
+      ],
+      "kind": "practice",
+      "source_ids": [
+        "src-07"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-08",
+      "title": "Start IELTS Speaking Practice Tests now",
+      "url": "https://ielts-testpro.com/practice/speaking/",
+      "exam": "ielts",
+      "skill_tags": [
+        "speaking"
+      ],
+      "kind": "practice",
+      "source_ids": [
+        "src-08"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-09",
+      "title": "Start IELTS Writing Practice Tests now",
+      "url": "https://ielts-testpro.com/practice/writing/",
+      "exam": "ielts",
+      "skill_tags": [
+        "writing"
+      ],
+      "kind": "practice",
+      "source_ids": [
+        "src-09"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-10",
+      "title": "Start IELTS Vocabulary Practice Tests now",
+      "url": "https://ielts-testpro.com/practice/vocabulary/",
+      "exam": "ielts",
+      "skill_tags": [
+        "vocabulary"
+      ],
+      "kind": "practice",
+      "source_ids": [
+        "src-10"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-11",
+      "title": "Start IELTS Grammar Practice Tests now",
+      "url": "https://ielts-testpro.com/practice/grammar/",
+      "exam": "ielts",
+      "skill_tags": [
+        "grammar"
+      ],
+      "kind": "practice",
+      "source_ids": [
+        "src-11"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-12",
+      "title": "IELTS preparation roadmap",
+      "url": "https://ielts-testpro.com/learning-path/",
+      "exam": "ielts",
+      "skill_tags": [
+        "listening",
+        "reading",
+        "speaking",
+        "writing"
+      ],
+      "kind": "personalized_path",
+      "source_ids": [
+        "src-12"
+      ],
+      "access_status": "shell_only",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Chỉ thấy khung trang; chưa xác minh bài học, đăng nhập hoặc phí.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-13",
+      "title": "Nền tảng luyện thi TOEIC online 2026",
+      "url": "https://estudyme.com/toeic-testpro/",
+      "exam": "toeic",
+      "skill_tags": [
+        "listening",
+        "reading",
+        "speaking",
+        "writing"
+      ],
+      "kind": "platform",
+      "source_ids": [
+        "src-13"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-14",
+      "title": "Lộ trình học TOEIC từ con số 0-990 cho người mất gốc",
+      "url": "https://estudyme.com/lo-trinh-hoc-toeic-tu-con-so-0-990/",
+      "exam": "toeic",
+      "skill_tags": [
+        "listening",
+        "reading"
+      ],
+      "kind": "roadmap",
+      "source_ids": [
+        "src-14"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-15",
+      "title": "Cách Tính Điểm TOEIC Mới Nhất, Chính Xác Và Dễ Hiểu Nhất",
+      "url": "https://estudyme.com/tinh-diem-toeic/",
+      "exam": "toeic",
+      "skill_tags": [
+        "listening",
+        "reading"
+      ],
+      "kind": "roadmap",
+      "source_ids": [
+        "src-15"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-16",
+      "title": "Luyện Thi TOEIC Speaking Writing Online Có Chấm Điểm",
+      "url": "https://estudyme.com/practice/toeic-practice-speaking-writing/",
+      "exam": "toeic",
+      "skill_tags": [
+        "speaking",
+        "writing"
+      ],
+      "kind": "practice",
+      "source_ids": [
+        "src-16"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-17",
+      "title": "Học từ vựng TOEIC online theo chủ đề miễn phí",
+      "url": "https://estudyme.com/practice/toeic-practice-vocabulary/",
+      "exam": "toeic",
+      "skill_tags": [
+        "vocabulary"
+      ],
+      "kind": "practice",
+      "source_ids": [
+        "src-17"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-18",
+      "title": "Luyện ngữ pháp TOEIC online miễn phí",
+      "url": "https://estudyme.com/practice/toeic-practice-grammar/",
+      "exam": "toeic",
+      "skill_tags": [
+        "grammar"
+      ],
+      "kind": "practice",
+      "source_ids": [
+        "src-18"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-19",
+      "title": "Học TOEIC với lộ trình hóa cá nhân",
+      "url": "https://estudyme.com/learning-path-toeic/",
+      "exam": "toeic",
+      "skill_tags": [],
+      "kind": "personalized_path",
+      "source_ids": [
+        "src-19"
+      ],
+      "access_status": "shell_only",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Chỉ thấy khung trang; chưa xác minh bài học, đăng nhập hoặc phí.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-20",
+      "title": "Đề Thi Thử TOEIC Online - Full Test Có Chấm Điểm",
+      "url": "https://estudyme.com/test/toeic-test-full-test/",
+      "exam": "toeic",
+      "skill_tags": [
+        "listening",
+        "reading"
+      ],
+      "kind": "mock_test",
+      "source_ids": [
+        "src-20"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-21",
+      "title": "Free IELTS Online Exam 2026",
+      "url": "https://ielts-testpro.com/full-test/",
+      "exam": "ielts",
+      "skill_tags": [
+        "listening",
+        "reading",
+        "speaking",
+        "writing"
+      ],
+      "kind": "mock_test",
+      "source_ids": [
+        "src-21"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-22",
+      "title": "IELTS scoring in detail",
+      "url": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail",
+      "exam": "ielts",
+      "skill_tags": [
+        "listening",
+        "reading",
+        "speaking",
+        "writing"
+      ],
+      "kind": "official_scoring",
+      "source_ids": [
+        "src-22"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-28",
+      "title": "IELTS General Training: Writing test format",
+      "url": "https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-writing",
+      "exam": "ielts",
+      "skill_tags": [
+        "writing"
+      ],
+      "kind": "official_format",
+      "source_ids": [
+        "src-28"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-30",
+      "title": "TOEIC Listening and Reading Test",
+      "url": "https://www.eu.ets.org/toeic/about/listening-reading.html",
+      "exam": "toeic",
+      "skill_tags": [
+        "listening",
+        "reading"
+      ],
+      "kind": "official_scoring",
+      "source_ids": [
+        "src-30"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    },
+    {
+      "id": "res-31",
+      "title": "About the TOEIC Speaking and Writing Tests",
+      "url": "https://www.ets.org/toeic/about/speaking-writing.html",
+      "exam": "toeic",
+      "skill_tags": [
+        "speaking",
+        "writing"
+      ],
+      "kind": "official_format",
+      "source_ids": [
+        "src-31"
+      ],
+      "access_status": "public_readable",
+      "lesson_content_collected": false,
+      "login_required_for_exercises": null,
+      "price": null,
+      "access_note_vi": "Đã đọc mô tả công khai; chưa kiểm thử bài tập, đăng nhập hoặc hạn mức.",
+      "level": null,
+      "level_note_vi": "Không tự gán level cho toàn trang; xem giai đoạn sử dụng ở roadmaps.json."
+    }
+  ]
+}

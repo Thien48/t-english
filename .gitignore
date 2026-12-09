@@ -23,12 +23,12 @@ BE/target/
 .vscode/
 .DS_Store
 Thumbs.db
-docs/reviews
+# Review screenshots stay local; harness/evidence-manifest.json records their hashes
+docs/reviews/evidence/
 tmp/pdfs
 
 # Next.js generated declarations
 FE/next-env.d.ts
-/estudyme-research
 # Downloaded reference data for the English content audit (licenses vary; not committed)
 tmp/english-refs
 

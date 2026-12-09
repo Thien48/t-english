@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "researched_on": "2026-11-17",
+  "locale": "vi",
+  "purpose": "research_only",
+  "notes_vi": "format lấy nguồn chính thức; summary/task_types là tổng hợp nguồn; practice_suggestion là đề xuất biên tập, không phải bài học được xuất từ nền tảng. questions=null nghĩa là số câu không cố định hoặc không áp dụng.",
+  "skills": [
+    {
+      "id": "ielts-listening",
+      "exam": "ielts",
+      "skill": "listening",
+      "title_vi": "Nghe IELTS",
+      "variants": [
+        "academic",
+        "general_training"
+      ],
+      "summary_vi": "Luyện nhận ý chính, chi tiết, cách diễn đạt tương đương và theo dõi thông tin khi chỉ nghe một lần.",
+      "source_ids": [
+        "src-06",
+        "src-23"
+      ],
+      "format": {
+        "parts": 4,
+        "questions": 40,
+        "duration_minutes": 30,
+        "duration_approximate": true,
+        "score_scale": [
+          0,
+          9
+        ],
+        "source_ids": [
+          "src-23",
+          "src-22"
+        ]
+      },
+      "task_types_vi": [
+        "Trắc nghiệm",
+        "Nối thông tin",
+        "Gắn nhãn bản đồ/sơ đồ",
+        "Điền biểu mẫu, ghi chú, bảng hoặc tóm tắt",
+        "Hoàn thành câu",
+        "Trả lời ngắn"
+      ],
+      "practice_resource_ids": [
+        "res-06",
+        "res-21"
+      ],
+      "practice_suggestion_vi": "Làm một phần, kiểm tra transcript ở chỗ sai rồi nghe lại để tìm nguyên nhân; sau đó mới ghép bài có bấm giờ.",
+      "practice_basis": "editorial_synthesis"
+    },
+    {
+      "id": "ielts-reading",
+      "exam": "ielts",
+      "skill": "reading",
+      "title_vi": "Đọc IELTS",
+      "variants": [
+        "academic",
+        "general_training"
+      ],
+      "summary_vi": "Đọc lấy ý tổng quát, tìm bằng chứng, phân biệt thông tin trái với văn bản và thông tin không được đề cập.",
+      "source_ids": [
+        "src-07",
+        "src-24"
+      ],
+      "format": {
+        "parts": 3,
+        "questions": 40,
+        "duration_minutes": 60,
+        "duration_approximate": false,
+        "score_scale": [
+          0,
+          9
+        ],
+        "source_ids": [
+          "src-24",
+          "src-25",
+          "src-22"
+        ]
+      },
+      "task_types_vi": [
+        "Trắc nghiệm",
+        "True/False/Not Given",
+        "Yes/No/Not Given",
+        "Nối tiêu đề, thông tin hoặc đặc điểm",
+        "Điền câu/tóm tắt/bảng/sơ đồ",
+        "Trả lời ngắn"
+      ],
+      "variant_notes": [
+        {
+          "variant": "academic",
+          "text_vi": "Văn bản dành cho độc giả không chuyên, có lập luận và chủ đề phù hợp bậc đại học.",
+          "source_ids": [
+            "src-24"
+          ]
+        },
+        {
+          "variant": "general_training",
+          "text_vi": "Ba nhóm: sinh hoạt, công việc, văn bản dài về chủ đề phổ thông.",
+          "source_ids": [
+            "src-25"
+          ]
+        }
+      ],
+      "practice_resource_ids": [
+        "res-07",
+        "res-21"
+      ],
+      "practice_suggestion_vi": "Đánh dấu vị trí bằng chứng cho từng đáp án và ghi lại lỗi suy diễn ngoài bài; luyện bản Academic hoặc General đúng mục tiêu.",
+      "practice_basis": "editorial_synthesis"
+    },
+    {
+      "id": "ielts-speaking",
+      "exam": "ielts",
+      "skill": "speaking",
+      "title_vi": "Nói IELTS",
+      "variants": [
+        "academic",
+        "general_training"
+      ],
+      "summary_vi": "Phát triển từ trả lời chủ đề quen thuộc sang trình bày dài và thảo luận khái quát.",
+      "source_ids": [
+        "src-08",
+        "src-26"
+      ],
+      "format": {
+        "parts": 3,
+        "questions": null,
+        "duration_minutes": [
+          11,
+          14
+        ],
+        "duration_approximate": false,
+        "score_scale": [
+          0,
+          9
+        ],
+        "source_ids": [
+          "src-26",
+          "src-22"
+        ]
+      },
+      "task_types_vi": [
+        "Part 1: trao đổi về bản thân và đời sống",
+        "Part 2: nói dài theo thẻ chủ đề",
+        "Part 3: thảo luận sâu hơn"
+      ],
+      "assessment_vi": [
+        "Độ trôi chảy và mạch lạc",
+        "Vốn từ",
+        "Phạm vi và độ chính xác ngữ pháp",
+        "Phát âm"
+      ],
+      "assessment_source_ids": [
+        "src-26"
+      ],
+      "practice_resource_ids": [
+        "res-08",
+        "res-21"
+      ],
+      "practice_suggestion_vi": "Ghi âm câu trả lời, nghe lại chỗ ngập ngừng hoặc khó hiểu, rồi nhờ người có chuyên môn phản hồi. Không học thuộc bài mẫu.",
+      "practice_basis": "editorial_synthesis"
+    },
+    {
+      "id": "ielts-writing",
+      "exam": "ielts",
+      "skill": "writing",
+      "title_vi": "Viết IELTS",
+      "variants": [
+        "academic",
+        "general_training"
+      ],
+      "summary_vi": "Viết đúng yêu cầu, triển khai ý có liên kết và dùng ngôn ngữ chính xác.",
+      "source_ids": [
+        "src-09",
+        "src-27",
+        "src-28"
+      ],
+      "format": {
+        "tasks": 2,
+        "questions": null,
+        "duration_minutes": 60,
+        "duration_approximate": false,
+        "score_scale": [
+          0,
+          9
+        ],
+        "source_ids": [
+          "src-27",
+          "src-28",
+          "src-22"
+        ]
+      },
+      "task_types_vi": [
+        "Task 1 Academic: biểu đồ, bảng, bản đồ, quy trình",
+        "Task 1 General Training: thư theo tình huống",
+        "Task 2: bài luận"
+      ],
+      "variant_notes": [
+        {
+          "variant": "academic",
+          "text_vi": "Task 1 mô tả dữ liệu/hình ảnh, tối thiểu 150 từ; Task 2 tối thiểu 250 từ.",
+          "source_ids": [
+            "src-27"
+          ]
+        },
+        {
+          "variant": "general_training",
+          "text_vi": "Task 1 là thư, tối thiểu 150 từ; Task 2 tối thiểu 250 từ. Chọn giọng văn theo người nhận.",
+          "source_ids": [
+            "src-28"
+          ]
+        }
+      ],
+      "assessment_vi": [
+        "Đáp ứng nhiệm vụ",
+        "Mạch lạc và liên kết",
+        "Vốn từ",
+        "Phạm vi và độ chính xác ngữ pháp"
+      ],
+      "assessment_source_ids": [
+        "src-27"
+      ],
+      "practice_resource_ids": [
+        "res-09",
+        "res-21",
+        "res-28"
+      ],
+      "practice_suggestion_vi": "Phân tích đề, lập dàn ý, viết và sửa một bản. Kiểm tra mình đã trả lời đủ yêu cầu trước khi sửa từ vựng.",
+      "practice_basis": "editorial_synthesis"
+    },
+    {
+      "id": "toeic-listening",
+      "exam": "toeic",
+      "skill": "listening",
+      "title_vi": "Nghe TOEIC",
+      "variants": [
+        "listening_reading"
+      ],
+      "summary_vi": "Nghe hiểu giao tiếp đời sống và nơi làm việc, nhận phản hồi phù hợp, ý chính và chi tiết.",
+      "source_ids": [
+        "src-13",
+        "src-29"
+      ],
+      "format": {
+        "parts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "questions": 100,
+        "duration_minutes": 45,
+        "duration_approximate": true,
+        "score_scale": [
+          5,
+          495
+        ],
+        "source_ids": [
+          "src-29",
+          "src-30"
+        ]
+      },
+      "task_types_vi": [
+        "Part 1: mô tả ảnh",
+        "Part 2: hỏi–đáp",
+        "Part 3: hội thoại",
+        "Part 4: bài nói"
+      ],
+      "practice_resource_ids": [
+        "res-13",
+        "res-20"
+      ],
+      "practice_suggestion_vi": "Bắt đầu bằng phần ngắn, ghi lỗi do âm/từ vựng/ý nghĩa; ở hội thoại dài, tập theo dõi ai nói và mục đích của họ.",
+      "practice_basis": "editorial_synthesis"
+    },
+    {
+      "id": "toeic-reading",
+      "exam": "toeic",
+      "skill": "reading",
+      "title_vi": "Đọc TOEIC",
+      "variants": [
+        "listening_reading"
+      ],
+      "summary_vi": "Hiểu câu và đoạn văn trong ngữ cảnh, tìm và nối thông tin trong tài liệu.",
+      "source_ids": [
+        "src-13",
+        "src-29"
+      ],
+      "format": {
+        "parts": [
+          5,
+          6,
+          7
+        ],
+        "questions": 100,
+        "duration_minutes": 75,
+        "duration_approximate": false,
+        "score_scale": [
+          5,
+          495
+        ],
+        "source_ids": [
+          "src-29",
+          "src-30"
+        ]
+      },
+      "task_types_vi": [
+        "Part 5: hoàn thành câu",
+        "Part 6: hoàn thành văn bản",
+        "Part 7: đọc hiểu"
+      ],
+      "practice_resource_ids": [
+        "res-13",
+        "res-18",
+        "res-20"
+      ],
+      "practice_suggestion_vi": "Tách lỗi cấu trúc câu khỏi lỗi hiểu ngữ cảnh; khi đọc nhiều tài liệu, ghi rõ bằng chứng lấy từ tài liệu nào.",
+      "practice_basis": "editorial_synthesis"
+    },
+    {
+      "id": "toeic-speaking",
+      "exam": "toeic",
+      "skill": "speaking",
+      "title_vi": "Nói TOEIC",
+      "variants": [
+        "speaking_writing"
+      ],
+      "summary_vi": "Truyền đạt rõ ràng trong tình huống công việc, dùng thông tin cho trước và giải thích ý kiến.",
+      "source_ids": [
+        "src-16",
+        "src-31"
+      ],
+      "format": {
+        "task_groups": 5,
+        "questions": 11,
+        "duration_minutes": 20,
+        "duration_approximate": true,
+        "score_scale": [
+          0,
+          200
+        ],
+        "source_ids": [
+          "src-31"
+        ]
+      },
+      "task_types_vi": [
+        "Câu 1–2: đọc thành tiếng",
+        "Câu 3–4: tả ảnh",
+        "Câu 5–7: trả lời câu hỏi",
+        "Câu 8–10: trả lời theo dữ liệu",
+        "Câu 11: nêu ý kiến"
+      ],
+      "practice_resource_ids": [
+        "res-16",
+        "res-31"
+      ],
+      "practice_suggestion_vi": "Ghi âm theo thời gian của từng nhiệm vụ; tự kiểm tra câu trả lời có đủ ý và dễ hiểu, rồi nhận phản hồi.",
+      "practice_basis": "editorial_synthesis"
+    },
+    {
+      "id": "toeic-writing",
+      "exam": "toeic",
+      "skill": "writing",
+      "title_vi": "Viết TOEIC",
+      "variants": [
+        "speaking_writing"
+      ],
+      "summary_vi": "Viết câu phù hợp tình huống, phản hồi yêu cầu và trình bày lập luận.",
+      "source_ids": [
+        "src-16",
+        "src-31"
+      ],
+      "format": {
+        "task_groups": 3,
+        "questions": 8,
+        "duration_minutes": 60,
+        "duration_approximate": true,
+        "score_scale": [
+          0,
+          200
+        ],
+        "source_ids": [
+          "src-31"
+        ]
+      },
+      "task_types_vi": [
+        "Câu 1–5: viết câu theo tranh với từ gợi ý",
+        "Câu 6–7: trả lời yêu cầu bằng văn bản",
+        "Câu 8: bài luận nêu quan điểm"
+      ],
+      "practice_resource_ids": [
+        "res-16",
+        "res-31"
+      ],
+      "practice_suggestion_vi": "Luyện câu đúng trước, rồi email trả lời đủ yêu cầu, cuối cùng bài luận có lý do và dẫn chứng; lưu bản sửa để theo dõi lỗi.",
+      "practice_basis": "editorial_synthesis"
+    }
+  ],
+  "foundations": [
+    {
+      "id": "foundation-vocabulary",
+      "title_vi": "Từ vựng",
+      "applies_to": [
+        "ielts",
+        "toeic"
+      ],
+      "source_ids": [
+        "src-10",
+        "src-17"
+      ],
+      "content_vi": "Học từ trong ngữ cảnh, kèm phát âm, từ loại và cách dùng; ưu tiên đời sống/học thuật cho IELTS, giao tiếp công việc cho TOEIC.",
+      "resource_ids": [
+        "res-10",
+        "res-17"
+      ]
+    },
+    {
+      "id": "foundation-grammar",
+      "title_vi": "Ngữ pháp",
+      "applies_to": [
+        "ielts",
+        "toeic"
+      ],
+      "source_ids": [
+        "src-11",
+        "src-18"
+      ],
+      "content_vi": "Cấu tạo câu, từ loại, thì, hòa hợp chủ–vị, mệnh đề và liên kết ý. Ngữ pháp hỗ trợ bốn kỹ năng, không phải kỹ năng thi thứ năm.",
+      "resource_ids": [
+        "res-11",
+        "res-18"
+      ]
+    },
+    {
+      "id": "foundation-pronunciation",
+      "title_vi": "Phát âm",
+      "applies_to": [
+        "ielts",
+        "toeic"
+      ],
+      "source_ids": [
+        "src-04",
+        "src-16"
+      ],
+      "content_vi": "Làm quen IPA và âm riêng, sau đó chú ý trọng âm và ngữ điệu để lời nói dễ hiểu.",
+      "resource_ids": [
+        "res-04",
+        "res-16"
+      ]
+    }
+  ]
+}
