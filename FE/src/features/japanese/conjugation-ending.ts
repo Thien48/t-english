@@ -28,8 +28,13 @@ export function splitRow(forms: string[]): FormPart[][] | null {
   return variants.map(list => list.map((word, at) => ({ stem: stems[at], ending: word.slice(stems[at].length) })));
 }
 
-/** A formula cell such as "Vませんでした" or "Aな・Nだ": the placeholder (V, A, Aな・N) stays plain, the Japanese ending is coloured. */
+/**
+ * A formula cell such as "Vませんでした" or "Aな・Nだ": the placeholder (V, A, Aな・N) stays plain, the Japanese ending is
+ * coloured. A "|" marks the split explicitly when only part of the ending changes ("Vても|いいです" colours いいです).
+ */
 export function splitFormula(cell: string): FormPart | null {
+  const bar = cell.indexOf("|");
+  if (bar > 0 && /^(?:Aな・N|V|A|N)/.test(cell)) return { stem: cell.slice(0, bar), ending: cell.slice(bar + 1) };
   const match = cell.match(/^(Aな・N|V|A|N)(.+)$/);
   return match && /^[぀-ヿ]/.test(match[2]) ? { stem: match[1], ending: match[2] } : null;
 }

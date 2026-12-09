@@ -29,7 +29,13 @@ describe("conjugation endings in grammar tables", () => {
     expect(splitFormula("Aくないです")).toEqual({ stem: "A", ending: "くないです" });
     expect(splitFormula("Nouns")).toBeNull();
     const compares = grammarSections.find(section => section.id === "the-thuong")!.compares!;
-    expect(compares.map(table => table.rows.length)).toEqual([4, 4, 4]);
+    expect(compares.map(table => table.rows.length)).toEqual([4, 4, 4, 11]);
+    expect(splitFormula("Vても|いいです")).toEqual({ stem: "Vても", ending: "いいです" });
+    expect(splitFormula("V|ない？")).toEqual({ stem: "V", ending: "ない？" });
+    // The special-pattern table colours only what changes, as in the lesson slide.
+    expect(compares[3].rows.map(row => row.slice(1).map(cell => splitFormula(cell)!.ending))).toEqual([
+      ["ください", "て"], ["ください", "ないで"], ["いいです", "いい"], ["いいです", "いい"], ["います", "いる"], ["なりません", "ならない"],
+      ["できます", "できる"], ["できません", "できない"], ["ませんか？", "ない？"], ["あります", "ある"], ["ありません", "ない"]]);
     expect(compares[0].rows.map(row => row.slice(1))).toEqual([["Vます", "Vる"], ["Vません", "Vない"], ["Vました", "Vた"], ["Vませんでした", "Vなかった"]]);
     for (const section of grammarSections) for (const table of section.compares ?? []) for (const row of table.rows) for (const cell of row.slice(1)) expect(splitFormula(cell), cell).not.toBeNull();
   });
