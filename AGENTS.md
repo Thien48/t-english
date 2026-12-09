@@ -19,6 +19,7 @@
 - Inspect Git status and relevant source first. Preserve existing changes. Do not commit, push, deploy, reset, or perform destructive operations without explicit authorization.
 - Work on one tracked feature at a time. Product authorization does not silently include prerequisites, migrations, or unrelated refactoring. Harness/documentation work does not authorize product changes.
 - Prefer one small feature per session; finish material work with `$session-handoff`, then start a fresh session for the next feature.
+- Checkpoint at V1: when a feature's automated verification passes but it waits on a user review, ask for authorization to commit it on a `wip/<feature-id>` branch (never `main`) before starting another feature, so the review and its evidence refer to a stable revision. Do not start a second feature on top of an uncommitted one without the user's explicit choice.
 - `harness/feature_list.json` owns feature status, criteria, dependencies, and evidence. `harness/PROGRESS.md` is the material session log; `harness/session-handoff.md` is the short current restart point.
 
 ## Task modes
