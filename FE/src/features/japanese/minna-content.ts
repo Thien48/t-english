@@ -13,7 +13,8 @@ export type Noun = { lesson: number; kana: string; kanji: string; meaning: strin
 export type Adverb = { lesson: number; kana: string; kanji: string; meaning: string; example: string; exampleMeaning: string };
 export type Phrase = { lesson: number; text: string; meaning: string; situation: string };
 export type GrammarItem = { lesson: number; pattern: string; meaning: string; note?: string; /** Written for T-English and not yet reviewed. */ draft?: boolean; examples: { japanese: string; vietnamese: string }[] };
-export type GrammarSection = { id: string; title: string; japanese: string; intro: string; rules?: string[]; conjugation?: VerbForm; table?: { head: string[]; rows: string[][] }; items: GrammarItem[] };
+export type GrammarSection = { id: string; title: string; japanese: string; intro: string; rules?: string[]; conjugation?: VerbForm; table?: GrammarTable; compares?: (GrammarTable & { title: string; note?: string })[]; items: GrammarItem[] };
+export type GrammarTable = { head: string[]; rows: string[][] };
 export type GrammarQuestion = { lesson: number; question: string; options: string[]; answer: number; explanation: string };
 
 export const nouns = supplementData.nouns as Noun[];

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitRow } from "@/features/japanese/conjugation-ending";
+import { splitFormula, splitRow } from "@/features/japanese/conjugation-ending";
 import { grammarSections } from "@/features/japanese/minna-content";
 
 const endings = (forms: string[]) => splitRow(forms)?.map(parts => parts.map(part => part.ending).join(" / "));
@@ -22,5 +22,15 @@ describe("conjugation endings in grammar tables", () => {
     const tables = grammarSections.filter(section => section.table && section.table.rows.every(row => splitRow(row.slice(1))));
     expect(tables.map(section => section.id).sort()).toEqual(["danh-tu", "the-masu", "the-thuong"]);
     for (const section of tables) for (const row of section.table!.rows) if (row[0] !== "いい (đặc biệt)") expect(splitRow(row.slice(1))![0][0].stem.length, `${section.id} ${row[0]}`).toBeGreaterThan(0);
+  });
+  it("polite ↔ plain comparison: formula cells keep V/A/N plain and colour the ending, in every row", () => {
+    expect(splitFormula("Vませんでした")).toEqual({ stem: "V", ending: "ませんでした" });
+    expect(splitFormula("Aな・Nだ")).toEqual({ stem: "Aな・N", ending: "だ" });
+    expect(splitFormula("Aくないです")).toEqual({ stem: "A", ending: "くないです" });
+    expect(splitFormula("Nouns")).toBeNull();
+    const compares = grammarSections.find(section => section.id === "the-thuong")!.compares!;
+    expect(compares.map(table => table.rows.length)).toEqual([4, 4, 4]);
+    expect(compares[0].rows.map(row => row.slice(1))).toEqual([["Vます", "Vる"], ["Vません", "Vない"], ["Vました", "Vた"], ["Vませんでした", "Vなかった"]]);
+    for (const section of grammarSections) for (const table of section.compares ?? []) for (const row of table.rows) for (const cell of row.slice(1)) expect(splitFormula(cell), cell).not.toBeNull();
   });
 });

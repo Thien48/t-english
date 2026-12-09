@@ -27,3 +27,9 @@ export function splitRow(forms: string[]): FormPart[][] | null {
   const stems = Array.from({ length: count }, (_, at) => { const words = variants.map(list => list[at]); return keepMasu(commonPrefix(words), words); });
   return variants.map(list => list.map((word, at) => ({ stem: stems[at], ending: word.slice(stems[at].length) })));
 }
+
+/** A formula cell such as "Vませんでした" or "Aな・Nだ": the placeholder (V, A, Aな・N) stays plain, the Japanese ending is coloured. */
+export function splitFormula(cell: string): FormPart | null {
+  const match = cell.match(/^(Aな・N|V|A|N)(.+)$/);
+  return match && /^[぀-ヿ]/.test(match[2]) ? { stem: match[1], ending: match[2] } : null;
+}

@@ -11,7 +11,8 @@ import { Marked, PatternText } from './emphasis';
 import { GrammarSectionQuiz } from './japanese-grammar-quiz';
 import { AudioStatus, PageHead, Pager, SpeakButton } from './minna-ui';
 import { useJapaneseSpeech } from './use-japanese-speech';
-import { splitRow } from './conjugation-ending';
+import { splitFormula, splitRow } from './conjugation-ending';
+import type { GrammarTable } from './minna-content';
 import styles from './japanese-minna.module.css';
 
 // One representative verb per conjugation pattern, as in the supplied lesson page.
@@ -56,6 +57,16 @@ export function JapaneseGrammar() {
       <td lang="ja" className={styles.jp}><mark>{result.kanji}</mark><span>{result.kana}</span></td>
       <td lang="vi">{conjugationRule(sample, form)}</td>
     </tr>; })}</tbody>
+  </table></div>;
+  // Conjugation rows colour the changing ending; formula cells (Vます, Aな・Nだ) keep V/A/N plain and colour the ending.
+  const formTable = (table: GrammarTable, label: string) => <div className={styles.tableWrap} role="region" aria-label={label} tabIndex={0}><table className={styles.table}>
+    <thead><tr>{table.head.map((cell, index) => <th scope="col" key={index} lang="vi">{cell}</th>)}</tr></thead>
+    <tbody>{table.rows.map(row => { const parts = splitRow(row.slice(1)); return <tr key={row[0]}>{row.map((cell, index) => {
+      if (index === 0) return <th scope="row" key={index} lang="vi">{cell}</th>;
+      const formula = parts ? null : splitFormula(cell);
+      return <td key={index} lang="ja" className={styles.jp}>{parts ? parts[index - 1].map((part, at) => <span key={at}>{at > 0 && ' / '}{part.stem}{part.ending && <mark>{part.ending}</mark>}</span>)
+        : formula ? <span>{formula.stem}<mark>{formula.ending}</mark></span> : cell}</td>;
+    })}</tr>; })}</tbody>
   </table></div>;
   const patternPages = Math.max(1, Math.ceil(activeSection.items.length / PAGE));
   const patternPage = Math.min(sectionPage, patternPages - 1);
@@ -127,11 +138,12 @@ export function JapaneseGrammar() {
             <RuleText text={section.intro} lang="vi" className={styles.muted} />
             {section.rules && <><p className={styles.label}>{t.grammar.howTo}</p><ul className={styles.rules}>{section.rules.map(rule => <li key={rule} lang="vi">{rule.split(/\s*｜\s*/).map((part, at) => <span key={at} className={styles.ruleStep}>{part}</span>)}</li>)}</ul></>}
             {section.conjugation && conjugationTable(section.conjugation)}
-            {section.table && <div className={styles.tableWrap} role="region" aria-label={section.title} tabIndex={0}><table className={styles.table}>
-              <thead><tr>{section.table.head.map((cell, index) => <th scope="col" key={index} lang="vi">{cell}</th>)}</tr></thead>
-              <tbody>{section.table.rows.map(row => { const parts = splitRow(row.slice(1)); return <tr key={row[0]}>{row.map((cell, index) => index === 0 ? <th scope="row" key={index} lang="vi">{cell}</th>
-                : <td key={index} lang="ja" className={styles.jp}>{parts ? parts[index - 1].map((part, at) => <span key={at}>{at > 0 && ' / '}{part.stem}{part.ending && <mark>{part.ending}</mark>}</span>) : cell}</td>)}</tr>; })}</tbody>
-            </table></div>}
+            {section.table && formTable(section.table, section.title)}
+            {section.compares?.map(compare => <div key={compare.title}>
+              <p className={styles.label}>{compare.title}</p>
+              {formTable(compare, compare.title)}
+              {compare.note && <p className={styles.muted} lang="vi">{compare.note}</p>}
+            </div>)}
             <p className={styles.label}>{t.grammar.patterns}</p>
             {section.items.slice(patternFrom, patternFrom + PAGE).map((item, offset) => { const itemIndex = patternFrom + offset; return <div key={item.pattern} className={styles.pattern}>
               <div className={styles.patternHead}><strong lang="ja" className={styles.jp}><PatternText text={item.pattern} /></strong><span lang="vi"><Marked text={item.meaning} /></span><span className={styles.tag}>{t.lesson(item.lesson)}</span>{item.draft && <span className={styles.tag}>{t.grammar.draft}</span>}</div>

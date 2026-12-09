@@ -1118,6 +1118,67 @@
      ]
     },
     {
+     "lesson": 20,
+     "pattern": "Câu hỏi thể thường: …？ / …の？",
+     "meaning": "Bỏ **か** và **lên giọng** ở cuối câu. Thêm **の** ở cuối câu hỏi giúp hội thoại **mềm mại** và **tự nhiên** hơn.",
+     "examples": [
+      {
+       "japanese": "あした くる？ — うん、くる。",
+       "vietnamese": "Mai cậu đến không? — Ừ, đến."
+      },
+      {
+       "japanese": "けさ なにを たべたの？ — けさ ごはんを たべた。",
+       "vietnamese": "Sáng nay con đã ăn gì thế? — Sáng nay con đã ăn cơm."
+      },
+      {
+       "japanese": "どこへ いくの？ — ぎんこうへ いく。",
+       "vietnamese": "Cậu đi đâu thế? — Đi ngân hàng."
+      },
+      {
+       "japanese": "この ケーキ、おいしい？ — うん、おいしい。",
+       "vietnamese": "Bánh này ngon không? — Ừ, ngon."
+      },
+      {
+       "japanese": "きのう、なにを したの？ — えいがを みた。",
+       "vietnamese": "Hôm qua cậu làm gì vậy? — Mình xem phim."
+      }
+     ]
+    },
+    {
+     "lesson": 20,
+     "pattern": "Câu rủ thể thường: Vませんか → Vない？",
+     "meaning": "Rủ rê thân mật: đổi **Vませんか** thành **Vない？** và **lên giọng** ở cuối câu.",
+     "examples": [
+      {
+       "japanese": "えいがに いきませんか。 → えいがに いかない？",
+       "vietnamese": "Đi xem phim không? (lịch sự → thân mật)"
+      },
+      {
+       "japanese": "いっしょに ひるごはんを たべない？ — うん、たべよう。",
+       "vietnamese": "Ăn trưa cùng nhau không? — Ừ, ăn thôi."
+      }
+     ]
+    },
+    {
+     "lesson": 20,
+     "pattern": "Câu hỏi đặc biệt: どっち・どう？・どうだった？",
+     "meaning": "Trong hội thoại thân mật: **どちら → どっち**, **どうですか → どう？**, **どうでしたか → どうだった？**",
+     "examples": [
+      {
+       "japanese": "どちらが さむいですか。 → どっちが さむい？",
+       "vietnamese": "Bên nào lạnh hơn?"
+      },
+      {
+       "japanese": "あたらしい しごとは どう？ — たのしいよ。",
+       "vietnamese": "Công việc mới thế nào? — Vui lắm."
+      },
+      {
+       "japanese": "りょこうは どうだった？ — とても よかった。",
+       "vietnamese": "Chuyến du lịch thế nào? — Rất tuyệt."
+      }
+     ]
+    },
+    {
      "lesson": 21,
      "pattern": "Thể thông thường と おもいます",
      "meaning": "Tôi nghĩ là…",
@@ -1187,6 +1248,101 @@
        "vietnamese": "Lúc rảnh tôi đọc sách."
       }
      ]
+    }
+   ],
+   "compares": [
+    {
+     "title": "Thể thường của động từ (V)",
+     "head": [
+      "",
+      "Thể lịch sự",
+      "Thể thường"
+     ],
+     "rows": [
+      [
+       "Hiện tại · khẳng định",
+       "Vます",
+       "Vる"
+      ],
+      [
+       "Hiện tại · phủ định",
+       "Vません",
+       "Vない"
+      ],
+      [
+       "Quá khứ · khẳng định",
+       "Vました",
+       "Vた"
+      ],
+      [
+       "Quá khứ · phủ định",
+       "Vませんでした",
+       "Vなかった"
+      ]
+     ],
+     "note": "Vる là thể từ điển (かく, のむ, たべる, する, くる), Vない là thể ない, Vた là thể た; cách chia theo nhóm xem ở phần Thể ます và các thể động từ. Ví dụ: かきます → かく, かきません → かかない, かきました → かいた, かきませんでした → かかなかった."
+    },
+    {
+     "title": "Thể thường của tính từ い",
+     "head": [
+      "",
+      "Thể lịch sự",
+      "Thể thường"
+     ],
+     "rows": [
+      [
+       "Hiện tại · khẳng định",
+       "Aいです",
+       "Aい"
+      ],
+      [
+       "Hiện tại · phủ định",
+       "Aくないです",
+       "Aくない"
+      ],
+      [
+       "Quá khứ · khẳng định",
+       "Aかったです",
+       "Aかった"
+      ],
+      [
+       "Quá khứ · phủ định",
+       "Aくなかったです",
+       "Aくなかった"
+      ]
+     ],
+     "note": "Bỏ です. Ví dụ: あついです → あつい, あつくないです → あつくない. いい đặc biệt: よくない, よかった, よくなかった."
+    },
+    {
+     "title": "Thể thường của tính từ な・danh từ",
+     "head": [
+      "",
+      "Thể lịch sự",
+      "Thể thường"
+     ],
+     "rows": [
+      [
+       "Hiện tại · khẳng định",
+       "Aな・Nです",
+       "Aな・Nだ"
+      ],
+      [
+       "Hiện tại · phủ định",
+       "Aな・Nじゃありません",
+       "Aな・Nじゃない"
+      ],
+      [
+       "Quá khứ · khẳng định",
+       "Aな・Nでした",
+       "Aな・Nだった"
+      ],
+      [
+       "Quá khứ · phủ định",
+       "Aな・Nじゃありませんでした",
+       "Aな・Nじゃなかった"
+      ]
+     ],
+     "note": "Bỏ な, thay です bằng だ. Ví dụ: しずかです → しずかだ, あめでした → あめだった."
     }
    ]
   }

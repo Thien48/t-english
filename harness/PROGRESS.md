@@ -281,3 +281,13 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 
 - `features/japanese/romaji.ts`: romaji → hiragana (Hepburn + Kunrei, っ, ん, macrons) and a kana key (katakana → hiragana, ー → vowel). Used by all three Japanese searches: vocabulary (kana of words/phrases), Kanji N5 (readings) and grammar search; Latin queries still match meanings as before, romaji only adds results.
 - Test `tests/unit/japanese-romaji.test.tsx`; lint, Japanese unit tests (92) and e2e japanese/minna/grammar-search (80) passed. Not committed.
+## 2026-12-09 — JPN-009 kana chart implemented, blocked on V2
+
+- User request: hiragana vs katakana. New Japanese section "Bảng chữ cái" (first in the Japanese menu, home and guest): `features/japanese/kana.ts` (46 basic, 25 voiced, 33 combined; katakana derived from hiragana; Hepburn romaji), `japanese-kana.tsx` (Hiragana / Katakana / Compare both, sound groups, hide romaji, browser audio, notes on っ/ー/particles, look-alike pairs), copy in `i18n/japanese-kana.ts` VI/EN/ES/JA. On phones the compare view stacks hiragana over katakana.
+- Fixed with it: `romajiToHiragana("n")` now returns ん (found by the kana round-trip test).
+- V1: lint, typecheck, unit 856/856, build, e2e japanese-kana (axe light/dark, 3 viewports) + japanese/minna/navigation/guest (73). Captures `docs/reviews/evidence/JPN-009/2026-12-09`. Not committed.
+## 2026-12-09 — Japanese grammar: polite ↔ plain comparison table
+
+- User noticed the theory lacked the polite ↔ plain mapping. `the-thuong` in `minna-grammar.json` now has a `compare` table (V, Aい, Aな・N × present/negative/past/past negative: Vます→Vる … Aな・Nじゃありませんでした→Aな・Nじゃなかった) with a note. `japanese-grammar.tsx` renders every grammar table through one `formTable` helper; formula cells keep V/A/N plain and colour the ending (`splitFormula` in conjugation-ending.ts, tested for every compare row). Lint, typecheck, Japanese unit (104) and e2e (42) passed. Not committed.
+- Follow-up: the comparison is now three tables (`compares`): Thể thường của động từ (V), của tính từ い, của tính từ な・danh từ, each Hiện tại/Quá khứ × khẳng định/phủ định with a note and examples. New lesson-20 pattern "Câu hỏi thể thường: …？ / …の？" (drop か, rising tone, の softens) with four examples; grammar-search counts updated 128 → 129. Japanese unit (104) and e2e (17) passed. Not committed.
+- Follow-up 2: added lesson-20 patterns 'Câu rủ thể thường: Vませんか → Vない？' and 'Câu hỏi đặc biệt: どっち・どう？・どうだった？' with examples, and the example けさ なにを たべたの？ to the plain-question pattern; grammar-search counts 129 → 131. Japanese unit (104) and e2e passed. Not committed.
