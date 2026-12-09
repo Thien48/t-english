@@ -13843,6 +13843,76 @@
           "observation": "Romaji converter reused to check that every kana romaji types back to the same kana."
         }
       ]
+    },
+    {
+      "id": "JPN-010",
+      "name": "Kana recognition practice",
+      "description": "User-approved 2026-12-09. Mode: STANDARD. On the kana chart page, a practice round shows one kana (hiragana, katakana or mixed; basic, voiced, combined or all) and the learner picks the romaji from four options or types it. Distractors favour look-alike kana; a round of 20 puts the kana missed earlier in this page view first; feedback uses icon and text; audio plays after answering; results list the missed kana with a retry round. Session memory only, no server change. Builds on the JPN-009 kana chart code (on main, awaiting its V2 review); no formal dependency so work can start.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [],
+      "blocked_reason": "V1 passed 2026-12-09; waiting for the user V2 review of docs/reviews/evidence/JPN-010/2026-12-09 (setup, question, feedback, result, type feedback; desktop/tablet/mobile, light/dark).",
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/japanese/kana.ts",
+          "observation": "Kana data and look-alike pairs from JPN-009, reused as the question pool."
+        },
+        {
+          "path": "FE/src/features/japanese/romaji.ts",
+          "observation": "Romaji converter used to accept typed answers in Hepburn or Kunrei."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-010-AC1",
+          "description": "Setup chooses script (Hiragana/Katakana/Mixed), sound group (basic/voiced/combined/all) and answer mode (choose/type); a round has 20 questions (fewer when the group is smaller) without repeats, four distinct options with one correct answer, distractors include the look-alike partner when there is one."
+        },
+        {
+          "id": "JPN-010-AC2",
+          "description": "Typed answers accept Hepburn and Kunrei spellings (shi/si, tsu/tu, ji/zi), case and spaces ignored; feedback shows icon and text with the correct romaji; audio is offered only after answering; the result lists score and missed kana and a retry round of the missed kana; missed kana come first in the next round of this page view."
+        },
+        {
+          "id": "JPN-010-AC3",
+          "description": "Localized VI/EN/ES/JA; keyboard usable (Enter submits/next), focus moves to the question and result, 44px targets, no overflow at 375/768/1440, light/dark, guest and home."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-010-V1",
+          "description": "Quiz logic unit tests (round building, options, look-alike distractors, answer checking, miss ordering), component test, lint, typecheck, build and a browser journey on desktop/tablet/mobile with axe in light and dark.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-010-AC1",
+            "JPN-010-AC2",
+            "JPN-010-AC3"
+          ]
+        },
+        {
+          "id": "JPN-010-V2",
+          "description": "User review of practice screenshots (setup, question, feedback, result; phone/desktop, light/dark).",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "JPN-010-AC2",
+            "JPN-010-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "JPN-010-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-09T14:32:32Z",
+          "revision": "f967f50f78285cdd2d7fd873f0d85c628c53a64c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "944bf23c792bcf5aad17767003bac5fad35ffcd27e5be83dd98f71e3e9654e20",
+          "cwd": ".",
+          "scope": "FE/src/features/japanese/kana-quiz.ts, kana-quiz-panel.tsx, japanese-kana.tsx, japanese-kana.module.css, FE/src/i18n/japanese-kana.ts, FE/tests/unit/kana-quiz.test.tsx, FE/tests/e2e/kana-quiz.spec.ts; SHA-256 of git diff + untracked files",
+          "command": "FE: eslint . --max-warnings=0; npm run typecheck; npm test -- tests/unit/japanese tests/unit/kana-quiz.test.tsx tests/unit/conjugation-ending.test.ts (110 passed); npm run build; playwright tests/e2e/kana-quiz.spec.ts (6 passed) and japanese-kana.spec.ts (8 passed)",
+          "summary": "Round building, four distinct options with look-alike distractors, missed-first ordering, Hepburn/Kunrei typed answers, icon+text feedback, audio after answering, focus on question/next/result, keyboard type mode; axe clean, no overflow, 44px targets at 375/768/1440 light and dark."
+        }
+      ]
     }
   ]
 }

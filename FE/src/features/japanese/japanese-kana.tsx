@@ -6,6 +6,7 @@ import { japaneseKanaCopy, type KanaScript } from '@/i18n/japanese-kana';
 import { kanaCount, kanaGroupIds, kanaGroups, lookAlikes, type Kana, type KanaGroup } from './kana';
 import { AudioStatus, PageHead } from './minna-ui';
 import { useJapaneseSpeech } from './use-japanese-speech';
+import { KanaQuizPanel } from './kana-quiz-panel';
 import minna from './japanese-minna.module.css';
 import styles from './japanese-kana.module.css';
 
@@ -20,6 +21,9 @@ export function JapaneseKana() {
   const [script, setScript] = useState<KanaScript>('hiragana');
   const [group, setGroup] = useState<KanaGroup>('basic');
   const [hideRomaji, setHideRomaji] = useState(false);
+  // JPN-010: the practice view; missed kana stay for this page view so the next round asks them first.
+  const [practice, setPractice] = useState(false);
+  const [missed, setMissed] = useState<string[]>([]);
   const columns = group === 'combo' ? 3 : 5;
 
   const cell = (kana: Kana) => {
@@ -39,8 +43,10 @@ export function JapaneseKana() {
     <PageHead id="kana-title" title={t.title} meta={t.meta(total)} intro={t.intro}
       aside={<><span className={minna.asideLabel}>{t.asideLabel}</span><span className={minna.asideNote}>{t.asideNote}</span></>} />
     <div className={minna.segment} role="group" aria-label={t.script}>
-      {scripts.map(key => <button key={key} type="button" className={minna.segmentButton} aria-pressed={script === key} onClick={() => { speech.stop(); setScript(key); }}>{t.scripts[key]}</button>)}
+      {scripts.map(key => <button key={key} type="button" className={minna.segmentButton} aria-pressed={!practice && script === key} onClick={() => { speech.stop(); setScript(key); setPractice(false); }}>{t.scripts[key]}</button>)}
+      <button type="button" className={minna.segmentButton} aria-pressed={practice} onClick={() => { speech.stop(); setPractice(true); }}>{t.quiz.tab}</button>
     </div>
+    {practice ? <div className={minna.workPanel}><AudioStatus speech={speech} locale={locale} /><KanaQuizPanel t={t} groups={t.groups} speech={speech} missed={missed} setMissed={setMissed} /></div> : <>
     <div className={minna.workPanel}>
       <div className={styles.bar}>
         <div className={minna.pills} role="group" aria-label={t.group}>
@@ -75,6 +81,7 @@ export function JapaneseKana() {
         </div>)}
       </section>
     </div>
+    </>}
     <p className={minna.footer}>{t.usage}</p>
   </section>;
 }

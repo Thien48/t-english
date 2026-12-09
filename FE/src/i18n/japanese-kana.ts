@@ -1,4 +1,5 @@
 import type { KanaGroup } from "@/features/japanese/kana";
+import type { QuizMode, QuizScript } from "@/features/japanese/kana-quiz";
 import type { Locale } from "./messages";
 
 export type KanaScript = "hiragana" | "katakana" | "both";
@@ -11,6 +12,13 @@ export type JapaneseKanaCopy = {
   notesTitle: string; notes: { title: string; body: string; example: string }[];
   lookAlikeTitle: string; lookAlikeIntro: string; lookAlikeScript: Record<"hiragana" | "katakana", string>;
   usage: string;
+  /** JPN-010 practice. */
+  quiz: {
+    tab: string; title: string; intro: string; script: string; scripts: Record<QuizScript, string>; group: string; all: string; mode: string; modes: Record<QuizMode, string>;
+    start: string; progress: (n: number, total: number) => string; prompt: string; typeLabel: string; check: string; next: string; finish: string;
+    correct: string; wrong: (romaji: string) => string; hear: string; resultTitle: string; score: (correct: number, total: number) => string;
+    missedTitle: string; noneMissed: string; retryMissed: (n: number) => string; again: string; setup: string; missedFirst: (n: number) => string;
+  };
 };
 
 export const japaneseKanaCopy: Record<Locale, JapaneseKanaCopy> = {
@@ -35,6 +43,13 @@ export const japaneseKanaCopy: Record<Locale, JapaneseKanaCopy> = {
     lookAlikeTitle: "Các chữ dễ nhầm", lookAlikeIntro: "Đặt cạnh nhau để thấy khác biệt nét và hướng nét.",
     lookAlikeScript: { hiragana: "Hiragana", katakana: "Katakana" },
     usage: "Giọng đọc từ trình duyệt.",
+    quiz: {
+      tab: "Luyện tập", title: "Luyện nhận mặt chữ", intro: "Mỗi lượt 20 chữ. Chữ bạn trả lời sai sẽ được hỏi lại trước ở lượt sau.",
+      script: "Kiểu chữ", scripts: { hiragana: "Hiragana", katakana: "Katakana", mixed: "Trộn cả hai" }, group: "Nhóm âm", all: "Tất cả", mode: "Cách trả lời", modes: { choice: "Chọn đáp án", type: "Gõ romaji" },
+      start: "Bắt đầu luyện", progress: (n, total) => `Câu ${n}/${total}`, prompt: "Chữ này đọc là gì?", typeLabel: "Gõ cách đọc bằng romaji", check: "Kiểm tra", next: "Câu tiếp", finish: "Xem kết quả",
+      correct: "Đúng rồi!", wrong: romaji => `Chưa đúng — đáp án: ${romaji}`, hear: "Nghe âm", resultTitle: "Kết quả lượt luyện", score: (correct, total) => `Đúng ${correct}/${total} chữ`,
+      missedTitle: "Chữ cần ôn lại", noneMissed: "Bạn không sai chữ nào. Tuyệt vời!", retryMissed: n => `Luyện lại ${n} chữ sai`, again: "Lượt mới", setup: "Đổi cài đặt", missedFirst: n => `${n} chữ sai lần trước sẽ được hỏi trước.`,
+    },
   },
   en: {
     title: "Kana chart", meta: n => `${n} sounds · Hiragana and Katakana`,
@@ -57,6 +72,13 @@ export const japaneseKanaCopy: Record<Locale, JapaneseKanaCopy> = {
     lookAlikeTitle: "Easy to confuse", lookAlikeIntro: "Side by side, so the strokes and their direction stand out.",
     lookAlikeScript: { hiragana: "Hiragana", katakana: "Katakana" },
     usage: "Browser voice.",
+    quiz: {
+      tab: "Practice", title: "Recognition practice", intro: "20 characters a round. Characters you miss come first in the next round.",
+      script: "Script", scripts: { hiragana: "Hiragana", katakana: "Katakana", mixed: "Mixed" }, group: "Sound group", all: "All", mode: "Answer by", modes: { choice: "Choosing", type: "Typing romaji" },
+      start: "Start practice", progress: (n, total) => `Question ${n} of ${total}`, prompt: "How is this read?", typeLabel: "Type the reading in romaji", check: "Check", next: "Next", finish: "See results",
+      correct: "Correct!", wrong: romaji => `Not quite — answer: ${romaji}`, hear: "Hear it", resultTitle: "Round results", score: (correct, total) => `${correct} of ${total} correct`,
+      missedTitle: "Characters to review", noneMissed: "No mistakes. Well done!", retryMissed: n => `Practise the ${n} missed`, again: "New round", setup: "Change settings", missedFirst: n => `${n} characters you missed come first.`,
+    },
   },
   es: {
     title: "Tabla de kana", meta: n => `${n} sonidos · Hiragana y Katakana`,
@@ -79,6 +101,13 @@ export const japaneseKanaCopy: Record<Locale, JapaneseKanaCopy> = {
     lookAlikeTitle: "Fáciles de confundir", lookAlikeIntro: "Uno al lado del otro, para ver los trazos y su dirección.",
     lookAlikeScript: { hiragana: "Hiragana", katakana: "Katakana" },
     usage: "Voz del navegador.",
+    quiz: {
+      tab: "Práctica", title: "Práctica de reconocimiento", intro: "20 caracteres por ronda. Los que falles saldrán primero en la siguiente.",
+      script: "Escritura", scripts: { hiragana: "Hiragana", katakana: "Katakana", mixed: "Mezclado" }, group: "Grupo de sonidos", all: "Todos", mode: "Responder", modes: { choice: "Eligiendo", type: "Escribiendo romaji" },
+      start: "Empezar", progress: (n, total) => `Pregunta ${n} de ${total}`, prompt: "¿Cómo se lee?", typeLabel: "Escribe la lectura en romaji", check: "Comprobar", next: "Siguiente", finish: "Ver resultados",
+      correct: "¡Correcto!", wrong: romaji => `No exactamente — respuesta: ${romaji}`, hear: "Escuchar", resultTitle: "Resultado de la ronda", score: (correct, total) => `${correct} de ${total} correctas`,
+      missedTitle: "Caracteres para repasar", noneMissed: "Ningún error. ¡Muy bien!", retryMissed: n => `Practicar los ${n} fallados`, again: "Nueva ronda", setup: "Cambiar ajustes", missedFirst: n => `Los ${n} caracteres fallados salen primero.`,
+    },
   },
   ja: {
     title: "かな表", meta: n => `${n} 音 · ひらがな と カタカナ`,
@@ -101,5 +130,12 @@ export const japaneseKanaCopy: Record<Locale, JapaneseKanaCopy> = {
     lookAlikeTitle: "まちがえやすい文字", lookAlikeIntro: "並べて、線と向きの違いを確かめましょう。",
     lookAlikeScript: { hiragana: "ひらがな", katakana: "カタカナ" },
     usage: "ブラウザーの音声。",
+    quiz: {
+      tab: "練習", title: "文字の読み練習", intro: "1回20文字。まちがえた文字は次の回で先に出ます。",
+      script: "文字", scripts: { hiragana: "ひらがな", katakana: "カタカナ", mixed: "まぜる" }, group: "音のグループ", all: "すべて", mode: "答え方", modes: { choice: "選ぶ", type: "ローマ字で入力" },
+      start: "練習を始める", progress: (n, total) => `${total}問中 ${n}問目`, prompt: "この文字の読みは？", typeLabel: "読みをローマ字で入力", check: "答え合わせ", next: "次へ", finish: "結果を見る",
+      correct: "正解！", wrong: romaji => `ちがいます — 正解：${romaji}`, hear: "音声を聞く", resultTitle: "練習の結果", score: (correct, total) => `${total}問中 ${correct}問正解`,
+      missedTitle: "復習する文字", noneMissed: "まちがいはありません。すばらしい！", retryMissed: n => `まちがえた${n}文字を練習`, again: "もう一回", setup: "設定を変える", missedFirst: n => `前回まちがえた${n}文字が先に出ます。`,
+    },
   },
 };
