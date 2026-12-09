@@ -5,7 +5,7 @@ import { dirname, resolve, relative, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { assertIsolatedEnvironment } from "./server-test-guard.mjs";
-import { checkEvidence, readManifest, scanEvidence, MANIFEST_PATH } from "./evidence-manifest.mjs";
+import { checkEvidence, readManifest, scanEvidence, EVIDENCE_DIR, MANIFEST_PATH } from "./evidence-manifest.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const REQUIRED_IDS = ["AUTH-001", "AUTH-002", "AUTH-003", "AUTH-004", "USER-001", "PROGRESS-001", "PROGRESS-002", "PROGRESS-003", "PROGRESS-004", "IPA-001", "IPA-002", "IPA-003"];
@@ -140,6 +140,8 @@ function markdownFiles(dir) {
 
 export function validateRepository(root = ROOT) {
   const errors = [];
+  const evidencePaths = (readManifest(root) ?? []).map(e => e.path);
+  const recordedEvidence = rel => rel.startsWith(`${EVIDENCE_DIR}/`) && evidencePaths.some(p => p === rel.replace(/\/$/, "") || p.startsWith(`${rel.replace(/\/$/, "")}/`));
   for (const path of REQUIRED_FILES) {
     if (!existsSync(resolve(root, path)) || !readFileSync(resolve(root, path), "utf8").trim()) errors.push(`Missing/empty required file: ${path}`);
   }
@@ -172,7 +174,9 @@ export function validateRepository(root = ROOT) {
       const file = target.split("#")[0];
       const absolute = resolve(dirname(path), file);
       const rel = relative(root, absolute);
-      if (rel === ".." || rel.startsWith(`..${sep}`) || isAbsolute(rel) || !existsSync(absolute)) errors.push(`Broken/outside local link: ${relative(root, path)} -> ${target}`);
+      if (rel === ".." || rel.startsWith(`..${sep}`) || isAbsolute(rel)) { errors.push(`Broken/outside local link: ${relative(root, path)} -> ${target}`); continue; }
+      // Review screenshots are gitignored; a link to one is valid when the evidence manifest records it.
+      if (!existsSync(absolute) && !recordedEvidence(rel.split(sep).join("/"))) errors.push(`Broken/outside local link: ${relative(root, path)} -> ${target}`);
     }
   }
   for (const f of Array.isArray(backlog?.features) ? backlog.features : []) {
