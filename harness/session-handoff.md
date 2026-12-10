@@ -1,5 +1,10 @@
 # Session handoff
 
+## 2026-12-10 — LISTENING-010 completed; lesson import and TEST-002 review next; not committed
+
+- LISTENING-010 is `completed` (user approved V2/V3); L10–L13 `available`. Changes since 0b0b24b (feature_list, item-types, PROGRESS, handoff) are not committed.
+- Next: import lessons (`node scripts/import-lessons.mjs --dry-run`, then `--apply`) once the user gives a DATABASE_URL in `FE/.env.local` and says which database; no .env and no Postgres exist on this Mac. Then TEST-002 (dependencies complete): re-take its captures here before asking for V2/V3.
+
 ## 2026-12-10 — LISTENING-010 fixed and re-verified (V1); waiting on V2/V3; nothing committed
 
 - 18 content fixes from an AI pre-review are in the two set files; the review list `harness/content-audit/listening-010-review.md` shows the fixed content and a fix summary. V1 re-passed (see feature_list evidence).

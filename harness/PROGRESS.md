@@ -301,3 +301,7 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 - An AI pre-review of the 24 sets (95 items) found 4 must-fix, 9 should-fix and 5 minor issues; the user asked to fix all 18 (list at the top of `harness/content-audit/listening-010-review.md`). Changed `ielts-listening-sets.ts` (new limit `TWO_NUM` for the class-trip table) and `toeic-graphic-sets.ts`.
 - V1: lint, typecheck, unit 863/863, import-lessons --check 240, build, e2e listening specs 210 passed / 9 skipped on three viewports. Captures re-taken on macOS in `docs/reviews/evidence/LISTENING-010/2026-12-10` and appended to the evidence manifest (55 entries, no other entry touched). Not committed; no database touched.
 - Note: on this Mac `node harness/verify.mjs` fails on ~2,700 review screenshots that exist only on the old Windows machine (also at HEAD). Do not run `evidence-manifest.mjs --write` here: it would drop those entries.
+## 2026-12-10 — LISTENING-010 completed
+
+- The user approved V2 and V3 ("Duyệt V2 và V3 LISTENING-010"); evidence recorded, status `completed`. Item types L10–L13 are `available` in `FE/src/features/course/item-types.ts` (unit 863/863, lint, typecheck). TEST-002's dependencies are now all completed; it still waits for its own V2/V3 (its captures were taken on Windows and are not on this Mac).
+- The 24 sets still need `import-lessons --apply` (all 240 documents, ~665 KB) before learners see them; that needs a DATABASE_URL and the user's authorization. Not committed.

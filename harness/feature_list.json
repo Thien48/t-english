@@ -11252,7 +11252,7 @@
       "name": "Phase 2 listening item types",
       "description": "User-requested 2026-11-18. Mode: STANDARD. TOEIC Part 3/4 with graphics and implied-meaning questions; IELTS Sections 2-4 with map/plan/diagram labelling, matching, multiple-answer choice and note/table/flow-chart completion at B1-B2. Plan: harness/english-path-plan.md.",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "LISTENING-009"
       ],
@@ -11326,9 +11326,33 @@
           "scope": "3 files: listening/ielts-listening-sets.ts, listening/toeic-graphic-sets.ts, harness/content-audit/listening-010-review.md (18 content fixes from the 2026-12-10 pre-review); `git diff -- <files> | shasum -a 256`",
           "command": "npm run lint; npm run typecheck; npm test; node scripts/import-lessons.mjs --check; npm run build; npx --no-install playwright test listening, listening-exam-starter, toeic-listening, listening-additions, listening-preview, lesson-content-api, scroll-economy, listening-phase2 (desktop, tablet, mobile; LISTENING010_RUN=2026-12-10)",
           "summary": "PASS after the 18 content fixes (4 must-fix, 9 should-fix, 5 minor; listed in the review file): lint clean, typecheck clean, 863/863 unit tests incl. phase2-listening validator (29), import-lessons --check 240 documents valid, build clean, e2e 210 passed and 9 skipped (capture and single-viewport tests) on three viewports with axe. Review captures regenerated on macOS: docs/reviews/evidence/LISTENING-010/2026-12-10 (55 PNG, not committed). No database changed; lesson documents not imported."
+        },
+        {
+          "requirement_id": "LISTENING-010-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-10T12:02:05Z",
+          "revision": "0b0b24bf58aa2ebe5435ed9b10a55906d14742fa",
+          "working_tree": "dirty",
+          "diff_fingerprint": "64e9b8a5b34f1cf1823c85f5087e3a4187852d8e8ae4117c783dcb00376fb8fa",
+          "cwd": ".",
+          "scope": "docs/reviews/evidence/LISTENING-010/2026-12-10 (55 captures) and the listening screens",
+          "summary": "PASS approved by the project owner; issues found 0 (none reported). Note: Approval was given as a whole, not as a recorded per-item walkthrough. Audio is the browser synthesized voice (one accent, disclosed). Content still needs the database import before learners see it.",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-10 the user approved the visual and interaction review (captures in docs/reviews/evidence/LISTENING-010/2026-12-10/: each item type at 375/768/1440px, light/dark, plus the plan graphics) in one message (\"Duyệt V2 và V3 LISTENING-010\"); no issues were reported."
+        },
+        {
+          "requirement_id": "LISTENING-010-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-10T12:02:05Z",
+          "revision": "0b0b24bf58aa2ebe5435ed9b10a55906d14742fa",
+          "working_tree": "dirty",
+          "diff_fingerprint": "64e9b8a5b34f1cf1823c85f5087e3a4187852d8e8ae4117c783dcb00376fb8fa",
+          "cwd": ".",
+          "scope": "harness/content-audit/listening-010-review.md: 24 sets, 95 items, after the 18 fixes of commit 0b0b24b",
+          "summary": "PASS approved by the project owner; issues found 18 before review (all fixed in 0b0b24b), 0 reported by the reviewer. Item types L10-L13 set to available in FE/src/features/course/item-types.ts; unit 863/863, lint and typecheck pass after the flip. Note: Approval was given as a whole, not as a recorded per-item walkthrough. Audio is the browser synthesized voice (one accent, disclosed). Content still needs the database import before learners see it.",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-10, in the same message, the user approved harness/content-audit/listening-010-review.md (24 sets, 95 items: answer keys, evidence, CEFR B1/B2, TOEIC Part 3/4 and IELTS Sections 2-4 format) after the 18 fixes of commit 0b0b24b. Before that, an AI pre-review (not the reviewer) found 4 must-fix, 9 should-fix and 5 minor issues, all fixed; the validator reports 0 issues for both set files."
         }
       ],
-      "blocked_reason": "V1 re-passed 2026-12-10 after 18 content fixes. Waiting for V2 (user review of docs/reviews/evidence/LISTENING-010/2026-12-10) and V3 (user or named reviewer: harness/content-audit/listening-010-review.md, 24 sets, 95 items). Then complete and flip L10-L13 to available.",
+      "blocked_reason": null,
       "existing_implementation": []
     },
     {
