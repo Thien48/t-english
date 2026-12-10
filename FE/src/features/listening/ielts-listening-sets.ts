@@ -27,7 +27,7 @@ function multi(id: string, level: Phase2Level, section: IeltsSection, title: str
 }
 
 // ---- note, table and flow-chart completion ----------------------------------------------------------------------
-const ONE: WordLimit = { words: 1, number: false }, TWO: WordLimit = { words: 2, number: false }, NUM: WordLimit = { words: 0, number: true };
+const ONE: WordLimit = { words: 1, number: false }, NUM: WordLimit = { words: 0, number: true }, TWO_NUM: WordLimit = { words: 2, number: true };
 type CRow = [accepted: string[], limit: WordLimit, evidence: string];
 function completion(id: string, level: Phase2Level, section: IeltsSection, title: string, heading: string, lines: Segment[], structure: CompletionStructure, rows: CRow[]): CompletionSet {
   const fields: FormField[] = rows.map(([accepted, limit, evidence], index) => ({ id: `f${index + 1}`, label: `Gap ${index + 1}`, accepted, limit, evidence }));
@@ -45,18 +45,18 @@ export const ieltsListeningSets: readonly IeltsListeningSet[] = [
       N("On the opposite side of the lake, on the east, the bird hide is a quiet wooden hut where you can watch the ducks."),
       N("And at the north-east end of the lake there's a lake viewpoint, which is the best place for photographs.")],
     { plan: parkPlan, options: letters(parkPlan) },
-    [["Visitor centre", "A", "The visitor centre is on the left of the car park"], ["Café", "F", "the café is on the right of the car park"], ["Playground", "D", "you'll find the playground first"],
-      ["Picnic area", "B", "Above the playground, in the north-west corner, there's a large picnic area"], ["Bird hide", "E", "the bird hide is a quiet wooden hut"], ["Lake viewpoint", "C", "there's a lake viewpoint"]]),
+    [["Visitor centre", "A", "The visitor centre is on the left of the car park"], ["Café", "F", "the café is on the right of the car park"], ["Playground", "D", "going up the left side of the lake, you'll find the playground first"],
+      ["Picnic area", "B", "Above the playground, in the north-west corner, there's a large picnic area"], ["Bird hide", "E", "On the opposite side of the lake, on the east, the bird hide"], ["Lake viewpoint", "C", "at the north-east end of the lake there's a lake viewpoint"]]),
 
   match("ielts-l-sports-centre", "B1", 2, "Labelling a plan: Riverside Sports Centre",
     [N("Welcome to Riverside Sports Centre. Let me explain where everything is. When you come in through the main entrance, you walk straight into reception."),
       N("The squash courts are on your left, just past reception, and you can book them at the desk."),
       N("Straight ahead, along the top of the building, there are two large rooms. The swimming pool is on the left, and the gym is on the right."),
-      N("The changing rooms are below the gym, on the right side of the building, and the café is right next to them. You can use the café even if you are not exercising."),
+      N("The changing rooms are just below the gym, and the café is next to them, in the far right corner. You can use the café even if you are not exercising."),
       N("Finally, if you are interested in dance classes, the dance studio is at the very bottom right, a long room below the café and the changing rooms.")],
     { plan: sportsPlan, options: letters(sportsPlan) },
     [["Squash courts", "D", "The squash courts are on your left"], ["Swimming pool", "B", "The swimming pool is on the left"], ["Gym", "C", "the gym is on the right"],
-      ["Changing rooms", "E", "The changing rooms are below the gym"], ["Café", "F", "the café is right next to them"], ["Dance studio", "G", "the dance studio is at the very bottom right"]]),
+      ["Changing rooms", "E", "The changing rooms are just below the gym"], ["Café", "F", "the café is next to them, in the far right corner"], ["Dance studio", "G", "the dance studio is at the very bottom right"]]),
 
   match("ielts-l-museum-plan", "B2", 2, "Labelling a plan: City Science Museum",
     [N("Good morning, and welcome to the City Science Museum. The entrance hall is where you are standing now, at the bottom of the plan."),
@@ -65,22 +65,22 @@ export const ieltsListeningSets: readonly IeltsListeningSet[] = [
       N("To the right of the café is the lift, which takes visitors with wheelchairs or pushchairs up to the galleries. On the left of the café is the workshop, where children can build their own models on Saturdays."),
       N("The two big galleries are at the top. Younger children usually prefer the dinosaur gallery on the left, but the space room on the right has a planetarium show every hour.")],
     { plan: museumPlan, options: letters(museumPlan) },
-    [["Gift shop", "D", "the gift shop is on the right, next to the entrance hall"], ["Café", "F", "there's a small café"], ["Lift", "G", "To the right of the café is the lift"],
+    [["Gift shop", "D", "the gift shop is on the right, next to the entrance hall"], ["Café", "F", "Straight ahead from the entrance hall, in the middle of the building, there's a small café"], ["Lift", "G", "To the right of the café is the lift"],
       ["Workshop", "E", "On the left of the café is the workshop"], ["Dinosaur gallery", "B", "the dinosaur gallery on the left"], ["Space room", "C", "the space room on the right"]]),
 
   // ---- matching (Sections 2 and 3) ----------------------------------------------------------------------------------
   match("ielts-m-group-project", "B1", 3, "Matching: sharing out a group project",
     [W("So, Paul, we need to decide who does what for the recycling project."),
-      M("Right. I'm happy to start with the research. I've already found some good reports in the library."),
+      M("Right, Jenny. I'm happy to start with the research. I've already found some good reports in the library."),
       W("Thanks. I'll take care of the survey, because I know how to use the online form."),
       M("OK. What about the interviews? We could do those together, since it's easier with two people."),
       W("Good idea. Then the poster design. I'm not very artistic."),
-      M("Neither am I, but my sister studies graphic design. I'll ask her to help us."),
+      M("Neither am I, but my sister studies graphic design. I'll ask her to do it for us."),
       W("Perfect. And the final presentation?"),
       M("Let's wait until our tutor tells us how long it should be. We can decide after that.")],
     { options: options("Jenny", "Paul", "Both students together", "Someone outside the group", "Not decided yet", "The tutor") },
     [["Research", "B", "I'm happy to start with the research"], ["Survey", "A", "I'll take care of the survey"], ["Interviews", "C", "We could do those together"],
-      ["Poster design", "D", "my sister studies graphic design. I'll ask her to help us"], ["Final presentation", "E", "Let's wait until our tutor tells us how long it should be"]]),
+      ["Poster design", "D", "my sister studies graphic design. I'll ask her to do it for us"], ["Final presentation", "E", "Let's wait until our tutor tells us how long it should be"]]),
 
   match("ielts-m-modules", "B2", 3, "Matching: choosing university modules",
     [W("Have you chosen your modules for next term yet, Omar?"),
@@ -90,11 +90,11 @@ export const ieltsListeningSets: readonly IeltsListeningSet[] = [
       W("My brother did that one. He says it was the best thing he did for his career, because every employer asks about contracts."),
       M("That makes sense. What are you thinking of choosing?"),
       W("I like the idea of presentation skills, but the classes start at eight in the morning, which is too early for me."),
-      M("Ah. Then maybe try economics instead. It's in the afternoon, and the final test is only multiple-choice."),
+      M("Ah. Then maybe try economics instead. It's in the afternoon, and the final test is quite easy: just multiple-choice."),
       W("Hmm, that sounds good. Thanks, Omar.")],
     { options: options("involves a lot of homework", "has an excellent teacher", "is useful for finding a job", "seems difficult at the start", "begins too early", "has an easy final test") },
     [["Marketing", "B", "The tutor, Dr. Chen, is brilliant"], ["Statistics", "D", "It looked terrifying at first"], ["Business law", "C", "the best thing he did for his career"],
-      ["Presentation skills", "E", "the classes start at eight in the morning, which is too early for me"], ["Economics", "F", "the final test is only multiple-choice"]]),
+      ["Presentation skills", "E", "the classes start at eight in the morning, which is too early for me"], ["Economics", "F", "the final test is quite easy: just multiple-choice"]]),
 
   match("ielts-m-festival", "B2", 2, "Matching: a summer festival",
     [N("Thank you for coming. I'd like to tell you about this year's summer festival in Harbourtown."),
@@ -102,7 +102,7 @@ export const ieltsListeningSets: readonly IeltsListeningSet[] = [
       N("On Sunday morning there is a fun run through the old town. Please wear comfortable shoes, because part of the route is on cobbled streets."),
       N("On Saturday night there's an open-air cinema in the park. There are no food stalls there, so you may want to bring a picnic. There is also a photography competition, but entries closed last week."),
       N("Finally, the art exhibition in the town hall will have several artists present, who will happily talk to you about their work. The fireworks on Sunday night are not part of these events.")],
-    { options: options("bring your own food", "buy tickets in advance", "enter free of charge", "wear comfortable shoes", "take part in a competition", "see a show at night", "meet the artists") },
+    { options: options("bring your own food", "buy tickets in advance", "enter free of charge", "wear comfortable shoes", "take part in a competition", "listen to live music", "meet the artists") },
     [["Street market", "C", "entry is free"], ["Food tasting", "B", "you'll need to buy tickets in advance from the website"], ["Fun run", "D", "Please wear comfortable shoes"],
       ["Open-air cinema", "A", "you may want to bring a picnic"], ["Art exhibition", "G", "several artists present, who will happily talk to you about their work"]]),
 
@@ -123,11 +123,11 @@ export const ieltsListeningSets: readonly IeltsListeningSet[] = [
       M("Beans grow quickly, so we should be fine. We need three pots, some soil from the garden, some compost and a ruler to measure."),
       W("I can bring the ruler and the pots. Could you get the compost from your uncle's farm?"),
       M("Sure. And we should take photos each day, so we can show the changes on our poster."),
-      W("Good idea. Shall we ask Mr. Kim for his camera? We can borrow it."),
+      W("Good idea. Shall we ask Mr. Kim if we can borrow his camera?"),
       M("Better not. He's away this week. I'll use my phone."),
       W("What about the results? I'd like to draw a graph, too."),
       M("Yes, a graph will make it clearer. But we should keep the poster simple, because the judges only have two minutes for each project.")],
-    [["Which TWO items will the woman bring?", ["Pots", "A ruler", "Compost", "A camera", "Seeds"], ["A", "B"], ["I can bring the ruler", "and the pots"]],
+    [["Which TWO items will the woman bring?", ["Pots", "A ruler", "Compost", "A camera", "Seeds"], ["A", "B"], ["I can bring the ruler and the pots", "I can bring the ruler"]],
       ["Which TWO things will the students show on their poster?", ["Photos of the plants", "A graph", "Drawings", "Soil samples", "A video"], ["A", "B"], ["we should take photos each day, so we can show the changes on our poster", "a graph will make it clearer"]],
       ["Which THREE things do the students decide?", ["Test different soil types", "Grow beans", "Borrow Mr. Kim's camera", "Present for ten minutes", "Keep the poster simple", "Ask a judge for advice"], ["A", "B", "E"], ["test which type of soil helps plants grow fastest", "Beans grow quickly", "we should keep the poster simple"]]]),
 
@@ -161,15 +161,15 @@ export const ieltsListeningSets: readonly IeltsListeningSet[] = [
       W("True. And the beach is free, of course. We could do a sandcastle competition there."),
       M("That would be fun, but the weather is unreliable. Let's choose the museum then.")],
     { layout: "table", headers: ["Place", "Cost per person", "Main activity"], rows: [["Castle", "£{{f1}}", "{{f2}}"], ["Zoo", "£12", "{{f3}}"], ["Science museum", "£{{f4}}", "Space show"], ["Beach", "Free", "{{f5}}"]] },
-    [[["15"], NUM, "the ticket costs fifteen pounds each"], [["guided tour"], TWO, "There's a guided tour"], [["penguin feeding"], TWO, "the main attraction is the penguin feeding"],
-      [["8"], NUM, "It's only eight pounds"], [["sandcastle competition"], TWO, "a sandcastle competition"]]),
+    [[["15"], TWO_NUM, "the ticket costs fifteen pounds each"], [["guided tour"], TWO_NUM, "There's a guided tour"], [["penguin feeding"], TWO_NUM, "the main attraction is the penguin feeding"],
+      [["8"], TWO_NUM, "It's only eight pounds"], [["sandcastle competition"], TWO_NUM, "a sandcastle competition"]]),
 
   completion("ielts-c-glass-recycling", "B2", 4, "Flow-chart completion: recycling glass", "Complete the flow-chart. Write ONE WORD, or a NUMBER where it is asked for.",
     [N("I'd like to explain how glass bottles are recycled, step by step. First, households put used bottles into special banks, which are separated by colour: clear, green and brown. Then the glass is collected by lorries and taken to a recycling plant."),
       N("At the plant, the glass is first cleaned to remove labels and metal lids. Next, it is crushed into small pieces called cullet."),
       N("The cullet is then melted in a furnace at a very high temperature, about one thousand five hundred degrees. Finally, the liquid glass is poured into moulds to make new bottles."),
       N("The whole process uses less energy than making glass from raw materials, and it can be repeated again and again without a loss in quality.")],
-    { layout: "flow", steps: ["Households put bottles into banks that are sorted by {{f1}}", "Lorries take the glass to a {{f2}}", "Labels and metal {{f3}} are removed", "The glass is crushed into small pieces called {{f4}}", "The pieces are melted at about {{f5}} degrees", "The liquid glass is poured into {{f6}}"] },
-    [[["colour", "color"], ONE, "banks, which are separated by colour"], [["recycling plant"], TWO, "taken to a recycling plant"], [["lids"], ONE, "remove labels and metal lids"],
+    { layout: "flow", steps: ["Households put bottles into banks that are sorted by {{f1}}", "Lorries take the glass to a recycling {{f2}}", "Labels and metal {{f3}} are removed", "The glass is crushed into small pieces called {{f4}}", "The pieces are melted at about {{f5}} degrees", "The liquid glass is poured into {{f6}}"] },
+    [[["colour", "color"], ONE, "banks, which are separated by colour"], [["plant"], ONE, "taken to a recycling plant"], [["lids"], ONE, "remove labels and metal lids"],
       [["cullet"], ONE, "small pieces called cullet"], [["1500", "1,500"], NUM, "about one thousand five hundred degrees"], [["moulds", "molds"], ONE, "poured into moulds"]]),
 ];

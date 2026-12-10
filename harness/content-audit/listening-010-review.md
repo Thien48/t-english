@@ -4,6 +4,14 @@ Generated from `FE/src/features/listening/ielts-listening-sets.ts` and `toeic-gr
 
 Record here: reviewer name, number of items checked, issues found.
 
+## Pre-review and fixes (2026-12-10)
+
+An AI pre-review (not the V3 reviewer) checked 24 sets and 95 items and found 4 must-fix, 9 should-fix and 5 minor issues. The user asked for all 18 to be fixed; this list shows the fixed content.
+
+- Must-fix: ielts-m-group-project Q2 (Jenny was never named), ielts-m-festival Q4 (option F "see a show at night" also fitted; now "listen to live music"), ielts-l-sports-centre Q4–5 (E and F could not be told apart; café now "in the far right corner"), ielts-c-glass-recycling Q2 (two-word key under a ONE WORD heading; step now "a recycling ___", key "plant").
+- Should-fix: implied items toeic-g-mall Q3 and toeic-g-conference-centre Q3 no longer state the answer (explanation EN/VI/ES rewritten); ielts-x-science-project Q1 evidence was swapped; ielts-c-class-trip fields now allow two words and/or a number, as the heading says; ielts-m-group-project Q4 ("ask her to do it for us"); location added to evidence for park-map Q3, Q5, Q6 and museum-plan Q2.
+- Minor: toeic-g-evening-classes Yoga at 7:30 pm; toeic-g-gym-voicemail Q1 options say "The listener"; toeic-g-deliveries closing line and option B; ielts-x-science-project camera line; ielts-m-modules economics line ("quite easy: just multiple-choice").
+
 ## Validator output
 
 - IELTS sets: 12 sets, 0 issues
@@ -204,7 +212,7 @@ Graphic (plan): **Shopping centre, first floor**
 >
 > **narrator:** To thank you for visiting, we are giving away a free gift bag this afternoon. You can collect one at the desk just before the toilets.
 >
-> **narrator:** Don't forget that the car park closes at ten tonight, so please collect your vehicle before then.
+> **narrator:** Don't forget that the car park closes at ten tonight.
 >
 > **narrator:** And if you are looking for something to eat, our café is offering two coffees for the price of one.
 
@@ -274,7 +282,7 @@ Graphic (table): **Evening and weekend classes**
 | Day | Class | Time | Teacher |
 | --- | --- | --- | --- |
 | Monday | Beginner Spanish | 6:00 pm | Ms. Ortiz |
-| Tuesday | Yoga | 7:30 am | Mr. Lee |
+| Tuesday | Yoga | 7:30 pm | Mr. Lee |
 | Wednesday | Photography | 6:30 pm | Ms. Novak |
 | Thursday | Public Speaking | 7:00 pm | Mr. Adams |
 | Saturday | Cooking | 10:00 am | Chef Rossi |
@@ -410,7 +418,7 @@ Graphic (plan): **Conference centre, ground floor**
 >
 > **narrator:** Registration is next to the main entrance, so please collect your badge there. The opening speeches will take place in the larger of the two halls at the top of the building.
 >
-> **narrator:** Lunch will be served in the lounge. A reminder: the final session has been moved from four o'clock to three thirty because one speaker has to catch a flight.
+> **narrator:** Lunch will be served in the lounge. A reminder: the final session has been moved from four o'clock to three thirty. One of our speakers has to catch a flight this evening.
 
 1. [detail] What has changed about the final session?
    - A The speaker
@@ -424,12 +432,12 @@ Graphic (plan): **Conference centre, ground floor**
    - C Location A
    - D Location C
    - Evidence: “The opening speeches will take place in the larger of the two halls at the top of the building”; graphic: “Hall B Top right, the larger of the two halls.”
-3. [implied] What does the speaker imply when she says, “one speaker has to catch a flight”?
+3. [implied] What does the speaker imply when she says, “One of our speakers has to catch a flight this evening”?
    - A The conference is cancelled
    - B The airport is closed
    - C A speaker is late
    - D ✔ The change helps one speaker to leave on time
-   - Evidence: “one speaker has to catch a flight”
+   - Evidence: “One of our speakers has to catch a flight this evening”
 
 ### toeic-g-deliveries · B2 · Part 3 · Conversation: moving a delivery
 
@@ -452,7 +460,7 @@ Graphic (table): **Delivery schedule**
 >
 > **woman:** Perfect. And please call me thirty minutes before you arrive.
 >
-> **man:** Of course. I'll send a text message.
+> **man:** Of course. The driver will call you on the way.
 
 1. [detail] Why can't the woman take the desks on Monday?
    - A ✔ The carpets are being replaced
@@ -468,7 +476,7 @@ Graphic (table): **Delivery schedule**
    - Evidence: “Could you deliver the desks with the chairs instead”; graphic: “#4472 Chairs Tuesday 1–3 pm”
 3. [implied] What does the woman imply when she says, “nobody will be in the office”?
    - A The office is moving
-   - B ✔ Nobody could accept the delivery
+   - B ✔ Nobody will be there to accept the delivery
    - C The carpets are new
    - D The staff are on strike
    - Evidence: “nobody will be in the office”
@@ -492,9 +500,9 @@ Graphic (table): **Membership plans**
 > **narrator:** I'll be at the front desk until six this evening. Please bring a form of identification.
 
 1. [detail] What will happen if the listener signs up this month?
-   - A He will win a prize
+   - A The listener will win a prize
    - B ✔ The fee will be waived
-   - C He will get a free towel
+   - C The listener will get a free towel
    - D The price will be halved
    - Evidence: “the registration fee of forty dollars is waived”
 2. [graphic] Look at the graphic. How much will the listener pay each month?
@@ -540,10 +548,10 @@ Plan: **Map of Lakeside Nature Park** (names hidden while answering)
 
 1. Visitor centre → **A** — “The visitor centre is on the left of the car park”
 2. Café → **F** — “the café is on the right of the car park”
-3. Playground → **D** — “you'll find the playground first”
+3. Playground → **D** — “going up the left side of the lake, you'll find the playground first”
 4. Picnic area → **B** — “Above the playground, in the north-west corner, there's a large picnic area”
-5. Bird hide → **E** — “the bird hide is a quiet wooden hut”
-6. Lake viewpoint → **C** — “there's a lake viewpoint”
+5. Bird hide → **E** — “On the opposite side of the lake, on the east, the bird hide”
+6. Lake viewpoint → **C** — “at the north-east end of the lake there's a lake viewpoint”
 
 ### ielts-l-sports-centre · B1 · Section 2 · match (plan labelling) · Labelling a plan: Riverside Sports Centre
 
@@ -562,7 +570,7 @@ Plan: **Plan of the Riverside Sports Centre** (names hidden while answering)
 >
 > **narrator:** Straight ahead, along the top of the building, there are two large rooms. The swimming pool is on the left, and the gym is on the right.
 >
-> **narrator:** The changing rooms are below the gym, on the right side of the building, and the café is right next to them. You can use the café even if you are not exercising.
+> **narrator:** The changing rooms are just below the gym, and the café is next to them, in the far right corner. You can use the café even if you are not exercising.
 >
 > **narrator:** Finally, if you are interested in dance classes, the dance studio is at the very bottom right, a long room below the café and the changing rooms.
 
@@ -570,8 +578,8 @@ Plan: **Plan of the Riverside Sports Centre** (names hidden while answering)
 1. Squash courts → **D** — “The squash courts are on your left”
 2. Swimming pool → **B** — “The swimming pool is on the left”
 3. Gym → **C** — “the gym is on the right”
-4. Changing rooms → **E** — “The changing rooms are below the gym”
-5. Café → **F** — “the café is right next to them”
+4. Changing rooms → **E** — “The changing rooms are just below the gym”
+5. Café → **F** — “the café is next to them, in the far right corner”
 6. Dance studio → **G** — “the dance studio is at the very bottom right”
 
 ### ielts-l-museum-plan · B2 · Section 2 · match (plan labelling) · Labelling a plan: City Science Museum
@@ -597,7 +605,7 @@ Plan: **Plan of the City Science Museum** (names hidden while answering)
 
 
 1. Gift shop → **D** — “the gift shop is on the right, next to the entrance hall”
-2. Café → **F** — “there's a small café”
+2. Café → **F** — “Straight ahead from the entrance hall, in the middle of the building, there's a small café”
 3. Lift → **G** — “To the right of the café is the lift”
 4. Workshop → **E** — “On the left of the café is the workshop”
 5. Dinosaur gallery → **B** — “the dinosaur gallery on the left”
@@ -607,7 +615,7 @@ Plan: **Plan of the City Science Museum** (names hidden while answering)
 
 > **woman:** So, Paul, we need to decide who does what for the recycling project.
 >
-> **man:** Right. I'm happy to start with the research. I've already found some good reports in the library.
+> **man:** Right, Jenny. I'm happy to start with the research. I've already found some good reports in the library.
 >
 > **woman:** Thanks. I'll take care of the survey, because I know how to use the online form.
 >
@@ -615,7 +623,7 @@ Plan: **Plan of the City Science Museum** (names hidden while answering)
 >
 > **woman:** Good idea. Then the poster design. I'm not very artistic.
 >
-> **man:** Neither am I, but my sister studies graphic design. I'll ask her to help us.
+> **man:** Neither am I, but my sister studies graphic design. I'll ask her to do it for us.
 >
 > **woman:** Perfect. And the final presentation?
 >
@@ -631,7 +639,7 @@ Plan: **Plan of the City Science Museum** (names hidden while answering)
 1. Research → **B** — “I'm happy to start with the research”
 2. Survey → **A** — “I'll take care of the survey”
 3. Interviews → **C** — “We could do those together”
-4. Poster design → **D** — “my sister studies graphic design. I'll ask her to help us”
+4. Poster design → **D** — “my sister studies graphic design. I'll ask her to do it for us”
 5. Final presentation → **E** — “Let's wait until our tutor tells us how long it should be”
 
 ### ielts-m-modules · B2 · Section 3 · match · Matching: choosing university modules
@@ -650,7 +658,7 @@ Plan: **Plan of the City Science Museum** (names hidden while answering)
 >
 > **woman:** I like the idea of presentation skills, but the classes start at eight in the morning, which is too early for me.
 >
-> **man:** Ah. Then maybe try economics instead. It's in the afternoon, and the final test is only multiple-choice.
+> **man:** Ah. Then maybe try economics instead. It's in the afternoon, and the final test is quite easy: just multiple-choice.
 >
 > **woman:** Hmm, that sounds good. Thanks, Omar.
 
@@ -665,7 +673,7 @@ Plan: **Plan of the City Science Museum** (names hidden while answering)
 2. Statistics → **D** — “It looked terrifying at first”
 3. Business law → **C** — “the best thing he did for his career”
 4. Presentation skills → **E** — “the classes start at eight in the morning, which is too early for me”
-5. Economics → **F** — “the final test is only multiple-choice”
+5. Economics → **F** — “the final test is quite easy: just multiple-choice”
 
 ### ielts-m-festival · B2 · Section 2 · match · Matching: a summer festival
 
@@ -684,7 +692,7 @@ Plan: **Plan of the City Science Museum** (names hidden while answering)
 - Option C: enter free of charge
 - Option D: wear comfortable shoes
 - Option E: take part in a competition
-- Option F: see a show at night
+- Option F: listen to live music
 - Option G: meet the artists
 
 1. Street market → **C** — “entry is free”
@@ -744,7 +752,7 @@ Plan: **Plan of the City Science Museum** (names hidden while answering)
 >
 > **man:** Sure. And we should take photos each day, so we can show the changes on our poster.
 >
-> **woman:** Good idea. Shall we ask Mr. Kim for his camera? We can borrow it.
+> **woman:** Good idea. Shall we ask Mr. Kim if we can borrow his camera?
 >
 > **man:** Better not. He's away this week. I'll use my phone.
 >
@@ -758,8 +766,8 @@ Plan: **Plan of the City Science Museum** (names hidden while answering)
    - C Compost
    - D A camera
    - E Seeds
-   - Evidence for A: “I can bring the ruler”
-   - Evidence for B: “and the pots”
+   - Evidence for A: “I can bring the ruler and the pots”
+   - Evidence for B: “I can bring the ruler”
 2. Which TWO things will the students show on their poster?
    - A ✔ Photos of the plants
    - B ✔ A graph
@@ -851,11 +859,11 @@ Instruction: Complete the notes. Write ONE WORD for each answer, or a NUMBER whe
 
 Instruction: Complete the table. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.
 
-1. 15 (limit 0 word(s) and/or a number) — “the ticket costs fifteen pounds each”
-2. guided tour (limit 2 word(s)) — “There's a guided tour”
-3. penguin feeding (limit 2 word(s)) — “the main attraction is the penguin feeding”
-4. 8 (limit 0 word(s) and/or a number) — “It's only eight pounds”
-5. sandcastle competition (limit 2 word(s)) — “a sandcastle competition”
+1. 15 (limit 2 word(s) and/or a number) — “the ticket costs fifteen pounds each”
+2. guided tour (limit 2 word(s) and/or a number) — “There's a guided tour”
+3. penguin feeding (limit 2 word(s) and/or a number) — “the main attraction is the penguin feeding”
+4. 8 (limit 2 word(s) and/or a number) — “It's only eight pounds”
+5. sandcastle competition (limit 2 word(s) and/or a number) — “a sandcastle competition”
 
 ### ielts-c-glass-recycling · B2 · Section 4 · completion (flow) · Flow-chart completion: recycling glass
 
@@ -870,7 +878,7 @@ Instruction: Complete the table. Write NO MORE THAN TWO WORDS AND/OR A NUMBER fo
 Instruction: Complete the flow-chart. Write ONE WORD, or a NUMBER where it is asked for.
 
 1. colour / color (limit 1 word(s)) — “banks, which are separated by colour”
-2. recycling plant (limit 2 word(s)) — “taken to a recycling plant”
+2. plant (limit 1 word(s)); the step reads “Lorries take the glass to a recycling ___” — “taken to a recycling plant”
 3. lids (limit 1 word(s)) — “remove labels and metal lids”
 4. cullet (limit 1 word(s)) — “small pieces called cullet”
 5. 1500 / 1,500 (limit 0 word(s) and/or a number) — “about one thousand five hundred degrees”

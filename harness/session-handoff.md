@@ -1,5 +1,11 @@
 # Session handoff
 
+## 2026-12-10 — LISTENING-010 fixed and re-verified (V1); waiting on V2/V3; nothing committed
+
+- 18 content fixes from an AI pre-review are in the two set files; the review list `harness/content-audit/listening-010-review.md` shows the fixed content and a fix summary. V1 re-passed (see feature_list evidence).
+- Next: the user reviews `docs/reviews/evidence/LISTENING-010/2026-12-10` (V2) and the review list (V3). Then complete LISTENING-010, flip L10–L13 to `available` in `FE/src/features/course/item-types.ts`, and TEST-002 becomes completable. Lesson import still needs separate authorization.
+- On this Mac, `harness/verify.mjs` fails only on old screenshots missing locally (pre-existing at HEAD b8aa9e0). Never `evidence-manifest.mjs --write` here.
+
 ## 2026-12-09 — COURSE-004 complete in code, blocked on V2/V3; nothing committed
 
 - TOEIC 650 track units 29–52 in the course (from COURSE-006 weeks), strategy panel, optional S&W strand, and the original full 200-item TOEIC L&R test (Tests → Đề đầy đủ → TOEIC, `?full=toeic`; units 48/51 link to it). V1 passing.

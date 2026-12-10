@@ -11314,9 +11314,21 @@
           "scope": "19 files (listening phase 2 types/validator/plans/sets, ielts and graphic TOEIC sessions, graphics, i18n, document-schemas, lesson-documents, lesson-activity-keys.json, unit and e2e tests, scroll-economy hydration retry); sorted path/NUL/bytes/NUL SHA-256",
           "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test (from D:, full run); node scripts/import-lessons.mjs --check; npm.cmd run build; npx.cmd --no-install playwright test listening, listening-exam-starter, toeic-listening, listening-additions, listening-preview, lesson-content-api, scroll-economy, listening-phase2 (desktop, tablet, mobile; LISTENING010_RUN=2026-12-06 for captures)",
           "summary": "PASS: lint, typecheck and build clean; 760/760 unit tests (112 files) incl. phase2-listening (12 B1-B2 TOEIC Part 3/4 sets with a table or plan, each with a graphic question and an implied-meaning question, answers spread over A-D, graphic evidence found in the graphic; 12 IELTS sets: 3 plan labelling, 3 matching, 3 multiple-answer, notes/table/flow-chart completion, sections 2-4, letters unique unless reuse, plan text version never names a place, evidence in the script, accepted answers within the word limit; validator negative cases; every plan fits its box and has a text version) and phase2-listening-session (collection and accent note, plan with text version, picker with taken letters disabled, checkbox limit and one mark per letter, three completion layouts, TOEIC graphic and question tags); import-lessons --check 216 documents valid (192 + 24). E2E 207+ passed across desktop, tablet and mobile with axe (light and dark), no horizontal page scroll, keyboard picker, guest without save requests, L text on a phone; scroll-economy 60/60 three times after making its TOEIC step retry until the collection switches (hydration race, not related to the new sets). Review captures: docs/reviews/evidence/LISTENING-010/2026-12-06 (not committed). No database changed; lesson documents not imported. After the run the accent note lost its side border (design hook); re-checked with lint and listening-phase2 on mobile (17 passed), not the full suite."
+        },
+        {
+          "requirement_id": "LISTENING-010-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-10T09:41:00Z",
+          "revision": "b8aa9e0f20f7470b87cc4024be6c252f2659d9fb",
+          "working_tree": "dirty",
+          "diff_fingerprint": "1d2f970c92648f202de602a47c571f4799fe23bb3fc9dd9ad0c6b382804a12f0",
+          "cwd": "FE",
+          "scope": "3 files: listening/ielts-listening-sets.ts, listening/toeic-graphic-sets.ts, harness/content-audit/listening-010-review.md (18 content fixes from the 2026-12-10 pre-review); `git diff -- <files> | shasum -a 256`",
+          "command": "npm run lint; npm run typecheck; npm test; node scripts/import-lessons.mjs --check; npm run build; npx --no-install playwright test listening, listening-exam-starter, toeic-listening, listening-additions, listening-preview, lesson-content-api, scroll-economy, listening-phase2 (desktop, tablet, mobile; LISTENING010_RUN=2026-12-10)",
+          "summary": "PASS after the 18 content fixes (4 must-fix, 9 should-fix, 5 minor; listed in the review file): lint clean, typecheck clean, 863/863 unit tests incl. phase2-listening validator (29), import-lessons --check 240 documents valid, build clean, e2e 210 passed and 9 skipped (capture and single-viewport tests) on three viewports with axe. Review captures regenerated on macOS: docs/reviews/evidence/LISTENING-010/2026-12-10 (55 PNG, not committed). No database changed; lesson documents not imported."
         }
       ],
-      "blocked_reason": "V1 passes. V2 (user review of the captures and the new screens) and V3 (user or named reviewer: harness/content-audit/listening-010-review.md, 24 sets) are open. Set back to in_progress to finish after review.",
+      "blocked_reason": "V1 re-passed 2026-12-10 after 18 content fixes. Waiting for V2 (user review of docs/reviews/evidence/LISTENING-010/2026-12-10) and V3 (user or named reviewer: harness/content-audit/listening-010-review.md, 24 sets, 95 items). Then complete and flip L10-L13 to available.",
       "existing_implementation": []
     },
     {
