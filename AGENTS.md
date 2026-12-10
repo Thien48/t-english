@@ -8,7 +8,7 @@
 - Use STANDARD mode for normal features.
 - Use STRICT mode for auth, security and database changes.
 - Run targeted tests before full verification.
-- Avoid unnecessary subagents.
+- Use subagents only as allowed by Delegation below.
 - Keep reports concise.
 - Do not repeat previously established architecture decisions.
 - Preserve required security checks.
@@ -37,8 +37,20 @@ When the client exposes reasoning control, use low effort for FAST, normal effor
 - Load documentation by change type: architecture for boundary changes, API contracts for HTTP changes, authentication and security guidelines for identity/private data, and database design for persistence. Do not load unrelated documents or full progress history by default.
 - Do not read `README.md`, lockfiles, generated output, or dependency trees by default. Inspect lockfiles only for dependency/version work; exclude `node_modules/`, `.next/`, `target/`, `coverage/`, `playwright-report/`, and `test-results/` from searches.
 - Locate files with `rg`/`rg --files`, then read only the relevant sections. Do not reopen unchanged files, and summarize long command output instead of copying it into chat or evidence.
-- Use MCP tools only when repository/local evidence is insufficient. Do not use subagents unless the user or an applicable instruction explicitly requests delegation.
+- Use MCP tools only when repository/local evidence is insufficient. Use subagents only as allowed by Delegation below.
 - Prefer repository Playwright CLI tests; use Playwright MCP only for visual or interactive debugging that tests cannot establish. Use Context7 only for narrow, version-dependent Next.js 16 or Tailwind 4 questions unresolved by repository evidence.
+
+## Delegation (multi-agent)
+
+Multi-agent work runs in parallel **within one tracked feature**: the single-`in_progress` rule and one-feature-per-branch still apply. Delegation never grants authorization: a subagent receives no more permission than the session that started it, and inherits every rule in this file and in `FE/AGENTS.md`.
+
+- **Allowed without asking:** read-only subagents (search, planning, code/UI/content/security review, verification runs that write nothing tracked). Start one only when it saves real work, such as a broad search, an independent review, or a long check that can run alongside editing.
+- **Requires an explicit user request:** subagents that edit files, multi-agent workflows, and anything that runs more than two subagents at once.
+- **Editing subagents** each work in their own git worktree (`.claude/worktrees/`, gitignored) on a branch derived from the feature branch, with an explicit list of files they may change. Shared files (`FE/src/i18n/messages.ts`, `FE/src/features/japanese/data/catalog-source.json`, `FE/src/app/design-tokens.css`, `FE/src/app/card-surfaces.css`, `FE/src/lib/api-client.ts`, providers, layout/navigation) have one owner per run; no two agents edit the same file. The parent session reviews and integrates the results; subagents never commit, push, merge, reset, or run migrations.
+- **Tracking stays with the parent.** Only the parent session edits `harness/feature_list.json`, `harness/PROGRESS.md`, `harness/session-handoff.md`, and evidence manifests. Subagents return findings and command results; the parent records evidence with the real revision.
+- **One heavy check at a time.** At most one agent runs `test:e2e`, `harness/verify.mjs --frontend`, a build into `.next-e2e`, or `--server-integration` (they share ports 3100–3103 and build output). Unit tests, lint, and typecheck may run in parallel. A new worktree needs its own `npm ci` in `FE/`; never run it while dev or e2e is running from that worktree.
+- **Prompts are self-contained:** feature ID, task mode, the slice or question, allowed files, checks to run, and the expected report format. Project agents live in `.claude/agents/tenglish-*.md`.
+- Report subagent results to the user honestly, including failed and skipped checks; never present a subagent's claim as verified without checking it.
 
 ## Security and verification
 

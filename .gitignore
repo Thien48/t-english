@@ -37,3 +37,6 @@ tmp/english-refs
 
 # Local reference data for content audits (CEFR-J, cmudict, exam handbooks); never committed
 tmp/
+
+# Claude Code subagent worktrees
+.claude/worktrees/
