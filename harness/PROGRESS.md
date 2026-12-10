@@ -305,3 +305,8 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 
 - The user approved V2 and V3 ("Duyệt V2 và V3 LISTENING-010"); evidence recorded, status `completed`. Item types L10–L13 are `available` in `FE/src/features/course/item-types.ts` (unit 863/863, lint, typecheck). TEST-002's dependencies are now all completed; it still waits for its own V2/V3 (its captures were taken on Windows and are not on this Mac).
 - The 24 sets still need `import-lessons --apply` (all 240 documents, ~665 KB) before learners see them; that needs a DATABASE_URL and the user's authorization. Not committed.
+## 2026-12-10 — TEST-002: captures re-taken, 12 content fixes, abridged-Reading note; waiting on V2/V3
+
+- Captures re-taken on macOS (`docs/reviews/evidence/TEST-002/2026-12-10`, 48). An AI pre-review of the 120 items found every key correct and every evidence verbatim, plus 1 must-fix (Listening Q7/Q8 out of audio order), 6 should-fix (guessable answer letters, three arguable TFNG/YNNG statements) and 5 minor; all fixed at the user's request (Listening Q23 kept as advised). Summary at the end of `harness/content-audit/test-002-review.md`, which was regenerated from the source.
+- Reading passages are ~300–450 words per section vs ~700–900 in the real test. The user chose to keep them and say so: new `full.shortReading` copy (EN/VI/ES/JA) on the IELTS setup screen. Lengthening the passages would be a separate feature.
+- V1: lint, typecheck, unit 863/863, build, e2e tests-full-ielts/tests-full-toeic/tests-checkpoints/course-path 77 passed, 64 skipped. Not committed.

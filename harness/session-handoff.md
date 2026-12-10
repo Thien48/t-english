@@ -1,5 +1,10 @@
 # Session handoff
 
+## 2026-12-10 — TEST-002 fixed and re-verified (V1); waiting on V2/V3; not committed
+
+- 12 content fixes and an abridged-Reading note on the IELTS setup screen; review list regenerated with a fix summary. Captures `docs/reviews/evidence/TEST-002/2026-12-10`.
+- Next: the user reviews V2 and V3; then complete TEST-002. COURSE-005 AC2 waits for it. Lesson import (LISTENING-010) still needs a DATABASE_URL and authorization.
+
 ## 2026-12-10 — LISTENING-010 completed; lesson import and TEST-002 review next; not committed
 
 - LISTENING-010 is `completed` (user approved V2/V3); L10–L13 `available`. Changes since 0b0b24b (feature_list, item-types, PROGRESS, handoff) are not committed.

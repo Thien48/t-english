@@ -6,7 +6,7 @@ type Copy = {
   tabs: { checkpoints: string; mock: string; full: string; log: string }; tabsLabel: string;
   full: {
     intro: string; variant: string; variants: Record<"academic" | "general_training", string>; timing: (listening: number, reading: number) => string;
-    composition: string; audioNote: string; noBand: string; start: string; eyebrow: (variant: string) => string;
+    composition: string; audioNote: string; shortReading: string; noBand: string; start: string; eyebrow: (variant: string) => string;
     /** COURSE-004-AC2: the full TOEIC Listening & Reading test. */
     exam: string; toeic: { intro: string; timing: (listening: number, reading: number) => string; composition: string; noScore: string; eyebrow: string; photo: (n: number) => string };
   };
@@ -47,6 +47,7 @@ const en: Copy = {
     timing: (listening, reading) => `Listening: ${listening} minutes (about 30 minutes of audio plus 2 minutes to check). Reading: ${reading} minutes, as in the official test.`,
     composition: "Results show correct answers for each part and a readiness label.",
     audioNote: "The audio is read by your browser's voice. In the real test you hear each part once; to practise that, play each part only once.",
+    shortReading: "The Reading passages are shorter than in the real test (about 300–450 words per section instead of about 700–900), so 60 minutes gives you more time than the real exam does.",
     noBand: "No IELTS band is shown: these forms are original practice material, and no official raw-score table applies to them.",
     start: "Start full test", eyebrow: variant => `Full IELTS test · ${variant}`,
     exam: "Exam", toeic: { intro: "A full-length TOEIC-format Listening & Reading practice test: 200 questions in seven parts (Listening Parts 1–4: 6, 25, 39 and 30; Reading Parts 5–7: 30, 16 and 54).", timing: (listening, reading) => `Listening: about ${listening} minutes. Reading: ${reading} minutes, as in the official test.`, composition: "Results show correct answers for each part and a readiness label.", noScore: "No TOEIC score is shown: this is an original practice form, and no official conversion table applies to it.", eyebrow: "Full TOEIC test", photo: n => `Picture for question ${n}` },
@@ -110,6 +111,7 @@ const vi: Copy = {
     timing: (listening, reading) => `Listening: ${listening} phút (khoảng 30 phút nghe và 2 phút soát lại). Reading: ${reading} phút, như đề chính thức.`,
     composition: "Kết quả gồm số câu đúng từng phần và một nhãn sẵn sàng.",
     audioNote: "Phần nghe do giọng đọc của trình duyệt phát. Trong đề thật bạn chỉ nghe mỗi phần một lần; để luyện như vậy, chỉ phát mỗi phần một lần.",
+    shortReading: "Bài đọc ở đây là bản rút gọn, ngắn hơn đề thật (khoảng 300–450 từ mỗi phần thay vì khoảng 700–900), nên 60 phút sẽ dư thời gian hơn so với khi thi thật.",
     noBand: "Không hiển thị band IELTS: đây là đề luyện tự soạn và không có bảng quy đổi điểm chính thức nào áp dụng cho chúng.",
     start: "Làm đề đầy đủ", eyebrow: variant => `Đề IELTS đầy đủ · ${variant}`,
     exam: "Bài thi", toeic: { intro: "Đề luyện TOEIC Nghe & Đọc dài đủ: 200 câu trong 7 Part (Nghe Part 1–4: 6, 25, 39 và 30 câu; Đọc Part 5–7: 30, 16 và 54 câu).", timing: (listening, reading) => `Nghe: khoảng ${listening} phút. Đọc: ${reading} phút, như đề chính thức.`, composition: "Kết quả gồm số câu đúng từng Part và một nhãn sẵn sàng.", noScore: "Không hiển thị điểm TOEIC: đây là đề luyện tự soạn và không có bảng quy đổi chính thức nào áp dụng cho nó.", eyebrow: "Đề TOEIC đầy đủ", photo: n => `Tranh cho câu ${n}` },
@@ -173,6 +175,7 @@ const es: Copy = {
     timing: (listening, reading) => `Listening: ${listening} minutos (unos 30 minutos de audio y 2 minutos para revisar). Reading: ${reading} minutos, como en el examen oficial.`,
     composition: "Los resultados muestran los aciertos de cada parte y una etiqueta de preparación.",
     audioNote: "El audio lo lee la voz de tu navegador. En el examen real oyes cada parte una sola vez; para practicarlo, reproduce cada parte solo una vez.",
+    shortReading: "Los textos de Reading son más cortos que en el examen real (unas 300–450 palabras por sección en lugar de unas 700–900), así que 60 minutos te dan más tiempo que el examen real.",
     noBand: "No se muestra banda IELTS: estos exámenes son material de práctica original y no se les aplica ninguna tabla oficial de puntuación.",
     start: "Empezar examen completo", eyebrow: variant => `IELTS completo · ${variant}`,
     exam: "Examen", toeic: { intro: "Un examen de práctica TOEIC Listening & Reading de longitud completa: 200 preguntas en siete partes (Listening, partes 1–4: 6, 25, 39 y 30; Reading, partes 5–7: 30, 16 y 54).", timing: (listening, reading) => `Listening: unos ${listening} minutos. Reading: ${reading} minutos, como en el examen oficial.`, composition: "Los resultados muestran los aciertos de cada parte y una etiqueta de preparación.", noScore: "No se muestra puntuación TOEIC: es un examen de práctica original y no se le aplica ninguna tabla oficial de conversión.", eyebrow: "TOEIC completo", photo: n => `Imagen de la pregunta ${n}` },
@@ -236,6 +239,7 @@ const ja: Copy = {
     timing: (listening, reading) => `Listening：${listening} 分（音声約 30 分＋見直し 2 分）。Reading：${reading} 分（公式と同じ）。`,
     composition: "結果はパートごとの正解数と準備ラベルを表示します。",
     audioNote: "音声はブラウザの読み上げで再生されます。本番では各パートを一度しか聞けません。本番に近づけるには各パートを一度だけ再生してください。",
+    shortReading: "リーディングの本文は本試験より短い短縮版です（各セクション約300〜450語、本試験は約700〜900語）。そのため60分は本試験より時間に余裕があります。",
     noBand: "IELTS のバンドは表示しません。これはオリジナルの練習問題で、公式の素点換算表は当てはまりません。",
     start: "フルテストを始める", eyebrow: variant => `IELTS フルテスト · ${variant}`,
     exam: "試験", toeic: { intro: "TOEIC Listening & Reading 形式のフルテストです。7 パート 200 問（Listening パート 1〜4：6・25・39・30 問、Reading パート 5〜7：30・16・54 問）。", timing: (listening, reading) => `Listening：約 ${listening} 分。Reading：${reading} 分（公式と同じ）。`, composition: "結果はパートごとの正解数と準備ラベルを表示します。", noScore: "TOEIC スコアは表示しません。これはオリジナルの練習問題で、公式の換算表は当てはまりません。", eyebrow: "TOEIC フルテスト", photo: n => `問題 ${n} の写真` },

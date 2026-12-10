@@ -19,7 +19,6 @@ const ynngInstruction: FullGroup["instruction"] = {
   es: "¿Las afirmaciones coinciden con las opiniones del autor? Elige YES (sí), NO (no) o NOT GIVEN (no se dice).",
 };
 const oneWordInstruction: FullGroup["instruction"] = { en: "Complete the sentences. Write ONE WORD ONLY from the text for each answer.", vi: "Hoàn thành câu. Chỉ viết MỘT TỪ lấy từ bài đọc cho mỗi câu trả lời.", es: "Completa las frases. Escribe SOLO UNA PALABRA del texto en cada respuesta." };
-const summaryInstruction: FullGroup["instruction"] = { en: "Complete the summary. Write ONE WORD ONLY from the text for each answer.", vi: "Hoàn thành đoạn tóm tắt. Chỉ viết MỘT TỪ lấy từ bài đọc cho mỗi câu trả lời.", es: "Completa el resumen. Escribe SOLO UNA PALABRA del texto en cada respuesta." };
 const choiceInstruction: FullGroup["instruction"] = { en: "Choose the correct letter, A, B, C or D.", vi: "Chọn đáp án đúng A, B, C hoặc D.", es: "Elige la letra correcta, A, B, C o D." };
 const headingsInstruction: FullGroup["instruction"] = { en: "Choose the correct heading for each paragraph from the list. There are more headings than paragraphs.", vi: "Chọn tiêu đề đúng cho mỗi đoạn từ danh sách. Số tiêu đề nhiều hơn số đoạn.", es: "Elige el título correcto para cada párrafo de la lista. Hay más títulos que párrafos." };
 
@@ -32,7 +31,7 @@ const academic: FullReadingForm = {
       title: "Farming on the roof",
       paragraphs: [
         "In many large cities, the flat roofs of offices, schools and supermarkets are among the most underused spaces. Over the last two decades, a growing number of these roofs have been turned into farms that produce vegetables, herbs and even honey. Supporters argue that rooftop farming can bring fresh food closer to the people who eat it, while critics question whether it can ever produce enough to make a real difference.",
-        "The idea is not entirely new. In the nineteenth century, some city dwellers kept chickens and grew vegetables on flat roofs, mainly to save money. What has changed is the scale. Some of the first large commercial rooftop farms opened in North America around 2010, and within ten years similar projects had appeared in many cities in Europe and Asia.",
+        "The idea is not entirely new. In the nineteenth century, some city dwellers kept chickens and grew vegetables on flat roofs, mainly to save money. What has changed is the scale. The first large commercial rooftop farms opened in North America around 2010, and within ten years similar projects had appeared in many cities in Europe and Asia.",
         "Building a farm on a roof is not simply a matter of adding soil. Soil becomes much heavier when it is wet, so engineers must first check that the building can carry the extra weight. For this reason, many rooftop farmers use a light growing material made from recycled materials, and the layer is often no more than thirty centimetres deep. Some farms avoid soil altogether and grow plants in water that contains nutrients, a method known as hydroponics.",
         "Rooftop farms also offer benefits to the buildings beneath them. A layer of plants acts as insulation, keeping the rooms below cooler in summer and reducing the need for air conditioning. The plants also absorb part of the rain that falls on the roof, which reduces the pressure on city drains during heavy storms. In a city where flooding is a regular problem, this alone may justify the cost.",
         "However, the economics remain difficult. Rooftop space is often rented, and the costs of transporting materials, water and workers to the top of a building are high. As a result, most successful rooftop farms grow crops that sell for a high price and lose quality quickly, such as salad leaves and herbs, rather than staple foods like potatoes or wheat. Many also earn extra income by running workshops, hosting school visits or renting the space for events.",
@@ -44,7 +43,7 @@ const academic: FullReadingForm = {
           items: [
             { id: "q1", kind: "choice", prompt: "People grew food on city roofs in the nineteenth century.", answer: T, evidence: "In the nineteenth century, some city dwellers kept chickens and grew vegetables on flat roofs" },
             { id: "q2", kind: "choice", prompt: "In the nineteenth century, food was grown on roofs mainly to be sold.", answer: F, evidence: "mainly to save money." },
-            { id: "q3", kind: "choice", prompt: "The first large commercial rooftop farms opened in Europe.", answer: F, evidence: "Some of the first large commercial rooftop farms opened in North America around 2010" },
+            { id: "q3", kind: "choice", prompt: "The first large commercial rooftop farms opened in Europe.", answer: F, evidence: "The first large commercial rooftop farms opened in North America around 2010" },
             { id: "q4", kind: "choice", prompt: "Wet soil is heavier than dry soil.", answer: T, evidence: "Soil becomes much heavier when it is wet" },
             { id: "q5", kind: "choice", prompt: "Hydroponic farms produce more vegetables than farms that use soil.", answer: NG, evidence: "Some farms avoid soil altogether and grow plants in water that contains nutrients, a method known as hydroponics." },
             { id: "q6", kind: "choice", prompt: "Rooftop farms can reduce the amount of rainwater that reaches city drains.", answer: T, evidence: "The plants also absorb part of the rain that falls on the roof, which reduces the pressure on city drains during heavy storms." },
@@ -92,13 +91,13 @@ const academic: FullReadingForm = {
           instruction: choiceInstruction,
           items: [
             { id: "q20", kind: "choice", prompt: "What happened to the caged songbirds when they could not see the sky?", options: ["A They went to sleep.", "B They became confused.", "C They faced north.", "D They stopped eating."], answer: 1, evidence: "when the sky was covered, they became confused." },
-            { id: "q21", kind: "choice", prompt: "How do young birds learn to find north?", options: ["A by following older birds", "B by noticing the part of the sky that moves least", "C by watching the moon", "D by sensing the magnetic field"], answer: 1, evidence: "which part of the sky turns least during the night, and they use this point to find north." },
+            { id: "q21", kind: "choice", prompt: "How do young birds learn to find north?", options: ["A by following older birds", "B by sensing the magnetic field", "C by watching the moon", "D by noticing the part of the sky that moves least"], answer: 3, evidence: "which part of the sky turns least during the night, and they use this point to find north." },
             { id: "q22", kind: "choice", prompt: "What does the writer say about how birds sense the magnetic field?", options: ["A It is fully understood.", "B Scientists still disagree about it.", "C It depends on their hearing.", "D It works only in daylight."], answer: 1, evidence: "Exactly how they do this is still debated." },
             { id: "q23", kind: "choice", prompt: "What happened to the shearwaters that could not smell?", options: ["A They could not fly.", "B They found their way home more quickly.", "C They had more difficulty finding their way home.", "D They followed other birds home."], answer: 2, evidence: "they had much more difficulty finding their way home across the sea." },
           ],
         },
         {
-          instruction: summaryInstruction,
+          instruction: oneWordInstruction,
           items: [
             { id: "q24", kind: "gap", prompt: "Birds combine several sources of information and may change from one to another depending on the ____ and the stage of the journey.", accepted: ["weather"], limit: oneWord, evidence: "depending on the weather and the stage of the journey." },
             { id: "q25", kind: "gap", prompt: "Bright city ____ at night can confuse migrating birds.", accepted: ["lights"], limit: oneWord, evidence: "bright city lights at night can confuse migrating birds" },
@@ -122,7 +121,7 @@ const academic: FullReadingForm = {
           instruction: ynngInstruction, shared: ynng,
           items: [
             { id: "q27", kind: "choice", prompt: "People reacted to the school district's decision more strongly than might be expected.", answer: T, evidence: "the reaction was surprisingly emotional." },
-            { id: "q28", kind: "choice", prompt: "Supporters and opponents of the decision both focused on the most important issue.", answer: F, evidence: "Both sides, in my view, missed the more interesting question" },
+            { id: "q28", kind: "choice", prompt: "Supporters and opponents of the decision both discussed how handwriting affects children's learning.", answer: F, evidence: "Both sides, in my view, missed the more interesting question" },
             { id: "q29", kind: "choice", prompt: "The usual explanation of why handwriting helps young children recognise letters is convincing.", answer: T, evidence: "I find this convincing" },
             { id: "q30", kind: "choice", prompt: "The studies of young children were carried out in several different countries.", answer: NG, evidence: "most of these studies involved small groups of children over short periods." },
             { id: "q31", kind: "choice", prompt: "The tool used for taking notes matters more than the way the notes are taken.", answer: F, evidence: "the lesson here is about the way notes are taken rather than the tool." },
@@ -132,10 +131,10 @@ const academic: FullReadingForm = {
         {
           instruction: choiceInstruction,
           items: [
-            { id: "q33", kind: "choice", prompt: "According to the writer, the students who took notes on paper remembered more because they", options: ["A wrote down more words.", "B had to summarise what they heard.", "C attended shorter lectures.", "D read their notes again later."], answer: 1, evidence: "they could not write fast enough to copy every word and therefore had to summarise." },
-            { id: "q34", kind: "choice", prompt: "What does the writer say about later attempts to repeat the experiment?", options: ["A They produced the same results.", "B They produced weaker results.", "C They used younger students.", "D They were never published."], answer: 1, evidence: "Later attempts to repeat the experiment, however, produced weaker results." },
-            { id: "q35", kind: "choice", prompt: "According to the writer, handwriting lessons also help children to", options: ["A read faster.", "B control their fingers.", "C learn basic coding.", "D concentrate for longer."], answer: 1, evidence: "they also develop the fine control of the fingers that children need for many other tasks" },
-            { id: "q36", kind: "choice", prompt: "What does the writer recommend?", options: ["A stopping handwriting lessons completely", "B teaching only joined-up writing", "C teaching printing to young children and typing to older students", "D letting parents decide what is taught"], answer: 2, evidence: "clear, readable printing should continue to be taught to young children" },
+            { id: "q33", kind: "choice", prompt: "According to the writer, the students who took notes on paper remembered more because they", options: ["A had to summarise what they heard.", "B wrote down more words.", "C attended shorter lectures.", "D read their notes again later."], answer: 0, evidence: "they could not write fast enough to copy every word and therefore had to summarise." },
+            { id: "q34", kind: "choice", prompt: "What does the writer say about later attempts to repeat the experiment?", options: ["A They produced weaker results.", "B They produced the same results.", "C They used younger students.", "D They were never published."], answer: 0, evidence: "Later attempts to repeat the experiment, however, produced weaker results." },
+            { id: "q35", kind: "choice", prompt: "According to the writer, handwriting lessons also help children to", options: ["A read faster.", "B learn basic coding.", "C concentrate for longer.", "D control their fingers."], answer: 3, evidence: "they also develop the fine control of the fingers that children need for many other tasks" },
+            { id: "q36", kind: "choice", prompt: "What does the writer recommend?", options: ["A stopping handwriting lessons completely", "B teaching only joined-up writing", "C teaching printing to young children and typing to older students", "D letting parents decide what is taught"], answer: 2, evidence: "clear, readable printing should continue to be taught to young children, but that the time spent on elegant joined-up writing could reasonably be reduced. Older students should be taught to type efficiently" },
           ],
         },
         {
@@ -187,13 +186,13 @@ const generalTraining: FullReadingForm = {
           ],
         },
         {
-          instruction: { ...tfngInstruction, en: "Read the notice from Hillside Leisure Pool. Do the statements agree with the information? Choose TRUE, FALSE or NOT GIVEN." },
+          instruction: { en: "Read the notice from Hillside Leisure Pool. Do the statements agree with the information? Choose TRUE, FALSE or NOT GIVEN.", vi: "Đọc thông báo của Hillside Leisure Pool. Các nhận định có khớp với thông tin không? Chọn TRUE (đúng), FALSE (sai) hoặc NOT GIVEN (không có thông tin).", es: "Lee el aviso de Hillside Leisure Pool. ¿Las afirmaciones coinciden con la información? Elige TRUE (verdadero), FALSE (falso) o NOT GIVEN (no se dice)." },
           shared: tfng,
           items: [
             { id: "q8", kind: "choice", prompt: "From 1 September, the pool will open earlier on weekdays than it does now.", answer: T, evidence: "half an hour earlier than now" },
             { id: "q9", kind: "choice", prompt: "The pool will also open earlier at weekends.", answer: F, evidence: "Weekend opening times will not change." },
             { id: "q10", kind: "choice", prompt: "Family swim sessions will be held on Sunday mornings.", answer: F, evidence: "Family swim sessions are moving from Sunday morning to Saturday afternoon" },
-            { id: "q11", kind: "choice", prompt: "Lane swimming is available on Saturday mornings.", answer: NG, evidence: "Lane swimming sessions will take place every weekday morning until 9 a.m." },
+            { id: "q11", kind: "choice", prompt: "Lane swimming sessions must be booked in advance.", answer: NG, evidence: "Lane swimming sessions will take place every weekday morning until 9 a.m." },
             { id: "q12", kind: "choice", prompt: "The café will be closed during September.", answer: T, evidence: "The café will close for building work during September" },
             { id: "q13", kind: "choice", prompt: "Monthly passes are cheaper when they are bought online.", answer: NG, evidence: "Monthly passes can now be bought online as well as at reception." },
             { id: "q14", kind: "choice", prompt: "Swimmers get their coin back after using a locker.", answer: T, evidence: "a one-pound coin, which is returned when you open the locker." },
@@ -256,10 +255,10 @@ const generalTraining: FullReadingForm = {
       groups: [
         {
           instruction: headingsInstruction,
-          shared: ["i Proving their worth", "ii The most popular books", "iii An unexpected success", "iv Somewhere to meet people", "v A period of decline", "vi Libraries in other countries", "vii New services for a digital age", "viii More than books"],
+          shared: ["i Proving their worth", "ii The most popular books", "iii An unexpected success", "iv Somewhere to meet people", "v A period of decline", "vi Libraries in other countries", "vii New services for a digital age", "viii A century of growth"],
           items: [
             { id: "q28", kind: "choice", prompt: "Paragraph A", answer: 2, evidence: "Yet the new libraries were soon crowded" },
-            { id: "q29", kind: "choice", prompt: "Paragraph B", answer: 7, evidence: "libraries began to offer more than books" },
+            { id: "q29", kind: "choice", prompt: "Paragraph B", answer: 7, evidence: "For the next century, libraries grew steadily." },
             { id: "q30", kind: "choice", prompt: "Paragraph C", answer: 4, evidence: "Opening hours were reduced, and hundreds of small branches closed." },
             { id: "q31", kind: "choice", prompt: "Paragraph D", answer: 6, evidence: "Many now offer free internet access and help with using computers" },
             { id: "q32", kind: "choice", prompt: "Paragraph E", answer: 3, evidence: "Libraries have also become important social spaces." },
@@ -270,13 +269,13 @@ const generalTraining: FullReadingForm = {
           instruction: choiceInstruction,
           items: [
             { id: "q34", kind: "choice", prompt: "Why did factory workers visit the first libraries in the evenings?", options: ["A to borrow expensive books", "B to read newspapers they could not afford", "C to attend lectures", "D to meet their friends"], answer: 1, evidence: "factory workers came to read newspapers that they could not afford to buy." },
-            { id: "q35", kind: "choice", prompt: "What happened to libraries from the 1990s?", options: ["A More small branches opened.", "B Many lost part of their funding.", "C They stopped lending books.", "D They started charging for entry."], answer: 1, evidence: "in many areas local governments cut library budgets." },
-            { id: "q36", kind: "choice", prompt: "Why is free internet access in libraries important?", options: ["A People use it mainly for entertainment.", "B Some people need it to apply for jobs online.", "C It costs less than buying books.", "D Children need it for homework."], answer: 1, evidence: "which is important for people who need to apply for jobs or government services online." },
-            { id: "q37", kind: "choice", prompt: "What do some library services now measure?", options: ["A the cost of each book they buy", "B how many people they help to find work or learn skills", "C how long each visitor stays", "D how many clubs they run"], answer: 1, evidence: "how many people they help to find work or learn new skills." },
+            { id: "q35", kind: "choice", prompt: "What happened to libraries from the 1990s?", options: ["A Many lost part of their funding.", "B More small branches opened.", "C They stopped lending books.", "D They started charging for entry."], answer: 0, evidence: "in many areas local governments cut library budgets." },
+            { id: "q36", kind: "choice", prompt: "Why is free internet access in libraries important?", options: ["A People use it mainly for entertainment.", "B It costs less than buying books.", "C Some people need it to apply for jobs online.", "D Children need it for homework."], answer: 2, evidence: "which is important for people who need to apply for jobs or government services online." },
+            { id: "q37", kind: "choice", prompt: "What do some library services now measure?", options: ["A how many clubs they run", "B the cost of each book they buy", "C how long each visitor stays", "D how many people they help to find work or learn skills"], answer: 3, evidence: "how many people they help to find work or learn new skills." },
           ],
         },
         {
-          instruction: summaryInstruction,
+          instruction: oneWordInstruction,
           items: [
             { id: "q38", kind: "gap", prompt: "Libraries are social spaces where visitors are not expected to ____ anything.", accepted: ["buy"], limit: oneWord, evidence: "no one is expected to buy anything." },
             { id: "q39", kind: "gap", prompt: "Some visitors come to the library mainly for ____.", accepted: ["conversation"], limit: oneWord, evidence: "some visitors come mainly for conversation" },

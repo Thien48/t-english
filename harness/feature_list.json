@@ -11674,9 +11674,21 @@
           "scope": "13 files (full-ielts types/converter, Listening form, Reading forms per variant, test-logic part ids and audioKey, tests-practice full tab, tests and course-path i18n, course-path link with variant, ielts-track-units comment, unit and e2e tests); sorted path/NUL/bytes/NUL SHA-256",
           "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test (from D:, full run); npm.cmd run build; npx.cmd --no-install playwright test tests-full-ielts, tests-checkpoints, course-path (desktop, tablet, mobile)",
           "summary": "PASS: lint, typecheck and build clean; 814/814 unit tests incl. full-ielts (Listening 40 items in 4 parts of 10, Reading 40 items over 3 sections per variant, ids q1-q40, every evidence quoted from the script or passage, choice keys in range with unique options, gap keys within the word limit and supported by the evidence, per-part scoring, 60-minute Reading) and tests-ui (course ?full= variant opens the tab, exam-mode Reading 60:00 auto-submits, 3 section scores, readiness label, no band, no Phase 1 self-assessment; Listening 32:00, 40 questions); e2e 62 passed (48 captures 375/768/1440 light/dark, L text at 375, axe, no overflow, 44px targets, keyboard start)."
+        },
+        {
+          "requirement_id": "TEST-002-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-10T12:21:48Z",
+          "revision": "a30d8d4b276883faa9396e5fed8bcedea571c1a4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "594b50f1d928503b541e89f2f17f04671ead5e86f1ba6f6acd223994fc761aef",
+          "cwd": "FE",
+          "scope": "5 files: features/tests/full-ielts-listening.ts, full-ielts-reading.ts, tests-practice.tsx, i18n/tests.ts, harness/content-audit/test-002-review.md (12 content fixes from the 2026-12-10 pre-review + abridged-Reading note); `git diff -- <files> | shasum -a 256`",
+          "command": "npm run lint; npm run typecheck; npm test; npm run build; npx --no-install playwright test tests-full-ielts, tests-full-toeic, tests-checkpoints, course-path (desktop, tablet, mobile)",
+          "summary": "PASS: lint, typecheck, unit 863/863 (incl. full-ielts 10), build clean; e2e 77 passed, 64 skipped (desktop-only width matrix) on three viewports with axe, no horizontal scroll, 44px targets. Captures in docs/reviews/evidence/TEST-002/2026-12-10 re-taken (48; the 8 setup screens now show the abridged-Reading note) and re-hashed in the evidence manifest."
         }
       ],
-      "blocked_reason": "V1 passes. Dependencies complete (LISTENING-010 completed 2026-12-10). V2: user review of docs/reviews/evidence/TEST-002/2026-12-10 (48 captures re-taken on macOS; tests-full-ielts 13 passed) and Tests → \"Đề IELTS đầy đủ\". V3: user or named reviewer, harness/content-audit/test-002-review.md (120 items). Set back to in_progress to finish after review.",
+      "blocked_reason": "V1 re-passed 2026-12-10 after 12 content fixes and an abridged-Reading note (user decision: keep passage length, state it). Dependencies complete. Waiting for V2 (docs/reviews/evidence/TEST-002/2026-12-10, 48 captures) and V3 (harness/content-audit/test-002-review.md, 120 items). Set back to in_progress to finish after review.",
       "existing_implementation": []
     },
     {

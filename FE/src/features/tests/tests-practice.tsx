@@ -146,6 +146,7 @@ export function TestsPractice() {
         {(["both", "listening", "reading"] as const).map(value => <label key={value}><input type="radio" name="full-section" checked={sections === value} onChange={() => setSections(value)} />{t.mock.sections[value]}</label>)}
       </fieldset>
       <p className={styles.muted}>{fullExam === "toeic" ? `${t.full.toeic.timing(TOEIC_FULL_MINUTES.listening, TOEIC_FULL_MINUTES.reading)} ${t.full.toeic.composition}` : `${t.full.timing(FULL_MINUTES.listening, FULL_MINUTES.reading)} ${t.full.composition}`}</p>
+      {fullExam !== "toeic" && <p className={styles.muted}>{t.full.shortReading}</p>}
       <p className={styles.muted}>{t.full.audioNote}</p>
       <p className={styles.muted}>{t.mock.thresholds(Math.round(READINESS.approachingFrom * 100), Math.round(READINESS.readyFrom * 100))}</p>
       <p className={styles.muted}>{fullExam === "toeic" ? t.full.toeic.noScore : t.full.noBand}</p>
