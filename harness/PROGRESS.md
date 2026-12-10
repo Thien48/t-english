@@ -317,3 +317,6 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 
 - An AI pre-review of the 24 tasks (33 learner answers run through the checker) found 2 must-fix (accents in "Việt Nam" marked wrong; possessives treated as subjects, swapping plural and verb hints) and 16 more; all fixed at the user's request. Checker changes also reach exam writing (shared `tokens`, `isPluralPair`, `isVerbPair`); its tests pass. Fix list in `docs/reviews/writing-001-local-writing.md`.
 - V1: lint, typecheck, unit 868/868, build, e2e writing/writing-exam/guest 54 passed, 9 skipped. Captures `docs/reviews/evidence/writing-001/2026-12-10` (72) in the manifest. Not committed.
+## 2026-12-10 — WRITING-001 completed
+
+- The user approved V2 ("Duyệt V2 WRITING-001") at c7de2a8; status `completed`. WRITING-003 now only waits for its own V2/V3 (captures are Windows-only: re-take first). Not committed.

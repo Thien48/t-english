@@ -1,5 +1,9 @@
 # Session handoff
 
+## 2026-12-10 — WRITING-001 completed; next WRITING-003; not committed
+
+- WRITING-001 `completed` (V2 approved at c7de2a8). Next in the review chain: WRITING-003 (re-take captures, pre-review the 24 exam tasks), then COURSE-001 (also needs ONBOARD-001, LISTENING-008 and an approved server-integration run).
+
 ## 2026-12-10 — WRITING-001 fixed and re-verified (V1); waiting on V2; not committed
 
 - Checker and lesson fixes from the pre-review; fix list in docs/reviews/writing-001-local-writing.md. Captures docs/reviews/evidence/writing-001/2026-12-10.

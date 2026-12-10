@@ -7732,7 +7732,7 @@
       "name": "Local writing practice",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Add the missing fourth skill with free, rule-based checking and no AI service.",
       "priority": "P1",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "UI-008",
         "GUEST-001"
@@ -7804,9 +7804,20 @@
           "scope": "6 files: features/writing/check.ts, lessons.ts, writing-practice.tsx, i18n/writing.ts, tests/unit/writing-check.test.ts, tests/unit/writing-practice.test.tsx (pre-review fixes 2026-12-10); `git diff -- <files> | shasum -a 256`",
           "command": "npm test -- tests/unit/writing-check.test.ts tests/unit/writing-practice.test.tsx tests/unit/guest-learning.test.tsx; npm run lint; npm run typecheck; npm test; npm run build; WRITING001_EVIDENCE=2026-12-10 npx --no-install playwright test writing, writing-exam, guest (desktop, tablet, mobile)",
           "summary": "PASS after the pre-review fixes (checker: accents, digits, possessive/determiner plural vs verb agreement, over-regular past, fly, irregular-noun -s plurals, moved words; lessons: added accepted forms, lower-case tiles; copy EN/VI/ES/JA): lint, typecheck, unit 868/868 incl. 5 new pre-review regression tests (one old expectation changed: childs is now a plural hint, not word choice), build; e2e 54 passed, 9 skipped on three viewports. exam-writing (shares tokens/isPluralPair/isVerbPair) unit and e2e pass. Captures re-taken: docs/reviews/evidence/writing-001/2026-12-10 (72)."
+        },
+        {
+          "requirement_id": "WRITING-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-10T13:09:34Z",
+          "revision": "c7de2a8120b045df5b262393b856cf8d339bcb0e",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "docs/reviews/evidence/writing-001/2026-12-10 (72 captures: library/order/feedback/translation/dictation/results at 375/768/1440, light/dark, S/M/L, EN/VI/ES/JA) and the lesson English and VI/ES translations in FE/src/features/writing/lessons.ts and FE/src/i18n/writing.ts after commit c7de2a8",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-10 the user approved the visual review and the lesson content in one message (\"Duyệt V2 WRITING-001\"); no issues were reported. Before that, an AI pre-review (not the reviewer) of the 24 tasks and the checker found 2 must-fix and 16 further issues, all fixed in c7de2a8.",
+          "summary": "PASS approved by the project owner; issues found 18 before review (fixed in c7de2a8), 0 reported by the reviewer. Note: Approval was given as a whole, not as a recorded per-item walkthrough."
         }
       ],
-      "blocked_reason": "V1 re-passed 2026-12-10 after the content pre-review fixes (docs/reviews/writing-001-local-writing.md, section Pre-review fixes). Waiting for user V2 review of docs/reviews/evidence/writing-001/2026-12-10 (72 captures) and the lesson English and VI/ES translations in FE/src/features/writing/lessons.ts and FE/src/i18n/writing.ts.",
+      "blocked_reason": null,
       "existing_implementation": []
     },
     {
