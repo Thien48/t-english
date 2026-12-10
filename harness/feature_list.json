@@ -11610,7 +11610,7 @@
       "name": "IELTS full-length Listening and Reading practice tests",
       "description": "Split from COURSE-005-AC2 by the user on 2026-12-06. Mode: STANDARD. Original full-format IELTS practice tests: Listening 40 items in 4 parts (one form) and Reading 40 items in 3 sections with 60 minutes per variant (Academic and General Training), run by the TEST-001 timer, with correct counts and a readiness label. No band unless an official raw-score table for full-length tests is cited and the form matches it. Plan: harness/english-path-plan.md (stage 2I-c).",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "TEST-001",
         "LISTENING-010",
@@ -11686,9 +11686,31 @@
           "scope": "5 files: features/tests/full-ielts-listening.ts, full-ielts-reading.ts, tests-practice.tsx, i18n/tests.ts, harness/content-audit/test-002-review.md (12 content fixes from the 2026-12-10 pre-review + abridged-Reading note); `git diff -- <files> | shasum -a 256`",
           "command": "npm run lint; npm run typecheck; npm test; npm run build; npx --no-install playwright test tests-full-ielts, tests-full-toeic, tests-checkpoints, course-path (desktop, tablet, mobile)",
           "summary": "PASS: lint, typecheck, unit 863/863 (incl. full-ielts 10), build clean; e2e 77 passed, 64 skipped (desktop-only width matrix) on three viewports with axe, no horizontal scroll, 44px targets. Captures in docs/reviews/evidence/TEST-002/2026-12-10 re-taken (48; the 8 setup screens now show the abridged-Reading note) and re-hashed in the evidence manifest."
+        },
+        {
+          "requirement_id": "TEST-002-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-10T12:23:02Z",
+          "revision": "534fb96c78dba45674ba6ad2484c44a859086145",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "docs/reviews/evidence/TEST-002/2026-12-10 (48 captures: Academic and General Training, setup/listening/reading/result at 375/768/1440px, light/dark, L text at 375) and Tests → Đề IELTS đầy đủ",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-10 the user approved the visual and interaction review of the captures in docs/reviews/evidence/TEST-002/2026-12-10/ in one message (\"Duyệt V2 và V3 TEST-002\"); no issues were reported.",
+          "summary": "PASS approved by the project owner; issues found 0 (none reported). Note: Approval was given as a whole, not as a recorded per-item walkthrough. No IELTS band is shown; the Reading passages are abridged (about 300–450 words per section) and the setup screen says so."
+        },
+        {
+          "requirement_id": "TEST-002-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-10T12:23:02Z",
+          "revision": "534fb96c78dba45674ba6ad2484c44a859086145",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "harness/content-audit/test-002-review.md: 120 items (Listening 40 shared, Reading 40 Academic, Reading 40 General Training) after the fixes of commit 534fb96",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-10, in the same message, the user approved the item list (answer keys, evidence, B1–B2 level, public IELTS format). Before that, an AI pre-review (not the reviewer) checked all 120 items against the full scripts and passages and found 1 must-fix, 6 should-fix and 5 minor issues, all fixed in 534fb96; the user decided to keep the abridged passages and state it in the UI.",
+          "summary": "PASS approved by the project owner; issues found 12 before review (fixed in 534fb96), 0 reported by the reviewer. Note: Approval was given as a whole, not as a recorded per-item walkthrough. No IELTS band is shown; the Reading passages are abridged (about 300–450 words per section) and the setup screen says so."
         }
       ],
-      "blocked_reason": "V1 re-passed 2026-12-10 after 12 content fixes and an abridged-Reading note (user decision: keep passage length, state it). Dependencies complete. Waiting for V2 (docs/reviews/evidence/TEST-002/2026-12-10, 48 captures) and V3 (harness/content-audit/test-002-review.md, 120 items). Set back to in_progress to finish after review.",
+      "blocked_reason": null,
       "existing_implementation": []
     },
     {

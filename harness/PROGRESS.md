@@ -310,3 +310,6 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 - Captures re-taken on macOS (`docs/reviews/evidence/TEST-002/2026-12-10`, 48). An AI pre-review of the 120 items found every key correct and every evidence verbatim, plus 1 must-fix (Listening Q7/Q8 out of audio order), 6 should-fix (guessable answer letters, three arguable TFNG/YNNG statements) and 5 minor; all fixed at the user's request (Listening Q23 kept as advised). Summary at the end of `harness/content-audit/test-002-review.md`, which was regenerated from the source.
 - Reading passages are ~300–450 words per section vs ~700–900 in the real test. The user chose to keep them and say so: new `full.shortReading` copy (EN/VI/ES/JA) on the IELTS setup screen. Lengthening the passages would be a separate feature.
 - V1: lint, typecheck, unit 863/863, build, e2e tests-full-ielts/tests-full-toeic/tests-checkpoints/course-path 77 passed, 64 skipped. Not committed.
+## 2026-12-10 — TEST-002 completed
+
+- The user approved V2 and V3 ("Duyệt V2 và V3 TEST-002"); evidence recorded at 534fb96, status `completed`. COURSE-005 AC2 (full-length tests, units 65–72 link to `tests?full=<variant>`) can now be re-checked; COURSE-005 still needs COURSE-003 and WRITING-003 (both waiting on review) and its own V2/V3. Not committed.

@@ -1,5 +1,10 @@
 # Session handoff
 
+## 2026-12-10 — TEST-002 completed; not committed
+
+- TEST-002 `completed` (user approved V2/V3 at 534fb96). Remaining review chain: WRITING-001 → WRITING-003 → COURSE-001/003 → COURSE-004/005 (COURSE-005 AC2 is now unblocked). Their Windows captures are not on this Mac: re-take before asking for review.
+- Lesson import (LISTENING-010 sets) still needs a DATABASE_URL in FE/.env.local and the user's authorization.
+
 ## 2026-12-10 — TEST-002 fixed and re-verified (V1); waiting on V2/V3; not committed
 
 - 12 content fixes and an abridged-Reading note on the IELTS setup screen; review list regenerated with a fix summary. Captures `docs/reviews/evidence/TEST-002/2026-12-10`.
