@@ -95,7 +95,9 @@ export function WritingPractice() {
 
 type Attempt = { text: string; tiles: number[]; result?: CheckResult; skipped?: boolean };
 const blank = (): Attempt => ({ text: "", tiles: [] });
-const answerOf = (task: WritingTask, attempt: Attempt) => task.kind === "order" ? attempt.tiles.map(index => task.words[index]).join(" ") : attempt.text;
+/** Tiles are lower case so they do not give away the first word; the built sentence starts with a capital. */
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+const answerOf = (task: WritingTask, attempt: Attempt) => task.kind === "order" ? capitalize(attempt.tiles.map(index => task.words[index]).join(" ")) : attempt.text;
 const done = (attempt: Attempt) => attempt.skipped || attempt.result?.status === "correct" || attempt.result?.status === "incorrect";
 
 function WritingSession({ lesson, onExit }: { lesson: WritingLesson; onExit: () => void }) {

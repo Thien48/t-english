@@ -41,19 +41,19 @@ describe("writing practice", () => {
     await user.click(actions().getByRole("button", { name: t.check }));
     expect(screen.getByRole("alert")).toHaveTextContent(t.empty);
 
-    for (const word of ["name", "My", "is", "Lan"]) await tap(user, word);
+    for (const word of ["name", "my", "is", "Lan"]) await tap(user, word);
     await user.click(actions().getByRole("button", { name: t.check }));
     const feedback = screen.getByRole("heading", { level: 2, name: t.incorrect });
     expect(feedback).toHaveFocus();
     const region = screen.getByRole("region", { name: t.incorrect });
-    expect(within(region).getByText("name My is Lan")).toBeVisible();
+    expect(within(region).getByText("Name my is Lan")).toBeVisible();
     expect(within(region).getByText("My name is Lan.")).toBeVisible();
     expect(within(region).getByText(t.issue({ kind: "word-order" }))).toBeVisible();
     expect(screen.getByRole("button", { name: t.removeWord("name") })).toBeDisabled();
 
     await user.click(actions().getByRole("button", { name: t.tryAgain }));
     await user.click(screen.getByRole("button", { name: t.clear }));
-    for (const word of ["My", "name", "is", "Lan"]) await tap(user, word);
+    for (const word of ["my", "name", "is", "Lan"]) await tap(user, word);
     await user.click(actions().getByRole("button", { name: t.check }));
     expect(screen.getByRole("heading", { level: 2, name: t.correct })).toHaveFocus();
     await user.click(actions().getByRole("button", { name: t.next }));

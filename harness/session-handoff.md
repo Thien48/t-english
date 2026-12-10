@@ -1,5 +1,10 @@
 # Session handoff
 
+## 2026-12-10 — WRITING-001 fixed and re-verified (V1); waiting on V2; not committed
+
+- Checker and lesson fixes from the pre-review; fix list in docs/reviews/writing-001-local-writing.md. Captures docs/reviews/evidence/writing-001/2026-12-10.
+- Next: user V2 → complete WRITING-001; then WRITING-003 (re-take captures, pre-review) and the course chain.
+
 ## 2026-12-10 — TEST-002 completed; not committed
 
 - TEST-002 `completed` (user approved V2/V3 at 534fb96). Remaining review chain: WRITING-001 → WRITING-003 → COURSE-001/003 → COURSE-004/005 (COURSE-005 AC2 is now unblocked). Their Windows captures are not on this Mac: re-take before asking for review.

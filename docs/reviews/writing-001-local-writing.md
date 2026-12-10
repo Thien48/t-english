@@ -82,3 +82,11 @@ The first full e2e run on this tree had 6 failures, all in `sticky-learning-navi
 The fix is in `globals.css`: from 761px up, the sidebar is sticky, exactly one viewport tall under the header, and scrolls on its own. This also keeps navigation visible on long pages.
 
 After the fix, the affected specs pass: sticky-learning-navigation, scroll-economy, home-composition and the UI-008 route matrix (126 passed). The full suite was then re-run on the final tree.
+
+## Pre-review fixes (2026-12-10)
+
+An AI pre-review (not the V2 reviewer) checked all 24 tasks and ran the checker on 33 learner-style answers. Fixed at the user's request; each case is a unit test in `FE/tests/unit/writing-check.test.ts` ("writing pre-review fixes").
+
+- Checker (`check.ts`): accents are removed before comparing, so "Việt Nam" typed with a Vietnamese keyboard is correct; numbers 0–12 typed as digits equal the word ("2 books"); "'s been" reads as "has been"; possessives (my/your/…) no longer count as subjects: a -s difference after a determiner or number is a plural, elsewhere a verb form ("My parent live" → plural, "My parents lives" → verb form); over-regular past forms ("buyed") and fly/flew/flown are verb forms; "childs/mans/persons" are plurals; a word that is only moved gives one word-order hint instead of missing + extra.
+- Lessons (`lessons.ts`): new accepted forms — "Lan is my name.", "I have lived for three years in Hanoi.", "This is a friend of mine.", desk/one variants of the apple sentence, "She takes a bus to work.", "has to be handed in / needs to be submitted / must be turned in", airplane/aeroplane/flight variants. Word tiles are lower case (except I and names) so the first word is not given away; the built sentence is shown with a capital. a2-order-film VI meaning is past: "Bạn có thích bộ phim vừa xem không?".
+- Copy (`i18n/writing.ts`): word-order hint mentions time words (EN/VI/ES/JA); ES "correctos", "Todavía no"; VI "Đáp án được chấp nhận", "Bài tiếp theo", "Dịch câu tiếng Việt này sang tiếng Anh."

@@ -7792,9 +7792,21 @@
           "outcome": "pass",
           "command": "npx.cmd vitest run; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build; npm.cmd run test:e2e -- --reporter=line (plus focused: npx.cmd vitest run tests/unit/writing-check.test.ts tests/unit/writing-practice.test.tsx tests/unit/guest-learning.test.tsx; npx.cmd --no-install playwright test tests/e2e/writing.spec.ts tests/e2e/ui-008-route-matrix.spec.ts tests/e2e/sticky-learning-navigation.spec.ts tests/e2e/scroll-economy.spec.ts tests/e2e/home-composition.spec.ts)",
           "summary": "Unit 357/357 (60 files) incl. writing-check (12: normalization of case/punctuation/apostrophes/contractions, article/plural/verb-form/word-order/spelling/missing/extra/word-choice hints, nearest accepted form; data integrity: unique ids, 4 lessons A0-B1 with order/translate/dictation each, every accepted form passes and is distinct, tiles build each accepted sentence and are stored shuffled, localized fields complete) and writing-practice (4: library filter, tile word-order hint and fix, translation hints, missing speech -> skippable error, session summary and retry missed, ?lesson= deep link and focus return). Lint 0 warnings, typecheck, production build. Full Playwright 843 passed, 0 failed, 168 skipped by project design (18.7m), incl. writing.spec on desktop/tablet/mobile: guest journey through all three task types with axe light/dark, signed-in English-home link + level filter + deep link, phone fixed bar >=48px with feedback above it, desktop Next in view under the guest banner; UI-008 matrix includes /guest/writing and /home/writing. A first full run failed 6 sticky-learning-navigation cases at 1440px L (extra sidebar link made fit-viewport pages scroll 39px); fixed by a sticky, viewport-tall, self-scrolling desktop sidebar in globals.css before this run. No network calls; results are session-only. Historical evidence restored after the run (241 files)."
+        },
+        {
+          "requirement_id": "WRITING-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-10T12:51:31Z",
+          "revision": "12c7b374f7c8e45ae77d777e25b67fd9d5da86c7",
+          "working_tree": "dirty",
+          "diff_fingerprint": "3be97e699d4d91da26f7565992cd1e28eccbd1f523cd5478ab78aa22ec5c481e",
+          "cwd": "FE",
+          "scope": "6 files: features/writing/check.ts, lessons.ts, writing-practice.tsx, i18n/writing.ts, tests/unit/writing-check.test.ts, tests/unit/writing-practice.test.tsx (pre-review fixes 2026-12-10); `git diff -- <files> | shasum -a 256`",
+          "command": "npm test -- tests/unit/writing-check.test.ts tests/unit/writing-practice.test.tsx tests/unit/guest-learning.test.tsx; npm run lint; npm run typecheck; npm test; npm run build; WRITING001_EVIDENCE=2026-12-10 npx --no-install playwright test writing, writing-exam, guest (desktop, tablet, mobile)",
+          "summary": "PASS after the pre-review fixes (checker: accents, digits, possessive/determiner plural vs verb agreement, over-regular past, fly, irregular-noun -s plurals, moved words; lessons: added accepted forms, lower-case tiles; copy EN/VI/ES/JA): lint, typecheck, unit 868/868 incl. 5 new pre-review regression tests (one old expectation changed: childs is now a plural hint, not word choice), build; e2e 54 passed, 9 skipped on three viewports. exam-writing (shares tokens/isPluralPair/isVerbPair) unit and e2e pass. Captures re-taken: docs/reviews/evidence/writing-001/2026-12-10 (72)."
         }
       ],
-      "blocked_reason": "V1 passed 2026-11-18. Waiting for user V2 review of docs/reviews/evidence/writing-001/2026-11-18 (375/768/1440 light/dark M, L at 375/1440, S at 375, EN/ES/JA at 375, reduced motion; library/order/feedback/translation/dictation/results) and of the lesson English and VI/ES translations in FE/src/features/writing/lessons.ts and FE/src/i18n/writing.ts; notes in docs/reviews/writing-001-local-writing.md.",
+      "blocked_reason": "V1 re-passed 2026-12-10 after the content pre-review fixes (docs/reviews/writing-001-local-writing.md, section Pre-review fixes). Waiting for user V2 review of docs/reviews/evidence/writing-001/2026-12-10 (72 captures) and the lesson English and VI/ES translations in FE/src/features/writing/lessons.ts and FE/src/i18n/writing.ts.",
       "existing_implementation": []
     },
     {

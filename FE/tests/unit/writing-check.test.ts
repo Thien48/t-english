@@ -8,6 +8,44 @@ const issues = (answer: string, accepted: string[]) => {
   return result.issues;
 };
 
+// Cases from the 2026-12-10 content pre-review: each was marked wrong or given a misleading hint before the fix.
+const task = (id: string) => writingLessons.flatMap(lesson => lesson.tasks).find(item => item.id === id)!.accepted as string[];
+describe("writing pre-review fixes (2026-12-10)", () => {
+  it("accepts Vietnamese accents, digits for small numbers and 's been", () => {
+    expect(normalize("I am from Việt Nam.")).toBe("i am from viet nam");
+    expect(checkAnswer("I am from Việt Nam.", task("a0-translate-from")).status).toBe("correct");
+    expect(checkAnswer("I bought 2 books yesterday.", task("a2-translate-books")).status).toBe("correct");
+    expect(checkAnswer("The meeting's been moved to next Tuesday.", task("b1-dictation-meeting")).status).toBe("correct");
+  });
+
+  it("accepts the other correct sentences the reviewer listed", () => {
+    for (const [id, answer] of [
+      ["a0-order-name", "Lan is my name."], ["b1-order-lived", "I have lived for three years in Hanoi."], ["a0-translate-friend", "This is a friend of mine."],
+      ["a1-translate-apple", "There is an apple on the desk."], ["a1-translate-apple", "There is one apple on the table."], ["a1-translate-bus", "She takes a bus to work."],
+      ["b1-translate-report", "The report has to be handed in by Friday."], ["b1-translate-report", "The report needs to be submitted before Friday."],
+      ["b1-translate-report", "The report must be turned in by Friday."], ["b1-translate-plane", "I have never been on an airplane."],
+      ["b1-translate-plane", "I have never taken a flight."], ["b1-translate-plane", "I have never flown on a plane."],
+    ]) expect(checkAnswer(answer, task(id)).status, `${id}: ${answer}`).toBe("correct");
+  });
+
+  it("tells a plural after a possessive from verb agreement after a noun", () => {
+    expect(issues("My parent live in a small town.", task("a1-dictation-town"))).toEqual([{ kind: "plural", expected: "parents", found: "parent" }]);
+    expect(issues("My parents lives in a small town.", task("a1-dictation-town"))).toEqual([{ kind: "verb-form", expected: "live", found: "lives" }]);
+    expect(issues("Where does your brother works?", task("a1-order-brother"))).toEqual([{ kind: "verb-form", expected: "work", found: "works" }]);
+  });
+
+  it("recognises over-regular past forms, fly and regular plurals of irregular nouns", () => {
+    expect(issues("I buyed two books yesterday.", task("a2-translate-books"))).toEqual([{ kind: "verb-form", expected: "bought", found: "buyed" }]);
+    expect(issues("I have never flew.", task("b1-translate-plane"))).toEqual([{ kind: "verb-form", expected: "flown", found: "flew" }]);
+    expect(issues("How many childs were at the party?", task("a2-dictation-children"))).toEqual([{ kind: "plural", expected: "children", found: "childs" }]);
+  });
+
+  it("reports a moved word once as word order and still finds the other error", () => {
+    expect(issues("I yesterday bought two book.", task("a2-translate-books"))).toEqual([{ kind: "word-order" }, { kind: "plural", expected: "books", found: "book" }]);
+    expect(issues("We visited last Sunday our grandparents.", task("a2-order-visited"))).toEqual([{ kind: "word-order" }]);
+  });
+});
+
 describe("writing answer normalization", () => {
   it("ignores case, punctuation, spacing and apostrophe style", () => {
     expect(normalize("  My NAME is   Lan!! ")).toBe("my name is lan");
@@ -41,7 +79,7 @@ describe("writing answer checking", () => {
 
   it("separates noun plurals from verb agreement and tense", () => {
     expect(issues("I bought two book yesterday", ["I bought two books yesterday."])).toEqual([{ kind: "plural", expected: "books", found: "book" }]);
-    expect(issues("How many childs were at the party?", ["How many children were at the party?"])).toEqual([{ kind: "word-choice", expected: "children", found: "childs" }]);
+    expect(issues("How many childs were at the party?", ["How many children were at the party?"])).toEqual([{ kind: "plural", expected: "children", found: "childs" }]);
     expect(issues("How many child were at the party", ["How many children were at the party?"])).toEqual([{ kind: "plural", expected: "children", found: "child" }]);
     expect(issues("She go to work by bus", ["She goes to work by bus."])).toEqual([{ kind: "verb-form", expected: "goes", found: "go" }]);
     expect(issues("Yesterday I buy two books", ["I bought two books yesterday.", "Yesterday I bought two books."])).toEqual([{ kind: "verb-form", expected: "bought", found: "buy" }]);

@@ -313,3 +313,7 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 ## 2026-12-10 — TEST-002 completed
 
 - The user approved V2 and V3 ("Duyệt V2 và V3 TEST-002"); evidence recorded at 534fb96, status `completed`. COURSE-005 AC2 (full-length tests, units 65–72 link to `tests?full=<variant>`) can now be re-checked; COURSE-005 still needs COURSE-003 and WRITING-003 (both waiting on review) and its own V2/V3. Not committed.
+## 2026-12-10 — WRITING-001: captures re-taken, checker and content fixes; waiting on V2
+
+- An AI pre-review of the 24 tasks (33 learner answers run through the checker) found 2 must-fix (accents in "Việt Nam" marked wrong; possessives treated as subjects, swapping plural and verb hints) and 16 more; all fixed at the user's request. Checker changes also reach exam writing (shared `tokens`, `isPluralPair`, `isVerbPair`); its tests pass. Fix list in `docs/reviews/writing-001-local-writing.md`.
+- V1: lint, typecheck, unit 868/868, build, e2e writing/writing-exam/guest 54 passed, 9 skipped. Captures `docs/reviews/evidence/writing-001/2026-12-10` (72) in the manifest. Not committed.
