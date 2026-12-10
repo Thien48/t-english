@@ -11676,7 +11676,7 @@
           "summary": "PASS: lint, typecheck and build clean; 814/814 unit tests incl. full-ielts (Listening 40 items in 4 parts of 10, Reading 40 items over 3 sections per variant, ids q1-q40, every evidence quoted from the script or passage, choice keys in range with unique options, gap keys within the word limit and supported by the evidence, per-part scoring, 60-minute Reading) and tests-ui (course ?full= variant opens the tab, exam-mode Reading 60:00 auto-submits, 3 section scores, readiness label, no band, no Phase 1 self-assessment; Listening 32:00, 40 questions); e2e 62 passed (48 captures 375/768/1440 light/dark, L text at 375, axe, no overflow, 44px targets, keyboard start)."
         }
       ],
-      "blocked_reason": "V1 passes. V2 (user review of docs/reviews/evidence/TEST-002/2026-12-06 and Tests → \"Đề IELTS đầy đủ\") and V3 (user or named reviewer: harness/content-audit/test-002-review.md, 120 items) are open; dependency LISTENING-010 still waits for its own review. Set back to in_progress to finish after review.",
+      "blocked_reason": "V1 passes. Dependencies complete (LISTENING-010 completed 2026-12-10). V2: user review of docs/reviews/evidence/TEST-002/2026-12-10 (48 captures re-taken on macOS; tests-full-ielts 13 passed) and Tests → \"Đề IELTS đầy đủ\". V3: user or named reviewer, harness/content-audit/test-002-review.md (120 items). Set back to in_progress to finish after review.",
       "existing_implementation": []
     },
     {
