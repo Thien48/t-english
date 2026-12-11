@@ -358,3 +358,6 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 - COURSE-004: AI pre-review of 200 items, fixes to items 163/180/183/185/189/199; V1 pass; captures COURSE-004/2026-12-11 (84).
 - COURSE-005: AC2 delivered by TEST-002; V1 pass for AC1–AC4; review doc pre-review added; captures COURSE-005/2026-12-11 (84).
 - Stale course-selection e2e count fixed (JPN-009 kana link). Outside scope and still failing: header-fit guest vi/es 761–768px, japanese-grammar-search (2 of 6 widths).
+
+## 2026-12-11 — COURSE-005 V2/V3 approved by the user
+- Decision: keep 8 test units (65–72) on one full form. Completion waits for COURSE-003 V2/V3.

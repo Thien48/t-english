@@ -2,7 +2,7 @@
 
 ## 2026-12-11 (latest)
 - VOCAB-016 completed. COURSE-004 and COURSE-005 V1 passed; both wait for the user's V2/V3 and for COURSE-003 V2/V3.
-- COURSE-005 V3 needs the user's decision: units 65–72 repeat one full IELTS form.
+- COURSE-005 V2/V3 approved (keep 8 test units on one form); completes once COURSE-003 is approved.
 - Open failures outside scope: header-fit (guest vi/es, 761–768px) and japanese-grammar-search (flaky, N3 radio).
 
 

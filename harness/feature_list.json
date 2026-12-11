@@ -11922,6 +11922,28 @@
       ],
       "verification_evidence": [
         {
+          "requirement_id": "COURSE-005-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-11T13:19:36Z",
+          "revision": "8d6c5712622b5039ace130b4a54e923269c0e61f",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "COURSE-005 as of the revision",
+          "procedure": "Reviewer: the project owner (the user), harness/content-audit/course-005-review.md (units 29-72 per variant, descriptor paraphrases, band-claim rule, AI pre-review).",
+          "summary": "Approved by the user on 2026-12-11; approval was given as a whole, not per unit. Decision: keep the 8 test-stage units (65-72) on the same full form as retake practice. Issues found: none beyond the pre-review notes."
+        },
+        {
+          "requirement_id": "COURSE-005-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-11T13:19:36Z",
+          "revision": "8d6c5712622b5039ace130b4a54e923269c0e61f",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "COURSE-005 as of the revision",
+          "procedure": "Reviewer: the project owner (the user), captures docs/reviews/evidence/COURSE-005/2026-12-11 (84).",
+          "summary": "Approved by the user on 2026-12-11; approval was given as a whole."
+        },
+        {
           "outcome": "pass",
           "checked_at": "2026-12-11T13:11:51Z",
           "revision": "40797fdc615f8db6e6d2b90b982483ec229419ff",
@@ -11946,7 +11968,7 @@
           "summary": "PARTIAL SCOPE (AC1, AC3, AC4; AC2 split into TEST-002 by the user). PASS: lint, typecheck and build clean; 802/802 unit tests (117 files) incl. course-ielts-track (units 29-72 only for the IELTS focus, stages 2I-a/b/c, every unit with speaking and writing, 2I-a/b with B1/B2 grammar, IELTS listening, variant reading and word sets, 2I-c with the timed practice and self-review; every lesson a published document with the right IELTS type; Task 1 matches the variant; switching variant changes only reading and Task 1 and keeps the other marks; descriptors for 4+4 criteria, bands 5-7, EN/VI/ES, linked; screen: variant switch keeps the grammar tick, self-review opens and states that no band is given, unit 28 points IELTS learners to unit 29). E2E course-path and tests 34 passed on 3 viewports with axe light/dark (variant switch, self-review via its in-page link, timed practice link). Fixed during the run: Next Link does not fire hashchange, so in-page links are plain anchors. Captures docs/reviews/evidence/COURSE-005/2026-12-06 (not committed)."
         }
       ],
-      "blocked_reason": "V1 passed for AC1-AC4 on 2026-12-11 (AC2 via TEST-002). Waiting for V2 (docs/reviews/evidence/COURSE-005/2026-12-11) and V3 (harness/content-audit/course-005-review.md incl. the pre-review and the decision on units 65-72 repeating one full form); dependency COURSE-003 waits for V2/V3.",
+      "blocked_reason": "V1, V2 and V3 pass (2026-12-11). Only waiting for dependency COURSE-003 (V2/V3 by the user) before completion.",
       "existing_implementation": [
         {
           "path": "estudyme-research/roadmaps.json",

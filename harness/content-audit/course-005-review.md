@@ -62,7 +62,7 @@ Checked: the band-claim rule, all 8 × 3 descriptor paraphrases against the publ
 - For the user to decide: units 65–72 repeat one full form 8 times. Options: keep it (retake practice), or reduce the test stage to fewer test units until more forms exist.
 - Minor: in the General Training variant, units 52, 53, 57, 58, 62 and 63 use the shared B2 texts "Confidence and arrogance" and "The Loneliness Paradox" (format IELTS, not marked Academic or General Training). They suit Section 3 of General Training, which also has a longer general-interest text.
 
-Record here: reviewer, items checked, issues found.
+Reviewed 2026-12-11 by the project owner (the user): approved as a whole. Decision: keep the 8 test units 65–72 on the same full form (retake practice).
 
 # Variant: academic
 
