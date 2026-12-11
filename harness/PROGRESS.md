@@ -332,3 +332,7 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 ## 2026-12-11 — COURSE-001 server integration passed
 
 - Approved run on disposable PostgreSQL 17: server tests 192/192, Next logged-in flows 5/5 (incl. GET /api/v1/me/lesson-activities). Captures re-taken on macOS for COURSE-001 (30) and ONBOARD-001 (36). Waiting on user V2/V3 and ONBOARD-001/LISTENING-008 reviews. Not committed.
+
+## 2026-12-11 — ONBOARD-001 completed
+
+- The user approved V2 ("Duyệt V2 ONBOARD-001") on the macOS captures docs/reviews/evidence/onboard-001/2026-12-11 (36); status `completed`. COURSE-001 now waits on LISTENING-008 and its own V2/V3. Not committed.

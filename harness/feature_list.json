@@ -7669,7 +7669,7 @@
       "name": "Level check and suggested starting path",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Help absolute beginners to intermediate Vietnamese adults choose where to start across the four skills.",
       "priority": "P1",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "LOCALE-001"
       ],
@@ -7722,9 +7722,20 @@
           "outcome": "pass",
           "command": "npx.cmd vitest run; npm.cmd run lint; npm.cmd run typecheck; npm.cmd run build; npm.cmd run test:e2e -- --reporter=line (plus focused: npx.cmd vitest run tests/unit/level-check.test.tsx tests/unit/lesson-param.test.tsx; npx.cmd --no-install playwright test tests/e2e/level-check.spec.ts and affected home/guest/reading/listening/speaking specs)",
           "summary": "Unit 341/341 (58 files) incl. level-check (13: 8-item integrity, A0/A1/A2/B1 mapping with per-band guessing guard, suggestion ids/titles/levels checked against catalogs, versioned local record parsing, EN/VI/ES/JA copy, panel offer/skip/required answer/step focus/back/stop/result links/manual change/retake/guest links/blocked storage) and lesson-param (4: ?lesson= opens reading incl. TOEIC, listening preview, speaking, unknown id kept library). Lint 0 warnings, typecheck, production build. Full Playwright 830 passed, 0 failed, 163 skipped by project design (21.1m), incl. level-check.spec on desktop/tablet/mobile: guest take -> suggested lesson opens -> reload keeps result -> retake, axe clean light/dark on offer/quiz/result, skip remembered, signed-in /home links and manual level change, phone fixed bar >=48px with last option above it, desktop Next in view under guest banner. No fetch/API calls; result stored only in localStorage. Review-capture test skipped unless ONBOARD001_EVIDENCE is set. Historical evidence restored after the run (222 files)."
+        },
+        {
+          "requirement_id": "ONBOARD-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-11T04:00:00Z",
+          "revision": "48bfb871a903d1f5b58c8532331f13eb1e4f736d",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "docs/reviews/evidence/onboard-001/2026-12-11 (36 captures: offer/quiz/result at 375/768/1440 light/dark M in VI, L at 375/1440, S at 375, EN/ES/JA at 375; re-taken on macOS) and the item English and translations in FE/src/features/onboarding/level-check.ts and FE/src/i18n/level-check.ts",
+          "procedure": "Reviewer: the project owner (the user). Approved on 2026-12-11 (\"Duyệt V2 ONBOARD-001\"); no issues were reported.",
+          "summary": "PASS approved by the project owner; 0 issues reported. Note: approval was given as a whole, not as a recorded per-capture walkthrough."
         }
       ],
-      "blocked_reason": "V1 passed 2026-11-18. Waiting for user V2 review of docs/reviews/evidence/onboard-001/2026-11-18 (375/768/1440 light/dark M, L at 375/1440, S at 375, EN/ES/JA at 375, reduced motion; offer/quiz/result) and the item English/translations in FE/src/features/onboarding/level-check.ts and FE/src/i18n/level-check.ts; notes in docs/reviews/onboard-001-level-check.md.",
+      "blocked_reason": null,
       "existing_implementation": []
     },
     {
@@ -8647,7 +8658,7 @@
           "summary": "PASS: server tests 192/192 (25 files) and Next-mode logged-in browser flows 5/5. Also on 2026-12-11: course-path and level-check e2e 58 passed, 17 skipped on three viewports; captures re-taken on macOS: docs/reviews/evidence/COURSE-001/2026-12-11 (30) and docs/reviews/evidence/onboard-001/2026-12-11 (36)."
         }
       ],
-      "blocked_reason": "V1 passes incl. the approved server-integration run (2026-12-11). Waiting for V2 (docs/reviews/evidence/COURSE-001/2026-12-11, 30 captures) and V3 (harness/content-audit/course-001-units.md); dependencies ONBOARD-001 (V2, captures docs/reviews/evidence/onboard-001/2026-12-11) and LISTENING-008 (real-device V2) still wait for the user.",
+      "blocked_reason": "V1 passes incl. the approved server-integration run (2026-12-11). Waiting for V2 (docs/reviews/evidence/COURSE-001/2026-12-11, 30 captures) and V3 (harness/content-audit/course-001-units.md); dependency LISTENING-008 (real-device V2) still waits for the user.",
       "existing_implementation": [
         {
           "path": "FE/src/features/home/navigation.ts",

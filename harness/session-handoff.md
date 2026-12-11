@@ -1,5 +1,9 @@
 # Session handoff
 
+## 2026-12-11 — ONBOARD-001 completed; not committed
+
+- Remaining for COURSE-001: LISTENING-008 real-device V2, COURSE-001 V2 (docs/reviews/evidence/COURSE-001/2026-12-11) and V3 (harness/content-audit/course-001-units.md).
+
 ## 2026-12-11 — COURSE-001 V1 complete; waiting on reviews; not committed
 
 - Server integration passed. Open: ONBOARD-001 V2 (docs/reviews/evidence/onboard-001/2026-12-11), LISTENING-008 real-device V2, COURSE-001 V2 (docs/reviews/evidence/COURSE-001/2026-12-11) and V3 (harness/content-audit/course-001-units.md).
