@@ -348,3 +348,7 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 ## 2026-12-11 — LISTENING-008 and COURSE-001 completed
 
 - The user reported the LISTENING-008 real-device check as passed ("Duyệt V2 LISTENING-008"; devices not named); status `completed`. COURSE-001 had V1/V2/V3 passing and only waited on it; now `completed`. Not committed.
+
+## 2026-12-11 — COURSE-003 V1 re-passed; waiting on V2/V3
+
+- Dependencies complete. Fixed stale path copy `ieltsTrackHere` (EN/VI/ES/JA said full-length tests were missing; TEST-002 added one in units 65–72) and updated the V3 list's known limits. Lint, typecheck, unit 914/914, build, course-path e2e 41 passed. Captures docs/reviews/evidence/COURSE-003/2026-12-11 (56) in the manifest. Not committed.

@@ -1,5 +1,9 @@
 # Session handoff
 
+## 2026-12-11 — COURSE-003 waiting on V2/V3; not committed
+
+- Review docs/reviews/evidence/COURSE-003/2026-12-11 (56) and harness/content-audit/course-003-units.md.
+
 ## 2026-12-11 — LISTENING-008 and COURSE-001 completed; not committed
 
 - Review chain for COURSE-001 is done. Check `node harness/verify.mjs` review queue for the next feature.

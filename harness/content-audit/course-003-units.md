@@ -2,7 +2,7 @@
 
 Generated from `FE/src/features/course/phase1-units.ts` (examBridgeUnits). For the reviewer (user approval): check that units 21–28 match the plan's stage 1C item types for each focus (TOEIC: Parts 1–4 short sets, Part 5, Part 6 without inserted sentences, Part 7 single passages, Speaking/Writing questions 1–7; IELTS: Listening Sections 1–2, T/F/NG and short GT/Academic reading, Writing Task 1 and a Task 2 opinion, Speaking Parts 1–2), at A2–B1, and approve the recommendation wording below.
 
-Known limits to judge: the plan's 1C grammar (passive, defining relative clauses, word forms) has no grammar point in the app yet, so units 21–27 use present perfect, conditionals 0/1, present perfect vs past simple, used to, present perfect continuous and future predictions; one IELTS focus mixes General Training and Academic tasks (no variant switch); the IELTS 6.5 track does not exist yet, so the IELTS recommendation says so; several WRITING-003 tasks are still waiting for their own review.
+Known limits to judge (updated 2026-12-11): the plan's 1C grammar (passive, defining relative clauses, word forms) is not in units 21–28; the app teaches the simple passive in grammar unit 35 (B1), all passive forms in unit 43 and relative clauses in unit 44 (B2), and has no word-forms point, so units 21–27 use present perfect, conditionals 0/1, present perfect vs past simple, used to, present perfect continuous and future predictions; one IELTS focus mixes General Training and Academic tasks (no variant switch in units 21–28). Resolved since 2026-12-06: the IELTS 6.5 track (units 29–72) and the TOEIC 650 track (29–52) now exist, and WRITING-003 is reviewed and completed.
 
 ## Recommendation wording (unit 28)
 
@@ -11,13 +11,13 @@ Known limits to judge: the plan's 1C grammar (passive, defining relative clauses
 - en no result yet: Take the mock first: its result tells you whether to start the next track or review some units.
 - en with result: Your Phase 1 mock: 14 of 20 correct (almost there). You can start the next track; keep reviewing your error log.
 - en always: This is practice, not an official score, and it does not predict an exam result.
-- en IELTS track: The IELTS 6.5 track is not in the app yet. Until then, use the IELTS sets in Listening, Reading and Writing.
+- en IELTS track (shown on the path): The IELTS 6.5 track continues here from unit 29. Units 65–72 include a full-format timed Listening and Reading practice test (its Reading passages are shorter than in the real exam).
 - vi TOEIC: Tiếp theo là lộ trình TOEIC 650 (unit 29–52). TOEIC 650 tương đương khoảng CEFR B1.
 - vi IELTS: Tiếp theo là lộ trình IELTS 6.5 (unit 29–72). IELTS 6.5 ở mức B2 cao, nên cần nhiều thời gian hơn.
 - vi no result yet: Hãy làm bài thi thử trước: kết quả cho biết bạn nên bắt đầu lộ trình tiếp theo hay ôn lại một số unit.
 - vi with result: Bài thi thử chặng 1 của bạn: đúng 14/20 (gần sẵn sàng). Bạn có thể bắt đầu lộ trình tiếp theo; tiếp tục ôn sổ lỗi.
 - vi always: Đây là bài luyện tập, không phải điểm chính thức và không dự đoán kết quả thi.
-- vi IELTS track: Lộ trình IELTS 6.5 chưa có trong ứng dụng. Trong lúc chờ, hãy luyện các bộ IELTS ở phần Nghe, Đọc và Viết.
+- vi IELTS track (hiện trên lộ trình): Lộ trình IELTS 6.5 tiếp tục ngay tại đây từ unit 29. Unit 65–72 có đề luyện Nghe và Đọc đủ định dạng, có bấm giờ (bài đọc ngắn hơn đề thật).
 
 Record here: reviewer, decision, changes asked.
 

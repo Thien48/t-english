@@ -11258,9 +11258,21 @@
           "scope": "10 files (stage 1C unit data by focus, progress and store with focus, course screen focus picker and unit 28 recommendation, copy EN/VI/ES/JA, in-memory mock result, tests page ?mock deep link and result hand-off, unit and e2e tests). The COURSE-001 files are in the same uncommitted tree; sorted path/NUL/bytes/NUL SHA-256",
           "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test (from D:, full run); npm.cmd run build; npx.cmd --no-install playwright test course-path, tests (desktop, tablet, mobile); COURSE003_RUN=2026-12-06 for captures",
           "summary": "PASS: lint, typecheck and build clean; 794/794 unit tests (116 files) incl. course-bridge (units 21-28 for TOEIC and IELTS, four skills each, units 21-27 with listening/reading/grammar and unit 28 with the focus mock, every lesson a published document with the plan's 1C format per focus and level A2-B1, checkpoint at 24, units 1-20 and 1C words/grammar shared; switching focus keeps marks; unit 28 shows the track with the CEFR explanation, the mock result of the same focus only, and a no-promise line; tests page opens the mock tab from ?mock=ielts; guests keep the focus in memory). E2E course-path and tests: 28 passed across desktop, tablet and mobile with axe in light and dark (focus switch keeps marks, unit 28 Continue opens the mock tab with the focus, guest without writes). After the self-review the mock was moved first in unit 28 (Continue opens it); course unit tests, course-path e2e (28 passed) and lint re-run. Captures docs/reviews/evidence/COURSE-003/2026-12-06 (not committed). The mock result is kept in memory for the page view only; nothing is sent. Started before COURSE-001 and WRITING-003 were reviewed, on the user's instruction."
+        },
+        {
+          "requirement_id": "COURSE-003-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-11T06:10:00Z",
+          "revision": "d0c666815a5447c781825a83b6f7bcfe774cdad7",
+          "working_tree": "dirty",
+          "diff_fingerprint": "83bdf7ccf2eeff729916f98f15dcec10093ec05229de398d2b875a0df7a3482a",
+          "cwd": "FE",
+          "scope": "FE/src/i18n/course-path.ts (ieltsTrackHere EN/VI/ES/JA no longer says full-length tests are missing: TEST-002 put one in units 65-72) and harness/content-audit/course-003-units.md (known limits and IELTS-track line updated); `git diff -- <files> | shasum -a 256`",
+          "command": "npm run lint; npm run typecheck; npx vitest run tests/unit; npm run build (before the copy fix); COURSE003_RUN=2026-12-11 npx --no-install playwright test course-path (desktop, tablet, mobile)",
+          "summary": "PASS on macOS: lint, typecheck, unit 914/914, build; course-path e2e 41 passed, 13 skipped on three viewports. Units 21-28 unchanged since the 2026-12-06 run. Captures re-taken: docs/reviews/evidence/COURSE-003/2026-12-11 (56)."
         }
       ],
-      "blocked_reason": "V1 passes. V2 (user review of docs/reviews/evidence/COURSE-003/2026-12-06) and V3 (unit composition and recommendation wording: harness/content-audit/course-003-units.md) are open; dependencies COURSE-001 and WRITING-003 still wait for review.",
+      "blocked_reason": "V1 re-passed 2026-12-11 on macOS. Dependencies complete. Waiting for V2 (docs/reviews/evidence/COURSE-003/2026-12-11, 56 captures) and V3 (harness/content-audit/course-003-units.md: units 21-28 and the recommendation wording).",
       "existing_implementation": []
     },
     {
