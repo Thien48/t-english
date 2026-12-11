@@ -366,3 +366,8 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 - COURSE-004 dependencies complete; waits only for its V2/V3.
 
 ## 2026-12-11 — COURSE-004 V2/V3 approved; COURSE-004 completed
+
+## 2026-12-11 — two e2e failures fixed
+- header-fit: S text at 761–799px hides the quick-dictionary label and logo wordmark (vi/es sign-in link overflowed).
+- japanese-grammar-search: wait for the Radix select to close and return focus before pressing Space on a radio.
+- Both specs 48/48 with --repeat-each=3 (desktop).

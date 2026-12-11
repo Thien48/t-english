@@ -355,6 +355,9 @@ body .auth-brand .brand-mark{border-radius:var(--radius-control);background:var(
   html[data-text-size="M"] .header-nav .language-trigger-label{display:none}
   html[data-text-size="M"] .header-nav .language-trigger-short{display:inline}
 }
+/* S text at the narrowest tablet widths (761–799px): long Vietnamese/Spanish sign-in labels need the room, so the
+   quick-dictionary label and the logo wordmark give way as they do for M below 900px. */
+@media(min-width:761px) and (max-width:799px){html[data-text-size="S"] :is(.header-dictionary>span,.learning-logo strong){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* Tier 5 (guests, L text, narrow tablet): the sign-in link keeps its icon, name and tooltip; the guest banner below
    still shows the full "Sign in" link. */
 @media(min-width:761px){.learning-header .guest-login{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}}

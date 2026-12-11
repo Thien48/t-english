@@ -38,6 +38,9 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
     await search.getByRole('combobox', { name: 'Loại ngữ pháp' }).click();
     await page.getByRole('option', { name: /Thể て/ }).click();
     await expect(results.getByRole('listitem').first()).toContainText('Thể て');
+    // Radix returns focus to the select trigger after it closes; wait for that, or Space would reopen the list.
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+    await expect(search.getByRole('combobox', { name: 'Loại ngữ pháp' })).toBeFocused();
     await search.getByRole('radio', { name: 'N3' }).focus();
     await page.keyboard.press('Space');
     await expect(search.getByRole('radio', { name: 'N3' })).toBeChecked();
