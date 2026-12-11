@@ -14153,7 +14153,19 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "VOCAB-016-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-11T09:00:00Z",
+          "revision": "1ae3b5a301fbbce3a9717cbf263f473e4d6068ba",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "docs/reviews/evidence/VOCAB-016/2026-12-11 (36 captures: table, search and quick dictionary at 375/768/1440 light/dark M in VI, L at 375/1440, S at 375, EN/ES/JA at 375) and harness/content-audit/vocab-016-irregular-verbs.md (120 verbs: forms, VI/ES meanings, levels, groups)",
+          "procedure": "Reviewer: the project owner (the user). Approved on 2026-12-11 (\"Duyệt V2 VOCAB-016\"); no issues were reported.",
+          "summary": "PASS approved by the project owner; items 120; 0 issues reported. Note: approval was given as a whole, not as a recorded per-item walkthrough."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {
