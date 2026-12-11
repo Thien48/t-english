@@ -18,8 +18,11 @@ describe("had / were explanations say they do not change with the subject", () =
     expect(vi).toMatch(/mọi chủ ngữ/);
     expect(es).toMatch(/todos los sujetos/);
   });
-  it("the wish drill explains why “wasn't said” is wrong", () => {
-    const drill = allGrammarPoints.find(point => point.id === "grammar.b2.wish-if-only")!.drills.find(item => item.item.body.kind === "gap" && item.item.body.prompt.includes("(not / say)"))!;
-    expect(drill.item.explanation.vi).toMatch(/wasn't said.*bị động/);
+  // The user (2026-12-11): explanations give the main idea only, because wrong answers vary; don't argue against one wrong form.
+  it.each(instances.map(({ point, drill }) => [`${point} · ${expected(drill.item.body as never)}`, drill] as const))("%s names no particular wrong answer", (_, drill) => {
+    const { en, vi, es } = drill.item.explanation;
+    expect(en).not.toMatch(/\bnot (was|wasn't)\b|\bNot \*\*/);
+    expect(vi).not.toMatch(/Không dùng|không dùng was/);
+    expect(es).not.toMatch(/\bNo \*\*|no was\b/);
   });
 });
