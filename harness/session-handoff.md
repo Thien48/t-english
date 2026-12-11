@@ -1,5 +1,9 @@
 # Session handoff
 
+## 2026-12-11 — LISTENING-008 and COURSE-001 completed; not committed
+
+- Review chain for COURSE-001 is done. Check `node harness/verify.mjs` review queue for the next feature.
+
 ## 2026-12-11 — COURSE-001 V2/V3 approved; not committed
 
 - COURSE-001 completes once LISTENING-008 passes its real-device V2 (Shadowing on a phone and a desktop browser, incl. a denied mic).

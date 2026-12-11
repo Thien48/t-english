@@ -7937,7 +7937,7 @@
       "name": "Shadowing practice with self-assessment",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md. Mode: STANDARD. Combine listening and speaking for free: listen to a sentence, record locally, compare and self-rate. No automated scoring.",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "LISTENING-007",
         "SPEAKING-001"
@@ -7991,9 +7991,20 @@
           "scope": "Existing ShadowingDialog (src/features/listening/components/shadowing-dialog.tsx), useSpeakingRecorder and useListeningAudio at HEAD; only the unrelated pre-existing .gitignore change is dirty (fingerprinted).",
           "command": "npm test -- tests/unit/shadowing.test.tsx; npx playwright test tests/e2e/shadowing.spec.ts (desktop/tablet/mobile); full node harness/verify.mjs --frontend run on the same source before commit 417e630",
           "summary": "PASS units 5/5 with controlled MediaRecorder/getUserMedia/audio (record then model-then-attempt compare, ratings session-only and gated on a recording, localized denied alert with nothing uploaded, unsupported state without MediaRecorder, unmount pauses audio and revokes the object URL); e2e 16 passed / 2 skipped by design on 3 projects (local record, compare, rate and cleanup with track stop and URL revoke counts, denied and unsupported states, protected route, phone layout); full FE gate earlier the same day: lint, typecheck, build, units 395/395, e2e 886/0. Not covered here: real devices (V2)."
+        },
+        {
+          "requirement_id": "LISTENING-008-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-11T05:30:00Z",
+          "revision": "ad6d3e76658e26d8b920532d78d9eb2d5645eba2",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "Shadowing (Nghe > lesson > Shadowing): allow the mic, record, Compare, rate; deny the mic once; on one phone and one desktop browser",
+          "procedure": "Manual real-device check by the project owner (the user), reported on 2026-12-11 as \"Duyệt V2 LISTENING-008\". The user did not name the devices or browsers, and no limits were reported.",
+          "summary": "PASS reported by the project owner; 0 issues. Limit: the phone and desktop browser models/versions were not recorded."
         }
       ],
-      "blocked_reason": "V1 passed 2026-11-21. Waiting for the user's V2 real-device check (one phone and one desktop browser): open Nghe > a lesson > Shadowing, allow the mic, record, Compare, rate; also deny the mic once.",
+      "blocked_reason": null,
       "existing_implementation": []
     },
     {
@@ -8568,7 +8579,7 @@
       "name": "Phase 1 four-skill learning path (units 1-20)",
       "description": "Roadmap item from docs/reviews/system-review-2026-11-14.md, refined 2026-11-18 by the user-requested English path plan. Mode: STANDARD. Fill the course section with Phase 1 stages 1A (units 1-8, A0 to A1) and 1B (units 9-20, A1 to A2): weekly units covering listening, speaking, reading and writing plus grammar, vocabulary and pronunciation. Stage 1C is COURSE-003. Plan: harness/english-path-plan.md.",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "ONBOARD-001",
         "WRITING-001",
@@ -8680,7 +8691,7 @@
           "summary": "PASS approved by the project owner; 0 issues reported. Note: approval was given as a whole, not as a recorded per-unit walkthrough."
         }
       ],
-      "blocked_reason": "V1, V2 and V3 pass (2026-12-11). Only waits for dependency LISTENING-008 (user real-device V2: Shadowing on one phone and one desktop browser, incl. a denied mic); then mark completed.",
+      "blocked_reason": null,
       "existing_implementation": [
         {
           "path": "FE/src/features/home/navigation.ts",
