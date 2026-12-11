@@ -4,6 +4,14 @@ Generated from `FE/src/features/writing/exam-writing-tasks.ts`. For the reviewer
 
 Record here: reviewer name, number of items checked, issues found.
 
+## Pre-review and fixes (2026-12-11)
+
+An AI pre-review (not the V3 reviewer) checked all 24 tasks, recounted every model and ran the rule-based checks; 5 must-fix, 9 should-fix and 7 minor issues were found and all fixed at the user's request. This list shows the fixed content; the regression tests are in `FE/tests/unit/exam-writing.test.ts` ("pre-review fixes").
+
+- Must-fix: picture checks now accept "shelves" (shelf), "stood" (stand) and "rode" (ride); the be + word → -ing hint only fires for given words that are verbs, so "is beside", "are healthy", "are together", "are present" get no hint; w3-letter-visit point is "Suggest the best time to come" (was "Say when is …"); w3-essay-ielts-volunteer now takes a clear position ("I largely disagree").
+- Should-fix: volunteer brief says "be required to"; phones paragraph reason 2 now supports the writer's position; recycling model reports only the stages shown; TOEIC Q8 briefs say "at least 300 words"; essays are labelled "Essay" with instructions and task check that fit discussion and problem–solution questions; chart points read "Report only facts from the chart/table (no opinions or reasons)"; English task points in the checklist carry lang="en"; the missing-word hint says "you can add -s, -ed or -ing"; spending model "The most striking contrast was in leisure".
+- Minor: gym email "so that I can find", supplier email closes "Kind regards", picture-everyday models "A person … They" and "while the red bus is coming", remote essay "a clear line", "i.e." no longer flagged as a lower-case i, VI button "Làm bài".
+
 ## Validator output
 
 - 24 tasks (8 Phase 1, 16 Phase 2), 0 issues
@@ -56,13 +64,13 @@ Model (55 words):
   - model: The woman has a book and a cup of coffee on her table.
 - p2 (bus-stop): Two people stand at a bus stop. A red bus is coming along the road. — words: **wait / bus**
   - model: Two people are waiting for the bus.
-  - model: They wait at the stop while the red bus comes.
+  - model: They wait at the stop while the red bus is coming.
 - p3 (cooking): A man stands in a kitchen next to a cooker. A pot on the cooker is hot. — words: **man / kitchen**
   - model: A man is cooking dinner in the kitchen.
   - model: The man is standing in a small kitchen.
 - p4 (rain-umbrella): A person walks in the street in the rain. They hold a big red umbrella. — words: **umbrella / rain**
-  - model: A man is holding an umbrella in the rain.
-  - model: He is walking in the rain with a red umbrella.
+  - model: A person is holding an umbrella in the rain.
+  - model: They are walking in the rain with a red umbrella.
 - p5 (watering-plants): A woman holds a watering can. There are four plants with flowers in pots. — words: **water / plant**
   - model: A woman is watering the plants.
   - model: She waters her plants every morning.
@@ -90,7 +98,7 @@ Model (76 words):
 
 > Thank you for your email. I'm very happy to join City Fit. I have two questions about the classes. First, what time do the yoga classes start in the evening? Second, do I need to bring my own towel to the swimming pool?
 
-> Also, could you please send me a map of the gym? It is my first time there, so I want to find the changing rooms easily.
+> Also, could you please send me a map of the gym? It is my first time there, so that I can find the changing rooms easily.
 
 > Best regards,  
 > An Nguyen
@@ -136,7 +144,7 @@ Model (68 words):
 > Write a letter to your friend. In your letter:
 > Write at least 150 words. You do NOT need to write any addresses. Begin your letter as follows: Dear …,
 
-Points to cover: Say when is the best time to come; Describe what you can do together; Tell your friend what to bring
+Points to cover: Suggest the best time to come; Describe what you can do together; Tell your friend what to bring
 Length: 150+ words · formal: false · paragraphs: 4
 
 Model (159 words):
@@ -167,9 +175,9 @@ Model (159 words):
 Points to cover: Give your opinion in the first sentence; Give a first reason; Give a second reason with an example; End with a short conclusion
 Length: 80–120 words · formal: false · paragraphs: 1
 
-Model (103 words):
+Model (100 words):
 
-> In my opinion, students should not use mobile phones in class, but they can use them at break time. First, phones are a big distraction. When a message arrives, students stop listening to the teacher, and then they miss important information. Second, students need time to talk to each other face to face. For example, at my school we have a no-phone rule in the morning, so my classmates play football or chat in the playground. However, phones can be useful for emergencies, so students can keep them in their bags. To sum up, phones are fine at school, but not during lessons.
+> In my opinion, students should not use mobile phones in class, but they can use them at break time. First, phones are a big distraction. When a message arrives, students stop listening to the teacher, and then they miss important information. Second, students learn more when they work with the people around them. For example, in my English class we leave our phones in our bags, so everyone talks and practises in pairs. However, phones can be useful for emergencies, so students can keep them in their bags. To sum up, phones are fine at school, but not during lessons.
 
 
 ## w3-paragraph-city · A2 · Phase 1 · essay · course practice · 15 min
@@ -320,7 +328,7 @@ Model (102 words):
 
 > I would therefore like to request a refund for the damaged boxes. In addition, I would be grateful if you could confirm that next week's delivery will arrive before 10 a.m., as our kitchen opens at eleven.
 
-> Yours sincerely,  
+> Kind regards,  
 > Laura Benítez  
 > Manager, Casa Verde Restaurant
 
@@ -348,7 +356,7 @@ Model (308 words):
 
 > On the other hand, I understand why some people prefer to stay at home. They save time and money on travel, and they can concentrate better without noise around them. For parents with young children, this flexibility can be very important, and I would not want to take it away from them.
 
-> In conclusion, although working from home suits some people, I believe that an office is the better choice for me. It gives me the chance to learn from colleagues every day, and it keeps a healthy line between work and rest. Perhaps the ideal solution is a mix of both, but if I had to choose, I would choose the office.
+> In conclusion, although working from home suits some people, I believe that an office is the better choice for me. It gives me the chance to learn from colleagues every day, and it keeps a clear line between work and rest. Perhaps the ideal solution is a mix of both, but if I had to choose, I would choose the office.
 
 
 ## w3-essay-toeic-training · B2 · Phase 2 · essay · TOEIC Writing Q8–8 · 30 min
@@ -484,7 +492,7 @@ Chart (bar): Main way of travelling to the university (% of students)
 | Bicycle | 10% | 25% |
 | Walking | 15% | 15% |
 
-Points to cover: Write an overview of the main trends; Report the biggest changes with figures; Compare the two years; Only facts from the chart, with no opinions or reasons of my own
+Points to cover: Write an overview of the main trends; Report the biggest changes with figures; Compare the two years; Report only facts from the chart (no opinions or reasons)
 Length: 150+ words · formal: true · paragraphs: 4
 
 Model (159 words):
@@ -517,10 +525,10 @@ Chart (table): Share of household spending, 2023 (%)
 | Country B | 22 | 30 | 15 | 8 |
 | Country C | 28 | 20 | 20 | 12 |
 
-Points to cover: Write an overview of the main differences; Group similar figures instead of listing every number; Compare the three countries; Only facts from the table, with no opinions or reasons of my own
+Points to cover: Write an overview of the main differences; Group similar figures instead of listing every number; Compare the three countries; Report only facts from the table (no opinions or reasons)
 Length: 150+ words · formal: true · paragraphs: 4
 
-Model (174 words):
+Model (171 words):
 
 > The table illustrates what proportion of their budget households in three countries spent on housing, food, transport and leisure in 2023.
 
@@ -528,7 +536,7 @@ Model (174 words):
 
 > Housing took more than a third of spending in Country A, at 35%, compared with 28% in Country C and 22% in Country B. In contrast, food made up almost a third of the budget in Country B (30%), which was double the figure for Country A (15%). Country C was in between, at 20%.
 
-> Transport costs were relatively similar, ranging from 12% in Country A to 20% in Country C. The biggest difference in the remaining category was in leisure: households in Country A devoted 18% of their spending to it, over twice as much as those in Country B, where the figure was only 8%. Country C again fell between the two, at 12%.
+> Transport costs were relatively similar, ranging from 12% in Country A to 20% in Country C. The most striking contrast was in leisure: households in Country A devoted 18% of their spending to it, over twice as much as those in Country B, where the figure was only 8%. Country C again fell between the two, at 12%.
 
 
 ## w3-chart-recycling · B2 · Phase 2 · chart · IELTS Task 1 (academic) · 20 min
@@ -554,15 +562,15 @@ Chart (process): Recycling waste paper
 Points to cover: Write an overview: how many stages, where it begins and ends; Describe every stage in order; Use sequence words and the passive; Only the stages shown in the diagram
 Length: 150+ words · formal: true · paragraphs: 4
 
-Model (163 words):
+Model (152 words):
 
 > The diagram illustrates the process by which waste paper is turned into new paper products.
 
 > Overall, there are seven stages, beginning with the collection of used paper and ending with the delivery of new products to shops. The process can be divided into three parts: gathering the material, turning it into pulp and producing new sheets.
 
-> First, waste paper is collected from homes and offices and taken to a recycling plant, where it is sorted according to its type and grade. After that, the paper is mixed with water and chemicals so that it breaks down into a soft pulp. In the next stage, this pulp is cleaned, and any ink is removed.
+> First, waste paper is collected from homes and offices, and it is then sorted according to its type and grade. After that, the paper is mixed with water and chemicals so that it breaks down into a soft pulp. In the next stage, this pulp is cleaned, and any ink is removed.
 
-> Once the pulp is clean, it is pressed and passed between rollers, which turn it into thin sheets. These sheets are then dried and cut into large rolls. Finally, the recycled paper is made into new products, which are delivered to shops, ready to be sold and later collected again.
+> Once the pulp is clean, it is pressed and passed between rollers, which turn it into thin sheets. These sheets are then dried and cut into large rolls. Finally, the new paper products are delivered to shops, where they are ready to be sold.
 
 
 ## w3-essay-ielts-volunteer · B1 · Phase 2 · essay · IELTS Task 2 · 40 min
@@ -581,7 +589,7 @@ Length: 250+ words · formal: true · paragraphs: 4
 
 Model (258 words):
 
-> In many countries, young people are encouraged to volunteer in their neighbourhood. Some people believe that this kind of unpaid work should be compulsory for everyone. I partly agree with this view, because community service has clear benefits, but I do not think it should be forced on all young people.
+> In many countries, young people are encouraged to volunteer in their neighbourhood. Some people believe that this kind of unpaid work should be compulsory for everyone. Although community service has clear benefits, I largely disagree with this view, because I do not think it should be forced on all young people.
 
 > On the one hand, helping others teaches young people skills that they cannot learn in a classroom. When teenagers spend time with elderly residents, for example, they learn to be patient and to communicate with people of a different generation. Volunteering also gives them practical experience, such as organising events or working in a team, which can help them later when they look for a job. In addition, local communities gain a great deal from this extra help, especially in areas where public services are limited.
 

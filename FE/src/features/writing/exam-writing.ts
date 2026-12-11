@@ -100,7 +100,7 @@ export function commonIssues(text: string, givenWords: readonly string[] = []): 
   if (!trimmed) return issues;
   if (/^[a-z]/.test(trimmed)) issues.push({ kind: "capital" });
   if (!/[.!?]["”)]?$/.test(trimmed)) issues.push({ kind: "end-mark" });
-  if (/(^|[\s(“"])i(?=[\s,.!?'’]|$)/.test(trimmed)) issues.push({ kind: "lowercase-i" });
+  if (/(^|[\s(“"])i(?=[\s,!?'’]|\.(?!e\.)|$)/.test(trimmed)) issues.push({ kind: "lowercase-i" });
   const words = tokens(trimmed);
   const givenSingles = givenWords.flatMap(word => { const parts = tokens(word); return parts.length === 1 ? parts : []; });
   for (let index = 0; index < words.length - 1; index++) {
@@ -120,13 +120,16 @@ export function commonIssues(text: string, givenWords: readonly string[] = []): 
     }
     if (beForms.has(word)) {
       const base = givenSingles.find(given => given === next && /[^s]$/.test(given) && ingForm(given) !== given);
-      if (base && !nounLike.has(base)) issues.push({ kind: "verb-form", expected: ingForm(base), found: next });
+      if (base && givenVerbs.has(base)) issues.push({ kind: "verb-form", expected: ingForm(base), found: next });
     }
   }
   return issues;
 }
-/** Given words that are nouns as well as verbs; "is a … " style errors are not guessed for them. */
-const nounLike = new Set(["work", "box", "plant", "book", "line", "meeting", "phone", "file", "order", "light", "train", "water", "plan", "rain", "shop", "board", "table", "cup", "bus"]);
+/**
+ * Given words that are only verbs, so "is wait" can safely be read as a missing -ing. Any other word after be may be an
+ * adjective, adverb, preposition or noun ("is beside", "are healthy", "are present"), so no hint is guessed for it.
+ */
+const givenVerbs = new Set(["wait", "carry", "stand", "push", "ride", "reach", "arrive", "cook", "read", "hold", "walk"]);
 export function ingForm(base: string) {
   if (/ie$/.test(base)) return `${base.slice(0, -2)}ying`;
   if (/[^aeiou]e$/.test(base) && base !== "be") return `${base.slice(0, -1)}ing`;
@@ -190,7 +193,7 @@ export function checkDraft(text: string, task: Pick<LongTask, "minWords" | "maxW
   const limit = Math.max(4, Math.ceil(words / 40));
   const [top] = [...counts].toSorted((a, b) => b[1] - a[1]);
   if (top && top[1] > limit) checks.push({ kind: "repetition", word: top[0], times: top[1] });
-  if (/(^|[\s(“"])i(?=[\s,.!?'’]|$)/.test(text)) checks.push({ kind: "lowercase-i" });
+  if (/(^|[\s(“"])i(?=[\s,!?'’]|\.(?!e\.)|$)/.test(text)) checks.push({ kind: "lowercase-i" });
   const lowerStarts = withoutAbbreviations(text.trim()).split(/(?<=[.!?])\s+/).filter(sentence => /^[a-z]/.test(sentence)).length;
   if (lowerStarts) checks.push({ kind: "capital", count: lowerStarts });
   return checks;

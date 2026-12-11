@@ -320,3 +320,7 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 ## 2026-12-10 — WRITING-001 completed
 
 - The user approved V2 ("Duyệt V2 WRITING-001") at c7de2a8; status `completed`. WRITING-003 now only waits for its own V2/V3 (captures are Windows-only: re-take first). Not committed.
+## 2026-12-11 — WRITING-003: captures re-taken, 21 fixes; waiting on V2/V3
+
+- An AI pre-review of the 24 exam tasks found 5 must-fix (shelves/stood/rode rejected in picture items; -ing hint on "is beside", "are healthy" etc.; question word order in a letter prompt; an IELTS model with an unclear position), 9 should-fix and 7 minor; all fixed at the user's request. check.ts gained shelf, stand, ride (shared with WRITING-001). Summary in `harness/content-audit/writing-003-review.md`.
+- V1: lint, typecheck, unit 871/871, build, e2e writing-exam/writing/course-path 79 passed, 23 skipped. Captures `docs/reviews/evidence/WRITING-003/2026-12-11` (54) in the manifest. Not committed.

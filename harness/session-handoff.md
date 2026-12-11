@@ -1,5 +1,10 @@
 # Session handoff
 
+## 2026-12-11 — WRITING-003 fixed and re-verified (V1); waiting on V2/V3; not committed
+
+- 21 pre-review fixes; review list updated with a fix summary and recounted model words. Captures docs/reviews/evidence/WRITING-003/2026-12-11.
+- Next: user V2/V3 → complete WRITING-003 and flip W04–W08 to `available`. Then COURSE-003 needs COURSE-001 (ONBOARD-001, LISTENING-008, server-integration run) first.
+
 ## 2026-12-10 — WRITING-001 completed; next WRITING-003; not committed
 
 - WRITING-001 `completed` (V2 approved at c7de2a8). Next in the review chain: WRITING-003 (re-take captures, pre-review the 24 exam tasks), then COURSE-001 (also needs ONBOARD-001, LISTENING-008 and an approved server-integration run).

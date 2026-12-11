@@ -48,7 +48,7 @@ const articles = new Set(["a", "an", "the"]);
 const determiners = new Set(["a", "an", "the", "my", "your", "his", "her", "its", "our", "their", "this", "that", "these", "those", "some", "any", "no",
   "many", "much", "few", "several", "both", "all", "every", "each", ...numberWords.slice(2)]);
 
-const irregularPlurals: Record<string, string> = { child: "children", person: "people", man: "men", woman: "women", foot: "feet", tooth: "teeth", mouse: "mice" };
+const irregularPlurals: Record<string, string> = { shelf: "shelves", child: "children", person: "people", man: "men", woman: "women", foot: "feet", tooth: "teeth", mouse: "mice" };
 /** Verb families: every form of one verb shares a set. */
 const verbFamilies = [
   ["be", "am", "is", "are", "was", "were", "been", "being"], ["have", "has", "had", "having"], ["do", "does", "did", "done", "doing"],
@@ -58,7 +58,7 @@ const verbFamilies = [
   ["find", "finds", "found"], ["think", "thinks", "thought"], ["give", "gives", "gave", "given"], ["speak", "speaks", "spoke", "spoken"],
   ["begin", "begins", "began", "begun"], ["drink", "drinks", "drank", "drunk"], ["swim", "swims", "swam", "swum"], ["sleep", "sleeps", "slept"],
   ["teach", "teaches", "taught"], ["bring", "brings", "brought"], ["feel", "feels", "felt"], ["lose", "loses", "lost"], ["pay", "pays", "paid"],
-  ["fly", "flies", "flew", "flown"], ["will", "would"], ["can", "could"], ["shall", "should"],
+  ["fly", "flies", "flew", "flown"], ["stand", "stands", "stood"], ["ride", "rides", "rode", "ridden"], ["will", "would"], ["can", "could"], ["shall", "should"],
 ].map(family => new Set(family));
 
 function regularForms(base: string) {

@@ -100,3 +100,33 @@ describe("word count and draft checks (AC2)", () => {
     expect(checkDraft(Array(90).fill("word").join(" "), { minWords: 40, maxWords: 80, formal: false, paragraphs: 1 }).map(check => check.kind)).toContain("over-maximum");
   });
 });
+
+// Cases from the 2026-12-11 content pre-review: correct sentences that were rejected or given a wrong hint.
+describe("WRITING-003 pre-review fixes (2026-12-11)", () => {
+  const pictures = tasks.flatMap(task => task.kind === "picture" ? task.items : []);
+  const past: Record<string, string> = { wait: "waited", reach: "reached", carry: "carried", stand: "stood", push: "pushed", ride: "rode", arrive: "arrived", present: "presented" };
+
+  it("accepts the past form of every given verb and the plural of every given noun", () => {
+    const given = pictures.flatMap(item => item.words);
+    for (const [verb, form] of Object.entries(past)) {
+      expect(given, verb).toContain(verb);
+      expect(findWord(tokens(`Yesterday they ${form} it.`), verb), `${verb} → ${form}`).toBeGreaterThanOrEqual(0);
+    }
+    expect(findWord(tokens("He reached for the books on the shelves."), "shelf")).toBeGreaterThanOrEqual(0);
+    expect(checkPictureSentence("People stood on the platform.", ["stand", "platform"])).toMatchObject({ status: "checked", found: [true, true], issues: [], pass: true });
+    expect(checkPictureSentence("He rode through the park.", ["ride", "through"])).toMatchObject({ status: "checked", found: [true, true], issues: [], pass: true });
+  });
+
+  it("gives no -ing hint when a given word after be is not a verb", () => {
+    expect(commonIssues("The cup is beside the book.", ["cup", "beside"])).toEqual([]);
+    expect(commonIssues("They eat fruit so that they are healthy.", ["so that", "healthy"])).toEqual([]);
+    expect(commonIssues("They are together in the office.", ["carry", "together"])).toEqual([]);
+    expect(commonIssues("Colleagues are present at the meeting.", ["present", "colleagues"])).toEqual([]);
+    expect(commonIssues("Two people are wait for the bus.", ["wait", "bus"])).toEqual([{ kind: "verb-form", expected: "waiting", found: "wait" }]);
+  });
+
+  it("does not read i.e. as a lower-case i", () => {
+    expect(commonIssues("They work late, i.e. after six.")).toEqual([]);
+    expect(commonIssues("Yesterday i went home.")).toContainEqual({ kind: "lowercase-i" });
+  });
+});

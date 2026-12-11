@@ -181,7 +181,7 @@ function LongSession({ task }: { task: LongTask }) {
         <legend>{e.criteria[criterion]}</legend>
         {lines.filter(line => line.criterion === criterion).map(line => <label key={line.id}>
           <input type="checkbox" checked={ticked.has(line.id)} onChange={event => { const on = event.target.checked; setTicked(current => { const next = new Set(current); if (on) next.add(line.id); else next.delete(line.id); return next; }); }} />
-          <span lang={line.english ? "en" : undefined}>{line.text}</span>
+          {line.point ? <span>{e.covers("")}<span lang="en">{line.point}</span></span> : <span lang={line.english ? "en" : undefined}>{line.text}</span>}
         </label>)}
       </fieldset>)}
       <p className={styles.hint} role="status">{e.checklistDone(lines.filter(line => ticked.has(line.id)).length, lines.length)}</p>
@@ -199,11 +199,12 @@ function LongSession({ task }: { task: LongTask }) {
   </>;
 }
 
-type ChecklistLine = { id: string; criterion: (typeof criteria)[number]; text: string; english: boolean };
+/** `point` is an English task point inside a localized line; it is rendered with lang="en". */
+type ChecklistLine = { id: string; criterion: (typeof criteria)[number]; text: string; english: boolean; point?: string };
 export function checklistLines(task: LongTask, locale: keyof typeof writingExamCopy): ChecklistLine[] {
   const e = writingExamCopy[locale];
   return [
-    ...task.points.map((point, index) => ({ id: `point-${index}`, criterion: "task" as const, text: e.covers(point), english: false })),
+    ...task.points.map((point, index) => ({ id: `point-${index}`, criterion: "task" as const, text: e.covers(point), english: false, point })),
     { id: "task-kind", criterion: "task" as const, text: e.taskCheck[task.kind], english: false },
     ...(["coherence", "lexical", "grammar"] as const).flatMap(criterion => e.checks[criterion].map((text, index) => ({ id: `${criterion}-${index}`, criterion, text, english: false }))),
   ];
