@@ -328,3 +328,7 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 ## 2026-12-11 — WRITING-003 completed
 
 - The user approved V2 and V3 ("Duyệt V2 và V3 WRITING-003") at 7b4b877; status `completed`. W04–W08 flipped to `available` in `FE/src/features/course/item-types.ts` (course-validator and exam-writing tests pass, 54/54). Not committed.
+
+## 2026-12-11 — COURSE-001 server integration passed
+
+- Approved run on disposable PostgreSQL 17: server tests 192/192, Next logged-in flows 5/5 (incl. GET /api/v1/me/lesson-activities). Captures re-taken on macOS for COURSE-001 (30) and ONBOARD-001 (36). Waiting on user V2/V3 and ONBOARD-001/LISTENING-008 reviews. Not committed.

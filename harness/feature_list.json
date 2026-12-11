@@ -8634,9 +8634,20 @@
           "scope": "19 files (course units data, progress logic and store, course screen and styles, i18n, navigation and routes, GET lesson-activities handler and its server test, unit and e2e tests, e2e fixture, hidden-section specs, API contract); sorted path/NUL/bytes/NUL SHA-256",
           "command": "npm.cmd run lint; npm.cmd run typecheck; npm.cmd test (from D:, full run); npm.cmd run build; npx.cmd --no-install playwright test (full suite, desktop/tablet/mobile) then section-unavailable, locale-visual-review and course-path after fixes; COURSE001_RUN=2026-12-06 for captures. NOT run: node harness/verify.mjs --server-integration (needs an approved test-DB plan)",
           "summary": "PASS for the FE: lint, typecheck and build clean. Unit: full run 786 tests with 2 navigation tests failing because they asserted the course was hidden; both updated for AC3 and re-run (20 passed with course-path). course-path unit tests: 20 units in order, 1A units 1-8 and 1B 9-20, checkpoints at 4/8/12/16/20, every unit has words, pronunciation, grammar and one lesson per skill (4 h 25 min to 5 h 15 min), every skill lesson exists as a published document with the same title and a level within its stage, 20 different grammar points, repeats marked review; progress from browser marks, server credits, word-set practice and manual ticks; current unit and Continue; start from the level check (A1 -> unit 9); guests send nothing and store nothing. E2E full suite: 1268 passed, 10 failed (section-unavailable and locale-visual-review expected /home/course to be hidden); fixed and re-run (29 passed incl. course-path on 3 viewports with axe light/dark, current unit and Continue in view at 375x667 with stages collapsed, server credits shown, keyboard tick, guest without writes, navigation link). After the word-set label change: course-path e2e 19 passed, unit 20 passed. New endpoint GET /api/v1/me/lesson-activities (owner's distinct keys, no-store, no query) with a server test that has NOT been run: it needs the PostgreSQL runner under an approved plan. No migration, no database change. Captures docs/reviews/evidence/COURSE-001/2026-12-06 (30 files). Started before ONBOARD-001, WRITING-001 and LISTENING-008 were reviewed, on the user's instruction."
+        },
+        {
+          "requirement_id": "COURSE-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-11T03:34:00Z",
+          "revision": "24ecf9c9605b0f10e02ed4f2e2f703fc0731227e",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "Server integration on owned disposable PostgreSQL 17 containers (Flyway FE/db/migration), incl. FE/tests/server/owner-lesson-activities.test.ts for GET /api/v1/me/lesson-activities; run approved by the user on 2026-12-11",
+          "command": "node harness/server-tests.mjs --allow-test-migrations (verify.mjs --server-integration stops earlier on the Windows-only evidence files)",
+          "summary": "PASS: server tests 192/192 (25 files) and Next-mode logged-in browser flows 5/5. Also on 2026-12-11: course-path and level-check e2e 58 passed, 17 skipped on three viewports; captures re-taken on macOS: docs/reviews/evidence/COURSE-001/2026-12-11 (30) and docs/reviews/evidence/onboard-001/2026-12-11 (36)."
         }
       ],
-      "blocked_reason": "V1 FE checks pass; the server test for the new GET /api/v1/me/lesson-activities still needs an approved --server-integration run. V2 (user review of docs/reviews/evidence/COURSE-001/2026-12-06) and V3 (unit composition approval: harness/content-audit/course-001-units.md) are open; dependencies ONBOARD-001, WRITING-001 and LISTENING-008 still wait for their own review.",
+      "blocked_reason": "V1 passes incl. the approved server-integration run (2026-12-11). Waiting for V2 (docs/reviews/evidence/COURSE-001/2026-12-11, 30 captures) and V3 (harness/content-audit/course-001-units.md); dependencies ONBOARD-001 (V2, captures docs/reviews/evidence/onboard-001/2026-12-11) and LISTENING-008 (real-device V2) still wait for the user.",
       "existing_implementation": [
         {
           "path": "FE/src/features/home/navigation.ts",

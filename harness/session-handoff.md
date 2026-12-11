@@ -1,5 +1,9 @@
 # Session handoff
 
+## 2026-12-11 — COURSE-001 V1 complete; waiting on reviews; not committed
+
+- Server integration passed. Open: ONBOARD-001 V2 (docs/reviews/evidence/onboard-001/2026-12-11), LISTENING-008 real-device V2, COURSE-001 V2 (docs/reviews/evidence/COURSE-001/2026-12-11) and V3 (harness/content-audit/course-001-units.md).
+
 ## 2026-12-11 — WRITING-003 completed; not committed
 
 - WRITING-003 `completed` (V2/V3 approved at 7b4b877); W04–W08 now `available`. Next in the review chain: COURSE-001 (needs ONBOARD-001, LISTENING-008 and an approved server-integration run).
