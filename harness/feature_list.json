@@ -10915,7 +10915,7 @@
       "name": "Exam-format writing tasks with planner and checklist",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Guided short messages, TOEIC Writing questions 1-8 (picture sentences, email responses, opinion essay) and IELTS Task 1 (General Training letter, Academic chart/process) and Task 2 essays with a planner, live word count, optional timer, rule-based checks and a checklist from public descriptors. Drafts stay local; AI feedback remains in blocked WRITING-002. Plan: harness/english-path-plan.md.",
       "priority": "P1",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "WRITING-001",
         "COURSE-002",
@@ -10997,9 +10997,31 @@
           "scope": "features/writing/check.ts, exam-writing.ts, exam-writing-tasks.ts, exam-writing-session.tsx, i18n/writing-exam.ts, tests/unit/exam-writing.test.ts, harness/content-audit/writing-003-review.md (pre-review fixes 2026-12-11); `git diff -- <files> | shasum -a 256`",
           "command": "npm test -- tests/unit/exam-writing.test.ts tests/unit/exam-writing-session.test.tsx tests/unit/writing-check.test.ts; npm run lint; npm run typecheck; npm test; npm run build; WRITING003_RUN=2026-12-11 npx --no-install playwright test writing-exam, writing, course-path (desktop, tablet, mobile)",
           "summary": "PASS after 21 pre-review fixes (shelf/stood/rode accepted, be + given-verb hint limited to verbs, i.e. not a lower-case i, task/model/copy fixes EN/VI/ES/JA, lang=en on English checklist points): lint, typecheck, unit 871/871 incl. 3 new regression tests (past form of every given verb, be + non-verb, i.e.), validator 0 issues, build; e2e 79 passed, 23 skipped on three viewports. Captures docs/reviews/evidence/WRITING-003/2026-12-11 (54)."
+        },
+        {
+          "requirement_id": "WRITING-003-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-11T03:05:00Z",
+          "revision": "7b4b8776b8d6e04d3803a4043146bc9c671db525",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "docs/reviews/evidence/WRITING-003/2026-12-11 (54 captures at 375/768/1440, light/dark, S/M/L, EN/VI/ES/JA) after commit 7b4b877",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-11 the user approved V2 and V3 in one message (\"Duyệt V2 và V3 WRITING-003\"); no issues were reported.",
+          "summary": "PASS approved by the project owner; 0 issues reported by the reviewer. Note: approval was given as a whole, not as a recorded per-capture walkthrough."
+        },
+        {
+          "requirement_id": "WRITING-003-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-11T03:05:00Z",
+          "revision": "7b4b8776b8d6e04d3803a4043146bc9c671db525",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "harness/content-audit/writing-003-review.md: 24 tasks (8 Phase 1 A2, 16 Phase 2 B1-B2) from FE/src/features/writing/exam-writing-tasks.ts with models, checklists and VI/ES/JA copy; COURSE-002 validator 24 tasks, 0 issues",
+          "procedure": "Reviewer: the project owner (the user). Approved on 2026-12-11 (\"Duyệt V2 và V3 WRITING-003\"). Before that, an AI pre-review (not the reviewer) of all 24 tasks found 5 must-fix, 9 should-fix and 7 minor issues, all fixed in 7b4b877.",
+          "summary": "PASS approved by the project owner; items 24; issues found 21 before review (fixed in 7b4b877), 0 reported by the reviewer. Note: approval was given as a whole, not as a recorded per-item walkthrough."
         }
       ],
-      "blocked_reason": "V1 re-passed 2026-12-11 after 21 pre-review fixes (summary at the top of harness/content-audit/writing-003-review.md). Dependencies complete. Waiting for V2 (docs/reviews/evidence/WRITING-003/2026-12-11, 54 captures) and V3 (harness/content-audit/writing-003-review.md, 24 tasks). After review: complete and flip W04-W08 to available in FE/src/features/course/item-types.ts.",
+      "blocked_reason": null,
       "existing_implementation": [
         {
           "path": "estudyme-research/skills.json",

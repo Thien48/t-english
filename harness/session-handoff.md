@@ -1,5 +1,9 @@
 # Session handoff
 
+## 2026-12-11 — WRITING-003 completed; not committed
+
+- WRITING-003 `completed` (V2/V3 approved at 7b4b877); W04–W08 now `available`. Next in the review chain: COURSE-001 (needs ONBOARD-001, LISTENING-008 and an approved server-integration run).
+
 ## 2026-12-11 — WRITING-003 fixed and re-verified (V1); waiting on V2/V3; not committed
 
 - 21 pre-review fixes; review list updated with a fix summary and recounted model words. Captures docs/reviews/evidence/WRITING-003/2026-12-11.

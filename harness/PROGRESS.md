@@ -324,3 +324,7 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 
 - An AI pre-review of the 24 exam tasks found 5 must-fix (shelves/stood/rode rejected in picture items; -ing hint on "is beside", "are healthy" etc.; question word order in a letter prompt; an IELTS model with an unclear position), 9 should-fix and 7 minor; all fixed at the user's request. check.ts gained shelf, stand, ride (shared with WRITING-001). Summary in `harness/content-audit/writing-003-review.md`.
 - V1: lint, typecheck, unit 871/871, build, e2e writing-exam/writing/course-path 79 passed, 23 skipped. Captures `docs/reviews/evidence/WRITING-003/2026-12-11` (54) in the manifest. Not committed.
+
+## 2026-12-11 — WRITING-003 completed
+
+- The user approved V2 and V3 ("Duyệt V2 và V3 WRITING-003") at 7b4b877; status `completed`. W04–W08 flipped to `available` in `FE/src/features/course/item-types.ts` (course-validator and exam-writing tests pass, 54/54). Not committed.
