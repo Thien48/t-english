@@ -8656,9 +8656,31 @@
           "scope": "Server integration on owned disposable PostgreSQL 17 containers (Flyway FE/db/migration), incl. FE/tests/server/owner-lesson-activities.test.ts for GET /api/v1/me/lesson-activities; run approved by the user on 2026-12-11",
           "command": "node harness/server-tests.mjs --allow-test-migrations (verify.mjs --server-integration stops earlier on the Windows-only evidence files)",
           "summary": "PASS: server tests 192/192 (25 files) and Next-mode logged-in browser flows 5/5. Also on 2026-12-11: course-path and level-check e2e 58 passed, 17 skipped on three viewports; captures re-taken on macOS: docs/reviews/evidence/COURSE-001/2026-12-11 (30) and docs/reviews/evidence/onboard-001/2026-12-11 (36)."
+        },
+        {
+          "requirement_id": "COURSE-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-11T05:00:00Z",
+          "revision": "45b620f194fe0c5e50bc64f8f34ee12b305fa8e5",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "docs/reviews/evidence/COURSE-001/2026-12-11 (30 captures re-taken on macOS)",
+          "procedure": "Reviewer: the project owner (the user). Approved on 2026-12-11 (\"Duyệt V2 và V3 COURSE-001\"); no issues were reported.",
+          "summary": "PASS approved by the project owner; 0 issues reported. Note: approval was given as a whole, not as a recorded per-capture walkthrough."
+        },
+        {
+          "requirement_id": "COURSE-001-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-11T05:00:00Z",
+          "revision": "45b620f194fe0c5e50bc64f8f34ee12b305fa8e5",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "harness/content-audit/course-001-units.md: unit composition of stages 1A (units 1-8) and 1B (units 9-20)",
+          "procedure": "Reviewer: the project owner (the user). Approved on 2026-12-11 (\"Duyệt V2 và V3 COURSE-001\"); no issues were reported.",
+          "summary": "PASS approved by the project owner; 0 issues reported. Note: approval was given as a whole, not as a recorded per-unit walkthrough."
         }
       ],
-      "blocked_reason": "V1 passes incl. the approved server-integration run (2026-12-11). Waiting for V2 (docs/reviews/evidence/COURSE-001/2026-12-11, 30 captures) and V3 (harness/content-audit/course-001-units.md); dependency LISTENING-008 (real-device V2) still waits for the user.",
+      "blocked_reason": "V1, V2 and V3 pass (2026-12-11). Only waits for dependency LISTENING-008 (user real-device V2: Shadowing on one phone and one desktop browser, incl. a denied mic); then mark completed.",
       "existing_implementation": [
         {
           "path": "FE/src/features/home/navigation.ts",
