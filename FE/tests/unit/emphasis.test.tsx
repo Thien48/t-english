@@ -5,12 +5,18 @@ import { Emphasis, plainText } from '@/components/emphasis';
 const marked = (text: string, props = {}) => { const { container } = render(<p><Emphasis text={text} {...props} /></p>); return [...container.querySelectorAll('strong')].map(node => node.textContent); };
 
 describe('Emphasis', () => {
-  it('marks **key phrases**, Japanese runs and + / arrow formulas, and keeps the text intact', () => {
+  it('marks **key phrases**, Japanese runs and + formulas, and keeps the text intact', () => {
     expect(marked('Dùng để nêu **sự thay đổi** trạng thái')).toEqual(['sự thay đổi']);
     expect(marked('Thêm に vào danh từ rồi なります')).toEqual(['に', 'なります']);
     expect(marked('Loại 1: If + hiện tại, will + động từ')).toEqual(['If +', 'will +']);
     const { container } = render(<p><Emphasis text="Dùng **sự thay đổi** với に なります" /></p>);
     expect(container.textContent).toBe('Dùng sự thay đổi với に なります');
+  });
+
+  it('leaves arrow lists plain (they → have, go → gone) unless a part is marked with **', () => {
+    expect(marked("I, you, we, they → have ('ve)")).toEqual([]);
+    expect(marked('Động từ bất quy tắc phải học thuộc (go → gone, see → seen, eat → eaten)')).toEqual([]);
+    expect(marked('I, you, we, they → **have been** + -ing')).toEqual(['have been']);
   });
 
   it('can switch the formula or Japanese marking off, and strips the markers for plain text', () => {

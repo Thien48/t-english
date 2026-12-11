@@ -3,8 +3,11 @@ import styles from "./emphasis.module.css";
 /** Japanese characters, full-width forms and the 〜 mark; spaces between two Japanese runs stay inside one run. */
 const JAPANESE_RUN = /([　-ヿ㐀-鿿＀-￯～〜]+(?:\s+[　-ヿ㐀-鿿＀-￯～〜]+)*)/;
 const WORD = String.raw`(?<![\p{L}\p{N}])[A-Za-z][A-Za-z'’]*(?![\p{L}])`;
-/** Grammar formulas such as "If +", "will +", "V + to" or "Aい → Aく": a Latin word next to a + or an arrow. */
-const FORMULA = new RegExp(String.raw`((?:${WORD}\s*[+→]\s*)+${WORD}|${WORD}\s*[+→]|(?<=[+→]\s*)${WORD})`, "u");
+/**
+ * Grammar formulas such as "If +", "will +" or "V + to": a Latin word next to a +. Arrows are not formulas: lists like
+ * "they → have" or "go → gone" stay plain unless the text marks a part with **…** (user feedback 2026-12-11).
+ */
+const FORMULA = new RegExp(String.raw`((?:${WORD}\s*\+\s*)+${WORD}|${WORD}\s*\+|(?<=\+\s*)${WORD})`, "u");
 /** A run of English words in a Vietnamese sentence ("do/does + not", "have been + -ing"), joined by spaces, commas, slashes, + and hyphens. */
 const ENGLISH_RUN = new RegExp(String.raw`(?!so\s+sánh)((?:(?<![\p{L}\p{N}])-)?${WORD}(?:[\s,/+\-→]+(?:-ing|-ed|-s|-es|-est|-er|${WORD}))*)`, "u");
 /** Vietnamese words that are plain ASCII, so they are not mistaken for English on their own. */
