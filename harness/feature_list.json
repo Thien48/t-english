@@ -14107,6 +14107,64 @@
           "summary": "Round building, four distinct options with look-alike distractors, missed-first ordering, Hepburn/Kunrei typed answers, icon+text feedback, audio after answering, focus on question/next/result, keyboard type mode; axe clean, no overflow, 44px targets at 375/768/1440 light and dark."
         }
       ]
+    },
+    {
+      "id": "VOCAB-016",
+      "name": "Irregular verb table and quick-lookup forms",
+      "description": "User-requested 2026-12-11 (\"Thêm feature động từ bất quy tắc vào backlog để làm ngay, gồm cả bảng tra riêng và phần ô tra từ\"). Mode: STANDARD. A bundled, project-written list of common English irregular verbs (base, past simple, past participle, accepted variants such as learnt/learned, VI/ES meaning, CEFR level) grouped by change pattern (A-A-A cut, A-B-B buy, A-B-C go, A-B-A come). A searchable table page and, in the quick dictionary, a base/past/participle row for any searched form (went finds go). Static data, no new persistence or external service. Practice drills are out of scope.",
+      "priority": "P1",
+      "status": "in_progress",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-016-AC1",
+          "description": "At least 100 common irregular verbs, each with base, past simple and past participle (variants allowed), a Vietnamese and Spanish meaning and a CEFR level; grouped by change pattern; a data check rejects duplicates, missing fields and wrong groups."
+        },
+        {
+          "id": "VOCAB-016-AC2",
+          "description": "A table page (guest and signed-in) lists the verbs by group with a search that matches any form and an empty state; it shows the three forms side by side, can play each form with speech, and is localized EN/VI/ES/JA, keyboard accessible and usable at 375px without horizontal page scroll."
+        },
+        {
+          "id": "VOCAB-016-AC3",
+          "description": "In the quick dictionary, searching any form of a listed verb (go, went, gone, goes, going) shows its three forms and a link to the table, also when the online dictionary lookup fails; it is computed locally and sends nothing new to a server."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-016-V1",
+          "description": "Data check tests, unit/component tests for form lookup, table search and the dictionary row, FE lint, typecheck, full unit run, build and browser journeys for the table and quick dictionary on desktop, tablet and mobile; full --frontend run because navigation and i18n/messages.ts change.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-016-AC1",
+            "VOCAB-016-AC2",
+            "VOCAB-016-AC3"
+          ]
+        },
+        {
+          "id": "VOCAB-016-V2",
+          "description": "User review of 375/768/1440px light/dark screenshots at S/M/L text sizes and EN/VI/ES/JA copy per tenglish-ui-rules, and content review of the verb forms, meanings, levels and groups (item-by-item list in harness/content-audit/vocab-016-irregular-verbs.md).",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "VOCAB-016-AC1",
+            "VOCAB-016-AC2",
+            "VOCAB-016-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/writing/check.ts",
+          "observation": "A small private list of irregular verb forms for the writing checker; not shared."
+        },
+        {
+          "path": "FE/src/features/vocabulary/components/floating-dictionary.tsx",
+          "observation": "Quick dictionary panel (menu: dictionary, ending pronunciation) using the online lookup; no verb forms."
+        }
+      ]
     }
   ]
 }

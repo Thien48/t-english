@@ -72,3 +72,28 @@ it("classifies regular ending sounds, shows the caveat and exposes speech for ea
   expect(screen.getByText("walks")).toBeVisible(); expect(screen.getByText("/s/")).toBeVisible(); expect(screen.getByText("walked")).toBeVisible(); expect(screen.getByText("/t/")).toBeVisible(); expect(screen.getByText(/gợi ý học dựa trên chính tả/)).toBeVisible();
   expect(screen.getByRole("button", { name: "Nghe: walk" })).toBeVisible(); expect(screen.getByRole("button", { name: "Nghe: walks" })).toBeVisible(); expect(screen.getByRole("button", { name: "Nghe: walked" })).toBeVisible(); await user.click(screen.getByRole("button", { name: "Nghe: walks" })); expect(speechSynthesis.speak).toHaveBeenCalledTimes(1);
 });
+
+// VOCAB-016-AC3: any form of an irregular verb shows its three forms, locally, also when the online lookup fails.
+it("shows the irregular verb forms for a past form even when the online lookup fails, and links to the table", async () => {
+  vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => { requests.push({ url: String(input) }); return new Response(null, { status: 503 }); }));
+  const user = userEvent.setup(); render(<LocaleProvider><QuickDictionaryButton /><FloatingDictionary /></LocaleProvider>);
+  await user.click(screen.getByRole("button", { name: "Mở tra từ nhanh" })); await user.click(screen.getByRole("button", { name: "Tra từ" }));
+  await user.type(screen.getByRole("textbox", { name: "Từ tiếng Anh" }), "went"); await user.click(screen.getByRole("button", { name: "Tra từ" }));
+  const box = await screen.findByRole("region", { name: "Động từ bất quy tắc" });
+  expect(box).toHaveTextContent("go · went · gone"); expect(box).toHaveTextContent("(đi)");
+  expect(screen.getByRole("link", { name: "Mở bảng động từ bất quy tắc" })).toHaveAttribute("href", "/home/irregular-verbs");
+  expect(await screen.findByRole("alert")).toBeVisible();
+  expect(requests.every(request => !request.url.includes("irregular"))).toBe(true);
+});
+
+it("shows no irregular verb box for a regular verb and links guests to the guest table", async () => {
+  pathname = "/guest/reading";
+  const user = userEvent.setup(); render(<LocaleProvider><QuickDictionaryButton /><FloatingDictionary /></LocaleProvider>);
+  await user.click(screen.getByRole("button", { name: "Mở tra từ nhanh" })); await user.click(screen.getByRole("button", { name: "Tra từ" }));
+  const input = screen.getByRole("textbox", { name: "Từ tiếng Anh" });
+  await user.type(input, "stories"); await user.click(screen.getByRole("button", { name: "Tra từ" }));
+  await screen.findByRole("heading", { name: "story" });
+  expect(screen.queryByRole("region", { name: "Động từ bất quy tắc" })).not.toBeInTheDocument();
+  await user.clear(input); await user.type(input, "Bought"); await user.click(screen.getByRole("button", { name: "Tra từ" }));
+  expect(await screen.findByRole("link", { name: "Mở bảng động từ bất quy tắc" })).toHaveAttribute("href", "/guest/irregular-verbs");
+});

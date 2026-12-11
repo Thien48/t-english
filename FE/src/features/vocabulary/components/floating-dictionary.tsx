@@ -13,6 +13,9 @@ import { useQuizSpeech } from "@/features/ipa/use-quiz-speech";
 import { analyzeEnding, type EndingAnalysis } from "../inflection-pronunciation";
 import { listWordNotes, lookupWord, saveWordNote, validTerm, WordApiError, type DictionaryEntry } from "../word-notes-api";
 import styles from "./floating-dictionary.module.css";
+import { irregularVerbsCopy } from "@/i18n/irregular-verbs";
+import { learningContentLocale, type Locale } from "@/i18n/messages";
+import { findIrregularVerbs, formatForms } from "@/features/irregular-verbs/verbs";
 
 type State = "empty" | "loading" | "ready" | "notFound" | "rate" | "unavailable" | "expired";
 type Mode = "menu" | "dictionary" | "endings";
@@ -22,7 +25,7 @@ export function FloatingDictionary() {
   const titleId = useId(), firstMenu = useRef<HTMLButtonElement>(null), input = useRef<HTMLInputElement>(null), endingInput = useRef<HTMLInputElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const restoreFocus = useRef(false); const [open, setOpen] = useState(false); const [mode, setMode] = useState<Mode>("menu"); const [term, setTerm] = useState("");
-  const [state, setState] = useState<State>("empty"); const [entry, setEntry] = useState<DictionaryEntry>(); const [invalid, setInvalid] = useState(false);
+  const [state, setState] = useState<State>("empty"); const [searched, setSearched] = useState(""); const [entry, setEntry] = useState<DictionaryEntry>(); const [invalid, setInvalid] = useState(false);
   const [saved, setSaved] = useState(false); const [saving, setSaving] = useState(false); const [saveError, setSaveError] = useState(false);
   const [endingTerm, setEndingTerm] = useState(""); const [endingInvalid, setEndingInvalid] = useState(false); const [analysis, setAnalysis] = useState<EndingAnalysis>();
   // The panel opens from the header button (UI-011), so nothing floats over lesson content; closing returns focus there.
@@ -47,7 +50,7 @@ export function FloatingDictionary() {
   function back() { speech.stop(); setMode("menu"); }
   async function search() {
     if (!validTerm(term) || term.trim().includes(" ")) { setInvalid(true); input.current?.focus(); return; }
-    setInvalid(false); setState("loading"); setEntry(undefined); setSaved(false); setSaveError(false); speech.stop();
+    setInvalid(false); setSearched(term); setState("loading"); setEntry(undefined); setSaved(false); setSaveError(false); speech.stop();
     try {
       const result = await lookupWord(term, locale); setEntry(result); setState("ready");
       if (canSave) try { const notes = await listWordNotes(0, result.resolvedTerm); setSaved(notes.items.some(note => note.term.toLowerCase() === result.resolvedTerm.toLowerCase())); } catch { /* The idempotent POST remains available. */ }
@@ -77,6 +80,7 @@ export function FloatingDictionary() {
         {mode === "dictionary" && <>
           <form onSubmit={event => { event.preventDefault(); void search(); }}><label htmlFor="floating-dictionary-term">{t.label}</label><div><input ref={input} id="floating-dictionary-term" value={term} maxLength={80} autoComplete="off" placeholder={t.placeholder} onChange={event => { setTerm(event.target.value); setInvalid(false); }} /><button type="submit" aria-label={t.search} disabled={state === "loading"} aria-busy={state === "loading"}><BusyIcon busy={state === "loading"} size={20}><Search aria-hidden="true" /></BusyIcon><span>{t.search}</span></button></div>{invalid && <p role="alert">{t.invalid}</p>}</form>
           <div className={styles.result} aria-live="polite">
+            {state !== "empty" && <IrregularForms term={searched} locale={locale} guest={!canSave} onOpen={closePanel} />}
             {state === "empty" && <p className={styles.muted}>{t.empty}</p>}{state === "loading" && <p role="status">{t.loading}</p>}
             {(["notFound", "rate", "unavailable"] as State[]).includes(state) && <div role="alert"><p>{t[state as "notFound" | "rate" | "unavailable"]}</p><button type="button" onClick={() => void search()}>{t.retry}</button></div>}
             {state === "expired" && <p role="alert">{t.expired} <Link href="/login">{t.retry}</Link></p>}
@@ -108,4 +112,17 @@ function EndingResults({ value, copy, playingWord, speak }: { value: EndingAnaly
     <article><header><span>{copy.edTitle}</span><small>{copy.addEd}</small></header><div><strong lang="en">{value.edForm}</strong>{audioButton(value.edForm)}<b>{value.edSound}</b></div><p>{edReason}</p></article>
     <small className={styles.caveat}>{copy.caveat}</small>
   </div>;
+}
+
+/** VOCAB-016: the three forms of an irregular verb, found locally from any form (went → go), even when the online lookup fails. */
+function IrregularForms({ term, locale, guest, onOpen }: { term: string; locale: Locale; guest: boolean; onOpen: () => void }) {
+  const verbs = findIrregularVerbs(term);
+  if (!verbs.length) return null;
+  const t = irregularVerbsCopy[locale];
+  const language = learningContentLocale(locale);
+  return <section className={styles.irregular} aria-label={t.dictionaryTitle}>
+    <strong>{t.dictionaryTitle}</strong>
+    {verbs.map(verb => <p key={verb.base}><span lang="en" className={styles.irregularForms}>{verb.base} · {formatForms(verb.past)} · {formatForms(verb.participle)}</span> <span lang={language}>({verb.meaning[language]})</span></p>)}
+    <Link href={`${guest ? "/guest" : "/home"}/irregular-verbs`} onClick={onOpen}>{t.dictionaryOpen}</Link>
+  </section>;
 }

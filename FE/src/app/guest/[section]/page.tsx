@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { guestSectionMetadata } from "@/features/seo/public-routes";
 import { savedLocale } from "@/i18n/server-locale";
 import { notFound } from "next/navigation";
-import { GrammarPractice, TestsPractice, UnitWords, GuestHome, GuestPersonalGate, IpaLab, JapaneseCatalog, JapaneseGrammar, JapanesePractice, JapaneseTranslate, JapaneseVocabulary, JapaneseKana, ListeningPractice, ReadingPractice, SpeakingLab, Teleprompter, ToeicPath, CoursePath, WordSets, WritingPractice } from "@/features/home/section-components";
+import { IrregularVerbs, GrammarPractice, TestsPractice, UnitWords, GuestHome, GuestPersonalGate, IpaLab, JapaneseCatalog, JapaneseGrammar, JapanesePractice, JapaneseTranslate, JapaneseVocabulary, JapaneseKana, ListeningPractice, ReadingPractice, SpeakingLab, Teleprompter, ToeicPath, CoursePath, WordSets, WritingPractice } from "@/features/home/section-components";
 export async function generateMetadata({ params }: { params: Promise<{ section: string }> }): Promise<Metadata> {
   return guestSectionMetadata((await params).section, (await savedLocale()) ?? undefined);
 }
@@ -26,6 +26,7 @@ export default async function GuestSection({ params }: { params: Promise<{ secti
     case "speaking": return <SpeakingLab />;
     case "teleprompter": return <Teleprompter />;
     case "word-sets": return <WordSets />;
+    case "irregular-verbs": return <IrregularVerbs />;
     case "toeic-path": return <ToeicPath />;
     case "course": return <CoursePath />;
     case "vocabulary": return <GuestPersonalGate />;
