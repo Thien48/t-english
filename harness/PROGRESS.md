@@ -364,3 +364,5 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 
 ## 2026-12-11 — COURSE-003 V2/V3 approved; COURSE-003 and COURSE-005 completed
 - COURSE-004 dependencies complete; waits only for its V2/V3.
+
+## 2026-12-11 — COURSE-004 V2/V3 approved; COURSE-004 completed

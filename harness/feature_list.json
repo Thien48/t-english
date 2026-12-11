@@ -11682,7 +11682,7 @@
       "name": "Phase 2 TOEIC 650 track",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Units 29-52 at B1: 2T-a part-by-part build (29-40), 2T-b eight-week 650 schedule from eStudyMe src-15 (41-48: diagnostic, Parts 1/2/5, Parts 3/4/6/7, timed practice, full test) and 2T-c remediation with a second full test (49-52). Optional TOEIC Speaking/Writing strand with separate 0-200 targets. Plan: harness/english-path-plan.md.",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "COURSE-003",
         "GRAMMAR-002",
@@ -11744,6 +11744,28 @@
       ],
       "verification_evidence": [
         {
+          "requirement_id": "COURSE-004-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-11T13:23:18Z",
+          "revision": "41a0324a3035dd5312cc1667474760c112ea4631",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "COURSE-004 as of the revision",
+          "procedure": "Reviewer: the project owner (the user), harness/content-audit/course-004-review.md (200 TOEIC items with keys and evidence, after the AI pre-review fixes).",
+          "summary": "Approved by the user on 2026-12-11; approval was given as a whole, not per item; 200 items. Issues found: the 6 pre-review fixes (163, 180, 183, 185, 189, 199), none further."
+        },
+        {
+          "requirement_id": "COURSE-004-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-11T13:23:18Z",
+          "revision": "41a0324a3035dd5312cc1667474760c112ea4631",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "COURSE-004 as of the revision",
+          "procedure": "Reviewer: the project owner (the user), captures docs/reviews/evidence/COURSE-004/2026-12-11 (84).",
+          "summary": "Approved by the user on 2026-12-11; approval was given as a whole."
+        },
+        {
           "outcome": "pass",
           "checked_at": "2026-12-11T13:11:51Z",
           "revision": "40797fdc615f8db6e6d2b90b982483ec229419ff",
@@ -11756,7 +11778,7 @@
           "summary": "PASS after the pre-review fixes (items 163, 180, 183, 185, 189, 199 in full-toeic-reading.ts): full-toeic 8/8, unit 926/926, course-path and tests-full-toeic e2e 65 passed on 3 projects with axe. Captures docs/reviews/evidence/COURSE-004/2026-12-11 (84, in the manifest). Known failures outside this scope, re-run alone on an idle machine: header-fit (guest vi/es at 761-768px, the login link sits outside the header; the header is unchanged since 691ddca, likely macOS font width) and japanese-grammar-search (2 of 6 widths, N3 radio not found after Space; JPN-006 area). The first full run (3.0h, run alongside a unit run) had 57 failures; 24 were course-selection, a stale count after JPN-009 added the kana link (test fixed); the other 29 passed on re-run."
         }
       ],
-      "blocked_reason": "V1 passed 2026-12-11 on macOS after the AI pre-review fixes; dependencies complete. Waiting for V2 (docs/reviews/evidence/COURSE-004/2026-12-11, 84 captures) and V3 (harness/content-audit/course-004-review.md, 200 items).",
+      "blocked_reason": null,
       "existing_implementation": [
         {
           "path": "estudyme-research/roadmaps.json",

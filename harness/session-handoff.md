@@ -1,6 +1,9 @@
 # Session handoff
 
 ## 2026-12-11 (latest)
+- COURSE-004 completed after the user's V2/V3. Remaining backlog items wait for user reviews or are deferred.
+
+## 2026-12-11 (latest)
 - COURSE-003 and COURSE-005 completed after the user's V2/V3. COURSE-004 waits only for its V2/V3.
 
 ## 2026-12-11 (latest)

@@ -558,3 +558,7 @@ Document 3: To: Operations · From: Maya Chen, Sales · Date: 15 July · Subject
 | 198 | When is Ms. Chen's training session scheduled? | (A) 25 July (B) 26 July (C) 27 July (D) 29 July | B | On our department's moving day (e-mail) — Sales: Tuesday 26 July (schedule). | |
 | 199 | According to the original plan, when will the Sales department receive boxes? | (A) 15 July (B) 19 July (C) 25 July (D) 1 August | B | One week before your moving day (memo) — Sales moves on 26 July (schedule). | |
 | 200 | What does Ms. Chen suggest? | (A) Canceling the training (B) Holding the training online (C) Moving her department on a different day (D) Hiring more IT staff | C | Could Sales move on Friday with IT instead? | |
+
+## Review record
+
+Reviewed 2026-12-11 by the project owner (the user): V2 and V3 approved as a whole (200 items).
