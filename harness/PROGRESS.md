@@ -336,3 +336,7 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 ## 2026-12-11 — ONBOARD-001 completed
 
 - The user approved V2 ("Duyệt V2 ONBOARD-001") on the macOS captures docs/reviews/evidence/onboard-001/2026-12-11 (36); status `completed`. COURSE-001 now waits on LISTENING-008 and its own V2/V3. Not committed.
+
+## 2026-12-11 — Grammar: had/were explanations (user report)
+
+- User report on "She wishes she ___ (not / say) that" (answer "wasn't said"). Rewrote the 21 drill explanations whose answer is had/hadn't/were/weren't in past perfect, 2nd/3rd conditionals, mixed conditionals and wish (EN/VI/ES): reason + "the same for every subject"; the wish one also says "wasn't said" is passive. B2 theory (wish, mixed conditionals) now states had/were for every subject, with a wrong/right example. New test `FE/tests/unit/grammar-invariant-auxiliaries.test.ts` enumerates every instance. Unit 894/894, lint, typecheck, grammar e2e (mobile) pass. Changes owner-approved content (GRAMMAR-002-V3, CONTENT-016): needs the owner's approval. Not committed.
