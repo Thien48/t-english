@@ -143,7 +143,7 @@ export const toeicReadingForm: ToeicReadingForm = {
     ]], items: [
       { n: 161, prompt: "What is the purpose of the letter?", options: ["To thank a new member", "To book a hotel room", "To invite someone to give a talk", "To announce a change of venue"], answer: 2, evidence: "I would like to invite you to speak at our annual small-business forum." },
       { n: 162, prompt: "What is indicated about Ms. Alvarez?", options: ["She spoke at the forum before.", "She owns the Riverside Hotel.", "She is the association's president.", "She organizes events."], answer: 0, evidence: "Your talk last year ... was one of the most popular sessions." },
-      { n: 163, prompt: "What is NOT offered to Ms. Alvarez?", options: ["Payment of travel costs", "A hotel room", "A speaking fee", "Time to answer questions"], answer: 2, evidence: "Travel costs, a hotel room and fifteen minutes of questions are mentioned; a fee is not." },
+      { n: 163, prompt: "What is NOT mentioned in the letter?", options: ["Travel costs", "A hotel room", "A speaking fee", "Time for questions"], answer: 2, evidence: "Travel costs, a hotel room and fifteen minutes of questions are mentioned; a fee is not." },
     ] },
     { title: "Web page", documents: [[
       "Coastline Bike Share — How it works",
@@ -192,7 +192,7 @@ export const toeicReadingForm: ToeicReadingForm = {
       { n: 177, prompt: "What is suggested about Ms. Benn?", options: ["She has more than the required experience.", "She has worked at Crestview Hotel.", "She is a trained chef.", "She lives in Dunmore."], answer: 0, evidence: "At least one year (ad) — eighteen months at the Harbor View Hotel (e-mail)." },
       { n: 178, prompt: "Which of Ms. Benn's skills does the hotel consider an advantage?", options: ["Budget training", "Her Spanish", "Her weekend availability", "Her design skills"], answer: 1, evidence: "Knowledge of Spanish is an advantage (ad) — I speak Spanish fluently (e-mail)." },
       { n: 179, prompt: "Why can Ms. Benn not start before September?", options: ["She is moving to Madrid.", "She is on vacation.", "She is finishing a course.", "Her contract has not ended."], answer: 2, evidence: "After completing a short course in budgeting that I am currently taking." },
-      { n: 180, prompt: "In the e-mail, the word \"attached\" in paragraph 2, line 2, is closest in meaning to", options: ["connected", "included", "fixed", "devoted"], answer: 1, evidence: "I have attached (= included) my CV and two references." },
+      { n: 180, prompt: "In the e-mail, the word \"attached\" in paragraph 2 is closest in meaning to", options: ["connected", "included", "fixed", "devoted"], answer: 1, evidence: "I have attached (= included) my CV and two references." },
     ] },
     { title: "Invoice and e-mail", documents: [[
       "Fresh Fields Catering — Invoice No. 2290",
@@ -207,9 +207,9 @@ export const toeicReadingForm: ToeicReadingForm = {
     ]], items: [
       { n: 181, prompt: "What does the invoice indicate about Fresh Fields Catering?", options: ["It offers a discount for quick payment.", "It delivers for free.", "It serves only breakfast.", "It requires payment in advance."], answer: 0, evidence: "Customers who pay within 7 days receive a 5% discount." },
       { n: 182, prompt: "Why did Mr. Kaya write the e-mail?", options: ["To order more food", "To report a billing error", "To complain about the food", "To change the event date"], answer: 1, evidence: "We ordered drinks for 20 people, not 30." },
-      { n: 183, prompt: "What should the total of the corrected invoice be?", options: ["$260", "$300", "$290", "$320"], answer: 2, evidence: "Drinks for 20 at $3 = $60 instead of $90: $320 − $30 = $290." },
+      { n: 183, prompt: "What should the total of the corrected invoice be?", options: ["$260", "$290", "$300", "$320"], answer: 1, evidence: "Drinks for 20 at $3 = $60 instead of $90: $320 − $30 = $290." },
       { n: 184, prompt: "What is suggested about Mr. Kaya?", options: ["He attended a conference on 6 March.", "He will stop ordering from Fresh Fields.", "He works for Fresh Fields Catering.", "He intends to pay within seven days."], answer: 3, evidence: "I will pay immediately so that we still qualify for your early payment discount (within 7 days)." },
-      { n: 185, prompt: "In the e-mail, the word \"original\" in paragraph 2, line 2, is closest in meaning to", options: ["creative", "first", "unusual", "genuine"], answer: 1, evidence: "My original (= first) order e-mail." },
+      { n: 185, prompt: "In the e-mail, the word \"original\" in paragraph 1 is closest in meaning to", options: ["creative", "first", "unusual", "genuine"], answer: 1, evidence: "My original (= first) order e-mail." },
     ] },
     { title: "Web page, form and e-mail", documents: [[
       "Northern Retail Summit — 22–23 May, Lakeview Convention Center",
@@ -227,7 +227,7 @@ export const toeicReadingForm: ToeicReadingForm = {
       { n: 186, prompt: "Who will give a talk on the morning of the second day?", options: ["Dana Pruitt", "Raj Mehta", "Elena Varga", "A panel of shop owners"], answer: 1, evidence: "Day 2 (23 May): 9:00 Keynote, \"Customer Loyalty\" — Raj Mehta." },
       { n: 187, prompt: "How much did Ms. Varga most likely pay to register?", options: ["$112", "$140", "$192", "$240"], answer: 0, evidence: "One day $140 (web page) — Guild member: Yes (form) — 20% off: $112." },
       { n: 188, prompt: "Why was the e-mail sent?", options: ["To confirm a payment", "To cancel the summit", "To inform a participant of a schedule change", "To invite a presenter"], answer: 2, evidence: "The workshop ... has been moved to the first day of the summit." },
-      { n: 189, prompt: "When will the workshop Ms. Varga chose take place?", options: ["10 May", "15 May", "23 May", "22 May"], answer: 3, evidence: "Moved to the first day of the summit — Day 1 is 22 May." },
+      { n: 189, prompt: "When will the workshop Ms. Varga chose take place?", options: ["10 May", "15 May", "22 May", "23 May"], answer: 2, evidence: "Moved to the first day of the summit — Day 1 is 22 May." },
       { n: 190, prompt: "What is Ms. Varga asked to do by 15 May?", options: ["Pay a late fee", "Tell the office her decision", "Contact the presenter", "Join the Retail Guild"], answer: 1, evidence: "Please let us know your decision by 15 May." },
     ] },
     { title: "Product page, review and response", documents: [[
@@ -260,7 +260,7 @@ export const toeicReadingForm: ToeicReadingForm = {
       { n: 196, prompt: "What is the purpose of the memo?", options: ["To announce new staff", "To explain arrangements for an office move", "To request IT equipment", "To describe a new insurance product"], answer: 1, evidence: "Our Elm Street office will move to Pinecrest Tower on 1 August." },
       { n: 197, prompt: "What are employees asked to do on their moving day?", options: ["Pack their computers", "Arrive early", "Collect labels", "Work from home"], answer: 3, evidence: "Please do not come to the office; work from home instead." },
       { n: 198, prompt: "When is Ms. Chen's training session scheduled?", options: ["25 July", "26 July", "27 July", "29 July"], answer: 1, evidence: "On our department's moving day (e-mail) — Sales: Tuesday 26 July (schedule)." },
-      { n: 199, prompt: "According to the original plan, when will the Sales department receive boxes?", options: ["19 July", "15 July", "25 July", "1 August"], answer: 0, evidence: "One week before your moving day (memo) — Sales moves on 26 July (schedule)." },
+      { n: 199, prompt: "According to the original plan, when will the Sales department receive boxes?", options: ["15 July", "19 July", "25 July", "1 August"], answer: 1, evidence: "One week before your moving day (memo) — Sales moves on 26 July (schedule)." },
       { n: 200, prompt: "What does Ms. Chen suggest?", options: ["Canceling the training", "Holding the training online", "Moving her department on a different day", "Hiring more IT staff"], answer: 2, evidence: "Could Sales move on Friday with IT instead?" },
     ] },
   ],

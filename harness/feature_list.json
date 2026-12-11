@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-11",
   "features": [
     {
       "id": "UI-006",
@@ -11720,8 +11720,21 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": "2026-12-09: AC1–AC4 implemented with V1 passing: units 29-52 from COURSE-006 weeks (features/course/toeic-track-units.ts), strategy panel, optional Speaking & Writing strand, and the original full 200-item TOEIC L&R test (features/tests/full-toeic*.ts; units 48 and 51 open it). Waiting for V2 (captures docs/reviews/evidence/COURSE-004/2026-12-09) and V3 item review (harness/content-audit/course-004-review.md).",
+      "verification_evidence": [
+        {
+          "outcome": "pass",
+          "checked_at": "2026-12-11T13:11:51Z",
+          "revision": "40797fdc615f8db6e6d2b90b982483ec229419ff",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0643fff2dc951a6f6f5d4caf69a88d9421b4122e011e8f85e3c5adc28bca31a3",
+          "cwd": "FE",
+          "scope": "4 dirty files over the committed VOCAB-016 work: full-toeic-reading.ts, tests/e2e/course-selection.spec.ts, course-004-review.md, course-005-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "requirement_id": "COURSE-004-V1",
+          "command": "npm run lint; npm run typecheck; npx vitest run tests/unit; npm run test:e2e (full); COURSE004_RUN=2026-12-11 npm run test:e2e -- course-path ...; COURSE005_RUN=2026-12-11 npx playwright test course-path tests-full-ielts tests-full-toeic",
+          "summary": "PASS after the pre-review fixes (items 163, 180, 183, 185, 189, 199 in full-toeic-reading.ts): full-toeic 8/8, unit 926/926, course-path and tests-full-toeic e2e 65 passed on 3 projects with axe. Captures docs/reviews/evidence/COURSE-004/2026-12-11 (84, in the manifest). Known failures outside this scope, re-run alone on an idle machine: header-fit (guest vi/es at 761-768px, the login link sits outside the header; the header is unchanged since 691ddca, likely macOS font width) and japanese-grammar-search (2 of 6 widths, N3 radio not found after Space; JPN-006 area). The first full run (3.0h, run alongside a unit run) had 57 failures; 24 were course-selection, a stale count after JPN-009 added the kana link (test fixed); the other 29 passed on re-run."
+        }
+      ],
+      "blocked_reason": "V1 passed 2026-12-11 on macOS after the AI pre-review fixes. Waiting for V2 (docs/reviews/evidence/COURSE-004/2026-12-11, 84 captures) and V3 (harness/content-audit/course-004-review.md, 200 items); dependency COURSE-003 waits for V2/V3.",
       "existing_implementation": [
         {
           "path": "estudyme-research/roadmaps.json",
@@ -11909,6 +11922,18 @@
       ],
       "verification_evidence": [
         {
+          "outcome": "pass",
+          "checked_at": "2026-12-11T13:11:51Z",
+          "revision": "40797fdc615f8db6e6d2b90b982483ec229419ff",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0643fff2dc951a6f6f5d4caf69a88d9421b4122e011e8f85e3c5adc28bca31a3",
+          "cwd": "FE",
+          "scope": "4 dirty files over the committed VOCAB-016 work: full-toeic-reading.ts, tests/e2e/course-selection.spec.ts, course-004-review.md, course-005-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "requirement_id": "COURSE-005-V1",
+          "command": "COURSE005_RUN=2026-12-11 npx --no-install playwright test tests/e2e/course-path.spec.ts tests/e2e/tests-full-ielts.spec.ts tests/e2e/tests-full-toeic.spec.ts; npx vitest run tests/unit (926/926) incl. course-ielts-track and tests-ui; npm run lint; npm run typecheck",
+          "summary": "FULL SCOPE (AC1-AC4). AC2 is delivered by TEST-002 (completed): units 65-72 open /tests?full=<variant> (course-ielts-track unit asserts the href), the full IELTS forms run with official timing, counts and readiness label and no band (tests-full-ielts e2e). E2E 65 passed on 3 projects with axe light/dark; unit 926/926; lint and typecheck 0. Captures docs/reviews/evidence/COURSE-005/2026-12-11 (84, in the manifest). Review doc updated: stale short-form note removed, AI pre-review added (no must-fix; one decision for the user: units 65-72 repeat one form). Known failures outside this scope, re-run alone on an idle machine: header-fit (guest vi/es at 761-768px, the login link sits outside the header; the header is unchanged since 691ddca, likely macOS font width) and japanese-grammar-search (2 of 6 widths, N3 radio not found after Space; JPN-006 area). The first full run (3.0h, run alongside a unit run) had 57 failures; 24 were course-selection, a stale count after JPN-009 added the kana link (test fixed); the other 29 passed on re-run."
+        },
+        {
           "requirement_id": "COURSE-005-V1",
           "outcome": "pass",
           "checked_at": "2026-12-06T08:10:01Z",
@@ -11921,7 +11946,7 @@
           "summary": "PARTIAL SCOPE (AC1, AC3, AC4; AC2 split into TEST-002 by the user). PASS: lint, typecheck and build clean; 802/802 unit tests (117 files) incl. course-ielts-track (units 29-72 only for the IELTS focus, stages 2I-a/b/c, every unit with speaking and writing, 2I-a/b with B1/B2 grammar, IELTS listening, variant reading and word sets, 2I-c with the timed practice and self-review; every lesson a published document with the right IELTS type; Task 1 matches the variant; switching variant changes only reading and Task 1 and keeps the other marks; descriptors for 4+4 criteria, bands 5-7, EN/VI/ES, linked; screen: variant switch keeps the grammar tick, self-review opens and states that no band is given, unit 28 points IELTS learners to unit 29). E2E course-path and tests 34 passed on 3 viewports with axe light/dark (variant switch, self-review via its in-page link, timed practice link). Fixed during the run: Next Link does not fire hashchange, so in-page links are plain anchors. Captures docs/reviews/evidence/COURSE-005/2026-12-06 (not committed)."
         }
       ],
-      "blocked_reason": "Part 1 (AC1, AC3, AC4) has V1 passing. AC2 waits for TEST-002 (full-length tests, split out on the user's decision). V2 (docs/reviews/evidence/COURSE-005/2026-12-06) and V3 (harness/content-audit/course-005-review.md: unit composition, descriptor paraphrases, band-claim rule) are open; dependencies COURSE-003, LISTENING-010 and WRITING-003 still wait for review.",
+      "blocked_reason": "V1 passed for AC1-AC4 on 2026-12-11 (AC2 via TEST-002). Waiting for V2 (docs/reviews/evidence/COURSE-005/2026-12-11) and V3 (harness/content-audit/course-005-review.md incl. the pre-review and the decision on units 65-72 repeating one full form); dependency COURSE-003 waits for V2/V3.",
       "existing_implementation": [
         {
           "path": "estudyme-research/roadmaps.json",
@@ -14113,7 +14138,7 @@
       "name": "Irregular verb table and quick-lookup forms",
       "description": "User-requested 2026-12-11 (\"Thêm feature động từ bất quy tắc vào backlog để làm ngay, gồm cả bảng tra riêng và phần ô tra từ\"). Mode: STANDARD. A bundled, project-written list of common English irregular verbs (base, past simple, past participle, accepted variants such as learnt/learned, VI/ES meaning, CEFR level) grouped by change pattern (A-A-A cut, A-B-B buy, A-B-C go, A-B-A come). A searchable table page and, in the quick dictionary, a base/past/participle row for any searched form (went finds go). Static data, no new persistence or external service. Practice drills are out of scope.",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "completed",
       "dependencies": [],
       "acceptance_criteria": [
         {
@@ -14154,6 +14179,18 @@
         }
       ],
       "verification_evidence": [
+        {
+          "outcome": "pass",
+          "checked_at": "2026-12-11T13:11:51Z",
+          "revision": "40797fdc615f8db6e6d2b90b982483ec229419ff",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0643fff2dc951a6f6f5d4caf69a88d9421b4122e011e8f85e3c5adc28bca31a3",
+          "cwd": "FE",
+          "scope": "4 dirty files over the committed VOCAB-016 work: full-toeic-reading.ts, tests/e2e/course-selection.spec.ts, course-004-review.md, course-005-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "requirement_id": "VOCAB-016-V1",
+          "command": "npm run lint; npm run typecheck; npx vitest run tests/unit (alone); npm run test:e2e (full, builds); re-run of the failed specs via npm run test:e2e -- <specs>",
+          "summary": "PASS for VOCAB-016: lint 0, typecheck 0, production build (test:e2e), unit 926/926 (128 files), irregular-verbs e2e on desktop/tablet/mobile with axe light/dark, guest-learning 14 links. Shared-code change (navigation, messages.ts) so the full e2e suite ran. Known failures outside this scope, re-run alone on an idle machine: header-fit (guest vi/es at 761-768px, the login link sits outside the header; the header is unchanged since 691ddca, likely macOS font width) and japanese-grammar-search (2 of 6 widths, N3 radio not found after Space; JPN-006 area). The first full run (3.0h, run alongside a unit run) had 57 failures; 24 were course-selection, a stale count after JPN-009 added the kana link (test fixed); the other 29 passed on re-run."
+        },
         {
           "requirement_id": "VOCAB-016-V2",
           "outcome": "pass",

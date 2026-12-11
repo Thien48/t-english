@@ -352,3 +352,9 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 ## 2026-12-11 — COURSE-003 V1 re-passed; waiting on V2/V3
 
 - Dependencies complete. Fixed stale path copy `ieltsTrackHere` (EN/VI/ES/JA said full-length tests were missing; TEST-002 added one in units 65–72) and updated the V3 list's known limits. Lint, typecheck, unit 914/914, build, course-path e2e 41 passed. Captures docs/reviews/evidence/COURSE-003/2026-12-11 (56) in the manifest. Not committed.
+
+## 2026-12-11 — VOCAB-016 completed; COURSE-004 and COURSE-005 V1 passed (macOS)
+- VOCAB-016 V1 pass (unit 926/926, lint, typecheck, build, full e2e + re-run); status completed.
+- COURSE-004: AI pre-review of 200 items, fixes to items 163/180/183/185/189/199; V1 pass; captures COURSE-004/2026-12-11 (84).
+- COURSE-005: AC2 delivered by TEST-002; V1 pass for AC1–AC4; review doc pre-review added; captures COURSE-005/2026-12-11 (84).
+- Stale course-selection e2e count fixed (JPN-009 kana link). Outside scope and still failing: header-fit guest vi/es 761–768px, japanese-grammar-search (2 of 6 widths).

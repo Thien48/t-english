@@ -1,8 +1,8 @@
-# COURSE-005 (part 1) review (V3)
+# COURSE-005 review (V3)
 
-Generated from `FE/src/features/course/ielts-track-units.ts` and `ielts-descriptors.ts`. For the user or a named qualified reviewer: (1) the unit composition of units 29–72 per variant against plan stage 2I; (2) the descriptor paraphrases against the public IELTS band descriptors; (3) the band-claim rule. AC2 (full-length 40-item tests) is split into TEST-002 by the user's decision on 2026-12-06.
+Generated from `FE/src/features/course/ielts-track-units.ts` and `ielts-descriptors.ts`. For the user or a named qualified reviewer: (1) the unit composition of units 29–72 per variant against plan stage 2I; (2) the descriptor paraphrases against the public IELTS band descriptors; (3) the band-claim rule. AC2 (full-length 40-item tests) was split into TEST-002 by the user's decision on 2026-12-06; TEST-002 is completed (its items were reviewed under TEST-002-V3), and units 65–72 now open the full form of the chosen variant (`/tests?full=academic` or `?full=general_training`).
 
-Known limits: the app has 12 IELTS listening sets, 14 IELTS reading lessons, 9 speaking tasks and 9 writing tasks at B1–B2, so lessons repeat across 44 units (marked review); there are no Task 2 advantages/disadvantages or two-part prompts yet; 2I-c uses the TEST-001 short-form IELTS mock until TEST-002 exists.
+Known limits: the app has 12 IELTS listening sets, 14 IELTS reading lessons, 9 speaking tasks and 9 writing tasks at B1–B2, so lessons repeat across 44 units (marked review); there are no Task 2 advantages/disadvantages or two-part prompts yet; 2I-c units 65–72 all open the same full form (one Listening form, one Reading form per variant), so tests 2–8 repeat test 1; the 90 minutes per unit match the official timing (Listening about 30 + 2 minutes, Reading 60 minutes).
 
 ## Band-claim rule
 
@@ -53,6 +53,14 @@ Known limits: the app has 12 IELTS listening sets, 14 IELTS reading lessons, 9 s
 - Band 5: Has the strengths of band 4 and some of band 6: often understood, but some sounds or stress cause strain. / VI: Có điểm mạnh của band 4 và một phần của band 6: thường hiểu được nhưng vài âm hoặc trọng âm khiến người nghe phải cố.
 - Band 6: Uses a range of features (stress, rhythm, intonation) with mixed control; generally easy to understand, though some words reduce clarity. / VI: Dùng nhiều đặc điểm (trọng âm, nhịp, ngữ điệu) nhưng kiểm soát chưa đều; nhìn chung dễ hiểu dù vài từ làm giảm độ rõ.
 - Band 7: Has the strengths of band 6 and some of band 8: easy to understand throughout, with only occasional lapses. / VI: Có điểm mạnh của band 6 và một phần của band 8: dễ hiểu suốt bài, chỉ thỉnh thoảng sơ suất.
+
+## Pre-review (2026-12-11, AI, before the user's V3)
+
+Checked: the band-claim rule, all 8 × 3 descriptor paraphrases against the public descriptors, units 29–72 in both variants, and the AC2 link to TEST-002. No answer keys are in this feature (the full-test items belong to TEST-002).
+
+- No must-fix issues found. The paraphrases keep the meaning of the public bands 5–7, and no band score is computed or shown anywhere.
+- For the user to decide: units 65–72 repeat one full form 8 times. Options: keep it (retake practice), or reduce the test stage to fewer test units until more forms exist.
+- Minor: in the General Training variant, units 52, 53, 57, 58, 62 and 63 use the shared B2 texts "Confidence and arrogance" and "The Loneliness Paradox" (format IELTS, not marked Academic or General Training). They suit Section 3 of General Training, which also has a longer general-interest text.
 
 Record here: reviewer, items checked, issues found.
 
