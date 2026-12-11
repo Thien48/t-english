@@ -11192,7 +11192,7 @@
       "name": "Phase 1 exam bridge to TOEIC 450 / IELTS 4.0-4.5",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Stage 1C units 21-28: the learner picks a TOEIC or IELTS (Academic or General Training) focus, each unit adds exam-format lessons for all four skills, and unit 28 runs the Phase 1 mock and recommends a Phase 2 track. Plan: harness/english-path-plan.md.",
       "priority": "P1",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "COURSE-001",
         "TEST-001",
@@ -11248,6 +11248,28 @@
       ],
       "verification_evidence": [
         {
+          "requirement_id": "COURSE-003-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-11T13:22:09Z",
+          "revision": "e2c5a6528a61b536aafb2fbeb6a624c3c0c626eb",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "COURSE-003 as of the revision",
+          "procedure": "Reviewer: the project owner (the user), harness/content-audit/course-003-units.md (units 21-28 and the recommendation wording).",
+          "summary": "Approved by the user on 2026-12-11; approval was given as a whole. Issues found: none."
+        },
+        {
+          "requirement_id": "COURSE-003-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-11T13:22:09Z",
+          "revision": "e2c5a6528a61b536aafb2fbeb6a624c3c0c626eb",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "COURSE-003 as of the revision",
+          "procedure": "Reviewer: the project owner (the user), captures docs/reviews/evidence/COURSE-003/2026-12-11 (56).",
+          "summary": "Approved by the user on 2026-12-11; approval was given as a whole."
+        },
+        {
           "requirement_id": "COURSE-003-V1",
           "outcome": "pass",
           "checked_at": "2026-12-06T07:54:33Z",
@@ -11272,7 +11294,7 @@
           "summary": "PASS on macOS: lint, typecheck, unit 914/914, build; course-path e2e 41 passed, 13 skipped on three viewports. Units 21-28 unchanged since the 2026-12-06 run. Captures re-taken: docs/reviews/evidence/COURSE-003/2026-12-11 (56)."
         }
       ],
-      "blocked_reason": "V1 re-passed 2026-12-11 on macOS. Dependencies complete. Waiting for V2 (docs/reviews/evidence/COURSE-003/2026-12-11, 56 captures) and V3 (harness/content-audit/course-003-units.md: units 21-28 and the recommendation wording).",
+      "blocked_reason": null,
       "existing_implementation": []
     },
     {
@@ -11734,7 +11756,7 @@
           "summary": "PASS after the pre-review fixes (items 163, 180, 183, 185, 189, 199 in full-toeic-reading.ts): full-toeic 8/8, unit 926/926, course-path and tests-full-toeic e2e 65 passed on 3 projects with axe. Captures docs/reviews/evidence/COURSE-004/2026-12-11 (84, in the manifest). Known failures outside this scope, re-run alone on an idle machine: header-fit (guest vi/es at 761-768px, the login link sits outside the header; the header is unchanged since 691ddca, likely macOS font width) and japanese-grammar-search (2 of 6 widths, N3 radio not found after Space; JPN-006 area). The first full run (3.0h, run alongside a unit run) had 57 failures; 24 were course-selection, a stale count after JPN-009 added the kana link (test fixed); the other 29 passed on re-run."
         }
       ],
-      "blocked_reason": "V1 passed 2026-12-11 on macOS after the AI pre-review fixes. Waiting for V2 (docs/reviews/evidence/COURSE-004/2026-12-11, 84 captures) and V3 (harness/content-audit/course-004-review.md, 200 items); dependency COURSE-003 waits for V2/V3.",
+      "blocked_reason": "V1 passed 2026-12-11 on macOS after the AI pre-review fixes; dependencies complete. Waiting for V2 (docs/reviews/evidence/COURSE-004/2026-12-11, 84 captures) and V3 (harness/content-audit/course-004-review.md, 200 items).",
       "existing_implementation": [
         {
           "path": "estudyme-research/roadmaps.json",
@@ -11855,7 +11877,7 @@
       "name": "Phase 2 IELTS 6.5 track",
       "description": "User-requested 2026-11-18. Mode: STANDARD. Units 29-72 from B1 to upper B2 with an Academic or General Training variant: 2I-a B1 consolidation (29-48), 2I-b B2 (49-64) and 2I-c full tests with descriptor-based self-review (65-72). Plan: harness/english-path-plan.md.",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "COURSE-003",
         "GRAMMAR-002",
@@ -11968,7 +11990,7 @@
           "summary": "PARTIAL SCOPE (AC1, AC3, AC4; AC2 split into TEST-002 by the user). PASS: lint, typecheck and build clean; 802/802 unit tests (117 files) incl. course-ielts-track (units 29-72 only for the IELTS focus, stages 2I-a/b/c, every unit with speaking and writing, 2I-a/b with B1/B2 grammar, IELTS listening, variant reading and word sets, 2I-c with the timed practice and self-review; every lesson a published document with the right IELTS type; Task 1 matches the variant; switching variant changes only reading and Task 1 and keeps the other marks; descriptors for 4+4 criteria, bands 5-7, EN/VI/ES, linked; screen: variant switch keeps the grammar tick, self-review opens and states that no band is given, unit 28 points IELTS learners to unit 29). E2E course-path and tests 34 passed on 3 viewports with axe light/dark (variant switch, self-review via its in-page link, timed practice link). Fixed during the run: Next Link does not fire hashchange, so in-page links are plain anchors. Captures docs/reviews/evidence/COURSE-005/2026-12-06 (not committed)."
         }
       ],
-      "blocked_reason": "V1, V2 and V3 pass (2026-12-11). Only waiting for dependency COURSE-003 (V2/V3 by the user) before completion.",
+      "blocked_reason": null,
       "existing_implementation": [
         {
           "path": "estudyme-research/roadmaps.json",

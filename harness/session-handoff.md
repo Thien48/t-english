@@ -1,6 +1,9 @@
 # Session handoff
 
 ## 2026-12-11 (latest)
+- COURSE-003 and COURSE-005 completed after the user's V2/V3. COURSE-004 waits only for its V2/V3.
+
+## 2026-12-11 (latest)
 - VOCAB-016 completed. COURSE-004 and COURSE-005 V1 passed; both wait for the user's V2/V3 and for COURSE-003 V2/V3.
 - COURSE-005 V2/V3 approved (keep 8 test units on one form); completes once COURSE-003 is approved.
 - Open failures outside scope: header-fit (guest vi/es, 761–768px) and japanese-grammar-search (flaky, N3 radio).

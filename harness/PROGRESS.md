@@ -361,3 +361,6 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 
 ## 2026-12-11 — COURSE-005 V2/V3 approved by the user
 - Decision: keep 8 test units (65–72) on one full form. Completion waits for COURSE-003 V2/V3.
+
+## 2026-12-11 — COURSE-003 V2/V3 approved; COURSE-003 and COURSE-005 completed
+- COURSE-004 dependencies complete; waits only for its V2/V3.

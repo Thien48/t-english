@@ -19,7 +19,7 @@ Known limits to judge (updated 2026-12-11): the plan's 1C grammar (passive, defi
 - vi always: Đây là bài luyện tập, không phải điểm chính thức và không dự đoán kết quả thi.
 - vi IELTS track (hiện trên lộ trình): Lộ trình IELTS 6.5 tiếp tục ngay tại đây từ unit 29. Unit 65–72 có đề luyện Nghe và Đọc đủ định dạng, có bấm giờ (bài đọc ngắn hơn đề thật).
 
-Record here: reviewer, decision, changes asked.
+Reviewed 2026-12-11 by the project owner (the user): approved as a whole, no changes asked.
 
 # Focus: TOEIC
 
