@@ -57,7 +57,7 @@ workforce | noun | plantilla, mano de obra | a skilled workforce | The company h
 vendor | noun | proveedor, vendedor | a street vendor | We pay the vendor at the end of each month.
 
 ## 31 | toeic | Hiring and human resources | Tuyển dụng và nhân sự | Contratación y recursos humanos
-workshop | noun | taller | attend a workshop | I attended a workshop on time management.
+workshop | noun | taller | attend a workshop | I attended a workshop on time management. | 2
 deadline | noun | fecha límite | meet a deadline | We must meet the deadline for the proposal.
 seminar | noun | seminario | hold a seminar | The bank holds a seminar for new investors.
 assignment | noun | tarea, encargo | complete an assignment | My first assignment is to update the website.
@@ -79,7 +79,7 @@ enroll | verb | inscribirse | enroll in a course | I plan to enroll in a busines
 payroll | noun | nómina | the payroll department | The payroll department pays staff on the last day of the month.
 comply | verb | cumplir | comply with the rules | All visitors must comply with the safety rules.
 nominate | verb | nominar | nominate a candidate | Her team nominated her for the annual award.
-turnover | noun | rotación de personal | staff turnover | High turnover makes training expensive.
+turnover | noun | rotación de personal | staff turnover | High turnover makes training expensive. | 2
 appraisal | noun | evaluación | a performance appraisal | My appraisal is scheduled for next week.
 vacancy | noun | vacante | fill a vacancy | The company is trying to fill the vacancy quickly.
 
@@ -105,7 +105,7 @@ premium | noun | prima | an insurance premium | The insurance premium goes up ea
 bankrupt | adjective | en quiebra | go bankrupt | The shop went bankrupt after the road closed.
 downturn | noun | descenso, recesión | an economic downturn | The downturn forced the firm to cut costs.
 excessive | adjective | excesivo | excessive spending | Excessive spending caused the project to fail.
-utility | noun | servicio público | utility bills | Utility bills are included in the rent.
+utility | noun | servicio público | utility bills | Utility bills are included in the rent. | 2
 promotional | adjective | promocional | a promotional offer | The promotional offer ends on Sunday.
 prospective | adjective | posible, futuro | a prospective client | We met a prospective client this morning.
 cumulative | adjective | acumulado | cumulative sales | Cumulative sales passed one million this month.
@@ -211,7 +211,7 @@ culinary | adjective | culinario | culinary skills | The school teaches culinary
 pastry | noun | bollería, pastel | a fresh pastry | They sell fresh pastry every morning.
 appetizer | noun | aperitivo, entrante | order an appetizer | We shared an appetizer before the main course.
 seafood | noun | marisco | fresh seafood | The restaurant is famous for its fresh seafood.
-diner | noun | comensal | a restaurant diner | Each diner received a small gift.
+diner | noun | comensal | a restaurant diner | Each diner received a small gift. | 2
 tasty | adjective | sabroso | a tasty dish | The staff cooked a tasty dish for the guests.
 spill | verb | derramar | spill a drink | Be careful not to spill the coffee on the report.
 tidy | adjective | ordenado | keep a place tidy | Please keep the kitchen tidy after lunch.

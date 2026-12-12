@@ -627,3 +627,557 @@ b2|critically|vi|một cách phê phán|nguy kịch, nghiêm trọng
 b2|critically|definition|in a way that is serious or dangerous; vitally|in a way that is very serious or dangerous
 b2|neat|definition|Not messy; clean and orderly; simple and effective|tidy and clean
 b2|tricky|vi|khó khăn, mưu mẹo|khó, hóc búa
+c1|stimulus|definition|something that makes a change.|something that causes a reaction in a living thing
+c1|receptor|definition|a device that receives information; in physiology: a nerve ending that changes stimuli into impulses|a nerve ending that reacts to light, heat, pain or other signals
+c1|membrane|definition|a thin covering of tissue.|a thin layer of tissue that covers or separates parts of the body
+c1|neuron|definition|a nerve cell; the basic building block of the nervous system.|a nerve cell that sends signals in the body
+c1|marker|vi|dấu hiệu, bút dạ|cột mốc, vật đánh dấu
+c1|marker|definition|something that is easy to recognize or identify|an object that shows where something is
+c1|mortality|definition|the quality or state of being human and being able to die|the number of deaths in a group of people
+c1|prevalence|definition|widespread, common, general|the fact of being common in a particular place or group
+c1|adolescent|vi|thanh thiếu niên|thuộc tuổi vị thành niên
+c1|adolescent|definition|Teenager developing into an adult|relating to young people who are becoming adults
+c1|chronic|definition|over a long time; serious|lasting for a long time, especially of an illness
+c1|amino|vi|amin|amino (trong axit amin)
+c1|amino|definition|a substance that combines to form the structure of proteins|used in "amino acid", one of the substances that build proteins
+c1|inhibition|vi|sự ức chế|sự e ngại, sự kiềm chế
+c1|inhibition|definition|the process whereby nerves can retard or prevent the functioning of an organ; the act of blocking or holding back|a feeling of shyness that stops you from acting naturally
+c1|tract|vi|đường (trong cơ thể)|dải đất, vùng đất rộng
+c1|phonological|definition|concerning sound|relating to the sound system of a language
+c1|syntactic|definition|grammatical|relating to the way words are arranged in sentences
+c1|indicator|definition|an instrument that shows conditions in a machine, such as temperature, speed, pressure; in chemistry: a compound that changes color in the presence of an acid or a base|something that shows the state or level of something
+c1|arbitrary|vi|tùy ý|tùy tiện, tùy ý
+c1|arbitrary|definition|unsupported|based on chance or personal choice, not on reason
+c1|deviation|definition|not standard or normal; in statistics: the difference between one of a set of values and some fixed value, usually the mean of the set.|a difference from what is usual or expected
+c1|syntax|definition|the study of a system, such as the system of words in a sentence|the rules for arranging words into sentences
+c1|morphological|definition|the study of form and structure|relating to the form and structure of words or living things
+c1|longitudinal|vi|theo chiều dọc (thời gian)|dọc, theo chiều dọc
+c1|longitudinal|definition|going from the top to the bottom of something|running along the length of something; in the same direction
+c1|specimen|definition|an example of something, especially of a plant or an animal; a small amount of blood or urine|an example of a plant, animal or thing, kept for study
+c1|transcription|definition|something written|a written copy of spoken words
+c1|sponsorship|definition|money given to a student to pay for education|financial support given by a sponsor
+c1|dominant|definition|strongest|more powerful or important than others
+c1|sin|definition|a bad act; to do something bad|an act that breaks a religious or moral rule
+c1|allocation|definition|The distribution of items set apart according to a plan or purpose|the act of giving out something for a particular purpose
+c1|nationalism|definition|The spirit of love of your country, e.g. leading to war|love of and pride in your own country, sometimes too much
+c1|matrix|definition|a substance, situation, or environment in which something has its origin - in math: an arrangement of numbers in rows and columns|an arrangement of numbers in rows and columns
+c1|algorithm|definition|a step-by-step problem-solving feature|a set of steps for solving a problem, often used by computers
+c1|node|definition|an intersection or junction point in a network; a part on a plant where a new leaf grows|a point where lines or parts of a network meet
+c1|differential|vi|vi phân|sự chênh lệch
+c1|differential|definition|difference; diversity|a difference between two amounts
+c1|amplitude|definition|the breadth, width or largeness of something|the size of a wave or vibration
+c1|integral|vi|tích phân|không thể thiếu
+c1|integral|definition|part of something|necessary and important as a part of a whole
+c1|vertical|definition|a line going up/down; not horizontal|going straight up or down
+c1|aggregate|vi|tổng hợp|tổng thể, tập hợp
+c1|aggregate|definition|a sum total amount of something|a whole formed by combining several things
+c1|array|definition|a large group of people or things; a regular order or arrangement; in maths: a series of figures.|a large group or range of things
+c1|diffusion|definition|the movement of light in many directions|the spreading of a substance through a liquid or gas
+c1|null|vi|vô hiệu, rỗng|vô hiệu
+c1|null|definition|having no impact|having no legal force
+c1|radius|definition|a given area or a range around a certain point; a line from the center of a circle to its edge|a line from the centre of a circle to its edge
+c1|coordinate|definition|to bring order and organization to something; in maths: any of the magnitudes that serve to define the position of a point or line by reference to a fixed figure or system of lines.|to organize people or activities so that they work well together
+c1|locus|vi|quỹ tích, vị trí|trung tâm, nơi tập trung
+c1|locus|definition|a place or location; in genetics: the location of a gene on a chromosome|the central place where something happens
+c1|activate|definition|To make something start working|to make something start working
+c1|induction|vi|sự quy nạp, cảm ứng|cảm ứng (điện từ)
+c1|induction|definition|bringing about, or causing|the production of electricity or magnetism by something nearby
+c1|substitution|definition|a person or thing acting or serving in place of another; to put (a person or thing) in the place of another.|the act of using one thing instead of another
+c1|constrain|definition|To make someone do something by strong persuasion or force|to force or limit what someone can do
+c1|render|vi|làm cho, kết xuất|làm cho, khiến
+c1|accumulation|definition|The act of getting or becoming bigger or more over time|the act of gathering more and more of something over time
+c1|elaborate|definition|to be made or done with great care or with much detail|having many carefully arranged parts or details
+c1|degrade|vi|làm suy thoái|hạ thấp phẩm giá
+c1|degrade|definition|to treat someone without respect; to reduce in amount or strength|to make someone lose respect or value
+c1|hence|vi|do đó|kể từ bây giờ, sau đây
+c1|hence|definition|from now, later than the present time|from this time
+c1|par|vi|ngang bằng|mức bình thường, tiêu chuẩn
+c1|par|definition|the usual amount|the usual or expected standard
+c1|ex|definition|a prefix meaning out of, from, or not|former; used before a word, as in ex-husband
+c1|locally|definition|Concerning the area around where you are|in or near the area where you are
+c1|carrier|vi|hãng vận tải, vật mang|hãng vận tải, hãng hàng không
+c1|obscure|vi|mơ hồ|khó hiểu, mơ hồ
+c2|residue|definition|left over after part or most is taken away|a small amount of something that is left after the rest has gone
+c2|diagnose|definition|to determine the cause of something, e.g. an illness|to find out what illness or problem someone or something has
+c2|antibiotic|vi|kháng sinh|thuốc kháng sinh
+c2|antibiotic|definition|concerning medicine that is used to fight certain diseases|a medicine that kills bacteria
+c2|fracture|definition|the result of breaking a hard material; a crack|a crack or break, especially in a bone
+c2|bodily|vi|thuộc cơ thể|nhấc bổng cả người
+c2|bodily|definition|physically, as when lifting someone|by taking hold of the whole body
+c2|abdominal|definition|Concerned with the abdomen or stomach|relating to the stomach area of the body
+c2|gut|definition|the parts inside: a human body, animal body or a machine|the tubes in the body that food passes through
+c2|mole|vi|nốt ruồi, chuột chũi|chuột chũi
+c2|mole|definition|a small animal with dark fur that lives under the ground; a unit for measuring molecules|a small animal with dark fur that lives under the ground
+c2|parameter|definition|a characteristic or constant factor, a limit.|a limit or rule that controls how something can be done
+c2|corpus|definition|a body; in linguistics: a body of words|a large collection of written or spoken texts used for language study
+c2|primer|vi|sách vỡ lòng|sơn lót
+c2|primer|definition|a book that covers the basics of a subject; a kind of paint|paint put on a surface before the main colour
+c2|whereby|definition|by which; by that thing|by which; through which
+c2|trans|vi|xuyên|chuyển hóa, xuyên
+c2|trans|definition|a prefix meaning 'across', 'through' or 'changing thoroughly'|used before words to mean "across" or "changed", as in trans fats
+c2|onwards|definition|forward|from a particular time and after it
+c2|sub|vi|dưới, phụ|phụ, dưới
+c2|sub|definition|a prefix meaning 'under' or 'instead of'|used before words to mean "under" or "less important", as in sub-contractor
+c2|fringe|vi|rìa|tua, diềm
+c2|fringe|definition|the edge of something; such as the decorative edge on a piece of clothing|a decorative edge of hanging threads on cloth
+c2|semi|definition|a prefix meaning 'half'|used before words to mean "half", as in semi-final
+c2|multi|definition|a prefix meaning 'more than one'|used before words to mean "many", as in multi-core
+c2|neo|definition|a prefix meaning 'recent' or 'new'|used before words to mean "new", as in neo-classical
+c2|allocate|definition|To distribute or set apart for a plan or purpose|to give something to someone for a particular purpose
+c2|commodity|definition|Something useful or valuable, usually for sale|a product that can be bought and sold
+c2|surplus|definition|extra; more than is needed|an amount that is more than is needed
+c2|directive|definition|formal an order from an authority|an official order or instruction
+c2|overhead|vi|chi phí chung, trên cao|trên đầu, trên cao
+c2|overhead|definition|located above your head or in the sky|above your head; in the sky
+c2|planner|vi|người lập kế hoạch|sổ kế hoạch
+c2|planner|definition|notebook for recording appointments or things to do|a notebook for recording appointments and things to do
+c2|auction|definition|To sell to a person offering the highest price|to sell things to the person who offers the most money
+c2|tech|vi|công nghệ|kỹ thuật, công nghệ
+c2|tech|definition|short for 'technology' or 'technician'|technology or technical (informal)
+c2|demonstrator|vi|người biểu tình, người trình bày|người trình diễn (sản phẩm)
+c2|counsel|vi|lời khuyên, luật sư|tư vấn, khuyên bảo
+c2|counsel|definition|to listen and give expert advice to someone|to listen to someone and give them expert advice
+c2|cognitive|definition|the process of knowing and remembering|relating to thinking, learning and remembering
+c2|realm|vi|vương quốc, lĩnh vực|vương quốc
+c2|economically|vi|về mặt kinh tế|tiết kiệm
+c2|artwork|definition|photographs or pictures in a printed publication|a painting, drawing or other work of art
+c2|wavelength|vi|bước sóng|sự hợp ý (cùng tần số)
+c2|wavelength|definition|the size of a wave; a shared understanding|a shared way of thinking, as in "on the same wavelength"
+c2|exponential|definition|a constant e raised to a power equal to a given expression: e.g. e3x is the exponential of 3x.|growing faster and faster; in maths, using an exponent
+c2|dimensional|definition|having parts that extent in a number of directions|having a certain number of dimensions, as in three-dimensional
+c2|dilute|definition|to mix; to reduce in strength, concentration, quality or purity|to make a liquid weaker by adding water
+c2|emit|definition|formal to release or send out (a gas, etc)|to send out gas, heat, light or sound
+c2|precipitation|vi|lượng mưa, sự kết tủa|lượng mưa
+c2|precipitate|vi|kết tủa|đẩy nhanh, gây ra
+c2|precipitate|definition|to cause to happen|to make something bad happen suddenly or sooner
+c2|watershed|vi|lưu vực, bước ngoặt|bước ngoặt
+c2|watershed|definition|a period of time during which important, significant changes take place|a time when an important change happens
+c2|mercury|vi|thủy ngân|sao Thủy
+c2|mercury|definition|a heavy, silver-white metal that is used in thermometers to measure temperature; a planet|the planet closest to the sun
+c2|factorial|definition|concerning factors or factorials|the product of a whole number and all the whole numbers below it
+c2|aerosol|vi|bình xịt, sol khí|bình xịt
+c2|induce|vi|gây ra|thuyết phục, khiến
+c2|dictate|vi|ra lệnh|đọc cho chép
+c2|dictate|definition|to speak while another person (or computer) writes the words down|to say words for someone else to write down
+c2|incline|vi|nghiêng|con dốc
+c2|gauge|vi|đánh giá, đo|đồng hồ đo
+c2|gauge|definition|a tool used to measure things|an instrument that measures an amount, such as fuel
+c2|splice|definition|act of connecting two pieces of rope or wire into one|to join two pieces of rope, film or wire end to end
+c2|scroll|vi|cuộn|cuộn (màn hình)
+c2|scroll|definition|a long rolled piece of paper with writing on it; to move up and down a computer screen|to move text up or down on a screen
+c2|sophisticate|vi|tinh vi|làm tinh vi, làm phức tạp hơn
+c2|alien|vi|người ngoài hành tinh, xa lạ|người ngoài hành tinh
+c2|transparency|vi|sự minh bạch|độ trong suốt
+c2|transparency|definition|the amount you can see through something|the quality of being clear enough to see through
+toeic|underline|definition|to call attention to|to draw a line under a word or sentence
+toeic|internet|definition|the information highway, the worldwide web|the worldwide network that connects computers
+toeic|receptionist|definition|someone who works at the front desk, e.g. secretary|a person who greets visitors and answers the phone at a front desk
+toeic|download|definition|transfer a file or program onto your computer|to copy a file or program from the internet to your computer
+toeic|fax|vi|máy fax|gửi fax
+toeic|enclose|definition|to put something in an envelope with a letter; to surround fully|to put something in an envelope with a letter
+toeic|reception|definition|the act of greeting people|the desk in a hotel or office where visitors are welcomed
+toeic|urgent|definition|very important, needing attention now|needing attention immediately
+toeic|delete|definition|remove|to remove text or a file from a computer
+toeic|graph|definition|an image that shows data|a picture that shows numbers or data
+toeic|behalf|definition|to speak or do something for someone else, e.g. on behalf of…|used in "on behalf of": as the representative of someone
+toeic|revision|vi|bản sửa đổi|sự sửa đổi, bản sửa đổi
+toeic|revision|definition|to change or rewrite something|a change made to improve something; a changed version
+toeic|graphic|vi|đồ họa|thuộc đồ họa
+toeic|graphic|definition|to do with a picture or image|relating to drawing, images and design
+toeic|clip|vi|kẹp giấy|cắt (rời ra)
+toeic|clip|definition|to cut short, snip|to cut something out of a newspaper or magazine
+toeic|certificate|definition|a piece of paper stating you did something|an official paper that shows you have done or passed something
+toeic|hardware|definition|tools or equipment|the machines and equipment of a computer system
+toeic|statistics|definition|math related to data collection|numbers collected to show information about something
+toeic|duplicate|vi|bản sao|sao chép, làm thêm bản
+toeic|duplicate|definition|make an exact copy|to make an exact copy of something
+toeic|specification|definition|a special detail or necessity for something|a detailed description of how something should be made
+toeic|sincerely|vi|trân trọng|chân thành
+toeic|sincerely|definition|with honesty|in an honest and real way
+toeic|cartridge|definition|a piece of the equipment that is a sealed unit, and that can be taken out and replaced|a small container of ink for a printer
+toeic|stationery|definition|any materials needed for writing and printing|paper, pens and other things for writing
+toeic|courier|definition|Person paid to carry and deliver documents|a person or company paid to deliver documents and parcels
+toeic|memorandum|definition|A written note or message to remind you or someone else to do something|a written note sent between people in an organization
+toeic|flyer|definition|brochure, leaflet|a small sheet of paper that advertises something
+toeic|confidential|definition|something that needs to be kept secret|meant to be kept secret
+toeic|wireless|definition|a means of communication that uses radio waves instead of wires|using radio signals instead of wires
+toeic|login|vi|đăng nhập|lần đăng nhập, thông tin đăng nhập
+toeic|login|definition|to enter a computer website account|the act of signing in to a computer system
+toeic|proofread|definition|read for errors|to read a text to find and correct mistakes
+toeic|clerk|definition|someone who works at a counter|a person who keeps records or serves customers in an office or shop
+toeic|captain|vi|thuyền trưởng, đội trưởng|cơ trưởng, thuyền trưởng
+toeic|painter|vi|thợ sơn, họa sĩ|họa sĩ
+toeic|productive|definition|useful or worthwhile, e.g. a productive meeting|producing or achieving a lot
+toeic|patron|definition|someone who gives support with time, money or effort|a regular customer of a shop or restaurant
+toeic|delegate|vi|đại biểu, ủy quyền|giao việc, ủy quyền
+toeic|delegate|definition|to give others tasks to do|to give part of your work or power to someone else
+toeic|conductor|vi|người soát vé, nhạc trưởng|nhạc trưởng
+toeic|conductor|definition|a person who leads|a person who leads a group of musicians
+toeic|inspector|definition|a high ranking police officer|a person whose job is to check that rules are obeyed
+toeic|mentor|definition|personal advisor or teacher|an experienced person who advises and helps a less experienced one
+toeic|physician|definition|A doctor of medicine|a medical doctor
+toeic|contractor|definition|a builder|a person or company that does work for others under a contract
+toeic|knowledgeable|definition|to know much about a topic|knowing a lot about something
+toeic|provider|vi|nhà cung cấp|trụ cột gia đình
+toeic|provider|definition|someone who takes care of others with money, food, home|a person who supports a family with money
+toeic|developer|vi|nhà phát triển|chủ đầu tư (bất động sản)
+toeic|developer|definition|someone who designs and builds properties|a person or company that builds new houses or buildings
+toeic|productivity|definition|the amount of work done|the amount of work a person or company produces
+toeic|proficiency|definition|skill and experience|a high level of skill in something
+toeic|expertise|definition|excellent knowledge on something|special skill or knowledge in a particular area
+toeic|taker|vi|người nhận, người làm (bài)|người chỉ biết nhận
+toeic|taker|definition|someone who does not give but only takes|a person who takes more than they give
+toeic|inexperience|definition|to not have much practice with something|lack of experience
+toeic|workforce|definition|all the people that a company employs|all the people who work for a company or in a country
+toeic|diner|vi|thực khách|quán ăn bình dân
+toeic|occupation|definition|profession or job|a job or profession
+toeic|bonus|definition|extra, usually in the form of money|extra money added to someone's pay
+toeic|quit|definition|to stop doing something|to leave a job, or stop doing something
+toeic|anniversary|definition|a date to remember|the date when something happened in an earlier year
+toeic|semester|definition|one of two divisions of the school year|one of the two parts of the school or university year
+toeic|polite|definition|being kind to others|having good manners and respect for others
+toeic|dislike|definition|to not like, hate|to not like someone or something
+toeic|workshop|vi|hội thảo|xưởng
+toeic|workshop|definition|a building or room where things are made or repaired|a room or building where things are made or repaired
+toeic|generous|definition|to give willingly and freely|willing to give money, help or time
+toeic|loyal|definition|to stay true or faithful|always supporting a person or organization
+toeic|accustom|definition|to get used to|to make yourself or someone used to something
+toeic|appreciation|definition|to show thanks for something or someone|a feeling of being grateful for something
+toeic|patience|definition|to accept suffering without getting angry|the ability to wait or deal with problems without getting angry
+toeic|enthusiastic|definition|to show excitement for something|showing a lot of interest and excitement
+toeic|eager|definition|to be excited to help or do something|wanting very much to do something
+toeic|institute|definition|like a school or college|an organization for study or research
+toeic|eligible|definition|able to be chosen|having the right to do or get something
+toeic|overtime|definition|work done in addition to regular working hours|beyond the usual working hours
+toeic|prohibit|definition|not allowed|to officially not allow something
+toeic|authorize|definition|to give permission for something|to give official permission for something
+toeic|completion|definition|the end, the finishing point|the act of finishing something
+toeic|instruct|definition|to teach|to tell or teach someone how to do something
+toeic|cooperate|definition|to work together nicely|to work together with others to achieve something
+toeic|resignation|definition|to quit one's job|the act of leaving your job
+toeic|comply|definition|to obey a rule|to obey a rule or request
+toeic|adhere|definition|to stay with or follow , e.g. adhere to rules|to follow a rule or agreement
+toeic|coordinate|definition|to organize or manage|to organize people or activities so that they work well together
+toeic|relocate|vi|chuyển chỗ làm|di dời, chuyển địa điểm
+toeic|relocate|definition|to move to a new location|to move to a new place to live or work
+toeic|verify|definition|confirm the truth of|to check that something is true or correct
+toeic|paycheck|definition|the piece of paper that tells a worker how much they have earned|the money or check paid to a worker for their work
+toeic|frustrate|definition|to upset someone|to make someone feel annoyed because they cannot do what they want
+toeic|orientation|definition|something that makes you familiar with a place|a short course that helps new people learn about a place or job
+toeic|mandatory|definition|something that has to be done|required by a rule
+toeic|appraisal|definition|an evaluation|a judgment of how well someone works or how much something is worth
+toeic|nominate|definition|to suggest someone for to do or be something|to suggest someone for a job, position or prize
+toeic|rehearse|definition|practise so that you get better at doing it|to practise something before performing it
+toeic|turnover|vi|doanh thu, sự thay nhân viên|doanh thu
+toeic|subway|definition|a tunnel under the road for people to walk through|an underground railway in a city
+toeic|airplane|definition|a powered vehicle that flies through the air to its destination|a vehicle with wings and engines that flies
+toeic|suitcase|definition|A large bag like container for carrying clothes when traveling|a large bag or case for carrying clothes when travelling
+toeic|cruise|definition|a long, relaxing holiday on a ship|a holiday on a large ship that visits several places
+toeic|hike|definition|walk a long way|to go for a long walk in the countryside
+toeic|worldwide|definition|Spanning or reaching across the whole earth|in or across the whole world
+toeic|brake|vi|phanh|phanh, thắng (xe)
+toeic|brake|definition|to stop a vehicle by pressing a pedal|to make a vehicle go slower or stop
+toeic|reservation|definition|to put something on hold for use later, e.g. car, hotel room|an arrangement to keep a room, seat or table for you
+toeic|luggage|definition|Bags and cases that you carry your clothes in when you go on a journey|the bags and cases you take with you when you travel
+toeic|overnight|definition|from one day to the next|for or during the night
+toeic|terminal|definition|the place where a transport line ends, like the final train station on the line|a building where passengers start or end a journey
+toeic|cabin|vi|cabin|nhà gỗ nhỏ
+toeic|commute|definition|to travel a long way to work and back|to travel regularly between home and work
+toeic|tunnel|definition|a hole one can travel through|a passage under the ground or through a hill
+toeic|parade|definition|walk or march|a public procession to celebrate something
+toeic|transit|vi|quá cảnh|sự vận chuyển, quá cảnh
+toeic|transit|definition|on the move from one place to another|the process of moving people or goods from one place to another
+toeic|shuttle|definition|travel back and forth between two points|a bus, train or plane that travels often between two places
+toeic|accommodate|definition|to give something that is needed|to have enough space for a number of people
+toeic|escort|vi|hộ tống|hộ tống, đưa đi
+toeic|escort|definition|to go with someone|to go somewhere with someone to guide or protect them
+toeic|bookstore|definition|A place where you go to buy books|a shop that sells books
+toeic|garbage|definition|trash; something that is worthless|food and other things that are thrown away
+toeic|receipt|definition|proof of payment|a piece of paper that shows you have paid for something
+toeic|convenient|definition|to be easy to do|easy to use or suitable for your needs
+toeic|mall|definition|very large building containing lots of stores and restaurants|a large building with many shops and restaurants
+toeic|recycle|definition|to find another use for something that is going to be put in the trash|to treat used things so they can be used again
+toeic|sweater|definition|a warm item of clothing worn over the arms and upper body, made of wool,|a warm knitted piece of clothing for the upper body
+toeic|convenience|definition|the state of being easy|the quality of being easy and useful
+toeic|refund|definition|give back money that has already been paid|to give back money that someone has paid
+toeic|renew|definition|to make something new again|to extend the time that a contract, membership or document is valid
+toeic|exclusive|vi|độc quyền|dành riêng
+toeic|exclusive|definition|only available to a certain group|only for a particular person or group
+toeic|trash|definition|garbage or waste; something worthless|things that are thrown away
+toeic|lease|vi|hợp đồng thuê|thuê (dài hạn)
+toeic|lease|definition|to rent|to rent land, a building or equipment under a contract
+toeic|upgrade|definition|to improve what was old or outdated|to improve something or replace it with a newer version
+toeic|inquire|definition|to ask about|to ask for information
+toeic|leak|definition|to drip water or other liquid|to let liquid or gas escape through a hole
+toeic|economical|definition|of good value|not using much money, fuel or other things
+toeic|assemble|vi|lắp ráp|tập trung, tập hợp
+toeic|assemble|definition|to gather people together|to come together in one place
+toeic|alert|vi|cảnh báo|cảnh giác, tỉnh táo
+toeic|alert|definition|wide awake, aware|watching carefully and ready to act
+toeic|assembly|vi|sự lắp ráp|cuộc họp, hội đồng
+toeic|assembly|definition|when people are gathered together|a group of people gathered together for a purpose
+toeic|expire|definition|Come to an end|to come to an end; to stop being valid
+toeic|inventory|vi|hàng tồn kho|bản kiểm kê, hàng tồn kho
+toeic|inventory|definition|detailed list of everything included|a complete list of the goods in a shop or building
+toeic|cart|definition|a wagon or truck used to for transport|a small vehicle with wheels for carrying things, as in a supermarket
+toeic|conditioner|vi|máy điều hòa, dầu xả|dầu xả
+toeic|pant|vi|quần dài|thở hổn hển
+toeic|pant|definition|take short sharp breaths through your mouth, noisily|to breathe quickly and loudly with your mouth open
+toeic|vacuum|vi|máy hút bụi|chân không
+toeic|vacuum|definition|a completely empty space|a space with no air or other gas in it
+toeic|deduct|definition|to minus or take away|to take away an amount from a total
+toeic|delicious|definition|to taste good|having a very good taste
+toeic|ice cream|definition|Frozen food made of cream, very sweet and good to eat|a sweet frozen food made from milk or cream
+toeic|snack|definition|Small amount of food eaten between meals|a small amount of food eaten between meals
+toeic|jam|vi|mứt, kẹt xe|nhét, nhồi
+toeic|jam|definition|push down hard|to push something hard into a small space
+toeic|lunchtime|definition|The usual time for eating the midday meal|the usual time for eating lunch
+toeic|dine|definition|have supper; eat dinner|to eat dinner
+toeic|cater|definition|to make and deliver food|to provide food and drinks for an event
+toeic|harmful|definition|damaging, hurtful|causing harm or damage
+toeic|outstanding|vi|nổi bật, chưa thanh toán|chưa thanh toán, còn tồn
+toeic|outstanding|definition|not yet completed|not yet paid or done
+toeic|thorough|definition|to be carefully and completely done, e.g. a thorough search|done carefully and completely
+toeic|protective|vi|bảo vệ|bảo hộ, bảo vệ
+toeic|protective|definition|to want to keep safe|designed to protect someone from harm
+toeic|casual|vi|bình thường, giản dị|giản dị, thường ngày
+toeic|casual|definition|relaxed and informal; not planned|relaxed and informal
+toeic|definite|definition|for certain, exact|fixed and certain
+toeic|residential|definition|an area where people live|relating to an area where people live rather than work
+toeic|irregular|definition|occurring at unexpected times|not happening at regular times
+toeic|remainder|definition|what is left over|the part that is left after the rest has gone
+toeic|unexpected|definition|to be a surprise|surprising because you did not expect it
+toeic|informative|definition|tells you a lot of useful facts about something|giving a lot of useful information
+toeic|merger|definition|when one company buys another company to create one big company|the joining of two companies into one
+toeic|innovative|definition|to be creative and come up with new ideas|using new methods or ideas
+toeic|audit|vi|kiểm toán|cuộc kiểm toán
+toeic|audit|definition|to check something is correct, usually related to accounts in business|an official check of financial records
+toeic|utility|vi|tiện ích|tính hữu dụng
+toeic|utility|definition|usefulness|the quality of being useful
+toeic|incur|definition|lay yourself open to something as a result of your actions|to have to pay a cost or suffer something because of your actions
+toeic|bankrupt|definition|to have no more money|unable to pay your debts
+toeic|satisfactory|definition|acceptable|good enough to be accepted
+toeic|accordingly|definition|therefore, so|in a way that suits the situation
+toeic|elegant|definition|fine or beautiful|attractive and stylish
+toeic|tactic|definition|like a plan or scheme|a method used to achieve something
+toeic|automate|definition|To make a process that does a task over and over again by machine|to make a process work by machine instead of people
+toeic|mini|vi|nhỏ|nhỏ, mini
+toeic|mini|definition|smaller than is usual for a particular type of thing|smaller than the usual size
+toeic|cumulative|definition|gets bigger by more and more being added to it|increasing by one addition after another
+toeic|franchise|definition|one of many branches of a business you buy, e.g.KFC|a right to sell a company's products or run one of its branches
+toeic|finalize|definition|to make final|to complete the last details of something
+toeic|dividend|definition|money received as a bonus|a part of a company's profit paid to shareholders
+toeic|exemption|definition|an exception to the rule|permission not to do or pay something
+toeic|promotional|definition|to do with encouraging sales|used to advertise a product or service
+toeic|takeover|definition|the buying out of one company by another|the act of one company buying control of another
+toeic|premium|vi|phí bảo hiểm, cao cấp|phí bảo hiểm
+toeic|premium|definition|an extra payment added to the cost|the amount paid regularly for insurance
+toeic|applicable|definition|relating to|affecting or relevant to a person or situation
+toeic|downturn|definition|a drop in the success of a business or the economy|a fall in business or economic activity
+toeic|generic|vi|chung chung|không nhãn hiệu, thông dụng
+toeic|generic|definition|general|not having a brand name
+toeic|surf|vi|lướt sóng|lướt (web)
+toeic|surf|definition|move from one website to another on the internet|to look at one website after another
+toeic|leisure|definition|something for fun or relaxing|free time for relaxing
+toeic|pill|definition|medicine in the form of a capsule that you swallow|a small piece of medicine that you swallow
+toeic|skate|definition|glide over the surface as if you are sliding on ice|to move on ice or ground wearing skates
+toeic|fitness|definition|the state of being healthy|the state of being healthy and strong
+toeic|jog|definition|a gentle run|to run slowly for exercise
+toeic|enjoyable|definition|not boring, fun|giving pleasure
+toeic|dive|definition|jump in or swim under water|to jump head first into water
+toeic|teen|vi|thiếu niên|dành cho thiếu niên
+toeic|teen|definition|someone aged between the ages of thirteen and nineteen|relating to people aged 13 to 19
+toeic|pottery|definition|earthenware, stoneware, ceramics|pots and dishes made from baked clay
+toeic|cage|definition|a box-like crate usually made of steel|a box made of bars or wire for keeping animals or birds
+toeic|artistic|definition|to be creative, good at art|relating to art; good at art
+toeic|spectator|definition|a person who watches something happening|a person who watches an event, such as a sports game
+toeic|circus|definition|a showy or noisy performance|a show with acrobats, clowns and sometimes animals
+toeic|medication|definition|a substance used to make an illness or condition get better|medicine that you take to treat an illness
+toeic|massage|vi|xoa bóp|sự xoa bóp, mát-xa
+toeic|massage|definition|rub the body in a special way that makes it feel better|the rubbing of the body to relax muscles
+toeic|amuse|definition|to entertain|to make someone smile or laugh
+toeic|recreation|definition|leisure|activities done for fun in your free time
+toeic|relieve|definition|to take something away from someone|to make pain or a problem less bad
+toeic|prescribe|definition|to formally tell someone what to do|to say what medicine a patient should take
+toeic|getaway|definition|escape or leave very quickly|a short holiday
+toeic|amateur|definition|a beginner, not a professional, done for pleasure not for pay|doing something for pleasure, not as a job
+toeic|diagnostic|definition|how you solve problems by working out what is wrong|used to find out what is wrong
+toeic|wellness|definition|State of being healthy; not ill|the state of being healthy
+toeic|contestant|definition|someone who is part of a contest|a person who takes part in a competition
+toeic|chronic|definition|for a long time|lasting a long time
+toeic|rainy|definition|water from the clouds, wet or showery|having a lot of rain
+toeic|weekday|definition|All the working days in a week, usually Monday to Friday|any day except Saturday and Sunday
+toeic|balcony|definition|a small floor area with a wall or fence round it that is joined to the outside of a building|a platform on the outside wall of a building, with a rail around it
+toeic|campus|definition|place where university buildings are|the land and buildings of a university or college
+toeic|scenery|definition|the view of natural surroundings|the natural features of an area, such as hills and trees
+toeic|bulb|definition|the shape of a teardrop, e.g. light bulb|the glass part of an electric lamp that gives light
+toeic|nail|vi|đinh, móng tay|cái đinh
+toeic|basement|definition|the level under the ground floor|a room or floor of a building below ground level
+toeic|mild|definition|soft, gentle, not strong in nature|not too hot or cold; not strong
+toeic|lighter|vi|bật lửa|nhẹ hơn
+toeic|lighter|definition|not as heavy as|weighing less; comparative of light
+toeic|rainfall|definition|Water that falls from the clouds in the sky, in little drops|the amount of rain that falls in an area
+toeic|railway|definition|transport system of tracks ,stations and trains|a track for trains, or a system of trains
+toeic|icy|definition|made of ice|very cold, or covered with ice
+toeic|ceiling|definition|the thing that covers the room up high|the inside surface of the top of a room
+toeic|ton|definition|a measurement equalling 2000 pounds|a unit of weight equal to 2,000 pounds
+toeic|fleet|definition|a group of ships travelling together|a group of vehicles or ships owned by one company
+toeic|chilly|definition|when the weather is cold and causing you to shiver|cold enough to be unpleasant
+toeic|tow|definition|pull something along|to pull a vehicle behind another vehicle
+toeic|plow|vi|máy cày|lao qua, rẽ qua
+toeic|plow|definition|to force your way through something|to move through something with force
+toeic|sedan|definition|a type of car that has seats for four people|a car with four doors and a separate trunk
+toeic|bean|definition|a long thin green vegetable|a seed or pod eaten as a vegetable
+toeic|tidy|vi|gọn gàng|dọn dẹp
+toeic|tidy|definition|put things in their correct place|to make a place neat
+toeic|steak|definition|a big piece of meat or fish|a thick slice of beef or fish
+toeic|comb|vi|cái lược|chải
+toeic|comb|definition|make smooth by getting the knots out of|to make your hair neat with a comb
+toeic|thirsty|definition|in need of water|needing to drink
+toeic|plug|vi|phích cắm|bịt, lấp
+toeic|plug|definition|to fill in a hole|to fill or close a hole
+toeic|checkout|vi|quầy thanh toán|giờ trả phòng
+toeic|checkout|definition|the latest time that you must vacate a hotel room|the time by which you must leave a hotel room
+toeic|tablet|vi|máy tính bảng, viên thuốc|viên thuốc
+toeic|tablet|definition|a small flat solid cake of some substance|a small solid piece of medicine
+toeic|handy|definition|useful|useful and easy to use
+toeic|tasty|definition|delicious|having a good flavour
+toeic|compatible|definition|to go well with|able to work together with something
+toeic|gum|definition|substance that can be used to stick things together|a sweet that you chew but do not swallow
+toeic|tailor|vi|thợ may|điều chỉnh cho phù hợp
+toeic|tailor|definition|adjust something to fit a specific need or market|to make or change something for a particular need
+toeic|payable|definition|an amount of money due|that must be paid
+toeic|cosmetic|vi|mỹ phẩm|thẩm mỹ
+toeic|cosmetic|definition|makes something look better without changing it too much|improving only the appearance of something
+toeic|lightweight|definition|someone or something that is not heavy|not heavy
+toeic|contrary|definition|opposite to|completely different; opposite
+toeic|enthusiasm|definition|the act of being excited about something|a strong feeling of interest and excitement
+toeic|gossip|definition|to talk about someone behind his/her back|talk about other people's private lives
+toeic|media|definition|related to different forms of communication, e.g. radio, TV, newspapers etc.|newspapers, television, radio and the internet
+toeic|skim|definition|to move quickly above the surface without touching it|to read something quickly to get the main idea
+toeic|dedication|definition|the act of being faithful to someone or something|hard work and loyalty to a task or purpose
+toeic|clap|definition|hitting your hands together to make a noise to show you enjoyed something|to hit your hands together to show you enjoyed something
+toeic|publicize|definition|make known generally|to make something known to the public
+toeic|signify|definition|shows a sign that it has an important meaning|to mean or show something
+toeic|query|vi|truy vấn|câu hỏi, truy vấn
+toeic|query|definition|question, inquire|a question, especially one asking for information
+toeic|reassure|definition|to make someone feel certain of something|to make someone feel less worried
+toeic|documentation|definition|the act of showing proof in writing|official papers that prove or explain something
+toeic|dissatisfy|definition|to make someone not pleased with what you have done|to make someone not pleased
+toeic|paraphrase|definition|saying it again but putting the same meaning into different words|to say something again using different words
+toeic|affirmative|vi|khẳng định|phe khẳng định
+toeic|affirmative|definition|positive, meaning 'yes'|the side that argues for something in a debate
+toeic|archive|vi|lưu trữ|kho lưu trữ
+toeic|archive|definition|a place where documents are kept for a long time|a collection of stored records or documents
+toeic|intently|definition|concentrate closely|with close attention
+toeic|workbook|definition|a file containing information about a particular subject, and related problems to be solved by the student|a book with exercises for students
+toeic|bug|vi|lỗi phần mềm, con bọ|con bọ
+toeic|bug|definition|an insect|a small insect
+toeic|mislead|definition|to lead someone in the wrong direction or give someone wrong directions|to make someone believe something that is not true
+toeic|excellence|definition|the state of being very, very good|the quality of being extremely good
+toeic|ward|vi|khu (bệnh viện)|phường, khu
+toeic|ward|definition|an electoral district, a small area within which the people can all vote for the same thing|an area of a city that elects its own representative
+toeic|devastate|vi|tàn phá|làm suy sụp
+toeic|devastate|definition|to destroy completely|to make someone extremely sad or shocked
+toeic|consent|definition|to give permission|permission to do something
+toeic|detach|definition|to remove from something|to separate something from something else
+toeic|overlook|definition|to ignore, to not notice|to fail to notice or consider something
+toeic|compile|definition|to collect or gather data|to collect information and put it together
+toeic|faculty|vi|giảng viên, khoa|đội ngũ giảng viên
+toeic|faculty|definition|an instructor or professor at university|all the teachers of a university or department
+toeic|disrupt|definition|to interrupt and cause chaos|to stop something from continuing normally
+toeic|inflate|vi|thổi phồng|bơm, thổi phồng
+toeic|inflate|definition|to make bigger|to fill something with air
+toeic|refresh|definition|to put new life or energy into|to make someone feel less tired
+toeic|fiscal|definition|to do with money|relating to government or company money
+toeic|nomination|definition|the state of being suggested for something|the act of officially suggesting someone for a prize or job
+toeic|needy|definition|people who are poor and do not have enough to live on|poor and without enough to live on
+toeic|suspicious|definition|the feeling that something is not right|making you feel that something is wrong
+toeic|engagement|vi|sự tham gia, đính hôn|sự gắn kết, tham gia
+toeic|engagement|definition|the act of participating in something|the act of taking part in something
+toeic|retreat|vi|rút lui, khu nghỉ dưỡng|sự rút lui
+toeic|retreat|definition|to move back or withdraw from a place|a move back away from danger or an enemy
+toeic|soar|vi|tăng vọt|bay vút lên
+toeic|soar|definition|fly quickly up into the air|to fly high into the air
+toeic|renown|definition|the state of being well known|the state of being famous
+toeic|oblige|definition|to make someone have to do something|to make someone do something by law or duty
+toeic|merit|vi|công lao|đáng được
+toeic|merit|definition|to deserve praise|to deserve something
+toeic|headquarter|vi|đặt trụ sở|trụ sở chính
+toeic|fundraise|definition|to get money from people for a particular project|to collect money for a cause
+toeic|underway|definition|happening now|already started and happening
+toeic|unpaid|definition|working for no money|not paid
+toeic|operational|definition|in working order|working and ready to use
+toeic|abide|vi|tuân theo|chịu đựng
+toeic|abide|definition|put up with|to accept or bear someone or something
+toeic|umbrella|definition|a device that keeps rain off you; something that covers a group of similar things|a device that you hold over your head to keep the rain off
+toeic|drill|vi|máy khoan, diễn tập|khoan
+toeic|drill|definition|to bore a hole into something|to make a hole with a drill
+toeic|junior|definition|younger, lower in rank|younger or lower in rank
+toeic|admission|vi|sự nhận vào, phí vào cửa|phí vào cửa
+toeic|admission|definition|entrance into something|the price you pay to enter a place
+toeic|exit|vi|lối ra|ra khỏi
+toeic|exit|definition|to leave|to leave a place
+toeic|authority|vi|chính quyền|quyền hạn
+toeic|minimize|definition|to make less important or smaller|to make something as small as possible
+toeic|realistic|definition|to be reasonable or be close to real life|sensible and possible to achieve
+toeic|accessible|definition|available, easy to reach|easy to reach or use
+toeic|calculation|definition|to add, subtract, multiply, divide etc.|the act of working out an amount using numbers
+toeic|superior|vi|cấp trên, vượt trội|cấp trên
+toeic|superior|definition|the leader, someone higher than you in rank|a person of higher rank at work
+toeic|consumption|definition|the act of eating|the amount of something that is used
+toeic|favorable|definition|to be seen as good or positive|good, or likely to lead to success
+toeic|puzzle|definition|something you do not understand|a game or problem that you have to solve
+toeic|timely|definition|to happen at the right time or good time|happening at the right time
+toeic|reproduce|vi|tái tạo|sao chép
+toeic|reproduce|definition|to make one or more copies of something|to make a copy of something
+toeic|stripe|definition|a line or band of a different color|a long, narrow band of colour
+toeic|tempt|definition|to try to get someone to do something they should not|to make someone want to do something, often something wrong
+toeic|delicate|vi|tinh tế, mỏng manh|mỏng manh, dễ vỡ
+toeic|delicate|definition|need to handle with care|easily damaged or broken
+toeic|evident|definition|to be clear or obvious|clear and obvious
+toeic|tremendous|definition|extraordinary or excellent|very great in amount or level
+toeic|prominent|definition|important, significant|important and well known
+toeic|terrific|definition|very great or wonderful|very good; excellent
+toeic|anyhow|definition|anyway, besides|despite that; anyway
+toeic|bound|vi|chắc chắn|được buộc lại
+toeic|bound|definition|wrap around with something, so as to cover or enclose|tied or fastened together
+toeic|valid|definition|just, fair, right|legally acceptable; not out of date
+toeic|spite|vi|bất chấp|sự ác ý
+toeic|spite|definition|the desire to direct bad feeling towards someone|a wish to hurt or upset someone
+toeic|alternate|vi|xen kẽ|thay thế
+toeic|alternate|definition|another option|used instead of another
+toeic|compensate|definition|to give money for a service|to pay someone for loss or damage
+toeic|specialty|vi|đặc sản, chuyên môn|món đặc sản
+toeic|specialty|definition|something you are very good at|a food or product that a place is famous for
+toeic|deck|vi|boong tàu|sàn gỗ ngoài trời
+toeic|deck|definition|like a patio or terrace|a wooden floor built outside a house
+toeic|exotic|definition|from another country|unusual and from a faraway country
+toeic|outlook|definition|a view point|what is likely to happen in the future
+toeic|approximate|definition|to give a general number as a guess|close to the exact number but not exact
+toeic|spray|definition|to send tiny drops of liquid into the air|to send tiny drops of liquid onto something
+toeic|circuit|definition|a set path you move along|the path that electricity flows around
+toeic|imperative|definition|very important and urgent|extremely important and urgent
+toeic|interactive|definition|to engage with others|involving people acting with each other or with a computer
+toeic|sharply|definition|suddenly and by a large amount; harshly|suddenly and by a large amount
+toeic|serial|vi|nối tiếp|nhiều kỳ
+toeic|serial|definition|ongoing, happening more than once in a particular order|broadcast or published in parts
+toeic|carrier|vi|hãng vận chuyển|vật mang, người mang
+toeic|circulation|vi|sự lưu thông|số lượng phát hành
+toeic|circulation|definition|to distribute in a wide area, e.g. newspaper|the number of copies of a newspaper sold
+toeic|conform|definition|to be like others|to follow rules or do what others do
+toeic|circulate|definition|to move around in a circle|to move around freely
+toeic|induction|vi|sự nhập môn|sự định hướng nhân viên mới
+toeic|induction|definition|the act of being introduced into|a training period for new staff
+toeic|overhead|definition|the fixed cost of a business, e.g. rent|the regular costs of running a business
+toeic|tech|definition|short form of the word 'technology'|technology
+toeic|opt|definition|to make a choice|to choose
+toeic|foster|definition|to promote or bring about|to help something develop
+toeic|overcrowd|definition|too many people in too small a space|to put too many people or things in a place
+toeic|stimulus|definition|the reason or prompt that causes something to happen|something that causes a reaction or activity
+toeic|complication|definition|the act of making something more difficult|something that makes a situation more difficult
+toeic|drastically|definition|very seriously|in a severe or extreme way
+toeic|hereby|definition|a formal way of saying 'as a result of this'|by means of this statement (formal)
+toeic|ethics|definition|morals or belief system|moral rules about what is right and wrong
+toeic|acclaim|vi|ca ngợi|sự ca ngợi
+toeic|acclaim|definition|approval and great praise|great praise and approval

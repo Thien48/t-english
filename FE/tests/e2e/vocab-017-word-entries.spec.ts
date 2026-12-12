@@ -3,7 +3,7 @@ import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { test, expect } from "./fixtures";
 
-// VOCAB-017: extended entries beyond the A1 pilot, one level per pass (A2, B1, then B2).
+// VOCAB-017: extended entries beyond the A1 pilot, one level per pass (A2, B1, B2), then C1, C2 and TOEIC together.
 // Run with VOCAB017_RUN=<run-id>; images land in docs/reviews/evidence/VOCAB-017/<run-id>/ for the user review (V2).
 const run = process.env.VOCAB017_RUN ?? "local";
 const out = resolve(__dirname, "../../../docs/reviews/evidence/VOCAB-017", run);
@@ -15,6 +15,9 @@ const cases = [
   { level: "b1", set: "b1-people-1", word: "relative", rowPos: "tính từ", other: ["danh từ"], example: "Chúng tôi đi thăm họ hàng dịp năm mới." },
   { level: "b2", set: "b2-arts-leisure-1", word: "plot", rowPos: "danh từ", other: ["danh từ"], example: "Bộ phim có cốt truyện đơn giản." },
   { level: "b2", set: "b2-science-tech-1", word: "crack", rowPos: "động từ", other: ["danh từ"], example: "Có một vết nứt trên cửa sổ." },
+  { level: "c1", set: "c1-verbs-1", word: "coordinate", rowPos: "động từ", other: ["danh từ"], example: "Nhập tọa độ vào bản đồ." },
+  { level: "c2", set: "c2-body-health-1", word: "nest", rowPos: "danh từ", other: ["động từ"], example: "Chim làm tổ trên cây này mỗi mùa xuân." },
+  { level: "toeic", set: "toeic-business-1", word: "outstanding", rowPos: "tính từ", other: ["tính từ"], example: "Cô ấy đã làm việc xuất sắc." },
   { level: "b1", set: "b1-body-health-1", word: "treat", rowPos: "động từ", other: ["động từ", "danh từ"], example: "Các bác sĩ đã điều trị chân gãy cho anh ấy." },
 ];
 

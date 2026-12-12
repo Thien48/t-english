@@ -1,0 +1,165 @@
+# VOCAB-017: synonyms, antonyms, collocations and word family for the C2 entries, written for this project (awaiting review).
+# word|+pos|synonyms (comma)|antonyms (comma)|collocations (semicolon)    one line per part of speech that has any
+# word|~|word family (comma)
+physiological|+adj|physical|psychological|physiological changes
+physiological|~|physiology
+residue|+noun|remains||chemical residue
+diagnose|+verb|identify||be diagnosed with
+diagnose|~|diagnosis
+nest|+noun|||build a nest
+surgical|+adj|||surgical procedure
+surgical|~|surgery, surgeon
+susceptible|+adj|vulnerable|resistant|susceptible to
+coronary|+adj|||coronary heart disease
+antibiotic|+noun|||take antibiotics
+pest|+noun|||pest control
+fracture|+noun|break, crack||
+transplant|+noun|||heart transplant; organ transplant
+epidemic|+noun|outbreak||flu epidemic
+irrigation|+noun|watering||irrigation system
+irrigation|~|irrigate
+rehabilitation|+noun|recovery||
+kidney|+noun|||kidney failure
+predator|+noun|hunter|prey|
+migrate|+verb|move||
+migrate|~|migration, migrant
+prey|+noun|victim|predator|bird of prey
+secrete|+verb|produce||
+plantation|+noun|farm||rubber plantation
+urine|+noun|||urine test
+abdominal|+adj|||abdominal pain
+gut|+noun|intestines||
+biologist|+noun|||marine biologist
+marrow|+noun|||bone marrow
+herbicide|+noun|weedkiller||
+parameter|+noun|limit||
+denote|+verb|mean, indicate||
+correlation|+noun|connection||correlation between
+correlate|+verb|relate||correlate with
+proposition|+noun|proposal, idea||
+synthesis|+noun|combination|analysis|
+corpus|+noun|collection||
+methodology|+noun|method||research methodology
+residual|+adj|remaining||
+qualitative|+adj||quantitative|qualitative research
+replication|+noun|copy||
+terminology|+noun|vocabulary||medical terminology
+dissertation|+noun|thesis||
+onwards|+adv|forward||from now onwards
+facet|+noun|aspect||
+connotation|+noun|association||
+syllabus|+noun|curriculum||
+postgraduate|+adj|graduate|undergraduate|postgraduate course
+halfway|+adv|midway||meet halfway
+circa|+prep|about, around||
+allocate|+verb|assign, give||
+expertise|+noun|skill, knowledge||
+bundle|+noun|bunch||
+cord|+noun|rope, string||
+commodity|+noun|product||
+viable|+adj|workable|unworkable|
+machinery|+noun|machines||
+surplus|+noun|excess|deficit|trade surplus
+directive|+noun|order, instruction||
+layout|+noun|design, arrangement||
+reservoir|+noun|lake||
+forum|+noun|||online forum
+overhead|+adv|above|below|
+processor|+noun|||food processor
+planner|+noun|diary||
+liable|+adj|responsible||liable for
+auction|+verb|sell||
+lump|+noun|piece||lump of sugar
+multinational|+adj|international||multinational company
+novice|+noun|beginner|expert|
+shuttle|+noun|||shuttle bus
+entrant|+noun|competitor||
+tech|+noun|||tech support
+counsel|+verb|advise||
+cognitive|+adj|mental||cognitive skills
+practitioner|+noun|||medical practitioner
+realm|+noun|kingdom||
+artifact|+noun|object||
+motif|+noun|design, pattern||
+capitalism|+noun||communism|
+stance|+noun|position, attitude||take a stance
+rationality|+noun|reason||
+illusion|+noun|delusion|reality|optical illusion
+enforcement|+noun|||law enforcement
+economically|+adv|thriftily|wastefully|
+incumbent|+noun|holder||
+indifference|+noun|disinterest|interest|
+photographic|+adj|||photographic memory
+scripture|+noun|holy book||
+artwork|+noun|work of art||
+volition|+noun|will||of your own volition
+hypothesis|+noun|theory||test a hypothesis
+spatial|+adj|||spatial awareness
+equilibrium|+noun|balance||
+wavelength|+noun|||on the same wavelength
+grid|+noun|||power grid
+bacterial|+adj|||bacterial infection
+exponential|+adj|||exponential growth
+dimensional|+adj|||three-dimensional
+quantum|+noun|||quantum physics
+momentum|+noun|impetus||gain momentum
+polar|+adj|||polar bear
+optical|+adj|visual||optical illusion
+axiom|+noun|principle||
+cyclic|+adj|periodic||
+parenthesis|+noun|bracket||
+reactive|+adj|responsive|proactive|
+bacteria|+noun|germs||
+dilute|+verb|thin|concentrate|
+helix|+noun|spiral||double helix
+soluble|+adj||insoluble|soluble in water
+emit|+verb|give off, release||
+emit|~|emission
+precipitation|+noun|rainfall||
+precipitate|+verb|trigger, cause||
+delta|+noun|||river delta
+denominator|+noun||numerator|common denominator
+slab|+noun|block||
+uplift|+verb|lift, inspire|depress|
+congruent|+adj|matching||
+watershed|+noun|turning point||
+oxidize|+verb|rust||
+reactor|+noun|||nuclear reactor
+aerosol|+noun|spray||
+induce|+verb|persuade||
+integration|+noun|combination|separation|
+mediate|+verb|negotiate||
+embed|+verb|fix, set||
+accelerate|+verb|speed up|slow down|
+progression|+noun|progress||
+drift|+verb|float||drift away
+coordination|+noun|organization||
+reconstruct|+verb|rebuild||
+initiation|+noun|beginning||
+intervene|+verb|step in||
+stabilize|+verb|steady||
+elimination|+noun|removal||
+presume|+verb|assume, suppose||
+inversion|+noun|reversal||
+incline|+noun|slope||
+invert|+verb|reverse||
+transcribe|+verb|write down||
+confound|+verb|confuse, puzzle||
+affirm|+verb|confirm, state|deny|
+gauge|+noun|meter||fuel gauge
+splice|+verb|join||
+erase|+verb|delete, remove||
+scroll|+verb|||scroll down; scroll up
+descendent|+noun|offspring|ancestor|
+predominantly|+adv|mainly||
+resistant|+adj|immune|susceptible|resistant to
+inevitably|+adv|unavoidably||
+inferior|+adj|worse|superior|inferior to
+composite|+adj|mixed||
+irrelevant|+adj|unrelated|relevant|
+individually|+adv|separately|together|
+optimum|+adj|best, ideal||
+fundamentally|+adv|basically||
+alien|+noun|extraterrestrial||
+transparency|+noun|clarity||
+unintelligible|+adj|incomprehensible|intelligible|

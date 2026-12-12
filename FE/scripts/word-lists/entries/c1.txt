@@ -1,0 +1,309 @@
+# VOCAB-017: extended word entries for the C1 word sets, one line per word and part of speech (format as a1.txt).
+# word|*pos|vi|definition                  main part of speech; vi/definition only when the row is corrected (listed in pos-fixes.txt)
+# word|pos|vi|definition|example en|example vi   another part of speech a learner meets often
+# Meanings, definitions, examples and relations are written for this project and await review.
+clinical|*adj|
+stimulus|*noun||something that causes a reaction in a living thing
+receptor|*noun||a nerve ending that reacts to light, heat, pain or other signals
+developmental|*adj|
+molecular|*adj|
+membrane|*noun||a thin layer of tissue that covers or separates parts of the body
+neuron|*noun||a nerve cell that sends signals in the body
+marker|*noun|cột mốc, vật đánh dấu|an object that shows where something is
+marker|noun|bút dạ|a pen with a thick tip|Write your name with a black marker.|Viết tên bạn bằng bút dạ màu đen.
+diagnosis|*noun|
+mortality|*noun||the number of deaths in a group of people
+antibody|*noun|
+mutation|*noun|
+prevalence|*noun||the fact of being common in a particular place or group
+chromosome|*noun|
+maternal|*adj|
+adolescent|*adj|thuộc tuổi vị thành niên|relating to young people who are becoming adults
+adolescent|noun|thanh thiếu niên|a young person who is becoming an adult|Adolescents need a lot of sleep.|Thanh thiếu niên cần ngủ nhiều.
+incidence|*noun|
+cortex|*noun|
+neural|*adj|
+chronic|*adj||lasting for a long time, especially of an illness
+enzyme|*noun|
+sperm|*noun|
+evolutionary|*adj|
+morphology|*noun|
+diagnostic|*adj|
+inhibit|*verb|
+fetal|*adj|
+immune|*adj|
+amino|*adj|amino (trong axit amin)|used in "amino acid", one of the substances that build proteins
+calcium|*noun|
+psychiatric|*adj|
+fertility|*noun|
+inhibition|*noun|sự e ngại, sự kiềm chế|a feeling of shyness that stops you from acting naturally
+hormone|*noun|
+substrate|*noun|
+sensory|*adj|
+reproduction|*noun|
+offspring|*noun|
+tract|*noun|dải đất, vùng đất rộng|
+tract|noun|đường (trong cơ thể)|a system of connected organs in the body|Food passes through the digestive tract.|Thức ăn đi qua đường tiêu hóa.
+absorption|*noun|
+donor|*noun|
+nitrogen|*noun|
+trauma|*noun|
+fatigue|*noun|
+dissection|*noun|
+criteria|*noun|
+premise|*noun|
+domain|*noun|
+semantic|*adj|
+linguistic|*adj|
+discourse|*noun|
+simulation|*noun|
+lexical|*adj|
+variance|*noun|
+empirical|*adj|
+statistical|*adj|
+regression|*noun|
+phonological|*adj||relating to the sound system of a language
+syntactic|*adj||relating to the way words are arranged in sentences
+approximation|*noun|
+threshold|*noun|
+utterance|*noun|
+encode|*verb|
+manuscript|*noun|
+grammatical|*adj|
+conceptual|*adj|
+quantitative|*adj|
+specification|*noun|
+indicator|*noun||something that shows the state or level of something
+variant|*noun|
+arbitrary|*adj|tùy tiện, tùy ý|based on chance or personal choice, not on reason
+estimation|*noun|
+deviation|*noun||a difference from what is usual or expected
+syntax|*noun||the rules for arranging words into sentences
+paradigm|*noun|
+variability|*noun|
+notation|*noun|
+likelihood|*noun|
+comparable|*adj|
+validity|*noun|
+scenario|*noun|
+morphological|*adj||relating to the form and structure of words or living things
+longitudinal|*adj|dọc, theo chiều dọc|running along the length of something; in the same direction
+characterization|*noun|
+formulation|*noun|
+dialect|*noun|
+appendix|*noun|
+overview|*noun|
+specimen|*noun||an example of a plant, animal or thing, kept for study
+partially|*adv|
+critique|*noun|
+cue|*noun|
+transcription|*noun||a written copy of spoken words
+statistically|*adv|
+simulate|*verb|
+protocol|*noun|
+aesthetic|*adj|
+productivity|*noun|
+commentary|*noun|
+replicate|*verb|
+linguistics|*noun|
+randomize|*verb|
+reliability|*noun|
+niche|*noun|
+mechanism|*noun|
+coverage|*noun|
+bulk|*noun|
+consultation|*noun|
+sustainable|*adj|
+comply|*verb|
+sponsorship|*noun||financial support given by a sponsor
+isolate|*verb|
+constraint|*noun|
+diversity|*noun|
+allege|*verb|
+dominant|*adj||more powerful or important than others
+inequality|*noun|
+norm|*noun|
+sin|*noun||an act that breaks a religious or moral rule
+sin|verb|phạm tội (đạo đức, tôn giáo)|to break a religious or moral rule|He believes he has sinned.|Anh ấy tin rằng mình đã phạm tội.
+collective|*adj|
+interface|*noun|
+hierarchy|*noun|
+archaeology|*noun|
+autonomy|*noun|
+ethical|*adj|
+colony|*noun|
+transaction|*noun|
+indigenous|*adj|
+unity|*noun|
+pragmatic|*adj|
+ethics|*noun|
+dominance|*noun|
+allocation|*noun||the act of giving out something for a particular purpose
+subjective|*adj|
+monetary|*adj|
+tolerance|*noun|
+nationalism|*noun||love of and pride in your own country, sometimes too much
+peasant|*noun|
+justification|*noun|
+anthropology|*noun|
+realism|*noun|
+domination|*noun|
+antiquity|*noun|
+credibility|*noun|
+structural|*adj|
+ion|*noun|
+matrix|*noun||an arrangement of numbers in rows and columns
+linear|*adj|
+velocity|*noun|
+finite|*adj|
+vector|*noun|
+theorem|*noun|
+algorithm|*noun||a set of steps for solving a problem, often used by computers
+coefficient|*noun|
+intensity|*noun|
+node|*noun||a point where lines or parts of a network meet
+temporal|*adj|
+duration|*noun|
+optimal|*adj|
+spectrum|*noun|
+subset|*noun|
+differential|*noun|sự chênh lệch|a difference between two amounts
+differential|adj|khác biệt, vi phân|showing or using a difference|They studied differential equations at university.|Họ học phương trình vi phân ở đại học.
+magnetic|*adj|
+configuration|*noun|
+trajectory|*noun|
+amplitude|*noun||the size of a wave or vibration
+minimal|*adj|
+horizontal|*adj|
+integral|*adj|không thể thiếu|necessary and important as a part of a whole
+integral|noun|tích phân|a value calculated in calculus|Find the integral of this function.|Hãy tìm tích phân của hàm số này.
+computation|*noun|
+fraction|*noun|
+nonlinear|*adj|
+compact|*adj|
+compact|adj|chắc, đặc|closely packed together|The soil is compact and hard.|Đất chặt và cứng.
+convergence|*noun|
+vertical|*adj||going straight up or down
+aggregate|*noun|tổng thể, tập hợp|a whole formed by combining several things
+gradient|*noun|
+infinite|*adj|
+magnitude|*noun|
+array|*noun||a large group or range of things
+emission|*noun|
+rotation|*noun|
+periodic|*adj|
+partition|*noun|
+discrete|*adj|
+lateral|*adj|
+calculus|*noun|
+converge|*verb|
+algebra|*noun|
+derivative|*noun|
+diffusion|*noun||the spreading of a substance through a liquid or gas
+null|*adj|vô hiệu|having no legal force
+null|adj|rỗng, bằng không|having no value; zero|The test gave a null result.|Thí nghiệm cho kết quả bằng không.
+equivalence|*noun|
+radius|*noun||a line from the centre of a circle to its edge
+static|*adj|
+static|noun|tĩnh điện|electricity that collects on things|Static made my hair stand up.|Tĩnh điện làm tóc tôi dựng lên.
+peripheral|*adj|
+circulation|*noun|
+maximize|*verb|
+thermal|*adj|
+flux|*noun|
+binary|*adj|
+contour|*noun|
+acceleration|*noun|
+fossil|*noun|
+vegetation|*noun|
+elevation|*noun|
+synthetic|*adj|
+elastic|*adj|
+crude|*adj|
+acidic|*adj|
+cite|*verb|
+comprise|*verb|
+pathway|*noun|
+coordinate|*verb||to organize people or activities so that they work well together
+coordinate|noun|tọa độ|one of the numbers that show the position of a point|Enter the coordinates on the map.|Nhập tọa độ vào bản đồ.
+orientation|*noun|
+occurrence|*noun|
+locus|*noun|trung tâm, nơi tập trung|the central place where something happens
+activate|*verb||to make something start working
+induction|*noun|cảm ứng (điện từ)|the production of electricity or magnetism by something nearby
+induction|noun|sự giới thiệu, đào tạo ban đầu|the process of introducing someone to a new job|New staff have a week of induction.|Nhân viên mới có một tuần hội nhập.
+adaptation|*noun|
+dependence|*noun|
+substitution|*noun||the act of using one thing instead of another
+detection|*noun|
+inclusion|*noun|
+initiate|*verb|
+loop|*noun|
+loop|verb|vòng, quấn quanh|to make or move in a circle|He looped the rope around the tree.|Anh ấy quấn sợi dây quanh cái cây.
+fusion|*noun|
+constrain|*verb||to force or limit what someone can do
+differentiate|*verb|
+render|*verb|làm cho, khiến|
+differentiation|*noun|
+selective|*adj|
+depict|*verb|
+accumulation|*noun||the act of gathering more and more of something over time
+orient|*verb|
+elaborate|*adj||having many carefully arranged parts or details
+elaborate|verb|nói rõ thêm|to give more details about something|Could you elaborate on your plan?|Bạn có thể nói rõ thêm về kế hoạch không?
+insert|*verb|
+insert|noun|tờ quảng cáo kẹp, phần chèn|a printed page put inside a magazine|The magazine came with an insert.|Tạp chí có kèm một tờ chèn.
+complication|*noun|
+valve|*noun|
+manipulation|*noun|
+elevate|*verb|
+undermine|*verb|
+conserve|*verb|
+rotate|*verb|
+circulate|*verb|
+portray|*verb|
+degrade|*verb|hạ thấp phẩm giá|to make someone lose respect or value
+degrade|verb|làm suy thoái, phân hủy|to make something worse in quality or break it down|Plastic takes years to degrade.|Nhựa mất nhiều năm để phân hủy.
+portrayal|*noun|
+swap|*verb|
+swap|noun|sự đổi chác|an exchange of one thing for another|Let's do a swap.|Mình đổi cho nhau nhé.
+hence|*adv|kể từ bây giờ, sau đây|from this time
+hence|adv|do đó, vì vậy|for this reason|The road is old, hence the holes.|Con đường đã cũ, do đó có nhiều ổ gà.
+whilst|*conj|
+voluntary|*adj|
+par|*noun|mức bình thường, tiêu chuẩn|the usual or expected standard
+behavioral|*adj|
+sensitivity|*noun|
+explicit|*adj|
+onset|*noun|
+namely|*adv|
+explicitly|*adv|
+ex|*adj|cũ, trước đây|former; used before a word, as in ex-husband
+instability|*noun|
+mid|*adj|
+thereby|*adv|
+defect|*noun|
+defect|verb|đào tẩu|to leave your country or party to join another|The spy defected to the West.|Gián điệp đó đã đào tẩu sang phương Tây.
+entity|*noun|
+continuity|*noun|
+non|*adj|
+conditional|*adj|
+marginal|*adj|
+implicit|*adj|
+pre|*adj|
+adjacent|*adj|
+locally|*adv||in or near the area where you are
+adaptive|*adj|
+unstable|*adj|
+purely|*adv|
+problematic|*adj|
+spontaneous|*adj|
+nominal|*adj|
+plausible|*adj|
+randomly|*adv|
+carrier|*noun|hãng vận tải, hãng hàng không|
+carrier|noun|người mang (mầm bệnh)|a person who passes a disease to others without being ill|He is a carrier of the virus.|Anh ấy là người mang vi-rút.
+profound|*adj|
+obscure|*adj|khó hiểu, mơ hồ|
+phenomenal|*adj|
+enormously|*adv|

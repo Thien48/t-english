@@ -1,0 +1,248 @@
+# VOCAB-017: extended word entries for the C2 word sets, one line per word and part of speech (format as a1.txt).
+# word|*pos|vi|definition                  main part of speech; vi/definition only when the row is corrected (listed in pos-fixes.txt)
+# word|pos|vi|definition|example en|example vi   another part of speech a learner meets often
+# Meanings, definitions, examples and relations are written for this project and await review.
+physiological|*adj|
+residue|*noun||a small amount of something that is left after the rest has gone
+diagnose|*verb||to find out what illness or problem someone or something has
+nest|*noun|
+nest|verb|làm tổ|to build or live in a nest|Birds nest in this tree every spring.|Chim làm tổ trên cây này mỗi mùa xuân.
+surgical|*adj|
+susceptible|*adj|
+coronary|*adj|
+antibiotic|*noun|thuốc kháng sinh|a medicine that kills bacteria
+pest|*noun|
+fracture|*noun||a crack or break, especially in a bone
+fracture|verb|làm gãy, gãy|to break or crack, especially a bone|She fractured her arm skiing.|Cô ấy bị gãy tay khi trượt tuyết.
+transplant|*noun|
+epidemic|*noun|
+epidemiology|*noun|
+irrigation|*noun|
+rehabilitation|*noun|
+kidney|*noun|
+predator|*noun|
+migrate|*verb|
+hepatitis|*noun|
+prey|*noun|
+secrete|*verb|
+plantation|*noun|
+bodily|*adv|nhấc bổng cả người|by taking hold of the whole body
+bodily|adj|thuộc cơ thể|relating to the human body|Sleep is a basic bodily need.|Ngủ là nhu cầu cơ bản của cơ thể.
+urine|*noun|
+abdominal|*adj||relating to the stomach area of the body
+gut|*noun||the tubes in the body that food passes through
+gut|noun|trực giác|a feeling you are sure about without being able to explain it|My gut tells me he is lying.|Trực giác bảo tôi anh ta đang nói dối.
+biodiversity|*noun|
+fin|*noun|
+pesticide|*noun|
+biologist|*noun|
+marrow|*noun|
+mole|*noun|chuột chũi|a small animal with dark fur that lives under the ground
+mole|noun|nốt ruồi|a small dark spot on the skin|She has a mole on her cheek.|Cô ấy có một nốt ruồi trên má.
+herbicide|*noun|
+hawk|*noun|
+parameter|*noun||a limit or rule that controls how something can be done
+denote|*verb|
+correlation|*noun|
+correlate|*verb|
+proposition|*noun|
+synthesis|*noun|
+corpus|*noun||a large collection of written or spoken texts used for language study
+methodology|*noun|
+residual|*adj|
+qualitative|*adj|
+replication|*noun|
+standardize|*verb|
+primer|*noun|sơn lót|paint put on a surface before the main colour
+primer|noun|sách vỡ lòng|a book that teaches the basics of a subject|This is a good primer on economics.|Đây là cuốn sách nhập môn kinh tế học hay.
+terminology|*noun|
+dissertation|*noun|
+whereby|*adv||by which; through which
+trans|*adj|chuyển hóa, xuyên|used before words to mean "across" or "changed", as in trans fats
+onwards|*adv||from a particular time and after it
+sub|*adj|phụ, dưới|used before words to mean "under" or "less important", as in sub-contractor
+facet|*noun|
+fringe|*noun|tua, diềm|a decorative edge of hanging threads on cloth
+fringe|noun|rìa, ngoài lề|the outer edge of an area or group|They live on the fringe of the city.|Họ sống ở rìa thành phố.
+connotation|*noun|
+syllabus|*noun|
+descriptor|*noun|
+postgraduate|*adj|
+halfway|*adv|
+semi|*adj|bán, nửa|used before words to mean "half", as in semi-final
+multi|*adj|đa|used before words to mean "many", as in multi-core
+circa|*prep|
+neo|*adj|tân|used before words to mean "new", as in neo-classical
+allocate|*verb||to give something to someone for a particular purpose
+expertise|*noun|
+bundle|*noun|
+bundle|verb|bó lại, gói lại|to tie or wrap things together|She bundled the old letters with string.|Cô ấy bó những lá thư cũ bằng dây.
+cord|*noun|
+commodity|*noun||a product that can be bought and sold
+viable|*adj|
+machinery|*noun|
+surplus|*noun||an amount that is more than is needed
+directive|*noun||an official order or instruction
+portfolio|*noun|
+monopoly|*noun|
+layout|*noun|
+reservoir|*noun|
+forum|*noun|
+overhead|*adv|trên đầu, trên cao|above your head; in the sky
+overhead|noun|chi phí chung|the regular costs of running a business|The company cut its overheads.|Công ty cắt giảm chi phí chung.
+processor|*noun|
+planner|*noun|sổ kế hoạch|a notebook for recording appointments and things to do
+planner|noun|người lập kế hoạch|a person who plans something, such as a city|She works as a town planner.|Cô ấy làm nhà quy hoạch đô thị.
+liable|*adj|
+auction|*verb||to sell things to the person who offers the most money
+auction|noun|cuộc đấu giá|a public sale where things go to the person who offers most|The painting was sold at auction.|Bức tranh được bán tại cuộc đấu giá.
+lump|*noun|
+lump|noun|cục u|a hard swelling on the body|He has a lump on his head.|Anh ấy có một cục u trên đầu.
+multinational|*adj|
+novice|*noun|
+shuttle|*noun|
+connector|*noun|
+entrant|*noun|
+tech|*noun|kỹ thuật, công nghệ|technology or technical (informal)
+demonstrator|*noun|người trình diễn (sản phẩm)|
+demonstrator|noun|người biểu tình|a person who takes part in a public protest|Demonstrators filled the square.|Người biểu tình tràn ngập quảng trường.
+counsel|*verb|tư vấn, khuyên bảo|to listen to someone and give them expert advice
+counsel|noun|luật sư|a lawyer who speaks for someone in court|The counsel for the defence spoke first.|Luật sư bên bị phát biểu trước.
+cognitive|*adj||relating to thinking, learning and remembering
+practitioner|*noun|
+realm|*noun|vương quốc|
+realm|noun|lĩnh vực|an area of activity or knowledge|This is outside the realm of science.|Việc này nằm ngoài lĩnh vực khoa học.
+rhetoric|*noun|
+artifact|*noun|
+motif|*noun|
+capitalism|*noun|
+historically|*adv|
+capitalist|*noun|
+stance|*noun|
+communist|*noun|
+rationality|*noun|
+sexuality|*noun|
+illusion|*noun|
+enforcement|*noun|
+globalization|*noun|
+economically|*adv|tiết kiệm|
+economically|adv|về mặt kinh tế|in a way that relates to the economy|The region is economically weak.|Khu vực này yếu về mặt kinh tế.
+industrialization|*noun|
+incumbent|*noun|
+indifference|*noun|
+censor|*verb|
+photographic|*adj|
+scripture|*noun|
+artwork|*noun||a painting, drawing or other work of art
+volition|*noun|
+hypothesis|*noun|
+spatial|*adj|
+equilibrium|*noun|
+wavelength|*noun|sự hợp ý (cùng tần số)|a shared way of thinking, as in "on the same wavelength"
+wavelength|noun|bước sóng|the distance between two waves of light or sound|Red light has a long wavelength.|Ánh sáng đỏ có bước sóng dài.
+grid|*noun|
+displacement|*noun|
+bacterial|*adj|
+exponential|*adj||growing faster and faster; in maths, using an exponent
+cylinder|*noun|
+sodium|*noun|
+oscillation|*noun|
+crystal|*noun|
+crystal|adj|trong vắt|very clear|The lake water was crystal clear.|Nước hồ trong vắt.
+dimensional|*adj||having a certain number of dimensions, as in three-dimensional
+quantum|*noun|
+sediment|*noun|
+metabolism|*noun|
+hydrogen|*noun|
+momentum|*noun|
+polar|*adj|
+proton|*noun|
+phosphate|*noun|
+gravity|*noun|
+optical|*adj|
+axiom|*noun|
+infinity|*noun|
+elasticity|*noun|
+cyclic|*adj|
+friction|*noun|
+parenthesis|*noun|
+potassium|*noun|
+reactive|*adj|
+bacteria|*noun|
+capillary|*noun|
+clay|*noun|
+dilute|*verb||to make a liquid weaker by adding water
+helix|*noun|
+soluble|*adj|
+emit|*verb||to send out gas, heat, light or sound
+fungus|*noun|
+yeast|*noun|
+precipitation|*noun|lượng mưa|
+chloride|*noun|
+precipitate|*verb|đẩy nhanh, gây ra|to make something bad happen suddenly or sooner
+precipitate|verb|kết tủa|to make a solid separate from a liquid|The salt precipitated out of the water.|Muối kết tủa khỏi nước.
+conduction|*noun|
+delta|*noun|
+denominator|*noun|
+slab|*noun|
+solute|*noun|
+uplift|*verb|
+congruent|*adj|
+watershed|*noun|bước ngoặt|a time when an important change happens
+oxidize|*verb|
+mercury|*noun|sao Thủy|the planet closest to the sun
+mercury|noun|thủy ngân|a silver liquid metal used in old thermometers|Mercury is poisonous.|Thủy ngân rất độc.
+deflection|*noun|
+factorial|*noun||the product of a whole number and all the whole numbers below it
+reactor|*noun|
+aerosol|*noun|bình xịt|
+induce|*verb|thuyết phục, khiến|
+induce|verb|gây ra|to cause something to happen|This drug may induce sleep.|Thuốc này có thể gây buồn ngủ.
+integration|*noun|
+mediate|*verb|
+embed|*verb|
+accelerate|*verb|
+progression|*noun|
+drift|*verb|
+drift|noun|sự trôi dạt, xu hướng|a slow movement or change|There is a drift of people to the cities.|Có xu hướng người dân dồn về thành phố.
+coordination|*noun|
+reconstruct|*verb|
+initiation|*noun|
+intervene|*verb|
+stabilize|*verb|
+elimination|*noun|
+presume|*verb|
+inversion|*noun|
+dictate|*verb|đọc cho chép|to say words for someone else to write down
+dictate|verb|ra lệnh, quyết định|to tell someone what to do with authority|You can't dictate how I live.|Bạn không thể quyết định tôi sống thế nào.
+incline|*noun|con dốc|
+incline|verb|nghiêng về, thiên về|to tend to think or behave in a particular way|I'm inclined to agree with you.|Tôi thiên về đồng ý với bạn.
+invert|*verb|
+transcribe|*verb|
+confound|*verb|
+affirm|*verb|
+gauge|*noun|đồng hồ đo|an instrument that measures an amount, such as fuel
+gauge|verb|đánh giá, ước lượng|to judge or measure something|It is hard to gauge her mood.|Khó mà đoán được tâm trạng của cô ấy.
+splice|*verb||to join two pieces of rope, film or wire end to end
+erase|*verb|
+lever|*noun|
+lever|verb|bẩy|to move something with a lever|He levered the lid off the box.|Anh ấy bẩy nắp hộp ra.
+scroll|*verb|cuộn (màn hình)|to move text up or down on a screen
+scroll|noun|cuộn giấy|a long roll of paper with writing on it|The old scroll was kept in a museum.|Cuộn giấy cổ được lưu giữ ở bảo tàng.
+descendent|*noun|
+interestingly|*adv|
+sophisticate|*verb|làm tinh vi, làm phức tạp hơn|
+predominantly|*adv|
+resistant|*adj|
+inevitably|*adv|
+inferior|*adj|
+composite|*adj|
+irrelevant|*adj|
+individually|*adv|
+optimum|*adj|
+fundamentally|*adv|
+alien|*noun|người ngoài hành tinh|
+alien|adj|xa lạ|strange and not familiar|The customs felt alien to him.|Những phong tục đó xa lạ với anh ấy.
+transparency|*noun|độ trong suốt|the quality of being clear enough to see through
+transparency|noun|sự minh bạch|the quality of being open and honest|Voters want more transparency in government.|Cử tri muốn chính phủ minh bạch hơn.
+unintelligible|*adj|

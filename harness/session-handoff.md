@@ -1,5 +1,8 @@
 # Session handoff
 
+## 2026-12-12 (latest, VOCAB-017 C1/C2/TOEIC)
+- VOCAB-017 C1, C2 and TOEIC built together at the user's request; V1 passed; blocked on one V2: harness/content-audit/vocab-017-c1-c2-toeic-review.md and docs/reviews/evidence/VOCAB-017/2026-12-12-c1c2toeic (36). After approval the feature completes.
+
 ## 2026-12-12 (latest, B2 approved)
 - VOCAB-017: A2, B1 and B2 approved (V1, V2); status pending. Next C1 (286) → C2 (215) → TOEIC (1250).
 

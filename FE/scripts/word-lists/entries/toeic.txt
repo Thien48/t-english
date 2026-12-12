@@ -1,0 +1,1333 @@
+# VOCAB-017: extended word entries for the TOEIC word sets, one line per word and part of speech (format as a1.txt).
+# word|*pos|vi|definition                  main part of speech; vi/definition only when the row is corrected (listed in pos-fixes.txt)
+# word|pos|vi|definition|example en|example vi   another part of speech a learner meets often
+# Meanings, definitions, examples and relations are written for this project and await review.
+underline|*verb||to draw a line under a word or sentence
+underline|verb|nhấn mạnh|to show clearly that something is important|The report underlines the need for training.|Bản báo cáo nhấn mạnh nhu cầu đào tạo.
+internet|*noun||the worldwide network that connects computers
+receptionist|*noun||a person who greets visitors and answers the phone at a front desk
+folder|*noun|
+calendar|*noun|
+drawer|*noun|
+download|*verb||to copy a file or program from the internet to your computer
+download|noun|bản tải xuống|a file that you copy from the internet|The download is free.|Bản tải xuống miễn phí.
+kit|*noun|
+fax|*verb|gửi fax|
+fax|noun|bản fax, máy fax|a document sent by a fax machine|Did you get my fax?|Bạn đã nhận được bản fax của tôi chưa?
+enclose|*verb||to put something in an envelope with a letter
+reception|*noun|quầy lễ tân|the desk in a hotel or office where visitors are welcomed
+reception|noun|tiệc chiêu đãi|a formal party to welcome someone or celebrate something|The wedding reception was held at a hotel.|Tiệc cưới được tổ chức ở một khách sạn.
+keyboard|*noun|
+photocopy|*noun|
+photocopy|verb|photo, sao chụp|to make a copy of a document with a machine|Please photocopy this page for me.|Làm ơn photo trang này giúp tôi.
+bulletin|*noun|
+logo|*noun|
+password|*noun|
+ink|*noun|
+questionnaire|*noun|
+signature|*noun|
+calculator|*noun|
+urgent|*adj||needing attention immediately
+delete|*verb||to remove text or a file from a computer
+graph|*noun||a picture that shows numbers or data
+behalf|*noun||used in "on behalf of": as the representative of someone
+usage|*noun|
+postcard|*noun|
+revision|*noun|sự sửa đổi, bản sửa đổi|a change made to improve something; a changed version
+graphic|*adj|thuộc đồ họa|relating to drawing, images and design
+clip|*verb|cắt (rời ra)|to cut something out of a newspaper or magazine
+clip|noun|kẹp|a small object that holds things together|Use a clip to keep the pages together.|Dùng kẹp để giữ các trang lại với nhau.
+clip|noun|đoạn phim ngắn|a short part of a film or video|We watched a clip of the speech.|Chúng tôi xem một đoạn của bài phát biểu.
+documentary|*noun|
+brochure|*noun|
+lobby|*noun|
+manual|*noun|
+cabinet|*noun|
+laptop|*noun|
+certificate|*noun||an official paper that shows you have done or passed something
+tag|*noun|
+paperwork|*noun|
+booklet|*noun|
+packet|*noun|
+microphone|*noun|
+desktop|*noun|
+hardware|*noun||the machines and equipment of a computer system
+badge|*noun|
+translation|*noun|
+statistics|*noun||numbers collected to show information about something
+certification|*noun|
+editorial|*noun|
+duplicate|*verb|sao chép, làm thêm bản|to make an exact copy of something
+duplicate|noun|bản sao|an exact copy of something|Keep a duplicate of the receipt.|Hãy giữ một bản sao của hóa đơn.
+invoice|*noun|
+specification|*noun||a detailed description of how something should be made
+memo|*noun|
+sincerely|*adv|chân thành|in an honest and real way
+sincerely|adv|trân trọng (cuối thư)|used before your name at the end of a formal letter|Yours sincerely, Anna Lee.|Trân trọng, Anna Lee.
+copier|*noun|
+recipient|*noun|
+respondent|*noun|
+newsletter|*noun|
+cartridge|*noun||a small container of ink for a printer
+stationery|*noun||paper, pens and other things for writing
+courier|*noun||a person or company paid to deliver documents and parcels
+memorandum|*noun||a written note sent between people in an organization
+photocopier|*noun|
+suite|*noun|
+lounge|*noun|
+omit|*verb|
+directory|*noun|
+flyer|*noun||a small sheet of paper that advertises something
+confidential|*adj||meant to be kept secret
+overview|*noun|
+projector|*noun|
+sender|*noun|
+wireless|*adj||using radio signals instead of wires
+boardroom|*noun|
+login|*noun|lần đăng nhập, thông tin đăng nhập|the act of signing in to a computer system
+proofread|*verb||to read a text to find and correct mistakes
+layout|*noun|
+postage|*noun|
+waiter|*noun|
+waitress|*noun|
+clerk|*noun||a person who keeps records or serves customers in an office or shop
+chef|*noun|
+dentist|*noun|
+photographer|*noun|
+cleaner|*noun|
+captain|*noun|cơ trưởng, thuyền trưởng|
+captain|noun|đội trưởng|the leader of a sports team|She is the captain of the football team.|Cô ấy là đội trưởng đội bóng.
+painter|*noun|họa sĩ|
+painter|noun|thợ sơn|a person whose job is painting walls and houses|The painter finished the office in two days.|Thợ sơn hoàn tất văn phòng trong hai ngày.
+businessman|*noun|
+accountant|*noun|
+caller|*noun|
+instructor|*noun|
+mechanic|*noun|
+architect|*noun|
+advisor|*noun|
+shopper|*noun|
+productive|*adj||producing or achieving a lot
+librarian|*noun|
+performer|*noun|
+actress|*noun|
+celebrity|*noun|
+firefighter|*noun|
+landlord|*noun|
+client|*noun|
+supervisor|*noun|
+applicant|*noun|
+supervise|*verb|
+administrative|*adj|
+trainer|*noun|
+trainee|*noun|
+presenter|*noun|
+patron|*noun||a regular customer of a shop or restaurant
+patron|noun|nhà bảo trợ|a person who gives money to support art or a charity|The museum thanked its patrons.|Bảo tàng cảm ơn các nhà bảo trợ.
+delegate|*verb|giao việc, ủy quyền|to give part of your work or power to someone else
+delegate|noun|đại biểu|a person chosen to speak or vote for a group at a meeting|Delegates from ten countries attended.|Đại biểu từ mười quốc gia đã tham dự.
+salesperson|*noun|
+conductor|*noun|nhạc trưởng|a person who leads a group of musicians
+conductor|noun|người soát vé|a person who checks tickets on a train or bus|The conductor checked our tickets.|Người soát vé kiểm tra vé của chúng tôi.
+inspector|*noun||a person whose job is to check that rules are obeyed
+banker|*noun|
+seller|*noun|
+retailer|*noun|
+housekeeper|*noun|
+organizer|*noun|
+plumber|*noun|
+pharmacist|*noun|
+electrician|*noun|
+programmer|*noun|
+economist|*noun|
+mentor|*noun||an experienced person who advises and helps a less experienced one
+physician|*noun||a medical doctor
+contractor|*noun||a person or company that does work for others under a contract
+knowledgeable|*adj||knowing a lot about something
+carpenter|*noun|
+apprentice|*noun|
+mister|*noun|
+technician|*noun|
+attendant|*noun|
+coworker|*noun|
+attendee|*noun|
+tenant|*noun|
+provider|*noun|trụ cột gia đình|a person who supports a family with money
+provider|noun|nhà cung cấp (dịch vụ)|a company that supplies a service|We changed our internet provider.|Chúng tôi đã đổi nhà cung cấp internet.
+commuter|*noun|
+announcer|*noun|
+developer|*noun|chủ đầu tư (bất động sản)|a person or company that builds new houses or buildings
+developer|noun|nhà phát triển (phần mềm)|a person or company that creates software|She works as a software developer.|Cô ấy làm nhà phát triển phần mềm.
+productivity|*noun||the amount of work a person or company produces
+proficiency|*noun||a high level of skill in something
+intern|*noun|
+expertise|*noun||special skill or knowledge in a particular area
+taker|*noun|người chỉ biết nhận|a person who takes more than they give
+cashier|*noun|
+internship|*noun|
+subscriber|*noun|
+administrator|*noun|
+broker|*noun|
+seeker|*noun|
+caterer|*noun|
+vendor|*noun|
+coordinator|*noun|
+inexperience|*noun||lack of experience
+reviewer|*noun|
+purchaser|*noun|
+realtor|*noun|
+spokesperson|*noun|
+businessperson|*noun|
+managerial|*adj|
+recruiter|*noun|
+stockholder|*noun|
+workforce|*noun||all the people who work for a company or in a country
+diner|*noun|quán ăn bình dân|
+diner|noun|thực khách|a person eating in a restaurant|The diners enjoyed the music.|Thực khách thích tiếng nhạc.
+homework|*noun|
+occupation|*noun||a job or profession
+bonus|*noun||extra money added to someone's pay
+annoy|*verb|
+quit|*verb||to leave a job, or stop doing something
+quit|verb|bỏ (thói quen)|to stop doing something|He quit smoking last year.|Anh ấy bỏ hút thuốc năm ngoái.
+unhappy|*adj|
+anniversary|*noun||the date when something happened in an earlier year
+textbook|*noun|
+semester|*noun||one of the two parts of the school or university year
+polite|*adj||having good manners and respect for others
+dislike|*verb||to not like someone or something
+dislike|noun|sự không thích|a feeling of not liking something|He has a strong dislike of meetings.|Anh ấy rất không thích họp hành.
+workshop|*noun|xưởng|a room or building where things are made or repaired
+workshop|noun|hội thảo, buổi tập huấn|a meeting where people learn about a subject by doing it|We attended a sales workshop.|Chúng tôi tham dự một buổi tập huấn bán hàng.
+deadline|*noun|
+assignment|*noun|
+workplace|*noun|
+confirmation|*noun|
+vacancy|*noun|
+generous|*adj||willing to give money, help or time
+loyal|*adj||always supporting a person or organization
+accustom|*verb||to make yourself or someone used to something
+appreciation|*noun||a feeling of being grateful for something
+scholarship|*noun|
+patience|*noun||the ability to wait or deal with problems without getting angry
+congratulate|*verb|
+enthusiastic|*adj||showing a lot of interest and excitement
+graduation|*noun|
+absent|*adj|
+caution|*noun|
+eager|*adj||wanting very much to do something
+institute|*noun||an organization for study or research
+seminar|*noun|
+comprehension|*noun|
+eligible|*adj||having the right to do or get something
+overtime|*adv||beyond the usual working hours
+overtime|noun|giờ làm thêm|extra time worked beyond normal hours|Overtime is paid at a higher rate.|Giờ làm thêm được trả mức cao hơn.
+prohibit|*verb||to officially not allow something
+authorize|*verb||to give official permission for something
+completion|*noun||the act of finishing something
+optional|*adj|
+enroll|*verb|
+instruct|*verb||to tell or teach someone how to do something
+cooperate|*verb||to work together with others to achieve something
+resignation|*noun||the act of leaving your job
+optimistic|*adj|
+unsure|*adj|
+comply|*verb||to obey a rule or request
+adhere|*verb||to follow a rule or agreement
+résumé|*noun|
+submission|*noun|
+coordinate|*verb||to organize people or activities so that they work well together
+relocate|*verb|di dời, chuyển địa điểm|to move to a new place to live or work
+verify|*verb||to check that something is true or correct
+designate|*verb|
+congratulation|*noun|
+paycheck|*noun||the money or check paid to a worker for their work
+frustrate|*verb||to make someone feel annoyed because they cannot do what they want
+orientation|*noun||a short course that helps new people learn about a place or job
+accomplishment|*noun|
+mandatory|*adj||required by a rule
+terminate|*verb|
+appraisal|*noun||a judgment of how well someone works or how much something is worth
+payroll|*noun|
+nominate|*verb||to suggest someone for a job, position or prize
+rehearse|*verb||to practise something before performing it
+turnover|*noun|doanh thu|
+turnover|noun|tỷ lệ nghỉ việc|the rate at which workers leave and are replaced|The company has a high staff turnover.|Công ty có tỷ lệ nhân viên nghỉ việc cao.
+vacation|*noun|
+airport|*noun|
+subway|*noun||an underground railway in a city
+bicycle|*noun|
+airplane|*noun||a vehicle with wings and engines that flies
+picnic|*noun|
+jet|*noun|
+zoo|*noun|
+downtown|*noun|
+fare|*noun|
+traveler|*noun|
+elevator|*noun|
+garage|*noun|
+suitcase|*noun||a large bag or case for carrying clothes when travelling
+cruise|*noun||a holiday on a large ship that visits several places
+cruise|verb|đi du thuyền|to travel on a ship for pleasure|They cruised around the islands.|Họ đi du thuyền quanh các hòn đảo.
+aisle|*noun|
+highway|*noun|
+stadium|*noun|
+hike|*verb||to go for a long walk in the countryside
+hike|noun|chuyến đi bộ đường dài|a long walk in the countryside|We went on a hike in the mountains.|Chúng tôi đi bộ đường dài trên núi.
+worldwide|*adv||in or across the whole world
+cab|*noun|
+lane|*noun|
+brake|*verb|phanh, thắng (xe)|to make a vehicle go slower or stop
+brake|noun|cái phanh|the part of a vehicle that makes it slow down or stop|The brakes on my bike need fixing.|Phanh xe đạp của tôi cần sửa.
+kilometer|*noun|
+statue|*noun|
+downstairs|*adv|
+upstairs|*adv|
+reservation|*noun||an arrangement to keep a room, seat or table for you
+luggage|*noun||the bags and cases you take with you when you travel
+destination|*noun|
+depart|*verb|
+passport|*noun|
+departure|*noun|
+baggage|*noun|
+overnight|*adv||for or during the night
+terminal|*noun||a building where passengers start or end a journey
+sculpture|*noun|
+cabin|*noun|nhà gỗ nhỏ|
+cabin|noun|khoang (máy bay, tàu)|a room on a ship or the area for passengers on a plane|Please stay in your seat while in the cabin.|Vui lòng ngồi tại chỗ khi ở trong khoang.
+sidewalk|*noun|
+fountain|*noun|
+ferry|*noun|
+motorcycle|*noun|
+visa|*noun|
+fasten|*verb|
+venue|*noun|
+commute|*verb||to travel regularly between home and work
+dock|*noun|
+excursion|*noun|
+tunnel|*noun||a passage under the ground or through a hill
+pedestrian|*noun|
+suburb|*noun|
+embassy|*noun|
+parade|*noun||a public procession to celebrate something
+itinerary|*noun|
+transit|*noun|sự vận chuyển, quá cảnh|the process of moving people or goods from one place to another
+briefcase|*noun|
+shuttle|*noun||a bus, train or plane that travels often between two places
+shuttle|verb|đưa đón qua lại|to carry people between two places regularly|Buses shuttle guests to the airport.|Xe buýt đưa đón khách ra sân bay.
+accommodate|*verb||to have enough space for a number of people
+automobile|*noun|
+sightsee|*verb|
+auto|*noun|
+cargo|*noun|
+escort|*verb|hộ tống, đưa đi|to go somewhere with someone to guide or protect them
+airfare|*noun|
+auditorium|*noun|
+gasoline|*noun|
+cloth|*noun|
+supermarket|*noun|
+jewelry|*noun|
+sofa|*noun|
+bookstore|*noun||a shop that sells books
+garbage|*noun||food and other things that are thrown away
+towel|*noun|
+receipt|*noun||a piece of paper that shows you have paid for something
+convenient|*adj||easy to use or suitable for your needs
+mall|*noun||a large building with many shops and restaurants
+recycle|*verb||to treat used things so they can be used again
+sweater|*noun||a warm knitted piece of clothing for the upper body
+convenience|*noun||the quality of being easy and useful
+battery|*noun|
+bargain|*noun|
+lamp|*noun|
+wallet|*noun|
+oven|*noun|
+refrigerator|*noun|
+glove|*noun|
+inexpensive|*adj|
+soap|*noun|
+basket|*noun|
+refund|*verb||to give back money that someone has paid
+refund|noun|khoản hoàn tiền|money that is paid back to you|I asked for a full refund.|Tôi yêu cầu hoàn lại toàn bộ tiền.
+goods|*noun|
+warranty|*noun|
+electrical|*adj|
+renew|*verb||to extend the time that a contract, membership or document is valid
+exclusive|*adj|dành riêng|only for a particular person or group
+garment|*noun|
+trash|*noun||things that are thrown away
+furnish|*verb|
+pharmacy|*noun|
+apology|*noun|
+purse|*noun|
+rearrange|*verb|
+accessory|*noun|
+sleeve|*noun|
+rental|*noun|
+lease|*verb|thuê (dài hạn)|to rent land, a building or equipment under a contract
+lease|noun|hợp đồng thuê|a legal agreement to rent property for a period|We signed a five-year lease.|Chúng tôi đã ký hợp đồng thuê năm năm.
+postpone|*verb|
+merchandise|*noun|
+upgrade|*verb||to improve something or replace it with a newer version
+upgrade|noun|sự nâng cấp|an improvement or a newer version|We got a free upgrade to business class.|Chúng tôi được nâng hạng miễn phí lên hạng thương gia.
+donation|*noun|
+donate|*verb|
+inquire|*verb||to ask for information
+affordable|*adj|
+leak|*verb||to let liquid or gas escape through a hole
+leak|noun|chỗ rò rỉ|a hole that lets liquid or gas escape|There is a leak in the pipe.|Có chỗ rò rỉ trên đường ống.
+disposal|*noun|
+outlet|*noun|
+decorate|*verb|
+deduction|*noun|
+economical|*adj||not using much money, fuel or other things
+laundry|*noun|
+assemble|*verb|tập trung, tập hợp|to come together in one place
+assemble|verb|lắp ráp|to put the parts of something together|The desk is easy to assemble.|Cái bàn dễ lắp ráp.
+tray|*noun|
+costly|*adj|
+equip|*verb|
+mask|*noun|
+faulty|*adj|
+unlimited|*adj|
+alert|*adj|cảnh giác, tỉnh táo|watching carefully and ready to act
+alert|verb|cảnh báo, báo cho biết|to warn someone of danger or a problem|The system alerts staff when stock is low.|Hệ thống báo cho nhân viên khi hàng sắp hết.
+assembly|*noun|cuộc họp, hội đồng|a group of people gathered together for a purpose
+assembly|noun|sự lắp ráp|the process of putting parts together|Assembly takes about an hour.|Việc lắp ráp mất khoảng một giờ.
+costume|*noun|
+appliance|*noun|
+expire|*verb||to come to an end; to stop being valid
+complimentary|*adj|
+durable|*adj|
+malfunction|*noun|
+notify|*verb|
+subscription|*noun|
+inventory|*noun|bản kiểm kê, hàng tồn kho|a complete list of the goods in a shop or building
+coupon|*noun|
+reschedule|*verb|
+renovation|*noun|
+inconvenience|*noun|
+closet|*noun|
+renovate|*verb|
+cart|*noun||a small vehicle with wheels for carrying things, as in a supermarket
+subscribe|*verb|
+installation|*noun|
+grocery|*noun|
+defect|*noun|
+defective|*adj|
+renewal|*noun|
+voucher|*noun|
+overdue|*adj|
+conditioner|*noun|dầu xả|
+pant|*verb|thở hổn hển|to breathe quickly and loudly with your mouth open
+pant|noun|quần dài|trousers (usually "pants")|These pants are too long.|Chiếc quần này quá dài.
+reimburse|*verb|
+showroom|*noun|
+cancellation|*noun|
+vacuum|*noun|chân không|a space with no air or other gas in it
+vacuum|verb|hút bụi|to clean with a vacuum cleaner|I vacuum the office every Friday.|Tôi hút bụi văn phòng mỗi thứ Sáu.
+reopen|*verb|
+newsstand|*noun|
+remodel|*verb|
+deduct|*verb||to take away an amount from a total
+expiration|*noun|
+o'clock|*adv|
+birthday|*noun|
+café|*noun|
+sandwich|*noun|
+hungry|*adj|
+delicious|*adj||having a very good taste
+salad|*noun|
+ice cream|*noun||a sweet frozen food made from milk or cream
+soup|*noun|
+juice|*noun|
+tomato|*noun|
+pizza|*noun|
+apple|*noun|
+noon|*noun|
+cafeteria|*noun|
+snack|*noun||a small amount of food eaten between meals
+dessert|*noun|
+midnight|*noun|
+bake|*verb|
+jam|*verb|nhét, nhồi|to push something hard into a small space
+jam|noun|mứt|a sweet food made by cooking fruit with sugar|She spread jam on her toast.|Cô ấy phết mứt lên bánh mì nướng.
+jam|noun|sự kẹt xe, ùn tắc|a lot of vehicles that cannot move|We were stuck in a traffic jam.|Chúng tôi bị kẹt xe.
+lunchtime|*noun||the usual time for eating lunch
+ingredient|*noun|
+flavor|*noun|
+vegetarian|*noun|
+vegetarian|adj|chay|without meat or fish|We ordered a vegetarian pizza.|Chúng tôi gọi một chiếc pizza chay.
+recipe|*noun|
+dine|*verb||to eat dinner
+banquet|*noun|
+beverage|*noun|
+refreshment|*noun|
+cater|*verb||to provide food and drinks for an event
+buffet|*noun|
+luncheon|*noun|
+culinary|*adj|
+automatic|*adj|
+harmful|*adj||causing harm or damage
+unnecessary|*adj|
+outstanding|*adj|chưa thanh toán, còn tồn|not yet paid or done
+outstanding|adj|nổi bật, xuất sắc|extremely good|She did an outstanding job.|Cô ấy đã làm việc xuất sắc.
+lately|*adv||recently
+thorough|*adj||done carefully and completely
+annually|*adv|
+protective|*adj|bảo hộ, bảo vệ|designed to protect someone from harm
+casual|*adj|giản dị, thường ngày|relaxed and informal
+definite|*adj||fixed and certain
+shortage|*noun|
+residential|*adj||relating to an area where people live rather than work
+irregular|*adj||not happening at regular times
+remainder|*noun||the part that is left after the rest has gone
+steadily|*adv|
+unexpected|*adj||surprising because you did not expect it
+informative|*adj||giving a lot of useful information
+merger|*noun||the joining of two companies into one
+innovative|*adj||using new methods or ideas
+audit|*noun|cuộc kiểm toán|an official check of financial records
+audit|verb|kiểm toán|to officially check financial records|Our accounts are audited every year.|Sổ sách của chúng tôi được kiểm toán hằng năm.
+seldom|*adv|
+utility|*noun|tính hữu dụng|the quality of being useful
+utility|noun|dịch vụ điện nước|a service such as gas, water or electricity|Rent includes all utilities.|Tiền thuê đã bao gồm điện nước.
+popularity|*noun|
+promptly|*adv|
+profitable|*adj|
+thoroughly|*adv|
+incur|*verb||to have to pay a cost or suffer something because of your actions
+hourly|*adj|
+temporarily|*adv|
+withdrawal|*noun|
+lengthy|*adj|
+merge|*verb|
+unfamiliar|*adj|
+considerably|*adv|
+vacant|*adj|
+bankrupt|*adj||unable to pay your debts
+satisfactory|*adj||good enough to be accepted
+seasonal|*adj|
+accordingly|*adv||in a way that suits the situation
+elegant|*adj||attractive and stylish
+excessive|*adj|
+spacious|*adj|
+prospective|*adj|
+beforehand|*adv|
+tactic|*noun||a method used to achieve something
+automate|*verb||to make a process work by machine instead of people
+shipment|*noun|
+mini|*adj|nhỏ, mini|smaller than the usual size
+unreal|*adj|
+warehouse|*noun|
+transaction|*noun|
+incomplete|*adj|
+occupancy|*noun|
+illogical|*adj|
+cumulative|*adj||increasing by one addition after another
+efficiently|*adv|
+franchise|*noun||a right to sell a company's products or run one of its branches
+finalize|*verb||to complete the last details of something
+yearly|*adj|
+dividend|*noun||a part of a company's profit paid to shareholders
+exemption|*noun||permission not to do or pay something
+promotional|*adj||used to advertise a product or service
+quarterly|*adj|
+anytime|*adv|
+meantime|*noun|
+portfolio|*noun|
+takeover|*noun||the act of one company buying control of another
+inappropriate|*adj|
+premium|*noun|phí bảo hiểm|the amount paid regularly for insurance
+premium|adj|cao cấp|of high quality and more expensive|We sell premium coffee.|Chúng tôi bán cà phê cao cấp.
+unspecified|*adj|
+recreational|*adj|
+applicable|*adj||affecting or relevant to a person or situation
+downturn|*noun||a fall in business or economic activity
+generic|*adj|không nhãn hiệu, thông dụng|not having a brand name
+soccer|*noun|
+baseball|*noun|
+basketball|*noun|
+pet|*noun|
+hobby|*noun|
+headache|*noun|
+surf|*verb|lướt (web)|to look at one website after another
+surf|verb|lướt sóng|to ride on waves on a board|They surf every morning.|Họ lướt sóng mỗi sáng.
+cinema|*noun|
+drum|*noun|
+volleyball|*noun|
+photography|*noun|
+leisure|*noun||free time for relaxing
+runner|*noun|
+pill|*noun||a small piece of medicine that you swallow
+asleep|*adj|
+balloon|*noun|
+elephant|*noun|
+skate|*verb||to move on ice or ground wearing skates
+sleepy|*adj|
+reunion|*noun|
+violin|*noun|
+wheelchair|*noun|
+fitness|*noun||the state of being healthy and strong
+gym|*noun|
+flu|*noun|
+prescription|*noun|
+clinic|*noun|
+jog|*verb||to run slowly for exercise
+jog|noun|cuộc chạy bộ|a slow run for exercise|I go for a jog every morning.|Tôi chạy bộ mỗi sáng.
+nap|*noun|
+nap|verb|ngủ trưa, chợp mắt|to sleep for a short time during the day|He naps after lunch.|Anh ấy chợp mắt sau bữa trưa.
+wildlife|*noun|
+jazz|*noun|
+referee|*noun|
+firework|*noun|
+yoga|*noun|
+enjoyable|*adj||giving pleasure
+antique|*noun|
+dive|*verb||to jump head first into water
+dive|noun|cú lặn, cú nhảy xuống nước|a jump into water head first|She made a perfect dive.|Cô ấy có một cú nhảy hoàn hảo.
+orchestra|*noun|
+teen|*adj|dành cho thiếu niên|relating to people aged 13 to 19
+teen|noun|thiếu niên|a person aged between 13 and 19|The camp is for teens.|Trại hè dành cho thiếu niên.
+whale|*noun|
+pottery|*noun||pots and dishes made from baked clay
+cage|*noun||a box made of bars or wire for keeping animals or birds
+farewell|*noun|
+artistic|*adj||relating to art; good at art
+spectator|*noun||a person who watches an event, such as a sports game
+circus|*noun||a show with acrobats, clowns and sometimes animals
+lifeguard|*noun|
+mosquito|*noun|
+nutrition|*noun|
+medication|*noun||medicine that you take to treat an illness
+dental|*adj|
+vitamin|*noun|
+massage|*noun|sự xoa bóp, mát-xa|the rubbing of the body to relax muscles
+massage|verb|xoa bóp|to rub someone's body to relax them|She massaged her sore feet.|Cô ấy xoa bóp đôi chân đau.
+amuse|*verb||to make someone smile or laugh
+recreation|*noun||activities done for fun in your free time
+relieve|*verb||to make pain or a problem less bad
+spa|*noun|
+collector|*noun|
+skateboard|*noun|
+dose|*noun|
+hygiene|*noun|
+prescribe|*verb||to say what medicine a patient should take
+audition|*noun|
+getaway|*noun||a short holiday
+rehearsal|*noun|
+relaxation|*noun|
+thrill|*noun|
+explorer|*noun|
+genre|*noun|
+sauna|*noun|
+amateur|*adj||doing something for pleasure, not as a job
+amateur|noun|người nghiệp dư|a person who does something for pleasure, not as a job|The race is open to amateurs.|Cuộc đua dành cho người nghiệp dư.
+fatigue|*noun|
+pharmaceutical|*adj|
+diagnose|*verb|
+spouse|*noun|
+healthcare|*noun|
+checkup|*noun|
+hiker|*noun|
+diagnostic|*adj||used to find out what is wrong
+allergy|*noun|
+bacteria|*noun|
+wellness|*noun||the state of being healthy
+contestant|*noun||a person who takes part in a competition
+healthful|*adj|
+chronic|*adj||lasting a long time
+sunny|*adj|
+cloudy|*adj|
+rainy|*adj||having a lot of rain
+bathroom|*noun|
+vase|*noun|
+sunshine|*noun|
+snowy|*adj|
+indoor|*adj|
+weekday|*noun||any day except Saturday and Sunday
+bench|*noun|
+windy|*adj|
+balcony|*noun||a platform on the outside wall of a building, with a rail around it
+earthquake|*noun|
+timetable|*noun|
+campus|*noun||the land and buildings of a university or college
+seaside|*noun|
+escalator|*noun|
+blanket|*noun|
+cooler|*noun|
+ray|*noun|
+thunderstorm|*noun|
+fog|*noun|
+gram|*noun|
+centimeter|*noun|
+kilogram|*noun|
+someday|*adv|
+countryside|*noun|
+scenery|*noun||the natural features of an area, such as hills and trees
+bulb|*noun||the glass part of an electric lamp that gives light
+liter|*noun|
+sometime|*adv|
+outdoor|*adj|
+ladder|*noun|
+nail|*noun|cái đinh|
+nail|noun|móng tay|the hard part at the end of a finger or toe|She painted her nails red.|Cô ấy sơn móng tay màu đỏ.
+basement|*noun||a room or floor of a building below ground level
+mild|*adj||not too hot or cold; not strong
+aboard|*adv|
+dishwasher|*noun|
+gallon|*noun|
+pole|*noun|
+pillow|*noun|
+heater|*noun|
+homeless|*adj|
+lighter|*adj|nhẹ hơn|weighing less; comparative of light
+lighter|noun|bật lửa|a small device that makes a flame|He lit the candle with a lighter.|Anh ấy châm nến bằng bật lửa.
+cushion|*noun|
+rainfall|*noun||the amount of rain that falls in an area
+monument|*noun|
+railway|*noun||a track for trains, or a system of trains
+satellite|*noun|
+tile|*noun|
+tropical|*adj|
+lawn|*noun|
+rack|*noun|
+icy|*adj||very cold, or covered with ice
+ceiling|*noun||the inside surface of the top of a room
+booth|*noun|
+drought|*noun|
+ton|*noun||a unit of weight equal to 2,000 pounds
+postal|*adj|
+toll|*noun|
+fleet|*noun||a group of vehicles or ships owned by one company
+microwave|*noun|
+steer|*verb|
+residence|*noun|
+rider|*noun|
+rug|*noun|
+underground|*adj|
+intersection|*noun|
+tablecloth|*noun|
+daytime|*noun|
+occupant|*noun|
+chilly|*adj||cold enough to be unpleasant
+fixture|*noun|
+locker|*noun|
+tow|*verb||to pull a vehicle behind another vehicle
+freight|*noun|
+mileage|*noun|
+humidity|*noun|
+renter|*noun|
+restroom|*noun|
+walkway|*noun|
+crane|*noun|
+anew|*adv|
+architectural|*adj|
+freighter|*noun|
+hallway|*noun|
+homeowner|*noun|
+sewer|*noun|
+condominium|*noun|
+hurricane|*noun|
+storeroom|*noun|
+arc|*noun|
+ballroom|*noun|
+broom|*noun|
+plow|*verb|lao qua, rẽ qua|to move through something with force
+plow|noun|cái cày|a farm tool for turning over soil|The farmer used a plow.|Người nông dân dùng cái cày.
+automotive|*adj|
+gymnasium|*noun|
+sedan|*noun||a car with four doors and a separate trunk
+candy|*noun|
+cookie|*noun|
+bean|*noun||a seed or pod eaten as a vegetable
+hamburger|*noun|
+butter|*noun|
+jeans|*noun|
+sock|*noun|
+fry|*verb|
+junk|*noun|
+pan|*noun|
+pasta|*noun|
+scarf|*noun|
+spill|*verb|
+tidy|*verb|dọn dẹp|to make a place neat
+tidy|adj|gọn gàng|neat and in order|Her room is always tidy.|Phòng cô ấy luôn gọn gàng.
+steak|*noun||a thick slice of beef or fish
+barbecue|*noun|
+flour|*noun|
+headphone|*noun|
+seafood|*noun|
+comb|*verb|chải|to make your hair neat with a comb
+comb|noun|cái lược|a tool with teeth for making hair neat|I left my comb at home.|Tôi để quên cái lược ở nhà.
+wool|*noun|
+diamond|*noun|
+euro|*noun|
+fork|*noun|
+pepper|*noun|
+raincoat|*noun|
+sew|*verb|
+thirsty|*adj||needing to drink
+pie|*noun|
+plug|*verb|bịt, lấp|to fill or close a hole
+plug|noun|phích cắm|a device that connects a machine to the electricity supply|Pull out the plug.|Hãy rút phích cắm ra.
+checkout|*noun|giờ trả phòng|the time by which you must leave a hotel room
+checkout|noun|quầy thanh toán|the place in a shop where you pay|There was a long line at the checkout.|Quầy thanh toán có hàng dài.
+salesman|*noun|
+tablet|*noun|viên thuốc|a small solid piece of medicine
+tablet|noun|máy tính bảng|a small flat computer with a touch screen|She reads books on her tablet.|Cô ấy đọc sách trên máy tính bảng.
+bakery|*noun|
+carton|*noun|
+handy|*adj||useful and easy to use
+teller|*noun|
+sticker|*noun|
+grill|*noun|
+merchant|*noun|
+popcorn|*noun|
+baker|*noun|
+helmet|*noun|
+necklace|*noun|
+rubber|*noun|
+tasty|*adj||having a good flavour
+backpack|*noun|
+tuna|*noun|
+wristwatch|*noun|
+gardener|*noun|
+compatible|*adj||able to work together with something
+pad|*noun|
+distributor|*noun|
+gum|*noun||a sweet that you chew but do not swallow
+debit|*noun|
+outfit|*noun|
+salon|*noun|
+portable|*adj|
+staple|*noun|
+tailor|*verb|điều chỉnh cho phù hợp|to make or change something for a particular need
+tailor|noun|thợ may|a person who makes or repairs clothes|The tailor shortened my trousers.|Thợ may đã sửa ngắn quần tôi.
+advertiser|*noun|
+concierge|*noun|
+payable|*adj||that must be paid
+entrée|*noun|
+vend|*verb|
+compartment|*noun|
+cosmetic|*adj|thẩm mỹ|improving only the appearance of something
+cosmetic|noun|mỹ phẩm|a product put on the face or body to look better|She sells cosmetics online.|Cô ấy bán mỹ phẩm trên mạng.
+repairperson|*noun|
+stapler|*noun|
+toner|*noun|
+amenity|*noun|
+dealership|*noun|
+rebate|*noun|
+generator|*noun|
+overcharge|*verb|
+refundable|*adj|
+yen|*noun|
+cordless|*adj|
+deluxe|*adj|
+pastry|*noun|
+adapter|*noun|
+attire|*noun|
+cookbook|*noun|
+extinguisher|*noun|
+housekeep|*verb|
+lightweight|*adj||not heavy
+overpay|*verb|
+salespeople|*noun|
+stereo|*noun|
+wrinkle|*noun|
+appetizer|*noun|
+cheeseburger|*noun|
+donut|*noun|
+doorman|*noun|
+toiletry|*noun|
+vanilla|*noun|
+footwear|*noun|
+mower|*noun|
+sunscreen|*noun|
+cleanliness|*noun|
+poster|*noun|
+classmate|*noun|
+bye|*intj|
+publish|*verb|
+rumor|*noun|
+creativity|*noun|
+silently|*adv|
+energetic|*adj|
+beginner|*noun|
+brainstorm|*verb|
+loudly|*adv|
+impatient|*adj|
+inspiration|*noun|
+bookcase|*noun|
+rewrite|*verb|
+dial|*verb|
+irritate|*verb|
+ambitious|*adj|
+accent|*noun|
+disagreement|*noun|
+disappointment|*noun|
+graphics|*noun|
+careless|*adj|
+contrary|*adj||completely different; opposite
+cautious|*adj|
+convey|*verb|
+enthusiasm|*noun||a strong feeling of interest and excitement
+enthusiast|*noun|
+memorize|*verb|
+loyalty|*noun|
+fluent|*adj|
+honestly|*adv|
+biography|*noun|
+compliment|*noun|
+copyright|*noun|
+desperate|*adj|
+diagram|*noun|
+gossip|*noun||talk about other people's private lives
+gossip|verb|buôn chuyện|to talk about other people's private lives|They gossip about their neighbours.|Họ buôn chuyện về hàng xóm.
+modem|*noun|
+willingness|*noun|
+contradict|*verb|
+media|*noun||newspapers, television, radio and the internet
+skim|*verb||to read something quickly to get the main idea
+descriptive|*adj|
+translator|*noun|
+tuition|*noun|
+dedication|*noun||hard work and loyalty to a task or purpose
+punctual|*adj|
+reminder|*noun|
+courtesy|*noun|
+publicity|*noun|
+spreadsheet|*noun|
+browse|*verb|
+contradiction|*noun|
+diploma|*noun|
+dependable|*adj|
+enthusiastically|*adv|
+clap|*verb||to hit your hands together to show you enjoyed something
+lecturer|*noun|
+publicize|*verb||to make something known to the public
+reluctant|*adj|
+signify|*verb||to mean or show something
+interpreter|*noun|
+journalism|*noun|
+query|*noun|câu hỏi, truy vấn|a question, especially one asking for information
+query|verb|thắc mắc, hỏi lại|to ask a question about something|She queried the bill.|Cô ấy thắc mắc về hóa đơn.
+sketch|*noun|
+hesitation|*noun|
+explanatory|*adj|
+reassure|*verb||to make someone feel less worried
+apprehensive|*adj|
+e-book|*noun|
+preview|*noun|
+cellphone|*noun|
+distractor|*noun|
+spam|*noun|
+documentation|*noun||official papers that prove or explain something
+hotline|*noun|
+intonation|*noun|
+patent|*noun|
+webpage|*noun|
+appendix|*noun|
+introductory|*adj|
+ma'am|*noun|
+periodical|*noun|
+dissatisfy|*verb||to make someone not pleased
+forum|*noun|
+paraphrase|*verb||to say something again using different words
+hesitant|*adj|
+morale|*noun|
+telecommunication|*noun|
+paperback|*noun|
+wisely|*adv|
+blueprint|*noun|
+counselor|*noun|
+affirmative|*noun|phe khẳng định|the side that argues for something in a debate
+handbook|*noun|
+archive|*noun|kho lưu trữ|a collection of stored records or documents
+pamphlet|*noun|
+disgust|*noun|
+enrollment|*noun|
+hacker|*noun|
+hardworking|*adj|
+letterhead|*noun|
+smartphone|*noun|
+trademark|*noun|
+considerate|*adj|
+factual|*adj|
+intently|*adv||with close attention
+restatement|*noun|
+workbook|*noun||a book with exercises for students
+videoconference|*noun|
+bug|*noun|con bọ|a small insect
+bug|noun|lỗi phần mềm|a mistake in a computer program|The update fixes several bugs.|Bản cập nhật sửa nhiều lỗi.
+forbid|*verb|
+mislead|*verb||to make someone believe something that is not true
+repeatedly|*adv|
+internationally|*adv|
+hazard|*noun|
+theft|*noun|
+excellence|*noun||the quality of being extremely good
+ward|*noun|phường, khu|an area of a city that elects its own representative
+ward|noun|khu bệnh viện|a room in a hospital for a group of patients|He stayed in the children's ward.|Cậu bé nằm ở khu nhi.
+athletic|*adj|
+whoever|*pron|
+devastate|*verb|làm suy sụp|to make someone extremely sad or shocked
+disable|*verb|
+advancement|*noun|
+certify|*verb|
+consent|*noun||permission to do something
+detach|*verb||to separate something from something else
+entrepreneur|*noun|
+overlook|*verb||to fail to notice or consider something
+unavailable|*adj|
+compile|*verb||to collect information and put it together
+faculty|*noun|đội ngũ giảng viên|all the teachers of a university or department
+faculty|noun|khoa|a department of a university|She works in the Faculty of Law.|Cô ấy làm việc ở khoa Luật.
+foreman|*noun|
+hazardous|*adj|
+nationwide|*adj|
+disconnect|*verb|
+disrupt|*verb||to stop something from continuing normally
+unload|*verb|
+ambassador|*noun|
+commerce|*noun|
+downsize|*verb|
+inflate|*verb|bơm, thổi phồng|to fill something with air
+modification|*noun|
+refinery|*noun|
+refresh|*verb||to make someone feel less tired
+fiscal|*adj||relating to government or company money
+nomination|*noun||the act of officially suggesting someone for a prize or job
+prestigious|*adj|
+revolutionize|*verb|
+sue|*verb|
+bankruptcy|*noun|
+evacuate|*verb|
+needy|*adj||poor and without enough to live on
+penalize|*verb|
+suspicious|*adj||making you feel that something is wrong
+demolish|*verb|
+engagement|*noun|sự gắn kết, tham gia|the act of taking part in something
+engagement|noun|sự đính hôn|an agreement to marry someone|They announced their engagement.|Họ đã công bố đính hôn.
+reconsider|*verb|
+retreat|*noun|sự rút lui|a move back away from danger or an enemy
+retreat|noun|khu nghỉ dưỡng|a quiet place to rest or relax|We had a weekend retreat in the mountains.|Chúng tôi nghỉ cuối tuần ở khu nghỉ trên núi.
+soar|*verb|bay vút lên|to fly high into the air
+soar|verb|tăng vọt|to rise very quickly|Prices soared last year.|Giá cả tăng vọt năm ngoái.
+broaden|*verb|
+recession|*noun|
+unauthorized|*adj|
+violate|*verb|
+misplace|*verb|
+plausible|*adj|
+renown|*noun||the state of being famous
+advisory|*adj|
+organizational|*adj|
+oversee|*verb|
+collaboration|*noun|
+drawback|*noun|
+personalize|*verb|
+compliance|*noun|
+expedite|*verb|
+oblige|*verb||to make someone do something by law or duty
+discard|*verb|
+unplug|*verb|
+economize|*verb|
+fluctuate|*verb|
+merit|*verb|đáng được|to deserve something
+merit|noun|giá trị, ưu điểm|a good quality|The plan has some merit.|Kế hoạch có một số ưu điểm.
+subsidize|*verb|
+consignment|*noun|
+headquarter|*noun|trụ sở chính|the main office of an organization
+headquarter|verb|đặt trụ sở|to have the main office in a particular place|The company is headquartered in Hanoi.|Công ty đặt trụ sở tại Hà Nội.
+disruption|*noun|
+ongoing|*adj|
+periodically|*adv|
+recruitment|*noun|
+referral|*noun|
+attorney|*noun|
+authorization|*noun|
+violation|*noun|
+allocate|*verb|
+customize|*verb|
+discontinue|*verb|
+shorten|*verb|
+founder|*noun|
+fundraise|*verb||to collect money for a cause
+placement|*noun|
+streamline|*verb|
+administer|*verb|
+congestion|*noun|
+chairperson|*noun|
+charitable|*adj|
+dispose|*verb|
+freelance|*adj|
+recur|*verb|
+vacate|*verb|
+flextime|*noun|
+petition|*noun|
+professionally|*adv|
+redecorate|*verb|
+reimbursement|*noun|
+termination|*noun|
+waive|*verb|
+consecutive|*adj|
+discrepancy|*noun|
+dispatch|*verb|
+misidentify|*verb|
+purser|*noun|
+underway|*adj||already started and happening
+auditor|*noun|
+layoff|*noun|
+relocation|*noun|
+unpaid|*adj||not paid
+departmental|*adj|
+obligate|*verb|
+operational|*adj||working and ready to use
+outage|*noun|
+paralegal|*noun|
+redesign|*verb|
+stockbroker|*noun|
+validate|*verb|
+abide|*verb|chịu đựng|to accept or bear someone or something
+erase|*verb|
+deteriorate|*verb|
+umbrella|*noun||a device that you hold over your head to keep the rain off
+logical|*adj|
+correctly|*adv|
+clue|*noun|
+container|*noun|
+impact|*noun|
+drill|*verb|khoan|to make a hole with a drill
+drill|noun|cuộc diễn tập|a practice of what to do in an emergency|We had a fire drill today.|Hôm nay chúng tôi diễn tập phòng cháy.
+prediction|*noun|
+colorful|*adj|
+invention|*noun|
+smoothly|*adv|
+noisy|*adj|
+junior|*adj||younger or lower in rank
+lifestyle|*noun|
+uncomfortable|*adj|
+fortunately|*adv|
+unpleasant|*adj|
+pollute|*verb|
+cheer|*verb|
+obtain|*verb|
+admission|*noun|phí vào cửa|the price you pay to enter a place
+admission|noun|sự được nhận vào|permission to enter a place or join a school|He applied for admission to the university.|Anh ấy nộp đơn vào trường đại học.
+exit|*verb|ra khỏi|to leave a place
+exit|noun|lối ra|a door or way out of a place|Where is the exit?|Lối ra ở đâu?
+shortly|*adv|
+inspection|*noun|
+lab|*noun|
+aspect|*noun|
+alike|*adj|
+commonly|*adv|
+distribution|*noun|
+authority|*noun|quyền hạn|the power to give orders and make decisions
+authority|noun|chính quyền|an official organization with power|Contact the local authorities.|Hãy liên hệ chính quyền địa phương.
+accurately|*adv|
+minimize|*verb||to make something as small as possible
+interrupt|*verb|
+realistic|*adj||sensible and possible to achieve
+mechanical|*adj|
+accessible|*adj||easy to reach or use
+afterward|*adv|
+classify|*verb|
+calculation|*noun||the act of working out an amount using numbers
+superior|*noun|cấp trên|a person of higher rank at work
+superior|adj|vượt trội|better than others|This model is superior to the old one.|Mẫu này vượt trội hơn mẫu cũ.
+mineral|*noun|
+safely|*adv|
+simplify|*verb|
+chemistry|*noun|
+acceptance|*noun|
+correction|*noun|
+parcel|*noun|
+specially|*adv|
+consumption|*noun||the amount of something that is used
+favorable|*adj||good, or likely to lead to success
+absorb|*verb|
+guidance|*noun|
+physics|*noun|
+puzzle|*noun||a game or problem that you have to solve
+timely|*adj||happening at the right time
+biology|*noun|
+reproduce|*verb|sao chép|to make a copy of something
+strategic|*adj|
+stripe|*noun||a long, narrow band of colour
+tempt|*verb||to make someone want to do something, often something wrong
+unusually|*adv|
+attain|*verb|
+delicate|*adj|mỏng manh, dễ vỡ|easily damaged or broken
+evident|*adj||clear and obvious
+meaningful|*adj|
+dull|*adj||boring; not exciting
+evenly|*adv|
+formally|*adv|
+officially|*adv|
+slot|*noun|
+traditionally|*adv|
+tremendous|*adj||very great in amount or level
+worthwhile|*adj|
+partial|*adj|
+prominent|*adj||important and well known
+similarity|*noun|
+terrific|*adj||very good; excellent
+accuracy|*noun|
+anyhow|*adv||despite that; anyway
+bound|*adj|được buộc lại|tied or fastened together
+bound|adj|chắc chắn|certain to happen|It is bound to rain later.|Chắc chắn lát nữa trời sẽ mưa.
+indirect|*adj|
+permanently|*adv|
+unemployed|*adj|
+resemble|*verb|
+infer|*verb|
+oval|*adj|
+inference|*noun|
+identification|*noun|
+precede|*verb|
+replacement|*noun|
+valid|*adj||legally acceptable; not out of date
+feedback|*noun|
+inspect|*verb|
+availability|*noun|
+stack|*noun|
+spite|*noun|sự ác ý|a wish to hurt or upset someone
+correspondence|*noun|
+reinforce|*verb|
+distract|*verb|
+strictly|*adv|
+alternate|*adj|thay thế|used instead of another
+informal|*adj|
+microscope|*noun|
+necessity|*noun|
+closure|*noun|
+projection|*noun|
+verbal|*adj|
+accumulate|*verb|
+compensate|*verb||to pay someone for loss or damage
+effectiveness|*noun|
+facilitate|*verb|
+specialty|*noun|món đặc sản|a food or product that a place is famous for
+specialty|noun|chuyên môn|a subject or skill that someone knows a lot about|Her specialty is tax law.|Chuyên môn của cô ấy là luật thuế.
+polish|*verb|
+separately|*adv|
+lifetime|*noun|
+alternatively|*adv|
+deck|*noun|sàn gỗ ngoài trời|a wooden floor built outside a house
+deck|noun|boong tàu|the floor of a ship|We sat on the deck of the ship.|Chúng tôi ngồi trên boong tàu.
+exceptional|*adj|
+familiarize|*verb|
+preliminary|*adj|
+clarify|*verb|
+ideally|*adv|
+insufficient|*adj|
+subtract|*verb|
+conveniently|*adv|
+influential|*adj|
+urgently|*adv|
+ample|*adj|
+environmentally|*adv|
+exotic|*adj||unusual and from a faraway country
+fabric|*noun|
+generalization|*noun|
+likewise|*adv|
+outlook|*noun||what is likely to happen in the future
+approximate|*adj||close to the exact number but not exact
+await|*verb|
+dynamic|*adj|
+messenger|*noun|
+spray|*verb||to send tiny drops of liquid onto something
+circuit|*noun||the path that electricity flows around
+distraction|*noun|
+flexibility|*noun|
+imperative|*adj||extremely important and urgent
+transmission|*noun|
+transmit|*verb|
+additionally|*adv|
+desirable|*adj|
+exclusively|*adv|
+neat|*adj|
+resume|*verb|
+superb|*adj|
+assurance|*noun|
+comfortably|*adv|
+flaw|*noun|
+interactive|*adj||involving people acting with each other or with a computer
+interfere|*verb|
+probable|*adj|
+retrieve|*verb|
+sharply|*adv||suddenly and by a large amount
+beneficial|*adj|
+electronically|*adv|
+repetition|*noun|
+serial|*adj|nhiều kỳ|broadcast or published in parts
+actively|*adv|
+decoration|*noun|
+hospitality|*noun|
+unreliable|*adj|
+carrier|*noun|vật mang, người mang|a person or thing that carries something
+carrier|noun|hãng vận chuyển|a company that moves goods or passengers|The carrier will deliver the boxes today.|Hãng vận chuyển sẽ giao hàng hôm nay.
+duration|*noun|
+consultation|*noun|
+circulation|*noun|số lượng phát hành|the number of copies of a newspaper sold
+inclusive|*adj|
+substantially|*adv|
+conform|*verb||to follow rules or do what others do
+bulk|*noun|
+circulate|*verb||to move around freely
+integral|*adj|
+elevate|*verb|
+induction|*noun|sự định hướng nhân viên mới|a training period for new staff
+embed|*verb|
+compact|*adj|
+upcoming|*adj|
+machinery|*noun|
+unattended|*adj|
+outdated|*adj|
+adjacent|*adj|
+overhead|*noun||the regular costs of running a business
+planner|*noun|
+tech|*noun||technology
+locally|*adv|
+opt|*verb||to choose
+removal|*noun|
+auction|*noun|
+maximize|*verb|
+consistently|*adv|
+authentic|*adj|
+indicator|*noun|
+individually|*adv|
+reflexive|*adj|
+habitual|*adj|
+invaluable|*adj|
+timer|*noun|
+cord|*noun|
+dependence|*noun|
+insert|*verb|
+reliability|*noun|
+unused|*adj|
+activate|*verb|
+economically|*adv|
+poorly|*adv|
+advisable|*adj|
+contraction|*noun|
+familiarity|*noun|
+continental|*adj|
+foster|*verb||to help something develop
+irrelevant|*adj|
+occurrence|*noun|
+overcrowd|*verb||to put too many people or things in a place
+partially|*adv|
+stimulus|*noun||something that causes a reaction or activity
+by-law|*noun|
+complication|*noun||something that makes a situation more difficult
+drastically|*adv||in a severe or extreme way
+hereby|*adv||by means of this statement (formal)
+homemade|*adj|
+incoming|*adj|
+ethics|*noun||moral rules about what is right and wrong
+inefficient|*adj|
+timeline|*noun|
+acclaim|*noun|sự ca ngợi|great praise and approval

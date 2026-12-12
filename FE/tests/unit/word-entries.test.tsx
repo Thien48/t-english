@@ -11,10 +11,16 @@ import a1 from '@/features/word-sets/data/a1.json';
 import a2 from '@/features/word-sets/data/a2.json';
 import b1 from '@/features/word-sets/data/b1.json';
 import b2 from '@/features/word-sets/data/b2.json';
+import c1 from '@/features/word-sets/data/c1.json';
+import c2 from '@/features/word-sets/data/c2.json';
+import toeic from '@/features/word-sets/data/toeic.json';
 import entriesA1 from '@/features/word-sets/data/entries/a1.json';
 import entriesA2 from '@/features/word-sets/data/entries/a2.json';
 import entriesB1 from '@/features/word-sets/data/entries/b1.json';
 import entriesB2 from '@/features/word-sets/data/entries/b2.json';
+import entriesC1 from '@/features/word-sets/data/entries/c1.json';
+import entriesC2 from '@/features/word-sets/data/entries/c2.json';
+import entriesToeic from '@/features/word-sets/data/entries/toeic.json';
 
 type Level = { topics: { sets: { words: { word: string; pos?: string; vi: string; definition: string; example?: { en: string } }[] }[] }[] };
 const rowsOf = (level: Level) => level.topics.flatMap(topic => topic.sets.flatMap(set => set.words));
@@ -24,6 +30,9 @@ const levels = [
   { id: 'a2', rows: rowsOf(a2 as Level), entries: entriesA2 as WordEntries, size: 793 },
   { id: 'b1', rows: rowsOf(b1 as Level), entries: entriesB1 as WordEntries, size: 1054 },
   { id: 'b2', rows: rowsOf(b2 as Level), entries: entriesB2 as WordEntries, size: 591 },
+  { id: 'c1', rows: rowsOf(c1 as Level), entries: entriesC1 as WordEntries, size: 286 },
+  { id: 'c2', rows: rowsOf(c2 as Level), entries: entriesC2 as WordEntries, size: 215 },
+  { id: 'toeic', rows: rowsOf(toeic as Level), entries: entriesToeic as WordEntries, size: 1250 },
 ];
 const rows = levels[0].rows;
 
@@ -81,6 +90,19 @@ it('fixes B2 rows whose meaning did not match the definition and example (VOCAB-
   expect(byWord.get('seal')).toMatchObject({ pos: 'verb', vi: 'niêm phong, đóng kín' });
   expect(byWord.get('gear')).toMatchObject({ pos: 'noun', definition: 'the equipment or clothes needed for a particular activity' });
   expect(levels[3].entries.plot.groups[0].senses[1].vi).toEqual(['cốt truyện']);
+});
+
+it('fixes C1, C2 and TOEIC rows whose part of speech did not match the definition and example (VOCAB-017)', () => {
+  const row = (index: number, word: string) => levels[index].rows.find(item => item.word === word);
+  expect(row(4, 'calcium')).toMatchObject({ pos: 'noun', vi: 'canxi' });
+  expect(row(5, 'overhead')).toMatchObject({ pos: 'adv', definition: 'above your head; in the sky' });
+  expect(levels[5].entries.overhead.groups.map(group => group.pos)).toEqual(['adv', 'noun']);
+  expect(row(6, 'plug')).toMatchObject({ pos: 'verb', vi: 'bịt, lấp', definition: 'to fill or close a hole' });
+});
+
+// TOEIC rows read their definition from TSL; a TOEIC fix must not change the NGSL/NAWL definition of an A1–C2 row.
+it('keeps the A1–C2 definition of a word whose TOEIC row was fixed', () => {
+  expect(levels[2].rows.find(item => item.word === 'plug')).toMatchObject({ pos: 'noun', definition: 'an object that connects a machine to the electricity supply' });
 });
 
 it('lists the further senses of the row part of speech among the other uses (treat: "điều trị")', async () => {

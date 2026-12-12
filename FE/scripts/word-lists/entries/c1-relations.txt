@@ -1,0 +1,283 @@
+# VOCAB-017: synonyms, antonyms, collocations and word family for the C1 entries, written for this project (awaiting review).
+# word|+pos|synonyms (comma)|antonyms (comma)|collocations (semicolon)    one line per part of speech that has any
+# word|~|word family (comma)
+clinical|+adj|medical||clinical trial; clinical research
+clinical|~|clinic
+stimulus|+noun|trigger||
+receptor|+noun|||pain receptors
+developmental|+adj|||developmental stage
+developmental|~|develop, development
+molecular|+adj|||molecular biology
+molecular|~|molecule
+membrane|+noun|||cell membrane
+neuron|+noun|nerve cell||
+marker|+noun|sign||
+diagnosis|+noun|||make a diagnosis; early diagnosis
+diagnosis|~|diagnose, diagnostic
+mortality|+noun|death rate||infant mortality; child mortality
+antibody|+noun|||produce antibodies
+mutation|+noun|change||gene mutation
+mutation|~|mutate
+prevalence|+noun|frequency||
+prevalence|~|prevalent
+maternal|+adj|motherly|paternal|maternal care
+adolescent|+adj|teenage||
+incidence|+noun|rate, frequency||high incidence of
+cortex|+noun|||brain cortex
+neural|+adj|nervous||neural network
+chronic|+adj|long-term|acute|chronic pain; chronic disease
+evolutionary|+adj|||evolutionary theory
+diagnostic|+adj|||diagnostic test
+inhibit|+verb|restrain, hinder|encourage|
+inhibit|~|inhibition
+fetal|+adj|||fetal development
+immune|+adj|resistant|vulnerable|immune system; immune to
+immune|~|immunity
+calcium|+noun|||rich in calcium
+psychiatric|+adj|||psychiatric hospital
+fertility|+noun||infertility|fertility rate
+fertility|~|fertile
+inhibition|+noun|shyness||without inhibition
+hormone|+noun|||growth hormone
+sensory|+adj|||sensory organs
+reproduction|+noun|breeding||
+reproduction|~|reproduce
+offspring|+noun|children, young|parents|
+tract|+noun|area, stretch||
+absorption|~|absorb
+donor|+noun|giver|recipient|blood donor
+trauma|+noun|shock, injury||
+trauma|~|traumatic
+fatigue|+noun|tiredness|energy|
+dissection|~|dissect
+criteria|+noun|standards||meet the criteria
+premise|+noun|assumption||
+domain|+noun|field, area||public domain
+linguistic|+adj|||linguistic skills
+linguistic|~|linguistics, linguist
+discourse|+noun|talk||public discourse
+simulation|+noun|model||computer simulation
+simulation|~|simulate
+variance|+noun|difference||
+empirical|+adj|experimental|theoretical|empirical evidence
+statistical|+adj|||statistical analysis
+statistical|~|statistics
+approximation|+noun|estimate||
+threshold|+noun|limit||pain threshold
+utterance|+noun|statement||
+utterance|~|utter
+encode|+verb||decode|
+manuscript|+noun|draft||
+grammatical|+adj||ungrammatical|grammatical error
+grammatical|~|grammar
+conceptual|+adj|||conceptual framework
+quantitative|+adj||qualitative|quantitative research
+specification|+noun|details||
+indicator|+noun|sign, measure||key indicator
+indicator|~|indicate
+variant|+noun|version||
+estimation|+noun|estimate||
+arbitrary|+adj|random|reasoned|arbitrary decision
+deviation|+noun|difference||standard deviation
+deviation|~|deviate
+syntax|+noun|grammar||
+paradigm|+noun|model||paradigm shift
+variability|+noun|variation|stability|
+notation|+noun|symbols||musical notation
+likelihood|+noun|probability, chance||in all likelihood
+likelihood|~|likely
+comparable|+adj|similar|incomparable|comparable to
+validity|+noun|soundness||
+scenario|+noun|situation||worst-case scenario; best-case scenario
+longitudinal|+adj|lengthwise||longitudinal study
+characterization|+noun|description||
+formulation|+noun|development||
+formulation|~|formulate
+dialect|+noun|accent||local dialect
+appendix|+noun|||in the appendix
+overview|+noun|summary||brief overview
+specimen|+noun|sample||blood specimen
+partially|+adv|partly|completely|partially sighted
+critique|+noun|review||
+cue|+noun|signal||on cue
+statistically|+adv|||statistically significant
+simulate|+verb|imitate||
+protocol|+noun|rules, procedure||safety protocol
+aesthetic|+adj|artistic||
+productivity|+noun|efficiency||increase productivity
+commentary|+noun|||running commentary
+replicate|+verb|repeat, copy||replicate a study
+reliability|+noun|dependability||
+reliability|~|reliable, rely
+niche|+noun|||niche market
+mechanism|+noun|system, process||defence mechanism
+coverage|+noun|reporting||media coverage
+bulk|+noun|mass||in bulk; the bulk of
+consultation|+noun|discussion||in consultation with
+sustainable|+adj||unsustainable|sustainable development
+comply|+verb|obey|disobey|comply with
+comply|~|compliance
+sponsorship|+noun|support, funding||
+isolate|+verb|separate|connect|
+isolate|~|isolation, isolated
+constraint|+noun|limit, restriction||time constraints
+diversity|+noun|variety||cultural diversity
+allege|+verb|claim||
+allege|~|allegation, allegedly
+dominant|+adj|main, leading|minor|
+inequality|+noun|unfairness|equality|social inequality
+norm|+noun|standard||social norms
+sin|+noun|wrongdoing||
+collective|+adj|shared, joint|individual|collective effort
+interface|+noun|||user interface
+hierarchy|+noun|ranking||
+autonomy|+noun|independence|dependence|
+ethical|+adj|moral|unethical|ethical issues
+colony|~|colonial
+transaction|+noun|deal||
+indigenous|+adj|native|foreign|indigenous people
+unity|+noun|harmony|division|national unity
+unity|~|unite
+pragmatic|+adj|practical|idealistic|
+ethics|+noun|morals||
+dominance|+noun|control||
+allocation|+noun|distribution||
+allocation|~|allocate
+subjective|+adj|personal|objective|
+monetary|+adj|financial||monetary policy
+tolerance|+noun|acceptance|intolerance|
+tolerance|~|tolerate, tolerant
+nationalism|+noun|patriotism||
+peasant|+noun|farmer||
+justification|+noun|reason||
+realism|+noun||idealism|
+domination|+noun|control||
+antiquity|+noun|ancient times||
+credibility|+noun|trust, believability||lose credibility
+structural|+adj|||structural damage
+structural|~|structure
+linear|+adj|straight|nonlinear|
+velocity|+noun|speed||
+finite|+adj|limited|infinite|
+theorem|+noun|||prove a theorem
+algorithm|+noun|||search algorithm
+intensity|+noun|strength||
+intensity|~|intense
+duration|+noun|length, period||for the duration of
+optimal|+adj|best, ideal||
+spectrum|+noun|range||wide spectrum
+differential|+noun|difference||price differential
+magnetic|+adj|||magnetic field
+magnetic|~|magnet
+configuration|+noun|arrangement||
+trajectory|+noun|path||
+minimal|+adj|smallest|maximal|
+horizontal|+adj|flat, level|vertical|
+integral|+adj|essential||an integral part of
+computation|+noun|calculation||
+fraction|+noun|part||a fraction of
+nonlinear|+adj||linear|
+compact|+adj|small||compact car
+convergence|+noun||divergence|
+vertical|+adj|upright|horizontal|
+aggregate|+noun|total, whole||
+gradient|+noun|slope||steep gradient
+infinite|+adj|endless|finite|
+magnitude|+noun|size, scale||
+array|+noun|range||a wide array of
+emission|+noun|||carbon emissions
+emission|~|emit
+rotation|+noun|turn||
+periodic|+adj|regular||periodic table
+partition|+noun|divider||
+discrete|+adj|separate|continuous|
+lateral|+adj|sideways||
+converge|+verb|meet|diverge|
+diffusion|+noun|spread||
+diffusion|~|diffuse
+null|+adj|void|valid|null and void
+equivalence|+noun|equality||
+radius|+noun|||within a radius of
+static|+adj|still|dynamic|
+peripheral|+adj|minor|central|
+circulation|+noun|||blood circulation
+maximize|+verb|increase|minimize|
+thermal|+adj|||thermal energy
+flux|+noun|change||in a state of flux
+binary|+adj|||binary code
+contour|+noun|outline, shape||
+acceleration|+noun||deceleration|
+acceleration|~|accelerate
+fossil|+noun|||fossil fuels
+vegetation|+noun|plants||
+elevation|+noun|height, altitude||
+synthetic|+adj|artificial|natural|synthetic fibre
+elastic|+adj|stretchy|rigid|elastic band
+crude|+adj|rough|refined|crude oil
+acidic|+adj||alkaline|
+cite|+verb|quote, mention||
+comprise|+verb|consist of, include||
+pathway|+noun|path, route||
+coordinate|+verb|organize||
+orientation|+noun|direction||
+occurrence|+noun|event||common occurrence
+locus|+noun|centre||
+activate|+verb|start, switch on|deactivate|
+adaptation|+noun|adjustment||
+dependence|+noun|reliance|independence|
+substitution|+noun|replacement||
+detection|+noun|discovery||early detection
+inclusion|+noun||exclusion|
+initiate|+verb|start, begin|end|
+loop|+noun|circle||
+fusion|+noun|combination||
+constrain|+verb|limit, force||
+differentiate|+verb|distinguish||
+render|+verb|make||
+differentiation|+noun|distinction||
+selective|+adj|choosy||
+depict|+verb|show, portray||
+accumulation|+noun|build-up||
+orient|+verb|direct||
+elaborate|+adj|detailed, complex|simple|
+insert|+verb|put in|remove|
+complication|+noun|difficulty||
+manipulation|+noun|control||
+elevate|+verb|raise|lower|
+undermine|+verb|weaken|strengthen|
+conserve|+verb|save, preserve|waste|conserve energy
+rotate|+verb|turn, spin||
+circulate|+verb|flow||
+portray|+verb|depict, show||
+degrade|+verb|humiliate||
+portrayal|+noun|depiction||
+swap|+verb|exchange||swap places
+whilst|+conj|while||
+voluntary|+adj|willing|compulsory|voluntary work
+par|+noun|standard||on a par with; up to par
+behavioral|+adj|||behavioral problems
+sensitivity|+noun||insensitivity|
+explicit|+adj|clear|implicit|
+onset|+noun|beginning, start||
+namely|+adv|specifically||
+explicitly|+adv|clearly||
+instability|+noun||stability|
+thereby|+adv|thus||
+defect|+noun|fault, flaw||birth defect
+entity|+noun|thing||
+continuity|+noun||discontinuity|
+conditional|+adj|dependent|unconditional|
+marginal|+adj|small, minor|major|
+implicit|+adj|implied|explicit|
+adjacent|+adj|next to, neighbouring||
+unstable|+adj|shaky|stable|
+purely|+adv|only, simply||
+problematic|+adj|difficult||
+spontaneous|+adj|unplanned|planned|
+nominal|+adj|token||
+plausible|+adj|believable|implausible|
+carrier|+noun|airline||
+profound|+adj|deep|shallow|
+obscure|+adj|unclear|clear|
+phenomenal|+adj|remarkable||
+enormously|+adv|hugely||

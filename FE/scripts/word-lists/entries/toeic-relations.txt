@@ -1,0 +1,827 @@
+# VOCAB-017: synonyms, antonyms, collocations and word family for the TOEIC entries, written for this project (awaiting review).
+# word|+pos|synonyms (comma)|antonyms (comma)|collocations (semicolon)    one line per part of speech that has any
+# word|~|word family (comma)
+underline|+verb|||underline a word
+underline|~|line
+internet|+noun|web||on the internet; internet access
+receptionist|+noun|||hotel receptionist
+receptionist|~|reception, receive
+folder|+noun|file||file folder
+calendar|+noun|||desk calendar; calendar year
+drawer|+noun|||desk drawer
+download|+verb||upload|download a file
+kit|+noun|set||first aid kit; tool kit
+fax|+verb|||fax a document
+enclose|+verb|attach, include||please find enclosed
+enclose|~|enclosure
+reception|+noun|front desk||at reception; reception desk
+photocopy|+noun|copy||make a photocopy
+bulletin|+noun|report||news bulletin
+logo|+noun|symbol||company logo
+password|+noun|||enter your password; change your password
+ink|+noun|||printer ink
+questionnaire|+noun|survey||complete a questionnaire
+signature|+noun|||sign a signature; electronic signature
+signature|~|sign
+urgent|+adj|pressing|non-urgent|urgent matter; urgent request
+urgent|~|urgency, urgently
+delete|+verb|erase, remove|add|delete a file
+graph|+noun|chart||bar graph
+behalf|+noun|||on behalf of
+usage|+noun|use||
+postcard|+noun|||send a postcard
+revision|+noun|change, amendment||make revisions
+revision|~|revise
+graphic|+adj|visual||graphic designer; graphic design
+clip|+verb|cut||clip a coupon
+documentary|+noun|||watch a documentary
+brochure|+noun|leaflet, booklet||travel brochure
+lobby|+noun|hall, foyer||hotel lobby
+manual|+noun|handbook, guide||user manual; instruction manual
+cabinet|+noun|cupboard||filing cabinet
+laptop|+noun|notebook||
+certificate|+noun|||gift certificate
+tag|+noun|label||price tag; name tag
+paperwork|+noun|documents||do the paperwork
+booklet|+noun|brochure||
+packet|+noun|pack||
+microphone|+noun|mic||
+desktop|+noun|||desktop computer
+hardware|+noun||software|computer hardware
+badge|+noun|name tag||name badge; security badge
+statistics|+noun|figures, data||sales statistics
+duplicate|+verb|copy||
+invoice|+noun|bill||send an invoice; pay an invoice
+specification|+noun|||technical specifications
+memo|+noun|note||send a memo
+copier|+noun|photocopier||
+recipient|+noun|receiver|sender|
+respondent|+noun|||survey respondents
+newsletter|+noun|bulletin||company newsletter; monthly newsletter
+cartridge|+noun|||ink cartridge
+stationery|+noun|||office stationery
+courier|+noun|delivery service||by courier
+memorandum|+noun|memo||
+photocopier|+noun|copier||
+suite|+noun|||hotel suite; office suite
+lounge|+noun|||airport lounge; staff lounge
+omit|+verb|leave out|include|
+omit|~|omission
+directory|+noun|list||phone directory
+flyer|+noun|leaflet||hand out flyers
+confidential|+adj|secret, private|public|confidential information
+confidential|~|confidentiality
+overview|+noun|summary||
+sender|+noun||recipient|
+wireless|+adj|||wireless internet; wireless network
+login|+noun|||login details
+proofread|+verb|check||
+layout|+noun|design||office layout
+postage|+noun|||postage paid
+waiter|+noun|server||
+waitress|+noun|server||
+clerk|+noun|||sales clerk; office clerk
+chef|+noun|cook||head chef
+cleaner|+noun|||office cleaner
+captain|+noun|pilot||
+painter|+noun|artist||
+instructor|+noun|teacher, trainer||
+advisor|+noun|adviser, consultant||financial advisor
+shopper|+noun|customer||
+productive|+adj|efficient|unproductive|productive meeting
+performer|+noun|entertainer||
+celebrity|+noun|star||
+landlord|+noun|owner|tenant|
+client|+noun|customer||client list; new client
+supervisor|+noun|manager, boss||
+applicant|+noun|candidate||job applicant
+supervise|+verb|oversee, manage||supervise staff
+supervise|~|supervisor, supervision
+administrative|+adj|||administrative assistant; administrative staff
+trainer|+noun|coach||
+trainee|+noun|apprentice||trainee manager
+patron|+noun|customer||
+delegate|+verb|assign||delegate tasks
+salesperson|+noun|sales representative||
+inspector|+noun|||safety inspector; tax inspector
+seller|+noun|vendor|buyer|
+retailer|+noun|shop, store|wholesaler|
+organizer|+noun|||event organizer
+pharmacist|+noun|chemist||
+programmer|+noun|developer||
+mentor|+noun|adviser||
+physician|+noun|doctor||
+contractor|+noun|builder||building contractor
+knowledgeable|+adj|well-informed|ignorant|knowledgeable about
+apprentice|+noun|trainee||
+technician|+noun|||lab technician
+attendant|+noun|||flight attendant
+coworker|+noun|colleague||
+attendee|+noun|participant||
+tenant|+noun|renter|landlord|
+commuter|+noun|||commuter train
+developer|+noun|builder||property developer
+productivity|+noun|efficiency||improve productivity
+proficiency|+noun|skill|incompetence|language proficiency
+intern|+noun|trainee||
+expertise|+noun|skill, knowledge||
+taker|+noun||giver|
+internship|+noun|placement||summer internship
+administrator|+noun|manager||system administrator
+broker|+noun|agent||insurance broker
+seeker|+noun|||job seeker
+vendor|+noun|seller, supplier|buyer|street vendor
+coordinator|+noun|organizer||project coordinator
+inexperience|+noun||experience|
+reviewer|+noun|critic||
+purchaser|+noun|buyer|seller|
+realtor|+noun|estate agent||
+spokesperson|+noun|representative||company spokesperson
+managerial|+adj|||managerial skills
+stockholder|+noun|shareholder||
+workforce|+noun|staff, employees||
+occupation|+noun|job, profession||
+bonus|+noun|reward||annual bonus
+annoy|+verb|bother, irritate|please|
+annoy|~|annoyed, annoying, annoyance
+quit|+verb|leave, resign||quit a job
+unhappy|+adj|sad|happy|
+anniversary|+noun|||wedding anniversary
+semester|+noun|term||
+polite|+adj|courteous|rude, impolite|
+dislike|+verb||like|
+deadline|+noun|||meet a deadline; tight deadline
+assignment|+noun|task||
+confirmation|+noun|||booking confirmation
+vacancy|+noun|opening||job vacancy; no vacancies
+generous|+adj|kind|mean|generous offer
+loyal|+adj|faithful|disloyal|loyal customer
+accustom|+verb|||accustomed to
+appreciation|+noun|gratitude||in appreciation of
+scholarship|+noun|grant||
+patience|+noun||impatience|
+congratulate|+verb|||congratulate on
+congratulate|~|congratulations
+enthusiastic|+adj|eager, keen|unenthusiastic|
+absent|+adj|away|present|absent from
+eager|+adj|keen|reluctant|eager to
+institute|+noun|institution||research institute
+seminar|+noun|workshop||
+comprehension|+noun|understanding||
+eligible|+adj|qualified|ineligible|eligible for
+overtime|+adv|||work overtime
+prohibit|+verb|forbid, ban|allow|strictly prohibited
+authorize|+verb|approve, permit|forbid|
+authorize|~|authorization
+completion|+noun|end||on completion
+optional|+adj|voluntary|compulsory|
+enroll|+verb|register, sign up||enroll in
+instruct|+verb|teach, direct||
+cooperate|+verb|work together||cooperate with
+resignation|+noun|||hand in your resignation
+optimistic|+adj|positive|pessimistic|
+unsure|+adj|uncertain|sure|
+comply|+verb|obey|break|comply with
+adhere|+verb|follow, obey|ignore|adhere to rules; adhere to a schedule
+résumé|+noun|CV||
+submission|+noun|||submission deadline
+submission|~|submit
+coordinate|+verb|organize||coordinate a project
+relocate|+verb|move||relocate to
+relocate|~|relocation
+verify|+verb|check, confirm||verify information
+verify|~|verification
+designate|+verb|appoint, name||designated area
+paycheck|+noun|salary, wages||
+frustrate|+verb|annoy||
+frustrate|~|frustrated, frustrating, frustration
+orientation|+noun|induction, training||orientation session; new employee orientation
+accomplishment|+noun|achievement||
+mandatory|+adj|compulsory, required|optional|mandatory training
+terminate|+verb|end, cancel|start|terminate a contract
+terminate|~|termination
+appraisal|+noun|evaluation, review||performance appraisal
+payroll|+noun|||on the payroll; payroll department
+nominate|+verb|propose||nominate for
+nominate|~|nomination, nominee
+rehearse|+verb|practise||
+rehearse|~|rehearsal
+turnover|+noun|revenue, sales||annual turnover
+vacation|+noun|holiday||on vacation; paid vacation
+subway|+noun|underground, metro||subway station
+bicycle|+noun|bike||
+airplane|+noun|plane, aircraft||
+picnic|+noun|||have a picnic
+jet|+noun|plane||jet lag
+downtown|+noun|city centre|suburbs|
+fare|+noun|price||bus fare; taxi fare
+traveler|+noun|tourist||business traveler
+elevator|+noun|lift||take the elevator
+suitcase|+noun|bag||pack a suitcase
+cruise|+noun|voyage||cruise ship
+aisle|+noun|passage||aisle seat
+highway|+noun|motorway||
+stadium|+noun|arena||
+hike|+verb|walk, trek||
+worldwide|+adv|globally||
+cab|+noun|taxi||take a cab
+lane|+noun|||bus lane
+brake|+verb|stop|accelerate|
+statue|+noun|sculpture||
+downstairs|+adv||upstairs|go downstairs
+upstairs|+adv||downstairs|go upstairs
+reservation|+noun|booking||make a reservation; hotel reservation
+reservation|~|reserve
+luggage|+noun|baggage||carry-on luggage
+destination|+noun|||travel destination
+depart|+verb|leave|arrive|depart from
+departure|+noun||arrival|departure time; departure gate
+passport|+noun|||passport control
+baggage|+noun|luggage||baggage claim
+overnight|+adv|||stay overnight
+terminal|+noun|station||
+sculpture|+noun|statue||
+cabin|+noun|hut||
+sidewalk|+noun|pavement||
+ferry|+noun|||take a ferry
+motorcycle|+noun|motorbike||
+visa|+noun|permit||apply for a visa
+fasten|+verb|attach, secure|unfasten|fasten your seat belt
+venue|+noun|location, place||conference venue
+commute|+verb|travel||commute to work
+dock|+noun|pier, quay||
+excursion|+noun|trip, outing||
+pedestrian|+noun|walker|driver|pedestrian crossing
+suburb|+noun|outskirts|city centre|
+parade|+noun|procession||
+itinerary|+noun|schedule, route||travel itinerary
+transit|+noun|transport||in transit; public transit
+briefcase|+noun|bag||
+shuttle|+noun|||shuttle bus; airport shuttle
+accommodate|+verb|hold, house||
+accommodate|~|accommodation
+automobile|+noun|car||automobile industry
+sightsee|+verb|tour||
+auto|+noun|car||auto industry
+cargo|+noun|freight, goods||cargo ship
+escort|+verb|accompany, guide||
+airfare|+noun|ticket price||
+auditorium|+noun|hall||
+gasoline|+noun|petrol, fuel||
+cloth|+noun|fabric, material||
+sofa|+noun|couch||
+bookstore|+noun|bookshop||
+garbage|+noun|trash, rubbish||garbage bin
+receipt|+noun|||keep the receipt
+convenient|+adj|handy, suitable|inconvenient|convenient time
+mall|+noun|shopping centre||
+recycle|+verb|reuse||
+recycle|~|recycling
+sweater|+noun|jumper||
+convenience|+noun||inconvenience|at your convenience
+bargain|+noun|good deal||
+lamp|+noun|light||
+wallet|+noun|purse||
+refrigerator|+noun|fridge||
+inexpensive|+adj|cheap|expensive|
+basket|+noun|||shopping basket
+refund|+verb|repay, reimburse||
+goods|+noun|products, merchandise||
+warranty|+noun|guarantee||under warranty
+electrical|+adj|||electrical appliance
+renew|+verb|extend||renew a contract
+exclusive|+adj|||exclusive offer
+garment|+noun|clothing||
+trash|+noun|garbage, rubbish||
+furnish|+verb|||furnished apartment
+pharmacy|+noun|drugstore, chemist||
+apology|+noun|||make an apology
+purse|+noun|handbag||
+rearrange|+verb|reorganize||
+accessory|+noun|extra||
+rental|+noun|hire||car rental
+lease|+verb|rent||
+postpone|+verb|delay, put off|bring forward|postpone a meeting
+merchandise|+noun|goods||
+upgrade|+verb|improve|downgrade|
+donation|+noun|gift, contribution||make a donation
+donate|+verb|give||
+inquire|+verb|ask||inquire about
+affordable|+adj|cheap, reasonable|expensive|
+disposal|+noun|removal||waste disposal
+outlet|+noun|||factory outlet
+deduction|+noun|||tax deduction
+economical|+adj|cheap, efficient|wasteful|
+laundry|+noun|washing||do the laundry
+assemble|+verb|gather|disperse|
+costly|+adj|expensive|cheap|costly mistake
+equip|+verb|supply, provide||equip with
+equip|~|equipment
+faulty|+adj|defective|working|
+unlimited|+adj|limitless|limited|unlimited access
+alert|+adj|watchful||
+assembly|+noun|meeting||
+costume|+noun|outfit||
+appliance|+noun|device||kitchen appliance
+expire|+verb|run out||
+expire|~|expiration, expiry
+complimentary|+adj|free||complimentary breakfast
+durable|+adj|long-lasting, strong|fragile|
+malfunction|+noun|fault, breakdown||
+notify|+verb|inform, tell||notify in advance
+notify|~|notification
+subscription|+noun|||annual subscription
+inventory|+noun|stock||take inventory
+coupon|+noun|voucher||discount coupon
+reschedule|+verb|||reschedule a meeting
+renovation|+noun|repair||
+inconvenience|+noun|trouble||sorry for the inconvenience
+closet|+noun|cupboard, wardrobe||
+renovate|+verb|restore, repair||
+cart|+noun|trolley||shopping cart
+subscribe|+verb|sign up|unsubscribe|subscribe to
+grocery|+noun|||grocery store
+defect|+noun|fault, flaw||
+defective|+adj|faulty|perfect|
+renewal|+noun|||contract renewal
+voucher|+noun|coupon||gift voucher
+overdue|+adj|late|early|overdue payment
+pant|+verb|gasp||
+reimburse|+verb|refund, repay||reimburse expenses
+cancellation|+noun|||cancellation fee
+vacuum|+noun|||vacuum cleaner
+reopen|+verb||close|
+remodel|+verb|renovate||
+deduct|+verb|subtract|add|deduct from
+expiration|+noun|expiry||expiration date
+café|+noun|coffee shop||
+hungry|+adj||full|
+delicious|+adj|tasty|disgusting|
+juice|+noun|||orange juice
+noon|+noun|midday|midnight|at noon
+cafeteria|+noun|canteen||
+midnight|+noun||noon|at midnight
+jam|+verb|squeeze, stuff||
+flavor|+noun|taste||
+dine|+verb|eat||dine out
+banquet|+noun|feast, dinner||
+beverage|+noun|drink||hot beverages; food and beverage
+refreshment|+noun|snack||light refreshments
+cater|+verb|supply food||cater for; cater a party
+cater|~|caterer, catering
+buffet|+noun|||buffet lunch
+luncheon|+noun|lunch||business luncheon
+culinary|+adj|cooking||culinary skills
+automatic|+adj||manual|automatic payment
+automatic|~|automatically, automate
+harmful|+adj|damaging|harmless|harmful effects
+unnecessary|+adj|needless|necessary|
+outstanding|+adj|unpaid|paid|outstanding balance; outstanding invoice
+lately|+adv|recently||
+thorough|+adj|careful, complete|careless|thorough check
+annually|+adv|yearly||
+protective|+adj|||protective clothing
+casual|+adj|informal|formal|business casual
+definite|+adj|certain, fixed|indefinite|
+shortage|+noun|lack|surplus|staff shortage
+residential|+adj||commercial|residential area
+irregular|+adj||regular|irregular hours
+remainder|+noun|rest||
+steadily|+adv|gradually||increase steadily
+unexpected|+adj|surprising|expected|unexpected costs
+informative|+adj|useful||
+merger|+noun|||merger and acquisition
+innovative|+adj|creative, new||innovative products
+audit|+noun|inspection, review||annual audit
+seldom|+adv|rarely|often|
+utility|+noun|usefulness||
+popularity|+noun|||gain popularity
+promptly|+adv|quickly, immediately||reply promptly
+profitable|+adj|||highly profitable
+profitable|~|profit
+thoroughly|+adv|completely||
+incur|+verb|||incur costs; incur charges
+hourly|+adj|||hourly rate; hourly wage
+temporarily|+adv||permanently|temporarily closed
+withdrawal|+noun||deposit|cash withdrawal
+lengthy|+adj|long|short|lengthy process
+merge|+verb|combine|split|merge with
+unfamiliar|+adj|new, strange|familiar|
+considerably|+adv|significantly||
+vacant|+adj|empty|occupied|vacant position
+bankrupt|+adj|broke||go bankrupt
+satisfactory|+adj|acceptable|unsatisfactory|
+seasonal|+adj|||seasonal work; seasonal sale
+elegant|+adj|stylish|clumsy|
+excessive|+adj|too much|moderate|
+spacious|+adj|roomy|cramped|
+prospective|+adj|potential||prospective client; prospective employee
+beforehand|+adv|in advance|afterwards|
+tactic|+noun|strategy, method||sales tactic
+shipment|+noun|delivery||
+mini|+adj|small||
+unreal|+adj||real|
+warehouse|+noun|storehouse||
+transaction|+noun|deal||online transaction
+incomplete|+adj|unfinished|complete|
+occupancy|+noun|||occupancy rate
+illogical|+adj||logical|
+efficiently|+adv||inefficiently|
+finalize|+verb|complete||finalize details
+yearly|+adj|annual||
+dividend|+noun|||pay a dividend
+exemption|+noun|||tax exemption
+promotional|+adj|||promotional materials
+quarterly|+adj|||quarterly report
+meantime|+noun|||in the meantime
+portfolio|+noun|||investment portfolio
+takeover|+noun|acquisition||
+inappropriate|+adj|unsuitable|appropriate|
+premium|+noun|||insurance premium
+unspecified|+adj||specified|
+recreational|+adj|||recreational activities
+applicable|+adj|relevant||applicable to
+downturn|+noun|decline|upturn|economic downturn
+generic|+adj||brand-name|generic drug
+soccer|+noun|football||
+hobby|+noun|pastime||
+headache|+noun|||have a headache
+surf|+verb|browse||surf the web
+cinema|+noun|movie theater||
+drum|+noun|||play the drums
+leisure|+noun|free time|work|leisure time; leisure activities
+pill|+noun|tablet||take a pill
+asleep|+adj||awake|fall asleep
+sleepy|+adj|tired, drowsy|awake|
+reunion|+noun|||family reunion
+fitness|+noun|health||fitness center
+gym|+noun|||go to the gym
+flu|+noun|influenza||catch the flu
+prescription|+noun|||prescription drug
+jog|+verb|run||
+nap|+noun|rest||take a nap
+referee|+noun|umpire||
+firework|+noun|||fireworks display
+enjoyable|+adj|pleasant, fun|unpleasant|
+antique|+noun|||antique shop
+dive|+verb|jump||
+orchestra|+noun|band||
+teen|+adj|teenage||
+pottery|+noun|ceramics||
+farewell|+noun|goodbye|greeting|farewell party
+artistic|+adj|creative||
+spectator|+noun|viewer||
+nutrition|+noun|diet||
+medication|+noun|medicine, drug||take medication
+dental|+adj|||dental care
+amuse|+verb|entertain|bore|
+amuse|~|amusing, amusement
+recreation|+noun|leisure||
+relieve|+verb|ease|worsen|relieve pain; relieve stress
+relieve|~|relief
+dose|+noun|amount||
+hygiene|+noun|cleanliness||personal hygiene
+prescribe|~|prescription
+audition|+noun|tryout||
+getaway|+noun|break, holiday||weekend getaway
+rehearsal|+noun|practice||dress rehearsal
+relaxation|+noun|rest||
+thrill|+noun|excitement||
+genre|+noun|type, kind||
+amateur|+adj||professional|
+fatigue|+noun|tiredness||
+pharmaceutical|+adj|||pharmaceutical company
+diagnose|+verb|identify||
+spouse|+noun|husband, wife, partner||
+healthcare|+noun|||healthcare provider
+checkup|+noun|examination||annual checkup
+hiker|+noun|walker||
+diagnostic|+adj|||diagnostic test
+allergy|+noun|||food allergy
+bacteria|+noun|germs||
+wellness|+noun|health||wellness program
+contestant|+noun|competitor||
+healthful|+adj|healthy|unhealthy|
+chronic|+adj|long-term|acute|
+sunny|+adj|bright|cloudy|
+cloudy|+adj|overcast|sunny|
+rainy|+adj|wet|dry|rainy season
+sunshine|+noun|sunlight||
+indoor|+adj||outdoor|indoor pool
+weekday|+noun||weekend|
+bench|+noun|seat||
+timetable|+noun|schedule||train timetable
+campus|+noun|||on campus
+seaside|+noun|coast||
+ray|+noun|beam||
+thunderstorm|+noun|storm||
+fog|+noun|mist||
+someday|+adv|one day||
+countryside|+noun||city|
+scenery|+noun|landscape, view||
+bulb|+noun|||light bulb
+outdoor|+adj||indoor|outdoor activities
+basement|+noun|cellar||
+mild|+adj|gentle|severe|
+aboard|+adv|on board||all aboard
+pole|+noun|post||
+lighter|+adj||heavier|
+tropical|+adj|||tropical climate; tropical fruit
+icy|+adj|frozen||icy roads
+underground|+adj||overground|underground parking
+chilly|+adj|cold|warm|
+steer|+verb|guide, drive||steer the conversation
+tow|+verb|pull||tow away
+freight|+noun|cargo, goods||freight charges
+renter|+noun|tenant|owner|
+restroom|+noun|toilet||
+anew|+adv|again||start anew
+homeowner|+noun||tenant|
+storeroom|+noun|storage room||
+fry|+verb|||deep fry
+spill|+verb|||spill coffee
+tidy|+verb|clean up||tidy up
+junk|+noun|trash, rubbish||junk mail; junk food
+tasty|+adj|delicious|tasteless|
+handy|+adj|useful|useless|come in handy
+merchant|+noun|trader||
+compatible|+adj||incompatible|compatible with
+portable|+adj|||portable charger
+outfit|+noun|clothes||
+payable|+adj|due||payable to; accounts payable
+refundable|+adj||non-refundable|refundable deposit
+deluxe|+adj|luxury|basic|deluxe room
+attire|+noun|clothing||business attire
+lightweight|+adj|light|heavy|
+overpay|+verb||underpay|
+rebate|+noun|refund||
+amenity|+noun|facility||hotel amenities
+publish|+verb|issue||publish a report
+rumor|+noun|gossip||spread a rumor
+creativity|+noun|imagination||
+silently|+adv|quietly|loudly|
+energetic|+adj|lively, active|tired|
+beginner|+noun|novice|expert|
+brainstorm|+verb|||brainstorm ideas
+loudly|+adv||quietly|
+impatient|+adj|restless|patient|
+inspiration|+noun|motivation||source of inspiration
+irritate|+verb|annoy|soothe|
+ambitious|+adj|determined|unambitious|ambitious plan
+disagreement|+noun|argument|agreement|
+disappointment|+noun|frustration|satisfaction|
+careless|+adj|negligent|careful|careless mistake
+contrary|+adj|opposite||contrary to
+cautious|+adj|careful|reckless|
+convey|+verb|communicate||convey a message
+enthusiasm|+noun|eagerness|indifference|
+memorize|+verb|learn by heart|forget|
+loyalty|+noun|faithfulness|disloyalty|customer loyalty
+fluent|+adj||hesitant|fluent in
+honestly|+adv|truly|dishonestly|
+compliment|+noun|praise|insult|pay a compliment
+desperate|+adj|||desperate for
+willingness|+noun|readiness|reluctance|
+contradict|+verb|deny|confirm|
+skim|+verb|scan||skim through
+punctual|+adj|on time|late|
+reminder|+noun|||send a reminder
+courtesy|+noun|politeness|rudeness|
+publicity|+noun|promotion||
+browse|+verb|look through||browse the internet
+contradiction|+noun|inconsistency||
+dependable|+adj|reliable|unreliable|
+enthusiastically|+adv|eagerly||
+clap|+verb|applaud||clap your hands
+lecturer|+noun|professor||
+publicize|+verb|advertise, promote|hide|
+reluctant|+adj|unwilling|willing|reluctant to
+interpreter|+noun|translator||
+query|+noun|question|answer|
+hesitation|+noun|doubt||without hesitation
+reassure|+verb|comfort|worry|
+apprehensive|+adj|worried, nervous|confident|
+preview|+noun|||sneak preview
+documentation|+noun|paperwork||
+patent|+noun|||apply for a patent
+introductory|+adj|opening||introductory course
+dissatisfy|+verb|disappoint|satisfy|
+paraphrase|+verb|reword||
+hesitant|+adj|unsure|confident|
+morale|+noun|spirit||boost morale; low morale
+wisely|+adv|sensibly|foolishly|
+blueprint|+noun|plan||
+handbook|+noun|manual, guide||employee handbook
+disgust|+noun|dislike|delight|in disgust
+enrollment|+noun|registration||
+hardworking|+adj|diligent|lazy|
+trademark|+noun|brand||registered trademark
+considerate|+adj|thoughtful|inconsiderate|
+factual|+adj|true|fictional|
+intently|+adv|carefully||listen intently
+forbid|+verb|ban, prohibit|allow|
+mislead|+verb|deceive||
+repeatedly|+adv|again and again||
+hazard|+noun|danger, risk||fire hazard; health hazard
+theft|+noun|stealing||identity theft
+excellence|+noun|quality||
+devastate|+verb|destroy||
+disable|+verb||enable|
+advancement|+noun|progress||career advancement
+certify|+verb|confirm||
+consent|+noun|permission|refusal|give consent; without consent
+detach|+verb|separate, remove|attach|
+entrepreneur|+noun|businessperson||
+overlook|+verb|miss, ignore|notice|
+unavailable|+adj||available|
+compile|+verb|collect||compile a list
+hazardous|+adj|dangerous|safe|hazardous waste
+nationwide|+adj|national|local|
+disconnect|+verb||connect|
+disrupt|+verb|interrupt||
+unload|+verb||load|
+commerce|+noun|trade||
+downsize|+verb|cut back|expand|
+inflate|+verb||deflate|
+modification|+noun|change||
+refresh|+verb|revive||
+fiscal|+adj|financial||fiscal year
+prestigious|+adj|respected||prestigious award
+sue|+verb|||sue for
+bankruptcy|+noun|||declare bankruptcy
+evacuate|+verb|||evacuate the building
+needy|+adj|poor|wealthy|
+penalize|+verb|punish|reward|
+suspicious|+adj|||suspicious of
+demolish|+verb|destroy, knock down|build|
+reconsider|+verb|rethink||
+broaden|+verb|widen|narrow|broaden your mind
+recession|+noun|downturn|boom|
+unauthorized|+adj||authorized|unauthorized access
+violate|+verb|break|obey|violate the law
+misplace|+verb|lose||
+plausible|+adj|believable|implausible|
+oversee|+verb|supervise||
+collaboration|+noun|cooperation||in collaboration with
+drawback|+noun|disadvantage|advantage|
+compliance|+noun|obedience||in compliance with
+expedite|+verb|speed up|delay|
+discard|+verb|throw away|keep|
+unplug|+verb||plug in|
+economize|+verb|save|waste|
+fluctuate|+verb|vary||
+subsidize|+verb|fund||
+disruption|+noun|interruption||
+ongoing|+adj|continuing||
+periodically|+adv|regularly||
+recruitment|+noun|hiring||recruitment process
+attorney|+noun|lawyer||
+authorization|+noun|permission||
+violation|+noun|breach||
+allocate|+verb|assign||allocate funds
+customize|+verb|personalize||
+discontinue|+verb|stop|continue|
+shorten|+verb||lengthen|
+founder|+noun|||co-founder
+streamline|+verb|simplify||
+congestion|+noun|||traffic congestion
+charitable|+adj|||charitable organization
+dispose|+verb|||dispose of
+freelance|+adj|self-employed||
+recur|+verb|happen again||
+vacate|+verb|leave|occupy|
+waive|+verb|||waive a fee
+consecutive|+adj|successive||
+discrepancy|+noun|difference||
+dispatch|+verb|send||
+layoff|+noun|dismissal||
+relocation|+noun|move||
+unpaid|+adj||paid|unpaid leave
+operational|+adj|working||
+outage|+noun|||power outage
+validate|+verb|confirm||
+erase|+verb|delete||
+deteriorate|+verb|worsen|improve|
+logical|+adj|reasonable|illogical|
+correctly|+adv|accurately|incorrectly|
+clue|+noun|hint||
+impact|+noun|effect||have an impact on
+prediction|+noun|forecast||
+colorful|+adj|bright|dull|
+smoothly|+adv|easily||go smoothly
+noisy|+adj|loud|quiet|
+junior|+adj||senior|junior staff
+uncomfortable|+adj||comfortable|
+fortunately|+adv|luckily|unfortunately|
+unpleasant|+adj|nasty|pleasant|
+pollute|+verb|contaminate|clean|
+obtain|+verb|get, acquire||obtain permission
+shortly|+adv|soon||
+inspection|+noun|examination||safety inspection
+aspect|+noun|feature, part||
+alike|+adj|similar|different|
+commonly|+adv|usually|rarely|
+distribution|+noun|delivery||
+accurately|+adv|correctly|inaccurately|
+minimize|+verb|reduce|maximize|minimize the risk
+realistic|+adj|practical|unrealistic|realistic goals
+accessible|+adj|reachable|inaccessible|
+afterward|+adv|later|before|
+classify|+verb|categorize||
+superior|+noun|boss, manager|subordinate|
+safely|+adv||dangerously|arrive safely
+simplify|+verb||complicate|
+acceptance|+noun||rejection|
+consumption|+noun|use||fuel consumption
+favorable|+adj|positive|unfavorable|
+absorb|+verb|soak up||
+guidance|+noun|advice||
+timely|+adj|prompt|late|in a timely manner
+strategic|+adj|||strategic plan
+tempt|+verb|attract||
+attain|+verb|achieve, reach||
+delicate|+adj|fragile|strong|
+evident|+adj|obvious, clear||
+meaningful|+adj|significant|meaningless|
+dull|+adj|boring|exciting|
+evenly|+adv|equally|unevenly|
+formally|+adv|officially|informally|
+tremendous|+adj|huge, enormous|tiny|
+worthwhile|+adj|valuable|worthless|
+partial|+adj||complete|
+prominent|+adj|famous, important||
+terrific|+adj|great, excellent|awful|
+accuracy|+noun|precision|inaccuracy|
+permanently|+adv|forever|temporarily|
+unemployed|+adj|jobless|employed|
+resemble|+verb|look like||
+infer|+verb|deduce||
+precede|+verb|come before|follow|
+replacement|+noun|substitute||
+valid|+adj||invalid|valid passport
+feedback|+noun|response||give feedback
+inspect|+verb|examine||
+stack|+noun|pile||
+reinforce|+verb|strengthen|weaken|
+distract|+verb||focus|
+strictly|+adv|||strictly forbidden
+informal|+adj|casual|formal|
+necessity|+noun|need|luxury|
+closure|+noun||opening|
+verbal|+adj|spoken|written|verbal agreement
+accumulate|+verb|collect, gather||
+compensate|+verb|||compensate for
+facilitate|+verb|help, ease||
+separately|+adv||together|
+exceptional|+adj|outstanding|ordinary|
+preliminary|+adj|initial|final|
+clarify|+verb|explain||
+insufficient|+adj|inadequate|sufficient|
+conveniently|+adv|||conveniently located
+influential|+adj|powerful||
+urgently|+adv|||urgently needed
+ample|+adj|plenty of|insufficient|
+fabric|+noun|cloth, material||
+likewise|+adv|similarly||
+approximate|+adj|rough|exact|
+await|+verb|wait for||
+dynamic|+adj|energetic|static|
+flexibility|+noun||rigidity|
+transmit|+verb|send|receive|
+additionally|+adv|also, furthermore||
+desirable|+adj|attractive|undesirable|
+exclusively|+adv|only||
+neat|+adj|tidy|messy|
+resume|+verb|continue, restart||
+superb|+adj|excellent|poor|
+assurance|+noun|guarantee||
+flaw|+noun|defect, fault||
+interfere|+verb|||interfere with
+probable|+adj|likely|improbable|
+retrieve|+verb|get back||retrieve data
+beneficial|+adj|helpful|harmful|beneficial to
+unreliable|+adj||reliable|
+duration|+noun|length||for the duration of
+consultation|+noun|meeting||
+substantially|+adv|considerably||
+bulk|+noun|||in bulk
+integral|+adj|essential||integral part
+elevate|+verb|raise, lift|lower|
+compact|+adj|small|bulky|
+upcoming|+adj|forthcoming||upcoming event
+outdated|+adj|old-fashioned|modern|
+adjacent|+adj|next to||adjacent to
+auction|+noun|||at auction
+maximize|+verb||minimize|maximize profits
+authentic|+adj|genuine, real|fake|
+indicator|+noun|sign||key indicator
+invaluable|+adj|priceless|worthless|
+insert|+verb|put in|remove|
+reliability|+noun|dependability||
+activate|+verb|turn on|deactivate|
+poorly|+adv|badly|well|
+advisable|+adj|wise, sensible||
+irrelevant|+adj||relevant|irrelevant to
+homemade|+adj||store-bought|
+incoming|+adj||outgoing|incoming calls
+inefficient|+adj||efficient|

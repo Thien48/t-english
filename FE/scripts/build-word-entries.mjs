@@ -4,7 +4,7 @@
 //         (synonyms, antonyms, collocations, word family), both written for this project and awaiting review.
 // Output: src/features/word-sets/data/entries/<level>.json, loaded only when a row is expanded.
 // Usage: node scripts/build-word-entries.mjs <level> [--check] [--apply-fixes]
-//   --apply-fixes  writes a main line's Vietnamese meaning and definition back to topics/<level>.txt and source/ngsl.csv (or nawl.csv, tsl.csv)
+//   --apply-fixes  writes a main line's Vietnamese meaning and definition back to topics/<level>.txt and source/ngsl.csv or nawl.csv (tsl.csv for toeic)
 //                  (a row whose meaning and definition were different parts of speech) and logs them in entries/pos-fixes.txt.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -92,8 +92,9 @@ for (const [word, item] of parsed) {
 if (applyFixes && fixes.length && !errors.length) {
   const topicFile = path.join(lists, 'topics', `${level}.txt`);
   let topics = readText(topicFile);
-  // A row's definition comes from the first word list that has the word: NGSL, then NAWL, then TSL.
-  const csvFiles = ['ngsl.csv', 'nawl.csv', 'tsl.csv'].map(name => path.join(lists, 'source', name));
+  // A row's definition comes from the list its level is built from: TOEIC rows from TSL, the other levels from the first
+  // of NGSL and NAWL that has the word. Writing a TOEIC fix to NGSL or NAWL would change the A1–C2 rows of that word.
+  const csvFiles = (level === 'toeic' ? ['tsl.csv'] : ['ngsl.csv', 'nawl.csv']).map(name => path.join(lists, 'source', name));
   const csvs = csvFiles.map(readText);
   for (const fix of fixes) {
     if (fix.field === 'vi') {
@@ -103,7 +104,7 @@ if (applyFixes && fixes.length && !errors.length) {
     } else {
       const re = new RegExp(`^(${fix.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')},\\d+,).*$`, 'm');
       const at = csvs.findIndex(text => re.test(text));
-      if (at < 0) { errors.push(`fix: "${fix.word}" not found in ngsl.csv, nawl.csv or tsl.csv`); continue; }
+      if (at < 0) { errors.push(`fix: "${fix.word}" not found in ${level === 'toeic' ? 'tsl.csv' : 'ngsl.csv or nawl.csv'}`); continue; }
       const cell = /[",]/.test(fix.to) ? `"${fix.to.replace(/"/g, '""')}"` : fix.to;
       csvs[at] = csvs[at].replace(re, (_, head) => head + cell);
     }
