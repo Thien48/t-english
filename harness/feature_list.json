@@ -10048,7 +10048,7 @@
       "name": "Japanese grammar search with JLPT level and type filters",
       "description": "User-requested 2026-11-23. Mode: STANDARD. Search every Minna grammar pattern from the Japanese grammar page, filtered by JLPT level (N5/N4/N3) and grammar type (the grammar sections). Levels come from the Minna lesson number (1-25 N5, 26-50 N4; a common convention, not an official JLPT list); N4/N3 show an honest empty state until such content exists. English grammar joins when GRAMMAR-001 ships. No dependency on JPN-004 by the user's choice (2026-11-23): the search reads the same grammar data, so a JPN-004 content change flows into it.",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [],
       "acceptance_criteria": [
         {
@@ -10089,6 +10089,17 @@
       ],
       "verification_evidence": [
         {
+          "requirement_id": "JPN-006-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-12T08:31:10Z",
+          "revision": "3fd56ea89143c14999fcb40b7de2cbc3c103d4fe",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "JPN-006 as of the revision",
+          "procedure": "Reviewer: the project owner (the user): grammar-search screenshots docs/reviews/evidence/jpn-006/2026-11-23 (phone/tablet/desktop, light/dark, L text).",
+          "summary": "Approved by the user on 2026-12-12; approval was given as a whole. Issues found: none reported. Limit: the 2026-11-23 captures were taken on the Windows machine and are not on the Mac where this approval was recorded, so which copy the user looked at was not recorded. The grammar-search e2e was fixed on 2026-12-11 (3571acf: wait for the select to close) and passed in the full run (1350 passed)."
+        },
+        {
           "requirement_id": "JPN-006-V1",
           "outcome": "pass",
           "checked_at": "2026-11-23T14:59:10Z",
@@ -10101,7 +10112,7 @@
           "summary": "Lint and typecheck clean; units 454/454 incl. japanese-grammar-search 7/7 (level mapping, normalization incl. kana voicing kept, pattern/meaning/example/lesson search, level+type filters, paging, open group, EN copy). Browser: 200 passed / 0 failed / 40 skipped by design across the Japanese and course specs, incl. grammar search at 375/768/1440 in light and dark (axe clean, no overflow, 44px targets, keyboard radio, empty N3 state, clear and open-group focus) and 375 at L text. Visual QA of captures led to 5 results per page (was 10) and a larger results heading. Captures (local, docs/reviews is gitignored): docs/reviews/evidence/jpn-006/2026-11-23."
         }
       ],
-      "blocked_reason": "V1 passed; waiting for the user V2 review of docs/reviews/evidence/jpn-006/2026-11-23 (phone/tablet/desktop, light/dark, L text).",
+      "blocked_reason": null,
       "existing_implementation": [
         {
           "path": "FE/src/features/japanese/japanese-grammar.tsx",

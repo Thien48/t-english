@@ -1,7 +1,7 @@
 # Session handoff
 
 ## 2026-12-12 (latest)
-- VOCAB-011, COURSE-006, JPN-009 and JPN-010 completed after the user's V2. Full e2e 1350 passed on 2026-12-11 after the header fix.
+- VOCAB-011, COURSE-006, JPN-006, JPN-009 and JPN-010 completed after the user's V2. Full e2e 1350 passed on 2026-12-11 after the header fix.
 
 ## 2026-12-11 (latest)
 - COURSE-004 completed after the user's V2/V3. Remaining backlog items wait for user reviews or are deferred.
