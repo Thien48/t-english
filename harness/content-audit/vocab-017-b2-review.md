@@ -240,5 +240,5 @@ Record here: reviewer, items checked, issues found.
 
 ## Review record
 
-Not reviewed yet.
+Reviewed 2026-12-12 by the project owner (the user): B2 approved as a whole.
 
