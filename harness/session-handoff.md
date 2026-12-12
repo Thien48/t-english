@@ -1,5 +1,8 @@
 # Session handoff
 
+## 2026-12-12 (latest, B1 approved)
+- VOCAB-017: A2 and B1 approved (V1, V2); status pending. Next B2 (591) → C1 → C2 → TOEIC.
+
 ## 2026-12-12 (latest, VOCAB-017 B1)
 - VOCAB-017 pass 2 (B1) V1 passed; blocked on the user's V2: harness/content-audit/vocab-017-b1-review.md and docs/reviews/evidence/VOCAB-017/2026-12-12-b1 (24).
 - Shared fixes in this pass: further senses of the row part of speech now show in the expanded row (also A1/A2); IELTS track words take their part-of-speech sense (word-senses-lib.mjs).
