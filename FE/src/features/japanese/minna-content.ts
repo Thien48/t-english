@@ -1,6 +1,6 @@
 import vocabularyData from './data/minna-vocabulary.json';
 import grammarData from './data/minna-grammar.json';
-// JPN-008: nouns and the remaining lesson patterns, written for T-English in Minna lesson order (draft until reviewed).
+// JPN-008: nouns and the remaining lesson patterns, written for T-English in Minna lesson order (reviewed by the user, JPN-008-V2).
 import supplementData from './data/minna-supplement.json';
 import { kanjiSheets } from './kanji-sheets';
 

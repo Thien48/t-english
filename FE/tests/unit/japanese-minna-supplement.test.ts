@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { adjectives, adverbs, buildQuiz, grammarSections, lessons, nouns, supplementSource, verbs } from '@/features/japanese/minna-content';
 import { grammarEntries } from '@/features/japanese/grammar-search';
 
-// JPN-008: nouns and remaining patterns for Minna lessons 1-25, written for T-English (draft until reviewed).
+// JPN-008: nouns and remaining patterns for Minna lessons 1-25, written for T-English and approved by the user (JPN-008-V2).
 describe('Minna supplement', () => {
   it('has nouns and grammar for every lesson 1-25', () => {
     const supplement = grammarSections.find(section => section.id === 'bo-sung')!;
@@ -10,7 +10,7 @@ describe('Minna supplement', () => {
       expect(nouns.some(noun => noun.lesson === lesson), `nouns in lesson ${lesson}`).toBe(true);
       expect(supplement.items.some(item => item.lesson === lesson), `grammar in lesson ${lesson}`).toBe(true);
     }
-    expect(supplementSource.reviewStatus).toBe('draft');
+    expect(supplementSource.reviewStatus).toBe('reviewed');
   });
 
   it('keeps every noun complete and unique, without repeating curated words of the same lesson', () => {

@@ -12984,7 +12984,7 @@
       "name": "Complete Minna no Nihongo lessons 1-25 (N5) vocabulary and grammar",
       "description": "User-requested 2026-11-25: the N5 vocabulary and grammar pages are incomplete compared with the full Minna no Nihongo lesson 1-25 syllabus (vnjpclub.com/minna-no-nihongo was named as the reference). The current data (minna-vocabulary.json, minna-grammar.json, user-supplied 2026-11-17) has no nouns and lacks grammar points (lessons 3, 10 and 11 among others). Decision: third-party site text (VNJPCLUB, (c)) is not copied; the lesson order, headwords and pattern names follow the Minna syllabus, and the Vietnamese meanings, explanations and examples are written for T-English in a separate supplement file marked draft until the user reviews it. Mode: STANDARD (static content + presentation; no API, schema or auth). Also records the JPN-007 follow-ups from the same day: romaji under Japanese translations and auto-translate after a 0.5 s pause.",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "JPN-001"
       ],
@@ -13032,6 +13032,19 @@
       ],
       "verification_evidence": [
         {
+          "requirement_id": "JPN-008-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-12T08:41:00Z",
+          "revision": "b71645942bed9b8dd8de57e1c88a0e0f5ce909ff",
+          "working_tree": "dirty",
+          "diff_fingerprint": "8dca4880cfff93524740998986021713e6b700b7285759564620a8fd96a1fb12",
+          "cwd": "FE",
+          "scope": "3 files: minna-supplement.json review_status draft→reviewed, minna-content.ts comment, japanese-minna-supplement.test.ts expectation; sorted path/NUL/bytes/NUL SHA-256",
+          "procedure": "Reviewer: the project owner (the user) sampled the JPN-008 nouns and patterns (Minna lessons 1-25 supplement) and approved them as a whole.",
+          "command": "npm run lint; npm run typecheck; npx vitest run tests/unit",
+          "summary": "Approved by the user on 2026-12-12; approval was given as a whole; which lessons were sampled was not recorded. Issues found: none reported. The supplement review_status is now reviewed; lint 0, typecheck 0, unit 926/926. Not in scope: 5 lesson-19 patterns in minna-grammar.json (た-form experience and なります, commit 7a05d57) keep their draft badge; they belong to no tracked feature."
+        },
+        {
           "requirement_id": "JPN-008-V1",
           "outcome": "pass",
           "checked_at": "2026-11-25T13:43:03Z",
@@ -13050,7 +13063,7 @@
           "observation": "Loads minna-vocabulary.json (verbs, adjectives, adverbs, phrases) and minna-grammar.json (8 thematic sections, 65 items)."
         }
       ],
-      "blocked_reason": "V1 passed; waiting for the user to sample the draft nouns and patterns (JPN-008-V2). Paused 2026-11-25 so UI-015 can be in progress."
+      "blocked_reason": null
     },
     {
       "id": "UI-015",

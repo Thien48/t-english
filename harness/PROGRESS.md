@@ -381,3 +381,6 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 ## 2026-12-12 — JPN-010 V2 approved by the user; completed
 
 ## 2026-12-12 — JPN-006 V2 approved by the user; completed
+
+## 2026-12-12 — JPN-008 V2 approved by the user; supplement marked reviewed; completed
+- 5 lesson-19 patterns in minna-grammar.json still carry the draft badge (not part of JPN-008).
