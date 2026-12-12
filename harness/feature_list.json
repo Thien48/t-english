@@ -14086,7 +14086,7 @@
       "name": "Kana chart: hiragana and katakana side by side",
       "description": "User-requested 2026-12-09. Mode: STANDARD. A new Japanese section \"Bảng chữ cái\" (first in the Japanese menu) with the 46 basic sounds (gojūon), 25 voiced/semi-voiced sounds and 33 contracted sounds, shown as hiragana, katakana or both side by side with romaji and browser audio; a self-test option hides romaji; notes on small っ/ッ, the long mark ー and the katakana pairs that are easy to confuse (シ/ツ, ソ/ン, ク/ケ, ...). Static content, no server change.",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [],
       "acceptance_criteria": [
         {
@@ -14127,6 +14127,17 @@
       ],
       "verification_evidence": [
         {
+          "requirement_id": "JPN-009-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-12T08:23:34Z",
+          "revision": "dc9964237b526baaab7e9314f2e5e10e36aac04f",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "JPN-009 as of the revision",
+          "procedure": "Reviewer: the project owner (the user): kana-chart screenshots docs/reviews/evidence/JPN-009/2026-12-09 (phone, tablet, desktop; light/dark).",
+          "summary": "Approved by the user on 2026-12-12; approval was given as a whole. Issues found: none reported. Limit: the 2026-12-09 captures were taken on the Windows machine and are not on the Mac where this approval was recorded, so which copy the user looked at was not recorded."
+        },
+        {
           "requirement_id": "JPN-009-V1",
           "outcome": "pass",
           "checked_at": "2026-12-09T14:01:50Z",
@@ -14139,7 +14150,7 @@
           "scope": "JPN-009 files: FE/src/features/japanese/kana.ts, japanese-kana.tsx, japanese-kana.module.css, romaji.ts (lone n), FE/src/i18n/japanese-kana.ts, messages.ts, navigation.ts, section-components.tsx, app home/guest section pages, tests; plus the uncommitted romaji search change; SHA-256 of git diff + untracked files"
         }
       ],
-      "blocked_reason": "V1 passed 2026-12-09; waiting for the user V2 review of docs/reviews/evidence/JPN-009/2026-12-09 (phone/tablet/desktop, light/dark; Hiragana, Both + combined with romaji hidden, Katakana voiced).",
+      "blocked_reason": null,
       "existing_implementation": [
         {
           "path": "FE/src/features/japanese/japanese-vocabulary.tsx",
