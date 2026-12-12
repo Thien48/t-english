@@ -247,3 +247,7 @@ Main group = the row sense (its definition and example are on the row).
 
 - Section 1–3: every change; section 4 and a few sets on screen: meanings natural, parts of speech right, synonyms/opposites fit the sense, phrases common at A1–B1.
 - After approval: extend A2–C2 and TOEIC the same way (separate passes).
+
+## Review record
+
+Reviewed 2026-12-12 by the project owner (the user): approved as a whole. The AI-written marks stay (sample review).

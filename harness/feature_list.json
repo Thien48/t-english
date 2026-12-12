@@ -14034,7 +14034,7 @@
       "name": "Word-set rows by part of speech with an extended entry (A1 pilot)",
       "description": "User-requested 2026-12-08 (example: desert as noun/verb/adjective). Each word-set row shows one Vietnamese meaning and one definition with no part of speech, and some rows mix parts of speech (present: vi 'hien tai' vs definition 'gift'; light: 'anh sang' vs 'not heavy'; record: 'ghi lai' vs a record-time adjective). Mode: STANDARD (static content + presentation; no API, schema or auth). User choices: full entry (per part of speech: Vietnamese meanings, learner definition, example, synonyms, antonyms, word family, collocations), source first Wiktionary (kaikki.org), then, after its relations proved unusable, entries written for this project (user decision 2026-12-08), A1 (827 words) as a pilot before A2-C2 and TOEIC.",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [],
       "acceptance_criteria": [
         {
@@ -14081,6 +14081,17 @@
       ],
       "verification_evidence": [
         {
+          "requirement_id": "VOCAB-015-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-12T09:00:30Z",
+          "revision": "3f5008775887d1ecf9c17bbaad72f188d7de130a",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "VOCAB-015 as of the revision",
+          "procedure": "Reviewer: the project owner (the user): harness/content-audit/vocab-015-review.md (79 row fixes, 26 example replacements incl. 22 rewrites of VOCAB-014-approved sentences, 55 unit-set meaning changes, sample entries) and the screens docs/reviews/evidence/VOCAB-015/2026-12-08.",
+          "summary": "Approved by the user on 2026-12-12; approval was given as a whole, which sample entries were read was not recorded. Issues found: none reported. The AI-written/awaiting-review marks (AC3) stay, since the review covered the listed changes and a sample, not every entry. Limit: the 2026-12-08 captures are not on the Mac where this approval was recorded. A2-C2 and TOEIC may now be extended in separate passes."
+        },
+        {
           "requirement_id": "VOCAB-015-V1",
           "outcome": "pass",
           "checked_at": "2026-12-08T20:30:00+07:00",
@@ -14093,7 +14104,7 @@
           "summary": "PASS. Data checks: entries up to date (827 words, 1,045 senses, 0 pending source fixes); word sets, example replacements, unit and track sets up to date. Unit: 119 files / 817 tests passed (incl. tests/unit/word-entries.test.tsx: every A1 row has pos and an entry whose main group matches it; present/light/place fixes). Lint and typecheck clean. E2E desktop 29 passed, 1 skipped (pre-existing skip), incl. VOCAB-015 capture at 375/768/1280, light/dark, text size M/L: no overflow, axe wcag2a/aa clean, controls >= 44px, keyboard toggle keeps focus; mobile 6 passed (14 desktop-only skipped). Screens in docs/reviews/evidence/VOCAB-015/2026-12-08 (24 PNG). Review list harness/content-audit/vocab-015-review.md: 79 row fixes, 26 example replacements (22 rewrite VOCAB-014-approved lines), 55 unit-set meanings now follow the unit part of speech."
         }
       ],
-      "blocked_reason": "Waiting for VOCAB-015-V2: the user reviews harness/content-audit/vocab-015-review.md (79 row fixes, 26 example replacements of which 22 rewrite VOCAB-014-approved sentences, 55 unit-set meaning changes, sample entries) and the screens in docs/reviews/evidence/VOCAB-015/2026-12-08. A2-C2 and TOEIC are extended only after approval.",
+      "blocked_reason": null,
       "existing_implementation": [
         {
           "path": "FE/src/features/word-sets/data-types.ts",
