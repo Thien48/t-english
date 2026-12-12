@@ -1,0 +1,1242 @@
+# VOCAB-017: extended word entries for the B1 word sets, one line per word and part of speech (format as a1.txt).
+# word|*pos|vi|definition                  main part of speech; vi/definition only when the row is corrected (listed in pos-fixes.txt)
+# word|pos|vi|definition|example en|example vi   another part of speech a learner meets often
+# Meanings, definitions, examples and relations are written for this project and await review.
+sometimes|*adv|
+current|*adj|
+current|noun|dòng (nước, điện)|a flow of water, air or electricity|Strong currents make this beach dangerous.|Những dòng nước mạnh khiến bãi biển này nguy hiểm.
+former|*adj|
+season|*noun|
+previous|*adj|
+immediately|*adv|
+suddenly|*adv|
+eventually|*adv|
+annual|*adj|
+individual|*noun|
+individual|adj|riêng, từng|for or about one person or thing separately|Each student gets individual help.|Mỗi học sinh được giúp đỡ riêng.
+none|*pron|
+relative|*adj|tương đối|
+relative|noun|họ hàng|a member of your family|We visited our relatives at New Year.|Chúng tôi đi thăm họ hàng dịp năm mới.
+marriage|*noun|
+victim|*noun|
+resident|*noun|
+identity|*noun|
+witness|*noun|
+witness|verb|chứng kiến|to see something happen, especially a crime or an accident|Several people witnessed the accident.|Nhiều người đã chứng kiến vụ tai nạn.
+fellow|*noun|anh chàng, gã|a man or boy
+fellow|adj|cùng (nhóm, cảnh)|in the same group or situation as you|She gets on well with her fellow students.|Cô ấy hòa thuận với các bạn cùng lớp.
+folk|*noun|
+enemy|*noun|
+gentleman|*noun|
+governor|*noun|
+specialist|*noun|
+prisoner|*noun|
+pupil|*noun||a child or young person who is being taught; a student
+pupil|noun|con ngươi|the black round part in the centre of the eye|Her pupils grew larger in the dark.|Con ngươi của cô ấy giãn ra trong bóng tối.
+supporter|*noun|
+designer|*noun|
+adviser|*noun|
+competitor|*noun|
+membership|*noun|
+sponsor|*verb|tài trợ|
+sponsor|noun|nhà tài trợ|a person or company that gives money to support an event, team or person|The race needs a new sponsor.|Cuộc đua cần một nhà tài trợ mới.
+dealer|*noun|
+historian|*noun|
+twin|*noun|anh/chị/em sinh đôi|one of two children born to the same mother at the same time
+buyer|*noun|
+champion|*noun|người bênh vực, người đấu tranh cho|
+champion|noun|nhà vô địch|a person or team that wins a competition|He became the world champion at twenty.|Anh ấy trở thành nhà vô địch thế giới năm hai mươi tuổi.
+publisher|*noun|
+poet|*noun|
+scholar|*noun|
+racial|*adj|
+mayor|*noun|
+foot|*noun|
+treat|*verb|đối xử|
+treat|verb|điều trị, chữa|to give medical care to someone who is ill or hurt|Doctors treated him for a broken leg.|Các bác sĩ đã điều trị chân gãy cho anh ấy.
+treat|noun|món quà, sự chiêu đãi|something special that gives someone pleasure|Lunch is my treat today.|Hôm nay bữa trưa tôi mời.
+treatment|*noun|sự đối xử|
+treatment|noun|sự điều trị|medical care for an illness or injury|She is having treatment for a bad back.|Cô ấy đang điều trị chứng đau lưng.
+suffer|*verb|
+disease|*noun|
+stress|*verb|căng thẳng, lo lắng|
+stress|noun|sự căng thẳng|worry and tension caused by problems or too much work|Exercise helps me deal with stress.|Tập thể dục giúp tôi đối phó với căng thẳng.
+stress|verb|nhấn mạnh|to say clearly that something is important|The teacher stressed the need to practise.|Giáo viên nhấn mạnh sự cần thiết của việc luyện tập.
+sex|*noun|
+pain|*noun|
+desire|*verb|
+desire|noun|mong muốn, khát khao|a strong feeling of wanting something|He has a strong desire to travel.|Anh ấy rất khao khát được đi du lịch.
+spirit|*noun|
+cancer|*noun|
+skin|*noun|
+confidence|*noun|
+finger|*noun|
+breath|*noun|
+mental|*adj|thuộc tinh thần, tâm thần|
+bore|*verb|
+emotion|*noun|
+injury|*noun|
+emotional|*adj|
+disappoint|*verb|
+soul|*noun|
+proud|*adj|
+breast|*noun|
+illness|*noun|
+comfort|*noun|
+comfort|verb|an ủi|to make someone feel less sad or worried|She comforted the crying child.|Cô ấy dỗ dành đứa trẻ đang khóc.
+gene|*noun|
+calm|*adj|
+calm|verb|làm dịu, bình tĩnh lại|to make someone or something quiet and relaxed|Take a deep breath and calm down.|Hít một hơi thật sâu và bình tĩnh lại.
+delight|*noun|
+protein|*noun|
+laughter|*noun|
+honest|*adj|
+symptom|*noun|
+stare|*verb|
+depression|*noun|
+guilty|*adj|
+satisfaction|*noun|
+anger|*verb|làm tức giận|
+anger|noun|sự tức giận|a strong feeling of being upset and annoyed|She could not hide her anger.|Cô ấy không giấu được cơn giận.
+muscle|*noun|
+scare|*verb|
+wound|*noun|
+loud|*adj|
+infection|*noun|
+blind|*adj|
+anxiety|*noun|
+virus|*noun|
+surgery|*noun|
+stupid|*adj|
+passion|*noun|
+glance|*verb|
+glance|noun|cái liếc nhìn|a quick look|She took a glance at her watch.|Cô ấy liếc nhìn đồng hồ.
+embarrass|*verb|
+silent|*adj|
+pregnant|*adj||having a baby developing inside the body
+curious|*adj|
+humor|*noun|
+whisper|*verb|
+bless|*verb|
+tissue|*noun|khăn giấy|
+tissue|noun|mô (cơ thể)|the material that the parts of a body or plant are made of|The doctor took a sample of skin tissue.|Bác sĩ lấy một mẫu mô da.
+hesitate|*verb|
+horrible|*adj|
+innocent|*adj|
+excitement|*noun|
+sigh|*verb|
+tongue|*noun|
+cough|*verb|
+cough|noun|cơn ho|an illness or the act of coughing|I've had a bad cough for a week.|Tôi bị ho nặng cả tuần nay.
+fortunate|*adj|
+hunger|*noun|
+ashamed|*adj|
+thirst|*noun|
+molecule|*noun|
+nucleus|*noun|
+syndrome|*noun|
+organism|*noun|
+tropical|*adj|
+organ|*noun|đàn organ|
+organ|noun|cơ quan (cơ thể)|a part of the body with a special job, such as the heart|The heart is a vital organ.|Tim là một cơ quan sống còn.
+biology|*noun|
+oxygen|*noun|
+nutrient|*noun|
+ecology|*noun|
+ecological|*adj|
+agriculture|*noun|
+reproduce|*verb|tái tạo, sao chép|
+reproduce|verb|sinh sản|to produce young animals or plants|Most birds reproduce by laying eggs.|Hầu hết các loài chim sinh sản bằng cách đẻ trứng.
+suicide|*noun|
+habitat|*noun|
+disability|*noun|
+cattle|*noun|
+mineral|*noun|
+lung|*noun|
+liver|*noun|
+vein|*noun|
+absorb|*verb|
+clinic|*noun|
+inject|*verb|
+genetics|*noun|
+cure|*noun|cách chữa, thuốc chữa|
+cure|verb|chữa khỏi|to make an ill person healthy again|This medicine can cure the infection.|Thuốc này có thể chữa khỏi bệnh nhiễm trùng.
+sensation|*noun|
+genetically|*adv||in a way that is related to genes
+hip|*noun||the part on each side of the body between the waist and the top of the leg
+bleed|*verb|
+swell|*verb|
+painful|*adj|
+surgeon|*noun|
+thumb|*noun|
+sneeze|*verb|
+hang|*verb|
+package|*noun|
+taste|*noun|vị|
+taste|verb|nếm, có vị|to try food or drink; to have a particular flavour|This soup tastes of garlic.|Món súp này có vị tỏi.
+sheet|*noun|ga trải giường|
+sheet|noun|tờ (giấy)|a thin flat piece of paper|Write your name at the top of the sheet.|Viết tên bạn ở đầu tờ giấy.
+household|*noun|
+wing|*noun|
+electricity|*noun||a form of energy used for light, heat and machines
+wire|*noun|
+steel|*noun|
+tank|*noun|bể, bình chứa|
+alcohol|*noun|
+iron|*noun|sắt|
+iron|noun|bàn là|a device that is heated to make clothes smooth|Be careful, the iron is hot.|Cẩn thận, bàn là đang nóng.
+boot|*noun|
+wrap|*verb|
+sand|*noun|
+coal|*noun|
+pot|*noun|
+fold|*verb|
+bin|*noun|
+pipe|*noun||a tube that carries water, gas or oil
+bunch|*noun|
+carpet|*noun|
+liquid|*noun|
+curtain|*noun|
+sort|*noun|
+sort|verb|sắp xếp, phân loại|to put things in groups or in order|Please sort the books by size.|Hãy sắp xếp sách theo kích cỡ.
+region|*noun|
+mile|*noun|
+throughout|*prep|
+distance|*noun|
+edge|*noun|
+transport|*verb|
+transport|noun|giao thông, phương tiện đi lại|a way of moving people or goods from place to place|The city has good public transport.|Thành phố có giao thông công cộng tốt.
+district|*noun|
+tire|*verb|làm mệt|to become tired or make someone tired
+tire|noun|lốp xe|a rubber ring around the wheel of a car or bicycle|I need to check my tires.|Tôi cần kiểm tra lốp xe.
+location|*noun|
+onto|*prep|
+vehicle|*noun|
+locate|*verb|
+prison|*noun|
+border|*noun|
+studio|*noun|
+fuel|*noun|
+engine|*noun|
+via|*prep|
+county|*noun|
+forth|*adv|
+crash|*verb|đâm, va chạm|
+crash|noun|vụ tai nạn, vụ va chạm|an accident in which a vehicle hits something|He was hurt in a car crash.|Anh ấy bị thương trong một vụ tai nạn xe hơi.
+nearby|*adv|
+nearby|adj|gần đó|not far away|We had lunch in a nearby cafe.|Chúng tôi ăn trưa ở một quán cà phê gần đó.
+environmental|*adj|
+northern|*adj|
+climate|*noun|
+southern|*adj|
+crop|*noun|
+hunt|*verb|
+hunt|noun|cuộc tìm kiếm, cuộc săn|a search for someone or something|The hunt for the missing boy went on all night.|Cuộc tìm kiếm cậu bé mất tích kéo dài suốt đêm.
+soil|*noun|
+port|*noun|
+arrival|*noun|
+disaster|*noun|
+pub|*noun|
+stream|*noun|
+height|*noun|
+trail|*noun|
+van|*noun|
+depth|*noun|
+giant|*adj|
+giant|noun|người khổng lồ|a very large person in stories|The giant lived in a castle in the clouds.|Gã khổng lồ sống trong một lâu đài trên mây.
+resort|*noun|
+eastern|*adj|
+beneath|*prep|
+rail|*noun|thanh chắn, tay vịn|a bar fixed along something to hold or to stop people falling
+rail|noun|đường sắt|the system of trains and tracks|We travelled across the country by rail.|Chúng tôi đi khắp đất nước bằng đường sắt.
+laboratory|*noun|
+jail|*noun|
+shelter|*noun|
+airline|*noun|
+tourism|*noun|
+nowhere|*adv|
+wherever|*conj|
+ocean|*noun|
+slope|*noun|
+vessel|*noun|bình, vật chứa|
+vessel|noun|tàu, thuyền|a large boat or ship|The vessel left the port at dawn.|Con tàu rời cảng lúc bình minh.
+transportation|*noun|
+harbor|*noun|
+universe|*noun|
+tent|*noun|
+distant|*adj|
+empire|*noun|
+pale|*adj|
+darkness|*noun|
+prove|*verb|
+analysis|*noun|
+score|*verb|ghi (điểm, bàn)|
+score|noun|điểm số, tỉ số|the number of points someone gets in a game or test|What was the final score?|Tỉ số cuối cùng là bao nhiêu?
+theory|*noun|
+define|*verb|
+conclusion|*noun|
+principle|*noun|
+observe|*verb||to watch someone or something carefully
+examine|*verb|
+introduction|*noun|
+concept|*noun|
+technique|*noun|
+demonstrate|*verb|
+investigation|*noun|
+experiment|*noun|
+experiment|verb|thí nghiệm, thử nghiệm|to try something new to see what happens|The children experimented with paint colours.|Bọn trẻ thử nghiệm với các màu sơn.
+consideration|*noun|
+recall|*verb|
+belief|*noun|
+judgment|*noun|
+definition|*noun|
+comparison|*noun|
+characteristic|*noun|
+notion|*noun|
+analyze|*verb|
+vision|*noun|thị lực|the ability to see
+vision|noun|tầm nhìn|an idea of what the future could be like|She has a clear vision for the company.|Cô ấy có tầm nhìn rõ ràng cho công ty.
+instruction|*noun|
+presentation|*noun|
+academic|*adj||related to education, schools and universities
+academic|noun|giảng viên đại học|a person who teaches or does research at a university|She is a well-known academic.|Bà ấy là một giảng viên đại học nổi tiếng.
+resolve|*verb|
+phrase|*noun|
+existence|*noun|
+emphasize|*verb|
+observation|*noun||the careful watching of someone or something
+concentration|*noun|
+highlight|*noun|điểm nổi bật|
+highlight|verb|làm nổi bật, nhấn mạnh|to make people notice something|The report highlights the need for more teachers.|Bản báo cáo nhấn mạnh nhu cầu cần thêm giáo viên.
+calculate|*verb|
+mathematics|*noun|
+outline|*noun|
+sequence|*noun|
+examination|*noun|
+origin|*noun|
+educate|*verb|
+obtain|*verb||to get something, often through effort
+aspect|*noun|
+vowel|*noun|
+partial|*adj|
+bilingual|*adj|
+accuracy|*noun|
+systematic|*adj|
+classify|*verb||to arrange things into groups of similar items
+oral|*adj|
+diagram|*noun|
+consonant|*noun||a speech sound that is not a vowel, such as b, d or s
+usage|*noun|
+questionnaire|*noun|
+tense|*adj|căng|
+tense|adj|căng thẳng, lo lắng|nervous and not able to relax|Everyone was tense before the results.|Ai cũng căng thẳng trước khi có kết quả.
+tense|noun|thì (ngữ pháp)|a verb form that shows the time of an action|"Went" is the past tense of "go".|"Went" là thì quá khứ của "go".
+rewrite|*verb|
+myth|*noun|
+workshop|*noun|
+meaningful|*adj||having a clear meaning or importance
+curriculum|*noun|
+scholarship|*noun|
+puzzle|*noun|
+upward|*adv|
+anti|*prep|
+afterward|*adv|
+lab|*noun|
+comma|*noun|
+sometime|*adv|
+underneath|*prep|
+memorize|*verb|
+whoever|*pron|
+whichever|*det|
+service|*verb|bảo dưỡng|
+service|noun|dịch vụ, sự phục vụ|work done for customers, such as in a shop or hotel|The service in this restaurant is very good.|Dịch vụ ở nhà hàng này rất tốt.
+development|*noun|
+economic|*adj|
+charge|*verb|
+charge|noun|phí|the money you pay for a service|There is no charge for children.|Trẻ em được miễn phí.
+amount|*noun|
+organization|*noun|
+fund|*verb|cấp vốn, tài trợ|
+fund|noun|quỹ|money that is kept for a special purpose|We raised a fund for the new school.|Chúng tôi đã gây một quỹ cho ngôi trường mới.
+industry|*noun|
+measure|*verb|
+measure|noun|biện pháp|an action taken to deal with a problem|The city took measures to reduce traffic.|Thành phố đã thực hiện các biện pháp giảm ùn tắc.
+benefit|*noun|
+benefit|verb|có lợi, được lợi|to be helped by something; to help someone|Everyone will benefit from the new park.|Mọi người sẽ được lợi từ công viên mới.
+percent|*noun|
+total|*noun|tổng số|
+total|adj|tổng, toàn bộ|complete; including everything|The total cost was very high.|Tổng chi phí rất cao.
+president|*noun|
+firm|*adj|chắc, cứng|
+firm|noun|công ty|a business or company|She works for a law firm.|Cô ấy làm việc cho một công ty luật.
+financial|*adj|
+growth|*noun|
+management|*noun|ban quản lý|
+management|noun|sự quản lý|the work of controlling and organizing a business|He studied business management.|Anh ấy học ngành quản trị kinh doanh.
+economy|*noun|
+department|*noun|
+gain|*verb|
+agreement|*noun|
+tax|*noun|
+loss|*noun|
+supply|*verb|
+supply|noun|nguồn cung, đồ dự trữ|an amount of something that is available to use|We have a good supply of food.|Chúng tôi có nguồn thực phẩm dự trữ dồi dào.
+worth|*adj||having a particular value
+network|*noun|
+operation|*noun|sự hoạt động, sự vận hành|
+operation|noun|ca mổ|a time when a doctor cuts into the body to repair it|She had an operation on her knee.|Cô ấy đã được mổ đầu gối.
+document|*noun|
+application|*noun|đơn (xin)|
+application|noun|ứng dụng|a computer program for a particular job|This application helps you learn words.|Ứng dụng này giúp bạn học từ.
+career|*noun|
+resource|*noun|
+income|*noun|
+property|*noun|
+facility|*noun|
+responsibility|*noun||a duty to deal with or take care of something
+pound|*noun|pao (đơn vị cân)|
+pound|noun|bảng Anh|the money used in the United Kingdom|This book costs ten pounds.|Cuốn sách này giá mười bảng Anh.
+estimate|*noun|bản ước tính, sự ước tính|
+estimate|verb|ước tính|to guess the size, cost or value of something|They estimated the cost at two million.|Họ ước tính chi phí khoảng hai triệu.
+administration|*noun|
+equipment|*noun|
+deliver|*verb|
+responsible|*adj||having the duty of dealing with something or taking care of someone
+transfer|*verb|
+launch|*verb|phóng|
+launch|verb|ra mắt, khởi động|to start selling a new product or start a new activity|The company launched a new phone.|Công ty đã ra mắt một chiếc điện thoại mới.
+consumer|*noun|
+chief|*adj|chính, chủ yếu|most important; main
+chief|noun|người đứng đầu, thủ lĩnh|the leader of a group or organization|The police chief spoke to reporters.|Cảnh sát trưởng đã nói chuyện với các phóng viên.
+advertise|*verb|
+requirement|*noun|
+commercial|*noun|quảng cáo (truyền hình, radio)|
+commercial|adj|thương mại|related to buying and selling things|This is a commercial area of the city.|Đây là khu thương mại của thành phố.
+duty|*noun|
+arrange|*verb|
+union|*noun|
+insurance|*noun|
+invest|*verb|
+monitor|*noun|màn hình|
+monitor|verb|giám sát, theo dõi|to watch or check something over a period of time|Doctors monitored his heart all night.|Các bác sĩ theo dõi tim anh ấy suốt đêm.
+finance|*noun|
+objective|*noun|
+council|*noun|
+delivery|*noun|
+arrangement|*noun|
+switch|*verb|chuyển, bật/tắt|to change from one thing to another; to turn a machine on or off
+switch|noun|công tắc|a small button or lever that turns a machine or light on and off|The light switch is by the door.|Công tắc đèn ở cạnh cửa.
+representative|*adj|tiêu biểu, đại diện|
+representative|noun|người đại diện|a person who speaks or acts for another person or group|Each class chose a representative.|Mỗi lớp đã chọn một người đại diện.
+capacity|*noun|sức chứa|
+ad|*noun|
+regulation|*noun|
+afford|*verb|
+industrial|*adj|
+register|*verb|
+asset|*noun|
+signal|*noun||an action or sound that gives information or a message
+signal|verb|ra hiệu|to make a movement or sound to give information|The driver signalled left.|Người lái xe xi nhan trái.
+leadership|*noun|
+hire|*verb|
+device|*noun|
+expense|*noun|
+channel|*noun||a television station
+session|*noun|
+guarantee|*verb|bảo đảm, bảo hành|
+guarantee|noun|sự bảo đảm, giấy bảo hành|a promise that something will happen or that a product will work|The watch has a two-year guarantee.|Chiếc đồng hồ có bảo hành hai năm.
+permit|*verb|cho phép|
+permit|noun|giấy phép|an official paper that allows you to do something|You need a permit to fish here.|Bạn cần giấy phép để câu cá ở đây.
+employment|*noun|
+debt|*noun|
+researcher|*noun|
+participant|*noun|
+discount|*noun|
+mission|*noun|
+electronic|*adj|
+professor|*noun|
+critic|*noun|
+producer|*noun|
+politician|*noun|
+disk|*noun|
+negotiation|*noun|
+install|*verb|
+update|*verb|
+update|noun|bản cập nhật, tin mới nhất|new information or a newer version of something|Here is a quick news update.|Sau đây là tin cập nhật nhanh.
+journalist|*noun|
+volunteer|*noun|
+volunteer|verb|tình nguyện|to offer to do something without being asked or paid|She volunteered to clean the classroom.|Cô ấy tình nguyện dọn lớp học.
+unemployment|*noun|
+achievement|*noun|
+negotiate|*verb|
+assistance|*noun|
+preparation|*noun|
+agenda|*noun|
+retail|*adj|
+retail|noun|ngành bán lẻ|the business of selling goods to the public|She has worked in retail for ten years.|Cô ấy đã làm trong ngành bán lẻ mười năm.
+owe|*verb|
+currency|*noun|
+foundation|*noun|nền móng|
+efficiency|*noun|
+quantity|*noun|
+poverty|*noun|
+frequency|*noun|
+deposit|*noun|tiền đặt cọc|money you pay first when you agree to buy or rent something
+establishment|*noun|cơ sở (kinh doanh)|
+specialize|*verb|
+charity|*noun|
+forecast|*noun|
+forecast|verb|dự báo|to say what will probably happen in the future|They forecast rain for tomorrow.|Họ dự báo ngày mai có mưa.
+cancel|*verb|
+possess|*verb|
+promotion|*noun|sự thăng chức|
+promotion|noun|sự quảng bá, khuyến mãi|activities to make people buy a product|There is a special promotion on drinks this week.|Tuần này có khuyến mãi đặc biệt cho đồ uống.
+dedicate|*verb|
+accomplish|*verb|
+assign|*verb|
+possession|*noun|
+boom|*verb|nổ vang, vang dội|
+boom|noun|sự bùng nổ, sự phát triển nhanh|a time when something grows quickly|There was a boom in tourism last year.|Năm ngoái du lịch bùng nổ.
+maintenance|*noun|
+storage|*noun|
+probability|*noun|
+registration|*noun|
+goods|*noun|
+mechanic|*noun|
+slot|*noun|khe|
+plug|*noun||an object that connects a machine to the electricity supply
+plug|verb|cắm (điện)|to connect a machine to the electricity supply|Plug the lamp in, please.|Làm ơn cắm điện cái đèn.
+clip|*noun|
+parcel|*noun|
+barrel|*noun|
+deadline|*noun|
+athletic|*adj|khỏe mạnh, cường tráng|
+calculator|*noun|
+process|*verb|xử lý|
+process|noun|quá trình|a series of actions that lead to a result|Learning a language is a long process.|Học một ngôn ngữ là một quá trình dài.
+policy|*noun|
+general|*adj|
+security|*noun|
+press|*verb|nhấn, ấn|
+press|noun|báo chí|newspapers, magazines and the people who write for them|The minister spoke to the press.|Bộ trưởng phát biểu với báo chí.
+medium|*adj|trung bình, vừa|of middle size or amount
+series|*noun|
+election|*noun|
+link|*verb|nối, liên kết|
+link|noun|mối liên hệ, đường liên kết|a connection between two things or people|Click on the link to read more.|Nhấp vào đường liên kết để đọc thêm.
+access|*noun|lối vào, quyền tiếp cận|
+access|verb|truy cập|to open and use information on a computer|You can access the files from home.|Bạn có thể truy cập các tệp từ nhà.
+movement|*noun|chương (bản nhạc)|
+movement|noun|chuyển động, cử động|the act of moving|She heard a movement in the dark.|Cô ấy nghe thấy có tiếng động đậy trong bóng tối.
+movement|noun|phong trào|a group of people working together for a shared aim|He joined the movement for clean air.|Anh ấy tham gia phong trào vì không khí sạch.
+legal|*adj|
+announce|*verb|
+independent|*adj|
+majority|*noun|
+content|*noun|
+element|*noun|
+politics|*noun|
+status|*noun|địa vị|
+global|*adj|
+struggle|*verb|vật lộn, chật vật|
+struggle|noun|cuộc đấu tranh, sự vật lộn|a hard effort to do or get something|Life was a struggle for the family.|Cuộc sống là một cuộc vật lộn với gia đình ấy.
+conflict|*verb|mâu thuẫn, trái ngược|
+conflict|noun|xung đột|a serious disagreement or fight|The conflict between the two countries lasted years.|Xung đột giữa hai nước kéo dài nhiều năm.
+category|*noun|
+defense|*noun|
+nuclear|*adj|
+confirm|*verb|
+refuse|*verb|
+improvement|*noun|
+failure|*noun|
+equal|*adj|bằng nhau|
+equal|adj|bình đẳng|having the same rights as other people|Men and women should be equal.|Nam và nữ nên được bình đẳng.
+trend|*noun|
+crisis|*noun|
+aid|*verb|giúp đỡ, hỗ trợ|
+aid|noun|viện trợ, sự giúp đỡ|help such as money or food given to people in need|The country sent aid after the earthquake.|Quốc gia ấy gửi viện trợ sau trận động đất.
+safety|*noun|
+weapon|*noun|
+threat|*noun|
+bomb|*noun|
+army|*noun|
+decrease|*verb|
+decrease|noun|sự giảm|a fall in amount or number|There was a decrease in sales.|Doanh số đã giảm.
+deny|*verb||to say that something is not true
+violence|*noun|
+civil|*adj|
+suspect|*verb|nghi ngờ|
+suspect|noun|nghi phạm|a person the police think may have done a crime|The police are questioning a suspect.|Cảnh sát đang thẩm vấn một nghi phạm.
+arrest|*verb|
+secure|*verb|giữ chặt, bảo vệ|
+secure|adj|an toàn, chắc chắn|safe and not likely to be lost or harmed|Keep your passport in a secure place.|Hãy cất hộ chiếu ở nơi an toàn.
+moral|*adj|
+protection|*noun|
+approve|*verb|
+conservative|*adj|
+opposition|*noun|
+declare|*verb|
+poll|*verb|thăm dò ý kiến|
+poll|noun|cuộc thăm dò ý kiến|a survey in which many people are asked their opinion|A new poll shows the president is popular.|Một cuộc thăm dò mới cho thấy tổng thống được ưa chuộng.
+reduction|*noun|
+justice|*noun|
+reject|*verb|
+protest|*verb|phản đối, biểu tình|
+protest|noun|cuộc biểu tình, sự phản đối|a public event where people show they disagree with something|Thousands joined the protest.|Hàng nghìn người tham gia cuộc biểu tình.
+command|*verb|ra lệnh|
+command|noun|mệnh lệnh|an order|The soldiers waited for the command.|Những người lính chờ mệnh lệnh.
+criminal|*noun||a person who has committed a crime
+criminal|adj|hình sự, phạm tội|related to crime|Stealing is a criminal act.|Trộm cắp là một hành vi phạm tội.
+accuse|*verb|
+settlement|*noun|sự dàn xếp, thỏa thuận|
+settlement|noun|khu định cư|a place where people have come to live|The first settlement was built by the river.|Khu định cư đầu tiên được xây bên bờ sông.
+regional|*adj|
+incident|*noun|
+reputation|*noun|
+democracy|*noun|
+minority|*noun|
+proof|*noun|
+restrict|*verb|
+trace|*verb|truy tìm, lần ra|
+trace|noun|dấu vết|a small sign that something was there|There was no trace of the missing ship.|Không có dấu vết nào của con tàu mất tích.
+era|*noun|
+tension|*noun|
+eliminate|*verb|
+burden|*noun|
+philosophy|*noun|
+approval|*noun|
+moderate|*adj|
+rescue|*verb|
+rescue|noun|sự giải cứu|the act of saving someone from danger|A boat came to the rescue.|Một con thuyền đã đến cứu.
+resist|*verb|
+survival|*noun|
+awareness|*noun|
+mutual|*adj|
+compromise|*noun|
+govern|*verb|
+historic|*adj|
+democratic|*adj|
+inquiry|*noun|
+limitation|*noun|
+destruction|*noun|
+controversial|*adj|
+immigration|*noun|
+authority|*noun|chính quyền, nhà chức trách|
+authority|noun|quyền lực, thẩm quyền|the power to make decisions or give orders|Only the manager has the authority to sign.|Chỉ có quản lý mới có thẩm quyền ký.
+robot|*noun|
+rational|*adj|
+equality|*noun|
+conservation|*noun|
+parental|*adj|
+assignment|*noun||a piece of work given to a student or worker
+mechanical|*adj|
+discrimination|*noun||treating a person or group unfairly because of who they are
+conscious|*adj|
+strategic|*adj|
+constitution|*noun|
+philosopher|*noun|
+objection|*noun|
+accent|*noun|
+admission|*noun|sự thừa nhận|
+admission|noun|sự nhận vào, phí vào cửa|permission to enter a place, or the money you pay to enter|Admission to the museum is free.|Vào bảo tàng được miễn phí.
+civilization|*noun|
+socially|*adv||in a way that involves meeting and spending time with other people
+essence|*noun|
+punishment|*noun|
+traditionally|*adv||in a way that has been done for a long time
+motive|*noun|
+architect|*noun|
+invasion|*noun|
+slavery|*noun||the system of owning people as slaves
+artistic|*adj||showing skill and imagination in art
+artistic|adj|có khiếu nghệ thuật|good at painting, music or other art|Their daughter is very artistic.|Con gái họ rất có khiếu nghệ thuật.
+prejudice|*noun|
+jazz|*noun|
+unemployed|*adj|
+punish|*verb|
+republic|*noun|
+goodness|*noun|chất bổ|
+goodness|noun|lòng tốt|the quality of being kind and good|She helped them out of the goodness of her heart.|Cô ấy giúp họ vì lòng tốt.
+emperor|*noun|
+destination|*noun|
+naked|*adj|
+sword|*noun|
+bullet|*noun|
+pause|*verb|
+pause|noun|sự tạm ngừng|a short stop before starting again|After a pause, she went on speaking.|Sau một lúc ngừng, cô ấy nói tiếp.
+race|*noun|
+race|noun|chủng tộc|one of the groups people are divided into by their appearance|People of every race live in this city.|Người thuộc mọi chủng tộc sống ở thành phố này.
+race|verb|chạy đua, đua|to compete to see who is fastest|The children raced to the gate.|Bọn trẻ chạy đua ra cổng.
+artist|*noun|
+cultural|*adj|
+battle|*noun|
+religious|*adj|
+historical|*adj|
+literature|*noun|
+compete|*verb|
+religion|*noun|
+victory|*noun|
+competitive|*adj|
+prize|*noun|
+edition|*noun|
+platform|*noun|sân ga|a raised area next to the track where people get on and off trains
+platform|noun|nền tảng|a computer system or website that people use to do something|The platform has millions of users.|Nền tảng này có hàng triệu người dùng.
+broadcast|*verb|
+broadcast|noun|chương trình phát sóng|a programme on radio or television|We watched the live broadcast of the match.|Chúng tôi xem truyền hình trực tiếp trận đấu.
+digital|*adj|
+translate|*verb|
+lecture|*noun|
+league|*noun|
+dialog|*noun|
+journal|*noun|nhật ký|
+journal|noun|tạp chí (chuyên ngành)|a serious magazine about a particular subject|He reads a medical journal every month.|Anh ấy đọc một tạp chí y khoa mỗi tháng.
+format|*noun|
+literary|*adj|
+classical|*adj|
+gesture|*noun|
+ceremony|*noun|
+poetry|*noun|
+tale|*noun|
+craft|*verb|làm thủ công, chế tác|
+craft|noun|nghề thủ công, đồ thủ công|a skill of making things by hand|The market sells local crafts.|Khu chợ bán đồ thủ công địa phương.
+narrative|*noun|
+luxury|*noun|sự xa xỉ, đồ xa xỉ|
+comedy|*noun|
+server|*noun|người phục vụ|
+server|noun|máy chủ|a computer that stores information for other computers|The server is down this morning.|Máy chủ bị sập sáng nay.
+tournament|*noun|
+blog|*noun|
+layer|*noun|
+solid|*adj|
+solid|noun|chất rắn|a substance that is hard and is not a liquid or gas|Ice is a solid.|Nước đá là một chất rắn.
+phenomenon|*noun|
+formula|*noun|
+breed|*verb|nuôi, gây giống|
+breed|noun|giống (vật nuôi)|a particular type of animal|What breed is your dog?|Chó của bạn là giống gì?
+stem|*noun|thân cây, cuống|
+agricultural|*adj|
+curve|*noun|
+log|*noun|khúc gỗ|
+log|noun|nhật ký (ghi chép)|an official written record of events|The captain kept a log of the trip.|Thuyền trưởng ghi nhật ký chuyến đi.
+strip|*verb|tước bỏ|to take something away from someone
+strip|noun|dải, mảnh dài|a long narrow piece of something|Cut the paper into strips.|Cắt giấy thành từng dải.
+pure|*adj|
+discovery|*noun|
+rough|*adj|
+mount|*verb|gắn, treo lên|to fix something onto a wall or support
+angle|*noun|
+compound|*noun|
+motor|*noun|
+measurement|*noun|
+genetic|*adj|
+flash|*verb|lóe sáng, nhấp nháy|to shine brightly for a moment
+flash|noun|tia sáng, ánh chớp|a sudden bright light|There was a flash of lightning.|Có một tia chớp lóe lên.
+psychological|*adj|
+scan|*verb|
+logic|*noun|
+filter|*noun|
+organic|*adj|
+fragment|*noun|
+graph|*noun|
+interval|*noun|
+electron|*noun|
+calculation|*noun|
+diameter|*noun|
+sphere|*noun|
+radiation|*noun|
+minimize|*verb|
+terminal|*noun|nhà ga|a building where passengers start or end a journey by plane, bus or ship
+basin|*noun|chậu rửa|
+deficiency|*noun|
+rainfall|*noun|
+horizon|*noun|
+atomic|*adj|
+pole|*noun|cột|
+pole|noun|cực (Trái Đất)|the most northern or southern point of the earth|Few people have been to the South Pole.|Ít người từng đến Nam Cực.
+physics|*noun|
+chemistry|*noun|
+dissolve|*verb|
+shallow|*adj|
+bubble|*noun|
+dioxide|*noun||a chemical compound with two oxygen atoms, as in carbon dioxide
+minus|*prep||used when one number is taken away from another
+marble|*noun|
+powder|*noun|
+decision|*noun|
+regard|*verb|nhìn kỹ, quan sát|to look at someone or something carefully
+regard|verb|coi là, xem như|to think of someone or something in a particular way|I regard him as my best friend.|Tôi coi anh ấy là bạn thân nhất.
+suppose|*verb|
+respect|*verb|
+respect|noun|sự tôn trọng|a feeling that someone is good and important|Children should show respect to older people.|Trẻ em nên tôn trọng người lớn tuổi.
+comment|*noun||something that you say or write that gives an opinion
+comment|verb|bình luận, nhận xét|to give an opinion about something|He refused to comment on the news.|Ông ấy từ chối bình luận về tin đó.
+recognize|*verb|
+assume|*verb|
+propose|*verb|
+proposal|*noun|
+recommend|*verb|
+inform|*verb|
+appeal|*verb|kháng cáo|
+appeal|verb|hấp dẫn, thu hút|to be interesting or attractive to someone|This game appeals to young children.|Trò chơi này thu hút trẻ nhỏ.
+appeal|noun|lời kêu gọi|a request for help, money or information|The police made an appeal for witnesses.|Cảnh sát kêu gọi nhân chứng.
+respond|*verb|
+warn|*verb|
+term|*noun|học kỳ|a period of weeks when school or university classes take place
+term|noun|thuật ngữ|a word or phrase with a special meaning|"Gene" is a scientific term.|"Gen" là một thuật ngữ khoa học.
+involve|*verb|
+require|*verb|
+rise|*verb|
+rise|noun|sự tăng|an increase in amount or number|There has been a rise in prices.|Giá cả đã tăng.
+approach|*verb|đến gần|
+approach|noun|cách tiếp cận|a way of dealing with something|We need a new approach to the problem.|Chúng ta cần cách tiếp cận mới cho vấn đề.
+relationship|*noun|
+rest|*noun|sự nghỉ ngơi|
+rest|noun|phần còn lại|the part of something that is left|I spent the rest of the day at home.|Tôi ở nhà phần còn lại của ngày.
+rest|verb|nghỉ ngơi|to stop working or moving to relax|You should rest for a few days.|Bạn nên nghỉ ngơi vài ngày.
+risk|*verb|liều, mạo hiểm|
+risk|noun|rủi ro, nguy cơ|the chance that something bad will happen|Smoking increases the risk of cancer.|Hút thuốc làm tăng nguy cơ ung thư.
+standard|*adj|chuẩn|normal, usual or accepted as correct
+standard|noun|tiêu chuẩn|a level of quality|The hotel has high standards.|Khách sạn có tiêu chuẩn cao.
+demand|*verb|đòi hỏi, yêu cầu|
+demand|noun|nhu cầu|the need or wish of people to buy something|There is a big demand for electric cars.|Nhu cầu xe điện rất lớn.
+limit|*noun|
+limit|verb|giới hạn, hạn chế|to stop something from going past a certain amount|Limit your time on the phone.|Hãy hạn chế thời gian dùng điện thoại.
+reduce|*verb|
+cell|*noun|điện thoại di động|a mobile phone
+cell|noun|tế bào|the smallest part of a living thing|The body is made of millions of cells.|Cơ thể được tạo nên từ hàng triệu tế bào.
+affect|*verb|
+relate|*verb|đồng cảm, thấu hiểu|to understand someone's feelings or situation
+relate|verb|liên quan|to be connected with something|The report relates to the new law.|Bản báo cáo liên quan đến luật mới.
+contain|*verb|
+various|*adj|
+determine|*verb|
+occur|*verb|
+aim|*noun|sự nhắm, khả năng ngắm|
+aim|noun|mục đích, mục tiêu|something you hope to achieve|My aim is to pass the exam.|Mục tiêu của tôi là thi đỗ.
+aim|verb|nhắm, hướng tới|to try or plan to achieve something|We aim to finish by Friday.|Chúng tôi đặt mục tiêu xong trước thứ Sáu.
+attend|*verb|
+potential|*adj|
+potential|noun|tiềm năng|qualities that can develop and lead to success|She has great potential as a singer.|Cô ấy có tiềm năng lớn để trở thành ca sĩ.
+relation|*noun|
+advance|*verb|
+advance|noun|sự tiến bộ|progress or development|There have been great advances in medicine.|Y học đã có những tiến bộ lớn.
+associate|*noun|cộng sự, đối tác|
+associate|verb|liên tưởng, gắn với|to connect someone or something in your mind with something|I associate summer with the beach.|Tôi gắn mùa hè với bãi biển.
+option|*noun|
+instance|*noun|
+pattern|*noun|
+central|*adj|
+protect|*verb|
+balance|*verb|
+balance|noun|sự cân bằng|a state in which things are equal or in the right amounts|Try to keep a balance between work and rest.|Hãy cố giữ cân bằng giữa làm việc và nghỉ ngơi.
+damage|*noun|
+damage|verb|làm hư hại|to harm or break something|The storm damaged many houses.|Cơn bão làm hư hại nhiều ngôi nhà.
+basis|*noun|
+object|*verb|phản đối|
+object|noun|đồ vật, vật thể|a thing you can see and touch|There was a strange object in the sky.|Có một vật thể lạ trên bầu trời.
+maintain|*verb|
+extend|*verb|duỗi ra|
+extend|verb|mở rộng, kéo dài|to make something longer or bigger|They extended the road to the next town.|Họ kéo dài con đường tới thị trấn kế bên.
+possibility|*noun|
+variety|*noun|
+stick|*noun|cây gậy|
+stick|verb|dán, dính|to fix something to something else with glue|Stick a stamp on the letter.|Dán tem lên lá thư.
+beat|*verb|
+remove|*verb|
+conduct|*verb|
+connection|*noun|
+flow|*verb|chảy|
+flow|noun|dòng chảy|a steady movement of liquid, air or people|The flow of traffic was slow.|Dòng xe cộ di chuyển chậm.
+progress|*verb|tiến triển|
+progress|noun|sự tiến bộ|the process of getting better|She is making good progress in English.|Cô ấy tiến bộ tốt trong tiếng Anh.
+lay|*verb|
+decline|*verb|từ chối|
+decline|verb|suy giảm|to become less or worse|The number of birds is declining.|Số lượng chim đang suy giảm.
+guide|*verb|
+guide|noun|hướng dẫn viên|a person who shows visitors a place|Our guide told us about the old town.|Hướng dẫn viên kể cho chúng tôi về phố cổ.
+grant|*verb|cho phép, cấp|
+grant|noun|khoản trợ cấp|money given for a special purpose|She got a grant to study abroad.|Cô ấy nhận được trợ cấp đi du học.
+ensure|*verb|
+surface|*adj|bề ngoài, trên bề mặt|
+surface|noun|bề mặt|the top or outside part of something|Leaves floated on the surface of the water.|Lá cây nổi trên mặt nước.
+lift|*verb|
+select|*verb|
+extent|*noun|
+reality|*noun|
+entire|*adj|
+presence|*noun|
+shift|*verb|dịch chuyển, thay đổi|to move or change position or direction
+shift|noun|ca làm việc|a period of work time in a factory, hospital or shop|She works the night shift.|Cô ấy làm ca đêm.
+emerge|*verb|
+contribute|*verb|
+adopt|*verb|nhận nuôi|to take another person's child into your family as your own
+adopt|verb|áp dụng|to start to use a new method or idea|The school adopted a new timetable.|Nhà trường áp dụng thời khóa biểu mới.
+combine|*verb|
+connect|*verb|
+contribution|*noun|
+promote|*verb|quảng bá, thúc đẩy|to help something to sell or become popular or successful
+promote|verb|thăng chức|to give someone a more important job|She was promoted to manager.|Cô ấy được thăng chức lên quản lý.
+attract|*verb|
+engage|*verb|tham gia, tương tác|
+settle|*verb|định cư|
+settle|verb|giải quyết, dàn xếp|to end an argument or problem|They settled their argument over dinner.|Họ đã giải quyết cuộc cãi vã trong bữa tối.
+expand|*verb|
+commit|*verb|phạm (tội, lỗi)|
+commit|verb|cam kết|to promise to do something or give time to it|He committed himself to the project.|Anh ấy cam kết với dự án.
+enable|*verb|
+conclude|*verb|
+convince|*verb|
+vary|*verb|
+proceed|*verb|
+cycle|*noun|chu kỳ, vòng đời|a series of events that happen again and again in the same order
+cycle|verb|đạp xe|to ride a bicycle|I cycle to work every day.|Tôi đạp xe đi làm hằng ngày.
+construction|*noun|
+generate|*verb|
+ignore|*verb|
+acquire|*verb|
+participate|*verb|
+rank|*verb|
+rank|noun|cấp bậc, thứ hạng|a position in an organization or a list|He has the rank of captain.|Anh ấy mang cấp bậc đại úy.
+insist|*verb|
+rely|*verb|
+arise|*verb|
+recover|*verb|
+stretch|*verb|
+capture|*verb|bắt giữ|
+reserve|*verb||to arrange to use a room, table or seat at a particular time
+reserve|noun|nguồn dự trữ|an amount of something kept to use later|The country has large oil reserves.|Đất nước có nguồn dầu dự trữ lớn.
+attach|*verb|coi trọng, gắn (tầm quan trọng)|to think that something has a particular quality or importance
+attach|verb|gắn, đính kèm|to fix or join one thing to another|I attached the photo to the email.|Tôi đã đính kèm ảnh vào email.
+acknowledge|*verb|
+reward|*verb|thưởng|
+reward|noun|phần thưởng|something given to someone for good work or help|There is a reward for finding the dog.|Có phần thưởng cho ai tìm thấy con chó.
+construct|*verb|
+remark|*verb|
+remark|noun|lời nhận xét|something that you say|He made a rude remark about her dress.|Anh ta có lời nhận xét thô lỗ về chiếc váy của cô ấy.
+expose|*verb|
+urge|*verb|
+appoint|*verb|
+slip|*verb|
+accompany|*verb|
+qualify|*verb|
+complicate|*verb|
+deserve|*verb|
+defend|*verb|
+collapse|*verb|
+defeat|*verb|
+defeat|noun|sự thất bại|the fact of losing a game or fight|The team suffered a heavy defeat.|Đội bóng chịu một thất bại nặng nề.
+distinguish|*verb|
+encounter|*verb|
+occupy|*verb|
+preserve|*verb|
+bet|*verb|
+retain|*verb|
+abandon|*verb|
+lean|*verb||to bend your body or rest it against something
+lean|adj|nạc, gầy|having little or no fat|Choose lean meat for a healthy meal.|Hãy chọn thịt nạc cho bữa ăn lành mạnh.
+differ|*verb|
+distribute|*verb|
+derive|*verb|
+persuade|*verb|
+inspire|*verb|
+assist|*verb|
+restore|*verb|
+transform|*verb|
+strain|*noun|
+overcome|*verb|
+grab|*verb|
+recovery|*noun|
+characterize|*verb|
+drag|*verb|
+constitute|*verb|
+adapt|*verb|
+react|*verb|
+dare|*verb|
+counter|*noun|quầy|
+burst|*verb|
+motivate|*verb|
+praise|*verb|
+praise|noun|lời khen|words that show you admire someone|The teacher gave him a lot of praise.|Giáo viên khen ngợi cậu ấy rất nhiều.
+pump|*verb|
+pump|noun|máy bơm|a machine that moves liquid or air|The water pump is broken.|Máy bơm nước bị hỏng.
+modify|*verb|
+entertain|*verb|giải trí, mua vui|to interest and amuse people
+entertain|verb|tiếp đãi|to invite people to your home and give them food and drink|We often entertain friends at the weekend.|Chúng tôi thường tiếp đãi bạn bè vào cuối tuần.
+twist|*verb|
+strengthen|*verb|
+undergo|*verb|
+compose|*verb|
+trigger|*verb|
+motivation|*noun|
+consume|*verb|
+revise|*verb|ôn tập|to study again what you have learned before an exam
+revise|verb|sửa lại|to change something to make it better or correct|The writer revised the last chapter.|Tác giả sửa lại chương cuối.
+chase|*verb|
+substitute|*noun|người thay thế, vật thay thế|
+substitute|verb|thay thế|to use something or someone instead of another|You can substitute honey for sugar.|Bạn có thể dùng mật ong thay đường.
+summarize|*verb|
+leap|*verb|
+swear|*verb|
+stir|*verb|
+unite|*verb|
+fade|*verb|
+distribution|*noun|
+transformation|*noun|
+intermediate|*adj||between two levels, for example between beginner and advanced
+interact|*verb||to talk or do things together with other people
+separation|*noun||the act of separating things or people
+complement|*noun|thứ bổ sung, phần bổ trợ|
+disturbance|*noun|
+arrow|*noun||a sign that points in a direction
+arrow|noun|mũi tên (để bắn)|a thin stick with a sharp point that you shoot from a bow|He shot an arrow at the target.|Anh ấy bắn một mũi tên vào bia.
+simplify|*verb|
+scatter|*verb|
+correction|*noun|
+resemble|*verb|
+unify|*verb|
+exit|*noun|
+interrupt|*verb|
+tempt|*verb|
+stripe|*noun|
+bang|*verb|đập mạnh, đóng sầm|
+bang|noun|tiếng nổ lớn, tiếng sầm|a sudden loud noise|We heard a loud bang outside.|Chúng tôi nghe thấy một tiếng nổ lớn bên ngoài.
+able|*adj|
+whether|*conj|
+per|*prep|
+main|*adj|
+available|*adj|
+particularly|*adv|
+thus|*adv|
+despite|*prep|
+serious|*adj||bad or dangerous; needing careful thought
+tend|*verb|
+generally|*adv|
+positive|*adj||hopeful and confident; thinking about what is good
+huge|*adj|
+obviously|*adv|
+unclear|*adj|
+completely|*adv|
+nor|*conj|
+unless|*conj||if not; except if
+effective|*adj|
+aware|*adj|biết, nhận thức được|
+complex|*adj|
+complex|noun|khu phức hợp|a group of buildings used for one purpose|They live in a large apartment complex.|Họ sống trong một khu chung cư lớn.
+directly|*adv|thẳng thắn|
+directly|adv|trực tiếp, thẳng|without stopping or going through anyone else|Please reply to me directly.|Vui lòng trả lời trực tiếp cho tôi.
+otherwise|*adv|
+highly|*adv|
+absolutely|*adv|
+alternative|*noun|sự lựa chọn khác|something you can choose instead of something else
+alternative|adj|khác, thay thế|that can be used instead of something else|We need an alternative plan.|Chúng ta cần một kế hoạch khác.
+slightly|*adv|
+intend|*verb|
+surround|*verb|
+mass|*noun|
+mass|adj|hàng loạt, đại chúng|involving a large number of people or things|Mass tourism has changed the island.|Du lịch đại chúng đã làm thay đổi hòn đảo.
+waste|*verb|
+waste|noun|rác thải, sự lãng phí|things that are thrown away; bad use of something|This meeting is a waste of time.|Cuộc họp này thật lãng phí thời gian.
+brief|*adj|
+initial|*adj|
+critical|*adj|quan trọng, then chốt|
+critical|adj|chỉ trích, phê phán|saying what is wrong with someone or something|He was very critical of the plan.|Anh ấy chỉ trích kế hoạch rất gay gắt.
+essential|*adj|
+currently|*adv|
+length|*noun|
+obvious|*adj|
+relatively|*adv|
+broad|*adj|
+active|*adj|
+volume|*noun|âm lượng|
+volume|noun|khối lượng, thể tích|the amount of space something fills, or the amount of something|The volume of traffic has doubled.|Lưu lượng xe cộ đã tăng gấp đôi.
+totally|*adv|
+moreover|*adv|
+normally|*adv|
+occasion|*noun|
+ought|*modal|
+bond|*noun|mối gắn kết|something that joins people together, such as shared feelings or interests
+internal|*adj|
+typical|*adj|
+entirely|*adv|
+combination|*noun|
+definitely|*adv|
+nevertheless|*adv|
+largely|*adv|
+reasonable|*adj|
+atmosphere|*noun||the feeling that a place or situation gives you
+atmosphere|noun|khí quyển|the gases around the earth|Pollution damages the atmosphere.|Ô nhiễm gây hại cho khí quyển.
+narrow|*adj|
+unique|*adj|
+practical|*adj|
+increasingly|*adv|
+tiny|*adj|
+ordinary|*adj|
+selection|*noun|
+entry|*noun|sự đi vào, lối vào|
+entry|noun|mục (từ điển, danh sách)|a separate piece of information in a list or book|Each entry in the dictionary has an example.|Mỗi mục trong từ điển đều có một ví dụ.
+proportion|*noun|
+considerable|*adj|
+surely|*adv|
+joint|*adj||done or shared by two or more people
+joint|noun|khớp (xương)|a place where two bones meet, such as the knee|My joints ache in cold weather.|Các khớp của tôi đau khi trời lạnh.
+somehow|*adv|
+neighborhood|*noun|
+formal|*adj|
+frequently|*adv|
+impression|*noun|
+unable|*adj|
+properly|*adv|
+closely|*adv|sát, gần|
+closely|adv|kỹ, chặt chẽ|carefully and with attention|The police are watching him closely.|Cảnh sát đang theo dõi anh ta sát sao.
+meanwhile|*adv|
+furthermore|*adv|
+absence|*noun|
+rare|*adj|
+intention|*noun|
+dozen|*noun|
+gap|*noun|
+minimum|*noun|
+minimum|adj|tối thiểu|the smallest that is possible or allowed|What is the minimum age for driving?|Tuổi tối thiểu được lái xe là bao nhiêu?
+equally|*adv|
+variable|*adj|hay thay đổi|
+permanent|*adj|
+stable|*adj|
+merely|*adv|
+vast|*adj|
+immediate|*adj|
+temporary|*adj|
+maximum|*adj|
+maximum|noun|mức tối đa|the largest amount that is possible or allowed|The car can carry a maximum of five people.|Xe chở tối đa năm người.
+sharp|*adj|
+extreme|*adj|
+interaction|*noun|
+capable|*adj|
+substantial|*adj|
+valuable|*adj|
+personally|*adv|về phần mình, theo ý riêng|used to show that you are giving your own opinion
+approximately|*adv|
+massive|*adj|
+upper|*adj|
+sufficient|*adj|
+aside|*adv|
+severe|*adj|
+primarily|*adv|
+plain|*adj|
+plain|noun|đồng bằng|a large area of flat land|Cattle feed on the wide plain.|Gia súc ăn cỏ trên đồng bằng rộng lớn.
+rapidly|*adv|
+efficient|*adj|
+dramatic|*adj|
+minor|*adj|
+typically|*adv|
+emphasis|*noun|
+unlikely|*adj|
+gay|*adj||attracted to people of the same sex
+slight|*adj|
+numerous|*adj|
+routine|*adj|thông thường, thường lệ|done as a normal part of a job or process
+routine|noun|thói quen hằng ngày|the usual order in which you do things every day|Exercise is part of my morning routine.|Tập thể dục là một phần thói quen buổi sáng của tôi.
+steady|*adj|vững|
+steady|adj|đều đặn|happening at a regular, even speed|There has been a steady rise in prices.|Giá cả tăng đều đặn.
+pace|*noun|
+fascinate|*verb|
+whenever|*conj|
+distinction|*noun|
+naturally|*adv|
+initially|*adv|
+rarely|*adv|
+apparent|*adj|
+constantly|*adv|
+demonstration|*noun|sự trình diễn, buổi giới thiệu|the act of showing how something works
+demonstration|noun|cuộc biểu tình|a public meeting or march to show opinion about something|Students held a demonstration against the new fees.|Sinh viên tổ chức biểu tình phản đối mức phí mới.
+remarkable|*adj|
+invitation|*noun|
+extraordinary|*adj|
+vice|*noun|thói xấu|a bad habit or quality
+similarly|*adv|
+behave|*verb|
+briefly|*adv|
+newly|*adv|
+accurate|*adj|
+occasionally|*adv|
+exact|*adj|
+dependent|*noun|người phụ thuộc|
+dependent|adj|phụ thuộc|needing someone or something for help or money|Many old people are dependent on their children.|Nhiều người già phụ thuộc vào con cái.
+significance|*noun|
+visual|*adj||relating to seeing
+charm|*noun|
+mess|*noun|
+preference|*noun|
+rapid|*adj|
+absolute|*adj|
+rid|*verb||to remove something or someone that you do not want
+tendency|*noun|
+frequent|*adj|
+visible|*adj|
+impressive|*adj||making people admire or respect it
+weakness|*noun|
+announcement|*noun|
+aggressive|*adj|
+profession|*noun|
+insight|*noun|
+reliable|*adj|
+consequently|*adv|
+scope|*noun|
+intense|*adj|
+mere|*adj|
+composition|*noun|thành phần, cơ cấu|the parts or people that make up something
+composition|noun|tác phẩm, bài văn|a piece of music, art or writing|The students wrote a composition about their town.|Học sinh viết một bài văn về thị trấn của mình.
+hopefully|*adv|
+barely|*adv|
+firmly|*adv|
+excess|*noun|
+surprisingly|*adv|
+continuous|*adj|
+attraction|*noun|điểm tham quan|
+attraction|noun|sự thu hút, sức hấp dẫn|a feeling of liking someone or something|I can't understand the attraction of this game.|Tôi không hiểu trò chơi này hấp dẫn ở chỗ nào.
+reflection|*noun|
+determination|*noun|
+altogether|*adv|
+confusion|*noun|
+abstract|*adj|
+uncertainty|*noun|
+monthly|*adj|
+weird|*adj|
+attachment|*noun|sự gắn bó|
+attachment|noun|tệp đính kèm|a file sent with an email|Please open the attachment.|Vui lòng mở tệp đính kèm.
+bound|*verb|nhảy vọt, chạy nhảy|to move quickly with long jumping steps
+bound|adj|chắc chắn sẽ|very likely to happen|It's bound to rain this afternoon.|Chiều nay chắc chắn sẽ mưa.
+consumption|*noun|
+similarity|*noun|
+commonly|*adv|
+evident|*adj|
+diverse|*adj|
+outer|*adj||on the outside of something
+simultaneously|*adv|
+contrary|*adj|
+neutral|*adj||not supporting either side in an argument or war
+superior|*adj|
+widespread|*adj|
+prominent|*adj|
+indirect|*adj|
+primitive|*adj|
+productive|*adj|
+definite|*adj||certain and not likely to change; clearly decided
+positively|*adv|chắc chắn, hoàn toàn|definitely or certainly
+positively|adv|tích cực|in a good or hopeful way|She reacted positively to the news.|Cô ấy phản ứng tích cực trước tin đó.
+formally|*adv|
+accurately|*adv|
+intensive|*adj|
+realistic|*adj|
+freely|*adv|
+shortly|*adv|
+nonetheless|*adv|
+damp|*adj|
+vague|*adj|
+supposedly|*adv|
+tremendous|*adj|
+incredible|*adj|
+ridiculous|*adj|
+terribly|*adv|
+nasty|*adj|
+incredibly|*adv|
+applause|*noun|

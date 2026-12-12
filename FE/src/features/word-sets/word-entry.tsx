@@ -44,7 +44,10 @@ export function WordEntryView({ word, levelId, locale }: { word: string; levelId
 
   const vietnamese = locale === 'vi';
   const main = entry.groups.find(group => group.main);
-  const others = entry.groups.filter(group => !group.main);
+  // The row shows the main group's first sense; its further senses (treat "điều trị" after "đối xử") are listed first
+  // among the other uses, without repeating the relations shown above.
+  const mainMore: EntryGroup | null = main && main.senses.length > 1 ? { pos: main.pos, senses: main.senses.slice(1) } : null;
+  const others = [...(mainMore ? [mainMore] : []), ...entry.groups.filter(group => !group.main)];
   return <div className={styles.entry}>
     {main && <Relations group={main} locale={locale} />}
     {others.length > 0 && <section className={styles.otherUses} aria-label={d.otherUses}>

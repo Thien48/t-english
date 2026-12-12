@@ -4,12 +4,15 @@ import { beforeEach, expect, it } from 'vitest';
 import { LocaleProvider } from '@/i18n/locale-provider';
 import { GuestProvider } from '@/features/guest/guest-context';
 import { WordSets } from '@/features/word-sets/word-sets';
+import { WordEntryView } from '@/features/word-sets/word-entry';
 import { resetWordSetStore } from '@/features/word-sets/use-word-set-store';
 import type { WordEntries } from '@/features/word-sets/data-types';
 import a1 from '@/features/word-sets/data/a1.json';
 import a2 from '@/features/word-sets/data/a2.json';
+import b1 from '@/features/word-sets/data/b1.json';
 import entriesA1 from '@/features/word-sets/data/entries/a1.json';
 import entriesA2 from '@/features/word-sets/data/entries/a2.json';
+import entriesB1 from '@/features/word-sets/data/entries/b1.json';
 
 type Level = { topics: { sets: { words: { word: string; pos?: string; vi: string; definition: string; example?: { en: string } }[] }[] }[] };
 const rowsOf = (level: Level) => level.topics.flatMap(topic => topic.sets.flatMap(set => set.words));
@@ -17,6 +20,7 @@ const rowsOf = (level: Level) => level.topics.flatMap(topic => topic.sets.flatMa
 const levels = [
   { id: 'a1', rows: rowsOf(a1 as Level), entries: entriesA1 as WordEntries, size: 827 },
   { id: 'a2', rows: rowsOf(a2 as Level), entries: entriesA2 as WordEntries, size: 793 },
+  { id: 'b1', rows: rowsOf(b1 as Level), entries: entriesB1 as WordEntries, size: 1054 },
 ];
 const rows = levels[0].rows;
 
@@ -56,6 +60,25 @@ it('fixes A2 rows whose meaning, definition or example were different parts of s
   expect(byWord.get('patient')).toMatchObject({ pos: 'noun', definition: 'a person who is getting medical care' });
   expect(byWord.get('plant')).toMatchObject({ pos: 'noun', vi: 'cây, thực vật' });
   expect(levels[1].entries.patient.groups.map(group => group.pos)).toEqual(['noun', 'adj']);
+});
+
+it('fixes B1 rows whose meaning did not match the definition and example (VOCAB-017)', () => {
+  const byWord = new Map(levels[2].rows.map(row => [row.word, row]));
+  expect(byWord.get('relative')).toMatchObject({ pos: 'adj', vi: 'tương đối' });
+  expect(byWord.get('sponsor')).toMatchObject({ pos: 'verb', vi: 'tài trợ' });
+  expect(byWord.get('platform')).toMatchObject({ pos: 'noun', vi: 'sân ga' });
+  expect(byWord.get('platform')?.example?.en).toBe('There was only one other person on the platform.');
+  expect(levels[2].entries.relative.groups.map(group => group.pos)).toEqual(['adj', 'noun']);
+  expect(levels[2].entries.platform.groups[0].senses[1].vi).toEqual(['nền tảng']);
+});
+
+it('lists the further senses of the row part of speech among the other uses (treat: "điều trị")', async () => {
+  render(<WordEntryView word="treat" levelId="b1" locale="vi" />);
+  const others = await screen.findByRole('region', { name: 'Các cách dùng khác' });
+  expect(within(others).getAllByRole('heading', { level: 4 }).map(heading => heading.textContent)).toEqual(['động từ', 'danh từ']);
+  expect(within(others).getByText('điều trị, chữa')).toBeVisible();
+  expect(within(others).getByText('Các bác sĩ đã điều trị chân gãy cho anh ấy.')).toBeVisible();
+  expect(within(others).queryByText('đối xử')).toBeNull();
 });
 
 it('shows the part of speech on the row and the other uses, relations and note when a row is expanded', async () => {

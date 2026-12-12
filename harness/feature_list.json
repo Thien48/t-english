@@ -14420,7 +14420,7 @@
       "name": "Extended word entries for A2-C2 and TOEIC word sets (after the A1 pilot)",
       "description": "User-requested 2026-12-12, after the A1 pilot (VOCAB-015) was approved. Mode: STANDARD (static content + presentation; no API, schema or auth). Extend the VOCAB-015 entry format and pipeline (FE/scripts/build-word-entries.mjs <level> --check, data in FE/src/features/word-sets/data/entries/<level>.json) to A2 (793 words), B1 (1054), B2 (591), C1 (286), C2 (215) and TOEIC (1250). One level per pass, in the order A2, B1, B2, C1, C2, TOEIC; each pass has its own review file harness/content-audit/vocab-017-<level>-review.md and is reviewed by the user before the next level starts. Entries are written for this project (Wiktionary stays a reference only, per the user decision of 2026-12-08).",
       "priority": "P2",
-      "status": "pending",
+      "status": "blocked",
       "dependencies": [
         "VOCAB-015"
       ],
@@ -14469,6 +14469,18 @@
       ],
       "verification_evidence": [
         {
+          "requirement_id": "VOCAB-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-12T11:14:07Z",
+          "revision": "9644f3692102dcdda198161cb348e5e258d5170b",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0cdac95d54e986ebe72877ce4645b8200bac79d296d039ea0205e7a5042cc9d5",
+          "cwd": "FE",
+          "scope": "PARTIAL SCOPE: level B1 only (pass 2 of 6), plus two shared fixes found in the pass (word-entry.tsx shows further senses of the row part of speech; build-track-word-sets.mjs takes the track word sense from the entry via the new word-senses-lib.mjs). Files: entries/b1.txt, b1-relations.txt, entries/b1.json, pos-fixes.txt, ngsl.csv, nawl.csv, topics/b1.txt, b1.json, units.json, tracks.json, unit-sets-2.txt, unit-sets-5.txt, track-sets-ielts.txt, build-unit-word-sets.mjs, build-track-word-sets.mjs, word-senses-lib.mjs, data-types.ts (B1 loader), word-entry.tsx, LICENSE.md, README.md, word-entries.test.tsx, track-word-sets.test.tsx, vocab-017-word-entries.spec.ts, harness/content-audit/vocab-017-b1-review.md, harness/evidence-manifest.json; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "node scripts/build-word-entries.mjs b1 --apply-fixes; build-word-sets, apply-word-example-replacements, build-word-entries b1, build-unit-word-sets, build-track-word-sets; build-word-entries a1|a2|b1 --check; build-unit-word-sets --check; build-track-word-sets --check; npm run lint; npm run typecheck; npx vitest run tests/unit; VOCAB017_RUN=2026-12-12-b1 npm run test:e2e -- course-path toeic-path-design toeic-path ui-014-word-set-review unit-words-flip unit-words vocab-012-word-set-learned vocab-015-word-entries vocab-017-word-entries word-quiz word-review word-sets",
+          "summary": "PASS for B1: 1054 entries, 1238 senses; --check up to date for A1, A2 and B1; 224 row fixes on 190 words applied at source, no example replaced; 27 unit words and 16 IELTS track words changed, 10 lines pick sense 2. Found and fixed: the expanded row did not show a second sense of the row part of speech (25 A1/A2 words and many B1 words affected); track words took the row meaning whatever their part of speech. Lint 0, typecheck 0, unit 932/932, e2e 135 passed on 3 projects incl. production build and axe (first run: 4 failures from a non-exact locator, treat matched treatment, fixed in the spec); captures docs/reviews/evidence/VOCAB-017/2026-12-12-b1 (24, in the manifest; A2 repeats removed). After the e2e run only pos-fixes.txt (merged two promote log lines, no data change), the review file and the manifest changed. B2, C1, C2 and TOEIC not started."
+        },
+        {
           "requirement_id": "VOCAB-017-V2",
           "outcome": "pass",
           "checked_at": "2026-12-12T10:50:50Z",
@@ -14492,7 +14504,7 @@
           "summary": "PASS for A2: 793 entries, 906 groups, 912 senses; --check up to date for A1 and A2; 151 row fixes applied at source (5 in NAWL), 26 examples replaced (23 rewrite VOCAB-014-approved sentences), 37 unit words changed with the fixes (degree takes sense 2). Lint 0, typecheck 0, unit 928/928 (entry invariants now run for every level with an entries file), e2e 135 passed on 3 projects incl. production build and axe; captures docs/reviews/evidence/VOCAB-017/2026-12-12 (24, in the manifest). B1, B2, C1, C2 and TOEIC not started."
         }
       ],
-      "blocked_reason": null,
+      "blocked_reason": "Pass 2 (B1) V1 passed; waits for the user V2 review of harness/content-audit/vocab-017-b1-review.md and docs/reviews/evidence/VOCAB-017/2026-12-12-b1 before B2 starts.",
       "existing_implementation": [
         {
           "path": "FE/scripts/build-word-entries.mjs",

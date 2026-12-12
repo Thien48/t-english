@@ -3,6 +3,7 @@
 // Fails on unknown or duplicate words, wrong set sizes, empty fields, and examples or collocations that do not use the word.
 // Usage: node scripts/build-track-word-sets.mjs [--check]   (--check validates without writing)
 import { readFile, writeFile } from 'node:fs/promises';
+import { loadEntries, senseOf } from './word-senses-lib.mjs';
 
 const listDir = new URL('./word-lists/', import.meta.url);
 const dataDir = new URL('../src/features/word-sets/data/', import.meta.url);
@@ -21,6 +22,9 @@ const tsl = {};
 for (const level of [await load('toeic')]) for (const topic of level.topics) for (const set of topic.sets) for (const word of set.words) tsl[word.word] = word;
 // The tracks keep their exam words (CONTENT-010 decision 3a); each word shows its CEFR level. IELTS words take the general
 // word-set level. A TOEIC word takes its CEFR-J level; one CEFR-J does not list falls back to the track's B1 target.
+// VOCAB-017: a track word takes the meaning of its own part of speech from the extended entry (word-senses-lib.mjs);
+// an optional 6th cell picks its nth sense. IELTS words use the general entries, TOEIC words the TOEIC entries.
+const trackEntries = { ielts: await loadEntries(dataDir, ['a1', 'a2', 'b1', 'b2', 'c1', 'c2']), toeic: await loadEntries(dataDir, ['toeic']) };
 const levelOf = (track, word) => track === 'ielts' ? ngsl[word.word].cefr : word.cefr ?? 'B1';
 
 const tracks = { toeic: [], ielts: [] };
@@ -41,8 +45,8 @@ for (const track of Object.keys(tracks)) {
       return;
     }
     const cells = line.split('|').map(cell => cell.trim());
-    if (!set || cells.length !== 5) return fail(`${where}: expected "word | part of speech | Spanish | collocation | example"`);
-    const [word, pos, es, collocation, example] = cells;
+    if (!set || (cells.length !== 5 && cells.length !== 6)) return fail(`${where}: expected "word | part of speech | Spanish | collocation | example [| sense]"`);
+    const [word, pos, es, collocation, example, senseCell] = cells;
     const source = track === 'toeic' ? tsl[word] : ngsl[word];
     if (!source) return fail(`${where}: "${word}" is not in the ${track === 'toeic' ? 'TSL' : 'general word-set'} data`);
     if (seen[track].has(word)) return fail(`${where}: "${word}" is already in unit ${seen[track].get(word)}`);
@@ -55,7 +59,7 @@ for (const track of Object.keys(tracks)) {
     if (!uses(example)) fail(`${where}: the example does not use "${word}"`);
     if (!uses(collocation)) fail(`${where}: the collocation does not use "${word}"`);
     if (!/^[A-Z].*[.?!]$/.test(example)) fail(`${where}: the example must be a full sentence`);
-    set.words.push({ word, pos, ipa: source.ipa, ...(source.ipaAi ? { ipaAi: true } : {}), level: levelOf(track, source), rank: source.rank, en: source.definition, vi: source.vi, es, collocation, example });
+    set.words.push({ word, pos, ipa: source.ipa, ...(source.ipaAi ? { ipaAi: true } : {}), level: levelOf(track, source), rank: source.rank, ...senseOf(trackEntries[track], fail, word, source, pos, senseCell ? Number(senseCell) : 1, where), es, collocation, example });
   });
   tracks[track].sort((a, b) => a.unit - b.unit);
   tracks[track].forEach((entry, at) => {

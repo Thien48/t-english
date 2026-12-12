@@ -399,3 +399,8 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 - Lint, typecheck, unit 928/928, e2e 135 passed; captures VOCAB-017/2026-12-12 (24). Review: harness/content-audit/vocab-017-a2-review.md.
 
 ## 2026-12-12 — VOCAB-017 A2 approved by the user (V2, pass 1 of 6); B1 next
+
+## 2026-12-12 — VOCAB-017 pass 2 (B1) V1 passed; waiting for the user V2
+- 1054 B1 entries (1238 senses), 224 row fixes on 190 words (no example replaced), 27 unit and 16 IELTS track words changed (10 lines pick sense 2).
+- Fixed: expanded row now shows further senses of the row part of speech; track builder takes the sense by part of speech (shared word-senses-lib.mjs).
+- Lint, typecheck, unit 932/932, e2e 135 passed; captures VOCAB-017/2026-12-12-b1 (24). Review: harness/content-audit/vocab-017-b1-review.md.

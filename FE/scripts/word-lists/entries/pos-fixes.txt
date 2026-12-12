@@ -230,3 +230,227 @@ a2|passage|definition|a long, narrow area that connects one place to another|a n
 a2|roughly|definition|in an inexact or imprecise manner|about; not exactly
 a2|pro|vi|chuyên nghiệp|người chuyên nghiệp
 a2|junior|definition|someone lower in rank|lower in rank or younger than others
+b1|relative|vi|họ hàng|tương đối
+b1|fellow|vi|bạn đồng hành|anh chàng, gã
+b1|fellow|definition|someone in the same group or situation; a boy or man|a man or boy
+b1|pupil|definition|1. a child or young person who is being taught; a student; 2. the black round part in the center of the eye that lets in light|a child or young person who is being taught; a student
+b1|sponsor|vi|nhà tài trợ|tài trợ
+b1|twin|vi|sinh đôi|anh/chị/em sinh đôi
+b1|twin|definition|two children born from the same mother at the same time|one of two children born to the same mother at the same time
+b1|champion|vi|nhà vô địch|người bênh vực, người đấu tranh cho
+b1|treat|vi|điều trị, đối xử|đối xử
+b1|treatment|vi|sự điều trị|sự đối xử
+b1|stress|vi|căng thẳng|căng thẳng, lo lắng
+b1|mental|vi|tinh thần|thuộc tinh thần, tâm thần
+b1|anger|vi|sự tức giận|làm tức giận
+b1|pregnant|definition|when women carry a child inside them that is not yet born|having a baby developing inside the body
+b1|tissue|vi|mô, khăn giấy|khăn giấy
+b1|organ|vi|cơ quan|đàn organ
+b1|reproduce|vi|sinh sản|tái tạo, sao chép
+b1|cure|vi|chữa khỏi|cách chữa, thuốc chữa
+b1|genetically|definition|caused or controlled, or by genes|in a way that is related to genes
+b1|hip|definition|the upper part of the leg|the part on each side of the body between the waist and the top of the leg
+b1|taste|vi|nếm, vị|vị
+b1|sheet|vi|tờ giấy, ga trải giường|ga trải giường
+b1|electricity|definition|energy generated positive and negative charges|a form of energy used for light, heat and machines
+b1|tank|vi|bể, xe tăng|bể, bình chứa
+b1|iron|vi|sắt, bàn là|sắt
+b1|pipe|definition|tube a round, hollow piece of metal, plastic, or wood|a tube that carries water, gas or oil
+b1|tire|vi|lốp xe, mệt mỏi|làm mệt
+b1|tire|definition|lose energy and feel that you need to rest|to become tired or make someone tired
+b1|crash|vi|va chạm|đâm, va chạm
+b1|rail|vi|đường sắt|thanh chắn, tay vịn
+b1|rail|definition|long, thin piece of metal|a bar fixed along something to hold or to stop people falling
+b1|vessel|vi|tàu|bình, vật chứa
+b1|score|vi|điểm số|ghi (điểm, bàn)
+b1|observe|definition|to watch carefully; to make a comment|to watch someone or something carefully
+b1|vision|vi|tầm nhìn|thị lực
+b1|vision|definition|ability to see things with your eyes|the ability to see
+b1|academic|definition|related to education or school; (n) educator who works at a college or university|related to education, schools and universities
+b1|observation|definition|careful watching and listening; remark or comment on something you have noticed|the careful watching of someone or something
+b1|highlight|vi|làm nổi bật|điểm nổi bật
+b1|obtain|definition|To be given or to earn something through efforts|to get something, often through effort
+b1|classify|definition|To arrange things into groups of similar items|to arrange things into groups of similar items
+b1|consonant|definition|a speech sound; any letter in the alphabet that is not a vowel.|a speech sound that is not a vowel, such as b, d or s
+b1|tense|vi|thì, căng thẳng|căng
+b1|meaningful|definition|Having importance; showing someone's intention|having a clear meaning or importance
+b1|service|vi|dịch vụ|bảo dưỡng
+b1|fund|vi|quỹ|cấp vốn, tài trợ
+b1|total|vi|tổng cộng|tổng số
+b1|firm|vi|công ty|chắc, cứng
+b1|management|vi|sự quản lý|ban quản lý
+b1|worth|definition|how much something is worth; the value of something|having a particular value
+b1|operation|vi|hoạt động, ca mổ|sự hoạt động, sự vận hành
+b1|application|vi|đơn, ứng dụng|đơn (xin)
+b1|responsibility|definition|state of being dependable or reliable|a duty to deal with or take care of something
+b1|pound|vi|bảng Anh|pao (đơn vị cân)
+b1|estimate|vi|ước tính|bản ước tính, sự ước tính
+b1|responsible|definition|having the duty of dealing with something; being the cause or creator of something; behaving in a mature and reasonable manner|having the duty of dealing with something or taking care of someone
+b1|launch|vi|ra mắt|phóng
+b1|chief|vi|người đứng đầu|chính, chủ yếu
+b1|chief|definition|most important one|most important; main
+b1|commercial|vi|thương mại|quảng cáo (truyền hình, radio)
+b1|monitor|vi|màn hình, giám sát|màn hình
+b1|switch|vi|công tắc, chuyển|chuyển, bật/tắt
+b1|switch|definition|to change from one thing to another; a thing you move to change from one thing to another|to change from one thing to another; to turn a machine on or off
+b1|representative|vi|người đại diện|tiêu biểu, đại diện
+b1|capacity|vi|sức chứa, năng lực|sức chứa
+b1|signal|definition|An action, change, or process that gives information about something|an action or sound that gives information or a message
+b1|channel|definition|1. a narrow, deep body of water used by ships; 2. a system used for sending something from one place or person to another|a television station
+b1|guarantee|vi|bảo đảm|bảo đảm, bảo hành
+b1|permit|vi|cho phép, giấy phép|cho phép
+b1|foundation|vi|nền móng, quỹ|nền móng
+b1|deposit|vi|tiền gửi, đặt cọc|tiền đặt cọc
+b1|deposit|definition|money that is given for a special purpose such as proof that you will buy something, or as savings in a bank|money you pay first when you agree to buy or rent something
+b1|establishment|vi|cơ sở, sự thành lập|cơ sở (kinh doanh)
+b1|promotion|vi|khuyến mãi, thăng chức|sự thăng chức
+b1|boom|vi|sự bùng nổ|nổ vang, vang dội
+b1|slot|vi|khe, vị trí|khe
+b1|plug|definition|an electrical connector; to fill or close tightly so liquid or air cannot pass|an object that connects a machine to the electricity supply
+b1|athletic|vi|thuộc điền kinh|khỏe mạnh, cường tráng
+b1|process|vi|quá trình|xử lý
+b1|press|vi|báo chí, nhấn|nhấn, ấn
+b1|medium|vi|phương tiện, trung bình|trung bình, vừa
+b1|medium|definition|middle size, something between other things|of middle size or amount
+b1|link|vi|liên kết|nối, liên kết
+b1|access|vi|truy cập|lối vào, quyền tiếp cận
+b1|movement|vi|phong trào, chuyển động|chương (bản nhạc)
+b1|status|vi|địa vị, tình trạng|địa vị
+b1|struggle|vi|đấu tranh|vật lộn, chật vật
+b1|conflict|vi|xung đột|mâu thuẫn, trái ngược
+b1|equal|vi|bình đẳng|bằng nhau
+b1|aid|vi|viện trợ|giúp đỡ, hỗ trợ
+b1|deny|definition|to refuse to allow or accept something|to say that something is not true
+b1|suspect|vi|nghi phạm, nghi ngờ|nghi ngờ
+b1|secure|vi|an toàn, bảo đảm|giữ chặt, bảo vệ
+b1|poll|vi|cuộc thăm dò|thăm dò ý kiến
+b1|protest|vi|biểu tình|phản đối, biểu tình
+b1|command|vi|mệnh lệnh|ra lệnh
+b1|criminal|definition|related to illegal activity; (n) a person who has done a crime|a person who has committed a crime
+b1|settlement|vi|khu định cư, sự giải quyết|sự dàn xếp, thỏa thuận
+b1|trace|vi|dấu vết|truy tìm, lần ra
+b1|authority|vi|chính quyền, thẩm quyền|chính quyền, nhà chức trách
+b1|assignment|definition|A duty that you are give to do (especially in the armed forces)|a piece of work given to a student or worker
+b1|discrimination|definition|the ability to recognize the difference between things; treating different groups of people unfairly|treating a person or group unfairly because of who they are
+b1|admission|vi|sự nhận vào|sự thừa nhận
+b1|socially|definition|being with other people|in a way that involves meeting and spending time with other people
+b1|traditionally|definition|something done in a customary or traditional manner|in a way that has been done for a long time
+b1|slavery|definition|(n,) the state of being a slave|the system of owning people as slaves
+b1|artistic|definition|Being able to paint, write music, etc.; creative|showing skill and imagination in art
+b1|goodness|vi|lòng tốt|chất bổ
+b1|platform|vi|nền tảng|sân ga
+b1|platform|definition|a raised area for people to stand on|a raised area next to the track where people get on and off trains
+b1|journal|vi|tạp chí|nhật ký
+b1|craft|vi|nghề thủ công|làm thủ công, chế tác
+b1|luxury|vi|xa xỉ|sự xa xỉ, đồ xa xỉ
+b1|server|vi|máy chủ|người phục vụ
+b1|breed|vi|giống, sinh sản|nuôi, gây giống
+b1|stem|vi|thân cây, bắt nguồn|thân cây, cuống
+b1|log|vi|nhật ký, khúc gỗ|khúc gỗ
+b1|strip|vi|dải, tước bỏ|tước bỏ
+b1|strip|definition|to take something away from (someone)|to take something away from someone
+b1|mount|vi|gắn, leo lên|gắn, treo lên
+b1|mount|definition|to organize and begin an action; to attach to a support|to fix something onto a wall or support
+b1|flash|vi|tia sáng|lóe sáng, nhấp nháy
+b1|flash|definition|sudden bright light|to shine brightly for a moment
+b1|terminal|vi|đầu cuối, nhà ga|nhà ga
+b1|terminal|definition|the end of something|a building where passengers start or end a journey by plane, bus or ship
+b1|basin|vi|lưu vực, chậu|chậu rửa
+b1|pole|vi|cực, cột|cột
+b1|dioxide|definition|an oxide containing two oxides per molecule|a chemical compound with two oxygen atoms, as in carbon dioxide
+b1|minus|definition|(prep) being less than zero in number|used when one number is taken away from another
+b1|regard|vi|coi như|nhìn kỹ, quan sát
+b1|regard|definition|to pay attention to someone or something|to look at someone or something carefully
+b1|comment|definition|something you say; give an opinion; remark|something that you say or write that gives an opinion
+b1|appeal|vi|kêu gọi, hấp dẫn|kháng cáo
+b1|term|vi|thuật ngữ, kỳ hạn|học kỳ
+b1|term|definition|fixed period of weeks for learning at school|a period of weeks when school or university classes take place
+b1|approach|vi|tiếp cận|đến gần
+b1|rest|vi|phần còn lại, nghỉ ngơi|sự nghỉ ngơi
+b1|risk|vi|rủi ro|liều, mạo hiểm
+b1|standard|vi|tiêu chuẩn|chuẩn
+b1|standard|definition|accepted level of quality; an official measurement|normal, usual or accepted as correct
+b1|demand|vi|nhu cầu, đòi hỏi|đòi hỏi, yêu cầu
+b1|cell|vi|tế bào, ô|điện thoại di động
+b1|cell|definition|short for 'cellphone'|a mobile phone
+b1|relate|vi|liên quan|đồng cảm, thấu hiểu
+b1|relate|definition|to understand or sympathize with someone or something|to understand someone's feelings or situation
+b1|aim|vi|nhắm đến|sự nhắm, khả năng ngắm
+b1|associate|vi|liên kết|cộng sự, đối tác
+b1|object|vi|vật thể|phản đối
+b1|extend|vi|mở rộng|duỗi ra
+b1|stick|vi|dính, cây gậy|cây gậy
+b1|flow|vi|dòng chảy|chảy
+b1|progress|vi|tiến bộ|tiến triển
+b1|decline|vi|suy giảm|từ chối
+b1|grant|vi|cấp, trợ cấp|cho phép, cấp
+b1|surface|vi|bề mặt|bề ngoài, trên bề mặt
+b1|shift|vi|thay đổi, ca làm|dịch chuyển, thay đổi
+b1|shift|definition|to change in position or direction|to move or change position or direction
+b1|adopt|vi|nhận nuôi, áp dụng|nhận nuôi
+b1|adopt|definition|to take on responsibility for something|to take another person's child into your family as your own
+b1|promote|vi|thúc đẩy, thăng chức|quảng bá, thúc đẩy
+b1|engage|vi|tham gia|tham gia, tương tác
+b1|settle|vi|định cư, giải quyết|định cư
+b1|commit|vi|cam kết|phạm (tội, lỗi)
+b1|cycle|vi|chu kỳ, đạp xe|chu kỳ, vòng đời
+b1|cycle|definition|series of regular and repeated actions|a series of events that happen again and again in the same order
+b1|capture|vi|bắt giữ, ghi lại|bắt giữ
+b1|reserve|definition|1. (v) to arrange to use a room or table at a particular time; 2. (n) a store of something|to arrange to use a room, table or seat at a particular time
+b1|attach|vi|đính kèm|coi trọng, gắn (tầm quan trọng)
+b1|attach|definition|to be associated or connected with|to think that something has a particular quality or importance
+b1|reward|vi|phần thưởng|thưởng
+b1|lean|definition|to bend or move someone's body in a particular direction; (adj) very little fat|to bend your body or rest it against something
+b1|counter|vi|quầy, phản đối|quầy
+b1|entertain|vi|giải trí, tiếp đãi|giải trí, mua vui
+b1|entertain|definition|to take care of guests by helping them enjoy their time|to interest and amuse people
+b1|revise|vi|ôn tập, sửa lại|ôn tập
+b1|revise|definition|to make changes to improve something|to study again what you have learned before an exam
+b1|substitute|vi|thay thế|người thay thế, vật thay thế
+b1|intermediate|definition|between|between two levels, for example between beginner and advanced
+b1|interact|definition|an action that is answered by a reaction, verbal or physical|to talk or do things together with other people
+b1|separation|definition|a line that separates; a point of parting; a gap|the act of separating things or people
+b1|complement|vi|bổ sung|thứ bổ sung, phần bổ trợ
+b1|arrow|definition|a symbol to give direction; a long piece of wood shot from a bow|a sign that points in a direction
+b1|bang|vi|tiếng nổ|đập mạnh, đóng sầm
+b1|serious|definition|needing thought or concentration; important; in a sober manner|bad or dangerous; needing careful thought
+b1|positive|definition|good or useful in qualities, constructive, confident|hopeful and confident; thinking about what is good
+b1|unless|definition|negative of 'if'|if not; except if
+b1|aware|vi|nhận thức|biết, nhận thức được
+b1|directly|vi|trực tiếp|thẳng thắn
+b1|alternative|vi|thay thế|sự lựa chọn khác
+b1|alternative|definition|other choices|something you can choose instead of something else
+b1|critical|vi|quan trọng, phê phán|quan trọng, then chốt
+b1|volume|vi|âm lượng, khối lượng|âm lượng
+b1|bond|vi|mối liên kết|mối gắn kết
+b1|bond|definition|something that joins or connects people, groups, or parts; a duty or promise to another; glue|something that joins people together, such as shared feelings or interests
+b1|atmosphere|definition|The mixture of gases surrounding the Earth; the feeling that a place or situation gives you|the feeling that a place or situation gives you
+b1|entry|vi|lối vào, mục|sự đi vào, lối vào
+b1|joint|definition|1. (n.) place where two things meet; 2. (adj.) done together|done or shared by two or more people
+b1|closely|vi|chặt chẽ|sát, gần
+b1|variable|vi|biến số|hay thay đổi
+b1|personally|vi|cá nhân tôi|về phần mình, theo ý riêng
+b1|personally|definition|by a specific person, and not by anyone else|used to show that you are giving your own opinion
+b1|gay|definition|person attracted to someone of the same sex|attracted to people of the same sex
+b1|routine|vi|thói quen hằng ngày|thông thường, thường lệ
+b1|routine|definition|happening or done regularly or frequently|done as a normal part of a job or process
+b1|steady|vi|đều đặn|vững
+b1|demonstration|vi|sự chứng minh|sự trình diễn, buổi giới thiệu
+b1|demonstration|definition|explanation of how something works|the act of showing how something works
+b1|vice|vi|phó, thói xấu|thói xấu
+b1|vice|definition|type of evildoing|a bad habit or quality
+b1|dependent|vi|phụ thuộc|người phụ thuộc
+b1|visual|definition|something to look at with the eyes|relating to seeing
+b1|rid|definition|to no longer be wanted so you throw it away|to remove something or someone that you do not want
+b1|impressive|definition|something makes someone admire or respect|making people admire or respect it
+b1|composition|vi|thành phần, bài sáng tác|thành phần, cơ cấu
+b1|composition|definition|something that is created from different parts to make something new|the parts or people that make up something
+b1|attraction|vi|sự thu hút|điểm tham quan
+b1|attachment|vi|sự gắn bó, tệp đính kèm|sự gắn bó
+b1|bound|vi|nhất định, bị ràng buộc|nhảy vọt, chạy nhảy
+b1|bound|definition|to go to a specified place; to jump|to move quickly with long jumping steps
+b1|outer|definition|on or around something|on the outside of something
+b1|neutral|definition|not involved; without strong feeling; without electrical charge; not acidic or alkaline|not supporting either side in an argument or war
+b1|definite|definition|Not likely to change; clearly decided|certain and not likely to change; clearly decided
+b1|positively|vi|tích cực|chắc chắn, hoàn toàn
+b1|promote|definition|to try to encourage the popularity and sales of a product|to help something to sell or become popular or successful

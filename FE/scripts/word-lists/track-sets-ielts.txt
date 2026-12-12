@@ -68,9 +68,9 @@ device | noun | dispositivo | an electronic device | Many people carry more than
 electronic | adjective | electrónico | electronic equipment | Recycling electronic equipment protects the environment.
 digital | adjective | digital | digital technology | Digital technology has changed the way we shop.
 database | noun | base de datos | store in a database | The results are stored in a database.
-platform | noun | plataforma | an online platform | Many teachers now use an online platform for homework.
+platform | noun | plataforma | an online platform | Many teachers now use an online platform for homework. | 2
 website | noun | sitio web | visit a website | You can find the full report on our website.
-server | noun | servidor | a network server | The server was down for two hours.
+server | noun | servidor | a network server | The server was down for two hours. | 2
 mechanism | noun | mecanismo | a simple mechanism | The clock has a very simple mechanism.
 generate | verb | generar | generate electricity | Wind turbines generate electricity without producing smoke.
 extract | verb | extraer | extract information | The program can extract information from any document.
@@ -116,7 +116,7 @@ legislation | noun | legislación | new legislation | New legislation protects w
 regulate | verb | regular | regulate prices | The government tries to regulate the price of medicine.
 restriction | noun | restricción | impose a restriction | The city placed a restriction on large trucks.
 freedom | noun | libertad | freedom of speech | Freedom of speech is protected by law.
-equal | adjective | igual | equal rights | All citizens should have equal rights.
+equal | adjective | igual | equal rights | All citizens should have equal rights. | 2
 democracy | noun | democracia | a modern democracy | A strong press is important in a democracy.
 violence | noun | violencia | reduce violence | The program aims to reduce violence among young people.
 protest | noun | protesta | a peaceful protest | Thousands joined a peaceful protest in the capital.
@@ -212,7 +212,7 @@ ancient | adjective | antiguo | ancient history | The museum has a large collect
 historical | adjective | histórico | a historical event | The film is based on a historical event.
 fashion | noun | moda | the fashion industry | The fashion industry employs many young designers.
 concert | noun | concierto | attend a concert | We attended a concert in the park.
-journal | noun | revista científica, diario | a scientific journal | The results were published in a scientific journal.
+journal | noun | revista científica, diario | a scientific journal | The results were published in a scientific journal. | 2
 literary | adjective | literario | a literary prize | The author won a famous literary prize.
 theme | noun | tema | the main theme | The main theme of the book is friendship.
 drama | noun | drama | a television drama | The television drama about a doctor was very popular.
@@ -246,7 +246,7 @@ hesitate | verb | dudar | hesitate to ask | Please do not hesitate to ask for he
 
 ## 38 | ielts | Academic verbs for arguments | Động từ học thuật để lập luận | Verbos académicos para argumentar
 contribute | verb | contribuir | contribute to | Exercise contributes to better sleep.
-adopt | verb | adoptar | adopt a policy | The city adopted a new policy on waste.
+adopt | verb | adoptar | adopt a policy | The city adopted a new policy on waste. | 2
 combine | verb | combinar | combine two methods | The study combined two methods of teaching.
 promote | verb | promover | promote health | Schools should promote healthy eating.
 expand | verb | ampliar | expand a business | The firm plans to expand its business abroad.

@@ -1,6 +1,6 @@
 word,rank,definition
 repertoire,1,a collection of skills or accomplishments.
-obtain,2,To be given or to earn something through efforts
+obtain,2,"to get something, often through effort"
 distribution,3,the way something is shared out or spread over an area
 parameter,4,"a characteristic or constant factor, a limit."
 aspect,5,"an element, feature, or quality of something"
@@ -33,7 +33,7 @@ theorem,31,a statement that can be proved
 algorithm,32,a step-by-step problem-solving feature
 fluid,33,a material that can easily flow. e.g. water
 developmental,34,concerning the development or growth
-bound,35,to go to a specified place; to jump
+bound,35,to move quickly with long jumping steps
 molecular,36,about or caused by molecules
 transformation,37,a complete change in shape or form of something
 spatial,38,about space
@@ -106,7 +106,7 @@ magnetic,104,"having the properties of a magnet, being able to attract."
 configuration,105,a shape or outline; a method of arrangement
 numerical,106,includes numbers
 namely,107,"that is to say, specifically"
-intermediate,108,between
+intermediate,108,"between two levels, for example between beginner and advanced"
 transmission,109,an electronic signal that has been sent by radio waves; a force that has been transferred from one machine to another
 dose,110,an amount of medicine to be taken at any one time
 occurrence,111,specific instance of something happening
@@ -154,7 +154,7 @@ explicitly,152,clearly; specifically
 evident,153,"plain, clear"
 conceptual,154,characterized by concepts or the forming of concepts
 detection,155,the act of discovering something or solving a crime
-interact,156,"an action that is answered by a reaction, verbal or physical"
+interact,156,to talk or do things together with other people
 neural,157,about the nerves or nervous system
 chronic,158,over a long time; serious
 integral,159,part of something
@@ -168,7 +168,7 @@ sphere,166,a round 3D object. e.g. a ball
 instability,167,not stable; changeable
 mediate,168,"to bring about an agreement between persons or groups, act as a helper"
 specification,169,a detailed description of the design and materials used to make something.
-classify,170,To arrange things into groups of similar items
+classify,170,to arrange things into groups of similar items
 physician,171,a medical doctor
 computation,172,the act of calculating; method of computing
 oral,173,by mouth
@@ -190,7 +190,7 @@ morphology,188,"the study of the forms and structures of plants, animals and wor
 thereby,189,by that means; because of that
 syntax,190,"the study of a system, such as the system of words in a sentence"
 defect,191,a problem; a fault
-separation,192,a line that separates; a point of parting; a gap
+separation,192,the act of separating things or people
 convergence,193,coming together
 sufficiently,194,to a degree great enough to do something
 valid,195,sound; just; well-founded
@@ -219,7 +219,7 @@ diverse,217,very different from each other
 diagnostic,218,to do with finding out the cause of a problem
 continuity,219,continued existence; fact of not stopping
 variability,220,(statistics) degree scores depart from the mean
-outer,221,on or around something
+outer,221,on the outside of something
 notation,222,a set of written signs or shapes that are used in music or mathematics
 probe,223,a system or piece of equipment that is used to get information; in medicine: a long thin instrument used for looking inside your body
 migration,224,the process by which people or animals move to another place
@@ -246,7 +246,7 @@ partition,244,"a wall, screen, or piece of glass used to separate one area from 
 initiate,245,to start
 autonomy,246,the power to make independent decisions
 inhibit,247,to make it difficult for a process to start or continue in a normal way
-consonant,248,a speech sound; any letter in the alphabet that is not a vowel.
+consonant,248,"a speech sound that is not a vowel, such as b, d or s"
 biology,249,the study of living things
 scenario,250,an outline; an imagined sequence of events in a plan or project
 conditional,251,depending (on)
@@ -262,7 +262,7 @@ logical,260,sensible; reasonable
 calculus,261,a type of mathematics used for calculating such things as the slopes of curves
 usage,262,the way something is used
 longitudinal,263,going from the top to the bottom of something
-neutral,264,not involved; without strong feeling; without electrical charge; not acidic or alkaline
+neutral,264,not supporting either side in an argument or war
 marginal,265,very small; on the edge; not important
 client,266,person paying for professional services
 characterization,267,the way someone or something is described
@@ -344,7 +344,7 @@ simulate,342,"to look, feel, or behave like something; to copy"
 dense,343,very thick and difficult to see/get through
 ecology,344,"the study of plants, animals, people, and their environments"
 null,345,having no impact
-terminal,346,the end of something
+terminal,346,"a building where passengers start or end a journey by plane, bus or ship"
 informal,347,not official; not done by the rules
 discharge,348,to release someone or something
 adaptive,349,able to adjust to new conditions
@@ -359,7 +359,7 @@ occupation,357,a career or regular job
 equivalence,358,when something is equal to something else
 pragmatic,359,"dealing with problems in a reasonable, practical manner"
 productivity,360,rate at which something is made or that people work
-arrow,361,a symbol to give direction; a long piece of wood shot from a bow
+arrow,361,a sign that points in a direction
 reproduce,362,to make a copy of something
 commentary,363,explanation or discussion of a written work/event
 residue,364,left over after part or most is taken away
@@ -373,7 +373,7 @@ suicide,371,the act of purposely killing yourself because you no longer wish to 
 pi,372,the ratio of the circumference to the diameter of a circle; approximately equal to 3.14
 monkey,373,"an animal related to humans, which lives in trees"
 habitat,374,"the natural place, or type of place, where a plant or animal lives"
-assignment,375,A duty that you are give to do (especially in the armed forces)
+assignment,375,a piece of work given to a student or worker
 replicate,376,"to repeat something, such as an experiment, study or process"
 mechanical,377,using or having to do with machines
 disability,378,a condition that limits a person's ability to do something
@@ -392,7 +392,7 @@ static,390,being unchangeable or unmovable
 consent,391,to agree to something or allow someone to do something
 substrate,392,a substance which a catalyst or enzyme has an effect on
 straightforward,393,easy to do or understand; not complicated
-discrimination,394,the ability to recognize the difference between things; treating different groups of people unfairly
+discrimination,394,treating a person or group unfairly because of who they are
 separately,395,not with another person or thing
 randomize,396,to arrange in a random order
 sensory,397,"referring to the five senses (hearing, sight, smell, taste and touch)"
@@ -461,7 +461,7 @@ sketch,459,a drawing made quickly that lacks detail
 justification,460,a reason or fact that explains why something happens or exists
 lifetime,461,the time between birth and death
 binary,462,"having two parts; using only 2 numbers, 1 and 0"
-definite,463,Not likely to change; clearly decided
+definite,463,certain and not likely to change; clearly decided
 contour,464,the shape of the outside edge of something
 execution,465,killing a person as a (usually legal) punishment
 rhythm,466,a pattern of sound and beats in music
@@ -479,7 +479,7 @@ philosopher,477,a person who studies ideas about things such as the meaning of l
 pronounce,478,to make the sound of a word or letter with your voice
 workshop,479,a brief intensive course for a small group; emphasizes problem solving
 objection,480,reason for not supporting or agreeing with a plan
-meaningful,481,Having importance; showing someone's intention
+meaningful,481,having a clear meaning or importance
 wavelength,482,the size of a wave; a shared understanding
 diagnose,483,"to determine the cause of something, e.g. an illness"
 accent,484,a way of speaking that shows your dialect or class
@@ -503,7 +503,7 @@ sophisticate,501,to make more complex or refined
 accelerate,502,to increase the speed or rate of something
 exponential,503,a constant e raised to a power equal to a given expression: e.g. e3x is the exponential of 3x.
 formally,504,in a formal manner; officially
-socially,505,being with other people
+socially,505,in a way that involves meeting and spending time with other people
 accurately,506,exactly and without any mistakes; correctly
 influential,507,having the power to cause change; having influence
 progression,508,process of developing over time
@@ -542,7 +542,7 @@ bulk,540,big size; largeness; heaviness
 terminology,541,specific words and expressions used in a particular field
 vegetation,542,plants
 triangle,543,a closed shape with three straight sides
-traditionally,544,something done in a customary or traditional manner
+traditionally,544,in a way that has been done for a long time
 execute,545,"To kill someone, usually as an official punishment"
 intensive,546,needing great effort for a short period of time
 reconstruct,547,to rebuild something after it has been destroyed
@@ -633,8 +633,8 @@ retrieve,631,to find and get something from somewhere
 presume,632,to think that something is probably true
 rationality,633,being able to think clearly
 stereotype,634,"an idea or belief about what someone or something is like, often unfair or untrue"
-slavery,635,"(n,) the state of being a slave"
-artistic,636,"Being able to paint, write music, etc.; creative"
+slavery,635,the system of owning people as slaves
+artistic,636,showing skill and imagination in art
 faculty,637,the teachers in a school or college
 anthropology,638,the study of human origins and the development of society
 antibiotic,639,concerning medicine that is used to fight certain diseases
@@ -700,7 +700,7 @@ parenthesis,698,"one of two symbols ( and ), used in writing"
 noble,699,having personal qualities that people admire
 potassium,700,"a common, soft, silvery white metal that is usually used for farming or industrial purposes"
 reactive,701,easily reacting to; responsive
-genetically,702,"caused or controlled, or by genes"
+genetically,702,in a way that is related to genes
 bacteria,703,the very small creatures that sometimes cause disease in humans and animals
 wisdom,704,knowledge gained from experience in life
 crude,705,"basic or made without skill, such as a crude drawing"
@@ -726,7 +726,7 @@ damp,724,a little wet
 economically,725,in an efficient manner; without using too much effort
 critically,726,in a way that is serious or dangerous; vitally
 secrete,727,to produce a liquid
-hip,728,the upper part of the leg
+hip,728,the part on each side of the body between the waist and the top of the leg
 plantation,729,"a large area of plants, usually in a hot climate"
 prejudice,730,"an unreasonable hatred for a group of people, usually a race or a religion"
 onwards,731,forward
@@ -737,7 +737,7 @@ domination,735,authority; rule; control
 undergraduate,736,a college student who is working toward his or her first degree
 soluble,737,"can be mixed with a liquid, e.g. salt is soluble in water"
 innate,738,present in a person or animal from the time of birth
-dioxide,739,an oxide containing two oxides per molecule
+dioxide,739,"a chemical compound with two oxygen atoms, as in carbon dioxide"
 goat,740,small animal with beard and horns
 emit,741,"formal to release or send out (a gas, etc)"
 confound,742,"to confuse and greatly surprise someone, so that they are unable to explain a situation"
@@ -799,7 +799,7 @@ painful,797,causing or feeling physical pain or hurt
 industrialization,798,process of creating and developing many businesses
 lab,799,laboratory; a place to do scientific experiments
 seminar,800,a small class at a college or university
-minus,801,(prep) being less than zero in number
+minus,801,used when one number is taken away from another
 conduction,802,"the transmission of heat, electricity or sound"
 audio,803,concerning sound
 subtract,804,"to take away, e.g. 20 - 5 = 15"
@@ -840,7 +840,7 @@ slab,838,"a thick, flat slice of something"
 hedge,839,a fence made with small trees; avoid or try to avoid fulfilling
 spray,840,to make water or liquid fly in very small drops
 cinema,841,a place for showing movies
-plug,842,an electrical connector; to fill or close tightly so liquid or air cannot pass
+plug,842,an object that connects a machine to the electricity supply
 naked,843,not wearing any clothes; without covering
 indifference,844,a lack of enthusiasm or interest in things; seeming not to care
 erase,845,to remove written information or information on a computer memory

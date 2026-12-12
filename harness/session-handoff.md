@@ -1,5 +1,10 @@
 # Session handoff
 
+## 2026-12-12 (latest, VOCAB-017 B1)
+- VOCAB-017 pass 2 (B1) V1 passed; blocked on the user's V2: harness/content-audit/vocab-017-b1-review.md and docs/reviews/evidence/VOCAB-017/2026-12-12-b1 (24).
+- Shared fixes in this pass: further senses of the row part of speech now show in the expanded row (also A1/A2); IELTS track words take their part-of-speech sense (word-senses-lib.mjs).
+- After approval: B2 (591) → C1 → C2 → TOEIC.
+
 ## 2026-12-12 (latest, after approvals)
 - Completed today: VOCAB-011, COURSE-006, JPN-006/008/009/010, VOCAB-015, VOCAB-013, UI-013, UI-014, AUTH-005.
 - Open: IPA-009 V3 (prosody.ts, 72 items, named UK dictionary). Deferred: IPA-003, OPS-002, OPS-003, SPEAKING-002, WRITING-002.

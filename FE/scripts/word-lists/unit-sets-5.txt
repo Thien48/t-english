@@ -80,7 +80,7 @@ expert | noun | experto | She is an expert in marketing.
 growth | noun | crecimiento | The company had strong growth this year.
 advantage | noun | ventaja | Speaking English is a big advantage.
 benefit | noun | beneficio, ventaja | Free lunch is one benefit of the job.
-launch | verb | lanzar | They will launch a new phone in May.
+launch | verb | lanzar | They will launch a new phone in May. | 2
 advertise | verb | anunciar | We advertise our products online.
 consumer | noun | consumidor | Consumers want cheaper prices.
 discuss | verb | discutir, hablar de | Let's discuss this at the meeting.

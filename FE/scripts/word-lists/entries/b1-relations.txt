@@ -1,0 +1,1412 @@
+# VOCAB-017: synonyms, antonyms, collocations and word family for the B1 entries, written for this project (awaiting review).
+# word|+pos|synonyms (comma)|antonyms (comma)|collocations (semicolon)    one line per part of speech that has any
+# word|~|word family (comma)
+sometimes|+adv|occasionally, at times|always, never|
+current|+adj|present, existing|former, past|current events; current job; the current situation
+current|~|currently, currency
+former|+adj|previous, earlier|current, future|former president; former student; the former
+previous|+adj|earlier, former, prior|next, following|previous day; previous year; previous job
+previous|~|previously
+immediately|+adv|at once, right away, instantly|later|immediately after; leave immediately
+immediately|~|immediate
+suddenly|+adv|all of a sudden|gradually|suddenly realize; suddenly stop
+suddenly|~|sudden
+eventually|+adv|finally, in the end||eventually decide; eventually find
+annual|+adj|yearly||annual report; annual meeting; annual income
+annual|~|annually
+individual|+noun|person|group|every individual; private individual
+individual|~|individually, individuality
+none|+pron||all|none of; none at all; none of them
+relative|+adj|comparative|absolute|relative calm; relative ease
+relative|+noun|relation, family member||close relative; distant relative
+relative|~|relatively, relation, relate
+marriage|+noun|wedding|divorce|happy marriage; marriage proposal
+marriage|~|marry, married
+victim|+noun|||murder victim; flood victim; fall victim to
+resident|+noun|inhabitant, local|visitor|local resident; foreign resident
+resident|~|reside, residence, residential
+identity|+noun|||identity card; proof of identity; national identity
+identity|~|identify, identification, identical
+witness|+noun|observer||key witness; eye witness
+fellow|+adj|||fellow students; fellow workers; fellow citizens
+folk|+noun|people||country folk; old folk; folk music
+enemy|+noun|opponent, foe|friend, ally|make an enemy; common enemy
+gentleman|+noun|||a real gentleman; a true gentleman
+governor|+noun|||state governor; the governor of
+specialist|+noun|expert||heart specialist; see a specialist
+specialist|~|special, specialize, specialty
+prisoner|+noun|inmate||political prisoner; take prisoner
+prisoner|~|prison, imprison
+pupil|+noun|student|teacher|primary school pupil; former pupil
+supporter|+noun|fan, follower|opponent|football supporter; strong supporter
+supporter|~|support, supportive
+designer|+noun|||fashion designer; web designer; graphic designer
+designer|~|design
+adviser|+noun|consultant||financial adviser; special adviser
+adviser|~|advise, advice, advisory
+competitor|+noun|rival, opponent|partner|main competitor; strong competitor
+competitor|~|compete, competition, competitive
+membership|+noun|||membership card; membership fee
+membership|~|member
+sponsor|+verb|fund, support||sponsor a team; sponsor an event
+sponsor|~|sponsorship
+dealer|+noun|seller, trader|buyer|car dealer; art dealer
+dealer|~|deal
+historian|+noun|||art historian; military historian
+historian|~|history, historical, historic
+twin|+noun|||twin brother; twin sister; identical twins
+buyer|+noun|purchaser, customer|seller|first-time buyer; potential buyer
+buyer|~|buy
+champion|+noun|supporter, defender||world champion; champion of
+champion|~|championship
+publisher|+noun|||book publisher; music publisher
+publisher|~|publish, publication
+poet|+noun|writer||famous poet; national poet
+poet|~|poem, poetry, poetic
+scholar|+noun|academic, expert||Chinese scholar; visiting scholar
+scholar|~|scholarship, scholarly
+racial|+adj|ethnic||racial discrimination; racial equality
+racial|~|race, racism, racist
+mayor|+noun|||elect a mayor; the mayor of
+foot|+noun|||on foot; at the foot of; set foot in
+foot|~|feet, football, footstep
+treat|+verb|handle, deal with||treat badly; treat someone like; treat with respect
+treat|~|treatment
+treatment|+noun|handling||unfair treatment; special treatment; receive treatment
+suffer|+verb|undergo, endure||suffer from; suffer a loss; suffer pain
+suffer|~|suffering
+disease|+noun|illness, sickness|health|heart disease; catch a disease; spread of disease
+stress|+verb|worry||stress out; stress about
+stress|~|stressful, stressed
+sex|+noun|gender||the opposite sex; sex education
+sex|~|sexual
+pain|+noun|ache, hurt|comfort|in pain; back pain; feel pain
+pain|~|painful, painless
+desire|+verb|want, wish for||desire to
+desire|~|desirable
+spirit|+noun|soul, mind|body|team spirit; in high spirits; fighting spirit
+spirit|~|spiritual
+cancer|+noun|||lung cancer; breast cancer; cancer patient
+skin|+noun|||dry skin; skin care; skin cancer
+confidence|+noun|self-belief|doubt|lack confidence; gain confidence; with confidence
+confidence|~|confident, confidently
+finger|+noun|||cross your fingers; point a finger; little finger
+breath|+noun|||take a deep breath; out of breath; hold your breath
+breath|~|breathe
+mental|+adj|psychological|physical|mental health; mental illness
+mental|~|mentally
+bore|+verb|tire|interest, excite|bore to death
+bore|~|boring, bored, boredom
+emotion|+noun|feeling||strong emotion; show emotion; mixed emotions
+emotion|~|emotional, emotionally
+injury|+noun|wound, harm||serious injury; head injury; suffer an injury
+injury|~|injure, injured
+emotional|+adj|moving, touching|unemotional|emotional support; emotional problems
+disappoint|+verb|let down|please, satisfy|disappoint someone; sorry to disappoint
+disappoint|~|disappointed, disappointing, disappointment
+soul|+noun|spirit|body|heart and soul; a kind soul
+proud|+adj|pleased|ashamed|proud of; very proud
+proud|~|pride, proudly
+illness|+noun|sickness, disease|health|serious illness; mental illness
+illness|~|ill
+comfort|+noun|ease|discomfort|in comfort; comfort zone
+comfort|~|comfortable, comfortably
+gene|+noun|||carry a gene; gene therapy
+gene|~|genetic, genetics
+calm|+adj|relaxed, peaceful, quiet|nervous, anxious|stay calm; keep calm; calm down
+calm|~|calmly
+delight|+noun|joy, pleasure|disappointment|to my delight; with delight
+delight|~|delighted, delightful
+protein|+noun|||high in protein; protein shake
+laughter|+noun|laughing|tears|burst into laughter; full of laughter
+laughter|~|laugh
+honest|+adj|truthful, sincere|dishonest|to be honest; honest answer
+honest|~|honesty, honestly, dishonest
+symptom|+noun|sign||early symptoms; show symptoms
+stare|+verb|gaze|glance|stare at; stare into space
+depression|+noun|sadness|happiness|suffer from depression; deep depression
+depression|~|depressed, depressing
+guilty|+adj|ashamed|innocent|feel guilty; guilty of; plead guilty
+guilty|~|guilt
+satisfaction|+noun|pleasure|dissatisfaction|job satisfaction; customer satisfaction
+satisfaction|~|satisfy, satisfied, satisfying
+anger|+verb|annoy, upset|please, calm|
+anger|~|angry, angrily
+muscle|+noun|||build muscle; pull a muscle; muscle pain
+muscle|~|muscular
+scare|+verb|frighten|calm|scare away; scare someone to death
+scare|~|scared, scary
+wound|+noun|injury, cut||deep wound; open wound; heal a wound
+wound|~|wounded
+loud|+adj|noisy|quiet, soft|loud music; loud voice; out loud
+loud|~|loudly
+infection|+noun|||ear infection; risk of infection
+infection|~|infect, infectious
+blind|+adj|||go blind; blind person
+blind|~|blindness
+anxiety|+noun|worry, fear|calm|feel anxiety; anxiety about
+anxiety|~|anxious
+virus|+noun|||computer virus; catch a virus
+surgery|+noun|operation||have surgery; heart surgery
+surgery|~|surgeon, surgical
+stupid|+adj|silly, foolish|clever, smart|stupid mistake; stupid question
+stupid|~|stupidity
+passion|+noun|love, enthusiasm||passion for; with passion
+passion|~|passionate
+glance|+verb|look quickly|stare|glance at; glance around
+embarrass|+verb|shame||
+embarrass|~|embarrassed, embarrassing, embarrassment
+silent|+adj|quiet|noisy, loud|remain silent; fall silent; silent film
+silent|~|silence, silently
+pregnant|+adj|expecting||get pregnant; pregnant woman
+pregnant|~|pregnancy
+curious|+adj|interested|uninterested|curious about; curious to know
+curious|~|curiosity
+humor|+noun|humour, fun||sense of humor
+humor|~|humorous
+whisper|+verb|murmur|shout|whisper to; whisper in someone's ear
+bless|+verb|||bless you
+hesitate|+verb|pause||don't hesitate to; hesitate before
+hesitate|~|hesitation
+horrible|+adj|awful, terrible|lovely, nice|horrible smell; horrible weather
+innocent|+adj|not guilty|guilty|innocent people; prove innocent
+innocent|~|innocence
+excitement|+noun|enthusiasm|boredom|in excitement; full of excitement
+excitement|~|excite, excited, exciting
+sigh|+verb|||sigh with relief; sigh deeply
+tongue|+noun|||mother tongue; hold your tongue
+cough|+verb|||cough up
+fortunate|+adj|lucky|unfortunate|fortunate enough to
+fortunate|~|fortunately, fortune
+hunger|+noun|||die of hunger; world hunger
+hunger|~|hungry
+ashamed|+adj|embarrassed|proud|ashamed of; feel ashamed
+ashamed|~|shame
+thirst|+noun|||die of thirst; quench your thirst
+thirst|~|thirsty
+molecule|+noun|||water molecule
+molecule|~|molecular
+nucleus|+noun|centre, core||cell nucleus
+syndrome|+noun|||Down syndrome
+organism|+noun|living thing||living organism
+tropical|+adj|hot, humid|cold|tropical fruit; tropical rainforest; tropical storm
+tropical|~|tropics
+biology|+noun|||marine biology; human biology
+biology|~|biological, biologist
+oxygen|+noun|||oxygen level; lack of oxygen
+nutrient|+noun|||essential nutrients
+nutrient|~|nutrition, nutritious
+ecology|+noun|||marine ecology
+ecology|~|ecological, ecologist
+ecological|+adj|environmental||ecological balance; ecological problems
+agriculture|+noun|farming||modern agriculture
+agriculture|~|agricultural
+reproduce|+verb|copy, recreate||
+reproduce|~|reproduction
+suicide|+noun|||commit suicide; suicide rate
+habitat|+noun|home, environment||natural habitat; lose habitat
+disability|+noun|handicap||physical disability; learning disability
+disability|~|disabled, ability
+cattle|+noun|cows||raise cattle; herd of cattle
+mineral|+noun|||mineral water; minerals and vitamins
+lung|+noun|||lung cancer; lung disease
+liver|+noun|||liver disease
+vein|+noun|||blood vein
+absorb|+verb|soak up, take in||absorb water; absorb heat; absorb information
+absorb|~|absorption
+clinic|+noun|||dental clinic; health clinic
+clinic|~|clinical
+inject|+verb|||inject medicine; inject into
+inject|~|injection
+cure|+noun|remedy, treatment||cure for; find a cure
+sensation|+noun|feeling||burning sensation; strange sensation
+genetically|+adv|||genetically modified
+hip|+noun|||hip pain; hands on hips
+bleed|+verb|||bleed to death
+bleed|~|blood, bleeding
+swell|+verb|grow, expand|shrink|swell up
+swell|~|swollen, swelling
+painful|+adj|sore, aching|painless|painful experience; painful memories
+surgeon|+noun|doctor||heart surgeon; brain surgeon
+thumb|+noun|||thumbs up
+sneeze|+verb|||cough and sneeze
+hang|+verb|||hang up; hang on; hang out
+package|+noun|parcel||send a package; holiday package
+package|~|pack, packaging
+taste|+noun|flavour||taste of; good taste; sweet taste
+taste|~|tasty, tasteless
+sheet|+noun|||clean sheets; change the sheets
+household|+noun|family, home||household chores; household items
+wing|+noun|||spread its wings; left wing
+electricity|+noun|power||generate electricity; electricity bill
+electricity|~|electric, electrical, electronic
+wire|+noun|cable||electric wire; barbed wire
+wire|~|wireless
+steel|+noun|||stainless steel; steel industry
+tank|+noun|container||fuel tank; water tank; fish tank
+alcohol|+noun|||drink alcohol; alcohol-free
+alcohol|~|alcoholic
+iron|+noun|||cast iron; iron gate
+boot|+noun|||a pair of boots; rubber boots
+wrap|+verb|cover|unwrap|wrap up; wrap a present
+wrap|~|wrapping, wrapper
+sand|+noun|||sand castle; grain of sand
+sand|~|sandy
+coal|+noun|||coal mine; burn coal
+pot|+noun|pan||cooking pot; coffee pot; flower pot
+fold|+verb||unfold|fold up; fold your arms; fold paper
+fold|~|folder
+bin|+noun|||rubbish bin; recycling bin
+pipe|+noun|tube||water pipe; gas pipe
+bunch|+noun|bundle, group||bunch of flowers; bunch of keys; bunch of grapes
+carpet|+noun|rug||red carpet
+liquid|+noun|fluid|solid, gas|clear liquid; washing-up liquid
+curtain|+noun|||draw the curtains; open the curtains
+sort|+noun|kind, type||sort of; all sorts of; some sort of
+region|+noun|area, zone||in the region of; northern region
+region|~|regional
+mile|+noun|||miles away; miles per hour
+throughout|+prep|across||throughout the year; throughout the world
+distance|+noun|space||in the distance; long distance; keep your distance
+distance|~|distant
+edge|+noun|border, side|centre|on the edge of; sharp edge
+transport|+verb|carry, move||transport goods
+transport|~|transportation
+district|+noun|area||business district; school district
+tire|+verb|exhaust||tire easily; tire of
+tire|~|tired, tiring, tiresome
+location|+noun|place, position||exact location; central location
+location|~|locate, local
+onto|+prep||off|climb onto; jump onto
+vehicle|+noun|||motor vehicle; electric vehicle; vehicle accident
+locate|+verb|find||be located in; locate the problem
+locate|~|location
+prison|+noun|jail||in prison; go to prison; prison sentence
+prison|~|prisoner, imprison
+border|+noun|frontier||cross the border; border control
+studio|+noun|||recording studio; film studio; art studio
+fuel|+noun|||fossil fuel; fuel tank; run out of fuel
+engine|+noun|motor||start the engine; car engine; search engine
+engine|~|engineer, engineering
+via|+prep|through, by way of||via email; via London
+county|+noun|||county council
+forth|+adv|forward||back and forth; and so forth
+crash|+verb|hit, smash||crash into; crash land
+nearby|+adv|close by, near|far away|live nearby
+environmental|+adj|ecological||environmental protection; environmental problems
+environmental|~|environment, environmentally
+northern|+adj||southern|northern Vietnam; northern lights
+northern|~|north
+climate|+noun|||climate change; warm climate
+crop|+noun|harvest||grow crops; crop failure
+hunt|+verb|chase, search||hunt for; hunt down
+hunt|~|hunter, hunting
+soil|+noun|earth, ground||rich soil; dry soil
+port|+noun|harbour||fishing port; leave port
+arrival|+noun|coming|departure|on arrival; arrival time; new arrival
+arrival|~|arrive
+disaster|+noun|catastrophe, tragedy||natural disaster; end in disaster
+disaster|~|disastrous
+pub|+noun|bar||go to the pub; local pub
+stream|+noun|brook||mountain stream
+height|+noun||depth|the height of; average height
+height|~|high
+trail|+noun|path, track||hiking trail; follow the trail
+van|+noun|||delivery van
+depth|+noun||height|in depth; the depth of
+depth|~|deep
+giant|+adj|huge, enormous|tiny|giant panda; giant step
+resort|+noun|||beach resort; ski resort; last resort
+eastern|+adj||western|eastern Europe
+eastern|~|east
+beneath|+prep|under, below|above|beneath the surface; beneath the trees
+rail|+noun|bar, railing||hold the rail
+laboratory|+noun|lab||science laboratory
+jail|+noun|prison||go to jail; in jail
+shelter|+noun|refuge, cover||find shelter; take shelter; animal shelter
+airline|+noun|||low-cost airline; airline ticket
+tourism|+noun|||tourism industry
+tourism|~|tour, tourist
+nowhere|+adv||everywhere|nowhere near; in the middle of nowhere
+wherever|+conj|anywhere||wherever you go
+ocean|+noun|sea||Pacific Ocean; across the ocean
+slope|+noun|hill||steep slope; ski slope
+transportation|+noun|transport||public transportation
+transportation|~|transport
+harbor|+noun|port, harbour||in the harbor
+universe|+noun|cosmos, space||the universe
+universe|~|universal
+tent|+noun|||put up a tent
+distant|+adj|far, faraway, remote|near, close|distant future; distant relative
+distant|~|distance
+empire|+noun|||Roman Empire; build an empire
+pale|+adj|light|dark|pale blue; turn pale; look pale
+darkness|+noun|dark|light, brightness|in the darkness
+darkness|~|dark, darken
+prove|+verb|show, confirm|disprove|prove wrong; prove that
+prove|~|proof
+analysis|+noun|study, examination||data analysis; careful analysis
+analysis|~|analyze, analyst
+score|+verb|||score a goal; score points
+theory|+noun|idea|practice|in theory
+theory|~|theoretical
+define|+verb|explain||clearly defined
+define|~|definition
+conclusion|+noun|end, result|beginning|in conclusion; come to a conclusion
+conclusion|~|conclude
+principle|+noun|rule, belief||in principle; basic principle
+observe|+verb|watch, notice||
+observe|~|observation
+examine|+verb|inspect, study||examine carefully
+examine|~|examination
+introduction|+noun|||make an introduction; a brief introduction
+introduction|~|introduce
+concept|+noun|idea, notion||basic concept; new concept
+technique|+noun|method, way||learn a technique; new technique
+technique|~|technical
+demonstrate|+verb|show, prove||
+demonstrate|~|demonstration
+investigation|+noun|inquiry||police investigation; under investigation
+investigation|~|investigate
+experiment|+noun|test, trial||carry out an experiment; do an experiment
+consideration|+noun|thought||take into consideration; careful consideration
+consideration|~|consider
+recall|+verb|remember|forget|recall that; as far as I recall
+belief|+noun|faith, opinion|doubt|religious belief; strong belief
+belief|~|believe
+judgment|+noun|opinion||good judgment; make a judgment
+judgment|~|judge
+definition|+noun|meaning||by definition; dictionary definition
+comparison|+noun|||in comparison with; make a comparison
+comparison|~|compare
+characteristic|+noun|feature, quality||main characteristic
+notion|+noun|idea, concept||the notion that
+analyze|+verb|examine, study||analyze data
+instruction|+noun|direction||follow instructions; give instructions
+instruction|~|instruct
+presentation|+noun|talk||give a presentation; make a presentation
+presentation|~|present
+academic|+adj|educational||academic year; academic record
+resolve|+verb|solve, settle||resolve a problem; resolve a conflict
+resolve|~|resolution
+phrase|+noun|expression||key phrase
+existence|+noun|being||come into existence
+existence|~|exist
+emphasize|+verb|stress, highlight||
+emphasize|~|emphasis
+observation|+noun|watching||under observation
+concentration|+noun|focus, attention||lose concentration
+concentration|~|concentrate
+highlight|+noun|best part||the highlight of
+calculate|+verb|work out, count||calculate the cost
+calculate|~|calculation, calculator
+mathematics|+noun|maths, math||
+outline|+noun|summary||brief outline; in outline
+sequence|+noun|order, series||in sequence; sequence of events
+examination|+noun|exam, test||pass an examination; medical examination
+origin|+noun|source, beginning||country of origin
+origin|~|original, originally
+educate|+verb|teach||well educated
+educate|~|education, educational
+obtain|+verb|get, acquire||obtain information; obtain permission
+aspect|+noun|part, side, feature||every aspect of
+vowel|+noun||consonant|vowel sound
+partial|+adj|incomplete|complete, full|partial success
+partial|~|part, partly
+bilingual|+adj|||bilingual dictionary
+accuracy|+noun|correctness|inaccuracy|with accuracy
+accuracy|~|accurate, accurately
+systematic|+adj|organized, methodical|random|systematic approach
+systematic|~|system
+classify|+verb|sort, group||
+classify|~|classification
+oral|+adj|spoken|written|oral exam
+diagram|+noun|chart, drawing||draw a diagram
+consonant|+noun||vowel|
+usage|+noun|use||common usage
+questionnaire|+noun|survey||fill in a questionnaire
+tense|+adj|tight|loose, relaxed|
+tense|~|tension
+myth|+noun|legend||Greek myth
+workshop|+noun|course, seminar||writing workshop
+meaningful|+adj|significant|meaningless|meaningful relationship
+meaningful|~|meaning
+curriculum|+noun|syllabus||school curriculum
+scholarship|+noun|grant||win a scholarship
+scholarship|~|scholar
+puzzle|+noun|mystery||crossword puzzle; solve a puzzle
+upward|+adv|up|downward|move upward
+afterward|+adv|later, afterwards|before|soon afterward
+lab|+noun|laboratory||
+sometime|+adv|||sometime soon; sometime next week
+underneath|+prep|under, beneath|above|underneath the table; underneath it all
+memorize|+verb|learn by heart|forget|
+memorize|~|memory
+whichever|+det|||whichever you like
+service|+verb|maintain||
+development|+noun|growth, progress||economic development
+development|~|develop
+economic|+adj|financial||economic growth; economic crisis
+economic|~|economy, economics
+charge|+verb|||charge for; charge a fee
+amount|+noun|quantity||a large amount of; a small amount of
+organization|+noun|group||charity organization
+organization|~|organize
+fund|+verb|finance, sponsor||
+industry|+noun|business||car industry; tourism industry
+industry|~|industrial
+measure|+verb|||measure the size of
+benefit|+noun|advantage|disadvantage|for the benefit of; health benefits
+benefit|~|beneficial
+percent|+noun|||ten percent
+percent|~|percentage
+total|+noun|sum||in total; a total of
+total|~|totally
+president|+noun|leader||vice president
+firm|+adj|hard, solid|soft|firm ground; firm decision
+financial|+adj|economic||financial problems; financial support
+financial|~|finance
+growth|+noun|increase, development|decline|economic growth; rapid growth
+growth|~|grow
+management|+noun|||senior management
+economy|+noun|||global economy; local economy
+department|+noun|section, division||sales department
+gain|+verb|get, obtain|lose|gain weight; gain experience
+agreement|+noun|deal|disagreement|reach an agreement; in agreement
+agreement|~|agree
+tax|+noun|||pay tax; income tax
+loss|+noun||gain|weight loss; at a loss
+loss|~|lose, lost
+supply|+verb|provide||supply with
+network|+noun|system||social network
+operation|+noun|||in operation
+document|+noun|paper, file||official document
+document|~|documentary
+application|+noun|request||job application; application form
+application|~|apply, applicant
+career|+noun|profession||career choice; change career
+resource|+noun|supply||natural resources
+income|+noun|earnings, salary||high income; low income
+property|+noun|possession||private property
+facility|+noun|||sports facilities
+responsibility|+noun|duty||take responsibility for
+responsibility|~|responsible
+pound|+noun|||ten pounds
+administration|+noun|management||
+administration|~|administer, administrative
+equipment|+noun|gear, tools||sports equipment; piece of equipment
+equipment|~|equip
+deliver|+verb|bring, carry||deliver a letter; deliver a speech
+deliver|~|delivery
+responsible|+adj|in charge|irresponsible|responsible for
+transfer|+verb|move||transfer money; transfer to
+launch|+verb|||launch a rocket
+consumer|+noun|customer, buyer|producer|consumer goods
+consumer|~|consume, consumption
+chief|+adj|main, principal|minor|chief reason
+advertise|+verb|promote||
+advertise|~|advertisement, advertising
+requirement|+noun|need||meet the requirements
+requirement|~|require
+commercial|+noun|advert, advertisement||TV commercial
+duty|+noun|task, responsibility||on duty; off duty
+arrange|+verb|organize||arrange a meeting
+arrange|~|arrangement
+union|+noun|||trade union; European Union
+insurance|+noun|||health insurance; car insurance
+insurance|~|insure
+invest|+verb|||invest in; invest money
+invest|~|investment, investor
+monitor|+noun|screen||computer monitor
+finance|+noun|money||finance department
+finance|~|financial
+objective|+noun|aim, goal||main objective
+council|+noun|committee, board||city council; local council
+delivery|+noun|||free delivery; home delivery; delivery date
+arrangement|+noun|plan, preparation||make arrangements; flower arrangement
+switch|+verb|change, swap||switch on; switch off; switch to
+representative|+adj|typical|unusual|representative of
+representative|~|represent, representation
+capacity|+noun|space, size||full capacity; seating capacity
+ad|+noun|advert, advertisement||put an ad; job ad
+regulation|+noun|rule, law||safety regulations; strict regulations
+regulation|~|regulate
+afford|+verb|||can afford; can't afford to
+afford|~|affordable
+industrial|+adj|||industrial area; industrial revolution
+industrial|~|industry
+register|+verb|sign up, enrol||register for; register a birth
+register|~|registration
+asset|+noun|advantage, resource|liability|valuable asset
+signal|+noun|sign||send a signal; warning signal
+leadership|+noun|guidance||strong leadership; under the leadership of
+leadership|~|lead, leader
+hire|+verb|employ, rent|fire|hire a car; hire staff
+device|+noun|tool, gadget, machine||electronic device; mobile device
+expense|+noun|cost||at the expense of; travel expenses
+expense|~|expensive
+channel|+noun|station||TV channel; change the channel
+session|+noun|period||training session; question-and-answer session
+guarantee|+verb|promise, ensure||
+permit|+verb|allow, let|forbid|weather permitting
+permit|~|permission
+employment|+noun|work, job|unemployment|full-time employment
+employment|~|employ, employer, employee
+debt|+noun|||in debt; pay off a debt
+researcher|+noun|scientist||
+researcher|~|research
+participant|+noun|member||
+participant|~|participate, participation
+discount|+noun|reduction||get a discount; student discount
+mission|+noun|task, job||on a mission; space mission
+electronic|+adj|digital||electronic devices; electronic mail
+electronic|~|electronics, electric
+professor|+noun|||university professor
+critic|+noun|reviewer||film critic
+critic|~|criticize, criticism, critical
+producer|+noun|maker, manufacturer|consumer|film producer
+producer|~|produce, product, production
+politician|~|politics, political
+disk|+noun|disc||hard disk
+negotiation|+noun|talks, discussion||under negotiation
+negotiation|~|negotiate
+install|+verb|set up|uninstall|install software
+install|~|installation
+update|+verb|||update a website
+journalist|+noun|reporter||
+journalist|~|journal, journalism
+volunteer|+noun|helper||volunteer work
+unemployment|+noun||employment|high unemployment; unemployment rate
+unemployment|~|unemployed
+achievement|+noun|success|failure|great achievement
+achievement|~|achieve
+negotiate|+verb|discuss, bargain||negotiate a deal; negotiate with
+assistance|+noun|help, support||with the assistance of; need assistance
+assistance|~|assist, assistant
+preparation|+noun|||in preparation for
+preparation|~|prepare
+agenda|+noun|plan, schedule||on the agenda
+retail|+adj||wholesale|retail price; retail store
+owe|+verb|||owe money; owe someone a favour
+currency|+noun|money||foreign currency
+foundation|+noun|base, basis||lay the foundation
+foundation|~|found
+efficiency|+noun||inefficiency|energy efficiency
+efficiency|~|efficient
+quantity|+noun|amount, number|quality|large quantities of
+poverty|+noun||wealth|live in poverty
+poverty|~|poor
+frequency|+noun|||increase in frequency
+frequency|~|frequent, frequently
+deposit|+noun|down payment||pay a deposit
+establishment|+noun|business, organization||
+establishment|~|establish
+specialize|+verb|||specialize in
+specialize|~|special, specialist
+charity|+noun|||give to charity; charity event
+forecast|+noun|prediction||weather forecast
+cancel|+verb|call off||cancel a meeting; cancel an order
+cancel|~|cancellation
+possess|+verb|own, have||
+possess|~|possession
+promotion|+noun|advancement|demotion|get a promotion
+promotion|~|promote
+dedicate|+verb|devote||dedicate yourself to
+dedicate|~|dedicated, dedication
+accomplish|+verb|achieve, complete||accomplish a task; accomplish a goal
+accomplish|~|accomplishment
+assign|+verb|give, allocate||assign a task
+assign|~|assignment
+possession|+noun|ownership||in possession of
+boom|+verb|roar, thunder||
+maintenance|+noun|upkeep, repair||car maintenance
+maintenance|~|maintain
+storage|+noun|||in storage; storage space
+storage|~|store
+probability|+noun|chance, likelihood||high probability
+probability|~|probable, probably
+registration|+noun|||registration form
+goods|+noun|products||electrical goods; consumer goods
+mechanic|+noun|||car mechanic
+mechanic|~|mechanical
+slot|+noun|opening||coin slot
+plug|+noun|||pull the plug; plug socket
+clip|+noun|||paper clip; hair clip
+parcel|+noun|package||send a parcel
+barrel|+noun|||barrel of oil
+deadline|+noun|time limit||meet a deadline; miss a deadline
+athletic|+adj|fit, strong|weak|
+athletic|~|athlete, athletics
+calculator|~|calculate
+process|+verb|handle, deal with||process data; process an order
+policy|+noun|plan, rule||government policy
+general|+adj|common, broad|specific, particular|in general; general knowledge
+general|~|generally
+security|+noun|safety, protection|danger|security guard; national security
+security|~|secure
+press|+verb|push||press a button; press down
+medium|+adj|average, middle||medium size; medium-sized
+series|+noun|sequence||TV series; a series of
+election|+noun|vote||general election; win an election
+election|~|elect
+link|+verb|connect, join|separate|link to; link together
+access|+noun|entry, entrance||have access to; internet access
+legal|+adj|lawful|illegal|legal advice; legal system
+legal|~|legally, illegal
+announce|+verb|declare, state||announce a decision
+announce|~|announcement
+independent|+adj|free|dependent|independent of; independent country
+independent|~|independence
+majority|+noun|most|minority|the majority of; vast majority
+content|+noun|||online content
+element|+noun|part, component||key element
+politics|+noun|||local politics; go into politics
+status|+noun|rank, position||social status
+global|+adj|worldwide|local|global warming; global economy
+global|~|globe
+struggle|+verb|fight, try hard||struggle with; struggle to
+conflict|+verb|clash|agree|
+category|+noun|group, type, class||fall into a category
+defense|+noun|protection|attack|in defense of
+defense|~|defend
+nuclear|+adj|atomic||nuclear power; nuclear weapons
+confirm|+verb|verify|deny|confirm a booking
+confirm|~|confirmation
+refuse|+verb|decline, reject|accept, agree|refuse to
+refuse|~|refusal
+improvement|+noun||decline|room for improvement
+improvement|~|improve
+failure|+noun||success|end in failure; heart failure
+failure|~|fail
+equal|+adj|same|unequal, different|equal to; equal amounts
+equal|~|equality, equally
+trend|+noun|tendency||latest trend; follow a trend
+crisis|+noun|emergency||economic crisis; in crisis
+aid|+verb|help, assist||
+safety|+noun|security|danger|for safety reasons; road safety
+safety|~|safe, safely
+weapon|+noun|arm||nuclear weapons; carry a weapon
+threat|+noun|danger, risk||pose a threat
+threat|~|threaten
+bomb|+noun|||bomb attack; bomb exploded
+army|+noun|military||join the army
+decrease|+verb|reduce, fall|increase|decrease in
+deny|+verb||admit, confirm|deny a claim; deny everything
+deny|~|denial
+violence|+noun|force||domestic violence; act of violence
+violence|~|violent
+civil|+adj|||civil rights; civil war
+suspect|+verb|doubt, believe||suspect that
+suspect|~|suspicion, suspicious
+arrest|+verb|catch, detain|release|under arrest; arrest for
+secure|+verb|protect, fasten||
+secure|~|security
+moral|+adj|ethical|immoral|moral values; moral support
+moral|~|morality
+protection|+noun|defense, safety||protection from
+protection|~|protect, protective
+approve|+verb|accept, agree to|reject|approve of
+approve|~|approval
+conservative|+adj|traditional|progressive, liberal|conservative views
+opposition|+noun|resistance|support|in opposition to
+opposition|~|oppose, opposite
+declare|+verb|announce, state||declare war
+declare|~|declaration
+reduction|+noun|decrease, cut|increase|price reduction
+reduction|~|reduce
+justice|+noun|fairness|injustice|bring to justice
+reject|+verb|refuse, turn down|accept|reject an offer
+reject|~|rejection
+protest|+verb|object|support|protest against
+command|+verb|order||
+criminal|+noun|offender||
+criminal|~|crime
+accuse|+verb|blame||accuse of
+accuse|~|accusation
+settlement|+noun|agreement, deal||reach a settlement
+settlement|~|settle
+regional|+adj|local|national|regional government
+incident|+noun|event||without incident
+reputation|+noun|name, image||good reputation; bad reputation
+democracy|~|democratic
+minority|+noun||majority|ethnic minority; in the minority
+proof|+noun|evidence||proof of
+proof|~|prove
+restrict|+verb|limit|allow|restrict access
+restrict|~|restriction
+trace|+verb|track, find||
+era|+noun|age, period||new era; the end of an era
+tension|+noun|stress, anxiety|calm|ease tension
+tension|~|tense
+eliminate|+verb|remove, get rid of||
+burden|+noun|load, weight||a burden on
+philosophy|~|philosopher, philosophical
+approval|+noun|acceptance, agreement|disapproval|get approval
+moderate|+adj|average, reasonable|extreme|moderate exercise
+rescue|+verb|save||rescue from
+resist|+verb|fight, oppose|give in|resist temptation
+resist|~|resistance
+survival|+noun|||chance of survival
+survival|~|survive, survivor
+awareness|+noun|knowledge|ignorance|raise awareness
+awareness|~|aware
+mutual|+adj|shared, common||mutual friend; mutual respect
+compromise|+noun|deal, agreement||reach a compromise
+govern|+verb|rule, control||
+govern|~|government, governor
+historic|+adj|important, famous||historic building; historic moment
+democratic|+adj|||democratic system
+inquiry|+noun|investigation, question||make an inquiry
+limitation|+noun|restriction, limit||
+limitation|~|limit
+destruction|+noun|damage|construction|mass destruction
+destruction|~|destroy
+controversial|+adj|disputed||controversial issue
+controversial|~|controversy
+immigration|+noun||emigration|immigration control
+immigration|~|immigrant, immigrate
+authority|+noun|||local authorities
+robot|+noun|machine||
+rational|+adj|reasonable, logical|irrational|rational decision
+equality|+noun|fairness|inequality|gender equality
+conservation|+noun|protection||nature conservation
+conservation|~|conserve
+parental|+adj|||parental control
+parental|~|parent
+assignment|+noun|task, homework||
+mechanical|+adj|||mechanical problem
+discrimination|+noun|prejudice|equality|racial discrimination
+conscious|+adj|aware|unconscious|conscious of; conscious decision
+strategic|+adj|planned||strategic plan
+strategic|~|strategy
+philosopher|+noun|thinker||Greek philosopher
+philosopher|~|philosophy, philosophical
+objection|+noun|protest|approval|raise an objection; have no objection
+objection|~|object
+accent|+noun|||strong accent; British accent
+admission|+noun|confession|denial|admission of guilt
+admission|~|admit
+civilization|+noun|culture, society||ancient civilization
+civilization|~|civil, civilized
+socially|+adv|||socially acceptable
+socially|~|social, society
+essence|+noun|core, heart||in essence
+essence|~|essential
+punishment|+noun|penalty|reward|as punishment; severe punishment
+punishment|~|punish
+traditionally|~|tradition, traditional
+motive|+noun|reason||motive for
+architect|+noun|designer||
+architect|~|architecture
+invasion|+noun|attack||
+invasion|~|invade
+slavery|+noun||freedom|abolish slavery
+slavery|~|slave
+artistic|+adj|creative||artistic talent
+artistic|~|art, artist
+prejudice|+noun|bias||racial prejudice
+jazz|+noun|||jazz band; jazz music
+unemployed|+adj|jobless, out of work|employed|unemployed people
+punish|+verb|penalize|reward|punish for
+punish|~|punishment
+republic|+noun|||Czech Republic
+emperor|+noun|ruler||Roman emperor
+emperor|~|empire
+destination|+noun|||holiday destination; final destination
+naked|+adj|bare, nude|clothed|naked eye
+bullet|+noun|||bullet train
+pause|+verb|stop, wait|continue|pause for
+race|+noun|competition, contest||win a race; horse race
+artist|+noun|painter||
+cultural|+adj|||cultural differences; cultural heritage
+cultural|~|culture
+battle|+noun|fight, combat||win a battle; lose a battle
+religious|+adj|||religious belief
+religious|~|religion
+historical|+adj|||historical events; historical novel
+historical|~|history, historian
+literature|+noun|||English literature
+literature|~|literary
+compete|+verb|contend||compete with; compete for; compete in
+compete|~|competition, competitive, competitor
+religion|+noun|faith, belief||
+victory|+noun|win, success|defeat|win a victory
+competitive|+adj|||competitive price; highly competitive
+prize|+noun|award, reward||win a prize; first prize
+edition|+noun|version||latest edition; limited edition
+platform|+noun|||on platform 3
+broadcast|+verb|air, transmit||broadcast live
+digital|+adj|electronic|analog|digital camera; digital world
+translate|+verb|||translate into
+translate|~|translation, translator
+lecture|+noun|talk||give a lecture; attend a lecture
+lecture|~|lecturer
+league|+noun|||football league; Premier League
+dialog|+noun|conversation, dialogue||
+journal|+noun|diary||keep a journal
+format|+noun|form, layout||file format
+literary|+adj|||literary works
+classical|+adj|traditional|modern|classical music
+gesture|+noun|movement, sign||friendly gesture
+ceremony|+noun|celebration||wedding ceremony; opening ceremony
+poetry|+noun|verse|prose|write poetry
+tale|+noun|story||fairy tale; folk tale
+craft|+verb|make, create||
+narrative|+noun|story, account||
+luxury|+noun|comfort||luxury hotel; luxury goods
+luxury|~|luxurious
+comedy|+noun||tragedy|romantic comedy
+comedy|~|comedian
+server|+noun|waiter||
+tournament|+noun|competition||tennis tournament
+blog|+noun|||write a blog
+layer|+noun|level||a layer of; ozone layer
+solid|+adj|hard, firm|liquid|solid food
+phenomenon|+noun|event||natural phenomenon
+formula|+noun|recipe, method||
+breed|+verb|raise, rear||
+stem|+noun|stalk||
+agricultural|+adj|farming||agricultural land
+curve|+noun|bend|line|
+log|+noun|||log cabin
+pure|+adj|clean|impure, mixed|pure water; pure gold
+pure|~|purely
+discovery|+noun|finding||make a discovery
+discovery|~|discover
+rough|+adj|uneven|smooth|rough surface
+mount|+verb|fix, attach||
+angle|+noun|corner||right angle
+compound|+noun|mixture||
+motor|+noun|engine||electric motor
+measurement|+noun|||take measurements
+measurement|~|measure
+genetic|+adj|||genetic disease
+psychological|+adj|mental|physical|psychological problems
+psychological|~|psychology
+scan|+verb|||scan a document
+logic|+noun|reason||
+logic|~|logical
+filter|+noun|||water filter
+organic|+adj|natural||organic food; organic farming
+fragment|+noun|piece||
+graph|+noun|chart||
+interval|+noun|gap, break||at intervals
+calculation|+noun|sum||
+sphere|+noun|ball||
+minimize|+verb|reduce|maximize|minimize risk
+terminal|+noun|station||airport terminal
+basin|+noun|sink||
+deficiency|+noun|lack, shortage|excess|vitamin deficiency
+rainfall|+noun|rain||heavy rainfall
+horizon|+noun|skyline||on the horizon
+atomic|+adj|nuclear||atomic bomb
+atomic|~|atom
+pole|+noun|post||
+chemistry|~|chemical, chemist
+dissolve|+verb|melt||dissolve in water
+shallow|+adj||deep|shallow water
+bubble|+noun|||soap bubble
+dioxide|+noun|||carbon dioxide
+minus|+prep||plus|minus five
+powder|+noun|dust||washing powder
+decision|+noun|choice||make a decision; final decision
+decision|~|decide
+regard|+verb|look at, watch||
+suppose|+verb|guess, think||I suppose so
+respect|+verb|admire|look down on|respect someone for
+respect|~|respectful
+comment|+noun|remark||make a comment; no comment
+recognize|+verb|identify, know||recognize someone; recognize a voice
+recognize|~|recognition
+assume|+verb|suppose, believe||assume that
+assume|~|assumption
+propose|+verb|suggest||
+propose|~|proposal
+proposal|+noun|suggestion, plan||make a proposal
+recommend|+verb|suggest, advise||highly recommend
+recommend|~|recommendation
+inform|+verb|tell, notify||inform someone of
+inform|~|information
+appeal|+verb|||appeal against
+respond|+verb|answer, reply||respond to
+respond|~|response
+warn|+verb|alert||warn about; warn against
+warn|~|warning
+term|+noun|semester||autumn term
+involve|+verb|include|exclude|be involved in
+involve|~|involvement
+require|+verb|need||
+require|~|requirement
+rise|+verb|go up, increase|fall, drop|rise sharply
+approach|+verb|come near|leave|
+relationship|+noun|connection||close relationship
+rest|+noun|break||take a rest
+risk|+verb|||risk your life
+standard|+adj|normal, usual|unusual|standard size
+demand|+verb|insist on, require||demand to
+limit|+noun|||speed limit; time limit
+limit|~|limitation
+reduce|+verb|decrease, cut|increase|reduce costs
+reduce|~|reduction
+cell|+noun|mobile, phone||
+affect|+verb|influence||badly affected
+relate|+verb|identify with||relate to
+contain|+verb|hold, include||
+contain|~|container
+various|+adj|different, diverse||for various reasons
+various|~|variety, vary
+determine|+verb|decide, control||
+determine|~|determination
+occur|+verb|happen||occur to
+aim|+noun|||take aim at
+attend|+verb|go to||attend a meeting; attend school
+attend|~|attendance
+potential|+adj|possible||potential customers
+relation|+noun|connection||in relation to
+advance|+verb|move forward|retreat|
+associate|+noun|partner, colleague||business associate
+option|+noun|choice||the best option
+instance|+noun|example, case||for instance
+pattern|+noun|||behaviour pattern
+central|+adj|main|outer|central heating
+central|~|centre
+protect|+verb|defend, guard|attack|protect from
+protect|~|protection
+balance|+verb|||balance work and life
+damage|+noun|harm||cause damage; serious damage
+basis|+noun|base||on a daily basis
+object|+verb|protest|agree|object to
+maintain|+verb|keep||maintain contact; maintain a high standard
+maintain|~|maintenance
+extend|+verb|stretch||
+extend|~|extension, extensive
+possibility|+noun|chance||a possibility of
+possibility|~|possible
+variety|+noun|range, mix||a variety of; wide variety
+stick|+noun|||walking stick
+beat|+verb|defeat|lose to|beat the record
+remove|+verb|take away||remove from
+remove|~|removal
+conduct|+verb|carry out||conduct research; conduct a survey
+connection|+noun|link||internet connection; in connection with
+connection|~|connect
+flow|+verb|run, stream||flow into
+progress|+verb|advance, develop||
+lay|+verb|put, place||lay the table; lay eggs
+decline|+verb|refuse, turn down|accept|decline an offer
+guide|+verb|lead||
+grant|+verb|give, allow|refuse|take for granted
+ensure|+verb|make sure||ensure that
+surface|+adj|||surface damage
+lift|+verb|raise|lower, drop|lift up
+select|+verb|choose, pick||
+select|~|selection
+extent|+noun|degree, scale||to some extent
+reality|+noun|fact|fantasy|in reality
+reality|~|real, realistic
+entire|+adj|whole, complete|partial|the entire day; the entire world
+entire|~|entirely
+presence|+noun||absence|in the presence of
+presence|~|present
+shift|+verb|move, change||shift position
+emerge|+verb|appear|disappear|emerge from
+contribute|+verb|give, donate||contribute to
+contribute|~|contribution, contributor
+adopt|+verb|||adopt a child
+adopt|~|adoption
+combine|+verb|mix, join|separate|combine with
+combine|~|combination
+connect|+verb|join, link|disconnect|connect to; connect with
+connect|~|connection
+contribution|+noun|donation||make a contribution
+promote|+verb|advertise||promote a product
+promote|~|promotion
+attract|+verb|draw|repel|attract attention; attract tourists
+attract|~|attraction, attractive
+engage|+verb|take part, participate||engage in; engage with
+engage|~|engagement
+settle|+verb|||settle in; settle down
+settle|~|settlement
+expand|+verb|grow, extend|shrink|expand a business
+expand|~|expansion
+commit|+verb|||commit a crime; commit suicide
+commit|~|commitment
+enable|+verb|allow|prevent|
+conclude|+verb|end, finish|begin|
+conclude|~|conclusion
+convince|+verb|persuade||convince someone of
+convince|~|convinced, convincing
+vary|+verb|change, differ||vary from
+vary|~|variety, various, variation
+proceed|+verb|continue, go on|stop|proceed with
+cycle|+noun|circle||life cycle
+construction|+noun|building|destruction|under construction; construction site
+construction|~|construct
+generate|+verb|produce, create||generate electricity; generate income
+ignore|+verb|disregard|notice|ignore advice
+acquire|+verb|get, obtain|lose|acquire skills
+participate|+verb|take part, join||participate in
+participate|~|participant, participation
+rank|+verb|rate||rank among; rank first
+insist|+verb|demand||insist on
+rely|+verb|depend||rely on
+rely|~|reliable, reliance
+arise|+verb|happen, occur||problems arise
+recover|+verb|get better|worsen|recover from
+recover|~|recovery
+stretch|+verb|extend||stretch out; stretch your legs
+capture|+verb|catch|release|
+reserve|+verb|book||reserve a table; reserve a room
+reserve|~|reservation
+attach|+verb|||attach importance to
+attach|~|attachment
+acknowledge|+verb|admit, accept|deny|
+reward|+verb|||reward for
+construct|+verb|build|destroy|
+construct|~|construction
+remark|+verb|comment, say||
+expose|+verb|reveal|hide|expose to
+expose|~|exposure
+urge|+verb|encourage, push||urge someone to
+appoint|+verb|name, choose||
+appoint|~|appointment
+slip|+verb|slide||slip on; slip away
+accompany|+verb|go with||
+qualify|+verb|||qualify for; qualify as
+qualify|~|qualification, qualified
+complicate|+verb||simplify|
+complicate|~|complicated
+deserve|+verb|earn||deserve to; well deserved
+defend|+verb|protect|attack|defend against
+defend|~|defense
+collapse|+verb|fall down||
+defeat|+verb|beat|lose to|
+distinguish|+verb|tell apart||distinguish between; distinguish from
+encounter|+verb|meet, face||encounter problems
+occupy|+verb|fill, take up||
+occupy|~|occupation
+preserve|+verb|keep, protect|destroy|
+preserve|~|preservation
+bet|+verb|gamble||I bet; bet on
+retain|+verb|keep|lose|
+abandon|+verb|leave, desert||abandon a plan
+lean|+verb|||lean on; lean against; lean forward
+differ|+verb|vary|agree|differ from
+differ|~|different, difference
+distribute|+verb|hand out, give out|collect|
+distribute|~|distribution
+derive|+verb|||derive from
+persuade|+verb|convince||persuade someone to
+persuade|~|persuasion, persuasive
+inspire|+verb|motivate||
+inspire|~|inspiration
+assist|+verb|help||assist with
+assist|~|assistance, assistant
+restore|+verb|repair|damage|
+transform|+verb|change||
+transform|~|transformation
+strain|+noun|pressure, stress||under strain
+overcome|+verb|defeat, get over||overcome a problem; overcome fear
+grab|+verb|seize, take||grab a bite
+recovery|+noun|||make a recovery
+characterize|+verb|describe||
+characterize|~|characteristic, character
+drag|+verb|pull|push|
+constitute|+verb|make up, form||
+adapt|+verb|adjust||adapt to
+adapt|~|adaptation
+react|+verb|respond||react to
+react|~|reaction
+dare|+verb|||how dare you
+counter|+noun|||behind the counter
+burst|+verb|break, explode||burst into tears; burst out laughing
+motivate|+verb|inspire, encourage||
+motivate|~|motivation
+praise|+verb|admire|criticize|praise for
+pump|+verb|||pump up; pump water
+modify|+verb|change, adjust||
+modify|~|modification
+entertain|+verb|amuse|bore|
+entertain|~|entertainment
+twist|+verb|turn|straighten|twist an ankle
+strengthen|+verb|reinforce|weaken|
+strengthen|~|strength, strong
+undergo|+verb|experience||undergo surgery
+compose|+verb|write, create||
+compose|~|composer
+trigger|+verb|cause, start||
+motivation|+noun|drive||lack of motivation
+consume|+verb|use up, eat||
+consume|~|consumer, consumption
+chase|+verb|pursue, run after||chase away
+substitute|+noun|replacement||
+summarize|+verb|sum up||
+summarize|~|summary
+leap|+verb|jump||leap into
+swear|+verb|promise||
+stir|+verb|mix||stir the soup
+unite|+verb|join|divide|
+fade|+verb|disappear||fade away
+transformation|+noun|change||
+intermediate|+adj|middle|beginner, advanced|intermediate level
+interact|+verb|communicate||interact with
+interact|~|interaction, interactive
+separation|+noun||union|
+separation|~|separate
+complement|+noun|||the perfect complement
+disturbance|+noun|interruption||
+disturbance|~|disturb
+simplify|+verb||complicate|
+simplify|~|simple
+scatter|+verb|spread|gather|
+correction|+noun|||make a correction
+correction|~|correct
+resemble|+verb|look like||
+unify|+verb|unite|divide|
+exit|+noun|way out|entrance|emergency exit
+interrupt|+verb|||sorry to interrupt
+interrupt|~|interruption
+tempt|+verb|||be tempted to
+tempt|~|temptation
+stripe|+noun|line||
+bang|+verb|slam, hit||
+able|+adj|capable|unable|able to
+able|~|ability
+whether|+conj|||whether or not
+per|+prep|each||per person; per day; per hour
+main|+adj|chief, major|minor|main reason; main road
+main|~|mainly
+available|+adj|free|unavailable|available for
+available|~|availability
+particularly|+adv|especially||
+thus|+adv|so, therefore||
+despite|+prep|in spite of||despite the fact that
+serious|+adj|severe|minor, slight|serious problem; serious injury
+serious|~|seriously
+tend|+verb|||tend to
+tend|~|tendency
+generally|+adv|usually||generally speaking
+positive|+adj|optimistic|negative|positive attitude
+huge|+adj|enormous, giant|tiny|
+obviously|+adv|clearly||
+unclear|+adj|uncertain|clear|
+completely|+adv|totally, entirely|partly|
+nor|+conj|||neither... nor
+effective|+adj|successful|ineffective|
+effective|~|effect, effectively
+aware|+adj|conscious|unaware|aware of
+aware|~|awareness
+complex|+adj|complicated|simple|
+directly|+adv|frankly, openly||
+otherwise|+adv|or else||
+highly|+adv|very||highly recommend
+absolutely|+adv|completely||absolutely right
+alternative|+noun|option, choice||
+slightly|+adv|a little|greatly|
+intend|+verb|plan, mean||intend to
+intend|~|intention
+surround|+verb|circle||surrounded by
+surround|~|surroundings
+mass|+noun|crowd||a mass of
+waste|+verb|||waste time; waste money
+brief|+adj|short|long|in brief
+brief|~|briefly
+initial|+adj|first|final|initial stage
+initial|~|initially
+essential|+adj|necessary, vital||essential for
+currently|+adv|now||
+currently|~|current
+length|+noun|||at length
+length|~|long, lengthen
+obvious|+adj|clear|unclear|
+obvious|~|obviously
+relatively|+adv|quite, fairly||relatively easy
+broad|+adj|wide|narrow|
+active|+adj|lively, busy|inactive, passive|
+active|~|activity, actively
+volume|+noun|||turn up the volume
+totally|+adv|completely||
+moreover|+adv|furthermore, also||
+normally|+adv|usually||
+occasion|+noun|event||on occasion; special occasion
+ought|+modal|should||ought to
+bond|+noun|tie, link||strong bond
+internal|+adj|inner, inside|external|internal organs
+typical|+adj|usual, normal|unusual|typical of
+typical|~|typically
+entirely|+adv|completely||
+combination|+noun|mixture||in combination with
+definitely|+adv|certainly||
+nevertheless|+adv|however||
+largely|+adv|mainly, mostly||
+reasonable|+adj|sensible, fair|unreasonable|reasonable price
+atmosphere|+noun|mood, feeling||friendly atmosphere
+narrow|+adj|thin|wide, broad|narrow street
+unique|+adj|special, one of a kind|common|
+practical|+adj|useful, realistic|impractical|practical advice
+increasingly|+adv|more and more||
+tiny|+adj|very small|huge|
+ordinary|+adj|normal, usual|unusual, special|ordinary people
+selection|+noun|choice||a wide selection of
+selection|~|select
+entry|+noun|entrance|exit|no entry; entry fee
+entry|~|enter
+proportion|+noun|part, share||in proportion to
+considerable|+adj|large, significant|small|considerable amount
+considerable|~|considerably
+surely|+adv|certainly||
+joint|+adj|shared, common|separate|joint effort; joint account
+neighborhood|+noun|area, district||in the neighborhood
+neighborhood|~|neighbor
+formal|+adj|official|informal, casual|formal dress; formal letter
+formal|~|formally
+frequently|+adv|often|rarely|
+impression|+noun|feeling||first impression; make an impression
+impression|~|impress, impressive
+unable|+adj|incapable|able|unable to
+properly|+adv|correctly||
+closely|+adv|near|far|
+meanwhile|+adv|at the same time||
+furthermore|+adv|moreover||
+absence|+noun||presence|in the absence of
+absence|~|absent
+rare|+adj|unusual, uncommon|common|rare animal
+rare|~|rarely
+intention|+noun|plan, aim||have no intention of
+dozen|+noun|||a dozen eggs; dozens of
+gap|+noun|space, hole||fill the gap; age gap
+minimum|+noun||maximum|at a minimum; a minimum of
+equally|+adv|||equally important
+variable|+adj|changeable|constant|
+permanent|+adj|lasting|temporary|permanent job
+stable|+adj|steady|unstable|stable condition
+stable|~|stability
+merely|+adv|only, just||
+vast|+adj|huge, enormous|tiny|vast majority
+immediate|+adj|instant|delayed|immediate action
+temporary|+adj|short-term|permanent|temporary job
+maximum|+adj||minimum|maximum speed
+sharp|+adj||blunt|sharp knife
+extreme|+adj||moderate|extreme weather
+extreme|~|extremely
+interaction|+noun|||social interaction
+capable|+adj|able|incapable|capable of
+substantial|+adj|large, considerable|small|
+valuable|+adj|precious|worthless|valuable information
+valuable|~|value
+approximately|+adv|about, roughly|exactly|
+massive|+adj|huge|tiny|
+upper|+adj|higher|lower|upper floor
+sufficient|+adj|enough|insufficient|
+aside|+adv|||put aside; set aside
+severe|+adj|serious, harsh|mild|severe weather
+primarily|+adv|mainly||
+plain|+adj|simple, clear||plain English
+rapidly|+adv|quickly|slowly|
+efficient|+adj|effective|inefficient|
+efficient|~|efficiency
+dramatic|+adj|sudden||dramatic change
+dramatic|~|drama
+minor|+adj|small|major|minor problem
+typically|+adv|usually||
+emphasis|+noun|stress||put emphasis on
+unlikely|+adj|improbable|likely|
+slight|+adj|small|major|slight problem
+numerous|+adj|many||
+routine|+adj|regular, usual||routine check
+steady|+adj|stable, firm|shaky|
+pace|+noun|speed||at a fast pace; keep pace with
+fascinate|+verb|interest|bore|
+fascinate|~|fascinating, fascinated
+whenever|+conj|||whenever you like
+distinction|+noun|difference||make a distinction
+naturally|+adv|of course||
+initially|+adv|at first||
+rarely|+adv|seldom|often|
+apparent|+adj|clear, obvious||
+apparent|~|apparently
+constantly|+adv|always||
+remarkable|+adj|amazing||
+invitation|+noun|||accept an invitation
+invitation|~|invite
+extraordinary|+adj|amazing, unusual|ordinary|
+vice|+noun||virtue|
+similarly|+adv|likewise||
+behave|+verb|act||behave yourself; behave badly
+behave|~|behavior
+newly|+adv|recently||newly built
+accurate|+adj|correct, exact|inaccurate|
+exact|+adj|precise|approximate|the exact time
+exact|~|exactly
+significance|+noun|importance||of great significance
+significance|~|significant
+visual|+adj|||visual arts; visual aids
+charm|+noun|appeal||
+charm|~|charming
+mess|+noun|untidiness||in a mess; make a mess
+mess|~|messy
+preference|+noun|choice||have a preference for
+preference|~|prefer
+rapid|+adj|fast, quick|slow|rapid growth
+absolute|+adj|complete, total||absolute power
+rid|+verb|||get rid of
+tendency|+noun|trend||a tendency to
+frequent|+adj|regular|rare|
+visible|+adj||invisible|clearly visible
+impressive|+adj|remarkable||
+weakness|+noun||strength|
+weakness|~|weak, weaken
+announcement|+noun|statement||make an announcement
+aggressive|+adj|violent|peaceful|
+profession|+noun|career, occupation||
+profession|~|professional
+insight|+noun|understanding||insight into
+reliable|+adj|dependable|unreliable|
+consequently|+adv|therefore||
+scope|+noun|range||
+intense|+adj|strong|mild|intense heat
+mere|+adj|||a mere
+barely|+adv|hardly||
+excess|+noun|surplus||in excess of
+continuous|+adj|constant||
+attraction|+noun|sight||tourist attraction
+reflection|+noun|image||
+reflection|~|reflect
+determination|+noun|resolve||
+confusion|~|confuse, confused
+abstract|+adj||concrete|
+uncertainty|+noun|doubt|certainty|
+monthly|+adj|||monthly payment
+weird|+adj|strange, odd|normal|
+consumption|+noun|use||
+similarity|+noun|likeness|difference|
+commonly|+adv|usually||
+evident|+adj|clear, obvious||
+diverse|+adj|varied|uniform|
+diverse|~|diversity
+outer|+adj|external|inner|outer space
+contrary|+adj|opposite||on the contrary
+neutral|+adj|impartial||
+superior|+adj|better|inferior|superior to
+widespread|+adj|common|rare|
+prominent|+adj|famous, important||
+indirect|+adj||direct|
+primitive|+adj|early|modern|
+productive|+adj||unproductive|
+productive|~|produce, productivity
+definite|+adj|certain|indefinite|
+formally|+adv|officially||
+accurately|+adv|correctly||
+intensive|+adj|||intensive course
+realistic|+adj|practical|unrealistic|
+shortly|+adv|soon||shortly after
+nonetheless|+adv|nevertheless||
+damp|+adj|wet|dry|
+vague|+adj|unclear|clear|
+tremendous|+adj|huge||
+incredible|+adj|unbelievable||
+ridiculous|+adj|silly||
+terribly|+adv|very||terribly sorry
+nasty|+adj|unpleasant|nice|
+incredibly|+adv|extremely||
+applause|+noun|clapping||

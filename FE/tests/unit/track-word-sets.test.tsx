@@ -52,6 +52,14 @@ describe("Phase 2 track word sets", () => {
     expect(tracks.summary.ielts.byLevel.B2).toBeGreaterThan(0);
   });
 
+  // VOCAB-017-AC3: a track word takes the meaning of its own part of speech and sense from the extended entry.
+  it("gives track words the meaning of the sense they teach", () => {
+    const byWord = new Map(raw.ielts.flatMap(set => set.words).map(word => [word.word, word as unknown as { pos: string; vi: string }]));
+    expect(byWord.get("platform")).toMatchObject({ pos: "noun", vi: "nền tảng" });
+    expect(byWord.get("adopt")).toMatchObject({ pos: "verb", vi: "áp dụng" });
+    expect(byWord.get("anger")).toMatchObject({ pos: "noun", vi: "sự tức giận" });
+  });
+
   it("is reproducible from the authored lists and the TSL/NGSL data", () => {
     const out = execFileSync(process.execPath, ["scripts/build-track-word-sets.mjs", "--check"], { encoding: "utf8" });
     expect(JSON.parse(out)).toMatchObject({ toeic: { sets: 10, words: 250 }, ielts: { sets: 10, words: 250 } });

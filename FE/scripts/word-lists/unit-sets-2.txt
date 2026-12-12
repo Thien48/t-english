@@ -14,7 +14,7 @@ exchange | verb | cambiar | Can I exchange this for a smaller size?
 size | noun | talla, tamaño | Do you have this in a bigger size?
 cent | noun | céntimo | It costs ninety-nine cents.
 dollar | noun | dólar | The book costs ten dollars.
-pound | noun | libra | The ticket was five pounds.
+pound | noun | libra | The ticket was five pounds. | 2
 credit | noun | crédito | Can I pay by credit card?
 rich | adjective | rico | He became rich after selling his company.
 poor | adjective | pobre | Many poor families live in this area.
@@ -62,7 +62,7 @@ decide | verb | decidir | We decided to stay one more night.
 decision | noun | decisión | It was a difficult decision.
 choose | verb | elegir | Choose one of these three colors.
 intend | verb | tener la intención de | I intend to study abroad.
-aim | noun | objetivo | Our aim is to finish by Friday.
+aim | noun | objetivo | Our aim is to finish by Friday. | 2
 goal | noun | meta | My goal is to pass the exam.
 prepare | verb | preparar | I am preparing for my interview.
 probably | adverb | probablemente | It will probably rain tomorrow.
@@ -124,8 +124,8 @@ health | noun | salud | Sleep is important for your health.
 patient | noun | paciente | The patient is waiting for the doctor.
 disease | noun | enfermedad | The disease spreads quickly.
 drug | noun | medicamento; droga | This drug helps with the pain.
-treatment | noun | tratamiento | The treatment takes two weeks.
-treat | verb | tratar | Doctors treat many patients every day.
+treatment | noun | tratamiento | The treatment takes two weeks. | 2
+treat | verb | tratar | Doctors treat many patients every day. | 2
 medical | adjective | médico | She needs medical help.
 physical | adjective | físico | Physical exercise makes you stronger.
 exercise | noun | ejercicio | I do exercise three times a week.
