@@ -386,3 +386,5 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 - 5 lesson-19 patterns in minna-grammar.json still carry the draft badge (not part of JPN-008).
 
 ## 2026-12-12 — VOCAB-015 V2 approved by the user; completed (A2–C2/TOEIC extension unblocked)
+
+## 2026-12-12 — approvals: VOCAB-013, UI-013, UI-014 (V2) and AUTH-005 (V3 manual) completed; IPA-009 V2 pass, V3 open

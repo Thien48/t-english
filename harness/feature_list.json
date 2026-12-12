@@ -2415,7 +2415,7 @@
       "name": "Account Deletion",
       "description": "Let a learner request secure account deletion, revoke sessions, and purge owned data under an approved retention policy.",
       "priority": "P1",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "AUTH-004",
         "USER-001",
@@ -2490,6 +2490,17 @@
       ],
       "verification_evidence": [
         {
+          "requirement_id": "AUTH-005-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-12T09:31:13Z",
+          "revision": "777f0e681847afd88d60ecb4af871adbf4325373",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "AUTH-005 as of the revision",
+          "procedure": "Manual check by the project owner (the user) on a real browser: deletion confirmation, recent Google authentication, pending state, locale/accessibility behaviour and sign-out.",
+          "summary": "The user reported on 2026-12-12 that the manual check is fine. Limit: browser, device, account and the date of the check were not recorded; no per-step notes were given."
+        },
+        {
           "checked_at": "2026-10-25T07:32:15+07:00",
           "revision": "55f195f89381c89df8095cad74ca53587c441460",
           "working_tree": "dirty",
@@ -2528,7 +2539,7 @@
         }
       ],
       "existing_implementation": [],
-      "blocked_reason": "Implementation and automated checks pass; awaiting required manual Google/browser verification (AUTH-005-V3). User requested proceeding to the next feature."
+      "blocked_reason": null
     },
     {
       "id": "READING-001",
@@ -10603,6 +10614,17 @@
       ],
       "verification_evidence": [
         {
+          "requirement_id": "IPA-009-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-12T09:31:13Z",
+          "revision": "777f0e681847afd88d60ecb4af871adbf4325373",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "IPA-009 as of the revision",
+          "procedure": "Reviewer: the project owner (the user): docs/reviews/evidence/ipa-009/2026-11-21 (375/768/1440px, light/dark, S/M/L).",
+          "summary": "Approved by the user on 2026-12-12; approval was given as a whole. Issues found: none reported. Limit: these captures were taken on the Windows machine and are not on the Mac where this approval was recorded."
+        },
+        {
           "requirement_id": "IPA-009-V1",
           "outcome": "pass",
           "checked_at": "2026-11-21T10:47:59.000Z",
@@ -10615,7 +10637,7 @@
           "summary": "PASS lint, units 416/416 (prosody-content: 12 drills / 72 items across word stress, sentence stress + weak forms and linking; syllables join to the word, answers appear in the sentence, IPA carries the stress mark, 4 locales, varied answer positions; prosody-drills: browser voice plays the item, check gives icon+text feedback with the marked form, session-only score and retry, local recording replay and object-URL release for signed-in and guest, denied/unsupported mic and missing voice alerts, focus return), typecheck, build, full e2e 895 passed / 191 skipped / 0 failed incl. prosody-drills.spec (signed-in linking drill end to end with no server writes, guest access, axe WCAG A/AA light/dark at 375 and 1440, 44px controls, no overflow, capture matrix 375/768/1440 x light/dark x S/M/L with reduced motion, EN/ES/JA list). Captures copied to docs/reviews/evidence/ipa-009/2026-11-21 (local, gitignored). Content is AI-authored; V3 dictionary review pending."
         }
       ],
-      "blocked_reason": "V1 passed 2026-11-21. Waiting for the user: V2 visual review of docs/reviews/evidence/ipa-009/2026-11-21 and V3 content review of FE/src/features/ipa/prosody.ts (72 items) against a named UK dictionary.",
+      "blocked_reason": "V1 and V2 pass. Waiting for V3: content review of FE/src/features/ipa/prosody.ts (72 items: stress patterns and weak forms) against a named UK dictionary, recording reviewer and item count.",
       "existing_implementation": [
         {
           "path": "FE/src/features/ipa/quiz.ts",
@@ -12659,7 +12681,7 @@
       "name": "Design foundation and app shell polish: shadcn/ui foundation mapped to the green tokens, header, sidebar and menus",
       "description": "User-requested 2026-11-25 (\"production-ready polish\" brief; scope chosen: shell + tokens first, adopt shadcn/ui, tracked). Mode: STANDARD. Adds the shadcn/ui foundation (components.json, Radix base, semantic Tailwind colors mapped onto design-tokens.css so the green brand and light/dark themes stay the single palette) and polishes the shared learning shell: one-row header at tablet width, calmer sidebar (14px+ labels, no 10px descriptions, flat active state), features/profile menus, consistent radius/type tokens. Business logic, APIs, auth, routing, state and individual section pages are unchanged; later sections follow as their own features.",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [],
       "acceptance_criteria": [
         {
@@ -12704,6 +12726,17 @@
       ],
       "verification_evidence": [
         {
+          "requirement_id": "UI-013-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-12T09:31:13Z",
+          "revision": "777f0e681847afd88d60ecb4af871adbf4325373",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "UI-013 as of the revision",
+          "procedure": "Reviewer: the project owner (the user): docs/reviews/evidence/UI-013/after-3 versus the baseline captures.",
+          "summary": "Approved by the user on 2026-12-12; approval was given as a whole. Issues found: none reported. Limit: these captures were taken on the Windows machine and are not on the Mac where this approval was recorded."
+        },
+        {
           "requirement_id": "UI-013-V1",
           "outcome": "pass",
           "checked_at": "2026-11-25T11:34:09Z",
@@ -12734,14 +12767,14 @@
           "observation": "Absent before UI-013: no shadcn/ui setup."
         }
       ],
-      "blocked_reason": "Waiting only for the user visual review (UI-013-V2) of docs/reviews/evidence/UI-013/after-3 versus baseline; V1 passed."
+      "blocked_reason": null
     },
     {
       "id": "UI-014",
       "name": "Word-set detail screen redesign after the user mockup: header with progress, Study list / Statistics tabs, start card, learned rows with pagination",
       "description": "User-requested 2026-11-25 (screenshot of the B1 set screen, \"apply all FE skills\"). Mode: STANDARD, presentation only, chosen over starting VOCAB-012. Polishes the word-set detail and practice views (impeccable polish, design-taste-frontend, web-design-guidelines, responsive-ui-ux, vercel-react-best-practices) on the UI-013 tokens. Set data, practice rules, progress storage, ?set= deep links, focus behavior and copy are unchanged; VOCAB-012 (learned words, tabs, pagination) stays pending and later builds on this. Scope extended 2026-11-25 by the user (\"still too empty on desktop, make it like the mockup\"): the VOCAB-012 mockup layout is built now with learned words kept in the existing browser store (tenglish.wordSets); VOCAB-012 later moves that state to the account (V21 + API) without changing the layout. Mockup items without a product counterpart (illustrated torii artwork, Upgrade to Pro, notifications) are omitted.",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [],
       "acceptance_criteria": [
         {
@@ -12794,6 +12827,17 @@
       ],
       "verification_evidence": [
         {
+          "requirement_id": "UI-014-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-12T09:31:13Z",
+          "revision": "777f0e681847afd88d60ecb4af871adbf4325373",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "UI-014 as of the revision",
+          "procedure": "Reviewer: the project owner (the user): docs/reviews/evidence/UI-014/mockup-3 before/after captures.",
+          "summary": "Approved by the user on 2026-12-12; approval was given as a whole. Issues found: none reported. Limit: these captures were taken on the Windows machine and are not on the Mac where this approval was recorded."
+        },
+        {
           "requirement_id": "UI-014-V1",
           "outcome": "pass",
           "checked_at": "2026-11-25T12:33:29Z",
@@ -12820,14 +12864,14 @@
           "observation": "Browser-only store (tenglish.wordSets) with level and Easy/Hard pass flags; no learned-word state before UI-014."
         }
       ],
-      "blocked_reason": "Waiting only for the user visual review (UI-014-V2) of docs/reviews/evidence/UI-014/mockup-3; V1 passed."
+      "blocked_reason": null
     },
     {
       "id": "VOCAB-013",
       "name": "Example sentences for the A1-C2 and TOEIC word sets from Tatoeba",
       "description": "User-requested 2026-11-25 (\"add a complete example sentence\" in the expanded word row). Mode: STANDARD (static content + presentation; no API, schema or auth). Source chosen by the user: Tatoeba exports (CC BY 2.0 FR) for all 7 levels at once. An offline script picks, per word, a short real sentence containing the word (Vietnamese translation preferred when linked), stores the Tatoeba ids for attribution, and the set screen shows it in the expanded row. Words without a suitable sentence show none. Builds on the UI-014 set screen (awaiting its V2) without depending on its status.",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [],
       "acceptance_criteria": [
         {
@@ -12873,6 +12917,17 @@
       ],
       "verification_evidence": [
         {
+          "requirement_id": "VOCAB-013-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-12T09:31:13Z",
+          "revision": "777f0e681847afd88d60ecb4af871adbf4325373",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "VOCAB-013 as of the revision",
+          "procedure": "Reviewer: the project owner (the user): a sample of Tatoeba examples per level in the A1-C2 and TOEIC word sets.",
+          "summary": "Approved by the user on 2026-12-12; approval was given as a whole; which examples were sampled was not recorded. Issues found: none reported."
+        },
+        {
           "requirement_id": "VOCAB-013-V1",
           "outcome": "pass",
           "checked_at": "2026-11-25T12:46:25Z",
@@ -12895,7 +12950,7 @@
           "observation": "Generates the level JSON from the NGSL/NAWL/TSL lists; examples are added by a separate step."
         }
       ],
-      "blocked_reason": "Waiting for the user to sample examples per level (VOCAB-013-V2); paused on 2026-11-25 so JPN-008 can be in progress."
+      "blocked_reason": null
     },
     {
       "id": "VOCAB-014",
