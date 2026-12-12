@@ -1,0 +1,612 @@
+# VOCAB-017: synonyms, antonyms, collocations and word family for the B2 entries, written for this project (awaiting review).
+# word|+pos|synonyms (comma)|antonyms (comma)|collocations (semicolon)    one line per part of speech that has any
+# word|~|word family (comma)
+user|+noun|||internet user; user name; user-friendly
+user|~|use, useful
+colleague|+noun|co-worker||a former colleague; work colleague
+friendly|+adj|kind, warm|unfriendly, hostile|friendly face; user-friendly
+friendly|~|friend, friendship
+peer|+noun|||peer pressure; peer group
+crew|+noun|team||crew members; film crew
+analyst|+noun|||financial analyst; data analyst
+analyst|~|analyze, analysis
+god|+noun|||thank god; believe in god
+ally|+noun|supporter, friend|enemy|close ally
+mate|+noun|friend||school mate; flat mate
+shareholder|+noun|||major shareholder
+operator|+noun|||machine operator; tour operator
+operator|~|operate, operation
+infant|+noun|baby||newborn infant
+rival|+noun|competitor, opponent|ally|main rival
+consultant|+noun|adviser||business consultant
+consultant|~|consult
+ethnic|+adj|racial||ethnic group; ethnic minority
+opponent|+noun|rival, competitor|supporter|
+divorce|+noun||marriage|get a divorce
+personnel|+noun|staff||personnel department
+partnership|+noun|cooperation||in partnership with
+partnership|~|partner
+jury|+noun|||the jury decided
+civilian|+noun||soldier|civilian population
+servant|+noun|||civil servant
+servant|~|serve, service
+immigrant|+noun||emigrant|illegal immigrant
+immigrant|~|immigrate, immigration
+veteran|+noun|expert|beginner|veteran teacher
+refugee|+noun|||refugee camp
+listener|+noun|||good listener
+listener|~|listen
+holder|+noun|owner||record holder; ticket holder
+holder|~|hold
+energy|+noun|strength, power||full of energy; solar energy
+energy|~|energetic
+tough|+adj|hard, difficult|easy|tough decision; tough time
+amaze|+verb|astonish, surprise||
+amaze|~|amazing, amazed, amazement
+faith|+noun|trust, belief|doubt|have faith in
+faith|~|faithful
+evil|+adj|wicked, bad|good|evil spirit
+therapy|+noun|treatment||physical therapy
+throat|+noun|||sore throat; clear your throat
+nerve|+noun|||nerve cells; nerve damage
+nerve|~|nervous
+pregnancy|+noun|||during pregnancy
+pregnancy|~|pregnant
+gaze|+noun|look, stare||
+grin|+verb|smile|frown|grin at
+acid|+noun||base|acid rain
+infect|+verb|||infect with
+infect|~|infection, infectious
+dose|+noun|amount||a high dose
+physician|+noun|doctor||
+acute|+adj|severe, sharp|mild|acute pain
+tumor|+noun|growth||brain tumor
+fiber|+noun|||high in fiber
+injection|+noun|shot||give an injection
+injection|~|inject
+decay|+verb|rot||tooth decay
+wheat|+noun|||wheat flour
+respiratory|+adj|||respiratory system
+limb|+noun|arm, leg||
+infectious|+adj|contagious||infectious disease
+vitamin|+noun|||vitamin C
+innate|+adj|natural, inborn|learned|
+goat|+noun|||goat milk
+flesh|+noun|meat||
+instinct|+noun|||by instinct
+instinct|~|instinctive
+sniff|+verb|smell||
+cable|+noun|wire||cable TV
+sweep|+verb|brush||sweep the floor
+clothing|+noun|clothes||warm clothing
+clothing|~|cloth, clothes
+tail|+noun||head|
+carbon|+noun|||carbon dioxide
+species|+noun|kind, type||endangered species
+interior|+noun|inside|exterior|interior design
+cluster|+verb|gather|scatter|
+wipe|+verb|clean||wipe off; wipe your feet
+route|+noun|way, path||bus route
+estate|+noun|property, land||real estate
+aircraft|+noun|plane||
+accommodation|+noun|housing, lodging||
+urban|+adj|city|rural|urban area
+rural|+adj|country|urban|rural area
+sail|+verb|||sail across
+territory|+noun|land, region||
+western|+adj||eastern|western countries
+western|~|west
+boundary|+noun|border, limit||
+province|+noun|region||
+chamber|+noun|room||
+rear|+adj|back|front|rear door; rear seat
+alongside|+prep|beside, next to||
+solar|+adj|||solar energy; solar system
+data|+noun|information||collect data
+reference|+verb|cite, mention||
+quote|+verb|cite||
+assessment|+noun|evaluation||risk assessment
+perspective|+noun|point of view||from my perspective
+assess|+verb|evaluate, judge||
+assess|~|assessment
+label|+noun|tag||
+investigate|+verb|examine, look into||
+investigate|~|investigation
+resolution|+noun|decision||pass a resolution
+draft|+noun|||first draft
+illustrate|+verb|explain, show||
+illustrate|~|illustration
+assumption|+noun|belief||make an assumption
+assumption|~|assume
+intellectual|+adj|mental||intellectual ability
+interpretation|+noun|explanation||
+interpretation|~|interpret
+repertoire|+noun|range||
+translation|+noun|||in translation
+translation|~|translate
+identification|+noun|ID||photo identification
+identification|~|identify, identity
+syllable|+noun|||stressed syllable
+thesis|+noun|dissertation||write a thesis
+classification|+noun|grouping||
+classification|~|classify
+feedback|+noun|response, comments||give feedback
+valid|+adj|acceptable|invalid|valid ticket; valid reason
+utility|+noun|usefulness||
+verbal|+adj|spoken|written|verbal agreement
+probe|+noun|||space probe
+inference|+noun|conclusion||
+inference|~|infer
+effectiveness|~|effective
+approximate|+adj|rough|exact|approximate cost
+comprehension|+noun|understanding||reading comprehension
+preliminary|+adj|initial|final|preliminary results
+symbolic|~|symbol
+observer|+noun|watcher||
+informal|+adj|casual|formal|informal meeting
+articulate|+verb|express||
+analogy|+noun|comparison||draw an analogy
+sketch|+noun|drawing||
+clarify|+verb|explain||
+coherent|+adj|logical, clear|incoherent|
+backward|+adv|back|forward|step backward
+communicative|+adj|talkative||
+quotation|+noun|quote||
+undergraduate|+noun|student|graduate|
+seminar|+noun|class, workshop||
+chunk|+noun|piece, lump||
+tutor|+noun|teacher||private tutor
+statistics|+noun|figures||
+lecturer|+noun|teacher||
+employee|+noun|worker|employer|full-time employee
+employee|~|employ, employer, employment
+campaign|+verb|fight||campaign for
+contract|+noun|agreement||sign a contract
+conference|+noun|meeting||press conference
+investment|+noun|||make an investment
+investment|~|invest, investor
+profit|+verb|benefit||profit from
+candidate|+noun|applicant||
+purchase|+verb|buy|sell|
+executive|+noun|manager, director||chief executive
+percentage|+noun|proportion||a high percentage
+institution|+noun|organization||
+sector|+noun|area, field||public sector; private sector
+procedure|+noun|process, method||
+scheme|+noun|plan, plot||pension scheme
+payment|+noun|||make a payment; monthly payment
+payment|~|pay
+employ|+verb|hire|dismiss, fire|
+employ|~|employee, employer, employment
+revenue|+noun|income|expenditure|tax revenue
+manufacture|+verb|produce, make||
+manufacture|~|manufacturer
+minister|+noun|||prime minister; foreign minister
+corporate|+adj|business||corporate culture
+component|+noun|part, element||key component
+division|+noun||multiplication|long division
+provision|+noun|supplies||
+export|+verb||import|export goods
+master|+noun|expert||a master of
+loan|+noun|credit||take out a loan; bank loan
+commission|+noun|committee||
+investor|+noun|||foreign investor
+import|+verb||export|import goods
+employer|+noun|boss|employee|
+voter|~|vote
+wage|+noun|pay, salary||minimum wage
+priority|+noun|||top priority
+salary|+noun|pay, wage||monthly salary; high salary
+panel|+noun|committee||
+initiative|+noun|enterprise||take the initiative
+manufacturer|+noun|maker, producer||car manufacturer
+corporation|+noun|company, firm||
+output|+noun|production|input|
+supplier|+noun|provider||
+supplier|~|supply
+pension|+noun|||retire on a pension
+acquisition|+noun|purchase||
+acquisition|~|acquire
+retirement|+noun|||early retirement
+retirement|~|retire
+undertake|+verb|take on||undertake a task
+framework|+noun|structure||legal framework
+enterprise|+noun|business, company||small enterprise
+profile|+noun|description||high profile
+submit|+verb|give in, surrender|resist|submit to
+welfare|+noun|well-being||social welfare
+recruit|+verb|hire, employ||recruit staff
+devote|+verb|dedicate||devote time to
+evaluate|+verb|assess, judge||
+evaluate|~|evaluation
+ratio|+noun|proportion||
+innovation|+noun|invention||
+innovation|~|innovate, innovative
+bid|+noun|offer||make a bid
+consult|+verb|ask, see||consult a doctor
+consult|~|consultant, consultation
+statistic|+noun|figure||
+involvement|+noun|participation||
+segment|+noun|part, section||
+venture|+noun|undertaking||joint venture
+incentive|+noun|motivation||tax incentive
+dismiss|+verb|send away||
+margin|+noun|border, edge||
+capability|+noun|ability||
+wealthy|+adj|rich|poor|
+wealthy|~|wealth
+mortgage|+noun|loan||pay the mortgage
+fulfill|+verb|carry out, complete||fulfill a promise; fulfill a dream
+evaluation|+noun|assessment||
+compensation|+noun|payment||
+deficit|+noun|shortfall|surplus|budget deficit
+inflation|+noun||deflation|rate of inflation
+expenditure|+noun|spending|income|
+stake|+noun|post||
+participation|+noun|involvement||
+resign|+verb|quit, leave||resign from
+resign|~|resignation
+cooperation|+noun|collaboration||in cooperation with
+cooperation|~|cooperate
+liability|+noun|debt|asset|
+implementation|~|implement
+guideline|+noun|rule||follow guidelines
+attendance|+noun|presence|absence|
+ownership|+noun|possession||
+qualification|+noun|certificate||
+stack|+verb|pile||stack up
+compensate|+verb|pay back||compensate for
+audit|+noun|check, inspection||
+drain|+noun|||down the drain
+media|+noun|||social media; mass media
+mentor|+noun|adviser, guide||
+headquarters|+noun|head office||
+specialty|+noun|||local specialty
+recipe|+noun|||recipe for
+rack|+noun|shelf, stand||shoe rack
+community|+noun|society||local community
+particular|+adj|specific|general|in particular
+particular|~|particularly
+version|+noun|form, edition||latest version
+federal|+adj|national|state|federal government
+reform|+verb|improve, change||
+circumstance|+noun|situation, condition||under the circumstances
+domestic|+adj|national, internal|foreign, international|domestic flights
+troop|+noun|soldiers||
+threaten|+verb|||threaten to
+threaten|~|threat
+elect|+verb|vote for||
+elect|~|election
+outcome|+noun|result||
+ban|+verb|forbid, prohibit|allow|
+impose|+verb|||impose a tax
+legislation|+noun|law||
+liberal|+adj|open-minded|conservative|
+presidential|+adj|||presidential election
+revolution|+noun|||industrial revolution
+dominate|+verb|control||
+recognition|+noun|acknowledgment||
+dispute|+noun|argument, disagreement||settle a dispute
+equivalent|+adj|equal, same||equivalent to
+contemporary|+adj|modern, current||contemporary art
+exclude|+verb|leave out|include|
+justify|+verb|defend, explain||
+justify|~|justification
+obligation|+noun|duty||
+withdraw|+verb|pull out, take out||withdraw money
+restriction|+noun|limit||
+radical|+adj|extreme|moderate|radical change
+resistance|+noun|opposition||
+conventional|+adj|traditional, usual|unconventional|
+advocate|+verb|support, recommend|oppose|
+offense|+noun|crime||commit an offense
+detect|+verb|discover, notice||
+detect|~|detection, detective
+universal|+adj|general|particular|
+privilege|+noun|advantage, right||
+penalty|+noun|punishment, fine||death penalty
+neglect|+verb|ignore||
+regulate|+verb|control||
+amendment|+noun|change||
+sanction|+noun|||economic sanctions
+regime|+noun|government||
+conception|+noun|idea, notion||
+ideology|+noun|belief||
+psychology|~|psychological, psychologist
+migration|+noun|movement||
+migration|~|migrate
+consciousness|+noun|awareness||lose consciousness
+client|+noun|customer||
+competence|+noun|ability, skill|incompetence|
+virtue|+noun|goodness|vice|
+ritual|+noun|ceremony||
+consensus|+noun|agreement||reach a consensus
+consent|+noun|permission||without consent
+necessity|+noun|need||
+mobility|+noun|movement||
+controversy|+noun|dispute||
+manual|+adj|||manual labor
+lifetime|+noun|life||once in a lifetime
+legitimate|+adj|legal, valid|illegal|
+alliance|+noun|union, partnership||form an alliance
+alliance|~|ally
+revolutionary|+adj|radical, new|traditional|
+dilemma|+noun|problem||face a dilemma
+morality|+noun|ethics||
+morality|~|moral
+corruption|+noun|||political corruption
+corruption|~|corrupt
+stereotype|+noun|||gender stereotypes
+faculty|+noun|staff||faculty members
+treaty|+noun|agreement||peace treaty; sign a treaty
+paradox|+noun|contradiction||
+noble|+adj|honourable|mean|noble cause
+thread|+noun|||needle and thread
+tribe|+noun|clan||
+fabric|+noun|cloth, material||
+legend|+noun|myth||according to legend
+legend|~|legendary
+weave|+verb|||weave a basket
+missile|+noun|rocket||
+theme|+noun|topic, subject||main theme; theme park
+swing|+verb|sway||
+plot|+noun|conspiracy||
+exhibit|+verb|display, show||
+exhibit|~|exhibition
+publication|+noun|||date of publication
+input|+verb|enter||
+edit|+verb|revise||
+edit|~|editor, edition
+catalog|+noun|list||
+module|+noun|unit||
+variation|+noun|change, difference||
+crack|+verb|break||crack open
+virtually|+adv|almost, nearly||
+sensitive|+adj|delicate|insensitive|sensitive skin; sensitive to
+external|+adj|outside|internal|
+substance|+noun|material||
+dimension|+noun|size, measurement||
+parallel|+adj|similar||in parallel
+seal|+verb|close|open|
+evolution|+noun|development||
+evolution|~|evolve
+equation|+noun|||solve an equation
+gear|+noun|equipment||camping gear
+mixture|+noun|mix, blend||
+mixture|~|mix
+evolve|+verb|develop||
+extract|+verb|remove, take out|insert|
+flexible|+adj|adaptable|rigid|flexible hours
+flexible|~|flexibility
+grain|+noun|seed||whole grain
+experimental|~|experiment
+functional|+adj|practical, useful||
+functional|~|function
+compute|+verb|calculate||
+compute|~|computer
+theoretical|+adj||practical|
+density|+noun|||population density
+density|~|dense
+fluid|+noun|liquid|solid|
+particle|+noun|bit, piece||
+beam|+noun|ray||
+pulse|+noun|heartbeat||take a pulse
+cone|+noun|||ice cream cone
+dense|+adj|thick|sparse|dense fog
+thickness|+noun||thinness|
+transmit|+verb|send, broadcast||
+impulse|+noun|urge||on impulse
+turbulent|+adj|rough|calm|
+multiply|+verb|increase|decrease|
+ton|+noun|||tons of
+dye|+noun|||hair dye
+toxic|+adj|poisonous||toxic waste
+altitude|+noun|height||high altitude
+subtract|+verb|take away|add|
+project|+noun|plan||school project
+factor|+noun|element||key factor
+identify|+verb|recognize||
+trial|+noun|test||free trial
+overall|+adj|general, total||overall result
+bind|+verb|tie|untie|
+cast|+verb|throw||
+yield|+verb|give way||
+implement|+verb|carry out||
+implement|~|implementation
+imply|+verb|suggest||
+motion|+noun|movement||in slow motion
+enhance|+verb|improve||
+cope|+verb|manage, deal with||cope with
+integrate|+verb|combine||
+pitch|+noun|tone||
+assure|+verb|promise||I can assure you
+alter|+verb|change||
+perceive|+verb|notice, see||
+perceive|~|perception
+convert|+verb|change||convert into
+incorporate|+verb|include||
+perception|+noun|view, understanding||
+expansion|+noun|growth|contraction|
+transition|+noun|change||
+reverse|+verb|back||
+pose|+verb|||pose for a photo
+interpret|+verb|translate||
+sustain|+verb|maintain||
+sustain|~|sustainable
+attribute|+noun|quality, feature||
+entitle|+verb|allow||be entitled to
+specify|+verb|state||
+spin|+verb|turn, rotate||
+anticipate|+verb|expect||
+prompt|+adj|quick|late|
+correspond|+verb|match||correspond to
+stroke|+verb|pet||
+embrace|+verb|hug||
+tackle|+verb|deal with||tackle a problem
+exceed|+verb|go beyond||exceed the limit
+boost|+verb|increase, raise||boost sales
+presumably|+adv|probably||
+stimulate|+verb|encourage||
+exhaust|+verb|tire out||
+exhaust|~|exhausted, exhausting, exhaustion
+reckon|+verb|think||
+supplement|+verb|add to||
+adjustment|+noun|change||make an adjustment
+adjustment|~|adjust
+situate|+verb|place||
+snap|+verb|break||
+suspend|+verb|stop||
+insure|~|insurance
+found|+verb|establish, set up||
+found|~|foundation, founder
+dynamic|+adj|energetic|static|
+precede|+verb||follow|
+correspondence|+noun|letters||
+facilitate|+verb|help, ease||
+emergence|+noun|appearance||
+modification|+noun|change||
+span|+noun|period||attention span
+assert|+verb|state, declare||
+utilize|+verb|use||
+assembly|+noun|||assembly line
+closure|+noun|closing|opening|
+reinforce|+verb|strengthen|weaken|
+discharge|+verb|release|admit|
+exploit|+verb|use, take advantage of||
+confine|+verb|limit, restrict||
+conceive|+verb|imagine, think of||
+accumulate|+verb|collect, gather||
+rejection|+noun|refusal|acceptance|
+rejection|~|reject
+replacement|+noun|substitute||
+replacement|~|replace
+strand|+noun|thread||strand of hair
+manipulate|+verb|control||
+grasp|+verb|grip, hold|release|
+merge|+verb|combine, join|separate|merge with
+breakdown|+noun|collapse, failure||nervous breakdown
+contradict|+verb||agree with|
+contradict|~|contradiction, contradictory
+interfere|+verb|meddle||interfere with
+retrieve|+verb|get back, recover||
+spray|+verb|||spray paint
+flip|+verb|turn over||flip a coin
+skip|+verb|miss||skip a class; skip breakfast
+socialize|+verb|mix||
+deceive|+verb|trick, fool||
+cheat|+verb|trick||cheat on a test
+rub|+verb|||rub your eyes
+punch|+verb|hit||
+slash|+verb|cut||
+environment|+noun|surroundings, nature||protect the environment
+environment|~|environmental
+primary|+adj|main, chief|secondary|primary school; primary reason
+decade|+noun|||for decades
+neither|+det||both|neither side
+reaction|+noun|response||reaction to
+actual|+adj|real|imaginary|
+actual|~|actually
+whereas|+conj|while||
+technical|+adj|||technical support
+relevant|+adj|related|irrelevant|relevant to
+necessarily|+adv|||not necessarily
+recommendation|+noun|advice, suggestion||
+abuse|+verb|misuse||abuse power
+previously|+adv|before, earlier|later|
+odd|+adj|strange, unusual|normal|
+expectation|+noun|hope||meet expectations
+expectation|~|expect
+relief|+noun|comfort||sigh of relief
+specifically|+adv|particularly||
+peak|+noun|top, summit||peak hours; at its peak
+constant|+adj|continuous|occasional|
+significantly|+adv|considerably||
+somewhat|+adv|rather, slightly||
+phase|+noun|stage||
+multiple|+adj|many|single|
+hell|+noun||heaven|
+prior|+adj|previous, earlier|later|prior to
+core|+noun|centre||apple core
+prime|+adj|main, chief||prime minister; prime time
+discipline|+noun|self-control||
+implication|+noun|consequence||
+implication|~|imply
+fundamental|+adj|basic, essential||
+exception|+noun|||with the exception of
+exception|~|exceptional
+creation|+noun|making|destruction|
+creation|~|create
+consistent|+adj|steady|inconsistent|
+originally|+adv|at first||
+prospect|+noun|possibility||job prospects
+convention|+noun|conference||
+crucial|+adj|vital, essential||crucial role
+ultimately|+adv|finally||
+ease|+noun|comfort|difficulty|with ease; at ease
+secondary|+adj|minor|primary|
+grand|+adj|impressive, magnificent||
+vital|+adj|essential, crucial||vital role
+spare|+adj|extra||spare key; spare part
+disorder|+noun|chaos|order|
+mode|+noun|way, method||
+portion|+noun|part, share||
+extensive|+adj|wide, broad|limited|
+subsequent|+adj|following, later|previous|
+mature|+adj|adult, grown|immature|
+exposure|+noun|||exposure to
+exposure|~|expose
+formation|+noun|creation||
+precisely|+adv|exactly||
+adequate|+adj|sufficient, enough|inadequate|
+keen|+adj|eager, enthusiastic||keen on
+comprehensive|+adj|complete, full||
+barrier|+noun|obstacle||language barrier
+random|+adj|||at random
+depress|+verb|sadden|cheer up|
+depress|~|depressed, depressing, depression
+illustration|+noun|picture||
+versus|+prep|against||
+literally|+adv|exactly||
+potentially|+adv|possibly||
+damn|+verb|condemn|praise|
+distinct|+adj|different, separate|similar|
+indication|+noun|sign||
+stability|+noun||instability|
+regardless|+adv|||regardless of
+complexity|+noun||simplicity|
+bias|+noun|prejudice||
+firstly|+adv|first||
+hint|+noun|clue||give a hint
+genuine|+adj|real, true|fake|
+reasonably|+adv|fairly||
+subsequently|+adv|later, afterwards||
+gently|+adv|softly|roughly|
+tender|+adj|gentle, loving|harsh|
+faithfully|+adv|loyally||yours faithfully
+identical|+adj|same|different|identical twins
+trait|+noun|feature, quality||
+essentially|+adv|basically||
+sufficiently|+adv|enough||
+strictly|+adv|||strictly speaking
+readily|+adv|easily||readily available
+straightforward|+adj|simple, easy|complicated|
+separately|+adv||together|
+amongst|+prep|among||
+likewise|+adv|similarly||
+adverse|+adj|harmful|favourable|adverse effects
+ultimate|+adj|final||ultimate goal
+influential|+adj|powerful||
+broadly|+adv|generally||broadly speaking
+subtle|+adj|slight|obvious|
+flexibility|+noun||rigidity|
+trivial|+adj|unimportant|important|
+gross|+adj|total|net|gross income
+contradictory|+adj|conflicting||
+deliberately|+adv|on purpose|accidentally|
+critically|+adv|seriously||critically ill
+competent|+adj|capable, able|incompetent|
+sensible|+adj|reasonable|silly|
+nicely|+adv|well||
+bizarre|+adj|strange, weird|normal|
+neat|+adj|tidy|messy|
+tricky|+adj|difficult|easy|

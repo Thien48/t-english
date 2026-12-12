@@ -14420,7 +14420,7 @@
       "name": "Extended word entries for A2-C2 and TOEIC word sets (after the A1 pilot)",
       "description": "User-requested 2026-12-12, after the A1 pilot (VOCAB-015) was approved. Mode: STANDARD (static content + presentation; no API, schema or auth). Extend the VOCAB-015 entry format and pipeline (FE/scripts/build-word-entries.mjs <level> --check, data in FE/src/features/word-sets/data/entries/<level>.json) to A2 (793 words), B1 (1054), B2 (591), C1 (286), C2 (215) and TOEIC (1250). One level per pass, in the order A2, B1, B2, C1, C2, TOEIC; each pass has its own review file harness/content-audit/vocab-017-<level>-review.md and is reviewed by the user before the next level starts. Entries are written for this project (Wiktionary stays a reference only, per the user decision of 2026-12-08).",
       "priority": "P2",
-      "status": "pending",
+      "status": "blocked",
       "dependencies": [
         "VOCAB-015"
       ],
@@ -14469,6 +14469,18 @@
       ],
       "verification_evidence": [
         {
+          "requirement_id": "VOCAB-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-12T11:30:25Z",
+          "revision": "b04ef485a0bce94b2e79f8ec63fb614ecf09cffc",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d7dcac048cffd5675ed94b4cf539d1310951ef4aa1cfbf75a880c61ab10316c3",
+          "cwd": "FE",
+          "scope": "PARTIAL SCOPE: level B2 only (pass 3 of 6). Files: entries/b2.txt, b2-relations.txt, entries/b2.json, pos-fixes.txt, ngsl.csv, nawl.csv, topics/b2.txt, b2.json, tracks.json, data-types.ts (B2 loader), LICENSE.md, README.md, word-entries.test.tsx, track-word-sets.test.tsx, vocab-017-word-entries.spec.ts, harness/content-audit/vocab-017-b2-review.md, harness/evidence-manifest.json; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "node scripts/build-word-entries.mjs b2 --apply-fixes; build-word-sets, apply-word-example-replacements, build-word-entries b2, build-unit-word-sets, build-track-word-sets; build-word-entries a1|a2|b1|b2 --check; npm run lint; npm run typecheck; npx vitest run tests/unit; VOCAB017_RUN=2026-12-12-b2 npm run test:e2e -- course-path toeic-path-design toeic-path ui-014-word-set-review unit-words-flip unit-words vocab-012-word-set-learned vocab-015-word-entries vocab-017-word-entries word-quiz word-review word-sets",
+          "summary": "PASS for B2: 591 entries, 686 senses; --check up to date for A1-B2; 173 row fixes on 130 words applied at source, no example replaced; no unit word changed, 4 IELTS track nouns now take the noun sense (reform, ban, export, import). Lint 0, typecheck 0, unit 934/934, e2e 135 passed on 3 projects incl. production build and axe (first run: 4 failures because the chosen word seal was on page 2 of the paginated list; the spec now uses crack). Captures docs/reviews/evidence/VOCAB-017/2026-12-12-b2 (24, in the manifest; earlier-level repeats removed). C1, C2 and TOEIC not started."
+        },
+        {
           "requirement_id": "VOCAB-017-V2",
           "outcome": "pass",
           "checked_at": "2026-12-12T11:16:39Z",
@@ -14515,7 +14527,7 @@
           "summary": "PASS for A2: 793 entries, 906 groups, 912 senses; --check up to date for A1 and A2; 151 row fixes applied at source (5 in NAWL), 26 examples replaced (23 rewrite VOCAB-014-approved sentences), 37 unit words changed with the fixes (degree takes sense 2). Lint 0, typecheck 0, unit 928/928 (entry invariants now run for every level with an entries file), e2e 135 passed on 3 projects incl. production build and axe; captures docs/reviews/evidence/VOCAB-017/2026-12-12 (24, in the manifest). B1, B2, C1, C2 and TOEIC not started."
         }
       ],
-      "blocked_reason": null,
+      "blocked_reason": "Pass 3 (B2) V1 passed; waits for the user V2 review of harness/content-audit/vocab-017-b2-review.md and docs/reviews/evidence/VOCAB-017/2026-12-12-b2 before C1 starts.",
       "existing_implementation": [
         {
           "path": "FE/scripts/build-word-entries.mjs",

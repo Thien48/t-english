@@ -47,6 +47,7 @@ const entryLoaders: Partial<Record<LevelId, () => Promise<{ default: unknown }>>
   a1: () => import('./data/entries/a1.json'),
   a2: () => import('./data/entries/a2.json'),
   b1: () => import('./data/entries/b1.json'),
+  b2: () => import('./data/entries/b2.json'),
 };
 
 export async function loadEntries(id: LevelId): Promise<WordEntries | null> {

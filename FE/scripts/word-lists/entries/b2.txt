@@ -1,0 +1,690 @@
+# VOCAB-017: extended word entries for the B2 word sets, one line per word and part of speech (format as a1.txt).
+# word|*pos|vi|definition                  main part of speech; vi/definition only when the row is corrected (listed in pos-fixes.txt)
+# word|pos|vi|definition|example en|example vi   another part of speech a learner meets often
+# Meanings, definitions, examples and relations are written for this project and await review.
+user|*noun|
+colleague|*noun|
+friendly|*adj|
+wed|*verb|
+peer|*noun|
+crew|*noun|
+analyst|*noun|
+god|*noun|
+ally|*noun|
+mate|*noun|
+shareholder|*noun|
+operator|*noun|
+infant|*noun|
+rival|*noun|
+consultant|*noun|
+ethnic|*adj|
+opponent|*noun|
+divorce|*noun|
+divorce|verb|ly hôn|to end your marriage by law|They divorced after ten years.|Họ ly hôn sau mười năm.
+personnel|*noun|
+partnership|*noun|
+jury|*noun|
+civilian|*noun|
+servant|*noun|
+immigrant|*noun|
+veteran|*noun|người kỳ cựu|a person who has a lot of experience in something
+veteran|noun|cựu chiến binh|a person who used to be a soldier and fought in a war|My grandfather is a war veteran.|Ông tôi là một cựu chiến binh.
+refugee|*noun|
+listener|*noun|
+holder|*noun|
+energy|*noun|
+tough|*adj|khó khăn|
+tough|adj|cứng rắn, dai sức|strong and able to deal with difficult situations|You have to be tough to work here.|Bạn phải cứng rắn mới làm việc ở đây được.
+amaze|*verb|
+faith|*noun|
+evil|*adj|
+evil|noun|cái ác|great wickedness or harm|The story is about good and evil.|Câu chuyện nói về cái thiện và cái ác.
+therapy|*noun|
+throat|*noun|
+nerve|*noun|
+pregnancy|*noun|
+gaze|*noun|cái nhìn chăm chú|
+gaze|verb|nhìn chăm chú|to look at something for a long time|She gazed at the stars.|Cô ấy nhìn chăm chú những vì sao.
+grin|*verb|
+acid|*noun|
+infect|*verb|
+dose|*noun|
+physician|*noun|
+acute|*adj|
+tumor|*noun|
+fiber|*noun|chất xơ|the part of plant food that the body cannot digest but helps it work well
+fiber|noun|sợi|a thin thread of natural or artificial material|This cloth is made from cotton fiber.|Vải này làm từ sợi bông.
+injection|*noun|
+decay|*verb|
+wheat|*noun|
+respiratory|*adj|
+limb|*noun|
+infectious|*adj|
+vitamin|*noun|
+chemotherapy|*noun|
+innate|*adj|
+goat|*noun|
+flesh|*noun|
+instinct|*noun|
+sniff|*verb||to smell something by taking short breaths through the nose
+cable|*noun|
+sweep|*verb|
+clothing|*noun|
+tail|*noun|
+carbon|*noun|
+species|*noun|
+interior|*noun|
+cluster|*verb|tụ lại, túm tụm|
+cluster|noun|cụm, nhóm|a group of things or people close together|A cluster of houses stood by the river.|Một cụm nhà nằm bên bờ sông.
+wipe|*verb|
+route|*noun|
+estate|*noun|
+aircraft|*noun|
+accommodation|*noun|
+urban|*adj|
+rural|*adj|
+sail|*verb|
+sail|noun|cánh buồm|a large piece of cloth on a boat that catches the wind|The boat had white sails.|Con thuyền có những cánh buồm trắng.
+territory|*noun|
+western|*adj|
+boundary|*noun|
+province|*noun|
+chamber|*noun|
+rear|*adj|
+rear|noun|phía sau|the back part of something|We sat at the rear of the bus.|Chúng tôi ngồi ở phía sau xe buýt.
+alongside|*prep|
+solar|*adj|
+data|*noun|
+reference|*verb|dẫn chiếu, trích dẫn|
+reference|noun|sự nhắc đến, tài liệu tham khảo|a mention of something, or a source of information|The book has a list of references at the end.|Cuốn sách có danh mục tài liệu tham khảo ở cuối.
+quote|*verb|
+quote|noun|lời trích dẫn|words taken from what someone said or wrote|I love this quote from Mark Twain.|Tôi thích câu trích dẫn này của Mark Twain.
+assessment|*noun|
+perspective|*noun|
+assess|*verb|
+label|*noun|
+label|verb|dán nhãn|to put a label on something|Label each box with your name.|Hãy ghi tên bạn lên mỗi hộp.
+investigate|*verb|
+index|*noun|mục lục|
+index|noun|chỉ số|a number that shows the level of prices or other values|The price index rose last month.|Chỉ số giá đã tăng vào tháng trước.
+resolution|*noun|nghị quyết|
+resolution|noun|quyết tâm|a promise to yourself to do or not do something|My New Year's resolution is to exercise more.|Quyết tâm năm mới của tôi là tập thể dục nhiều hơn.
+draft|*noun|
+draft|verb|soạn thảo|to write the first version of something|She drafted a letter to the manager.|Cô ấy soạn thảo một lá thư gửi quản lý.
+illustrate|*verb|
+assumption|*noun|
+intellectual|*adj|thuộc trí tuệ|
+interpretation|*noun|
+repertoire|*noun||a collection of skills, songs or pieces someone can perform
+translation|*noun|
+identification|*noun|giấy tờ tùy thân|an official card or paper that proves who you are
+generalize|*verb||to apply a particular idea to a large group
+syllable|*noun|
+thesis|*noun||a long piece of writing done for a university degree
+classification|*noun|
+feedback|*noun|
+valid|*adj||officially acceptable or usable
+utility|*noun|tính hữu dụng|the quality of being useful
+utility|noun|dịch vụ công cộng (điện, nước, ga)|a service such as gas, water or electricity|Rent does not include utilities.|Tiền thuê nhà chưa gồm điện nước.
+verbal|*adj|
+probe|*noun|que thăm, đầu dò|a long thin tool used to look inside something
+probe|verb|thăm dò, điều tra|to ask questions to find out hidden information|Reporters probed into his past.|Các phóng viên điều tra quá khứ của ông ấy.
+inference|*noun|
+effectiveness|*noun|
+approximate|*adj|
+comprehension|*noun|
+preliminary|*adj||coming before a more important action or event
+symbolic|*adj|
+availability|*noun|
+observer|*noun|
+generalization|*noun|
+informal|*adj|
+metaphor|*noun|
+articulate|*verb|
+analogy|*noun|
+sketch|*noun|
+sketch|verb|phác họa|to make a quick drawing|He sketched the old bridge.|Anh ấy phác họa cây cầu cũ.
+clarify|*verb|
+coherent|*adj|
+backward|*adv|
+communicative|*adj|
+quotation|*noun|
+undergraduate|*noun|
+footnote|*noun|
+seminar|*noun|
+chunk|*noun|
+tutor|*noun|
+statistics|*noun|
+lecturer|*noun||a person who teaches at a university
+employee|*noun|
+campaign|*verb|vận động|
+campaign|noun|chiến dịch|a planned series of actions to reach a goal|The government started a campaign against smoking.|Chính phủ phát động chiến dịch chống hút thuốc.
+stock|*noun|cổ phiếu|
+stock|noun|hàng trong kho|goods that a shop has to sell|Sorry, that size is out of stock.|Xin lỗi, cỡ đó đã hết hàng.
+contract|*noun|
+conference|*noun|
+investment|*noun|
+profit|*verb|kiếm lời, có lợi|
+profit|noun|lợi nhuận|money you make after paying costs|The company made a big profit this year.|Công ty thu lợi nhuận lớn năm nay.
+candidate|*noun|
+purchase|*verb|
+purchase|noun|sự mua, món hàng mua|something you buy, or the act of buying|Keep the receipt for your purchase.|Hãy giữ hóa đơn món hàng bạn mua.
+executive|*noun|
+percentage|*noun|
+institution|*noun|
+sector|*noun|
+procedure|*noun|
+scheme|*noun|mưu đồ, kế hoạch|a plan, sometimes a dishonest one, to get or do something
+payment|*noun|
+employ|*verb|
+revenue|*noun|
+manufacture|*verb|
+minister|*noun|
+corporate|*adj|
+component|*noun|
+division|*noun|phép chia|the process of dividing one number by another
+division|noun|bộ phận, phân ban|a part of a large organization|She works in the sales division.|Cô ấy làm việc ở bộ phận kinh doanh.
+provision|*noun|lương thực dự trữ, đồ dự phòng|supplies of food and other things needed for a trip or period of time
+provision|noun|điều khoản|a part of a law or agreement|The contract has a provision about holidays.|Hợp đồng có một điều khoản về ngày nghỉ.
+export|*verb|
+export|noun|hàng xuất khẩu, sự xuất khẩu|a product sold to another country|Coffee is one of Vietnam's main exports.|Cà phê là một trong những mặt hàng xuất khẩu chính của Việt Nam.
+master|*noun||someone who is very skilled at something
+master|verb|thành thạo|to learn something completely|It takes years to master a language.|Phải mất nhiều năm để thành thạo một ngôn ngữ.
+loan|*noun|
+commission|*noun|ủy ban|
+commission|noun|tiền hoa hồng|money paid to someone for each thing they sell|He gets a commission on every car he sells.|Anh ấy nhận hoa hồng cho mỗi chiếc xe bán được.
+investor|*noun|
+import|*verb|
+import|noun|hàng nhập khẩu|a product brought from another country|Oil is the country's biggest import.|Dầu mỏ là mặt hàng nhập khẩu lớn nhất của nước này.
+employer|*noun|
+voter|*noun|
+wage|*noun|
+priority|*noun|
+salary|*noun|
+panel|*noun|ban, hội đồng|a small group of people who discuss or judge something
+panel|noun|tấm (ván, kim loại)|a flat piece of wood, metal or glass that is part of something|Solar panels cover the roof.|Các tấm pin mặt trời phủ kín mái nhà.
+initiative|*noun|tính chủ động, óc sáng kiến|
+initiative|noun|sáng kiến|a new plan or action to solve a problem|The city launched an initiative to plant trees.|Thành phố khởi động sáng kiến trồng cây.
+manufacturer|*noun|
+corporation|*noun|
+chip|*noun|vết mẻ, mảnh vỡ|
+chip|noun|vi mạch|a small part inside a computer that stores information|This phone has a faster chip.|Điện thoại này có vi mạch nhanh hơn.
+output|*noun|
+supplier|*noun|
+pension|*noun|
+acquisition|*noun|
+retirement|*noun|
+undertake|*verb|
+framework|*noun|
+enterprise|*noun|
+profile|*noun|
+submit|*verb|khuất phục, chịu theo|to accept that someone has power over you
+submit|verb|nộp|to give a document or piece of work to someone to be checked|Please submit your report by Friday.|Vui lòng nộp báo cáo trước thứ Sáu.
+welfare|*noun|
+recruit|*verb|
+devote|*verb|
+evaluate|*verb|
+ratio|*noun||two numbers that show the relationship between two amounts
+innovation|*noun|
+bid|*noun|sự trả giá|
+bid|verb|trả giá|to offer an amount of money for something|He bid two hundred dollars for the painting.|Anh ấy trả giá hai trăm đô cho bức tranh.
+consult|*verb|
+statistic|*noun|
+involvement|*noun|
+segment|*noun|
+venture|*noun|
+incentive|*noun|
+dismiss|*verb|cho về, giải tán|to send someone away; to allow people to leave
+dismiss|verb|sa thải|to remove someone from their job|He was dismissed for being late.|Anh ấy bị sa thải vì đi muộn.
+margin|*noun|lề|
+margin|noun|biên lợi nhuận|the difference between the cost and the selling price|The shop has a small profit margin.|Cửa hàng có biên lợi nhuận thấp.
+capability|*noun|
+wealthy|*adj|
+mortgage|*noun|
+fulfill|*verb|
+evaluation|*noun|
+compensation|*noun|
+deficit|*noun|
+inflation|*noun|
+expenditure|*noun|
+stake|*noun|cọc|
+stake|noun|cổ phần|a share in a business|She has a stake in the company.|Cô ấy có cổ phần trong công ty.
+participation|*noun|
+resign|*verb|
+cooperation|*noun|
+liability|*noun|
+implementation|*noun|
+guideline|*noun|
+attendance|*noun|
+ownership|*noun|
+qualification|*noun|
+stack|*verb|xếp chồng|to put things one on top of another
+stack|noun|chồng, đống|a pile of things on top of each other|There is a stack of books on the desk.|Có một chồng sách trên bàn.
+compensate|*verb|
+audit|*noun||an official check of a company's financial records
+audit|verb|kiểm toán|to officially check financial records|The accounts are audited every year.|Sổ sách được kiểm toán hằng năm.
+drain|*noun|cống, ống thoát nước|a pipe or hole that takes away water
+drain|verb|làm ráo nước, rút cạn|to let liquid flow away from something|Drain the pasta and add the sauce.|Để ráo mì rồi cho nước sốt vào.
+media|*noun|
+outlet|*noun|lối thoát (cảm xúc, năng lượng)|a way to express or release feelings or energy
+outlet|noun|cửa hàng bán lẻ|a shop that sells the goods of a company|The brand has outlets in every city.|Thương hiệu có cửa hàng ở mọi thành phố.
+messenger|*noun|
+mentor|*noun|
+headquarters|*noun|
+specialty|*noun|
+recipe|*noun|
+radar|*noun|
+handout|*noun|
+rack|*noun|
+community|*noun|
+particular|*adj||a single and specific one, not any other
+version|*noun|
+federal|*adj||relating to the central government of a country made of states
+reform|*verb|
+reform|noun|sự cải cách|a change that improves a system|The government promised tax reform.|Chính phủ hứa cải cách thuế.
+circumstance|*noun|
+domestic|*adj||of or inside a particular country
+domestic|adj|trong gia đình|relating to the home and family|Domestic tasks are shared in our house.|Việc nhà được chia đều trong nhà tôi.
+troop|*noun|
+threaten|*verb|
+elect|*verb|bầu|to choose someone for a position by voting
+outcome|*noun|
+ban|*verb|
+ban|noun|lệnh cấm|an official rule that says something is not allowed|There is a ban on smoking here.|Ở đây có lệnh cấm hút thuốc.
+impose|*verb|
+legislation|*noun|
+liberal|*adj|
+presidential|*adj|
+revolution|*noun|
+dominate|*verb|
+recognition|*noun|
+representation|*noun|
+dispute|*noun|
+equivalent|*adj|
+contemporary|*adj|
+exclude|*verb|
+justify|*verb|
+obligation|*noun|
+withdraw|*verb|
+restriction|*noun|
+radical|*adj|
+resistance|*noun|
+conventional|*adj|
+advocate|*verb|ủng hộ, chủ trương|
+advocate|noun|người ủng hộ, người bênh vực|a person who publicly supports an idea|She is an advocate of free education.|Bà ấy là người ủng hộ giáo dục miễn phí.
+offense|*noun|hành vi phạm tội, sự vi phạm|a crime or illegal act
+detect|*verb|
+universal|*adj|
+privilege|*noun|
+clause|*noun|
+penalty|*noun|
+abortion|*noun|
+neglect|*verb|
+regulate|*verb|
+amendment|*noun|
+sanction|*noun|
+regime|*noun|
+colonial|*adj|
+elite|*noun|
+conception|*noun||an idea or understanding of something
+ideology|*noun|
+psychology|*noun|
+migration|*noun|
+consciousness|*noun||the state of being awake and aware
+client|*noun|
+competence|*noun|
+virtue|*noun|
+philosophical|*adj|
+ritual|*noun|nghi lễ, nghi thức|a set of actions always done in the same way, often as part of a ceremony
+consensus|*noun|
+consent|*noun||permission or agreement
+consent|verb|đồng ý, cho phép|to agree to something|Her parents consented to the marriage.|Bố mẹ cô ấy đã đồng ý cuộc hôn nhân.
+necessity|*noun|
+mobility|*noun|
+controversy|*noun|
+manual|*adj|thủ công, bằng tay|done with the hands or with physical strength
+manual|noun|sách hướng dẫn|a book that tells you how to use something|Read the manual before you start.|Đọc sách hướng dẫn trước khi bắt đầu.
+lifetime|*noun|
+execution|*noun|sự hành quyết|
+execution|noun|sự thực hiện|the act of doing or carrying out a plan|The idea was good but the execution was poor.|Ý tưởng hay nhưng thực hiện kém.
+legitimate|*adj|chính đáng, hợp pháp|fair, reasonable and allowed by law
+theorist|*noun|
+alliance|*noun||a group of people, countries or organizations that agree to work together
+revolutionary|*adj||bringing great and complete change
+dilemma|*noun|
+economist|*noun|
+morality|*noun|
+politically|*adv|
+corruption|*noun|
+stereotype|*noun|
+faculty|*noun|đội ngũ giảng viên|
+faculty|noun|khoa (đại học)|a department of a university|She studies in the Faculty of Law.|Cô ấy học ở khoa Luật.
+treaty|*noun|
+paradox|*noun|
+noble|*adj|
+thread|*noun|
+tribe|*noun|
+fabric|*noun|
+legend|*noun|
+weave|*verb|
+industrialize|*verb||to develop industry on a large scale
+missile|*noun|
+theme|*noun|
+swing|*verb|
+swing|noun|xích đu|a seat hanging from ropes that children move back and forth on|The kids played on the swings.|Bọn trẻ chơi xích đu.
+plot|*noun|âm mưu|
+plot|noun|cốt truyện|the story of a book, film or play|The film has a simple plot.|Bộ phim có cốt truyện đơn giản.
+exhibit|*verb|
+exhibit|noun|hiện vật trưng bày|an object shown in a museum|Do not touch the exhibits.|Không chạm vào hiện vật trưng bày.
+publication|*noun|
+input|*verb|nhập (dữ liệu)|
+input|noun|ý kiến đóng góp, dữ liệu đầu vào|ideas or information you give to help something|Thanks for your input on the plan.|Cảm ơn ý kiến đóng góp của bạn cho kế hoạch.
+database|*noun|
+edit|*verb|
+catalog|*noun|
+module|*noun|
+variation|*noun|
+crack|*verb|nứt, làm nứt|
+crack|noun|vết nứt|a thin line where something is broken|There is a crack in the window.|Có một vết nứt trên cửa sổ.
+virtually|*adv|
+sensitive|*adj|
+external|*adj|
+substance|*noun|
+dimension|*noun|kích thước|
+dimension|noun|khía cạnh|a part or feature of a situation|The problem has a political dimension.|Vấn đề có một khía cạnh chính trị.
+parallel|*adj|
+seal|*verb|niêm phong, đóng kín|
+seal|noun|con hải cẩu|a sea animal with smooth fur that lives on coasts|A seal was lying on the rocks.|Một con hải cẩu nằm trên những tảng đá.
+evolution|*noun|
+equation|*noun|
+gear|*noun|đồ nghề, dụng cụ|the equipment or clothes needed for a particular activity
+gear|noun|số (xe), bánh răng|a part of a car or bike that controls its speed|Change to a lower gear on the hill.|Về số thấp khi lên dốc.
+mixture|*noun|
+evolve|*verb|
+extract|*verb|
+biological|*adj|
+hook|*noun|
+flexible|*adj|
+grain|*noun|
+experimental|*adj|
+functional|*adj|
+compute|*verb|
+theoretical|*adj|
+density|*noun|
+fluid|*noun||a liquid or gas; something that can flow
+particle|*noun|
+beam|*noun||a line of light
+beam|noun|xà (nhà)|a long heavy piece of wood or metal that supports a roof|The old house has wooden beams.|Ngôi nhà cổ có những thanh xà gỗ.
+pulse|*noun|mạch (đập)|the regular beat of blood as the heart pumps it
+numerical|*adj||relating to or expressed in numbers
+transmission|*noun||the act of sending a signal or message by radio or electronic means
+axis|*noun|
+projection|*noun|
+cone|*noun|hình nón, ốc quế|a shape with a round base and a point at the top
+mathematical|*adj|
+dense|*adj|
+pi|*noun|
+thickness|*noun|
+transmit|*verb|
+impulse|*noun|sự thôi thúc|
+turbulent|*adj|
+triangle|*noun|
+multiply|*verb|sinh sôi, tăng lên|
+multiply|verb|nhân (toán)|to add a number to itself a number of times|Multiply three by four.|Nhân ba với bốn.
+ton|*noun|
+bracket|*noun|giá đỡ (hình chữ L)|a piece of metal fixed to a wall to hold a shelf
+bracket|noun|dấu ngoặc|one of the marks ( ) used around words or numbers|Put the date in brackets.|Đặt ngày tháng trong ngoặc.
+dye|*noun|
+toxic|*adj|
+altitude|*noun|
+subtract|*verb|trừ|
+aluminum|*noun|
+solvent|*noun|
+micro|*adj|rất nhỏ, vi|very small
+millimeter|*noun|
+project|*noun|
+factor|*noun|
+identify|*verb|
+trial|*noun|sự dùng thử, thử nghiệm|a test of something for a short time to see if it works well
+trial|noun|phiên tòa|a legal process in court to decide if someone is guilty|The trial will last two weeks.|Phiên tòa sẽ kéo dài hai tuần.
+overall|*adj|
+bind|*verb|buộc|to tie things together tightly
+cast|*verb|ném|
+cast|noun|dàn diễn viên|all the actors in a film or play|The film has a great cast.|Bộ phim có dàn diễn viên tuyệt vời.
+yield|*verb|nhường đường|to allow other vehicles or people to go first
+yield|verb|mang lại, sinh ra|to produce something such as crops or profit|The farm yields a lot of rice.|Trang trại cho rất nhiều lúa.
+implement|*verb||to start using a plan or system
+imply|*verb|
+motion|*noun|
+enhance|*verb|
+cope|*verb|
+integrate|*verb|
+pitch|*noun|cao độ (âm thanh)|how high or low a sound is
+pitch|noun|sân (bóng)|an area of ground for playing a sport|The players ran onto the pitch.|Các cầu thủ chạy vào sân.
+assure|*verb|
+alter|*verb|
+perceive|*verb|
+convert|*verb|
+incorporate|*verb|
+perception|*noun|
+expansion|*noun|
+extension|*noun|sự gia hạn|
+extension|noun|phần mở rộng, số máy lẻ|an added part; a telephone line inside a building|They built an extension to the house.|Họ xây thêm phần mở rộng cho ngôi nhà.
+transition|*noun|
+reverse|*verb|lùi (xe)|to drive a vehicle backwards
+reverse|verb|đảo ngược|to change something to its opposite|The court reversed the decision.|Tòa án đảo ngược quyết định.
+pose|*verb|tạo dáng|
+pose|verb|đặt ra, gây ra|to cause a problem or ask a question|Pollution poses a risk to health.|Ô nhiễm gây ra nguy cơ cho sức khỏe.
+interpret|*verb|phiên dịch|
+interpret|verb|diễn giải, hiểu|to explain or understand the meaning of something|How do you interpret this poem?|Bạn hiểu bài thơ này thế nào?
+sustain|*verb|
+attribute|*noun|phẩm chất, thuộc tính|
+attribute|verb|quy cho|to say that something is caused by something|He attributes his success to hard work.|Anh ấy cho rằng thành công của mình là nhờ làm việc chăm chỉ.
+entitle|*verb|
+specify|*verb|
+spin|*verb|
+anticipate|*verb|
+prompt|*adj|nhanh chóng, kịp thời|
+prompt|verb|thúc đẩy, khiến|to cause someone to do something|The news prompted him to call home.|Tin tức khiến anh ấy gọi điện về nhà.
+correspond|*verb|
+stroke|*verb|vuốt ve|
+stroke|noun|đột quỵ|a sudden illness when blood stops going to part of the brain|My grandfather had a stroke last year.|Ông tôi bị đột quỵ năm ngoái.
+embrace|*verb|ôm|
+embrace|verb|đón nhận, chấp nhận|to accept an idea or change happily|Young people embrace new technology.|Giới trẻ đón nhận công nghệ mới.
+tackle|*verb|
+exceed|*verb|
+boost|*verb|
+presumably|*adv||used to say what you think is probably true
+stimulate|*verb||to make something more active
+exhaust|*verb||to make someone very tired
+reckon|*verb|
+supplement|*verb||to add something to make it more complete
+supplement|noun|thực phẩm bổ sung, phần bổ sung|something added to improve something|She takes a vitamin supplement every day.|Cô ấy uống vitamin bổ sung mỗi ngày.
+adjustment|*noun|
+situate|*verb|
+snap|*verb|
+suspend|*verb|
+stain|*verb|làm bẩn, làm ố|
+stain|noun|vết bẩn|a dirty mark that is hard to remove|There is a stain on your shirt.|Có một vết bẩn trên áo bạn.
+insure|*verb|
+found|*verb|
+dynamic|*adj||full of energy and new ideas; always changing
+precede|*verb|
+correspondence|*noun|thư từ|letters, emails or messages sent between people
+facilitate|*verb||to make an action or process easier
+emergence|*noun|
+overlap|*verb||to cover part of the same area or time as something else
+modification|*noun|
+span|*noun|khoảng (thời gian)|the length of time that something lasts
+assert|*verb||to state your ideas or rights strongly
+utilize|*verb|
+assembly|*noun|cụm lắp ráp, sự lắp ráp|
+assembly|noun|buổi tập trung, hội đồng|a meeting of many people, such as at school|The school has an assembly every Monday.|Trường có buổi chào cờ mỗi thứ Hai.
+closure|*noun|
+reinforce|*verb|
+discharge|*verb|cho ra viện|to officially allow someone to leave a hospital
+discharge|verb|thải ra|to let a liquid or gas flow out|The factory discharged waste into the river.|Nhà máy thải chất thải ra sông.
+exploit|*verb|
+contradiction|*noun|
+confine|*verb|
+conceive|*verb|
+accumulate|*verb||to gather more and more of something over time
+rejection|*noun|
+replacement|*noun|
+strand|*noun|sợi, lọn|a single thin piece of hair, thread or wire
+manipulate|*verb|
+grasp|*verb|
+grasp|verb|nắm bắt, hiểu|to understand something|She quickly grasped the main idea.|Cô ấy nhanh chóng nắm được ý chính.
+execute|*verb|hành quyết|to kill someone as an official punishment
+execute|verb|thực hiện|to carry out a plan or action|The team executed the plan perfectly.|Đội đã thực hiện kế hoạch một cách hoàn hảo.
+merge|*verb|
+breakdown|*noun|sự đổ vỡ, sự hỏng|a failure of a system, machine or relationship
+breakdown|noun|bảng phân tích chi tiết|a list of the parts of something|Here is a breakdown of the costs.|Đây là bảng phân tích chi phí.
+contradict|*verb|
+interfere|*verb|
+retrieve|*verb|
+hedge|*noun|hàng rào cây|a line of small bushes growing close together
+spray|*verb|
+spray|noun|bình xịt, tia nước|liquid in very small drops, or a can that makes them|Use a spray to kill the insects.|Dùng bình xịt để diệt côn trùng.
+flip|*verb|
+skip|*verb|bỏ, bỏ qua|to not do or have something you usually do
+skip|verb|nhảy chân sáo, nhảy dây|to move by jumping from one foot to the other|The girls skipped down the road.|Mấy cô bé nhảy chân sáo trên đường.
+socialize|*verb||to spend time with other people for fun
+deceive|*verb|
+cheat|*verb||to act dishonestly to get an advantage
+rub|*verb|
+punch|*verb|
+punch|noun|cú đấm|a hit with a closed hand|He gave the bag a hard punch.|Anh ấy đấm mạnh vào cái bao.
+slash|*verb|rạch, chém|
+slash|verb|cắt giảm mạnh|to reduce something by a large amount|The shop slashed its prices.|Cửa hàng giảm giá mạnh.
+environment|*noun|
+primary|*adj|
+decade|*noun|
+neither|*det|
+neither|pron|không ai/cái nào (trong hai)|not one and not the other of two|Neither of them came.|Cả hai đều không đến.
+reaction|*noun|
+actual|*adj|
+whereas|*conj||used to compare two facts that are different
+technical|*adj|
+relevant|*adj||closely connected with the subject
+necessarily|*adv|
+recommendation|*noun|
+abuse|*verb|
+abuse|noun|sự lạm dụng, sự ngược đãi|cruel or wrong treatment, or wrong use of something|Drug abuse is a serious problem.|Lạm dụng ma túy là vấn đề nghiêm trọng.
+previously|*adv|
+odd|*adj|
+odd|adj|lẻ (số)|of a number that cannot be divided by two|One, three and five are odd numbers.|Một, ba và năm là số lẻ.
+expectation|*noun|
+sexual|*adj||relating to sex
+relief|*noun|
+specifically|*adv|
+peak|*noun|cao điểm, đỉnh|
+constant|*adj|
+significantly|*adv|
+somewhat|*adv||slightly; to some degree
+phase|*noun|
+multiple|*adj|
+hell|*noun|
+prior|*adj|
+core|*noun|lõi|the hard central part of a fruit such as an apple
+core|noun|cốt lõi|the most important part of something|This is the core of the problem.|Đây là cốt lõi của vấn đề.
+prime|*adj|
+effectively|*adv|
+discipline|*noun|
+implication|*noun|
+fundamental|*adj|
+exception|*noun|
+creation|*noun|
+consistent|*adj|
+originally|*adv|
+secondly|*adv|
+prospect|*noun|
+criticism|*noun|
+convention|*noun|hội nghị|
+convention|noun|quy ước, tục lệ|a usual way of behaving that most people accept|By convention, the bride wears white.|Theo tục lệ, cô dâu mặc đồ trắng.
+crucial|*adj|
+respectively|*adv|
+ultimately|*adv|
+ease|*noun|
+ease|verb|làm dịu, giảm bớt|to make something less bad or difficult|This medicine will ease the pain.|Thuốc này sẽ làm dịu cơn đau.
+secondary|*adj|thứ yếu|
+secondary|adj|trung học|relating to schools for children aged 11 to 18|She teaches at a secondary school.|Cô ấy dạy ở một trường trung học.
+grand|*adj|hùng vĩ, lớn|large and impressive
+vital|*adj|
+spare|*adj|dự phòng, dư|
+spare|adj|rảnh rỗi|not being used for work|What do you do in your spare time?|Bạn làm gì lúc rảnh rỗi?
+underlie|*verb|
+disorder|*noun|
+mode|*noun|
+portion|*noun|
+extensive|*adj|
+intervention|*noun|
+subsequent|*adj|
+bloody|*adj|
+mature|*adj||fully grown or developed
+mature|adj|chín chắn|behaving in a sensible way like an adult|She is very mature for her age.|Cô ấy rất chín chắn so với tuổi.
+exposure|*noun|
+formation|*noun|
+precisely|*adv|
+adequate|*adj|
+keen|*adj|
+comprehensive|*adj|
+barrier|*noun|
+random|*adj|
+depress|*verb||to make someone feel very sad
+illustration|*noun|
+versus|*prep|
+literally|*adv|
+dramatically|*adv|
+potentially|*adv|
+concrete|*noun|bê tông|
+concrete|adj|cụ thể|real and definite, not only an idea|We need concrete examples.|Chúng ta cần những ví dụ cụ thể.
+damn|*verb|lên án, chỉ trích nặng|to criticize something very strongly
+distinct|*adj|
+indication|*noun|
+stability|*noun|
+regardless|*adv|
+complexity|*noun|
+bias|*noun|
+firstly|*adv|
+hint|*noun|
+genuine|*adj|
+reasonably|*adv|
+institutional|*adj|
+subsequently|*adv|
+gently|*adv|
+tender|*adj|dịu dàng, âu yếm|
+tender|adj|mềm (thịt)|soft and easy to cut or eat|The meat is very tender.|Thịt rất mềm.
+faithfully|*adv|
+identical|*adj|
+trait|*noun|
+essentially|*adv|
+sufficiently|*adv|
+independently|*adv|
+strictly|*adv|chỉ, hoàn toàn|only; for no other purpose or person
+strictly|adv|nghiêm ngặt|in a way that must be obeyed|Smoking is strictly forbidden.|Hút thuốc bị nghiêm cấm.
+readily|*adv|
+straightforward|*adj|
+separately|*adv|
+amongst|*prep|
+likewise|*adv|
+adverse|*adj|
+ultimate|*adj|
+influential|*adj|
+broadly|*adv|
+subtle|*adj|
+actively|*adv|
+flexibility|*noun|
+trivial|*adj|
+gross|*adj|tổng (gộp)|total, before anything is taken away
+contradictory|*adj|
+deliberately|*adv|
+critically|*adv|nguy kịch, nghiêm trọng|in a way that is very serious or dangerous
+critically|adv|một cách phê phán|in a way that judges carefully what is good and bad|Students should learn to think critically.|Học sinh nên học cách tư duy phản biện.
+competent|*adj|
+sensible|*adj|
+technically|*adv|
+nicely|*adv|
+bizarre|*adj|
+neat|*adj||tidy and clean
+tricky|*adj|khó, hóc búa|

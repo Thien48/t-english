@@ -58,6 +58,7 @@ describe("Phase 2 track word sets", () => {
     expect(byWord.get("platform")).toMatchObject({ pos: "noun", vi: "nền tảng" });
     expect(byWord.get("adopt")).toMatchObject({ pos: "verb", vi: "áp dụng" });
     expect(byWord.get("anger")).toMatchObject({ pos: "noun", vi: "sự tức giận" });
+    expect(byWord.get("ban")).toMatchObject({ pos: "noun", vi: "lệnh cấm" });
   });
 
   it("is reproducible from the authored lists and the TSL/NGSL data", () => {

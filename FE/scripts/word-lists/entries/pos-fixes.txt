@@ -454,3 +454,176 @@ b1|neutral|definition|not involved; without strong feeling; without electrical c
 b1|definite|definition|Not likely to change; clearly decided|certain and not likely to change; clearly decided
 b1|positively|vi|tích cực|chắc chắn, hoàn toàn
 b1|promote|definition|to try to encourage the popularity and sales of a product|to help something to sell or become popular or successful
+b2|veteran|vi|cựu chiến binh|người kỳ cựu
+b2|veteran|definition|experienced through long service or practice|a person who has a lot of experience in something
+b2|tough|vi|khó khăn, cứng rắn|khó khăn
+b2|gaze|vi|nhìn chăm chú|cái nhìn chăm chú
+b2|fiber|vi|sợi|chất xơ
+b2|fiber|definition|a thin, threadlike part of an animal hair or plant tissue; an artificial thread; body cells that form muscles and nerves; a food substance|the part of plant food that the body cannot digest but helps it work well
+b2|sniff|definition|to smell by short intakes of air.|to smell something by taking short breaths through the nose
+b2|cluster|vi|cụm|tụ lại, túm tụm
+b2|reference|vi|tham khảo|dẫn chiếu, trích dẫn
+b2|index|vi|chỉ số, mục lục|mục lục
+b2|resolution|vi|nghị quyết, độ phân giải|nghị quyết
+b2|intellectual|vi|trí tuệ|thuộc trí tuệ
+b2|repertoire|definition|a collection of skills or accomplishments.|a collection of skills, songs or pieces someone can perform
+b2|identification|vi|sự nhận dạng|giấy tờ tùy thân
+b2|identification|definition|(card or paper) that proves who a person is|an official card or paper that proves who you are
+b2|generalize|definition|To apply a particular idea to a large group|to apply a particular idea to a large group
+b2|thesis|definition|a long essay; a position taken in an argument supported by a set of reasons|a long piece of writing done for a university degree
+b2|valid|definition|sound; just; well-founded|officially acceptable or usable
+b2|utility|vi|tiện ích|tính hữu dụng
+b2|utility|definition|being useful; a public service such as gas, water, or electricity that is used by everyone|the quality of being useful
+b2|probe|vi|thăm dò|que thăm, đầu dò
+b2|probe|definition|a system or piece of equipment that is used to get information; in medicine: a long thin instrument used for looking inside your body|a long thin tool used to look inside something
+b2|preliminary|definition|before|coming before a more important action or event
+b2|lecturer|definition|a junior teacher in university|a person who teaches at a university
+b2|campaign|vi|chiến dịch|vận động
+b2|stock|vi|cổ phiếu, hàng tồn kho|cổ phiếu
+b2|profit|vi|lợi nhuận|kiếm lời, có lợi
+b2|scheme|vi|kế hoạch|mưu đồ, kế hoạch
+b2|scheme|definition|often dishonest plan to get or do something|a plan, sometimes a dishonest one, to get or do something
+b2|division|vi|bộ phận|phép chia
+b2|division|definition|act of separating something into parts; groups formed by different functions or opinions|the process of dividing one number by another
+b2|provision|vi|điều khoản, sự cung cấp|lương thực dự trữ, đồ dự phòng
+b2|provision|definition|1. supplies that are needed or wanted; something that is supplied; 2. part of a law or an agreement|supplies of food and other things needed for a trip or period of time
+b2|master|definition|1. someone who has control over others; 2. someone who is very skilled at doing something|someone who is very skilled at something
+b2|commission|vi|hoa hồng, ủy ban|ủy ban
+b2|panel|vi|ban, bảng|ban, hội đồng
+b2|panel|definition|a rectangular piece of wood, metal, etc., that is a part of something bigger; a group of people who discuss something|a small group of people who discuss or judge something
+b2|initiative|vi|sáng kiến|tính chủ động, óc sáng kiến
+b2|chip|vi|vi mạch, mảnh vụn|vết mẻ, mảnh vỡ
+b2|submit|vi|nộp|khuất phục, chịu theo
+b2|submit|definition|to accept a superior force has power over you|to accept that someone has power over you
+b2|ratio|definition|two numbers that show ​the relationship between two groups of people or things|two numbers that show the relationship between two amounts
+b2|bid|vi|đấu thầu|sự trả giá
+b2|dismiss|vi|sa thải, gạt bỏ|cho về, giải tán
+b2|dismiss|definition|to send someone away|to send someone away; to allow people to leave
+b2|margin|vi|lợi nhuận biên, lề|lề
+b2|stake|vi|cổ phần|cọc
+b2|stack|vi|chồng|xếp chồng
+b2|stack|definition|To put one thing on top of another e.g. books|to put things one on top of another
+b2|audit|definition|to examine carefully for accuracy|an official check of a company's financial records
+b2|drain|vi|cống, rút cạn|cống, ống thoát nước
+b2|drain|definition|a pipe that removes water, or other liquids|a pipe or hole that takes away water
+b2|outlet|vi|cửa hàng, lối thoát|lối thoát (cảm xúc, năng lượng)
+b2|outlet|definition|a way for something to be released; a pipe, hole or wire through which gas, liquid or electricity flows|a way to express or release feelings or energy
+b2|particular|definition|one specific (one)|a single and specific one, not any other
+b2|federal|definition|system of government|relating to the central government of a country made of states
+b2|domestic|definition|of or relating to a particular country; of or relating to the home and family|of or inside a particular country
+b2|elect|vi|bầu cử|bầu
+b2|elect|definition|choose someone for a position usually by voting|to choose someone for a position by voting
+b2|advocate|vi|ủng hộ, người bênh vực|ủng hộ, chủ trương
+b2|offense|vi|sự vi phạm|hành vi phạm tội, sự vi phạm
+b2|offense|definition|criminal act; something that causes hurt|a crime or illegal act
+b2|conception|definition|an idea or notion; the first stage in pregnancy|an idea or understanding of something
+b2|consciousness|definition|being awake|the state of being awake and aware
+b2|ritual|vi|nghi lễ|nghi lễ, nghi thức
+b2|ritual|definition|performed as part of a formal ceremony|a set of actions always done in the same way, often as part of a ceremony
+b2|consent|definition|to agree to something or allow someone to do something|permission or agreement
+b2|manual|vi|sách hướng dẫn, thủ công|thủ công, bằng tay
+b2|manual|definition|needing the use of physical strength or work; a book of information or instructions|done with the hands or with physical strength
+b2|execution|vi|sự thi hành|sự hành quyết
+b2|legitimate|vi|hợp pháp|chính đáng, hợp pháp
+b2|legitimate|definition|being reasonable and sound|fair, reasonable and allowed by law
+b2|alliance|definition|A group of people or organizations being joined or associated|a group of people, countries or organizations that agree to work together
+b2|revolutionary|definition|a significant change in something|bringing great and complete change
+b2|faculty|vi|khoa|đội ngũ giảng viên
+b2|industrialize|definition|To make into something at an industrial level|to develop industry on a large scale
+b2|plot|vi|cốt truyện|âm mưu
+b2|input|vi|đầu vào|nhập (dữ liệu)
+b2|crack|vi|vết nứt|nứt, làm nứt
+b2|dimension|vi|kích thước, khía cạnh|kích thước
+b2|seal|vi|con dấu, niêm phong|niêm phong, đóng kín
+b2|gear|vi|bánh răng|đồ nghề, dụng cụ
+b2|gear|definition|special supplies, tools, or clothes needed for a particular activity; machinery that turns power into forward or backward movement|the equipment or clothes needed for a particular activity
+b2|fluid|definition|a material that can easily flow. e.g. water|a liquid or gas; something that can flow
+b2|beam|definition|a long piece of metal or wood; a line of light or energy|a line of light
+b2|pulse|vi|xung, nhịp|mạch (đập)
+b2|pulse|definition|beat of the heart|the regular beat of blood as the heart pumps it
+b2|numerical|definition|includes numbers|relating to or expressed in numbers
+b2|transmission|definition|an electronic signal that has been sent by radio waves; a force that has been transferred from one machine to another|the act of sending a signal or message by radio or electronic means
+b2|cone|vi|hình nón|hình nón, ốc quế
+b2|cone|definition|a 3D shape with a circular base; a part of the eye|a shape with a round base and a point at the top
+b2|impulse|vi|xung lực, sự thôi thúc|sự thôi thúc
+b2|multiply|vi|nhân|sinh sôi, tăng lên
+b2|bracket|vi|dấu ngoặc vuông|giá đỡ (hình chữ L)
+b2|bracket|definition|a 90 degree piece of metal used to support a wall shelf|a piece of metal fixed to a wall to hold a shelf
+b2|subtract|vi|phép trừ|trừ
+b2|micro|vi|vi mô|rất nhỏ, vi
+b2|micro|definition|a prefix meaning 'very small', such as microchip|very small
+b2|trial|vi|thử nghiệm, phiên tòa|sự dùng thử, thử nghiệm
+b2|trial|definition|concerning or used in a trial|a test of something for a short time to see if it works well
+b2|bind|vi|ràng buộc|buộc
+b2|bind|definition|to join two or more things together to limit their freedom|to tie things together tightly
+b2|cast|vi|ném, dàn diễn viên|ném
+b2|yield|vi|mang lại|nhường đường
+b2|yield|definition|to give way to someone or something else|to allow other vehicles or people to go first
+b2|implement|definition|to start and carry out a plan or government policy; (n) tool|to start using a plan or system
+b2|pitch|vi|sân, cao độ|cao độ (âm thanh)
+b2|pitch|definition|1. the level of a sound; 2. a throw of a ball; 3. a speech to sell something; 4. black substance that is sticky when hot and hard when dry|how high or low a sound is
+b2|extension|vi|sự mở rộng|sự gia hạn
+b2|reverse|vi|đảo ngược|lùi (xe)
+b2|reverse|definition|to go in the opposite direction|to drive a vehicle backwards
+b2|pose|vi|đặt ra, tạo dáng|tạo dáng
+b2|interpret|vi|diễn giải|phiên dịch
+b2|attribute|vi|quy cho, thuộc tính|phẩm chất, thuộc tính
+b2|prompt|vi|nhắc, thúc đẩy|nhanh chóng, kịp thời
+b2|stroke|vi|đột quỵ, nét|vuốt ve
+b2|embrace|vi|ôm, chấp nhận|ôm
+b2|presumably|definition|concerning a true or likely nature|used to say what you think is probably true
+b2|stimulate|definition|excite to action|to make something more active
+b2|exhaust|definition|to use all of something such as energy, resources, or possibilities; to make someone very, very tired|to make someone very tired
+b2|supplement|definition|something added to another thing to make it better|to add something to make it more complete
+b2|stain|vi|vết bẩn|làm bẩn, làm ố
+b2|dynamic|definition|always active or changing; in physics: a force related to motion|full of energy and new ideas; always changing
+b2|correspondence|vi|thư từ, sự tương ứng|thư từ
+b2|correspondence|definition|Communication by letters, emails or text messages|letters, emails or messages sent between people
+b2|facilitate|definition|To make an action or process easier|to make an action or process easier
+b2|overlap|definition|To lie over or cover a part of something else|to cover part of the same area or time as something else
+b2|span|vi|khoảng, nhịp|khoảng (thời gian)
+b2|span|definition|the amount of time something lasts|the length of time that something lasts
+b2|assert|definition|To state or declare your ideas positively strongly|to state your ideas or rights strongly
+b2|assembly|vi|sự lắp ráp, hội đồng|cụm lắp ráp, sự lắp ráp
+b2|discharge|vi|thải ra, cho ra viện|cho ra viện
+b2|discharge|definition|to release someone or something|to officially allow someone to leave a hospital
+b2|accumulate|definition|To gather or acquire so that you have more of it|to gather more and more of something over time
+b2|strand|vi|sợi, bãi biển|sợi, lọn
+b2|strand|definition|something that is plaited or twisted as a rope-like length|a single thin piece of hair, thread or wire
+b2|execute|vi|thực hiện|hành quyết
+b2|execute|definition|To kill someone, usually as an official punishment|to kill someone as an official punishment
+b2|breakdown|vi|sự hỏng hóc, phân tích|sự đổ vỡ, sự hỏng
+b2|breakdown|definition|when normal activity or behaviour stops|a failure of a system, machine or relationship
+b2|hedge|vi|hàng rào, phòng ngừa|hàng rào cây
+b2|hedge|definition|a fence made with small trees; avoid or try to avoid fulfilling|a line of small bushes growing close together
+b2|skip|vi|bỏ qua|bỏ, bỏ qua
+b2|skip|definition|to not do; to jump|to not do or have something you usually do
+b2|socialize|definition|to teach people to behave in a way which is acceptable in their culture; to spend time with people|to spend time with other people for fun
+b2|cheat|definition|To act in dishonest manner to gain an advantage|to act dishonestly to get an advantage
+b2|slash|vi|dấu gạch chéo, cắt giảm|rạch, chém
+b2|whereas|definition|taking into consideration the fact that|used to compare two facts that are different
+b2|relevant|definition|direct related to a subject in a considerable way|closely connected with the subject
+b2|sexual|definition|concerning physical activity that can produce babies|relating to sex
+b2|peak|vi|đỉnh|cao điểm, đỉnh
+b2|somewhat|definition|little, not very|slightly; to some degree
+b2|core|vi|cốt lõi|lõi
+b2|core|definition|the central part of a fruit that contains the seeds; the central part of something|the hard central part of a fruit such as an apple
+b2|convention|vi|hội nghị, quy ước|hội nghị
+b2|secondary|vi|thứ yếu, trung học|thứ yếu
+b2|grand|vi|vĩ đại|hùng vĩ, lớn
+b2|grand|definition|including many things; very large|large and impressive
+b2|spare|vi|dư, rảnh|dự phòng, dư
+b2|mature|definition|being an adult, being fully developed physically|fully grown or developed
+b2|depress|definition|to make someone feel very sad; to reduce the value of something|to make someone feel very sad
+b2|concrete|vi|bê tông, cụ thể|bê tông
+b2|damn|vi|chết tiệt|lên án, chỉ trích nặng
+b2|damn|definition|to say someone should be punished for their bad behavior|to criticize something very strongly
+b2|tender|vi|dịu dàng, mềm|dịu dàng, âu yếm
+b2|strictly|vi|nghiêm ngặt|chỉ, hoàn toàn
+b2|strictly|definition|restricted to something|only; for no other purpose or person
+b2|gross|vi|tổng, thô|tổng (gộp)
+b2|gross|definition|total amount; extreme or unreasonable|total, before anything is taken away
+b2|critically|vi|một cách phê phán|nguy kịch, nghiêm trọng
+b2|critically|definition|in a way that is serious or dangerous; vitally|in a way that is very serious or dangerous
+b2|neat|definition|Not messy; clean and orderly; simple and effective|tidy and clean
+b2|tricky|vi|khó khăn, mưu mẹo|khó, hóc búa

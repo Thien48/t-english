@@ -1,5 +1,9 @@
 # Session handoff
 
+## 2026-12-12 (latest, VOCAB-017 B2)
+- VOCAB-017 pass 3 (B2) V1 passed; blocked on the user's V2: harness/content-audit/vocab-017-b2-review.md and docs/reviews/evidence/VOCAB-017/2026-12-12-b2 (24). A2 and B1 approved.
+- After approval: C1 (286) → C2 (215) → TOEIC (1250).
+
 ## 2026-12-12 (latest, B1 approved)
 - VOCAB-017: A2 and B1 approved (V1, V2); status pending. Next B2 (591) → C1 → C2 → TOEIC.
 

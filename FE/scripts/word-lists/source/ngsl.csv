@@ -465,7 +465,7 @@ girl,463,a female child
 maybe,464,possibly but not certainly; perhaps
 community,465,group of people who share a common idea or area
 else,466,otherwise; if you fail to...
-particular,467,one specific (one)
+particular,467,"a single and specific one, not any other"
 role,468,character played by an actor
 join,469,"to bring something close to another, to become one"
 difficult,470,hard; not easy; you need to work hard to do it
@@ -1041,7 +1041,7 @@ aware,1039,knowing or feeling that something exists
 advice,1040,suggestion about what someone should do
 handle,1041,to have the ability to cope with or take responsibility for
 glass,1042,hard transparent material used for making windows
-trial,1043,concerning or used in a trial
+trial,1043,a test of something for a short time to see if it works well
 stress,1044,to be in a state of mental tension due to problems
 radio,1045,system for sending and receiving signals through the air
 administration,1046,"the work of running something (e.g., a business)"
@@ -1121,7 +1121,7 @@ regular,1119,occurring or being done frequently
 physical,1120,concerning the body of a person
 apart,1121,separated by an amount of time or space
 suit,1122,a jacket and trousers or skirt made of the same cloth
-federal,1123,system of government
+federal,1123,relating to the central government of a country made of states
 reveal,1124,"to make known, to show or prove"
 percentage,1125,part of a whole divided into hundredths
 peace,1126,time when there is no war or fighting
@@ -1265,7 +1265,7 @@ strength,1263,being strong
 connect,1264,to join or attach things together
 cultural,1265,of a particular society's customs and beliefs
 arrange,1266,to put things into a particular order; to plan and organize an event
-scheme,1267,often dishonest plan to get or do something
+scheme,1267,"a plan, sometimes a dishonest one, to get or do something"
 payment,1268,amount of money that is paid for something
 unfortunately,1269,in a way that is to be regretted; unluckily
 brief,1270,short; using few words
@@ -1370,7 +1370,7 @@ wash,1368,to clean someone or something with soap and water
 actor,1369,"person who acts in the theater, movies, or TV"
 glad,1370,happy that something happened; pleased
 tape,1371,a long thin strip of material that is sticky on one side
-whereas,1372,taking into consideration the fact that
+whereas,1372,used to compare two facts that are different
 opposite,1373,"on the other side of something, facing it"
 stone,1374,"hard, solid piece of rock"
 sum,1375,amount when all is added together; total
@@ -1409,7 +1409,7 @@ branch,1407,a part of a tree that grows out from the main part; a part of an org
 vehicle,1408,machine (such as a car) that is used to carry things
 scientist,1409,"a person who is trained to gain knowledge by making predictions, testing them, and developing theories"
 route,1410,way to get from one place to another place
-bind,1411,to join two or more things together to limit their freedom
+bind,1411,to tie things together tightly
 belong,1412,to be owned by someone; to be a member of a group
 taste,1413,the particular quality of food or drink that can be sensed by a person's mouth
 tonight,1414,night following this day
@@ -1452,7 +1452,7 @@ locate,1450,"to find a certain place, position, or location of something"
 citizen,1451,person who belongs to and has rights in a country
 temperature,1452,"a measure of how hot or cold something is (e.g., the weather)"
 gold,1453,soft yellow metal that is very valuable
-domestic,1454,of or relating to a particular country; of or relating to the home and family
+domestic,1454,of or inside a particular country
 load,1455,a large amount of something that is carried
 belief,1456,a feeling of being sure that something exists or is true
 troop,1457,group of soldiers; an organized group
@@ -1502,7 +1502,7 @@ register,1500,to record your name on an official list; sign up
 asset,1501,a person or thing that has value or use to someone or to a company
 signal,1502,an action or sound that gives information or a message
 finger,1503,one of the five long parts of the hand
-relevant,1504,direct related to a subject in a considerable way
+relevant,1504,closely connected with the subject
 explore,1505,to learn about something by examining in detail or someplace by traveling to it
 leadership,1506,quality of being able to guide or influence others
 commitment,1507,a promise or decision to do something; something that you must do that takes your time
@@ -1520,7 +1520,7 @@ chain,1518,"series of connected things, events, or people"
 literature,1519,"writings that are valued as works of art, esp. fiction, drama and poetry"
 victim,1520,"person who has suffered from a crime, bad situation, or event"
 threaten,1521,to say you will harm or hurt someone
-division,1522,act of separating something into parts; groups formed by different functions or opinions
+division,1522,the process of dividing one number by another
 secure,1523,"to protect something from danger or harm, keep things safe"
 amaze,1524,to cause wonder; to surprise completely
 device,1525,"object, machine, or equipment for a specific use"
@@ -1538,7 +1538,7 @@ typical,1536,normal; usual; expected
 west,1537,the direction where the sun sets; opposite of east
 friendly,1538,acting like a friend; kind and helpful
 resident,1539,someone who lives in a particular place
-provision,1540,1. supplies that are needed or wanted; something that is supplied; 2. part of a law or an agreement
+provision,1540,supplies of food and other things needed for a trip or period of time
 concentrate,1541,to give all your attention to a task; focus
 plenty,1542,a large amount of something; a lot; not too little
 export,1543,to send goods to be sold in another country
@@ -1554,7 +1554,7 @@ combination,1552,result of mixing things together
 abuse,1553,"to treat someone or something in a way that is cruel, harmful, or wrong"
 ice,1554,frozen water
 principal,1555,the person in charge of a school
-master,1556,1. someone who has control over others; 2. someone who is very skilled at doing something
+master,1556,someone who is very skilled at something
 definitely,1557,without question; beyond doubt
 session,1558,period of time for doing a particular activity
 grade,1559,level of study that is completed by a student
@@ -1576,7 +1576,7 @@ odd,1574,being strange or different from what is usual or expected
 approve,1575,to have a positive opinion of someone or something
 loan,1576,something (usually money) that is given to someone for a period of time with a promise that it will be returned
 definition,1577,"explanation of word's meaning, as in dictionaries"
-elect,1578,choose someone for a position usually by voting
+elect,1578,to choose someone for a position by voting
 atmosphere,1579,the feeling that a place or situation gives you
 farmer,1580,"someone who owns or looks after farm, a place for growing crops and keeping animals"
 comparison,1581,looking for differences and similarities in two or more things
@@ -1607,7 +1607,7 @@ fuel,1605,material used to produce heat or power when burned
 expectation,1606,a belief or hope that something is going to happen
 employment,1607,having a job; work done for money
 celebrate,1608,"to observe an event or occasion (e.g., a birthday)"
-sexual,1609,concerning physical activity that can produce babies
+sexual,1609,relating to sex
 shoulder,1610,the part of the body where an arm attaches or joins
 breath,1611,air you take in and out of your body
 increasingly,1612,more and more; in greater degree or amount
@@ -1677,7 +1677,7 @@ folk,1675,ordinary people
 surely,1676,with certainty; definitely
 guard,1677,"to keep watch over something to protect it e.g., a bank"
 cat,1678,a small animal of the lion and tiger family with four legs and a tail that is kept as a pet
-somewhat,1679,"little, not very"
+somewhat,1679,slightly; to some degree
 kiss,1680,to put your lips against another's to show love
 presentation,1681,act of giving a formal talk about something
 joint,1682,done or shared by two or more people
@@ -1731,14 +1731,14 @@ ill,1729,not well; sick
 kick,1730,to hit someone or something using your foot
 closely,1731,very near in space or time; just next to
 multiple,1732,many things or people
-yield,1733,to give way to someone or something else
+yield,1733,to allow other vehicles or people to go first
 via,1734,"by going through, by way of"
 legislation,1735,act or process of writing and passing laws
 county,1736,an area within a country or a state with its own local government
 unlike,1737,appearing or being different
 mobile,1738,able to move from one place to another
 assistant,1739,"a person who helps another, usually as a job"
-implement,1740,to start and carry out a plan or government policy; (n) tool
+implement,1740,to start using a plan or system
 chart,1741,drawing showing information in a clear way
 attach,1742,to think that something has a particular quality or importance
 hell,1743,any place of pain and suffering
@@ -1828,14 +1828,14 @@ hi,1826,what you say when you meet someone; hello
 yellow,1827,color of lemons or the sun
 habit,1828,the usual way of behaving; something often repeated
 disk,1829,a flat round object
-core,1830,the central part of a fruit that contains the seeds; the central part of something
+core,1830,the hard central part of a fruit such as an apple
 emotional,1831,related to deep feelings
 aircraft,1832,a machine that can fly
 self,1833,the type of person you really are
 metal,1834,"a hard, usually shiny material such as iron, gold or silver"
 existence,1835,"state of being present, alive, or real"
 bone,1836,hard pieces of a body that form the frame of an animal
-panel,1837,"a rectangular piece of wood, metal, etc., that is a part of something bigger; a group of people who discuss something"
+panel,1837,a small group of people who discuss or judge something
 prime,1838,main; most important; best quality
 appointment,1839,the time you arranged to meet someone or do something
 emphasize,1840,to stress the items that are important
@@ -2055,7 +2055,7 @@ owe,2053,"to need to pay money to a person, bank, business, etc."
 governor,2054,person who leads a state or province
 uniform,2055,a set of clothes that show you are part of a group or school
 port,2056,a town or an area of a town next to water where ships arrive and leave from
-pitch,2057,1. the level of a sound; 2. a throw of a ball; 3. a speech to sell something; 4. black substance that is sticky when hot and hard when dry
+pitch,2057,how high or low a sound is
 arrival,2058,when someone or something gets to a place
 contemporary,2059,being of the time being discussed
 gate,2060,place in a fence which can be opened or closed
@@ -2068,7 +2068,7 @@ mood,2066,emotion or a state of mind; how you feel
 episode,2067,show which is part of a larger story
 crack,2068,to almost break something
 numerous,2069,existing in large numbers
-submit,2070,to accept a superior force has power over you
+submit,2070,to accept that someone has power over you
 symptom,2071,a change in someone or something that shows they have an illness or problem
 virtually,2072,almost completely
 era,2073,a period of time in history that is special for a particular reason
@@ -2091,7 +2091,7 @@ string,2089,thin rope
 cloud,2090,"a mass of water vapor in the sky, as when it is going to rain"
 persuade,2091,"to get you to do/believe something, by giving reasons"
 inspire,2092,to make someone have the desire to do something
-grand,2093,including many things; very large
+grand,2093,large and impressive
 hence,2094,"from now, later than the present time"
 crew,2095,"an organized group of workers (e.g., on a ship)"
 phenomenon,2096,a fact that can be observed and studied
@@ -2158,7 +2158,7 @@ scare,2156,to make someone feel frightened or worried
 badly,2157,not in a good way; not as wanted or liked
 everyday,2158,used or seen daily; suitable for daily use; ordinary
 boundary,2159,where one area ends and another begins
-ratio,2160,two numbers that show ​the relationship between two groups of people or things
+ratio,2160,two numbers that show the relationship between two amounts
 essay,2161,short written work that displays someone's opinions or beliefs regarding a particular subject
 scream,2162,to make a sudden loud cry
 withdraw,2163,pull back; move away or backward from something
@@ -2201,7 +2201,7 @@ extraordinary,2199,beyond what is ordinary; very unusual; remarkable
 brilliant,2200,having a great amount of intelligence or talent
 adviser,2201,an expert who suggests what someone should do
 stem,2202,"the long, thin part of a plant that supports leaves and flowers"
-reverse,2203,to go in the opposite direction
+reverse,2203,to drive a vehicle backwards
 mode,2204,way of acting or doing something
 mirror,2205,a thing with a glass surface used to look at yourself
 awful,2206,very bad; horrible; terrible
@@ -2267,7 +2267,7 @@ bloody,2265,covered or spotted with blood on the surface
 ally,2266,"someone who supports, helps, or defends you"
 quantity,2267,amount or number of something
 bend,2268,to make something not straight; make into a curve
-mature,2269,"being an adult, being fully developed physically"
+mature,2269,fully grown or developed
 briefly,2270,happening in a short period of time; using few words
 alarm,2271,sound or light used for a warning or to wake someone
 disturb,2272,to stop someone from working or sleeping
@@ -2342,7 +2342,7 @@ anxiety,2340,fear about what might happen; worry
 virus,2341,"a very small, basic living thing that causes disease or sickness"
 precisely,2342,in an exact and accurate manner
 rival,2343,"a person, team, or organization that competes with another; a competitor"
-offense,2344,criminal act; something that causes hurt
+offense,2344,a crime or illegal act
 detect,2345,to discover or identify the presence of something
 teenager,2346,a person between the ages of 13 and 19
 admire,2347,to feel respect or wonder toward someone
@@ -2390,7 +2390,7 @@ cream,2388,the thick white liquid that comes from milk and is used in cooking
 rapid,2389,happening very quickly
 cancel,2390,to stop a planned event from happening
 regret,2391,to be sorry about something
-dismiss,2392,to send someone away
+dismiss,2392,to send someone away; to allow people to leave
 margin,2393,"the empty space at the top, bottom, and sides of a written or printed page"
 beneath,2394,under; in or to a lower position; below
 opponent,2395,a person that you are competing against in a game or contest
@@ -2432,7 +2432,7 @@ coal,2430,dark hard substance from the earth burnt as a fuel
 measurement,2431,the finding of the size or amount of something or someone
 random,2432,chosen or done without a plan or pattern
 successfully,2433,in a manner that achieves a goal
-depress,2434,to make someone feel very sad; to reduce the value of something
+depress,2434,to make someone feel very sad
 illustration,2435,picture that helps explain something
 burst,2436,to break in a sudden and violent way
 privilege,2437,advantage or right that is given to only a certain person or group of people
@@ -2511,7 +2511,7 @@ expenditure,2509,amount of money used during a certain time
 joy,2510,feeling of great happiness and pleasure
 pregnant,2511,having a baby developing inside the body
 reliable,2512,"deserving of your trust, dependable"
-gear,2513,"special supplies, tools, or clothes needed for a particular activity; machinery that turns power into forward or backward movement"
+gear,2513,the equipment or clothes needed for a particular activity
 click,2514,to press a button
 poet,2515,person who writes poems
 fortune,2516,"chance or luck, particularly good luck"
@@ -2569,7 +2569,7 @@ craft,2567,to make by hand and with much skill
 strict,2568,must be obeyed
 concrete,2569,"hard substance used in building made by mixing cement, sand, small stones, and water"
 shell,2570,hard outer covering that protects
-damn,2571,to say someone should be punished for their bad behavior
+damn,2571,to criticize something very strongly
 distinct,2572,clearly different in nature from something else
 humor,2573,quality of being funny
 limitation,2574,act of controlling or reducing the size of something
@@ -2598,7 +2598,7 @@ rear,2596,towards the back part of something
 menu,2597,list of dishes available at a restaurant
 species,2598,a group of related animals or plant
 moon,2599,round object circling the earth at night
-presumably,2600,concerning a true or likely nature
+presumably,2600,used to say what you think is probably true
 bless,2601,to ask the gods to protect someone or something
 airline,2602,company that flies passengers in its planes
 amendment,2603,"a change, addition, or improvement to something"
@@ -2619,7 +2619,7 @@ trick,2617,to make someone believe something that is not true
 paragraph,2618,section of writing that usually deals with one subject
 maker,2619,"person, company, or object that creates things"
 chocolate,2620,a sweet brown food made from cocoa beans
-stimulate,2621,excite to action
+stimulate,2621,to make something more active
 belt,2622,band of material worn around a person's waist
 potato,2623,edible vegetable
 narrative,2624,the telling of a story
@@ -2667,12 +2667,12 @@ firstly,2665,before anything else
 anxious,2666,afraid of what may happen; worried and nervous
 adventure,2667,an exciting and often dangerous experience
 fence,2668,a wooden or metal structure that separates an area
-exhaust,2669,"to use all of something such as energy, resources, or possibilities; to make someone very, very tired"
+exhaust,2669,to make someone very tired
 attraction,2670,interesting place people want to visit
 ocean,2671,large body of salt water that covers most of the surface of the earth
 quietly,2672,making little sound
 castle,2673,a strong building used in the past to protect people in times of war
-veteran,2674,experienced through long service or practice
+veteran,2674,a person who has a lot of experience in something
 reflection,2675,"image that you see in a mirror, glass, or water"
 nerve,2676,long thin cells in the body that makes feeling and movement possible
 determination,2677,will to achieve a goal despite difficulties
@@ -2714,7 +2714,7 @@ rat,2712,an animal that looks like a large mouse
 portrait,2713,"painting, drawing, or photograph of a person's head and shoulders"
 innocent,2714,not having done anything wrong or bad
 substitute,2715,person or thing that takes the place of something
-supplement,2716,something added to another thing to make it better
+supplement,2716,to add something to make it more complete
 adjustment,2717,a small change to make something function better
 reasonably,2718,in a fair and just manner
 filter,2719,device to remove unwanted substances from a liquid or gas

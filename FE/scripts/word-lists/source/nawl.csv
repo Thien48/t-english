@@ -1,10 +1,10 @@
 word,rank,definition
-repertoire,1,a collection of skills or accomplishments.
+repertoire,1,"a collection of skills, songs or pieces someone can perform"
 obtain,2,"to get something, often through effort"
 distribution,3,the way something is shared out or spread over an area
 parameter,4,"a characteristic or constant factor, a limit."
 aspect,5,"an element, feature, or quality of something"
-dynamic,6,always active or changing; in physics: a force related to motion
+dynamic,6,full of energy and new ideas; always changing
 impact,7,a strong effect on someone or something
 domain,8,"a field of action, thought or influence; an area of knowledge"
 publish,9,"to prepare a book, journal, magazine and make it available"
@@ -31,7 +31,7 @@ electron,29,a negatively charged particle
 receptor,30,a device that receives information; in physiology: a nerve ending that changes stimuli into impulses
 theorem,31,a statement that can be proved
 algorithm,32,a step-by-step problem-solving feature
-fluid,33,a material that can easily flow. e.g. water
+fluid,33,a liquid or gas; something that can flow
 developmental,34,concerning the development or growth
 bound,35,to move quickly with long jumping steps
 molecular,36,about or caused by molecules
@@ -55,7 +55,7 @@ equilibrium,53,a state of balance
 intensity,54,"great energy, strength, or concentration"
 regression,55,going back; in statistics: a type of correlational procedure that focuses on predicting the values of an outcome based on its correlation with another variable.
 diagnosis,56,a judgment by a doctor about a person’s illness
-identification,57,(card or paper) that proves who a person is
+identification,57,an official card or paper that proves who you are
 node,58,an intersection or junction point in a network; a part on a plant where a new leaf grows
 partial,59,not complete; being only part of something
 correlate,60,to show the relationship between two items or events.
@@ -91,23 +91,23 @@ inequality,89,situation where things are not equal/fair
 identical,90,the same in every way
 prevalence,91,"widespread, common, general"
 differential,92,difference; diversity
-generalize,93,To apply a particular idea to a large group
-beam,94,a long piece of metal or wood; a line of light or energy
-pulse,95,beat of the heart
+generalize,93,to apply a particular idea to a large group
+beam,94,a line of light
+pulse,95,the regular beat of blood as the heart pumps it
 norm,96,an established standard of performance or behavior
 trait,97,a characteristic
 prediction,98,a statement of what will happen next.
-correspondence,99,"Communication by letters, emails or text messages"
+correspondence,99,"letters, emails or messages sent between people"
 essentially,100,"basically, primarily"
 syllable,101,a unit of speech
 chromosome,102,cell structures that carry the genetic material that is copied and passed to the next generation.
 infect,103,to give someone a disease
 magnetic,104,"having the properties of a magnet, being able to attract."
 configuration,105,a shape or outline; a method of arrangement
-numerical,106,includes numbers
+numerical,106,relating to or expressed in numbers
 namely,107,"that is to say, specifically"
 intermediate,108,"between two levels, for example between beginner and advanced"
-transmission,109,an electronic signal that has been sent by radio waves; a force that has been transferred from one machine to another
+transmission,109,the act of sending a signal or message by radio or electronic means
 dose,110,an amount of medicine to be taken at any one time
 occurrence,111,specific instance of something happening
 maternal,112,having to do with being a mother
@@ -116,7 +116,7 @@ rational,114,sensible; based on facts
 locus,115,a place or location; in genetics: the location of a gene on a chromosome
 elite,116,important people of high status
 approximation,117,"something that is similar, but not an exact copy"
-thesis,118,a long essay; a position taken in an argument supported by a set of reasons
+thesis,118,a long piece of writing done for a university degree
 sin,119,a bad act; to do something bad
 classification,120,putting similar items into groups or sets
 threshold,121,a level or point at which something would start or stop happening.
@@ -127,7 +127,7 @@ adolescent,125,Teenager developing into an adult
 vocabulary,126,the words that a person knows
 utterance,127,something that is said
 encode,128,to change a message or information into code
-facilitate,129,To make an action or process easier
+facilitate,129,to make an action or process easier
 incidence,130,the rate that something happens
 induction,131,"bringing about, or causing"
 trajectory,132,the path followed by an object moving through space
@@ -144,11 +144,11 @@ horizontal,142,flat or level
 synthesis,143,building something complex from simple parts
 projection,144,an image on a screen
 diameter,145,the distance across the center of an object
-cone,146,a 3D shape with a circular base; a part of the eye
+cone,146,a shape with a round base and a point at the top
 dependence,147,relying on someone for (financial) support
 organism,148,"living thing, often one that is small"
 emergence,149,the process of emerging/coming out
-overlap,150,To lie over or cover a part of something else
+overlap,150,to cover part of the same area or time as something else
 substitution,151,a person or thing acting or serving in place of another; to put (a person or thing) in the place of another.
 explicitly,152,clearly; specifically
 evident,153,"plain, clear"
@@ -159,7 +159,7 @@ neural,157,about the nerves or nervous system
 chronic,158,over a long time; serious
 integral,159,part of something
 enzyme,160,a protein made by cells
-conception,161,an idea or notion; the first stage in pregnancy
+conception,161,an idea or understanding of something
 ex,162,"a prefix meaning out of, from, or not"
 ideology,163,ideas or beliefs which form theory and policy
 sperm,164,male sex cell
@@ -193,13 +193,13 @@ defect,191,a problem; a fault
 separation,192,the act of separating things or people
 convergence,193,coming together
 sufficiently,194,to a degree great enough to do something
-valid,195,sound; just; well-founded
+valid,195,officially acceptable or usable
 interface,196,a shared boundary between two persons or systems through which information is communicated.
 radiation,197,"energy that is radiated or transmitted in the form of rays, waves or particles."
 vertical,198,a line going up/down; not horizontal
 embed,199,"to place or set inside rock, etc"
 acute,200,strong; very serious or severe
-utility,201,"being useful; a public service such as gas, water, or electricity that is used by everyone"
+utility,201,the quality of being useful
 complement,202,something needed to complete or make perfect
 leaf,203,the green part of a tree or plant
 verbal,204,"using speech, rather than being written"
@@ -211,7 +211,7 @@ gradient,209,a measure of how steep something is
 methodology,210,system of practices or techniques to show how to do tasks
 entity,211,something that is real
 tumor,212,a mass of abnormal cells that develops when cancerous cells divide and grow uncontrollably
-fiber,213,"a thin, threadlike part of an animal hair or plant tissue; an artificial thread; body cells that form muscles and nerves; a food substance"
+fiber,213,the part of plant food that the body cannot digest but helps it work well
 paradigm,214,a set of ideas that are used for understanding or explaining something
 psychology,215,the study of the mind and how it affects behaviour
 infinite,216,without an end
@@ -221,7 +221,7 @@ continuity,219,continued existence; fact of not stopping
 variability,220,(statistics) degree scores depart from the mean
 outer,221,on the outside of something
 notation,222,a set of written signs or shapes that are used in music or mathematics
-probe,223,a system or piece of equipment that is used to get information; in medicine: a long thin instrument used for looking inside your body
+probe,223,a long thin tool used to look inside something
 migration,224,the process by which people or animals move to another place
 mathematical,225,concerning numbers and equations
 likelihood,226,the chance that something might happen
@@ -232,7 +232,7 @@ inclusion,230,act of including; person/thing that is included
 emission,231,a substance (e.g. gas) released into the air
 inference,232,an opinion that you form based on information you already have
 non,233,a prefix meaning 'not'
-consciousness,234,being awake
+consciousness,234,the state of being awake and aware
 simultaneously,235,at the same time as
 disturbance,236,a noise or something that stops you from continuing what you were doing
 hierarchy,237,a system for organizing people or things according to their importance
@@ -275,7 +275,7 @@ converge,273,to come together
 fetal,274,"concerning a fetus, an unborn baby"
 comprehension,275,ability to understand
 implicit,276,not stated directly
-span,277,the amount of time something lasts
+span,277,the length of time that something lasts
 oxygen,278,"a gas in the air that has no smell or taste, and that all animals need to breathe"
 formulation,279,"the development of a plan, system, or proposal"
 dialect,280,a way of speaking a language that is used only in a particular area or by a particular group
@@ -288,7 +288,7 @@ appendix,286,additional information at the end of a document
 overview,287,a description of the main features of something
 diffusion,288,the movement of light in many directions
 specimen,289,"an example of something, especially of a plant or an animal; a small amount of blood or urine"
-assert,290,To state or declare your ideas positively strongly
+assert,290,to state your ideas or rights strongly
 widespread,291,happening or existing in many places; affecting many people
 competence,292,ability to do something in a fully satisfactory way
 residual,293,"concerning the last little bit, after the rest has gone or ended"
@@ -299,7 +299,7 @@ virtue,297,a good quality
 differentiate,298,to see or show a difference between things
 amino,299,a substance that combines to form the structure of proteins
 partially,300,in part; in some degree; not wholly
-preliminary,301,before
+preliminary,301,coming before a more important action or event
 philosophical,302,concerning philosophy
 pre,303,a prefix meaning 'before'
 transaction,304,an exchange; in business this usually involves money
@@ -313,7 +313,7 @@ physiological,311,concerning how the body functions
 indirect,312,having a path that is not straight or direct
 calcium,313,"a substance important for human and animal health, particularly for making bones and teeth"
 assembly,314,a group of machine parts forming a tool or machine
-strictly,315,restricted to something
+strictly,315,only; for no other purpose or person
 unity,316,being in full agreement; being joined together
 psychiatric,317,concerning or used in psychiatry
 critique,318,a review of the quality of a work
@@ -325,7 +325,7 @@ availability,323,being present and able to be used
 depict,324,to describe someone or something
 cue,325,a word or action during a stage play to tell an actor to speak
 parental,326,"concerning, or provided by, a parent"
-ritual,327,performed as part of a formal ceremony
+ritual,327,"a set of actions always done in the same way, often as part of a ceremony"
 fertility,328,the state of a female being able to produce young
 adjacent,329,"being close or near to a border, wall, or point"
 readily,330,in a quick and easy manner
@@ -346,7 +346,7 @@ ecology,344,"the study of plants, animals, people, and their environments"
 null,345,having no impact
 terminal,346,"a building where passengers start or end a journey by plane, bus or ship"
 informal,347,not official; not done by the rules
-discharge,348,to release someone or something
+discharge,348,to officially allow someone to leave a hospital
 adaptive,349,able to adjust to new conditions
 ecological,350,"concerning the environment, plants, or animals"
 protocol,351,a set of rules; computers use protocol so they can exchange information
@@ -389,7 +389,7 @@ primitive,387,being of an early time period in the past
 ethics,388,"the moral principles, standards, and rules for deciding what is right and wrong"
 accumulation,389,The act of getting or becoming bigger or more over time
 static,390,being unchangeable or unmovable
-consent,391,to agree to something or allow someone to do something
+consent,391,permission or agreement
 substrate,392,a substance which a catalyst or enzyme has an effect on
 straightforward,393,easy to do or understand; not complicated
 discrimination,394,treating a person or group unfairly because of who they are
@@ -425,7 +425,7 @@ metaphor,423,a figure of speech based on analogy
 tract,424,a large stretch of land
 liver,425,a large organ in the body that helps to absorb food and clean the blood
 subjective,426,"the use of personal feelings and opinions, rather than facts"
-accumulate,427,To gather or acquire so that you have more of it
+accumulate,427,to gather more and more of something over time
 rejection,428,the act of refusing to consider or believe something
 maximize,429,"to increase, or become as large or great as possible"
 replacement,430,"the act of putting something new in the place of something that is old, broken or missing"
@@ -453,7 +453,7 @@ vein,451,one of the little tubes that return blood from the body to the heart
 controversy,452,strong public disagreement about something
 wheat,453,a kind of grain that is used to make flour for bread
 rewrite,454,"to write again to improve, or correct errors"
-manual,455,needing the use of physical strength or work; a book of information or instructions
+manual,455,done with the hands or with physical strength
 strategic,456,concerned with strategy; well thought out
 peasant,457,"a person of low social status, usually who works on a farm"
 absorb,458,to take in a liquid; soak up
@@ -472,7 +472,7 @@ acceleration,470,increase in the speed or rate of something
 undermine,471,to weaken or destroy something secretly and usually slowly
 disadvantage,472,a negative point; a downside; difficulty
 myth,473,a popular belief that is false or unsupported by fact
-strand,474,something that is plaited or twisted as a rope-like length
+strand,474,"a single thin piece of hair, thread or wire"
 unify,475,to join or bring together
 randomly,476,with no pattern or clear purpose; by chance
 philosopher,477,a person who studies ideas about things such as the meaning of life and truth
@@ -498,7 +498,7 @@ civilization,496,a highly developed society
 positively,497,definitely or certainly
 bacterial,498,concerning or caused by bacteria
 deficiency,499,without something that is necessary
-legitimate,500,being reasonable and sound
+legitimate,500,"fair, reasonable and allowed by law"
 sophisticate,501,to make more complex or refined
 accelerate,502,to increase the speed or rate of something
 exponential,503,a constant e raised to a power equal to a given expression: e.g. e3x is the exponential of 3x.
@@ -516,10 +516,10 @@ oscillation,514,"movement, from side to side at a steady speed; a frequent chang
 impulse,515,a sudden desire to do something that is not planned
 theorist,516,a person who forms new ideas
 manipulate,517,to control something or someone
-alliance,518,A group of people or organizations being joined or associated
+alliance,518,"a group of people, countries or organizations that agree to work together"
 crystal,519,a solid formed by the solidification of a chemical
 importantly,520,in an important way;
-stack,521,To put one thing on top of another e.g. books
+stack,521,to put things one on top of another
 drift,522,to move slowly
 nest,523,the home of a bird or spider
 fossil,524,a plant or animal that has become rock after many thousands of years
@@ -543,12 +543,12 @@ terminology,541,specific words and expressions used in a particular field
 vegetation,542,plants
 triangle,543,a closed shape with three straight sides
 traditionally,544,in a way that has been done for a long time
-execute,545,"To kill someone, usually as an official punishment"
+execute,545,to kill someone as an official punishment
 intensive,546,needing great effort for a short period of time
 reconstruct,547,to rebuild something after it has been destroyed
 broadly,548,in a general (not detailed) manner
 metabolism,549,the chemical processes of the body in which food is converted to energy
-revolutionary,550,a significant change in something
+revolutionary,550,bringing great and complete change
 merge,551,to cause two or more things to become combined into one
 dilemma,552,a position in which a person must make difficult choices
 motif,553,"a distinctive form, shape or figure in a design"
@@ -561,7 +561,7 @@ dissertation,559,an in-depth paper submitted for a doctorate degree
 susceptible,560,at risk of developing a certain illness or problem
 architect,561,person who designs and advises on buildings
 coronary,562,concerning the heart
-breakdown,563,when normal activity or behaviour stops
+breakdown,563,"a failure of a system, machine or relationship"
 inject,564,to put medicine into someone with a syringe
 economist,565,a person who studies economics
 momentum,566,speed or force that is gained when something moves
@@ -622,7 +622,7 @@ contradict,620,"to disagree, to say the opposite is true"
 interfere,621,to get involved in the business of others without invitation
 trauma,622,a very severe or upsetting experience
 upward,623,moving toward a higher point or position
-gross,624,total amount; extreme or unreasonable
+gross,624,"total, before anything is taken away"
 optical,625,concerning vision or helping people see
 communist,626,believer in communism
 continent,627,one of the very large areas of land on Earth that are usually divided into several countries
@@ -679,7 +679,7 @@ synthetic,677,not natural; made from artificial materials
 hepatitis,678,"a disease of the liver that causes inflammation, yellow skin and a fever"
 ton,679,a unit of weight equal to 907 kilograms
 bubble,680,a small ball of air inside of a liquid
-bracket,681,a 90 degree piece of metal used to support a wall shelf
+bracket,681,a piece of metal fixed to a wall to hold a shelf
 elasticity,682,the ability to stretch easily and then quickly return to the original shape
 cure,683,a medicine or treatment that makes an ill person become healthy
 contradictory,684,"containing information, statements, or beliefs that do not agree with one another"
@@ -724,7 +724,7 @@ dilute,722,"to mix; to reduce in strength, concentration, quality or purity"
 tribe,723,"a racial group united by language, religion and customs"
 damp,724,a little wet
 economically,725,in an efficient manner; without using too much effort
-critically,726,in a way that is serious or dangerous; vitally
+critically,726,in a way that is very serious or dangerous
 secrete,727,to produce a liquid
 hip,728,the part on each side of the body between the waist and the top of the leg
 plantation,729,"a large area of plants, usually in a hot climate"
@@ -768,14 +768,14 @@ republic,766,a country governed by elected representatives
 processor,767,a machine or company that prepares something and makes it ready for use
 goodness,768,nourishment; good food value
 comply,769,to act in agreement with another's wishes; to obey a rule
-audit,770,to examine carefully for accuracy
+audit,770,an official check of a company's financial records
 legend,771,"old story generally believed, although not proven"
 slot,772,"a long narrow opening, into which you put or fit something"
-drain,773,"a pipe that removes water, or other liquids"
+drain,773,a pipe or hole that takes away water
 abdominal,774,Concerned with the abdomen or stomach
 media,775,"means of communication (TV, newspapers, internet)"
 tempt,776,"to make someone want something, even if it's bad"
-outlet,777,"a way for something to be released; a pipe, hole or wire through which gas, liquid or electricity flows"
+outlet,777,a way to express or release feelings or energy
 precipitation,778,"rain, snow or hail"
 invade,779,to enter a place with an aim of taking control of it
 interviewer,780,a person who asks questions to obtain information
@@ -830,14 +830,14 @@ ghost,828,"spirit of a dead person, appearing to the living"
 marrow,829,"a soft, fatty tissue inside bones"
 surgeon,830,a doctor who performs surgery
 instinct,831,"the natural way a person or animal thinks or behaves, knowledge that is not learned"
-industrialize,832,To make into something at an industrial level
+industrialize,832,to develop industry on a large scale
 denominator,833,the bottom number in a fraction
 stripe,834,"a long, thin part of something which is a different color from the parts beside it"
 junior,835,lower in rank or younger than others
 solvent,836,something that dissolves or can melt another substance
 kilometer,837,a metric unit of length equal to 1000 meters
 slab,838,"a thick, flat slice of something"
-hedge,839,a fence made with small trees; avoid or try to avoid fulfilling
+hedge,839,a line of small bushes growing close together
 spray,840,to make water or liquid fly in very small drops
 cinema,841,a place for showing movies
 plug,842,an object that connects a machine to the electricity supply
@@ -845,7 +845,7 @@ naked,843,not wearing any clothes; without covering
 indifference,844,a lack of enthusiasm or interest in things; seeming not to care
 erase,845,to remove written information or information on a computer memory
 powder,846,a dry substance made up of very small pieces
-micro,847,"a prefix meaning 'very small', such as microchip"
+micro,847,very small
 clip,848,a metal holder used for keeping things together
 solute,849,"a substance that has dissolved in a solvent and become part of the liquid, so that they form a solution"
 dissection,850,the act or process of cutting something
@@ -858,8 +858,8 @@ uplift,856,to make someone feel happier or more hopeful
 flip,857,to rotate or turn something over
 congruent,858,having the same shape and size
 parcel,859,"a package or box wrapped in paper, a thing bigger than a letter that is sent in the mail"
-lecturer,860,a junior teacher in university
-skip,861,to not do; to jump
+lecturer,860,a person who teaches at a university
+skip,861,to not do or have something you usually do
 poster,862,"a large, printed notice or picture"
 sword,863,a long metal weapon with a sharp point and edge
 photographic,864,concerning the art of making images with cameras
@@ -880,7 +880,7 @@ multinational,878,involving many countries
 comma,879,mark showing a pause or list in a sentence
 bizarre,880,odd or strange
 specialty,881,the specific area of your field
-socialize,882,to teach people to behave in a way which is acceptable in their culture; to spend time with people
+socialize,882,to spend time with other people for fun
 novice,883,"a person with little or no experience in a particular activity, skill, or subject"
 enormously,884,"extremely, by a large amount"
 rope,885,a thick string made by twisting many fibers together
@@ -895,7 +895,7 @@ airplane,893,a machine that flies through the air
 deflection,894,the action of making something move in a different direction
 deceive,895,to make someone believe something that is not true
 syllabus,896,the teaching schedule for a course in a school or university
-neat,897,Not messy; clean and orderly; simple and effective
+neat,897,tidy and clean
 factorial,898,concerning factors or factorials
 lever,899,a handle that one pulls to operate a machine
 descriptor,900,a label; something that describes
@@ -904,7 +904,7 @@ underneath,902,below or beneath something; under
 reactor,903,device to control nuclear energy as a power source
 herbicide,904,a poison that kills weeds
 bonus,905,extra money for achieving/exceeding target
-cheat,906,To act in dishonest manner to gain an advantage
+cheat,906,to act dishonestly to get an advantage
 missile,907,"a weapon, usually thrown, shot or launched"
 rub,908,to move something back and forth along a surface
 radar,909,a device that sends out radio waves for finding out the position of another object
@@ -953,6 +953,6 @@ demonstrator,951,person who shows how something works e.g. product
 calculator,952,a small electronic device used for calculation
 mall,953,a large shopping center with many individual stores
 sneeze,954,to loudly blow air out of your nose or mouth in a sudden uncontrolled way
-sniff,955,to smell by short intakes of air.
+sniff,955,to smell something by taking short breaths through the nose
 stadium,956,very large building with a sports field and rows of seats all around that is used for various events
 descendent,957,a person related to someone who lived long ago

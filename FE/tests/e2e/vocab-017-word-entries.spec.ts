@@ -3,20 +3,22 @@ import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { test, expect } from "./fixtures";
 
-// VOCAB-017: extended entries beyond the A1 pilot, one level per pass (A2, then B1).
+// VOCAB-017: extended entries beyond the A1 pilot, one level per pass (A2, B1, then B2).
 // Run with VOCAB017_RUN=<run-id>; images land in docs/reviews/evidence/VOCAB-017/<run-id>/ for the user review (V2).
 const run = process.env.VOCAB017_RUN ?? "local";
 const out = resolve(__dirname, "../../../docs/reviews/evidence/VOCAB-017", run);
 // Per level, a word whose row was corrected (A2 patient: noun plus its adjective use; B1 relative: adjective plus the
-// noun "họ hàng") and one with several uses (A2 last: three parts of speech; B1 treat: a second verb sense, shown under the other uses, and a noun).
+// noun "họ hàng"; B2 plot "âm mưu" with a second noun sense; crack "nứt" with the noun) and one with several uses (A2 last: three parts of speech; B1 treat: a second verb sense, shown under the other uses, and a noun).
 const cases = [
   { level: "a2", set: "a2-body-health-1", word: "patient", rowPos: "danh từ", other: ["tính từ"], example: "Hãy kiên nhẫn với các học sinh mới." },
   { level: "a2", set: "a2-quantity-1", word: "last", rowPos: "tính từ", other: ["động từ", "trạng từ"], example: "Cuộc họp kéo dài hai tiếng." },
   { level: "b1", set: "b1-people-1", word: "relative", rowPos: "tính từ", other: ["danh từ"], example: "Chúng tôi đi thăm họ hàng dịp năm mới." },
+  { level: "b2", set: "b2-arts-leisure-1", word: "plot", rowPos: "danh từ", other: ["danh từ"], example: "Bộ phim có cốt truyện đơn giản." },
+  { level: "b2", set: "b2-science-tech-1", word: "crack", rowPos: "động từ", other: ["danh từ"], example: "Có một vết nứt trên cửa sổ." },
   { level: "b1", set: "b1-body-health-1", word: "treat", rowPos: "động từ", other: ["động từ", "danh từ"], example: "Các bác sĩ đã điều trị chân gãy cho anh ấy." },
 ];
 
-for (const theme of ["light", "dark"] as const) for (const size of ["md", "lg"] as const) test(`VOCAB-017 A2/B1 extended entry ${theme} ${size}`, async ({ page, context }, info) => {
+for (const theme of ["light", "dark"] as const) for (const size of ["md", "lg"] as const) test(`VOCAB-017 A2/B1/B2 extended entry ${theme} ${size}`, async ({ page, context }, info) => {
   test.skip(info.project.name !== "desktop", "Widths are set explicitly; one project is enough.");
   test.setTimeout(120_000);
   mkdirSync(out, { recursive: true });
