@@ -14167,9 +14167,9 @@
       "name": "Kana recognition practice",
       "description": "User-approved 2026-12-09. Mode: STANDARD. On the kana chart page, a practice round shows one kana (hiragana, katakana or mixed; basic, voiced, combined or all) and the learner picks the romaji from four options or types it. Distractors favour look-alike kana; a round of 20 puts the kana missed earlier in this page view first; feedback uses icon and text; audio plays after answering; results list the missed kana with a retry round. Session memory only, no server change. Builds on the JPN-009 kana chart code (on main, awaiting its V2 review); no formal dependency so work can start.",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [],
-      "blocked_reason": "V1 passed 2026-12-09; waiting for the user V2 review of docs/reviews/evidence/JPN-010/2026-12-09 (setup, question, feedback, result, type feedback; desktop/tablet/mobile, light/dark).",
+      "blocked_reason": null,
       "existing_implementation": [
         {
           "path": "FE/src/features/japanese/kana.ts",
@@ -14218,6 +14218,17 @@
         }
       ],
       "verification_evidence": [
+        {
+          "requirement_id": "JPN-010-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-12T08:27:18Z",
+          "revision": "3099fdaaf8199b8566eb5390c1230df79ecd7a47",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "JPN-010 as of the revision",
+          "procedure": "Reviewer: the project owner (the user): kana practice screenshots docs/reviews/evidence/JPN-010/2026-12-09 (setup, question, feedback, result; phone/tablet/desktop, light/dark).",
+          "summary": "Approved by the user on 2026-12-12; approval was given as a whole. Issues found: none reported. Limit: the 2026-12-09 captures were taken on the Windows machine and are not on the Mac where this approval was recorded, so which copy the user looked at was not recorded."
+        },
         {
           "requirement_id": "JPN-010-V1",
           "outcome": "pass",
