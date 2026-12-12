@@ -56,7 +56,7 @@ describe('grammar section quiz', () => {
   });
 });
 
-// New た-form and なります patterns (written for T-English, shown as drafts until reviewed).
+// た-form experience and なります patterns (written for T-English, approved by the user on 2026-12-12).
 describe('experience and change patterns', () => {
   const find = (id: string, pattern: string) => grammarSections.find(section => section.id === id)!.items.find(item => item.pattern === pattern);
 
@@ -64,18 +64,19 @@ describe('experience and change patterns', () => {
     for (const [id, pattern] of [['the-ta', 'V た ことが ありません'], ['the-ta', 'V た ことが ありますか'], ['danh-tu', 'A な (bỏ な) / N + に なります'], ['danh-tu', 'N に なります / なりました'], ['danh-tu', 'Aい → Aく なりました / Aな → に なりました']] as const) {
       const item = find(id, pattern);
       expect(item, pattern).toBeDefined();
-      expect(item!.draft, pattern).toBe(true);
+      expect(item!.draft, pattern).toBeUndefined();
       expect(item!.lesson).toBe(19);
       expect(item!.examples.length).toBeGreaterThanOrEqual(3);
     }
     for (const example of find('the-ta', 'V た ことが ありません')!.examples) expect(example.japanese).toMatch(/ありません。$/);
   });
 
-  it('shows the draft badge on a new pattern', async () => {
+  it('shows no draft badge once every pattern is reviewed', async () => {
+    expect(grammarSections.flatMap(section => section.items).filter(item => item.draft)).toEqual([]);
     const user = userEvent.setup();
     render(<LocaleProvider><JapaneseGrammar /></LocaleProvider>);
     await user.click(screen.getByRole('button', { name: /Thể た/ }));
     expect(screen.getByText('た ことが ありません')).toBeInTheDocument();
-    expect(screen.getAllByText('Chờ duyệt').length).toBeGreaterThan(0);
+    expect(screen.queryAllByText('Chờ duyệt')).toHaveLength(0);
   });
 });
