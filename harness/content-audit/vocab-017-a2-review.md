@@ -283,3 +283,7 @@ Main group = the row sense (its definition and example are on the row).
 - After approval: B1 next (1054 words), same way.
 
 Record here: reviewer, items checked, issues found.
+
+## Review record
+
+Reviewed 2026-12-12 by the project owner (the user): A2 approved as a whole.
