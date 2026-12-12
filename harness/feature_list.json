@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-12",
   "features": [
     {
       "id": "UI-006",
@@ -14412,6 +14412,71 @@
         {
           "path": "FE/src/features/vocabulary/components/floating-dictionary.tsx",
           "observation": "Quick dictionary panel (menu: dictionary, ending pronunciation) using the online lookup; no verb forms."
+        }
+      ]
+    },
+    {
+      "id": "VOCAB-017",
+      "name": "Extended word entries for A2-C2 and TOEIC word sets (after the A1 pilot)",
+      "description": "User-requested 2026-12-12, after the A1 pilot (VOCAB-015) was approved. Mode: STANDARD (static content + presentation; no API, schema or auth). Extend the VOCAB-015 entry format and pipeline (FE/scripts/build-word-entries.mjs <level> --check, data in FE/src/features/word-sets/data/entries/<level>.json) to A2 (793 words), B1 (1054), B2 (591), C1 (286), C2 (215) and TOEIC (1250). One level per pass, in the order A2, B1, B2, C1, C2, TOEIC; each pass has its own review file harness/content-audit/vocab-017-<level>-review.md and is reviewed by the user before the next level starts. Entries are written for this project (Wiktionary stays a reference only, per the user decision of 2026-12-08).",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "VOCAB-015"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-017-AC1",
+          "description": "For every word in A2-C2 and TOEIC, the row Vietnamese meaning, definition and example share one part of speech and the row shows it; mismatches found are fixed and listed per level in the review file with word, old values and reason."
+        },
+        {
+          "id": "VOCAB-017-AC2",
+          "description": "Every word in A2-C2 and TOEIC has an extended entry in the VOCAB-015 format, grouped by the parts of speech a learner at that level needs: 1-3 Vietnamese meanings, a short English definition, one example with Vietnamese translation, up to 5 level-appropriate synonyms, antonyms when they exist, word family and common collocations (TOEIC: business and workplace collocations first); rare, archaic, slang and proper-noun senses are left out."
+        },
+        {
+          "id": "VOCAB-017-AC3",
+          "description": "build-word-entries.mjs <level> --check passes for every level; entries are marked AI-written and awaiting review in the UI, LICENSE.md and the word-lists README, as for A1; unit sets and the TOEIC path take the meaning of their own part of speech from the entry."
+        },
+        {
+          "id": "VOCAB-017-AC4",
+          "description": "The expanded word row shows the entry for every level in all locales, at 375px through desktop and at text size L, with keyboard access, light/dark contrast and axe clean; each level chunk stays lazily loaded and the bundle for a level page does not load other levels; word-set practice, learned state and TOEIC path behaviour are unchanged."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-017-V1",
+          "description": "Data check script for every level (shape, part-of-speech consistency, sources and marks), word-sets unit tests, word-set browser specs on desktop and mobile with axe, lint, typecheck and build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-017-AC1",
+            "VOCAB-017-AC2",
+            "VOCAB-017-AC3",
+            "VOCAB-017-AC4"
+          ]
+        },
+        {
+          "id": "VOCAB-017-V2",
+          "description": "User review per level of the mismatch fixes, a sample of entries and the expanded-row screens; record per level the reviewer, items sampled and issues found. The feature completes when all six levels are approved.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "VOCAB-017-AC1",
+            "VOCAB-017-AC2",
+            "VOCAB-017-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/scripts/build-word-entries.mjs",
+          "observation": "Accepts a1|a2|b1|b2|c1|c2|toeic; only entries/a1.json exists."
+        },
+        {
+          "path": "FE/src/features/word-sets/word-entry.tsx",
+          "observation": "Expanded row for the A1 entry format."
         }
       ]
     }

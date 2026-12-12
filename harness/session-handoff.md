@@ -3,7 +3,8 @@
 ## 2026-12-12 (latest, after approvals)
 - Completed today: VOCAB-011, COURSE-006, JPN-006/008/009/010, VOCAB-015, VOCAB-013, UI-013, UI-014, AUTH-005.
 - Open: IPA-009 V3 (prosody.ts, 72 items, named UK dictionary). Deferred: IPA-003, OPS-002, OPS-003, SPEAKING-002, WRITING-002.
-- Pending user decisions: A1 AI-written marks; backlog item for A2–C2/TOEIC word entries.
+- Pending user decisions: A1 AI-written marks.
+- VOCAB-017 (pending): extended entries A2→B1→B2→C1→C2→TOEIC, one level per pass with a user review each.
 
 ## 2026-12-12 (latest)
 - VOCAB-011, COURSE-006, JPN-006, JPN-008, JPN-009, JPN-010 and VOCAB-015 completed after the user's V2. Full e2e 1350 passed on 2026-12-11 after the header fix.

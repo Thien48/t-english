@@ -391,3 +391,5 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 
 ## 2026-12-12 — 5 lesson-19 Japanese patterns approved by the user
 - た-form experience (V たことが ありません / ありますか) and なります patterns: draft flag removed from minna-grammar.json; no grammar item is a draft now. Lint, typecheck, unit 926/926, japanese-minna + grammar-search e2e 14 passed (desktop). Not a tracked feature.
+
+## 2026-12-12 — VOCAB-017 added (pending): extended word entries for A2–C2 and TOEIC, one level per pass
