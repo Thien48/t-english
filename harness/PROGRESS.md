@@ -371,3 +371,5 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 - header-fit: S text at 761–799px hides the quick-dictionary label and logo wordmark (vi/es sign-in link overflowed).
 - japanese-grammar-search: wait for the Radix select to close and return focus before pressing Space on a radio.
 - Both specs 48/48 with --repeat-each=3 (desktop).
+
+## 2026-12-12 — VOCAB-011 V2 approved by the user; completed

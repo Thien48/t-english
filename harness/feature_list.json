@@ -12025,7 +12025,7 @@
       "name": "A1-C2 level and topic word sets with easy/hard practice",
       "description": "User-requested 2026-11-20. Mode: STANDARD. Public static word sets: A1-B2 from NGSL 1.2 frequency bands, C1-C2 from NAWL 1.2 and a TOEIC set from TSL 1.2 (all CC BY-SA 4.0, Browne/Culligan/Phillips; user approved bundling with attribution and share-alike on 2026-11-20). Each level is grouped into topic clusters with a Vietnamese gloss (AI-authored, awaiting review) and the source easy-English definition. Practice per set: four-option choice and read-and-fill items; Easy repeats only the wrong items at the end, Hard restarts from item 1 on any wrong answer or after 45 seconds per item. CEFR levels are a frequency-band estimate, not an official mapping. Supersedes the word-list part of VOCAB-009 for the free-standing word sets; unit-linked sets stay in VOCAB-009. 2026-11-20 (user request): each word shows British (RP) IPA from Britfone 3.0.1 (Jose Llarena, MIT); 266 words Britfone lacks have AI-authored IPA marked \"AI\" in the UI; the GPL-licensed en_UK data of ipa-dict was rejected.",
       "priority": "P1",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [],
       "acceptance_criteria": [
         {
@@ -12070,6 +12070,17 @@
       ],
       "verification_evidence": [
         {
+          "requirement_id": "VOCAB-011-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-12T07:45:09Z",
+          "revision": "3571acfd3fbe3eee30fa39247fa30c6f57daed02",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "VOCAB-011 as of the revision",
+          "procedure": "Reviewer: the project owner (the user): license attribution, Vietnamese glosses, topic grouping, AI-authored IPA and the Britfone MIT attribution.",
+          "summary": "Approved by the user on 2026-12-12; approval was given as a whole, not per word. Issues found: none reported."
+        },
+        {
           "requirement_id": "VOCAB-011-V1",
           "outcome": "pass",
           "checked_at": "2026-11-20T15:22:13.710Z",
@@ -12106,7 +12117,7 @@
           "summary": "IPA build: every one of the 5,016 words has British IPA (Britfone conversion tests, no ɹ/ɐ/ɛ left, 266 AI-marked). Units 385/385, lint, typecheck; word-sets journeys pass in the full e2e run. Responsive matrix 320–1920 px: no horizontal overflow; Easy button primary colour fixed."
         }
       ],
-      "blocked_reason": "V1 passed 2026-11-20; waiting for the user V2 review of the license attribution, Vietnamese glosses and topic grouping.",
+      "blocked_reason": null,
       "existing_implementation": [
         {
           "path": "FE/src/features/word-sets/word-sets.tsx",
