@@ -12245,7 +12245,7 @@
       "name": "TOEIC 650 guided study path in the app",
       "description": "User-requested 2026-11-20. Mode: STANDARD. A week-by-week path from beginner to TOEIC 650 (52 weeks, stages 1A-1C and 2T-a to 2T-c from harness/english-path-plan.md) that schedules the content the app already has: word sets (VOCAB-011 code, whose content review is still pending), IPA groups, listening, reading, writing and speaking lessons, plus grammar focus and TOEIC part strategies as guidance. Weeks without dedicated new lessons reuse earlier lessons and say so; full timed mock tests are not in the app yet and are pointed to official practice material. Progress is local to the browser (no new persistence). Does not replace COURSE-001/003/004, which still own authored units and exam-mode tests.",
       "priority": "P1",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [],
       "acceptance_criteria": [
         {
@@ -12290,6 +12290,17 @@
       ],
       "verification_evidence": [
         {
+          "requirement_id": "COURSE-006-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-12T07:57:39Z",
+          "revision": "090c85b1458ad107b20864b27deca6025f495228",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "COURSE-006 as of the revision",
+          "procedure": "Reviewer: the project owner (the user): the weekly plan, the guidance text and the TOEIC part strategies against the plan and the official ETS format.",
+          "summary": "Approved by the user on 2026-12-12; approval was given as a whole, not per week. Issues found: none reported."
+        },
+        {
           "requirement_id": "COURSE-006-V1",
           "outcome": "pass",
           "checked_at": "2026-11-20T15:48:29.710Z",
@@ -12314,7 +12325,7 @@
           "summary": "Units 385/385, lint, typecheck. Full e2e (all projects, after the compact guest banner): 860 passed, 11 failed, 173 skipped. Fixed and re-run 96/96: japanese-game (expected 104 kanji/197 targets and the removed 曜; now 102/194 and 駅) and guest-mobile-menu (outside click target moved under the panel once the banner became one line). Still failing, unrelated and untouched: vocabulary-due-review phone rating buttons 44px < 48px (paused VOCAB-008). npm run build and verify --frontend not run separately."
         }
       ],
-      "blocked_reason": "V1 passed 2026-11-20; waiting for the user V2 review of the weekly plan, guidance and TOEIC part strategies.",
+      "blocked_reason": null,
       "existing_implementation": [
         {
           "path": "FE/src/features/toeic-path/schedule.ts",
