@@ -79,3 +79,154 @@ a1|hard|vi|khó, chăm chỉ|cứng
 a1|free|vi|miễn phí, tự do|miễn phí
 a1|pretty|vi|khá, xinh|xinh xắn
 a1|mine|vi|của tôi, mỏ|của tôi
+a2|although|definition|despite the fact that; however|despite the fact that
+a2|among|definition|in the center of some things; in relation to several things|in the middle of a group of people or things; between more than two
+a2|last|vi|cuối cùng|cuối cùng, trước
+a2|last|definition|the one before|coming after all the others; the one just before this one
+a2|quite|definition|very; in a complete or total manner|fairly; more than a little but not very
+a2|rather|vi|khá, thà|khá, hơi
+a2|rather|definition|somewhat; fairly; not that much|fairly; to some degree
+a2|ever|definition|at any time; at all times in the future|at any time
+a2|heat|definition|to make hot or hotter|the quality of being hot; high temperature
+a2|wave|vi|sóng, vẫy tay|vẫy tay
+a2|myself|definition|same person as did the action mentioned|me, used when I am also the person the action is done to
+a2|male|vi|nam giới|thuộc nam giới, giống đực
+a2|male|definition|characteristic of boys or men|of or about boys, men or the sex that cannot give birth
+a2|herself|definition|female person that did the original action|her, used when she is also the person the action is done to
+a2|audience|definition|group of people listening, watch a play, movie, etc.|a group of people who listen to or watch a play, film, talk, etc.
+a2|senior|vi|cấp cao, người cao tuổi|cấp cao, lâu năm
+a2|senior|definition|having higher status or authority than another person|having a higher position or more experience than others
+a2|ourselves|definition|used by a speaker to show that they and one or more people are affected by their action|us, used when we are also the people the action is done to
+a2|passenger|definition|A person who is traveling in a vehicle|a person who is travelling in a vehicle but not driving it
+a2|patient|definition|not getting annoyed when things take a long time|a person who is getting medical care
+a2|comfortable|definition|not being worried about something; at ease|feeling relaxed and free from pain or worry; nice to sit in or wear
+a2|confuse|definition|to make something unclear or hard to understand|to make someone unable to understand or think clearly
+a2|nervous|definition|having a tendency to become uneasy or anxious|worried and a little afraid about something that will happen
+a2|injure|definition|do physical harm or damage|to hurt a person or an animal
+a2|pride|definition|when you respect yourself|a feeling of being pleased about something good you or people close to you have done
+a2|harvest|vi|thu hoạch|vụ thu hoạch
+a2|harvest|definition|the time of year to bring crops in from the fields|the time when crops are collected; the crops collected
+a2|plant|vi|cây, trồng|cây, thực vật
+a2|tape|definition|to stick things together using an adhesive strip|a long thin strip of material that is sticky on one side
+a2|tie|vi|buộc, cà vạt|buộc, thắt
+a2|rent|vi|thuê nhà|thuê
+a2|rent|definition|to pay money for the use of something|to pay money to use something that belongs to someone else
+a2|metal|definition|a type of hardy material that is usually hard and shiny that can be used to make things, such as iron, gold, or steel|a hard, usually shiny material such as iron, gold or silver
+a2|roof|definition|cover or top of something|the top part that covers a building or car
+a2|traffic|definition|amount of activity over a communication system|the cars, buses, etc. moving on the roads
+a2|opposite|definition|across from or on the side facing something|on the other side of something, facing it
+a2|square|vi|quảng trường, hình vuông|hình vuông
+a2|square|definition|shape with four sides of equal length sides and four right (90°) angles|a shape with four equal sides and four right angles
+a2|north|definition|direction to your left when facing the rising sun|the direction that is on your left when you face the rising sun
+a2|seed|definition|a small object made by a plant from which a new plant can grow; the beginning of something|a small object made by a plant, from which a new plant can grow
+a2|ski|vi|trượt tuyết|ván trượt tuyết
+a2|ski|definition|one of a pair of long flat boards attached to boots for moving smoothly over snow|one of a pair of long flat boards fixed to boots for moving over snow
+a2|level|definition|to make things flat or even|a point on a scale of size, amount or ability
+a2|research|definition|to carefully study to find and report new knowledge|careful study of a subject to find new facts
+a2|source|definition|produces or provides what is wanted or needed|a place, person or thing that something comes from
+a2|degree|vi|bằng cấp, mức độ|độ, mức độ
+a2|degree|definition|unit for measuring temperature or angles|a unit for measuring temperature or angles; an amount or level
+a2|mistake|definition|something done wrong, calculated wrong.; error|something that is wrong; an error
+a2|scientific|vi|khoa học|thuộc khoa học
+a2|comparative|vi|so sánh|so sánh, mang tính so sánh
+a2|market|vi|thị trường|chợ, thị trường
+a2|market|definition|public event where people sell goods on tables|a place where people buy and sell goods
+a2|deal|definition|to give out (cards, etc.) to; distribute|an agreement, especially in business
+a2|value|definition|to say how much money something is worth|how much something is worth in money or in importance
+a2|produce|definition|to manufacture something using machines|to make or grow something
+a2|trade|definition|to buy, sell and exchange goods in business|the buying and selling of goods between people or countries
+a2|performance|vi|hiệu suất|màn trình diễn, hiệu suất
+a2|performance|definition|activity done to entertain an audience|a show in front of an audience; how well someone or something does a task
+a2|manage|definition|to run or operate a business by directing others|to be in charge of a business or team; to succeed in doing something difficult
+a2|capital|vi|vốn, thủ đô|thủ đô, vốn
+a2|capital|definition|main, or major|the city where a country's government is; money used to start a business
+a2|operate|definition|to be working or being used|to work or make a machine work; to do a medical operation
+a2|sample|definition|to try something to see if you like it (e.g., food)|a small amount of something that shows what the rest is like
+a2|labor|definition|to work hard (often physically) for many hours|hard work, especially physical work; workers as a group
+a2|scale|vi|quy mô, cân|cái cân
+a2|scale|definition|a device that is used to weigh a person or thing|a machine for weighing people or things
+a2|schedule|definition|to arrange a time to do something with others|a plan that lists when things will happen
+a2|speaker|vi|diễn giả, loa|người nói, diễn giả
+a2|frame|definition|(n) 1. the basic structure of something that gives it its shape, to which other parts are added; 2. one picture in a series that make a video; (v) 1. to put a picture in a supporting structure; 2. to produce false evidence so an innocent person appears guilty of a crime|the border around a picture, window or door; the main structure of something
+a2|graduate|definition|(v) to receive a degree from a college or university; (n) a person who has received a degree|to finish a course at a school or university and get a degree
+a2|principal|vi|hiệu trưởng, chính|hiệu trưởng
+a2|principal|definition|1. most important; main; 2. the person in charge of a (US) public school|the person in charge of a school
+a2|bargain|vi|món hời, mặc cả|món hời
+a2|bargain|definition|something bought for a lower price than expected|something bought for less than its usual price
+a2|situation|definition|condition, location or position|the things that are happening at a particular time and place
+a2|especially|definition|more than usual; extremely|more than usual; more than others
+a2|court|definition|large, flat area, to play tennis or basketball|a place where a judge decides legal cases
+a2|release|vi|phát hành|thả, phát hành
+a2|release|definition|to allow someone or something to leave a jail, cage, prison, etc.|to let someone go free; to make a film, song, etc. available to the public
+a2|debate|definition|general public discussion of a topic|a formal discussion in which people give different opinions on a topic
+a2|traditional|definition|involved in a tradition|following ideas or ways of doing things that have existed for a long time
+a2|oppose|definition|to be against someone in a contest, game, or fight; to disagree|to disagree with a plan or idea and try to stop it
+a2|harm|definition|to hurt, damage, or cause problems|damage or injury
+a2|competition|definition|fighting against others when trying to win something|an event in which people try to win something
+a2|award|definition|to give a prize for doing something well|a prize given to someone for doing something well
+a2|musical|definition|play or movie set to music|connected with music; good at music
+a2|joke|definition|to say or do things that are meant to be funny|something you say or do to make people laugh
+a2|classic|definition|something popular or famous for a long time and is considered one of the best of its kind|popular for a long time and thought to be one of the best
+a2|fantastic|definition|very fanciful in design, construction, or appearance|extremely good
+a2|mystery|definition|book, play, or film that deals with a solution of a strange crime|something strange that nobody can explain
+a2|singular|vi|số ít, đơn nhất|số ít
+a2|singular|definition|one|the form of a word used for one person or thing
+a2|interest|definition|to make someone want to know about something|the feeling of wanting to know more about something
+a2|view|vi|quan điểm|quang cảnh, quan điểm
+a2|view|definition|things you are able to see from a specific place|what you can see from a place; an opinion
+a2|figure|definition|to understand after thinking; work out|a number; the shape of a person's body
+a2|sense|definition|to perceive using sight, sound, taste touch or hearing|one of the five natural powers of sight, hearing, smell, taste and touch; a meaning
+a2|favor|vi|ân huệ, ủng hộ|ân huệ, sự giúp đỡ
+a2|satisfy|definition|to be happy because you met your expectation|to make someone pleased by giving them what they want
+a2|fall|definition|dropping from a standing position to the ground|to drop down from a higher place to the ground
+a2|record|vi|ghi lại|kỷ lục, hồ sơ
+a2|record|definition|being the highest or most extreme level achieved in an area|the best result ever; a written account of facts kept for the future
+a2|force|vi|lực, ép buộc|lực, sức mạnh
+a2|force|definition|to use physical strength or violence to persuade|physical strength or violence; a group such as an army or police
+a2|round|vi|vòng, tròn|tròn
+a2|lie|vi|nói dối, nằm|nói dối
+a2|apply|vi|áp dụng, nộp đơn|nộp đơn, áp dụng
+a2|apply|definition|to ask formally for (a job, building permission, etc.)|to ask formally for a job, a place at a school, etc.; to use a rule or method
+a2|wonder|definition|surprise caused by experiencing something amazing|to think about something and want to know more
+a2|influence|definition|to affect what happens; change something (indirectly)|the power to change what someone thinks or does
+a2|hit|definition|to fight, attack or damage something or someone|to touch someone or something with force
+a2|mark|vi|dấu, đánh dấu|dấu, điểm số
+a2|mark|definition|to make or leave a visible sign on something; a writing symbol|a small sign or spot on something; a number or letter that shows how good a piece of work is
+a2|strike|vi|đánh, đình công|đánh
+a2|strike|definition|to hit something|to hit someone or something hard
+a2|track|vi|theo dõi, đường ray|theo dõi
+a2|track|definition|to follow behind someone to see what they are doing|to follow the movements or progress of someone or something
+a2|cross|definition|to meet at one point|to go from one side of something to the other
+a2|shoot|vi|bắn|bắn, sút
+a2|shoot|definition|to kick or throw a ball at a goal|to fire a gun; to kick or throw a ball at a goal
+a2|suit|vi|bộ com-lê, phù hợp|bộ com-lê
+a2|suit|definition|to be appropriate for a given situation|a jacket and trousers or skirt made of the same cloth
+a2|contrast|definition|to compare; to show clear, obvious differences|a clear difference between two or more things
+a2|belong|definition|to be a member of a particular group and feel welcomed|to be owned by someone; to be a member of a group
+a2|load|vi|tải, chất hàng|hàng chở, khối lượng
+a2|load|definition|large, often heavy, amount of something to be moved|a large amount of something that is carried
+a2|tear|vi|xé, nước mắt|xé
+a2|tear|definition|1. (v) to damage something by pulling it apart; 2. (n) drop of salty water from the eye|to pull something apart so that it breaks
+a2|consist|definition|to have as an essential, necessary or main part|to be made of particular parts (consist of)
+a2|bother|definition|to take the trouble to do something|to annoy or worry someone; to make the effort to do something
+a2|tap|vi|gõ nhẹ, vòi nước|gõ nhẹ
+a2|weigh|definition|to determine the weight of, using scales|to have a certain weight; to measure how heavy something is
+a2|fool|vi|kẻ ngốc, lừa|kẻ ngốc
+a2|impact|definition|a striking effect or result to hit with force|a strong effect on someone or something
+a2|fit|vi|vừa vặn|vừa
+a2|fit|definition|proper or acceptable; morally or socially correct|to be the right size or shape for someone or something
+a2|direct|definition|to tell someone to do something in a straight-talking way|going straight from one place or person to another, without stopping
+a2|original|definition|being first made, thought, or performed; fresh|existing at the beginning; new and different
+a2|net|vi|lưới, ròng|lưới
+a2|plus|vi|cộng thêm|cộng, cộng thêm
+a2|plus|definition|having a value greater than zero|and; added to
+a2|powerful|definition|having control or influence over|having a lot of power, strength or influence
+a2|hardly|definition|clearly or undoubtedly not; very little|almost not; only just
+a2|manner|definition|that way that something happens or is done|the way that something is done or happens
+a2|fairly|definition|in a reasonable way; between a little and very much|more than a little, but not very; in a fair way
+a2|chemical|definition|a basic substance produced by mixing elements|a substance used or produced in chemistry
+a2|passage|vi|đoạn văn, lối đi|lối đi, đoạn văn
+a2|passage|definition|a long, narrow area that connects one place to another|a narrow way between places; a short part of a text
+a2|roughly|definition|in an inexact or imprecise manner|about; not exactly
+a2|pro|vi|chuyên nghiệp|người chuyên nghiệp
+a2|junior|definition|someone lower in rank|lower in rank or younger than others

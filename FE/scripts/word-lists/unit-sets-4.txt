@@ -35,7 +35,7 @@ grow | verb | crecer | I grew up in a small village.
 become | verb | llegar a ser | She became a nurse in 2015.
 achieve | verb | lograr | He achieved his goal of running a marathon.
 education | noun | educación | Education is free in many countries.
-degree | noun | título universitario | She has a degree in law.
+degree | noun | título universitario | She has a degree in law. | 2
 college | noun | facultad, universidad | My brother is at college.
 university | noun | universidad | I studied at Hue University.
 since | preposition | desde | I have lived here since 2018.

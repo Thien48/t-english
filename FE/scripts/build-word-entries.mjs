@@ -4,7 +4,7 @@
 //         (synonyms, antonyms, collocations, word family), both written for this project and awaiting review.
 // Output: src/features/word-sets/data/entries/<level>.json, loaded only when a row is expanded.
 // Usage: node scripts/build-word-entries.mjs <level> [--check] [--apply-fixes]
-//   --apply-fixes  writes a main line's Vietnamese meaning and definition back to topics/<level>.txt and source/ngsl.csv
+//   --apply-fixes  writes a main line's Vietnamese meaning and definition back to topics/<level>.txt and source/ngsl.csv (or nawl.csv, tsl.csv)
 //                  (a row whose meaning and definition were different parts of speech) and logs them in entries/pos-fixes.txt.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -92,8 +92,9 @@ for (const [word, item] of parsed) {
 if (applyFixes && fixes.length && !errors.length) {
   const topicFile = path.join(lists, 'topics', `${level}.txt`);
   let topics = readText(topicFile);
-  const csvFile = path.join(lists, 'source', 'ngsl.csv');
-  let csv = readText(csvFile);
+  // A row's definition comes from the first word list that has the word: NGSL, then NAWL, then TSL.
+  const csvFiles = ['ngsl.csv', 'nawl.csv', 'tsl.csv'].map(name => path.join(lists, 'source', name));
+  const csvs = csvFiles.map(readText);
   for (const fix of fixes) {
     if (fix.field === 'vi') {
       const re = new RegExp(`(^|;\\s*)${fix.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}=[^;\\r\\n]*`, 'm');
@@ -101,14 +102,15 @@ if (applyFixes && fixes.length && !errors.length) {
       topics = topics.replace(re, (_, sep) => `${sep}${fix.word}=${fix.to.replace(/;\s*/g, ', ')}`);
     } else {
       const re = new RegExp(`^(${fix.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')},\\d+,).*$`, 'm');
-      if (!re.test(csv)) { errors.push(`fix: "${fix.word}" not found in ngsl.csv`); continue; }
+      const at = csvs.findIndex(text => re.test(text));
+      if (at < 0) { errors.push(`fix: "${fix.word}" not found in ngsl.csv, nawl.csv or tsl.csv`); continue; }
       const cell = /[",]/.test(fix.to) ? `"${fix.to.replace(/"/g, '""')}"` : fix.to;
-      csv = csv.replace(re, (_, head) => head + cell);
+      csvs[at] = csvs[at].replace(re, (_, head) => head + cell);
     }
   }
   if (!errors.length) {
     fs.writeFileSync(topicFile, topics);
-    fs.writeFileSync(csvFile, csv);
+    csvFiles.forEach((file, index) => fs.writeFileSync(file, csvs[index]));
     const log = path.join(lists, 'entries', 'pos-fixes.txt');
     const head = fs.existsSync(log) ? readText(log) : '# VOCAB-015: rows whose Vietnamese meaning and definition were different parts of speech (or the meaning listed two).\n# level|word|field|old|new. Written for this project; awaiting review.\n';
     const known = new Set(head.split(/\r?\n/));

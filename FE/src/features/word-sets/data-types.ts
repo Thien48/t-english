@@ -45,6 +45,7 @@ export type WordEntries = Record<string, WordEntry>;
 // Only levels that have been extended have entries; each is its own chunk, loaded when a row is first expanded.
 const entryLoaders: Partial<Record<LevelId, () => Promise<{ default: unknown }>>> = {
   a1: () => import('./data/entries/a1.json'),
+  a2: () => import('./data/entries/a2.json'),
 };
 
 export async function loadEntries(id: LevelId): Promise<WordEntries | null> {

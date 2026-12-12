@@ -1,0 +1,678 @@
+# VOCAB-017: synonyms, antonyms, collocations and word family for the A2 entries, written for this project (awaiting review).
+# word|+pos|synonyms (comma)|antonyms (comma)|collocations (semicolon)    one line per part of speech that has any
+# word|~|word family (comma)
+even|+adv|||even better; even if; not even
+while|+conj|whereas||while you wait; while I was eating
+while|+noun|||for a while; a short while; once in a while
+since|+prep|||since then; ever since; since last year
+since|+conj|because, as||
+however|+adv|but, nevertheless||
+though|+conj|although||even though; as though
+although|+conj|though, even though||
+during|+prep|||during the day; during the night; during the lesson
+without|+prep||with|without doubt; without a word; do without
+against|+prep||for|against the law; against the wall; play against
+within|+prep|inside||within a week; within walking distance
+among|+prep|amid||among friends; among other things
+across|+prep|||across the road; across the world; walk across
+toward|+prep|towards||walk toward; toward the end
+forward|+adv||backward|look forward to; move forward; step forward
+such|+det|||such as; such a good idea; such a lot
+last|+adj|final, previous|first, next|last week; last year; last night; the last time
+last|+verb|continue||last long; last for hours
+next|+adj|following|last, previous|next week; next time; next door; next to
+few|+det|||a few; quite a few; few people
+few|~|fewer, fewest
+less|+det||more|less time; less money; less than
+enough|+det|sufficient||enough money; enough time; big enough
+quite|+adv|fairly, rather||quite good; quite a lot; not quite
+least|+adv||most|at least; the least expensive
+rather|+adv|fairly, quite||rather than; would rather
+whole|+adj|entire, complete|part|the whole day; the whole world; whole family
+several|+det|some||several times; several people
+bit|+noun|piece||a bit; a little bit; bit by bit
+further|+adv|farther||further away; go further
+further|+adj|additional, extra||further information; further details
+certain|+adj|sure, definite|uncertain, unsure|for certain; make certain; certain about
+certain|~|certainly, uncertain, certainty
+ever|+adv||never|ever since; best ever; have you ever
+finally|+adv|at last, eventually|firstly|finally arrived
+air|+noun|||fresh air; by air; air pollution; in the air
+century|+noun|||the 21st century; for centuries
+recently|+adv|lately||until recently; only recently
+recent|+adj|new, latest|old|recent years; in recent months
+recent|~|recently
+nature|+noun|||in nature; human nature; nature reserve
+nature|~|natural, naturally
+final|+adj|last|first|final exam; final decision; final answer
+final|~|finally
+nearly|+adv|almost||nearly finished; nearly always
+natural|+adj||artificial|natural gas; natural resources; natural beauty
+natural|~|nature, naturally
+oil|+noun|||olive oil; cooking oil; oil price
+daily|+adj|everyday||daily life; daily routine; daily newspaper
+rock|+noun|stone||rock music; hard as rock
+heat|+noun|warmth|cold|body heat; the heat of the sun
+heat|+verb|warm|cool|heat up; heat water
+heat|~|hot, heater, heating
+wave|+verb|||wave goodbye; wave your hand
+wave|+noun|||big waves; heat wave; a wave of
+gas|+noun|||gas station; natural gas
+member|+noun|||family member; team member; member of staff
+member|~|membership
+human|+noun|person||human beings; human rights
+human|+adj||animal|human body; human nature; human error
+die|+verb|pass away|live|die of; die young
+die|~|death, dead, dying
+couple|+noun|pair||a couple of; married couple; young couple
+population|+noun|||the population of; world population; growing population
+marry|+verb|wed|divorce|get married; marry someone
+marry|~|marriage, married
+adult|+noun|grown-up|child|adult education; young adult
+male|+adj|masculine|female|male student; male voice
+female|+noun||male|
+female|+adj|feminine|male|female student; female voice
+somebody|+pron|someone|nobody|somebody else
+generation|+noun|||young generation; next generation; for generations
+nobody|+pron|no one|somebody, everybody|nobody else; nobody knows
+audience|+noun|viewers, listeners||large audience; live audience
+crowd|+noun|group||a crowd of; large crowd
+crowd|~|crowded
+senior|+adj|older, higher|junior|senior manager; senior staff
+visitor|+noun|guest||foreign visitors; visitor centre
+visitor|~|visit
+citizen|+noun|||senior citizen; British citizen
+citizen|~|citizenship
+tourist|+noun|traveller||tourist attraction; tourist information
+tourist|~|tour, tourism
+youth|+noun|||youth club; in my youth
+native|+adj|local|foreign|native speaker; native language; native country
+personality|+noun|character||strong personality; TV personality
+passenger|+noun|traveller|driver|passenger seat; passenger train
+childhood|+noun||adulthood|happy childhood; childhood memories
+elderly|+adj|old|young|elderly people; elderly parents
+hero|+noun||villain|national hero; local hero
+hero|~|heroic
+terrorist|+noun|||terrorist attack
+terrorist|~|terrorism
+gender|+noun|sex||gender equality
+teenager|+noun|teen||young teenager
+slave|+noun|||slave trade
+slave|~|slavery
+friendship|+noun|||close friendship; lifelong friendship
+maker|+noun|producer||film maker; decision maker
+lover|+noun|||music lover; animal lover
+stranger|+noun||friend|complete stranger
+athlete|+noun|sportsperson||professional athlete
+athlete|~|athletic, athletics
+royal|+adj|||royal family; royal palace
+death|+noun||birth, life|cause of death; bored to death
+death|~|die, dead
+patient|+noun|||hospital patient; cancer patient
+patient|+adj||impatient|be patient with
+patient|~|patience, patiently
+voice|+noun|||loud voice; in a low voice; raise your voice
+drug|+noun|medicine||drug addict; take drugs
+dead|+adj||alive, living|dead body; dead tired
+blood|+noun|||blood pressure; blood test
+medical|+adj|||medical care; medical student; medical treatment
+physical|+adj||mental|physical exercise; physical activity
+physical|~|physically
+appreciate|+verb|value, be grateful for||really appreciate
+appreciate|~|appreciation
+hate|+verb|dislike|love, like|hate it when; hate to say
+hate|~|hatred
+shock|+noun|surprise||in shock; culture shock
+shock|+verb|surprise, upset||
+shock|~|shocked, shocking
+comfortable|+adj|relaxed|uncomfortable|feel comfortable; comfortable chair
+comfortable|~|comfort, comfortably, uncomfortable
+relax|+verb|rest|worry|relax and enjoy
+relax|~|relaxed, relaxing, relaxation
+weak|+adj||strong|weak point
+weak|~|weakness, weaken
+ill|+adj|sick, unwell|well, healthy|feel ill; seriously ill
+ill|~|illness
+alive|+adj|living|dead|stay alive; keep alive
+diet|+noun|||on a diet; healthy diet; balanced diet
+confuse|+verb|puzzle||confuse with
+confuse|~|confused, confusing, confusion
+grateful|+adj|thankful|ungrateful|grateful for; grateful to
+upset|+adj|sad, unhappy|happy|get upset; upset about
+mood|+noun|||in a good mood; in a bad mood; in the mood for
+nervous|+adj|anxious, worried|calm, relaxed|feel nervous; nervous about
+nervous|~|nervously, nerve
+scream|+verb|shout, yell||scream for help
+frighten|+verb|scare||
+frighten|~|frightened, frightening
+awful|+adj|terrible, horrible|wonderful|awful weather
+confident|+adj|sure|shy, nervous|feel confident; confident about
+confident|~|confidence, confidently
+crazy|+adj|mad||go crazy; crazy about
+lip|+noun|||lower lip; upper lip
+apologize|+verb|say sorry||apologize for; apologize to
+apologize|~|apology
+admire|+verb|respect||admire someone for
+admire|~|admiration
+regret|+verb|||regret doing
+mad|+adj|angry, crazy|calm|go mad; mad at
+chest|+noun|||chest pain
+injure|+verb|hurt||badly injured
+injure|~|injury, injured
+joy|+noun|happiness|sadness|tears of joy; jump for joy
+pride|+noun||shame|take pride in; national pride
+pride|~|proud
+wise|+adj|clever, sensible|foolish|wise decision
+wise|~|wisdom, wisely
+romantic|+adj|||romantic dinner; romantic comedy
+romantic|~|romance
+stomach|+noun|belly||stomach ache; on an empty stomach
+anxious|+adj|worried, nervous|calm|anxious about
+anxious|~|anxiety
+quietly|+adv|softly|loudly|speak quietly
+panic|+noun|fear|calm|in a panic
+happiness|+noun|joy|sadness|
+silly|+adj|foolish|sensible|silly mistake
+gentle|+adj|kind, soft|rough|gentle voice
+gentle|~|gently
+insect|+noun|bug||insect bite
+harvest|+noun|crop||good harvest
+clone|+verb|copy||
+ancestor|+noun||descendant|
+psychologist|~|psychology
+plant|+noun|||house plant
+plant|+verb|grow||plant trees
+stuff|+noun|things||
+screen|+noun|||computer screen; TV screen
+software|+noun||hardware|computer software
+fresh|+adj|new|stale, old|fresh air; fresh fruit
+tie|+verb|fasten|untie|tie your shoes
+rent|+verb|hire||rent a car
+lock|+verb||unlock|lock the door
+plate|+noun|dish||a plate of
+metal|+noun|||heavy metal
+plastic|+adj|||plastic bag; plastic bottle
+roof|+noun|||on the roof
+silver|+noun|||silver medal
+uniform|+noun|||school uniform
+gate|+noun|||front gate
+beer|+noun|||a glass of beer
+pour|+verb|||pour water; pour down
+furniture|+noun|||a piece of furniture
+apartment|+noun|flat||
+mirror|+noun|||look in the mirror
+entrance|+noun|way in|exit|main entrance
+cigarette|+noun|||smoke a cigarette
+electric|+adj|||electric car; electric light
+electric|~|electricity, electrical
+dust|+noun|dirt||
+salt|+noun|||salt and pepper
+salt|~|salty
+pile|+noun|heap||a pile of
+creature|+noun|animal||living creature
+wooden|+adj|||wooden table; wooden house
+menu|+noun|||on the menu
+coin|+noun|||gold coin
+belt|+noun|||seat belt
+stamp|+noun|||postage stamp
+envelope|+noun|||brown envelope
+bite|+verb|||bite your nails
+fence|+noun|||garden fence
+leather|+noun|||leather jacket
+slice|+noun|piece||a slice of bread
+area|+noun|region, zone||in this area; parking area
+base|+noun|bottom|top|military base
+center|+noun|middle|edge|city center; shopping center
+sound|+noun|noise|silence|make a sound
+sound|+verb|seem||sound good
+film|+noun|movie||watch a film
+model|+noun|||role model
+land|+noun|ground|sea|on land
+land|+verb||take off|land safely
+road|+noun|street||main road; across the road
+space|+noun|room||outer space; parking space
+upon|+prep|on||once upon a time
+village|+noun|||small village
+beyond|+prep|||beyond the hills
+direction|+noun|way||in the direction of; ask for directions
+university|+noun|college||go to university
+ahead|+adv||behind|go ahead; ahead of
+tour|+noun|trip||guided tour; tour guide
+apart|+adv|||apart from; fall apart
+south|+noun||north|
+flight|+noun|||long flight; flight attendant
+traffic|+noun|||traffic jam; traffic lights; heavy traffic
+path|+noun|way, track||garden path
+somewhere|+adv||nowhere|somewhere else
+accident|+noun|crash||car accident; by accident; have an accident
+accident|~|accidental, accidentally
+opposite|+prep|facing||opposite the bank
+opposite|+adj|different|same|the opposite side; opposite direction
+museum|+noun|||science museum; history museum
+square|+noun|||town square
+journey|+noun|trip||long journey; journey to work
+anywhere|+adv||nowhere|anywhere else
+abroad|+adv|overseas|at home|go abroad; study abroad
+slide|+verb|slip||
+north|+noun||south|
+burn|+verb|||burn down; burn your hand
+earth|+noun|world||on earth; planet earth
+temperature|+noun|||high temperature; take your temperature
+forest|+noun|wood||rain forest
+west|+noun||east|
+wild|+adj||tame|wild animals; wild flowers
+coast|+noun|shore||on the coast
+east|+noun||west|
+seed|+noun|||plant seeds
+freeze|+verb||melt|freeze to death
+freeze|~|frozen, freezing
+silence|+noun|quiet|noise|in silence
+silence|~|silent, silently
+landscape|+noun|scenery||
+storm|+noun|||heavy storm
+storm|~|stormy
+zone|+noun|area||time zone
+wet|+adj|damp|dry|get wet
+overseas|+adv|abroad||
+architecture|+noun|||modern architecture
+architecture|~|architect
+gallery|+noun|||art gallery
+remote|+adj|distant|near|remote area; remote control
+adventure|+noun|||adventure story
+castle|+noun|palace||
+shade|+noun|||in the shade
+shore|+noun|coast||
+wander|+verb|walk around||
+level|+noun|||high level; level of
+experience|+noun|||work experience; from experience
+experience|~|experienced
+research|+noun|study||do research
+staff|+noun|employees||staff room
+detail|+noun|||in detail; more details
+education|+noun|||higher education; good education
+education|~|educate, educational
+evidence|+noun|proof||
+knowledge|+noun|||general knowledge
+knowledge|~|know
+source|+noun|||source of
+method|+noun|way||teaching method
+ability|+noun|skill||ability to
+ability|~|able, unable
+degree|+noun|||degrees Celsius
+search|+verb|look for||search for
+author|+noun|writer||
+discover|+verb|find||
+discover|~|discovery
+communication|+noun|||communication skills
+communication|~|communicate
+text|+noun|||text message
+truth|+noun||lie|tell the truth
+truth|~|true, truly
+mistake|+noun|error||make a mistake; by mistake
+secret|+noun|||keep a secret
+remind|+verb|||remind me to
+description|+noun|||give a description
+description|~|describe
+explore|~|explorer, exploration
+concentrate|+verb|focus||concentrate on
+concentrate|~|concentration
+predict|+verb|forecast||
+predict|~|prediction
+explanation|+noun|||give an explanation
+explanation|~|explain
+intelligence|+noun|||artificial intelligence
+intelligence|~|intelligent
+chart|+noun|graph||
+prediction|+noun|forecast||
+plural|+noun||singular|
+rhythm|+noun|beat||
+pronounce|~|pronunciation
+clue|+noun|hint||
+quiz|+noun|test||
+campus|+noun|||on campus
+semester|+noun|term||
+company|+noun|business, firm||
+increase|+verb|rise, grow|decrease, reduce|increase by
+increase|+noun|rise|decrease|
+offer|+verb|||offer help
+offer|+noun|||special offer
+cost|+noun|price||the cost of living
+product|+noun|goods||
+rate|+noun|||birth rate
+deal|+noun|agreement||make a deal
+value|+noun|worth||good value
+develop|+verb|grow||
+develop|~|development
+produce|+verb|make||
+produce|~|product, production
+account|+noun|||bank account
+customer|+noun|client||customer service
+trade|+noun|business||trade fair
+manage|+verb|run||manage to
+manage|~|manager, management
+manager|+noun|boss||
+average|+adj|typical||on average
+director|+noun|manager||
+advantage|+noun|benefit|disadvantage|take advantage of
+capital|+noun|||capital city
+task|+noun|job||
+bill|+noun|||pay the bill
+operate|+verb|run, work||
+earn|+verb|make|spend|earn money; earn a living
+perform|+verb|do||
+professional|+adj||amateur|
+credit|+noun|||credit card
+agency|+noun|||travel agency
+weight|+noun|||lose weight; put on weight
+weight|~|weigh
+agent|+noun|||travel agent
+exchange|+verb|swap||exchange money
+count|+verb|||count on; count to ten
+sample|+noun|example||
+cheap|+adj|inexpensive|expensive|
+expert|+noun|specialist||
+labor|+noun|work||
+schedule|+noun|timetable||on schedule
+cash|+noun|money||pay in cash
+fee|+noun|charge||school fees
+graduate|+verb|||graduate from
+brand|+noun|make||brand name
+license|+noun|permit||driving license
+association|+noun|club||
+instrument|+noun|||musical instrument
+retire|~|retirement, retired
+chairman|+noun|chair||
+assistant|+noun|helper||
+talent|+noun|gift||
+talent|~|talented
+online|+adj||offline|online shopping
+appointment|+noun|meeting||make an appointment
+boss|+noun|manager||
+winner|+noun||loser|
+advertisement|+noun|advert, ad||
+wealth|+noun|riches|poverty|
+wealth|~|wealthy
+lend|+verb||borrow|lend money
+custom|+noun|tradition||
+fortune|+noun|luck||make a fortune
+container|+noun|box||
+chess|+noun|||play chess
+mall|+noun|shopping center||
+country|+noun|nation||
+fact|+noun||opinion|in fact
+issue|+noun|problem||
+public|+adj||private|public transport
+local|+adj||national|local people
+control|+verb|manage||
+law|+noun|rule||break the law
+position|+noun|place||
+major|+adj|main|minor|
+especially|+adv|particularly||
+national|+adj||local|
+police|+noun|||police officer
+attack|+verb||defend|
+official|+adj||unofficial|
+private|+adj||public|private school
+nation|+noun|country||
+release|+verb|free||
+modern|+adj||old|
+debate|+noun|discussion||
+traditional|+adj||modern|
+traditional|~|tradition
+crime|+noun|||commit a crime
+crime|~|criminal
+consequence|+noun|result||as a consequence
+murder|+noun|killing||
+freedom|+noun|liberty||freedom of speech
+freedom|~|free, freely
+oppose|+verb||support|
+danger|+noun|risk|safety|in danger
+danger|~|dangerous
+dangerous|+adj|risky|safe|
+affair|+noun|||current affairs
+honor|+noun|respect||
+guard|+verb|protect||
+steal|+verb|take||
+emergency|+noun|||emergency exit; in an emergency
+independence|+noun|freedom||
+independence|~|independent
+harm|+noun|damage||do harm
+illegal|+adj||legal|
+ruin|+verb|destroy||
+permission|+noun|||ask for permission
+permission|~|permit
+violent|+adj||peaceful|
+violent|~|violence
+occupation|+noun|job||
+artificial|+adj||natural|
+disadvantage|+noun||advantage|
+diary|+noun|||keep a diary
+leisure|+noun|free time||leisure time
+lifestyle|+noun|||healthy lifestyle
+image|+noun|picture||
+popular|+adj||unpopular|popular with
+popular|~|popularity
+competition|+noun|contest||
+competition|~|compete
+perfect|+adj||imperfect|
+perfect|~|perfectly
+excite|~|excited, exciting, excitement
+photograph|+noun|photo||take a photograph
+tradition|+noun|custom||
+award|+noun|prize||win an award
+fashion|+noun|||in fashion
+fashion|~|fashionable
+attractive|+adj|beautiful|unattractive|
+ancient|+adj|old|modern|
+exhibition|+noun|show||art exhibition
+beauty|~|beautiful
+entertainment|+noun|fun||
+essay|+noun|||write an essay
+symbol|+noun|sign||
+tune|+noun|melody||
+creative|+adj|imaginative||
+exam|+noun|test||take an exam; pass an exam
+fantastic|+adj|wonderful|terrible|
+click|+verb|||click on
+fancy|+adj||plain|
+chat|+verb|talk||
+fiction|+noun||non-fiction|science fiction
+website|+noun|site||
+loose|+adj||tight|
+inner|+adj||outer|
+smooth|+adj||rough|
+alarm|+noun|||alarm clock
+automatically|+adv||manually|
+raw|+adj||cooked|
+singular|+noun||plural|
+interest|+noun|||interest in
+seem|+verb|appear||
+actually|+adv|really||
+consider|+verb|think about||
+concern|+noun|worry||
+probably|+adv|likely||
+suggest|+verb|propose||
+figure|+noun|number||
+decide|+verb|choose||
+decide|~|decision
+sense|+noun|||common sense; make sense
+perhaps|+adv|maybe||
+attention|+noun|||pay attention
+response|+noun|answer||
+opinion|+noun|view||in my opinion
+argue|+verb|||argue about
+indicate|+verb|show||
+trouble|+noun|problem||in trouble
+refer|+verb|||refer to
+doubt|+noun|||no doubt
+prefer|+verb|||prefer to
+yeah|+adv|yes|no|
+request|+verb|ask for||
+invite|~|invitation
+admit|+verb||deny|
+trust|+verb||distrust|
+reply|+verb|answer||
+reveal|+verb|show|hide|
+satisfy|+verb|please||
+satisfy|~|satisfied, satisfaction
+include|+verb||exclude|
+provide|+verb|give, supply||
+lead|+verb|guide|follow|
+support|+verb|help||
+lose|+verb||win, find|
+continue|+verb||stop|
+effect|+noun|result||
+fall|+verb|drop||fall asleep; fall down
+allow|+verb|let|forbid|
+return|+verb|go back||
+record|+noun|||world record
+remain|+verb|stay||
+reach|+verb|arrive at||
+create|+verb|make||
+create|~|creation, creative
+appear|+verb||disappear|
+pass|+verb|||pass an exam
+raise|+verb|lift|lower|
+improve|~|improvement
+act|+verb|behave||
+opportunity|+noun|chance||
+therefore|+adv|so||
+instead|+adv|||instead of
+single|+adj||double|
+accept|+verb||refuse, reject|
+choice|~|choose
+effort|+noun|||make an effort
+complete|+verb|finish||
+apply|+verb|||apply for
+compare|+verb|||compare with
+attempt|+verb|try||
+hit|+verb|strike||
+establish|+verb|found||
+addition|+noun|||in addition
+fail|+verb||succeed, pass|
+fail|~|failure
+enter|+verb||leave|
+success|+noun||failure|
+success|~|succeed, successful
+depend|+verb|||depend on
+purpose|+noun|||on purpose
+achieve|~|achievement
+seek|+verb|look for||
+solution|+noun|answer|problem|
+target|+noun|goal||
+pull|+verb||push|pull out
+pressure|+noun|stress||under pressure
+organize|+verb|arrange||
+organize|~|organization
+strategy|+noun|plan||
+separate|+verb||join, connect|
+encourage|+verb||discourage|
+fix|+verb|repair|break|
+cross|+verb|||cross the road
+shape|+noun|form||in good shape
+difficulty|+noun|problem||
+difficulty|~|difficult
+prevent|+verb|stop||
+mix|+verb|combine||
+handle|+verb|deal with||
+extra|+adj|additional||
+additional|+adj|extra||
+double|+adj||single|
+speed|+noun|||speed limit
+display|+verb|show||
+survive|~|survival, survivor
+gather|+verb|collect||
+delay|+verb|postpone||
+divide|+verb|split|unite|
+belong|+verb|||belong to
+destroy|+verb|ruin|build|
+escape|+verb|get away||
+complain|+verb|||complain about
+complain|~|complaint
+consist|+verb|||consist of
+succeed|+verb||fail|
+disappear|+verb|vanish|appear|
+shout|+verb|yell|whisper|
+rush|+verb|hurry||
+advise|~|advice
+shut|+verb|close|open|
+knock|+verb|||knock on the door
+bother|+verb|disturb||
+repair|+verb|fix|break|
+split|+verb|divide||
+sink|+verb||float|
+bend|+verb|||bend down
+disturb|+verb|bother||
+criticize|+verb||praise|
+float|+verb||sink|
+disagree|+verb||agree|
+invent|~|invention, inventor
+impact|+noun|effect||
+cheer|+verb|||cheer up
+far|+adv||near|far away; so far
+low|+adj||high|
+possible|+adj||impossible|as soon as possible
+likely|+adj||unlikely|
+certainly|+adv|definitely||
+common|+adj||rare|
+similar|+adj|alike|different|similar to
+exactly|+adv|precisely||
+simple|+adj|easy|complicated|
+significant|+adj|important||
+direct|+adj||indirect|
+wide|+adj||narrow|
+specific|+adj|particular|general|
+deep|+adj||shallow|
+except|+prep|||except for
+normal|+adj|usual|unusual|
+useful|+adj||useless|
+appropriate|+adj|suitable|inappropriate|
+safe|+adj||dangerous|
+negative|+adj||positive|
+regular|+adj||irregular|
+fully|+adv|completely||
+quick|+adj|fast|slow|
+plus|+prep||minus|
+extremely|+adv|very||
+strength|+noun||weakness|
+unfortunately|+adv||fortunately|
+mostly|+adv|mainly||
+powerful|+adj|strong|weak|
+impossible|+adj||possible|
+usual|+adj|normal|unusual|as usual
+mainly|+adv|mostly||
+familiar|+adj||unfamiliar|familiar with
+fairly|+adv|quite||
+error|+noun|mistake||
+slowly|+adv||quickly|
+plenty|+pron|||plenty of
+till|+prep|until||
+empty|+adj||full|
+soft|+adj||hard|
+suitable|+adj|appropriate|unsuitable|
+latter|+noun||former|
+helpful|+adj|useful|unhelpful|
+unlike|+prep||like|
+enormous|+adj|huge|tiny|
+truly|+adv|really||
+unusual|+adj|strange|usual|
+partly|+adv||completely|
+sudden|+adj||gradual|
+unknown|+adj||known, famous|
+badly|+adv||well|
+gradually|+adv||suddenly|
+brilliant|+adj|excellent||
+nowadays|+adv|today||
+pleasant|+adj|nice|unpleasant|
+acceptable|+adj||unacceptable|
+roughly|+adv|about, approximately||
+sake|+noun|||for the sake of
+pro|+noun||amateur|
+precise|+adj|exact||
+alright|+adj|okay||
+logical|+adj||illogical|
+correctly|+adv||wrongly|
+junior|+adj||senior|
+noisy|+adj|loud|quiet|
+send|+verb||receive|
+receive|+verb|get|send|

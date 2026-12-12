@@ -393,3 +393,7 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 - た-form experience (V たことが ありません / ありますか) and なります patterns: draft flag removed from minna-grammar.json; no grammar item is a draft now. Lint, typecheck, unit 926/926, japanese-minna + grammar-search e2e 14 passed (desktop). Not a tracked feature.
 
 ## 2026-12-12 — VOCAB-017 added (pending): extended word entries for A2–C2 and TOEIC, one level per pass
+
+## 2026-12-12 — VOCAB-017 pass 1 (A2) V1 passed; waiting for the user V2
+- 793 A2 entries (912 senses), 151 row fixes (5 in NAWL; build-word-entries now writes NGSL/NAWL/TSL), 26 examples replaced (23 VOCAB-014 rewrites), 37 unit words changed (degree sense 2).
+- Lint, typecheck, unit 928/928, e2e 135 passed; captures VOCAB-017/2026-12-12 (24). Review: harness/content-audit/vocab-017-a2-review.md.

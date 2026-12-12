@@ -532,7 +532,7 @@
      "ipa": "ˌmaɪˈself",
      "level": "A2",
      "rank": 669,
-     "en": "same person as did the action mentioned",
+     "en": "me, used when I am also the person the action is done to",
      "vi": "chính tôi",
      "es": "yo mismo",
      "example": "I made this cake myself."
@@ -1929,8 +1929,8 @@
      "ipa": "ˈmɑːkɪt",
      "level": "A2",
      "rank": 219,
-     "en": "public event where people sell goods on tables",
-     "vi": "thị trường",
+     "en": "a place where people buy and sell goods",
+     "vi": "chợ, thị trường",
      "es": "mercado",
      "example": "The market is busy in the morning."
     },
@@ -2303,8 +2303,8 @@
      "ipa": "lɑːst",
      "level": "A2",
      "rank": 101,
-     "en": "the one before",
-     "vi": "cuối cùng",
+     "en": "coming after all the others; the one just before this one",
+     "vi": "cuối cùng, trước",
      "es": "último; pasado",
      "example": "I saw her last week."
     },
@@ -2424,7 +2424,7 @@
      "ipa": "hiːt",
      "level": "A2",
      "rank": 1141,
-     "en": "to make hot or hotter",
+     "en": "the quality of being hot; high temperature",
      "vi": "nhiệt, sức nóng",
      "es": "calor",
      "example": "I can't sleep in this heat."
@@ -2854,7 +2854,7 @@
      "level": "A2",
      "rank": 671,
      "en": "living thing with leaves and roots growing in soil",
-     "vi": "cây, trồng",
+     "vi": "cây, thực vật",
      "es": "planta",
      "example": "We grow plants on the balcony."
     },
@@ -2985,7 +2985,7 @@
      "ipa": "ˈɪntrɪst",
      "level": "A2",
      "rank": 142,
-     "en": "to make someone want to know about something",
+     "en": "the feeling of wanting to know more about something",
      "vi": "sự quan tâm",
      "es": "interés",
      "example": "I have an interest in art."
@@ -3249,7 +3249,7 @@
      "ipa": "krɒs",
      "level": "A2",
      "rank": 975,
-     "en": "to meet at one point",
+     "en": "to go from one side of something to the other",
      "vi": "băng qua",
      "es": "cruzar",
      "example": "Cross the road at the lights."
@@ -3348,7 +3348,7 @@
      "ipa": "fɑː",
      "level": "A2",
      "rank": 245,
-     "en": "a long way away",
+     "en": "a long distance away",
      "vi": "xa",
      "es": "lejos",
      "example": "Is the airport far from here?"
@@ -3568,7 +3568,7 @@
      "ipa": "ˈevə",
      "level": "A2",
      "rank": 317,
-     "en": "at any time; at all times in the future",
+     "en": "at any time",
      "vi": "từng",
      "es": "alguna vez",
      "example": "Have you ever been to Sa Pa?"
@@ -3821,8 +3821,8 @@
      "ipa": "vjuː",
      "level": "A2",
      "rank": 293,
-     "en": "things you are able to see from a specific place",
-     "vi": "quan điểm",
+     "en": "what you can see from a place; an opinion",
+     "vi": "quang cảnh, quan điểm",
      "es": "vista",
      "example": "The view from the hotel is amazing."
     },
@@ -3898,7 +3898,7 @@
      "ipa": "trəˈdɪʃənəl",
      "level": "A2",
      "rank": 993,
-     "en": "involved in a tradition",
+     "en": "following ideas or ways of doing things that have existed for a long time",
      "vi": "truyền thống",
      "es": "tradicional",
      "example": "We tried some traditional food."
@@ -3975,8 +3975,8 @@
      "ipa": "weɪv",
      "level": "A2",
      "rank": 1158,
-     "en": "to move your hand or arm to say hello or goodbye",
-     "vi": "sóng, vẫy tay",
+     "en": "a line of raised water moving across the sea",
+     "vi": "sóng",
      "es": "ola",
      "example": "The waves are high today."
     },
@@ -4107,8 +4107,8 @@
      "ipa": "kɒst",
      "level": "A2",
      "rank": 252,
-     "en": "price you pay for something",
-     "vi": "chi phí",
+     "en": "to have a price",
+     "vi": "có giá, tốn",
      "es": "costar",
      "example": "How much does this shirt cost?"
     },
@@ -4294,8 +4294,8 @@
      "ipa": "ˈɒfə",
      "level": "A2",
      "rank": 237,
-     "en": "to give the opportunity to accept something",
-     "vi": "đề nghị",
+     "en": "something that you offer to someone",
+     "vi": "lời đề nghị",
      "es": "oferta",
      "example": "There is a special offer on coffee today."
     },
@@ -4602,7 +4602,7 @@
      "ipa": "ˈsætɪˌsfaɪ",
      "level": "A2",
      "rank": 1154,
-     "en": "to be happy because you met your expectation",
+     "en": "to make someone pleased by giving them what they want",
      "vi": "làm hài lòng",
      "es": "satisfacer",
      "example": "The answer didn't satisfy him."
@@ -5174,7 +5174,7 @@
      "ipa": "les",
      "level": "A2",
      "rank": 253,
-     "en": "smaller in amount or degree",
+     "en": "to a smaller degree",
      "vi": "ít hơn",
      "es": "menos",
      "example": "This phone is less expensive."
@@ -5196,7 +5196,7 @@
      "ipa": "kwaɪt",
      "level": "A2",
      "rank": 277,
-     "en": "very; in a complete or total manner",
+     "en": "fairly; more than a little but not very",
      "vi": "khá",
      "es": "bastante",
      "example": "The test was quite easy."
@@ -5350,7 +5350,7 @@
      "ipa": "ˈpeɪʃənt",
      "level": "A2",
      "rank": 589,
-     "en": "not getting annoyed when things take a long time",
+     "en": "a person who is getting medical care",
      "vi": "bệnh nhân",
      "es": "paciente",
      "example": "The patient is waiting for the doctor."
@@ -5790,8 +5790,8 @@
      "ipa": "ˈrekɔːd",
      "level": "A2",
      "rank": 344,
-     "en": "being the highest or most extreme level achieved in an area",
-     "vi": "ghi lại",
+     "en": "to write down or store sounds or pictures to keep",
+     "vi": "ghi lại, thu âm",
      "es": "grabar",
      "example": "I recorded the lesson on my phone."
     },
@@ -6065,7 +6065,7 @@
      "ipa": "ˈmænɪdʒ",
      "level": "A2",
      "rank": 625,
-     "en": "to run or operate a business by directing others",
+     "en": "to be in charge of a business or team; to succeed in doing something difficult",
      "vi": "quản lý",
      "es": "gestionar, dirigir",
      "example": "She manages a team of ten people."
@@ -6109,7 +6109,7 @@
      "ipa": "ˈʃedʒuːl",
      "level": "A2",
      "rank": 1240,
-     "en": "to arrange a time to do something with others",
+     "en": "a plan that lists when things will happen",
      "vi": "lịch trình",
      "es": "horario",
      "example": "Can you send me the meeting schedule?"
@@ -6197,7 +6197,7 @@
      "ipa": "mɪˈsteɪk",
      "level": "A2",
      "rank": 1152,
-     "en": "something done wrong, calculated wrong.; error",
+     "en": "something that is wrong; an error",
      "vi": "lỗi sai",
      "es": "error",
      "example": "I made a mistake in my email."
@@ -6560,7 +6560,7 @@
      "ipa": "kɔːt",
      "level": "A2",
      "rank": 615,
-     "en": "large, flat area, to play tennis or basketball",
+     "en": "a place where a judge decides legal cases",
      "vi": "tòa án",
      "es": "tribunal",
      "example": "The case went to court."
@@ -6670,8 +6670,8 @@
      "ipa": "əˈtæk",
      "level": "A2",
      "rank": 632,
-     "en": "to try to destroy, beat, or injure",
-     "vi": "tấn công",
+     "en": "a violent act to hurt someone or damage something",
+     "vi": "cuộc tấn công",
      "es": "ataque",
      "example": "The attack happened at night."
     },
@@ -6747,7 +6747,7 @@
      "ipa": "fɔːl",
      "level": "A2",
      "rank": 320,
-     "en": "dropping from a standing position to the ground",
+     "en": "to drop down from a higher place to the ground",
      "vi": "ngã, rơi",
      "es": "caer",
      "example": "She fell off her bike."
@@ -6769,7 +6769,7 @@
      "ipa": "hɪt",
      "level": "A2",
      "rank": 695,
-     "en": "to fight, attack or damage something or someone",
+     "en": "to touch someone or something with force",
      "vi": "đánh",
      "es": "golpear, chocar",
      "example": "The ball hit the window."
@@ -6945,8 +6945,8 @@
      "ipa": "straɪk",
      "level": "A2",
      "rank": 776,
-     "en": "to hit something",
-     "vi": "đánh, đình công",
+     "en": "to hit someone or something hard",
+     "vi": "đánh",
      "es": "golpear",
      "example": "Lightning struck the old tree."
     },
@@ -7088,8 +7088,8 @@
      "ipa": "dɪˈgriː",
      "level": "A2",
      "rank": 798,
-     "en": "unit for measuring temperature or angles",
-     "vi": "bằng cấp, mức độ",
+     "en": "the qualification you get after finishing a university course",
+     "vi": "bằng cấp",
      "es": "título universitario",
      "example": "She has a degree in law."
     },
@@ -7220,8 +7220,8 @@
      "ipa": "əˈtempt",
      "level": "A2",
      "rank": 686,
-     "en": "to try to do something challenging or difficult",
-     "vi": "cố gắng",
+     "en": "an act of trying to do something",
+     "vi": "nỗ lực, lần thử",
      "es": "intento",
      "example": "It was my first attempt at cooking."
     },
@@ -7232,7 +7232,7 @@
      "level": "A2",
      "rank": 582,
      "en": "to say something that you know is not true",
-     "vi": "nói dối, nằm",
+     "vi": "nói dối",
      "es": "mentir",
      "example": "Never lie to your friends."
     },
@@ -7242,7 +7242,7 @@
      "ipa": "ˈwʌndə",
      "level": "A2",
      "rank": 665,
-     "en": "surprise caused by experiencing something amazing",
+     "en": "to think about something and want to know more",
      "vi": "tự hỏi",
      "es": "preguntarse",
      "example": "I wonder what she is doing now."
@@ -7275,7 +7275,7 @@
      "ipa": "əˈrɪdʒɪnəl",
      "level": "A2",
      "rank": 963,
-     "en": "being first made, thought, or performed; fresh",
+     "en": "existing at the beginning; new and different",
      "vi": "nguyên bản",
      "es": "original",
      "example": "Her idea was very original."
@@ -7561,8 +7561,8 @@
      "ipa": "læk",
      "level": "A2",
      "rank": 729,
-     "en": "to not have, or not have enough, of something",
-     "vi": "thiếu",
+     "en": "the state of not having enough of something",
+     "vi": "sự thiếu hụt",
      "es": "falta",
      "example": "A lack of rain killed the crops."
     },
@@ -7704,7 +7704,7 @@
      "ipa": "ˈlevəl",
      "level": "A2",
      "rank": 262,
-     "en": "to make things flat or even",
+     "en": "a point on a scale of size, amount or ability",
      "vi": "cấp độ",
      "es": "nivel",
      "example": "What is your English level?"
@@ -7935,7 +7935,7 @@
      "ipa": "diːl",
      "level": "A2",
      "rank": 321,
-     "en": "to give out (cards, etc.) to; distribute",
+     "en": "an agreement, especially in business",
      "vi": "thỏa thuận",
      "es": "acuerdo",
      "example": "We made a deal with a new supplier."
@@ -8001,7 +8001,7 @@
      "ipa": "treɪd",
      "level": "A2",
      "rank": 544,
-     "en": "to buy, sell and exchange goods in business",
+     "en": "the buying and selling of goods between people or countries",
      "vi": "thương mại",
      "es": "comercio",
      "example": "Trade between the two countries is growing."
@@ -8199,8 +8199,8 @@
      "ipa": "rɪˈkwest",
      "level": "A2",
      "rank": 1011,
-     "en": "to ask for something",
-     "vi": "yêu cầu",
+     "en": "the act of asking politely for something",
+     "vi": "lời yêu cầu",
      "es": "solicitud, petición",
      "example": "We received your request yesterday."
     },

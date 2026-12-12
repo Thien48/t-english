@@ -7,16 +7,24 @@ import { WordSets } from '@/features/word-sets/word-sets';
 import { resetWordSetStore } from '@/features/word-sets/use-word-set-store';
 import type { WordEntries } from '@/features/word-sets/data-types';
 import a1 from '@/features/word-sets/data/a1.json';
-import entriesJson from '@/features/word-sets/data/entries/a1.json';
+import a2 from '@/features/word-sets/data/a2.json';
+import entriesA1 from '@/features/word-sets/data/entries/a1.json';
+import entriesA2 from '@/features/word-sets/data/entries/a2.json';
 
-const entries = entriesJson as WordEntries;
-const rows = a1.topics.flatMap(topic => topic.sets.flatMap(set => set.words));
+type Level = { topics: { sets: { words: { word: string; pos?: string; vi: string; definition: string; example?: { en: string } }[] }[] }[] };
+const rowsOf = (level: Level) => level.topics.flatMap(topic => topic.sets.flatMap(set => set.words));
+// Every level with an entries file (VOCAB-015 A1, VOCAB-017 A2 onwards) must meet the same rules.
+const levels = [
+  { id: 'a1', rows: rowsOf(a1 as Level), entries: entriesA1 as WordEntries, size: 827 },
+  { id: 'a2', rows: rowsOf(a2 as Level), entries: entriesA2 as WordEntries, size: 793 },
+];
+const rows = levels[0].rows;
 
 beforeEach(() => resetWordSetStore());
 
-// VOCAB-015-AC1/AC2: every A1 row names its part of speech and has an entry whose main group is that part of speech.
-it('gives every A1 word a part of speech and an extended entry that starts with the row sense', () => {
-  expect(rows).toHaveLength(827);
+// VOCAB-015/017-AC1/AC2: every row names its part of speech and has an entry whose main group is that part of speech.
+it.each(levels)('gives every $id word a part of speech and an extended entry that starts with the row sense', ({ rows, entries, size }) => {
+  expect(rows).toHaveLength(size);
   for (const row of rows) {
     const entry = entries[row.word];
     expect(row.pos, row.word).toBeTruthy();
@@ -39,6 +47,15 @@ it('fixes rows whose meaning and definition were different parts of speech', () 
   expect(byWord.get('present')).toMatchObject({ pos: 'noun', vi: 'món quà', definition: 'gift' });
   expect(byWord.get('light')).toMatchObject({ pos: 'adj', vi: 'nhẹ' });
   expect(byWord.get('place')?.example?.en).toBe('Hanoi is a beautiful place to visit.');
+});
+
+it('fixes A2 rows whose meaning, definition or example were different parts of speech (VOCAB-017)', () => {
+  const byWord = new Map(levels[1].rows.map(row => [row.word, row]));
+  expect(byWord.get('heat')).toMatchObject({ pos: 'noun', definition: 'the quality of being hot; high temperature' });
+  expect(byWord.get('heat')?.example?.en).toBe("I can't sleep in this heat.");
+  expect(byWord.get('patient')).toMatchObject({ pos: 'noun', definition: 'a person who is getting medical care' });
+  expect(byWord.get('plant')).toMatchObject({ pos: 'noun', vi: 'cây, thực vật' });
+  expect(levels[1].entries.patient.groups.map(group => group.pos)).toEqual(['noun', 'adj']);
 });
 
 it('shows the part of speech on the row and the other uses, relations and note when a row is expanded', async () => {
