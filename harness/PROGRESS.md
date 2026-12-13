@@ -6,6 +6,7 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 
 - V3 content review of `FE/src/features/ipa/prosody.ts` (12 drills, 72 items) against Cambridge Dictionary (UK) and Oxford Learner's Dictionaries: 72/72 match, no corrections (harness/content-audit/ipa-009-prosody-review.md). First pass by the AI assistant from its knowledge of the references; approved by the user. Recorded IPA-009-V3 (pass), status `completed`.
 - `node harness/verify.mjs`: the only FAILs are evidence captures missing or changed on this Mac (known, Windows-only captures). Nothing committed.
+- User decision 2026-12-13: the A1 AI-written marks stay; no content or UI change.
 
 ## 2026-12-08 — VOCAB-015 A1 entries by part of speech (V1 pass; V2 waits on the user)
 
