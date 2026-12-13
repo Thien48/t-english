@@ -13,8 +13,8 @@ const find = (filter: Partial<GrammarFilter>) => searchGrammar(entries, { ...all
 describe('grammar search logic', () => {
   it('maps Minna lessons to JLPT levels by the stated convention', () => {
     expect([levelOfLesson(1), levelOfLesson(25), levelOfLesson(26), levelOfLesson(50), levelOfLesson(51), levelOfLesson(0)]).toEqual(['N5', 'N5', 'N4', 'N4', null, null]);
-    expect(entries.length).toBe(138);
-    expect(entries.every(entry => entry.level === 'N5')).toBe(true);
+    expect(entries.length).toBe(231);
+    expect(entries.filter(entry => entry.level === 'N4').every(entry => entry.section.id.startsWith('n4-'))).toBe(true);
   });
 
   it('folds width, katakana, Vietnamese accents, spaces and 〜 but keeps kana voicing', () => {
@@ -40,9 +40,10 @@ describe('grammar search logic', () => {
     expect(find({ query: 'zzzz' })).toEqual([]);
   });
 
-  it('combines level and type filters, and N4/N3 are empty with today\'s content', () => {
+  it('combines level and type filters, and N4 holds lessons 26–50 and N3 is empty with today\'s content', () => {
     expect(find({ level: 'N5' })).toHaveLength(138);
-    expect(find({ level: 'N4' })).toEqual([]);
+    expect(find({ level: 'N4' })).toHaveLength(93);
+    expect(find({ level: 'N4' }).every(entry => entry.item.lesson >= 26 && entry.item.lesson <= 50)).toBe(true);
     expect(find({ level: 'N3' })).toEqual([]);
     const te = find({ sectionId: 'the-te' });
     expect(te).toHaveLength(9);
@@ -63,12 +64,12 @@ describe('grammar search on the page', () => {
     expect(screen.queryByRole('navigation', { name: 'Mục lục ngữ pháp' })).toBeNull();
     const results = screen.getByRole('region', { name: 'Kết quả tìm kiếm' });
     const count = find({ query: 'bài 14' }).length;
-    expect(within(results).getByText(`${count} / 138 mẫu ngữ pháp`)).toBeVisible();
+    expect(within(results).getByText(`${count} / 231 mẫu ngữ pháp`)).toBeVisible();
     expect(within(results).getAllByRole('listitem').length).toBe(Math.min(count, 5));
     expect(within(results).getAllByText('Bài 14').length).toBe(Math.min(count, 5));
 
     await user.click(within(search).getByRole('radio', { name: 'N4' }));
-    expect(within(results).getByText(/Chưa có mẫu ngữ pháp cấp N4/)).toBeVisible();
+    expect(within(results).getByText(/Không có mẫu ngữ pháp nào khớp/)).toBeVisible(); // lesson 14 is N5
 
     await user.click(within(results).getByRole('button', { name: 'Xóa tìm kiếm' }));
     expect(within(search).getByRole('searchbox')).toHaveValue('');

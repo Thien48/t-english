@@ -1,0 +1,1578 @@
+{
+ "source": {
+  "name": "T-English original N4 grammar in Minna no Nihongo II lesson order (26–50)",
+  "importedAt": "2026-12-13"
+ },
+ "review_status": "reviewed",
+ "reviewNote": "Written for T-English (JPN-012); approved by the user on 2026-12-13.",
+ "sections": [
+  {
+   "id": "n4-kha-nang",
+   "title": "Thể khả năng",
+   "japanese": "かのうけい",
+   "intro": "Diễn tả khả năng làm được việc gì, hoặc việc gì có thể thực hiện trong một hoàn cảnh. Thể khả năng chia như động từ nhóm 2.",
+   "rules": [
+    "Nhóm 1: đổi đuôi -u thành -eru (かきます → かけます, のみます → のめます).",
+    "Nhóm 2: bỏ ます thêm られます (たべます → たべられます).",
+    "Nhóm 3: します → できます, きます → こられます.",
+    "Đối tượng thường đi với が thay cho を (にほんごが はなせます)."
+   ],
+   "items": [
+    {
+     "lesson": 27,
+     "pattern": "V(khả năng) ます",
+     "meaning": "Có thể làm V",
+     "examples": [
+      {
+       "japanese": "わたしは にほんごが すこし はなせます。",
+       "vietnamese": "Tôi có thể nói một chút tiếng Nhật."
+      },
+      {
+       "japanese": "この みせでは カードが つかえません。",
+       "vietnamese": "Ở cửa hàng này không dùng được thẻ."
+      }
+     ]
+    },
+    {
+     "lesson": 27,
+     "pattern": "みえます / きこえます",
+     "meaning": "Nhìn thấy được / nghe thấy được (tự nhiên lọt vào mắt, tai)",
+     "note": "Khác với みられます / きけます (có điều kiện để xem, nghe).",
+     "examples": [
+      {
+       "japanese": "へやから うみが みえます。",
+       "vietnamese": "Từ phòng nhìn thấy biển."
+      },
+      {
+       "japanese": "とおくから でんしゃの おとが きこえます。",
+       "vietnamese": "Từ xa nghe thấy tiếng tàu điện."
+      }
+     ]
+    },
+    {
+     "lesson": 27,
+     "pattern": "N が できます",
+     "meaning": "N được hoàn thành / được xây xong / xuất hiện",
+     "examples": [
+      {
+       "japanese": "えきの まえに あたらしい スーパーが できました。",
+       "vietnamese": "Trước ga đã có một siêu thị mới."
+      },
+      {
+       "japanese": "しゃしんは あした できます。",
+       "vietnamese": "Ảnh ngày mai sẽ xong."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n4-y-chi",
+   "title": "Thể ý chí",
+   "japanese": "いこうけい",
+   "intro": "Thể ý chí là dạng thân mật của Vましょう, dùng để rủ rê thân mật hoặc diễn tả dự định của người nói.",
+   "rules": [
+    "Nhóm 1: đổi đuôi -u thành -ou (いきます → いこう, のみます → のもう).",
+    "Nhóm 2: bỏ ます thêm よう (たべます → たべよう).",
+    "Nhóm 3: します → しよう, きます → こよう."
+   ],
+   "items": [
+    {
+     "lesson": 31,
+     "pattern": "V(ý chí)",
+     "meaning": "Cùng làm V nhé (thân mật, = Vましょう)",
+     "examples": [
+      {
+       "japanese": "ちょっと やすもう。",
+       "vietnamese": "Nghỉ một chút đi."
+      },
+      {
+       "japanese": "いっしょに かえろう。",
+       "vietnamese": "Cùng về đi."
+      }
+     ]
+    },
+    {
+     "lesson": 31,
+     "pattern": "V(ý chí) と おもって います",
+     "meaning": "Tôi định làm V (dự định đã nghĩ từ trước)",
+     "note": "Vようと おもいます nói về dự định ngay lúc nói; ～と おもって います cho thấy ý định đã có một thời gian, và dùng được cho người khác.",
+     "examples": [
+      {
+       "japanese": "なつやすみに ふじさんに のぼろうと おもって います。",
+       "vietnamese": "Tôi định leo núi Phú Sĩ vào kỳ nghỉ hè."
+      },
+      {
+       "japanese": "らいねん けっこんしようと おもって います。",
+       "vietnamese": "Tôi định năm sau kết hôn."
+      }
+     ]
+    },
+    {
+     "lesson": 31,
+     "pattern": "V(từ điển) / V(ない) つもりです",
+     "meaning": "Định làm / định không làm V (ý định chắc chắn)",
+     "examples": [
+      {
+       "japanese": "くにへ かえっても、にほんごの べんきょうを つづける つもりです。",
+       "vietnamese": "Dù về nước tôi vẫn định tiếp tục học tiếng Nhật."
+      },
+      {
+       "japanese": "あしたから たばこを すわない つもりです。",
+       "vietnamese": "Từ mai tôi định không hút thuốc nữa."
+      }
+     ]
+    },
+    {
+     "lesson": 31,
+     "pattern": "V(từ điển) / N の よていです",
+     "meaning": "Dự kiến làm V / dự kiến N (kế hoạch)",
+     "examples": [
+      {
+       "japanese": "7がつの おわりに ドイツへ しゅっちょうする よていです。",
+       "vietnamese": "Cuối tháng 7 tôi dự kiến đi công tác Đức."
+      },
+      {
+       "japanese": "りょこうは 1しゅうかんぐらいの よていです。",
+       "vietnamese": "Chuyến du lịch dự kiến khoảng một tuần."
+      }
+     ]
+    },
+    {
+     "lesson": 31,
+     "pattern": "まだ V て いません",
+     "meaning": "Vẫn chưa làm V",
+     "examples": [
+      {
+       "japanese": "ぎんこうは まだ あいて いません。",
+       "vietnamese": "Ngân hàng vẫn chưa mở cửa."
+      },
+      {
+       "japanese": "レポートは まだ かいて いません。",
+       "vietnamese": "Tôi vẫn chưa viết báo cáo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n4-menh-lenh",
+   "title": "Thể mệnh lệnh & thể cấm chỉ",
+   "japanese": "めいれいけい・きんしけい",
+   "intro": "Ra lệnh hoặc cấm một cách mạnh, thường do nam giới dùng với người dưới, khi cổ vũ thể thao, trên biển báo hay trong tình huống khẩn cấp.",
+   "rules": [
+    "Mệnh lệnh nhóm 1: đổi đuôi -u thành -e (いきます → いけ).",
+    "Mệnh lệnh nhóm 2: bỏ ます thêm ろ (たべます → たべろ).",
+    "Mệnh lệnh nhóm 3: します → しろ, きます → こい.",
+    "Cấm chỉ: V(từ điển) + な (いく → いくな)."
+   ],
+   "items": [
+    {
+     "lesson": 33,
+     "pattern": "V(mệnh lệnh)",
+     "meaning": "Hãy V! (ra lệnh mạnh)",
+     "examples": [
+      {
+       "japanese": "はやく ねろ。",
+       "vietnamese": "Mau đi ngủ đi!"
+      },
+      {
+       "japanese": "がんばれ！",
+       "vietnamese": "Cố lên!"
+      }
+     ]
+    },
+    {
+     "lesson": 33,
+     "pattern": "V(từ điển) な",
+     "meaning": "Không được V! (cấm mạnh)",
+     "examples": [
+      {
+       "japanese": "ここに くるまを とめるな。",
+       "vietnamese": "Không được đỗ xe ở đây!"
+      },
+      {
+       "japanese": "あきらめるな。",
+       "vietnamese": "Đừng bỏ cuộc!"
+      }
+     ]
+    },
+    {
+     "lesson": 33,
+     "pattern": "X は Y と よみます / と かいて あります",
+     "meaning": "X đọc là Y / có ghi là Y",
+     "examples": [
+      {
+       "japanese": "この かんじは なんと よみますか。",
+       "vietnamese": "Chữ Hán này đọc là gì?"
+      },
+      {
+       "japanese": "あそこに「とまれ」と かいて あります。",
+       "vietnamese": "Ở đằng kia có ghi là \"Dừng lại\"."
+      }
+     ]
+    },
+    {
+     "lesson": 33,
+     "pattern": "X は Y と いう いみです",
+     "meaning": "X có nghĩa là Y",
+     "examples": [
+      {
+       "japanese": "「きんえん」は たばこを すっては いけないと いう いみです。",
+       "vietnamese": "\"Kin'en\" nghĩa là không được hút thuốc."
+      },
+      {
+       "japanese": "この マークは どういう いみですか。",
+       "vietnamese": "Ký hiệu này có nghĩa là gì?"
+      }
+     ]
+    },
+    {
+     "lesson": 33,
+     "pattern": "「S」/ thể thông thường と いって いました",
+     "meaning": "Ai đó đã nói là… (truyền lại lời)",
+     "examples": [
+      {
+       "japanese": "たなかさんは「あした やすみます」と いって いました。",
+       "vietnamese": "Anh Tanaka đã nói là \"Mai tôi nghỉ\"."
+      },
+      {
+       "japanese": "ミラーさんは かいぎに おくれると いって いました。",
+       "vietnamese": "Anh Miller đã nói là sẽ đến họp muộn."
+      }
+     ]
+    },
+    {
+     "lesson": 33,
+     "pattern": "thể thông thường と つたえて いただけませんか",
+     "meaning": "Anh/chị có thể nhắn lại giúp là… không?",
+     "examples": [
+      {
+       "japanese": "あとで でんわすると つたえて いただけませんか。",
+       "vietnamese": "Anh có thể nhắn lại giúp là tôi sẽ gọi sau không?"
+      },
+      {
+       "japanese": "あしたの かいぎは 10じからだと つたえて いただけませんか。",
+       "vietnamese": "Chị có thể nhắn giúp là cuộc họp mai bắt đầu lúc 10 giờ không?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n4-dieu-kien",
+   "title": "Thể điều kiện ば",
+   "japanese": "じょうけんけい",
+   "intro": "Diễn tả điều kiện cần để một việc xảy ra: nếu… thì….",
+   "rules": [
+    "Động từ nhóm 1: đổi đuôi -u thành -eba (いきます → いけば).",
+    "Động từ nhóm 2: bỏ ます thêm れば (たべます → たべれば).",
+    "Nhóm 3: します → すれば, きます → くれば.",
+    "Tính từ い: bỏ い thêm ければ (やすい → やすければ; いい → よければ).",
+    "Tính từ な / danh từ: + なら (しずかなら, あめなら).",
+    "Phủ định: V ない → V なければ."
+   ],
+   "items": [
+    {
+     "lesson": 35,
+     "pattern": "V ば / Aい ければ / Aな・N なら、～",
+     "meaning": "Nếu… thì… (điều kiện)",
+     "note": "Vế sau thường không phải là ý chí của người nói nếu vế trước là động từ chỉ trạng thái hoặc chủ ngữ giống nhau.",
+     "examples": [
+      {
+       "japanese": "ボタンを おせば、まどが あきます。",
+       "vietnamese": "Nếu bấm nút thì cửa sổ sẽ mở."
+      },
+      {
+       "japanese": "てんきが よければ、こうえんで おべんとうを たべましょう。",
+       "vietnamese": "Nếu thời tiết đẹp thì cùng ăn cơm hộp ở công viên nhé."
+      }
+     ]
+    },
+    {
+     "lesson": 35,
+     "pattern": "N なら、～",
+     "meaning": "Nếu là N thì… (nhận chủ đề người kia vừa nêu để đưa lời khuyên)",
+     "examples": [
+      {
+       "japanese": "おんせんに いきたいんですが…… — おんせんなら、はくばが いいですよ。",
+       "vietnamese": "Tôi muốn đi suối nước nóng… — Nếu là suối nước nóng thì Hakuba hay đấy."
+      },
+      {
+       "japanese": "パソコンなら、あの みせが やすいです。",
+       "vietnamese": "Nếu là máy tính thì cửa hàng kia rẻ."
+      }
+     ]
+    },
+    {
+     "lesson": 35,
+     "pattern": "từ để hỏi + V ば いいですか",
+     "meaning": "Nên làm V thế nào / ở đâu / gì thì được?",
+     "examples": [
+      {
+       "japanese": "どこで きっぷを かえば いいですか。",
+       "vietnamese": "Nên mua vé ở đâu thì được?"
+      },
+      {
+       "japanese": "だれに きけば いいですか。",
+       "vietnamese": "Nên hỏi ai thì được?"
+      }
+     ]
+    },
+    {
+     "lesson": 35,
+     "pattern": "V ば V(từ điển) ほど / Aければ Aい ほど",
+     "meaning": "Càng… càng…",
+     "examples": [
+      {
+       "japanese": "えは みれば みるほど すきに なります。",
+       "vietnamese": "Bức tranh càng xem càng thích."
+      },
+      {
+       "japanese": "パソコンは かるければ かるいほど べんりです。",
+       "vietnamese": "Máy tính càng nhẹ càng tiện."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n4-bi-dong",
+   "title": "Thể bị động",
+   "japanese": "うけみけい",
+   "intro": "Câu bị động đặt người/vật chịu tác động làm chủ ngữ; người thực hiện hành động đi với に.",
+   "rules": [
+    "Nhóm 1: đổi đuôi -u thành -areru (かきます → かかれます, いいます → いわれます).",
+    "Nhóm 2: bỏ ます thêm られます (ほめます → ほめられます).",
+    "Nhóm 3: します → されます, きます → こられます."
+   ],
+   "items": [
+    {
+     "lesson": 37,
+     "pattern": "N1(người) は N2(người) に V(bị động)",
+     "meaning": "N1 bị / được N2 làm V",
+     "examples": [
+      {
+       "japanese": "わたしは せんせいに ほめられました。",
+       "vietnamese": "Tôi được thầy giáo khen."
+      },
+      {
+       "japanese": "わたしは ははに しかられました。",
+       "vietnamese": "Tôi bị mẹ mắng."
+      }
+     ]
+    },
+    {
+     "lesson": 37,
+     "pattern": "N1 は N2 に N3 を V(bị động)",
+     "meaning": "N1 bị N2 làm V vào N3 (đồ vật, bộ phận của mình)",
+     "note": "Thường mang nghĩa người nói bị làm phiền, chịu thiệt.",
+     "examples": [
+      {
+       "japanese": "わたしは おとうとに パソコンを こわされました。",
+       "vietnamese": "Tôi bị em trai làm hỏng máy tính."
+      },
+      {
+       "japanese": "でんしゃの なかで あしを ふまれました。",
+       "vietnamese": "Tôi bị giẫm vào chân trên tàu điện."
+      }
+     ]
+    },
+    {
+     "lesson": 37,
+     "pattern": "N(vật, sự kiện) が / は V(bị động)",
+     "meaning": "N được làm V (không cần nêu người làm)",
+     "examples": [
+      {
+       "japanese": "オリンピックは 4ねんに 1かい ひらかれます。",
+       "vietnamese": "Thế vận hội được tổ chức 4 năm một lần."
+      },
+      {
+       "japanese": "この おてらは 600ねんまえに たてられました。",
+       "vietnamese": "Ngôi chùa này được xây 600 năm trước."
+      }
+     ]
+    },
+    {
+     "lesson": 37,
+     "pattern": "N1 は N2 によって V(bị động)",
+     "meaning": "N1 được N2 (tạo ra, phát minh, viết…)",
+     "note": "Với động từ tạo ra như かきます, はつめいします, つくります, người làm đi với によって, không đi với に.",
+     "examples": [
+      {
+       "japanese": "「げんじものがたり」は むらさきしきぶに よって かかれました。",
+       "vietnamese": "\"Truyện Genji\" được viết bởi Murasaki Shikibu."
+      },
+      {
+       "japanese": "でんわは ベルに よって はつめいされました。",
+       "vietnamese": "Điện thoại được Bell phát minh."
+      }
+     ]
+    },
+    {
+     "lesson": 37,
+     "pattern": "N から / N で つくられます",
+     "meaning": "Được làm từ N (nguyên liệu)",
+     "note": "から khi nguyên liệu đã biến đổi, không còn thấy; で khi vẫn nhận ra nguyên liệu.",
+     "examples": [
+      {
+       "japanese": "ビールは むぎから つくられます。",
+       "vietnamese": "Bia được làm từ lúa mạch."
+      },
+      {
+       "japanese": "この いすは きで つくられて います。",
+       "vietnamese": "Cái ghế này được làm bằng gỗ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n4-sai-khien",
+   "title": "Thể sai khiến",
+   "japanese": "しえきけい",
+   "intro": "Diễn tả việc bắt ai làm, hoặc cho phép ai làm một việc. Thường dùng với người dưới (con cái, cấp dưới).",
+   "rules": [
+    "Nhóm 1: đổi đuôi -u thành -aseru (いきます → いかせます, いいます → いわせます).",
+    "Nhóm 2: bỏ ます thêm させます (たべます → たべさせます).",
+    "Nhóm 3: します → させます, きます → こさせます."
+   ],
+   "items": [
+    {
+     "lesson": 48,
+     "pattern": "N(người) を V(tự động từ, sai khiến)",
+     "meaning": "Bắt / cho N làm V (động từ không có tân ngữ)",
+     "examples": [
+      {
+       "japanese": "ぶちょうは ミラーさんを おおさかへ しゅっちょうさせます。",
+       "vietnamese": "Trưởng phòng cho anh Miller đi công tác Osaka."
+      },
+      {
+       "japanese": "わたしは むすめを ピアノきょうしつに かよわせて います。",
+       "vietnamese": "Tôi cho con gái đi học lớp piano."
+      }
+     ]
+    },
+    {
+     "lesson": 48,
+     "pattern": "N1(người) に N2 を V(tha động từ, sai khiến)",
+     "meaning": "Bắt / cho N1 làm V với N2",
+     "note": "Khi động từ đã có tân ngữ を thì người bị sai khiến đi với に.",
+     "examples": [
+      {
+       "japanese": "ははは わたしに やさいを たべさせました。",
+       "vietnamese": "Mẹ bắt tôi ăn rau."
+      },
+      {
+       "japanese": "せんせいは がくせいに さくぶんを かかせました。",
+       "vietnamese": "Thầy giáo bắt học sinh viết bài văn."
+      }
+     ]
+    },
+    {
+     "lesson": 48,
+     "pattern": "V(sai khiến) て いただけませんか",
+     "meaning": "Xin cho phép tôi làm V được không ạ?",
+     "examples": [
+      {
+       "japanese": "すみませんが、きょうは はやく かえらせて いただけませんか。",
+       "vietnamese": "Xin lỗi, hôm nay cho phép tôi về sớm được không ạ?"
+      },
+      {
+       "japanese": "この しゃしんを コピーさせて いただけませんか。",
+       "vietnamese": "Cho phép tôi sao chép bức ảnh này được không ạ?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n4-kinh-ngu",
+   "title": "Kính ngữ: tôn kính ngữ & khiêm nhường ngữ",
+   "japanese": "けいご",
+   "intro": "Tôn kính ngữ nâng hành động của người trên, khách hàng; khiêm nhường ngữ hạ hành động của mình (hoặc người nhà mình) để tỏ lòng kính trọng người nghe.",
+   "table": {
+    "head": [
+     "Thường",
+     "Tôn kính ngữ",
+     "Khiêm nhường ngữ"
+    ],
+    "rows": [
+     [
+      "いきます / きます",
+      "いらっしゃいます",
+      "まいります / うかがいます (đến thăm)"
+     ],
+     [
+      "います",
+      "いらっしゃいます",
+      "おります"
+     ],
+     [
+      "たべます / のみます",
+      "めしあがります",
+      "いただきます"
+     ],
+     [
+      "いいます",
+      "おっしゃいます",
+      "もうします"
+     ],
+     [
+      "みます",
+      "ごらんに なります",
+      "はいけんします"
+     ],
+     [
+      "します",
+      "なさいます",
+      "いたします"
+     ],
+     [
+      "しって います",
+      "ごぞんじです",
+      "ぞんじて おります"
+     ],
+     [
+      "あいます",
+      "—",
+      "おめに かかります"
+     ]
+    ]
+   },
+   "items": [
+    {
+     "lesson": 49,
+     "pattern": "V(bị động) (tôn kính)",
+     "meaning": "Tôn kính ngữ cùng dạng với bị động",
+     "examples": [
+      {
+       "japanese": "ぶちょうは もう かえられました。",
+       "vietnamese": "Trưởng phòng đã về rồi ạ."
+      },
+      {
+       "japanese": "せんせいは なんじに こられますか。",
+       "vietnamese": "Thầy sẽ đến lúc mấy giờ ạ?"
+      }
+     ]
+    },
+    {
+     "lesson": 49,
+     "pattern": "お V(bỏ ます) に なります",
+     "meaning": "Tôn kính ngữ (mức kính trọng cao hơn)",
+     "note": "Không dùng với động từ có một âm tiết trước ます (みます, ねます) hay động từ nhóm 3.",
+     "examples": [
+      {
+       "japanese": "しゃちょうは もう おかえりに なりました。",
+       "vietnamese": "Giám đốc đã về rồi ạ."
+      },
+      {
+       "japanese": "この ほんを およみに なりましたか。",
+       "vietnamese": "Ông đã đọc quyển sách này chưa ạ?"
+      }
+     ]
+    },
+    {
+     "lesson": 49,
+     "pattern": "Động từ tôn kính đặc biệt",
+     "meaning": "いらっしゃいます, めしあがります, おっしゃいます… (xem bảng)",
+     "examples": [
+      {
+       "japanese": "どちらに すんで いらっしゃいますか。",
+       "vietnamese": "Ông bà sống ở đâu ạ?"
+      },
+      {
+       "japanese": "なにを めしあがりますか。",
+       "vietnamese": "Anh dùng món gì ạ?"
+      }
+     ]
+    },
+    {
+     "lesson": 49,
+     "pattern": "お V(bỏ ます) ください",
+     "meaning": "Xin mời làm V (yêu cầu lịch sự, = Vてください)",
+     "examples": [
+      {
+       "japanese": "こちらで おまちください。",
+       "vietnamese": "Xin mời đợi ở đây ạ."
+      },
+      {
+       "japanese": "どうぞ おはいりください。",
+       "vietnamese": "Xin mời vào ạ."
+      }
+     ]
+    },
+    {
+     "lesson": 50,
+     "pattern": "お V(bỏ ます) します / ご N します",
+     "meaning": "Khiêm nhường ngữ: tôi làm V (cho người trên)",
+     "examples": [
+      {
+       "japanese": "にもつを おもちしましょうか。",
+       "vietnamese": "Để tôi mang hành lý giúp ông nhé?"
+      },
+      {
+       "japanese": "きょうの よていを ごせつめいします。",
+       "vietnamese": "Tôi xin giải thích lịch trình hôm nay."
+      }
+     ]
+    },
+    {
+     "lesson": 50,
+     "pattern": "Động từ khiêm nhường đặc biệt",
+     "meaning": "まいります, おります, もうします, いたします… (xem bảng)",
+     "examples": [
+      {
+       "japanese": "ミラーと もうします。アメリカから まいりました。",
+       "vietnamese": "Tôi tên là Miller. Tôi đến từ Mỹ."
+      },
+      {
+       "japanese": "あした 3じに うかがいます。",
+       "vietnamese": "Ngày mai 3 giờ tôi xin đến thăm."
+      }
+     ]
+    },
+    {
+     "lesson": 50,
+     "pattern": "ございます / で ございます",
+     "meaning": "Cách nói lịch sự của あります / です",
+     "examples": [
+      {
+       "japanese": "でんわは かいだんの よこに ございます。",
+       "vietnamese": "Điện thoại ở cạnh cầu thang ạ."
+      },
+      {
+       "japanese": "こちらは IMCで ございます。",
+       "vietnamese": "Đây là công ty IMC ạ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n4-mau-cau",
+   "title": "Mẫu câu N4 theo bài",
+   "japanese": "ぶんけい",
+   "intro": "Các mẫu câu của bài 26–50 không thuộc một thể chia riêng, xếp theo thứ tự bài.",
+   "items": [
+    {
+     "lesson": 26,
+     "pattern": "thể thông thường + んです",
+     "meaning": "Giải thích lý do, hỏi để biết rõ, nhấn mạnh hoàn cảnh",
+     "note": "Danh từ và tính từ な: な + んです (げんきなんです). Dùng nhiều trong hội thoại.",
+     "examples": [
+      {
+       "japanese": "どうして おくれたんですか。 — バスが こなかったんです。",
+       "vietnamese": "Sao anh đến muộn vậy? — Vì xe buýt không đến."
+      },
+      {
+       "japanese": "きれいな かさですね。どこで かったんですか。",
+       "vietnamese": "Cái ô đẹp nhỉ. Bạn mua ở đâu vậy?"
+      }
+     ]
+    },
+    {
+     "lesson": 26,
+     "pattern": "～んですが、V て いただけませんか",
+     "meaning": "Tôi… nên anh có thể làm V giúp được không ạ? (nhờ vả lịch sự)",
+     "examples": [
+      {
+       "japanese": "にほんごで てがみを かいたんですが、ちょっと みて いただけませんか。",
+       "vietnamese": "Tôi đã viết thư bằng tiếng Nhật, anh xem giúp được không ạ?"
+      },
+      {
+       "japanese": "みちが わからないんですが、おしえて いただけませんか。",
+       "vietnamese": "Tôi không biết đường, chị chỉ giúp được không ạ?"
+      }
+     ]
+    },
+    {
+     "lesson": 26,
+     "pattern": "～んですが、từ để hỏi + V たら いいですか",
+     "meaning": "Tôi… thì nên làm V thế nào / ở đâu?",
+     "examples": [
+      {
+       "japanese": "ごみを すてたいんですが、どこに だしたら いいですか。",
+       "vietnamese": "Tôi muốn bỏ rác thì nên để ở đâu?"
+      },
+      {
+       "japanese": "にほんごが じょうずに なりたいんですが、どう したら いいですか。",
+       "vietnamese": "Tôi muốn giỏi tiếng Nhật thì nên làm thế nào?"
+      }
+     ]
+    },
+    {
+     "lesson": 27,
+     "pattern": "しか V ない",
+     "meaning": "Chỉ… (mang ý ít, không đủ)",
+     "note": "しか luôn đi với động từ phủ định; khác だけ (trung tính).",
+     "examples": [
+      {
+       "japanese": "ローマじしか かけません。",
+       "vietnamese": "Tôi chỉ viết được chữ La-tinh."
+      },
+      {
+       "japanese": "さいふに 500えんしか ありません。",
+       "vietnamese": "Trong ví chỉ có 500 yên."
+      }
+     ]
+    },
+    {
+     "lesson": 27,
+     "pattern": "N は (đối chiếu) / N では・には・へは",
+     "meaning": "Còn N thì… (so sánh, đối chiếu)",
+     "note": "は đứng sau trợ từ で, に, へ, から… để đối chiếu; thay hẳn cho が và を.",
+     "examples": [
+      {
+       "japanese": "ひらがなは かけますが、かんじは かけません。",
+       "vietnamese": "Hiragana thì viết được nhưng chữ Hán thì không."
+      },
+      {
+       "japanese": "ここでは しゃしんを とらないで ください。",
+       "vietnamese": "Ở đây thì xin đừng chụp ảnh."
+      }
+     ]
+    },
+    {
+     "lesson": 28,
+     "pattern": "V1(bỏ ます) ながら V2",
+     "meaning": "Vừa V1 vừa V2 (hành động chính là V2)",
+     "examples": [
+      {
+       "japanese": "おんがくを ききながら しょくじします。",
+       "vietnamese": "Tôi vừa nghe nhạc vừa ăn."
+      },
+      {
+       "japanese": "はたらきながら だいがくで べんきょうして います。",
+       "vietnamese": "Tôi vừa đi làm vừa học đại học."
+      }
+     ]
+    },
+    {
+     "lesson": 28,
+     "pattern": "V て います (thói quen)",
+     "meaning": "Thường xuyên làm V (thói quen lặp lại)",
+     "examples": [
+      {
+       "japanese": "まいあさ ジョギングを して います。",
+       "vietnamese": "Sáng nào tôi cũng chạy bộ."
+      },
+      {
+       "japanese": "こどもの とき、まいばん 8じに ねて いました。",
+       "vietnamese": "Hồi nhỏ tối nào tôi cũng ngủ lúc 8 giờ."
+      }
+     ]
+    },
+    {
+     "lesson": 28,
+     "pattern": "thể thông thường し、thể thông thường し、～",
+     "meaning": "Vừa… vừa… / lại còn… (liệt kê lý do, đặc điểm)",
+     "examples": [
+      {
+       "japanese": "この みせは やすいし、おいしいし、よく きます。",
+       "vietnamese": "Quán này vừa rẻ vừa ngon nên tôi hay đến."
+      },
+      {
+       "japanese": "あめも ふって いるし、もう かえりましょう。",
+       "vietnamese": "Trời lại còn mưa nữa, mình về thôi."
+      }
+     ]
+    },
+    {
+     "lesson": 28,
+     "pattern": "それで、～",
+     "meaning": "Vì thế… (nối câu chỉ kết quả)",
+     "examples": [
+      {
+       "japanese": "この レストランは りょうりが おいしいし、ねだんも やすいです。 — それで ひとが おおいんですね。",
+       "vietnamese": "Nhà hàng này món ngon, giá lại rẻ. — Vì thế mà đông người nhỉ."
+      },
+      {
+       "japanese": "きのう ねつが ありました。それで、がっこうを やすみました。",
+       "vietnamese": "Hôm qua tôi bị sốt. Vì thế tôi nghỉ học."
+      }
+     ]
+    },
+    {
+     "lesson": 29,
+     "pattern": "N が V(tự động từ) て います",
+     "meaning": "Trạng thái kết quả: N đang ở tình trạng V",
+     "examples": [
+      {
+       "japanese": "まどが あいて います。",
+       "vietnamese": "Cửa sổ đang mở."
+      },
+      {
+       "japanese": "この いすは こわれて います。",
+       "vietnamese": "Cái ghế này bị hỏng."
+      }
+     ]
+    },
+    {
+     "lesson": 29,
+     "pattern": "V て しまいました / V て しまいます",
+     "meaning": "Đã làm xong V / lỡ làm V (tiếc nuối)",
+     "examples": [
+      {
+       "japanese": "しゅくだいは もう やって しまいました。",
+       "vietnamese": "Bài tập thì tôi làm xong hết rồi."
+      },
+      {
+       "japanese": "でんしゃに かさを わすれて しまいました。",
+       "vietnamese": "Tôi lỡ để quên ô trên tàu điện."
+      }
+     ]
+    },
+    {
+     "lesson": 29,
+     "pattern": "N(nơi) に V(tự động từ) / ありました",
+     "meaning": "Đã tìm thấy rồi (あります dùng khi phát hiện ra)",
+     "examples": [
+      {
+       "japanese": "［かぎが］ありましたよ。",
+       "vietnamese": "Thấy [chìa khóa] rồi này."
+      },
+      {
+       "japanese": "さいふは つくえの したに ありました。",
+       "vietnamese": "Cái ví (tìm thấy) ở dưới bàn."
+      }
+     ]
+    },
+    {
+     "lesson": 30,
+     "pattern": "N が V(tha động từ) て あります",
+     "meaning": "N đã được ai đó làm V (kết quả của hành động có chủ đích)",
+     "note": "Khác ～が V(tự động từ) て います chỉ tả trạng thái; ～て あります cho thấy có người cố ý làm.",
+     "examples": [
+      {
+       "japanese": "つくえの うえに メモが おいて あります。",
+       "vietnamese": "Trên bàn có để sẵn mẩu ghi chú."
+      },
+      {
+       "japanese": "カレンダーに こんしゅうの よていが かいて あります。",
+       "vietnamese": "Trên lịch có ghi lịch trình tuần này."
+      }
+     ]
+    },
+    {
+     "lesson": 30,
+     "pattern": "V て おきます",
+     "meaning": "Làm V sẵn / trước (chuẩn bị); để nguyên trạng thái",
+     "examples": [
+      {
+       "japanese": "りょこうの まえに きっぷを かって おきます。",
+       "vietnamese": "Trước chuyến đi tôi mua sẵn vé."
+      },
+      {
+       "japanese": "はさみを つかったら、もとの ところに もどして おいて ください。",
+       "vietnamese": "Dùng kéo xong thì hãy để lại chỗ cũ."
+      }
+     ]
+    },
+    {
+     "lesson": 30,
+     "pattern": "まだ V て います",
+     "meaning": "Vẫn đang V",
+     "examples": [
+      {
+       "japanese": "まだ あめが ふって います。",
+       "vietnamese": "Trời vẫn đang mưa."
+      },
+      {
+       "japanese": "どうぐを かたづけましょうか。 — まだ つかって いますから、そのままに して おいて ください。",
+       "vietnamese": "Tôi dọn dụng cụ nhé? — Tôi vẫn đang dùng nên cứ để nguyên đó."
+      }
+     ]
+    },
+    {
+     "lesson": 32,
+     "pattern": "V た / V ない ほうが いいです",
+     "meaning": "Nên / không nên làm V (lời khuyên)",
+     "examples": [
+      {
+       "japanese": "まいにち うんどうした ほうが いいです。",
+       "vietnamese": "Nên vận động mỗi ngày."
+      },
+      {
+       "japanese": "ねつが ある ときは、おふろに はいらない ほうが いいです。",
+       "vietnamese": "Khi bị sốt thì không nên tắm bồn."
+      }
+     ]
+    },
+    {
+     "lesson": 32,
+     "pattern": "thể thông thường でしょう (phỏng đoán)",
+     "meaning": "Có lẽ… / chắc là… (dự đoán)",
+     "note": "Danh từ và tính từ な bỏ だ trước でしょう.",
+     "examples": [
+      {
+       "japanese": "あしたは あめが ふるでしょう。",
+       "vietnamese": "Ngày mai có lẽ trời sẽ mưa."
+      },
+      {
+       "japanese": "タワポンさんは ごうかくするでしょうか。",
+       "vietnamese": "Liệu anh Thawaphon có đỗ không nhỉ?"
+      }
+     ]
+    },
+    {
+     "lesson": 32,
+     "pattern": "thể thông thường かも しれません",
+     "meaning": "Không chừng… / có thể… (khả năng thấp hơn でしょう)",
+     "examples": [
+      {
+       "japanese": "やくそくの じかんに まに あわないかも しれません。",
+       "vietnamese": "Không chừng tôi sẽ không kịp giờ hẹn."
+      },
+      {
+       "japanese": "あの ひとは がくせいかも しれません。",
+       "vietnamese": "Người kia có thể là sinh viên."
+      }
+     ]
+    },
+    {
+     "lesson": 32,
+     "pattern": "きっと / たぶん / もしかしたら",
+     "meaning": "Chắc chắn / có lẽ / không chừng (mức độ chắc chắn giảm dần)",
+     "examples": [
+      {
+       "japanese": "ミラーさんは きっと きます。",
+       "vietnamese": "Anh Miller chắc chắn sẽ đến."
+      },
+      {
+       "japanese": "もしかしたら、あしたは ゆきが ふるかも しれません。",
+       "vietnamese": "Không chừng mai tuyết sẽ rơi."
+      }
+     ]
+    },
+    {
+     "lesson": 34,
+     "pattern": "V1 た / N の とおりに、V2",
+     "meaning": "Làm V2 đúng như V1 / đúng như N",
+     "examples": [
+      {
+       "japanese": "わたしが やった とおりに、やって ください。",
+       "vietnamese": "Hãy làm đúng như tôi đã làm."
+      },
+      {
+       "japanese": "せつめいしょの とおりに、くみたてました。",
+       "vietnamese": "Tôi đã lắp đúng như sách hướng dẫn."
+      }
+     ]
+    },
+    {
+     "lesson": 34,
+     "pattern": "V1 た / N の あとで、V2",
+     "meaning": "Sau khi V1 / sau N thì V2",
+     "note": "Khác ～てから ở chỗ nhấn mạnh thứ tự thời gian, không nhấn mạnh việc V1 là điều kiện.",
+     "examples": [
+      {
+       "japanese": "しごとが おわった あとで、のみに いきましょう。",
+       "vietnamese": "Sau khi xong việc, cùng đi uống nhé."
+      },
+      {
+       "japanese": "しょくじの あとで、くすりを のみます。",
+       "vietnamese": "Sau bữa ăn tôi uống thuốc."
+      }
+     ]
+    },
+    {
+     "lesson": 34,
+     "pattern": "V1 て / V1 ないで V2",
+     "meaning": "Làm V2 trong trạng thái có / không có V1",
+     "examples": [
+      {
+       "japanese": "しょうゆを つけて たべます。",
+       "vietnamese": "Chấm xì dầu rồi ăn."
+      },
+      {
+       "japanese": "かさを もたないで でかけました。",
+       "vietnamese": "Tôi ra ngoài mà không mang ô."
+      }
+     ]
+    },
+    {
+     "lesson": 34,
+     "pattern": "V1 ないで、V2",
+     "meaning": "Không làm V1 mà làm V2 (thay vì)",
+     "examples": [
+      {
+       "japanese": "にちようびは どこも いかないで、うちで ゆっくり します。",
+       "vietnamese": "Chủ nhật tôi không đi đâu mà ở nhà nghỉ ngơi."
+      },
+      {
+       "japanese": "エレベーターに のらないで、かいだんを つかいます。",
+       "vietnamese": "Tôi không đi thang máy mà dùng cầu thang bộ."
+      }
+     ]
+    },
+    {
+     "lesson": 36,
+     "pattern": "V1(từ điển / ない) ように、V2",
+     "meaning": "Làm V2 để V1 / để không V1 (mục đích)",
+     "note": "V1 thường là động từ không chủ ý: thể khả năng, わかります, みえます, なります… hoặc thể ない.",
+     "examples": [
+      {
+       "japanese": "はやく およげるように、まいにち れんしゅうして います。",
+       "vietnamese": "Tôi luyện tập hằng ngày để sớm bơi được."
+      },
+      {
+       "japanese": "わすれないように、メモして ください。",
+       "vietnamese": "Hãy ghi lại để không quên."
+      }
+     ]
+    },
+    {
+     "lesson": 36,
+     "pattern": "V(từ điển) ように なります",
+     "meaning": "Đã có thể / đã bắt đầu làm được V (thay đổi dần)",
+     "examples": [
+      {
+       "japanese": "にほんごが はなせるように なりました。",
+       "vietnamese": "Tôi đã nói được tiếng Nhật."
+      },
+      {
+       "japanese": "ことしから じてんしゃで かいしゃへ かようように なりました。",
+       "vietnamese": "Từ năm nay tôi bắt đầu đi làm bằng xe đạp."
+      }
+     ]
+    },
+    {
+     "lesson": 36,
+     "pattern": "V(từ điển / ない) ように します",
+     "meaning": "Cố gắng làm / cố gắng không làm V (thói quen)",
+     "note": "V ように して ください: hãy cố gắng làm V (lời nhờ nhẹ nhàng).",
+     "examples": [
+      {
+       "japanese": "まいにち やさいを たべるように して います。",
+       "vietnamese": "Tôi cố gắng ăn rau mỗi ngày."
+      },
+      {
+       "japanese": "じかんに おくれないように して ください。",
+       "vietnamese": "Hãy cố gắng đừng đến muộn."
+      }
+     ]
+    },
+    {
+     "lesson": 38,
+     "pattern": "V(từ điển) のは Aです",
+     "meaning": "Việc làm V thì (tính từ)",
+     "examples": [
+      {
+       "japanese": "テニスは おもしろいです。テニスを するのは おもしろいです。",
+       "vietnamese": "Quần vợt thú vị. Việc chơi quần vợt thì thú vị."
+      },
+      {
+       "japanese": "ひとりで よるの みちを あるくのは あぶないです。",
+       "vietnamese": "Đi bộ một mình trên đường ban đêm thì nguy hiểm."
+      }
+     ]
+    },
+    {
+     "lesson": 38,
+     "pattern": "V(từ điển) のが Aです (すき / じょうず / はやい…)",
+     "meaning": "Thích / giỏi / nhanh… việc làm V",
+     "examples": [
+      {
+       "japanese": "わたしは はなや きを そだてるのが すきです。",
+       "vietnamese": "Tôi thích trồng hoa và cây."
+      },
+      {
+       "japanese": "とうきょうの ひとは あるくのが はやいです。",
+       "vietnamese": "Người Tokyo đi bộ nhanh."
+      }
+     ]
+    },
+    {
+     "lesson": 38,
+     "pattern": "V(từ điển) のを わすれました",
+     "meaning": "Quên làm V",
+     "examples": [
+      {
+       "japanese": "かぎを かけるのを わすれました。",
+       "vietnamese": "Tôi quên khóa cửa."
+      },
+      {
+       "japanese": "ははに でんわするのを わすれて いました。",
+       "vietnamese": "Tôi đã quên gọi điện cho mẹ."
+      }
+     ]
+    },
+    {
+     "lesson": 38,
+     "pattern": "V(thể thông thường) のを しって いますか",
+     "meaning": "Bạn có biết là… không?",
+     "examples": [
+      {
+       "japanese": "すずきさんが らいげつ けっこんするのを しって いますか。",
+       "vietnamese": "Bạn có biết anh Suzuki tháng sau kết hôn không?"
+      },
+      {
+       "japanese": "いいえ、しりませんでした。",
+       "vietnamese": "Không, tôi không biết."
+      }
+     ]
+    },
+    {
+     "lesson": 38,
+     "pattern": "V(thể thông thường) のは N です",
+     "meaning": "Cái / việc / lúc mà… là N (nhấn mạnh thông tin)",
+     "examples": [
+      {
+       "japanese": "わたしが うまれたのは きたの ちいさな まちです。",
+       "vietnamese": "Nơi tôi sinh ra là một thị trấn nhỏ ở phía bắc."
+      },
+      {
+       "japanese": "いちばん たいせつなのは けんこうです。",
+       "vietnamese": "Điều quan trọng nhất là sức khỏe."
+      }
+     ]
+    },
+    {
+     "lesson": 39,
+     "pattern": "V て / V なくて / Aい くて / Aな で、～ (nguyên nhân)",
+     "meaning": "Vì… nên… (cảm xúc, khả năng, trạng thái)",
+     "note": "Vế sau là cảm xúc (びっくりしました, あんしんしました), trạng thái hoặc khả năng, không phải ý chí hay mệnh lệnh.",
+     "examples": [
+      {
+       "japanese": "ニュースを きいて、びっくりしました。",
+       "vietnamese": "Nghe tin tức tôi giật mình."
+      },
+      {
+       "japanese": "ことばが わからなくて、こまりました。",
+       "vietnamese": "Không hiểu tiếng nên tôi gặp khó khăn."
+      }
+     ]
+    },
+    {
+     "lesson": 39,
+     "pattern": "N で (nguyên nhân)",
+     "meaning": "Vì N (thiên tai, sự kiện, bệnh…)",
+     "examples": [
+      {
+       "japanese": "じしんで ビルが たおれました。",
+       "vietnamese": "Tòa nhà bị đổ vì động đất."
+      },
+      {
+       "japanese": "びょうきで かいしゃを やすみました。",
+       "vietnamese": "Tôi nghỉ làm vì bị ốm."
+      }
+     ]
+    },
+    {
+     "lesson": 39,
+     "pattern": "thể thông thường ので、～",
+     "meaning": "Vì… nên… (lý do khách quan, nhẹ nhàng hơn から)",
+     "note": "Danh từ và tính từ な: な + ので (あめなので).",
+     "examples": [
+      {
+       "japanese": "にほんごが わからないので、えいごで はなして いただけませんか。",
+       "vietnamese": "Vì tôi không hiểu tiếng Nhật, anh nói bằng tiếng Anh được không ạ?"
+      },
+      {
+       "japanese": "ようじが あるので、おさきに しつれいします。",
+       "vietnamese": "Vì có việc bận nên tôi xin phép về trước."
+      }
+     ]
+    },
+    {
+     "lesson": 40,
+     "pattern": "từ để hỏi + thể thông thường か、～",
+     "meaning": "Câu hỏi có từ để hỏi lồng trong câu",
+     "examples": [
+      {
+       "japanese": "かいぎは なんじに おわるか、わかりません。",
+       "vietnamese": "Tôi không biết cuộc họp kết thúc lúc mấy giờ."
+      },
+      {
+       "japanese": "どこで じしょを かったか、わすれました。",
+       "vietnamese": "Tôi quên đã mua từ điển ở đâu."
+      }
+     ]
+    },
+    {
+     "lesson": 40,
+     "pattern": "thể thông thường かどうか、～",
+     "meaning": "Có… hay không",
+     "examples": [
+      {
+       "japanese": "まちがいが ないかどうか、しらべて ください。",
+       "vietnamese": "Hãy kiểm tra xem có lỗi hay không."
+      },
+      {
+       "japanese": "かれが くるかどうか、わかりません。",
+       "vietnamese": "Tôi không biết anh ấy có đến hay không."
+      }
+     ]
+    },
+    {
+     "lesson": 40,
+     "pattern": "V て みます",
+     "meaning": "Làm thử V",
+     "examples": [
+      {
+       "japanese": "この ズボンを はいて みても いいですか。",
+       "vietnamese": "Tôi mặc thử cái quần này được không?"
+      },
+      {
+       "japanese": "にほんの りょうりを つくって みました。",
+       "vietnamese": "Tôi đã nấu thử món Nhật."
+      }
+     ]
+    },
+    {
+     "lesson": 40,
+     "pattern": "Aい → Aさ",
+     "meaning": "Danh từ hóa tính từ い (độ…)",
+     "examples": [
+      {
+       "japanese": "やまの たかさは どのくらいですか。",
+       "vietnamese": "Độ cao của ngọn núi là bao nhiêu?"
+      },
+      {
+       "japanese": "はしの ながさは 200メートルです。",
+       "vietnamese": "Chiều dài cây cầu là 200 mét."
+      }
+     ]
+    },
+    {
+     "lesson": 41,
+     "pattern": "いただきます / くださいます / やります",
+     "meaning": "Nhận (từ người trên) / (người trên) cho tôi / cho (người dưới, động vật, cây)",
+     "examples": [
+      {
+       "japanese": "わたしは しゃちょうに おみやげを いただきました。",
+       "vietnamese": "Tôi được giám đốc cho quà."
+      },
+      {
+       "japanese": "せんせいが わたしに ほんを くださいました。",
+       "vietnamese": "Thầy giáo đã cho tôi quyển sách."
+      }
+     ]
+    },
+    {
+     "lesson": 41,
+     "pattern": "V て いただきます / くださいます / やります",
+     "meaning": "Được người trên làm V cho / người trên làm V cho tôi / làm V cho người dưới",
+     "examples": [
+      {
+       "japanese": "わたしは かちょうに てがみの まちがいを なおして いただきました。",
+       "vietnamese": "Tôi được trưởng nhóm sửa giúp lỗi trong thư."
+      },
+      {
+       "japanese": "わたしは むすこに ほんを よんで やりました。",
+       "vietnamese": "Tôi đọc sách cho con trai."
+      }
+     ]
+    },
+    {
+     "lesson": 41,
+     "pattern": "V て くださいませんか",
+     "meaning": "Anh/chị có thể làm V giúp tôi không ạ? (lịch sự hơn Vてください)",
+     "examples": [
+      {
+       "japanese": "ちょっと ペンを かして くださいませんか。",
+       "vietnamese": "Anh cho tôi mượn cây bút một chút được không ạ?"
+      },
+      {
+       "japanese": "もう すこし ゆっくり はなして くださいませんか。",
+       "vietnamese": "Chị có thể nói chậm hơn một chút được không ạ?"
+      }
+     ]
+    },
+    {
+     "lesson": 41,
+     "pattern": "N に V (làm quà, dịp)",
+     "meaning": "Làm V nhân dịp / làm quà N",
+     "examples": [
+      {
+       "japanese": "けっこんの おいわいに とけいを あげました。",
+       "vietnamese": "Tôi tặng đồng hồ làm quà mừng cưới."
+      },
+      {
+       "japanese": "たんじょうびの プレゼントに かばんを もらいました。",
+       "vietnamese": "Tôi được tặng cái cặp làm quà sinh nhật."
+      }
+     ]
+    },
+    {
+     "lesson": 42,
+     "pattern": "V(từ điển) / N の ために、～",
+     "meaning": "Để làm V / vì N (mục đích có chủ ý)",
+     "note": "Khác ～ように: ～ために đi với động từ có chủ ý và cùng chủ ngữ với vế sau.",
+     "examples": [
+      {
+       "japanese": "じぶんの みせを もつために、ちょきんして います。",
+       "vietnamese": "Tôi đang tiết kiệm để có cửa hàng riêng."
+      },
+      {
+       "japanese": "けんこうの ために、まいあさ はしって います。",
+       "vietnamese": "Vì sức khỏe, sáng nào tôi cũng chạy."
+      }
+     ]
+    },
+    {
+     "lesson": 42,
+     "pattern": "V(từ điển) のに / N に つかいます・かかります・べんりです",
+     "meaning": "Dùng cho / tốn (thời gian, tiền) cho / tiện cho việc V",
+     "examples": [
+      {
+       "japanese": "この はさみは はなを きるのに つかいます。",
+       "vietnamese": "Cái kéo này dùng để cắt hoa."
+      },
+      {
+       "japanese": "うちを たてるのに 4000まんえん かかりました。",
+       "vietnamese": "Xây nhà tốn 40 triệu yên."
+      }
+     ]
+    },
+    {
+     "lesson": 42,
+     "pattern": "số lượng + は / も",
+     "meaning": "Ít nhất (は) / tới những (も)",
+     "examples": [
+      {
+       "japanese": "ここから えきまで 30ぷんは かかります。",
+       "vietnamese": "Từ đây đến ga mất ít nhất 30 phút."
+      },
+      {
+       "japanese": "わたしは ビールを 5ほんも のみました。",
+       "vietnamese": "Tôi đã uống tới 5 chai bia."
+      }
+     ]
+    },
+    {
+     "lesson": 43,
+     "pattern": "V(bỏ ます) そうです",
+     "meaning": "Có vẻ sắp V (dự đoán từ những gì thấy)",
+     "examples": [
+      {
+       "japanese": "いまにも あめが ふりそうです。",
+       "vietnamese": "Trông như trời sắp mưa đến nơi."
+      },
+      {
+       "japanese": "シャツの ボタンが とれそうです。",
+       "vietnamese": "Cúc áo sơ mi có vẻ sắp tuột."
+      }
+     ]
+    },
+    {
+     "lesson": 43,
+     "pattern": "Aい(bỏ い) / Aな そうです",
+     "meaning": "Trông có vẻ (tính từ) (đánh giá qua vẻ ngoài)",
+     "note": "いい → よさそう, ない → なさそう. Không dùng với tính từ nhìn thấy ngay như きれい, あかい.",
+     "examples": [
+      {
+       "japanese": "この ケーキは おいしそうです。",
+       "vietnamese": "Cái bánh này trông có vẻ ngon."
+      },
+      {
+       "japanese": "ミラーさんは うれしそうです。",
+       "vietnamese": "Anh Miller trông có vẻ vui."
+      }
+     ]
+    },
+    {
+     "lesson": 43,
+     "pattern": "V て きます",
+     "meaning": "Đi làm V rồi quay lại",
+     "examples": [
+      {
+       "japanese": "ちょっと たばこを かって きます。",
+       "vietnamese": "Tôi đi mua thuốc lá một chút rồi về."
+      },
+      {
+       "japanese": "ゆうびんきょくへ いって きます。",
+       "vietnamese": "Tôi ra bưu điện rồi về."
+      }
+     ]
+    },
+    {
+     "lesson": 44,
+     "pattern": "V(bỏ ます) / Aい(bỏ い) / Aな すぎます",
+     "meaning": "Quá… (vượt mức)",
+     "examples": [
+      {
+       "japanese": "ゆうべ おさけを のみすぎました。",
+       "vietnamese": "Tối qua tôi uống rượu quá nhiều."
+      },
+      {
+       "japanese": "この セーターは おおきすぎます。",
+       "vietnamese": "Cái áo len này to quá."
+      }
+     ]
+    },
+    {
+     "lesson": 44,
+     "pattern": "V(bỏ ます) やすいです / にくいです",
+     "meaning": "Dễ / khó làm V",
+     "examples": [
+      {
+       "japanese": "この パソコンは つかいやすいです。",
+       "vietnamese": "Cái máy tính này dễ dùng."
+      },
+      {
+       "japanese": "この くすりは のみにくいです。",
+       "vietnamese": "Thuốc này khó uống."
+      }
+     ]
+    },
+    {
+     "lesson": 44,
+     "pattern": "Aい → Aく します / Aな・N → に します",
+     "meaning": "Làm cho (cái gì) trở nên…",
+     "note": "So sánh: ～く なります (tự trở nên) và ～く します (chủ ý làm cho).",
+     "examples": [
+      {
+       "japanese": "おとを おおきく して ください。",
+       "vietnamese": "Hãy vặn to tiếng lên."
+      },
+      {
+       "japanese": "へやを きれいに しました。",
+       "vietnamese": "Tôi đã dọn phòng sạch sẽ."
+      }
+     ]
+    },
+    {
+     "lesson": 44,
+     "pattern": "N に します",
+     "meaning": "Chọn / quyết định N",
+     "examples": [
+      {
+       "japanese": "へやは シングルに しますか。 — いいえ、ツインに します。",
+       "vietnamese": "Anh chọn phòng đơn à? — Không, tôi chọn phòng đôi."
+      },
+      {
+       "japanese": "のみものは なにに しますか。",
+       "vietnamese": "Đồ uống thì anh chọn gì?"
+      }
+     ]
+    },
+    {
+     "lesson": 45,
+     "pattern": "V(từ điển / ない / た) / Aい / Aな な / N の ばあいは、～",
+     "meaning": "Trường hợp… thì…",
+     "examples": [
+      {
+       "japanese": "かいぎに まに あわない ばあいは、れんらくして ください。",
+       "vietnamese": "Trường hợp không kịp họp thì hãy liên lạc."
+      },
+      {
+       "japanese": "かじの ばあいは、エレベーターを つかわないで ください。",
+       "vietnamese": "Trường hợp hỏa hoạn thì xin đừng dùng thang máy."
+      }
+     ]
+    },
+    {
+     "lesson": 45,
+     "pattern": "thể thông thường のに、～",
+     "meaning": "Vậy mà… / thế mà… (kết quả trái mong đợi, bất mãn)",
+     "note": "Danh từ và tính từ な: な + のに.",
+     "examples": [
+      {
+       "japanese": "やくそくを したのに、かのじょは きませんでした。",
+       "vietnamese": "Đã hẹn rồi vậy mà cô ấy không đến."
+      },
+      {
+       "japanese": "きょうは にちようびなのに、はたらかなければ なりません。",
+       "vietnamese": "Hôm nay là chủ nhật vậy mà phải đi làm."
+      }
+     ]
+    },
+    {
+     "lesson": 46,
+     "pattern": "V(từ điển) / V て いる / V た ところです",
+     "meaning": "Sắp / đang / vừa mới làm V (thời điểm của hành động)",
+     "examples": [
+      {
+       "japanese": "これから しょくじする ところです。",
+       "vietnamese": "Bây giờ tôi sắp ăn."
+      },
+      {
+       "japanese": "いま ちょうど ついた ところです。",
+       "vietnamese": "Tôi vừa mới đến đúng lúc này."
+      }
+     ]
+    },
+    {
+     "lesson": 46,
+     "pattern": "V た ばかりです",
+     "meaning": "Vừa mới V (theo cảm nhận của người nói, có thể đã lâu)",
+     "examples": [
+      {
+       "japanese": "さっき ひるごはんを たべた ばかりです。",
+       "vietnamese": "Tôi vừa mới ăn trưa lúc nãy."
+      },
+      {
+       "japanese": "この パソコンは せんしゅう かった ばかりなのに、もう こわれました。",
+       "vietnamese": "Máy tính này mới mua tuần trước vậy mà đã hỏng."
+      }
+     ]
+    },
+    {
+     "lesson": 46,
+     "pattern": "thể thông thường はずです",
+     "meaning": "Chắc chắn là… (suy luận có căn cứ)",
+     "note": "Danh từ: N の はずです; tính từ な: な はずです.",
+     "examples": [
+      {
+       "japanese": "ミラーさんは きょう くる はずです。きのう でんわが ありましたから。",
+       "vietnamese": "Chắc chắn hôm nay anh Miller sẽ đến. Vì hôm qua anh ấy đã gọi điện."
+      },
+      {
+       "japanese": "かれは にほんに 10ねん すんで いたから、にほんごが じょうずな はずです。",
+       "vietnamese": "Anh ấy đã sống ở Nhật 10 năm nên chắc chắn giỏi tiếng Nhật."
+      }
+     ]
+    },
+    {
+     "lesson": 47,
+     "pattern": "thể thông thường そうです (truyền đạt)",
+     "meaning": "Nghe nói là… (thông tin nghe từ nguồn khác)",
+     "note": "Khác Vます そうです (có vẻ sắp). Nguồn tin đi với によると.",
+     "examples": [
+      {
+       "japanese": "てんきよほうに よると、あしたは さむく なるそうです。",
+       "vietnamese": "Theo dự báo thời tiết thì nghe nói mai trời sẽ lạnh."
+      },
+      {
+       "japanese": "クララさんは こどもの とき、パリに すんで いたそうです。",
+       "vietnamese": "Nghe nói hồi nhỏ chị Klara sống ở Paris."
+      }
+     ]
+    },
+    {
+     "lesson": 47,
+     "pattern": "thể thông thường ようです",
+     "meaning": "Hình như… (phán đoán từ tình huống)",
+     "note": "Danh từ: N の ようです; tính từ な: な ようです.",
+     "examples": [
+      {
+       "japanese": "ひとが おおぜい あつまって いますね。 — じこの ようですね。",
+       "vietnamese": "Người tụ tập đông nhỉ. — Hình như có tai nạn."
+      },
+      {
+       "japanese": "でんきが きえて います。だれも いない ようです。",
+       "vietnamese": "Đèn tắt rồi. Hình như không có ai."
+      }
+     ]
+    },
+    {
+     "lesson": 47,
+     "pattern": "こえ / おと / におい / あじ が します",
+     "meaning": "Nghe thấy tiếng / ngửi thấy mùi / có vị",
+     "examples": [
+      {
+       "japanese": "にぎやかな こえが しますね。",
+       "vietnamese": "Nghe có tiếng ồn ào nhỉ."
+      },
+      {
+       "japanese": "この スープは へんな あじが します。",
+       "vietnamese": "Món súp này có vị lạ."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

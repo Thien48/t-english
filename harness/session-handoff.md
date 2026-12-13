@@ -1,5 +1,8 @@
 # Session handoff
 
+## 2026-12-13 (latest, JPN-012 completed)
+- JPN-012 completed after the user's V2 (93 N4 patterns for Minna lessons 26-50 in minna-grammar-n4.json; review file harness/content-audit/jpn-012-n4-grammar-review.md). IPA-003 work is uncommitted in the tree and blocked.
+
 ## 2026-12-13 (latest, JPN-011 completed)
 - JPN-011 completed after the user's V2 (7 N5 gap patterns from Minna lessons 2, 3, 9, 15, 17, 22, 25 approved). IPA-003 work is uncommitted in the tree and paused by the user.
 

@@ -2,6 +2,8 @@ import vocabularyData from './data/minna-vocabulary.json';
 import grammarData from './data/minna-grammar.json';
 // JPN-008: nouns and the remaining lesson patterns, written for T-English in Minna lesson order (reviewed by the user, JPN-008-V2).
 import supplementData from './data/minna-supplement.json';
+// JPN-012: N4 grammar in Minna II lesson order (26–50), written for T-English (reviewed by the user, JPN-012-V2).
+import grammarN4Data from './data/minna-grammar-n4.json';
 import { kanjiSheets } from './kanji-sheets';
 
 // Lesson content supplied by the user (Minna no Nihongo lesson order 1–25). Vietnamese text is content,
@@ -23,7 +25,7 @@ export const adjectives = vocabularyData.adjectives as Adjective[];
 export const adverbs = vocabularyData.adverbs as Adverb[];
 export const phrases = vocabularyData.phrases as Phrase[];
 export const kanjiLessons: Record<string, number> = vocabularyData.kanjiLessons;
-export const grammarSections = [...grammarData.sections, supplementData.grammar] as GrammarSection[];
+export const grammarSections = [...grammarData.sections, supplementData.grammar, ...grammarN4Data.sections] as GrammarSection[];
 export const grammarQuestions = grammarData.questions as GrammarQuestion[];
 export const lessons = Array.from({ length: 25 }, (_, index) => index + 1);
 export const contentSource = { ...vocabularyData.source, reviewStatus: vocabularyData.review_status };

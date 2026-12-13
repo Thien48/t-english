@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { adjectiveForms, adjectives, buildQuiz, conjugate, conjugateForm, conjugationRule, grammarQuestions, grammarSections, kanjiLessons, phrases, quizKinds, verbs, adverbs, type Verb } from '@/features/japanese/minna-content';
+import { adjectiveForms, adjectives, buildQuiz, buildSectionQuiz, conjugate, conjugateForm, conjugationRule, grammarQuestions, grammarSections, kanjiLessons, phrases, quizKinds, verbs, adverbs, type Verb } from '@/features/japanese/minna-content';
 import { kanjiSheets } from '@/features/japanese/kanji-sheets';
 import strokes from '@/features/japanese/data/kanji-strokes.json';
 
@@ -9,7 +9,7 @@ const seeded = (seed = 7) => () => { seed = (seed * 16807) % 2147483647; return 
 describe('Minna lesson content', () => {
   it('loads the supplied lesson 1–25 content with reviewed provenance', () => {
     expect([verbs.length, adjectives.length, adverbs.length, phrases.length]).toEqual([138, 69, 47, 70]);
-    expect(grammarSections.map(section => section.id)).toEqual(['danh-tu', 'tro-tu', 'the-masu', 'the-te', 'the-nai', 'the-tu-dien', 'the-ta', 'the-thuong', 'bo-sung']);
+    expect(grammarSections.map(section => section.id)).toEqual(['danh-tu', 'tro-tu', 'the-masu', 'the-te', 'the-nai', 'the-tu-dien', 'the-ta', 'the-thuong', 'bo-sung', 'n4-kha-nang', 'n4-y-chi', 'n4-menh-lenh', 'n4-dieu-kien', 'n4-bi-dong', 'n4-sai-khien', 'n4-kinh-ngu', 'n4-mau-cau']);
     expect(grammarQuestions).toHaveLength(68);
     for (const item of [...verbs, ...adjectives, ...adverbs, ...phrases, ...grammarQuestions]) expect(item.lesson).toBeGreaterThanOrEqual(1);
     for (const question of grammarQuestions) expect(new Set(question.options).size).toBe(4);
@@ -82,5 +82,22 @@ describe('Minna practice rounds', () => {
   it('returns an empty round for empty selections', () => {
     expect(buildQuiz({ lessons: [], kinds: ['vocab'], count: 10 })).toEqual([]);
     expect(buildQuiz({ lessons: [3], kinds: [], count: 10 })).toEqual([]);
+  });
+});
+
+describe('N4 grammar (JPN-012)', () => {
+  const n4 = grammarSections.filter(section => section.id.startsWith('n4-'));
+  it('covers every Minna lesson 26–50 with complete items', () => {
+    const items = n4.flatMap(section => section.items);
+    expect(new Set(items.map(item => item.lesson))).toEqual(new Set(Array.from({ length: 25 }, (_, index) => index + 26)));
+    for (const item of items) {
+      expect(item.pattern && item.meaning, item.pattern).toBeTruthy();
+      expect(item.examples, item.pattern).toHaveLength(2);
+      for (const example of item.examples) expect(example.japanese && example.vietnamese, item.pattern).toBeTruthy();
+    }
+    expect(new Set(items.map(item => item.pattern)).size).toBe(items.length);
+  });
+  it('builds a Q&A round for every N4 section', () => {
+    for (const section of n4) expect(buildSectionQuiz(section, 8, () => 0.5).length, section.id).toBeGreaterThan(0);
   });
 });

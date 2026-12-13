@@ -45,7 +45,7 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
 
     // Grammar: contents, conjugator and per-form tables.
     await page.goto('/guest/japanese-grammar');
-    await expect(page.getByRole('navigation', { name: 'Mục lục ngữ pháp' }).getByRole('button')).toHaveCount(9);
+    await expect(page.getByRole('navigation', { name: 'Mục lục ngữ pháp' }).getByRole('button')).toHaveCount(17);
     await page.getByRole('combobox', { name: 'Động từ' }).click();
     await page.getByRole('option', { name: /^飲みます（のみます）/ }).click();
     await expect(page.locator('dd', { hasText: '飲んで' })).toBeVisible();

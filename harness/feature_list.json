@@ -14661,6 +14661,84 @@
           "summary": "Approved as a whole; no item-level issues reported. Draft flags removed; the draft test again requires zero drafts (japanese-grammar-quiz, grammar-search, supplement units 17/17 after the change)."
         }
       ]
+    },
+    {
+      "id": "JPN-012",
+      "name": "N4 grammar (Minna lessons 26-50)",
+      "description": "User-requested 2026-12-13. Mode: STANDARD. Add Minna no Nihongo II (lessons 26-50) grammar to the Japanese grammar page in a new data file: form sections (potential, volitional, imperative/prohibitive, ba-conditional, passive, causative, honorific/humble) plus a per-lesson pattern section. Pattern list follows the standard textbook outline; explanations and examples are original, marked draft until the user reviews them. No UI change; lesson pickers elsewhere stay 1-25 (vocabulary exists only to lesson 25). The grammar search N4 filter fills from this content.",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [
+        "JPN-011"
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/japanese/grammar-search.ts",
+          "observation": "levelOfLesson already maps lessons 26-50 to N4; N4 showed an empty state."
+        },
+        {
+          "path": "FE/src/features/japanese/minna-content.ts",
+          "observation": "grammarSections joins the grammar data files; the new N4 file is appended here."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-012-AC1",
+          "description": "Every Minna lesson 26-50 has its standard grammar points, each with a Vietnamese meaning, a note where needed and two original examples, marked draft; form sections explain how the form is made."
+        },
+        {
+          "id": "JPN-012-AC2",
+          "description": "The N4 sections appear on the grammar page (home and guest) and the N4 search filter returns them; N5 content and other pages are unchanged; N3 stays an honest empty state."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-012-V1",
+          "description": "Unit tests (content shape, every lesson 26-50 covered, grammar search N4), full unit suite, lint, typecheck and the grammar-search e2e.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-012-AC1",
+            "JPN-012-AC2"
+          ]
+        },
+        {
+          "id": "JPN-012-V2",
+          "description": "User content review of the N4 patterns (meanings, notes, examples); approved items drop the draft flag.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "JPN-012-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "JPN-012-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T04:21:43Z",
+          "revision": "885e273db6488b0cdec14f2f1ab86061ec4c1679",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "995e934a00fa145100aaa4a19337cf6be4251f19078946f74d1d81863744806e",
+          "scope": "FE/src/features/japanese/data/minna-grammar-n4.json, FE/src/features/japanese/minna-content.ts, FE/src/i18n/japanese-minna.ts, FE/tests/unit/japanese-grammar-search.test.tsx, FE/tests/unit/japanese-grammar-quiz.test.tsx, FE/tests/unit/japanese-minna-content.test.ts, FE/tests/unit/japanese-minna-ui.test.tsx, FE/tests/e2e/japanese-grammar-search.spec.ts, FE/tests/e2e/japanese-minna.spec.ts, harness/content-audit/jpn-012-n4-grammar-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npm run typecheck; npx --no-install playwright test tests/e2e/japanese-grammar-search.spec.ts tests/e2e/japanese-minna.spec.ts tests/e2e/japanese.spec.ts (desktop/tablet/mobile)",
+          "summary": "93 N4 items in 8 sections, every lesson 26-50 covered (new content test incl. Q&A round per N4 section). Unit 951/951 after adding the N4 tests (949 before); lint and typecheck clean. E2E first run 74 passed / 6 failed (japanese-minna expected 9 grammar sections); count fixed to 17 and japanese-minna re-run 10 passed / 14 skipped by design; grammar-search and japanese passed in the first run. Empty-level copy updated in VI/EN/ES/JA (content now lessons 1-50)."
+        },
+        {
+          "requirement_id": "JPN-012-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T04:26:23Z",
+          "revision": "885e273db6488b0cdec14f2f1ab86061ec4c1679",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "09be93889f88f5ec067a2c6478214436467c6492235890794210d5046ae3383c",
+          "scope": "93 N4 items in FE/src/features/japanese/data/minna-grammar-n4.json; review file harness/content-audit/jpn-012-n4-grammar-review.md; same fingerprint scope as V1",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-13 the user answered \"duyệt cả 93 mẫu, hoàn tất JPN-012\" after being pointed to the review file listing every item with its examples.",
+          "summary": "Approved as a whole; no item-level issues reported. Draft flags removed, file review_status reviewed; the draft test again requires zero drafts. Unit 951/951 and lint clean after the change."
+        }
+      ]
     }
   ]
 }
