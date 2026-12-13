@@ -43,7 +43,9 @@ function segment(word, reading, target) {
     if (!isKanji(c)) return hira(c) === kana[j] ? solve(i + 1, j + 1) : null;
     const known = readingsOf.get(c);
     const options = known
-      ? known.flatMap(r => forms(r.reading).map(f => ({ f, r })))
+      ? [...known.flatMap(r => forms(r.reading).map(f => ({ f, r }))),
+        // Last resort: a kun stem with okurigana geminates before another kanji, as 切.る in 切手 (きって).
+        ...known.filter(r => r.reading.includes('.') && isKanji(word[i + 1] ?? '')).map(r => ({ f: hira(r.reading.split('.')[0]) + 'っ', r }))]
       : [1, 2, 3, 4].map(n => ({ f: kana.slice(j, j + n), r: null }));
     for (const { f, r } of options) {
       if (!f || kana.slice(j, j + f.length) !== f) continue;

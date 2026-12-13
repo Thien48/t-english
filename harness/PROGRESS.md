@@ -437,3 +437,7 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 
 ## 2026-12-13 — JPN-014 completed
 - 698 original vocabulary entries for Minna lessons 26-50 in five reviewed passes; dynamic lessons/ranges; translator N4 with per-level filtering; 存じます group fixed and conjugation test hardened. Unit 956/956, lint, typecheck, Japanese e2e on 3 viewports. User approved every pass.
+
+## 2026-12-13 — JPN-015 kanji N4 + stroke order (lessons 26-50)
+- 88 N4 kanji in 5 lesson-range groups: records, KanjiVG strokes, Han-Viet, word meanings, 192 sheets (N5 sheets identical), 37 enriched readings, N5/N4 switch. Unit 957/957, lint, typecheck, build, kanji e2e 168 passed on 3 viewports. Waiting on V2.
+- JPN-015 approved (V2, all 88 kanji); feature completed.

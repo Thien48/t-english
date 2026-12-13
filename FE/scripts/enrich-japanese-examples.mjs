@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto';
 import { alignEnrichmentExample, tatoebaFurigana, toHiragana } from '../src/features/japanese/source-alignment.ts';
 
 const dataDir = new URL('../src/features/japanese/data/', import.meta.url);
-const cacheDir = new URL('../test-results/kanji-enrichment/', import.meta.url);
+// KANJI_ENRICHMENT_CACHE keeps the cache outside test-results/, which Playwright clears on every run.
+const cacheDir = process.env.KANJI_ENRICHMENT_CACHE ? new URL(`file://${process.env.KANJI_ENRICHMENT_CACHE.replace(/\/?$/, '/')}`) : new URL('../test-results/kanji-enrichment/', import.meta.url);
 const digest = text => createHash('sha256').update(text).digest('hex');
 // This source transcription reads 三千 as さんせん. Do not publish a known suspect
 // numeric-compound reading; the independent 三/さん sentence is available instead.

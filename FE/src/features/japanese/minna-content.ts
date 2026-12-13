@@ -26,7 +26,8 @@ export const verbs = [...vocabularyData.verbs, ...vocabularyN4Data.verbs] as Ver
 export const adjectives = [...vocabularyData.adjectives, ...vocabularyN4Data.adjectives] as Adjective[];
 export const adverbs = [...vocabularyData.adverbs, ...vocabularyN4Data.adverbs] as Adverb[];
 export const phrases = [...vocabularyData.phrases, ...vocabularyN4Data.phrases] as Phrase[];
-export const kanjiLessons: Record<string, number> = vocabularyData.kanjiLessons;
+/** First lesson of each studied kanji: N5 kanji (lessons 1–25) and the JLPT N4 kanji first used in lessons 26–50 (JPN-015). */
+export const kanjiLessons: Record<string, number> = { ...vocabularyData.kanjiLessons, ...vocabularyN4Data.kanjiLessons };
 export const grammarSections = [...grammarData.sections, supplementData.grammar, ...grammarN4Data.sections] as GrammarSection[];
 export const grammarQuestions = [...grammarData.questions, ...grammarN4Data.questions] as GrammarQuestion[];
 /** Lessons that have vocabulary: 1–25 plus every Minna II lesson added so far (JPN-014 adds them five at a time). */

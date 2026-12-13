@@ -1,5 +1,11 @@
 # Session handoff
 
+## 2026-12-13 (latest, JPN-015 completed)
+- JPN-015 completed: the user approved all 88 N4 kanji (V2). Not committed. IPA-003 stays blocked with its uncommitted work.
+
+## 2026-12-13 (latest, JPN-015 V1)
+- JPN-015 (88 JLPT N4 kanji for Minna 26-50, KanjiVG strokes, sheets, N5/N4 switch) is in_progress. V1 passed; blocked on the user's V2: harness/content-audit/jpn-015-review.md. The N5 sheets are unchanged. scripts/enrich-japanese-examples.mjs takes KANJI_ENRICHMENT_CACHE, because Playwright clears test-results/. Not committed; IPA-003 stays blocked with its uncommitted work.
+
 ## 2026-12-13 (latest, JPN-014 completed)
 - JPN-014 completed: Minna vocabulary for lessons 26-50 (698 entries in minna-vocabulary-n4.json, five passes, all approved; review files harness/content-audit/jpn-014-pass1..5-review.md); lesson picker/ranges come from the data; translator N4 enabled. Next planned: JPN-015 kanji + stroke order for lessons 26-50. IPA-003 work is uncommitted in the tree and blocked.
 

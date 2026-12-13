@@ -93,7 +93,7 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
     await expect(three.getByRole('button', { name: 'Chọn 三' })).toHaveAttribute('aria-pressed', 'false');
     // One action selects the whole visible page.
     await page.getByRole('button', { name: 'Chọn cả trang', exact: true }).click();
-    await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('14 / 102');
+    await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('14 / 190');
     await expect(page.getByRole('button', { name: 'Chọn cả trang', exact: true })).toBeDisabled();
     await page.locator('[data-selection-bar]').getByRole('button', { name: 'Bỏ chọn', exact: true }).click();
 

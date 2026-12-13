@@ -25,7 +25,7 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark']) for
     await page.getByRole('button', { name: 'Chọn kết quả tìm kiếm' }).click();
     await expect(page.getByRole('button', { name: 'Bỏ chọn 国' })).toHaveAttribute('aria-pressed', 'true');
     await search.fill('');
-    await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('1 / 102');
+    await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('1 / 190');
     await search.fill('zzzz');
     await expect(page.getByText('Không tìm thấy chữ phù hợp.')).toBeVisible();
     await search.fill('');
@@ -61,7 +61,7 @@ test('full catalog groups, pagination and filtered selection preserve the exact 
   await page.goto('/guest/japanese');
   await expect(page.getByText('102 chữ · 8 cụm', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Chọn kết quả tìm kiếm', exact: true }).click();
-  await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('102 / 102');
+  await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('102 / 190');
   await page.getByRole('button', { name: 'Trang sau', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Bỏ chọn 日', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.locator('[data-selection-bar]').getByRole('button', { name: 'Bỏ chọn', exact: true }).click();
@@ -74,7 +74,18 @@ test('full catalog groups, pagination and filtered selection preserve the exact 
   await page.getByRole('searchbox').fill('会');
   await page.getByRole('button', { name: 'Chọn kết quả tìm kiếm', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Bỏ chọn 会', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('1 / 102');
+  await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('1 / 190');
+  await page.getByRole('searchbox').fill('');
+  // JPN-015: the N4 switch shows the 88 kanji of Minna lessons 26-50 in five lesson-range groups.
+  const levels = page.getByRole('group', { name: 'Cấp độ JLPT' });
+  await levels.getByRole('button', { name: 'N4', exact: true }).click();
+  await expect(levels.getByRole('button', { name: 'N4', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('heading', { name: 'Kanji N4', exact: true })).toBeVisible();
+  await expect(page.getByText('88 chữ · 5 cụm', { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Bài 26–30/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Chọn 場', exact: true })).toBeVisible();
+  await levels.getByRole('button', { name: 'N5', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Kanji N5', exact: true })).toBeVisible();
 });
 
 test('Japanese reading, word and sentence controls speak exact kana without selecting a card', async ({ page }) => {

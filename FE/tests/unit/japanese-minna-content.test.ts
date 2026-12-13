@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { adjectiveForms, adjectives, buildQuiz, buildSectionQuiz, conjugate, conjugateForm, lessonRanges, lessons, nouns, conjugationRule, grammarQuestions, grammarSections, kanjiLessons, phrases, quizKinds, verbs, adverbs, type Verb } from '@/features/japanese/minna-content';
 import { kanjiSheets } from '@/features/japanese/kanji-sheets';
 import strokes from '@/features/japanese/data/kanji-strokes.json';
+import { studyGroups } from '@/features/japanese/catalog';
 
 const verb = (kana: string, kanji?: string) => verbs.find(item => item.kana === kana && (!kanji || item.kanji === kanji))!;
 const seeded = (seed = 7) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
@@ -45,13 +46,21 @@ describe('Minna lesson content', () => {
 
   it('keeps stroke data and lesson mapping aligned with the kanji catalog', () => {
     const characters = new Set(kanjiSheets.map(sheet => sheet.character));
-    expect(kanjiSheets).toHaveLength(104);
+    expect(kanjiSheets).toHaveLength(192);
     for (const [character, data] of Object.entries(strokes.strokes)) {
       expect(characters.has(character), character).toBe(true);
       expect(data.paths.length).toBe(data.numbers.length);
     }
     expect(kanjiSheets.filter(sheet => !(sheet.character in strokes.strokes)).map(sheet => sheet.character)).toEqual(['曜', '田']);
-    expect(Object.keys(kanjiLessons)).toHaveLength(102);
+    expect(Object.keys(kanjiLessons)).toHaveLength(190);
+    // JPN-015: every N4 study-group kanji has a sheet, KanjiVG strokes, Han-Viet and a lesson in 26-50.
+    for (const group of studyGroups.filter(item => item.level === 'N4')) for (const character of group.kanji) {
+      const sheet = kanjiSheets.find(item => item.character === character);
+      expect(sheet?.hanViet, character).toBeTruthy();
+      expect(character in strokes.strokes, character).toBe(true);
+      expect(kanjiLessons[character], character).toBeGreaterThanOrEqual(26);
+      expect(kanjiLessons[character], character).toBeLessThanOrEqual(50);
+    }
     expect(strokes.source).toMatchObject({ name: 'KanjiVG', license: 'CC BY-SA 3.0' });
   });
 });

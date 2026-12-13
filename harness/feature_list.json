@@ -14992,6 +14992,94 @@
           "summary": "Pass 5 approved as a whole; all five passes (lessons 26-50) are now approved. No item-level issues reported."
         }
       ]
+    },
+    {
+      "id": "JPN-015",
+      "name": "N4 kanji study sheets and stroke order (Minna lessons 26-50)",
+      "description": "User-requested 2026-12-13. Mode: STANDARD. Add the JLPT N4 kanji (OpenJLPT N4 list, pinned revision) that appear in the Minna lesson 26-50 vocabulary, each assigned to the first lesson that uses it; N3+ kanji used in those lessons get no sheet (same as N5). Data: catalog records (OpenJLPT), example sentences (OpenJLPT/Tatoeba as for N5), Vietnamese sheet copy (Hán Việt, meanings; AI-written, marked for review), KanjiVG stroke order (CC BY-SA 3.0). The kanji page gets an N5/N4 level switch; N4 groups follow Minna lessons (26-30 ... 46-50). The practice kanji questions follow kanjiLessons for lessons 26-50. Network fetches from OpenJLPT, KanjiVG and Tatoeba approved by the user on 2026-12-13.",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [
+        "JPN-014"
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/scripts/append-japanese-kanji.mjs",
+          "observation": "Appends OpenJLPT records for study-group characters at the pinned revision."
+        },
+        {
+          "path": "FE/scripts/build-kanji-sheets.mjs",
+          "observation": "Builds kanji-sheets.json from the catalog, OpenJLPT vocabulary and kanji-sheet-vi.json."
+        },
+        {
+          "path": "FE/src/features/japanese/catalog.ts",
+          "observation": "Kanji page catalog limited to n5-study-groups.json."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-015-AC1",
+          "description": "Every JLPT N4 kanji used in lessons 26-50 has a catalog record, a study sheet (On/Kun readings, Hán Việt, Vietnamese meaning, words, example) and KanjiVG stroke order, and kanjiLessons maps it to its first lesson; N5 data unchanged."
+        },
+        {
+          "id": "JPN-015-AC2",
+          "description": "The kanji page has an N5/N4 level switch (home and guest) with N4 groups by Minna lesson ranges; stroke order and practice work for N4 kanji; kanji questions in the lesson quiz cover lessons 26-50; localized VI/EN/ES/JA, 44px targets, keyboard, light/dark, 375/768/1440."
+        },
+        {
+          "id": "JPN-015-AC3",
+          "description": "Sources and licences recorded (OpenJLPT CC BY-SA 4.0, KanjiVG CC BY-SA 3.0, Tatoeba CC BY 2.0 FR); AI-written Vietnamese copy is marked ai-generated until reviewed."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-015-V1",
+          "description": "Unit tests (data alignment: every N4 kanji has record, sheet, strokes and lesson; level switch; quiz coverage), full unit suite, lint, typecheck, build and the Japanese kanji e2e specs on desktop/tablet/mobile with axe.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-015-AC1",
+            "JPN-015-AC2",
+            "JPN-015-AC3"
+          ]
+        },
+        {
+          "id": "JPN-015-V2",
+          "description": "User review of the N4 kanji content (readings, Hán Việt, meanings, words, examples) and of the level switch screens.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "JPN-015-AC1",
+            "JPN-015-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "JPN-015-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T16:35:16Z",
+          "revision": "6e87676370f1306b2da7278c7f5d18c4f92d5b4a",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "79c7cd77060412ab8672be2c2aba5b510dbb2ea5f717440cfb4a844c42032b71",
+          "scope": "FE/scripts/append-japanese-kanji-n4.mjs, FE/scripts/build-kanji-sheets.mjs, FE/scripts/enrich-japanese-examples.mjs, FE/src/features/japanese/catalog.ts, FE/src/features/japanese/data/catalog-source.json, FE/src/features/japanese/data/catalog-translations.json, FE/src/features/japanese/data/example-enrichment.json, FE/src/features/japanese/data/kanji-sheet-vi.json, FE/src/features/japanese/data/kanji-sheets.json, FE/src/features/japanese/data/kanji-strokes.json, FE/src/features/japanese/data/minna-vocabulary-n4.json, FE/src/features/japanese/data/n4-study-groups.json, FE/src/features/japanese/japanese-catalog.tsx, FE/src/features/japanese/minna-content.ts, FE/tests/e2e/japanese-game.spec.ts, FE/tests/e2e/japanese-sheet.spec.ts, FE/tests/e2e/japanese.spec.ts, FE/tests/unit/japanese-catalog.test.ts, FE/tests/unit/japanese-enrichment.test.ts, FE/tests/unit/japanese-minna-content.test.ts, harness/content-audit/jpn-015-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npm run typecheck; npm run build; npx --no-install playwright test tests/e2e/japanese.spec.ts tests/e2e/japanese-sheet.spec.ts tests/e2e/japanese-game.spec.ts tests/e2e/ui-015-japanese-review.spec.ts tests/e2e/japanese-minna.spec.ts (desktop, tablet, mobile)",
+          "summary": "88 JLPT N4 kanji of Minna lessons 26-50 in 5 lesson-range groups: OpenJLPT records, KanjiVG strokes (88/88), lesson map, Han-Viet, word meanings and 192 sheets; the 104 N5 sheets compare byte-identical to the pre-JPN-015 build (segmentation gained a last-resort gemination rule so 切手 keeps its N5 sheet). Example enrichment added 37 N4 readings (Tatoeba, AI translations); 3 found sentences were dropped (110786 partisan politics; 221436 and 150481 belonged to N5 kanji). Kanji page has an N5/N4 aria-pressed switch. Unit 129 files / 957 tests passed; lint, typecheck and build clean; kanji e2e 168 passed / 30 skipped (UI-015 capture specs, skipped by design) across desktop, tablet and mobile including axe in light/dark. An earlier Playwright run deleted test-results/, which held the enrichment cache; the enrichment script now takes KANJI_ENRICHMENT_CACHE and discovery was re-run from scratch."
+        },
+        {
+          "requirement_id": "JPN-015-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T16:39:03Z",
+          "revision": "6e87676370f1306b2da7278c7f5d18c4f92d5b4a",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "0a86074f9c0d0057e111ee631e90cbf1c61527597fad3abe051f70e7742152c7",
+          "scope": "JPN-015 file set (as in JPN-015-V1) with the review file marked approved; sorted path/NUL/bytes/NUL SHA-256",
+          "summary": "All 88 N4 kanji (readings, Han-Viet, meanings, words, examples) and the N5/N4 switch approved as a whole. No item-level issues reported.",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-13 the user answered \"duyệt cả 88 chữ, hoàn tất JPN-015\" after being pointed to harness/content-audit/jpn-015-review.md."
+        }
+      ]
     }
   ]
 }

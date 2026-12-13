@@ -1,10 +1,19 @@
 import snapshot from './data/catalog-source.json';
-import studyGroups from './data/n5-study-groups.json';
+import n5Groups from './data/n5-study-groups.json';
+// JPN-015: JLPT N4 kanji first used in Minna lessons 26–50, grouped by five-lesson range.
+import n4Groups from './data/n4-study-groups.json';
 import enrichment from './data/example-enrichment.json';
 import courseReadingExamples from './data/course-reading-examples.json';
 import { alignReadingExample, sentenceKana, toHiragana } from './source-alignment';
 
-export { snapshot, studyGroups, sentenceKana, toHiragana };
+export const kanjiLevels = ['N5', 'N4'] as const;
+export type KanjiLevel = (typeof kanjiLevels)[number];
+/** Study groups of both levels; N5 groups are topical (ids 1–8), N4 groups follow Minna lesson ranges (ids 31–35). */
+export const studyGroups: { id: number; topic: string; kanji: string[]; level: KanjiLevel }[] = [
+  ...n5Groups.map(group => ({ ...group, level: 'N5' as const })),
+  ...n4Groups.map(({ id, topic, kanji }) => ({ id, topic, kanji, level: 'N4' as const })),
+];
+export { snapshot, sentenceKana, toHiragana };
 
 type ExampleProvenance = { vocabularyLevel: string; annotationProvider: string; annotationNeedsReview: boolean; annotationSource: string };
 const exampleProvenance: Record<string, ExampleProvenance> = enrichment.examples;

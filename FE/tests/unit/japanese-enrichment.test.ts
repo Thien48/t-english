@@ -6,17 +6,21 @@ import { alignEnrichmentExample, tatoebaFurigana } from '@/features/japanese/sou
 
 it('appends the seven Minna lesson kanji after the original 97 records', () => {
   // Records 98+ were appended later by scripts/append-japanese-kanji.mjs; the first 97 stay byte-identical.
-  expect(snapshot.records.slice(97).map(record => record.source.character)).toEqual(['社', '駅', '魚', '道', '帰', '買', '立']);
+  expect(snapshot.records.slice(97, 104).map(record => record.source.character)).toEqual(['社', '駅', '魚', '道', '帰', '買', '立']);
+  // JPN-015 appended the 88 N4 kanji of Minna lessons 26-50 after them.
+  expect(snapshot.records.slice(104)).toHaveLength(88);
 });
 
 it('keeps the original 97 records and their enrichment unchanged', () => {
   const keys = new Set(Object.keys(enrichment.examples));
   const original = snapshot.records.slice(0, 97).map(record => ({ ...record, examples: record.examples.filter(example => !keys.has(`${record.source.character}/${example.kind}/${example.reading}`)) }));
   expect(createHash('sha256').update(JSON.stringify(original)).digest('hex')).toBe('00461287d165f435afdbfd622435e3c8f235af96f79709bd1d2fcc06182cf445');
-  expect(keys.size).toBe(48);
   expect(validateCatalog(catalog)).toEqual([]);
-  expect(catalog.flatMap(item => item.readings).filter(reading => reading.example)).toHaveLength(128);
-  expect(new Set(snapshot.records.flatMap(record => record.examples.map(example => example.sentenceId))).size).toBe(119);
+  const n5 = new Set(snapshot.records.slice(0, 104).map(record => record.source.character));
+  expect([...keys].filter(key => n5.has(key.split('/')[0]))).toHaveLength(48);
+  expect(keys.size).toBe(48 + 37); // JPN-015 enriched 37 readings of the N4 kanji.
+  expect(catalog.filter(item => n5.has(item.character)).flatMap(item => item.readings).filter(reading => reading.example)).toHaveLength(128);
+  expect(new Set(snapshot.records.slice(0, 104).flatMap(record => record.examples.map(example => example.sentenceId))).size).toBe(119);
 });
 
 it('preserves provenance, review flags and exact target alignment for every addition', () => {

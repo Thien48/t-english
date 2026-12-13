@@ -114,8 +114,8 @@ test('Kanji game has an explicit all-catalog choice and no empty start', async (
   await expect(page.getByRole('combobox', { name: 'Chọn bộ chữ', exact: true })).toHaveAttribute('aria-expanded', 'false');
   await expect(page.getByRole('button', { name: 'Bắt đầu', exact: true })).toBeDisabled();
   await page.getByRole('combobox', { name: 'Chọn bộ chữ', exact: true }).click();
-  await page.getByRole('option', { name: 'Toàn bộ catalog · 102', exact: true }).click();
-  await expect(page.getByRole('status').filter({ hasText: '194 mục tiêu' })).toBeVisible();
+  await page.getByRole('option', { name: 'Toàn bộ catalog · 190', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: '318 mục tiêu' })).toBeVisible();
   await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
   await page.getByRole('button', { name: 'Chưa nhớ', exact: true }).click();
   await page.getByRole('button', { name: 'Chơi lại từ đầu', exact: true }).click();
