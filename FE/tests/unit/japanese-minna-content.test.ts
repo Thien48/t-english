@@ -10,7 +10,7 @@ describe('Minna lesson content', () => {
   it('loads the supplied lesson 1–25 content with reviewed provenance', () => {
     expect([verbs.length, adjectives.length, adverbs.length, phrases.length]).toEqual([138, 69, 47, 70]);
     expect(grammarSections.map(section => section.id)).toEqual(['danh-tu', 'tro-tu', 'the-masu', 'the-te', 'the-nai', 'the-tu-dien', 'the-ta', 'the-thuong', 'bo-sung', 'n4-kha-nang', 'n4-y-chi', 'n4-menh-lenh', 'n4-dieu-kien', 'n4-bi-dong', 'n4-sai-khien', 'n4-kinh-ngu', 'n4-mau-cau']);
-    expect(grammarQuestions).toHaveLength(68);
+    expect(grammarQuestions).toHaveLength(143); // 68 N5 + 75 N4 (JPN-013)
     for (const item of [...verbs, ...adjectives, ...adverbs, ...phrases, ...grammarQuestions]) expect(item.lesson).toBeGreaterThanOrEqual(1);
     for (const question of grammarQuestions) expect(new Set(question.options).size).toBe(4);
   });
@@ -96,6 +96,23 @@ describe('N4 grammar (JPN-012)', () => {
       for (const example of item.examples) expect(example.japanese && example.vietnamese, item.pattern).toBeTruthy();
     }
     expect(new Set(items.map(item => item.pattern)).size).toBe(items.length);
+  });
+  it('has three fill-in questions for every lesson 26–50 (JPN-013)', () => {
+    const n4Questions = grammarQuestions.filter(question => question.lesson >= 26);
+    for (let lesson = 26; lesson <= 50; lesson++) expect(n4Questions.filter(question => question.lesson === lesson), `lesson ${lesson}`).toHaveLength(3);
+    for (const question of n4Questions) {
+      expect(question.question, question.question).toContain('＿＿');
+      expect(new Set(question.options).size, question.question).toBe(4);
+      expect(question.options[question.answer], question.question).toBeTruthy();
+      expect(question.explanation.length, question.question).toBeGreaterThan(5);
+    }
+    expect(new Set(n4Questions.map(question => question.question)).size).toBe(n4Questions.length);
+  });
+  it('includes fill-in questions in the Q&A round of N4 sections', () => {
+    for (const section of n4) {
+      const round = buildSectionQuiz(section, 30, () => 0.5);
+      expect(round.some(question => question.id.startsWith(`${section.id}-fill-`)), section.id).toBe(true);
+    }
   });
   it('builds a Q&A round for every N4 section', () => {
     for (const section of n4) expect(buildSectionQuiz(section, 8, () => 0.5).length, section.id).toBeGreaterThan(0);

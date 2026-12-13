@@ -431,3 +431,6 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 
 ## 2026-12-13 — JPN-012 completed
 - 93 original N4 grammar patterns (Minna lessons 26-50) in 8 sections; grammar search now 231 patterns (N4 filled); empty-level copy updated in 4 locales. Unit 951/951, lint, typecheck, Japanese e2e on 3 viewports. User approved V2; draft flags removed.
+
+## 2026-12-13 — JPN-013 completed
+- 75 original N4 practice questions (3 per lesson 26-50) used by the N4 sections Q&A; ambiguous options replaced before review. Unit 953/953, lint, typecheck. User approved V2.

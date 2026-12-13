@@ -1574,5 +1574,907 @@
     }
    ]
   }
+ ],
+ "questions": [
+  {
+   "lesson": 26,
+   "question": "どうして おくれた＿＿か。 — バスが こなかったんです。",
+   "options": [
+    "んです",
+    "ました",
+    "でした",
+    "ません"
+   ],
+   "answer": 0,
+   "explanation": "～んですか: hỏi để biết lý do, hoàn cảnh."
+  },
+  {
+   "lesson": 26,
+   "question": "にほんごで てがみを かいたんですが、ちょっと みて＿＿。",
+   "options": [
+    "いただけませんか",
+    "いただきませんか",
+    "いきませんか",
+    "みませんか"
+   ],
+   "answer": 0,
+   "explanation": "～んですが、V て いただけませんか: nhờ vả lịch sự."
+  },
+  {
+   "lesson": 26,
+   "question": "ごみを すてたいんですが、どこに だし＿＿ いいですか。",
+   "options": [
+    "たら",
+    "たり",
+    "ながら",
+    "ないで"
+   ],
+   "answer": 0,
+   "explanation": "từ để hỏi + V たら いいですか: xin lời khuyên."
+  },
+  {
+   "lesson": 27,
+   "question": "わたしは かんじが すこし ＿＿。",
+   "options": [
+    "かけます",
+    "かきます",
+    "かかれます",
+    "かかせます"
+   ],
+   "answer": 0,
+   "explanation": "Thể khả năng nhóm 1: -u → -eru (かく → かける)."
+  },
+  {
+   "lesson": 27,
+   "question": "へやの まどから うみが ＿＿。",
+   "options": [
+    "みえます",
+    "みます",
+    "みせます",
+    "みられません"
+   ],
+   "answer": 0,
+   "explanation": "みえます: tự nhiên nhìn thấy được."
+  },
+  {
+   "lesson": 27,
+   "question": "さいふに 500えん＿＿ ありません。",
+   "options": [
+    "しか",
+    "だけ",
+    "も",
+    "まで"
+   ],
+   "answer": 0,
+   "explanation": "しか + phủ định: chỉ có (ít)."
+  },
+  {
+   "lesson": 28,
+   "question": "おんがくを きき＿＿ べんきょうします。",
+   "options": [
+    "ながら",
+    "たり",
+    "てから",
+    "まえに"
+   ],
+   "answer": 0,
+   "explanation": "V(bỏ ます) ながら: vừa… vừa…."
+  },
+  {
+   "lesson": 28,
+   "question": "この みせは やすい＿＿、おいしいし、よく きます。",
+   "options": [
+    "し",
+    "が",
+    "のに",
+    "ても"
+   ],
+   "answer": 0,
+   "explanation": "～し、～し: liệt kê nhiều lý do."
+  },
+  {
+   "lesson": 28,
+   "question": "まいあさ ジョギングを ＿＿。",
+   "options": [
+    "して います",
+    "して あります",
+    "して おきます",
+    "して しまいます"
+   ],
+   "answer": 0,
+   "explanation": "V て います: thói quen lặp lại."
+  },
+  {
+   "lesson": 29,
+   "question": "まどが ＿＿ います。",
+   "options": [
+    "あいて",
+    "あけて",
+    "あく",
+    "あけ"
+   ],
+   "answer": 0,
+   "explanation": "N が V(tự động từ) て います: trạng thái kết quả."
+  },
+  {
+   "lesson": 29,
+   "question": "でんしゃに かさを わすれて ＿＿。",
+   "options": [
+    "しまいました",
+    "おきました",
+    "ありました",
+    "みました"
+   ],
+   "answer": 0,
+   "explanation": "V て しまいました: lỡ làm (tiếc nuối)."
+  },
+  {
+   "lesson": 29,
+   "question": "この いすは ＿＿ います。",
+   "options": [
+    "こわれて",
+    "こわして",
+    "こわれる",
+    "こわし"
+   ],
+   "answer": 0,
+   "explanation": "Tự động từ + て います: tình trạng hiện tại."
+  },
+  {
+   "lesson": 30,
+   "question": "つくえの うえに メモが ＿＿ あります。",
+   "options": [
+    "おいて",
+    "おいた",
+    "おく",
+    "おき"
+   ],
+   "answer": 0,
+   "explanation": "N が V(tha động từ) て あります: kết quả của việc có người cố ý làm."
+  },
+  {
+   "lesson": 30,
+   "question": "りょこうの まえに きっぷを かって ＿＿。",
+   "options": [
+    "おきます",
+    "あります",
+    "ありません",
+    "なります"
+   ],
+   "answer": 0,
+   "explanation": "V て おきます: làm sẵn để chuẩn bị."
+  },
+  {
+   "lesson": 30,
+   "question": "まだ あめが ＿＿ います。",
+   "options": [
+    "ふって",
+    "ふった",
+    "ふる",
+    "ふらない"
+   ],
+   "answer": 0,
+   "explanation": "まだ V て います: vẫn đang."
+  },
+  {
+   "lesson": 31,
+   "question": "つかれたね。ちょっと ＿＿。",
+   "options": [
+    "やすもう",
+    "やすみよう",
+    "やすむう",
+    "やすまよう"
+   ],
+   "answer": 0,
+   "explanation": "Thể ý chí nhóm 1: -u → -ou (やすむ → やすもう)."
+  },
+  {
+   "lesson": 31,
+   "question": "なつやすみに ふじさんに のぼろう＿＿ おもって います。",
+   "options": [
+    "と",
+    "を",
+    "が",
+    "に"
+   ],
+   "answer": 0,
+   "explanation": "V(ý chí) と おもって います: dự định."
+  },
+  {
+   "lesson": 31,
+   "question": "あしたから たばこを すわない ＿＿です。",
+   "options": [
+    "つもり",
+    "そう",
+    "ところ",
+    "はず"
+   ],
+   "answer": 0,
+   "explanation": "V(ない) つもりです: định không làm."
+  },
+  {
+   "lesson": 32,
+   "question": "ねつが ある ときは、おふろに はいらない ＿＿ いいです。",
+   "options": [
+    "ほうが",
+    "ほど",
+    "ために",
+    "ように"
+   ],
+   "answer": 0,
+   "explanation": "V ない ほうが いいです: lời khuyên không nên."
+  },
+  {
+   "lesson": 32,
+   "question": "あしたは あめが ふる＿＿。",
+   "options": [
+    "でしょう",
+    "ましょう",
+    "ください",
+    "つもりです"
+   ],
+   "answer": 0,
+   "explanation": "thể thông thường でしょう: phỏng đoán."
+  },
+  {
+   "lesson": 32,
+   "question": "やくそくの じかんに まに あわない＿＿ しれません。",
+   "options": [
+    "かも",
+    "から",
+    "のに",
+    "でも"
+   ],
+   "answer": 0,
+   "explanation": "thể thông thường かも しれません: không chừng."
+  },
+  {
+   "lesson": 33,
+   "question": "はやく ＿＿。",
+   "options": [
+    "ねろ",
+    "ねれ",
+    "ねり",
+    "ねら"
+   ],
+   "answer": 0,
+   "explanation": "Thể mệnh lệnh nhóm 2: bỏ ます thêm ろ."
+  },
+  {
+   "lesson": 33,
+   "question": "「＿＿」は とめては いけないと いう いみです。",
+   "options": [
+    "とめるな",
+    "とめな",
+    "とめろ",
+    "とめれな"
+   ],
+   "answer": 0,
+   "explanation": "V(từ điển) な: thể cấm chỉ."
+  },
+  {
+   "lesson": 33,
+   "question": "「きんえん」は たばこを すっては いけない＿＿ いみです。",
+   "options": [
+    "という",
+    "として",
+    "といって",
+    "ように"
+   ],
+   "answer": 0,
+   "explanation": "X は Y という いみです: X có nghĩa là Y."
+  },
+  {
+   "lesson": 34,
+   "question": "わたしが やった ＿＿、やって ください。",
+   "options": [
+    "とおりに",
+    "あとで",
+    "ために",
+    "ながら"
+   ],
+   "answer": 0,
+   "explanation": "V た とおりに: làm đúng như."
+  },
+  {
+   "lesson": 34,
+   "question": "しごとが おわった ＿＿、のみに いきましょう。",
+   "options": [
+    "あとで",
+    "まえに",
+    "とおりに",
+    "ように"
+   ],
+   "answer": 0,
+   "explanation": "V た あとで: sau khi."
+  },
+  {
+   "lesson": 34,
+   "question": "かさを もた＿＿ でかけました。",
+   "options": [
+    "ないで",
+    "なくて",
+    "ないと",
+    "なくても"
+   ],
+   "answer": 0,
+   "explanation": "V ないで V2: làm V2 trong trạng thái không V1."
+  },
+  {
+   "lesson": 35,
+   "question": "ボタンを ＿＿、まどが あきます。",
+   "options": [
+    "おせば",
+    "おしば",
+    "おすれば",
+    "おさば"
+   ],
+   "answer": 0,
+   "explanation": "Thể ば nhóm 1: -u → -eba (おす → おせば)."
+  },
+  {
+   "lesson": 35,
+   "question": "てんきが ＿＿、こうえんで おべんとうを たべましょう。",
+   "options": [
+    "よければ",
+    "いければ",
+    "よかれば",
+    "よいれば"
+   ],
+   "answer": 0,
+   "explanation": "Tính từ い: bỏ い thêm ければ; いい → よければ."
+  },
+  {
+   "lesson": 35,
+   "question": "えは みれば みる＿＿ すきに なります。",
+   "options": [
+    "ほど",
+    "まで",
+    "だけ",
+    "しか"
+   ],
+   "answer": 0,
+   "explanation": "V ば V ほど: càng… càng…."
+  },
+  {
+   "lesson": 36,
+   "question": "わすれない＿＿、メモして ください。",
+   "options": [
+    "ように",
+    "そうに",
+    "ほうが",
+    "とおりに"
+   ],
+   "answer": 0,
+   "explanation": "V ない ように: làm để không xảy ra việc gì."
+  },
+  {
+   "lesson": 36,
+   "question": "にほんごが はなせる＿＿ なりました。",
+   "options": [
+    "ように",
+    "ために",
+    "ほうが",
+    "そうに"
+   ],
+   "answer": 0,
+   "explanation": "V(khả năng) ように なります: đã có thể làm được."
+  },
+  {
+   "lesson": 36,
+   "question": "まいにち やさいを たべるように ＿＿ います。",
+   "options": [
+    "して",
+    "なって",
+    "あって",
+    "いって"
+   ],
+   "answer": 0,
+   "explanation": "V ように して います: cố gắng duy trì thói quen."
+  },
+  {
+   "lesson": 37,
+   "question": "わたしは せんせい＿＿ ほめられました。",
+   "options": [
+    "に",
+    "を",
+    "が",
+    "で"
+   ],
+   "answer": 0,
+   "explanation": "Câu bị động: người thực hiện hành động đi với に."
+  },
+  {
+   "lesson": 37,
+   "question": "わたしは おとうとに パソコンを ＿＿。",
+   "options": [
+    "こわされました",
+    "こわしました",
+    "こわれました",
+    "こわせました"
+   ],
+   "answer": 0,
+   "explanation": "N1 は N2 に N3 を V(bị động): bị làm hỏng đồ của mình."
+  },
+  {
+   "lesson": 37,
+   "question": "ビールは むぎ＿＿ つくられます。",
+   "options": [
+    "から",
+    "に",
+    "を",
+    "が"
+   ],
+   "answer": 0,
+   "explanation": "N から つくられます: nguyên liệu đã biến đổi."
+  },
+  {
+   "lesson": 38,
+   "question": "ひとりで よるの みちを あるく＿＿ あぶないです。",
+   "options": [
+    "のは",
+    "のを",
+    "ことを",
+    "のに"
+   ],
+   "answer": 0,
+   "explanation": "V のは A です: việc làm V thì…."
+  },
+  {
+   "lesson": 38,
+   "question": "わたしは はなを そだてる＿＿ すきです。",
+   "options": [
+    "のが",
+    "ので",
+    "のを",
+    "のに"
+   ],
+   "answer": 0,
+   "explanation": "V のが すき / じょうず: thích / giỏi việc làm V."
+  },
+  {
+   "lesson": 38,
+   "question": "かぎを かける＿＿ わすれました。",
+   "options": [
+    "のを",
+    "のが",
+    "のは",
+    "のに"
+   ],
+   "answer": 0,
+   "explanation": "V のを わすれました: quên làm V."
+  },
+  {
+   "lesson": 39,
+   "question": "ニュースを ＿＿、びっくりしました。",
+   "options": [
+    "きいて",
+    "きいた",
+    "きく",
+    "きけば"
+   ],
+   "answer": 0,
+   "explanation": "V て、～: nguyên nhân dẫn đến cảm xúc."
+  },
+  {
+   "lesson": 39,
+   "question": "じしん＿＿ ビルが たおれました。",
+   "options": [
+    "で",
+    "を",
+    "に",
+    "が"
+   ],
+   "answer": 0,
+   "explanation": "N で: nguyên nhân (thiên tai, sự kiện)."
+  },
+  {
+   "lesson": 39,
+   "question": "ようじが ある＿＿、おさきに しつれいします。",
+   "options": [
+    "ので",
+    "のに",
+    "のは",
+    "のを"
+   ],
+   "answer": 0,
+   "explanation": "thể thông thường ので: vì… nên… (lịch sự, khách quan)."
+  },
+  {
+   "lesson": 40,
+   "question": "かいぎは なんじに おわる＿＿、わかりません。",
+   "options": [
+    "か",
+    "かどうか",
+    "と",
+    "の"
+   ],
+   "answer": 0,
+   "explanation": "từ để hỏi + thể thông thường か: câu hỏi lồng trong câu."
+  },
+  {
+   "lesson": 40,
+   "question": "かれが くる＿＿、わかりません。",
+   "options": [
+    "かどうか",
+    "どうか",
+    "かどう",
+    "ので"
+   ],
+   "answer": 0,
+   "explanation": "thể thông thường かどうか: có… hay không."
+  },
+  {
+   "lesson": 40,
+   "question": "この ズボンを はいて ＿＿ いいですか。",
+   "options": [
+    "みても",
+    "おいても",
+    "あっても",
+    "しまっても"
+   ],
+   "answer": 0,
+   "explanation": "V て みます: làm thử."
+  },
+  {
+   "lesson": 41,
+   "question": "わたしは しゃちょうに おみやげを ＿＿。",
+   "options": [
+    "いただきました",
+    "くださいました",
+    "やりました",
+    "くれました"
+   ],
+   "answer": 0,
+   "explanation": "N(người trên) に いただきます: nhận từ người trên."
+  },
+  {
+   "lesson": 41,
+   "question": "せんせいが わたしに ほんを ＿＿。",
+   "options": [
+    "くださいました",
+    "いただきました",
+    "やりました",
+    "あげました"
+   ],
+   "answer": 0,
+   "explanation": "N(người trên) が わたしに くださいます: người trên cho tôi."
+  },
+  {
+   "lesson": 41,
+   "question": "もう すこし ゆっくり はなして ＿＿。",
+   "options": [
+    "くださいませんか",
+    "いただきますか",
+    "やりませんか",
+    "くれましたか"
+   ],
+   "answer": 0,
+   "explanation": "V て くださいませんか: nhờ vả lịch sự."
+  },
+  {
+   "lesson": 42,
+   "question": "じぶんの みせを もつ＿＿、ちょきんして います。",
+   "options": [
+    "ために",
+    "ように",
+    "のに",
+    "ので"
+   ],
+   "answer": 0,
+   "explanation": "V(từ điển) ために: để (mục đích có chủ ý)."
+  },
+  {
+   "lesson": 42,
+   "question": "この はさみは はなを きる＿＿ つかいます。",
+   "options": [
+    "のに",
+    "ほど",
+    "ので",
+    "しか"
+   ],
+   "answer": 0,
+   "explanation": "V のに つかいます: dùng cho việc."
+  },
+  {
+   "lesson": 42,
+   "question": "わたしは ビールを 5ほん＿＿ のみました。",
+   "options": [
+    "も",
+    "に",
+    "しか",
+    "だけ"
+   ],
+   "answer": 0,
+   "explanation": "số lượng + も: nhấn mạnh nhiều."
+  },
+  {
+   "lesson": 43,
+   "question": "いまにも あめが ふり＿＿です。",
+   "options": [
+    "そう",
+    "よう",
+    "らしい",
+    "はず"
+   ],
+   "answer": 0,
+   "explanation": "V(bỏ ます) そうです: có vẻ sắp xảy ra."
+  },
+  {
+   "lesson": 43,
+   "question": "この ケーキは おいし＿＿です。",
+   "options": [
+    "そう",
+    "さ",
+    "く",
+    "くて"
+   ],
+   "answer": 0,
+   "explanation": "Aい (bỏ い) そうです: trông có vẻ."
+  },
+  {
+   "lesson": 43,
+   "question": "ちょっと たばこを かって ＿＿。",
+   "options": [
+    "きます",
+    "あります",
+    "おきます",
+    "みます"
+   ],
+   "answer": 0,
+   "explanation": "V て きます: đi làm rồi quay lại."
+  },
+  {
+   "lesson": 44,
+   "question": "ゆうべ おさけを のみ＿＿ました。",
+   "options": [
+    "すぎ",
+    "やすい",
+    "にくい",
+    "ながら"
+   ],
+   "answer": 0,
+   "explanation": "V(bỏ ます) すぎます: quá mức."
+  },
+  {
+   "lesson": 44,
+   "question": "この パソコンは つかい＿＿です。",
+   "options": [
+    "やすい",
+    "ながら",
+    "そう",
+    "たい"
+   ],
+   "answer": 0,
+   "explanation": "V(bỏ ます) やすいです: dễ làm."
+  },
+  {
+   "lesson": 44,
+   "question": "おとを おおき＿＿ して ください。",
+   "options": [
+    "く",
+    "に",
+    "な",
+    "くて"
+   ],
+   "answer": 0,
+   "explanation": "Aい → Aく します: làm cho trở nên."
+  },
+  {
+   "lesson": 45,
+   "question": "かじの ＿＿は、エレベーターを つかわないで ください。",
+   "options": [
+    "ばあい",
+    "ため",
+    "とおり",
+    "ところ"
+   ],
+   "answer": 0,
+   "explanation": "N の ばあいは: trường hợp…."
+  },
+  {
+   "lesson": 45,
+   "question": "やくそくを した＿＿、かのじょは きませんでした。",
+   "options": [
+    "のに",
+    "ので",
+    "から",
+    "ために"
+   ],
+   "answer": 0,
+   "explanation": "thể thông thường のに: vậy mà (kết quả trái mong đợi)."
+  },
+  {
+   "lesson": 45,
+   "question": "きょうは にちようび＿＿、はたらかなければ なりません。",
+   "options": [
+    "なのに",
+    "のに",
+    "だのに",
+    "でのに"
+   ],
+   "answer": 0,
+   "explanation": "Danh từ + な のに: vậy mà."
+  },
+  {
+   "lesson": 46,
+   "question": "これから しょくじする ＿＿です。",
+   "options": [
+    "ところ",
+    "そう",
+    "はず",
+    "つもりの"
+   ],
+   "answer": 0,
+   "explanation": "V(từ điển) ところです: sắp làm."
+  },
+  {
+   "lesson": 46,
+   "question": "この パソコンは せんしゅう かった ＿＿です。",
+   "options": [
+    "ばかり",
+    "ところで",
+    "はずだ",
+    "ために"
+   ],
+   "answer": 0,
+   "explanation": "V た ばかりです: vừa mới (theo cảm nhận người nói)."
+  },
+  {
+   "lesson": 46,
+   "question": "ミラーさんは きょう くる ＿＿です。きのう でんわが ありましたから。",
+   "options": [
+    "はず",
+    "ながら",
+    "ばかり",
+    "ところ"
+   ],
+   "answer": 0,
+   "explanation": "thể thông thường はずです: chắc chắn (có căn cứ)."
+  },
+  {
+   "lesson": 47,
+   "question": "てんきよほうに よると、あしたは さむく なる＿＿。",
+   "options": [
+    "そうです",
+    "ましょう",
+    "つもりです",
+    "ところです"
+   ],
+   "answer": 0,
+   "explanation": "thể thông thường そうです: nghe nói (truyền đạt)."
+  },
+  {
+   "lesson": 47,
+   "question": "でんきが きえて います。だれも いない＿＿。",
+   "options": [
+    "ようです",
+    "ましょう",
+    "はずです",
+    "つもりです"
+   ],
+   "answer": 0,
+   "explanation": "thể thông thường ようです: hình như (phán đoán từ tình huống)."
+  },
+  {
+   "lesson": 47,
+   "question": "この スープは へんな あじが ＿＿。",
+   "options": [
+    "します",
+    "あります",
+    "なります",
+    "できます"
+   ],
+   "answer": 0,
+   "explanation": "あじ / におい / おと / こえ が します: cảm nhận bằng giác quan."
+  },
+  {
+   "lesson": 48,
+   "question": "ははは わたしに やさいを ＿＿。",
+   "options": [
+    "たべさせました",
+    "たべたいです",
+    "たべました",
+    "たべて もらいました"
+   ],
+   "answer": 0,
+   "explanation": "N(người) に N を V(sai khiến): bắt ai làm."
+  },
+  {
+   "lesson": 48,
+   "question": "ぶちょうは ミラーさん＿＿ おおさかへ しゅっちょうさせます。",
+   "options": [
+    "を",
+    "が",
+    "で",
+    "へ"
+   ],
+   "answer": 0,
+   "explanation": "Tự động từ ở thể sai khiến: người bị sai khiến đi với を."
+  },
+  {
+   "lesson": 48,
+   "question": "すみませんが、きょうは はやく かえらせて ＿＿。",
+   "options": [
+    "いただけませんか",
+    "くださいましたか",
+    "もらいましたか",
+    "あげませんか"
+   ],
+   "answer": 0,
+   "explanation": "V(sai khiến) て いただけませんか: xin phép làm."
+  },
+  {
+   "lesson": 49,
+   "question": "しゃちょうは もう おかえりに ＿＿。",
+   "options": [
+    "なりました",
+    "しました",
+    "いたしました",
+    "ありました"
+   ],
+   "answer": 0,
+   "explanation": "お V(bỏ ます) に なります: tôn kính ngữ."
+  },
+  {
+   "lesson": 49,
+   "question": "なにを ＿＿か。",
+   "options": [
+    "めしあがります",
+    "おります",
+    "まいります",
+    "もうします"
+   ],
+   "answer": 0,
+   "explanation": "めしあがります: tôn kính ngữ của たべます / のみます."
+  },
+  {
+   "lesson": 49,
+   "question": "こちらで おまち＿＿。",
+   "options": [
+    "ください",
+    "します",
+    "なります",
+    "いたします"
+   ],
+   "answer": 0,
+   "explanation": "お V(bỏ ます) ください: yêu cầu lịch sự."
+  },
+  {
+   "lesson": 50,
+   "question": "にもつを おもち＿＿か。",
+   "options": [
+    "しましょう",
+    "なりましょう",
+    "くださいましょう",
+    "いらっしゃいましょう"
+   ],
+   "answer": 0,
+   "explanation": "お V(bỏ ます) します: khiêm nhường ngữ, làm cho người trên."
+  },
+  {
+   "lesson": 50,
+   "question": "ミラーと ＿＿。アメリカから まいりました。",
+   "options": [
+    "もうします",
+    "おっしゃいます",
+    "いらっしゃいます",
+    "なさいます"
+   ],
+   "answer": 0,
+   "explanation": "もうします: khiêm nhường ngữ của いいます."
+  },
+  {
+   "lesson": 50,
+   "question": "でんわは かいだんの よこに ＿＿。",
+   "options": [
+    "ございます",
+    "いらっしゃいます",
+    "なさいます",
+    "まいります"
+   ],
+   "answer": 0,
+   "explanation": "ございます: cách nói lịch sự của あります."
+  }
  ]
 }

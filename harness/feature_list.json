@@ -14739,6 +14739,80 @@
           "summary": "Approved as a whole; no item-level issues reported. Draft flags removed, file review_status reviewed; the draft test again requires zero drafts. Unit 951/951 and lint clean after the change."
         }
       ]
+    },
+    {
+      "id": "JPN-013",
+      "name": "N4 grammar practice questions (Minna lessons 26-50)",
+      "description": "User-requested 2026-12-13. Mode: STANDARD. Add fill-in-the-blank practice questions for lessons 26-50 in the same shape as the N5 questions (four distinct options, one answer, short main-idea explanation), stored with the N4 grammar and used by the N4 sections Q&A. Original content; unreviewed until the user V2.",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [
+        "JPN-012"
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/japanese/minna-content.ts",
+          "observation": "grammarQuestions feed buildSectionQuiz by the lessons in a section; the lesson quiz picker stays 1-25."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-013-AC1",
+          "description": "Three questions for every lesson 26-50 (75), each with four distinct options, exactly one correct answer that matches the lesson pattern, and a short explanation of the main idea (no text aimed at one wrong option)."
+        },
+        {
+          "id": "JPN-013-AC2",
+          "description": "The Q&A round of each N4 section includes its fill-in questions; N5 questions and the lesson quiz are unchanged."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-013-V1",
+          "description": "Unit tests (question shape, coverage per lesson, N4 section rounds include fill-in items), full unit suite, lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-013-AC1",
+            "JPN-013-AC2"
+          ]
+        },
+        {
+          "id": "JPN-013-V2",
+          "description": "User content review of the 75 questions (answer keys, options, explanations).",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "JPN-013-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "JPN-013-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T05:22:00Z",
+          "revision": "46b2b10eaed5d5ca0a03377699f3ecb26a37e566",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "e4c494e9a690f9d81a93838de3d69df8fcf06e38d6f441fc737799e71504fbb0",
+          "scope": "FE/src/features/japanese/data/minna-grammar-n4.json, FE/src/features/japanese/minna-content.ts, FE/tests/unit/japanese-minna-content.test.ts, harness/content-audit/jpn-013-n4-questions-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npm run typecheck",
+          "summary": "75 N4 questions (3 per lesson 26-50) in minna-grammar-n4.json, joined into grammarQuestions (143 total). New unit tests: per-lesson coverage, blank marker, four distinct options, explanation present, unique prompts, every N4 section Q&A round includes fill-in items. Unit 953/953, lint and typecheck clean. Before writing, every option set was self-checked and ~30 options that could also be grammatical were replaced. E2E not run (data-only change, no UI change)."
+        },
+        {
+          "requirement_id": "JPN-013-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T08:16:09Z",
+          "revision": "46b2b10eaed5d5ca0a03377699f3ecb26a37e566",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "e4c494e9a690f9d81a93838de3d69df8fcf06e38d6f441fc737799e71504fbb0",
+          "scope": "75 N4 questions in FE/src/features/japanese/data/minna-grammar-n4.json; review file harness/content-audit/jpn-013-n4-questions-review.md; same fingerprint scope as V1",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-13 the user answered \"duyệt cả 75 câu, hoàn tất JPN-013\" after being pointed to the review file with every question, options, marked answer and explanation.",
+          "summary": "Approved as a whole; no item-level issues reported. No content change after V1 (fingerprint unchanged)."
+        }
+      ]
     }
   ]
 }

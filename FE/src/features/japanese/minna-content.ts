@@ -26,7 +26,7 @@ export const adverbs = vocabularyData.adverbs as Adverb[];
 export const phrases = vocabularyData.phrases as Phrase[];
 export const kanjiLessons: Record<string, number> = vocabularyData.kanjiLessons;
 export const grammarSections = [...grammarData.sections, supplementData.grammar, ...grammarN4Data.sections] as GrammarSection[];
-export const grammarQuestions = grammarData.questions as GrammarQuestion[];
+export const grammarQuestions = [...grammarData.questions, ...grammarN4Data.questions] as GrammarQuestion[];
 export const lessons = Array.from({ length: 25 }, (_, index) => index + 1);
 export const contentSource = { ...vocabularyData.source, reviewStatus: vocabularyData.review_status };
 export const supplementSource = { ...supplementData.source, reviewStatus: supplementData.review_status };
