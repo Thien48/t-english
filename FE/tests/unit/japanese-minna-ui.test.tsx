@@ -19,7 +19,7 @@ it('filters vocabulary, reveals conjugations and masks meanings until revealed',
   await user.click(screen.getByRole('button', { name: /^Danh từ/ }));
   expect(screen.queryByText(/Danh từ do T-English biên soạn/)).toBeNull();
   await user.click(screen.getByRole('button', { name: /Động từ/ }));
-  expect(screen.getByText('138 / 138 từ')).toBeVisible();
+  expect(screen.getByText('330 / 330 từ')).toBeVisible();
   await user.type(screen.getByRole('searchbox', { name: 'Tìm từ' }), 'viết');
   const card = screen.getByRole('heading', { name: '書きます' }).closest('article')!;
   await user.click(within(card).getByRole('button', { name: 'Xem cách chia' }));

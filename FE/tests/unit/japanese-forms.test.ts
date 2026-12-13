@@ -75,8 +75,10 @@ describe('lookup', () => {
   it('gives no forms for sentences, Vietnamese, unknown words or levels without a list', () => {
     expect(findWordForms('私は本を読みます', 'N5')).toEqual([]);
     expect(findWordForms('xin chào', 'N5')).toEqual([]);
-    expect(findWordForms('しにます', 'N5')).toEqual([]);
-    for (const level of jlptLevels.filter(level => level !== 'N5')) expect(findWordForms('かきます', level)).toEqual([]);
+    expect(findWordForms('しにます', 'N5')).toEqual([]); // lesson 39 (N4) is not part of the N5 list
+    expect(findWordForms('しにます', 'N4').map(entry => entry.word.lesson)).toEqual([39]);
+    expect(findWordForms('しんだ', 'N4').map(entry => entry.word.kana)).toEqual(['しにます']);
+    for (const level of jlptLevels.filter(level => level !== 'N5')) expect(findWordForms('かきます', level)).toEqual([]); // N5 word: no other level lists it
     expect(singleWord('かき ます')).toBe('かきます');
     expect(singleWord('book')).toBe('');
   });

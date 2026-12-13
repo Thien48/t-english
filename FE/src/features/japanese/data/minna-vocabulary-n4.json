@@ -1,0 +1,4521 @@
+{
+ "source": {
+  "name": "T-English original vocabulary in Minna no Nihongo II lesson order (26–50)",
+  "importedAt": "2026-12-13"
+ },
+ "review_status": "reviewed",
+ "reviewNote": "Written for T-English (JPN-014); all five passes approved by the user on 2026-12-13.",
+ "verbs": [
+  {
+   "lesson": 26,
+   "kana": "みます",
+   "kanji": "診ます",
+   "meaning": "khám (bệnh)",
+   "group": "2"
+  },
+  {
+   "lesson": 26,
+   "kana": "さがします",
+   "kanji": "探します",
+   "meaning": "tìm, tìm kiếm",
+   "group": "1"
+  },
+  {
+   "lesson": 26,
+   "kana": "おくれます",
+   "kanji": "遅れます",
+   "meaning": "chậm, muộn (giờ hẹn)",
+   "group": "2"
+  },
+  {
+   "lesson": 26,
+   "kana": "まにあいます",
+   "kanji": "間に合います",
+   "meaning": "kịp (giờ)",
+   "group": "1"
+  },
+  {
+   "lesson": 26,
+   "kana": "やります",
+   "kanji": "やります",
+   "meaning": "làm (thân mật)",
+   "group": "1"
+  },
+  {
+   "lesson": 26,
+   "kana": "ひろいます",
+   "kanji": "拾います",
+   "meaning": "nhặt",
+   "group": "1"
+  },
+  {
+   "lesson": 26,
+   "kana": "れんらくします",
+   "kanji": "連絡します",
+   "meaning": "liên lạc",
+   "group": "3"
+  },
+  {
+   "lesson": 26,
+   "kana": "かたづきます",
+   "kanji": "片付きます",
+   "meaning": "(đồ đạc) được dọn gọn",
+   "group": "1"
+  },
+  {
+   "lesson": 27,
+   "kana": "かいます",
+   "kanji": "飼います",
+   "meaning": "nuôi (động vật)",
+   "group": "1"
+  },
+  {
+   "lesson": 27,
+   "kana": "たてます",
+   "kanji": "建てます",
+   "meaning": "xây, dựng",
+   "group": "2"
+  },
+  {
+   "lesson": 27,
+   "kana": "はしります",
+   "kanji": "走ります",
+   "meaning": "chạy (trên đường)",
+   "group": "1"
+  },
+  {
+   "lesson": 27,
+   "kana": "みえます",
+   "kanji": "見えます",
+   "meaning": "nhìn thấy được",
+   "group": "2"
+  },
+  {
+   "lesson": 27,
+   "kana": "きこえます",
+   "kanji": "聞こえます",
+   "meaning": "nghe thấy được",
+   "group": "2"
+  },
+  {
+   "lesson": 27,
+   "kana": "ひらきます",
+   "kanji": "開きます",
+   "meaning": "mở (lớp học, cửa hàng)",
+   "group": "1"
+  },
+  {
+   "lesson": 28,
+   "kana": "うれます",
+   "kanji": "売れます",
+   "meaning": "bán chạy, được bán",
+   "group": "2"
+  },
+  {
+   "lesson": 28,
+   "kana": "おどります",
+   "kanji": "踊ります",
+   "meaning": "nhảy, múa",
+   "group": "1"
+  },
+  {
+   "lesson": 28,
+   "kana": "かみます",
+   "kanji": "かみます",
+   "meaning": "nhai, cắn",
+   "group": "1"
+  },
+  {
+   "lesson": 28,
+   "kana": "えらびます",
+   "kanji": "選びます",
+   "meaning": "chọn",
+   "group": "1"
+  },
+  {
+   "lesson": 28,
+   "kana": "かよいます",
+   "kanji": "通います",
+   "meaning": "đi học, đi lại (thường xuyên)",
+   "group": "1"
+  },
+  {
+   "lesson": 28,
+   "kana": "メモします",
+   "kanji": "メモします",
+   "meaning": "ghi chép",
+   "group": "3"
+  },
+  {
+   "lesson": 29,
+   "kana": "あきます",
+   "kanji": "開きます",
+   "meaning": "(cửa) mở",
+   "group": "1"
+  },
+  {
+   "lesson": 29,
+   "kana": "しまります",
+   "kanji": "閉まります",
+   "meaning": "(cửa) đóng",
+   "group": "1"
+  },
+  {
+   "lesson": 29,
+   "kana": "つきます",
+   "kanji": "つきます",
+   "meaning": "(đèn) sáng",
+   "group": "1"
+  },
+  {
+   "lesson": 29,
+   "kana": "きえます",
+   "kanji": "消えます",
+   "meaning": "(đèn) tắt",
+   "group": "2"
+  },
+  {
+   "lesson": 29,
+   "kana": "こわれます",
+   "kanji": "壊れます",
+   "meaning": "hỏng, vỡ",
+   "group": "2"
+  },
+  {
+   "lesson": 29,
+   "kana": "われます",
+   "kanji": "割れます",
+   "meaning": "(cốc, kính) vỡ",
+   "group": "2"
+  },
+  {
+   "lesson": 29,
+   "kana": "おれます",
+   "kanji": "折れます",
+   "meaning": "(cành cây) gãy",
+   "group": "2"
+  },
+  {
+   "lesson": 29,
+   "kana": "やぶれます",
+   "kanji": "破れます",
+   "meaning": "(giấy, áo) rách",
+   "group": "2"
+  },
+  {
+   "lesson": 29,
+   "kana": "よごれます",
+   "kanji": "汚れます",
+   "meaning": "bẩn",
+   "group": "2"
+  },
+  {
+   "lesson": 29,
+   "kana": "はずれます",
+   "kanji": "外れます",
+   "meaning": "(cúc áo) tuột",
+   "group": "2"
+  },
+  {
+   "lesson": 29,
+   "kana": "とまります",
+   "kanji": "止まります",
+   "meaning": "(xe) dừng",
+   "group": "1"
+  },
+  {
+   "lesson": 29,
+   "kana": "まちがえます",
+   "kanji": "間違えます",
+   "meaning": "nhầm, sai",
+   "group": "2"
+  },
+  {
+   "lesson": 29,
+   "kana": "おとします",
+   "kanji": "落とします",
+   "meaning": "đánh rơi",
+   "group": "1"
+  },
+  {
+   "lesson": 29,
+   "kana": "かかります",
+   "kanji": "掛かります",
+   "meaning": "(khóa) được khóa",
+   "group": "1"
+  },
+  {
+   "lesson": 30,
+   "kana": "はります",
+   "kanji": "貼ります",
+   "meaning": "dán",
+   "group": "1"
+  },
+  {
+   "lesson": 30,
+   "kana": "かけます",
+   "kanji": "掛けます",
+   "meaning": "treo",
+   "group": "2"
+  },
+  {
+   "lesson": 30,
+   "kana": "かざります",
+   "kanji": "飾ります",
+   "meaning": "trang trí",
+   "group": "1"
+  },
+  {
+   "lesson": 30,
+   "kana": "ならべます",
+   "kanji": "並べます",
+   "meaning": "xếp, bày",
+   "group": "2"
+  },
+  {
+   "lesson": 30,
+   "kana": "うえます",
+   "kanji": "植えます",
+   "meaning": "trồng (cây)",
+   "group": "2"
+  },
+  {
+   "lesson": 30,
+   "kana": "もどします",
+   "kanji": "戻します",
+   "meaning": "trả về (chỗ cũ)",
+   "group": "1"
+  },
+  {
+   "lesson": 30,
+   "kana": "まとめます",
+   "kanji": "まとめます",
+   "meaning": "tóm tắt, gom lại",
+   "group": "2"
+  },
+  {
+   "lesson": 30,
+   "kana": "かたづけます",
+   "kanji": "片付けます",
+   "meaning": "dọn dẹp",
+   "group": "2"
+  },
+  {
+   "lesson": 30,
+   "kana": "しまいます",
+   "kanji": "しまいます",
+   "meaning": "cất vào",
+   "group": "1"
+  },
+  {
+   "lesson": 30,
+   "kana": "きめます",
+   "kanji": "決めます",
+   "meaning": "quyết định",
+   "group": "2"
+  },
+  {
+   "lesson": 30,
+   "kana": "しらせます",
+   "kanji": "知らせます",
+   "meaning": "thông báo",
+   "group": "2"
+  },
+  {
+   "lesson": 30,
+   "kana": "そうだんします",
+   "kanji": "相談します",
+   "meaning": "bàn bạc, trao đổi",
+   "group": "3"
+  },
+  {
+   "lesson": 30,
+   "kana": "よしゅうします",
+   "kanji": "予習します",
+   "meaning": "chuẩn bị bài",
+   "group": "3"
+  },
+  {
+   "lesson": 30,
+   "kana": "ふくしゅうします",
+   "kanji": "復習します",
+   "meaning": "ôn bài",
+   "group": "3"
+  },
+  {
+   "lesson": 31,
+   "kana": "つづけます",
+   "kanji": "続けます",
+   "meaning": "tiếp tục (việc gì)",
+   "group": "2"
+  },
+  {
+   "lesson": 31,
+   "kana": "みつけます",
+   "kanji": "見つけます",
+   "meaning": "tìm thấy",
+   "group": "2"
+  },
+  {
+   "lesson": 31,
+   "kana": "うけます",
+   "kanji": "受けます",
+   "meaning": "dự (thi)",
+   "group": "2"
+  },
+  {
+   "lesson": 31,
+   "kana": "にゅうがくします",
+   "kanji": "入学します",
+   "meaning": "nhập học",
+   "group": "3"
+  },
+  {
+   "lesson": 31,
+   "kana": "そつぎょうします",
+   "kanji": "卒業します",
+   "meaning": "tốt nghiệp",
+   "group": "3"
+  },
+  {
+   "lesson": 31,
+   "kana": "しゅっせきします",
+   "kanji": "出席します",
+   "meaning": "tham dự (cuộc họp)",
+   "group": "3"
+  },
+  {
+   "lesson": 31,
+   "kana": "きゅうけいします",
+   "kanji": "休憩します",
+   "meaning": "nghỉ giải lao",
+   "group": "3"
+  },
+  {
+   "lesson": 31,
+   "kana": "のこります",
+   "kanji": "残ります",
+   "meaning": "còn lại, ở lại",
+   "group": "1"
+  },
+  {
+   "lesson": 32,
+   "kana": "うんどうします",
+   "kanji": "運動します",
+   "meaning": "vận động, tập thể dục",
+   "group": "3"
+  },
+  {
+   "lesson": 32,
+   "kana": "せいこうします",
+   "kanji": "成功します",
+   "meaning": "thành công",
+   "group": "3"
+  },
+  {
+   "lesson": 32,
+   "kana": "しっぱいします",
+   "kanji": "失敗します",
+   "meaning": "thất bại",
+   "group": "3"
+  },
+  {
+   "lesson": 32,
+   "kana": "ごうかくします",
+   "kanji": "合格します",
+   "meaning": "đỗ (kỳ thi)",
+   "group": "3"
+  },
+  {
+   "lesson": 32,
+   "kana": "やみます",
+   "kanji": "やみます",
+   "meaning": "(mưa) tạnh",
+   "group": "1"
+  },
+  {
+   "lesson": 32,
+   "kana": "はれます",
+   "kanji": "晴れます",
+   "meaning": "(trời) nắng, quang",
+   "group": "2"
+  },
+  {
+   "lesson": 32,
+   "kana": "くもります",
+   "kanji": "曇ります",
+   "meaning": "(trời) có mây",
+   "group": "1"
+  },
+  {
+   "lesson": 32,
+   "kana": "つづきます",
+   "kanji": "続きます",
+   "meaning": "(việc gì) tiếp diễn",
+   "group": "1"
+  },
+  {
+   "lesson": 32,
+   "kana": "ひきます",
+   "kanji": "ひきます",
+   "meaning": "bị (cảm)",
+   "group": "1"
+  },
+  {
+   "lesson": 32,
+   "kana": "ひやします",
+   "kanji": "冷やします",
+   "meaning": "làm lạnh",
+   "group": "1"
+  },
+  {
+   "lesson": 32,
+   "kana": "こみます",
+   "kanji": "込みます",
+   "meaning": "(đường) đông, tắc",
+   "group": "1"
+  },
+  {
+   "lesson": 32,
+   "kana": "すきます",
+   "kanji": "すきます",
+   "meaning": "(đường) vắng",
+   "group": "1"
+  },
+  {
+   "lesson": 33,
+   "kana": "にげます",
+   "kanji": "逃げます",
+   "meaning": "chạy trốn",
+   "group": "2"
+  },
+  {
+   "lesson": 33,
+   "kana": "さわぎます",
+   "kanji": "騒ぎます",
+   "meaning": "làm ồn, làm náo loạn",
+   "group": "1"
+  },
+  {
+   "lesson": 33,
+   "kana": "あきらめます",
+   "kanji": "あきらめます",
+   "meaning": "từ bỏ",
+   "group": "2"
+  },
+  {
+   "lesson": 33,
+   "kana": "なげます",
+   "kanji": "投げます",
+   "meaning": "ném",
+   "group": "2"
+  },
+  {
+   "lesson": 33,
+   "kana": "まもります",
+   "kanji": "守ります",
+   "meaning": "tuân thủ, bảo vệ",
+   "group": "1"
+  },
+  {
+   "lesson": 33,
+   "kana": "あげます",
+   "kanji": "上げます",
+   "meaning": "nâng lên, tăng lên",
+   "group": "2"
+  },
+  {
+   "lesson": 33,
+   "kana": "さげます",
+   "kanji": "下げます",
+   "meaning": "hạ xuống, giảm xuống",
+   "group": "2"
+  },
+  {
+   "lesson": 33,
+   "kana": "つたえます",
+   "kanji": "伝えます",
+   "meaning": "truyền đạt, nhắn lại",
+   "group": "2"
+  },
+  {
+   "lesson": 33,
+   "kana": "ちゅういします",
+   "kanji": "注意します",
+   "meaning": "chú ý, nhắc nhở",
+   "group": "3"
+  },
+  {
+   "lesson": 33,
+   "kana": "はずします",
+   "kanji": "外します",
+   "meaning": "rời (chỗ), tháo ra",
+   "group": "1"
+  },
+  {
+   "lesson": 33,
+   "kana": "もどります",
+   "kanji": "戻ります",
+   "meaning": "quay lại",
+   "group": "1"
+  },
+  {
+   "lesson": 34,
+   "kana": "みがきます",
+   "kanji": "磨きます",
+   "meaning": "đánh (răng), đánh bóng",
+   "group": "1"
+  },
+  {
+   "lesson": 34,
+   "kana": "くみたてます",
+   "kanji": "組み立てます",
+   "meaning": "lắp ráp",
+   "group": "2"
+  },
+  {
+   "lesson": 34,
+   "kana": "おります",
+   "kanji": "折ります",
+   "meaning": "gấp, bẻ",
+   "group": "1"
+  },
+  {
+   "lesson": 34,
+   "kana": "きが つきます",
+   "kanji": "気が付きます",
+   "meaning": "nhận ra, để ý",
+   "group": "1"
+  },
+  {
+   "lesson": 34,
+   "kana": "つけます",
+   "kanji": "付けます",
+   "meaning": "chấm (xì dầu)",
+   "group": "2"
+  },
+  {
+   "lesson": 34,
+   "kana": "みつかります",
+   "kanji": "見つかります",
+   "meaning": "được tìm thấy",
+   "group": "1"
+  },
+  {
+   "lesson": 34,
+   "kana": "しつもんします",
+   "kanji": "質問します",
+   "meaning": "đặt câu hỏi",
+   "group": "3"
+  },
+  {
+   "lesson": 34,
+   "kana": "さします",
+   "kanji": "さします",
+   "meaning": "che (ô)",
+   "group": "1"
+  },
+  {
+   "lesson": 34,
+   "kana": "のせます",
+   "kanji": "載せます",
+   "meaning": "đặt lên, chất lên",
+   "group": "2"
+  },
+  {
+   "lesson": 35,
+   "kana": "さきます",
+   "kanji": "咲きます",
+   "meaning": "(hoa) nở",
+   "group": "1"
+  },
+  {
+   "lesson": 35,
+   "kana": "かわります",
+   "kanji": "変わります",
+   "meaning": "thay đổi",
+   "group": "1"
+  },
+  {
+   "lesson": 35,
+   "kana": "こまります",
+   "kanji": "困ります",
+   "meaning": "gặp khó khăn, rắc rối",
+   "group": "1"
+  },
+  {
+   "lesson": 35,
+   "kana": "なおります",
+   "kanji": "治ります",
+   "meaning": "(bệnh) khỏi",
+   "group": "1"
+  },
+  {
+   "lesson": 35,
+   "kana": "なおります",
+   "kanji": "直ります",
+   "meaning": "(đồ hỏng) được sửa xong",
+   "group": "1"
+  },
+  {
+   "lesson": 36,
+   "kana": "とどきます",
+   "kanji": "届きます",
+   "meaning": "(hàng, thư) được gửi đến",
+   "group": "1"
+  },
+  {
+   "lesson": 36,
+   "kana": "うちます",
+   "kanji": "打ちます",
+   "meaning": "gõ, đánh (máy)",
+   "group": "1"
+  },
+  {
+   "lesson": 36,
+   "kana": "ちょきんします",
+   "kanji": "貯金します",
+   "meaning": "tiết kiệm tiền",
+   "group": "3"
+  },
+  {
+   "lesson": 36,
+   "kana": "ふとります",
+   "kanji": "太ります",
+   "meaning": "béo lên",
+   "group": "1"
+  },
+  {
+   "lesson": 36,
+   "kana": "やせます",
+   "kanji": "やせます",
+   "meaning": "gầy đi",
+   "group": "2"
+  },
+  {
+   "lesson": 36,
+   "kana": "すぎます",
+   "kanji": "過ぎます",
+   "meaning": "qua, quá (giờ)",
+   "group": "2"
+  },
+  {
+   "lesson": 36,
+   "kana": "なれます",
+   "kanji": "慣れます",
+   "meaning": "quen với",
+   "group": "2"
+  },
+  {
+   "lesson": 36,
+   "kana": "くさります",
+   "kanji": "腐ります",
+   "meaning": "(đồ ăn) hỏng, thiu",
+   "group": "1"
+  },
+  {
+   "lesson": 37,
+   "kana": "ほめます",
+   "kanji": "褒めます",
+   "meaning": "khen",
+   "group": "2"
+  },
+  {
+   "lesson": 37,
+   "kana": "しかります",
+   "kanji": "しかります",
+   "meaning": "mắng",
+   "group": "1"
+  },
+  {
+   "lesson": 37,
+   "kana": "さそいます",
+   "kanji": "誘います",
+   "meaning": "rủ, mời",
+   "group": "1"
+  },
+  {
+   "lesson": 37,
+   "kana": "しょうたいします",
+   "kanji": "招待します",
+   "meaning": "mời (dự tiệc, sự kiện)",
+   "group": "3"
+  },
+  {
+   "lesson": 37,
+   "kana": "たのみます",
+   "kanji": "頼みます",
+   "meaning": "nhờ",
+   "group": "1"
+  },
+  {
+   "lesson": 37,
+   "kana": "ふみます",
+   "kanji": "踏みます",
+   "meaning": "giẫm",
+   "group": "1"
+  },
+  {
+   "lesson": 37,
+   "kana": "こわします",
+   "kanji": "壊します",
+   "meaning": "làm hỏng",
+   "group": "1"
+  },
+  {
+   "lesson": 37,
+   "kana": "よごします",
+   "kanji": "汚します",
+   "meaning": "làm bẩn",
+   "group": "1"
+  },
+  {
+   "lesson": 37,
+   "kana": "おこないます",
+   "kanji": "行います",
+   "meaning": "tổ chức, tiến hành",
+   "group": "1"
+  },
+  {
+   "lesson": 37,
+   "kana": "ゆしゅつします",
+   "kanji": "輸出します",
+   "meaning": "xuất khẩu",
+   "group": "3"
+  },
+  {
+   "lesson": 37,
+   "kana": "ゆにゅうします",
+   "kanji": "輸入します",
+   "meaning": "nhập khẩu",
+   "group": "3"
+  },
+  {
+   "lesson": 37,
+   "kana": "ほんやくします",
+   "kanji": "翻訳します",
+   "meaning": "dịch (văn bản)",
+   "group": "3"
+  },
+  {
+   "lesson": 37,
+   "kana": "はつめいします",
+   "kanji": "発明します",
+   "meaning": "phát minh",
+   "group": "3"
+  },
+  {
+   "lesson": 37,
+   "kana": "はっけんします",
+   "kanji": "発見します",
+   "meaning": "phát hiện",
+   "group": "3"
+  },
+  {
+   "lesson": 38,
+   "kana": "そだてます",
+   "kanji": "育てます",
+   "meaning": "nuôi dưỡng, trồng",
+   "group": "2"
+  },
+  {
+   "lesson": 38,
+   "kana": "はこびます",
+   "kanji": "運びます",
+   "meaning": "vận chuyển, mang",
+   "group": "1"
+  },
+  {
+   "lesson": 38,
+   "kana": "なくなります",
+   "kanji": "亡くなります",
+   "meaning": "qua đời",
+   "group": "1"
+  },
+  {
+   "lesson": 38,
+   "kana": "にゅういんします",
+   "kanji": "入院します",
+   "meaning": "nhập viện",
+   "group": "3"
+  },
+  {
+   "lesson": 38,
+   "kana": "たいいんします",
+   "kanji": "退院します",
+   "meaning": "ra viện",
+   "group": "3"
+  },
+  {
+   "lesson": 39,
+   "kana": "こたえます",
+   "kanji": "答えます",
+   "meaning": "trả lời (câu hỏi)",
+   "group": "2"
+  },
+  {
+   "lesson": 39,
+   "kana": "たおれます",
+   "kanji": "倒れます",
+   "meaning": "(tòa nhà) đổ, (người) ngã",
+   "group": "2"
+  },
+  {
+   "lesson": 39,
+   "kana": "とおります",
+   "kanji": "通ります",
+   "meaning": "đi qua",
+   "group": "1"
+  },
+  {
+   "lesson": 39,
+   "kana": "しにます",
+   "kanji": "死にます",
+   "meaning": "chết",
+   "group": "1"
+  },
+  {
+   "lesson": 39,
+   "kana": "びっくりします",
+   "kanji": "びっくりします",
+   "meaning": "giật mình",
+   "group": "3"
+  },
+  {
+   "lesson": 39,
+   "kana": "がっかりします",
+   "kanji": "がっかりします",
+   "meaning": "thất vọng",
+   "group": "3"
+  },
+  {
+   "lesson": 39,
+   "kana": "あんしんします",
+   "kanji": "安心します",
+   "meaning": "yên tâm",
+   "group": "3"
+  },
+  {
+   "lesson": 39,
+   "kana": "けんかします",
+   "kanji": "けんかします",
+   "meaning": "cãi nhau",
+   "group": "3"
+  },
+  {
+   "lesson": 39,
+   "kana": "りこんします",
+   "kanji": "離婚します",
+   "meaning": "ly hôn",
+   "group": "3"
+  },
+  {
+   "lesson": 40,
+   "kana": "かぞえます",
+   "kanji": "数えます",
+   "meaning": "đếm",
+   "group": "2"
+  },
+  {
+   "lesson": 40,
+   "kana": "はかります",
+   "kanji": "測ります",
+   "meaning": "đo, cân",
+   "group": "1"
+  },
+  {
+   "lesson": 40,
+   "kana": "たしかめます",
+   "kanji": "確かめます",
+   "meaning": "xác nhận, kiểm tra lại",
+   "group": "2"
+  },
+  {
+   "lesson": 40,
+   "kana": "あいます",
+   "kanji": "合います",
+   "meaning": "(cỡ) vừa",
+   "group": "1"
+  },
+  {
+   "lesson": 40,
+   "kana": "しゅっぱつします",
+   "kanji": "出発します",
+   "meaning": "xuất phát",
+   "group": "3"
+  },
+  {
+   "lesson": 40,
+   "kana": "とうちゃくします",
+   "kanji": "到着します",
+   "meaning": "đến nơi",
+   "group": "3"
+  },
+  {
+   "lesson": 40,
+   "kana": "よいます",
+   "kanji": "酔います",
+   "meaning": "say",
+   "group": "1"
+  },
+  {
+   "lesson": 41,
+   "kana": "いただきます",
+   "kanji": "いただきます",
+   "meaning": "nhận (từ người trên, khiêm nhường)",
+   "group": "1"
+  },
+  {
+   "lesson": 41,
+   "kana": "とりかえます",
+   "kanji": "取り替えます",
+   "meaning": "đổi, thay",
+   "group": "2"
+  },
+  {
+   "lesson": 42,
+   "kana": "つつみます",
+   "kanji": "包みます",
+   "meaning": "gói, bọc",
+   "group": "1"
+  },
+  {
+   "lesson": 42,
+   "kana": "わかします",
+   "kanji": "沸かします",
+   "meaning": "đun sôi",
+   "group": "1"
+  },
+  {
+   "lesson": 42,
+   "kana": "まぜます",
+   "kanji": "混ぜます",
+   "meaning": "trộn",
+   "group": "2"
+  },
+  {
+   "lesson": 42,
+   "kana": "けいさんします",
+   "kanji": "計算します",
+   "meaning": "tính toán",
+   "group": "3"
+  },
+  {
+   "lesson": 42,
+   "kana": "ならびます",
+   "kanji": "並びます",
+   "meaning": "xếp hàng",
+   "group": "1"
+  },
+  {
+   "lesson": 43,
+   "kana": "ふえます",
+   "kanji": "増えます",
+   "meaning": "tăng lên (số lượng)",
+   "group": "2"
+  },
+  {
+   "lesson": 43,
+   "kana": "へります",
+   "kanji": "減ります",
+   "meaning": "giảm đi (số lượng)",
+   "group": "1"
+  },
+  {
+   "lesson": 43,
+   "kana": "あがります",
+   "kanji": "上がります",
+   "meaning": "(giá) tăng lên",
+   "group": "1"
+  },
+  {
+   "lesson": 43,
+   "kana": "さがります",
+   "kanji": "下がります",
+   "meaning": "(giá) giảm xuống",
+   "group": "1"
+  },
+  {
+   "lesson": 43,
+   "kana": "きれます",
+   "kanji": "切れます",
+   "meaning": "đứt",
+   "group": "2"
+  },
+  {
+   "lesson": 43,
+   "kana": "とれます",
+   "kanji": "とれます",
+   "meaning": "(cúc áo) tuột ra",
+   "group": "2"
+  },
+  {
+   "lesson": 43,
+   "kana": "おちます",
+   "kanji": "落ちます",
+   "meaning": "rơi",
+   "group": "2"
+  },
+  {
+   "lesson": 43,
+   "kana": "なくなります",
+   "kanji": "なくなります",
+   "meaning": "hết (xăng)",
+   "group": "1"
+  },
+  {
+   "lesson": 44,
+   "kana": "なきます",
+   "kanji": "泣きます",
+   "meaning": "khóc",
+   "group": "1"
+  },
+  {
+   "lesson": 44,
+   "kana": "わらいます",
+   "kanji": "笑います",
+   "meaning": "cười",
+   "group": "1"
+  },
+  {
+   "lesson": 44,
+   "kana": "ねむります",
+   "kanji": "眠ります",
+   "meaning": "ngủ",
+   "group": "1"
+  },
+  {
+   "lesson": 44,
+   "kana": "かわきます",
+   "kanji": "乾きます",
+   "meaning": "khô",
+   "group": "1"
+  },
+  {
+   "lesson": 44,
+   "kana": "ぬれます",
+   "kanji": "ぬれます",
+   "meaning": "ướt",
+   "group": "2"
+  },
+  {
+   "lesson": 44,
+   "kana": "すべります",
+   "kanji": "滑ります",
+   "meaning": "trượt",
+   "group": "1"
+  },
+  {
+   "lesson": 44,
+   "kana": "ちょうせつします",
+   "kanji": "調節します",
+   "meaning": "điều chỉnh",
+   "group": "3"
+  },
+  {
+   "lesson": 45,
+   "kana": "しんじます",
+   "kanji": "信じます",
+   "meaning": "tin",
+   "group": "2"
+  },
+  {
+   "lesson": 45,
+   "kana": "キャンセルします",
+   "kanji": "キャンセルします",
+   "meaning": "hủy",
+   "group": "3"
+  },
+  {
+   "lesson": 45,
+   "kana": "ほしょうします",
+   "kanji": "保証します",
+   "meaning": "bảo hành, bảo đảm",
+   "group": "3"
+  },
+  {
+   "lesson": 45,
+   "kana": "ゆうしょうします",
+   "kanji": "優勝します",
+   "meaning": "vô địch",
+   "group": "3"
+  },
+  {
+   "lesson": 45,
+   "kana": "なります",
+   "kanji": "鳴ります",
+   "meaning": "(chuông) kêu",
+   "group": "1"
+  },
+  {
+   "lesson": 45,
+   "kana": "セットします",
+   "kanji": "セットします",
+   "meaning": "cài đặt (đồng hồ báo thức)",
+   "group": "3"
+  },
+  {
+   "lesson": 45,
+   "kana": "めが さめます",
+   "kanji": "目が覚めます",
+   "meaning": "tỉnh giấc",
+   "group": "2"
+  },
+  {
+   "lesson": 46,
+   "kana": "わたします",
+   "kanji": "渡します",
+   "meaning": "đưa, trao",
+   "group": "1"
+  },
+  {
+   "lesson": 46,
+   "kana": "むかいます",
+   "kanji": "向かいます",
+   "meaning": "hướng tới, đi về phía",
+   "group": "1"
+  },
+  {
+   "lesson": 47,
+   "kana": "ふきます",
+   "kanji": "吹きます",
+   "meaning": "(gió) thổi",
+   "group": "1"
+  },
+  {
+   "lesson": 47,
+   "kana": "もえます",
+   "kanji": "燃えます",
+   "meaning": "cháy",
+   "group": "2"
+  },
+  {
+   "lesson": 47,
+   "kana": "あつまります",
+   "kanji": "集まります",
+   "meaning": "tập trung, tụ tập",
+   "group": "1"
+  },
+  {
+   "lesson": 47,
+   "kana": "わかれます",
+   "kanji": "別れます",
+   "meaning": "chia tay",
+   "group": "2"
+  },
+  {
+   "lesson": 47,
+   "kana": "しりあいます",
+   "kanji": "知り合います",
+   "meaning": "quen biết",
+   "group": "1"
+  },
+  {
+   "lesson": 48,
+   "kana": "おろします",
+   "kanji": "降ろします",
+   "meaning": "cho xuống, hạ xuống",
+   "group": "1"
+  },
+  {
+   "lesson": 48,
+   "kana": "とどけます",
+   "kanji": "届けます",
+   "meaning": "gửi đến, giao",
+   "group": "2"
+  },
+  {
+   "lesson": 48,
+   "kana": "ろくおんします",
+   "kanji": "録音します",
+   "meaning": "ghi âm",
+   "group": "3"
+  },
+  {
+   "lesson": 48,
+   "kana": "たのしみます",
+   "kanji": "楽しみます",
+   "meaning": "tận hưởng",
+   "group": "1"
+  },
+  {
+   "lesson": 49,
+   "kana": "つとめます",
+   "kanji": "勤めます",
+   "meaning": "làm việc (cho công ty)",
+   "group": "2"
+  },
+  {
+   "lesson": 49,
+   "kana": "すごします",
+   "kanji": "過ごします",
+   "meaning": "trải qua (thời gian)",
+   "group": "1"
+  },
+  {
+   "lesson": 49,
+   "kana": "よります",
+   "kanji": "寄ります",
+   "meaning": "ghé qua",
+   "group": "1"
+  },
+  {
+   "lesson": 49,
+   "kana": "めしあがります",
+   "kanji": "召し上がります",
+   "meaning": "ăn, uống (tôn kính)",
+   "group": "1"
+  },
+  {
+   "lesson": 49,
+   "kana": "ごらんに なります",
+   "kanji": "ご覧になります",
+   "meaning": "xem (tôn kính)",
+   "group": "1"
+  },
+  {
+   "lesson": 50,
+   "kana": "まいります",
+   "kanji": "参ります",
+   "meaning": "đi, đến (khiêm nhường)",
+   "group": "1"
+  },
+  {
+   "lesson": 50,
+   "kana": "おります",
+   "kanji": "おります",
+   "meaning": "ở, có (khiêm nhường)",
+   "group": "1"
+  },
+  {
+   "lesson": 50,
+   "kana": "もうします",
+   "kanji": "申します",
+   "meaning": "nói, tên là (khiêm nhường)",
+   "group": "1"
+  },
+  {
+   "lesson": 50,
+   "kana": "いたします",
+   "kanji": "いたします",
+   "meaning": "làm (khiêm nhường)",
+   "group": "1"
+  },
+  {
+   "lesson": 50,
+   "kana": "はいけんします",
+   "kanji": "拝見します",
+   "meaning": "xem (khiêm nhường)",
+   "group": "3"
+  },
+  {
+   "lesson": 50,
+   "kana": "ぞんじます",
+   "kanji": "存じます",
+   "meaning": "biết, nghĩ (khiêm nhường)",
+   "group": "2"
+  },
+  {
+   "lesson": 50,
+   "kana": "うかがいます",
+   "kanji": "伺います",
+   "meaning": "hỏi, đến thăm (khiêm nhường)",
+   "group": "1"
+  },
+  {
+   "lesson": 50,
+   "kana": "おめに かかります",
+   "kanji": "お目にかかります",
+   "meaning": "gặp (khiêm nhường)",
+   "group": "1"
+  },
+  {
+   "lesson": 50,
+   "kana": "きんちょうします",
+   "kanji": "緊張します",
+   "meaning": "hồi hộp, căng thẳng",
+   "group": "3"
+  },
+  {
+   "lesson": 50,
+   "kana": "ほうそうします",
+   "kanji": "放送します",
+   "meaning": "phát sóng",
+   "group": "3"
+  },
+  {
+   "lesson": 50,
+   "kana": "かないます",
+   "kanji": "叶います",
+   "meaning": "(ước mơ) thành hiện thực",
+   "group": "1"
+  }
+ ],
+ "adjectives": [
+  {
+   "lesson": 27,
+   "kana": "しんぱい",
+   "kanji": "心配",
+   "meaning": "lo lắng",
+   "kind": "na"
+  },
+  {
+   "lesson": 28,
+   "kana": "まじめ",
+   "kanji": "まじめ",
+   "meaning": "nghiêm túc, chăm chỉ",
+   "kind": "na"
+  },
+  {
+   "lesson": 28,
+   "kana": "ねっしん",
+   "kanji": "熱心",
+   "meaning": "nhiệt tình",
+   "kind": "na"
+  },
+  {
+   "lesson": 28,
+   "kana": "えらい",
+   "kanji": "偉い",
+   "meaning": "vĩ đại, đáng khâm phục",
+   "kind": "i"
+  },
+  {
+   "lesson": 32,
+   "kana": "じゅうぶん",
+   "kanji": "十分",
+   "meaning": "đủ",
+   "kind": "na"
+  },
+  {
+   "lesson": 32,
+   "kana": "おかしい",
+   "kanji": "おかしい",
+   "meaning": "lạ, buồn cười",
+   "kind": "i"
+  },
+  {
+   "lesson": 32,
+   "kana": "うるさい",
+   "kanji": "うるさい",
+   "meaning": "ồn ào",
+   "kind": "i"
+  },
+  {
+   "lesson": 33,
+   "kana": "だめ",
+   "kanji": "だめ",
+   "meaning": "không được, hỏng",
+   "kind": "na"
+  },
+  {
+   "lesson": 34,
+   "kana": "にがい",
+   "kanji": "苦い",
+   "meaning": "đắng",
+   "kind": "i"
+  },
+  {
+   "lesson": 35,
+   "kana": "らく",
+   "kanji": "楽",
+   "meaning": "nhàn, dễ chịu",
+   "kind": "na"
+  },
+  {
+   "lesson": 35,
+   "kana": "ただしい",
+   "kanji": "正しい",
+   "meaning": "đúng",
+   "kind": "i"
+  },
+  {
+   "lesson": 35,
+   "kana": "めずらしい",
+   "kanji": "珍しい",
+   "meaning": "hiếm, lạ",
+   "kind": "i"
+  },
+  {
+   "lesson": 36,
+   "kana": "かたい",
+   "kanji": "硬い",
+   "meaning": "cứng",
+   "kind": "i"
+  },
+  {
+   "lesson": 36,
+   "kana": "やわらかい",
+   "kanji": "軟らかい",
+   "meaning": "mềm",
+   "kind": "i"
+  },
+  {
+   "lesson": 38,
+   "kana": "はずかしい",
+   "kanji": "恥ずかしい",
+   "meaning": "xấu hổ",
+   "kind": "i"
+  },
+  {
+   "lesson": 39,
+   "kana": "ふくざつ",
+   "kanji": "複雑",
+   "meaning": "phức tạp",
+   "kind": "na"
+  },
+  {
+   "lesson": 39,
+   "kana": "じゃま",
+   "kanji": "邪魔",
+   "meaning": "phiền, vướng",
+   "kind": "na"
+  },
+  {
+   "lesson": 39,
+   "kana": "かなしい",
+   "kanji": "悲しい",
+   "meaning": "buồn",
+   "kind": "i"
+  },
+  {
+   "lesson": 39,
+   "kana": "きたない",
+   "kanji": "汚い",
+   "meaning": "bẩn",
+   "kind": "i"
+  },
+  {
+   "lesson": 40,
+   "kana": "ひつよう",
+   "kanji": "必要",
+   "meaning": "cần thiết",
+   "kind": "na"
+  },
+  {
+   "lesson": 42,
+   "kana": "じょうぶ",
+   "kanji": "丈夫",
+   "meaning": "bền, chắc khỏe",
+   "kind": "na"
+  },
+  {
+   "lesson": 43,
+   "kana": "へん",
+   "kanji": "変",
+   "meaning": "lạ, kỳ quặc",
+   "kind": "na"
+  },
+  {
+   "lesson": 43,
+   "kana": "しあわせ",
+   "kanji": "幸せ",
+   "meaning": "hạnh phúc",
+   "kind": "na"
+  },
+  {
+   "lesson": 43,
+   "kana": "うまい",
+   "kanji": "うまい",
+   "meaning": "ngon, giỏi",
+   "kind": "i"
+  },
+  {
+   "lesson": 43,
+   "kana": "まずい",
+   "kanji": "まずい",
+   "meaning": "dở, không ngon",
+   "kind": "i"
+  },
+  {
+   "lesson": 44,
+   "kana": "あんぜん",
+   "kanji": "安全",
+   "meaning": "an toàn",
+   "kind": "na"
+  },
+  {
+   "lesson": 44,
+   "kana": "こい",
+   "kanji": "濃い",
+   "meaning": "đậm, đặc",
+   "kind": "i"
+  },
+  {
+   "lesson": 44,
+   "kana": "うすい",
+   "kanji": "薄い",
+   "meaning": "nhạt, mỏng",
+   "kind": "i"
+  },
+  {
+   "lesson": 44,
+   "kana": "あつい",
+   "kanji": "厚い",
+   "meaning": "dày",
+   "kind": "i"
+  },
+  {
+   "lesson": 44,
+   "kana": "ふとい",
+   "kanji": "太い",
+   "meaning": "to, mập",
+   "kind": "i"
+  },
+  {
+   "lesson": 44,
+   "kana": "ほそい",
+   "kanji": "細い",
+   "meaning": "mảnh, gầy",
+   "kind": "i"
+  },
+  {
+   "lesson": 47,
+   "kana": "きびしい",
+   "kanji": "厳しい",
+   "meaning": "nghiêm khắc",
+   "kind": "i"
+  },
+  {
+   "lesson": 47,
+   "kana": "ひどい",
+   "kanji": "ひどい",
+   "meaning": "tồi tệ, quá đáng",
+   "kind": "i"
+  },
+  {
+   "lesson": 47,
+   "kana": "こわい",
+   "kanji": "怖い",
+   "meaning": "sợ, đáng sợ",
+   "kind": "i"
+  },
+  {
+   "lesson": 48,
+   "kana": "いや",
+   "kanji": "嫌",
+   "meaning": "ghét, không thích",
+   "kind": "na"
+  }
+ ],
+ "adverbs": [
+  {
+   "lesson": 26,
+   "kana": "ずいぶん",
+   "kanji": "ずいぶん",
+   "meaning": "khá, rất (hơn mức nghĩ)",
+   "example": "ずいぶん じょうずに なりましたね。",
+   "exampleMeaning": "Bạn giỏi lên nhiều quá nhỉ."
+  },
+  {
+   "lesson": 26,
+   "kana": "ちょくせつ",
+   "kanji": "直接",
+   "meaning": "trực tiếp",
+   "example": "せんせいに ちょくせつ ききます。",
+   "exampleMeaning": "Tôi hỏi trực tiếp thầy giáo."
+  },
+  {
+   "lesson": 26,
+   "kana": "いつでも",
+   "kanji": "いつでも",
+   "meaning": "bất cứ lúc nào",
+   "example": "いつでも でんわして ください。",
+   "exampleMeaning": "Bạn cứ gọi điện bất cứ lúc nào."
+  },
+  {
+   "lesson": 26,
+   "kana": "どこでも",
+   "kanji": "どこでも",
+   "meaning": "bất cứ đâu",
+   "example": "この カードは どこでも つかえます。",
+   "exampleMeaning": "Thẻ này dùng được ở bất cứ đâu."
+  },
+  {
+   "lesson": 26,
+   "kana": "だれでも",
+   "kanji": "だれでも",
+   "meaning": "bất cứ ai",
+   "example": "だれでも さんか できます。",
+   "exampleMeaning": "Bất cứ ai cũng có thể tham gia."
+  },
+  {
+   "lesson": 26,
+   "kana": "なんでも",
+   "kanji": "何でも",
+   "meaning": "bất cứ cái gì",
+   "example": "なんでも たべます。",
+   "exampleMeaning": "Tôi ăn bất cứ thứ gì."
+  },
+  {
+   "lesson": 27,
+   "kana": "はっきり",
+   "kanji": "はっきり",
+   "meaning": "rõ ràng",
+   "example": "もう すこし はっきり いって ください。",
+   "exampleMeaning": "Hãy nói rõ hơn một chút."
+  },
+  {
+   "lesson": 27,
+   "kana": "ほとんど",
+   "kanji": "ほとんど",
+   "meaning": "hầu hết, gần như",
+   "example": "しゅくだいは ほとんど おわりました。",
+   "exampleMeaning": "Bài tập tôi làm gần xong rồi."
+  },
+  {
+   "lesson": 27,
+   "kana": "ほかの",
+   "kanji": "ほかの",
+   "meaning": "~ khác",
+   "example": "ほかの いろは ありますか。",
+   "exampleMeaning": "Có màu khác không ạ?"
+  },
+  {
+   "lesson": 28,
+   "kana": "しばらく",
+   "kanji": "しばらく",
+   "meaning": "một lúc, một thời gian",
+   "example": "しばらく おまち ください。",
+   "exampleMeaning": "Xin vui lòng đợi một lát."
+  },
+  {
+   "lesson": 28,
+   "kana": "たいてい",
+   "kanji": "たいてい",
+   "meaning": "thường thường, phần lớn",
+   "example": "にちようびは たいてい うちに います。",
+   "exampleMeaning": "Chủ nhật tôi thường ở nhà."
+  },
+  {
+   "lesson": 28,
+   "kana": "それに",
+   "kanji": "それに",
+   "meaning": "hơn nữa, thêm vào đó",
+   "example": "この へやは ひろいです。それに やすいです。",
+   "exampleMeaning": "Phòng này rộng. Hơn nữa lại rẻ."
+  },
+  {
+   "lesson": 28,
+   "kana": "それで",
+   "kanji": "それで",
+   "meaning": "vì thế, do đó",
+   "example": "あめが ふりました。それで しあいは ちゅうしに なりました。",
+   "exampleMeaning": "Trời mưa. Vì thế trận đấu bị hủy."
+  },
+  {
+   "lesson": 29,
+   "kana": "たしか",
+   "kanji": "確か",
+   "meaning": "nếu tôi nhớ không nhầm thì",
+   "example": "たしか この へんに ありました。",
+   "exampleMeaning": "Nếu tôi nhớ không nhầm thì nó ở quanh đây."
+  },
+  {
+   "lesson": 32,
+   "kana": "おそく",
+   "kanji": "遅く",
+   "meaning": "muộn",
+   "example": "ゆうべ おそく かえりました。",
+   "exampleMeaning": "Tối qua tôi về muộn."
+  },
+  {
+   "lesson": 32,
+   "kana": "こんなに",
+   "kanji": "こんなに",
+   "meaning": "như thế này, đến thế này",
+   "example": "こんなに おいしい りょうりは はじめてです。",
+   "exampleMeaning": "Lần đầu tiên tôi ăn món ngon thế này."
+  },
+  {
+   "lesson": 32,
+   "kana": "そんなに",
+   "kanji": "そんなに",
+   "meaning": "như thế đó, đến thế",
+   "example": "そんなに いそがなくても いいですよ。",
+   "exampleMeaning": "Không cần vội đến thế đâu."
+  },
+  {
+   "lesson": 32,
+   "kana": "もしかしたら",
+   "kanji": "もしかしたら",
+   "meaning": "không chừng, có lẽ",
+   "example": "もしかしたら あした ゆきが ふるかも しれません。",
+   "exampleMeaning": "Không chừng ngày mai tuyết rơi."
+  },
+  {
+   "lesson": 33,
+   "kana": "どういう ～",
+   "kanji": "どういう ～",
+   "meaning": "~ như thế nào",
+   "example": "これは どういう いみですか。",
+   "exampleMeaning": "Cái này có nghĩa là gì?"
+  },
+  {
+   "lesson": 33,
+   "kana": "あと ～",
+   "kanji": "あと ～",
+   "meaning": "còn ~ (nữa)",
+   "example": "あと 5ふんで しあいが はじまります。",
+   "exampleMeaning": "Còn 5 phút nữa trận đấu bắt đầu."
+  },
+  {
+   "lesson": 34,
+   "kana": "ゆうべ",
+   "kanji": "ゆうべ",
+   "meaning": "tối qua",
+   "example": "ゆうべ おそくまで テレビを みました。",
+   "exampleMeaning": "Tối qua tôi xem TV đến khuya."
+  },
+  {
+   "lesson": 34,
+   "kana": "さっき",
+   "kanji": "さっき",
+   "meaning": "lúc nãy",
+   "example": "さっき でんわが ありましたよ。",
+   "exampleMeaning": "Lúc nãy có điện thoại đấy."
+  },
+  {
+   "lesson": 35,
+   "kana": "もっと",
+   "kanji": "もっと",
+   "meaning": "hơn nữa",
+   "example": "もっと ゆっくり はなして ください。",
+   "exampleMeaning": "Hãy nói chậm hơn nữa."
+  },
+  {
+   "lesson": 35,
+   "kana": "はじめに",
+   "kanji": "初めに",
+   "meaning": "trước hết, đầu tiên",
+   "example": "はじめに なまえを かいて ください。",
+   "exampleMeaning": "Trước hết hãy viết tên."
+  },
+  {
+   "lesson": 36,
+   "kana": "やっと",
+   "kanji": "やっと",
+   "meaning": "cuối cùng thì, mãi mới",
+   "example": "やっと しゅくだいが おわりました。",
+   "exampleMeaning": "Mãi tôi mới làm xong bài tập."
+  },
+  {
+   "lesson": 36,
+   "kana": "かなり",
+   "kanji": "かなり",
+   "meaning": "khá",
+   "example": "きょうは かなり さむいですね。",
+   "exampleMeaning": "Hôm nay khá lạnh nhỉ."
+  },
+  {
+   "lesson": 36,
+   "kana": "かならず",
+   "kanji": "必ず",
+   "meaning": "nhất định, chắc chắn",
+   "example": "あしたは かならず きて ください。",
+   "exampleMeaning": "Ngày mai nhất định phải đến nhé."
+  },
+  {
+   "lesson": 36,
+   "kana": "ぜったいに",
+   "kanji": "絶対に",
+   "meaning": "tuyệt đối",
+   "example": "この ことは ぜったいに わすれません。",
+   "exampleMeaning": "Tôi tuyệt đối không quên chuyện này."
+  },
+  {
+   "lesson": 36,
+   "kana": "じょうずに",
+   "kanji": "上手に",
+   "meaning": "giỏi, khéo",
+   "example": "にほんごが じょうずに はなせるように なりたいです。",
+   "exampleMeaning": "Tôi muốn nói giỏi tiếng Nhật."
+  },
+  {
+   "lesson": 36,
+   "kana": "できるだけ",
+   "kanji": "できるだけ",
+   "meaning": "cố gắng hết mức có thể",
+   "example": "できるだけ はやく かえります。",
+   "exampleMeaning": "Tôi sẽ cố về sớm nhất có thể."
+  },
+  {
+   "lesson": 36,
+   "kana": "このごろ",
+   "kanji": "このごろ",
+   "meaning": "dạo này",
+   "example": "このごろ よく ねられません。",
+   "exampleMeaning": "Dạo này tôi không ngủ ngon được."
+  },
+  {
+   "lesson": 39,
+   "kana": "おおぜい",
+   "kanji": "大勢",
+   "meaning": "đông người",
+   "example": "こうえんに ひとが おおぜい います。",
+   "exampleMeaning": "Ở công viên có đông người."
+  },
+  {
+   "lesson": 42,
+   "kana": "いっしょうけんめい",
+   "kanji": "一生懸命",
+   "meaning": "hết sức, chăm chỉ",
+   "example": "いっしょうけんめい べんきょうして います。",
+   "exampleMeaning": "Tôi đang học hết sức mình."
+  },
+  {
+   "lesson": 42,
+   "kana": "なぜ",
+   "kanji": "なぜ",
+   "meaning": "tại sao",
+   "example": "なぜ おくれたんですか。",
+   "exampleMeaning": "Tại sao bạn đến muộn?"
+  },
+  {
+   "lesson": 43,
+   "kana": "いまにも",
+   "kanji": "今にも",
+   "meaning": "sắp sửa (đến nơi)",
+   "example": "いまにも あめが ふりそうです。",
+   "exampleMeaning": "Trời sắp mưa đến nơi."
+  },
+  {
+   "lesson": 45,
+   "kana": "きゅうに",
+   "kanji": "急に",
+   "meaning": "đột nhiên",
+   "example": "きゅうに あめが ふりだしました。",
+   "exampleMeaning": "Trời đột nhiên đổ mưa."
+  },
+  {
+   "lesson": 45,
+   "kana": "むりに",
+   "kanji": "無理に",
+   "meaning": "cố ép, gượng ép",
+   "example": "むりに たべなくても いいですよ。",
+   "exampleMeaning": "Không cần cố ăn đâu."
+  },
+  {
+   "lesson": 46,
+   "kana": "たったいま",
+   "kanji": "たった今",
+   "meaning": "vừa mới (ngay lúc này)",
+   "example": "たったいま かいぎが おわった ところです。",
+   "exampleMeaning": "Cuộc họp vừa mới kết thúc."
+  },
+  {
+   "lesson": 47,
+   "kana": "どうも",
+   "kanji": "どうも",
+   "meaning": "hình như, có vẻ",
+   "example": "どうも かぜを ひいたようです。",
+   "exampleMeaning": "Hình như tôi bị cảm rồi."
+  },
+  {
+   "lesson": 48,
+   "kana": "じゆうに",
+   "kanji": "自由に",
+   "meaning": "tự do",
+   "example": "どうぞ じゆうに つかって ください。",
+   "exampleMeaning": "Xin cứ sử dụng tự do."
+  },
+  {
+   "lesson": 48,
+   "kana": "それまでに",
+   "kanji": "それまでに",
+   "meaning": "trước lúc đó",
+   "example": "5じに しめます。それまでに だして ください。",
+   "exampleMeaning": "5 giờ đóng cửa. Hãy nộp trước lúc đó."
+  },
+  {
+   "lesson": 49,
+   "kana": "たまに",
+   "kanji": "たまに",
+   "meaning": "thỉnh thoảng",
+   "example": "たまに えいがを みに いきます。",
+   "exampleMeaning": "Thỉnh thoảng tôi đi xem phim."
+  },
+  {
+   "lesson": 49,
+   "kana": "どなたでも",
+   "kanji": "どなたでも",
+   "meaning": "bất cứ ai (lịch sự)",
+   "example": "どなたでも さんか できます。",
+   "exampleMeaning": "Bất cứ ai cũng có thể tham gia."
+  },
+  {
+   "lesson": 50,
+   "kana": "こころから",
+   "kanji": "心から",
+   "meaning": "từ đáy lòng",
+   "example": "こころから おれいを もうしあげます。",
+   "exampleMeaning": "Tôi xin chân thành cảm ơn từ đáy lòng."
+  }
+ ],
+ "nouns": [
+  {
+   "lesson": 26,
+   "kana": "きぶん",
+   "kanji": "気分",
+   "meaning": "tâm trạng, cảm giác (trong người)"
+  },
+  {
+   "lesson": 26,
+   "kana": "うんどうかい",
+   "kanji": "運動会",
+   "meaning": "hội thao"
+  },
+  {
+   "lesson": 26,
+   "kana": "ぼんおどり",
+   "kanji": "盆踊り",
+   "meaning": "múa Bon (lễ hội mùa hè)"
+  },
+  {
+   "lesson": 26,
+   "kana": "フリーマーケット",
+   "kanji": "フリーマーケット",
+   "meaning": "chợ đồ cũ"
+  },
+  {
+   "lesson": 26,
+   "kana": "ばしょ",
+   "kanji": "場所",
+   "meaning": "địa điểm"
+  },
+  {
+   "lesson": 26,
+   "kana": "ボランティア",
+   "kanji": "ボランティア",
+   "meaning": "tình nguyện viên"
+  },
+  {
+   "lesson": 26,
+   "kana": "さいふ",
+   "kanji": "財布",
+   "meaning": "cái ví"
+  },
+  {
+   "lesson": 26,
+   "kana": "ごみ",
+   "kanji": "ごみ",
+   "meaning": "rác"
+  },
+  {
+   "lesson": 26,
+   "kana": "こっかいぎじどう",
+   "kanji": "国会議事堂",
+   "meaning": "tòa nhà Quốc hội"
+  },
+  {
+   "lesson": 26,
+   "kana": "へいじつ",
+   "kanji": "平日",
+   "meaning": "ngày thường (trong tuần)"
+  },
+  {
+   "lesson": 26,
+   "kana": "～べん",
+   "kanji": "～弁",
+   "meaning": "giọng, tiếng địa phương ~"
+  },
+  {
+   "lesson": 26,
+   "kana": "こんど",
+   "kanji": "今度",
+   "meaning": "lần tới"
+  },
+  {
+   "lesson": 26,
+   "kana": "もえる ごみ",
+   "kanji": "燃えるごみ",
+   "meaning": "rác cháy được"
+  },
+  {
+   "lesson": 26,
+   "kana": "おきば",
+   "kanji": "置き場",
+   "meaning": "chỗ để"
+  },
+  {
+   "lesson": 26,
+   "kana": "よこ",
+   "kanji": "横",
+   "meaning": "bên cạnh"
+  },
+  {
+   "lesson": 26,
+   "kana": "びん",
+   "kanji": "瓶",
+   "meaning": "chai, lọ"
+  },
+  {
+   "lesson": 26,
+   "kana": "かん",
+   "kanji": "缶",
+   "meaning": "lon, hộp kim loại"
+  },
+  {
+   "lesson": 26,
+   "kana": "ガス",
+   "kanji": "ガス",
+   "meaning": "ga, khí đốt"
+  },
+  {
+   "lesson": 26,
+   "kana": "～がいしゃ",
+   "kanji": "～会社",
+   "meaning": "công ty ~"
+  },
+  {
+   "lesson": 26,
+   "kana": "うちゅう",
+   "kanji": "宇宙",
+   "meaning": "vũ trụ"
+  },
+  {
+   "lesson": 26,
+   "kana": "ちきゅう",
+   "kanji": "地球",
+   "meaning": "trái đất"
+  },
+  {
+   "lesson": 27,
+   "kana": "ペット",
+   "kanji": "ペット",
+   "meaning": "thú cưng"
+  },
+  {
+   "lesson": 27,
+   "kana": "とり",
+   "kanji": "鳥",
+   "meaning": "con chim"
+  },
+  {
+   "lesson": 27,
+   "kana": "こえ",
+   "kanji": "声",
+   "meaning": "giọng, tiếng (người, động vật)"
+  },
+  {
+   "lesson": 27,
+   "kana": "なみ",
+   "kanji": "波",
+   "meaning": "sóng"
+  },
+  {
+   "lesson": 27,
+   "kana": "はなび",
+   "kanji": "花火",
+   "meaning": "pháo hoa"
+  },
+  {
+   "lesson": 27,
+   "kana": "けしき",
+   "kanji": "景色",
+   "meaning": "phong cảnh"
+  },
+  {
+   "lesson": 27,
+   "kana": "ひるま",
+   "kanji": "昼間",
+   "meaning": "ban ngày"
+  },
+  {
+   "lesson": 27,
+   "kana": "むかし",
+   "kanji": "昔",
+   "meaning": "ngày xưa"
+  },
+  {
+   "lesson": 27,
+   "kana": "どうぐ",
+   "kanji": "道具",
+   "meaning": "dụng cụ"
+  },
+  {
+   "lesson": 27,
+   "kana": "つうしんはんばい",
+   "kanji": "通信販売",
+   "meaning": "bán hàng qua bưu điện, mạng"
+  },
+  {
+   "lesson": 27,
+   "kana": "クリーニング",
+   "kanji": "クリーニング",
+   "meaning": "giặt là, tiệm giặt"
+  },
+  {
+   "lesson": 27,
+   "kana": "マンション",
+   "kanji": "マンション",
+   "meaning": "chung cư"
+  },
+  {
+   "lesson": 27,
+   "kana": "だいどころ",
+   "kanji": "台所",
+   "meaning": "nhà bếp"
+  },
+  {
+   "lesson": 27,
+   "kana": "～きょうしつ",
+   "kanji": "～教室",
+   "meaning": "lớp học ~"
+  },
+  {
+   "lesson": 27,
+   "kana": "パーティールーム",
+   "kanji": "パーティールーム",
+   "meaning": "phòng tiệc"
+  },
+  {
+   "lesson": 27,
+   "kana": "～ご",
+   "kanji": "～後",
+   "meaning": "sau ~ (thời gian)"
+  },
+  {
+   "lesson": 28,
+   "kana": "しゅうかん",
+   "kanji": "習慣",
+   "meaning": "tập quán, thói quen"
+  },
+  {
+   "lesson": 28,
+   "kana": "けいけん",
+   "kanji": "経験",
+   "meaning": "kinh nghiệm"
+  },
+  {
+   "lesson": 28,
+   "kana": "ちから",
+   "kanji": "力",
+   "meaning": "sức lực, năng lực"
+  },
+  {
+   "lesson": 28,
+   "kana": "にんき",
+   "kanji": "人気",
+   "meaning": "được yêu thích"
+  },
+  {
+   "lesson": 28,
+   "kana": "かたち",
+   "kanji": "形",
+   "meaning": "hình dáng"
+  },
+  {
+   "lesson": 28,
+   "kana": "いろ",
+   "kanji": "色",
+   "meaning": "màu sắc"
+  },
+  {
+   "lesson": 28,
+   "kana": "あじ",
+   "kanji": "味",
+   "meaning": "vị"
+  },
+  {
+   "lesson": 28,
+   "kana": "ガム",
+   "kanji": "ガム",
+   "meaning": "kẹo cao su"
+  },
+  {
+   "lesson": 28,
+   "kana": "しなもの",
+   "kanji": "品物",
+   "meaning": "hàng hóa"
+  },
+  {
+   "lesson": 28,
+   "kana": "ねだん",
+   "kanji": "値段",
+   "meaning": "giá cả"
+  },
+  {
+   "lesson": 28,
+   "kana": "きゅうりょう",
+   "kanji": "給料",
+   "meaning": "tiền lương"
+  },
+  {
+   "lesson": 28,
+   "kana": "ボーナス",
+   "kanji": "ボーナス",
+   "meaning": "tiền thưởng"
+  },
+  {
+   "lesson": 28,
+   "kana": "ばんぐみ",
+   "kanji": "番組",
+   "meaning": "chương trình (TV, radio)"
+  },
+  {
+   "lesson": 28,
+   "kana": "ドラマ",
+   "kanji": "ドラマ",
+   "meaning": "phim truyền hình"
+  },
+  {
+   "lesson": 28,
+   "kana": "しょうせつ",
+   "kanji": "小説",
+   "meaning": "tiểu thuyết"
+  },
+  {
+   "lesson": 28,
+   "kana": "しょうせつか",
+   "kanji": "小説家",
+   "meaning": "nhà văn, tiểu thuyết gia"
+  },
+  {
+   "lesson": 28,
+   "kana": "かしゅ",
+   "kanji": "歌手",
+   "meaning": "ca sĩ"
+  },
+  {
+   "lesson": 28,
+   "kana": "かんりにん",
+   "kanji": "管理人",
+   "meaning": "người quản lý (tòa nhà)"
+  },
+  {
+   "lesson": 28,
+   "kana": "むすこ",
+   "kanji": "息子",
+   "meaning": "con trai (của mình)"
+  },
+  {
+   "lesson": 28,
+   "kana": "むすこさん",
+   "kanji": "息子さん",
+   "meaning": "con trai (của người khác)"
+  },
+  {
+   "lesson": 28,
+   "kana": "むすめ",
+   "kanji": "娘",
+   "meaning": "con gái (của mình)"
+  },
+  {
+   "lesson": 28,
+   "kana": "むすめさん",
+   "kanji": "娘さん",
+   "meaning": "con gái (của người khác)"
+  },
+  {
+   "lesson": 28,
+   "kana": "じぶん",
+   "kanji": "自分",
+   "meaning": "bản thân, tự mình"
+  },
+  {
+   "lesson": 28,
+   "kana": "しょうらい",
+   "kanji": "将来",
+   "meaning": "tương lai"
+  },
+  {
+   "lesson": 29,
+   "kana": "さら",
+   "kanji": "皿",
+   "meaning": "cái đĩa"
+  },
+  {
+   "lesson": 29,
+   "kana": "ちゃわん",
+   "kanji": "茶碗",
+   "meaning": "bát ăn cơm"
+  },
+  {
+   "lesson": 29,
+   "kana": "コップ",
+   "kanji": "コップ",
+   "meaning": "cái cốc"
+  },
+  {
+   "lesson": 29,
+   "kana": "ガラス",
+   "kanji": "ガラス",
+   "meaning": "kính, thủy tinh"
+  },
+  {
+   "lesson": 29,
+   "kana": "ふくろ",
+   "kanji": "袋",
+   "meaning": "cái túi"
+  },
+  {
+   "lesson": 29,
+   "kana": "しょるい",
+   "kanji": "書類",
+   "meaning": "giấy tờ, tài liệu"
+  },
+  {
+   "lesson": 29,
+   "kana": "えだ",
+   "kanji": "枝",
+   "meaning": "cành cây"
+  },
+  {
+   "lesson": 29,
+   "kana": "えきいん",
+   "kanji": "駅員",
+   "meaning": "nhân viên nhà ga"
+  },
+  {
+   "lesson": 29,
+   "kana": "こうばん",
+   "kanji": "交番",
+   "meaning": "đồn cảnh sát (nhỏ)"
+  },
+  {
+   "lesson": 29,
+   "kana": "スピーチ",
+   "kanji": "スピーチ",
+   "meaning": "bài phát biểu"
+  },
+  {
+   "lesson": 29,
+   "kana": "へんじ",
+   "kanji": "返事",
+   "meaning": "câu trả lời, hồi âm"
+  },
+  {
+   "lesson": 29,
+   "kana": "わすれもの",
+   "kanji": "忘れ物",
+   "meaning": "đồ để quên"
+  },
+  {
+   "lesson": 29,
+   "kana": "あみだな",
+   "kanji": "網棚",
+   "meaning": "giá để hành lý (trên tàu)"
+  },
+  {
+   "lesson": 29,
+   "kana": "～がわ",
+   "kanji": "～側",
+   "meaning": "phía ~"
+  },
+  {
+   "lesson": 29,
+   "kana": "ポケット",
+   "kanji": "ポケット",
+   "meaning": "túi (quần áo)"
+  },
+  {
+   "lesson": 29,
+   "kana": "～へん",
+   "kanji": "～辺",
+   "meaning": "quanh ~, khoảng ~"
+  },
+  {
+   "lesson": 30,
+   "kana": "じゅぎょう",
+   "kanji": "授業",
+   "meaning": "giờ học"
+  },
+  {
+   "lesson": 30,
+   "kana": "こうぎ",
+   "kanji": "講義",
+   "meaning": "bài giảng"
+  },
+  {
+   "lesson": 30,
+   "kana": "ミーティング",
+   "kanji": "ミーティング",
+   "meaning": "cuộc họp"
+  },
+  {
+   "lesson": 30,
+   "kana": "よてい",
+   "kanji": "予定",
+   "meaning": "dự định, kế hoạch"
+  },
+  {
+   "lesson": 30,
+   "kana": "おしらせ",
+   "kanji": "お知らせ",
+   "meaning": "thông báo"
+  },
+  {
+   "lesson": 30,
+   "kana": "ガイドブック",
+   "kanji": "ガイドブック",
+   "meaning": "sách hướng dẫn du lịch"
+  },
+  {
+   "lesson": 30,
+   "kana": "カレンダー",
+   "kanji": "カレンダー",
+   "meaning": "lịch"
+  },
+  {
+   "lesson": 30,
+   "kana": "ポスター",
+   "kanji": "ポスター",
+   "meaning": "áp phích"
+  },
+  {
+   "lesson": 30,
+   "kana": "よていひょう",
+   "kanji": "予定表",
+   "meaning": "bảng lịch trình"
+  },
+  {
+   "lesson": 30,
+   "kana": "ごみばこ",
+   "kanji": "ごみ箱",
+   "meaning": "thùng rác"
+  },
+  {
+   "lesson": 30,
+   "kana": "にんぎょう",
+   "kanji": "人形",
+   "meaning": "búp bê"
+  },
+  {
+   "lesson": 30,
+   "kana": "かびん",
+   "kanji": "花瓶",
+   "meaning": "bình hoa"
+  },
+  {
+   "lesson": 30,
+   "kana": "かがみ",
+   "kanji": "鏡",
+   "meaning": "gương"
+  },
+  {
+   "lesson": 30,
+   "kana": "ひきだし",
+   "kanji": "引き出し",
+   "meaning": "ngăn kéo"
+  },
+  {
+   "lesson": 30,
+   "kana": "げんかん",
+   "kanji": "玄関",
+   "meaning": "cửa vào nhà"
+  },
+  {
+   "lesson": 30,
+   "kana": "ろうか",
+   "kanji": "廊下",
+   "meaning": "hành lang"
+  },
+  {
+   "lesson": 30,
+   "kana": "かべ",
+   "kanji": "壁",
+   "meaning": "tường"
+  },
+  {
+   "lesson": 30,
+   "kana": "いけ",
+   "kanji": "池",
+   "meaning": "cái ao"
+  },
+  {
+   "lesson": 30,
+   "kana": "もとの ところ",
+   "kanji": "元の所",
+   "meaning": "chỗ cũ"
+  },
+  {
+   "lesson": 30,
+   "kana": "まわり",
+   "kanji": "周り",
+   "meaning": "xung quanh"
+  },
+  {
+   "lesson": 30,
+   "kana": "まんなか",
+   "kanji": "真ん中",
+   "meaning": "chính giữa"
+  },
+  {
+   "lesson": 30,
+   "kana": "すみ",
+   "kanji": "隅",
+   "meaning": "góc"
+  },
+  {
+   "lesson": 30,
+   "kana": "リュック",
+   "kanji": "リュック",
+   "meaning": "ba lô"
+  },
+  {
+   "lesson": 31,
+   "kana": "れんきゅう",
+   "kanji": "連休",
+   "meaning": "kỳ nghỉ dài (nhiều ngày liền)"
+  },
+  {
+   "lesson": 31,
+   "kana": "さくぶん",
+   "kanji": "作文",
+   "meaning": "bài văn"
+  },
+  {
+   "lesson": 31,
+   "kana": "はっぴょう",
+   "kanji": "発表",
+   "meaning": "bài thuyết trình, công bố"
+  },
+  {
+   "lesson": 31,
+   "kana": "てんらんかい",
+   "kanji": "展覧会",
+   "meaning": "triển lãm"
+  },
+  {
+   "lesson": 31,
+   "kana": "けっこんしき",
+   "kanji": "結婚式",
+   "meaning": "lễ cưới"
+  },
+  {
+   "lesson": 31,
+   "kana": "［お］そうしき",
+   "kanji": "［お］葬式",
+   "meaning": "đám tang"
+  },
+  {
+   "lesson": 31,
+   "kana": "しき",
+   "kanji": "式",
+   "meaning": "buổi lễ"
+  },
+  {
+   "lesson": 31,
+   "kana": "ほんしゃ",
+   "kanji": "本社",
+   "meaning": "trụ sở chính"
+  },
+  {
+   "lesson": 31,
+   "kana": "してん",
+   "kanji": "支店",
+   "meaning": "chi nhánh"
+  },
+  {
+   "lesson": 31,
+   "kana": "きょうかい",
+   "kanji": "教会",
+   "meaning": "nhà thờ"
+  },
+  {
+   "lesson": 31,
+   "kana": "だいがくいん",
+   "kanji": "大学院",
+   "meaning": "cao học"
+  },
+  {
+   "lesson": 31,
+   "kana": "どうぶつえん",
+   "kanji": "動物園",
+   "meaning": "vườn thú"
+  },
+  {
+   "lesson": 31,
+   "kana": "おんせん",
+   "kanji": "温泉",
+   "meaning": "suối nước nóng"
+  },
+  {
+   "lesson": 31,
+   "kana": "おきゃく［さん］",
+   "kanji": "お客［さん］",
+   "meaning": "khách hàng, khách"
+  },
+  {
+   "lesson": 31,
+   "kana": "だれか",
+   "kanji": "だれか",
+   "meaning": "ai đó"
+  },
+  {
+   "lesson": 31,
+   "kana": "～の ほう",
+   "kanji": "～の方",
+   "meaning": "phía ~, hướng ~"
+  },
+  {
+   "lesson": 31,
+   "kana": "つきに",
+   "kanji": "月に",
+   "meaning": "mỗi tháng"
+  },
+  {
+   "lesson": 32,
+   "kana": "やけど",
+   "kanji": "やけど",
+   "meaning": "vết bỏng"
+  },
+  {
+   "lesson": 32,
+   "kana": "けが",
+   "kanji": "けが",
+   "meaning": "vết thương"
+  },
+  {
+   "lesson": 32,
+   "kana": "せき",
+   "kanji": "せき",
+   "meaning": "ho"
+  },
+  {
+   "lesson": 32,
+   "kana": "インフルエンザ",
+   "kanji": "インフルエンザ",
+   "meaning": "bệnh cúm"
+  },
+  {
+   "lesson": 32,
+   "kana": "そら",
+   "kanji": "空",
+   "meaning": "bầu trời"
+  },
+  {
+   "lesson": 32,
+   "kana": "たいよう",
+   "kanji": "太陽",
+   "meaning": "mặt trời"
+  },
+  {
+   "lesson": 32,
+   "kana": "ほし",
+   "kanji": "星",
+   "meaning": "ngôi sao"
+  },
+  {
+   "lesson": 32,
+   "kana": "かぜ",
+   "kanji": "風",
+   "meaning": "gió"
+  },
+  {
+   "lesson": 32,
+   "kana": "ひがし",
+   "kanji": "東",
+   "meaning": "phía đông"
+  },
+  {
+   "lesson": 32,
+   "kana": "にし",
+   "kanji": "西",
+   "meaning": "phía tây"
+  },
+  {
+   "lesson": 32,
+   "kana": "みなみ",
+   "kanji": "南",
+   "meaning": "phía nam"
+  },
+  {
+   "lesson": 32,
+   "kana": "きた",
+   "kanji": "北",
+   "meaning": "phía bắc"
+  },
+  {
+   "lesson": 32,
+   "kana": "こくさい～",
+   "kanji": "国際～",
+   "meaning": "~ quốc tế"
+  },
+  {
+   "lesson": 32,
+   "kana": "すいどう",
+   "kanji": "水道",
+   "meaning": "nước máy"
+  },
+  {
+   "lesson": 32,
+   "kana": "エンジン",
+   "kanji": "エンジン",
+   "meaning": "động cơ"
+  },
+  {
+   "lesson": 32,
+   "kana": "チーム",
+   "kanji": "チーム",
+   "meaning": "đội"
+  },
+  {
+   "lesson": 32,
+   "kana": "こんや",
+   "kanji": "今夜",
+   "meaning": "tối nay"
+  },
+  {
+   "lesson": 32,
+   "kana": "ゆうがた",
+   "kanji": "夕方",
+   "meaning": "chiều tối"
+  },
+  {
+   "lesson": 32,
+   "kana": "オリンピック",
+   "kanji": "オリンピック",
+   "meaning": "Thế vận hội"
+  },
+  {
+   "lesson": 33,
+   "kana": "リサイクル",
+   "kanji": "リサイクル",
+   "meaning": "tái chế"
+  },
+  {
+   "lesson": 33,
+   "kana": "けいさつ",
+   "kanji": "警察",
+   "meaning": "cảnh sát"
+  },
+  {
+   "lesson": 33,
+   "kana": "せき",
+   "kanji": "席",
+   "meaning": "chỗ ngồi"
+  },
+  {
+   "lesson": 33,
+   "kana": "マーク",
+   "kanji": "マーク",
+   "meaning": "ký hiệu"
+  },
+  {
+   "lesson": 33,
+   "kana": "ボール",
+   "kanji": "ボール",
+   "meaning": "quả bóng"
+  },
+  {
+   "lesson": 33,
+   "kana": "しめきり",
+   "kanji": "締め切り",
+   "meaning": "hạn chót"
+  },
+  {
+   "lesson": 33,
+   "kana": "きそく",
+   "kanji": "規則",
+   "meaning": "quy tắc"
+  },
+  {
+   "lesson": 33,
+   "kana": "きけん",
+   "kanji": "危険",
+   "meaning": "nguy hiểm"
+  },
+  {
+   "lesson": 33,
+   "kana": "しようきんし",
+   "kanji": "使用禁止",
+   "meaning": "cấm sử dụng"
+  },
+  {
+   "lesson": 33,
+   "kana": "たちいりきんし",
+   "kanji": "立入禁止",
+   "meaning": "cấm vào"
+  },
+  {
+   "lesson": 33,
+   "kana": "じょこう",
+   "kanji": "徐行",
+   "meaning": "đi chậm"
+  },
+  {
+   "lesson": 33,
+   "kana": "いりぐち",
+   "kanji": "入口",
+   "meaning": "lối vào"
+  },
+  {
+   "lesson": 33,
+   "kana": "でぐち",
+   "kanji": "出口",
+   "meaning": "lối ra"
+  },
+  {
+   "lesson": 33,
+   "kana": "ひじょうぐち",
+   "kanji": "非常口",
+   "meaning": "lối thoát hiểm"
+  },
+  {
+   "lesson": 33,
+   "kana": "むりょう",
+   "kanji": "無料",
+   "meaning": "miễn phí"
+  },
+  {
+   "lesson": 33,
+   "kana": "わりびき",
+   "kanji": "割引",
+   "meaning": "giảm giá"
+  },
+  {
+   "lesson": 33,
+   "kana": "のみほうだい",
+   "kanji": "飲み放題",
+   "meaning": "uống thoải mái (không giới hạn)"
+  },
+  {
+   "lesson": 33,
+   "kana": "しようちゅう",
+   "kanji": "使用中",
+   "meaning": "đang sử dụng"
+  },
+  {
+   "lesson": 33,
+   "kana": "ぼしゅうちゅう",
+   "kanji": "募集中",
+   "meaning": "đang tuyển"
+  },
+  {
+   "lesson": 33,
+   "kana": "～ちゅう",
+   "kanji": "～中",
+   "meaning": "đang ~"
+  },
+  {
+   "lesson": 34,
+   "kana": "スポーツクラブ",
+   "kanji": "スポーツクラブ",
+   "meaning": "câu lạc bộ thể thao"
+  },
+  {
+   "lesson": 34,
+   "kana": "［お］しろ",
+   "kanji": "［お］城",
+   "meaning": "lâu đài"
+  },
+  {
+   "lesson": 34,
+   "kana": "せつめいしょ",
+   "kanji": "説明書",
+   "meaning": "sách hướng dẫn"
+  },
+  {
+   "lesson": 34,
+   "kana": "ず",
+   "kanji": "図",
+   "meaning": "hình vẽ, sơ đồ"
+  },
+  {
+   "lesson": 34,
+   "kana": "せん",
+   "kanji": "線",
+   "meaning": "đường kẻ"
+  },
+  {
+   "lesson": 34,
+   "kana": "やじるし",
+   "kanji": "矢印",
+   "meaning": "mũi tên"
+  },
+  {
+   "lesson": 34,
+   "kana": "くろ",
+   "kanji": "黒",
+   "meaning": "màu đen"
+  },
+  {
+   "lesson": 34,
+   "kana": "しろ",
+   "kanji": "白",
+   "meaning": "màu trắng"
+  },
+  {
+   "lesson": 34,
+   "kana": "あか",
+   "kanji": "赤",
+   "meaning": "màu đỏ"
+  },
+  {
+   "lesson": 34,
+   "kana": "あお",
+   "kanji": "青",
+   "meaning": "màu xanh"
+  },
+  {
+   "lesson": 34,
+   "kana": "こん",
+   "kanji": "紺",
+   "meaning": "màu xanh đậm"
+  },
+  {
+   "lesson": 34,
+   "kana": "きいろ",
+   "kanji": "黄色",
+   "meaning": "màu vàng"
+  },
+  {
+   "lesson": 34,
+   "kana": "ちゃいろ",
+   "kanji": "茶色",
+   "meaning": "màu nâu"
+  },
+  {
+   "lesson": 34,
+   "kana": "しょうゆ",
+   "kanji": "しょうゆ",
+   "meaning": "xì dầu"
+  },
+  {
+   "lesson": 34,
+   "kana": "ソース",
+   "kanji": "ソース",
+   "meaning": "nước sốt"
+  },
+  {
+   "lesson": 34,
+   "kana": "さどう",
+   "kanji": "茶道",
+   "meaning": "trà đạo"
+  },
+  {
+   "lesson": 35,
+   "kana": "かた",
+   "kanji": "方",
+   "meaning": "vị, người (cách nói lịch sự của ひと)"
+  },
+  {
+   "lesson": 35,
+   "kana": "むこう",
+   "kanji": "向こう",
+   "meaning": "phía bên kia"
+  },
+  {
+   "lesson": 35,
+   "kana": "しま",
+   "kanji": "島",
+   "meaning": "hòn đảo"
+  },
+  {
+   "lesson": 35,
+   "kana": "むら",
+   "kanji": "村",
+   "meaning": "làng"
+  },
+  {
+   "lesson": 35,
+   "kana": "みなと",
+   "kanji": "港",
+   "meaning": "bến cảng"
+  },
+  {
+   "lesson": 35,
+   "kana": "きんじょ",
+   "kanji": "近所",
+   "meaning": "hàng xóm, khu lân cận"
+  },
+  {
+   "lesson": 35,
+   "kana": "おくじょう",
+   "kanji": "屋上",
+   "meaning": "sân thượng"
+  },
+  {
+   "lesson": 35,
+   "kana": "かいがい",
+   "kanji": "海外",
+   "meaning": "nước ngoài"
+  },
+  {
+   "lesson": 35,
+   "kana": "やまのぼり",
+   "kanji": "山登り",
+   "meaning": "leo núi"
+  },
+  {
+   "lesson": 35,
+   "kana": "れきし",
+   "kanji": "歴史",
+   "meaning": "lịch sử"
+  },
+  {
+   "lesson": 35,
+   "kana": "きかい",
+   "kanji": "機会",
+   "meaning": "cơ hội"
+  },
+  {
+   "lesson": 35,
+   "kana": "きょか",
+   "kanji": "許可",
+   "meaning": "sự cho phép"
+  },
+  {
+   "lesson": 35,
+   "kana": "まる",
+   "kanji": "丸",
+   "meaning": "vòng tròn"
+  },
+  {
+   "lesson": 35,
+   "kana": "ふりがな",
+   "kanji": "ふりがな",
+   "meaning": "chữ phiên âm cách đọc"
+  },
+  {
+   "lesson": 35,
+   "kana": "せつび",
+   "kanji": "設備",
+   "meaning": "thiết bị"
+  },
+  {
+   "lesson": 35,
+   "kana": "レバー",
+   "kanji": "レバー",
+   "meaning": "cần gạt"
+  },
+  {
+   "lesson": 35,
+   "kana": "キー",
+   "kanji": "キー",
+   "meaning": "phím, chìa khóa"
+  },
+  {
+   "lesson": 35,
+   "kana": "カーテン",
+   "kanji": "カーテン",
+   "meaning": "rèm cửa"
+  },
+  {
+   "lesson": 35,
+   "kana": "ひも",
+   "kanji": "ひも",
+   "meaning": "sợi dây"
+  },
+  {
+   "lesson": 35,
+   "kana": "すいはんき",
+   "kanji": "炊飯器",
+   "meaning": "nồi cơm điện"
+  },
+  {
+   "lesson": 35,
+   "kana": "は",
+   "kanji": "葉",
+   "meaning": "lá cây"
+  },
+  {
+   "lesson": 35,
+   "kana": "きょく",
+   "kanji": "曲",
+   "meaning": "bản nhạc"
+  },
+  {
+   "lesson": 35,
+   "kana": "たのしみ",
+   "kanji": "楽しみ",
+   "meaning": "niềm vui, điều mong đợi"
+  },
+  {
+   "lesson": 36,
+   "kana": "でんし～",
+   "kanji": "電子～",
+   "meaning": "~ điện tử"
+  },
+  {
+   "lesson": 36,
+   "kana": "けいたい～",
+   "kanji": "携帯～",
+   "meaning": "~ cầm tay, di động"
+  },
+  {
+   "lesson": 36,
+   "kana": "こうじょう",
+   "kanji": "工場",
+   "meaning": "nhà máy"
+  },
+  {
+   "lesson": 36,
+   "kana": "けんこう",
+   "kanji": "健康",
+   "meaning": "sức khỏe"
+  },
+  {
+   "lesson": 36,
+   "kana": "けんどう",
+   "kanji": "剣道",
+   "meaning": "kiếm đạo"
+  },
+  {
+   "lesson": 36,
+   "kana": "まいつき",
+   "kanji": "毎月",
+   "meaning": "hằng tháng"
+  },
+  {
+   "lesson": 36,
+   "kana": "まいとし",
+   "kanji": "毎年",
+   "meaning": "hằng năm"
+  },
+  {
+   "lesson": 36,
+   "kana": "～ずつ",
+   "kanji": "～ずつ",
+   "meaning": "mỗi ~, từng ~"
+  },
+  {
+   "lesson": 37,
+   "kana": "こめ",
+   "kanji": "米",
+   "meaning": "gạo"
+  },
+  {
+   "lesson": 37,
+   "kana": "むぎ",
+   "kanji": "麦",
+   "meaning": "lúa mạch"
+  },
+  {
+   "lesson": 37,
+   "kana": "せきゆ",
+   "kanji": "石油",
+   "meaning": "dầu mỏ"
+  },
+  {
+   "lesson": 37,
+   "kana": "げんりょう",
+   "kanji": "原料",
+   "meaning": "nguyên liệu"
+  },
+  {
+   "lesson": 37,
+   "kana": "インスタントラーメン",
+   "kanji": "インスタントラーメン",
+   "meaning": "mì ăn liền"
+  },
+  {
+   "lesson": 37,
+   "kana": "デート",
+   "kanji": "デート",
+   "meaning": "cuộc hẹn hò"
+  },
+  {
+   "lesson": 37,
+   "kana": "どろぼう",
+   "kanji": "泥棒",
+   "meaning": "kẻ trộm"
+  },
+  {
+   "lesson": 37,
+   "kana": "けいかん",
+   "kanji": "警官",
+   "meaning": "cảnh sát viên"
+  },
+  {
+   "lesson": 37,
+   "kana": "せかいじゅう",
+   "kanji": "世界中",
+   "meaning": "khắp thế giới"
+  },
+  {
+   "lesson": 37,
+   "kana": "～じゅう",
+   "kanji": "～中",
+   "meaning": "khắp ~"
+  },
+  {
+   "lesson": 37,
+   "kana": "～せいき",
+   "kanji": "～世紀",
+   "meaning": "thế kỷ ~"
+  },
+  {
+   "lesson": 37,
+   "kana": "なにご",
+   "kanji": "何語",
+   "meaning": "tiếng gì"
+  },
+  {
+   "lesson": 38,
+   "kana": "でんげん",
+   "kanji": "電源",
+   "meaning": "nguồn điện"
+  },
+  {
+   "lesson": 38,
+   "kana": "ぶんがく",
+   "kanji": "文学",
+   "meaning": "văn học"
+  },
+  {
+   "lesson": 38,
+   "kana": "しょうがっこう",
+   "kanji": "小学校",
+   "meaning": "trường tiểu học"
+  },
+  {
+   "lesson": 38,
+   "kana": "ちゅうがっこう",
+   "kanji": "中学校",
+   "meaning": "trường trung học cơ sở"
+  },
+  {
+   "lesson": 38,
+   "kana": "えきまえ",
+   "kanji": "駅前",
+   "meaning": "khu trước ga"
+  },
+  {
+   "lesson": 38,
+   "kana": "かいがん",
+   "kanji": "海岸",
+   "meaning": "bờ biển"
+  },
+  {
+   "lesson": 38,
+   "kana": "うそ",
+   "kanji": "うそ",
+   "meaning": "lời nói dối"
+  },
+  {
+   "lesson": 38,
+   "kana": "きもち",
+   "kanji": "気持ち",
+   "meaning": "cảm giác, tâm trạng"
+  },
+  {
+   "lesson": 38,
+   "kana": "かいらんばん",
+   "kanji": "回覧板",
+   "meaning": "bảng tin chuyền tay (khu phố)"
+  },
+  {
+   "lesson": 39,
+   "kana": "じしん",
+   "kanji": "地震",
+   "meaning": "động đất"
+  },
+  {
+   "lesson": 39,
+   "kana": "たいふう",
+   "kanji": "台風",
+   "meaning": "bão"
+  },
+  {
+   "lesson": 39,
+   "kana": "かじ",
+   "kanji": "火事",
+   "meaning": "hỏa hoạn"
+  },
+  {
+   "lesson": 39,
+   "kana": "じこ",
+   "kanji": "事故",
+   "meaning": "tai nạn"
+  },
+  {
+   "lesson": 39,
+   "kana": "おみあい",
+   "kanji": "お見合い",
+   "meaning": "buổi xem mặt (mai mối)"
+  },
+  {
+   "lesson": 39,
+   "kana": "でんわだい",
+   "kanji": "電話代",
+   "meaning": "tiền điện thoại"
+  },
+  {
+   "lesson": 39,
+   "kana": "～だい",
+   "kanji": "～代",
+   "meaning": "tiền ~"
+  },
+  {
+   "lesson": 39,
+   "kana": "フロント",
+   "kanji": "フロント",
+   "meaning": "quầy lễ tân"
+  },
+  {
+   "lesson": 39,
+   "kana": "～ごうしつ",
+   "kanji": "～号室",
+   "meaning": "phòng số ~"
+  },
+  {
+   "lesson": 39,
+   "kana": "あせ",
+   "kanji": "汗",
+   "meaning": "mồ hôi"
+  },
+  {
+   "lesson": 39,
+   "kana": "タオル",
+   "kanji": "タオル",
+   "meaning": "khăn mặt"
+  },
+  {
+   "lesson": 39,
+   "kana": "せっけん",
+   "kanji": "せっけん",
+   "meaning": "xà phòng"
+  },
+  {
+   "lesson": 40,
+   "kana": "てんきよほう",
+   "kanji": "天気予報",
+   "meaning": "dự báo thời tiết"
+  },
+  {
+   "lesson": 40,
+   "kana": "ぼうねんかい",
+   "kanji": "忘年会",
+   "meaning": "tiệc tất niên"
+  },
+  {
+   "lesson": 40,
+   "kana": "しんねんかい",
+   "kanji": "新年会",
+   "meaning": "tiệc mừng năm mới"
+  },
+  {
+   "lesson": 40,
+   "kana": "にじかい",
+   "kanji": "二次会",
+   "meaning": "tăng hai"
+  },
+  {
+   "lesson": 40,
+   "kana": "はっぴょうかい",
+   "kanji": "発表会",
+   "meaning": "buổi biểu diễn, buổi báo cáo"
+  },
+  {
+   "lesson": 40,
+   "kana": "たいかい",
+   "kanji": "大会",
+   "meaning": "đại hội, cuộc thi lớn"
+  },
+  {
+   "lesson": 40,
+   "kana": "マラソン",
+   "kanji": "マラソン",
+   "meaning": "chạy marathon"
+  },
+  {
+   "lesson": 40,
+   "kana": "コンテスト",
+   "kanji": "コンテスト",
+   "meaning": "cuộc thi"
+  },
+  {
+   "lesson": 40,
+   "kana": "おもて",
+   "kanji": "表",
+   "meaning": "mặt trước"
+  },
+  {
+   "lesson": 40,
+   "kana": "うら",
+   "kanji": "裏",
+   "meaning": "mặt sau"
+  },
+  {
+   "lesson": 40,
+   "kana": "まちがい",
+   "kanji": "間違い",
+   "meaning": "lỗi sai"
+  },
+  {
+   "lesson": 40,
+   "kana": "きず",
+   "kanji": "傷",
+   "meaning": "vết xước, vết thương"
+  },
+  {
+   "lesson": 40,
+   "kana": "［お］としより",
+   "kanji": "［お］年寄り",
+   "meaning": "người già"
+  },
+  {
+   "lesson": 40,
+   "kana": "ながさ",
+   "kanji": "長さ",
+   "meaning": "chiều dài"
+  },
+  {
+   "lesson": 40,
+   "kana": "おもさ",
+   "kanji": "重さ",
+   "meaning": "cân nặng"
+  },
+  {
+   "lesson": 40,
+   "kana": "たかさ",
+   "kanji": "高さ",
+   "meaning": "chiều cao"
+  },
+  {
+   "lesson": 40,
+   "kana": "おおきさ",
+   "kanji": "大きさ",
+   "meaning": "độ lớn"
+  },
+  {
+   "lesson": 40,
+   "kana": "～びん",
+   "kanji": "～便",
+   "meaning": "chuyến bay ~"
+  },
+  {
+   "lesson": 40,
+   "kana": "～ごう",
+   "kanji": "～号",
+   "meaning": "số ~"
+  },
+  {
+   "lesson": 40,
+   "kana": "～こ",
+   "kanji": "～個",
+   "meaning": "~ cái (đồ vật nhỏ)"
+  },
+  {
+   "lesson": 40,
+   "kana": "～はい",
+   "kanji": "～杯",
+   "meaning": "~ cốc, ~ bát"
+  },
+  {
+   "lesson": 40,
+   "kana": "～いじょう",
+   "kanji": "～以上",
+   "meaning": "trên ~, từ ~ trở lên"
+  },
+  {
+   "lesson": 40,
+   "kana": "～いか",
+   "kanji": "～以下",
+   "meaning": "dưới ~, từ ~ trở xuống"
+  },
+  {
+   "lesson": 41,
+   "kana": "おいわい",
+   "kanji": "お祝い",
+   "meaning": "quà mừng, lễ mừng"
+  },
+  {
+   "lesson": 41,
+   "kana": "おとしだま",
+   "kanji": "お年玉",
+   "meaning": "tiền mừng tuổi"
+  },
+  {
+   "lesson": 41,
+   "kana": "［お］みまい",
+   "kanji": "［お］見舞い",
+   "meaning": "việc thăm người ốm"
+  },
+  {
+   "lesson": 41,
+   "kana": "きょうみ",
+   "kanji": "興味",
+   "meaning": "sự quan tâm, hứng thú"
+  },
+  {
+   "lesson": 41,
+   "kana": "じょうほう",
+   "kanji": "情報",
+   "meaning": "thông tin"
+  },
+  {
+   "lesson": 41,
+   "kana": "ぶんぽう",
+   "kanji": "文法",
+   "meaning": "ngữ pháp"
+  },
+  {
+   "lesson": 41,
+   "kana": "はつおん",
+   "kanji": "発音",
+   "meaning": "phát âm"
+  },
+  {
+   "lesson": 41,
+   "kana": "さる",
+   "kanji": "猿",
+   "meaning": "con khỉ"
+  },
+  {
+   "lesson": 41,
+   "kana": "えさ",
+   "kanji": "えさ",
+   "meaning": "thức ăn (cho động vật)"
+  },
+  {
+   "lesson": 41,
+   "kana": "おもちゃ",
+   "kanji": "おもちゃ",
+   "meaning": "đồ chơi"
+  },
+  {
+   "lesson": 41,
+   "kana": "えほん",
+   "kanji": "絵本",
+   "meaning": "sách tranh thiếu nhi"
+  },
+  {
+   "lesson": 41,
+   "kana": "えはがき",
+   "kanji": "絵はがき",
+   "meaning": "bưu thiếp có tranh"
+  },
+  {
+   "lesson": 41,
+   "kana": "ドライバー",
+   "kanji": "ドライバー",
+   "meaning": "cái tua vít"
+  },
+  {
+   "lesson": 41,
+   "kana": "ハンカチ",
+   "kanji": "ハンカチ",
+   "meaning": "khăn tay"
+  },
+  {
+   "lesson": 41,
+   "kana": "くつした",
+   "kanji": "靴下",
+   "meaning": "tất, vớ"
+  },
+  {
+   "lesson": 41,
+   "kana": "てぶくろ",
+   "kanji": "手袋",
+   "meaning": "găng tay"
+  },
+  {
+   "lesson": 41,
+   "kana": "ようちえん",
+   "kanji": "幼稚園",
+   "meaning": "trường mẫu giáo"
+  },
+  {
+   "lesson": 41,
+   "kana": "だんぼう",
+   "kanji": "暖房",
+   "meaning": "máy sưởi"
+  },
+  {
+   "lesson": 41,
+   "kana": "れいぼう",
+   "kanji": "冷房",
+   "meaning": "điều hòa (làm lạnh)"
+  },
+  {
+   "lesson": 41,
+   "kana": "おんど",
+   "kanji": "温度",
+   "meaning": "nhiệt độ"
+  },
+  {
+   "lesson": 41,
+   "kana": "そふ",
+   "kanji": "祖父",
+   "meaning": "ông (của mình)"
+  },
+  {
+   "lesson": 41,
+   "kana": "そぼ",
+   "kanji": "祖母",
+   "meaning": "bà (của mình)"
+  },
+  {
+   "lesson": 41,
+   "kana": "まご",
+   "kanji": "孫",
+   "meaning": "cháu (của mình)"
+  },
+  {
+   "lesson": 41,
+   "kana": "おまごさん",
+   "kanji": "お孫さん",
+   "meaning": "cháu (của người khác)"
+  },
+  {
+   "lesson": 41,
+   "kana": "おじ",
+   "kanji": "おじ",
+   "meaning": "chú, bác (của mình)"
+  },
+  {
+   "lesson": 41,
+   "kana": "おじさん",
+   "kanji": "おじさん",
+   "meaning": "chú, bác (của người khác)"
+  },
+  {
+   "lesson": 41,
+   "kana": "おば",
+   "kanji": "おば",
+   "meaning": "cô, dì (của mình)"
+  },
+  {
+   "lesson": 41,
+   "kana": "おばさん",
+   "kanji": "おばさん",
+   "meaning": "cô, dì (của người khác)"
+  },
+  {
+   "lesson": 42,
+   "kana": "べんごし",
+   "kanji": "弁護士",
+   "meaning": "luật sư"
+  },
+  {
+   "lesson": 42,
+   "kana": "おんがくか",
+   "kanji": "音楽家",
+   "meaning": "nhạc sĩ"
+  },
+  {
+   "lesson": 42,
+   "kana": "こどもたち",
+   "kanji": "子どもたち",
+   "meaning": "trẻ em, bọn trẻ"
+  },
+  {
+   "lesson": 42,
+   "kana": "しぜん",
+   "kanji": "自然",
+   "meaning": "thiên nhiên"
+  },
+  {
+   "lesson": 42,
+   "kana": "きょういく",
+   "kanji": "教育",
+   "meaning": "giáo dục"
+  },
+  {
+   "lesson": 42,
+   "kana": "ぶんか",
+   "kanji": "文化",
+   "meaning": "văn hóa"
+  },
+  {
+   "lesson": 42,
+   "kana": "しゃかい",
+   "kanji": "社会",
+   "meaning": "xã hội"
+  },
+  {
+   "lesson": 42,
+   "kana": "せいじ",
+   "kanji": "政治",
+   "meaning": "chính trị"
+  },
+  {
+   "lesson": 42,
+   "kana": "ほうりつ",
+   "kanji": "法律",
+   "meaning": "pháp luật"
+  },
+  {
+   "lesson": 42,
+   "kana": "せんそう",
+   "kanji": "戦争",
+   "meaning": "chiến tranh"
+  },
+  {
+   "lesson": 42,
+   "kana": "へいわ",
+   "kanji": "平和",
+   "meaning": "hòa bình"
+  },
+  {
+   "lesson": 42,
+   "kana": "もくてき",
+   "kanji": "目的",
+   "meaning": "mục đích"
+  },
+  {
+   "lesson": 42,
+   "kana": "ろんぶん",
+   "kanji": "論文",
+   "meaning": "luận văn, bài báo khoa học"
+  },
+  {
+   "lesson": 42,
+   "kana": "ミキサー",
+   "kanji": "ミキサー",
+   "meaning": "máy xay sinh tố"
+  },
+  {
+   "lesson": 42,
+   "kana": "やかん",
+   "kanji": "やかん",
+   "meaning": "ấm đun nước"
+  },
+  {
+   "lesson": 42,
+   "kana": "ふた",
+   "kanji": "ふた",
+   "meaning": "cái nắp"
+  },
+  {
+   "lesson": 42,
+   "kana": "せんぬき",
+   "kanji": "栓抜き",
+   "meaning": "cái mở nắp chai"
+  },
+  {
+   "lesson": 42,
+   "kana": "かんづめ",
+   "kanji": "缶詰",
+   "meaning": "đồ hộp"
+  },
+  {
+   "lesson": 42,
+   "kana": "ふろしき",
+   "kanji": "ふろしき",
+   "meaning": "khăn gói đồ"
+  },
+  {
+   "lesson": 42,
+   "kana": "そろばん",
+   "kanji": "そろばん",
+   "meaning": "bàn tính"
+  },
+  {
+   "lesson": 42,
+   "kana": "たいおんけい",
+   "kanji": "体温計",
+   "meaning": "nhiệt kế (đo thân nhiệt)"
+  },
+  {
+   "lesson": 42,
+   "kana": "ざいりょう",
+   "kanji": "材料",
+   "meaning": "nguyên liệu, vật liệu"
+  },
+  {
+   "lesson": 43,
+   "kana": "ガソリン",
+   "kanji": "ガソリン",
+   "meaning": "xăng"
+  },
+  {
+   "lesson": 43,
+   "kana": "ひ",
+   "kanji": "火",
+   "meaning": "lửa"
+  },
+  {
+   "lesson": 43,
+   "kana": "パンフレット",
+   "kanji": "パンフレット",
+   "meaning": "tờ rơi, sách giới thiệu"
+  },
+  {
+   "lesson": 44,
+   "kana": "くうき",
+   "kanji": "空気",
+   "meaning": "không khí"
+  },
+  {
+   "lesson": 44,
+   "kana": "なみだ",
+   "kanji": "涙",
+   "meaning": "nước mắt"
+  },
+  {
+   "lesson": 44,
+   "kana": "わしょく",
+   "kanji": "和食",
+   "meaning": "món ăn Nhật"
+  },
+  {
+   "lesson": 44,
+   "kana": "ようしょく",
+   "kanji": "洋食",
+   "meaning": "món ăn Âu"
+  },
+  {
+   "lesson": 44,
+   "kana": "おかず",
+   "kanji": "おかず",
+   "meaning": "thức ăn (ăn kèm cơm)"
+  },
+  {
+   "lesson": 44,
+   "kana": "りょう",
+   "kanji": "量",
+   "meaning": "lượng"
+  },
+  {
+   "lesson": 44,
+   "kana": "～ばい",
+   "kanji": "～倍",
+   "meaning": "gấp ~ lần"
+  },
+  {
+   "lesson": 44,
+   "kana": "シングル",
+   "kanji": "シングル",
+   "meaning": "phòng đơn"
+  },
+  {
+   "lesson": 44,
+   "kana": "ツイン",
+   "kanji": "ツイン",
+   "meaning": "phòng đôi"
+  },
+  {
+   "lesson": 44,
+   "kana": "せんたくもの",
+   "kanji": "洗濯物",
+   "meaning": "đồ giặt"
+  },
+  {
+   "lesson": 44,
+   "kana": "カット",
+   "kanji": "カット",
+   "meaning": "cắt (tóc)"
+  },
+  {
+   "lesson": 44,
+   "kana": "シャンプー",
+   "kanji": "シャンプー",
+   "meaning": "dầu gội"
+  },
+  {
+   "lesson": 45,
+   "kana": "りょうしゅうしょ",
+   "kanji": "領収書",
+   "meaning": "hóa đơn, biên lai"
+  },
+  {
+   "lesson": 45,
+   "kana": "キャンプ",
+   "kanji": "キャンプ",
+   "meaning": "cắm trại"
+  },
+  {
+   "lesson": 45,
+   "kana": "ちゅうし",
+   "kanji": "中止",
+   "meaning": "sự hủy bỏ, đình chỉ"
+  },
+  {
+   "lesson": 45,
+   "kana": "てん",
+   "kanji": "点",
+   "meaning": "điểm"
+  },
+  {
+   "lesson": 45,
+   "kana": "うめ",
+   "kanji": "梅",
+   "meaning": "cây mơ, quả mơ"
+  },
+  {
+   "lesson": 45,
+   "kana": "110ばん",
+   "kanji": "110番",
+   "meaning": "số 110 (gọi cảnh sát)"
+  },
+  {
+   "lesson": 45,
+   "kana": "119ばん",
+   "kanji": "119番",
+   "meaning": "số 119 (cứu hỏa, cấp cứu)"
+  },
+  {
+   "lesson": 45,
+   "kana": "かかりいん",
+   "kanji": "係員",
+   "meaning": "nhân viên phụ trách"
+  },
+  {
+   "lesson": 45,
+   "kana": "コース",
+   "kanji": "コース",
+   "meaning": "đường đua, khóa học"
+  },
+  {
+   "lesson": 45,
+   "kana": "スタート",
+   "kanji": "スタート",
+   "meaning": "xuất phát"
+  },
+  {
+   "lesson": 45,
+   "kana": "～い",
+   "kanji": "～位",
+   "meaning": "hạng ~"
+  },
+  {
+   "lesson": 45,
+   "kana": "なやみ",
+   "kanji": "悩み",
+   "meaning": "nỗi phiền muộn"
+  },
+  {
+   "lesson": 45,
+   "kana": "めざましどけい",
+   "kanji": "目覚まし時計",
+   "meaning": "đồng hồ báo thức"
+  },
+  {
+   "lesson": 45,
+   "kana": "かいとう",
+   "kanji": "回答",
+   "meaning": "câu trả lời, hồi đáp"
+  },
+  {
+   "lesson": 46,
+   "kana": "るす",
+   "kanji": "留守",
+   "meaning": "vắng nhà"
+  },
+  {
+   "lesson": 46,
+   "kana": "たくはいびん",
+   "kanji": "宅配便",
+   "meaning": "dịch vụ giao hàng tận nhà"
+  },
+  {
+   "lesson": 46,
+   "kana": "げんいん",
+   "kanji": "原因",
+   "meaning": "nguyên nhân"
+  },
+  {
+   "lesson": 46,
+   "kana": "～の ところ",
+   "kanji": "～の所",
+   "meaning": "chỗ ~, nơi ~"
+  },
+  {
+   "lesson": 46,
+   "kana": "はんとし",
+   "kanji": "半年",
+   "meaning": "nửa năm"
+  },
+  {
+   "lesson": 46,
+   "kana": "ガスレンジ",
+   "kanji": "ガスレンジ",
+   "meaning": "bếp ga"
+  },
+  {
+   "lesson": 46,
+   "kana": "ぐあい",
+   "kanji": "具合",
+   "meaning": "tình trạng"
+  },
+  {
+   "lesson": 47,
+   "kana": "じっけん",
+   "kanji": "実験",
+   "meaning": "thí nghiệm"
+  },
+  {
+   "lesson": 47,
+   "kana": "データ",
+   "kanji": "データ",
+   "meaning": "dữ liệu"
+  },
+  {
+   "lesson": 47,
+   "kana": "じんこう",
+   "kanji": "人口",
+   "meaning": "dân số"
+  },
+  {
+   "lesson": 47,
+   "kana": "におい",
+   "kanji": "におい",
+   "meaning": "mùi"
+  },
+  {
+   "lesson": 47,
+   "kana": "かがく",
+   "kanji": "科学",
+   "meaning": "khoa học"
+  },
+  {
+   "lesson": 47,
+   "kana": "いがく",
+   "kanji": "医学",
+   "meaning": "y học"
+  },
+  {
+   "lesson": 47,
+   "kana": "パトカー",
+   "kanji": "パトカー",
+   "meaning": "xe cảnh sát"
+  },
+  {
+   "lesson": 47,
+   "kana": "きゅうきゅうしゃ",
+   "kanji": "救急車",
+   "meaning": "xe cấp cứu"
+  },
+  {
+   "lesson": 47,
+   "kana": "さんせい",
+   "kanji": "賛成",
+   "meaning": "tán thành"
+  },
+  {
+   "lesson": 47,
+   "kana": "はんたい",
+   "kanji": "反対",
+   "meaning": "phản đối"
+  },
+  {
+   "lesson": 47,
+   "kana": "だんせい",
+   "kanji": "男性",
+   "meaning": "nam giới"
+  },
+  {
+   "lesson": 47,
+   "kana": "じょせい",
+   "kanji": "女性",
+   "meaning": "nữ giới"
+  },
+  {
+   "lesson": 47,
+   "kana": "こいびと",
+   "kanji": "恋人",
+   "meaning": "người yêu"
+  },
+  {
+   "lesson": 47,
+   "kana": "こんやく",
+   "kanji": "婚約",
+   "meaning": "đính hôn"
+  },
+  {
+   "lesson": 47,
+   "kana": "あいて",
+   "kanji": "相手",
+   "meaning": "đối phương, người kia"
+  },
+  {
+   "lesson": 48,
+   "kana": "じゅく",
+   "kanji": "塾",
+   "meaning": "lớp học thêm"
+  },
+  {
+   "lesson": 48,
+   "kana": "せいと",
+   "kanji": "生徒",
+   "meaning": "học sinh"
+  },
+  {
+   "lesson": 48,
+   "kana": "ファイル",
+   "kanji": "ファイル",
+   "meaning": "tập hồ sơ, tệp"
+  },
+  {
+   "lesson": 48,
+   "kana": "～かん",
+   "kanji": "～間",
+   "meaning": "trong ~ (khoảng thời gian)"
+  },
+  {
+   "lesson": 48,
+   "kana": "えいぎょう",
+   "kanji": "営業",
+   "meaning": "kinh doanh, bán hàng"
+  },
+  {
+   "lesson": 49,
+   "kana": "あいさつ",
+   "kanji": "あいさつ",
+   "meaning": "lời chào"
+  },
+  {
+   "lesson": 49,
+   "kana": "りょかん",
+   "kanji": "旅館",
+   "meaning": "nhà trọ kiểu Nhật"
+  },
+  {
+   "lesson": 49,
+   "kana": "バスてい",
+   "kanji": "バス停",
+   "meaning": "bến xe buýt"
+  },
+  {
+   "lesson": 49,
+   "kana": "おくさま",
+   "kanji": "奥様",
+   "meaning": "phu nhân (vợ người khác, tôn kính)"
+  },
+  {
+   "lesson": 49,
+   "kana": "～さま",
+   "kanji": "～様",
+   "meaning": "ngài ~, quý ~"
+  },
+  {
+   "lesson": 50,
+   "kana": "わたくし",
+   "kanji": "私",
+   "meaning": "tôi (khiêm nhường)"
+  },
+  {
+   "lesson": 50,
+   "kana": "ガイド",
+   "kanji": "ガイド",
+   "meaning": "hướng dẫn viên"
+  },
+  {
+   "lesson": 50,
+   "kana": "メールアドレス",
+   "kanji": "メールアドレス",
+   "meaning": "địa chỉ email"
+  },
+  {
+   "lesson": 50,
+   "kana": "スケジュール",
+   "kanji": "スケジュール",
+   "meaning": "lịch trình"
+  },
+  {
+   "lesson": 50,
+   "kana": "さらいしゅう",
+   "kanji": "さ来週",
+   "meaning": "tuần sau nữa"
+  },
+  {
+   "lesson": 50,
+   "kana": "さらいげつ",
+   "kanji": "さ来月",
+   "meaning": "tháng sau nữa"
+  },
+  {
+   "lesson": 50,
+   "kana": "さらいねん",
+   "kanji": "さ来年",
+   "meaning": "năm sau nữa"
+  },
+  {
+   "lesson": 50,
+   "kana": "しょうきん",
+   "kanji": "賞金",
+   "meaning": "tiền thưởng"
+  },
+  {
+   "lesson": 50,
+   "kana": "きりん",
+   "kanji": "きりん",
+   "meaning": "hươu cao cổ"
+  },
+  {
+   "lesson": 50,
+   "kana": "ころ",
+   "kanji": "ころ",
+   "meaning": "thời, hồi"
+  },
+  {
+   "lesson": 50,
+   "kana": "おれい",
+   "kanji": "お礼",
+   "meaning": "lời cảm ơn, quà cảm ơn"
+  }
+ ],
+ "phrases": [
+  {
+   "lesson": 26,
+   "text": "こんな / そんな / あんな ～",
+   "meaning": "~ như thế này / như thế đó / như thế kia",
+   "situation": "Chỉ tính chất"
+  },
+  {
+   "lesson": 26,
+   "text": "ごみは どこに だしたら いいですか。",
+   "meaning": "Rác thì nên bỏ ở đâu ạ?",
+   "situation": "Hỏi cách bỏ rác"
+  },
+  {
+   "lesson": 27,
+   "text": "なんでも つくれるんですね。",
+   "meaning": "Cái gì anh cũng làm được nhỉ.",
+   "situation": "Khen tài năng"
+  },
+  {
+   "lesson": 28,
+   "text": "［ちょっと］おねがいが あるんですが。",
+   "meaning": "Tôi có [chút] việc muốn nhờ anh/chị.",
+   "situation": "Nhờ vả"
+  },
+  {
+   "lesson": 28,
+   "text": "じつは",
+   "meaning": "Thật ra là…",
+   "situation": "Mở đầu câu chuyện"
+  },
+  {
+   "lesson": 29,
+   "text": "おさきに どうぞ。",
+   "meaning": "Xin mời anh/chị đi trước.",
+   "situation": "Nhường đường, nhường lượt"
+  },
+  {
+   "lesson": 29,
+   "text": "［ああ、］よかった。",
+   "meaning": "[À,] may quá.",
+   "situation": "Nhẹ nhõm"
+  },
+  {
+   "lesson": 29,
+   "text": "いまの でんしゃ",
+   "meaning": "chuyến tàu vừa rồi",
+   "situation": "Đi tàu"
+  },
+  {
+   "lesson": 30,
+   "text": "そのままに して おいて ください。",
+   "meaning": "Cứ để nguyên như thế.",
+   "situation": "Dặn dò"
+  },
+  {
+   "lesson": 31,
+   "text": "はじめましょうか。",
+   "meaning": "Chúng ta bắt đầu nhé?",
+   "situation": "Mở đầu buổi họp, buổi học"
+  },
+  {
+   "lesson": 32,
+   "text": "それは いけませんね。",
+   "meaning": "Thế thì không hay rồi. (thông cảm)",
+   "situation": "Khi nghe ai bị ốm, gặp chuyện"
+  },
+  {
+   "lesson": 32,
+   "text": "むりを しないで ください。",
+   "meaning": "Đừng cố quá sức nhé.",
+   "situation": "Quan tâm sức khỏe"
+  },
+  {
+   "lesson": 33,
+   "text": "どういう いみですか。",
+   "meaning": "Nghĩa là gì vậy?",
+   "situation": "Hỏi nghĩa biển báo, từ ngữ"
+  },
+  {
+   "lesson": 33,
+   "text": "いいえ、まだまだです。",
+   "meaning": "Không, tôi còn kém lắm.",
+   "situation": "Khiêm tốn khi được khen"
+  },
+  {
+   "lesson": 34,
+   "text": "これで いいですか。",
+   "meaning": "Thế này được chưa ạ?",
+   "situation": "Hỏi xác nhận khi làm theo hướng dẫn"
+  },
+  {
+   "lesson": 34,
+   "text": "［お］ちゃを たてます",
+   "meaning": "pha trà (trong trà đạo)",
+   "situation": "Trà đạo"
+  },
+  {
+   "lesson": 35,
+   "text": "それなら、～",
+   "meaning": "Nếu vậy thì ~",
+   "situation": "Đưa ra gợi ý"
+  },
+  {
+   "lesson": 35,
+   "text": "これで おわりましょう。",
+   "meaning": "Chúng ta kết thúc ở đây nhé.",
+   "situation": "Kết thúc buổi họp, buổi học"
+  },
+  {
+   "lesson": 36,
+   "text": "その ほうが ～",
+   "meaning": "Như thế thì ~ hơn",
+   "situation": "So sánh, góp ý"
+  },
+  {
+   "lesson": 37,
+   "text": "［～に］よって",
+   "meaning": "bởi ~ (người tạo ra, phát minh)",
+   "situation": "Câu bị động"
+  },
+  {
+   "lesson": 38,
+   "text": "うそを つきます",
+   "meaning": "nói dối",
+   "situation": "Hành động"
+  },
+  {
+   "lesson": 39,
+   "text": "おそく なって、すみません。",
+   "meaning": "Xin lỗi vì tôi đến muộn.",
+   "situation": "Xin lỗi khi đến muộn"
+  },
+  {
+   "lesson": 40,
+   "text": "どうでしょうか。",
+   "meaning": "Thế nào ạ? (lịch sự)",
+   "situation": "Hỏi ý kiến"
+  },
+  {
+   "lesson": 40,
+   "text": "うまく いきます",
+   "meaning": "diễn ra suôn sẻ",
+   "situation": "Kết quả công việc"
+  },
+  {
+   "lesson": 41,
+   "text": "くださいます",
+   "meaning": "(người trên) cho tôi — động từ đặc biệt: thể từ điển くださる, thể て くださって",
+   "situation": "Cho nhận"
+  },
+  {
+   "lesson": 41,
+   "text": "ひとこと よろしいですか。",
+   "meaning": "Cho tôi nói một lời được không ạ?",
+   "situation": "Xin phát biểu"
+  },
+  {
+   "lesson": 42,
+   "text": "ある ～",
+   "meaning": "một ~ nào đó",
+   "situation": "Kể chuyện"
+  },
+  {
+   "lesson": 43,
+   "text": "ちょっと いって きます。",
+   "meaning": "Tôi đi một chút rồi về.",
+   "situation": "Ra ngoài một lát"
+  },
+  {
+   "lesson": 44,
+   "text": "どう なさいますか。",
+   "meaning": "Quý khách muốn làm thế nào ạ?",
+   "situation": "Ở tiệm cắt tóc, cửa hàng"
+  },
+  {
+   "lesson": 44,
+   "text": "しょうしょう おまち ください。",
+   "meaning": "Xin vui lòng chờ một chút.",
+   "situation": "Phục vụ khách"
+  },
+  {
+   "lesson": 45,
+   "text": "たのしみに して います。",
+   "meaning": "Tôi rất mong chờ.",
+   "situation": "Mong đợi điều gì"
+  },
+  {
+   "lesson": 45,
+   "text": "いじょうです。",
+   "meaning": "Xin hết. (kết thúc phát biểu)",
+   "situation": "Kết thúc bài nói"
+  },
+  {
+   "lesson": 46,
+   "text": "いま いいですか。",
+   "meaning": "Bây giờ có tiện không ạ?",
+   "situation": "Hỏi trước khi làm phiền"
+  },
+  {
+   "lesson": 46,
+   "text": "どちらさまでしょうか。",
+   "meaning": "Xin hỏi ai đấy ạ?",
+   "situation": "Nghe điện thoại, tiếp khách"
+  },
+  {
+   "lesson": 46,
+   "text": "おまたせしました。",
+   "meaning": "Xin lỗi đã để quý khách đợi.",
+   "situation": "Phục vụ khách"
+  },
+  {
+   "lesson": 47,
+   "text": "［～に］よると",
+   "meaning": "theo ~ (nguồn tin)",
+   "situation": "Truyền đạt thông tin"
+  },
+  {
+   "lesson": 48,
+   "text": "せわを します",
+   "meaning": "chăm sóc",
+   "situation": "Hành động"
+  },
+  {
+   "lesson": 48,
+   "text": "いい ことですね。",
+   "meaning": "Hay quá nhỉ. / Tốt quá nhỉ.",
+   "situation": "Đồng tình"
+  },
+  {
+   "lesson": 48,
+   "text": "おいそがしいですか。",
+   "meaning": "Anh/chị có bận không ạ? (lịch sự)",
+   "situation": "Hỏi trước khi nhờ người trên"
+  },
+  {
+   "lesson": 48,
+   "text": "かまいません。",
+   "meaning": "Không sao. / Được ạ.",
+   "situation": "Cho phép"
+  },
+  {
+   "lesson": 49,
+   "text": "いらっしゃいます",
+   "meaning": "đi, đến, ở (tôn kính) — thể từ điển いらっしゃる",
+   "situation": "Tôn kính ngữ"
+  },
+  {
+   "lesson": 49,
+   "text": "おっしゃいます",
+   "meaning": "nói (tôn kính) — thể từ điển おっしゃる",
+   "situation": "Tôn kính ngữ"
+  },
+  {
+   "lesson": 49,
+   "text": "なさいます",
+   "meaning": "làm (tôn kính) — thể từ điển なさる",
+   "situation": "Tôn kính ngữ"
+  },
+  {
+   "lesson": 49,
+   "text": "ごぞんじです",
+   "meaning": "biết (tôn kính)",
+   "situation": "Tôn kính ngữ"
+  },
+  {
+   "lesson": 50,
+   "text": "ございます",
+   "meaning": "có, là (lịch sự) — dạng lịch sự của あります",
+   "situation": "Khiêm nhường ngữ"
+  },
+  {
+   "lesson": 50,
+   "text": "ひとこと おれいを もうしあげます。",
+   "meaning": "Tôi xin nói đôi lời cảm ơn.",
+   "situation": "Phát biểu cảm ơn"
+  }
+ ]
+}

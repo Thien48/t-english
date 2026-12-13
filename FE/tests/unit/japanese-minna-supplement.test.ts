@@ -6,7 +6,7 @@ import { grammarEntries } from '@/features/japanese/grammar-search';
 describe('Minna supplement', () => {
   it('has nouns and grammar for every lesson 1-25', () => {
     const supplement = grammarSections.find(section => section.id === 'bo-sung')!;
-    for (const lesson of lessons) {
+    for (const lesson of lessons.filter(lesson => lesson <= 25)) {
       expect(nouns.some(noun => noun.lesson === lesson), `nouns in lesson ${lesson}`).toBe(true);
       expect(supplement.items.some(item => item.lesson === lesson), `grammar in lesson ${lesson}`).toBe(true);
     }
@@ -18,7 +18,7 @@ describe('Minna supplement', () => {
     const curated = new Set([...verbs, ...adjectives, ...adverbs].map(word => `${word.lesson}|${word.kana}`));
     for (const noun of nouns) {
       expect(noun.kana && noun.kanji && noun.meaning, JSON.stringify(noun)).toBeTruthy();
-      expect(noun.lesson).toBeGreaterThanOrEqual(1); expect(noun.lesson).toBeLessThanOrEqual(25);
+      expect(noun.lesson).toBeGreaterThanOrEqual(1); expect(noun.lesson).toBeLessThanOrEqual(50);
       const key = `${noun.kana}|${noun.kanji}`;
       expect(keys.has(key), key).toBe(false);
       keys.add(key);

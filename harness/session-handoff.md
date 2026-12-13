@@ -1,5 +1,8 @@
 # Session handoff
 
+## 2026-12-13 (latest, JPN-014 completed)
+- JPN-014 completed: Minna vocabulary for lessons 26-50 (698 entries in minna-vocabulary-n4.json, five passes, all approved; review files harness/content-audit/jpn-014-pass1..5-review.md); lesson picker/ranges come from the data; translator N4 enabled. Next planned: JPN-015 kanji + stroke order for lessons 26-50. IPA-003 work is uncommitted in the tree and blocked.
+
 ## 2026-12-13 (latest, JPN-013 completed)
 - JPN-013 completed after the user's V2 (75 N4 fill-in questions for lessons 26-50 in minna-grammar-n4.json; review file harness/content-audit/jpn-013-n4-questions-review.md). IPA-003 work is uncommitted in the tree and blocked.
 

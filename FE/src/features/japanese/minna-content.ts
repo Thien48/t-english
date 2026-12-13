@@ -4,6 +4,8 @@ import grammarData from './data/minna-grammar.json';
 import supplementData from './data/minna-supplement.json';
 // JPN-012: N4 grammar in Minna II lesson order (26–50), written for T-English (reviewed by the user, JPN-012-V2).
 import grammarN4Data from './data/minna-grammar-n4.json';
+// JPN-014: Minna II vocabulary (lessons 26–50), written for T-English and added five lessons per reviewed pass.
+import vocabularyN4Data from './data/minna-vocabulary-n4.json';
 import { kanjiSheets } from './kanji-sheets';
 
 // Lesson content supplied by the user (Minna no Nihongo lesson order 1–25). Vietnamese text is content,
@@ -19,15 +21,18 @@ export type GrammarSection = { id: string; title: string; japanese: string; intr
 export type GrammarTable = { head: string[]; rows: string[][] };
 export type GrammarQuestion = { lesson: number; question: string; options: string[]; answer: number; explanation: string };
 
-export const nouns = supplementData.nouns as Noun[];
-export const verbs = vocabularyData.verbs as Verb[];
-export const adjectives = vocabularyData.adjectives as Adjective[];
-export const adverbs = vocabularyData.adverbs as Adverb[];
-export const phrases = vocabularyData.phrases as Phrase[];
+export const nouns = [...supplementData.nouns, ...vocabularyN4Data.nouns] as Noun[];
+export const verbs = [...vocabularyData.verbs, ...vocabularyN4Data.verbs] as Verb[];
+export const adjectives = [...vocabularyData.adjectives, ...vocabularyN4Data.adjectives] as Adjective[];
+export const adverbs = [...vocabularyData.adverbs, ...vocabularyN4Data.adverbs] as Adverb[];
+export const phrases = [...vocabularyData.phrases, ...vocabularyN4Data.phrases] as Phrase[];
 export const kanjiLessons: Record<string, number> = vocabularyData.kanjiLessons;
 export const grammarSections = [...grammarData.sections, supplementData.grammar, ...grammarN4Data.sections] as GrammarSection[];
 export const grammarQuestions = [...grammarData.questions, ...grammarN4Data.questions] as GrammarQuestion[];
-export const lessons = Array.from({ length: 25 }, (_, index) => index + 1);
+/** Lessons that have vocabulary: 1–25 plus every Minna II lesson added so far (JPN-014 adds them five at a time). */
+export const lessons = [...new Set([...verbs, ...adjectives, ...adverbs, ...nouns, ...phrases].map(word => word.lesson))].sort((a, b) => a - b);
+/** Five-lesson ranges for quick selection (1–5, 6–10, …) up to the last lesson with content. */
+export const lessonRanges: [number, number][] = Array.from({ length: Math.ceil(Math.max(...lessons) / 5) }, (_, index) => [index * 5 + 1, Math.min(index * 5 + 5, Math.max(...lessons))]);
 export const contentSource = { ...vocabularyData.source, reviewStatus: vocabularyData.review_status };
 export const supplementSource = { ...supplementData.source, reviewStatus: supplementData.review_status };
 

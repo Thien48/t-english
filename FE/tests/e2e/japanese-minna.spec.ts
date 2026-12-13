@@ -19,17 +19,17 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
 
     // Vocabulary: categories, conjugation table, masking and phrase situations.
     await page.goto('/guest/japanese-vocabulary');
-    await expect(page.getByRole('heading', { level: 1, name: 'Từ vựng N5 theo nhóm' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Từ vựng Minna theo nhóm' })).toBeVisible();
     await expect(page.locator('.learning-sidebar a[aria-current="page"]')).toHaveAttribute('href', '/guest/japanese-vocabulary');
     // The merged "all words" list opens first; the category tabs narrow it.
     await expect(page.getByRole('button', { name: /Tất cả từ/ })).toHaveAttribute('aria-pressed', 'true');
     await page.getByRole('button', { name: /^Danh từ/ }).click();
-    // UI-015: rows are paged (10 per page) with a range label; verbs keep the curated 138 words.
-    await expect(page.getByText('571 / 571 từ')).toBeVisible();
+    // UI-015: rows are paged (10 per page) with a range label; verbs: 138 curated N5 words plus the Minna II passes (JPN-014).
+    await expect(page.getByText('952 / 952 từ')).toBeVisible();
     await expect(page.locator('[data-minna-word]')).toHaveCount(10);
-    await expect(page.getByText('Hiển thị 1–10 / 571 từ')).toBeVisible();
+    await expect(page.getByText('Hiển thị 1–10 / 952 từ')).toBeVisible();
     await page.getByRole('button', { name: /Động từ/ }).click();
-    await expect(page.getByText('138 / 138 từ')).toBeVisible();
+    await expect(page.getByText('330 / 330 từ')).toBeVisible();
     await page.getByRole('searchbox', { name: 'Tìm từ' }).fill('viết');
     const card = page.locator('[data-minna-word="書きます"]');
     await card.getByRole('button', { name: 'Xem cách chia' }).click();

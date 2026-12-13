@@ -6,13 +6,13 @@ import { Check, X } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
 import { useLocale } from '@/i18n/locale-provider';
 import { japaneseMinnaCopy } from '@/i18n/japanese-minna';
-import { buildQuiz, lessons, quizKinds, shuffle, type QuizKind, type QuizQuestion } from './minna-content';
+import { buildQuiz, lessonRanges, lessons, quizKinds, shuffle, type QuizKind, type QuizQuestion } from './minna-content';
 import { AudioStatus, PageHead, SpeakButton } from './minna-ui';
 import { useJapaneseSpeech } from './use-japanese-speech';
 import styles from './japanese-minna.module.css';
 
 type Copy = (typeof japaneseMinnaCopy)['vi'];
-const ranges: [number, number][] = [[1, 5], [6, 10], [11, 15], [16, 20], [21, 25]];
+const ranges = lessonRanges;
 const counts = [10, 20, 30, 50];
 
 export function Prompt({ question, t }: { question: QuizQuestion; t: Copy }) {

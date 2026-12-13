@@ -32,7 +32,7 @@ const vi: Copy = {
     form: 'Thể', plain: 'Thông thường', polite: 'Lịch sự',
     verb: { dict: 'Thể từ điển', masu: 'Thể ます', masen: 'Phủ định lịch sự', mashita: 'Quá khứ lịch sự', masendeshita: 'Quá khứ phủ định lịch sự', te: 'Thể て', ta: 'Thể た', nai: 'Thể ない', nakatta: 'Quá khứ phủ định', potential: 'Thể khả năng', volitional: 'Thể ý chí', conditional: 'Thể điều kiện (ば)' },
     adjective: { present: 'Hiện tại', negative: 'Phủ định', past: 'Quá khứ', pastNegative: 'Quá khứ phủ định' },
-    none: 'Chỉ hiện các thể khi bạn nhập đúng một động từ hoặc tính từ có trong danh sách N5.', notJapanese: 'Các thể chỉ có khi dịch từ tiếng Nhật.', otherLevel: level => `Danh sách từ ${level} chưa có. Hiện chỉ có N5.`, homographs: 'Từ này có nhiều nghĩa, xem từng bảng bên dưới.',
+    none: 'Chỉ hiện các thể khi bạn nhập đúng một động từ hoặc tính từ có trong danh sách của trình độ đã chọn.', notJapanese: 'Các thể chỉ có khi dịch từ tiếng Nhật.', otherLevel: level => `Danh sách từ ${level} chưa có. Hiện có N5 và N4.`, homographs: 'Từ này có nhiều nghĩa, xem từng bảng bên dưới.',
   },
 };
 
@@ -51,7 +51,7 @@ const en: Copy = {
     form: 'Form', plain: 'Plain', polite: 'Polite',
     verb: { dict: 'Dictionary form', masu: 'ます form', masen: 'Polite negative', mashita: 'Polite past', masendeshita: 'Polite past negative', te: 'て form', ta: 'た form', nai: 'ない form', nakatta: 'Past negative', potential: 'Potential', volitional: 'Volitional', conditional: 'Conditional (ば)' },
     adjective: { present: 'Present', negative: 'Negative', past: 'Past', pastNegative: 'Past negative' },
-    none: 'Forms appear when you type exactly one verb or adjective from the N5 list.', notJapanese: 'Forms are only shown when translating from Japanese.', otherLevel: level => `The ${level} word list is not available yet. Only N5 is available.`, homographs: 'This word has several meanings; see each table below.',
+    none: 'Forms appear when you type exactly one verb or adjective from the list of the selected level.', notJapanese: 'Forms are only shown when translating from Japanese.', otherLevel: level => `The ${level} word list is not available yet. N5 and N4 are available.`, homographs: 'This word has several meanings; see each table below.',
   },
 };
 
@@ -70,7 +70,7 @@ const es: Copy = {
     form: 'Forma', plain: 'Llana', polite: 'Cortés',
     verb: { dict: 'Forma de diccionario', masu: 'Forma ます', masen: 'Negativa cortés', mashita: 'Pasado cortés', masendeshita: 'Pasado negativo cortés', te: 'Forma て', ta: 'Forma た', nai: 'Forma ない', nakatta: 'Pasado negativo', potential: 'Potencial', volitional: 'Volitiva', conditional: 'Condicional (ば)' },
     adjective: { present: 'Presente', negative: 'Negativo', past: 'Pasado', pastNegative: 'Pasado negativo' },
-    none: 'Las formas aparecen si escribes un solo verbo o adjetivo de la lista N5.', notJapanese: 'Las formas solo aparecen al traducir desde el japonés.', otherLevel: level => `La lista de ${level} aún no está disponible. Solo hay N5.`, homographs: 'Esta palabra tiene varios significados; mira cada tabla.',
+    none: 'Las formas aparecen si escribes un solo verbo o adjetivo de la lista del nivel elegido.', notJapanese: 'Las formas solo aparecen al traducir desde el japonés.', otherLevel: level => `La lista de ${level} aún no está disponible. Hay N5 y N4.`, homographs: 'Esta palabra tiene varios significados; mira cada tabla.',
   },
 };
 
@@ -89,7 +89,7 @@ const ja: Copy = {
     form: '形', plain: '普通形', polite: '丁寧形',
     verb: { dict: '辞書形', masu: 'ます形', masen: '否定（丁寧）', mashita: '過去（丁寧）', masendeshita: '過去否定（丁寧）', te: 'て形', ta: 'た形', nai: 'ない形', nakatta: '過去否定', potential: '可能形', volitional: '意向形', conditional: '条件形（ば）' },
     adjective: { present: '現在', negative: '否定', past: '過去', pastNegative: '過去否定' },
-    none: 'N5 の動詞・形容詞を1語だけ入力すると活用形が表示されます。', notJapanese: '活用形は日本語から翻訳するときだけ表示されます。', otherLevel: level => `${level} の単語リストは準備中です。現在は N5 のみです。`, homographs: '複数の意味があります。下の表をそれぞれ見てください。',
+    none: '選んだレベルの動詞・形容詞を1語だけ入力すると活用形が表示されます。', notJapanese: '活用形は日本語から翻訳するときだけ表示されます。', otherLevel: level => `${level} の単語リストは準備中です。現在は N5 と N4 です。`, homographs: '複数の意味があります。下の表をそれぞれ見てください。',
   },
 };
 

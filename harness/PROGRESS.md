@@ -434,3 +434,6 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 
 ## 2026-12-13 — JPN-013 completed
 - 75 original N4 practice questions (3 per lesson 26-50) used by the N4 sections Q&A; ambiguous options replaced before review. Unit 953/953, lint, typecheck. User approved V2.
+
+## 2026-12-13 — JPN-014 completed
+- 698 original vocabulary entries for Minna lessons 26-50 in five reviewed passes; dynamic lessons/ranges; translator N4 with per-level filtering; 存じます group fixed and conjugation test hardened. Unit 956/956, lint, typecheck, Japanese e2e on 3 viewports. User approved every pass.

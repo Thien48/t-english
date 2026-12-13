@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { adjectiveForms, adjectives, buildQuiz, buildSectionQuiz, conjugate, conjugateForm, conjugationRule, grammarQuestions, grammarSections, kanjiLessons, phrases, quizKinds, verbs, adverbs, type Verb } from '@/features/japanese/minna-content';
+import { adjectiveForms, adjectives, buildQuiz, buildSectionQuiz, conjugate, conjugateForm, lessonRanges, lessons, nouns, conjugationRule, grammarQuestions, grammarSections, kanjiLessons, phrases, quizKinds, verbs, adverbs, type Verb } from '@/features/japanese/minna-content';
 import { kanjiSheets } from '@/features/japanese/kanji-sheets';
 import strokes from '@/features/japanese/data/kanji-strokes.json';
 
@@ -8,7 +8,8 @@ const seeded = (seed = 7) => () => { seed = (seed * 16807) % 2147483647; return 
 
 describe('Minna lesson content', () => {
   it('loads the supplied lesson 1–25 content with reviewed provenance', () => {
-    expect([verbs.length, adjectives.length, adverbs.length, phrases.length]).toEqual([138, 69, 47, 70]);
+    const n5 = <T extends { lesson: number }>(list: T[]) => list.filter(word => word.lesson <= 25).length;
+    expect([n5(verbs), n5(adjectives), n5(adverbs), n5(phrases)]).toEqual([138, 69, 47, 70]);
     expect(grammarSections.map(section => section.id)).toEqual(['danh-tu', 'tro-tu', 'the-masu', 'the-te', 'the-nai', 'the-tu-dien', 'the-ta', 'the-thuong', 'bo-sung', 'n4-kha-nang', 'n4-y-chi', 'n4-menh-lenh', 'n4-dieu-kien', 'n4-bi-dong', 'n4-sai-khien', 'n4-kinh-ngu', 'n4-mau-cau']);
     expect(grammarQuestions).toHaveLength(143); // 68 N5 + 75 N4 (JPN-013)
     for (const item of [...verbs, ...adjectives, ...adverbs, ...phrases, ...grammarQuestions]) expect(item.lesson).toBeGreaterThanOrEqual(1);
@@ -116,5 +117,41 @@ describe('N4 grammar (JPN-012)', () => {
   });
   it('builds a Q&A round for every N4 section', () => {
     for (const section of n4) expect(buildSectionQuiz(section, 8, () => 0.5).length, section.id).toBeGreaterThan(0);
+  });
+});
+
+describe('N4 vocabulary (JPN-014)', () => {
+  const n4 = <T extends { lesson: number }>(list: T[]) => list.filter(word => word.lesson >= 26);
+  it('lists exactly the lessons that have vocabulary, with five-lesson ranges', () => {
+    const withWords = new Set([...verbs, ...adjectives, ...adverbs, ...nouns, ...phrases].map(word => word.lesson));
+    expect(lessons).toEqual([...withWords].sort((a, b) => a - b));
+    expect(lessons.slice(0, 25)).toEqual(Array.from({ length: 25 }, (_, index) => index + 1));
+    expect(lessonRanges[0]).toEqual([1, 5]);
+    expect(lessonRanges.at(-1)![1]).toBe(lessons.at(-1));
+  });
+  it('gives every added lesson complete entries and conjugatable verbs', () => {
+    for (const lesson of lessons.filter(lesson => lesson >= 26)) expect(n4(verbs).some(verb => verb.lesson === lesson) || n4(nouns).some(noun => noun.lesson === lesson), `lesson ${lesson}`).toBe(true);
+    for (const verb of n4(verbs)) {
+      expect(verb.kana.endsWith('ます') && verb.kanji.endsWith('ます'), verb.kana).toBe(true);
+      expect(['1', '2', '3', '3k']).toContain(verb.group);
+      for (const form of ['te', 'nai', 'dict', 'ta'] as const) {
+        const { kana, kanji } = conjugate(verb, form);
+        // A stem the rules do not know (e.g. a group-2 verb tagged group 1) yields "undefined" inside the string or throws.
+        expect(`${kana} ${kanji}`, `${verb.kana} ${form}`).not.toMatch(/undefined/);
+        expect(kana.length > 0 && kanji.length > 0, `${verb.kana} ${form}`).toBe(true);
+      }
+    }
+    for (const adverb of n4(adverbs)) expect(adverb.example && adverb.exampleMeaning, adverb.kana).toBeTruthy();
+    // New entries must not repeat any word (same kana and kanji); N5 keeps its two reviewed same-spelling senses.
+    const key = (word: { kana: string; kanji: string }) => `${word.kana}|${word.kanji}`;
+    const all = [...verbs, ...adjectives, ...adverbs, ...nouns];
+    for (const word of all.filter(word => word.lesson >= 26)) expect(all.filter(other => key(other) === key(word)), key(word)).toHaveLength(1);
+  });
+  it('conjugates sample new verbs by group', () => {
+    const find = (kana: string) => verbs.find(verb => verb.lesson >= 26 && verb.kana === kana)!;
+    expect(conjugate(find('さがします'), 'te').kana).toBe('さがして');
+    expect(conjugate(find('おくれます'), 'nai').kana).toBe('おくれない');
+    expect(conjugate(find('ひろいます'), 'ta').kana).toBe('ひろった');
+    expect(conjugate(find('れんらくします'), 'dict').kana).toBe('れんらくする');
   });
 });

@@ -82,7 +82,7 @@ test('JPN-007 translator: adjective forms, disabled levels and keyboard', async 
   const level = page.getByRole('combobox', { name: 'Trình độ' });
   await level.focus();
   await level.press('Enter');
-  await expect(page.getByRole('option', { name: 'N4 · sẽ có sau' })).toHaveAttribute('data-disabled', '');
+  await expect(page.getByRole('option', { name: 'N3 · sẽ có sau' })).toHaveAttribute('data-disabled', '');
   await page.keyboard.press('Escape');
   await expect(level).toHaveText(/N5/);
   const input = page.getByRole('textbox', { name: 'Văn bản Tiếng Nhật' });

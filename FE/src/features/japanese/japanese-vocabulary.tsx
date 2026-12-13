@@ -108,7 +108,7 @@ export function JapaneseVocabulary() {
   const situations = category === 'phrase' ? [...new Set(shown.map(entry => (entry.item as Phrase).situation))] : [];
 
   return <section className={styles.page} aria-labelledby="minna-vocabulary-title">
-    <PageHead id="minna-vocabulary-title" title={v.title} meta={<>{v.words(total)} · {t.allLessons} 1–25</>} intro={v.intro}
+    <PageHead id="minna-vocabulary-title" title={v.title} meta={<>{v.words(total)} · {t.allLessons} {lessons[0]}–{lessons[lessons.length - 1]}</>} intro={v.intro}
       aside={<>
         <span className={styles.asideLabel}>{v.showing}</span>
         <span className={styles.asideValue}>{v.categories[category]} · {v.words(entries[category].length)}</span>

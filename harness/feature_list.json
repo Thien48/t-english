@@ -14813,6 +14813,185 @@
           "summary": "Approved as a whole; no item-level issues reported. No content change after V1 (fingerprint unchanged)."
         }
       ]
+    },
+    {
+      "id": "JPN-014",
+      "name": "Minna vocabulary lessons 26-50 (N4)",
+      "description": "User-requested 2026-12-13. Mode: STANDARD. Add Minna no Nihongo II vocabulary (verbs with group, adjectives with kind, adverbs with example, nouns, phrases) for lessons 26-50 in a new data file, in five passes of five lessons (26-30, 31-35, 36-40, 41-45, 46-50), each reviewed by the user before the next. The lesson picker, lesson ranges, vocabulary quiz and verb conjugator read the lessons present in the data, so unfinished lessons stay hidden. Translator N4 level is enabled only after the last pass. Kanji sheets and stroke order for these lessons are a separate feature (JPN-015). Word list follows the standard Minna II lesson outline; Vietnamese meanings and examples are written for T-English.",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [
+        "JPN-012"
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/japanese/minna-content.ts",
+          "observation": "verbs/adjectives/adverbs/phrases from minna-vocabulary.json, nouns from minna-supplement.json; lessons was a fixed 1-25 list."
+        },
+        {
+          "path": "FE/src/features/japanese/japanese-practice.tsx",
+          "observation": "Lesson chips and fixed five-lesson ranges up to 25."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-014-AC1",
+          "description": "Every lesson 26-50 has its Minna vocabulary with kana, kanji (where used), Vietnamese meaning; verbs carry the correct group and conjugate correctly; adverbs have an example with meaning; no duplicate of an earlier entry."
+        },
+        {
+          "id": "JPN-014-AC2",
+          "description": "The vocabulary page lesson filter, the practice lesson picker and ranges, the vocabulary quiz and the conjugator include exactly the lessons that have data; page copy no longer claims lessons 1-25 only; N5 content unchanged."
+        },
+        {
+          "id": "JPN-014-AC3",
+          "description": "After the last pass the translator N4 level is enabled for single-word forms."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-014-V1",
+          "description": "Per pass: unit tests (data shape, per-lesson coverage, conjugation of new verbs, dynamic lessons/ranges), full unit suite, lint, typecheck and the Japanese e2e specs.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-014-AC1",
+            "JPN-014-AC2",
+            "JPN-014-AC3"
+          ]
+        },
+        {
+          "id": "JPN-014-V2",
+          "description": "User content review of each pass (words, readings, groups, meanings, examples).",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "JPN-014-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "JPN-014-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T11:26:48Z",
+          "revision": "91d9c8875786db4bd9643568bcec9c47a8985665",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "ad8cd67be63193499cf4e2a7d1163625a9c964b727aabd55d08dceb186f24527",
+          "scope": "Pass 1 (lessons 26-30): FE/src/features/japanese/data/minna-vocabulary-n4.json, FE/src/features/japanese/minna-content.ts, FE/src/features/japanese/japanese-practice.tsx, FE/src/features/japanese/japanese-vocabulary.tsx, FE/src/i18n/japanese-minna.ts, FE/tests/unit/japanese-minna-content.test.ts, FE/tests/unit/japanese-minna-supplement.test.ts, FE/tests/unit/japanese-minna-ui.test.tsx, FE/tests/e2e/japanese-minna.spec.ts, harness/content-audit/jpn-014-pass1-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npx vitest run; per-file reruns of failures; npm run lint; npm run typecheck; npx --no-install playwright test tests/e2e/japanese-minna.spec.ts tests/e2e/japanese.spec.ts --project=desktop",
+          "summary": "Pass 1: 175 entries for lessons 26-30 (48 verbs, 4 adjectives, 14 adverbs, 100 nouns, 9 phrases after kana+kanji dedupe). lessons and five-lesson ranges now come from the data; page copy no longer says 1-25 (VI/EN/ES/JA). The machine was overloaded during the run (load average up to ~29 from processes outside this session): the full unit run ended 939 passed / 3 failed with ~900 s per failing UI test (course-bridge, japanese-kana, japanese-romaji); each of those files passed when re-run alone (8/8, 7/7, 6/6). An earlier parallel per-file sweep flagged 5 other files (course-toeic-track, ipa-lab, ipa-quiz, ipa-quiz-engine, level-check), and each passed alone. Japanese unit files pass including new JPN-014 tests (dynamic lessons/ranges, complete entries, conjugation, no duplicates for new words). Lint and typecheck clean. E2E desktop only: first run failed 6 on the stale vocabulary heading and 138 count in japanese-minna.spec; fixed; re-run 22 passed / 1 skipped. Tablet/mobile not run in this pass."
+        },
+        {
+          "requirement_id": "JPN-014-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T15:03:53Z",
+          "revision": "91d9c8875786db4bd9643568bcec9c47a8985665",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "1c2534a15f89d23d1a86e3ed5dc2f9f94e7287ab07e3537f0f26b8858cd4c4d6",
+          "scope": "Pass 1 (lessons 26-30, 175 entries): FE/src/features/japanese/data/minna-vocabulary-n4.json, harness/content-audit/jpn-014-pass1-review.md",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-13 the user answered \"duyệt cả đợt 1, làm tiếp bài 31–35\" after being pointed to the pass 1 review file.",
+          "summary": "Pass 1 approved as a whole; no item-level issues reported. Feature stays in progress for passes 2-5."
+        },
+        {
+          "requirement_id": "JPN-014-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T15:08:37Z",
+          "revision": "91d9c8875786db4bd9643568bcec9c47a8985665",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "b37b7056d0d9e180bb999829812448cda821a83e9336faa9e34beedc67112680",
+          "scope": "Pass 2 (lessons 31-35): FE/src/features/japanese/data/minna-vocabulary-n4.json, FE/tests/unit/japanese-minna-ui.test.tsx, FE/tests/e2e/japanese-minna.spec.ts, harness/content-audit/jpn-014-pass2-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npx vitest run; npm run lint; npm run typecheck; npx --no-install playwright test tests/e2e/japanese-minna.spec.ts tests/e2e/japanese.spec.ts tests/e2e/japanese-grammar-search.spec.ts (desktop/tablet/mobile)",
+          "summary": "Pass 2: 167 entries for lessons 31-35 (verbs 45, adjectives 8, adverbs 10, nouns 95, phrases 9). Machine load normal (~2-4): full unit run 956/956 in 129 files, confirming the pass 1 failures were load-related. Lint and typecheck clean. E2E all viewports: first run 74 passed / 6 failed on the hard-coded noun count (571, N5 only) in japanese-minna.spec; counts updated to 766 (and verbs 231); japanese-minna re-run 10 passed / 14 skipped by design."
+        },
+        {
+          "requirement_id": "JPN-014-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T15:13:14Z",
+          "revision": "91d9c8875786db4bd9643568bcec9c47a8985665",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "e42f1dac582d6d5b2b63839b8f9a5866a59ad0e42dbfd62c8d8c91aaec52ecf2",
+          "scope": "Pass 2 (lessons 31-35, 167 entries): FE/src/features/japanese/data/minna-vocabulary-n4.json, harness/content-audit/jpn-014-pass2-review.md",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-13 the user answered \"duyệt cả đợt 2, làm tiếp bài 36–40\" after being pointed to the pass 2 review file.",
+          "summary": "Pass 2 approved as a whole; no item-level issues reported."
+        },
+        {
+          "requirement_id": "JPN-014-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T15:17:16Z",
+          "revision": "91d9c8875786db4bd9643568bcec9c47a8985665",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "4e190f9aa108b24b3c42267ee091b917cad939176566f2201a2cd68c13fdae36",
+          "scope": "Pass 3 (lessons 36-40): FE/src/features/japanese/data/minna-vocabulary-n4.json, FE/src/features/japanese/japanese-forms.ts, FE/tests/unit/japanese-forms.test.ts, FE/tests/unit/japanese-minna-ui.test.tsx, FE/tests/e2e/japanese-minna.spec.ts, harness/content-audit/jpn-014-pass3-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npx vitest run; npm run lint; npm run typecheck; npx --no-install playwright test tests/e2e/japanese-minna.spec.ts tests/e2e/japanese.spec.ts tests/e2e/japanese-translate.spec.ts (desktop/tablet/mobile)",
+          "summary": "Pass 3 (verbs 43, adjectives 8, adverbs 8, nouns 64, phrases 6). First full unit run 955/956: the translator N5 forms test found しにます, now added in lesson 39. Fix: findWordForms keeps only entries of the chosen level (lessons 1-25 N5, 26-50 N4), with a test comment; horizontal check of other word-list consumers found no other N5-only assumption (kanji pages are JPN-015). Re-run: unit 956/956, lint and typecheck clean; e2e japanese-minna + japanese 73 passed / 14 skipped (before the forms fix, unaffected), japanese-translate 15 passed / 12 skipped after the fix."
+        },
+        {
+          "requirement_id": "JPN-014-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T15:22:31Z",
+          "revision": "91d9c8875786db4bd9643568bcec9c47a8985665",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "de318ed9c5780730b6d9811fb4c5d9599560c09edf506fd60d67aeb0ae763670",
+          "scope": "Pass 3 (lessons 36-40, 129 entries): FE/src/features/japanese/data/minna-vocabulary-n4.json, harness/content-audit/jpn-014-pass3-review.md",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-13 the user answered \"duyệt cả đợt 3, làm tiếp bài 41–45\" after opening the pass 3 review file.",
+          "summary": "Pass 3 approved as a whole; no item-level issues reported."
+        },
+        {
+          "requirement_id": "JPN-014-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T15:25:05Z",
+          "revision": "91d9c8875786db4bd9643568bcec9c47a8985665",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "e70a9071d7427c1279809cc90215124f07758395bc815715291a9a4a56c669df",
+          "scope": "Pass 4 (lessons 41-45): FE/src/features/japanese/data/minna-vocabulary-n4.json, FE/tests/unit/japanese-minna-ui.test.tsx, FE/tests/e2e/japanese-minna.spec.ts, harness/content-audit/jpn-014-pass4-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npx vitest run; npm run lint; npm run typecheck; npx --no-install playwright test tests/e2e/japanese-minna.spec.ts tests/e2e/japanese.spec.ts tests/e2e/japanese-translate.spec.ts (desktop/tablet/mobile)",
+          "summary": "Pass 4 { verbs: 29, adjectives: 11, adverbs: 5, nouns: 79, phrases: 8 }. Unit 956/956, lint and typecheck clean; e2e 88 passed / 26 skipped by design across 3 viewports. Counts in tests updated (303 verbs, 909 nouns)."
+        },
+        {
+          "requirement_id": "JPN-014-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T15:27:04Z",
+          "revision": "91d9c8875786db4bd9643568bcec9c47a8985665",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "39c0daadc5753b435322d08e16ab90418a43ebb050f6708afe5d948a63518967",
+          "scope": "Pass 4 (lessons 41-45, 132 entries): FE/src/features/japanese/data/minna-vocabulary-n4.json, harness/content-audit/jpn-014-pass4-review.md",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-13 the user answered \"duyệt cả đợt 4, làm tiếp bài 46–50\" after being pointed to the pass 4 review file.",
+          "summary": "Pass 4 approved as a whole; no item-level issues reported."
+        },
+        {
+          "requirement_id": "JPN-014-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T15:31:47Z",
+          "revision": "91d9c8875786db4bd9643568bcec9c47a8985665",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "25fa3dedc18170626a72d521a3086d6499232f368be6e7305dda1ff0e3add752",
+          "scope": "Pass 5 (lessons 46-50) and AC3: FE/src/features/japanese/data/minna-vocabulary-n4.json, FE/src/features/japanese/japanese-forms.ts, FE/src/i18n/japanese-translate.ts, FE/tests/unit/japanese-forms.test.ts, FE/tests/unit/japanese-translate.test.tsx, FE/tests/unit/japanese-minna-content.test.ts, FE/tests/unit/japanese-minna-ui.test.tsx, FE/tests/e2e/japanese-minna.spec.ts, FE/tests/e2e/japanese-translate.spec.ts, harness/content-audit/jpn-014-pass5-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npx vitest run; npm run lint; npm run typecheck; npx --no-install playwright test tests/e2e/japanese-minna.spec.ts tests/e2e/japanese.spec.ts tests/e2e/japanese-translate.spec.ts tests/e2e/japanese-grammar-search.spec.ts (desktop/tablet/mobile)",
+          "summary": "Pass 5 { verbs: 27, adjectives: 4, adverbs: 7, nouns: 43, phrases: 14 }. AC3: translator enabledLevels N5+N4, forms filtered by level, copy in VI/EN/ES/JA no longer says only N5; tests: N4 option enabled, N3 still later, しにます/しんだ found at N4 only. First unit run: 8 translate tests failed with a TypeError in the conjugator because 存じます was tagged group 1 (it is ichidan, 存じる); fixed to group 2, all group-2 -iます verbs checked (診る, 過ぎる, 落ちる, 信じる, 存じる). The JPN-014 conjugation test missed it (a bad te-form is a non-empty string with \"undefined\"); it now checks kana and kanji and rejects \"undefined\", and it fails when 存じます is set back to group 1 (checked, then restored). Final: unit 956/956, lint and typecheck clean, e2e 95 passed / 40 skipped by design across 3 viewports."
+        },
+        {
+          "requirement_id": "JPN-014-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T15:33:11Z",
+          "revision": "91d9c8875786db4bd9643568bcec9c47a8985665",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "4b6a3c69bd363aa7b5bcb6bc167df5873393d0e9320aa0db227fdd56b1964664",
+          "scope": "Pass 5 (lessons 46-50, 95 entries): FE/src/features/japanese/data/minna-vocabulary-n4.json, harness/content-audit/jpn-014-pass5-review.md",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-13 the user answered \"duyệt cả đợt 5, hoàn tất JPN-014\" after being pointed to the pass 5 review file.",
+          "summary": "Pass 5 approved as a whole; all five passes (lessons 26-50) are now approved. No item-level issues reported."
+        }
+      ]
     }
   ]
 }

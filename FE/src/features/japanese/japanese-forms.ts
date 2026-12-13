@@ -5,8 +5,8 @@ import { adjectives, conjugateForm, verbs, type Adjective, type Verb, type VerbG
 
 export const jlptLevels = ['N5', 'N4', 'N3', 'N2', 'N1'] as const;
 export type JlptLevel = (typeof jlptLevels)[number];
-/** Levels with a word list. Minna lessons 1–25 are the N5 list; the others are shown as "available later". */
-export const enabledLevels: ReadonlySet<JlptLevel> = new Set(['N5']);
+/** Levels with a word list: Minna lessons 1–25 are the N5 list and 26–50 the N4 list (JPN-014); the others are shown as "available later". */
+export const enabledLevels: ReadonlySet<JlptLevel> = new Set(['N5', 'N4']);
 
 export const verbFormKeys = ['dict', 'masu', 'masen', 'mashita', 'masendeshita', 'te', 'ta', 'nai', 'nakatta', 'potential', 'volitional', 'conditional'] as const;
 export type VerbFormKey = (typeof verbFormKeys)[number];
@@ -113,5 +113,7 @@ export function findWordForms(text: string, level: JlptLevel): WordForms[] {
   const isBase = (entry: WordForms) => entry.kind === 'verb'
     ? entry.forms.some(form => (form.key === 'dict' || form.key === 'masu') && (form.value.kana === word || form.value.kanji === word))
     : entry.word.kana === word || entry.word.kanji === word || entry.forms[0].plain.kanji === word || entry.forms[0].plain.kana === word;
-  return [...wordIndex().get(word) ?? []].sort((a, b) => Number(isBase(b)) - Number(isBase(a)));
+  // JPN-014: the word list holds Minna lessons 1–50; each level only sees its own lessons (1–25 N5, 26–50 N4).
+  const inLevel = (entry: WordForms) => (entry.word.lesson <= 25 ? 'N5' : 'N4') === level;
+  return [...wordIndex().get(word) ?? []].filter(inLevel).sort((a, b) => Number(isBase(b)) - Number(isBase(a)));
 }

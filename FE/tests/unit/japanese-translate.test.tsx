@@ -113,11 +113,12 @@ describe('Japanese translator', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(message);
   });
 
-  it('only enables N5 in the level selector; other levels give no forms', async () => {
+  it('enables N5 and N4 in the level selector; other levels give no forms', async () => {
     const user = setup();
     await user.click(screen.getByRole('combobox', { name: 'Trình độ' }));
     expect(screen.getByRole('option', { name: 'N5' })).toBeVisible();
-    expect(screen.getByRole('option', { name: 'N4 · sẽ có sau' })).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByRole('option', { name: 'N4' })).not.toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByRole('option', { name: 'N3 · sẽ có sau' })).toHaveAttribute('aria-disabled', 'true');
     expect(screen.getByRole('option', { name: 'N1 · sẽ có sau' })).toHaveAttribute('aria-disabled', 'true');
   });
 
