@@ -425,3 +425,6 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 - Lint, typecheck, unit 939/939, e2e 135 passed; captures VOCAB-017/2026-12-12-c1c2toeic (36). Review: harness/content-audit/vocab-017-c1-c2-toeic-review.md.
 
 ## 2026-12-12 — VOCAB-017 C1, C2 and TOEIC approved by the user (V2); VOCAB-017 completed
+
+## 2026-12-13 — JPN-011 completed
+- Added 7 N5 grammar patterns (original examples; vnjpclub pages render client-side and could not be read). Unit 949/949, lint, typecheck, grammar-search e2e desktop 7/7. User approved V2; draft flags removed.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-13",
   "features": [
     {
       "id": "UI-006",
@@ -14583,6 +14583,82 @@
         {
           "path": "FE/src/features/word-sets/word-entry.tsx",
           "observation": "Expanded row for the A1 entry format."
+        }
+      ]
+    },
+    {
+      "id": "JPN-011",
+      "name": "Complete N5 grammar (Minna lessons 1-25)",
+      "description": "User-requested 2026-12-13. Mode: STANDARD. Fill the remaining gaps so every standard Minna no Nihongo lesson 1-25 grammar point is on the Japanese grammar page. The lesson order follows the Minna textbook and vnjpclub.com was the intended cross-check; its grammar pages render client-side and could not be read, so the gap list was made from the standard textbook lesson outline. Explanations and examples are original (not copied), marked draft until the user reviews them.",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/japanese/data/minna-grammar.json",
+          "observation": "Reviewed user-supplied grammar for lessons 1-25 (8 sections, 68 questions)."
+        },
+        {
+          "path": "FE/src/features/japanese/data/minna-supplement.json",
+          "observation": "Supplementary per-lesson patterns; new draft items go here."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-011-AC1",
+          "description": "Seven missing points are added as draft items with Vietnamese meaning, note and two original examples: L2 N の (pronoun), L3 こちら/そちら/あちら/どちら, L9 N が わかります/あります, L15 しっています/しりません, L17 object topic は, L22 が in noun-modifying clauses, L25 が in subordinate clauses."
+        },
+        {
+          "id": "JPN-011-AC2",
+          "description": "Every lesson 1-25 has at least one grammar pattern; new items appear in grammar search and section views without UI changes."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-011-V1",
+          "description": "Unit tests (minna content/supplement, grammar search, grammar UI), lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-011-AC1",
+            "JPN-011-AC2"
+          ]
+        },
+        {
+          "id": "JPN-011-V2",
+          "description": "User content review of the seven draft items (meanings, notes, examples); approved items drop the draft flag.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "JPN-011-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "JPN-011-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T04:00:05Z",
+          "revision": "9f6ec0392332a287207c1d42b37bdd08e4c729da",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "aee3094ccf1da908082a23b7b23f4eb2cb9237112fc6f4e39dd588b675128226",
+          "scope": "FE/src/features/japanese/data/minna-supplement.json, FE/tests/unit/japanese-grammar-search.test.tsx, FE/tests/unit/japanese-grammar-quiz.test.tsx, FE/tests/e2e/japanese-grammar-search.spec.ts; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npm run typecheck; npx --no-install playwright test tests/e2e/japanese-grammar-search.spec.ts --project=desktop",
+          "summary": "Unit 949/949 (129 files); lint and typecheck clean; grammar-search e2e 7/7 on desktop only (tablet/mobile not run). Search count 131 -> 138; draft test now lists exactly the seven JPN-011 items."
+        },
+        {
+          "requirement_id": "JPN-011-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T04:01:21Z",
+          "revision": "9f6ec0392332a287207c1d42b37bdd08e4c729da",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "42688e8dc46d1287074339ef6bdcabda4e1e1fbc97c083b41dde6720d7b5d896",
+          "scope": "Seven JPN-011 grammar items in FE/src/features/japanese/data/minna-supplement.json; same fingerprint scope as V1",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-13 the user answered \"duyệt cả 7 mẫu, hoàn tất JPN-011\" after seeing the table of the seven items (lesson, pattern, meaning).",
+          "summary": "Approved as a whole; no item-level issues reported. Draft flags removed; the draft test again requires zero drafts (japanese-grammar-quiz, grammar-search, supplement units 17/17 after the change)."
         }
       ]
     }

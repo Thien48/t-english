@@ -3530,6 +3530,22 @@
         "note": "Nói với giọng xuống ở cuối."
       },
       {
+        "lesson": 2,
+        "pattern": "N の (thay cho danh từ đã biết)",
+        "meaning": "Của N (lược danh từ phía sau)",
+        "examples": [
+          {
+            "japanese": "この かばんは わたしのです。",
+            "vietnamese": "Cái cặp này là của tôi."
+          },
+          {
+            "japanese": "あの かさは だれのですか。",
+            "vietnamese": "Cái ô kia là của ai?"
+          }
+        ],
+        "note": "Khi danh từ đã rõ từ ngữ cảnh, N1 の N2 có thể bỏ N2. Không dùng cách này khi N2 là người: không nói「さとうさんのです」để chỉ người."
+      },
+      {
         "lesson": 3,
         "pattern": "N は どこ ですか / N は ～ です (vị trí)",
         "meaning": "N ở đâu? — N ở ～",
@@ -3584,6 +3600,22 @@
             "vietnamese": "Tôi đến từ Mỹ."
           }
         ]
+      },
+      {
+        "lesson": 3,
+        "pattern": "こちら / そちら / あちら / どちら",
+        "meaning": "Phía này / đó / kia / nào (cách nói lịch sự của ここ・そこ・あそこ・どこ)",
+        "examples": [
+          {
+            "japanese": "エレベーターは あちらです。",
+            "vietnamese": "Thang máy ở phía kia ạ."
+          },
+          {
+            "japanese": "かいしゃは どちらですか。",
+            "vietnamese": "Công ty của anh là công ty nào ạ?"
+          }
+        ],
+        "note": "どちら còn dùng để hỏi lịch sự tên trường, công ty, đất nước."
       },
       {
         "lesson": 4,
@@ -3818,6 +3850,22 @@
         "note": "あまり và ぜんぜん đi với thể phủ định."
       },
       {
+        "lesson": 9,
+        "pattern": "N が わかります / あります",
+        "meaning": "Hiểu N / có N (đối tượng đi với が)",
+        "examples": [
+          {
+            "japanese": "わたしは にほんごが すこし わかります。",
+            "vietnamese": "Tôi hiểu một chút tiếng Nhật."
+          },
+          {
+            "japanese": "きょうは じかんが ありません。",
+            "vietnamese": "Hôm nay tôi không có thời gian."
+          }
+        ],
+        "note": "Với わかります và あります (sở hữu), đối tượng dùng が, không dùng を."
+      },
+      {
         "lesson": 10,
         "pattern": "N が あります / います",
         "meaning": "Có N (vật: あります, người và động vật: います)",
@@ -4026,6 +4074,22 @@
         ]
       },
       {
+        "lesson": 15,
+        "pattern": "しって います / しりません",
+        "meaning": "Biết / không biết",
+        "examples": [
+          {
+            "japanese": "ミラーさんの でんわばんごうを しって いますか。",
+            "vietnamese": "Bạn có biết số điện thoại của anh Miller không?"
+          },
+          {
+            "japanese": "いいえ、しりません。",
+            "vietnamese": "Không, tôi không biết."
+          }
+        ],
+        "note": "Khẳng định dùng しって います; phủ định là しりません, không nói しって いません."
+      },
+      {
         "lesson": 16,
         "pattern": "N1 は N2 が A",
         "meaning": "N1 có N2 (tính từ) (nêu đặc điểm)",
@@ -4096,6 +4160,22 @@
             "vietnamese": "xem"
           }
         ]
+      },
+      {
+        "lesson": 17,
+        "pattern": "N(tân ngữ) は V",
+        "meaning": "Đưa tân ngữ lên làm chủ đề (thay を bằng は)",
+        "examples": [
+          {
+            "japanese": "にもつは ここに おいて ください。",
+            "vietnamese": "Hành lý thì hãy để ở đây."
+          },
+          {
+            "japanese": "かいしゃの しょくどうで ひるごはんは たべます。",
+            "vietnamese": "Bữa trưa thì tôi ăn ở nhà ăn công ty."
+          }
+        ],
+        "note": "Khi tân ngữ được nêu lên làm chủ đề, を được thay bằng は."
       },
       {
         "lesson": 18,
@@ -4196,6 +4276,22 @@
         ]
       },
       {
+        "lesson": 22,
+        "pattern": "N が ～ (chủ ngữ trong mệnh đề bổ nghĩa)",
+        "meaning": "Chủ ngữ của mệnh đề bổ nghĩa cho danh từ dùng が",
+        "examples": [
+          {
+            "japanese": "これは ミラーさんが とった しゃしんです。",
+            "vietnamese": "Đây là bức ảnh anh Miller đã chụp."
+          },
+          {
+            "japanese": "わたしが すんで いる うちは ふるいです。",
+            "vietnamese": "Ngôi nhà tôi đang ở thì cũ."
+          }
+        ],
+        "note": "Trong mệnh đề đứng trước danh từ, chủ ngữ dùng が, không dùng は."
+      },
+      {
         "lesson": 23,
         "pattern": "N が V (tự động từ, kết quả của thao tác)",
         "meaning": "Bấm/vặn ～ thì ～",
@@ -4254,6 +4350,22 @@
             "vietnamese": "Nếu có 100 triệu yên, tôi muốn đi du lịch khắp thế giới."
           }
         ]
+      },
+      {
+        "lesson": 25,
+        "pattern": "N が ～ (chủ ngữ trong mệnh đề phụ たら・ても・とき・から)",
+        "meaning": "Chủ ngữ của mệnh đề phụ dùng が",
+        "examples": [
+          {
+            "japanese": "ともだちが きたら、いっしょに でかけます。",
+            "vietnamese": "Nếu bạn tôi đến thì chúng tôi sẽ cùng đi chơi."
+          },
+          {
+            "japanese": "おとうとが うまれた とき、わたしは 5さいでした。",
+            "vietnamese": "Khi em trai tôi sinh ra, tôi 5 tuổi."
+          }
+        ],
+        "note": "Chủ ngữ của mệnh đề phụ (～たら、～ても、～とき、～から…) dùng が, khác với chủ ngữ của câu chính."
       }
     ]
   }

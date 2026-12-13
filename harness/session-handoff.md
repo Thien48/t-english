@@ -1,5 +1,8 @@
 # Session handoff
 
+## 2026-12-13 (latest, JPN-011 completed)
+- JPN-011 completed after the user's V2 (7 N5 gap patterns from Minna lessons 2, 3, 9, 15, 17, 22, 25 approved). IPA-003 work is uncommitted in the tree and paused by the user.
+
 ## 2026-12-13 (latest, IPA-009 completed)
 - IPA-009 completed after the user's V3 approval (72 items, Cambridge/Oxford UK). No feature in progress; the other 5 blocked items (IPA-003, OPS-002, OPS-003, SPEAKING-002, WRITING-002) are deferred by the user. Decided 2026-12-13: the A1 AI-written marks stay (user).
 
