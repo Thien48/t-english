@@ -1,5 +1,11 @@
 # Session handoff
 
+## 2026-12-13 (latest, IPA-009 completed)
+- IPA-009 completed after the user's V3 approval (72 items, Cambridge/Oxford UK). No feature in progress; the other 5 blocked items (IPA-003, OPS-002, OPS-003, SPEAKING-002, WRITING-002) are deferred by the user. Pending decision: A1 AI-written marks.
+
+## 2026-12-12 (latest, VOCAB-017 completed)
+- VOCAB-017 completed: all six levels (A2–C2, TOEIC) approved (V1, V2). No feature in progress.
+
 ## 2026-12-12 (latest, VOCAB-017 C1/C2/TOEIC)
 - VOCAB-017 C1, C2 and TOEIC built together at the user's request; V1 passed; blocked on one V2: harness/content-audit/vocab-017-c1-c2-toeic-review.md and docs/reviews/evidence/VOCAB-017/2026-12-12-c1c2toeic (36). After approval the feature completes.
 

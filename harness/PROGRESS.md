@@ -2,6 +2,11 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2026-12-13 — IPA-009 completed
+
+- V3 content review of `FE/src/features/ipa/prosody.ts` (12 drills, 72 items) against Cambridge Dictionary (UK) and Oxford Learner's Dictionaries: 72/72 match, no corrections (harness/content-audit/ipa-009-prosody-review.md). First pass by the AI assistant from its knowledge of the references; approved by the user. Recorded IPA-009-V3 (pass), status `completed`.
+- `node harness/verify.mjs`: the only FAILs are evidence captures missing or changed on this Mac (known, Windows-only captures). Nothing committed.
+
 ## 2026-12-08 — VOCAB-015 A1 entries by part of speech (V1 pass; V2 waits on the user)
 
 - Checked the system after an unexpected shutdown: git fsck clean, no lock files, no truncated or NUL-filled working files, JSON valid, harness/lint/typecheck pass.
@@ -417,3 +422,5 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 - C1 286 words (70 fixes), C2 215 (72), TOEIC 1250 (1329 senses, 412 fixes); 81 TOEIC track meanings now from TOEIC entries.
 - Bug fixed: --apply-fixes wrote TOEIC definition fixes to NGSL/NAWL (would change 44 approved A1–B2 rows); restored, TOEIC now writes to TSL, unit test added.
 - Lint, typecheck, unit 939/939, e2e 135 passed; captures VOCAB-017/2026-12-12-c1c2toeic (36). Review: harness/content-audit/vocab-017-c1-c2-toeic-review.md.
+
+## 2026-12-12 — VOCAB-017 C1, C2 and TOEIC approved by the user (V2); VOCAB-017 completed
