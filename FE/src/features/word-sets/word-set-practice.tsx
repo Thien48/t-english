@@ -7,15 +7,16 @@ import type { Locale } from '@/i18n/messages';
 import { wordSetsCopy } from '@/i18n/word-sets';
 import type { SetWord } from './data-types';
 import { buildQuestions, currentQuestion, HARD_SECONDS, practiceReducer, startPractice, type PracticeAction, type PracticeMode, type PracticeState, type Question } from './practice';
+import { PathNext } from '@/components/path-next';
 import { Ipa } from './word-ipa';
 import styles from './word-sets.module.css';
 
 type Copy = typeof wordSetsCopy.vi;
-type Props = { words: SetWord[]; pool: SetWord[]; mode: PracticeMode; locale: Locale; onExit: () => void; onPassed: (mode: PracticeMode) => void; onSwitchMode: (mode: PracticeMode) => void };
+type Props = { setId?: string; words: SetWord[]; pool: SetWord[]; mode: PracticeMode; locale: Locale; onExit: () => void; onPassed: (mode: PracticeMode) => void; onSwitchMode: (mode: PracticeMode) => void };
 
 const reducer = (state: PracticeState, action: PracticeAction) => practiceReducer(state, action);
 
-export function WordSetPractice({ words, pool, mode, locale, onExit, onPassed, onSwitchMode }: Props) {
+export function WordSetPractice({ setId, words, pool, mode, locale, onExit, onPassed, onSwitchMode }: Props) {
   const t = wordSetsCopy[locale];
   const useVietnamese = locale === 'vi';
   const [state, dispatch] = useReducer(reducer, null, () => startPractice(mode, buildQuestions(words, pool, useVietnamese)));
@@ -45,6 +46,7 @@ export function WordSetPractice({ words, pool, mode, locale, onExit, onPassed, o
         <button type="button" className={styles.button} onClick={() => onSwitchMode(mode)}><RotateCcw size={18} aria-hidden="true" />{t.again}</button>
         <button type="button" className={styles.button} onClick={onExit}>{t.back}</button>
       </div>
+      {setId && <PathNext section="word-sets" id={setId} />}
     </AppCard>;
   }
 

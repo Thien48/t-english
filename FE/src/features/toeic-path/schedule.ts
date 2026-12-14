@@ -1,6 +1,7 @@
 import setIndex from '@/features/word-sets/data/sets.json';
 import type { IpaGroupSlug } from '@/features/ipa/lab-catalog';
 import { grammarByWeek, type GuideText } from './guide';
+import { isSetPassed, type SetPassed } from '@/features/word-sets/set-passed';
 
 /**
  * TOEIC 650 path (COURSE-006): 52 weeks over the plan stages 1A–1C and 2T-a–2T-c (harness/english-path-plan.md).
@@ -164,18 +165,20 @@ export function buildSchedule(): PathTask[][] {
   return weeks;
 }
 
+/** The page a task opens (null for guidance tasks without a page). */
+export const taskHref = (base: string, task: PathTask) => task.link ? `${base}/${task.link.section}?${task.link.param}=${encodeURIComponent(task.link.value)}` : null;
 export const grammarFor = (task: PathTask) => grammarByWeek[Number(task.ref)];
 export const setInfo = new Map(setIndex.map(set => [set.id, set]));
 
 /** Word sets complete from word-set practice; lessons also complete when finished in this browser (UI-011). */
-export function isTaskDone(task: PathTask, done: Record<string, boolean>, wordProgress: Record<string, { easy?: boolean }>, finished: Record<string, true> = {}) {
-  if (task.kind === 'words') return Boolean(wordProgress[task.ref]?.easy);
+export function isTaskDone(task: PathTask, done: Record<string, boolean>, wordProgress: Record<string, SetPassed>, finished: Record<string, true> = {}) {
+  if (task.kind === 'words') return isSetPassed(wordProgress[task.ref]);
   if ((task.kind === 'listening' || task.kind === 'reading' || task.kind === 'writing' || task.kind === 'speaking') && finished[`${task.kind}:${task.ref}`]) return true;
   return Boolean(done[task.id]);
 }
 
 /** The first week from `start` with unfinished work; the last week when everything is done. */
-export function currentWeek(start: number, done: Record<string, boolean>, wordProgress: Record<string, { easy?: boolean }>, finished: Record<string, true> = {}) {
+export function currentWeek(start: number, done: Record<string, boolean>, wordProgress: Record<string, SetPassed>, finished: Record<string, true> = {}) {
   const weeks = buildSchedule();
   for (let week = Math.max(1, start); week <= TOTAL_WEEKS; week++) if (weeks[week - 1].some(task => !isTaskDone(task, done, wordProgress, finished))) return week;
   return TOTAL_WEEKS;

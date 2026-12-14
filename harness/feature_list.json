@@ -15456,7 +15456,7 @@
       "name": "Natural answer-option glosses and one right option in word quizzes",
       "description": "User-requested 2026-12-14 from a Hard practice screenshot (\"which\" with the option \"nào\": \"Đáp án như này hơi ngang nhỉ? Check lại toàn bộ nhé\"). Mode: STANDARD (static content + client quiz logic; no API, schema or auth). The Vietnamese gloss is shown alone as an answer option, so bare function-word glosses read oddly and some glosses missed the defined sense; separately, distractors were deduplicated by exact text only, so a set could offer two right options (much/many \"nhiều\", hi/hello \"xin chào\"; 50 same-set pairs before the fix). Glosses are corrected in FE/scripts/word-lists/gloss-fixes.txt (applied by scripts/apply-gloss-fixes.mjs), and one shared helper (FE/src/lib/meaning-senses.ts) keeps any option sharing a sense with the answer out of word-set practice, vocabulary checkpoints (test-banks) and the notebook quiz.",
       "priority": "P2",
-      "status": "in_progress",
+      "status": "blocked",
       "dependencies": [
         "VOCAB-017"
       ],
@@ -15511,7 +15511,7 @@
           "summary": "PASS. 102 glosses corrected (A1 50, A2 16, B1 14, B2 12, C1 4, C2 3, TOEIC 3); only the vi field of level rows changed (checked against HEAD for A1, B2, TOEIC), 23 unit-word meanings follow. Before the fix 50 same-set word pairs shared a gloss sense and could appear as two right options; meaning-senses.test.ts now checks every set of every level in both languages and both choice kinds, and allowlists 14 natural one-syllable function-word glosses. Sharing the sense check made the checkpoint distractor dedupe (O(n^2) over all unit words) slow enough to time out three test-banks tests; replaced with a greedy pick of three, tests now under 1 s. Lint 0, typecheck 0, unit 986/986, --check up to date for all levels. harness/verify.mjs reports only the pre-existing missing WRITING-001 screenshot files."
         }
       ],
-      "blocked_reason": null,
+      "blocked_reason": "V1 passed and committed on wip/VOCAB-018 (65d526b); waiting on the user review of gloss-fixes.txt and a practice screen (V2). The user chose on 2026-12-14 to start COURSE-007 meanwhile.",
       "existing_implementation": [
         {
           "path": "FE/src/features/word-sets/practice.ts",
@@ -15528,6 +15528,95 @@
         {
           "path": "FE/scripts/word-lists/topics",
           "observation": "Glosses such as which=nào, at=tại, of=của, when=khi (question word), usually=thường xuyên."
+        }
+      ]
+    },
+    {
+      "id": "COURSE-007",
+      "name": "Path completion from either practice mode, next-step action after a lesson, and a path map",
+      "description": "User-requested 2026-12-14 with screenshots of the TOEIC path and word set A1 Pronouns 1: the set showed \"Đã qua Khó\" but its path task stayed unticked (paths count a word set only after Easy), after passing there was no way to the next path task, and the user asked for the path drawn as a map (reference site forumflashstudy.com/roadmap returned 403 and was not used). Mode: STANDARD (client UI and browser storage; no API, schema or auth).",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [
+        "COURSE-006",
+        "COURSE-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "COURSE-007-AC1",
+          "description": "In the TOEIC path and the course path, a word-set task is done when the set was passed in Easy or Hard; the hint text says so in EN/VI/ES/JA."
+        },
+        {
+          "id": "COURSE-007-AC2",
+          "description": "A word set or skill lesson opened from either path ends with a next-step block: the next unfinished task of that path as the primary action (or the path page when that task has no page) and a link back to the path. The block appears only when the finished item is the one opened from the path, and choosing the next task carries the context on."
+        },
+        {
+          "id": "COURSE-007-AC3",
+          "description": "The task list of a path week or unit is drawn as a connected map: one node per task on a line, with done, next and upcoming states shown by icon and text as well as color; manual ticks and links keep working by keyboard; 375px to desktop, text size L, light/dark contrast and axe clean."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "COURSE-007-V1",
+          "description": "Unit tests for completion from either mode, the path-return store and the next-step block for both paths; path and word-set component tests; lint, typecheck, build and the affected path and word-set browser specs with axe.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "COURSE-007-AC1",
+            "COURSE-007-AC2",
+            "COURSE-007-AC3"
+          ]
+        },
+        {
+          "id": "COURSE-007-V2",
+          "description": "User review of the path map and the next-step block on phone and desktop.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "COURSE-007-AC2",
+            "COURSE-007-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "COURSE-007-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T09:30:00+07:00",
+          "revision": "65d526b0bcd49b35a1d68fd65008586f76253817",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d0ac37395dffac06b971dee5e5bd702759069030ceb1c55c7c69f787c9489892",
+          "cwd": "FE",
+          "scope": "All 24 changed or untracked files outside harness/ on wip/COURSE-007 (git status --porcelain -uall): path-return store, PathNext block and view, useLessonCompletion and useLessonParam, course-links/course-path-next/course-path(+css)/course-progress, toeic-path schedule/next/page(+css), word-sets set-passed/detail/practice/page, i18n path-next and toeic-path, unit test course-007-path-next, e2e course-007-path-next and toeic-path-design; sorted path/NUL/bytes/NUL SHA-256.",
+          "command": "npx tsc --noEmit; npx eslint --max-warnings=0 (changed files); npm test; npm run test:e2e -- course-007-path-next toeic-path-design; npm run test:e2e -- toeic-path course-path word-sets ui-014-word-set-review vocab-012-word-set-learned lesson-param",
+          "summary": "PASS with one note. Word sets now complete path tasks from Easy or Hard (TOEIC and course paths, hint text EN/VI/ES/JA). A lesson or word set opened from a path shows Next on your path (the first unfinished task after it, then earlier ones) and Back to the path, in the word-set result and detail and in every skill-lesson finish screen through useLessonCompletion; a same-page next set opens through a lesson-param event. Week and unit task lists are path maps with done/up next/upcoming nodes and an up-next tag. Typecheck and lint clean. e2e: 14 passed (course-007 on desktop/tablet/mobile light/dark with axe and captures, UI-012 design incl. 320px and L text), then 69 passed for the other affected specs (build included). Unit 993/994 in the full run: phase2-listening-session plan labelling timed out at 5 s under full parallel load and passes alone in 2.7 s; earlier runs showed the same load timeouts in untouched files (word-sets easy practice takes 3.4 s alone on the base revision too)."
+        },
+        {
+          "requirement_id": "COURSE-007-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T17:37:55Z",
+          "revision": "65d526b0bcd49b35a1d68fd65008586f76253817",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d0ac37395dffac06b971dee5e5bd702759069030ceb1c55c7c69f787c9489892",
+          "cwd": ".",
+          "scope": "Same 24 files as COURSE-007-V1 (fingerprint unchanged). Reviewed: the e2e captures of the TOEIC path map before/after a set passed in Hard and the next-step block on the set page, desktop/tablet/mobile, light and dark.",
+          "procedure": "The user reviewed the captures sent on 2026-12-15 (scratchpad course-007-shots, from tests/e2e/course-007-path-next.spec.ts).",
+          "summary": "PASS. The user answered \"Ổn rồi, ghi V2 và commit COURSE-007\". No issues raised. The course-path map was covered by e2e but not captured for this review."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/toeic-path/schedule.ts",
+          "observation": "isTaskDone counts a word set only when wordProgress.easy is set."
+        },
+        {
+          "path": "FE/src/features/course/course-progress.ts",
+          "observation": "isLessonDone has the same Easy-only rule."
+        },
+        {
+          "path": "FE/src/components/use-lesson-completion.tsx",
+          "observation": "Every skill-lesson finish screen renders the node this hook returns; a shared place for the next-step block."
         }
       ]
     }

@@ -39,14 +39,14 @@ const vi: Copy = {
   ipaGroups: { monophthongs: 'Nguyên âm đơn', diphthongs: 'Nguyên âm đôi', fricatives: 'Phụ âm xát', plosives: 'Phụ âm bật hơi', affricates: 'Âm tắc xát', approximants: 'Âm gần', lateral: 'Âm L', nasals: 'Âm mũi' },
   review: 'Ôn lại', mock: { diagnostic: 'Đề chẩn đoán đầy đủ, bấm giờ', timed: 'Một phần đề, bấm giờ', full: 'Đề đầy đủ 200 câu, bấm giờ' },
   mockNote: 'App chưa có đề thi thử đầy đủ. Dùng đề mẫu chính thức của ETS, chấm điểm rồi ghi lỗi vào sổ lỗi.', officialFormat: 'Đề mẫu và cấu trúc đề (ETS)',
-  open: 'Mở bài', markDone: 'Đánh dấu đã xong', autoDone: 'Đã qua bài Dễ', autoPending: 'Tự hoàn thành khi qua bài Dễ', doneBadge: 'Đã xong', showGuide: 'Xem hướng dẫn',
+  open: 'Mở bài', markDone: 'Đánh dấu đã xong', autoDone: 'Đã qua bài luyện tập', autoPending: 'Tự hoàn thành khi qua bài Dễ hoặc Khó', doneBadge: 'Đã xong', showGuide: 'Xem hướng dẫn',
   goal: 'Mục tiêu', routine: 'Lịch mỗi ngày', focus: 'Lưu ý', howTo: 'Cách học chặng này', stagesTitle: 'Toàn bộ lộ trình',
   weekButton: (n, done, total) => `Tuần ${n}, ${done}/${total} việc`, current: 'Hiện tại',
   formatTitle: 'Cấu trúc đề TOEIC Listening & Reading', part: 'Part', section: 'Phần', questions: 'Số câu', listening: 'Nghe · 45 phút', reading: 'Đọc · 75 phút',
   formatNote: 'Theo ETS: 200 câu, điểm 10–990. Speaking/Writing là bài thi riêng.',
   localNote: 'Tiến độ lộ trình được lưu trong trình duyệt này.', reviewNote: 'Lộ trình và hướng dẫn do AI soạn theo kế hoạch · Chưa được duyệt', contentLang: 'vi',
   facts: [{ label: 'Thời lượng', value: '52 tuần' }, { label: 'Mỗi ngày', value: '~1 giờ' }, { label: 'Lộ trình', value: '6 chặng' }],
-  tasksHint: 'Bộ từ tự đánh dấu xong khi bạn qua bài Dễ. Việc khác, bạn tự đánh dấu.', pickStage: 'Chọn chặng để xem các tuần', weeksOf: id => `Các tuần của chặng ${id}`, beforeStart: 'Trước điểm bắt đầu',
+  tasksHint: 'Bộ từ tự đánh dấu xong khi bạn qua bài Dễ hoặc Khó. Việc khác, bạn tự đánh dấu.', pickStage: 'Chọn chặng để xem các tuần', weeksOf: id => `Các tuần của chặng ${id}`, beforeStart: 'Trước điểm bắt đầu',
 };
 
 const en: Copy = {
@@ -71,14 +71,14 @@ const en: Copy = {
   ipaGroups: { monophthongs: 'Monophthongs', diphthongs: 'Diphthongs', fricatives: 'Fricatives', plosives: 'Plosives', affricates: 'Affricates', approximants: 'Approximants', lateral: 'Lateral', nasals: 'Nasals' },
   review: 'Review', mock: { diagnostic: 'Full diagnostic test, timed', timed: 'One timed section', full: 'Full 200-item test, timed' },
   mockNote: 'The app has no full mock test yet. Use the official ETS sample test, score it and log your errors.', officialFormat: 'Sample test and format (ETS)',
-  open: 'Open', markDone: 'Mark as done', autoDone: 'Easy practice passed', autoPending: 'Completes when you pass Easy practice', doneBadge: 'Done', showGuide: 'Show guide',
+  open: 'Open', markDone: 'Mark as done', autoDone: 'Practice passed', autoPending: 'Completes when you pass Easy or Hard practice', doneBadge: 'Done', showGuide: 'Show guide',
   goal: 'Goal', routine: 'Daily routine', focus: 'Keep in mind', howTo: 'How to study this stage', stagesTitle: 'The whole path',
   weekButton: (n, done, total) => `Week ${n}, ${done}/${total} tasks`, current: 'Current',
   formatTitle: 'TOEIC Listening & Reading format', part: 'Part', section: 'Section', questions: 'Items', listening: 'Listening · 45 min', reading: 'Reading · 75 min',
   formatNote: 'Per ETS: 200 items, scores 10–990. Speaking/Writing is a separate test.',
   localNote: 'Path progress is saved in this browser.', reviewNote: 'Path and guidance written by AI from the plan · Awaiting review', contentLang: 'en',
   facts: [{ label: 'Length', value: '52 weeks' }, { label: 'Each day', value: '~1 hour' }, { label: 'Path', value: '6 stages' }],
-  tasksHint: 'Word sets complete when you pass Easy practice; tick the other tasks yourself.', pickStage: 'Choose a stage to see its weeks', weeksOf: id => `Weeks in stage ${id}`, beforeStart: 'Before your start',
+  tasksHint: 'Word sets complete when you pass Easy or Hard practice; tick the other tasks yourself.', pickStage: 'Choose a stage to see its weeks', weeksOf: id => `Weeks in stage ${id}`, beforeStart: 'Before your start',
 };
 
 const es: Copy = {
@@ -101,14 +101,14 @@ const es: Copy = {
   wordsLabel: (topic, n) => `${topic} · Serie ${n}`,
   review: 'Repaso', mock: { diagnostic: 'Diagnóstico completo cronometrado', timed: 'Una sección cronometrada', full: 'Examen completo de 200 preguntas' },
   mockNote: 'La app aún no tiene simulacros completos. Usa el examen de muestra oficial de ETS y anota tus errores.', officialFormat: 'Examen de muestra y formato (ETS)',
-  open: 'Abrir', markDone: 'Marcar como hecha', autoDone: 'Práctica fácil superada', autoPending: 'Se completa al superar la práctica fácil', doneBadge: 'Hecha', showGuide: 'Ver guía',
+  open: 'Abrir', markDone: 'Marcar como hecha', autoDone: 'Práctica superada', autoPending: 'Se completa al superar la práctica fácil o difícil', doneBadge: 'Hecha', showGuide: 'Ver guía',
   goal: 'Objetivo', routine: 'Rutina diaria', focus: 'A tener en cuenta', howTo: 'Cómo estudiar esta etapa', stagesTitle: 'Toda la ruta',
   weekButton: (n, done, total) => `Semana ${n}, ${done}/${total} tareas`, current: 'Actual',
   formatTitle: 'Formato TOEIC Listening & Reading', part: 'Parte', section: 'Sección', questions: 'Preguntas', listening: 'Listening · 45 min', reading: 'Reading · 75 min',
   formatNote: 'Según ETS: 200 preguntas, puntuación 10–990. Speaking/Writing es otro examen.',
   localNote: 'El progreso de la ruta se guarda en este navegador.', reviewNote: 'Ruta y guía redactadas por IA según el plan · Pendiente de revisión',
   facts: [{ label: 'Duración', value: '52 semanas' }, { label: 'Cada día', value: '~1 hora' }, { label: 'Ruta', value: '6 etapas' }],
-  tasksHint: 'Las series de palabras se completan al superar la práctica fácil; marca tú las demás tareas.', pickStage: 'Elige una etapa para ver sus semanas', weeksOf: id => `Semanas de la etapa ${id}`, beforeStart: 'Antes de tu inicio',
+  tasksHint: 'Las series de palabras se completan al superar la práctica fácil o difícil; marca tú las demás tareas.', pickStage: 'Elige una etapa para ver sus semanas', weeksOf: id => `Semanas de la etapa ${id}`, beforeStart: 'Antes de tu inicio',
 };
 
 const ja: Copy = {
@@ -132,14 +132,14 @@ const ja: Copy = {
   wordsLabel: (topic, n) => `${topic} · セット${n}`,
   review: '復習', mock: { diagnostic: '診断テスト（時間計測）', timed: '1セクション（時間計測）', full: '200問の模試（時間計測）' },
   mockNote: 'アプリにはまだ完全な模試がありません。ETS公式サンプルテストを使い、間違いを記録してください。', officialFormat: 'サンプルテストと形式（ETS）',
-  open: '開く', markDone: '完了にする', autoDone: 'やさしい練習に合格', autoPending: 'やさしい練習に合格すると完了', doneBadge: '完了', showGuide: 'ガイドを見る',
+  open: '開く', markDone: '完了にする', autoDone: '練習に合格', autoPending: 'やさしい練習かむずかしい練習に合格すると完了', doneBadge: '完了', showGuide: 'ガイドを見る',
   goal: '目標', routine: '毎日の学習', focus: 'ポイント', howTo: 'このステージの学び方', stagesTitle: 'ロードマップ全体',
   weekButton: (n, done, total) => `第${n}週、${done}/${total} タスク`, current: '現在',
   formatTitle: 'TOEIC L&R の形式', part: 'パート', section: 'セクション', questions: '問題数', listening: 'リスニング · 45分', reading: 'リーディング · 75分',
   formatNote: 'ETSによる：200問、スコア10–990。Speaking/Writingは別試験です。',
   localNote: '進捗はこのブラウザに保存されます。', reviewNote: 'ロードマップとガイドは計画に基づきAIが作成 · 確認待ち',
   facts: [{ label: '期間', value: '52週間' }, { label: '毎日', value: '約1時間' }, { label: '構成', value: '6ステージ' }],
-  tasksHint: '単語セットはやさしい練習に合格すると完了します。ほかのタスクは自分でチェックします。', pickStage: 'ステージを選ぶと週が表示されます', weeksOf: id => `ステージ ${id} の週`, beforeStart: '開始週より前',
+  tasksHint: '単語セットはやさしい練習かむずかしい練習に合格すると完了します。ほかのタスクは自分でチェックします。', pickStage: 'ステージを選ぶと週が表示されます', weeksOf: id => `ステージ ${id} の週`, beforeStart: '開始週より前',
 };
 
 export const toeicPathCopy: Record<Locale, Copy> = { vi, en, es, ja };

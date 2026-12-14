@@ -39,17 +39,34 @@
 .meter > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
 .doneNote { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 14px; border-radius: var(--radius-control); background: var(--soft); color: var(--accent); font-weight: 600; }
 .lessons { display: grid; margin: 0; padding: 0; list-style: none; }
-.lesson { display: grid; grid-template-columns: 28px minmax(0, 1fr) 44px; align-items: center; gap: 8px; min-height: 60px; padding: 6px 0; border-top: 1px solid var(--line); }
-.lesson:first-child { border-top: 0; }
-.lessonIcon { color: var(--accent); }
-.lessonText { display: grid; gap: 2px; min-width: 0; }
-.slot { color: var(--muted); font-size: var(--path-small); }
+/* COURSE-007 path map: one node per lesson on a line; node centres sit 28px below the row top (6px padding + half of
+   the 44px target). Done nodes are filled with a tick and the segment after them is accent; the next lesson has a ring
+   and an "up next" tag; upcoming nodes are hollow (dashed when they complete on their own). */
+.lesson { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 8px; min-height: 60px; padding: 6px 0; }
+.lesson:not(:last-child)::before { content: ""; position: absolute; top: 28px; bottom: -28px; left: 21px; width: 2px; background: var(--line); }
+.lesson[data-state="done"]:not(:last-child)::before { background: var(--accent); }
+.lessonIcon { flex: none; color: var(--accent); }
+.lessonText { display: grid; gap: 2px; min-width: 0; padding-top: 4px; }
+.slot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; color: var(--muted); font-size: var(--path-small); }
+.nextTag { padding: 0 8px; border-radius: 999px; background: var(--action); color: var(--on-action); font-weight: 700; }
 .lessonLink { display: inline-flex; align-items: center; min-height: 32px; color: var(--text) !important; font-weight: 600; line-height: 1.35; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .lessonLink:hover { color: var(--accent) !important; text-decoration-color: currentColor; }
 .lesson[data-done] .lessonLink { color: var(--muted) !important; }
-.tick, .state { display: grid; place-items: center; width: 44px; height: 44px; color: var(--accent); }
+.tick, .state { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; }
 .tick { cursor: pointer; }
-.tick input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.tick input, .tickIcon { grid-area: 1 / 1; }
+.tick input, .node { width: 28px; height: 28px; margin: 0; border: 2px solid var(--muted); border-radius: 50%; background: var(--surface); }
+.tick input { appearance: none; cursor: pointer; }
+.node { display: grid; place-items: center; border-style: dashed; color: var(--on-action); }
+.tick input:checked, .lesson[data-state="done"] .node { border: 0; background: var(--accent); }
+.tickIcon { color: var(--on-action); opacity: 0; pointer-events: none; }
+.tick input:checked + .tickIcon { opacity: 1; }
+.lesson[data-state="next"] .node, .lesson[data-state="next"] .tick input { border: 3px solid var(--accent); box-shadow: 0 0 0 4px var(--soft); }
+@media (forced-colors: active) {
+  .tick input:checked, .lesson[data-state="done"] .node { background: Highlight; }
+  .tickIcon, .node { color: HighlightText; }
+  .lesson:not(:last-child)::before { background: CanvasText; }
+}
 
 /* All units, grouped by stage and collapsed */
 .stages { display: grid; gap: 10px; }

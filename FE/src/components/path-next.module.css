@@ -1,0 +1,12 @@
+/* COURSE-007 next-step block on a finish screen: the path's next task first, then the way back to the path. */
+.block { display: grid; gap: 10px; margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius-control); background: var(--surface); text-align: left; }
+.head { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--text); font-size: calc(1rem + var(--font-size-offset, 0px)); }
+.head svg { flex: none; color: var(--accent); }
+.kind { margin: 0; color: var(--muted); font-size: max(14px, calc(var(--text-sm) + var(--font-size-offset, 0px))); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text) !important; font-weight: 600; text-decoration: none; touch-action: manipulation; }
+.link:hover { border-color: var(--accent); }
+.primary { flex: 1 1 260px; justify-content: space-between; border-color: var(--action); background: var(--action); color: var(--on-action) !important; text-align: left; }
+.primary:hover { border-color: var(--action-hover); background: var(--action-hover); }
+.primary > span { min-width: 0; text-wrap: balance; }
+.link svg { flex: none; }

@@ -4,18 +4,19 @@ import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "@/lib/api-client";
 import { activityKey, lessonMark, type CourseUnit, type ExamFocus, type IeltsVariant, type UnitLesson } from "./phase1-units";
 import { IELTS_LAST_UNIT } from "./ielts-track-units";
+import { isSetPassed, type SetPassed } from "@/features/word-sets/set-passed";
 
 /**
  * COURSE-001 progress. A skill lesson is done when it was finished in this browser (UI-011) or, for a signed-in learner,
  * when the server has a completion credit for it (PROGRESS-005, any device). A word set is done from word-set practice.
  * Grammar, pronunciation and checkpoint slots have no completion record, so the learner ticks them on the path.
  */
-export type ProgressSources = { finished: Record<string, true>; recorded: ReadonlySet<string>; wordProgress: Record<string, { easy?: boolean }>; marks: Record<string, boolean> };
+export type ProgressSources = { finished: Record<string, true>; recorded: ReadonlySet<string>; wordProgress: Record<string, SetPassed>; marks: Record<string, boolean> };
 
 export function isLessonDone(unit: CourseUnit, lesson: UnitLesson, sources: ProgressSources) {
   const key = activityKey(lesson);
   if (key) return Boolean(sources.finished[key]) || sources.recorded.has(key);
-  if (lesson.slot === "vocabulary") return Boolean(sources.wordProgress[lesson.id]?.easy);
+  if (lesson.slot === "vocabulary") return isSetPassed(sources.wordProgress[lesson.id]);
   return Boolean(sources.marks[lessonMark(unit, lesson)]);
 }
 export const unitDone = (unit: CourseUnit, sources: ProgressSources) => unit.lessons.filter(lesson => isLessonDone(unit, lesson, sources)).length;

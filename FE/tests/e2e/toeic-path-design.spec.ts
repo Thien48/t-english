@@ -59,7 +59,7 @@ for (const [width, height] of [[375, 667], [768, 1024], [1440, 900]] as const) f
     for (const radio of await page.getByRole('radio').all()) expect((await radio.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     for (const button of await page.getByRole('button', { name: /^Tuần \d+,/ }).all()) { const box = (await button.boundingBox())!; expect(box.height).toBeGreaterThanOrEqual(44); expect(box.width).toBeGreaterThanOrEqual(44); }
     // Secondary copy stays at 14px or more.
-    for (const text of ['Bộ từ tự đánh dấu xong khi bạn qua bài Dễ. Việc khác, bạn tự đánh dấu.', 'Chọn chặng để xem các tuần', 'Trước điểm bắt đầu']) {
+    for (const text of ['Bộ từ tự đánh dấu xong khi bạn qua bài Dễ hoặc Khó. Việc khác, bạn tự đánh dấu.', 'Chọn chặng để xem các tuần', 'Trước điểm bắt đầu']) {
       expect(await page.getByText(text, { exact: true }).evaluate(node => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(14);
     }
     expect(await axe(page)).toEqual([]);

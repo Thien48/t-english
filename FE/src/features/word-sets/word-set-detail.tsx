@@ -11,6 +11,8 @@ import { useLearnedWords } from './use-learned-words';
 import type { useWordSetStore } from './use-word-set-store';
 import { CefrBadge, Ipa } from './word-ipa';
 import { WordEntryView } from './word-entry';
+import { isSetPassed } from './set-passed';
+import { PathNext } from '@/components/path-next';
 import styles from './word-set-detail.module.css';
 
 const PAGE_SIZE = 5;
@@ -76,6 +78,8 @@ export function WordSetDetail({ set, levelId, topicSetIds, levelName, title, loc
         <div className={styles.ring} style={{ ['--percent' as string]: `${percent}%` }} aria-hidden="true"><span>{percent}%</span></div>
       </div>
     </header>
+    {/* COURSE-007: a passed set opened from a learning path offers the path's next task. */}
+    {isSetPassed(passed) && <PathNext section="word-sets" id={set.id} heading="h2" />}
 
     <div className={styles.tabs} role="tablist" aria-label={d.tabs}>
       {(['list', 'stats'] as const).map(key => <button key={key} ref={element => { tabRefs.current[key] = element; }} type="button" role="tab" id={`${id}-tab-${key}`} aria-controls={`${id}-panel-${key}`} aria-selected={tab === key} tabIndex={tab === key ? 0 : -1} className={styles.tab} onClick={() => setTab(key)} onKeyDown={onTabKey}>

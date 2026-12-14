@@ -2,6 +2,13 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2026-12-15 — COURSE-007 path completion, next step and path map (completed)
+
+- User report with screenshots: a set passed in Hard stayed unticked on the TOEIC path, no next-lesson action after passing, and a request for a drawn path (forumflashstudy.com/roadmap returned 403; not used). VOCAB-018 committed on wip/VOCAB-018 (65d526b) and set to blocked awaiting its V2; COURSE-007 on wip/COURSE-007.
+- Easy or Hard completes a word-set task in both paths; a lesson opened from a path ends with the path's next task and a way back; week/unit task lists are drawn as path maps. Captures for review in the e2e output (course-007-path-next).
+- V1 recorded: typecheck, lint, unit 993/994 (one load timeout, passes alone), e2e 14 + 69 passed. V2: the user approved the captures; status `completed`, committed on wip/COURSE-007.
+- Running ui-014-word-set-review rewrote the gitignored local captures in docs/reviews/evidence/UI-014/local, so harness/verify.mjs now also reports them as changed.
+
 ## 2026-12-14 — VOCAB-018 natural answer glosses, one right option (V1 pass; V2 waits on the user)
 
 - User report from Hard practice: "which" with the option "nào" reads oddly; asked to check everything. Reviewed all 470 function-word glosses and all 579 one-syllable glosses across A1–C2 and TOEIC; 102 corrected in `FE/scripts/word-lists/gloss-fixes.txt` (bare words such as at=tại, of=của; sense mismatches such as when=khi for the question word, usually=thường xuyên, else vs its "or else" example).

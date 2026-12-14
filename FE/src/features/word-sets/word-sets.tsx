@@ -81,7 +81,7 @@ export function WordSets() {
     const title = `${locale === 'vi' ? topic.titleVi : topic.titleEn} · ${t.set(number)}`;
     if (mode) return <section className={`${styles.page} ${styles.narrow}`} aria-label={title}>
       <p className={styles.crumb}>{t.levelNames[level.id]} · {title}</p>
-      <WordSetPractice key={`${set.id}-${mode}-${run}`} words={set.words} pool={pool} mode={mode} locale={locale} onExit={() => setMode(null)} onPassed={onPassed} onSwitchMode={startMode} />
+      <WordSetPractice key={`${set.id}-${mode}-${run}`} setId={set.id} words={set.words} pool={pool} mode={mode} locale={locale} onExit={() => setMode(null)} onPassed={onPassed} onSwitchMode={startMode} />
     </section>;
     return <WordSetDetail set={set} levelId={level.id} topicSetIds={topic.sets.map(item => item.id)} levelName={t.levelNames[level.id]} title={title} locale={locale} store={store} titleRef={topRef} onBack={() => { setSetId(null); setMode(null); }} onStart={startMode} />;
   }

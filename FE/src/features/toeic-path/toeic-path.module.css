@@ -66,13 +66,29 @@
 .success { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 14px; border-radius: var(--radius-control); background: var(--soft); color: var(--accent); font-weight: 600; }
 .tasksHead { display: grid; gap: 2px; margin-top: 4px; }
 .tasksHead h3 { margin: 0; font-size: calc(1.05rem + var(--font-size-offset, 0px)); }
+/* COURSE-007 path map: each task is a node on one line. Node centres sit 32px below the row top (6px padding +
+   4px + half of the 44px tick target), so a row's segment runs from its node to the next row's node. A done node is
+   filled with a tick and the segment after it is accent; the next task has a ring and an "up next" tag; upcoming
+   nodes are hollow (the dashed ones complete on their own). */
 .tasks { display: grid; margin: 0 -8px; padding: 0; list-style: none; }
-.task { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 4px; padding: 6px 0; border-top: 1px solid var(--line); }
-.task:first-child { border-top: 0; }
-.check { display: grid; place-items: center; width: 44px; height: 44px; margin-top: 4px; cursor: pointer; }
-.check input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); cursor: pointer; }
-.autoMark { display: grid; place-items: center; width: 22px; height: 22px; margin: 15px 11px 0; border: 2px dashed var(--muted); border-radius: 5px; color: var(--on-action); }
+.task { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 4px; padding: 6px 0; }
+.task:not(:last-child)::before { content: ""; position: absolute; top: 32px; bottom: -32px; left: 21px; width: 2px; background: var(--line); }
+.task[data-state="done"]:not(:last-child)::before { background: var(--accent); }
+.check { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; margin-top: 4px; cursor: pointer; }
+.check input, .checkIcon { grid-area: 1 / 1; }
+.check input { width: 28px; height: 28px; margin: 0; border: 2px solid var(--muted); border-radius: 50%; background: var(--surface); appearance: none; cursor: pointer; }
+.check input:checked { border-color: var(--accent); background: var(--accent); }
+.checkIcon { color: var(--on-action); opacity: 0; pointer-events: none; }
+.check input:checked + .checkIcon { opacity: 1; }
+.autoMark { position: relative; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; margin: 12px 8px 0; border: 2px dashed var(--muted); border-radius: 50%; background: var(--surface); color: var(--on-action); }
 .taskDone .autoMark { border: 0; background: var(--accent); }
+.task[data-state="next"] .autoMark, .task[data-state="next"] .check input { border: 3px solid var(--accent); box-shadow: 0 0 0 4px var(--soft); }
+.nextTag { padding: 0 8px; border-radius: 999px; background: var(--action); color: var(--on-action); font-weight: 700; }
+@media (forced-colors: active) {
+  .check input:checked, .taskDone .autoMark { background: Highlight; }
+  .checkIcon, .taskDone .autoMark { color: HighlightText; }
+  .task:not(:last-child)::before { background: CanvasText; }
+}
 .taskText { display: grid; gap: 2px; min-width: 0; padding: 8px 8px 8px 0; }
 .taskLink { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 52px; padding-right: 8px; border-radius: var(--radius-control); color: var(--text) !important; text-decoration: none; }
 .taskLink:hover { background: var(--detail); }

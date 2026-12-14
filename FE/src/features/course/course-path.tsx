@@ -5,9 +5,8 @@ import { ArrowRight, BookOpen, BookText, Check, ClipboardCheck, Headphones, Laye
 import { AppCard } from "@/components/app-card";
 import { useFinishedLessons } from "@/components/use-finished-lessons";
 import { useGuest } from "@/features/guest/guest-context";
-import { grammarPointById } from "@/features/grammar/points";
 import { useLevelCheckRecord } from "@/features/onboarding/use-level-check-record";
-import { ETS_FORMAT_URL, setInfo } from "@/features/toeic-path/schedule";
+import { ETS_FORMAT_URL } from "@/features/toeic-path/schedule";
 import { strategyTips } from "@/features/toeic-path/guide";
 import { useWordSetStore } from "@/features/word-sets/use-word-set-store";
 import { coursePathCopy, type CoursePathCopy } from "@/i18n/course-path";
@@ -16,29 +15,19 @@ import { learningContentLocale, type LearningContentLocale } from "@/i18n/messag
 import { toeicPathCopy } from "@/i18n/toeic-path";
 import type { LessonSlot } from "./model";
 import { currentUnit, isLessonDone, nextLesson, unitDone, useCoursePathStore, useRecordedLessons, type ProgressSources } from "./course-progress";
-import { courseUnits, isMock, lessonMark, stagesFor, startUnitForLevel, TOTAL_UNITS, unitMinutes, type CourseUnit, type ExamFocus, type IeltsVariant, type UnitLesson } from "./phase1-units";
-import { isPractice, isSelfReview } from "./ielts-track-units";
-import { isStrategy, isTimed, type TimedKind } from "./toeic-track-units";
+import { courseUnits, lessonMark, stagesFor, startUnitForLevel, TOTAL_UNITS, unitMinutes, type CourseUnit, type ExamFocus, type IeltsVariant, type UnitLesson } from "./phase1-units";
+import { isSelfReview } from "./ielts-track-units";
+import { isStrategy, isTimed } from "./toeic-track-units";
 import { SPEAKING_DESCRIPTORS_URL, speakingDescriptors, WRITING_DESCRIPTORS_URL, writingDescriptors, type Descriptor } from "./ielts-descriptors";
 import { useLastMockResult } from "@/features/tests/mock-result";
+import { hrefOf, labelOf } from "./course-links";
+import { rememberPathTarget } from "@/components/path-return";
+import { pathNextCopy } from "@/i18n/path-next";
 import styles from "./course-path.module.css";
 
+/** COURSE-007: the opened lesson can then offer the next one when it ends. */
+const remember = (lesson: UnitLesson) => rememberPathTarget("course", lesson.section, lesson.id);
 const icons: Record<LessonSlot, LucideIcon> = { vocabulary: Layers, pronunciation: Radio, grammar: BookText, listening: Headphones, reading: BookOpen, speaking: Mic2, writing: PenLine, review: ClipboardCheck };
-const params: Record<UnitLesson["section"], string | null> = { listening: "lesson", reading: "lesson", speaking: "lesson", writing: "lesson", grammar: "point", ipa: "group", "word-sets": "set", tests: null };
-const hrefOf = (base: string, lesson: UnitLesson, variant: IeltsVariant) => { if (isMock(lesson)) return `${base}/tests?mock=${lesson.id.slice(5)}`; if (isTimed(lesson)) return `${base}/tests?${lesson.id === "timed-full" ? "full" : "mock"}=toeic`; if (isStrategy(lesson)) return "#course-strategy"; if (isPractice(lesson)) return `${base}/tests?full=${variant}`; if (isSelfReview(lesson)) return "#course-self-review"; const param = params[lesson.section]; return `${base}/${lesson.section}${param ? `?${param}=${encodeURIComponent(lesson.id)}` : ""}`; };
-
-/** Label and its language: lesson titles are English content; the rest follows the learning-content locale. */
-function labelOf(lesson: UnitLesson, unit: CourseUnit, t: CoursePathCopy, content: LearningContentLocale, ipaLabels: Record<string, string>, wordsLabel: (topic: string, n: number) => string): { text: string; lang?: string } {
-  switch (lesson.slot) {
-    case "vocabulary": { const info = setInfo.get(lesson.id); return { text: info ? wordsLabel(content === "vi" ? info.titleVi : info.titleEn, info.number) : lesson.id }; }
-    case "pronunciation": return { text: ipaLabels[lesson.id] ?? lesson.id };
-    case "grammar": { const point = grammarPointById.get(lesson.id); return { text: point ? point.title[content] ?? point.title.en : lesson.id }; }
-    case "review": if (isTimed(lesson)) return { text: t.timed[lesson.id.slice(6) as TimedKind] };
-      if (isStrategy(lesson)) { const tip = strategyTips[lesson.id.slice(9)]; return { text: t.strategyLabel(tip ? tip.title[content] : lesson.id) }; }
-      return { text: isMock(lesson) ? t.mock(lesson.id.slice(5) as ExamFocus) : isPractice(lesson) ? t.practiceTest : isSelfReview(lesson) ? t.selfReviewLabel : t.checkpoint(unit.number) };
-    default: return { text: lesson.title, lang: "en" };
-  }
-}
 
 export function CoursePath() {
   const { locale } = useLocale(); const t = coursePathCopy[locale]; const content = learningContentLocale(locale);
@@ -101,12 +90,13 @@ export function CoursePath() {
       {next ? (() => {
         const href = hrefOf(base, next, variant);
         const body = <><span>{t.continue}<span className={styles.nextName}>: {t.slots[next.slot]} · <span lang={nextLabel?.lang}>{nextLabel?.text}</span></span></span><ArrowRight size={18} aria-hidden="true" /></>;
-        return href.startsWith("#") ? <a className={styles.primary} data-action="primary" href={href}>{body}</a> : <Link className={styles.primary} data-action="primary" href={href}>{body}</Link>;
+        return href.startsWith("#") ? <a className={styles.primary} data-action="primary" href={href}>{body}</a> : <Link className={styles.primary} data-action="primary" href={href} onClick={() => remember(next)}>{body}</Link>;
       })() : <p className={styles.doneNote} role="status"><Check size={18} aria-hidden="true" />{everything ? t.allDone : t.finishedUnit}</p>}
       {unit.stage === "1C" && <FocusPicker focus={focus} chosen={Boolean(store.focus)} onChange={value => store.setFocus(value)} t={t} />}
       {unit.stage.startsWith("2I") && <VariantPicker variant={variant} chosen={Boolean(store.variant)} onChange={value => store.setVariant(value)} t={t} />}
       {unit.number === TOTAL_UNITS && <Recommendation focus={focus} base={base} t={t} />}
-      <ol className={styles.lessons}>{unit.lessons.map(lesson => <LessonRow key={lessonMark(unit, lesson)} unit={unit} lesson={lesson} sources={sources} t={t} content={content} ipaLabels={ipaLabels} wordsLabel={wordsLabel} base={base} variant={variant} onToggle={value => store.toggle(lessonMark(unit, lesson), value)} />)}</ol>
+      {/* COURSE-007: the unit drawn as a path map, one node per lesson. */}
+      <ol className={styles.lessons}>{unit.lessons.map(lesson => <LessonRow key={lessonMark(unit, lesson)} upNext={lesson === next ? pathNextCopy[locale].upNext : null} unit={unit} lesson={lesson} sources={sources} t={t} content={content} ipaLabels={ipaLabels} wordsLabel={wordsLabel} base={base} variant={variant} onToggle={value => store.toggle(lessonMark(unit, lesson), value)} />)}</ol>
       {unit.lessons.some(isSelfReview) && <DescriptorReview t={t} content={content} />}
       {unit.lessons.some(isStrategy) && <StrategyPanel unit={unit} t={t} content={content} />}
       {unit.lessons.some(isTimed) && <p className={styles.muted}>{t.timedNote}</p>}
@@ -141,22 +131,22 @@ export function CoursePath() {
   </section>;
 }
 
-function LessonRow({ unit, lesson, sources, t, content, ipaLabels, wordsLabel, base, variant, onToggle }: {
-  unit: CourseUnit; lesson: UnitLesson; sources: ProgressSources; t: CoursePathCopy; content: LearningContentLocale; ipaLabels: Record<string, string>; wordsLabel: (topic: string, n: number) => string; base: string; variant: IeltsVariant; onToggle: (value: boolean) => void;
+function LessonRow({ unit, lesson, upNext, sources, t, content, ipaLabels, wordsLabel, base, variant, onToggle }: {
+  upNext: string | null; unit: CourseUnit; lesson: UnitLesson; sources: ProgressSources; t: CoursePathCopy; content: LearningContentLocale; ipaLabels: Record<string, string>; wordsLabel: (topic: string, n: number) => string; base: string; variant: IeltsVariant; onToggle: (value: boolean) => void;
 }) {
   const Icon = icons[lesson.slot]; const label = labelOf(lesson, unit, t, content, ipaLabels, wordsLabel);
   const done = isLessonDone(unit, lesson, sources);
   const manual = lesson.slot === "grammar" || lesson.slot === "pronunciation" || lesson.slot === "review";
-  return <li className={styles.lesson} data-done={done ? "" : undefined}>
-    <Icon size={20} aria-hidden="true" className={styles.lessonIcon} />
+  const node = manual ? <label className={styles.tick}><input type="checkbox" checked={done} onChange={event => onToggle(event.target.checked)} aria-label={t.markDone(label.text)} /><Check className={styles.tickIcon} size={16} aria-hidden="true" /></label>
+    : <span className={styles.state}><span className={styles.node}>{done && <Check size={16} aria-hidden="true" />}</span><span className={styles.visuallyHidden}>{done ? t.done : t.notDone}</span></span>;
+  return <li className={styles.lesson} data-done={done ? "" : undefined} data-state={done ? "done" : upNext ? "next" : "upcoming"}>
+    {node}
     <span className={styles.lessonText}>
-      <span className={styles.slot}>{t.slots[lesson.slot]}{lesson.review ? ` · ${t.review}` : ""} · {t.minutes(lesson.minutes)}</span>
+      <span className={styles.slot}><Icon size={16} aria-hidden="true" className={styles.lessonIcon} />{t.slots[lesson.slot]}{lesson.review ? ` · ${t.review}` : ""} · {t.minutes(lesson.minutes)}{upNext && <span className={styles.nextTag}>{upNext}</span>}</span>
       {/* An in-page link (the self-review) is a plain anchor so the browser fires hashchange and the panel opens. */}
       {hrefOf(base, lesson, variant).startsWith("#") ? <a href={hrefOf(base, lesson, variant)} className={styles.lessonLink} lang={label.lang}>{label.text}</a>
-        : <Link href={hrefOf(base, lesson, variant)} className={styles.lessonLink} lang={label.lang}>{label.text}</Link>}
+        : <Link href={hrefOf(base, lesson, variant)} onClick={() => remember(lesson)} className={styles.lessonLink} lang={label.lang}>{label.text}</Link>}
     </span>
-    {manual ? <label className={styles.tick}><input type="checkbox" checked={done} onChange={event => onToggle(event.target.checked)} aria-label={t.markDone(label.text)} /></label>
-      : <span className={styles.state}>{done ? <><Check size={18} aria-hidden="true" /><span className={styles.visuallyHidden}>{t.done}</span></> : <span className={styles.visuallyHidden}>{t.notDone}</span>}</span>}
   </li>;
 }
 
@@ -244,7 +234,7 @@ function Strand({ unit, sources, t, content, ipaLabels, wordsLabel, base, varian
   return <section className={styles.recommendation} aria-labelledby="course-strand-title">
     <h3 id="course-strand-title">{t.strandTitle}</h3>
     <p className={styles.muted}>{t.strandIntro}</p>
-    <ol className={styles.lessons}>{unit.strand!.map(lesson => <LessonRow key={lessonMark(unit, lesson)} unit={unit} lesson={lesson} sources={sources} t={t} content={content} ipaLabels={ipaLabels} wordsLabel={wordsLabel} base={base} variant={variant} onToggle={() => undefined} />)}</ol>
+    <ol className={styles.lessons}>{unit.strand!.map(lesson => <LessonRow key={lessonMark(unit, lesson)} upNext={null} unit={unit} lesson={lesson} sources={sources} t={t} content={content} ipaLabels={ipaLabels} wordsLabel={wordsLabel} base={base} variant={variant} onToggle={() => undefined} />)}</ol>
     <fieldset className={styles.focus}>
       <legend>{t.strandSelf}</legend>
       {(["speaking", "writing"] as const).map(skill => <div key={skill} className={styles.strandChecks}>
