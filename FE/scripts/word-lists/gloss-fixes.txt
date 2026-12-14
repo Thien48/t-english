@@ -1,0 +1,108 @@
+# VOCAB-018: Vietnamese glosses that read too bare as an answer option ("which = nào"), that missed the defined sense
+# (when = "khi" for a question word, usually = "thường xuyên"), or that named only part of the meaning. Written for this
+# project; awaiting review. One line per word: level|word|new gloss|reason
+# Reasons: B bare function word or prefix, needs a second meaning or a usage hint; S gloss does not match the definition;
+#          A gloss shares its only sense with a near-synonym, so it is widened to say how they differ.
+# Applied by scripts/apply-gloss-fixes.mjs to topics/<level>.txt and to the word's main line in entries/<level>.txt.
+a1|you|bạn, các bạn|B
+a1|they|họ, chúng nó|B
+a1|it|nó (vật, sự việc)|B
+a1|this|này, cái này|B
+a1|that|đó, kia, cái đó|B
+a1|which|nào, cái nào (hỏi để chọn)|B
+a1|who|ai (hỏi người)|B
+a1|else|khác, nếu không (or else)|S
+a1|a|một (mạo từ)|B
+a1|of|của, thuộc về|B
+a1|not|không (phủ định)|B
+a1|no|không có, không một|B
+a1|or|hoặc, hay|B
+a1|when|khi nào, lúc nào|S
+a1|than|hơn (khi so sánh)|B
+a1|only|chỉ, duy nhất|B
+a1|in|trong, ở trong|B
+a1|for|cho, dành cho, để|B
+a1|on|trên, ở trên|B
+a1|with|với, cùng với|B
+a1|at|ở, tại|B
+a1|from|từ (nơi, lúc)|B
+a1|about|về (chủ đề)|B
+a1|up|lên, lên trên|B
+a1|after|sau, sau khi|B
+a1|before|trước, trước khi|B
+a1|down|xuống, xuống dưới|B
+a1|between|giữa (hai người, hai vật)|B
+a1|under|dưới, ở dưới|B
+a1|near|gần, ở gần|B
+a1|other|khác, kia|B
+a1|much|nhiều (không đếm được)|A
+a1|many|nhiều (đếm được)|A
+a1|lot|rất nhiều (a lot of)|A
+a1|each|mỗi, từng|B
+a1|every|mọi, mỗi|B
+a1|still|vẫn, vẫn còn|B
+a1|again|lại, lần nữa|B
+a1|often|thường, hay|B
+a1|soon|sớm, chẳng bao lâu nữa|B
+a1|usually|thường, thường thường|S
+a1|okay|ổn, được|S
+a1|miss|lỡ (chuyến xe, tàu)|B
+a1|set|bộ, tập hợp|B
+a1|side|cạnh, bên|S
+a1|top|đỉnh, phần trên cùng|B
+a1|super|tuyệt vời, siêu|S
+a1|piece|mảnh, miếng|B
+a1|big|to, lớn|A
+a1|large|lớn, rộng|A
+a2|several|vài, một số|B
+a2|ever|từng, bao giờ|B
+a2|upon|trên, lên (trang trọng)|B
+a2|yeah|ừ, vâng (thân mật)|B
+a2|plenty|nhiều, dư dả|B
+a2|anymore|(không …) nữa|B
+a2|badly|tệ, kém|B
+a2|roughly|khoảng, xấp xỉ|B
+a2|shall|sẽ (trang trọng)|B
+a2|though|mặc dù, dù|S
+a2|differently|khác, theo cách khác|S
+a2|might|có thể, có lẽ|B
+a2|fit|vừa (cỡ, kích thước)|B
+a2|extra|thêm, phụ|B
+a2|hit|đánh, đụng|B
+a2|web|mạng nhện, mạng lưới|S
+b1|throughout|khắp, suốt|B
+b1|anti|chống, phản (tiền tố)|B
+b1|minus|trừ, âm|B
+b1|whether|liệu (có … hay không)|B
+b1|per|mỗi, cho mỗi|B
+b1|commonly|thường, phổ biến|B
+b1|ought|nên (ought to)|B
+b1|general|chung, phổ biến|B
+b1|joint|chung, cùng nhau|B
+b1|county|hạt (đơn vị hành chính)|B
+b1|sort|loại, kiểu|B
+b1|lay|đặt, đặt nằm|B
+b1|naturally|tất nhiên, dĩ nhiên|S
+b1|firmly|vững chắc, kiên quyết|S
+b2|somewhat|hơi, phần nào|B
+b2|sufficiently|đủ, đầy đủ|B
+b2|amongst|giữa, trong số|B
+b2|mate|bạn (cùng phòng, cùng lớp)|B
+b2|god|thần, vị thần|B
+b2|chamber|phòng, buồng|B
+b2|prior|trước, trước đó|B
+b2|grain|hạt ngũ cốc|S
+b2|particle|hạt, mảnh nhỏ|B
+b2|margin|lề (trang giấy)|B
+b2|cast|ném, quăng|B
+b2|readily|sẵn lòng, dễ dàng|S
+c1|lateral|ngang, bên cạnh|B
+c1|mid|giữa, ở giữa|B
+c1|non|phi, không (tiền tố)|B
+c1|pre|trước, tiền (tiền tố)|B
+c2|multi|đa, nhiều (tiền tố)|B
+c2|neo|tân (tiền tố)|B
+c2|circa|khoảng (năm)|B
+toeic|mister|ông (cách gọi)|B
+toeic|shortly|sớm, ngay sau đây|B
+toeic|poorly|kém, tệ|B

@@ -15450,6 +15450,86 @@
           "summary": "Approved by the user on 2026-12-14 as a whole by asking to mark IPA-010 completed; no issues reported. Limit: no IPA screenshot set was shown to the user in this session; the assistant reviewed desktop/mobile captures and the automated browser checks only."
         }
       ]
+    },
+    {
+      "id": "VOCAB-018",
+      "name": "Natural answer-option glosses and one right option in word quizzes",
+      "description": "User-requested 2026-12-14 from a Hard practice screenshot (\"which\" with the option \"nào\": \"Đáp án như này hơi ngang nhỉ? Check lại toàn bộ nhé\"). Mode: STANDARD (static content + client quiz logic; no API, schema or auth). The Vietnamese gloss is shown alone as an answer option, so bare function-word glosses read oddly and some glosses missed the defined sense; separately, distractors were deduplicated by exact text only, so a set could offer two right options (much/many \"nhiều\", hi/hello \"xin chào\"; 50 same-set pairs before the fix). Glosses are corrected in FE/scripts/word-lists/gloss-fixes.txt (applied by scripts/apply-gloss-fixes.mjs), and one shared helper (FE/src/lib/meaning-senses.ts) keeps any option sharing a sense with the answer out of word-set practice, vocabulary checkpoints (test-banks) and the notebook quiz.",
+      "priority": "P2",
+      "status": "in_progress",
+      "dependencies": [
+        "VOCAB-017"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-018-AC1",
+          "description": "Every function word (det, pron, prep, conj, adv, modal, intj, num) in A1-C2 and TOEIC has a gloss that reads naturally as an answer on its own: a second meaning or a short hint in parentheses, unless it is on the reviewed allowlist of natural one-syllable glosses; glosses that did not match the row definition and example are corrected. Every change is listed with its reason in gloss-fixes.txt."
+        },
+        {
+          "id": "VOCAB-018-AC2",
+          "description": "In word-set practice (both kinds, Vietnamese and English), vocabulary checkpoints and the notebook quiz, no wrong option shares a gloss sense with the right one, for every set of every level; unit and track word sets take the corrected meanings."
+        },
+        {
+          "id": "VOCAB-018-AC3",
+          "description": "apply-gloss-fixes --check, build-word-entries <level> --check pass; only the vi field of level rows changes; practice behaviour, learned state and the expanded row are otherwise unchanged."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-018-V1",
+          "description": "meaning-senses unit test over every set, word-set/quiz/entries/unit/track unit tests, data check scripts, lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-018-AC1",
+            "VOCAB-018-AC2",
+            "VOCAB-018-AC3"
+          ]
+        },
+        {
+          "id": "VOCAB-018-V2",
+          "description": "User review of gloss-fixes.txt and a practice screen with the new glosses.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "VOCAB-018-AC1",
+            "VOCAB-018-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "VOCAB-018-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T23:45:00+07:00",
+          "revision": "66a8665d260187792423711ec4e072abbe8e192e",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0d5315311d4daaf2821707b5bffe0fc691fd5a74b7747e97a178565178ed34c0",
+          "cwd": "FE",
+          "scope": "All 35 changed or untracked files outside harness/ (git status --porcelain -uall): gloss-fixes.txt, apply-gloss-fixes.mjs, word-lists README, topics/*.txt, entries/a1|a2|b2|c2.txt, the rebuilt level, entries, units and tracks JSON, src/lib/meaning-senses.ts, word-sets/practice.ts, tests/test-banks.ts, vocabulary/word-quiz.ts, tests/unit/meaning-senses.test.ts; sorted path/NUL/bytes/NUL SHA-256. No e2e specs ran.",
+          "command": "node scripts/apply-gloss-fixes.mjs; build-word-sets; build-word-entries a1..toeic; build-unit-word-sets; build-track-word-sets; apply-gloss-fixes --check; build-word-entries a1..toeic --check; build-word-sets --check; npm run lint; npm run typecheck; npm test; git diff --check",
+          "summary": "PASS. 102 glosses corrected (A1 50, A2 16, B1 14, B2 12, C1 4, C2 3, TOEIC 3); only the vi field of level rows changed (checked against HEAD for A1, B2, TOEIC), 23 unit-word meanings follow. Before the fix 50 same-set word pairs shared a gloss sense and could appear as two right options; meaning-senses.test.ts now checks every set of every level in both languages and both choice kinds, and allowlists 14 natural one-syllable function-word glosses. Sharing the sense check made the checkpoint distractor dedupe (O(n^2) over all unit words) slow enough to time out three test-banks tests; replaced with a greedy pick of three, tests now under 1 s. Lint 0, typecheck 0, unit 986/986, --check up to date for all levels. harness/verify.mjs reports only the pre-existing missing WRITING-001 screenshot files."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/word-sets/practice.ts",
+          "observation": "buildQuestions dropped distractors by exact text only; much/many \"nhiều\" could both be offered."
+        },
+        {
+          "path": "FE/src/features/tests/test-banks.ts",
+          "observation": "Vocabulary checkpoint distractors compared vi/es by equality."
+        },
+        {
+          "path": "FE/src/features/vocabulary/word-quiz.ts",
+          "observation": "Notebook quiz distractors compared normalized meanings by equality."
+        },
+        {
+          "path": "FE/scripts/word-lists/topics",
+          "observation": "Glosses such as which=nào, at=tại, of=của, when=khi (question word), usually=thường xuyên."
+        }
+      ]
     }
   ]
 }

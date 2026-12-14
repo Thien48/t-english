@@ -1,3 +1,4 @@
+import { sharesSense } from '@/lib/meaning-senses';
 import type { SetWord } from './data-types';
 
 /**
@@ -46,6 +47,8 @@ const meaningOf = (word: SetWord, useVietnamese: boolean) => useVietnamese ? wor
 /**
  * One question per word, kinds rotating meaning → word → fill. Distractors come from the same set first,
  * then from `pool` (the rest of the level) when the set is too small for three distinct ones.
+ * VOCAB-018: a word whose Vietnamese gloss shares a sense with the answer's (much/many "nhiều", hi/hello "xin chào")
+ * is never a distractor, in either direction and in either language, so every question has exactly one right option.
  */
 export function buildQuestions(words: SetWord[], pool: SetWord[], useVietnamese: boolean, random: () => number = Math.random): Question[] {
   const kinds: QuestionKind[] = ['meaning', 'word', 'fill'];
@@ -60,7 +63,7 @@ export function buildQuestions(words: SetWord[], pool: SetWord[], useVietnamese:
     for (const candidate of [...shuffle(words, random), ...shuffle(pool, random)]) {
       if (distractors.length === 3) break;
       const value = pick(candidate); const key = normalizeAnswer(value);
-      if (candidate.word === word.word || seen.has(key)) continue;
+      if (candidate.word === word.word || seen.has(key) || sharesSense(candidate.vi, word.vi)) continue;
       seen.add(key); distractors.push(value);
     }
     return { id, kind, word, answer, options: shuffle([answer, ...distractors], random) };

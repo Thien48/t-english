@@ -753,7 +753,7 @@
      "level": "A1",
      "rank": 555,
      "en": "normally; regularly",
-     "vi": "thường xuyên",
+     "vi": "thường, thường thường",
      "es": "normalmente",
      "example": "I usually walk to work."
     },
@@ -775,7 +775,7 @@
      "level": "A1",
      "rank": 288,
      "en": "many times, frequently, on many occasions",
-     "vi": "thường",
+     "vi": "thường, hay",
      "es": "a menudo",
      "example": "We often eat out on Sundays."
     },
@@ -1094,7 +1094,7 @@
      "level": "A1",
      "rank": 427,
      "en": "with a small distance between things",
-     "vi": "gần",
+     "vi": "gần, ở gần",
      "es": "cerca de",
      "example": "My house is near the station."
     },
@@ -1116,7 +1116,7 @@
      "level": "A1",
      "rank": 193,
      "en": "in the same place as another thing, but lower",
-     "vi": "dưới",
+     "vi": "dưới, ở dưới",
      "es": "debajo de",
      "example": "The cat is under the chair."
     },
@@ -1127,7 +1127,7 @@
      "level": "A1",
      "rank": 116,
      "en": "in the space that separates two objects",
-     "vi": "giữa",
+     "vi": "giữa (hai người, hai vật)",
      "es": "entre",
      "example": "The bank is between the shop and the café."
     },
@@ -2161,7 +2161,7 @@
      "level": "A1",
      "rank": 325,
      "en": "at a time not long from now",
-     "vi": "sớm",
+     "vi": "sớm, chẳng bao lâu nữa",
      "es": "pronto",
      "example": "The bus will come soon."
     },
@@ -2172,7 +2172,7 @@
      "level": "A1",
      "rank": 106,
      "en": "at a time earlier than the present; previously",
-     "vi": "trước",
+     "vi": "trước, trước khi",
      "es": "antes de",
      "example": "Wash your hands before dinner."
     },
@@ -2183,7 +2183,7 @@
      "level": "A1",
      "rank": 84,
      "en": "later than another time, or behind something",
-     "vi": "sau",
+     "vi": "sau, sau khi",
      "es": "después de",
      "example": "We go out after class."
     },
@@ -2766,7 +2766,7 @@
      "level": "A1",
      "rank": 91,
      "en": "a lot; large amount; a high degree of",
-     "vi": "nhiều",
+     "vi": "nhiều (không đếm được)",
      "es": "mucho",
      "example": "We don't have much time."
     },
@@ -2777,7 +2777,7 @@
      "level": "A1",
      "rank": 99,
      "en": "used to refer to a large number of things",
-     "vi": "nhiều",
+     "vi": "nhiều (đếm được)",
      "es": "muchos",
      "example": "How many eggs do you need?"
     },
@@ -2788,7 +2788,7 @@
      "level": "A1",
      "rank": 123,
      "en": "A large quantity, or number taken together",
-     "vi": "nhiều",
+     "vi": "rất nhiều (a lot of)",
      "es": "montón",
      "example": "I eat a lot of fruit."
     },
@@ -2821,7 +2821,7 @@
      "level": "A1",
      "rank": 608,
      "en": "small part that of something larger",
-     "vi": "mảnh",
+     "vi": "mảnh, miếng",
      "es": "trozo, pieza",
      "example": "Would you like a piece of cake?"
     },
@@ -3118,7 +3118,7 @@
      "level": "A1",
      "rank": 925,
      "en": "yes; alright",
-     "vi": "được",
+     "vi": "ổn, được",
      "es": "bien, vale",
      "example": "Is it okay if I sit here?"
     },
@@ -3437,7 +3437,7 @@
      "level": "A1",
      "rank": 52,
      "en": "move higher; raise",
-     "vi": "lên",
+     "vi": "lên, lên trên",
      "es": "arriba",
      "example": "Go up the stairs."
     },
@@ -3448,7 +3448,7 @@
      "level": "A1",
      "rank": 109,
      "en": "going from a higher position to a lower position",
-     "vi": "xuống",
+     "vi": "xuống, xuống dưới",
      "es": "abajo",
      "example": "Sit down, please."
     },
@@ -3547,7 +3547,7 @@
      "level": "A1",
      "rank": 175,
      "en": "one more time, once more",
-     "vi": "lại",
+     "vi": "lại, lần nữa",
      "es": "otra vez",
      "example": "Let's meet again next week."
     },
@@ -3569,7 +3569,7 @@
      "level": "A2",
      "rank": 317,
      "en": "at any time",
-     "vi": "từng",
+     "vi": "từng, bao giờ",
      "es": "alguna vez",
      "example": "Have you ever been to Sa Pa?"
     },
@@ -4020,7 +4020,7 @@
      "level": "B1",
      "rank": 897,
      "en": "over or across an entire thing or place, or in every part of something",
-     "vi": "khắp",
+     "vi": "khắp, suốt",
      "es": "por todo",
      "example": "It rained throughout our trip."
     },
@@ -4031,7 +4031,7 @@
      "level": "A2",
      "rank": 579,
      "en": "more formal term for on",
-     "vi": "trên",
+     "vi": "trên, lên (trang trọng)",
      "es": "sobre, al",
      "example": "Upon arrival, call the hotel."
     },
@@ -4944,7 +4944,7 @@
      "level": "A1",
      "rank": 184,
      "en": "large",
-     "vi": "to",
+     "vi": "to, lớn",
      "es": "grande",
      "example": "Their house is very big."
     },
@@ -4966,7 +4966,7 @@
      "level": "A1",
      "rank": 210,
      "en": "big; of great size; broad, tall, wide, long, or fat",
-     "vi": "lớn",
+     "vi": "lớn, rộng",
      "es": "grande",
      "example": "We need a large table."
     },
@@ -5142,7 +5142,7 @@
      "level": "A1",
      "rank": 69,
      "en": "used when comparing two things",
-     "vi": "hơn",
+     "vi": "hơn (khi so sánh)",
      "es": "que (comparación)",
      "example": "Hanoi is colder than Saigon in winter."
     },
@@ -6770,7 +6770,7 @@
      "level": "A2",
      "rank": 695,
      "en": "to touch someone or something with force",
-     "vi": "đánh",
+     "vi": "đánh, đụng",
      "es": "golpear, chocar",
      "example": "The ball hit the window."
     },

@@ -70,9 +70,9 @@ descriptor|*noun|
 postgraduate|*adj|
 halfway|*adv|
 semi|*adj|bán, nửa|used before words to mean "half", as in semi-final
-multi|*adj|đa|used before words to mean "many", as in multi-core
+multi|*adj|đa, nhiều (tiền tố)|used before words to mean "many", as in multi-core
 circa|*prep|
-neo|*adj|tân|used before words to mean "new", as in neo-classical
+neo|*adj|tân (tiền tố)|used before words to mean "new", as in neo-classical
 allocate|*verb||to give something to someone for a particular purpose
 expertise|*noun|
 bundle|*noun|

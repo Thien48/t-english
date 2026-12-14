@@ -8,15 +8,15 @@ it|*pron|
 you|*pron|
 he|*pron|
 they|*pron|
-that|*det|đó, kia
+that|*det|đó, kia, cái đó
 that|pron|cái đó, điều đó|the thing or idea already mentioned or pointed to|That is my favourite song.|Đó là bài hát yêu thích của tôi.
 that|conj|rằng|used to introduce what someone says, thinks or knows|I know that you are busy.|Tôi biết rằng bạn đang bận.
 we|*pron|
-this|*det|này
+this|*det|này, cái này
 this|pron|cái này, điều này|the thing near you or the one you are talking about|This is my new phone.|Đây là điện thoại mới của tôi.
 i|*pron|
 she|*pron|
-which|*det|nào
+which|*det|nào, cái nào (hỏi để chọn)
 which|pron|cái mà, người mà|used to add information about a thing already mentioned|The book which I bought is very good.|Cuốn sách mà tôi mua rất hay.
 who|*pron|
 what|*pron|
@@ -827,7 +827,7 @@ maybe|*adv|
 wish|*verb|
 wish|noun|điều ước|a hope for something|Make a wish!|Ước một điều đi!
 discuss|*verb|
-miss|*verb|lỡ
+miss|*verb|lỡ (chuyến xe, tàu)
 miss|verb|nhớ (ai, cái gì)|to feel sad because someone is not with you|I miss my family.|Tôi nhớ gia đình.
 forget|*verb|
 worry|*verb|
@@ -878,7 +878,7 @@ become|*verb|
 play|*verb|
 play|noun|vở kịch|a story performed in a theatre|We saw a play last night.|Tối qua chúng tôi đi xem một vở kịch.
 keep|*verb|
-set|*noun|bộ
+set|*noun|bộ, tập hợp
 set|verb|đặt; lặn (mặt trời)|to put somewhere; to go down in the sky|The sun sets at six.|Mặt trời lặn lúc sáu giờ.
 run|*verb|
 turn|*verb|

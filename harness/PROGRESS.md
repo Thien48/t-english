@@ -2,6 +2,12 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2026-12-14 — VOCAB-018 natural answer glosses, one right option (V1 pass; V2 waits on the user)
+
+- User report from Hard practice: "which" with the option "nào" reads oddly; asked to check everything. Reviewed all 470 function-word glosses and all 579 one-syllable glosses across A1–C2 and TOEIC; 102 corrected in `FE/scripts/word-lists/gloss-fixes.txt` (bare words such as at=tại, of=của; sense mismatches such as when=khi for the question word, usually=thường xuyên, else vs its "or else" example).
+- Found 50 same-set pairs whose glosses share a sense (much/many, hi/hello, study/learn): a choice question could offer two right answers. `FE/src/lib/meaning-senses.ts` now keeps such options out of word-set practice, vocabulary checkpoints and the notebook quiz; `tests/unit/meaning-senses.test.ts` checks every set.
+- V1 recorded: lint, typecheck, unit 986/986, data --check for all levels. No e2e run. Nothing committed.
+
 ## 2026-12-13 — IPA-009 completed
 
 - V3 content review of `FE/src/features/ipa/prosody.ts` (12 drills, 72 items) against Cambridge Dictionary (UK) and Oxford Learner's Dictionaries: 72/72 match, no corrections (harness/content-audit/ipa-009-prosody-review.md). First pass by the AI assistant from its knowledge of the references; approved by the user. Recorded IPA-009-V3 (pass), status `completed`.

@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/messages";
+import { sharesSense } from "@/lib/meaning-senses";
 import type { WordNote } from "./word-notes-api";
 
 export type QuizMode = "choice" | "typed";
@@ -24,10 +25,11 @@ export function shuffle<T>(values: readonly T[], random: () => number = Math.ran
   return result;
 }
 export function distinctMeanings(words: QuizWord[]) { return [...new Map(words.map(w => [normalizeMeaning(w.meaning), w.meaning])).values()]; }
+// VOCAB-018: a wrong option never shares a sense with the right one ("to, lớn" next to "lớn").
 export function createQuiz(words: QuizWord[], count: number, mode: QuizMode, random: () => number = Math.random): QuizQuestion[] {
   const meanings = distinctMeanings(words);
   if (!Number.isInteger(count) || count < 5 || count > words.length || (mode === "choice" && meanings.length < 4)) return [];
-  return shuffle(words, random).slice(0, count).map(word => ({ ...word, options: mode === "typed" ? [] : shuffle([word.meaning, ...shuffle(meanings.filter(m => normalizeMeaning(m) !== normalizeMeaning(word.meaning)), random).slice(0, 3)], random) }));
+  return shuffle(words, random).slice(0, count).map(word => ({ ...word, options: mode === "typed" ? [] : shuffle([word.meaning, ...shuffle(meanings.filter(m => normalizeMeaning(m) !== normalizeMeaning(word.meaning) && !sharesSense(m, word.meaning)), random).slice(0, 3)], random) }));
 }
 export type QuizAnswer = { question: QuizQuestion; answer: string; correct: boolean };
 export type QuizRound = { questions: QuizQuestion[]; answers: QuizAnswer[]; index: number; checked: boolean };

@@ -236,7 +236,7 @@ venture|*noun|
 incentive|*noun|
 dismiss|*verb|cho về, giải tán|to send someone away; to allow people to leave
 dismiss|verb|sa thải|to remove someone from their job|He was dismissed for being late.|Anh ấy bị sa thải vì đi muộn.
-margin|*noun|lề|
+margin|*noun|lề (trang giấy)|
 margin|noun|biên lợi nhuận|the difference between the cost and the selling price|The shop has a small profit margin.|Cửa hàng có biên lợi nhuận thấp.
 capability|*noun|
 wealthy|*adj|
@@ -449,7 +449,7 @@ trial|*noun|sự dùng thử, thử nghiệm|a test of something for a short tim
 trial|noun|phiên tòa|a legal process in court to decide if someone is guilty|The trial will last two weeks.|Phiên tòa sẽ kéo dài hai tuần.
 overall|*adj|
 bind|*verb|buộc|to tie things together tightly
-cast|*verb|ném|
+cast|*verb|ném, quăng|
 cast|noun|dàn diễn viên|all the actors in a film or play|The film has a great cast.|Bộ phim có dàn diễn viên tuyệt vời.
 yield|*verb|nhường đường|to allow other vehicles or people to go first
 yield|verb|mang lại, sinh ra|to produce something such as crops or profit|The farm yields a lot of rice.|Trang trại cho rất nhiều lúa.

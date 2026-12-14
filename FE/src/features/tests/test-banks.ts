@@ -9,6 +9,7 @@ import { toeicListeningSets, type ToeicListeningSet } from "@/features/listening
 import { renderBlanks, trueFalseNotGiven, trueFalse, fillPart5, type PassageSet } from "@/features/reading/exam-reading";
 import { noticeSets, part5Sets, part6Sets, part7Sets, tfngSets } from "@/features/reading/exam-reading-sets";
 import { loadUnitSets } from "@/features/unit-words/data";
+import { sharesSense } from "@/lib/meaning-senses";
 import { CHECKPOINT, checkpointRange, marksWrongPart, shuffle, type Localized, type MockFormat, type SectionId, type TestQuestion } from "./test-logic";
 
 // TEST-001 question banks, built from the content the English path already ships (grammar points, unit words, the
@@ -54,10 +55,15 @@ async function vocabularyQuestions(unitFrom: number, unitTo: number, count: numb
   const bySet = shuffle(inRange, random).map(set => shuffle(pool.filter(entry => entry.set.unit === set.unit), random));
   for (let turn = 0; picked.length < count * 2 && bySet.some(list => list.length); turn++) { const next = bySet[turn % bySet.length].pop(); if (next) picked.push(next); }
   const questions = picked.map(({ set, word }): TestQuestion => {
-    // Distractors share the part of speech when enough words do, and never repeat a meaning in any language.
-    const same = (a: typeof word, b: typeof word) => a.en === b.en || a.vi === b.vi || a.es === b.es;
+    // Distractors share the part of speech when enough words do, and never repeat a meaning in any language
+    // (VOCAB-018: nor share one sense of a gloss, such as "nhiều" in "nhiều (đếm được)" and "nhiều, dư dả").
+    const same = (a: typeof word, b: typeof word) => a.en === b.en || sharesSense(a.vi, b.vi) || sharesSense(a.es, b.es);
     const others = everyone.filter(other => other.word !== word.word && !same(other, word));
-    const wrong = [...shuffle(others.filter(other => other.pos === word.pos), random), ...shuffle(others.filter(other => other.pos !== word.pos), random)].filter((other, at, all) => all.findIndex(item => same(item, other)) === at).slice(0, 3);
+    const wrong: typeof others = [];
+    for (const other of [...shuffle(others.filter(other => other.pos === word.pos), random), ...shuffle(others.filter(other => other.pos !== word.pos), random)]) {
+      if (wrong.length === 3) break;
+      if (!wrong.some(item => same(item, other))) wrong.push(other);
+    }
     const options = shuffle([word, ...wrong], random);
     // The word stays English; the question and the meanings are in the learner's language, so an A1 learner is not
     // tested on reading English definitions harder than the word itself.

@@ -804,7 +804,7 @@ whatever|*pron|
 necessary|*adj|
 simple|*adj|
 indeed|*adv|
-fit|*verb|vừa|to be the right size or shape for someone or something
+fit|*verb|vừa (cỡ, kích thước)|to be the right size or shape for someone or something
 fit|adj|khỏe mạnh, cân đối|healthy and strong, especially from exercise|She runs every day to keep fit.|Cô ấy chạy bộ mỗi ngày để giữ dáng.
 significant|*adj|
 direct|*adj||going straight from one place or person to another, without stopping

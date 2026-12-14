@@ -103,3 +103,10 @@ Each word-set row taught one meaning with no part of speech, and some rows mixed
 - **Rebuild order:** `build-word-entries <level> --apply-fixes` (only after changing a main line) → `build-word-sets` → `apply-word-example-replacements` → `build-word-entries <level>` → `build-unit-word-sets` → `build-track-word-sets`.
 
 Wiktionary (kaikki.org extraction) was tried as the source of synonyms and phrases. Its relations are not tied to the sense being taught (*light* "not heavy" got *bright* and *dark*) and its phrases are rarely learner phrases (*net present value*), so the relations were written for this project instead. Everything in these files is AI-written and awaiting review: the A1 changes and a sample were approved on 2026-12-12 (VOCAB-015-V2); A2, B1 and B2 were approved on 2026-12-12 (VOCAB-017-V2); C1, C2 and TOEIC await review.
+
+## Answer-option glosses (VOCAB-018)
+
+In word-set practice the Vietnamese gloss is shown alone as an answer option, so a bare function word read oddly (*which* = "nào") and some glosses missed the defined sense (*when* = "khi" for the question word, *usually* = "thường xuyên"). `gloss-fixes.txt` lists the corrected glosses, one line per word (`level|word|gloss|reason`; reasons `B` bare word or prefix, `S` sense mismatch, `A` widened next to a near-synonym). A hint in parentheses narrows a sense, for example "nào, cái nào (hỏi để chọn)". The glosses are AI-written and awaiting review.
+
+- `node scripts/apply-gloss-fixes.mjs [--check]` writes them into `topics/<level>.txt` and, when a word’s main line in `entries/<level>.txt` restates the meaning, into that line. Then rebuild as above from `build-word-sets`.
+- Practice, the vocabulary checkpoints and the notebook quiz never offer a wrong option whose gloss shares a sense (comma, semicolon or slash separated, hints ignored) with the right one: `src/lib/meaning-senses.ts`, covered for every set by `tests/unit/meaning-senses.test.ts`, which also keeps an allowlist of function words whose one-syllable gloss is natural on its own (*and* = "và").
