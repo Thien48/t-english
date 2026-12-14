@@ -68,6 +68,8 @@ export function JapaneseGrammar() {
         {at > 0 && <span className={styles.arrow} aria-hidden="true">→</span>}<span className={at > 0 ? styles.plainWord : undefined}>{part.stem}{part.ending && <mark>{part.ending}</mark>}</span>
       </Fragment>)}</td>;
       const formula = parts ? null : splitFormula(cell);
+      // A rule written in Vietnamese ("Bỏ ます + る"): Vietnamese text with the Japanese in colour.
+      if (!parts && !formula && /[A-Za-zÀ-ỹ]/.test(cell)) return <td key={index} lang="vi">{cell.split(/([぀-ヿ一-龯〜～]+)/).map((part, at) => at % 2 ? <mark key={at} lang="ja">{part}</mark> : part)}</td>;
       return <td key={index} lang="ja" className={styles.jp}>{parts ? parts[index - 1].map((part, at) => <span key={at}>{at > 0 && ' / '}{part.stem}{part.ending && <mark>{part.ending}</mark>}</span>)
         : formula ? <span>{formula.stem}<mark>{formula.ending}</mark></span> : cell}</td>;
     })}</tr>; })}</tbody>
@@ -146,7 +148,7 @@ export function JapaneseGrammar() {
             {section.compares?.map(compare => <div key={compare.title}>
               <p className={styles.label}>{compare.title}</p>
               {formTable(compare, compare.title)}
-              {compare.note && <p className={styles.muted} lang="vi">{compare.note}</p>}
+              {compare.note && <RuleText text={compare.note} lang="vi" className={styles.muted} />}
             </div>)}
             <p className={styles.label}>{t.grammar.patterns}</p>
             {section.items.slice(patternFrom, patternFrom + PAGE).map((item, offset) => { const itemIndex = patternFrom + offset; return <div key={item.pattern} className={styles.pattern}>

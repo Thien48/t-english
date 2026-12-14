@@ -25,7 +25,7 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
     // Search by pattern: results replace the section view.
     await search.getByRole('searchbox', { name: 'Tìm mẫu câu' }).fill('てください');
     const results = page.getByRole('region', { name: 'Kết quả tìm kiếm' });
-    await expect(results.getByText(/\/ 231 mẫu ngữ pháp/)).toBeVisible();
+    await expect(results.getByText(/\/ 232 mẫu ngữ pháp/)).toBeVisible();
     await expect(page.getByRole('navigation', { name: 'Mục lục ngữ pháp' })).toHaveCount(0);
     // The data writes "V て ください"; search ignores the spaces.
     await expect(results.getByRole('listitem').first()).toContainText(/て\s*ください/);

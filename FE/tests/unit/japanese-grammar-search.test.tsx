@@ -13,7 +13,7 @@ const find = (filter: Partial<GrammarFilter>) => searchGrammar(entries, { ...all
 describe('grammar search logic', () => {
   it('maps Minna lessons to JLPT levels by the stated convention', () => {
     expect([levelOfLesson(1), levelOfLesson(25), levelOfLesson(26), levelOfLesson(50), levelOfLesson(51), levelOfLesson(0)]).toEqual(['N5', 'N5', 'N4', 'N4', null, null]);
-    expect(entries.length).toBe(231);
+    expect(entries.length).toBe(232);
     expect(entries.filter(entry => entry.level === 'N4').every(entry => entry.section.id.startsWith('n4-'))).toBe(true);
   });
 
@@ -41,7 +41,7 @@ describe('grammar search logic', () => {
   });
 
   it('combines level and type filters, and N4 holds lessons 26–50 and N3 is empty with today\'s content', () => {
-    expect(find({ level: 'N5' })).toHaveLength(138);
+    expect(find({ level: 'N5' })).toHaveLength(139);
     expect(find({ level: 'N4' })).toHaveLength(93);
     expect(find({ level: 'N4' }).every(entry => entry.item.lesson >= 26 && entry.item.lesson <= 50)).toBe(true);
     expect(find({ level: 'N3' })).toEqual([]);
@@ -64,7 +64,7 @@ describe('grammar search on the page', () => {
     expect(screen.queryByRole('navigation', { name: 'Mục lục ngữ pháp' })).toBeNull();
     const results = screen.getByRole('region', { name: 'Kết quả tìm kiếm' });
     const count = find({ query: 'bài 14' }).length;
-    expect(within(results).getByText(`${count} / 231 mẫu ngữ pháp`)).toBeVisible();
+    expect(within(results).getByText(`${count} / 232 mẫu ngữ pháp`)).toBeVisible();
     expect(within(results).getAllByRole('listitem').length).toBe(Math.min(count, 5));
     expect(within(results).getAllByText('Bài 14').length).toBe(Math.min(count, 5));
 
@@ -75,7 +75,7 @@ describe('grammar search on the page', () => {
     expect(within(search).getByRole('searchbox')).toHaveValue('');
     expect(within(search).getByRole('radio', { name: 'Tất cả' })).toBeChecked();
     expect(screen.getByRole('navigation', { name: 'Mục lục ngữ pháp' })).toBeVisible();
-  });
+  }, 15_000); // Heavy UI flow (about 2 s alone); the default 5 s is too tight when the suite runs files in parallel.
 
   it('pages long result lists and opens the full group of a result', async () => {
     const user = userEvent.setup();
@@ -84,7 +84,7 @@ describe('grammar search on the page', () => {
     await user.click(within(search).getByRole('radio', { name: 'N5' }));
     const results = screen.getByRole('region', { name: 'Kết quả tìm kiếm' });
     expect(within(results).getAllByRole('listitem')).toHaveLength(5);
-    await user.click(within(results).getByRole('button', { name: 'Xem thêm (133)' }));
+    await user.click(within(results).getByRole('button', { name: 'Xem thêm (134)' }));
     expect(within(results).getAllByRole('listitem')).toHaveLength(10);
 
     const first = within(results).getAllByRole('listitem')[0];

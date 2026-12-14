@@ -11,7 +11,7 @@ const FORMULA = new RegExp(String.raw`((?:${WORD}\s*\+\s*)+${WORD}|${WORD}\s*\+|
 /** A run of English words in a Vietnamese sentence ("do/does + not", "have been + -ing"), joined by spaces, commas, slashes, + and hyphens. */
 const ENGLISH_RUN = new RegExp(String.raw`(?!so\s+sánh)((?:(?<![\p{L}\p{N}])-)?${WORD}(?:[\s,/+\-→]+(?:-ing|-ed|-s|-es|-est|-er|${WORD}))*)`, "u");
 /** Vietnamese words that are plain ASCII, so they are not mistaken for English on their own. */
-const VIETNAMESE_ASCII = new Set("cho sau danh ra trong khi lai hai quy gian nhau ngay qua nay theo suy anh nam quen bao an nghe sung tin xen xong ai me xin rang quan kinh hay hoa ch gia quanh chia thay trang con sai phim phong mang reo sang chung le loi huong chi ca mua em ba".split(" "));
+const VIETNAMESE_ASCII = new Set("cho sau danh ra trong khi lai hai quy gian nhau ngay qua nay theo suy anh nam quen bao an nghe sung tin xen xong ai me xin rang quan kinh hay hoa ch gia quanh chia thay trang con sai phim phong mang reo sang chung le loi huong chi ca mua em ba xem".split(" "));
 
 const mark = (text: string, key: number) => <strong key={key} className={styles.mark}>{text}</strong>;
 const isVietnamese = (word: string) => VIETNAMESE_ASCII.has(word.toLowerCase());

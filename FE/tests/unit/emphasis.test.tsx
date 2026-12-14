@@ -32,6 +32,7 @@ describe('Emphasis in Vietnamese grammar text', () => {
     expect(marked('Dùng do/does + not, câu hỏi Do/Does …? cho thói quen', { english: true })).toEqual(['do/does + not', 'Do/Does']);
     expect(marked('Thêm -s/-es vào động từ sau he', { english: true })).toEqual(['-s/-es', 'he']);
     expect(marked('Cho ai biết, ba cho em', { english: true })).toEqual([]);
+    expect(marked('Cách chia theo nhóm xem ở các phần Thể ない', { english: true })).toEqual(['ない']);
   });
 
   it('combines **key phrases** with English runs', () => {

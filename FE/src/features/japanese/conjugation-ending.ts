@@ -45,7 +45,7 @@ export function splitFormula(cell: string): FormPart | null {
  */
 export function splitExample(cell: string): [FormPart, FormPart] | null {
   const words = cell.split(" → ");
-  if (words.length !== 2) return null;
+  if (words.length !== 2 || !words.every(word => /^[぀-ヿ一-龯々ー？ ]+$/.test(word))) return null;
   const stem = keepMasu(commonPrefix(words), words);
   return [{ stem, ending: words[0].slice(stem.length) }, { stem, ending: words[1].slice(stem.length) }];
 }

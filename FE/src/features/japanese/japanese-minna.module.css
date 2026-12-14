@@ -89,8 +89,9 @@
 .table td.example span { display: inline; }
 .table td.example .plainWord { color: var(--text); font-weight: 600; }
 .table td.example .arrow { margin: 0 6px; color: var(--muted); }
+.formTable th[scope=row] { min-width: 5.5em; }
 /* Phones: keep each Japanese form on one line (no break inside Vませんでした); the table region scrolls instead. */
-@media (max-width: 639px) { .formTable td span { white-space: nowrap; } .formTable { min-width: 0; width: max-content; } }
+@media (max-width: 639px) { .formTable td[lang=ja] span { white-space: nowrap; } .formTable { min-width: 0; width: max-content; } }
 .pattern { padding-block: 12px; border-top: 1px solid var(--line); }
 .patternHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .patternHead strong { color: var(--text); font-size: calc(1.05rem + var(--font-size-offset, 0px)); }

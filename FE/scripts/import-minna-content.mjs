@@ -22,7 +22,10 @@ const check = (ok, message) => { if (!ok) errors.push(message); };
 const lesson = value => Number.isInteger(value) && value >= 1 && value <= 25;
 const source = { name: 'User-supplied lesson page (Minna no Nihongo lesson order 1–25)', sha256: createHash('sha256').update(html).digest('hex'), importedAt: new Date().toISOString().slice(0, 10) };
 
-const verbs = VERBS.map(([l, kanaForm, kanji, meaning, group, note]) => {
+// Corrections to the source page: 足ります (足りる) is ichidan, group II.
+const GROUP_FIXES = { '足ります': 2 };
+const verbs = VERBS.map(([l, kanaForm, kanji, meaning, sourceGroup, note]) => {
+  const group = GROUP_FIXES[kanji] ?? sourceGroup;
   check(lesson(l) && kana.test(kanaForm) && kanaForm.endsWith('ます') && kanji.endsWith('ます') && meaning && [1, 2, 3, '3k'].includes(group), `verb ${kanaForm}`);
   return { lesson: l, kana: kanaForm, kanji, meaning, group: String(group), ...(note ? { note } : {}) };
 });
