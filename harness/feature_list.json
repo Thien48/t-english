@@ -15380,7 +15380,7 @@
       "name": "First vowel lesson guide",
       "description": "Explain what IPA is and how to study from the page header, then lead into the first-vowel guide: IPA, the existing /iː/ video, guided articulation and sound-specific exercises.",
       "priority": "P2",
-      "status": "in_progress",
+      "status": "completed",
       "dependencies": [
         "IPA-006",
         "IPA-007"
@@ -15437,6 +15437,17 @@
           "scope": "Header IPA introduction, guided /iː/ lesson, shared video player and regression tests; SHA-256 of git diff HEAD -- FE (new ipa-intro-modal files are untracked and not in the diff).",
           "command": "eslint src/features/ipa src/i18n/ipa.ts tests; tsc --noEmit; vitest run tests/unit/ipa*.test.ts*; playwright test ipa-course.spec.ts ipa-localization.spec.ts",
           "summary": "Lint and typecheck passed; 45 unit tests (7 files) passed; 30 ipa-course and 6 ipa-localization browser tests passed on desktop, tablet and mobile (build included). Full unit suite (976) passed earlier on the same IPA code. Physical phones not tested."
+        },
+        {
+          "requirement_id": "IPA-010-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T14:45:13.374Z",
+          "revision": "8d370687002620b7222cac1fd441412d3356f0e3",
+          "working_tree": "clean",
+          "cwd": ".",
+          "scope": "IPA-010 as of the revision (pushed to origin/main): header IPA introduction, /iː/ guided lesson, video and practice layout.",
+          "procedure": "Reviewer: the project owner (the user), approving completion in the session of 2026-12-14 after the change was committed and pushed.",
+          "summary": "Approved by the user on 2026-12-14 as a whole by asking to mark IPA-010 completed; no issues reported. Limit: no IPA screenshot set was shown to the user in this session; the assistant reviewed desktop/mobile captures and the automated browser checks only."
         }
       ]
     }

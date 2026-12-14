@@ -480,3 +480,5 @@ Mobile video fix: shared iframe now owns its responsive dimensions in normal lay
 IPA-010 now uses a dedicated guided lesson button for /i?/. Original articulation Guide, Video, Practice and Quiz actions are available. 13 unit and 9 Chromium checks passed for the dedicated guided lesson and original actions on mobile, tablet and desktop. Browser run built the frontend. Full suite and physical phones not tested in this revision.
 ## 2026-12-14 - IPA-010 header introduction
 The per-card /iː/ guided-lesson button was replaced by an "IPA là gì? Cách học" header button. It opens an introduction to IPA and how to study on the page, and its start action opens the existing /iː/ guided lesson. Lint, typecheck, 45 IPA unit tests and 36 IPA browser tests (desktop, tablet, mobile) passed. Physical phones not tested.
+## 2026-12-14 - IPA-010 completed
+The user approved IPA-010 as a whole and asked to mark it completed. Review evidence recorded at 8d37068 (pushed); no IPA screenshot set was shown to the user in this session.
