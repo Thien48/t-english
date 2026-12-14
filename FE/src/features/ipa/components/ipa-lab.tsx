@@ -7,13 +7,14 @@ import { guestCopy } from "@/i18n/guest";
 import { useIpaText } from "@/i18n/use-ipa-text";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AudioLines, BookOpen, Brain, Check, Mic2, Pause, Play, Volume2 } from "lucide-react";
+import { AudioLines, BookOpen, Brain, Check, CircleHelp, Mic2, Pause, Play, Volume2 } from "lucide-react";
 import { prosodyCopy } from "@/i18n/prosody";
 import { ProsodyDrills } from "./prosody-drills";
 import { ipaContrastBySoundKey, ipaLessonGroups, type IpaGroupSlug, type IpaLessonGroup, type IpaLesson } from "../lab-catalog";
 import type { IpaQuizScope } from "../quiz";
 import { IpaQuiz } from "./ipa-quiz";
 import { IpaVideoModal } from "./ipa-video-modal";
+import { IpaIntroModal } from "./ipa-intro-modal";
 import { IpaGuideModal, TongueDiagram } from "./ipa-guide-modal";
 import { ipaArticulation } from "../articulation";
 import Link from "next/link";
@@ -39,8 +40,9 @@ export function IpaLab() {
       window.speechSynthesis.cancel();
     }
   }, []);
-  const [guideLesson, setGuideLesson] = useState<IpaLesson>();
+  const [guide, setGuide] = useState<{ lesson: IpaLesson; guided: boolean }>();
   const [videoLesson, setVideoLesson] = useState<IpaLesson>();
+  const [introOpen, setIntroOpen] = useState(false);
   const [quizScope, setQuizScope] = useState<IpaQuizScope>();
   // IPA-009: stress and linking drills open in place of the sound list and return focus to their button.
   const [prosodyOpen, setProsodyOpen] = useState(false);
@@ -144,7 +146,8 @@ export function IpaLab() {
   return <section className={`ipa-course ${styles.lab}`} lang={locale} aria-labelledby="ipa-course-title" data-completion-saving={savingKey !== null}>
     <header className="ipa-course-header">
       <div><p className="eyebrow">{text("PHÁT ÂM TIẾNG ANH")}</p><h1 id="ipa-course-title">{vi ? "Luyện phát âm IPA" : "IPA Pronunciation Lab"}</h1><p>{text("Học và luyện tập 44 âm tiếng Anh theo từng nhóm.")}</p></div>
-      <div className="ipa-header-actions"><button className="ipa-primary-action" type="button" onClick={() => startQuiz("all")}><Brain size={18} />{text("Làm bài quiz")}</button>
+      <div className="ipa-header-actions"><button className="ipa-secondary-action" type="button" aria-haspopup="dialog" onClick={() => { stopAudio(); setIntroOpen(true); }}><CircleHelp size={18} aria-hidden="true" />{text("IPA là gì? Cách học")}</button>
+        <button className="ipa-primary-action" type="button" onClick={() => startQuiz("all")}><Brain size={18} />{text("Làm bài quiz")}</button>
         <button ref={prosodyButton} className="ipa-secondary-action" type="button" onClick={() => setProsodyOpen(true)}><AudioLines size={18} aria-hidden="true" />{prosodyCopy[locale].open}</button></div>
     </header>
     <div className="ipa-completion-status">
@@ -199,7 +202,7 @@ export function IpaLab() {
           })}</div>
           <div className="ipa-card-actions">
             <button type="button" onClick={() => { stopAudio(); setVideoLesson(sound); }} aria-label={text("Xem video cho âm {sound}", { sound: sound.symbol })}><Play size={18} aria-hidden="true" />{text("Video")}</button>
-            <button type="button" onClick={() => { stopAudio(); setGuideLesson(sound); }} aria-label={text("Guide cho âm {sound}", { sound: sound.symbol })} aria-haspopup="dialog"><BookOpen size={18} aria-hidden="true" />{text("Guide")}</button>
+            <button type="button" onClick={() => { stopAudio(); setGuide({ lesson: sound, guided: false }); }} aria-label={text("Guide cho âm {sound}", { sound: sound.symbol })} aria-haspopup="dialog"><BookOpen size={18} aria-hidden="true" />{text("Guide")}</button>
             <button type="button" onClick={() => { stopAudio(); setPracticeLesson(sound); }} aria-haspopup="dialog"><Mic2 size={15} aria-hidden="true" />{text("Luyện tập")}</button>
             <button type="button" onClick={() => startQuiz(soundQuizScope(sound))} aria-label={text("Quiz âm {sound}", { sound: sound.symbol })}><Brain size={15} aria-hidden="true" /> {text("Quiz")}</button>
           </div>
@@ -208,7 +211,12 @@ export function IpaLab() {
     </div>
     {!guest && <p className="ipa-progress-note">{t.ipaCompletionNote}</p>}
     {practiceLesson && <IpaPracticeModal key={practiceLesson.key} lesson={practiceLesson} onClose={() => setPracticeLesson(undefined)} />}
-    {guideLesson && <IpaGuideModal key={guideLesson.symbol} lesson={guideLesson} onClose={() => setGuideLesson(undefined)} />}
+    {guide && <IpaGuideModal key={guide.lesson.key} lesson={guide.lesson} onClose={() => setGuide(undefined)}
+      onExercise={guide.guided ? () => { startQuiz(soundQuizScope(guide.lesson)); setGuide(undefined); } : undefined} />}
+    {introOpen && <IpaIntroModal onClose={() => setIntroOpen(false)} onStart={() => {
+      const first = ipaLessonGroups[0];
+      setIntroOpen(false); selectGroup(first.slug); setGuide({ lesson: first.lessons[0], guided: true });
+    }} />}
     {videoLesson && <IpaVideoModal lesson={videoLesson} onClose={() => setVideoLesson(undefined)} />}
   </section>;
 }

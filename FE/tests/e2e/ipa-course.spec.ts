@@ -233,3 +233,38 @@ test("guide popup has sound-specific diagrams, keyboard close and no recording",
   await diphthong.getByRole("button", { name: "Đóng guide" }).click();
   await expect(page.locator(".ipa-recorder")).toHaveCount(0);
 });
+
+test("first vowel guide walks from IPA to video, speaking and exercises", async ({ page, context }, testInfo) => {
+  await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
+  await page.route("https://www.youtube-nocookie.com/embed/**", route => route.fulfill({
+    contentType: "text/html",
+    body: '<meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}button{width:100vw;height:100vh}</style><button>Play video</button>',
+  }));
+  await page.goto("/home/ipa");
+  await page.getByRole("button", { name: "IPA là gì? Cách học" }).click();
+  await expect(page.getByRole("dialog").getByRole("heading", { name: "Cách học trong trang này" })).toBeVisible();
+  await page.getByRole("button", { name: "Bắt đầu với âm /iː/" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "IPA là gì?" })).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("intro.png") });
+  const next = dialog.getByRole("button", { name: "Tiếp theo" });
+  await next.click();
+  await expect(dialog.locator("iframe")).toHaveAttribute("src", /embed\/RZmGzSb-6OM/);
+  const frame = dialog.locator(".ipa-video-frame");
+  const player = frame.frameLocator("iframe").getByRole("button", { name: "Play video" });
+  await expect(player).toBeVisible();
+  const videoBox = (await frame.boundingBox())!;
+  const playerBox = (await player.boundingBox())!;
+  expect(videoBox.height).toBeGreaterThanOrEqual(200);
+  expect(Math.abs(playerBox.width - videoBox.width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(playerBox.height - videoBox.height)).toBeLessThanOrEqual(1);
+  await next.click();
+  await expect(dialog.getByRole("heading", { name: "Đọc và phát âm theo" })).toBeFocused();
+  await dialog.getByRole("button", { name: "Quay lại" }).click();
+  await expect(dialog.locator("iframe")).toBeVisible();
+  await next.click();
+  await dialog.getByRole("button", { name: "Làm bài tập /iː/" }).click();
+  await expect(page.getByText(/Tập trung vào âm/)).toContainText("/iː/");
+  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
+  await expect(page.locator(".ipa-quiz-setup")).toHaveCount(0);
+});

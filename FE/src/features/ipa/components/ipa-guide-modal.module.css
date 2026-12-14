@@ -21,3 +21,10 @@
 .source{display:inline-block;color:var(--accent);font-size: calc((12px) + var(--font-size-offset, 0px));line-height:1.7;padding:5px 0;text-decoration:underline}
 .dialog :is(button,a):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(max-width:600px){.dialog{padding:18px;max-height:calc(100dvh - 20px)}.diagrams,.facts{grid-template-columns:minmax(0,1fr)}.diagrams svg{max-height:220px}.phases{gap:6px}.phases button{padding:8px}}
+
+.startPractice { min-height: 44px; margin-top: 12px; padding: 8px 16px; border: 0; border-radius: 10px; background: var(--text); color: var(--surface); font: inherit; cursor: pointer; }
+
+.stepTitle { margin: 16px 0 10px; font-weight: 700; }
+.stepActions { display: flex; justify-content: flex-end; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.stepActions button { min-height: 44px; padding: 8px 16px; }
+.stepActions .startPractice { margin-top: 0; }

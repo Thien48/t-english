@@ -15374,6 +15374,71 @@
           "summary": "N4 pass 5 approved; all ten passes (N5 1-25, N4 26-50) are approved. No item-level issues reported."
         }
       ]
+    },
+    {
+      "id": "IPA-010",
+      "name": "First vowel lesson guide",
+      "description": "Explain what IPA is and how to study from the page header, then lead into the first-vowel guide: IPA, the existing /iː/ video, guided articulation and sound-specific exercises.",
+      "priority": "P2",
+      "status": "in_progress",
+      "dependencies": [
+        "IPA-006",
+        "IPA-007"
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [],
+      "acceptance_criteria": [
+        {
+          "id": "IPA-010-AC1",
+          "description": "An \"IPA là gì? Cách học\" header button opens an introduction (what IPA is, how to read a transcription, how to study on the page) in EN/VI/ES/JA. Its start action opens the /iː/ guided lesson: IPA, existing video and articulation instructions, then the scoped quiz. Original sound-card actions (Video, Guide, Practice, Quiz) remain; the per-card /iː/ lesson button is removed."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "IPA-010-V1",
+          "description": "Targeted unit, typecheck, lint and browser checks.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "IPA-010-AC1"
+          ]
+        },
+        {
+          "id": "IPA-010-V2",
+          "description": "Review the guide and practice layout.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "IPA-010-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "IPA-010-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T12:35:47.183Z",
+          "revision": "58d6b763f5664ffb738ca5b1bad3cee9e84565c9",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0204656a692cba674af7e2361624dbf5241d40f04f10a6650dd234280ba5dc45",
+          "cwd": "FE",
+          "scope": "First-vowel guide, shared video player, exercise routing and regression tests; SHA-256 of git diff HEAD -- FE.",
+          "command": "vitest run tests/unit/ipa-lab.test.tsx; playwright test ipa-course.spec.ts ipa-localization.spec.ts --grep 'first vowel|compact IPA actions'",
+          "summary": "13 unit and 9 Chromium checks passed for the dedicated guided lesson and original actions on mobile, tablet and desktop. Browser run built the frontend. Full suite and physical phones not tested in this revision."
+        },
+        {
+          "requirement_id": "IPA-010-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T14:42:12.740Z",
+          "revision": "7dcc40ffbb2851167728ec93da34f5628d470b36",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2577c58ede6e53dc762099b0201afc6352111417040c052dabbf887e40f4e3d5",
+          "cwd": "FE",
+          "scope": "Header IPA introduction, guided /iː/ lesson, shared video player and regression tests; SHA-256 of git diff HEAD -- FE (new ipa-intro-modal files are untracked and not in the diff).",
+          "command": "eslint src/features/ipa src/i18n/ipa.ts tests; tsc --noEmit; vitest run tests/unit/ipa*.test.ts*; playwright test ipa-course.spec.ts ipa-localization.spec.ts",
+          "summary": "Lint and typecheck passed; 45 unit tests (7 files) passed; 30 ipa-course and 6 ipa-localization browser tests passed on desktop, tablet and mobile (build included). Full unit suite (976) passed earlier on the same IPA code. Physical phones not tested."
+        }
+      ]
     }
   ]
 }

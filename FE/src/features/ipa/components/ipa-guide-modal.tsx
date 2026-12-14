@@ -7,14 +7,21 @@ import { useLocale } from "@/i18n/locale-provider";
 import { X } from "lucide-react";
 import { airflowDescriptions, ipaArticulation, lipDescriptions, tongueShapes, type MouthPosition } from "../articulation";
 import type { IpaLesson } from "../lab-catalog";
+import { IpaVideoPlayer } from "./ipa-video-modal";
 import styles from "./ipa-guide-modal.module.css";
 
-export function IpaGuideModal({ lesson, onClose }: { lesson: IpaLesson; onClose: () => void }) {
+export function IpaGuideModal({ lesson, onClose, onExercise }: { lesson: IpaLesson; onExercise?: () => void; onClose: () => void }) {
   const text = useIpaText();
   const { locale } = useLocale();
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const [phase, setPhase] = useState<"start" | "end">("start");
+  const guided = lesson.key === "i-long" && Boolean(onExercise);
+  const [step, setStep] = useState(1);
+  const stepTitle = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (guided) stepTitle.current?.focus();
+  }, [guided, step]);
   const id = useId();
   const profile = ipaArticulation[lesson.symbol];
   const position = phase === "end" && profile.end ? profile.end : profile.start;
@@ -37,19 +44,35 @@ export function IpaGuideModal({ lesson, onClose }: { lesson: IpaLesson; onClose:
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
   }} onCancel={event => { event.preventDefault(); onClose(); }}>
-    <header className={styles.header}><div><p className="eyebrow">PRONUNCIATION GUIDE</p><h2 id={`${id}-title`}>{text("Hướng dẫn âm {sound}", { sound: lesson.symbol })}</h2><p lang="en">{lesson.examples.join(" · ")}</p></div><button ref={closeButton} type="button" onClick={onClose} aria-label={text("Đóng guide")}><X aria-hidden="true" /></button></header>
-    <p className={styles.instruction}>{text(lesson.guide)}</p>
-    {profile.end && <div className={styles.phases} role="group" aria-label={text("Vị trí nguyên âm đôi")}>
-      <button type="button" aria-pressed={phase === "start"} onClick={() => setPhase("start")}>{text("Bắt đầu")} {profile.start.label}</button><span aria-hidden="true">→</span><button type="button" aria-pressed={phase === "end"} onClick={() => setPhase("end")}>{text("Lướt tới")} {profile.end.label}</button>
-    </div>}
-    <div className={styles.diagrams}>
-      <figure><figcaption>{text("Vị trí lưỡi · nhìn từ bên")}</figcaption><TongueDiagram position={position} nasal={profile.airflow === "nasal"} id={id} /><p>{text(tongueShapes[position.tongue].description)}</p></figure>
-      <figure><figcaption>{text("Khẩu hình · nhìn từ trước")}</figcaption><LipDiagram position={position} /><p>{text(lipDescriptions[position.lips])}</p></figure>
-    </div>
-    <div className={styles.facts}><p><strong>{text("Luồng hơi")}</strong>{text(airflowDescriptions[profile.airflow])}</p><p><strong>{text("Dây thanh")}</strong>{profile.voiced ? text("Có rung. Đặt nhẹ tay lên cổ để cảm nhận khi phát âm.") : text("Không chủ động làm rung dây thanh khi phát âm này.")}</p></div>
-    <p className={styles.practice}>{text("Đọc chậm ba lần:")} <span lang="en">{lesson.examples.join(" · ")}</span>{text(". Sau đó dùng “Luyện tập” để ghi âm và nghe lại.")}</p>
-    <p className={styles.note}>{text("Sơ đồ giản lược để định hướng, không phải ảnh giải phẫu chính xác. Khẩu hình thay đổi theo giọng và âm đứng cạnh; các âm đôi theo bảng Anh-Anh truyền thống. Với /h/, miệng chuẩn bị theo nguyên âm tiếp theo.")}</p>
-    <a className={styles.source} href="https://www.seeingspeech.ac.uk/ipa-charts/" target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{text("Xem chuyển động thực tế tại Seeing Speech ↗")}</a>
+    <header className={styles.header}><div><p className="eyebrow">{guided ? text("Bước {step} / 4", { step }) : "PRONUNCIATION GUIDE"}</p><h2 id={`${id}-title`}>{text("Hướng dẫn âm {sound}", { sound: lesson.symbol })}</h2><p lang="en">{lesson.examples.join(" · ")}</p></div><button ref={closeButton} type="button" onClick={onClose} aria-label={text("Đóng guide")}><X aria-hidden="true" /></button></header>
+    {guided && <h3 className={styles.stepTitle} tabIndex={-1} ref={stepTitle}>{text(["IPA là gì?", "Xem video âm /iː/", "Đọc và phát âm theo"][step - 1])}</h3>}
+    {guided && step === 1 && <section className={styles.practice}>
+      <p>{text("IPA là Bảng ký hiệu ngữ âm quốc tế. Trong see /siː/, hai chữ e biểu thị một âm /iː/. Dấu ː chỉ nguyên âm dài trong cách phiên âm Anh–Anh.")}</p>
+    </section>}
+    {guided && step === 2 && <>
+      <p className={styles.instruction}>{text("Nhấn phát. Quan sát môi của người nói và lắng nghe âm /iː/. Xem xong, nhấn Tiếp theo để phát âm thử.")}</p>
+      <IpaVideoPlayer lesson={lesson} />
+    </>}
+    {(!guided || step === 3) && <>
+      <p className={styles.instruction}>{text(lesson.guide)}</p>
+      {profile.end && <div className={styles.phases} role="group" aria-label={text("Vị trí nguyên âm đôi")}>
+        <button type="button" aria-pressed={phase === "start"} onClick={() => setPhase("start")}>{text("Bắt đầu")} {profile.start.label}</button><span aria-hidden="true">→</span><button type="button" aria-pressed={phase === "end"} onClick={() => setPhase("end")}>{text("Lướt tới")} {profile.end.label}</button>
+      </div>}
+      <div className={styles.diagrams}>
+        <figure><figcaption>{text("Vị trí lưỡi · nhìn từ bên")}</figcaption><TongueDiagram position={position} nasal={profile.airflow === "nasal"} id={id} /><p>{text(tongueShapes[position.tongue].description)}</p></figure>
+        <figure><figcaption>{text("Khẩu hình · nhìn từ trước")}</figcaption><LipDiagram position={position} /><p>{text(lipDescriptions[position.lips])}</p></figure>
+      </div>
+      <div className={styles.facts}><p><strong>{text("Luồng hơi")}</strong>{text(airflowDescriptions[profile.airflow])}</p><p><strong>{text("Dây thanh")}</strong>{profile.voiced ? text("Có rung. Đặt nhẹ tay lên cổ để cảm nhận khi phát âm.") : text("Không chủ động làm rung dây thanh khi phát âm này.")}</p></div>
+      <p className={styles.practice}>{text("Đọc chậm ba lần:")} <span lang="en">{lesson.examples.join(" · ")}</span>{!guided && text(". Sau đó dùng “Luyện tập” để ghi âm và nghe lại.")}</p>
+      <p className={styles.note}>{text("Sơ đồ giản lược để định hướng, không phải ảnh giải phẫu chính xác. Khẩu hình thay đổi theo giọng và âm đứng cạnh; các âm đôi theo bảng Anh-Anh truyền thống. Với /h/, miệng chuẩn bị theo nguyên âm tiếp theo.")}</p>
+      <a className={styles.source} href="https://www.seeingspeech.ac.uk/ipa-charts/" target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{text("Xem chuyển động thực tế tại Seeing Speech ↗")}</a>
+    </>}
+    {guided && <nav className={styles.stepActions} aria-label={text("Các bước học")}>
+      {step > 1 && <button type="button" onClick={() => setStep(step - 1)}>{text("Quay lại")}</button>}
+      {step < 3
+        ? <button className={styles.startPractice} type="button" onClick={() => setStep(step + 1)}>{text("Tiếp theo")}</button>
+        : <button className={styles.startPractice} type="button" onClick={onExercise}>{text("Làm bài tập /iː/")}</button>}
+    </nav>}
   </dialog>;
 }
 

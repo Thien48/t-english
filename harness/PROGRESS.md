@@ -462,3 +462,21 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 - JPN-016 N4 pass 4 (41-45) built; unit 961/961, lint, reading e2e 12 passed. Waiting on V2.
 - JPN-016 N4 pass 4 approved (V2).
 - JPN-016 N4 pass 5 (46-50) built and approved (V2); feature completed. Unit 961/961, lint, typecheck, build, full e2e 1375 passed.
+
+## 2026-12-14 - IPA-010
+
+IPA-010 on main at 58d6b76 (uncommitted): first-vowel IPA primer, direct practice, self-review and next sound. Targeted checks passed: 13 unit tests, 33 browser journeys, lint and typecheck. Light-mode captures in docs/reviews/evidence/ipa-010. Global harness check reports missing historical evidence. Pending owner review and checkpoint permission for wip/IPA-010.
+
+## 2026-12-14 - IPA-010 guided sequence
+
+IPA-010 revised on main at 58d6b76 (uncommitted). Guide now progresses from IPA to the existing video, read-aloud instructions and scoped exercises. 13 unit and 42 browser tests passed, including stepping backward and starting the scoped exercise across three viewport sizes. Embedded video URL verified with a stub, external playback untested. Lint and typecheck passed. Mobile intro reviewed in docs/reviews/evidence/ipa-010/mobile-intro.png. Awaiting owner review and checkpoint permission on wip/IPA-010. Historical evidence files still missing from global verification.
+
+## 2026-12-14 - IPA-010 mobile video
+
+Mobile video fix: shared iframe now owns its responsive dimensions in normal layout. Both video entry points passed six focused browser tests; the live embed filled its frame at 390 and 430 CSS pixels in Chromium mobile emulation.
+
+## 2026-12-14 - IPA-010 dedicated entry
+
+IPA-010 now uses a dedicated guided lesson button for /i?/. Original articulation Guide, Video, Practice and Quiz actions are available. 13 unit and 9 Chromium checks passed for the dedicated guided lesson and original actions on mobile, tablet and desktop. Browser run built the frontend. Full suite and physical phones not tested in this revision.
+## 2026-12-14 - IPA-010 header introduction
+The per-card /iː/ guided-lesson button was replaced by an "IPA là gì? Cách học" header button. It opens an introduction to IPA and how to study on the page, and its start action opens the existing /iː/ guided lesson. Lint, typecheck, 45 IPA unit tests and 36 IPA browser tests (desktop, tablet, mobile) passed. Physical phones not tested.

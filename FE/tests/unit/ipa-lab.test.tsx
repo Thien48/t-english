@@ -50,6 +50,30 @@ describe("authenticated IPA course", () => {
     vi.unstubAllGlobals();
   }, 15_000); // Heavy UI flow (about 2 s alone); the default 5 s is too tight when the suite runs files in parallel.
 
+  it("opens guided practice from the introductory vowel lesson", async () => {
+    const user = userEvent.setup();
+    render(<LocaleProvider><IpaLab /></LocaleProvider>);
+    await user.click(screen.getByRole("button", { name: "Hướng dẫn âm /iː/" }));
+    expect(within(screen.getByRole("dialog")).getAllByRole("img")).toHaveLength(2);
+    expect(screen.queryByText(/IPA là Bảng ký hiệu/)).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Đóng guide" }));
+    expect(screen.queryByRole("button", { name: /Hướng dẫn học/ })).toBeNull();
+    await user.click(screen.getByRole("button", { name: "IPA là gì? Cách học" }));
+    expect(screen.getByRole("heading", { name: "Cách học trong trang này" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Bắt đầu với âm /iː/" }));
+    expect(screen.getByText(/IPA là Bảng ký hiệu/)).toBeVisible();
+    expect(screen.queryByTitle(/BBC Learning English/)).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Tiếp theo" }));
+    expect(screen.getByTitle(/BBC Learning English/)).toHaveAttribute("src", expect.stringContaining(ipaVideoBySymbol["/iː/"].id));
+    await user.click(screen.getByRole("button", { name: "Tiếp theo" }));
+    expect(screen.queryByTitle(/BBC Learning English/)).toBeNull();
+    expect(screen.getByRole("heading", { name: "Đọc và phát âm theo" })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Làm bài tập /iː/" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByText(/Tập trung vào âm/)).toHaveTextContent("/iː/");
+
+  });
+
   it("shows distinct start/end mouth positions for diphthongs", async () => {
     const user = userEvent.setup();
     render(<LocaleProvider><IpaLab /></LocaleProvider>);
