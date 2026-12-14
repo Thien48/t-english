@@ -1,0 +1,21 @@
+/* JPN-016 reading page. Shared controls (chips, options, feedback) come from japanese-minna.module.css. */
+.lessons { display: grid; gap: 8px; margin-bottom: 16px; }
+.passage { display: grid; gap: 12px; margin-bottom: 20px; }
+.passageHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.passageTitle { margin: 0; font-size: calc(1.25rem + var(--font-size-offset, 0px)); line-height: 1.8; }
+/* Ruby needs extra line height so furigana does not collide with the line above. */
+.text { margin: 0; white-space: pre-line; font-size: calc(1.125rem + var(--font-size-offset, 0px)); line-height: 2.2; }
+.text rt, .passageTitle rt, .questionTitle rt, .question rt { font-size: max(.55em, 10px); color: var(--muted); }
+.translation { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--radius-control); background: var(--detail); }
+.translation p { margin: 0; line-height: 1.6; white-space: pre-line; }
+.translation[hidden] { display: none; }
+.questions { display: grid; gap: 12px; }
+.question { display: grid; gap: 12px; }
+.questionTitle { margin: 0; font-size: calc(1.05rem + var(--font-size-offset, 0px)); font-weight: 600; line-height: 2; }
+.result { display: grid; gap: 12px; }
+.score { margin: 0; font-size: calc(1.25rem + var(--font-size-offset, 0px)); font-weight: 700; }
+/* AppCard carries the surface only; the reading cards add their own inner spacing. */
+.passage, .question, .result { padding: 16px; }
+@media (min-width: 768px) { .passage, .question, .result { padding: 20px 24px; } }
+/* The level switch sits in the lesson block, not as a sticky tab bar. */
+.levels { position: static; width: fit-content; margin-bottom: 4px; }

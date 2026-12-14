@@ -1,0 +1,1031 @@
+{
+  "review_status": "ai-generated",
+  "note": "Original N5 passages written for T-English (JPN-016) within the vocabulary, grammar and kanji taught up to each Minna lesson. {漢字|よみ} marks furigana. Vietnamese translations and explanations are AI-written and reviewed by the project owner per pass.",
+  "passages": [
+    {
+      "lesson": 1,
+      "title": "はじめまして",
+      "text": "はじめまして。わたしはマリア・サントスです。ブラジル{人|じん}です。わたしは{学生|がくせい}じゃありません。かいしゃいんです。こちらはミラーさんです。ミラーさんはアメリカ{人|じん}です。ミラーさんもかいしゃいんです。どうぞよろしくおねがいします。",
+      "translation": "Rất vui được gặp các bạn. Tôi là Maria Santos. Tôi là người Brazil. Tôi không phải là sinh viên. Tôi là nhân viên công ty. Đây là anh Miller. Anh Miller là người Mỹ. Anh Miller cũng là nhân viên công ty. Rất mong được giúp đỡ.",
+      "questions": [
+        {
+          "question": "サントスさんはどこの{人|ひと}ですか。",
+          "options": [
+            "ブラジル{人|じん}です",
+            "アメリカ{人|じん}です",
+            "ちゅうごく{人|じん}です",
+            "にほん{人|じん}です"
+          ],
+          "answer": 0,
+          "explanation": "Câu ブラジル人です cho biết chị Santos là người Brazil; 〜人 (じん) gắn sau tên nước để chỉ quốc tịch."
+        },
+        {
+          "question": "サントスさんは{学生|がくせい}ですか。",
+          "options": [
+            "いいえ、かいしゃいんです",
+            "はい、{学生|がくせい}です",
+            "はい、{先生|せんせい}です",
+            "いいえ、{先生|せんせい}です"
+          ],
+          "answer": 0,
+          "explanation": "〜じゃありません là phủ định của です: chị không phải sinh viên mà là nhân viên công ty."
+        },
+        {
+          "question": "ミラーさんについて、ただしいのはどれですか。",
+          "options": [
+            "アメリカ{人|じん}のかいしゃいんです",
+            "ブラジル{人|じん}の{学生|がくせい}です",
+            "アメリカ{人|じん}の{先生|せんせい}です",
+            "ブラジル{人|じん}のかいしゃいんです"
+          ],
+          "answer": 0,
+          "explanation": "Trợ từ も nghĩa là «cũng»: anh Miller là người Mỹ và cũng là nhân viên công ty giống chị Santos."
+        }
+      ]
+    },
+    {
+      "lesson": 2,
+      "title": "だれのですか",
+      "text": "これはわたしの{本|ほん}です。にほん{語|ご}の{本|ほん}です。それはミラーさんのかばんです。あのかさはだれのですか。あれはサントスさんのかさです。このとけいはわたしのじゃありません。{先生|せんせい}のです。",
+      "translation": "Đây là quyển sách của tôi. Đó là sách tiếng Nhật. Đó là cái cặp của anh Miller. Cái ô kia là của ai? Kia là ô của chị Santos. Cái đồng hồ này không phải của tôi. Nó là của thầy giáo.",
+      "questions": [
+        {
+          "question": "わたしの{本|ほん}は{何|なん}の{本|ほん}ですか。",
+          "options": [
+            "にほん{語|ご}の{本|ほん}です",
+            "えいごの{本|ほん}です",
+            "コンピューターの{本|ほん}です",
+            "くるまの{本|ほん}です"
+          ],
+          "answer": 0,
+          "explanation": "何の本 hỏi «sách về gì»; bài nói đó là sách tiếng Nhật (にほん語の本)."
+        },
+        {
+          "question": "あのかさはだれのですか。",
+          "options": [
+            "サントスさんのです",
+            "ミラーさんのです",
+            "わたしのです",
+            "{先生|せんせい}のです"
+          ],
+          "answer": 0,
+          "explanation": "Câu あれはサントスさんのかさです trả lời trực tiếp: cái ô kia là của chị Santos."
+        },
+        {
+          "question": "このとけいはだれのですか。",
+          "options": [
+            "{先生|せんせい}のです",
+            "わたしのです",
+            "ミラーさんのです",
+            "サントスさんのです"
+          ],
+          "answer": 0,
+          "explanation": "Đồng hồ không phải của «tôi» (わたしのじゃありません) mà là của thầy giáo (先生のです)."
+        }
+      ]
+    },
+    {
+      "lesson": 3,
+      "title": "デパートで",
+      "text": "ここはデパートです。くつうりばは{一|いっ}かいです。ネクタイうりばは{三|さん}がいです。このネクタイはイタリアのです。{三千|さんぜん}{円|えん}です。あのネクタイはにほんのです。{五千|ごせん}{円|えん}です。トイレはあそこです。",
+      "translation": "Đây là cửa hàng bách hóa. Quầy giày ở tầng 1. Quầy cà vạt ở tầng 3. Cái cà vạt này là hàng Ý. Giá 3.000 yên. Cái cà vạt kia là hàng Nhật. Giá 5.000 yên. Nhà vệ sinh ở đằng kia.",
+      "questions": [
+        {
+          "question": "くつうりばは{何|なん}がいですか。",
+          "options": [
+            "{一|いっ}かいです",
+            "{三|さん}がいです",
+            "{二|に}かいです",
+            "{五|ご}かいです"
+          ],
+          "answer": 0,
+          "explanation": "Bài nói くつうりばは一かいです: quầy giày ở tầng 1."
+        },
+        {
+          "question": "イタリアのネクタイはいくらですか。",
+          "options": [
+            "{三千|さんぜん}{円|えん}です",
+            "{五千|ごせん}{円|えん}です",
+            "{三百|さんびゃく}{円|えん}です",
+            "{五百|ごひゃく}{円|えん}です"
+          ],
+          "answer": 0,
+          "explanation": "いくら hỏi giá: cà vạt Ý (このネクタイ) giá 3.000 yên, còn cà vạt Nhật giá 5.000 yên."
+        },
+        {
+          "question": "トイレはどこですか。",
+          "options": [
+            "あそこです",
+            "ここです",
+            "{一|いっ}かいです",
+            "{三|さん}がいです"
+          ],
+          "answer": 0,
+          "explanation": "あそこ chỉ nơi ở xa cả người nói lẫn người nghe: nhà vệ sinh ở đằng kia."
+        }
+      ]
+    },
+    {
+      "lesson": 4,
+      "title": "わたしのいちにち",
+      "text": "わたしのかいしゃは{午前|ごぜん}{九時|くじ}から{午後|ごご}{五時|ごじ}までです。{休|やす}みはどようびとにちようびです。わたしはまいあさ{六時|ろくじ}におきます。きのうは{十一時|じゅういちじ}までべんきょうしました。それで、けさは{七時半|しちじはん}におきました。",
+      "translation": "Công ty tôi làm việc từ 9 giờ sáng đến 5 giờ chiều. Ngày nghỉ là thứ Bảy và Chủ nhật. Sáng nào tôi cũng dậy lúc 6 giờ. Hôm qua tôi học đến 11 giờ. Vì vậy sáng nay tôi dậy lúc 7 giờ rưỡi.",
+      "questions": [
+        {
+          "question": "かいしゃは{何時|なんじ}から{何時|なんじ}までですか。",
+          "options": [
+            "{午前|ごぜん}{九時|くじ}から{午後|ごご}{五時|ごじ}までです",
+            "{午前|ごぜん}{六時|ろくじ}から{午後|ごご}{五時|ごじ}までです",
+            "{午前|ごぜん}{九時|くじ}から{午後|ごご}{十一時|じゅういちじ}までです",
+            "{午前|ごぜん}{七時半|しちじはん}から{午後|ごご}{五時|ごじ}までです"
+          ],
+          "answer": 0,
+          "explanation": "〜から〜まで chỉ khoảng thời gian «từ… đến…»: công ty làm từ 9 giờ sáng đến 5 giờ chiều."
+        },
+        {
+          "question": "{休|やす}みは{何|なん}ようびですか。",
+          "options": [
+            "どようびとにちようびです",
+            "にちようびだけです",
+            "げつようびとどようびです",
+            "まいにちです"
+          ],
+          "answer": 0,
+          "explanation": "Trợ từ と nối hai danh từ: ngày nghỉ là cả thứ Bảy và Chủ nhật."
+        },
+        {
+          "question": "けさ{何時|なんじ}におきましたか。",
+          "options": [
+            "{七時半|しちじはん}です",
+            "{六時|ろくじ}です",
+            "{九時|くじ}です",
+            "{十一時|じゅういちじ}です"
+          ],
+          "answer": 0,
+          "explanation": "Thường ngày dậy lúc 6 giờ, nhưng vì tối qua học khuya nên sáng nay (けさ) dậy lúc 7 giờ rưỡi."
+        }
+      ]
+    },
+    {
+      "lesson": 5,
+      "title": "きょうとへ{行|い}きます",
+      "text": "わたしは{来週|らいしゅう}のげつようびに{友|とも}だちときょうとへ{行|い}きます。しんかんせんで{行|い}きます。{帰|かえ}りはバスです。{先週|せんしゅう}は{一人|ひとり}でおおさかへ{行|い}きました。{電車|でんしゃ}で{行|い}きました。",
+      "translation": "Thứ Hai tuần sau tôi sẽ đi Kyoto cùng bạn. Chúng tôi đi bằng tàu Shinkansen. Lúc về thì đi xe buýt. Tuần trước tôi đã đi Osaka một mình. Tôi đã đi bằng tàu điện.",
+      "questions": [
+        {
+          "question": "{来週|らいしゅう}だれときょうとへ{行|い}きますか。",
+          "options": [
+            "{友|とも}だちと{行|い}きます",
+            "{一人|ひとり}で{行|い}きます",
+            "{先生|せんせい}と{行|い}きます",
+            "かぞくと{行|い}きます"
+          ],
+          "answer": 0,
+          "explanation": "Trợ từ と sau người chỉ người cùng làm: tuần sau đi Kyoto cùng bạn (友だちと)."
+        },
+        {
+          "question": "きょうとへ{何|なに}で{行|い}きますか。",
+          "options": [
+            "しんかんせんで{行|い}きます",
+            "バスで{行|い}きます",
+            "{電車|でんしゃ}で{行|い}きます",
+            "{車|くるま}で{行|い}きます"
+          ],
+          "answer": 0,
+          "explanation": "Trợ từ で sau phương tiện chỉ cách đi: lượt đi Kyoto bằng Shinkansen, lượt về mới đi xe buýt."
+        },
+        {
+          "question": "{先週|せんしゅう}おおさかへだれと{行|い}きましたか。",
+          "options": [
+            "{一人|ひとり}で{行|い}きました",
+            "{友|とも}だちと{行|い}きました",
+            "{先生|せんせい}と{行|い}きました",
+            "ミラーさんと{行|い}きました"
+          ],
+          "answer": 0,
+          "explanation": "一人で nghĩa là «một mình»: tuần trước «tôi» đi Osaka một mình."
+        }
+      ]
+    },
+    {
+      "lesson": 6,
+      "title": "にちようび",
+      "text": "きのうはにちようびでした。あさ、うちでパンを{食|た}べました。それから、{友|とも}だちとデパートへ{行|い}きました。デパートでくつを{買|か}いました。{午後|ごご}、こうえんでしゃしんをとりました。よる、うちで{本|ほん}を{読|よ}みました。{来週|らいしゅう}のにちようびは、{友|とも}だちといっしょにえいがを{見|み}ます。",
+      "translation": "Hôm qua là Chủ nhật. Buổi sáng tôi ăn bánh mì ở nhà. Sau đó tôi đi cửa hàng bách hóa với bạn. Ở cửa hàng bách hóa tôi đã mua giày. Buổi chiều tôi chụp ảnh ở công viên. Buổi tối tôi đọc sách ở nhà. Chủ nhật tuần sau tôi sẽ cùng bạn đi xem phim.",
+      "questions": [
+        {
+          "question": "デパートで{何|なに}を{買|か}いましたか。",
+          "options": [
+            "くつ",
+            "パン",
+            "{本|ほん}",
+            "しゃしん"
+          ],
+          "answer": 0,
+          "explanation": "Trợ từ で sau địa điểm chỉ nơi diễn ra hành động: ở cửa hàng bách hóa, «tôi» đã mua giày."
+        },
+        {
+          "question": "どこでしゃしんをとりましたか。",
+          "options": [
+            "こうえん",
+            "デパート",
+            "うち",
+            "{駅|えき}"
+          ],
+          "answer": 0,
+          "explanation": "Câu こうえんでしゃしんをとりました cho biết «tôi» chụp ảnh ở công viên vào buổi chiều."
+        },
+        {
+          "question": "{来週|らいしゅう}のにちようびに{何|なに}をしますか。",
+          "options": [
+            "{友|とも}だちとえいがを{見|み}ます",
+            "デパートへ{行|い}きます",
+            "うちで{本|ほん}を{読|よ}みます",
+            "こうえんでしゃしんをとります"
+          ],
+          "answer": 0,
+          "explanation": "Câu cuối nói về kế hoạch tuần sau: cùng bạn (いっしょに) đi xem phim."
+        }
+      ]
+    },
+    {
+      "lesson": 7,
+      "title": "{母|はは}のたんじょうび",
+      "text": "きのうは{母|はは}のたんじょうびでした。わたしは{母|はは}に{花|はな}をあげました。{母|はは}は{父|ちち}にとけいをもらいました。わたしは{日本語|にほんご}でカードを{書|か}きました。ケーキはもう{食|た}べました。とてもおいしかったです。",
+      "translation": "Hôm qua là sinh nhật mẹ tôi. Tôi tặng mẹ hoa. Mẹ được bố tặng một chiếc đồng hồ. Tôi viết thiệp bằng tiếng Nhật. Bánh kem thì chúng tôi đã ăn rồi. Rất ngon.",
+      "questions": [
+        {
+          "question": "わたしは{母|はは}に{何|なに}をあげましたか。",
+          "options": [
+            "{花|はな}",
+            "とけい",
+            "カード",
+            "ケーキ"
+          ],
+          "answer": 0,
+          "explanation": "Mẫu AにBをあげます nghĩa là «tặng B cho A»: «tôi» tặng mẹ hoa."
+        },
+        {
+          "question": "{父|ちち}は{母|はは}に{何|なに}をあげましたか。",
+          "options": [
+            "とけい",
+            "{花|はな}",
+            "カード",
+            "ケーキ"
+          ],
+          "answer": 0,
+          "explanation": "Câu 母は父にとけいをもらいました nghĩa là mẹ nhận đồng hồ từ bố, tức là bố tặng mẹ đồng hồ."
+        },
+        {
+          "question": "カードは{何|なん}で{書|か}きましたか。",
+          "options": [
+            "{日本語|にほんご}で{書|か}きました",
+            "えいごで{書|か}きました",
+            "ペンで{書|か}きました",
+            "パソコンで{書|か}きました"
+          ],
+          "answer": 0,
+          "explanation": "Trợ từ で ở đây chỉ phương tiện, ngôn ngữ: thiệp được viết bằng tiếng Nhật."
+        }
+      ]
+    },
+    {
+      "lesson": 8,
+      "title": "わたしのまち",
+      "text": "わたしのまちは{小|ちい}さいですが、しずかでいいところです。まちの{山|やま}はとてもきれいです。ふゆはとてもさむいです。なつはあまりあつくないです。レストランは{安|やす}いです。そして、おいしいです。まちのおてらは{古|ふる}いですが、ゆうめいです。",
+      "translation": "Thị trấn của tôi nhỏ nhưng yên tĩnh và là một nơi tốt. Núi ở thị trấn rất đẹp. Mùa đông rất lạnh. Mùa hè không nóng lắm. Nhà hàng thì rẻ. Hơn nữa lại ngon. Ngôi chùa của thị trấn tuy cũ nhưng nổi tiếng.",
+      "questions": [
+        {
+          "question": "わたしのまちはどんなまちですか。",
+          "options": [
+            "{小|ちい}さいですが、しずかなまちです",
+            "{大|おお}きくて、にぎやかなまちです",
+            "{小|ちい}さくて、にぎやかなまちです",
+            "{新|あたら}しいまちです"
+          ],
+          "answer": 0,
+          "explanation": "Câu đầu nói thị trấn nhỏ nhưng yên tĩnh (小さいですが、しずか); が nối hai ý trái ngược."
+        },
+        {
+          "question": "なつはどうですか。",
+          "options": [
+            "あまりあつくないです",
+            "とてもあついです",
+            "とてもさむいです",
+            "あまりさむくないです"
+          ],
+          "answer": 0,
+          "explanation": "あまり + phủ định nghĩa là «không… lắm»: mùa hè không nóng lắm."
+        },
+        {
+          "question": "まちのおてらについて、ただしいのはどれですか。",
+          "options": [
+            "{古|ふる}いですが、ゆうめいです",
+            "{新|あたら}しくて、ゆうめいです",
+            "{古|ふる}くて、ゆうめいじゃありません",
+            "{新|あたら}しいですが、ゆうめいじゃありません"
+          ],
+          "answer": 0,
+          "explanation": "Câu cuối nói ngôi chùa cũ nhưng nổi tiếng."
+        }
+      ]
+    },
+    {
+      "lesson": 9,
+      "title": "ミラーさんのすきなもの",
+      "text": "ミラーさんはスポーツが{大|だい}すきです。サッカーがとてもじょうずです。{日本語|にほんご}はすこしわかります。でも、かんじはあまりわかりません。こんばんはテレビでサッカーを{見|み}ますから、ミラーさんははやく{帰|かえ}ります。",
+      "translation": "Anh Miller rất thích thể thao. Anh ấy chơi bóng đá rất giỏi. Tiếng Nhật thì anh ấy hiểu một chút. Nhưng chữ Hán thì anh không hiểu lắm. Tối nay anh ấy xem bóng đá trên tivi, nên anh Miller sẽ về sớm.",
+      "questions": [
+        {
+          "question": "ミラーさんは{何|なに}が{大|だい}すきですか。",
+          "options": [
+            "スポーツ",
+            "かんじ",
+            "テレビ",
+            "{日本語|にほんご}"
+          ],
+          "answer": 0,
+          "explanation": "Mẫu 〜が好きです chỉ điều mình thích: anh Miller rất thích thể thao."
+        },
+        {
+          "question": "ミラーさんは{日本語|にほんご}がどのくらいわかりますか。",
+          "options": [
+            "すこしわかります",
+            "よくわかります",
+            "ぜんぜんわかりません",
+            "だいたいわかります"
+          ],
+          "answer": 0,
+          "explanation": "すこし nghĩa là «một chút»: anh hiểu tiếng Nhật một chút, còn chữ Hán thì không hiểu lắm."
+        },
+        {
+          "question": "ミラーさんはどうしてはやく{帰|かえ}りますか。",
+          "options": [
+            "テレビでサッカーを{見|み}ますから",
+            "かんじをべんきょうしますから",
+            "{友|とも}だちがきますから",
+            "しごとがありませんから"
+          ],
+          "answer": 0,
+          "explanation": "〜から nêu lý do: tối nay anh xem bóng đá trên tivi nên về sớm."
+        }
+      ]
+    },
+    {
+      "lesson": 10,
+      "title": "わたしのへや",
+      "text": "わたしのへやにつくえやベッドなどがあります。つくえの{上|うえ}にパソコンと{本|ほん}があります。ベッドの{下|した}にねこがいます。ねこのなまえはタマです。まどの{右|みぎ}にテレビがあります。へやの{外|そと}に{子|こ}どもがいます。",
+      "translation": "Trong phòng tôi có bàn, giường, v.v. Trên bàn có máy tính và sách. Dưới giường có con mèo. Tên con mèo là Tama. Bên phải cửa sổ có tivi. Bên ngoài phòng có trẻ con.",
+      "questions": [
+        {
+          "question": "つくえの{上|うえ}に{何|なに}がありますか。",
+          "options": [
+            "パソコンと{本|ほん}",
+            "テレビ",
+            "ねこ",
+            "ベッド"
+          ],
+          "answer": 0,
+          "explanation": "Mẫu 〜の上に〜があります chỉ vị trí đồ vật: trên bàn có máy tính và sách."
+        },
+        {
+          "question": "ねこはどこにいますか。",
+          "options": [
+            "ベッドの{下|した}",
+            "つくえの{上|うえ}",
+            "まどの{右|みぎ}",
+            "へやの{外|そと}"
+          ],
+          "answer": 0,
+          "explanation": "Với động vật và người dùng います: con mèo ở dưới giường."
+        },
+        {
+          "question": "へやの{外|そと}にだれがいますか。",
+          "options": [
+            "{子|こ}ども",
+            "ねこ",
+            "{友|とも}だち",
+            "{先生|せんせい}"
+          ],
+          "answer": 0,
+          "explanation": "Câu へやの外に子どもがいます cho biết bên ngoài phòng có trẻ con."
+        }
+      ]
+    },
+    {
+      "lesson": 11,
+      "title": "わたしのかぞく",
+      "text": "わたしは{一年|いちねん}に{二|に}かい、くにへ{帰|かえ}ります。とうきょうからくにまで、ひこうきで{三時間|さんじかん}ぐらいかかります。かぞくは{四人|よにん}です。{父|ちち}と{母|はは}とおとうとです。おとうとは{大学生|だいがくせい}です。きょうだいはおとうとだけです。",
+      "translation": "Mỗi năm tôi về nước hai lần. Từ Tokyo về nước đi máy bay mất khoảng 3 tiếng. Gia đình tôi có 4 người. Bố, mẹ và em trai. Em trai tôi là sinh viên đại học. Anh chị em thì tôi chỉ có em trai.",
+      "questions": [
+        {
+          "question": "わたしは{一年|いちねん}に{何|なん}かいくにへ{帰|かえ}りますか。",
+          "options": [
+            "{二|に}かいです",
+            "{一|いっ}かいです",
+            "{三|さん}かいです",
+            "{四|よん}かいです"
+          ],
+          "answer": 0,
+          "explanation": "〜に〜かい chỉ tần suất trong một khoảng thời gian: mỗi năm về nước hai lần."
+        },
+        {
+          "question": "とうきょうからくにまで、どのくらいかかりますか。",
+          "options": [
+            "{三時間|さんじかん}ぐらいです",
+            "{二時間|にじかん}ぐらいです",
+            "{四時間|よじかん}ぐらいです",
+            "{三十分|さんじゅっぷん}ぐらいです"
+          ],
+          "answer": 0,
+          "explanation": "かかります nói về thời gian cần thiết; ぐらい nghĩa là «khoảng»: đi máy bay mất khoảng 3 tiếng."
+        },
+        {
+          "question": "わたしのきょうだいについて、ただしいのはどれですか。",
+          "options": [
+            "おとうとが{一人|ひとり}だけいます",
+            "おとうとが{二人|ふたり}います",
+            "あにが{一人|ひとり}います",
+            "きょうだいはいません"
+          ],
+          "answer": 0,
+          "explanation": "だけ nghĩa là «chỉ»: anh chị em của «tôi» chỉ có một em trai."
+        }
+      ]
+    },
+    {
+      "lesson": 12,
+      "title": "ほっかいどうりょこう",
+      "text": "せんしゅう、{友|とも}だちとほっかいどうへ{行|い}きました。ほっかいどうはとうきょうよりさむかったです。{川|かわ}がとてもきれいでした。{人|ひと}はあまり{多|おお}くなかったです。たべものはぜんぶおいしかったですが、{魚|さかな}がいちばんおいしかったです。",
+      "translation": "Tuần trước tôi đi Hokkaido với bạn. Hokkaido lạnh hơn Tokyo. Sông rất đẹp. Người thì không đông lắm. Đồ ăn món nào cũng ngon, nhưng cá là ngon nhất.",
+      "questions": [
+        {
+          "question": "ほっかいどうはとうきょうよりどうでしたか。",
+          "options": [
+            "さむかったです",
+            "あつかったです",
+            "にぎやかでした",
+            "{人|ひと}が{多|おお}かったです"
+          ],
+          "answer": 0,
+          "explanation": "Mẫu AはBより〜 so sánh A với B: Hokkaido lạnh hơn Tokyo (thì quá khứ さむかった)."
+        },
+        {
+          "question": "{何|なに}がいちばんおいしかったですか。",
+          "options": [
+            "{魚|さかな}",
+            "にく",
+            "くだもの",
+            "ラーメン"
+          ],
+          "answer": 0,
+          "explanation": "いちばん nghĩa là «nhất»: trong các món, cá là ngon nhất."
+        },
+        {
+          "question": "ほっかいどうの{人|ひと}はどうでしたか。",
+          "options": [
+            "あまり{多|おお}くなかったです",
+            "とても{多|おお}かったです",
+            "とてもしんせつでした",
+            "{少|すく}なくなかったです"
+          ],
+          "answer": 0,
+          "explanation": "あまり + phủ định quá khứ (多くなかった): người không đông lắm."
+        }
+      ]
+    },
+    {
+      "lesson": 13,
+      "title": "ほしいもの",
+      "text": "わたしは{新|あたら}しいカメラがほしいです。こんどのにちようび、{友|とも}だちとデパートへカメラを{買|か}いに{行|い}きます。それから、レストランへひるごはんを{食|た}べに{行|い}きます。わたしはすしが{食|た}べたいです。{友|とも}だちは{何|なに}も{買|か}いたくないです。えいがを{見|み}たいです。",
+      "translation": "Tôi muốn có một chiếc máy ảnh mới. Chủ nhật tới tôi sẽ cùng bạn đến cửa hàng bách hóa để mua máy ảnh. Sau đó chúng tôi đến nhà hàng ăn trưa. Tôi muốn ăn sushi. Bạn tôi không muốn mua gì cả. Bạn ấy muốn xem phim.",
+      "questions": [
+        {
+          "question": "わたしは{何|なに}がほしいですか。",
+          "options": [
+            "{新|あたら}しいカメラ",
+            "すし",
+            "えいがのきっぷ",
+            "{新|あたら}しいかばん"
+          ],
+          "answer": 0,
+          "explanation": "〜がほしいです diễn tả muốn có một vật: «tôi» muốn có máy ảnh mới."
+        },
+        {
+          "question": "デパートへ{何|なに}をしに{行|い}きますか。",
+          "options": [
+            "カメラを{買|か}いに{行|い}きます",
+            "ひるごはんを{食|た}べに{行|い}きます",
+            "えいがを{見|み}に{行|い}きます",
+            "{友|とも}だちに{会|あ}いに{行|い}きます"
+          ],
+          "answer": 0,
+          "explanation": "Mẫu (động từ bỏ ます)に行きます chỉ mục đích đi: đến cửa hàng bách hóa để mua máy ảnh."
+        },
+        {
+          "question": "{友|とも}だちは{何|なに}がしたいですか。",
+          "options": [
+            "えいがを{見|み}たいです",
+            "カメラを{買|か}いたいです",
+            "すしを{食|た}べたいです",
+            "{何|なに}もしたくないです"
+          ],
+          "answer": 0,
+          "explanation": "〜たいです diễn tả mong muốn làm gì: bạn không muốn mua gì nhưng muốn xem phim."
+        }
+      ]
+    },
+    {
+      "lesson": 14,
+      "title": "{雨|あめ}の{日|ひ}",
+      "text": "いま、{雨|あめ}がふっています。わたしは{駅|えき}の{出|で}ぐちで{友|とも}だちをまっています。{友|とも}だちはおくれています。わたしは{友|とも}だちに{電話|でんわ}をかけました。「いま、どこですか」「すみません。いま、バスにのっています。{十分|じゅっぷん}ぐらいまってください」。それで、わたしは{駅|えき}の{中|なか}のきっさてんに{入|はい}りました。",
+      "translation": "Bây giờ trời đang mưa. Tôi đang đợi bạn ở cửa ra nhà ga. Bạn tôi đang đến muộn. Tôi đã gọi điện cho bạn. «Bây giờ bạn đang ở đâu?» «Xin lỗi. Bây giờ mình đang ngồi trên xe buýt. Đợi mình khoảng 10 phút nhé.» Vì vậy tôi đã vào quán cà phê trong nhà ga.",
+      "questions": [
+        {
+          "question": "いま、{天気|てんき}はどうですか。",
+          "options": [
+            "{雨|あめ}がふっています",
+            "いい{天気|てんき}です",
+            "ゆきがふっています",
+            "くもっています"
+          ],
+          "answer": 0,
+          "explanation": "〜ています ở đây chỉ hành động đang diễn ra: trời đang mưa."
+        },
+        {
+          "question": "{友|とも}だちはいま{何|なに}をしていますか。",
+          "options": [
+            "バスにのっています",
+            "{駅|えき}でまっています",
+            "きっさてんにいます",
+            "{電話|でんわ}をかけています"
+          ],
+          "answer": 0,
+          "explanation": "Trong cuộc gọi, bạn nói いま、バスにのっています: bạn đang ở trên xe buýt."
+        },
+        {
+          "question": "{電話|でんわ}のあとで、わたしは{何|なに}をしましたか。",
+          "options": [
+            "{駅|えき}の{中|なか}のきっさてんに{入|はい}りました",
+            "バスにのりました",
+            "うちへ{帰|かえ}りました",
+            "{駅|えき}の{出|で}ぐちでまちました"
+          ],
+          "answer": 0,
+          "explanation": "それで dẫn tới việc làm tiếp theo: vì phải đợi khoảng 10 phút nên «tôi» vào quán cà phê trong ga."
+        }
+      ]
+    },
+    {
+      "lesson": 15,
+      "title": "わたしの{会社|かいしゃ}",
+      "text": "わたしはおおさかにすんでいます。{会社|かいしゃ}は{大|おお}きいビルの{十|じゅっ}かいにあります。{会社|かいしゃ}の{中|なか}でたばこをすってはいけません。でも、ひるやすみは{外|そと}でごはんを{食|た}べてもいいです。わたしは{会社|かいしゃ}のちかくのレストランをよくしっています。",
+      "translation": "Tôi đang sống ở Osaka. Công ty tôi ở tầng 10 của một tòa nhà lớn. Không được hút thuốc bên trong công ty. Nhưng giờ nghỉ trưa thì được ra ngoài ăn cơm. Tôi biết rõ các nhà hàng gần công ty.",
+      "questions": [
+        {
+          "question": "わたしはどこにすんでいますか。",
+          "options": [
+            "おおさか",
+            "とうきょう",
+            "きょうと",
+            "ほっかいどう"
+          ],
+          "answer": 0,
+          "explanation": "すんでいます chỉ trạng thái đang sống ở một nơi: «tôi» sống ở Osaka."
+        },
+        {
+          "question": "{会社|かいしゃ}の{中|なか}で{何|なに}をしてはいけませんか。",
+          "options": [
+            "たばこをすってはいけません",
+            "ごはんを{食|た}べてはいけません",
+            "{電話|でんわ}をかけてはいけません",
+            "コーヒーを{飲|の}んではいけません"
+          ],
+          "answer": 0,
+          "explanation": "〜てはいけません là cấm làm gì: trong công ty không được hút thuốc."
+        },
+        {
+          "question": "ひるやすみに{何|なに}をしてもいいですか。",
+          "options": [
+            "{外|そと}でごはんを{食|た}べてもいいです",
+            "{会社|かいしゃ}の{中|なか}でたばこをすってもいいです",
+            "うちへ{帰|かえ}ってもいいです",
+            "{会社|かいしゃ}でねてもいいです"
+          ],
+          "answer": 0,
+          "explanation": "〜てもいいです là được phép làm gì: giờ nghỉ trưa được ra ngoài ăn cơm."
+        }
+      ]
+    },
+    {
+      "lesson": 16,
+      "title": "わたしのあさ",
+      "text": "わたしはまいあさ{六時|ろくじ}におきて、シャワーをあびて、あさごはんを{食|た}べます。それから、{電車|でんしゃ}で{会社|かいしゃ}へ{行|い}きます。{会社|かいしゃ}は{新|あたら}しくて、きれいです。しごとがおわってから、ジムへ{行|い}きます。ジムの{先生|せんせい}は{手|て}と{足|あし}が{長|なが}くて、せが{高|たか}い{人|ひと}です。",
+      "translation": "Sáng nào tôi cũng dậy lúc 6 giờ, tắm vòi sen rồi ăn sáng. Sau đó tôi đi tàu điện đến công ty. Công ty mới và sạch đẹp. Sau khi xong việc, tôi đến phòng tập. Thầy dạy ở phòng tập là người tay chân dài và cao.",
+      "questions": [
+        {
+          "question": "わたしはおきてから、すぐ{何|なに}をしますか。",
+          "options": [
+            "シャワーをあびます",
+            "あさごはんを{食|た}べます",
+            "{会社|かいしゃ}へ{行|い}きます",
+            "ジムへ{行|い}きます"
+          ],
+          "answer": 0,
+          "explanation": "Mẫu 〜て、〜て nối các hành động theo thứ tự: dậy, rồi tắm, rồi mới ăn sáng."
+        },
+        {
+          "question": "しごとがおわってから、どこへ{行|い}きますか。",
+          "options": [
+            "ジム",
+            "うち",
+            "{駅|えき}",
+            "レストラン"
+          ],
+          "answer": 0,
+          "explanation": "〜てから nghĩa là «sau khi»: xong việc rồi «tôi» đến phòng tập."
+        },
+        {
+          "question": "ジムの{先生|せんせい}はどんな{人|ひと}ですか。",
+          "options": [
+            "{手|て}と{足|あし}が{長|なが}くて、せが{高|たか}い{人|ひと}",
+            "{手|て}と{足|あし}が{長|なが}くて、せがひくい{人|ひと}",
+            "{目|め}が{大|おお}きくて、せが{高|たか}い{人|ひと}",
+            "{長|なが}いかみの{人|ひと}"
+          ],
+          "answer": 0,
+          "explanation": "Tính từ đuôi い nối bằng 〜くて: thầy có tay chân dài và cao."
+        }
+      ]
+    },
+    {
+      "lesson": 17,
+      "title": "びょういんで",
+      "text": "きのう、ねつがありましたから、びょういんへ{行|い}きました。\nいしゃ「かぜですね。きょうはおふろに{入|はい}らないでください。このくすりを{一日|いちにち}に{三|さん}かい{飲|の}まなければなりません。あしたは{会社|かいしゃ}へ{行|い}かなくてもいいですよ。」",
+      "translation": "Hôm qua tôi bị sốt nên đã đi bệnh viện.\nBác sĩ: «Anh bị cảm rồi. Hôm nay đừng tắm bồn nhé. Phải uống thuốc này ngày 3 lần. Ngày mai anh không cần đi làm cũng được.»",
+      "questions": [
+        {
+          "question": "きょう、{何|なに}をしてはいけませんか。",
+          "options": [
+            "おふろに{入|はい}ってはいけません",
+            "くすりを{飲|の}んではいけません",
+            "びょういんへ{行|い}ってはいけません",
+            "ねてはいけません"
+          ],
+          "answer": 0,
+          "explanation": "〜ないでください là lời dặn «đừng làm»: hôm nay đừng tắm bồn."
+        },
+        {
+          "question": "くすりを{一日|いちにち}に{何|なん}かい{飲|の}まなければなりませんか。",
+          "options": [
+            "{三|さん}かいです",
+            "{一|いっ}かいです",
+            "{二|に}かいです",
+            "{四|よん}かいです"
+          ],
+          "answer": 0,
+          "explanation": "〜なければなりません là «phải»: phải uống thuốc ngày 3 lần."
+        },
+        {
+          "question": "あした、{会社|かいしゃ}へ{行|い}かなければなりませんか。",
+          "options": [
+            "いいえ、{行|い}かなくてもいいです",
+            "はい、{行|い}かなければなりません",
+            "はい、{行|い}ってもいいです",
+            "いいえ、{行|い}ってはいけません"
+          ],
+          "answer": 0,
+          "explanation": "〜なくてもいいです là «không cần cũng được»: ngày mai không đi làm cũng được."
+        }
+      ]
+    },
+    {
+      "lesson": 18,
+      "title": "わたしのしゅみ",
+      "text": "わたしのしゅみはピアノをひくことです。まいにち、ねるまえに{三十分|さんじゅっぷん}ピアノをひきます。わたしはピアノをひくことができますが、うたをうたうことはできません。{友|とも}だちは{日本語|にほんご}のうたをうたうことができます。",
+      "translation": "Sở thích của tôi là chơi piano. Ngày nào trước khi ngủ tôi cũng chơi piano 30 phút. Tôi chơi được piano nhưng không hát được. Bạn tôi thì hát được bài hát tiếng Nhật.",
+      "questions": [
+        {
+          "question": "わたしのしゅみは{何|なん}ですか。",
+          "options": [
+            "ピアノをひくことです",
+            "うたをうたうことです",
+            "{日本語|にほんご}をべんきょうすることです",
+            "ねることです"
+          ],
+          "answer": 0,
+          "explanation": "Mẫu しゅみは〜ことです giới thiệu sở thích: sở thích của «tôi» là chơi piano."
+        },
+        {
+          "question": "わたしはいつピアノをひきますか。",
+          "options": [
+            "ねるまえに",
+            "おきてから",
+            "{会社|かいしゃ}で",
+            "あさごはんのまえに"
+          ],
+          "answer": 0,
+          "explanation": "〜まえに nghĩa là «trước khi»: «tôi» chơi piano trước khi ngủ."
+        },
+        {
+          "question": "わたしができないことは{何|なん}ですか。",
+          "options": [
+            "うたをうたうこと",
+            "ピアノをひくこと",
+            "{日本語|にほんご}を{話|はな}すこと",
+            "{三十分|さんじゅっぷん}ピアノをひくこと"
+          ],
+          "answer": 0,
+          "explanation": "〜ことができます chỉ khả năng: «tôi» chơi được piano nhưng không hát được."
+        }
+      ]
+    },
+    {
+      "lesson": 19,
+      "title": "なつやすみ",
+      "text": "わたしはふじ{山|さん}にのぼったことがあります。{山|やま}の{上|うえ}はとてもさむかったです。こんどのなつやすみは、うみでおよいだり、{本|ほん}を{読|よ}んだりしたいです。{日本|にほん}へ{来|き}てから、{日本語|にほんご}がだんだんじょうずになりました。",
+      "translation": "Tôi đã từng leo núi Phú Sĩ. Trên đỉnh núi rất lạnh. Kỳ nghỉ hè tới, tôi muốn làm những việc như bơi ở biển, đọc sách. Từ khi đến Nhật, tiếng Nhật của tôi dần dần giỏi lên.",
+      "questions": [
+        {
+          "question": "わたしがしたことがあることは{何|なん}ですか。",
+          "options": [
+            "ふじ{山|さん}にのぼったこと",
+            "うみでおよいだこと",
+            "{日本|にほん}で{本|ほん}を{書|か}いたこと",
+            "ほっかいどうへ{行|い}ったこと"
+          ],
+          "answer": 0,
+          "explanation": "〜たことがあります nói về trải nghiệm đã từng có: «tôi» đã từng leo núi Phú Sĩ."
+        },
+        {
+          "question": "なつやすみに{何|なに}をしたいですか。",
+          "options": [
+            "うみでおよいだり、{本|ほん}を{読|よ}んだりしたいです",
+            "ふじ{山|さん}にのぼりたいです",
+            "{日本語|にほんご}をべんきょうしたいです",
+            "{国|くに}へ{帰|かえ}りたいです"
+          ],
+          "answer": 0,
+          "explanation": "〜たり〜たりします liệt kê vài việc tiêu biểu: bơi ở biển, đọc sách."
+        },
+        {
+          "question": "{日本語|にほんご}はどうなりましたか。",
+          "options": [
+            "だんだんじょうずになりました",
+            "だんだんむずかしくなりました",
+            "あまりかわりません",
+            "へたになりました"
+          ],
+          "answer": 0,
+          "explanation": "〜になりました diễn tả sự thay đổi: tiếng Nhật dần dần giỏi lên."
+        }
+      ]
+    },
+    {
+      "lesson": 20,
+      "title": "あした、ひま？",
+      "text": "たろう「あした、ひま？」\nはな「うん、ひまだよ。」\nたろう「いっしょにえいが、{見|み}に{行|い}かない？」\nはな「いいね。{何時|なんじ}に{会|あ}う？」\nたろう「{十時|じゅうじ}に{駅|えき}の{前|まえ}はどう？」\nはな「うーん、あさはちょっといそがしいから、{十一時|じゅういちじ}でもいい？」\nたろう「いいよ。じゃ、{十一時|じゅういちじ}に。」",
+      "translation": "Taro: «Mai rảnh không?»\nHana: «Ừ, rảnh.»\nTaro: «Đi xem phim với tớ không?»\nHana: «Hay đấy. Mấy giờ gặp?»\nTaro: «10 giờ trước ga thì sao?»\nHana: «Ừm, buổi sáng tớ hơi bận, 11 giờ được không?»\nTaro: «Được. Vậy 11 giờ nhé.»",
+      "questions": [
+        {
+          "question": "{二人|ふたり}はあした{何|なに}をしますか。",
+          "options": [
+            "えいがを{見|み}に{行|い}きます",
+            "{駅|えき}でしごとをします",
+            "いっしょにべんきょうします",
+            "かいものに{行|い}きます"
+          ],
+          "answer": 0,
+          "explanation": "Đây là hội thoại thể thông thường: 見に行かない？ là lời rủ đi xem phim, và Hana đồng ý."
+        },
+        {
+          "question": "{二人|ふたり}は{何時|なんじ}に{会|あ}いますか。",
+          "options": [
+            "{十一時|じゅういちじ}",
+            "{十時|じゅうじ}",
+            "{十二時|じゅうにじ}",
+            "{九時|くじ}"
+          ],
+          "answer": 0,
+          "explanation": "Taro đề nghị 10 giờ nhưng Hana xin đổi; cuối cùng hẹn 11 giờ (じゃ、十一時に)."
+        },
+        {
+          "question": "どうして{十時|じゅうじ}じゃありませんか。",
+          "options": [
+            "はなさんはあさちょっといそがしいから",
+            "たろうさんがいそがしいから",
+            "えいがが{十一時|じゅういちじ}からだから",
+            "{駅|えき}がとおいから"
+          ],
+          "answer": 0,
+          "explanation": "から nêu lý do: buổi sáng Hana hơi bận nên xin đổi sang 11 giờ."
+        }
+      ]
+    },
+    {
+      "lesson": 21,
+      "title": "{新|あたら}しいコンピューター",
+      "text": "{先週|せんしゅう}、{会社|かいしゃ}でかいぎがありました。かちょうは「らいげつから{新|あたら}しいコンピューターをつかいます」といいました。わたしは{新|あたら}しいコンピューターはべんりだとおもいます。でも、ミラーさんは「つかいかたがむずかしいでしょう」といいました。",
+      "translation": "Tuần trước ở công ty có cuộc họp. Trưởng phòng nói: «Từ tháng sau chúng ta sẽ dùng máy tính mới.» Tôi nghĩ máy tính mới thì tiện lợi. Nhưng anh Miller nói: «Chắc cách dùng sẽ khó đây.»",
+      "questions": [
+        {
+          "question": "かちょうは{何|なん}といいましたか。",
+          "options": [
+            "らいげつから{新|あたら}しいコンピューターをつかいます",
+            "{新|あたら}しいコンピューターはべんりです",
+            "つかいかたがむずかしいでしょう",
+            "らいげつかいぎがあります"
+          ],
+          "answer": 0,
+          "explanation": "Mẫu 「〜」といいました trích lại lời nói: trưởng phòng thông báo từ tháng sau sẽ dùng máy tính mới."
+        },
+        {
+          "question": "わたしは{新|あたら}しいコンピューターについて、どうおもっていますか。",
+          "options": [
+            "べんりだとおもっています",
+            "むずかしいとおもっています",
+            "{高|たか}いとおもっています",
+            "いらないとおもっています"
+          ],
+          "answer": 0,
+          "explanation": "〜とおもいます nêu ý kiến của mình: «tôi» nghĩ máy tính mới tiện lợi."
+        },
+        {
+          "question": "ミラーさんは{何|なん}といいましたか。",
+          "options": [
+            "つかいかたがむずかしいでしょう",
+            "{新|あたら}しいコンピューターはべんりです",
+            "らいげつからつかいます",
+            "かいぎはながいです"
+          ],
+          "answer": 0,
+          "explanation": "でしょう diễn tả phỏng đoán: anh Miller đoán cách dùng sẽ khó."
+        }
+      ]
+    },
+    {
+      "lesson": 22,
+      "title": "わたしのかばん",
+      "text": "これはわたしが{先週|せんしゅう}{買|か}ったかばんです。{駅|えき}の{前|まえ}にある{店|みせ}で{買|か}いました。あの{白|しろ}いシャツをきている{人|ひと}は、わたしの{友|とも}だちです。わたしが{日本|にほん}ではじめて{会|あ}った{日本人|にほんじん}の{友|とも}だちです。",
+      "translation": "Đây là cái cặp tôi mua tuần trước. Tôi mua ở cửa hàng trước nhà ga. Người đang mặc áo sơ mi trắng kia là bạn tôi. Đó là người bạn Nhật đầu tiên tôi gặp ở Nhật.",
+      "questions": [
+        {
+          "question": "このかばんはどこで{買|か}いましたか。",
+          "options": [
+            "{駅|えき}の{前|まえ}にある{店|みせ}",
+            "デパート",
+            "{会社|かいしゃ}のちかくの{店|みせ}",
+            "{友|とも}だちの{店|みせ}"
+          ],
+          "answer": 0,
+          "explanation": "Mệnh đề 駅の前にある bổ nghĩa cho 店: cửa hàng ở trước nhà ga."
+        },
+        {
+          "question": "{白|しろ}いシャツをきている{人|ひと}はだれですか。",
+          "options": [
+            "わたしの{友|とも}だち",
+            "{店|みせ}の{人|ひと}",
+            "わたしの{先生|せんせい}",
+            "{駅|えき}の{人|ひと}"
+          ],
+          "answer": 0,
+          "explanation": "Cả cụm 白いシャツをきている bổ nghĩa cho 人: người mặc áo trắng là bạn của «tôi»."
+        },
+        {
+          "question": "この{友|とも}だちについて、ただしいのはどれですか。",
+          "options": [
+            "わたしが{日本|にほん}ではじめて{会|あ}った{日本人|にほんじん}の{友|とも}だちです",
+            "わたしといっしょにかばんを{買|か}った{友|とも}だちです",
+            "{駅|えき}の{前|まえ}の{店|みせ}の{人|ひと}です",
+            "わたしの{国|くに}の{友|とも}だちです"
+          ],
+          "answer": 0,
+          "explanation": "Câu cuối dùng mệnh đề bổ nghĩa: đó là người bạn Nhật đầu tiên «tôi» gặp ở Nhật."
+        }
+      ]
+    },
+    {
+      "lesson": 23,
+      "title": "わたしのアパートまで",
+      "text": "{日本|にほん}へ{来|き}たとき、わたしはぜんぜん{日本語|にほんご}がわかりませんでした。{道|みち}がわからないとき、{駅|えき}の{人|ひと}にききました。{駅|えき}を{出|で}て、この{道|みち}をまっすぐ{行|い}くと、{右|みぎ}にゆうびんきょくがあります。ゆうびんきょくのかどを{右|みぎ}へまがると、わたしのアパートがあります。",
+      "translation": "Khi mới đến Nhật, tôi hoàn toàn không hiểu tiếng Nhật. Khi không biết đường, tôi đã hỏi nhân viên nhà ga. Ra khỏi ga, đi thẳng con đường này thì bên phải có bưu điện. Rẽ phải ở góc bưu điện thì sẽ thấy căn hộ của tôi.",
+      "questions": [
+        {
+          "question": "{日本|にほん}へ{来|き}たとき、{日本語|にほんご}はどうでしたか。",
+          "options": [
+            "ぜんぜんわかりませんでした",
+            "すこしわかりました",
+            "よくわかりました",
+            "だいたいわかりました"
+          ],
+          "answer": 0,
+          "explanation": "〜とき nghĩa là «khi»: khi mới đến Nhật, «tôi» hoàn toàn không hiểu tiếng Nhật."
+        },
+        {
+          "question": "{道|みち}がわからないとき、どうしましたか。",
+          "options": [
+            "{駅|えき}の{人|ひと}にききました",
+            "ちずを{買|か}いました",
+            "{友|とも}だちに{電話|でんわ}をかけました",
+            "タクシーにのりました"
+          ],
+          "answer": 0,
+          "explanation": "Câu 道がわからないとき、駅の人にききました: khi không biết đường thì hỏi nhân viên nhà ga."
+        },
+        {
+          "question": "この{道|みち}をまっすぐ{行|い}くと、{何|なに}がありますか。",
+          "options": [
+            "{右|みぎ}にゆうびんきょくがあります",
+            "{左|ひだり}にゆうびんきょくがあります",
+            "わたしのアパートがあります",
+            "{駅|えき}があります"
+          ],
+          "answer": 0,
+          "explanation": "〜と chỉ kết quả tất yếu: đi thẳng thì thấy bưu điện bên phải; rẽ ở góc đó mới đến căn hộ."
+        }
+      ]
+    },
+    {
+      "lesson": 24,
+      "title": "ひっこし",
+      "text": "きのう、ひっこしをしました。{友|とも}だちのたなかさんがてつだってくれました。たなかさんは{車|くるま}でにもつをはこんでくれました。わたしはたなかさんにばんごはんをつくってあげました。となりの{人|ひと}はわたしにおかしをくれました。",
+      "translation": "Hôm qua tôi chuyển nhà. Bạn tôi là anh Tanaka đã giúp tôi. Anh Tanaka chở đồ đạc giúp tôi bằng ô tô. Tôi nấu bữa tối cho anh Tanaka. Người hàng xóm cho tôi bánh kẹo.",
+      "questions": [
+        {
+          "question": "だれがひっこしをてつだってくれましたか。",
+          "options": [
+            "たなかさん",
+            "となりの{人|ひと}",
+            "わたしの{母|はは}",
+            "{会社|かいしゃ}の{人|ひと}"
+          ],
+          "answer": 0,
+          "explanation": "〜てくれました: người khác làm việc gì đó cho mình; anh Tanaka đã giúp «tôi» chuyển nhà."
+        },
+        {
+          "question": "わたしはたなかさんに{何|なに}をしてあげましたか。",
+          "options": [
+            "ばんごはんをつくってあげました",
+            "にもつをはこんであげました",
+            "おかしをあげました",
+            "{車|くるま}をかしてあげました"
+          ],
+          "answer": 0,
+          "explanation": "〜てあげました: mình làm việc gì đó cho người khác; «tôi» nấu bữa tối cho anh Tanaka."
+        },
+        {
+          "question": "となりの{人|ひと}はわたしに{何|なに}をくれましたか。",
+          "options": [
+            "おかし",
+            "ばんごはん",
+            "{花|はな}",
+            "にもつ"
+          ],
+          "answer": 0,
+          "explanation": "AはわたしにBをくれます: A cho «tôi» B; người hàng xóm cho bánh kẹo."
+        }
+      ]
+    },
+    {
+      "lesson": 25,
+      "title": "あしたのよてい",
+      "text": "あした{天気|てんき}がよかったら、{友|とも}だちと{山|やま}へ{行|い}きます。{山|やま}の{上|うえ}についたら、みんなでしゃしんをとりたいです。{雨|あめ}がふったら、うちで{本|ほん}を{読|よ}みます。でも、{雨|あめ}がふっても、よるのパーティーには{行|い}きます。",
+      "translation": "Ngày mai nếu trời đẹp, tôi sẽ đi núi với bạn. Lên đến đỉnh núi, tôi muốn mọi người cùng chụp ảnh. Nếu trời mưa, tôi sẽ đọc sách ở nhà. Nhưng dù trời có mưa, tôi vẫn đi dự tiệc buổi tối.",
+      "questions": [
+        {
+          "question": "{天気|てんき}がよかったら、{何|なに}をしますか。",
+          "options": [
+            "{友|とも}だちと{山|やま}へ{行|い}きます",
+            "うちで{本|ほん}を{読|よ}みます",
+            "しゃしんを{買|か}います",
+            "パーティーをします"
+          ],
+          "answer": 0,
+          "explanation": "〜たら nêu điều kiện «nếu»: nếu trời đẹp thì đi núi với bạn."
+        },
+        {
+          "question": "{雨|あめ}がふったら、{何|なに}をしますか。",
+          "options": [
+            "うちで{本|ほん}を{読|よ}みます",
+            "{山|やま}へ{行|い}きます",
+            "しゃしんをとります",
+            "{友|とも}だちに{会|あ}います"
+          ],
+          "answer": 0,
+          "explanation": "Trường hợp trời mưa (雨がふったら) thì «tôi» ở nhà đọc sách."
+        },
+        {
+          "question": "{雨|あめ}がふっても、{何|なに}をしますか。",
+          "options": [
+            "よるのパーティーに{行|い}きます",
+            "{山|やま}へ{行|い}きます",
+            "うちで{本|ほん}を{読|よ}みます",
+            "しゃしんをとります"
+          ],
+          "answer": 0,
+          "explanation": "〜ても nghĩa là «dù… vẫn»: dù trời mưa, «tôi» vẫn đi dự tiệc buổi tối."
+        }
+      ]
+    }
+  ]
+}

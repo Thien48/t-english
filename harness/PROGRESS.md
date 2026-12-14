@@ -441,3 +441,24 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 ## 2026-12-13 — JPN-015 kanji N4 + stroke order (lessons 26-50)
 - 88 N4 kanji in 5 lesson-range groups: records, KanjiVG strokes, Han-Viet, word meanings, 192 sheets (N5 sheets identical), 37 enriched readings, N5/N4 switch. Unit 957/957, lint, typecheck, build, kanji e2e 168 passed on 3 viewports. Waiting on V2.
 - JPN-015 approved (V2, all 88 kanji); feature completed.
+
+## 2026-12-14 — JPN-016 pass 1 (reading, lessons 26-30)
+- New japanese-reading section and five passages; Japanese nav copy updated. Unit 961/961, lint, typecheck, build, full e2e 1375 passed. Waiting on V2.
+- JPN-016 pass 1 approved (V2).
+- JPN-016 scope extended to N5 (lessons 1-25). N5 pass 1 (1-5) and the N5/N4 switch built; unit 961/961, lint, typecheck, reading e2e 36 passed. Waiting on V2.
+- JPN-016 N5 pass 1 approved (V2).
+- JPN-016 N5 pass 2 (6-10) built; unit 961/961, lint, reading e2e 12 passed. Waiting on V2.
+- JPN-016 N5 pass 2 approved (V2).
+- JPN-016 N5 pass 3 (11-15) built; unit 961/961, lint, reading e2e 12 passed. Waiting on V2.
+- JPN-016 N5 pass 3 approved (V2).
+- JPN-016 N5 pass 4 (16-20) built; unit 961/961, lint, reading e2e 12 passed. Waiting on V2.
+- JPN-016 N5 pass 4 approved (V2).
+- JPN-016 N5 pass 5 (21-25) built; N5 complete (1-25). Unit 961/961, lint, reading e2e 12 passed. Waiting on V2.
+- JPN-016 N5 pass 5 approved (V2); N5 complete.
+- JPN-016 N4 pass 2 (31-35) built; unit 961/961, lint, reading e2e 12 passed. Waiting on V2.
+- JPN-016 N4 pass 2 approved (V2).
+- JPN-016 N4 pass 3 (36-40) built; unit 961/961, lint, reading e2e 12 passed. Waiting on V2.
+- JPN-016 N4 pass 3 approved (V2).
+- JPN-016 N4 pass 4 (41-45) built; unit 961/961, lint, reading e2e 12 passed. Waiting on V2.
+- JPN-016 N4 pass 4 approved (V2).
+- JPN-016 N4 pass 5 (46-50) built and approved (V2); feature completed. Unit 961/961, lint, typecheck, build, full e2e 1375 passed.

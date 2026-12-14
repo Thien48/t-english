@@ -18,6 +18,7 @@ export const GuestPersonalGate = dynamic(() => import("@/features/guest/guest-pa
 export const JapaneseCatalog = dynamic(() => import("@/features/japanese/japanese-catalog").then(m => m.JapaneseCatalog), { loading: SectionLoading });
 export const JapaneseGrammar = dynamic(() => import("@/features/japanese/japanese-grammar").then(m => m.JapaneseGrammar), { loading: SectionLoading });
 export const JapanesePractice = dynamic(() => import("@/features/japanese/japanese-practice").then(m => m.JapanesePractice), { loading: SectionLoading });
+export const JapaneseReading = dynamic(() => import("@/features/japanese/japanese-reading").then(m => m.JapaneseReading), { loading: SectionLoading });
 export const JapaneseTranslate = dynamic(() => import("@/features/japanese/japanese-translate").then(m => m.JapaneseTranslate), { loading: SectionLoading });
 export const JapaneseKana = dynamic(() => import("@/features/japanese/japanese-kana").then(m => m.JapaneseKana), { loading: SectionLoading });
 export const JapaneseVocabulary = dynamic(() => import("@/features/japanese/japanese-vocabulary").then(m => m.JapaneseVocabulary), { loading: SectionLoading });

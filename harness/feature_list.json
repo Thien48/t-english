@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-14",
   "features": [
     {
       "id": "UI-006",
@@ -15078,6 +15078,300 @@
           "scope": "JPN-015 file set (as in JPN-015-V1) with the review file marked approved; sorted path/NUL/bytes/NUL SHA-256",
           "summary": "All 88 N4 kanji (readings, Han-Viet, meanings, words, examples) and the N5/N4 switch approved as a whole. No item-level issues reported.",
           "procedure": "Reviewer: the project owner (the user). On 2026-12-13 the user answered \"duyệt cả 88 chữ, hoàn tất JPN-015\" after being pointed to harness/content-audit/jpn-015-review.md."
+        }
+      ]
+    },
+    {
+      "id": "JPN-016",
+      "name": "Minna reading comprehension lessons 1-50 (N5 and N4)",
+      "description": "User-requested 2026-12-13. Mode: STANDARD. A new Japanese section \"Đọc hiểu\" (japanese-reading) with one short original reading passage per Minna lesson 26-50, written for T-English using only vocabulary, grammar and kanji taught up to that lesson. Each passage has furigana, a Vietnamese translation (hidden until asked) and three multiple-choice questions with one correct answer and a main-idea explanation. Built in five passes of five lessons (26-30, 31-35, 36-40, 41-45, 46-50), each reviewed by the user before the next; the lesson picker shows only lessons that have data. Scope extended by the user on 2026-12-14 (\"Giúp tôi thêm cái bài đọc vào N5\"; chosen: N5 now, inside JPN-016): lessons 1-25 (N5) are added in five passes (1-5, 6-10, 11-15, 16-20, 21-25) before resuming N4 at 31-35, and the page gets an N5/N4 level switch like the Kanji page.",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [
+        "JPN-015"
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/japanese/japanese-practice.tsx",
+          "observation": "Lesson chips and five-lesson ranges derived from data (JPN-014); no Japanese reading section exists."
+        },
+        {
+          "path": "FE/src/features/home/navigation.ts",
+          "observation": "Japanese sections are listed in the learning tools group."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-016-AC1",
+          "description": "Each lesson 1-50 has a passage that stays within the vocabulary, grammar and kanji of lessons up to it, with correct furigana and a Vietnamese translation, and three questions with exactly one correct option and a main-idea explanation (no explanation aimed at a particular wrong option). Copy is marked AI-written."
+        },
+        {
+          "id": "JPN-016-AC2",
+          "description": "The reading section works for home and guest, in VI/EN/ES/JA UI copy, light/dark, S/M/L text, 375/768/1440 widths, keyboard and screen readers (44px targets, feedback not by color alone, translation toggle, per-question feedback and score), and lists only lessons that have data. An N5/N4 switch (aria-pressed) chooses which lessons are listed; a level without data is not offered."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-016-V1",
+          "description": "Per pass: unit tests (data shape, one correct option, furigana covers every kanji, kanji within taught set, lesson coverage), full unit suite, lint, typecheck; first pass also build and the new e2e spec on desktop/tablet/mobile with axe.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-016-AC1",
+            "JPN-016-AC2"
+          ]
+        },
+        {
+          "id": "JPN-016-V2",
+          "description": "User content review of each pass (passages, translations, questions, explanations).",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "JPN-016-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "JPN-016-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-13T17:17:24Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "faad3cfbdd4be9f517bdc18262191ad29a510c5745cab9f51d05f7d9b2154de1",
+          "scope": "Pass 1 (lessons 26-30): FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/data/minna-reading-n4.json, FE/src/features/japanese/japanese-reading.module.css, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/minna-reading.ts, FE/src/i18n/japanese-reading.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-reading.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-reading.test.tsx, harness/content-audit/jpn-016-pass1-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npm run typecheck; npm run build; npm run test:e2e (full suite, desktop/tablet/mobile)",
+          "summary": "Pass 1: five passages (lessons 26-30), 15 questions. New japanese-reading section for home and guest (lesson chips, furigana, listen, translation toggle with aria-expanded, per-question feedback by icon and text, score, retry/next). Unit tests check one correct option, distinct options, furigana on every kanji and kanji taught by the lesson; deterministic option rotation. Stale Japanese nav copy (N5-only labels, lessons 1-25) updated in VI/EN/ES/JA. Unit 130 files / 961 tests passed; lint, typecheck and build clean; full e2e 1375 passed / 449 skipped / 0 failed (23.9 min), including the new japanese-reading spec with axe in light/dark and M/L text on all three projects."
+        },
+        {
+          "requirement_id": "JPN-016-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T06:55:37Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "280f6166392ea5c4e5198449b98ef16cffa8627687915c0c22630349845d2279",
+          "scope": "Pass 1 (lessons 26-30): same file set as the pass 1 V1 record, review file marked approved",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-14 the user answered \"duyệt cả đợt 1, làm tiếp bài 31–35\" after being pointed to harness/content-audit/jpn-016-pass1-review.md.",
+          "summary": "Pass 1 approved as a whole. No item-level issues reported."
+        },
+        {
+          "requirement_id": "JPN-016-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T07:04:34Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "5fb82b790693b6eb94e13277bccf6dae166bd08300997d9525666b3fbf851986",
+          "scope": "N5 pass 1 (lessons 1-5) and the N5/N4 switch: FE/src/features/japanese/data/minna-reading-n5.json, FE/src/features/japanese/japanese-reading.module.css, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/minna-reading.ts, FE/src/i18n/japanese-reading.ts, FE/src/i18n/messages.ts, FE/tests/e2e/japanese-reading.spec.ts, FE/tests/unit/japanese-reading.test.tsx, harness/content-audit/jpn-016-n5-pass1-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npm run typecheck; npx --no-install playwright test tests/e2e/japanese-reading.spec.ts tests/e2e/course-selection.spec.ts (desktop, tablet, mobile)",
+          "summary": "Five N5 passages (lessons 1-5), 15 questions; the reading page gains an N5/N4 aria-pressed switch listing only that level. The kanji test caught 日 in lesson 2 (taught in lesson 4), rewritten as にほん語. Unit 130 files / 961 tests passed; lint and typecheck clean; reading and course-selection e2e 36 passed on three projects with axe. Build and full e2e not re-run for this pass (full suite ran green for pass 1; this pass changed only the reading page, its data and three menu description strings)."
+        },
+        {
+          "requirement_id": "JPN-016-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T07:05:34Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "9f9975a6f93a5a0cefc3d3f0e159edd29b35330f9167ba8ec7838d830ddfda4f",
+          "scope": "N5 pass 1 (lessons 1-5): same file set as its V1 record, review file marked approved",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-14 the user answered \"duyệt cả đợt N5-1, làm tiếp bài 6–10\" after being pointed to harness/content-audit/jpn-016-n5-pass1-review.md.",
+          "summary": "N5 pass 1 approved as a whole. No item-level issues reported."
+        },
+        {
+          "requirement_id": "JPN-016-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T07:07:44Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "a84fa2cbc1e1dc1da4d6afe52d37553557354d8697539caddce6743ae8775f48",
+          "scope": "N5 pass 2 (lessons 6-10): FE/src/features/japanese/data/minna-reading-n5.json, harness/content-audit/jpn-016-n5-pass2-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npx --no-install playwright test tests/e2e/japanese-reading.spec.ts (desktop, tablet, mobile)",
+          "summary": "Five N5 passages (lessons 6-10), 15 questions. First test run caught a malformed option ({駅|えき} split by a helper) and was fixed; a typo (あついくない) and a lesson-21 use of あります in lesson 9 were corrected. Unit 130 files / 961 tests passed; lint clean; reading e2e 12 passed with axe. Data-only pass: typecheck, build and full e2e not re-run."
+        },
+        {
+          "requirement_id": "JPN-016-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T07:17:27Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "7a758a7c203e4179f641313553021433c3c044f4b7aa328dbb90ebc89cdaae1a",
+          "scope": "N5 pass 2 (lessons 6-10): same file set as its V1 record, review file marked approved",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-14 the user answered \"duyệt cả đợt N5-2, làm tiếp bài 11–15\" after being pointed to harness/content-audit/jpn-016-n5-pass2-review.md.",
+          "summary": "N5 pass 2 approved as a whole. No item-level issues reported."
+        },
+        {
+          "requirement_id": "JPN-016-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T07:19:41Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "0e45de323bd869f8b9d329e24818fdafc8cc14771bad572626ceaa571f1e3aa9",
+          "scope": "N5 pass 3 (lessons 11-15): FE/src/features/japanese/data/minna-reading-n5.json, harness/content-audit/jpn-016-n5-pass3-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npx --no-install playwright test tests/e2e/japanese-reading.spec.ts (desktop, tablet, mobile)",
+          "summary": "Five N5 passages (lessons 11-15), 15 questions. The kanji test caught untaught 肉 and 口 (出口), rewritten in kana; lesson-15 options rewritten without lesson-18 こと. Unit 130 files / 961 tests passed; lint clean; reading e2e 12 passed with axe. Data-only pass: typecheck, build and full e2e not re-run."
+        },
+        {
+          "requirement_id": "JPN-016-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T07:24:08Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "91d326b1ad8bef5898811af6464c35268caabdc74516f60c1469bac2fd6cb266",
+          "scope": "N5 pass 3 (lessons 11-15): same file set as its V1 record, review file marked approved",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-14 the user answered \"duyệt cả đợt N5-3, làm tiếp bài 16–20\" after being pointed to harness/content-audit/jpn-016-n5-pass3-review.md.",
+          "summary": "N5 pass 3 approved as a whole. No item-level issues reported."
+        },
+        {
+          "requirement_id": "JPN-016-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T07:26:10Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "c6bc9f97d1a6de5cac252bf66ef52ae6210ff3996a33014a08f6ece22756aad9",
+          "scope": "N5 pass 4 (lessons 16-20): FE/src/features/japanese/data/minna-reading-n5.json, FE/src/features/japanese/japanese-reading.module.css, harness/content-audit/jpn-016-n5-pass4-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npx --no-install playwright test tests/e2e/japanese-reading.spec.ts (desktop, tablet, mobile)",
+          "summary": "Five N5 passages (lessons 16-20), 15 questions; lessons 17 and 20 contain dialogue, so passage and translation text keep line breaks (white-space: pre-line). Unit 130 files / 961 tests passed; lint clean; reading e2e 12 passed with axe (the e2e opens lessons 1, 26 and 27, not the dialogue lessons). Typecheck, build and full e2e not re-run."
+        },
+        {
+          "requirement_id": "JPN-016-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T07:27:08Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "56fb2d21d895e5a8817c7adb0110281163d241739a0206120e8707039714d79f",
+          "scope": "N5 pass 4 (lessons 16-20): same file set as its V1 record, review file marked approved",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-14 the user answered \"duyệt cả đợt N5-4, làm tiếp bài 21–25\" after being pointed to harness/content-audit/jpn-016-n5-pass4-review.md.",
+          "summary": "N5 pass 4 approved as a whole. No item-level issues reported."
+        },
+        {
+          "requirement_id": "JPN-016-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T07:29:07Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "cf33f2133ad25419134e494fed8f36c6fd9adbe33873529472af76bb1fc2d6c4",
+          "scope": "N5 pass 5 (lessons 21-25): FE/src/features/japanese/data/minna-reading-n5.json, FE/tests/unit/japanese-reading.test.tsx, harness/content-audit/jpn-016-n5-pass5-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npx --no-install playwright test tests/e2e/japanese-reading.spec.ts (desktop, tablet, mobile)",
+          "summary": "Five N5 passages (lessons 21-25), 15 questions; N5 now has exactly one passage for each lesson 1-25 (new unit assertion). Unit 130 files / 961 tests passed; lint clean; reading e2e 12 passed with axe. Typecheck, build and full e2e not re-run (data and one test file only)."
+        },
+        {
+          "requirement_id": "JPN-016-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T07:30:54Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "5e06f5d304dad750b7c846bbea7adf84f1648ad02da03160de8bdac80f3c2b27",
+          "scope": "N5 pass 5 (lessons 21-25): same file set as its V1 record, review file marked approved",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-14 the user answered \"duyệt cả đợt N5-5, làm tiếp bài 31–35\" after being pointed to harness/content-audit/jpn-016-n5-pass5-review.md.",
+          "summary": "N5 pass 5 approved as a whole; all N5 passes (lessons 1-25) are approved. No item-level issues reported."
+        },
+        {
+          "requirement_id": "JPN-016-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T07:32:49Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "d75e7a3a9d5b23815f4424156f4a82f5a1636af0875e4c982395ad5541379a58",
+          "scope": "N4 pass 2 (lessons 31-35): FE/src/features/japanese/data/minna-reading-n4.json, harness/content-audit/jpn-016-pass2-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npx --no-install playwright test tests/e2e/japanese-reading.spec.ts (desktop, tablet, mobile)",
+          "summary": "Five N4 passages (lessons 31-35), 15 questions. Unit 130 files / 961 tests passed; lint clean; reading e2e 12 passed with axe. Data-only pass: typecheck, build and full e2e not re-run."
+        },
+        {
+          "requirement_id": "JPN-016-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T07:34:38Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "c4fb14a2d875329b45f1ac20c05746b49f36cca9338d52a9207082fc65b73595",
+          "scope": "N4 pass 2 (lessons 31-35): same file set as its V1 record, review file marked approved",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-14 the user answered \"duyệt cả đợt N4-2, làm tiếp bài 36–40\" after being pointed to harness/content-audit/jpn-016-pass2-review.md.",
+          "summary": "N4 pass 2 approved as a whole. No item-level issues reported."
+        },
+        {
+          "requirement_id": "JPN-016-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T07:36:35Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "6613f2ac42f3a80b5728361700213f0a4c6ea78c835c8a81c62ad4852e7152a1",
+          "scope": "N4 pass 3 (lessons 36-40): FE/src/features/japanese/data/minna-reading-n4.json, harness/content-audit/jpn-016-pass3-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npx --no-install playwright test tests/e2e/japanese-reading.spec.ts (desktop, tablet, mobile)",
+          "summary": "Five N4 passages (lessons 36-40), 15 questions. Unit 130 files / 961 tests passed; lint clean; reading e2e 12 passed with axe. Data-only pass: typecheck, build and full e2e not re-run."
+        },
+        {
+          "requirement_id": "JPN-016-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T07:39:41Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "d2d1aedda31561bc4a399a56b3acf718b586a6e07c3f5bcd93ac06f8dc3f6682",
+          "scope": "N4 pass 3 (lessons 36-40): same file set as its V1 record, review file marked approved",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-14 the user answered \"duyệt cả đợt N4-3, làm tiếp bài 41–45\" after being pointed to harness/content-audit/jpn-016-pass3-review.md.",
+          "summary": "N4 pass 3 approved as a whole. No item-level issues reported."
+        },
+        {
+          "requirement_id": "JPN-016-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T07:41:41Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "2841f638a0d709be18cca7fe65379b386c2f69dd0ba72f83c66821c0c29da36f",
+          "scope": "N4 pass 4 (lessons 41-45): FE/src/features/japanese/data/minna-reading-n4.json, harness/content-audit/jpn-016-pass4-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npx --no-install playwright test tests/e2e/japanese-reading.spec.ts (desktop, tablet, mobile)",
+          "summary": "Five N4 passages (lessons 41-45), 15 questions. The kanji test caught untaught 合 in 場合, rewritten as 場あい. Unit 130 files / 961 tests passed; lint clean; reading e2e 12 passed with axe. Data-only pass: typecheck, build and full e2e not re-run."
+        },
+        {
+          "requirement_id": "JPN-016-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T07:42:05Z",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "56c7e724c5890d02959ae9924503466a685632de73dacb076cafd96b38954767",
+          "scope": "N4 pass 4 (lessons 41-45): same file set as its V1 record, review file marked approved",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-14 the user answered \"duyệt cả đợt N4-4, làm tiếp bài 46–50\" after being pointed to harness/content-audit/jpn-016-pass4-review.md.",
+          "summary": "N4 pass 4 approved as a whole. No item-level issues reported."
+        },
+        {
+          "requirement_id": "JPN-016-V1",
+          "outcome": "pass",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "checked_at": "2026-12-14T08:09:53Z",
+          "diff_fingerprint": "37209e8961bf850fad52b83c16c3ccd66a160f61100bc66fafe34563ae77cee5",
+          "scope": "N4 pass 5 (lessons 46-50) and feature completion: FE/src/features/japanese/data/minna-reading-n4.json, FE/tests/unit/japanese-reading.test.tsx, harness/content-audit/jpn-016-pass5-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npm run typecheck; npm run build; npm run test:e2e (full suite, desktop/tablet/mobile)",
+          "summary": "Five N4 passages (lessons 46-50), 15 questions; all 50 lessons now have exactly one passage (unit assertions for N5 1-25 and N4 26-50). The kanji test caught untaught 送 (lesson 46) and 者 (医者), rewritten in kana; a lesson-48 distractor using the causative-passive was replaced. Unit 130 files / 961 tests passed; lint, typecheck and build clean; full e2e 1375 passed / 449 skipped / 0 failed (22.1 min)."
+        },
+        {
+          "requirement_id": "JPN-016-V2",
+          "outcome": "pass",
+          "revision": "bd1f5f3562b6b4ca06be64231203596ee1ee01a0",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "checked_at": "2026-12-14T08:09:53Z",
+          "diff_fingerprint": "9eeda87bacaaf96a39478e135ba11378ebb9cea9d55dae37305a445251205308",
+          "scope": "N4 pass 5 (lessons 46-50): same file set as its V1 record, review file marked approved",
+          "procedure": "Reviewer: the project owner (the user). On 2026-12-14 the user answered \"duyệt cả đợt N4-5, hoàn tất JPN-016\" after being pointed to harness/content-audit/jpn-016-pass5-review.md.",
+          "summary": "N4 pass 5 approved; all ten passes (N5 1-25, N4 26-50) are approved. No item-level issues reported."
         }
       ]
     }

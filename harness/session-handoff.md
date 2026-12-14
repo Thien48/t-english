@@ -1,5 +1,35 @@
 # Session handoff
 
+## 2026-12-14 (latest, JPN-016 completed)
+- JPN-016 completed: Minna reading comprehension for lessons 1-50 (50 passages, 150 questions, N5/N4 switch), all ten passes approved; full e2e green. IPA-003 stays blocked with its uncommitted work.
+
+## 2026-12-14 (latest, JPN-016 N4 pass 4)
+- JPN-016: N5 1-25 and N4 26-40 approved; N4 pass 4 (41-45) V1 passed; blocked on V2: harness/content-audit/jpn-016-pass4-review.md. Next: 46-50 (last pass). Not committed.
+
+## 2026-12-14 (latest, JPN-016 N4 pass 3)
+- JPN-016: N5 1-25 and N4 26-35 approved; N4 pass 3 (36-40) V1 passed; blocked on V2: harness/content-audit/jpn-016-pass3-review.md. Next: 41-45. Not committed.
+
+## 2026-12-14 (latest, JPN-016 N4 pass 2)
+- JPN-016: N5 1-25 and N4 26-30 approved; N4 pass 2 (31-35) V1 passed; blocked on V2: harness/content-audit/jpn-016-pass2-review.md. Next: 36-40. Not committed.
+
+## 2026-12-14 (latest, JPN-016 N5 pass 5)
+- JPN-016: N4 26-30, N5 1-20 approved; N5 pass 5 (21-25, last N5 pass) V1 passed; blocked on V2: harness/content-audit/jpn-016-n5-pass5-review.md. Next: N4 31-35. Not committed.
+
+## 2026-12-14 (latest, JPN-016 N5 pass 4)
+- JPN-016: N4 26-30, N5 1-15 approved; N5 pass 4 (16-20) V1 passed; blocked on V2: harness/content-audit/jpn-016-n5-pass4-review.md. Next: 21-25, then N4 31-50. Not committed.
+
+## 2026-12-14 (latest, JPN-016 N5 pass 3)
+- JPN-016: N4 26-30, N5 1-10 approved; N5 pass 3 (11-15) V1 passed; blocked on V2: harness/content-audit/jpn-016-n5-pass3-review.md. Next: 16-20. Not committed.
+
+## 2026-12-14 (latest, JPN-016 N5 pass 2)
+- JPN-016: N4 26-30 and N5 1-5 approved; N5 pass 2 (6-10) V1 passed; blocked on V2: harness/content-audit/jpn-016-n5-pass2-review.md. Next: 11-15. Not committed.
+
+## 2026-12-14 (latest, JPN-016 N5 pass 1)
+- JPN-016 now covers lessons 1-50 (user, 2026-12-14): N5 passes 1-5 first, then N4 31-50. N4 pass 1 (26-30) approved; N5 pass 1 (1-5) and the N5/N4 switch V1 passed; blocked on V2: harness/content-audit/jpn-016-n5-pass1-review.md. Next: lessons 6-10. Not committed.
+
+## 2026-12-14 (latest, JPN-016 pass 1)
+- JPN-016 reading comprehension for Minna 26-50 in five passes; pass 1 (26-30) and the new japanese-reading section V1 passed (full e2e green); blocked on the user's V2: harness/content-audit/jpn-016-pass1-review.md. Next: 31-35. Not committed; IPA-003 stays blocked.
+
 ## 2026-12-13 (latest, JPN-015 completed)
 - JPN-015 completed: the user approved all 88 N4 kanji (V2). Not committed. IPA-003 stays blocked with its uncommitted work.
 
