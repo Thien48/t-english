@@ -72,6 +72,7 @@
 .toolGrid dd { margin: 0; font-size: calc(1.1rem + var(--font-size-offset, 0px)); font-weight: 500; }
 .toolGrid dd span { display: block; color: var(--muted); font-size: max(14px, calc(var(--text-sm) + var(--font-size-offset, 0px))); font-weight: 400; }
 .grammarSection { display: grid; gap: 12px; padding: 18px 16px 8px; scroll-margin-top: calc(var(--learning-header-height, 64px) + 16px); }
+.grammarSection > *, .grammarLayout > * { min-width: 0; }
 .grammarSection h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: calc(1.25rem + var(--font-size-offset, 0px)); line-height: 1.4; }
 .grammarSection h2 .jp { color: var(--accent); font-size: calc(1rem + var(--font-size-offset, 0px)); font-weight: 500; }
 .rules { margin: 0; padding: 12px 16px 12px 32px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--detail); }
@@ -83,6 +84,13 @@
 .table th { background: var(--detail); color: var(--muted); font-weight: 600; }
 .table td span { display: block; color: var(--muted); }
 .table mark { background: none; color: var(--accent); font-weight: 700; }
+/* Polite → plain example cell: both words on one line, the plain word in full text colour. */
+.table td.example span { white-space: nowrap; }
+.table td.example span { display: inline; }
+.table td.example .plainWord { color: var(--text); font-weight: 600; }
+.table td.example .arrow { margin: 0 6px; color: var(--muted); }
+/* Phones: keep each Japanese form on one line (no break inside Vませんでした); the table region scrolls instead. */
+@media (max-width: 639px) { .formTable td span { white-space: nowrap; } .formTable { min-width: 0; width: max-content; } }
 .pattern { padding-block: 12px; border-top: 1px solid var(--line); }
 .patternHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .patternHead strong { color: var(--text); font-size: calc(1.05rem + var(--font-size-offset, 0px)); }

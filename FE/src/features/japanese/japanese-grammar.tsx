@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useRef, useState } from 'react';
+import { Fragment, useDeferredValue, useRef, useState } from 'react';
 import { AppSelect } from '@/components/app-select';
 import { useLocale } from '@/i18n/locale-provider';
 import { japaneseMinnaCopy } from '@/i18n/japanese-minna';
@@ -11,7 +11,7 @@ import { Marked, PatternText } from './emphasis';
 import { GrammarSectionQuiz } from './japanese-grammar-quiz';
 import { AudioStatus, PageHead, Pager, SpeakButton } from './minna-ui';
 import { useJapaneseSpeech } from './use-japanese-speech';
-import { splitFormula, splitRow } from './conjugation-ending';
+import { splitExample, splitFormula, splitRow } from './conjugation-ending';
 import type { GrammarTable } from './minna-content';
 import styles from './japanese-minna.module.css';
 
@@ -59,10 +59,14 @@ export function JapaneseGrammar() {
     </tr>; })}</tbody>
   </table></div>;
   // Conjugation rows colour the changing ending; formula cells (Vます, Aな・Nだ) keep V/A/N plain and colour the ending.
-  const formTable = (table: GrammarTable, label: string) => <div className={styles.tableWrap} role="region" aria-label={label} tabIndex={0}><table className={styles.table}>
+  const formTable = (table: GrammarTable, label: string) => <div className={styles.tableWrap} role="region" aria-label={label} tabIndex={0}><table className={`${styles.table} ${styles.formTable}`}>
     <thead><tr>{table.head.map((cell, index) => <th scope="col" key={index} lang="vi">{cell}</th>)}</tr></thead>
     <tbody>{table.rows.map(row => { const parts = splitRow(row.slice(1)); return <tr key={row[0]}>{row.map((cell, index) => {
       if (index === 0) return <th scope="row" key={index} lang="vi">{cell}</th>;
+      const example = parts ? null : splitExample(cell);
+      if (example) return <td key={index} lang="ja" className={`${styles.jp} ${styles.example}`}>{example.map((part, at) => <Fragment key={at}>
+        {at > 0 && <span className={styles.arrow} aria-hidden="true">→</span>}<span className={at > 0 ? styles.plainWord : undefined}>{part.stem}{part.ending && <mark>{part.ending}</mark>}</span>
+      </Fragment>)}</td>;
       const formula = parts ? null : splitFormula(cell);
       return <td key={index} lang="ja" className={styles.jp}>{parts ? parts[index - 1].map((part, at) => <span key={at}>{at > 0 && ' / '}{part.stem}{part.ending && <mark>{part.ending}</mark>}</span>)
         : formula ? <span>{formula.stem}<mark>{formula.ending}</mark></span> : cell}</td>;

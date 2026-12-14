@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitFormula, splitRow } from "@/features/japanese/conjugation-ending";
+import { splitExample, splitFormula, splitRow } from "@/features/japanese/conjugation-ending";
 import { grammarSections } from "@/features/japanese/minna-content";
 
 const endings = (forms: string[]) => splitRow(forms)?.map(parts => parts.map(part => part.ending).join(" / "));
@@ -33,10 +33,21 @@ describe("conjugation endings in grammar tables", () => {
     expect(splitFormula("Vても|いいです")).toEqual({ stem: "Vても", ending: "いいです" });
     expect(splitFormula("V|ない？")).toEqual({ stem: "V", ending: "ない？" });
     // The special-pattern table colours only what changes, as in the lesson slide.
-    expect(compares[3].rows.map(row => row.slice(1).map(cell => splitFormula(cell)!.ending))).toEqual([
+    expect(compares[3].rows.map(row => row.slice(1, 3).map(cell => splitFormula(cell)!.ending))).toEqual([
       ["ください", "て"], ["ください", "ないで"], ["いいです", "いい"], ["いいです", "いい"], ["います", "いる"], ["なりません", "ならない"],
       ["できます", "できる"], ["できません", "できない"], ["ませんか？", "ない？"], ["あります", "ある"], ["ありません", "ない"]]);
-    expect(compares[0].rows.map(row => row.slice(1))).toEqual([["Vます", "Vる"], ["Vません", "Vない"], ["Vました", "Vた"], ["Vませんでした", "Vなかった"]]);
-    for (const section of grammarSections) for (const table of section.compares ?? []) for (const row of table.rows) for (const cell of row.slice(1)) expect(splitFormula(cell), cell).not.toBeNull();
+    expect(compares[0].rows.map(row => row.slice(1, 3))).toEqual([["Vます", "Vる"], ["Vません", "Vない"], ["Vました", "Vた"], ["Vませんでした", "Vなかった"]]);
+    // Every comparison table has the same columns, and every row ends with a real polite → plain example.
+    for (const table of compares) {
+      expect(table.head).toEqual(["", "Thể lịch sự", "Thể thường", "Ví dụ"]);
+      for (const row of table.rows) {
+        for (const cell of row.slice(1, 3)) expect(splitFormula(cell), cell).not.toBeNull();
+        expect(splitExample(row[3]), row[3]).not.toBeNull();
+      }
+    }
+    expect(compares.slice(0, 3).map(table => table.rows.map(row => row[0]))).toEqual(Array(3).fill(["Khẳng định", "Phủ định", "Quá khứ", "Quá khứ phủ định"]));
+    expect(splitExample("かきます → かく")).toEqual([{ stem: "か", ending: "きます" }, { stem: "か", ending: "く" }]);
+    expect(splitExample("まってください → まって")).toEqual([{ stem: "まって", ending: "ください" }, { stem: "まって", ending: "" }]);
+    expect(splitExample("Vます")).toBeNull();
   });
 });

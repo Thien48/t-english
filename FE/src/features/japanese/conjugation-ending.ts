@@ -38,3 +38,14 @@ export function splitFormula(cell: string): FormPart | null {
   const match = cell.match(/^(Aな・N|V|A|N)(.+)$/);
   return match && /^[぀-ヿ]/.test(match[2]) ? { stem: match[1], ending: match[2] } : null;
 }
+
+/**
+ * An example cell "かきます → かく": both words split at their shared start, so the table colours what changes
+ * (か|きます → か|く). Null when the cell is not an example.
+ */
+export function splitExample(cell: string): [FormPart, FormPart] | null {
+  const words = cell.split(" → ");
+  if (words.length !== 2) return null;
+  const stem = keepMasu(commonPrefix(words), words);
+  return [{ stem, ending: words[0].slice(stem.length) }, { stem, ending: words[1].slice(stem.length) }];
+}
