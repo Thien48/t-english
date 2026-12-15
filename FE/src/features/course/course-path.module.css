@@ -10,11 +10,10 @@
 .muted { margin: 0; color: var(--muted); font-size: var(--path-small); line-height: 1.5; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .textLink { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; }
 .button:hover { border-color: var(--accent); }
-.primary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 18px; border: 1px solid var(--action); border-radius: var(--radius-control); background: var(--action); color: var(--on-action) !important; font-weight: 700; text-decoration: none; }
+.primary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 18px; border: 1px solid var(--action); border-radius: var(--radius-control); background: var(--action); color: var(--on-action) !important; font: inherit; font-weight: 700; text-align: left; cursor: pointer; text-decoration: none; }
 .primary:hover { border-color: var(--action-hover); background: var(--action-hover); }
 .primary > span { min-width: 0; }
 .nextName { font-weight: 600; }
@@ -38,35 +37,8 @@
 .meter { height: 8px; overflow: hidden; border-radius: 999px; background: var(--line); }
 .meter > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
 .doneNote { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 14px; border-radius: var(--radius-control); background: var(--soft); color: var(--accent); font-weight: 600; }
-.lessons { display: grid; margin: 0; padding: 0; list-style: none; }
-/* COURSE-007 path map: one node per lesson on a line; node centres sit 28px below the row top (6px padding + half of
-   the 44px target). Done nodes are filled with a tick and the segment after them is accent; the next lesson has a ring
-   and an "up next" tag; upcoming nodes are hollow (dashed when they complete on their own). */
-.lesson { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 8px; min-height: 60px; padding: 6px 0; }
-.lesson:not(:last-child)::before { content: ""; position: absolute; top: 28px; bottom: -28px; left: 21px; width: 2px; background: var(--line); }
-.lesson[data-state="done"]:not(:last-child)::before { background: var(--accent); }
-.lessonIcon { flex: none; color: var(--accent); }
-.lessonText { display: grid; gap: 2px; min-width: 0; padding-top: 4px; }
-.slot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; color: var(--muted); font-size: var(--path-small); }
-.nextTag { padding: 0 8px; border-radius: 999px; background: var(--action); color: var(--on-action); font-weight: 700; }
-.lessonLink { display: inline-flex; align-items: center; min-height: 32px; color: var(--text) !important; font-weight: 600; line-height: 1.35; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-.lessonLink:hover { color: var(--accent) !important; text-decoration-color: currentColor; }
-.lesson[data-done] .lessonLink { color: var(--muted) !important; }
-.tick, .state { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; }
-.tick { cursor: pointer; }
-.tick input, .tickIcon { grid-area: 1 / 1; }
-.tick input, .node { width: 28px; height: 28px; margin: 0; border: 2px solid var(--muted); border-radius: 50%; background: var(--surface); }
-.tick input { appearance: none; cursor: pointer; }
-.node { display: grid; place-items: center; border-style: dashed; color: var(--on-action); }
-.tick input:checked, .lesson[data-state="done"] .node { border: 0; background: var(--accent); }
-.tickIcon { color: var(--on-action); opacity: 0; pointer-events: none; }
-.tick input:checked + .tickIcon { opacity: 1; }
-.lesson[data-state="next"] .node, .lesson[data-state="next"] .tick input { border: 3px solid var(--accent); box-shadow: 0 0 0 4px var(--soft); }
-@media (forced-colors: active) {
-  .tick input:checked, .lesson[data-state="done"] .node { background: Highlight; }
-  .tickIcon, .node { color: HighlightText; }
-  .lesson:not(:last-child)::before { background: CanvasText; }
-}
+/* The map itself is components/path-map.module.css (COURSE-008); it sizes to this container. */
+.lessons { container-type: inline-size; min-width: 0; }
 
 /* All units, grouped by stage and collapsed */
 .stages { display: grid; gap: 10px; }

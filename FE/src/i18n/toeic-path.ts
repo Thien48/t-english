@@ -46,7 +46,7 @@ const vi: Copy = {
   formatNote: 'Theo ETS: 200 câu, điểm 10–990. Speaking/Writing là bài thi riêng.',
   localNote: 'Tiến độ lộ trình được lưu trong trình duyệt này.', reviewNote: 'Lộ trình và hướng dẫn do AI soạn theo kế hoạch · Chưa được duyệt', contentLang: 'vi',
   facts: [{ label: 'Thời lượng', value: '52 tuần' }, { label: 'Mỗi ngày', value: '~1 giờ' }, { label: 'Lộ trình', value: '6 chặng' }],
-  tasksHint: 'Bộ từ tự đánh dấu xong khi bạn qua bài Dễ hoặc Khó. Việc khác, bạn tự đánh dấu.', pickStage: 'Chọn chặng để xem các tuần', weeksOf: id => `Các tuần của chặng ${id}`, beforeStart: 'Trước điểm bắt đầu',
+  tasksHint: 'Bộ từ tự đánh dấu xong khi bạn qua bài Dễ (1 sao) hoặc Khó (2 sao). Việc khác, bạn tự đánh dấu.', pickStage: 'Chọn chặng để xem các tuần', weeksOf: id => `Các tuần của chặng ${id}`, beforeStart: 'Trước điểm bắt đầu',
 };
 
 const en: Copy = {
@@ -78,7 +78,7 @@ const en: Copy = {
   formatNote: 'Per ETS: 200 items, scores 10–990. Speaking/Writing is a separate test.',
   localNote: 'Path progress is saved in this browser.', reviewNote: 'Path and guidance written by AI from the plan · Awaiting review', contentLang: 'en',
   facts: [{ label: 'Length', value: '52 weeks' }, { label: 'Each day', value: '~1 hour' }, { label: 'Path', value: '6 stages' }],
-  tasksHint: 'Word sets complete when you pass Easy or Hard practice; tick the other tasks yourself.', pickStage: 'Choose a stage to see its weeks', weeksOf: id => `Weeks in stage ${id}`, beforeStart: 'Before your start',
+  tasksHint: 'Word sets complete when you pass Easy (1 star) or Hard (2 stars) practice; tick the other tasks yourself.', pickStage: 'Choose a stage to see its weeks', weeksOf: id => `Weeks in stage ${id}`, beforeStart: 'Before your start',
 };
 
 const es: Copy = {
@@ -108,7 +108,7 @@ const es: Copy = {
   formatNote: 'Según ETS: 200 preguntas, puntuación 10–990. Speaking/Writing es otro examen.',
   localNote: 'El progreso de la ruta se guarda en este navegador.', reviewNote: 'Ruta y guía redactadas por IA según el plan · Pendiente de revisión',
   facts: [{ label: 'Duración', value: '52 semanas' }, { label: 'Cada día', value: '~1 hora' }, { label: 'Ruta', value: '6 etapas' }],
-  tasksHint: 'Las series de palabras se completan al superar la práctica fácil o difícil; marca tú las demás tareas.', pickStage: 'Elige una etapa para ver sus semanas', weeksOf: id => `Semanas de la etapa ${id}`, beforeStart: 'Antes de tu inicio',
+  tasksHint: 'Las series de palabras se completan al superar la práctica fácil (1 estrella) o difícil (2 estrellas); marca tú las demás tareas.', pickStage: 'Elige una etapa para ver sus semanas', weeksOf: id => `Semanas de la etapa ${id}`, beforeStart: 'Antes de tu inicio',
 };
 
 const ja: Copy = {
@@ -139,7 +139,7 @@ const ja: Copy = {
   formatNote: 'ETSによる：200問、スコア10–990。Speaking/Writingは別試験です。',
   localNote: '進捗はこのブラウザに保存されます。', reviewNote: 'ロードマップとガイドは計画に基づきAIが作成 · 確認待ち',
   facts: [{ label: '期間', value: '52週間' }, { label: '毎日', value: '約1時間' }, { label: '構成', value: '6ステージ' }],
-  tasksHint: '単語セットはやさしい練習かむずかしい練習に合格すると完了します。ほかのタスクは自分でチェックします。', pickStage: 'ステージを選ぶと週が表示されます', weeksOf: id => `ステージ ${id} の週`, beforeStart: '開始週より前',
+  tasksHint: '単語セットはやさしい練習（星1）かむずかしい練習（星2）に合格すると完了します。ほかのタスクは自分でチェックします。', pickStage: 'ステージを選ぶと週が表示されます', weeksOf: id => `ステージ ${id} の週`, beforeStart: '開始週より前',
 };
 
 export const toeicPathCopy: Record<Locale, Copy> = { vi, en, es, ja };

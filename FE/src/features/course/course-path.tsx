@@ -22,7 +22,7 @@ import { SPEAKING_DESCRIPTORS_URL, speakingDescriptors, WRITING_DESCRIPTORS_URL,
 import { useLastMockResult } from "@/features/tests/mock-result";
 import { hrefOf, labelOf } from "./course-links";
 import { rememberPathTarget } from "@/components/path-return";
-import { pathNextCopy } from "@/i18n/path-next";
+import { PathMap, type PathMapItem } from "@/components/path-map";
 import styles from "./course-path.module.css";
 
 /** COURSE-007: the opened lesson can then offer the next one when it ends. */
@@ -78,6 +78,9 @@ export function CoursePath() {
   const done = unitDone(unit, sources); const total = unit.lessons.length;
   const next = nextLesson(unit, sources);
   const everything = units.every(item => item.number < store.start! || unitDone(item, sources) === item.lessons.length);
+  // A finished unit leads on to the first unfinished one, like a finished week in the TOEIC path (COURSE-008).
+  const leadsOn = !next && !everything && current.number > unit.number;
+  const toCurrent = () => { setViewUnit(null); moveFocus.current = true; };
   const nextLabel = next ? labelOf(next, unit, t, content, ipaLabels, wordsLabel) : null;
 
   return <section className={styles.page} aria-labelledby="course-path-title">
@@ -92,19 +95,20 @@ export function CoursePath() {
         const body = <><span>{t.continue}<span className={styles.nextName}>: {t.slots[next.slot]} · <span lang={nextLabel?.lang}>{nextLabel?.text}</span></span></span><ArrowRight size={18} aria-hidden="true" /></>;
         return href.startsWith("#") ? <a className={styles.primary} data-action="primary" href={href}>{body}</a> : <Link className={styles.primary} data-action="primary" href={href} onClick={() => remember(next)}>{body}</Link>;
       })() : <p className={styles.doneNote} role="status"><Check size={18} aria-hidden="true" />{everything ? t.allDone : t.finishedUnit}</p>}
+      {leadsOn && <button type="button" className={styles.primary} data-action="primary" onClick={toCurrent}><span>{t.nextUnit(current.number)}</span><ArrowRight size={18} aria-hidden="true" /></button>}
       {unit.stage === "1C" && <FocusPicker focus={focus} chosen={Boolean(store.focus)} onChange={value => store.setFocus(value)} t={t} />}
       {unit.stage.startsWith("2I") && <VariantPicker variant={variant} chosen={Boolean(store.variant)} onChange={value => store.setVariant(value)} t={t} />}
       {unit.number === TOTAL_UNITS && <Recommendation focus={focus} base={base} t={t} />}
-      {/* COURSE-007: the unit drawn as a path map, one node per lesson. */}
-      <ol className={styles.lessons}>{unit.lessons.map(lesson => <LessonRow key={lessonMark(unit, lesson)} upNext={lesson === next ? pathNextCopy[locale].upNext : null} unit={unit} lesson={lesson} sources={sources} t={t} content={content} ipaLabels={ipaLabels} wordsLabel={wordsLabel} base={base} variant={variant} onToggle={value => store.toggle(lessonMark(unit, lesson), value)} />)}</ol>
+      {/* COURSE-008: the unit drawn as a zigzag path map, one node per lesson. A tick pins the unit, so the last one is seen finishing. */}
+      <div className={styles.lessons} key={unit.number}><PathMap mapId={`course-${unit.number}`} items={unit.lessons.map(lesson => mapItem({ unit, lesson, sources, t, content, ipaLabels, wordsLabel, base, variant, onToggle: value => { setViewUnit(unit.number); store.toggle(lessonMark(unit, lesson), value); } }))} /></div>
       {unit.lessons.some(isSelfReview) && <DescriptorReview t={t} content={content} />}
       {unit.lessons.some(isStrategy) && <StrategyPanel unit={unit} t={t} content={content} />}
       {unit.lessons.some(isTimed) && <p className={styles.muted}>{t.timedNote}</p>}
       {unit.stage.startsWith("2T") && <p className={styles.muted}>{t.toeicSource} <a className={styles.textLink} href={ETS_FORMAT_URL} target="_blank" rel="noopener noreferrer">{t.formatLink}</a></p>}
       {unit.strand && <Strand unit={unit} sources={sources} t={t} content={content} ipaLabels={ipaLabels} wordsLabel={wordsLabel} base={base} variant={variant} marks={store.marks} onToggle={store.toggle} />}
       <div className={styles.row}>
-        {!isCurrent && <button type="button" className={styles.button} onClick={() => { setViewUnit(null); moveFocus.current = true; }}>{t.backToCurrent}</button>}
-        {!isCurrent && <button type="button" className={styles.button} onClick={() => { store.setStart(unit.number); setViewUnit(null); moveFocus.current = true; }}>{t.startHere}</button>}
+        {!isCurrent && !leadsOn && <button type="button" className={styles.button} onClick={toCurrent}>{t.backToCurrent}</button>}
+        {!isCurrent && !leadsOn && <button type="button" className={styles.button} onClick={() => { store.setStart(unit.number); setViewUnit(null); moveFocus.current = true; }}>{t.startHere}</button>}
         <button type="button" className={styles.button} onClick={() => setPicking(true)}>{t.changeStart}</button>
       </div>
       <p className={styles.muted}>{t.progressNote} {t.vocabularyNote}</p>
@@ -131,23 +135,22 @@ export function CoursePath() {
   </section>;
 }
 
-function LessonRow({ unit, lesson, upNext, sources, t, content, ipaLabels, wordsLabel, base, variant, onToggle }: {
-  upNext: string | null; unit: CourseUnit; lesson: UnitLesson; sources: ProgressSources; t: CoursePathCopy; content: LearningContentLocale; ipaLabels: Record<string, string>; wordsLabel: (topic: string, n: number) => string; base: string; variant: IeltsVariant; onToggle: (value: boolean) => void;
-}) {
-  const Icon = icons[lesson.slot]; const label = labelOf(lesson, unit, t, content, ipaLabels, wordsLabel);
+/** One lesson for the shared path map (COURSE-008). */
+function mapItem({ unit, lesson, sources, t, content, ipaLabels, wordsLabel, base, variant, onToggle }: {
+  unit: CourseUnit; lesson: UnitLesson; sources: ProgressSources; t: CoursePathCopy; content: LearningContentLocale; ipaLabels: Record<string, string>; wordsLabel: (topic: string, n: number) => string; base: string; variant: IeltsVariant; onToggle: (value: boolean) => void;
+}): PathMapItem {
+  const label = labelOf(lesson, unit, t, content, ipaLabels, wordsLabel);
   const done = isLessonDone(unit, lesson, sources);
   const manual = lesson.slot === "grammar" || lesson.slot === "pronunciation" || lesson.slot === "review";
-  const node = manual ? <label className={styles.tick}><input type="checkbox" checked={done} onChange={event => onToggle(event.target.checked)} aria-label={t.markDone(label.text)} /><Check className={styles.tickIcon} size={16} aria-hidden="true" /></label>
-    : <span className={styles.state}><span className={styles.node}>{done && <Check size={16} aria-hidden="true" />}</span><span className={styles.visuallyHidden}>{done ? t.done : t.notDone}</span></span>;
-  return <li className={styles.lesson} data-done={done ? "" : undefined} data-state={done ? "done" : upNext ? "next" : "upcoming"}>
-    {node}
-    <span className={styles.lessonText}>
-      <span className={styles.slot}><Icon size={16} aria-hidden="true" className={styles.lessonIcon} />{t.slots[lesson.slot]}{lesson.review ? ` · ${t.review}` : ""} · {t.minutes(lesson.minutes)}{upNext && <span className={styles.nextTag}>{upNext}</span>}</span>
-      {/* An in-page link (the self-review) is a plain anchor so the browser fires hashchange and the panel opens. */}
-      {hrefOf(base, lesson, variant).startsWith("#") ? <a href={hrefOf(base, lesson, variant)} className={styles.lessonLink} lang={label.lang}>{label.text}</a>
-        : <Link href={hrefOf(base, lesson, variant)} onClick={() => remember(lesson)} className={styles.lessonLink} lang={label.lang}>{label.text}</Link>}
-    </span>
-  </li>;
+  const passed = lesson.slot === "vocabulary" ? sources.wordProgress[lesson.id] : undefined;
+  return {
+    id: lessonMark(unit, lesson), done, Icon: icons[lesson.slot], title: label.text, titleLang: label.lang,
+    meta: [t.slots[lesson.slot], ...(lesson.review ? [t.review] : []), t.minutes(lesson.minutes)],
+    href: hrefOf(base, lesson, variant), onOpen: () => remember(lesson),
+    tick: manual ? { label: t.markDone(label.text), onChange: onToggle } : undefined,
+    autoLabel: done ? undefined : t.notDone,
+    stars: lesson.slot === "vocabulary" ? (passed?.hard ? 2 : passed?.easy ? 1 : 0) : undefined,
+  };
 }
 
 /** Stage 1C exam focus. Switching only changes units 21–28; every mark is kept because marks are stored per lesson. */
@@ -234,7 +237,7 @@ function Strand({ unit, sources, t, content, ipaLabels, wordsLabel, base, varian
   return <section className={styles.recommendation} aria-labelledby="course-strand-title">
     <h3 id="course-strand-title">{t.strandTitle}</h3>
     <p className={styles.muted}>{t.strandIntro}</p>
-    <ol className={styles.lessons}>{unit.strand!.map(lesson => <LessonRow key={lessonMark(unit, lesson)} upNext={null} unit={unit} lesson={lesson} sources={sources} t={t} content={content} ipaLabels={ipaLabels} wordsLabel={wordsLabel} base={base} variant={variant} onToggle={() => undefined} />)}</ol>
+    <div className={styles.lessons}><PathMap mapId={`course-${unit.number}-strand`} ordered={false} items={unit.strand!.map(lesson => mapItem({ unit, lesson, sources, t, content, ipaLabels, wordsLabel, base, variant, onToggle: () => undefined }))} /></div>
     <fieldset className={styles.focus}>
       <legend>{t.strandSelf}</legend>
       {(["speaking", "writing"] as const).map(skill => <div key={skill} className={styles.strandChecks}>

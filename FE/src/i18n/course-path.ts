@@ -8,7 +8,7 @@ export type CoursePathCopy = {
   startTitle: string; startIntro: string; suggested: (level: string) => string; aboveRange: (level: string) => string; examPaths: string; takeCheck: string;
   startOptions: { level: "A0" | "A1" | "A2" | "B1"; label: string; description: string }[]; changeStart: string; cancel: string; startHere: string;
   unit: (n: number) => string; stage: (id: string) => string; minutes: (total: number) => string; doneCount: (done: number, total: number) => string;
-  current: string; continue: string; allDone: string; finishedUnit: string; viewing: string; backToCurrent: string;
+  current: string; continue: string; allDone: string; finishedUnit: string; nextUnit: (n: number) => string; viewing: string; backToCurrent: string;
   slots: Record<LessonSlot, string>; review: string; open: string; markDone: (label: string) => string; done: string; notDone: string;
   checkpoint: (n: number) => string;
   stages: string; showUnit: (n: number, title: string) => string; currentBadge: string;
@@ -37,7 +37,7 @@ export const coursePathCopy: Record<Locale, CoursePathCopy> = {
     startOptions: [{ level: "A0", label: "Unit 1", description: "New to English: sounds, numbers, saying hello." }, { level: "A1", label: "Unit 9", description: "You know the basics and want to talk about the past and plans." }, { level: "A2", label: "Unit 21", description: "Everyday English is fine; start getting ready for TOEIC or IELTS." }, { level: "B1", label: "Unit 28", description: "Take the Phase 1 mock and choose a Phase 2 track." }],
     changeStart: "Change start unit", cancel: "Cancel", startHere: "Start from this unit",
     unit: n => `Unit ${n}`, stage: id => `Stage ${id}`, minutes: minutesEn, doneCount: (done, total) => `${done} of ${total} done`,
-    current: "Your unit", continue: "Continue", allDone: "Every lesson in units 1–28 is done.", finishedUnit: "This unit is done.", viewing: "Viewing", backToCurrent: "Back to my unit",
+    current: "Your unit", continue: "Continue", allDone: "Every lesson in units 1–28 is done.", finishedUnit: "This unit is done.", nextUnit: n => `Go to unit ${n}`, viewing: "Viewing", backToCurrent: "Back to my unit",
     slots: { vocabulary: "Words", pronunciation: "Pronunciation", grammar: "Grammar", listening: "Listening", reading: "Reading", speaking: "Speaking", writing: "Writing", review: "Checkpoint" },
     review: "review", open: "Open", markDone: label => `Mark “${label}” as done`, done: "Done", notDone: "Not done",
     checkpoint: n => `Checkpoint: units ${n - 3}–${n}`,
@@ -53,7 +53,7 @@ export const coursePathCopy: Record<Locale, CoursePathCopy> = {
     variantNote: "Switching changes only Reading and Writing Task 1; your other marks stay.", variantDefault: "Units 29–72 follow Academic until you choose. Switching changes only Reading and Writing Task 1.",
     descriptorsTitle: "Self-review: IELTS band descriptors (bands 5–7)", descriptorsIntro: "Read your last essay or listen to your recording and find the line that fits it best for each criterion. These are our short paraphrases; the links open the full public descriptors.",
     noBand: "This is not a band score. A reliable band for Writing or Speaking needs a qualified teacher (AI feedback is not available in the app).", descriptorsWriting: "Writing", descriptorsSpeaking: "Speaking", band: n => `Band ${n}:`,
-    descriptorsLink: { writing: "Full Writing band descriptors (IELTS, PDF)", speaking: "Full Speaking band descriptors (PDF)" },    progressNote: "Skill lessons are marked when you finish them; word sets when you mark every word easy. Tick grammar, sounds and checkpoints yourself.",
+    descriptorsLink: { writing: "Full Writing band descriptors (IELTS, PDF)", speaking: "Full Speaking band descriptors (PDF)" },    progressNote: "Skill lessons are marked when you finish them; word sets when you pass Easy (1 star) or Hard (2 stars). Tick grammar, sounds and checkpoints yourself.",
     guestNote: "Guest mode: your start unit and ticks last until you close this page.", syncFailed: "Lessons finished on other devices could not be loaded; marks from this browser are shown.",
     vocabularyNote: "Word sets are shared with the TOEIC path.",
     toeicTrackHere: "The TOEIC 650 track continues here from unit 29 (Listening & Reading).", toeicSource: "Units 29–52 follow the weeks of the TOEIC 650 path: part-by-part work, then the eight-week schedule to 650 (eStudyMe) and a final review. Same lessons and word sets as that path.", formatLink: "Official TOEIC Listening & Reading format (ETS)",
@@ -69,7 +69,7 @@ export const coursePathCopy: Record<Locale, CoursePathCopy> = {
     startOptions: [{ level: "A0", label: "Unit 1", description: "Mới bắt đầu: âm, con số, chào hỏi." }, { level: "A1", label: "Unit 9", description: "Đã biết cơ bản, muốn nói về quá khứ và kế hoạch." }, { level: "A2", label: "Unit 21", description: "Đã dùng được tiếng Anh hằng ngày; bắt đầu chuẩn bị TOEIC hoặc IELTS." }, { level: "B1", label: "Unit 28", description: "Làm bài thi thử chặng 1 và chọn lộ trình chặng 2." }],
     changeStart: "Đổi unit bắt đầu", cancel: "Huỷ", startHere: "Bắt đầu từ unit này",
     unit: n => `Unit ${n}`, stage: id => `Chặng ${id}`, minutes: minutesVi, doneCount: (done, total) => `Xong ${done}/${total}`,
-    current: "Unit của bạn", continue: "Tiếp tục", allDone: "Bạn đã xong mọi bài của unit 1–28.", finishedUnit: "Unit này đã xong.", viewing: "Đang xem", backToCurrent: "Về unit của tôi",
+    current: "Unit của bạn", continue: "Tiếp tục", allDone: "Bạn đã xong mọi bài của unit 1–28.", finishedUnit: "Unit này đã xong.", nextUnit: n => `Sang unit ${n}`, viewing: "Đang xem", backToCurrent: "Về unit của tôi",
     slots: { vocabulary: "Từ vựng", pronunciation: "Phát âm", grammar: "Ngữ pháp", listening: "Nghe", reading: "Đọc", speaking: "Nói", writing: "Viết", review: "Kiểm tra" },
     review: "ôn lại", open: "Mở", markDone: label => `Đánh dấu đã xong “${label}”`, done: "Đã xong", notDone: "Chưa xong",
     checkpoint: n => `Bài kiểm tra unit ${n - 3}–${n}`,
@@ -85,7 +85,7 @@ export const coursePathCopy: Record<Locale, CoursePathCopy> = {
     variantNote: "Khi đổi, chỉ phần Đọc và Writing Task 1 thay đổi; các dấu khác vẫn giữ.", variantDefault: "Unit 29–72 theo Academic cho đến khi bạn chọn. Khi đổi, chỉ phần Đọc và Writing Task 1 thay đổi.",
     descriptorsTitle: "Tự rà: band descriptors IELTS (band 5–7)", descriptorsIntro: "Đọc lại bài viết gần nhất hoặc nghe lại bản ghi âm, rồi tìm dòng mô tả khớp nhất với từng tiêu chí. Đây là phần diễn giải ngắn của chúng tôi; link mở bản đầy đủ công khai.",
     noBand: "Đây không phải điểm band. Muốn có band đáng tin cho Viết hoặc Nói cần giáo viên có chuyên môn (ứng dụng chưa có phản hồi AI).", descriptorsWriting: "Viết", descriptorsSpeaking: "Nói", band: n => `Band ${n}:`,
-    descriptorsLink: { writing: "Band descriptors Writing đầy đủ (IELTS, PDF)", speaking: "Band descriptors Speaking đầy đủ (PDF)" },    progressNote: "Bài kỹ năng tự đánh dấu khi bạn học xong; bộ từ khi mọi từ được đánh dấu dễ. Ngữ pháp, phát âm và bài kiểm tra thì bạn tự đánh dấu.",
+    descriptorsLink: { writing: "Band descriptors Writing đầy đủ (IELTS, PDF)", speaking: "Band descriptors Speaking đầy đủ (PDF)" },    progressNote: "Bài kỹ năng tự đánh dấu khi bạn học xong; bộ từ khi bạn qua bài Dễ (1 sao) hoặc Khó (2 sao). Ngữ pháp, phát âm và bài kiểm tra thì bạn tự đánh dấu.",
     guestNote: "Chế độ khách: unit bắt đầu và dấu đã xong chỉ giữ đến khi bạn đóng trang.", syncFailed: "Không tải được bài đã học trên thiết bị khác; đang hiện dấu của trình duyệt này.",
     vocabularyNote: "Bộ từ dùng chung với lộ trình TOEIC.",
     toeicTrackHere: "Lộ trình TOEIC 650 tiếp tục ngay tại đây từ unit 29 (Nghe & Đọc).", toeicSource: "Unit 29–52 đi theo các tuần của lộ trình TOEIC 650: luyện từng Part, rồi lịch 8 tuần đến 650 (eStudyMe) và phần ôn cuối. Dùng chung bài học và bộ từ với lộ trình đó.", formatLink: "Cấu trúc đề TOEIC Listening & Reading chính thức (ETS)",
@@ -101,7 +101,7 @@ export const coursePathCopy: Record<Locale, CoursePathCopy> = {
     startOptions: [{ level: "A0", label: "Unidad 1", description: "Empiezas de cero: sonidos, números, saludos." }, { level: "A1", label: "Unidad 9", description: "Conoces lo básico y quieres hablar del pasado y de planes." }, { level: "A2", label: "Unidad 21", description: "Te defiendes en el día a día; empieza a prepararte para TOEIC o IELTS." }, { level: "B1", label: "Unidad 28", description: "Haz el simulacro de la fase 1 y elige un itinerario de la fase 2." }],
     changeStart: "Cambiar la unidad inicial", cancel: "Cancelar", startHere: "Empezar en esta unidad",
     unit: n => `Unidad ${n}`, stage: id => `Etapa ${id}`, minutes: minutesEs, doneCount: (done, total) => `${done} de ${total} hechas`,
-    current: "Tu unidad", continue: "Continuar", allDone: "Has terminado todas las lecciones de las unidades 1–28.", finishedUnit: "Esta unidad está terminada.", viewing: "Viendo", backToCurrent: "Volver a mi unidad",
+    current: "Tu unidad", continue: "Continuar", allDone: "Has terminado todas las lecciones de las unidades 1–28.", finishedUnit: "Esta unidad está terminada.", nextUnit: n => `Ir a la unidad ${n}`, viewing: "Viendo", backToCurrent: "Volver a mi unidad",
     slots: { vocabulary: "Palabras", pronunciation: "Pronunciación", grammar: "Gramática", listening: "Comprensión auditiva", reading: "Lectura", speaking: "Expresión oral", writing: "Escritura", review: "Control" },
     review: "repaso", open: "Abrir", markDone: label => `Marcar “${label}” como hecha`, done: "Hecha", notDone: "Pendiente",
     checkpoint: n => `Control: unidades ${n - 3}–${n}`,
@@ -117,7 +117,7 @@ export const coursePathCopy: Record<Locale, CoursePathCopy> = {
     variantNote: "Al cambiar, solo cambian la lectura y la Writing Task 1; tus otras marcas se mantienen.", variantDefault: "Las unidades 29–72 siguen Academic hasta que elijas. Al cambiar, solo cambian la lectura y la Writing Task 1.",
     descriptorsTitle: "Autoevaluación: descriptores de banda de IELTS (bandas 5–7)", descriptorsIntro: "Relee tu último texto o escucha tu grabación y busca la línea que mejor encaja en cada criterio. Son paráfrasis breves nuestras; los enlaces abren los descriptores públicos completos.",
     noBand: "No es una nota de banda. Una banda fiable de Writing o Speaking necesita un profesor cualificado (la aplicación no tiene evaluación con IA).", descriptorsWriting: "Escritura", descriptorsSpeaking: "Expresión oral", band: n => `Banda ${n}:`,
-    descriptorsLink: { writing: "Descriptores completos de Writing (IELTS, PDF)", speaking: "Descriptores completos de Speaking (PDF)" },    progressNote: "Las lecciones de destrezas se marcan al terminarlas; las series de palabras, al marcar todas como fáciles. La gramática, los sonidos y los controles los marcas tú.",
+    descriptorsLink: { writing: "Descriptores completos de Writing (IELTS, PDF)", speaking: "Descriptores completos de Speaking (PDF)" },    progressNote: "Las lecciones de destrezas se marcan al terminarlas; las series de palabras, al superar la práctica fácil (1 estrella) o difícil (2 estrellas). La gramática, los sonidos y los controles los marcas tú.",
     guestNote: "Modo invitado: la unidad inicial y las marcas duran hasta que cierres esta página.", syncFailed: "No se pudieron cargar las lecciones terminadas en otros dispositivos; se muestran las de este navegador.",
     vocabularyNote: "Las series de palabras se comparten con el itinerario TOEIC.",
     toeicTrackHere: "El itinerario TOEIC 650 continúa aquí desde la unidad 29 (comprensión auditiva y lectura).", toeicSource: "Las unidades 29–52 siguen las semanas del itinerario TOEIC 650: trabajo parte por parte, después el plan de ocho semanas hasta 650 (eStudyMe) y un repaso final. Mismas lecciones y series de palabras que ese itinerario.", formatLink: "Formato oficial del TOEIC Listening & Reading (ETS)",
@@ -133,7 +133,7 @@ export const coursePathCopy: Record<Locale, CoursePathCopy> = {
     startOptions: [{ level: "A0", label: "ユニット 1", description: "英語は初めて：音、数字、あいさつ。" }, { level: "A1", label: "ユニット 9", description: "基礎は分かり、過去や予定について話したい。" }, { level: "A2", label: "ユニット 21", description: "日常の英語は大丈夫。TOEIC か IELTS の準備を始める。" }, { level: "B1", label: "ユニット 28", description: "フェーズ 1 模擬テストを受け、フェーズ 2 の道筋を選ぶ。" }],
     changeStart: "開始ユニットを変更", cancel: "キャンセル", startHere: "このユニットから始める",
     unit: n => `ユニット ${n}`, stage: id => `ステージ ${id}`, minutes: minutesJa, doneCount: (done, total) => `${total} 件中 ${done} 件完了`,
-    current: "現在のユニット", continue: "続ける", allDone: "ユニット 1〜28 のレッスンはすべて完了しました。", finishedUnit: "このユニットは完了しました。", viewing: "表示中", backToCurrent: "自分のユニットに戻る",
+    current: "現在のユニット", continue: "続ける", allDone: "ユニット 1〜28 のレッスンはすべて完了しました。", finishedUnit: "このユニットは完了しました。", nextUnit: n => `ユニット ${n} へ`, viewing: "表示中", backToCurrent: "自分のユニットに戻る",
     slots: { vocabulary: "単語", pronunciation: "発音", grammar: "文法", listening: "リスニング", reading: "リーディング", speaking: "スピーキング", writing: "ライティング", review: "確認テスト" },
     review: "復習", open: "開く", markDone: label => `「${label}」を完了にする`, done: "完了", notDone: "未完了",
     checkpoint: n => `確認テスト：ユニット ${n - 3}〜${n}`,
@@ -149,7 +149,7 @@ export const coursePathCopy: Record<Locale, CoursePathCopy> = {
     variantNote: "切り替えるとリーディングと Writing Task 1 だけが変わり、ほかの記録は残ります。", variantDefault: "選ぶまでユニット 29〜72 は Academic です。切り替えるとリーディングと Writing Task 1 だけが変わります。",
     descriptorsTitle: "自己チェック：IELTS バンド記述（バンド 5〜7）", descriptorsIntro: "最後に書いた文章や録音を見直し、各観点で最も当てはまる行を探してください。これは短い言い換えで、リンクから公開されている全文を開けます。",
     noBand: "これはバンドスコアではありません。ライティングやスピーキングの信頼できるバンドには資格のある教師が必要です（アプリに AI 評価はありません）。", descriptorsWriting: "ライティング", descriptorsSpeaking: "スピーキング", band: n => `バンド ${n}：`,
-    descriptorsLink: { writing: "ライティングのバンド記述（全文、IELTS、PDF）", speaking: "スピーキングのバンド記述（全文、PDF）" },    progressNote: "技能レッスンは終えると完了になります。単語セットはすべての語を「簡単」にすると完了です。文法・発音・確認テストは自分でチェックします。",
+    descriptorsLink: { writing: "ライティングのバンド記述（全文、IELTS、PDF）", speaking: "スピーキングのバンド記述（全文、PDF）" },    progressNote: "技能レッスンは終えると完了になります。単語セットはやさしい練習（星1）かむずかしい練習（星2）に合格すると完了です。文法・発音・確認テストは自分でチェックします。",
     guestNote: "ゲストモード：開始ユニットとチェックはこのページを閉じるまで保持されます。", syncFailed: "他の端末で終えたレッスンを読み込めませんでした。このブラウザの記録を表示しています。",
     vocabularyNote: "単語セットは TOEIC の道筋と共通です。",
     toeicTrackHere: "TOEIC 650 の道筋はユニット 29 からここで続きます（リスニング＆リーディング）。", toeicSource: "ユニット 29〜52 は TOEIC 650 の道筋の週に沿っています。パートごとの練習、650 までの 8 週間の計画（eStudyMe）、最後の復習です。レッスンと単語セットはその道筋と共通です。", formatLink: "TOEIC Listening & Reading の公式形式（ETS）",

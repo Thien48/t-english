@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRef, useState } from 'react';
-import { ArrowRight, BookOpen, BookText, Check, ChevronRight, ExternalLink, Headphones, Layers, Lightbulb, Mic2, PenLine, Radio, Timer, type LucideIcon } from 'lucide-react';
+import { ArrowRight, BookOpen, BookText, Check, ExternalLink, Headphones, Layers, Lightbulb, Mic2, PenLine, Radio, Timer, type LucideIcon } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
 import { useGuest } from '@/features/guest/guest-context';
 import { useLevelCheckRecord } from '@/features/onboarding/use-level-check-record';
@@ -14,7 +14,7 @@ import { guideLang, stageGuides, strategyTips, toeicParts, type GuideLang } from
 import { buildSchedule, currentWeek, ETS_FORMAT_URL, grammarFor, isTaskDone, pathStages, setInfo, stageOf, startWeekForLevel, taskHref, TOTAL_WEEKS, type PathTask, type StageId, type TaskKind } from './schedule';
 import { useToeicPathStore } from './use-toeic-path-store';
 import { rememberPathTarget } from '@/components/path-return';
-import { pathNextCopy } from '@/i18n/path-next';
+import { PathMap, type PathMapItem } from '@/components/path-map';
 import { taskLabel } from './task-label';
 import styles from './toeic-path.module.css';
 
@@ -80,6 +80,7 @@ export function ToeicPath() {
   const isDone = (task: PathTask) => isTaskDone(task, done, progress, finished);
   const current = currentWeek(store.start, done, progress, finished);
   const shown = viewWeek ?? current;
+  const away = shown !== current;
   const tasks = weeks[shown - 1];
   const stage = stageOf(shown);
   const guide = stageGuides[stage.id];
@@ -95,6 +96,8 @@ export function ToeicPath() {
   const picked = pathStages.find(item => item.id === (stagePick ?? stage.id))!;
 
   function showWeek(week: number) { setViewWeek(week === current ? null : week); setStagePick(null); cardHeading.current?.focus(); cardHeading.current?.scrollIntoView({ block: 'start' }); }
+  // The last tick of a week keeps that week on screen, so its finish is seen and focus stays put (COURSE-008).
+  function toggle(task: PathTask, value: boolean) { setViewWeek(shown); store.toggle(task.id, value); }
   // Guidance tasks have no page to open: the primary action opens their notes in place.
   function openInline(task: PathTask) {
     const details = document.querySelector<HTMLDetailsElement>(`[data-path-task="${task.id}"] details`);
@@ -118,10 +121,10 @@ export function ToeicPath() {
             <ProgressRing done={doneCount} total={tasks.length} />
           </div>
 
-          {viewWeek && <div className={styles.viewing}><p>{t.viewing(shown)}</p><button type="button" className={styles.button} onClick={() => showWeek(current)}>{t.backToCurrent}</button></div>}
+          {away && <div className={styles.viewing}><p>{t.viewing(shown)}</p><button type="button" className={styles.button} onClick={() => showWeek(current)}>{!next && current === shown + 1 ? t.nextWeek(current) : t.backToCurrent}</button></div>}
           {allDone ? <p className={styles.success}><Check size={18} aria-hidden="true" /> {t.pathDone}</p>
             : !next ? <p className={styles.success}><Check size={18} aria-hidden="true" /> {t.weekDone}</p>
-            : !viewWeek && (nextHref
+            : !away && (nextHref
               ? <Link className={`${styles.button} ${styles.primary} ${styles.cta}`} href={nextHref} onClick={() => remember(next)}><span>{nextLabel}</span><ArrowRight size={18} aria-hidden="true" /></Link>
               : <button type="button" className={`${styles.button} ${styles.primary} ${styles.cta}`} onClick={() => openInline(next)}><span>{nextLabel}</span><ArrowRight size={18} aria-hidden="true" /></button>)}
 
@@ -129,8 +132,7 @@ export function ToeicPath() {
             <h3>{t.tasksTitle}</h3>
             <p className={styles.muted}>{t.tasksHint}</p>
           </div>
-          {/* COURSE-007: the week drawn as a path map, one node per task; done, up next and upcoming read as icon and text too. */}
-          <ol className={styles.tasks} key={shown}>{tasks.map(task => <TaskRow key={task.id} task={task} t={t} lang={lang} href={hrefOf(task)} done={isDone(task)} upNext={task === next ? pathNextCopy[locale].upNext : null} onToggle={value => store.toggle(task.id, value)} />)}</ol>
+          <div className={styles.tasks} key={shown}><PathMap mapId={`toeic-${shown}`} items={tasks.map(task => mapItem({ task, t, lang, href: hrefOf(task), done: isDone(task), record: progress[task.ref], onToggle: value => toggle(task, value) }))} /></div>
         </AppCard>
 
         <details className={styles.panel}>
@@ -221,29 +223,24 @@ function ProgressRing({ done, total }: { done: number; total: number }) {
   </span>;
 }
 
-function TaskRow({ task, t, lang, href, done, upNext, onToggle }: { task: PathTask; t: Copy; lang: Lang; href: string | null; done: boolean; upNext: string | null; onToggle: (value: boolean) => void }) {
-  const Icon = icons[task.kind];
+/** One task for the shared path map (COURSE-008): its label, its notes when it has no page, and how it gets done. */
+function mapItem({ task, t, lang, href, done, record, onToggle }: { task: PathTask; t: Copy; lang: Lang; href: string | null; done: boolean; record: { easy?: boolean; hard?: boolean } | undefined; onToggle: (value: boolean) => void }): PathMapItem {
   const label = taskLabel(task, t, lang);
-  const metaId = `path-meta-${task.id}`;
   const grammar = task.kind === 'grammar' ? grammarFor(task) : null;
   const strategy = task.kind === 'strategy' ? strategyTips[task.ref] : null;
   const info = task.kind === 'words' ? setInfo.get(task.ref) : null;
-  const text = <>
-    <span className={styles.taskMeta} id={metaId}><Icon size={16} aria-hidden="true" />{t.kinds[task.kind]}{task.review && <span className={styles.reviewTag}>{t.review}</span>} · {t.time(task.minutes)}{done && <span className={styles.srOnly}> · {t.doneBadge}</span>}{upNext && <span className={styles.nextTag}>{upNext}</span>}</span>
-    <span className={styles.taskTitle} lang={englishContent(task.kind) ? 'en' : lang}>{label}</span>
-    {info && <span className={styles.preview} lang="en">{info.preview.join(', ')}…</span>}
-  </>;
-  return <li data-path-task={task.id} data-state={done ? 'done' : upNext ? 'next' : 'upcoming'} className={`${styles.task} ${done ? styles.taskDone : ''}`}>
-    {task.kind === 'words'
-      ? <span className={styles.autoMark}>{done && <Check size={16} aria-hidden="true" />}<span className={styles.srOnly}>{done ? t.autoDone : t.autoPending}</span></span>
-      : <label className={styles.check}><input type="checkbox" checked={done} aria-label={`${t.markDone}: ${label}`} onChange={event => onToggle(event.target.checked)} /><Check className={styles.checkIcon} size={16} aria-hidden="true" /></label>}
-    {href
-      ? <Link className={styles.taskLink} href={href} onClick={() => remember(task)} aria-label={`${t.open}: ${label}`} aria-describedby={metaId}><span className={styles.taskText}>{text}</span><ChevronRight className={styles.chevron} size={20} aria-hidden="true" /></Link>
-      : <div className={styles.taskText}>
-        {text}
-        {grammar && <details className={styles.inline}><summary>{t.showGuide}</summary><p lang={lang}>{grammar.rule[lang]}</p>{grammar.example !== '—' && <p lang="en" className={styles.example}>{grammar.example}</p>}</details>}
-        {strategy && <details className={styles.inline}><summary>{t.showGuide}</summary><ul lang={lang}>{strategy.tips.map(tip => <li key={tip.en}>{tip[lang]}</li>)}</ul></details>}
-        {task.kind === 'mock' && <details className={styles.inline}><summary>{t.showGuide}</summary><p>{t.mockNote}</p><a href={task.external} target="_blank" rel="noreferrer">{t.officialFormat}<ExternalLink size={14} aria-hidden="true" /></a></details>}
-      </div>}
-  </li>;
+  const words = task.kind === 'words';
+  return {
+    id: task.id, done, href, Icon: icons[task.kind], title: label, titleLang: englishContent(task.kind) ? 'en' : lang,
+    meta: [t.kinds[task.kind], ...(task.review ? [t.review] : []), t.time(task.minutes)],
+    preview: info ? `${info.preview.join(', ')}…` : undefined,
+    onOpen: () => remember(task),
+    tick: words ? undefined : { label: `${t.markDone}: ${label}`, onChange: onToggle },
+    autoLabel: done ? t.autoDone : t.autoPending,
+    stars: words ? (record?.hard ? 2 : record?.easy ? 1 : 0) : undefined,
+    children: grammar ? <details className={styles.inline}><summary>{t.showGuide}</summary><p lang={lang}>{grammar.rule[lang]}</p>{grammar.example !== '—' && <p lang="en" className={styles.example}>{grammar.example}</p>}</details>
+      : strategy ? <details className={styles.inline}><summary>{t.showGuide}</summary><ul lang={lang}>{strategy.tips.map(tip => <li key={tip.en}>{tip[lang]}</li>)}</ul></details>
+      : task.kind === 'mock' ? <details className={styles.inline}><summary>{t.showGuide}</summary><p>{t.mockNote}</p><a href={task.external} target="_blank" rel="noreferrer">{t.officialFormat}<ExternalLink size={14} aria-hidden="true" /></a></details>
+      : undefined,
+  };
 }

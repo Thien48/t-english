@@ -1,0 +1,138 @@
+/* COURSE-008 path map. Node and card share a row; the node centre is always half a node below the row top, so the line
+   can be drawn in CSS whatever height a card grows to (long titles, text size L, open notes). Tokens only. */
+.map { --node: 56px; --link: 28px; --bend: 14px; --rest: color-mix(in srgb, var(--muted) 75%, var(--surface));
+  --small: max(14px, calc(var(--text-sm) + var(--font-size-offset, 0px))); --glide: cubic-bezier(.22, .8, .3, 1);
+  display: grid; margin: 0; padding: 10px var(--bend) 0; list-style: none; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.row { position: relative; display: grid; grid-template-columns: var(--node) minmax(0, 1fr); column-gap: var(--link); align-items: start; padding-bottom: 28px; }
+.row:last-child { padding-bottom: 4px; }
+.row:nth-child(even) { grid-template-columns: minmax(0, 1fr) var(--node); }
+.row > .node { grid-area: 1 / 1; }
+.row > .card { grid-area: 1 / 2; }
+.row:nth-child(even) > .node { grid-column: 2; }
+.row:nth-child(even) > .card { grid-column: 1; }
+
+/* The line: node to card, then round the outside to the next node. Dashed ahead of the learner, solid behind. */
+.row::before, .row::after { content: ""; position: absolute; top: calc(var(--node) / 2 - 1px); left: var(--node); width: var(--link); border-top: 2px dashed var(--rest); }
+.row:nth-child(even)::before, .row:nth-child(even)::after { right: var(--node); left: auto; }
+.row::after { display: none; border-top: 2px solid var(--accent); }
+.bend { position: absolute; top: calc(var(--node) / 2 - 1px); right: calc(var(--bend) * -1); width: var(--bend); height: calc(100% + 2px); border: 2px dashed var(--rest); border-left: 0; border-radius: 0 var(--bend) var(--bend) 0; pointer-events: none; }
+.bend::after { content: ""; position: absolute; inset: -2px -2px -2px 0; display: none; border: 2px solid var(--accent); border-left: 0; border-radius: inherit; }
+.row:nth-child(even) > .bend { right: auto; left: calc(var(--bend) * -1); border: 2px dashed var(--rest); border-right: 0; border-radius: var(--bend) 0 0 var(--bend); }
+.row:nth-child(even) > .bend::after { inset: -2px 0 -2px -2px; border: 2px solid var(--accent); border-right: 0; }
+.row[data-state="done"]::after, .row[data-state="done"] > .bend::after { display: block; }
+/* A row that has just finished keeps its dashes under the solid line that runs over them. */
+.row[data-state="done"]:not([data-finished])::before, .row[data-state="done"]:not([data-finished]) > .bend { border-color: transparent; }
+
+/* Node */
+.node { position: relative; z-index: 1; display: grid; place-items: center; width: var(--node); height: var(--node); }
+label.node { cursor: pointer; touch-action: manipulation; }
+.node > * { grid-area: 1 / 1; }
+.node input { width: 100%; height: 100%; margin: 0; border-radius: 50%; appearance: none; cursor: pointer; }
+/* Drawn on the label so it clears the halo of the next node. */
+.map .row .node input:focus-visible { outline: none; }
+label.node:has(input:focus-visible) { border-radius: 50%; outline: 2px solid var(--focus-ring); outline-offset: 8px; }
+/* A node that completes on its own opens its lesson: the link below reaches over it. */
+span.node { pointer-events: none; }
+.face { position: relative; display: grid; place-items: center; width: 100%; height: 100%; border: 2px solid var(--rest); border-radius: 50%; background: var(--surface); color: var(--muted); font-size: calc(1.15rem + var(--font-size-offset, 0px)); font-weight: 700; font-variant-numeric: tabular-nums; pointer-events: none; }
+.face svg, .tickHint svg { position: relative; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.face path { stroke-dasharray: 1; }
+.row[data-state="next"] .face { border: 3px solid var(--accent); color: var(--accent); }
+.row[data-state="next"] .face::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; box-shadow: inset 0 0 0 4px var(--soft); }
+.row[data-state="done"] .face { border-color: transparent; background: none; color: var(--on-action); }
+.row[data-state="done"] .face::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; background: var(--accent); }
+.face > * { grid-area: 1 / 1; }
+/* Just finished: the number and ring stay until the disc has covered them, so the node never goes blank. */
+.row[data-finished] .face { border: 3px solid var(--accent); }
+.row[data-finished] .face::before { inset: -3px; }
+.old { color: var(--accent); }
+.row[data-was-next] .face::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; box-shadow: inset 0 0 0 4px var(--soft); }
+/* What has handed over is only visible while it fades out (see Motion). */
+.leaving { position: absolute; top: 0; left: 0; width: max-content; pointer-events: none; }
+.leaving, .row[data-finished] .tickHint, .row[data-was-next] .face::after { opacity: 0; }
+/* A small tick at the rim marks the nodes the learner ticks. */
+.tickHint { position: relative; z-index: 1; align-self: end; justify-self: end; display: grid; place-items: center; width: 22px; height: 22px; margin: 0 -4px -2px 0; border: 2px solid var(--muted); border-radius: 50%; background: var(--surface); color: var(--muted); pointer-events: none; }
+.stars { position: relative; z-index: 2; align-self: start; display: inline-flex; gap: 1px; margin-top: -10px; padding: 2px 5px; border: 1px solid var(--line); border-radius: var(--radius-full); background: var(--surface); color: var(--muted); pointer-events: none; }
+.stars [data-on] { fill: var(--accent); color: var(--accent); }
+
+/* Card */
+.card { position: relative; display: grid; align-items: center; gap: 8px; min-height: var(--node); min-width: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); }
+.link { color: var(--text) !important; text-decoration: none; touch-action: manipulation; }
+.link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.row > span.node ~ .open .link::after { left: calc((var(--node) + var(--link)) * -1); }
+.row:nth-child(even) > span.node ~ .open .link::after { right: calc((var(--node) + var(--link)) * -1); left: 0; }
+.open .title .link:focus-visible { outline: none; }
+.open { grid-template-columns: minmax(0, 1fr) auto; }
+/* Only where a pointer really hovers: on touch it would stick to the card that was opened last. */
+@media (hover: hover) {
+  .open:hover { border-color: var(--accent); }
+  .open:hover .link, .open:hover .chevron { color: var(--accent) !important; }
+  .node:hover .tickHint { border-color: var(--accent); background: var(--accent); color: var(--on-action); }
+}
+.open:has(.link:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.row[data-state="next"] > .card { border-color: var(--accent); background: var(--soft); }
+.row[data-state="done"] > .card { background: var(--detail); }
+.text, .stack { display: grid; gap: 2px; min-width: 0; }
+/* Running text, so a narrow card at text size L wraps by word and the icon stays with it. */
+.meta { color: var(--muted); font-size: var(--small); line-height: 1.6; }
+.meta > svg { display: inline-block; margin: -2px 6px 0 0; vertical-align: middle; color: var(--accent); }
+.part { display: inline-block; margin-right: .3em; }
+.state { position: relative; display: inline-block; }
+.nextTag { display: inline-block; padding: 0 8px; line-height: 1.5; border-radius: 12px; background: var(--action); color: var(--on-action); font-weight: 700; }
+.title { font-weight: 600; line-height: 1.4; }
+.preview { color: var(--muted); font-size: var(--small); }
+.chevron { color: var(--muted); }
+
+@container (max-width: 460px) {
+  .map { --node: 48px; --link: 14px; --bend: 10px; }
+  .card { padding: 10px 10px 10px 12px; }
+  .state { display: block; }
+  .dot { display: none; }
+}
+@container (max-width: 300px) { .chevron { display: none; } .open { grid-template-columns: minmax(0, 1fr); } }
+@media (forced-colors: active) {
+  .row[data-state="done"] .face::before { background: Highlight; }
+  .row[data-state="done"] .face { color: HighlightText; }
+  .row[data-state="next"] .face { border-color: Highlight; }
+  .stars [data-on] { fill: CanvasText; }
+}
+
+/* Motion. One authored moment: a finished task draws its tick, the line runs on to the next node, and that task
+   lights up (0.76 s in all). Rows that were already done never replay it. */
+@media (prefers-reduced-motion: no-preference) {
+  .chevron { transition: transform var(--duration-fast) ease-out, color var(--duration-fast) ease-out; }
+  @media (hover: hover) { .open:hover .chevron { transform: translateX(3px); } }
+  .card, .tickHint { transition: border-color var(--duration-fast) ease-out, background-color var(--duration-fast) ease-out; }
+  .face { transition: transform var(--duration-fast) ease-out; }
+  label.node:active .face { transform: scale(.94); }
+  .row { --wait: 0ms; }
+  /* Back from a lesson: give the page a beat to settle first. */
+  .row[data-finished="returned"], .row[data-finished="returned"] + .row { --wait: 250ms; }
+  .row[data-finished] .tickHint, .row[data-was-next] .face::after, .row[data-was-next] .leaving { animation: map-out 150ms ease-out var(--wait) backwards; }
+  .row[data-finished] .now { animation: map-fade 150ms ease-out calc(var(--wait) + 150ms) backwards; }
+  .row[data-was-next] > .card { animation: map-card-off 150ms ease-out var(--wait) backwards; }
+  .row[data-finished] .face::before { animation: map-fill 200ms var(--glide) var(--wait) backwards; }
+  .row[data-finished] .face path { animation: map-tick 200ms ease-out calc(var(--wait) + 120ms) backwards; }
+  .row[data-finished]::after { animation: map-run-right 80ms linear calc(var(--wait) + 240ms) backwards; }
+  .row[data-finished]:nth-child(even)::after { animation-name: map-run-left; }
+  .row[data-finished] > .bend::after { animation: map-run-down 240ms ease-out calc(var(--wait) + 320ms) backwards; }
+  /* The next task lights up when the line reaches it, not before. */
+  .row[data-finished] + .row[data-state="next"] .face { animation: map-node-on 200ms ease-out calc(var(--wait) + 520ms) backwards; }
+  .row[data-finished] + .row[data-state="next"] > .card { animation: map-card-on 200ms ease-out calc(var(--wait) + 520ms) backwards; }
+  .row[data-finished] + .row[data-state="next"] .leaving { animation: map-out 80ms ease-out calc(var(--wait) + 500ms) backwards; }
+  .row[data-finished] + .row[data-state="next"] .now { animation: map-fade 200ms ease-out calc(var(--wait) + 520ms) backwards; }
+  .row[data-finished] + .row[data-state="next"] .face::after { animation: map-ring 220ms var(--glide) calc(var(--wait) + 540ms) backwards; }
+}
+/* Reduced motion: globals.css turns animation off, so the end state shows at once. */
+@keyframes map-fill { from { transform: scale(0); } }
+@keyframes map-out { from { opacity: 1; } }
+@keyframes map-card-off { from { border-color: var(--accent); background-color: var(--soft); } }
+@keyframes map-tick { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes map-run-right { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes map-run-left { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes map-run-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes map-node-on { from { border-width: 2px; border-color: var(--rest); color: var(--muted); } }
+@keyframes map-card-on { from { border-color: var(--line); background-color: var(--surface); } }
+@keyframes map-ring { from { transform: scale(.82); opacity: 0; } }
+@keyframes map-fade { from { opacity: 0; } }

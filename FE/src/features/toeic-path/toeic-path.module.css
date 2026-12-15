@@ -11,7 +11,6 @@
 .muted { margin: 0; color: var(--muted); font-size: var(--path-small); line-height: 1.5; }
 .note { margin: 0; color: var(--muted); font-size: var(--path-small); }
 .textLink { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; justify-self: start; min-height: 44px; min-width: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text) !important; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; touch-action: manipulation; }
 .button:hover { border-color: var(--accent); }
@@ -66,40 +65,8 @@
 .success { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 14px; border-radius: var(--radius-control); background: var(--soft); color: var(--accent); font-weight: 600; }
 .tasksHead { display: grid; gap: 2px; margin-top: 4px; }
 .tasksHead h3 { margin: 0; font-size: calc(1.05rem + var(--font-size-offset, 0px)); }
-/* COURSE-007 path map: each task is a node on one line. Node centres sit 32px below the row top (6px padding +
-   4px + half of the 44px tick target), so a row's segment runs from its node to the next row's node. A done node is
-   filled with a tick and the segment after it is accent; the next task has a ring and an "up next" tag; upcoming
-   nodes are hollow (the dashed ones complete on their own). */
-.tasks { display: grid; margin: 0 -8px; padding: 0; list-style: none; }
-.task { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 4px; padding: 6px 0; }
-.task:not(:last-child)::before { content: ""; position: absolute; top: 32px; bottom: -32px; left: 21px; width: 2px; background: var(--line); }
-.task[data-state="done"]:not(:last-child)::before { background: var(--accent); }
-.check { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; margin-top: 4px; cursor: pointer; }
-.check input, .checkIcon { grid-area: 1 / 1; }
-.check input { width: 28px; height: 28px; margin: 0; border: 2px solid var(--muted); border-radius: 50%; background: var(--surface); appearance: none; cursor: pointer; }
-.check input:checked { border-color: var(--accent); background: var(--accent); }
-.checkIcon { color: var(--on-action); opacity: 0; pointer-events: none; }
-.check input:checked + .checkIcon { opacity: 1; }
-.autoMark { position: relative; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; margin: 12px 8px 0; border: 2px dashed var(--muted); border-radius: 50%; background: var(--surface); color: var(--on-action); }
-.taskDone .autoMark { border: 0; background: var(--accent); }
-.task[data-state="next"] .autoMark, .task[data-state="next"] .check input { border: 3px solid var(--accent); box-shadow: 0 0 0 4px var(--soft); }
-.nextTag { padding: 0 8px; border-radius: 999px; background: var(--action); color: var(--on-action); font-weight: 700; }
-@media (forced-colors: active) {
-  .check input:checked, .taskDone .autoMark { background: Highlight; }
-  .checkIcon, .taskDone .autoMark { color: HighlightText; }
-  .task:not(:last-child)::before { background: CanvasText; }
-}
-.taskText { display: grid; gap: 2px; min-width: 0; padding: 8px 8px 8px 0; }
-.taskLink { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 52px; padding-right: 8px; border-radius: var(--radius-control); color: var(--text) !important; text-decoration: none; }
-.taskLink:hover { background: var(--detail); }
-.taskLink:hover .taskTitle { color: var(--accent); }
-.chevron { color: var(--muted); }
-.taskMeta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; color: var(--muted); font-size: var(--path-small); }
-.taskMeta svg { color: var(--accent); }
-.taskTitle { font-weight: 600; line-height: 1.4; }
-.taskDone .taskTitle { color: var(--muted); }
-.preview { color: var(--muted); font-size: var(--path-small); }
-.reviewTag { padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; }
+/* The map itself is components/path-map.module.css (COURSE-008); it sizes to this container. */
+.tasks { container-type: inline-size; min-width: 0; }
 .inline summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; cursor: pointer; }
 .inline p, .inline ul { margin: 0 0 6px; line-height: 1.6; }
 .inline ul { padding-left: 20px; }
@@ -140,7 +107,7 @@
 .stageText { display: grid; gap: 2px; min-width: 0; }
 .stageText strong { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; line-height: 1.35; }
 .stageText > span { color: var(--muted); font-size: var(--path-small); text-wrap: pretty; }
-.hereTag { padding: 0 8px; border-radius: 999px; background: var(--action); color: var(--on-action); font-size: var(--path-small); font-weight: 600; }
+.hereTag { white-space: nowrap; padding: 0 8px; border-radius: 999px; background: var(--action); color: var(--on-action); font-size: var(--path-small); font-weight: 600; }
 .stageCount { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: var(--path-small); font-variant-numeric: tabular-nums; }
 .stageCount svg { color: var(--accent); }
 .weeksTitle { margin: 4px 0 0; font-size: calc(1rem + var(--font-size-offset, 0px)); }
@@ -178,8 +145,6 @@
   .ringValue { transition: stroke-dashoffset .45s cubic-bezier(.2, .7, .2, 1); }
   .trackPart > span { transition: width .45s cubic-bezier(.2, .7, .2, 1); }
   .tasks { animation: path-enter .22s ease-out; }
-  .chevron { transition: transform .15s ease-out, color .15s ease-out; }
-  .taskLink:hover .chevron { transform: translateX(2px); color: var(--accent); }
 }
 @keyframes path-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 

@@ -105,7 +105,7 @@ describe('TOEIC path page', () => {
     expect(screen.getByText(/Chặng 1B · Đời sống và công việc cơ bản/)).toBeVisible();
     const cont = screen.getByRole('link', { name: /^Tiếp tục:/ });
     expect(cont).toHaveAttribute('href', expect.stringMatching(/^\/home\/word-sets\?set=a2-/));
-    const listening = screen.getByRole('link', { name: 'Mở bài: The Fox and the Grapes' });
+    const listening = screen.getByRole('link', { name: 'The Fox and the Grapes' });
     expect(listening).toHaveAttribute('href', '/home/listening?lesson=fox-grapes');
     const grammar = screen.getByText('Quá khứ đơn (động từ có quy tắc)').closest('li')!;
     await user.click(within(grammar).getByRole('checkbox', { name: 'Đánh dấu đã xong: Quá khứ đơn (động từ có quy tắc)' }));
@@ -120,7 +120,7 @@ describe('TOEIC path page', () => {
     expect(screen.getByText(/Etapa 1B · Vida diaria y trabajo básico/)).toBeVisible();
     expect(screen.getByText('Pasado simple (verbos regulares)')).toBeVisible();
     // English-content lessons keep their English title and are marked as English.
-    expect(screen.getByRole('link', { name: 'Abrir: The Fox and the Grapes' })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'The Fox and the Grapes' })).toBeVisible();
     expect(screen.getAllByText('The Fox and the Grapes')[0]).toHaveAttribute('lang', 'en');
   });
 
@@ -137,7 +137,7 @@ describe('TOEIC path page', () => {
     render(<LocaleProvider><ToeicPath /></LocaleProvider>);
     await user.click(screen.getByRole('button', { name: /Mất gốc/ }));
     expect(screen.getByRole('heading', { level: 2, name: 'Tuần 1/52' })).toBeVisible();
-    expect(screen.getByRole('link', { name: 'Mở bài: Nguyên âm đơn' })).toHaveAttribute('href', '/home/ipa?group=monophthongs');
+    expect(screen.getByRole('link', { name: 'Nguyên âm đơn' })).toHaveAttribute('href', '/home/ipa?group=monophthongs');
     await user.click(screen.getByRole('button', { name: /^Tuần 3, 0\/\d+ việc$/ }));
     expect(screen.getByRole('heading', { level: 2, name: 'Tuần 3/52' })).toHaveFocus();
     expect(screen.getByText('Đang xem tuần 3')).toBeVisible();

@@ -26,7 +26,7 @@ for (const theme of ['light', 'dark'] as const) {
     // The week grid shows the current stage; pick stage 1C to reach week 21.
     await page.getByRole('radio', { name: /Cầu nối bài thi/ }).check();
     await page.getByRole('button', { name: /^Tuần 21,/ }).click();
-    await page.getByRole('link', { name: 'Mở bài: Part 2 · Question–response at the office' }).click();
+    await page.getByRole('link', { name: 'Part 2 · Question–response at the office', exact: true }).click();
     await expect(page.getByRole('heading', { name: /Question–response at the office/ }).first()).toBeVisible();
   });
 }
@@ -42,7 +42,7 @@ test('TOEIC path keeps the current week and Continue above the fold at 375x667 (
   const box = (await cta.boundingBox())!;
   expect(box.y + box.height).toBeLessThanOrEqual(667);
   await page.screenshot({ path: info.outputPath('mobile-week.png') });
-  await page.getByRole('link', { name: 'Mở bài: Nguyên âm đơn' }).click();
+  await page.getByRole('link', { name: 'Nguyên âm đơn', exact: true }).click();
   await expect(page.getByRole('tab', { name: /Monophthongs/ })).toHaveAttribute('aria-selected', 'true');
   // The English home shows the path with this week's progress.
   await page.goto('/home/english');

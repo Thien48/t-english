@@ -55,11 +55,12 @@ for (const [width, height] of [[375, 667], [768, 1024], [1440, 900]] as const) f
 
     // Targets: task checkboxes, rows that open a lesson, stage options and week buttons.
     for (const box of await page.locator('[data-path-task] label').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().toJSON()))) { expect(box.width).toBeGreaterThanOrEqual(44); expect(box.height).toBeGreaterThanOrEqual(44); }
-    for (const link of await page.getByRole('link', { name: /^Mở bài:/ }).all()) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    // The title link stretches over its card (COURSE-008), so the card is the target.
+    for (const link of await page.locator('[data-path-task]').getByRole('link').all()) expect(await link.evaluate(node => { const card = node.closest('div')!; const box = card.getBoundingClientRect(); return parseFloat(getComputedStyle(node, '::after').height) >= box.height - 4 ? box.height : 0; })).toBeGreaterThanOrEqual(44);
     for (const radio of await page.getByRole('radio').all()) expect((await radio.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     for (const button of await page.getByRole('button', { name: /^Tuần \d+,/ }).all()) { const box = (await button.boundingBox())!; expect(box.height).toBeGreaterThanOrEqual(44); expect(box.width).toBeGreaterThanOrEqual(44); }
     // Secondary copy stays at 14px or more.
-    for (const text of ['Bộ từ tự đánh dấu xong khi bạn qua bài Dễ hoặc Khó. Việc khác, bạn tự đánh dấu.', 'Chọn chặng để xem các tuần', 'Trước điểm bắt đầu']) {
+    for (const text of ['Bộ từ tự đánh dấu xong khi bạn qua bài Dễ (1 sao) hoặc Khó (2 sao). Việc khác, bạn tự đánh dấu.', 'Chọn chặng để xem các tuần', 'Trước điểm bắt đầu']) {
       expect(await page.getByText(text, { exact: true }).evaluate(node => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(14);
     }
     expect(await axe(page)).toEqual([]);
