@@ -142,9 +142,12 @@ test('Kanji game feedback/review audio uses source kana and cleans up independen
   await page.getByRole('button', { name: 'Bắn', exact: true }).click();
   await page.getByRole('button', { name: 'Nghe いち', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Nghe いち', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  // A playback that replaces another waits a moment after the cancel (use-japanese-speech.ts).
+  const spoken = () => page.evaluate(() => (window as unknown as { gameSpeech: { spoken: string[] } }).gameSpeech.spoken);
   await page.getByRole('button', { name: 'Nghe Từ ví dụ 一', exact: true }).click();
+  await expect.poll(spoken).toEqual(['いち', 'いち']);
   await page.getByRole('button', { name: 'Nghe Câu ví dụ これは東京一のインドレストランです。', exact: true }).click();
-  expect(await page.evaluate(() => (window as unknown as { gameSpeech: { spoken: string[] } }).gameSpeech.spoken)).toEqual(['いち', 'いち', 'これはとうきょういちのインドレストランです。']);
+  await expect.poll(spoken).toEqual(['いち', 'いち', 'これはとうきょういちのインドレストランです。']);
   await page.getByRole('button', { name: 'Câu tiếp theo', exact: true }).first().click();
   await expect(page.getByRole('status').filter({ hasText: 'Đang phát âm' })).toHaveCount(0);
   await page.getByText('Xem đáp án và ví dụ', { exact: true }).click();

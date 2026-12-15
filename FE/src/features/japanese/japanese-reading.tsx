@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef, useState } from 'react';
-import { Check, X } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
 import { useLocale } from '@/i18n/locale-provider';
 import { japaneseReadingCopy } from '@/i18n/japanese-reading';
 import { KanjiFurigana } from './kanji-furigana';
+import { ComprehensionQuestions, LessonPicker } from './comprehension-ui';
 import { arrangeOptions, levelOf, plainText, readingLessons, readingLevels, readingPassages, type ReadingLevel } from './minna-reading';
 import { AudioStatus, PageHead, SpeakButton } from './minna-ui';
 import { useJapaneseSpeech } from './use-japanese-speech';
@@ -26,8 +26,6 @@ export function JapaneseReading() {
   const passage = readingPassages.find(item => item.lesson === lesson)!;
   const questions = passage.questions.map((question, index) => ({ ...question, ...arrangeOptions(question, passage.lesson, index) }));
   const answered = answers.filter(answer => answer !== undefined).length;
-  const right = questions.filter((question, index) => answers[index] === question.answer).length;
-  const done = answered === questions.length;
   const nextLesson = levelLessons[levelLessons.indexOf(lesson) + 1];
 
   function open(value: number) {
@@ -48,15 +46,7 @@ export function JapaneseReading() {
   return <section className={`${styles.page} ${styles.narrow}`} aria-labelledby="minna-reading-title">
     <PageHead id="minna-reading-title" level={level} title={t.title} meta={t.meta(levelLessons.length)} intro={t.intro}
       aside={<><span className={styles.asideLabel}>{t.lesson(lesson)}</span><span className={styles.asideValue} aria-live="polite">{t.progress(answered, questions.length)}</span><span className={styles.asideNote}>{t.aiNote}</span></>} />
-    <section className={reading.lessons} aria-labelledby="minna-reading-lessons">
-      {readingLevels.length > 1 && <div className={`${styles.segment} ${reading.levels}`} role="group" aria-label={t.level}>
-        {readingLevels.map(value => <button key={value} type="button" className={styles.segmentButton} aria-pressed={value === level} onClick={() => pickLevel(value)}>{value}</button>)}
-      </div>}
-      <h2 id="minna-reading-lessons" className={styles.label}>{t.lessons}</h2>
-      <div className={styles.lessonGrid} role="group" aria-labelledby="minna-reading-lessons">
-        {levelLessons.map(value => <button key={value} type="button" className={styles.lessonChip} aria-pressed={value === lesson} aria-label={t.lesson(value)} onClick={() => open(value)}>{value}</button>)}
-      </div>
-    </section>
+    <LessonPicker id="minna-reading-lessons" levels={readingLevels} level={level} onLevel={pickLevel} lessons={levelLessons} lesson={lesson} onLesson={open} copy={t} />
 
     <AppCard as="section" className={reading.passage} aria-labelledby="minna-reading-passage">
       <div className={reading.passageHead}>
@@ -72,40 +62,7 @@ export function JapaneseReading() {
       </div>
     </AppCard>
 
-    <section className={reading.questions} aria-labelledby="minna-reading-questions">
-      <h2 id="minna-reading-questions" className={styles.label}>{t.questions}</h2>
-      {questions.map((question, index) => {
-        const chosen = answers[index];
-        const isAnswered = chosen !== undefined;
-        const correct = chosen === question.answer;
-        const headingId = `minna-reading-q${index}`;
-        return <AppCard key={`${passage.lesson}-${index}`} as="section" className={reading.question} aria-labelledby={headingId}>
-          <h3 id={headingId} className={reading.questionTitle}><span className={styles.muted}>{t.question(index + 1, questions.length)}</span> <span lang="ja" className={styles.jp}><KanjiFurigana text={question.question} /></span></h3>
-          <div className={styles.options} role="group" aria-labelledby={headingId}>
-            {question.options.map((option, optionIndex) => {
-              const isAnswer = optionIndex === question.answer, isChosen = optionIndex === chosen;
-              const state = !isAnswered ? '' : isAnswer ? styles.optionCorrect : isChosen ? styles.optionWrong : styles.optionDim;
-              return <button key={option} type="button" className={`${styles.option} ${state}`} disabled={isAnswered} aria-pressed={isAnswered ? isChosen : undefined} onClick={() => choose(index, optionIndex)}>
-                <span className={styles.key} aria-hidden="true">{optionIndex + 1}</span>
-                <span lang="ja" className={`${styles.optionText} ${styles.jp}`}><KanjiFurigana text={option} /></span>
-                {isAnswered && isAnswer && <span className={styles.optionMark}><Check size={16} aria-hidden="true" />{t.answer}</span>}
-                {isAnswered && isChosen && !isAnswer && <span className={styles.optionMark}><X size={16} aria-hidden="true" />{t.yourAnswer}</span>}
-              </button>;
-            })}
-          </div>
-          <div aria-live="polite">{isAnswered && <div className={styles.feedback}>
-            <p className={`${styles.feedbackTitle} ${correct ? styles.feedbackCorrect : styles.feedbackWrong}`}>{correct ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{correct ? t.correct : t.incorrect}</p>
-            <p lang="vi">{question.explanation}</p>
-          </div>}</div>
-        </AppCard>;
-      })}
-      <div aria-live="polite">{done && <AppCard as="section" className={reading.result} aria-label={t.score(right, questions.length)}>
-        <p className={reading.score}>{t.score(right, questions.length)}</p>
-        <div className={styles.actionsRow}>
-          <button type="button" className={styles.button} onClick={() => open(lesson)}>{t.retry}</button>
-          {nextLesson !== undefined && <button type="button" className={`${styles.button} ${styles.primary}`} onClick={() => open(nextLesson)}>{t.next}</button>}
-        </div>
-      </AppCard>}</div>
-    </section>
+    <ComprehensionQuestions id="minna-reading" lesson={passage.lesson} questions={questions} answers={answers} onChoose={choose}
+      onRetry={() => open(lesson)} onNext={nextLesson === undefined ? undefined : () => open(nextLesson)} copy={t} />
   </section>;
 }

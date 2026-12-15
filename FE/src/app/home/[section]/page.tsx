@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { IrregularVerbs, EnglishHome, GrammarPractice, TestsPractice, UnitWords, IpaLab, JapaneseCatalog, JapaneseGrammar, JapanesePractice, JapaneseReading, JapaneseTranslate, JapaneseVocabulary, JapaneseKana, ListeningPractice, ProfileForm, ProgressPanel, ReadingPractice, SpeakingLab, Teleprompter, ToeicPath, CoursePath, WordNotebook, WordSets, WritingPractice } from "@/features/home/section-components";
+import { IrregularVerbs, EnglishHome, GrammarPractice, TestsPractice, UnitWords, IpaLab, JapaneseCatalog, JapaneseGrammar, JapaneseListening, JapanesePractice, JapaneseReading, JapaneseTranslate, JapaneseVocabulary, JapaneseKana, ListeningPractice, ProfileForm, ProgressPanel, ReadingPractice, SpeakingLab, Teleprompter, ToeicPath, CoursePath, WordNotebook, WordSets, WritingPractice } from "@/features/home/section-components";
 import { SectionUnavailable } from "@/features/home/components/section-unavailable";
 import { learningSections } from "@/features/home/navigation";
 import { getAdminProfile } from "@/features/auth/server";
@@ -18,6 +18,7 @@ export default async function LearningSectionPage({ params, searchParams }: {
   if (section === "japanese-grammar") return <JapaneseGrammar />;
   if (section === "japanese-practice") return <JapanesePractice />;
   if (section === "japanese-reading") return <JapaneseReading />;
+  if (section === "japanese-listening") return <JapaneseListening />;
   if (section === "japanese-translate") return <JapaneseTranslate />;
   if (section === "speaking") { const profile = await getAdminProfile(); if (!profile) notFound(); return <SpeakingLab key={profile.id} />; }
   if (section === "teleprompter") return <Teleprompter />;

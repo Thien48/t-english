@@ -15,7 +15,7 @@ for (const locale of ["vi", "en", "es", "ja"] as const) for (const guest of [tru
     await page.screenshot({ path: info.outputPath("course-choice.png") });
     await main.locator(`a[href="${base}/japanese"]`).focus(); await page.keyboard.press("Enter");
     await expect(page).toHaveURL(new RegExp(`${base}/japanese$`)); await expect(page.locator("[data-kanji-select]")).toHaveCount(14);
-    await expect(page.locator(".learning-sidebar a")).toHaveCount(7); expect(await page.locator(".learning-sidebar a").evaluateAll(links => links.map(link => link.getAttribute("href")))).toEqual(["japanese-kana", "japanese", "japanese-vocabulary", "japanese-grammar", "japanese-practice", "japanese-reading", "japanese-translate"].map(slug => `${base}/${slug}`));
+    await expect(page.locator(".learning-sidebar a")).toHaveCount(8); expect(await page.locator(".learning-sidebar a").evaluateAll(links => links.map(link => link.getAttribute("href")))).toEqual(["japanese-kana", "japanese", "japanese-vocabulary", "japanese-grammar", "japanese-practice", "japanese-reading", "japanese-listening", "japanese-translate"].map(slug => `${base}/${slug}`));
     await expect(page.getByRole("button", { name: floatingDictionaryCopy[locale].open, exact: true })).toHaveCount(0);
     await expect(page.getByRole("button", { name: floatingDictionaryCopy[locale].reveal, exact: true })).toHaveCount(0);
     const selector = page.getByRole("combobox", { name: t.change, exact: true }); await expect(selector).toContainText(t.japanese);

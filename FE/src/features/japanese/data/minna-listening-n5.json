@@ -1,0 +1,1611 @@
+{
+  "review_status": "ai-generated",
+  "note": "Original N5 listening dialogues written for T-English (JPN-017) within the vocabulary, grammar and kanji taught up to each Minna lesson. {漢字|よみ} marks furigana; audio is browser Japanese speech of the kana reading. Vietnamese setups, translations and explanations are AI-written and reviewed by the project owner per pass.",
+  "dialogues": [
+    {
+      "lesson": 1,
+      "title": "ワンさんとカリナさん",
+      "situation": "Chị Karina gặp anh Wang lần đầu.",
+      "lines": [
+        {
+          "speaker": "カリナ",
+          "text": "はじめまして。カリナです。インドネシア{人|じん}です。どうぞよろしくおねがいします。",
+          "translation": "Rất vui được gặp anh. Tôi là Karina. Tôi là người Indonesia. Rất mong được anh giúp đỡ."
+        },
+        {
+          "speaker": "ワン",
+          "text": "はじめまして。ワンです。ちゅうごく{人|じん}です。どうぞよろしく。",
+          "translation": "Rất vui được gặp chị. Tôi là Wang. Tôi là người Trung Quốc. Rất mong được giúp đỡ."
+        },
+        {
+          "speaker": "カリナ",
+          "text": "ワンさんはけんきゅうしゃですか。",
+          "translation": "Anh Wang là nhà nghiên cứu phải không?"
+        },
+        {
+          "speaker": "ワン",
+          "text": "いいえ、けんきゅうしゃじゃありません。エンジニアです。カリナさんは？",
+          "translation": "Không, tôi không phải là nhà nghiên cứu. Tôi là kỹ sư. Còn chị Karina?"
+        },
+        {
+          "speaker": "カリナ",
+          "text": "わたしはけんきゅうしゃです。",
+          "translation": "Tôi là nhà nghiên cứu."
+        }
+      ],
+      "questions": [
+        {
+          "question": "カリナさんは{何人|なにじん}ですか。",
+          "options": [
+            "インドネシア{人|じん}です",
+            "インド{人|じん}です",
+            "ちゅうごく{人|じん}です",
+            "タイ{人|じん}です"
+          ],
+          "answer": 0,
+          "explanation": "Chị Karina tự giới thiệu インドネシア人です: chị là người Indonesia. 〜人 (じん) đặt sau tên nước để chỉ quốc tịch."
+        },
+        {
+          "question": "ワンさんはけんきゅうしゃですか。",
+          "options": [
+            "いいえ、エンジニアです",
+            "はい、けんきゅうしゃです",
+            "いいえ、いしゃです",
+            "いいえ、{先生|せんせい}です"
+          ],
+          "answer": 0,
+          "explanation": "Anh Wang nói けんきゅうしゃじゃありません。エンジニアです: anh không phải nhà nghiên cứu mà là kỹ sư. 〜じゃありません là phủ định của です."
+        }
+      ]
+    },
+    {
+      "lesson": 2,
+      "title": "だれの{本|ほん}ですか",
+      "situation": "Ở văn phòng, chị Maria hỏi anh Miller về mấy món đồ.",
+      "lines": [
+        {
+          "speaker": "マリア",
+          "text": "ミラーさん、それは{何|なん}ですか。",
+          "translation": "Anh Miller, đó là cái gì vậy?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "これですか。カメラの{本|ほん}です。",
+          "translation": "Cái này à? Là sách về máy ảnh."
+        },
+        {
+          "speaker": "マリア",
+          "text": "ミラーさんの{本|ほん}ですか。",
+          "translation": "Là sách của anh Miller à?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "いいえ、わたしのじゃありません。やまださんのです。",
+          "translation": "Không, không phải của tôi. Là của chị Yamada."
+        },
+        {
+          "speaker": "マリア",
+          "text": "そうですか。あのかばんもやまださんのですか。",
+          "translation": "Vậy à. Cái cặp kia cũng là của chị Yamada à?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "いいえ、あれはわたしのです。",
+          "translation": "Không, cái kia là của tôi."
+        }
+      ],
+      "questions": [
+        {
+          "question": "やまださんの{本|ほん}は{何|なん}の{本|ほん}ですか。",
+          "options": [
+            "カメラの{本|ほん}です",
+            "コンピューターの{本|ほん}です",
+            "くるまの{本|ほん}です",
+            "にほん{語|ご}の{本|ほん}です"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller nói カメラの本です: đó là sách về máy ảnh. 〜の本 cho biết sách nói về điều gì."
+        },
+        {
+          "question": "あのかばんはだれのですか。",
+          "options": [
+            "ミラーさんのです",
+            "やまださんのです",
+            "マリアさんのです",
+            "{先生|せんせい}のです"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller trả lời あれはわたしのです: cái cặp kia là của anh. わたしの nghĩa là «của tôi»."
+        }
+      ]
+    },
+    {
+      "lesson": 3,
+      "title": "ワインはいくらですか",
+      "situation": "Chị Maria mua rượu vang ở cửa hàng bách hoá.",
+      "lines": [
+        {
+          "speaker": "マリア",
+          "text": "すみません。ワインうりばはどこですか。",
+          "translation": "Xin lỗi. Quầy rượu vang ở đâu ạ?"
+        },
+        {
+          "speaker": "みせの{人|ひと}",
+          "text": "ちかです。",
+          "translation": "Ở tầng hầm ạ."
+        },
+        {
+          "speaker": "マリア",
+          "text": "すみません。それはどこのワインですか。",
+          "translation": "Xin lỗi. Đó là rượu vang của nước nào ạ?"
+        },
+        {
+          "speaker": "みせの{人|ひと}",
+          "text": "ドイツのワインです。",
+          "translation": "Là rượu vang Đức ạ."
+        },
+        {
+          "speaker": "マリア",
+          "text": "いくらですか。",
+          "translation": "Bao nhiêu tiền ạ?"
+        },
+        {
+          "speaker": "みせの{人|ひと}",
+          "text": "{三千五百円|さんぜんごひゃくえん}です。",
+          "translation": "3.500 yên ạ."
+        },
+        {
+          "speaker": "マリア",
+          "text": "じゃ、これをください。",
+          "translation": "Vậy cho tôi chai này."
+        }
+      ],
+      "questions": [
+        {
+          "question": "ワインうりばはどこですか。",
+          "options": [
+            "ちかです",
+            "{一|いっ}かいです",
+            "{二|に}かいです",
+            "{三|さん}がいです"
+          ],
+          "answer": 0,
+          "explanation": "Người bán trả lời ちかです: quầy rượu vang ở tầng hầm (ちか)."
+        },
+        {
+          "question": "マリアさんのワインはいくらですか。",
+          "options": [
+            "{三千五百円|さんぜんごひゃくえん}です",
+            "{三千円|さんぜんえん}です",
+            "{五千三百円|ごせんさんびゃくえん}です",
+            "{三百五十円|さんびゃくごじゅうえん}です"
+          ],
+          "answer": 0,
+          "explanation": "Người bán nói 三千五百円です: 3.500 yên. 千 là nghìn, 百 là trăm; chú ý cách đọc biến âm さんぜん và ごひゃく."
+        }
+      ]
+    },
+    {
+      "lesson": 4,
+      "title": "{毎|まい}あさ{何時|なんじ}におきますか",
+      "situation": "Chị Karina hỏi anh Miller về giờ giấc hằng ngày.",
+      "lines": [
+        {
+          "speaker": "カリナ",
+          "text": "ミラーさん、{毎|まい}あさ{何時|なんじ}におきますか。",
+          "translation": "Anh Miller, mỗi sáng anh dậy lúc mấy giờ?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "{五時|ごじ}におきます。",
+          "translation": "Tôi dậy lúc 5 giờ."
+        },
+        {
+          "speaker": "カリナ",
+          "text": "かいしゃは{何時|なんじ}からですか。",
+          "translation": "Công ty anh làm từ mấy giờ?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "{八時|はちじ}からです。",
+          "translation": "Từ 8 giờ."
+        },
+        {
+          "speaker": "カリナ",
+          "text": "きのうは{何時|なんじ}にねましたか。",
+          "translation": "Hôm qua anh ngủ lúc mấy giờ?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "{九時半|くじはん}にねました。",
+          "translation": "Tôi ngủ lúc 9 giờ rưỡi."
+        }
+      ],
+      "questions": [
+        {
+          "question": "ミラーさんは{毎|まい}あさ{何時|なんじ}におきますか。",
+          "options": [
+            "{五時|ごじ}です",
+            "{四時|よじ}です",
+            "{六時|ろくじ}です",
+            "{九時|くじ}です"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller nói 五時におきます: mỗi sáng anh dậy lúc 5 giờ. Thời điểm làm việc gì đi với に."
+        },
+        {
+          "question": "ミラーさんはきのう{何時|なんじ}にねましたか。",
+          "options": [
+            "{九時半|くじはん}です",
+            "{九時|くじ}です",
+            "{十時|じゅうじ}です",
+            "{十時半|じゅうじはん}です"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller nói 九時半にねました: hôm qua anh ngủ lúc 9 giờ rưỡi. 半 là «rưỡi», ました là quá khứ của ます."
+        }
+      ]
+    },
+    {
+      "lesson": 5,
+      "title": "ほっかいどうへ{行|い}きました",
+      "situation": "Chị Maria hỏi anh Wang về chuyến đi tuần trước.",
+      "lines": [
+        {
+          "speaker": "マリア",
+          "text": "ワンさん、{先週|せんしゅう}どこへ{行|い}きましたか。",
+          "translation": "Anh Wang, tuần trước anh đã đi đâu?"
+        },
+        {
+          "speaker": "ワン",
+          "text": "ほっかいどうへ{行|い}きました。",
+          "translation": "Tôi đã đi Hokkaido."
+        },
+        {
+          "speaker": "マリア",
+          "text": "{一人|ひとり}で{行|い}きましたか。",
+          "translation": "Anh đi một mình à?"
+        },
+        {
+          "speaker": "ワン",
+          "text": "いいえ、かぞくと{行|い}きました。",
+          "translation": "Không, tôi đi với gia đình."
+        },
+        {
+          "speaker": "マリア",
+          "text": "ひこうきで{行|い}きましたか。",
+          "translation": "Anh đi bằng máy bay à?"
+        },
+        {
+          "speaker": "ワン",
+          "text": "いいえ、ふねで{行|い}きました。きのう{帰|かえ}りました。",
+          "translation": "Không, tôi đi bằng tàu thủy. Hôm qua tôi mới về."
+        }
+      ],
+      "questions": [
+        {
+          "question": "ワンさんはだれとほっかいどうへ{行|い}きましたか。",
+          "options": [
+            "かぞくと{行|い}きました",
+            "{友|とも}だちと{行|い}きました",
+            "{一人|ひとり}で{行|い}きました",
+            "{先生|せんせい}と{行|い}きました"
+          ],
+          "answer": 0,
+          "explanation": "Anh Wang nói かぞくと行きました: anh đi với gia đình. Người đi cùng đứng trước と."
+        },
+        {
+          "question": "ワンさんは{何|なん}でほっかいどうへ{行|い}きましたか。",
+          "options": [
+            "ふねで{行|い}きました",
+            "ひこうきで{行|い}きました",
+            "しんかんせんで{行|い}きました",
+            "バスで{行|い}きました"
+          ],
+          "answer": 0,
+          "explanation": "Anh Wang nói ふねで行きました: anh đi bằng tàu thủy. Phương tiện đi lại đứng trước で."
+        }
+      ]
+    },
+    {
+      "lesson": 6,
+      "title": "どようび",
+      "situation": "Chị Karina hỏi anh Miller về kế hoạch thứ Bảy.",
+      "lines": [
+        {
+          "speaker": "カリナ",
+          "text": "ミラーさん、どようびに{何|なに}をしますか。",
+          "translation": "Anh Miller, thứ Bảy anh làm gì?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "{何|なに}もしません。",
+          "translation": "Tôi không làm gì cả."
+        },
+        {
+          "speaker": "カリナ",
+          "text": "じゃ、いっしょにおはなみをしませんか。",
+          "translation": "Vậy anh đi ngắm hoa với tôi không?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "いいですね。{何時|なんじ}に{会|あ}いますか。",
+          "translation": "Hay quá. Mình gặp nhau lúc mấy giờ?"
+        },
+        {
+          "speaker": "カリナ",
+          "text": "{三時|さんじ}に{駅|えき}で{会|あ}いましょう。",
+          "translation": "Gặp nhau ở ga lúc 3 giờ nhé."
+        },
+        {
+          "speaker": "ミラー",
+          "text": "ええ、{三時|さんじ}ですね。",
+          "translation": "Vâng, 3 giờ nhỉ."
+        }
+      ],
+      "questions": [
+        {
+          "question": "ミラーさんはどようびにカリナさんと{何|なに}をしますか。",
+          "options": [
+            "おはなみをします",
+            "テニスをします",
+            "サッカーをします",
+            "{何|なに}もしません"
+          ],
+          "answer": 0,
+          "explanation": "Chị Karina rủ いっしょにおはなみをしませんか và anh Miller đồng ý (いいですね). 〜ませんか dùng để mời, rủ."
+        },
+        {
+          "question": "どこで{会|あ}いますか。",
+          "options": [
+            "{駅|えき}で{会|あ}います",
+            "{学校|がっこう}で{会|あ}います",
+            "としょかんで{会|あ}います",
+            "{会社|かいしゃ}で{会|あ}います"
+          ],
+          "answer": 0,
+          "explanation": "Chị Karina nói 駅で会いましょう: họ gặp nhau ở nhà ga. で chỉ nơi diễn ra hành động, 〜ましょう là «cùng… nhé»."
+        }
+      ]
+    },
+    {
+      "lesson": 7,
+      "title": "たんじょうびのプレゼント",
+      "situation": "Chị Karina hỏi anh Wang về quà sinh nhật.",
+      "lines": [
+        {
+          "speaker": "カリナ",
+          "text": "ワンさん、それはたんじょうびのプレゼントですか。",
+          "translation": "Anh Wang, đó là quà sinh nhật à?"
+        },
+        {
+          "speaker": "ワン",
+          "text": "ええ。{友|とも}だちにシャツをもらいました。",
+          "translation": "Vâng. Tôi được bạn tặng một chiếc áo sơ mi."
+        },
+        {
+          "speaker": "カリナ",
+          "text": "お{父|とう}さんに{何|なに}をもらいましたか。",
+          "translation": "Bố tặng anh gì?"
+        },
+        {
+          "speaker": "ワン",
+          "text": "{父|ちち}にパソコンをもらいました。",
+          "translation": "Bố tặng tôi một chiếc máy tính."
+        },
+        {
+          "speaker": "カリナ",
+          "text": "いいですね。もうお{父|とう}さんにメールをおくりましたか。",
+          "translation": "Hay quá. Anh đã gửi email cho bố chưa?"
+        },
+        {
+          "speaker": "ワン",
+          "text": "いいえ、まだです。こんばんおくります。",
+          "translation": "Chưa. Tối nay tôi sẽ gửi."
+        }
+      ],
+      "questions": [
+        {
+          "question": "ワンさんは{友|とも}だちに{何|なに}をもらいましたか。",
+          "options": [
+            "シャツをもらいました",
+            "パソコンをもらいました",
+            "とけいをもらいました",
+            "ネクタイをもらいました"
+          ],
+          "answer": 0,
+          "explanation": "Anh Wang nói 友だちにシャツをもらいました: anh được bạn tặng áo sơ mi. Trong mẫu 人に〜をもらいます, に đứng sau người tặng."
+        },
+        {
+          "question": "ワンさんはもうお{父|とう}さんにメールをおくりましたか。",
+          "options": [
+            "いいえ、こんばんおくります",
+            "いいえ、あしたおくります",
+            "はい、けさおくりました",
+            "はい、きのうおくりました"
+          ],
+          "answer": 0,
+          "explanation": "Anh Wang trả lời まだです。こんばんおくります: anh chưa gửi, tối nay mới gửi. Câu hỏi もう〜ましたか trả lời «chưa» bằng いいえ、まだです."
+        }
+      ]
+    },
+    {
+      "lesson": 8,
+      "title": "{新|あたら}しいレストラン",
+      "situation": "Chị Maria hỏi anh Miller về bữa tối hôm qua.",
+      "lines": [
+        {
+          "speaker": "マリア",
+          "text": "ミラーさん、きのうどこでばんごはんを{食|た}べましたか。",
+          "translation": "Anh Miller, hôm qua anh ăn tối ở đâu?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "{新|あたら}しいレストランで{食|た}べました。",
+          "translation": "Tôi ăn ở một nhà hàng mới."
+        },
+        {
+          "speaker": "マリア",
+          "text": "どんなレストランですか。",
+          "translation": "Nhà hàng đó như thế nào?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "{小|ちい}さいですが、とてもきれいなレストランです。",
+          "translation": "Nhà hàng nhỏ nhưng rất đẹp."
+        },
+        {
+          "speaker": "マリア",
+          "text": "{食|た}べものはどうですか。",
+          "translation": "Đồ ăn thì thế nào?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "とてもおいしいです。そして、あまり{高|たか}くないです。",
+          "translation": "Rất ngon. Hơn nữa cũng không đắt lắm."
+        },
+        {
+          "speaker": "マリア",
+          "text": "いいですね。",
+          "translation": "Hay quá nhỉ."
+        }
+      ],
+      "questions": [
+        {
+          "question": "どんなレストランですか。",
+          "options": [
+            "{小|ちい}さいですが、きれいなレストランです",
+            "{小|ちい}さいですが、にぎやかなレストランです",
+            "{大|おお}きいですが、しずかなレストランです",
+            "{古|ふる}いですが、きれいなレストランです"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller nói 小さいですが、とてもきれいな: nhà hàng nhỏ nhưng rất đẹp. が nối hai ý trái ngược; tính từ đuôi な giữ な trước danh từ."
+        },
+        {
+          "question": "レストランの{食|た}べものはどうですか。",
+          "options": [
+            "おいしいです。そして、あまり{高|たか}くないです",
+            "おいしいですが、{高|たか}いです",
+            "{安|やす}いですが、あまりおいしくないです",
+            "{高|たか}いです。そして、あまりおいしくないです"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller nói とてもおいしいです。そして、あまり高くないです: ngon và không đắt lắm. あまり đi với dạng phủ định 〜くないです."
+        }
+      ]
+    },
+    {
+      "lesson": 9,
+      "title": "コンサートのチケット",
+      "situation": "Chị Karina rủ anh Wang đi nghe nhạc.",
+      "lines": [
+        {
+          "speaker": "カリナ",
+          "text": "ワンさんはどんなおんがくがすきですか。",
+          "translation": "Anh Wang thích loại nhạc nào?"
+        },
+        {
+          "speaker": "ワン",
+          "text": "ジャズがすきです。",
+          "translation": "Tôi thích nhạc jazz."
+        },
+        {
+          "speaker": "カリナ",
+          "text": "ジャズのコンサートのチケットがあります。こんばんいっしょに{行|い}きませんか。",
+          "translation": "Tôi có vé buổi hòa nhạc jazz. Tối nay anh cùng đi không?"
+        },
+        {
+          "speaker": "ワン",
+          "text": "すみません。こんばんはちょっと…。",
+          "translation": "Xin lỗi. Tối nay thì hơi…"
+        },
+        {
+          "speaker": "カリナ",
+          "text": "どうしてですか。",
+          "translation": "Sao vậy ạ?"
+        },
+        {
+          "speaker": "ワン",
+          "text": "しごとがたくさんありますから。",
+          "translation": "Vì tôi có nhiều việc."
+        },
+        {
+          "speaker": "カリナ",
+          "text": "そうですか。ざんねんですね。",
+          "translation": "Vậy à. Tiếc quá nhỉ."
+        },
+        {
+          "speaker": "ワン",
+          "text": "またこんどおねがいします。",
+          "translation": "Hẹn chị lần sau nhé."
+        }
+      ],
+      "questions": [
+        {
+          "question": "ワンさんはどんなおんがくがすきですか。",
+          "options": [
+            "ジャズがすきです",
+            "クラシックがすきです",
+            "{日本|にほん}のうたがすきです",
+            "アメリカのうたがすきです"
+          ],
+          "answer": 0,
+          "explanation": "Anh Wang trả lời ジャズがすきです: anh thích nhạc jazz. Điều mình thích đi với が: 〜がすきです."
+        },
+        {
+          "question": "ワンさんはどうしてこんばんコンサートへ{行|い}きませんか。",
+          "options": [
+            "しごとがありますから",
+            "やくそくがありますから",
+            "お{金|かね}がありませんから",
+            "{友|とも}だちが{来|き}ますから"
+          ],
+          "answer": 0,
+          "explanation": "Anh Wang nói しごとがたくさんありますから: vì có nhiều việc. どうして hỏi lý do, 〜から nêu lý do; 〜はちょっと… là cách từ chối khéo."
+        }
+      ]
+    },
+    {
+      "lesson": 10,
+      "title": "コンビニはどこですか",
+      "situation": "Ở công ty, chị Maria hỏi chị Yamada đường đến cửa hàng tiện lợi.",
+      "lines": [
+        {
+          "speaker": "マリア",
+          "text": "やまださん、{会社|かいしゃ}のちかくにコンビニがありますか。",
+          "translation": "Chị Yamada, gần công ty có cửa hàng tiện lợi không?"
+        },
+        {
+          "speaker": "やまだ",
+          "text": "ええ、{駅|えき}の{前|まえ}にあります。",
+          "translation": "Có, ở trước nhà ga."
+        },
+        {
+          "speaker": "マリア",
+          "text": "ぎんこうのとなりですか。",
+          "translation": "Bên cạnh ngân hàng à?"
+        },
+        {
+          "speaker": "やまだ",
+          "text": "いいえ、ぎんこうのとなりは{本|ほん}やです。コンビニは{本|ほん}やのうしろです。",
+          "translation": "Không, bên cạnh ngân hàng là hiệu sách. Cửa hàng tiện lợi ở phía sau hiệu sách."
+        },
+        {
+          "speaker": "マリア",
+          "text": "そうですか。ありがとうございます。",
+          "translation": "Vậy à. Cảm ơn chị."
+        },
+        {
+          "speaker": "やまだ",
+          "text": "{何|なに}を{買|か}いますか。",
+          "translation": "Chị mua gì vậy?"
+        },
+        {
+          "speaker": "マリア",
+          "text": "でんちとノートを{買|か}います。",
+          "translation": "Tôi mua pin và vở."
+        }
+      ],
+      "questions": [
+        {
+          "question": "コンビニはどこにありますか。",
+          "options": [
+            "{本|ほん}やのうしろにあります",
+            "{本|ほん}やの{上|うえ}にあります",
+            "ぎんこうのとなりにあります",
+            "{駅|えき}の{中|なか}にあります"
+          ],
+          "answer": 0,
+          "explanation": "Chị Yamada nói コンビニは本やのうしろです: cửa hàng tiện lợi ở phía sau hiệu sách. Vị trí nói theo mẫu N の うしろ / となり / 前."
+        },
+        {
+          "question": "マリアさんは{何|なに}を{買|か}いますか。",
+          "options": [
+            "でんちとノートを{買|か}います",
+            "でんちとジュースを{買|か}います",
+            "パンとノートを{買|か}います",
+            "パンとジュースを{買|か}います"
+          ],
+          "answer": 0,
+          "explanation": "Chị Maria trả lời でんちとノートを買います: chị mua pin và vở. と nối các danh từ khi kể đủ mọi thứ."
+        }
+      ]
+    },
+    {
+      "lesson": 11,
+      "title": "ゆうびんきょくで",
+      "situation": "Chị Maria đến bưu điện mua tem và gửi đồ về Brazil.",
+      "lines": [
+        {
+          "speaker": "マリア",
+          "text": "すみません。{百円|ひゃくえん}のきってを{五|ご}まいください。",
+          "translation": "Xin lỗi. Cho tôi 5 con tem 100 yên."
+        },
+        {
+          "speaker": "ゆうびんきょくの{人|ひと}",
+          "text": "はい、{五百円|ごひゃくえん}です。",
+          "translation": "Vâng, hết 500 yên ạ."
+        },
+        {
+          "speaker": "マリア",
+          "text": "それから、このにもつをブラジルへおくります。どのくらいかかりますか。",
+          "translation": "Tôi còn gửi món đồ này sang Brazil nữa. Mất bao lâu ạ?"
+        },
+        {
+          "speaker": "ゆうびんきょくの{人|ひと}",
+          "text": "ふなびんは{二|に}か{月|げつ}ぐらいかかります。こうくうびんは{一週間|いっしゅうかん}ぐらいです。",
+          "translation": "Đường biển mất khoảng 2 tháng. Đường hàng không thì khoảng 1 tuần ạ."
+        },
+        {
+          "speaker": "マリア",
+          "text": "じゃ、こうくうびんでおねがいします。",
+          "translation": "Vậy cho tôi gửi bằng đường hàng không."
+        },
+        {
+          "speaker": "ゆうびんきょくの{人|ひと}",
+          "text": "かしこまりました。",
+          "translation": "Vâng ạ."
+        }
+      ],
+      "questions": [
+        {
+          "question": "マリアさんはきってを{何|なん}まい{買|か}いましたか。",
+          "options": [
+            "{五|ご}まい{買|か}いました",
+            "{四|よん}まい{買|か}いました",
+            "{八|はち}まい{買|か}いました",
+            "{十|じゅう}まい{買|か}いました"
+          ],
+          "answer": 0,
+          "explanation": "Chị Maria nói きってを五まいください: chị mua 5 con tem. 〜まい đếm vật mỏng như tem, giấy, áo."
+        },
+        {
+          "question": "こうくうびんでどのくらいかかりますか。",
+          "options": [
+            "{一週間|いっしゅうかん}ぐらいかかります",
+            "{一|いっ}か{月|げつ}ぐらいかかります",
+            "{二週間|にしゅうかん}ぐらいかかります",
+            "{二|に}か{月|げつ}ぐらいかかります"
+          ],
+          "answer": 0,
+          "explanation": "Nhân viên nói こうくうびんは一週間ぐらいです: gửi đường hàng không mất khoảng 1 tuần. どのくらい hỏi bao lâu, ぐらい là «khoảng»."
+        }
+      ]
+    },
+    {
+      "lesson": 12,
+      "title": "おまつりはどうでしたか",
+      "situation": "Anh Miller hỏi chị Yamada về lễ hội hôm qua.",
+      "lines": [
+        {
+          "speaker": "ミラー",
+          "text": "やまださん、きのうのおまつりはどうでしたか。",
+          "translation": "Chị Yamada, lễ hội hôm qua thế nào?"
+        },
+        {
+          "speaker": "やまだ",
+          "text": "とてもにぎやかでした。{人|ひと}が{多|おお}かったです。",
+          "translation": "Rất náo nhiệt. Đông người lắm."
+        },
+        {
+          "speaker": "ミラー",
+          "text": "{天気|てんき}はどうでしたか。",
+          "translation": "Thời tiết thế nào?"
+        },
+        {
+          "speaker": "やまだ",
+          "text": "よかったですが、{少|すこ}しさむかったです。",
+          "translation": "Trời đẹp nhưng hơi lạnh."
+        },
+        {
+          "speaker": "ミラー",
+          "text": "{食|た}べものは{何|なに}がいちばんおいしかったですか。",
+          "translation": "Món nào ngon nhất?"
+        },
+        {
+          "speaker": "やまだ",
+          "text": "{天|てん}ぷらがいちばんおいしかったです。ミラーさんは{天|てん}ぷらとすしとどちらがすきですか。",
+          "translation": "Món tempura ngon nhất. Anh Miller thích tempura hay sushi hơn?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "すしのほうがすきです。",
+          "translation": "Tôi thích sushi hơn."
+        }
+      ],
+      "questions": [
+        {
+          "question": "きのうの{天気|てんき}はどうでしたか。",
+          "options": [
+            "よかったですが、{少|すこ}しさむかったです",
+            "よかったです。そして、あたたかかったです",
+            "くもりでした。そして、{少|すこ}しさむかったです",
+            "あめでしたが、あたたかかったです"
+          ],
+          "answer": 0,
+          "explanation": "Chị Yamada nói よかったですが、少しさむかったです: trời đẹp nhưng hơi lạnh. Quá khứ của いい là よかった, của さむい là さむかった."
+        },
+        {
+          "question": "ミラーさんは{天|てん}ぷらとすしとどちらがすきですか。",
+          "options": [
+            "すしのほうがすきです",
+            "{天|てん}ぷらのほうがすきです",
+            "どちらもすきです",
+            "どちらもすきじゃありません"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller trả lời すしのほうがすきです: anh thích sushi hơn. Câu hỏi 〜と〜とどちらが… trả lời bằng 〜のほうが…."
+        }
+      ]
+    },
+    {
+      "lesson": 13,
+      "title": "しゅうまつ",
+      "situation": "Chị Karina và anh Miller nói chuyện về cuối tuần.",
+      "lines": [
+        {
+          "speaker": "カリナ",
+          "text": "ミラーさん、しゅうまつどこかへ{行|い}きますか。",
+          "translation": "Anh Miller, cuối tuần anh có đi đâu không?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "ええ、{川|かわ}へつりに{行|い}きます。",
+          "translation": "Có, tôi đi câu cá ở sông."
+        },
+        {
+          "speaker": "カリナ",
+          "text": "いいですね。だれと{行|い}きますか。",
+          "translation": "Hay quá. Anh đi với ai?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "{一人|ひとり}で{行|い}きます。カリナさんは？",
+          "translation": "Tôi đi một mình. Còn chị Karina?"
+        },
+        {
+          "speaker": "カリナ",
+          "text": "わたしは{新|あたら}しいくつがほしいですから、{友|とも}だちと{買|か}いに{行|い}きます。",
+          "translation": "Tôi muốn có giày mới nên sẽ đi mua với bạn."
+        },
+        {
+          "speaker": "ミラー",
+          "text": "そうですか。わたしもかいものに{行|い}きたいですが、お{金|かね}がありません。",
+          "translation": "Vậy à. Tôi cũng muốn đi mua sắm, nhưng không có tiền."
+        }
+      ],
+      "questions": [
+        {
+          "question": "ミラーさんはしゅうまつ{何|なに}をしますか。",
+          "options": [
+            "{川|かわ}へつりに{行|い}きます",
+            "{川|かわ}へおよぎに{行|い}きます",
+            "{山|やま}へスキーに{行|い}きます",
+            "{友|とも}だちとかいものに{行|い}きます"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller nói 川へつりに行きます: anh đi câu cá ở sông. Mẫu 〜に行きます nêu mục đích của việc đi."
+        },
+        {
+          "question": "カリナさんは{何|なに}がほしいですか。",
+          "options": [
+            "{新|あたら}しいくつがほしいです",
+            "{新|あたら}しいかばんがほしいです",
+            "{新|あたら}しいとけいがほしいです",
+            "{新|あたら}しいカメラがほしいです"
+          ],
+          "answer": 0,
+          "explanation": "Chị Karina nói 新しいくつがほしいです: chị muốn có giày mới. Vật mình muốn có đi với が: 〜がほしいです."
+        }
+      ]
+    },
+    {
+      "lesson": 14,
+      "title": "てつだいましょうか",
+      "situation": "Buổi tối ở công ty, chị Yamada nói chuyện với anh Miller.",
+      "lines": [
+        {
+          "speaker": "やまだ",
+          "text": "ミラーさん、まだしごとをしていますか。",
+          "translation": "Anh Miller, anh vẫn đang làm việc à?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "ええ、レポートを{書|か}いています。",
+          "translation": "Vâng, tôi đang viết báo cáo."
+        },
+        {
+          "speaker": "やまだ",
+          "text": "{何|なに}かてつだいましょうか。",
+          "translation": "Để tôi giúp gì đó nhé?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "ありがとうございます。じゃ、この{本|ほん}をコピーしてください。",
+          "translation": "Cảm ơn chị. Vậy chị photo giúp tôi quyển sách này nhé."
+        },
+        {
+          "speaker": "やまだ",
+          "text": "はい、ちょっとまってください。",
+          "translation": "Vâng, anh đợi một chút."
+        },
+        {
+          "speaker": "やまだ",
+          "text": "{少|すこ}しさむいですね。エアコンをけしましょうか。",
+          "translation": "Hơi lạnh nhỉ. Tôi tắt điều hòa nhé?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "ええ、けしてください。",
+          "translation": "Vâng, chị tắt giúp tôi."
+        }
+      ],
+      "questions": [
+        {
+          "question": "ミラーさんは{今|いま}{何|なに}をしていますか。",
+          "options": [
+            "レポートを{書|か}いています",
+            "レポートを{読|よ}んでいます",
+            "メールを{書|か}いています",
+            "{友|とも}だちをまっています"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller nói レポートを書いています: anh đang viết báo cáo. 〜ています diễn tả việc đang làm."
+        },
+        {
+          "question": "やまださんはこれから{何|なに}をしますか。",
+          "options": [
+            "エアコンをけします",
+            "エアコンをつけます",
+            "まどをあけます",
+            "まどをしめます"
+          ],
+          "answer": 0,
+          "explanation": "Chị Yamada hỏi エアコンをけしましょうか và anh Miller nhờ けしてください: chị sẽ tắt điều hòa. 〜ましょうか dùng để đề nghị làm giúp."
+        }
+      ]
+    },
+    {
+      "lesson": 15,
+      "title": "おとうとの{会社|かいしゃ}",
+      "situation": "Chị Maria thấy một quyển catalogue trên bàn anh Wang.",
+      "lines": [
+        {
+          "speaker": "マリア",
+          "text": "ワンさん、このカタログを{見|み}てもいいですか。",
+          "translation": "Anh Wang, tôi xem quyển catalogue này được không?"
+        },
+        {
+          "speaker": "ワン",
+          "text": "ええ、どうぞ。おとうとの{会社|かいしゃ}のカタログです。",
+          "translation": "Vâng, mời chị. Đó là catalogue của công ty em trai tôi."
+        },
+        {
+          "speaker": "マリア",
+          "text": "おとうとさんはどんな{会社|かいしゃ}ではたらいていますか。",
+          "translation": "Em trai anh làm ở công ty như thế nào?"
+        },
+        {
+          "speaker": "ワン",
+          "text": "ソフトの{会社|かいしゃ}ではたらいています。",
+          "translation": "Em ấy làm ở công ty phần mềm."
+        },
+        {
+          "speaker": "マリア",
+          "text": "そうですか。おとうとさんもおおさかにすんでいますか。",
+          "translation": "Vậy à. Em trai anh cũng sống ở Osaka à?"
+        },
+        {
+          "speaker": "ワン",
+          "text": "いいえ、とうきょうにすんでいます。",
+          "translation": "Không, em ấy sống ở Tokyo."
+        }
+      ],
+      "questions": [
+        {
+          "question": "おとうとさんはどんな{会社|かいしゃ}ではたらいていますか。",
+          "options": [
+            "ソフトの{会社|かいしゃ}ではたらいています",
+            "カメラの{会社|かいしゃ}ではたらいています",
+            "{車|くるま}の{会社|かいしゃ}ではたらいています",
+            "とけいの{会社|かいしゃ}ではたらいています"
+          ],
+          "answer": 0,
+          "explanation": "Anh Wang nói ソフトの会社ではたらいています: em trai anh làm ở công ty phần mềm. 〜ています ở đây chỉ nghề nghiệp, việc làm lâu dài."
+        },
+        {
+          "question": "おとうとさんはどこにすんでいますか。",
+          "options": [
+            "とうきょうにすんでいます",
+            "おおさかにすんでいます",
+            "きょうとにすんでいます",
+            "ほっかいどうにすんでいます"
+          ],
+          "answer": 0,
+          "explanation": "Anh Wang trả lời とうきょうにすんでいます: em trai anh sống ở Tokyo. 〜にすんでいます chỉ nơi đang sinh sống."
+        }
+      ]
+    },
+    {
+      "lesson": 16,
+      "title": "どうやって{行|い}きますか",
+      "situation": "Chị Maria hỏi anh Miller đường đến thư viện.",
+      "lines": [
+        {
+          "speaker": "マリア",
+          "text": "ミラーさん、としょかんまでどうやって{行|い}きますか。",
+          "translation": "Anh Miller, đến thư viện thì đi thế nào?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "{駅|えき}から{三|さん}ばんのバスにのって、びょういんの{前|まえ}でおりてください。",
+          "translation": "Từ ga, chị lên xe buýt số 3 rồi xuống ở trước bệnh viện nhé."
+        },
+        {
+          "speaker": "マリア",
+          "text": "{三|さん}ばんのバスですね。バスをおりてから、どのくらいかかりますか。",
+          "translation": "Xe buýt số 3 nhỉ. Xuống xe rồi thì mất bao lâu nữa?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "あるいて{五分|ごふん}ぐらいです。",
+          "translation": "Đi bộ khoảng 5 phút."
+        },
+        {
+          "speaker": "マリア",
+          "text": "どんなとしょかんですか。",
+          "translation": "Thư viện đó như thế nào?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "{新|あたら}しくて、あかるいです。{本|ほん}も{多|おお}いですよ。",
+          "translation": "Mới và sáng sủa. Sách cũng nhiều nữa."
+        },
+        {
+          "speaker": "マリア",
+          "text": "いいですね。じゃ、ひるごはんを{食|た}べてから、{行|い}きます。",
+          "translation": "Hay quá. Vậy ăn trưa xong tôi sẽ đi."
+        }
+      ],
+      "questions": [
+        {
+          "question": "マリアさんは{何|なん}ばんのバスにのりますか。",
+          "options": [
+            "{三|さん}ばんのバスにのります",
+            "{一|いち}ばんのバスにのります",
+            "{四|よん}ばんのバスにのります",
+            "{五|ご}ばんのバスにのります"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller chỉ 三ばんのバスにのって、びょういんの前でおりてください: lên xe buýt số 3 rồi xuống trước bệnh viện. 〜て nối các hành động theo thứ tự."
+        },
+        {
+          "question": "としょかんはどんなところですか。",
+          "options": [
+            "{新|あたら}しくて、あかるいところです",
+            "{新|あたら}しくて、しずかなところです",
+            "{古|ふる}くて、くらいところです",
+            "{大|おお}きくて、きれいなところです"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller nói 新しくて、あかるいです: thư viện mới và sáng sủa. Tính từ đuôi い nối với từ sau bằng 〜くて."
+        }
+      ]
+    },
+    {
+      "lesson": 17,
+      "title": "ざんぎょう",
+      "situation": "Buổi chiều ở công ty, chị Yamada rủ anh Miller cùng về.",
+      "lines": [
+        {
+          "speaker": "やまだ",
+          "text": "ミラーさん、いっしょに{帰|かえ}りませんか。",
+          "translation": "Anh Miller, về cùng tôi không?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "すみません。{今日|きょう}はざんぎょうしなければなりません。",
+          "translation": "Xin lỗi chị. Hôm nay tôi phải làm thêm giờ."
+        },
+        {
+          "speaker": "やまだ",
+          "text": "そうですか。しごとが{多|おお}いですか。",
+          "translation": "Vậy à. Anh nhiều việc à?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "ええ。あしたまでにレポートを{出|だ}さなければなりません。",
+          "translation": "Vâng. Tôi phải nộp báo cáo trước ngày mai."
+        },
+        {
+          "speaker": "やまだ",
+          "text": "てつだいましょうか。",
+          "translation": "Để tôi giúp anh nhé?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "ありがとうございます。だいじょうぶですから、しんぱいしないでください。",
+          "translation": "Cảm ơn chị. Tôi ổn mà, chị đừng lo."
+        },
+        {
+          "speaker": "やまだ",
+          "text": "わかりました。まどはもうしめましたから、しめなくてもいいです。エアコンをけしてくださいね。",
+          "translation": "Tôi hiểu rồi. Cửa sổ tôi đóng rồi nên anh không cần đóng đâu. Anh nhớ tắt điều hòa nhé."
+        },
+        {
+          "speaker": "ミラー",
+          "text": "はい、わかりました。",
+          "translation": "Vâng, tôi biết rồi."
+        }
+      ],
+      "questions": [
+        {
+          "question": "ミラーさんは{今日|きょう}{何|なに}をしなければなりませんか。",
+          "options": [
+            "ざんぎょうしなければなりません",
+            "しゅっちょうしなければなりません",
+            "びょういんへ{行|い}かなければなりません",
+            "はやく{帰|かえ}らなければなりません"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller nói ざんぎょうしなければなりません: hôm nay anh phải làm thêm giờ. 〜なければなりません nghĩa là «phải làm»."
+        },
+        {
+          "question": "ミラーさんは{何|なに}をしなくてもいいですか。",
+          "options": [
+            "まどをしめなくてもいいです",
+            "エアコンをけさなくてもいいです",
+            "レポートを{出|だ}さなくてもいいです",
+            "ざんぎょうしなくてもいいです"
+          ],
+          "answer": 0,
+          "explanation": "Chị Yamada đã đóng cửa sổ nên nói しめなくてもいいです: anh Miller không cần đóng nữa. 〜なくてもいいです nghĩa là «không cần làm cũng được»."
+        }
+      ]
+    },
+    {
+      "lesson": 18,
+      "title": "ミラーさんのしゅみ",
+      "situation": "Chị Karina hỏi anh Miller về sở thích.",
+      "lines": [
+        {
+          "speaker": "カリナ",
+          "text": "ミラーさんのしゅみは{何|なん}ですか。",
+          "translation": "Sở thích của anh Miller là gì?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "どうぶつのしゃしんをとることです。{今|いま}、うまのしゃしんをあつめています。",
+          "translation": "Là chụp ảnh động vật. Hiện tôi đang sưu tầm ảnh ngựa."
+        },
+        {
+          "speaker": "カリナ",
+          "text": "そうですか。ミラーさんはうまにのることができますか。",
+          "translation": "Vậy à. Anh Miller có cưỡi ngựa được không?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "いいえ、できません。カリナさんは？",
+          "translation": "Không, tôi không biết cưỡi. Còn chị Karina?"
+        },
+        {
+          "speaker": "カリナ",
+          "text": "わたしは{少|すこ}しできます。",
+          "translation": "Tôi cưỡi được một chút."
+        },
+        {
+          "speaker": "ミラー",
+          "text": "いいですね。どようびにいっしょにぼくじょうへ{行|い}きませんか。",
+          "translation": "Hay quá. Thứ Bảy chị đi trang trại với tôi không?"
+        },
+        {
+          "speaker": "カリナ",
+          "text": "ええ、ぜひ。よやくしなければなりませんか。",
+          "translation": "Vâng, nhất định rồi. Có phải đặt trước không?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "ええ。{行|い}く{前|まえ}に、わたしが{電話|でんわ}でよやくします。",
+          "translation": "Có. Trước khi đi tôi sẽ đặt chỗ qua điện thoại."
+        }
+      ],
+      "questions": [
+        {
+          "question": "ミラーさんのしゅみは{何|なん}ですか。",
+          "options": [
+            "どうぶつのしゃしんをとることです",
+            "{花|はな}のしゃしんをとることです",
+            "うまにのることです",
+            "きってをあつめることです"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller nói どうぶつのしゃしんをとることです: sở thích của anh là chụp ảnh động vật. Nói sở thích bằng しゅみは + động từ thể từ điển + ことです."
+        },
+        {
+          "question": "ぼくじょうへ{行|い}く{前|まえ}に、ミラーさんは{何|なに}をしますか。",
+          "options": [
+            "{電話|でんわ}でよやくします",
+            "インターネットでよやくします",
+            "カメラを{買|か}います",
+            "{車|くるま}をかります"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller nói 行く前に、わたしが電話でよやくします: trước khi đi anh sẽ đặt chỗ qua điện thoại. Động từ thể từ điển + 前に nghĩa là «trước khi»."
+        }
+      ]
+    },
+    {
+      "lesson": 19,
+      "title": "もうすぐなつ{休|やす}み",
+      "situation": "Chị Yamada và chị Karina nói chuyện về kỳ nghỉ hè sắp tới.",
+      "lines": [
+        {
+          "speaker": "やまだ",
+          "text": "だんだんあつくなりましたね。",
+          "translation": "Trời nóng dần lên rồi nhỉ."
+        },
+        {
+          "speaker": "カリナ",
+          "text": "ええ。もうすぐなつ{休|やす}みですね。",
+          "translation": "Vâng. Sắp đến kỳ nghỉ hè rồi."
+        },
+        {
+          "speaker": "やまだ",
+          "text": "カリナさんはなつ{休|やす}みに{何|なに}をしたいですか。",
+          "translation": "Nghỉ hè chị Karina muốn làm gì?"
+        },
+        {
+          "speaker": "カリナ",
+          "text": "ほっかいどうへ{行|い}って、うまにのったり、すしを{食|た}べたりしたいです。",
+          "translation": "Tôi muốn đi Hokkaido, cưỡi ngựa, ăn sushi chẳng hạn."
+        },
+        {
+          "speaker": "やまだ",
+          "text": "いいですね。",
+          "translation": "Thích nhỉ."
+        },
+        {
+          "speaker": "カリナ",
+          "text": "やまださんはほっかいどうへ{行|い}ったことがありますか。",
+          "translation": "Chị Yamada đã từng đi Hokkaido chưa?"
+        },
+        {
+          "speaker": "やまだ",
+          "text": "ええ、いちどあります。なつもすずしくて、とてもきれいでした。",
+          "translation": "Rồi, tôi đi một lần. Mùa hè cũng mát và rất đẹp."
+        }
+      ],
+      "questions": [
+        {
+          "question": "カリナさんはほっかいどうで{何|なに}をしたいですか。",
+          "options": [
+            "うまにのったり、すしを{食|た}べたりしたいです",
+            "うまにのったり、うみでおよいだりしたいです",
+            "{山|やま}にのぼったり、すしを{食|た}べたりしたいです",
+            "{山|やま}にのぼったり、しゃしんをとったりしたいです"
+          ],
+          "answer": 0,
+          "explanation": "Chị Karina nói うまにのったり、すしを食べたりしたいです: chị muốn cưỡi ngựa và ăn sushi. 〜たり、〜たりします liệt kê vài việc tiêu biểu."
+        },
+        {
+          "question": "やまださんはほっかいどうへ{行|い}ったことがありますか。",
+          "options": [
+            "はい、いちどあります",
+            "はい、{二|に}かいあります",
+            "はい、{三|さん}かいあります",
+            "いいえ、いちどもありません"
+          ],
+          "answer": 0,
+          "explanation": "Chị Yamada trả lời いちどあります: chị đã đi Hokkaido một lần. 〜たことがあります nói về việc đã từng làm."
+        }
+      ]
+    },
+    {
+      "lesson": 20,
+      "title": "コンサート、どうだった？",
+      "situation": "Maria và Mike là bạn thân, nói chuyện với nhau về buổi hòa nhạc.",
+      "lines": [
+        {
+          "speaker": "マリア",
+          "text": "マイクくん、この{間|あいだ}のコンサート、どうだった？",
+          "translation": "Mike ơi, buổi hòa nhạc hôm nọ thế nào?"
+        },
+        {
+          "speaker": "マイク",
+          "text": "{人|ひと}が{多|おお}かったけど、とてもたのしかったよ。",
+          "translation": "Đông người nhưng vui lắm."
+        },
+        {
+          "speaker": "マリア",
+          "text": "いいね。わたしも{行|い}きたい。",
+          "translation": "Thích nhỉ. Tớ cũng muốn đi."
+        },
+        {
+          "speaker": "マイク",
+          "text": "{来月|らいげつ}もあるけど、いっしょに{行|い}かない？",
+          "translation": "Tháng sau cũng có đấy, đi cùng không?"
+        },
+        {
+          "speaker": "マリア",
+          "text": "うん、{行|い}く。チケットはいくら？",
+          "translation": "Ừ, đi chứ. Vé bao nhiêu tiền?"
+        },
+        {
+          "speaker": "マイク",
+          "text": "まだわからない。こんばんインターネットでしらべるよ。",
+          "translation": "Tớ chưa biết. Tối nay tớ sẽ tra trên mạng."
+        },
+        {
+          "speaker": "マリア",
+          "text": "ありがとう。",
+          "translation": "Cảm ơn nhé."
+        }
+      ],
+      "questions": [
+        {
+          "question": "この{間|あいだ}のコンサートはどうでしたか。",
+          "options": [
+            "{人|ひと}が{多|おお}かったですが、たのしかったです",
+            "{人|ひと}が{少|すく}なかったですが、たのしかったです",
+            "チケットが{高|たか}かったですが、たのしかったです",
+            "{人|ひと}が{多|おお}かったですから、つかれました"
+          ],
+          "answer": 0,
+          "explanation": "Mike nói 人が多かったけど、とてもたのしかったよ: đông người nhưng rất vui. けど là cách nói thân mật của が («nhưng»)."
+        },
+        {
+          "question": "マイクくんはこんばん{何|なに}をしますか。",
+          "options": [
+            "インターネットでしらべます",
+            "インターネットでチケットを{買|か}います",
+            "マリアさんに{電話|でんわ}します",
+            "コンサートへ{行|い}きます"
+          ],
+          "answer": 0,
+          "explanation": "Mike nói こんばんインターネットでしらべるよ: tối nay Mike sẽ tra giá vé trên mạng. しらべる là thể thường của しらべます."
+        }
+      ]
+    },
+    {
+      "lesson": 21,
+      "title": "{駅|えき}の{前|まえ}のレストラン",
+      "situation": "Chị Yamada hỏi ý kiến anh Miller về một nhà hàng mới.",
+      "lines": [
+        {
+          "speaker": "やまだ",
+          "text": "ミラーさん、{駅|えき}の{前|まえ}の{新|あたら}しいレストランについてどうおもいますか。",
+          "translation": "Anh Miller, anh nghĩ thế nào về nhà hàng mới trước ga?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "おいしいですが、{少|すこ}し{高|たか}いとおもいます。",
+          "translation": "Ngon, nhưng tôi nghĩ hơi đắt."
+        },
+        {
+          "speaker": "やまだ",
+          "text": "そうですか。ワンさんは{何|なん}といいましたか。",
+          "translation": "Vậy à. Anh Wang nói gì?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "ワンさんは、いつも{人|ひと}が{多|おお}いといいました。",
+          "translation": "Anh Wang nói là lúc nào cũng đông người."
+        },
+        {
+          "speaker": "やまだ",
+          "text": "きんようびのばんも{人|ひと}が{多|おお}いでしょう？",
+          "translation": "Tối thứ Sáu chắc cũng đông nhỉ?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "ええ、きっと{多|おお}いとおもいます。よやくしなければなりません。",
+          "translation": "Vâng, tôi nghĩ chắc chắn là đông. Phải đặt chỗ trước."
+        },
+        {
+          "speaker": "やまだ",
+          "text": "じゃ、あとで{電話|でんわ}します。",
+          "translation": "Vậy lát nữa tôi sẽ gọi điện."
+        }
+      ],
+      "questions": [
+        {
+          "question": "ミラーさんはレストランについてどうおもいますか。",
+          "options": [
+            "おいしいですが、{高|たか}いとおもいます",
+            "おいしくて、{安|やす}いとおもいます",
+            "{安|やす}いですが、おいしくないとおもいます",
+            "しずかですが、{高|たか}いとおもいます"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller nói おいしいですが、少し高いとおもいます: ngon nhưng hơi đắt. 〜とおもいます nêu ý kiến của người nói, trước と là thể thường."
+        },
+        {
+          "question": "ワンさんは{何|なん}といいましたか。",
+          "options": [
+            "いつも{人|ひと}が{多|おお}いといいました",
+            "いつも{人|ひと}が{少|すく}ないといいました",
+            "りょうりがおいしいといいました",
+            "{店|みせ}がきれいだといいました"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller kể lại ワンさんは、いつも人が多いといいました: anh Wang nói nhà hàng lúc nào cũng đông. 〜といいました thuật lại lời người khác."
+        }
+      ]
+    },
+    {
+      "lesson": 22,
+      "title": "クリスマスのしゃしん",
+      "situation": "Chị Maria xem ảnh gia đình của anh Miller.",
+      "lines": [
+        {
+          "speaker": "マリア",
+          "text": "ミラーさん、これはいつとったしゃしんですか。",
+          "translation": "Anh Miller, ảnh này chụp khi nào vậy?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "きょねんのクリスマスにとったしゃしんです。",
+          "translation": "Ảnh chụp hồi Giáng sinh năm ngoái."
+        },
+        {
+          "speaker": "マリア",
+          "text": "このぼうしをかぶっている{人|ひと}はだれですか。",
+          "translation": "Người đội mũ này là ai?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "あねです。めがねをかけている{人|ひと}はあにです。",
+          "translation": "Chị gái tôi. Người đeo kính là anh trai tôi."
+        },
+        {
+          "speaker": "マリア",
+          "text": "すてきなケーキですね。",
+          "translation": "Cái bánh đẹp nhỉ."
+        },
+        {
+          "speaker": "ミラー",
+          "text": "ええ、{母|はは}がつくったケーキです。とてもおいしかったですよ。",
+          "translation": "Vâng, bánh mẹ tôi làm đấy. Ngon lắm."
+        }
+      ],
+      "questions": [
+        {
+          "question": "ミラーさんのおねえさんはどの{人|ひと}ですか。",
+          "options": [
+            "ぼうしをかぶっている{人|ひと}です",
+            "めがねをかけている{人|ひと}です",
+            "コートをきている{人|ひと}です",
+            "ケーキをもっている{人|ひと}です"
+          ],
+          "answer": 0,
+          "explanation": "Chị Maria hỏi về ぼうしをかぶっている人 và anh Miller trả lời あねです: chị gái anh là người đội mũ. Động từ thể thường đứng trước 人 để cho biết đó là người nào."
+        },
+        {
+          "question": "ケーキはだれがつくりましたか。",
+          "options": [
+            "お{母|かあ}さんがつくりました",
+            "お{父|とう}さんがつくりました",
+            "おねえさんがつくりました",
+            "おにいさんがつくりました"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller nói 母がつくったケーキです: bánh do mẹ anh làm. Trong mệnh đề bổ nghĩa cho danh từ, người làm đi với が."
+        }
+      ]
+    },
+    {
+      "lesson": 23,
+      "title": "コピーのきかい",
+      "situation": "Chị Karina hỏi chị Yamada cách dùng máy photocopy.",
+      "lines": [
+        {
+          "speaker": "カリナ",
+          "text": "やまださん、このきかいはどうやってつかいますか。",
+          "translation": "Chị Yamada, máy này dùng thế nào ạ?"
+        },
+        {
+          "speaker": "やまだ",
+          "text": "コピーするとき、このスイッチをおします。おすと、かみが{出|で}ます。",
+          "translation": "Khi photocopy thì nhấn công tắc này. Nhấn là giấy ra."
+        },
+        {
+          "speaker": "カリナ",
+          "text": "じが{少|すこ}し{小|ちい}さいですね。",
+          "translation": "Chữ hơi nhỏ nhỉ."
+        },
+        {
+          "speaker": "やまだ",
+          "text": "このつまみを{右|みぎ}へまわすと、じが{大|おお}きくなりますよ。",
+          "translation": "Xoay núm này sang phải thì chữ sẽ to lên đấy."
+        },
+        {
+          "speaker": "カリナ",
+          "text": "わかりました。こしょうのときは、どうしますか。",
+          "translation": "Tôi hiểu rồi. Khi máy hỏng thì làm thế nào ạ?"
+        },
+        {
+          "speaker": "やまだ",
+          "text": "こしょうのときは、さわらないでください。すぐわたしをよんでください。",
+          "translation": "Khi máy hỏng thì đừng chạm vào. Chị gọi tôi ngay nhé."
+        }
+      ],
+      "questions": [
+        {
+          "question": "つまみを{右|みぎ}へまわすと、どうなりますか。",
+          "options": [
+            "じが{大|おお}きくなります",
+            "じが{小|ちい}さくなります",
+            "かみが{出|で}ます",
+            "おとが{大|おお}きくなります"
+          ],
+          "answer": 0,
+          "explanation": "Chị Yamada nói つまみを右へまわすと、じが大きくなります: xoay núm sang phải thì chữ to lên. Thể từ điển + と nêu kết quả luôn xảy ra."
+        },
+        {
+          "question": "こしょうのとき、カリナさんは{何|なに}をしますか。",
+          "options": [
+            "やまださんをよびます",
+            "スイッチをおします",
+            "つまみをまわします",
+            "うけつけに{電話|でんわ}します"
+          ],
+          "answer": 0,
+          "explanation": "Chị Yamada dặn こしょうのときは… わたしをよんでください: khi máy hỏng thì gọi chị ấy. Danh từ + のとき nghĩa là «khi»."
+        }
+      ]
+    },
+    {
+      "lesson": 24,
+      "title": "たんじょうびのプレゼント",
+      "situation": "Anh Wang hỏi anh Miller về buổi tiệc sinh nhật.",
+      "lines": [
+        {
+          "speaker": "ワン",
+          "text": "ミラーさん、すてきなネクタイですね。",
+          "translation": "Anh Miller, cà vạt đẹp nhỉ."
+        },
+        {
+          "speaker": "ミラー",
+          "text": "ありがとうございます。たんじょうびにあねがくれました。",
+          "translation": "Cảm ơn anh. Chị gái tặng tôi hôm sinh nhật."
+        },
+        {
+          "speaker": "ワン",
+          "text": "そうですか。パーティーをしましたか。",
+          "translation": "Vậy à. Anh có tổ chức tiệc không?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "ええ。カリナさんがケーキをつくってくれました。",
+          "translation": "Có. Chị Karina đã làm bánh cho tôi."
+        },
+        {
+          "speaker": "ワン",
+          "text": "いいですね。",
+          "translation": "Thích nhỉ."
+        },
+        {
+          "speaker": "ミラー",
+          "text": "それから、やまださんに{日本|にほん}のうたをおしえてもらいました。",
+          "translation": "Rồi tôi còn được chị Yamada dạy cho bài hát Nhật."
+        },
+        {
+          "speaker": "ワン",
+          "text": "ほんとうにたのしいパーティーでしたね。",
+          "translation": "Đúng là một buổi tiệc vui nhỉ."
+        }
+      ],
+      "questions": [
+        {
+          "question": "だれがネクタイをくれましたか。",
+          "options": [
+            "おねえさんがくれました",
+            "お{母|かあ}さんがくれました",
+            "カリナさんがくれました",
+            "やまださんがくれました"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller nói あねがくれました: chị gái tặng anh. くれます dùng khi người khác cho mình."
+        },
+        {
+          "question": "カリナさんは{何|なに}をしてくれましたか。",
+          "options": [
+            "ケーキをつくってくれました",
+            "うたをおしえてくれました",
+            "しゃしんをとってくれました",
+            "プレゼントを{買|か}ってくれました"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller nói カリナさんがケーキをつくってくれました: chị Karina làm bánh cho anh. 〜てくれます nghĩa là ai đó làm việc gì cho mình."
+        }
+      ]
+    },
+    {
+      "lesson": 25,
+      "title": "{時間|じかん}があったら",
+      "situation": "Chị Karina và anh Miller nói về điều mình muốn làm sau này.",
+      "lines": [
+        {
+          "speaker": "カリナ",
+          "text": "ミラーさん、しごとをやめたら、{何|なに}をしたいですか。",
+          "translation": "Anh Miller, nghỉ việc rồi anh muốn làm gì?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "いなかにすみたいです。",
+          "translation": "Tôi muốn sống ở quê."
+        },
+        {
+          "speaker": "カリナ",
+          "text": "いなかはふべんでしょう？",
+          "translation": "Ở quê bất tiện mà?"
+        },
+        {
+          "speaker": "ミラー",
+          "text": "ええ。ふべんでも、しずかなところがいいです。カリナさんは？",
+          "translation": "Vâng. Dù bất tiện, tôi vẫn thích nơi yên tĩnh. Còn chị Karina?"
+        },
+        {
+          "speaker": "カリナ",
+          "text": "わたしは{時間|じかん}があったら、いろいろな{国|くに}へ{行|い}きたいです。",
+          "translation": "Nếu có thời gian, tôi muốn đi nhiều nước."
+        },
+        {
+          "speaker": "ミラー",
+          "text": "お{金|かね}がたくさんいりますよ。",
+          "translation": "Tốn nhiều tiền đấy."
+        },
+        {
+          "speaker": "カリナ",
+          "text": "お{金|かね}が{少|すく}なくても、だいじょうぶです。{安|やす}いホテルにとまります。",
+          "translation": "Dù ít tiền cũng không sao. Tôi sẽ ở khách sạn rẻ."
+        }
+      ],
+      "questions": [
+        {
+          "question": "ミラーさんはどこにすみたいですか。",
+          "options": [
+            "いなかにすみたいです",
+            "{外国|がいこく}にすみたいです",
+            "うみのちかくにすみたいです",
+            "{駅|えき}のちかくにすみたいです"
+          ],
+          "answer": 0,
+          "explanation": "Anh Miller nói いなかにすみたいです, rồi thêm ふべんでも、しずかなところがいいです: dù bất tiện anh vẫn thích nơi yên tĩnh. 〜でも/〜ても nghĩa là «dù»."
+        },
+        {
+          "question": "カリナさんは{時間|じかん}があったら、{何|なに}をしたいですか。",
+          "options": [
+            "いろいろな{国|くに}へ{行|い}きたいです",
+            "{新|あたら}しいしごとをしたいです",
+            "ホテルではたらきたいです",
+            "{国|くに}へ{帰|かえ}りたいです"
+          ],
+          "answer": 0,
+          "explanation": "Chị Karina nói 時間があったら、いろいろな国へ行きたいです: nếu có thời gian chị muốn đi nhiều nước. 〜たら nghĩa là «nếu»."
+        }
+      ]
+    }
+  ]
+}

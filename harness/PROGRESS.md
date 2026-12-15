@@ -2,6 +2,58 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2026-12-15 — JPN-017 nine dialogues rewritten; JPN-017 completed
+
+- Listening 1, 4, 5, 6, 14, 48, 50 gave away answers of the same-number reading passage; 27 and 43 shared its setting. All nine rewritten, reading unchanged: harness/content-audit/jpn-017-overlap-review.md. Rule for new content: a listening dialogue must not answer the reading questions of its lesson.
+- The user approved everything on 2026-12-15 and asked for a direct push to main. IPA-003 stays uncommitted.
+- PASS: lint, typecheck, unit 1054/1054, e2e 24 passed (japanese-listening, japanese-reading).
+
+## 2026-12-15 — JPN-017 pass N4-5 (listening, lessons 46-50, all 50 written; approved)
+
+- Last five N4 dialogues: harness/content-audit/jpn-017-n4-pass5-review.md. 50 dialogues, 100 questions; the unit test requires every lesson 1-50.
+- PASS: lint, typecheck, unit 1054/1054, e2e 187 passed / 59 skipped (japanese-, course-selection, perf-001). Not committed.
+
+## 2026-12-15 — JPN-017 pass N4-4 (listening, lessons 41-45; approved)
+
+- Five more N4 dialogues: harness/content-audit/jpn-017-n4-pass4-review.md.
+- PASS: lint, typecheck, unit 1054/1054, e2e 24 passed (japanese-listening, japanese-reading). Not committed.
+
+## 2026-12-15 — JPN-017 pass N4-3 (listening, lessons 36-40; approved)
+
+- Five more N4 dialogues: harness/content-audit/jpn-017-n4-pass3-review.md.
+- PASS: lint, typecheck, unit 1054/1054, e2e 24 passed (japanese-listening, japanese-reading). Not committed.
+
+## 2026-12-15 — JPN-017 pass N4-2 (listening, lessons 31-35; approved)
+
+- Five more N4 dialogues: harness/content-audit/jpn-017-n4-pass2-review.md.
+- PASS: lint, typecheck, unit 1054/1054, e2e 24 passed (japanese-listening, japanese-reading). Not committed.
+
+## 2026-12-15 — JPN-017 pass N4-1 (listening, lessons 26-30; approved)
+
+- First five N4 dialogues in the new minna-listening-n4.json; the listening page now shows the N5/N4 switch: harness/content-audit/jpn-017-n4-pass1-review.md.
+- PASS: lint, typecheck, unit 1054/1054, e2e 24 passed (japanese-listening with the switch, japanese-reading). Not committed.
+
+## 2026-12-15 — JPN-017 pass N5-5 (listening, lessons 21-25, N5 complete; approved)
+
+- Five more N5 dialogues: harness/content-audit/jpn-017-n5-pass5-review.md. N5 now has 25 dialogues and 50 questions.
+- PASS: lint, typecheck, unit 1054/1054, e2e 24 passed (japanese-listening, japanese-reading). Not committed.
+
+## 2026-12-15 — JPN-017 pass N5-4 (listening, lessons 16-20; approved)
+
+- Five more N5 dialogues: harness/content-audit/jpn-017-n5-pass4-review.md. Lesson 20 is the first in plain form (questions stay polite).
+- PASS: lint, typecheck, unit 1054/1054, e2e 24 passed (japanese-listening, japanese-reading). Not committed.
+
+## 2026-12-15 — JPN-017 pass N5-3 (listening, lessons 11-15; approved)
+
+- Five more N5 dialogues: harness/content-audit/jpn-017-n5-pass3-review.md. Words whose kanji are taught are now in kanji in lessons 6-15 (reading unchanged).
+- PASS: lint, typecheck, unit 1054/1054, e2e 24 passed (japanese-listening, japanese-reading). Not committed.
+
+## 2026-12-15 — JPN-017 pass N5-2 (listening, lessons 6-10; lessons 1-10 approved)
+
+- Five more N5 dialogues (10 questions): harness/content-audit/jpn-017-n5-pass2-review.md. Pass 1: フランス and じどうしゃ replaced by taught words. `use-japanese-speech.ts` no longer picks the robotic macOS character voices (Eddy, Flo, …) when a natural Japanese voice exists.
+- User report: the dialogue plays once, then silence on replay. Not reproduced in Chrome or Brave; Safari untested. The shared hook was hardened (see the evidence) and waits for the user to confirm. The English speech code (word-sets/speak.ts, listening, ipa) has the same cancel-then-speak pattern and is unchanged. The user then heard it normally in Chrome: the fault was in their long-running Brave session; the playback error now says to reopen the browser.
+- PASS: lint, typecheck, unit 1052/1052, e2e 49 passed / 2 skipped. COURSE-008/VOCAB-019 were pushed to main (1dfeb6b); the affected e2e on that exact commit: 156 passed / 144 skipped. JPN-017 is not committed.
+
 ## 2026-12-15 — VOCAB-019 varied practice with tricks (completed)
 
 - The user approved it on 2026-12-15 (V2).

@@ -15625,11 +15625,11 @@
       "name": "Minna listening comprehension (choukai) lessons 1-50 (N5 and N4)",
       "description": "User-requested 2026-12-14 (\"làm tiếp JPN-017\"; chosen: Choukai listening 1-50). Mode: STANDARD. A new Japanese section \"Nghe hiểu\" (japanese-listening) with one short original dialogue per Minna lesson 1-50, written for T-English using only vocabulary, grammar and kanji taught up to that lesson. Audio is the browser Japanese voice reading the dialogue line by line from its kana reading (speakers alternate voices, or pitch when only one Japanese voice exists), at normal or slow speed. The learner sees a short Vietnamese setup and two questions before listening; the script with furigana and the Vietnamese translation unlock only after both questions are answered. Built in passes of five lessons (N5 1-5 … 21-25, then N4 26-30 … 46-50), each reviewed by the user before the next; the page lists only lessons that have data and offers an N5/N4 switch once both levels exist.",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "JPN-016"
       ],
-      "blocked_reason": "Waiting on V2 for N5 pass 1 (content review and a listen to the browser audio). Paused by the user on 2026-12-15 in favour of COURSE-008; its uncommitted work stays in the tree.",
+      "blocked_reason": null,
       "existing_implementation": [
         {
           "path": "FE/src/features/japanese/japanese-reading.tsx",
@@ -15683,6 +15683,162 @@
           "scope": "N5 pass 1 (lessons 1-5) and the new japanese-listening section: FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/minna-listening-n5.json, FE/src/features/japanese/japanese-listening.module.css, FE/src/features/japanese/japanese-listening.tsx, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/minna-listening.ts, FE/src/features/japanese/use-japanese-speech.ts, FE/src/i18n/japanese-listening.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-listening.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-listening.test.tsx, FE/tests/unit/japanese-speech.test.tsx, harness/content-audit/jpn-017-n5-pass1-review.md; sorted path/NUL/bytes/NUL SHA-256",
           "command": "FE (macOS): npm test; npm run lint; npm run typecheck; npm run build; npx --no-install playwright test tests/e2e/japanese-listening.spec.ts tests/e2e/japanese-reading.spec.ts tests/e2e/course-selection.spec.ts tests/e2e/perf-001-route-js.spec.ts (desktop, tablet, mobile)",
           "summary": "Five N5 dialogues (lessons 1-5), 10 questions. New japanese-listening section for home and guest: lesson chips, Vietnamese setup, Listen and Listen slowly toggles (aria-pressed, press again to stop), audio status, questions before listening, script with furigana and line translations locked until both questions are answered (aria-expanded toggle). useJapaneseSpeech now speaks a dialogue line by line (a voice per speaker, pitch when only one Japanese voice) at a chosen rate; single-text calls unchanged. The reading page lesson picker and question cards moved to the shared comprehension-ui.tsx (no visual change). Unit 131 files / 967 tests passed; lint, typecheck and build clean; e2e 49 passed / 2 skipped (perf-001 runs on desktop only) with axe in light/dark and M/L text. Full e2e suite not run; real browser audio not checked by automation (part of V2)."
+        },
+        {
+          "requirement_id": "JPN-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T14:18:41+07:00",
+          "revision": "1dfeb6bba47a280aa1dfcc119873bb95af48e423",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "diff_fingerprint": "dc64c5fc21d31e92c0a3c478ce050ef6061be981f1524a0f0ae6cfd3faceb4e9",
+          "scope": "N5 pass 2 (lessons 6-10), two word fixes in pass 1 and the voice choice: FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/minna-listening-n5.json, FE/src/features/japanese/japanese-listening.module.css, FE/src/features/japanese/japanese-listening.tsx, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/minna-listening.ts, FE/src/features/japanese/use-japanese-speech.ts, FE/src/i18n/japanese-listening.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-listening.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-listening.test.tsx, FE/tests/unit/japanese-speech.test.tsx, harness/content-audit/jpn-017-n5-pass1-review.md, harness/content-audit/jpn-017-n5-pass2-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm run lint; npm run typecheck; npm test; npm run test:e2e -- japanese-listening japanese-reading course-selection perf-001",
+          "summary": "PASS. Lessons 1-10, 20 questions. A throwaway script split every phrase of lessons 6-10 into words taught by that lesson with nothing left over; in pass 1 it found two untaught words (replaced) and otherwise only number readings and 何人. The shared Japanese speech hook now skips the robotic macOS character voices when another Japanese voice exists (unit test). Lint, typecheck, unit 1052/1052, e2e 49 passed / 2 skipped. Real audio was not heard by automation (V2)."
+        },
+        {
+          "requirement_id": "JPN-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T14:45:17+07:00",
+          "revision": "1dfeb6bba47a280aa1dfcc119873bb95af48e423",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "diff_fingerprint": "ee3f8b4201fd48c7e078bf9284dbd45551b2ecd2956c707bdb1689064fb61825",
+          "scope": "N5 passes 1-2 and the replay fix in the shared Japanese speech hook: FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/minna-listening-n5.json, FE/src/features/japanese/japanese-listening.module.css, FE/src/features/japanese/japanese-listening.tsx, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/minna-listening.ts, FE/src/features/japanese/use-japanese-speech.ts, FE/src/i18n/japanese-listening.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-game.spec.ts, FE/tests/e2e/japanese-listening.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-listening.test.tsx, FE/tests/unit/japanese-speech.test.tsx, harness/content-audit/jpn-017-n5-pass1-review.md, harness/content-audit/jpn-017-n5-pass2-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm run lint; npm run typecheck; npm test; npm run test:e2e -- japanese-; after updating japanese-game.spec.ts: npm run test:e2e -- japanese-game japanese-listening",
+          "summary": "PASS with the fault not reproduced. The user heard the dialogue once and silence on replay. Chrome (with and without its network voice) and Brave on this Mac replayed correctly by speech events, muted; Safari was not tested. Hardened: no cancel after a natural end, 150 ms between a cancel and the next playback, resume of a paused synthesizer, device voices before network ones, one retry after 2.5 s without a start, error after a further 5 s. Unit 1054/1054. The japanese- specs gave 159 passed / 57 skipped / 3 failed: the kanji game audio test clicked three times within 150 ms; it now waits for each playback and the two-spec rerun passes. Whether the user now hears the replay is part of V2."
+        },
+        {
+          "requirement_id": "JPN-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T14:59:13+07:00",
+          "revision": "1dfeb6bba47a280aa1dfcc119873bb95af48e423",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "diff_fingerprint": "c584578a5334fc59b54559940267faaa21599dfc33465b82ff9f46a4e9d0593e",
+          "scope": "N5 passes 1-2 and the replay fix in the shared Japanese speech hook: FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/minna-listening-n5.json, FE/src/features/japanese/japanese-listening.module.css, FE/src/features/japanese/japanese-listening.tsx, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/minna-listening.ts, FE/src/features/japanese/use-japanese-speech.ts, FE/src/i18n/japanese-audio.ts, FE/src/i18n/japanese-listening.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-game.spec.ts, FE/tests/e2e/japanese-listening.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-listening.test.tsx, FE/tests/unit/japanese-speech.test.tsx, harness/content-audit/jpn-017-n5-pass1-review.md, harness/content-audit/jpn-017-n5-pass2-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm run lint; npm run typecheck; npm test; npm run test:e2e -- japanese-game japanese-listening",
+          "summary": "PASS: lint, typecheck, unit and both browser specs after the playback error gained a hint to quit and reopen the browser or use another one (VI/EN/ES/JA). The user reported that the dialogue plays normally in Chrome; the silence was in a Brave session open for over 23 hours, while a fresh Brave session on the same Mac replayed correctly. The user did not say whether reopening Brave helps."
+        },
+        {
+          "requirement_id": "JPN-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T15:06:40+07:00",
+          "revision": "1dfeb6bba47a280aa1dfcc119873bb95af48e423",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "diff_fingerprint": "d014f18b2993c630ec9acdab97e7fcee0018b9356559902e81ba16ba474b2fef",
+          "scope": "N5 pass 3 (lessons 11-15) with the earlier passes: FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/minna-listening-n5.json, FE/src/features/japanese/japanese-listening.module.css, FE/src/features/japanese/japanese-listening.tsx, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/minna-listening.ts, FE/src/features/japanese/use-japanese-speech.ts, FE/src/i18n/japanese-audio.ts, FE/src/i18n/japanese-listening.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-game.spec.ts, FE/tests/e2e/japanese-listening.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-listening.test.tsx, FE/tests/unit/japanese-speech.test.tsx, harness/content-audit/jpn-017-n5-pass1-review.md, harness/content-audit/jpn-017-n5-pass2-review.md, harness/content-audit/jpn-017-n5-pass3-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm run lint; npm run typecheck; npm test; npm run test:e2e -- japanese-listening japanese-reading",
+          "summary": "PASS: lint, typecheck, unit 1054/1054, e2e 24 passed. Lessons 1-15, 30 questions. A throwaway script split every phrase of lessons 11-15 into taught words (place names allowed). Words whose kanji are all taught are now written in kanji in lessons 6-15 (読み unchanged). Lessons 1-10 were approved by the user on 2026-12-15 after listening in Chrome (\"làm tiếp đi nhé\"); that kanji spelling in lessons 6, 9 and 10 was changed after the approval."
+        },
+        {
+          "requirement_id": "JPN-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T15:30:38+07:00",
+          "revision": "1dfeb6bba47a280aa1dfcc119873bb95af48e423",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "diff_fingerprint": "28ce1f03aebc6ad329c6d93b5f273b1541b7e6cfaaab8e46ba9b81ccfe64e59d",
+          "scope": "N5 pass 4 (lessons 16-20) with the earlier passes: FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/minna-listening-n5.json, FE/src/features/japanese/japanese-listening.module.css, FE/src/features/japanese/japanese-listening.tsx, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/minna-listening.ts, FE/src/features/japanese/use-japanese-speech.ts, FE/src/i18n/japanese-audio.ts, FE/src/i18n/japanese-listening.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-game.spec.ts, FE/tests/e2e/japanese-listening.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-listening.test.tsx, FE/tests/unit/japanese-speech.test.tsx, harness/content-audit/jpn-017-n5-pass1-review.md, harness/content-audit/jpn-017-n5-pass2-review.md, harness/content-audit/jpn-017-n5-pass3-review.md, harness/content-audit/jpn-017-n5-pass4-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm run lint; npm run typecheck; npm test; npm run test:e2e -- japanese-listening japanese-reading",
+          "summary": "PASS: lint, typecheck, unit 1054/1054, e2e 24 passed. Lessons 1-20, 40 questions. A throwaway script split every phrase of lessons 16-20 into taught words and verb forms (place names allowed; the title ざんぎょう is the noun of the lesson 17 verb ざんぎょうします). Lessons 11-15 were approved by the user on 2026-12-15 (\"Làm tiếp đi\")."
+        },
+        {
+          "requirement_id": "JPN-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T15:36:57+07:00",
+          "revision": "1dfeb6bba47a280aa1dfcc119873bb95af48e423",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "diff_fingerprint": "18ebe65bff41adfb25bbe65cc9975f46df49fb8860013cd6642bf274ea2e05d3",
+          "scope": "N5 pass 5 (lessons 21-25) with the earlier passes: FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/minna-listening-n5.json, FE/src/features/japanese/japanese-listening.module.css, FE/src/features/japanese/japanese-listening.tsx, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/minna-listening.ts, FE/src/features/japanese/use-japanese-speech.ts, FE/src/i18n/japanese-audio.ts, FE/src/i18n/japanese-listening.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-game.spec.ts, FE/tests/e2e/japanese-listening.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-listening.test.tsx, FE/tests/unit/japanese-speech.test.tsx, harness/content-audit/jpn-017-n5-pass1-review.md, harness/content-audit/jpn-017-n5-pass2-review.md, harness/content-audit/jpn-017-n5-pass3-review.md, harness/content-audit/jpn-017-n5-pass4-review.md, harness/content-audit/jpn-017-n5-pass5-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm run lint; npm run typecheck; npm test; npm run test:e2e -- japanese-listening japanese-reading",
+          "summary": "PASS: lint, typecheck, unit 1054/1054, e2e 24 passed. Lessons 1-25 (all of N5), 50 questions. A throwaway script split every phrase of lessons 21-25 into taught words and verb forms (コピー in the lesson 23 title is the noun of コピーします). Lessons 16-20 were approved by the user on 2026-12-15 (\"Tiếp tục\")."
+        },
+        {
+          "requirement_id": "JPN-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T15:47:38+07:00",
+          "revision": "1dfeb6bba47a280aa1dfcc119873bb95af48e423",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "diff_fingerprint": "45bb2da05878d65c9862201cde4cdcb567627781152a4180cab1d0717306d6ae",
+          "scope": "N4 pass 1 (lessons 26-30) and the N5/N4 switch with the earlier passes: FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/minna-listening-n4.json, FE/src/features/japanese/data/minna-listening-n5.json, FE/src/features/japanese/japanese-listening.module.css, FE/src/features/japanese/japanese-listening.tsx, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/minna-listening.ts, FE/src/features/japanese/use-japanese-speech.ts, FE/src/i18n/japanese-audio.ts, FE/src/i18n/japanese-listening.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-game.spec.ts, FE/tests/e2e/japanese-listening.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-listening.test.tsx, FE/tests/unit/japanese-speech.test.tsx, harness/content-audit/jpn-017-n4-pass1-review.md, harness/content-audit/jpn-017-n5-pass1-review.md, harness/content-audit/jpn-017-n5-pass2-review.md, harness/content-audit/jpn-017-n5-pass3-review.md, harness/content-audit/jpn-017-n5-pass4-review.md, harness/content-audit/jpn-017-n5-pass5-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm run lint; npm run typecheck; npm test; npm run test:e2e -- japanese-listening japanese-reading",
+          "summary": "PASS: lint, typecheck, unit 1054/1054, e2e 24 passed (now also the N5/N4 switch, with axe, 44px and overflow checks on the N4 view). Lessons 1-30, 60 questions. A throwaway script split every phrase of lessons 26-30 into taught words and verb forms; the only remainder is the time reading しちじ (lesson 4). Lessons 21-25 were approved by the user on 2026-12-15 (\"tiếp tục đi\"); N5 is fully approved."
+        },
+        {
+          "requirement_id": "JPN-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T15:54:17+07:00",
+          "revision": "1dfeb6bba47a280aa1dfcc119873bb95af48e423",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "diff_fingerprint": "c5da82eb8b90a915521134f3ed377c8633c279f5f2f8e29d3c9b562d3139bb3c",
+          "scope": "N4 pass 2 (lessons 31-35) with the earlier passes: FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/minna-listening-n4.json, FE/src/features/japanese/data/minna-listening-n5.json, FE/src/features/japanese/japanese-listening.module.css, FE/src/features/japanese/japanese-listening.tsx, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/minna-listening.ts, FE/src/features/japanese/use-japanese-speech.ts, FE/src/i18n/japanese-audio.ts, FE/src/i18n/japanese-listening.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-game.spec.ts, FE/tests/e2e/japanese-listening.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-listening.test.tsx, FE/tests/unit/japanese-speech.test.tsx, harness/content-audit/jpn-017-n4-pass1-review.md, harness/content-audit/jpn-017-n4-pass2-review.md, harness/content-audit/jpn-017-n5-pass1-review.md, harness/content-audit/jpn-017-n5-pass2-review.md, harness/content-audit/jpn-017-n5-pass3-review.md, harness/content-audit/jpn-017-n5-pass4-review.md, harness/content-audit/jpn-017-n5-pass5-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm run lint; npm run typecheck; npm test; npm run test:e2e -- japanese-listening japanese-reading",
+          "summary": "PASS: lint, typecheck, unit 1054/1054, e2e 24 passed. Lessons 1-35, 70 questions. A throwaway script split every phrase of lessons 31-35 into taught words and verb forms. Lessons 26-30 were approved by the user on 2026-12-15 (\"Tiếp tục làm đi\")."
+        },
+        {
+          "requirement_id": "JPN-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T16:02:19+07:00",
+          "revision": "1dfeb6bba47a280aa1dfcc119873bb95af48e423",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "diff_fingerprint": "102e006025dd8b82330240caf95ed473f70a197dfaf4e9846a6f1c6ce25de4dc",
+          "scope": "N4 pass 3 (lessons 36-40) with the earlier passes: FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/minna-listening-n4.json, FE/src/features/japanese/data/minna-listening-n5.json, FE/src/features/japanese/japanese-listening.module.css, FE/src/features/japanese/japanese-listening.tsx, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/minna-listening.ts, FE/src/features/japanese/use-japanese-speech.ts, FE/src/i18n/japanese-audio.ts, FE/src/i18n/japanese-listening.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-game.spec.ts, FE/tests/e2e/japanese-listening.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-listening.test.tsx, FE/tests/unit/japanese-speech.test.tsx, harness/content-audit/jpn-017-n4-pass1-review.md, harness/content-audit/jpn-017-n4-pass2-review.md, harness/content-audit/jpn-017-n4-pass3-review.md, harness/content-audit/jpn-017-n5-pass1-review.md, harness/content-audit/jpn-017-n5-pass2-review.md, harness/content-audit/jpn-017-n5-pass3-review.md, harness/content-audit/jpn-017-n5-pass4-review.md, harness/content-audit/jpn-017-n5-pass5-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm run lint; npm run typecheck; npm test; npm run test:e2e -- japanese-listening japanese-reading",
+          "summary": "PASS: lint, typecheck, unit 1054/1054, e2e 24 passed. Lessons 1-40, 80 questions. A throwaway script split every phrase of lessons 36-40 into taught words and verb forms; the only remainder is なくて in けががなくて (the lesson 39 pattern itself). Lessons 31-35 were approved by the user on 2026-12-15 (\"Tiếp tục\"). The first unit run failed on the untaught kanji 考 in lesson 40; it is now in kana and every check was rerun."
+        },
+        {
+          "requirement_id": "JPN-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T16:07:50+07:00",
+          "revision": "1dfeb6bba47a280aa1dfcc119873bb95af48e423",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "diff_fingerprint": "96d7b4dcbfdd208814e9317674078068ebafe171cfbef1231a73e667426ed930",
+          "scope": "N4 pass 4 (lessons 41-45) with the earlier passes: FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/minna-listening-n4.json, FE/src/features/japanese/data/minna-listening-n5.json, FE/src/features/japanese/japanese-listening.module.css, FE/src/features/japanese/japanese-listening.tsx, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/minna-listening.ts, FE/src/features/japanese/use-japanese-speech.ts, FE/src/i18n/japanese-audio.ts, FE/src/i18n/japanese-listening.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-game.spec.ts, FE/tests/e2e/japanese-listening.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-listening.test.tsx, FE/tests/unit/japanese-speech.test.tsx, harness/content-audit/jpn-017-n4-pass1-review.md, harness/content-audit/jpn-017-n4-pass2-review.md, harness/content-audit/jpn-017-n4-pass3-review.md, harness/content-audit/jpn-017-n4-pass4-review.md, harness/content-audit/jpn-017-n5-pass1-review.md, harness/content-audit/jpn-017-n5-pass2-review.md, harness/content-audit/jpn-017-n5-pass3-review.md, harness/content-audit/jpn-017-n5-pass4-review.md, harness/content-audit/jpn-017-n5-pass5-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm run lint; npm run typecheck; npm test; npm run test:e2e -- japanese-listening japanese-reading",
+          "summary": "PASS: lint, typecheck, unit 1054/1054, e2e 24 passed. Lessons 1-45, 90 questions. A throwaway script split the phrases of lessons 41-45 into taught words and verb forms; four remainders were checked by hand (がんばってください, かさがない, the noun れんらく, 六時までに) and use only taught words. Lessons 36-40 were approved by the user on 2026-12-15 (\"tiếp tục\")."
+        },
+        {
+          "requirement_id": "JPN-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T16:15:25+07:00",
+          "revision": "1dfeb6bba47a280aa1dfcc119873bb95af48e423",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "diff_fingerprint": "f9d102b108039816730dcbb66a3eb8a00f4ae530d6b711f6916bc2bf8699f469",
+          "scope": "N4 pass 5 (lessons 46-50), the whole set 1-50: FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/minna-listening-n4.json, FE/src/features/japanese/data/minna-listening-n5.json, FE/src/features/japanese/japanese-listening.module.css, FE/src/features/japanese/japanese-listening.tsx, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/minna-listening.ts, FE/src/features/japanese/use-japanese-speech.ts, FE/src/i18n/japanese-audio.ts, FE/src/i18n/japanese-listening.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-game.spec.ts, FE/tests/e2e/japanese-listening.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-listening.test.tsx, FE/tests/unit/japanese-speech.test.tsx, harness/content-audit/jpn-017-n4-pass1-review.md, harness/content-audit/jpn-017-n4-pass2-review.md, harness/content-audit/jpn-017-n4-pass3-review.md, harness/content-audit/jpn-017-n4-pass4-review.md, harness/content-audit/jpn-017-n4-pass5-review.md, harness/content-audit/jpn-017-n5-pass1-review.md, harness/content-audit/jpn-017-n5-pass2-review.md, harness/content-audit/jpn-017-n5-pass3-review.md, harness/content-audit/jpn-017-n5-pass4-review.md, harness/content-audit/jpn-017-n5-pass5-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm run lint; npm run typecheck; npm test; npm run test:e2e -- japanese- course-selection perf-001",
+          "summary": "PASS: lint, typecheck, unit 1054/1054 (the unit test now requires one dialogue for every lesson 1-50), e2e 187 passed / 59 skipped. 50 dialogues, 100 questions. A throwaway script split the phrases of lessons 46-50 into taught words and verb forms; the remainders were checked by hand (〜に行きたい, おっしゃいました, いらっしゃいました, place names). Lessons 41-45 were approved by the user on 2026-12-15 (\"Duyệt\"). Full e2e suite not run."
+        },
+        {
+          "requirement_id": "JPN-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T16:25:38+07:00",
+          "revision": "1dfeb6bba47a280aa1dfcc119873bb95af48e423",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "diff_fingerprint": "70e949b3ec84c971fb2dce53466742f4aac9099491d0570ffa6406bea82479b7",
+          "scope": "Nine listening dialogues rewritten against the reading passages: FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/minna-listening-n4.json, FE/src/features/japanese/data/minna-listening-n5.json, FE/src/features/japanese/japanese-listening.module.css, FE/src/features/japanese/japanese-listening.tsx, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/minna-listening.ts, FE/src/features/japanese/use-japanese-speech.ts, FE/src/i18n/japanese-audio.ts, FE/src/i18n/japanese-listening.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-game.spec.ts, FE/tests/e2e/japanese-listening.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-listening.test.tsx, FE/tests/unit/japanese-speech.test.tsx, harness/content-audit/jpn-017-n4-pass1-review.md, harness/content-audit/jpn-017-n4-pass2-review.md, harness/content-audit/jpn-017-n4-pass3-review.md, harness/content-audit/jpn-017-n4-pass4-review.md, harness/content-audit/jpn-017-n4-pass5-review.md, harness/content-audit/jpn-017-n5-pass1-review.md, harness/content-audit/jpn-017-n5-pass2-review.md, harness/content-audit/jpn-017-n5-pass3-review.md, harness/content-audit/jpn-017-n5-pass4-review.md, harness/content-audit/jpn-017-n5-pass5-review.md, harness/content-audit/jpn-017-overlap-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npm run lint; npm run typecheck; npm test; npm run test:e2e -- japanese-listening japanese-reading",
+          "summary": "PASS: lint, typecheck, unit 1054/1054, e2e 24 passed. The user asked whether listening and reading share content. All 50 pairs were compared by reading the question and answer lists (full texts of both for lessons 1-15): listening 1, 4, 5, 6, 14, 48 and 50 gave away reading answers, 27 and 43 shared the setting. The user agreed to rewrite them; the reading passages are unchanged. Taught words, kanji and furigana rechecked."
+        },
+        {
+          "requirement_id": "JPN-017-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T16:33:47+07:00",
+          "revision": "1dfeb6bba47a280aa1dfcc119873bb95af48e423",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2e9b9d4a139a382e58661d5bf56e3c1137502fed012c76624129ce10d4755b08",
+          "cwd": "FE",
+          "scope": "All 50 listening dialogues: FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/minna-listening-n4.json, FE/src/features/japanese/data/minna-listening-n5.json, FE/src/features/japanese/japanese-listening.module.css, FE/src/features/japanese/japanese-listening.tsx, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/minna-listening.ts, FE/src/features/japanese/use-japanese-speech.ts, FE/src/i18n/japanese-audio.ts, FE/src/i18n/japanese-listening.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-game.spec.ts, FE/tests/e2e/japanese-listening.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-listening.test.tsx, FE/tests/unit/japanese-speech.test.tsx, harness/content-audit/jpn-017-n4-pass1-review.md, harness/content-audit/jpn-017-n4-pass2-review.md, harness/content-audit/jpn-017-n4-pass3-review.md, harness/content-audit/jpn-017-n4-pass4-review.md, harness/content-audit/jpn-017-n4-pass5-review.md, harness/content-audit/jpn-017-n5-pass1-review.md, harness/content-audit/jpn-017-n5-pass2-review.md, harness/content-audit/jpn-017-n5-pass3-review.md, harness/content-audit/jpn-017-n5-pass4-review.md, harness/content-audit/jpn-017-n5-pass5-review.md, harness/content-audit/jpn-017-overlap-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "procedure": "User review in chat, pass by pass, with the review files and the local page link; after the overlap rewrite the nine changed dialogues and lessons 46, 47 and 49 were listed for approval.",
+          "summary": "The user approved the passes on 2026-12-15 and the last twelve dialogues with \"Duyệt commit thẳng lên\". The user said the audio plays normally in Chrome (said during lessons 1-10); they did not say whether they listened to the later lessons."
         }
       ]
     },

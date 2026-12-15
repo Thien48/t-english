@@ -4,7 +4,7 @@ import { test, expect } from "./fixtures";
 
 // PERF-001: JavaScript downloaded by each learning route on a fresh load. Large static course data must only ship
 // with the routes that use it. PERF001_OUT=<file> writes the measured table (used for docs/perf/perf-001-route-js.md).
-const routes = ["/guest/english", "/guest/reading", "/guest/listening", "/guest/word-sets", "/guest/japanese", "/guest/japanese-vocabulary", "/guest/japanese-grammar", "/guest/japanese-practice", "/guest/japanese-reading", "/guest/japanese-translate"];
+const routes = ["/guest/english", "/guest/reading", "/guest/listening", "/guest/word-sets", "/guest/japanese", "/guest/japanese-vocabulary", "/guest/japanese-grammar", "/guest/japanese-practice", "/guest/japanese-reading", "/guest/japanese-listening", "/guest/japanese-translate"];
 // Strings that only occur in the Japanese course data files.
 const japaneseMarkers = ["evanclan/OpenJLPT", "\"strokes\":[\"M", "KANJIDIC2"];
 

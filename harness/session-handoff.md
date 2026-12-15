@@ -11,5 +11,5 @@ COURSE-007 is completed and committed on wip/COURSE-007 (on top of wip/VOCAB-018
 - IPA-003 reopened and implemented (see PROGRESS). Next: user approval to run `node harness/verify.mjs --server-integration --allow-test-migrations` and the full `--frontend` suite (shared api-client), STRICT security review, then re-record V1/V2; V3 after the user puts an Azure F0 key in FE/.env.local (decision 0003 steps).
 
 ## 2026-12-15 (VOCAB-019 and COURSE-008 completed, committed on main)
-- The user approved both on 2026-12-15. No feature is in progress. JPN-017 is blocked on its V2, IPA-003 on its own checks.
-- IPA-003 and JPN-017 code is still uncommitted in the working tree; keep it and ask before committing.
+- The user approved both on 2026-12-15. No feature is in progress. JPN-017 (50 listening dialogues) is completed and committed on main. VOCAB-018 waits on its V2; IPA-003 is blocked on its own checks.
+- IPA-003 code is still uncommitted in the working tree; keep it and ask before committing.

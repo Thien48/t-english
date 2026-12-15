@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { guestSectionMetadata } from "@/features/seo/public-routes";
 import { savedLocale } from "@/i18n/server-locale";
 import { notFound } from "next/navigation";
-import { IrregularVerbs, GrammarPractice, TestsPractice, UnitWords, GuestHome, GuestPersonalGate, IpaLab, JapaneseCatalog, JapaneseGrammar, JapanesePractice, JapaneseReading, JapaneseTranslate, JapaneseVocabulary, JapaneseKana, ListeningPractice, ReadingPractice, SpeakingLab, Teleprompter, ToeicPath, CoursePath, WordSets, WritingPractice } from "@/features/home/section-components";
+import { IrregularVerbs, GrammarPractice, TestsPractice, UnitWords, GuestHome, GuestPersonalGate, IpaLab, JapaneseCatalog, JapaneseGrammar, JapaneseListening, JapanesePractice, JapaneseReading, JapaneseTranslate, JapaneseVocabulary, JapaneseKana, ListeningPractice, ReadingPractice, SpeakingLab, Teleprompter, ToeicPath, CoursePath, WordSets, WritingPractice } from "@/features/home/section-components";
 export async function generateMetadata({ params }: { params: Promise<{ section: string }> }): Promise<Metadata> {
   return guestSectionMetadata((await params).section, (await savedLocale()) ?? undefined);
 }
@@ -15,6 +15,7 @@ export default async function GuestSection({ params }: { params: Promise<{ secti
   if (section === "japanese-grammar") return <JapaneseGrammar />;
   if (section === "japanese-practice") return <JapanesePractice />;
   if (section === "japanese-reading") return <JapaneseReading />;
+  if (section === "japanese-listening") return <JapaneseListening />;
   if (section === "japanese-translate") return <JapaneseTranslate />;
   switch (section) {
     case "ipa": return <IpaLab />;
