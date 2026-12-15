@@ -15456,7 +15456,7 @@
       "name": "Natural answer-option glosses and one right option in word quizzes",
       "description": "User-requested 2026-12-14 from a Hard practice screenshot (\"which\" with the option \"nào\": \"Đáp án như này hơi ngang nhỉ? Check lại toàn bộ nhé\"). Mode: STANDARD (static content + client quiz logic; no API, schema or auth). The Vietnamese gloss is shown alone as an answer option, so bare function-word glosses read oddly and some glosses missed the defined sense; separately, distractors were deduplicated by exact text only, so a set could offer two right options (much/many \"nhiều\", hi/hello \"xin chào\"; 50 same-set pairs before the fix). Glosses are corrected in FE/scripts/word-lists/gloss-fixes.txt (applied by scripts/apply-gloss-fixes.mjs), and one shared helper (FE/src/lib/meaning-senses.ts) keeps any option sharing a sense with the answer out of word-set practice, vocabulary checkpoints (test-banks) and the notebook quiz.",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "VOCAB-017"
       ],
@@ -15509,9 +15509,33 @@
           "scope": "All 35 changed or untracked files outside harness/ (git status --porcelain -uall): gloss-fixes.txt, apply-gloss-fixes.mjs, word-lists README, topics/*.txt, entries/a1|a2|b2|c2.txt, the rebuilt level, entries, units and tracks JSON, src/lib/meaning-senses.ts, word-sets/practice.ts, tests/test-banks.ts, vocabulary/word-quiz.ts, tests/unit/meaning-senses.test.ts; sorted path/NUL/bytes/NUL SHA-256. No e2e specs ran.",
           "command": "node scripts/apply-gloss-fixes.mjs; build-word-sets; build-word-entries a1..toeic; build-unit-word-sets; build-track-word-sets; apply-gloss-fixes --check; build-word-entries a1..toeic --check; build-word-sets --check; npm run lint; npm run typecheck; npm test; git diff --check",
           "summary": "PASS. 102 glosses corrected (A1 50, A2 16, B1 14, B2 12, C1 4, C2 3, TOEIC 3); only the vi field of level rows changed (checked against HEAD for A1, B2, TOEIC), 23 unit-word meanings follow. Before the fix 50 same-set word pairs shared a gloss sense and could appear as two right options; meaning-senses.test.ts now checks every set of every level in both languages and both choice kinds, and allowlists 14 natural one-syllable function-word glosses. Sharing the sense check made the checkpoint distractor dedupe (O(n^2) over all unit words) slow enough to time out three test-banks tests; replaced with a greedy pick of three, tests now under 1 s. Lint 0, typecheck 0, unit 986/986, --check up to date for all levels. harness/verify.mjs reports only the pre-existing missing WRITING-001 screenshot files."
+        },
+        {
+          "requirement_id": "VOCAB-018-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T16:50:18+07:00",
+          "revision": "a9e21bf069f13e8818dcdcad7d5a8a6ddd091111",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b26864cc653a6a68b9f38448fa239d473becb23e47b7cfdb56a3abbbf70f9d8e",
+          "cwd": "FE",
+          "scope": "Six glosses changed at the user review: FE/scripts/word-lists/README.md, FE/scripts/word-lists/gloss-fixes.txt, FE/scripts/word-lists/topics/a1.txt, FE/scripts/word-lists/topics/a2.txt, FE/scripts/word-lists/topics/b1.txt, FE/scripts/word-lists/topics/b2.txt, FE/scripts/word-lists/topics/c1.txt, FE/src/features/word-sets/data/a1.json, FE/src/features/word-sets/data/a2.json, FE/src/features/word-sets/data/b1.json, FE/src/features/word-sets/data/b2.json, FE/src/features/word-sets/data/c1.json, FE/src/features/word-sets/data/entries/a1.json, FE/src/features/word-sets/data/entries/a2.json, FE/src/features/word-sets/data/entries/b1.json, FE/src/features/word-sets/data/entries/b2.json, FE/src/features/word-sets/data/entries/c1.json, FE/src/features/word-sets/data/units.json; sorted path/NUL/bytes/NUL SHA-256. Other dirty files belong to IPA-003.",
+          "command": "node scripts/apply-gloss-fixes.mjs; build-word-sets; apply-word-example-replacements; build-word-entries a1..toeic; build-unit-word-sets; build-track-word-sets; the --check runs; npm run lint; npm run typecheck; npm test; npm run test:e2e -- tests/e2e/word-sets.spec.ts vocab-019",
+          "summary": "PASS. usually, hit, commonly (B1), lay, mate and lateral reworded; a field-by-field comparison with HEAD shows only their vi values changed (level rows, entries, two unit words). All --check runs clean, lint, typecheck, unit 1054/1054, e2e 21 passed / 24 skipped."
+        },
+        {
+          "requirement_id": "VOCAB-018-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T16:50:18+07:00",
+          "revision": "a9e21bf069f13e8818dcdcad7d5a8a6ddd091111",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b26864cc653a6a68b9f38448fa239d473becb23e47b7cfdb56a3abbbf70f9d8e",
+          "cwd": "FE",
+          "scope": "Six glosses changed at the user review: FE/scripts/word-lists/README.md, FE/scripts/word-lists/gloss-fixes.txt, FE/scripts/word-lists/topics/a1.txt, FE/scripts/word-lists/topics/a2.txt, FE/scripts/word-lists/topics/b1.txt, FE/scripts/word-lists/topics/b2.txt, FE/scripts/word-lists/topics/c1.txt, FE/src/features/word-sets/data/a1.json, FE/src/features/word-sets/data/a2.json, FE/src/features/word-sets/data/b1.json, FE/src/features/word-sets/data/b2.json, FE/src/features/word-sets/data/c1.json, FE/src/features/word-sets/data/entries/a1.json, FE/src/features/word-sets/data/entries/a2.json, FE/src/features/word-sets/data/entries/b1.json, FE/src/features/word-sets/data/entries/b2.json, FE/src/features/word-sets/data/entries/c1.json, FE/src/features/word-sets/data/units.json; sorted path/NUL/bytes/NUL SHA-256. Other dirty files belong to IPA-003.",
+          "procedure": "Claude compared all 102 glosses with the definitions and examples in the app and listed six proposed rewordings; the user had the file and the practice page link.",
+          "summary": "The user approved the other 96 glosses and the six rewordings on 2026-12-15 (\"Tôi đồng ý\"), with gloss-fixes.txt open. The user did not say whether they tried the practice screen."
         }
       ],
-      "blocked_reason": "V1 passed and committed on wip/VOCAB-018 (65d526b); waiting on the user review of gloss-fixes.txt and a practice screen (V2). The user chose on 2026-12-14 to start COURSE-007 meanwhile.",
+      "blocked_reason": null,
       "existing_implementation": [
         {
           "path": "FE/src/features/word-sets/practice.ts",

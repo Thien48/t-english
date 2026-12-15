@@ -2,6 +2,11 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2026-12-15 — VOCAB-018 glosses reviewed (completed)
+
+- The user approved the 102 glosses, six of them reworded at review: usually, hit, commonly (B1), lay, mate, lateral. Only vi values changed.
+- PASS: rebuild --check runs, lint, typecheck, unit 1054/1054, e2e 21 passed / 24 skipped (word-sets, vocab-019).
+
 ## 2026-12-15 — JPN-017 nine dialogues rewritten; JPN-017 completed
 
 - Listening 1, 4, 5, 6, 14, 48, 50 gave away answers of the same-number reading passage; 27 and 43 shared its setting. All nine rewritten, reading unchanged: harness/content-audit/jpn-017-overlap-review.md. Rule for new content: a listening dialogue must not answer the reading questions of its lesson.
