@@ -40,9 +40,9 @@ test('word sets: hard practice shows the 45-second clock and restarts after a wr
   const fill = page.getByLabel('Từ cần điền');
   if (await fill.isVisible()) { await fill.fill('zzz'); await page.getByRole('button', { name: 'Kiểm tra' }).click(); }
   else {
-    // Pick an option that is not the answer: answer one, and if it was right keep going until one is wrong.
-    for (let i = 0; i < 25; i++) {
-      await page.keyboard.press('4');
+    // Pick an option: if it was right, keep going until one is wrong.
+    for (let i = 0; i < 30; i++) {
+      await page.keyboard.press(i % 2 ? '1' : '2');
       if (await page.getByRole('button', { name: 'Làm lại từ đầu' }).isVisible()) break;
       const next = page.getByRole('button', { name: /Câu tiếp/ });
       if (await next.isVisible()) await next.click();

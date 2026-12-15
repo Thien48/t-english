@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildQuestions, currentQuestion, HARD_SECONDS, normalizeAnswer, practiceReducer, startPractice, type PracticeState } from '@/features/word-sets/practice';
+import { currentQuestion, HARD_SECONDS, normalizeAnswer, practiceReducer, startPractice, type PracticeState, type Question } from '@/features/word-sets/practice';
 import type { SetWord } from '@/features/word-sets/data-types';
 import a1 from '@/features/word-sets/data/a1.json';
 import levels from '@/features/word-sets/data/levels.json';
@@ -23,19 +23,11 @@ describe('word set data', () => {
   });
 });
 
-describe('question building', () => {
-  it('rotates choice and fill items with four distinct options that include the answer', () => {
-    const questions = buildQuestions(words, [], true, fixed);
-    expect(questions.map(q => q.kind)).toEqual(['meaning', 'word', 'fill', 'meaning', 'word', 'fill']);
-    for (const q of questions.filter(q => q.kind !== 'fill')) {
-      expect(q.options).toHaveLength(4);
-      expect(new Set(q.options).size).toBe(4);
-      expect(q.options).toContain(q.answer);
-    }
-    expect(questions[0].answer).toBe('nghĩa cat');
-    expect(buildQuestions(words, [], false, fixed)[0].answer).toBe('definition of cat');
-    expect(questions[2]).toMatchObject({ answer: 'fish', options: [] });
-  });
+const questions: Question[] = words.map((word, index) => ({ id: word.word, word, trick: 0, ...(index % 2
+  ? { kind: 'fill' as const, options: [], answer: word.word }
+  : { kind: 'word' as const, options: [word.word, 'a', 'b', 'c'], answer: word.word }) }));
+
+describe('typed answers', () => {
   it('accepts typed answers without case or accent differences', () => {
     expect(normalizeAnswer('  Résumé ')).toBe(normalizeAnswer('resume'));
     expect(normalizeAnswer('O’Clock')).toBe("o'clock");
@@ -44,7 +36,7 @@ describe('question building', () => {
 
 describe('easy mode', () => {
   it('repeats only the wrong items after the last item until all are right', () => {
-    let state = startPractice('easy', buildQuestions(words, [], true, fixed), fixed);
+    let state = startPractice('easy', questions);
     const missed = [state.queue[0], state.queue[3]];
     for (let i = 0; i < 6; i++) {
       state = practiceReducer(state, { type: 'answer', value: missed.includes(state.queue[state.index]) ? wrong(state) : right(state) }, fixed);
@@ -69,8 +61,16 @@ describe('easy mode', () => {
 });
 
 describe('hard mode', () => {
+  it('restarts the whole test with the new questions it is given', () => {
+    let state = startPractice('hard', questions);
+    state = practiceReducer(state, { type: 'timeout' });
+    const fresh = questions.map(question => ({ ...question, id: `${question.id}-new` }));
+    state = practiceReducer(state, { type: 'restart', questions: fresh });
+    expect(state).toMatchObject({ phase: 'answering', index: 0, attempt: 2 });
+    expect(state.queue).toEqual(fresh.map(question => question.id));
+  });
   it('fails on a wrong answer and restarts from item 1 in a new order', () => {
-    let state = startPractice('hard', buildQuestions(words, [], true, fixed), fixed);
+    let state = startPractice('hard', questions);
     state = practiceReducer(state, { type: 'answer', value: right(state) }, fixed);
     state = practiceReducer(state, { type: 'next' }, fixed);
     state = practiceReducer(state, { type: 'answer', value: wrong(state) }, fixed);
@@ -81,13 +81,13 @@ describe('hard mode', () => {
     expect(state).toMatchObject({ phase: 'answering', index: 0, attempt: 2, best: 1 });
   });
   it(`fails when ${HARD_SECONDS} seconds pass without an answer`, () => {
-    let state = startPractice('hard', buildQuestions(words, [], true, fixed), fixed);
+    let state = startPractice('hard', questions);
     state = practiceReducer(state, { type: 'timeout' }, fixed);
     expect(state.phase).toBe('failed');
     expect(state.feedback).toMatchObject({ timedOut: true, correct: false });
   });
   it('finishes only after every item is right in one run', () => {
-    let state = startPractice('hard', buildQuestions(words, [], true, fixed), fixed);
+    let state = startPractice('hard', questions);
     for (let i = 0; i < 6; i++) {
       state = practiceReducer(state, { type: 'answer', value: right(state) }, fixed);
       state = practiceReducer(state, { type: 'next' }, fixed);

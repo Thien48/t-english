@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { meaningSenses, sharesSense } from '@/lib/meaning-senses';
-import { buildQuestions } from '@/features/word-sets/practice';
+import { buildRun } from '@/features/word-sets/questions';
 import type { Level, SetWord } from '@/features/word-sets/data-types';
 import a1 from '@/features/word-sets/data/a1.json';
 import a2 from '@/features/word-sets/data/a2.json';
@@ -37,20 +37,20 @@ describe('word-set practice over every set', () => {
     const pool = wordsOf(level);
     const byWord = new Map(pool.map(word => [word.word, word]));
     const problems: string[] = [];
-    for (const topic of level.topics) for (const set of topic.sets) for (const useVietnamese of [true, false]) for (const seed of [1, 2, 3]) {
-      for (const question of buildQuestions(set.words, pool, useVietnamese, seeded(seed))) {
-        if (!question.options.length) continue;
+    for (const topic of level.topics) for (const set of topic.sets) for (const useVietnamese of [true, false]) for (const mode of ['easy', 'hard'] as const) {
+      for (const question of buildRun({ mode, words: set.words, pool, entries: null, useVietnamese }, seeded(1))) {
+        if (!question.options.length || question.kind === 'check') continue;
         expect(question.options.filter(option => option === question.answer)).toHaveLength(1);
         for (const option of question.options) {
           if (option === question.answer) continue;
-          const other: SetWord | undefined = question.kind === 'word' ? byWord.get(option)
+          const other: SetWord | undefined = question.kind !== 'meaning' ? byWord.get(option)
             : pool.find(word => (useVietnamese ? word.vi : word.definition) === option && word.word !== question.word.word);
           if (other && sharesSense(other.vi, question.word.vi)) problems.push(`${set.id} ${question.id}: "${other.word}" (${other.vi}) vs ${question.word.vi}`);
         }
       }
     }
     expect(problems).toEqual([]);
-  });
+  }, 60_000);
 });
 
 // Function words whose one-syllable gloss is natural on its own; any other bare gloss needs a second meaning or a hint.

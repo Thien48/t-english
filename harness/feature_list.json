@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-15",
   "features": [
     {
       "id": "UI-006",
@@ -15617,6 +15617,283 @@
         {
           "path": "FE/src/components/use-lesson-completion.tsx",
           "observation": "Every skill-lesson finish screen renders the node this hook returns; a shared place for the next-step block."
+        }
+      ]
+    },
+    {
+      "id": "JPN-017",
+      "name": "Minna listening comprehension (choukai) lessons 1-50 (N5 and N4)",
+      "description": "User-requested 2026-12-14 (\"làm tiếp JPN-017\"; chosen: Choukai listening 1-50). Mode: STANDARD. A new Japanese section \"Nghe hiểu\" (japanese-listening) with one short original dialogue per Minna lesson 1-50, written for T-English using only vocabulary, grammar and kanji taught up to that lesson. Audio is the browser Japanese voice reading the dialogue line by line from its kana reading (speakers alternate voices, or pitch when only one Japanese voice exists), at normal or slow speed. The learner sees a short Vietnamese setup and two questions before listening; the script with furigana and the Vietnamese translation unlock only after both questions are answered. Built in passes of five lessons (N5 1-5 … 21-25, then N4 26-30 … 46-50), each reviewed by the user before the next; the page lists only lessons that have data and offers an N5/N4 switch once both levels exist.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [
+        "JPN-016"
+      ],
+      "blocked_reason": "Waiting on V2 for N5 pass 1 (content review and a listen to the browser audio). Paused by the user on 2026-12-15 in favour of COURSE-008; its uncommitted work stays in the tree.",
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/japanese/japanese-reading.tsx",
+          "observation": "JPN-016 reading page: lesson chips, N5/N4 switch, furigana, per-question feedback and score; no Japanese listening section exists."
+        },
+        {
+          "path": "FE/src/features/japanese/use-japanese-speech.ts",
+          "observation": "Browser Japanese speech for one text at a fixed rate; no line-by-line playback or speed choice."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-017-AC1",
+          "description": "Each lesson 1-50 has a dialogue that stays within the vocabulary, grammar and kanji of lessons up to it, with correct furigana, a Vietnamese setup and translation, and two questions with exactly one correct option and a main-idea explanation (no explanation aimed at a particular wrong option). Options cannot be answered without listening. Copy is marked AI-written and the audio as browser speech."
+        },
+        {
+          "id": "JPN-017-AC2",
+          "description": "The listening section works for home and guest, in VI/EN/ES/JA UI copy, light/dark, S/M/L text, 375/768/1440 widths, keyboard and screen readers (44px targets, feedback not by color alone, normal and slow playback with a stop state and audio status, per-question feedback and score); the script and translation are hidden until both questions are answered; only lessons with data are listed, and an N5/N4 switch (aria-pressed) appears once both levels have data."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-017-V1",
+          "description": "Per pass: unit tests (data shape, one correct option, furigana covers every kanji, kanji within taught set, lesson coverage, line-by-line speech), full unit suite, lint; first pass also typecheck, build and the new e2e spec on desktop/tablet/mobile with axe plus the navigation specs it changes.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-017-AC1",
+            "JPN-017-AC2"
+          ]
+        },
+        {
+          "id": "JPN-017-V2",
+          "description": "User content review of each pass (dialogues, translations, questions, explanations) and a listen to the browser audio.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "JPN-017-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "JPN-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-14T09:27:05Z",
+          "revision": "58d6b763f5664ffb738ca5b1bad3cee9e84565c9",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "c807300411e87da14de4f06a690e42d42379aa27f204e06b25cc59fa45b90d01",
+          "scope": "N5 pass 1 (lessons 1-5) and the new japanese-listening section: FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/minna-listening-n5.json, FE/src/features/japanese/japanese-listening.module.css, FE/src/features/japanese/japanese-listening.tsx, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/minna-listening.ts, FE/src/features/japanese/use-japanese-speech.ts, FE/src/i18n/japanese-listening.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-listening.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-listening.test.tsx, FE/tests/unit/japanese-speech.test.tsx, harness/content-audit/jpn-017-n5-pass1-review.md; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npm run typecheck; npm run build; npx --no-install playwright test tests/e2e/japanese-listening.spec.ts tests/e2e/japanese-reading.spec.ts tests/e2e/course-selection.spec.ts tests/e2e/perf-001-route-js.spec.ts (desktop, tablet, mobile)",
+          "summary": "Five N5 dialogues (lessons 1-5), 10 questions. New japanese-listening section for home and guest: lesson chips, Vietnamese setup, Listen and Listen slowly toggles (aria-pressed, press again to stop), audio status, questions before listening, script with furigana and line translations locked until both questions are answered (aria-expanded toggle). useJapaneseSpeech now speaks a dialogue line by line (a voice per speaker, pitch when only one Japanese voice) at a chosen rate; single-text calls unchanged. The reading page lesson picker and question cards moved to the shared comprehension-ui.tsx (no visual change). Unit 131 files / 967 tests passed; lint, typecheck and build clean; e2e 49 passed / 2 skipped (perf-001 runs on desktop only) with axe in light/dark and M/L text. Full e2e suite not run; real browser audio not checked by automation (part of V2)."
+        }
+      ]
+    },
+    {
+      "id": "COURSE-008",
+      "name": "Zigzag path map with soft lock and motion for the TOEIC and course paths",
+      "description": "User-requested 2026-12-15 after COURSE-007: redraw the path week/unit map from the layout ideas recorded in docs/ui-reference-roadmap.md (zigzag nodes and cards, clear states, stars, soft lock), with smooth motion. Agreed order: prototype on the TOEIC path, user review, then the course path. Mode: STANDARD (client UI only; no API, schema, auth or stored-data change). No new dependency. Out of scope: lesson info dialog, unified stage picker.",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [
+        "COURSE-007"
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/toeic-path/toeic-path.tsx",
+          "observation": "COURSE-007 draws the week as a straight vertical list with 28px nodes (TaskRow)."
+        },
+        {
+          "path": "FE/src/features/course/course-path.tsx",
+          "observation": "The unit has its own copy of the same list (LessonRow)."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "COURSE-008-AC1",
+          "description": "One shared path-map component draws the TOEIC week and the course unit as a zigzag of large nodes and cards joined by a curved line, in reading and keyboard order, at 320px to desktop and text size L, light and dark, with 44px targets, 4.5:1 text contrast and axe clean."
+        },
+        {
+          "id": "COURSE-008-AC2",
+          "description": "Done, up next and later read as icon or number plus text, not color alone; later tasks carry a \"better later\" label and still open (soft lock). Word sets show up to two stars (Easy, Hard); other tasks show no score. Manual ticks, inline guides, links, saved progress and the COURSE-007 next step keep working. EN/VI/ES/JA."
+        },
+        {
+          "id": "COURSE-008-AC3",
+          "description": "Finishing a task plays one sequence of at most 0.8 s (after a 0.25 s pause when returning from a lesson) (tick, line to the next node, next node ring), both when ticked on the page and when returning from the lesson, which also brings the finished task into view. No looping motion; with reduced motion the end state shows without movement."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "COURSE-008-V1",
+          "description": "Unit tests for the map (states, stars, finished-since-last-visit), the existing path tests, full unit run, lint, typecheck, build and the affected path browser specs with axe, 320/375/768/1440, L text, both themes and reduced motion.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "COURSE-008-AC1",
+            "COURSE-008-AC2",
+            "COURSE-008-AC3"
+          ]
+        },
+        {
+          "id": "COURSE-008-V2",
+          "description": "Independent reviews by tenglish-ui-reviewer and impeccable-motion-reviewer with no material finding left open.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "COURSE-008-AC1",
+            "COURSE-008-AC2",
+            "COURSE-008-AC3"
+          ]
+        },
+        {
+          "id": "COURSE-008-V3",
+          "description": "User review: the TOEIC prototype before the course path is changed, then the final result on phone and desktop.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "COURSE-008-AC1",
+            "COURSE-008-AC2",
+            "COURSE-008-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "COURSE-008-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T10:57:21+07:00",
+          "revision": "4e2c4a54b2565053a063ef39212d27bbccbab1a2",
+          "working_tree": "dirty",
+          "diff_fingerprint": "315ce5ddb636b55d0d087eb88e85350c45a115046201672674d04eaee1d9f041",
+          "cwd": "FE",
+          "scope": "SHA-256 over path+NUL+content of the 14 COURSE-008 files, in this order: FE/src/components/path-map.module.css, FE/src/components/path-map.tsx, FE/src/features/course/course-path.module.css, FE/src/features/course/course-path.tsx, FE/src/features/toeic-path/toeic-path.module.css, FE/src/features/toeic-path/toeic-path.tsx, FE/src/i18n/course-path.ts, FE/src/i18n/path-next.ts, FE/src/i18n/toeic-path.ts, FE/tests/e2e/course-008-path-map.spec.ts, FE/tests/e2e/toeic-path-design.spec.ts, FE/tests/e2e/toeic-path.spec.ts, FE/tests/unit/course-008-path-map.test.tsx, FE/tests/unit/toeic-path.test.tsx. Other dirty files belong to IPA-003 and JPN-017.",
+          "command": "npm run lint; npm run typecheck; npm test; npm run test:e2e -- course-008-path-map toeic-path course- ui-011 perf-001; then, after the timing tests were corrected: npm run lint; npm run typecheck; npm run test:e2e -- course-008-path-map",
+          "summary": "PASS. Lint, typecheck, unit 1018/1018 (tenglish-verifier run), e2e 124 passed / 98 skipped by design. The verifier found that the sequence timing test ran under reduced motion and measured nothing; it now runs with motion on for both ticking and returning (no product change) and course-008-path-map passes again: 32 passed / 52 skipped. The production build ran as part of the e2e command; no separate npm run build because a dev server was using .next."
+        },
+        {
+          "requirement_id": "COURSE-008-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T10:57:21+07:00",
+          "revision": "4e2c4a54b2565053a063ef39212d27bbccbab1a2",
+          "working_tree": "dirty",
+          "diff_fingerprint": "315ce5ddb636b55d0d087eb88e85350c45a115046201672674d04eaee1d9f041",
+          "cwd": "FE",
+          "scope": "SHA-256 over path+NUL+content of the 14 COURSE-008 files, in this order: FE/src/components/path-map.module.css, FE/src/components/path-map.tsx, FE/src/features/course/course-path.module.css, FE/src/features/course/course-path.tsx, FE/src/features/toeic-path/toeic-path.module.css, FE/src/features/toeic-path/toeic-path.tsx, FE/src/i18n/course-path.ts, FE/src/i18n/path-next.ts, FE/src/i18n/toeic-path.ts, FE/tests/e2e/course-008-path-map.spec.ts, FE/tests/e2e/toeic-path-design.spec.ts, FE/tests/e2e/toeic-path.spec.ts, FE/tests/unit/course-008-path-map.test.tsx, FE/tests/unit/toeic-path.test.tsx. Other dirty files belong to IPA-003 and JPN-017.",
+          "procedure": "tenglish-ui-reviewer and impeccable-motion-reviewer, two rounds each, read-only, on the source and on captures at 320-1440 px and frame strips of both finish sequences.",
+          "summary": "All first-round findings confirmed fixed by both reviewers. Round two raised one material finding each: a finished row could replay \"up next\" when an earlier task was ticked after it, and a finished course unit had no forward step. Both were fixed and covered by new unit tests (and an e2e for the next-unit button); the reviewers did not look again after those two fixes. Real frame rate, forced colours and touch hover were not measured on a device."
+        },
+        {
+          "requirement_id": "COURSE-008-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T11:11:56+07:00",
+          "revision": "4e2c4a54b2565053a063ef39212d27bbccbab1a2",
+          "working_tree": "dirty",
+          "diff_fingerprint": "315ce5ddb636b55d0d087eb88e85350c45a115046201672674d04eaee1d9f041",
+          "cwd": "FE",
+          "scope": "SHA-256 over path+NUL+content of the 14 COURSE-008 files, in this order: FE/src/components/path-map.module.css, FE/src/components/path-map.tsx, FE/src/features/course/course-path.module.css, FE/src/features/course/course-path.tsx, FE/src/features/toeic-path/toeic-path.module.css, FE/src/features/toeic-path/toeic-path.tsx, FE/src/i18n/course-path.ts, FE/src/i18n/path-next.ts, FE/src/i18n/toeic-path.ts, FE/tests/e2e/course-008-path-map.spec.ts, FE/tests/e2e/toeic-path-design.spec.ts, FE/tests/e2e/toeic-path.spec.ts, FE/tests/unit/course-008-path-map.test.tsx, FE/tests/unit/toeic-path.test.tsx. Other dirty files belong to IPA-003 and JPN-017.",
+          "procedure": "User review in chat, after being given the local links and asked to try the result on phone and desktop.",
+          "summary": "The user approved the path map on the TOEIC path (prototype approved earlier the same day) and the course path on 2026-12-15 (\"Duyệt\"), with no changes requested. The user did not say which devices were used."
+        }
+      ]
+    },
+    {
+      "id": "VOCAB-019",
+      "name": "Varied practice with trick questions: 20 Easy, 30 Hard, and tap-to-translate sentences",
+      "description": "User-requested 2026-12-15: more varied questions in word-set practice (whole sentence with a blank and options), tricks from easy to advanced mixed in, 20 questions in Easy and 30 in Hard, one wrong answer in Hard restarts the whole test, and a full Easy run still passes the set. Words in a sentence change colour on hover and show a translation when pressed (layout idea from two ForumFlash screenshots; none of its content, colours or artwork). The user rejected pausing the Hard clock while a translation is open. Mode: STANDARD (static content and client logic; no API, schema, auth or stored-data change). No new dependency.",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [
+        "VOCAB-017"
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/word-sets/practice.ts",
+          "observation": "One question per word, kinds rotating meaning, word, fill; both modes use the same questions; a Hard restart only reshuffles them."
+        },
+        {
+          "path": "FE/src/features/word-sets/word-set-practice.tsx",
+          "observation": "No sentences in practice; the example is only on the set list."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-019-AC1",
+          "description": "Every word set of every level gives exactly 20 questions in Easy and 30 in Hard, asks every word before repeating one, and mixes at least five kinds: meaning, word, sentence with a blank and options, true or false, and typing; Hard adds English definitions and typing the word into a sentence."
+        },
+        {
+          "id": "VOCAB-019-AC2",
+          "description": "Trick questions are spread through the run and grow from easy (same kind of word, same set) to advanced (look-alikes, opposites, other word forms in a sentence). Every choice question still has exactly one right option: words sharing a gloss sense or a synonym with the answer are never offered, and a sentence always shows its translation or the meaning of the missing word."
+        },
+        {
+          "id": "VOCAB-019-AC3",
+          "description": "In Hard one wrong answer or 45 seconds without an answer restarts the whole test with a new set of questions. In Easy wrong items return until right, and finishing Easy passes the set and completes its path task as before."
+        },
+        {
+          "id": "VOCAB-019-AC4",
+          "description": "Words of a practice sentence that have a known meaning are underlined, change colour on hover and focus, and open a small card below the word (IPA, part of speech, meaning, Cambridge link) by mouse, touch or keyboard; Escape or a press outside closes it. The Hard clock keeps running. Answer options cannot be translated before answering. EN/VI/ES/JA, light and dark, 320px to desktop, text size L, axe clean."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-019-V1",
+          "description": "Unit tests over every set of every level in both modes (counts, coverage, kinds, tricks, one right option), practice flow and lookup tests, full unit run, lint, typecheck, affected browser specs with axe.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-019-AC1",
+            "VOCAB-019-AC2",
+            "VOCAB-019-AC3",
+            "VOCAB-019-AC4"
+          ]
+        },
+        {
+          "id": "VOCAB-019-V2",
+          "description": "User review of an Easy and a Hard run on phone and desktop.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "VOCAB-019-AC1",
+            "VOCAB-019-AC2",
+            "VOCAB-019-AC3",
+            "VOCAB-019-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "VOCAB-019-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T11:09:27+07:00",
+          "revision": "4e2c4a54b2565053a063ef39212d27bbccbab1a2",
+          "working_tree": "dirty",
+          "diff_fingerprint": "002f979b0ae47d20dfab7cabc23be03ade25516a4cca9a233d4f8ec6279c09bc",
+          "cwd": "FE",
+          "scope": "SHA-256 over path+NUL+content of the 14 VOCAB-019 files in this order: FE/src/features/word-sets/practice.ts, FE/src/features/word-sets/questions.ts, FE/src/features/word-sets/sentence-text.module.css, FE/src/features/word-sets/sentence-text.tsx, FE/src/features/word-sets/sentence-words.ts, FE/src/features/word-sets/word-set-practice.tsx, FE/src/features/word-sets/word-sets.tsx, FE/src/i18n/word-sets.ts, FE/tests/e2e/vocab-019-varied-practice.spec.ts, FE/tests/e2e/word-sets.spec.ts, FE/tests/unit/meaning-senses.test.ts, FE/tests/unit/vocab-019-questions.test.ts, FE/tests/unit/word-sets-practice.test.ts, FE/tests/unit/word-sets.test.tsx. Other dirty files belong to COURSE-008, IPA-003 and JPN-017.",
+          "command": "npm run lint; npm run typecheck; npm test; npm run test:e2e -- vocab- word-sets.spec course-007 course-008 toeic-path.spec perf-001",
+          "summary": "PASS. Lint, typecheck, unit 1051/1051 (every set of all 7 levels in both modes and both meaning languages: 20/30 questions, even word coverage, at least 5 kinds, tricks in rising order, one right option), e2e 78 passed / 102 skipped by design (desktop-only matrix and opt-in captures). ui-014-word-set-review was not run because it rewrites review captures."
+        },
+        {
+          "requirement_id": "VOCAB-019-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T11:58:19+07:00",
+          "revision": "4e2c4a54b2565053a063ef39212d27bbccbab1a2",
+          "working_tree": "dirty",
+          "diff_fingerprint": "3de349a6012d54ea88138f0b3a79f692aca7a2c5f89262894599479490950cbe",
+          "cwd": "FE",
+          "scope": "SHA-256 over path+NUL+content of the 14 VOCAB-019 files in this order: FE/src/features/word-sets/practice.ts, FE/src/features/word-sets/questions.ts, FE/src/features/word-sets/sentence-text.module.css, FE/src/features/word-sets/sentence-text.tsx, FE/src/features/word-sets/sentence-words.ts, FE/src/features/word-sets/word-set-practice.tsx, FE/src/features/word-sets/word-sets.tsx, FE/src/i18n/word-sets.ts, FE/tests/e2e/vocab-019-varied-practice.spec.ts, FE/tests/e2e/word-sets.spec.ts, FE/tests/unit/meaning-senses.test.ts, FE/tests/unit/vocab-019-questions.test.ts, FE/tests/unit/word-sets-practice.test.ts, FE/tests/unit/word-sets.test.tsx. Run in a separate worktree holding only the COURSE-008 and VOCAB-019 commits.",
+          "command": "npm run lint; npm run typecheck; npm test (twice)",
+          "summary": "PASS before 11:18 (+07): lint, typecheck, unit 1035/1035 twice, without the uncommitted IPA-003 and JPN-017 work. Only two test files changed since the record above (a longer limit for the all-sets check, and waiting for the question before moving the fake clock); product code is the same. A third unit run failed when the computer went to sleep, and the browser specs were not completed in this worktree; they passed on the full tree in the record above."
+        },
+        {
+          "requirement_id": "VOCAB-019-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T11:11:56+07:00",
+          "revision": "4e2c4a54b2565053a063ef39212d27bbccbab1a2",
+          "working_tree": "dirty",
+          "diff_fingerprint": "002f979b0ae47d20dfab7cabc23be03ade25516a4cca9a233d4f8ec6279c09bc",
+          "cwd": "FE",
+          "scope": "SHA-256 over path+NUL+content of the 14 VOCAB-019 files in this order: FE/src/features/word-sets/practice.ts, FE/src/features/word-sets/questions.ts, FE/src/features/word-sets/sentence-text.module.css, FE/src/features/word-sets/sentence-text.tsx, FE/src/features/word-sets/sentence-words.ts, FE/src/features/word-sets/word-set-practice.tsx, FE/src/features/word-sets/word-sets.tsx, FE/src/i18n/word-sets.ts, FE/tests/e2e/vocab-019-varied-practice.spec.ts, FE/tests/e2e/word-sets.spec.ts, FE/tests/unit/meaning-senses.test.ts, FE/tests/unit/vocab-019-questions.test.ts, FE/tests/unit/word-sets-practice.test.ts, FE/tests/unit/word-sets.test.tsx. Other dirty files belong to COURSE-008, IPA-003 and JPN-017.",
+          "procedure": "User review in chat, after being given the local links and asked to try the result on phone and desktop.",
+          "summary": "The user approved the Easy and Hard practice runs with trick questions and word meanings on 2026-12-15 (\"Duyệt\"), with no changes requested. The user did not say which devices were used."
         }
       ]
     }

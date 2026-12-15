@@ -2,6 +2,30 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2026-12-15 — VOCAB-019 varied practice with tricks (completed)
+
+- The user approved it on 2026-12-15 (V2).
+- User request: 20 questions in Easy, 30 in Hard, varied kinds with tricks from easy to advanced, one wrong answer in Hard restarts the whole test, a full Easy run still passes the set, sentence words that show their meaning when pressed. The user rejected pausing the Hard clock while a meaning is open.
+- `FE/src/features/word-sets/questions.ts` builds the run (7 kinds; tricks from look-alikes, opposites and other word forms; synonyms and shared senses kept out; a sentence always has its translation or the missing word's meaning). A Hard restart gets new questions. `sentence-text.tsx` + `sentence-words.ts` show meanings from the sets already on the site (no request, works for guests).
+- PASS: lint, typecheck, unit 1051/1051, e2e 78 passed / 102 skipped. Committed on main.
+
+## 2026-12-15 — COURSE-008 finished on both paths (completed)
+
+- Course units use the same map; a finished unit offers "Go to unit N". Both reviewers' round-two findings were fixed with tests but not looked at again. The verifier found the motion timing test measured nothing under reduced motion; it now runs with motion on. AC3 now says the 0.8 s sequence follows a 0.25 s pause on return.
+- The user approved the final result on 2026-12-15 (V3); status `completed`, committed on main.
+
+## 2026-12-15 — COURSE-008 zigzag path map (TOEIC prototype; waiting on the user)
+
+- The user approved pausing JPN-017 (blocked on its V2, code kept in the tree) and starting COURSE-008. Reference notes: docs/ui-reference-roadmap.md.
+- New shared `FE/src/components/path-map.tsx` (+css) draws the TOEIC week as a zigzag: large nodes, cards, a drawn line, up to two stars on word sets, "better later" labels with nothing locked, and one 0.78 s finish sequence (also on return from a lesson; a fade only under reduced motion). The course path still has the COURSE-007 list.
+- PASS on the prototype: lint, typecheck, unit 1014/1014, e2e 43 passed / 56 skipped by design (course-008-path-map, toeic-path, toeic-path-design, course-007-path-next, ui-011). Not yet run: course path specs, reviewer agents (after the course path is done). No evidence recorded yet. Nothing committed.
+
+## 2026-12-13 — IPA-003 reopened (in progress)
+
+- The user reopened IPA-003: keep Azure (scripted, en-GB), IPA lab only, the user creates an F0 Speech resource for V3 (docs/decisions/0003, "Reopened").
+- Server: GET `/api/v1/me/pronunciation-feedback` reports `{ available }`; only WAV/Ogg accepted (Azure cannot read WebM) and sent with Azure's codec content types. FE: `api-client` sends FormData as multipart; recordings converted to 16 kHz mono WAV (`ipa/wav.ts`); `IpaPronunciationFeedback` in the IPA lab recorder for signed-in learners (per-check consent, word choice, estimate + confidence + per-sound text labels, service-state errors).
+- PASS: lint, typecheck, unit 949/949, e2e 75 (ipa-003-pronunciation, ipa-course, ipa-media, ipa-localization, guest; 3 projects, production build, axe light/dark). Not run: `tests/server/owner-pronunciation.test.ts` (needs `--server-integration`, approval), full `--frontend` (api-client is shared). V1/V2 not re-recorded; V3 needs the user's Azure key. Nothing committed.
+
 ## 2026-12-15 — COURSE-007 path completion, next step and path map (completed)
 
 - User report with screenshots: a set passed in Hard stayed unticked on the TOEIC path, no next-lesson action after passing, and a request for a drawn path (forumflashstudy.com/roadmap returned 403; not used). VOCAB-018 committed on wip/VOCAB-018 (65d526b) and set to blocked awaiting its V2; COURSE-007 on wip/COURSE-007.
@@ -439,17 +463,25 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 
 ## 2026-12-12 — VOCAB-017 C1, C2 and TOEIC approved by the user (V2); VOCAB-017 completed
 
-## 2026-12-13 — JPN-011 completed
-- Added 7 N5 grammar patterns (original examples; vnjpclub pages render client-side and could not be read). Unit 949/949, lint, typecheck, grammar-search e2e desktop 7/7. User approved V2; draft flags removed.
+## 2026-12-13 — JPN-011 started (IPA-003 paused by the user)
+- Added 7 draft N5 grammar patterns (original examples); tests updated for 138 patterns; unit 949/949, lint, typecheck, grammar-search e2e desktop 7/7. Waiting on V2.
+- JPN-011 V2 approved by the user; draft flags removed; feature completed.
 
-## 2026-12-13 — JPN-012 completed
-- 93 original N4 grammar patterns (Minna lessons 26-50) in 8 sections; grammar search now 231 patterns (N4 filled); empty-level copy updated in 4 locales. Unit 951/951, lint, typecheck, Japanese e2e on 3 viewports. User approved V2; draft flags removed.
+## 2026-12-13 — JPN-012 N4 grammar (V1)
+- 93 draft N4 patterns for Minna lessons 26-50 in 8 sections; tests updated (231 patterns, 17 sections); unit, lint, typecheck, Japanese e2e on 3 viewports pass. Waiting on V2.
+- JPN-012 V2 approved by the user (93 items); draft flags removed; feature completed.
 
-## 2026-12-13 — JPN-013 completed
-- 75 original N4 practice questions (3 per lesson 26-50) used by the N4 sections Q&A; ambiguous options replaced before review. Unit 953/953, lint, typecheck. User approved V2.
+## 2026-12-13 — JPN-013 N4 practice questions (V1)
+- 75 fill-in questions for lessons 26-50; unit 953/953, lint, typecheck. Waiting on V2.
+- JPN-013 V2 approved by the user (75 questions); feature completed.
 
-## 2026-12-13 — JPN-014 completed
-- 698 original vocabulary entries for Minna lessons 26-50 in five reviewed passes; dynamic lessons/ranges; translator N4 with per-level filtering; 存じます group fixed and conjugation test hardened. Unit 956/956, lint, typecheck, Japanese e2e on 3 viewports. User approved every pass.
+## 2026-12-13 — JPN-014 pass 1 (lessons 26-30)
+- 175 vocabulary entries; dynamic lesson list/ranges; copy updated. Unit (with per-file reruns under machine overload), lint, typecheck, Japanese e2e desktop pass. Waiting on V2.
+- JPN-014 pass 1 approved (V2). Pass 2 (31-35): 167 entries; unit 956/956, lint, typecheck, Japanese e2e on 3 viewports after count fix. Waiting on V2.
+- JPN-014 pass 2 approved (V2). Pass 3 (36-40) built; translator N5 forms limited to lessons 1-25; unit 956/956, lint, typecheck, Japanese e2e. Waiting on V2.
+- JPN-014 pass 3 approved (V2). Pass 4 (41-45) built; unit 956/956, lint, typecheck, Japanese e2e 88 passed. Waiting on V2.
+- JPN-014 pass 4 approved (V2). Pass 5 (46-50) built; translator N4 enabled; 存じます group fixed and conjugation test hardened; unit 956/956, lint, typecheck, Japanese e2e 95 passed. Waiting on V2.
+- JPN-014 pass 5 approved (V2); feature completed.
 
 ## 2026-12-13 — JPN-015 kanji N4 + stroke order (lessons 26-50)
 - 88 N4 kanji in 5 lesson-range groups: records, KanjiVG strokes, Han-Viet, word meanings, 192 sheets (N5 sheets identical), 37 enriched readings, N5/N4 switch. Unit 957/957, lint, typecheck, build, kanji e2e 168 passed on 3 viewports. Waiting on V2.
@@ -475,6 +507,9 @@ Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archiv
 - JPN-016 N4 pass 4 (41-45) built; unit 961/961, lint, reading e2e 12 passed. Waiting on V2.
 - JPN-016 N4 pass 4 approved (V2).
 - JPN-016 N4 pass 5 (46-50) built and approved (V2); feature completed. Unit 961/961, lint, typecheck, build, full e2e 1375 passed.
+
+## 2026-12-14 — JPN-017 pass N5-1 (listening, lessons 1-5)
+- JPN-017 defined from the user's choice (Choukai listening 1-50). New japanese-listening section; five N5 dialogues, 10 questions; dialogue speech line by line at normal/slow rate; script locked until answered; reading picker/questions moved to shared comprehension-ui.tsx. Unit 967/967, lint, typecheck, build, e2e 49 passed (listening, reading, course-selection, perf-001). Waiting on V2.
 
 ## 2026-12-14 - IPA-010
 

@@ -9,7 +9,10 @@ type Copy = {
   back: string; study: string; listen: string; meaning: string; definition: string;
   easy: string; easyHint: string; hard: string; hardHint: (seconds: number) => string;
   progress: (current: number, total: number) => string; round: (n: number) => string; attempt: (n: number) => string;
-  promptMeaning: string; promptWord: string; promptFill: string; fillLabel: string; fillHint: (first: string, length: number) => string; check: string;
+  promptMeaning: string; promptWord: string; promptFill: string; promptDefinition: string; promptGap: string; promptGapFill: string; promptCheck: string; yes: string; no: string; keyboardCheck: string;
+  /** VOCAB-019: practice sentences and the meaning card of a pressed word. */
+  blank: string; translation: string; missingMeans: string; pressWord: string; meaningOf: (word: string) => string; closeMeaning: string; cambridge: string; newTab: string;
+  fillLabel: string; fillHint: (first: string, length: number) => string; check: string;
   correct: string; incorrect: string; timeout: string; answerWas: string; next: string; finish: string; seconds: (n: number) => string;
   failedTitle: string; failedBody: (best: number, total: number) => string; restart: string;
   doneTitle: string; doneEasyBody: (total: number, missed: number) => string; doneHardBody: (attempts: number) => string; missedList: string; again: string; tryHard: string; quit: string;
@@ -35,12 +38,12 @@ const vi: Copy = {
   levelBasis: list => list === 'tsl' ? 'Danh sách TOEIC Service List 1.2, nhóm theo chủ đề; trong mỗi chủ đề, từ được xếp từ dễ đến khó theo cấp CEFR-J.' : 'Cấp độ theo CEFR-J Wordlist (A1–B2) và Octanove (C1–C2). Từ không có trong hai danh sách này dùng cấp ước lượng theo tần suất (NGSL/NAWL), đánh dấu *.', cefr: (level, band) => band ? `Cấp ${level}, ước lượng theo tần suất` : `Cấp CEFR-J ${level}`,
   summary: (words, topics, sets) => `${words} từ · ${topics} chủ đề · ${sets} bộ`,
   howTitle: 'Cách học một bộ từ',
-  how: ['Đọc lượt danh sách, bấm loa để nghe cách đọc.', 'Làm bài Dễ: câu sai sẽ được hỏi lại ở cuối bài cho đến khi đúng hết.', 'Làm bài Khó: sai một câu hoặc quá 45 giây là làm lại từ đầu.', 'Qua bài Khó thì chuyển sang bộ tiếp theo.'],
+  how: ['Đọc lượt danh sách, bấm loa để nghe cách đọc.', 'Bài Dễ có 20 câu: câu sai được hỏi lại ở cuối bài cho đến khi đúng hết. Xong bài Dễ là qua bộ từ.', 'Bài Khó có 30 câu, nhiều câu dễ nhầm hơn: sai một câu hoặc quá 45 giây là làm lại cả bài với đề mới.', 'Qua bài Khó thì chuyển sang bộ tiếp theo.'],
   set: n => `Bộ ${n}`, words: n => `${n} từ`, doneEasy: 'Đã qua Dễ', doneHard: 'Đã qua Khó', loading: 'Đang tải bộ từ…', loadError: 'Không tải được bộ từ.', retry: 'Thử lại',
   back: 'Quay lại danh sách', study: 'Danh sách từ', listen: 'Nghe', meaning: 'Nghĩa', definition: 'Định nghĩa',
-  easy: 'Luyện tập Dễ', easyHint: 'Câu sai được làm lại ở cuối bài', hard: 'Luyện tập Khó', hardHint: s => `Sai hoặc quá ${s} giây là làm lại từ đầu`,
+  easy: 'Luyện tập Dễ', easyHint: '20 câu · câu sai được hỏi lại ở cuối bài', hard: 'Luyện tập Khó', hardHint: s => `30 câu · sai hoặc quá ${s} giây là làm lại từ đầu`,
   progress: (c, t) => `Câu ${c} / ${t}`, round: n => n > 1 ? `Lượt làm lại ${n - 1}` : 'Lượt đầu', attempt: n => `Lần thử ${n}`,
-  promptMeaning: 'Chọn nghĩa đúng của từ', promptWord: 'Chọn từ có nghĩa này', promptFill: 'Đọc định nghĩa và điền từ', fillLabel: 'Từ cần điền', fillHint: (first, length) => `Bắt đầu bằng “${first}”, ${length} ký tự`, check: 'Kiểm tra',
+  promptMeaning: 'Chọn nghĩa đúng của từ', promptDefinition: 'Chọn từ khớp với định nghĩa tiếng Anh', promptGap: 'Chọn từ hợp nhất để điền vào câu', promptGapFill: 'Gõ từ còn thiếu trong câu', promptCheck: 'Từ này có nghĩa như dưới đây không?', yes: 'Đúng', no: 'Sai', keyboardCheck: 'Phím 1 hoặc 2 để chọn, Enter để sang câu tiếp.', blank: 'chỗ trống', translation: 'Dịch câu', missingMeans: 'Từ còn thiếu có nghĩa', pressWord: 'Bấm vào từ có gạch chân để xem nghĩa.', closeMeaning: 'Đóng nghĩa của từ', cambridge: 'Tra thêm trên Cambridge (Anh–Việt)', newTab: '(mở thẻ mới)', meaningOf: word => `Nghĩa của “${word}”`, promptWord: 'Chọn từ có nghĩa này', promptFill: 'Đọc định nghĩa và điền từ', fillLabel: 'Từ cần điền', fillHint: (first, length) => `Bắt đầu bằng “${first}”, ${length} ký tự`, check: 'Kiểm tra',
   correct: 'Chính xác!', incorrect: 'Chưa đúng.', timeout: 'Hết giờ.', answerWas: 'Đáp án đúng', next: 'Câu tiếp', finish: 'Xem kết quả', seconds: n => `Còn ${n} giây`,
   failedTitle: 'Làm lại từ đầu', failedBody: (best, total) => `Bạn đã làm đúng liên tiếp ${best} / ${total} câu. Bài Khó cần đúng hết trong một lượt.`, restart: 'Làm lại từ đầu',
   doneTitle: 'Hoàn thành bộ từ', doneEasyBody: (total, missed) => missed ? `Bạn đã đúng hết ${total} câu sau khi làm lại ${missed} câu sai.` : `Bạn đúng cả ${total} câu ngay lần đầu.`,
@@ -65,12 +68,12 @@ const en: Copy = {
   levelBasis: list => list === 'tsl' ? 'TOEIC Service List 1.2, grouped by topic; within a topic, words go from easy to hard by CEFR-J level.' : 'Levels from the CEFR-J Wordlist (A1–B2) and the Octanove C1/C2 profile. Words those lists do not include keep a frequency-based estimate (NGSL/NAWL), marked *.', cefr: (level, band) => band ? `Level ${level}, frequency-based estimate` : `CEFR-J level ${level}`,
   summary: (words, topics, sets) => `${words} words · ${topics} topics · ${sets} sets`,
   howTitle: 'How to study a set',
-  how: ['Read through the list and use the speaker to hear each word.', 'Do Easy practice: wrong items come back at the end until all are right.', 'Do Hard practice: one wrong answer or 45 seconds restarts the set.', 'Pass Hard, then move on to the next set.'],
+  how: ['Read through the list and use the speaker to hear each word.', 'Easy practice has 20 questions: wrong items come back at the end until all are right. Finishing Easy passes the set.', 'Hard practice has 30 questions and more tricky ones: one wrong answer or 45 seconds restarts the whole test with new questions.', 'Pass Hard, then move on to the next set.'],
   set: n => `Set ${n}`, words: n => `${n} words`, doneEasy: 'Easy passed', doneHard: 'Hard passed', loading: 'Loading word sets…', loadError: 'The word sets could not be loaded.', retry: 'Try again',
   back: 'Back to sets', study: 'Word list', listen: 'Listen to', meaning: 'Meaning', definition: 'Definition',
-  easy: 'Easy practice', easyHint: 'Wrong items are repeated at the end', hard: 'Hard practice', hardHint: s => `A wrong answer or ${s} seconds restarts the set`,
+  easy: 'Easy practice', easyHint: '20 questions · wrong items are repeated at the end', hard: 'Hard practice', hardHint: s => `30 questions · a wrong answer or ${s} seconds restarts the test`,
   progress: (c, t) => `Question ${c} / ${t}`, round: n => n > 1 ? `Retry round ${n - 1}` : 'First round', attempt: n => `Attempt ${n}`,
-  promptMeaning: 'Choose the meaning of the word', promptWord: 'Choose the word with this meaning', promptFill: 'Read the definition and type the word', fillLabel: 'Missing word', fillHint: (first, length) => `Starts with “${first}”, ${length} characters`, check: 'Check',
+  promptMeaning: 'Choose the meaning of the word', promptDefinition: 'Choose the word that fits the definition', promptGap: 'Choose the word that fits the sentence', promptGapFill: 'Type the missing word', promptCheck: 'Does the word have this meaning?', yes: 'True', no: 'False', keyboardCheck: 'Keys 1 and 2 choose an answer; Enter goes to the next question.', blank: 'blank', translation: 'Translation', missingMeans: 'The missing word means', pressWord: 'Press an underlined word to see its meaning.', closeMeaning: 'Close the word meaning', cambridge: 'More in the Cambridge Dictionary', newTab: '(opens in a new tab)', meaningOf: word => `Meaning of “${word}”`, promptWord: 'Choose the word with this meaning', promptFill: 'Read the definition and type the word', fillLabel: 'Missing word', fillHint: (first, length) => `Starts with “${first}”, ${length} characters`, check: 'Check',
   correct: 'Correct!', incorrect: 'Not quite.', timeout: 'Time is up.', answerWas: 'Correct answer', next: 'Next question', finish: 'See results', seconds: n => `${n} seconds left`,
   failedTitle: 'Start again', failedBody: (best, total) => `You got ${best} of ${total} right in a row. Hard practice needs every item right in one run.`, restart: 'Restart from item 1',
   doneTitle: 'Set complete', doneEasyBody: (total, missed) => missed ? `All ${total} items right after retrying ${missed}.` : `All ${total} items right on the first try.`,
@@ -95,12 +98,12 @@ const es: Copy = {
   levelBasis: list => list === 'tsl' ? 'TOEIC Service List 1.2, agrupada por temas; dentro de cada tema, las palabras van de fácil a difícil según el nivel CEFR-J.' : 'Niveles del CEFR-J Wordlist (A1–B2) y del perfil Octanove C1/C2. Las palabras que no figuran en esas listas conservan una estimación por frecuencia (NGSL/NAWL), marcada con *.', cefr: (level, band) => band ? `Nivel ${level}, estimación por frecuencia` : `Nivel CEFR-J ${level}`,
   summary: (words, topics, sets) => `${words} palabras · ${topics} temas · ${sets} series`,
   howTitle: 'Cómo estudiar una serie',
-  how: ['Lee la lista y usa el altavoz para escuchar cada palabra.', 'Práctica fácil: los fallos se repiten al final hasta acertarlos todos.', 'Práctica difícil: un fallo o 45 segundos reinician la serie.', 'Supera la difícil y pasa a la siguiente serie.'],
+  how: ['Lee la lista y usa el altavoz para escuchar cada palabra.', 'La práctica fácil tiene 20 preguntas: los fallos se repiten al final hasta acertarlos todos. Al terminarla, superas la serie.', 'La práctica difícil tiene 30 preguntas, con más trampas: un fallo o 45 segundos reinician toda la prueba con preguntas nuevas.', 'Supera la difícil y pasa a la siguiente serie.'],
   set: n => `Serie ${n}`, words: n => `${n} palabras`, doneEasy: 'Fácil superada', doneHard: 'Difícil superada', loading: 'Cargando series…', loadError: 'No se pudieron cargar las series.', retry: 'Reintentar',
   back: 'Volver a las series', study: 'Lista de palabras', listen: 'Escuchar', meaning: 'Significado', definition: 'Definición',
-  easy: 'Práctica fácil', easyHint: 'Los fallos se repiten al final', hard: 'Práctica difícil', hardHint: s => `Un fallo o ${s} segundos reinician la serie`,
+  easy: 'Práctica fácil', easyHint: '20 preguntas · los fallos se repiten al final', hard: 'Práctica difícil', hardHint: s => `30 preguntas · un fallo o ${s} segundos reinician la prueba`,
   progress: (c, t) => `Pregunta ${c} / ${t}`, round: n => n > 1 ? `Repaso ${n - 1}` : 'Primera ronda', attempt: n => `Intento ${n}`,
-  promptMeaning: 'Elige el significado de la palabra', promptWord: 'Elige la palabra con este significado', promptFill: 'Lee la definición y escribe la palabra', fillLabel: 'Palabra que falta', fillHint: (first, length) => `Empieza por «${first}», ${length} caracteres`, check: 'Comprobar',
+  promptMeaning: 'Elige el significado de la palabra', promptDefinition: 'Elige la palabra que corresponde a la definición', promptGap: 'Elige la palabra que encaja en la frase', promptGapFill: 'Escribe la palabra que falta', promptCheck: '¿La palabra tiene este significado?', yes: 'Verdadero', no: 'Falso', keyboardCheck: 'Teclas 1 y 2 para elegir; Enter para continuar.', blank: 'hueco', translation: 'Traducción', missingMeans: 'La palabra que falta significa', pressWord: 'Pulsa una palabra subrayada para ver su significado.', closeMeaning: 'Cerrar el significado', cambridge: 'Más en el diccionario Cambridge (inglés–español)', newTab: '(se abre en otra pestaña)', meaningOf: word => `Significado de «${word}»`, promptWord: 'Elige la palabra con este significado', promptFill: 'Lee la definición y escribe la palabra', fillLabel: 'Palabra que falta', fillHint: (first, length) => `Empieza por «${first}», ${length} caracteres`, check: 'Comprobar',
   correct: '¡Correcto!', incorrect: 'No es correcto.', timeout: 'Se acabó el tiempo.', answerWas: 'Respuesta correcta', next: 'Siguiente', finish: 'Ver resultado', seconds: n => `Quedan ${n} segundos`,
   failedTitle: 'Empieza de nuevo', failedBody: (best, total) => `Acertaste ${best} de ${total} seguidas. La práctica difícil exige acertar todo en una ronda.`, restart: 'Reiniciar desde el 1',
   doneTitle: 'Serie completada', doneEasyBody: (total, missed) => missed ? `Acertaste las ${total} tras repetir ${missed}.` : `Acertaste las ${total} a la primera.`,
@@ -125,12 +128,12 @@ const ja: Copy = {
   levelBasis: list => list === 'tsl' ? 'TOEIC Service List 1.2（トピック別）。各トピック内ではCEFR-Jレベル順にやさしい語から並びます。' : 'レベルはCEFR-J Wordlist（A1–B2）とOctanove C1/C2プロファイルによります。これらに含まれない語は頻度による目安（NGSL/NAWL）で、*で示します。', cefr: (level, band) => band ? `レベル${level}（頻度による目安）` : `CEFR-Jレベル${level}`,
   summary: (words, topics, sets) => `${words}語・${topics}テーマ・${sets}セット`,
   howTitle: 'セットの学び方',
-  how: ['一覧を読み、スピーカーで発音を聞きます。', 'やさしい練習：間違えた問題は最後に全問正解まで出題されます。', 'むずかしい練習：1問でも間違えるか45秒過ぎると最初からやり直しです。', 'むずかしい練習に合格したら次のセットへ。'],
+  how: ['一覧を読み、スピーカーで発音を聞きます。', 'やさしい練習は20問：間違えた問題は最後に全問正解まで出題されます。終えるとセット合格です。', 'むずかしい練習は30問で、まぎらわしい問題が増えます。1問でも間違えるか45秒過ぎると、新しい問題で最初からやり直しです。', 'むずかしい練習に合格したら次のセットへ。'],
   set: n => `セット${n}`, words: n => `${n}語`, doneEasy: 'やさしい合格', doneHard: 'むずかしい合格', loading: '読み込み中…', loadError: 'セットを読み込めませんでした。', retry: '再試行',
   back: 'セット一覧に戻る', study: '単語一覧', listen: '聞く', meaning: '意味', definition: '定義',
-  easy: 'やさしい練習', easyHint: '間違えた問題を最後にもう一度', hard: 'むずかしい練習', hardHint: s => `1問ミスか${s}秒で最初から`,
+  easy: 'やさしい練習', easyHint: '20問・間違えた問題を最後にもう一度', hard: 'むずかしい練習', hardHint: s => `30問・1問ミスか${s}秒で最初から`,
   progress: (c, t) => `${c} / ${t}問`, round: n => n > 1 ? `やり直し${n - 1}回目` : '1回目', attempt: n => `挑戦${n}回目`,
-  promptMeaning: '単語の意味を選んでください', promptWord: 'この意味の単語を選んでください', promptFill: '定義を読んで単語を入力してください', fillLabel: '入る単語', fillHint: (first, length) => `「${first}」で始まる${length}文字`, check: '確認',
+  promptMeaning: '単語の意味を選んでください', promptDefinition: '定義に合う単語を選んでください', promptGap: '文に合う単語を選んでください', promptGapFill: '文に足りない単語を入力してください', promptCheck: 'この単語の意味は正しいですか', yes: '正しい', no: '正しくない', keyboardCheck: '1・2キーで選択、Enterで次へ。', blank: '空欄', translation: '訳', missingMeans: '空欄の単語の意味', pressWord: '下線の単語を押すと意味が表示されます。', closeMeaning: '意味を閉じる', cambridge: 'Cambridge英和辞典で調べる', newTab: '（新しいタブで開きます）', meaningOf: word => `「${word}」の意味`, promptWord: 'この意味の単語を選んでください', promptFill: '定義を読んで単語を入力してください', fillLabel: '入る単語', fillHint: (first, length) => `「${first}」で始まる${length}文字`, check: '確認',
   correct: '正解！', incorrect: '不正解。', timeout: '時間切れ。', answerWas: '正解', next: '次へ', finish: '結果を見る', seconds: n => `残り${n}秒`,
   failedTitle: '最初からやり直し', failedBody: (best, total) => `${total}問中${best}問連続で正解しました。むずかしい練習は1回で全問正解が必要です。`, restart: '1問目からやり直す',
   doneTitle: 'セット完了', doneEasyBody: (total, missed) => missed ? `${missed}問をやり直して全${total}問正解。` : `全${total}問を一度で正解。`,

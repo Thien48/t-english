@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { LocaleProvider } from '@/i18n/locale-provider';
@@ -19,24 +19,31 @@ async function openFirstSet(user: ReturnType<typeof userEvent.setup>, guest = tr
   expect(screen.getByRole('heading', { level: 1, name: /A1 · Đại từ · Bộ 1/ })).toHaveFocus();
 }
 
-// Answers the current question correctly from the set data (choice or typed).
-async function answerRight(user: ReturnType<typeof userEvent.setup>) {
-  const heading = screen.getByRole('heading', { level: 2 });
-  const shown = heading.nextElementSibling!;
-  const input = screen.queryByLabelText('Từ cần điền');
-  if (input) {
-    const definition = shown.querySelector('p[lang="en"]')!.textContent!.replace(/^Định nghĩa:\s*/, '');
-    await user.type(input, firstSet.words.find(item => item.definition === definition)!.word);
-    await user.click(screen.getByRole('button', { name: 'Kiểm tra' }));
-    return;
-  }
-  const options = within(screen.getByRole('group', { name: /Chọn/ })).getAllByRole('button');
-  const word = heading.textContent === 'Chọn nghĩa đúng của từ'
-    ? firstSet.words.find(item => item.word === shown.textContent)!
-    : firstSet.words.find(item => item.vi === shown.textContent)!;
-  const answer = heading.textContent === 'Chọn nghĩa đúng của từ' ? word.vi : word.word;
-  await user.click(options.find(option => option.textContent?.slice(1) === answer)!);
+// The right answer to the question on screen, from the set data alone.
+function solve(): string {
+  const prompt = screen.getByRole('heading', { level: 2 }).textContent!;
+  const shown = screen.getByRole('heading', { level: 2 }).nextElementSibling!;
+  const text = shown.textContent!;
+  if (prompt === 'Chọn nghĩa đúng của từ') return firstSet.words.find(item => item.word === text)!.vi;
+  if (prompt === 'Chọn từ có nghĩa này') return firstSet.words.find(item => item.vi === text)!.word;
+  if (prompt === 'Chọn từ khớp với định nghĩa tiếng Anh') return firstSet.words.find(item => item.definition === text)!.word;
+  if (prompt.startsWith('Từ này có nghĩa')) return firstSet.words.find(item => item.word === text)!.vi === screen.getByRole('group', { name: prompt }).previousElementSibling!.textContent ? 'Đúng' : 'Sai';
+  if (prompt === 'Đọc định nghĩa và điền từ') return firstSet.words.find(item => text.includes(item.definition) && text.includes(item.vi))!.word;
+  const [before, after] = shown.querySelector('[data-sentence]')!.textContent!.split('chỗ trống');
+  return firstSet.words.find(item => item.example?.en.toLowerCase() === `${before}${item.word}${after}`.toLowerCase())!.word;
 }
+async function answer(user: ReturnType<typeof userEvent.setup>, right = true) {
+  const value = solve(); const input = screen.queryByLabelText('Từ cần điền');
+  if (input) { await user.type(input, right ? value : 'zzz'); await user.click(screen.getByRole('button', { name: 'Kiểm tra' })); return; }
+  const options = within(screen.getByRole('group', { name: screen.getByRole('heading', { level: 2 }).textContent! })).getAllByRole('button');
+  await user.click(options.find(option => (option.textContent!.slice(1) === value) === right)!);
+}
+const startPractice = async (user: ReturnType<typeof userEvent.setup>, name: RegExp, total: number) => {
+  await user.click(screen.getByRole('button', { name }));
+  expect(await screen.findByText(`Câu 1 / ${total}`)).toBeVisible();
+  // Focus and the clock start in the same effects: wait for them before moving the time.
+  await waitFor(() => expect(screen.getByRole('heading', { level: 2 })).toHaveFocus());
+};
 
 it('lists levels and topic sets, then opens a set with both practice modes above the word list', async () => {
   const user = userEvent.setup();
@@ -56,28 +63,17 @@ it('lists levels and topic sets, then opens a set with both practice modes above
 it('easy practice repeats a wrong item at the end and records the pass', async () => {
   const user = userEvent.setup();
   await openFirstSet(user);
-  await user.click(screen.getByRole('button', { name: /Luyện tập Dễ/ }));
+  await startPractice(user, /Luyện tập Dễ/, 20);
   expect(screen.getByRole('heading', { level: 2 })).toHaveFocus();
-  // First item: answer wrong on purpose.
-  const input = screen.queryByLabelText('Từ cần điền');
-  if (input) { await user.type(input, 'zzz'); await user.click(screen.getByRole('button', { name: 'Kiểm tra' })); }
-  else {
-    const options = within(screen.getByRole('group', { name: /Chọn/ })).getAllByRole('button');
-    await user.click(options[0]);
+  for (let i = 0; i < 20; i++) {
+    await answer(user, i > 0);
+    expect(screen.getByText(i ? 'Chính xác!' : 'Chưa đúng.')).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'Câu tiếp' }));
   }
-  const first = screen.getByText(/Chính xác!|Chưa đúng\./);
-  const missedFirst = first.textContent!.includes('Chưa đúng');
-  await user.click(screen.getByRole('button', { name: /Câu tiếp|Xem kết quả/ }));
-  for (let i = 1; i < firstSet.words.length; i++) {
-    await answerRight(user);
-    await user.click(screen.getByRole('button', { name: /Câu tiếp|Xem kết quả/ }));
-  }
-  if (missedFirst) {
-    expect(screen.getByText(/Lượt làm lại 1/)).toBeVisible();
-    expect(screen.getByText(`Câu 1 / 1`)).toBeVisible();
-    await answerRight(user);
-    await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
-  }
+  expect(screen.getByText(/Lượt làm lại 1/)).toBeVisible();
+  expect(screen.getByText('Câu 1 / 1')).toBeVisible();
+  await answer(user);
+  await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
   expect(screen.getByRole('heading', { name: /Hoàn thành bộ từ/ })).toHaveFocus();
   await user.click(screen.getByRole('button', { name: 'Quay lại danh sách' }));
   expect(screen.getAllByText('Đã qua Dễ').length).toBeGreaterThan(0);
@@ -87,7 +83,7 @@ it('hard practice fails after 45 seconds and restarts from item 1', async () => 
   vi.useFakeTimers({ shouldAdvanceTime: true });
   const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
   await openFirstSet(user);
-  await user.click(screen.getByRole('button', { name: /Luyện tập Khó/ }));
+  await startPractice(user, /Luyện tập Khó/, 30);
   expect(screen.getByText('Còn 45 giây')).toBeVisible();
   await act(async () => { vi.advanceTimersByTime(46_000); });
   expect(screen.getByText('Hết giờ.')).toBeVisible();
@@ -95,8 +91,37 @@ it('hard practice fails after 45 seconds and restarts from item 1', async () => 
   expect(restart).toHaveFocus();
   await user.click(restart);
   expect(screen.getByText(/Lần thử 2/)).toBeVisible();
-  expect(screen.getByText(`Câu 1 / ${firstSet.words.length}`)).toBeVisible();
+  expect(screen.getByText('Câu 1 / 30')).toBeVisible();
 });
+
+it('VOCAB-019: one wrong answer in Hard restarts the whole test; a word card never stops the clock', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+  await openFirstSet(user);
+  await startPractice(user, /Luyện tập Khó/, 30);
+  // Go on to the first sentence with a blank.
+  let guard = 0;
+  while (!document.querySelector('[data-sentence]') && guard++ < 29) { await answer(user); await user.click(screen.getByRole('button', { name: 'Câu tiếp' })); }
+  const sentence = document.querySelector<HTMLElement>('[data-sentence]')!;
+  expect(within(sentence).getByText('chỗ trống')).toBeInTheDocument();
+  const word = within(sentence).getAllByRole('button')[0];
+  await user.click(word);
+  expect(word).toHaveAttribute('aria-expanded', 'true');
+  const card = screen.getByRole('group', { name: `Nghĩa của “${word.textContent}”` });
+  expect(within(card).getByRole('link', { name: /Cambridge/ })).toHaveAttribute('href', expect.stringMatching(/^https:\/\/dictionary\.cambridge\.org\/dictionary\/english-vietnamese\/[a-z-]+$/));
+  // Options carry no translation before the answer.
+  for (const option of screen.queryByLabelText('Từ cần điền') ? [] : within(screen.getByRole('group', { name: /Chọn từ hợp nhất/ })).getAllByRole('button')) expect(option).not.toHaveAttribute('aria-expanded');
+  const left = () => Number(screen.getByText(/^Còn \d+ giây$/).textContent!.match(/\d+/)![0]); const before = left();
+  await act(async () => { vi.advanceTimersByTime(5_000); });
+  expect(left()).toBeLessThanOrEqual(before - 4);
+  await user.keyboard('{Escape}');
+  expect(screen.queryByRole('group', { name: /^Nghĩa của/ })).toBeNull();
+  expect(word).toHaveFocus();
+  await answer(user, false);
+  await user.click(screen.getByRole('button', { name: 'Làm lại từ đầu' }));
+  expect(screen.getByText('Câu 1 / 30')).toBeVisible();
+  expect(screen.getByText(/Lần thử 2/)).toBeVisible();
+}, 20_000);
 
 it('marks words as learned, pages the list and switches to statistics (UI-014)', async () => {
   const user = userEvent.setup();
