@@ -4,12 +4,13 @@ import { Fragment, useDeferredValue, useRef, useState } from 'react';
 import { AppSelect } from '@/components/app-select';
 import { useLocale } from '@/i18n/locale-provider';
 import { japaneseMinnaCopy } from '@/i18n/japanese-minna';
-import { baseForms, conjugate, conjugationRule, grammarSections, verbs, type VerbForm } from './minna-content';
+import { baseForms, conjugate, conjugationRule, grammarSections, group2RulePlace, isSpecialGroup2, sectionGroup2Forms, toGroup2Forms, verbs, type VerbForm } from './minna-content';
 import { grammarEntries, isFiltering, jlptLevels, searchGrammar, type GrammarFilter } from './grammar-search';
 import { RuleText } from '@/components/rule-text';
 import { Marked, PatternText } from './emphasis';
 import { GrammarSectionQuiz } from './japanese-grammar-quiz';
 import { AudioStatus, PageHead, Pager, SpeakButton } from './minna-ui';
+import { SpecialGroup2Note } from './special-group2-note';
 import { useJapaneseSpeech } from './use-japanese-speech';
 import { splitExample, splitFormula, splitRow } from './conjugation-ending';
 import type { GrammarTable } from './minna-content';
@@ -143,12 +144,14 @@ export function JapaneseGrammar() {
             <h2 id={`grammar-${section.id}-title`} tabIndex={-1}><span lang="vi">{section.title}</span><span lang="ja" className={styles.jp}>{section.japanese}</span></h2>
             <RuleText text={section.intro} lang="vi" className={styles.muted} />
             {section.rules && <><p className={styles.label}>{t.grammar.howTo}</p><ul className={styles.rules}>{section.rules.map(rule => <li key={rule} lang="vi">{rule.split(/\s*｜\s*/).map((part, at) => <span key={at} className={styles.ruleStep}>{part}</span>)}</li>)}</ul></>}
+            {group2RulePlace(section) === 'rules' && <SpecialGroup2Note forms={sectionGroup2Forms[section.id]} />}
             {section.conjugation && conjugationTable(section.conjugation)}
             {section.table && formTable(section.table, section.title)}
-            {section.compares?.map(compare => <div key={compare.title}>
+            {section.compares?.map((compare, compareIndex) => <div key={compare.title}>
               <p className={styles.label}>{compare.title}</p>
               {formTable(compare, compare.title)}
               {compare.note && <RuleText text={compare.note} lang="vi" className={styles.muted} />}
+              {group2RulePlace(section) === compareIndex && <SpecialGroup2Note forms={sectionGroup2Forms[section.id]} />}
             </div>)}
             <p className={styles.label}>{t.grammar.patterns}</p>
             {section.items.slice(patternFrom, patternFrom + PAGE).map((item, offset) => { const itemIndex = patternFrom + offset; return <div key={item.pattern} className={styles.pattern}>
@@ -178,6 +181,7 @@ export function JapaneseGrammar() {
               <div><dt>{t.grammar.group}</dt><dd>{t.groups[verb.group]}<span lang="vi">{verb.meaning}</span></dd></div>
               {baseForms.map(form => { const result = conjugate(verb, form); return <div key={form}><dt>{t.forms[form]}</dt><dd lang="ja" className={styles.jp}>{result.kanji}{result.kanji !== result.kana && <span>{result.kana}</span>}</dd></div>; })}
             </dl>
+            {isSpecialGroup2(verb) && <SpecialGroup2Note forms={toGroup2Forms(baseForms)} />}
           </section>
         </div>
       </div>}

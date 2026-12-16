@@ -9,7 +9,9 @@ import { useLocale } from '@/i18n/locale-provider';
 import { japaneseTranslateCopy } from '@/i18n/japanese-translate';
 import { enabledLevels, findWordForms, jlptLevels, type JlptLevel, type WordForms } from './japanese-forms';
 import { MAX_TRANSLATE_CHARS, readJapanese, translateText, type TranslateDirection, type TranslationResult } from './translate-api';
+import { isSpecialGroup2, toGroup2Forms } from './minna-content';
 import { AudioStatus, PageHead, SpeakButton } from './minna-ui';
+import { SpecialGroup2Note } from './special-group2-note';
 import { useJapaneseSpeech } from './use-japanese-speech';
 import minna from './japanese-minna.module.css';
 import styles from './japanese-translate.module.css';
@@ -225,5 +227,6 @@ function FormsTable({ entry, t }: { entry: WordForms; t: Copy }) {
           </>}
       </table>
     </div>
+    {entry.kind === 'verb' && isSpecialGroup2(entry.word) && <SpecialGroup2Note forms={toGroup2Forms(entry.forms.map(form => form.key))} />}
   </div>;
 }

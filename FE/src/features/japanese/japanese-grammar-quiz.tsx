@@ -8,6 +8,7 @@ import { japaneseMinnaCopy } from '@/i18n/japanese-minna';
 import { buildSectionQuiz, type GrammarSection, type QuizQuestion } from './minna-content';
 import { Prompt } from './japanese-practice';
 import { SpeakButton } from './minna-ui';
+import { QuestionGroup2Note } from './special-group2-note';
 import type { useJapaneseSpeech } from './use-japanese-speech';
 import styles from './japanese-minna.module.css';
 
@@ -61,6 +62,7 @@ export function GrammarSectionQuiz({ section, speech }: { section: GrammarSectio
         {!correct && <p>{t.practice.answer}: <strong lang={question.optionsLang} className={question.optionsLang === 'ja' ? styles.jp : ''}>{question.options[question.answer]}</strong></p>}
         {question.explanation && <p lang="vi"><Emphasis text={question.explanation} /></p>}
       </div>}</div>
+      {answered && <QuestionGroup2Note key={question.id} question={question} />}
       {answered && <div className={styles.actionsRow}>
         {question.speak && <SpeakButton id={`drill-${question.id}`} text={question.speak} label={`${t.listen} ${question.speak}`} speech={speech} />}
         <button type="button" className={`${styles.button} ${styles.primary}`} onClick={next}>{index < round.length - 1 ? t.practice.next : t.practice.finish}</button>

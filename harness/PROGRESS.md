@@ -2,6 +2,11 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2026-12-16 — Japanese: "Nhóm II đặc biệt" reminder wherever group II is conjugated
+
+- User request: the note of the Thể ます table behind an expand button wherever it applies. One shared `special-group2-note.tsx` reads the note from `minna-grammar.json`; shown in the 11 grammar sections that teach a group rule (5 N5, 6 N4), and for い-row group II verbs in the conjugator, vocabulary forms, translator forms and conjugation-question feedback. Thể ます keeps it open. Follow-up: the "Cách chia" and both "Dễ nhầm" lines use the forms taught at each place (e.g. られます; 置きます → おけます); no button on ～ません/～ました questions, which every group forms alike.
+- Checks: lint, typecheck, full unit run 1003/1003, desktop-project e2e (new japanese-special-group2 spec at 375/768/1440, M and L, light/dark, axe; japanese-minna, grammar-search, translate). Full e2e suite not run. After the rebase onto origin/main (0d2adba): lint, typecheck and the same e2e specs pass; unit 1058/1059 (word-sets "easy practice repeats a wrong item" timed out at 5 s under load, passes alone twice).
+
 ## 2026-12-15 — CONTENT-017 ten reading and ten listening lessons (V2 open)
 
 - English: 10 stories/articles and 10 everyday listening sets (A1 2, A2 3, B1 3, B2 2 each), new "Đời thường" listening collection, page descriptions corrected. Review file: harness/content-audit/content-017-review.md.

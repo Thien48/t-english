@@ -95,6 +95,58 @@ export function adjectiveForms(adjective: Adjective): { key: AdjectiveFormKey; k
   return [make('negative', w => `${w}じゃない`), make('past', w => `${w}だった`), make('pastNegative', w => `${w}じゃなかった`), make('connective', w => `${w}で`), make('become', w => `${w}になります`), make('noun', w => `${w}な N`)];
 }
 
+/* ---------- Special group II verbs (おきます, みます…: い-row before ます, like group I) ---------- */
+const isSpecialGroup2Table = (table: { title: string }) => table.title.startsWith('Nhóm II đặc biệt');
+/** The table and note of the Thể ます section; other places reuse its title and note. */
+export const specialGroup2 = grammarSections.flatMap(section => section.compares ?? []).find(isSpecialGroup2Table) as GrammarTable & { title: string; note: string };
+export const isSpecialGroup2 = (verb: Pick<Verb, 'kana' | 'group'>) => verb.group === '2' && /[いきぎしじちにびみり]ます$/.test(verb.kana);
+const mentionsGroup2 = (text: string) => /nhóm (?:II|2)(?![\p{L}\p{N}])/iu.test(text);
+/** Where a section teaches the group II rule: after its rules, or after the comparison table with a group II row. Null when it does not, or when it already holds the special table itself. */
+export function group2RulePlace(section: GrammarSection): 'rules' | number | null {
+  if (section.compares?.some(isSpecialGroup2Table)) return null;
+  if (section.conjugation || section.rules?.some(mentionsGroup2)) return 'rules';
+  const compare = section.compares?.findIndex(table => table.rows.some(row => /^nhóm (?:II|2)$/i.test(row[0]))) ?? -1;
+  return compare < 0 ? null : compare;
+}
+
+/**
+ * What the reminder says about one form: the ending of group II, then the look-alikes 置きます and 折ります (group I, said
+ * like 起きます and 降ります) and 来ます (group III, said like 着ます) in that form.
+ */
+const group2Forms = {
+  te: { ending: 'て', oku: 'おいて', oru: 'おって', kuru: 'きて' },
+  nai: { ending: 'ない', oku: 'おかない', oru: 'おらない', kuru: 'こない' },
+  dict: { ending: 'る', oku: 'おく', oru: 'おる', kuru: 'くる' },
+  ta: { ending: 'た', oku: 'おいた', oru: 'おった', kuru: 'きた' },
+  nakatta: { ending: 'なかった', oku: 'おかなかった', oru: 'おらなかった', kuru: 'こなかった' },
+  potential: { ending: 'られる', oku: 'おける', oru: 'おれる', kuru: 'こられる' },
+  volitional: { ending: 'よう', oku: 'おこう', oru: 'おろう', kuru: 'こよう' },
+  conditional: { ending: 'れば', oku: 'おけば', oru: 'おれば', kuru: 'くれば' },
+  potentialMasu: { ending: 'られます', oku: 'おけます', oru: 'おれます', kuru: 'こられます' },
+  imperative: { ending: 'ろ', oku: 'おけ', oru: 'おれ', kuru: 'こい' },
+  prohibitive: { ending: 'るな', oku: 'おくな', oru: 'おるな', kuru: 'くるな' },
+  passiveMasu: { ending: 'られます', oku: 'おかれます', oru: 'おられます', kuru: 'こられます' },
+  causativeMasu: { ending: 'させます', oku: 'おかせます', oru: 'おらせます', kuru: 'こさせます' },
+} as const;
+export type Group2Form = keyof typeof group2Forms;
+/** Keeps the forms the reminder applies to. ます, ません and ました are left out: every group forms them alike. */
+export const toGroup2Forms = (forms: readonly string[]) => forms.filter((form): form is Group2Form => form in group2Forms);
+/** The forms taught by each section that teaches the group II rule. */
+export const sectionGroup2Forms: Record<string, readonly Group2Form[]> = {
+  'the-te': ['te'], 'the-nai': ['nai'], 'the-tu-dien': ['dict'], 'the-ta': ['ta'], 'the-thuong': ['dict', 'nai', 'ta', 'nakatta'],
+  'n4-kha-nang': ['potentialMasu'], 'n4-y-chi': ['volitional'], 'n4-menh-lenh': ['imperative', 'prohibitive'], 'n4-dieu-kien': ['conditional'], 'n4-bi-dong': ['passiveMasu'], 'n4-sai-khien': ['causativeMasu'],
+};
+/** The mnemonic of the Thể ます note, then the rule and the look-alikes in the given forms; one or two forms also get an example. */
+export function specialGroup2Note(forms: readonly Group2Form[]): string {
+  const list = (key: 'ending' | 'oku' | 'oru' | 'kuru') => forms.map(form => group2Forms[form][key]).join('・');
+  const mnemonic = specialGroup2.note.slice(0, specialGroup2.note.indexOf(' Cách chia:'));
+  const example = forms.length <= 2 ? ` (おきます → ${forms.map(form => `おき${group2Forms[form].ending}`).join('・')})` : '';
+  // 来て and 着て are said the same, as are 来た and 着た, so there the line says so instead of suggesting a difference.
+  const alike = forms.every(form => form === 'te' || form === 'ta') ? ', đọc giống 着ます (mặc)' : '';
+  return `${mnemonic} Cách chia: chỉ bỏ ます rồi thêm ${list('ending')}${example}, không đổi âm như nhóm I. `
+    + `Dễ nhầm nhóm I: 置きます (đặt) → ${list('oku')}, 折ります (gấp) → ${list('oru')}. Dễ nhầm nhóm III: 来ます (đến) → ${list('kuru')}${alike}.`;
+}
+
 /* ---------- Practice question bank ---------- */
 export const quizKinds = ['vocab', 'vocabReverse', 'reading', 'kanji', 'conjugation', 'grammar', 'phrase'] as const;
 export type QuizKind = (typeof quizKinds)[number];

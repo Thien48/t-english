@@ -101,6 +101,15 @@
 .exampleRow p { margin: 0; line-height: 1.6; }
 .exampleRow .jp { font-size: calc(1.05rem + var(--font-size-offset, 0px)); }
 
+/* "Nhóm II đặc biệt" reminder: a button that opens the note below it. */
+.groupNote { margin-top: 8px; }
+.groupNote summary { width: fit-content; max-width: 100%; list-style: none; font-size: max(14px, calc(var(--text-sm) + var(--font-size-offset, 0px))); }
+.groupNote summary:hover { border-color: var(--accent); }
+.groupNote summary::-webkit-details-marker { display: none; }
+.groupNote summary svg { flex: 0 0 auto; color: var(--accent); }
+.groupNote[open] summary svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) { .groupNote summary svg { transition: transform .2s ease-out; } }
+
 /* Practice */
 .panel { display: grid; gap: 12px; padding: 16px; align-content: start; }
 .panel h2 { font-size: calc(1.1rem + var(--font-size-offset, 0px)); }

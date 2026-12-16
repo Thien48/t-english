@@ -6,8 +6,9 @@ import { ChevronDown, LayoutList } from 'lucide-react';
 import { AppSelect } from '@/components/app-select';
 import { useLocale } from '@/i18n/locale-provider';
 import { japaneseMinnaCopy } from '@/i18n/japanese-minna';
-import { adjectiveForms, adjectives, adverbs, baseForms, conjugate, lessons, nouns, phrases, verbs, type Adjective, type Adverb, type Noun, type Phrase, type Verb } from './minna-content';
+import { adjectiveForms, adjectives, adverbs, baseForms, conjugate, isSpecialGroup2, lessons, nouns, phrases, toGroup2Forms, verbs, type Adjective, type Adverb, type Noun, type Phrase, type Verb } from './minna-content';
 import { AudioStatus, PageHead, Pager, SpeakButton, type Speech } from './minna-ui';
+import { SpecialGroup2Note } from './special-group2-note';
 import { useJapaneseSpeech } from './use-japanese-speech';
 import styles from './japanese-minna.module.css';
 
@@ -67,11 +68,13 @@ function WordRow({ entry, index, t, speech, hideMeaning, showCategory }: { entry
         {open ? t.vocabulary.hideForms : t.vocabulary.showForms}<ChevronDown size={16} aria-hidden="true" className={open ? styles.flip : undefined} />
       </button>}
       {entry.category === 'adv' && <div className={`${styles.example} ${styles.rowDetail}`}><p lang="ja" className={styles.jp}>{entry.item.example}</p><p lang="vi" className={styles.muted}>{entry.item.exampleMeaning}</p></div>}
-      {hasForms && open && <table id={detailId} className={`${styles.forms} ${styles.rowDetail}`}><tbody>
+      {hasForms && open && <div id={detailId} className={styles.rowDetail}><table className={styles.forms}><tbody>
         {entry.category === 'verb'
           ? baseForms.map(form => { const result = conjugate(entry.item, form); return <tr key={form}><th scope="row">{t.forms[form]}</th><td lang="ja" className={styles.jp}>{result.kanji}{result.kanji !== result.kana && <span className={styles.muted}>{result.kana}</span>}</td></tr>; })
           : adjectiveForms(entry.item as Adjective).map(form => <tr key={form.key}><th scope="row">{t.vocabulary.adjForms[form.key]}</th><td lang="ja" className={styles.jp}>{form.kanji}{form.kanji !== form.kana && <span className={styles.muted}>{form.kana}</span>}</td></tr>)}
-      </tbody></table>}
+      </tbody></table>
+        {entry.category === 'verb' && isSpecialGroup2(entry.item) && <SpecialGroup2Note forms={toGroup2Forms(baseForms)} />}
+      </div>}
     </article>
   </li>;
 }
