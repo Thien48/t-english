@@ -1,4 +1,5 @@
 import { extraReadingLessons } from "./extra-lessons";
+import { everydayReadingLessons } from "./everyday-lessons";
 import type { LearningContentLocale } from "@/i18n/messages";
 import type { DictionaryEntry } from "@/features/vocabulary/word-notes-api";
 
@@ -82,4 +83,5 @@ export const readingLessons: readonly ReadingLesson[] = [
     ],
   },
   ...extraReadingLessons,
+  ...everydayReadingLessons,
 ];

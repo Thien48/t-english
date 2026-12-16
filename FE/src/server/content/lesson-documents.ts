@@ -9,6 +9,7 @@ import { toeicListeningSets } from "@/features/listening/toeic-listening";
 import { isExamSet, starterListeningSets } from "@/features/listening/exam-starter-sets";
 import { graphicToeicSets } from "@/features/listening/toeic-graphic-sets";
 import { ieltsListeningSets } from "@/features/listening/ielts-listening-sets";
+import { everydayListeningSets } from "@/features/listening/everyday-sets";
 import { examReadingFormat, examReadingSets, questionCount } from "@/features/reading/exam-reading-sets";
 import { gapFillExercises } from "@/features/listening/gap-fill";
 import { dictationSentences } from "@/features/listening/dictation";
@@ -108,6 +109,13 @@ export function collectLessonDocuments(): LessonDocument[] {
   for (const set of graphicToeicSets) {
     documents.push({
       key: `listening:${set.id}`, section: "listening", cefr: set.level, format: `toeic-part${set.part}`, bodySchemaVersion: 1,
+      body: { set }, resumeSchema: { schemaVersion: 1, stepKeys: ["listen", "questions"], itemCount: set.questions.length },
+    });
+  }
+  // CONTENT-017: everyday conversations and talks; same body shape as Parts 3–4, but their own format name.
+  for (const set of everydayListeningSets) {
+    documents.push({
+      key: `listening:${set.id}`, section: "listening", cefr: set.level, format: "listening-everyday", bodySchemaVersion: 1,
       body: { set }, resumeSchema: { schemaVersion: 1, stepKeys: ["listen", "questions"], itemCount: set.questions.length },
     });
   }

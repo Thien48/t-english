@@ -19,7 +19,7 @@ describe("reading practice", () => {
   beforeEach(() => { localStorage.clear(); vi.stubGlobal("fetch", vi.fn()); });
   it("filters levels, opens English content and restores library focus", async () => {
     const user = setup();
-    expect(screen.getAllByRole("button", { name: /Bắt đầu đọc:/ })).toHaveLength(7);
+    expect(screen.getAllByRole("button", { name: /Bắt đầu đọc:/ })).toHaveLength(readingLessons.length);
     await user.click(screen.getByRole("radio", { name: "A2" }));
     expect(screen.queryByText("A morning at the café")).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Bắt đầu đọc: A different/ }));
@@ -27,7 +27,7 @@ describe("reading practice", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
     await user.click(screen.getByRole("button", { name: "Về danh sách bài đọc" }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
-    expect(screen.getAllByRole("button", { name: /Bắt đầu đọc:/ })).toHaveLength(2);
+    expect(screen.getAllByRole("button", { name: /Bắt đầu đọc:/ })).toHaveLength(readingLessons.filter(lesson => lesson.level === "A2").length);
   });
   it("steps through every question, grades mixed responses, locks them and resets without writes", async () => {
     const user = setup();

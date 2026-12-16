@@ -13,3 +13,6 @@ COURSE-007 is completed and committed on wip/COURSE-007 (on top of wip/VOCAB-018
 ## 2026-12-15 (VOCAB-019 and COURSE-008 completed, committed on main)
 - The user approved both on 2026-12-15. No feature is in progress. JPN-017 (50 listening dialogues) is completed and committed on main. VOCAB-018 is completed (six glosses reworded at review); IPA-003 is blocked on its own checks.
 - IPA-003 code is still uncommitted in the working tree; keep it and ask before committing.
+
+## 2026-12-15 (CONTENT-017 in progress)
+- Waiting for the user: content review (harness/content-audit/content-017-review.md), permission to run `node scripts/import-lessons.mjs --apply` on the local database (lessons are not visible in the app before that). On this Mac the project database (Docker volume t-english_postgres_data, stopped) is at V15 with no lessons: it needs a backup, migrations V16-V24 and an import of all 260 lessons, each with the user's approval; port 5432 is taken by a separate PostgreSQL 18, so start it with DB_PORT=5433. IPA-003 files stay uncommitted.

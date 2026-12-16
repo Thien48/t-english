@@ -1,7 +1,10 @@
+import { everydayExampleTranslations } from "./everyday-lessons";
+
 // Sentence-level translations for the example shown with each lesson-vocabulary word, keyed by the exact
 // English sentence (several words share one sentence). The IELTS Vietnamese lines come from the owner's own
 // passage translations; the rest are authored for this app.
 export const exampleTranslations: Record<string, { vi: string; es: string }> = {
+  ...everydayExampleTranslations,
   "She arrives at nine o’clock and orders a cup of tea.": { vi: "Cô ấy đến lúc chín giờ và gọi một tách trà.", es: "Llega a las nueve y pide una taza de té." },
   "Her friend Ben usually arrives ten minutes later.": { vi: "Bạn của cô, Ben, thường đến muộn hơn mười phút.", es: "Su amigo Ben suele llegar diez minutos después." },
   "At ten o’clock, they leave the café and visit the park to look for birds.": { vi: "Lúc mười giờ, họ rời quán cà phê và đến công viên để tìm chim.", es: "A las diez, salen de la cafetería y van al parque a buscar aves." },

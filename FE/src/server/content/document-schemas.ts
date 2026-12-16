@@ -63,7 +63,7 @@ const toeicListening = z.strictObject({
       id, level: setLevel, title: text, part: z.literal(2), audioSource: audioSource.optional(),
       items: z.array(z.strictObject({ id: text, prompt: text, responses: z.tuple([text, text, text]), correctIndex: z.number().int().min(0).max(2), explanation: localized })).min(1),
     }),
-    z.strictObject({ id, level: setLevel, title: text, part: z.union([z.literal(3), z.literal(4)]), audioSource: audioSource.optional(), graphic: graphic.optional(), lines: z.array(segment).min(1), questions: z.array(toeicQuestion).min(1) }),
+    z.strictObject({ id, level: setLevel, title: text, part: z.union([z.literal(3), z.literal(4)]), audioSource: audioSource.optional(), graphic: graphic.optional(), style: z.literal("everyday").optional(), lines: z.array(segment).min(1), questions: z.array(toeicQuestion).min(1) }),
   ]),
 });
 

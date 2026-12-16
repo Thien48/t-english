@@ -1,9 +1,12 @@
+import { everydaySentenceTranslations } from "./everyday-lessons";
+
 // Sentence-by-sentence translations of every reading passage, aligned with splitSentences(paragraph):
 // one array per paragraph, one string per sentence. Authored for this app (not machine translation).
 // The aligned shape is checked by tests/unit/reading-sentence-translations.test.ts.
 export type SentenceTranslations = { vi: string[][]; es: string[][] };
 
 export const sentenceTranslations: Record<string, SentenceTranslations> = {
+  ...everydaySentenceTranslations,
   "morning-at-the-cafe": {
     vi: [
       ["Thứ Bảy nào Mia cũng đi bộ tới một quán cà phê nhỏ gần nhà.", "Cô đến lúc chín giờ và gọi một tách trà.", "Bạn cô, Ben, thường đến muộn hơn mười phút."],

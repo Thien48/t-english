@@ -48,6 +48,8 @@ export function ListeningPractice() {
   const listeningLessons = rows.filter(row => row.format === "recorded").map(row => lessonFromRow<ListeningLesson>(row));
   // LISTENING-009: A1–A2+ sets form the "Exam starter" collection; the B1/B2 TOEIC-style sets keep theirs.
   const examRows = rows.filter(row => row.format.startsWith("toeic-part") || row.format === "listening-dictation" || row.format === "ielts-section1-form" || row.format.startsWith("ielts-listening-")).map(row => lessonFromRow<ListeningAnySet>(row));
+  // CONTENT-017: everyday conversations and talks keep their own collection, whatever their level.
+  const everydaySets = rows.filter(row => row.format === "listening-everyday").map(row => lessonFromRow<ToeicListeningSet>(row)).filter(item => item.part !== 2);
   const isStarterLevel = (value: string) => value === "A1" || value === "A2" || value === "A2+";
   const toeicListeningSets = examRows.filter((item): item is ToeicListeningSet => !("kind" in item) && !isStarterLevel(item.level));
   // LISTENING-010: B1–B2 IELTS-style sets (plan labelling, matching, multiple answers, completion).
@@ -56,9 +58,9 @@ export function ListeningPractice() {
   const t = listeningCopy[locale];
   const x = listeningToeicCopy[locale]; const e = listeningExamCopy[locale]; const p2 = listeningPhase2Copy[locale];
   const [level, setLevel] = useState<string>("all");
-  const [collection, setCollection] = useState<"fables" | "toeic" | "starter" | "ielts">("fables");
+  const [collection, setCollection] = useState<"fables" | "everyday" | "toeic" | "starter" | "ielts">("fables");
   const [toeicSet, setToeicSet] = useState<ListeningAnySet | null>(null);
-  const levels: readonly string[] = collection === "toeic" ? [...new Set(toeicListeningSets.map(item => item.level))].toSorted() : collection === "starter" ? [...new Set(starterSets.map(item => item.level))].toSorted() : collection === "ielts" ? [...new Set(ieltsSets.map(item => item.level))].toSorted() : ["A2", "B1"];
+  const levels: readonly string[] = collection === "toeic" ? [...new Set(toeicListeningSets.map(item => item.level))].toSorted() : collection === "starter" ? [...new Set(starterSets.map(item => item.level))].toSorted() : collection === "everyday" ? [...new Set(everydaySets.map(item => item.level))].toSorted() : collection === "ielts" ? [...new Set(ieltsSets.map(item => item.level))].toSorted() : ["A2", "B1"];
   const [lesson, setLesson] = useState<ListeningLesson | null>(null);
   const [startAtGap, setStartAtGap] = useState(false);
   const [dictation, setDictation] = useState<ListeningLesson | null>(null);
@@ -81,8 +83,8 @@ export function ListeningPractice() {
     const found = listeningLessons.find(item => item.id === id);
     if (found) { prepare(found, "lesson"); return true; }
     // TOEIC sets (linked from the TOEIC path) open in their own session.
-    const toeic = [...toeicListeningSets, ...starterSets, ...ieltsSets].find(item => item.id === id);
-    if (toeic) { setCollection(isIeltsSet(toeic) ? "ielts" : isStarterLevel(toeic.level) ? "starter" : "toeic"); setToeicSet(toeic); }
+    const toeic = [...toeicListeningSets, ...starterSets, ...ieltsSets, ...everydaySets].find(item => item.id === id);
+    if (toeic) { setCollection(everydaySets.some(item => item.id === id) ? "everyday" : isIeltsSet(toeic) ? "ielts" : isStarterLevel(toeic.level) ? "starter" : "toeic"); setToeicSet(toeic); }
     return Boolean(toeic);
   }, "lesson", content.isSuccess);
   if (preparation) return <VocabularyPreview lesson={preparation.lesson} onBack={() => { setPreparation(null); setReturned(true); }} onContinue={() => {
@@ -101,7 +103,7 @@ export function ListeningPractice() {
     <header className={styles.heading}><h1 id="listening-title" ref={heading} tabIndex={-1}>{t.title}</h1><p>{t.description}</p></header>
     {content.isPending ? <p role="status" className={styles.hint}>{locale === "vi" ? "Đang tải bài nghe…" : locale === "es" ? "Cargando audios…" : "Loading listening lessons…"}</p> : content.isError ? <p role="alert" className={styles.hint}>{locale === "vi" ? "Không thể tải bài nghe. Hãy thử tải lại trang." : locale === "es" ? "No se pudieron cargar los audios. Recarga la página." : "Listening lessons could not be loaded. Please reload the page."}</p> : rows.length === 0 ? <p role="status" className={styles.hint}>{locale === "vi" ? "Chưa có bài nghe nào được xuất bản." : locale === "es" ? "Todavía no hay audios publicados." : "No listening lessons have been published yet."}</p> : null}
     <div className={styles.stickyFilters}>
-      <fieldset className={styles.filters}><legend>{x.collection}</legend>{(["fables", "toeic", "ielts", "starter"] as const).map(value => <label key={value}><input type="radio" name="listening-collection" checked={value === collection} onChange={() => { setCollection(value); setLevel("all"); }} />{value === "starter" ? e.starter : value === "ielts" ? p2.ielts : x[value]}</label>)}</fieldset>
+      <fieldset className={styles.filters}><legend>{x.collection}</legend>{(["fables", "everyday", "toeic", "ielts", "starter"] as const).map(value => <label key={value}><input type="radio" name="listening-collection" checked={value === collection} onChange={() => { setCollection(value); setLevel("all"); }} />{value === "starter" ? e.starter : value === "ielts" ? p2.ielts : x[value]}</label>)}</fieldset>
       <fieldset className={styles.filters}><legend>{t.level}</legend>{(["all", ...levels] as const).map(value => <label key={value}><input type="radio" name="listening-level" checked={value === level} onChange={() => setLevel(value)} />{value === "all" ? t.all : value}</label>)}</fieldset>
     </div>
     {collection === "ielts" ? <>
@@ -118,6 +120,14 @@ export function ListeningPractice() {
         <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><FinishedBadge section="listening" id={item.id} /><span>{item.level}</span></div>
         <p className={styles.partTag}>{starterTag(item, e, x)}</p>
         <h2 lang="en">{item.title}</h2><p>{starterCount(item)} {t.questions}</p>
+        <div className={styles.cardActions}><button className={styles.primary} type="button" id={`listening-toeic-${item.id}`} aria-label={`${t.start}: ${item.title}`} onClick={() => { returnButton.current = `listening-toeic-${item.id}`; setReturned(false); setToeicSet(item); }}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button></div>
+      </AppCard>)}</div>
+    </> : collection === "everyday" ? <>
+      <section className={styles.toeicIntro} aria-labelledby="listening-everyday-title"><h2 id="listening-everyday-title">{x.everydayTitle}</h2><p>{x.everydayNotice}</p><p>{x.voice}</p></section>
+      <div key={`${collection}:${level}`} className={styles.cards}>{content.isSuccess && everydaySets.filter(item => level === "all" || item.level === level).toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <AppCard className={styles.card} key={item.id}>
+        <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><FinishedBadge section="listening" id={item.id} /><span>{item.level}</span></div>
+        <p className={styles.partTag}>{x[item.part === 4 ? "talk" : "conversation"]}</p>
+        <h2 lang="en">{item.title}</h2><p>{item.questions.length} {t.questions}</p>
         <div className={styles.cardActions}><button className={styles.primary} type="button" id={`listening-toeic-${item.id}`} aria-label={`${t.start}: ${item.title}`} onClick={() => { returnButton.current = `listening-toeic-${item.id}`; setReturned(false); setToeicSet(item); }}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button></div>
       </AppCard>)}</div>
     </> : collection === "toeic" ? <>

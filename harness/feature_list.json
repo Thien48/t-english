@@ -16076,6 +16076,78 @@
           "summary": "The user approved the Easy and Hard practice runs with trick questions and word meanings on 2026-12-15 (\"Duyệt\"), with no changes requested. The user did not say which devices were used."
         }
       ]
+    },
+    {
+      "id": "CONTENT-017",
+      "name": "Ten reading lessons and ten everyday listening sets",
+      "description": "User-requested 2026-12-15 (\"thêm 10 bài đọc và 10 bài nghe\", English; topic list and browser voice approved the same day). Mode: STANDARD (static content, one client collection, import schema; no API, database schema or auth change). Reading lessons join the story collection; listening sets get an Everyday collection (format listening-everyday), separate from the TOEIC labels and mock tests.",
+      "priority": "P2",
+      "status": "in_progress",
+      "dependencies": [
+        "CONTENT-007"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-017-AC1",
+          "description": "Ten original reading lessons (A1 2, A2 3, B1 3, B2 2) with sentence-aligned VI/ES translations, IPA and meanings for the taught words, and 3-4 questions whose key is supported by a quotation from the passage, explained in EN/VI/ES."
+        },
+        {
+          "id": "CONTENT-017-AC2",
+          "description": "Ten original listening sets at the same levels, labelled as browser voice, with 3-4 four-option questions supported by a quotation from the script; topics differ from the reading lessons."
+        },
+        {
+          "id": "CONTENT-017-AC3",
+          "description": "Everyday sets have their own collection without TOEIC labels and stay out of the mock tests; all 240 existing lesson documents keep their hash."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-017-V1",
+          "description": "Content invariants, lesson keys, import --check, lint, typecheck, unit tests and reading/listening browser journeys in light/dark.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-017-AC1",
+            "CONTENT-017-AC2",
+            "CONTENT-017-AC3"
+          ]
+        },
+        {
+          "id": "CONTENT-017-V2",
+          "description": "User review of harness/content-audit/content-017-review.md and of the new lessons in the app.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "CONTENT-017-AC1",
+            "CONTENT-017-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "CONTENT-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-15T17:14:37+07:00",
+          "revision": "c8929aaafa427e78d88ac330e3c49b14cdf1c830",
+          "working_tree": "dirty",
+          "diff_fingerprint": "18ab8c18ab8634ec28f3375e476fc260dd22bd6ebb88cbdb27d90adf7fb6bb24",
+          "cwd": "FE",
+          "scope": "Sorted path/NUL/bytes/NUL SHA-256 over: FE/src/features/listening/components/listening-practice.tsx, FE/src/features/listening/components/toeic-listening-session.tsx, FE/src/features/listening/everyday-sets.ts, FE/src/features/listening/toeic-listening.ts, FE/src/features/reading/catalog.ts, FE/src/features/reading/everyday-lessons.ts, FE/src/features/reading/example-translations.ts, FE/src/features/reading/sentence-translations.ts, FE/src/features/reading/word-entries.ts, FE/src/i18n/listening-toeic.ts, FE/src/i18n/listening.ts, FE/src/i18n/messages.ts, FE/src/server/content/document-schemas.ts, FE/src/server/content/lesson-documents.ts, FE/src/server/progress/lesson-activity-keys.json, FE/tests/e2e/content-017-everyday.spec.ts, FE/tests/unit/everyday-lessons.test.tsx, FE/tests/unit/lesson-activity-keys.test.ts, FE/tests/unit/reading-practice.test.tsx, FE/tests/unit/reading-words.test.tsx. Uncommitted IPA-003 files were present in the tree.",
+          "command": "node scripts/import-lessons.mjs --check; npm run lint; npm run typecheck; npm test; npx playwright test content-017 reading.spec listening.spec ui-011",
+          "summary": "PASS. 260 documents valid (20 new, 0 changed, 0 removed against HEAD). Lint 0, typecheck 0, unit 1060/1060, e2e 73 passed / 14 skipped. Before the last copy change (page descriptions) a wider e2e run (all reading*, listening*, toeic-listening, scroll-economy, ui-011) gave 327 passed / 36 skipped. Not imported into any database."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/reading/everyday-lessons.ts",
+          "observation": "Passages with per-sentence translations, words and questions."
+        },
+        {
+          "path": "FE/src/features/listening/everyday-sets.ts",
+          "observation": "Scripts and questions."
+        }
+      ],
+      "blocked_reason": null
     }
   ]
 }

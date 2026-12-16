@@ -9,6 +9,7 @@ import { toeicListeningSets } from "@/features/listening/toeic-listening";
 import { starterListeningSets } from "@/features/listening/exam-starter-sets";
 import { graphicToeicSets } from "@/features/listening/toeic-graphic-sets";
 import { ieltsListeningSets } from "@/features/listening/ielts-listening-sets";
+import { everydayListeningSets } from "@/features/listening/everyday-sets";
 import { examReadingSets } from "@/features/reading/exam-reading-sets";
 import { speakingTasks } from "@/features/speaking/exam-speaking-tasks";
 import { speakingTopics } from "@/features/speaking/catalog";
@@ -19,7 +20,7 @@ import { examWritingTasks } from "@/features/writing/exam-writing-tasks";
 // this test keeps the copies equal to the catalogs. Regenerate with UPDATE_LESSON_KEYS=1 npm test -- lesson-activity-keys.
 const expected = [
   ...[...readingLessons, ...toeicReadingLessons, ...ieltsReadingLessons, ...examReadingSets].map(lesson => `reading:${lesson.id}`),
-  ...[...listeningLessons, ...toeicListeningSets, ...starterListeningSets, ...graphicToeicSets, ...ieltsListeningSets].map(lesson => `listening:${lesson.id}`),
+  ...[...listeningLessons, ...toeicListeningSets, ...starterListeningSets, ...graphicToeicSets, ...ieltsListeningSets, ...everydayListeningSets].map(lesson => `listening:${lesson.id}`),
   ...[...speakingTopics, ...speakingTasks].map(topic => `speaking:${topic.id}`),
   ...[...writingLessons, ...examWritingTasks].map(lesson => `writing:${lesson.id}`),
 ];

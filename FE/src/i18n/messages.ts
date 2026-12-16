@@ -58,7 +58,7 @@ const vi = {
 
   "readingEyebrow": "LUYỆN ĐỌC HIỂU",
   "readingTitle": "Đọc một chút, hiểu nhiều hơn",
-  "readingDescription": "Chọn bài đọc A1–B1, tra từ mới và trả lời câu hỏi để hiểu nội dung.",
+  "readingDescription": "Chọn bài đọc A1–B2, tra từ mới và trả lời câu hỏi để hiểu nội dung.",
   "readingLocalNotice": "Bài luyện mẫu: kết quả chỉ có trong lượt này. Tải lại hoặc rời bài sẽ xóa câu trả lời; lượt luyện chưa được lưu vào tiến độ hay chuỗi ngày học.",
   "readingLevel": "Trình độ",
   "readingAll": "Tất cả",

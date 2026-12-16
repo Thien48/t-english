@@ -2,6 +2,11 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2026-12-15 — CONTENT-017 ten reading and ten listening lessons (V2 open)
+
+- English: 10 stories/articles and 10 everyday listening sets (A1 2, A2 3, B1 3, B2 2 each), new "Đời thường" listening collection, page descriptions corrected. Review file: harness/content-audit/content-017-review.md.
+- PASS: import --check 260 documents (20 new, 0 changed), lint, typecheck, unit 1060/1060, e2e 73 passed / 14 skipped. Committed 2026-12-16 at the user's request; not imported into a database.
+
 ## 2026-12-15 — VOCAB-018 glosses reviewed (completed)
 
 - The user approved the 102 glosses, six of them reworded at review: usually, hit, commonly (B1), lay, mate, lateral. Only vi values changed.

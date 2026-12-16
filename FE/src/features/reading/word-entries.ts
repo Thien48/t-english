@@ -2,8 +2,10 @@ import type { ReadingLesson } from "./catalog";
 import type { DictionaryEntry } from "@/features/vocabulary/word-notes-api";
 import { normalizeTerm } from "@/features/vocabulary/word-notes-api";
 import { splitSentences } from "./reading-text";
+import { everydayPhonetics } from "./everyday-lessons";
 // British English teaching transcriptions; synthesized voices may use a different accent.
 const phonetics: Record<string, string> = {
+  ...everydayPhonetics,
   arrives: "/əˈraɪvz/", usually: "/ˈjuːʒuəli/", "look for": "/lʊk fɔː/", "instead of": "/ɪnˈsted əv/", forecast: "/ˈfɔːkɑːst/", journey: "/ˈdʒɜːni/",
   librarian: "/laɪˈbreəriən/", shelf: "/ʃelf/", missing: "/ˈmɪsɪŋ/", volunteers: "/ˌvɒlənˈtɪəz/", loose: "/luːs/", donation: "/dəʊˈneɪʃən/",
   proposal: "/prəˈpəʊzəl/", revised: "/rɪˈvaɪzd/", worthwhile: "/ˌwɜːθˈwaɪl/", urge: "/ɜːdʒ/", postponing: "/pəʊstˈpəʊnɪŋ/", distraction: "/dɪˈstrækʃən/",

@@ -54,6 +54,7 @@ export function ToeicListeningSession({ set, onExit }: { set: ToeicListeningSet;
     {speech.playing === id && <button type="button" onClick={speech.stop}><Square size={17} aria-hidden="true" />{l.stop}</button>}
   </div>;
   const lines = set.part === 2 ? [] : set.lines;
+  const everyday = set.part !== 2 && set.style === "everyday";
   const step = useStep(questions.length); const s = lessonStepsCopy[locale]; const compact = useCompactLayout();
   const complete = answered === questions.length;
   // Parts 3–4 share one script: on phones its play control follows the learner in the action bar.
@@ -64,7 +65,7 @@ export function ToeicListeningSession({ set, onExit }: { set: ToeicListeningSet;
   function retry() { speech.stop(); setAnswers({}); setSubmitted(false); step.reset(); heading.current?.focus(); }
   return <section className={styles.panel} aria-labelledby="toeic-listening-title" lang={locale}>
     <LessonBackBar><button className={styles.back} type="button" onClick={() => { speech.stop(); onExit(); }}><ArrowLeft size={17} aria-hidden="true" />{l.back}</button></LessonBackBar>
-    <header className={styles.heading}><p className="eyebrow">{x.toeic} · {set.level} · {x[`part${set.part}`]}</p><h1 id="toeic-listening-title" ref={heading} tabIndex={-1} lang="en">{set.title}</h1></header>
+    <header className={styles.heading}><p className="eyebrow">{everyday ? x.everyday : x.toeic} · {set.level} · {everyday ? x[set.part === 4 ? "talk" : "conversation"] : x[`part${set.part}`]}</p><h1 id="toeic-listening-title" ref={heading} tabIndex={-1} lang="en">{set.title}</h1></header>
     <p className={styles.hint}>{set.part === 2 ? x.part2Hint : x.scriptHint}</p><p className={styles.hint}>{x.voice}</p>
     <div className={styles.toeicControls}>
       <label className={styles.speed}>{l.speed}<AppSelect value={speed} disabled={busy} onValueChange={value => setSpeed(Number(value))}><option value={0.75}>{l.slow} · 0.75×</option><option value={1}>{l.normal} · 1×</option></AppSelect></label>

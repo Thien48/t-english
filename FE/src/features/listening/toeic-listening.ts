@@ -14,7 +14,8 @@ export type ToeicQuestion = { id: string; prompt: string; options: [string, stri
 type SetLevel = "A1" | "A2" | "A2+" | "B1" | "B2";
 export type ToeicListeningSet =
   | { id: string; level: SetLevel; title: string; part: 2; items: Part2Item[]; audioSource?: AudioSource }
-  | { id: string; level: SetLevel; title: string; part: 3 | 4; lines: Segment[]; questions: ToeicQuestion[]; audioSource?: AudioSource; /** LISTENING-010: a table, schedule or plan the questions refer to; always has a text version. */ graphic?: Graphic };
+  | { id: string; level: SetLevel; title: string; part: 3 | 4; lines: Segment[]; questions: ToeicQuestion[]; audioSource?: AudioSource; /** LISTENING-010: a table, schedule or plan the questions refer to; always has a text version. */ graphic?: Graphic;
+      /** CONTENT-017: general English, not exam practice; shown in the "Everyday" collection without TOEIC labels. */ style?: "everyday" };
 
 export const toeicListeningSets: readonly ToeicListeningSet[] = [
   {
