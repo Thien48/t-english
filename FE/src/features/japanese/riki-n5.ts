@@ -18,7 +18,7 @@ export type RikiPassage = { lesson: number; title: string; focus: string[]; text
 
 export type RikiExerciseKind = 'vocabulary' | 'kanji' | 'listening' | 'homework';
 /** One answer-once item; `listen` is the transcript a listening item plays; `lang` marks a Vietnamese prompt. */
-export type RikiExerciseQuestion = { question: string; options: string[]; answer: number; explanation: string; listen?: string; lang?: string };
+export type RikiExerciseQuestion = { question: string; options: string[]; answer: number; explanation: string; listen?: string; lang?: string; explanationBy?: 'ai' };
 export type RikiExerciseGroup = { instruction: string; questions: RikiExerciseQuestion[] };
 export type RikiExercise = { lesson: number; kind: RikiExerciseKind; title: string; groups: RikiExerciseGroup[] };
 

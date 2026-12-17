@@ -98,6 +98,7 @@ describe('Riki N5 course data (JPN-018)', () => {
           expect(validMarkup(item.question)).toBe(true);
           // Explanations keep the main idea only, never text aimed at one wrong option.
           expect(item.explanation).not.toMatch(/Vì sao các đáp án khác sai|Đáp án đúng:/);
+          if (set.kind !== 'listening') expect(item.explanation.trim()).not.toBe('');
           if (item.listen === undefined) expect(item.question.trim()).not.toBe('');
           else {
             expect(item.listen).toMatch(/[\u3040-\u30ff\u3400-\u9fff]/);
@@ -128,6 +129,10 @@ describe('Riki N5 course data (JPN-018)', () => {
           expect(item.options.every(option => option.trim() && validMarkup(option))).toBe(true);
           // Kanji-test options never carry furigana: it would give the answer away.
           if (test.kind === 'kanji') expect(item.options.some(option => option.includes('{'))).toBe(false);
+          // Every test item explains its key (AI-written, main idea only, since Riki gives none).
+          expect(item.explanation.trim()).not.toBe('');
+          expect(item.explanationBy).toBe('ai');
+          expect(item.explanation).not.toMatch(/Vì sao các đáp án khác sai/);
         }
       }
     }
@@ -220,6 +225,7 @@ describe('Riki N5 course page (JPN-018)', () => {
     const first = screen.getByRole('heading', { level: 3, name: /Câu 1\/20/ }).closest('section')!;
     await user.click(within(first).getByRole('button', { name: /いま/ }));
     expect(within(first).getByText('Đúng')).toBeInTheDocument();
+    expect(within(first).getByText(/いま.*\(giải thích do AI viết\)/)).toBeInTheDocument();
 
     await user.click(within(list).getByRole('button', { name: /Giữa khóa/ }));
     expect(within(list).getByRole('button', { name: /Giữa khóa/ })).toHaveAttribute('aria-pressed', 'true');

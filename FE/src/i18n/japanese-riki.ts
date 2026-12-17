@@ -12,7 +12,7 @@ type Copy = {
   openQuestions: string; showAnswer: string; hideAnswer: string; noQuestions: string;
   exercises: string; exerciseSets: string; kinds: Record<'vocabulary' | 'kanji' | 'listening' | 'homework', string>;
   noExercises: string; exerciseSource: string; listenQuestion: (n: number) => string; transcript: string;
-  tests: string; testList: string; testKinds: Record<'kanji' | 'review' | 'midterm', string>; testLessons: (from: number, to: number) => string; testSource: string;
+  tests: string; testList: string; testKinds: Record<'kanji' | 'review' | 'midterm', string>; testLessons: (from: number, to: number) => string; testSource: string; aiExplanation: string;
 };
 
 export const japaneseRikiCopy: Record<Locale, Copy> = {
@@ -29,7 +29,7 @@ export const japaneseRikiCopy: Record<Locale, Copy> = {
     exercises: 'Bài tập', exerciseSets: 'Bộ bài tập', kinds: { vocabulary: 'Từ vựng', kanji: 'Kanji', listening: 'Nghe hiểu', homework: 'Về nhà' },
     noExercises: 'Bài này chưa có bài tập kèm đáp án.', exerciseSource: 'Câu hỏi, đáp án và giải thích từ Riki · Câu nghe đọc lời thoại bằng giọng máy', listenQuestion: n => `Nghe câu ${n}`, transcript: 'Lời thoại',
     tests: 'Kiểm tra', testList: 'Chọn đề kiểm tra', testKinds: { kanji: 'Kanji', review: 'Tổng hợp', midterm: 'Giữa khóa' }, testLessons: (a, b) => `Bài ${a}–${b}`,
-    testSource: 'Đề và đáp án từ các bài kiểm tra Riki bạn đã làm · Riki không kèm giải thích; phần nghe và câu dựa vào hình đã được bỏ',
+    testSource: 'Đề và đáp án từ các bài kiểm tra Riki bạn đã làm · Giải thích do AI viết; phần nghe và câu dựa vào hình đã được bỏ', aiExplanation: 'giải thích do AI viết',
   },
   en: {
     title: 'Riki N5 course', intro: 'Vocabulary, grammar and reading for the 25 lessons of the Riki Nihongo N5 course. Pick a lesson, then a part.',
@@ -44,7 +44,7 @@ export const japaneseRikiCopy: Record<Locale, Copy> = {
     exercises: 'Exercises', exerciseSets: 'Exercise set', kinds: { vocabulary: 'Vocabulary', kanji: 'Kanji', listening: 'Listening', homework: 'Homework' },
     noExercises: 'This lesson has no exercises with answers yet.', exerciseSource: 'Questions, answers and explanations from Riki · Listening items read the transcript with a synthetic voice', listenQuestion: n => `Listen to question ${n}`, transcript: 'Transcript',
     tests: 'Tests', testList: 'Choose a test', testKinds: { kanji: 'Kanji', review: 'Review', midterm: 'Mid-course' }, testLessons: (a, b) => `Lessons ${a}–${b}`,
-    testSource: 'Questions and answers from the Riki tests you completed · Riki gives no explanations; listening and picture-based items were left out',
+    testSource: 'Questions and answers from the Riki tests you completed · Explanations written by AI; listening and picture-based items were left out', aiExplanation: 'explanation written by AI',
   },
   es: {
     title: 'Curso Riki N5', intro: 'Vocabulario, gramática y lectura de las 25 lecciones del curso Riki Nihongo N5. Elige una lección y luego una parte.',
@@ -59,7 +59,7 @@ export const japaneseRikiCopy: Record<Locale, Copy> = {
     exercises: 'Ejercicios', exerciseSets: 'Serie de ejercicios', kinds: { vocabulary: 'Vocabulario', kanji: 'Kanji', listening: 'Comprensión auditiva', homework: 'Tarea' },
     noExercises: 'Esta lección aún no tiene ejercicios con respuestas.', exerciseSource: 'Preguntas, respuestas y explicaciones de Riki · Los audios leen la transcripción con voz sintética', listenQuestion: n => `Escuchar la pregunta ${n}`, transcript: 'Transcripción',
     tests: 'Exámenes', testList: 'Elige un examen', testKinds: { kanji: 'Kanji', review: 'Repaso', midterm: 'Mitad del curso' }, testLessons: (a, b) => `Lecciones ${a}–${b}`,
-    testSource: 'Preguntas y respuestas de los exámenes de Riki que completaste · Riki no incluye explicaciones; se omitieron la parte auditiva y las preguntas con imágenes',
+    testSource: 'Preguntas y respuestas de los exámenes de Riki que completaste · Explicaciones escritas por IA; se omitieron la parte auditiva y las preguntas con imágenes', aiExplanation: 'explicación escrita por IA',
   },
   ja: {
     title: 'Riki N5コース', intro: 'Riki Nihongo N5コース全25課の語彙・文法・読解です。課を選んでから、学ぶ部分を選びましょう。',
@@ -74,6 +74,6 @@ export const japaneseRikiCopy: Record<Locale, Copy> = {
     exercises: '練習問題', exerciseSets: '問題セット', kinds: { vocabulary: '語彙', kanji: '漢字', listening: '聴解', homework: '宿題' },
     noExercises: 'この課には解答付きの練習問題がまだありません。', exerciseSource: '問題・正解・解説はRikiより · 聴解はスクリプトを合成音声で読み上げます', listenQuestion: n => `問${n}を聞く`, transcript: 'スクリプト',
     tests: '確認テスト', testList: 'テストを選ぶ', testKinds: { kanji: '漢字', review: '総合', midterm: '中間' }, testLessons: (a, b) => `第${a}〜${b}課`,
-    testSource: '受けたRikiのテストの問題と正解 · 解説はありません。聴解と絵を使う問題は除いています',
+    testSource: '受けたRikiのテストの問題と正解 · 解説はAIが作成。聴解と絵を使う問題は除いています', aiExplanation: '解説はAIが作成',
   },
 };
