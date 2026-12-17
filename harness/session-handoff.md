@@ -1,6 +1,6 @@
 # Session handoff
 
-- 2026-12-17, HEAD fac1100, dirty tree. CONTENT-018 implemented (Japanese, and English with Vietnamese notes), blocked on V2 user review; uncommitted, no commit/push authorization. Open: `en`/`es` notes for English banks; the authorized content import (`import-lessons --apply`) before reading/listening screens show the notes. Keep IPA-003 files out of any commit.
+- 2026-12-17, CONTENT-018 committed and pushed to main (6a54b77), implemented (Japanese, and English with Vietnamese notes), blocked on V2 user review. The tree stays dirty with IPA-003 and workflow-doc edits. Open: `en`/`es` notes for English banks; the authorized content import (`import-lessons --apply`) before reading/listening screens show the notes. Keep IPA-003 files out of any commit.
 - japanese.spec.ts:91 (speak exact kana) fails on clean HEAD too.
 
 - 2026-12-17, main at 882f8e2, dirty working tree. Latest authorized task is JPN-019 sentence translations for Minna N5/N4 and Riki N5.
