@@ -41,7 +41,7 @@ export function JapaneseRiki() {
 
   return <section className={`${styles.page} ${styles.narrow}`} aria-labelledby="riki-n5-title">
     <PageHead id="riki-n5-title" title={t.title} meta={t.meta(rikiWords.length, pointTotal, rikiPassages.length)} intro={t.intro}
-      aside={<><span className={styles.asideLabel}>{t.lesson(lesson)}</span><span className={styles.asideValue} lang="vi">{rikiLessonTitles.get(lesson)}</span><span className={styles.asideNote}>{t.source}</span></>} />
+      aside={<><span className={styles.asideLabel}>{t.lesson(lesson)}</span><span className={styles.asideValue} lang="vi">{rikiLessonTitles.get(lesson)}</span></>} />
     <LessonPicker id="riki-n5-lessons" levels={LEVELS} level="N5" onLevel={() => undefined} lessons={rikiLessons} lesson={lesson} onLesson={open} copy={t} />
 
     <h2 id="riki-n5-lesson" ref={lessonHeading} tabIndex={-1} className={riki.lessonTitle}>

@@ -2,7 +2,7 @@ import type { Locale } from './messages';
 
 // JPN-018 Riki N5 course copy. Course content stays Japanese/Vietnamese in every locale.
 type Copy = {
-  title: string; intro: string; meta: (words: number, points: number, passages: number) => string; source: string;
+  title: string; intro: string; meta: (words: number, points: number, passages: number) => string;
   level: string; lessons: string; lesson: (n: number) => string;
   parts: string; vocabulary: string; grammar: string; reading: string;
   listen: string; notes: string; examples: string; noPassage: string; focus: string;
@@ -18,7 +18,7 @@ type Copy = {
 export const japaneseRikiCopy: Record<Locale, Copy> = {
   vi: {
     title: 'Khóa Riki N5', intro: 'Từ vựng, ngữ pháp và bài đọc theo 25 bài của khóa Riki Nihongo N5. Chọn bài, rồi chọn phần muốn học.',
-    meta: (w, g, p) => `${w} từ · ${g} mẫu ngữ pháp · ${p} bài đọc`, source: 'Nội dung từ khóa Riki N5 bạn đã mua · Bản dịch ví dụ và đáp án do AI viết',
+    meta: (w, g, p) => `${w} từ · ${g} mẫu ngữ pháp · ${p} bài đọc`,
     level: 'Cấp độ JLPT', lessons: 'Chọn bài', lesson: n => `Bài ${n}`,
     parts: 'Phần học', vocabulary: 'Từ vựng', grammar: 'Ngữ pháp', reading: 'Đọc hiểu',
     listen: 'Nghe', notes: 'Chú ý', examples: 'Ví dụ', noPassage: 'Bài này không có bài đọc dạng chữ (bản gốc chỉ có bảng và hình).', focus: 'Mẫu câu trong bài',
@@ -33,7 +33,7 @@ export const japaneseRikiCopy: Record<Locale, Copy> = {
   },
   en: {
     title: 'Riki N5 course', intro: 'Vocabulary, grammar and reading for the 25 lessons of the Riki Nihongo N5 course. Pick a lesson, then a part.',
-    meta: (w, g, p) => `${w} words · ${g} grammar points · ${p} passages`, source: 'Content from the Riki N5 course you bought · Example translations and answers written by AI',
+    meta: (w, g, p) => `${w} words · ${g} grammar points · ${p} passages`,
     level: 'JLPT level', lessons: 'Choose a lesson', lesson: n => `Lesson ${n}`,
     parts: 'Part', vocabulary: 'Vocabulary', grammar: 'Grammar', reading: 'Reading',
     listen: 'Listen', notes: 'Notes', examples: 'Examples', noPassage: 'This lesson has no text passage (the original is only tables and pictures).', focus: 'Patterns used',
@@ -48,7 +48,7 @@ export const japaneseRikiCopy: Record<Locale, Copy> = {
   },
   es: {
     title: 'Curso Riki N5', intro: 'Vocabulario, gramática y lectura de las 25 lecciones del curso Riki Nihongo N5. Elige una lección y luego una parte.',
-    meta: (w, g, p) => `${w} palabras · ${g} estructuras · ${p} textos`, source: 'Contenido del curso Riki N5 que compraste · Traducciones de ejemplos y respuestas escritas por IA',
+    meta: (w, g, p) => `${w} palabras · ${g} estructuras · ${p} textos`,
     level: 'Nivel JLPT', lessons: 'Elige una lección', lesson: n => `Lección ${n}`,
     parts: 'Parte', vocabulary: 'Vocabulario', grammar: 'Gramática', reading: 'Lectura',
     listen: 'Escuchar', notes: 'Notas', examples: 'Ejemplos', noPassage: 'Esta lección no tiene texto de lectura (el original solo tiene tablas e imágenes).', focus: 'Estructuras usadas',
@@ -63,7 +63,7 @@ export const japaneseRikiCopy: Record<Locale, Copy> = {
   },
   ja: {
     title: 'Riki N5コース', intro: 'Riki Nihongo N5コース全25課の語彙・文法・読解です。課を選んでから、学ぶ部分を選びましょう。',
-    meta: (w, g, p) => `${w}語 · 文型${g} · 読解${p}本`, source: '購入したRiki N5コースの内容 · 例文の訳と解答はAIが作成',
+    meta: (w, g, p) => `${w}語 · 文型${g} · 読解${p}本`,
     level: 'JLPTレベル', lessons: '課を選ぶ', lesson: n => `第${n}課`,
     parts: '学ぶ部分', vocabulary: '語彙', grammar: '文法', reading: '読解',
     listen: '聞く', notes: '注意', examples: '例文', noPassage: 'この課には文章の読解がありません（原本は表と絵だけです）。', focus: 'この課の文型',
