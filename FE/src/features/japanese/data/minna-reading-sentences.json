@@ -1,0 +1,1178 @@
+{
+  "1": [
+    {
+      "text": "はじめまして。",
+      "translation": "Rất vui được gặp các bạn."
+    },
+    {
+      "text": "わたしはマリア・サントスです。",
+      "translation": "Tôi là Maria Santos."
+    },
+    {
+      "text": "ブラジル{人|じん}です。",
+      "translation": "Tôi là người Brazil."
+    },
+    {
+      "text": "わたしは{学生|がくせい}じゃありません。",
+      "translation": "Tôi không phải là sinh viên."
+    },
+    {
+      "text": "かいしゃいんです。",
+      "translation": "Tôi là nhân viên công ty."
+    },
+    {
+      "text": "こちらはミラーさんです。",
+      "translation": "Đây là anh Miller."
+    },
+    {
+      "text": "ミラーさんはアメリカ{人|じん}です。",
+      "translation": "Anh Miller là người Mỹ."
+    },
+    {
+      "text": "ミラーさんもかいしゃいんです。",
+      "translation": "Anh Miller cũng là nhân viên công ty."
+    },
+    {
+      "text": "どうぞよろしくおねがいします。",
+      "translation": "Rất mong được giúp đỡ."
+    }
+  ],
+  "2": [
+    {
+      "text": "これはわたしの{本|ほん}です。",
+      "translation": "Đây là quyển sách của tôi."
+    },
+    {
+      "text": "にほん{語|ご}の{本|ほん}です。",
+      "translation": "Đó là sách tiếng Nhật."
+    },
+    {
+      "text": "それはミラーさんのかばんです。",
+      "translation": "Đó là cái cặp của anh Miller."
+    },
+    {
+      "text": "あのかさはだれのですか。",
+      "translation": "Cái ô kia là của ai?"
+    },
+    {
+      "text": "あれはサントスさんのかさです。",
+      "translation": "Kia là ô của chị Santos."
+    },
+    {
+      "text": "このとけいはわたしのじゃありません。",
+      "translation": "Cái đồng hồ này không phải của tôi."
+    },
+    {
+      "text": "{先生|せんせい}のです。",
+      "translation": "Nó là của thầy giáo."
+    }
+  ],
+  "3": [
+    {
+      "text": "ここはデパートです。",
+      "translation": "Đây là cửa hàng bách hóa."
+    },
+    {
+      "text": "くつうりばは{一|いっ}かいです。",
+      "translation": "Quầy giày ở tầng 1."
+    },
+    {
+      "text": "ネクタイうりばは{三|さん}がいです。",
+      "translation": "Quầy cà vạt ở tầng 3."
+    },
+    {
+      "text": "このネクタイはイタリアのです。",
+      "translation": "Cái cà vạt này là hàng Ý."
+    },
+    {
+      "text": "{三千|さんぜん}{円|えん}です。",
+      "translation": "Giá 3.000 yên."
+    },
+    {
+      "text": "あのネクタイはにほんのです。",
+      "translation": "Cái cà vạt kia là hàng Nhật."
+    },
+    {
+      "text": "{五千|ごせん}{円|えん}です。",
+      "translation": "Giá 5.000 yên."
+    },
+    {
+      "text": "トイレはあそこです。",
+      "translation": "Nhà vệ sinh ở đằng kia."
+    }
+  ],
+  "4": [
+    {
+      "text": "わたしのかいしゃは{午前|ごぜん}{九時|くじ}から{午後|ごご}{五時|ごじ}までです。",
+      "translation": "Công ty tôi làm việc từ 9 giờ sáng đến 5 giờ chiều."
+    },
+    {
+      "text": "{休|やす}みはどようびとにちようびです。",
+      "translation": "Ngày nghỉ là thứ Bảy và Chủ nhật."
+    },
+    {
+      "text": "わたしはまいあさ{六時|ろくじ}におきます。",
+      "translation": "Sáng nào tôi cũng dậy lúc 6 giờ."
+    },
+    {
+      "text": "きのうは{十一時|じゅういちじ}までべんきょうしました。",
+      "translation": "Hôm qua tôi học đến 11 giờ."
+    },
+    {
+      "text": "それで、けさは{七時半|しちじはん}におきました。",
+      "translation": "Vì vậy sáng nay tôi dậy lúc 7 giờ rưỡi."
+    }
+  ],
+  "5": [
+    {
+      "text": "わたしは{来週|らいしゅう}のげつようびに{友|とも}だちときょうとへ{行|い}きます。",
+      "translation": "Thứ Hai tuần sau tôi sẽ đi Kyoto cùng bạn."
+    },
+    {
+      "text": "しんかんせんで{行|い}きます。",
+      "translation": "Chúng tôi đi bằng tàu Shinkansen."
+    },
+    {
+      "text": "{帰|かえ}りはバスです。",
+      "translation": "Lúc về thì đi xe buýt."
+    },
+    {
+      "text": "{先週|せんしゅう}は{一人|ひとり}でおおさかへ{行|い}きました。",
+      "translation": "Tuần trước tôi đã đi Osaka một mình."
+    },
+    {
+      "text": "{電車|でんしゃ}で{行|い}きました。",
+      "translation": "Tôi đã đi bằng tàu điện."
+    }
+  ],
+  "6": [
+    {
+      "text": "きのうはにちようびでした。",
+      "translation": "Hôm qua là Chủ nhật."
+    },
+    {
+      "text": "あさ、うちでパンを{食|た}べました。",
+      "translation": "Buổi sáng tôi ăn bánh mì ở nhà."
+    },
+    {
+      "text": "それから、{友|とも}だちとデパートへ{行|い}きました。",
+      "translation": "Sau đó tôi đi cửa hàng bách hóa với bạn."
+    },
+    {
+      "text": "デパートでくつを{買|か}いました。",
+      "translation": "Ở cửa hàng bách hóa tôi đã mua giày."
+    },
+    {
+      "text": "{午後|ごご}、こうえんでしゃしんをとりました。",
+      "translation": "Buổi chiều tôi chụp ảnh ở công viên."
+    },
+    {
+      "text": "よる、うちで{本|ほん}を{読|よ}みました。",
+      "translation": "Buổi tối tôi đọc sách ở nhà."
+    },
+    {
+      "text": "{来週|らいしゅう}のにちようびは、{友|とも}だちといっしょにえいがを{見|み}ます。",
+      "translation": "Chủ nhật tuần sau tôi sẽ cùng bạn đi xem phim."
+    }
+  ],
+  "7": [
+    {
+      "text": "きのうは{母|はは}のたんじょうびでした。",
+      "translation": "Hôm qua là sinh nhật mẹ tôi."
+    },
+    {
+      "text": "わたしは{母|はは}に{花|はな}をあげました。",
+      "translation": "Tôi tặng mẹ hoa."
+    },
+    {
+      "text": "{母|はは}は{父|ちち}にとけいをもらいました。",
+      "translation": "Mẹ được bố tặng một chiếc đồng hồ."
+    },
+    {
+      "text": "わたしは{日本語|にほんご}でカードを{書|か}きました。",
+      "translation": "Tôi viết thiệp bằng tiếng Nhật."
+    },
+    {
+      "text": "ケーキはもう{食|た}べました。",
+      "translation": "Bánh kem thì chúng tôi đã ăn rồi."
+    },
+    {
+      "text": "とてもおいしかったです。",
+      "translation": "Rất ngon."
+    }
+  ],
+  "8": [
+    {
+      "text": "わたしのまちは{小|ちい}さいですが、しずかでいいところです。",
+      "translation": "Thị trấn của tôi nhỏ nhưng yên tĩnh và là một nơi tốt."
+    },
+    {
+      "text": "まちの{山|やま}はとてもきれいです。",
+      "translation": "Núi ở thị trấn rất đẹp."
+    },
+    {
+      "text": "ふゆはとてもさむいです。",
+      "translation": "Mùa đông rất lạnh."
+    },
+    {
+      "text": "なつはあまりあつくないです。",
+      "translation": "Mùa hè không nóng lắm."
+    },
+    {
+      "text": "レストランは{安|やす}いです。",
+      "translation": "Nhà hàng thì rẻ."
+    },
+    {
+      "text": "そして、おいしいです。",
+      "translation": "Hơn nữa lại ngon."
+    },
+    {
+      "text": "まちのおてらは{古|ふる}いですが、ゆうめいです。",
+      "translation": "Ngôi chùa của thị trấn tuy cũ nhưng nổi tiếng."
+    }
+  ],
+  "9": [
+    {
+      "text": "ミラーさんはスポーツが{大|だい}すきです。",
+      "translation": "Anh Miller rất thích thể thao."
+    },
+    {
+      "text": "サッカーがとてもじょうずです。",
+      "translation": "Anh ấy chơi bóng đá rất giỏi."
+    },
+    {
+      "text": "{日本語|にほんご}はすこしわかります。",
+      "translation": "Tiếng Nhật thì anh ấy hiểu một chút."
+    },
+    {
+      "text": "でも、かんじはあまりわかりません。",
+      "translation": "Nhưng chữ Hán thì anh không hiểu lắm."
+    },
+    {
+      "text": "こんばんはテレビでサッカーを{見|み}ますから、ミラーさんははやく{帰|かえ}ります。",
+      "translation": "Tối nay anh ấy xem bóng đá trên tivi, nên anh Miller sẽ về sớm."
+    }
+  ],
+  "10": [
+    {
+      "text": "わたしのへやにつくえやベッドなどがあります。",
+      "translation": "Trong phòng tôi có bàn, giường, v.v."
+    },
+    {
+      "text": "つくえの{上|うえ}にパソコンと{本|ほん}があります。",
+      "translation": "Trên bàn có máy tính và sách."
+    },
+    {
+      "text": "ベッドの{下|した}にねこがいます。",
+      "translation": "Dưới giường có con mèo."
+    },
+    {
+      "text": "ねこのなまえはタマです。",
+      "translation": "Tên con mèo là Tama."
+    },
+    {
+      "text": "まどの{右|みぎ}にテレビがあります。",
+      "translation": "Bên phải cửa sổ có tivi."
+    },
+    {
+      "text": "へやの{外|そと}に{子|こ}どもがいます。",
+      "translation": "Bên ngoài phòng có trẻ con."
+    }
+  ],
+  "11": [
+    {
+      "text": "わたしは{一年|いちねん}に{二|に}かい、くにへ{帰|かえ}ります。",
+      "translation": "Mỗi năm tôi về nước hai lần."
+    },
+    {
+      "text": "とうきょうからくにまで、ひこうきで{三時間|さんじかん}ぐらいかかります。",
+      "translation": "Từ Tokyo về nước đi máy bay mất khoảng 3 tiếng."
+    },
+    {
+      "text": "かぞくは{四人|よにん}です。",
+      "translation": "Gia đình tôi có 4 người."
+    },
+    {
+      "text": "{父|ちち}と{母|はは}とおとうとです。",
+      "translation": "Bố, mẹ và em trai."
+    },
+    {
+      "text": "おとうとは{大学生|だいがくせい}です。",
+      "translation": "Em trai tôi là sinh viên đại học."
+    },
+    {
+      "text": "きょうだいはおとうとだけです。",
+      "translation": "Anh chị em thì tôi chỉ có em trai."
+    }
+  ],
+  "12": [
+    {
+      "text": "せんしゅう、{友|とも}だちとほっかいどうへ{行|い}きました。",
+      "translation": "Tuần trước tôi đi Hokkaido với bạn."
+    },
+    {
+      "text": "ほっかいどうはとうきょうよりさむかったです。",
+      "translation": "Hokkaido lạnh hơn Tokyo."
+    },
+    {
+      "text": "{川|かわ}がとてもきれいでした。",
+      "translation": "Sông rất đẹp."
+    },
+    {
+      "text": "{人|ひと}はあまり{多|おお}くなかったです。",
+      "translation": "Người thì không đông lắm."
+    },
+    {
+      "text": "たべものはぜんぶおいしかったですが、{魚|さかな}がいちばんおいしかったです。",
+      "translation": "Đồ ăn món nào cũng ngon, nhưng cá là ngon nhất."
+    }
+  ],
+  "13": [
+    {
+      "text": "わたしは{新|あたら}しいカメラがほしいです。",
+      "translation": "Tôi muốn có một chiếc máy ảnh mới."
+    },
+    {
+      "text": "こんどのにちようび、{友|とも}だちとデパートへカメラを{買|か}いに{行|い}きます。",
+      "translation": "Chủ nhật tới tôi sẽ cùng bạn đến cửa hàng bách hóa để mua máy ảnh."
+    },
+    {
+      "text": "それから、レストランへひるごはんを{食|た}べに{行|い}きます。",
+      "translation": "Sau đó chúng tôi đến nhà hàng ăn trưa."
+    },
+    {
+      "text": "わたしはすしが{食|た}べたいです。",
+      "translation": "Tôi muốn ăn sushi."
+    },
+    {
+      "text": "{友|とも}だちは{何|なに}も{買|か}いたくないです。",
+      "translation": "Bạn tôi không muốn mua gì cả."
+    },
+    {
+      "text": "えいがを{見|み}たいです。",
+      "translation": "Bạn ấy muốn xem phim."
+    }
+  ],
+  "14": [
+    {
+      "text": "いま、{雨|あめ}がふっています。",
+      "translation": "Bây giờ trời đang mưa."
+    },
+    {
+      "text": "わたしは{駅|えき}の{出|で}ぐちで{友|とも}だちをまっています。",
+      "translation": "Tôi đang đợi bạn ở cửa ra nhà ga."
+    },
+    {
+      "text": "{友|とも}だちはおくれています。",
+      "translation": "Bạn tôi đang đến muộn."
+    },
+    {
+      "text": "わたしは{友|とも}だちに{電話|でんわ}をかけました。",
+      "translation": "Tôi đã gọi điện cho bạn."
+    },
+    {
+      "text": "「いま、どこですか」",
+      "translation": "«Bây giờ bạn đang ở đâu?»"
+    },
+    {
+      "text": "「すみません。",
+      "translation": "«Xin lỗi."
+    },
+    {
+      "text": "いま、バスにのっています。",
+      "translation": "Bây giờ mình đang ngồi trên xe buýt."
+    },
+    {
+      "text": "{十分|じゅっぷん}ぐらいまってください」。",
+      "translation": "Đợi mình khoảng 10 phút nhé.»"
+    },
+    {
+      "text": "それで、わたしは{駅|えき}の{中|なか}のきっさてんに{入|はい}りました。",
+      "translation": "Vì vậy tôi đã vào quán cà phê trong nhà ga."
+    }
+  ],
+  "15": [
+    {
+      "text": "わたしはおおさかにすんでいます。",
+      "translation": "Tôi đang sống ở Osaka."
+    },
+    {
+      "text": "{会社|かいしゃ}は{大|おお}きいビルの{十|じゅっ}かいにあります。",
+      "translation": "Công ty tôi ở tầng 10 của một tòa nhà lớn."
+    },
+    {
+      "text": "{会社|かいしゃ}の{中|なか}でたばこをすってはいけません。",
+      "translation": "Không được hút thuốc bên trong công ty."
+    },
+    {
+      "text": "でも、ひるやすみは{外|そと}でごはんを{食|た}べてもいいです。",
+      "translation": "Nhưng giờ nghỉ trưa thì được ra ngoài ăn cơm."
+    },
+    {
+      "text": "わたしは{会社|かいしゃ}のちかくのレストランをよくしっています。",
+      "translation": "Tôi biết rõ các nhà hàng gần công ty."
+    }
+  ],
+  "16": [
+    {
+      "text": "わたしはまいあさ{六時|ろくじ}におきて、シャワーをあびて、あさごはんを{食|た}べます。",
+      "translation": "Sáng nào tôi cũng dậy lúc 6 giờ, tắm vòi sen rồi ăn sáng."
+    },
+    {
+      "text": "それから、{電車|でんしゃ}で{会社|かいしゃ}へ{行|い}きます。",
+      "translation": "Sau đó tôi đi tàu điện đến công ty."
+    },
+    {
+      "text": "{会社|かいしゃ}は{新|あたら}しくて、きれいです。",
+      "translation": "Công ty mới và sạch đẹp."
+    },
+    {
+      "text": "しごとがおわってから、ジムへ{行|い}きます。",
+      "translation": "Sau khi xong việc, tôi đến phòng tập."
+    },
+    {
+      "text": "ジムの{先生|せんせい}は{手|て}と{足|あし}が{長|なが}くて、せが{高|たか}い{人|ひと}です。",
+      "translation": "Thầy dạy ở phòng tập là người tay chân dài và cao."
+    }
+  ],
+  "17": [
+    {
+      "text": "きのう、ねつがありましたから、びょういんへ{行|い}きました。",
+      "translation": "Hôm qua tôi bị sốt nên đã đi bệnh viện."
+    },
+    {
+      "text": "いしゃ「かぜですね。",
+      "translation": "Bác sĩ: «Anh bị cảm rồi."
+    },
+    {
+      "text": "きょうはおふろに{入|はい}らないでください。",
+      "translation": "Hôm nay đừng tắm bồn nhé."
+    },
+    {
+      "text": "このくすりを{一日|いちにち}に{三|さん}かい{飲|の}まなければなりません。",
+      "translation": "Phải uống thuốc này ngày 3 lần."
+    },
+    {
+      "text": "あしたは{会社|かいしゃ}へ{行|い}かなくてもいいですよ。」",
+      "translation": "Ngày mai anh không cần đi làm cũng được.»"
+    }
+  ],
+  "18": [
+    {
+      "text": "わたしのしゅみはピアノをひくことです。",
+      "translation": "Sở thích của tôi là chơi piano."
+    },
+    {
+      "text": "まいにち、ねるまえに{三十分|さんじゅっぷん}ピアノをひきます。",
+      "translation": "Ngày nào trước khi ngủ tôi cũng chơi piano 30 phút."
+    },
+    {
+      "text": "わたしはピアノをひくことができますが、うたをうたうことはできません。",
+      "translation": "Tôi chơi được piano nhưng không hát được."
+    },
+    {
+      "text": "{友|とも}だちは{日本語|にほんご}のうたをうたうことができます。",
+      "translation": "Bạn tôi thì hát được bài hát tiếng Nhật."
+    }
+  ],
+  "19": [
+    {
+      "text": "わたしはふじ{山|さん}にのぼったことがあります。",
+      "translation": "Tôi đã từng leo núi Phú Sĩ."
+    },
+    {
+      "text": "{山|やま}の{上|うえ}はとてもさむかったです。",
+      "translation": "Trên đỉnh núi rất lạnh."
+    },
+    {
+      "text": "こんどのなつやすみは、うみでおよいだり、{本|ほん}を{読|よ}んだりしたいです。",
+      "translation": "Kỳ nghỉ hè tới, tôi muốn làm những việc như bơi ở biển, đọc sách."
+    },
+    {
+      "text": "{日本|にほん}へ{来|き}てから、{日本語|にほんご}がだんだんじょうずになりました。",
+      "translation": "Từ khi đến Nhật, tiếng Nhật của tôi dần dần giỏi lên."
+    }
+  ],
+  "20": [
+    {
+      "text": "たろう「あした、ひま？」",
+      "translation": "Taro: «Mai rảnh không?»"
+    },
+    {
+      "text": "はな「うん、ひまだよ。」",
+      "translation": "Hana: «Ừ, rảnh.»"
+    },
+    {
+      "text": "たろう「いっしょにえいが、{見|み}に{行|い}かない？」",
+      "translation": "Taro: «Đi xem phim với tớ không?»"
+    },
+    {
+      "text": "はな「いいね。",
+      "translation": "Hana: «Hay đấy."
+    },
+    {
+      "text": "{何時|なんじ}に{会|あ}う？」",
+      "translation": "Mấy giờ gặp?»"
+    },
+    {
+      "text": "たろう「{十時|じゅうじ}に{駅|えき}の{前|まえ}はどう？」",
+      "translation": "Taro: «10 giờ trước ga thì sao?»"
+    },
+    {
+      "text": "はな「うーん、あさはちょっといそがしいから、{十一時|じゅういちじ}でもいい？」",
+      "translation": "Hana: «Ừm, buổi sáng tớ hơi bận, 11 giờ được không?»"
+    },
+    {
+      "text": "たろう「いいよ。",
+      "translation": "Taro: «Được."
+    },
+    {
+      "text": "じゃ、{十一時|じゅういちじ}に。」",
+      "translation": "Vậy 11 giờ nhé.»"
+    }
+  ],
+  "21": [
+    {
+      "text": "{先週|せんしゅう}、{会社|かいしゃ}でかいぎがありました。",
+      "translation": "Tuần trước ở công ty có cuộc họp."
+    },
+    {
+      "text": "かちょうは「らいげつから{新|あたら}しいコンピューターをつかいます」といいました。",
+      "translation": "Trưởng phòng nói: «Từ tháng sau chúng ta sẽ dùng máy tính mới.»"
+    },
+    {
+      "text": "わたしは{新|あたら}しいコンピューターはべんりだとおもいます。",
+      "translation": "Tôi nghĩ máy tính mới thì tiện lợi."
+    },
+    {
+      "text": "でも、ミラーさんは「つかいかたがむずかしいでしょう」といいました。",
+      "translation": "Nhưng anh Miller nói: «Chắc cách dùng sẽ khó đây.»"
+    }
+  ],
+  "22": [
+    {
+      "text": "これはわたしが{先週|せんしゅう}{買|か}ったかばんです。",
+      "translation": "Đây là cái cặp tôi mua tuần trước."
+    },
+    {
+      "text": "{駅|えき}の{前|まえ}にある{店|みせ}で{買|か}いました。",
+      "translation": "Tôi mua ở cửa hàng trước nhà ga."
+    },
+    {
+      "text": "あの{白|しろ}いシャツをきている{人|ひと}は、わたしの{友|とも}だちです。",
+      "translation": "Người đang mặc áo sơ mi trắng kia là bạn tôi."
+    },
+    {
+      "text": "わたしが{日本|にほん}ではじめて{会|あ}った{日本人|にほんじん}の{友|とも}だちです。",
+      "translation": "Đó là người bạn Nhật đầu tiên tôi gặp ở Nhật."
+    }
+  ],
+  "23": [
+    {
+      "text": "{日本|にほん}へ{来|き}たとき、わたしはぜんぜん{日本語|にほんご}がわかりませんでした。",
+      "translation": "Khi mới đến Nhật, tôi hoàn toàn không hiểu tiếng Nhật."
+    },
+    {
+      "text": "{道|みち}がわからないとき、{駅|えき}の{人|ひと}にききました。",
+      "translation": "Khi không biết đường, tôi đã hỏi nhân viên nhà ga."
+    },
+    {
+      "text": "{駅|えき}を{出|で}て、この{道|みち}をまっすぐ{行|い}くと、{右|みぎ}にゆうびんきょくがあります。",
+      "translation": "Ra khỏi ga, đi thẳng con đường này thì bên phải có bưu điện."
+    },
+    {
+      "text": "ゆうびんきょくのかどを{右|みぎ}へまがると、わたしのアパートがあります。",
+      "translation": "Rẽ phải ở góc bưu điện thì sẽ thấy căn hộ của tôi."
+    }
+  ],
+  "24": [
+    {
+      "text": "きのう、ひっこしをしました。",
+      "translation": "Hôm qua tôi chuyển nhà."
+    },
+    {
+      "text": "{友|とも}だちのたなかさんがてつだってくれました。",
+      "translation": "Bạn tôi là anh Tanaka đã giúp tôi."
+    },
+    {
+      "text": "たなかさんは{車|くるま}でにもつをはこんでくれました。",
+      "translation": "Anh Tanaka chở đồ đạc giúp tôi bằng ô tô."
+    },
+    {
+      "text": "わたしはたなかさんにばんごはんをつくってあげました。",
+      "translation": "Tôi nấu bữa tối cho anh Tanaka."
+    },
+    {
+      "text": "となりの{人|ひと}はわたしにおかしをくれました。",
+      "translation": "Người hàng xóm cho tôi bánh kẹo."
+    }
+  ],
+  "25": [
+    {
+      "text": "あした{天気|てんき}がよかったら、{友|とも}だちと{山|やま}へ{行|い}きます。",
+      "translation": "Ngày mai nếu trời đẹp, tôi sẽ đi núi với bạn."
+    },
+    {
+      "text": "{山|やま}の{上|うえ}についたら、みんなでしゃしんをとりたいです。",
+      "translation": "Lên đến đỉnh núi, tôi muốn mọi người cùng chụp ảnh."
+    },
+    {
+      "text": "{雨|あめ}がふったら、うちで{本|ほん}を{読|よ}みます。",
+      "translation": "Nếu trời mưa, tôi sẽ đọc sách ở nhà."
+    },
+    {
+      "text": "でも、{雨|あめ}がふっても、よるのパーティーには{行|い}きます。",
+      "translation": "Nhưng dù trời có mưa, tôi vẫn đi dự tiệc buổi tối."
+    }
+  ],
+  "26": [
+    {
+      "text": "せんしゅう、{新|あたら}しいアパートにひっこしました。",
+      "translation": "Tuần trước tôi chuyển đến một căn hộ mới."
+    },
+    {
+      "text": "きのうのあさ、ごみを{出|だ}しに{行|い}ったら、となりの{人|ひと}が「きょうはごみの{日|ひ}じゃないんですよ」といいました。",
+      "translation": "Sáng hôm qua tôi đi đổ rác thì người hàng xóm nói: \"Hôm nay không phải ngày đổ rác đâu.\""
+    },
+    {
+      "text": "わたしはごみの{出|だ}しかたがわからなかったんです。",
+      "translation": "Tôi đã không biết cách đổ rác."
+    },
+    {
+      "text": "それで、かんりにんさんのところへ{行|い}って、「すみません、ごみの{出|だ}しかたをおしえていただけませんか」とききました。",
+      "translation": "Vì vậy tôi đến chỗ người quản lý và hỏi: \"Xin lỗi, anh có thể chỉ cho tôi cách đổ rác được không?\""
+    },
+    {
+      "text": "かんりにんさんは「もえるごみはげつようびともくようびです。びんとかんはすいようびに{出|だ}してください」とおしえてくれました。",
+      "translation": "Người quản lý chỉ cho tôi: \"Rác cháy được đổ vào thứ Hai và thứ Năm. Chai lọ và lon thì đổ vào thứ Tư.\""
+    },
+    {
+      "text": "これから、カレンダーを{見|み}てから、ごみを{出|だ}します。",
+      "translation": "Từ giờ, tôi sẽ xem lịch trước rồi mới đổ rác."
+    }
+  ],
+  "27": [
+    {
+      "text": "わたしのへやはマンションの10かいにあります。",
+      "translation": "Phòng của tôi ở tầng 10 của một tòa chung cư."
+    },
+    {
+      "text": "まどから{山|やま}がよく{見|み}えます。",
+      "translation": "Từ cửa sổ có thể nhìn rõ núi."
+    },
+    {
+      "text": "{天気|てんき}がいい{日|ひ}は、とおくのうみも{見|み}えます。",
+      "translation": "Những ngày trời đẹp còn nhìn thấy cả biển ở xa."
+    },
+    {
+      "text": "よるはしずかで、ときどき{電車|でんしゃ}のおとが{聞|き}こえます。",
+      "translation": "Ban đêm yên tĩnh, thỉnh thoảng nghe thấy tiếng tàu điện."
+    },
+    {
+      "text": "さいきん、ちかくに{大|おお}きいスーパーができました。",
+      "translation": "Gần đây, gần nhà có một siêu thị lớn mới mở."
+    },
+    {
+      "text": "24じかんかいものができるので、とてもべんりです。",
+      "translation": "Có thể mua sắm 24 giờ nên rất tiện."
+    },
+    {
+      "text": "でも、へやがせまいので、ともだちは3{人|にん}しかよべません。",
+      "translation": "Nhưng vì phòng chật nên tôi chỉ có thể mời được 3 người bạn."
+    }
+  ],
+  "28": [
+    {
+      "text": "マイクさんは{大学生|だいがくせい}です。",
+      "translation": "Anh Mike là sinh viên đại học."
+    },
+    {
+      "text": "{昼|ひる}は{大学|だいがく}で{日本語|にほんご}をべんきょうしています。",
+      "translation": "Ban ngày anh học tiếng Nhật ở trường."
+    },
+    {
+      "text": "まいばん、{駅|えき}の{前|まえ}のレストランでアルバイトをしています。",
+      "translation": "Tối nào anh cũng làm thêm ở một nhà hàng trước nhà ga."
+    },
+    {
+      "text": "その{店|みせ}は{駅|えき}からちかいし、{店|みせ}の{人|ひと}もしんせつだし、ばんごはんも{食|た}べられます。",
+      "translation": "Quán đó vừa gần ga, người trong quán lại tốt bụng, còn được ăn tối nữa."
+    },
+    {
+      "text": "それで、マイクさんはこの{店|みせ}が{大|だい}すきです。",
+      "translation": "Vì thế anh Mike rất thích quán này."
+    },
+    {
+      "text": "うちへ{帰|かえ}ってから、おんがくを{聞|き}きながら、しゅくだいをします。",
+      "translation": "Về đến nhà, anh vừa nghe nhạc vừa làm bài tập."
+    },
+    {
+      "text": "でも、ときどきねむくなって、しゅくだいがおわりません。",
+      "translation": "Nhưng thỉnh thoảng anh buồn ngủ và không làm xong bài tập."
+    }
+  ],
+  "29": [
+    {
+      "text": "きのう、{電車|でんしゃ}にかさをわすれてしまいました。",
+      "translation": "Hôm qua tôi lỡ để quên ô trên tàu điện."
+    },
+    {
+      "text": "{駅|えき}の{人|ひと}にはなしたら、{駅|えき}の{人|ひと}が「どんなかさですか」とききました。",
+      "translation": "Khi tôi nói với nhân viên nhà ga, nhân viên hỏi: \"Ô như thế nào ạ?\""
+    },
+    {
+      "text": "「くろくて、{大|おお}きいかさです。てのところがすこしこわれています」とこたえました。",
+      "translation": "Tôi trả lời: \"Ô to, màu đen. Chỗ tay cầm hơi bị hỏng.\""
+    },
+    {
+      "text": "{駅|えき}の{人|ひと}はでんわでしらべてくれました。",
+      "translation": "Nhân viên đã gọi điện tra giúp tôi."
+    },
+    {
+      "text": "かさはしゅうてんの{駅|えき}にありました。",
+      "translation": "Chiếc ô ở ga cuối."
+    },
+    {
+      "text": "でも、もうおそかったので、その{駅|えき}のまどぐちはしまっていました。",
+      "translation": "Nhưng vì đã muộn nên quầy của ga đó đã đóng cửa."
+    },
+    {
+      "text": "それで、きょう{会社|かいしゃ}の{帰|かえ}りにとりに{行|い}きます。",
+      "translation": "Vì vậy hôm nay, trên đường đi làm về, tôi sẽ đến lấy."
+    }
+  ],
+  "30": [
+    {
+      "text": "あしたはどようびです。",
+      "translation": "Ngày mai là thứ Bảy."
+    },
+    {
+      "text": "{家|いえ}でともだちとパーティーをします。",
+      "translation": "Tôi sẽ tổ chức tiệc với bạn bè ở nhà."
+    },
+    {
+      "text": "{飲|の}み{物|もの}はもう{買|か}っておきました。",
+      "translation": "Đồ uống thì tôi đã mua sẵn rồi."
+    },
+    {
+      "text": "テーブルの{上|うえ}にはおさらとコップがならべてあります。",
+      "translation": "Trên bàn, đĩa và cốc đã được xếp sẵn."
+    },
+    {
+      "text": "へやのかべには、みんなでとったしゃしんがはってあります。",
+      "translation": "Trên tường phòng có dán những tấm ảnh cả nhóm đã chụp."
+    },
+    {
+      "text": "でも、ケーキはまだ{買|か}っていません。",
+      "translation": "Nhưng bánh kem thì tôi vẫn chưa mua."
+    },
+    {
+      "text": "あしたのあさ、{駅|えき}の{前|まえ}のケーキやで{買|か}います。",
+      "translation": "Sáng mai tôi sẽ mua ở tiệm bánh trước nhà ga."
+    },
+    {
+      "text": "それから、ともだちが{来|く}る{前|まえ}に、へやをそうじしておきます。",
+      "translation": "Sau đó, trước khi bạn bè đến, tôi sẽ dọn dẹp phòng sẵn."
+    }
+  ],
+  "31": [
+    {
+      "text": "わたしはらいねん、{国|くに}へ{帰|かえ}ろうとおもっています。",
+      "translation": "Năm sau tôi định về nước."
+    },
+    {
+      "text": "{国|くに}で{日本語|にほんご}の{先生|せんせい}になるつもりです。",
+      "translation": "Tôi dự định sẽ trở thành giáo viên tiếng Nhật ở nước mình."
+    },
+    {
+      "text": "{大学|だいがく}のそつぎょうは{三月|さんがつ}のよていです。",
+      "translation": "Theo kế hoạch tôi sẽ tốt nghiệp đại học vào tháng 3."
+    },
+    {
+      "text": "でも、{作文|さくぶん}のしゅくだいはまだ{書|か}いていません。",
+      "translation": "Nhưng bài tập làm văn thì tôi vẫn chưa viết."
+    },
+    {
+      "text": "こんしゅう{書|か}こうとおもいます。",
+      "translation": "Tôi định viết trong tuần này."
+    }
+  ],
+  "32": [
+    {
+      "text": "{今夜|こんや}は{風|かぜ}がつよくなるでしょう。",
+      "translation": "Đêm nay gió có lẽ sẽ mạnh lên."
+    },
+    {
+      "text": "あしたのあさは{雨|あめ}がふるかもしれません。",
+      "translation": "Sáng mai có thể trời sẽ mưa."
+    },
+    {
+      "text": "{出|で}かけるときは、かさをもっていったほうがいいです。",
+      "translation": "Khi ra ngoài thì nên mang theo ô."
+    },
+    {
+      "text": "あしたの{運動会|うんどうかい}は、ちゅうしになるかもしれません。",
+      "translation": "Hội thao ngày mai có thể sẽ bị hoãn."
+    }
+  ],
+  "33": [
+    {
+      "text": "{駅|えき}で「{止|と}まれ」と{書|か}いてあるかんばんを{見|み}ました。",
+      "translation": "Ở nhà ga tôi thấy một tấm biển có ghi «止まれ»."
+    },
+    {
+      "text": "「{止|と}まれ」は「{止|と}まってください」という{意味|いみ}です。",
+      "translation": "«止まれ» nghĩa là «hãy dừng lại»."
+    },
+    {
+      "text": "「{入|はい}るな」は「{入|はい}ってはいけない」という{意味|いみ}です。",
+      "translation": "«入るな» nghĩa là «không được vào»."
+    },
+    {
+      "text": "あのかんじは「でぐち」と{読|よ}みます。",
+      "translation": "Chữ Hán kia đọc là «でぐち» (lối ra)."
+    },
+    {
+      "text": "わからないことばは、{先生|せんせい}にききます。",
+      "translation": "Những từ không hiểu thì tôi hỏi thầy giáo."
+    }
+  ],
+  "34": [
+    {
+      "text": "りょうりの{先生|せんせい}がいったとおりに、カレーを{作|つく}りました。",
+      "translation": "Tôi đã nấu cà ri đúng như thầy dạy nấu ăn đã nói."
+    },
+    {
+      "text": "やさいをきったあとで、にくをいれました。",
+      "translation": "Sau khi cắt rau, tôi cho thịt vào."
+    },
+    {
+      "text": "わたしはいつもレシピを{見|み}ないで{作|つく}りますが、きょうはレシピを{見|み}て{作|つく}りました。",
+      "translation": "Bình thường tôi nấu mà không xem công thức, nhưng hôm nay tôi đã nấu trong khi xem công thức."
+    },
+    {
+      "text": "とてもおいしくできました。",
+      "translation": "Món ăn rất ngon."
+    }
+  ],
+  "35": [
+    {
+      "text": "{海|うみ}へ{行|い}きたいなら、{近|ちか}くの{駅|えき}から{出|で}るバスがべんりです。",
+      "translation": "Nếu muốn đi biển thì xe buýt chạy từ nhà ga gần đây rất tiện."
+    },
+    {
+      "text": "{天気|てんき}がよければ、バスのまどから{海|うみ}がきれいに{見|み}えます。",
+      "translation": "Nếu trời đẹp, từ cửa sổ xe buýt có thể nhìn thấy biển rất đẹp."
+    },
+    {
+      "text": "{海|うみ}の{近|ちか}くの{店|みせ}は{魚|さかな}がおいしいです。",
+      "translation": "Các quán gần biển có cá ngon."
+    },
+    {
+      "text": "{魚|さかな}は{新|あたら}しければ{新|あたら}しいほどおいしいです。",
+      "translation": "Cá càng tươi càng ngon."
+    }
+  ],
+  "36": [
+    {
+      "text": "わたしはまいにち{運動|うんどう}するようにしています。",
+      "translation": "Tôi cố gắng ngày nào cũng vận động."
+    },
+    {
+      "text": "からだがじょうぶになるように、まいあさ{三十分|さんじゅっぷん}{走|はし}ります。",
+      "translation": "Để cơ thể khỏe mạnh, sáng nào tôi cũng chạy 30 phút."
+    },
+    {
+      "text": "はじめは{少|すこ}ししか{走|はし}れませんでしたが、{今|いま}は{十|じゅっ}キロ{走|はし}れるようになりました。",
+      "translation": "Lúc đầu tôi chỉ chạy được một chút, nhưng bây giờ tôi đã chạy được 10 km."
+    },
+    {
+      "text": "{夜|よる}は、はやくねるようにしています。",
+      "translation": "Buổi tối tôi cố gắng đi ngủ sớm."
+    }
+  ],
+  "37": [
+    {
+      "text": "きのうはわるい{一日|いちにち}でした。",
+      "translation": "Hôm qua là một ngày tồi tệ."
+    },
+    {
+      "text": "あさ、{電車|でんしゃ}の{中|なか}で{足|あし}をふまれました。",
+      "translation": "Buổi sáng tôi bị giẫm vào chân trên tàu điện."
+    },
+    {
+      "text": "{会社|かいしゃ}では、かちょうにしごとのミスをちゅういされました。",
+      "translation": "Ở công ty tôi bị trưởng phòng nhắc nhở vì lỗi trong công việc."
+    },
+    {
+      "text": "{帰|かえ}りに{雨|あめ}にふられて、かぜをひきました。",
+      "translation": "Trên đường về tôi bị mắc mưa và bị cảm."
+    },
+    {
+      "text": "でも、{夜|よる}、{友|とも}だちにパーティーにしょうたいされて、うれしかったです。",
+      "translation": "Nhưng buổi tối tôi được bạn mời đến bữa tiệc nên rất vui."
+    }
+  ],
+  "38": [
+    {
+      "text": "わたしはしゃしんをとるのがすきです。",
+      "translation": "Tôi thích chụp ảnh."
+    },
+    {
+      "text": "とくに、{鳥|とり}のしゃしんをとるのがたのしいです。",
+      "translation": "Đặc biệt, chụp ảnh chim rất vui."
+    },
+    {
+      "text": "でも、きのうはカメラを{持|も}っていくのをわすれました。",
+      "translation": "Nhưng hôm qua tôi quên mang theo máy ảnh."
+    },
+    {
+      "text": "いちばんきれいな{鳥|とり}を{見|み}たのは、びょう{院|いん}の{近|ちか}くのこうえんです。",
+      "translation": "Nơi tôi nhìn thấy con chim đẹp nhất là công viên gần bệnh viện."
+    }
+  ],
+  "39": [
+    {
+      "text": "{先週|せんしゅう}、そふが{死|し}んで、とてもかなしかったです。",
+      "translation": "Tuần trước ông tôi mất, tôi rất buồn."
+    },
+    {
+      "text": "そふはやさしくて、いつもわたしのしつもんにていねいに{答|こた}えてくれました。",
+      "translation": "Ông hiền lành và lúc nào cũng trả lời các câu hỏi của tôi một cách tận tình."
+    },
+    {
+      "text": "おそうしきがあったので、{会社|かいしゃ}を{三日|みっか}{休|やす}みました。",
+      "translation": "Vì có đám tang nên tôi đã nghỉ làm 3 ngày."
+    },
+    {
+      "text": "{会社|かいしゃ}の{人|ひと}がわたしの{代|か}わりにしごとをしてくれて、たすかりました。",
+      "translation": "Đồng nghiệp đã làm việc thay tôi nên tôi đỡ được rất nhiều."
+    }
+  ],
+  "40": [
+    {
+      "text": "{来月|らいげつ}のりょこうに{何|なに}を{着|き}ていくか、まだきめていません。",
+      "translation": "Tôi vẫn chưa quyết định sẽ mặc gì cho chuyến du lịch tháng sau."
+    },
+    {
+      "text": "{山|やま}はさむいかどうか、わからないので、{天気|てんき}よほうを{見|み}てみます。",
+      "translation": "Vì không biết trên núi có lạnh hay không nên tôi sẽ thử xem dự báo thời tiết."
+    },
+    {
+      "text": "にもつが{重|おも}くならないように、ふくは{少|すく}なくします。",
+      "translation": "Để hành lý không bị nặng, tôi sẽ mang ít quần áo."
+    }
+  ],
+  "41": [
+    {
+      "text": "{先週|せんしゅう}、わたしは{先生|せんせい}のおたくにしょうたいされました。",
+      "translation": "Tuần trước tôi được mời đến nhà thầy giáo."
+    },
+    {
+      "text": "{先生|せんせい}のおくさんに{日本|にほん}のりょうりを{作|つく}っていただきました。",
+      "translation": "Vợ thầy đã nấu món Nhật cho tôi."
+    },
+    {
+      "text": "{先生|せんせい}はわたしに{古|ふる}い{本|ほん}をくださいました。",
+      "translation": "Thầy tặng tôi một cuốn sách cũ."
+    },
+    {
+      "text": "わたしは{先生|せんせい}に{国|くに}のお{茶|ちゃ}をさしあげました。",
+      "translation": "Tôi biếu thầy trà của nước tôi."
+    },
+    {
+      "text": "{帰|かえ}るまえに、{先生|せんせい}のいぬにえさをやりました。",
+      "translation": "Trước khi về, tôi cho chó của thầy ăn."
+    }
+  ],
+  "42": [
+    {
+      "text": "わたしは{日本|にほん}の{会社|かいしゃ}ではたらくために、まいにち{日本語|にほんご}をべんきょうしています。",
+      "translation": "Để làm việc ở công ty Nhật, ngày nào tôi cũng học tiếng Nhật."
+    },
+    {
+      "text": "このじしょは、かんじをしらべるのにべんりです。",
+      "translation": "Cuốn từ điển này tiện cho việc tra chữ Hán."
+    },
+    {
+      "text": "{体|からだ}のために、{週|しゅう}に{二|に}かい{運動|うんどう}もしています。",
+      "translation": "Vì sức khỏe, mỗi tuần tôi cũng tập thể dục hai lần."
+    }
+  ],
+  "43": [
+    {
+      "text": "あの{空|そら}を{見|み}てください。",
+      "translation": "Hãy nhìn bầu trời kia."
+    },
+    {
+      "text": "{雨|あめ}がふりそうです。",
+      "translation": "Trông như sắp mưa."
+    },
+    {
+      "text": "ちょっとコンビニでかさを{買|か}ってきます。",
+      "translation": "Tôi đi mua ô ở cửa hàng tiện lợi rồi về ngay."
+    },
+    {
+      "text": "このケーキはおいしそうですね。",
+      "translation": "Cái bánh này trông ngon nhỉ."
+    },
+    {
+      "text": "{半分|はんぶん}に{切|き}りましょうか。",
+      "translation": "Mình cắt làm đôi nhé?"
+    },
+    {
+      "text": "たなかさんはいそがしそうですから、ケーキはあとで{持|も}っていきます。",
+      "translation": "Anh Tanaka trông có vẻ bận, nên lát nữa tôi sẽ mang bánh qua."
+    }
+  ],
+  "44": [
+    {
+      "text": "きのう、{洋食|ようしょく}のレストランで{食|た}べすぎました。",
+      "translation": "Hôm qua tôi đã ăn quá nhiều ở một nhà hàng món Âu."
+    },
+    {
+      "text": "そのレストランのりょうりはおいしいですが、{少|すこ}しからすぎました。",
+      "translation": "Đồ ăn ở đó ngon nhưng hơi cay quá."
+    },
+    {
+      "text": "メニューはじが{大|おお}きくて、{読|よ}みやすかったです。",
+      "translation": "Thực đơn chữ to nên dễ đọc."
+    },
+    {
+      "text": "でも、いすがかたくて、すわりにくかったです。",
+      "translation": "Nhưng ghế cứng nên khó ngồi."
+    },
+    {
+      "text": "わたしは{店|みせ}の{人|ひと}に「もう{少|すこ}しあまくしてください」とたのみました。",
+      "translation": "Tôi đã nhờ nhân viên quán: «Làm ngọt hơn một chút giúp tôi.»"
+    }
+  ],
+  "45": [
+    {
+      "text": "{会社|かいしゃ}にちこくする{場|ば}あいは、かならず{電話|でんわ}してください。",
+      "translation": "Trường hợp đến công ty muộn thì nhất định phải gọi điện."
+    },
+    {
+      "text": "{急|きゅう}に{体|からだ}のぐあいがわるくなった{場|ば}あいも、れんらくしてください。",
+      "translation": "Trường hợp đột nhiên thấy trong người không khỏe cũng hãy liên lạc."
+    },
+    {
+      "text": "きのう、ミラーさんはかいぎがあるのに、{会社|かいしゃ}に{来|き}ませんでした。",
+      "translation": "Hôm qua, mặc dù có cuộc họp nhưng anh Miller đã không đến công ty."
+    },
+    {
+      "text": "{電話|でんわ}もしませんでした。",
+      "translation": "Anh ấy cũng không gọi điện."
+    },
+    {
+      "text": "それで、かちょうはとてもおこっていました。",
+      "translation": "Vì vậy trưởng phòng rất giận."
+    }
+  ],
+  "46": [
+    {
+      "text": "わたしは{今|いま}、{会社|かいしゃ}から{帰|かえ}ってきたばかりです。",
+      "translation": "Tôi vừa mới đi làm về."
+    },
+    {
+      "text": "これからばんごはんを{作|つく}るところです。",
+      "translation": "Bây giờ tôi chuẩn bị nấu bữa tối."
+    },
+    {
+      "text": "きのう{国|くに}の{母|はは}がにもつをおくってくれました。",
+      "translation": "Hôm qua mẹ ở quê đã gửi cho tôi một gói hàng."
+    },
+    {
+      "text": "あしたの{午前|ごぜん}ちゅうにとどくはずです。",
+      "translation": "Chắc chắn nó sẽ đến vào buổi sáng ngày mai."
+    }
+  ],
+  "47": [
+    {
+      "text": "{天気|てんき}よほうによると、あしたは{雨|あめ}がふるそうです。",
+      "translation": "Theo dự báo thời tiết, nghe nói ngày mai trời mưa."
+    },
+    {
+      "text": "{友|とも}だちのはなしでは、むかしのクラスメートが{集|あつ}まるそうです。",
+      "translation": "Theo lời bạn tôi, nghe nói các bạn cùng lớp ngày xưa sẽ tụ họp."
+    },
+    {
+      "text": "クラスメートの{一人|ひとり}は{医|い}しゃになったそうです。",
+      "translation": "Nghe nói một người trong lớp đã trở thành bác sĩ."
+    },
+    {
+      "text": "となりのへやからおとがします。",
+      "translation": "Từ phòng bên cạnh có tiếng động."
+    },
+    {
+      "text": "だれか{来|き}たようです。",
+      "translation": "Hình như có ai đó đến."
+    }
+  ],
+  "48": [
+    {
+      "text": "わたしは{子|こ}どもに{音楽|おんがく}をならわせています。",
+      "translation": "Tôi cho con học nhạc."
+    },
+    {
+      "text": "むすこにはピアノを、むすめにはバイオリンをならわせています。",
+      "translation": "Con trai thì cho học piano, con gái thì cho học violin."
+    },
+    {
+      "text": "むすこはサッカーがすきなので、にちようびは{自|じ}ゆうにあそばせます。",
+      "translation": "Con trai tôi thích bóng đá nên Chủ nhật tôi để cháu tự do chơi."
+    },
+    {
+      "text": "わたしもしごとの{後|あと}で{楽|たの}しむために、かいしゃに「はやく{帰|かえ}らせていただけませんか」とたのみました。",
+      "translation": "Để bản thân cũng được thư giãn sau giờ làm, tôi đã xin công ty: «Xin cho phép tôi về sớm được không ạ?»"
+    }
+  ],
+  "49": [
+    {
+      "text": "しゃちょうは{来週|らいしゅう}、きょうとの{旅館|りょかん}にいらっしゃいます。",
+      "translation": "Tuần sau giám đốc sẽ đến một nhà trọ kiểu Nhật ở Kyoto."
+    },
+    {
+      "text": "{旅館|りょかん}ではゆうしょくに{日本|にほん}りょうりをめしあがるそうです。",
+      "translation": "Nghe nói ở nhà trọ, ông sẽ dùng món Nhật vào bữa tối."
+    },
+    {
+      "text": "しゃちょうはもうそのよていをごらんになりました。",
+      "translation": "Giám đốc đã xem lịch trình đó rồi."
+    },
+    {
+      "text": "おきゃくさまには、{旅館|りょかん}の{人|ひと}が「どうぞおはいりください」とごあんないします。",
+      "translation": "Với khách, nhân viên nhà trọ sẽ hướng dẫn: «Xin mời quý khách vào.»"
+    }
+  ],
+  "50": [
+    {
+      "text": "はじめまして。",
+      "translation": "Rất hân hạnh được gặp quý vị."
+    },
+    {
+      "text": "{私|わたくし}はミラーともうします。",
+      "translation": "Tôi tên là Miller."
+    },
+    {
+      "text": "アメリカからまいりました。",
+      "translation": "Tôi đến từ Mỹ."
+    },
+    {
+      "text": "{今|いま}、とうきょうにすんでおります。",
+      "translation": "Hiện tại tôi đang sống ở Tokyo."
+    },
+    {
+      "text": "{会社|かいしゃ}でコンピューターのしごとをしております。",
+      "translation": "Tôi đang làm công việc liên quan đến máy tính ở công ty."
+    },
+    {
+      "text": "らいげつ、{国|くに}の{家|か}ぞくに{日本|にほん}のおみやげをお{送|おく}りします。",
+      "translation": "Tháng sau tôi sẽ gửi quà Nhật về cho gia đình ở quê."
+    },
+    {
+      "text": "どうぞよろしくおねがいいたします。",
+      "translation": "Rất mong được quý vị giúp đỡ."
+    }
+  ]
+}

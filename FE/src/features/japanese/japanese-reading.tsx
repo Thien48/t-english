@@ -5,6 +5,9 @@ import { AppCard } from '@/components/app-card';
 import { useLocale } from '@/i18n/locale-provider';
 import { japaneseReadingCopy } from '@/i18n/japanese-reading';
 import { KanjiFurigana } from './kanji-furigana';
+import { ReadingPassageText } from './reading-passage-text';
+import sentenceData from './data/minna-reading-sentences.json';
+import type { ReadingSentence } from './reading-passage-text';
 import { ComprehensionQuestions, LessonPicker } from './comprehension-ui';
 import { arrangeOptions, levelOf, plainText, readingLessons, readingLevels, readingPassages, type ReadingLevel } from './minna-reading';
 import { AudioStatus, PageHead, SpeakButton } from './minna-ui';
@@ -53,7 +56,7 @@ export function JapaneseReading() {
         <h2 id="minna-reading-passage" ref={passageHeading} tabIndex={-1} lang="ja" className={`${reading.passageTitle} ${styles.jp}`}><KanjiFurigana text={passage.title} /></h2>
         <SpeakButton id={`reading-${passage.lesson}`} text={plainText(passage.text)} label={t.listen} speech={speech} />
       </div>
-      <p lang="ja" className={`${reading.text} ${styles.jp}`}><KanjiFurigana text={passage.text} /></p>
+      <ReadingPassageText key={passage.lesson} text={passage.text} sentences={(sentenceData as Record<string, ReadingSentence[]>)[passage.lesson]} />
       <AudioStatus speech={speech} locale={locale} />
       <button type="button" className={styles.button} aria-expanded={showTranslation} aria-controls="minna-reading-translation" onClick={() => setShowTranslation(value => !value)}>{showTranslation ? t.hideTranslation : t.showTranslation}</button>
       <div id="minna-reading-translation" hidden={!showTranslation} className={reading.translation}>

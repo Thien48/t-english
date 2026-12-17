@@ -6,6 +6,9 @@ import { useLocale } from '@/i18n/locale-provider';
 import { japaneseRikiCopy } from '@/i18n/japanese-riki';
 import { ComprehensionQuestions, LessonPicker } from './comprehension-ui';
 import { KanjiFurigana } from './kanji-furigana';
+import { ReadingPassageText } from './reading-passage-text';
+import sentenceData from './data/riki-reading-sentences.json';
+import type { ReadingSentence } from './reading-passage-text';
 import { plainText } from './minna-reading';
 import { AudioStatus, PageHead, SpeakButton, type Speech } from './minna-ui';
 import { choiceQuestions, exercisesOf, grammarOf, openQuestions, passageOf, rikiGrammar, rikiLessons, rikiLessonTitles, rikiPassages, rikiTests, rikiWords, wordsOf, type RikiExercise, type RikiExerciseGroup, type RikiPassage, type RikiTest } from './riki-n5';
@@ -109,7 +112,7 @@ function RikiReading({ passage, t, speech, onNext }: { passage: RikiPassage; t: 
         <SpeakButton id={`riki-reading-${passage.lesson}`} text={plainText(passage.text)} label={t.listen} speech={speech} />
       </div>
       {passage.focus.length > 0 && <p className={styles.muted}><span>{t.focus}: </span><span lang="ja" className={styles.jp}>{passage.focus.join('・')}</span></p>}
-      {passage.text.split('\n').map((paragraph, index) => <p key={index} lang="ja" className={`${reading.text} ${styles.jp}`}><KanjiFurigana text={paragraph} /></p>)}
+      <ReadingPassageText key={passage.lesson} text={passage.text} sentences={(sentenceData as Record<string, ReadingSentence[]>)[passage.lesson]} />
       <button type="button" className={styles.button} aria-expanded={showTranslation} aria-controls={translationId} onClick={() => setShowTranslation(value => !value)}>{showTranslation ? t.hideTranslation : t.showTranslation}</button>
       <div id={translationId} hidden={!showTranslation} className={reading.translation}>
         <h4 className={styles.label}>{t.translation} · {t.translationNote}</h4>

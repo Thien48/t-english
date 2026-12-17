@@ -19,3 +19,10 @@
 @media (min-width: 768px) { .passage, .question, .result { padding: 20px 24px; } }
 /* The level switch sits in the lesson block, not as a sticky tab bar. */
 .levels { position: static; width: fit-content; margin-bottom: 4px; }
+/* Optional sentence translations share the same passage surface and readable ruby spacing. */
+.sentenceReader, .sentenceList { display: grid; gap: 12px; min-width: 0; }
+.sentenceReader > button, .sentence > button { justify-self: start; }
+.sentence { display: grid; gap: 8px; min-width: 0; padding-block: 12px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.sentence:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.sentenceReader > button[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); color: var(--accent); }
