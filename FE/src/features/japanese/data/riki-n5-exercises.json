@@ -1,0 +1,7742 @@
+{
+ "source": "Riki Nihongo N5 course (fpt-software.riki.edu.vn, course 18), exercises and answer keys from the owner's completed attempts",
+ "review_status": "user-supplied",
+ "reviewNote": "Questions, keys and explanations are Riki's; picture-based items and listening items without a transcript were dropped; listening plays the transcript with speech synthesis; explanations keep the translation and why the key is right.",
+ "exercises": [
+  {
+   "lesson": 1,
+   "kind": "vocabulary",
+   "title": "Bài tập N5 TỪ VỰNG - BÀI 1",
+   "groups": [
+    {
+     "instruction": "",
+     "questions": [
+      {
+       "question": "Trường đại học",
+       "options": [
+        "びょういん",
+        "がっこう",
+        "だいがく",
+        "ぎんこう"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "だいがく（大学）– ĐẠI HỌC: trường đại học."
+      },
+      {
+       "question": "Giáo viên",
+       "options": [
+        "きょうし",
+        "いしゃかい",
+        "しゃいん",
+        "けんきゅうしゃ"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "きょうし（教師）– GIÁO SƯ: giáo viên, chỉ nghề nghiệp."
+      },
+      {
+       "question": "Nhân viên ngân hàng",
+       "options": [
+        "せんせい",
+        "がくせい",
+        "いしゃ",
+        "ぎんこういん"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "ぎんこういん（銀行員）– NGÂN HÀNG VIÊN: nhân viên ngân hàng. ぎんこう là ngân hàng, 〜いん là nhân viên."
+      },
+      {
+       "question": "Việt nam",
+       "options": [
+        "タイ",
+        "ベトナム",
+        "ドイツ",
+        "イギリス"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "ベトナム: Việt Nam. Tên nước ngoài thường viết bằng katakana."
+      },
+      {
+       "question": "Người Nhật Bản",
+       "options": [
+        "にほんさん",
+        "にほんさい",
+        "にほんじん",
+        "にほんちゃん"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "にほんじん（日本人）– NHẬT BẢN NHÂN: người Nhật. Tên nước + じん: người nước đó."
+      },
+      {
+       "question": "Người kia",
+       "options": [
+        "にほんじん",
+        "あのひと",
+        "おなまえは",
+        "おいくつ"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "あのひと（あの人）: người kia. あの chỉ người hoặc vật ở xa cả người nói lẫn người nghe, ひと là người."
+      },
+      {
+       "question": "きょうし",
+       "options": [
+        "Nghiên cứu sinh",
+        "Giáo viên",
+        "Nhân viên ngân hàng",
+        "Nhân viên công ty"
+       ],
+       "answer": 1,
+       "explanation": "きょうし（教師）– GIÁO SƯ: giáo viên."
+      },
+      {
+       "question": "アメリカ",
+       "options": [
+        "Anh",
+        "Đức",
+        "Thái",
+        "Mỹ"
+       ],
+       "answer": 3,
+       "explanation": "アメリカ: nước Mỹ."
+      },
+      {
+       "question": "あなた",
+       "options": [
+        "Tôi",
+        "Bạn",
+        "Người đó",
+        "Vị đó"
+       ],
+       "answer": 1,
+       "explanation": "あなた: bạn, đại từ chỉ người nghe."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 1,
+   "kind": "kanji",
+   "title": "Bài tập N5 Kanji Cải Thiện: Bài 1",
+   "groups": [
+    {
+     "instruction": "問題１：",
+     "questions": [
+      {
+       "question": "80えんの　きってを　【二枚】　ください。",
+       "options": [
+        "いっまい",
+        "にまい",
+        "にいまい",
+        "ふたまい"
+       ],
+       "answer": 1,
+       "explanation": "Cho tôi hai con tem loại 80 yên. 二枚（にまい）: 2 tờ, 2 tấm. 枚（まい）là lượng từ đếm vật mỏng như tem, giấy, áo; 二 đọc に."
+      },
+      {
+       "question": "あしたは 　【三日】じゃありません。",
+       "options": [
+        "みっか",
+        "みつか",
+        "さんか",
+        "さっか"
+       ],
+       "answer": 0,
+       "explanation": "Ngày mai không phải mùng 3. 三日（みっか）: ngày mùng 3 hoặc 3 ngày. Có âm ngắt っ."
+      },
+      {
+       "question": "これは「三」ですか、「【五】」ですか。 →これは「五」です。",
+       "options": [
+        "し",
+        "よん",
+        "ご",
+        "いつ"
+       ],
+       "answer": 2,
+       "explanation": "Đây là số 「三」 hay số 「五」? → Đây là số 「五」. 五（ご）: số 5. Khi đọc số đứng một mình thì dùng ご."
+      },
+      {
+       "question": "うちに　パソコンが　【二】だい　あります。",
+       "options": [
+        "に",
+        "ふた",
+        "いち",
+        "さん"
+       ],
+       "answer": 0,
+       "explanation": "Ở nhà tôi có 2 chiếc máy tính. 二（に）: số 2. だい（台）là lượng từ đếm máy móc, nên 二だい đọc にだい."
+      },
+      {
+       "question": "【三時】に　テレビを　みます。",
+       "options": [
+        "みっじ",
+        "みつじ",
+        "さっじ",
+        "さんじ"
+       ],
+       "answer": 3,
+       "explanation": "Tôi xem tivi lúc 3 giờ. 三時（さんじ）: 3 giờ. 三 đọc さん, 時 đọc じ."
+      },
+      {
+       "question": "サンドイッチを　【一つ】と　コーヒーを　二つ　おねがいします。",
+       "options": [
+        "いちつ",
+        "いっつ",
+        "ひとつ",
+        "いつつ"
+       ],
+       "answer": 2,
+       "explanation": "Cho tôi một cái bánh mì kẹp và hai cốc cà phê. 一つ（ひとつ）: 1 cái. Đây là cách đếm đồ vật chung kiểu Nhật: ひとつ, ふたつ, みっつ…"
+      },
+      {
+       "question": "わたしの　かぞくは　【四人】です。",
+       "options": [
+        "しんにん",
+        "しにん",
+        "よにん",
+        "ようにん"
+       ],
+       "answer": 2,
+       "explanation": "Gia đình tôi có 4 người. 四人（よにん）: 4 người. Với 人 thì 四 đọc よ, không phải よん hay し."
+      },
+      {
+       "question": "【一日】で　ともだちに　あいます。",
+       "options": [
+        "いっにち",
+        "いちにち",
+        "ひとにち",
+        "いちひ"
+       ],
+       "answer": 1,
+       "explanation": "Tôi gặp bạn trong một ngày. 一日（いちにち）: một ngày. Đây là cách đọc khi nói khoảng thời gian một ngày, hợp với trợ từ で."
+      },
+      {
+       "question": "こんげつは　【四月】です。",
+       "options": [
+        "よがつ",
+        "ごがつ",
+        "よんがつ",
+        "しがつ"
+       ],
+       "answer": 3,
+       "explanation": "Tháng này là tháng 4. 四月（しがつ）: tháng 4. Với tên tháng, 四 luôn đọc し."
+      },
+      {
+       "question": "【五月】に　にほんへ　いきます。",
+       "options": [
+        "ごがつ",
+        "ごうがつ",
+        "いつがつ",
+        "いっがつ"
+       ],
+       "answer": 0,
+       "explanation": "Tháng 5 tôi đi Nhật Bản. 五月（ごがつ）: tháng 5. 五 đọc ご, 月 đọc がつ khi là tên tháng."
+      },
+      {
+       "question": "らいげつの　【ふつか】に　りょこうします。",
+       "options": [
+        "一日",
+        "二日",
+        "三日",
+        "四日"
+       ],
+       "answer": 1,
+       "explanation": "Ngày mùng 2 tháng sau tôi đi du lịch. 二日（ふつか）: ngày mùng 2 hoặc 2 ngày."
+      },
+      {
+       "question": "いま、おとうとは　 【いっさい】です。",
+       "options": [
+        "四歳",
+        "一歳",
+        "二歳",
+        "三歳"
+       ],
+       "answer": 1,
+       "explanation": "Bây giờ em trai tôi 1 tuổi. 一歳（いっさい）: 1 tuổi. 一 + 歳 biến thành いっさい."
+      },
+      {
+       "question": "みかんを　【いつつ】　ください。",
+       "options": [
+        "五つ",
+        "四つ",
+        "三つ",
+        "二つ"
+       ],
+       "answer": 0,
+       "explanation": "Cho tôi 5 quả quýt. 五つ（いつつ）: 5 cái, 5 quả."
+      },
+      {
+       "question": "リンちゃんは　 なんさいですか。 → リンちゃんは 　【さんさい】です。",
+       "options": [
+        "一歳",
+        "二歳",
+        "三歳",
+        "四歳"
+       ],
+       "answer": 2,
+       "explanation": "Bé Rin mấy tuổi? → Bé Rin 3 tuổi. 三歳（さんさい）: 3 tuổi."
+      },
+      {
+       "question": "まいにちの　【ごじ】に　おきます。",
+       "options": [
+        "二時",
+        "三時",
+        "四時",
+        "五時"
+       ],
+       "answer": 3,
+       "explanation": "Mỗi ngày tôi dậy lúc 5 giờ. 五時（ごじ）: 5 giờ."
+      },
+      {
+       "question": "【ひとり】で　がっこうへ　いきます。",
+       "options": [
+        "三人",
+        "四人",
+        "一人",
+        "二人"
+       ],
+       "answer": 2,
+       "explanation": "Tôi đi đến trường một mình. 一人（ひとり）: 1 người, một mình. 一人で là đi một mình."
+      },
+      {
+       "question": "えんぴつを　【よんほん】　もらいました。",
+       "options": [
+        "四本",
+        "三本",
+        "二本",
+        "一本"
+       ],
+       "answer": 0,
+       "explanation": "Tôi đã nhận được 4 cây bút chì. 四本（よんほん）: 4 cây. 本 là lượng từ đếm vật dài như bút, chai."
+      },
+      {
+       "question": "これは　 【に】ですか。",
+       "options": [
+        "一",
+        "二",
+        "三",
+        "四"
+       ],
+       "answer": 1,
+       "explanation": "Đây là số 2 phải không? 二（に）: số 2."
+      },
+      {
+       "question": "りんごを　【みっつ】　かいました。",
+       "options": [
+        "四つ",
+        "三つ",
+        "二つ",
+        "一つ"
+       ],
+       "answer": 1,
+       "explanation": "Tôi đã mua 3 quả táo. 三つ（みっつ）: 3 cái, 3 quả."
+      },
+      {
+       "question": "いまは　【よじ】ですか。 →はい、よじです。",
+       "options": [
+        "四時",
+        "三時",
+        "二時",
+        "一時"
+       ],
+       "answer": 0,
+       "explanation": "Bây giờ là 4 giờ phải không? → Vâng, 4 giờ. 四時（よじ）: 4 giờ. Khi nói giờ, 四 đọc よ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 1,
+   "kind": "listening",
+   "title": "Bài tập N5 choukai Bài 1",
+   "groups": [
+    {
+     "instruction": "",
+     "questions": [
+      {
+       "question": "{何歳|なんさい}ですか。\nケリー（　　）歳",
+       "options": [
+        "26",
+        "27"
+       ],
+       "answer": 0,
+       "listen": "あの{方|かた}は？\nケーリさんです。\nあのう、おいくつですか。\nケーリさんは、えーと、２６です。\nそうですか。",
+       "explanation": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 1,
+   "kind": "homework",
+   "title": "Bài tập bài 1",
+   "groups": [
+    {
+     "instruction": "Bài 3: Nghe và chọn đúng sai.\n例１：đáp án là ( X )\n例２:　đáp án là ( O )",
+     "questions": [
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 1,
+       "listen": "初めまして。わたしはミラーです。アメリカから来ました。 どうぞよろしく。\n佐藤です。どうぞ、よろしく。\nミラーさんはアメリカ人です。",
+       "explanation": ""
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 0,
+       "listen": "あの芳はどなたですか。\nカリナさんです。\n先生ですか。\nいいえ、富士大学の学生です。\nカリナさんは富士大学の先生です。",
+       "explanation": ""
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 1,
+       "listen": "イーさんは研究者ですか。\nはい。\nシュミットさんも研究者ですか。\nいいえ、シュミットさんはエンジニアです。\nシュミットさんは研究者じゃありません。",
+       "explanation": ""
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 4: Điền từ thích hợp vào chỗ trống\n例：あなたは　（ {学生|がくせい}）ですか。\n…..はい、{学生|がくせい}です。",
+     "questions": [
+      {
+       "question": "あなたは　（　　）ですか。\n......はい、わたしは　ミラーです。",
+       "options": [
+        "ミサさん",
+        "だれ",
+        "どなた",
+        "ミラーさん"
+       ],
+       "answer": 3,
+       "explanation": ""
+      },
+      {
+       "question": "ミラーさんは　（　　　）ですか。\n…...はい、アメリカ人です。",
+       "options": [
+        "アメリカじん",
+        "ちゅうごくじん",
+        "どこのひと",
+        "だれ"
+       ],
+       "answer": 0,
+       "explanation": ""
+      },
+      {
+       "question": "ワットさんも　（　　）ですか。\n…...いいえ、アメリカ人じゃ　ありません。イギリス人です。",
+       "options": [
+        "イギリスじん",
+        "ベトナムじん",
+        "アメリカじん",
+        "にほんじん"
+       ],
+       "answer": 2,
+       "explanation": ""
+      },
+      {
+       "question": "あの　方は　（　　）ですか。\n…...サントスさんです。",
+       "options": [
+        "だれ",
+        "どなた",
+        "どこ",
+        "どこのひと"
+       ],
+       "answer": 1,
+       "explanation": ""
+      },
+      {
+       "question": "テレサちゃんは　（　　）ですか。\n…...９{歳|さい}です。",
+       "options": [
+        "なんさい",
+        "なんがつ",
+        "だれ",
+        "いつ"
+       ],
+       "answer": 0,
+       "explanation": ""
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 5: Chọn trợ từ thích hợp\n例：わたし　（　は　）ミスーです。",
+     "questions": [
+      {
+       "question": "ワンさん　（　　　）{医者|いしゃ}です。",
+       "options": [
+        "は",
+        "を",
+        "も",
+        "に"
+       ],
+       "answer": 0,
+       "explanation": ""
+      },
+      {
+       "question": "カリナさん　（　　）{先生|せんせい}です　（　　）。\n…...いいえ、{先生|せんせい}じゃ　ありません。",
+       "options": [
+        "は、が",
+        "も、が",
+        "は、か",
+        "も、か"
+       ],
+       "answer": 2,
+       "explanation": ""
+      },
+      {
+       "question": "ミラーさんは　IMC　（　　）{社員|しゃいん}です",
+       "options": [
+        "の",
+        "と",
+        "を",
+        "に"
+       ],
+       "answer": 0,
+       "explanation": ""
+      },
+      {
+       "question": "ミラーさんは　{会社員|かいしゃいん}です。\nサントスさん　（　　）{会社員|かいしゃいん}です。",
+       "options": [
+        "は",
+        "に",
+        "が",
+        "も"
+       ],
+       "answer": 3,
+       "explanation": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 2,
+   "kind": "vocabulary",
+   "title": "Bài tập N5 TỪ VỰNG - BÀI 2",
+   "groups": [
+    {
+     "instruction": "",
+     "questions": [
+      {
+       "question": "Sách",
+       "options": [
+        "ほん",
+        "じしょ",
+        "ノート",
+        "てちょう"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "ほん（本）– BẢN: sách."
+      },
+      {
+       "question": "Báo",
+       "options": [
+        "めいし",
+        "ざっし",
+        "てちょう",
+        "しんぶん"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "しんぶん（新聞）– TÂN VĂN: báo, tờ báo."
+      },
+      {
+       "question": "Chìa khoá",
+       "options": [
+        "かぎ",
+        "かさ",
+        "かばん",
+        "カメラ"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "かぎ（鍵）: chìa khoá."
+      },
+      {
+       "question": "Danh thiếp",
+       "options": [
+        "カード",
+        "ほん",
+        "めいし",
+        "ざっし"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "めいし（名刺）– DANH THÍCH: danh thiếp."
+      },
+      {
+       "question": "Đồng hồ",
+       "options": [
+        "テレビ",
+        "とうけい",
+        "てちょう",
+        "とけい"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "とけい（時計）: đồng hồ. と là âm ngắn."
+      },
+      {
+       "question": "Cái này, đây\n(ở gần người nói)",
+       "options": [
+        "あれ",
+        "それ",
+        "これ",
+        "だれ"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "これ: cái này, chỉ vật ở gần người nói."
+      },
+      {
+       "question": "Tạp chí",
+       "options": [
+        "めいし",
+        "ざっし",
+        "わたし",
+        "しんぶん"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "ざっし（雑誌）– TẠP CHÍ: tạp chí."
+      },
+      {
+       "question": "Ti vi",
+       "options": [
+        "ラジオ",
+        "テレビ",
+        "カメラ",
+        "コーヒー"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "テレビ: ti vi."
+      },
+      {
+       "question": "Tiếng anh",
+       "options": [
+        "えいご",
+        "にほんご",
+        "ベトナムご",
+        "ドイツご"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "えいご（英語）– ANH NGỮ: tiếng Anh. 〜ご: tiếng của nước đó."
+      },
+      {
+       "question": "チョコレート",
+       "options": [
+        "Cà phê",
+        "Máy vi tính",
+        "Socola",
+        "Tivi"
+       ],
+       "answer": 2,
+       "explanation": "チョコレート: socola (chocolate)."
+      },
+      {
+       "question": "かさ",
+       "options": [
+        "Sách",
+        "Cái đó",
+        "Cái ô, dù",
+        "Chìa khóa"
+       ],
+       "answer": 2,
+       "explanation": "かさ（傘）: cái ô, cái dù."
+      },
+      {
+       "question": "ノート",
+       "options": [
+        "~này",
+        "~đó",
+        "Vở ghi",
+        "Bút bi"
+       ],
+       "answer": 2,
+       "explanation": "ノート: vở ghi (notebook)."
+      },
+      {
+       "question": "にほんご",
+       "options": [
+        "Tiếng anh",
+        "Tiếng đức",
+        "Tiếng việt",
+        "Tiếng nhật"
+       ],
+       "answer": 3,
+       "explanation": "にほんご（日本語）– NHẬT BẢN NGỮ: tiếng Nhật."
+      },
+      {
+       "question": "えんぴつ",
+       "options": [
+        "Bút bi",
+        "Bút chì",
+        "Bút chì bấm",
+        "Bút máy"
+       ],
+       "answer": 1,
+       "explanation": "えんぴつ（鉛筆）– DUYÊN BÚT: bút chì."
+      },
+      {
+       "question": "かばん",
+       "options": [
+        "Cặp sách",
+        "Cái ô",
+        "Chìa khóa",
+        "Máy ảnh"
+       ],
+       "answer": 0,
+       "explanation": "かばん: cặp sách, túi xách."
+      },
+      {
+       "question": "いす",
+       "options": [
+        "Cái bàn",
+        "Cặp sách",
+        "Cái ghế",
+        "Xe oto"
+       ],
+       "answer": 2,
+       "explanation": "いす（椅子）: cái ghế."
+      },
+      {
+       "question": "そうですか",
+       "options": [
+        "Vậy à",
+        "Không phải",
+        "Xin mời",
+        "Đúng vậy"
+       ],
+       "answer": 0,
+       "explanation": "そうですか: vậy à, dùng khi tiếp nhận thông tin vừa nghe."
+      },
+      {
+       "question": "コンピューター",
+       "options": [
+        "Tivi",
+        "Bút chì bấm",
+        "Máy ảnh",
+        "Máy vi tính"
+       ],
+       "answer": 3,
+       "explanation": "コンピューター: máy vi tính (computer)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 2,
+   "kind": "kanji",
+   "title": "Bài tập N5 Kanji Cải Thiện: Bài 2",
+   "groups": [
+    {
+     "instruction": "問題１：",
+     "questions": [
+      {
+       "question": "うちから　かいしゃまで　でんしゃで　【二十分】です。",
+       "options": [
+        "さんじゅうぷん",
+        "にじゅぷん",
+        "にじゅつぷん",
+        "にじゅっぷん"
+       ],
+       "answer": 3,
+       "explanation": "Từ nhà đến công ty đi tàu điện mất 20 phút. 二十分（にじゅっぷん）: 20 phút. 二十 là にじゅう, gặp 分 thì う mất đi, thành âm ngắt っ và 分 đọc ぷん."
+      },
+      {
+       "question": "父の でんわばんごは【八八】五二ー三四六四です。",
+       "options": [
+        "はちはち",
+        "はちはし",
+        "はちしち",
+        "しちしち"
+       ],
+       "answer": 0,
+       "explanation": "Số điện thoại của bố tôi là 8852-3464. 八（はち）: số 8. Khi đọc từng chữ số điện thoại thì 八八 là はちはち."
+      },
+      {
+       "question": "【七月】に　たなばたが　あります。",
+       "options": [
+        "しちがつ",
+        "しっがつ",
+        "なながつ",
+        "ないがつ"
+       ],
+       "answer": 0,
+       "explanation": "Tháng 7 có lễ Tanabata. 七月（しちがつ）: tháng 7. Với tên tháng, 七 đọc しち."
+      },
+      {
+       "question": "わたしの　たんじょうびは　【六月】六日です。",
+       "options": [
+        "むいがつ",
+        "ろくがつ",
+        "むうがつ",
+        "ろっがつ"
+       ],
+       "answer": 1,
+       "explanation": "Sinh nhật tôi là ngày 6 tháng 6. 六月（ろくがつ）: tháng 6. Chú ý 六月 không biến âm thành ろっ."
+      },
+      {
+       "question": "やきゅうは　【九人】で 　一つの　チームです。",
+       "options": [
+        "しちにん",
+        "はちにん",
+        "きゅうにん",
+        "くにん"
+       ],
+       "answer": 2,
+       "explanation": "Bóng chày mỗi đội có 9 người. 九人（きゅうにん）: 9 người. Đây là cách đọc chuẩn được dạy ở sơ cấp."
+      },
+      {
+       "question": "にほんに　【六回】　きました。",
+       "options": [
+        "ろくかい",
+        "ろっかい",
+        "むいかい",
+        "むっかい"
+       ],
+       "answer": 1,
+       "explanation": "Tôi đã đến Nhật 6 lần. 六回（ろっかい）: 6 lần. 六 gặp âm hàng か thì biến thành ろっ."
+      },
+      {
+       "question": "「【七】五三」は　日本で　こどもの　おいわいです。",
+       "options": [
+        "しち",
+        "はち",
+        "なな",
+        "ろく"
+       ],
+       "answer": 0,
+       "explanation": "「七五三」 là lễ mừng trẻ em ở Nhật. 七五三（しちごさん）: lễ dành cho trẻ 3, 5, 7 tuổi. Đây là từ cố định, 七 đọc しち."
+      },
+      {
+       "question": "【六時】に　にほんごを　べんきょうします。",
+       "options": [
+        "ろっじ",
+        "ろくじ",
+        "ろうじ",
+        "ろじ"
+       ],
+       "answer": 1,
+       "explanation": "Tôi học tiếng Nhật lúc 6 giờ. 六時（ろくじ）: 6 giờ. 時 đọc じ nên 六 không biến âm."
+      },
+      {
+       "question": "なつやすみは　こんげつ　【十日】からです。",
+       "options": [
+        "じゅうか",
+        "じゅか",
+        "じゅっか",
+        "とおか"
+       ],
+       "answer": 3,
+       "explanation": "Kỳ nghỉ hè bắt đầu từ ngày 10 tháng này. 十日（とおか）: ngày mùng 10 hoặc 10 ngày. Đây là cách đọc đặc biệt, không dùng âm じゅう."
+      },
+      {
+       "question": "タクシーで　【九】しゅうまで　じゅっぷんです。",
+       "options": [
+        "きゅう",
+        "きゅ",
+        "く",
+        "くう"
+       ],
+       "answer": 0,
+       "explanation": "Đi taxi đến Kyushu mất 10 phút. 九州（きゅうしゅう）: vùng Kyushu. 九 đọc きゅう, có âm dài う."
+      },
+      {
+       "question": "このこどもは　らいねん　【はっさい】　です。",
+       "options": [
+        "八さい",
+        "七さい",
+        "六さい",
+        "五さい"
+       ],
+       "answer": 0,
+       "explanation": "Đứa trẻ này sang năm 8 tuổi. 八歳（はっさい）: 8 tuổi. 八 gặp さ biến thành はっ."
+      },
+      {
+       "question": "きょうしつは　どこですか。 きょうしつは　【ななかい】です。",
+       "options": [
+        "一かい",
+        "五かい",
+        "四かい",
+        "七かい"
+       ],
+       "answer": 3,
+       "explanation": "Phòng học ở đâu? Phòng học ở tầng 7. 七階（ななかい）: tầng 7."
+      },
+      {
+       "question": "わたしは　りんごを　【ここのつ】　かいました。",
+       "options": [
+        "丸つ",
+        "九つ",
+        "八つ",
+        "七つ"
+       ],
+       "answer": 1,
+       "explanation": "Tôi đã mua 9 quả táo. 九つ（ここのつ）: 9 cái, 9 quả."
+      },
+      {
+       "question": "【しち】月に　にほんへ　いきます。",
+       "options": [
+        "七",
+        "六",
+        "五",
+        "四"
+       ],
+       "answer": 0,
+       "explanation": "Tháng 7 tôi đi Nhật Bản. 七月（しちがつ）: tháng 7. 七 đọc しち."
+      },
+      {
+       "question": "わたしの 　たんじょうびは　ろくがつ　【むいか】です。",
+       "options": [
+        "七日",
+        "六日",
+        "五日",
+        "八日"
+       ],
+       "answer": 1,
+       "explanation": "Sinh nhật tôi là ngày 6 tháng 6. 六日（むいか）: ngày mùng 6 hoặc 6 ngày."
+      },
+      {
+       "question": "そこに　ワインが　なんほん　ありますか。【ろっぽん】　あります。",
+       "options": [
+        "二本",
+        "四本",
+        "六本",
+        "八本"
+       ],
+       "answer": 2,
+       "explanation": "Ở đó có mấy chai rượu vang? Có 6 chai. 六本（ろっぽん）: 6 chai. 六 + 本 biến âm thành ろっぽん."
+      },
+      {
+       "question": "きのう　【くじ】から　じゅうじまで　べんきょうしました。",
+       "options": [
+        "九じ",
+        "八じ",
+        "七じ",
+        "六じ"
+       ],
+       "answer": 0,
+       "explanation": "Hôm qua tôi học từ 9 giờ đến 10 giờ. 九時（くじ）: 9 giờ. Khi nói giờ, 九 đọc く."
+      },
+      {
+       "question": "きのうは 　【はちがつ】　ようかでした。",
+       "options": [
+        "一がつ",
+        "三がつ",
+        "四がつ",
+        "八がつ"
+       ],
+       "answer": 3,
+       "explanation": "Hôm qua là ngày 8 tháng 8. 八月（はちがつ）: tháng 8."
+      },
+      {
+       "question": "きょうは　【じゅうさん】にちですか。",
+       "options": [
+        "十一",
+        "十二",
+        "十三",
+        "十四"
+       ],
+       "answer": 2,
+       "explanation": "Hôm nay là ngày 13 phải không? 十三（じゅうさん）: 13, gồm 十 (10) và 三 (3)."
+      },
+      {
+       "question": "たんじょうびは　いつですか。九月　【よう】かです。",
+       "options": [
+        "十",
+        "九",
+        "八",
+        "七"
+       ],
+       "answer": 2,
+       "explanation": "Sinh nhật bạn là khi nào? Ngày 8 tháng 9. 八日（ようか）: ngày mùng 8."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 2,
+   "kind": "listening",
+   "title": "Bài tập N5 choukai Bài 2",
+   "groups": [
+    {
+     "instruction": "問題2 aですか、bですか",
+     "questions": [
+      {
+       "question": "(1)",
+       "options": [
+        "a. 1",
+        "b. 7"
+       ],
+       "answer": 0,
+       "listen": "えーと、{電気|でんき}は000‐0603‐890…？\nすみません、これは「1」ですか、「7」ですか。\n「1」です。",
+       "explanation": ""
+      }
+     ]
+    },
+    {
+     "instruction": "問題４　だれのですか。\na. エド　　b.\nリン　　c. ジャン　　d. タワポン　　e. 先生",
+     "questions": [
+      {
+       "question": "3）（　　）",
+       "options": [
+        "a.エド",
+        "b.リン",
+        "c.ジャン",
+        "d.タワポン",
+        "e.先生"
+       ],
+       "answer": 3,
+       "listen": "その{辞書|じしょ}は？タワポンさんのですか。\nはい、そうです。わたしの{辞書|じしょ}です。",
+       "explanation": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 2,
+   "kind": "homework",
+   "title": "Bài tập bài 2",
+   "groups": [
+    {
+     "instruction": "Bài 3: Nghe và chọn đúng sai.",
+     "questions": [
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 0,
+       "listen": "それは手帳ですか。\nいえ、違います。\n何ですか。\n辞書です。\nこれは手帳です。",
+       "explanation": "「いえ、違います」 và 「辞書です」: vật đó là từ điển, không phải sổ tay."
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 1,
+       "listen": "木村さん、あの自動車はあなたのですか。\nはい、そうです。私のです。\nあの自動車は木村さんのです。",
+       "explanation": "「はい、そうです。私のです。」: người nói 私 chính là Kimura, nên ô tô là của Kimura."
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 1,
+       "listen": "それはコンピューターの雑誌ですか。\nいいえ、カメラの雑誌です。\nそうですか。\nこれはコンピューターの雑誌じゃありません。",
+       "explanation": "「いいえ、カメラの雑誌です」: là tạp chí máy ảnh, tức không phải tạp chí máy tính. Câu nhận định dạng phủ định nên đúng với bài nghe."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 4: Chọn từ thích hợp.\n例：それは　（　だれ、何、本　）ですか。\n.........本です。",
+     "questions": [
+      {
+       "question": "ミスーさんは　（どなた、{何歳|なんさい}、{何|なん}）ですか。..........２８{歳|さい}です",
+       "options": [
+        "何(なん)",
+        "どなた",
+        "何歳(なんさい)"
+       ],
+       "answer": 2,
+       "explanation": "A: Bạn Misu (bao nhiêu tuổi)? B: 28 tuổi. Câu trả lời là 28歳, nên câu hỏi phải hỏi tuổi: 何歳ですか."
+      },
+      {
+       "question": "ワンさんは　（　だれ、{先生|せんせい}、{何|なん}　）ですか。\n...........いいえ、{違|ちが}います。",
+       "options": [
+        "だれ",
+        "先生(せんせい)",
+        "何(なん)"
+       ],
+       "answer": 1,
+       "explanation": "A: Anh Wang có phải là (giáo viên) không? B: Không, không phải. Câu trả lời là いいえ、違います nên câu hỏi là dạng có/không: N ですか. Vì vậy cần một danh từ, không phải từ để hỏi."
+      },
+      {
+       "question": "それは (イーさん、だれ、{何|なん}　）の{雑誌|ざっし}ですか。\n……….カメラの　{雑誌|ざっし}です。",
+       "options": [
+        "イーさん",
+        "だれ",
+        "何(なん)"
+       ],
+       "answer": 2,
+       "explanation": "A: Đó là tạp chí về (cái gì)? B: Là tạp chí về máy ảnh. Câu trả lời カメラの雑誌 nói về nội dung tạp chí, nên câu hỏi là 何の雑誌ですか."
+      },
+      {
+       "question": "これは　（　わたし、あなた、あの　人　）のですか。\n………..はい、わたしのです。",
+       "options": [
+        "わたし",
+        "あなた",
+        "あの人"
+       ],
+       "answer": 1,
+       "explanation": "A: Cái này là của (bạn) phải không? B: Vâng, là của tôi. B trả lời わたしのです, nên A đang hỏi người đối diện: あなたのですか."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 5: Điền từ chỉ thị thích hợp.\n例：（　これ　）は　かぎです。",
+     "questions": [
+      {
+       "question": "（　　　）は　ラジオです。",
+       "options": [
+        "これ",
+        "それ",
+        "あれ"
+       ],
+       "answer": 1,
+       "explanation": "(Cái đó) là radio. (Tranh 1: người nói chỉ vào chiếc radio đang ở trong tay người đối diện.) Vật ở gần người nghe thì dùng それ. Trong tranh radio do người đối diện cầm."
+      },
+      {
+       "question": "（　　　）は　コンピーターです。",
+       "options": [
+        "これ",
+        "それ",
+        "あれ"
+       ],
+       "answer": 2,
+       "explanation": "(Cái kia) là máy tính. (Tranh 2: hai người đứng cùng một phía, chỉ vào chiếc máy tính ở xa.) Vật ở xa cả người nói lẫn người nghe thì dùng あれ."
+      },
+      {
+       "question": "(　　）は　{辞書|じしょ}です。",
+       "options": [
+        "これ",
+        "それ",
+        "あれ"
+       ],
+       "answer": 0,
+       "explanation": "(Cái này) là từ điển. (Tranh 3: người nói cầm chiếc từ điển điện tử trên tay.) Vật ở gần người nói thì dùng これ. Trong tranh người nói đang cầm từ điển."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 6: Điền từ để hỏi thích hợp vào ô trống.\n例：あの　人は　（　だれ　）ですか。\n.......ミスーさんです。",
+     "questions": [
+      {
+       "question": "これは　（　　　）ですか。\n......はい、カメラです。",
+       "options": [
+        "なん",
+        "だれ",
+        "どこ"
+       ],
+       "answer": 0,
+       "explanation": "A: Đây là (cái gì)? B: (Vâng,) là máy ảnh. Câu trả lời nói tên đồ vật (カメラ), nên từ để hỏi là なん: これはなんですか. Lưu ý: câu có từ để hỏi thì trả lời thẳng カメラです, không thêm はい."
+      },
+      {
+       "question": "これは　（　　　）の　C Dですか。.\n.....韓国語のC Dです。",
+       "options": [
+        "なに",
+        "どこ",
+        "なん"
+       ],
+       "answer": 2,
+       "explanation": "A: Đây là đĩa CD (gì)? B: Là đĩa CD tiếng Hàn. なんの + N hỏi nội dung, loại của N. Câu trả lời 韓国語のCD nói CD về tiếng gì."
+      },
+      {
+       "question": "これは　（　　　）の　鉛筆ですか。\n........木村さんの鉛筆です。",
+       "options": [
+        "だれ",
+        "どこ",
+        "なん"
+       ],
+       "answer": 0,
+       "explanation": "A: Đây là bút chì của (ai)? B: Là bút chì của anh/chị Kimura. Câu trả lời 木村さんの鉛筆 nêu chủ sở hữu, nên câu hỏi là だれの鉛筆ですか."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 7: Sắp xếp các từ thành 1 câu hoàn chỉnh.\n例：1.は 2.本 3.です 4.これ\n→ Đáp án là : 4123 (これは本です)",
+     "questions": [
+      {
+       "question": "1.です 2.それ 3.は 4.の 5.わたし 6.かぎ",
+       "options": [
+        "235461",
+        "235146",
+        "231564"
+       ],
+       "answer": 0,
+       "explanation": ""
+      },
+      {
+       "question": "1.の 2.です 3.ミラーさん 4.{辞書|じしょ} 5.は 6.この",
+       "options": [
+        "645123",
+        "643215",
+        "645312"
+       ],
+       "answer": 2,
+       "explanation": ""
+      },
+      {
+       "question": "1.だれ 2.その 3.の 4.か 5.{傘|かさ} 6.です 7.は",
+       "options": [
+        "2571364",
+        "2617453",
+        "2531467"
+       ],
+       "answer": 0,
+       "explanation": ""
+      },
+      {
+       "question": "1.あれ 2.です 3.{先生|せんせい}{4.机|つくえ} 5.の 6.は",
+       "options": [
+        "156234",
+        "163542",
+        "163452"
+       ],
+       "answer": 1,
+       "explanation": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 3,
+   "kind": "vocabulary",
+   "title": "Bài tập N5 TỪ VỰNG - BÀI 3",
+   "groups": [
+    {
+     "instruction": "",
+     "questions": [
+      {
+       "question": "Thang máy",
+       "options": [
+        "エレベーター",
+        "エーレベタ",
+        "エレペーター",
+        "エルベーター"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "エレベーター: thang máy (từ tiếng Anh elevator). Trường âm nằm sau ベ và sau タ."
+      },
+      {
+       "question": "Văn phòng",
+       "options": [
+        "へや",
+        "みせ",
+        "じむしょ",
+        "きょうしつ"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "じむしょ（事務所）: văn phòng."
+      },
+      {
+       "question": "Ở đâu",
+       "options": [
+        "なんさい",
+        "どこ",
+        "なん",
+        "なんかい"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "どこ: ở đâu, chỗ nào. Ví dụ: トイレはどこですか – nhà vệ sinh ở đâu?"
+      },
+      {
+       "question": "Phòng họp",
+       "options": [
+        "むしょ",
+        "へや",
+        "きょうしつ",
+        "かいぎしつ"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "かいぎしつ（会議室）: phòng họp. かいぎ là cuộc họp, しつ là phòng."
+      },
+      {
+       "question": "Căn phòng",
+       "options": [
+        "むしょ",
+        "へや",
+        "しょくどう",
+        "かいしゃ"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "へや（部屋）: căn phòng."
+      },
+      {
+       "question": "Đằng kia, phía kia\n(lịch sự)",
+       "options": [
+        "あちら",
+        "こちら",
+        "そちら",
+        "どちら"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "あちら: đằng kia, cách nói lịch sự của あそこ, chỉ nơi xa cả người nói lẫn người nghe."
+      },
+      {
+       "question": "Hành lang",
+       "options": [
+        "いだん",
+        "へや",
+        "やね",
+        "ロビー"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "ロビー: đại sảnh, khu sảnh ở lối vào toà nhà (từ tiếng Anh lobby). Bài học dịch là hành lang, và đây là lựa chọn duy nhất chỉ không gian kiểu này."
+      },
+      {
+       "question": "Đất nước",
+       "options": [
+        "く",
+        "くに",
+        "くうに",
+        "にくう"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "くに（国）: đất nước. Ví dụ: おくにはどちらですか – anh đến từ nước nào?"
+      },
+      {
+       "question": "なんがい",
+       "options": [
+        "Ở đâu",
+        "Tầng mấy",
+        "Mấy tuổi",
+        "Cái gì"
+       ],
+       "answer": 1,
+       "explanation": "なんがい（何階）: tầng mấy. Với なん, chữ かい（階）đọc thành がい."
+      },
+      {
+       "question": "うち",
+       "options": [
+        "Công ty",
+        "Văn phòng",
+        "Ngôi nhà",
+        "Ngân hàng"
+       ],
+       "answer": 2,
+       "explanation": "うち（家）: nhà, nhà của mình."
+      },
+      {
+       "question": "かいしゃ",
+       "options": [
+        "Lớp học",
+        "Văn phòng",
+        "Công ty",
+        "Nhà ăn"
+       ],
+       "answer": 2,
+       "explanation": "かいしゃ（会社）– HỘI XÃ: công ty."
+      },
+      {
+       "question": "かいだん",
+       "options": [
+        "Thang bộ",
+        "Thang máy",
+        "Thang cuốn",
+        "Hành lang"
+       ],
+       "answer": 0,
+       "explanation": "かいだん（階段）– GIAI ĐOẠN: cầu thang bộ."
+      },
+      {
+       "question": "ぎんこう",
+       "options": [
+        "Công viên",
+        "Ngân hàng",
+        "Công ty",
+        "Lớp học"
+       ],
+       "answer": 1,
+       "explanation": "ぎんこう（銀行）– NGÂN HÀNH: ngân hàng."
+      },
+      {
+       "question": "うけつけ",
+       "options": [
+        "Nhà vệ sinh",
+        "Văn phòng",
+        "Quầy lễ tân",
+        "Đại sảnh"
+       ],
+       "answer": 2,
+       "explanation": "うけつけ（受付）: quầy lễ tân, nơi tiếp nhận khách."
+      },
+      {
+       "question": "ネクタイ",
+       "options": [
+        "Sổ tay",
+        "Cà vạt",
+        "Rượu tây",
+        "Thuốc lá"
+       ],
+       "answer": 1,
+       "explanation": "ネクタイ: cà vạt (từ tiếng Anh necktie)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 3,
+   "kind": "kanji",
+   "title": "Bài tập N5 Kanji Cải Thiện: Bài 3",
+   "groups": [
+    {
+     "instruction": "問題１：",
+     "questions": [
+      {
+       "question": "いま　【一万】円さつを　もちます。",
+       "options": [
+        "いまん",
+        "いいまん",
+        "いっまい",
+        "いちまん"
+       ],
+       "answer": 3,
+       "explanation": "Bây giờ tôi có tờ 10.000 yên. 一万（いちまん）: 10.000. Tiếng Nhật đếm theo đơn vị 万, nên 10.000 luôn nói có 一."
+      },
+      {
+       "question": "これは【何】ですか。",
+       "options": [
+        "なん",
+        "なに",
+        "ない",
+        "なお"
+       ],
+       "answer": 0,
+       "explanation": "Đây là cái gì? 何ですか đọc なんですか. 何 đứng trước âm hàng た, だ, な thì đọc なん."
+      },
+      {
+       "question": "いちねんは　【三百】六十五日です。",
+       "options": [
+        "さんひゃく",
+        "さんびゃく",
+        "さんぴゃく",
+        "さびゃく"
+       ],
+       "answer": 1,
+       "explanation": "Một năm có 365 ngày. 三百（さんびゃく）: 300. Sau 三, 百 biến âm thành びゃく."
+      },
+      {
+       "question": "いま　さいふに　【千】えんさつが　ありません。",
+       "options": [
+        "せい",
+        "せん",
+        "ぜん",
+        "ぜい"
+       ],
+       "answer": 1,
+       "explanation": "Bây giờ trong ví tôi không có tờ 1.000 yên. 千（せん）: 1.000."
+      },
+      {
+       "question": "ここから　しぶやまで　【四百】円です。",
+       "options": [
+        "よんひゃく",
+        "よっひゃく",
+        "ようひゃく",
+        "よんびゃく"
+       ],
+       "answer": 0,
+       "explanation": "Từ đây đến Shibuya hết 400 yên. 四百（よんひゃく）: 400. 四 đọc よん, 百 không biến âm."
+      },
+      {
+       "question": "わたしの　コンピュータは　八【万】円です。",
+       "options": [
+        "ま",
+        "まい",
+        "まう",
+        "まん"
+       ],
+       "answer": 3,
+       "explanation": "Máy tính của tôi giá 80.000 yên. 万（まん）: mười nghìn. 八万 đọc はちまん, tức 80.000."
+      },
+      {
+       "question": "その ノートは 200【円】です。",
+       "options": [
+        "えん",
+        "えい",
+        "ぜん",
+        "ぜい"
+       ],
+       "answer": 0,
+       "explanation": "Quyển vở đó giá 200 yên. 円（えん）: yên, đơn vị tiền Nhật."
+      },
+      {
+       "question": "このくつは　いくらですか。このくつは　【六千】えんです。",
+       "options": [
+        "ろくせん",
+        "ろくぜん",
+        "ろっせん",
+        "ろっぜん"
+       ],
+       "answer": 0,
+       "explanation": "Đôi giày này bao nhiêu tiền? Đôi giày này 6.000 yên. 六千（ろくせん）: 6.000. 六 không biến âm, 千 đọc せん."
+      },
+      {
+       "question": "ベトナムの　人口は　99【百万】人ぐらいです。",
+       "options": [
+        "びゃくまん",
+        "ぴゃくまん",
+        "ひゃくまん",
+        "びくまん"
+       ],
+       "answer": 2,
+       "explanation": "Dân số Việt Nam khoảng 99 triệu người. 百万（ひゃくまん）: 1 triệu. 百 đứng đầu từ nên đọc ひゃく, không biến âm."
+      },
+      {
+       "question": "あの　てちょうは　【七百】円でか。",
+       "options": [
+        "ななひゃく",
+        "ろっびゃく",
+        "ごひゃく",
+        "よんひゃく"
+       ],
+       "answer": 0,
+       "explanation": "Cuốn sổ tay kia giá 700 yên phải không? 七百（ななひゃく）: 700. 七 đọc なな, 百 không biến âm."
+      },
+      {
+       "question": "この　おべんとうは　【ろっぴゃく】えんでした。",
+       "options": [
+        "八白",
+        "八百",
+        "六百",
+        "六白"
+       ],
+       "answer": 2,
+       "explanation": "Hộp cơm này giá 600 yên. 六百（ろっぴゃく）: 600. Viết bằng 六 và 百."
+      },
+      {
+       "question": "がくせいが　【にひゃく】にん　います。",
+       "options": [
+        "二百",
+        "三百",
+        "四百",
+        "五百"
+       ],
+       "answer": 0,
+       "explanation": "Có 200 học sinh. 二百（にひゃく）: 200."
+      },
+      {
+       "question": "パーティーの　かいひは　【きゅうせん】えんです。",
+       "options": [
+        "九百",
+        "九千",
+        "九万",
+        "九円"
+       ],
+       "answer": 1,
+       "explanation": "Hội phí bữa tiệc là 9.000 yên. 九千（きゅうせん）: 9.000."
+      },
+      {
+       "question": "そのかさは　300【えん】です。",
+       "options": [
+        "間",
+        "門",
+        "千",
+        "円"
+       ],
+       "answer": 3,
+       "explanation": "Cái ô đó giá 300 yên. 円（えん）: yên, đơn vị tiền Nhật."
+      },
+      {
+       "question": "これは　【はっぴゃく】えんです。",
+       "options": [
+        "六百",
+        "八百",
+        "九百",
+        "七百"
+       ],
+       "answer": 1,
+       "explanation": "Cái này giá 800 yên. 八百（はっぴゃく）: 800."
+      },
+      {
+       "question": "あした　【なんじ】に　べんきょうしますか。",
+       "options": [
+        "何じ",
+        "同じ",
+        "荷じ",
+        "向じ"
+       ],
+       "answer": 0,
+       "explanation": "Ngày mai bạn học lúc mấy giờ? 何時（なんじ）: mấy giờ. 何 đọc なん."
+      },
+      {
+       "question": "【じゅうまん】えんの　パソコンを　かいました。",
+       "options": [
+        "一万",
+        "三万",
+        "五万",
+        "十万"
+       ],
+       "answer": 3,
+       "explanation": "Tôi đã mua chiếc máy tính 100.000 yên. 十万（じゅうまん）: 100.000, tức mười lần 万."
+      },
+      {
+       "question": "このふくは　【さんぜん】えんです。",
+       "options": [
+        "一千",
+        "二千",
+        "三千",
+        "四千"
+       ],
+       "answer": 2,
+       "explanation": "Bộ quần áo này giá 3.000 yên. 三千（さんぜん）: 3.000. Sau 三, 千 biến âm thành ぜん."
+      },
+      {
+       "question": "そのノートは　【ひゃくえん】です。",
+       "options": [
+        "一百円",
+        "百円",
+        "千円",
+        "万円"
+       ],
+       "answer": 1,
+       "explanation": "Quyển vở đó giá 100 yên. 百円（ひゃくえん）: 100 yên. 100 chỉ nói ひゃく, không thêm 一."
+      },
+      {
+       "question": "かばんの　なかに　【ごまん】えん　が　あります。",
+       "options": [
+        "五万",
+        "五方",
+        "五千",
+        "五百"
+       ],
+       "answer": 0,
+       "explanation": "Trong cặp có 50.000 yên. 五万（ごまん）: 50.000."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 3,
+   "kind": "listening",
+   "title": "Bài tập N5 choukai Bài 3",
+   "groups": [
+    {
+     "instruction": "問題2 　どこですか。",
+     "questions": [
+      {
+       "question": "{小林先生|こばやしせんせい}　（　　）",
+       "options": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+       ],
+       "answer": 2,
+       "listen": "すみません。{小林|こばやし}{先生|せんせい}はどこですか。\n{事務所|じむしょ}ですよ。\nあのう、{事務所|じむしょ}はどこですか。\n２{階|かい}です。",
+       "explanation": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 3,
+   "kind": "homework",
+   "title": "Bài tập bài 3",
+   "groups": [
+    {
+     "instruction": "Bài 1: Nghe và chọn đáp án đúng",
+     "questions": [
+      {
+       "question": "",
+       "options": [
+        "おくにはどちですか",
+        "おつりはどちらですか",
+        "おくにはどちらですか",
+        "おつりはどこですか"
+       ],
+       "answer": 2,
+       "listen": "お国はどちらですか。",
+       "explanation": "Bạn đến từ nước nào ạ? Audio đọc rõ おくには どちらですか. お国（おくに）: đất nước của người đối diện (cách nói lịch sự), どちら: nơi nào."
+      },
+      {
+       "question": "",
+       "options": [
+        "うちはどちらですか",
+        "おうちはどちらですか",
+        "うちはどなたですか",
+        "ともだちはどなたですか"
+       ],
+       "answer": 0,
+       "listen": "うちはどちらですか。",
+       "explanation": "Nhà bạn ở đâu ạ? Audio đọc うちは どちらですか. うち: nhà, どちら: ở đâu (lịch sự)."
+      },
+      {
+       "question": "",
+       "options": [
+        "あなたのどけいはどこのどけいですか",
+        "あなたのとけんはどこのとけんですか",
+        "あなたのとけいはどちらのとけいですか",
+        "あなたのとけいはどこのとけいですか"
+       ],
+       "answer": 3,
+       "listen": "あなたの時計はどこの時計ですか。",
+       "explanation": "Đồng hồ của bạn là đồng hồ của nước nào? Audio đọc あなたの とけいは どこの とけいですか. 時計（とけい）: đồng hồ, どこの N: N của nơi nào, nước nào."
+      },
+      {
+       "question": "",
+       "options": [
+        "あなたのテープレコーダーはにほんのですか",
+        "あなたのテープレコダーはにほんのですか",
+        "あなたのテーブルレコーダーはにほんのですか",
+        "あなたのテープルレコーダーはにほんですか"
+       ],
+       "answer": 0,
+       "listen": "あなたのテープレコーダーは日本のですか。",
+       "explanation": "Máy ghi âm của bạn là của Nhật à? Audio đọc テープレコーダー (máy ghi âm băng) và にほんのですか. にほんの là “của Nhật”, bỏ danh từ テープレコーダー ở sau vì đã nói ở trước."
+      },
+      {
+       "question": "",
+       "options": [
+        "あなたのとけいはいくつですか",
+        "あなたのとけいはどちらですか",
+        "あなたのどけいはいくらですか",
+        "あなたのとけいはいくらですか"
+       ],
+       "answer": 3,
+       "listen": "あなたの時計はいくらですか。",
+       "explanation": "Đồng hồ của bạn giá bao nhiêu? Audio đọc あなたの とけいは いくらですか. いくら: bao nhiêu tiền."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 2: Nghe và chọn đúng sai",
+     "questions": [
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 0,
+       "listen": "エレベーターはどこですか。\nあそこです。\n電話は？\n電話はそこです。\nどうも。\n電話はあそこです。",
+       "explanation": "Trong hội thoại: 「電話はそこです」 (điện thoại ở chỗ đó). 「あそこです」 là câu trả lời cho エレベーター, không phải cho 電話."
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 1,
+       "listen": "すみません、佐藤さんはどちらですか。\n佐藤さんは会議室です。\nミラーさんも会議室ですか。\nはい、そうです。\nどうも。\nミラーさんは会議室です。",
+       "explanation": "Trong hội thoại: 「ミラーさんも会議室ですか」 → 「はい、そうです」. Anh Miller cũng ở phòng họp, khớp với câu nhận định."
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 1,
+       "listen": "会社はどちらですか。\nパワー電機です。\n何の会社ですか。\nコンピューターの会社です。\nそうですか。\nパワー電機はコンピューターの会社です。",
+       "explanation": "Trong hội thoại: 「パワー電機です」, 「コンピューターの会社です」. Hai ý này khớp với câu nhận định."
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 0,
+       "listen": "すみません、時計売り場はどこですか。\n8階です。\nどうも。\n時計売り場は1階です。",
+       "explanation": "Trong hội thoại: 「8階です」. Quầy đồng hồ ở tầng 8, không phải tầng 1."
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 0,
+       "listen": "すみません、この時計はいくらですか。\n23,600円です。\nじゃあ、これをください。\nこの時計は23,800円です。",
+       "explanation": "Trong hội thoại: 「23,600円です」. Giá là 23.600 yên, không phải 23.800 yên."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 4: Chọn từ đúng trong ngoặc\n例：（　わたし、わたしは、わたしの　）ミラーです。",
+     "questions": [
+      {
+       "question": "（　これ、この、ここ　）は　ドイツの　{車|くるま}です。",
+       "options": [
+        "これ",
+        "この",
+        "ここ"
+       ],
+       "answer": 0,
+       "explanation": "Đây là ô tô của Đức. Sau chỗ trống là は nên cần một đại từ đứng một mình làm chủ đề, chỉ đồ vật: これは ドイツの 車です。"
+      },
+      {
+       "question": "（　それ、その、そこ　）かばんは　（　わたし、わたしは、わたしの　）です\n( Cách viết đáp án: đáp án 1.đáp án 2)",
+       "options": [
+        "その.わたしの",
+        "これ、わたしは",
+        "そこ、わたしの"
+       ],
+       "answer": 0,
+       "explanation": "Cái cặp đó là của tôi. Ngoặc 1 đứng ngay trước danh từ かばん nên dùng その (… đó). Ngoặc 2: わたしの là “của tôi”, ở đây bỏ danh từ かばん vì đã nói ở trước (わたしの かばん → わたしの)."
+      },
+      {
+       "question": "{事務所|じむしょ}　は　（　あれ、あの、あそこ　）です。",
+       "options": [
+        "あれ",
+        "あの",
+        "あそこ"
+       ],
+       "answer": 2,
+       "explanation": "Văn phòng ở đằng kia. Mẫu câu N は địa điểm です cho biết vật hoặc nơi nào đó ở đâu. 事務所 là nơi chốn nên dùng từ chỉ nơi chốn あそこ."
+      },
+      {
+       "question": "すみません。{電話|でんわ}は　（　だれ、{何|なん}、どこ　）ですか。",
+       "options": [
+        "だれ",
+        "何(なん)",
+        "どこ"
+       ],
+       "answer": 2,
+       "explanation": "Xin lỗi, điện thoại ở đâu ạ? すみません là lời bắt chuyện để hỏi đường hay hỏi chỗ. Muốn hỏi vị trí của 電話 thì dùng mẫu N は どこですか。"
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 5: Điển từ thích hợp vào chỗ trống\n例：それは　（　何　）ですか。\n……...辞書です。\nĐáp án là : なん",
+     "questions": [
+      {
+       "question": "すみません、お{手洗|てあら}いは　（　　　）ですか。\n…….あちらです。",
+       "options": [
+        "どちら",
+        "どれ",
+        "なん",
+        "どう"
+       ],
+       "answer": 0,
+       "explanation": "Xin lỗi, nhà vệ sinh ở đâu ạ? … Ở đằng kia ạ. Câu trả lời あちらです chỉ hướng, chỗ. どちら là cách hỏi lịch sự của どこ, đi cặp với あちら."
+      },
+      {
+       "question": "ミラーさんは　（　　　　）ですか。\n……….{会議室|かいぎしつ}です。",
+       "options": [
+        "いつ",
+        "だれ",
+        "どこ",
+        "どれ"
+       ],
+       "answer": 2,
+       "explanation": "Anh Miller ở đâu? … Ở phòng họp. Câu trả lời là địa điểm: 会議室（かいぎしつ）です. Mẫu người は địa điểm です nên câu hỏi dùng どこ."
+      },
+      {
+       "question": "カメラ{売|う}り{場|ば}は　（　　　　）ですか。\n………..５{階|かい}です。",
+       "options": [
+        "どのぐらい",
+        "いくつ",
+        "なんこ",
+        "なんかい"
+       ],
+       "answer": 3,
+       "explanation": "Quầy máy ảnh ở tầng mấy? … Ở tầng 5. Câu trả lời là ５階（かい）, nên câu hỏi dùng 何階. Từ này đọc なんかい, cũng có thể đọc なんがい."
+      },
+      {
+       "question": "お{国|くに}は　（　　　　）ですか。\n………...アメリカです。",
+       "options": [
+        "どちら",
+        "なに",
+        "どう",
+        "なんで"
+       ],
+       "answer": 0,
+       "explanation": "Bạn đến từ nước nào ạ? … Tôi đến từ Mỹ. お国は どちらですか là câu cố định, lịch sự, để hỏi quê hương, đất nước của người đối diện."
+      },
+      {
+       "question": "{会社|かいしゃ}は　（　　　　　　）ですか。\n………...MTです。",
+       "options": [
+        "どれ",
+        "どの",
+        "どちら",
+        "なん"
+       ],
+       "answer": 2,
+       "explanation": "Công ty của bạn là công ty nào ạ? … Là MT. 会社は どちらですか là câu lịch sự để hỏi người đối diện làm ở công ty nào. Câu trả lời là tên công ty: MTです."
+      },
+      {
+       "question": "MTは　（　　　　　）の{会社|かいしゃ}ですか。\n………...たばこの{会社|かいしゃ}です。",
+       "options": [
+        "なに",
+        "なん",
+        "どこ",
+        "どちら"
+       ],
+       "answer": 1,
+       "explanation": "MT là công ty gì? … Là công ty thuốc lá. Câu trả lời cho biết lĩnh vực: たばこの 会社. Muốn hỏi nội dung, loại của danh từ thì dùng 何の N, đọc là なんの."
+      },
+      {
+       "question": "これは　（　　　　　　）の　ワインですか。\n………...イタリアの　ワインです。",
+       "options": [
+        "なん",
+        "どこ",
+        "だれ",
+        "どなた"
+       ],
+       "answer": 1,
+       "explanation": "Đây là rượu vang của nước nào? … Là rượu vang Ý. Câu trả lời イタリアの ワイン cho biết xuất xứ. Hỏi nơi sản xuất của đồ vật thì dùng どこの N."
+      },
+      {
+       "question": "この　ワインは　（　　　　　　）ですか。\n………..2,800円です。",
+       "options": [
+        "いくら",
+        "いくつ",
+        "どのぐらい",
+        "どこ"
+       ],
+       "answer": 0,
+       "explanation": "Chai rượu vang này bao nhiêu tiền? … 2.800 yên. Câu trả lời là giá tiền: 2,800円です, nên câu hỏi dùng いくら."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 4,
+   "kind": "vocabulary",
+   "title": "Bài tập N5 TỪ VỰNG - BÀI 4",
+   "groups": [
+    {
+     "instruction": "",
+     "questions": [
+      {
+       "question": "Thức dậy",
+       "options": [
+        "はたらきます",
+        "おきます",
+        "ねます",
+        "おわります"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "おきます（起きます）: thức dậy."
+      },
+      {
+       "question": "Làm việc",
+       "options": [
+        "はたらきます",
+        "やすみます",
+        "ねます",
+        "べんきょうします"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "はたらきます（働きます）: làm việc, lao động."
+      },
+      {
+       "question": "Ngân hàng",
+       "options": [
+        "デパート",
+        "ぎんこう",
+        "としょかん",
+        "えき"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "ぎんこう（銀行）: ngân hàng."
+      },
+      {
+       "question": "Bưu điện",
+       "options": [
+        "ぎんこう",
+        "びじゅつかん",
+        "ゆうびんきょく",
+        "びょういん"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "ゆうびんきょく（郵便局）: bưu điện."
+      },
+      {
+       "question": "Bào tàng mỹ thuật",
+       "options": [
+        "ぎんこう",
+        "びじゅつかん",
+        "ゆうびんきょく",
+        "びょういん"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "びじゅつかん（美術館）: bảo tàng mỹ thuật."
+      },
+      {
+       "question": "Bách hoá",
+       "options": [
+        "デパトー",
+        "デパート",
+        "デーパー",
+        "トデパト"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "デパート: cửa hàng bách hoá (rút gọn từ department store). Trường âm nằm sau パ."
+      },
+      {
+       "question": "Mấy giờ",
+       "options": [
+        "なんさい",
+        "なんじ",
+        "なんようび",
+        "なんふん"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "なんじ（何時）: mấy giờ. じ là giờ."
+      },
+      {
+       "question": "Buổi sáng",
+       "options": [
+        "ひる",
+        "ばん",
+        "けさ",
+        "あさ"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "あさ（朝）: buổi sáng."
+      },
+      {
+       "question": "Tối nay",
+       "options": [
+        "けさ",
+        "あさ",
+        "ばん",
+        "こんばん"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "こんばん（今晩）: tối nay. こん là nay, ばん là tối."
+      },
+      {
+       "question": "おわります",
+       "options": [
+        "Làm việc",
+        "Ngủ",
+        "Học",
+        "Kết thúc"
+       ],
+       "answer": 3,
+       "explanation": "おわります（終わります）: kết thúc, xong."
+      },
+      {
+       "question": "きょう",
+       "options": [
+        "Hôm nay",
+        "Ngày hôm kia",
+        "Ngày mai",
+        "Hôm qua"
+       ],
+       "answer": 0,
+       "explanation": "きょう（今日）: hôm nay."
+      },
+      {
+       "question": "ひるやすみ",
+       "options": [
+        "Nghỉ ngơi",
+        "Ngủ",
+        "Nghỉ trưa",
+        "Nghỉ tối"
+       ],
+       "answer": 2,
+       "explanation": "ひるやすみ（昼休み）: nghỉ trưa. ひる là buổi trưa, やすみ là nghỉ."
+      },
+      {
+       "question": "まいにち",
+       "options": [
+        "Mỗi tối",
+        "Mỗi sáng",
+        "Mỗi tuần",
+        "Mỗi ngày"
+       ],
+       "answer": 3,
+       "explanation": "まいにち（毎日）: mỗi ngày. まい là mỗi, にち là ngày."
+      },
+      {
+       "question": "ゆうべ",
+       "options": [
+        "Tối nay",
+        "Tối hôm qua",
+        "Mỗi tối",
+        "Ngày mai"
+       ],
+       "answer": 1,
+       "explanation": "ゆうべ: tối hôm qua, đêm qua."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 4,
+   "kind": "kanji",
+   "title": "Bài tập N5 Kanji Cải Thiện: Bài 4",
+   "groups": [
+    {
+     "instruction": "問題１：",
+     "questions": [
+      {
+       "question": "さんとさんの 誕生【日】は こんしゅうの きんようびですね。",
+       "options": [
+        "にち",
+        "ひ",
+        "び",
+        "ぴ"
+       ],
+       "answer": 2,
+       "explanation": "Sinh nhật của bạn Santo là thứ Sáu tuần này nhỉ. 誕生日（たんじょうび）– ĐẢN SINH NHẬT: sinh nhật. 日 đứng cuối từ này đọc đục thành び."
+      },
+      {
+       "question": "こんやの 【月】は とても きれいです。",
+       "options": [
+        "がつ",
+        "げつ",
+        "つき",
+        "つぎ"
+       ],
+       "answer": 2,
+       "explanation": "Trăng đêm nay rất đẹp. 月（つき）– NGUYỆT: mặt trăng. Đứng một mình với nghĩa mặt trăng thì đọc つき."
+      },
+      {
+       "question": "わたしは 毎日 【水】を 2リット のみます。",
+       "options": [
+        "すい",
+        "すう",
+        "みす",
+        "みず"
+       ],
+       "answer": 3,
+       "explanation": "Mỗi ngày tôi uống 2 lít nước. 水（みず）– THỦY: nước. Đứng một mình thì đọc みず, chữ cuối là ず có dấu."
+      },
+      {
+       "question": "としょかんの やすみは 【火ようび】です。",
+       "options": [
+        "げつようび",
+        "かようび",
+        "すいようび",
+        "もくようび"
+       ],
+       "answer": 1,
+       "explanation": "Ngày nghỉ của thư viện là thứ Ba. 火曜日（かようび）: thứ Ba. Trong tên thứ, 火 đọc か."
+      },
+      {
+       "question": "たばこに　【火】を　つけます。",
+       "options": [
+        "か",
+        "ひ",
+        "び",
+        "ぴ"
+       ],
+       "answer": 1,
+       "explanation": "Tôi châm lửa vào điếu thuốc. 火（ひ）– HỎA: lửa. Đứng một mình thì đọc ひ. 火をつけます: châm lửa."
+      },
+      {
+       "question": "【お正月】は 1月1日です。",
+       "options": [
+        "おしょうかつ",
+        "おしょうけつ",
+        "おしょうがつ",
+        "おしょうげつ"
+       ],
+       "answer": 2,
+       "explanation": "Năm mới là ngày 1 tháng 1. お正月（おしょうがつ）– CHÍNH NGUYỆT: Tết, năm mới. 正 đọc しょう, 月 đọc がつ."
+      },
+      {
+       "question": "このえいがは　こんしゅうの　【水ようび】に　おわります。",
+       "options": [
+        "むいようび",
+        "すうようび",
+        "すようび",
+        "すいようび"
+       ],
+       "answer": 3,
+       "explanation": "Bộ phim này sẽ kết thúc vào thứ Tư tuần này. 水曜日（すいようび）: thứ Tư. Trong tên thứ, 水 đọc すい."
+      },
+      {
+       "question": "こんばん ともだちと 【花火】を みます。",
+       "options": [
+        "はなび",
+        "はなひ",
+        "はなぴ",
+        "はなか"
+       ],
+       "answer": 0,
+       "explanation": "Tối nay tôi đi xem pháo hoa với bạn. 花火（はなび）– HOA HỎA: pháo hoa. 花 đọc はな, 火 ひ đứng sau biến âm thành び."
+      },
+      {
+       "question": "【毎日】 日本語を べんきょうします。",
+       "options": [
+        "まいにち",
+        "まいひ",
+        "まいび",
+        "まいぴ"
+       ],
+       "answer": 0,
+       "explanation": "Mỗi ngày tôi học tiếng Nhật. 毎日（まいにち）– MỖI NHẬT: mỗi ngày. 日 ở đây đọc にち."
+      },
+      {
+       "question": "かいぎは 何曜日ですか。【木】よう日です。",
+       "options": [
+        "にち",
+        "もく",
+        "か",
+        "すい"
+       ],
+       "answer": 1,
+       "explanation": "Cuộc họp vào thứ mấy? Vào thứ Năm. 木曜日（もくようび）: thứ Năm. Trong tên thứ, 木 đọc もく."
+      },
+      {
+       "question": "【げつ】ようびに　がっこうへ　いきます。",
+       "options": [
+        "日",
+        "月",
+        "火",
+        "水"
+       ],
+       "answer": 1,
+       "explanation": "Thứ Hai tôi đến trường. 月曜日（げつようび）: thứ Hai. 月 đọc げつ."
+      },
+      {
+       "question": "こうえんに　さくらの【き】が　たくさん　あります。",
+       "options": [
+        "休",
+        "体",
+        "本",
+        "木"
+       ],
+       "answer": 3,
+       "explanation": "Trong công viên có rất nhiều cây anh đào. 木（き）– MỘC: cây. さくらの木: cây anh đào."
+      },
+      {
+       "question": "ははのひは　なん【にち】ですか。",
+       "options": [
+        "日",
+        "口",
+        "目",
+        "火"
+       ],
+       "answer": 0,
+       "explanation": "Ngày của Mẹ là ngày mấy? 何日（なんにち）: ngày mấy. 日 – NHẬT: ngày, đọc にち."
+      },
+      {
+       "question": "だんろの　【ひ】は　あたたかいです。",
+       "options": [
+        "日",
+        "口",
+        "目",
+        "火"
+       ],
+       "answer": 3,
+       "explanation": "Lửa trong lò sưởi rất ấm. だんろ là lò sưởi, nên ひ ở đây là lửa: 火（ひ）– HỎA."
+      },
+      {
+       "question": "９【がつ】に　くにへ　かえります。",
+       "options": [
+        "日",
+        "月",
+        "火",
+        "水"
+       ],
+       "answer": 1,
+       "explanation": "Tháng 9 tôi sẽ về nước. Số + 月 đọc がつ để chỉ tên tháng: 九月（くがつ）: tháng 9."
+      },
+      {
+       "question": "【にっき】を　かきます。",
+       "options": [
+        "口き",
+        "目き",
+        "日き",
+        "火き"
+       ],
+       "answer": 2,
+       "explanation": "Tôi viết nhật ký. 日記（にっき）– NHẬT KÝ: nhật ký. 日 đọc にっ trong từ này."
+      },
+      {
+       "question": "【にち】ようびは　やすみのひです。",
+       "options": [
+        "月",
+        "火",
+        "日",
+        "木"
+       ],
+       "answer": 2,
+       "explanation": "Chủ nhật là ngày nghỉ. 日曜日（にちようび）: Chủ nhật. 日 đọc にち."
+      },
+      {
+       "question": "【まいつき】　テストが　あります。",
+       "options": [
+        "毎日",
+        "毎月",
+        "毎年",
+        "毎週"
+       ],
+       "answer": 1,
+       "explanation": "Mỗi tháng đều có bài kiểm tra. 毎月（まいつき）– MỖI NGUYỆT: mỗi tháng. 月 đọc つき."
+      },
+      {
+       "question": "【すいどう】のせんをとじます。",
+       "options": [
+        "水道",
+        "火道",
+        "川道",
+        "氷道"
+       ],
+       "answer": 0,
+       "explanation": "Tôi khóa vòi nước máy. 水道（すいどう）– THỦY ĐẠO: nước máy, đường ống nước. 水 đọc すい, 道 đọc どう."
+      },
+      {
+       "question": "【きむら】さんは バスで かいしゃへ いきます。",
+       "options": [
+        "休むら",
+        "体むら",
+        "本むら",
+        "木むら"
+       ],
+       "answer": 3,
+       "explanation": "Anh Kimura đi làm bằng xe buýt. 木村（きむら）là họ người Nhật. 木 đọc き, 村 đọc むら."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 4,
+   "kind": "homework",
+   "title": "Bài tập bài 4",
+   "groups": [
+    {
+     "instruction": "Bài 1: Nghe và chọn đáp án đúng",
+     "questions": [
+      {
+       "question": "",
+       "options": [
+        "いまなんにちですか",
+        "いまはなんじですか",
+        "いまはなんにちですか",
+        "いまなんじですか"
+       ],
+       "answer": 3,
+       "listen": "今何時ですか。",
+       "explanation": "Bây giờ là mấy giờ? Audio đọc いま なんじですか. 何時（なんじ）: mấy giờ."
+      },
+      {
+       "question": "",
+       "options": [
+        "あなたのくにのぎんこうはなんじからなんじまでですか",
+        "あなたのくにのきんこうはなんじからなんじまでですか",
+        "あなたのくにのぎんこうはなんじからなんじですか",
+        "あなたのくにのぎんごうはなんじからなんじですか"
+       ],
+       "answer": 0,
+       "listen": "あなたの国の銀行は何時から何時までですか。",
+       "explanation": "Ngân hàng ở nước bạn mở cửa từ mấy giờ đến mấy giờ? Audio đọc ぎんこう (ngân hàng) và なんじから なんじまでですか (từ mấy giờ đến mấy giờ)."
+      },
+      {
+       "question": "",
+       "options": [
+        "まいにちなんじにおきますか",
+        "まいにちなんじにいきますか",
+        "まいにちさんじにおきますか",
+        "まいにちなんふんにきますか"
+       ],
+       "answer": 0,
+       "listen": "毎日何時に起きますか。",
+       "explanation": "Hằng ngày bạn thức dậy lúc mấy giờ? Audio đọc まいにち なんじに おきますか. 起きます（おきます）: thức dậy."
+      },
+      {
+       "question": "",
+       "options": [
+        "きょうべんきょうしますか",
+        "きのうべんきょうしたか",
+        "きょうべんきょうしたいですか",
+        "きのうべんきょうしましたか"
+       ],
+       "answer": 3,
+       "listen": "昨日、勉強しましたか。",
+       "explanation": "Hôm qua bạn có học không? Audio đọc きのう (hôm qua) và べんきょうしましたか (đã học chưa, có học không), thể quá khứ."
+      },
+      {
+       "question": "",
+       "options": [
+        "あなたのうちのばんごはなんばんですか",
+        "あなたのうちのでんわばんごうはなんばんですか",
+        "あなたのでんわばんごはなんばんですか",
+        "あなたのうちのでんわばんごうはなんですか"
+       ],
+       "answer": 1,
+       "listen": "あなたのうちの電話番号は何番ですか。",
+       "explanation": "Số điện thoại nhà bạn là số mấy? Audio đọc あなたの うちの でんわばんごうは なんばんですか. 電話番号（でんわばんごう）: số điện thoại, 何番（なんばん）: số mấy."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 3: Nghe và chọn đáp án đúng sai. (Đúng đánh dấu O, sai đánh dấu X)",
+     "questions": [
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 0,
+       "listen": "ミラーさん、昨日何時まで働きましたか。\n10時まで働きました。\n今日も10時まで働きますか。\nいいえ、5時に終わります。\nミラーさんは今日10時まで働きます。",
+       "explanation": "Trong hội thoại: 「いいえ、5時に終わります」. Hôm nay anh kết thúc lúc 5 giờ, còn 10 giờ là giờ của hôm qua."
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 1,
+       "listen": "みどり図書館ですか。\nはい、そうです。\nすみません、休みは何曜日ですか。\n月曜日です。\nどうも。\n月曜日、図書館は休みです。",
+       "explanation": "Trong hội thoại: 「休みは何曜日ですか」 → 「月曜日です」. Khớp với câu nhận định."
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 0,
+       "listen": "カリナさん、大学は何時からですか。\n9時からです。\n何時に終わりますか。\n4時に終わります。\nカリナさんは9時から5時まで勉強します。",
+       "explanation": "Trong hội thoại: 「9時からです」 và 「4時に終わります」. Giờ kết thúc là 4 giờ, không phải 5 giờ."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 4: Nghe và chọn đáp án đúng:\n例：（　６：３０　　　　　【９：３０】　）",
+     "questions": [
+      {
+       "question": "",
+       "options": [
+        "８：３０",
+        "７：３０"
+       ],
+       "answer": 1,
+       "listen": "今朝7時半に起きました。",
+       "explanation": "Sáng nay tôi đã thức dậy lúc 7 giờ rưỡi. Audio nói 7時半（しちじはん）, 半 là rưỡi, tức 7:30."
+      },
+      {
+       "question": "",
+       "options": [
+        "午前　８：２０",
+        "午後　８：２０"
+       ],
+       "answer": 0,
+       "listen": "会社は朝8時20分からです。",
+       "explanation": "Công ty bắt đầu từ 8 giờ 20 sáng. Audio nói 朝 (buổi sáng), nên là 午前 (sáng)."
+      },
+      {
+       "question": "",
+       "options": [
+        "９：３０〜６：３０",
+        "9：0０〜6:00"
+       ],
+       "answer": 1,
+       "listen": "毎日9時から6時まで働きます。",
+       "explanation": "Hằng ngày tôi làm việc từ 9 giờ đến 6 giờ. Audio nói 9時から 6時まで, cả hai đều là giờ chẵn, không có 半."
+      },
+      {
+       "question": "",
+       "options": [
+        "１２：１５〜１：１５",
+        "１２：５０〜１：５０"
+       ],
+       "answer": 0,
+       "listen": "昼休みは12時15分から1時15分までです。",
+       "explanation": "Giờ nghỉ trưa từ 12 giờ 15 đến 1 giờ 15. Audio nói 15分（じゅうごふん）ở cả hai mốc."
+      },
+      {
+       "question": "",
+       "options": [
+        "３４９ー７８９５",
+        "３４９ー７８６５"
+       ],
+       "answer": 1,
+       "listen": "田中さんのうちの電話番号は349-7865です。",
+       "explanation": "Số điện thoại nhà anh/chị Tanaka là 349-7865. Audio đọc 349-7865, chữ số thứ sáu là 6（ろく）."
+      },
+      {
+       "question": "",
+       "options": [
+        "０７５ー８３１ー６６９７",
+        "０７５ー１３８ー６６９７"
+       ],
+       "answer": 0,
+       "listen": "美術館の電話番号は075-831-6697です。",
+       "explanation": "Số điện thoại của bảo tàng mỹ thuật là 075-831-6697. Audio đọc nhóm số giữa là 831."
+      },
+      {
+       "question": "",
+       "options": [
+        "3,850",
+        "3,650"
+       ],
+       "answer": 1,
+       "listen": "この本は3650円です。",
+       "explanation": "Quyển sách này giá 3.650 yên. Audio đọc さんぜん ろっぴゃく ごじゅう えん, tức 3.650 yên."
+      },
+      {
+       "question": "",
+       "options": [
+        "208,000",
+        "128,000"
+       ],
+       "answer": 0,
+       "listen": "あのコンピューターは20万8000円です。",
+       "explanation": "Chiếc máy tính kia giá 208.000 yên. Audio đọc にじゅうまん はっせん えん: 20万 + 8000 = 208.000."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 5,
+   "kind": "vocabulary",
+   "title": "Bài tập N5 TỪ VỰNG - BÀI 5",
+   "groups": [
+    {
+     "instruction": "",
+     "questions": [
+      {
+       "question": "Trường học",
+       "options": [
+        "じてんしゃ",
+        "がっこう",
+        "ひとりで",
+        "ふね"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "がっこう（学校）: trường học. Đây là từ chỉ trường học nói chung."
+      },
+      {
+       "question": "Trở về",
+       "options": [
+        "いきます",
+        "きます",
+        "かえります",
+        "しんかんせん"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "かえります（帰ります）: trở về, về (nhà, nước, nơi mình thuộc về)."
+      },
+      {
+       "question": "Bạn bè",
+       "options": [
+        "かのじょ",
+        "ひと",
+        "かれ",
+        "ともだち"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "ともだち（友達）: bạn, bạn bè."
+      },
+      {
+       "question": "Tháng sau",
+       "options": [
+        "こんしゅう",
+        "せんしゅう",
+        "らいげつ",
+        "きょねん"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "らいげつ（来月）: tháng sau. らい là tới, sau; げつ là tháng."
+      },
+      {
+       "question": "Máy bay",
+       "options": [
+        "ひこうき",
+        "バス",
+        "でんしゃ",
+        "ちかてつ"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "ひこうき（飛行機）: máy bay."
+      },
+      {
+       "question": "Ngày mùng 4",
+       "options": [
+        "ようか",
+        "ここのか",
+        "ふつか",
+        "よっか"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "よっか（四日）: ngày mùng 4. Lưu ý có âm ngắt っ, không kéo dài âm よ."
+      },
+      {
+       "question": "Nhà ga",
+       "options": [
+        "スーパー",
+        "タクシー",
+        "えき",
+        "だいがく"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "えき（駅）: nhà ga."
+      },
+      {
+       "question": "Đến",
+       "options": [
+        "いきます",
+        "かえります",
+        "きます",
+        "あるいて"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "きます（来ます）: đến, tới (di chuyển về phía người nói)."
+      },
+      {
+       "question": "じゅうよっか",
+       "options": [
+        "Ngày mùng bốn",
+        "Ngày mười bốn",
+        "Ngày mùng tám",
+        "Ngày mười tám"
+       ],
+       "answer": 1,
+       "explanation": "じゅうよっか（十四日）: ngày 14. じゅう là mười, よっか là ngày 4. Ngày 14 đọc theo よっか, không đọc じゅうよんにち."
+      },
+      {
+       "question": "らいしゅう",
+       "options": [
+        "Tuần sau",
+        "Tuần này",
+        "Tuần trước",
+        "Tháng sau"
+       ],
+       "answer": 0,
+       "explanation": "らいしゅう（来週）: tuần sau. らい là tới, sau; しゅう là tuần."
+      },
+      {
+       "question": "かのじょ",
+       "options": [
+        "Anh ấy",
+        "Người",
+        "Cô ấy",
+        "Mọi người"
+       ],
+       "answer": 2,
+       "explanation": "かのじょ（彼女）: cô ấy; ngoài ra còn có nghĩa bạn gái."
+      },
+      {
+       "question": "こんげつ",
+       "options": [
+        "Năm sau",
+        "Tháng sau",
+        "Năm nay",
+        "Tháng này"
+       ],
+       "answer": 3,
+       "explanation": "こんげつ（今月）: tháng này. こん là nay, này; げつ là tháng."
+      },
+      {
+       "question": "ちかてつ",
+       "options": [
+        "Tàu tốc hành",
+        "Xe tắc xi",
+        "Tàu điện ngầm",
+        "Tàu thường"
+       ],
+       "answer": 2,
+       "explanation": "ちかてつ（地下鉄）: tàu điện ngầm. ちか（地下）là dưới lòng đất, てつ（鉄）là sắt, ở đây chỉ đường sắt."
+      },
+      {
+       "question": "むいか",
+       "options": [
+        "Ngày mùng 1",
+        "Ngày mùng 7",
+        "Ngày mùng 10",
+        "Ngày mùng 6"
+       ],
+       "answer": 3,
+       "explanation": "むいか（六日）: ngày mùng 6."
+      },
+      {
+       "question": "きょねん",
+       "options": [
+        "Năm nay",
+        "Mười năm",
+        "Năm ngoái",
+        "Năm sau"
+       ],
+       "answer": 2,
+       "explanation": "きょねん（去年）: năm ngoái, năm trước."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 5,
+   "kind": "kanji",
+   "title": "Bài tập N5 Kanji Cải Thiện: Bài 5",
+   "groups": [
+    {
+     "instruction": "問題１：",
+     "questions": [
+      {
+       "question": "【土】曜日は　やすみの　ひですね。",
+       "options": [
+        "と",
+        "とう",
+        "ど",
+        "どう"
+       ],
+       "answer": 2,
+       "explanation": "Thứ bảy là ngày nghỉ nhỉ. 土曜日（どようび）: thứ bảy. 土 ở đây đọc ど."
+      },
+      {
+       "question": "いつも　うちで　【夕】食を　たべます。",
+       "options": [
+        "ゆ",
+        "ゆう",
+        "よ",
+        "よう"
+       ],
+       "answer": 1,
+       "explanation": "Tôi luôn ăn tối ở nhà. 夕食（ゆうしょく）: bữa tối. 夕 đọc ゆう, có trường âm."
+      },
+      {
+       "question": "せんしゅうの 　【金】ようびに　東京へ 　きました。",
+       "options": [
+        "か",
+        "すい",
+        "もく",
+        "きん"
+       ],
+       "answer": 3,
+       "explanation": "Thứ sáu tuần trước tôi đã đến Tokyo. 金曜日（きんようび）: thứ sáu. 金 đọc きん."
+      },
+      {
+       "question": "【今晩】　かぞくと　レストランへ　いきます。",
+       "options": [
+        "こんばん",
+        "ごんばん",
+        "いまばん",
+        "じまばん"
+       ],
+       "answer": 0,
+       "explanation": "Tối nay tôi đi nhà hàng với gia đình. 今晩（こんばん）: tối nay. 今 đọc こん, 晩 đọc ばん."
+      },
+      {
+       "question": "【今年】は　国へ　かえります。",
+       "options": [
+        "こんとし",
+        "こんねん",
+        "ことし",
+        "こねん"
+       ],
+       "answer": 2,
+       "explanation": "Năm nay tôi sẽ về nước. 今年（ことし）: năm nay. Đây là cách đọc đặc biệt, phải nhớ cả từ."
+      },
+      {
+       "question": "今日の【夕方】　しんかんせんで　ふくおかへ　いきます。",
+       "options": [
+        "ゆかた",
+        "ゆうかた",
+        "ゆがた",
+        "ゆうがた"
+       ],
+       "answer": 3,
+       "explanation": "Chiều tối nay tôi đi Fukuoka bằng tàu Shinkansen. 夕方（ゆうがた）: chiều tối. 方 biến âm thành がた."
+      },
+      {
+       "question": "やまださんは　【お金】もちですね。",
+       "options": [
+        "おかね",
+        "おがね",
+        "おかれ",
+        "おがれ"
+       ],
+       "answer": 0,
+       "explanation": "Anh/chị Yamada giàu nhỉ. お金（おかね）: tiền. お金持ち（おかねもち）: người giàu."
+      },
+      {
+       "question": "ここに　【生年】月日を　かいてください。",
+       "options": [
+        "せいね",
+        "せいねん",
+        "せいれ",
+        "せいれん"
+       ],
+       "answer": 1,
+       "explanation": "Hãy viết ngày tháng năm sinh vào đây. 生年月日（せいねんがっぴ）: ngày tháng năm sinh. 生 đọc せい, 年 đọc ねん."
+      },
+      {
+       "question": "【今日】は何月何日ですか。",
+       "options": [
+        "きょう",
+        "きのう",
+        "いまひ",
+        "いまにち"
+       ],
+       "answer": 0,
+       "explanation": "Hôm nay là ngày mấy tháng mấy? 今日（きょう）: hôm nay. Đây là cách đọc đặc biệt."
+      },
+      {
+       "question": "【今】　うちへ　かえります。",
+       "options": [
+        "こん",
+        "ごん",
+        "いま",
+        "じま"
+       ],
+       "answer": 2,
+       "explanation": "Bây giờ tôi về nhà. 今（いま）: bây giờ. Khi đứng một mình đọc いま."
+      },
+      {
+       "question": "【まいとし】　たんじょうびに　はなを　あげます。",
+       "options": [
+        "まい年",
+        "まい月",
+        "まい日",
+        "まい週"
+       ],
+       "answer": 0,
+       "explanation": "Mỗi năm vào ngày sinh nhật tôi đều tặng hoa. 毎年（まいとし）: mỗi năm. 年 đọc とし."
+      },
+      {
+       "question": "【こんしゅう】の日ようびに　Ｄａ　Ｌａｔへ　いきます。",
+       "options": [
+        "去しゅう",
+        "今しゅう",
+        "金しゅう",
+        "来しゅう"
+       ],
+       "answer": 1,
+       "explanation": "Chủ nhật tuần này tôi đi Đà Lạt. 今週（こんしゅう）: tuần này. 今 đọc こん."
+      },
+      {
+       "question": "かれは　わたしより　三つ【年】上です。",
+       "options": [
+        "ね",
+        "ねん",
+        "とじ",
+        "とし"
+       ],
+       "answer": 3,
+       "explanation": "Anh ấy hơn tôi ba tuổi. 年上（としうえ）: hơn tuổi. 年 đọc とし."
+      },
+      {
+       "question": "デパートで　【きん】の　ネックレスを　かいました。",
+       "options": [
+        "日",
+        "月",
+        "金",
+        "土"
+       ],
+       "answer": 2,
+       "explanation": "Tôi đã mua sợi dây chuyền vàng ở trung tâm thương mại. 金（きん）: vàng. Hợp với ネックレス (dây chuyền)."
+      },
+      {
+       "question": "【こんや】　そとで　しょくじしましょう。",
+       "options": [
+        "夕や",
+        "木や",
+        "今や",
+        "金や"
+       ],
+       "answer": 2,
+       "explanation": "Tối nay chúng ta ăn ở ngoài đi. 今夜（こんや）: đêm nay, tối nay. 今 đọc こん."
+      },
+      {
+       "question": "【こんげつ】は　あめのひが　おおいですね。",
+       "options": [
+        "今日",
+        "今週",
+        "今年",
+        "今月"
+       ],
+       "answer": 3,
+       "explanation": "Tháng này nhiều ngày mưa nhỉ. 今月（こんげつ）: tháng này. 月 đọc げつ."
+      },
+      {
+       "question": "【げんきん】で　とけいを　かいます。",
+       "options": [
+        "げん金",
+        "げん土",
+        "げん木",
+        "げん日"
+       ],
+       "answer": 0,
+       "explanation": "Tôi mua đồng hồ bằng tiền mặt. 現金（げんきん）: tiền mặt. 金 đọc きん."
+      },
+      {
+       "question": "【きょねん】　にほんへ　きました。",
+       "options": [
+        "きょ月",
+        "きょ年",
+        "きょ日",
+        "きょ週"
+       ],
+       "answer": 1,
+       "explanation": "Năm ngoái tôi đã đến Nhật. 去年（きょねん）: năm ngoái. 年 đọc ねん."
+      },
+      {
+       "question": "まいしゅう　【どようび】は　やすみです。",
+       "options": [
+        "木ようび",
+        "土ようび",
+        "金ようび",
+        "水ようび"
+       ],
+       "answer": 1,
+       "explanation": "Thứ bảy hằng tuần là ngày nghỉ. 土曜日（どようび）: thứ bảy. 土 đọc ど."
+      },
+      {
+       "question": "【さんねん】まえに　イギリスへ　きました。",
+       "options": [
+        "三年",
+        "三日",
+        "三週",
+        "三月"
+       ],
+       "answer": 0,
+       "explanation": "Ba năm trước tôi đã đến Anh. 三年（さんねん）: ba năm. 年 đọc ねん."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 5,
+   "kind": "listening",
+   "title": "Bài tập N5 choukai Bài 5",
+   "groups": [
+    {
+     "instruction": "問題３　 いつ{行|い}きましたか。",
+     "questions": [
+      {
+       "question": "c. {病院|びょういん}　　( )",
+       "options": [
+        "7日",
+        "14日"
+       ],
+       "answer": 1,
+       "listen": "{神戸|こうべ}{病院|びょういん}は{土曜日|どようび}{休|やす}みですか。\nいいえ、{土曜日|どようび}は{休|やす}みません。\nじゃ、{土曜日|どようび}に{行|い}きます。\n{７日|なのか}ですか。\nいいえ、{14日|じゅうよっか}に{行|い}きます。{14日|じゅうよっか}に{病院|びょういん}へ…と。",
+       "explanation": ""
+      },
+      {
+       "question": "d. {美術館|びじゅつかん} ( )",
+       "options": [
+        "26日",
+        "27日"
+       ],
+       "answer": 0,
+       "listen": "あおい{美術館|びじゅつかん}の「ピカソ」はいつまでですか。\n{今月|こんげつ}の27{日|にち}までです。\nわ、じゃ、26{日|にち}に{行|い}きます。",
+       "explanation": ""
+      }
+     ]
+    },
+    {
+     "instruction": "問題５　{誕生日|たんじょうび}はいつですか。",
+     "questions": [
+      {
+       "question": "２）ワット __月__日",
+       "options": [
+        "08/12",
+        "12/08",
+        "04/12",
+        "12/04"
+       ],
+       "answer": 1,
+       "listen": "ワットさん、{誕生日|たんじょうび}はいつですか。\nわたしの{誕生日|たんじょうび}は12{月|がつ}{８日|ようか}です。\nえっ？12{月|がつ}{４日|よっか}ですか。\nいいえ。12{月|がつ}{８日|ようか}です。",
+       "explanation": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 5,
+   "kind": "homework",
+   "title": "Bài tập bài 5",
+   "groups": [
+    {
+     "instruction": "Bài 1: Nghe và chọn đáp án đúng",
+     "questions": [
+      {
+       "question": "",
+       "options": [
+        "にっちゅうびどこへいきますか",
+        "にちようびどこへいきますか",
+        "にちようびここへいきますか",
+        "にちようぴここへきますか"
+       ],
+       "answer": 1,
+       "listen": "日曜日どこへ行きますか。",
+       "explanation": "Audio đọc にちようび (chủ nhật), どこへ (đi đâu) và いきますか (đi)."
+      },
+      {
+       "question": "",
+       "options": [
+        "なんでスーパーへいきますか",
+        "なんでスープへいきますか",
+        "なんでスーパへいきますか",
+        "なんでもスパーへいきますか"
+       ],
+       "answer": 0,
+       "listen": "なんでスーパーへ行きますか。",
+       "explanation": "Audio đọc なんで (bằng gì) và スーパー có trường âm ở cả hai âm スー và パー."
+      },
+      {
+       "question": "",
+       "options": [
+        "だれとスーパーへいきますか",
+        "どなたとスッパーへいきますか",
+        "どうスーパーへきますか",
+        "だれとスッバーへいきますか"
+       ],
+       "answer": 0,
+       "listen": "だれとスーパーへ行きますか。",
+       "explanation": "Audio đọc だれと (với ai) và スーパー (siêu thị)."
+      },
+      {
+       "question": "",
+       "options": [
+        "きのどこへいきましたか",
+        "きのうどこへいったか",
+        "きのどこにきましたか",
+        "きのうどこへいきましたか"
+       ],
+       "answer": 3,
+       "listen": "きのうどこへ行きましたか。",
+       "explanation": "Audio đọc きのう (hôm qua, có âm う cuối) và いきましたか (đã đi)."
+      },
+      {
+       "question": "",
+       "options": [
+        "たんちょうびはなんがつなんにちですか",
+        "たんじょうびはなんげつなんひですか",
+        "たんじょうびはなんがつなんにちですか",
+        "たんちょうびはいつなんにちですか"
+       ],
+       "answer": 2,
+       "listen": "誕生日は何月何日ですか。",
+       "explanation": "Audio đọc たんじょうび (sinh nhật), なんがつ (tháng mấy), なんにち (ngày mấy)."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 3: Nghe và chọn đúng sai:",
+     "questions": [
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 1,
+       "listen": "ミラーさん、いつ名古屋へ行きますか。\nあさって行きます。\n一人で行きますか。\nいえ、山田さんと行きます。\nミラーさんはあさって山田さんと名古屋へ行きます。",
+       "explanation": "Anh Miller nói あさって行きます và 山田さんと行きます, đúng với câu trên."
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 0,
+       "listen": "イーさん、お国はどちらですか。\n韓国です。\nいつ日本へ来ましたか。\n去年の６月に来ました。\nイーさんは去年の９月に中国から来ました。",
+       "explanation": "Chị Lee nói 韓国です (tôi là người Hàn Quốc) và 去年の６月に来ました (đến vào tháng 6 năm ngoái). Câu này sai cả nước lẫn tháng."
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 1,
+       "listen": "この電車は京都へ行きますか。\nいいえ、行きません。次の急行ですよ。\nそうですか。どうも。\n次の急行は京都へ行きます。",
+       "explanation": "Người nữ nói いいえ、行きません。次の急行ですよ。Tức là chuyến này không đi Kyoto, chuyến tốc hành tiếp theo mới đi."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 4: Chọn từ thích hợp điền vào chỗ trống:\n例：これは　（　だれ　）の　ノートですか、\n…カリナさんの　ノートです .",
+     "questions": [
+      {
+       "question": "（　　　　 ）{日本|にほん}へ　{来|き}ましたか。\n…８月１７日に　{来|き}ました。",
+       "options": [
+        "なんじ",
+        "どうして",
+        "なんで",
+        "いつ"
+       ],
+       "answer": 3,
+       "explanation": "Bạn đã đến Nhật khi nào? – Tôi đã đến vào ngày 17 tháng 8. Câu trả lời ８月１７日に来ました nói ngày tháng, nên từ để hỏi là いつ."
+      },
+      {
+       "question": "（　　　　　）と　{日本|にほん}へ　{来|き}ましたか.\n…{家族|かぞく}と　{来|き}ました。",
+       "options": [
+        "だれ",
+        "なに",
+        "なんで",
+        "どれ"
+       ],
+       "answer": 0,
+       "explanation": "Bạn đã đến Nhật cùng với ai? – Tôi đã đến cùng gia đình. Câu trả lời 家族と来ました nói về người đi cùng, nên câu hỏi là だれと来ましたか."
+      },
+      {
+       "question": "あした　（　　　　　　）へ　{行|い}きましたか.\n…どこも　{行|い}きません。",
+       "options": [
+        "ここ",
+        "なんで",
+        "だれ",
+        "どこ"
+       ],
+       "answer": 3,
+       "explanation": "Ngày mai bạn đi đâu? – Tôi không đi đâu cả. Câu trả lời どこも行きません (không đi đâu cả) là mẫu どこ + も + phủ định, nên câu hỏi phải là どこへ行きますか."
+      },
+      {
+       "question": "すみません、{京都|きょうと}まで　（　　　　　　）ですか。\n…３９０円です。",
+       "options": [
+        "どのくらい",
+        "いつ",
+        "いくら",
+        "なんじ"
+       ],
+       "answer": 2,
+       "explanation": "Xin lỗi, đến Kyoto bao nhiêu tiền? – 390 yên ạ. Câu trả lời ３９０円です là giá tiền, nên từ để hỏi là いくら. Đây là câu hỏi giá vé tàu đến Kyoto."
+      },
+      {
+       "question": "（　　　　　）で　{京都|きょうと}へ　{行|い}きますか。\n…{電車|でんしゃ}で　{行|い}きます。",
+       "options": [
+        "なに",
+        "いつ",
+        "どう",
+        "どれ"
+       ],
+       "answer": 0,
+       "explanation": "Bạn đi Kyoto bằng gì? – Tôi đi bằng tàu điện. Câu trả lời 電車で行きます dùng で chỉ phương tiện, nên câu hỏi là 何で京都へ行きますか. Chữ 何 đứng trước で thường được đọc là なんで, trong các lựa chọn của câu này chỉ có なに là phù hợp."
+      },
+      {
+       "question": "（　　　　　）に　うちへ　{帰|かえ}りますか。\n…７{時|じ}に　{帰|かえ}ります。",
+       "options": [
+        "なんじ",
+        "なんふん",
+        "いくら",
+        "どこ"
+       ],
+       "answer": 0,
+       "explanation": "Bạn về nhà lúc mấy giờ? – Tôi về lúc 7 giờ. Câu trả lời ７時に帰ります nói giờ về nhà, nên câu hỏi là なんじに帰りますか."
+      },
+      {
+       "question": "{誕生日|たんじょうび}は　（　　　　）ですか。\n…9月１日　です。",
+       "options": [
+        "いつ",
+        "なんじ",
+        "どこ",
+        "だれ"
+       ],
+       "answer": 0,
+       "explanation": "Sinh nhật của bạn là khi nào? – Là ngày 1 tháng 9. Câu trả lời ９月１日です là ngày tháng, nên từ để hỏi là いつ."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 5: Chọn trợ từ thích hợp vào điền vào trống:\n例：これ　（　は　）本です。",
+     "questions": [
+      {
+       "question": "わたしは　ミラーさんです\nことし　（　　　）４月　（　　）アメリカ　（　　）来ました。",
+       "options": [
+        "の、に、から",
+        "の、で、に",
+        "に、に、へ",
+        "で、は、から"
+       ],
+       "answer": 0,
+       "explanation": "Tôi là Miller. Tôi đã đến từ Mỹ vào tháng 4 năm nay. ことしの４月: の nối hai danh từ chỉ thời gian (tháng 4 của năm nay). ４月に: に đi sau thời điểm cụ thể. アメリカから来ました: から chỉ nơi xuất phát."
+      },
+      {
+       "question": "{毎日|まいにち}　{電車|でんしゃ}　（　　　　）　{会社|かいしゃ}　（　　）　{行|い}きます。",
+       "options": [
+        "で、を",
+        "が、に",
+        "へ、に",
+        "で、へ"
+       ],
+       "answer": 3,
+       "explanation": "Hằng ngày tôi đi làm bằng tàu điện. 電車で: で chỉ phương tiện. 会社へ行きます: へ chỉ hướng di chuyển đến nơi nào đó."
+      },
+      {
+       "question": "きのう　９{時半|じはん}　（　　）うち　（　　）{帰|かえ}ります",
+       "options": [
+        "に、が",
+        "に、へ",
+        "の、に",
+        "から、を"
+       ],
+       "answer": 1,
+       "explanation": "Hôm qua tôi đã về nhà lúc 9 giờ rưỡi. ９時半に: に đi sau thời điểm cụ thể. うちへ帰ります: へ chỉ hướng di chuyển về nơi nào đó."
+      },
+      {
+       "question": "けさ　わたしは　{松本|まつもと}さん　（　　）ここ　（　　　）{来|き}ます。",
+       "options": [
+        "が、へ",
+        "の、に",
+        "と、へ",
+        "も、へ"
+       ],
+       "answer": 2,
+       "explanation": "Sáng nay tôi đã đến đây cùng anh Matsumoto. 松本さんと: と chỉ người cùng làm hành động (cùng với). ここへ来ます: へ chỉ hướng di chuyển đến nơi nào đó."
+      },
+      {
+       "question": "おととい　どこ　（　　）　{行|い}きませんでした。",
+       "options": [
+        "も",
+        "へ",
+        "に",
+        "を"
+       ],
+       "answer": 0,
+       "explanation": "Hôm kia tôi đã không đi đâu cả. Từ để hỏi + も + phủ định có nghĩa là không... gì cả: どこも行きませんでした (không đi đâu cả)."
+      },
+      {
+       "question": "あさって　{一人|ひとり}　（　　）デパート　（　　　）{行|い}きます。",
+       "options": [
+        "で、へ",
+        "の、に",
+        "が、へ",
+        "も、に"
+       ],
+       "answer": 0,
+       "explanation": "Ngày kia tôi sẽ đi cửa hàng bách hóa một mình. 一人で: một mình, luôn đi với で. デパートへ行きます: へ chỉ hướng di chuyển đến nơi nào đó."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 6,
+   "kind": "vocabulary",
+   "title": "Bài tập N5 TỪ VỰNG - BÀI 6",
+   "groups": [
+    {
+     "instruction": "",
+     "questions": [
+      {
+       "question": "Đọc",
+       "options": [
+        "よびます",
+        "のみます",
+        "よみます",
+        "みます"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "よみます（読みます）: đọc, ví dụ ほんをよみます: đọc sách."
+      },
+      {
+       "question": "Thư",
+       "options": [
+        "くだもの",
+        "てがみ",
+        "たばこ",
+        "ともだち"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "てがみ（手紙）: thư, bức thư."
+      },
+      {
+       "question": "Uống",
+       "options": [
+        "すいます",
+        "たべます",
+        "のみます",
+        "かきます"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "のみます（飲みます）: uống, ví dụ みずをのみます: uống nước."
+      },
+      {
+       "question": "Bia",
+       "options": [
+        "おちゃ",
+        "コーヒー",
+        "ジュース",
+        "ビール"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "ビール: bia, có trường âm ー, viết bằng katakana."
+      },
+      {
+       "question": "Bức ảnh",
+       "options": [
+        "ごはん",
+        "はなみ",
+        "しゃしん",
+        "にわ"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "しゃしん（写真）: ảnh, bức ảnh. Chụp ảnh là しゃしんをとります."
+      },
+      {
+       "question": "Thỉnh thoảng",
+       "options": [
+        "ときどき",
+        "いっしょに",
+        "それから",
+        "いつも"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "ときどき（時々）: thỉnh thoảng, đôi khi."
+      },
+      {
+       "question": "Cơm tối",
+       "options": [
+        "ばんごはん",
+        "あさごはん",
+        "ひるごはん",
+        "ごはん"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "ばんごはん（晩ご飯）: cơm tối. ばん là buổi tối, ごはん là bữa ăn."
+      },
+      {
+       "question": "Viết",
+       "options": [
+        "かいます",
+        "ききます",
+        "かきます",
+        "とります"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "かきます（書きます）: viết, ví dụ てがみをかきます: viết thư."
+      },
+      {
+       "question": "Trái cây",
+       "options": [
+        "さかな",
+        "にく",
+        "やさい",
+        "くだもの"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "くだもの（果物）: trái cây, hoa quả."
+      },
+      {
+       "question": "やさい",
+       "options": [
+        "Cá",
+        "Thịt",
+        "Rau",
+        "Trứng"
+       ],
+       "answer": 2,
+       "explanation": "やさい（野菜）: rau, rau củ."
+      },
+      {
+       "question": "たべます",
+       "options": [
+        "Đọc",
+        "Mua",
+        "Uống",
+        "Ăn"
+       ],
+       "answer": 3,
+       "explanation": "たべます（食べます）: ăn, ví dụ ごはんをたべます: ăn cơm."
+      },
+      {
+       "question": "ききます",
+       "options": [
+        "Chụp ảnh",
+        "Nghe",
+        "Viết",
+        "Gặp"
+       ],
+       "answer": 1,
+       "explanation": "ききます（聞きます）: nghe, ví dụ おんがくをききます: nghe nhạc."
+      },
+      {
+       "question": "ちょっと",
+       "options": [
+        "Được, tốt",
+        "Luôn luôn",
+        "Cùng nhau",
+        "Một chút"
+       ],
+       "answer": 3,
+       "explanation": "ちょっと: một chút, một lát."
+      },
+      {
+       "question": "じゃ、また",
+       "options": [
+        "Cái gì vậy?",
+        "Tôi đã hiểu",
+        "Hẹn gặp lại",
+        "Được đấy"
+       ],
+       "answer": 2,
+       "explanation": "じゃ、また: thôi, hẹn gặp lại; câu chào thân mật khi chia tay."
+      },
+      {
+       "question": "しゅくだい",
+       "options": [
+        "Bài tập",
+        "Thể thao",
+        "Quần vợt",
+        "Bóng đá"
+       ],
+       "answer": 0,
+       "explanation": "しゅくだい（宿題）: bài tập về nhà. Làm bài tập là しゅくだいをします."
+      },
+      {
+       "question": "みせ",
+       "options": [
+        "Ngân hàng",
+        "Cửa hàng",
+        "Tiệm hoa",
+        "Trường"
+       ],
+       "answer": 1,
+       "explanation": "みせ（店）: cửa hàng, tiệm."
+      },
+      {
+       "question": "すいます",
+       "options": [
+        "Hút",
+        "Ăn",
+        "Làm, chơi",
+        "Đọc"
+       ],
+       "answer": 0,
+       "explanation": "すいます（吸います）: hút, ví dụ たばこをすいます: hút thuốc lá."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 6,
+   "kind": "kanji",
+   "title": "Bài tập N5 Kanji Cải Thiện: Bài 6",
+   "groups": [
+    {
+     "instruction": "問題１：",
+     "questions": [
+      {
+       "question": "九時　三十【分】に　ともだちに　あいます。",
+       "options": [
+        "ふう",
+        "ふん",
+        "ぶん",
+        "ぷん"
+       ],
+       "answer": 3,
+       "explanation": "Tôi gặp bạn lúc 9 giờ 30 phút. 分 – PHÂN: phút. Khi đếm phút, sau các số 1, 3, 4, 6, 8, 10 thì đọc là ぷん. 三十分 kết thúc bằng 十 nên đọc さんじゅっぷん (cũng nói さんじっぷん)."
+      },
+      {
+       "question": "かれは　【ひる間】　かいしゃで　はたらきます。",
+       "options": [
+        "ひるみ",
+        "ひるま",
+        "ひるも",
+        "ひるあいだ"
+       ],
+       "answer": 1,
+       "explanation": "Ban ngày anh ấy làm việc ở công ty. ひる間（昼間 ひるま）: ban ngày. 間 – GIAN ở đây đọc ま."
+      },
+      {
+       "question": "お姉さんは　【何時】から　何時まで　はたらきますか。",
+       "options": [
+        "なんじ",
+        "なんし",
+        "なにじ",
+        "なにし"
+       ],
+       "answer": 0,
+       "explanation": "Chị gái bạn làm việc từ mấy giờ đến mấy giờ? 何時（なんじ）: mấy giờ. 何 đọc なん khi đứng trước âm hàng た, だ, な; 時 – THỜI khi chỉ giờ đọc じ."
+      },
+      {
+       "question": "【今週】 の　木曜日に　映画館へ　行きます。",
+       "options": [
+        "ここうしゅう",
+        "こんしゅう",
+        "こんしゅ",
+        "こしゅう"
+       ],
+       "answer": 1,
+       "explanation": "Thứ năm tuần này tôi đi rạp chiếu phim. 今週（こんしゅう）– KIM CHU: tuần này. 今 đọc こん, 週 đọc しゅう (âm dài)."
+      },
+      {
+       "question": "母は　ごみを　【分け】ます。",
+       "options": [
+        "まけ",
+        "もけ",
+        "ねけ",
+        "わけ"
+       ],
+       "answer": 3,
+       "explanation": "Mẹ tôi phân loại rác. 分ける（わける）: chia, phân loại. Thể ます là 分けます（わけます）. ごみを分ける: phân loại rác."
+      },
+      {
+       "question": "毎朝　【六時】に　おきます。",
+       "options": [
+        "ろっし",
+        "ろくし",
+        "ろっじ",
+        "ろくじ"
+       ],
+       "answer": 3,
+       "explanation": "Sáng nào tôi cũng thức dậy lúc 6 giờ. 六時（ろくじ）: 6 giờ. 六 – LỤC đọc ろく, 時 khi chỉ giờ đọc じ."
+      },
+      {
+       "question": "今年の　【半年】まえに　日本へ　きました。",
+       "options": [
+        "はんねん",
+        "はんれん",
+        "はんとし",
+        "はんどし"
+       ],
+       "answer": 2,
+       "explanation": "Tôi đã đến Nhật cách đây nửa năm. 半年（はんとし）– BÁN NIÊN: nửa năm. 半 đọc はん, 年 trong từ này đọc とし."
+      },
+      {
+       "question": "【時々】 お父さんに でんわを かけます。",
+       "options": [
+        "ときとき",
+        "ときどき",
+        "どきとき",
+        "どきどき"
+       ],
+       "answer": 1,
+       "explanation": "Thỉnh thoảng tôi gọi điện cho bố. 時々（ときどき）: thỉnh thoảng. 々 lặp lại chữ 時, âm thứ hai biến thành âm đục: とき + どき."
+      },
+      {
+       "question": "【先週】　図書館で　勉強ました。",
+       "options": [
+        "せんしゅ",
+        "ぜんしゅう",
+        "せいしゅう",
+        "せんしゅう"
+       ],
+       "answer": 3,
+       "explanation": "Tuần trước tôi đã học ở thư viện. 先週（せんしゅう）– TIÊN CHU: tuần trước. 先 đọc せん, 週 đọc しゅう (âm dài)."
+      },
+      {
+       "question": "わたしは　毎日　2【時間】　えいごを　べんきょうします。",
+       "options": [
+        "しかん",
+        "しがん",
+        "じかん",
+        "じがん"
+       ],
+       "answer": 2,
+       "explanation": "Mỗi ngày tôi học tiếng Anh 2 tiếng. 時間（じかん）– THỜI GIAN: thời gian, số tiếng đồng hồ. 時 đọc じ, 間 đọc かん."
+      },
+      {
+       "question": "かいしゃは　5【じはん】に　おわります。",
+       "options": [
+        "字牛",
+        "字半",
+        "時牛",
+        "時半"
+       ],
+       "answer": 3,
+       "explanation": "Công ty tan làm lúc 5 giờ rưỡi. 時（じ）– THỜI: giờ; 半（はん）– BÁN: một nửa. 5時半: 5 giờ rưỡi."
+      },
+      {
+       "question": "こどもの【とき】は　りんごが　すきです。",
+       "options": [
+        "字",
+        "分",
+        "時",
+        "回"
+       ],
+       "answer": 2,
+       "explanation": "Hồi còn nhỏ tôi thích táo. 時（とき）– THỜI: lúc, khi. こどもの時: khi còn nhỏ."
+      },
+      {
+       "question": "ぎんこうは　スーパーと　本屋の　【あいだ】に　あります。",
+       "options": [
+        "間",
+        "門",
+        "聞",
+        "問"
+       ],
+       "answer": 0,
+       "explanation": "Ngân hàng ở giữa siêu thị và hiệu sách. 間（あいだ）– GIAN: khoảng giữa. AとBの間: ở giữa A và B."
+      },
+      {
+       "question": "図書館で　【はちじ】まで　はたらきます。",
+       "options": [
+        "四時",
+        "三時",
+        "二時",
+        "八時"
+       ],
+       "answer": 3,
+       "explanation": "Tôi làm việc ở thư viện đến 8 giờ. 八（はち）– BÁT: số 8; 時（じ）: giờ. 八時: 8 giờ."
+      },
+      {
+       "question": "ケーキを　【よんぶん】の一　たべました。",
+       "options": [
+        "四刀",
+        "二分",
+        "三分",
+        "四分"
+       ],
+       "answer": 3,
+       "explanation": "Tôi đã ăn một phần tư cái bánh. 四分の一（よんぶんのいち）: một phần tư. 四 là số 4, 分 ở đây đọc ぶん (phần)."
+      },
+      {
+       "question": "\"バンコクは　今　何時ですか。″\n″ごご　【しちじ】です。\"",
+       "options": [
+        "七寺",
+        "六時",
+        "七時",
+        "八寺"
+       ],
+       "answer": 2,
+       "explanation": "\"Bây giờ ở Bangkok là mấy giờ?\" \"7 giờ tối.\" 七（しち）– THẤT: số 7; 時（じ）: giờ. 七時: 7 giờ."
+      },
+      {
+       "question": "毎日　９【じ】に　ねます。",
+       "options": [
+        "時",
+        "自",
+        "字",
+        "話"
+       ],
+       "answer": 0,
+       "explanation": "Mỗi ngày tôi đi ngủ lúc 9 giờ. 時（じ）– THỜI: giờ. ９時: 9 giờ."
+      },
+      {
+       "question": "【らいしゅう】　日本　へ　行きます。",
+       "options": [
+        "来分",
+        "来週",
+        "来時",
+        "来間"
+       ],
+       "answer": 1,
+       "explanation": "Tuần sau tôi đi Nhật. 来週（らいしゅう）– LAI CHU: tuần sau. 来 đọc らい, 週 đọc しゅう."
+      },
+      {
+       "question": "母は　すこし　にほんごが　【わかります】。",
+       "options": [
+        "回かります",
+        "分かります",
+        "間かります",
+        "半かります"
+       ],
+       "answer": 1,
+       "explanation": "Mẹ tôi hiểu được một chút tiếng Nhật. 分かる（わかる）: hiểu. Thể ます là 分かります."
+      },
+      {
+       "question": "チョコレートを　【はんぶん】　おとうとに　あげました。",
+       "options": [
+        "半時",
+        "洋時",
+        "半分",
+        "洋分"
+       ],
+       "answer": 2,
+       "explanation": "Tôi đã cho em trai một nửa thanh sô-cô-la. 半分（はんぶん）– BÁN PHÂN: một nửa. 半 đọc はん, 分 đọc ぶん."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 6,
+   "kind": "listening",
+   "title": "Bài tập N5 choukai Bài 6",
+   "groups": [
+    {
+     "instruction": "問題２　ミゲルさんはどこで{何|なに}をしますか。",
+     "questions": [
+      {
+       "question": "２）（　　　 　　）でレポートを｛　a.　書きます b.　読みます｝",
+       "options": [
+        "としょかん",
+        "きょうしつ"
+       ],
+       "answer": 0,
+       "listen": "カリナさん、{帰|かえ}りますか。\nいいえ、レポートを{書|か}きます。ミゲルさんは?\nえーっ?レポート?{宿題|しゅくだい}の? ああ、わたしも{書|か}きます。どこで？\n{図書館|としょかん}で{書|か}きます。\nじゃ、わたしも。",
+       "explanation": ""
+      },
+      {
+       "question": "（　　）",
+       "options": [
+        "a.　書きます",
+        "b.　読みます"
+       ],
+       "answer": 0,
+       "explanation": ""
+      },
+      {
+       "question": "３）（　　　　　）で　｛　a.　{寝|ね}ます　　　　　b.　{勉強|べんきょう}します　｝",
+       "options": [
+        "がっこう",
+        "うち"
+       ],
+       "answer": 1,
+       "listen": "ミゲルさん{日曜日|にちようび}はどこへ{行|い}きますか。\nどこも{行|い}きません\nじゃ、{昼|ひる}まで{寝|ね}ますか。\nいいえ、{勉強|べんきょう}します。{月曜日|げつようび}、{日本語|にほんご}の{試験|しけん}です。",
+       "explanation": ""
+      },
+      {
+       "question": "（　　）",
+       "options": [
+        "a.　寝ねます",
+        "b.　勉強べんきょうします"
+       ],
+       "answer": 1,
+       "explanation": ""
+      }
+     ]
+    },
+    {
+     "instruction": "問題３　 {佐藤|さとう}さんのうちで{写真|しゃしん}を{見|み}ました。{佐藤|さとう}さんはどこで{何|なに}をしましたか。",
+     "questions": [
+      {
+       "question": "２）",
+       "options": [
+        "b",
+        "c",
+        "d",
+        "e"
+       ],
+       "answer": 3,
+       "listen": "ここはどこですか。フランスですか。\nいいえ、アメリカです。ニューヨ－クへ{行|い}きました。\nへえ、ニューヨークですか。\nええ、この{店|みせ}でネクタイを{買|か}いました。\n{彼|かれ}のですか。\nええ。",
+       "explanation": ""
+      },
+      {
+       "question": "（　　）",
+       "options": [
+        "アメリカ",
+        "イギリス",
+        "フランス",
+        "メキシコ"
+       ],
+       "answer": 0,
+       "explanation": ""
+      },
+      {
+       "question": "（　　）",
+       "options": [
+        "アメリカ",
+        "イギリス",
+        "フランス",
+        "メキシコ"
+       ],
+       "answer": 3,
+       "explanation": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 6,
+   "kind": "homework",
+   "title": "Bài tập bài 6",
+   "groups": [
+    {
+     "instruction": "Bài 1: Nghe và chọn đáp án đúng",
+     "questions": [
+      {
+       "question": "",
+       "options": [
+        "あなたはたばこをかいますか",
+        "あなたはたばこをつかいますか",
+        "あなたはたばこをすいますか",
+        "あなたはたばこをついますか"
+       ],
+       "answer": 2,
+       "listen": "あなたはたばこを吸いますか。",
+       "explanation": "Audio đọc đúng từ すいます. たばこを吸います（すいます）: hút thuốc."
+      },
+      {
+       "question": "",
+       "options": [
+        "まいあさしんぶんをよみますか",
+        "まいあさしんぶんをとりますか",
+        "いまはしんぶんをよみますか",
+        "いまはさしんぶんをみますか"
+       ],
+       "answer": 0,
+       "listen": "毎朝新聞を読みますか。",
+       "explanation": "Audio đọc まいあさ (hằng sáng) và よみます (đọc)."
+      },
+      {
+       "question": "",
+       "options": [
+        "けさなにをたのみましたか",
+        "けさなにをのみましたか",
+        "あさなにをたのみましたか",
+        "えさなにをのみましたか"
+       ],
+       "answer": 1,
+       "listen": "今朝何を飲みましたか。",
+       "explanation": "Audio đọc けさ (sáng nay) và のみました (đã uống)."
+      },
+      {
+       "question": "",
+       "options": [
+        "あしたなにをしますか",
+        "あなたなにをしますか",
+        "あしはなんでしますか",
+        "あさってなにをしますか"
+       ],
+       "answer": 0,
+       "listen": "あした何をしますか。",
+       "explanation": "Audio đọc あした (ngày mai) và なにをしますか (làm gì)."
+      },
+      {
+       "question": "",
+       "options": [
+        "いつもどこでごはんをたべますか",
+        "いつもここでひるごはんをたべますか",
+        "いつもそこであさごはんをたべますか",
+        "いつもどこでひるごはんをたべますか"
+       ],
+       "answer": 3,
+       "listen": "いつもどこで昼ごはんを食べますか。",
+       "explanation": "Audio đọc どこで (ở đâu) và ひるごはん (bữa trưa)."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 2 Nghe và chọn đúng sai",
+     "questions": [
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 0,
+       "listen": "山田さんはお酒を飲みますか。\nはい、飲みます。\nいつもどこで飲みますか。\nうちで飲みます。\n山田さんはお酒を飲みません。",
+       "explanation": "Anh Yamada trả lời はい、飲みます (vâng, tôi có uống) và うちで飲みます (uống ở nhà), nên câu này sai."
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 1,
+       "listen": "ミラーさん、今朝朝ごはんを食べましたか。\nはい、食べました。\n何を食べましたか。\nパンと卵を食べました。\nミラーさんは今朝、パンと卵を食べました。",
+       "explanation": "Anh Miller nói パンと卵を食べました (tôi đã ăn bánh mì và trứng), đúng với câu trên."
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 1,
+       "listen": "ミラーさん、土曜日は何をしましたか。\n朝、図書館で勉強しました。\n午後は？\n神戸で映画を見ました。\nミラーさんは土曜日の午後、神戸で映画を見ました。",
+       "explanation": "Người nữ hỏi 午後は? (còn buổi chiều?), anh Miller đáp 神戸で映画を見ました (tôi đã xem phim ở Kobe)."
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 1,
+       "listen": "イーさん、きのうどこへ行きましたか。\n京都へ行きました。\n京都で何をしましたか。\n花見をしました。\nイーさんはきのう京都で花見をしました。",
+       "explanation": "Chị Lee nói 京都へ行きました và 花見をしました, đúng với câu trên."
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 1,
+       "listen": "ミラーさん、日曜日いっしょにテニスをしませんか。\nええ、いいですね。どこでしますか。\n大阪城公園でしましょう。\nミラーさんは日曜日、大阪城公園へ行きます。",
+       "explanation": "Anh Miller nhận lời ええ、いいですね, và người nữ chốt 大阪城公園でしましょう, nên chủ nhật anh sẽ đến đó."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 4: chọn đáp án phù hợp nhất\n例：{毎晩|まいばん}（　{何時|なんじ}に、いつ、どこで　）{寝|ね}ますか。\n.........１１{時|じ}に　{寝|ね}ます。",
+     "questions": [
+      {
+       "question": "{日曜日|にちようひ}（　どこで、{何|なに}を、{何|なん}で　）しますか。\n........テニスを　します。",
+       "options": [
+        "どこで",
+        "何(なに)を",
+        "何(なん)で"
+       ],
+       "answer": 1,
+       "explanation": "Chủ nhật (bạn) làm gì? – Tôi chơi tennis. Câu trả lời là テニスを します, nên câu hỏi phải hỏi về nội dung việc làm: 何をしますか (làm gì?)."
+      },
+      {
+       "question": "（　どこへ、どこで、いつ　）その　カメラを　{買|か}いました。\n.........{大阪|おおさか}デパートで{買|か}いました。",
+       "options": [
+        "どこへ",
+        "どこで",
+        "いつ"
+       ],
+       "answer": 1,
+       "explanation": "Bạn đã mua chiếc máy ảnh đó ở đâu? – Tôi đã mua ở cửa hàng bách hóa Osaka. Câu trả lời 大阪デパートで買いました dùng で để chỉ nơi diễn ra hành động mua, nên câu hỏi cũng dùng どこで."
+      },
+      {
+       "question": "けさ（　{何|なん}を、{何|なん}で、どこで　）{食|た}べましたか。\n.........{何|なん}も　{食|た}べませんでした。",
+       "options": [
+        "何(なに)を",
+        "何(なんで",
+        "どこで"
+       ],
+       "answer": 0,
+       "explanation": "Sáng nay bạn đã ăn gì? – Tôi đã không ăn gì cả. Động từ 食べます cần tân ngữ với を: 何を食べましたか (đã ăn gì?). Câu trả lời 何も食べませんでした (không ăn gì cả) là mẫu 何も + phủ định, đáp lại câu hỏi 何を."
+      },
+      {
+       "question": "おととい（　どこで、だれに、{何時|なんじ}に　）{会|あ}いましたか。\n.........グプタさんに　{会|あ}いました。",
+       "options": [
+        "どこで",
+        "だれに",
+        "何時(なんじ)に"
+       ],
+       "answer": 1,
+       "explanation": "Hôm kia bạn đã gặp ai? – Tôi đã gặp anh Gupta. Câu trả lời グプタさんに会いました nói về người được gặp. Động từ 会います đi với trợ từ に chỉ đối tượng: だれに会いましたか."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 5: chia thể đúng của động từ.\n例：おととい　{東京|とうきょう}へ　（　{行|い}きました、{行|い}きます　）",
+     "questions": [
+      {
+       "question": "きのうの　{晩|ばん}　{手紙|てがみ}を　（　{書|か}きます、{書|か}きました　）",
+       "options": [
+        "書(か)きます",
+        "書(か)きました"
+       ],
+       "answer": 1,
+       "explanation": "Tối hôm qua tôi đã viết thư. きのうの晩 (tối hôm qua) là thời gian trong quá khứ, nên động từ dùng dạng quá khứ 〜ました."
+      },
+      {
+       "question": "{毎朝|まいあさ}　{新聞|しんぶん}を（　{読|よ}みますか、{読|よ}みましたか　）",
+       "options": [
+        "読(よ)みますか",
+        "読(よ)みましたか"
+       ],
+       "answer": 0,
+       "explanation": "Hằng sáng bạn có đọc báo không? 毎朝 (hằng sáng) chỉ thói quen lặp lại, nên dùng dạng 〜ます."
+      },
+      {
+       "question": "いっしょに　{美術館|びじゅつかん}へ（　{行|い}きませんでしたか、{行|い}きませんか）\n............ええ、（　{行|い}きましょう、{行|い}きません　）",
+       "options": [
+        "行(い)きませんでしたか / 行(い)きましょう",
+        "行(い)きませんか / 行(い)きましょう",
+        "行(い)きませんか / 行(い)きません"
+       ],
+       "answer": 1,
+       "explanation": "Bạn đi bảo tàng mỹ thuật cùng tôi không? – Vâng, đi thôi. いっしょに + Vませんか là lời mời. Khi đồng ý, đáp ええ、Vましょう."
+      },
+      {
+       "question": "{明日|あした}　{大阪城|おおさかじょう}で　{花見|はなみ}を（　しました、します　）",
+       "options": [
+        "しました",
+        "します"
+       ],
+       "answer": 1,
+       "explanation": "Ngày mai tôi sẽ ngắm hoa ở thành Osaka. 明日 (ngày mai) là thời gian tương lai, nên động từ dùng dạng 〜ます. 花見をします: đi ngắm hoa."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 6 Đọc đoạn văn sau và trả lời đúng sai\nミラーさんの{毎日|まいにち}\nミラーさんは　{毎朝|まいあさ}　７{時|じ}に　{起|お}きます。{朝|あさ}ごはんは　いつも　パンと　コーヒーです。{電車|でんしゃ}で　{会社|かいしゃ}へ　{行|き}きます。{会社|かいしゃ}は　９{時|じ}から　５{時|じ}までです。７{時|じ}に　うちへ　帰ります。７{時半|じはん}に　{晩|ばん}ごはんを　{食|た}べます。それから　テレビを　{見|み}ます。{英語|えいご}の　{新聞|しんぶん}を　{読|よ}みます。{夜|よる}１２{時|じ}　{寝|ね}ます。\n{土曜日|どようひ}　と　{日曜日|にちようひ}　{会社|かいしゃ}は　休みです。{土曜日|どようひ}の　{朝|あさ}　{図書館|としょかん}へ　{行|い}きます。{午後|ごご}　テニスを　します。{日曜日|にちようひ}　どこも　{行|い}きません。{休|やす}みます。\n例：（　O　）ミラーさんは　{毎朝|まいあさ}　コーヒーを　{飲|の}みます。\n（　X ）ミラーさんは　{毎朝|まいあさ}　７{時半|じはん}に　{起|お}きます。",
+     "questions": [
+      {
+       "question": "ミラーさんは　{朝|あさ}ごはんを　{食|た}べません。",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 0,
+       "explanation": "Bài đọc viết 朝ごはんは いつも パンと コーヒーです (bữa sáng luôn là bánh mì và cà phê), tức là anh Miller có ăn sáng, nên câu này sai."
+      },
+      {
+       "question": "ミラーさんは　{月曜日|げつようひ}から　{金曜日|きんようひ}まで　{働|はたら}きます。",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 1,
+       "explanation": "Bài đọc viết 土曜日と日曜日 会社は休みです (thứ bảy và chủ nhật công ty nghỉ), vậy anh Miller đi làm từ thứ hai đến thứ sáu."
+      },
+      {
+       "question": "ミラーさんは　{毎朝|まいあさ}　{英語|えいご}の　{新聞|しんぶん}を　{読|よ}みます。",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 0,
+       "explanation": "Bài đọc viết ７時半に晩ごはんを食べます。それからテレビを見ます。英語の新聞を読みます。Việc đọc báo tiếng Anh diễn ra sau bữa tối, tức là buổi tối chứ không phải buổi sáng."
+      },
+      {
+       "question": "ミラーさんは　{土曜日|どようひ}　どこも　{行|い}きません。",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 0,
+       "explanation": "Bài đọc viết 土曜日の朝 図書館へ行きます (sáng thứ bảy anh đến thư viện). Ngày anh không đi đâu cả là chủ nhật: 日曜日 どこも行きません."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 7,
+   "kind": "vocabulary",
+   "title": "Bài tập N5 TỪ VỰNG - BÀI 7",
+   "groups": [
+    {
+     "instruction": "",
+     "questions": [
+      {
+       "question": "Cho, tặng",
+       "options": [
+        "かります",
+        "あげます",
+        "もらいます",
+        "おくります"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "あげます: cho, tặng (mình đưa cho người khác)."
+      },
+      {
+       "question": "Cái thìa",
+       "options": [
+        "フォーク",
+        "ナイフ",
+        "パソコン",
+        "スプーン"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "スプーン: cái thìa, cái muỗng."
+      },
+      {
+       "question": "Cho vay, mượn",
+       "options": [
+        "かします",
+        "かえります",
+        "かります",
+        "かきます"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "かします（貸します）: cho vay, cho mượn (đồ của mình đưa người khác dùng)."
+      },
+      {
+       "question": "Cục tẩy",
+       "options": [
+        "かみ",
+        "はな",
+        "けしゴム",
+        "はさみ"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "けしゴム（消しゴム）: cục tẩy. けし từ động từ けします (xóa), ゴム là cao su."
+      },
+      {
+       "question": "Dạy",
+       "options": [
+        "ならいます",
+        "もらいます",
+        "たべます",
+        "おしえます"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "おしえます（教えます）: dạy; còn có nghĩa chỉ, cho biết."
+      },
+      {
+       "question": "Máy tính xách tay",
+       "options": [
+        "パソコン",
+        "ナイフ",
+        "スプーン",
+        "フォーク"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "パソコン: máy tính cá nhân, nói tắt từ パーソナルコンピューター. Đây là lựa chọn duy nhất chỉ máy tính. Nói chính xác về máy tính xách tay thì dùng ノートパソコン."
+      },
+      {
+       "question": "Gọi điện thoại",
+       "options": [
+        "あげます",
+        "かけます",
+        "おしえます",
+        "おくります"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "かけます: gọi (điện thoại), dùng trong cụm でんわをかけます（電話をかけます）."
+      },
+      {
+       "question": "Tiền",
+       "options": [
+        "きっぷ",
+        "おかね",
+        "まだ",
+        "かみ"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "おかね（お金）: tiền."
+      },
+      {
+       "question": "Cắt",
+       "options": [
+        "かります",
+        "おくります",
+        "ならいます",
+        "きります"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "きります（切ります）: cắt, ví dụ かみをきります: cắt giấy."
+      },
+      {
+       "question": "Điện thoại di động",
+       "options": [
+        "ケータイ",
+        "でんわ",
+        "パンチ",
+        "はさみ"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "ケータイ: điện thoại di động, cách nói tắt của けいたいでんわ（携帯電話）."
+      },
+      {
+       "question": "ホッチキス",
+       "options": [
+        "Cái đục lỗ",
+        "Cái dập ghim",
+        "Cái kéo",
+        "Giấy"
+       ],
+       "answer": 1,
+       "explanation": "ホッチキス: cái dập ghim, dụng cụ văn phòng dùng để ghim giấy."
+      },
+      {
+       "question": "ならいます",
+       "options": [
+        "Gửi",
+        "Nhận",
+        "Dạy",
+        "Học"
+       ],
+       "answer": 3,
+       "explanation": "ならいます（習います）: học, tiếp thu từ người khác, ví dụ せんせいにならいます: học từ thầy cô."
+      },
+      {
+       "question": "プレゼント",
+       "options": [
+        "Giấy",
+        "Quà tặng",
+        "Kéo",
+        "Gửi"
+       ],
+       "answer": 1,
+       "explanation": "プレゼント: quà tặng, món quà (từ tiếng Anh present)."
+      },
+      {
+       "question": "はさみ",
+       "options": [
+        "Dao",
+        "Đũa",
+        "Kéo",
+        "Muỗng"
+       ],
+       "answer": 2,
+       "explanation": "はさみ: cái kéo."
+      },
+      {
+       "question": "おくります",
+       "options": [
+        "Cho, tặng",
+        "Nhận",
+        "Gửi",
+        "Dạy"
+       ],
+       "answer": 2,
+       "explanation": "おくります（送ります）: gửi, ví dụ てがみをおくります: gửi thư."
+      },
+      {
+       "question": "はし",
+       "options": [
+        "Muỗng",
+        "Dĩa",
+        "Giấy",
+        "Đũa"
+       ],
+       "answer": 3,
+       "explanation": "はし（箸）: đôi đũa. はし còn có nghĩa cây cầu（橋）, nhưng nghĩa này không có trong các lựa chọn."
+      },
+      {
+       "question": "かります",
+       "options": [
+        "Mượn, vay",
+        "Cho mượn",
+        "Viết",
+        "Học"
+       ],
+       "answer": 0,
+       "explanation": "かります（借ります）: mượn, vay (mình nhận đồ của người khác để dùng)."
+      },
+      {
+       "question": "て",
+       "options": [
+        "Đũa",
+        "Tay",
+        "Muỗng",
+        "Dao"
+       ],
+       "answer": 1,
+       "explanation": "て（手）: tay, bàn tay."
+      },
+      {
+       "question": "もらいます",
+       "options": [
+        "Gửi",
+        "Quà",
+        "Nhận",
+        "Cho, tặng"
+       ],
+       "answer": 2,
+       "explanation": "もらいます: nhận (từ người khác), ví dụ プレゼントをもらいます: nhận quà."
+      },
+      {
+       "question": "はな",
+       "options": [
+        "Hoa",
+        "Cơm",
+        "Kéo",
+        "Đã, rồi"
+       ],
+       "answer": 0,
+       "explanation": "はな（花）: hoa. はな còn có nghĩa cái mũi（鼻）, nhưng nghĩa này không có trong các lựa chọn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 7,
+   "kind": "kanji",
+   "title": "Bài tập N5 Kanji Cải Thiện: Bài 7",
+   "groups": [
+    {
+     "instruction": "問題１：",
+     "questions": [
+      {
+       "question": "あの人は　 【先生】じゃありません。",
+       "options": [
+        "せせい",
+        "せんせ",
+        "せんせい",
+        "せせ"
+       ],
+       "answer": 2,
+       "explanation": "Người kia không phải là giáo viên. 先生（せんせい）: giáo viên. 先 đọc せん, 生 đọc せい."
+      },
+      {
+       "question": "あなたの【名前】は　何ですか。",
+       "options": [
+        "なまえ",
+        "なぜまえ",
+        "めいまえ",
+        "めまえ"
+       ],
+       "answer": 0,
+       "explanation": "Tên của bạn là gì? 名前（なまえ）: tên. 名 đọc な, 前 đọc まえ."
+      },
+      {
+       "question": "わたしは　【友人】に　メールを　おくりました。",
+       "options": [
+        "ゆうじん",
+        "ゆじん",
+        "ようじん",
+        "よじん"
+       ],
+       "answer": 0,
+       "explanation": "Tôi đã gửi email cho người bạn. 友人（ゆうじん）: bạn bè. 友 đọc ゆう, 人 đọc じん."
+      },
+      {
+       "question": "クラスに　【学生】は　何人　いますか。",
+       "options": [
+        "かっせ",
+        "がっせい",
+        "かくせ",
+        "がくせい"
+       ],
+       "answer": 3,
+       "explanation": "Trong lớp có bao nhiêu học sinh? 学生（がくせい）: học sinh, sinh viên. 学 đọc がく, 生 đọc せい."
+      },
+      {
+       "question": "【先週】、日本のレストランで 夕食を 食べました。",
+       "options": [
+        "ぜしゅう",
+        "せいしゅう",
+        "せしゅう",
+        "せんしゅう"
+       ],
+       "answer": 3,
+       "explanation": "Tuần trước tôi đã ăn tối ở nhà hàng Nhật. 先週（せんしゅう）: tuần trước. 先 đọc せん, 週 đọc しゅう."
+      },
+      {
+       "question": "わたしは　【友達】に　シャツを　あげました。",
+       "options": [
+        "ゆだち",
+        "ゆうだち",
+        "ともだち",
+        "どもだち"
+       ],
+       "answer": 2,
+       "explanation": "Tôi đã tặng bạn một chiếc áo sơ mi. 友達（ともだち）: bạn bè. 友 đọc とも, 達 đọc だち."
+      },
+      {
+       "question": "9月27日　に　あにが　【生まれ】ました。",
+       "options": [
+        "しまれ",
+        "きまれ",
+        "もまれ",
+        "うまれ"
+       ],
+       "answer": 3,
+       "explanation": "Anh trai tôi sinh ngày 27 tháng 9. 生まれる（うまれる）: được sinh ra."
+      },
+      {
+       "question": "いえで 日本語を 【学び】ました。",
+       "options": [
+        "まなび",
+        "はなび",
+        "ばなび",
+        "まなんび"
+       ],
+       "answer": 0,
+       "explanation": "Tôi đã học tiếng Nhật ở nhà. 学ぶ（まなぶ）: học. Dạng ます: 学びます（まなびます）."
+      },
+      {
+       "question": "【お先】に しつれいします。",
+       "options": [
+        "おさっき",
+        "おさき",
+        "おさきい",
+        "おさっきい"
+       ],
+       "answer": 1,
+       "explanation": "Tôi xin phép về trước. お先に失礼します（おさきにしつれいします）: câu chào khi về trước người khác. 先 đọc さき."
+      },
+      {
+       "question": "わたしは　かれに　【名刺】を　もらいました。",
+       "options": [
+        "めし",
+        "めうし",
+        "めいし",
+        "めえし"
+       ],
+       "answer": 2,
+       "explanation": "Tôi đã nhận danh thiếp từ anh ấy. 名刺（めいし）: danh thiếp. 名 đọc めい, 刺 đọc し."
+      },
+      {
+       "question": "山田さんと　わたしは　【しんゆう】です。",
+       "options": [
+        "しん友",
+        "しん生",
+        "しん学",
+        "しん名"
+       ],
+       "answer": 0,
+       "explanation": "Anh/chị Yamada và tôi là bạn thân. 親友（しんゆう）: bạn thân. 友 đọc ゆう."
+      },
+      {
+       "question": "ピアーズさんは　アーク大学の　【がくせい】です。",
+       "options": [
+        "先生",
+        "友達",
+        "友人",
+        "学生"
+       ],
+       "answer": 3,
+       "explanation": "Anh/chị Piers là sinh viên của Đại học Ark. 学生（がくせい）: sinh viên."
+      },
+      {
+       "question": "うちの　ちかくに　【ゆうめい】な　こうえんが　あります。",
+       "options": [
+        "ゆう友",
+        "ゆう名",
+        "ゆう生",
+        "ゆう学"
+       ],
+       "answer": 1,
+       "explanation": "Gần nhà tôi có một công viên nổi tiếng. 有名（ゆうめい）: nổi tiếng. 名 đọc めい."
+      },
+      {
+       "question": "わたしの　おとうとは　ちゅうがく【せい】です。",
+       "options": [
+        "生",
+        "先",
+        "学",
+        "友"
+       ],
+       "answer": 0,
+       "explanation": "Em trai tôi là học sinh cấp hai. 中学生（ちゅうがくせい）: học sinh trung học cơ sở. 生 đọc せい."
+      },
+      {
+       "question": "【せんげつ】　あめが　おおかったです。",
+       "options": [
+        "先日",
+        "先週",
+        "先月",
+        "先年"
+       ],
+       "answer": 2,
+       "explanation": "Tháng trước mưa nhiều. 先月（せんげつ）: tháng trước. 月 đọc げつ."
+      },
+      {
+       "question": "このてらは　【せんねん】まえから　あります。",
+       "options": [
+        "千年",
+        "千日",
+        "先月",
+        "先日"
+       ],
+       "answer": 0,
+       "explanation": "Ngôi chùa này có từ một nghìn năm trước. 千年（せんねん）: một nghìn năm. Hợp với 〜まえから あります: có từ ... năm trước."
+      },
+      {
+       "question": "たなかさんは　今年　【いちねんせい】に　なります。",
+       "options": [
+        "一年先",
+        "一年生",
+        "一年学",
+        "一年友"
+       ],
+       "answer": 1,
+       "explanation": "Năm nay bạn Tanaka trở thành học sinh năm thứ nhất. 一年生（いちねんせい）: học sinh năm thứ nhất. 生 đọc せい."
+      },
+      {
+       "question": "今、どこへ 行きますか。 【がっこう】へ 行きます。",
+       "options": [
+        "先校",
+        "字校",
+        "友校",
+        "学校"
+       ],
+       "answer": 3,
+       "explanation": "Bây giờ bạn đi đâu? – Tôi đi đến trường. 学校（がっこう）: trường học. 学 đọc がっ, 校 đọc こう."
+      },
+      {
+       "question": "【にゅうがく】しきに　スーツを　きます。",
+       "options": [
+        "にゅう先",
+        "にゅう生",
+        "にゅう学",
+        "にゅう友"
+       ],
+       "answer": 2,
+       "explanation": "Tôi mặc com-lê đến lễ nhập học. 入学（にゅうがく）: nhập học. 入学式: lễ nhập học. 学 đọc がく."
+      },
+      {
+       "question": "【せんじつ】は　ありがとうございます。",
+       "options": [
+        "先日",
+        "先週",
+        "先月",
+        "先生"
+       ],
+       "answer": 0,
+       "explanation": "Cảm ơn anh/chị về chuyện hôm trước. 先日（せんじつ）: hôm trước, mấy hôm trước. 日 đọc じつ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 8,
+   "kind": "vocabulary",
+   "title": "Bài tập N5 TỪ VỰNG - BÀI 8",
+   "groups": [
+    {
+     "instruction": "",
+     "questions": [
+      {
+       "question": "Việc học",
+       "options": [
+        "べんきょ",
+        "へんきょう",
+        "へんきょ",
+        "べんきょう"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "べんきょう（勉強）: việc học. Âm đầu là べ, cuối có trường âm う."
+      },
+      {
+       "question": "Yên tĩnh",
+       "options": [
+        "しずか",
+        "おもしろい",
+        "にぎやか",
+        "たかい"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "しずか（静か）: yên tĩnh."
+      },
+      {
+       "question": "Lạnh (thời tiết)",
+       "options": [
+        "つめたい",
+        "あつい",
+        "さむい",
+        "いい"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "さむい（寒い）: lạnh, dùng cho thời tiết, không khí."
+      },
+      {
+       "question": "Dễ",
+       "options": [
+        "たのしい",
+        "むずかしい",
+        "いそがしい",
+        "やさしい"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "やさしい（易しい）: dễ. Lưu ý từ này còn có nghĩa hiền lành khi viết là 優しい."
+      },
+      {
+       "question": "Sạch, đẹp",
+       "options": [
+        "きれい",
+        "ふるい",
+        "わるい",
+        "ハンサム"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "きれい: sạch sẽ, đẹp. Đây là tính từ đuôi な dù kết thúc bằng い."
+      },
+      {
+       "question": "Thú vị",
+       "options": [
+        "つまらない",
+        "たのしい",
+        "さびしい",
+        "おもしろい"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "おもしろい（面白い）: thú vị, hay."
+      },
+      {
+       "question": "Màu trắng",
+       "options": [
+        "くろい",
+        "しろい",
+        "あおい",
+        "あかい"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "しろい（白い）: màu trắng."
+      },
+      {
+       "question": "Rẻ",
+       "options": [
+        "たかい",
+        "さむい",
+        "やすい",
+        "すてき"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "やすい（安い）: rẻ."
+      },
+      {
+       "question": "ひま",
+       "options": [
+        "Bận rộn",
+        "Rảnh rỗi",
+        "Khó",
+        "Rẻ"
+       ],
+       "answer": 1,
+       "explanation": "ひま（暇）: rảnh rỗi."
+      },
+      {
+       "question": "つめたい",
+       "options": [
+        "Lạnh",
+        "Nóng",
+        "Cao",
+        "Thấp"
+       ],
+       "answer": 0,
+       "explanation": "つめたい（冷たい）: lạnh, dùng cho đồ vật, nước khi chạm vào. Lạnh về thời tiết là さむい."
+      },
+      {
+       "question": "ところ",
+       "options": [
+        "Nơi, chỗ",
+        "Ký túc xá",
+        "Quê",
+        "Trái tim"
+       ],
+       "answer": 0,
+       "explanation": "ところ（所）: nơi, chỗ."
+      },
+      {
+       "question": "くるま",
+       "options": [
+        "Xe đạp",
+        "Xe oto",
+        "Xe máy",
+        "Xe tải"
+       ],
+       "answer": 1,
+       "explanation": "くるま（車）: xe ô tô."
+      },
+      {
+       "question": "ハンサム",
+       "options": [
+        "Tốt bụng",
+        "Bận rộn",
+        "Đẹp trai",
+        "Sạch, đẹp"
+       ],
+       "answer": 2,
+       "explanation": "ハンサム: đẹp trai, từ tiếng Anh handsome."
+      },
+      {
+       "question": "おおきい",
+       "options": [
+        "Nhỏ",
+        "Mới",
+        "To",
+        "Cũ"
+       ],
+       "answer": 2,
+       "explanation": "おおきい（大きい）: to, lớn."
+      },
+      {
+       "question": "ひくい",
+       "options": [
+        "Thấp",
+        "Xấu",
+        "Ngon",
+        "Nóng"
+       ],
+       "answer": 0,
+       "explanation": "ひくい（低い）: thấp."
+      },
+      {
+       "question": "べんり",
+       "options": [
+        "Tiện lợi",
+        "Bất tiện",
+        "Khó",
+        "Yên tĩnh"
+       ],
+       "answer": 0,
+       "explanation": "べんり（便利）: tiện lợi."
+      },
+      {
+       "question": "あたらしい",
+       "options": [
+        "Dễ",
+        "Mới",
+        "Bận rộn",
+        "Cũ"
+       ],
+       "answer": 1,
+       "explanation": "あたらしい（新しい）: mới."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 8,
+   "kind": "kanji",
+   "title": "Bài tập N5 Kanji Cải Thiện: Bài 8",
+   "groups": [
+    {
+     "instruction": "問題１：",
+     "questions": [
+      {
+       "question": "このりんごは　【小さい】ですね。",
+       "options": [
+        "ちさい",
+        "ちいさい",
+        "ちっさい",
+        "ちつさい"
+       ],
+       "answer": 1,
+       "explanation": "Quả táo này nhỏ nhỉ. 小さい（ちいさい）– TIỂU: nhỏ, bé. Tính từ này có âm ちい kéo dài, cần nhớ viết đủ chữ い."
+      },
+      {
+       "question": "ラン先生は タンロン【大学】の 日本語部で 働きます。",
+       "options": [
+        "たいかく",
+        "だいがく",
+        "おおがく",
+        "だいかく"
+       ],
+       "answer": 1,
+       "explanation": "Cô Lan làm việc ở khoa tiếng Nhật của Đại học Thăng Long. 大学（だいがく）– ĐẠI HỌC: trường đại học. 大 đọc だい, 学 đọc がく."
+      },
+      {
+       "question": "来週　【高校】生に　なります。",
+       "options": [
+        "ここ",
+        "こうこ",
+        "ここう",
+        "こうこう"
+       ],
+       "answer": 3,
+       "explanation": "Tuần sau tôi sẽ trở thành học sinh cấp ba. 高校（こうこう）– CAO HIỆU: trường cấp ba. Cả 高 và 校 đều đọc こう, là âm dài. 高校生（こうこうせい）: học sinh cấp ba."
+      },
+      {
+       "question": "日本ごで 　【漢字】が　 むずかしいです。",
+       "options": [
+        "かんじ",
+        "かんし",
+        "かんしゃ",
+        "かんじゃ"
+       ],
+       "answer": 0,
+       "explanation": "Trong tiếng Nhật, chữ Hán rất khó. 漢字（かんじ）– HÁN TỰ: chữ Hán. 漢 đọc かん, 字 đọc じ."
+      },
+      {
+       "question": "わたしは　 ははに 　あたらしい【本】を　 もらいました。",
+       "options": [
+        "はん",
+        "はい",
+        "ほう",
+        "ほん"
+       ],
+       "answer": 3,
+       "explanation": "Tôi được mẹ cho một quyển sách mới. 本（ほん）– BẢN: sách. Đứng một mình với nghĩa quyển sách thì đọc ほん."
+      },
+      {
+       "question": "まつもとさんのうちは　どんなうちですか。 【大きい】うちです。",
+       "options": [
+        "おうきい",
+        "おっきい",
+        "おおきい",
+        "おきい"
+       ],
+       "answer": 2,
+       "explanation": "Nhà của anh Matsumoto là ngôi nhà như thế nào? Là một ngôi nhà lớn. 大きい（おおきい）– ĐẠI: to, lớn. Âm dài của お ở đây viết bằng chữ お, không phải う."
+      },
+      {
+       "question": "むすこは デザインの【学校】で べんきょうします。",
+       "options": [
+        "がっこ",
+        "かっこ",
+        "がっこう",
+        "かっこう"
+       ],
+       "answer": 2,
+       "explanation": "Con trai tôi học ở trường thiết kế. 学校（がっこう）– HỌC HIỆU: trường học. 学 がく đứng trước 校 biến thành がっ (âm ngắt), 校 đọc こう (âm dài)."
+      },
+      {
+       "question": "わたしの　【名字】は　田中です。",
+       "options": [
+        "みょうし",
+        "みょうじ",
+        "みょし",
+        "みょじ"
+       ],
+       "answer": 1,
+       "explanation": "Họ của tôi là Tanaka. 名字（みょうじ）– DANH TỰ: họ (trong họ tên). 名 đọc みょう (âm dài), 字 đọc じ."
+      },
+      {
+       "question": "わたしの いもうとは　ことし　【小学生】です。",
+       "options": [
+        "しょうがくせい",
+        "しょうかくせい",
+        "しゅうがくせい",
+        "しゅうかくせい"
+       ],
+       "answer": 0,
+       "explanation": "Em gái tôi năm nay là học sinh tiểu học. 小学生（しょうがくせい）– TIỂU HỌC SINH: học sinh tiểu học. 小 đọc しょう, 学 đọc がく, 生 đọc せい."
+      },
+      {
+       "question": "ビールを　【三本】　かいました。",
+       "options": [
+        "さんほん",
+        "さんぽん",
+        "さんぼん",
+        "さっぼん"
+       ],
+       "answer": 2,
+       "explanation": "Tôi đã mua ba chai bia. 本 là trợ từ đếm vật dài (chai, bút, cây...). Sau số 3, ほん biến âm thành ぼん: 三本（さんぼん）."
+      },
+      {
+       "question": "わたしは　ラーメンが　【だいすき】です。",
+       "options": [
+        "大好き",
+        "小好き",
+        "少好き",
+        "高好き"
+       ],
+       "answer": 0,
+       "explanation": "Tôi rất thích mì ramen. 大好き（だいすき）– ĐẠI HẢO: rất thích. 大 (to, lớn) đọc だい, 好き đọc すき."
+      },
+      {
+       "question": "えんぴつを　【にほん】　かしてください。",
+       "options": [
+        "日本",
+        "二本",
+        "二木",
+        "日木"
+       ],
+       "answer": 1,
+       "explanation": "Hãy cho tôi mượn hai cây bút chì. えんぴつ là vật dài nên đếm bằng 本. 二本（にほん）– NHỊ BẢN: hai cây."
+      },
+      {
+       "question": "【おとな】に なりたいです。",
+       "options": [
+        "小人",
+        "大人",
+        "少人",
+        "一人"
+       ],
+       "answer": 1,
+       "explanation": "Tôi muốn trở thành người lớn. 大人（おとな）– ĐẠI NHÂN: người lớn. Đây là cách đọc đặc biệt của cả cụm hai chữ, không đọc theo từng chữ."
+      },
+      {
+       "question": "【にほん】ごは　おもしろいです。",
+       "options": [
+        "二木",
+        "日木",
+        "二本",
+        "日本"
+       ],
+       "answer": 3,
+       "explanation": "Tiếng Nhật rất thú vị. 日本（にほん）– NHẬT BẢN: nước Nhật. 日本語（にほんご）: tiếng Nhật."
+      },
+      {
+       "question": "【こうちょう】先生の　はなしを　ききました。",
+       "options": [
+        "校長",
+        "高長",
+        "好長",
+        "子長"
+       ],
+       "answer": 0,
+       "explanation": "Tôi đã nghe bài nói của thầy hiệu trưởng. 校長（こうちょう）– HIỆU TRƯỞNG: hiệu trưởng. 校 (trường học) đọc こう, 長 (người đứng đầu) đọc ちょう."
+      },
+      {
+       "question": "この【じ】は　なんと　よみますか。",
+       "options": [
+        "時",
+        "自",
+        "字",
+        "子"
+       ],
+       "answer": 2,
+       "explanation": "Chữ này đọc là gì? 字（じ）– TỰ: chữ, chữ viết. Câu hỏi về cách đọc nên じ phải là chữ viết."
+      },
+      {
+       "question": "【ほんや】は　ほんが　たくさん　あります。",
+       "options": [
+        "本屋",
+        "木屋",
+        "休屋",
+        "体屋"
+       ],
+       "answer": 0,
+       "explanation": "Hiệu sách có rất nhiều sách. 本屋（ほんや）– BẢN ỐC: hiệu sách. 本 đọc ほん, 屋 đọc や (cửa hàng)."
+      },
+      {
+       "question": "パスポートは　【たいせつ】です。",
+       "options": [
+        "小せつ",
+        "大せつ",
+        "少せつ",
+        "本せつ"
+       ],
+       "answer": 1,
+       "explanation": "Hộ chiếu rất quan trọng. 大切（たいせつ）– ĐẠI THIẾT: quan trọng. Trong từ này 大 đọc たい, không có dấu."
+      },
+      {
+       "question": "【ほん】を　みせてください。",
+       "options": [
+        "校",
+        "字",
+        "木",
+        "本"
+       ],
+       "answer": 3,
+       "explanation": "Hãy cho tôi xem quyển sách. 本（ほん）– BẢN: sách."
+      },
+      {
+       "question": "【しょうがっこう】で　はたらきます。",
+       "options": [
+        "高学校",
+        "中学校",
+        "小学校",
+        "少学校"
+       ],
+       "answer": 2,
+       "explanation": "Tôi làm việc ở trường tiểu học. 小学校（しょうがっこう）– TIỂU HỌC HIỆU: trường tiểu học. 小 là nhỏ, đọc しょう."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 8,
+   "kind": "listening",
+   "title": "Bài tập N5 choukai Bài 8",
+   "groups": [
+    {
+     "instruction": "問題２　グプタさんは{日本人|にほんじん}のうちへ{行|い}きました。{何|なに}をしましたか。{何|なに}を{話|はな}しましたか。",
+     "questions": [
+      {
+       "question": "４）{日本語|にほんご}の{先生|せんせい}は　(　 　) {人|ひと}です。",
+       "options": [
+        "おもしろい",
+        "ハンサムな"
+       ],
+       "answer": 0,
+       "listen": "{日本語|にほんご}の{先生|せんせい}はどんな{人|ひと}ですか。\nとてもおもしろい{先生|せんせい}です。あまりハンサムじゃありませんが。\nそうですか。\nあ、もう４{時|じ}ですね。そろそろ{失礼|しつれい}します。\nきょうはどうもありがとうございました。",
+       "explanation": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 8,
+   "kind": "homework",
+   "title": "Bài tập bài 8",
+   "groups": [
+    {
+     "instruction": "Bài 1 : Nghe và chọn câu trả lời đúng",
+     "questions": [
+      {
+       "question": "",
+       "options": [
+        "かぞくはげんきですか",
+        "かぞくがでんきですか",
+        "かぞくはけんきですか",
+        "かぞくがげんきですか"
+       ],
+       "answer": 0,
+       "listen": "家族は元気ですか。",
+       "explanation": "Gia đình bạn có khỏe không? Audio đọc 家族は元気ですか. Trợ từ chủ đề は và từ げんき (khỏe) đều đúng ở câu 1."
+      },
+      {
+       "question": "",
+       "options": [
+        "あなたのぐにはいまあついですか",
+        "あなたのくにはいまついですか",
+        "あなたのくにはいつあついですか",
+        "あなたのくにはいまあついですか"
+       ],
+       "answer": 3,
+       "listen": "あなたの国は今暑いですか。",
+       "explanation": "Nước bạn bây giờ có nóng không? Audio đọc 国 (くに), 今 (いま: bây giờ) và 暑い (あつい: nóng). Câu 4 đúng cả ba từ."
+      },
+      {
+       "question": "",
+       "options": [
+        "しごうとはおもしろいですか",
+        "しごとはたのしいですか",
+        "じことがおもしろいですか",
+        "しごとはおもしろいですか"
+       ],
+       "answer": 3,
+       "listen": "仕事は面白いですか。",
+       "explanation": "Công việc có thú vị không? Audio đọc 仕事 (しごと) và 面白い (おもしろい), trợ từ は. Câu 4 đúng hết."
+      },
+      {
+       "question": "",
+       "options": [
+        "あなたのぐにはどんなぐにですか",
+        "あなたのくにはどんなくにですか",
+        "あなたのくにはどうですか",
+        "あなたのくにはどんなですか"
+       ],
+       "answer": 1,
+       "listen": "あなたの国はどんな国ですか。",
+       "explanation": "Nước bạn là một đất nước như thế nào? どんな + N: N như thế nào. Audio đọc どんな国ですか, 国 đọc là くに."
+      },
+      {
+       "question": "",
+       "options": [
+        "にほんごがどうですか",
+        "にほんごはどんなですか",
+        "にほんごはどうですか",
+        "にほんごはどうでしたか"
+       ],
+       "answer": 2,
+       "listen": "日本語はどうですか。",
+       "explanation": "Tiếng Nhật thế nào? Nはどうですか: hỏi cảm nhận, đánh giá về N. Audio đọc đúng như câu 3."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 3: Nghe và chọn đúng sai",
+     "questions": [
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 1,
+       "listen": "暑いですね。\nええ。\n冷たいお茶はいかがですか。\nええ、ありがとうございます。\nこれから冷たいお茶を飲みます。",
+       "explanation": "冷たいお茶はいかがですか。– ええ、ありがとうございます。Người được mời đã nhận lời nên sắp uống trà lạnh."
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 0,
+       "listen": "カリナさん、明日何をしますか。\n友達と大阪城へ行きます。\nそうですか、私は先週行きました。\nどんなところですか。\nとてもきれいなところですよ。そして、静かです。\n大阪城はきれいです。そして、にぎやかです。",
+       "explanation": "とてもきれいなところですよ。そして、静かです。Nơi đó đẹp nhưng yên tĩnh (静か), không phải nhộn nhịp (にぎやか)."
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 0,
+       "listen": "もう日本の生活に慣れましたか。\nええ、毎日楽しいです。\n日本の食べ物はどうですか。\nそうですね。おいしいですが、高いです。\n日本の食べ物はおいしいです。そして、安いです。",
+       "explanation": "おいしいですが、高いです。Đồ ăn ngon nhưng đắt (高い), không phải rẻ (安い)."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 4: Chọn từ thích hợp điền vào chỗ trống\n{小|ちい}さい　　　　　{古|ふる}い　　　　　　{易|やさ}しい　　　　　　{忙|いそが}しい　　　　　{暑|あつ}い\n例：タイは　{寒|さむ}いですか。.............いいえ、（　{暑|あつ}い　）です。",
+     "questions": [
+      {
+       "question": "あした　暇ひまですか。..........いいえ、（　　　　　）です。",
+       "options": [
+        "ちいさい",
+        "ふるい",
+        "やさしい",
+        "いそがしい"
+       ],
+       "answer": 3,
+       "explanation": "Ngày mai bạn rảnh không? Không, tôi bận. Trả lời いいえ nên cần từ trái nghĩa với 暇 (rảnh), đó là 忙しい (bận)."
+      },
+      {
+       "question": "あなたの　{会社|かいしゃ}は　{新|あたら}しいですか。.......いいえ、（　　　）です。",
+       "options": [
+        "ちいさい",
+        "ふるい",
+        "やさしい",
+        "いそがしい"
+       ],
+       "answer": 1,
+       "explanation": "Công ty của bạn có mới không? Không, cũ. Trả lời いいえ nên cần từ trái nghĩa với 新しい (mới), đó là 古い (cũ)."
+      },
+      {
+       "question": "{日本語|にほんご}は　{難|むずか}しいですか。..........いいえ、（　　　　）です。",
+       "options": [
+        "ちいさい",
+        "ふるい",
+        "やさしい",
+        "いそがしい"
+       ],
+       "answer": 2,
+       "explanation": "Tiếng Nhật có khó không? Không, dễ. Trả lời いいえ nên cần từ trái nghĩa với 難しい (khó), đó là 易しい (dễ)."
+      },
+      {
+       "question": "あなたの　うちは　{大|おお}きいですか。........いいえ、（　　　　　）です。",
+       "options": [
+        "ちいさい",
+        "ふるい",
+        "やさしい",
+        "いそがしい"
+       ],
+       "answer": 0,
+       "explanation": "Nhà bạn có to không? Không, nhỏ. Trả lời いいえ nên cần từ trái nghĩa với 大きい (to), đó là 小さい (nhỏ)."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 5: Chọn từ thích hợp điền vào chỗ trống\n例：{日本|にほん}の　{食|た}べ{物|もの}は安いですか。\n........いいえ、（　{安|やす}くないです　）。とても　{高|たか}いです。",
+     "questions": [
+      {
+       "question": "あなたの　パソコンは　{新|あたら}しいですか。\n..........いいえ、（　　　　　　　　　）。{古|ふる}いです。",
+       "options": [
+        "あたらしくないです",
+        "あたらしいです"
+       ],
+       "answer": 0,
+       "explanation": "Máy tính của bạn có mới không? Không, không mới. Cũ rồi. Tính từ い dạng phủ định: bỏ い, thêm くないです. 新しい → 新しくないです. Câu trả lời bắt đầu bằng いいえ và tiếp theo là 古いです."
+      },
+      {
+       "question": "イギリスは　{今|いま}　{暑|あつ}いですか。\n..........いいえ、あまり（　　　　　　　　）。",
+       "options": [
+        "あつくないです",
+        "あついです"
+       ],
+       "answer": 0,
+       "explanation": "Nước Anh bây giờ có nóng không? Không, không nóng lắm. あまり + phủ định: không... lắm. Tính từ い phủ định: 暑い → 暑くないです."
+      },
+      {
+       "question": "{大阪|おおさか}は　{静|しず}かですか。\n.........いいえ、（　　　　　　　　　）。とても　にぎやかです。",
+       "options": [
+        "しずかです",
+        "しずかじゃありません"
+       ],
+       "answer": 1,
+       "explanation": "Osaka có yên tĩnh không? Không, không yên tĩnh. Rất nhộn nhịp. Tính từ な dạng phủ định: bỏ です, thêm じゃありません. 静かです → 静かじゃありません. Câu tiếp theo là とても にぎやかです."
+      },
+      {
+       "question": "この　{手帳|てちょう}は　{便利|べんり}ですか。\n.......いいえ、あまり（　　　　　　　　　　）。",
+       "options": [
+        "べんりです",
+        "べんりじゃありません"
+       ],
+       "answer": 1,
+       "explanation": "Cuốn sổ tay này có tiện không? Không, không tiện lắm. あまり + phủ định: không... lắm. Tính từ な phủ định: 便利です → 便利じゃありません."
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 6: Chia về thể phù hợp với câu\n例：ワンさんは（　{元気|げんき}です→ {元気|げんき}な　）人です。",
+     "questions": [
+      {
+       "question": "インドネシアは（　{暑|あつ}いです→ ）{国|くに}です。",
+       "options": [
+        "あつい",
+        "あついな",
+        "あつく"
+       ],
+       "answer": 0,
+       "explanation": "Indonesia là một đất nước nóng. Tính từ い + N: giữ nguyên い, bỏ です. 暑い + 国 = 暑い国."
+      },
+      {
+       "question": "富士山は（　{有名|ゆうめい}です→ ）{山|やま}です。",
+       "options": [
+        "ゆうめいな",
+        "ゆうめいの",
+        "ゆうめい"
+       ],
+       "answer": 0,
+       "explanation": "Núi Phú Sĩ là ngọn núi nổi tiếng. Tính từ な + N: thêm な trước danh từ. 有名 + な + 山 = 有名な山."
+      },
+      {
+       "question": "{東京|とうきょう}は（　おもしろいです→ ）{町|まち}です。",
+       "options": [
+        "おもしろくて",
+        "おもしろいな",
+        "おもしろい"
+       ],
+       "answer": 2,
+       "explanation": "Tokyo là một thành phố thú vị. Tính từ い + N: giữ nguyên い, bỏ です. おもしろい + 町."
+      },
+      {
+       "question": "山で（きれいです→ ）{花|はな}を　みました。",
+       "options": [
+        "きれいに",
+        "きれいな",
+        "きれい"
+       ],
+       "answer": 1,
+       "explanation": "Tôi đã ngắm những bông hoa đẹp ở trên núi. きれい là tính từ な dù tận cùng bằng い, nên trước danh từ phải thêm な: きれいな花."
+      },
+      {
+       "question": "（　{新|あたら}しいです→ ）くるまを{買|か}いました。",
+       "options": [
+        "あたらしいの",
+        "あたらしい",
+        "あたらしく"
+       ],
+       "answer": 1,
+       "explanation": "Tôi đã mua một chiếc ô tô mới. Tính từ い + N: giữ nguyên い, bỏ です. 新しい + くるま."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 9,
+   "kind": "vocabulary",
+   "title": "Bài tập N5 TỪ VỰNG - BÀI 9",
+   "groups": [
+    {
+     "instruction": "",
+     "questions": [
+      {
+       "question": "Biết, hiểu",
+       "options": [
+        "あります",
+        "おわります",
+        "わかります",
+        "おきます"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "わかります（分かります）: hiểu, biết. Đi với trợ từ が: にほんごがわかります."
+      },
+      {
+       "question": "Ghét",
+       "options": [
+        "きらい",
+        "きれい",
+        "すき",
+        "へた"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "きらい（嫌い）: ghét, không thích; là tính từ đuôi な."
+      },
+      {
+       "question": "Giỏi",
+       "options": [
+        "へた",
+        "じょうず",
+        "すてき",
+        "すき"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "じょうず（上手）: giỏi, khéo. Ví dụ りょうりがじょうずです: nấu ăn giỏi."
+      },
+      {
+       "question": "Du lịch",
+       "options": [
+        "りょうこ",
+        "りょこう",
+        "りょこ",
+        "りよこう"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "りょこう（旅行）: du lịch. りょ là âm ngắn, こう là trường âm."
+      },
+      {
+       "question": "Bóng chày",
+       "options": [
+        "ダンス",
+        "やきゅう",
+        "サッカー",
+        "かぶき"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "やきゅう（野球）: bóng chày."
+      },
+      {
+       "question": "Đồ ăn",
+       "options": [
+        "のみもの",
+        "かいもの",
+        "たべもの",
+        "しなもの"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "たべもの（食べ物）: đồ ăn. たべ từ たべます (ăn), もの là đồ vật."
+      },
+      {
+       "question": "Âm nhạc",
+       "options": [
+        "うた",
+        "おんがく",
+        "カラオケ",
+        "かしゅ"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "おんがく（音楽）: âm nhạc."
+      },
+      {
+       "question": "Bài hát",
+       "options": [
+        "うた",
+        "おんがく",
+        "カラオケ",
+        "かしゅ"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "うた（歌）: bài hát. Hát là うたをうたいます."
+      },
+      {
+       "question": "Tiền lẻ",
+       "options": [
+        "おかね",
+        "こまかいおかね",
+        "ようじ",
+        "やくそく"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "こまかいおかね（細かいお金）: tiền lẻ. こまかい là nhỏ, vụn; おかね là tiền."
+      },
+      {
+       "question": "Việc bận",
+       "options": [
+        "じかん",
+        "こまかいおかね",
+        "ようじ",
+        "やくそく"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "ようじ（用事）: việc bận, việc riêng cần làm."
+      },
+      {
+       "question": "じかん",
+       "options": [
+        "Thời gian",
+        "Việc bận",
+        "Lời hứa",
+        "Kí túc xá"
+       ],
+       "answer": 0,
+       "explanation": "じかん（時間）: thời gian."
+      },
+      {
+       "question": "へた",
+       "options": [
+        "Giỏi",
+        "Dở kém",
+        "Thích",
+        "Ghét"
+       ],
+       "answer": 1,
+       "explanation": "へた（下手）: dở, kém; là tính từ đuôi な."
+      },
+      {
+       "question": "ジャズ",
+       "options": [
+        "Classic",
+        "Jazz",
+        "Pop",
+        "Rock"
+       ],
+       "answer": 1,
+       "explanation": "ジャズ: nhạc Jazz, viết katakana theo tiếng Anh jazz."
+      },
+      {
+       "question": "コンサート",
+       "options": [
+        "Du lịch",
+        "Buổi hòa nhạc",
+        "Nấu ăn",
+        "Vé"
+       ],
+       "answer": 1,
+       "explanation": "コンサート: buổi hòa nhạc (từ tiếng Anh concert)."
+      },
+      {
+       "question": "スポーツ",
+       "options": [
+        "Bóng chày",
+        "Đá bóng",
+        "Nhảy",
+        "Thể thao"
+       ],
+       "answer": 3,
+       "explanation": "スポーツ: thể thao nói chung (từ tiếng Anh sport)."
+      },
+      {
+       "question": "やくそく",
+       "options": [
+        "Việc bận",
+        "Cuộc hẹn",
+        "Một",
+        "Ít nhiều"
+       ],
+       "answer": 1,
+       "explanation": "やくそく（約束）: cuộc hẹn, lời hứa."
+      },
+      {
+       "question": "ごしゅじん",
+       "options": [
+        "Vợ ( mình)",
+        "Chồng (mình)",
+        "Vợ (người khác)",
+        "Chồng (người khác)"
+       ],
+       "answer": 3,
+       "explanation": "ごしゅじん（ご主人）: chồng của người khác, cách nói kính trọng có ご ở đầu."
+      },
+      {
+       "question": "つま",
+       "options": [
+        "Vợ ( mình)",
+        "Chồng (mình)",
+        "Vợ (người khác)",
+        "Chồng (người khác)"
+       ],
+       "answer": 0,
+       "explanation": "つま（妻）: vợ của mình, dùng khi nói với người khác về vợ mình."
+      },
+      {
+       "question": "ぜんぜん",
+       "options": [
+        "Rất",
+        "Đại khái",
+        "Hoàn toàn không",
+        "Không...lắm"
+       ],
+       "answer": 2,
+       "explanation": "ぜんぜん（全然）: hoàn toàn không, đi với thể phủ định, ví dụ ぜんぜんわかりません: hoàn toàn không hiểu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 9,
+   "kind": "kanji",
+   "title": "Bài tập N5 Kanji Cải Thiện: Bài 9",
+   "groups": [
+    {
+     "instruction": "問題１：",
+     "questions": [
+      {
+       "question": "わたしは 【来週】ようじが あります。",
+       "options": [
+        "きんしゅう",
+        "きしゅう",
+        "らいしゅう",
+        "らしゅう"
+       ],
+       "answer": 2,
+       "explanation": "Tuần sau tôi có việc bận. 来週（らいしゅう）– LAI CHU: tuần sau. 来 đọc らい, 週 đọc しゅう."
+      },
+      {
+       "question": "わたしの【国】は ベトナムです。",
+       "options": [
+        "くに",
+        "くんに",
+        "こく"
+       ],
+       "answer": 0,
+       "explanation": "Đất nước của tôi là Việt Nam. 国（くに）– QUỐC: đất nước. Đứng một mình thì đọc theo âm thuần Nhật くに."
+      },
+      {
+       "question": "あねは【旅行】が 好きです。",
+       "options": [
+        "りょうこ",
+        "りょうこう",
+        "りょこう",
+        "りょこ"
+       ],
+       "answer": 2,
+       "explanation": "Chị gái tôi thích đi du lịch. 旅行（りょこう）– LỮ HÀNH: du lịch. 旅 đọc りょ (âm ngắn), 行 đọc こう (âm dài)."
+      },
+      {
+       "question": "【来月】　タイへ　旅行します",
+       "options": [
+        "らしゅう",
+        "らげつ",
+        "らいがつ",
+        "らいげつ"
+       ],
+       "answer": 3,
+       "explanation": "Tháng sau tôi đi du lịch Thái Lan. 来月（らいげつ）– LAI NGUYỆT: tháng sau. 月 ở đây đọc げつ."
+      },
+      {
+       "question": "リーさんは 来年の四月に　【帰国】します。",
+       "options": [
+        "きこく",
+        "きごく",
+        "ぎこく",
+        "ぎごく"
+       ],
+       "answer": 0,
+       "explanation": "Anh Lee sẽ về nước vào tháng 4 năm sau. 帰国（きこく）– QUY QUỐC: về nước. 帰 đọc き, 国 đọc こく, không có âm đục."
+      },
+      {
+       "question": "あの人は 日本【人】じゃありません。タイ人です。",
+       "options": [
+        "にん",
+        "じん",
+        "ひと",
+        "じ"
+       ],
+       "answer": 1,
+       "explanation": "Người kia không phải người Nhật. Là người Thái. Tên nước + 人 đọc じん để chỉ quốc tịch: 日本人（にほんじん）: người Nhật."
+      },
+      {
+       "question": "来月 おばあさんのうちへ　【行きます】。",
+       "options": [
+        "きます",
+        "いきます",
+        "かえります",
+        "こきます"
+       ],
+       "answer": 1,
+       "explanation": "Tháng sau tôi sẽ đi đến nhà bà. 行きます（いきます）– HÀNH: đi."
+      },
+      {
+       "question": "わたしは 【一人】で コンサートへ 行きます。",
+       "options": [
+        "いちじん",
+        "いちにん",
+        "いちひと",
+        "ひとり"
+       ],
+       "answer": 3,
+       "explanation": "Tôi đi xem hòa nhạc một mình. 一人（ひとり）: một người. Đây là cách đọc đặc biệt; 一人で: một mình."
+      },
+      {
+       "question": "わたしは　去年の　三月に　【来日】しました。",
+       "options": [
+        "らいげつ",
+        "らいがつ",
+        "らいにち",
+        "らいねん"
+       ],
+       "answer": 2,
+       "explanation": "Tôi đã đến Nhật vào tháng 3 năm ngoái. 来日（らいにち）– LAI NHẬT: đến Nhật Bản. 日 ở đây đọc にち."
+      },
+      {
+       "question": "わたしは 【中国】の 料理が すきです。",
+       "options": [
+        "ちゅうこく",
+        "ちゅうごく",
+        "ちゅうくに",
+        "ちゅうぐに"
+       ],
+       "answer": 1,
+       "explanation": "Tôi thích món ăn Trung Quốc. 中国（ちゅうごく）– TRUNG QUỐC: Trung Quốc. 国 đứng sau 中 đọc đục thành ごく."
+      },
+      {
+       "question": "ベトナムの　【じんこう】は　なんにんですか。",
+       "options": [
+        "入口",
+        "行口",
+        "人口",
+        "来口"
+       ],
+       "answer": 2,
+       "explanation": "Dân số Việt Nam là bao nhiêu người? 人口（じんこう）– NHÂN KHẨU: dân số. 人 đọc じん, 口 đọc こう."
+      },
+      {
+       "question": "この学校で　【がいこく】じんが　おおいです。",
+       "options": [
+        "外高",
+        "外国",
+        "外周",
+        "外園"
+       ],
+       "answer": 1,
+       "explanation": "Ở trường này có nhiều người nước ngoài. 外国（がいこく）– NGOẠI QUỐC: nước ngoài. 外国人: người nước ngoài."
+      },
+      {
+       "question": "【ぎんこう】まで　三十分　かかります。",
+       "options": [
+        "銀来",
+        "銀人",
+        "銀口",
+        "銀行"
+       ],
+       "answer": 3,
+       "explanation": "Đến ngân hàng mất 30 phút. 銀行（ぎんこう）– NGÂN HÀNH: ngân hàng. 銀 đọc ぎん, 行 đọc こう."
+      },
+      {
+       "question": "【ひこうき】で　フランスへ　いきました。",
+       "options": [
+        "飛来機",
+        "飛帰機",
+        "飛人機",
+        "飛行機"
+       ],
+       "answer": 3,
+       "explanation": "Tôi đã đi Pháp bằng máy bay. 飛行機（ひこうき）– PHI HÀNH CƠ: máy bay. Chữ giữa là 行, đọc こう."
+      },
+      {
+       "question": "毎日　六時に　うちへ　【かえります】。",
+       "options": [
+        "帰ります",
+        "行きます",
+        "来ます",
+        "見ます"
+       ],
+       "answer": 0,
+       "explanation": "Mỗi ngày tôi về nhà lúc 6 giờ. 帰ります（かえります）– QUY: trở về."
+      },
+      {
+       "question": "かぞくは　【さんにん】です。",
+       "options": [
+        "三入",
+        "三人",
+        "二入",
+        "二人"
+       ],
+       "answer": 1,
+       "explanation": "Gia đình tôi có ba người. 三人（さんにん）– TAM NHÂN: ba người. 人 (người) khi đếm từ ba người trở lên đọc にん."
+      },
+      {
+       "question": "あには 3か月前に 日本へ 【きました】。",
+       "options": [
+        "行きました",
+        "来ました",
+        "帰りました",
+        "買いました"
+       ],
+       "answer": 1,
+       "explanation": "Anh trai tôi đã đến Nhật ba tháng trước. 来ました（きました）– LAI: đã đến."
+      },
+      {
+       "question": "あの【ひと】はだれですか。",
+       "options": [
+        "行",
+        "来",
+        "方",
+        "人"
+       ],
+       "answer": 3,
+       "explanation": "Người kia là ai vậy? 人（ひと）– NHÂN: người."
+      },
+      {
+       "question": "【しょうらい】は　何を　したいですか。",
+       "options": [
+        "しょう行",
+        "しょう帰",
+        "しょう来",
+        "しょう人"
+       ],
+       "answer": 2,
+       "explanation": "Trong tương lai bạn muốn làm gì? 将来（しょうらい）– TƯƠNG LAI: tương lai. Chữ 来 đọc らい."
+      },
+      {
+       "question": "【かんこく】は　どんなくにですか。",
+       "options": [
+        "韓国",
+        "韓人",
+        "韓行",
+        "韓来"
+       ],
+       "answer": 0,
+       "explanation": "Hàn Quốc là đất nước như thế nào? 韓国（かんこく）– HÀN QUỐC: Hàn Quốc. 国 đọc こく."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 12,
+   "kind": "vocabulary",
+   "title": "Bài tập N5 TỪ VỰNG - BÀI 12",
+   "groups": [
+    {
+     "instruction": "",
+     "questions": [
+      {
+       "question": "Nhiều (người)",
+       "options": [
+        "おおい",
+        "おおきい",
+        "すくない",
+        "ちいさい"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "おおい（多い）: nhiều. Ví dụ: 人が おおい (Đông người)."
+      },
+      {
+       "question": "Thời tiết",
+       "options": [
+        "ふゆ",
+        "さしみ",
+        "てんき",
+        "せかい"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "てんき（天気）: thời tiết."
+      },
+      {
+       "question": "Nghệ thuật cắm hoa",
+       "options": [
+        "もみじ",
+        "はな",
+        "おすし",
+        "いけばな"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "いけばな（生け花）: nghệ thuật cắm hoa của Nhật."
+      },
+      {
+       "question": "Nặng",
+       "options": [
+        "おもい",
+        "かんたん",
+        "あまい",
+        "むずかしい"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "おもい（重い）: nặng, trái nghĩa với かるい (nhẹ)."
+      },
+      {
+       "question": "Mùa hè",
+       "options": [
+        "くうこう",
+        "なつ",
+        "あき",
+        "はる"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "なつ（夏）: mùa hè."
+      },
+      {
+       "question": "Gần",
+       "options": [
+        "ちかい",
+        "すくない",
+        "おおい",
+        "とおい"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "ちかい（近い）: gần, trái nghĩa với とおい (xa)."
+      },
+      {
+       "question": "Hơn hẳn, suốt",
+       "options": [
+        "はじめて",
+        "とりにく",
+        "すきやき",
+        "ずっと"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "ずっと: hơn hẳn (khi so sánh), suốt (một thời gian dài). Ví dụ: Aの ほうが ずっと 大きいです (A lớn hơn hẳn)."
+      },
+      {
+       "question": "Cả hai",
+       "options": [
+        "どちら",
+        "どちらか",
+        "どちらも",
+        "どこも"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "どちらも: cả hai, cái nào trong hai cái cũng."
+      },
+      {
+       "question": "Khách sạn",
+       "options": [
+        "レモン",
+        "ホテル",
+        "パーティー",
+        "きせつ"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "ホテル: khách sạn, bắt nguồn từ tiếng Anh hotel."
+      },
+      {
+       "question": "あたたかい",
+       "options": [
+        "Nóng",
+        "Cay",
+        "Ngọt",
+        "Ấm"
+       ],
+       "answer": 3,
+       "explanation": "あたたかい（暖かい）: ấm áp."
+      },
+      {
+       "question": "ぎゅうにく",
+       "options": [
+        "Thịt bò",
+        "Thịt gà",
+        "Thịt heo",
+        "Thịt"
+       ],
+       "answer": 0,
+       "explanation": "ぎゅうにく（牛肉）: thịt bò. 牛 là con bò, 肉 là thịt."
+      },
+      {
+       "question": "かんたん",
+       "options": [
+        "Khó",
+        "Dễ, đơn giản",
+        "Ấm",
+        "Nhẹ"
+       ],
+       "answer": 1,
+       "explanation": "かんたん（簡単）: dễ, đơn giản."
+      },
+      {
+       "question": "はじめて",
+       "options": [
+        "Nhất",
+        "Chanh",
+        "Hơn hẳn, suốt",
+        "Lần đầu tiên"
+       ],
+       "answer": 3,
+       "explanation": "はじめて（初めて）: lần đầu tiên."
+      },
+      {
+       "question": "ゆき",
+       "options": [
+        "Mưa",
+        "Tuyết",
+        "Có mây",
+        "Thời tiết"
+       ],
+       "answer": 1,
+       "explanation": "ゆき（雪）: tuyết."
+      },
+      {
+       "question": "おそい",
+       "options": [
+        "Chậm, muộn",
+        "Nhanh, sớm",
+        "Xa",
+        "Gần"
+       ],
+       "answer": 0,
+       "explanation": "おそい（遅い）: chậm, muộn, trái nghĩa với はやい."
+      },
+      {
+       "question": "うみ",
+       "options": [
+        "Lễ hội",
+        "Cây lá đỏ",
+        "Mùa",
+        "Biển"
+       ],
+       "answer": 3,
+       "explanation": "うみ（海）: biển."
+      },
+      {
+       "question": "はる",
+       "options": [
+        "Mùa đông",
+        "Mùa hè",
+        "Mùa xuân",
+        "Mùa thu"
+       ],
+       "answer": 2,
+       "explanation": "はる（春）: mùa xuân."
+      },
+      {
+       "question": "パーティー",
+       "options": [
+        "Nhẹ",
+        "Tiệc",
+        "Thế giới",
+        "Chanh"
+       ],
+       "answer": 1,
+       "explanation": "パーティー: bữa tiệc, bắt nguồn từ tiếng Anh party."
+      },
+      {
+       "question": "すずしい",
+       "options": [
+        "Ấm",
+        "Cay",
+        "Ngọt",
+        "Mát"
+       ],
+       "answer": 3,
+       "explanation": "すずしい（涼しい）: mát mẻ (thời tiết)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 12,
+   "kind": "kanji",
+   "title": "Bài tập N5 Kanji Cải Thiện: Bài 12",
+   "groups": [
+    {
+     "instruction": "問題１：",
+     "questions": [
+      {
+       "question": "【午前】　８時に　学校へ　行きます。",
+       "options": [
+        "ごご",
+        "ごせ",
+        "ごぜん",
+        "ごせん"
+       ],
+       "answer": 2,
+       "explanation": "Tôi đến trường lúc 8 giờ sáng. 午前（ごぜん）– NGỌ TIỀN: buổi sáng, trước 12 giờ trưa. 午 đọc ご, 前 đọc ぜん (âm đục)."
+      },
+      {
+       "question": "バスは　【後】　10分で　来ます。",
+       "options": [
+        "おと",
+        "きと",
+        "いと",
+        "あと"
+       ],
+       "answer": 3,
+       "explanation": "Xe buýt 10 phút nữa sẽ đến. 後（あと）– HẬU: sau, nữa. 後 + khoảng thời gian = còn... nữa."
+      },
+      {
+       "question": "むすこは　いま 　【外国】に　います。",
+       "options": [
+        "うちこく",
+        "かいこうく",
+        "かいこく",
+        "がいこく"
+       ],
+       "answer": 3,
+       "explanation": "Con trai tôi bây giờ đang ở nước ngoài. 外国（がいこく）– NGOẠI QUỐC: nước ngoài. 外 đọc がい (âm đục), 国 đọc こく."
+      },
+      {
+       "question": "田中さんは 三十分前に 【出かけ】ました。",
+       "options": [
+        "でかけ",
+        "いれかけ",
+        "だかけ",
+        "はいかけ"
+       ],
+       "answer": 0,
+       "explanation": "Anh Tanaka đã ra ngoài từ 30 phút trước. 出かける（でかける）: ra ngoài, đi ra ngoài. 出 đọc で."
+      },
+      {
+       "question": "日本では【入学】期は 3つ あります。",
+       "options": [
+        "にゅうがく",
+        "にゅうかく",
+        "しゅっがく",
+        "しゅっかく"
+       ],
+       "answer": 0,
+       "explanation": "Ở Nhật có 3 kỳ nhập học. 入学（にゅうがく）– NHẬP HỌC. 入 đọc にゅう, 学 đọc がく (âm đục)."
+      },
+      {
+       "question": "学校の　【前】に　喫茶店が　あります。",
+       "options": [
+        "した",
+        "まえ",
+        "あと",
+        "そと"
+       ],
+       "answer": 1,
+       "explanation": "Phía trước trường có quán cà phê. 前（まえ）– TIỀN: phía trước. 学校の前 = trước trường."
+      },
+      {
+       "question": "【外】は さむいですか。",
+       "options": [
+        "なか",
+        "そと",
+        "はい",
+        "で"
+       ],
+       "answer": 1,
+       "explanation": "Bên ngoài có lạnh không? 外（そと）– NGOẠI: bên ngoài."
+      },
+      {
+       "question": "彼は　私の　【後ろ】に　立ちます。",
+       "options": [
+        "うじろ",
+        "あとろ",
+        "うしろ",
+        "まえろ"
+       ],
+       "answer": 2,
+       "explanation": "Anh ấy đứng phía sau tôi. 後ろ（うしろ）– HẬU: phía sau."
+      },
+      {
+       "question": "アミさんは きのう パーティーを 【出席】しましたか。",
+       "options": [
+        "だせき",
+        "でせき",
+        "しゅつせき",
+        "しゅっせき"
+       ],
+       "answer": 3,
+       "explanation": "Hôm qua bạn Ami có dự tiệc không? 出席（しゅっせき）– XUẤT TỊCH: tham dự, có mặt. 出 đọc しゅっ (âm ngắt), 席 đọc せき."
+      },
+      {
+       "question": "かばんに たいせつなものを 【入れ】ました。",
+       "options": [
+        "うれ",
+        "はいれ",
+        "いれ",
+        "だれ"
+       ],
+       "answer": 2,
+       "explanation": "Tôi đã cho đồ quan trọng vào cặp. 入れる（いれる）: cho vào, bỏ vào. Có tân ngữ たいせつなものを nên cần ngoại động từ 入れる."
+      },
+      {
+       "question": "へやを　【でて】　トイレへ　行きます。",
+       "options": [
+        "入って",
+        "出て",
+        "上て",
+        "下て"
+       ],
+       "answer": 1,
+       "explanation": "Tôi ra khỏi phòng rồi đi vệ sinh. 出る（でる）: ra, rời khỏi. へやを出る = ra khỏi phòng."
+      },
+      {
+       "question": "喫茶店に　【はいり】ます。",
+       "options": [
+        "出り",
+        "右り",
+        "左り",
+        "入り"
+       ],
+       "answer": 3,
+       "explanation": "Tôi vào quán cà phê. 入る（はいる）: đi vào. 喫茶店に入ります = vào quán cà phê."
+      },
+      {
+       "question": "このてがみを　【だして】ください。",
+       "options": [
+        "出して",
+        "入して",
+        "行て",
+        "来て"
+       ],
+       "answer": 0,
+       "explanation": "Hãy gửi lá thư này giúp tôi. 出す（だす）: gửi, lấy ra. てがみを出す = gửi thư."
+      },
+      {
+       "question": "あの人は　【がいこくじん】です。",
+       "options": [
+        "外国入",
+        "中国人",
+        "外国人",
+        "入国人"
+       ],
+       "answer": 2,
+       "explanation": "Người kia là người nước ngoài. 外国人（がいこくじん）– NGOẠI QUỐC NHÂN: người nước ngoài. 人 đọc じん."
+      },
+      {
+       "question": "【でぐち】は　まっすぐ　いって　右に　あります。",
+       "options": [
+        "出口",
+        "入口",
+        "人口",
+        "来口"
+       ],
+       "answer": 0,
+       "explanation": "Lối ra thì đi thẳng rồi nằm bên phải. 出口（でぐち）– XUẤT KHẨU: lối ra. 出 đọc で, 口 đọc ぐち (âm đục)."
+      },
+      {
+       "question": "ミラさんは　きのうのばん　【にゅういん】しました。",
+       "options": [
+        "寺院",
+        "人院",
+        "出院",
+        "入院"
+       ],
+       "answer": 3,
+       "explanation": "Bạn Mira đã nhập viện tối hôm qua. 入院（にゅういん）– NHẬP VIỆN. 入 đọc にゅう, 院 đọc いん."
+      },
+      {
+       "question": "今　お父さんは　【かいがい】で　はたらいています。",
+       "options": [
+        "海外",
+        "海入",
+        "海出",
+        "海中"
+       ],
+       "answer": 0,
+       "explanation": "Hiện giờ bố tôi đang làm việc ở nước ngoài. 海外（かいがい）– HẢI NGOẠI: nước ngoài. 海 đọc かい, 外 đọc がい."
+      },
+      {
+       "question": "ぶちょうは　今　【がいしゅつ】ちゅうです。",
+       "options": [
+        "内出",
+        "内入",
+        "外出",
+        "外入"
+       ],
+       "answer": 2,
+       "explanation": "Trưởng phòng hiện đang đi ra ngoài. 外出（がいしゅつ）– NGOẠI XUẤT: ra ngoài. 外 đọc がい, 出 đọc しゅつ. 外出中 = đang ra ngoài."
+      },
+      {
+       "question": "【いりぐち】は　どこですか。",
+       "options": [
+        "出口",
+        "入口",
+        "外口",
+        "内口"
+       ],
+       "answer": 1,
+       "explanation": "Lối vào ở đâu vậy? 入口（いりぐち）– NHẬP KHẨU: lối vào. 入 đọc いり, 口 đọc ぐち."
+      },
+      {
+       "question": "【ごご】　２時に　映画を　見ます。",
+       "options": [
+        "午前",
+        "午入",
+        "午出",
+        "午後"
+       ],
+       "answer": 3,
+       "explanation": "Tôi xem phim lúc 2 giờ chiều. 午後（ごご）– NGỌ HẬU: buổi chiều, sau 12 giờ trưa. 午 đọc ご, 後 đọc ご."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 14,
+   "kind": "kanji",
+   "title": "Bài tập N5 Kanji Cải Thiện: Bài 14",
+   "groups": [
+    {
+     "instruction": "問題１：",
+     "questions": [
+      {
+       "question": "プールで 【耳】に 水が はいります。",
+       "options": [
+        "あし",
+        "くち",
+        "て",
+        "みみ"
+       ],
+       "answer": 3,
+       "explanation": "Ở bể bơi nước vào tai. 耳（みみ）– NHĨ: tai."
+      },
+      {
+       "question": "りゅうがくの　【目的】は　何ですか。",
+       "options": [
+        "もくてき",
+        "もってき",
+        "めいてき",
+        "めてき"
+       ],
+       "answer": 0,
+       "explanation": "Mục đích du học của bạn là gì? 目的（もくてき）– MỤC ĐÍCH. 目 đọc もく, 的 đọc てき."
+      },
+      {
+       "question": "日本人は　 【手】で　すしや　 おにぎりを　たべます。",
+       "options": [
+        "て",
+        "め",
+        "みみ",
+        "くち"
+       ],
+       "answer": 0,
+       "explanation": "Người Nhật ăn sushi và cơm nắm bằng tay. 手（て）– THỦ: tay. Nで = bằng N, 手で = bằng tay."
+      },
+      {
+       "question": "アジアの　【人口】は 　何人ですか。",
+       "options": [
+        "じんくち",
+        "じんぐち",
+        "じんこう",
+        "にんこう"
+       ],
+       "answer": 2,
+       "explanation": "Dân số châu Á là bao nhiêu người? 人口（じんこう）– NHÂN KHẨU: dân số. 人 đọc じん, 口 đọc こう."
+      },
+      {
+       "question": "人の【悪口】は　言わないことです。",
+       "options": [
+        "わるぐち",
+        "わるみみ",
+        "わるて",
+        "わるめ"
+       ],
+       "answer": 0,
+       "explanation": "Không nên nói xấu người khác. 悪口（わるぐち）: lời nói xấu. 悪 đọc わる, 口 đọc ぐち (âm đục)."
+      },
+      {
+       "question": "Son Tungさんは 　ゆうめいな　【歌手】ですね。",
+       "options": [
+        "かしゅう",
+        "かしゅ",
+        "かじゅう",
+        "かじゅ"
+       ],
+       "answer": 1,
+       "explanation": "Sơn Tùng là ca sĩ nổi tiếng nhỉ. 歌手（かしゅ）– CA THỦ: ca sĩ. 歌 đọc か, 手 đọc しゅ (âm ngắn)."
+      },
+      {
+       "question": "りょうりは　とても　【下手】です。",
+       "options": [
+        "じょうず",
+        "へた",
+        "みぎて",
+        "にがて"
+       ],
+       "answer": 1,
+       "explanation": "Tôi nấu ăn rất kém. 下手（へた）: kém, dở. Đây là cách đọc đặc biệt của cả từ."
+      },
+      {
+       "question": "わたしは　母に　【口紅】を　あげました。",
+       "options": [
+        "こべに",
+        "こうべに",
+        "ぐちべに",
+        "くちべに"
+       ],
+       "answer": 3,
+       "explanation": "Tôi đã tặng mẹ thỏi son. 口紅（くちべに）: son môi. 口 đọc くち, 紅 đọc べに."
+      },
+      {
+       "question": "【足】が　いたいですから、きょう　学校へ　いきません。",
+       "options": [
+        "あし",
+        "て",
+        "みみ",
+        "め"
+       ],
+       "answer": 0,
+       "explanation": "Chân tôi đau nên hôm nay không đến trường. 足（あし）– TÚC: chân."
+      },
+      {
+       "question": "しんじゅくは しぶやから　いくつ【目】の　えきですか。",
+       "options": [
+        "て",
+        "め",
+        "くち",
+        "あし"
+       ],
+       "answer": 1,
+       "explanation": "Shinjuku là ga thứ mấy tính từ Shibuya? 目（め）đứng sau số đếm chỉ thứ tự: いくつ目 = thứ mấy, 三つ目 = thứ ba."
+      },
+      {
+       "question": "きょねんの　【もく】ひょうを　たっせいしました。",
+       "options": [
+        "目",
+        "口",
+        "木",
+        "手"
+       ],
+       "answer": 0,
+       "explanation": "Tôi đã đạt được mục tiêu năm ngoái. 目標（もくひょう）– MỤC TIÊU. 目 đọc もく."
+      },
+      {
+       "question": "ジョンさんは　テニスが　【じょうず】です。",
+       "options": [
+        "左足",
+        "右手",
+        "下手",
+        "上手"
+       ],
+       "answer": 3,
+       "explanation": "Anh John chơi tennis giỏi. 上手（じょうず）: giỏi. N が上手です = giỏi N."
+      },
+      {
+       "question": "ふたりの　女の子が　まど【ぐち】と　じてんしゃの間に\n立っています。",
+       "options": [
+        "目",
+        "口",
+        "耳",
+        "足"
+       ],
+       "answer": 1,
+       "explanation": "Hai cô bé đang đứng giữa quầy giao dịch và chiếc xe đạp. 窓口（まどぐち）: quầy giao dịch, ô cửa. 口 đọc ぐち do biến âm khi đứng sau từ khác."
+      },
+      {
+       "question": "国の　ともだちに　【てがみ】を　かきます。",
+       "options": [
+        "目紙",
+        "口紙",
+        "耳紙",
+        "手紙"
+       ],
+       "answer": 3,
+       "explanation": "Tôi viết thư cho bạn ở quê nhà. 手紙（てがみ）– THỦ CHỈ: bức thư. 手 đọc て, 紙 đọc がみ."
+      },
+      {
+       "question": "【くち】を　あけてください。",
+       "options": [
+        "足",
+        "口",
+        "耳",
+        "手紙"
+       ],
+       "answer": 1,
+       "explanation": "Hãy mở miệng ra. 口（くち）– KHẨU: miệng. 口をあける = há miệng."
+      },
+      {
+       "question": "教室の　いすは　【たりません】。",
+       "options": [
+        "行りません",
+        "足りません",
+        "帰りません",
+        "来りません"
+       ],
+       "answer": 1,
+       "explanation": "Ghế trong lớp học không đủ. 足りる（たりる）: đủ. 足りません = không đủ. 足 ở đây mang nghĩa đủ, không phải bàn chân."
+      },
+      {
+       "question": "お【てあらい】は　どちらですか。",
+       "options": [
+        "手洗い",
+        "目洗い",
+        "口洗い",
+        "足洗い"
+       ],
+       "answer": 0,
+       "explanation": "Nhà vệ sinh ở đâu ạ? お手洗い（おてあらい）: nhà vệ sinh, nghĩa gốc là chỗ rửa tay. 手 đọc て, 洗い đọc あらい."
+      },
+      {
+       "question": "一日【め】は　ディズニーランドへ　行きます。",
+       "options": [
+        "手",
+        "口",
+        "目",
+        "足"
+       ],
+       "answer": 2,
+       "explanation": "Ngày thứ nhất chúng tôi đi Disneyland. 一日目（いちにちめ）: ngày thứ nhất. 目 đọc め, đứng sau số đếm để chỉ thứ tự."
+      },
+      {
+       "question": "えいがかんの　【いりぐち】で　先生に　あいました。",
+       "options": [
+        "人石",
+        "入石",
+        "人口",
+        "入口"
+       ],
+       "answer": 3,
+       "explanation": "Tôi đã gặp thầy giáo ở lối vào rạp chiếu phim. 入口（いりぐち）– NHẬP KHẨU: lối vào. 入 đọc いり, 口 đọc ぐち."
+      },
+      {
+       "question": "【あいて】に　物を　渡します。",
+       "options": [
+        "相口",
+        "相手",
+        "相耳",
+        "相目"
+       ],
+       "answer": 1,
+       "explanation": "Tôi đưa đồ cho đối phương. 相手（あいて）– TƯƠNG THỦ: đối phương, người đối diện. 相 đọc あい, 手 đọc て."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 15,
+   "kind": "vocabulary",
+   "title": "Bài tập N5 TỪ VỰNG - BÀI 15",
+   "groups": [
+    {
+     "instruction": "",
+     "questions": [
+      {
+       "question": "Làm, chế tạo",
+       "options": [
+        "おきます",
+        "つくります",
+        "うります",
+        "すみます"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "つくります（作ります）– TÁC: làm, chế tạo. Ví dụ: 車をつくります (chế tạo ô tô)."
+      },
+      {
+       "question": "Độc thân",
+       "options": [
+        "どくしん",
+        "ふく",
+        "せいひん",
+        "じこくひょう"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "どくしん（独身）– ĐỘC THÂN: chưa kết hôn, sống một mình. Âm Hán Việt gần giống tiếng Việt nên dễ nhớ."
+      },
+      {
+       "question": "Bán",
+       "options": [
+        "けんきゅうします",
+        "しります",
+        "おります",
+        "うります"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "うります（売ります）– MẠI: bán. Ví dụ: パンをうります (bán bánh mì). Từ đối nghĩa là かいます (mua)."
+      },
+      {
+       "question": "Phần mềm",
+       "options": [
+        "カタログ",
+        "ソフト",
+        "でんしじしょ",
+        "しりょう"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "ソフト là dạng rút gọn của ソフトウェア (software): phần mềm máy tính."
+      },
+      {
+       "question": "Kinh tế",
+       "options": [
+        "けいざい",
+        "ケイタイ",
+        "こうこう",
+        "びじゅつ"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "けいざい（経済）– KINH TẾ. Ví dụ: 日本のけいざい (kinh tế Nhật Bản)."
+      },
+      {
+       "question": "Nha sĩ",
+       "options": [
+        "しやくしょ",
+        "いしゃ",
+        "でんしじしょ",
+        "はいしゃ"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "はいしゃ（歯医者）: 歯 (は) là răng + 医者 (いしゃ) là bác sĩ → bác sĩ răng, nha sĩ."
+      },
+      {
+       "question": "Sản phẩm",
+       "options": [
+        "しりょう",
+        "せいひん",
+        "せんせい",
+        "しんせつ"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "せいひん（製品）– CHẾ PHẨM: hàng hóa được chế tạo ra, sản phẩm."
+      },
+      {
+       "question": "Cư trú, sinh sống",
+       "options": [
+        "よみます",
+        "みます",
+        "すみます",
+        "まちます"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "すみます（住みます）– TRÚ: sống, cư trú ở một nơi. Thường dùng dạng すんでいます, ví dụ: ハノイにすんでいます (tôi sống ở Hà Nội)."
+      },
+      {
+       "question": "しります",
+       "options": [
+        "Hiểu",
+        "Cắt",
+        "Lấy",
+        "Biết"
+       ],
+       "answer": 3,
+       "explanation": "しります（知ります）– TRI: biết. Thường gặp ở dạng しっています (đang biết) và しりません (không biết)."
+      },
+      {
+       "question": "おきます",
+       "options": [
+        "Sách",
+        "Cái đó",
+        "Đặt, để",
+        "Chìa khóa"
+       ],
+       "answer": 2,
+       "explanation": "おきます（置きます）– TRÍ: đặt, để đồ vật ở một chỗ. Ví dụ: かぎをつくえのうえにおきます (đặt chìa khóa lên bàn). Từ đồng âm 起きます nghĩa là thức dậy, nhưng nghĩa đó không có trong các lựa chọn."
+      },
+      {
+       "question": "しやくしょ",
+       "options": [
+        "Địa chỉ",
+        "Trường cấp 3",
+        "Văn phòng",
+        "Tòa thị chính"
+       ],
+       "answer": 3,
+       "explanation": "しやくしょ（市役所）: 市 (し) là thành phố + 役所 (やくしょ) là cơ quan hành chính → tòa thị chính, ủy ban thành phố. Chú ý đọc し + や, không phải しゃ."
+      },
+      {
+       "question": "こうこう",
+       "options": [
+        "Đại học",
+        "Trường tiểu học",
+        "Trường trung học",
+        "Trường cấp 3"
+       ],
+       "answer": 3,
+       "explanation": "こうこう（高校）là dạng rút gọn của こうとうがっこう（高等学校）: trường trung học phổ thông, tức trường cấp 3."
+      },
+      {
+       "question": "けんきゅうします",
+       "options": [
+        "Kiến tập",
+        "Nghiên cứu",
+        "Sinh sống",
+        "Mua"
+       ],
+       "answer": 1,
+       "explanation": "けんきゅうします（研究します）– NGHIÊN CỨU. Ví dụ: 大学でけいざいをけんきゅうします (nghiên cứu kinh tế ở đại học)."
+      },
+      {
+       "question": "じこくひょう",
+       "options": [
+        "Báo cáo",
+        "Cuốn catalogue",
+        "Bảng giờ chạy tàu",
+        "Thời gian"
+       ],
+       "answer": 2,
+       "explanation": "じこくひょう（時刻表）: 時刻 (じこく) là giờ giấc + 表 (ひょう) là bảng → bảng giờ tàu xe chạy."
+      },
+      {
+       "question": "ふく",
+       "options": [
+        "Quần áo",
+        "Tài liệu",
+        "Bản đồ",
+        "Địa chỉ"
+       ],
+       "answer": 0,
+       "explanation": "ふく（服）– PHỤC: quần áo. Ví dụ: あたらしいふくをかいます (mua quần áo mới)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 15,
+   "kind": "kanji",
+   "title": "Bài tập N5 Kanji Cải Thiện: Bài 15",
+   "groups": [
+    {
+     "instruction": "問題１：",
+     "questions": [
+      {
+       "question": "わたしの【犬】は　しろい毛　が あります。",
+       "options": [
+        "とり",
+        "うま",
+        "いぬ",
+        "うし"
+       ],
+       "answer": 2,
+       "explanation": "Con chó của tôi có bộ lông trắng. 犬（いぬ）– KHUYỂN: con chó."
+      },
+      {
+       "question": "私の　家の　近くに　【魚屋】が　あります。",
+       "options": [
+        "うまや",
+        "うしや",
+        "とりや",
+        "さかなや"
+       ],
+       "answer": 3,
+       "explanation": "Gần nhà tôi có tiệm bán cá. 魚屋（さかなや）– NGƯ ỐC: tiệm cá. 魚 đọc さかな, 屋 đọc や (tiệm, cửa hàng)."
+      },
+      {
+       "question": "れいぞうこの　中に　【牛】にゅうや　【牛】肉など　が あります。",
+       "options": [
+        "きゅう",
+        "ぎゅう",
+        "きゅ",
+        "ぎゅ"
+       ],
+       "answer": 1,
+       "explanation": "Trong tủ lạnh có sữa bò, thịt bò và nhiều thứ khác. 牛 – NGƯU: trong từ Hán ghép đọc ぎゅう. 牛乳（ぎゅうにゅう）là sữa bò, 牛肉（ぎゅうにく）là thịt bò."
+      },
+      {
+       "question": "山の上には　 【馬】が　おおいです。",
+       "options": [
+        "うま",
+        "とり",
+        "いぬ",
+        "さかな"
+       ],
+       "answer": 0,
+       "explanation": "Trên núi có nhiều ngựa. 馬（うま）– MÃ: con ngựa."
+      },
+      {
+       "question": "魚屋で　しんせんな 　【魚】を　 かいます。",
+       "options": [
+        "さかな",
+        "うま",
+        "いぬ",
+        "とり"
+       ],
+       "answer": 0,
+       "explanation": "Tôi mua cá tươi ở tiệm cá. 魚（さかな）– NGƯ: con cá."
+      },
+      {
+       "question": "学校で　【小鳥】を　飼っています。",
+       "options": [
+        "ごとり",
+        "こどり",
+        "ごどり",
+        "ことり"
+       ],
+       "answer": 3,
+       "explanation": "Ở trường có nuôi chim nhỏ. 小鳥（ことり）– TIỂU ĐIỂU: chim nhỏ. 小 đọc こ, 鳥 đọc とり, không biến âm."
+      },
+      {
+       "question": "【和牛】は　とても　おいしいです。",
+       "options": [
+        "わぎゅ",
+        "わきゅ",
+        "わぎゅう",
+        "わきゅう"
+       ],
+       "answer": 2,
+       "explanation": "Bò wagyu rất ngon. 和牛（わぎゅう）– HÒA NGƯU: bò Nhật. 和 đọc わ, 牛 đọc ぎゅう."
+      },
+      {
+       "question": "弟は　毎朝　【ぎゅうにゅう】を　飲みます。",
+       "options": [
+        "牛乳",
+        "魚乳",
+        "肉乳",
+        "馬乳"
+       ],
+       "answer": 0,
+       "explanation": "Sáng nào em trai tôi cũng uống sữa bò. 牛乳（ぎゅうにゅう）– NGƯU NHŨ: sữa bò. 牛 đọc ぎゅう, 乳 đọc にゅう."
+      },
+      {
+       "question": "山の下に　【こうま】が　たくさんあります。",
+       "options": [
+        "小鳥",
+        "小馬",
+        "子馬",
+        "子鳥"
+       ],
+       "answer": 2,
+       "explanation": "Dưới chân núi có nhiều ngựa con. 子馬（こうま）– TỬ MÃ: ngựa con. 子 đọc こ, 馬 đọc うま, nối lại thành こうま."
+      },
+      {
+       "question": "【とりにく】は　やすいです。",
+       "options": [
+        "馬肉",
+        "牛肉",
+        "鳥肉",
+        "魚肉"
+       ],
+       "answer": 2,
+       "explanation": "Thịt gà thì rẻ. 鳥肉（とりにく）– ĐIỂU NHỤC: thịt gà. 鳥 đọc とり, 肉 đọc にく."
+      },
+      {
+       "question": "【うし】は　くさを　食べます。",
+       "options": [
+        "鳥",
+        "牛",
+        "馬",
+        "犬"
+       ],
+       "answer": 1,
+       "explanation": "Bò ăn cỏ. 牛（うし）– NGƯU: con bò."
+      },
+      {
+       "question": "わたしは　【こいぬ】を　飼っています。",
+       "options": [
+        "子犬",
+        "子馬",
+        "子鳥",
+        "子魚"
+       ],
+       "answer": 0,
+       "explanation": "Tôi nuôi một chú chó con. 子犬（こいぬ）– TỬ KHUYỂN: chó con. 子 đọc こ, 犬 đọc いぬ."
+      },
+      {
+       "question": "日本の　【ぎゅうどん】を　食べたいです。",
+       "options": [
+        "馬どん",
+        "鳥どん",
+        "犬どん",
+        "牛どん"
+       ],
+       "answer": 3,
+       "explanation": "Tôi muốn ăn món gyudon của Nhật. 牛どん（ぎゅうどん）: cơm thịt bò. 牛 đọc ぎゅう."
+      },
+      {
+       "question": "森さんは　【とり】が　たくさん　います。",
+       "options": [
+        "馬",
+        "鳥",
+        "犬",
+        "牛"
+       ],
+       "answer": 1,
+       "explanation": "Anh/chị Mori có rất nhiều chim. 鳥（とり）– ĐIỂU: con chim."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 16,
+   "kind": "vocabulary",
+   "title": "Bài tập N5 TỪ VỰNG - BÀI 16",
+   "groups": [
+    {
+     "instruction": "",
+     "questions": [
+      {
+       "question": "Tham quan, kiến tập",
+       "options": [
+        "てつだいます",
+        "いそぎます",
+        "おろします",
+        "けんがくします"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "けんがくします（見学します）– KIẾN HỌC: đến tận nơi xem để học hỏi, ví dụ こうじょうをけんがくします (tham quan nhà máy)."
+      },
+      {
+       "question": "Bụng",
+       "options": [
+        "からだ",
+        "かお",
+        "おなか",
+        "あし"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "おなか（お腹）: bụng. Ví dụ: おなかがいたいです (tôi đau bụng)."
+      },
+      {
+       "question": "Cho vào, bỏ vào",
+       "options": [
+        "入れます",
+        "でます",
+        "見せます",
+        "入ります"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "入れます（いれます）: cho một vật vào bên trong. Đây là động từ có tác động lên vật, đi với を: カードを入れます (đút thẻ vào)."
+      },
+      {
+       "question": "Chạy bộ",
+       "options": [
+        "ジョギング",
+        "カタログ",
+        "シャワー",
+        "プール"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "ジョギング (jogging): chạy bộ nhẹ để rèn luyện sức khỏe. Ví dụ: まいあさジョギングをします."
+      },
+      {
+       "question": "Bắt đầu",
+       "options": [
+        "おわります",
+        "はじめます",
+        "むかえます",
+        "あびます"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "はじめます（始めます）– THỦY: bắt đầu một việc. Ví dụ: 仕事をはじめます (bắt đầu công việc)."
+      },
+      {
+       "question": "Ngắn",
+       "options": [
+        "ちかい",
+        "みじかい",
+        "あたたかい",
+        "たかい"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "みじかい（短い）– ĐOẢN: ngắn. Ví dụ: かみがみじかいです (tóc ngắn). Đối nghĩa là ながい (dài)."
+      },
+      {
+       "question": "Rút tiền",
+       "options": [
+        "おります",
+        "おします",
+        "おろします",
+        "だします"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "おろします（下ろします）: rút tiền từ ngân hàng, cây ATM. Mẫu hay gặp: お金をおろします."
+      },
+      {
+       "question": "Đầu",
+       "options": [
+        "みみ",
+        "せ",
+        "からだ",
+        "あたま"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "あたま（頭）– ĐẦU: cái đầu. Ví dụ: あたまがいたいです (đau đầu)."
+      },
+      {
+       "question": "おります",
+       "options": [
+        "Xuống (xe)",
+        "Lên (xe)",
+        "Đổi (xe)",
+        "Đậu (xe)"
+       ],
+       "answer": 0,
+       "explanation": "おります（降ります）: xuống khỏi tàu xe, đi với を: バスをおります (xuống xe buýt)."
+      },
+      {
+       "question": "あびます",
+       "options": [
+        "Bơi",
+        "Vui chơi",
+        "Tắm",
+        "Ấn, bấm"
+       ],
+       "answer": 2,
+       "explanation": "あびます（浴びます）: tắm, dội nước lên người. Mẫu hay gặp: シャワーをあびます (tắm vòi sen)."
+      },
+      {
+       "question": "サービス",
+       "options": [
+        "Pin",
+        "Dịch vụ",
+        "Hộ chiếu",
+        "Trượt tuyết"
+       ],
+       "answer": 1,
+       "explanation": "サービス (service): dịch vụ. Ví dụ: このホテルはサービスがいいです (khách sạn này dịch vụ tốt)."
+      },
+      {
+       "question": "あかるい",
+       "options": [
+        "Sáng",
+        "Tối",
+        "Màu đỏ",
+        "Ngọt"
+       ],
+       "answer": 0,
+       "explanation": "あかるい（明るい）– MINH: sáng sủa. Ví dụ: このへやはあかるいです (căn phòng này sáng). Từ này còn dùng cho tính cách vui vẻ, cởi mở."
+      },
+      {
+       "question": "わかい",
+       "options": [
+        "Chật hẹp",
+        "Khó",
+        "Ấm áp",
+        "Trẻ"
+       ],
+       "answer": 3,
+       "explanation": "わかい（若い）– NHƯỢC: trẻ, trẻ tuổi. Ví dụ: わかい人 (người trẻ)."
+      },
+      {
+       "question": "くち",
+       "options": [
+        "Mặt",
+        "Mũi",
+        "Miệng",
+        "Mắt"
+       ],
+       "answer": 2,
+       "explanation": "くち（口）– KHẨU: cái miệng. Chữ 口 có hình dạng giống cái miệng đang mở."
+      },
+      {
+       "question": "まず",
+       "options": [
+        "Tiếp theo",
+        "Trước tiên là",
+        "Cuối cùng",
+        "Sau đó"
+       ],
+       "answer": 1,
+       "explanation": "まず: trước hết, đầu tiên; dùng khi trình bày bước đầu của một chuỗi việc. Ví dụ: まずカードを入れます (trước tiên đút thẻ vào)."
+      },
+      {
+       "question": "みどり",
+       "options": [
+        "Màu trắng",
+        "Màu xanh da trời",
+        "Màu xanh lá",
+        "Màu vàng"
+       ],
+       "answer": 2,
+       "explanation": "みどり（緑）– LỤC: màu xanh lá cây."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 16,
+   "kind": "kanji",
+   "title": "Bài tập N5 Kanji Cải Thiện: Bài 16",
+   "groups": [
+    {
+     "instruction": "問題１：",
+     "questions": [
+      {
+       "question": "わたしの　くには　山や　【川】が　たくさん　あります。",
+       "options": [
+        "かわ",
+        "がわ",
+        "やま",
+        "うみ"
+       ],
+       "answer": 0,
+       "explanation": "Đất nước tôi có nhiều núi và sông. 川（かわ）– XUYÊN: con sông. Khi đứng một mình đọc かわ."
+      },
+      {
+       "question": "この【海】を　およいても　いいですか。",
+       "options": [
+        "うみ",
+        "かわ",
+        "もり",
+        "やま"
+       ],
+       "answer": 0,
+       "explanation": "Tôi bơi ở biển này có được không? 海（うみ）– HẢI: biển."
+      },
+      {
+       "question": "私は　【空港】で　友達に　会いました。",
+       "options": [
+        "そらこう",
+        "くうこう",
+        "くこう",
+        "こうこう"
+       ],
+       "answer": 1,
+       "explanation": "Tôi đã gặp bạn ở sân bay. 空港（くうこう）– KHÔNG CẢNG: sân bay. 空 đọc くう, 港 đọc こう."
+      },
+      {
+       "question": "【富士山】は　とても　きれいです。",
+       "options": [
+        "ふじやま",
+        "ふじがわ",
+        "ふじうみ",
+        "ふじさん"
+       ],
+       "answer": 3,
+       "explanation": "Núi Phú Sĩ rất đẹp. 富士山（ふじさん）– PHÚ SĨ SƠN: núi Phú Sĩ. Sau tên núi, 山 đọc さん."
+      },
+      {
+       "question": "【羽田】空港は　東京が　あります。",
+       "options": [
+        "はねで",
+        "はねだ",
+        "はねた",
+        "はねたん"
+       ],
+       "answer": 1,
+       "explanation": "Sân bay Haneda ở Tokyo. 羽田（はねだ）: tên địa danh Haneda. 羽 đọc はね, 田 biến âm thành だ."
+      },
+      {
+       "question": "【田中】先生は　優しい人です。",
+       "options": [
+        "やまだ",
+        "たなか",
+        "やまなか",
+        "たがわ"
+       ],
+       "answer": 1,
+       "explanation": "Thầy/cô Tanaka là người hiền lành. 田中（たなか）: họ Tanaka. 田 đọc た, 中 đọc なか."
+      },
+      {
+       "question": "夜の　【空】は　とても　きれいな　ものです。",
+       "options": [
+        "から",
+        "しら",
+        "そら",
+        "そな"
+       ],
+       "answer": 2,
+       "explanation": "Bầu trời đêm rất đẹp. 空（そら）– KHÔNG: bầu trời. Câu nói về 夜の空 nên phải đọc そら."
+      },
+      {
+       "question": "この【山】は　高いですよ。気を付けますね。",
+       "options": [
+        "やま",
+        "かわ",
+        "うみ",
+        "もり"
+       ],
+       "answer": 0,
+       "explanation": "Ngọn núi này cao đấy. Cẩn thận nhé. 山（やま）– SƠN: núi."
+      },
+      {
+       "question": "お腹が　【空】いています。",
+       "options": [
+        "か",
+        "く",
+        "たた",
+        "す"
+       ],
+       "answer": 3,
+       "explanation": "Tôi đói bụng. お腹が空く（おなかがすく）: đói bụng. Chữ 空 ở đây đọc す, thể ている là 空いています（すいています）."
+      },
+      {
+       "question": "【海外】で　べんきょうしたい。",
+       "options": [
+        "がいがい",
+        "がいかい",
+        "かいがい",
+        "かいかい"
+       ],
+       "answer": 2,
+       "explanation": "Tôi muốn học ở nước ngoài. 海外（かいがい）– HẢI NGOẠI: nước ngoài. 海 đọc かい, 外 đọc がい."
+      },
+      {
+       "question": "このクラスの　{担任|たんにん}は　【かわぐち】先生です。",
+       "options": [
+        "川口",
+        "海口",
+        "山口",
+        "森口"
+       ],
+       "answer": 0,
+       "explanation": "Giáo viên chủ nhiệm của lớp này là thầy/cô Kawaguchi. 川口（かわぐち）: họ Kawaguchi. 川 đọc かわ, 口 biến âm thành ぐち."
+      },
+      {
+       "question": "アイスランドは　{一番|いちばん}　【かざん】が　たくさん　あります。",
+       "options": [
+        "水山",
+        "火川",
+        "火山"
+       ],
+       "answer": 2,
+       "explanation": "Iceland là nơi có nhiều núi lửa nhất. 火山（かざん）– HỎA SƠN: núi lửa. 火 đọc か, 山 đọc ざん."
+      },
+      {
+       "question": "ハジャン{省|しょう}は　【たんぼ】が　たくさん　あります。",
+       "options": [
+        "海んぼ",
+        "田んぼ",
+        "山んぼ",
+        "川んぼ"
+       ],
+       "answer": 1,
+       "explanation": "Tỉnh Hà Giang có nhiều ruộng lúa. 田んぼ（たんぼ）– ĐIỀN: ruộng lúa. 田 đọc た."
+      },
+      {
+       "question": "【にほんうみ】は　どこに　有名ですか。",
+       "options": [
+        "日本毎",
+        "日本海",
+        "日本水",
+        "日本母"
+       ],
+       "answer": 1,
+       "explanation": "Biển Nhật Bản nổi tiếng ở chỗ nào? 日本海（にほんかい）– NHẬT BẢN HẢI: biển Nhật Bản. Đề ghi にほんうみ, nhưng tên đúng đọc là にほんかい: trong tên biển, 海 đọc かい."
+      },
+      {
+       "question": "白浜の　【かいがん】は　とても　きれいです。",
+       "options": [
+        "川岸",
+        "毎岸",
+        "母岸",
+        "海岸"
+       ],
+       "answer": 3,
+       "explanation": "Bờ biển Shirahama rất đẹp. 海岸（かいがん）– HẢI NGẠN: bờ biển. 海 đọc かい, 岸 đọc がん."
+      },
+      {
+       "question": "森林の　【くうき】は　おいしいです。",
+       "options": [
+        "空気",
+        "山気",
+        "川気",
+        "海気"
+       ],
+       "answer": 0,
+       "explanation": "Không khí trong rừng rất trong lành. 空気（くうき）– KHÔNG KHÍ: không khí. 空 đọc くう, 気 đọc き. 空気がおいしい là cách nói không khí trong lành."
+      },
+      {
+       "question": "あの人は　【やまだ】さんですか。",
+       "options": [
+        "川田",
+        "山田",
+        "川山",
+        "田山"
+       ],
+       "answer": 1,
+       "explanation": "Người kia có phải là anh/chị Yamada không? 山田（やまだ）: họ Yamada. 山 đọc やま, 田 đọc だ."
+      },
+      {
+       "question": "来年　ほっ【かい】どうへ　留学します。",
+       "options": [
+        "腹",
+        "川",
+        "海",
+        "田"
+       ],
+       "answer": 2,
+       "explanation": "Năm sau tôi đi du học ở Hokkaido. 北海道（ほっかいどう）– BẮC HẢI ĐẠO: Hokkaido. 海 đọc かい."
+      },
+      {
+       "question": "祖母は　【いなか】に　すんでいます。",
+       "options": [
+        "川舎",
+        "海舎",
+        "森舎",
+        "田舎"
+       ],
+       "answer": 3,
+       "explanation": "Bà tôi sống ở quê. 田舎（いなか）– ĐIỀN XÁ: nông thôn, quê. Đây là cách đọc đặc biệt của cả hai chữ."
+      },
+      {
+       "question": "ナイル【がわ】は　世界で　一番　長いです。",
+       "options": [
+        "海",
+        "田",
+        "川",
+        "森"
+       ],
+       "answer": 2,
+       "explanation": "Sông Nile dài nhất thế giới. 川 – XUYÊN: sông. Đứng sau tên sông, 川 biến âm thành がわ: ナイル川（ナイルがわ）."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 16,
+   "kind": "homework",
+   "title": "Bài tập bài 16",
+   "groups": [
+    {
+     "instruction": "Bài 3: Nghe và chọn đáp án đúng:",
+     "questions": [
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 1,
+       "listen": "勉強は何時に終わりますか。\n3時に終わります。\nじゃ、勉強が終わってから、テニスをしませんか。\nいいですね。\nじゃ、3時ごろロビーで待っています。\n女の人は3時まで勉強して、それからテニスをします。",
+       "explanation": ""
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 0,
+       "listen": "寮はどうですか。\n静かで、きれいです。\n駅から何分ぐらいかかりますか。\nバスで20分ぐらいです。\nそうですか。少し遠いですね。\n男の人の寮は駅から近くて、静かで、きれいです。",
+       "explanation": ""
+      },
+      {
+       "question": "",
+       "options": [
+        "X",
+        "O"
+       ],
+       "answer": 1,
+       "listen": "旅行はどうでしたか。\n疲れました。\n土曜日に広島を見て、日曜日に長崎へ行きました。\nそうですか。忙しかったですね。\n男の人は週末に旅行をしました。",
+       "explanation": ""
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 4: Chọn từ thích hợp điền vào chỗ trống\n{例|れい}：{窓|まど}を（{閉|し}めて）、{電気|でんき}を{消|け}して、{寝|ね}ました。",
+     "questions": [
+      {
+       "question": "デパートへ（ ）{買|か}い{物|もの}して、それから{映画|えいが}を{見|み}ます。",
+       "options": [
+        "いって",
+        "かえって",
+        "いく",
+        "くる"
+       ],
+       "answer": 0,
+       "explanation": ""
+      },
+      {
+       "question": "{銀行|ぎんこう}でお{金|かね}を（ ）から、{買|か}い{物|もの}に{行|い}きます。",
+       "options": [
+        "もらって",
+        "でて",
+        "おろして",
+        "とって"
+       ],
+       "answer": 2,
+       "explanation": ""
+      },
+      {
+       "question": "{甲子園|こうしえん}から{電車|でんしゃ}に（ ）、{梅田|うめだ}で{地下鉄|ちかてつ}に（ 　）、{日本橋|にほんばし}で{降|お}ります。",
+       "options": [
+        "のって、のりかえて",
+        "のって、のって",
+        "おりて、のって",
+        "おりて、のりかえて"
+       ],
+       "answer": 0,
+       "explanation": ""
+      },
+      {
+       "question": "シャワーを（ 　　）から、プールに{入|はい}ってください。",
+       "options": [
+        "あびる",
+        "はいって",
+        "いれる",
+        "あびて"
+       ],
+       "answer": 3,
+       "explanation": ""
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 5: Chọn từ thích hợp điền vào chỗ trống\n{例|れい}：{奈良|なら}は{緑|みどり}が（{多|おお}くて）、きれいな{町|まち}です。",
+     "questions": [
+      {
+       "question": "カリナさんは{富士大学|ふじだいがく}の（ ）、{美術|びじゅつ}を{勉強|べんきょう}しています。",
+       "options": [
+        "がくせいで",
+        "せんせいで",
+        "ともだちで",
+        "ひとで"
+       ],
+       "answer": 0,
+       "explanation": ""
+      },
+      {
+       "question": "{佐藤|さとう}さんは{頭|あたま}が（ ）、すてきな{人|ひと}です。",
+       "options": [
+        "いくて",
+        "わるくて",
+        "よくて",
+        "おおきくて"
+       ],
+       "answer": 2,
+       "explanation": ""
+      },
+      {
+       "question": "{新|あたら}しいパソコンは（ 　）、{便利|べんり}です。",
+       "options": [
+        "おもくて",
+        "かるくて",
+        "おもい",
+        "かるい"
+       ],
+       "answer": 1,
+       "explanation": ""
+      },
+      {
+       "question": "{東京|とうきょう}は（ ）、{面白|おもしろ}い{町|まち}です。",
+       "options": [
+        "しんせつで",
+        "おおくて",
+        "やさしくて",
+        "にぎやかで"
+       ],
+       "answer": 3,
+       "explanation": ""
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 6: Chọn trợ từ thích hợp điền vào chỗ trống\n例：ミラーさんは{背|せ}（が）{高|たか}いです。",
+     "questions": [
+      {
+       "question": "{国|くに}へ{帰|かえ}ってから、{大学|だいがく}（ ）{入|はい}って、{経済|けいざい}の{研究|けんきゅう}をします。",
+       "options": [
+        "を",
+        "へ",
+        "に",
+        "で"
+       ],
+       "answer": 2,
+       "explanation": ""
+      },
+      {
+       "question": "{大阪駅|おおさかえき}から、JR( ){乗|の}って、{京都駅|きょうとえき}（ 　　）{降|お}ります。",
+       "options": [
+        "に、で",
+        "に、に",
+        "で、に",
+        "を、で"
+       ],
+       "answer": 0,
+       "explanation": ""
+      },
+      {
+       "question": "{京都|きょうと}で{古|ふる}いお{寺|てら}（ ）{見学|けんがく}しました。",
+       "options": [
+        "が",
+        "に",
+        "も",
+        "を"
+       ],
+       "answer": 3,
+       "explanation": ""
+      },
+      {
+       "question": "{日本|にほん}は{山|やま}（ ）{多|おお}いです。",
+       "options": [
+        "は",
+        "が",
+        "も",
+        "で"
+       ],
+       "answer": 1,
+       "explanation": ""
+      },
+      {
+       "question": "{北海道|ほっかいどう}はきれいで、{食|た}べ{物|もの}（ ）おいしいです。",
+       "options": [
+        "は",
+        "を",
+        "が",
+        "に"
+       ],
+       "answer": 2,
+       "explanation": ""
+      },
+      {
+       "question": "ここ（ 　　）お{金|かね}（ ）{入|い}れてください。",
+       "options": [
+        "で、を",
+        "に、が",
+        "に、を",
+        "で、は"
+       ],
+       "answer": 2,
+       "explanation": ""
+      },
+      {
+       "question": "ジョギングをして、シャワー（ ）{浴|あ}びて、{学校|がっこう}へ{行|い}きます。",
+       "options": [
+        "を",
+        "が",
+        "で",
+        "に"
+       ],
+       "answer": 0,
+       "explanation": ""
+      },
+      {
+       "question": "{大学|だいがく}（ 　　）{出|で}てから、{父|ちち}の{会社|かいしゃ}（ ）{働|はたら}きました。",
+       "options": [
+        "を、で",
+        "へ、に",
+        "を、が",
+        "が、で"
+       ],
+       "answer": 0,
+       "explanation": ""
+      }
+     ]
+    },
+    {
+     "instruction": "Bài 7: Đọc đoạn văn sau và chọn đáp án đúng\n{大阪|おおさか}は{多|おお}くて、にぎやかな{町|まち}です。おもしろい{人|ひと}が{多|おお}くて、{食|た}べ{物|もの}がおいしいです。\n{神戸|こうべ}と{京都|きょうと}と{奈良|なら}は{大阪|おおさか}から{近|ちか}いです。４つの{町|まち}の{中|なか}で{奈良|なら}が{一番古|いちばんふる}いです。{奈良|なら}と{京都|きょうと}は{古|ふる}いお{寺|てら}や{神社|じんじゃ}が{多|おお}いですから、{外国人|がいこくじん}も{遊|あそ}びに{来|き}ます。\n{神戸|こうべ}はすてきな{町|まち}です。{前|まえ}に{海|うみ}があって、{後|うし}ろに{山|やま}があります。{若|わか}い{人|ひと}は{神戸|こうべ}が{好|す}きです。\n{例|れい}：おもしろい{人|ひと}がたくさんいます。（{大阪|おおさか}）",
+     "questions": [
+      {
+       "question": "{近|ちか}くに{山|やま}と{海|うみ}があります。（ ）",
+       "options": [
+        "神戸",
+        "大阪",
+        "奈良",
+        "京都"
+       ],
+       "answer": 0,
+       "explanation": ""
+      },
+      {
+       "question": "{古|ふる}いお{寺|てら}や{神社|じんじゃ}がたくさんあります。（ ）（ 　　）",
+       "options": [
+        "奈良、大阪",
+        "奈良、京都",
+        "大阪、神戸",
+        "京都、大阪"
+       ],
+       "answer": 1,
+       "explanation": ""
+      },
+      {
+       "question": "{一番古|いちばんふる}い{町|まち}です。（ 　 　）",
+       "options": [
+        "京都",
+        "神戸",
+        "大阪",
+        "奈良"
+       ],
+       "answer": 3,
+       "explanation": ""
+      },
+      {
+       "question": "{食|た}べ{物|もの}がおいしくて、にぎやかです。（ 　　）",
+       "options": [
+        "京都",
+        "大阪",
+        "奈良",
+        "神戸"
+       ],
+       "answer": 1,
+       "explanation": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 17,
+   "kind": "vocabulary",
+   "title": "Bài tập N5 TỪ VỰNG - BÀI 17",
+   "groups": [
+    {
+     "instruction": "",
+     "questions": [
+      {
+       "question": "Quan trọng",
+       "options": [
+        "あぶない",
+        "だいじょうぶ",
+        "たいせつ",
+        "びょうき"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "たいせつ（大切）– ĐẠI THIẾT: quan trọng, quý giá. Là tính từ đuôi な: たいせつな人 (người quan trọng)."
+      },
+      {
+       "question": "Lo lắng",
+       "options": [
+        "しんぱいします",
+        "もってきます",
+        "ぬぎます",
+        "かえします"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "しんぱいします（心配します）: lo lắng. Mẫu hay gặp: しんぱいしないでください (đừng lo)."
+      },
+      {
+       "question": "Áo khoác",
+       "options": [
+        "ですから",
+        "ねつ",
+        "くすり",
+        "うわぎ"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "うわぎ（上着）: áo mặc bên ngoài, áo khoác. 上 là bên trên, 着 là đồ mặc."
+      },
+      {
+       "question": "Đánh mất",
+       "options": [
+        "わすれます",
+        "なくします",
+        "おぼえます",
+        "でかけます"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "なくします: làm mất, đánh mất. Ví dụ: さいふをなくしました (tôi làm mất ví rồi)."
+      },
+      {
+       "question": "Nguy hiểm",
+       "options": [
+        "おだいじに",
+        "あぶない",
+        "おふろ",
+        "したぎ"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "あぶない（危ない）– NGUY: nguy hiểm. Có thể dùng như lời cảnh báo: あぶない!(Nguy hiểm đấy!)."
+      },
+      {
+       "question": "Trả tiền",
+       "options": [
+        "はらいます",
+        "もってきます",
+        "のみます",
+        "わすれます"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "はらいます（払います）: trả tiền. Ví dụ: お金をはらいます."
+      },
+      {
+       "question": "Thẻ bảo hiểm",
+       "options": [
+        "くすり",
+        "びょうき",
+        "ねつ",
+        "ほけんしょう"
+       ],
+       "answer": 3,
+       "lang": "vi",
+       "explanation": "ほけんしょう（保険証）: 保険 (ほけん) là bảo hiểm + 証 (しょう) là thẻ, giấy chứng nhận → thẻ bảo hiểm y tế."
+      },
+      {
+       "question": "Mang đến",
+       "options": [
+        "もっていきます",
+        "しんぱいします",
+        "もってきます",
+        "おぼえます"
+       ],
+       "answer": 2,
+       "lang": "vi",
+       "explanation": "もってきます（持って来ます）: もって (cầm, mang) + きます (đến) → mang vật đến chỗ người nói."
+      },
+      {
+       "question": "Cấm hút thuốc",
+       "options": [
+        "きんえん",
+        "ですから",
+        "かぜ",
+        "それから"
+       ],
+       "answer": 0,
+       "lang": "vi",
+       "explanation": "きんえん（禁煙）– CẤM YÊN: cấm hút thuốc, thường thấy trên biển báo. 禁 là cấm, 煙 là khói."
+      },
+      {
+       "question": "Quên",
+       "options": [
+        "おぼえます",
+        "わすれます",
+        "なくします",
+        "ぬぎます"
+       ],
+       "answer": 1,
+       "lang": "vi",
+       "explanation": "わすれます（忘れます）– VONG: quên. Ví dụ: 名前をわすれました (tôi quên tên rồi)."
+      },
+      {
+       "question": "びょうき",
+       "options": [
+        "Bệnh tật",
+        "Bệnh sốt",
+        "Bệnh cảm",
+        "Bồn tắm"
+       ],
+       "answer": 0,
+       "explanation": "びょうき（病気）– BỆNH KHÍ: bệnh, ốm. Ví dụ: びょうきになります (bị ốm)."
+      },
+      {
+       "question": "しゅっちょうします",
+       "options": [
+        "Làm thêm",
+        "Lo lắng",
+        "Đi công tác",
+        "Cởi"
+       ],
+       "answer": 2,
+       "explanation": "しゅっちょうします（出張します）: đi công tác. Ví dụ: 大阪へしゅっちょうします (đi công tác Osaka)."
+      },
+      {
+       "question": "だいじょうぶ",
+       "options": [
+        "Lo lắng",
+        "Không sao cả",
+        "Nguy hiểm",
+        "Vài ngày"
+       ],
+       "answer": 1,
+       "explanation": "だいじょうぶ（大丈夫）: ổn, không sao. Ví dụ: だいじょうぶですか (bạn có sao không?)."
+      },
+      {
+       "question": "ざんぎょうします",
+       "options": [
+        "Đi công tác",
+        "Lo lắng",
+        "Uống",
+        "Làm thêm giờ"
+       ],
+       "answer": 3,
+       "explanation": "ざんぎょうします（残業します）: làm việc ngoài giờ quy định, tăng ca. 残 là ở lại, 業 là công việc."
+      },
+      {
+       "question": "おふろ",
+       "options": [
+        "Bồn tắm",
+        "Nguy hiểm",
+        "Cấm hút thuốc",
+        "Thuốc"
+       ],
+       "answer": 0,
+       "explanation": "おふろ（お風呂）: bồn tắm, việc tắm bồn. Mẫu hay gặp: おふろにはいります (tắm bồn)."
+      },
+      {
+       "question": "でかけます",
+       "options": [
+        "Làm thêm giờ",
+        "Đi công tác",
+        "Ra ngoài",
+        "Lo lắng"
+       ],
+       "answer": 2,
+       "explanation": "でかけます（出かけます）: đi ra ngoài, ra khỏi nhà. Ví dụ: 友だちとでかけます (đi chơi với bạn)."
+      },
+      {
+       "question": "ぬぎます",
+       "options": [
+        "Cởi",
+        "Mang đến",
+        "Mang đi",
+        "Trả tiền"
+       ],
+       "answer": 0,
+       "explanation": "ぬぎます（脱ぎます）: cởi quần áo, tháo giày. Ví dụ: くつをぬぎます (cởi giày)."
+      },
+      {
+       "question": "くすり",
+       "options": [
+        "Uống",
+        "Bệnh sốt",
+        "Bồn tắm",
+        "Thuốc"
+       ],
+       "answer": 3,
+       "explanation": "くすり（薬）– DƯỢC: thuốc. Tiếng Nhật nói くすりをのみます (uống thuốc)."
+      },
+      {
+       "question": "かえします",
+       "options": [
+        "Mang đi",
+        "Trả lại",
+        "Về",
+        "Trả tiền"
+       ],
+       "answer": 1,
+       "explanation": "かえします（返します）: trả lại đồ đã mượn. Ví dụ: 本をかえします (trả sách)."
+      },
+      {
+       "question": "おぼえます",
+       "options": [
+        "Quên",
+        "Nhớ",
+        "Trả lại",
+        "Đánh mất"
+       ],
+       "answer": 1,
+       "explanation": "おぼえます（覚えます）: nhớ, ghi nhớ. Ví dụ: かんじをおぼえます (học thuộc chữ Hán)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 17,
+   "kind": "listening",
+   "title": "Bài tập N5 choukai Bài 17",
+   "groups": [
+    {
+     "instruction": "問題２　{女|おんな}の{人|ひと}は{何|なん}と{言|い}いますか。",
+     "questions": [
+      {
+       "question": "２）",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 1,
+       "listen": "パクさん、{来月|らいげつ}{国|くに}へ{帰|かえ}りますね。\nええ、もう{少|すこ}し{日本|にほん}にいたいですが。{残念|ざんねん}です。\nいっしょにいろいろな{所|ところ}へ{行|い}って、お{酒|さけ}を{飲|の}みましたね。\nええ、{楽|たの}しかったです。\nパクさんはお{酒|さけ}が{好|す}きですね。{体|からだ}は{大切|たいせつ}ですから、\na. たくさん{飲|の}んでくださいね。\nb. あまり{飲|の}まないでくださいね。",
+       "explanation": ""
+      }
+     ]
+    },
+    {
+     "instruction": "問題４　サントスさんは{病院|びょういん}へ{行|い}きました。{何|なん}をしなければなりませんか。",
+     "questions": [
+      {
+       "question": "２）（a. {白|しろ}い　　 b. {赤|あか}い）{薬|くすり}は１{日|にち}に２{回|かい}{飲|の}みます。",
+       "options": [
+        "白 (しろ) い",
+        "赤 (あか) い"
+       ],
+       "answer": 1,
+       "listen": "あのう、この{薬|くすり}はいつ{飲|の}みますか。\n{白|しろ}い{薬|くすり}は{朝|あさ}、{昼|ひる}、{晩|ばん}の３{回|かい}、{赤|あか}い{薬|くすり}は{朝|あさ}と{晩|ばん}だけ{飲|の}んで\nください。\n{昼|ひる}は{飲|の}まなくてもいいいです。\nはい。",
+       "explanation": ""
+      },
+      {
+       "question": "３）{来週|らいしゅう}（a.{来|き}ます　　b.{来|き}ません）。\n（a.{今月|こんげつ}　　b.{来月|らいげつ}）{保険証|ほけんしょう}を{持|も}って{来|き}ます。",
+       "options": [
+        "来きます",
+        "来きません"
+       ],
+       "answer": 0,
+       "listen": "すみません。あしたも{来|こ}なければなりませんか。\nいいえ、あしたは{来|こ}なくてもいいです。\n{来週|らいしゅう}{来|き}てください。\n{来週|らいしゅう}も{保険証|ほけんしょう}を{持|も}って{来|こ}なければなりませんか。\nいいえ、{今月|こんげつ}は{持|も}って{来|こ}なくてもいいです。\n{来月|らいげつ}{持|も}って{来|き}てください。\nわかりました。\nお{大事|だいじ}に。",
+       "explanation": ""
+      },
+      {
+       "question": "（　　）",
+       "options": [
+        "今月",
+        "来月"
+       ],
+       "answer": 1,
+       "explanation": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

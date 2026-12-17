@@ -16,3 +16,7 @@ COURSE-007 is completed and committed on wip/COURSE-007 (on top of wip/VOCAB-018
 
 ## 2026-12-15 (CONTENT-017 in progress)
 - Waiting for the user: content review (harness/content-audit/content-017-review.md), permission to run `node scripts/import-lessons.mjs --apply` on the local database (lessons are not visible in the app before that). On this Mac the project database (Docker volume t-english_postgres_data, stopped) is at V15 with no lessons: it needs a backup, migrations V16-V24 and an import of all 260 lessons, each with the user's approval; port 5432 is taken by a separate PostgreSQL 18, so start it with DB_PORT=5433. IPA-003 files stay uncommitted.
+
+## 2026-12-17 (JPN-018 Riki N5 course, in progress)
+- CONTENT-017 parked as blocked (still waiting for its content review and DB import approval).
+- JPN-018: the user's purchased Riki N5 course (lessons 1-25) was collected through Chrome into riki-n5-vocabulary/grammar/reading.json and shown in a new japanese-riki section (lesson chips, Vocabulary/Grammar/Reading switch). V1 passed (unit, lint, typecheck, Riki + navigation e2e). Waiting on V2: user review of the page and of the AI-written example translations and reading answers. Not committed; IPA-003 files stay uncommitted.

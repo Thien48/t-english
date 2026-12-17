@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-17",
   "features": [
     {
       "id": "UI-006",
@@ -16082,7 +16082,7 @@
       "name": "Ten reading lessons and ten everyday listening sets",
       "description": "User-requested 2026-12-15 (\"thêm 10 bài đọc và 10 bài nghe\", English; topic list and browser voice approved the same day). Mode: STANDARD (static content, one client collection, import schema; no API, database schema or auth change). Reading lessons join the story collection; listening sets get an Everyday collection (format listening-everyday), separate from the TOEIC labels and mock tests.",
       "priority": "P2",
-      "status": "in_progress",
+      "status": "blocked",
       "dependencies": [
         "CONTENT-007"
       ],
@@ -16147,7 +16147,111 @@
           "observation": "Scripts and questions."
         }
       ],
-      "blocked_reason": null
+      "blocked_reason": "Waiting for the user: content review (harness/content-audit/content-017-review.md) and approval to back up, migrate and import lessons into the local database. Parked on 2026-12-17 when the user asked for JPN-018."
+    },
+    {
+      "id": "JPN-018",
+      "name": "Riki N5 course section (vocabulary, grammar, reading for lessons 1-25)",
+      "description": "User-requested 2026-12-17 (\"thêm khóa Riki N5 vào giao diện tiếng Nhật\"). Mode: STANDARD. The user collected the Riki Nihongo N5 course they bought (fpt-software.riki.edu.vn course 18) through Chrome; the data is three static files (riki-n5-vocabulary.json 871 flashcard words, riki-n5-grammar.json 102 points, riki-n5-reading.json 23 passages). Chosen: separate data files, keep text-only items (picture-based questions and workbook blanks dropped; readings 3 and 4 omitted). A new Japanese section japanese-riki shows one lesson at a time with Vocabulary / Grammar / Reading parts. Example translations and reading answers were written by AI and await user review. Extended 2026-12-17 (\"thêm phần bài tập và đáp án\"): riki-n5-exercises.json holds 41 Riki exercise sets (641 single-answer items, lessons 1-9, 12, 14-17) taken from the answer review of attempts the owner had completed (42 of the course's 100 sets; the other 58 have no answer key until done on Riki); picture parts and listening items without a transcript dropped; listening plays the transcript with speech synthesis and shows it after answering; explanations keep the translation and why the key is right. Extended 2026-12-17 (\"chuyển 9 đề về máy rồi thêm phần Kiểm tra\", user approved the localhost transfer): riki-n5-tests.json holds the 9 Riki ability tests the owner completed (Kanji 1-3/4-6/7-9/14-17, review 1-3/4-7/8-12/17-19, mid-course), 209 items; listening (no transcript) and picture-based items or passages dropped; Riki gives no explanations; kanji-test options carry no furigana.",
+      "priority": "P2",
+      "status": "in_progress",
+      "dependencies": [
+        "JPN-016"
+      ],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/japanese/data/riki-n5-vocabulary.json",
+          "observation": "Riki N5 data files added 2026-12-17; no UI used them."
+        },
+        {
+          "path": "FE/src/features/japanese/comprehension-ui.tsx",
+          "observation": "Shared lesson picker and answer-once question cards from JPN-016/017; always rendered an explanation paragraph."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-018-AC1",
+          "description": "The data covers lessons 1-25: every word has kana and a meaning, every grammar point has a pattern, meaning and at least one complete example with a Vietnamese translation (no workbook blanks), passages have valid {漢字|よみ} furigana, choice questions have exactly one answer, picture-based questions are absent, and every file marks its Riki source and that translations/answers are AI-written."
+        },
+        {
+          "id": "JPN-018-AC2",
+          "description": "The japanese-riki section works for home and guest in VI/EN/ES/JA UI copy, light/dark, S/M/L text, 375/768/1440 widths, keyboard and screen readers: lesson chips (aria-pressed) move focus to the lesson heading, a Vocabulary/Grammar/Reading switch (aria-pressed) with counts, speak buttons, reading translation toggle, answer-once choice and true/false questions with feedback not by color alone and a score, open questions with a show-answer toggle, and an empty state for lessons without a passage; 44px targets and no horizontal overflow."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-018-V1",
+          "description": "Unit tests (data shape, furigana markup, question validity, page behaviour), full unit suite, lint, typecheck, and the new e2e spec on desktop/tablet/mobile with axe plus the navigation specs it changes (course-selection, perf-001-route-js).",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-018-AC1",
+            "JPN-018-AC2"
+          ]
+        },
+        {
+          "id": "JPN-018-V2",
+          "description": "User review of the Riki N5 page and of the AI-written example translations and reading answers.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "JPN-018-AC1",
+            "JPN-018-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "JPN-018-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-17T03:27:19Z",
+          "revision": "0d2adba51ff03ad0d060dbd5164edf7662e8f823",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "84ed8fe74d00f037df94a8d549805e583fa6c302cd4c8f38af8268123f2ebd25",
+          "scope": "Riki N5 section: FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/riki-n5-grammar.json, FE/src/features/japanese/data/riki-n5-reading.json, FE/src/features/japanese/data/riki-n5-vocabulary.json, FE/src/features/japanese/japanese-riki.module.css, FE/src/features/japanese/japanese-riki.tsx, FE/src/features/japanese/riki-n5.ts, FE/src/i18n/japanese-riki.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-riki.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-riki.test.tsx; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npm run typecheck; npx --no-install playwright test tests/e2e/japanese-riki.spec.ts tests/e2e/course-selection.spec.ts tests/e2e/perf-001-route-js.spec.ts (desktop, tablet, mobile; includes next build)",
+          "summary": "Unit 1065/1065 passed (5 new Riki tests), lint and typecheck clean, e2e 37 passed and 2 skipped (perf route bytes run on desktop only), axe clean in light/dark M/L at 3 viewports. Full --frontend suite not run."
+        },
+        {
+          "requirement_id": "JPN-018-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-17T03:38:15Z",
+          "revision": "0d2adba51ff03ad0d060dbd5164edf7662e8f823",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "c5cb388aa5196065daec512c071fc9fcfe2fcc9c9f15e433e22eab5600357e99",
+          "scope": "Riki N5 section after grammar furigana: FE/scripts/add-riki-furigana.mjs, FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/riki-n5-grammar.json, FE/src/features/japanese/data/riki-n5-reading.json, FE/src/features/japanese/data/riki-n5-vocabulary.json, FE/src/features/japanese/japanese-riki.module.css, FE/src/features/japanese/japanese-riki.tsx, FE/src/features/japanese/riki-n5.ts, FE/src/i18n/japanese-riki.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-riki.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-riki.test.tsx; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npm run typecheck; npx --no-install playwright test tests/e2e/japanese-riki.spec.ts (desktop, tablet, mobile; includes next build)",
+          "summary": "Grammar patterns, notes and examples now carry {漢字|よみ} furigana (kuromoji via scripts/add-riki-furigana.mjs, context readings such as 時/分/月/日/年 counters, 何, 日本 corrected by hand). Unit 1066/1066 passed (new test: every grammar kanji has furigana), lint and typecheck clean, Riki e2e 12/12 passed with axe in light/dark M/L and a grammar screenshot per viewport. Navigation specs unchanged since the previous V1 record and not rerun."
+        },
+        {
+          "requirement_id": "JPN-018-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-17T03:51:32Z",
+          "revision": "0d2adba51ff03ad0d060dbd5164edf7662e8f823",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "f0f8a9ce1a54d66ece000db75f61adbcb36fa631c82b41621977942dfdf0add4",
+          "scope": "Riki N5 section with exercises: FE/scripts/add-riki-furigana.mjs, FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/riki-n5-exercises.json, FE/src/features/japanese/data/riki-n5-grammar.json, FE/src/features/japanese/data/riki-n5-reading.json, FE/src/features/japanese/data/riki-n5-vocabulary.json, FE/src/features/japanese/japanese-riki.module.css, FE/src/features/japanese/japanese-riki.tsx, FE/src/features/japanese/riki-n5.ts, FE/src/i18n/japanese-riki.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-riki.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-riki.test.tsx; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npm run typecheck; npx --no-install playwright test tests/e2e/japanese-riki.spec.ts; npx --no-install playwright test tests/e2e/course-selection.spec.ts tests/e2e/perf-001-route-js.spec.ts (desktop, tablet, mobile; includes next build)",
+          "summary": "Exercises part (set switch, part instructions, listening items with transcript after answering) added; shared ComprehensionQuestions gained optional before/extra slots and per-question lang. Unit 1068/1068 passed (new: exercise data validity, exercise page flow), lint and typecheck clean, Riki e2e 12/12 passed with axe in light/dark M/L and an exercises screenshot per viewport, navigation specs 25 passed 2 skipped (perf route bytes desktop only)."
+        },
+        {
+          "requirement_id": "JPN-018-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-17T04:08:35Z",
+          "revision": "0d2adba51ff03ad0d060dbd5164edf7662e8f823",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "23dbf34b976d4d2791cfb0c5eb11f258b4f9e0df49947f14e692102385b01aa5",
+          "scope": "Riki N5 section with exercises and tests: FE/scripts/add-riki-furigana.mjs, FE/src/app/guest/[section]/page.tsx, FE/src/app/home/[section]/page.tsx, FE/src/features/home/navigation.ts, FE/src/features/home/section-components.tsx, FE/src/features/japanese/comprehension-ui.tsx, FE/src/features/japanese/data/riki-n5-exercises.json, FE/src/features/japanese/data/riki-n5-grammar.json, FE/src/features/japanese/data/riki-n5-reading.json, FE/src/features/japanese/data/riki-n5-tests.json, FE/src/features/japanese/data/riki-n5-vocabulary.json, FE/src/features/japanese/japanese-riki.module.css, FE/src/features/japanese/japanese-riki.tsx, FE/src/features/japanese/riki-n5.ts, FE/src/i18n/japanese-riki.ts, FE/src/i18n/messages.ts, FE/tests/e2e/course-selection.spec.ts, FE/tests/e2e/japanese-riki.spec.ts, FE/tests/e2e/perf-001-route-js.spec.ts, FE/tests/unit/japanese-riki.test.tsx; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "FE (macOS): npm test; npm run lint; npm run typecheck; npx --no-install playwright test tests/e2e/japanese-riki.spec.ts; npx --no-install playwright test tests/e2e/course-selection.spec.ts tests/e2e/perf-001-route-js.spec.ts (desktop, tablet, mobile; includes next build)",
+          "summary": "Tests part (9 completed Riki tests, picked by the open lesson's range) added on the shared question-set renderer. Unit 1070/1070 passed (new: test data validity, tests page flow), lint and typecheck clean, Riki e2e 12/12 passed with axe in light/dark M/L and a tests screenshot per viewport, navigation specs 25 passed 2 skipped."
+        }
+      ],
+      "notes": []
     }
   ]
 }

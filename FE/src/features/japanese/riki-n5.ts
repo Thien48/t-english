@@ -1,0 +1,51 @@
+import vocabularyData from './data/riki-n5-vocabulary.json';
+import grammarData from './data/riki-n5-grammar.json';
+import readingData from './data/riki-n5-reading.json';
+import exerciseData from './data/riki-n5-exercises.json';
+import testData from './data/riki-n5-tests.json';
+
+// JPN-018: the Riki Nihongo N5 course (lessons 1-25) the user bought, collected on 2026-12-17.
+
+export type RikiWord = { lesson: number; kana: string; kanji?: string; meaning: string };
+export type RikiExample = { japanese: string; vietnamese: string };
+export type RikiGrammarPoint = { pattern: string; meaning: string; notes: string[]; examples: RikiExample[] };
+export type RikiGrammarLesson = { lesson: number; title: string; points: RikiGrammarPoint[] };
+export type RikiQuestion =
+  | { type: 'choice'; question: string; options: string[]; answer: number }
+  | { type: 'truefalse'; question: string; answer: boolean }
+  | { type: 'open'; question: string; answer: string };
+export type RikiPassage = { lesson: number; title: string; focus: string[]; text: string; translation: string; questions: RikiQuestion[] };
+
+export type RikiExerciseKind = 'vocabulary' | 'kanji' | 'listening' | 'homework';
+/** One answer-once item; `listen` is the transcript a listening item plays; `lang` marks a Vietnamese prompt. */
+export type RikiExerciseQuestion = { question: string; options: string[]; answer: number; explanation: string; listen?: string; lang?: string };
+export type RikiExerciseGroup = { instruction: string; questions: RikiExerciseQuestion[] };
+export type RikiExercise = { lesson: number; kind: RikiExerciseKind; title: string; groups: RikiExerciseGroup[] };
+
+export type RikiTestKind = 'kanji' | 'review' | 'midterm';
+/** A Riki ability test the owner completed; `lessons` is the covered range, null for the mid-course test. */
+export type RikiTest = { id: number; title: string; kind: RikiTestKind; lessons: [number, number] | null; groups: RikiExerciseGroup[] };
+
+export const rikiWords = vocabularyData.words as RikiWord[];
+export const rikiGrammar = grammarData.lessons as RikiGrammarLesson[];
+export const rikiPassages = readingData.passages as RikiPassage[];
+export const rikiExercises = exerciseData.exercises as RikiExercise[];
+export const rikiTests = testData.tests as RikiTest[];
+export const rikiLessonTitles = new Map(vocabularyData.lessons.map(item => [item.lesson, item.title]));
+export const rikiLessons = [...rikiLessonTitles.keys()].sort((a, b) => a - b);
+
+export const wordsOf = (lesson: number) => rikiWords.filter(word => word.lesson === lesson);
+export const grammarOf = (lesson: number) => rikiGrammar.find(item => item.lesson === lesson)?.points ?? [];
+export const passageOf = (lesson: number) => rikiPassages.find(item => item.lesson === lesson);
+export const exercisesOf = (lesson: number) => rikiExercises.filter(item => item.lesson === lesson);
+
+/** Answer-once questions (choice and true/false) as option lists; true/false keeps 正しい first. */
+export const TRUE_FALSE_OPTIONS = ['{正|ただ}しい（○）', '{正|ただ}しくない（×）'];
+export function choiceQuestions(questions: RikiQuestion[]) {
+  return questions.flatMap(question => question.type === 'choice'
+    ? [{ question: question.question, options: question.options, answer: question.answer, explanation: '' }]
+    : question.type === 'truefalse'
+      ? [{ question: question.question, options: TRUE_FALSE_OPTIONS, answer: question.answer ? 0 : 1, explanation: '' }]
+      : []);
+}
+export const openQuestions = (questions: RikiQuestion[]) => questions.filter((question): question is Extract<RikiQuestion, { type: 'open' }> => question.type === 'open');

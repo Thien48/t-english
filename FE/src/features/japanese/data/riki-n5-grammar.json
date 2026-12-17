@@ -1,0 +1,2120 @@
+{
+ "source": {
+  "name": "Riki Nihongo – Khóa học N5 (fpt-software.riki.edu.vn, course 18), khóa học người dùng đã mua",
+  "collectedAt": "2026-12-17",
+  "lessons": "1–25"
+ },
+ "review_status": "user-supplied",
+ "reviewNote": "Mẫu câu, ý nghĩa và chú ý lấy từ tài liệu PDF ngữ pháp của khóa Riki N5. Câu ví dụ còn chỗ trống trong sách bài tập đã được bỏ; lỗi chính tả trong PDF đã sửa; bản dịch tiếng Việt của ví dụ do AI viết, cần người dùng duyệt.",
+ "lessons": [
+  {
+   "lesson": 1,
+   "title": "Giới thiệu bản thân",
+   "points": [
+    {
+     "pattern": "N1 は N2 です",
+     "meaning": "N1 là N2",
+     "notes": [
+      "N1 là chủ ngữ (chủ đề của câu); N2 là vị ngữ (tên, quốc tịch, tuổi, nghề nghiệp…).",
+      "です đặt cuối câu khẳng định, thể hiện sự lịch sự với người nghe.",
+      "は là trợ từ, đọc là わ."
+     ],
+     "examples": [
+      {
+       "japanese": "わたしは きょうしです。",
+       "vietnamese": "Tôi là giáo viên."
+      },
+      {
+       "japanese": "わたしは いしゃです。",
+       "vietnamese": "Tôi là bác sĩ."
+      }
+     ]
+    },
+    {
+     "pattern": "N1 は N2 じゃありません",
+     "meaning": "N1 không phải là N2",
+     "notes": [
+      "Thể phủ định của câu danh từ (và tính từ đuôi な).",
+      "じゃありません dùng trong văn nói, thân mật; ではありません lịch sự, trang trọng hơn."
+     ],
+     "examples": [
+      {
+       "japanese": "わたしは がくせいじゃありません。",
+       "vietnamese": "Tôi không phải là học sinh."
+      }
+     ]
+    },
+    {
+     "pattern": "N1 は ～ ですか",
+     "meaning": "N1 có phải là ~ không? / N1 là ai, bao nhiêu tuổi…?",
+     "notes": [
+      "か luôn đặt cuối câu, biến câu thành câu hỏi.",
+      "～ là danh từ hoặc từ để hỏi (だれ／どなた: ai; なんさい／おいくつ: bao nhiêu tuổi).",
+      "Trả lời đúng: はい、N2 です。／はい、そうです。 Trả lời sai: いいえ、N2 じゃありません。"
+     ],
+     "examples": [
+      {
+       "japanese": "レーさんは じっしゅうせいですか。",
+       "vietnamese": "Chị Lệ là thực tập sinh phải không?"
+      },
+      {
+       "japanese": "はい、じっしゅうせいです。",
+       "vietnamese": "Vâng, là thực tập sinh."
+      },
+      {
+       "japanese": "いいえ、じっしゅうせいじゃありません。",
+       "vietnamese": "Không, không phải thực tập sinh."
+      },
+      {
+       "japanese": "レーさんは なんさいですか。",
+       "vietnamese": "Chị Lệ bao nhiêu tuổi?"
+      },
+      {
+       "japanese": "いいえ、２８さいじゃありません。２４さいです。",
+       "vietnamese": "Không, không phải 28 tuổi. 24 tuổi."
+      }
+     ]
+    },
+    {
+     "pattern": "N1 も ～ です",
+     "meaning": "N1 cũng (là) ~",
+     "notes": [
+      "も thay cho は khi nội dung giống với câu trước."
+     ],
+     "examples": [
+      {
+       "japanese": "A: レーさんは じっしゅうせいです。 B: わたしも じっしゅうせいです。",
+       "vietnamese": "A: Chị Lệ là thực tập sinh. B: Tôi cũng là thực tập sinh."
+      },
+      {
+       "japanese": "パクさんは かんこくじんです。ハリさんも かんこくじんです。",
+       "vietnamese": "Anh Park là người Hàn Quốc. Anh Hari cũng là người Hàn Quốc."
+      }
+     ]
+    },
+    {
+     "pattern": "N1 の N2",
+     "meaning": "N2 của / thuộc N1",
+     "notes": [
+      "N1 là tổ chức (công ty, bệnh viện, trường học…), N2 là thành phần thuộc N1."
+     ],
+     "examples": [
+      {
+       "japanese": "わたしは FPT の きょうしです。",
+       "vietnamese": "Tôi là giáo viên của FPT."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 2,
+   "title": "Đây là cái gì ấy nhỉ",
+   "points": [
+    {
+     "pattern": "これ／それ／あれ は N です",
+     "meaning": "Cái này / cái đó / cái kia là N",
+     "notes": [
+      "Câu hỏi xác nhận: これ／それ／あれ は N ですか。 Trả lời: はい、そうです。／いいえ、N じゃありません。",
+      "Câu hỏi có từ để hỏi: これ／それ／あれ は なんですか。 (Cái này/đó/kia là cái gì?)"
+     ],
+     "examples": [
+      {
+       "japanese": "A: これは スマホですか。 B: はい、そうです。",
+       "vietnamese": "A: Đây là điện thoại thông minh phải không? B: Vâng, đúng vậy."
+      },
+      {
+       "japanese": "A: それは なんですか。 B: これは はしです。",
+       "vietnamese": "A: Đó là cái gì? B: Đây là đôi đũa."
+      }
+     ]
+    },
+    {
+     "pattern": "A ですか、B ですか",
+     "meaning": "Là A hay là B?",
+     "notes": [
+      "Trả lời bằng A です hoặc B です, không dùng はい／いいえ."
+     ],
+     "examples": [
+      {
+       "japanese": "A: チプさんは ベトナムじんですか、かんこくじんですか。 B: ベトナムじんです。",
+       "vietnamese": "A: Chip là người Việt hay người Hàn? B: Người Việt."
+      },
+      {
+       "japanese": "これは ボールペンですか、シャープペンシルですか。",
+       "vietnamese": "Đây là bút bi hay bút chì kim?"
+      }
+     ]
+    },
+    {
+     "pattern": "N1 の N2 です",
+     "meaning": "(Đây là) N2 của N1",
+     "notes": [
+      "Dùng cho câu sở hữu; N1 là người, con vật, tổ chức.",
+      "Có thể lược N2 khi đã rõ đồ vật: わたしのです。"
+     ],
+     "examples": [
+      {
+       "japanese": "A: だれの かばんですか。 B: わたしのです。",
+       "vietnamese": "A: Cặp của ai vậy? B: Của tôi."
+      }
+     ]
+    },
+    {
+     "pattern": "この／その／あの N1 は ～",
+     "meaning": "N1 này / đó / kia (là) ~",
+     "notes": [
+      "この／その／あの luôn đi kèm danh từ phía sau; これ／それ／あれ đứng một mình."
+     ],
+     "examples": [
+      {
+       "japanese": "あれは レーさんの スマホです。",
+       "vietnamese": "Kia là điện thoại của chị Lệ."
+      },
+      {
+       "japanese": "あの スマホは レーさんのです。",
+       "vietnamese": "Cái điện thoại kia là của chị Lệ."
+      }
+     ]
+    },
+    {
+     "pattern": "N1 の N2",
+     "meaning": "N2 về N1 (nội dung, loại)",
+     "notes": [
+      "Hỏi nội dung: {何|なん}の N2 ですか。"
+     ],
+     "examples": [
+      {
+       "japanese": "A: これは {何|なん}の {雑誌|ざっし}ですか。 B: これは バイトの {雑誌|ざっし}です。",
+       "vietnamese": "A: Đây là tạp chí về gì? B: Đây là tạp chí việc làm thêm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 3,
+   "title": "Đây là đâu?",
+   "points": [
+    {
+     "pattern": "ここ／そこ／あそこ は N(địa điểm) です",
+     "meaning": "Ở đây / ở đó / ở đằng kia là N",
+     "notes": [
+      "Cách nói lịch sự: こちら／そちら／あちら.",
+      "Hỏi: ここ は どこ ですか。／ここ は N ですか。"
+     ],
+     "examples": [
+      {
+       "japanese": "ここは わたしの {部屋|へや}ですよ。",
+       "vietnamese": "Đây là phòng của tôi đấy."
+      },
+      {
+       "japanese": "A: すみません、ここは どこですか。 B: ここは {東京|とうきょう}{駅|えき}です。",
+       "vietnamese": "A: Xin lỗi, đây là đâu? B: Đây là ga Tokyo."
+      }
+     ]
+    },
+    {
+     "pattern": "N1 は N2(vị trí) です",
+     "meaning": "N1 ở N2",
+     "notes": [
+      "Hỏi vị trí: N1 は どこ ですか。 Cách lịch sự: どちら."
+     ],
+     "examples": [
+      {
+       "japanese": "A: トイレは どこですか。 B: トイレは ここです。",
+       "vietnamese": "A: Nhà vệ sinh ở đâu? B: Nhà vệ sinh ở đây."
+      },
+      {
+       "japanese": "A: シンさんは どちらですか。 B: シンさんは トイレです。",
+       "vietnamese": "A: Anh Shin ở đâu ạ? B: Anh Shin ở nhà vệ sinh."
+      }
+     ]
+    },
+    {
+     "pattern": "N1 は どこ／どちら ですか",
+     "meaning": "N1 là ở đâu / nơi nào?",
+     "notes": [
+      "N1 thường là {会社|かいしゃ}, お{国|くに}, {学校|がっこう}…",
+      "Dùng どちら khi hỏi về đất nước hoặc nói chuyện với người mới gặp lần đầu."
+     ],
+     "examples": [
+      {
+       "japanese": "A: ナムさんの センターは どこですか。 B: Riki Nihongo の センターです。",
+       "vietnamese": "A: Trung tâm của Nam là trung tâm nào? B: Trung tâm Riki Nihongo."
+      },
+      {
+       "japanese": "A: コナンさんの おくには どちらですか。 B: にほんです。",
+       "vietnamese": "A: Đất nước của Conan là nước nào? B: Nhật Bản."
+      }
+     ]
+    },
+    {
+     "pattern": "～ は いくら ですか",
+     "meaning": "~ bao nhiêu tiền?",
+     "notes": [
+      "Trả lời: Số + えん／ドン です。",
+      "Biến âm: 300 さんびゃく, 600 ろっぴゃく, 800 はっぴゃく; 3000 さんぜん, 8000 はっせん."
+     ],
+     "examples": [
+      {
+       "japanese": "A: その バッグは いくらですか。 B: 3000{円|えん}です。",
+       "vietnamese": "A: Cái túi đó bao nhiêu tiền? B: 3000 yên."
+      },
+      {
+       "japanese": "じゃ、これを ください。",
+       "vietnamese": "Vậy cho tôi cái này."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 4,
+   "title": "Ngày nào tớ cũng học từ thứ 2 đến thứ 6",
+   "points": [
+    {
+     "pattern": "～{時|じ} ～{分|ふん} です",
+     "meaning": "(Bây giờ là) ~ giờ ~ phút",
+     "notes": [
+      "Hỏi giờ: いま、{何時|なんじ}ですか。",
+      "Phút: số đếm + ふん／ぷん (いっぷん, にふん, さんぷん…); 30 phút = {半|はん}(はん).",
+      "ごぜん: buổi sáng (AM), ごご: buổi chiều (PM)."
+     ],
+     "examples": [
+      {
+       "japanese": "いま、いちじです。",
+       "vietnamese": "Bây giờ là 1 giờ."
+      },
+      {
+       "japanese": "いま、１{時|じ}１５{分|ふん}です。",
+       "vietnamese": "Bây giờ là 1 giờ 15 phút."
+      },
+      {
+       "japanese": "A: いま、{何|なん}{時|じ}ですか。 B: ８{時半|じはん}です。",
+       "vietnamese": "A: Bây giờ là mấy giờ? B: 8 giờ rưỡi."
+      }
+     ]
+    },
+    {
+     "pattern": "N(thời gian) は ～{曜日|ようび} です",
+     "meaning": "~ là thứ ~",
+     "notes": [
+      "Hỏi: N は {何|なん}{曜日|ようび}(なんようび) ですか。",
+      "げつようび thứ 2, かようび thứ 3, すいようび thứ 4, もくようび thứ 5, きんようび thứ 6, どようび thứ 7, にちようび chủ nhật."
+     ],
+     "examples": [
+      {
+       "japanese": "あさっては すいようびです。",
+       "vietnamese": "Ngày kia là thứ 4."
+      },
+      {
+       "japanese": "A: {週末|しゅうまつ}は {何|なん}{曜日|ようび}ですか。 B: {週末|しゅうまつ}は {土曜日|どようび}と {日曜日|にちようび}ですよ。",
+       "vietnamese": "A: Cuối tuần là thứ mấy? B: Cuối tuần là thứ 7 và chủ nhật."
+      }
+     ]
+    },
+    {
+     "pattern": "({時間|じかん}) V ます／ません／ました／ませんでした",
+     "meaning": "(Thời gian) S làm / không làm / đã làm / đã không làm V",
+     "notes": [
+      "Hiện tại – tương lai: Vます／Vません. Quá khứ: Vました／Vませんでした.",
+      "Câu hỏi: S は V ますか。"
+     ],
+     "examples": [
+      {
+       "japanese": "きのう、ねませんでした。{今|いま}は ねむいです。",
+       "vietnamese": "Hôm qua tôi đã không ngủ. Bây giờ tôi buồn ngủ."
+      },
+      {
+       "japanese": "A: {土曜日|どようび}は {働|はたら}きますか。 B: {土曜日|どようび}も {日曜日|にちようび}も {働|はたら}きますよ。",
+       "vietnamese": "A: Thứ 7 anh có làm việc không? B: Cả thứ 7 lẫn chủ nhật tôi đều làm việc."
+      }
+     ]
+    },
+    {
+     "pattern": "N(thời gian) に V",
+     "meaning": "Làm V vào lúc ~",
+     "notes": [
+      "Dùng に với thời điểm xác định (giờ, ngày…).",
+      "Hỏi: {何|なん}{時|じ}に V ますか。"
+     ],
+     "examples": [
+      {
+       "japanese": "A: {毎朝|まいあさ}、{何|なん}{時|じ}に おきますか。 B: {毎朝|まいあさ} ５{時|じ}２{分|ふん}に おきます。",
+       "vietnamese": "A: Mỗi sáng bạn dậy lúc mấy giờ? B: Mỗi sáng tôi dậy lúc 5 giờ 2 phút."
+      }
+     ]
+    },
+    {
+     "pattern": "N1 から N2 まで",
+     "meaning": "Từ N1 đến N2",
+     "notes": [
+      "Hỏi: S は {何|なん}{時|じ}から {何時|なんじ}まで ですか。"
+     ],
+     "examples": [
+      {
+       "japanese": "A: {先生|せんせい}、{試験|しけん}は {何|なん}{時|じ}から {何時|なんじ}までですか。 B: {明日|あした}の {試験|しけん}は {朝|あさ} 9{時|じ}から 11{時|じ}{半|はん}までですよ。",
+       "vietnamese": "A: Thưa cô, bài thi từ mấy giờ đến mấy giờ ạ? B: Bài thi ngày mai từ 9 giờ đến 11 giờ rưỡi sáng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 5,
+   "title": "Sang năm tớ sẽ đi Nhật với người yêu",
+   "points": [
+    {
+     "pattern": "S は ～{月|がつ} ～{日|にち} です",
+     "meaning": "S là ngày ~ tháng ~",
+     "notes": [
+      "Hỏi: {誕生|たんじょう}{日|び}は いつですか。",
+      "Ngày 1–10 đọc đặc biệt: ついたち, ふつか, みっか, よっか, いつか, むいか, なのか, ようか, ここのか, とおか."
+     ],
+     "examples": [
+      {
+       "japanese": "A: ホーチミン{大統領|だいとうりょう}の {誕生|たんじょう}{日|び}は いつですか。 B: 5{月|がつ}19{日|にち}です。",
+       "vietnamese": "A: Sinh nhật Chủ tịch Hồ Chí Minh là ngày nào? B: Ngày 19 tháng 5."
+      },
+      {
+       "japanese": "うその{日|ひ}は 4{月|がつ}{1日|ついたち}です。",
+       "vietnamese": "Ngày Cá tháng Tư là ngày 1 tháng 4."
+      }
+     ]
+    },
+    {
+     "pattern": "N(địa điểm) へ {行|い}きます／{来|き}ます／{帰|かえ}ります",
+     "meaning": "Đi / đến / về ~",
+     "notes": [
+      "Trợ từ へ đọc là え; có thể thay bằng に.",
+      "Không đi đâu cả: どこ（へ）も {行|い}きません。"
+     ],
+     "examples": [
+      {
+       "japanese": "A: {週末|しゅうまつ} どこへ {行|い}きましたか。 B: {富士山|ふじさん}へ {行|い}きました。",
+       "vietnamese": "A: Cuối tuần bạn đã đi đâu? B: Tôi đã đi núi Phú Sĩ."
+      },
+      {
+       "japanese": "どこも {行|い}きませんでした。",
+       "vietnamese": "Tôi đã không đi đâu cả."
+      }
+     ]
+    },
+    {
+     "pattern": "N(thời gian) に {行|い}きます／{来|き}ます／{帰|かえ}ります",
+     "meaning": "Đi / đến / về vào lúc ~",
+     "notes": [
+      "Không dùng に với {先週|せんしゅう}, {今週|こんしゅう}, {来週|らいしゅう}, {今年|ことし}, {来年|らいねん}…",
+      "Hỏi: いつ N へ {行|い}きますか。"
+     ],
+     "examples": [
+      {
+       "japanese": "{来年|らいねん} {日本|にほん}へ {行|い}きます。",
+       "vietnamese": "Sang năm tôi sẽ đi Nhật."
+      },
+      {
+       "japanese": "４{月|がつ}に {日本|にほん}へ {行|い}きます。",
+       "vietnamese": "Tôi sẽ đi Nhật vào tháng 4."
+      }
+     ]
+    },
+    {
+     "pattern": "N(phương tiện) で {行|い}きます／{来|き}ます／{帰|かえ}ります",
+     "meaning": "Đi / đến / về bằng ~",
+     "notes": [
+      "Đi bộ thì không dùng で: {歩|ある}いて うちへ {帰|かえ}ります。",
+      "Hỏi: なんで {行|い}きますか。"
+     ],
+     "examples": [
+      {
+       "japanese": "A: {日本人|にほんじん}は よく なんで {会社|かいしゃ}へ {行|い}きますか。 B: {電車|でんしゃ}で {行|い}きます。",
+       "vietnamese": "A: Người Nhật thường đi làm bằng gì? B: Bằng tàu điện."
+      },
+      {
+       "japanese": "ベトナム{人|じん}は よく バイクで {会社|かいしゃ}へ {行|い}きます。",
+       "vietnamese": "Người Việt Nam thường đi làm bằng xe máy."
+      }
+     ]
+    },
+    {
+     "pattern": "N(người) と V",
+     "meaning": "Làm V cùng với ~",
+     "notes": [
+      "Đi một mình thì không dùng と: {一人|ひとり}で {日本|にほん}へ {行|い}きます。",
+      "Hỏi: だれと {行|い}きますか。"
+     ],
+     "examples": [
+      {
+       "japanese": "A: だれと レストランへ {行|い}きますか。 B: {彼女|かのじょ}と レストランへ {行|い}きます。",
+       "vietnamese": "A: Bạn đi nhà hàng với ai? B: Tôi đi nhà hàng với bạn gái."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 6,
+   "title": "Hôm nay tớ đã gặp anh ấy ở công viên",
+   "points": [
+    {
+     "pattern": "（～は） N を V",
+     "meaning": "(~) làm V (với N)",
+     "notes": [
+      "V là tha động từ (ăn, uống, hút, đọc…); N là đối tượng của hành động.",
+      "Gặp ai dùng に: N に あいます。",
+      "Hỏi: {何|なに}を V ますか。 Không V gì cả: {何|なに}も V ません。",
+      "N を します: chơi, làm (ダンスをします)."
+     ],
+     "examples": [
+      {
+       "japanese": "{映画|えいが}を {見|み}ます。",
+       "vietnamese": "Tôi xem phim."
+      },
+      {
+       "japanese": "きのう レーさんの かれしに あいましたよ。",
+       "vietnamese": "Hôm qua tôi đã gặp bạn trai của chị Lệ đấy."
+      },
+      {
+       "japanese": "A: ダンスを しますか。 B: はい、します。／いいえ、しません。",
+       "vietnamese": "A: Bạn có nhảy không? B: Có. / Không."
+      },
+      {
+       "japanese": "A: {何|なに}を {食|た}べますか。 B: ラーメンを {食|た}べます。",
+       "vietnamese": "A: Bạn ăn gì? B: Tôi ăn mì ramen."
+      }
+     ]
+    },
+    {
+     "pattern": "～は N(địa điểm) で N を V",
+     "meaning": "Làm V ở ~",
+     "notes": [
+      "で chỉ nơi diễn ra hành động.",
+      "Hỏi: どこで V ますか。"
+     ],
+     "examples": [
+      {
+       "japanese": "A: {明日|あした} どこで {会|あ}いますか。 B: {公園|こうえん}で {会|あ}います。",
+       "vietnamese": "A: Mai chúng ta gặp nhau ở đâu? B: Gặp ở công viên."
+      },
+      {
+       "japanese": "リキで {日本語|にほんご}を {勉強|べんきょう}します。",
+       "vietnamese": "Tôi học tiếng Nhật ở Riki."
+      }
+     ]
+    },
+    {
+     "pattern": "（いっしょに） V ませんか／V ましょう",
+     "meaning": "Cùng V không? / Cùng V thôi!",
+     "notes": [
+      "V ませんか dùng để mời một cách lịch sự.",
+      "V ましょう: đồng ý với lời mời, hoặc rủ / đưa ra chỉ thị nhẹ nhàng (よみましょう).",
+      "Cách chia: V ます → V ましょう.",
+      "Từ chối khéo: すみません、ちょっと…"
+     ],
+     "examples": [
+      {
+       "japanese": "A: いっしょに {食|た}べに {行|い}きませんか。 B: ええ、いいですね。",
+       "vietnamese": "A: Cùng đi ăn không? B: Ừ, hay đấy."
+      },
+      {
+       "japanese": "ちょっと {休|やす}みましょう。",
+       "vietnamese": "Nghỉ một chút nào."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 7,
+   "title": "Tháng nào tớ cũng được nhận tiền",
+   "points": [
+    {
+     "pattern": "N で V",
+     "meaning": "Làm V bằng N (dụng cụ, phương tiện, cách thức)",
+     "notes": [
+      "Hỏi: {何で|なんで}(なにで) V ますか。"
+     ],
+     "examples": [
+      {
+       "japanese": "{山田|やまだ}さんは {中国|ちゅうごく}{語|ご}で メールを {書|か}きます。",
+       "vietnamese": "Anh Yamada viết email bằng tiếng Trung."
+      },
+      {
+       "japanese": "A: レーさん、{何で|なんで} {日本語|にほんご}を {勉強|べんきょう}しますか。 B: {日本|にほん}の {映画|えいが}で {勉強|べんきょう}しますよ。",
+       "vietnamese": "A: Chị Lệ học tiếng Nhật bằng gì? B: Tôi học qua phim Nhật."
+      }
+     ]
+    },
+    {
+     "pattern": "「từ / câu」は ～{語|ご}で {何|なん}ですか",
+     "meaning": "“~” trong tiếng ~ là gì?",
+     "notes": [
+      "で dùng để chuyển đổi ngôn ngữ."
+     ],
+     "examples": [
+      {
+       "japanese": "A: 「ゆうせんせき」は ベトナム{語|ご}で {何|なん}ですか。 B: ベトナム{語|ご}で 「Ghế ưu tiên」です。",
+       "vietnamese": "A: “Yuusenseki” tiếng Việt là gì? B: Tiếng Việt là “Ghế ưu tiên”."
+      }
+     ]
+    },
+    {
+     "pattern": "N(người nhận) に N を V",
+     "meaning": "Làm V cho / tặng N (người nhận)",
+     "notes": [
+      "Đi với các động từ cho đi: あげます, かします, おしえます, かけます (điện thoại), おくります…",
+      "Hỏi: だれに {何|なに}を V ましたか。"
+     ],
+     "examples": [
+      {
+       "japanese": "A: {昨日|きのう}、だれに {何|なに}を かしましたか。 B: もんさんに マンガを かしましたよ。",
+       "vietnamese": "A: Hôm qua bạn đã cho ai mượn gì? B: Tôi cho Mon mượn truyện tranh."
+      },
+      {
+       "japanese": "{母|はは}に {花|はな}を あげます。",
+       "vietnamese": "Tôi tặng hoa cho mẹ."
+      }
+     ]
+    },
+    {
+     "pattern": "N(người cho) に／から N を V",
+     "meaning": "Nhận / được ~ từ N",
+     "notes": [
+      "Đi với các động từ nhận: もらいます, かります, ならいます…",
+      "Khi người cho là tổ chức (công ty, trường) thường dùng から."
+     ],
+     "examples": [
+      {
+       "japanese": "{昨日|きのう} {会社|かいしゃ}から {給料|きゅうりょう}を もらいましたよ。",
+       "vietnamese": "Hôm qua tôi đã nhận lương từ công ty."
+      },
+      {
+       "japanese": "A: だれに {日本語|にほんご}を ならいましたか。 B: レー{先生|せんせい}に ならいましたよ。",
+       "vietnamese": "A: Bạn học tiếng Nhật từ ai? B: Tôi học từ cô Lệ."
+      }
+     ]
+    },
+    {
+     "pattern": "もう V ましたか",
+     "meaning": "Đã V chưa?",
+     "notes": [
+      "Trả lời: はい、もう V ました。(Rồi) ／ いいえ、まだです。(Chưa) ／ これから V ます。(Bây giờ sẽ làm)"
+     ],
+     "examples": [
+      {
+       "japanese": "A: もう CHIPU の おんがくを {聞|き}きましたか。 B: いいえ、まだです。",
+       "vietnamese": "A: Bạn đã nghe nhạc của Chipu chưa? B: Chưa."
+      },
+      {
+       "japanese": "A: もう ばんごはんを たべましたか。 B: いいえ、まだです。これから たべます。",
+       "vietnamese": "A: Bạn ăn tối chưa? B: Chưa. Bây giờ tôi sẽ ăn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 8,
+   "title": "Chú chó dễ thương quá",
+   "points": [
+    {
+     "pattern": "N は Aい／Aな です",
+     "meaning": "N (thì) ~ (tính chất, trạng thái)",
+     "notes": [
+      "Tính từ đuôi い kết thúc bằng い; một số từ kết thúc bằng い nhưng là tính từ đuôi な: きれい, ゆうめい, しんぱい.",
+      "Phủ định: Aい → Aくないです (いい → よくないです); Aな → Aじゃありません.",
+      "Hỏi: N は どうですか。"
+     ],
+     "examples": [
+      {
+       "japanese": "{日本|にほん}の {食|た}べ{物|もの}は おいしいですか。",
+       "vietnamese": "Đồ ăn Nhật có ngon không?"
+      },
+      {
+       "japanese": "A: ホーチミン{市|し}は さむいですか。 B: いいえ、さむくないです。",
+       "vietnamese": "A: TP. Hồ Chí Minh có lạnh không? B: Không, không lạnh."
+      },
+      {
+       "japanese": "しずかじゃありません。にぎやかですよ。",
+       "vietnamese": "Không yên tĩnh. Náo nhiệt lắm."
+      }
+     ]
+    },
+    {
+     "pattern": "N1 は Aい／Aな N2 です",
+     "meaning": "N1 là N2 (có tính chất) ~",
+     "notes": [
+      "Tính từ đuôi な giữ な khi đứng trước danh từ.",
+      "Hỏi: N1 は どんな N2 ですか。"
+     ],
+     "examples": [
+      {
+       "japanese": "レーさんは しんせつな {人|ひと}です。",
+       "vietnamese": "Chị Lệ là người tốt bụng."
+      },
+      {
+       "japanese": "A: {日本|にほん}は どんな {国|くに}ですか。 B: きれいな {国|くに}です。",
+       "vietnamese": "A: Nhật Bản là đất nước như thế nào? B: Là một đất nước đẹp."
+      }
+     ]
+    },
+    {
+     "pattern": "N は あまり A (phủ định) です",
+     "meaning": "N không ~ lắm",
+     "notes": [
+      "あまり đi với thể phủ định; hay dùng để nói giảm, tránh nói thẳng điều tiêu cực.",
+      "とても + khẳng định: rất ~."
+     ],
+     "examples": [
+      {
+       "japanese": "レーさんの くるまは あまり よくないですね。",
+       "vietnamese": "Xe của chị Lệ không tốt lắm nhỉ."
+      },
+      {
+       "japanese": "A: {今週|こんしゅう}は ひまですか。 B: えっと、あまり ひまじゃありません。",
+       "vietnamese": "A: Tuần này bạn rảnh không? B: À, không rảnh lắm."
+      }
+     ]
+    },
+    {
+     "pattern": "～。そして、～ ／ ～が、～",
+     "meaning": "~. Và / hơn nữa ~ ／ ~ nhưng ~",
+     "notes": [
+      "そして nối hai câu có ý tương đồng.",
+      "が nối hai mệnh đề trái ngược; vế sau là thông tin muốn nhấn mạnh."
+     ],
+     "examples": [
+      {
+       "japanese": "この びょういんは おおきいです。そして、きれいです。",
+       "vietnamese": "Bệnh viện này lớn. Và sạch đẹp."
+      },
+      {
+       "japanese": "A: なっとうは おいしいですか。 B: わたしは すきですが、においが ちょっと…",
+       "vietnamese": "A: Natto có ngon không? B: Tôi thích, nhưng mùi thì hơi…"
+      },
+      {
+       "japanese": "ドリアンは おいしいですが、くさいです。",
+       "vietnamese": "Sầu riêng ngon nhưng hôi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 9,
+   "title": "Tớ thích anime nên tớ học tiếng Nhật",
+   "points": [
+    {
+     "pattern": "S は N が すき／きらい／じょうず／へた です",
+     "meaning": "S thích / ghét / giỏi / kém N",
+     "notes": [
+      "が đánh dấu đối tượng của tính từ chỉ sở thích, năng lực (đều là tính từ đuôi な).",
+      "Phủ định: S は N が すきじゃありません。"
+     ],
+     "examples": [
+      {
+       "japanese": "わたしは すしが すきです。",
+       "vietnamese": "Tôi thích sushi."
+      },
+      {
+       "japanese": "{妻|つま}は {料理|りょうり}が じょうずです。",
+       "vietnamese": "Vợ tôi nấu ăn giỏi."
+      },
+      {
+       "japanese": "A: ねこが すきですか。 B: いいえ、すきじゃありません。",
+       "vietnamese": "A: Bạn có thích mèo không? B: Không, tôi không thích."
+      }
+     ]
+    },
+    {
+     "pattern": "S は {何|なに}が／だれが／どんな N が ～ ですか",
+     "meaning": "S thích / ghét cái gì, ai, loại N nào?",
+     "notes": [
+      "Câu hỏi có từ để hỏi đặt trước が."
+     ],
+     "examples": [
+      {
+       "japanese": "A: ドラえもんは {何|なに}が すきですか。 B: どらやきが すきですよ。",
+       "vietnamese": "A: Doraemon thích gì? B: Thích bánh dorayaki."
+      }
+     ]
+    },
+    {
+     "pattern": "S は N が あります／わかります",
+     "meaning": "S có N / S hiểu N",
+     "notes": [
+      "N đi với あります là vật vô tri vô giác.",
+      "Mức độ: よく／だいたい／すこし わかります; あまり／ぜんぜん わかりません; たくさん／すこし あります."
+     ],
+     "examples": [
+      {
+       "japanese": "わたしは お{金|かね}が あります。",
+       "vietnamese": "Tôi có tiền."
+      },
+      {
+       "japanese": "シン{先生|せんせい}は ベトナム{語|ご}が よく わかりますよ。",
+       "vietnamese": "Thầy Shin hiểu tiếng Việt rất rõ."
+      },
+      {
+       "japanese": "{宿題|しゅくだい}が たくさん ありますね。",
+       "vietnamese": "Có nhiều bài tập quá nhỉ."
+      }
+     ]
+    },
+    {
+     "pattern": "どうして ～か。 ― ～から。",
+     "meaning": "Tại sao ~? ― Vì ~",
+     "notes": [
+      "から đặt sau câu nêu lý do."
+     ],
+     "examples": [
+      {
+       "japanese": "A: どうして {食|た}べませんか。 B: あまり {好|す}きじゃありませんから。",
+       "vietnamese": "A: Sao bạn không ăn? B: Vì tôi không thích lắm."
+      },
+      {
+       "japanese": "マムトムは くさいですから、たべません。",
+       "vietnamese": "Vì mắm tôm hôi nên tôi không ăn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 10,
+   "title": "Trong nhà vệ sinh có ai thế?",
+   "points": [
+    {
+     "pattern": "N(địa điểm) に N が あります／います",
+     "meaning": "Ở ~ có ~",
+     "notes": [
+      "あります dùng cho vật vô tri; います cho người, động vật.",
+      "Hỏi: N(địa điểm) に {何|なに}が ありますか／だれが いますか。"
+     ],
+     "examples": [
+      {
+       "japanese": "ねこが います。",
+       "vietnamese": "Có con mèo."
+      },
+      {
+       "japanese": "テレビが あります。",
+       "vietnamese": "Có cái tivi."
+      },
+      {
+       "japanese": "A: とうきょうに {何|なに}が ありますか。 B: とうきょうディズニーランドが あります。",
+       "vietnamese": "A: Ở Tokyo có gì? B: Có Tokyo Disneyland."
+      }
+     ]
+    },
+    {
+     "pattern": "N は N(địa điểm) に あります／います",
+     "meaning": "N ở ~",
+     "notes": [
+      "Hỏi: N は どこに ありますか／いますか。",
+      "Phân biệt: địa điểm で dùng với hành động (うちで {勉強|べんきょう}します); địa điểm に dùng với sự tồn tại (うちに {犬|いぬ}が います)."
+     ],
+     "examples": [
+      {
+       "japanese": "A: ミラーさんの うちは どこに ありますか。 B: わたしの うちは おおさかに あります。",
+       "vietnamese": "A: Nhà anh Miller ở đâu? B: Nhà tôi ở Osaka."
+      },
+      {
+       "japanese": "{彼女|かのじょ}は {今|いま}、{日本|にほん}に いますよ。",
+       "vietnamese": "Bạn gái tôi bây giờ đang ở Nhật."
+      }
+     ]
+    },
+    {
+     "pattern": "N1 や N2 （など）",
+     "meaning": "Nào là N1, nào là N2…",
+     "notes": [
+      "や liệt kê một vài thứ tiêu biểu (không đầy đủ); と liệt kê đầy đủ."
+     ],
+     "examples": [
+      {
+       "japanese": "カバンの {中|なか}に {財布|さいふ}や {本|ほん}や スマホなどが ありますよ。",
+       "vietnamese": "Trong cặp có ví, sách, điện thoại…"
+      },
+      {
+       "japanese": "ここに {本|ほん}と {辞書|じしょ}が あります。",
+       "vietnamese": "Ở đây có sách và từ điển."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 11,
+   "title": "Tớ có 2 người yêu",
+   "points": [
+    {
+     "pattern": "N (trợ từ) lượng từ V",
+     "meaning": "Làm V với số lượng ~",
+     "notes": [
+      "Đơn vị đếm thay đổi tùy N (～つ, ～{人|にん}, ～{枚|まい}, ～{台|だい}, ～{冊|さつ}, ～{本|ほん}, ～{個|こ}…).",
+      "Lượng từ đứng sau trợ từ, ngay trước động từ.",
+      "Từ hỏi tùy N: いくつ, {何人|なんにん}, {何|なん}{枚|まい}, {何|なん}{台|だい}, {何|なん}{冊|さつ}, {何|なん}{本|ほん}…"
+     ],
+     "examples": [
+      {
+       "japanese": "きのう、チョコレートを 10{個|こ} {買|か}いましたよ。",
+       "vietnamese": "Hôm qua tôi đã mua 10 thanh sô-cô-la."
+      },
+      {
+       "japanese": "{写真|しゃしん}を ５{枚|まい} とりました。",
+       "vietnamese": "Tôi đã chụp 5 tấm ảnh."
+      },
+      {
+       "japanese": "{車|くるま}が ４{台|だい} あります。",
+       "vietnamese": "Có 4 chiếc ô tô."
+      },
+      {
+       "japanese": "A: きょうだいが {何人|なんにん} いますか。 B: {三人|さんにん} いますよ。",
+       "vietnamese": "A: Bạn có mấy anh chị em? B: Tôi có ba người."
+      }
+     ]
+    },
+    {
+     "pattern": "Lượng từ thời gian + V",
+     "meaning": "Làm V trong (khoảng thời gian) ~",
+     "notes": [
+      "Hỏi: どのくらい V ますか。 どのくらい thay được cho {何分|なんぷん}, {何|なん}{時間|じかん}, {何|なん}{日|にち}, {何|なん}{週間|しゅうかん}, {何|なん}か{月|げつ}, {何|なん}{年|ねん}."
+     ],
+     "examples": [
+      {
+       "japanese": "１５{時間|じかん} {寝|ね}ましたが、まだ ねむいです。",
+       "vietnamese": "Tôi đã ngủ 15 tiếng nhưng vẫn còn buồn ngủ."
+      },
+      {
+       "japanese": "40{分|ぷん} {漢字|かんじ}を {勉強|べんきょう}します。",
+       "vietnamese": "Tôi học chữ Hán 40 phút."
+      }
+     ]
+    },
+    {
+     "pattern": "（～から ～まで） Lượng từ かかります",
+     "meaning": "(Từ ~ đến ~) mất ~",
+     "notes": [
+      "Lượng từ thường là thời gian, số tiền hoặc khoảng cách.",
+      "Hỏi: どのくらい／{何分|なんぷん}／いくら かかりますか。"
+     ],
+     "examples": [
+      {
+       "japanese": "{新宿|しんじゅく}{駅|えき}から {学校|がっこう}まで {電車|でんしゃ}で 30{分|ぷん} かかります。",
+       "vietnamese": "Từ ga Shinjuku đến trường đi tàu điện mất 30 phút."
+      },
+      {
+       "japanese": "A: ベトナムから {日本|にほん}まで {飛行機|ひこうき}で どのくらい かかりますか。 B: 4{時間|じかん} かかりますよ。",
+       "vietnamese": "A: Từ Việt Nam đến Nhật đi máy bay mất bao lâu? B: Mất 4 tiếng."
+      }
+     ]
+    },
+    {
+     "pattern": "Khoảng thời gian に ～{回|かい} V",
+     "meaning": "Làm V ~ lần trong (khoảng thời gian)",
+     "notes": [],
+     "examples": [
+      {
+       "japanese": "１{週間|しゅうかん}に ２{回|かい} デートを します。",
+       "vietnamese": "Một tuần tôi hẹn hò hai lần."
+      },
+      {
+       "japanese": "1{年|ねん}に 1{回|かい} {会|あ}います。",
+       "vietnamese": "Một năm gặp nhau một lần."
+      }
+     ]
+    },
+    {
+     "pattern": "N／Lượng từ だけ",
+     "meaning": "Chỉ ~",
+     "notes": [
+      "Sau だけ không có trợ từ (khi thay cho が／を)."
+     ],
+     "examples": [
+      {
+       "japanese": "このレストランで {一日|いちにち}に 3{時間|じかん}だけ {残業|ざんぎょう}します。",
+       "vietnamese": "Ở nhà hàng này tôi chỉ làm thêm 3 tiếng một ngày."
+      },
+      {
+       "japanese": "いつも {肉|にく}だけ {食|た}べますか。",
+       "vietnamese": "Lúc nào bạn cũng chỉ ăn thịt à?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 12,
+   "title": "So sánh",
+   "points": [
+    {
+     "pattern": "Quá khứ của danh từ và tính từ; ～は どうでしたか",
+     "meaning": "~ đã (như thế nào)",
+     "notes": [
+      "N／Aな: でした (khẳng định), じゃありませんでした (phủ định).",
+      "Aい: bỏ い + かったです (khẳng định), くなかったです (phủ định). いい → よかったです.",
+      "Hỏi cảm nhận về việc đã qua: ～は どうでしたか。"
+     ],
+     "examples": [
+      {
+       "japanese": "{昨日|きのう}の {試験|しけん}は どうでしたか。",
+       "vietnamese": "Bài thi hôm qua thế nào?"
+      },
+      {
+       "japanese": "{先週|せんしゅう}は あつかったです。",
+       "vietnamese": "Tuần trước trời nóng."
+      },
+      {
+       "japanese": "おとといは あめでした。",
+       "vietnamese": "Hôm kia trời mưa."
+      },
+      {
+       "japanese": "{昨日|きのう}の パーティーは とても たのしかったですよ。",
+       "vietnamese": "Bữa tiệc hôm qua rất vui đấy."
+      }
+     ]
+    },
+    {
+     "pattern": "N1 は N2 より A です",
+     "meaning": "N1 ~ hơn N2",
+     "notes": [],
+     "examples": [
+      {
+       "japanese": "{今月|こんげつ}は {先月|せんげつ}より いそがしいです。",
+       "vietnamese": "Tháng này bận hơn tháng trước."
+      },
+      {
+       "japanese": "ハオハオは オマチより おいしいですね。",
+       "vietnamese": "Hảo Hảo ngon hơn Omachi nhỉ."
+      }
+     ]
+    },
+    {
+     "pattern": "N1 と N2 と どちらが ～ ですか",
+     "meaning": "N1 và N2, cái nào ~ hơn?",
+     "notes": [
+      "Trả lời: N1／N2 の ほうが ～。 Cả hai: どちらも ～。"
+     ],
+     "examples": [
+      {
+       "japanese": "A: いぬと ねこと どちらが {好|す}きですか。 B: いぬの ほうが {好|す}きです。",
+       "vietnamese": "A: Chó và mèo, bạn thích con nào hơn? B: Tôi thích chó hơn."
+      },
+      {
+       "japanese": "どちらも {好|す}きです。",
+       "vietnamese": "Tôi thích cả hai."
+      },
+      {
+       "japanese": "{勉強|べんきょう}の ほうが ずっと {大切|たいせつ}ですよ。",
+       "vietnamese": "Việc học quan trọng hơn nhiều."
+      }
+     ]
+    },
+    {
+     "pattern": "N1（の{中|なか}）で N2 が {一番|いちばん} A です",
+     "meaning": "Trong N1, N2 là ~ nhất",
+     "notes": [
+      "Hỏi: N1（の{中|なか}）で {何|なに}／だれ／どこ／いつ が {一番|いちばん} A ですか。"
+     ],
+     "examples": [
+      {
+       "japanese": "{果物|くだもの}で リンゴが いちばん {好|す}きです。",
+       "vietnamese": "Trong các loại trái cây, tôi thích táo nhất."
+      },
+      {
+       "japanese": "A: クラスで だれが {一番|いちばん} サッカーが {上手|じょうず}ですか。 B: タインさんが {一番|いちばん} {上手|じょうず}ですよ。",
+       "vietnamese": "A: Trong lớp ai đá bóng giỏi nhất? B: Thành giỏi nhất."
+      },
+      {
+       "japanese": "{東京|とうきょう}は 7{月|がつ}が {一番|いちばん} {暑|あつ}いですよ。",
+       "vietnamese": "Ở Tokyo tháng 7 nóng nhất."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 13,
+   "title": "Tớ muốn có người yêu",
+   "points": [
+    {
+     "pattern": "N が ほしいです",
+     "meaning": "Muốn (có) N",
+     "notes": [
+      "ほしい là tính từ đuôi い; phủ định: N は ほしくないです.",
+      "Chỉ dùng cho mong muốn của bản thân (hoặc hỏi người nghe).",
+      "Hỏi: {何|なに}が ほしいですか。"
+     ],
+     "examples": [
+      {
+       "japanese": "A: どんな パソコンが {欲|ほ}しいですか。 B: マックブックが {欲|ほ}しいです。",
+       "vietnamese": "A: Bạn muốn máy tính như thế nào? B: Tôi muốn MacBook."
+      },
+      {
+       "japanese": "{休|やす}みが ほしいです。",
+       "vietnamese": "Tôi muốn có ngày nghỉ."
+      }
+     ]
+    },
+    {
+     "pattern": "(N を) V たいです",
+     "meaning": "Muốn làm V",
+     "notes": [
+      "Cách chia: V ます → V たいです; phủ định V たくないです.",
+      "Chỉ biểu thị mong muốn của bản thân.",
+      "Trợ từ を có thể thay bằng が; các trợ từ khác giữ nguyên."
+     ],
+     "examples": [
+      {
+       "japanese": "A: {日本|にほん}で どこへ {行|い}きたいですか。 B: {京都|きょうと}へ {行|い}きたいです。",
+       "vietnamese": "A: Ở Nhật bạn muốn đi đâu? B: Tôi muốn đi Kyoto."
+      },
+      {
+       "japanese": "ダイエット{中|ちゅう}ですから、{何|なに}も {食|た}べたくないです。",
+       "vietnamese": "Vì đang ăn kiêng nên tôi không muốn ăn gì cả."
+      }
+     ]
+    },
+    {
+     "pattern": "N(địa điểm) へ V(bỏ ます)／N に {行|い}きます／{来|き}ます／{帰|かえ}ります",
+     "meaning": "Đi / đến / về N để làm V",
+     "notes": [
+      "Trước に là động từ bỏ ます hoặc danh động từ ({勉強|べんきょう}, {買|か}い{物|もの}, {食事|しょくじ}…).",
+      "Hỏi: N へ {何|なに}を しに {行|い}きますか。"
+     ],
+     "examples": [
+      {
+       "japanese": "A: {毎週|まいしゅう} どこへ {日本語|にほんご}の {勉強|べんきょう}に {行|い}きますか。 B: リキへ {日本語|にほんご}の {勉強|べんきょう}に {行|い}きます。",
+       "vietnamese": "A: Hằng tuần bạn đi học tiếng Nhật ở đâu? B: Tôi đến Riki để học tiếng Nhật."
+      },
+      {
+       "japanese": "{公園|こうえん}へ {友達|ともだち}に {会|あ}いに {行|い}きました。",
+       "vietnamese": "Tôi đã đến công viên để gặp bạn."
+      },
+      {
+       "japanese": "{川|かわ}へ つりに {行|い}きます。",
+       "vietnamese": "Tôi ra sông câu cá."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 14,
+   "title": "Lấy chồng đi",
+   "points": [
+    {
+     "pattern": "Phân loại nhóm động từ và thể て",
+     "meaning": "Ba nhóm động từ và cách chia sang thể て",
+     "notes": [
+      "Nhóm 1: âm trước ます thuộc cột い ({遊|あそ}びます, {書|か}きます, {話|はな}します, {飲|の}みます, {買|か}います).",
+      "Nhóm 2: âm trước ます thuộc cột え ({食|た}べます, {教|おし}えます), một số động từ chỉ có một âm trước ます ({寝|ね}ます, {見|み}ます, います) và các động từ đặc biệt: {起|お}きます, {浴|あ}びます, {落|お}ちます, できます, {足|た}ります, {借|か}ります, {着|き}ます, {降|お}ります…",
+      "Nhóm 3: {来|き}ます, します, N + します ({勉強|べんきょう}します, {旅行|りょこう}します).",
+      "Nhóm 1: き→いて, ぎ→いで, み／び／に→んで, い／ち／り→って, し→して; ngoại lệ {行|い}きます→{行|い}って.",
+      "Nhóm 2: ます→て ({食|た}べて, {見|み}て). Nhóm 3: {来|き}て, して."
+     ],
+     "examples": [
+      {
+       "japanese": "{書|か}きます → {書|か}いて、{泳|およ}ぎます → {泳|およ}いで、{飲|の}みます → {飲|の}んで、{買|か}います → {買|か}って、{話|はな}します → {話|はな}して",
+       "vietnamese": "Ví dụ chia thể て nhóm 1."
+      },
+      {
+       "japanese": "{食|た}べます → {食|た}べて、{来|き}ます → {来|き}て、{結婚|けっこん}します → {結婚|けっこん}して",
+       "vietnamese": "Ví dụ chia thể て nhóm 2 và 3."
+      }
+     ]
+    },
+    {
+     "pattern": "V て ください",
+     "meaning": "Hãy V / làm ơn V",
+     "notes": [
+      "Dùng để yêu cầu, nhờ vả, mời ai đó làm gì.",
+      "Với bạn bè thân có thể chỉ nói V て."
+     ],
+     "examples": [
+      {
+       "japanese": "わたしの {話|はなし}を {聞|き}いて ください。",
+       "vietnamese": "Hãy nghe tôi nói."
+      },
+      {
+       "japanese": "どうぞ、ここに すわって ください。",
+       "vietnamese": "Mời ngồi đây."
+      },
+      {
+       "japanese": "すみませんが、ゆっくり {話|はな}して ください。",
+       "vietnamese": "Xin lỗi, hãy nói chậm lại giúp tôi."
+      }
+     ]
+    },
+    {
+     "pattern": "V て います",
+     "meaning": "Đang làm V",
+     "notes": [
+      "Hỏi: {何|なに}を V て いますか。"
+     ],
+     "examples": [
+      {
+       "japanese": "A: リーさん、{何|なに}を {食|た}べて いますか。 B: サンドイッチを {食|た}べて います。",
+       "vietnamese": "A: Lee đang ăn gì vậy? B: Tôi đang ăn bánh sandwich."
+      },
+      {
+       "japanese": "あそこで、{写真|しゃしん}を とって いますよ。",
+       "vietnamese": "Đang chụp ảnh ở đằng kia kìa."
+      }
+     ]
+    },
+    {
+     "pattern": "V ましょうか",
+     "meaning": "Để tôi làm V nhé?",
+     "notes": [
+      "Đề nghị giúp đỡ người nghe.",
+      "Trả lời: ええ、お{願|ねが}いします。／はい、V て ください。／いいえ、けっこうです。"
+     ],
+     "examples": [
+      {
+       "japanese": "A: テレビを けしましょうか。 B: はい、けして ください。",
+       "vietnamese": "A: Để tôi tắt tivi nhé? B: Vâng, tắt giúp tôi."
+      },
+      {
+       "japanese": "A: {駅|えき}へ {迎|むか}えに {行|い}きましょうか。 B: いいえ、タクシーで {行|い}きますから、けっこうです。",
+       "vietnamese": "A: Để tôi ra ga đón nhé? B: Không, tôi đi taxi nên không cần đâu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 15,
+   "title": "Chàng tu sĩ đã yêu tôi",
+   "points": [
+    {
+     "pattern": "V て も いいですか",
+     "meaning": "Làm V có được không?",
+     "notes": [
+      "Xin phép làm gì đó.",
+      "Đồng ý: はい、いいですよ。／どうぞ。 Từ chối: すみません、ちょっと…／いいえ、だめです。"
+     ],
+     "examples": [
+      {
+       "japanese": "A: ここに {座|すわ}っても いいですか。 B: はい、いいですよ。",
+       "vietnamese": "A: Tôi ngồi đây có được không? B: Vâng, được ạ."
+      },
+      {
+       "japanese": "ニュンさんの うちに {遊|あそ}びに {行|い}っても いいですか。",
+       "vietnamese": "Tôi đến nhà Nhung chơi có được không?"
+      }
+     ]
+    },
+    {
+     "pattern": "V て は いけません",
+     "meaning": "Không được làm V",
+     "notes": [
+      "Diễn tả sự cấm đoán; thường không dùng với người trên."
+     ],
+     "examples": [
+      {
+       "japanese": "{車|くるま}で {来|き}ましたか。{絶対|ぜったい} {飲|の}んでは いけません。",
+       "vietnamese": "Bạn đi ô tô đến à? Tuyệt đối không được uống."
+      },
+      {
+       "japanese": "{図書館|としょかん}の {中|なか}で {電話|でんわ}を しては いけませんよ。",
+       "vietnamese": "Trong thư viện không được gọi điện thoại."
+      }
+     ]
+    },
+    {
+     "pattern": "V て います (trạng thái)",
+     "meaning": "Diễn tả trạng thái kéo dài từ quá khứ đến hiện tại; nghề nghiệp, việc làm thường xuyên",
+     "notes": [
+      "{住|す}んでいます (đang sống), {働|はたら}いています (đang làm việc), {作|つく}っています／{売|う}っています (sản xuất / bán).",
+      "{知|し}っています (biết) — phủ định là {知|し}りません."
+     ],
+     "examples": [
+      {
+       "japanese": "{金沢|かなざわ}に {住|す}んで います。",
+       "vietnamese": "Tôi sống ở Kanazawa."
+      },
+      {
+       "japanese": "A: アップルは {何|なに}を {作|つく}って いますか。 B: スマホを {作|つく}って います。",
+       "vietnamese": "A: Apple sản xuất gì? B: Sản xuất điện thoại thông minh."
+      },
+      {
+       "japanese": "A: {山|やま}Pさんの {電話|でんわ}{番号|ばんごう}を {知|し}って いますか。 B: いいえ、{知|し}りません。",
+       "vietnamese": "A: Bạn có biết số điện thoại của Yamapi không? B: Không, tôi không biết."
+      },
+      {
+       "japanese": "ムジで {働|はたら}いて いますよ。",
+       "vietnamese": "Tôi đang làm việc ở Muji."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 16,
+   "title": "Nhật ký hàng ngày",
+   "points": [
+    {
+     "pattern": "V1 て、V2 て、～",
+     "meaning": "Làm V1, rồi V2, rồi…",
+     "notes": [
+      "Thể て nối các hành động diễn ra liên tiếp theo thứ tự.",
+      "Thì của câu do động từ cuối quyết định."
+     ],
+     "examples": [
+      {
+       "japanese": "{昨日|きのう}の {晩|ばん}、{友達|ともだち}と {勉強|べんきょう}して、スマホを {見|み}て、それから、{寝|ね}ました。",
+       "vietnamese": "Tối qua tôi học với bạn, xem điện thoại, rồi đi ngủ."
+      }
+     ]
+    },
+    {
+     "pattern": "V1 てから、V2",
+     "meaning": "Sau khi V1 thì V2",
+     "notes": [
+      "Nhấn mạnh V2 xảy ra sau khi V1 kết thúc."
+     ],
+     "examples": [
+      {
+       "japanese": "お{金|かね}を {入|い}れてから、ボタンを {押|お}して ください。",
+       "vietnamese": "Sau khi bỏ tiền vào thì hãy bấm nút."
+      },
+      {
+       "japanese": "{友達|ともだち}に {会|あ}ってから、{食事|しょくじ}します。",
+       "vietnamese": "Sau khi gặp bạn tôi sẽ đi ăn."
+      }
+     ]
+    },
+    {
+     "pattern": "どうやって V か",
+     "meaning": "Làm V bằng cách nào?",
+     "notes": [
+      "Hỏi về cách thức, trình tự làm việc gì."
+     ],
+     "examples": [
+      {
+       "japanese": "A: この {自動|じどう}{販売|はんばい}{機|き}は どうやって {使|つか}いますか。 B: お{金|かね}を {入|い}れてから、ボタンを {押|お}して ください。",
+       "vietnamese": "A: Máy bán hàng tự động này dùng thế nào? B: Bỏ tiền vào rồi bấm nút."
+      },
+      {
+       "japanese": "A: いつも {学校|がっこう}まで どうやって {行|い}きますか。 B: {電車|でんしゃ}で {行|い}きます。",
+       "vietnamese": "A: Bạn thường đến trường bằng cách nào? B: Tôi đi tàu điện."
+      }
+     ]
+    },
+    {
+     "pattern": "Aい → Aくて／Aな・N → で",
+     "meaning": "Vừa ~ vừa ~ (nối tính từ, danh từ)",
+     "notes": [
+      "Aい: bỏ い + くて (いい → よくて); Aな và N: thêm で."
+     ],
+     "examples": [
+      {
+       "japanese": "トゥンさんは {若|わか}くて、ハンサムで、お{金持|かねも}ちです。",
+       "vietnamese": "Anh Tùng trẻ, đẹp trai lại giàu."
+      },
+      {
+       "japanese": "{彼女|かのじょ}は {二十歳|はたち}で、{独身|どくしん}です。",
+       "vietnamese": "Cô ấy 20 tuổi và còn độc thân."
+      }
+     ]
+    },
+    {
+     "pattern": "N1 は N2 が A です",
+     "meaning": "N1 thì N2 ~ (miêu tả đặc điểm)",
+     "notes": [
+      "N2 là một bộ phận / khía cạnh của N1."
+     ],
+     "examples": [
+      {
+       "japanese": "Rikimo は {体|からだ}が {大|おお}きいです。",
+       "vietnamese": "Rikimo có thân hình to lớn."
+      },
+      {
+       "japanese": "{沖縄|おきなわ}は {海|うみ}が きれいな ところです。",
+       "vietnamese": "Okinawa là nơi có biển đẹp."
+      },
+      {
+       "japanese": "ベトナムは {交通|こうつう}が {不便|ふべん}です。",
+       "vietnamese": "Ở Việt Nam giao thông bất tiện."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 17,
+   "title": "Còn trẻ mà, chưa cần lấy chồng cũng được",
+   "points": [
+    {
+     "pattern": "V ない (thể phủ định)",
+     "meaning": "Không V",
+     "notes": [
+      "Nhóm 1: âm cột い trước ます → cột あ + ない ({話|はな}します → {話|はな}さない; {言|い}います → {言|い}わない).",
+      "Nhóm 2: ます → ない ({食|た}べない, {見|み}ない).",
+      "Nhóm 3: {来|き}ます → {来|こ}ない(こない), します → しない.",
+      "Thể ない là dạng ngắn của V ません, dùng trong giao tiếp thân mật; hạn chế dùng với người trên."
+     ],
+     "examples": [
+      {
+       "japanese": "{話|はな}します → {話|はな}さない、{行|い}きます → {行|い}かない、{言|い}います → {言|い}わない",
+       "vietnamese": "Ví dụ chia thể ない nhóm 1."
+      },
+      {
+       "japanese": "{食|た}べます → {食|た}べない、{来|き}ます → {来|こ}ない、{勉強|べんきょう}します → {勉強|べんきょう}しない",
+       "vietnamese": "Ví dụ chia thể ない nhóm 2 và 3."
+      }
+     ]
+    },
+    {
+     "pattern": "V ないで ください",
+     "meaning": "Xin đừng V",
+     "notes": [
+      "Yêu cầu người nghe đừng làm gì; khi thân mật có thể bỏ ください."
+     ],
+     "examples": [
+      {
+       "japanese": "めっちゃ {暑|あつ}いですから、{触|さわ}らないで ください。",
+       "vietnamese": "Nóng lắm, đừng chạm vào."
+      },
+      {
+       "japanese": "２、３{日|にち} お{風呂|ふろ}に {入|はい}らないで ください。",
+       "vietnamese": "Đừng tắm bồn trong 2, 3 ngày."
+      },
+      {
+       "japanese": "{私|わたし}の ことを {心配|しんぱい}しないで ください。",
+       "vietnamese": "Đừng lo cho em."
+      }
+     ]
+    },
+    {
+     "pattern": "V なくても いいです",
+     "meaning": "Không cần V cũng được",
+     "notes": [
+      "Cách chia: V ない → bỏ い + くても いいです."
+     ],
+     "examples": [
+      {
+       "japanese": "{今日|きょう}、{帰|かえ}らなくても いいです。",
+       "vietnamese": "Hôm nay không cần về cũng được."
+      },
+      {
+       "japanese": "{明日|あした}は {日曜日|にちようび}ですから、{宿題|しゅくだい}を しなくても いいですね。",
+       "vietnamese": "Mai là chủ nhật nên không cần làm bài tập cũng được nhỉ."
+      }
+     ]
+    },
+    {
+     "pattern": "V なければ なりません",
+     "meaning": "Phải V",
+     "notes": [
+      "Cách chia: V ない → bỏ い + ければ なりません."
+     ],
+     "examples": [
+      {
+       "japanese": "{妻|つま}が {作|つく}りましたから、{食|た}べなければ なりません。",
+       "vietnamese": "Vì vợ nấu nên tôi phải ăn."
+      },
+      {
+       "japanese": "{土曜日|どようび}までに {本|ほん}を {返|かえ}さなければ なりません。",
+       "vietnamese": "Tôi phải trả sách trước thứ bảy."
+      },
+      {
+       "japanese": "{日本|にほん}の うちでは、{靴|くつ}を {脱|ぬ}がなければ なりません。",
+       "vietnamese": "Ở nhà người Nhật phải cởi giày."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 18,
+   "title": "Trước khi hôn là phải đánh răng đấy",
+   "points": [
+    {
+     "pattern": "V る (thể từ điển)",
+     "meaning": "Thể nguyên dạng của động từ",
+     "notes": [
+      "Nhóm 1: âm cột い trước ます → cột う ({話|はな}します → {話|はな}す, {洗|あら}います → {洗|あら}う, {泳|およ}ぎます → {泳|およ}ぐ).",
+      "Nhóm 2: ます → る ({起|お}きる, {寝|ね}る, {浴|あ}びる).",
+      "Nhóm 3: {来|き}ます → くる, します → する.",
+      "V る là dạng ngắn của V ます, dùng trong giao tiếp thân mật."
+     ],
+     "examples": [
+      {
+       "japanese": "{明日|あした} {国|くに}から {家族|かぞく}が {来|く}るよ！",
+       "vietnamese": "Ngày mai gia đình mình từ quê sang đấy!"
+      }
+     ]
+    },
+    {
+     "pattern": "N／V る こと が できます",
+     "meaning": "Có thể ~",
+     "notes": [
+      "N là danh động từ ({運転|うんてん}, スポーツ…) hoặc danh từ chỉ kỹ năng (ギター, {漢字|かんじ}…).",
+      "Thì của câu chia ở できます."
+     ],
+     "examples": [
+      {
+       "japanese": "やっと お{母|かあ}さんの {料理|りょうり}を {食|た}べる ことが できるよ！",
+       "vietnamese": "Cuối cùng cũng được ăn món mẹ nấu rồi!"
+      },
+      {
+       "japanese": "{運転|うんてん}{免許|めんきょ}{証|しょう}を もって いますから、{運転|うんてん}が できます。",
+       "vietnamese": "Tôi có bằng lái nên có thể lái xe."
+      },
+      {
+       "japanese": "なまものを {食|た}べる ことが できませんから。",
+       "vietnamese": "Vì tôi không ăn được đồ sống."
+      }
+     ]
+    },
+    {
+     "pattern": "N1 は N2／V る こと です",
+     "meaning": "N1 là ~ (sở thích, mục tiêu…)",
+     "notes": [],
+     "examples": [
+      {
+       "japanese": "{私|わたし}の {趣味|しゅみ}は {韓国|かんこく}の ドラマを {見|み}る ことです。",
+       "vietnamese": "Sở thích của tôi là xem phim truyền hình Hàn Quốc."
+      },
+      {
+       "japanese": "{今年|ことし}の {目標|もくひょう}は N4に {合格|ごうかく}する ことです。",
+       "vietnamese": "Mục tiêu năm nay là đỗ N4."
+      }
+     ]
+    },
+    {
+     "pattern": "V る／N の／Lượng từ thời gian {前|まえ}に、V2",
+     "meaning": "Trước khi ~ thì V2 ／ cách đây (thời gian)",
+     "notes": [
+      "Lượng từ thời gian + {前|まえ}に: cách đây ~ (3{年|ねん}{前|まえ}に)."
+     ],
+     "examples": [
+      {
+       "japanese": "{出|で}かける {前|まえ}に、マスクを つけなければ なりません。",
+       "vietnamese": "Trước khi ra ngoài phải đeo khẩu trang."
+      },
+      {
+       "japanese": "{食事|しょくじ}の {前|まえ}に {手|て}を {洗|あら}って くださいね。",
+       "vietnamese": "Trước bữa ăn hãy rửa tay nhé."
+      },
+      {
+       "japanese": "3{年|ねん}{前|まえ}に {運転|うんてん}{免許|めんきょ}を {取|と}りましたよ。",
+       "vietnamese": "Tôi đã lấy bằng lái cách đây 3 năm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 19,
+   "title": "Tớ muốn giỏi tiếng Nhật",
+   "points": [
+    {
+     "pattern": "V た (thể quá khứ thông thường)",
+     "meaning": "Đã V",
+     "notes": [
+      "Chia giống thể て, thay て／で bằng た／だ (ならって → ならった, {読|よ}んで → {読|よ}んだ).",
+      "V た là dạng ngắn của V ました, mang sắc thái thân mật."
+     ],
+     "examples": [
+      {
+       "japanese": "{昨日|きのう} {初|はじ}めて {渋谷|しぶや}へ {行|い}ったよ。",
+       "vietnamese": "Hôm qua lần đầu tiên mình đi Shibuya đấy."
+      },
+      {
+       "japanese": "A: もう レポートを {書|か}いた？ B: あ、まだです。",
+       "vietnamese": "A: Viết báo cáo chưa? B: À, chưa ạ."
+      }
+     ]
+    },
+    {
+     "pattern": "V た こと が あります",
+     "meaning": "Đã từng V",
+     "notes": [
+      "Nói về trải nghiệm trong quá khứ.",
+      "Phủ định: V た こと が ありません (chưa từng). Hỏi: V た こと が ありますか。"
+     ],
+     "examples": [
+      {
+       "japanese": "A: すもうを {見|み}た ことが ありますか。 B: はい、{何|なん}{度|ど}も {見|み}た ことが あります。",
+       "vietnamese": "A: Bạn đã từng xem sumo chưa? B: Rồi, tôi đã xem nhiều lần."
+      },
+      {
+       "japanese": "いいえ、{一|いち}{度|ど}も {見|み}た ことが ありません。",
+       "vietnamese": "Không, tôi chưa xem lần nào."
+      },
+      {
+       "japanese": "{着物|きもの}を {着|き}た ことが あります。",
+       "vietnamese": "Tôi đã từng mặc kimono."
+      }
+     ]
+    },
+    {
+     "pattern": "V1 たり、V2 たり します",
+     "meaning": "Nào là V1, nào là V2…",
+     "notes": [
+      "Liệt kê vài hành động tiêu biểu, không cần theo trình tự.",
+      "Thì của câu chia ở します."
+     ],
+     "examples": [
+      {
+       "japanese": "{毎日|まいにち}、{働|はたら}いたり、{勉強|べんきょう}したり、{花|はな}を {育|そだ}てたり します。",
+       "vietnamese": "Mỗi ngày tôi nào làm việc, nào học, nào trồng hoa."
+      },
+      {
+       "japanese": "{夜|よる}は お{風呂|ふろ}に {入|はい}ったり、ネットフリックスを {見|み}たり します。",
+       "vietnamese": "Buổi tối tôi nào tắm, nào xem Netflix."
+      }
+     ]
+    },
+    {
+     "pattern": "Aい → く／Aな・N → に + なります",
+     "meaning": "Trở nên ~",
+     "notes": [
+      "なります biểu thị sự thay đổi trạng thái."
+     ],
+     "examples": [
+      {
+       "japanese": "{最近|さいきん} {涼|すず}しく なりました。",
+       "vietnamese": "Dạo này trời đã mát hơn."
+      },
+      {
+       "japanese": "ずいぶん {元気|げんき}に なりましたね。",
+       "vietnamese": "Bạn đã khỏe hơn nhiều rồi nhỉ."
+      },
+      {
+       "japanese": "{今年|ことし} {二十歳|はたち}に なりました。",
+       "vietnamese": "Năm nay tôi đã tròn 20 tuổi."
+      },
+      {
+       "japanese": "{掃除|そうじ}しましたから、{部屋|へや}が きれいに なりました。",
+       "vietnamese": "Vì đã dọn dẹp nên căn phòng sạch sẽ rồi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 20,
+   "title": "Giao tiếp thông thường",
+   "points": [
+    {
+     "pattern": "Thể thông thường ({普通|ふつう}{形|けい}) và thể lịch sự ({丁寧|ていねい}{形|けい})",
+     "meaning": "Hai cách nói theo mức độ trang trọng",
+     "notes": [
+      "Thể lịch sự dùng với người mới gặp, người lớn tuổi, cấp trên, giáo viên, tiền bối.",
+      "Thể thông thường dùng với người thân thiết, ngang hàng: bạn bè, đồng nghiệp, gia đình."
+     ],
+     "examples": [
+      {
+       "japanese": "いっしょに {昼|ひる}ごはんを {食|た}べに {行|い}きませんか。",
+       "vietnamese": "Cùng đi ăn trưa không ạ? (lịch sự)"
+      },
+      {
+       "japanese": "じゃ、いっしょに {昼|ひる}ごはんを {食|た}べに {行|い}かない？ ― いいね。{行|い}く{行|い}く。",
+       "vietnamese": "Thế cùng đi ăn trưa không? ― Hay đấy. Đi chứ. (thông thường)"
+      }
+     ]
+    },
+    {
+     "pattern": "V (thể thường) ＋（の）？",
+     "meaning": "Câu hỏi và trả lời thân mật với động từ",
+     "notes": [
+      "V ます → V る; V ません → V ない; V ました → V た; V ませんでした → V なかった.",
+      "Trả lời: うん (ừ) ／ ううん (không).",
+      "Có thể lược trợ từ を, が, へ; không lược で, に, から, まで, と.",
+      "い trong V ている thường bị lược: {知|し}ってる."
+     ],
+     "examples": [
+      {
+       "japanese": "A: お{酒|さけ}、{飲|の}んだの？ B: ううん、{飲|の}んでないよ。",
+       "vietnamese": "A: Uống rượu rồi à? B: Không, không uống đâu."
+      },
+      {
+       "japanese": "A: この {住所|じゅうしょ}、{知|し}ってる？ B: うん、{知|し}ってるよ。",
+       "vietnamese": "A: Biết địa chỉ này không? B: Ừ, biết chứ."
+      },
+      {
+       "japanese": "A: {富士山|ふじさん}に {登|のぼ}った こと ある？ B: ううん、ない。",
+       "vietnamese": "A: Đã leo núi Phú Sĩ bao giờ chưa? B: Chưa."
+      }
+     ]
+    },
+    {
+     "pattern": "Aい (thể thường) ＋（の）？",
+     "meaning": "Câu thân mật với tính từ đuôi い",
+     "notes": [
+      "Aいです → Aい; Aくないです → Aくない; Aかったです → Aかった; Aくなかったです → Aくなかった.",
+      "Trong hội thoại が (nhưng) thường thành けど."
+     ],
+     "examples": [
+      {
+       "japanese": "すもうの チケットが あるけど、いっしょに {行|い}かない？",
+       "vietnamese": "Mình có vé sumo, cùng đi không?"
+      },
+      {
+       "japanese": "{少|すこ}し {甘|あま}かったけど、おいしかったよ。",
+       "vietnamese": "Hơi ngọt nhưng ngon."
+      },
+      {
+       "japanese": "ちょっと {難|むずか}しいけど、{面白|おもしろ}いよ。",
+       "vietnamese": "Hơi khó nhưng thú vị."
+      }
+     ]
+    },
+    {
+     "pattern": "N／Aな (thể thường) ＋（なの）？",
+     "meaning": "Câu thân mật với danh từ và tính từ đuôi な",
+     "notes": [
+      "N／Aなです → だ; じゃありません → じゃない; でした → だった; じゃありませんでした → じゃなかった.",
+      "Trong câu hỏi thể thường, だ bị lược: {今|いま} ひま？"
+     ],
+     "examples": [
+      {
+       "japanese": "A: {今|いま} ひま？ B: うん、ひまだけど、なに？",
+       "vietnamese": "A: Giờ rảnh không? B: Ừ, rảnh, sao thế?"
+      },
+      {
+       "japanese": "A: {学校|がっこう}は？ B: うん、{夏休|なつやす}みだよ。",
+       "vietnamese": "A: Không đi học à? B: Ừ, nghỉ hè mà."
+      },
+      {
+       "japanese": "{昨日|きのう} {雨|あめ}だった。",
+       "vietnamese": "Hôm qua trời mưa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 21,
+   "title": "Tớ thấy thầy đẹp trai dã man ý",
+   "points": [
+    {
+     "pattern": "Thể thường ＋ と{思|おも}います",
+     "meaning": "Tôi nghĩ rằng ~",
+     "notes": [
+      "Biểu thị suy đoán hoặc ý kiến của người nói.",
+      "Với N và Aな: N／Aな + だ と{思|おも}います.",
+      "Hay đi với きっと (chắc chắn), たぶん (có lẽ)."
+     ],
+     "examples": [
+      {
+       "japanese": "たぶん {彼|かれ}は {恋人|こいびと}が いると {思|おも}いますよ。",
+       "vietnamese": "Tôi nghĩ có lẽ anh ấy có người yêu rồi."
+      },
+      {
+       "japanese": "{日本人|にほんじん}の {女性|じょせい}は きれいで {親切|しんせつ}だと {思|おも}います。",
+       "vietnamese": "Tôi nghĩ phụ nữ Nhật xinh đẹp và tốt bụng."
+      }
+     ]
+    },
+    {
+     "pattern": "N に ついて どう{思|おも}いますか",
+     "meaning": "Bạn nghĩ thế nào về N?",
+     "notes": [
+      "Dùng để hỏi ý kiến; không dùng と sau どう."
+     ],
+     "examples": [
+      {
+       "japanese": "{漢字|かんじ}の {勉強|べんきょう}に ついて どう{思|おも}いますか。",
+       "vietnamese": "Bạn nghĩ gì về việc học chữ Hán?"
+      },
+      {
+       "japanese": "A: {今|いま}の {生活|せいかつ}に ついて どう{思|おも}いますか。 B: {忙|いそが}しいですが、{楽|たの}しいと {思|おも}います。",
+       "vietnamese": "A: Bạn nghĩ gì về cuộc sống hiện tại? B: Bận nhưng tôi thấy vui."
+      }
+     ]
+    },
+    {
+     "pattern": "「Câu」／Thể thường ＋ と{言|い}います",
+     "meaning": "Nói (rằng) ~",
+     "notes": [
+      "Trích dẫn trực tiếp: 「…」と{言|い}います; gián tiếp: thể thường + と.",
+      "Đối tượng nghe dùng に.",
+      "Hỏi: {何|なん}と {言|い}いますか。"
+     ],
+     "examples": [
+      {
+       "japanese": "シンさんは {来月|らいげつ} {国|くに}へ {帰|かえ}ると {言|い}いました。",
+       "vietnamese": "Anh Shin nói tháng sau sẽ về nước."
+      },
+      {
+       "japanese": "{食|た}べる {前|まえ}に 「いただきます」と {言|い}います。",
+       "vietnamese": "Trước khi ăn người ta nói “itadakimasu”."
+      }
+     ]
+    },
+    {
+     "pattern": "Thể thường ＋ でしょう？",
+     "meaning": "~ phải không?",
+     "notes": [
+      "Xác nhận điều mình đã nghĩ, tìm sự đồng tình của người nghe.",
+      "N／Aな không có だ trước でしょう."
+     ],
+     "examples": [
+      {
+       "japanese": "この {着物|きもの}、{高|たか}いでしょう？",
+       "vietnamese": "Bộ kimono này đắt phải không?"
+      },
+      {
+       "japanese": "にぎやかだったでしょう？",
+       "vietnamese": "Náo nhiệt lắm phải không?"
+      },
+      {
+       "japanese": "{京都|きょうと}で {祇園祭|ぎおんまつり}が あるでしょう？",
+       "vietnamese": "Ở Kyoto có lễ hội Gion phải không?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 22,
+   "title": "Tớ thích người biết tiếng Nhật",
+   "points": [
+    {
+     "pattern": "Mệnh đề bổ nghĩa (V thể thường) + N",
+     "meaning": "Mệnh đề đứng trước để bổ nghĩa cho danh từ",
+     "notes": [
+      "Động từ, tính từ trong mệnh đề bổ nghĩa ở thể thông thường; N／Aな hiện tại dùng の／な (không dùng だ).",
+      "Chủ ngữ trong mệnh đề bổ nghĩa dùng が, không dùng は."
+     ],
+     "examples": [
+      {
+       "japanese": "これは ユニクロで {母|はは}が {買|か}った シャツです。",
+       "vietnamese": "Đây là cái áo sơ mi mẹ tôi đã mua ở Uniqlo."
+      },
+      {
+       "japanese": "わたしが とった {写真|しゃしん}",
+       "vietnamese": "Bức ảnh tôi đã chụp"
+      },
+      {
+       "japanese": "ぼうしを かぶって いる {人|ひと}",
+       "vietnamese": "Người đang đội mũ"
+      }
+     ]
+    },
+    {
+     "pattern": "～は [Mệnh đề bổ nghĩa] N です",
+     "meaning": "~ là N (mà …) — mệnh đề bổ nghĩa cho danh từ làm vị ngữ",
+     "notes": [
+      "Hỏi xác định một đối tượng trong nhóm từ 3 trở lên: ～は どの N ですか。"
+     ],
+     "examples": [
+      {
+       "japanese": "これは お{正月|しょうがつ}に {日本人|にほんじん}が {食|た}べる {料理|りょうり}です。",
+       "vietnamese": "Đây là món ăn người Nhật ăn vào dịp Tết."
+      },
+      {
+       "japanese": "あれは シンさんが {住|す}んで いる {家|いえ}です。",
+       "vietnamese": "Kia là ngôi nhà anh Shin đang sống."
+      },
+      {
+       "japanese": "これは お{姉|ねえ}さんが {描|か}いた {絵|え}です。",
+       "vietnamese": "Đây là bức tranh chị gái tôi đã vẽ."
+      }
+     ]
+    },
+    {
+     "pattern": "[Mệnh đề bổ nghĩa] N は ～",
+     "meaning": "N (mà …) thì ~ — danh từ được bổ nghĩa làm chủ ngữ",
+     "notes": [],
+     "examples": [
+      {
+       "japanese": "{彼女|かのじょ}が {生|う}まれた ところは ここですよ。",
+       "vietnamese": "Nơi cô ấy sinh ra là ở đây."
+      },
+      {
+       "japanese": "シンさんが {生|う}まれた ところは {新潟|にいがた}です。",
+       "vietnamese": "Nơi anh Shin sinh ra là Niigata."
+      },
+      {
+       "japanese": "{今|いま} {一番|いちばん} ほしい ものは {何|なん}ですか。",
+       "vietnamese": "Thứ bạn muốn nhất bây giờ là gì?"
+      }
+     ]
+    },
+    {
+     "pattern": "[Mệnh đề bổ nghĩa] N を ～",
+     "meaning": "Danh từ được bổ nghĩa làm tân ngữ (を)",
+     "notes": [],
+     "examples": [
+      {
+       "japanese": "{昨日|きのう} {覚|おぼ}えた {単語|たんご}を わすれました。",
+       "vietnamese": "Tôi đã quên những từ học hôm qua."
+      },
+      {
+       "japanese": "お{母|かあ}さんから もらった ドレスを {着|き}て います。",
+       "vietnamese": "Tôi đang mặc chiếc váy nhận được từ mẹ."
+      },
+      {
+       "japanese": "いらない ものを {捨|す}てて ね。",
+       "vietnamese": "Con vứt những thứ không cần thiết đi nhé."
+      }
+     ]
+    },
+    {
+     "pattern": "[Mệnh đề bổ nghĩa] N が ～",
+     "meaning": "Danh từ được bổ nghĩa đi với が (すき, あります, わかります…)",
+     "notes": [],
+     "examples": [
+      {
+       "japanese": "ハンサムで、やさしくて、ユーモアが ある {人|ひと}が {好|す}きです。",
+       "vietnamese": "Tôi thích người đẹp trai, hiền và có khiếu hài hước."
+      },
+      {
+       "japanese": "{明日|あした} {部長|ぶちょう}と {食事|しょくじ}する {約束|やくそく}が あります。",
+       "vietnamese": "Ngày mai tôi có hẹn đi ăn với trưởng phòng."
+      },
+      {
+       "japanese": "{最近|さいきん} テストが {多|おお}いですから、{遊|あそ}ぶ {時間|じかん}が ありません。",
+       "vietnamese": "Dạo này nhiều bài kiểm tra nên không có thời gian chơi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 23,
+   "title": "Khi băng qua đường là phải chú ý nhé",
+   "points": [
+    {
+     "pattern": "V (thể thường) とき、～",
+     "meaning": "Khi ~",
+     "notes": [
+      "とき chỉ thời điểm xảy ra sự việc ở mệnh đề chính.",
+      "V る とき: hành động ở mệnh đề chính xảy ra trước hoặc trong lúc V (ご{飯|はん}を {食|た}べる とき「いただきます」).",
+      "V た とき: hành động ở mệnh đề chính xảy ra sau khi V xong (ご{飯|はん}を {食|た}べた とき「ごちそうさまでした」)."
+     ],
+     "examples": [
+      {
+       "japanese": "{外国|がいこく}へ {行|い}く とき、パスポートが いります。",
+       "vietnamese": "Khi đi nước ngoài thì cần hộ chiếu."
+      },
+      {
+       "japanese": "{道|みち}が {分|わ}からない とき、Googleマップを {使|つか}います。",
+       "vietnamese": "Khi không biết đường tôi dùng Google Maps."
+      },
+      {
+       "japanese": "ご{飯|はん}を {食|た}べる とき、「いただきます」と {言|い}います。",
+       "vietnamese": "Khi bắt đầu ăn thì nói “itadakimasu”."
+      },
+      {
+       "japanese": "ご{飯|はん}を {食|た}べた とき、「ごちそうさまでした」と {言|い}います。",
+       "vietnamese": "Khi ăn xong thì nói “gochisousama deshita”."
+      }
+     ]
+    },
+    {
+     "pattern": "Aい／Aな／N の とき、～",
+     "meaning": "Khi (đang) ~",
+     "notes": [
+      "Aな giữ な, danh từ thêm の trước とき."
+     ],
+     "examples": [
+      {
+       "japanese": "{眠|ねむ}い とき、コーヒーを {飲|の}みます。",
+       "vietnamese": "Khi buồn ngủ tôi uống cà phê."
+      },
+      {
+       "japanese": "{暇|ひま}な とき、{本|ほん}を {読|よ}みます。",
+       "vietnamese": "Khi rảnh tôi đọc sách."
+      },
+      {
+       "japanese": "{通勤|つうきん}ラッシュの とき、{座|すわ}る ことが できません。",
+       "vietnamese": "Vào giờ cao điểm đi làm thì không thể ngồi được."
+      }
+     ]
+    },
+    {
+     "pattern": "V る と、～",
+     "meaning": "Hễ / cứ ~ thì ~",
+     "notes": [
+      "と biểu thị khi sự việc trước xảy ra thì sự việc sau tất yếu xảy ra (kết quả tự nhiên, thao tác máy móc, chỉ đường).",
+      "Mệnh đề sau không dùng ý chí, mong muốn, nhờ vả."
+     ],
+     "examples": [
+      {
+       "japanese": "これを {回|まわ}すと、{音|おと}が {大|おお}きく なります。",
+       "vietnamese": "Xoay cái này thì âm thanh sẽ to lên."
+      },
+      {
+       "japanese": "たくさん お{酒|さけ}を {飲|の}むと、{頭|あたま}が {痛|いた}く なります。",
+       "vietnamese": "Uống nhiều rượu thì sẽ đau đầu."
+      },
+      {
+       "japanese": "{春|はる}に なると、{桜|さくら}が {咲|さ}きます。",
+       "vietnamese": "Cứ đến mùa xuân là hoa anh đào nở."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 24,
+   "title": "Cho và nhận",
+   "points": [
+    {
+     "pattern": "Người は／が（{私|わたし}に）N を くれます",
+     "meaning": "(Ai đó) cho / tặng tôi N",
+     "notes": [
+      "Dùng khi người nhận là người nói hoặc người thân thiết với người nói; có thể lược {私|わたし}に.",
+      "Khi đưa đồ vật lên làm chủ ngữ: N は {人|ひと} が くれました。",
+      "Hỏi: {誰|だれ}が くれましたか。"
+     ],
+     "examples": [
+      {
+       "japanese": "シン{先生|せんせい}は {私|わたし}に おまもりを くれました。",
+       "vietnamese": "Thầy Shin đã tặng tôi bùa hộ mệnh."
+      },
+      {
+       "japanese": "この おまもりは シン{先生|せんせい}が くれました。",
+       "vietnamese": "Lá bùa này là thầy Shin tặng tôi."
+      },
+      {
+       "japanese": "きれいな {人形|にんぎょう}ですね。{誰|だれ}が くれましたか。",
+       "vietnamese": "Con búp bê đẹp quá. Ai tặng bạn vậy?"
+      }
+     ]
+    },
+    {
+     "pattern": "N が（{私|わたし}に）V て くれます",
+     "meaning": "N làm V cho tôi",
+     "notes": [
+      "Chỉ dùng khi người nhận hành động là bản thân hoặc người nhà mình; có thể lược {私|わたし}に.",
+      "Hỏi: {誰|だれ}が V て くれましたか。"
+     ],
+     "examples": [
+      {
+       "japanese": "{社長|しゃちょう}の {奥|おく}さんが {私|わたし}に たこやきを {作|つく}って くれました。",
+       "vietnamese": "Vợ giám đốc đã làm takoyaki cho tôi."
+      },
+      {
+       "japanese": "{誰|だれ}が {写真|しゃしん}を {撮|と}って くれましたか。",
+       "vietnamese": "Ai đã chụp ảnh cho bạn vậy?"
+      },
+      {
+       "japanese": "いつも {夫|おっと}が {重|おも}い {荷物|にもつ}を {持|も}って くれます。",
+       "vietnamese": "Chồng tôi lúc nào cũng xách đồ nặng giúp tôi."
+      }
+     ]
+    },
+    {
+     "pattern": "N1 は N2 に V て あげます",
+     "meaning": "N1 làm V cho N2",
+     "notes": [
+      "Không dùng khi người khác làm gì cho mình.",
+      "Nói với người nghe dễ nghe như kể ơn; khi đề nghị giúp người nghe nên dùng V ましょうか."
+     ],
+     "examples": [
+      {
+       "japanese": "{私|わたし}は {母|はは}に {歌|うた}を {歌|うた}って あげました。",
+       "vietnamese": "Tôi đã hát tặng mẹ."
+      },
+      {
+       "japanese": "{恋人|こいびと}に セーターを {作|つく}って あげます。",
+       "vietnamese": "Tôi đan áo len tặng người yêu."
+      }
+     ]
+    },
+    {
+     "pattern": "N1 は N2 に V て もらいます",
+     "meaning": "N1 được N2 làm V cho",
+     "notes": [
+      "Người nhận hành động giúp đỡ là chủ ngữ (thường là người nói).",
+      "Không dùng để nói người khác nhận hành động từ mình."
+     ],
+     "examples": [
+      {
+       "japanese": "{私|わたし}は {佐藤|さとう}{先生|せんせい}に {着物|きもの}の {着|き}{方|かた}を {教|おし}えて もらいました。",
+       "vietnamese": "Tôi được cô Sato chỉ cho cách mặc kimono."
+      },
+      {
+       "japanese": "タンさんの {家族|かぞく}に {案内|あんない}して もらいます。",
+       "vietnamese": "Tôi sẽ được gia đình anh Tân dẫn đi tham quan."
+      },
+      {
+       "japanese": "{田中|たなか}さんは {私|わたし}に {傘|かさ}を {貸|か}して くれました。／{私|わたし}は {田中|たなか}さんに {傘|かさ}を {貸|か}して もらいました。",
+       "vietnamese": "Anh Tanaka cho tôi mượn ô. / Tôi được anh Tanaka cho mượn ô."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 25,
+   "title": "Dù có khó khăn đến mấy tớ cũng sẽ cố gắng",
+   "points": [
+    {
+     "pattern": "（もし）V た ら／V なかったら／Aかったら／Aな・N だったら、～",
+     "meaning": "Nếu ~ thì ~",
+     "notes": [
+      "たら biểu thị điều kiện giả định, thường đi với もし.",
+      "Cách chia: thể た + ら (なかった + ら, Aかった + ら, だった + ら)."
+     ],
+     "examples": [
+      {
+       "japanese": "{地震|じしん}が {起|お}きたら、{机|つくえ}の {下|した}に {入|はい}って ください。",
+       "vietnamese": "Nếu có động đất thì hãy chui xuống gầm bàn."
+      },
+      {
+       "japanese": "{意見|いけん}が なかったら、これで {終|お}わりましょう。",
+       "vietnamese": "Nếu không có ý kiến gì thì chúng ta kết thúc ở đây."
+      },
+      {
+       "japanese": "もし キャッシュカードを なくしたら、すぐ {銀行|ぎんこう}に {連絡|れんらく}して ください。",
+       "vietnamese": "Nếu làm mất thẻ ATM thì hãy liên hệ ngân hàng ngay."
+      }
+     ]
+    },
+    {
+     "pattern": "V1 たら、V2",
+     "meaning": "Sau khi / khi V1 thì V2",
+     "notes": [
+      "Nhấn mạnh V2 chắc chắn xảy ra sau khi V1 hoàn thành."
+     ],
+     "examples": [
+      {
+       "japanese": "{日本|にほん}に {行|い}ったら、{富士山|ふじさん}へ {登|のぼ}って みたいです。",
+       "vietnamese": "Khi đến Nhật tôi muốn thử leo núi Phú Sĩ."
+      },
+      {
+       "japanese": "お{酒|さけ}を {飲|の}んだら、すぐ {顔|かお}が {赤|あか}く なります。",
+       "vietnamese": "Hễ uống rượu là mặt tôi đỏ ngay."
+      },
+      {
+       "japanese": "この {仕事|しごと}が {終|お}わったら、{私|わたし}に {言|い}って くださいね。",
+       "vietnamese": "Xong việc này thì nói với tôi nhé."
+      }
+     ]
+    },
+    {
+     "pattern": "（いくら）V ても／V なくても／Aくても／Aな・N でも、～",
+     "meaning": "Dù ~ thì vẫn ~",
+     "notes": [
+      "ても／でも biểu thị điều kiện giả định ngược: kết quả trái với suy nghĩ thông thường.",
+      "Hay đi với いくら (dù bao nhiêu)."
+     ],
+     "examples": [
+      {
+       "japanese": "{年|とし}を とっても、{働|はたら}きます。",
+       "vietnamese": "Dù có già tôi vẫn làm việc."
+      },
+      {
+       "japanese": "{時間|じかん}が なくても、{勉強|べんきょう}します。",
+       "vietnamese": "Dù không có thời gian tôi vẫn học."
+      },
+      {
+       "japanese": "これは いくら {食|た}べても、{太|ふと}らない ケーキです。",
+       "vietnamese": "Đây là loại bánh ăn bao nhiêu cũng không béo."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

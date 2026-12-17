@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment, type ReactNode } from 'react';
 import { Check, X } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
 import { KanjiFurigana } from './kanji-furigana';
@@ -31,10 +32,15 @@ type QuestionCopy = {
   correct: string; incorrect: string; score: (right: number, total: number) => string; retry: string; next: string;
 };
 
-/** Questions with options already in display order; each is answered once, then shows the key, the choice and the explanation. */
-export function ComprehensionQuestions({ id, lesson, questions, answers, onChoose, onRetry, onNext, copy }: {
-  id: string; lesson: number; questions: ReadingQuestion[]; answers: (number | undefined)[];
+/**
+ * Questions with options already in display order; each is answered once, then shows the key, the choice and the explanation.
+ * `lang` marks a prompt that is not Japanese; `before` renders content ahead of a question card (a part's instruction) and
+ * `extra` renders inside the card under its heading (a listen button or a transcript).
+ */
+export function ComprehensionQuestions({ id, lesson, questions, answers, onChoose, onRetry, onNext, copy, before, extra }: {
+  id: string; lesson: number | string; questions: (ReadingQuestion & { lang?: string })[]; answers: (number | undefined)[];
   onChoose: (index: number, option: number) => void; onRetry: () => void; onNext?: () => void; copy: QuestionCopy;
+  before?: (index: number) => ReactNode; extra?: (index: number, answered: boolean) => ReactNode;
 }) {
   const done = questions.every((_, index) => answers[index] !== undefined);
   const right = questions.filter((question, index) => answers[index] === question.answer).length;
@@ -45,8 +51,9 @@ export function ComprehensionQuestions({ id, lesson, questions, answers, onChoos
       const isAnswered = chosen !== undefined;
       const correct = chosen === question.answer;
       const headingId = `${id}-q${index}`;
-      return <AppCard key={`${lesson}-${index}`} as="section" className={reading.question} aria-labelledby={headingId}>
-        <h3 id={headingId} className={reading.questionTitle}><span className={styles.muted}>{copy.question(index + 1, questions.length)}</span> <span lang="ja" className={styles.jp}><KanjiFurigana text={question.question} /></span></h3>
+      return <Fragment key={`${lesson}-${index}`}>{before?.(index)}<AppCard as="section" className={reading.question} aria-labelledby={headingId}>
+        <h3 id={headingId} className={reading.questionTitle}><span className={styles.muted}>{copy.question(index + 1, questions.length)}</span> {question.question && <span lang={question.lang ?? 'ja'} className={question.lang ? undefined : styles.jp}><KanjiFurigana text={question.question} /></span>}</h3>
+        {extra?.(index, isAnswered)}
         <div className={styles.options} role="group" aria-labelledby={headingId}>
           {question.options.map((option, optionIndex) => {
             const isAnswer = optionIndex === question.answer, isChosen = optionIndex === chosen;
@@ -61,9 +68,9 @@ export function ComprehensionQuestions({ id, lesson, questions, answers, onChoos
         </div>
         <div aria-live="polite">{isAnswered && <div className={styles.feedback}>
           <p className={`${styles.feedbackTitle} ${correct ? styles.feedbackCorrect : styles.feedbackWrong}`}>{correct ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{correct ? copy.correct : copy.incorrect}</p>
-          <p lang="vi">{question.explanation}</p>
+          {question.explanation && <p lang="vi">{question.explanation}</p>}
         </div>}</div>
-      </AppCard>;
+      </AppCard></Fragment>;
     })}
     <div aria-live="polite">{done && <AppCard as="section" className={reading.result} aria-label={copy.score(right, questions.length)}>
       <p className={reading.score}>{copy.score(right, questions.length)}</p>
