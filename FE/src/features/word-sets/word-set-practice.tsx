@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useReducer, useRef, useState, type Dispatch } from 'react';
+import { OptionFeedbackText } from '@/components/option-feedback';
+import { optionFeedbackCopy } from '@/i18n/option-feedback';
 import { Check, Clock, RotateCcw, X } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
 import type { Locale } from '@/i18n/messages';
@@ -127,6 +129,15 @@ function QuestionView({ state, question, dispatch, onRestart, t, locale, sentenc
   // True and false are written in the language of the page; the other options are English words or meanings.
   const optionLang = kind === 'check' ? locale : kind === 'meaning' ? meaningLang : 'en';
   const optionText = (option: string) => kind === 'check' ? (option === 'true' ? t.yes : t.no) : option;
+  // $option-feedback: a wrong pick says which word the chosen option belongs to (computed from the set, not stored).
+  const v = optionFeedbackCopy[locale].vocab;
+  const meaningOfWord = (word: SetWord) => useVietnamese ? word.vi : word.definition;
+  const noteFor = (option: string, at: number) => {
+    if (option === question.answer) return null;
+    if (kind === 'check') return question.claimWord ? v.claimOf(question.claimWord.word) : v.claimFits(question.word.word);
+    const owner = question.optionWords?.[at];
+    return !owner ? null : kind === 'meaning' ? v.meaningOf(option, owner.word) : v.wordMeans(owner.word, meaningOfWord(owner));
+  };
   const example = question.word.example;
   // With the sentence comes what the missing word has to mean, so only one option fits.
   const translation = useVietnamese ? example?.vi : undefined;
@@ -179,6 +190,8 @@ function QuestionView({ state, question, dispatch, onRestart, t, locale, sentenc
         {/* After a right answer the word and its pronunciation are shown once more, to fix sound and spelling together. */}
         {feedback.correct && kind !== 'meaning' && <span> <b lang="en">{question.word.word}</b> <Ipa word={question.word} label={t.ipaAi} />{kind === 'check' && <> — <span lang={meaningLang}>{meaning}</span></>}</span>}
       </p>}
+      {feedback && !feedback.correct && !feedback.timedOut && <OptionFeedbackText lang={locale} render={text => text}
+        item={{ answer: question.options.indexOf(question.answer), optionNotes: question.options.map(noteFor), explanation: v.wordMeans(question.word.word, meaningOfWord(question.word)) }} chosen={question.options.indexOf(feedback.given)} />}
     </div>
 
     {feedback && !gap && example && <div className={styles.clueBox}>

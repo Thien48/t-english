@@ -1,0 +1,357 @@
+{
+ "morning-at-the-cafe/drink": {
+  "A glass of milk": "Bài không nhắc đến sữa; Mia gọi trà: ‘orders a cup of tea’.",
+  "A cup of coffee": "Bài nói Mia gọi trà (tea), không phải cà phê."
+ },
+ "morning-at-the-cafe/time": {
+  "At nine o’clock": "9 giờ là lúc Mia đến; Ben đến muộn hơn mười phút.",
+  "At ten o’clock": "10 giờ là lúc hai người rời quán, không phải lúc Ben đến."
+ },
+ "morning-at-the-cafe/reason": {
+  "To buy a book": "Ben mang theo một cuốn sách; không ai đi công viên để mua sách.",
+  "To meet a photographer": "Mia mang máy ảnh nhưng bài không nhắc đến nhiếp ảnh gia nào."
+ },
+ "a-different-way-to-travel/route": {
+  "He leaves before sunrise": "Bài không nói Daniel đi trước khi mặt trời mọc.",
+  "His office has moved": "Văn phòng không chuyển đi đâu; anh chỉ đổi cách đi làm."
+ },
+ "a-different-way-to-travel/first-trip": {
+  "It rained heavily": "Mưa lớn là lúc anh đi xe buýt, không phải lý do chuyến đầu lâu.",
+  "He forgot his shirt": "Áo sạch được để sẵn ở văn phòng; bài không nói anh quên áo."
+ },
+ "a-different-way-to-travel/priority": {
+  "Never using the bus again": "Anh vẫn đi xe buýt khi mưa to, nên không phải là muốn bỏ hẳn xe buýt.",
+  "Buying fewer shirts": "Bài không nói gì về việc mua ít áo hơn."
+ },
+ "library-bag/book": {
+  "A book about school": "Sara ghé thư viện sau giờ học, nhưng cuốn sách cô muốn là về biển.",
+  "A book about bags": "Cặp chỉ là nơi Sara cất sách, không phải chủ đề của sách."
+ },
+ "library-bag/bag": {
+  "She opens it": "Bài nói rõ cô giao túi ‘instead of opening it’: không mở.",
+  "She takes it home": "Túi không phải của Sara và cô không mang về nhà."
+ },
+ "library-bag/owner": {
+  "Sara's teacher": "Không có giáo viên nào xuất hiện trong bài.",
+  "The librarian's friend": "Thủ thư là người trả lại túi; người đến nhận là một cậu bé."
+ },
+ "repair-cafe/initial": {
+  "Help at the library": "Elena đến thư viện để sửa đèn, không định giúp việc ở đó.",
+  "Repair a jacket": "Áo khoác rách là của người khác mà Elena ngồi xem."
+ },
+ "repair-cafe/fault": {
+  "A missing part": "Không có linh kiện nào bị thiếu; lỗi là một mối nối lỏng.",
+  "A broken shade": "Bài không nhắc đến chụp đèn bị vỡ."
+ },
+ "repair-cafe/payment": {
+  "Every visitor paid for fifteen minutes": "15 phút là thời gian sửa, không phải thứ để trả tiền; khách không trả công.",
+  "Elena had to buy a new tool": "Quyên góp mua dụng cụ mới là tự nguyện; không ai bắt Elena mua."
+ },
+ "garden-experiment/meeting": {
+  "To sell individual plots": "Chia ô riêng là đề xuất ban đầu, không phải việc bán ô tại cuộc họp.",
+  "To choose a car park": "Bãi đỗ xe đã có sẵn trước đó; cuộc họp không để chọn bãi."
+ },
+ "garden-experiment/beds": {
+  "Children wanted private plots": "Các gia đình muốn chỗ để trẻ học cùng nhau, không phải ô riêng.",
+  "The builder had too little wood": "Gỗ thừa được tặng giúp giảm chi phí; luống cao không giải quyết việc thiếu gỗ."
+ },
+ "garden-experiment/lesson": {
+  "The fastest plan is always best": "Dự án lâu hơn dự kiến mà vẫn đáng, nên “nhanh nhất là tốt nhất” trái ý bài.",
+  "Donated materials solve every problem": "Gỗ tặng chỉ giảm chi phí, không giải quyết mọi vấn đề như lịch tưới nước."
+ },
+ "phone-free-hour/change": {
+  "He deleted all social apps": "Amir ‘did not remove any apps’: không xóa ứng dụng nào.",
+  "He stopped using his phone for two weeks": "Hai tuần là thời gian thử; mỗi ngày anh chỉ cất điện thoại một giờ."
+ },
+ "phone-free-hour/notebook": {
+  "To count all incoming messages": "Sổ ghi điều muốn tra sau, không dùng để đếm tin nhắn.",
+  "To replace the story he was writing": "Câu chuyện là dự án anh đang viết; sổ không thay thế nó."
+ },
+ "phone-free-hour/conclusion": {
+  "Quiet hours remove every distraction": "Bài nói giờ yên tĩnh không giải quyết mọi xao nhãng.",
+  "Everyone needs to leave social media": "Amir không hứa bỏ mạng xã hội, bài cũng không khuyên ai phải bỏ."
+ },
+ "lost-art-of-doing-nothing/overthinking": {
+  "When we look at ourselves like a bystander": "Nhìn mình như người ngoài cuộc là dấu hiệu của suy ngẫm lành mạnh.",
+  "When we write about our problems in a diary": "Viết nhật ký được nhắc như một cách nghỉ, không phải lúc bắt đầu nghĩ quá nhiều."
+ },
+ "lost-art-of-doing-nothing/rest-task": {
+  "We rest only after finishing our work": "Bài không nói chỉ nghỉ sau khi làm xong việc.",
+  "Resting is harder than working": "Ý của tác giả không phải nghỉ khó hơn làm, mà là ta nghỉ để được lợi gì đó."
+ },
+ "lost-art-of-doing-nothing/algorithms": {
+  "Apps that recommend videos": "Ứng dụng gợi ý video là thuật toán của máy; thuật toán “bên trong” là thói quen của ta.",
+  "Plans for a day without technology": "Ngày không công nghệ là điều tác giả tưởng tượng, không phải “thuật toán”."
+ },
+ "lost-art-of-doing-nothing/freedom": {
+  "Boredom should always be avoided": "Ngược lại: tác giả cho rằng buồn chán có thể là nơi điều mới bắt đầu.",
+  "Technology has destroyed our ability to choose": "Tác giả nói không tin con người đã mất khả năng lựa chọn."
+ },
+ "leos-new-room/desk": {
+  "Behind the door": "Sau cánh cửa là chỗ đặt thanh treo quần áo.",
+  "Next to the shelf": "Kệ trắng là chỗ để sách, không phải vị trí của bàn."
+ },
+ "leos-new-room/problem": {
+  "It is too dark": "Phòng được tả là rất sáng (‘very bright’).",
+  "It has no bed": "Có giường: cửa sổ lớn nằm cạnh giường."
+ },
+ "leos-new-room/rail": {
+  "It costs too much": "Giá không được nêu là vấn đề; ‘cheap’ là nói về thanh treo.",
+  "Nina doesn't like the colour": "Bài không nói Nina không thích màu; vấn đề là tủ quá rộng."
+ },
+ "sunday-at-the-market/early": {
+  "The food is cheaper": "Bài không nói đồ ăn rẻ hơn vào buổi sớm, chỉ nói chợ vắng.",
+  "Her father works at nine": "9 giờ là lúc Amina tặng hoa; bài không nói bố làm việc lúc đó."
+ },
+ "sunday-at-the-market/yellow": {
+  "Her grandmother doesn't like yellow": "Bà nói thích màu trắng, nhưng lúc mua Amina bỏ hoa vàng vì không đủ tiền.",
+  "They are too small": "Bài không nói hoa vàng nhỏ; hoa nhỏ là hoa trắng."
+ },
+ "sunday-at-the-market/grandmother": {
+  "She wants yellow ones": "Bà nói trắng là màu bà thích nhất, không đòi hoa vàng.",
+  "She thinks they are too small": "Hoa trắng nhỏ nhưng bà không hề chê."
+ },
+ "the-last-train/missed": {
+  "The train left early": "Tàu đang rời ga đúng giờ 11:40; Tom đến sát giờ.",
+  "He went to the wrong platform": "Tom thấy tàu vừa rời sân ga, không đi nhầm sân."
+ },
+ "the-last-train/bus": {
+  "A nurse told him": "Y tá là người ngồi cạnh Tom trên xe buýt, không phải người báo tin.",
+  "He saw it on his phone": "Tom xem điện thoại để biết giờ; thông tin xe đêm là do nhân viên ga."
+ },
+ "the-last-train/now": {
+  "He takes the night bus": "Xe đêm chỉ là cách về hôm đó; thói quen mới là đặt báo thức.",
+  "He comes home before dinner": "Bài không nói Tom về trước bữa tối."
+ },
+ "grandmothers-soup/difficult": {
+  "She spoke too fast": "Bài không nói bà nói quá nhanh; bà không đong đo gì.",
+  "She couldn't remember the dish": "Bà biết rõ món; vấn đề là bà không cho số lượng."
+ },
+ "grandmothers-soup/first": {
+  "It was too sour": "Nồi đầu bị quá mặn (‘salty’), không phải quá chua.",
+  "It had no fish": "Bài không nói thiếu cá; vấn đề là độ mặn."
+ },
+ "grandmothers-soup/flatmates": {
+  "Her grandmother tasted it": "Bà ở xa, chỉ gọi video; không nếm nồi canh.",
+  "It was the same as her grandmother's": "Bài nói không giống hẳn canh của bà, nhưng vẫn ngon."
+ },
+ "noises-upstairs/before": {
+  "She called the hospital": "Bệnh viện là nơi ông Hale làm việc; Rosa không gọi đến đó.",
+  "She bought a carpet": "Người trải thảm dày là ông Hale, sau khi nói chuyện."
+ },
+ "noises-upstairs/why-noise": {
+  "Moving his furniture": "Vật nặng lăn trên sàn là hộp đồ nghề, không phải ông chuyển đồ đạc.",
+  "Repairing the floor": "Ông làm đồ chơi, không sửa sàn nhà."
+ },
+ "noises-upstairs/end": {
+  "Rosa still hears the noises at ten": "Ông đã trải thảm và hứa dừng việc trước 9 giờ.",
+  "Mr Hale has moved out": "Ông Hale vẫn ở đó; Rosa còn giúp ông tô đồ chơi."
+ },
+ "first-week-at-home/happy": {
+  "She would earn more money": "Bài không nhắc đến lương cao hơn; cô mừng vì khỏi đi lại.",
+  "She would have a new office": "Văn phòng ở thành phố đóng cửa và cô làm ở nhà, không có văn phòng mới."
+ },
+ "first-week-at-home/wednesday": {
+  "Her laptop had stopped working": "Laptop vẫn chạy; vấn đề là nó luôn mở trên bàn bếp.",
+  "She had too little work to do": "Ngược lại: cô làm nhiều giờ hơn."
+ },
+ "first-week-at-home/drawer": {
+  "To keep it safe from thieves": "Bài không nói đến trộm.",
+  "To make room on the kitchen table": "Mục đích không phải lấy chỗ trên bàn, mà để không nhìn thấy máy rồi mở ra."
+ },
+ "first-week-at-home/colleagues": {
+  "She calls Marco every evening": "Marco là người được gọi một lần vào thứ Năm để xin lời khuyên.",
+  "She goes back to the office": "Văn phòng đã đóng; cô không quay lại được."
+ },
+ "the-race-she-did-not-finish/others": {
+  "They wanted to call a doctor first": "Bài nói họ chạy qua vì tưởng ông đang nghỉ, không phải định gọi bác sĩ trước.",
+  "They didn't see him": "Người chạy đoán ông đang nghỉ, tức là có nhìn thấy."
+ },
+ "the-race-she-did-not-finish/help": {
+  "She drove him to hospital": "Đội y tế đến đón; Sofia không lái xe đưa ông đi.",
+  "She gave him her water": "Bài không nhắc đến việc cho nước."
+ },
+ "the-race-she-did-not-finish/stop": {
+  "The race was stopped because of the heat": "Cuộc đua không bị dừng; chỉ có Sofia bỏ cuộc.",
+  "She went home with the man": "Cô ở lại đến khi đội y tế đến, rồi còn thử chạy tiếp."
+ },
+ "the-race-she-did-not-finish/feeling": {
+  "Angry that nobody helped her": "Bài không cho thấy cô giận người khác.",
+  "Sorry that she ever started running": "Cô đã đăng ký chạy năm sau, nên không hề hối tiếc vì đã chạy."
+ },
+ "a-bookshop-changes-its-mind/closing": {
+  "Helen wanted to retire": "Bài không nói Helen muốn nghỉ hưu; bà không đủ trang trải chi phí.",
+  "The building was being sold": "Không có chuyện bán tòa nhà; vấn đề là tiền thuê tăng và sách bán chậm."
+ },
+ "a-bookshop-changes-its-mind/value": {
+  "The low prices": "‘Hardly anyone mentioned cheap books’: hầu như không ai nhắc giá rẻ.",
+  "The choice of books": "Khách không nói đến việc nhiều loại sách; họ nhớ nơi yên tĩnh, ấm áp."
+ },
+ "a-bookshop-changes-its-mind/rent": {
+  "The sale of tea": "Trà được phục vụ, nhưng bài không nói trà trả tiền thuê.",
+  "Orders on the web page": "Trang web dùng để đặt sách và bàn, không phải nguồn trả phần lớn tiền thuê."
+ },
+ "a-bookshop-changes-its-mind/main": {
+  "Students are better at business than shop owners": "Bài không so sánh ai giỏi kinh doanh hơn; Omar giúp bằng cách hỏi khách.",
+  "Second-hand books are becoming popular again": "Ít người mua sách cũ hơn và bài không nói xu hướng đó đảo lại."
+ },
+ "why-we-misremember/rebuild": {
+  "As playing a stored recording": "Đó là cách hiểu phổ biến mà bài bác bỏ (‘video recording’).",
+  "As forgetting everything that is not useful": "Bài không nói nhớ lại là quên đi điều vô ích."
+ },
+ "why-we-misremember/experiment": {
+  "People cannot judge the speed of cars on film": "Thí nghiệm không đánh giá khả năng đoán tốc độ, mà xem từ ngữ làm đổi câu trả lời ra sao.",
+  "Accidents are remembered better than other events": "Bài không so tai nạn với sự kiện khác."
+ },
+ "why-we-misremember/perfect": {
+  "It would take too long to describe events": "Bài không nói về thời gian kể lại.",
+  "It would make people too confident": "Bài nói chắc chắn không có nghĩa là đúng, nhưng lý do ở đây là khó thấy điểm chung."
+ },
+ "why-we-misremember/conclusion": {
+  "Friends who disagree about the past are usually dishonest": "Tác giả nói có thể không ai nói dối cả.",
+  "Witnesses should never be allowed to speak in court": "Bài chỉ cảnh báo lời nhân chứng quan trọng, không đòi cấm họ làm chứng."
+ },
+ "the-price-of-fifteen-minutes/cost": {
+  "Apps add secret fees at the end": "“Giá đầy đủ” không phải phí ẩn trên hóa đơn mà là tác động lên người khác.",
+  "Prices change from one evening to the next": "Bài không nói giá đổi theo từng tối."
+ },
+ "the-price-of-fifteen-minutes/riders": {
+  "They are paid by the hour": "Bài nói nhiều người được trả theo đơn chứ không theo giờ.",
+  "They want to go home early": "Lý do được nêu là tiền công theo đơn, không phải muốn về sớm."
+ },
+ "the-price-of-fifteen-minutes/supporters": {
+  "To show that apps are used mainly by families": "Ví dụ không nói về đối tượng dùng chính của ứng dụng.",
+  "To criticise people who stay at home": "Tác giả dùng ví dụ này để công nhận lợi ích, không chê ai."
+ },
+ "the-price-of-fifteen-minutes/opinion": {
+  "Fast delivery should be banned in cities": "Tác giả không đòi cấm; câu hỏi là liệu mọi thứ có cần nhanh không.",
+  "Fast delivery will soon disappear": "Bài không dự đoán giao nhanh sẽ biến mất."
+ },
+ "toeic-office-move/purpose": {
+  "To announce a new office manager": "Người viết là quản lý văn phòng, không giới thiệu người mới.",
+  "To request volunteers for the IT team": "IT chỉ lo chuyển máy tính, không xin tình nguyện viên.",
+  "To invite staff to a training session": "Không mời dự đào tạo."
+ },
+ "toeic-office-move/wednesday": {
+  "Disconnect their computers": "Máy tính và điện thoại để đội IT chuyển.",
+  "Take all their files home": "Chỉ đồ cá nhân dễ vỡ mới mang về, không phải hồ sơ.",
+  "Choose a new desk": "Số bàn được dán sẵn, không tự chọn."
+ },
+ "toeic-office-move/thursday": {
+  "The IT team will be on holiday.": "Bài không nói đội IT nghỉ.",
+  "A meeting will be held at 8:00 A.M.": "8 giờ sáng là giờ đội chuyển đồ đến, không phải họp.",
+  "Desk numbers will be sent by e-mail.": "Số bàn được dán ở lối vào ngày thứ Sáu."
+ },
+ "toeic-library-notice/reason": {
+  "To hold a children's event": "Không có sự kiện thiếu nhi, khu thiếu nhi vẫn mở bình thường.",
+  "To reduce operating costs": "Không nhắc giảm chi phí.",
+  "To repair the front entrance": "Lối vào trước chỉ là nơi đặt hộp trả sách."
+ },
+ "toeic-library-notice/not-mentioned": {
+  "Some areas will stay open.": "Thông báo có nói khu thiếu nhi và máy tính vẫn mở.",
+  "Books can be returned in a drop box.": "Thông báo có nói trả sách qua hộp.",
+  "Due dates will be extended.": "Thông báo có nói tự gia hạn ba tuần."
+ },
+ "toeic-bike-rental/included": {
+  "A guided tour": "Tour có hướng dẫn phải trả thêm phí.",
+  "A train ticket": "Gần ga Central nhưng không kèm vé tàu.",
+  "A meal voucher": "Không nhắc phiếu ăn."
+ },
+ "toeic-bike-rental/discount": {
+  "By renting for one hour": "Giảm giá áp dụng cho thuê cả ngày, không phải một giờ.",
+  "By coming in a group of six": "Nhóm từ sáu người được xin tour, không được giảm giá.",
+  "By returning the bike early": "Trả sớm là quy định, không có giảm giá."
+ },
+ "toeic-bike-rental/return": {
+  "7:00 A.M.": "7 giờ sáng là giờ mở cửa.",
+  "8:00 P.M.": "8 giờ tối là giờ đóng, phải trả trước đó 30 phút.",
+  "8:30 P.M.": "8 giờ 30 đã quá giờ đóng cửa."
+ },
+ "toeic-cafe-waste/topic": {
+  "The opening of a new café": "Quán đã mở ba năm, không phải bài khai trương.",
+  "A community garden's new members": "Vườn cộng đồng chỉ nhận bã cà phê.",
+  "The rising price of coffee": "Không nói giá cà phê tăng."
+ },
+ "toeic-cafe-waste/pastries": {
+  "They are given to a community garden.": "Vườn cộng đồng nhận bã cà phê, không phải bánh.",
+  "They are delivered to regular customers.": "Bánh được bán, không giao cho khách quen.",
+  "They are used to make new products.": "Không nói dùng làm sản phẩm mới."
+ },
+ "toeic-cafe-waste/embraced": {
+  "held": "‘held’ là nghĩa đen ôm/giữ, không hợp với ý tưởng.",
+  "questioned": "‘questioned’ là nghi ngờ, ngược nghĩa.",
+  "surrounded": "‘surrounded’ là bao quanh, không hợp."
+ },
+ "toeic-cafe-waste/suggested": {
+  "She plans to open a second café.": "Không nói mở quán thứ hai.",
+  "She works at a community garden.": "Vườn cộng đồng chỉ lấy bã, cô không làm ở đó.",
+  "She has stopped selling paper cups.": "Cốc giấy vẫn dùng, chỉ khuyến khích mang cốc."
+ },
+ "ielts-education-inequality/main-idea": {
+  "English courses should be free for every student.": "Bài không đề xuất khoá tiếng Anh miễn phí cho tất cả.",
+  "IELTS certificates are no longer accepted by universities.": "Bộ chỉ đề xuất bỏ điểm cộng, không phải không nhận chứng chỉ.",
+  "Students from affluent families always do better at school.": "Đây chỉ là một chi tiết và bài không nói ‘luôn luôn’."
+ },
+ "ielts-education-inequality/removed": {
+  "True": "Bài nói Bộ mới đề xuất, chưa bỏ.",
+  "Not Given": "Bài có nói rõ đây là đề xuất."
+ },
+ "ielts-education-inequality/early-age": {
+  "False": "Bài nói đúng là thường được học sớm hơn.",
+  "Not Given": "Thông tin được nêu rõ."
+ },
+ "ielts-education-inequality/scholarships": {
+  "True": "Bài không nói đa số sinh viên nghèo đã có học bổng.",
+  "False": "Bài cũng không nói đa số không có, nên chưa thể chọn False."
+ },
+ "ielts-education-inequality/financial-aid": {
+  "study at universities abroad.": "Không nhắc du học.",
+  "take more IELTS preparation courses.": "Luyện IELTS là ví dụ về người giàu, không phải tác dụng của hỗ trợ.",
+  "find part-time jobs.": "Không nhắc việc làm thêm."
+ },
+ "ielts-confidence-arrogance/why-humble": {
+  "To please their fans": "Bài nói rõ không phải để làm hài lòng người khác.",
+  "To become more famous": "Không nói khiêm tốn để nổi tiếng hơn.",
+  "To earn more money": "Không nhắc kiếm tiền."
+ },
+ "ielts-confidence-arrogance/easy-tell": {
+  "True": "Bài nói ranh giới rất mỏng, tức khó phân biệt.",
+  "Not Given": "Bài có nêu rõ ý này."
+ },
+ "ielts-confidence-arrogance/online": {
+  "False": "Bài nói bị cộng đồng mạng soi xét liên tục.",
+  "Not Given": "Thông tin được nêu rõ."
+ },
+ "ielts-confidence-arrogance/price": {
+  "is very expensive": "‘price’ ở đây là cái giá phải trả, không phải giá tiền.",
+  "is easy to buy": "Không phải chuyện dễ mua.",
+  "brings in money": "Cụm này nói về mặt trái, không phải kiếm tiền."
+ },
+ "ielts-loneliness-paradox/paradox": {
+  "Technology is cheap but difficult to use.": "Bài không nói giá hay độ khó dùng.",
+  "People prefer messages to phone calls.": "Không so sánh sở thích nhắn tin và gọi điện.",
+  "Social media makes people more successful.": "Không nói mạng xã hội giúp thành công hơn."
+ },
+ "ielts-loneliness-paradox/messages": {
+  "True": "Bài nói có hàng trăm tin vẫn có thể thấy không ai hiểu.",
+  "Not Given": "Bài có nêu ý này."
+ },
+ "ielts-loneliness-paradox/interests": {
+  "False": "Bài nói mạng xã hội giúp tìm cộng đồng cùng sở thích.",
+  "Not Given": "Thông tin được nêu rõ."
+ },
+ "ielts-loneliness-paradox/hometowns": {
+  "True": "Bài không nói họ quay về.",
+  "False": "Bài cũng không nói họ không quay về, nên chưa thể chọn False."
+ },
+ "ielts-loneliness-paradox/problem": {
+  "a lack of contact with others.": "Bài nói không chỉ đơn giản là thiếu liên lạc.",
+  "too much time spent studying.": "Học hành chỉ là một nguyên nhân làm thiếu thời gian.",
+  "living in large cities.": "Không nói sống ở thành phố lớn là vấn đề."
+ },
+ "ielts-loneliness-paradox/solution": {
+  "Avoiding social media for a month": "Người viết không bảo ngừng mạng xã hội theo tháng.",
+  "Talking to as many people as possible online": "Bài nói vấn đề không phải thêm người để nói chuyện.",
+  "Stopping all use of technology": "Bài nói không nhất thiết ngắt hẳn công nghệ."
+ }
+}

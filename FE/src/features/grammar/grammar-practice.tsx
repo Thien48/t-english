@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { optionFeedbackCopy } from "@/i18n/option-feedback";
+import { optionFeedback } from "@/lib/option-feedback";
 import { ArrowLeft, ArrowRight, BookText, Check, Delete, RotateCcw, Search, X } from "lucide-react";
 import { AppCard } from "@/components/app-card";
 import { Emphasis } from "@/components/emphasis";
@@ -290,6 +292,12 @@ function Feedback({ drill, result, answer, locale, headingRef }: {
   const t = grammarCopy[locale];
   const body = drill.item.body;
   const right = result.status === "correct";
+  // $option-feedback: a wrong pick says why it is wrong. Error-spotting parts other than the wrong one are already correct.
+  const content = learningContentLocale(locale);
+  const stored = right || answer?.kind !== "index" || body.kind !== "choice" || drill.mode === "error" ? undefined
+    : optionFeedback({ answer: body.answer, optionNotes: body.optionNotes }, answer.value).note;
+  const wrongNote = right || answer?.kind !== "index" || body.kind !== "choice" ? undefined
+    : drill.mode === "error" ? optionFeedbackCopy[locale].partIsFine : stored?.[content];
   const given = !answer ? "" : answer.kind === "text" ? answer.value
     : answer.kind === "index" && body.kind === "choice" ? body.options[answer.value]
       : answer.kind === "tiles" && body.kind === "order" ? answer.value.map(index => body.tokens[index]).join(" ") : "";
@@ -298,7 +306,8 @@ function Feedback({ drill, result, answer, locale, headingRef }: {
     <dl>
       <div><dt>{t.yourAnswer}</dt><dd lang="en">{given}</dd></div>
       {(!right || drill.mode === "error") && <div><dt>{drill.mode === "error" ? t.corrected : t.expected}</dt><dd lang="en">{result.expected}</dd></div>}
-      <div><dt>{t.why}</dt><dd><Emphasis text={drill.item.explanation[learningContentLocale(locale)]} english={learningContentLocale(locale) === "vi"} terms={learningContentLocale(locale) === "vi" ? viGrammarTerms : undefined} /></dd></div>
+      {wrongNote && <div><dt>{optionFeedbackCopy[locale].whyWrong}</dt><dd><Emphasis text={wrongNote} english={learningContentLocale(locale) === "vi"} terms={learningContentLocale(locale) === "vi" ? viGrammarTerms : undefined} />{stored?.by === "ai" && ` (${optionFeedbackCopy[locale].aiWritten})`}</dd></div>}
+      <div><dt>{wrongNote ? optionFeedbackCopy[locale].whyRight : t.why}</dt><dd><Emphasis text={drill.item.explanation[learningContentLocale(locale)]} english={learningContentLocale(locale) === "vi"} terms={learningContentLocale(locale) === "vi" ? viGrammarTerms : undefined} /></dd></div>
     </dl>
   </section>;
 }

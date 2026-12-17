@@ -1,4 +1,5 @@
 import { allGrammarPoints } from "@/features/grammar/points";
+import { optionFeedbackCopy } from "@/i18n/option-feedback";
 import { expectedAnswer } from "@/features/grammar/check";
 import { gapHint } from "@/features/grammar/gap-hint";
 import { grammarCopy } from "@/i18n/grammar";
@@ -11,6 +12,10 @@ import { noticeSets, part5Sets, part6Sets, part7Sets, tfngSets } from "@/feature
 import { loadUnitSets } from "@/features/unit-words/data";
 import { sharesSense } from "@/lib/meaning-senses";
 import { CHECKPOINT, checkpointRange, marksWrongPart, shuffle, type Localized, type MockFormat, type SectionId, type TestQuestion } from "./test-logic";
+
+/** A note in every content language from the shared option-feedback copy. */
+const localizedCopy = (make: (copy: (typeof optionFeedbackCopy)["en"], locale: "en" | "vi" | "es") => string): Localized =>
+  ({ en: make(optionFeedbackCopy.en, "en"), vi: make(optionFeedbackCopy.vi, "vi"), es: make(optionFeedbackCopy.es, "es") });
 
 // TEST-001 question banks, built from the content the English path already ships (grammar points, unit words, the
 // exam-style listening and reading sets). Loaded on demand because it imports all of that content.
@@ -41,8 +46,9 @@ function grammarQuestions(unitFrom: number, unitTo: number, count: number, rando
     if (body.kind === "gap") return { ...base, kind: "gap", prompt: body.prompt, instruction: gapInstruction(drill.mode === "transform" ? "transform" : "gap", body.prompt), accepted: body.accepted };
     if (body.kind !== "choice") throw new Error(`unsupported drill ${drill.item.id}`);
     // Error correction is a choice item whose options are the parts of the sentence.
-    if (drill.mode === "error") return { ...base, kind: "choice", prompt: `${body.options.join(" ")}`, instruction: findTheMistake, options: body.options, answer: body.answer, evidence: expectedAnswer(drill), context: undefined };
-    return { ...base, kind: "choice", prompt: body.prompt, options: body.options, answer: body.answer };
+    if (drill.mode === "error") return { ...base, kind: "choice", prompt: `${body.options.join(" ")}`, instruction: findTheMistake, options: body.options, answer: body.answer, evidence: expectedAnswer(drill), context: undefined,
+      optionNotes: body.options.map((_, at) => at === body.answer ? null : localizedCopy(copy => copy.partIsFine)) };
+    return { ...base, kind: "choice", prompt: body.prompt, options: body.options, answer: body.answer, ...(body.optionNotes ? { optionNotes: body.optionNotes } : {}) };
   });
 }
 
@@ -73,6 +79,8 @@ async function vocabularyQuestions(unitFrom: number, unitTo: number, count: numb
       optionText: options.map(option => tagged(option.en, option.vi, option.es)),
       type: tagged(`Vocabulary · Unit ${set.unit}`, `Từ vựng · Unit ${set.unit}`, `Vocabulario · Unidad ${set.unit}`), point: null,
       options: options.map(option => option.en), answer: options.indexOf(word),
+      // $option-feedback: a wrong meaning belongs to another word of the units.
+      optionNotes: options.map(option => option === word ? null : localizedCopy((copy, locale) => copy.vocab.meaningOf(option[locale], option.word))),
       explanation: { en: `${word.word} (${word.pos}): ${word.en}. Example: ${word.example}`, vi: `${word.word} (${word.pos}): ${word.vi}. Ví dụ: ${word.example}`, es: `${word.word} (${word.pos}): ${word.es}. Ejemplo: ${word.example}` },
       review: { section: "unit-words", param: String(set.unit), unit: set.unit },
     };
@@ -95,7 +103,7 @@ function part2Questions(count: number, random: Random): TestQuestion[] {
   return items.map(({ item }): TestQuestion => ({
     id: `mock-l2-${item.id}`, skill: "listening", part: "toeic-l2", kind: "choice", prompt: "Listen to the question and choose the best response.", audio: [{ text: item.prompt }],
     type: tagged("TOEIC Part 2 · question–response", "TOEIC Part 2 · hỏi–đáp", "TOEIC Part 2 · pregunta–respuesta"), point: null,
-    options: [...item.responses], answer: item.correctIndex, explanation: item.explanation, evidence: item.prompt, review: { section: "listening" },
+    options: [...item.responses], answer: item.correctIndex, explanation: item.explanation, optionNotes: item.optionNotes, evidence: item.prompt, review: { section: "listening" },
   }));
 }
 
@@ -105,7 +113,7 @@ function conversationQuestions(part: 3 | 4, random: Random): TestQuestion[] {
   return set.questions.map((question): TestQuestion => ({
     id: `mock-l${part}-${set.id}-${question.id}`, skill: "listening", part: part === 3 ? "toeic-l3" : "toeic-l4", kind: "choice", prompt: question.prompt, audio: set.lines,
     type: part === 3 ? tagged("TOEIC Part 3 · conversation", "TOEIC Part 3 · hội thoại", "TOEIC Part 3 · conversación") : tagged("TOEIC Part 4 · talk", "TOEIC Part 4 · bài nói", "TOEIC Part 4 · charla"), point: null,
-    options: [...question.options], answer: question.correctIndex, explanation: question.explanation, evidence: question.evidence, review: { section: "listening" },
+    options: [...question.options], answer: question.correctIndex, explanation: question.explanation, optionNotes: question.optionNotes, evidence: question.evidence, review: { section: "listening" },
   }));
 }
 
@@ -122,7 +130,7 @@ function part5Questions(count: number, random: Random): TestQuestion[] {
   return shuffle(part5Sets.flatMap(set => set.items), random).slice(0, count).map((item): TestQuestion => ({
     id: `mock-r5-${item.id}`, skill: "reading", part: "toeic-r5", kind: "choice", prompt: fillPart5(item.sentence, null),
     type: tagged("TOEIC Part 5 · incomplete sentences", "TOEIC Part 5 · điền câu", "TOEIC Part 5 · frases incompletas"), point: tagged(item.point, item.point, item.point),
-    options: [...item.options], answer: item.correctIndex, explanation: { en: item.clue, vi: item.clue, es: item.clue }, review: { section: "reading" },
+    options: [...item.options], answer: item.correctIndex, explanation: { en: item.clue, vi: item.clue, es: item.clue }, optionNotes: item.optionNotes, review: { section: "reading" },
   }));
 }
 
@@ -133,7 +141,7 @@ function part6Questions(random: Random): TestQuestion[] {
   return set.blanks.map((blank, index): TestQuestion => ({
     id: `mock-r6-${set.id}-${blank.id}`, skill: "reading", part: "toeic-r6", kind: "choice", prompt: `Blank (${index + 1})`, context: text.map(paragraph => renderBlanks(paragraph)),
     type: tagged("TOEIC Part 6 · text completion", "TOEIC Part 6 · điền đoạn văn", "TOEIC Part 6 · completar texto"), point: tagged(blank.point, blank.point, blank.point),
-    options: [...blank.options], answer: blank.correctIndex, explanation: { en: blank.clue, vi: blank.clue, es: blank.clue }, review: { section: "reading" },
+    options: [...blank.options], answer: blank.correctIndex, explanation: { en: blank.clue, vi: blank.clue, es: blank.clue }, optionNotes: blank.optionNotes, review: { section: "reading" },
   }));
 }
 
@@ -142,7 +150,7 @@ function passageQuestions(set: PassageSet | undefined, part: "toeic-r7" | "ielts
   return set.questions.map((question): TestQuestion => ({
     id: `mock-${part}-${set.id}-${question.id}`, skill: "reading", part, kind: "choice", prompt: question.prompt, context: [...(set.heading ?? []), ...set.paragraphs],
     type: typeLabel, point: null, options: set.variant === "tfng" ? [...trueFalseNotGiven] : set.variant === "notice" ? [...trueFalse] : question.options, answer: question.correctIndex,
-    explanation: question.explanation, evidence: question.evidence ?? undefined, review: { section: "reading" },
+    explanation: question.explanation, optionNotes: question.optionNotes, evidence: question.evidence ?? undefined, review: { section: "reading" },
   }));
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { Emphasis } from "@/components/emphasis";
+import { OptionFeedbackText } from '@/components/option-feedback';
 import { useRef, useState } from 'react';
 import { Check, RotateCcw, X } from 'lucide-react';
 import { useLocale } from '@/i18n/locale-provider';
@@ -60,7 +61,7 @@ export function GrammarSectionQuiz({ section, speech }: { section: GrammarSectio
           {correct ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{correct ? t.practice.correct : t.practice.incorrect}
         </p>
         {!correct && <p>{t.practice.answer}: <strong lang={question.optionsLang} className={question.optionsLang === 'ja' ? styles.jp : ''}>{question.options[question.answer]}</strong></p>}
-        {question.explanation && <p lang="vi"><Emphasis text={question.explanation} /></p>}
+        <OptionFeedbackText item={question} chosen={answers[index] ?? -1} render={text => <Emphasis text={text} />} lang="vi" />
       </div>}</div>
       {answered && <QuestionGroup2Note key={question.id} question={question} />}
       {answered && <div className={styles.actionsRow}>

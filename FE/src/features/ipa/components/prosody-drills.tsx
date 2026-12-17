@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { OptionFeedbackText } from "@/components/option-feedback";
 import { ArrowLeft, Check, Mic, Play, RotateCcw, Square, Volume2, X } from "lucide-react";
 import { AppCard } from "@/components/app-card";
 import { useLocale } from "@/i18n/locale-provider";
-import { prosodyCopy } from "@/i18n/prosody";
+import { prosodyCopy, prosodyOptionNotes } from "@/i18n/prosody";
+import type { Locale } from "@/i18n/messages";
 import { speakingCopy } from "@/i18n/speaking";
 import { useSpeakingRecorder } from "@/features/speaking/use-speaking-recorder";
 import { useQuizSpeech } from "../use-quiz-speech";
@@ -105,9 +107,11 @@ function DrillItem({ drill, item, index, headingRef, choice, checked, onChoose, 
         <span lang="en">{option}</span>{checked && position === item.answer && <span className={styles.badge}><Check size={14} aria-hidden="true" />{t.answer}</span>}
       </label>)}
     </fieldset>
-    {checked ? <p ref={feedback} tabIndex={-1} role="status" className={right ? styles.right : styles.wrong}>
+    {checked ? <><p ref={feedback} tabIndex={-1} role="status" className={right ? styles.right : styles.wrong}>
         {right ? <Check size={17} aria-hidden="true" /> : <X size={17} aria-hidden="true" />}<strong>{right ? t.correct : t.incorrect}</strong>
         <span lang="en">{item.reveal}{item.ipa ? ` ${item.ipa}` : ""}</span></p>
+      {!right && choice !== undefined && <div className={styles.optionNote}><OptionFeedbackText lang={locale} render={text => text} chosen={choice}
+        item={{ answer: item.answer, optionNotes: item.options.map((option, at) => at === item.answer ? null : prosodyNote(locale, drill.question, item, option)) }} /></div>}</>
       : <p className={styles.hint}>{choice === undefined ? t.choose : ""}</p>}
     <div className={styles.practice} role="group" aria-labelledby={`${id}-practice`}>
       <h3 id={`${id}-practice`}>{t.practice}</h3><p className={styles.hint}>{t.practiceHint}</p>
@@ -125,4 +129,14 @@ function DrillItem({ drill, item, index, headingRef, choice, checked, onChoose, 
         : <button className={styles.primary} type="button" onClick={() => { speech.stop(); recording.pause(); onNext(); }}>{last ? t.finish : t.next}</button>}
     </div>
   </AppCard>;
+}
+
+/** $option-feedback: the note for a wrong prosody option, from the drill type. */
+function prosodyNote(locale: Locale, question: ProsodyDrill["question"], item: ProsodyItem, option: string) {
+  const n = prosodyOptionNotes[locale];
+  if (question === "syllable") return n.syllable(option, item.ipa ?? item.reveal);
+  if (question === "mainStress") return n.mainStress(option);
+  if (question === "weakForm") return item.answer === 1 ? n.weakChosen(option) : n.strongChosen(option);
+  if (question === "linkPlace") return n.linkPlace(option);
+  return n.linkSound[option as keyof typeof n.linkSound] ?? null;
 }

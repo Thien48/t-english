@@ -17,7 +17,14 @@
             "ごみがもえなかったから"
           ],
           "answer": 0,
-          "explanation": "Nhân vật «tôi» chưa biết lịch đổ rác nên đã mang rác ra vào ngày không phải ngày đổ rác."
+          "explanation": "Nhân vật «tôi» chưa biết lịch đổ rác nên đã mang rác ra vào ngày không phải ngày đổ rác.",
+          "optionNotes": [
+            null,
+            "“Tôi” đã đi đổ rác, chỉ là sai ngày.",
+            "Bài không nói người quản lý vắng mặt.",
+            "Bài không nói rác không cháy được."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "わたしはかんりにんさんに{何|なに}をたのみましたか。",
@@ -28,7 +35,14 @@
             "となりの{人|ひと}にはなすこと"
           ],
           "answer": 0,
-          "explanation": "Mẫu 〜ていただけませんか dùng để nhờ một cách lịch sự: «tôi» nhờ người quản lý chỉ cách đổ rác."
+          "explanation": "Mẫu 〜ていただけませんか dùng để nhờ một cách lịch sự: «tôi» nhờ người quản lý chỉ cách đổ rác.",
+          "optionNotes": [
+            null,
+            "“Tôi” nhờ chỉ cách đổ, không nhờ người quản lý đổ hộ.",
+            "Bài không nói mượn lịch.",
+            "Bài không nói nhờ nói chuyện với hàng xóm."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "びんとかんは{何|なん}ようびに{出|だ}しますか。",
@@ -39,7 +53,14 @@
             "げつようびともくようび"
           ],
           "answer": 0,
-          "explanation": "Người quản lý nói chai lọ và lon (びんとかん) đổ vào thứ Tư (すいようび)."
+          "explanation": "Người quản lý nói chai lọ và lon (びんとかん) đổ vào thứ Tư (すいようび).",
+          "optionNotes": [
+            null,
+            "Thứ Hai là ngày đổ rác cháy được.",
+            "Thứ Năm là ngày đổ rác cháy được.",
+            "Thứ Hai và thứ Năm là ngày đổ rác cháy được."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -58,7 +79,14 @@
             "{電車|でんしゃ}"
           ],
           "answer": 0,
-          "explanation": "Bình thường nhìn thấy núi; ngày trời đẹp còn thấy cả biển (うみも見えます), nên thấy cả núi và biển."
+          "explanation": "Bình thường nhìn thấy núi; ngày trời đẹp còn thấy cả biển (うみも見えます), nên thấy cả núi và biển.",
+          "optionNotes": [
+            null,
+            "Ngày trời đẹp còn thấy cả biển, không chỉ núi.",
+            "Siêu thị ở gần nhà, bài không nói nhìn thấy từ cửa sổ.",
+            "Tàu điện là tiếng nghe thấy ban đêm."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "さいきん、ちかくに{何|なに}ができましたか。",
@@ -69,7 +97,14 @@
             "しずかなこうえん"
           ],
           "answer": 0,
-          "explanation": "できました ở đây nghĩa là «được xây, mới mở»: gần nhà vừa có một siêu thị lớn."
+          "explanation": "できました ở đây nghĩa là «được xây, mới mở»: gần nhà vừa có một siêu thị lớn.",
+          "optionNotes": [
+            null,
+            "Bài không nói có ga mới.",
+            "Bài không nói có chung cư lớn mới.",
+            "Bài không nhắc công viên."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "わたしのへやについて、ただしいのはどれですか。",
@@ -80,7 +115,14 @@
             "まどから{何|なに}も{見|み}えない"
           ],
           "answer": 0,
-          "explanation": "〜しか + thể phủ định nghĩa là «chỉ»: phòng chật nên chỉ mời được 3 người."
+          "explanation": "〜しか + thể phủ định nghĩa là «chỉ»: phòng chật nên chỉ mời được 3 người.",
+          "optionNotes": [
+            null,
+            "Bài nói phòng chật, không rộng.",
+            "Bài nói ban đêm yên tĩnh.",
+            "Từ cửa sổ thấy rõ núi."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -99,7 +141,14 @@
             "うちでばんごはんをつくっています"
           ],
           "answer": 0,
-          "explanation": "まいばん〜ています diễn tả việc làm đều đặn: tối nào anh cũng làm thêm ở nhà hàng."
+          "explanation": "まいばん〜ています diễn tả việc làm đều đặn: tối nào anh cũng làm thêm ở nhà hàng.",
+          "optionNotes": [
+            null,
+            "Học tiếng Nhật là việc ban ngày.",
+            "Bài không nói đợi bạn ở ga.",
+            "Mike được ăn tối ở quán, bài không nói tự nấu."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "マイクさんはどうしてこの{店|みせ}が{大|だい}すきですか。",
@@ -110,7 +159,14 @@
             "アルバイトのじかんがみじかいから"
           ],
           "answer": 0,
-          "explanation": "Mẫu 〜し、〜し liệt kê nhiều lý do; それで dẫn tới kết quả là anh rất thích quán."
+          "explanation": "Mẫu 〜し、〜し liệt kê nhiều lý do; それで dẫn tới kết quả là anh rất thích quán.",
+          "optionNotes": [
+            null,
+            "Quán ở trước ga, không ở trong trường.",
+            "Nghe nhạc là việc Mike làm ở nhà.",
+            "Bài không nói giờ làm ngắn."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "マイクさんはしゅくだいをするとき、{何|なに}をしますか。",
@@ -121,7 +177,14 @@
             "ともだちとはなします"
           ],
           "answer": 0,
-          "explanation": "〜ながら nối hai hành động làm cùng lúc: anh vừa nghe nhạc vừa làm bài tập."
+          "explanation": "〜ながら nối hai hành động làm cùng lúc: anh vừa nghe nhạc vừa làm bài tập.",
+          "optionNotes": [
+            null,
+            "Bữa tối anh ăn ở quán, không nói ăn khi làm bài.",
+            "Bài không nhắc tivi.",
+            "Bài không nói nói chuyện với bạn."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -140,7 +203,14 @@
             "くろくて{小|ちい}さいかさ"
           ],
           "answer": 0,
-          "explanation": "Câu trả lời với nhân viên tả chiếc ô: to, màu đen, chỗ tay cầm hơi hỏng (こわれています là trạng thái)."
+          "explanation": "Câu trả lời với nhân viên tả chiếc ô: to, màu đen, chỗ tay cầm hơi hỏng (こわれています là trạng thái).",
+          "optionNotes": [
+            null,
+            "Ô màu đen và to, không trắng nhỏ.",
+            "Bài không nói ô mới hay đắt; tay cầm còn bị hỏng.",
+            "Ô to, không nhỏ."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "かさは{今|いま}どこにありますか。",
@@ -151,7 +221,14 @@
             "{電車|でんしゃ}のなか"
           ],
           "answer": 0,
-          "explanation": "Nhân viên gọi điện tra và biết chiếc ô đang ở ga cuối (しゅうてんの駅)."
+          "explanation": "Nhân viên gọi điện tra và biết chiếc ô đang ở ga cuối (しゅうてんの駅).",
+          "optionNotes": [
+            null,
+            "Ô chưa được lấy về nhà.",
+            "Bài không nói ô ở công ty.",
+            "Ô đã được chuyển đến ga cuối, không còn trên tàu."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "どうしてきのうかさをとりに{行|い}きませんでしたか。",
@@ -162,7 +239,14 @@
             "かさがいらなかったから"
           ],
           "answer": 0,
-          "explanation": "しまっていました là trạng thái «đã đóng cửa»: muộn quá nên quầy đã đóng, phải để đến hôm nay."
+          "explanation": "しまっていました là trạng thái «đã đóng cửa»: muộn quá nên quầy đã đóng, phải để đến hôm nay.",
+          "optionNotes": [
+            null,
+            "Ô bị hỏng tay cầm nhưng đó không phải lý do không đi lấy.",
+            "Nhân viên ga có ở đó và đã gọi điện tra giúp.",
+            "“Tôi” vẫn muốn lấy lại ô, hôm nay sẽ đi lấy."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -181,7 +265,14 @@
             "しゃしん"
           ],
           "answer": 0,
-          "explanation": "〜ておきました nói việc đã làm sẵn để chuẩn bị: «tôi» đã mua sẵn đồ uống."
+          "explanation": "〜ておきました nói việc đã làm sẵn để chuẩn bị: «tôi» đã mua sẵn đồ uống.",
+          "optionNotes": [
+            null,
+            "Bánh kem chưa mua.",
+            "Đĩa đã được xếp sẵn, không phải “mua sẵn”.",
+            "Ảnh đã được dán trên tường, không phải đồ mua sẵn."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "へやのかべには{何|なに}がありますか。",
@@ -192,7 +283,14 @@
             "ケーキやのポスター"
           ],
           "answer": 0,
-          "explanation": "〜てあります tả trạng thái do ai đó làm để lại: ảnh đã được dán sẵn trên tường."
+          "explanation": "〜てあります tả trạng thái do ai đó làm để lại: ảnh đã được dán sẵn trên tường.",
+          "optionNotes": [
+            null,
+            "Bài không nhắc lịch.",
+            "Bài không nhắc bản đồ.",
+            "Bài không nhắc áp phích."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "まだしていないことは{何|なん}ですか。",
@@ -203,7 +301,14 @@
             "しゃしんをはること"
           ],
           "answer": 0,
-          "explanation": "まだ〜ていません nghĩa là «vẫn chưa»: bánh kem vẫn chưa mua, sáng mai mới mua."
+          "explanation": "まだ〜ていません nghĩa là «vẫn chưa»: bánh kem vẫn chưa mua, sáng mai mới mua.",
+          "optionNotes": [
+            null,
+            "Đồ uống đã mua rồi.",
+            "Đĩa đã được xếp rồi.",
+            "Ảnh đã được dán rồi."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -222,7 +327,14 @@
             "{日本|にほん}で{先生|せんせい}になろうとおもっています"
           ],
           "answer": 0,
-          "explanation": "Thể ý chí + とおもっています nói dự định đã nghĩ từ trước: năm sau «tôi» định về nước."
+          "explanation": "Thể ý chí + とおもっています nói dự định đã nghĩ từ trước: năm sau «tôi» định về nước.",
+          "optionNotes": [
+            null,
+            "Bài không nói vào đại học Nhật; “tôi” sắp tốt nghiệp.",
+            "Viết bài văn là kế hoạch tuần này, không phải năm sau.",
+            "“Tôi” muốn làm giáo viên ở nước mình, không phải ở Nhật."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "{国|くに}で{何|なに}になるつもりですか。",
@@ -233,7 +345,14 @@
             "いしゃ"
           ],
           "answer": 0,
-          "explanation": "〜つもりです diễn tả ý định chắc chắn: «tôi» định làm giáo viên tiếng Nhật ở nước mình."
+          "explanation": "〜つもりです diễn tả ý định chắc chắn: «tôi» định làm giáo viên tiếng Nhật ở nước mình.",
+          "optionNotes": [
+            null,
+            "“Tôi” sắp tốt nghiệp, không định làm sinh viên.",
+            "Bài không nhắc giám đốc.",
+            "Bài không nhắc bác sĩ."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "まだしていないことは{何|なん}ですか。",
@@ -244,7 +363,14 @@
             "{先生|せんせい}になること"
           ],
           "answer": 0,
-          "explanation": "まだ〜ていません là «vẫn chưa»: bài tập làm văn vẫn chưa viết, định viết tuần này."
+          "explanation": "まだ〜ていません là «vẫn chưa»: bài tập làm văn vẫn chưa viết, định viết tuần này.",
+          "optionNotes": [
+            null,
+            "Tốt nghiệp là việc theo kế hoạch tháng 3; câu hỏi về việc vẫn chưa làm dù đã đến lúc.",
+            "Về nước là kế hoạch năm sau.",
+            "Làm giáo viên là kế hoạch sau khi về nước."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -263,7 +389,14 @@
             "{天気|てんき}がよくなります"
           ],
           "answer": 0,
-          "explanation": "でしょう là dự đoán khá chắc: đêm nay gió sẽ mạnh lên."
+          "explanation": "でしょう là dự đoán khá chắc: đêm nay gió sẽ mạnh lên.",
+          "optionNotes": [
+            null,
+            "Bài nói sáng mai có thể mưa, không nói mưa tạnh.",
+            "Bài không nói trời nóng lên.",
+            "Bài nói gió mạnh và có thể mưa, không phải trời đẹp lên."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "{出|で}かけるとき、どうしたほうがいいですか。",
@@ -274,7 +407,14 @@
             "はやくねたほうがいいです"
           ],
           "answer": 0,
-          "explanation": "〜たほうがいいです là lời khuyên: vì có thể mưa nên mang theo ô."
+          "explanation": "〜たほうがいいです là lời khuyên: vì có thể mưa nên mang theo ô.",
+          "optionNotes": [
+            null,
+            "Bài không khuyên ở nhà.",
+            "Bài không khuyên đi ô tô.",
+            "Bài không khuyên ngủ sớm."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "あしたの{運動会|うんどうかい}について、ただしいのはどれですか。",
@@ -285,7 +425,14 @@
             "もうおわりました"
           ],
           "answer": 0,
-          "explanation": "〜かもしれません là khả năng không chắc chắn: hội thao có thể bị hoãn."
+          "explanation": "〜かもしれません là khả năng không chắc chắn: hội thao có thể bị hoãn.",
+          "optionNotes": [
+            null,
+            "Bài nói có thể bị hoãn, không chắc chắn diễn ra.",
+            "Hội thao là ngày mai, không phải tối nay.",
+            "Hội thao chưa diễn ra."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -304,7 +451,14 @@
             "{出|で}てください"
           ],
           "answer": 0,
-          "explanation": "止まれ là thể mệnh lệnh của 止まります; 〜という意味です giải thích nghĩa: «hãy dừng lại»."
+          "explanation": "止まれ là thể mệnh lệnh của 止まります; 〜という意味です giải thích nghĩa: «hãy dừng lại».",
+          "optionNotes": [
+            null,
+            "止まってはいけない là “không được dừng”, ngược nghĩa.",
+            "入ってください là “hãy vào”.",
+            "出てください là “hãy ra”."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "「{入|はい}るな」はどういう{意味|いみ}ですか。",
@@ -315,7 +469,14 @@
             "{出|で}てはいけない"
           ],
           "answer": 0,
-          "explanation": "Thể nguyên dạng + な là thể cấm: 入るな nghĩa là «không được vào»."
+          "explanation": "Thể nguyên dạng + な là thể cấm: 入るな nghĩa là «không được vào».",
+          "optionNotes": [
+            null,
+            "入ってください là “hãy vào”, ngược nghĩa.",
+            "入ってもいい là “được vào”, ngược nghĩa.",
+            "出てはいけない là “không được ra”."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "あのかんじは{何|なん}と{読|よ}みますか。",
@@ -326,7 +487,14 @@
             "はいるな"
           ],
           "answer": 0,
-          "explanation": "〜と読みます cho biết cách đọc: chữ kia đọc là でぐち (lối ra)."
+          "explanation": "〜と読みます cho biết cách đọc: chữ kia đọc là でぐち (lối ra).",
+          "optionNotes": [
+            null,
+            "いりぐち là “lối vào”.",
+            "とまれ là chữ trên tấm biển khác.",
+            "はいるな là chữ trên tấm biển khác."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -345,7 +513,14 @@
             "{店|みせ}の{人|ひと}"
           ],
           "answer": 0,
-          "explanation": "〜とおりに là «làm đúng như»: nấu theo đúng lời thầy dạy nấu ăn."
+          "explanation": "〜とおりに là «làm đúng như»: nấu theo đúng lời thầy dạy nấu ăn.",
+          "optionNotes": [
+            null,
+            "Bài không nói mẹ dạy.",
+            "Bài không nói bạn dạy.",
+            "Bài không nói nhân viên cửa hàng dạy."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "やさいをきったあとで、{何|なに}をしましたか。",
@@ -356,7 +531,14 @@
             "{先生|せんせい}にききました"
           ],
           "answer": 0,
-          "explanation": "〜たあとで là «sau khi»: cắt rau xong rồi mới cho thịt vào."
+          "explanation": "〜たあとで là «sau khi»: cắt rau xong rồi mới cho thịt vào.",
+          "optionNotes": [
+            null,
+            "Xem công thức là việc làm trong suốt lúc nấu.",
+            "Ăn cà ri là sau khi nấu xong.",
+            "Bài không nói hỏi thầy."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "きょうはどうやって{作|つく}りましたか。",
@@ -367,7 +549,14 @@
             "{店|みせ}で{買|か}いました"
           ],
           "answer": 0,
-          "explanation": "〜て / 〜ないで chỉ cách làm: thường không xem công thức, nhưng hôm nay có xem."
+          "explanation": "〜て / 〜ないで chỉ cách làm: thường không xem công thức, nhưng hôm nay có xem.",
+          "optionNotes": [
+            null,
+            "Nấu không xem công thức là cách “bình thường”, không phải hôm nay.",
+            "Bài không nói nấu cùng thầy.",
+            "Bài nói tự nấu, không mua."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -386,7 +575,14 @@
             "じてんしゃ"
           ],
           "answer": 0,
-          "explanation": "〜なら tiếp nhận chủ đề người nghe nêu ra và đưa lời khuyên: nếu muốn đi biển thì nên đi xe buýt từ ga gần đây."
+          "explanation": "〜なら tiếp nhận chủ đề người nghe nêu ra và đưa lời khuyên: nếu muốn đi biển thì nên đi xe buýt từ ga gần đây.",
+          "optionNotes": [
+            null,
+            "Bài không nhắc taxi.",
+            "Bài không nói tàu điện tiện; bài nói xe buýt.",
+            "Bài không nhắc xe đạp."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "{天気|てんき}がよければ、どうなりますか。",
@@ -397,7 +593,14 @@
             "{海|うみ}でおよげます"
           ],
           "answer": 0,
-          "explanation": "Thể điều kiện 〜ば: nếu trời đẹp thì nhìn thấy biển rõ từ cửa sổ xe buýt."
+          "explanation": "Thể điều kiện 〜ば: nếu trời đẹp thì nhìn thấy biển rõ từ cửa sổ xe buýt.",
+          "optionNotes": [
+            null,
+            "Bài không nói xe buýt chạy nhanh hơn.",
+            "Bài không nói cá rẻ đi.",
+            "Bài không nói được bơi ở biển."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "{魚|さかな}について、ただしいのはどれですか。",
@@ -408,7 +611,14 @@
             "{海|うみ}の{近|ちか}くの{店|みせ}はおいしくないです"
           ],
           "answer": 0,
-          "explanation": "〜ば〜ほど nghĩa là «càng… càng…»: cá càng tươi càng ngon."
+          "explanation": "〜ば〜ほど nghĩa là «càng… càng…»: cá càng tươi càng ngon.",
+          "optionNotes": [
+            null,
+            "Bài không nói rẻ thì ngon.",
+            "Bài không nói to thì ngon.",
+            "Bài nói quán gần biển có cá ngon."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -427,7 +637,14 @@
             "{友|とも}だちに{会|あ}えるように"
           ],
           "answer": 0,
-          "explanation": "〜ように chỉ mục đích hướng tới một trạng thái: chạy để cơ thể khỏe mạnh."
+          "explanation": "〜ように chỉ mục đích hướng tới một trạng thái: chạy để cơ thể khỏe mạnh.",
+          "optionNotes": [
+            null,
+            "Chạy 10 km là kết quả đạt được, không phải mục đích.",
+            "Ngủ sớm là việc buổi tối, không phải mục đích chạy.",
+            "Bài không nói chạy để gặp bạn."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "{今|いま}はどうなりましたか。",
@@ -438,7 +655,14 @@
             "{夜|よる}{走|はし}るようになりました"
           ],
           "answer": 0,
-          "explanation": "〜ようになりました diễn tả thay đổi về khả năng: giờ đã chạy được 10 km."
+          "explanation": "〜ようになりました diễn tả thay đổi về khả năng: giờ đã chạy được 10 km.",
+          "optionNotes": [
+            null,
+            "Lúc đầu chỉ chạy được một chút; bây giờ chạy được 10 km.",
+            "Bài không nói đã bỏ chạy.",
+            "Bài nói chạy buổi sáng."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "{夜|よる}はどうするようにしていますか。",
@@ -449,7 +673,14 @@
             "{運動|うんどう}しないようにしています"
           ],
           "answer": 0,
-          "explanation": "〜ようにしています là cố gắng duy trì thói quen: buổi tối cố gắng ngủ sớm."
+          "explanation": "〜ようにしています là cố gắng duy trì thói quen: buổi tối cố gắng ngủ sớm.",
+          "optionNotes": [
+            null,
+            "Chạy là việc buổi sáng.",
+            "Bài nói cố ngủ sớm, không thức khuya.",
+            "Bài nói cố vận động mỗi ngày."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -468,7 +699,14 @@
             "しゃしんをとられました"
           ],
           "answer": 0,
-          "explanation": "Thể bị động 〜れました: «tôi» bị người khác giẫm vào chân."
+          "explanation": "Thể bị động 〜れました: «tôi» bị người khác giẫm vào chân.",
+          "optionNotes": [
+            null,
+            "Bài không nói bị lấy cặp.",
+            "Bài không nói bị gọi tên.",
+            "Bài không nói bị chụp ảnh."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "{会社|かいしゃ}でだれにちゅういされましたか。",
@@ -479,7 +717,14 @@
             "{先生|せんせい}"
           ],
           "answer": 0,
-          "explanation": "Trong câu bị động, người gây ra hành động đi với に: bị trưởng phòng (かちょうに) nhắc nhở."
+          "explanation": "Trong câu bị động, người gây ra hành động đi với に: bị trưởng phòng (かちょうに) nhắc nhở.",
+          "optionNotes": [
+            null,
+            "Bài không nói bạn nhắc nhở.",
+            "Bài không nhắc nhân viên ga.",
+            "Bài không nhắc thầy giáo."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "うれしかったことは{何|なん}ですか。",
@@ -490,7 +735,14 @@
             "{電車|でんしゃ}ですわれたこと"
           ],
           "answer": 0,
-          "explanation": "でも chuyển sang điều tốt: buổi tối được bạn mời dự tiệc nên vui."
+          "explanation": "でも chuyển sang điều tốt: buổi tối được bạn mời dự tiệc nên vui.",
+          "optionNotes": [
+            null,
+            "Bị mắc mưa là chuyện không vui.",
+            "Trưởng phòng nhắc nhở, không khen.",
+            "Bài không nói được ngồi trên tàu; “tôi” bị giẫm chân."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -509,7 +761,14 @@
             "カメラを{買|か}うのがすきです"
           ],
           "answer": 0,
-          "explanation": "の biến động từ thành danh từ: しゃしんをとるのがすきです là «thích việc chụp ảnh»."
+          "explanation": "の biến động từ thành danh từ: しゃしんをとるのがすきです là «thích việc chụp ảnh».",
+          "optionNotes": [
+            null,
+            "Bài nói thích chụp ảnh chim, không nói nuôi chim.",
+            "Bài không nói chạy trong công viên.",
+            "Bài không nói thích mua máy ảnh."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "きのう{何|なに}をわすれましたか。",
@@ -520,7 +779,14 @@
             "びょう{院|いん}へ{行|い}くのをわすれました"
           ],
           "answer": 0,
-          "explanation": "〜のをわすれました là «quên làm việc gì»: quên mang theo máy ảnh."
+          "explanation": "〜のをわすれました là «quên làm việc gì»: quên mang theo máy ảnh.",
+          "optionNotes": [
+            null,
+            "“Tôi” quên mang máy ảnh, không phải quên chụp.",
+            "Bài không nói quên đi công viên.",
+            "Bài không nói quên đi bệnh viện."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "いちばんきれいな{鳥|とり}を{見|み}たのはどこですか。",
@@ -531,7 +797,14 @@
             "{山|やま}の{上|うえ}"
           ],
           "answer": 0,
-          "explanation": "Mẫu 〜のは〜です nhấn mạnh thông tin: nơi thấy con chim đẹp nhất là công viên gần bệnh viện."
+          "explanation": "Mẫu 〜のは〜です nhấn mạnh thông tin: nơi thấy con chim đẹp nhất là công viên gần bệnh viện.",
+          "optionNotes": [
+            null,
+            "Bài không nhắc trước ga.",
+            "Bài không nhắc gần công ty.",
+            "Bài không nhắc trên núi."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -550,7 +823,14 @@
             "そふがびょう{院|いん}に{入|はい}りました"
           ],
           "answer": 0,
-          "explanation": "〜て ở đây nêu nguyên nhân của cảm xúc: ông mất nên «tôi» rất buồn."
+          "explanation": "〜て ở đây nêu nguyên nhân của cảm xúc: ông mất nên «tôi» rất buồn.",
+          "optionNotes": [
+            null,
+            "Bài không nói ông đến công ty.",
+            "Bài không nói đi du lịch với ông.",
+            "Bài nói ông mất, không chỉ nói nhập viện."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "どうして{会社|かいしゃ}を{休|やす}みましたか。",
@@ -561,7 +841,14 @@
             "そふと{会|あ}うので"
           ],
           "answer": 0,
-          "explanation": "〜ので nêu lý do một cách nhẹ nhàng: vì có đám tang nên nghỉ làm."
+          "explanation": "〜ので nêu lý do một cách nhẹ nhàng: vì có đám tang nên nghỉ làm.",
+          "optionNotes": [
+            null,
+            "Bài không nói bị cảm.",
+            "Bài không nói không có việc.",
+            "Ông đã mất; “tôi” nghỉ vì đám tang."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "{会社|かいしゃ}の{人|ひと}は{何|なに}をしてくれましたか。",
@@ -572,7 +859,14 @@
             "しつもんに{答|こた}えてくれました"
           ],
           "answer": 0,
-          "explanation": "〜の代わりに là «thay cho»: đồng nghiệp làm việc thay «tôi»."
+          "explanation": "〜の代わりに là «thay cho»: đồng nghiệp làm việc thay «tôi».",
+          "optionNotes": [
+            null,
+            "Bài không nói đồng nghiệp đến đám tang.",
+            "Bài không nói gửi hoa.",
+            "Người trả lời câu hỏi của “tôi” là ông."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -591,7 +885,14 @@
             "いつ{行|い}くか"
           ],
           "answer": 0,
-          "explanation": "Từ để hỏi + か lồng câu hỏi vào câu: chưa quyết định sẽ mặc gì."
+          "explanation": "Từ để hỏi + か lồng câu hỏi vào câu: chưa quyết định sẽ mặc gì.",
+          "optionNotes": [
+            null,
+            "Bài không nói chưa quyết định nơi đi; chuyến đi lên núi.",
+            "Bài không nói về người đi cùng.",
+            "Chuyến đi là tháng sau."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "わからないことは{何|なん}ですか。",
@@ -602,7 +903,14 @@
             "りょこうのひ"
           ],
           "answer": 0,
-          "explanation": "〜かどうか dùng cho câu hỏi có/không: không biết trên núi có lạnh hay không."
+          "explanation": "〜かどうか dùng cho câu hỏi có/không: không biết trên núi có lạnh hay không.",
+          "optionNotes": [
+            null,
+            "Bài không nói không biết cách xem dự báo.",
+            "Bài không nói không biết hành lý nặng bao nhiêu.",
+            "Ngày đi là tháng sau, đã biết."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "どうしてふくを{少|すく}なくしますか。",
@@ -613,7 +921,14 @@
             "{天気|てんき}がいいから"
           ],
           "answer": 0,
-          "explanation": "〜ように chỉ mục đích: mang ít quần áo để hành lý không nặng."
+          "explanation": "〜ように chỉ mục đích: mang ít quần áo để hành lý không nặng.",
+          "optionNotes": [
+            null,
+            "Bài nói không biết trên núi có lạnh không, không nói nóng.",
+            "Bài không nói muốn mua quần áo.",
+            "Bài không nói trời đẹp; vẫn chưa biết thời tiết."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -632,7 +947,14 @@
             "{駅|えき}までおくってくださいました"
           ],
           "answer": 0,
-          "explanation": "〜ていただきました / 〜てくださいました: người trên làm gì đó cho mình; vợ thầy nấu món Nhật cho «tôi»."
+          "explanation": "〜ていただきました / 〜てくださいました: người trên làm gì đó cho mình; vợ thầy nấu món Nhật cho «tôi».",
+          "optionNotes": [
+            null,
+            "Sách cũ là quà của thầy.",
+            "Trà là quà “tôi” biếu thầy.",
+            "Bài không nói được đưa ra ga."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "{先生|せんせい}はわたしに{何|なに}をくださいましたか。",
@@ -643,7 +965,14 @@
             "いぬ"
           ],
           "answer": 0,
-          "explanation": "くださいます là kính ngữ của くれます: thầy tặng «tôi» một cuốn sách cũ."
+          "explanation": "くださいます là kính ngữ của くれます: thầy tặng «tôi» một cuốn sách cũ.",
+          "optionNotes": [
+            null,
+            "Trà là quà “tôi” biếu thầy.",
+            "Món Nhật do vợ thầy nấu.",
+            "Con chó là của thầy; “tôi” cho chó ăn."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "わたしは{先生|せんせい}に{何|なに}をさしあげましたか。",
@@ -654,7 +983,14 @@
             "えさ"
           ],
           "answer": 0,
-          "explanation": "さしあげます là khiêm nhường ngữ của あげます: «tôi» biếu thầy trà của nước mình."
+          "explanation": "さしあげます là khiêm nhường ngữ của あげます: «tôi» biếu thầy trà của nước mình.",
+          "optionNotes": [
+            null,
+            "Sách cũ là thầy tặng “tôi”.",
+            "Món Nhật là vợ thầy nấu.",
+            "Cho chó ăn không phải là biếu thầy vật gì; quà biếu là trà."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -673,7 +1009,14 @@
             "かんじをしらべるため"
           ],
           "answer": 0,
-          "explanation": "〜ために chỉ mục đích (cùng chủ ngữ, động từ ý chí): học để làm việc ở công ty Nhật."
+          "explanation": "〜ために chỉ mục đích (cùng chủ ngữ, động từ ý chí): học để làm việc ở công ty Nhật.",
+          "optionNotes": [
+            null,
+            "Bài không nói vào đại học Nhật.",
+            "Tập thể dục mới là vì sức khỏe.",
+            "Tra chữ Hán là việc của cuốn từ điển."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "このじしょは{何|なに}をするのにべんりですか。",
@@ -684,7 +1027,14 @@
             "{運動|うんどう}するのにべんりです"
           ],
           "answer": 0,
-          "explanation": "〜のにべんりです nói công dụng: từ điển tiện cho việc tra chữ Hán."
+          "explanation": "〜のにべんりです nói công dụng: từ điển tiện cho việc tra chữ Hán.",
+          "optionNotes": [
+            null,
+            "Bài nói từ điển tiện để tra chữ Hán, không phải nói.",
+            "Bài không nói tiện để viết văn.",
+            "Bài không nói tiện để vận động."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "{体|からだ}のために、{何|なに}をしていますか。",
@@ -695,7 +1045,14 @@
             "やさいを{食|た}べています"
           ],
           "answer": 0,
-          "explanation": "Danh từ + のために cũng chỉ mục đích: vì sức khỏe nên mỗi tuần tập hai lần."
+          "explanation": "Danh từ + のために cũng chỉ mục đích: vì sức khỏe nên mỗi tuần tập hai lần.",
+          "optionNotes": [
+            null,
+            "Bài nói tập thể dục mỗi tuần hai lần, không phải chạy mỗi ngày.",
+            "Bài không nói ngủ sớm.",
+            "Bài không nói ăn rau."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -714,7 +1071,14 @@
             "ゆきがふりそうです"
           ],
           "answer": 0,
-          "explanation": "Động từ bỏ ます + そうです diễn tả dự đoán dựa vào quan sát: nhìn trời thấy sắp mưa."
+          "explanation": "Động từ bỏ ます + そうです diễn tả dự đoán dựa vào quan sát: nhìn trời thấy sắp mưa.",
+          "optionNotes": [
+            null,
+            "Bài nói trông sắp mưa, không phải trời đẹp lên.",
+            "Bài không nói gió mạnh.",
+            "Bài nói mưa, không phải tuyết."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "わたしはコンビニで{何|なに}をしてきますか。",
@@ -725,7 +1089,14 @@
             "お{茶|ちゃ}を{飲|の}んできます"
           ],
           "answer": 0,
-          "explanation": "〜てきます là đi làm gì rồi quay lại: đi mua ô ở cửa hàng tiện lợi rồi về."
+          "explanation": "〜てきます là đi làm gì rồi quay lại: đi mua ô ở cửa hàng tiện lợi rồi về.",
+          "optionNotes": [
+            null,
+            "Bánh đã có sẵn; “tôi” đi mua ô.",
+            "Bánh sẽ mang sang Tanaka sau.",
+            "Bài không nói uống trà."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "どうしてケーキはあとで{持|も}っていきますか。",
@@ -736,7 +1107,14 @@
             "ケーキをまだ{切|き}っていないから"
           ],
           "answer": 0,
-          "explanation": "Tính từ (bỏ い/な) + そうです là «trông có vẻ»: anh Tanaka trông bận nên để sau mới mang qua."
+          "explanation": "Tính từ (bỏ い/な) + そうです là «trông có vẻ»: anh Tanaka trông bận nên để sau mới mang qua.",
+          "optionNotes": [
+            null,
+            "Bánh trông ngon, không phải không ngon.",
+            "Trời mới trông sắp mưa, chưa mưa.",
+            "Bài không nói lý do là chưa cắt bánh."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -755,7 +1133,14 @@
             "あるきすぎました"
           ],
           "answer": 0,
-          "explanation": "Động từ bỏ ます + すぎます nghĩa là «quá mức»: «tôi» ăn quá nhiều."
+          "explanation": "Động từ bỏ ます + すぎます nghĩa là «quá mức»: «tôi» ăn quá nhiều.",
+          "optionNotes": [
+            null,
+            "Bài nói ăn quá nhiều, không phải uống.",
+            "Bài không nói mua quá nhiều.",
+            "Bài không nói đi bộ quá nhiều."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "メニューはどうでしたか。",
@@ -766,7 +1151,14 @@
             "じが{小|ちい}さかったです"
           ],
           "answer": 0,
-          "explanation": "〜やすい là «dễ làm»: chữ to nên thực đơn dễ đọc."
+          "explanation": "〜やすい là «dễ làm»: chữ to nên thực đơn dễ đọc.",
+          "optionNotes": [
+            null,
+            "Chữ to nên dễ đọc, không khó.",
+            "Bài không nói thực đơn đắt.",
+            "Chữ to, không nhỏ."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "いすはどうでしたか。",
@@ -777,7 +1169,14 @@
             "{新|あたら}しかったです"
           ],
           "answer": 0,
-          "explanation": "〜にくい là «khó làm»: ghế cứng nên khó ngồi."
+          "explanation": "〜にくい là «khó làm»: ghế cứng nên khó ngồi.",
+          "optionNotes": [
+            null,
+            "Ghế cứng nên khó ngồi, không mềm.",
+            "Bài không nói ghế quá to.",
+            "Bài không nói ghế mới."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -796,7 +1195,14 @@
             "{会社|かいしゃ}を{休|やす}まなければなりません"
           ],
           "answer": 0,
-          "explanation": "〜場合は nghĩa là «trong trường hợp»: nếu đến muộn thì nhất định phải gọi điện."
+          "explanation": "〜場合は nghĩa là «trong trường hợp»: nếu đến muộn thì nhất định phải gọi điện.",
+          "optionNotes": [
+            null,
+            "Bài không nói phải chạy vội.",
+            "Bài không nói phải gặp trưởng phòng.",
+            "Đến muộn thì gọi điện, không phải nghỉ làm."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "きのう、ミラーさんは{何|なに}をしませんでしたか。",
@@ -807,7 +1213,14 @@
             "かちょうと{話|はな}しませんでした"
           ],
           "answer": 0,
-          "explanation": "Câu きのう、ミラーさんは…会社に来ませんでした nói anh Miller không đến công ty."
+          "explanation": "Câu きのう、ミラーさんは…会社に来ませんでした nói anh Miller không đến công ty.",
+          "optionNotes": [
+            null,
+            "Không có cuộc họp nào bị hủy; Miller không đến dù có họp.",
+            "Bài nói Miller không đến công ty, không nói về việc làm.",
+            "Bài không nói Miller không nói chuyện với trưởng phòng; anh không đến."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "どうしてかちょうはおこっていましたか。",
@@ -818,7 +1231,14 @@
             "ミラーさんが{体|からだ}のぐあいがわるかったから"
           ],
           "answer": 0,
-          "explanation": "〜のに diễn tả kết quả trái với mong đợi, kèm bất mãn: có họp mà anh Miller không đến, cũng không gọi điện."
+          "explanation": "〜のに diễn tả kết quả trái với mong đợi, kèm bất mãn: có họp mà anh Miller không đến, cũng không gọi điện.",
+          "optionNotes": [
+            null,
+            "Miller không đến cả ngày, không chỉ đến muộn.",
+            "Bài không nói cuộc họp dài.",
+            "Bài không nói Miller ốm."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -837,7 +1257,14 @@
             "にもつをうけとったばかりです"
           ],
           "answer": 0,
-          "explanation": "〜たばかりです là «vừa mới»: «tôi» vừa đi làm về."
+          "explanation": "〜たばかりです là «vừa mới»: «tôi» vừa đi làm về.",
+          "optionNotes": [
+            null,
+            "“Tôi” chuẩn bị nấu bữa tối, chưa ăn.",
+            "“Tôi” vừa đi làm về, không phải đi làm.",
+            "Gói hàng mai mới đến."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "これから{何|なに}をするところですか。",
@@ -848,7 +1275,14 @@
             "{母|はは}に{電話|でんわ}するところです"
           ],
           "answer": 0,
-          "explanation": "Thể nguyên dạng + ところです là «sắp sửa»: «tôi» chuẩn bị nấu bữa tối."
+          "explanation": "Thể nguyên dạng + ところです là «sắp sửa»: «tôi» chuẩn bị nấu bữa tối.",
+          "optionNotes": [
+            null,
+            "Gói hàng là mẹ gửi.",
+            "“Tôi” vừa đi làm về.",
+            "Bài không nói gọi cho mẹ."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "にもつはいつとどきますか。",
@@ -859,7 +1293,14 @@
             "らいしゅうとどくはずです"
           ],
           "answer": 0,
-          "explanation": "〜はずです là phán đoán có căn cứ: gói hàng chắc chắn đến vào sáng mai."
+          "explanation": "〜はずです là phán đoán có căn cứ: gói hàng chắc chắn đến vào sáng mai.",
+          "optionNotes": [
+            null,
+            "Gói hàng chưa đến.",
+            "Gói hàng chưa đến.",
+            "Bài nói sáng mai, không phải tuần sau."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -878,7 +1319,14 @@
             "{天気|てんき}がよくなるはずです"
           ],
           "answer": 0,
-          "explanation": "Thể thông thường + そうです là truyền đạt thông tin nghe được: theo dự báo, nghe nói mai mưa."
+          "explanation": "Thể thông thường + そうです là truyền đạt thông tin nghe được: theo dự báo, nghe nói mai mưa.",
+          "optionNotes": [
+            null,
+            "ふりそう là phán đoán khi nhìn trời; đây là tin từ dự báo (そうです).",
+            "Bài nói ngày mai mưa, không nói mưa đã tạnh.",
+            "Bài nói ngày mai mưa."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "クラスメートの{一人|ひとり}はどうなったそうですか。",
@@ -889,7 +1337,14 @@
             "{国|くに}へ{帰|かえ}ったそうです"
           ],
           "answer": 0,
-          "explanation": "そうです (nghe nói) truyền lại tin từ người khác: một bạn cùng lớp đã thành bác sĩ."
+          "explanation": "そうです (nghe nói) truyền lại tin từ người khác: một bạn cùng lớp đã thành bác sĩ.",
+          "optionNotes": [
+            null,
+            "Bài nói trở thành bác sĩ, không phải giáo viên.",
+            "Bài không nói nghỉ việc.",
+            "Bài không nói về nước."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "となりのへやからおとがします。どうおもいましたか。",
@@ -900,7 +1355,14 @@
             "だれもいないはずです"
           ],
           "answer": 0,
-          "explanation": "〜ようです là suy đoán dựa vào điều mình cảm nhận: nghe tiếng động nên đoán có ai đến."
+          "explanation": "〜ようです là suy đoán dựa vào điều mình cảm nhận: nghe tiếng động nên đoán có ai đến.",
+          "optionNotes": [
+            null,
+            "Bài nói về tiếng động trong phòng, không nói về mưa.",
+            "Đó là tin nghe từ bạn, không phải phán đoán từ tiếng động.",
+            "Có tiếng động nên đoán có người, không phải không có ai."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -919,7 +1381,14 @@
             "{日本語|にほんご}"
           ],
           "answer": 0,
-          "explanation": "Thể sai khiến 〜せます ở đây là «cho (con) làm»: cho con gái học violin."
+          "explanation": "Thể sai khiến 〜せます ở đây là «cho (con) làm»: cho con gái học violin.",
+          "optionNotes": [
+            null,
+            "Piano là con trai học.",
+            "Bóng đá là sở thích của con trai.",
+            "Bài không nói học tiếng Nhật."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "にちようび、むすこはどうしますか。",
@@ -930,7 +1399,14 @@
             "かいしゃへ{行|い}きます"
           ],
           "answer": 0,
-          "explanation": "あそばせます là «để cho chơi»: Chủ nhật cha mẹ để con trai tự do chơi."
+          "explanation": "あそばせます là «để cho chơi»: Chủ nhật cha mẹ để con trai tự do chơi.",
+          "optionNotes": [
+            null,
+            "Piano là việc con trai học, không phải việc Chủ nhật.",
+            "Bài nói Chủ nhật để cháu chơi tự do, không nói tập bóng đá.",
+            "Bài không nói con trai đến công ty."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "わたしはかいしゃに{何|なに}をたのみましたか。",
@@ -941,7 +1417,14 @@
             "{音楽|おんがく}をならうこと"
           ],
           "answer": 0,
-          "explanation": "〜させていただけませんか là cách xin phép lịch sự: xin công ty cho mình về sớm."
+          "explanation": "〜させていただけませんか là cách xin phép lịch sự: xin công ty cho mình về sớm.",
+          "optionNotes": [
+            null,
+            "Bài không nói mang con đến công ty.",
+            "Bài nói xin về sớm, không phải nghỉ làm.",
+            "Học nhạc là việc của con."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -960,7 +1443,14 @@
             "{国|くに}"
           ],
           "answer": 0,
-          "explanation": "いらっしゃいます là tôn kính ngữ của 行きます: giám đốc sẽ đến nhà trọ ở Kyoto."
+          "explanation": "いらっしゃいます là tôn kính ngữ của 行きます: giám đốc sẽ đến nhà trọ ở Kyoto.",
+          "optionNotes": [
+            null,
+            "Bài không nói khách sạn ở Tokyo.",
+            "Bài nói đến nhà trọ, không phải công ty.",
+            "Bài không nói về nước."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "{旅館|りょかん}でしゃちょうは{何|なに}をめしあがりますか。",
@@ -971,7 +1461,14 @@
             "おかし"
           ],
           "answer": 0,
-          "explanation": "めしあがります là tôn kính ngữ của 食べます: giám đốc sẽ dùng món Nhật."
+          "explanation": "めしあがります là tôn kính ngữ của 食べます: giám đốc sẽ dùng món Nhật.",
+          "optionNotes": [
+            null,
+            "Bài nói món Nhật, không phải món Âu.",
+            "Bài nói món Nhật nói chung, không nói sushi.",
+            "Bài không nói bánh kẹo."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "「ごらんになりました」はどういういみですか。",
@@ -982,7 +1479,14 @@
             "{食|た}べました"
           ],
           "answer": 0,
-          "explanation": "ごらんになります là tôn kính ngữ của 見ます: giám đốc đã xem lịch trình."
+          "explanation": "ごらんになります là tôn kính ngữ của 見ます: giám đốc đã xem lịch trình.",
+          "optionNotes": [
+            null,
+            "ごらんになる là tôn kính ngữ của 見る, không phải 来る.",
+            "Tôn kính ngữ của いう là おっしゃる.",
+            "Tôn kính ngữ của 食べる là めしあがる."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     },
@@ -1001,7 +1505,14 @@
             "ブラジル"
           ],
           "answer": 0,
-          "explanation": "まいります là khiêm nhường ngữ của 来ます: anh Miller đến từ Mỹ."
+          "explanation": "まいります là khiêm nhường ngữ của 来ます: anh Miller đến từ Mỹ.",
+          "optionNotes": [
+            null,
+            "Tokyo là nơi Miller đang sống.",
+            "Bài nói Miller đến từ Mỹ, không phải Anh.",
+            "Bài nói Miller đến từ Mỹ, không phải Brazil."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "ミラーさんは{今|いま}どこにすんでおりますか。",
@@ -1012,7 +1523,14 @@
             "おおさか"
           ],
           "answer": 0,
-          "explanation": "〜ております là khiêm nhường ngữ của 〜ています: anh đang sống ở Tokyo."
+          "explanation": "〜ております là khiêm nhường ngữ của 〜ています: anh đang sống ở Tokyo.",
+          "optionNotes": [
+            null,
+            "Mỹ là nơi Miller đến, không phải nơi đang sống.",
+            "Bài không nhắc Kyoto.",
+            "Bài không nhắc Osaka."
+          ],
+          "optionNotesBy": "ai"
         },
         {
           "question": "ミラーさんはらいげつ{何|なに}をしますか。",
@@ -1023,7 +1541,14 @@
             "{日本|にほん}を{旅|りょ}こうします"
           ],
           "answer": 0,
-          "explanation": "お〜します là khiêm nhường ngữ: anh sẽ gửi quà về cho gia đình."
+          "explanation": "お〜します là khiêm nhường ngữ: anh sẽ gửi quà về cho gia đình.",
+          "optionNotes": [
+            null,
+            "Bài không nói Miller về Mỹ.",
+            "Bài không nói nghỉ việc.",
+            "Bài không nói du lịch Nhật."
+          ],
+          "optionNotesBy": "ai"
         }
       ]
     }

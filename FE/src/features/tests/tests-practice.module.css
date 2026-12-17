@@ -410,3 +410,6 @@
   }
 }
 .photo { margin: 0 auto; }
+
+/* $option-feedback: the note on a wrong pick and the explanation, stacked under the answers. */
+.optionFeedback { display: grid; gap: 6px; }

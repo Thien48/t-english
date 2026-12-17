@@ -58,7 +58,8 @@ export type ReviewRecord =
 
 /** The interaction shape decides how an item is checked. */
 export type ItemBody =
-  | { kind: "choice"; prompt: string; options: string[]; answer: number }
+  /** `optionNotes`: why each wrong option is wrong, aligned with `options`, `null` at the key ($option-feedback). */
+  | { kind: "choice"; prompt: string; options: string[]; answer: number; optionNotes?: (import('@/lib/option-notes').LocalizedNote | null)[] }
   | { kind: "multi-choice"; prompt: string; options: string[]; answers: number[] }
   | { kind: "gap"; prompt: string; accepted: string[]; wordLimit?: number }
   | { kind: "match"; prompt: string; items: string[]; targets: string[]; answers: number[] }

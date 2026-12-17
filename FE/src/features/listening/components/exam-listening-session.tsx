@@ -1,6 +1,7 @@
 "use client";
 
 import { localizedText } from "@/features/lesson-content";
+import { OptionFeedbackText } from "@/components/option-feedback";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 import { AppSelect } from "@/components/app-select";
@@ -143,7 +144,9 @@ function Review({ set, index, ok, text, pick }: { set: DictationSet | PhotoSet |
     const item = set.items[index];
     return <article className={styles.review}><h3>{index + 1}. {x.photo}</h3>{status}
       <p>{x.yourAnswer}: <span lang="en">{optionLetter(pick ?? -1)} {pick === undefined ? "" : item.statements[pick]}</span></p>
-      <p>{l.answer}: <span lang="en">{optionLetter(item.correctIndex)} {item.statements[item.correctIndex]}</span></p><p>{x.sceneShows}: {localizedText(item.description, content)}</p></article>;
+      <p>{l.answer}: <span lang="en">{optionLetter(item.correctIndex)} {item.statements[item.correctIndex]}</span></p>
+      {pick !== undefined && <OptionFeedbackText lang={content} chosen={pick} render={text => localizedText(text, content)} item={{ answer: item.correctIndex, optionNotes: item.optionNotes }} />}
+      <p>{x.sceneShows}: {localizedText(item.description, content)}</p></article>;
   }
   const field = set.fields[index]; const result = checkFormField(text, field);
   return <article className={styles.review}><h3 lang="en">{index + 1}. {field.label}</h3>{status}

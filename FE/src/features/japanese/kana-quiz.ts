@@ -8,7 +8,9 @@ import { romajiToHiragana } from './romaji';
 export type QuizScript = 'hiragana' | 'katakana' | 'mixed';
 export type QuizGroup = KanaGroup | 'all';
 export type QuizMode = 'choice' | 'type';
-export type QuizQuestion = { kana: Kana; script: 'hiragana' | 'katakana'; shown: string; options: string[]; answer: number };
+/** `optionKana` is the character each wrong romaji belongs to (in the shown script), `lookAlike` when it is the shown kana's look-alike partner ($option-feedback). */
+export type OptionKana = { kana: string; lookAlike: boolean } | null;
+export type QuizQuestion = { kana: Kana; script: 'hiragana' | 'katakana'; shown: string; options: string[]; answer: number; optionKana: OptionKana[] };
 type Random = () => number;
 
 export const ROUND_SIZE = 20;
@@ -46,6 +48,15 @@ export function distractors(kana: Kana, shown: string, pool: readonly Kana[], ra
   return picked;
 }
 
+/** The character a wrong romaji option spells, in the script being practised. */
+function optionKanaOf(romaji: string, kana: Kana, script: 'hiragana' | 'katakana', shown: string): OptionKana {
+  if (romaji === kana.romaji) return null;
+  const owner = kanaPool('all').find(item => item.romaji === romaji);
+  if (!owner) return null;
+  const char = script === 'katakana' ? owner.katakana : owner.hiragana;
+  return { kana: char, lookAlike: partnerOf.get(shown) === char };
+}
+
 /**
  * A round of up to `size` kana without repeats; `missed` (hiragana keys) come first, then the rest at random.
  * In mixed mode each question shows hiragana or katakana at random.
@@ -58,7 +69,7 @@ export function buildRound(script: QuizScript, group: QuizGroup, missed: readonl
     const which = script === 'mixed' ? (random() < 0.5 ? 'hiragana' : 'katakana') : script;
     const shown = which === 'katakana' ? kana.katakana : kana.hiragana;
     const options = shuffle([kana.romaji, ...distractors(kana, shown, pool, random)], random);
-    return { kana, script: which, shown, options, answer: options.indexOf(kana.romaji) };
+    return { kana, script: which, shown, options, answer: options.indexOf(kana.romaji), optionKana: options.map(option => optionKanaOf(option, kana, which, shown)) };
   });
 }
 

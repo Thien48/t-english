@@ -1,9 +1,12 @@
+import type { LocalizedNote } from "@/lib/option-notes";
 import type { LearningContentLocale } from "@/i18n/messages";
 import { normalizeExamAnswer, withinWordLimit } from "@/features/listening/exam-listening-logic";
 
 // READING-004: A1–A2+ exam-style reading practice. All texts and items are original practice material in the style of
 // public task formats (TOEIC Reading Parts 5–7, IELTS True/False/Not Given); they are not official test material.
 export type Localized = Record<LearningContentLocale, string>;
+/** Why each wrong option is wrong, aligned with `options`, `null` at the key ($option-feedback). */
+export type OptionNotes = (LocalizedNote | null)[];
 export type StarterLevel = "A1" | "A2" | "A2+";
 /** READING-005: Phase 2 sets (TOEIC 650 / IELTS 6.5 preparation). */
 export type Phase2Level = "B1" | "B2";
@@ -18,11 +21,11 @@ export const grammarPoints: readonly GrammarPoint[] = ["word-form", "tense", "pr
 /** A Part 6 blank tests a grammar point or, from B1, the choice of a whole sentence that fits the text (`sentence`). */
 export type BlankPoint = GrammarPoint | "sentence";
 
-export type Part5Item = { id: string; point: GrammarPoint; sentence: string; options: [string, string, string, string]; correctIndex: number; clue: string };
+export type Part5Item = { id: string; point: GrammarPoint; sentence: string; options: [string, string, string, string]; correctIndex: number; clue: string; optionNotes?: OptionNotes };
 export type Part5Set = { id: string; kind: "part5"; level: ExamLevel; title: string; items: Part5Item[] };
 
 /** A Part 6 text marks each blank as [1]…[4]; a `sentence` blank stands alone between two sentences of the text. */
-export type Part6Blank = { id: string; point: BlankPoint; options: [string, string, string, string]; correctIndex: number; clue: string };
+export type Part6Blank = { id: string; point: BlankPoint; options: [string, string, string, string]; correctIndex: number; clue: string; optionNotes?: OptionNotes };
 export type Part6Set = { id: string; kind: "part6"; level: ExamLevel; title: string; textType: TextType; heading?: string[]; paragraphs: string[]; blanks: Part6Blank[] };
 
 export type TextType = "email" | "notice" | "advertisement" | "article" | "message" | "memo" | "schedule" | "form" | "review" | "webpage" | "invoice";
@@ -30,13 +33,13 @@ export const textTypes: readonly TextType[] = ["email", "notice", "advertisement
 /** `part7` has four options; `notice` is True/False; `tfng` is True/False/Not Given. */
 export type PassageVariant = "part7" | "notice" | "tfng";
 /** `evidence` is the exact passage text that proves the answer; `null` means Not Given (the passage is silent). */
-export type PassageQuestion = { id: string; prompt: string; options: string[]; correctIndex: number; evidence: string | null; explanation: Localized };
+export type PassageQuestion = { id: string; prompt: string; options: string[]; correctIndex: number; evidence: string | null; explanation: Localized; optionNotes?: OptionNotes };
 export type PassageSet = { id: string; kind: "passage"; variant: PassageVariant; level: ExamLevel; title: string; textType: TextType; heading?: string[]; paragraphs: string[]; questions: PassageQuestion[] };
 
 /** READING-005: TOEIC Part 7 double and triple passages. Each answer quotes one or two texts by number (0-based `passage`). */
 export type Passage = { textType: TextType; heading?: string[]; paragraphs: string[] };
 export type EvidenceRef = { passage: number; text: string };
-export type MultiQuestion = { id: string; prompt: string; options: [string, string, string, string]; correctIndex: number; evidence: EvidenceRef[] };
+export type MultiQuestion = { id: string; prompt: string; options: [string, string, string, string]; correctIndex: number; evidence: EvidenceRef[]; optionNotes?: OptionNotes };
 export type MultiSet = { id: string; kind: "multi"; level: Phase2Level; title: string; passages: Passage[]; questions: MultiQuestion[] };
 
 /** READING-005: IELTS Reading sets. Paragraphs are lettered A, B, C… for the matching tasks. */

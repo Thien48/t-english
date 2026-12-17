@@ -16154,11 +16154,11 @@
       "name": "Riki N5 course section (vocabulary, grammar, reading for lessons 1-25)",
       "description": "User-requested 2026-12-17 (\"thêm khóa Riki N5 vào giao diện tiếng Nhật\"). Mode: STANDARD. The user collected the Riki Nihongo N5 course they bought (fpt-software.riki.edu.vn course 18) through Chrome; the data is three static files (riki-n5-vocabulary.json 871 flashcard words, riki-n5-grammar.json 102 points, riki-n5-reading.json 23 passages). Chosen: separate data files, keep text-only items (picture-based questions and workbook blanks dropped; readings 3 and 4 omitted). A new Japanese section japanese-riki shows one lesson at a time with Vocabulary / Grammar / Reading parts. Example translations and reading answers were written by AI and await user review. Extended 2026-12-17 (\"thêm phần bài tập và đáp án\"): riki-n5-exercises.json holds 41 Riki exercise sets (641 single-answer items, lessons 1-9, 12, 14-17) taken from the answer review of attempts the owner had completed (42 of the course's 100 sets; the other 58 have no answer key until done on Riki); picture parts and listening items without a transcript dropped; listening plays the transcript with speech synthesis and shows it after answering; explanations keep the translation and why the key is right. Extended 2026-12-17 (\"chuyển 9 đề về máy rồi thêm phần Kiểm tra\", user approved the localhost transfer): riki-n5-tests.json holds the 9 Riki ability tests the owner completed (Kanji 1-3/4-6/7-9/14-17, review 1-3/4-7/8-12/17-19, mid-course), 209 items; listening (no transcript) and picture-based items or passages dropped; Riki gives no explanations; kanji-test options carry no furigana. 2026-12-17 (\"chưa đúng thì cần có giải thích\"): 260 AI-written explanations (main idea only, marked explanationBy \"ai\" and labelled in the UI) for every test item and the exercise items Riki left without one; listening items without their own transcript and letter-only picture/map items dropped.",
       "priority": "P2",
-      "status": "in_progress",
+      "status": "blocked",
       "dependencies": [
         "JPN-016"
       ],
-      "blocked_reason": null,
+      "blocked_reason": "V1 passed and committed (538a6d3, 7f0b3e1); waiting on the user review (V2). Parked 2026-12-17 for CONTENT-018.",
       "existing_implementation": [
         {
           "path": "FE/src/features/japanese/data/riki-n5-vocabulary.json",
@@ -16261,6 +16261,135 @@
           "scope": "AI explanations on top of 538a6d3: FE/src/features/japanese/data/riki-n5-exercises.json, FE/src/features/japanese/data/riki-n5-tests.json, FE/src/features/japanese/japanese-riki.tsx, FE/src/features/japanese/riki-n5.ts, FE/src/i18n/japanese-riki.ts, FE/tests/unit/japanese-riki.test.tsx; sorted path/NUL/bytes/NUL SHA-256",
           "command": "FE (macOS): npm test; npm run lint; npm run typecheck; npx --no-install playwright test tests/e2e/japanese-riki.spec.ts tests/e2e/course-selection.spec.ts tests/e2e/perf-001-route-js.spec.ts",
           "summary": "Unit 1079/1079 passed (tests now require an explanation on every test item and non-listening exercise item), lint and typecheck clean, e2e 37 passed and 2 skipped (perf desktop only), axe clean."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "CONTENT-018",
+      "name": "Per-option answer feedback for every multiple-choice item",
+      "description": "User-requested 2026-12-17 (\"chọn đáp án đó và sai thì giải thích luôn tại sao sai và tại sao đáp án kia là đúng ... triển khai ngang ... tạo SKILL ... thêm vào quy trình cho AGENT\"), scope chosen: the whole app. Mode: STANDARD (content + shared UI, no server/schema change). A wrong pick shows a note on why that option is wrong, then why the key is right; typed-answer drills keep a main-idea explanation. Repo skill option-feedback added and referenced from AGENTS.md/CLAUDE.md. Content: Riki (Riki's own wrong-option notes restored where present, AI for the rest), Minna reading/listening/grammar, generated Japanese quizzes (notes computed from data), English reading/listening/TOEIC/grammar/tests (EN/VI/ES). AI-written text is marked and labelled.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [],
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/japanese/comprehension-ui.tsx",
+          "observation": "Shows the key and one explanation after any answer; nothing about the chosen wrong option."
+        },
+        {
+          "path": "FE/src/features/listening/toeic-listening.ts",
+          "observation": "Some explanations mention distractors inside the key explanation text."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "CONTENT-018-AC1",
+          "description": "Every multiple-choice renderer (Japanese ComprehensionQuestions, grammar quiz, practice; English reading, exam reading, listening, TOEIC listening, grammar practice, tests) shows, after a wrong pick, why the chosen option is wrong and then why the key is right, through one shared helper; a correct pick shows the key explanation; items without a note fall back to the explanation only; AI-written text is labelled; feedback is text with aria-live, lang kept, light/dark, S/M/L, EN/VI/ES/JA."
+        },
+        {
+          "id": "CONTENT-018-AC2",
+          "description": "Every stored multiple-choice item has optionNotes aligned with its options (null at the key, a non-empty note per wrong option, in every locale the item supports) and every generated quiz yields a note per distractor; unit tests enumerate all banks and generators."
+        },
+        {
+          "id": "CONTENT-018-AC3",
+          "description": "The option-feedback skill exists in .agents/skills and .claude/skills, and AGENTS.md/CLAUDE.md route multiple-choice content and renderer work through it."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "CONTENT-018-V1",
+          "description": "Unit tests (helper, data enumeration, generators), full unit suite, lint, typecheck, and the e2e specs of every changed screen with axe in light/dark.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "CONTENT-018-AC1",
+            "CONTENT-018-AC2",
+            "CONTENT-018-AC3"
+          ]
+        },
+        {
+          "id": "CONTENT-018-V2",
+          "description": "User review of the wrong-option notes (AI-written ones in particular) on a sample of screens.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "CONTENT-018-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "notes": [],
+      "blocked_reason": "Implementation and automated checks done (2026-12-17); waiting on V2 user review. Open: EN/ES notes for the English banks, and an authorized content import before reading/listening screens show them."
+    },
+    {
+      "id": "JPN-019",
+      "name": "Sentence translations for Minna and Riki reading",
+      "description": "User-requested 2026-12-17, confirmed both Minna N5/N4 and Riki N5. STANDARD. Add an optional sentence mode with independently revealed Vietnamese translations, preserving full-passage translation, furigana, speech and questions. Store explicit aligned pairs for all 73 existing passages. No API, database or runtime translation service. Existing CONTENT-018 changes remain uncommitted at the user-selected task switch.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [
+        "JPN-016"
+      ],
+      "blocked_reason": "V1 passed; awaiting user review of sentence mode and adapted translations (V2). Uncommitted.",
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/japanese/japanese-reading.tsx",
+          "observation": "Minna reading has whole-passage Vietnamese translations."
+        },
+        {
+          "path": "FE/src/features/japanese/japanese-riki.tsx",
+          "observation": "Riki reading has whole-passage Vietnamese translations. Its implementation is committed; JPN-018 content review remains pending independently."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "JPN-019-AC1",
+          "description": "Both reading screens offer an off-by-default sentence mode, independent show/hide controls, preserved furigana and full translation, and reset on lesson change; controls localized in VI/EN/ES/JA."
+        },
+        {
+          "id": "JPN-019-AC2",
+          "description": "Explicit sentence pairs cover all 50 Minna and 23 Riki passages, preserve Japanese source text, and handle dialogue, numbers and merged translations without runtime punctuation matching."
+        },
+        {
+          "id": "JPN-019-AC3",
+          "description": "Keyboard, light/dark, M/L text, desktop/tablet/mobile work without horizontal overflow and with 44px targets."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "JPN-019-V1",
+          "description": "Focused data/component tests, scoped lint, typecheck, affected Minna/Riki and sentence-mode browser specs with axe and screenshot inspection.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "JPN-019-AC1",
+            "JPN-019-AC2",
+            "JPN-019-AC3"
+          ]
+        },
+        {
+          "id": "JPN-019-V2",
+          "description": "User review of sentence mode and adapted translations, especially Riki lessons 2, 11 and 19.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "JPN-019-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "JPN-019-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-17T06:39:01.611525+00:00",
+          "revision": "882f8e20d7e9ebb5afb399cb79bf3439759ddd11",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "diff_fingerprint": "a606c745d4e838f44d0873276b938d5671b074a87899ddddb1a6f9c12766b5ca",
+          "scope": "FE/src/features/japanese/reading-passage-text.tsx, FE/src/features/japanese/japanese-reading.tsx, FE/src/features/japanese/japanese-riki.tsx, FE/src/features/japanese/japanese-reading.module.css, FE/src/features/japanese/minna-reading.ts, FE/src/features/japanese/data/minna-reading-sentences.json, FE/src/features/japanese/data/riki-reading-sentences.json, FE/src/i18n/japanese-sentence-translation.ts, FE/tests/unit/japanese-sentence-translation.test.tsx, FE/tests/e2e/japanese-sentence-translation.spec.ts; sorted path/NUL/bytes/NUL SHA-256",
+          "command": "npx vitest run tests/unit/japanese-sentence-translation.test.tsx tests/unit/japanese-reading.test.tsx tests/unit/japanese-riki.test.tsx; scoped npx eslint; npm run typecheck; npx playwright test tests/e2e/japanese-sentence-translation.spec.ts tests/e2e/japanese-reading.spec.ts tests/e2e/japanese-riki.spec.ts",
+          "summary": "20 unit/component and 36 browser tests pass; scoped lint/typecheck pass. Six screenshots inspected. Full unit/full --frontend not run. Review and known historical harness failures in docs/reviews/jpn-019-sentence-translation.md."
         }
       ],
       "notes": []

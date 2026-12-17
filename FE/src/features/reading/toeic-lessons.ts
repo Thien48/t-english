@@ -1,8 +1,10 @@
+import { notesFor } from "../../lib/option-notes";
+import readingNotes from "../option-notes/reading.json" with { type: "json" };
 import type { ReadingLesson } from "./catalog";
 
 // Original practice texts written in the style of TOEIC Reading Part 7 (single passages).
 // They are not official test material and are not affiliated with or endorsed by ETS.
-export const toeicReadingLessons: readonly ReadingLesson[] = [
+const authoredLessons: readonly ReadingLesson[] = [
   {
     id: "toeic-office-move", level: "B1", format: "toeic", textType: "email", title: "Moving to the fourth floor",
     heading: ["To: All staff, Marketing Department", "From: Laura Chen, Office Manager", "Date: 14 March", "Subject: Moving to the fourth floor"],
@@ -110,3 +112,7 @@ export const toeicReadingLessons: readonly ReadingLesson[] = [
     ],
   },
 ];
+
+export const toeicReadingLessons: readonly ReadingLesson[] = authoredLessons.map(lesson => ({
+  ...lesson, questions: lesson.questions.map(question => ({ ...question, optionNotes: notesFor(readingNotes, `${lesson.id}/${question.id}`, question.options, question.correctIndex) })),
+}));

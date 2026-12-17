@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Check, RotateCcw, Volume2, X } from 'lucide-react';
+import { OptionFeedbackText } from '@/components/option-feedback';
 import type { JapaneseKanaCopy } from '@/i18n/japanese-kana';
+import { useLocale } from '@/i18n/locale-provider';
 import { buildRound, isTypedCorrect, quizGroups, type QuizGroup, type QuizMode, type QuizQuestion, type QuizScript } from './kana-quiz';
 import type { Speech } from './minna-ui';
 import minna from './japanese-minna.module.css';
@@ -17,6 +19,7 @@ export function KanaQuizPanel({ t, groups, speech, missed, setMissed }: {
   t: JapaneseKanaCopy; groups: JapaneseKanaCopy['groups']; speech: Speech; missed: string[]; setMissed: (missed: string[]) => void;
 }) {
   const q = t.quiz;
+  const { locale } = useLocale();
   const [script, setScript] = useState<QuizScript>('hiragana');
   const [group, setGroup] = useState<QuizGroup>('basic');
   const [mode, setMode] = useState<QuizMode>('choice');
@@ -98,6 +101,8 @@ export function KanaQuizPanel({ t, groups, speech, missed, setMissed }: {
       </form>}
     <div role="status" aria-live="polite" className={styles.feedbackSlot}>
       {done && <p className={styles.feedback} data-state={done.correct ? 'right' : 'wrong'}>{done.correct ? <Check size={20} aria-hidden="true" /> : <X size={20} aria-hidden="true" />}{done.correct ? q.correct : q.wrong(question.kana.romaji)}</p>}
+      {done && !done.correct && mode === 'choice' && <div className={styles.feedbackNotes}><OptionFeedbackText chosen={question.options.indexOf(done.given)} lang={locale} render={text => text} className={styles.help}
+        item={{ answer: question.answer, explanation: q.reads(question.shown, question.kana.romaji), optionNotes: question.optionKana.map((owner, index) => owner && q.optionNote(question.options[index], owner.kana, owner.lookAlike, question.shown)) }} /></div>}
     </div>
     {done && <div className={styles.actions}>
       <button type="button" className={minna.button} aria-pressed={speech.playingId === id} onClick={() => speech.speak(id, question.kana.hiragana)}><Volume2 size={18} aria-hidden="true" />{q.hear}</button>

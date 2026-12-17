@@ -1,7 +1,9 @@
+import { notesFor } from "../../lib/option-notes";
+import listeningNotes from "../option-notes/listening.json" with { type: "json" };
 import type { ListeningLesson } from "./catalog";
 
 // Additional original questions, each grounded by an exact script excerpt.
-export const extraListeningQuestions: Record<string, ListeningLesson["questions"]> = {
+const authoredQuestions: Record<string, ListeningLesson["questions"]> = {
   "saturday-picnic": [
     {
       "id": "speaker",
@@ -71,3 +73,6 @@ export const extraListeningQuestions: Record<string, ListeningLesson["questions"
     }
   ]
 };
+
+export const extraListeningQuestions: Record<string, ListeningLesson["questions"]> = Object.fromEntries(Object.entries(authoredQuestions).map(([lesson, questions]) =>
+  [lesson, questions.map(question => ({ ...question, optionNotes: notesFor(listeningNotes, `${lesson}/${question.id}`, question.options, question.correctIndex) }))]));

@@ -1,6 +1,8 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { OptionFeedbackText } from "@/components/option-feedback";
+import { optionFeedbackCopy } from "@/i18n/option-feedback";
 import { ArrowLeft, ArrowRight, Check, Play, RotateCcw, Square, Volume2, X } from "lucide-react";
 import { AppSelect } from "@/components/app-select";
 import { LessonActionBar } from "@/components/lesson-action-bar";
@@ -109,6 +111,7 @@ export function IeltsListeningSession({ set, onExit }: Props) {
         const area = set.plan?.areas.find(candidate => candidate.key === item.answer);
         return <article className={styles.review} key={item.id}><h3 lang="en">{index + 1}. {item.prompt}</h3><Status ok={ok} />
           <p>{x.yourAnswer}: <span lang="en">{picks[item.id] ?? "–"}</span></p><p>{l.answer}: <span lang="en">{item.answer}{right?.text ? ` — ${right.text}` : area ? ` — ${area.name}` : ""}</span></p>
+          {!ok && picks[item.id] !== undefined && <OptionFeedbackText lang={locale} render={text => text} chosen={1} item={{ answer: 0, optionNotes: [null, optionFeedbackCopy[locale].shared.match] }} />}
           <p>{x.evidence}: <span lang="en">“{item.evidence}”</span></p></article>;
       })}
       {set.kind === "multi" && set.items.map((item, index) => {
@@ -116,6 +119,8 @@ export function IeltsListeningSession({ set, onExit }: Props) {
         return <article className={styles.review} key={item.id}><h3 lang="en">{index + 1}. {item.prompt}</h3><Status ok={got === item.answers.length} />
           <p>{p.yourPicks}: <span lang="en">{picked.toSorted().join(", ")}</span> · {got}/{item.answers.length} {p.marks}</p>
           <p>{p.correctLetters}: <span lang="en">{item.answers.map(key => `${key} — ${item.options.find(option => option.key === key)?.text}`).join("; ")}</span></p>
+          {picked.some(key => !item.answers.includes(key)) && <OptionFeedbackText lang={locale} render={text => text} chosen={1}
+            item={{ answer: 0, optionNotes: [null, optionFeedbackCopy[locale].shared.multi(picked.filter(key => !item.answers.includes(key)).toSorted().join(", "))] }} />}
           {item.evidence.map((quote, quoteIndex) => <p key={quoteIndex}>{x.evidence}: <span lang="en">“{quote}”</span></p>)}</article>;
       })}
       {set.kind === "completion" && set.fields.map((field, index) => {

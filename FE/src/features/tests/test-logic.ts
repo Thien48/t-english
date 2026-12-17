@@ -1,3 +1,4 @@
+import { notesFor, type LocalizedNote, type NoteTable } from "../../lib/option-notes";
 import type { LearningContentLocale } from "@/i18n/messages";
 import { matchesExamAnswer, withinWordLimit, type WordLimit } from "@/features/listening/exam-listening-logic";
 import { sameAnswer } from "@/features/grammar/check";
@@ -46,12 +47,22 @@ export type TestQuestion = {
   optionText?: Localized[];
   accepted?: string[]; limit?: WordLimit;
   explanation?: Localized;
+  /** Why each wrong option is wrong, aligned with `options`, `null` at the key ($option-feedback). */
+  optionNotes?: (LocalizedNote | null)[];
   /** Text that supports the answer, shown in the review. */
   evidence?: string;
   review: Review;
 };
 
 /** The text and language of a choice option for a learner whose content language is `content`. */
+/** CONTENT-018: notes for the wrong options of a full test, stored by question id and option text. */
+export function withTestNotes(questions: TestQuestion[], table: NoteTable): TestQuestion[] {
+  return questions.map(question => {
+    const optionNotes = question.kind === "choice" ? notesFor(table, question.id, question.options!, question.answer!) : undefined;
+    return optionNotes ? { ...question, optionNotes } : question;
+  });
+}
+
 export function optionLabel(question: TestQuestion, at: number, content: LearningContentLocale): { text: string; lang: string } {
   const local = question.optionText?.[at];
   return local ? { text: local[content], lang: content } : { text: question.options![at], lang: "en" };

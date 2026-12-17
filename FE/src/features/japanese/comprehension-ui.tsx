@@ -3,6 +3,7 @@
 import { Fragment, type ReactNode } from 'react';
 import { Check, X } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
+import { OptionFeedbackText } from '@/components/option-feedback';
 import { KanjiFurigana } from './kanji-furigana';
 import type { ReadingLevel, ReadingQuestion } from './minna-reading';
 import styles from './japanese-minna.module.css';
@@ -68,7 +69,7 @@ export function ComprehensionQuestions({ id, lesson, questions, answers, onChoos
         </div>
         <div aria-live="polite">{isAnswered && <div className={styles.feedback}>
           <p className={`${styles.feedbackTitle} ${correct ? styles.feedbackCorrect : styles.feedbackWrong}`}>{correct ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{correct ? copy.correct : copy.incorrect}</p>
-          {question.explanation && <p lang="vi">{question.explanation}</p>}
+          <OptionFeedbackText item={question} chosen={chosen} render={text => text} lang="vi" />
         </div>}</div>
       </AppCard></Fragment>;
     })}

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useId, useReducer, useRef, useState } from "react";
+import { OptionFeedbackText } from "@/components/option-feedback";
+import { optionFeedbackCopy } from "@/i18n/option-feedback";
 import { X, Volume2 } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
 import type { Locale } from "@/i18n/messages";
@@ -76,7 +78,16 @@ function QuizSession({ questions, locale, mode, onRestart, onSetup }: { question
       </label>)}</fieldset> : <><label htmlFor={`${id}-answer`}>{t.answer}</label><textarea id={`${id}-answer`} value={answer} maxLength={2000} disabled={state.checked} autoComplete="off" spellCheck={false} aria-describedby={`${id}-matching`} onChange={event => setAnswer(event.target.value)} /><p className={styles.hint} id={`${id}-matching`}>{t.matching}</p></>}
       {!state.checked && <LessonActionBar contained label={lessonStepsCopy[locale].actions}><button className={styles.primary} data-action="primary" disabled={!answer.trim()}>{t.check}</button></LessonActionBar>}
     </form>
-    {state.checked && <><div ref={feedback} tabIndex={-1} className={styles.feedback} role="status"><strong>{graded?.correct ? t.correct : t.incorrect}</strong><p>{t.expected}: {question.meaning}</p></div>
+    {state.checked && <><div ref={feedback} tabIndex={-1} className={styles.feedback} role="status"><strong>{graded?.correct ? t.correct : t.incorrect}</strong><p>{t.expected}: {question.meaning}</p>
+      {mode === "choice" && graded && !graded.correct && <MeaningOptionNote question={question} chosen={graded.answer} />}</div>
       <LessonActionBar contained label={lessonStepsCopy[locale].actions}><button type="button" className={styles.primary} data-action="primary" onClick={() => { speech.stop(); setAnswer(""); dispatch({ type: "next" }); }}>{state.index + 1 === questions.length ? t.finish : t.next}</button></LessonActionBar></>}
   </section>;
+}
+
+/** $option-feedback: a wrong meaning says which saved word it belongs to (computed, not stored). */
+export function MeaningOptionNote({ question, chosen }: { question: QuizQuestion; chosen: string }) {
+  const { locale } = useLocale();
+  const v = optionFeedbackCopy[locale].vocab;
+  const notes = question.options.map((option, at) => { const term = question.optionTerms?.[at]; return term ? v.meaningOf(option, term) : null; });
+  return <OptionFeedbackText lang={locale} render={text => text} item={{ answer: question.options.indexOf(question.meaning), optionNotes: notes, explanation: v.wordMeans(question.term, question.meaning) }} chosen={question.options.indexOf(chosen)} />;
 }

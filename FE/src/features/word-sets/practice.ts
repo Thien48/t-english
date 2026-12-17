@@ -16,6 +16,8 @@ export type Question = {
   gap?: { before: string; after: string };
   /** `check`: the meaning the learner has to judge. */
   claim?: string;
+  /** $option-feedback: the word each wrong option belongs to (aligned with `options`, `null` at the key), and for `check` the word a wrong claim belongs to. */
+  optionWords?: (SetWord | null)[]; claimWord?: SetWord;
 };
 export const HARD_SECONDS = 45;
 

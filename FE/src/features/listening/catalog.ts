@@ -1,3 +1,5 @@
+import listeningNotes from "../option-notes/listening.json" with { type: "json" };
+import { notesFor, type LocalizedNote } from "../../lib/option-notes";
 import { additionalListeningLessons } from "./additional-lessons";
 import { listeningVocabulary, type ListeningWord } from "./vocabulary";
 import type { LearningContentLocale } from "@/i18n/messages";
@@ -6,12 +8,12 @@ export type AudioCue = { text: string; start: number; end: number };
 export interface ListeningLesson {
  id: string; level: "A2" | "B1"; title: string; script: string; vocabulary: ListeningWord[]; support: Record<LearningContentLocale,string>;
  audio: { src: string; duration: number; reader: string; source: string; rights: string; cues: AudioCue[]; transcript: AudioCue[] };
- questions: { id: string; prompt: string; options: [string,string,string]; correctIndex: number; evidence: string; explanation: Record<LearningContentLocale,string> }[];
+ questions: { id: string; prompt: string; options: [string,string,string]; correctIndex: number; evidence: string; explanation: Record<LearningContentLocale,string>; optionNotes?: (LocalizedNote | null)[] }[];
  gapExercises?: readonly GapFillExercise[];
  dictationSentences?: readonly string[];
 }
 // Human LibriVox recordings; preparation and provenance: docs/listening-audio.md.
-export const listeningLessons: ListeningLesson[] = [
+const authoredLessons: ListeningLesson[] = [
   {
     "id": "fox-grapes",
     vocabulary: listeningVocabulary["fox-grapes"],
@@ -354,4 +356,7 @@ export const listeningLessons: ListeningLesson[] = [
   },
   ...additionalListeningLessons,
 ];
+export const listeningLessons: ListeningLesson[] = authoredLessons.map(lesson => ({
+  ...lesson, questions: lesson.questions.map(question => ({ ...question, optionNotes: notesFor(listeningNotes, `${lesson.id}/${question.id}`, question.options, question.correctIndex) })),
+}));
 export { audioCue } from "./audio-logic";

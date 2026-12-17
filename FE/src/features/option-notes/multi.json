@@ -1,0 +1,252 @@
+{
+ "exam-b1-part7-cafe-job/training": {
+  "It is a full-time job.": "Quảng cáo nói công việc bán thời gian, không phải toàn thời gian.",
+  "Experience is required.": "Bài không đòi kinh nghiệm.",
+  "It is during the week.": "Công việc vào cuối tuần, không phải ngày thường."
+ },
+ "exam-b1-part7-cafe-job/benefit": {
+  "A bus pass": "Không nhắc đến vé xe buýt.",
+  "Extra holidays": "Không nhắc đến ngày nghỉ thêm.",
+  "A uniform": "Không nhắc đến đồng phục như một quyền lợi."
+ },
+ "exam-b1-part7-cafe-job/bakery": {
+  "To explain why he is leaving his job": "Ông không giải thích lý do nghỉ việc.",
+  "To recommend a product": "Ông không giới thiệu sản phẩm.",
+  "To give his address": "Tiệm bánh được nêu làm kinh nghiệm, không phải địa chỉ."
+ },
+ "exam-b1-part7-cafe-job/requirement": {
+  "The application deadline": "Đơn nộp còn trong hạn.",
+  "The Saturday hours": "Ông làm được thứ Bảy.",
+  "Previous experience": "Ông đã có kinh nghiệm phục vụ khách ở tiệm bánh."
+ },
+ "exam-b1-part7-cafe-job/deadline": {
+  "It was sent by post.": "Đơn gửi bằng e-mail, không qua bưu điện.",
+  "It does not include a CV.": "Thư có kèm CV.",
+  "It is for a full-time job.": "Đây là việc bán thời gian."
+ },
+ "exam-b1-part7-ferry-trip/crossing": {
+  "30 minutes": "Theo giờ đi và đến, chuyến phà dài 45 phút, không phải 30.",
+  "One hour": "45 phút, chưa đến một tiếng.",
+  "Two hours": "Không có chuyến nào dài hai giờ."
+ },
+ "exam-b1-part7-ferry-trip/purpose": {
+  "To cancel a booking": "Ông không huỷ đặt chỗ.",
+  "To complain about a ferry": "Ông không phàn nàn về phà.",
+  "To ask about ticket prices": "Ông đã đặt vé và báo thông tin, không hỏi giá."
+ },
+ "exam-b1-part7-ferry-trip/arrive": {
+  "At 10:15": "10:15 là giờ hẹn ở City Pier, chưa phải giờ đến đảo.",
+  "At 10:30": "10:30 là giờ phà rời City Pier, chưa phải giờ đến.",
+  "At 11:30": "11:30 là giờ một chuyến về từ Pearl Island, không phải giờ đoàn đến."
+ },
+ "exam-b1-part7-ferry-trip/return": {
+  "At 18:00": "18:00 là chuyến đi cuối từ City Pier, không phải chuyến về.",
+  "At 16:30": "16:30 là chuyến về áp chót; Mark đặt chuyến cuối cùng.",
+  "At 14:00": "14:00 là một chuyến về sớm, không phải chuyến cuối trong ngày."
+ },
+ "exam-b1-part7-ferry-trip/bicycle": {
+  "$15": "Bảng giờ phà ghi phụ phí xe đạp là $3, không phải $15.",
+  "$5": "Bảng giờ phà ghi phụ phí xe đạp là $3, không phải $5.",
+  "Nothing": "Mark nói đã trả phụ phí cho xe của Jin, nên không phải miễn phí."
+ },
+ "exam-b1-part7-library-workshop/size": {
+  "They are only for library staff.": "Hội thảo dành cho người dân, không chỉ nhân viên.",
+  "They cost $12.": "Hội thảo miễn phí; 12 là số người tối đa mỗi lớp.",
+  "They take place online.": "Hội thảo diễn ra ở thư viện, không trực tuyến."
+ },
+ "exam-b1-part7-library-workshop/reason": {
+  "To talk with her family": "Bà không nói học để trò chuyện với gia đình.",
+  "To find a new job": "Bà không tìm việc mới.",
+  "To send e-mails safely": "E-mail an toàn là lớp khác, không phải mục đích của bà."
+ },
+ "exam-b1-part7-library-workshop/time": {
+  "10 a.m.": "10 giờ sáng là giờ của buổi khác.",
+  "11 a.m.": "11 giờ không phải giờ lớp bà được xếp.",
+  "2 p.m.": "2 giờ chiều không phải giờ lớp bảng tính buổi tối."
+ },
+ "exam-b1-part7-library-workshop/problem": {
+  "No laptops are available.": "Thư viện có thể cho mượn laptop.",
+  "The workshop was cancelled.": "Lớp không bị huỷ.",
+  "Her form was incomplete.": "Đơn của bà không bị thiếu; chỉ là ngày chọn đã đầy."
+ },
+ "exam-b1-part7-library-workshop/provide": {
+  "A free book": "Không nhắc đến sách miễn phí.",
+  "A spreadsheet guide": "Không nhắc đến tài liệu bảng tính.",
+  "A parking space": "Không nhắc đến chỗ đỗ xe."
+ },
+ "exam-b1-part7-water-bottle/like": {
+  "It is cheap.": "Ông không khen giá rẻ.",
+  "It has a handle.": "Ông không nhắc đến tay cầm.",
+  "It is easy to clean.": "Ông không nói dễ rửa."
+ },
+ "exam-b1-part7-water-bottle/problem": {
+  "The bottle broke.": "Bình không bị vỡ.",
+  "Drinks did not stay cold.": "Không nói đồ uống hết lạnh.",
+  "The colour faded.": "Không nói bị phai màu."
+ },
+ "exam-b1-part7-water-bottle/contact": {
+  "The bottle was a gift.": "Bình không được nhắc là quà tặng.",
+  "He wanted a different colour.": "Ông liên hệ vì nắp rò, không vì muốn đổi màu.",
+  "He could not find the shop.": "Ông đã đến cửa hàng và được bảo liên hệ công ty."
+ },
+ "exam-b1-part7-water-bottle/free": {
+  "Mr. Haddad paid extra.": "Ông không trả thêm tiền.",
+  "The shop asked the company to.": "Cửa hàng chỉ bảo ông liên hệ, không yêu cầu thay miễn phí.",
+  "Mr. Haddad wrote a positive review.": "Không có đánh giá tích cực nào làm điều kiện."
+ },
+ "exam-b1-part7-water-bottle/next": {
+  "Return the bottle": "Không cần gửi trả bình.",
+  "Visit the shop": "Cửa hàng không xử lý; công ty gửi nắp.",
+  "Pay for postage": "Gửi miễn phí, không phải trả bưu phí."
+ },
+ "exam-b1-part7-staff-picnic/who": {
+  "Only managers": "Không chỉ quản lý.",
+  "Only the events team": "Không chỉ đội tổ chức sự kiện.",
+  "Customers": "Khách hàng không được mời."
+ },
+ "exam-b1-part7-staff-picnic/reply": {
+  "It was sent to all staff.": "E-mail trả lời gửi cho người tổ chức, không cho toàn bộ nhân viên.",
+  "It cancels his booking.": "Ông đăng ký tham gia, không huỷ.",
+  "It was sent after the picnic.": "Ông gửi trước buổi picnic."
+ },
+ "exam-b1-part7-staff-picnic/offer": {
+  "Bring food": "Ông không đề nghị mang đồ ăn.",
+  "Organize games": "Ông không nhận tổ chức trò chơi.",
+  "Drive guests": "Ông không đề nghị lái xe chở khách."
+ },
+ "exam-b1-part7-staff-picnic/place": {
+  "The park is closed.": "Không nói công viên đóng cửa.",
+  "More guests are coming.": "Không nói số khách tăng.",
+  "The canteen is cheaper.": "Không nói căng tin rẻ hơn."
+ },
+ "exam-b1-part7-staff-picnic/cancelled": {
+  "The live music": "Nhạc sống vẫn có thể diễn ra trong nhà.",
+  "The children's games": "Trò chơi cho trẻ vẫn được giữ.",
+  "Lunch": "Bữa trưa vẫn có."
+ },
+ "exam-b2-part7-expense-policy/purpose": {
+  "To announce a sales conference": "Hội nghị chỉ là việc của Ms. Mensah, không phải nội dung thông báo.",
+  "To reduce the number of business trips": "Bản ghi nhớ không nhằm giảm số chuyến đi.",
+  "To introduce new staff": "Không giới thiệu nhân viên mới."
+ },
+ "exam-b2-part7-expense-policy/hotel": {
+  "It is above the limit for that city.": "Chi phí của cô không vượt trần của thành phố đó.",
+  "It was paid by the conference.": "Hội nghị không trả tiền khách sạn.",
+  "It has no receipt.": "Không nói thiếu hoá đơn khách sạn."
+ },
+ "exam-b2-part7-expense-policy/taxi": {
+  "Taxis are not reimbursed.": "Taxi vẫn được hoàn.",
+  "She paid by card.": "Cách trả tiền không phải lý do.",
+  "The trip was in Tokyo.": "Quy định xét theo số tiền, không theo thành phố."
+ },
+ "exam-b2-part7-expense-policy/unsure": {
+  "How much the conference cost": "Cô không hỏi về giá hội nghị.",
+  "Where to stay in Tokyo": "Cô đã đi rồi, không hỏi nơi ở.",
+  "Who should receive her receipts": "Cô không hỏi nộp hoá đơn cho ai."
+ },
+ "exam-b2-part7-expense-policy/advice": {
+  "Travel again in September": "Đây là về khai chi phí chuyến đã đi.",
+  "Ask the hotel for a refund": "Không có vấn đề cần khách sạn hoàn tiền.",
+  "Submit a paper form": "Chính sách mới dùng hệ thống trực tuyến, không phải giấy."
+ },
+ "exam-b2-part7-coworking/included": {
+  "A locker": "Tủ đồ không đi kèm mọi gói.",
+  "A private office": "Phòng riêng là gói đắt hơn.",
+  "Unlimited meeting room use": "Phòng họp bị giới hạn giờ, tính thêm khi vượt."
+ },
+ "exam-b2-part7-coworking/why": {
+  "Her home is being repaired.": "Không nói nhà đang sửa.",
+  "She is starting a team.": "Cô không lập nhóm.",
+  "She wants faster internet.": "Internet không phải lý do cô nêu."
+ },
+ "exam-b2-part7-coworking/fixed": {
+  "It is the cheapest option.": "Bàn cố định không phải gói rẻ nhất.",
+  "It comes with a private office.": "Nó không kèm phòng riêng.",
+  "It includes unlimited meeting rooms.": "Nó không có phòng họp không giới hạn."
+ },
+ "exam-b2-part7-coworking/total": {
+  "$180 plus six meeting room hours": "$180 không phải giá gói được đề xuất.",
+  "$260 plus a one-week trial": "Dùng thử miễn phí nên không cộng vào.",
+  "$650 minus a discount": "Không có giảm giá từ $650."
+ },
+ "exam-b2-part7-coworking/offer": {
+  "A lower monthly price": "Ông không hạ giá tháng.",
+  "A free locker": "Ông không tặng tủ miễn phí.",
+  "A meeting with other designers": "Ông không hẹn gặp nhà thiết kế khác."
+ },
+ "exam-b2-part7-food-festival/move": {
+  "The square is being rebuilt.": "Không nói quảng trường đang xây lại.",
+  "Fewer visitors are expected.": "Không nói dự kiến ít khách hơn; chỗ mới để nhiều gian hơn.",
+  "The park is closer to the river.": "Khoảng cách đến sông không phải lý do nêu ra."
+ },
+ "exam-b2-part7-food-festival/priority": {
+  "It has never had a festival stall.": "Họ từng có gian hàng trước đây.",
+  "It is located in another city.": "Quán ở trong thành phố, không phải nơi khác.",
+  "It sells only drinks.": "Họ bán đồ ăn, không chỉ đồ uống."
+ },
+ "exam-b2-part7-food-festival/timing": {
+  "It was sent after the deadline.": "Đơn gửi trước hạn.",
+  "It was sent before applications opened.": "Đơn gửi sau khi đã mở nhận.",
+  "It was sent by post.": "Đơn gửi bằng e-mail."
+ },
+ "exam-b2-part7-food-festival/last": {
+  "Last month": "Lễ hội tổ chức theo mùa, họ không có gian tháng trước.",
+  "Every year without a break": "Họ đã vắng hai năm.",
+  "Never": "Họ từng tham gia trước đó."
+ },
+ "exam-b2-part7-food-festival/change": {
+  "Move its restaurant": "Không cần dời nhà hàng.",
+  "Hire more staff": "Không yêu cầu thuê thêm người.",
+  "Open on weekends": "Không yêu cầu mở cuối tuần."
+ },
+ "exam-b2-part7-print-invoice/total": {
+  "$660": "$660 không phải tổng trên hoá đơn gốc.",
+  "$400": "$400 chỉ là một phần của đơn.",
+  "$740": "$740 là cộng phí gửi nhanh $40 thêm lần nữa; tổng $700 đã gồm phí đó."
+ },
+ "exam-b2-part7-print-invoice/unhappy": {
+  "Some items were damaged.": "Cô không nói hàng hỏng.",
+  "It was sent to the wrong office.": "Hàng đến đúng văn phòng.",
+  "The colours were wrong.": "Cô không chê màu."
+ },
+ "exam-b2-part7-print-invoice/mistake": {
+  "It printed the wrong brochures.": "Brochure đúng.",
+  "It used the wrong paper size.": "Khổ giấy không phải vấn đề.",
+  "It sent the order to a travel fair.": "Hội chợ là sự kiện của khách, không phải nơi gửi nhầm."
+ },
+ "exam-b2-part7-print-invoice/cause": {
+  "A shortage of paper": "Không nói thiếu giấy.",
+  "A mistake in the address": "Không nói sai địa chỉ.",
+  "A busy printing schedule": "Không nói lịch in quá tải."
+ },
+ "exam-b2-part7-print-invoice/remaining": {
+  "They will be sent by express delivery for $40.": "Công ty không tính phí cho phần còn thiếu.",
+  "They will be collected by Ms. Sato.": "Cô không phải đến lấy.",
+  "They will be removed from the order.": "Số còn lại vẫn được giao, không bị bỏ."
+ },
+ "exam-b2-part7-mentoring/purpose": {
+  "To hire new managers": "Chương trình không để tuyển quản lý.",
+  "To train customers": "Không đào tạo khách hàng.",
+  "To reduce the number of departments": "Không nhằm giảm phòng ban."
+ },
+ "exam-b2-part7-mentoring/often": {
+  "Once a week": "Mỗi tháng một lần, không phải hàng tuần.",
+  "Twice a year": "Thường hơn hai lần một năm.",
+  "Every day": "Không gặp hằng ngày."
+ },
+ "exam-b2-part7-mentoring/eligible": {
+  "She is a manager.": "Cô không phải quản lý.",
+  "She works in the Risk department.": "Chương trình không chỉ cho phòng Risk.",
+  "She has written a long report.": "Báo cáo dài không phải điều kiện."
+ },
+ "exam-b2-part7-mentoring/attached": {
+  "A letter from her manager": "Không có thư của quản lý.",
+  "Her presentation slides": "Không đính kèm slide.",
+  "A list of mentors": "Không đính kèm danh sách người hướng dẫn."
+ },
+ "exam-b2-part7-mentoring/request": {
+  "A move to the Risk department": "Cô không xin chuyển sang phòng Risk.",
+  "An earlier results date": "Cô không xin công bố kết quả sớm.",
+  "A meeting every week": "Cô không xin gặp hằng tuần."
+ }
+}

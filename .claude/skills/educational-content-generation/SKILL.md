@@ -33,7 +33,7 @@ Authored and reviewed for meaning, not literal machine output; keep register; tr
 ## Quality checklist (run before handing off)
 
 - [ ] Level check (vocabulary, grammar, length) passes
-- [ ] Every question has one key + evidence + explanation in EN/VI/ES
+- [ ] Every question has one key + evidence + explanation in EN/VI/ES, and a note for each wrong option (`option-feedback`)
 - [ ] No factual errors, no ambiguity, no offensive content
 - [ ] IPA uses correct characters (`phonetics-ipa`)
 - [ ] Files remain valid UTF-8 JSON/TS (never rewrite with PowerShell 5.1 Get/Set-Content)

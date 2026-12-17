@@ -2,6 +2,18 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2026-12-17 — CONTENT-018: English wrong-option notes, Vietnamese first (V2 open)
+
+- User chose Vietnamese first. Every stored English multiple-choice bank now has an AI-labelled `vi` note per wrong option: reading lessons (incl. TOEIC/IELTS), exam reading (492), listening lessons and sets, grammar drills, full TOEIC (200) and full IELTS choice (75). Lesson document schemas accept the optional notes. `en`/`es` notes remain open (AC2 is not fully met).
+- PASS on fac1100 (dirty tree): lint, typecheck, unit 1099/1099; desktop e2e of reading/listening/grammar/tests/option-feedback specs 118 passed, 11 skipped, 1 failed (reading-toeic IELTS: dynamic import of a JSON-importing module); after switching that spec to a static import, reading-toeic + option-feedback 5/5. Harness verify still fails only on evidence files missing locally.
+- NOT done: content import (reading/listening screens read from the DB), commit, push. Phone/tablet projects and the full e2e suite not run.
+
+## 2026-12-17 — CONTENT-018 option feedback: Japanese done, English content open
+
+- A wrong pick shows why it is wrong, then why the key is right; new `option-feedback` skill. Shared renderer adopted across Japanese and English screens. Japanese banks (Riki, Minna grammar/reading/listening) and generated quizzes have notes; AI-written ones are labelled. Level check excepted (placement, no item feedback).
+- OPEN: English stored banks have no `optionNotes` yet (about 1,200 items, 3,200 wrong options, each EN/VI/ES).
+- PASS: lint, typecheck, unit 1095/1095, `git diff --check`. Desktop e2e 309 passed / 16 skipped / 1 failed, then 96 passed / 5 skipped after adding key explanations to generated quizzes (includes option-feedback spec, axe light/dark). The failure (japanese.spec "speak exact kana") also fails on a clean HEAD fac1100. Not committed. Harness verify fails only on evidence files missing or changed locally.
+
 ## 2026-12-16 — Japanese: "Nhóm II đặc biệt" reminder wherever group II is conjugated
 
 - User request: the note of the Thể ます table behind an expand button wherever it applies. One shared `special-group2-note.tsx` reads the note from `minna-grammar.json`; shown in the 11 grammar sections that teach a group rule (5 N5, 6 N4), and for い-row group II verbs in the conjugator, vocabulary forms, translator forms and conjugation-question feedback. Thể ます keeps it open. Follow-up: the "Cách chia" and both "Dễ nhầm" lines use the forms taught at each place (e.g. られます; 置きます → おけます); no button on ～ません/～ました questions, which every group forms alike.
@@ -605,3 +617,9 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 - 2026-12-17 JPN-018: added the Riki exercises part (riki-n5-exercises.json: 41 sets, 641 items with Riki answer keys from the owner's completed attempts; picture parts and transcript-less listening dropped; listening via speech synthesis of the transcript). Shared ComprehensionQuestions got optional before/extra slots and per-question lang. Unit 1068/1068, lint, typecheck, Riki e2e 12/12, navigation e2e 25 passed/2 skipped.
 - 2026-12-17 JPN-018: added the Riki tests part (riki-n5-tests.json: 9 completed ability tests, 209 items; listening and picture items dropped; no explanations from Riki). Unit 1070/1070, lint, typecheck, Riki e2e 12/12, navigation e2e 25 passed/2 skipped.
 - 2026-12-17 JPN-018: 260 AI-written explanations (main idea only, labelled in the UI) for all Riki test items and exercise items without one. Unit 1079/1079, lint, typecheck, e2e 37 passed/2 skipped.
+
+## 2026-12-17 — JPN-019 sentence translations
+
+- User confirmed Minna N5/N4 and Riki N5. Added one shared sentence reader with independent reveals, localized controls and explicit pairs for all 73 passages (673 units). Whole-passage translation remains available. CONTENT-018 paused with its uncommitted work preserved.
+- PASS 20 focused unit/component tests, scoped lint, typecheck and 36 affected browser tests with axe across desktop/tablet/mobile and light/dark. Six screenshots inspected. First build/typecheck failures corrected. Full unit/full frontend not run. Global harness still fails on missing/changed historical evidence.
+- V1 passed; V2 translation/UI review pending. No commit/push. Details in docs/reviews/jpn-019-sentence-translation.md.

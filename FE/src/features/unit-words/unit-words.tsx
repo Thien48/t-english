@@ -10,6 +10,7 @@ import { useLessonParam } from "@/components/use-lesson-param";
 import { useGuest } from "@/features/guest/guest-context";
 import { saveWordNote, WordApiError } from "@/features/vocabulary/word-notes-api";
 import { createQuiz, normalizeMeaning, type QuizQuestion } from "@/features/vocabulary/word-quiz";
+import { MeaningOptionNote } from "@/features/vocabulary/components/word-quiz";
 import { speak } from "@/features/word-sets/speak";
 import { lessonStepsCopy } from "@/i18n/lesson-steps";
 import { useLocale } from "@/i18n/locale-provider";
@@ -247,6 +248,7 @@ function Quiz({ words, onCards }: { words: UnitWord[]; onCards: () => void }) {
       {checked && <section className={styles.feedback} data-result={right ? "correct" : "incorrect"} aria-labelledby="unit-quiz-feedback">
         <h3 id="unit-quiz-feedback" ref={focus} tabIndex={-1}>{right ? <Check size={20} aria-hidden="true" /> : <X size={20} aria-hidden="true" />}{right ? t.correct : t.incorrect}</h3>
         {!right && <p>{t.answerWas}: <strong>{question.meaning}</strong></p>}
+        {!right && choice !== null && <MeaningOptionNote question={question} chosen={choice} />}
       </section>}
     </AppCard>
     <LessonActionBar label={s.actions} className={styles.actions}>

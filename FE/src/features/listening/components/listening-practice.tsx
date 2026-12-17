@@ -1,6 +1,7 @@
 "use client";
 
 import { FinishedBadge } from "@/components/finished-badge";
+import { OptionFeedbackText } from "@/components/option-feedback";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 
@@ -9,7 +10,7 @@ import { AppSelect } from "@/components/app-select";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Headphones, Play, RotateCcw, Square, Volume2, Check, X } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
-import { learningContentLocale } from "@/i18n/messages";
+import { learningContentLocale, type LearningContentLocale } from "@/i18n/messages";
 import { listeningCopy } from "@/i18n/listening";
 import type { ListeningLesson } from "../catalog";
 import { lessonFromRow, localizedText, useLessonContent } from "@/features/lesson-content";
@@ -248,7 +249,7 @@ function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLes
             <h2 id="listening-result-title" ref={result} tabIndex={-1}>{t.result}: {correct}/{lesson.questions.length}</h2>{creditHint}<p className={styles.hint}>{t.review}</p>
             {lesson.questions.map((question, index) => <article className={styles.review} key={question.id}>
               <h3 lang="en">{index + 1}. {question.prompt}</h3><strong>{answers[question.id] === question.correctIndex ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{answers[question.id] === question.correctIndex ? t.correct : t.incorrect}</strong>
-              <p>{t.yourAnswer}: <span lang="en">{question.options[answers[question.id]]}</span></p><p>{t.answer}: <span lang="en">{question.options[question.correctIndex]}</span></p><p>{localizedText(question.explanation, contentLocale)}</p>
+              <p>{t.yourAnswer}: <span lang="en">{question.options[answers[question.id]]}</span></p><p>{t.answer}: <span lang="en">{question.options[question.correctIndex]}</span></p><OptionFeedbackText<Partial<Record<LearningContentLocale, string>>> item={{ answer: question.correctIndex, explanation: question.explanation, optionNotes: question.optionNotes }} chosen={answers[question.id]} render={text => localizedText(text, contentLocale)} lang={contentLocale} />
             </article>)}
             <LessonActionBar label={s.actions}>{miniPlayer}<button className={styles.primary} data-action="primary" type="button" onClick={retry}><RotateCcw size={17} aria-hidden="true" />{t.retry}</button></LessonActionBar>
           </section>}

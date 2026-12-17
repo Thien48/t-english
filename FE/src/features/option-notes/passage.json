@@ -1,0 +1,368 @@
+{
+ "exam-part7-meeting-room/why": {
+  "Room 5 is bigger.": "Bài không so sánh kích thước phòng.",
+  "Jo likes Room 5.": "Không nói ai thích phòng nào.",
+  "Room 2 is closed all year.": "Phòng 2 chỉ đang sơn tuần này, không đóng cả năm."
+ },
+ "exam-part7-meeting-room/length": {
+  "One hour": "Từ 10:00 đến 11:30 là hơn một giờ.",
+  "Two hours": "Hai giờ thì phải đến 12:00.",
+  "Thirty minutes": "30 phút chỉ là phần lẻ; họp đến 11:30."
+ },
+ "exam-part7-meeting-room/bring": {
+  "A notebook": "Thông báo bảo mang laptop, không phải sổ.",
+  "The new schedule": "Lịch mới là thứ sẽ cùng xem, không phải thứ phải mang.",
+  "A drink": "Không nhắc đến đồ uống."
+ },
+ "exam-part7-park-rules/close": {
+  "At seven in the morning": "7 giờ sáng là giờ mở cửa.",
+  "At six in the evening": "Công viên đóng lúc tám giờ tối, không phải sáu.",
+  "At midnight": "Không nhắc đến nửa đêm."
+ },
+ "exam-part7-park-rules/dogs": {
+  "Stay at home": "Chó được vào công viên, không phải ở nhà.",
+  "Wear a coat": "Không nhắc đến áo cho chó.",
+  "Stay near the lake": "Hồ là chỗ có quán cà phê, không phải quy định cho chó."
+ },
+ "exam-part7-park-rules/cafe": {
+  "At the gate": "Không nhắc đến cổng.",
+  "Beside the tables": "Bàn picnic và quán là hai ý riêng; quán ở gần hồ.",
+  "In the car park": "Không nhắc đến bãi đỗ xe."
+ },
+ "exam-part7-english-class/weeks": {
+  "Six": "Khoá học dài 10 tuần, không phải 6.",
+  "Eight": "‘8:00’ là giờ tan lớp, không phải số tuần.",
+  "Twelve": "10 tuần, không phải 12."
+ },
+ "exam-part7-english-class/included": {
+  "Dinner": "Không nhắc đến bữa tối.",
+  "A dictionary app": "Không nhắc đến ứng dụng từ điển.",
+  "Bus tickets": "Không nhắc đến vé xe."
+ },
+ "exam-part7-english-class/discount": {
+  "All new students": "Không phải mọi học viên mới; phải đăng ký trước 1/5.",
+  "Library members": "Thư viện chỉ là nơi học, không có ưu đãi cho thẻ viên.",
+  "People who call on Monday": "Số điện thoại để đăng ký; không nói gọi thứ Hai được giảm."
+ },
+ "exam-part7-text-messages/where": {
+  "At Lena's flat": "Nhà Lena là nơi hẹn ăn tối sau đó.",
+  "At the shop": "Cửa hàng là chỗ Paul sẽ đến sau để mua bánh mì.",
+  "At work": "Paul nói đang ở nha sĩ, không ở chỗ làm."
+ },
+ "exam-part7-text-messages/time": {
+  "At five": "5 giờ là lúc Paul xong ở nha sĩ.",
+  "At six": "Không ai nói 6 giờ.",
+  "At eight": "Lena hẹn 7 giờ, không phải 8."
+ },
+ "exam-part7-text-messages/bring": {
+  "Only bread": "Ngoài bánh mì, Paul còn mang trái cây.",
+  "The dinner": "Bữa tối do Lena nấu ở nhà mình.",
+  "Fruit and tea": "Paul nói mang trái cây, không nhắc trà."
+ },
+ "exam-part7-new-library/children": {
+  "A cinema": "Không nhắc đến rạp phim.",
+  "A playground": "Không nhắc đến sân chơi.",
+  "Free toys": "Không nhắc đến đồ chơi miễn phí."
+ },
+ "exam-part7-new-library/sunday": {
+  "At noon": "Chủ nhật đóng lúc bốn giờ, không phải giữa trưa.",
+  "At six o'clock": "Bốn giờ, không phải sáu.",
+  "It is closed": "Thư viện mở cửa mọi ngày."
+ },
+ "exam-part7-new-library/card": {
+  "By paying online": "Thẻ miễn phí nếu mang giấy tờ, không cần trả tiền trên mạng.",
+  "By joining a class": "Không nhắc đến lớp học.",
+  "By reading five books": "Không nhắc đến việc đọc sách để được thẻ."
+ },
+ "exam-part7-hotel-booking/nights": {
+  "Four nights": "Từ 12 đến 15 là ba đêm, không phải bốn.",
+  "Two nights": "Hai đêm thì phải đến ngày 14.",
+  "One week": "Một tuần thì phải đến ngày 19."
+ },
+ "exam-part7-hotel-booking/early": {
+  "Have a free lunch": "Không nhắc đến bữa trưa miễn phí.",
+  "Use their room": "Nhận phòng sau 2 giờ, nên chưa dùng phòng được.",
+  "Take a free taxi": "Có thể gọi taxi nhưng không nói miễn phí."
+ },
+ "exam-part7-hotel-booking/breakfast": {
+  "From six to nine": "Bữa sáng từ 7 đến 10, không phải 6 đến 9.",
+  "After ten": "10 giờ là lúc kết thúc bữa sáng.",
+  "From eight to eleven": "Bắt đầu lúc 7, không phải 8."
+ },
+ "exam-part7-office-kitchen/new": {
+  "A fridge": "Tủ lạnh đã có; thứ mới là máy pha cà phê.",
+  "A cleaner": "Người dọn đổi lịch, không phải người mới.",
+  "A table": "Không nhắc đến bàn."
+ },
+ "exam-part7-office-kitchen/cups": {
+  "The cups are expensive.": "Không nói cốc đắt.",
+  "There are no cups.": "Có cốc; họ được nhắc rửa sau khi dùng.",
+  "The machine is broken.": "Máy là máy mới, không hỏng."
+ },
+ "exam-part7-office-kitchen/friday": {
+  "The fridge must be cleaned.": "Không yêu cầu lau tủ lạnh, chỉ mang đồ ăn về.",
+  "Cups must be bought.": "Không nhắc đến mua cốc.",
+  "The machine must be tested.": "Không nhắc đến thử máy."
+ },
+ "exam-part7-class-trip/return": {
+  "At 2:00 p.m.": "Xe về lúc 3 giờ chiều, không phải 2 giờ.",
+  "At 4:30 p.m.": "4:30 không được nhắc đến.",
+  "At 8:30 a.m.": "8:30 là giờ xe đi."
+ },
+ "exam-part7-class-trip/bring": {
+  "Water": "Bảo tàng đã cung cấp nước.",
+  "Money": "Tiền nộp trước ở trường, không phải thứ mang theo đi.",
+  "A camera": "Không nhắc đến máy ảnh."
+ },
+ "exam-part7-class-trip/pay": {
+  "To choose a bus": "Không có việc chọn xe.",
+  "To buy lunch": "Trẻ tự mang cơm trưa.",
+  "To get a refund": "Không nói về hoàn tiền."
+ },
+ "exam-part7-bike-sale/gift": {
+  "A free lock": "Quà là mũ bảo hiểm, không phải khoá.",
+  "A free map": "Không nhắc đến bản đồ.",
+  "A free repair": "Sửa xe là dịch vụ riêng, không nói miễn phí."
+ },
+ "exam-part7-bike-sale/repair": {
+  "One day": "Đa số sửa dưới một giờ, khách chờ tại chỗ.",
+  "Two hours": "Ít hơn một giờ, không phải hai giờ.",
+  "A week": "Không mất cả tuần."
+ },
+ "exam-part7-bike-sale/closed": {
+  "On Saturdays": "Thứ Bảy vẫn mở.",
+  "On Mondays": "Thứ Hai vẫn mở.",
+  "At lunchtime": "Không nói đóng giờ trưa."
+ },
+ "exam-part7-lost-wallet/where": {
+  "In a shop": "Tina mất trên xe buýt, không phải trong cửa hàng.",
+  "At school": "Trong ví có thẻ sinh viên nhưng không mất ở trường.",
+  "In a park": "Không nhắc đến công viên."
+ },
+ "exam-part7-lost-wallet/inside": {
+  "Only some money": "Ngoài tiền còn có thẻ sinh viên.",
+  "A phone": "Không nhắc đến điện thoại.",
+  "Keys and a map": "Không nhắc đến chìa khoá hay bản đồ."
+ },
+ "exam-part7-lost-wallet/reward": {
+  "A new wallet": "Không nói tặng ví mới.",
+  "A bus ticket": "Trạm xe là nơi gửi ví, không phải thưởng vé.",
+  "A free coffee": "Chỉ nói phần thưởng nhỏ, không nói cà phê."
+ },
+ "exam-notice-pool/opens": {
+  "False": "Thông báo ghi hồ mở từ 8 giờ sáng, đúng như câu này, nên không sai."
+ },
+ "exam-notice-pool/alone": {
+  "True": "Trẻ dưới 10 tuổi phải có người lớn đi cùng."
+ },
+ "exam-notice-pool/lockers": {
+  "True": "Thông báo ghi tủ tốn một đô, không miễn phí."
+ },
+ "exam-notice-pool/shower": {
+  "False": "Thông báo yêu cầu tắm trước khi bơi, nên câu này không sai."
+ },
+ "exam-notice-bus-change/market": {
+  "True": "Xe sẽ dừng ở ga mới ‘instead of the market’: không còn dừng ở chợ."
+ },
+ "exam-notice-bus-change/first": {
+  "False": "Giờ chuyến đầu đúng là 6:15, nên không thể chọn False."
+ },
+ "exam-notice-bus-change/tickets": {
+  "False": "Thông báo ghi mua vé từ tài xế, nên câu này đúng."
+ },
+ "exam-notice-bus-change/last": {
+  "True": "Chuyến cuối là 10:45 tối, không phải 10:15."
+ },
+ "exam-notice-school-friday/friday": {
+  "False": "Thứ Sáu nghỉ học vì họp giáo viên, nên trường đóng là đúng."
+ },
+ "exam-notice-school-friday/photo": {
+  "True": "Ngày chụp ảnh là thứ Ba; thứ Hai là ngày học lại."
+ },
+ "exam-notice-school-friday/monday": {
+  "False": "Thông báo ghi học lại thứ Hai giờ bình thường, nên câu đúng."
+ },
+ "exam-notice-school-friday/meeting": {
+  "True": "Đây là họp giáo viên, không phải họp phụ huynh."
+ },
+ "exam-notice-printer/works": {
+  "True": "Máy in tầng hai đang hỏng."
+ },
+ "exam-notice-printer/technician": {
+  "False": "Thông báo ghi kỹ thuật viên đến sáng thứ Ba, nên câu đúng."
+ },
+ "exam-notice-printer/room": {
+  "False": "Thông báo bảo dùng máy in trong phòng họp, nên ở đó có máy."
+ },
+ "exam-notice-printer/until": {
+  "True": "Dùng máy phòng họp đến thứ Tư, không phải thứ Hai."
+ },
+ "exam-notice-pizza/weekend": {
+  "False": "Cuối tuần mở đến nửa đêm, đúng như câu."
+ },
+ "exam-notice-pizza/weekday": {
+  "False": "Ngày thường đóng lúc mười giờ, đúng như câu."
+ },
+ "exam-notice-pizza/always": {
+  "True": "Chỉ giao miễn phí khi đơn trên hai mươi đô, không phải luôn luôn."
+ },
+ "exam-notice-pizza/small": {
+  "True": "Đơn dưới hai mươi đô không đủ điều kiện miễn phí."
+ },
+ "exam-notice-water-off/hours": {
+  "False": "Từ 9 đến 12 giờ là ba tiếng, nên câu đúng."
+ },
+ "exam-notice-water-off/stairs": {
+  "True": "Công nhân sửa đường ống, không sơn cầu thang."
+ },
+ "exam-notice-water-off/bottle": {
+  "False": "Thông báo bảo đổ đầy chai từ tối hôm trước, nên câu đúng."
+ },
+ "exam-notice-water-off/tonight": {
+  "True": "Nước cắt vào ngày mai, không phải tối nay."
+ },
+ "exam-notice-library-due/due": {
+  "False": "Hạn trả đúng là 14 tháng 6."
+ },
+ "exam-notice-library-due/renew": {
+  "True": "Chỉ gia hạn được một lần."
+ },
+ "exam-notice-library-due/fee": {
+  "False": "Phí trễ đúng là 50 xu mỗi ngày."
+ },
+ "exam-notice-library-due/dollar": {
+  "True": "Phí là 50 xu, không phải một đô."
+ },
+ "exam-notice-yoga/day": {
+  "False": "Tuần này lớp chuyển sang thứ Năm, đúng như câu."
+ },
+ "exam-notice-yoga/time": {
+  "False": "Lớp bắt đầu 7 giờ tối, đúng như câu."
+ },
+ "exam-notice-yoga/mats": {
+  "True": "Thông báo bảo tự mang thảm."
+ },
+ "exam-notice-yoga/studio": {
+  "True": "Lớp ở Studio 3, không phải Studio 2."
+ },
+ "exam-tfng-school-garden/behind": {
+  "False": "Bài nói rõ vườn ở sau nhà thể thao, nên không sai.",
+  "Not Given": "Bài có thông tin trực tiếp về vị trí."
+ },
+ "exam-tfng-school-garden/market": {
+  "True": "Bài không nói rau được bán ở chợ; bếp dùng cho bữa trưa nhưng không xác nhận bán.",
+  "False": "Bài không khẳng định là không bán, nên chưa đủ để chọn False."
+ },
+ "exam-tfng-school-garden/parent": {
+  "False": "Bài ghi mỗi thứ Tư có phụ huynh giúp tưới cây, nên không sai.",
+  "Not Given": "Bài có nói rõ điều này."
+ },
+ "exam-tfng-school-garden/greenhouse": {
+  "True": "Trường chỉ hy vọng năm sau làm nhà kính, tức là chưa có.",
+  "Not Given": "Bài có đủ thông tin để phủ nhận."
+ },
+ "exam-tfng-school-garden/enjoy": {
+  "True": "Bài không nói cảm xúc của trẻ.",
+  "False": "Bài cũng không nói trẻ không thích."
+ },
+ "exam-tfng-walking/relaxed": {
+  "False": "Nghiên cứu nói người đi bộ thư thái hơn, nên không sai.",
+  "Not Given": "Bài nêu trực tiếp điều này."
+ },
+ "exam-tfng-walking/days": {
+  "True": "Bài nói người đi bộ nghỉ ít ngày hơn.",
+  "Not Given": "Bài có nói về số ngày nghỉ."
+ },
+ "exam-tfng-walking/car": {
+  "False": "Bài nói đa số vẫn đi ô tô, nên không sai.",
+  "Not Given": "Bài nêu trực tiếp điều này."
+ },
+ "exam-tfng-walking/faster": {
+  "True": "Bài không so sánh thời gian đi bộ và lái xe.",
+  "False": "Bài cũng không nói đi bộ chậm hơn để bác bỏ."
+ },
+ "exam-tfng-walking/showers": {
+  "False": "Câu cuối nói đúng mong muốn đó.",
+  "Not Given": "Bài nêu trực tiếp điều này."
+ },
+ "exam-tfng-tea/china": {
+  "False": "Bài nói trà đến từ Trung Quốc.",
+  "Not Given": "Bài nêu trực tiếp điều này."
+ },
+ "exam-tfng-tea/cheap": {
+  "True": "Lúc đầu chỉ nhà giàu mua được vì rất đắt.",
+  "Not Given": "Bài có thông tin trực tiếp về giá."
+ },
+ "exam-tfng-tea/workers": {
+  "False": "Thế kỷ 19 trà đủ rẻ cho mọi người, nên không sai.",
+  "Not Given": "Bài nêu trực tiếp điều này."
+ },
+ "exam-tfng-tea/coffee": {
+  "True": "Bài không nhắc đến cà phê.",
+  "False": "Không có thông tin để phủ nhận."
+ },
+ "exam-tfng-tea/cups": {
+  "True": "Con số trong bài là một trăm triệu, không phải một triệu.",
+  "Not Given": "Bài có nêu số tách mỗi ngày."
+ },
+ "exam-tfng-summer-job/hotel": {
+  "False": "Ravi làm ở khách sạn bên biển.",
+  "Not Given": "Bài nêu trực tiếp điều này."
+ },
+ "exam-tfng-summer-job/start": {
+  "True": "Anh bắt đầu lúc bảy giờ, không phải chín.",
+  "Not Given": "Bài có nêu giờ bắt đầu."
+ },
+ "exam-tfng-summer-job/tips": {
+  "False": "Khách thường cho tiền boa, nên không sai.",
+  "Not Given": "Bài nêu trực tiếp điều này."
+ },
+ "exam-tfng-summer-job/near": {
+  "True": "Bài không nói Ravi sống ở đâu.",
+  "False": "Không có thông tin để phủ nhận."
+ },
+ "exam-tfng-summer-job/restaurant": {
+  "False": "Anh muốn làm nhà hàng thay vì khách sạn.",
+  "Not Given": "Bài nêu trực tiếp điều này."
+ },
+ "exam-tfng-recycling/paper": {
+  "False": "Thùng xanh dương dành cho giấy.",
+  "Not Given": "Bài nêu trực tiếp điều này."
+ },
+ "exam-tfng-recycling/tuesday": {
+  "True": "Xe rác đến thứ Hai và thứ Năm.",
+  "Not Given": "Bài có nêu ngày thu rác."
+ },
+ "exam-tfng-recycling/fine": {
+  "False": "Không tái chế thì phải nộp phạt nhỏ.",
+  "Not Given": "Bài nêu trực tiếp điều này."
+ },
+ "exam-tfng-recycling/tendollars": {
+  "True": "Bài chỉ nói phạt nhỏ, không nêu số tiền.",
+  "False": "Không có con số để bác bỏ."
+ },
+ "exam-tfng-recycling/onebin": {
+  "True": "Mỗi phố có ba thùng.",
+  "Not Given": "Bài có nêu số thùng."
+ },
+ "exam-tfng-swimming/tuesday": {
+  "False": "Sara đi bơi tối thứ Ba.",
+  "Not Given": "Bài nêu trực tiếp điều này."
+ },
+ "exam-tfng-swimming/afraid": {
+  "True": "Hồi nhỏ sợ nước, nay thích.",
+  "Not Given": "Bài có thông tin về hiện tại."
+ },
+ "exam-tfng-swimming/nina": {
+  "True": "Bài không nói Nina bơi giỏi hay chưa; hai người cùng học.",
+  "False": "Bài không khẳng định Nina bơi kém."
+ },
+ "exam-tfng-swimming/sea": {
+  "False": "Câu cuối nói đúng mong muốn đó.",
+  "Not Given": "Bài nêu trực tiếp điều này."
+ },
+ "exam-tfng-swimming/badly": {
+  "True": "Thầy nói họ đang tiến bộ tốt.",
+  "Not Given": "Bài có nêu nhận xét của thầy."
+ }
+}

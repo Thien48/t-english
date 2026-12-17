@@ -1,0 +1,1352 @@
+{
+ "exam-part5-01/q1-word-form-1": {
+  "carefully": "‘carefully’ là trạng từ, không đứng trước để tả danh từ ‘student’.",
+  "care": "‘care’ là danh từ hoặc động từ, không tả được ‘student’.",
+  "carelessly": "‘carelessly’ là trạng từ và nghĩa còn trái ngược."
+ },
+ "exam-part5-01/q2-tense-1": {
+  "go": "‘go’ thiếu -es với chủ ngữ ‘She’.",
+  "going": "‘going’ cần ‘is’ phía trước.",
+  "went": "‘went’ là quá khứ, không hợp ‘every day’."
+ },
+ "exam-part5-01/q3-preposition-1": {
+  "in": "‘in’ dùng cho tháng, năm, không cho thứ trong tuần.",
+  "at": "‘at’ dùng cho giờ.",
+  "by": "‘by’ nghĩa là trước hạn, không chỉ ngày diễn ra."
+ },
+ "exam-part5-01/q4-conjunction-1": {
+  "but": "‘but’ chỉ sự trái ngược; hai thứ đều được thích.",
+  "so": "‘so’ nêu kết quả.",
+  "because": "‘because’ nêu lý do."
+ },
+ "exam-part5-01/q5-pronoun-1": {
+  "Her": "‘Her’ là tân ngữ hoặc sở hữu, không làm chủ ngữ.",
+  "He": "‘He’ dùng cho nam; Anna là nữ.",
+  "They": "‘They’ số nhiều, không khớp ‘lives’."
+ },
+ "exam-part5-01/q6-word-form-2": {
+  "careful": "‘careful’ là tính từ, không tả động từ ‘drive’.",
+  "care": "‘care’ không dùng làm trạng từ.",
+  "cared": "‘cared’ là quá khứ của động từ."
+ },
+ "exam-part5-01/q7-tense-2": {
+  "watch": "‘watch’ là hiện tại, trái với ‘Yesterday’.",
+  "watches": "‘watches’ là hiện tại ngôi ba.",
+  "watching": "‘watching’ cần trợ động từ."
+ },
+ "exam-part5-01/q8-preposition-2": {
+  "on": "‘on’ dùng cho ngày.",
+  "in": "‘in’ dùng cho buổi, tháng, năm.",
+  "to": "‘to’ không chỉ giờ thức dậy."
+ },
+ "exam-part5-01/q9-conjunction-2": {
+  "but": "‘but’ chỉ tương phản; đi ngủ sớm là kết quả.",
+  "because": "‘because’ làm đảo nguyên nhân và kết quả.",
+  "although": "‘although’ nghĩa là dù mệt, không hợp lô-gic."
+ },
+ "exam-part5-01/q10-pronoun-2": {
+  "she": "‘she’ là chủ ngữ, không đứng trước danh từ.",
+  "hers": "‘hers’ đứng một mình, không đi với ‘bag’.",
+  "herself": "‘herself’ là đại từ phản thân."
+ },
+ "exam-part5-02/q1-word-form-3": {
+  "qualify": "‘qualify’ là động từ.",
+  "qualified": "‘qualified’ là tính từ (đủ tiêu chuẩn).",
+  "qualifying": "‘qualifying’ không phải danh từ chỉ chất lượng."
+ },
+ "exam-part5-02/q2-tense-3": {
+  "do": "‘do’ tả thói quen, không hợp ‘now’.",
+  "did": "‘did’ là quá khứ.",
+  "done": "‘done’ cần ‘have’ phía trước."
+ },
+ "exam-part5-02/q3-preposition-3": {
+  "on": "‘on’ dùng cho bề mặt hoặc đường phố.",
+  "at": "‘at’ dùng cho một điểm, không dùng cho thành phố sinh sống.",
+  "to": "‘to’ chỉ hướng đi."
+ },
+ "exam-part5-02/q4-conjunction-3": {
+  "so": "‘so’ nói vì nghèo nên vui, không nêu sự trái ngược.",
+  "because": "‘because’ nói nghèo vì vui, sai nghĩa.",
+  "or": "‘or’ đưa ra lựa chọn."
+ },
+ "exam-part5-02/q5-pronoun-3": {
+  "Us": "‘Us’ là tân ngữ, không làm chủ ngữ.",
+  "They": "‘They’ không gồm người nói.",
+  "Our": "‘Our’ là sở hữu, cần danh từ."
+ },
+ "exam-part5-02/q6-word-form-4": {
+  "beautiful": "‘beautiful’ là tính từ, không tả ‘sings’.",
+  "beauty": "‘beauty’ là danh từ.",
+  "beautify": "‘beautify’ là động từ (làm đẹp)."
+ },
+ "exam-part5-02/q7-tense-4": {
+  "arrived": "‘arrived’ là quá khứ, trái với ‘next month’.",
+  "has arrived": "‘has arrived’ vừa sai số vừa không nói tương lai.",
+  "arriving": "‘arriving’ thiếu ‘are’."
+ },
+ "exam-part5-02/q8-preposition-4": {
+  "to": "‘arrive’ không đi với ‘to’.",
+  "on": "‘arrive on’ không dùng cho địa điểm này.",
+  "for": "‘arrive for’ nói đến vì sự kiện, không chỉ nơi đến."
+ },
+ "exam-part5-02/q9-conjunction-4": {
+  "so": "‘so’ biến mưa thành kết quả của việc ở nhà.",
+  "but": "‘but’ chỉ trái ngược.",
+  "if": "‘if’ là điều kiện; việc này đã xảy ra."
+ },
+ "exam-part5-02/q10-pronoun-4": {
+  "I": "‘I’ là chủ ngữ, sau động từ cần tân ngữ.",
+  "my": "‘my’ cần danh từ đi sau.",
+  "mine": "‘mine’ là vật của tôi, không phải người nhận."
+ },
+ "exam-part5-03/q1-word-form-5": {
+  "helpful": "‘helpful’ là tính từ, sau ‘your’ cần danh từ.",
+  "helpfully": "‘helpfully’ là trạng từ.",
+  "helped": "‘helped’ là động từ quá khứ."
+ },
+ "exam-part5-03/q2-tense-5": {
+  "eats": "‘eats’ là thói quen hiện tại.",
+  "has eaten": "‘has eaten’ tính đến hiện tại, không đi với ‘when I called’.",
+  "will eat": "‘will eat’ là tương lai."
+ },
+ "exam-part5-03/q3-preposition-5": {
+  "in": "‘good in’ không phải cụm chuẩn khi nói giỏi một môn ở đây.",
+  "on": "‘good on’ không dùng nghĩa này.",
+  "for": "‘good for’ nghĩa là có lợi cho."
+ },
+ "exam-part5-03/q4-conjunction-5": {
+  "and": "‘and’ là cả hai, câu hỏi đang mời chọn.",
+  "but": "‘but’ chỉ trái ngược.",
+  "so": "‘so’ nêu kết quả."
+ },
+ "exam-part5-03/q5-pronoun-5": {
+  "my": "‘my’ cần danh từ đi sau.",
+  "me": "‘me’ là tân ngữ, không chỉ sở hữu.",
+  "I": "‘I’ là chủ ngữ."
+ },
+ "exam-part5-03/q6-word-form-6": {
+  "interest": "‘interest’ là danh từ hoặc động từ.",
+  "interestingly": "‘interestingly’ là trạng từ.",
+  "interested": "‘interested’ tả người thấy hứng thú, không tả cuốn sách."
+ },
+ "exam-part5-03/q7-tense-6": {
+  "live": "‘live’ không đi với ‘since’.",
+  "lived": "‘lived’ nghĩa là đã xong trong quá khứ.",
+  "are living": "‘are living’ không tính khoảng thời gian từ 2019."
+ },
+ "exam-part5-03/q8-preposition-6": {
+  "in": "‘in’ là bên trong, sách không ở trong bàn theo ý câu.",
+  "at": "‘at’ chỉ một điểm, như ngồi ở bàn.",
+  "by": "‘by’ là bên cạnh, không phải trên mặt bàn."
+ },
+ "exam-part5-03/q9-conjunction-6": {
+  "Because": "‘Because’ coi mưa là lý do chắc chắn, nhưng câu nói về điều kiện tương lai.",
+  "Although": "‘Although’ nghĩa là dù mưa vẫn ở nhà, ngược lô-gic.",
+  "Or": "‘Or’ không mở đầu điều kiện."
+ },
+ "exam-part5-03/q10-pronoun-6": {
+  "them": "‘them’ là tân ngữ.",
+  "they": "‘they’ là chủ ngữ.",
+  "theirs": "‘theirs’ đứng một mình, không đi với ‘homework’."
+ },
+ "exam-part5-04/q1-word-form-7": {
+  "regular": "‘regular’ là tính từ.",
+  "regularity": "‘regularity’ là danh từ.",
+  "regulate": "‘regulate’ là động từ (điều chỉnh)."
+ },
+ "exam-part5-04/q2-tense-7": {
+  "rains": "‘rains’ tả thói quen, không phải ngay lúc này.",
+  "rained": "‘rained’ là quá khứ.",
+  "will rain": "‘will rain’ là chưa mưa."
+ },
+ "exam-part5-04/q3-preposition-7": {
+  "to": "‘wait to’ phải đi với động từ.",
+  "at": "‘wait at’ chỉ nơi chờ, không chỉ thứ được chờ.",
+  "on": "‘wait on’ nghĩa là phục vụ."
+ },
+ "exam-part5-04/q4-conjunction-7": {
+  "because": "‘because’ nói đói vì làm bánh, đảo ngược.",
+  "although": "‘although’ nghĩa là dù đói.",
+  "but": "‘but’ chỉ trái ngược."
+ },
+ "exam-part5-04/q5-pronoun-7": {
+  "her": "‘her’ sẽ nghĩa là làm bánh cho người khác hoặc không thành câu.",
+  "hers": "‘hers’ là vật của cô ấy.",
+  "she": "‘she’ là chủ ngữ, không đứng cuối câu."
+ },
+ "exam-part5-04/q6-word-form-8": {
+  "rain": "‘rain’ là danh từ hoặc động từ, không tả ‘day’ ở đây.",
+  "rainfall": "‘rainfall’ là lượng mưa.",
+  "rains": "‘rains’ là động từ chia hoặc danh từ số nhiều."
+ },
+ "exam-part5-04/q7-tense-8": {
+  "play": "‘play’ thiếu -s với ‘My brother’.",
+  "played": "‘played’ là quá khứ, còn ‘on Saturdays’ là thói quen.",
+  "playing": "‘playing’ thiếu ‘is’."
+ },
+ "exam-part5-04/q8-preposition-8": {
+  "between": "‘between’ cần hai vật.",
+  "among": "‘among’ là ở giữa nhiều thứ, không diễn tả đi xuyên qua.",
+  "during": "‘during’ dùng cho thời gian."
+ },
+ "exam-part5-04/q9-conjunction-8": {
+  "so": "‘so’ nói kết quả là ốm, đảo ngược.",
+  "but": "‘but’ chỉ trái ngược.",
+  "although": "‘although’ nghĩa là dù ốm vẫn không ra, sai lô-gic."
+ },
+ "exam-part5-04/q10-pronoun-8": {
+  "they": "‘they’ là chủ ngữ.",
+  "their": "‘their’ cần danh từ.",
+  "theirs": "‘theirs’ là đồ của họ."
+ },
+ "exam-part5-05/q1-word-form-9": {
+  "happily": "‘happily’ là trạng từ, sau ‘was’ cần tính từ.",
+  "happiness": "‘happiness’ là danh từ.",
+  "happen": "‘happen’ là động từ (xảy ra)."
+ },
+ "exam-part5-05/q2-tense-9": {
+  "loses": "‘loses’ là hiện tại.",
+  "has lost": "‘has lost’ không đi với ‘yesterday’.",
+  "losing": "‘losing’ thiếu trợ động từ."
+ },
+ "exam-part5-05/q3-preposition-9": {
+  "among": "‘among’ dùng cho ba thứ trở lên.",
+  "in": "‘in’ nghĩa là ở bên trong hai tòa nhà, vô lý.",
+  "under": "‘under’ là ở dưới."
+ },
+ "exam-part5-05/q4-conjunction-9": {
+  "but": "‘but’ chỉ trái ngược.",
+  "or": "‘or’ đưa lựa chọn.",
+  "because": "‘because’ coi việc đến là lý do đã có, không chỉ thời điểm gọi."
+ },
+ "exam-part5-05/q5-pronoun-9": {
+  "we": "‘we’ là chủ ngữ.",
+  "our": "‘our’ cần danh từ.",
+  "ours": "‘ours’ là đồ của chúng tôi."
+ },
+ "exam-part5-05/q6-word-form-10": {
+  "instruct": "‘instruct’ là động từ.",
+  "instructive": "‘instructive’ là tính từ (bổ ích).",
+  "instructed": "‘instructed’ là quá khứ."
+ },
+ "exam-part5-05/q7-tense-10": {
+  "stayed": "‘stayed’ không khớp điều kiện có thể xảy ra.",
+  "would stayed": "‘would stayed’ sai dạng.",
+  "staying": "‘staying’ thiếu trợ động từ."
+ },
+ "exam-part5-05/q8-preposition-10": {
+  "on": "‘on the morning’ chỉ dùng với ngày cụ thể.",
+  "at": "‘at’ dùng cho giờ và ‘at night’.",
+  "by": "‘by the morning’ nghĩa là trước buổi sáng."
+ },
+ "exam-part5-05/q9-conjunction-10": {
+  "Because": "‘Because’ nói mệt là lý do làm tiếp, vô lý.",
+  "So": "‘So’ không mở đầu mệnh đề nguyên nhân.",
+  "If": "‘If’ là giả định, còn cô ấy đã mệt thật."
+ },
+ "exam-part5-05/q10-pronoun-10": {
+  "my": "‘my’ cần danh từ đi sau.",
+  "me": "‘me’ là tân ngữ, không chỉ sở hữu.",
+  "myself": "‘myself’ là phản thân."
+ },
+ "exam-part5-06/q1-word-form-11": {
+  "safely": "‘safely’ là trạng từ, không tả ‘driver’.",
+  "safety": "‘safety’ là danh từ.",
+  "save": "‘save’ là động từ, nghĩa là cứu."
+ },
+ "exam-part5-06/q2-tense-11": {
+  "know": "‘know’ không đi với ‘for ten years’.",
+  "knew": "‘knew’ nghĩa là nay không còn biết.",
+  "will know": "‘will know’ là tương lai."
+ },
+ "exam-part5-06/q3-preposition-11": {
+  "from": "‘afraid’ không đi với ‘from’.",
+  "to": "‘afraid to’ cần động từ.",
+  "at": "‘afraid at’ không đúng."
+ },
+ "exam-part5-06/q4-conjunction-11": {
+  "because": "‘because’ nói chờ vì bạn xong, sai nghĩa.",
+  "although": "‘although’ chỉ nhượng bộ.",
+  "so": "‘so’ nêu kết quả."
+ },
+ "exam-part5-06/q5-pronoun-11": {
+  "me": "‘me’ là tân ngữ, không làm chủ ngữ.",
+  "my": "‘my’ cần danh từ.",
+  "mine": "‘mine’ là đồ của tôi."
+ },
+ "exam-part5-06/q6-word-form-12": {
+  "please": "‘please’ là động từ hoặc từ lịch sự.",
+  "pleasing": "‘pleasing’ tả điều làm người khác vui, không tả cảm xúc của họ.",
+  "pleasure": "‘pleasure’ là danh từ."
+ },
+ "exam-part5-06/q7-tense-12": {
+  "left": "‘left’ là quá khứ, trái với ‘tomorrow’.",
+  "has left": "‘has left’ là đã rời rồi.",
+  "leaving": "‘leaving’ thiếu ‘is’."
+ },
+ "exam-part5-06/q8-preposition-12": {
+  "at": "‘jumped at’ nghĩa là nhảy bổ vào.",
+  "for": "‘for’ không chỉ hướng vượt qua.",
+  "of": "‘of’ không chỉ chuyển động."
+ },
+ "exam-part5-06/q9-conjunction-12": {
+  "but": "‘but’ chỉ trái ngược.",
+  "so": "‘so’ nêu kết quả.",
+  "or": "‘or’ đưa lựa chọn."
+ },
+ "exam-part5-06/q10-pronoun-12": {
+  "I": "‘I’ không đứng sau giới từ ‘to’.",
+  "my": "‘my’ cần danh từ ngay sau.",
+  "mine": "‘mine’ là đồ của tôi, không phải người nhận."
+ },
+ "exam-part5-07/q1-word-form-13": {
+  "use": "‘use’ không phải tính từ.",
+  "usefully": "‘usefully’ là trạng từ.",
+  "usefulness": "‘usefulness’ là danh từ."
+ },
+ "exam-part5-07/q2-tense-13": {
+  "eat": "‘eat’ là hiện tại, trái với ‘When I was young’.",
+  "have eaten": "‘have eaten’ tính đến hiện tại.",
+  "am eating": "‘am eating’ là đang diễn ra bây giờ."
+ },
+ "exam-part5-07/q3-preposition-13": {
+  "on": "‘interested’ không đi với ‘on’.",
+  "at": "‘at’ không đi với ‘interested’.",
+  "for": "‘for’ không đi với ‘interested’."
+ },
+ "exam-part5-07/q4-conjunction-13": {
+  "but": "‘but’ nói trái ngược, còn đỗ là kết quả tự nhiên.",
+  "although": "‘although’ nghĩa là dù đỗ.",
+  "because": "‘because’ đảo nguyên nhân thành kết quả."
+ },
+ "exam-part5-07/q5-pronoun-13": {
+  "it's": "‘it's’ = ‘it is’.",
+  "it": "‘it’ không chỉ sở hữu.",
+  "their": "‘their’ số nhiều, chỉ có một con chó."
+ },
+ "exam-part5-07/q6-word-form-14": {
+  "perform": "‘perform’ là động từ.",
+  "performing": "‘performing’ không dùng làm danh từ chỉ thành tích ở đây.",
+  "performed": "‘performed’ là quá khứ."
+ },
+ "exam-part5-07/q7-tense-14": {
+  "have": "‘have’ không hợp ‘at the moment’.",
+  "had": "‘had’ là quá khứ.",
+  "will have": "‘will have’ là tương lai."
+ },
+ "exam-part5-07/q8-preposition-14": {
+  "for": "‘for’ đi với khoảng thời gian, không với năm bắt đầu.",
+  "from": "‘from’ cần mốc kết thúc hoặc ‘onwards’.",
+  "at": "‘at’ không chỉ mốc bắt đầu."
+ },
+ "exam-part5-07/q9-conjunction-14": {
+  "because": "‘because’ nêu lý do, câu này là điều kiện.",
+  "but": "‘but’ chỉ trái ngược.",
+  "so": "‘so’ nêu kết quả."
+ },
+ "exam-part5-07/q10-pronoun-14": {
+  "He": "Thời tiết không dùng ‘He’.",
+  "They": "‘They’ số nhiều, không đi với ‘is’.",
+  "Its": "‘Its’ là sở hữu, khác ‘It is’."
+ },
+ "exam-part5-08/q1-word-form-15": {
+  "pleasantly": "‘pleasantly’ là trạng từ.",
+  "pleasure": "‘pleasure’ là danh từ.",
+  "please": "‘please’ là động từ."
+ },
+ "exam-part5-08/q2-tense-15": {
+  "buys": "‘buys’ không đi với ‘last month’.",
+  "has bought": "‘has bought’ cũng không đi với mốc đã qua.",
+  "buying": "‘buying’ thiếu trợ động từ."
+ },
+ "exam-part5-08/q3-preposition-15": {
+  "to": "‘paid to’ chỉ người nhận tiền.",
+  "at": "‘at’ chỉ nơi trả.",
+  "of": "‘of’ không đi với ‘pay’."
+ },
+ "exam-part5-08/q4-conjunction-15": {
+  "but": "‘but’ chỉ trái ngược, không đưa lựa chọn.",
+  "because": "‘because’ nêu lý do.",
+  "so": "‘so’ nêu kết quả."
+ },
+ "exam-part5-08/q5-pronoun-15": {
+  "her": "‘her’ cần danh từ đi sau.",
+  "she": "‘she’ là chủ ngữ.",
+  "herself": "‘herself’ là phản thân."
+ },
+ "exam-part5-08/q6-word-form-16": {
+  "correct": "‘correct’ là tính từ.",
+  "correction": "‘correction’ là danh từ.",
+  "corrects": "‘corrects’ là động từ chia."
+ },
+ "exam-part5-08/q7-tense-16": {
+  "called": "‘called’ là quá khứ.",
+  "have called": "‘have called’ là đã gọi rồi.",
+  "am called": "‘am called’ là bị động: được gọi là."
+ },
+ "exam-part5-08/q8-preposition-16": {
+  "between": "‘between’ cần hai mốc.",
+  "among": "‘among’ là giữa nhiều thứ.",
+  "into": "‘into’ là đi vào trong."
+ },
+ "exam-part5-08/q9-conjunction-16": {
+  "Although": "‘Although’ nghĩa là dù đóng cửa, không nêu lý do đi nơi khác.",
+  "If": "‘If’ là giả định; việc đã xảy ra.",
+  "Or": "‘Or’ không mở mệnh đề nguyên nhân."
+ },
+ "exam-part5-08/q10-pronoun-16": {
+  "we": "‘we’ là chủ ngữ.",
+  "our": "‘our’ cần danh từ.",
+  "ours": "‘ours’ là đồ của chúng tôi."
+ },
+ "exam-part5-09/q1-word-form-17": {
+  "changed": "‘changed’ không làm danh từ sau ‘a’.",
+  "changing": "‘changing’ không dùng làm danh từ đếm được ở đây.",
+  "changeable": "‘changeable’ là tính từ."
+ },
+ "exam-part5-09/q2-tense-17": {
+  "are": "‘are’ là hiện tại, còn ‘arrived’ là quá khứ.",
+  "have been": "‘have been’ tính đến hiện tại.",
+  "will be": "‘will be’ là tương lai."
+ },
+ "exam-part5-09/q3-preposition-17": {
+  "at": "‘look at’ là nhìn vào.",
+  "to": "‘look to’ không có nghĩa tìm.",
+  "on": "‘look on’ không có nghĩa tìm."
+ },
+ "exam-part5-09/q4-conjunction-17": {
+  "so": "‘so’ nêu kết quả.",
+  "because": "‘because’ nói biết tiếng Anh vì tiếng Pháp.",
+  "although": "‘although’ chỉ nhượng bộ, không nối hai ngôn ngữ."
+ },
+ "exam-part5-09/q5-pronoun-17": {
+  "me": "‘I hurt me’ sai: cùng chủ ngữ phải dùng phản thân.",
+  "my": "‘my’ cần danh từ.",
+  "mine": "‘mine’ là đồ của tôi."
+ },
+ "exam-part5-09/q6-word-form-18": {
+  "interesting": "‘interesting’ tả thứ gây hứng thú, không tả cảm giác của tôi.",
+  "interest": "‘interest’ không đứng sau ‘I'm’ như tính từ.",
+  "interestingly": "‘interestingly’ là trạng từ."
+ },
+ "exam-part5-09/q7-tense-18": {
+  "playing": "‘playing’ thiếu ‘is’.",
+  "is play": "‘is play’ sai dạng.",
+  "play": "‘play’ thiếu -s với ‘She’."
+ },
+ "exam-part5-09/q8-preposition-18": {
+  "with": "‘with bus’ không nói phương tiện.",
+  "on": "‘on bus’ cần mạo từ: ‘on the bus’.",
+  "in": "‘in bus’ không đúng."
+ },
+ "exam-part5-09/q9-conjunction-18": {
+  "so": "‘so’ nêu kết quả.",
+  "because": "‘because’ nói cô cao vì em thấp.",
+  "if": "‘if’ nêu điều kiện."
+ },
+ "exam-part5-09/q10-pronoun-18": {
+  "them": "‘them’ nghĩa là thích người khác, không phải tận hưởng.",
+  "their": "‘their’ cần danh từ.",
+  "theirs": "‘theirs’ là đồ của họ."
+ },
+ "exam-part5-10/q1-word-form-19": {
+  "amaze": "‘amaze’ là động từ.",
+  "amazingly": "‘amazingly’ là trạng từ.",
+  "amazement": "‘amazement’ là danh từ."
+ },
+ "exam-part5-10/q2-tense-19": {
+  "went": "‘went’ là quá khứ.",
+  "have gone": "‘have gone’ là đã đi.",
+  "were going": "‘were going’ là dự định trong quá khứ."
+ },
+ "exam-part5-10/q3-preposition-19": {
+  "on": "‘on’ dùng cho ngày.",
+  "at": "‘at’ dùng cho giờ.",
+  "by": "‘by’ nghĩa là trước năm đó."
+ },
+ "exam-part5-10/q4-conjunction-19": {
+  "although": "‘although’ nghĩa là dù bạn hứa trả.",
+  "but": "‘but’ chỉ trái ngược.",
+  "because": "‘because’ coi lời hứa đã xảy ra, không phải điều kiện."
+ },
+ "exam-part5-10/q5-pronoun-19": {
+  "This": "‘This’ số ít, không đi với ‘are’.",
+  "It": "‘It’ số ít.",
+  "Its": "‘Its’ là sở hữu."
+ },
+ "exam-part5-10/q6-word-form-20": {
+  "slow": "‘slow’ là tính từ, ở đây cần tả cách đi.",
+  "slowness": "‘slowness’ là danh từ.",
+  "slows": "‘slows’ là động từ chia."
+ },
+ "exam-part5-10/q7-tense-20": {
+  "do": "‘do’ thiếu -es với ‘He’.",
+  "doing": "‘doing’ thiếu ‘is’.",
+  "did": "‘did’ là quá khứ, trái với ‘every day’."
+ },
+ "exam-part5-10/q8-preposition-20": {
+  "in": "‘in’ là bay bên trong núi.",
+  "at": "‘at’ chỉ một điểm.",
+  "on": "‘on’ là chạm lên mặt núi."
+ },
+ "exam-part5-10/q9-conjunction-20": {
+  "but": "‘but’ chỉ trái ngược.",
+  "so": "‘so’ nêu kết quả.",
+  "or": "‘or’ đưa lựa chọn."
+ },
+ "exam-part5-10/q10-pronoun-20": {
+  "she": "‘she’ là chủ ngữ.",
+  "hers": "‘hers’ không đi với danh từ.",
+  "herself": "‘herself’ là phản thân."
+ },
+ "exam-part5-11/q1-word-form-21": {
+  "advise": "‘advise’ là động từ; danh từ viết với c.",
+  "advised": "‘advised’ là quá khứ.",
+  "advising": "‘advising’ không làm danh từ chỉ lời khuyên."
+ },
+ "exam-part5-11/q2-tense-21": {
+  "take": "‘take’ là hiện tại.",
+  "have taken": "‘have taken’ tính đến hiện tại.",
+  "am taking": "‘am taking’ là bây giờ."
+ },
+ "exam-part5-11/q3-preposition-21": {
+  "until": "‘until’ là làm liên tục đến lúc đó, không phải hạn chót.",
+  "since": "‘since’ chỉ mốc bắt đầu.",
+  "during": "‘during’ cần một khoảng thời gian."
+ },
+ "exam-part5-11/q4-conjunction-21": {
+  "or": "‘or’ đi với ‘either’.",
+  "and": "‘and’ đi với ‘both’.",
+  "but": "‘but’ không đi cặp với ‘neither’."
+ },
+ "exam-part5-11/q5-pronoun-21": {
+  "they": "Sau ‘of’ cần tân ngữ, không dùng ‘they’.",
+  "their": "‘their’ cần danh từ.",
+  "theirs": "‘theirs’ là đồ của họ."
+ },
+ "exam-part5-11/q6-word-form-22": {
+  "explain": "‘explain’ là động từ.",
+  "explained": "‘explained’ là quá khứ.",
+  "explanatory": "‘explanatory’ là tính từ."
+ },
+ "exam-part5-11/q7-tense-22": {
+  "open": "‘open’ thiếu -s với ‘The museum’.",
+  "opened": "‘opened’ là quá khứ, còn đây là giờ thường lệ.",
+  "opening": "‘opening’ thiếu động từ be."
+ },
+ "exam-part5-11/q8-preposition-22": {
+  "between": "‘between’ cần hai người hoặc vật.",
+  "through": "‘through’ là xuyên qua.",
+  "among": "‘among’ là giữa nhiều người."
+ },
+ "exam-part5-11/q9-conjunction-22": {
+  "or": "‘or’ không đi với ‘Both’.",
+  "but": "‘but’ không đi với ‘Both’.",
+  "nor": "‘nor’ đi với ‘neither’."
+ },
+ "exam-part5-11/q10-pronoun-22": {
+  "them": "‘them’ là tân ngữ.",
+  "they": "‘they’ là chủ ngữ.",
+  "theirs": "‘theirs’ không đứng trước ‘own’."
+ },
+ "exam-part5-12/q1-word-form-23": {
+  "friend": "‘friend’ là danh từ.",
+  "friendship": "‘friendship’ là tình bạn.",
+  "friends": "‘friends’ là danh từ số nhiều."
+ },
+ "exam-part5-12/q2-tense-23": {
+  "closes": "Câu yêu cầu dùng nguyên mẫu, không thêm -s.",
+  "closing": "Sau ‘Please’ không dùng V-ing.",
+  "closed": "‘closed’ là quá khứ."
+ },
+ "exam-part5-12/q3-preposition-23": {
+  "with": "‘different with’ không phải cụm chuẩn.",
+  "at": "‘different at’ không đúng.",
+  "of": "‘different of’ không đúng."
+ },
+ "exam-part5-12/q4-conjunction-23": {
+  "so": "‘so’ nói giàu nên không vui.",
+  "because": "‘because’ nói giàu vì không vui.",
+  "and": "‘and’ không làm rõ sự trái ngược."
+ },
+ "exam-part5-12/q5-pronoun-23": {
+  "her": "‘her’ là tân ngữ, đây là chủ ngữ.",
+  "hers": "‘hers’ là đồ của cô ấy.",
+  "herself": "‘herself’ không làm một phần chủ ngữ như vậy."
+ },
+ "exam-part5-12/q6-word-form-24": {
+  "populate": "‘populate’ là động từ.",
+  "popular": "‘popular’ là phổ biến, được yêu thích.",
+  "popularly": "‘popularly’ là trạng từ."
+ },
+ "exam-part5-12/q7-tense-24": {
+  "has worked": "‘has worked’ tính đến hiện tại, còn việc này trước khi cô chuyển đi.",
+  "works": "‘works’ là hiện tại.",
+  "working": "‘working’ thiếu trợ động từ."
+ },
+ "exam-part5-12/q8-preposition-24": {
+  "at": "‘talk at’ là nói vào ai đó.",
+  "in": "‘talk in’ chỉ nơi hoặc ngôn ngữ.",
+  "by": "‘talk by’ không chỉ chủ đề."
+ },
+ "exam-part5-12/q9-conjunction-24": {
+  "Because": "‘Because’ nói chắc bạn đang học chăm.",
+  "But": "‘But’ không mở đầu điều kiện.",
+  "So": "‘So’ nêu kết quả."
+ },
+ "exam-part5-12/q10-pronoun-24": {
+  "you": "‘you’ không chỉ sở hữu trước danh từ.",
+  "yours": "‘yours’ đứng một mình.",
+  "yourself": "‘yourself’ là phản thân."
+ },
+ "exam-b1-part5-01/q1-word-form-1": {
+  "efficiently": "‘efficiently’ là trạng từ; ‘make + tân ngữ’ cần tính từ.",
+  "efficiency": "‘efficiency’ là danh từ, không đi sau ‘much more’ ở đây.",
+  "effect": "‘effect’ là danh từ (tác dụng), không tả quy trình."
+ },
+ "exam-b1-part5-01/q2-tense-1": {
+  "have prepared": "‘have prepared’ tính đến hiện tại, còn mốc là ‘the client arrived’.",
+  "prepare": "‘prepare’ là hiện tại.",
+  "will prepare": "‘will prepare’ là tương lai."
+ },
+ "exam-b1-part5-01/q3-preposition-1": {
+  "at": "‘moved at’ không chỉ thời điểm mới.",
+  "in": "‘moved in’ dùng cho tháng, năm.",
+  "by": "‘moved by’ nghĩa là dời bao lâu hoặc do ai."
+ },
+ "exam-b1-part5-01/q4-conjunction-1": {
+  "Because": "‘Because’ nói trễ tàu là lý do đến đúng giờ, vô lý.",
+  "Unless": "‘Unless’ là trừ khi, không hợp việc đã xảy ra.",
+  "So": "‘So’ nêu kết quả, không mở câu như vậy."
+ },
+ "exam-b1-part5-01/q5-pronoun-1": {
+  "her": "‘her’ không nhấn mạnh tự làm.",
+  "hers": "‘hers’ là đồ của cô ấy.",
+  "she": "‘she’ là chủ ngữ, không đứng cuối."
+ },
+ "exam-b1-part5-01/q6-vocabulary-1": {
+  "achieve": "‘achieve’ là đạt được mục tiêu, không dùng cho biểu mẫu.",
+  "perform": "‘perform’ là thực hiện nhiệm vụ, biểu diễn.",
+  "succeed": "‘succeed’ không có tân ngữ kiểu này."
+ },
+ "exam-b1-part5-01/q7-passive-1": {
+  "will open": "‘will open’ chủ động, mà có ‘by the mayor’.",
+  "opened": "‘opened’ là quá khứ chủ động.",
+  "is opening": "‘is opening’ là chủ động."
+ },
+ "exam-b1-part5-01/q8-relative-clause-1": {
+  "which": "‘which’ dùng cho vật.",
+  "whose": "‘whose’ chỉ sở hữu.",
+  "where": "‘where’ chỉ nơi chốn."
+ },
+ "exam-b1-part5-01/q9-gerund-infinitive-1": {
+  "opening": "‘decide’ không đi với V-ing.",
+  "open": "Thiếu ‘to’.",
+  "opened": "‘opened’ là quá khứ, không đi sau ‘decided’."
+ },
+ "exam-b1-part5-01/q10-comparison-1": {
+  "high": "Trước ‘than’ cần so sánh hơn.",
+  "highest": "‘highest’ là so sánh nhất.",
+  "the highest": "‘the highest’ không đi với ‘than’."
+ },
+ "exam-b1-part5-02/q1-word-form-2": {
+  "careful": "‘careful’ là tính từ, ở đây tả ‘reviewed’.",
+  "care": "‘care’ là danh từ hoặc động từ.",
+  "caring": "‘caring’ nghĩa là chu đáo, là tính từ."
+ },
+ "exam-b1-part5-02/q2-tense-2": {
+  "opens": "‘opens’ không đi với ‘since’.",
+  "will open": "‘will open’ là tương lai.",
+  "is opening": "‘is opening’ không tính từ tháng Một."
+ },
+ "exam-b1-part5-02/q3-preposition-2": {
+  "for": "‘reply for’ không chỉ thư được trả lời.",
+  "at": "‘reply at’ không đúng.",
+  "with": "‘reply with’ nêu thứ dùng để trả lời."
+ },
+ "exam-b1-part5-02/q4-conjunction-2": {
+  "unless": "‘unless’ nghĩa là trừ khi cần trả, ngược ý.",
+  "although": "‘although’ chỉ nhượng bộ.",
+  "whereas": "‘whereas’ chỉ đối lập hai sự việc."
+ },
+ "exam-b1-part5-02/q5-pronoun-2": {
+  "them": "‘them’ không chỉ sở hữu.",
+  "theirs": "‘theirs’ đứng một mình.",
+  "themselves": "‘themselves’ là phản thân."
+ },
+ "exam-b1-part5-02/q6-vocabulary-2": {
+  "look": "‘look’ cần ‘for’ mới nghĩa là tìm.",
+  "watch": "‘watch’ là theo dõi.",
+  "see": "‘see’ là nhìn thấy hoặc đến xem, chưa phải tìm được chỗ khác."
+ },
+ "exam-b1-part5-02/q7-passive-2": {
+  "ship": "‘ship’ chủ động: đơn hàng không tự gửi.",
+  "shipping": "‘shipping’ thiếu ‘are’.",
+  "have shipped": "‘have shipped’ là chủ động."
+ },
+ "exam-b1-part5-02/q8-relative-clause-2": {
+  "who": "‘who’ dùng cho người.",
+  "whose": "‘whose’ chỉ sở hữu.",
+  "where": "‘where’ chỉ nơi chốn."
+ },
+ "exam-b1-part5-02/q9-gerund-infinitive-2": {
+  "to close": "‘mind’ không đi với ‘to V’.",
+  "close": "‘mind’ không đi với nguyên mẫu.",
+  "closed": "‘closed’ không đi sau ‘mind’ ở đây."
+ },
+ "exam-b1-part5-02/q10-comparison-2": {
+  "more expensive": "‘more expensive’ là so sánh hơn, sau ‘the’ cần so sánh nhất.",
+  "expensive": "‘expensive’ chưa so sánh.",
+  "expensivest": "‘expensivest’ không tồn tại."
+ },
+ "exam-b1-part5-03/q1-word-form-3": {
+  "satisfied": "‘satisfied’ là tính từ.",
+  "satisfy": "‘satisfy’ là động từ.",
+  "satisfying": "‘satisfying’ là tính từ."
+ },
+ "exam-b1-part5-03/q2-tense-3": {
+  "led": "‘led’ là quá khứ, trái với ‘Next week’.",
+  "has led": "‘has led’ là đã dẫn.",
+  "had led": "‘had led’ là trước một mốc quá khứ."
+ },
+ "exam-b1-part5-03/q3-preposition-3": {
+  "while": "‘while’ cần mệnh đề đi sau.",
+  "between": "‘between’ cần hai mốc.",
+  "since": "‘since’ chỉ mốc bắt đầu."
+ },
+ "exam-b1-part5-03/q4-conjunction-3": {
+  "even though": "‘even though’ nghĩa là dù không trễ thêm.",
+  "whereas": "‘whereas’ chỉ đối lập.",
+  "so": "‘so’ nêu kết quả."
+ },
+ "exam-b1-part5-03/q5-pronoun-3": {
+  "him": "‘him’ không đứng trước danh từ để chỉ sở hữu.",
+  "he": "‘he’ là chủ ngữ.",
+  "himself": "‘himself’ là phản thân."
+ },
+ "exam-b1-part5-03/q6-vocabulary-3": {
+  "result": "‘result’ là kết quả, không phải ý kiến khách.",
+  "effect": "‘effect’ là tác động.",
+  "notice": "‘notice’ là thông báo."
+ },
+ "exam-b1-part5-03/q7-passive-3": {
+  "holds": "‘holds’ chủ động: hội nghị không tự tổ chức.",
+  "is holding": "‘is holding’ là chủ động.",
+  "has held": "‘has held’ là chủ động."
+ },
+ "exam-b1-part5-03/q8-relative-clause-3": {
+  "which": "‘which’ cần thêm giới từ như ‘in which’.",
+  "who": "‘who’ dùng cho người.",
+  "whose": "‘whose’ chỉ sở hữu."
+ },
+ "exam-b1-part5-03/q9-gerund-infinitive-3": {
+  "meet": "‘look forward to’ đi với V-ing; ‘to’ là giới từ.",
+  "met": "‘met’ là quá khứ.",
+  "have met": "‘have met’ không đi sau giới từ."
+ },
+ "exam-b1-part5-03/q10-comparison-3": {
+  "faster": "‘as … as’ dùng tính từ gốc, không so sánh hơn.",
+  "fastest": "‘fastest’ là so sánh nhất.",
+  "the fastest": "‘the fastest’ không đặt giữa ‘as … as’."
+ },
+ "exam-b1-part5-04/q1-word-form-4": {
+  "compliment": "‘compliment’ là lời khen.",
+  "complimented": "‘complimented’ là được khen.",
+  "complimenting": "‘complimenting’ là đang khen, không nghĩa miễn phí."
+ },
+ "exam-b1-part5-04/q2-tense-4": {
+  "repairs": "‘repairs’ là hiện tại.",
+  "has repaired": "‘has repaired’ là đã sửa xong.",
+  "will repair": "‘will repair’ là tương lai."
+ },
+ "exam-b1-part5-04/q3-preposition-4": {
+  "for": "‘in charge for’ không đúng cụm.",
+  "with": "‘in charge with’ không đúng.",
+  "to": "‘in charge to’ không đúng."
+ },
+ "exam-b1-part5-04/q4-conjunction-4": {
+  "Because": "‘Because’ nói doanh số tăng làm lợi nhuận giảm.",
+  "Since": "‘Since’ cũng nêu nguyên nhân, không hợp.",
+  "Unless": "‘Unless’ là trừ khi."
+ },
+ "exam-b1-part5-04/q5-pronoun-4": {
+  "their": "‘their’ cần danh từ.",
+  "them": "‘them’ là tân ngữ, không chỉ sở hữu.",
+  "themselves": "‘themselves’ là phản thân."
+ },
+ "exam-b1-part5-04/q6-vocabulary-4": {
+  "rise": "‘rise’ là tự tăng lên, không có tân ngữ.",
+  "grow up": "‘grow up’ là trưởng thành.",
+  "raise": "‘raise’ là nâng giá, gây quỹ, không dùng mở rộng hoạt động sang khu vực."
+ },
+ "exam-b1-part5-04/q7-passive-4": {
+  "repaired": "‘repaired’ chủ động: cửa sổ không tự sửa.",
+  "has repaired": "‘has repaired’ là chủ động.",
+  "was repairing": "‘was repairing’ là chủ động."
+ },
+ "exam-b1-part5-04/q8-relative-clause-4": {
+  "who": "‘who’ không chỉ sở hữu chiếc xe.",
+  "which": "‘which’ không dùng như vậy cho người.",
+  "whom": "‘whom’ là tân ngữ."
+ },
+ "exam-b1-part5-04/q9-gerund-infinitive-4": {
+  "giving": "‘agree’ không đi với V-ing.",
+  "give": "Thiếu ‘to’.",
+  "given": "‘given’ không đi sau ‘agreed’."
+ },
+ "exam-b1-part5-04/q10-comparison-4": {
+  "low": "Trước ‘than’ cần so sánh hơn.",
+  "lowest": "‘lowest’ là so sánh nhất.",
+  "the lowest": "‘the lowest’ không đi với ‘than’."
+ },
+ "exam-b1-part5-05/q1-word-form-5": {
+  "clear": "‘clear’ là tính từ, ở đây tả ‘written’.",
+  "clarity": "‘clarity’ là danh từ.",
+  "clarify": "‘clarify’ là động từ."
+ },
+ "exam-b1-part5-05/q2-tense-5": {
+  "grow": "‘grow’ không đi với ‘over the past five years’.",
+  "will grow": "‘will grow’ là tương lai.",
+  "are growing": "‘are growing’ không tính cả năm năm qua."
+ },
+ "exam-b1-part5-05/q3-preposition-5": {
+  "until": "‘until’ là kéo dài đến, không phải hạn nộp.",
+  "since": "‘since’ chỉ mốc bắt đầu.",
+  "on": "‘on’ dùng cho ngày, không dùng cho giờ."
+ },
+ "exam-b1-part5-05/q4-conjunction-5": {
+  "unless": "‘unless’ nghĩa là trừ khi sửa xong, ngược ý.",
+  "although": "‘although’ chỉ nhượng bộ.",
+  "whether": "‘whether’ nêu hai khả năng."
+ },
+ "exam-b1-part5-05/q5-pronoun-5": {
+  "our": "‘our’ cần danh từ.",
+  "ours": "‘ours’ là đồ của chúng tôi.",
+  "ourselves": "‘ourselves’ chỉ dùng khi chủ ngữ là ‘we’."
+ },
+ "exam-b1-part5-05/q6-vocabulary-5": {
+  "sit": "‘sit’ cần ‘in’ và không mang nghĩa chủ trì.",
+  "seat": "‘seat’ là xếp chỗ ngồi.",
+  "stand": "‘stand’ là đứng."
+ },
+ "exam-b1-part5-05/q7-passive-5": {
+  "require": "‘require’ chủ động: khách không yêu cầu đội mũ.",
+  "requiring": "‘requiring’ thiếu ‘are’.",
+  "have required": "‘have required’ là chủ động."
+ },
+ "exam-b1-part5-05/q8-relative-clause-5": {
+  "where": "Đã có ‘at’ ở cuối nên không dùng ‘where’.",
+  "who": "‘who’ dùng cho người.",
+  "whose": "‘whose’ chỉ sở hữu."
+ },
+ "exam-b1-part5-05/q9-gerund-infinitive-5": {
+  "to use": "‘avoid’ không đi với ‘to V’.",
+  "use": "‘avoid’ không đi với nguyên mẫu.",
+  "used": "‘used’ là quá khứ."
+ },
+ "exam-b1-part5-05/q10-comparison-5": {
+  "least": "‘least’ là so sánh nhất, không đi với ‘than’ ở đây.",
+  "fewer": "‘fewer’ đi với danh từ đếm được.",
+  "little": "‘little’ không phải dạng so sánh."
+ },
+ "exam-b1-part5-06/q1-word-form-6": {
+  "register": "‘register’ là động từ hoặc sổ đăng ký.",
+  "registered": "‘registered’ là tính từ hoặc quá khứ.",
+  "registering": "‘registering’ không dùng làm danh từ sau ‘your’ ở đây."
+ },
+ "exam-b1-part5-06/q2-tense-6": {
+  "sent": "‘sent’ là quá khứ, trái với ‘tomorrow’.",
+  "would have sent": "‘would have sent’ là loại 3.",
+  "had sent": "‘had sent’ là trước một mốc quá khứ."
+ },
+ "exam-b1-part5-06/q3-preposition-6": {
+  "among": "‘among’ dùng cho ba thứ trở lên.",
+  "through": "‘through’ là xuyên qua.",
+  "along": "‘along’ là dọc theo."
+ },
+ "exam-b1-part5-06/q4-conjunction-6": {
+  "nor": "‘nor’ đi với ‘neither’.",
+  "but": "‘but’ chỉ trái ngược.",
+  "so": "‘so’ nêu kết quả."
+ },
+ "exam-b1-part5-06/q5-pronoun-6": {
+  "them": "‘them’ không đứng trước mệnh đề ‘we bought’.",
+  "they": "‘they’ là chủ ngữ.",
+  "it": "‘it’ số ít."
+ },
+ "exam-b1-part5-06/q6-vocabulary-6": {
+  "insure": "‘insure’ là mua bảo hiểm.",
+  "assure": "‘assure’ cần người nghe: ‘assure someone’.",
+  "sure": "‘sure’ là tính từ."
+ },
+ "exam-b1-part5-06/q7-passive-6": {
+  "will publish": "‘will publish’ chủ động: kết quả không tự đăng.",
+  "publish": "‘publish’ là chủ động.",
+  "are publishing": "‘are publishing’ là chủ động."
+ },
+ "exam-b1-part5-06/q8-relative-clause-6": {
+  "who": "‘who’ không chỉ sở hữu ‘forms’.",
+  "which": "‘which’ dùng cho vật.",
+  "whom": "‘whom’ là tân ngữ."
+ },
+ "exam-b1-part5-06/q9-gerund-infinitive-6": {
+  "to postpone": "‘suggest’ không đi với ‘to V’.",
+  "postpone": "‘suggest’ không đi với nguyên mẫu trực tiếp.",
+  "postponed": "‘postponed’ là quá khứ."
+ },
+ "exam-b1-part5-06/q10-comparison-6": {
+  "larger": "‘larger’ là so sánh hơn.",
+  "large": "‘large’ chưa so sánh.",
+  "most large": "‘most large’ sai: tính từ ngắn dùng -est."
+ },
+ "exam-b1-part5-07/q1-word-form-7": {
+  "production": "‘production’ là danh từ.",
+  "productively": "‘productively’ là trạng từ; ‘become’ cần tính từ.",
+  "produce": "‘produce’ là động từ."
+ },
+ "exam-b1-part5-07/q2-tense-7": {
+  "approves": "‘approves’ không đi với ‘at its last meeting’.",
+  "will approve": "‘will approve’ là tương lai.",
+  "has been approving": "‘has been approving’ là việc kéo dài đến nay."
+ },
+ "exam-b1-part5-07/q3-preposition-7": {
+  "for": "‘satisfied for’ không đúng cụm.",
+  "at": "‘satisfied at’ không dùng ở đây.",
+  "to": "‘satisfied to’ đi với động từ."
+ },
+ "exam-b1-part5-07/q4-conjunction-7": {
+  "whereas": "‘whereas’ chỉ đối lập.",
+  "because": "‘because’ nói không duyệt vì giá giảm, vô lý.",
+  "so that": "‘so that’ chỉ mục đích."
+ },
+ "exam-b1-part5-07/q5-pronoun-7": {
+  "him": "‘him’ sẽ là giới thiệu người khác.",
+  "his": "‘his’ cần danh từ.",
+  "he": "‘he’ là chủ ngữ."
+ },
+ "exam-b1-part5-07/q6-vocabulary-7": {
+  "repay": "‘repay’ là động từ.",
+  "receipt": "‘receipt’ là biên lai.",
+  "reward": "‘reward’ là phần thưởng."
+ },
+ "exam-b1-part5-07/q7-passive-7": {
+  "built": "‘built’ chủ động: cây cầu không tự xây.",
+  "has built": "‘has built’ vừa chủ động vừa không đi với ‘in 1890’.",
+  "is building": "‘is building’ là chủ động hiện tại."
+ },
+ "exam-b1-part5-07/q8-relative-clause-7": {
+  "who": "‘who’ dùng cho người.",
+  "where": "‘where’ chỉ nơi chốn.",
+  "whose": "‘whose’ chỉ sở hữu."
+ },
+ "exam-b1-part5-07/q9-gerund-infinitive-7": {
+  "to join": "Sau giới từ ‘in’ không dùng ‘to V’.",
+  "join": "Sau giới từ không dùng nguyên mẫu.",
+  "joined": "‘joined’ là quá khứ."
+ },
+ "exam-b1-part5-07/q10-comparison-7": {
+  "most confident": "‘the … the …’ dùng so sánh hơn, không so sánh nhất.",
+  "confident": "‘confident’ chưa so sánh.",
+  "confidently": "‘confidently’ là trạng từ."
+ },
+ "exam-b1-part5-08/q1-word-form-8": {
+  "agree": "‘agree’ là động từ.",
+  "agreeable": "‘agreeable’ là tính từ (dễ chịu).",
+  "agreed": "‘agreed’ là tính từ hoặc quá khứ."
+ },
+ "exam-b1-part5-08/q2-tense-8": {
+  "cycled": "‘cycled’ không đi với ‘usually’ chỉ thói quen hiện tại.",
+  "is cycling": "‘is cycling’ là ngay bây giờ.",
+  "has cycled": "‘has cycled’ không tả thói quen đối lập với hôm nay."
+ },
+ "exam-b1-part5-08/q3-preposition-8": {
+  "in": "‘in no charge’ không đúng cụm.",
+  "on": "‘on no charge’ không đúng.",
+  "by": "‘by no charge’ không đúng."
+ },
+ "exam-b1-part5-08/q4-conjunction-8": {
+  "although": "‘although’ nghĩa là dù gần sân bay.",
+  "unless": "‘unless’ là trừ khi.",
+  "whereas": "‘whereas’ chỉ đối lập."
+ },
+ "exam-b1-part5-08/q5-pronoun-8": {
+  "our": "‘our’ cần danh từ.",
+  "ours": "‘ours’ là đồ của chúng tôi.",
+  "we": "‘we’ là chủ ngữ, sau ‘let’ cần tân ngữ."
+ },
+ "exam-b1-part5-08/q6-vocabulary-8": {
+  "request": "‘request’ là một lời yêu cầu, không nói nhu cầu khán giả.",
+  "order": "‘order’ là đơn đặt hàng.",
+  "require": "‘require’ là động từ."
+ },
+ "exam-b1-part5-08/q7-passive-8": {
+  "is reviewing": "‘is reviewing’ chủ động: hồ sơ không tự xét.",
+  "reviews": "‘reviews’ là chủ động.",
+  "has reviewed": "‘has reviewed’ là chủ động."
+ },
+ "exam-b1-part5-08/q8-relative-clause-8": {
+  "which": "‘which’ cần giới từ như ‘on which’.",
+  "where": "‘where’ chỉ nơi chốn.",
+  "whose": "‘whose’ chỉ sở hữu."
+ },
+ "exam-b1-part5-08/q9-gerund-infinitive-8": {
+  "finishing": "‘hope’ không đi với V-ing.",
+  "finish": "Thiếu ‘to’.",
+  "finished": "‘finished’ không đi sau ‘hope’."
+ },
+ "exam-b1-part5-08/q10-comparison-8": {
+  "hard": "‘hard’ cần dạng so sánh trước ‘than’.",
+  "hardest": "‘hardest’ là so sánh nhất.",
+  "more hardly": "‘more hardly’ sai; ‘hardly’ nghĩa là hầu như không."
+ },
+ "exam-b1-part5-09/q1-word-form-9": {
+  "enthusiastic": "‘enthusiastic’ là tính từ, ở đây tả ‘spoke’.",
+  "enthusiasm": "‘enthusiasm’ là danh từ.",
+  "enthusiast": "‘enthusiast’ là người đam mê."
+ },
+ "exam-b1-part5-09/q2-tense-9": {
+  "are waiting": "‘are waiting’ không đi với ‘since’.",
+  "waited": "‘waited’ là đã xong.",
+  "will wait": "‘will wait’ là tương lai."
+ },
+ "exam-b1-part5-09/q3-preposition-9": {
+  "to": "‘comply’ không đi với ‘to’.",
+  "for": "‘comply for’ không đúng.",
+  "by": "‘comply by’ không đúng."
+ },
+ "exam-b1-part5-09/q4-conjunction-9": {
+  "or": "‘or’ đi với ‘either’.",
+  "and": "‘and’ đi với ‘both’.",
+  "but": "‘but’ không đi cặp với ‘neither’."
+ },
+ "exam-b1-part5-09/q5-pronoun-9": {
+  "your": "‘your’ cần danh từ.",
+  "you": "‘you’ không chỉ sở hữu.",
+  "yourself": "‘yourself’ là phản thân, không đối với ‘mine’."
+ },
+ "exam-b1-part5-09/q6-vocabulary-9": {
+  "affect": "‘affect’ là động từ; cụm cần danh từ ‘effect’.",
+  "power": "‘take power’ là nắm quyền.",
+  "action": "‘take action’ là hành động, không nghĩa có hiệu lực."
+ },
+ "exam-b1-part5-09/q7-passive-9": {
+  "does not allow": "‘does not allow’ chủ động: việc hút thuốc không cho phép.",
+  "not allowing": "‘not allowing’ thiếu động từ.",
+  "has not allowed": "‘has not allowed’ là chủ động."
+ },
+ "exam-b1-part5-09/q8-relative-clause-9": {
+  "who": "‘who’ dùng cho người.",
+  "where": "‘where’ cần chủ ngữ riêng cho ‘opened’.",
+  "whose": "‘whose’ chỉ sở hữu."
+ },
+ "exam-b1-part5-09/q9-gerund-infinitive-9": {
+  "work": "‘be used to’ (quen) đi với V-ing.",
+  "worked": "‘worked’ không đi sau giới từ ‘to’.",
+  "have worked": "‘have worked’ không đi sau giới từ."
+ },
+ "exam-b1-part5-09/q10-comparison-9": {
+  "quicker": "‘as … as’ không dùng so sánh hơn.",
+  "quickest": "‘quickest’ là so sánh nhất.",
+  "quickly": "‘quickly’ là trạng từ; sau ‘is’ cần tính từ."
+ },
+ "exam-b1-part5-10/q1-word-form-10": {
+  "consider": "‘consider’ là động từ.",
+  "considerably": "‘considerably’ là trạng từ, không tả danh từ.",
+  "consideration": "‘consideration’ là danh từ."
+ },
+ "exam-b1-part5-10/q2-tense-10": {
+  "started": "‘started’ là quá khứ, trái với ‘next Monday’.",
+  "has started": "‘has started’ là đã bắt đầu.",
+  "had started": "‘had started’ là trước một mốc quá khứ."
+ },
+ "exam-b1-part5-10/q3-preposition-10": {
+  "since": "‘since’ đi với mốc bắt đầu.",
+  "during": "‘during’ không đi với độ dài kiểu này.",
+  "from": "‘from’ cần mốc bắt đầu và kết thúc."
+ },
+ "exam-b1-part5-10/q4-conjunction-10": {
+  "Unless": "‘Unless’ là trừ khi bạn làm xong.",
+  "Although": "‘Although’ chỉ nhượng bộ.",
+  "Whether": "‘Whether’ nêu hai khả năng."
+ },
+ "exam-b1-part5-10/q5-pronoun-10": {
+  "they": "‘they’ là chủ ngữ.",
+  "their": "‘their’ cần danh từ.",
+  "theirs": "‘theirs’ là đồ của họ."
+ },
+ "exam-b1-part5-10/q6-vocabulary-10": {
+  "experiment": "‘experiment’ là thí nghiệm.",
+  "expert": "‘expert’ là chuyên gia.",
+  "expertly": "‘expertly’ là trạng từ."
+ },
+ "exam-b1-part5-10/q7-passive-10": {
+  "have hired": "‘have hired’ chủ động: nhân viên mới không phải người tuyển.",
+  "hire": "‘hire’ là chủ động.",
+  "are hiring": "‘are hiring’ là chủ động."
+ },
+ "exam-b1-part5-10/q8-relative-clause-10": {
+  "who": "Sau giới từ ‘to’ không dùng ‘who’.",
+  "which": "‘which’ dùng cho vật.",
+  "whose": "‘whose’ chỉ sở hữu."
+ },
+ "exam-b1-part5-10/q9-gerund-infinitive-10": {
+  "book": "Sau ‘by’ cần V-ing.",
+  "to book": "Sau giới từ không dùng ‘to V’.",
+  "booked": "‘booked’ là quá khứ."
+ },
+ "exam-b1-part5-10/q10-comparison-10": {
+  "quiet": "‘quiet’ chưa so sánh trước ‘than’.",
+  "quietest": "‘quietest’ là so sánh nhất.",
+  "most quiet": "‘most quiet’ cũng là so sánh nhất."
+ },
+ "exam-b1-part5-11/q1-word-form-11": {
+  "expand": "‘expand’ là động từ.",
+  "expansive": "‘expansive’ là tính từ (rộng).",
+  "expanded": "‘expanded’ là quá khứ hoặc tính từ."
+ },
+ "exam-b1-part5-11/q2-tense-11": {
+  "has worked": "‘has worked’ tính đến nay, không đến tháng Ba tới.",
+  "worked": "‘worked’ là quá khứ.",
+  "works": "‘works’ là hiện tại."
+ },
+ "exam-b1-part5-11/q3-preposition-11": {
+  "because": "‘because’ cần ‘of’ trước cụm danh từ.",
+  "despite": "‘despite’ nghĩa là bất chấp.",
+  "although": "‘although’ cần mệnh đề."
+ },
+ "exam-b1-part5-11/q4-conjunction-11": {
+  "or": "‘or’ đi với ‘either’.",
+  "nor": "‘nor’ đi với ‘neither’.",
+  "but": "‘but’ không đi cặp với ‘both’."
+ },
+ "exam-b1-part5-11/q5-pronoun-11": {
+  "us": "‘us’ không dùng để nhấn mạnh tự làm.",
+  "our": "‘our’ cần danh từ.",
+  "we": "‘we’ không đứng cuối câu như vậy."
+ },
+ "exam-b1-part5-11/q6-vocabulary-11": {
+  "preserve": "‘preserve’ là bảo tồn.",
+  "deserve": "‘deserve’ là xứng đáng.",
+  "conserve": "‘conserve’ là tiết kiệm tài nguyên."
+ },
+ "exam-b1-part5-11/q7-passive-11": {
+  "deliver": "‘deliver’ chủ động: bưu kiện không tự giao.",
+  "delivering": "‘delivering’ sai sau ‘should’.",
+  "delivered": "‘delivered’ thiếu ‘be’."
+ },
+ "exam-b1-part5-11/q8-relative-clause-11": {
+  "which": "‘which’ dùng cho vật.",
+  "whose": "‘whose’ cần danh từ đi sau.",
+  "whom": "‘whom’ là tân ngữ, đây là chủ ngữ."
+ },
+ "exam-b1-part5-11/q9-gerund-infinitive-11": {
+  "signing": "‘refuse’ không đi với V-ing.",
+  "sign": "Thiếu ‘to’.",
+  "signed": "‘signed’ không đi sau ‘refused’."
+ },
+ "exam-b1-part5-11/q10-comparison-11": {
+  "better": "‘better’ là so sánh hơn, ở đây so ba đề nghị.",
+  "good": "‘good’ chưa so sánh.",
+  "well": "‘well’ là trạng từ."
+ },
+ "exam-b1-part5-12/q1-word-form-12": {
+  "significant": "‘significant’ là tính từ, ở đây bổ nghĩa ‘lower’.",
+  "significance": "‘significance’ là danh từ.",
+  "signify": "‘signify’ là động từ."
+ },
+ "exam-b1-part5-12/q2-tense-12": {
+  "already leaves": "‘already leaves’ là hiện tại.",
+  "will already leave": "‘will already leave’ là tương lai.",
+  "has already left": "‘has already left’ tính đến hiện tại, không đến lúc ‘I called’."
+ },
+ "exam-b1-part5-12/q3-preposition-12": {
+  "under": "‘under receipt’ không nghĩa khi nhận.",
+  "over": "‘over’ không chỉ thời điểm này.",
+  "above": "‘above’ là ở phía trên."
+ },
+ "exam-b1-part5-12/q4-conjunction-12": {
+  "therefore": "‘therefore’ nói cũ nên chạy tốt, vô lý.",
+  "because": "‘because’ nêu lý do.",
+  "unless": "‘unless’ là trừ khi."
+ },
+ "exam-b1-part5-12/q5-pronoun-12": {
+  "it's": "‘it's’ = ‘it is’.",
+  "it": "‘it’ không chỉ sở hữu.",
+  "itself": "‘itself’ là phản thân."
+ },
+ "exam-b1-part5-12/q6-vocabulary-12": {
+  "wide": "‘wide to’ không nghĩa cho tham gia.",
+  "public": "‘public’ đi với ‘to the public’, không nói mở cho nhân viên.",
+  "clear": "‘clear to’ nghĩa là dễ hiểu với ai."
+ },
+ "exam-b1-part5-12/q7-passive-12": {
+  "cancelled": "‘cancelled’ chủ động: cuộc họp không tự huỷ.",
+  "has cancelled": "‘has cancelled’ là chủ động.",
+  "was cancelling": "‘was cancelling’ là chủ động."
+ },
+ "exam-b1-part5-12/q8-relative-clause-12": {
+  "which": "‘which’ cần giới từ như ‘in which’.",
+  "who": "‘who’ dùng cho người.",
+  "whose": "‘whose’ chỉ sở hữu."
+ },
+ "exam-b1-part5-12/q9-gerund-infinitive-12": {
+  "to send": "‘remember to send’ là nhớ để gửi, còn đây nhớ việc đã gửi.",
+  "send": "Thiếu -ing.",
+  "sent": "‘sent’ không đi trực tiếp sau ‘remember’ như vậy."
+ },
+ "exam-b1-part5-12/q10-comparison-12": {
+  "most": "‘most’ là so sánh nhất.",
+  "many": "‘many’ dùng với danh từ đếm được.",
+  "much": "‘much’ chưa so sánh, không đi với ‘than’."
+ },
+ "exam-b1-part5-13/q1-word-form-13": {
+  "responsibility": "‘responsibility’ là danh từ.",
+  "responsibly": "‘responsibly’ là trạng từ.",
+  "respond": "‘respond’ là động từ."
+ },
+ "exam-b1-part5-13/q2-tense-13": {
+  "went to": "‘went to’ là quá khứ.",
+  "has gone to": "‘has gone to’ là đã đi.",
+  "goes to": "‘goes to’ không diễn tả dự đoán."
+ },
+ "exam-b1-part5-13/q3-preposition-13": {
+  "on": "‘succeed on’ không đúng.",
+  "at": "‘succeed at’ ít dùng với V-ing kết quả ở đây; cụm chuẩn là ‘succeed in’.",
+  "for": "‘succeed for’ không đúng."
+ },
+ "exam-b1-part5-13/q4-conjunction-13": {
+  "However": "‘However’ chỉ trái ngược, còn mua ít là hệ quả.",
+  "Unless": "‘Unless’ là trừ khi.",
+  "Although": "‘Although’ không đứng riêng với dấu phẩy như vậy."
+ },
+ "exam-b1-part5-13/q5-pronoun-13": {
+  "us": "‘us’ không đứng trước danh từ chỉ sở hữu.",
+  "ours": "‘ours’ đứng một mình.",
+  "we": "‘we’ là chủ ngữ."
+ },
+ "exam-b1-part5-13/q6-vocabulary-13": {
+  "suspect": "‘suspect’ là nghi ngờ.",
+  "suppose": "‘suppose’ là cho rằng.",
+  "suggest": "‘suggest’ là đề nghị."
+ },
+ "exam-b1-part5-13/q7-passive-13": {
+  "make": "‘make’ chủ động: sản phẩm không tự làm.",
+  "making": "‘making’ thiếu ‘are’.",
+  "have made": "‘have made’ là chủ động."
+ },
+ "exam-b1-part5-13/q8-relative-clause-13": {
+  "who": "‘who’ dùng cho người.",
+  "whose": "‘whose’ chỉ sở hữu.",
+  "where": "‘where’ chỉ nơi chốn."
+ },
+ "exam-b1-part5-13/q9-gerund-infinitive-13": {
+  "meeting": "‘manage’ không đi với V-ing.",
+  "meet": "Thiếu ‘to’.",
+  "met": "‘met’ không đi sau ‘managed’."
+ },
+ "exam-b1-part5-13/q10-comparison-13": {
+  "far": "‘far’ chưa so sánh trước ‘than’.",
+  "farthest": "‘farthest’ là so sánh nhất.",
+  "the farthest": "‘the farthest’ không đi với ‘than’."
+ },
+ "exam-b1-part5-14/q1-word-form-14": {
+  "inconvenient": "‘inconvenient’ là tính từ; sau ‘any’ cần danh từ.",
+  "inconveniently": "‘inconveniently’ là trạng từ.",
+  "convenient": "‘convenient’ là tính từ và nghĩa ngược."
+ },
+ "exam-b1-part5-14/q2-tense-14": {
+  "rises": "‘rises’ không đi với ‘last month’.",
+  "has risen": "‘has risen’ cũng không đi với mốc đã qua.",
+  "will rise": "‘will rise’ là tương lai."
+ },
+ "exam-b1-part5-14/q3-preposition-14": {
+  "between": "‘between’ đi với ‘and’, không với ‘to’.",
+  "since": "‘since’ chỉ mốc quá khứ.",
+  "at": "‘at’ không chỉ khoảng ngày."
+ },
+ "exam-b1-part5-14/q4-conjunction-14": {
+  "unless": "‘unless’ là trừ khi.",
+  "although": "‘although’ chỉ nhượng bộ.",
+  "because": "‘because’ coi phòng chắc chắn còn."
+ },
+ "exam-b1-part5-14/q5-pronoun-14": {
+  "them": "‘them’ không chỉ sở hữu.",
+  "theirs": "‘theirs’ đứng một mình.",
+  "they": "‘they’ là chủ ngữ."
+ },
+ "exam-b1-part5-14/q6-vocabulary-14": {
+  "proceed": "‘proceed’ là tiếp tục, không có tân ngữ kiểu này.",
+  "progress": "‘progress’ là tiến triển.",
+  "produce": "‘produce’ là sản xuất."
+ },
+ "exam-b1-part5-14/q7-passive-14": {
+  "had sold": "‘had sold’ chủ động: vé không tự bán.",
+  "sold": "‘sold’ chủ động hoặc không đủ nghĩa đã xong trước đó.",
+  "were selling": "‘were selling’ là đang bán."
+ },
+ "exam-b1-part5-14/q8-relative-clause-14": {
+  "who": "‘who’ không chỉ sở hữu ‘advice’.",
+  "whom": "‘whom’ là tân ngữ.",
+  "which": "‘which’ dùng cho vật."
+ },
+ "exam-b1-part5-14/q9-gerund-infinitive-14": {
+  "complete": "Sau giới từ ‘for’ cần V-ing.",
+  "to complete": "Sau giới từ không dùng ‘to V’.",
+  "completed": "‘completed’ là quá khứ."
+ },
+ "exam-b1-part5-14/q10-comparison-14": {
+  "more": "‘more’ không đi với ‘lighter’ vốn đã so sánh hơn.",
+  "most": "‘most’ là so sánh nhất.",
+  "many": "‘many’ dùng với danh từ đếm được."
+ },
+ "exam-b1-part5-15/q1-word-form-15": {
+  "access": "‘access’ là danh từ hoặc động từ.",
+  "accessibly": "‘accessibly’ là trạng từ.",
+  "accessibility": "‘accessibility’ là danh từ."
+ },
+ "exam-b1-part5-15/q2-tense-15": {
+  "sent": "‘sent’ là quá khứ, còn việc chờ số liệu ở tương lai.",
+  "had sent": "‘had sent’ là trước một mốc quá khứ.",
+  "was sending": "‘was sending’ là quá khứ."
+ },
+ "exam-b1-part5-15/q3-preposition-15": {
+  "on": "‘on e-mail’ không dùng cho cách gửi.",
+  "with": "‘with e-mail’ không nêu phương tiện gửi.",
+  "at": "‘at e-mail’ không đúng."
+ },
+ "exam-b1-part5-15/q4-conjunction-15": {
+  "Although": "‘Although’ nghĩa là dù thành công.",
+  "Unless": "‘Unless’ là trừ khi.",
+  "Whereas": "‘Whereas’ chỉ đối lập."
+ },
+ "exam-b1-part5-15/q5-pronoun-15": {
+  "them": "‘by them’ nghĩa là do người khác.",
+  "their": "‘their’ cần danh từ.",
+  "they": "‘they’ không đứng sau ‘by’."
+ },
+ "exam-b1-part5-15/q6-vocabulary-15": {
+  "proposed": "‘proposed’ là được đề xuất, không nghĩa đã lên chức.",
+  "provided": "‘provided’ là cung cấp.",
+  "produced": "‘produced’ là sản xuất."
+ },
+ "exam-b1-part5-15/q7-passive-15": {
+  "will replace": "‘will replace’ chủ động: phần mềm cũ bị thay.",
+  "replaces": "‘replaces’ là chủ động.",
+  "replaced": "‘replaced’ chủ động hoặc thiếu ‘be’."
+ },
+ "exam-b1-part5-15/q8-relative-clause-15": {
+  "whose": "‘whose’ cần danh từ đi sau.",
+  "where": "‘where’ chỉ nơi chốn.",
+  "what": "‘what’ không dùng sau danh từ ‘supplier’."
+ },
+ "exam-b1-part5-15/q9-gerund-infinitive-15": {
+  "hiring": "‘plan’ đi với ‘to V’.",
+  "hire": "Thiếu ‘to’.",
+  "hired": "‘hired’ không đi sau ‘plans’."
+ },
+ "exam-b1-part5-15/q10-comparison-15": {
+  "short": "‘short’ chưa so sánh trước ‘than’.",
+  "shortest": "‘shortest’ là so sánh nhất.",
+  "most short": "‘most short’ sai và không đi với ‘than’."
+ }
+}

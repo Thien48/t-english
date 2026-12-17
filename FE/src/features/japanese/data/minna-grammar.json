@@ -1638,7 +1638,14 @@
     "で"
    ],
    "answer": 0,
-   "explanation": "N1 は N2 です: は đánh dấu chủ đề."
+   "explanation": "N1 は N2 です: は đánh dấu chủ đề.",
+   "optionNotes": [
+    null,
+    "を đánh dấu tân ngữ của động từ; câu N1 は N2 です không có động từ.",
+    "へ chỉ hướng đi.",
+    "で chỉ nơi hành động hoặc phương tiện."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 1,
@@ -1650,7 +1657,14 @@
     "が"
    ],
    "answer": 0,
-   "explanation": "も = cũng."
+   "explanation": "も = cũng.",
+   "optionNotes": [
+    null,
+    "は đúng ngữ pháp nhưng mất ý “cũng” sau câu về Miller.",
+    "の nối hai danh từ, không đánh dấu chủ đề.",
+    "が không dùng để nói “tôi cũng là…” sau câu trước."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 1,
@@ -1662,7 +1676,14 @@
     "ますか"
    ],
    "answer": 0,
-   "explanation": "Câu hỏi: ～ですか."
+   "explanation": "Câu hỏi: ～ですか.",
+   "optionNotes": [
+    null,
+    "です là câu khẳng định; có từ để hỏi なんさい thì cuối câu cần か.",
+    "じゃありません là phủ định, không hợp với từ để hỏi.",
+    "ますか dùng sau động từ, không sau danh từ なんさい."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 2,
@@ -1674,7 +1695,14 @@
     "も"
    ],
    "answer": 0,
-   "explanation": "N1 の N2: cái ô của ai."
+   "explanation": "N1 の N2: cái ô của ai.",
+   "optionNotes": [
+    null,
+    "は đánh dấu chủ đề, không nối だれ với かさ.",
+    "が đánh dấu chủ ngữ, không nối hai danh từ.",
+    "も là “cũng”, không nối hai danh từ."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 2,
@@ -1686,7 +1714,14 @@
     "こちら"
    ],
    "answer": 0,
-   "explanation": "この + danh từ; これ đứng một mình."
+   "explanation": "この + danh từ; これ đứng một mình.",
+   "optionNotes": [
+    null,
+    "これ đứng một mình, không đứng trước danh từ ほん.",
+    "ここ là “chỗ này”, không đứng trước danh từ.",
+    "こちら là “phía này/vị này”, không đứng trước danh từ."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 3,
@@ -1698,7 +1733,14 @@
     "なん"
    ],
    "answer": 0,
-   "explanation": "どこ = ở đâu."
+   "explanation": "どこ = ở đâu.",
+   "optionNotes": [
+    null,
+    "どれ hỏi “cái nào” trong nhiều vật, không hỏi vị trí.",
+    "だれ hỏi “ai”.",
+    "なん hỏi “cái gì”."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 3,
@@ -1710,7 +1752,14 @@
     "どこ"
    ],
    "answer": 0,
-   "explanation": "いくら = bao nhiêu tiền."
+   "explanation": "いくら = bao nhiêu tiền.",
+   "optionNotes": [
+    null,
+    "いくつ hỏi số lượng hoặc tuổi; câu trả lời là giá tiền.",
+    "なんじ hỏi giờ.",
+    "どこ hỏi nơi chốn."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 4,
@@ -1722,7 +1771,14 @@
     "へ"
    ],
    "answer": 0,
-   "explanation": "Thời điểm cụ thể + に."
+   "explanation": "Thời điểm cụ thể + に.",
+   "optionNotes": [
+    null,
+    "で chỉ nơi hành động; thời điểm cụ thể dùng に.",
+    "を đánh dấu tân ngữ.",
+    "へ chỉ hướng đi."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 4,
@@ -1734,7 +1790,14 @@
     "で／で"
    ],
    "answer": 0,
-   "explanation": "から～まで: từ… đến…"
+   "explanation": "から～まで: từ… đến…",
+   "optionNotes": [
+    null,
+    "Đảo thứ tự: mốc bắt đầu (9 giờ) đi với から, mốc kết thúc với まで.",
+    "に chỉ một thời điểm, không nói khoảng “từ… đến…”.",
+    "で không chỉ mốc thời gian."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 4,
@@ -1746,7 +1809,14 @@
     "しましょう"
    ],
    "answer": 0,
-   "explanation": "きのう (hôm qua) → quá khứ ～ました."
+   "explanation": "きのう (hôm qua) → quá khứ ～ました.",
+   "optionNotes": [
+    null,
+    "します là hiện tại/tương lai; きのう cần quá khứ.",
+    "しません là phủ định hiện tại.",
+    "しましょう là lời rủ, không nói chuyện hôm qua."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 5,
@@ -1758,7 +1828,14 @@
     "の"
    ],
    "answer": 0,
-   "explanation": "Địa điểm + へ + いきます."
+   "explanation": "Địa điểm + へ + いきます.",
+   "optionNotes": [
+    null,
+    "を đánh dấu tân ngữ; nơi đến với いきます dùng へ.",
+    "で chỉ nơi hành động diễn ra, không phải nơi đến.",
+    "の nối hai danh từ."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 5,
@@ -1770,7 +1847,14 @@
     "と"
    ],
    "answer": 0,
-   "explanation": "Phương tiện + で."
+   "explanation": "Phương tiện + で.",
+   "optionNotes": [
+    null,
+    "に chỉ đích đến; phương tiện dùng で.",
+    "を đánh dấu tân ngữ.",
+    "と là “cùng với (ai)”."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 5,
@@ -1782,7 +1866,14 @@
     "が"
    ],
    "answer": 0,
-   "explanation": "と = cùng với ai."
+   "explanation": "と = cùng với ai.",
+   "optionNotes": [
+    null,
+    "を đánh dấu tân ngữ; người đi cùng dùng と.",
+    "で chỉ nơi hoặc phương tiện.",
+    "が đánh dấu chủ ngữ, nhưng chủ ngữ ở đây là “tôi”."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 6,
@@ -1794,7 +1885,14 @@
     "ましょう"
    ],
    "answer": 0,
-   "explanation": "Rủ rê: ～ませんか."
+   "explanation": "Rủ rê: ～ませんか.",
+   "optionNotes": [
+    null,
+    "みますか là câu hỏi thường, không phải lời rủ.",
+    "みましたか hỏi về quá khứ.",
+    "みましょうか là “để tôi xem nhé / ta xem nhé?”, không phải mẫu rủ ～ませんか."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 6,
@@ -1806,7 +1904,14 @@
     "を"
    ],
    "answer": 0,
-   "explanation": "Nơi diễn ra hành động + で."
+   "explanation": "Nơi diễn ra hành động + で.",
+   "optionNotes": [
+    null,
+    "に chỉ nơi tồn tại hoặc đích đến; nơi mua báo (hành động) dùng で.",
+    "へ chỉ hướng đi.",
+    "を đánh dấu tân ngữ; tân ngữ ở đây là しんぶん."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 6,
@@ -1818,7 +1923,14 @@
     "ませんか"
    ],
    "answer": 0,
-   "explanation": "～ましょう: cùng… nào."
+   "explanation": "～ましょう: cùng… nào.",
+   "optionNotes": [
+    null,
+    "やすみません là “không nghỉ”.",
+    "やすみませんでした là “đã không nghỉ”.",
+    "やすみませんか là lời rủ dạng hỏi; ちょっと…ましょう là “cùng nghỉ chút nào”."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 7,
@@ -1830,7 +1942,14 @@
     "と"
    ],
    "answer": 0,
-   "explanation": "Công cụ + で."
+   "explanation": "Công cụ + で.",
+   "optionNotes": [
+    null,
+    "を đánh dấu tân ngữ (ごはん đã có を).",
+    "に chỉ đích đến.",
+    "と là “cùng với”."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 7,
@@ -1842,7 +1961,14 @@
     "が"
    ],
    "answer": 0,
-   "explanation": "Người nhận + に + あげます."
+   "explanation": "Người nhận + に + あげます.",
+   "optionNotes": [
+    null,
+    "を đánh dấu vật được tặng (はな đã có を).",
+    "で chỉ nơi hoặc phương tiện.",
+    "が không đánh dấu người nhận."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 7,
@@ -1854,7 +1980,14 @@
     "とても"
    ],
    "answer": 0,
-   "explanation": "いいえ、まだです: chưa."
+   "explanation": "いいえ、まだです: chưa.",
+   "optionNotes": [
+    null,
+    "もう là “đã rồi”, trái với いいえ.",
+    "よく là “thường, giỏi”.",
+    "とても là “rất”."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 8,
@@ -1866,7 +1999,14 @@
     "にぎやかの"
    ],
    "answer": 0,
-   "explanation": "Tính từ な + な + danh từ."
+   "explanation": "Tính từ な + な + danh từ.",
+   "optionNotes": [
+    null,
+    "Tính từ な đứng trước danh từ phải giữ な.",
+    "にぎやか là tính từ な, không có đuôi い.",
+    "Tính từ な không dùng の trước danh từ."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 8,
@@ -1878,7 +2018,14 @@
     "いないです"
    ],
    "answer": 0,
-   "explanation": "あまり + phủ định; tính từ い: ～くないです."
+   "explanation": "あまり + phủ định; tính từ い: ～くないです.",
+   "optionNotes": [
+    null,
+    "さむい là tính từ い; phủ định là さむくない, không phải じゃありません.",
+    "さむくです không phải dạng đúng.",
+    "さむいないです không phải dạng đúng."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 8,
@@ -1890,7 +2037,14 @@
     "くありません"
    ],
    "answer": 0,
-   "explanation": "Tính từ な phủ định: じゃありません."
+   "explanation": "Tính từ な phủ định: じゃありません.",
+   "optionNotes": [
+    null,
+    "くないです là phủ định của tính từ い; しずか là tính từ な.",
+    "しずかないです không phải dạng đúng.",
+    "しずかくありません không phải dạng đúng."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 9,
@@ -1902,7 +2056,14 @@
     "で"
    ],
    "answer": 0,
-   "explanation": "N が すきです."
+   "explanation": "N が すきです.",
+   "optionNotes": [
+    null,
+    "を không đi với すきです; đối tượng được thích dùng が.",
+    "に không đi với すきです.",
+    "で không đi với すきです."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 9,
@@ -1914,7 +2075,14 @@
     "も"
    ],
    "answer": 0,
-   "explanation": "～から: vì… nên…"
+   "explanation": "～から: vì… nên…",
+   "optionNotes": [
+    null,
+    "が nối hai vế trái ngược (nhưng), không nêu lý do.",
+    "と là “và / hễ… thì”, không nêu lý do ở đây.",
+    "も là “cũng”."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 9,
@@ -1926,7 +2094,14 @@
     "だいたい"
    ],
    "answer": 0,
-   "explanation": "ぜんぜん + phủ định."
+   "explanation": "ぜんぜん + phủ định.",
+   "optionNotes": [
+    null,
+    "よく + わかりません không nói “hoàn toàn không”.",
+    "たくさん là “nhiều”, không đi với わかりません.",
+    "だいたい là “đại khái” và thường đi với khẳng định."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 10,
@@ -1938,7 +2113,14 @@
     "へ"
    ],
    "answer": 0,
-   "explanation": "Nơi tồn tại + に あります."
+   "explanation": "Nơi tồn tại + に あります.",
+   "optionNotes": [
+    null,
+    "で chỉ nơi hành động; nơi tồn tại dùng に.",
+    "を đánh dấu tân ngữ.",
+    "へ chỉ hướng đi."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 10,
@@ -1950,7 +2132,14 @@
     "は"
    ],
    "answer": 0,
-   "explanation": "N が います (người, động vật)."
+   "explanation": "N が います (người, động vật).",
+   "optionNotes": [
+    null,
+    "を đánh dấu tân ngữ; người tồn tại dùng が います.",
+    "で chỉ nơi hành động.",
+    "は dùng khi nói về chủ đề đã biết; câu giới thiệu “có trẻ em” dùng が."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 10,
@@ -1962,7 +2151,14 @@
     "いきます"
    ],
    "answer": 0,
-   "explanation": "Động vật → います."
+   "explanation": "Động vật → います.",
+   "optionNotes": [
+    null,
+    "あります dùng cho đồ vật, không dùng cho mèo.",
+    "です không hỏi “ở đâu” với どこに.",
+    "いきます là “đi”, không phải tồn tại."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 11,
@@ -1974,7 +2170,14 @@
     "みっつで"
    ],
    "answer": 0,
-   "explanation": "Số lượng đứng trước động từ, không cần trợ từ."
+   "explanation": "Số lượng đứng trước động từ, không cần trợ từ.",
+   "optionNotes": [
+    null,
+    "Số lượng đứng trước động từ không cần に.",
+    "Số lượng không đi với を; を đã đánh dấu りんご.",
+    "Số lượng không đi với で ở đây."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 11,
@@ -1986,7 +2189,14 @@
     "します"
    ],
    "answer": 0,
-   "explanation": "かかります: mất (thời gian)."
+   "explanation": "かかります: mất (thời gian).",
+   "optionNotes": [
+    null,
+    "あります là “có”, không nói thời gian di chuyển.",
+    "います dùng cho người/động vật tồn tại.",
+    "します là “làm”."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 12,
@@ -1998,7 +2208,14 @@
     "いかったです"
    ],
    "answer": 0,
-   "explanation": "Quá khứ tính từ い: ～かったです."
+   "explanation": "Quá khứ tính từ い: ～かったです.",
+   "optionNotes": [
+    null,
+    "さむいでした sai: tính từ い chia quá khứ là ～かった.",
+    "さむくでした không phải dạng đúng.",
+    "さむいかったです thừa い."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 12,
@@ -2010,7 +2227,14 @@
     "まで"
    ],
    "answer": 0,
-   "explanation": "N1 は N2 より A."
+   "explanation": "N1 は N2 より A.",
+   "optionNotes": [
+    null,
+    "ほう dùng trong mẫu ～のほうが, không đứng ngay sau バス.",
+    "から là “từ”.",
+    "まで là “đến”."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 12,
@@ -2022,7 +2246,14 @@
     "とても"
    ],
    "answer": 0,
-   "explanation": "いちばん = nhất."
+   "explanation": "いちばん = nhất.",
+   "optionNotes": [
+    null,
+    "より dùng để so sánh hai thứ, không hỏi “nhất”.",
+    "ほう dùng khi so sánh hai thứ.",
+    "とても là “rất”, không phải so sánh nhất."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 13,
@@ -2034,7 +2265,14 @@
     "で"
    ],
    "answer": 0,
-   "explanation": "N が ほしいです."
+   "explanation": "N が ほしいです.",
+   "optionNotes": [
+    null,
+    "を không đi với ほしいです; vật muốn có dùng が.",
+    "に không đi với ほしいです.",
+    "で không đi với ほしいです."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 13,
@@ -2046,7 +2284,14 @@
     "て"
    ],
    "answer": 0,
-   "explanation": "V(bỏ ます) + たいです."
+   "explanation": "V(bỏ ます) + たいです.",
+   "optionNotes": [
+    null,
+    "いきたく là dạng nối (たくない…), không đứng trước です.",
+    "いきますです thừa です.",
+    "いきてです không phải dạng đúng."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 13,
@@ -2058,7 +2303,14 @@
     "を"
    ],
    "answer": 0,
-   "explanation": "V(bỏ ます) に いきます: đi để làm gì."
+   "explanation": "V(bỏ ます) に いきます: đi để làm gì.",
+   "optionNotes": [
+    null,
+    "へ chỉ hướng đi; mục đích “đi để làm” dùng に.",
+    "で chỉ nơi hành động.",
+    "を đánh dấu tân ngữ."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 14,
@@ -2070,7 +2322,14 @@
     "とった"
    ],
    "answer": 0,
-   "explanation": "とります (I, り→って) → とって."
+   "explanation": "とります (I, り→って) → とって.",
+   "optionNotes": [
+    null,
+    "とりて sai: とります là động từ nhóm I đuôi り → って.",
+    "とて thiếu っ.",
+    "とった là thể た, không đi với ください."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 14,
@@ -2082,7 +2341,14 @@
     "ください"
    ],
    "answer": 0,
-   "explanation": "V て います: đang làm."
+   "explanation": "V て います: đang làm.",
+   "optionNotes": [
+    null,
+    "あります dùng cho đồ vật; “đang làm” là ～ています.",
+    "かけてします không có nghĩa.",
+    "かけてください là lời nhờ, không nói ai đó đang làm."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 14,
@@ -2094,7 +2360,14 @@
     "ます"
    ],
    "answer": 0,
-   "explanation": "V ましょうか: để tôi làm giúp nhé?"
+   "explanation": "V ましょうか: để tôi làm giúp nhé?",
+   "optionNotes": [
+    null,
+    "よびませんか là lời rủ người kia cùng gọi; “để tôi gọi nhé” là ～ましょうか.",
+    "よびましたか hỏi về quá khứ.",
+    "よびますか chỉ hỏi người kia có gọi không."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 15,
@@ -2106,7 +2379,14 @@
     "よく"
    ],
    "answer": 0,
-   "explanation": "V ても いいですか: xin phép."
+   "explanation": "V ても いいですか: xin phép.",
+   "optionNotes": [
+    null,
+    "いけない dùng trong ～てはいけない (cấm), không trong ～てもいいですか.",
+    "だめ dùng với ～てはだめ, không trong ～てもいいですか.",
+    "よく là trạng từ, không đứng trước です ở đây."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 15,
@@ -2118,7 +2398,14 @@
     "います"
    ],
    "answer": 0,
-   "explanation": "V ては いけません: cấm."
+   "explanation": "V ては いけません: cấm.",
+   "optionNotes": [
+    null,
+    "いいです sau ～ては không có nghĩa “cấm”; xin phép là ～てもいいです.",
+    "ください đi với thể て, không với ～ては.",
+    "います sau ～ては không có nghĩa."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 15,
@@ -2130,7 +2417,14 @@
     "いきます"
    ],
    "answer": 0,
-   "explanation": "すんで います: (trạng thái) đang sống."
+   "explanation": "すんで います: (trạng thái) đang sống.",
+   "optionNotes": [
+    null,
+    "あります dùng cho đồ vật; trạng thái sống ở đâu là すんでいます.",
+    "すんでます thiếu い (văn viết chuẩn là います).",
+    "すんでいきます là “sống dần”, không phải “đang sống”."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 16,
@@ -2142,7 +2436,14 @@
     "いて"
    ],
    "answer": 0,
-   "explanation": "Tính từ い nối câu: ～くて."
+   "explanation": "Tính từ い nối câu: ～くて.",
+   "optionNotes": [
+    null,
+    "ひろい là tính từ い; nối câu là ひろくて, không phải ひろいで.",
+    "ひろくで không phải dạng đúng.",
+    "ひろいて không phải dạng đúng."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 16,
@@ -2154,7 +2455,14 @@
     "ながら"
    ],
    "answer": 0,
-   "explanation": "V て から: sau khi."
+   "explanation": "V て から: sau khi.",
+   "optionNotes": [
+    null,
+    "まえに đi với thể từ điển (おわる まえに), không với thể て.",
+    "とき không đi sau thể て.",
+    "ながら đi với gốc ます (～ながら), không với thể て."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 16,
@@ -2166,7 +2474,14 @@
     "な"
    ],
    "answer": 0,
-   "explanation": "Tính từ な nối câu: ～で."
+   "explanation": "Tính từ な nối câu: ～で.",
+   "optionNotes": [
+    null,
+    "きれい là tính từ な; nối câu dùng で, không phải くて.",
+    "に dùng khi bổ nghĩa động từ (きれいに), không nối câu.",
+    "な dùng trước danh từ, không nối câu."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 17,
@@ -2178,7 +2493,14 @@
     "ない"
    ],
    "answer": 0,
-   "explanation": "V ないで ください: xin đừng."
+   "explanation": "V ないで ください: xin đừng.",
+   "optionNotes": [
+    null,
+    "とらなくて nêu lý do/không cần, không dùng với ください để cấm.",
+    "とらなければ đi với なりません (phải).",
+    "とらない ください thiếu で."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 17,
@@ -2190,7 +2512,14 @@
     "ない"
    ],
    "answer": 0,
-   "explanation": "V なければ なりません: phải."
+   "explanation": "V なければ なりません: phải.",
+   "optionNotes": [
+    null,
+    "のまないで dùng với ください (đừng uống).",
+    "のまなくても đi với いいです (không cần).",
+    "のまない なりません thiếu ければ."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 17,
@@ -2202,7 +2531,14 @@
     "ない"
    ],
    "answer": 0,
-   "explanation": "きます → こない; V なくても いいです: không cần."
+   "explanation": "きます → こない; V なくても いいです: không cần.",
+   "optionNotes": [
+    null,
+    "こないで đi với ください (đừng đến).",
+    "こなければ đi với なりません (phải).",
+    "こない いいです thiếu くても."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 18,
@@ -2214,7 +2550,14 @@
     "ものが"
    ],
    "answer": 0,
-   "explanation": "V(từ điển) ことが できます."
+   "explanation": "V(từ điển) ことが できます.",
+   "optionNotes": [
+    null,
+    "Mẫu khả năng là ～ことができます; trợ từ là が, không phải を.",
+    "のが できます không phải mẫu chuẩn chỉ khả năng ở N5.",
+    "もの là “đồ vật”, không danh từ hóa hành động."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 18,
@@ -2226,7 +2569,14 @@
     "とき"
    ],
    "answer": 0,
-   "explanation": "V(từ điển) まえに: trước khi."
+   "explanation": "V(từ điển) まえに: trước khi.",
+   "optionNotes": [
+    null,
+    "あとで đi với thể た (ねた あとで); ねる あとで sai.",
+    "てから đi với thể て (ねてから).",
+    "とき dùng được về ngữ pháp nhưng nghĩa “lúc ngủ” không hợp với đánh răng trước đó."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 18,
@@ -2238,7 +2588,14 @@
     "に"
    ],
    "answer": 0,
-   "explanation": "N の まえに."
+   "explanation": "N の まえに.",
+   "optionNotes": [
+    null,
+    "を không đứng giữa danh từ và まえに.",
+    "が không đứng giữa danh từ và まえに.",
+    "に không đứng giữa danh từ và まえに."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 19,
@@ -2250,7 +2607,14 @@
     "ものが"
    ],
    "answer": 0,
-   "explanation": "V た ことが あります: đã từng."
+   "explanation": "V た ことが あります: đã từng.",
+   "optionNotes": [
+    null,
+    "Mẫu “đã từng” là ～たことがあります với が, không phải を.",
+    "のが あります không phải mẫu “đã từng”.",
+    "もの là “đồ vật”."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 19,
@@ -2262,7 +2626,14 @@
     "みる"
    ],
    "answer": 0,
-   "explanation": "～たり～たり します."
+   "explanation": "～たり～たり します.",
+   "optionNotes": [
+    null,
+    "みて không theo mẫu ～たり～たりします.",
+    "みた thiếu り.",
+    "みる là thể từ điển."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 19,
@@ -2274,7 +2645,14 @@
     "い"
    ],
    "answer": 0,
-   "explanation": "Tính từ い → ～く なります."
+   "explanation": "Tính từ い → ～く なります.",
+   "optionNotes": [
+    null,
+    "に dùng với tính từ な hoặc danh từ (しずかに なります).",
+    "くて là thể nối câu, không đi với なります.",
+    "さむい なりました thiếu く."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 20,
@@ -2286,7 +2664,14 @@
     "ひまい"
    ],
    "answer": 0,
-   "explanation": "Thể thông thường của tính từ な: ～だ."
+   "explanation": "Thể thông thường của tính từ な: ～だ.",
+   "optionNotes": [
+    null,
+    "ひまです là thể lịch sự, trong câu thân mật dùng ひまだ.",
+    "ひまな dùng trước danh từ.",
+    "ひま là tính từ な, không có đuôi い."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 20,
@@ -2298,7 +2683,14 @@
     "のむ"
    ],
    "answer": 0,
-   "explanation": "Phủ định thông thường: ～ない."
+   "explanation": "Phủ định thông thường: ～ない.",
+   "optionNotes": [
+    null,
+    "のみません là thể lịch sự; câu thân mật dùng のまない.",
+    "のまなかった là quá khứ, câu hỏi về hiện tại.",
+    "のむ là khẳng định, trái với ううん."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 21,
@@ -2310,7 +2702,14 @@
     "ふり"
    ],
    "answer": 0,
-   "explanation": "Trước と おもいます dùng thể thông thường."
+   "explanation": "Trước と おもいます dùng thể thông thường.",
+   "optionNotes": [
+    null,
+    "ふります là thể lịch sự; trước と おもいます dùng thể thông thường.",
+    "ふって là thể て.",
+    "ふり là gốc ます."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 21,
@@ -2322,7 +2721,14 @@
     "の"
    ],
    "answer": 0,
-   "explanation": "Tính từ な thể thông thường + と: べんりだ と."
+   "explanation": "Tính từ な thể thông thường + と: べんりだ と.",
+   "optionNotes": [
+    null,
+    "です là thể lịch sự; trong lời dẫn と dùng thể thông thường べんりだ.",
+    "な dùng trước danh từ.",
+    "の không đứng sau tính từ な ở đây."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 22,
@@ -2334,7 +2740,14 @@
     "かいます"
    ],
    "answer": 0,
-   "explanation": "Mệnh đề bổ nghĩa danh từ dùng thể thông thường."
+   "explanation": "Mệnh đề bổ nghĩa danh từ dùng thể thông thường.",
+   "optionNotes": [
+    null,
+    "かいました là thể lịch sự; mệnh đề bổ nghĩa danh từ dùng thể thông thường.",
+    "かって là thể て.",
+    "かいます là thể lịch sự, và hiện tại không hợp với “cái cặp Miller mua”."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 22,
@@ -2346,7 +2759,14 @@
     "かぶって"
    ],
    "answer": 0,
-   "explanation": "めがねを かけます: đeo kính."
+   "explanation": "めがねを かけます: đeo kính.",
+   "optionNotes": [
+    null,
+    "きて (mặc) dùng cho áo.",
+    "はいて (mang) dùng cho giày, quần.",
+    "かぶって (đội) dùng cho mũ."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 23,
@@ -2358,7 +2778,14 @@
     "に"
    ],
    "answer": 0,
-   "explanation": "Tính từ な + な + とき."
+   "explanation": "Tính từ な + な + とき.",
+   "optionNotes": [
+    null,
+    "ひま là tính từ な; trước とき dùng な, không phải の.",
+    "だ không đứng trước danh từ とき.",
+    "に không đứng trước とき."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 23,
@@ -2370,7 +2797,14 @@
     "ても"
    ],
    "answer": 0,
-   "explanation": "V(từ điển) と: hễ… thì…"
+   "explanation": "V(từ điển) と: hễ… thì…",
+   "optionNotes": [
+    null,
+    "とき là “lúc”, không diễn tả kết quả tất yếu “hễ… thì”.",
+    "おしたら dùng thể た; おすたら sai.",
+    "ても là “dù”, trái nghĩa."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 23,
@@ -2382,7 +2816,14 @@
     "が"
    ],
    "answer": 0,
-   "explanation": "N の とき."
+   "explanation": "N の とき.",
+   "optionNotes": [
+    null,
+    "な dùng sau tính từ な, không sau danh từ こども.",
+    "だ không đứng trước とき.",
+    "が không nối danh từ với とき."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 24,
@@ -2394,7 +2835,14 @@
     "いました"
    ],
    "answer": 0,
-   "explanation": "Người khác làm cho mình: ～て くれます."
+   "explanation": "Người khác làm cho mình: ～て くれます.",
+   "optionNotes": [
+    null,
+    "あげました dùng khi mình làm cho người khác.",
+    "もらいました cần chủ ngữ là người nhận (わたしは ははに…).",
+    "おくっていました là “đang/đã gửi”, không nói ai được lợi."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 24,
@@ -2406,7 +2854,14 @@
     "あります"
    ],
    "answer": 0,
-   "explanation": "Được ai làm cho: N に ～て もらいます."
+   "explanation": "Được ai làm cho: N に ～て もらいます.",
+   "optionNotes": [
+    null,
+    "くれました cần người làm là chủ ngữ (やまださんが…).",
+    "かしていきました là “cho mượn rồi đi”, không hợp.",
+    "かしてあります dùng cho trạng thái đồ vật."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 25,
@@ -2418,7 +2873,14 @@
     "たり"
    ],
    "answer": 0,
-   "explanation": "V たら: nếu… thì."
+   "explanation": "V たら: nếu… thì.",
+   "optionNotes": [
+    null,
+    "ても là “dù… cũng”, không hợp với “nếu mưa thì không đi”.",
+    "ふって nối câu thường, không diễn tả điều kiện.",
+    "ふったり dùng để liệt kê."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 25,
@@ -2430,7 +2892,14 @@
     "ると"
    ],
    "answer": 0,
-   "explanation": "いくら ～ても: dù… bao nhiêu cũng."
+   "explanation": "いくら ～ても: dù… bao nhiêu cũng.",
+   "optionNotes": [
+    null,
+    "かんがえたら là “nếu nghĩ”, không đi với いくら (dù bao nhiêu).",
+    "かんがえて nối câu thường.",
+    "かんがえると là “hễ nghĩ”."
+   ],
+   "optionNotesBy": "ai"
   },
   {
    "lesson": 25,
@@ -2442,7 +2911,14 @@
     "くて"
    ],
    "answer": 0,
-   "explanation": "Tính từ い: ～くても."
+   "explanation": "Tính từ い: ～くても.",
+   "optionNotes": [
+    null,
+    "やすいても sai: tính từ い bỏ い thêm くても.",
+    "やすかったら là “nếu rẻ”, trái nghĩa với “không mua”.",
+    "やすくて là “rẻ và…”, không phải “dù rẻ”."
+   ],
+   "optionNotesBy": "ai"
   }
  ]
 }

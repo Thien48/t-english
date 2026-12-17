@@ -1,0 +1,402 @@
+{
+ "exam-part6-gym-hours/b1": {
+  "had": "‘had’ là quá khứ, còn giờ mới bắt đầu từ thứ Hai tới.",
+  "having": "‘having’ không làm động từ chính.",
+  "has had": "‘has had’ là đã có rồi."
+ },
+ "exam-part6-gym-hours/b2": {
+  "but": "‘but’ chỉ trái ngược; mở và đóng cửa là hai thông tin nối tiếp.",
+  "because": "‘because’ nói mở cửa vì đóng cửa, vô lý.",
+  "if": "‘if’ biến việc đóng cửa thành điều kiện."
+ },
+ "exam-part6-gym-hours/b3": {
+  "but": "‘but’ chỉ trái ngược.",
+  "so": "‘so’ nêu kết quả.",
+  "or": "‘or’ đưa lựa chọn."
+ },
+ "exam-part6-gym-hours/b4": {
+  "at": "‘speak at’ không chỉ người nghe.",
+  "of": "‘speak of’ là nói về.",
+  "by": "‘speak by’ không đúng."
+ },
+ "exam-part6-library-closed/b1": {
+  "close": "‘close’ sau ‘will be’ không tạo thành nghĩa đóng cửa.",
+  "closing": "‘closing’ là đang đóng, không tả trạng thái cả ngày thứ Hai.",
+  "closes": "‘closes’ không đi sau ‘will be’."
+ },
+ "exam-part6-library-closed/b2": {
+  "at": "‘at the box’ là ở cạnh thùng, không phải bỏ vào trong.",
+  "by": "‘by’ là bên cạnh.",
+  "with": "‘with’ là cùng với."
+ },
+ "exam-part6-library-closed/b3": {
+  "opened": "‘opened’ là quá khứ, còn đây là thứ Ba tới.",
+  "opening": "‘opening’ thiếu trợ động từ.",
+  "has opened": "‘has opened’ là đã mở rồi."
+ },
+ "exam-part6-library-closed/b4": {
+  "your": "‘your’ cần danh từ.",
+  "yours": "‘yours’ là đồ của bạn.",
+  "yourself": "‘yourself’ là phản thân."
+ },
+ "exam-part6-cafe-welcome/b1": {
+  "all": "‘all day’ nghĩa là suốt ngày, không phải mỗi ngày.",
+  "some": "‘some day’ là một ngày nào đó.",
+  "any": "‘any day’ là bất cứ ngày nào."
+ },
+ "exam-part6-cafe-welcome/b2": {
+  "We": "‘We’ là chủ ngữ, không đứng trước ‘customers’ theo nghĩa sở hữu.",
+  "Us": "‘Us’ là tân ngữ.",
+  "Ours": "‘Ours’ đứng một mình."
+ },
+ "exam-part6-cafe-welcome/b3": {
+  "but": "‘but’ chỉ trái ngược.",
+  "so": "‘so’ nói bánh ngon là kết quả của lời mời.",
+  "or": "‘or’ đưa lựa chọn."
+ },
+ "exam-part6-cafe-welcome/b4": {
+  "we": "‘we’ là chủ ngữ.",
+  "our": "‘our’ cần danh từ.",
+  "ours": "‘ours’ là đồ của chúng tôi."
+ },
+ "exam-part6-party-message/b1": {
+  "didn't": "‘didn't come’ là quá khứ, còn tiệc vào thứ Sáu tới.",
+  "haven't": "‘haven't’ cần ‘come’ dạng hoàn thành và nói việc đã qua.",
+  "mustn't": "‘mustn't’ là bị cấm, không phải bận."
+ },
+ "exam-part6-party-message/b2": {
+  "for": "‘work for do’ không đúng.",
+  "at": "‘at do’ không đúng.",
+  "on": "‘on do’ không đúng."
+ },
+ "exam-part6-party-message/b3": {
+  "Is": "‘Is’ không đi với ‘you’.",
+  "Do": "‘Do’ không đi với tính từ ‘free’.",
+  "Does": "‘Does’ không đi với ‘you’ và tính từ."
+ },
+ "exam-part6-party-message/b4": {
+  "to": "‘meet to lunch’ không nghĩa đi ăn trưa.",
+  "in": "‘in lunch’ không đúng.",
+  "on": "‘on lunch’ không dùng để hẹn."
+ },
+ "exam-part6-bike-city/b1": {
+  "so": "‘so’ nói đi xe đạp rồi mới muốn tiết kiệm.",
+  "but": "‘but’ chỉ trái ngược.",
+  "although": "‘although’ nghĩa là dù muốn tiết kiệm."
+ },
+ "exam-part6-bike-city/b2": {
+  "who": "‘who’ dùng cho người.",
+  "what": "‘what’ không mở mệnh đề quan hệ sau dấu phẩy.",
+  "where": "‘where’ chỉ nơi chốn."
+ },
+ "exam-part6-bike-city/b3": {
+  "show": "‘show’ thiếu -s với ‘A recent survey’.",
+  "showing": "‘showing’ không làm động từ chính.",
+  "showed": "‘showed’ là quá khứ; đáp án dùng hiện tại như ‘Experts say’ để nêu kết quả đang đúng."
+ },
+ "exam-part6-bike-city/b4": {
+  "did": "‘did’ là quá khứ.",
+  "does": "‘does’ không diễn tả dự đoán nhiều năm tới.",
+  "is": "‘is’ cần ‘to’ hoặc V-ing."
+ },
+ "exam-part6-complaint/b1": {
+  "for": "‘write for’ là viết thay hoặc viết cho.",
+  "at": "‘write at’ không đúng.",
+  "with": "‘write with’ nói dụng cụ viết."
+ },
+ "exam-part6-complaint/b2": {
+  "so": "‘so’ nói súp nguội nên phục vụ lịch sự.",
+  "because": "‘because’ nói súp nguội vì phục vụ lịch sự.",
+  "or": "‘or’ đưa lựa chọn."
+ },
+ "exam-part6-complaint/b3": {
+  "want": "‘want’ là hiện tại, còn chuyện xảy ra tối qua.",
+  "wants": "‘wants’ không đi với ‘I’.",
+  "wanting": "‘wanting’ thiếu trợ động từ."
+ },
+ "exam-part6-complaint/b4": {
+  "gratefully": "‘gratefully’ là trạng từ.",
+  "gratitude": "‘gratitude’ là danh từ.",
+  "grate": "‘grate’ là cái vỉ hoặc động từ bào."
+ },
+ "exam-part6-swim-lessons/b1": {
+  "on": "‘on’ dùng cho ngày.",
+  "at": "‘at’ dùng cho giờ.",
+  "by": "‘by’ nghĩa là trước tháng Chín."
+ },
+ "exam-part6-swim-lessons/b2": {
+  "in": "‘in’ dùng cho tháng, buổi nói chung.",
+  "at": "‘at’ dùng cho giờ.",
+  "to": "‘to’ chỉ hướng."
+ },
+ "exam-part6-swim-lessons/b3": {
+  "them": "‘them’ không chỉ sở hữu.",
+  "they": "‘they’ là chủ ngữ.",
+  "theirs": "‘theirs’ đứng một mình."
+ },
+ "exam-part6-swim-lessons/b4": {
+  "to": "‘to the café’ là đến quán, không phải xem từ đó.",
+  "of": "‘of’ không chỉ vị trí xem.",
+  "by": "‘by the café’ là bên cạnh quán; quán ở trên hồ nên xem từ trong quán."
+ },
+ "exam-part6-job-letter/b1": {
+  "to": "‘apply to’ đi với nơi nhận đơn, không với vị trí.",
+  "at": "‘apply at’ đi với nơi chốn.",
+  "of": "‘apply of’ không đúng."
+ },
+ "exam-part6-job-letter/b2": {
+  "work": "‘work’ là hiện tại, không đi với ‘for three years’ đã tích luỹ.",
+  "worked": "‘worked’ cho thấy đã nghỉ và không nối đến nay.",
+  "will work": "‘will work’ là tương lai."
+ },
+ "exam-part6-job-letter/b3": {
+  "rely": "‘rely’ là động từ.",
+  "reliably": "‘reliably’ là trạng từ.",
+  "reliability": "‘reliability’ là danh từ."
+ },
+ "exam-part6-job-letter/b4": {
+  "for": "‘look forward for’ sai.",
+  "at": "‘look forward at’ sai.",
+  "on": "‘look forward on’ sai."
+ },
+ "exam-b1-part6-car-park/b1": {
+  "since": "‘since’ chỉ mốc quá khứ, không đi với ‘to’.",
+  "during": "‘during’ không đi cặp ‘… to …’.",
+  "between": "‘between’ đi với ‘and’, không với ‘to’."
+ },
+ "exam-b1-part6-car-park/b2": {
+  "who": "‘who’ dùng cho người.",
+  "where": "‘where’ cần chủ ngữ riêng cho ‘is’.",
+  "whose": "‘whose’ chỉ sở hữu."
+ },
+ "exam-b1-part6-car-park/b3": {
+  "The repairs were finished last year.": "Việc sửa chưa diễn ra, nên không thể nói đã xong năm ngoái.",
+  "Public transport is often faster.": "So sánh phương tiện công cộng không dẫn đến việc nộp ở lễ tân.",
+  "The train station is being rebuilt.": "Ga tàu đang xây lại không liên quan đến hoàn phí; ‘them’ ở câu sau không có chỗ quy về."
+ },
+ "exam-b1-part6-car-park/b4": {
+  "you": "‘you’ không chỉ sở hữu.",
+  "yours": "‘yours’ đứng một mình.",
+  "yourself": "‘yourself’ là phản thân."
+ },
+ "exam-b1-part6-fitness-booking/b1": {
+  "can make": "‘can make’ chủ động: lượt đặt không tự đặt.",
+  "making": "‘making’ thiếu trợ động từ.",
+  "have made": "‘have made’ là chủ động."
+ },
+ "exam-b1-part6-fitness-booking/b2": {
+  "Our café sells healthy snacks and drinks.": "Quảng cáo đồ ăn lạc chủ đề đặt lớp.",
+  "The swimming pool will be closed in May.": "Hồ bơi đóng cửa không liên quan đến việc huỷ lớp.",
+  "Members can bring a friend for free.": "Mang bạn miễn phí không dẫn đến lời nhắc huỷ lượt đặt."
+ },
+ "exam-b1-part6-fitness-booking/b3": {
+  "will stop": "‘will stop’ chủ động, thiếu tân ngữ.",
+  "stopping": "‘stopping’ thiếu trợ động từ.",
+  "have stopped": "‘have stopped’ là chủ động và quá khứ."
+ },
+ "exam-b1-part6-fitness-booking/b4": {
+  "for": "‘help for’ không đúng.",
+  "at": "‘help at’ không chỉ công cụ gặp khó.",
+  "on": "‘help on the app’ không phải cách nói chuẩn; ‘help someone with’ mới đúng."
+ },
+ "exam-b1-part6-office-cleaning/b1": {
+  "serves": "‘serves’ không đi với ‘for over fifteen years’.",
+  "is serving": "‘is serving’ không tính khoảng thời gian đã qua.",
+  "will serve": "‘will serve’ là tương lai."
+ },
+ "exam-b1-part6-office-cleaning/b2": {
+  "who": "‘who’ dùng cho người.",
+  "what": "‘what’ không thay cho danh từ đứng trước.",
+  "where": "‘where’ chỉ nơi chốn."
+ },
+ "exam-b1-part6-office-cleaning/b3": {
+  "Our staff wear blue uniforms.": "Đồng phục không dẫn vào ưu đãi cho khách mới.",
+  "Some cleaning products can be dangerous.": "Nói sản phẩm nguy hiểm làm hỏng lời quảng cáo và lạc ý.",
+  "The city has many old offices.": "Văn phòng cũ trong thành phố không liên quan đến giảm giá."
+ },
+ "exam-b1-part6-office-cleaning/b4": {
+  "low": "‘low’ chưa so sánh trước ‘than’.",
+  "lowest": "‘lowest’ là so sánh nhất.",
+  "the lowest": "‘the lowest’ không đi với ‘than’."
+ },
+ "exam-b1-part6-bike-sharing/b1": {
+  "who": "‘who’ dùng cho người.",
+  "where": "‘where’ chỉ nơi chốn.",
+  "what": "‘what’ không đứng sau danh từ ‘scheme’."
+ },
+ "exam-b1-part6-bike-sharing/b2": {
+  "scan": "Sau giới từ ‘by’ cần V-ing.",
+  "to scan": "Sau giới từ không dùng ‘to V’.",
+  "scanned": "‘scanned’ là quá khứ."
+ },
+ "exam-b1-part6-bike-sharing/b3": {
+  "Bikes are also popular in many other cities.": "Thành phố khác không liên quan đến giá; ‘After that’ không có gì để nối.",
+  "The app was designed by a local company.": "Nhà thiết kế ứng dụng không cho mốc thời gian để ‘After that’ nối theo.",
+  "Some users prefer to walk to work.": "Người thích đi bộ lạc đề tính phí."
+ },
+ "exam-b1-part6-bike-sharing/b4": {
+  "as": "‘as’ đi với ‘as … as’, không với ‘more’.",
+  "then": "‘then’ là ‘sau đó’.",
+  "that": "‘that’ không dùng trong so sánh."
+ },
+ "exam-b1-part6-holiday-requests/b1": {
+  "until": "‘until’ là làm liên tục đến ngày đó, không phải hạn nộp.",
+  "since": "‘since’ chỉ mốc bắt đầu.",
+  "at": "‘at’ dùng cho giờ."
+ },
+ "exam-b1-part6-holiday-requests/b2": {
+  "Many employees travel abroad in the summer.": "Đi nước ngoài không giải thích thứ tự duyệt.",
+  "The office will be painted in August.": "Sơn văn phòng lạc đề nghỉ phép.",
+  "Our summer sales were excellent last year.": "Doanh số năm ngoái không liên quan đến cách duyệt đơn."
+ },
+ "exam-b1-part6-holiday-requests/b3": {
+  "reviewed": "‘reviewed’ là quá khứ, còn hạn 30/4 ở phía trước.",
+  "have reviewed": "‘have reviewed’ là đã xem xong.",
+  "were reviewing": "‘were reviewing’ là quá khứ."
+ },
+ "exam-b1-part6-holiday-requests/b4": {
+  "which": "‘which’ dùng cho vật.",
+  "whose": "‘whose’ chỉ sở hữu.",
+  "where": "‘where’ chỉ nơi chốn."
+ },
+ "exam-b1-part6-out-of-stock/b1": {
+  "current": "‘current’ là tính từ, không bổ nghĩa cụm ‘out of stock’.",
+  "currency": "‘currency’ là tiền tệ.",
+  "currents": "‘currents’ là dòng chảy."
+ },
+ "exam-b1-part6-out-of-stock/b2": {
+  "Blue is our most popular colour.": "Màu xanh được ưa chuộng không nói gì về việc trễ hàng.",
+  "Lamps should be switched off at night.": "Tắt đèn ban đêm lạc đề.",
+  "Your order was sent last week.": "Đơn chưa được gửi vì đèn hết hàng."
+ },
+ "exam-b1-part6-out-of-stock/b3": {
+  "nor": "‘nor’ đi với ‘neither’.",
+  "but": "‘but’ không đi với ‘either’.",
+  "so": "‘so’ không nối hai lựa chọn."
+ },
+ "exam-b1-part6-out-of-stock/b4": {
+  "hear": "Sau ‘look forward to’ cần V-ing.",
+  "to hear": "‘to’ ở đây là giới từ, không thêm ‘to’ nữa.",
+  "heard": "‘heard’ là quá khứ."
+ },
+ "exam-b2-part6-office-design/b1": {
+  "reminding": "‘reminding’ là nhắc nhở.",
+  "replying": "‘replying’ là trả lời.",
+  "resigning": "‘resigning’ là từ chức."
+ },
+ "exam-b2-part6-office-design/b2": {
+  "for": "‘for 2020’ không chỉ mốc bắt đầu thu hẹp.",
+  "during": "‘during 2020’ chỉ trong năm đó, còn ‘have reduced’ tính đến nay.",
+  "until": "‘until 2020’ nghĩa là trước 2020."
+ },
+ "exam-b2-part6-office-design/b3": {
+  "The survey was carried out online.": "Cách khảo sát không dẫn đến việc dùng tiền tiết kiệm.",
+  "Meeting rooms can be booked in advance.": "Đặt phòng họp không nhắc tiền tiết kiệm.",
+  "Some employees work in two different cities.": "Làm việc ở hai thành phố lạc đề."
+ },
+ "exam-b2-part6-office-design/b4": {
+  "Them": "‘Them’ không đứng trước ‘who’ theo cách này.",
+  "Their": "‘Their’ cần danh từ.",
+  "Theirs": "‘Theirs’ là đồ của họ."
+ },
+ "exam-b2-part6-supplier-contract/b1": {
+  "so": "‘so’ nói điều khoản hợp lý nên có vấn đề.",
+  "or": "‘or’ đưa lựa chọn.",
+  "because": "‘because’ nói hợp lý vì có vấn đề."
+ },
+ "exam-b2-part6-supplier-contract/b2": {
+  "insist": "‘insist’ không đi với ‘us to’.",
+  "depend": "‘depend’ cần ‘on’.",
+  "rely": "‘rely’ cần ‘on’."
+ },
+ "exam-b2-part6-supplier-contract/b3": {
+  "Kestrel has offices in three countries.": "Số nước có văn phòng không giải thích vì sao 10.000 hộp là quá nhiều.",
+  "Our boxes are made of recycled paper.": "Vật liệu tái chế lạc đề số lượng.",
+  "We signed a similar contract in 2019.": "Hợp đồng năm 2019 không cho biết lý do xin mức thấp hơn."
+ },
+ "exam-b2-part6-supplier-contract/b4": {
+  "for": "‘free for talk’ không đúng.",
+  "of": "‘free of’ nghĩa là không bị.",
+  "with": "‘free with’ không đúng."
+ },
+ "exam-b2-part6-window-works/b1": {
+  "began": "‘began’ là quá khứ, còn việc được báo trước.",
+  "has begun": "‘has begun’ là đã bắt đầu.",
+  "had begun": "‘had begun’ là trước một mốc quá khứ."
+ },
+ "exam-b2-part6-window-works/b2": {
+  "The new windows are made in Germany.": "Nơi sản xuất cửa sổ lạc đề giờ vào căn hộ.",
+  "Block A was built in 1985.": "Năm xây Block A không liên quan đến Block B.",
+  "Please keep your windows closed in winter.": "Đóng cửa sổ mùa đông không nói gì về lịch vào nhà."
+ },
+ "exam-b2-part6-window-works/b3": {
+  "which": "‘which’ dùng cho vật.",
+  "whose": "‘whose’ chỉ sở hữu.",
+  "where": "‘where’ chỉ nơi chốn."
+ },
+ "exam-b2-part6-window-works/b4": {
+  "cheap": "‘cheap’ cần so sánh hơn như ‘warmer’.",
+  "cheapest": "‘cheapest’ là so sánh nhất.",
+  "more cheap": "‘more cheap’ sai: tính từ ngắn thêm -er."
+ },
+ "exam-b2-part6-food-waste-app/b1": {
+  "which": "‘which’ dùng cho vật.",
+  "whose": "‘whose’ chỉ sở hữu.",
+  "where": "‘where’ chỉ nơi chốn."
+ },
+ "exam-b2-part6-food-waste-app/b2": {
+  "The founders studied computer science together.": "Chuyện học của người sáng lập lạc mạch cách dùng ứng dụng.",
+  "Many restaurants close at ten o'clock.": "Giờ đóng cửa không tổng kết lợi ích vừa mô tả.",
+  "The app is available in three languages.": "Số ngôn ngữ không liên quan đến việc mua đồ thừa."
+ },
+ "exam-b2-part6-food-waste-app/b3": {
+  "saves": "‘saves’ không đi với ‘Since its launch’.",
+  "saved": "‘saved’ không tính đến hiện tại.",
+  "will save": "‘will save’ là tương lai."
+ },
+ "exam-b2-part6-food-waste-app/b4": {
+  "at": "‘expand at’ không chỉ hướng mở rộng.",
+  "on": "‘expand on’ là nói chi tiết thêm.",
+  "for": "‘expand for’ không đúng."
+ },
+ "exam-b2-part6-conference-registration/b1": {
+  "succeed": "‘succeed’ không nhận tân ngữ là giảm giá.",
+  "award": "‘award’ là trao; người đăng ký là người nhận.",
+  "offer": "‘offer’ là đưa ra; ban tổ chức mới đưa ra giảm giá."
+ },
+ "exam-b2-part6-conference-registration/b2": {
+  "The forum was first held in 2015.": "Năm tổ chức đầu tiên lạc đề phí và ăn uống.",
+  "Speakers will be announced in March.": "Công bố diễn giả không nối với yêu cầu ăn uống.",
+  "The hotel has a large swimming pool.": "Hồ bơi không liên quan."
+ },
+ "exam-b2-part6-conference-registration/b3": {
+  "will refund": "‘will refund’ chủ động: việc huỷ không tự hoàn tiền.",
+  "refunding": "‘refunding’ thiếu trợ động từ.",
+  "refunded": "‘refunded’ thiếu ‘will be’."
+ },
+ "exam-b2-part6-conference-registration/b4": {
+  "none": "‘none’ không đứng trước danh từ.",
+  "not": "‘not refund’ cần mạo từ: ‘not a refund’.",
+  "nothing": "‘nothing’ không đứng trước danh từ."
+ },
+ "exam-b2-part6-hotel-review/b1": {
+  "from": "‘distance from’ không theo cụm ‘within walking distance of’.",
+  "to": "‘distance to’ không dùng sau ‘within walking’.",
+  "at": "‘distance at’ không đúng."
+ },
+ "exam-b2-part6-hotel-review/b2": {
+  "too": "‘too … that’ không đúng; ‘too’ đi với ‘to V’.",
+  "very": "‘very’ không đi cặp với ‘that’.",
+  "such": "‘such’ đi với cụm danh từ, không chỉ tính từ."
+ },
+ "exam-b2-part6-hotel-review/b3": {
+  "The hotel restaurant serves local dishes.": "Món ăn địa phương không nối với sự cố Wi-Fi.",
+  "I usually travel with my own laptop.": "Mang laptop riêng không dẫn vào việc nhân viên giúp.",
+  "The convention centre was built last year.": "Năm xây trung tâm hội nghị lạc đề."
+ },
+ "exam-b2-part6-hotel-review/b4": {
+  "which": "‘which’ dùng cho vật.",
+  "whose": "‘whose’ chỉ sở hữu.",
+  "whom": "‘whom’ là tân ngữ."
+ }
+}

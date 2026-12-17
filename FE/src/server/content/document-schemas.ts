@@ -6,6 +6,8 @@ import type { LessonDocument } from "./lesson-documents";
 const text = z.string().trim().min(1);
 // English is required as the public API's fallback; other locale copies may be absent in a published version.
 const localized = z.strictObject({ en: text, vi: text.optional(), es: text.optional() });
+// CONTENT-018: why each wrong option is wrong, aligned with the options; Vietnamese is written first.
+const optionNotes = z.array(z.strictObject({ vi: text, en: text.optional(), es: text.optional(), by: z.literal("ai").optional() }).nullable()).optional();
 const id = z.string().regex(/^[a-z0-9-]{1,80}$/);
 const index = z.number().int().nonnegative();
 const seconds = z.number().finite().nonnegative();
@@ -18,13 +20,13 @@ const readingLesson = z.strictObject({
   paragraphs: z.array(text).min(1),
   translation: localized,
   vocabulary: z.array(z.strictObject({ word: text, meaning: localized })),
-  questions: z.array(z.strictObject({ id: text, prompt: text, options: z.array(text).min(2), correctIndex: index, explanation: localized })).min(1),
+  questions: z.array(z.strictObject({ id: text, prompt: text, options: z.array(text).min(2), correctIndex: index, explanation: localized, optionNotes })).min(1),
 }).refine(lesson => lesson.questions.every(question => question.correctIndex < question.options.length), "correctIndex is out of range");
 
 const cue = z.strictObject({ text, start: seconds, end: seconds });
 const listeningWord = z.strictObject({ word: text, ipa: text, meaning: localized, clip: text, start: seconds, end: seconds, reference: text });
 const listeningQuestion = z.strictObject({
-  id: text, prompt: text, options: z.tuple([text, text, text]), correctIndex: z.number().int().min(0).max(2), evidence: text, explanation: localized,
+  id: text, prompt: text, options: z.tuple([text, text, text]), correctIndex: z.number().int().min(0).max(2), evidence: text, explanation: localized, optionNotes,
 });
 const recordedListening = z.strictObject({
   lesson: z.strictObject({
@@ -42,7 +44,7 @@ const setLevel = z.enum(["A1", "A2", "A2+", "B1", "B2"]);
 const starterLevel = z.enum(["A1", "A2", "A2+"]);
 const audioSource = z.literal("browser-voice");
 const toeicQuestion = z.strictObject({
-  id: text, prompt: text, options: z.tuple([text, text, text, text]), correctIndex: z.number().int().min(0).max(3), explanation: localized, evidence: text.optional(),
+  id: text, prompt: text, options: z.tuple([text, text, text, text]), correctIndex: z.number().int().min(0).max(3), explanation: localized, optionNotes, evidence: text.optional(),
   kind: z.enum(["detail", "graphic", "implied"]).optional(), graphicEvidence: text.optional(),
 });
 // LISTENING-010: a plan is drawn in a 100-wide box; every plan and table keeps a text version.
@@ -61,7 +63,7 @@ const toeicListening = z.strictObject({
   set: z.union([
     z.strictObject({
       id, level: setLevel, title: text, part: z.literal(2), audioSource: audioSource.optional(),
-      items: z.array(z.strictObject({ id: text, prompt: text, responses: z.tuple([text, text, text]), correctIndex: z.number().int().min(0).max(2), explanation: localized })).min(1),
+      items: z.array(z.strictObject({ id: text, prompt: text, responses: z.tuple([text, text, text]), correctIndex: z.number().int().min(0).max(2), explanation: localized, optionNotes })).min(1),
     }),
     z.strictObject({ id, level: setLevel, title: text, part: z.union([z.literal(3), z.literal(4)]), audioSource: audioSource.optional(), graphic: graphic.optional(), style: z.literal("everyday").optional(), lines: z.array(segment).min(1), questions: z.array(toeicQuestion).min(1) }),
   ]),
@@ -76,7 +78,7 @@ const dictationListening = z.strictObject({
 const photoListening = z.strictObject({
   set: z.strictObject({
     id, level: starterLevel, kind: z.literal("photo"), part: z.literal(1), title: text, audioSource,
-    items: z.array(z.strictObject({ id: text, scene: z.string().regex(/^[a-z0-9-]{1,40}$/), description: localized, statements: z.tuple([text, text, text, text]), correctIndex: z.number().int().min(0).max(3) })).min(1),
+    items: z.array(z.strictObject({ id: text, scene: z.string().regex(/^[a-z0-9-]{1,40}$/), description: localized, statements: z.tuple([text, text, text, text]), correctIndex: z.number().int().min(0).max(3), optionNotes })).min(1),
   }),
 });
 const formListening = z.strictObject({
@@ -129,13 +131,13 @@ const four = z.tuple([text, text, text, text]);
 const examPart5 = z.strictObject({
   set: z.strictObject({
     id, kind: z.literal("part5"), level: examLevel, title: text,
-    items: z.array(z.strictObject({ id: text, point: examPoint, sentence: text, options: four, correctIndex: z.number().int().min(0).max(3), clue: text })).min(1),
+    items: z.array(z.strictObject({ id: text, point: examPoint, sentence: text, options: four, correctIndex: z.number().int().min(0).max(3), clue: text, optionNotes })).min(1),
   }),
 });
 const examPart6 = z.strictObject({
   set: z.strictObject({
     id, kind: z.literal("part6"), level: examLevel, title: text, textType: examTextType, heading: z.array(text).optional(), paragraphs: z.array(text).min(1),
-    blanks: z.array(z.strictObject({ id: text, point: z.union([examPoint, z.literal("sentence")]), options: four, correctIndex: z.number().int().min(0).max(3), clue: text })).min(1),
+    blanks: z.array(z.strictObject({ id: text, point: z.union([examPoint, z.literal("sentence")]), options: four, correctIndex: z.number().int().min(0).max(3), clue: text, optionNotes })).min(1),
   }),
 });
 const phase2Level = z.enum(["B1", "B2"]);
@@ -143,7 +145,7 @@ const examMulti = z.strictObject({
   set: z.strictObject({
     id, kind: z.literal("multi"), level: phase2Level, title: text,
     passages: z.array(z.strictObject({ textType: examTextType, heading: z.array(text).optional(), paragraphs: z.array(text).min(1) })).min(2).max(3),
-    questions: z.array(z.strictObject({ id: text, prompt: text, options: four, correctIndex: z.number().int().min(0).max(3), evidence: z.array(z.strictObject({ passage: z.number().int().min(0).max(2), text })).min(1).max(2) })).min(1),
+    questions: z.array(z.strictObject({ id: text, prompt: text, options: four, correctIndex: z.number().int().min(0).max(3), optionNotes, evidence: z.array(z.strictObject({ passage: z.number().int().min(0).max(2), text })).min(1).max(2) })).min(1),
   }),
 });
 const choiceItem = z.strictObject({ id: text, prompt: text, answer: z.number().int().nonnegative(), evidence: text.nullable() });
@@ -169,7 +171,7 @@ const examIelts = z.strictObject({
 const examPassage = z.strictObject({
   set: z.strictObject({
     id, kind: z.literal("passage"), variant: z.enum(["part7", "notice", "tfng"]), level: examLevel, title: text, textType: examTextType, heading: z.array(text).optional(), paragraphs: z.array(text).min(1),
-    questions: z.array(z.strictObject({ id: text, prompt: text, options: z.array(text).min(2).max(4), correctIndex: z.number().int().nonnegative(), evidence: text.nullable(), explanation: localized })).min(1),
+    questions: z.array(z.strictObject({ id: text, prompt: text, options: z.array(text).min(2).max(4), correctIndex: z.number().int().nonnegative(), evidence: text.nullable(), explanation: localized, optionNotes })).min(1),
   }),
 });
 

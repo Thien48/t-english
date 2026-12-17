@@ -13,7 +13,8 @@ import { allQuizQuestionTypes, buildQuizQuestions, reshuffleQuestions, targetPho
 import { useQuizSpeech } from "../use-quiz-speech";
 import { IpaGuideModal } from "./ipa-guide-modal";
 import { useLocale } from "@/i18n/locale-provider";
-import { quizPrompt, quizExplanation } from "@/i18n/ipa";
+import { quizPrompt, quizExplanation, quizOptionNote } from "@/i18n/ipa";
+import { OptionFeedbackText } from "@/components/option-feedback";
 import styles from "./ipa-quiz.module.css";
 
 const sessionNotice = "Kết quả chỉ có trong lượt luyện này, chưa lưu vào tiến độ hoặc chuỗi ngày học.";
@@ -152,7 +153,9 @@ function QuizSession({ questions, missed, onExit, onNewSet, onReview }: {
         </div></fieldset>
         {speech.audioError && <p className="ipa-audio-error" role="alert">{text("Không phát được từ mẫu. Bạn vẫn có thể làm bài và xem phiên âm khi kiểm tra.")}</p>}
         {checked && response && <div className={`${styles.feedback} ${response.correct ? styles.feedbackCorrect : styles.feedbackWrong}`} role="status" ref={feedback} tabIndex={-1}>
-          <strong>{response.correct ? <Check size={17} aria-hidden="true" /> : <X size={17} aria-hidden="true" />}{response.correct ? text("Chính xác") : text("Chưa chính xác")}</strong><span>{quizExplanation(locale, question)}</span>
+          <strong>{response.correct ? <Check size={17} aria-hidden="true" /> : <X size={17} aria-hidden="true" />}{response.correct ? text("Chính xác") : text("Chưa chính xác")}</strong>{response.correct ? <span>{quizExplanation(locale, question)}</span>
+            : <OptionFeedbackText lang={locale} render={text => text} chosen={1}
+              item={{ answer: 0, explanation: quizExplanation(locale, question), optionNotes: [null, quizOptionNote(locale, question, response.selectedAnswer) ?? null] }} />}
         </div>}
       </article>
       <nav className={styles.questionNav} aria-label={text("Điều hướng câu hỏi")}>

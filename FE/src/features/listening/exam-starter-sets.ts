@@ -1,3 +1,4 @@
+import { withOptionNotes } from "./with-option-notes";
 import type { DictationItem, DictationKind, DictationSet, ExamListeningSet, FormField, FormSet, Localized, PhotoItem, PhotoSet, StarterLevel, WordLimit } from "./exam-listening-logic";
 import { starterToeicSets } from "./starter-toeic-sets";
 import type { ToeicListeningSet } from "./toeic-listening";
@@ -192,7 +193,7 @@ function photos(id: string, level: StarterLevel, title: string, rows: PRow[]): P
   return { id, level, kind: "photo", part: 1, title, audioSource: "browser-voice", items };
 }
 
-export const photoSets: readonly PhotoSet[] = [
+const authoredPhotoSets: readonly PhotoSet[] = [
   photos("starter-photo-1", "A1", "Photographs: a café and a bus stop", [
     ["cafe-reading", L("A woman sits at a café table and reads a book. A cup is on the table.", "Một người phụ nữ ngồi ở bàn quán cà phê và đọc sách. Trên bàn có một cái tách.", "Una mujer se sienta a la mesa de un café y lee un libro. Hay una taza sobre la mesa."),
       ["A woman is reading a book.", "A woman is cooking dinner.", "A woman is riding a bike.", "A woman is talking on the phone."], 0],
@@ -230,6 +231,7 @@ export const photoSets: readonly PhotoSet[] = [
       ["A woman is painting a fence.", "A woman is picking apples.", "A woman is watering some plants.", "A woman is planting a tree."], 2],
   ]),
 ];
+export const photoSets: readonly PhotoSet[] = withOptionNotes(authoredPhotoSets);
 
 /** Everything LISTENING-009 adds, in listing order. Parts 2–4 reuse the TOEIC-style set shape. */
 export const starterListeningSets: readonly (ExamListeningSet | ToeicListeningSet)[] = [

@@ -1,9 +1,11 @@
 "use client";
 
 import { Emphasis } from "@/components/emphasis";
+import { OptionFeedbackText } from '@/components/option-feedback';
 import { useEffect, useRef, useState } from 'react';
 import { Check, X } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
+import { reorderOptions } from '@/lib/option-feedback';
 import { useLocale } from '@/i18n/locale-provider';
 import { japaneseMinnaCopy } from '@/i18n/japanese-minna';
 import { buildQuiz, lessonRanges, lessons, quizKinds, shuffle, type QuizKind, type QuizQuestion } from './minna-content';
@@ -114,7 +116,7 @@ export function JapanesePractice() {
           <p><strong>{percent}%</strong> · {t.practice.bands[band]}</p>
           <p className="sr-only">{t.practice.score(right, done)}</p>
           <div className={`${styles.actionsRow} ${styles.centered}`}>
-            {wrong.length > 0 && <button type="button" className={`${styles.button} ${styles.primary}`} onClick={() => start(shuffle(wrong.map(([item]) => { const options = shuffle(item.options); return { ...item, options, answer: options.indexOf(item.options[item.answer]) }; })))}>{t.practice.redo(wrong.length)}</button>}
+            {wrong.length > 0 && <button type="button" className={`${styles.button} ${styles.primary}`} onClick={() => start(shuffle(wrong.map(([item]) => reorderOptions(item, shuffle(item.options.map((_, at) => at))))))}>{t.practice.redo(wrong.length)}</button>}
             <button type="button" className={styles.button} onClick={() => start()}>{t.practice.again}</button>
             <button type="button" className={styles.button} onClick={backToSetup}>{t.practice.setup}</button>
           </div>
@@ -123,7 +125,7 @@ export function JapanesePractice() {
             <ul className={styles.reviewList}>{wrong.map(([item, answer]) => <li key={item.id} className={styles.reviewItem}>
               <p lang={item.prompt.type === 'wordFor' || item.prompt.type === 'phraseFor' || item.prompt.type === 'sentenceFor' ? 'vi' : 'ja'} className={styles.jp}>{promptSummary(item, t)}</p>
               <p><span className="sr-only">{t.practice.yourAnswer}: </span><span lang={item.optionsLang} className={styles.reviewWrong}>{item.options[answer]}</span> → <span className="sr-only">{t.practice.answer}: </span><span lang={item.optionsLang} className={styles.reviewRight}>{item.options[item.answer]}</span></p>
-              {item.explanation && <p lang="vi" className={styles.muted}><Emphasis text={item.explanation} /></p>}
+              <OptionFeedbackText item={item} chosen={answer} render={text => <Emphasis text={text} />} lang="vi" className={styles.muted} />
             </li>)}</ul>
           </>}
         </AppCard>
@@ -159,7 +161,7 @@ export function JapanesePractice() {
           <div aria-live="polite">{answered && <div className={styles.feedback}>
             <p className={`${styles.feedbackTitle} ${correct ? styles.feedbackCorrect : styles.feedbackWrong}`}>{correct ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{correct ? t.practice.correct : t.practice.incorrect}</p>
             {!correct && <p>{t.practice.answer}: <strong lang={question.optionsLang} className={question.optionsLang === 'ja' ? styles.jp : ''}>{question.options[question.answer]}</strong></p>}
-            {question.explanation && <p lang="vi"><Emphasis text={question.explanation} /></p>}
+            <OptionFeedbackText item={question} chosen={chosen!} render={text => <Emphasis text={text} />} lang="vi" />
           </div>}</div>
           {answered && <QuestionGroup2Note key={question.id} question={question} />}
           {answered && <div className={styles.actionsRow}>

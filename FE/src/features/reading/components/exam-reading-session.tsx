@@ -2,6 +2,8 @@
 
 import { localizedText } from "@/features/lesson-content";
 import { Emphasis } from "@/components/emphasis";
+import { OptionFeedbackText } from "@/components/option-feedback";
+import { optionFeedbackCopy } from "@/i18n/option-feedback";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
@@ -21,7 +23,7 @@ import { clockText, timerWarning, type TimerWarning } from "@/features/tests/tes
 import type { ReadingLesson } from "../catalog";
 import {
   blankEvidence, blankToken, fillPart5, groupOptions, isPhase2, paragraphLetter, renderBlanks, romanNumeral, timedMinutes,
-  type BlankPoint, type CompletionContext, type EvidenceRef, type ExamReadingSet, type IeltsGroup, type Passage, type TextItem, type WordLimit,
+  type BlankPoint, type CompletionContext, type EvidenceRef, type ExamReadingSet, type IeltsGroup, type OptionNotes, type Passage, type TextItem, type WordLimit,
 } from "../exam-reading";
 import { ReadingPassage, type EvidenceMark } from "./reading-passage";
 import styles from "./reading-practice.module.css";
@@ -36,6 +38,9 @@ type Q = {
   /** Typed questions (IELTS completion and short answer). */
   accepted?: readonly string[]; limit?: WordLimit;
   point?: BlankPoint; completed?: string; notGiven?: string; group?: Group;
+  /** Why each wrong option is wrong, in the content language ($option-feedback). */
+  optionNotes?: (string | null)[];
+  optionNotesBy?: "ai";
 };
 
 const isTyped = (q: Q) => q.accepted !== undefined;
@@ -64,13 +69,15 @@ export function ExamReadingSession({ set, onExit, timed = false }: { set: ExamRe
     const pointExplanation = (point: BlankPoint, clue: string) => `${e.points[point]}: ${e.pointRules[point]} ${e.clue}: ${clue}.`;
     const quote = (lead: string, text: string) => `${lead}: “${text}”`;
     const lettered = (index: number) => `${optionLetter(index)} `;
-    if (set.kind === "part5") return set.items.map(item => ({ id: item.id, prompt: fillPart5(item.sentence, null), promptLang: "en" as const, options: item.options, correctIndex: item.correctIndex, explanation: pointExplanation(item.point, item.clue), evidence: [], point: item.point, optionLabel: lettered, completed: fillPart5(item.sentence, item.options[item.correctIndex]) }));
+    const notes = (item: { optionNotes?: OptionNotes }) => item.optionNotes ? { optionNotes: item.optionNotes.map(note => note && (typeof note === "string" ? note : note[content] ?? null)), optionNotesBy: item.optionNotes.some(note => typeof note === "object" && note?.by === "ai") ? "ai" as const : undefined } : {};
+    const shared = optionFeedbackCopy[locale].shared;
+    if (set.kind === "part5") return set.items.map(item => ({ id: item.id, prompt: fillPart5(item.sentence, null), promptLang: "en" as const, options: item.options, correctIndex: item.correctIndex, explanation: pointExplanation(item.point, item.clue), ...notes(item), evidence: [], point: item.point, optionLabel: lettered, completed: fillPart5(item.sentence, item.options[item.correctIndex]) }));
     if (set.kind === "part6") return set.blanks.map((blank, index) => {
       const evidence = blankEvidence(set, index + 1);
-      return { id: blank.id, prompt: `${e.blank} ${index + 1}`, promptLang: "ui" as const, options: blank.options, correctIndex: blank.correctIndex, explanation: pointExplanation(blank.point, blank.clue), evidence: evidence ? [{ passage: 0, text: evidence }] : [], point: blank.point, optionLabel: lettered };
+      return { id: blank.id, prompt: `${e.blank} ${index + 1}`, promptLang: "ui" as const, options: blank.options, correctIndex: blank.correctIndex, explanation: pointExplanation(blank.point, blank.clue), ...notes(blank), evidence: evidence ? [{ passage: 0, text: evidence }] : [], point: blank.point, optionLabel: lettered };
     });
-    if (set.kind === "passage") return set.questions.map(question => ({ id: question.id, prompt: question.prompt, promptLang: "en" as const, options: question.options, correctIndex: question.correctIndex, explanation: localizedText(question.explanation, content), evidence: question.evidence ? [{ passage: 0, text: question.evidence }] : [], optionLabel: question.options.length === 4 ? lettered : undefined, notGiven: question.evidence === null ? e.notGiven : undefined }));
-    if (set.kind === "multi") return set.questions.map(question => ({ id: question.id, prompt: question.prompt, promptLang: "en" as const, options: question.options, correctIndex: question.correctIndex, optionLabel: lettered, evidence: question.evidence, explanation: question.evidence.map(ref => quote(p.textSays(ref.passage + 1), ref.text)).join(" ") }));
+    if (set.kind === "passage") return set.questions.map(question => ({ id: question.id, prompt: question.prompt, promptLang: "en" as const, options: question.options, correctIndex: question.correctIndex, explanation: localizedText(question.explanation, content), ...notes(question), evidence: question.evidence ? [{ passage: 0, text: question.evidence }] : [], optionLabel: question.options.length === 4 ? lettered : undefined, notGiven: question.evidence === null ? e.notGiven : undefined }));
+    if (set.kind === "multi") return set.questions.map(question => ({ id: question.id, prompt: question.prompt, promptLang: "en" as const, options: question.options, correctIndex: question.correctIndex, optionLabel: lettered, ...notes(question), evidence: question.evidence, explanation: question.evidence.map(ref => quote(p.textSays(ref.passage + 1), ref.text)).join(" ") }));
     // IELTS: questions are numbered across the groups; each group keeps its instructions and, for completion, its context.
     const out: Q[] = []; let n = 0;
     for (const group of set.groups) {
@@ -87,11 +94,15 @@ export function ExamReadingSession({ set, onExit, timed = false }: { set: ExamRe
         const prompt = group.type === "headings" ? p.paragraph(paragraphLetter((item as { paragraph: number }).paragraph)) : item.prompt;
         const lead = group.type === "information" ? p.paragraphSays(paragraphLetter(item.answer)) : group.type === "headings" ? p.paragraphSays(paragraphLetter((item as { paragraph: number }).paragraph)) : p.passageSays;
         const notGiven = item.evidence === null ? (group.type === "ynng" ? p.notGivenYn : e.notGiven) : undefined;
-        out.push({ id: item.id, prompt, promptLang: group.type === "headings" ? "ui" : "en", options, correctIndex: item.answer, optionLabel, evidence: item.evidence ? [{ passage: 0, text: item.evidence }] : [], explanation: item.evidence ? quote(lead, item.evidence) : notGiven!, notGiven, group: { first, last, instructions } });
+        // Groups share one option list, so a wrong pick's note says what the chosen label or match would need.
+        const sharedNote = (option: number) => group.type === "tfng" ? [shared.true, shared.false, shared.notGiven][option] : group.type === "ynng" ? [shared.yes, shared.no, shared.notGiven][option]
+          : group.type === "headings" ? shared.heading : group.type === "information" ? shared.paragraph(paragraphLetter(option)) : shared.feature;
+        const optionNotes = options.map((_, option) => option === item.answer ? null : sharedNote(option));
+        out.push({ id: item.id, prompt, promptLang: group.type === "headings" ? "ui" : "en", options, correctIndex: item.answer, optionLabel, optionNotes, evidence: item.evidence ? [{ passage: 0, text: item.evidence }] : [], explanation: item.evidence ? quote(lead, item.evidence) : notGiven!, notGiven, group: { first, last, instructions } });
       }
     }
     return out;
-  }, [set, e, p, content]);
+  }, [set, e, p, content, locale]);
   const stepped = questions.length > 1; const step = useStep(questions.length);
   // Timed mode (READING-005-AC2): the clock is the official pace scaled to the set; at zero the answers count as checked.
   const total = timed ? timedMinutes(set) * 60 : 0;
@@ -221,7 +232,8 @@ export function ExamReadingSession({ set, onExit, timed = false }: { set: ExamRe
               {isTyped(question) && question.accepted!.length > 1 && <p>{p.acceptedAnswers}: <span lang="en">{question.accepted!.join(" / ")}</span></p>}
               {question.completed && <p>{e.filledSentence}: <span lang="en">{question.completed}</span></p>}
               {question.point && <p><strong>{e.testedPoint}: {e.points[question.point]}</strong></p>}
-              <p><Emphasis text={question.explanation} /></p>
+              {isTyped(question) ? <p><Emphasis text={question.explanation} /></p>
+                : <OptionFeedbackText item={{ answer: question.correctIndex, explanation: question.explanation, optionNotes: question.optionNotes, optionNotesBy: question.optionNotesBy }} chosen={typeof answer === "number" ? answer : -1} render={text => <Emphasis text={text} />} lang={set.kind === "ielts" ? locale : content} />}
               {question.evidence.length > 0 && hasPassage && <p><button type="button" onClick={() => showEvidence(n)}><Highlighter size={17} aria-hidden="true" />{e.showEvidence}</button></p>}
               {question.notGiven && question.evidence.length === 0 && question.notGiven !== question.explanation && <p>{question.notGiven}</p>}
             </article>;

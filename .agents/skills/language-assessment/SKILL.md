@@ -20,7 +20,7 @@ Use whenever the product makes a judgment about learner performance.
 - MCQ: one stem, one unambiguous key, 2–3 plausible distractors from real errors, similar length/grammar; avoid "all/none of the above" and negatives in stems.
 - Gap fill / typed: define accepted answers explicitly (variants, contractions, US/UK spelling). Normalize NFC, case, whitespace, surrounding punctuation; never claim synonym grading you do not do.
 - Dictation: compare word order after normalization; report word-level differences.
-- Every item has an explanation and, for receptive skills, the evidence (excerpt/timestamp).
+- Every item has an explanation and, for receptive skills, the evidence (excerpt/timestamp); multiple-choice items also explain each wrong option (`option-feedback`).
 
 ## Test types
 

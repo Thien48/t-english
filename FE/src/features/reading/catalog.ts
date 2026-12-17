@@ -1,3 +1,5 @@
+import readingNotes from "../option-notes/reading.json" with { type: "json" };
+import { notesFor, type LocalizedNote } from "../../lib/option-notes";
 import { extraReadingLessons } from "./extra-lessons";
 import { everydayReadingLessons } from "./everyday-lessons";
 import type { LearningContentLocale } from "@/i18n/messages";
@@ -22,6 +24,8 @@ export type ReadingLesson = {
     options: string[];
     correctIndex: number;
     explanation: Localized;
+    /** Why each wrong option is wrong, aligned with `options`, `null` at the key ($option-feedback). */
+    optionNotes?: (LocalizedNote | null)[];
   }[];
   authoredWords?: Record<string, DictionaryEntry>;
   sentenceTranslations?: { vi?: string[][]; es?: string[][] };
@@ -31,7 +35,7 @@ export type ReadingLesson = {
 // Original practice material. These local exercises are not published DB lesson
 // versions and must not submit trusted scores or progress. Since PROGRESS-005 (D1, approved 2026-11-21) finishing
 // one earns a completion-only streak credit through POST /api/v1/me/lesson-activities; the score stays local.
-export const readingLessons: readonly ReadingLesson[] = [
+const authoredLessons: readonly ReadingLesson[] = [
   {
     id: "morning-at-the-cafe", level: "A1", title: "A morning at the café",
     paragraphs: [
@@ -85,3 +89,7 @@ export const readingLessons: readonly ReadingLesson[] = [
   ...extraReadingLessons,
   ...everydayReadingLessons,
 ];
+
+export const readingLessons: readonly ReadingLesson[] = authoredLessons.map(lesson => ({
+  ...lesson, questions: lesson.questions.map(question => ({ ...question, optionNotes: notesFor(readingNotes, `${lesson.id}/${question.id}`, question.options, question.correctIndex) })),
+}));

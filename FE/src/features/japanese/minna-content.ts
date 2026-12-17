@@ -19,7 +19,7 @@ export type Phrase = { lesson: number; text: string; meaning: string; situation:
 export type GrammarItem = { lesson: number; pattern: string; meaning: string; note?: string; /** Written for T-English and not yet reviewed. */ draft?: boolean; examples: { japanese: string; vietnamese: string }[] };
 export type GrammarSection = { id: string; title: string; japanese: string; intro: string; rules?: string[]; conjugation?: VerbForm; table?: GrammarTable; compares?: (GrammarTable & { title: string; note?: string })[]; items: GrammarItem[] };
 export type GrammarTable = { head: string[]; rows: string[][] };
-export type GrammarQuestion = { lesson: number; question: string; options: string[]; answer: number; explanation: string };
+export type GrammarQuestion = { lesson: number; question: string; options: string[]; answer: number; explanation: string; optionNotes?: (string | null)[]; explanationBy?: 'ai'; optionNotesBy?: 'ai' };
 
 export const nouns = [...supplementData.nouns, ...vocabularyN4Data.nouns] as Noun[];
 export const verbs = [...vocabularyData.verbs, ...vocabularyN4Data.verbs] as Verb[];
@@ -163,7 +163,9 @@ export type QuizPrompt =
   | { type: 'phraseMeaning'; text: string; situation: string }
   | { type: 'phraseFor'; meaning: string; situation: string }
   | { type: 'sentenceFor'; meaning: string; pattern: string };
-export type QuizQuestion = { id: string; kind: QuizKind; lesson: number; prompt: QuizPrompt; options: string[]; optionsLang: 'ja' | 'vi'; answer: number; explanation?: string; speak?: string };
+export type QuizQuestion = { id: string; kind: QuizKind; lesson: number; prompt: QuizPrompt; options: string[]; optionsLang: 'ja' | 'vi'; answer: number; explanation?: string; speak?: string;
+  /** Why each wrong option is wrong, aligned with `options`, `null` at the key ($option-feedback). */
+  optionNotes?: (string | null)[]; optionNotesBy?: 'ai'; explanationBy?: 'ai' };
 
 type Random = () => number;
 export function shuffle<T>(items: readonly T[], random: Random = Math.random): T[] {
@@ -177,11 +179,38 @@ function distractors(correct: string, pool: readonly string[], random: Random, c
   for (const value of shuffle(pool, random)) { if (value && !seen.has(value)) { seen.add(value); out.push(value); } if (out.length >= count) break; }
   return out;
 }
-function choice(base: Omit<QuizQuestion, 'options' | 'answer'>, correct: string, wrong: string[], random: Random): QuizQuestion | null {
+/** `note` says why a wrong option is wrong; generated quizzes compute it from the data ($option-feedback). */
+function choice(base: Omit<QuizQuestion, 'options' | 'answer'>, correct: string, wrong: string[], random: Random, note?: (wrong: string) => string | null | undefined): QuizQuestion | null {
   if (wrong.length < 3) return null;
   const options = shuffle([correct, ...wrong.slice(0, 3)], random);
-  return { ...base, options, answer: options.indexOf(correct) };
+  const optionNotes = note && options.map(option => option === correct ? null : note(option) ?? null);
+  return { ...base, options, answer: options.indexOf(correct), ...(optionNotes ? { optionNotes } : {}) };
 }
+/** "X" là nghĩa của Y / Y nghĩa là "X": a note from a lookup of what the wrong option belongs to. */
+const ownerNote = (owners: Map<string, string>, say: (option: string, owner: string) => string) => (option: string) => {
+  const owner = owners.get(option);
+  return owner === undefined ? null : say(option, owner);
+};
+const firstOwner = <T,>(items: readonly T[], key: (item: T) => string, value: (item: T) => string) => {
+  const map = new Map<string, string>();
+  for (const item of items) if (!map.has(key(item))) map.set(key(item), value(item));
+  return map;
+};
+
+const FORM_VI: Record<VerbForm, string> = { masu: 'thể ます', masen: 'thể ません (phủ định)', mashita: 'thể ました (quá khứ)', te: 'thể て', nai: 'thể ない', dict: 'thể từ điển', ta: 'thể た' };
+const GROUP_VI: Record<VerbGroup, string> = { '1': 'nhóm I', '2': 'nhóm II', '3': 'nhóm III', '3k': 'nhóm III' };
+const tryForm = (masu: string, group: VerbGroup, form: VerbForm) => { try { return conjugateForm(masu, group, form); } catch { return undefined; } };
+/** Why a wrong conjugation is wrong: another form of the same verb, the rule of another group, or not the rule at all. */
+export function conjugationNote(verb: Pick<Verb, 'kana' | 'group'>, form: VerbForm, wrong: string): string {
+  const otherForm = (Object.keys(FORM_VI) as VerbForm[]).find(other => other !== form && tryForm(verb.kana, verb.group, other) === wrong);
+  if (otherForm) return `${wrong} là ${FORM_VI[otherForm]} của ${verb.kana}, đề hỏi ${FORM_VI[form]}.`;
+  const otherGroup = (['1', '2'] as VerbGroup[]).find(group => group !== verb.group && tryForm(verb.kana, group, form) === wrong);
+  if (otherGroup) return `${wrong} là cách chia theo động từ ${GROUP_VI[otherGroup]}; ${verb.kana} thuộc ${GROUP_VI[verb.group]}.`;
+  return `${wrong} không theo quy tắc ${FORM_VI[form]} của động từ ${GROUP_VI[verb.group]} như ${verb.kana}.`;
+}
+/** Stored notes of a fixed item, looked up by option text after shuffling. */
+const storedNote = (question: GrammarQuestion) => question.optionNotes && ((wrong: string) => question.optionNotes![question.options.indexOf(wrong)]);
+const aiMarks = (question: GrammarQuestion) => ({ ...(question.explanationBy ? { explanationBy: question.explanationBy } : {}), ...(question.optionNotesBy ? { optionNotesBy: question.optionNotesBy } : {}) });
 const label = (word: { kana: string; kanji: string }) => word.kanji !== word.kana ? `${word.kanji}（${word.kana}）` : word.kana;
 
 function conjugationDistractors(verb: Verb, form: VerbForm, correct: string, random: Random) {
@@ -204,7 +233,7 @@ function conjugationDistractors(verb: Verb, form: VerbForm, correct: string, ran
 
 function conjugationQuestion(verb: Verb, form: VerbForm, index: number, random: Random): QuizQuestion | null {
   const correct = conjugateForm(verb.kana, verb.group, form);
-  return choice({ id: `conj-${index}-${verb.kana}-${form}`, kind: 'conjugation', lesson: verb.lesson, prompt: { type: 'conjugate', word: verb.kanji, reading: verb.kanji !== verb.kana ? verb.kana : undefined, meaning: verb.meaning, group: verb.group, form }, optionsLang: 'ja', explanation: conjugationRule(verb, form), speak: correct }, correct, conjugationDistractors(verb, form, correct, random), random);
+  return choice({ id: `conj-${index}-${verb.kana}-${form}`, kind: 'conjugation', lesson: verb.lesson, prompt: { type: 'conjugate', word: verb.kanji, reading: verb.kanji !== verb.kana ? verb.kana : undefined, meaning: verb.meaning, group: verb.group, form }, optionsLang: 'ja', explanation: conjugationRule(verb, form), speak: correct }, correct, conjugationDistractors(verb, form, correct, random), random, wrong => conjugationNote(verb, form, wrong));
 }
 
 export type QuizOptions = { lessons: readonly number[]; kinds: readonly QuizKind[]; count: number; random?: Random };
@@ -217,20 +246,29 @@ export function buildQuiz({ lessons: chosen, kinds, count, random = Math.random 
   const inLesson = (item: { lesson: number }) => selected.has(item.lesson);
   const words = [...nouns.map(w => ({ ...w, type: 'noun' as const })), ...verbs.map(w => ({ ...w, type: 'verb' as const })), ...adjectives.map(w => ({ ...w, type: 'adj' as const })), ...adverbs.map(w => ({ ...w, type: 'adv' as const }))];
   const sameType = (type: string) => words.filter(word => word.type === type);
+  const meaningOwner = firstOwner(words, word => word.meaning, label), labelMeaning = firstOwner(words, label, word => word.meaning);
+  const kanaOwner = firstOwner(words, word => word.kana, label);
+  const meaningNote = ownerNote(meaningOwner, (option, owner) => `“${option}” là nghĩa của ${owner}.`);
+  const wordNote = ownerNote(labelMeaning, (option, meaning) => `${option} nghĩa là “${meaning}”.`);
+  const readingNote = ownerNote(kanaOwner, (option, owner) => `${option} là cách đọc của ${owner}.`);
+  const phraseMeaningNote = ownerNote(firstOwner(phrases, phrase => phrase.meaning, phrase => phrase.text), (option, text) => `“${option}” là nghĩa của câu ${text}.`);
+  const phraseTextNote = ownerNote(firstOwner(phrases, phrase => phrase.text, phrase => phrase.meaning), (option, meaning) => `${option} nghĩa là “${meaning}”.`);
   const banks: Record<QuizKind, () => (QuizQuestion | null)[]> = {
-    vocab: () => words.filter(inLesson).map((word, index) => choice({ id: `vocab-${index}-${word.kana}`, kind: 'vocab', lesson: word.lesson, prompt: { type: 'meaningOf', word: word.kanji, reading: word.kanji !== word.kana ? word.kana : undefined }, optionsLang: 'vi', speak: word.kana }, word.meaning, distractors(word.meaning, sameType(word.type).map(other => other.meaning), random), random)),
-    vocabReverse: () => words.filter(inLesson).map((word, index) => choice({ id: `reverse-${index}-${word.kana}`, kind: 'vocabReverse', lesson: word.lesson, prompt: { type: 'wordFor', meaning: word.meaning }, optionsLang: 'ja', speak: word.kana }, label(word), distractors(label(word), sameType(word.type).filter(other => other.meaning !== word.meaning).map(label), random), random)),
-    reading: () => words.filter(word => inLesson(word) && word.kanji !== word.kana).map((word, index) => choice({ id: `reading-${index}-${word.kana}`, kind: 'reading', lesson: word.lesson, prompt: { type: 'readingOf', word: word.kanji, meaning: word.meaning }, optionsLang: 'ja', speak: word.kana }, word.kana, distractors(word.kana, words.filter(other => other.type === word.type && Math.abs(other.kana.length - word.kana.length) <= 2).map(other => other.kana), random), random)),
+    vocab: () => words.filter(inLesson).map((word, index) => choice({ id: `vocab-${index}-${word.kana}`, kind: 'vocab', lesson: word.lesson, prompt: { type: 'meaningOf', word: word.kanji, reading: word.kanji !== word.kana ? word.kana : undefined }, optionsLang: 'vi', speak: word.kana, explanation: `${label(word)} nghĩa là “${word.meaning}”.` }, word.meaning, distractors(word.meaning, sameType(word.type).map(other => other.meaning), random), random, meaningNote)),
+    vocabReverse: () => words.filter(inLesson).map((word, index) => choice({ id: `reverse-${index}-${word.kana}`, kind: 'vocabReverse', lesson: word.lesson, prompt: { type: 'wordFor', meaning: word.meaning }, optionsLang: 'ja', speak: word.kana, explanation: `“${word.meaning}” trong tiếng Nhật là ${label(word)}.` }, label(word), distractors(label(word), sameType(word.type).filter(other => other.meaning !== word.meaning).map(label), random), random, wordNote)),
+    reading: () => words.filter(word => inLesson(word) && word.kanji !== word.kana).map((word, index) => choice({ id: `reading-${index}-${word.kana}`, kind: 'reading', lesson: word.lesson, prompt: { type: 'readingOf', word: word.kanji, meaning: word.meaning }, optionsLang: 'ja', speak: word.kana, explanation: `${word.kanji} đọc là ${word.kana}, nghĩa là “${word.meaning}”.` }, word.kana, distractors(word.kana, words.filter(other => other.type === word.type && Math.abs(other.kana.length - word.kana.length) <= 2).map(other => other.kana), random), random, readingNote)),
     kanji: () => {
       const sheets = kanjiSheets.filter(sheet => selected.has(kanjiLessons[sheet.character]));
       const meaningLabel = (sheet: (typeof kanjiSheets)[number]) => `${sheet.hanViet} · ${sheet.meaningVi}`;
       const allWords = kanjiSheets.flatMap(sheet => [...sheet.on.words, ...sheet.kun.words]);
+      const kanjiNote = ownerNote(firstOwner(kanjiSheets, meaningLabel, sheet => sheet.character), (option, character) => `“${option}” là nghĩa của chữ ${character}.`);
+      const kanjiReadingNote = ownerNote(firstOwner(allWords, other => other.reading, other => other.word), (option, word) => `${option} là cách đọc của ${word}.`);
       return sheets.flatMap(sheet => {
         const lesson = kanjiLessons[sheet.character];
-        const identity = choice({ id: `kanji-${sheet.character}`, kind: 'kanji', lesson, prompt: { type: 'kanji', character: sheet.character }, optionsLang: 'vi' }, meaningLabel(sheet), distractors(meaningLabel(sheet), kanjiSheets.map(meaningLabel), random), random);
+        const identity = choice({ id: `kanji-${sheet.character}`, kind: 'kanji', lesson, prompt: { type: 'kanji', character: sheet.character }, optionsLang: 'vi', explanation: `Chữ ${sheet.character}: ${meaningLabel(sheet)}.` }, meaningLabel(sheet), distractors(meaningLabel(sheet), kanjiSheets.map(meaningLabel), random), random, kanjiNote);
         const sheetWords = [...sheet.on.words, ...sheet.kun.words];
         const word = sheetWords[Math.floor(random() * sheetWords.length)];
-        const reading = word && choice({ id: `kanji-word-${sheet.character}-${word.word}`, kind: 'kanji', lesson, prompt: { type: 'kanjiWord', word: word.word, meaning: word.meaningVi }, optionsLang: 'ja', speak: word.reading }, word.reading, distractors(word.reading, allWords.map(other => other.reading), random), random);
+        const reading = word && choice({ id: `kanji-word-${sheet.character}-${word.word}`, kind: 'kanji', lesson, prompt: { type: 'kanjiWord', word: word.word, meaning: word.meaningVi }, optionsLang: 'ja', speak: word.reading, explanation: `${word.word} đọc là ${word.reading}, nghĩa là “${word.meaningVi}”.` }, word.reading, distractors(word.reading, allWords.map(other => other.reading), random), random, kanjiReadingNote);
         return [identity, reading ?? null];
       });
     },
@@ -240,10 +278,10 @@ export function buildQuiz({ lessons: chosen, kinds, count, random = Math.random 
       const pool = verbs.filter(inLesson).length ? verbs.filter(inLesson) : verbs.filter(verb => verb.lesson <= maxLesson);
       return pool.map((verb, index) => conjugationQuestion(verb, forms[Math.floor(random() * forms.length)], index, random));
     },
-    grammar: () => grammarQuestions.filter(inLesson).map((question, index) => choice({ id: `grammar-${index}`, kind: 'grammar', lesson: question.lesson, prompt: { type: 'blank', sentence: question.question }, optionsLang: 'ja', explanation: question.explanation }, question.options[question.answer], question.options.filter((_, option) => option !== question.answer), random)),
+    grammar: () => grammarQuestions.filter(inLesson).map((question, index) => choice({ id: `grammar-${index}`, kind: 'grammar', lesson: question.lesson, prompt: { type: 'blank', sentence: question.question }, optionsLang: 'ja', explanation: question.explanation, ...aiMarks(question) }, question.options[question.answer], question.options.filter((_, option) => option !== question.answer), random, storedNote(question))),
     phrase: () => phrases.filter(inLesson).map((phrase, index) => random() < 0.5
-      ? choice({ id: `phrase-${index}-meaning`, kind: 'phrase', lesson: phrase.lesson, prompt: { type: 'phraseMeaning', text: phrase.text, situation: phrase.situation }, optionsLang: 'vi', speak: phrase.text }, phrase.meaning, distractors(phrase.meaning, phrases.map(other => other.meaning), random), random)
-      : choice({ id: `phrase-${index}-text`, kind: 'phrase', lesson: phrase.lesson, prompt: { type: 'phraseFor', meaning: phrase.meaning, situation: phrase.situation }, optionsLang: 'ja', speak: phrase.text }, phrase.text, distractors(phrase.text, phrases.map(other => other.text), random), random)),
+      ? choice({ id: `phrase-${index}-meaning`, kind: 'phrase', lesson: phrase.lesson, prompt: { type: 'phraseMeaning', text: phrase.text, situation: phrase.situation }, optionsLang: 'vi', speak: phrase.text, explanation: `${phrase.text} nghĩa là “${phrase.meaning}”.` }, phrase.meaning, distractors(phrase.meaning, phrases.map(other => other.meaning), random), random, phraseMeaningNote)
+      : choice({ id: `phrase-${index}-text`, kind: 'phrase', lesson: phrase.lesson, prompt: { type: 'phraseFor', meaning: phrase.meaning, situation: phrase.situation }, optionsLang: 'ja', speak: phrase.text, explanation: `“${phrase.meaning}” trong tiếng Nhật là ${phrase.text}.` }, phrase.text, distractors(phrase.text, phrases.map(other => other.text), random), random, phraseTextNote)),
   };
   const active = kinds.map(kind => shuffle(banks[kind]().filter((question): question is QuizQuestion => question !== null), random)).filter(bank => bank.length);
   const out: QuizQuestion[] = [];
@@ -268,11 +306,13 @@ export function buildSectionQuiz(section: GrammarSection, count = 8, random: Ran
   const forms = sectionForms[section.id] ?? [];
   const lessonsInSection = new Set(section.items.map(item => item.lesson));
   const conjugation = forms.length ? shuffle(verbs, random).map((verb, index) => conjugationQuestion(verb, forms[index % forms.length], index, random)) : [];
-  const fill = grammarQuestions.filter(question => lessonsInSection.has(question.lesson)).map((question, index) => choice({ id: `${section.id}-fill-${index}`, kind: 'grammar', lesson: question.lesson, prompt: { type: 'blank', sentence: question.question }, optionsLang: 'ja', explanation: question.explanation }, question.options[question.answer], question.options.filter((_, option) => option !== question.answer), random));
+  const fill = grammarQuestions.filter(question => lessonsInSection.has(question.lesson)).map((question, index) => choice({ id: `${section.id}-fill-${index}`, kind: 'grammar', lesson: question.lesson, prompt: { type: 'blank', sentence: question.question }, optionsLang: 'ja', explanation: question.explanation, ...aiMarks(question) }, question.options[question.answer], question.options.filter((_, option) => option !== question.answer), random, storedNote(question)));
   const own = section.items.flatMap(item => item.examples.map(example => ({ item, sentence: firstSentence(example.japanese), meaning: example.vietnamese })));
   const everySentence = grammarSections.flatMap(other => other.items.flatMap(item => item.examples.map(example => firstSentence(example.japanese))));
+  const sentenceMeaning = firstOwner(grammarSections.flatMap(other => other.items.flatMap(item => item.examples)), example => firstSentence(example.japanese), example => example.vietnamese);
+  const sentenceNote = ownerNote(sentenceMeaning, (option, meaning) => `${option} nghĩa là “${meaning}”.`);
   const sentences = own.map(({ item, sentence, meaning }, index) => choice({ id: `${section.id}-sentence-${index}`, kind: 'phrase', lesson: item.lesson, prompt: { type: 'sentenceFor', meaning, pattern: item.pattern }, optionsLang: 'ja', explanation: `${item.pattern} — ${item.meaning}`, speak: sentence },
-    sentence, [...distractors(sentence, own.map(entry => entry.sentence), random), ...distractors(sentence, everySentence, random)].filter((value, at, all) => all.indexOf(value) === at), random));
+    sentence, [...distractors(sentence, own.map(entry => entry.sentence), random), ...distractors(sentence, everySentence, random)].filter((value, at, all) => all.indexOf(value) === at), random, sentenceNote));
   const banks = [conjugation, fill, sentences].map(bank => shuffle(bank.filter((question): question is QuizQuestion => question !== null), random)).filter(bank => bank.length);
   const out: QuizQuestion[] = [];
   for (let turn = 0; out.length < count && banks.some(bank => bank.length); turn++) { const next = banks[turn % banks.length].pop(); if (next) out.push(next); }

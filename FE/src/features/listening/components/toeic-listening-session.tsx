@@ -1,6 +1,7 @@
 "use client";
 
 import { localizedText } from "@/features/lesson-content";
+import { OptionFeedbackText } from "@/components/option-feedback";
 import { Emphasis } from "@/components/emphasis";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { LessonBackBar } from "@/components/lesson-back-bar";
@@ -22,7 +23,7 @@ import type { ToeicListeningSet } from "../toeic-listening";
 import { ListeningGraphic } from "./listening-graphics";
 import styles from "./listening-practice.module.css";
 
-type Question = { id: string; prompt: string; options: readonly string[]; correctIndex: number; explanation: Record<string, string> };
+type Question = { id: string; prompt: string; options: readonly string[]; correctIndex: number; explanation: Record<string, string>; optionNotes?: (Record<string, string> | null)[] };
 
 export function ToeicListeningSession({ set, onExit }: { set: ToeicListeningSet; onExit: () => void }) {
   const { locale } = useLocale(); const l = listeningCopy[locale]; const x = listeningToeicCopy[locale]; const p2 = listeningPhase2Copy[locale]; const content = learningContentLocale(locale);
@@ -35,7 +36,7 @@ export function ToeicListeningSession({ set, onExit }: { set: ToeicListeningSet;
   useEffect(() => { if (submitted) result.current?.focus(); }, [submitted]);
   // Part 2 hides the spoken responses until checking; Parts 3–4 print the question and four options.
   const questions: Question[] = set.part === 2
-    ? set.items.map((item, index) => ({ id: item.id, prompt: `${x.question} ${index + 1}`, options: item.responses, correctIndex: item.correctIndex, explanation: item.explanation }))
+    ? set.items.map((item, index) => ({ id: item.id, prompt: `${x.question} ${index + 1}`, options: item.responses, correctIndex: item.correctIndex, explanation: item.explanation, optionNotes: item.optionNotes }))
     : set.questions;
   const answered = questions.filter(q => answers[q.id] !== undefined).length;
   const correct = questions.filter(q => answers[q.id] === q.correctIndex).length;
@@ -99,7 +100,7 @@ export function ToeicListeningSession({ set, onExit }: { set: ToeicListeningSet;
         <strong>{answers[question.id] === question.correctIndex ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{answers[question.id] === question.correctIndex ? l.correct : l.incorrect}</strong>
         <p>{l.yourAnswer}: <span lang="en">{optionLetter(answers[question.id])} {question.options[answers[question.id]]}</span></p>
         <p>{l.answer}: <span lang="en">{optionLetter(question.correctIndex)} {question.options[question.correctIndex]}</span></p>
-        <p><Emphasis text={localizedText(question.explanation, content)} /></p>
+        <OptionFeedbackText item={{ answer: question.correctIndex, explanation: question.explanation, optionNotes: question.optionNotes }} chosen={answers[question.id]} render={text => <Emphasis text={localizedText(text, content)} />} lang={content} />
       </article>)}
       {lines.length > 0 && <details><summary>{x.transcriptAfter}</summary>{lines.map((line, index) => <p key={index}><strong lang={locale}>{speaker(line)}:</strong> <span lang="en">{line.text}</span></p>)}</details>}
       <LessonActionBar label={s.actions}><button className={styles.primary} data-action="primary" type="button" onClick={retry}><RotateCcw size={17} aria-hidden="true" />{l.retry}</button></LessonActionBar>

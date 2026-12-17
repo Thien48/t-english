@@ -1,0 +1,660 @@
+{
+ "grammar.a1.to-be.01": {
+  "am": "‘am’ chỉ đi với ‘I’; ‘My brother’ là ngôi thứ ba số ít.",
+  "are": "‘are’ đi với ‘you/we/they’, không đi với một người là ‘My brother’."
+ },
+ "grammar.a1.to-be.02": {
+  "Is": "‘Is’ đi với ‘he/she/it’, không đi với ‘you’.",
+  "Am": "‘Am’ chỉ đi với ‘I’."
+ },
+ "grammar.a1.to-be.03": {
+  "is": "‘is’ đi với chủ ngữ số ít ngôi ba; ‘We’ là số nhiều.",
+  "am": "‘am’ chỉ đi với ‘I’."
+ },
+ "grammar.a1.pronouns-possessives.01": {
+  "Her": "‘Her’ là của nữ; Mr Nam là nam.",
+  "Its": "‘Its’ dùng cho vật hoặc con vật, không dùng cho người."
+ },
+ "grammar.a1.pronouns-possessives.02": {
+  "We": "‘We’ là đại từ chủ ngữ, không đứng trước danh từ để chỉ sở hữu.",
+  "Their": "‘Their’ là của họ, còn câu nói ‘We live…’ nên là của chúng tôi."
+ },
+ "grammar.a1.pronouns-possessives.03": {
+  "It's": "‘It's’ = ‘it is’, không phải từ sở hữu.",
+  "His": "‘His’ là của một người nam; ở đây câu dùng ‘it’ cho con mèo."
+ },
+ "grammar.a1.present-simple.01": {
+  "go": "‘My sister’ là ngôi ba số ít nên động từ phải thêm -es.",
+  "going": "‘going’ cần ‘is’ phía trước; một mình không làm động từ chính."
+ },
+ "grammar.a1.present-simple.02": {
+  "doesn't": "‘doesn't’ đi với he/she/it, không đi với ‘They’.",
+  "isn't": "‘isn't’ phủ định động từ be, không đứng trước động từ thường ‘like’."
+ },
+ "grammar.a1.present-simple.03": {
+  "open": "Thiếu -s cho chủ ngữ số ít ‘The office’.",
+  "opening": "‘opening’ thiếu động từ be nên không thành câu.",
+  "is open": "‘is open’ tả trạng thái đang mở; nói giờ bắt đầu mở cửa cần động từ ‘opens’."
+ },
+ "grammar.a1.there-is-are.01": {
+  "Are there": "‘Are there’ dùng với danh từ số nhiều; ‘a supermarket’ là số ít.",
+  "Has it": "Tiếng Anh không dùng ‘has’ để nói ‘có … ở đâu’ như vậy."
+ },
+ "grammar.a1.there-is-are.02": {
+  "are": "‘water’ không đếm được nên không dùng ‘are’.",
+  "have": "‘There have’ không phải cấu trúc nói sự tồn tại."
+ },
+ "grammar.a1.there-is-are.03": {
+  "isn't": "‘chairs’ số nhiều nên không dùng ‘isn't’.",
+  "doesn't": "‘doesn't’ không đi với ‘There’ để nói có hay không."
+ },
+ "grammar.a1.can.01": {
+  "cans": "Động từ khuyết thiếu ‘can’ không thêm -s.",
+  "can to": "Sau ‘can’ là động từ nguyên mẫu không ‘to’."
+ },
+ "grammar.a1.can.02": {
+  "Do": "‘Do you read’ hỏi thói quen, không hỏi khả năng đọc được.",
+  "Are": "‘Are’ cần V-ing hoặc tính từ, không đi với ‘read’ nguyên mẫu."
+ },
+ "grammar.a1.can.03": {
+  "don't can": "Không ghép ‘don't’ với ‘can’.",
+  "not can": "Phủ định của ‘can’ là ‘can't/cannot’, không đặt ‘not’ phía trước."
+ },
+ "grammar.a1.articles-plurals.01": {
+  "a": "‘a’ đứng trước âm phụ âm; ‘engineer’ bắt đầu bằng nguyên âm.",
+  "the": "‘the’ chỉ người cụ thể đã biết; đây là nói nghề nghiệp."
+ },
+ "grammar.a1.articles-plurals.02": {
+  "a": "‘a door’ là một cánh cửa bất kỳ; người nói muốn đóng cánh cửa cả hai đều biết.",
+  "an": "‘an’ chỉ đứng trước nguyên âm; ‘door’ bắt đầu bằng phụ âm."
+ },
+ "grammar.a1.articles-plurals.03": {
+  "box": "Sau ‘two’ danh từ phải ở số nhiều.",
+  "boxs": "‘box’ tận cùng bằng -x nên thêm -es, không thêm -s."
+ },
+ "grammar.a1.prepositions-place.01": {
+  "in": "Tầng nhà dùng ‘on’, không dùng ‘in’.",
+  "at": "‘at’ dùng cho một điểm, không dùng cho tầng."
+ },
+ "grammar.a1.prepositions-place.02": {
+  "in": "‘in’ là ở bên trong; trạm xe buýt được coi là một điểm.",
+  "on": "‘on’ là ở trên bề mặt, không hợp với điểm hẹn."
+ },
+ "grammar.a1.prepositions-place.03": {
+  "between": "‘between’ cần hai vật ở hai bên.",
+  "at": "‘at’ chỉ một điểm, không diễn tả mèo ngủ dưới hay trên giường."
+ },
+ "grammar.a1.prepositions-time.01": {
+  "in": "‘in’ dùng cho tháng, năm, buổi; giờ cụ thể dùng ‘at’.",
+  "on": "‘on’ dùng cho ngày, không dùng cho giờ."
+ },
+ "grammar.a1.prepositions-time.02": {
+  "on": "‘on’ dùng cho ngày cụ thể, không dùng cho tháng.",
+  "at": "‘at’ dùng cho giờ."
+ },
+ "grammar.a1.prepositions-time.03": {
+  "in": "Khi có tên ngày (Saturday) thì dùng ‘on’, không dùng ‘in’.",
+  "at": "‘at’ dùng cho giờ hoặc điểm thời gian, không dùng cho buổi của một ngày."
+ },
+ "grammar.a1.present-continuous.01": {
+  "sleeps": "‘sleeps’ tả thói quen; ‘Be quiet’ cho thấy việc đang xảy ra.",
+  "sleep": "‘the baby sleep’ thiếu -s và cũng không diễn tả việc đang diễn ra."
+ },
+ "grammar.a1.present-continuous.02": {
+  "am thinking": "‘think’ nghĩa là ‘cho rằng’ là động từ trạng thái, không dùng tiếp diễn.",
+  "thinking": "‘thinking’ thiếu ‘am’ nên không thành vị ngữ."
+ },
+ "grammar.a1.present-continuous.03": {
+  "meets": "‘meets’ tả lịch hay thói quen, không tả việc đang diễn ra ‘at the moment’.",
+  "meet": "‘meet’ sai chia với ‘she’ và không phải thì tiếp diễn.",
+  "has meet": "‘has meet’ sai dạng; sau ‘has’ phải là ‘met’."
+ },
+ "grammar.a1.adverbs-frequency.01": {
+  "She usually is at home.": "Trạng từ tần suất đứng sau động từ be, không đứng trước.",
+  "Usually she at home is.": "Trật tự sai: chủ ngữ phải đứng trước động từ và ‘at home’ sau ‘is’."
+ },
+ "grammar.a1.adverbs-frequency.02": {
+  "always": "‘always’ trái với ý không bao giờ đói buổi sáng.",
+  "often": "‘often’ cũng trái với ý câu sau."
+ },
+ "grammar.a1.adverbs-frequency.03": {
+  "many": "‘How many’ hỏi số lượng và cần danh từ đếm được.",
+  "long": "‘How long’ hỏi thời lượng, không hỏi tần suất."
+ },
+ "grammar.a1.like-ing.01": {
+  "listen": "Sau ‘enjoy’ dùng V-ing, không dùng nguyên mẫu.",
+  "to listening": "‘enjoy’ không đi với ‘to + V-ing’."
+ },
+ "grammar.a1.like-ing.02": {
+  "wash": "Sau ‘hate’ không dùng động từ nguyên mẫu trơn.",
+  "washes": "‘washes’ là động từ chia; sau ‘hates’ cần V-ing hoặc ‘to V’."
+ },
+ "grammar.a1.like-ing.03": {
+  "having": "‘I'd like’ đi với ‘to V’, không đi với V-ing.",
+  "have": "Thiếu ‘to’ trước ‘have’."
+ },
+ "grammar.a1.imperatives.01": {
+  "Washing": "Câu mệnh lệnh dùng động từ nguyên mẫu, không dùng V-ing.",
+  "To wash": "‘To wash’ là chỉ mục đích, không phải lời bảo."
+ },
+ "grammar.a1.imperatives.02": {
+  "Not talk": "Phủ định câu mệnh lệnh dùng ‘Don't’, không dùng ‘Not’.",
+  "No talking you": "Ghép ‘No talking’ với ‘you’ không đúng cấu trúc."
+ },
+ "grammar.a1.imperatives.03": {
+  "completes": "Sau ‘Please’ trong lời yêu cầu không thêm -s.",
+  "completing": "V-ing không dùng làm mệnh lệnh.",
+  "completed": "‘completed’ là quá khứ, không phải lời yêu cầu."
+ },
+ "grammar.a1.past-be.01": {
+  "were": "‘were’ đi với chủ ngữ số nhiều; ‘The weather’ là số ít.",
+  "is": "‘is’ là hiện tại, còn đây là ‘last weekend’."
+ },
+ "grammar.a1.past-be.02": {
+  "Was": "‘Was’ đi với chủ ngữ số ít; ‘your parents’ là số nhiều.",
+  "Did": "‘Did’ cần động từ nguyên mẫu; câu này không có."
+ },
+ "grammar.a1.past-be.03": {
+  "weren't": "‘weren't’ không đi với ‘I’.",
+  "didn't": "‘didn't’ cần động từ nguyên mẫu đi sau."
+ },
+ "grammar.a2.past-simple.01": {
+  "lose": "‘lose’ là hiện tại, không hợp với việc đã xảy ra.",
+  "losed": "‘lose’ bất quy tắc: quá khứ là ‘lost’, không thêm -ed."
+ },
+ "grammar.a2.past-simple.02": {
+  "don't liked": "Phủ định quá khứ dùng ‘didn't’, và sau đó là nguyên mẫu.",
+  "didn't liked": "Sau ‘didn't’ không chia động từ thêm lần nữa."
+ },
+ "grammar.a2.past-simple.03": {
+  "opens": "‘opens’ là hiện tại, trái với ‘last year’.",
+  "has open": "‘has open’ sai dạng và hiện tại hoàn thành không đi với ‘last year’.",
+  "opening": "‘opening’ thiếu động từ be."
+ },
+ "grammar.a2.countable-much-many.01": {
+  "much": "‘much’ dùng với danh từ không đếm được.",
+  "any": "‘How any’ không phải câu hỏi số lượng."
+ },
+ "grammar.a2.countable-much-many.02": {
+  "many": "‘many’ dùng với danh từ đếm được; ‘time’ ở đây không đếm được.",
+  "a": "‘a time’ nghĩa là một lần, không chỉ lượng thời gian."
+ },
+ "grammar.a2.countable-much-many.03": {
+  "some of": "‘some of’ cần từ xác định đi sau, như ‘some of the milk’.",
+  "many": "‘many’ không đi với ‘milk’ không đếm được."
+ },
+ "grammar.a2.connectors.01": {
+  "and": "‘and’ chỉ nối thêm, không nêu sự trái ngược.",
+  "because": "‘because’ nêu lý do, làm câu thành gọi vì không nghe máy."
+ },
+ "grammar.a2.connectors.02": {
+  "because": "‘because’ đảo ngược quan hệ: đi ngủ sớm là kết quả, không phải nguyên nhân mệt.",
+  "but": "‘but’ chỉ tương phản, còn đây là kết quả."
+ },
+ "grammar.a2.connectors.03": {
+  "so": "‘so’ dẫn kết quả; đường đông là nguyên nhân.",
+  "and": "‘and’ không nêu được lý do đi sớm."
+ },
+ "grammar.a2.going-to.01": {
+  "going to": "Thiếu động từ be: phải là ‘am going to’.",
+  "go to": "‘go to’ là thói quen đi đâu đó, không diễn tả dự định."
+ },
+ "grammar.a2.going-to.02": {
+  "goes to": "‘goes to’ không diễn tả dự đoán.",
+  "is go to": "Sai trật tự: phải là ‘is going to’."
+ },
+ "grammar.a2.going-to.03": {
+  "Do": "‘Do’ không đi với ‘they going’.",
+  "Will": "‘Will’ đi với nguyên mẫu, không đi với ‘going’."
+ },
+ "grammar.a2.comparatives.01": {
+  "hot": "So sánh hai nơi với ‘than’ cần dạng so sánh hơn.",
+  "more hot": "‘hot’ ngắn nên thêm -er, không dùng ‘more’."
+ },
+ "grammar.a2.comparatives.02": {
+  "interestinger": "Tính từ dài không thêm -er.",
+  "most interesting": "‘most’ là so sánh nhất, không đi với ‘than’."
+ },
+ "grammar.a2.comparatives.03": {
+  "easy": "Trước ‘than’ cần so sánh hơn.",
+  "easiest": "‘easiest’ là so sánh nhất.",
+  "more easy": "‘easy’ tận cùng -y nên đổi thành ‘easier’, không dùng ‘more’."
+ },
+ "grammar.a2.superlatives.01": {
+  "higher": "‘higher’ là so sánh hơn; câu so với cả thế giới.",
+  "the most high": "‘high’ ngắn nên dùng -est, không dùng ‘most’."
+ },
+ "grammar.a2.superlatives.02": {
+  "the better": "‘better’ là so sánh hơn.",
+  "the goodest": "‘good’ bất quy tắc: nhất là ‘best’."
+ },
+ "grammar.a2.superlatives.03": {
+  "the more": "‘the more’ là so sánh hơn.",
+  "most of": "‘most of’ nghĩa là phần lớn, không tạo so sánh nhất.",
+  "more": "‘more’ so hai đối tượng và thiếu ‘the’."
+ },
+ "grammar.a2.possessive-s.01": {
+  "Toms'": "Dấu ’ sau -s dành cho danh từ số nhiều; Tom là một người.",
+  "of Tom": "Với tên người dùng ’s, không nói ‘of Tom’ kiểu này."
+ },
+ "grammar.a2.possessive-s.02": {
+  "girl's": "‘girl's’ là của một cô bé, còn đây là hai.",
+  "girls's": "Số nhiều tận cùng -s chỉ thêm dấu ’, không thêm ’s."
+ },
+ "grammar.a2.possessive-s.03": {
+  "childrens'": "‘children’ đã là số nhiều, không thêm -s.",
+  "childs'": "‘child’ số nhiều là ‘children’, không phải ‘childs’."
+ },
+ "grammar.a2.have-to-must.01": {
+  "have to": "‘My dad’ là ngôi ba số ít nên dùng ‘has to’.",
+  "must to": "‘must’ không đi với ‘to’."
+ },
+ "grammar.a2.have-to-must.02": {
+  "mustn't": "‘mustn't’ là cấm; ngày nghỉ chỉ là không cần đi.",
+  "have to": "‘have to’ nghĩa là phải đi, trái với ngày nghỉ."
+ },
+ "grammar.a2.have-to-must.03": {
+  "don't have to": "‘don't have to’ là không cần, không phải cấm.",
+  "must": "‘must’ là bắt buộc sờ vào, trái với quy định."
+ },
+ "grammar.a2.should.01": {
+  "should to": "‘should’ đi thẳng với nguyên mẫu, không có ‘to’.",
+  "shoulds": "Động từ khuyết thiếu không thêm -s."
+ },
+ "grammar.a2.should.02": {
+  "should": "‘should’ khuyên nên ăn nhiều đường, trái ý câu sau.",
+  "don't should": "Phủ định là ‘shouldn't’, không ghép ‘don't’ với ‘should’."
+ },
+ "grammar.a2.should.03": {
+  "should to": "Không có ‘to’ sau ‘should’.",
+  "shoulding": "‘should’ không có dạng -ing.",
+  "are should": "Không ghép ‘are’ với ‘should’."
+ },
+ "grammar.a2.will-going-to.01": {
+  "am going to": "Quyết định ngay lúc nói dùng ‘will’, không dùng dự định có sẵn.",
+  "go to": "‘go to’ không diễn tả lời đề nghị giúp."
+ },
+ "grammar.a2.will-going-to.02": {
+  "will": "Đã ký hợp đồng nên đây là kế hoạch có sẵn, không phải quyết định tức thời.",
+  "go": "‘go’ là hiện tại đơn, không diễn đạt dự định cá nhân này."
+ },
+ "grammar.a2.will-going-to.03": {
+  "is": "‘is’ cần V-ing hoặc ‘going to’ đi sau.",
+  "has": "‘has’ cần quá khứ phân từ.",
+  "was being": "‘was being’ là quá khứ, trái với ‘Friday's meeting’ sắp tới."
+ },
+ "grammar.a2.past-continuous.01": {
+  "took": "‘took’ coi việc tắm như đã xong, không phải đang diễn ra khi mất điện.",
+  "were taking": "‘were’ không đi với ‘I’."
+ },
+ "grammar.a2.past-continuous.02": {
+  "had": "Sau ‘While’ cần việc đang diễn ra, không phải ‘had’.",
+  "was having": "‘was’ không đi với ‘we’."
+ },
+ "grammar.a2.past-continuous.03": {
+  "drops": "‘drops’ là hiện tại, câu đang kể quá khứ.",
+  "was drop": "‘was drop’ sai dạng."
+ },
+ "grammar.a2.present-perfect.01": {
+  "Did": "‘Did’ đi với nguyên mẫu, không đi với ‘eaten’.",
+  "Has": "‘Has’ không đi với ‘you’."
+ },
+ "grammar.a2.present-perfect.02": {
+  "have gone": "Có mốc ‘last Friday’ nên không dùng hiện tại hoàn thành.",
+  "have been": "‘have been’ cũng không đi với mốc quá khứ xác định."
+ },
+ "grammar.a2.present-perfect.03": {
+  "have": "‘have’ không đi với ‘Mr Tuan’.",
+  "is": "‘is … sent’ là bị động, biến ông thành thứ được gửi.",
+  "was": "‘was already sent’ cũng là bị động, sai nghĩa."
+ },
+ "grammar.a2.conditionals-0-1.01": {
+  "will heat": "Sự thật hiển nhiên dùng hiện tại ở mệnh đề ‘if’, không dùng ‘will’.",
+  "heated": "Quá khứ không hợp với quy luật luôn đúng."
+ },
+ "grammar.a2.conditionals-0-1.02": {
+  "will miss": "Không dùng ‘will’ trong mệnh đề ‘if’.",
+  "missed": "Quá khứ không khớp với ‘she'll be late’."
+ },
+ "grammar.a2.conditionals-0-1.03": {
+  "process": "Mệnh đề chính nói tương lai nên cần ‘will’.",
+  "processed": "Quá khứ không hợp với ‘tomorrow’.",
+  "processing": "‘processing’ thiếu trợ động từ."
+ },
+ "grammar.b1.present-perfect-vs-past-simple.01": {
+  "went": "‘went’ kể một lần đã xong có thời điểm; ở đây nói trải nghiệm tính đến nay.",
+  "was going": "‘was going’ tả việc đang diễn ra trong quá khứ."
+ },
+ "grammar.b1.present-perfect-vs-past-simple.02": {
+  "hired": "‘since January’ kéo đến hiện tại nên không dùng quá khứ đơn.",
+  "is hiring": "‘is hiring’ chỉ việc đang diễn ra, không đi với ‘since’.",
+  "hire": "‘hire’ sai chia và không tính từ tháng Một."
+ },
+ "grammar.b1.present-perfect-vs-past-simple.03": {
+  "has visited": "Có ‘last Tuesday’ nên không dùng hiện tại hoàn thành.",
+  "visits": "‘visits’ là hiện tại.",
+  "has been visiting": "‘has been visiting’ tả việc kéo dài đến nay, trái với mốc quá khứ."
+ },
+ "grammar.b1.present-perfect-continuous.01": {
+  "is working": "‘is working all day’ không nối việc từ sáng đến giờ để giải thích sự mệt.",
+  "was work": "‘was work’ sai dạng."
+ },
+ "grammar.b1.present-perfect-continuous.02": {
+  "works": "‘works’ không đi với khoảng ‘for six months’ tính đến nay.",
+  "is worked": "‘is worked’ là bị động sai nghĩa.",
+  "was working": "‘was working’ nghĩa là đã ngừng, nhưng việc ra mắt còn ở phía trước."
+ },
+ "grammar.b1.present-perfect-continuous.03": {
+  "wait": "Hiện tại đơn không diễn tả việc kéo dài từ chín giờ.",
+  "waited": "Quá khứ đơn làm như việc chờ đã kết thúc.",
+  "are waiting": "‘are waiting’ không đi với ‘since’."
+ },
+ "grammar.b1.past-perfect.01": {
+  "already started": "Quá khứ đơn không làm rõ phim chiếu trước khi đến.",
+  "has already started": "‘has’ tính đến hiện tại, không tính đến lúc ‘we arrived’."
+ },
+ "grammar.b1.past-perfect.02": {
+  "clean": "Hiện tại không đi với ‘By the time … arrived’.",
+  "have cleaned": "‘have cleaned’ tính đến hiện tại.",
+  "cleaning": "‘cleaning’ thiếu trợ động từ."
+ },
+ "grammar.b1.past-perfect.03": {
+  "has arrived": "‘has arrived’ tính đến hiện tại, còn mốc ở đây là quá khứ.",
+  "arrives": "‘arrives’ là hiện tại.",
+  "arriving": "‘arriving’ không làm động từ chính."
+ },
+ "grammar.b1.used-to-would.01": {
+  "am used to live": "‘am used to’ cần V-ing và nghĩa là đã quen, không phải trước đây.",
+  "use to living": "‘use to living’ sai dạng cả hai phần."
+ },
+ "grammar.b1.used-to-would.02": {
+  "uses to have": "Quá khứ là ‘used to’, không phải ‘uses to’.",
+  "is used to having": "‘is used to having’ nghĩa là đang quen có.",
+  "would be": "‘would’ không dùng cho trạng thái như ‘have’ văn phòng."
+ },
+ "grammar.b1.used-to-would.03": {
+  "fill out in": "‘fill out in’ sai dạng và thiếu ‘would’.",
+  "are filling": "‘are filling’ là hiện tại.",
+  "have filled": "‘have filled’ tính đến hiện tại, trái với ‘Before the new system’."
+ },
+ "grammar.b1.future-prediction-continuous.01": {
+  "will to": "‘will to’ không tồn tại.",
+  "goes to": "‘goes to’ không diễn tả dự đoán."
+ },
+ "grammar.b1.future-prediction-continuous.02": {
+  "gave": "Quá khứ không đi với ‘tomorrow’.",
+  "has given": "Hoàn thành không chỉ việc đang diễn ra ngày mai.",
+  "is given": "‘is given’ là bị động sai nghĩa."
+ },
+ "grammar.b1.future-prediction-continuous.03": {
+  "had": "‘had’ là quá khứ.",
+  "have had": "‘have had’ tính đến hiện tại.",
+  "am had": "‘am had’ sai dạng."
+ },
+ "grammar.b1.second-third-conditionals.01": {
+  "have": "‘have’ không khớp với ‘would travel’; điều không có thật cần lùi thì.",
+  "would have": "Không dùng ‘would’ trong mệnh đề ‘if’."
+ },
+ "grammar.b1.second-third-conditionals.02": {
+  "delivered": "‘delivered’ là loại 2, không khớp ‘would not have lost’.",
+  "would deliver": "Không dùng ‘would’ sau ‘If’.",
+  "has delivered": "‘has delivered’ không dùng cho điều trái sự thật trong quá khứ."
+ },
+ "grammar.b1.second-third-conditionals.03": {
+  "would be": "Không dùng ‘would’ trong mệnh đề ‘if’.",
+  "is being": "‘is being’ là hiện tại tiếp diễn.",
+  "had been": "‘had been’ là loại 3, không khớp với ‘would hire’."
+ },
+ "grammar.b1.simple-passive.01": {
+  "speaks": "‘speaks’ là chủ động: tiếng Anh không tự nói.",
+  "is speaking": "‘is speaking’ cũng là chủ động."
+ },
+ "grammar.b1.simple-passive.02": {
+  "deliver": "‘deliver’ chủ động: kiện hàng không tự giao.",
+  "delivering": "‘delivering’ thiếu be.",
+  "has delivered": "‘has delivered’ vừa chủ động vừa sai số."
+ },
+ "grammar.b1.simple-passive.03": {
+  "approved": "‘approved’ chủ động làm chính sách thành người phê duyệt.",
+  "has approve": "‘has approve’ sai dạng.",
+  "is approving": "‘is approving’ là chủ động và hiện tại."
+ },
+ "grammar.b1.reported-speech.01": {
+  "were": "‘were’ không đi với ‘he’.",
+  "had": "‘had tired’ không đúng vì ‘tired’ là tính từ."
+ },
+ "grammar.b1.reported-speech.02": {
+  "will been": "‘will been’ sai dạng.",
+  "is being": "‘is being’ không lùi thì.",
+  "has be": "‘has be’ sai dạng."
+ },
+ "grammar.b1.reported-speech.03": {
+  "that": "‘that’ dùng cho câu kể, không cho câu hỏi Yes/No.",
+  "what": "‘what’ hỏi về sự vật, trong khi câu sau đã đủ ý.",
+  "do": "Câu hỏi gián tiếp không dùng trợ động từ ‘do’."
+ },
+ "grammar.b1.modals-deduction.01": {
+  "can't": "‘can't’ suy ra không thể mệt, trái với bằng chứng.",
+  "mustn't": "‘mustn't’ là cấm, không dùng để suy đoán."
+ },
+ "grammar.b1.modals-deduction.02": {
+  "can't": "‘can't be closed’ trái với dấu hiệu đèn tắt.",
+  "would": "‘would’ không diễn tả suy luận từ bằng chứng.",
+  "mustn't": "‘mustn't’ là cấm."
+ },
+ "grammar.b1.modals-deduction.03": {
+  "must": "‘must’ khẳng định bà là giám đốc, trái với lý do nêu sau.",
+  "has to": "‘has to’ là bắt buộc hoặc khẳng định, cũng trái lý do.",
+  "mustn't": "‘mustn't’ là cấm, không phải suy đoán phủ định."
+ },
+ "grammar.b1.modals-past.01": {
+  "should read": "‘should read’ nói hiện tại hoặc tương lai, không trách việc đã qua.",
+  "should had read": "Sau ‘should’ là ‘have’, không phải ‘had’."
+ },
+ "grammar.b1.modals-past.02": {
+  "should inform": "Thiếu ‘have’ nên không nói về quá khứ.",
+  "should informed": "‘should informed’ thiếu ‘have’.",
+  "must informed": "‘must informed’ sai dạng và ‘must’ không dùng để trách."
+ },
+ "grammar.b1.modals-past.03": {
+  "might took": "‘might took’ sai dạng.",
+  "might has taken": "Sau ‘might’ là ‘have’, không phải ‘has’.",
+  "may taking": "‘may taking’ thiếu ‘be’ hoặc ‘have’."
+ },
+ "grammar.b1.obligation-modals.01": {
+  "don't have to": "‘don't have to’ là không bắt buộc, không phải cấm.",
+  "needn't to": "‘needn't’ là không cần, trái với ‘forbidden’."
+ },
+ "grammar.b1.obligation-modals.02": {
+  "are having": "‘are having’ không diễn tả nghĩa vụ.",
+  "has to": "‘has to’ không đi với ‘Employees’ số nhiều.",
+  "must to": "‘must’ không đi với ‘to’."
+ },
+ "grammar.b1.obligation-modals.03": {
+  "mustn't": "‘mustn't’ là cấm mang laptop, không khớp với lý do có máy dự phòng.",
+  "ought": "‘ought’ cần ‘to’.",
+  "aren't": "‘aren't’ cần V-ing hoặc ‘to’ phù hợp, không đi với ‘bring’."
+ },
+ "grammar.b1.question-tags.01": {
+  "doesn't she": "Trợ động từ trong câu là ‘has’, không dùng ‘does’.",
+  "isn't she": "‘is’ không phải trợ động từ của câu này."
+ },
+ "grammar.b1.question-tags.02": {
+  "wasn't it": "Câu chính đã phủ định nên đuôi phải khẳng định.",
+  "did it": "Câu dùng ‘was’, không dùng ‘did’.",
+  "isn't it": "‘is’ sai thì và lại phủ định."
+ },
+ "grammar.b1.question-tags.03": {
+  "don't you": "Trợ động từ là ‘can’, không phải ‘do’.",
+  "won't it": "Sai cả trợ động từ lẫn chủ ngữ.",
+  "can you": "Câu chính khẳng định nên đuôi phải phủ định."
+ },
+ "grammar.b2.mixed-conditionals.01": {
+  "would have had": "‘would have had’ nói kết quả trong quá khứ, còn có chữ ‘now’.",
+  "had": "‘had’ không diễn tả kết quả giả định."
+ },
+ "grammar.b2.mixed-conditionals.02": {
+  "would have been": "‘would have been’ là kết quả quá khứ, trái với ‘today’.",
+  "will be": "‘will be’ là điều có thể xảy ra thật.",
+  "were": "‘were’ thiếu ‘would’ nên không là mệnh đề kết quả."
+ },
+ "grammar.b2.mixed-conditionals.03": {
+  "hadn't been": "‘hadn't been’ đặt việc đi công tác vào quá khứ, còn câu nói ‘now’.",
+  "wouldn't be": "Không dùng ‘would’ trong mệnh đề ‘if’.",
+  "isn't": "‘isn't’ là điều kiện có thật, không khớp ‘would have attended’."
+ },
+ "grammar.b2.wish-if-only.01": {
+  "am": "Sau ‘wish’ phải lùi thì, không dùng hiện tại.",
+  "will be": "‘will be’ không diễn tả ước muốn về hiện tại."
+ },
+ "grammar.b2.wish-if-only.02": {
+  "was": "‘was’ không đủ lùi thì cho việc tuần trước.",
+  "would be": "‘would be’ ước về tương lai.",
+  "is": "‘is’ là hiện tại."
+ },
+ "grammar.b2.wish-if-only.03": {
+  "stops": "Sau ‘wish’ không dùng hiện tại.",
+  "will stop": "‘will’ không dùng sau ‘wish’.",
+  "stopping": "‘stopping’ thiếu trợ động từ."
+ },
+ "grammar.b2.passive-all-forms.01": {
+  "is built": "‘is built’ không diễn tả việc đang xây ‘at the moment’.",
+  "has built": "‘has built’ chủ động: thư viện không tự xây."
+ },
+ "grammar.b2.passive-all-forms.02": {
+  "pay": "‘must pay’ là chủ động: hoá đơn không tự trả.",
+  "be paying": "‘be paying’ là chủ động tiếp diễn.",
+  "been paid": "Sau ‘must’ cần ‘be’, không dùng ‘been’."
+ },
+ "grammar.b2.passive-all-forms.03": {
+  "being": "‘have being’ sai dạng.",
+  "be": "Sau ‘have’ là ‘been’.",
+  "was": "‘have was’ sai dạng."
+ },
+ "grammar.b2.relative-clauses.01": {
+  "which": "‘which’ dùng cho vật, không cho người.",
+  "whose": "‘whose’ chỉ sở hữu và cần danh từ đi sau."
+ },
+ "grammar.b2.relative-clauses.02": {
+  "who": "‘who’ không chỉ sở hữu résumé.",
+  "which": "‘which’ dùng cho vật và không sở hữu kiểu này.",
+  "whom": "‘whom’ là tân ngữ, không đứng trước danh từ."
+ },
+ "grammar.b2.relative-clauses.03": {
+  "that": "‘that’ không dùng trong mệnh đề có dấu phẩy.",
+  "who": "‘who’ dùng cho người.",
+  "where it": "‘where it’ thừa chủ ngữ."
+ },
+ "grammar.b2.future-perfect.01": {
+  "will finish": "‘will finish’ không nhấn việc đã xong trước mốc ‘by this time next year’.",
+  "finish": "Hiện tại đơn không diễn tả tương lai hoàn thành."
+ },
+ "grammar.b2.future-perfect.02": {
+  "completes": "Hiện tại đơn không nói việc xong trước mốc.",
+  "has been completing": "‘has been completing’ tính đến hiện tại.",
+  "will completing": "‘will completing’ sai dạng."
+ },
+ "grammar.b2.future-perfect.03": {
+  "works": "‘works’ không tính khoảng hai mươi năm đến mốc tương lai.",
+  "has worked": "‘has worked’ tính đến hiện tại, không đến tháng sau.",
+  "will work": "‘will work’ không diễn tả độ dài tích luỹ."
+ },
+ "grammar.b2.narrative-tenses.01": {
+  "walked": "‘walked’ biến việc đi thành đã xong, không phải đang diễn ra.",
+  "had walked": "‘had walked’ nghĩa là đi xong rồi mới thấy chim."
+ },
+ "grammar.b2.narrative-tenses.02": {
+  "prepared": "‘prepared’ không nhấn việc kéo dài trước lúc đến.",
+  "have prepared": "‘have prepared’ tính đến hiện tại.",
+  "were prepare": "‘were prepare’ sai dạng."
+ },
+ "grammar.b2.narrative-tenses.03": {
+  "had left": "‘had left’ nghĩa là đã đi rồi trước khi chuông reo.",
+  "left": "‘left’ cho thấy rời đi sau khi chuông reo, không phải đang rời.",
+  "has left": "‘has left’ là hiện tại hoàn thành."
+ },
+ "grammar.b2.modals-past-speculation.01": {
+  "must have break": "Sau ‘have’ phải là quá khứ phân từ ‘broken’.",
+  "can't have broke": "‘can't’ trái bằng chứng và ‘broke’ sai dạng."
+ },
+ "grammar.b2.modals-past-speculation.02": {
+  "must have arrived": "‘must have arrived’ trái với trạng thái ‘in transit’.",
+  "needn't have arrived": "‘needn't have arrived’ nghĩa là không cần đến mà đã đến.",
+  "would arrived": "‘would arrived’ sai dạng."
+ },
+ "grammar.b2.modals-past-speculation.03": {
+  "can't have come": "‘can't have come’ suy đoán là chúng ta không đến, sai nghĩa.",
+  "must have come": "‘must have come’ là suy đoán, không nói việc làm thừa.",
+  "mustn't come": "‘mustn't’ là cấm, không nói về quá khứ như vậy."
+ },
+ "grammar.b2.reporting-verbs.01": {
+  "to eat": "‘suggest’ không đi với ‘to V’.",
+  "eat": "‘suggest’ không đi với nguyên mẫu trơn."
+ },
+ "grammar.b2.reporting-verbs.02": {
+  "submitting": "‘remind someone’ đi với ‘to V’, không V-ing.",
+  "submit": "Thiếu ‘to’.",
+  "that submit": "Sau tân ngữ người không thêm ‘that’ + V."
+ },
+ "grammar.b2.reporting-verbs.03": {
+  "to delay": "‘admit’ không đi với ‘to V’.",
+  "delay": "‘admit’ không đi với nguyên mẫu trơn.",
+  "having delay": "‘having delay’ sai dạng."
+ },
+ "grammar.b2.gerund-infinitive.01": {
+  "to talk": "‘avoid’ đi với V-ing, không ‘to V’.",
+  "talk": "‘avoid’ không đi với nguyên mẫu."
+ },
+ "grammar.b2.gerund-infinitive.02": {
+  "signing": "‘decide’ đi với ‘to V’.",
+  "sign": "Thiếu ‘to’.",
+  "signed": "Không dùng quá khứ sau ‘decided’."
+ },
+ "grammar.b2.gerund-infinitive.03": {
+  "to inform": "Sau giới từ ‘for’ dùng V-ing, không ‘to V’.",
+  "inform": "Sau giới từ không dùng nguyên mẫu.",
+  "informed": "Sau giới từ không dùng quá khứ."
+ },
+ "grammar.b2.cohesion-linkers.01": {
+  "Despite": "‘Despite’ đi với danh từ hoặc V-ing, không với mệnh đề.",
+  "However": "‘However’ không nối hai mệnh đề theo cách này."
+ },
+ "grammar.b2.cohesion-linkers.02": {
+  "because": "‘because’ nêu nguyên nhân, không nêu tương phản ở vị trí này.",
+  "whereas": "‘whereas’ nối hai vế so sánh và không đứng giữa ‘;’ và dấu phẩy.",
+  "despite": "‘despite’ cần danh từ đi sau."
+ },
+ "grammar.b2.cohesion-linkers.03": {
+  "because": "‘because’ cần mệnh đề, còn ‘bad weather’ là cụm danh từ.",
+  "although": "‘although’ cần mệnh đề và nghĩa trái ngược.",
+  "so": "‘so’ dẫn kết quả."
+ },
+ "grammar.b2.participle-clauses.01": {
+  "Reading to": "‘Reading to’ sai dạng và không nói đọc xong rồi mới làm.",
+  "Having been read": "‘Having been read’ là bị động: anh ấy không được đọc."
+ },
+ "grammar.b2.participle-clauses.02": {
+  "lie": "‘lie’ cần đại từ quan hệ phía trước.",
+  "lain": "‘lain’ là quá khứ phân từ, không rút gọn được như vậy.",
+  "are lying": "‘are lying’ tạo hai động từ chính trong một câu."
+ },
+ "grammar.b2.participle-clauses.03": {
+  "Founding": "‘Founding’ là chủ động: công ty không tự lập ra cái gì ở đây.",
+  "Having found": "‘Having found’ là của ‘find’ (tìm thấy).",
+  "To found": "‘To found’ chỉ mục đích."
+ },
+ "grammar.b2.nominalisation.01": {
+  "develop": "Sau ‘The’ và trước ‘of’ cần danh từ.",
+  "developing": "‘developing’ cần dùng như động danh từ có tân ngữ, không sau ‘The … of’ ở đây."
+ },
+ "grammar.b2.nominalisation.02": {
+  "decide": "Sau sở hữu cách cần danh từ.",
+  "decisive": "‘decisive’ là tính từ.",
+  "deciding": "‘deciding’ không phải danh từ phù hợp ở đây."
+ },
+ "grammar.b2.nominalisation.03": {
+  "rose": "‘rose’ là quá khứ của động từ (hoặc hoa hồng).",
+  "rises": "Sau ‘A’ danh từ phải số ít.",
+  "raise": "‘raise’ chủ yếu là ‘tăng lên’ do ai đó hoặc việc tăng lương, không chỉ giá tự tăng."
+ }
+}

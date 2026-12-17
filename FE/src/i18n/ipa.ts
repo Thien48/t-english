@@ -259,6 +259,9 @@ const translations: Record<string, readonly [string, string]> = {
   "Từ được phát là {word} {transcription}; từ này có âm {sound}.": ["The word you heard is {word} {transcription}; it has {sound}.", "La palabra que oíste es {word} {transcription}; tiene {sound}."],
   "Từ được phát là {word} {transcription}; từ này không có âm {sound}.": ["The word you heard is {word} {transcription}; it does not have {sound}.", "La palabra que oíste es {word} {transcription}; no tiene {sound}."],
   "Dễ nhầm với {near} {nearTranscription}.": ["Easy to confuse with {near} {nearTranscription}.", "Se confunde fácilmente con {near} {nearTranscription}."],
+  "{word} {transcription} là một từ khác với từ được phát; từ này có âm {sound}.": ["{word} {transcription} is a different word from the one played; it has the sound {sound}.", "{word} {transcription} es una palabra distinta de la que sonó; tiene el sonido {sound}."],
+  "{word} {transcription} là một từ khác với từ được phát; từ này không có âm {sound}.": ["{word} {transcription} is a different word from the one played; it does not have the sound {sound}.", "{word} {transcription} es una palabra distinta de la que sonó; no tiene el sonido {sound}."],
+  "{word} {transcription} có chứa âm {sound}, nên không phải từ khác loại.": ["{word} {transcription} does contain the sound {sound}, so it is not the odd one out.", "{word} {transcription} sí contiene el sonido {sound}, así que no es la palabra diferente."],
 };
 
 const japaneseTranslations: Record<string, string> = {
@@ -318,6 +321,9 @@ const japaneseTranslations: Record<string, string> = {
   "Từ được phát là {word} {transcription}; từ này có âm {sound}.": "聞こえた単語は{word} {transcription}で、{sound}を含みます。",
   "Từ được phát là {word} {transcription}; từ này không có âm {sound}.": "聞こえた単語は{word} {transcription}で、{sound}を含みません。",
   "Dễ nhầm với {near} {nearTranscription}.": "{near} {nearTranscription}と間違えやすい単語です。",
+  "{word} {transcription} là một từ khác với từ được phát; từ này có âm {sound}.": "{word} {transcription}は再生された単語とは別の単語で、{sound}の音があります。",
+  "{word} {transcription} là một từ khác với từ được phát; từ này không có âm {sound}.": "{word} {transcription}は再生された単語とは別の単語で、{sound}の音はありません。",
+  "{word} {transcription} có chứa âm {sound}, nên không phải từ khác loại.": "{word} {transcription}には{sound}の音が含まれているので、仲間外れではありません。",
 };
 
 // Source keys are Vietnamese, but a few were left in English; Vietnamese learners see these labels instead (UI-011).
@@ -337,6 +343,17 @@ export function quizPrompt(locale: Locale, question: IpaQuizQuestion) {
     ? ipaText(locale, "Bạn nghe thấy từ nào? Chú ý phân biệt {sound} và {contrast}.", { sound: question.symbol, contrast: question.contrastSymbol })
     : ipaText(locale, "Bạn nghe thấy từ nào? Các lựa chọn đọc gần giống nhau; chú ý âm {sound}.", { sound: question.symbol });
   return ipaText(locale, question.type === "sound-identification" ? "Bạn nghe thấy từ nào? Nghe từ có âm {sound}." : "Ba trong bốn từ chứa âm {sound}. Hãy chọn từ khác biệt.", { sound: question.symbol });
+}
+
+/** $option-feedback: why the chosen wrong word is wrong, from its own transcription. */
+export function quizOptionNote(locale: Locale, question: IpaQuizQuestion, selected: string) {
+  const option = question.options.find(item => item.word === selected);
+  if (!option || selected === question.correctAnswer) return undefined;
+  const values = { word: option.word, transcription: option.transcription, sound: question.symbol };
+  if (question.type === "odd-one-out") return ipaText(locale, "{word} {transcription} có chứa âm {sound}, nên không phải từ khác loại.", values);
+  return ipaText(locale, option.phonemes.includes(targetPhoneme(question.symbol))
+    ? "{word} {transcription} là một từ khác với từ được phát; từ này có âm {sound}."
+    : "{word} {transcription} là một từ khác với từ được phát; từ này không có âm {sound}.", values);
 }
 
 export function quizExplanation(locale: Locale, question: IpaQuizQuestion) {

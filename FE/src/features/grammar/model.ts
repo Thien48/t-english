@@ -1,3 +1,5 @@
+import grammarNotes from "../option-notes/grammar.json" with { type: "json" };
+import { notesFor, type LocalizedNote } from "../../lib/option-notes";
 import type { Cefr, ExamTag, Item, Lesson, Localized, ReviewRecord } from "@/features/course/model";
 
 /**
@@ -53,7 +55,7 @@ const base = (id: string, cefr: Cefr, explanation: Localized, exam: ExamTag = { 
 
 export type DrillSpec =
   /** Multiple choice; `toeic` marks a TOEIC Part 5-style incomplete sentence. */
-  | { mode: "choice"; prompt: string; options: string[]; answer: number; why: Localized; toeic?: boolean }
+  | { mode: "choice"; prompt: string; options: string[]; answer: number; why: Localized; toeic?: boolean; optionNotes?: (LocalizedNote | null)[] }
   /** Gap fill: the prompt contains "___"; any accepted answer is correct (case and spacing ignored). */
   | { mode: "gap"; prompt: string; accepted: string[]; why: Localized }
   /** Sentence transformation: the prompt gives the original sentence and a second sentence with one "___"; any accepted answer is correct. */
@@ -71,12 +73,13 @@ export function scramble(words: string[]): string[] {
   return mixed.join("\u0000") === words.join("\u0000") ? [...words.slice(1), words[0]] : mixed;
 }
 const tokens = (sentence: string) => sentence.split(" ");
+const withNotes = (optionNotes: (LocalizedNote | null)[] | undefined) => optionNotes ? { optionNotes } : {};
 
 export function drill(pointId: string, cefr: Cefr, index: number, spec: DrillSpec, review: ReviewRecord = grammarReview): Drill {
   const id = `${pointId}.${String(index + 1).padStart(2, "0")}`;
   switch (spec.mode) {
     case "choice":
-      return { mode: "choice", item: { ...base(id, cefr, spec.why, spec.toeic ? { exam: "toeic", section: "reading", part: 5 } : undefined, review), body: { kind: "choice", prompt: spec.prompt, options: spec.options, answer: spec.answer } } };
+      return { mode: "choice", item: { ...base(id, cefr, spec.why, spec.toeic ? { exam: "toeic", section: "reading", part: 5 } : undefined, review), body: { kind: "choice", prompt: spec.prompt, options: spec.options, answer: spec.answer, ...withNotes(spec.optionNotes ?? notesFor(grammarNotes, id, spec.options, spec.answer)) } } };
     case "gap":
       return { mode: "gap", item: { ...base(id, cefr, spec.why, undefined, review), body: { kind: "gap", prompt: spec.prompt, accepted: spec.accepted } } };
     case "transform":

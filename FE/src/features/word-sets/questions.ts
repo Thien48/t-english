@@ -155,7 +155,7 @@ export function buildRun({ mode, words, pool, entries, useVietnamese, extra = []
     if (kind === 'check') {
       // The claim is wrong in a trick, otherwise it is a coin toss.
       const claimed = trick ? trick.near[0] : random() < .5 ? plain.find(fits) : word;
-      return { ...base, claim: meaningOf(claimed ?? word), options: ['true', 'false'], answer: claimed && claimed !== word ? 'false' : 'true' };
+      return { ...base, claim: meaningOf(claimed ?? word), options: ['true', 'false'], answer: claimed && claimed !== word ? 'false' : 'true', ...(claimed && claimed !== word ? { claimWord: claimed } : {}) };
     }
     const pick = (other: SetWord) => kind === 'meaning' ? meaningOf(other) : other.word;
     const answer = pick(word); const seen = new Set([normalizeAnswer(answer)]); const wrong: SetWord[] = [];
@@ -168,7 +168,9 @@ export function buildRun({ mode, words, pool, entries, useVietnamese, extra = []
       if (seen.has(value) || (kind === 'meaning' && wrong.some(taken => sharesSense(taken.vi, other.vi)))) continue;
       seen.add(value); wrong.push(other);
     }
-    return { ...base, gap, answer, options: shuffle([answer, ...wrong.map(pick)], random) };
+    const options = shuffle([answer, ...wrong.map(pick)], random);
+    const owners = new Map(wrong.map(other => [pick(other), other]));
+    return { ...base, gap, answer, options, optionWords: options.map(option => option === answer ? null : owners.get(option) ?? null) };
   });
   return arrange(built, random);
 }

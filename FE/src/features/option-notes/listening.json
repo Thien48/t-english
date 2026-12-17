@@ -1,0 +1,98 @@
+{
+ "fox-grapes/food": {
+  "Apples": "Bài không nhắc đến táo; Cáo nhìn thấy những chùm nho.",
+  "Bread": "Bài không nhắc đến bánh mì; thứ Cáo muốn là nho."
+ },
+ "fox-grapes/place": {
+  "On the ground": "Nho treo trên giàn cao, không nằm dưới đất.",
+  "In a basket": "Bài không nhắc đến giỏ; nho còn đang ở trên dây leo."
+ },
+ "fox-grapes/action": {
+  "By climbing a tree": "Cáo không trèo cây; nó cố nhảy thật cao.",
+  "By asking for help": "Không ai được nhờ giúp; Cáo tự nhảy."
+ },
+ "fox-grapes/result": {
+  "Yes, immediately": "Nho ngoài tầm với: ‘all in vain’, nên không lấy được.",
+  "Yes, with help": "Không có ai giúp, và Cáo đã bỏ cuộc."
+ },
+ "fox-grapes/claim": {
+  "They are sweet": "Cáo nói trước đó tưởng nho chín, nhưng nay cho là chua, không phải ngọt.",
+  "They are missing": "Nho vẫn còn đó; Cáo không nói nho biến mất."
+ },
+ "wind-sun/dispute": {
+  "Who is older": "Bài không nói đến tuổi; hai bên tranh xem ai mạnh hơn.",
+  "Who is faster": "‘soonest’ chỉ cách phân thắng bại; điều tranh cãi là ‘stronger’."
+ },
+ "wind-sun/test": {
+  "His shoes": "Bài không nhắc đến giày; thứ phải cởi là áo choàng.",
+  "His hat": "Bài không nhắc đến mũ; ‘cloak’ là áo choàng."
+ },
+ "wind-sun/order": {
+  "The Sun": "Mặt Trời thử sau Gió Bắc.",
+  "The traveller": "Người lữ khách là đối tượng bị thử, không thi."
+ },
+ "wind-sun/reaction": {
+  "The man removes his cloak": "Gió thổi càng mạnh thì ông càng quấn chặt, không cởi ra.",
+  "The man runs home": "Bài không nói ông chạy về nhà."
+ },
+ "wind-sun/moral": {
+  "Force is always best": "Gió dùng sức mạnh và thua, nên bài học trái ngược.",
+  "Never travel alone": "Câu chuyện không khuyên gì về việc đi một mình."
+ },
+ "goose-golden-eggs/frequency": {
+  "Every week": "Bài nói ‘every day’, không phải mỗi tuần.",
+  "Only once": "Ngỗng đẻ đều đặn hằng ngày, không chỉ một lần."
+ },
+ "goose-golden-eggs/problem": {
+  "The Goose had stopped laying eggs": "Ngỗng vẫn đẻ; họ chỉ thấy giàu chưa đủ nhanh.",
+  "They wanted a different bird": "Bài không nói họ muốn con chim khác."
+ },
+ "goose-golden-eggs/belief": {
+  "Food": "Họ không nghĩ đến thức ăn bên trong; họ tưởng nó làm bằng vàng.",
+  "Silver": "Bài nói vàng (gold), không phải bạc."
+ },
+ "goose-golden-eggs/discovery": {
+  "A store of gold": "Đó là điều họ mong, nhưng thực tế không có kho vàng.",
+  "More golden eggs": "Mổ ra chỉ thấy một con ngỗng bình thường, không có thêm trứng."
+ },
+ "goose-golden-eggs/loss": {
+  "Their house": "Bài không nói họ mất nhà.",
+  "All the eggs they had already sold": "Trứng đã bán thì không mất lại; thứ mất là khoản thêm mỗi ngày."
+ },
+ "horse-groom/work": {
+  "Training the Horse to race": "Bài không nói về huấn luyện đua.",
+  "Growing oats": "Yến mạch là khẩu phần của ngựa bị lấy bớt; người giữ ngựa không trồng."
+ },
+ "horse-groom/theft": {
+  "The Horse's comb": "Lược dùng để chải ngựa, không phải thứ bị lấy trộm.",
+  "Money from a visitor": "Bài không nhắc đến khách hay tiền bị mất."
+ },
+ "horse-groom/sale": {
+  "To buy a better comb": "Bài không nói anh ta mua lược mới.",
+  "To pay for more food": "Anh ta bớt thức ăn của ngựa; bán để lấy lợi riêng."
+ },
+ "horse-groom/condition": {
+  "It improved quickly": "Ngược lại: ngựa ngày càng tệ.",
+  "It stayed the same": "‘worse and worse’ nghĩa là xấu dần, không giữ nguyên."
+ },
+ "horse-groom/request": {
+  "Comb it more and feed it less": "Ngược hẳn yêu cầu: ngựa muốn chải ít đi và ăn nhiều hơn.",
+  "Stop all care": "Ngựa không đòi bỏ chăm sóc, chỉ đổi mức chải và ăn."
+ },
+ "saturday-picnic/speaker": {
+  "Sofia": "Không ai tên Sofia trong tin nhắn.",
+  "Alex": "Alex không phải người để lại tin."
+ },
+ "saturday-picnic/listener": {
+  "Anna": "Anna không phải người được mời.",
+  "Sam": "Sam không phải người được mời."
+ },
+ "book-club-change/usual-time": {
+  "Saturday at ten": "Thứ Bảy 10 giờ là giờ của tuần này, không phải giờ thường lệ.",
+  "Thursday at eight": "Không nhắc thứ Năm."
+ },
+ "book-club-change/new-time": {
+  "Friday at ten": "Thứ Sáu là ngày thường lệ, tuần này đã dời.",
+  "Sunday at six": "Không nhắc Chủ nhật."
+ }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { Emphasis } from "@/components/emphasis";
+import { OptionFeedbackText } from "@/components/option-feedback";
 import { FinishedBadge } from "@/components/finished-badge";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { LessonBackBar } from "@/components/lesson-back-bar";
@@ -9,7 +10,7 @@ import { AppCard } from "@/components/app-card";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, RotateCcw, Check, Timer, X } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
-import { learningContentLocale } from "@/i18n/messages";
+import { learningContentLocale, type LearningContentLocale } from "@/i18n/messages";
 import type { ReadingLesson } from "../catalog";
 import { lessonFromRow, localizedText, useLessonContent } from "@/features/lesson-content";
 import { optionLetter, readingToeicCopy } from "@/i18n/reading-toeic";
@@ -182,7 +183,7 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
             <strong>{answers[question.id] === question.correctIndex ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{answers[question.id] === question.correctIndex ? t.readingCorrect : t.readingIncorrect}</strong>
             <p>{t.readingYourAnswer}: <span lang="en">{letter(answers[question.id], question.options.length)}{question.options[answers[question.id]]}</span></p>
             <p>{t.readingCorrectAnswer}: <span lang="en">{letter(question.correctIndex, question.options.length)}{question.options[question.correctIndex]}</span></p>
-            <p><Emphasis text={localizedText(question.explanation, contentLocale)} /></p>
+            <OptionFeedbackText<Partial<Record<LearningContentLocale, string>>> item={{ answer: question.correctIndex, explanation: question.explanation, optionNotes: question.optionNotes }} chosen={answers[question.id]} render={text => <Emphasis text={localizedText(text, contentLocale)} />} lang={contentLocale} />
           </article>)}
           <LessonActionBar label={s.actions}><button className={styles.primary} data-action="primary" type="button" onClick={retry}><RotateCcw size={17} aria-hidden="true" />{t.readingRetry}</button></LessonActionBar>
         </section>}

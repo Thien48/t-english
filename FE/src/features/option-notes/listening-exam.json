@@ -1,0 +1,736 @@
+{
+ "starter-p2-places/q1": {
+  "Yes, I have some money.": "‘Where’ hỏi địa điểm; câu này trả lời Yes/No về tiền, chỉ bám vào chữ ‘bank’.",
+  "At nine o'clock.": "‘At nine o’clock’ là thời gian, không phải nơi chốn."
+ },
+ "starter-p2-places/q2": {
+  "I like my new phone.": "Nói về điện thoại mới, không cho biết sống ở đâu.",
+  "Yes, I do.": "Câu hỏi ‘Where’ không trả lời bằng Yes/No."
+ },
+ "starter-p2-places/q3": {
+  "Two keys, please.": "‘Two keys, please’ là lời mua hàng, chỉ lặp chữ ‘keys’.",
+  "I'm fine, thanks.": "Đây là câu đáp cho lời hỏi thăm sức khoẻ, không nói chìa khoá ở đâu."
+ },
+ "starter-p2-places/q4": {
+  "It costs ten dollars.": "Nói giá vé, trong khi câu hỏi hỏi chỗ mua.",
+  "I bought it yesterday.": "Kể chuyện đã mua hôm qua, không chỉ nơi mua."
+ },
+ "starter-p2-time/q1": {
+  "Yes, it is a gift.": "Câu hỏi ‘When’ không trả lời bằng Yes; chữ ‘gift’ chỉ gợi liên tưởng sinh nhật.",
+  "It is twelve dollars.": "‘Twelve dollars’ là giá tiền, không phải thời gian sinh nhật."
+ },
+ "starter-p2-time/q2": {
+  "It's near the station.": "Cho biết vị trí cửa hàng, không phải giờ mở cửa.",
+  "About five minutes.": "‘About five minutes’ là khoảng thời gian, không phải giờ mở cửa."
+ },
+ "starter-p2-time/q3": {
+  "By bus.": "‘By bus’ trả lời ‘How’, không phải ‘When’.",
+  "Yes, I work here.": "Câu hỏi ‘When’ không trả lời bằng Yes, và không nêu giờ."
+ },
+ "starter-p2-time/q4": {
+  "Platform two.": "‘Platform two’ trả lời ‘Where’ (sân ga nào).",
+  "Two tickets, please.": "Đây là lời mua vé, không nói giờ tàu chạy."
+ },
+ "starter-p2-people/q1": {
+  "It is a blue bag.": "Nói về cái túi, không nói người đàn ông là ai.",
+  "Yes, he is tall.": "Câu hỏi ‘Who’ cần một người hoặc nghề, không phải Yes và chiều cao."
+ },
+ "starter-p2-people/q2": {
+  "It tastes very sweet.": "Tả vị bánh, không nói ai làm.",
+  "At the party.": "‘At the party’ là nơi chốn, không phải người làm bánh."
+ },
+ "starter-p2-people/q3": {
+  "I do it every day.": "‘What do you do?’ hỏi nghề nghiệp, câu này chỉ nói tần suất.",
+  "Yes, I can.": "Câu hỏi nghề không trả lời bằng ‘Yes, I can’."
+ },
+ "starter-p2-people/q4": {
+  "Thirty minutes.": "Nói khoảng thời gian, không nói ai đang gọi.",
+  "I'm calling a taxi.": "‘Calling a taxi’ lặp chữ ‘calling’ nhưng không cho biết người gọi đến."
+ },
+ "starter-p2-shopping/q1": {
+  "It's blue and white.": "Tả màu áo, không nói giá.",
+  "Yes, I like it.": "Câu hỏi giá không trả lời bằng ‘Yes, I like it’."
+ },
+ "starter-p2-shopping/q2": {
+  "It's very large.": "Nói áo rất to, không trả lời có cỡ lớn hơn hay không.",
+  "Next Friday.": "‘Next Friday’ là thời gian, không liên quan đến cỡ."
+ },
+ "starter-p2-shopping/q3": {
+  "They are very fresh.": "Khen táo tươi, không nói số lượng.",
+  "Yes, I want one.": "‘Yes, I want one’ không hợp với câu hỏi ‘How many’, vốn cần con số."
+ },
+ "starter-p2-shopping/q4": {
+  "It's three o'clock.": "Nói giờ, không nói ghế có trống không.",
+  "I have a free day.": "‘Free day’ là ngày rảnh; chỉ lặp chữ ‘free’."
+ },
+ "starter-p2-routines/q1": {
+  "About two hours.": "‘Two hours’ là thời lượng, không phải tần suất.",
+  "At the sports center.": "Nói nơi tập, trả lời ‘Where’."
+ },
+ "starter-p2-routines/q2": {
+  "By taxi.": "‘By taxi’ trả lời cách về, không phải giờ.",
+  "It was a long way.": "‘A long way’ nói quãng đường, không nói giờ về."
+ },
+ "starter-p2-routines/q3": {
+  "At half past eight.": "Nói giờ, trong khi ‘How’ hỏi phương tiện.",
+  "Yes, it's far.": "Câu hỏi ‘How’ không trả lời bằng Yes; khoảng cách không phải cách đi."
+ },
+ "starter-p2-routines/q4": {
+  "At seven o'clock.": "Nói giờ ăn, không nói ăn gì.",
+  "Yes, I was hungry.": "Câu hỏi ‘What’ không trả lời bằng Yes."
+ },
+ "starter-p2-requests/q1": {
+  "Yes, it is a big window.": "Nhận xét cửa sổ to, không đồng ý hay từ chối lời nhờ.",
+  "I opened it yesterday.": "Kể chuyện hôm qua, không đáp lại lời nhờ bây giờ."
+ },
+ "starter-p2-requests/q2": {
+  "They are very heavy.": "Chỉ nhận xét túi nặng, không nói có giúp không.",
+  "I bought three bags.": "Kể đã mua ba túi, không đáp lời nhờ."
+ },
+ "starter-p2-requests/q3": {
+  "It's on the table.": "Nói vị trí trà, không nhận hay từ chối lời mời.",
+  "I'd like a new job.": "‘I’d like a new job’ lặp cụm ‘I’d like’ nhưng nói chuyện việc làm."
+ },
+ "starter-p2-requests/q4": {
+  "Yes, it's a black one.": "Mô tả màu vali, không nhận hay từ chối lời đề nghị.",
+  "Two weeks ago.": "‘Two weeks ago’ là thời gian trong quá khứ."
+ },
+ "starter-p2-reasons/q1": {
+  "For two years.": "‘For two years’ trả lời ‘How long’.",
+  "At a language school.": "‘At a language school’ trả lời ‘Where’."
+ },
+ "starter-p2-reasons/q2": {
+  "It's very long.": "Nói đường dài, không nêu lý do đóng.",
+  "Yes, it is open.": "Câu hỏi ‘Why’ không trả lời bằng Yes, và còn trái với ‘closed’."
+ },
+ "starter-p2-reasons/q3": {
+  "On Saturday night.": "Nói thời gian bữa tiệc, không nêu lý do vắng.",
+  "With my brother.": "Nói đi cùng ai, không giải thích vì sao không đến."
+ },
+ "starter-p2-reasons/q4": {
+  "About ten minutes.": "‘Ten minutes’ nói muộn bao lâu, không nói vì sao.",
+  "Yes, I'm very late.": "Chỉ xác nhận là muộn, không đưa ra lý do; ‘Why’ không trả lời bằng Yes."
+ },
+ "starter-p2-choices/q1": {
+  "Yes, I would.": "Câu hỏi có ‘or’ cần chọn, ‘Yes, I would’ không chọn gì.",
+  "At the café.": "Nói nơi chốn, không chọn trà hay cà phê."
+ },
+ "starter-p2-choices/q2": {
+  "In the meeting room.": "Nói phòng họp, trả lời ‘Where’.",
+  "Yes, it is.": "Không thể đáp ‘Yes’ cho câu hỏi chọn thứ Hai hay thứ Ba."
+ },
+ "starter-p2-choices/q3": {
+  "I carried it home.": "Kể mang túi về nhà, không chỉ túi nào.",
+  "Yes, it is red.": "Câu hỏi ‘Which’ không trả lời bằng Yes; không xác định được túi."
+ },
+ "starter-p2-choices/q4": {
+  "I prefer the park.": "Nói thích công viên, không chọn đi bộ hay đạp xe.",
+  "Yes, I walk.": "Câu hỏi chọn một trong hai không đáp bằng Yes."
+ },
+ "starter-p2-invitations/q1": {
+  "Yes, it was delicious.": "‘Delicious’ nói về bữa ăn đã xong, còn đây là lời rủ.",
+  "At twelve thirty-five.": "Chỉ nêu giờ, không nhận hay từ chối lời rủ."
+ },
+ "starter-p2-invitations/q2": {
+  "It starts at nine.": "Chỉ nói giờ bắt đầu, không nhận hay từ chối lời mời.",
+  "Yes, I watched a film.": "Kể chuyện đã xem phim, không trả lời lời mời thứ Sáu."
+ },
+ "starter-p2-invitations/q3": {
+  "The taxi was yellow.": "Tả màu taxi, không đáp lời gợi ý.",
+  "No, I don't know him.": "Nói về việc không quen một người, không liên quan đến taxi."
+ },
+ "starter-p2-invitations/q4": {
+  "It was six dollars.": "‘Six dollars’ là giá tiền; chỉ lặp chữ ‘six’.",
+  "Yes, I met her.": "Kể đã gặp ai đó, không đồng ý giờ hẹn."
+ },
+ "starter-p2-office/q1": {
+  "It's a long invoice.": "Nói hoá đơn dài, không xác nhận đã gửi chưa.",
+  "Send it to Mr. Lee.": "Đây là lời bảo gửi cho ông Lee, không xác nhận việc bạn đã gửi."
+ },
+ "starter-p2-office/q2": {
+  "It's thirty pages long.": "Nói độ dài báo cáo, không nói chỗ để.",
+  "Yesterday afternoon.": "Nói thời gian, trong khi câu hỏi hỏi ‘Where’."
+ },
+ "starter-p2-office/q3": {
+  "Yes, I printed it.": "Câu hỏi hỏi máy in bị gì, không phải Yes/No.",
+  "Next to the copier.": "‘Next to the copier’ nói vị trí, không nói lỗi."
+ },
+ "starter-p2-office/q4": {
+  "In room 204.": "Nói phòng học, trả lời ‘Where’.",
+  "Yes, at two.": "‘Yes, at two’ không nhận xét buổi đào tạo thế nào."
+ },
+ "toeic-l-part2-office/boxes": {
+  "Yes, I bought them yesterday.": "Câu hỏi ‘Where’ không đáp bằng Yes; chuyện mua hôm qua không chỉ chỗ đặt.",
+  "About twenty kilos.": "Nói cân nặng, không nói vị trí."
+ },
+ "toeic-l-part2-office/training": {
+  "In Conference Room B.": "Nói địa điểm, trong khi ‘When’ hỏi thời gian.",
+  "Mr. Tanaka is leading it.": "Nói người hướng dẫn, trả lời ‘Who’."
+ },
+ "toeic-l-part2-office/budget": {
+  "It's much higher than last year's.": "So sánh ngân sách với năm ngoái, không nói ai duyệt.",
+  "By Friday at the latest.": "‘By Friday’ là thời hạn, không phải người duyệt."
+ },
+ "toeic-l-part2-office/postponed": {
+  "It was very productive.": "Nhận xét buổi họp hiệu quả, không nêu lý do hoãn.",
+  "Let's meet in the lobby.": "Đề nghị gặp ở sảnh, không giải thích vì sao hoãn."
+ },
+ "toeic-l-part2-office/taxi": {
+  "It was a long call.": "‘A long call’ là cuộc gọi dài, bẫy âm với ‘call a taxi’.",
+  "Yes, the taxi was late.": "Câu này nói taxi đến muộn trong quá khứ, không đáp lời đề nghị gọi xe."
+ },
+ "toeic-l-part2-office/report": {
+  "The sales were in March.": "Nói doanh số của tháng Ba, không cho biết báo cáo xong chưa.",
+  "Report it to security.": "‘Report it to security’ dùng ‘report’ nghĩa là trình báo, không phải bản báo cáo."
+ },
+ "starter-photo-1/p1": {
+  "A woman is cooking dinner.": "Ảnh là người đọc sách ở quán cà phê, không nấu ăn.",
+  "A woman is riding a bike.": "Không có xe đạp hay việc đạp xe trong ảnh.",
+  "A woman is talking on the phone.": "Người phụ nữ cầm sách, không nói chuyện điện thoại."
+ },
+ "starter-photo-1/p2": {
+  "The people are playing football.": "Không ai chơi bóng; họ đứng ở trạm xe buýt.",
+  "The people are eating lunch.": "Không ai đang ăn trưa.",
+  "The people are painting a wall.": "Không có việc sơn tường."
+ },
+ "starter-photo-2/p1": {
+  "A man is washing a car.": "Người đàn ông ở trong bếp, không rửa xe.",
+  "A man is sleeping on a sofa.": "Ông đang đứng nấu, không ngủ trên ghế sofa.",
+  "A man is cutting the grass.": "Cảnh trong bếp, không có việc cắt cỏ."
+ },
+ "starter-photo-2/p2": {
+  "A girl is swimming.": "Không có hồ bơi hay nước; cô bé đi xe đạp.",
+  "A girl is reading under a tree.": "Cô bé đang đạp xe, không ngồi đọc dưới gốc cây.",
+  "A girl is carrying a box.": "Cô bé không mang hộp nào."
+ },
+ "starter-photo-3/p1": {
+  "Two people are cleaning a window.": "Không ai lau cửa sổ; hai người đang nhìn màn hình.",
+  "A man is giving a presentation.": "Không có buổi thuyết trình nào.",
+  "A woman is typing on a keyboard.": "Ảnh có hai người cùng nhìn màn hình, không phải một phụ nữ đang gõ phím."
+ },
+ "starter-photo-3/p2": {
+  "A woman is paying at a cash desk.": "Cô không trả tiền ở quầy; cô đang đẩy xe hàng.",
+  "A woman is trying on shoes.": "Không có việc thử giày.",
+  "A woman is taking a bus.": "Cảnh trong cửa hàng, không phải lên xe buýt."
+ },
+ "starter-photo-4/p1": {
+  "A man is running on a beach.": "Người đàn ông không chạy trên bãi biển.",
+  "A man is waiting at a door.": "Ông không đứng chờ trước cửa; điểm chính là cầm ô dưới mưa.",
+  "A man is closing a window.": "Không có cửa sổ nào đang được đóng."
+ },
+ "starter-photo-4/p2": {
+  "A man is buying a newspaper.": "Ông lấy sách từ kệ trong thư viện, không mua báo.",
+  "A man is cleaning the floor.": "Không có việc lau sàn.",
+  "A man is putting on a coat.": "Ông không mặc áo khoác vào lúc này."
+ },
+ "starter-photo-5/p1": {
+  "They are drinking tea.": "Không ai uống trà.",
+  "They are opening a window.": "Không có cửa sổ được mở; họ đang khiêng hộp.",
+  "They are sitting on the floor.": "Họ đang đứng mang hộp, không ngồi trên sàn."
+ },
+ "starter-photo-5/p2": {
+  "Everyone is looking out of a window.": "Mọi người đang họp bên bảng, không nhìn ra cửa sổ.",
+  "Nobody is in the room.": "Trong phòng có người.",
+  "The people are eating at a restaurant.": "Đây là cuộc họp, không phải bữa ăn ở nhà hàng."
+ },
+ "starter-photo-6/p1": {
+  "A plane is landing on the runway.": "Ảnh là sân ga, không có máy bay.",
+  "A ship is leaving the harbour.": "Không có tàu thủy hay bến cảng.",
+  "Some cars are parked in a lot.": "Không có bãi đỗ ô tô."
+ },
+ "starter-photo-6/p2": {
+  "A woman is painting a fence.": "Cô đang tưới cây, không sơn hàng rào.",
+  "A woman is picking apples.": "Không có việc hái táo.",
+  "A woman is planting a tree.": "Cô tưới cây đã mọc, không trồng cây mới."
+ },
+ "everyday-ordering-lunch/salad": {
+  "It is too expensive.": "Lời thoại không nói gì về giá món salad.",
+  "The kitchen is closed.": "Quán vẫn phục vụ và mời món khác, bếp không đóng.",
+  "It has cheese in it.": "Thiếu gà mới là vấn đề; phô mai là của bánh sandwich."
+ },
+ "everyday-ordering-lunch/food": {
+  "A cheese sandwich": "Bánh sandwich phô mai được gợi ý nhưng anh chọn súp.",
+  "A chicken salad": "Anh muốn salad gà nhưng quán hết gà.",
+  "An orange": "Anh gọi nước cam (orange juice), không phải một quả cam."
+ },
+ "everyday-ordering-lunch/table": {
+  "Next to the door": "Bài nói bàn cạnh cửa sổ, không nhắc cửa ra vào.",
+  "Outside": "Không ai nói bàn ở ngoài trời.",
+  "Near the kitchen": "Không ai nhắc đến bếp."
+ },
+ "everyday-finding-the-post-office/turn": {
+  "At the school": "Trường học là chỗ đi ngang qua sau khi đã rẽ.",
+  "At the pharmacy": "Hiệu thuốc nằm cạnh bưu điện, không phải chỗ rẽ.",
+  "At the park": "‘Park Street’ là tên đường, không phải công viên để rẽ."
+ },
+ "everyday-finding-the-post-office/next": {
+  "A bank": "Ngân hàng là chỗ rẽ trái.",
+  "A school": "Trường học chỉ đi ngang qua.",
+  "A bus stop": "Không ai nhắc đến trạm xe buýt."
+ },
+ "everyday-finding-the-post-office/hurry": {
+  "His bus is coming.": "Không ai nhắc đến xe buýt.",
+  "The road is long.": "Đường gần, chỉ khoảng năm phút đi bộ.",
+  "He is late for work.": "Lời thoại không nói anh đi làm muộn."
+ },
+ "everyday-calling-the-dentist/problem": {
+  "When he eats something hard": "Anh nói đau khi uống đồ lạnh, không phải khi ăn đồ cứng.",
+  "When he brushes his teeth": "Không nhắc đến đánh răng.",
+  "When he goes to bed": "Không nhắc đến lúc đi ngủ."
+ },
+ "everyday-calling-the-dentist/day": {
+  "The dentist is away on Wednesday.": "Nha sĩ rảnh cả thứ Tư lúc hai giờ.",
+  "Thursday is cheaper.": "Không ai nói đến giá khám.",
+  "His tooth hurts less in the morning.": "Anh không nói răng đỡ đau vào buổi sáng."
+ },
+ "everyday-calling-the-dentist/early": {
+  "To pay the bill": "Không ai nhắc đến thanh toán trước.",
+  "To have a photo taken": "Không ai nói chụp ảnh; chỉ cần mang thẻ ID.",
+  "To find a parking space": "Không ai nhắc đến đỗ xe."
+ },
+ "everyday-returning-a-shirt/why": {
+  "It has a hole in it.": "Cô nói áo đẹp, không bị rách.",
+  "It was too expensive.": "Không ai chê giá đắt.",
+  "Her brother has the same one.": "Cô không nói em trai đã có áo giống vậy."
+ },
+ "everyday-returning-a-shirt/large": {
+  "It costs more.": "Không nói cỡ lớn đắt hơn.",
+  "She needs it today.": "Cô không nói cần gấp hôm nay.",
+  "The shop has sold all of them.": "Cửa hàng còn cỡ lớn, chỉ là màu xám."
+ },
+ "everyday-returning-a-shirt/money": {
+  "In cash": "Cô đã trả bằng thẻ nên tiền về thẻ, không phải tiền mặt.",
+  "As a gift card": "Không ai nhắc đến thẻ quà tặng.",
+  "By post": "Không ai nói gửi tiền qua bưu điện."
+ },
+ "everyday-camping-plans/tent": {
+  "In Ben's car": "Xe của Ben để đi, không phải chỗ ngủ.",
+  "In a tent she buys": "Cô không cần mua lều vì được ở chung.",
+  "In a house by the lake": "Họ cắm trại bên hồ, không ở trong nhà."
+ },
+ "everyday-camping-plans/bag": {
+  "The tent is old.": "Lời thoại không nói lều cũ.",
+  "It may rain.": "Không ai nhắc đến mưa.",
+  "The ground is wet.": "Không ai nói đất ướt."
+ },
+ "everyday-camping-plans/food": {
+  "Drive to the lake": "Ben là người lái xe, không phải Julia.",
+  "Invite her sister": "Người chị em được nhắc là của người đàn ông.",
+  "Meet Ben at the station": "Ben đón ở ngoài thư viện, không nhờ Julia đón ở ga."
+ },
+ "everyday-cafe-interview/experience": {
+  "He has worked in another café.": "Anh nói chưa từng làm ở quán cà phê.",
+  "He has taught at a college.": "Anh đang học ở trường cao đẳng, không dạy.",
+  "He has cooked in a restaurant.": "Anh không nhắc đến nấu ăn ở nhà hàng."
+ },
+ "everyday-cafe-interview/guest": {
+  "He called his manager.": "Anh tự xử lý, không gọi quản lý.",
+  "He returned the guest's money.": "Anh mời đồ uống miễn phí, không hoàn tiền.",
+  "He cleaned the room himself.": "Anh tìm phòng khác, không tự dọn phòng."
+ },
+ "everyday-cafe-interview/sunday": {
+  "He has classes.": "Lý do buổi sáng Chủ nhật là huấn luyện bóng đá, không phải đi học.",
+  "He works at the hotel.": "Việc ở khách sạn là mùa hè trước.",
+  "He studies for his exams.": "Kỳ thi kết thúc thứ Sáu tới; không liên quan đến sáng Chủ nhật."
+ },
+ "everyday-cafe-interview/training": {
+  "It takes two weeks.": "Đào tạo hai ngày, không phải hai tuần.",
+  "It starts next Friday.": "‘Next Friday’ là ngày thi xong, không phải ngày đào tạo.",
+  "It takes place on Sundays.": "Không nói đào tạo vào Chủ nhật."
+ },
+ "everyday-changing-a-flight/reason": {
+  "Her flight was cancelled.": "Chuyến bay không bị huỷ; cô chủ động đổi.",
+  "She is ill.": "Cô không nói mình bị ốm.",
+  "She found a cheaper ticket.": "Cô đổi ngày vì lịch họp, không vì tìm được vé rẻ."
+ },
+ "everyday-changing-a-flight/direct": {
+  "It is the cheaper one.": "Chuyến thẳng đắt hơn 90 euro.",
+  "She doesn't like Madrid.": "Cô không nói ghét Madrid; vấn đề là dừng gần bốn tiếng.",
+  "The other one is full.": "Không ai nói chuyến kia hết chỗ."
+ },
+ "everyday-changing-a-flight/total": {
+  "90 euros": "90 euro mới là phần trả thêm, chưa tính phí đổi 40 euro.",
+  "50 euros": "50 là hiệu của 90 và 40; phải cộng hai khoản.",
+  "40 euros": "40 euro chỉ là phí đổi, chưa gồm 90 euro cho chuyến thẳng."
+ },
+ "everyday-changing-a-flight/next": {
+  "Call the hotel": "Không ai nhắc đến khách sạn.",
+  "Book a second suitcase": "Vẫn là một kiện hành lý ký gửi, không đặt thêm.",
+  "Change the meeting": "Cuộc họp đã được dời từ trước, anh không đổi nó."
+ },
+ "everyday-museum-tour/flash": {
+  "It disturbs other visitors.": "Lý do được nêu là hại tranh, không phải làm phiền khách.",
+  "It makes bad photos.": "Không ai nói ảnh sẽ xấu.",
+  "It frightens animals.": "Không có động vật nào được nhắc đến."
+ },
+ "everyday-museum-tour/building": {
+  "Repairing boats": "Chiếc thuyền là hiện vật; toà nhà không dùng để sửa thuyền.",
+  "Parking cars": "Bãi đỗ xe là nơi tìm thấy thuyền.",
+  "Showing paintings": "Trưng bày tranh là việc bây giờ của bảo tàng, không phải ngày xưa."
+ },
+ "everyday-museum-tour/boat": {
+  "A fisherman gave it to the museum.": "Không nói ngư dân tặng; công nhân tìm thấy.",
+  "It was pulled out of the sea.": "Thuyền nằm dưới bãi đỗ xe, không vớt từ biển.",
+  "Someone bought it at a market.": "Không nói thuyền được mua ở chợ."
+ },
+ "everyday-museum-tour/ticket": {
+  "A free cake": "Vé chỉ được giảm mười phần trăm ở quán, bánh không miễn phí.",
+  "A longer tour": "Không nói chuyến tham quan dài hơn.",
+  "Their money back": "Không hoàn tiền; bù bằng một lần quay lại miễn phí."
+ },
+ "everyday-sleep-podcast/weekend": {
+  "It gives people headaches.": "Không nhắc đến đau đầu.",
+  "It makes people drink more coffee.": "Cà phê được hỏi riêng, không phải hậu quả của ngủ nướng.",
+  "It leaves less time for exercise.": "Không nhắc đến tập thể dục."
+ },
+ "everyday-sleep-podcast/getup": {
+  "It is easier to remember.": "Ông không nói vì dễ nhớ.",
+  "Most clinics open early.": "‘Clinic’ là nơi ông làm việc; giờ mở cửa không được nhắc.",
+  "Morning light is stronger.": "Ông không nói đến ánh sáng buổi sáng."
+ },
+ "everyday-sleep-podcast/coffee": {
+  "It is harmless if she falls asleep easily.": "Dễ ngủ không có nghĩa là vô hại: giấc ngủ có thể nông hơn.",
+  "She should drink it later.": "Uống muộn hơn thì caffeine còn nhiều hơn lúc ngủ.",
+  "It helps her to stay calm.": "Ông không nói cà phê giúp bình tĩnh."
+ },
+ "everyday-sleep-podcast/phones": {
+  "The light of the screen": "Ánh sáng được chú ý nhiều, nhưng ông lo nội dung hơn.",
+  "The sound of messages": "Ông không nhắc đến âm báo tin nhắn.",
+  "The cost of using them": "Chi phí không được nói đến."
+ },
+ "everyday-four-day-week/worry": {
+  "Salaries will go down.": "Đề xuất là giữ nguyên lương.",
+  "The company will lose its office.": "Không ai nói công ty mất văn phòng.",
+  "Meetings will become longer.": "Người phụ nữ muốn bớt họp; anh không lo họp dài hơn."
+ },
+ "everyday-four-day-week/customers": {
+  "By closing the office on Fridays": "Cô nói văn phòng không cần đóng.",
+  "By using an automatic phone system": "Không ai nhắc đến điện thoại tự động.",
+  "By moving calls to the warehouse": "Kho là nơi khó áp dụng, không phải nơi nhận cuộc gọi."
+ },
+ "everyday-four-day-week/hired": {
+  "To prove that the company is growing": "Sáu người mới là để thay người nghỉ, không chứng tỏ công ty lớn lên.",
+  "To explain why the office is crowded": "Không ai nói văn phòng chật.",
+  "To suggest that they need more training": "Đào tạo tốn kém được nêu, nhưng không phải để đòi đào tạo thêm."
+ },
+ "everyday-four-day-week/agree": {
+  "A permanent four-day week": "Anh vẫn chưa bị thuyết phục hẳn, chỉ chấp nhận thử.",
+  "Shorter shifts for everyone": "Ca ngắn hơn là ý cô nêu cho kho, anh không chốt.",
+  "A meeting with customers": "Không ai đề xuất họp với khách hàng."
+ },
+ "starter-p3-bus-stop/q1": {
+  "To the airport": "Bà hỏi xe có đến ga không; không nhắc đến sân bay.",
+  "To the hospital": "Không ai nhắc đến bệnh viện.",
+  "To the market": "Không ai nhắc đến chợ."
+ },
+ "starter-p3-bus-stop/q2": {
+  "Number twelve": "Số 12 là chiếc đang đứng đó, không đến ga.",
+  "Number fifteen": "Không có xe số 15 trong lời thoại.",
+  "Number ten": "‘Ten’ xuất hiện trong giờ (ten past three), không phải số xe."
+ },
+ "starter-p3-bus-stop/q3": {
+  "At five past three": "‘Five’ là ‘in five minutes’; xe đến lúc 3 giờ 10.",
+  "At ten to three": "‘Ten to three’ là 2 giờ 50, ngược với ‘ten past three’.",
+  "At three thirty": "3 giờ 30 không được nhắc đến."
+ },
+ "starter-p3-lunch/q1": {
+  "A chicken salad only": "Anh gọi sandwich gà kèm salad, không phải salad gà.",
+  "A burger and chips": "Không ai nhắc đến burger hay khoai tây.",
+  "Soup and bread": "Không ai nhắc đến súp và bánh mì."
+ },
+ "starter-p3-lunch/q2": {
+  "Eight dollars": "Thiếu phần ‘fifty’: tổng là tám đô năm mươi.",
+  "Eighteen dollars": "‘Eighteen’ nghe gần ‘eight’ nhưng là 18.",
+  "Eighty dollars": "‘Eighty’ là 80, nghe gần ‘eight’."
+ },
+ "starter-p3-lunch/q3": {
+  "He does not like the café.": "Anh không chê quán.",
+  "The café is full.": "Không ai nói quán đông.",
+  "He is on a bus.": "Không có chi tiết nào về xe buýt."
+ },
+ "starter-p3-hotel/q1": {
+  "One night": "Anh đặt ‘three nights’, không phải một đêm.",
+  "Two nights": "Phòng đôi (double) không có nghĩa là hai đêm.",
+  "Five nights": "‘Fifth’ là ngày bắt đầu (5 tháng 6), không phải số đêm."
+ },
+ "starter-p3-hotel/q2": {
+  "A sea-view room": "Phòng nhìn ra biển được giới thiệu nhưng anh không chọn.",
+  "A room with a kitchen": "Không ai nhắc đến phòng có bếp.",
+  "A single room": "Anh đặt phòng đôi, không phải phòng đơn."
+ },
+ "starter-p3-hotel/q3": {
+  "It costs extra.": "Giá đã gồm bữa sáng nên không tính thêm.",
+  "It is not available.": "Bữa sáng có phục vụ từ bảy giờ.",
+  "It is only at ten.": "Phục vụ từ bảy đến mười giờ, không chỉ lúc mười giờ."
+ },
+ "starter-p4-train/q1": {
+  "Bristol": "Tàu đi Brighton; Bristol không được nhắc.",
+  "Birmingham": "Tàu đi Brighton; Birmingham không được nhắc.",
+  "Bath": "Tàu đi Brighton; Bath không được nhắc."
+ },
+ "starter-p4-train/q2": {
+  "Ten minutes": "Trễ hai mươi phút, không phải mười.",
+  "Thirty minutes": "Giờ mới 9:35 so với 9:15 là 20 phút, không phải 30.",
+  "One hour": "Trễ 20 phút, không phải một tiếng."
+ },
+ "starter-p4-train/q3": {
+  "On platform four": "Sân ga 4 là nơi tàu chạy; chỗ chờ là quán cà phê ở sân ga 3.",
+  "In the ticket office": "Không nhắc đến phòng vé.",
+  "Outside the station": "Không ai bảo chờ ngoài ga."
+ },
+ "starter-p4-weather/q1": {
+  "Sunny": "Nắng là ở phía nam.",
+  "Snowy": "Không nhắc đến tuyết.",
+  "Very windy": "Không nhắc đến gió mạnh."
+ },
+ "starter-p4-weather/q2": {
+  "Eighteen degrees": "Thiếu ‘twenty’: cao nhất 28 độ.",
+  "Twenty degrees": "20 độ không đúng; bản tin nói 28.",
+  "Thirty-eight degrees": "38 độ cao hơn con số 28 được nói."
+ },
+ "starter-p4-weather/q3": {
+  "It will snow today.": "Không dự báo tuyết.",
+  "The wind will be strong.": "Không nhắc đến gió.",
+  "The south will be cold.": "Phía nam ấm; trời mát hơn là vào ngày mai."
+ },
+ "starter-p4-museum/q1": {
+  "About fifteen minutes": "‘Forty-five’ là 45 phút, không phải 15.",
+  "About thirty minutes": "Chuyến tham quan dài 45 phút, không phải 30.",
+  "About an hour": "45 phút, ít hơn một tiếng."
+ },
+ "starter-p4-museum/q2": {
+  "Paintings": "Tranh ở tầng trên, xem sau bản đồ cổ.",
+  "Statues": "Không nhắc đến tượng.",
+  "Clothes": "Không nhắc đến quần áo."
+ },
+ "starter-p4-museum/q3": {
+  "Carry them in front": "Không ai bảo đeo túi phía trước.",
+  "Give them to the guide": "Túi để vào tủ, không đưa cho hướng dẫn viên.",
+  "Take them upstairs": "Tầng trên là nơi xem tranh; túi để ở tủ gần lối vào."
+ },
+ "toeic-l-meeting-room/why": {
+  "To interview job applicants": "Không nhắc đến phỏng vấn.",
+  "To hold a training session": "Không nhắc đến đào tạo.",
+  "To celebrate a colleague's birthday": "Không nhắc đến sinh nhật."
+ },
+ "toeic-l-meeting-room/small-room": {
+  "It does not have a projector.": "Máy chiếu được hỏi cho phòng lớn, không phải lý do.",
+  "It is being repaired.": "Không ai nói phòng đang sửa.",
+  "It is reserved all day.": "Phòng nhỏ đang trống; phòng lớn mới bị đặt đến 11 giờ."
+ },
+ "toeic-l-meeting-room/afternoon": {
+  "Call the clients": "Không nói anh gọi khách.",
+  "Order a new projector": "Cô cần máy chiếu, không đặt mua máy mới.",
+  "Cancel a reservation": "Anh đặt phòng, không huỷ lịch."
+ },
+ "toeic-l-late-delivery/purpose": {
+  "To confirm a payment": "Không nói đến thanh toán.",
+  "To advertise a new product": "Anh không quảng cáo sản phẩm mới.",
+  "To ask for directions": "Anh không hỏi đường."
+ },
+ "toeic-l-late-delivery/cause": {
+  "The paper was out of stock.": "Không nói hết giấy trong kho; phía khách mới sắp hết giấy.",
+  "The address was wrong.": "Không ai nói sai địa chỉ.",
+  "A worker was sick.": "Không ai nói nhân viên bị ốm."
+ },
+ "toeic-l-late-delivery/offer": {
+  "Free delivery": "Không nhắc đến miễn phí giao hàng.",
+  "A full refund": "Anh giảm giá lần sau, không hoàn toàn bộ tiền.",
+  "Extra printer paper": "Không ai tặng thêm giấy."
+ },
+ "toeic-l-store-announcement/where": {
+  "At an airport": "‘Shoppers’ và đồ gia dụng cho thấy đây không phải sân bay.",
+  "At a restaurant": "Quán cà phê chỉ là một phần của cửa hàng.",
+  "At a train station": "Không có tàu hay sân ga nào."
+ },
+ "toeic-l-store-announcement/today": {
+  "Free coffee": "Không tặng cà phê.",
+  "Free delivery": "Không nhắc đến giao hàng.",
+  "A cooking class": "Không nhắc đến lớp nấu ăn."
+ },
+ "toeic-l-store-announcement/cafe": {
+  "Because of a staff meeting": "Không nhắc đến họp nhân viên.",
+  "Because it is a holiday": "Không nhắc đến ngày lễ.",
+  "Because of a special event": "Không nhắc đến sự kiện đặc biệt."
+ },
+ "toeic-g-conference/q1": {
+  "Meet some clients": "Không nhắc đến gặp khách hàng.",
+  "Catch a train": "Không nhắc đến tàu.",
+  "Check the board": "Xem bảng là để tìm phòng khi đến nơi, không phải việc buổi chiều."
+ },
+ "toeic-g-conference/q2": {
+  "Hall A": "Hall A dành cho khai mạc và thảo luận bế mạc.",
+  "Room 2": "Room 2 là buổi mạng xã hội và ngân sách, không phải chăm sóc khách hàng.",
+  "Room 4": "Bảng lịch không có Room 4."
+ },
+ "toeic-g-conference/q3": {
+  "He lost his camera": "Anh không nói mất máy ảnh.",
+  "He wants to change his topic": "Anh chỉ tìm ảnh, không đổi chủ đề.",
+  "He will not give a talk": "Anh vẫn thuyết trình và đang hoàn thiện slide."
+ },
+ "toeic-g-car-wash/q1": {
+  "About ten minutes": "Lời thoại nói khoảng 40 phút, không phải 10.",
+  "About twenty minutes": "20 phút không được nhắc.",
+  "About one hour": "Khoảng 40 phút, không phải một tiếng."
+ },
+ "toeic-g-car-wash/q2": {
+  "$10": "$10 là rửa cơ bản, không làm nội thất.",
+  "$25": "$25 là rửa kèm sáp mà anh không cần.",
+  "$50": "$50 là trọn gói, vượt quá 40 đô anh có."
+ },
+ "toeic-g-car-wash/q3": {
+  "He wants a discount": "Câu nói về giới hạn tiền, không phải xin giảm giá.",
+  "He has no time to wait": "Anh không nói gì về thời gian.",
+  "He forgot his card": "Anh hỏi trả bằng thẻ sau đó; ý câu này là ngân sách."
+ },
+ "toeic-g-departures/q1": {
+  "Bad weather": "Không nhắc đến thời tiết.",
+  "A strike": "Không nhắc đến đình công.",
+  "A late crew": "Không nói phi hành đoàn đến muộn."
+ },
+ "toeic-g-departures/q2": {
+  "Gate 3": "Gate 3 là chuyến đi Paris.",
+  "Gate 12": "Gate 12 là chuyến đi London.",
+  "Gate 15": "Gate 15 là chuyến đi Sydney."
+ },
+ "toeic-g-departures/q3": {
+  "She wants a refund": "Cô không đòi hoàn tiền.",
+  "She has never been to Tokyo": "Lời thoại không nói cô chưa từng đến Tokyo.",
+  "She prefers to travel by train": "Tàu là chặng nối tiếp, không phải sở thích đi lại."
+ },
+ "toeic-g-first-day/q1": {
+  "In reception": "Lễ tân là chỗ đang đứng, bàn của cô ở phòng marketing.",
+  "In accounting": "Phòng kế toán không được nhắc đến.",
+  "In the print room": "Phòng in chỉ là mốc để tìm máy cà phê."
+ },
+ "toeic-g-first-day/q2": {
+  "Location B": "Location B là phòng marketing.",
+  "Location E": "Location E là phòng họp.",
+  "Location G": "Location G là phòng in; máy cà phê ở phòng ngay cạnh."
+ },
+ "toeic-g-first-day/q3": {
+  "The manager is on holiday": "Quản lý họp đến trưa, không phải đi nghỉ.",
+  "The meeting room is closed": "Không nói phòng họp đóng cửa.",
+  "The woman should join the meetings": "Không ai bảo cô vào họp cùng."
+ },
+ "toeic-g-mall/q1": {
+  "A free dessert": "Không nhắc đến món tráng miệng miễn phí.",
+  "A cheaper breakfast": "Không nhắc đến bữa sáng.",
+  "A cooking class": "Không nhắc đến lớp nấu ăn."
+ },
+ "toeic-g-mall/q2": {
+  "Location D": "Location D là quán cà phê.",
+  "Location E": "Location E là cửa hàng điện tử.",
+  "Location G": "Location G là nhà vệ sinh; bàn nằm ngay trước đó."
+ },
+ "toeic-g-mall/q3": {
+  "The centre opens at ten": "Mười giờ là giờ bãi xe đóng, không phải giờ trung tâm mở.",
+  "Parking is expensive": "Câu này không nói về giá gửi xe.",
+  "The café closes at ten": "Người nói nhắc giờ đóng bãi xe, không phải quán cà phê."
+ },
+ "toeic-g-timetable/q1": {
+  "Buy the tickets": "Vé do người đàn ông mua trên mạng.",
+  "Call a client": "Không ai nhắc đến gọi khách.",
+  "Book a taxi": "Không ai đặt taxi."
+ },
+ "toeic-g-timetable/q2": {
+  "Platform 1": "Sân ga 1 là chuyến 9:15 đi Manchester, không phải chuyến sớm nhất.",
+  "Platform 5": "Sân ga 5 đi Leeds.",
+  "Platform 4": "Sân ga 4 đi Birmingham."
+ },
+ "toeic-g-timetable/q3": {
+  "He is afraid of trains": "Anh không tỏ ra sợ tàu.",
+  "He wants to cancel the trip": "Anh vẫn đi và còn mua vé.",
+  "He has not packed yet": "Không nói gì đến hành lý."
+ },
+ "toeic-g-evening-classes/q1": {
+  "It is free": "Có học phí 60 đô một kỳ.",
+  "It is for beginners only": "Không nói lớp chỉ cho người mới.",
+  "It starts at six": "Sáu giờ là lúc cô tan làm; lớp ảnh bắt đầu 6:30."
+ },
+ "toeic-g-evening-classes/q2": {
+  "Ms. Ortiz": "Ms. Ortiz dạy tiếng Tây Ban Nha, cô không muốn học ngôn ngữ.",
+  "Mr. Lee": "Mr. Lee dạy yoga.",
+  "Mr. Adams": "Mr. Adams dạy nói trước công chúng."
+ },
+ "toeic-g-evening-classes/q3": {
+  "She works as a teacher": "Dùng ngôn ngữ ở chỗ làm không có nghĩa là giáo viên.",
+  "She is learning Spanish": "Cô muốn thử thứ khác, không học tiếng Tây Ban Nha.",
+  "She cannot speak English well": "Câu này không nói về trình độ tiếng Anh."
+ },
+ "toeic-g-hotel-welcome/q1": {
+  "At eight": "Hồ bơi mở đến mười giờ, không phải tám.",
+  "At nine": "Hồ bơi mở đến mười giờ, không phải chín.",
+  "At eleven": "Hồ bơi mở đến mười giờ, không phải mười một."
+ },
+ "toeic-g-hotel-welcome/q2": {
+  "Location A": "Location A là phòng gym, đang dùng miễn phí.",
+  "Location B": "Location B là hồ bơi, vẫn mở đến mười giờ.",
+  "Location F": "Location F là trung tâm dịch vụ văn phòng, không nằm bên phải hồ bơi."
+ },
+ "toeic-g-hotel-welcome/q3": {
+  "The gym is cheaper than the spa": "Câu này không so sánh giá gym và spa.",
+  "The gym is always free": "Miễn phí chỉ để bù cho khu đóng cửa.",
+  "The spa will open soon": "Không ai nói khi nào khu kia mở lại."
+ },
+ "toeic-g-lunch-special/q1": {
+  "The restaurant": "Cả hai vẫn đến nhà hàng mới.",
+  "The number of people": "Không ai đổi số người.",
+  "The day": "Vẫn là ngày mai (thứ Tư)."
+ },
+ "toeic-g-lunch-special/q2": {
+  "$6": "$6 là súp thứ Hai.",
+  "$13": "$13 là gà quay thứ Năm.",
+  "$14": "$14 là cá hồi thứ Ba."
+ },
+ "toeic-g-lunch-special/q3": {
+  "He does not like the restaurant": "Anh đồng ý đi ngay, không chê nhà hàng.",
+  "He is on a strict diet": "‘Trying to eat less meat’ không nói đến chế độ ăn nghiêm ngặt.",
+  "He cannot afford meat": "Không nói gì về tiền mua thịt."
+ },
+ "toeic-g-conference-centre/q1": {
+  "The speaker": "Người nói có chuyến bay, nhưng không bị thay.",
+  "The room": "Không thông báo đổi phòng.",
+  "The topic": "Không thông báo đổi chủ đề."
+ },
+ "toeic-g-conference-centre/q2": {
+  "Location D": "Location D là phòng chờ ăn trưa.",
+  "Location A": "Location A là Hall A, phòng nhỏ hơn.",
+  "Location C": "Location C là quầy đăng ký."
+ },
+ "toeic-g-conference-centre/q3": {
+  "The conference is cancelled": "Hội nghị không bị huỷ, chỉ đổi giờ.",
+  "The airport is closed": "Không nói sân bay đóng.",
+  "A speaker is late": "Không nói diễn giả đến muộn; họ cần về sớm."
+ },
+ "toeic-g-deliveries/q1": {
+  "The desks are damaged": "Không nói bàn bị hỏng.",
+  "She will be on holiday": "Cô không nói đi nghỉ; hôm đó thay thảm.",
+  "The street will be closed": "Không nhắc đến đường bị chặn."
+ },
+ "toeic-g-deliveries/q2": {
+  "Monday, 9–11 am": "Đó là lịch cũ, hôm thay thảm.",
+  "Thursday, 9–11 am": "Thứ Năm là lịch giao kệ.",
+  "Friday, 2–4 pm": "Thứ Sáu là lịch giao đèn."
+ },
+ "toeic-g-deliveries/q3": {
+  "The office is moving": "Văn phòng không chuyển đi.",
+  "The carpets are new": "Câu này không nói thảm mới hay cũ.",
+  "The staff are on strike": "Không nhắc đến đình công."
+ },
+ "toeic-g-gym-voicemail/q1": {
+  "The listener will win a prize": "Không có giải thưởng nào.",
+  "The listener will get a free towel": "Không nhắc đến khăn miễn phí.",
+  "The price will be halved": "Được miễn phí đăng ký, không phải giảm nửa giá."
+ },
+ "toeic-g-gym-voicemail/q2": {
+  "$20": "$20 chỉ có phòng tập, không có lớp nhóm.",
+  "$50": "$50 gồm cả hồ bơi mà người nghe không cần.",
+  "$40": "$40 là phí đăng ký, không phải phí hằng tháng."
+ },
+ "toeic-g-gym-voicemail/q3": {
+  "The gym closes at six": "Sáu giờ là giờ anh còn ở quầy, không phải giờ phòng tập đóng.",
+  "He will call back at six": "Anh không hẹn gọi lại lúc sáu giờ.",
+  "Registration is online only": "Anh mời đến quầy, không phải đăng ký trên mạng."
+ }
+}

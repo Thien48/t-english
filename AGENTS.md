@@ -62,3 +62,5 @@ Multi-agent work runs in parallel **within one tracked feature**: the single-`in
 - Status values are `pending`, `in_progress`, `blocked`, and `completed`. At most one feature is `in_progress`. Never complete a feature unless dependencies are complete and every required verification has current passing evidence. Record failures and skips honestly.
 
 Use `$implement-feature`, `$verify-feature`, `$security-review`, and `$session-handoff` for their named workflows. Skills do not grant additional authorization.
+
+Learning content: every multiple-choice item and renderer follows `$option-feedback` (a note for each wrong option, shown with why the key is right; typed-answer drills keep a main-idea explanation only). Apply `$horizontal-rollout` so a change to one quiz reaches all of them.

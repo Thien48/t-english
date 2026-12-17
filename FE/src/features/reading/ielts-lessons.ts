@@ -1,9 +1,11 @@
+import { notesFor } from "../../lib/option-notes";
+import readingNotes from "../option-notes/reading.json" with { type: "json" };
 import type { ReadingLesson } from "./catalog";
 
 // Learner-supplied passages (the owner confirmed they wrote them or hold the rights), with IELTS-style
 // questions: True / False / Not Given plus four-option multiple choice. Not official IELTS material.
 const tfng = ["True", "False", "Not Given"];
-export const ieltsReadingLessons: readonly ReadingLesson[] = [
+const authoredLessons: readonly ReadingLesson[] = [
   {
     id: "ielts-education-inequality", level: "C1", format: "ielts", textType: "essay", title: "Reducing inequality in education",
     paragraphs: [
@@ -99,3 +101,7 @@ export const ieltsReadingLessons: readonly ReadingLesson[] = [
     ],
   },
 ];
+
+export const ieltsReadingLessons: readonly ReadingLesson[] = authoredLessons.map(lesson => ({
+  ...lesson, questions: lesson.questions.map(question => ({ ...question, optionNotes: notesFor(readingNotes, `${lesson.id}/${question.id}`, question.options, question.correctIndex) })),
+}));

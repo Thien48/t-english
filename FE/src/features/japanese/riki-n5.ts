@@ -10,15 +10,17 @@ export type RikiWord = { lesson: number; kana: string; kanji?: string; meaning: 
 export type RikiExample = { japanese: string; vietnamese: string };
 export type RikiGrammarPoint = { pattern: string; meaning: string; notes: string[]; examples: RikiExample[] };
 export type RikiGrammarLesson = { lesson: number; title: string; points: RikiGrammarPoint[] };
+/** $option-feedback: why the key is right and, aligned with the options, why each wrong one is wrong. */
+type RikiFeedback = { explanation?: string; optionNotes?: (string | null)[]; explanationBy?: 'ai'; optionNotesBy?: 'ai' };
 export type RikiQuestion =
-  | { type: 'choice'; question: string; options: string[]; answer: number }
-  | { type: 'truefalse'; question: string; answer: boolean }
+  | ({ type: 'choice'; question: string; options: string[]; answer: number } & RikiFeedback)
+  | ({ type: 'truefalse'; question: string; answer: boolean } & RikiFeedback)
   | { type: 'open'; question: string; answer: string };
 export type RikiPassage = { lesson: number; title: string; focus: string[]; text: string; translation: string; questions: RikiQuestion[] };
 
 export type RikiExerciseKind = 'vocabulary' | 'kanji' | 'listening' | 'homework';
 /** One answer-once item; `listen` is the transcript a listening item plays; `lang` marks a Vietnamese prompt. */
-export type RikiExerciseQuestion = { question: string; options: string[]; answer: number; explanation: string; listen?: string; lang?: string; explanationBy?: 'ai' };
+export type RikiExerciseQuestion = { question: string; options: string[]; answer: number; explanation: string; listen?: string; lang?: string; explanationBy?: 'ai'; optionNotes?: (string | null)[]; optionNotesBy?: 'ai' };
 export type RikiExerciseGroup = { instruction: string; questions: RikiExerciseQuestion[] };
 export type RikiExercise = { lesson: number; kind: RikiExerciseKind; title: string; groups: RikiExerciseGroup[] };
 
@@ -42,10 +44,13 @@ export const exercisesOf = (lesson: number) => rikiExercises.filter(item => item
 /** Answer-once questions (choice and true/false) as option lists; true/false keeps 正しい first. */
 export const TRUE_FALSE_OPTIONS = ['{正|ただ}しい（○）', '{正|ただ}しくない（×）'];
 export function choiceQuestions(questions: RikiQuestion[]) {
-  return questions.flatMap(question => question.type === 'choice'
-    ? [{ question: question.question, options: question.options, answer: question.answer, explanation: '' }]
-    : question.type === 'truefalse'
-      ? [{ question: question.question, options: TRUE_FALSE_OPTIONS, answer: question.answer ? 0 : 1, explanation: '' }]
-      : []);
+  return questions.flatMap(question => {
+    if (question.type === 'open') return [];
+    const { explanation = '', optionNotes, explanationBy, optionNotesBy } = question;
+    const feedback = { explanation, ...(optionNotes ? { optionNotes } : {}), ...(explanationBy ? { explanationBy } : {}), ...(optionNotesBy ? { optionNotesBy } : {}) };
+    return question.type === 'choice'
+      ? [{ question: question.question, options: question.options, answer: question.answer, ...feedback }]
+      : [{ question: question.question, options: TRUE_FALSE_OPTIONS, answer: question.answer ? 0 : 1, ...feedback }];
+  });
 }
 export const openQuestions = (questions: RikiQuestion[]) => questions.filter((question): question is Extract<RikiQuestion, { type: 'open' }> => question.type === 'open');

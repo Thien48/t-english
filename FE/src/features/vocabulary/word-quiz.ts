@@ -4,7 +4,8 @@ import type { WordNote } from "./word-notes-api";
 
 export type QuizMode = "choice" | "typed";
 export type QuizWord = { id: string; term: string; ipa: string; meaning: string };
-export type QuizQuestion = QuizWord & { options: string[] };
+/** `optionTerms`: the word each wrong meaning belongs to, aligned with `options` ($option-feedback); `null` at the key. */
+export type QuizQuestion = QuizWord & { options: string[]; optionTerms?: (string | null)[] };
 export function normalizeMeaning(value: string) {
   return value.normalize("NFC").toLocaleLowerCase().trim().replace(/^[\p{P}\s]+|[\p{P}\s]+$/gu, "").replace(/\s+/g, " ");
 }
@@ -28,8 +29,12 @@ export function distinctMeanings(words: QuizWord[]) { return [...new Map(words.m
 // VOCAB-018: a wrong option never shares a sense with the right one ("to, lớn" next to "lớn").
 export function createQuiz(words: QuizWord[], count: number, mode: QuizMode, random: () => number = Math.random): QuizQuestion[] {
   const meanings = distinctMeanings(words);
+  const termOf = new Map(words.map(w => [normalizeMeaning(w.meaning), w.term]));
   if (!Number.isInteger(count) || count < 5 || count > words.length || (mode === "choice" && meanings.length < 4)) return [];
-  return shuffle(words, random).slice(0, count).map(word => ({ ...word, options: mode === "typed" ? [] : shuffle([word.meaning, ...shuffle(meanings.filter(m => normalizeMeaning(m) !== normalizeMeaning(word.meaning) && !sharesSense(m, word.meaning)), random).slice(0, 3)], random) }));
+  return shuffle(words, random).slice(0, count).map(word => {
+    const options = mode === "typed" ? [] : shuffle([word.meaning, ...shuffle(meanings.filter(m => normalizeMeaning(m) !== normalizeMeaning(word.meaning) && !sharesSense(m, word.meaning)), random).slice(0, 3)], random);
+    return { ...word, options, optionTerms: options.map(option => option === word.meaning ? null : termOf.get(normalizeMeaning(option)) ?? null) };
+  });
 }
 export type QuizAnswer = { question: QuizQuestion; answer: string; correct: boolean };
 export type QuizRound = { questions: QuizQuestion[]; answers: QuizAnswer[]; index: number; checked: boolean };

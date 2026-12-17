@@ -74,6 +74,7 @@ Apply `.agents/skills/tenglish-ui-rules/SKILL.md` (plus `responsive-ui-ux` for p
 Knowledge skills in `.agents/skills/` (also linked from `.claude/skills/`) for pedagogy and content decisions. Load the ones a change touches; they add domain judgment and never grant feature authorization:
 - `english-language-teaching`, `cefr-curriculum-design`, `english-grammar`, `vocabulary-acquisition`, `phonetics-ipa` — lesson, level, grammar, word and pronunciation design.
 - `learning-science`, `adaptive-learning`, `language-assessment` — review scheduling, personalization, scoring and tests.
+- `option-feedback` — every multiple-choice item has a note per wrong option; a wrong pick shows why it is wrong, then why the key is right (required for all MCQ content and renderers, see `AGENTS.md`).
 - `educational-ux` (with `tenglish-ui-rules`), `educational-content-generation`, `ielts-toeic-preparation` (exam tracks only), `ai-tutor-design` (any LLM feature; also needs `security-review`).
 
 ## Harness workflow skills

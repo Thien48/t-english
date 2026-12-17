@@ -1,0 +1,413 @@
+{
+ "ielts-full-l1-q11": {
+  "A its old warehouses": "Nhà kho cũ chỉ còn hai cái gần cổng, không làm công viên nổi tiếng.",
+  "C its busy port": "Cảng là quá khứ của khu đất, nay đã thành công viên."
+ },
+ "ielts-full-l1-q12": {
+  "A the park": "Công viên mở đến lúc mặt trời lặn, không đóng lúc 6 giờ.",
+  "B the main gate": "Cổng chính chỉ được nhắc là gần hai nhà kho."
+ },
+ "ielts-full-l1-q13": {
+  "A on the main paths": "Xe đạp được chào đón trên đường chính.",
+  "C near the main gate": "Cổng chính chỉ là nơi có nhà kho, không cấm xe đạp."
+ },
+ "ielts-full-l1-q14": {
+  "B They are not allowed in the park.": "Chó được vào công viên, chỉ phải xích ở khu chim.",
+  "C Owners must pay a small fee.": "Không nhắc khoản phí nào."
+ },
+ "ielts-full-l1-q15": {
+  "A raise money for the park": "Người nói bảo họ không xin tiền.",
+  "C guide visitors around the park": "Không nhắc việc dẫn khách tham quan."
+ },
+ "ielts-full-l1-q21": {
+  "A food that students throw away.": "Đó là ý ban đầu của Tom, sau đó anh đã đổi ý.",
+  "C food that goes bad in storage.": "Không ai nhắc thức ăn hỏng trong kho."
+ },
+ "ielts-full-l1-q22": {
+  "B It would take too long.": "Họ không nói bảng hỏi tốn thời gian.",
+  "C The kitchen does not allow it.": "Bếp đồng ý cho dùng cân, không cấm bảng hỏi."
+ },
+ "ielts-full-l1-q23": {
+  "A The kitchen only has the scales for two weeks.": "Hai tuần là thời gian bếp cho mượn cân, không phải lý do họ chọn.",
+  "C Their tutor wants a long project.": "Thầy/cô muốn số liệu công bằng hơn, không muốn dự án dài."
+ },
+ "ielts-full-l1-q24": {
+  "B It is not related to their topic.": "Bài lấy từ ngành khách sạn nhưng phương pháp vẫn dùng được cho họ.",
+  "C Its results are more reliable than theirs.": "Họ nghi số liệu đã cũ, không nói đáng tin hơn."
+ },
+ "ielts-full-l1-q25": {
+  "A a summary of the numbers.": "Thầy/cô nói không chỉ đưa con số.",
+  "B questions from the audience.": "Không nhắc phần hỏi của người nghe."
+ },
+ "ielts-full-l1-q26": {
+  "B Tom": "Người liên hệ là người đã gặp quản lý: Maya, không phải Tom.",
+  "C both Maya and Tom": "Chỉ một mình Maya nhận việc này."
+ },
+ "ielts-full-l1-q27": {
+  "A Maya": "Maya đã nhận việc liên hệ; bảng ghi là Tom làm.",
+  "C both Maya and Tom": "Tom nói ‘I’ll design’, chỉ một người làm."
+ },
+ "ielts-full-l1-q28": {
+  "A Maya": "Phải làm cả trưa và tối nên không chỉ Maya.",
+  "B Tom": "Phải làm cả trưa và tối nên không chỉ Tom."
+ },
+ "ielts-full-l1-q29": {
+  "A Maya": "Maya muốn phân tích kết quả vì đang học thống kê.",
+  "C both Maya and Tom": "Chỉ Tom nhận đọc tài liệu."
+ },
+ "ielts-full-l1-q30": {
+  "B Tom": "Tom nhận đọc tài liệu, không phân tích.",
+  "C both Maya and Tom": "Chỉ Maya phân tích; cả hai cùng viết báo cáo cuối."
+ },
+ "ielts-full-ra-q1": {
+  "FALSE": "Bài nói đúng là có trồng rau trên mái thế kỷ 19, nên không sai.",
+  "NOT GIVEN": "Thông tin này được nêu rõ trong bài."
+ },
+ "ielts-full-ra-q2": {
+  "TRUE": "Bài nói chủ yếu để tiết kiệm tiền, trái với ‘để bán’.",
+  "NOT GIVEN": "Bài có nêu mục đích, nên không phải không có thông tin."
+ },
+ "ielts-full-ra-q3": {
+  "TRUE": "Nông trại lớn đầu tiên mở ở Bắc Mỹ, không phải châu Âu.",
+  "NOT GIVEN": "Bài nêu rõ nơi mở đầu tiên."
+ },
+ "ielts-full-ra-q4": {
+  "FALSE": "Bài nói đất ướt nặng hơn nhiều, nên không sai.",
+  "NOT GIVEN": "Thông tin này được nêu rõ."
+ },
+ "ielts-full-ra-q5": {
+  "TRUE": "Bài không nói hydroponics cho nhiều rau hơn.",
+  "FALSE": "Bài cũng không nói là ít hơn, nên chưa thể kết luận sai."
+ },
+ "ielts-full-ra-q6": {
+  "FALSE": "Cây hút một phần nước mưa, đúng với câu này.",
+  "NOT GIVEN": "Bài có nêu rõ tác dụng này."
+ },
+ "ielts-full-ra-q7": {
+  "TRUE": "Bài nói ngược lại: trồng rau lá, thảo mộc thay vì khoai, lúa mì.",
+  "NOT GIVEN": "Bài có nêu rõ loại cây."
+ },
+ "ielts-full-ra-q20": {
+  "A They went to sleep.": "Chúng bồn chồn vào ban đêm, không đi ngủ.",
+  "C They faced north.": "Chúng quay đúng hướng khi thấy sao, còn khi trời che thì lạc.",
+  "D They stopped eating.": "Không nhắc việc bỏ ăn."
+ },
+ "ielts-full-ra-q21": {
+  "A by following older birds": "Không nói chim non đi theo chim già.",
+  "B by sensing the magnetic field": "Từ trường là đoạn khác, không phải cách tìm hướng bắc qua sao.",
+  "C by watching the moon": "Không nhắc mặt trăng."
+ },
+ "ielts-full-ra-q22": {
+  "A It is fully understood.": "Bài nói vẫn còn tranh luận, tức chưa hiểu hết.",
+  "C It depends on their hearing.": "Liên quan đến mắt, không phải thính giác.",
+  "D It works only in daylight.": "Không nói chỉ hoạt động ban ngày."
+ },
+ "ielts-full-ra-q23": {
+  "A They could not fly.": "Chúng vẫn bay được.",
+  "B They found their way home more quickly.": "Chúng gặp khó hơn nhiều, không phải nhanh hơn.",
+  "D They followed other birds home.": "Không nhắc đi theo chim khác."
+ },
+ "ielts-full-ra-q27": {
+  "NO": "Người viết nói phản ứng cảm xúc đến bất ngờ.",
+  "NOT GIVEN": "Bài có nêu thái độ này."
+ },
+ "ielts-full-ra-q28": {
+  "YES": "Người viết nói cả hai phía đều bỏ lỡ câu hỏi về việc học.",
+  "NOT GIVEN": "Bài có nói rõ về hai phía."
+ },
+ "ielts-full-ra-q29": {
+  "NO": "Người viết nói ‘I find this convincing’.",
+  "NOT GIVEN": "Ý kiến người viết được nêu rõ."
+ },
+ "ielts-full-ra-q30": {
+  "YES": "Bài không nói các nghiên cứu làm ở nhiều nước.",
+  "NO": "Bài cũng không nói chỉ làm ở một nước, nên không thể chọn NO."
+ },
+ "ielts-full-ra-q31": {
+  "YES": "Người viết cho rằng cách ghi chép quan trọng hơn công cụ.",
+  "NOT GIVEN": "Quan điểm được nêu rõ."
+ },
+ "ielts-full-ra-q32": {
+  "YES": "Bài nói các tiết viết tay đầu cấp ngắn.",
+  "NOT GIVEN": "Bài có nói về thời lượng."
+ },
+ "ielts-full-ra-q33": {
+  "B wrote down more words.": "Họ không viết được nhanh nên viết ít từ hơn.",
+  "C attended shorter lectures.": "Không nói bài giảng ngắn hơn.",
+  "D read their notes again later.": "Không nói đến việc đọc lại."
+ },
+ "ielts-full-ra-q34": {
+  "B They produced the same results.": "Kết quả yếu hơn, không giống ban đầu.",
+  "C They used younger students.": "Không nhắc dùng sinh viên nhỏ tuổi hơn.",
+  "D They were never published.": "Không nói chúng không được công bố."
+ },
+ "ielts-full-ra-q35": {
+  "A read faster.": "Không nói viết tay giúp đọc nhanh hơn.",
+  "B learn basic coding.": "Lập trình là việc bị mất thời gian, không phải lợi ích.",
+  "C concentrate for longer.": "Không nhắc khả năng tập trung lâu."
+ },
+ "ielts-full-ra-q36": {
+  "A stopping handwriting lessons completely": "Người viết chỉ đề nghị giảm chữ nối, không bỏ hẳn.",
+  "B teaching only joined-up writing": "Người viết muốn dạy chữ in rõ ràng, không chỉ chữ nối.",
+  "D letting parents decide what is taught": "Người viết muốn quyết định dựa trên bằng chứng, không để phụ huynh quyết."
+ },
+ "ielts-full-rg-q8": {
+  "FALSE": "Bài nói sẽ mở sớm hơn nửa giờ, nên không sai.",
+  "NOT GIVEN": "Thông tin được nêu rõ."
+ },
+ "ielts-full-rg-q9": {
+  "TRUE": "Giờ cuối tuần không đổi.",
+  "NOT GIVEN": "Bài có nói rõ về cuối tuần."
+ },
+ "ielts-full-rg-q10": {
+  "TRUE": "Buổi bơi gia đình chuyển sang chiều thứ Bảy.",
+  "NOT GIVEN": "Bài có nêu lịch mới."
+ },
+ "ielts-full-rg-q11": {
+  "TRUE": "Bài không nói phải đặt trước.",
+  "FALSE": "Bài cũng không nói không cần đặt, nên không thể chọn FALSE."
+ },
+ "ielts-full-rg-q12": {
+  "FALSE": "Quán đóng để sửa trong tháng 9, nên không sai.",
+  "NOT GIVEN": "Thông tin được nêu rõ."
+ },
+ "ielts-full-rg-q13": {
+  "TRUE": "Bài không so sánh giá mua online với quầy.",
+  "FALSE": "Bài cũng không nói giá bằng nhau, nên không thể chọn FALSE."
+ },
+ "ielts-full-rg-q14": {
+  "FALSE": "Xu được trả lại khi mở tủ, nên không sai.",
+  "NOT GIVEN": "Thông tin được nêu rõ."
+ },
+ "ielts-full-rg-q34": {
+  "A to borrow expensive books": "Sách đắt, nhưng họ đến chủ yếu để đọc báo.",
+  "C to attend lectures": "Buổi thuyết trình là dịch vụ về sau, không phải ở thời kỳ đầu.",
+  "D to meet their friends": "Gặp bạn bè không được nêu là lý do."
+ },
+ "ielts-full-rg-q35": {
+  "B More small branches opened.": "Nhiều chi nhánh nhỏ bị đóng, không mở thêm.",
+  "C They stopped lending books.": "Không nói ngừng cho mượn sách.",
+  "D They started charging for entry.": "Không nói thu phí vào cửa."
+ },
+ "ielts-full-rg-q36": {
+  "A People use it mainly for entertainment.": "Bài nhấn mạnh xin việc và dịch vụ công, không phải giải trí.",
+  "B It costs less than buying books.": "Không so giá internet với sách.",
+  "D Children need it for homework.": "Không nhắc bài tập của trẻ em."
+ },
+ "ielts-full-rg-q37": {
+  "A how many clubs they run": "Câu lạc bộ có được nhắc nhưng không phải số liệu được đo.",
+  "B the cost of each book they buy": "Không nhắc giá mỗi cuốn sách.",
+  "C how long each visitor stays": "Không nhắc thời gian ở lại."
+ },
+ "ielts-full-l1-q16": {
+  "A It offers printed trail maps.": "Boathouse là nơi thuê xuồng, cuối tuần phải đặt trước; bài không nói nơi này có bản đồ in để lấy.",
+  "B It is currently closed inside.": "Boathouse là nơi thuê xuồng, cuối tuần phải đặt trước; bài không nói nơi này bên trong đang đóng.",
+  "D It is open after sunset.": "Boathouse là nơi thuê xuồng, cuối tuần phải đặt trước; bài không nói nơi này mở sau khi mặt trời lặn.",
+  "E Visitors must not speak there.": "Boathouse là nơi thuê xuồng, cuối tuần phải đặt trước; bài không nói nơi này phải giữ im lặng.",
+  "F It sells fishing equipment.": "Boathouse là nơi thuê xuồng, cuối tuần phải đặt trước; bài không nói nơi này bán đồ câu.",
+  "G It has a daily free talk.": "Boathouse là nơi thuê xuồng, cuối tuần phải đặt trước; bài không nói nơi này có buổi nói chuyện miễn phí hằng ngày."
+ },
+ "ielts-full-l1-q17": {
+  "A It offers printed trail maps.": "Wetland Hide là chòi ngắm chim, yêu cầu im lặng tuyệt đối; bài không nói nơi này có bản đồ in để lấy.",
+  "B It is currently closed inside.": "Wetland Hide là chòi ngắm chim, yêu cầu im lặng tuyệt đối; bài không nói nơi này bên trong đang đóng.",
+  "C You must book ahead at weekends.": "Wetland Hide là chòi ngắm chim, yêu cầu im lặng tuyệt đối; bài không nói nơi này phải đặt trước cuối tuần.",
+  "D It is open after sunset.": "Wetland Hide là chòi ngắm chim, yêu cầu im lặng tuyệt đối; bài không nói nơi này mở sau khi mặt trời lặn.",
+  "F It sells fishing equipment.": "Wetland Hide là chòi ngắm chim, yêu cầu im lặng tuyệt đối; bài không nói nơi này bán đồ câu.",
+  "G It has a daily free talk.": "Wetland Hide là chòi ngắm chim, yêu cầu im lặng tuyệt đối; bài không nói nơi này có buổi nói chuyện miễn phí hằng ngày."
+ },
+ "ielts-full-l1-q18": {
+  "A It offers printed trail maps.": "Old Mill đang đóng để sửa mái, chỉ đi được quanh vườn; bài không nói nơi này có bản đồ in để lấy.",
+  "C You must book ahead at weekends.": "Old Mill đang đóng để sửa mái, chỉ đi được quanh vườn; bài không nói nơi này phải đặt trước cuối tuần.",
+  "D It is open after sunset.": "Old Mill đang đóng để sửa mái, chỉ đi được quanh vườn; bài không nói nơi này mở sau khi mặt trời lặn.",
+  "E Visitors must not speak there.": "Old Mill đang đóng để sửa mái, chỉ đi được quanh vườn; bài không nói nơi này phải giữ im lặng.",
+  "F It sells fishing equipment.": "Old Mill đang đóng để sửa mái, chỉ đi được quanh vườn; bài không nói nơi này bán đồ câu.",
+  "G It has a daily free talk.": "Old Mill đang đóng để sửa mái, chỉ đi được quanh vườn; bài không nói nơi này có buổi nói chuyện miễn phí hằng ngày."
+ },
+ "ielts-full-l1-q19": {
+  "A It offers printed trail maps.": "Discovery Centre có màn tương tác và buổi nói chuyện miễn phí lúc 3 giờ; bài không nói nơi này có bản đồ in để lấy.",
+  "B It is currently closed inside.": "Discovery Centre có màn tương tác và buổi nói chuyện miễn phí lúc 3 giờ; bài không nói nơi này bên trong đang đóng.",
+  "C You must book ahead at weekends.": "Discovery Centre có màn tương tác và buổi nói chuyện miễn phí lúc 3 giờ; bài không nói nơi này phải đặt trước cuối tuần.",
+  "D It is open after sunset.": "Discovery Centre có màn tương tác và buổi nói chuyện miễn phí lúc 3 giờ; bài không nói nơi này mở sau khi mặt trời lặn.",
+  "E Visitors must not speak there.": "Discovery Centre có màn tương tác và buổi nói chuyện miễn phí lúc 3 giờ; bài không nói nơi này phải giữ im lặng.",
+  "F It sells fishing equipment.": "Discovery Centre có màn tương tác và buổi nói chuyện miễn phí lúc 3 giờ; bài không nói nơi này bán đồ câu."
+ },
+ "ielts-full-l1-q20": {
+  "B It is currently closed inside.": "Orchard Café bán đồ uống, đồ ăn nhẹ và có bản đồ in; bài không nói nơi này bên trong đang đóng.",
+  "C You must book ahead at weekends.": "Orchard Café bán đồ uống, đồ ăn nhẹ và có bản đồ in; bài không nói nơi này phải đặt trước cuối tuần.",
+  "D It is open after sunset.": "Orchard Café bán đồ uống, đồ ăn nhẹ và có bản đồ in; bài không nói nơi này mở sau khi mặt trời lặn.",
+  "E Visitors must not speak there.": "Orchard Café bán đồ uống, đồ ăn nhẹ và có bản đồ in; bài không nói nơi này phải giữ im lặng.",
+  "F It sells fishing equipment.": "Orchard Café bán đồ uống, đồ ăn nhẹ và có bản đồ in; bài không nói nơi này bán đồ câu.",
+  "G It has a daily free talk.": "Orchard Café bán đồ uống, đồ ăn nhẹ và có bản đồ in; bài không nói nơi này có buổi nói chuyện miễn phí hằng ngày."
+ },
+ "ielts-full-ra-q14": {
+  "i Several systems working together": "Đoạn A nói điều người ta thắc mắc suốt nhiều thế kỷ; ý chính không phải ‘nhiều hệ thống phối hợp’.",
+  "iii Why some birds no longer migrate": "Đoạn A nói điều người ta thắc mắc suốt nhiều thế kỷ; ý chính không phải ‘vì sao một số chim ngừng di cư’.",
+  "iv Learning rather than instinct": "Đoạn A nói điều người ta thắc mắc suốt nhiều thế kỷ; ý chính không phải ‘học được chứ không phải bản năng’.",
+  "v Evidence from the night sky": "Đoạn A nói điều người ta thắc mắc suốt nhiều thế kỷ; ý chính không phải ‘bằng chứng từ bầu trời đêm’.",
+  "vi The cost of a long journey": "Đoạn A nói điều người ta thắc mắc suốt nhiều thế kỷ; ý chính không phải ‘cái giá của chuyến bay dài’.",
+  "vii A sense that humans lack": "Đoạn A nói điều người ta thắc mắc suốt nhiều thế kỷ; ý chính không phải ‘giác quan con người không có’.",
+  "viii Finding the way over water": "Đoạn A nói điều người ta thắc mắc suốt nhiều thế kỷ; ý chính không phải ‘tìm đường trên biển’."
+ },
+ "ielts-full-ra-q15": {
+  "i Several systems working together": "Đoạn B nói thí nghiệm chim định hướng nhờ sao; ý chính không phải ‘nhiều hệ thống phối hợp’.",
+  "ii An old puzzle": "Đoạn B nói thí nghiệm chim định hướng nhờ sao; ý chính không phải ‘một câu đố lâu đời’.",
+  "iii Why some birds no longer migrate": "Đoạn B nói thí nghiệm chim định hướng nhờ sao; ý chính không phải ‘vì sao một số chim ngừng di cư’.",
+  "iv Learning rather than instinct": "Đoạn B nói thí nghiệm chim định hướng nhờ sao; ý chính không phải ‘học được chứ không phải bản năng’.",
+  "vi The cost of a long journey": "Đoạn B nói thí nghiệm chim định hướng nhờ sao; ý chính không phải ‘cái giá của chuyến bay dài’.",
+  "vii A sense that humans lack": "Đoạn B nói thí nghiệm chim định hướng nhờ sao; ý chính không phải ‘giác quan con người không có’.",
+  "viii Finding the way over water": "Đoạn B nói thí nghiệm chim định hướng nhờ sao; ý chính không phải ‘tìm đường trên biển’."
+ },
+ "ielts-full-ra-q16": {
+  "i Several systems working together": "Đoạn C nói chim non phải học quy luật các vì sao; ý chính không phải ‘nhiều hệ thống phối hợp’.",
+  "ii An old puzzle": "Đoạn C nói chim non phải học quy luật các vì sao; ý chính không phải ‘một câu đố lâu đời’.",
+  "iii Why some birds no longer migrate": "Đoạn C nói chim non phải học quy luật các vì sao; ý chính không phải ‘vì sao một số chim ngừng di cư’.",
+  "v Evidence from the night sky": "Đoạn C nói chim non phải học quy luật các vì sao; ý chính không phải ‘bằng chứng từ bầu trời đêm’.",
+  "vi The cost of a long journey": "Đoạn C nói chim non phải học quy luật các vì sao; ý chính không phải ‘cái giá của chuyến bay dài’.",
+  "vii A sense that humans lack": "Đoạn C nói chim non phải học quy luật các vì sao; ý chính không phải ‘giác quan con người không có’.",
+  "viii Finding the way over water": "Đoạn C nói chim non phải học quy luật các vì sao; ý chính không phải ‘tìm đường trên biển’."
+ },
+ "ielts-full-ra-q17": {
+  "i Several systems working together": "Đoạn D nói chim cảm nhận từ trường Trái Đất; ý chính không phải ‘nhiều hệ thống phối hợp’.",
+  "ii An old puzzle": "Đoạn D nói chim cảm nhận từ trường Trái Đất; ý chính không phải ‘một câu đố lâu đời’.",
+  "iii Why some birds no longer migrate": "Đoạn D nói chim cảm nhận từ trường Trái Đất; ý chính không phải ‘vì sao một số chim ngừng di cư’.",
+  "iv Learning rather than instinct": "Đoạn D nói chim cảm nhận từ trường Trái Đất; ý chính không phải ‘học được chứ không phải bản năng’.",
+  "v Evidence from the night sky": "Đoạn D nói chim cảm nhận từ trường Trái Đất; ý chính không phải ‘bằng chứng từ bầu trời đêm’.",
+  "vi The cost of a long journey": "Đoạn D nói chim cảm nhận từ trường Trái Đất; ý chính không phải ‘cái giá của chuyến bay dài’.",
+  "viii Finding the way over water": "Đoạn D nói chim cảm nhận từ trường Trái Đất; ý chính không phải ‘tìm đường trên biển’."
+ },
+ "ielts-full-ra-q18": {
+  "i Several systems working together": "Đoạn E nói chim biển dùng mùi để tìm đường về; ý chính không phải ‘nhiều hệ thống phối hợp’.",
+  "ii An old puzzle": "Đoạn E nói chim biển dùng mùi để tìm đường về; ý chính không phải ‘một câu đố lâu đời’.",
+  "iii Why some birds no longer migrate": "Đoạn E nói chim biển dùng mùi để tìm đường về; ý chính không phải ‘vì sao một số chim ngừng di cư’.",
+  "iv Learning rather than instinct": "Đoạn E nói chim biển dùng mùi để tìm đường về; ý chính không phải ‘học được chứ không phải bản năng’.",
+  "v Evidence from the night sky": "Đoạn E nói chim biển dùng mùi để tìm đường về; ý chính không phải ‘bằng chứng từ bầu trời đêm’.",
+  "vi The cost of a long journey": "Đoạn E nói chim biển dùng mùi để tìm đường về; ý chính không phải ‘cái giá của chuyến bay dài’.",
+  "vii A sense that humans lack": "Đoạn E nói chim biển dùng mùi để tìm đường về; ý chính không phải ‘giác quan con người không có’."
+ },
+ "ielts-full-ra-q19": {
+  "ii An old puzzle": "Đoạn F nói chim kết hợp nhiều nguồn thông tin; ý chính không phải ‘một câu đố lâu đời’.",
+  "iii Why some birds no longer migrate": "Đoạn F nói chim kết hợp nhiều nguồn thông tin; ý chính không phải ‘vì sao một số chim ngừng di cư’.",
+  "iv Learning rather than instinct": "Đoạn F nói chim kết hợp nhiều nguồn thông tin; ý chính không phải ‘học được chứ không phải bản năng’.",
+  "v Evidence from the night sky": "Đoạn F nói chim kết hợp nhiều nguồn thông tin; ý chính không phải ‘bằng chứng từ bầu trời đêm’.",
+  "vi The cost of a long journey": "Đoạn F nói chim kết hợp nhiều nguồn thông tin; ý chính không phải ‘cái giá của chuyến bay dài’.",
+  "vii A sense that humans lack": "Đoạn F nói chim kết hợp nhiều nguồn thông tin; ý chính không phải ‘giác quan con người không có’.",
+  "viii Finding the way over water": "Đoạn F nói chim kết hợp nhiều nguồn thông tin; ý chính không phải ‘tìm đường trên biển’."
+ },
+ "ielts-full-rg-q28": {
+  "i Proving their worth": "Đoạn A nói thư viện đầu tiên bị nghi ngờ nhưng nhanh chóng đông người; ý chính không phải ‘chứng minh giá trị’.",
+  "ii The most popular books": "Đoạn A nói thư viện đầu tiên bị nghi ngờ nhưng nhanh chóng đông người; ý chính không phải ‘sách được đọc nhiều nhất’.",
+  "iv Somewhere to meet people": "Đoạn A nói thư viện đầu tiên bị nghi ngờ nhưng nhanh chóng đông người; ý chính không phải ‘nơi gặp gỡ’.",
+  "v A period of decline": "Đoạn A nói thư viện đầu tiên bị nghi ngờ nhưng nhanh chóng đông người; ý chính không phải ‘thời kỳ suy giảm’.",
+  "vi Libraries in other countries": "Đoạn A nói thư viện đầu tiên bị nghi ngờ nhưng nhanh chóng đông người; ý chính không phải ‘thư viện ở nước khác’.",
+  "vii New services for a digital age": "Đoạn A nói thư viện đầu tiên bị nghi ngờ nhưng nhanh chóng đông người; ý chính không phải ‘dịch vụ mới thời số’.",
+  "viii A century of growth": "Đoạn A nói thư viện đầu tiên bị nghi ngờ nhưng nhanh chóng đông người; ý chính không phải ‘một thế kỷ phát triển’."
+ },
+ "ielts-full-rg-q29": {
+  "i Proving their worth": "Đoạn B nói thư viện lớn dần suốt một thế kỷ; ý chính không phải ‘chứng minh giá trị’.",
+  "ii The most popular books": "Đoạn B nói thư viện lớn dần suốt một thế kỷ; ý chính không phải ‘sách được đọc nhiều nhất’.",
+  "iii An unexpected success": "Đoạn B nói thư viện lớn dần suốt một thế kỷ; ý chính không phải ‘thành công ngoài mong đợi’.",
+  "iv Somewhere to meet people": "Đoạn B nói thư viện lớn dần suốt một thế kỷ; ý chính không phải ‘nơi gặp gỡ’.",
+  "v A period of decline": "Đoạn B nói thư viện lớn dần suốt một thế kỷ; ý chính không phải ‘thời kỳ suy giảm’.",
+  "vi Libraries in other countries": "Đoạn B nói thư viện lớn dần suốt một thế kỷ; ý chính không phải ‘thư viện ở nước khác’.",
+  "vii New services for a digital age": "Đoạn B nói thư viện lớn dần suốt một thế kỷ; ý chính không phải ‘dịch vụ mới thời số’."
+ },
+ "ielts-full-rg-q30": {
+  "i Proving their worth": "Đoạn C nói khó khăn, cắt ngân sách và đóng chi nhánh; ý chính không phải ‘chứng minh giá trị’.",
+  "ii The most popular books": "Đoạn C nói khó khăn, cắt ngân sách và đóng chi nhánh; ý chính không phải ‘sách được đọc nhiều nhất’.",
+  "iii An unexpected success": "Đoạn C nói khó khăn, cắt ngân sách và đóng chi nhánh; ý chính không phải ‘thành công ngoài mong đợi’.",
+  "iv Somewhere to meet people": "Đoạn C nói khó khăn, cắt ngân sách và đóng chi nhánh; ý chính không phải ‘nơi gặp gỡ’.",
+  "vi Libraries in other countries": "Đoạn C nói khó khăn, cắt ngân sách và đóng chi nhánh; ý chính không phải ‘thư viện ở nước khác’.",
+  "vii New services for a digital age": "Đoạn C nói khó khăn, cắt ngân sách và đóng chi nhánh; ý chính không phải ‘dịch vụ mới thời số’.",
+  "viii A century of growth": "Đoạn C nói khó khăn, cắt ngân sách và đóng chi nhánh; ý chính không phải ‘một thế kỷ phát triển’."
+ },
+ "ielts-full-rg-q31": {
+  "i Proving their worth": "Đoạn D nói internet miễn phí và makerspace; ý chính không phải ‘chứng minh giá trị’.",
+  "ii The most popular books": "Đoạn D nói internet miễn phí và makerspace; ý chính không phải ‘sách được đọc nhiều nhất’.",
+  "iii An unexpected success": "Đoạn D nói internet miễn phí và makerspace; ý chính không phải ‘thành công ngoài mong đợi’.",
+  "iv Somewhere to meet people": "Đoạn D nói internet miễn phí và makerspace; ý chính không phải ‘nơi gặp gỡ’.",
+  "v A period of decline": "Đoạn D nói internet miễn phí và makerspace; ý chính không phải ‘thời kỳ suy giảm’.",
+  "vi Libraries in other countries": "Đoạn D nói internet miễn phí và makerspace; ý chính không phải ‘thư viện ở nước khác’.",
+  "viii A century of growth": "Đoạn D nói internet miễn phí và makerspace; ý chính không phải ‘một thế kỷ phát triển’."
+ },
+ "ielts-full-rg-q32": {
+  "i Proving their worth": "Đoạn E nói thư viện là không gian giao lưu; ý chính không phải ‘chứng minh giá trị’.",
+  "ii The most popular books": "Đoạn E nói thư viện là không gian giao lưu; ý chính không phải ‘sách được đọc nhiều nhất’.",
+  "iii An unexpected success": "Đoạn E nói thư viện là không gian giao lưu; ý chính không phải ‘thành công ngoài mong đợi’.",
+  "v A period of decline": "Đoạn E nói thư viện là không gian giao lưu; ý chính không phải ‘thời kỳ suy giảm’.",
+  "vi Libraries in other countries": "Đoạn E nói thư viện là không gian giao lưu; ý chính không phải ‘thư viện ở nước khác’.",
+  "vii New services for a digital age": "Đoạn E nói thư viện là không gian giao lưu; ý chính không phải ‘dịch vụ mới thời số’.",
+  "viii A century of growth": "Đoạn E nói thư viện là không gian giao lưu; ý chính không phải ‘một thế kỷ phát triển’."
+ },
+ "ielts-full-rg-q33": {
+  "ii The most popular books": "Đoạn F nói phải cho nhà tài trợ thấy giá trị; ý chính không phải ‘sách được đọc nhiều nhất’.",
+  "iii An unexpected success": "Đoạn F nói phải cho nhà tài trợ thấy giá trị; ý chính không phải ‘thành công ngoài mong đợi’.",
+  "iv Somewhere to meet people": "Đoạn F nói phải cho nhà tài trợ thấy giá trị; ý chính không phải ‘nơi gặp gỡ’.",
+  "v A period of decline": "Đoạn F nói phải cho nhà tài trợ thấy giá trị; ý chính không phải ‘thời kỳ suy giảm’.",
+  "vi Libraries in other countries": "Đoạn F nói phải cho nhà tài trợ thấy giá trị; ý chính không phải ‘thư viện ở nước khác’.",
+  "vii New services for a digital age": "Đoạn F nói phải cho nhà tài trợ thấy giá trị; ý chính không phải ‘dịch vụ mới thời số’.",
+  "viii A century of growth": "Đoạn F nói phải cho nhà tài trợ thấy giá trị; ý chính không phải ‘một thế kỷ phát triển’."
+ },
+ "ielts-full-ra-q37": {
+  "B should be based on evidence rather than nostalgia.": "Trẻ tập viết tay được bài nói là nhận chữ dễ hơn; ghép với ý ‘cần dựa trên bằng chứng, không vì hoài niệm’ là không đúng bài.",
+  "C may do just as well as those who summarise on paper.": "Trẻ tập viết tay được bài nói là nhận chữ dễ hơn; ghép với ý ‘làm tốt ngang người tóm tắt trên giấy’ là không đúng bài.",
+  "D should be taught before printing.": "Trẻ tập viết tay được bài nói là nhận chữ dễ hơn; ghép với ý ‘được dạy trước chữ in’ là không đúng bài.",
+  "E could reasonably be reduced.": "Trẻ tập viết tay được bài nói là nhận chữ dễ hơn; ghép với ý ‘có thể giảm hợp lý’ là không đúng bài.",
+  "F are usually better at coding.": "Trẻ tập viết tay được bài nói là nhận chữ dễ hơn; ghép với ý ‘giỏi lập trình hơn’ là không đúng bài."
+ },
+ "ielts-full-ra-q38": {
+  "A recognise letters more easily.": "Người tóm tắt bằng laptop được nói là có thể làm tốt ngang trên giấy; ghép với ý ‘nhận chữ dễ hơn’ là không đúng bài.",
+  "B should be based on evidence rather than nostalgia.": "Người tóm tắt bằng laptop được nói là có thể làm tốt ngang trên giấy; ghép với ý ‘cần dựa trên bằng chứng, không vì hoài niệm’ là không đúng bài.",
+  "D should be taught before printing.": "Người tóm tắt bằng laptop được nói là có thể làm tốt ngang trên giấy; ghép với ý ‘được dạy trước chữ in’ là không đúng bài.",
+  "E could reasonably be reduced.": "Người tóm tắt bằng laptop được nói là có thể làm tốt ngang trên giấy; ghép với ý ‘có thể giảm hợp lý’ là không đúng bài.",
+  "F are usually better at coding.": "Người tóm tắt bằng laptop được nói là có thể làm tốt ngang trên giấy; ghép với ý ‘giỏi lập trình hơn’ là không đúng bài."
+ },
+ "ielts-full-ra-q39": {
+  "A recognise letters more easily.": "Thời gian cho chữ nối được nói là có thể giảm; ghép với ý ‘nhận chữ dễ hơn’ là không đúng bài.",
+  "B should be based on evidence rather than nostalgia.": "Thời gian cho chữ nối được nói là có thể giảm; ghép với ý ‘cần dựa trên bằng chứng, không vì hoài niệm’ là không đúng bài.",
+  "C may do just as well as those who summarise on paper.": "Thời gian cho chữ nối được nói là có thể giảm; ghép với ý ‘làm tốt ngang người tóm tắt trên giấy’ là không đúng bài.",
+  "D should be taught before printing.": "Thời gian cho chữ nối được nói là có thể giảm; ghép với ý ‘được dạy trước chữ in’ là không đúng bài.",
+  "F are usually better at coding.": "Thời gian cho chữ nối được nói là có thể giảm; ghép với ý ‘giỏi lập trình hơn’ là không đúng bài."
+ },
+ "ielts-full-ra-q40": {
+  "A recognise letters more easily.": "Quyết định dạy viết tay được nói phải dựa trên bằng chứng; ghép với ý ‘nhận chữ dễ hơn’ là không đúng bài.",
+  "C may do just as well as those who summarise on paper.": "Quyết định dạy viết tay được nói phải dựa trên bằng chứng; ghép với ý ‘làm tốt ngang người tóm tắt trên giấy’ là không đúng bài.",
+  "D should be taught before printing.": "Quyết định dạy viết tay được nói phải dựa trên bằng chứng; ghép với ý ‘được dạy trước chữ in’ là không đúng bài.",
+  "E could reasonably be reduced.": "Quyết định dạy viết tay được nói phải dựa trên bằng chứng; ghép với ý ‘có thể giảm hợp lý’ là không đúng bài.",
+  "F are usually better at coding.": "Quyết định dạy viết tay được nói phải dựa trên bằng chứng; ghép với ý ‘giỏi lập trình hơn’ là không đúng bài."
+ },
+ "ielts-full-rg-q1": {
+  "A Spoke & Chain": "Spoke & Chain sửa mọi loại xe, làm ngay, kiểm tra an toàn miễn phí; không nêu là đến tận nơi khách.",
+  "C The Bike Shed": "The Bike Shed bán xe mới và cũ, giảm giá cho sinh viên, sửa mất 2–3 ngày; không nêu là đến tận nơi khách.",
+  "D Green Wheels Workshop": "Green Wheels là xưởng cộng đồng dạy tự sửa xe; không nêu là đến tận nơi khách."
+ },
+ "ielts-full-rg-q2": {
+  "A Spoke & Chain": "Spoke & Chain sửa mọi loại xe, làm ngay, kiểm tra an toàn miễn phí; không nêu là giảm giá cho sinh viên.",
+  "B Pedal Doctor": "Pedal Doctor là dịch vụ sửa lưu động, không sửa xe điện; không nêu là giảm giá cho sinh viên.",
+  "D Green Wheels Workshop": "Green Wheels là xưởng cộng đồng dạy tự sửa xe; không nêu là giảm giá cho sinh viên."
+ },
+ "ielts-full-rg-q3": {
+  "A Spoke & Chain": "Spoke & Chain sửa mọi loại xe, làm ngay, kiểm tra an toàn miễn phí; không nêu là dạy tự sửa xe.",
+  "B Pedal Doctor": "Pedal Doctor là dịch vụ sửa lưu động, không sửa xe điện; không nêu là dạy tự sửa xe.",
+  "C The Bike Shed": "The Bike Shed bán xe mới và cũ, giảm giá cho sinh viên, sửa mất 2–3 ngày; không nêu là dạy tự sửa xe."
+ },
+ "ielts-full-rg-q4": {
+  "A Spoke & Chain": "Spoke & Chain sửa mọi loại xe, làm ngay, kiểm tra an toàn miễn phí; không nêu là bán xe cũ.",
+  "B Pedal Doctor": "Pedal Doctor là dịch vụ sửa lưu động, không sửa xe điện; không nêu là bán xe cũ.",
+  "D Green Wheels Workshop": "Green Wheels là xưởng cộng đồng dạy tự sửa xe; không nêu là bán xe cũ."
+ },
+ "ielts-full-rg-q5": {
+  "B Pedal Doctor": "Pedal Doctor là dịch vụ sửa lưu động, không sửa xe điện; không nêu là kiểm tra miễn phí khi sửa.",
+  "C The Bike Shed": "The Bike Shed bán xe mới và cũ, giảm giá cho sinh viên, sửa mất 2–3 ngày; không nêu là kiểm tra miễn phí khi sửa.",
+  "D Green Wheels Workshop": "Green Wheels là xưởng cộng đồng dạy tự sửa xe; không nêu là kiểm tra miễn phí khi sửa."
+ },
+ "ielts-full-rg-q6": {
+  "A Spoke & Chain": "Spoke & Chain sửa mọi loại xe, làm ngay, kiểm tra an toàn miễn phí; không nêu là không sửa được xe điện.",
+  "C The Bike Shed": "The Bike Shed bán xe mới và cũ, giảm giá cho sinh viên, sửa mất 2–3 ngày; không nêu là không sửa được xe điện.",
+  "D Green Wheels Workshop": "Green Wheels là xưởng cộng đồng dạy tự sửa xe; không nêu là không sửa được xe điện."
+ },
+ "ielts-full-rg-q7": {
+  "B Pedal Doctor": "Pedal Doctor là dịch vụ sửa lưu động, không sửa xe điện; không nêu là thường sửa trong lúc khách chờ.",
+  "C The Bike Shed": "The Bike Shed bán xe mới và cũ, giảm giá cho sinh viên, sửa mất 2–3 ngày; không nêu là thường sửa trong lúc khách chờ.",
+  "D Green Wheels Workshop": "Green Wheels là xưởng cộng đồng dạy tự sửa xe; không nêu là thường sửa trong lúc khách chờ."
+ }
+}

@@ -6,7 +6,7 @@ import type { ReadingLesson } from "./catalog";
 type Level = "A1" | "A2" | "B1" | "B2";
 type Sentence = [en: string, vi: string, es: string];
 type Word = [word: string, ipa: string, en: string, vi: string, es: string];
-export type EverydayQuestion = { id: string; prompt: string; options: string[]; correctIndex: number; /** Exact passage text that supports the answer. */ evidence: string; why: { en: string; vi: string; es: string } };
+export type EverydayQuestion = { id: string; prompt: string; options: string[]; correctIndex: number; /** Exact passage text that supports the answer. */ evidence: string; why: { en: string; vi: string; es: string }; optionNotes?: ({ en: string; vi: string; es: string } | null)[] };
 export type EverydayReading = { id: string; level: Level; title: string; summary: string; text: Sentence[][]; words: Word[]; questions: EverydayQuestion[] };
 
 export const everydayReadings: readonly EverydayReading[] = [

@@ -13,7 +13,7 @@ export type DictationKind = "number" | "spelling" | "time" | "date";
 export type DictationItem = { id: string; kind: DictationKind; label: Localized; say: string; accepted: string[] };
 export type DictationSet = { id: string; level: StarterLevel; kind: "dictation"; title: string; audioSource: AudioSource; items: DictationItem[] };
 
-export type PhotoItem = { id: string; scene: string; description: Localized; statements: [string, string, string, string]; correctIndex: number };
+export type PhotoItem = { id: string; scene: string; description: Localized; statements: [string, string, string, string]; correctIndex: number; optionNotes?: (Localized | null)[] };
 export type PhotoSet = { id: string; level: StarterLevel; kind: "photo"; part: 1; title: string; audioSource: AudioSource; items: PhotoItem[] };
 
 /** "NO MORE THAN TWO WORDS AND/OR A NUMBER" is `{ words: 2, number: true }`; a field without a number allowance is `number: false`. */

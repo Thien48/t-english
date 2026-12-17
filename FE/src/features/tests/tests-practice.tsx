@@ -1,6 +1,8 @@
 "use client";
 
+import { localizedText } from "@/features/lesson-content";
 import Link from "next/link";
+import { OptionFeedbackText } from "@/components/option-feedback";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, ClipboardCheck, Pause, Play, Timer, Volume2, VolumeX, X } from "lucide-react";
 import { AppCard } from "@/components/app-card";
@@ -13,7 +15,7 @@ import { useScriptSpeech } from "@/features/listening/use-script-speech";
 import { viGrammarTerms } from "@/features/grammar/glossary";
 import { lessonStepsCopy } from "@/i18n/lesson-steps";
 import { useLocale } from "@/i18n/locale-provider";
-import { learningContentLocale } from "@/i18n/messages";
+import { learningContentLocale, type LearningContentLocale } from "@/i18n/messages";
 import { testsCopy } from "@/i18n/tests";
 import {
   CHECKPOINT, READINESS, addWrong, autoSubmitsAtZero, canPause, checkpointRange, checkpointUnits, clockText, groupLog, isAnswered, isCorrect, mockSections, optionLabel, readiness, scoreTest, stemText, submitsWithoutConfirmation,
@@ -304,7 +306,10 @@ function QuestionReview({ question, answer, log, setLog }: { question: TestQuest
     <p lang={stem.lang}>{stem.text}</p>
     <p className={styles.wrong}><X size={16} aria-hidden="true" /> {t.result.your}: <AnswerText question={question} answer={answer} /></p>
     <p className={styles.right}><Check size={16} aria-hidden="true" /> {t.result.correct}: <span lang={expected.lang}>{expected.text}</span></p>
-    {question.explanation && <p>{t.result.explanation}: <Emphasis text={question.explanation[content]} english={content === "vi"} terms={content === "vi" ? viGrammarTerms : undefined} /></p>}
+    {question.kind === "choice" && typeof answer === "number"
+      ? <div className={styles.optionFeedback}><OptionFeedbackText<Partial<Record<LearningContentLocale, string>>> item={{ answer: question.answer!, explanation: question.explanation, optionNotes: question.optionNotes }} chosen={answer} lang={content}
+        render={text => <Emphasis text={localizedText(text, content)} english={content === "vi"} terms={content === "vi" ? viGrammarTerms : undefined} />} /></div>
+      : question.explanation && <p>{t.result.explanation}: <Emphasis text={question.explanation[content]} english={content === "vi"} terms={content === "vi" ? viGrammarTerms : undefined} /></p>}
     {question.evidence && <p>{t.result.evidence}: <span lang="en">“{question.evidence}”</span></p>}
     <div className={styles.links}>
       <ReviewLink review={question.review} />

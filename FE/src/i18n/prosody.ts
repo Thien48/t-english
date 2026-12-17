@@ -56,3 +56,44 @@ export const prosodyCopy: Record<Locale, Copy> = {
     result: (score, total) => `結果：${score}/${total} 問正解`, retry: "もう一度練習", session: "結果はこの練習の間だけ保持され、保存されません。", choose: "答えを1つ選んでください",
   },
 };
+
+/** $option-feedback: why a chosen wrong option is wrong, computed from the drill type (no stored notes). */
+type ProsodyNotes = {
+  syllable: (chosen: string, ipa: string) => string; mainStress: (chosen: string) => string;
+  weakChosen: (chosen: string) => string; strongChosen: (chosen: string) => string; linkPlace: (chosen: string) => string;
+  linkSound: Record<"/j/" | "/w/" | "/r/", string>;
+};
+export const prosodyOptionNotes: Record<Locale, ProsodyNotes> = {
+  vi: {
+    syllable: (chosen, ipa) => `“${chosen}” không phải âm tiết được nhấn; trong ${ipa}, dấu ˈ đứng ngay trước âm tiết mang trọng âm.`,
+    mainStress: chosen => `“${chosen}” không mang thông tin mới hay ý đối lập trong câu này, nên không nhận trọng âm chính.`,
+    weakChosen: chosen => `${chosen} là dạng yếu, chỉ dùng khi từ không được nhấn; ở câu này từ được nhấn hoặc đứng cuối câu.`,
+    strongChosen: chosen => `${chosen} là dạng mạnh, chỉ dùng khi từ được nhấn hoặc đứng cuối câu; ở câu này từ không được nhấn.`,
+    linkPlace: chosen => `Ở chỗ “${chosen}”, âm cuối và âm đầu không tạo điều kiện nối (phụ âm gặp nguyên âm, hai âm giống nhau hoặc nguyên âm gặp nguyên âm).`,
+    linkSound: { "/j/": "/j/ chỉ chen vào sau nguyên âm kết thúc bằng /iː/, /eɪ/, /aɪ/, /ɔɪ/; từ đầu ở đây không kết thúc như vậy.", "/w/": "/w/ chỉ chen vào sau nguyên âm kết thúc bằng /uː/, /əʊ/, /aʊ/; từ đầu ở đây không kết thúc như vậy.", "/r/": "/r/ chỉ xuất hiện khi từ đầu viết có chữ r ở cuối (như far, here); từ đầu ở đây không có." },
+  },
+  en: {
+    syllable: (chosen, ipa) => `“${chosen}” is not the stressed syllable; in ${ipa} the mark ˈ comes right before the stressed syllable.`,
+    mainStress: chosen => `“${chosen}” is not the new or contrasting information in this sentence, so it does not take the main stress.`,
+    weakChosen: chosen => `${chosen} is the weak form, used only when the word is unstressed; here the word is stressed or ends the sentence.`,
+    strongChosen: chosen => `${chosen} is the strong form, used only when the word is stressed or ends the sentence; here it is unstressed.`,
+    linkPlace: chosen => `At “${chosen}” the sounds do not link (no consonant before a vowel, no repeated sound, no vowel before a vowel).`,
+    linkSound: { "/j/": "/j/ only joins after a vowel ending in /iː/, /eɪ/, /aɪ/ or /ɔɪ/; the first word here does not end like that.", "/w/": "/w/ only joins after a vowel ending in /uː/, /əʊ/ or /aʊ/; the first word here does not end like that.", "/r/": "/r/ only appears when the first word is spelled with a final r (far, here); this one is not." },
+  },
+  es: {
+    syllable: (chosen, ipa) => `«${chosen}» no es la sílaba acentuada; en ${ipa} la marca ˈ va justo antes de la sílaba acentuada.`,
+    mainStress: chosen => `«${chosen}» no es la información nueva ni el contraste de esta frase, así que no lleva el acento principal.`,
+    weakChosen: chosen => `${chosen} es la forma débil, que se usa solo cuando la palabra no lleva acento; aquí lleva acento o cierra la frase.`,
+    strongChosen: chosen => `${chosen} es la forma fuerte, que se usa solo cuando la palabra lleva acento o cierra la frase; aquí no lleva acento.`,
+    linkPlace: chosen => `En «${chosen}» los sonidos no se enlazan (no hay consonante ante vocal, sonido repetido ni vocal ante vocal).`,
+    linkSound: { "/j/": "/j/ solo se inserta tras una vocal que termina en /iː/, /eɪ/, /aɪ/ u /ɔɪ/; la primera palabra aquí no termina así.", "/w/": "/w/ solo se inserta tras una vocal que termina en /uː/, /əʊ/ o /aʊ/; la primera palabra aquí no termina así.", "/r/": "/r/ solo aparece cuando la primera palabra se escribe con r final (far, here); esta no la tiene." },
+  },
+  ja: {
+    syllable: (chosen, ipa) => `「${chosen}」は強く読む音節ではありません。${ipa}では、ˈの記号が強く読む音節の直前にあります。`,
+    mainStress: chosen => `「${chosen}」はこの文の新しい情報や対比の部分ではないので、主な強勢を受けません。`,
+    weakChosen: chosen => `${chosen}は弱形で、強く読まないときだけ使います。この文ではその語が強く読まれるか文末にあります。`,
+    strongChosen: chosen => `${chosen}は強形で、強く読むときや文末だけで使います。この文ではその語は強く読まれません。`,
+    linkPlace: chosen => `「${chosen}」の位置では音がつながりません（子音＋母音、同じ音の連続、母音＋母音のどれでもありません）。`,
+    linkSound: { "/j/": "/j/は/iː/、/eɪ/、/aɪ/、/ɔɪ/で終わる母音の後だけに入ります。ここの最初の語はそう終わっていません。", "/w/": "/w/は/uː/、/əʊ/、/aʊ/で終わる母音の後だけに入ります。ここの最初の語はそう終わっていません。", "/r/": "/r/は最初の語がrで終わるつづり（far、here）のときだけ現れます。この語は違います。" },
+  },
+};

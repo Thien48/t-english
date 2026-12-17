@@ -179,8 +179,8 @@ function RikiTests({ lesson, t, speech }: { lesson: number; t: Copy; speech: Spe
 /** Answer-once items of one exercise set or test; each part's instruction shows ahead of its first item. */
 function RikiQuestionSet({ id, groups, t, speech, onNext }: { id: string; groups: RikiExerciseGroup[]; t: Copy; speech: Speech; onNext?: () => void }) {
   const [answers, setAnswers] = useState<(number | undefined)[]>([]);
-  // Explanations Riki did not provide were written by AI; say so next to them.
-  const questions = groups.flatMap(group => group.questions).map(item => item.explanationBy === 'ai' ? { ...item, explanation: `${item.explanation} (${t.aiExplanation})` } : item);
+  // Explanations and option notes Riki did not provide are marked `ai`; the shared feedback labels them.
+  const questions = groups.flatMap(group => group.questions);
   // Index of each part's first item, so its instruction is shown once ahead of that item.
   const starts = new Map<number, string>();
   groups.reduce((index, group) => { if (group.instruction) starts.set(index, group.instruction); return index + group.questions.length; }, 0);

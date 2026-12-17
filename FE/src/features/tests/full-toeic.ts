@@ -1,5 +1,6 @@
 import type { Segment } from "@/features/listening/use-script-speech";
 import type { Localized, PartId, TestQuestion } from "./test-logic";
+import { withTestNotes } from "./test-logic";
 
 /**
  * COURSE-004-AC2: one original full-length TOEIC-format Listening & Reading practice test (200 items) in the public
@@ -69,6 +70,7 @@ export function toeicReadingQuestions(form: ToeicReadingForm): TestQuestion[] {
 }
 
 export async function buildToeicFullSection(section: "listening" | "reading"): Promise<TestQuestion[]> {
-  if (section === "listening") return toeicListeningQuestions((await import("./full-toeic-listening")).toeicListeningForm);
-  return toeicReadingQuestions((await import("./full-toeic-reading")).toeicReadingForm);
+  const notes = (await import("@/features/option-notes/full-toeic.json")).default;
+  if (section === "listening") return withTestNotes(toeicListeningQuestions((await import("./full-toeic-listening")).toeicListeningForm), notes);
+  return withTestNotes(toeicReadingQuestions((await import("./full-toeic-reading")).toeicReadingForm), notes);
 }

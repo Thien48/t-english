@@ -1,3 +1,4 @@
+import { withOptionNotes } from "./with-option-notes";
 import type { Localized, StarterLevel } from "./exam-listening-logic";
 import type { Part2Item, ToeicListeningSet, ToeicQuestion } from "./toeic-listening";
 import type { Segment } from "./use-script-speech";
@@ -48,7 +49,7 @@ function listeningSet(id: string, level: StarterLevel, part: 3 | 4, title: strin
   return { id, level, part, title, audioSource: "browser-voice", lines, questions };
 }
 
-export const starterToeicSets: readonly ToeicListeningSet[] = [
+const authoredStarterToeicSets: readonly ToeicListeningSet[] = [
   part2("starter-p2-places", "A1", "Question–response: places", [
     ["where", "Where is the bank?", ["It's next to the post office.", "Yes, I have some money.", "At nine o'clock."], 0],
     ["where", "Where do you live?", ["I like my new phone.", "In a small town near the sea.", "Yes, I do."], 1],
@@ -173,3 +174,4 @@ export const starterToeicSets: readonly ToeicListeningSet[] = [
     ["What are visitors asked to do with their bags?", ["Leave them in the lockers", "Carry them in front", "Give them to the guide", "Take them upstairs"], 0, "keep your bags in the lockers near the entrance"],
   ]),
 ];
+export const starterToeicSets: readonly ToeicListeningSet[] = withOptionNotes(authoredStarterToeicSets);

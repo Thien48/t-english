@@ -115,7 +115,14 @@
       "もらいました",
       "あげました"
      ],
-     "answer": 0
+     "answer": 0,
+     "explanation": "Thư thứ hai là Yamakawa gửi Machida vào tháng 1; thư tháng 12 là Machida gửi, nên tháng 12 Yamakawa nhận thư (もらいました).",
+     "optionNotes": [
+      null,
+      "あげました là “gửi đi”; thư tháng 12 do Machida viết cho Yamakawa."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "choice",
@@ -124,7 +131,14 @@
       "{暇|ひま}です",
       "{暇|ひま}じゃありません"
      ],
-     "answer": 1
+     "answer": 1,
+     "explanation": "Machida viết 仕事は忙しいですが、おもしろいです: công việc bận, nên anh ấy không rảnh.",
+     "optionNotes": [
+      "Machida nói công việc bận (忙しい), nên không phải “rảnh”.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "choice",
@@ -133,7 +147,14 @@
       "{便利|べんり}じゃありません",
       "{忙|いそが}しいです"
      ],
-     "answer": 1
+     "answer": 1,
+     "explanation": "Yamakawa viết cuộc sống thành phố thú vị, tiện lợi nhưng rất bận (とても忙しいです).",
+     "optionNotes": [
+      "Bài đọc nói thành phố tiện lợi (便利です), nên “không tiện lợi” sai.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "choice",
@@ -142,7 +163,14 @@
       "にぎやかです",
       "{静|しず}かです"
      ],
-     "answer": 1
+     "answer": 1,
+     "explanation": "Yamakawa viết cuộc sống ở quê không tiện lắm nhưng yên tĩnh (静かです).",
+     "optionNotes": [
+      "にぎやか (náo nhiệt) là lời tả thành phố của Machida, không phải ở quê.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "choice",
@@ -151,7 +179,14 @@
       "{高|たか}いです",
       "おいしいです"
      ],
-     "answer": 1
+     "answer": 1,
+     "explanation": "Yamakawa viết rau ở đây rất ngon (野菜がとてもおいしいです).",
+     "optionNotes": [
+      "Bài đọc nói đồ ăn ở thành phố đắt; rau ở quê được khen ngon, không nói đắt.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     }
    ]
   },
@@ -169,22 +204,50 @@
     {
      "type": "truefalse",
      "question": "ムスヤさんのうちは{長野|ながの}です。",
-     "answer": true
+     "answer": true,
+     "explanation": "Musuya trả lời nhà ở Nagano (長野です).",
+     "optionNotes": [
+      null,
+      "Musuya nói nhà anh ở Nagano, nên câu này không sai."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "ムスヤさんはこたつがあります。",
-     "answer": true
+     "answer": true,
+     "explanation": "Vì Nagano rất lạnh nên Musuya đã mua một cái kotatsu lớn.",
+     "optionNotes": [
+      null,
+      "Musuya nói đã mua kotatsu lớn, nên anh ấy có kotatsu."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "ムスヤさんは{長野|ながの}の{冬|ふゆ}が{嫌|きら}いです。",
-     "answer": false
+     "answer": false,
+     "explanation": "Musuya nói anh thích mùa đông ở Nagano (長野の冬が好きです).",
+     "optionNotes": [
+      "Musuya nói anh thích mùa đông ở Nagano, nên “ghét” là sai.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "ムスヤさんの{奥|おく}さんは{料理|りょうり}があまり{上手|じょうず}じゃありません。",
-     "answer": false
+     "answer": false,
+     "explanation": "Musuya nói vợ nấu ăn giỏi (料理が上手です).",
+     "optionNotes": [
+      "Vợ Musuya nấu ăn giỏi, nên “không giỏi lắm” là sai.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "open",
@@ -224,22 +287,50 @@
     {
      "type": "truefalse",
      "question": "わたしは{一人|ひとり}で{神社|じんじゃ}へ{行|い}きました。",
-     "answer": false
+     "answer": false,
+     "explanation": "“Tôi” đi lễ hội cùng gia đình anh Sato, không phải một mình.",
+     "optionNotes": [
+      "“Tôi” đi cùng gia đình anh Sato, nên câu “đi một mình” không đúng.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "{健太|けんた}ちゃんはゲームを1{回|かい}だけしました。",
-     "answer": false
+     "answer": false,
+     "explanation": "Kenta chơi trò chơi 3 lần, không phải chỉ 1 lần.",
+     "optionNotes": [
+      "Bài đọc nói Kenta chơi 3 lần, nên “chỉ 1 lần” sai.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "お{父|とう}さんはたこ{焼|や}きを{食|た}べませんでした。",
-     "answer": true
+     "answer": true,
+     "explanation": "Người bố ăn 2 cái okonomiyaki; trong số người ăn takoyaki không có bố.",
+     "optionNotes": [
+      null,
+      "Bài đọc kể Kenta, Miki và “tôi” ăn takoyaki, còn bố ăn okonomiyaki; câu “bố không ăn takoyaki” không sai."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "{舞台|ぶたい}の{上|うえ}に5{人|にん}いました。",
-     "answer": true
+     "answer": true,
+     "explanation": "Trên sân khấu có một người phụ nữ và 4 bé gái: tổng cộng 5 người.",
+     "optionNotes": [
+      null,
+      "Một người phụ nữ cộng 4 bé gái là 5 người, nên câu này không sai."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "open",
@@ -276,27 +367,62 @@
     {
      "type": "truefalse",
      "question": "{大阪|おおさか}から{沖縄|おきなわ}まで{船|ふね}で3{日|か}ぐらいです。",
-     "answer": false
+     "answer": false,
+     "explanation": "Đi tàu thủy từ Osaka mất 38 tiếng, chưa đến 2 ngày, không phải khoảng 3 ngày.",
+     "optionNotes": [
+      "Bài đọc nói 38 tiếng (khoảng 1,5 ngày), không phải 3 ngày.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "{沖縄|おきなわ}の{天気|てんき}は{涼|すず}しかったです。",
-     "answer": false
+     "answer": false,
+     "explanation": "Ngày nào trời cũng đẹp nhưng hơi nóng (少し暑かったです), không mát.",
+     "optionNotes": [
+      "Bài đọc nói trời hơi nóng, nên “mát” sai.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "{那覇|なは}はとてもにぎやかな{町|まち}です。",
-     "answer": true
+     "answer": true,
+     "explanation": "Naha là thành phố lớn nhất Okinawa, rất đông khách du lịch, tức là nhộn nhịp.",
+     "optionNotes": [
+      null,
+      "Naha có rất đông khách du lịch, nên câu “rất nhộn nhịp” không sai."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "{沖縄|おきなわ}の{海|うみ}はあまりきれいじゃありません。",
-     "answer": false
+     "answer": false,
+     "explanation": "Bài đọc nói biển thật sự tuyệt vời, có nhiều cá đẹp.",
+     "optionNotes": [
+      "Biển được khen là tuyệt vời, nên “không đẹp lắm” sai.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "{旅行|りょこう}はとてもよかったです。",
-     "answer": true
+     "answer": true,
+     "explanation": "Bài đọc kết thúc: chuyến du lịch Okinawa rất vui, tôi rất thích Okinawa.",
+     "optionNotes": [
+      null,
+      "Người viết nói chuyến đi rất vui, nên câu này không sai."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     }
    ]
   },
@@ -363,17 +489,38 @@
     {
      "type": "truefalse",
      "question": "{妹|いもうと}の{高校|こうこう}の{生徒|せいと}は{髪|かみ}の{色|いろ}を{変|か}えてはいけません。",
-     "answer": true
+     "answer": true,
+     "explanation": "Trường của em gái có nhiều quy định, trong đó có “không được nhuộm tóc”.",
+     "optionNotes": [
+      null,
+      "Trường em gái cấm nhuộm tóc, nên câu “không được đổi màu tóc” không sai."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "わたしの{高校|こうこう}の{生徒|せいと}はアルバイトをしてもいいです。",
-     "answer": true
+     "answer": true,
+     "explanation": "“Tôi” kể đã đi làm thêm khi học cấp 3; trường tôi không cấm việc đó.",
+     "optionNotes": [
+      null,
+      "“Tôi” đã đi làm thêm khi học cấp 3, nên câu “được làm thêm” không sai."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "{定時制|ていじせい}{高校|こうこう}は{日本|にほん}にたくさんあります。",
-     "answer": false
+     "answer": false,
+     "explanation": "Bài đọc nói hiện nay trường cấp 3 bán thời gian rất ít (とても少ないです).",
+     "optionNotes": [
+      "Bài đọc nói trường bán thời gian rất ít, nên “nhiều” sai.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     }
    ]
   },
@@ -407,27 +554,62 @@
     {
      "type": "truefalse",
      "question": "{江戸時代|えどじだい}、{中国|ちゅうごく}へ{勉強|べんきょう}に{行|い}ってもよかったです。",
-     "answer": false
+     "answer": false,
+     "explanation": "Thời Edo người dân không được ra nước ngoài, nên không được sang Trung Quốc học.",
+     "optionNotes": [
+      "Người thời Edo không được ra nước ngoài, nên “được đi Trung Quốc học” sai.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "{江戸時代|えどじだい}、キリスト{教|きょう}を{信|しん}じてもよかったです。",
-     "answer": false
+     "answer": false,
+     "explanation": "Thời Edo không được theo đạo Thiên Chúa.",
+     "optionNotes": [
+      "Bài đọc nói không được theo đạo Thiên Chúa, nên câu này sai.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "{江戸時代|えどじだい}、{魚|さかな}を{食|た}べてもよかったです。",
-     "answer": true
+     "answer": true,
+     "explanation": "Thứ bị cấm ăn là thịt bò và thịt lợn; bài đọc không cấm cá.",
+     "optionNotes": [
+      null,
+      "Chỉ thịt bò và thịt lợn bị cấm, nên câu “được ăn cá” không sai."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "{大名|だいみょう}は{好|す}きな{所|ところ}に{家族|かぞく}と{住|す}んでもよかったです。",
-     "answer": false
+     "answer": false,
+     "explanation": "Lãnh chúa phải sống luân phiên một năm ở phiên, một năm ở Edo, còn vợ con ở Edo.",
+     "optionNotes": [
+      "Vợ con lãnh chúa phải sống ở Edo, nên “sống với gia đình ở nơi mình thích” sai.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "{長男|ちょうなん}は{好|す}きな{仕事|しごと}をしてもよかったです。",
-     "answer": false
+     "answer": false,
+     "explanation": "Con trưởng thời Edo phải nối nghiệp cha.",
+     "optionNotes": [
+      "Con trưởng phải nối nghiệp cha, nên “làm nghề mình thích” sai.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     }
    ]
   },
@@ -449,7 +631,14 @@
       "{個人旅行|こじんりょこう}",
       "{団体旅行|だんたいりょこう}"
      ],
-     "answer": 0
+     "answer": 0,
+     "explanation": "Du lịch tự túc có thể tự do đi nơi mình thích, như đến gặp bạn ở nước ngoài.",
+     "optionNotes": [
+      null,
+      "団体旅行 đi theo lịch của công ty du lịch, khó tự đi gặp bạn."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "choice",
@@ -458,7 +647,14 @@
       "{個人旅行|こじんりょこう}",
       "{団体旅行|だんたいりょこう}"
      ],
-     "answer": 1
+     "answer": 1,
+     "explanation": "Đi theo đoàn thì trước chuyến đi không cần tự làm gì; người bận rộn hợp với cách này.",
+     "optionNotes": [
+      "個人旅行 phải tự làm visa, lên lịch, đặt khách sạn, không hợp người bận.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "choice",
@@ -467,7 +663,14 @@
       "{個人旅行|こじんりょこう}",
       "{団体旅行|だんたいりょこう}"
      ],
-     "answer": 1
+     "answer": 1,
+     "explanation": "Đi theo đoàn không cần biết ngoại ngữ, nghe giải thích bằng tiếng Nhật.",
+     "optionNotes": [
+      "個人旅行 phải tự giao tiếp bằng ngoại ngữ.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "choice",
@@ -476,7 +679,14 @@
       "{個人旅行|こじんりょこう}",
       "{団体旅行|だんたいりょこう}"
      ],
-     "answer": 0
+     "answer": 0,
+     "explanation": "Du lịch tự túc có thể chỉ đến những nơi mình thích.",
+     "optionNotes": [
+      null,
+      "団体旅行 đi theo lịch chung, xem nhiều nơi trong ngày."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "choice",
@@ -485,7 +695,14 @@
       "{個人旅行|こじんりょこう}",
       "{団体旅行|だんたいりょこう}"
      ],
-     "answer": 1
+     "answer": 1,
+     "explanation": "Đi theo đoàn không phải mang hành lý nặng; công ty du lịch mang giúp.",
+     "optionNotes": [
+      "個人旅行 phải tự mang hành lý.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     }
    ]
   },
@@ -571,7 +788,15 @@
       "{夫|おっと}が{捨|す}てました。",
       "どちらも{捨|す}てませんでした。"
      ],
-     "answer": 2
+     "answer": 2,
+     "explanation": "Mỗi người nghĩ người kia đổ rác, nên sáng thứ Hai không ai đổ.",
+     "optionNotes": [
+      "Vợ hỏi “sáng nay anh không đổ rác à”, nên vợ cũng không đổ.",
+      "Người chồng chưa đổ vì nghĩ đã nhờ vợ; vợ hỏi “anh không đổ rác à”.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "choice",
@@ -581,7 +806,15 @@
       "{夫婦|ふうふ}はけんかをしてはいけない。",
       "{夫婦|ふうふ}はけんかをしてもいいから、すぐ{仲直|なかなお}りしなければならない。"
      ],
-     "answer": 2
+     "answer": 2,
+     "explanation": "Cô Nakagawa nói vợ chồng thỉnh thoảng cãi nhau, quan trọng là làm lành.",
+     "optionNotes": [
+      "Mua hoa là lời khuyên cho lần này, không phải việc chồng luôn phải làm.",
+      "Cô nói vợ chồng thỉnh thoảng sẽ cãi nhau, không nói cấm cãi nhau.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "choice",
@@ -591,7 +824,15 @@
       "けんかして、{仲直|なかなお}りして、{夫婦|ふうふ}の{愛|あい}は{強|つよ}くなる。",
       "けんかして、{仲直|なかなお}りして、{夫婦|ふうふ}はうちの{仕事|しごと}をいっしょにする。"
      ],
-     "answer": 1
+     "answer": 1,
+     "explanation": "Câu tục ngữ nghĩa là sau khó khăn mọi thứ vững hơn: cãi nhau, làm lành thì tình cảm mạnh hơn.",
+     "optionNotes": [
+      "Phương án này chỉ lặp lại việc cãi nhau, không nói kết quả “vững chắc hơn”.",
+      null,
+      "Câu tục ngữ không nói về việc cùng làm việc nhà."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     }
    ]
   },
@@ -617,17 +858,38 @@
     {
      "type": "truefalse",
      "question": "1950{年|ねん}ごろのサラリーマンは1{年|ねん}の{給料|きゅうりょう}でテレビを{買|か}うことができました。",
-     "answer": false
+     "answer": false,
+     "explanation": "Lương tháng khoảng 15.000 yên, cả năm khoảng 180.000 yên, chưa đủ mua tivi 200.000 yên.",
+     "optionNotes": [
+      "Lương một năm (khoảng 180.000 yên) vẫn ít hơn giá tivi 200.000 yên.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "{初|はじ}めてテレビを{見|み}た{人|ひと}は{新|あたら}しいラジオだと{思|おも}いました。",
-     "answer": true
+     "answer": true,
+     "explanation": "Người lần đầu xem tivi nói “cái radio này nhìn được”.",
+     "optionNotes": [
+      null,
+      "Bài đọc kể họ gọi tivi là “radio nhìn được”, nên câu này không sai."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "{今|いま}は{家族|かぞく}はみんな{別々|べつべつ}に{好|す}きな{番組|ばんぐみ}を{見|み}ることができます。",
-     "answer": true
+     "answer": true,
+     "explanation": "Bây giờ mỗi người có thể tự xem chương trình mình muốn trên máy tính, điện thoại.",
+     "optionNotes": [
+      null,
+      "Bài đọc nói mỗi người tự xem chương trình mình thích, nên câu này không sai."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     }
    ]
   },
@@ -644,17 +906,38 @@
     {
      "type": "truefalse",
      "question": "{明治時代|めいじじだい}の{初|はじ}め、{日本人|にほんじん}はよくコーヒーを{飲|の}みました。",
-     "answer": false
+     "answer": false,
+     "explanation": "Đến đầu thời Minh Trị người uống cà phê còn ít.",
+     "optionNotes": [
+      "Bài đọc nói đầu thời Minh Trị ít người uống, nên “uống nhiều” sai.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "{大学|だいがく}でトラックの{運転手|うんてんしゅ}の{計算|けいさん}のし{方|かた}について{調|しら}べました。",
-     "answer": false
+     "answer": false,
+     "explanation": "Trường đại học nghiên cứu tác dụng của cà phê, không phải cách tính toán của tài xế.",
+     "optionNotes": [
+      "Bài tính chỉ là cách đo; đề tài là tác dụng của cà phê.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "{疲|つか}れたとき、コーヒーは{体|からだ}に{悪|わる}いです。",
-     "answer": false
+     "answer": false,
+     "explanation": "Bài đọc nói khi mệt uống cà phê giúp tỉnh táo, đầu óc làm việc tốt hơn.",
+     "optionNotes": [
+      "Bài đọc nói cà phê có lợi khi mệt, nên “có hại” sai.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "open",
@@ -676,22 +959,50 @@
     {
      "type": "truefalse",
      "question": "アランさんは{日本人|にほんじん}と{時々|ときどき}{英語|えいご}で{話|はな}します。",
-     "answer": false
+     "answer": false,
+     "explanation": "Alain luôn nói tiếng Nhật với bạn bè, đồng nghiệp, hàng xóm người Nhật.",
+     "optionNotes": [
+      "Alain luôn nói tiếng Nhật với người Nhật, nên “thỉnh thoảng nói tiếng Anh” sai.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "アランさんは{日本語|にほんご}がわかりませんから、{日本人|にほんじん}は{英語|えいご}で{話|はな}します。",
-     "answer": false
+     "answer": false,
+     "explanation": "Alain hỏi bằng tiếng Nhật được; nhân viên nói tiếng Anh vì thấy anh là người nước ngoài.",
+     "optionNotes": [
+      "Alain biết tiếng Nhật; người Nhật nói tiếng Anh chỉ vì thấy anh là người nước ngoài.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "{駅|えき}の{前|まえ}で{日本人|にほんじん}と{話|はな}したとき、{女|おんな}の{人|ひと}は{男|おとこ}の{人|ひと}より{親切|しんせつ}でした。",
-     "answer": true
+     "answer": true,
+     "explanation": "Người đàn ông chỉ nói “không được” rồi thôi, còn người phụ nữ cố gắng giải thích đường.",
+     "optionNotes": [
+      null,
+      "Người phụ nữ cố gắng chỉ đường, còn người đàn ông từ chối, nên câu này không sai."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "truefalse",
      "question": "アランさんが{図書館|としょかん}へ{行|い}ったとき、{図書館|としょかん}は{休|やす}みでした。",
-     "answer": false
+     "answer": false,
+     "explanation": "Alain đi theo đường được chỉ nhưng không thấy thư viện; bài đọc không nói thư viện nghỉ.",
+     "optionNotes": [
+      "Bài đọc nói không tìm thấy thư viện, không nói thư viện đóng cửa.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "choice",
@@ -701,7 +1012,15 @@
       "{日本人|にほんじん}の{英語|えいご}より{日本語|にほんご}のほうがよくわかりますから。",
       "{日本語|にほんご}を{覚|おぼ}えたいですから。"
      ],
-     "answer": 1
+     "answer": 1,
+     "explanation": "Alain thường không hiểu tiếng Anh của nhân viên; anh hiểu tiếng Nhật tốt hơn.",
+     "optionNotes": [
+      "Bài đọc không nói Alain ghét tiếng Anh.",
+      null,
+      "Alain đã nói tiếng Nhật được; lý do là anh hiểu tiếng Nhật hơn tiếng Anh của họ."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     }
    ]
   },
@@ -722,7 +1041,14 @@
       "{自分|じぶん}のお{金|かね}",
       "{両親|りょうしん}にもらったお{金|かね}"
      ],
-     "answer": 0
+     "answer": 0,
+     "explanation": "Yamamoto muốn đi làm và dùng tiền của mình để làm điều mình thích, như đi nước ngoài.",
+     "optionNotes": [
+      null,
+      "Yamamoto muốn dùng tiền tự kiếm, không phải tiền bố mẹ cho."
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "choice",
@@ -731,7 +1057,14 @@
       "{経済|けいざい}より{音楽|おんがく}",
       "{音楽|おんがく}より{経済|けいざい}"
      ],
-     "answer": 1
+     "answer": 1,
+     "explanation": "Kawada thích âm nhạc hơn, nhưng nghĩ vì tương lai phải học kinh tế ở đại học.",
+     "optionNotes": [
+      "Kawada thích âm nhạc hơn, nhưng cho rằng kinh tế có ích cho tương lai hơn.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "choice",
@@ -740,7 +1073,14 @@
       "{苦|くる}しいですから、{後悔|こうかい}しています",
       "{苦|くる}しいですが、{後悔|こうかい}していません"
      ],
-     "answer": 1
+     "answer": 1,
+     "explanation": "Sato theo đoàn kịch, cuộc sống vất vả nhưng anh không hối hận.",
+     "optionNotes": [
+      "Sato nói cuộc sống vất vả nhưng không hối hận, nên “hối hận” sai.",
+      null
+     ],
+     "explanationBy": "ai",
+     "optionNotesBy": "ai"
     },
     {
      "type": "open",

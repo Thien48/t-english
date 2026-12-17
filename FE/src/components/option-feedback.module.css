@@ -1,0 +1,4 @@
+/* Two labelled parts after a wrong pick; the labels are text, so the feedback does not rely on colour. */
+.part { display: grid; gap: 2px; margin: 0; }
+.label { margin: 0; font-weight: 700; }
+.text { margin: 0; }

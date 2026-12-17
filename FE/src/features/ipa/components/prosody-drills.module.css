@@ -56,3 +56,6 @@
   .item, .result { padding: 14px; }
   .actions > button, .footer > button { flex: 1 1 100%; }
 }
+
+/* $option-feedback: why the chosen option is wrong, under the result line. */
+.optionNote { display: grid; gap: 6px; }

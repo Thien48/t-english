@@ -1,0 +1,977 @@
+{
+ "toeic-full-l1-1": {
+  "(B)": "Trong tranh không có ai treo tranh lên tường.",
+  "(C)": "Không có ai cất máy tính vào túi.",
+  "(D)": "Không có ai đang xếp chồng ghế."
+ },
+ "toeic-full-l1-2": {
+  "(A)": "Không thấy ai rời khỏi phòng.",
+  "(B)": "Không có ai khiêng bàn ra ngoài.",
+  "(D)": "Không có người phụ nữ nào lau cửa sổ."
+ },
+ "toeic-full-l1-3": {
+  "(A)": "Đây là sân ga, không phải cảnh lên máy bay.",
+  "(C)": "Sân ga không hoàn toàn vắng trong cảnh này.",
+  "(D)": "Không có công nhân nào đang sửa đường ray."
+ },
+ "toeic-full-l1-4": {
+  "(A)": "Họ đang khiêng hộp, không phải mở hộp.",
+  "(B)": "Không có hộp bị đẩy xuống cầu thang.",
+  "(C)": "Cái hộp đang được khiêng, không nằm xếp trên kệ."
+ },
+ "toeic-full-l1-5": {
+  "(A)": "Người đàn ông đang với lấy sách ở kệ, không ngồi đọc ở bàn.",
+  "(C)": "Sách không vương vãi dưới sàn.",
+  "(D)": "Không có cảnh khóa cửa."
+ },
+ "toeic-full-l1-6": {
+  "(A)": "Cô ấy đang tưới, không cắt hoa.",
+  "(B)": "Cô ấy đang tưới, không trồng cây.",
+  "(D)": "Không có cảnh chợ bán cây."
+ },
+ "toeic-full-l1-7": {
+  "(A)": "Câu hỏi là ‘Where’ (ở đâu), còn câu này trả lời giờ.",
+  "(C)": "‘Yes’ không trả lời câu hỏi Where, và ‘meeting/met’ chỉ là bẫy âm."
+ },
+ "toeic-full-l1-8": {
+  "(B)": "Trả lời màu in, không nói khi nào giao.",
+  "(C)": "Nói nơi giao (tầng 2), trong khi câu hỏi là ‘When’."
+ },
+ "toeic-full-l1-9": {
+  "(A)": "Trả lời số tiền, câu hỏi là ai phụ trách.",
+  "(B)": "‘market’ lặp âm với ‘marketing’ nhưng không nói ai phụ trách."
+ },
+ "toeic-full-l1-10": {
+  "(B)": "‘booking’ lặp từ ‘book’ nhưng không trả lời lời đề nghị.",
+  "(C)": "Nói về một chuyến đi đã qua, không đáp lời đề nghị."
+ },
+ "toeic-full-l1-11": {
+  "(A)": "Nói cổng khởi hành, không nói lý do hoãn.",
+  "(C)": "Nói tần suất bay, không giải thích ‘Why’."
+ },
+ "toeic-full-l1-12": {
+  "(B)": "Trả lời tần suất, câu hỏi là đã làm xong chưa.",
+  "(C)": "‘porter’ nghe giống ‘report’ nhưng không liên quan."
+ },
+ "toeic-full-l1-13": {
+  "(A)": "Nói giá gửi xe, không chỉ đường.",
+  "(B)": "Nói về xe nào, không chỉ đường đến bãi."
+ },
+ "toeic-full-l1-14": {
+  "(B)": "‘new one’ nói về việc mua đồ, không nói giờ mở cửa.",
+  "(C)": "Nói thứ Hai, không trả lời về Chủ nhật."
+ },
+ "toeic-full-l1-15": {
+  "(A)": "‘delicious’ nhận xét món đã ăn, câu hỏi là đặt ngay hay đợi.",
+  "(C)": "Nói số đơn hàng, chỉ lặp từ ‘order’."
+ },
+ "toeic-full-l1-16": {
+  "(A)": "Trả lời vị trí, câu hỏi là chọn nhà cung cấp nào.",
+  "(B)": "Chỉ lặp ‘supply’, không nói đã chọn ai."
+ },
+ "toeic-full-l1-17": {
+  "(B)": "Khen người thuyết trình, không trả lời việc gửi slide.",
+  "(C)": "Nói về một slide cụ thể, không đáp lời nhờ."
+ },
+ "toeic-full-l1-18": {
+  "(A)": "‘moved’ nói về việc chuyển chỗ, không phải đổi lịch họp.",
+  "(C)": "Nói về phòng họp, không đáp đề xuất chuyển sang thứ Sáu."
+ },
+ "toeic-full-l1-19": {
+  "(A)": "Nói tầng làm việc, không nói thời gian đã làm.",
+  "(B)": "Nói chiều dài vật, ‘How long’ ở đây là bao lâu."
+ },
+ "toeic-full-l1-20": {
+  "(B)": "Nói hội chợ đông, không đáp lời đề nghị đi tàu.",
+  "(C)": "‘trained’ lặp âm với ‘train’ nhưng nghĩa khác."
+ },
+ "toeic-full-l1-21": {
+  "(A)": "Nói thời gian, câu hỏi là ai.",
+  "(C)": "‘By train’ trả lời phương tiện, chỉ lặp âm ‘train’."
+ },
+ "toeic-full-l1-22": {
+  "(A)": "‘license plate’ là biển số xe, không phải giấy phép phần mềm.",
+  "(B)": "‘remember her’ nói về một người, không trả lời việc gia hạn."
+ },
+ "toeic-full-l1-23": {
+  "(B)": "Mô tả mật khẩu mạnh, không nói tìm ở đâu.",
+  "(C)": "‘Yes’ không trả lời câu hỏi ‘Where’."
+ },
+ "toeic-full-l1-24": {
+  "(A)": "‘Close to’ là ‘gần’, không phải giờ đóng cửa.",
+  "(C)": "Nói số thùng, không nói giờ."
+ },
+ "toeic-full-l1-25": {
+  "(A)": "Nói điểm đến chuyến đi, không nói đã duyệt chưa.",
+  "(B)": "Nói cô ấy xin ghế cạnh cửa sổ, không trả lời việc phê duyệt."
+ },
+ "toeic-full-l1-26": {
+  "(B)": "Lời chào làm quen, không chọn sáng hay chiều.",
+  "(C)": "Câu hỏi chọn một trong hai, không trả lời bằng ‘Yes’."
+ },
+ "toeic-full-l1-27": {
+  "(A)": "Nhận xét sảnh rộng, không xử lý vấn đề điều hoà.",
+  "(C)": "‘working late’ là làm khuya, khác ‘not working’ (hỏng)."
+ },
+ "toeic-full-l1-28": {
+  "(A)": "‘application form’ là mẫu đơn, không phải hạn chót.",
+  "(B)": "Nói nơi xem, không nói khi nào."
+ },
+ "toeic-full-l1-29": {
+  "(B)": "‘Turn left’ chỉ đường, ‘left’ khác nghĩa ‘để lại’.",
+  "(C)": "Nói số lượng hộp, không nói ai để."
+ },
+ "toeic-full-l1-30": {
+  "(A)": "Nói hội nghị kéo dài bao lâu, không gợi ý chỗ ở.",
+  "(C)": "‘stay late’ là ở lại muộn, không phải chỗ trọ."
+ },
+ "toeic-full-l1-31": {
+  "(A)": "‘receipt’ nghe giống ‘reception’, không nói lý do.",
+  "(B)": "Nói đổ giấy vào, không giải thích vì sao bàn vắng."
+ },
+ "toeic-full-l1-32": {
+  "A client presentation": "Cuộc trình bày chỉ là lý do cần hàng sớm.",
+  "A new design project": "Họ không bàn về dự án thiết kế mới.",
+  "A delivery problem": "Họ không nhắc sự cố giao hàng nào đã xảy ra."
+ },
+ "toeic-full-l1-33": {
+  "Its products are higher quality.": "Không nói sản phẩm mới tốt hơn.",
+  "It is closer to the office.": "Không nói đến khoảng cách với văn phòng.",
+  "A colleague recommended it.": "Không nói đồng nghiệp giới thiệu."
+ },
+ "toeic-full-l1-34": {
+  "Cancel a previous order": "Không nhắc huỷ đơn cũ.",
+  "Contact a client": "Anh ấy nói họ sẽ trình bày cho khách, không nhờ liên hệ khách.",
+  "Reschedule a meeting": "Anh ấy không yêu cầu dời họp."
+ },
+ "toeic-full-l1-35": {
+  "To order food for delivery": "Cô ấy đặt bàn, không gọi giao đồ ăn.",
+  "To complain about a meal": "Không có lời phàn nàn nào.",
+  "To apply for a job": "Không nói xin việc."
+ },
+ "toeic-full-l1-36": {
+  "A discount": "Không có đề nghị giảm giá.",
+  "A different date": "Ngày không đổi, chỉ đổi phòng.",
+  "A free dessert": "Không nhắc món tráng miệng miễn phí."
+ },
+ "toeic-full-l1-37": {
+  "A bill": "Chưa đến lúc gửi hoá đơn.",
+  "A map": "Không nhắc gửi bản đồ.",
+  "A gift card": "Không nhắc phiếu quà tặng."
+ },
+ "toeic-full-l1-38": {
+  "Her laptop battery is empty.": "Pin laptop không được nhắc.",
+  "A room has been double-booked.": "Không có chuyện đặt phòng trùng.",
+  "She lost her presentation file.": "Cô ấy không mất file."
+ },
+ "toeic-full-l1-39": {
+  "To suggest that she call the IT department": "Anh ấy không bảo cô gọi IT.",
+  "To complain about the IT staff": "Câu này không phàn nàn nhân viên IT.",
+  "To correct a date": "Không có ngày nào bị nói sai cần sửa."
+ },
+ "toeic-full-l1-40": {
+  "Send an e-mail": "Cô ấy không nói sẽ gửi e-mail.",
+  "Buy a new laptop": "Cô ấy mượn adapter, không nói mua laptop mới.",
+  "Book Room 4 again": "Cô ấy không đặt lại phòng 4."
+ },
+ "toeic-full-l1-41": {
+  "At a hotel check-in desk": "Họ nói về kinh nghiệm và vị trí làm việc, không phải nhận phòng.",
+  "At a training session": "Không phải buổi đào tạo.",
+  "At an opening ceremony": "Không phải lễ khai trương."
+ },
+ "toeic-full-l1-42": {
+  "Organizing conferences": "Cô ấy không nhắc tổ chức hội nghị.",
+  "Selling event tickets": "Không nhắc bán vé sự kiện.",
+  "Designing booking software": "Cô ấy dùng hệ thống đặt phòng, không thiết kế nó."
+ },
+ "toeic-full-l1-43": {
+  "It requires travel.": "Không nhắc việc đi công tác.",
+  "It starts next week.": "Chi nhánh mở vào tháng Ba, không phải tuần sau.",
+  "It is based in a hotel.": "Vị trí ở chi nhánh mới, không nói ở khách sạn."
+ },
+ "toeic-full-l1-44": {
+  "It is the wrong color.": "Không nói sai màu.",
+  "It makes too much noise.": "Không nói tiếng ồn.",
+  "It was delivered late.": "Không nói giao trễ."
+ },
+ "toeic-full-l1-45": {
+  "It has been recalled.": "Không nói mẫu bị thu hồi.",
+  "Her receipt has expired.": "Cô ấy có hoá đơn, không hết hạn.",
+  "It costs more now.": "Vấn đề là hết hàng, giá cao hơn là của mẫu mới."
+ },
+ "toeic-full-l1-46": {
+  "Repair the item": "Anh ấy không đề nghị sửa.",
+  "Give a full refund": "Cô ấy đổi hàng, không hoàn tiền.",
+  "Deliver the item": "Không nhắc giao hàng."
+ },
+ "toeic-full-l1-47": {
+  "A product launch": "Không nói ra mắt sản phẩm.",
+  "A training course": "Không phải khoá đào tạo.",
+  "A branch opening": "Họ chỉ định thăm chi nhánh, không dự khai trương."
+ },
+ "toeic-full-l1-48": {
+  "A flight was canceled.": "Chuyến bay không bị huỷ, chỉ đắt lên.",
+  "A hotel was full.": "Không nói khách sạn hết phòng.",
+  "Her manager was unavailable.": "Không nhắc quản lý."
+ },
+ "toeic-full-l1-49": {
+  "Meet a new client": "Không nói gặp khách mới.",
+  "Give a presentation": "Không nói cô ấy sẽ trình bày.",
+  "Attend a dinner": "Không nhắc ăn tối."
+ },
+ "toeic-full-l1-50": {
+  "A client": "Anh ấy xử lý hệ thống sưởi, không phải khách.",
+  "A hotel receptionist": "Không phải khách sạn: đây là văn phòng cho thuê.",
+  "A delivery driver": "Anh ấy không giao hàng."
+ },
+ "toeic-full-l1-51": {
+  "They are moving out.": "Không nói họ chuyển đi.",
+  "They have extra heaters.": "Người thuê khác cũng báo, không nói họ có máy sưởi dư.",
+  "They are having a meeting.": "Không nhắc họ họp."
+ },
+ "toeic-full-l1-52": {
+  "Lower the rent": "Không nói giảm tiền thuê.",
+  "Move a meeting": "Không đề nghị dời cuộc họp.",
+  "Call another technician": "Kỹ thuật viên đã ở đó, không gọi người khác."
+ },
+ "toeic-full-l1-53": {
+  "Coffee mugs": "Không nói cốc cà phê.",
+  "Printers": "Nhắc máy in chỉ là nơi in hộp.",
+  "Notebooks": "Không nhắc sổ tay."
+ },
+ "toeic-full-l1-54": {
+  "The printer is unreliable.": "Không chê máy in.",
+  "The boxes have already been printed.": "Hộp chưa in, thứ Năm mới gửi đi in.",
+  "He will be away on Thursday.": "Không nói anh ấy vắng mặt."
+ },
+ "toeic-full-l1-55": {
+  "Visit a printer": "Cô ấy gọi nhà thiết kế, không đến nhà in.",
+  "Order more samples": "Mẫu đã đến, không đặt thêm.",
+  "Write an ingredient list": "Cô ấy không tự viết danh sách thành phần."
+ },
+ "toeic-full-l1-56": {
+  "The fee is too high.": "Không chê phí cao.",
+  "She has an injury.": "Không nhắc chấn thương.",
+  "The gym is too crowded.": "Không nói phòng tập đông."
+ },
+ "toeic-full-l1-57": {
+  "Pausing the membership for a month": "Anh ấy không đề nghị tạm dừng.",
+  "Trying a cheaper plan": "Không nhắc gói rẻ hơn.",
+  "Talking to a trainer": "Không nhắc nói chuyện với huấn luyện viên."
+ },
+ "toeic-full-l1-58": {
+  "Pay a fee": "Phí hằng tháng giữ nguyên, không yêu cầu đóng thêm.",
+  "Show an ID card": "Không hỏi thẻ ID.",
+  "Book a session": "Buổi tập miễn phí được giữ, không yêu cầu đặt buổi."
+ },
+ "toeic-full-l1-59": {
+  "High prices": "Không nhắc giá cao.",
+  "Unhelpful staff": "Không chê nhân viên.",
+  "Damaged goods": "Không nói hàng hỏng."
+ },
+ "toeic-full-l1-60": {
+  "Hiring more drivers": "Không nói tuyển tài xế.",
+  "Changing suppliers": "Không nói đổi nhà cung cấp.",
+  "Raising prices": "Không nói tăng giá."
+ },
+ "toeic-full-l1-61": {
+  "Conducting another survey": "Khảo sát đã xong, không đề xuất làm thêm.",
+  "Reducing delivery fees": "Không nhắc giảm phí giao.",
+  "Closing a warehouse": "Đề xuất là thêm kho, không đóng kho."
+ },
+ "toeic-full-l1-62": {
+  "A room is being repaired.": "Không nói phòng đang sửa.",
+  "The presenter asked for a larger screen.": "Không ai nhắc yêu cầu màn hình lớn.",
+  "A meeting was moved.": "Không có cuộc họp nào bị dời."
+ },
+ "toeic-full-l1-63": {
+  "Budget review": "Budget review ở phòng A, không phải phòng chuyển tới.",
+  "Board meeting": "Board meeting ở phòng D và diễn ra sau.",
+  "Marketing workshop": "Đó chính là workshop cần chuyển phòng."
+ },
+ "toeic-full-l1-64": {
+  "Print some handouts": "Không nhắc in tài liệu.",
+  "Order more chairs": "Không nhắc đặt thêm ghế.",
+  "Cancel an orientation": "Không huỷ buổi định hướng, nó tự kết thúc lúc 12 giờ."
+ },
+ "toeic-full-l1-65": {
+  "A conference": "Không nhắc hội nghị.",
+  "A wedding": "Không nhắc đám cưới.",
+  "A sports competition": "Không nhắc thi đấu thể thao."
+ },
+ "toeic-full-l1-66": {
+  "$25": "25$ là danh thiếp, không phải lựa chọn rẻ nhất.",
+  "$45": "45$ là poster, anh ấy đã bỏ vì ngân sách hẹp.",
+  "$60": "60$ là brochure, đắt nhất."
+ },
+ "toeic-full-l1-67": {
+  "Pay in advance": "Không nhắc trả trước.",
+  "Choose a paper color": "Không nhắc chọn màu giấy.",
+  "Visit the shop again": "Không yêu cầu đến lại, chỉ cần gửi file."
+ },
+ "toeic-full-l1-68": {
+  "To deliver a package": "Cô ấy không giao bưu kiện.",
+  "To inspect an elevator": "Thang máy đang được kiểm tra, cô ấy không phải người kiểm tra.",
+  "To meet a lawyer": "Cô ấy gặp Phòng Nhân sự, không gặp luật sư."
+ },
+ "toeic-full-l1-69": {
+  "Floor 1": "Tầng 1 là lễ tân và quán cà phê, cô ấy đang ở đó.",
+  "Floor 2": "Tầng 2 là Kế toán.",
+  "Floor 4": "Tầng 4 là bộ phận pháp lý."
+ },
+ "toeic-full-l1-70": {
+  "Using the elevator later": "Thang máy đang hỏng nên anh ấy chỉ cầu thang bộ.",
+  "Waiting in the café": "Không nhắc ngồi đợi ở quán.",
+  "Calling Human Resources": "Không bảo cô gọi Nhân sự."
+ },
+ "toeic-full-l1-71": {
+  "At an insurance company": "Công ty bảo hiểm chỉ liên quan thẻ, người gọi ở nha khoa.",
+  "At a conference center": "Trung tâm hội nghị là nơi bác sĩ sẽ đến.",
+  "At a pharmacy": "Không nhắc hiệu thuốc."
+ },
+ "toeic-full-l1-72": {
+  "The office is being renovated.": "Không nói phòng khám sửa chữa.",
+  "The listener asked to change it.": "Phòng khám đề xuất đổi, người nghe không yêu cầu.",
+  "A machine is broken.": "Không nhắc máy hỏng."
+ },
+ "toeic-full-l1-73": {
+  "A payment": "Không nhắc thanh toán.",
+  "A medical record": "Không yêu cầu hồ sơ bệnh án.",
+  "A referral letter": "Không nhắc giấy giới thiệu."
+ },
+ "toeic-full-l1-74": {
+  "30 minutes": "Bài nói ‘ninety minutes’, không phải 30.",
+  "60 minutes": "Không phải 60 phút.",
+  "Two hours": "Không phải 2 giờ."
+ },
+ "toeic-full-l1-75": {
+  "From the lighthouse": "Đi ngang hải đăng cũ, không ngắm từ trên đó.",
+  "On the lower deck": "Tầng dưới là nơi có quầy bar, không phải chỗ ngắm đẹp nhất.",
+  "At the harbor entrance": "Cửa cảng không được nhắc."
+ },
+ "toeic-full-l1-76": {
+  "Buying snacks early": "Chỉ nói có bán đồ ăn, không khuyên mua sớm.",
+  "Taking photos of the lighthouse": "Không khuyên chụp ảnh hải đăng.",
+  "Staying on the lower deck": "Tầng trên có gió, nhưng không khuyên ở tầng dưới."
+ },
+ "toeic-full-l1-77": {
+  "A kitchen renovation": "Buổi hướng dẫn ở bếp, không phải sửa bếp.",
+  "A new cleaning company": "Công ty vệ sinh chỉ thu gom, không phải công ty mới.",
+  "A change in office hours": "Không nhắc đổi giờ làm."
+ },
+ "toeic-full-l1-78": {
+  "A delivery": "Không nói giao hàng.",
+  "An inspection": "Không nhắc kiểm tra.",
+  "A staff party": "Không nhắc tiệc."
+ },
+ "toeic-full-l1-79": {
+  "New cups have been ordered.": "Không nói đặt cốc mới.",
+  "The kitchen has run out of them.": "Không nói bếp hết cốc.",
+  "They are sold in the café.": "Không nói quán cà phê bán cốc."
+ },
+ "toeic-full-l1-80": {
+  "Clothing": "Không nói quần áo.",
+  "Bags": "Không nói túi.",
+  "Rail equipment": "Nhà ga hàng hoá chỉ là lý do chọn địa điểm."
+ },
+ "toeic-full-l1-81": {
+  "Land is cheap there.": "Không nói đất rẻ.",
+  "The company was founded there.": "Không nói công ty thành lập ở đó.",
+  "Many skilled workers live there.": "Không nói lao động tay nghề cao."
+ },
+ "toeic-full-l1-82": {
+  "The factory will open.": "Nhà máy mở vào mùa xuân tới.",
+  "A new chief executive will start.": "Không nhắc giám đốc mới.",
+  "A terminal will be built.": "Nhà ga đã ở gần, không phải xây vào tháng 1."
+ },
+ "toeic-full-l1-83": {
+  "Bank customers": "Họ là nhân viên, không phải khách ngân hàng.",
+  "Team leaders": "Họ được bảo hỏi trưởng nhóm, không phải là trưởng nhóm.",
+  "Computer technicians": "Họ chỉ cài tài khoản, không phải kỹ thuật viên."
+ },
+ "toeic-full-l1-84": {
+  "Take a test": "Không nói làm bài kiểm tra.",
+  "Set up computer accounts": "Cài tài khoản là việc buổi sáng.",
+  "Meet the bank manager": "Không nhắc gặp giám đốc."
+ },
+ "toeic-full-l1-85": {
+  "To apologize for a short lunch break": "Không xin lỗi vì nghỉ trưa ngắn.",
+  "To ask for volunteers": "Không kêu gọi tình nguyện.",
+  "To announce a schedule change": "Lịch không thay đổi."
+ },
+ "toeic-full-l1-86": {
+  "On the first floor": "Bài nói tầng hai, không phải tầng một.",
+  "On the third floor": "Không phải tầng ba.",
+  "Next to the checkouts": "Quầy thanh toán là nơi đăng ký thẻ."
+ },
+ "toeic-full-l1-87": {
+  "By spending over $100": "Không có điều kiện chi trên 100$.",
+  "By shopping before noon": "Không nhắc giờ trước trưa.",
+  "By buying two coats": "Không nhắc mua hai áo."
+ },
+ "toeic-full-l1-88": {
+  "For a public holiday": "Không nhắc ngày lễ.",
+  "For renovations": "Không nhắc sửa chữa.",
+  "For staff training": "Không nhắc đào tạo."
+ },
+ "toeic-full-l1-89": {
+  "Writing reports": "Viết báo cáo chỉ là nguồn ví dụ.",
+  "Conducting surveys": "Khảo sát chỉ là nguồn ý kiến, không phải chủ đề.",
+  "Leading meetings": "Không nói chủ trì họp."
+ },
+ "toeic-full-l1-90": {
+  "Workshops are too long.": "Không nói buổi học quá dài.",
+  "They need new software.": "Không nói cần phần mềm mới.",
+  "They prefer working alone.": "Họ sẽ làm theo cặp, không nói thích làm một mình."
+ },
+ "toeic-full-l1-91": {
+  "Fill out a survey": "Khảo sát đã làm trước đó.",
+  "Read a report": "Các ví dụ được xem lúc đầu, không phải việc cuối.",
+  "Choose a data set": "Dữ liệu đã đặt sẵn trên bàn, không chọn ở cuối."
+ },
+ "toeic-full-l1-92": {
+  "A truck has broken down.": "Không nhắc xe hỏng.",
+  "An invoice is wrong.": "Không nhắc hoá đơn sai.",
+  "A restaurant is closed.": "Nhà hàng không đóng cửa."
+ },
+ "toeic-full-l1-93": {
+  "To confirm an invitation": "Không xác nhận lời mời.",
+  "To suggest changing the date": "Anh ấy không đề nghị đổi ngày sự kiện.",
+  "To ask about the number of guests": "Không hỏi số khách."
+ },
+ "toeic-full-l1-94": {
+  "Pay an invoice": "Không yêu cầu trả hoá đơn.",
+  "Pick up an order": "Anh ấy giao hàng, không bảo đến lấy.",
+  "Contact a different supplier": "Không bảo liên hệ nhà cung cấp khác."
+ },
+ "toeic-full-l1-95": {
+  "A sports competition": "Không nhắc thi đấu.",
+  "A garden tour": "Không phải tham quan vườn.",
+  "A charity concert": "Không phải hoà nhạc từ thiện."
+ },
+ "toeic-full-l1-96": {
+  "Friday": "Thứ Sáu nắng nhưng không phải ‘ngày hôm sau’ của thứ Bảy.",
+  "Saturday": "Thứ Bảy mưa to nên bị dời.",
+  "Monday": "Thứ Hai không phải ngày kế tiếp thứ Bảy."
+ },
+ "toeic-full-l1-97": {
+  "Gloves": "Găng tay được phát sẵn.",
+  "Garbage bags": "Túi được phát sẵn.",
+  "Snacks": "Không nhắc đồ ăn vặt."
+ },
+ "toeic-full-l1-98": {
+  "She is in another meeting.": "Cô ấy không dự họp khác.",
+  "Her train was canceled.": "Không nói tàu bị huỷ.",
+  "She is unwell.": "Không nói cô ấy ốm."
+ },
+ "toeic-full-l1-99": {
+  "Quarterly sales": "Doanh số được trình bày trước, đúng lịch.",
+  "Holiday schedule": "Lịch nghỉ được đẩy lên trước.",
+  "Questions": "Phần hỏi đáp không bị đổi."
+ },
+ "toeic-full-l1-100": {
+  "It hired new staff.": "Không nói tuyển nhân viên mới.",
+  "It will move offices.": "Không nói chuyển văn phòng.",
+  "It designed a new website.": "Website là phần của Claire."
+ },
+ "toeic-full-r1-101": {
+  "they": "‘they’ là đại từ chủ ngữ, không đứng trước danh từ.",
+  "them": "‘them’ là đại từ tân ngữ, không tả được ‘expense reports’.",
+  "theirs": "‘theirs’ đứng một mình, không đứng trước danh từ."
+ },
+ "toeic-full-r1-102": {
+  "efficient": "‘efficient’ là tính từ, không bổ nghĩa động từ ‘track’.",
+  "efficiency": "‘efficiency’ là danh từ.",
+  "efficiencies": "‘efficiencies’ là danh từ số nhiều."
+ },
+ "toeic-full-r1-103": {
+  "during": "‘during’ đi với danh từ chỉ khoảng thời gian, không đi với hành động ‘entering’.",
+  "until": "‘until’ nghĩa là cho đến khi, sai trình tự.",
+  "since": "‘since’ chỉ mốc bắt đầu, không hợp."
+ },
+ "toeic-full-r1-104": {
+  "presented": "Thiếu ‘will be’; ‘presented’ một mình là quá khứ.",
+  "were presenting": "‘were presenting’ là quá khứ và chủ động.",
+  "have presented": "‘have presented’ là chủ động, số liệu không tự trình bày."
+ },
+ "toeic-full-r1-105": {
+  "large": "‘than’ cần so sánh hơn, ‘large’ là dạng gốc.",
+  "largest": "‘largest’ là so sánh nhất.",
+  "largely": "‘largely’ là trạng từ nghĩa ‘phần lớn’."
+ },
+ "toeic-full-r1-106": {
+  "for": "‘for’ đi với khoảng thời gian, 2019 là mốc.",
+  "from": "‘from’ cần ‘to’ hoặc không đi với hiện tại hoàn thành ở đây.",
+  "at": "‘at’ không đi với năm."
+ },
+ "toeic-full-r1-107": {
+  "even though": "‘even though’ là ‘mặc dù’, nghĩa sai.",
+  "unless": "‘unless’ là ‘trừ khi’, ngược điều kiện.",
+  "whereas": "‘whereas’ dùng để đối chiếu."
+ },
+ "toeic-full-r1-108": {
+  "capable": "‘capable’ là ‘có khả năng’ (of), không đi với ‘to guests’.",
+  "possible": "‘possible’ không tả sự sử dụng của khách.",
+  "eligible": "‘eligible’ tả người đủ điều kiện, không tả cơ sở vật chất."
+ },
+ "toeic-full-r1-109": {
+  "difficult": "‘difficult’ là tính từ, sau ‘any’ cần danh từ.",
+  "difficultly": "‘difficultly’ là dạng hiếm và là trạng từ.",
+  "more difficult": "‘more difficult’ là tính từ so sánh."
+ },
+ "toeic-full-r1-110": {
+  "reviews": "‘reviews’ là hiện tại, vế sau là quá khứ.",
+  "has reviewed": "‘has reviewed’ liên hệ hiện tại, không hợp ‘arrived’.",
+  "will review": "‘will review’ là tương lai."
+ },
+ "toeic-full-r1-111": {
+  "or": "‘or’ đi với ‘either’, không đi với ‘neither’.",
+  "and": "‘and’ đi với ‘both’.",
+  "but": "‘but’ không tạo cặp với ‘neither’."
+ },
+ "toeic-full-r1-112": {
+  "it's": "‘it's’ nghĩa là ‘it is’.",
+  "itself": "‘itself’ là đại từ phản thân.",
+  "it": "‘it’ không chỉ sở hữu."
+ },
+ "toeic-full-r1-113": {
+  "experienced": "‘experienced’ là tính từ, sau ‘years of’ cần danh từ.",
+  "experiencing": "‘experiencing’ là dạng V-ing, không phải danh từ chỉ kinh nghiệm.",
+  "experiences": "‘experience’ nghĩa kinh nghiệm không đếm được, không thêm -s."
+ },
+ "toeic-full-r1-114": {
+  "because": "‘because’ cần một mệnh đề theo sau.",
+  "although": "‘although’ là ‘mặc dù’ và cần mệnh đề.",
+  "so that": "‘so that’ chỉ mục đích."
+ },
+ "toeic-full-r1-115": {
+  "to": "‘responsible to’ là chịu trách nhiệm trước ai, không đi với việc làm.",
+  "on": "‘responsible on’ không đúng.",
+  "with": "‘responsible with’ không diễn tả nhiệm vụ."
+ },
+ "toeic-full-r1-116": {
+  "will be": "Sau ‘if’ (loại 1) không dùng ‘will’.",
+  "was": "‘was’ là quá khứ, còn đây là điều kiện ở tương lai.",
+  "were": "‘were’ dùng cho điều kiện giả định, không đi với ‘will’ ở đây."
+ },
+ "toeic-full-r1-117": {
+  "more detailed": "‘more detailed’ là so sánh hơn, ‘of all’ cần so sánh nhất.",
+  "detail": "‘detail’ là danh từ/động từ.",
+  "detailing": "‘detailing’ là V-ing, không hợp."
+ },
+ "toeic-full-r1-118": {
+  "wish": "‘wish’ tạo hai động từ chính trong câu.",
+  "wishes": "‘wishes’ sai số và tạo hai động từ chính.",
+  "wished": "‘wished’ là quá khứ/bị động, không chỉ người đang muốn."
+ },
+ "toeic-full-r1-119": {
+  "significance": "‘significance’ là danh từ.",
+  "significant": "‘significant’ là tính từ, không bổ nghĩa động từ.",
+  "signify": "‘signify’ là động từ, nghĩa khác."
+ },
+ "toeic-full-r1-120": {
+  "include": "‘include’ là động từ chia, câu đã có động từ.",
+  "included": "‘included’ phải đứng sau danh từ (holidays included).",
+  "includes": "‘includes’ tạo thêm động từ chính."
+ },
+ "toeic-full-r1-121": {
+  "do": "‘do a decision’ không phải cụm đúng.",
+  "give": "‘give a decision’ không dùng với nghĩa ra quyết định ở đây.",
+  "set": "‘set a decision’ không phải cụm đúng."
+ },
+ "toeic-full-r1-122": {
+  "while": "‘while’ diễn tả đồng thời, không hợp ‘had left’.",
+  "as soon as": "‘as soon as’ nghĩa là vừa khi, không hợp ‘đã đi rồi’.",
+  "until": "‘until’ nghĩa là cho đến khi."
+ },
+ "toeic-full-r1-123": {
+  "create": "‘create’ là động từ.",
+  "creatively": "‘creatively’ là trạng từ, không tả danh từ ‘approach’.",
+  "creation": "‘creation’ là danh từ."
+ },
+ "toeic-full-r1-124": {
+  "either": "‘either’ đi với ‘or’ và phải đứng trước cả hai lựa chọn.",
+  "nor": "‘nor’ đi với ‘neither’.",
+  "both": "‘both’ đi với ‘and’."
+ },
+ "toeic-full-r1-125": {
+  "good": "‘good’ là dạng gốc, có ‘than’ cần so sánh hơn.",
+  "best": "‘best’ là so sánh nhất.",
+  "well": "‘well’ là trạng từ, không tả kết quả ở đây."
+ },
+ "toeic-full-r1-126": {
+  "Although": "‘Although’ cần mệnh đề, sau đó chỉ có cụm danh từ.",
+  "Because": "‘Because’ cần mệnh đề và sai nghĩa.",
+  "Even if": "‘Even if’ cần mệnh đề."
+ },
+ "toeic-full-r1-127": {
+  "care": "‘care’ là danh từ/động từ.",
+  "careful": "‘careful’ là tính từ, không bổ nghĩa ‘read’.",
+  "caring": "‘caring’ là quan tâm, không bổ nghĩa đúng."
+ },
+ "toeic-full-r1-128": {
+  "who": "‘who’ chỉ người, ghế là vật.",
+  "what": "‘what’ không làm đại từ quan hệ sau danh từ.",
+  "where": "‘where’ chỉ nơi chốn."
+ },
+ "toeic-full-r1-129": {
+  "let": "‘let’ không dùng dạng ‘are let to’.",
+  "possible": "‘possible’ không đi với chủ ngữ người theo ‘to’.",
+  "permission": "‘permission’ là danh từ, sai ngữ pháp."
+ },
+ "toeic-full-r1-130": {
+  "overlook": "‘overlook’ là bỏ sót/nhìn ra, không phải quản lý.",
+  "overcome": "‘overcome’ là vượt qua.",
+  "overdo": "‘overdo’ là làm quá mức."
+ },
+ "toeic-full-r1-131": {
+  "renovate": "Sau ‘while it is’ cần dạng bị động, ‘renovate’ sai.",
+  "renovating": "‘renovating’ khiến bếp là chủ thể sửa.",
+  "to renovate": "‘to renovate’ không diễn tả việc đang được sửa."
+ },
+ "toeic-full-r1-132": {
+  "The new coffee machines were very expensive.": "Giá máy pha cà phê không liên quan lúc bếp đóng.",
+  "Please submit your expense reports by Friday.": "Hạn nộp chi phí không liên quan bếp.",
+  "The third floor will reopen next year.": "Tầng ba không ‘mở lại năm sau’, chỉ đóng 4–15/3."
+ },
+ "toeic-full-r1-133": {
+  "However": "‘However’ chỉ trái ngược, ở đây thêm một lợi ích.",
+  "Instead": "‘Instead’ là thay vào đó.",
+  "Otherwise": "‘Otherwise’ là nếu không thì."
+ },
+ "toeic-full-r1-134": {
+  "contacting": "Sau ‘please’ dùng động từ nguyên mẫu, không V-ing.",
+  "contacted": "‘contacted’ là quá khứ.",
+  "to contact": "‘to contact’ thừa ‘to’ sau ‘please’."
+ },
+ "toeic-full-r1-135": {
+  "serve": "‘has been serve’ sai, cần V-ing.",
+  "served": "‘has been served’ là bị động, công ty mới là bên phục vụ.",
+  "service": "‘service’ là danh từ."
+ },
+ "toeic-full-r1-136": {
+  "interrupt": "‘interrupt’ là động từ, sau ‘without’ cần danh từ hoặc V-ing.",
+  "interrupted": "‘interrupted’ là quá khứ phân từ.",
+  "interruptive": "‘interruptive’ là tính từ."
+ },
+ "toeic-full-r1-137": {
+  "Our office is closed on weekends.": "Văn phòng đóng cuối tuần không liên quan sản phẩm.",
+  "Many staff work late in the evenings.": "Nhân viên làm khuya không nói gì về sản phẩm.",
+  "The estimate was higher than expected.": "Chưa có ước tính nào để nói là cao."
+ },
+ "toeic-full-r1-138": {
+  "limits": "‘limits’ là động từ/danh từ, sau ‘is’ cần phân từ.",
+  "limiting": "‘limiting’ nghĩa là hạn chế (chủ động), sai.",
+  "limitation": "‘limitation’ là danh từ."
+ },
+ "toeic-full-r1-139": {
+  "Consequently": "‘Consequently’ chỉ hệ quả.",
+  "Similarly": "‘Similarly’ chỉ sự tương tự.",
+  "Eventually": "‘Eventually’ là cuối cùng, không nói cách làm trước đây."
+ },
+ "toeic-full-r1-140": {
+  "despite": "‘despite’ cần cụm danh từ, nghĩa cũng ngược.",
+  "so that": "‘so that’ chỉ mục đích, không chỉ lý do tiết kiệm.",
+  "unless": "‘unless’ là trừ khi, sai nghĩa."
+ },
+ "toeic-full-r1-141": {
+  "The airline lost my luggage last year.": "Mất hành lý không liên quan buổi tập huấn.",
+  "Hotels are more expensive in summer.": "Giá khách sạn mùa hè không liên quan.",
+  "The finance office moved last month.": "Việc chuyển phòng tài chính không nằm trong mạch."
+ },
+ "toeic-full-r1-142": {
+  "at": "‘direct to’ mới đúng, không dùng ‘at’.",
+  "of": "‘of’ không đi với ‘direct questions’.",
+  "from": "‘from’ ngược hướng."
+ },
+ "toeic-full-r1-143": {
+  "include": "‘include’ là số nhiều, ‘The studio’ số ít.",
+  "including": "‘including’ thiếu động từ chính.",
+  "to include": "‘to include’ thiếu động từ chính."
+ },
+ "toeic-full-r1-144": {
+  "The library was built in 1965.": "Năm xây thư viện không liên quan phòng studio.",
+  "3D printers are becoming cheaper.": "Giá máy in 3D giảm không nối mạch đặt phòng.",
+  "The grant was rejected last year.": "Bài nói studio được tài trợ, không bị từ chối."
+ },
+ "toeic-full-r1-145": {
+  "accessible": "‘accessible’ là tính từ, sau ‘have’ cần danh từ.",
+  "accessed": "‘accessed’ là quá khứ.",
+  "accessibly": "‘accessibly’ là trạng từ."
+ },
+ "toeic-full-r1-146": {
+  "all": "‘all’ đi với danh từ số nhiều.",
+  "whole": "‘whole’ cần mạo từ (the whole).",
+  "many": "‘many’ đi với danh từ số nhiều."
+ },
+ "toeic-full-r1-147": {
+  "To ask for directions": "Cô không hỏi đường.",
+  "To change a meeting room": "Cô không xin đổi phòng họp.",
+  "To request a budget": "Phần ngân sách chỉ được Omar nhắc sau, không phải lý do nhắn."
+ },
+ "toeic-full-r1-148": {
+  "He has found the slides.": "Câu này đáp lời nhờ bắt đầu họp, không nói về slide.",
+  "He will buy a train ticket.": "Không nhắc mua vé tàu.",
+  "He is sure the train will arrive.": "Không nói về giờ tàu đến."
+ },
+ "toeic-full-r1-149": {
+  "To clean the water tanks": "Không nói vệ sinh bể nước.",
+  "To test a new meter": "Không nói thử đồng hồ mới.",
+  "To repair a lobby": "Sảnh chỉ là nơi dán thông báo."
+ },
+ "toeic-full-r1-150": {
+  "It is being renovated.": "Toà C không được nói đang sửa.",
+  "Its residents must move out.": "Không ai phải dọn đi.",
+  "It has a new lobby.": "Không nói toà C có sảnh mới."
+ },
+ "toeic-full-r1-151": {
+  "Baking bread": "Đây là việc kế toán, không nướng bánh.",
+  "Training shop staff": "Không có nhiệm vụ đào tạo.",
+  "Opening a new shop": "Không nói mở cửa hàng mới."
+ },
+ "toeic-full-r1-152": {
+  "It requires a university degree.": "Không yêu cầu bằng đại học.",
+  "It is full-time.": "Tin ghi bán thời gian, không toàn thời gian.",
+  "It starts on 30 June.": "30/6 là hạn nộp đơn, không phải ngày bắt đầu."
+ },
+ "toeic-full-r1-153": {
+  "To confirm a payment": "Không xác nhận thanh toán.",
+  "To advertise new chairs": "Không quảng cáo ghế mới.",
+  "To request a product review": "Không xin đánh giá."
+ },
+ "toeic-full-r1-154": {
+  "Pay a delivery fee": "Không thu phí giao (giao màu đen không tốn thêm).",
+  "Return some chairs": "Không yêu cầu trả ghế.",
+  "Visit the store": "Không yêu cầu đến cửa hàng."
+ },
+ "toeic-full-r1-155": {
+  "The caterer canceled.": "Người cung cấp đồ ăn không huỷ.",
+  "Invitations were not sent.": "Thiệp mời đã gửi rồi.",
+  "A client postponed the launch.": "Không có khách hàng nào hoãn."
+ },
+ "toeic-full-r1-156": {
+  "She thinks the garden room is big enough.": "Cô ấy chọn ngày 19 vì phòng vườn không đủ.",
+  "She is unavailable on the 12th.": "Không nói cô bận ngày 12.",
+  "She wants to invite more guests.": "Không nói mời thêm khách."
+ },
+ "toeic-full-r1-157": {
+  "Call the venue": "Anh ấy soạn tin, không gọi địa điểm.",
+  "Contact the caterer": "Hana lo việc nhà cung cấp.",
+  "Send more invitations": "Không gửi thêm thiệp, chỉ báo đổi ngày."
+ },
+ "toeic-full-r1-158": {
+  "A new apartment building": "Căn hộ chỉ là chuyện cô chuyển nhà.",
+  "A lighting store opening": "Không nói khai trương cửa hàng.",
+  "Rising energy prices": "Năng lượng thấp là lời khen đèn, không phải chủ đề."
+ },
+ "toeic-full-r1-159": {
+  "She was one of the judges.": "Giám khảo là người khen đèn, không phải cô.",
+  "She works for a large company.": "Công ty của cô nhỏ.",
+  "She plans to sell the company.": "Không nhắc bán công ty."
+ },
+ "toeic-full-r1-160": {
+  "[2]": "Vị trí [2] nói về thiết kế đèn, câu này nói về giải thưởng.",
+  "[3]": "Vị trí [3] tiếp sau lời khen của giám khảo, kém mạch hơn.",
+  "[4]": "Vị trí [4] nói về đơn hàng sau công bố."
+ },
+ "toeic-full-r1-161": {
+  "To thank a new member": "Không phải thư cảm ơn thành viên mới.",
+  "To book a hotel room": "Khách sạn do ban tổ chức lo, không phải mục đích thư.",
+  "To announce a change of venue": "Không thông báo đổi địa điểm."
+ },
+ "toeic-full-r1-162": {
+  "She owns the Riverside Hotel.": "Cô không sở hữu khách sạn.",
+  "She is the association's president.": "Không nói cô là chủ tịch.",
+  "She organizes events.": "George mới là người điều phối sự kiện."
+ },
+ "toeic-full-r1-163": {
+  "Travel costs": "Thư có nêu chi phí đi lại.",
+  "A hotel room": "Thư có nêu phòng khách sạn.",
+  "Time for questions": "Thư nêu 15 phút hỏi đáp."
+ },
+ "toeic-full-r1-164": {
+  "Repairing bicycles": "Sửa xe không phải chủ đề, chỉ nói báo xe hỏng.",
+  "Guided tours of Port Ellis": "Không nói tour có hướng dẫn.",
+  "A new bicycle shop": "Không nói mở cửa hàng xe."
+ },
+ "toeic-full-r1-165": {
+  "$1": "1$ là phụ phí mỗi 15 phút.",
+  "$2": "2$ là một chuyến đơn.",
+  "$25": "25$ là gói tháng."
+ },
+ "toeic-full-r1-166": {
+  "Pay at the station": "Không trả tiền tại trạm.",
+  "Lock it to a tree": "Không khoá vào cây, trả ở trạm.",
+  "Report it in the app": "Chỉ báo trong app khi xe hỏng."
+ },
+ "toeic-full-r1-167": {
+  "[1]": "[1] nói về số trạm, chưa đến chuyện giá.",
+  "[3]": "[3] nói về phụ phí đi quá giờ.",
+  "[4]": "[4] nói về trả xe."
+ },
+ "toeic-full-r1-168": {
+  "Market Square is being rebuilt.": "Không nói quảng trường bị xây lại.",
+  "Customers complained about parking.": "Không nói phàn nàn chỗ đậu xe.",
+  "The city sold Market Square.": "Không nói thành phố bán quảng trường."
+ },
+ "toeic-full-r1-169": {
+  "It is still used by trains.": "Nhà ga bỏ trống từ 2015.",
+  "It is on Market Square.": "Nhà ga ở đường Mill, không ở quảng trường.",
+  "It opened in 2015.": "2015 là năm bỏ trống, không phải năm mở."
+ },
+ "toeic-full-r1-170": {
+  "It will open earlier.": "Giờ mở cửa giữ nguyên.",
+  "It will close at 4 P.M.": "Giờ đóng vẫn là 2 giờ chiều.",
+  "It will close in March.": "Chợ sẽ mở cả mùa đông, không đóng tháng 3."
+ },
+ "toeic-full-r1-171": {
+  "Every 10 minutes": "Bài nói mỗi 20 phút.",
+  "Every hour": "Không phải mỗi giờ.",
+  "Only on Sundays": "Chủ nhật đầu tháng là lịch chợ, không phải lịch xe."
+ },
+ "toeic-full-r1-172": {
+  "To ask runners to register": "Người chạy đã đăng ký rồi.",
+  "To announce a new route": "Không thông báo đổi đường chạy.",
+  "To cancel an event": "Sự kiện vẫn diễn ra."
+ },
+ "toeic-full-r1-173": {
+  "It will start at noon.": "Sự kiện bắt đầu buổi sáng, tình nguyện viên đến 7 giờ.",
+  "It has moved to a new park.": "Không nói đổi công viên.",
+  "It is being held for the first time.": "Đây là kỷ lục số người, không phải lần đầu."
+ },
+ "toeic-full-r1-174": {
+  "Buy a T-shirt": "Áo được phát, không mua.",
+  "Arrange parking": "Không yêu cầu lo chỗ đậu xe.",
+  "Prepare lunch": "Bữa trưa được cung cấp, không tự chuẩn bị."
+ },
+ "toeic-full-r1-175": {
+  "Bus tickets are free.": "Không nói vé miễn phí.",
+  "The park is far from the city.": "Không nói công viên xa.",
+  "The road to the park is new.": "Không nói đường mới."
+ },
+ "toeic-full-r1-176": {
+  "Meeting clients": "Tin có nêu gặp khách.",
+  "Preparing budgets": "Tin có nêu lập ngân sách.",
+  "Working with kitchen staff": "Tin có nêu phối hợp với bếp."
+ },
+ "toeic-full-r1-177": {
+  "She has worked at Crestview Hotel.": "Cô làm ở Harbor View, không phải Crestview.",
+  "She is a trained chef.": "Cô làm lễ tân, không phải đầu bếp.",
+  "She lives in Dunmore.": "Không nói cô sống ở Dunmore."
+ },
+ "toeic-full-r1-178": {
+  "Budget training": "Khoá ngân sách là việc cô đang học, không phải ưu thế được nêu.",
+  "Her weekend availability": "Làm cuối tuần là yêu cầu, không phải điểm cộng.",
+  "Her design skills": "Không nhắc kỹ năng thiết kế."
+ },
+ "toeic-full-r1-179": {
+  "She is moving to Madrid.": "Cô lớn lên ở Madrid, không chuyển về.",
+  "She is on vacation.": "Không nói cô đi nghỉ.",
+  "Her contract has not ended.": "Không nói hợp đồng chưa hết."
+ },
+ "toeic-full-r1-180": {
+  "connected": "‘connected’ là nối, không dùng cho tài liệu gửi kèm ở đây.",
+  "fixed": "‘fixed’ là gắn chặt/sửa.",
+  "devoted": "‘devoted’ là tận tâm."
+ },
+ "toeic-full-r1-181": {
+  "It delivers for free.": "Hoá đơn có phí giao 20$.",
+  "It serves only breakfast.": "Hoá đơn là bữa trưa, không chỉ bữa sáng.",
+  "It requires payment in advance.": "Trả trong 30 ngày, không trả trước."
+ },
+ "toeic-full-r1-182": {
+  "To order more food": "Không đặt thêm món.",
+  "To complain about the food": "Anh khen đồ ăn.",
+  "To change the event date": "Sự kiện đã diễn ra."
+ },
+ "toeic-full-r1-183": {
+  "$260": "260$ trừ quá nhiều: chỉ bớt 30$ đồ uống.",
+  "$300": "300$ chỉ bớt 20$.",
+  "$320": "320$ là tổng sai ban đầu."
+ },
+ "toeic-full-r1-184": {
+  "He attended a conference on 6 March.": "6/3 là bữa trưa nhân viên, không phải hội nghị.",
+  "He will stop ordering from Fresh Fields.": "Không nói anh sẽ ngừng đặt.",
+  "He works for Fresh Fields Catering.": "Anh làm ở Allbright Consulting."
+ },
+ "toeic-full-r1-185": {
+  "creative": "‘creative’ là sáng tạo.",
+  "unusual": "‘unusual’ là khác thường.",
+  "genuine": "‘genuine’ là chân thật."
+ },
+ "toeic-full-r1-186": {
+  "Dana Pruitt": "Dana nói ngày đầu.",
+  "Elena Varga": "Elena là người đăng ký.",
+  "A panel of shop owners": "Panel diễn ra chiều ngày đầu."
+ },
+ "toeic-full-r1-187": {
+  "$140": "140$ là giá một ngày chưa giảm 20%.",
+  "$192": "192$ là 240$ giảm 20% (trọn hội nghị).",
+  "$240": "240$ là giá trọn hội nghị chưa giảm."
+ },
+ "toeic-full-r1-188": {
+  "To confirm a payment": "Không phải để xác nhận tiền.",
+  "To cancel the summit": "Hội nghị không bị huỷ.",
+  "To invite a presenter": "Không mời diễn giả."
+ },
+ "toeic-full-r1-189": {
+  "10 May": "10/5 là ngày gửi e-mail.",
+  "15 May": "15/5 là hạn trả lời.",
+  "23 May": "23/5 là ngày cũ, diễn giả bận."
+ },
+ "toeic-full-r1-190": {
+  "Pay a late fee": "Không có phí trễ.",
+  "Contact the presenter": "Không bảo liên hệ diễn giả.",
+  "Join the Retail Guild": "Cô đã là thành viên."
+ },
+ "toeic-full-r1-191": {
+  "It comes with three cartridges.": "Gói 3 lõi bán riêng 18$.",
+  "It is made of glass.": "Không nói làm bằng thuỷ tinh.",
+  "It is sold only in stores.": "Có giao hàng, không chỉ bán tại cửa hàng."
+ },
+ "toeic-full-r1-192": {
+  "Express delivery was chosen.": "Không nói giao nhanh.",
+  "The free-shipping offer had ended.": "Không nhắc ưu đãi hết hạn.",
+  "The jug was sent abroad.": "Không nói gửi ra nước ngoài."
+ },
+ "toeic-full-r1-193": {
+  "The jug leaked.": "Không nói bình rò.",
+  "The lid broke in the dishwasher.": "Không nói nắp vỡ.",
+  "The water tasted worse.": "Người viết khen nước ngon hơn."
+ },
+ "toeic-full-r1-194": {
+  "A new jug": "Không gửi bình mới.",
+  "A refund": "Không hoàn tiền.",
+  "A discount code": "Không gửi mã giảm giá."
+ },
+ "toeic-full-r1-195": {
+  "It is far from a store.": "Không nói xa cửa hàng.",
+  "It gets a lot of rain.": "Không nói mưa nhiều.",
+  "It has no delivery service.": "Vẫn giao hàng được."
+ },
+ "toeic-full-r1-196": {
+  "To announce new staff": "Không thông báo nhân sự mới.",
+  "To request IT equipment": "Không yêu cầu thiết bị IT.",
+  "To describe a new insurance product": "Không mô tả bảo hiểm."
+ },
+ "toeic-full-r1-197": {
+  "Pack their computers": "IT mới chuyển máy tính, chỉ đóng đồ cá nhân.",
+  "Arrive early": "Họ không đến văn phòng.",
+  "Collect labels": "Thùng được giao trước một tuần, không phải tự đến lấy."
+ },
+ "toeic-full-r1-198": {
+  "25 July": "25/7 là ngày của Claims.",
+  "27 July": "27/7 là Finance.",
+  "29 July": "29/7 là ngày cô muốn chuyển sang."
+ },
+ "toeic-full-r1-199": {
+  "15 July": "15/7 là ngày cô gửi e-mail.",
+  "25 July": "25/7 là ngày chuyển của Claims.",
+  "1 August": "1/8 là ngày chuyển văn phòng."
+ },
+ "toeic-full-r1-200": {
+  "Canceling the training": "Không đề xuất huỷ.",
+  "Holding the training online": "Cô nói khó đào tạo trực tuyến.",
+  "Hiring more IT staff": "Không đề xuất tuyển thêm IT."
+ }
+}

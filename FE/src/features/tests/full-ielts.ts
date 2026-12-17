@@ -1,6 +1,7 @@
 import type { WordLimit } from "@/features/listening/exam-listening-logic";
 import type { Segment } from "@/features/listening/use-script-speech";
 import type { Localized, PartId, TestQuestion } from "./test-logic";
+import { withTestNotes } from "./test-logic";
 
 /**
  * TEST-002: full-length IELTS-format practice tests. One Listening form (4 parts, 40 items) and one Reading form per variant
@@ -56,7 +57,8 @@ export function fullReadingQuestions(form: FullReadingForm): TestQuestion[] {
 
 /** Loads the forms on demand: Listening is shared, Reading depends on the variant. */
 export async function buildFullSection(variant: FullVariant, section: "listening" | "reading"): Promise<TestQuestion[]> {
-  if (section === "listening") return fullListeningQuestions((await import("./full-ielts-listening")).fullListeningForm);
+  const notes = (await import("@/features/option-notes/full-ielts.json")).default;
+  if (section === "listening") return withTestNotes(fullListeningQuestions((await import("./full-ielts-listening")).fullListeningForm), notes);
   const { fullReadingForms } = await import("./full-ielts-reading");
-  return fullReadingQuestions(fullReadingForms[variant]);
+  return withTestNotes(fullReadingQuestions(fullReadingForms[variant]), notes);
 }

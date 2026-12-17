@@ -7,7 +7,7 @@ export type ListeningLine = { speaker: string; text: string; translation: string
 export type ListeningDialogue = { lesson: number; title: string; situation: string; lines: ListeningLine[]; questions: ReadingQuestion[] };
 
 /** JPN-017 dialogues, one per Minna lesson, in lesson order. Speakers and lines use {漢字|よみ} furigana markup. */
-export const listeningDialogues: ListeningDialogue[] = [...listeningN5.dialogues, ...listeningN4.dialogues].sort((a, b) => a.lesson - b.lesson);
+export const listeningDialogues: ListeningDialogue[] = ([...listeningN5.dialogues, ...listeningN4.dialogues] as ListeningDialogue[]).sort((a, b) => a.lesson - b.lesson);
 export const listeningLessons = listeningDialogues.map(dialogue => dialogue.lesson);
 /** Only levels that have dialogues are offered. */
 export const listeningLevels: ReadingLevel[] = (['N5', 'N4'] as const).filter(level => listeningLessons.some(lesson => levelOf(lesson) === level));

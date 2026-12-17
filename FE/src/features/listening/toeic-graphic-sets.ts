@@ -1,3 +1,4 @@
+import { withOptionNotes } from "./with-option-notes";
 import type { Localized } from "./exam-listening-logic";
 import { hotelPlan, mallPlan, officePlan, venuePlan } from "./listening-plans";
 import type { Graphic } from "./phase2-listening";
@@ -34,7 +35,7 @@ const W = (text: string): Segment => ({ speaker: "woman", text });
 const M = (text: string): Segment => ({ speaker: "man", text });
 const N = (text: string): Segment => ({ speaker: "narrator", text });
 
-export const graphicToeicSets: readonly GraphicToeicSet[] = [
+const authoredGraphicToeicSets: readonly GraphicToeicSet[] = [
   set("toeic-g-conference", "B1", 3, "Conversation: a conference schedule",
     table("Conference schedule, Friday", ["Time", "Session", "Room"], [["9:00", "Opening speech", "Hall A"], ["10:00", "Social media marketing", "Room 2"], ["11:00", "Customer service basics", "Room 3"], ["13:30", "Budget planning", "Room 2"], ["15:00", "Closing discussion", "Hall A"]]),
     [W("Hi, Marcus. Have you seen Friday's conference schedule? I'd like to go to the session on customer service."),
@@ -180,3 +181,4 @@ export const graphicToeicSets: readonly GraphicToeicSet[] = [
       ["implied", "What does the speaker imply when he says, “I'll be at the front desk until six this evening”?", ["The listener can come in today", "The gym closes at six", "He will call back at six", "Registration is online only"], 0, "I'll be at the front desk until six this evening",
         L("By saying when he will be at the desk, he is inviting the listener to come in before six today.", "Khi nói giờ anh có mặt ở quầy, anh mời người nghe đến trước sáu giờ hôm nay.", "Al decir hasta cuándo estará en el mostrador, invita al oyente a pasar hoy antes de las seis.")]]),
 ];
+export const graphicToeicSets: readonly GraphicToeicSet[] = withOptionNotes(authoredGraphicToeicSets);

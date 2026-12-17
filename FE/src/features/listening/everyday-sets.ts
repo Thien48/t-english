@@ -1,3 +1,4 @@
+import { withOptionNotes } from "./with-option-notes";
 import type { Segment } from "./use-script-speech";
 import type { ToeicListeningSet } from "./toeic-listening";
 
@@ -18,7 +19,7 @@ function set(id: string, level: "A1" | "A2" | "B1" | "B2", title: string, lines:
   };
 }
 
-export const everydayListeningSets: readonly EverydaySet[] = [
+const authoredEverydayListeningSets: readonly EverydaySet[] = [
   set("everyday-ordering-lunch", "A1", "Ordering lunch", [
     ["woman", "Hello! Are you ready to order?"],
     ["man", "Yes, please. I'd like the chicken salad."],
@@ -229,3 +230,4 @@ export const everydayListeningSets: readonly EverydaySet[] = [
       why: { en: "A ‘trial’ of three months comes before any final decision.", vi: "‘Trial’ là giai đoạn thử ba tháng trước khi quyết định hẳn.", es: "Un ‘trial’ es una prueba, aquí de tres meses, antes de decidir." } },
   ]),
 ];
+export const everydayListeningSets: readonly EverydaySet[] = withOptionNotes(authoredEverydayListeningSets);

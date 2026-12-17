@@ -4,6 +4,7 @@ import { toeicReadingLessons } from "@/features/reading/toeic-lessons";
 import { readingToeicCopy } from "@/i18n/reading-toeic";
 import { showReadingSection } from "./listening-sections";
 import { goToStep } from "./lesson-steps";
+import { ieltsReadingLessons } from "@/features/reading/ielts-lessons";
 
 const x = readingToeicCopy.vi;
 test("TOEIC-style Part 7 set: switch, read, answer A–D and review without saving", async ({ page, context, progress }, testInfo) => {
@@ -39,7 +40,6 @@ test("reading library filters stay under the header while scrolling", async ({ p
   expect(box!.y).toBeGreaterThanOrEqual(header!.y + header!.height - 1);
 });
 test("IELTS-style set shows TFNG and lettered multiple choice", async ({ page, context }) => {
-  const { ieltsReadingLessons } = await import("@/features/reading/ielts-lessons");
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   await page.goto("/home/reading"); await page.getByRole("radio", { name: x.ielts, exact: true }).check();
   await expect(page.getByRole("heading", { name: x.ieltsTitle })).toBeVisible();
