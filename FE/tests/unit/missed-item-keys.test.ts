@@ -1,0 +1,37 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { expect, it } from "vitest";
+import { allMissedItemKeys, resolveMissedItem } from "@/features/review/item-catalog";
+import { MISSED_ITEM_KEY, MISSED_ITEM_KEY_MAX, missedItemKey, parseMissedItemKey } from "@/lib/review-item-key";
+
+// REVIEW-001: the server accepts a missed-item report only for these static question keys. The Next server reads a
+// generated copy; this test keeps it equal to the catalogs. Regenerate with UPDATE_ITEM_KEYS=1 npm test -- missed-item-keys.
+const copy = resolve(__dirname, "../../src/server/review/item-keys.json");
+
+it("question keys are unique, well formed and match the server allowlist", async () => {
+  const keys = await allMissedItemKeys();
+  const sorted = [...new Set(keys)].sort();
+  expect(sorted).toHaveLength(keys.length);
+  expect(sorted.length).toBeGreaterThan(0);
+  for (const key of sorted) { expect(key).toMatch(MISSED_ITEM_KEY); expect(key.length).toBeLessThanOrEqual(MISSED_ITEM_KEY_MAX); }
+  const contents = `${JSON.stringify(sorted, null, 2)}\n`;
+  if (process.env.UPDATE_ITEM_KEYS === "1") writeFileSync(copy, contents);
+  expect(readFileSync(copy, "utf8").replace(/\r\n/g, "\n")).toBe(contents);
+});
+
+it("every key resolves to a question that has a valid key answer and options", async () => {
+  for (const key of await allMissedItemKeys()) {
+    const item = await resolveMissedItem(key);
+    expect(item, key).not.toBeNull();
+    expect(item!.options.length, key).toBeGreaterThanOrEqual(2);
+    expect(item!.correctIndex, key).toBeGreaterThanOrEqual(0);
+    expect(item!.correctIndex, key).toBeLessThan(item!.options.length);
+  }
+});
+
+it("parses only well-formed keys and skips content that no longer exists", async () => {
+  expect(parseMissedItemKey(missedItemKey("reading", "a-b", "q1"))).toEqual({ kind: "reading", lessonId: "a-b", questionId: "q1" });
+  for (const bad of ["", "reading:a", "speaking:a:b", "reading:A:b", "reading:a:b:c", "reading:a b:c", 5, null, `reading:${"a".repeat(81)}:b`]) expect(parseMissedItemKey(bad), String(bad)).toBeNull();
+  expect(await resolveMissedItem("reading:no-such-lesson:no-such-question")).toBeNull();
+  expect(await resolveMissedItem("nonsense")).toBeNull();
+});

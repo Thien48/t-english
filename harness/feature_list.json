@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-18",
   "features": [
     {
       "id": "UI-006",
@@ -16393,6 +16393,122 @@
         }
       ],
       "notes": []
+    },
+    {
+      "id": "REVIEW-001",
+      "name": "Spaced review of missed multiple-choice questions",
+      "description": "Mode: STRICT. A wrong pick in Reading and Listening practice schedules that question (opaque catalog key plus SM-2 schedule) for review; a due-only session re-asks it with the per-option feedback. Plan and approval: docs/migrations/0023-review-001-missed-item-reviews.md.",
+      "priority": "P1",
+      "status": "blocked",
+      "dependencies": [
+        "VOCAB-008",
+        "PROGRESS-005"
+      ],
+      "blocked_reason": "Implementation and automated checks done (2026-12-18); waiting on V4 user review. Server-integration run stopped on an unrelated IPA-003 test, so the fresh-database stage is still unrun. Other renderers are deferred with reasons in tests/unit/missed-item-rollout.test.ts.",
+      "existing_implementation": [
+        {
+          "path": "FE/src/server/vocabulary/review-schedule.ts",
+          "observation": "SM-2 rule reused unchanged; FE/src/server/review/schedule-store.ts now serves word_notes and missed_item_reviews."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "REVIEW-001-AC1",
+          "description": "A signed-in learner's wrong pick in a Reading or Listening practice lesson is reported once per submit as an opaque catalog key; guests, right answers and exam sets report nothing."
+        },
+        {
+          "id": "REVIEW-001-AC2",
+          "description": "A due-only session re-asks missed questions with the per-option feedback; a wrong answer can only be scheduled again soon, a right one chooses Hard, Good or Easy; the server applies the SM-2 rule."
+        },
+        {
+          "id": "REVIEW-001-AC3",
+          "description": "Schedules are owner-scoped, deleted with the account, bounded, and stored only as key plus schedule under approved forward-only migration V25."
+        },
+        {
+          "id": "REVIEW-001-AC4",
+          "description": "The English home link and the Vocabulary panel show the due count from one combined request without disturbing the saved-word review."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "REVIEW-001-V1",
+          "description": "Server integration on the disposable PostgreSQL runner: V25 upgrade and cascade, API ownership, CSRF, malformed and orphan keys, bounds, concurrency, summary; existing word-note review tests unchanged.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "REVIEW-001-AC1",
+            "REVIEW-001-AC3"
+          ]
+        },
+        {
+          "id": "REVIEW-001-V2",
+          "description": "Lint, typecheck, unit tests (keys, rollout, session, hook, panel, home link) and browser journeys on desktop, tablet and mobile with axe in light and dark.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "REVIEW-001-AC1",
+            "REVIEW-001-AC2",
+            "REVIEW-001-AC4"
+          ]
+        },
+        {
+          "id": "REVIEW-001-V3",
+          "description": "Security review of the new personal data and routes, and UI review of the session.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "REVIEW-001-AC3"
+          ]
+        },
+        {
+          "id": "REVIEW-001-V4",
+          "description": "User review of the missed-question flow, wording and screenshots.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "REVIEW-001-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "REVIEW-001-V1",
+          "outcome": "fail",
+          "checked_at": "2026-12-18T08:41:53Z",
+          "revision": "edf7bf52319259a8d59c69e013e714f6639ddfb7",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "b809feea9884e14f9664db111eebd774f4fe5b4fb68048406517eb44dab72c9e",
+          "scope": "REVIEW-001 changed files (fingerprint = SHA-256 over path and SHA-256 of each of 35 files: V25, review server/FE modules, tests, docs). fixtures.ts and harness/server-tests.mjs also carry other sessions' edits only in fixtures.ts (IPA-003).",
+          "command": "node harness/server-tests.mjs --allow-test-migrations (disposable PostgreSQL 17 container, removed afterwards)",
+          "summary": "205 of 206 server tests pass, including all 13 owner-missed-items tests and the V25 upgrade/cascade steps; the run exits 1 on tests/server/owner-pronunciation.test.ts (IPA-003 work in progress: GET now answers 200, the test expects 405), so the fresh-database stage did not run."
+        },
+        {
+          "requirement_id": "REVIEW-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-18T08:41:53Z",
+          "revision": "edf7bf52319259a8d59c69e013e714f6639ddfb7",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "diff_fingerprint": "b809feea9884e14f9664db111eebd774f4fe5b4fb68048406517eb44dab72c9e",
+          "scope": "REVIEW-001 changed files (fingerprint = SHA-256 over path and SHA-256 of each of 35 files: V25, review server/FE modules, tests, docs). fixtures.ts and harness/server-tests.mjs also carry other sessions' edits only in fixtures.ts (IPA-003).",
+          "command": "npm run lint; npm run typecheck; npm test; npx --no-install playwright test tests/e2e/review-001-missed-questions.spec.ts tests/e2e/vocabulary-due-review.spec.ts tests/e2e/lesson-activity-credit.spec.ts tests/e2e/home-composition.spec.ts tests/e2e/listening.spec.ts",
+          "summary": "Lint and typecheck clean. Full unit run 144 files / 1121 tests passed before the final UI and security fixes; the 18 affected unit tests were re-run afterwards. Browser run 57 passed, 3 capture-only skipped on desktop, tablet and mobile. The full test:e2e and verify --frontend were not run."
+        },
+        {
+          "requirement_id": "REVIEW-001-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-18T08:41:53Z",
+          "revision": "edf7bf52319259a8d59c69e013e714f6639ddfb7",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "b809feea9884e14f9664db111eebd774f4fe5b4fb68048406517eb44dab72c9e",
+          "scope": "REVIEW-001 changed files (fingerprint = SHA-256 over path and SHA-256 of each of 35 files: V25, review server/FE modules, tests, docs). fixtures.ts and harness/server-tests.mjs also carry other sessions' edits only in fixtures.ts (IPA-003).",
+          "procedure": "Read-only tenglish-security-reviewer and tenglish-ui-reviewer subagents. Security: no critical or high finding; one medium (orphaned keys could not be deleted) fixed by allowing removal and rating with any well-formed key, with a new test; exactKeys tightened. UI: wrong-answer border colour, undefined tokens, lost focus after rating, 13px text, loading text and Japanese wording fixed; disabled-radio contrast and an L-size check at 375px were not visually re-checked.",
+          "summary": "Findings addressed; two low UI items (aria-disabled on checked options, a hint for the single wrong-answer button) left open."
+        }
+      ],
+      "notes": "Helpers: shared schedule store, shared item-key module and generated allowlist, useReportMisses hook with a rollout test, resolver with removed-content handling, combined review summary, e2e fixture routes, dev seed script FE/scripts/seed-missed-items.mjs (guard-tested only, not run against a database)."
     }
   ]
 }

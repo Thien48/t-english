@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck } from "lucide-react";
+import { ArrowRight, CalendarCheck, ListChecks } from "lucide-react";
 import { useGuest } from "@/features/guest/guest-context";
 import { useLessonParam } from "@/components/use-lesson-param";
 import { useLocale } from "@/i18n/locale-provider";
+import { missedReviewCopy } from "@/i18n/missed-review";
 import { wordDueReviewCopy } from "@/i18n/word-due-review";
+import { useReviewOverview } from "@/features/review/use-review-overview";
 import { getReviewSummary, isReviewSummary, type ReviewSummary } from "../word-notes-api";
 import { DueReview } from "./due-review";
 import styles from "./due-summary.module.css";
@@ -52,18 +54,27 @@ export function DueReviewPanel({ onReviewed }: { onReviewed?: () => void }) {
   </section>;
 }
 
-/** English home link for signed-in learners with saved words; guests and empty notebooks see nothing. */
+/**
+ * English home links for signed-in learners: saved words due today (VOCAB-008) and missed questions due today (REVIEW-001),
+ * from one combined request. Guests, empty notebooks and nothing-due states show nothing extra.
+ */
 export function DueWordsLink() {
   const guest = useGuest();
   const { locale } = useLocale();
-  const t = wordDueReviewCopy[locale];
-  const state = useReviewSummary(0, !guest);
-  if (state.status !== "ready" || state.summary.total === 0) return null;
-  const { dueToday } = state.summary;
-  return <p className={styles.home} lang={locale}>
-    <CalendarCheck size={18} aria-hidden="true" />
-    {dueToday > 0
-      ? <Link href="/home/vocabulary?review=due">{t.home(dueToday)}<ArrowRight size={16} aria-hidden="true" /></Link>
-      : <span>{t.homeNone}</span>}
-  </p>;
+  const t = wordDueReviewCopy[locale], m = missedReviewCopy[locale];
+  const state = useReviewOverview(0, !guest);
+  if (state.status !== "ready") return null;
+  const { words, missed } = state.overview;
+  return <>
+    {words.total > 0 && <p className={styles.home} lang={locale}>
+      <CalendarCheck size={18} aria-hidden="true" />
+      {words.dueToday > 0
+        ? <Link href="/home/vocabulary?review=due">{t.home(words.dueToday)}<ArrowRight size={16} aria-hidden="true" /></Link>
+        : <span>{t.homeNone}</span>}
+    </p>}
+    {missed.dueToday > 0 && <p className={styles.home} lang={locale}>
+      <ListChecks size={18} aria-hidden="true" />
+      <Link href="/home/vocabulary?missed=due">{m.home(missed.dueToday)}<ArrowRight size={16} aria-hidden="true" /></Link>
+    </p>}
+  </>;
 }

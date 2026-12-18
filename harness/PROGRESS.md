@@ -2,6 +2,13 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2026-12-18 — REVIEW-001: spaced review of missed multiple-choice questions (V4 open)
+
+- User request, STRICT. Plan and migration approval: [0023 plan](../docs/migrations/0023-review-001-missed-item-reviews.md). New table `missed_item_reviews` (V25, opaque key + SM-2 schedule), routes `/api/v1/me/missed-items*` and `/api/v1/me/review/summary`, due-only session in the Vocabulary page, home link from one combined request. Reading and Listening practice report misses through `useReportMisses`; the other 13 multiple-choice renderers are deferred with reasons in `tests/unit/missed-item-rollout.test.ts`.
+- Helpers: `server/review/schedule-store.ts` (shared with word notes), `lib/review-item-key.ts` + generated `item-keys.json`, resolver with removed-content cleanup, e2e fixture routes, `scripts/seed-missed-items.mjs`.
+- PASS: lint, typecheck, full unit 1121 (before final fixes; 18 affected re-run), 57 browser checks on three projects, 205/206 server tests incl. 13 new. FAIL/unrun: server runner exits 1 on the IPA-003 `owner-pronunciation` test, so its fresh-database stage did not run. Full `test:e2e` and `verify --frontend` not run. Security and UI reviews done; findings fixed except two low UI items.
+- Nothing committed. Preserved IPA-003 and other dirty work; `tests/e2e/fixtures.ts` also carries IPA-003 edits.
+
 ## 2026-12-17 — JPN-018: kanji by lesson added to the Riki N5 course (V2 open)
 
 - User request. New "Kanji" part per lesson (25 lessons, 420 words from Riki's kanji flashcards: word, reading, meaning, Sino-Vietnamese) in riki-n5-kanji.json; Riki's "lesson 26" set is under lesson 25.

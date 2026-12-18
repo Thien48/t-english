@@ -21,6 +21,9 @@ async function api(context: BrowserContext, conflictOnce = false) {
   const posted: { id: string; rating: string; csrf?: string }[] = [];
   const toNote = (note: Note) => ({ id: note.id, term: note.term, ipa: `/${note.term}/`, meaningEn: `meaning of ${note.term}`, meaningVi: `nghĩa của ${note.term}`, meaningEs: "",
     example: `A ${note.term} story.`, sourceTitle: "", sourceUrl: "", licenseName: "", licenseUrl: "", translationSource: "", createdAt: "2026-11-01T00:00:00Z", partOfSpeech: "noun" });
+  // REVIEW-001: the home link reads the combined overview, so the same notes are reported there.
+  await context.route("**/api/v1/me/review/summary", route => route.fulfill({ json: { words: { dueToday: notes.filter(n => n.due).length, total: notes.length },
+    missed: { dueToday: 0, total: 0 }, dueToday: notes.filter(n => n.due).length, today: "2026-11-18" }, headers: { "Cache-Control": "no-store" } }));
   await context.route(/\/api\/v1\/me\/word-notes(\/.*)?(\?.*)?$/, async route => {
     const request = route.request(), url = new URL(request.url());
     const headers = { "Cache-Control": "no-store" };

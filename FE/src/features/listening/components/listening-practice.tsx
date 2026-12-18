@@ -3,6 +3,7 @@
 import { FinishedBadge } from "@/components/finished-badge";
 import { OptionFeedbackText } from "@/components/option-feedback";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
+import { useReportMisses } from "@/features/review/use-report-misses";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 
 import { AppCard } from "@/components/app-card";
@@ -178,6 +179,7 @@ function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLes
   useEffect(() => { (initialGap ? gapHeading.current : heading.current)?.focus(); }, [initialGap]);
   // Finishing the questions marks the lesson (this browser) and earns the day's streak credit when signed in (PROGRESS-005).
   const creditHint = useLessonCompletion("listening", lesson.id, submitted);
+  useReportMisses("listening", lesson.id, lesson.questions, answers, submitted); // REVIEW-001: missed questions return in spaced review
   useEffect(() => { if (submitted) result.current?.focus(); }, [submitted]);
   const busy = speech.state === "starting" || speech.state === "playing";
   const answered = lesson.questions.filter(question => answers[question.id] !== undefined).length;

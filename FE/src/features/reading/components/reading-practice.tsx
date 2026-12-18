@@ -4,6 +4,7 @@ import { Emphasis } from "@/components/emphasis";
 import { OptionFeedbackText } from "@/components/option-feedback";
 import { FinishedBadge } from "@/components/finished-badge";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
+import { useReportMisses } from "@/features/review/use-report-misses";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 
 import { AppCard } from "@/components/app-card";
@@ -128,6 +129,7 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
   useEffect(() => { heading.current?.focus(); }, []);
   // Finishing the questions marks the lesson (this browser) and earns the day's streak credit when signed in (PROGRESS-005).
   const creditHint = useLessonCompletion("reading", lesson.id, submitted);
+  useReportMisses("reading", lesson.id, questions, answers, submitted); // REVIEW-001: missed questions return in spaced review
   useEffect(() => { if (submitted) result.current?.focus(); }, [submitted]);
   const answered = questions.filter(question => answers[question.id] !== undefined).length;
   const correct = questions.filter(question => answers[question.id] === question.correctIndex).length;

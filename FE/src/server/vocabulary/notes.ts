@@ -7,7 +7,8 @@ import { wordProblemResponse, type DictionaryDeps } from "../dictionary/handlers
 import { WordProblem } from "../dictionary/service";
 import { guardOwner, isoInstant, jsonNoStore, lockActiveOwner, methodNotAllowed, noContent, OwnerProblem, ownerProblemFor, parseUuid, readJsonBody, readPaging } from "../owner/http";
 import { InvalidWordError, normalized, parseWord, partOfSpeech, type WordInput } from "../words/word-data";
-import { addDays, isReviewRating, localDate, nextReview, previewIntervals, type ReviewRating, type ReviewState } from "./review-schedule";
+import { applyRating, countAll, countDue as countDueIn, learnerToday, previewOf } from "../review/schedule-store";
+import { isReviewRating, type ReviewRating } from "./review-schedule";
 
 // Port of WordNotesController/Service and WordRequestLimitFilter: one note per (owner, normalized term), first save wins.
 type Tx = Pick<TransactionClient, "query">;
@@ -25,7 +26,6 @@ const toNote = (row: Row): Note => ({ id: row.id, term: row.term, ipa: row.ipa, 
   sourceTitle: row.source_title, sourceUrl: row.source_url, licenseName: row.license_name, licenseUrl: row.license_url, translationSource: row.translation_source,
   createdAt: isoInstant(row.created_at), partOfSpeech: row.part_of_speech,
   reviewDueOn: row.review_due_on, reviewIntervalDays: row.review_interval_days, reviewRepetitions: row.review_repetitions });
-const stateOf = (row: Row): ReviewState => ({ repetitions: row.review_repetitions, intervalDays: row.review_interval_days, easePermille: row.review_ease_permille, lapses: row.review_lapses });
 const COLUMNS = "n.id,n.term,n.ipa,n.meaning_en,n.meaning_vi,n.meaning_es,n.example,n.source_title,n.source_url,n.license_name,n.license_url,n.translation_source,n.created_at,n.part_of_speech,to_char(n.review_due_on,'YYYY-MM-DD') AS review_due_on,n.review_interval_days,n.review_repetitions,n.review_ease_permille,n.review_lapses";
 
 async function requireActive(tx: Tx, userId: string) {
@@ -33,19 +33,13 @@ async function requireActive(tx: Tx, userId: string) {
   if (status !== "active") throw new AccountUnavailableError();
 }
 
-async function today(tx: Tx, userId: string, now: Date) {
-  const timezone = (await tx.query<{ timezone: string | null }>("SELECT timezone FROM users WHERE id=$1", [userId])).rows[0]?.timezone;
-  return localDate(now, timezone);
-}
-async function countDue(tx: Tx, userId: string, day: string) {
-  const sql = "SELECT count(*)::int AS due FROM word_notes n JOIN users u ON u.id=n.user_id WHERE n.user_id=$1 AND u.status='active' AND n.review_due_on<=$2::date";
-  return (await tx.query<{ due: number }>(sql, [userId, day])).rows[0]?.due ?? 0;
-}
+const today = learnerToday;
+const countDue = (tx: Tx, userId: string, day: string) => countDueIn(tx, "word_notes", userId, day);
 
 export async function reviewSummary(tx: Tx, userId: string, now: Date) {
   await requireActive(tx, userId);
   const day = await today(tx, userId, now);
-  const total = (await tx.query<{ total: number }>("SELECT count(*)::int AS total FROM word_notes n JOIN users u ON u.id=n.user_id WHERE n.user_id=$1 AND u.status='active'", [userId])).rows[0]?.total ?? 0;
+  const total = await countAll(tx, "word_notes", userId);
   return { dueToday: await countDue(tx, userId, day), total, today: day };
 }
 
@@ -56,7 +50,7 @@ export async function reviewQueue(tx: Tx, userId: string, size: number, now: Dat
   const day = await today(tx, userId, now);
   const rows = (await tx.query<Row>(`SELECT ${COLUMNS} FROM word_notes n JOIN users u ON u.id=n.user_id WHERE n.user_id=$1 AND u.status='active' AND n.review_due_on<=$2::date
     ORDER BY n.review_due_on, n.created_at, n.id LIMIT $3`, [userId, day, size])).rows;
-  return { items: rows.map(row => ({ note: toNote(row), reviewPreview: previewIntervals(stateOf(row)) })), dueToday: await countDue(tx, userId, day), today: day };
+  return { items: rows.map(row => ({ note: toNote(row), reviewPreview: previewOf(row) })), dueToday: await countDue(tx, userId, day), today: day };
 }
 
 /** Apply a rating under the owner-row lock. A word that is not due (double submit, stale tab) is a 409. */
@@ -68,9 +62,7 @@ export async function reviewNote(tx: Tx, userId: string, rawId: string, rating: 
   if (!row) throw new WordProblem(404, "Word not found.");
   const day = await today(tx, userId, now);
   if (row.review_due_on > day) throw new WordProblem(409, "Word is not due for review.");
-  const next = nextReview(stateOf(row), rating);
-  await tx.query(`UPDATE word_notes SET review_due_on=$1::date, review_repetitions=$2, review_interval_days=$3, review_ease_permille=$4, review_lapses=$5, last_reviewed_at=$6
-    WHERE id=$7 AND user_id=$8`, [addDays(day, next.intervalDays), next.repetitions, next.intervalDays, next.easePermille, next.lapses, now, id, userId]);
+  await applyRating(tx, "word_notes", row, rating, day, now, "id=$7 AND user_id=$8", [id, userId]);
   return getNote(tx, userId, id);
 }
 

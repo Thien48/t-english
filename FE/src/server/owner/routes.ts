@@ -10,6 +10,7 @@ import { handleProgress } from "../progress/progress";
 import { handleStreak } from "../progress/streak";
 import { defaultPronunciationDeps } from "../pronunciation/context";
 import { handlePronunciation, type PronunciationDeps } from "../pronunciation/handlers";
+import { handleMissedItems, handleReviewSummary } from "../review/missed-items";
 import { handleSavedVocabulary } from "../vocabulary/saved";
 import { handleWordNotes } from "../vocabulary/notes";
 import { handleLearnedWords } from "../vocabulary/learned-words";
@@ -29,6 +30,10 @@ export async function dispatchOwner(request: Request, path: string, ctx: AuthCon
   if (path === "/api/v1/me/lesson-activities") return handleLessonActivities(request, ctx);
   if (path === "/api/v1/me/daily-goal") return handleDailyGoal(request, ctx);
   if (path === "/api/v1/me/word-sets/learned") return handleLearnedWords(request, ctx);
+  // REVIEW-001: spaced review of missed multiple-choice questions and the combined due count.
+  if (path === "/api/v1/me/review/summary") return handleReviewSummary(request, ctx);
+  const missed = /^\/api\/v1\/me\/missed-items((?:\/[^/]+){0,1})$/.exec(path);
+  if (missed) return handleMissedItems(request, ctx, missed[1].split("/").filter(Boolean));
   const saved = /^\/api\/v1\/me\/saved-vocabulary(?:\/([^/]+))?$/.exec(path);
   if (saved) return handleSavedVocabulary(request, ctx, saved[1]);
   const notes = /^\/api\/v1\/me\/word-notes((?:\/[^/]+){0,2})$/.exec(path);

@@ -94,5 +94,9 @@
   {
     "name": "V24__content_010_relevel_learned_words.sql",
     "sha256": "6345d9fd8356d0667e65a8bc78971c47aad9ecfaec90b0f98d10dcbb056c57d4"
+  },
+  {
+    "name": "V25__create_missed_item_reviews.sql",
+    "sha256": "c7b3f6a3eaa00b758e24464d18a7a92308c592a83a94d346ddca8efe843a0bab"
   }
 ]

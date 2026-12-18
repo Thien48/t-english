@@ -20,6 +20,11 @@ type ProgressFixture = {
   /** PROGRESS-006: the signed-in daily goal served by GET/PUT /api/v1/me/daily-goal. */
   dailyGoal: { goal: 1 | 2 | 3 | null; completedToday: number; learningDate: string };
   dailyGoalWrites: unknown[];
+  /**
+   * REVIEW-001: missed-question review. `due` keys are served by GET /api/v1/me/missed-items/review (and counted by
+   * /api/v1/me/review/summary); `kept` is the total the learner keeps. Reports, ratings and removals are recorded.
+   */
+  missed: { due: string[]; kept: number; reports: string[]; ratings: Array<{ itemKey: string; rating: string }>; removed: string[] };
 };
 
 type IpaCompletionFixture = {
@@ -121,6 +126,7 @@ export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFix
       lessonCredits: [],
       dailyGoal: { goal: null, completedToday: 0, learningDate: "2026-11-21" },
       dailyGoalWrites: [],
+      missed: { due: [], kept: 0, reports: [], ratings: [], removed: [] },
     };
     const unexpected: string[] = [];
     await context.route("**/*", async route => {
@@ -136,6 +142,25 @@ export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFix
         await route.fulfill({ status: 200, json: { items: [], dueToday: 0, today: "2026-11-18" }, headers: { "Cache-Control": "no-store" } });
       } else if (url.pathname === "/api/v1/me/word-notes" && request.method() === "GET") {
         await route.fulfill({ status: 200, json: { items: [], page: 0, size: 50, hasMore: false }, headers: { "Cache-Control": "no-store" } });
+      } else if (url.pathname === "/api/v1/me/review/summary" && request.method() === "GET") {
+        // REVIEW-001 combined overview: no saved words unless a spec routes them itself, missed questions from `progress.missed`.
+        const { due, kept } = progress.missed;
+        await route.fulfill({ status: 200, json: { words: { dueToday: 0, total: 0 }, missed: { dueToday: due.length, total: Math.max(kept, due.length) }, dueToday: due.length, today: "2026-11-18" }, headers: { "Cache-Control": "no-store" } });
+      } else if (url.pathname === "/api/v1/me/missed-items/review" && request.method() === "GET") {
+        const items = progress.missed.due.map(itemKey => ({ itemKey, reviewPreview: { again: 1, hard: 3, good: 6, easy: 10 } }));
+        await route.fulfill({ status: 200, json: { items, dueToday: items.length, today: "2026-11-18" }, headers: { "Cache-Control": "no-store" } });
+      } else if (url.pathname === "/api/v1/me/missed-items/review" && request.method() === "POST") {
+        const body = request.postDataJSON() as { itemKey: string; rating: string };
+        progress.missed.ratings.push(body);
+        progress.missed.due = progress.missed.due.filter(key => key !== body.itemKey);
+        await route.fulfill({ status: 200, json: { itemKey: body.itemKey, reviewDueOn: "2026-11-19", reviewIntervalDays: 1 }, headers: { "Cache-Control": "no-store" } });
+      } else if (url.pathname === "/api/v1/me/missed-items" && request.method() === "POST") {
+        const body = request.postDataJSON() as { itemKey: string };
+        progress.missed.reports.push(body.itemKey);
+        await route.fulfill({ status: 201, json: { created: true, reviewDueOn: "2026-11-18" }, headers: { "Cache-Control": "no-store" } });
+      } else if (url.pathname === "/api/v1/me/missed-items" && request.method() === "DELETE") {
+        progress.missed.removed.push(url.searchParams.get("itemKey") ?? "");
+        await route.fulfill({ status: 204, headers: { "Cache-Control": "no-store" } });
       } else if (url.pathname === "/api/v1/me/progress" && request.method() === "GET") {
         progress.requests.push({ method: request.method(), path: url.pathname + url.search });
         if (progress.mode === "unauthenticated") {

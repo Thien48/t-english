@@ -469,6 +469,60 @@
   },
   {
     "kind": "column",
+    "table_name": "missed_item_reviews",
+    "name": "item_key",
+    "definition": "character varying(192):true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "missed_item_reviews",
+    "name": "last_missed_at",
+    "definition": "timestamp with time zone:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "missed_item_reviews",
+    "name": "last_reviewed_at",
+    "definition": "timestamp with time zone:false:"
+  },
+  {
+    "kind": "column",
+    "table_name": "missed_item_reviews",
+    "name": "review_due_on",
+    "definition": "date:true:"
+  },
+  {
+    "kind": "column",
+    "table_name": "missed_item_reviews",
+    "name": "review_ease_permille",
+    "definition": "integer:true:2500"
+  },
+  {
+    "kind": "column",
+    "table_name": "missed_item_reviews",
+    "name": "review_interval_days",
+    "definition": "integer:true:0"
+  },
+  {
+    "kind": "column",
+    "table_name": "missed_item_reviews",
+    "name": "review_lapses",
+    "definition": "integer:true:0"
+  },
+  {
+    "kind": "column",
+    "table_name": "missed_item_reviews",
+    "name": "review_repetitions",
+    "definition": "integer:true:0"
+  },
+  {
+    "kind": "column",
+    "table_name": "missed_item_reviews",
+    "name": "user_id",
+    "definition": "uuid:true:"
+  },
+  {
+    "kind": "column",
     "table_name": "next_oidc_transactions",
     "name": "browser_digest",
     "definition": "character(64):true:"
@@ -1447,6 +1501,48 @@
   },
   {
     "kind": "constraint",
+    "table_name": "missed_item_reviews",
+    "name": "ck_missed_item_reviews_ease",
+    "definition": "CHECK (review_ease_permille >= 1300 AND review_ease_permille <= 3000)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "missed_item_reviews",
+    "name": "ck_missed_item_reviews_interval",
+    "definition": "CHECK (review_interval_days >= 0 AND review_interval_days <= 36500)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "missed_item_reviews",
+    "name": "ck_missed_item_reviews_key",
+    "definition": "CHECK (item_key::text ~ '^(reading|listening):[a-z0-9-]{1,80}:[a-z0-9-]{1,80}$'::text)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "missed_item_reviews",
+    "name": "ck_missed_item_reviews_lapses",
+    "definition": "CHECK (review_lapses >= 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "missed_item_reviews",
+    "name": "ck_missed_item_reviews_repetitions",
+    "definition": "CHECK (review_repetitions >= 0)"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "missed_item_reviews",
+    "name": "fk_missed_item_reviews_user",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "table_name": "missed_item_reviews",
+    "name": "pk_missed_item_reviews",
+    "definition": "PRIMARY KEY (user_id, item_key)"
+  },
+  {
+    "kind": "constraint",
     "table_name": "next_oidc_transactions",
     "name": "ck_next_oidc_intent",
     "definition": "CHECK (intent::text = 'login'::text AND expected_user_id IS NULL OR intent::text = 'deletion_reauth'::text AND expected_user_id IS NOT NULL)"
@@ -1942,6 +2038,18 @@
     "table_name": "lessons",
     "name": "uq_lessons_published_key",
     "definition": "CREATE UNIQUE INDEX uq_lessons_published_key ON public.lessons USING btree (published_key)"
+  },
+  {
+    "kind": "index",
+    "table_name": "missed_item_reviews",
+    "name": "ix_missed_item_reviews_owner_due",
+    "definition": "CREATE INDEX ix_missed_item_reviews_owner_due ON public.missed_item_reviews USING btree (user_id, review_due_on, last_missed_at, item_key)"
+  },
+  {
+    "kind": "index",
+    "table_name": "missed_item_reviews",
+    "name": "pk_missed_item_reviews",
+    "definition": "CREATE UNIQUE INDEX pk_missed_item_reviews ON public.missed_item_reviews USING btree (user_id, item_key)"
   },
   {
     "kind": "index",

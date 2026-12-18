@@ -106,9 +106,15 @@ export async function runServerTests() {
     psql("INSERT INTO word_set_learned_words(user_id,set_id,word,learned_at) VALUES ('00000000-0000-4000-8000-0000000000a1','a1-pronouns-1','it',now())");
     if(psql('SELECT count(*) FROM word_set_learned_words')!=='1')throw new Error('V21 upgrade did not create word_set_learned_words');
     console.log('PASS V21 upgrade adds word_set_learned_words');
+    // REVIEW-001: V25 adds the empty missed_item_reviews table, which holds only opaque keys and cascades with its owner.
+    psql("INSERT INTO missed_item_reviews(user_id,item_key,review_due_on,last_missed_at) VALUES ('00000000-0000-4000-8000-0000000000a1','reading:morning-at-the-cafe:route','2026-01-01',now())");
+    if(psql('SELECT count(*) FROM missed_item_reviews')!=='1')throw new Error('V25 upgrade did not create missed_item_reviews');
+    if(psql("SELECT count(*) FROM information_schema.columns WHERE table_name='missed_item_reviews'")!=='9')throw new Error('V25 missed_item_reviews must hold only the key and the schedule');
+    console.log('PASS V25 upgrade adds missed_item_reviews');
     psql("DELETE FROM users WHERE id='00000000-0000-4000-8000-0000000000a1'");
     if(psql('SELECT count(*) FROM word_notes')!=='0')throw new Error('Deleting the owner did not remove the note and its schedule');
     if(psql('SELECT count(*) FROM word_set_learned_words')!=='0')throw new Error('Deleting the owner did not remove learned words');
+    if(psql('SELECT count(*) FROM missed_item_reviews')!=='0')throw new Error('Deleting the owner did not remove missed item reviews');
     console.log('PASS V16 to V17 upgrade keeps notes, sets SM-2 defaults and cascades with the owner');
     const after=command('docker',['exec',name,'psql','-U','fixture','-d',database,'-Atc',"SELECT version || '|' || checksum FROM flyway_schema_history ORDER BY installed_rank"]);
     // V1–V15 history must be unchanged; later versions are appended after it.

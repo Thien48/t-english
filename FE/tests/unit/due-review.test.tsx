@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DueReviewPanel, DueWordsLink } from "@/features/vocabulary/components/due-summary";
 import { GuestProvider } from "@/features/guest/guest-context";
 import { LocaleProvider } from "@/i18n/locale-provider";
+import { missedReviewCopy } from "@/i18n/missed-review";
 import { wordDueReviewCopy } from "@/i18n/word-due-review";
 import type { ReviewCard } from "@/features/vocabulary/word-notes-api";
 
@@ -134,22 +135,43 @@ describe("due review panel and session", () => {
 });
 
 describe("home due-words link", () => {
+  // REVIEW-001: the home link reads the combined overview (saved words and missed questions) in one request.
+  const overview = (words: { dueToday: number; total: number }, missed = { dueToday: 0, total: 0 }) =>
+    ({ words, missed, dueToday: words.dueToday + missed.dueToday, today: "2026-11-18" });
   it("links to the due session, says when the day is done, and stays hidden for empty notebooks and guests", async () => {
-    let summary = { dueToday: 3, total: 4, today: "2026-11-18" };
-    const fetchMock = serve(() => Response.json(summary));
+    let body = overview({ dueToday: 3, total: 4 });
+    const fetchMock = serve(url => url.endsWith("/api/v1/me/review/summary") ? Response.json(body) : new Response(null, { status: 404 }));
     const view = render(<LocaleProvider><DueWordsLink /></LocaleProvider>);
     expect(await screen.findByRole("link", { name: t.home(3) })).toHaveAttribute("href", "/home/vocabulary?review=due");
     view.unmount();
-    summary = { dueToday: 0, total: 4, today: "2026-11-18" };
+    body = overview({ dueToday: 0, total: 4 });
     const done = render(<LocaleProvider><DueWordsLink /></LocaleProvider>);
     expect(await screen.findByText(t.homeNone)).toBeVisible();
     done.unmount();
-    summary = { dueToday: 0, total: 0, today: "2026-11-18" };
+    body = overview({ dueToday: 0, total: 0 });
     const empty = render(<LocaleProvider><DueWordsLink /></LocaleProvider>);
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
     expect(empty.container).toBeEmptyDOMElement();
     empty.unmount();
     render(<GuestProvider><LocaleProvider><DueWordsLink /></LocaleProvider></GuestProvider>);
     expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it("also links to the missed-question session when some are due, even without saved words", async () => {
+    serve(() => Response.json(overview({ dueToday: 0, total: 0 }, { dueToday: 2, total: 5 })));
+    render(<LocaleProvider><DueWordsLink /></LocaleProvider>);
+    expect(await screen.findByRole("link", { name: missedReviewCopy.en.home(2) })).toHaveAttribute("href", "/home/vocabulary?missed=due");
+    expect(screen.queryByText(t.homeNone)).toBeNull();
+  });
+
+  it("shows nothing when the overview fails or has an unexpected shape", async () => {
+    const fetchMock = serve(() => new Response(null, { status: 503 }));
+    const failed = render(<LocaleProvider><DueWordsLink /></LocaleProvider>);
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    expect(failed.container).toBeEmptyDOMElement();
+    failed.unmount();
+    serve(() => Response.json({ dueToday: 2, total: 2, today: "2026-11-18" })); // the old word-notes shape
+    const old = render(<LocaleProvider><DueWordsLink /></LocaleProvider>);
+    await waitFor(() => expect(old.container).toBeEmptyDOMElement());
   });
 });
