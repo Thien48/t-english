@@ -26,6 +26,16 @@ it("records a miss once per item and stores only the key and the schedule", asyn
   expect(columns).toEqual(["item_key", "last_missed_at", "last_reviewed_at", "review_due_on", "review_ease_permille", "review_interval_days", "review_lapses", "review_repetitions", "user_id"]);
 });
 
+it("accepts a Japanese comprehension key (V26) and still rejects unknown kinds", async () => {
+  const a = await account();
+  const japanese = (keys as string[]).find(key => key.startsWith("japanese:"))!;
+  expect((await miss(a, { itemKey: japanese })).status).toBe(201);
+  expect((await queue(a)).items.map((i: { itemKey: string }) => i.itemKey)).toEqual([japanese]);
+  expect((await rate(a, { itemKey: japanese, rating: "easy" })).status).toBe(200);
+  for (const itemKey of ["speaking:a:b", "japanese:UPPER:q1", "japanese:minna-reading-1"]) expect((await miss(a, { itemKey })).status, itemKey).toBe(400);
+  await expect(pool.query("INSERT INTO missed_item_reviews(user_id,item_key,review_due_on,last_missed_at) VALUES ($1,'speaking:a:b','2026-03-10',now())", [a.id])).rejects.toThrow();
+});
+
 it("rejects unknown, malformed and over-specified requests without storing anything", async () => {
   const a = await account();
   const bad: unknown[] = [{}, { itemKey: 5 }, { itemKey: "" }, { itemKey: "reading:no-such-lesson:no-such-question" }, { itemKey: "speaking:a:b" }, { itemKey: `${K1};DROP` },

@@ -1515,7 +1515,7 @@
     "kind": "constraint",
     "table_name": "missed_item_reviews",
     "name": "ck_missed_item_reviews_key",
-    "definition": "CHECK (item_key::text ~ '^(reading|listening):[a-z0-9-]{1,80}:[a-z0-9-]{1,80}$'::text)"
+    "definition": "CHECK (item_key::text ~ '^(reading|listening|japanese):[a-z0-9-]{1,80}:[a-z0-9-]{1,80}$'::text)"
   },
   {
     "kind": "constraint",

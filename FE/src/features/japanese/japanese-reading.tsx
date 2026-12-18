@@ -66,6 +66,7 @@ export function JapaneseReading() {
     </AppCard>
 
     <ComprehensionQuestions id="minna-reading" lesson={passage.lesson} questions={questions} answers={answers} onChoose={choose}
-      onRetry={() => open(lesson)} onNext={nextLesson === undefined ? undefined : () => open(nextLesson)} copy={t} />
+      onRetry={() => open(lesson)} onNext={nextLesson === undefined ? undefined : () => open(nextLesson)} copy={t}
+      reviewKey={index => `japanese:minna-reading-${passage.lesson}:q${index + 1}`} />
   </section>;
 }

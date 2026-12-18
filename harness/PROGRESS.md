@@ -2,6 +2,12 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2026-12-18 — REVIEW-001 follow-up: V26 and Japanese reading comprehension (uncommitted)
+
+- User approved V26 ([plan](../docs/migrations/0024-review-001-japanese-key-kind.md)). V26 widens the `item_key` CHECK to `reading|listening|japanese`; catalog regenerated (one constraint). Minna reading (50 lessons) and Riki reading comprehension report wrong answers at once through `useReportAnsweredMisses` (via `ComprehensionQuestions.reviewKey`); the review card renders furigana, the passage and Vietnamese notes. Allowlist 248 to 446 keys. Fixed a retry bug in the new hook found by its test (cleared answers did not re-arm reporting).
+- Permanently out: IPA quiz, Japanese grammar quiz and practice, checkpoint tests (questions generated per round). Deferred: prosody drills and Japanese listening/Riki exercises (audio), exam and IELTS listening sessions (mixed item types).
+- PASS: lint, typecheck, 1126 unit, server 206/207 (the IPA-003 `owner-pronunciation` test still fails, so the fresh-database stage is unrun), browser 79 passed plus the review spec 27/27. Apply V26 before deploying a client that knows `japanese`.
+
 ## 2026-12-18 — REVIEW-001 follow-up: TOEIC/IELTS reading and all TOEIC listening sets (uncommitted)
 
 - User request ("làm tiếp các renderer còn lại"). No migration: new items reuse the `reading`/`listening` key kinds. Resolver now knows TOEIC and IELTS reading lessons and every set the TOEIC listening session renders; the review card gets a "show the text" disclosure (passage, script or graphic text) because many questions are unanswerable without it, which also fixes the first release for reading and listening lessons. Allowlist 77 to 248 keys.

@@ -1,9 +1,9 @@
 /**
  * REVIEW-001: stable key of one multiple-choice question that a learner missed, shared by the browser and the Next
- * server. It names a static catalog question: `<kind>:<lesson id>:<question id>`. The server stores only this key and a
+ * server. It names a static catalog question: `<kind>:<lesson id>:<question id>`; `japanese` is the Minna/Riki reading comprehension (V26). The server stores only this key and a
  * review schedule; it never stores the question, the options or the answer.
  */
-export const missedItemKinds = ["reading", "listening"] as const;
+export const missedItemKinds = ["reading", "listening", "japanese"] as const;
 export type MissedItemKind = (typeof missedItemKinds)[number];
 
 const PART = "[a-z0-9-]{1,80}";

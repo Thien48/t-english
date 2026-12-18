@@ -182,7 +182,8 @@ function RikiReading({ passage, t, speech, onNext }: { passage: RikiPassage; t: 
     </AppCard>
 
     {choices.length > 0 && <ComprehensionQuestions id="riki-reading" lesson={passage.lesson} questions={choices} answers={answers} onChoose={choose}
-      onRetry={() => setAnswers([])} onNext={onNext} copy={t} />}
+      onRetry={() => setAnswers([])} onNext={onNext} copy={t}
+      reviewKey={index => `japanese:riki-reading-${passage.lesson}:q${index + 1}`} />}
 
     {open.length > 0 && <section className={reading.questions} aria-labelledby="riki-reading-open">
       <h2 id="riki-reading-open" className={styles.label}>{t.openQuestions}</h2>

@@ -98,5 +98,9 @@
   {
     "name": "V25__create_missed_item_reviews.sql",
     "sha256": "c7b3f6a3eaa00b758e24464d18a7a92308c592a83a94d346ddca8efe843a0bab"
+  },
+  {
+    "name": "V26__widen_missed_item_key_kinds.sql",
+    "sha256": "55737ec728b280b46ee877e670b2bfa271f4d93e913463bc481def26f79eded5"
   }
 ]

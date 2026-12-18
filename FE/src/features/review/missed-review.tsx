@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, X } from "lucide-react";
 import { OptionFeedbackText } from "@/components/option-feedback";
+import { KanjiFurigana } from "@/features/japanese/kanji-furigana";
 import { localizedText } from "@/features/lesson-content";
 import { useLocale } from "@/i18n/locale-provider";
 import { learningContentLocale, type LearningContentLocale } from "@/i18n/messages";
@@ -102,6 +103,8 @@ export function MissedReview({ onClose }: { onClose: (practised: number) => void
   const correct = item !== undefined && checked && chosen === item.correctIndex;
   const finished = status === "ready" && !card;
   const render = (text: Texts) => localizedText(text, contentLocale);
+  const ja = item?.language === "ja", lang = ja ? "ja" : "en"; // Japanese items: furigana text, Vietnamese notes
+  const plain = (text: string) => text.replace(/\{([^{}|]+)\|[^}]+\}/g, "$1");
 
   return <dialog ref={dialog} className={styles.dialog} aria-labelledby={id} lang={locale} onCancel={event => { event.preventDefault(); finish(); }}>
     <div className={styles.top}>
@@ -119,16 +122,16 @@ export function MissedReview({ onClose }: { onClose: (practised: number) => void
       {status === "error" && <div role="alert"><p>{t.loadError}</p><button type="button" onClick={() => { loadNext.current = true; setStatus("loading"); setAttempt(value => value + 1); }}>{t.retry}</button></div>}
       {status === "expired" && <p role="alert">{t.expired} <Link href="/login">{t.login}</Link></p>}
       {status === "ready" && item && <div className={own.question} data-testid="missed-question">
-        <p className={own.source} lang="en">{t.lessonFrom(item.lessonTitle)}</p>
-        {item.context && <details className={own.context}><summary>{t.showText}</summary><p lang="en">{item.context}</p></details>}
-        <h3 className={own.prompt} lang="en" ref={promptHeading} tabIndex={-1}>{item.prompt}</h3>
+        <p className={own.source} lang={lang}>{t.lessonFrom(plain(item.lessonTitle))}</p>
+        {item.context && <details className={own.context}><summary>{t.showText}</summary><p lang={lang}>{ja ? <KanjiFurigana text={item.context} /> : item.context}</p></details>}
+        <h3 className={own.prompt} lang={lang} ref={promptHeading} tabIndex={-1}>{ja ? <KanjiFurigana text={item.prompt} /> : item.prompt}</h3>
         <fieldset className={own.options} disabled={checked}>
           <legend>{t.choose}</legend>
           {item.options.map((option, index) => {
             const state = !checked ? undefined : index === item.correctIndex ? "key" : index === chosen ? "wrong" : undefined;
             return <label key={option} className={own.option} data-state={state}>
               <input type="radio" name={`missed-${item.key}`} value={index} checked={chosen === index} onChange={() => setChosen(index)} />
-              <span lang="en">{option}</span>
+              <span lang={lang}>{ja ? <KanjiFurigana text={option} /> : option}</span>
               {state === "key" && <span className={own.mark}><Check size={16} aria-hidden="true" />{t.correctAnswer}</span>}
               {state === "wrong" && <span className={own.mark}><X size={16} aria-hidden="true" />{t.yourAnswer}</span>}
             </label>;
@@ -136,7 +139,9 @@ export function MissedReview({ onClose }: { onClose: (practised: number) => void
         </fieldset>
         {checked && chosen !== null && <div className={own.feedback} ref={feedback} tabIndex={-1} role="region" aria-label={correct ? t.correct : t.incorrect}>
           <strong className={own.verdict}>{correct ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{correct ? t.correct : t.incorrect}</strong>
-          <OptionFeedbackText<Texts> item={{ answer: item.correctIndex, explanation: item.explanation, optionNotes: item.optionNotes }} chosen={chosen} render={text => render(text)} lang={contentLocale} />
+          {ja
+            ? <OptionFeedbackText<string> item={{ answer: item.correctIndex, explanation: item.explanation as string, optionNotes: item.optionNotes as readonly (string | null)[] | undefined, explanationBy: item.explanationBy, optionNotesBy: item.optionNotesBy }} chosen={chosen} render={text => text} lang="vi" />
+            : <OptionFeedbackText<Texts> item={{ answer: item.correctIndex, explanation: item.explanation as Texts, optionNotes: item.optionNotes as readonly (Texts | null)[] | undefined }} chosen={chosen} render={text => render(text)} lang={contentLocale} />}
           {item.evidence && <p className={own.evidence} lang="en"><strong>{t.evidence}:</strong> {item.evidence}</p>}
         </div>}
       </div>}

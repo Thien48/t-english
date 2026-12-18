@@ -7,14 +7,16 @@ import type { ToeicListeningSet } from "@/features/listening/toeic-listening";
 export type ResolvedItem = {
   key: string; kind: MissedItemKind; lessonId: string; lessonTitle: string; questionId: string;
   prompt: string; options: readonly string[]; correctIndex: number;
-  explanation: Partial<Record<LearningContentLocale, string>>; optionNotes?: readonly (LocalizedNote | null)[];
+  explanation: Partial<Record<LearningContentLocale, string>> | string; optionNotes?: readonly (LocalizedNote | string | null)[];
+  /** `ja`: Japanese comprehension. Prompt, options and text carry {漢字|よみ} furigana markup; explanation and notes are Vietnamese strings. */
+  language: "en" | "ja"; explanationBy?: "ai"; optionNotesBy?: "ai";
   /** Text the learner can reread (reading passage or listening script); shown with the feedback. */
   evidence?: string;
   /** The passage, script or graphic text the question refers to, for the "show text" disclosure. */
   context?: string;
 };
-type Question = { id: string; prompt: string; options: readonly string[]; correctIndex: number; explanation: Partial<Record<LearningContentLocale, string>>; optionNotes?: readonly (LocalizedNote | null)[]; evidence?: string };
-type Lesson = { id: string; title: string; context?: string; questions: readonly Question[] };
+type Question = { id: string; prompt: string; options: readonly string[]; correctIndex: number; explanation: Partial<Record<LearningContentLocale, string>> | string; optionNotes?: readonly (LocalizedNote | string | null)[]; evidence?: string; explanationBy?: "ai"; optionNotesBy?: "ai" };
+type Lesson = { id: string; title: string; context?: string; language?: "ja"; questions: readonly Question[] };
 
 /** The catalogs a key can point into. Loaded on demand so the heavy course data stays out of the main bundle (PERF-001). */
 const loaders: Record<MissedItemKind, () => Promise<readonly Lesson[]>> = {
@@ -36,6 +38,23 @@ const loaders: Record<MissedItemKind, () => Promise<readonly Lesson[]>> = {
     }
     return lessons;
   },
+  // Only comprehension with a fixed question order. Listening needs audio; grammar, vocabulary and kana drills are generated per round.
+  japanese: async () => {
+    const [minna, riki] = await Promise.all([import("@/features/japanese/minna-reading"), import("@/features/japanese/riki-n5")]);
+    const lessons: Lesson[] = minna.readingPassages.map(passage => ({ id: `minna-reading-${passage.lesson}`, title: passage.title, context: passage.text, language: "ja" as const,
+      questions: passage.questions.map((question, index) => {
+        const shown = minna.arrangeOptions(question, passage.lesson, index); // the same rotation the lesson screen uses
+        return { id: `q${index + 1}`, prompt: question.question, options: shown.options, correctIndex: shown.answer, explanation: question.explanation, optionNotes: shown.optionNotes,
+          explanationBy: question.explanationBy, optionNotesBy: question.optionNotesBy };
+      }) }));
+    for (const passage of riki.rikiPassages) {
+      const choices = riki.choiceQuestions(passage.questions);
+      if (choices.length) lessons.push({ id: `riki-reading-${passage.lesson}`, title: passage.title, context: passage.text, language: "ja", questions: choices.map((choice, index) => ({
+        id: `q${index + 1}`, prompt: choice.question, options: choice.options, correctIndex: choice.answer, explanation: choice.explanation, optionNotes: choice.optionNotes,
+        explanationBy: choice.explanationBy, optionNotesBy: choice.optionNotesBy })) });
+    }
+    return lessons;
+  },
 };
 
 /** Every key the catalogs can produce: the generated server allowlist is checked against this list. */
@@ -54,5 +73,6 @@ export async function resolveMissedItem(key: string): Promise<ResolvedItem | nul
   const question = lesson?.questions.find(candidate => candidate.id === ref.questionId);
   if (!lesson || !question) return null;
   return { key, kind: ref.kind, lessonId: lesson.id, lessonTitle: lesson.title, questionId: question.id, prompt: question.prompt, options: question.options,
-    correctIndex: question.correctIndex, explanation: question.explanation, optionNotes: question.optionNotes, evidence: question.evidence, context: lesson.context };
+    correctIndex: question.correctIndex, explanation: question.explanation, optionNotes: question.optionNotes, evidence: question.evidence, context: lesson.context,
+    language: lesson.language ?? "en", explanationBy: question.explanationBy, optionNotesBy: question.optionNotesBy };
 }

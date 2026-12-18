@@ -16518,9 +16518,33 @@
           "scope": "REVIEW-001 follow-up on top of be0fa6a (fingerprint over 8 files): resolver for TOEIC/IELTS reading and all TOEIC listening sets, text disclosure on the review card, TOEIC listening session wired, allowlist 77 to 248 keys.",
           "command": "npm run lint; npm run typecheck; npm test; npx --no-install playwright test review-001-missed-questions toeic-listening listening-phase2 listening-additions reading-toeic reading vocabulary-due-review",
           "summary": "Lint and typecheck clean; 144 files / 1122 unit tests passed; 122 browser tests passed, 10 skipped on desktop, tablet and mobile. Server integration not re-run (no server or migration change). Full test:e2e not run."
+        },
+        {
+          "requirement_id": "REVIEW-001-V1",
+          "outcome": "fail",
+          "checked_at": "2026-12-18T09:23:00Z",
+          "revision": "f76c6e67201672cc85e9275dfc4de025c1372640",
+          "working_tree": "dirty",
+          "cwd": ".",
+          "diff_fingerprint": "b12ac5cbedc8924c6ac8226455460bfc64a978b9a11285a2053da702e42aae24",
+          "scope": "REVIEW-001 V26 follow-up on top of f76c6e6 (fingerprint over 19 files): key kind `japanese`, Minna and Riki reading comprehension, Japanese-aware review card.",
+          "command": "node harness/server-tests.mjs --allow-test-migrations (disposable PostgreSQL 17 container, removed afterwards)",
+          "summary": "206 of 207 server tests pass, including the V25 and V26 upgrade steps (japanese key accepted, unknown kinds rejected) and 14 owner-missed-items tests; the run still exits 1 on tests/server/owner-pronunciation.test.ts (IPA-003 work in progress), so the fresh-database stage did not run."
+        },
+        {
+          "requirement_id": "REVIEW-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-18T09:23:00Z",
+          "revision": "f76c6e67201672cc85e9275dfc4de025c1372640",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "diff_fingerprint": "b12ac5cbedc8924c6ac8226455460bfc64a978b9a11285a2053da702e42aae24",
+          "scope": "REVIEW-001 V26 follow-up on top of f76c6e6 (fingerprint over 19 files): key kind `japanese`, Minna and Riki reading comprehension, Japanese-aware review card.",
+          "command": "npm run lint; npm run typecheck; npm test; npx --no-install playwright test review-001-missed-questions japanese-reading japanese-riki japanese-listening japanese-minna vocabulary-due-review",
+          "summary": "Lint and typecheck clean; 144 files / 1126 unit tests passed; browser run 79 passed and 17 skipped, plus the 27-test review-001 spec re-run green after a test timing fix, on desktop, tablet and mobile with axe in light and dark. Full test:e2e not run. V26 got no separate security subagent review: it only widens one CHECK."
         }
       ],
-      "notes": "Helpers: shared schedule store, shared item-key module and generated allowlist, useReportMisses hook with a rollout test, resolver with removed-content handling, combined review summary, e2e fixture routes, dev seed script FE/scripts/seed-missed-items.mjs (guard-tested only, not run against a database). Follow-up: TOEIC and IELTS reading lessons and all TOEIC listening sets (part 2, 3, 4, graphic, starter, everyday) are wired; exam, IELTS-listening sessions and the Japanese, IPA and checkpoint-test renderers stay deferred (reasons in tests/unit/missed-item-rollout.test.ts; the last three need a V26 CHECK change)."
+      "notes": "Helpers: shared schedule store, shared item-key module and generated allowlist, useReportMisses hook with a rollout test, resolver with removed-content handling, combined review summary, e2e fixture routes, dev seed script FE/scripts/seed-missed-items.mjs (guard-tested only, not run against a database). Follow-up: TOEIC and IELTS reading lessons and all TOEIC listening sets (part 2, 3, 4, graphic, starter, everyday) are wired; exam, IELTS-listening sessions and the Japanese, IPA and checkpoint-test renderers stay deferred (reasons in tests/unit/missed-item-rollout.test.ts; the last three need a V26 CHECK change). V26 follow-up: key kind `japanese` for Minna and Riki reading comprehension (migration plan docs/migrations/0024-...). Generated drills (IPA quiz, Japanese grammar and practice, checkpoint tests) are permanently out; prosody drills and Japanese listening need an audio review card."
     }
   ]
 }

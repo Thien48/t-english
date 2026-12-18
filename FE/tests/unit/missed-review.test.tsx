@@ -5,7 +5,7 @@ import { GuestProvider } from "@/features/guest/guest-context";
 import { resolveMissedItem } from "@/features/review/item-catalog";
 import { MissedReview } from "@/features/review/missed-review";
 import { MissedReviewPanel } from "@/features/review/missed-panel";
-import { useReportMisses } from "@/features/review/use-report-misses";
+import { useReportAnsweredMisses, useReportMisses } from "@/features/review/use-report-misses";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { missedReviewCopy } from "@/i18n/missed-review";
 import keys from "@/server/review/item-keys.json";
@@ -165,6 +165,65 @@ describe("missed question reporting", () => {
     const fetchMock = serve(url => url.endsWith("/missed-items") ? problem(503) : new Response(null, { status: 404 }));
     render(<><Probe kind="reading" lesson={lessonId} questions={questions} answers={{ [questionId]: 0 }} submitted /><Probe kind="listening" lesson={l2} questions={[{ id: q2, correctIndex: 1 }]} answers={{ [q2]: 0 }} submitted /></>);
     await waitFor(() => expect(writes(fetchMock)).toHaveLength(2));
+  });
+});
+
+describe("Japanese comprehension reporting and review", () => {
+  const settle = () => new Promise(resolve => setTimeout(resolve, 30));
+  const key = "japanese:minna-reading-1:q1";
+  function Probe({ answers }: { answers: (number | undefined)[] }) {
+    useReportAnsweredMisses(index => `japanese:minna-reading-1:q${index + 1}`, [{ answer: 0 }, { answer: 1 }], answers);
+    return null;
+  }
+
+  it("reports a wrong answer once, not a right one, and again after the answers are cleared", async () => {
+    const fetchMock = serve(() => new Response(null, { status: 201 }));
+    const view = render(<Probe answers={[0, undefined]} />);
+    await settle();
+    expect(writes(fetchMock)).toEqual([]);
+    view.rerender(<Probe answers={[2, undefined]} />);
+    await waitFor(() => expect(writes(fetchMock)).toEqual([["POST", "/api/v1/me/missed-items", { itemKey: key }]]));
+    view.rerender(<Probe answers={[2, 0]} />);
+    await waitFor(() => expect(writes(fetchMock)).toHaveLength(2));
+    view.rerender(<Probe answers={[2, 0]} />);
+    await settle();
+    expect(writes(fetchMock)).toHaveLength(2);
+    view.rerender(<Probe answers={[]} />);
+    view.rerender(<Probe answers={[1]} />);
+    await waitFor(() => expect(writes(fetchMock)).toHaveLength(3));
+  });
+
+  it("reports nothing for guests or unknown questions", async () => {
+    const fetchMock = serve(() => new Response(null, { status: 201 }));
+    render(<GuestProvider><Probe answers={[2, 0]} /></GuestProvider>);
+    function Unknown() { useReportAnsweredMisses(() => "japanese:minna-reading-999:q1", [{ answer: 0 }], [1]); return null; }
+    render(<Unknown />);
+    await settle();
+    expect(writes(fetchMock)).toEqual([]);
+  });
+
+  it("shows the passage with furigana and Vietnamese feedback in the review session", async () => {
+    const item = (await resolveMissedItem(key))!;
+    let served = false;
+    const fetchMock = serve(url => {
+      if (url.includes("/missed-items/review?size=")) { const items = served ? [] : [{ itemKey: key, reviewPreview: preview }]; served = true; return Response.json({ items, dueToday: items.length, today: "2026-11-18" }); }
+      return new Response(null, { status: 204 });
+    });
+    const user = userEvent.setup();
+    render(<LocaleProvider><MissedReview onClose={vi.fn()} /></LocaleProvider>);
+    const dialog = await screen.findByRole("dialog", { name: t.title });
+    expect(await within(dialog).findByTestId("missed-question")).toBeVisible();
+    await user.click(within(dialog).getByText(t.showText));
+    expect(dialog.querySelector("details ruby")).not.toBeNull(); // furigana markup is rendered, not printed
+    expect(dialog.textContent).not.toContain("{");
+    const radios = within(dialog).getAllByRole("radio");
+    expect(radios).toHaveLength(item.options.length);
+    await user.click(radios[(item.correctIndex + 1) % radios.length]);
+    await user.click(within(dialog).getByRole("button", { name: t.check }));
+    const feedback = within(dialog).getByRole("region", { name: t.incorrect });
+    expect(feedback.querySelector("[lang='vi']")).not.toBeNull();
+    await user.click(within(dialog).getByRole("button", { name: new RegExp(t.nextAgain) }));
+    await waitFor(() => expect(writes(fetchMock)).toContainEqual(["POST", "/api/v1/me/missed-items/review", { itemKey: key, rating: "again" }]));
   });
 });
 

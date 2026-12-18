@@ -3,6 +3,7 @@ import type { Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readingLessons } from "@/features/reading/catalog";
 import { listeningLessons } from "@/features/listening/catalog";
+import { arrangeOptions, readingPassages } from "@/features/japanese/minna-reading";
 import { missedReviewCopy } from "@/i18n/missed-review";
 import { showReadingSection } from "./listening-sections";
 import { goToStep } from "./lesson-steps";
@@ -100,4 +101,50 @@ test("nothing due leaves the English home without a missed-question link", async
   await page.goto("/home/english");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByRole("link", { name: /câu sai cần ôn/ })).toHaveCount(0);
+});
+
+// Japanese comprehension grades each answer at once; a wrong pick is reported, and the review card shows furigana and Vietnamese notes.
+const minna = readingPassages.find(passage => passage.lesson === 1)!;
+const shown = arrangeOptions(minna.questions[0], 1, 0);
+const japaneseKey = "japanese:minna-reading-1:q1";
+
+test("a signed-in wrong Japanese reading answer is reported once", async ({ page, context, progress }) => {
+  await setup(page);
+  await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
+  await page.goto("/home/japanese-reading");
+  const first = page.locator("main section").filter({ has: page.locator(":scope > h3") }).first();
+  await first.getByRole("button").nth((shown.answer + 1) % shown.options.length).click();
+  await expect.poll(() => progress.missed.reports).toEqual([japaneseKey]);
+  await page.waitForTimeout(300);
+  expect(progress.missed.reports).toEqual([japaneseKey]);
+});
+
+test("a right Japanese reading answer reports nothing", async ({ page, context, progress }) => {
+  await setup(page);
+  await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
+  await page.goto("/home/japanese-reading");
+  const first = page.locator("main section").filter({ has: page.locator(":scope > h3") }).first();
+  await first.getByRole("button").nth(shown.answer).click();
+  await page.waitForTimeout(400);
+  expect(progress.missed.reports).toEqual([]);
+});
+
+for (const theme of ["light", "dark"]) test(`a Japanese missed question is re-asked with furigana text and Vietnamese feedback (${theme})`, async ({ page, context, progress }) => {
+  await setup(page, theme);
+  await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
+  progress.missed.due = [japaneseKey];
+  progress.missed.kept = 1;
+  await page.goto("/home/vocabulary?missed=due");
+  const dialog = page.getByRole("dialog", { name: t.title });
+  await expect(dialog.getByTestId("missed-question")).toBeVisible();
+  await dialog.getByText(t.showText).click();
+  await expect(dialog.locator("details ruby").first()).toBeVisible();
+  await dialog.getByRole("radio").nth((shown.answer + 1) % shown.options.length).check();
+  await dialog.getByRole("button", { name: t.check }).click();
+  await expect(dialog.getByRole("region", { name: t.incorrect })).toBeVisible();
+  await expect(dialog.locator("[role=region] [lang=vi]").first()).toBeVisible();
+  expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).include("dialog[open]").analyze()).violations).toEqual([]);
+  await dialog.getByRole("button", { name: new RegExp(t.nextAgain) }).click();
+  await expect.poll(() => progress.missed.ratings).toEqual([{ itemKey: japaneseKey, rating: "again" }]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

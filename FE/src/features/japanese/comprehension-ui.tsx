@@ -4,6 +4,7 @@ import { Fragment, type ReactNode } from 'react';
 import { Check, X } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
 import { OptionFeedbackText } from '@/components/option-feedback';
+import { useReportAnsweredMisses } from '@/features/review/use-report-misses';
 import { KanjiFurigana } from './kanji-furigana';
 import type { ReadingLevel, ReadingQuestion } from './minna-reading';
 import styles from './japanese-minna.module.css';
@@ -38,11 +39,14 @@ type QuestionCopy = {
  * `lang` marks a prompt that is not Japanese; `before` renders content ahead of a question card (a part's instruction) and
  * `extra` renders inside the card under its heading (a listen button or a transcript).
  */
-export function ComprehensionQuestions({ id, lesson, questions, answers, onChoose, onRetry, onNext, copy, before, extra }: {
+export function ComprehensionQuestions({ id, lesson, questions, answers, onChoose, onRetry, onNext, copy, before, extra, reviewKey }: {
   id: string; lesson: number | string; questions: (ReadingQuestion & { lang?: string })[]; answers: (number | undefined)[];
   onChoose: (index: number, option: number) => void; onRetry: () => void; onNext?: () => void; copy: QuestionCopy;
   before?: (index: number) => ReactNode; extra?: (index: number, answered: boolean) => ReactNode;
+  /** REVIEW-001: the review key of question `index`; omit for sets that are not part of missed-question review. */
+  reviewKey?: (index: number) => string;
 }) {
+  useReportAnsweredMisses(reviewKey, questions, answers);
   const done = questions.every((_, index) => answers[index] !== undefined);
   const right = questions.filter((question, index) => answers[index] === question.answer).length;
   return <section className={reading.questions} aria-labelledby={`${id}-questions`}>

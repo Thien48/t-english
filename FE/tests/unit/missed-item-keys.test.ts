@@ -50,3 +50,16 @@ it("resolves TOEIC and IELTS reading lessons and every kind of TOEIC listening s
   expect(items.some(item => item?.context && item.lessonId.startsWith("everyday-"))).toBe(true);
   expect(items.some(item => item?.context && item.lessonId.startsWith("fox-"))).toBe(true);
 });
+
+it("resolves Minna and Riki reading questions as Japanese items with furigana text and Vietnamese notes", async () => {
+  const all = await allMissedItemKeys();
+  const minna = (await resolveMissedItem("japanese:minna-reading-1:q1"))!;
+  expect(minna).toMatchObject({ language: "ja", lessonId: "minna-reading-1" });
+  expect(minna.context).toContain("{");
+  expect(typeof minna.explanation).toBe("string");
+  expect(all.filter(key => key.startsWith("japanese:minna-reading-")).length).toBeGreaterThanOrEqual(100);
+  const riki = all.filter(key => key.startsWith("japanese:riki-reading-"));
+  expect(riki.length).toBeGreaterThan(0);
+  expect((await resolveMissedItem(riki[0]))?.options.length).toBeGreaterThanOrEqual(2);
+  expect(parseMissedItemKey("japanese:minna-reading-1:q1")).toEqual({ kind: "japanese", lessonId: "minna-reading-1", questionId: "q1" });
+});

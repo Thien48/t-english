@@ -111,6 +111,12 @@ export async function runServerTests() {
     if(psql('SELECT count(*) FROM missed_item_reviews')!=='1')throw new Error('V25 upgrade did not create missed_item_reviews');
     if(psql("SELECT count(*) FROM information_schema.columns WHERE table_name='missed_item_reviews'")!=='9')throw new Error('V25 missed_item_reviews must hold only the key and the schedule');
     console.log('PASS V25 upgrade adds missed_item_reviews');
+    // REVIEW-001 follow-up: V26 widens the key CHECK to a third kind; existing rows stay valid and unknown kinds stay rejected.
+    psql("INSERT INTO missed_item_reviews(user_id,item_key,review_due_on,last_missed_at) VALUES ('00000000-0000-4000-8000-0000000000a1','japanese:minna-reading-1:q1','2026-01-01',now())");
+    if(psql('SELECT count(*) FROM missed_item_reviews')!=='2')throw new Error('V26 did not accept a japanese key beside the existing row');
+    let rejected=false;try{psql("INSERT INTO missed_item_reviews(user_id,item_key,review_due_on,last_missed_at) VALUES ('00000000-0000-4000-8000-0000000000a1','speaking:a:b','2026-01-01',now())");}catch{rejected=true;}
+    if(!rejected)throw new Error('V26 must still reject unknown key kinds');
+    console.log('PASS V26 upgrade accepts japanese keys and still rejects unknown kinds');
     psql("DELETE FROM users WHERE id='00000000-0000-4000-8000-0000000000a1'");
     if(psql('SELECT count(*) FROM word_notes')!=='0')throw new Error('Deleting the owner did not remove the note and its schedule');
     if(psql('SELECT count(*) FROM word_set_learned_words')!=='0')throw new Error('Deleting the owner did not remove learned words');

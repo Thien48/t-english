@@ -25,3 +25,24 @@ export function useReportMisses(kind: MissedItemKind, lessonId: string, question
     void missed.reduce((chain, question) => chain.then(() => send(missedItemKey(kind, lessonId, question.id))).then(() => undefined, () => undefined), Promise.resolve());
   }, [submitted, guest, kind, lessonId, questions, answers]);
 }
+
+/**
+ * Same report for screens that grade each question the moment it is answered (Japanese comprehension): a wrong answer
+ * is reported once, and again after the learner clears the answers and misses it on a retry. `keyOf` maps a question
+ * index to its review key; unknown keys are skipped before any request, and guests report nothing.
+ */
+export function useReportAnsweredMisses(keyOf: ((index: number) => string) | undefined, questions: readonly { answer: number }[], answers: readonly (number | undefined)[]) {
+  const guest = useGuest();
+  const reported = useRef(new Set<string>());
+  useEffect(() => {
+    if (!keyOf || guest) return;
+    const wrong = new Set<string>();
+    answers.forEach((answer, index) => { if (answer !== undefined && answer !== questions[index]?.answer) wrong.add(keyOf(index)); });
+    for (const key of [...reported.current]) if (!wrong.has(key)) reported.current.delete(key); // cleared or answered right on a retry
+    for (const key of wrong) {
+      if (reported.current.has(key)) continue;
+      reported.current.add(key);
+      void resolveMissedItem(key).then(item => item && reportMissedItem(key)).catch(() => undefined);
+    }
+  }, [keyOf, guest, questions, answers]);
+}
