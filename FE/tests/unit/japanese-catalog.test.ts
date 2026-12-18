@@ -2,23 +2,25 @@ import { describe, expect, it } from 'vitest';
 import { catalog, sentenceKana, snapshot, studyGroups, validateCatalog } from '@/features/japanese/catalog';
 
 describe('Japanese source-backed sample', () => {
-  it('validates all 102 user-selected N5 characters in the exact group order', () => {
+  it('validates all 116 user-selected N5 characters in the exact group order (102 + 14 Riki kanji in group 9)', () => {
     const n5Groups = studyGroups.filter(group => group.level === 'N5');
     const n5 = catalog.filter(item => n5Groups.some(group => group.kanji.includes(item.character)));
-    expect(n5).toHaveLength(102);
-    expect(n5Groups).toHaveLength(8);
-    expect(n5Groups.at(-1)?.kanji).toEqual(['大', '小', '高', '安', '新', '古', '白', '多', '少', '長']);
-    expect(new Set(n5Groups.flatMap(group => group.kanji)).size).toBe(102);
+    expect(n5).toHaveLength(116);
+    expect(n5Groups).toHaveLength(9);
+    expect(n5Groups.at(-2)?.kanji).toEqual(['大', '小', '高', '安', '新', '古', '白', '多', '少', '長']);
+    // JPN-018: kanji of the Riki N5 "Kanji" part that the original selection lacked.
+    expect(n5Groups.at(-1)?.kanji).toEqual(['字', '牛', '犬', '馬', '者', '言', '米', '肉', '好', '寺', '町', '病', '回', '同']);
+    expect(new Set(n5Groups.flatMap(group => group.kanji)).size).toBe(116);
     expect(n5.map(item => item.character)).toEqual(n5Groups.flatMap(group => group.kanji));
-    expect(n5.flatMap(item => item.readings).filter(reading => reading.example)).toHaveLength(128);
+    expect(n5.flatMap(item => item.readings).filter(reading => reading.example)).toHaveLength(135);
   });
   it('adds the 88 JLPT N4 kanji of Minna lessons 26-50 after N5 (JPN-015)', () => {
     const n4Groups = studyGroups.filter(group => group.level === 'N4');
     expect(n4Groups.map(group => group.topic)).toEqual(['Bài 26–30', 'Bài 31–35', 'Bài 36–40', 'Bài 41–45', 'Bài 46–50']);
     expect(n4Groups.flatMap(group => group.kanji)).toHaveLength(88);
-    expect(catalog).toHaveLength(190);
-    expect(snapshot.catalogCount).toBe(192);
-    expect(new Set(studyGroups.flatMap(group => group.kanji)).size).toBe(190);
+    expect(catalog).toHaveLength(204);
+    expect(snapshot.catalogCount).toBe(206);
+    expect(new Set(studyGroups.flatMap(group => group.kanji)).size).toBe(204);
     expect(catalog.map(item => item.character)).toEqual(studyGroups.flatMap(group => group.kanji));
     expect(catalog.every(item => item.meaningVi?.trim())).toBe(true);
     expect(validateCatalog(catalog)).toEqual([]);

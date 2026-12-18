@@ -8,7 +8,9 @@ it('appends the seven Minna lesson kanji after the original 97 records', () => {
   // Records 98+ were appended later by scripts/append-japanese-kanji.mjs; the first 97 stay byte-identical.
   expect(snapshot.records.slice(97, 104).map(record => record.source.character)).toEqual(['社', '駅', '魚', '道', '帰', '買', '立']);
   // JPN-015 appended the 88 N4 kanji of Minna lessons 26-50 after them.
-  expect(snapshot.records.slice(104)).toHaveLength(88);
+  expect(snapshot.records.slice(104, 192)).toHaveLength(88);
+  // JPN-018 appended the 14 Riki kanji (study group 9) after the N4 records.
+  expect(snapshot.records.slice(192).map(record => record.source.character).join('')).toBe('字牛犬馬者言米肉好寺町病回同');
 });
 
 it('keeps the original 97 records and their enrichment unchanged', () => {

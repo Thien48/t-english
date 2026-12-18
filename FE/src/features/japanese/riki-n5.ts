@@ -1,4 +1,5 @@
 import vocabularyData from './data/riki-n5-vocabulary.json';
+import kanjiData from './data/riki-n5-kanji.json';
 import grammarData from './data/riki-n5-grammar.json';
 import readingData from './data/riki-n5-reading.json';
 import exerciseData from './data/riki-n5-exercises.json';
@@ -7,6 +8,8 @@ import testData from './data/riki-n5-tests.json';
 // JPN-018: the Riki Nihongo N5 course (lessons 1-25) the user bought, collected on 2026-12-17.
 
 export type RikiWord = { lesson: number; kana: string; kanji?: string; meaning: string };
+/** One kanji flashcard set: the kanji it teaches and the words Riki drills them with. */
+export type RikiKanjiSet = { range: string; kanji: string[]; words: { word: string; reading: string; meaning: string; hanViet: string }[] };
 export type RikiExample = { japanese: string; vietnamese: string };
 export type RikiGrammarPoint = { pattern: string; meaning: string; notes: string[]; examples: RikiExample[] };
 export type RikiGrammarLesson = { lesson: number; title: string; points: RikiGrammarPoint[] };
@@ -29,6 +32,7 @@ export type RikiTestKind = 'kanji' | 'review' | 'midterm';
 export type RikiTest = { id: number; title: string; kind: RikiTestKind; lessons: [number, number] | null; groups: RikiExerciseGroup[] };
 
 export const rikiWords = vocabularyData.words as RikiWord[];
+export const rikiKanji = kanjiData.lessons as { lesson: number; sets: RikiKanjiSet[] }[];
 export const rikiGrammar = grammarData.lessons as RikiGrammarLesson[];
 export const rikiPassages = readingData.passages as RikiPassage[];
 export const rikiExercises = exerciseData.exercises as RikiExercise[];
@@ -37,6 +41,7 @@ export const rikiLessonTitles = new Map(vocabularyData.lessons.map(item => [item
 export const rikiLessons = [...rikiLessonTitles.keys()].sort((a, b) => a - b);
 
 export const wordsOf = (lesson: number) => rikiWords.filter(word => word.lesson === lesson);
+export const kanjiOf = (lesson: number) => rikiKanji.find(item => item.lesson === lesson)?.sets ?? [];
 export const grammarOf = (lesson: number) => rikiGrammar.find(item => item.lesson === lesson)?.points ?? [];
 export const passageOf = (lesson: number) => rikiPassages.find(item => item.lesson === lesson);
 export const exercisesOf = (lesson: number) => rikiExercises.filter(item => item.lesson === lesson);

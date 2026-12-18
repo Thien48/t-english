@@ -18,3 +18,6 @@
 .transcript p { margin: 0; }
 .tests { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
 .tests > button { flex: 1 1 auto; min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius-control); }
+.kanjiList { margin: 0 0 12px; }
+.plainTile h4 { font-size: inherit; }
+.play { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; }

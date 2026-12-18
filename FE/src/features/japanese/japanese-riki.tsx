@@ -1,28 +1,35 @@
 "use client";
 
-import { useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Gamepad2 } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
+import { japaneseGameCopy } from '@/i18n/japanese-game';
 import { useLocale } from '@/i18n/locale-provider';
 import { japaneseRikiCopy } from '@/i18n/japanese-riki';
 import { ComprehensionQuestions, LessonPicker } from './comprehension-ui';
 import { KanjiFurigana } from './kanji-furigana';
+import { KanjiSheet } from './kanji-sheet';
+import { kanjiSheets } from './kanji-sheets';
+import sheetStyles from './kanji-sheet.module.css';
 import { ReadingPassageText } from './reading-passage-text';
 import sentenceData from './data/riki-reading-sentences.json';
 import type { ReadingSentence } from './reading-passage-text';
 import { plainText } from './minna-reading';
 import { AudioStatus, PageHead, SpeakButton, type Speech } from './minna-ui';
-import { choiceQuestions, exercisesOf, grammarOf, openQuestions, passageOf, rikiGrammar, rikiLessons, rikiLessonTitles, rikiPassages, rikiTests, rikiWords, wordsOf, type RikiExercise, type RikiExerciseGroup, type RikiPassage, type RikiTest } from './riki-n5';
+import { choiceQuestions, exercisesOf, grammarOf, kanjiOf, openQuestions, passageOf, rikiGrammar, rikiLessons, rikiLessonTitles, rikiPassages, rikiTests, rikiWords, wordsOf, type RikiExercise, type RikiExerciseGroup, type RikiKanjiSet, type RikiPassage, type RikiTest } from './riki-n5';
 import { useJapaneseSpeech } from './use-japanese-speech';
 import styles from './japanese-minna.module.css';
 import reading from './japanese-reading.module.css';
 import riki from './japanese-riki.module.css';
 
-type Part = 'vocabulary' | 'grammar' | 'reading' | 'exercises' | 'tests';
+type Part = 'vocabulary' | 'kanji' | 'grammar' | 'reading' | 'exercises' | 'tests';
 type Copy = (typeof japaneseRikiCopy)['vi'];
-const PARTS: Part[] = ['vocabulary', 'grammar', 'reading', 'exercises', 'tests'];
+const PARTS: Part[] = ['vocabulary', 'kanji', 'grammar', 'reading', 'exercises', 'tests'];
 const LEVELS = ['N5'] as const;
+const JapaneseTypingGame = lazy(() => import('./japanese-typing-game'));
+const sheetByCharacter = new Map(kanjiSheets.map(sheet => [sheet.character, sheet]));
 
-/** JPN-018: the Riki N5 course by lesson, with vocabulary, grammar and reading parts. */
+/** JPN-018: the Riki N5 course by lesson, with vocabulary, kanji, grammar and reading parts. */
 export function JapaneseRiki() {
   const { locale } = useLocale();
   const t = japaneseRikiCopy[locale];
@@ -30,8 +37,8 @@ export function JapaneseRiki() {
   const [lesson, setLesson] = useState(rikiLessons[0]);
   const [part, setPart] = useState<Part>('vocabulary');
   const lessonHeading = useRef<HTMLHeadingElement>(null);
-  const words = wordsOf(lesson), points = grammarOf(lesson), passage = passageOf(lesson), exercises = exercisesOf(lesson);
-  const counts: Record<Part, number> = { vocabulary: words.length, grammar: points.length, reading: passage ? 1 : 0, exercises: exercises.reduce((sum, set) => sum + questionCount(set), 0), tests: rikiTests.length };
+  const words = wordsOf(lesson), points = grammarOf(lesson), passage = passageOf(lesson), exercises = exercisesOf(lesson), kanjiSets = kanjiOf(lesson);
+  const counts: Record<Part, number> = { vocabulary: words.length, kanji: kanjiSets.reduce((sum, set) => sum + set.words.length, 0), grammar: points.length, reading: passage ? 1 : 0, exercises: exercises.reduce((sum, set) => sum + questionCount(set), 0), tests: rikiTests.length };
   const nextLesson = rikiLessons[rikiLessons.indexOf(lesson) + 1];
   const pointTotal = rikiGrammar.reduce((sum, item) => sum + item.points.length, 0);
 
@@ -70,6 +77,8 @@ export function JapaneseRiki() {
       </li>)}
     </ul>}
 
+    {part === 'kanji' && <RikiKanji key={lesson} lesson={lesson} sets={kanjiSets} t={t} speech={speech} />}
+
     {part === 'grammar' && <AppCard as="section" className={riki.grammar} aria-label={`${t.grammar} · ${t.lesson(lesson)}`}>
       {points.map((point, index) => <article key={`${lesson}-${index}`} className={styles.pattern}>
         <h3 className={styles.patternHead}><strong lang="ja" className={styles.jp}><KanjiFurigana text={point.pattern} /></strong><span lang="vi">{point.meaning}</span></h3>
@@ -91,6 +100,58 @@ export function JapaneseRiki() {
 
     {part === 'tests' && <RikiTests lesson={lesson} t={t} speech={speech} />}
   </section>;
+}
+
+/** The lesson's kanji as the same study tiles as the Kanji catalog, then the words Riki drills them with. */
+function RikiKanji({ lesson, sets, t, speech }: { lesson: number; sets: RikiKanjiSet[]; t: Copy; speech: ReturnType<typeof useJapaneseSpeech> }) {
+  const { locale } = useLocale();
+  const [selected, setSelected] = useState<string[]>([]);
+  const [playing, setPlaying] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
+  useEffect(() => {
+    if (!playing && restoreFocus.current) { trigger.current?.focus(); restoreFocus.current = false; }
+  }, [playing]);
+  const sheets = sets.flatMap(set => set.kanji).flatMap(char => sheetByCharacter.get(char) ?? []);
+  const toggle = (id: string) => setSelected(current => current.includes(id) ? current.filter(value => value !== id) : [...current, id]);
+  const practice = selected.length > 0 ? selected : sheets.map(sheet => sheet.id);
+  if (playing) return <Suspense fallback={<p role="status">…</p>}><JapaneseTypingGame selected={practice} onExit={() => setPlaying(false)} /></Suspense>;
+
+  return <>
+    {practice.length > 0 && <button ref={trigger} type="button" className={`${styles.button} ${riki.play}`} onClick={() => { speech.stop(); restoreFocus.current = true; setPlaying(true); }}>
+      <Gamepad2 size={18} aria-hidden="true" />{japaneseGameCopy[locale].open} · {practice.length}
+    </button>}
+    {sets.map(set => <section key={set.range} aria-label={`${t.kanji} · ${t.kanjiRange(set.range)}`}>
+      <h3 className={styles.label}>{t.kanjiRange(set.range)}</h3>
+      {set.kanji.length > 0 && <div className={`${sheetStyles.list} ${riki.kanjiList}`} role="group" aria-label={t.lessonKanji}>
+        {set.kanji.map(char => {
+          const sheet = sheetByCharacter.get(char);
+          if (sheet) return <KanjiSheet key={char} sheet={sheet} locale={locale} selected={selected.includes(sheet.id)} onToggle={() => toggle(sheet.id)} speech={speech} audioError={Boolean(speech.error)} />;
+          // Kanji outside the app's catalog have no full sheet yet: show what Riki gives for the character itself.
+          const own = set.words.find(word => word.word === char);
+          return <AppCard key={char} as="article" className={`${sheetStyles.tile} ${riki.plainTile}`} data-kanji-plain={char}>
+            <h4 className={sheetStyles.tileTitle}><span lang="ja" className={sheetStyles.tileKanji}>{char}</span>{own && <span className={sheetStyles.hanViet}>{own.hanViet}</span>}</h4>
+            {own && <p className={sheetStyles.tileMeaning} lang="vi">{own.meaning}</p>}
+          </AppCard>;
+        })}
+      </div>}
+      <ul className={styles.rows}>
+        {set.words.map((word, index) => <li key={`${word.word}-${word.reading}-${index}`}>
+          <article className={styles.row}>
+            <div className={styles.rowTerm}>
+              <h4 lang="ja" className={`${styles.wordMain} ${styles.jp}`}>{word.word}</h4>
+              <p lang="ja" className={`${styles.reading} ${styles.jp}`}>{word.reading}</p>
+            </div>
+            <div className={styles.rowSpeak}><SpeakButton id={`riki-kanji-${lesson}-${set.range}-${index}`} text={word.reading} label={`${t.listen} ${word.word}`} speech={speech} /></div>
+            <div className={styles.rowMeaning}>
+              <p lang="vi" className={styles.meaning}>{word.meaning}</p>
+              <p className={styles.muted}>{t.hanViet}: <span lang="vi">{word.hanViet}</span></p>
+            </div>
+          </article>
+        </li>)}
+      </ul>
+    </section>)}
+  </>;
 }
 
 function RikiReading({ passage, t, speech, onNext }: { passage: RikiPassage; t: Copy; speech: Speech; onNext?: () => void }) {

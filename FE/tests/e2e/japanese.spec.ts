@@ -25,7 +25,7 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark']) for
     await page.getByRole('button', { name: 'Chọn kết quả tìm kiếm' }).click();
     await expect(page.getByRole('button', { name: 'Bỏ chọn 国' })).toHaveAttribute('aria-pressed', 'true');
     await search.fill('');
-    await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('1 / 190');
+    await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('1 / 204');
     await search.fill('zzzz');
     await expect(page.getByText('Không tìm thấy chữ phù hợp.')).toBeVisible();
     await search.fill('');
@@ -57,11 +57,11 @@ test('home redirects safely when the Spring profile endpoint cannot connect', as
   expect(browserErrors).toEqual([]);
 });
 
-test('full catalog groups, pagination and filtered selection preserve the exact 102-character scope', async ({ page }) => {
+test('full catalog groups, pagination and filtered selection preserve the exact 116-character scope', async ({ page }) => {
   await page.goto('/guest/japanese');
-  await expect(page.getByText('102 chữ · 8 cụm', { exact: true })).toBeVisible();
+  await expect(page.getByText('116 chữ · 9 cụm', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Chọn kết quả tìm kiếm', exact: true }).click();
-  await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('102 / 190');
+  await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('116 / 204');
   await page.getByRole('button', { name: 'Trang sau', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Bỏ chọn 日', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.locator('[data-selection-bar]').getByRole('button', { name: 'Bỏ chọn', exact: true }).click();
@@ -74,7 +74,7 @@ test('full catalog groups, pagination and filtered selection preserve the exact 
   await page.getByRole('searchbox').fill('会');
   await page.getByRole('button', { name: 'Chọn kết quả tìm kiếm', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Bỏ chọn 会', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('1 / 190');
+  await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('1 / 204');
   await page.getByRole('searchbox').fill('');
   // JPN-015: the N4 switch shows the 88 kanji of Minna lessons 26-50 in five lesson-range groups.
   const levels = page.getByRole('group', { name: 'Cấp độ JLPT' });

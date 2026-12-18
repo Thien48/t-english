@@ -46,7 +46,7 @@ describe('Minna lesson content', () => {
 
   it('keeps stroke data and lesson mapping aligned with the kanji catalog', () => {
     const characters = new Set(kanjiSheets.map(sheet => sheet.character));
-    expect(kanjiSheets).toHaveLength(192);
+    expect(kanjiSheets).toHaveLength(206);
     for (const [character, data] of Object.entries(strokes.strokes)) {
       expect(characters.has(character), character).toBe(true);
       expect(data.paths.length).toBe(data.numbers.length);

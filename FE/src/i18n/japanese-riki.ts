@@ -4,7 +4,8 @@ import type { Locale } from './messages';
 type Copy = {
   title: string; intro: string; meta: (words: number, points: number, passages: number) => string;
   level: string; lessons: string; lesson: (n: number) => string;
-  parts: string; vocabulary: string; grammar: string; reading: string;
+  parts: string; vocabulary: string; kanji: string; grammar: string; reading: string;
+  lessonKanji: string; kanjiRange: (range: string) => string; hanViet: string;
   listen: string; notes: string; examples: string; noPassage: string; focus: string;
   showTranslation: string; hideTranslation: string; translation: string; translationNote: string;
   questions: string; question: (n: number, total: number) => string; answer: string; yourAnswer: string;
@@ -17,10 +18,10 @@ type Copy = {
 
 export const japaneseRikiCopy: Record<Locale, Copy> = {
   vi: {
-    title: 'Khóa Riki N5', intro: 'Từ vựng, ngữ pháp và bài đọc theo 25 bài của khóa Riki Nihongo N5. Chọn bài, rồi chọn phần muốn học.',
+    title: 'Khóa Riki N5', intro: 'Từ vựng, kanji, ngữ pháp và bài đọc theo 25 bài của khóa Riki Nihongo N5. Chọn bài, rồi chọn phần muốn học.',
     meta: (w, g, p) => `${w} từ · ${g} mẫu ngữ pháp · ${p} bài đọc`,
     level: 'Cấp độ JLPT', lessons: 'Chọn bài', lesson: n => `Bài ${n}`,
-    parts: 'Phần học', vocabulary: 'Từ vựng', grammar: 'Ngữ pháp', reading: 'Đọc hiểu',
+    parts: 'Phần học', vocabulary: 'Từ vựng', kanji: 'Kanji', lessonKanji: 'Chữ học trong bài', kanjiRange: r => `Chữ số ${r}`, hanViet: 'Hán Việt', grammar: 'Ngữ pháp', reading: 'Đọc hiểu',
     listen: 'Nghe', notes: 'Chú ý', examples: 'Ví dụ', noPassage: 'Bài này không có bài đọc dạng chữ (bản gốc chỉ có bảng và hình).', focus: 'Mẫu câu trong bài',
     showTranslation: 'Xem bản dịch', hideTranslation: 'Ẩn bản dịch', translation: 'Bản dịch tiếng Việt', translationNote: 'Bản dịch do AI viết',
     questions: 'Câu hỏi', question: (n, total) => `Câu ${n}/${total}`, answer: 'Đáp án', yourAnswer: 'Bạn chọn', correct: 'Đúng', incorrect: 'Chưa đúng',
@@ -32,10 +33,10 @@ export const japaneseRikiCopy: Record<Locale, Copy> = {
     testSource: 'Đề và đáp án từ các bài kiểm tra Riki bạn đã làm · Giải thích do AI viết; phần nghe và câu dựa vào hình đã được bỏ',
   },
   en: {
-    title: 'Riki N5 course', intro: 'Vocabulary, grammar and reading for the 25 lessons of the Riki Nihongo N5 course. Pick a lesson, then a part.',
+    title: 'Riki N5 course', intro: 'Vocabulary, kanji, grammar and reading for the 25 lessons of the Riki Nihongo N5 course. Pick a lesson, then a part.',
     meta: (w, g, p) => `${w} words · ${g} grammar points · ${p} passages`,
     level: 'JLPT level', lessons: 'Choose a lesson', lesson: n => `Lesson ${n}`,
-    parts: 'Part', vocabulary: 'Vocabulary', grammar: 'Grammar', reading: 'Reading',
+    parts: 'Part', vocabulary: 'Vocabulary', kanji: 'Kanji', lessonKanji: 'Kanji in this lesson', kanjiRange: r => `Kanji ${r}`, hanViet: 'Sino-Vietnamese', grammar: 'Grammar', reading: 'Reading',
     listen: 'Listen', notes: 'Notes', examples: 'Examples', noPassage: 'This lesson has no text passage (the original is only tables and pictures).', focus: 'Patterns used',
     showTranslation: 'Show translation', hideTranslation: 'Hide translation', translation: 'Vietnamese translation', translationNote: 'Translation written by AI',
     questions: 'Questions', question: (n, total) => `Question ${n}/${total}`, answer: 'Answer', yourAnswer: 'Your choice', correct: 'Correct', incorrect: 'Not quite',
@@ -47,10 +48,10 @@ export const japaneseRikiCopy: Record<Locale, Copy> = {
     testSource: 'Questions and answers from the Riki tests you completed · Explanations written by AI; listening and picture-based items were left out',
   },
   es: {
-    title: 'Curso Riki N5', intro: 'Vocabulario, gramática y lectura de las 25 lecciones del curso Riki Nihongo N5. Elige una lección y luego una parte.',
+    title: 'Curso Riki N5', intro: 'Vocabulario, kanji, gramática y lectura de las 25 lecciones del curso Riki Nihongo N5. Elige una lección y luego una parte.',
     meta: (w, g, p) => `${w} palabras · ${g} estructuras · ${p} textos`,
     level: 'Nivel JLPT', lessons: 'Elige una lección', lesson: n => `Lección ${n}`,
-    parts: 'Parte', vocabulary: 'Vocabulario', grammar: 'Gramática', reading: 'Lectura',
+    parts: 'Parte', vocabulary: 'Vocabulario', kanji: 'Kanji', lessonKanji: 'Kanji de la lección', kanjiRange: r => `Kanji ${r}`, hanViet: 'Sino-vietnamita', grammar: 'Gramática', reading: 'Lectura',
     listen: 'Escuchar', notes: 'Notas', examples: 'Ejemplos', noPassage: 'Esta lección no tiene texto de lectura (el original solo tiene tablas e imágenes).', focus: 'Estructuras usadas',
     showTranslation: 'Ver traducción', hideTranslation: 'Ocultar traducción', translation: 'Traducción al vietnamita', translationNote: 'Traducción escrita por IA',
     questions: 'Preguntas', question: (n, total) => `Pregunta ${n}/${total}`, answer: 'Respuesta', yourAnswer: 'Tu elección', correct: 'Correcto', incorrect: 'Incorrecto',
@@ -62,10 +63,10 @@ export const japaneseRikiCopy: Record<Locale, Copy> = {
     testSource: 'Preguntas y respuestas de los exámenes de Riki que completaste · Explicaciones escritas por IA; se omitieron la parte auditiva y las preguntas con imágenes',
   },
   ja: {
-    title: 'Riki N5コース', intro: 'Riki Nihongo N5コース全25課の語彙・文法・読解です。課を選んでから、学ぶ部分を選びましょう。',
+    title: 'Riki N5コース', intro: 'Riki Nihongo N5コース全25課の語彙・漢字・文法・読解です。課を選んでから、学ぶ部分を選びましょう。',
     meta: (w, g, p) => `${w}語 · 文型${g} · 読解${p}本`,
     level: 'JLPTレベル', lessons: '課を選ぶ', lesson: n => `第${n}課`,
-    parts: '学ぶ部分', vocabulary: '語彙', grammar: '文法', reading: '読解',
+    parts: '学ぶ部分', vocabulary: '語彙', kanji: '漢字', lessonKanji: 'この課の漢字', kanjiRange: r => `漢字${r}`, hanViet: '漢越音', grammar: '文法', reading: '読解',
     listen: '聞く', notes: '注意', examples: '例文', noPassage: 'この課には文章の読解がありません（原本は表と絵だけです）。', focus: 'この課の文型',
     showTranslation: '訳を表示', hideTranslation: '訳を隠す', translation: 'ベトナム語訳', translationNote: '訳はAIが作成',
     questions: '問題', question: (n, total) => `問${n}/${total}`, answer: '正解', yourAnswer: 'あなたの答え', correct: '正解', incorrect: '不正解',

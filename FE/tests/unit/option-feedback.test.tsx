@@ -100,7 +100,7 @@ describe('stored multiple-choice banks have a note per wrong option', () => {
   });
   it('Riki exercises, tests and reading', () => {
     const items = [...rikiExercises, ...rikiTests].flatMap(set => set.groups.flatMap(group => group.questions));
-    expect(items).toHaveLength(634 + 209);
+    expect(items).toHaveLength(1274 + 209);
     for (const item of items) { expect(hasOptionNotes(item), item.question).toBe(true); expect(item.explanation, item.question).toBeTruthy(); }
     const reading = rikiPassages.flatMap(passage => choiceQuestions(passage.questions));
     expect(reading).toHaveLength(48);

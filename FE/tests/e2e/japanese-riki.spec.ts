@@ -61,8 +61,14 @@ for (const theme of ['light', 'dark'] as const) for (const size of ['M', 'L'] as
     await expect(page.getByRole('button', { name: 'Bài 10', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByRole('button', { name: 'Xem đáp án' })).toHaveCount(0);
 
-    // Exercises: lesson 10 has none yet; lesson 1 homework has an instruction, a listening item and its transcript.
+    await parts.getByRole('button', { name: /Kanji/ }).click();
+    await expect(page.getByRole('group', { name: 'Chữ học trong bài' })).toBeVisible();
+    await checks(page);
+    await page.screenshot({ path: info.outputPath(`riki-kanji-${theme}-${size}.png`), fullPage: true });
+
+    // Exercises: lesson 22 has none yet; lesson 1 homework has an instruction, a listening item and its transcript.
     await parts.getByRole('button', { name: /Bài tập/ }).click();
+    await page.getByRole('button', { name: 'Bài 22', exact: true }).click();
     await expect(page.getByText('Bài này chưa có bài tập kèm đáp án.')).toBeVisible();
     await page.getByRole('button', { name: 'Bài 1', exact: true }).click();
     const sets = page.getByRole('group', { name: 'Bộ bài tập' });

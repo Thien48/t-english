@@ -1,7 +1,7 @@
 {
   "revision": "0d1d3410bec90bd4098a7c72de820543cb4f707c",
-  "catalogCount": 192,
-  "membershipSource": "User-selected 20 groups, 2026-11-14; group 21 added from the user's Minna no Nihongo lesson material, 2026-11-17; N4 groups 31-35 (JLPT N4 kanji first used in Minna lessons 26-50), JPN-015, 2026-12-13",
+  "catalogCount": 206,
+  "membershipSource": "User-selected 20 groups, 2026-11-14; group 21 added from the user's Minna no Nihongo lesson material, 2026-11-17; N4 groups 31-35 (JLPT N4 kanji first used in Minna lessons 26-50), JPN-015, 2026-12-13; group 9 added from the user's Riki N5 kanji lesson sets, 2026-12-18",
   "metadata": {
     "name": "OpenJLPT",
     "version": "0.3.0",
@@ -8636,8 +8636,468 @@
       ],
       "meaningVi": "tôi; riêng tư",
       "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "字",
+        "onyomi": [
+          "ジ"
+        ],
+        "kunyomi": [
+          "あざ",
+          "あざな",
+          "-な"
+        ],
+        "meanings": [
+          "character",
+          "letter",
+          "word",
+          "section of village"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 9,
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "ジ",
+          "word": "字",
+          "wordReading": "じ",
+          "dictionaryId": 1315130,
+          "sentence": "君は字がうまいね。",
+          "furigana": "{君|きみ}は{字|じ}がうまいね。",
+          "kana": "きみはじがうまいね。",
+          "sentenceEn": "You write very neatly, don't you?",
+          "sentenceId": 177217,
+          "sourcePath": "data/json/vocab/n4.json",
+          "targetStart": 2,
+          "targetEnd": 3,
+          "translation": "Chữ của bạn đẹp thật đấy nhỉ.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "chữ, ký tự",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "牛",
+        "onyomi": [
+          "ギュウ"
+        ],
+        "kunyomi": [
+          "うし"
+        ],
+        "meanings": [
+          "cow"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 9,
+      "examples": [],
+      "meaningVi": "con bò",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "犬",
+        "onyomi": [
+          "ケン"
+        ],
+        "kunyomi": [
+          "いぬ",
+          "いぬ-"
+        ],
+        "meanings": [
+          "dog"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 9,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "いぬ",
+          "word": "犬",
+          "wordReading": "いぬ",
+          "dictionaryId": 1258330,
+          "sentence": "その犬はかみついたりしませんよ。",
+          "furigana": "その{犬|いぬ}はかみついたりしませんよ。",
+          "kana": "そのいぬはかみついたりしませんよ。",
+          "sentenceEn": "The dog will not harm you.",
+          "sentenceId": 211003,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 2,
+          "targetEnd": 3,
+          "translation": "Con chó đó sẽ không cắn đâu.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "con chó",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "馬",
+        "onyomi": [
+          "バ",
+          "メ",
+          "マ",
+          "ボ",
+          "モ"
+        ],
+        "kunyomi": [
+          "うま",
+          "ま"
+        ],
+        "meanings": [
+          "horse"
+        ],
+        "level": "N3",
+        "sourcePath": "data/json/kanji/n3.json"
+      },
+      "groupId": 9,
+      "examples": [],
+      "meaningVi": "con ngựa",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "者",
+        "onyomi": [
+          "シャ"
+        ],
+        "kunyomi": [
+          "もの"
+        ],
+        "meanings": [
+          "someone",
+          "person"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 9,
+      "examples": [],
+      "meaningVi": "người (làm việc gì đó)",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "言",
+        "onyomi": [
+          "ゲン",
+          "ゴン"
+        ],
+        "kunyomi": [
+          "い.う",
+          "こと"
+        ],
+        "meanings": [
+          "say",
+          "word"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 9,
+      "examples": [],
+      "meaningVi": "nói, lời nói",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "米",
+        "onyomi": [
+          "ベイ",
+          "マイ",
+          "メエトル"
+        ],
+        "kunyomi": [
+          "こめ",
+          "よね"
+        ],
+        "meanings": [
+          "rice",
+          "USA",
+          "metre"
+        ],
+        "level": "N3",
+        "sourcePath": "data/json/kanji/n3.json"
+      },
+      "groupId": 9,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "こめ",
+          "word": "米",
+          "wordReading": "こめ",
+          "dictionaryId": 1508750,
+          "sentence": "日本人は米を食べて生きている。",
+          "furigana": "{日本人|にほんじん}は{米|こめ}を{食|た}べて{生|い}きている。",
+          "kana": "にほんじんはこめをたべていきている。",
+          "sentenceEn": "The Japanese live on rice.",
+          "sentenceId": 122230,
+          "sourcePath": "data/json/vocab/n4.json",
+          "targetStart": 4,
+          "targetEnd": 5,
+          "translation": "Người Nhật sống bằng cách ăn gạo.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "gạo",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "肉",
+        "onyomi": [
+          "ニク"
+        ],
+        "kunyomi": [
+          "しし"
+        ],
+        "meanings": [
+          "meat"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 9,
+      "examples": [
+        {
+          "kind": "On",
+          "reading": "ニク",
+          "word": "肉",
+          "wordReading": "にく",
+          "dictionaryId": 1463520,
+          "sentence": "お肉は食べられません。",
+          "furigana": "お{肉|にく}は{食|た}べられません。",
+          "kana": "おにくはたべられません。",
+          "sentenceEn": "I can't eat meat.",
+          "sentenceId": 226787,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 1,
+          "targetEnd": 2,
+          "translation": "Tôi không ăn được thịt.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "thịt",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "好",
+        "onyomi": [
+          "コウ"
+        ],
+        "kunyomi": [
+          "この.む",
+          "す.く",
+          "よ.い",
+          "い.い"
+        ],
+        "meanings": [
+          "fond",
+          "pleasing",
+          "like something"
+        ],
+        "level": "N3",
+        "sourcePath": "data/json/kanji/n3.json"
+      },
+      "groupId": 9,
+      "examples": [],
+      "meaningVi": "thích, ưa",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "寺",
+        "onyomi": [
+          "ジ"
+        ],
+        "kunyomi": [
+          "てら"
+        ],
+        "meanings": [
+          "Buddhist temple"
+        ],
+        "level": "N2",
+        "sourcePath": "data/json/kanji/n2.json"
+      },
+      "groupId": 9,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "てら",
+          "word": "寺",
+          "wordReading": "てら",
+          "dictionaryId": 1315240,
+          "sentence": "以前はちょうどここにお寺があった。",
+          "furigana": "{以前|いぜん}はちょうどここにお{寺|てら}があった。",
+          "kana": "いぜんはちょうどここにおてらがあった。",
+          "sentenceEn": "There used to be a temple right here.",
+          "sentenceId": 191178,
+          "sourcePath": "data/json/vocab/n4.json",
+          "targetStart": 11,
+          "targetEnd": 12,
+          "translation": "Trước đây ngay chỗ này có một ngôi chùa.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "chùa",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "町",
+        "onyomi": [
+          "チョウ"
+        ],
+        "kunyomi": [
+          "まち"
+        ],
+        "meanings": [
+          "town",
+          "village",
+          "block",
+          "street"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 9,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "まち",
+          "word": "町",
+          "wordReading": "まち",
+          "dictionaryId": 1603990,
+          "sentence": "その町はロンドンのすぐ北にある。",
+          "furigana": "その{町|まち}はロンドンのすぐ{北|きた}にある。",
+          "kana": "そのまちはロンドンのすぐきたにある。",
+          "sentenceEn": "The town lies just above London.",
+          "sentenceId": 207801,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 2,
+          "targetEnd": 3,
+          "translation": "Thị trấn đó nằm ngay phía bắc London.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "thị trấn, khu phố",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "病",
+        "onyomi": [
+          "ビョウ",
+          "ヘイ"
+        ],
+        "kunyomi": [
+          "や.む",
+          "-や.み",
+          "やまい"
+        ],
+        "meanings": [
+          "ill",
+          "sick"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 9,
+      "examples": [],
+      "meaningVi": "bệnh, ốm",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "回",
+        "onyomi": [
+          "カイ",
+          "エ"
+        ],
+        "kunyomi": [
+          "まわ.る",
+          "-まわ.る",
+          "-まわ.り",
+          "まわ.す",
+          "-まわ.す",
+          "まわ.し-",
+          "-まわ.し",
+          "もとお.る",
+          "か.える"
+        ],
+        "meanings": [
+          "-times",
+          "round",
+          "game",
+          "revolve",
+          "counter for occurrences"
+        ],
+        "level": "N3",
+        "sourcePath": "data/json/kanji/n3.json"
+      },
+      "groupId": 9,
+      "examples": [],
+      "meaningVi": "lần; quay vòng",
+      "review_status": "ai-generated"
+    },
+    {
+      "source": {
+        "character": "同",
+        "onyomi": [
+          "ドウ"
+        ],
+        "kunyomi": [
+          "おな.じ"
+        ],
+        "meanings": [
+          "same",
+          "agree",
+          "equal"
+        ],
+        "level": "N4",
+        "sourcePath": "data/json/kanji/n4.json"
+      },
+      "groupId": 9,
+      "examples": [
+        {
+          "kind": "Kun",
+          "reading": "おな.じ",
+          "word": "同じ",
+          "wordReading": "おなじ",
+          "dictionaryId": 1451750,
+          "sentence": "この木はあの木とほぼ同じ高さだ。",
+          "furigana": "この{木|き}はあの{木|き}とほぼ{同|おな}じ{高|たか}さだ。",
+          "kana": "このきはあのきとほぼおなじたかさだ。",
+          "sentenceEn": "This tree is about as high as that one.",
+          "sentenceId": 219452,
+          "sourcePath": "data/json/vocab/n5.json",
+          "targetStart": 10,
+          "targetEnd": 12,
+          "translation": "Cái cây này cao gần bằng cái cây kia.",
+          "review_status": "source",
+          "translation_review_status": "ai-generated"
+        }
+      ],
+      "meaningVi": "giống nhau, cùng",
+      "review_status": "ai-generated"
     }
   ],
   "enrichedAt": "2026-12-13T16:29:12.601Z",
-  "appendedAt": "2026-12-13T15:40:57.678Z"
+  "appendedAt": "2026-12-18T07:08:16.601Z"
 }

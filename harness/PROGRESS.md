@@ -2,6 +2,18 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2026-12-17 — JPN-018: kanji by lesson added to the Riki N5 course (V2 open)
+
+- User request. New "Kanji" part per lesson (25 lessons, 420 words from Riki's kanji flashcards: word, reading, meaning, Sino-Vietnamese) in riki-n5-kanji.json; Riki's "lesson 26" set is under lesson 25.
+- PASS (dirty tree): lint, typecheck, riki/option-feedback/sentence-translation units 32/32, japanese-riki e2e 12/12 (desktop, tablet, mobile; L text, light/dark, axe). Full suites not run.
+- Follow-up (user request): the Kanji part now uses the Kanji catalog's study tiles (select, full sheet with On/Kun and stroke order where data exists, typing game). 111 of 125 characters have sheets; 字牛犬馬者言米肉好寺町病回同 show a plain tile. Lint, typecheck, riki units 12/12, riki e2e 12/12.
+
+## 2026-12-17 — JPN-018: Riki exercises for lessons 10-21 added (V2 open)
+
+- At the user's request the unsubmitted Riki exercise sets of lessons 10-21 were submitted on their account and collected from the review pages: 640 items in 34 sets (exercise total 1274). Existing sets unchanged.
+- Dropped: items needing a picture or an uncaptured passage, listening items without a transcript. A second listening attempt (approved by the user) confirmed the keys; lessons 10-21 now have 29 listening items (13, 14 and 19 none). Where Riki gave no transcript for a choose-the-sentence item, speech plays the correct option. AI-written explanations/notes and group instructions are labelled or noted in reviewNote. Lessons 22-25 have no exercises yet.
+- PASS on 703586c (dirty tree): lint, typecheck, riki/option-feedback/sentence-translation units 30/30, japanese-riki desktop e2e 4/4. Not run: full suites, phone/tablet. Not committed.
+
 ## 2026-12-17 — CONTENT-018: English wrong-option notes, Vietnamese first (V2 open)
 
 - User chose Vietnamese first. Every stored English multiple-choice bank now has an AI-labelled `vi` note per wrong option: reading lessons (incl. TOEIC/IELTS), exam reading (492), listening lessons and sets, grammar drills, full TOEIC (200) and full IELTS choice (75). Lesson document schemas accept the optional notes. `en`/`es` notes remain open (AC2 is not fully met).
@@ -623,3 +635,9 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 - User confirmed Minna N5/N4 and Riki N5. Added one shared sentence reader with independent reveals, localized controls and explicit pairs for all 73 passages (673 units). Whole-passage translation remains available. CONTENT-018 paused with its uncommitted work preserved.
 - PASS 20 focused unit/component tests, scoped lint, typecheck and 36 affected browser tests with axe across desktop/tablet/mobile and light/dark. Six screenshots inspected. First build/typecheck failures corrected. Full unit/full frontend not run. Global harness still fails on missing/changed historical evidence.
 - V1 passed; V2 translation/UI review pending. No commit/push. Details in docs/reviews/jpn-019-sentence-translation.md.
+
+## 2026-12-18 — JPN-018: 14 missing kanji added to the Kanji catalog (V2 open)
+
+- User request. 字牛犬馬者言米肉好寺町病回同 now have catalog records (study group 9 "Bổ sung (Riki)", N5 page 102 -> 116 kanji / 9 groups, catalog 190 -> 204, 343 game targets), full sheets (On/Kun words, examples, Han-Viet) and KanjiVG stroke order, so the Riki Kanji part shows full tiles for 124 of 125 characters (田 keeps its old sheet-only state).
+- Sources (fetched into a scratch dir, sha256 checked against the pinned snapshot): OpenJLPT rev 0d1d3410 kanji n5-n1 + vocab n5/n4 (CC BY-SA 4.0), KanjiVG commit 9b39713 (CC BY-SA 3.0). New script FE/scripts/append-japanese-kanji-riki.mjs; sheets rebuilt with build-kanji-sheets.mjs (the 192 older sheets are byte-identical); Hán Việt, word meanings, 14 meanings, 7 sentence translations and 17 original example sentences are AI-written and need review. Tatoeba 122996 (maggots) skipped on purpose.
+- Tests updated for the larger catalog (catalog/enrichment/minna-content unit counts; e2e japanese/sheet/game counts) and a Riki test that every course kanji has sheet, catalog entry and strokes. PASS: lint, typecheck, 4 affected unit files, japanese-riki/japanese/sheet/game e2e desktop+mobile. japanese.spec.ts "speak exact kana" fails with and without this change (pre-existing). Full suites not run.

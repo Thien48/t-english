@@ -20,7 +20,9 @@
     "赤":"màu đỏ", "青":"màu xanh", "正":"đúng, chính", "近":"gần", "屋":"nhà, mái nhà; cửa hàng", "海":"biển", "飯":"cơm, bữa ăn", "工":"công, thủ công", "待":"chờ đợi", "発":"phát, xuất phát",
     "明":"sáng, rõ", "世":"đời, thế gian", "界":"giới, thế giới", "院":"viện", "持":"cầm, mang", "答":"trả lời", "死":"chết", "心":"tim, tấm lòng", "代":"thay thế; thời đại; tiền", "着":"đến; mặc",
     "重":"nặng; quan trọng", "以":"lấy, dùng (dĩ)", "計":"đo, tính; kế hoạch", "体":"cơ thể", "切":"cắt", "洋":"đại dương; phương Tây", "急":"gấp, khẩn cấp", "理":"lý, lý lẽ", "集":"tập hợp", "別":"khác, riêng",
-    "医":"y, chữa bệnh", "音":"âm thanh", "楽":"vui; âm nhạc", "自":"tự mình", "旅":"du lịch, chuyến đi", "館":"tòa nhà lớn, quán", "送":"gửi, tiễn", "私":"tôi; riêng tư"
+    "医":"y, chữa bệnh", "音":"âm thanh", "楽":"vui; âm nhạc", "自":"tự mình", "旅":"du lịch, chuyến đi", "館":"tòa nhà lớn, quán", "送":"gửi, tiễn", "私":"tôi; riêng tư",
+    "字":"chữ, ký tự", "牛":"con bò", "犬":"con chó", "馬":"con ngựa", "者":"người (làm việc gì đó)", "言":"nói, lời nói", "米":"gạo", "肉":"thịt",
+    "好":"thích, ưa", "寺":"chùa", "町":"thị trấn, khu phố", "病":"bệnh, ốm", "回":"lần; quay vòng", "同":"giống nhau, cùng"
   },
   "sentences": {
     "218179":"Đây là nhà hàng Ấn Độ tốt nhất Tokyo.",
@@ -214,6 +216,13 @@
     "230965": "Cậu bé đó hay đi làm việc vặt giúp nhà.",
     "235197": "Cô ấy đã thuê một căn hộ gồm 4 phòng.",
     "236141": "Hãy viết bài văn với đề tài \"Tình bạn\".",
-    "1772250": "Sáng hôm sau tôi sẽ lên đường đi Paris."
+    "1772250": "Sáng hôm sau tôi sẽ lên đường đi Paris.",
+    "177217": "Chữ của bạn đẹp thật đấy nhỉ.",
+    "211003": "Con chó đó sẽ không cắn đâu.",
+    "122230": "Người Nhật sống bằng cách ăn gạo.",
+    "191178": "Trước đây ngay chỗ này có một ngôi chùa.",
+    "207801": "Thị trấn đó nằm ngay phía bắc London.",
+    "219452": "Cái cây này cao gần bằng cái cây kia.",
+    "226787": "Tôi không ăn được thịt."
   }
 }

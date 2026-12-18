@@ -193,7 +193,21 @@
   "旅": "LỮ",
   "館": "QUÁN",
   "送": "TỐNG",
-  "私": "TƯ"
+  "私": "TƯ",
+  "字": "TỰ",
+  "牛": "NGƯU",
+  "犬": "KHUYỂN",
+  "馬": "MÃ",
+  "者": "GIẢ",
+  "言": "NGÔN",
+  "米": "MỄ",
+  "肉": "NHỤC",
+  "好": "HẢO",
+  "寺": "TỰ",
+  "町": "ĐINH",
+  "病": "BỆNH",
+  "回": "HỒI",
+  "同": "ĐỒNG"
  },
  "excludeWords": {
   "一": [
@@ -691,6 +705,316 @@
     "reading": "まなぶ",
     "kanjiReading": "まな.ぶ"
    }
+  ],
+  "字": [
+   {
+    "kind": "On",
+    "word": "漢字",
+    "reading": "かんじ",
+    "kanjiReading": "ジ"
+   },
+   {
+    "kind": "On",
+    "word": "数字",
+    "reading": "すうじ",
+    "kanjiReading": "ジ"
+   }
+  ],
+  "牛": [
+   {
+    "kind": "On",
+    "word": "牛肉",
+    "reading": "ぎゅうにく",
+    "kanjiReading": "ギュウ"
+   },
+   {
+    "kind": "On",
+    "word": "牛乳",
+    "reading": "ぎゅうにゅう",
+    "kanjiReading": "ギュウ"
+   },
+   {
+    "kind": "Kun",
+    "word": "牛",
+    "reading": "うし",
+    "kanjiReading": "うし"
+   }
+  ],
+  "犬": [
+   {
+    "kind": "Kun",
+    "word": "犬",
+    "reading": "いぬ",
+    "kanjiReading": "いぬ"
+   },
+   {
+    "kind": "Kun",
+    "word": "子犬",
+    "reading": "こいぬ",
+    "kanjiReading": "いぬ"
+   },
+   {
+    "kind": "On",
+    "word": "愛犬",
+    "reading": "あいけん",
+    "kanjiReading": "ケン"
+   }
+  ],
+  "馬": [
+   {
+    "kind": "On",
+    "word": "競馬",
+    "reading": "けいば",
+    "kanjiReading": "バ"
+   },
+   {
+    "kind": "On",
+    "word": "乗馬",
+    "reading": "じょうば",
+    "kanjiReading": "バ"
+   },
+   {
+    "kind": "Kun",
+    "word": "馬",
+    "reading": "うま",
+    "kanjiReading": "うま"
+   },
+   {
+    "kind": "Kun",
+    "word": "子馬",
+    "reading": "こうま",
+    "kanjiReading": "うま"
+   }
+  ],
+  "者": [
+   {
+    "kind": "On",
+    "word": "医者",
+    "reading": "いしゃ",
+    "kanjiReading": "シャ"
+   },
+   {
+    "kind": "On",
+    "word": "学者",
+    "reading": "がくしゃ",
+    "kanjiReading": "シャ"
+   },
+   {
+    "kind": "Kun",
+    "word": "若者",
+    "reading": "わかもの",
+    "kanjiReading": "もの"
+   },
+   {
+    "kind": "Kun",
+    "word": "者",
+    "reading": "もの",
+    "kanjiReading": "もの"
+   }
+  ],
+  "言": [
+   {
+    "kind": "Kun",
+    "word": "言う",
+    "reading": "いう",
+    "kanjiReading": "い.う"
+   },
+   {
+    "kind": "Kun",
+    "word": "言葉",
+    "reading": "ことば",
+    "kanjiReading": "こと"
+   },
+   {
+    "kind": "On",
+    "word": "言語",
+    "reading": "げんご",
+    "kanjiReading": "ゲン"
+   },
+   {
+    "kind": "On",
+    "word": "伝言",
+    "reading": "でんごん",
+    "kanjiReading": "ゴン"
+   }
+  ],
+  "米": [
+   {
+    "kind": "Kun",
+    "word": "米",
+    "reading": "こめ",
+    "kanjiReading": "こめ"
+   },
+   {
+    "kind": "On",
+    "word": "米国",
+    "reading": "べいこく",
+    "kanjiReading": "ベイ"
+   },
+   {
+    "kind": "On",
+    "word": "白米",
+    "reading": "はくまい",
+    "kanjiReading": "マイ"
+   }
+  ],
+  "肉": [
+   {
+    "kind": "On",
+    "word": "肉",
+    "reading": "にく",
+    "kanjiReading": "ニク"
+   },
+   {
+    "kind": "On",
+    "word": "牛肉",
+    "reading": "ぎゅうにく",
+    "kanjiReading": "ニク"
+   },
+   {
+    "kind": "On",
+    "word": "豚肉",
+    "reading": "ぶたにく",
+    "kanjiReading": "ニク"
+   },
+   {
+    "kind": "On",
+    "word": "鶏肉",
+    "reading": "とりにく",
+    "kanjiReading": "ニク"
+   }
+  ],
+  "好": [
+   {
+    "kind": "Kun",
+    "word": "好き",
+    "reading": "すき",
+    "kanjiReading": "す.く"
+   },
+   {
+    "kind": "Kun",
+    "word": "大好き",
+    "reading": "だいすき",
+    "kanjiReading": "す.く"
+   },
+   {
+    "kind": "On",
+    "word": "好物",
+    "reading": "こうぶつ",
+    "kanjiReading": "コウ"
+   },
+   {
+    "kind": "On",
+    "word": "好意",
+    "reading": "こうい",
+    "kanjiReading": "コウ"
+   }
+  ],
+  "寺": [
+   {
+    "kind": "Kun",
+    "word": "寺",
+    "reading": "てら",
+    "kanjiReading": "てら"
+   },
+   {
+    "kind": "Kun",
+    "word": "お寺",
+    "reading": "おてら",
+    "kanjiReading": "てら"
+   },
+   {
+    "kind": "On",
+    "word": "寺院",
+    "reading": "じいん",
+    "kanjiReading": "ジ"
+   }
+  ],
+  "町": [
+   {
+    "kind": "Kun",
+    "word": "町",
+    "reading": "まち",
+    "kanjiReading": "まち"
+   },
+   {
+    "kind": "Kun",
+    "word": "下町",
+    "reading": "したまち",
+    "kanjiReading": "まち"
+   },
+   {
+    "kind": "On",
+    "word": "町内",
+    "reading": "ちょうない",
+    "kanjiReading": "チョウ"
+   },
+   {
+    "kind": "On",
+    "word": "町長",
+    "reading": "ちょうちょう",
+    "kanjiReading": "チョウ"
+   }
+  ],
+  "病": [
+   {
+    "kind": "On",
+    "word": "病院",
+    "reading": "びょういん",
+    "kanjiReading": "ビョウ"
+   },
+   {
+    "kind": "On",
+    "word": "病気",
+    "reading": "びょうき",
+    "kanjiReading": "ビョウ"
+   }
+  ],
+  "回": [
+   {
+    "kind": "Kun",
+    "word": "回る",
+    "reading": "まわる",
+    "kanjiReading": "まわ.る"
+   },
+   {
+    "kind": "Kun",
+    "word": "回す",
+    "reading": "まわす",
+    "kanjiReading": "まわ.す"
+   },
+   {
+    "kind": "On",
+    "word": "一回",
+    "reading": "いっかい",
+    "kanjiReading": "カイ"
+   },
+   {
+    "kind": "On",
+    "word": "今回",
+    "reading": "こんかい",
+    "kanjiReading": "カイ"
+   }
+  ],
+  "同": [
+   {
+    "kind": "Kun",
+    "word": "同じ",
+    "reading": "おなじ",
+    "kanjiReading": "おな.じ"
+   },
+   {
+    "kind": "On",
+    "word": "同時",
+    "reading": "どうじ",
+    "kanjiReading": "ドウ"
+   },
+   {
+    "kind": "On",
+    "word": "同級生",
+    "reading": "どうきゅうせい",
+    "kanjiReading": "ドウ"
+   }
   ]
  },
  "words": {
@@ -1170,7 +1494,49 @@
   "映画館": "rạp chiếu phim",
   "放送": "phát sóng",
   "送る": "gửi; tiễn",
-  "私": "tôi (trang trọng)"
+  "私": "tôi (trang trọng)",
+  "漢字": "chữ Hán",
+  "数字": "chữ số",
+  "牛肉": "thịt bò",
+  "牛乳": "sữa bò",
+  "牛": "con bò",
+  "愛犬": "chó cưng (được yêu quý)",
+  "犬": "con chó",
+  "子犬": "chó con",
+  "競馬": "đua ngựa",
+  "乗馬": "cưỡi ngựa",
+  "馬": "con ngựa",
+  "子馬": "ngựa con",
+  "学者": "học giả",
+  "者": "người",
+  "若者": "người trẻ",
+  "言語": "ngôn ngữ",
+  "伝言": "lời nhắn",
+  "言う": "nói",
+  "言葉": "từ ngữ, lời nói",
+  "米国": "nước Mỹ",
+  "白米": "gạo trắng",
+  "米": "gạo",
+  "肉": "thịt",
+  "好物": "món ưa thích",
+  "好意": "thiện ý, cảm tình",
+  "好き": "thích",
+  "大好き": "rất thích",
+  "寺院": "chùa chiền",
+  "寺": "chùa",
+  "お寺": "chùa",
+  "町内": "trong khu phố",
+  "町長": "trưởng thị trấn",
+  "町": "thị trấn",
+  "下町": "khu phố bình dân",
+  "病気": "bệnh, ốm",
+  "一回": "một lần",
+  "今回": "lần này",
+  "回る": "quay, đi vòng",
+  "回す": "xoay, quay",
+  "同時": "cùng lúc",
+  "同級生": "bạn cùng lớp",
+  "同じ": "giống nhau"
  },
  "sentences": {
   "76494": "Hãy hỏi ở quầy báo.",
@@ -1650,6 +2016,120 @@
     "sentence": "七時にうちへ帰ります。",
     "furigana": "{七時|しちじ}にうちへ{帰|かえ}ります。",
     "translation": "Tôi về nhà lúc bảy giờ."
+   }
+  },
+  "牛": {
+   "on": {
+    "sentence": "牛乳を飲みます。",
+    "furigana": "{牛乳|ぎゅうにゅう}を{飲|の}みます。",
+    "translation": "Tôi uống sữa bò."
+   },
+   "kun": {
+    "sentence": "あそこに牛がいます。",
+    "furigana": "あそこに{牛|うし}がいます。",
+    "translation": "Ở đằng kia có một con bò."
+   }
+  },
+  "犬": {
+   "on": {
+    "sentence": "愛犬と散歩します。",
+    "furigana": "{愛犬|あいけん}と{散歩|さんぽ}します。",
+    "translation": "Tôi đi dạo với chú chó cưng."
+   }
+  },
+  "馬": {
+   "on": {
+    "sentence": "競馬を見に行きます。",
+    "furigana": "{競馬|けいば}を{見|み}に{行|い}きます。",
+    "translation": "Tôi đi xem đua ngựa."
+   },
+   "kun": {
+    "sentence": "馬に乗ります。",
+    "furigana": "{馬|うま}に{乗|の}ります。",
+    "translation": "Tôi cưỡi ngựa."
+   }
+  },
+  "者": {
+   "on": {
+    "sentence": "父は医者です。",
+    "furigana": "{父|ちち}は{医者|いしゃ}です。",
+    "translation": "Bố tôi là bác sĩ."
+   },
+   "kun": {
+    "sentence": "あの若者は学生です。",
+    "furigana": "あの{若者|わかもの}は{学生|がくせい}です。",
+    "translation": "Chàng trai trẻ kia là sinh viên."
+   }
+  },
+  "言": {
+   "on": {
+    "sentence": "言語を勉強します。",
+    "furigana": "{言語|げんご}を{勉強|べんきょう}します。",
+    "translation": "Tôi học ngôn ngữ."
+   },
+   "kun": {
+    "sentence": "新しい言葉を覚えます。",
+    "furigana": "{新|あたら}しい{言葉|ことば}を{覚|おぼ}えます。",
+    "translation": "Tôi học thuộc từ mới."
+   }
+  },
+  "米": {
+   "on": {
+    "sentence": "米国へ行きたいです。",
+    "furigana": "{米国|べいこく}へ{行|い}きたいです。",
+    "translation": "Tôi muốn đi Mỹ."
+   }
+  },
+  "好": {
+   "on": {
+    "sentence": "私の好物はすしです。",
+    "furigana": "{私|わたし}の{好物|こうぶつ}はすしです。",
+    "translation": "Món tôi ưa thích là sushi."
+   },
+   "kun": {
+    "sentence": "犬が大好きです。",
+    "furigana": "{犬|いぬ}が{大好|だいす}きです。",
+    "translation": "Tôi rất thích chó."
+   }
+  },
+  "寺": {
+   "on": {
+    "sentence": "京都には有名な寺院がたくさんあります。",
+    "furigana": "{京都|きょうと}には{有名|ゆうめい}な{寺院|じいん}がたくさんあります。",
+    "translation": "Ở Kyoto có nhiều chùa nổi tiếng."
+   }
+  },
+  "町": {
+   "on": {
+    "sentence": "町内でお祭りがあります。",
+    "furigana": "{町内|ちょうない}でお{祭|まつ}りがあります。",
+    "translation": "Trong khu phố có lễ hội."
+   }
+  },
+  "病": {
+   "on": {
+    "sentence": "病気だから、学校を休みます。",
+    "furigana": "{病気|びょうき}だから、{学校|がっこう}を{休|やす}みます。",
+    "translation": "Vì bị ốm nên tôi nghỉ học."
+   }
+  },
+  "回": {
+   "on": {
+    "sentence": "今回はいっしょに行きましょう。",
+    "furigana": "{今回|こんかい}はいっしょに{行|い}きましょう。",
+    "translation": "Lần này chúng ta cùng đi nhé."
+   },
+   "kun": {
+    "sentence": "地球は太陽の周りを回ります。",
+    "furigana": "{地球|ちきゅう}は{太陽|たいよう}の{周|まわ}りを{回|まわ}ります。",
+    "translation": "Trái đất quay quanh mặt trời."
+   }
+  },
+  "同": {
+   "on": {
+    "sentence": "二人は同時に来ました。",
+    "furigana": "{二人|ふたり}は{同時|どうじ}に{来|き}ました。",
+    "translation": "Hai người đến cùng lúc."
    }
   }
  }

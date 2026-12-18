@@ -93,7 +93,7 @@ for (const width of [375, 768, 1440]) for (const theme of ['light', 'dark'] as c
     await expect(three.getByRole('button', { name: 'Chọn 三' })).toHaveAttribute('aria-pressed', 'false');
     // One action selects the whole visible page.
     await page.getByRole('button', { name: 'Chọn cả trang', exact: true }).click();
-    await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('14 / 190');
+    await expect(page.getByRole('status').filter({ hasText: 'Đã chọn' })).toContainText('14 / 204');
     await expect(page.getByRole('button', { name: 'Chọn cả trang', exact: true })).toBeDisabled();
     await page.locator('[data-selection-bar]').getByRole('button', { name: 'Bỏ chọn', exact: true }).click();
 
@@ -126,7 +126,7 @@ test('sticky selection bar starts the game without scrolling back up', async ({ 
   const pagerBox = (await pager.boundingBox())!;
   expect(pagerBox.y + pagerBox.height <= 800 && pagerBox.y >= 0).toBe(true);
   await pager.getByRole('button', { name: 'Trang sau', exact: true }).click();
-  await expect(pager).toContainText('2 / 8');
+  await expect(pager).toContainText('2 / 9');
   expect(await page.locator('[data-kanji-sheet]').first().evaluate(node => node.getBoundingClientRect().top >= 0)).toBe(true);
   await page.locator('[data-kanji-sheet]').last().scrollIntoViewIfNeeded();
   await bar.getByRole('button', { name: 'Chơi game · 14', exact: true }).click();

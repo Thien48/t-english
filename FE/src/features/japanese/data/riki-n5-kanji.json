@@ -1,0 +1,2961 @@
+{
+ "source": {
+  "name": "Riki Nihongo N5 course (fpt-software.riki.edu.vn, course 18), kanji flashcard sets",
+  "collected": "2026-12-17"
+ },
+ "review_status": "user-supplied",
+ "reviewNote": "Words, readings, meanings and Sino-Vietnamese names are Riki's; compatibility radical characters were normalized and repeated rows removed. The set Riki labels lesson 26 (126-136) is shown under lesson 25.",
+ "lessons": [
+  {
+   "lesson": 1,
+   "sets": [
+    {
+     "range": "1-5",
+     "kanji": [
+      "一",
+      "二",
+      "三",
+      "四",
+      "五"
+     ],
+     "words": [
+      {
+       "word": "一",
+       "reading": "いち",
+       "meaning": "Số một",
+       "hanViet": "NHẤT"
+      },
+      {
+       "word": "一時",
+       "reading": "いちじ",
+       "meaning": "Một giờ",
+       "hanViet": "NHẤT THỜI"
+      },
+      {
+       "word": "一日",
+       "reading": "いちにち",
+       "meaning": "Một ngày",
+       "hanViet": "NHẤT NHẬT"
+      },
+      {
+       "word": "一日",
+       "reading": "ついたち",
+       "meaning": "Ngày mồng 1",
+       "hanViet": "NHẤT NHẬT"
+      },
+      {
+       "word": "一月",
+       "reading": "いちがつ",
+       "meaning": "Tháng 1",
+       "hanViet": "NHẤT NGUYỆT"
+      },
+      {
+       "word": "一歳",
+       "reading": "いっさい",
+       "meaning": "Một tuổi",
+       "hanViet": "NHẤT TUẾ"
+      },
+      {
+       "word": "一度",
+       "reading": "いちど",
+       "meaning": "Một lần",
+       "hanViet": "NHẤT ĐỘ"
+      },
+      {
+       "word": "一つ",
+       "reading": "ひとつ",
+       "meaning": "Một cái",
+       "hanViet": "NHẤT"
+      },
+      {
+       "word": "一人",
+       "reading": "ひとり",
+       "meaning": "Một người, một mình",
+       "hanViet": "NHẤT NHÂN"
+      },
+      {
+       "word": "二",
+       "reading": "に",
+       "meaning": "Số hai",
+       "hanViet": "NHỊ"
+      },
+      {
+       "word": "二時",
+       "reading": "にじ",
+       "meaning": "2 giờ",
+       "hanViet": "NHỊ THỜI"
+      },
+      {
+       "word": "二階",
+       "reading": "にかい",
+       "meaning": "Tầng 2",
+       "hanViet": "NHỊ GIAI"
+      },
+      {
+       "word": "二人",
+       "reading": "ふたり",
+       "meaning": "2 người",
+       "hanViet": "NHỊ NHÂN"
+      },
+      {
+       "word": "二日",
+       "reading": "ふつか",
+       "meaning": "Ngày mùng 2, 2 ngày",
+       "hanViet": "NHỊ NHẬT"
+      },
+      {
+       "word": "三",
+       "reading": "さん",
+       "meaning": "Số ba",
+       "hanViet": "TAM"
+      },
+      {
+       "word": "三月",
+       "reading": "さんがつ",
+       "meaning": "Tháng 3",
+       "hanViet": "TAM NGUYỆT"
+      },
+      {
+       "word": "三枚",
+       "reading": "さんまい",
+       "meaning": "3 tờ, 3 tấm",
+       "hanViet": "TAM MAI"
+      },
+      {
+       "word": "三日",
+       "reading": "みっか",
+       "meaning": "Ngày mùng 3, 3 ngày",
+       "hanViet": "TAM NHẬT"
+      },
+      {
+       "word": "三つ",
+       "reading": "みっつ",
+       "meaning": "3 cái",
+       "hanViet": "TAM"
+      },
+      {
+       "word": "四月",
+       "reading": "しがつ",
+       "meaning": "Tháng 4",
+       "hanViet": "TỨ NGUYỆT"
+      },
+      {
+       "word": "四",
+       "reading": "よん",
+       "meaning": "Số 4",
+       "hanViet": "TỨ"
+      },
+      {
+       "word": "四時",
+       "reading": "よじ",
+       "meaning": "4 giờ",
+       "hanViet": "TỨ THỜI"
+      },
+      {
+       "word": "四つ",
+       "reading": "よっつ",
+       "meaning": "4 cái",
+       "hanViet": "TỨ"
+      },
+      {
+       "word": "四台",
+       "reading": "よんだい",
+       "meaning": "4 cái máy móc hoặc phương tiện",
+       "hanViet": "TỨ ĐÀI"
+      },
+      {
+       "word": "五",
+       "reading": "ご",
+       "meaning": "Số 5",
+       "hanViet": "NGŨ"
+      },
+      {
+       "word": "五月",
+       "reading": "ごがつ",
+       "meaning": "Tháng 5",
+       "hanViet": "NGŨ NGUYỆT"
+      },
+      {
+       "word": "五本",
+       "reading": "ごほん",
+       "meaning": "5 cái/cây vật thon dài",
+       "hanViet": "NGŨ BẢN"
+      },
+      {
+       "word": "五つ",
+       "reading": "いつつ",
+       "meaning": "5 cái",
+       "hanViet": "NGŨ"
+      },
+      {
+       "word": "五日",
+       "reading": "いつか",
+       "meaning": "Ngày mùng 5, 5 ngày",
+       "hanViet": "NGŨ NHẬT"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 2,
+   "sets": [
+    {
+     "range": "6-10",
+     "kanji": [
+      "六",
+      "七",
+      "八",
+      "九",
+      "十"
+     ],
+     "words": [
+      {
+       "word": "六",
+       "reading": "ろく",
+       "meaning": "Số 6",
+       "hanViet": "LỤC"
+      },
+      {
+       "word": "六時",
+       "reading": "ろくじ",
+       "meaning": "6 giờ",
+       "hanViet": "LỤC THỜI"
+      },
+      {
+       "word": "六回",
+       "reading": "ろっかい",
+       "meaning": "6 lần",
+       "hanViet": "LỤC HỒI"
+      },
+      {
+       "word": "六つ",
+       "reading": "むっつ",
+       "meaning": "6 cái",
+       "hanViet": "LỤC"
+      },
+      {
+       "word": "六日",
+       "reading": "むいか",
+       "meaning": "Ngày mùng 6, 6 ngày",
+       "hanViet": "LỤC NHẬT"
+      },
+      {
+       "word": "七時",
+       "reading": "しちじ",
+       "meaning": "7 giờ",
+       "hanViet": "THẤT THỜI"
+      },
+      {
+       "word": "七月",
+       "reading": "しちがつ",
+       "meaning": "Tháng 7",
+       "hanViet": "THẤT NGUYỆT"
+      },
+      {
+       "word": "七つ",
+       "reading": "ななつ",
+       "meaning": "7 cái",
+       "hanViet": "THẤT"
+      },
+      {
+       "word": "七",
+       "reading": "なな",
+       "meaning": "Số 7",
+       "hanViet": "THẤT"
+      },
+      {
+       "word": "七日",
+       "reading": "なのか",
+       "meaning": "Ngày mùng 7, 7 ngày",
+       "hanViet": "THẤT NHẬT"
+      },
+      {
+       "word": "八",
+       "reading": "はち",
+       "meaning": "Số 8",
+       "hanViet": "BÁT"
+      },
+      {
+       "word": "八歳",
+       "reading": "はっさい",
+       "meaning": "8 tuổi",
+       "hanViet": "BÁT TUẾ"
+      },
+      {
+       "word": "八月",
+       "reading": "はちがつ",
+       "meaning": "Tháng 8",
+       "hanViet": "BÁT NGUYỆT"
+      },
+      {
+       "word": "八つ",
+       "reading": "やっつ",
+       "meaning": "8 cái",
+       "hanViet": "BÁT"
+      },
+      {
+       "word": "八日",
+       "reading": "ようか",
+       "meaning": "Ngày mùng 8, 8 ngày",
+       "hanViet": "BÁT NHẬT"
+      },
+      {
+       "word": "九",
+       "reading": "きゅう",
+       "meaning": "Số 9",
+       "hanViet": "CỬU"
+      },
+      {
+       "word": "九人",
+       "reading": "きゅうにん",
+       "meaning": "9 người",
+       "hanViet": "CỬU NHÂN"
+      },
+      {
+       "word": "九時",
+       "reading": "くじ",
+       "meaning": "9 giờ",
+       "hanViet": "CỬU THỜI"
+      },
+      {
+       "word": "九月",
+       "reading": "くがつ",
+       "meaning": "Tháng 9",
+       "hanViet": "CỬU NGUYỆT"
+      },
+      {
+       "word": "九つ",
+       "reading": "ここのつ",
+       "meaning": "9 cái",
+       "hanViet": "CỬU"
+      },
+      {
+       "word": "九日",
+       "reading": "ここのか",
+       "meaning": "Ngày mùng 9, 9 ngày",
+       "hanViet": "CỬU NHẬT"
+      },
+      {
+       "word": "十",
+       "reading": "じゅう",
+       "meaning": "Số 10",
+       "hanViet": "THẬP"
+      },
+      {
+       "word": "十時",
+       "reading": "じゅうじ",
+       "meaning": "10 giờ",
+       "hanViet": "THẬP THỜI"
+      },
+      {
+       "word": "十分",
+       "reading": "じゅっぷん",
+       "meaning": "10 phút",
+       "hanViet": "THẬP PHÂN"
+      },
+      {
+       "word": "十日",
+       "reading": "とおか",
+       "meaning": "Ngày 10, 10 ngày",
+       "hanViet": "THẬP NHẬT"
+      },
+      {
+       "word": "十",
+       "reading": "とお",
+       "meaning": "10 cái",
+       "hanViet": "THẬP"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 3,
+   "sets": [
+    {
+     "range": "11-15",
+     "kanji": [
+      "百",
+      "千",
+      "万",
+      "円",
+      "何"
+     ],
+     "words": [
+      {
+       "word": "百円",
+       "reading": "ひゃくえん",
+       "meaning": "100 yên",
+       "hanViet": "BÁCH VIÊN"
+      },
+      {
+       "word": "三百",
+       "reading": "さんびゃく",
+       "meaning": "300",
+       "hanViet": "TAM BÁCH"
+      },
+      {
+       "word": "六百",
+       "reading": "ろっぴゃく",
+       "meaning": "600",
+       "hanViet": "LỤC BÁCH"
+      },
+      {
+       "word": "千円",
+       "reading": "せんえん",
+       "meaning": "1 nghìn yên",
+       "hanViet": "THIÊN VIÊN"
+      },
+      {
+       "word": "三千",
+       "reading": "さんぜん",
+       "meaning": "3 nghìn",
+       "hanViet": "TAM THIÊN"
+      },
+      {
+       "word": "一万円",
+       "reading": "いちまんえん",
+       "meaning": "1 vạn yên / 10 nghìn yên",
+       "hanViet": "NHẤT VẠN VIÊN"
+      },
+      {
+       "word": "百万",
+       "reading": "ひゃくまん",
+       "meaning": "100 vạn / 1 triệu",
+       "hanViet": "BÁCH VẠN"
+      },
+      {
+       "word": "円",
+       "reading": "えん",
+       "meaning": "Yên đơn vị tiền của Nhật",
+       "hanViet": "VIÊN"
+      },
+      {
+       "word": "何",
+       "reading": "なん",
+       "meaning": "Cái gì",
+       "hanViet": "HÀ"
+      },
+      {
+       "word": "何時",
+       "reading": "なんじ",
+       "meaning": "Mấy giờ",
+       "hanViet": "HÀ THỜI"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 4,
+   "sets": [
+    {
+     "range": "16-20",
+     "kanji": [
+      "日",
+      "月",
+      "火",
+      "水",
+      "木"
+     ],
+     "words": [
+      {
+       "word": "日曜日",
+       "reading": "にちようび",
+       "meaning": "Chủ nhật",
+       "hanViet": "NHẤT DIỆU NHẬT"
+      },
+      {
+       "word": "毎日",
+       "reading": "まいにち",
+       "meaning": "Hàng ngày",
+       "hanViet": "MỖI NHẬT"
+      },
+      {
+       "word": "日記",
+       "reading": "にっき",
+       "meaning": "Nhật kí",
+       "hanViet": "NHẬT KÝ"
+      },
+      {
+       "word": "誕生日",
+       "reading": "たんじょうび",
+       "meaning": "Sinh nhật",
+       "hanViet": "ĐẢN SINH NHẬT"
+      },
+      {
+       "word": "母の日",
+       "reading": "ははのひ",
+       "meaning": "Ngày của mẹ",
+       "hanViet": "MẪU NHẬT"
+      },
+      {
+       "word": "五日",
+       "reading": "いつか",
+       "meaning": "Ngày mùng 5, 5 ngày",
+       "hanViet": "NGŨ NHẬT"
+      },
+      {
+       "word": "お正月",
+       "reading": "おしょうがつ",
+       "meaning": "Tết dương",
+       "hanViet": "CHÍNH NGUYỆT"
+      },
+      {
+       "word": "月曜日",
+       "reading": "げつようび",
+       "meaning": "Thứ 2",
+       "hanViet": "NGUYỆT DIỆU NHẬT"
+      },
+      {
+       "word": "月",
+       "reading": "つき",
+       "meaning": "Trăng",
+       "hanViet": "NGUYỆT"
+      },
+      {
+       "word": "毎月",
+       "reading": "まいつき",
+       "meaning": "Hàng tháng",
+       "hanViet": "MỖI NGUYỆT"
+      },
+      {
+       "word": "火曜日",
+       "reading": "かようび",
+       "meaning": "Thứ 3",
+       "hanViet": "HOẢ DIỆU NHẬT"
+      },
+      {
+       "word": "火",
+       "reading": "ひ",
+       "meaning": "Lửa",
+       "hanViet": "HOẢ"
+      },
+      {
+       "word": "花火",
+       "reading": "はなび",
+       "meaning": "Pháo hoa",
+       "hanViet": "HOA HOẢ"
+      },
+      {
+       "word": "水曜日",
+       "reading": "すいようび",
+       "meaning": "Thứ 4",
+       "hanViet": "THUỶ DIỆU NHẬT"
+      },
+      {
+       "word": "水",
+       "reading": "みず",
+       "meaning": "Nước",
+       "hanViet": "THUỶ"
+      },
+      {
+       "word": "水道",
+       "reading": "すいどう",
+       "meaning": "Nước máy",
+       "hanViet": "THUỶ ĐẠO"
+      },
+      {
+       "word": "木曜日",
+       "reading": "もくようび",
+       "meaning": "Thứ 5",
+       "hanViet": "MỘC DIỆU NHẬT"
+      },
+      {
+       "word": "木",
+       "reading": "き",
+       "meaning": "Cây cối",
+       "hanViet": "MỘC"
+      },
+      {
+       "word": "木村さん",
+       "reading": "きむらさん",
+       "meaning": "Anh Kimura",
+       "hanViet": "MỘC THÔN"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 5,
+   "sets": [
+    {
+     "range": "21-25",
+     "kanji": [
+      "金",
+      "土",
+      "今",
+      "年",
+      "夕"
+     ],
+     "words": [
+      {
+       "word": "金曜日",
+       "reading": "きんようび",
+       "meaning": "Thứ 6",
+       "hanViet": "KIM DIỆU NHẬT"
+      },
+      {
+       "word": "お金",
+       "reading": "おかね",
+       "meaning": "Tiền",
+       "hanViet": "KIM"
+      },
+      {
+       "word": "お金持ち",
+       "reading": "おかねもち",
+       "meaning": "Người giàu",
+       "hanViet": "KIM TRÌ"
+      },
+      {
+       "word": "土曜日",
+       "reading": "どようび",
+       "meaning": "Thứ 7",
+       "hanViet": "THỔ DIỆU NHẬT"
+      },
+      {
+       "word": "土",
+       "reading": "つち",
+       "meaning": "Đất",
+       "hanViet": "THỔ"
+      },
+      {
+       "word": "今月",
+       "reading": "こんげつ",
+       "meaning": "Tháng này",
+       "hanViet": "KIM NGUYỆT"
+      },
+      {
+       "word": "今晩",
+       "reading": "こんばん",
+       "meaning": "Tối nay",
+       "hanViet": "KIM VÃN"
+      },
+      {
+       "word": "今",
+       "reading": "いま",
+       "meaning": "Bây giờ",
+       "hanViet": "KIM"
+      },
+      {
+       "word": "今日",
+       "reading": "きょう",
+       "meaning": "Hôm nay",
+       "hanViet": "KIM NHẬT"
+      },
+      {
+       "word": "去年",
+       "reading": "きょねん",
+       "meaning": "Năm trước",
+       "hanViet": "KHỨ NIÊN"
+      },
+      {
+       "word": "生年月日",
+       "reading": "せいねんがっぴ",
+       "meaning": "Ngày tháng năm sinh",
+       "hanViet": "SINH NIÊN NGUYỆT NHẬT"
+      },
+      {
+       "word": "年",
+       "reading": "とし",
+       "meaning": "Năm",
+       "hanViet": "NIÊN"
+      },
+      {
+       "word": "今年",
+       "reading": "ことし",
+       "meaning": "Năm nay",
+       "hanViet": "KIM NIÊN"
+      },
+      {
+       "word": "毎年",
+       "reading": "まいとし",
+       "meaning": "Hàng năm",
+       "hanViet": "MỖI NIÊN"
+      },
+      {
+       "word": "夕方",
+       "reading": "ゆうがた",
+       "meaning": "Buổi chiều tối, xế chiều",
+       "hanViet": "TỊCH PHƯƠNG"
+      },
+      {
+       "word": "夕食",
+       "reading": "ゆうしょく",
+       "meaning": "Bữa tối",
+       "hanViet": "TỊCH THỰC"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 6,
+   "sets": [
+    {
+     "range": "26-30",
+     "kanji": [
+      "時",
+      "分",
+      "半",
+      "間",
+      "週"
+     ],
+     "words": [
+      {
+       "word": "何時",
+       "reading": "なんじ",
+       "meaning": "Mấy giờ",
+       "hanViet": "HÀ THỜI"
+      },
+      {
+       "word": "9時",
+       "reading": "くじ",
+       "meaning": "9 giờ",
+       "hanViet": "CỬU THỜI"
+      },
+      {
+       "word": "子供の時",
+       "reading": "こどものとき",
+       "meaning": "Khi còn trẻ con",
+       "hanViet": "TỬ CUNG THỜI"
+      },
+      {
+       "word": "時々",
+       "reading": "ときどき",
+       "meaning": "Thỉnh thoảng",
+       "hanViet": "THỜI THỜI"
+      },
+      {
+       "word": "5分",
+       "reading": "ごふん",
+       "meaning": "5 phút",
+       "hanViet": "NGŨ PHÂN"
+      },
+      {
+       "word": "半分",
+       "reading": "はんぶん",
+       "meaning": "1 nửa",
+       "hanViet": "BÁN PHÂN"
+      },
+      {
+       "word": "分かります",
+       "reading": "わかります",
+       "meaning": "Hiểu",
+       "hanViet": "PHÂN"
+      },
+      {
+       "word": "一時半",
+       "reading": "いちじはん",
+       "meaning": "1 giờ rưỡi",
+       "hanViet": "NHẤT THỜI BÁN"
+      },
+      {
+       "word": "時間",
+       "reading": "じかん",
+       "meaning": "Thời gian",
+       "hanViet": "THỜI GIAN"
+      },
+      {
+       "word": "間",
+       "reading": "あいだ",
+       "meaning": "Ở giữa",
+       "hanViet": "GIAN"
+      },
+      {
+       "word": "昼間",
+       "reading": "ひるま",
+       "meaning": "Ban ngày",
+       "hanViet": "TRÚ GIAN"
+      },
+      {
+       "word": "今週",
+       "reading": "こんしゅう",
+       "meaning": "Tuần này",
+       "hanViet": "KIM TUẦN"
+      },
+      {
+       "word": "一週間",
+       "reading": "いっしゅうかん",
+       "meaning": "1 tuần",
+       "hanViet": "NHẤT TUẦN GIAN"
+      },
+      {
+       "word": "週末",
+       "reading": "しゅうまつ",
+       "meaning": "Cuối tuần",
+       "hanViet": "TUẦN MẠT"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 7,
+   "sets": [
+    {
+     "range": "31-35",
+     "kanji": [
+      "学",
+      "生",
+      "先",
+      "友",
+      "名"
+     ],
+     "words": [
+      {
+       "word": "学生",
+       "reading": "がくせい",
+       "meaning": "Học sinh",
+       "hanViet": "HỌC SINH"
+      },
+      {
+       "word": "学校",
+       "reading": "がっこう",
+       "meaning": "Trường học",
+       "hanViet": "HỌC HIỆU"
+      },
+      {
+       "word": "一年生",
+       "reading": "いちねんせい",
+       "meaning": "Sinh viên năm nhất",
+       "hanViet": "NHẤT NIÊN SINH"
+      },
+      {
+       "word": "生まれます",
+       "reading": "うまれます",
+       "meaning": "Được sinh ra",
+       "hanViet": "SINH"
+      },
+      {
+       "word": "先生",
+       "reading": "せんせい",
+       "meaning": "Giáo viên",
+       "hanViet": "TIÊN SINH"
+      },
+      {
+       "word": "先月",
+       "reading": "せんげつ",
+       "meaning": "Tháng trước",
+       "hanViet": "TIÊN NGUYỆT"
+      },
+      {
+       "word": "先週",
+       "reading": "せんしゅう",
+       "meaning": "Tuần trước",
+       "hanViet": "TIÊN TUẦN"
+      },
+      {
+       "word": "先",
+       "reading": "さき",
+       "meaning": "Trước",
+       "hanViet": "TIÊN"
+      },
+      {
+       "word": "友人",
+       "reading": "ゆうじん",
+       "meaning": "Bạn thân",
+       "hanViet": "HỮU NHÂN"
+      },
+      {
+       "word": "友達",
+       "reading": "ともだち",
+       "meaning": "Bạn bè",
+       "hanViet": "HỮU ĐẠT"
+      },
+      {
+       "word": "名刺",
+       "reading": "めいし",
+       "meaning": "Danh thiếp",
+       "hanViet": "DANH THÍCH"
+      },
+      {
+       "word": "名前",
+       "reading": "なまえ",
+       "meaning": "Tên",
+       "hanViet": "DANH TIỀN"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 8,
+   "sets": [
+    {
+     "range": "36-40",
+     "kanji": [
+      "大",
+      "小",
+      "字",
+      "本",
+      "校"
+     ],
+     "words": [
+      {
+       "word": "大好き",
+       "reading": "だいすき",
+       "meaning": "Rất thích",
+       "hanViet": "ĐẠI HẢO"
+      },
+      {
+       "word": "大学",
+       "reading": "だいがく",
+       "meaning": "Trường đại học",
+       "hanViet": "ĐẠI HỌC"
+      },
+      {
+       "word": "大切な",
+       "reading": "たいせつな",
+       "meaning": "Quan trọng",
+       "hanViet": "ĐẠI THIẾT"
+      },
+      {
+       "word": "大きい",
+       "reading": "おおきい",
+       "meaning": "To, lớn",
+       "hanViet": "ĐẠI"
+      },
+      {
+       "word": "大人",
+       "reading": "おとな",
+       "meaning": "Người lớn",
+       "hanViet": "ĐẠI NHÂN"
+      },
+      {
+       "word": "小学生",
+       "reading": "しょうがくせい",
+       "meaning": "Học sinh tiểu học",
+       "hanViet": "TIỂU HỌC SINH"
+      },
+      {
+       "word": "小学校",
+       "reading": "しょうがっこう",
+       "meaning": "Trường tiểu học",
+       "hanViet": "TIỂU HỌC HIỆU"
+      },
+      {
+       "word": "小さい",
+       "reading": "ちいさい",
+       "meaning": "Nhỏ, bé",
+       "hanViet": "TIỂU"
+      },
+      {
+       "word": "字",
+       "reading": "じ",
+       "meaning": "Chữ",
+       "hanViet": "TỰ"
+      },
+      {
+       "word": "漢字",
+       "reading": "かんじ",
+       "meaning": "Chữ Hán",
+       "hanViet": "HÁN TỰ"
+      },
+      {
+       "word": "ローマ字",
+       "reading": "ローマじ",
+       "meaning": "Chữ Romaji",
+       "hanViet": "TỰ"
+      },
+      {
+       "word": "本",
+       "reading": "ほん",
+       "meaning": "Sách",
+       "hanViet": "BẢN"
+      },
+      {
+       "word": "日本",
+       "reading": "にほん",
+       "meaning": "Nhật Bản",
+       "hanViet": "NHẬT BẢN"
+      },
+      {
+       "word": "本屋",
+       "reading": "ほんや",
+       "meaning": "Cửa hàng sách",
+       "hanViet": "BẢN ỐC"
+      },
+      {
+       "word": "本当",
+       "reading": "ほんとう",
+       "meaning": "Thật, sự thật",
+       "hanViet": "BẢN ĐƯƠNG"
+      },
+      {
+       "word": "学校",
+       "reading": "がっこう",
+       "meaning": "Trường học",
+       "hanViet": "HỌC HIỆU"
+      },
+      {
+       "word": "高校生",
+       "reading": "こうこうせい",
+       "meaning": "Học sinh cấp 3",
+       "hanViet": "CAO HIỆU SINH"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 9,
+   "sets": [
+    {
+     "range": "41-45",
+     "kanji": [
+      "行",
+      "来",
+      "帰",
+      "国",
+      "人"
+     ],
+     "words": [
+      {
+       "word": "旅行",
+       "reading": "りょこう",
+       "meaning": "Du lịch",
+       "hanViet": "LỮ HÀNH"
+      },
+      {
+       "word": "銀行",
+       "reading": "ぎんこう",
+       "meaning": "Ngân hàng",
+       "hanViet": "NGÂN HÀNH"
+      },
+      {
+       "word": "行きます",
+       "reading": "いきます",
+       "meaning": "Đi",
+       "hanViet": "HÀNH"
+      },
+      {
+       "word": "行います",
+       "reading": "おこないます",
+       "meaning": "Tổ chức",
+       "hanViet": "HÀNH"
+      },
+      {
+       "word": "来週",
+       "reading": "らいしゅう",
+       "meaning": "Tuần sau",
+       "hanViet": "LAI TUẦN"
+      },
+      {
+       "word": "来月",
+       "reading": "らいげつ",
+       "meaning": "Tháng sau",
+       "hanViet": "LAI NGUYỆT"
+      },
+      {
+       "word": "来年",
+       "reading": "らいねん",
+       "meaning": "Năm sau",
+       "hanViet": "LAI NIÊN"
+      },
+      {
+       "word": "来ます",
+       "reading": "きます",
+       "meaning": "Đến",
+       "hanViet": "LAI"
+      },
+      {
+       "word": "帰国",
+       "reading": "きこく",
+       "meaning": "Về nước",
+       "hanViet": "QUY QUỐC"
+      },
+      {
+       "word": "帰ります",
+       "reading": "かえります",
+       "meaning": "Đi về",
+       "hanViet": "QUY"
+      },
+      {
+       "word": "お帰り",
+       "reading": "おかえり",
+       "meaning": "Về",
+       "hanViet": "QUY"
+      },
+      {
+       "word": "中国",
+       "reading": "ちゅうごく",
+       "meaning": "Trung Quốc",
+       "hanViet": "TRUNG QUỐC"
+      },
+      {
+       "word": "国際",
+       "reading": "こくさい",
+       "meaning": "Quốc tế",
+       "hanViet": "QUỐC TẾ"
+      },
+      {
+       "word": "国",
+       "reading": "くに",
+       "meaning": "Đất nước, quốc gia",
+       "hanViet": "QUỐC"
+      },
+      {
+       "word": "日本人",
+       "reading": "にほんじん",
+       "meaning": "Người Nhật",
+       "hanViet": "NHẬT BẢN NHÂN"
+      },
+      {
+       "word": "主人",
+       "reading": "しゅじん",
+       "meaning": "Chồng, chủ",
+       "hanViet": "CHỦ NHÂN"
+      },
+      {
+       "word": "人",
+       "reading": "ひと",
+       "meaning": "Con người",
+       "hanViet": "NHÂN"
+      },
+      {
+       "word": "三人",
+       "reading": "さんにん",
+       "meaning": "3 người",
+       "hanViet": "TAM NHÂN"
+      },
+      {
+       "word": "一人",
+       "reading": "ひとり",
+       "meaning": "1 người, 1 mình",
+       "hanViet": "NHẤT NHÂN"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 10,
+   "sets": [
+    {
+     "range": "46-50",
+     "kanji": [
+      "父",
+      "母",
+      "子",
+      "男",
+      "女"
+     ],
+     "words": [
+      {
+       "word": "祖父",
+       "reading": "そふ",
+       "meaning": "Ông",
+       "hanViet": "TỔ PHỤ"
+      },
+      {
+       "word": "父",
+       "reading": "ちち",
+       "meaning": "Bố",
+       "hanViet": "PHỤ"
+      },
+      {
+       "word": "お父さん",
+       "reading": "おとうさん",
+       "meaning": "Bố",
+       "hanViet": "PHỤ"
+      },
+      {
+       "word": "祖母",
+       "reading": "そぼ",
+       "meaning": "Bà",
+       "hanViet": "TỔ MẪU"
+      },
+      {
+       "word": "母",
+       "reading": "はは",
+       "meaning": "Mẹ",
+       "hanViet": "MẪU"
+      },
+      {
+       "word": "お母さん",
+       "reading": "おかあさん",
+       "meaning": "Mẹ",
+       "hanViet": "MẪU"
+      },
+      {
+       "word": "子供",
+       "reading": "こども",
+       "meaning": "Trẻ con",
+       "hanViet": "TỬ CUNG"
+      },
+      {
+       "word": "お菓子",
+       "reading": "おかし",
+       "meaning": "Bánh kẹo",
+       "hanViet": "QUẢ TỬ"
+      },
+      {
+       "word": "男の子",
+       "reading": "おとこのこ",
+       "meaning": "Bé trai",
+       "hanViet": "NAM TỬ"
+      },
+      {
+       "word": "女の子",
+       "reading": "おんなのこ",
+       "meaning": "Bé gái",
+       "hanViet": "NỮ TỬ"
+      },
+      {
+       "word": "男性",
+       "reading": "だんせい",
+       "meaning": "Nam giới",
+       "hanViet": "NAM TÍNH"
+      },
+      {
+       "word": "長男",
+       "reading": "ちょうなん",
+       "meaning": "Trưởng nam",
+       "hanViet": "TRƯỞNG NAM"
+      },
+      {
+       "word": "男の人",
+       "reading": "おとこのひと",
+       "meaning": "Người đàn ông",
+       "hanViet": "NAM NHÂN"
+      },
+      {
+       "word": "女性",
+       "reading": "じょせい",
+       "meaning": "Nữ giới",
+       "hanViet": "NỮ TÍNH"
+      },
+      {
+       "word": "彼女",
+       "reading": "かのじょ",
+       "meaning": "Bạn gái, cô ấy",
+       "hanViet": "BỈ NỮ"
+      },
+      {
+       "word": "女の人",
+       "reading": "おんなのひと",
+       "meaning": "Người phụ nữ",
+       "hanViet": "NỮ NHÂN"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 11,
+   "sets": [
+    {
+     "range": "51-55",
+     "kanji": [
+      "上",
+      "下",
+      "右",
+      "左",
+      "中"
+     ],
+     "words": [
+      {
+       "word": "上手",
+       "reading": "じょうず",
+       "meaning": "Giỏi",
+       "hanViet": "THƯỢNG THỦ"
+      },
+      {
+       "word": "屋上",
+       "reading": "おくじょう",
+       "meaning": "Tầng thượng",
+       "hanViet": "ỐC THƯỢNG"
+      },
+      {
+       "word": "上",
+       "reading": "うえ",
+       "meaning": "Phía trên",
+       "hanViet": "THƯỢNG"
+      },
+      {
+       "word": "上げます",
+       "reading": "あげます",
+       "meaning": "Giơ lên",
+       "hanViet": "THƯỢNG"
+      },
+      {
+       "word": "地下鉄",
+       "reading": "ちかてつ",
+       "meaning": "Tàu điện ngầm",
+       "hanViet": "ĐỊA HẠ THIẾT"
+      },
+      {
+       "word": "地下",
+       "reading": "ちか",
+       "meaning": "Tầng hầm",
+       "hanViet": "ĐỊA HẠ"
+      },
+      {
+       "word": "下",
+       "reading": "した",
+       "meaning": "Phía dưới",
+       "hanViet": "HẠ"
+      },
+      {
+       "word": "下着",
+       "reading": "したぎ",
+       "meaning": "Quần áo lót",
+       "hanViet": "HẠ TRƯỚC"
+      },
+      {
+       "word": "下手",
+       "reading": "へた",
+       "meaning": "Kém",
+       "hanViet": "HẠ THỦ"
+      },
+      {
+       "word": "右",
+       "reading": "みぎ",
+       "meaning": "Bên phải",
+       "hanViet": "HỮU"
+      },
+      {
+       "word": "右側",
+       "reading": "みぎがわ",
+       "meaning": "Phía bên phải",
+       "hanViet": "HỮU TRẮC"
+      },
+      {
+       "word": "右手",
+       "reading": "みぎて",
+       "meaning": "Tay phải",
+       "hanViet": "HỮU THỦ"
+      },
+      {
+       "word": "左",
+       "reading": "ひだり",
+       "meaning": "Bên trái",
+       "hanViet": "TẢ"
+      },
+      {
+       "word": "左側",
+       "reading": "ひだりがわ",
+       "meaning": "Phía bên trái",
+       "hanViet": "TẢ TRẮC"
+      },
+      {
+       "word": "左手",
+       "reading": "ひだりて",
+       "meaning": "Tay trái",
+       "hanViet": "TẢ THỦ"
+      },
+      {
+       "word": "中学生",
+       "reading": "ちゅうがくせい",
+       "meaning": "Học sinh cấp 2",
+       "hanViet": "TRUNG HỌC SINH"
+      },
+      {
+       "word": "中国",
+       "reading": "ちゅうごく",
+       "meaning": "Trung Quốc",
+       "hanViet": "TRUNG QUỐC"
+      },
+      {
+       "word": "一日中",
+       "reading": "いちにちじゅう",
+       "meaning": "Suốt 1 ngày",
+       "hanViet": "NHẤT NHẬT TRUNG"
+      },
+      {
+       "word": "世界中",
+       "reading": "せかいじゅう",
+       "meaning": "Trên khắp thế giới",
+       "hanViet": "THẾ GIỚI TRUNG"
+      },
+      {
+       "word": "中",
+       "reading": "なか",
+       "meaning": "Bên trong",
+       "hanViet": "TRUNG"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 12,
+   "sets": [
+    {
+     "range": "56-60",
+     "kanji": [
+      "前",
+      "後",
+      "外",
+      "入",
+      "出"
+     ],
+     "words": [
+      {
+       "word": "午後",
+       "reading": "ごご",
+       "meaning": "Buổi chiều",
+       "hanViet": "NGỌ HẬU"
+      },
+      {
+       "word": "後ろ",
+       "reading": "うしろ",
+       "meaning": "Sau, phía sau",
+       "hanViet": "HẬU"
+      },
+      {
+       "word": "後",
+       "reading": "あと",
+       "meaning": "Sau",
+       "hanViet": "HẬU"
+      },
+      {
+       "word": "午前",
+       "reading": "ごぜん",
+       "meaning": "Buổi sáng",
+       "hanViet": "NGỌ TIỀN"
+      },
+      {
+       "word": "前",
+       "reading": "まえ",
+       "meaning": "Trước, đằng trước",
+       "hanViet": "TIỀN"
+      },
+      {
+       "word": "名前",
+       "reading": "なまえ",
+       "meaning": "Tên",
+       "hanViet": "DANH TIỀN"
+      },
+      {
+       "word": "外国",
+       "reading": "がいこく",
+       "meaning": "Nước ngoài",
+       "hanViet": "NGOẠI QUỐC"
+      },
+      {
+       "word": "外",
+       "reading": "そと",
+       "meaning": "Bên ngoài",
+       "hanViet": "NGOẠI"
+      },
+      {
+       "word": "入学",
+       "reading": "にゅうがく",
+       "meaning": "Nhập học",
+       "hanViet": "NHẬP HỌC"
+      },
+      {
+       "word": "入院",
+       "reading": "にゅういん",
+       "meaning": "Nhập viện",
+       "hanViet": "NHẬP VIỆN"
+      },
+      {
+       "word": "入ります",
+       "reading": "はいります",
+       "meaning": "Đi vào",
+       "hanViet": "NHẬP"
+      },
+      {
+       "word": "入れます",
+       "reading": "いれます",
+       "meaning": "Cho vào",
+       "hanViet": "NHẬP"
+      },
+      {
+       "word": "出張",
+       "reading": "しゅっちょう",
+       "meaning": "Đi công tác",
+       "hanViet": "XUẤT TRƯƠNG"
+      },
+      {
+       "word": "輸出",
+       "reading": "ゆしゅつ",
+       "meaning": "Xuất khẩu",
+       "hanViet": "DU XUẤT"
+      },
+      {
+       "word": "出ます",
+       "reading": "でます",
+       "meaning": "Đi ra",
+       "hanViet": "XUẤT"
+      },
+      {
+       "word": "出かけます",
+       "reading": "でかけます",
+       "meaning": "Ra ngoài",
+       "hanViet": "XUẤT"
+      },
+      {
+       "word": "出します",
+       "reading": "だします",
+       "meaning": "Nộp",
+       "hanViet": "XUẤT"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 13,
+   "sets": [
+    {
+     "range": "61-65",
+     "kanji": [
+      "南",
+      "西",
+      "東",
+      "北",
+      "方"
+     ],
+     "words": [
+      {
+       "word": "南部",
+       "reading": "なんぶ",
+       "meaning": "Nam bộ",
+       "hanViet": "NAM BỘ"
+      },
+      {
+       "word": "南",
+       "reading": "みなみ",
+       "meaning": "Phía Nam",
+       "hanViet": "NAM"
+      },
+      {
+       "word": "西部",
+       "reading": "せいぶ",
+       "meaning": "Vùng Tây bộ",
+       "hanViet": "TÂY BỘ"
+      },
+      {
+       "word": "西",
+       "reading": "にし",
+       "meaning": "Phía Tây",
+       "hanViet": "TÂY"
+      },
+      {
+       "word": "西口",
+       "reading": "にしぐち",
+       "meaning": "Cổng phía Tây",
+       "hanViet": "TÂY KHẨU"
+      },
+      {
+       "word": "東京",
+       "reading": "とうきょう",
+       "meaning": "Tokyo",
+       "hanViet": "ĐÔNG KINH"
+      },
+      {
+       "word": "東部",
+       "reading": "とうぶ",
+       "meaning": "Đông bộ",
+       "hanViet": "ĐÔNG BỘ"
+      },
+      {
+       "word": "東",
+       "reading": "ひがし",
+       "meaning": "Phía Đông",
+       "hanViet": "ĐÔNG"
+      },
+      {
+       "word": "北部",
+       "reading": "ほくぶ",
+       "meaning": "Miền Bắc, Bắc bộ",
+       "hanViet": "BẮC BỘ"
+      },
+      {
+       "word": "南北",
+       "reading": "なんぼく",
+       "meaning": "Bắc Nam",
+       "hanViet": "NAM BẮC"
+      },
+      {
+       "word": "北",
+       "reading": "きた",
+       "meaning": "Phía Bắc",
+       "hanViet": "BẮC"
+      },
+      {
+       "word": "方法",
+       "reading": "ほうほう",
+       "meaning": "Phương pháp",
+       "hanViet": "PHƯƠNG PHÁP"
+      },
+      {
+       "word": "方",
+       "reading": "かた",
+       "meaning": "Vị, ngài",
+       "hanViet": "PHƯƠNG"
+      },
+      {
+       "word": "夕方",
+       "reading": "ゆうがた",
+       "meaning": "Buổi chiều",
+       "hanViet": "TỊCH PHƯƠNG"
+      },
+      {
+       "word": "読み方",
+       "reading": "よみかた",
+       "meaning": "Cách đọc",
+       "hanViet": "ĐỘC PHƯƠNG"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 14,
+   "sets": [
+    {
+     "range": "66-70",
+     "kanji": [
+      "口",
+      "目",
+      "耳",
+      "手",
+      "足"
+     ],
+     "words": [
+      {
+       "word": "人口",
+       "reading": "じんこう",
+       "meaning": "Dân số",
+       "hanViet": "NHÂN KHẨU"
+      },
+      {
+       "word": "口",
+       "reading": "くち",
+       "meaning": "Miệng",
+       "hanViet": "KHẨU"
+      },
+      {
+       "word": "口紅",
+       "reading": "くちべに",
+       "meaning": "Son môi",
+       "hanViet": "KHẨU HỒNG"
+      },
+      {
+       "word": "入口",
+       "reading": "いりぐち",
+       "meaning": "Cửa vào",
+       "hanViet": "NHẬP KHẨU"
+      },
+      {
+       "word": "出口",
+       "reading": "でぐち",
+       "meaning": "Lối ra",
+       "hanViet": "XUẤT KHẨU"
+      },
+      {
+       "word": "目的",
+       "reading": "もくてき",
+       "meaning": "Mục đích",
+       "hanViet": "MỤC ĐÍCH"
+      },
+      {
+       "word": "目",
+       "reading": "め",
+       "meaning": "Con mắt",
+       "hanViet": "MỤC"
+      },
+      {
+       "word": "耳",
+       "reading": "みみ",
+       "meaning": "Tai",
+       "hanViet": "NHĨ"
+      },
+      {
+       "word": "歌手",
+       "reading": "かしゅ",
+       "meaning": "Ca sĩ",
+       "hanViet": "CA THỦ"
+      },
+      {
+       "word": "手",
+       "reading": "て",
+       "meaning": "Tay",
+       "hanViet": "THỦ"
+      },
+      {
+       "word": "手紙",
+       "reading": "てがみ",
+       "meaning": "Bức thư",
+       "hanViet": "THỦ CHỈ"
+      },
+      {
+       "word": "お手洗い",
+       "reading": "おてあらい",
+       "meaning": "Nhà vệ sinh",
+       "hanViet": "THỦ TẨY"
+      },
+      {
+       "word": "上手",
+       "reading": "じょうず",
+       "meaning": "Giỏi",
+       "hanViet": "THƯỢNG THỦ"
+      },
+      {
+       "word": "下手",
+       "reading": "へた",
+       "meaning": "Kém",
+       "hanViet": "HẠ THỦ"
+      },
+      {
+       "word": "足",
+       "reading": "あし",
+       "meaning": "Chân",
+       "hanViet": "TÚC"
+      },
+      {
+       "word": "足ります",
+       "reading": "たります",
+       "meaning": "Đủ",
+       "hanViet": "TÚC"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 15,
+   "sets": [
+    {
+     "range": "71-75",
+     "kanji": [
+      "牛",
+      "魚",
+      "犬",
+      "鳥",
+      "馬"
+     ],
+     "words": [
+      {
+       "word": "牛乳",
+       "reading": "ぎゅうにゅう",
+       "meaning": "Sữa bò",
+       "hanViet": "NGƯU NHŨ"
+      },
+      {
+       "word": "牛肉",
+       "reading": "ぎゅうにく",
+       "meaning": "Thịt bò",
+       "hanViet": "NGƯU NHỤC"
+      },
+      {
+       "word": "牛",
+       "reading": "うし",
+       "meaning": "Con bò",
+       "hanViet": "NGƯU"
+      },
+      {
+       "word": "魚",
+       "reading": "さかな",
+       "meaning": "Con cá",
+       "hanViet": "NGƯ"
+      },
+      {
+       "word": "魚屋",
+       "reading": "さかなや",
+       "meaning": "Cửa hàng cá",
+       "hanViet": "NGƯ ỐC"
+      },
+      {
+       "word": "犬",
+       "reading": "いぬ",
+       "meaning": "Con chó",
+       "hanViet": "KHUYỂN"
+      },
+      {
+       "word": "鳥",
+       "reading": "とり",
+       "meaning": "Con chim",
+       "hanViet": "ĐIỀU"
+      },
+      {
+       "word": "馬",
+       "reading": "うま",
+       "meaning": "Con ngựa",
+       "hanViet": "MÃ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 16,
+   "sets": [
+    {
+     "range": "76-80",
+     "kanji": [
+      "山",
+      "川",
+      "田",
+      "海",
+      "空"
+     ],
+     "words": [
+      {
+       "word": "富士山",
+       "reading": "ふじさん",
+       "meaning": "Núi Phú Sĩ",
+       "hanViet": "PHÚ SĨ SƠN"
+      },
+      {
+       "word": "火山",
+       "reading": "かざん",
+       "meaning": "Núi lửa",
+       "hanViet": "HOẢ SƠN"
+      },
+      {
+       "word": "山",
+       "reading": "やま",
+       "meaning": "Ngọn núi",
+       "hanViet": "SƠN"
+      },
+      {
+       "word": "山田さん",
+       "reading": "やまださん",
+       "meaning": "Anh Yamada",
+       "hanViet": "SƠN ĐIỀN"
+      },
+      {
+       "word": "川",
+       "reading": "かわ",
+       "meaning": "Con sông",
+       "hanViet": "XUYÊN"
+      },
+      {
+       "word": "田中さん",
+       "reading": "たなかさん",
+       "meaning": "Anh Tanaka",
+       "hanViet": "ĐIỀN TRUNG"
+      },
+      {
+       "word": "田舎",
+       "reading": "いなか",
+       "meaning": "Nông thôn",
+       "hanViet": "ĐIỀN XÁ"
+      },
+      {
+       "word": "海外",
+       "reading": "かいがい",
+       "meaning": "Nước ngoài",
+       "hanViet": "HẢI NGOẠI"
+      },
+      {
+       "word": "海",
+       "reading": "うみ",
+       "meaning": "Biển",
+       "hanViet": "HẢI"
+      },
+      {
+       "word": "空港",
+       "reading": "くうこう",
+       "meaning": "Sân bay",
+       "hanViet": "KHÔNG CẢNG"
+      },
+      {
+       "word": "空気",
+       "reading": "くうき",
+       "meaning": "Không khí",
+       "hanViet": "KHÔNG KHÍ"
+      },
+      {
+       "word": "空",
+       "reading": "そら",
+       "meaning": "Bầu trời",
+       "hanViet": "KHÔNG"
+      },
+      {
+       "word": "空きます",
+       "reading": "すきます",
+       "meaning": "Trống",
+       "hanViet": "KHÔNG"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 17,
+   "sets": [
+    {
+     "range": "81-85",
+     "kanji": [
+      "花",
+      "雨",
+      "天",
+      "員",
+      "者"
+     ],
+     "words": [
+      {
+       "word": "花びん",
+       "reading": "かびん",
+       "meaning": "Bình hoa",
+       "hanViet": "HOA BÌNH"
+      },
+      {
+       "word": "花",
+       "reading": "はな",
+       "meaning": "Hoa",
+       "hanViet": "HOA"
+      },
+      {
+       "word": "お花見",
+       "reading": "おはなみ",
+       "meaning": "Ngắm hoa",
+       "hanViet": "HOA KIẾN"
+      },
+      {
+       "word": "生け花",
+       "reading": "いけばな",
+       "meaning": "Nghệ thuật cắm hoa",
+       "hanViet": "SINH HOA"
+      },
+      {
+       "word": "花火",
+       "reading": "はなび",
+       "meaning": "Pháo hoa",
+       "hanViet": "HOA HOẢ"
+      },
+      {
+       "word": "雨",
+       "reading": "あめ",
+       "meaning": "Mưa",
+       "hanViet": "VŨ"
+      },
+      {
+       "word": "大雨",
+       "reading": "おおあめ",
+       "meaning": "Mưa lớn",
+       "hanViet": "ĐẠI VŨ"
+      },
+      {
+       "word": "雨戸",
+       "reading": "あまど",
+       "meaning": "Cửa che mưa",
+       "hanViet": "VŨ HỘ"
+      },
+      {
+       "word": "天気",
+       "reading": "てんき",
+       "meaning": "Thời tiết",
+       "hanViet": "THIÊN KHÍ"
+      },
+      {
+       "word": "天ぷら",
+       "reading": "てんぷら",
+       "meaning": "Món tempura",
+       "hanViet": "THIÊN"
+      },
+      {
+       "word": "会社員",
+       "reading": "かいしゃいん",
+       "meaning": "Nhân viên công ty",
+       "hanViet": "HỘI XÃ VIÊN"
+      },
+      {
+       "word": "銀行員",
+       "reading": "ぎんこういん",
+       "meaning": "Nhân viên ngân hàng",
+       "hanViet": "NGÂN HÀNH VIÊN"
+      },
+      {
+       "word": "医者",
+       "reading": "いしゃ",
+       "meaning": "Bác sĩ",
+       "hanViet": "Y GIẢ"
+      },
+      {
+       "word": "科学者",
+       "reading": "かがくしゃ",
+       "meaning": "Nhà khoa học",
+       "hanViet": "KHOA HỌC GIẢ"
+      },
+      {
+       "word": "研究者",
+       "reading": "けんきゅうしゃ",
+       "meaning": "Nhà nghiên cứu",
+       "hanViet": "NGHIÊN CỨU GIẢ"
+      },
+      {
+       "word": "若者",
+       "reading": "わかもの",
+       "meaning": "Người trẻ",
+       "hanViet": "NHƯỢC GIẢ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 18,
+   "sets": [
+    {
+     "range": "86-90",
+     "kanji": [
+      "見",
+      "聞",
+      "書",
+      "食",
+      "飲"
+     ],
+     "words": [
+      {
+       "word": "意見",
+       "reading": "いけん",
+       "meaning": "Ý kiến",
+       "hanViet": "Ý KIẾN"
+      },
+      {
+       "word": "見学",
+       "reading": "けんがく",
+       "meaning": "Kiến tập",
+       "hanViet": "KIẾN HỌC"
+      },
+      {
+       "word": "見ます",
+       "reading": "みます",
+       "meaning": "Xem, nhìn",
+       "hanViet": "KIẾN"
+      },
+      {
+       "word": "見せます",
+       "reading": "みせます",
+       "meaning": "Cho xem",
+       "hanViet": "KIẾN"
+      },
+      {
+       "word": "花見",
+       "reading": "はなみ",
+       "meaning": "Ngắm hoa",
+       "hanViet": "HOA KIẾN"
+      },
+      {
+       "word": "新聞",
+       "reading": "しんぶん",
+       "meaning": "Báo",
+       "hanViet": "TÂN VĂN"
+      },
+      {
+       "word": "聞きます",
+       "reading": "ききます",
+       "meaning": "Nghe, hỏi",
+       "hanViet": "VĂN"
+      },
+      {
+       "word": "図書館",
+       "reading": "としょかん",
+       "meaning": "Thư viện",
+       "hanViet": "ĐỒ THƯ QUÁN"
+      },
+      {
+       "word": "辞書",
+       "reading": "じしょ",
+       "meaning": "Từ điển",
+       "hanViet": "TỪ THƯ"
+      },
+      {
+       "word": "書きます",
+       "reading": "かきます",
+       "meaning": "Viết",
+       "hanViet": "THƯ"
+      },
+      {
+       "word": "葉書",
+       "reading": "はがき",
+       "meaning": "Bưu thiếp",
+       "hanViet": "DIỆP THƯ"
+      },
+      {
+       "word": "食堂",
+       "reading": "しょくどう",
+       "meaning": "Nhà ăn",
+       "hanViet": "THỰC ĐƯỜNG"
+      },
+      {
+       "word": "和食",
+       "reading": "わしょく",
+       "meaning": "Món ăn Nhật",
+       "hanViet": "HOÀ THỰC"
+      },
+      {
+       "word": "洋食",
+       "reading": "ようしょく",
+       "meaning": "Món ăn Tây",
+       "hanViet": "DƯƠNG THỰC"
+      },
+      {
+       "word": "食べます",
+       "reading": "たべます",
+       "meaning": "Ăn",
+       "hanViet": "THỰC"
+      },
+      {
+       "word": "食べ物",
+       "reading": "たべもの",
+       "meaning": "Đồ ăn",
+       "hanViet": "THỰC VẬT"
+      },
+      {
+       "word": "飲みます",
+       "reading": "のみます",
+       "meaning": "Uống",
+       "hanViet": "ẨM"
+      },
+      {
+       "word": "飲み物",
+       "reading": "のみもの",
+       "meaning": "Đồ uống",
+       "hanViet": "ẨM VẬT"
+      },
+      {
+       "word": "飲み会",
+       "reading": "のみかい",
+       "meaning": "Tiệc rượu, tiệc nhậu",
+       "hanViet": "ẨM HỘI"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 19,
+   "sets": [
+    {
+     "range": "91-95",
+     "kanji": [
+      "買",
+      "言",
+      "読",
+      "話",
+      "休"
+     ],
+     "words": [
+      {
+       "word": "買います",
+       "reading": "かいます",
+       "meaning": "Mua",
+       "hanViet": "MÃI"
+      },
+      {
+       "word": "買い物",
+       "reading": "かいもの",
+       "meaning": "Mua sắm",
+       "hanViet": "MÃI VẬT"
+      },
+      {
+       "word": "方言",
+       "reading": "ほうげん",
+       "meaning": "Giọng địa phương",
+       "hanViet": "PHƯƠNG NGÔN"
+      },
+      {
+       "word": "言います",
+       "reading": "いいます",
+       "meaning": "Nói",
+       "hanViet": "NGÔN"
+      },
+      {
+       "word": "言葉",
+       "reading": "ことば",
+       "meaning": "Từ ngữ",
+       "hanViet": "NGÔN DIỆP"
+      },
+      {
+       "word": "読書",
+       "reading": "どくしょ",
+       "meaning": "Đọc sách",
+       "hanViet": "ĐỘC THƯ"
+      },
+      {
+       "word": "読者",
+       "reading": "どくしゃ",
+       "meaning": "Độc giả, người đọc",
+       "hanViet": "ĐỘC GIẢ"
+      },
+      {
+       "word": "読みます",
+       "reading": "よみます",
+       "meaning": "Đọc",
+       "hanViet": "ĐỘC"
+      },
+      {
+       "word": "読み方",
+       "reading": "よみかた",
+       "meaning": "Cách đọc",
+       "hanViet": "ĐỘC PHƯƠNG"
+      },
+      {
+       "word": "会話",
+       "reading": "かいわ",
+       "meaning": "Hội thoại",
+       "hanViet": "HỘI THOẠI"
+      },
+      {
+       "word": "電話",
+       "reading": "でんわ",
+       "meaning": "Điện thoại",
+       "hanViet": "ĐIỆN THOẠI"
+      },
+      {
+       "word": "話します",
+       "reading": "はなします",
+       "meaning": "Nói chuyện",
+       "hanViet": "THOẠI"
+      },
+      {
+       "word": "話",
+       "reading": "はなし",
+       "meaning": "Câu chuyện",
+       "hanViet": "THOẠI"
+      },
+      {
+       "word": "休日",
+       "reading": "きゅうじつ",
+       "meaning": "Ngày nghỉ",
+       "hanViet": "HƯU NHẬT"
+      },
+      {
+       "word": "休みます",
+       "reading": "やすみます",
+       "meaning": "Nghỉ",
+       "hanViet": "HƯU"
+      },
+      {
+       "word": "夏休み",
+       "reading": "なつやすみ",
+       "meaning": "Nghỉ hè",
+       "hanViet": "HẠ HƯU"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 20,
+   "sets": [
+    {
+     "range": "96-100",
+     "kanji": [
+      "高",
+      "安",
+      "長",
+      "気",
+      "元"
+     ],
+     "words": [
+      {
+       "word": "高校",
+       "reading": "こうこう",
+       "meaning": "Trường cấp 3",
+       "hanViet": "CAO HIỆU"
+      },
+      {
+       "word": "高い",
+       "reading": "たかい",
+       "meaning": "Cao, đắt",
+       "hanViet": "CAO"
+      },
+      {
+       "word": "安全",
+       "reading": "あんぜん",
+       "meaning": "An toàn",
+       "hanViet": "AN TOÀN"
+      },
+      {
+       "word": "安心",
+       "reading": "あんしん",
+       "meaning": "An tâm, yên tâm",
+       "hanViet": "AN TÂM"
+      },
+      {
+       "word": "安い",
+       "reading": "やすい",
+       "meaning": "Rẻ",
+       "hanViet": "AN"
+      },
+      {
+       "word": "社長",
+       "reading": "しゃちょう",
+       "meaning": "Giám đốc",
+       "hanViet": "XÃ TRƯỜNG"
+      },
+      {
+       "word": "部長",
+       "reading": "ぶちょう",
+       "meaning": "Trưởng phòng",
+       "hanViet": "BỘ TRƯỜNG"
+      },
+      {
+       "word": "長い",
+       "reading": "ながい",
+       "meaning": "Dài",
+       "hanViet": "TRƯỜNG"
+      },
+      {
+       "word": "天気",
+       "reading": "てんき",
+       "meaning": "Thời tiết",
+       "hanViet": "THIÊN KHÍ"
+      },
+      {
+       "word": "元気",
+       "reading": "げんき",
+       "meaning": "Khỏe mạnh",
+       "hanViet": "NGUYÊN KHÍ"
+      },
+      {
+       "word": "気持ち",
+       "reading": "きもち",
+       "meaning": "Cảm giác",
+       "hanViet": "KHÍ TRÌ"
+      },
+      {
+       "word": "人気",
+       "reading": "にんき",
+       "meaning": "Yêu thích",
+       "hanViet": "NHÂN KHÍ"
+      },
+      {
+       "word": "元",
+       "reading": "もと",
+       "meaning": "Nguyên bản, gốc, căn bản",
+       "hanViet": "NGUYÊN"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 21,
+   "sets": [
+    {
+     "range": "101-105",
+     "kanji": [
+      "新",
+      "古",
+      "少",
+      "多",
+      "明"
+     ],
+     "words": [
+      {
+       "word": "新聞",
+       "reading": "しんぶん",
+       "meaning": "Báo chí",
+       "hanViet": "TÂN VĂN"
+      },
+      {
+       "word": "新しい",
+       "reading": "あたらしい",
+       "meaning": "Mới",
+       "hanViet": "TÂN"
+      },
+      {
+       "word": "中古",
+       "reading": "ちゅうこ",
+       "meaning": "Đồ cũ",
+       "hanViet": "TRUNG CỔ"
+      },
+      {
+       "word": "古新聞",
+       "reading": "ふるしんぶん",
+       "meaning": "Báo cũ",
+       "hanViet": "CỔ TÂN VĂN"
+      },
+      {
+       "word": "古い",
+       "reading": "ふるい",
+       "meaning": "Cũ",
+       "hanViet": "CỔ"
+      },
+      {
+       "word": "少々",
+       "reading": "しょうしょう",
+       "meaning": "Một chút, một lát",
+       "hanViet": "THIỂU THIỂU"
+      },
+      {
+       "word": "少し",
+       "reading": "すこし",
+       "meaning": "Một chút, một ít",
+       "hanViet": "THIỂU"
+      },
+      {
+       "word": "少ない",
+       "reading": "すくない",
+       "meaning": "Ít, hiếm",
+       "hanViet": "THIỂU"
+      },
+      {
+       "word": "多少",
+       "reading": "たしょう",
+       "meaning": "Một chút, một ít, ít nhiều",
+       "hanViet": "ĐA THIỂU"
+      },
+      {
+       "word": "多分",
+       "reading": "たぶん",
+       "meaning": "Phần lớn",
+       "hanViet": "ĐA PHÂN"
+      },
+      {
+       "word": "多い",
+       "reading": "おおい",
+       "meaning": "Nhiều",
+       "hanViet": "ĐA"
+      },
+      {
+       "word": "説明",
+       "reading": "せつめい",
+       "meaning": "Giải thích",
+       "hanViet": "THUYẾT MINH"
+      },
+      {
+       "word": "明るい",
+       "reading": "あかるい",
+       "meaning": "Tươi sáng",
+       "hanViet": "MINH"
+      },
+      {
+       "word": "明日",
+       "reading": "あした",
+       "meaning": "Ngày mai",
+       "hanViet": "MINH NHẬT"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 22,
+   "sets": [
+    {
+     "range": "106-110",
+     "kanji": [
+      "米",
+      "肉",
+      "茶",
+      "物",
+      "好"
+     ],
+     "words": [
+      {
+       "word": "米",
+       "reading": "こめ",
+       "meaning": "Gạo",
+       "hanViet": "MỄ"
+      },
+      {
+       "word": "肉",
+       "reading": "にく",
+       "meaning": "Thịt",
+       "hanViet": "NHỤC"
+      },
+      {
+       "word": "鶏肉",
+       "reading": "とりにく",
+       "meaning": "Thịt gà",
+       "hanViet": "KÊ NHỤC"
+      },
+      {
+       "word": "ぶた肉 (豚肉)",
+       "reading": "ぶたにく",
+       "meaning": "Thịt lợn",
+       "hanViet": "ĐỒN NHỤC"
+      },
+      {
+       "word": "お茶",
+       "reading": "おちゃ",
+       "meaning": "Trà",
+       "hanViet": "TRÀ"
+      },
+      {
+       "word": "茶道",
+       "reading": "さどう",
+       "meaning": "Trà đạo",
+       "hanViet": "TRÀ ĐẠO"
+      },
+      {
+       "word": "喫茶店",
+       "reading": "きっさてん",
+       "meaning": "Quán giải khát",
+       "hanViet": "KHIẾT TRÀ ĐIẾM"
+      },
+      {
+       "word": "動物",
+       "reading": "どうぶつ",
+       "meaning": "Động vật",
+       "hanViet": "ĐỘNG VẬT"
+      },
+      {
+       "word": "荷物",
+       "reading": "にもつ",
+       "meaning": "Hành lý",
+       "hanViet": "HÀ VẬT"
+      },
+      {
+       "word": "物",
+       "reading": "もの",
+       "meaning": "Đồ vật",
+       "hanViet": "VẬT"
+      },
+      {
+       "word": "着物",
+       "reading": "きもの",
+       "meaning": "Áo kimono",
+       "hanViet": "TRƯỚC VẬT"
+      },
+      {
+       "word": "好き",
+       "reading": "すき",
+       "meaning": "Thích",
+       "hanViet": "HẢO"
+      },
+      {
+       "word": "大好き",
+       "reading": "だいすき",
+       "meaning": "Rất thích",
+       "hanViet": "ĐẠI HẢO"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 23,
+   "sets": [
+    {
+     "range": "111-115",
+     "kanji": [
+      "電",
+      "車",
+      "自",
+      "寺",
+      "町"
+     ],
+     "words": [
+      {
+       "word": "電気",
+       "reading": "でんき",
+       "meaning": "Đèn điện",
+       "hanViet": "ĐIỆN KHÍ"
+      },
+      {
+       "word": "電池",
+       "reading": "でんち",
+       "meaning": "Pin, cục pin",
+       "hanViet": "ĐIỆN TRÌ"
+      },
+      {
+       "word": "電車",
+       "reading": "でんしゃ",
+       "meaning": "Tàu điện",
+       "hanViet": "ĐIỆN XA"
+      },
+      {
+       "word": "自転車",
+       "reading": "じてんしゃ",
+       "meaning": "Xe đạp",
+       "hanViet": "TỰ CHUYỂN XA"
+      },
+      {
+       "word": "自動車",
+       "reading": "じどうしゃ",
+       "meaning": "Xe ô tô",
+       "hanViet": "TỰ ĐỘNG XA"
+      },
+      {
+       "word": "車",
+       "reading": "くるま",
+       "meaning": "Xe ô tô nói chung",
+       "hanViet": "XA"
+      },
+      {
+       "word": "自由",
+       "reading": "じゆう",
+       "meaning": "Tự do",
+       "hanViet": "TỰ DO"
+      },
+      {
+       "word": "自己紹介",
+       "reading": "じこしょうかい",
+       "meaning": "Giới thiệu bản thân",
+       "hanViet": "TỰ KỶ THIỆU GIỚI"
+      },
+      {
+       "word": "金閣寺",
+       "reading": "きんかくじ",
+       "meaning": "Chùa vàng",
+       "hanViet": "KIM CÁC TỰ"
+      },
+      {
+       "word": "お寺",
+       "reading": "おてら",
+       "meaning": "Chùa",
+       "hanViet": "TỰ"
+      },
+      {
+       "word": "町内",
+       "reading": "ちょうない",
+       "meaning": "Trong thành phố",
+       "hanViet": "ĐINH NỘI"
+      },
+      {
+       "word": "町長",
+       "reading": "ちょうちょう",
+       "meaning": "Thị trưởng",
+       "hanViet": "ĐINH TRƯỜNG"
+      },
+      {
+       "word": "町",
+       "reading": "まち",
+       "meaning": "Thành phố",
+       "hanViet": "ĐINH"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 24,
+   "sets": [
+    {
+     "range": "116-120",
+     "kanji": [
+      "会",
+      "社",
+      "病",
+      "院",
+      "店"
+     ],
+     "words": [
+      {
+       "word": "会社",
+       "reading": "かいしゃ",
+       "meaning": "Công ty",
+       "hanViet": "HỘI XÃ"
+      },
+      {
+       "word": "会議",
+       "reading": "かいぎ",
+       "meaning": "Cuộc họp",
+       "hanViet": "HỘI NGHỊ"
+      },
+      {
+       "word": "会います",
+       "reading": "あいます",
+       "meaning": "Gặp",
+       "hanViet": "HỘI"
+      },
+      {
+       "word": "神社",
+       "reading": "じんじゃ",
+       "meaning": "Đền",
+       "hanViet": "THẦN XÃ"
+      },
+      {
+       "word": "社長",
+       "reading": "しゃちょう",
+       "meaning": "Giám đốc",
+       "hanViet": "XÃ TRƯỜNG"
+      },
+      {
+       "word": "病院",
+       "reading": "びょういん",
+       "meaning": "Bệnh viện",
+       "hanViet": "BỆNH VIỆN"
+      },
+      {
+       "word": "病気",
+       "reading": "びょうき",
+       "meaning": "Bệnh",
+       "hanViet": "BỆNH KHÍ"
+      },
+      {
+       "word": "入院します",
+       "reading": "にゅういんします",
+       "meaning": "Nhập viện",
+       "hanViet": "NHẬP VIỆN"
+      },
+      {
+       "word": "退院します",
+       "reading": "たいいんします",
+       "meaning": "Xuất viện",
+       "hanViet": "THOÁI VIỆN"
+      },
+      {
+       "word": "喫茶店",
+       "reading": "きっさてん",
+       "meaning": "Quán giải khát, quán trà",
+       "hanViet": "KHIẾT TRÀ ĐIẾM"
+      },
+      {
+       "word": "店",
+       "reading": "みせ",
+       "meaning": "Cửa hàng, cửa hiệu",
+       "hanViet": "ĐIẾM"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 25,
+   "sets": [
+    {
+     "range": "121-125",
+     "kanji": [
+      "毎",
+      "回",
+      "午",
+      "同",
+      "立"
+     ],
+     "words": [
+      {
+       "word": "毎朝",
+       "reading": "まいあさ",
+       "meaning": "Mỗi sáng",
+       "hanViet": "MỖI TRIÊU"
+      },
+      {
+       "word": "毎日",
+       "reading": "まいにち",
+       "meaning": "Mỗi ngày",
+       "hanViet": "MỖI NHẬT"
+      },
+      {
+       "word": "毎週",
+       "reading": "まいしゅう",
+       "meaning": "Mỗi tuần",
+       "hanViet": "MỖI TUẦN"
+      },
+      {
+       "word": "毎月",
+       "reading": "まいつき",
+       "meaning": "Mỗi tháng",
+       "hanViet": "MỖI NGUYỆT"
+      },
+      {
+       "word": "一回",
+       "reading": "いっかい",
+       "meaning": "1 lần",
+       "hanViet": "NHẤT HỒI"
+      },
+      {
+       "word": "回します",
+       "reading": "まわします",
+       "meaning": "Vặn",
+       "hanViet": "HỒI"
+      },
+      {
+       "word": "午前",
+       "reading": "ごぜん",
+       "meaning": "Buổi sáng",
+       "hanViet": "NGỌ TIỀN"
+      },
+      {
+       "word": "午後",
+       "reading": "ごご",
+       "meaning": "Buổi chiều",
+       "hanViet": "NGỌ HẬU"
+      },
+      {
+       "word": "同じ",
+       "reading": "おなじ",
+       "meaning": "Giống",
+       "hanViet": "ĐỒNG"
+      },
+      {
+       "word": "立ちます",
+       "reading": "たちます",
+       "meaning": "Đứng, đứng lên",
+       "hanViet": "LẬP"
+      },
+      {
+       "word": "立てます",
+       "reading": "たてます",
+       "meaning": "Dựng lên",
+       "hanViet": "LẬP"
+      }
+     ]
+    },
+    {
+     "range": "126-136",
+     "kanji": [],
+     "words": [
+      {
+       "word": "専門",
+       "reading": "せんもん",
+       "meaning": "Chuyên môn",
+       "hanViet": "CHUYÊN MÔN"
+      },
+      {
+       "word": "森",
+       "reading": "もり",
+       "meaning": "Khu rừng",
+       "hanViet": "SÂM"
+      },
+      {
+       "word": "青森県",
+       "reading": "あおもりけん",
+       "meaning": "Tỉnh Aomori",
+       "hanViet": "THANH SÂM HUYỆN"
+      },
+      {
+       "word": "森林",
+       "reading": "しんりん",
+       "meaning": "Rừng rậm",
+       "hanViet": "SÂM LÂM"
+      },
+      {
+       "word": "林",
+       "reading": "はやし",
+       "meaning": "Rừng",
+       "hanViet": "LÂM"
+      },
+      {
+       "word": "林ご",
+       "reading": "りんご",
+       "meaning": "Quả táo",
+       "hanViet": "LÂM CẦM"
+      },
+      {
+       "word": "林業",
+       "reading": "りんぎょう",
+       "meaning": "Lâm nghiệp",
+       "hanViet": "LÂM NGHIỆP"
+      },
+      {
+       "word": "石",
+       "reading": "いし",
+       "meaning": "Đá",
+       "hanViet": "THẠCH"
+      },
+      {
+       "word": "石油",
+       "reading": "せきゆ",
+       "meaning": "Dầu mỏ",
+       "hanViet": "THẠCH DU"
+      },
+      {
+       "word": "竹",
+       "reading": "たけ",
+       "meaning": "Cây tre",
+       "hanViet": "TRÚC"
+      },
+      {
+       "word": "竹馬",
+       "reading": "たけうま",
+       "meaning": "Cà kheo",
+       "hanViet": "TRÚC MÃ"
+      },
+      {
+       "word": "国内",
+       "reading": "こくない",
+       "meaning": "Trong nước",
+       "hanViet": "QUỐC NỘI"
+      },
+      {
+       "word": "家内",
+       "reading": "かない",
+       "meaning": "Vợ của mình",
+       "hanViet": "GIA NỘI"
+      },
+      {
+       "word": "暗い",
+       "reading": "くらい",
+       "meaning": "Tối",
+       "hanViet": "ÁM"
+      },
+      {
+       "word": "明暗",
+       "reading": "めいあん",
+       "meaning": "Sự sáng tối",
+       "hanViet": "MINH ÁM"
+      },
+      {
+       "word": "暗証番号",
+       "reading": "あんしょうばんごう",
+       "meaning": "Mật khẩu, mã pin",
+       "hanViet": "ÁM CHỨNG PHIÊN HÀO"
+      },
+      {
+       "word": "仕事",
+       "reading": "しごと",
+       "meaning": "Công việc",
+       "hanViet": "SĨ SỰ"
+      },
+      {
+       "word": "仕方",
+       "reading": "しかた",
+       "meaning": "Cách làm",
+       "hanViet": "SĨ PHƯƠNG"
+      },
+      {
+       "word": "事",
+       "reading": "こと",
+       "meaning": "Việc",
+       "hanViet": "SỰ"
+      },
+      {
+       "word": "食事",
+       "reading": "しょくじ",
+       "meaning": "Bữa ăn",
+       "hanViet": "THỰC SỰ"
+      },
+      {
+       "word": "用事",
+       "reading": "ようじ",
+       "meaning": "Việc bận",
+       "hanViet": "DỤNG SỰ"
+      },
+      {
+       "word": "お大事に",
+       "reading": "おだいじに",
+       "meaning": "Hãy bảo trọng hãy giữ gìn sức khỏe",
+       "hanViet": "ĐẠI SỰ"
+      },
+      {
+       "word": "火事",
+       "reading": "かじ",
+       "meaning": "Hỏa hoạn",
+       "hanViet": "HỎA SỰ"
+      },
+      {
+       "word": "力",
+       "reading": "ちから",
+       "meaning": "Sức lực",
+       "hanViet": "LỰC"
+      },
+      {
+       "word": "体力",
+       "reading": "たいりょく",
+       "meaning": "Thể lực",
+       "hanViet": "THỂ LỰC"
+      },
+      {
+       "word": "入力",
+       "reading": "にゅうりょく",
+       "meaning": "Đưa vào, nhập vào",
+       "hanViet": "NHẬP LỰC"
+      },
+      {
+       "word": "能力",
+       "reading": "のうりょく",
+       "meaning": "Năng lực",
+       "hanViet": "NĂNG LỰC"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

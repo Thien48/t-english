@@ -3,7 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { LocaleProvider } from '@/i18n/locale-provider';
 import { JapaneseRiki } from '@/features/japanese/japanese-riki';
-import { choiceQuestions, openQuestions, rikiExercises, rikiTests, rikiGrammar, rikiLessons, rikiPassages, rikiWords, TRUE_FALSE_OPTIONS } from '@/features/japanese/riki-n5';
+import { choiceQuestions, openQuestions, rikiExercises, rikiTests, rikiGrammar, rikiKanji, rikiLessons, rikiPassages, rikiWords, TRUE_FALSE_OPTIONS } from '@/features/japanese/riki-n5';
+import { catalog } from '@/features/japanese/catalog';
+import { kanjiSheets } from '@/features/japanese/kanji-sheets';
+import strokeData from '@/features/japanese/data/kanji-strokes.json';
 import vocabulary from '@/features/japanese/data/riki-n5-vocabulary.json';
 import grammar from '@/features/japanese/data/riki-n5-grammar.json';
 import readingData from '@/features/japanese/data/riki-n5-reading.json';
@@ -212,7 +215,7 @@ describe('Riki N5 course page (JPN-018)', () => {
     await user.click(within(listening).getByRole('button', { name: 'O' }));
     expect(within(listening).getByText('Lời thoại')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Bài 10' }));
+    await user.click(screen.getByRole('button', { name: 'Bài 22' }));
     expect(screen.getByText('Bài này chưa có bài tập kèm đáp án.')).toBeInTheDocument();
   });
   it('opens the Riki tests with the test covering the lesson picked first', async () => {
@@ -230,5 +233,47 @@ describe('Riki N5 course page (JPN-018)', () => {
     await user.click(within(list).getByRole('button', { name: /Giữa khóa/ }));
     expect(within(list).getByRole('button', { name: /Giữa khóa/ })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.queryByText('Đúng')).not.toBeInTheDocument();
+  });
+});
+
+describe('Riki N5 kanji by lesson (JPN-018)', () => {
+  it('has complete, unrepeated kanji words for every lesson', () => {
+    expect(rikiKanji.map(item => item.lesson)).toEqual(lessons);
+    for (const { lesson, sets } of rikiKanji) {
+      expect(sets[0].kanji, String(lesson)).toHaveLength(5);
+      for (const set of sets) {
+        expect(set.words.length, `${lesson} ${set.range}`).toBeGreaterThan(0);
+        expect(new Set(set.words.map(word => JSON.stringify(word))).size).toBe(set.words.length);
+        for (const word of set.words) expect(Object.values(word).every(value => value.trim()), JSON.stringify(word)).toBe(true);
+      }
+    }
+  });
+
+  it('has a full sheet, catalog entry and stroke order for every kanji of the course', () => {
+    const characters = [...new Set(rikiKanji.flatMap(item => item.sets.flatMap(set => set.kanji)))];
+    expect(characters).toHaveLength(125);
+    for (const character of characters) {
+      expect(kanjiSheets.find(sheet => sheet.character === character)?.hanViet, character).toBeTruthy();
+      // 田 predates this work: it has a sheet only (no study group, no KanjiVG strokes), as japanese-minna-content.test.ts records.
+      if (character === '田') continue;
+      expect(catalog.some(item => item.character === character), character).toBe(true);
+      expect(character in strokeData.strokes, character).toBe(true);
+    }
+  });
+
+  it('shows the kanji part of the picked lesson', async () => {
+    const user = userEvent.setup();
+    render(<LocaleProvider><JapaneseRiki /></LocaleProvider>);
+    await user.click(within(screen.getByRole('group', { name: 'Phần học' })).getByRole('button', { name: /Kanji/ }));
+    const set = screen.getByRole('region', { name: 'Kanji · Chữ số 1-5' });
+    const tiles = within(set).getByRole('group', { name: 'Chữ học trong bài' });
+    expect(within(tiles).getAllByRole('article')).toHaveLength(5);
+    // The same tiles as the Kanji catalog: tap to select, or open the full sheet.
+    await user.click(within(tiles).getByRole('button', { name: 'Chọn 一' }));
+    expect(within(tiles).getByRole('button', { name: 'Bỏ chọn 一' })).toHaveAttribute('aria-pressed', 'true');
+    expect(within(tiles).getByRole('button', { name: 'Xem đầy đủ 一' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /· 1$/ })).toBeInTheDocument();
+    expect(within(set).getByRole('heading', { level: 4, name: '一時' })).toBeInTheDocument();
+    expect(within(set).getByText('NHẤT THỜI')).toBeInTheDocument();
   });
 });

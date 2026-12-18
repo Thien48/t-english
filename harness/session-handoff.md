@@ -11,4 +11,6 @@
 ## Review queue
 
 - JPN-019 is blocked only on V2 user review of the mode and adapted Riki translations in lessons 2, 11 and 19. Review artifact is linked above. No commit/push authorization was requested or exercised for this feature. Before starting another feature, obtain the user's choice about a scoped checkpoint on wip/JPN-019 under AGENTS.md.
+- JPN-018 (2026-12-17): lesson 10-21 exercises, Kanji part and 14 missing kanji added and pushed to main; lessons 22-25 pending (see PROGRESS.md).
 - JPN-018 content review and other parked feature decisions remain recorded in harness/feature_list.json. Do not mark them completed based on JPN-019 checks.
+- JPN-018 (2026-12-18): 14 missing Riki kanji added to the catalog/sheets/strokes (pushed with the exercises); `japanese.spec.ts` speech test fails independently of it.
