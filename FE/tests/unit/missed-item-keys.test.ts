@@ -35,3 +35,18 @@ it("parses only well-formed keys and skips content that no longer exists", async
   expect(await resolveMissedItem("reading:no-such-lesson:no-such-question")).toBeNull();
   expect(await resolveMissedItem("nonsense")).toBeNull();
 });
+
+it("resolves TOEIC and IELTS reading lessons and every kind of TOEIC listening set with the text the question needs", async () => {
+  const all = await allMissedItemKeys();
+  const reading = await resolveMissedItem(all.find(key => key.startsWith("reading:toeic-"))!);
+  expect(reading?.context?.length).toBeGreaterThan(40);
+  expect((await resolveMissedItem(all.find(key => key.startsWith("reading:ielts-"))!))?.context?.length).toBeGreaterThan(40);
+  const part2 = await resolveMissedItem("listening:toeic-l-part2-office:boxes");
+  expect(part2).toMatchObject({ prompt: "Where should I put these boxes?", options: ["Next to the printer, please.", "Yes, I bought them yesterday.", "About twenty kilos."], correctIndex: 0 });
+  expect(part2?.context).toBeUndefined(); // spoken question and responses are the whole item
+  const withScript = all.filter(key => key.startsWith("listening:")).slice(0, 400);
+  const items = await Promise.all(withScript.map(resolveMissedItem));
+  expect(items.some(item => item?.context && item.lessonId.startsWith("toeic-"))).toBe(true);
+  expect(items.some(item => item?.context && item.lessonId.startsWith("everyday-"))).toBe(true);
+  expect(items.some(item => item?.context && item.lessonId.startsWith("fox-"))).toBe(true);
+});

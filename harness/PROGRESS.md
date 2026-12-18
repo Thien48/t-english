@@ -2,6 +2,12 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2026-12-18 — REVIEW-001 follow-up: TOEIC/IELTS reading and all TOEIC listening sets (uncommitted)
+
+- User request ("làm tiếp các renderer còn lại"). No migration: new items reuse the `reading`/`listening` key kinds. Resolver now knows TOEIC and IELTS reading lessons and every set the TOEIC listening session renders; the review card gets a "show the text" disclosure (passage, script or graphic text) because many questions are unanswerable without it, which also fixes the first release for reading and listening lessons. Allowlist 77 to 248 keys.
+- Still deferred, with reasons in the rollout test: exam reading/listening and IELTS listening sessions (mixed item types), and the Japanese, IPA and checkpoint-test renderers (need V26 to widen the CHECK; not authorized yet).
+- PASS: lint, typecheck, 1122 unit, 122 browser tests (10 skipped). Server runner not re-run.
+
 ## 2026-12-18 — REVIEW-001: spaced review of missed multiple-choice questions (V4 open)
 
 - User request, STRICT. Plan and migration approval: [0023 plan](../docs/migrations/0023-review-001-missed-item-reviews.md). New table `missed_item_reviews` (V25, opaque key + SM-2 schedule), routes `/api/v1/me/missed-items*` and `/api/v1/me/review/summary`, due-only session in the Vocabulary page, home link from one combined request. Reading and Listening practice report misses through `useReportMisses`; the other 13 multiple-choice renderers are deferred with reasons in `tests/unit/missed-item-rollout.test.ts`.

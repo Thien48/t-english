@@ -4,6 +4,7 @@ import { localizedText } from "@/features/lesson-content";
 import { OptionFeedbackText } from "@/components/option-feedback";
 import { Emphasis } from "@/components/emphasis";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
+import { useReportMisses } from "@/features/review/use-report-misses";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 import { AppSelect } from "@/components/app-select";
 import { useEffect, useRef, useState } from "react";
@@ -38,6 +39,7 @@ export function ToeicListeningSession({ set, onExit }: { set: ToeicListeningSet;
   const questions: Question[] = set.part === 2
     ? set.items.map((item, index) => ({ id: item.id, prompt: `${x.question} ${index + 1}`, options: item.responses, correctIndex: item.correctIndex, explanation: item.explanation, optionNotes: item.optionNotes }))
     : set.questions;
+  useReportMisses("listening", set.id, questions, answers, submitted); // REVIEW-001: missed questions return in spaced review
   const answered = questions.filter(q => answers[q.id] !== undefined).length;
   const correct = questions.filter(q => answers[q.id] === q.correctIndex).length;
   const busy = speech.state === "starting" || speech.state === "playing";

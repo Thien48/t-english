@@ -16506,9 +16506,21 @@
           "scope": "REVIEW-001 changed files (fingerprint = SHA-256 over path and SHA-256 of each of 35 files: V25, review server/FE modules, tests, docs). fixtures.ts and harness/server-tests.mjs also carry other sessions' edits only in fixtures.ts (IPA-003).",
           "procedure": "Read-only tenglish-security-reviewer and tenglish-ui-reviewer subagents. Security: no critical or high finding; one medium (orphaned keys could not be deleted) fixed by allowing removal and rating with any well-formed key, with a new test; exactKeys tightened. UI: wrong-answer border colour, undefined tokens, lost focus after rating, 13px text, loading text and Japanese wording fixed; disabled-radio contrast and an L-size check at 375px were not visually re-checked.",
           "summary": "Findings addressed; two low UI items (aria-disabled on checked options, a hint for the single wrong-answer button) left open."
+        },
+        {
+          "requirement_id": "REVIEW-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-18T09:13:38Z",
+          "revision": "be0fa6a5e016bfe9c51a483f3eac25456d2db732",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "diff_fingerprint": "3673d114c11641817b4a790705371b97153e9e3589d0b126fa6c7d56de087368",
+          "scope": "REVIEW-001 follow-up on top of be0fa6a (fingerprint over 8 files): resolver for TOEIC/IELTS reading and all TOEIC listening sets, text disclosure on the review card, TOEIC listening session wired, allowlist 77 to 248 keys.",
+          "command": "npm run lint; npm run typecheck; npm test; npx --no-install playwright test review-001-missed-questions toeic-listening listening-phase2 listening-additions reading-toeic reading vocabulary-due-review",
+          "summary": "Lint and typecheck clean; 144 files / 1122 unit tests passed; 122 browser tests passed, 10 skipped on desktop, tablet and mobile. Server integration not re-run (no server or migration change). Full test:e2e not run."
         }
       ],
-      "notes": "Helpers: shared schedule store, shared item-key module and generated allowlist, useReportMisses hook with a rollout test, resolver with removed-content handling, combined review summary, e2e fixture routes, dev seed script FE/scripts/seed-missed-items.mjs (guard-tested only, not run against a database)."
+      "notes": "Helpers: shared schedule store, shared item-key module and generated allowlist, useReportMisses hook with a rollout test, resolver with removed-content handling, combined review summary, e2e fixture routes, dev seed script FE/scripts/seed-missed-items.mjs (guard-tested only, not run against a database). Follow-up: TOEIC and IELTS reading lessons and all TOEIC listening sets (part 2, 3, 4, graphic, starter, everyday) are wired; exam, IELTS-listening sessions and the Japanese, IPA and checkpoint-test renderers stay deferred (reasons in tests/unit/missed-item-rollout.test.ts; the last three need a V26 CHECK change)."
     }
   ]
 }

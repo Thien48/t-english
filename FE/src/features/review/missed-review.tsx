@@ -120,6 +120,7 @@ export function MissedReview({ onClose }: { onClose: (practised: number) => void
       {status === "expired" && <p role="alert">{t.expired} <Link href="/login">{t.login}</Link></p>}
       {status === "ready" && item && <div className={own.question} data-testid="missed-question">
         <p className={own.source} lang="en">{t.lessonFrom(item.lessonTitle)}</p>
+        {item.context && <details className={own.context}><summary>{t.showText}</summary><p lang="en">{item.context}</p></details>}
         <h3 className={own.prompt} lang="en" ref={promptHeading} tabIndex={-1}>{item.prompt}</h3>
         <fieldset className={own.options} disabled={checked}>
           <legend>{t.choose}</legend>

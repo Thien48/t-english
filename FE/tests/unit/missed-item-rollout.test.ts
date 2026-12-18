@@ -8,21 +8,24 @@ const root = resolve(__dirname, "../..");
 const wired = [
   "src/features/reading/components/reading-practice.tsx",
   "src/features/listening/components/listening-practice.tsx",
+  "src/features/listening/components/toeic-listening-session.tsx",
 ];
-const NEEDS_KEYS = "its questions have no stable catalog key yet (generated or shuffled items); needs a key scheme and an allowlist entry";
+// Reading practice also renders the TOEIC and IELTS reading lessons, and the TOEIC session every TOEIC, graphic, starter and everyday set:
+// the resolver in features/review/item-catalog.ts knows them all, so they report through the same hook.
+const MIXED_ITEMS = "exam sets mix item types (blanks, matching, typed answers, photos) that do not fit a standalone multiple-choice card; needs a card per item type";
+const NEEDS_KIND = "needs a new key kind, which means widening the V25 CHECK constraint (a new migration) before it can be stored";
 const deferred: Record<string, string> = {
   "src/features/review/missed-review.tsx": "this is the review session itself; it rates through the review endpoint",
-  "src/features/reading/components/exam-reading-session.tsx": "exam sets keep their own key space (reading exam set ids); add kind `reading-exam` to the key helper",
-  "src/features/listening/components/exam-listening-session.tsx": "exam sets keep their own key space; add kind `listening-exam` to the key helper",
-  "src/features/listening/components/ielts-listening-session.tsx": "IELTS sets keep their own key space; add kind `listening-ielts`",
-  "src/features/listening/components/toeic-listening-session.tsx": "TOEIC sets keep their own key space; add kind `listening-toeic`",
-  "src/features/ipa/components/ipa-quiz.tsx": NEEDS_KEYS,
-  "src/features/ipa/components/prosody-drills.tsx": NEEDS_KEYS,
-  "src/features/japanese/comprehension-ui.tsx": "Japanese comprehension items are keyed by course lesson; add kind `japanese-comprehension`",
-  "src/features/japanese/japanese-grammar-quiz.tsx": NEEDS_KEYS,
-  "src/features/japanese/japanese-practice.tsx": NEEDS_KEYS,
+  "src/features/reading/components/exam-reading-session.tsx": MIXED_ITEMS,
+  "src/features/listening/components/exam-listening-session.tsx": MIXED_ITEMS,
+  "src/features/listening/components/ielts-listening-session.tsx": MIXED_ITEMS,
+  "src/features/ipa/components/ipa-quiz.tsx": NEEDS_KIND,
+  "src/features/ipa/components/prosody-drills.tsx": NEEDS_KIND,
+  "src/features/japanese/comprehension-ui.tsx": NEEDS_KIND,
+  "src/features/japanese/japanese-grammar-quiz.tsx": NEEDS_KIND,
+  "src/features/japanese/japanese-practice.tsx": NEEDS_KIND,
   "src/features/japanese/kana-quiz-panel.tsx": "kana items are generated at random, so there is no catalog question to return to",
-  "src/features/tests/tests-practice.tsx": "checkpoint tests are generated from banks; needs a key per bank item",
+  "src/features/tests/tests-practice.tsx": NEEDS_KIND + "; its items also come from generated banks",
   "src/features/vocabulary/components/word-quiz.tsx": "word quizzes are generated from the notebook; saved-word review (VOCAB-008) already covers them",
   "src/features/word-sets/word-set-practice.tsx": "word-set questions are generated; word review already covers the words",
 };
