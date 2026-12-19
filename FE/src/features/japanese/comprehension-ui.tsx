@@ -7,6 +7,7 @@ import { OptionFeedbackText } from '@/components/option-feedback';
 import { useReportAnsweredMisses } from '@/features/review/use-report-misses';
 import { KanjiFurigana } from './kanji-furigana';
 import type { ReadingLevel, ReadingQuestion } from './minna-reading';
+import { TurnLines } from './reading-passage-text';
 import styles from './japanese-minna.module.css';
 import reading from './japanese-reading.module.css';
 
@@ -73,7 +74,7 @@ export function ComprehensionQuestions({ id, lesson, questions, answers, onChoos
         </div>
         <div aria-live="polite">{isAnswered && <div className={styles.feedback}>
           <p className={`${styles.feedbackTitle} ${correct ? styles.feedbackCorrect : styles.feedbackWrong}`}>{correct ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}{correct ? copy.correct : copy.incorrect}</p>
-          <OptionFeedbackText item={question} chosen={chosen} render={text => text} lang="vi" />
+          <OptionFeedbackText item={question} chosen={chosen} render={text => <TurnLines text={text} />} lang="vi" />
         </div>}</div>
       </AppCard></Fragment>;
     })}

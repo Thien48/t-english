@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from 'react';
+import { Fragment, useId, useState } from 'react';
 import { useLocale } from '@/i18n/locale-provider';
 import { japaneseSentenceTranslationCopy } from '@/i18n/japanese-sentence-translation';
 import { KanjiFurigana } from './kanji-furigana';
@@ -9,6 +9,12 @@ import reading from './japanese-reading.module.css';
 
 /** A numbered item ("1. ", "2. ") opens a new group so several short readings do not run together. */
 export const startsItem = (line: string) => /^\d{1,2}\. /.test(line);
+
+/** Puts each "A: … B: …" turn of a one-line dialogue on its own line (render with white-space: pre-line). */
+export const splitTurns = (text: string) => text.replace(/(?<=\S) (?=[AB][:：])/g, '\n');
+
+/** Same split for inline text such as feedback, using <br> so it needs no extra CSS. */
+export const TurnLines = ({ text }: { text: string }) => splitTurns(text).split('\n').map((line, index) => <Fragment key={index}>{index > 0 && <br />}{line}</Fragment>);
 
 export type ReadingSentence = { text: string; translation: string };
 

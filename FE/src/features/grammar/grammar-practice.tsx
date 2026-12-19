@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { optionFeedbackCopy } from "@/i18n/option-feedback";
 import { optionFeedback } from "@/lib/option-feedback";
 import { ArrowLeft, ArrowRight, BookText, Check, Delete, RotateCcw, Search, X } from "lucide-react";
@@ -29,6 +29,8 @@ import { TheoryView } from "./theory-view";
 import styles from "./grammar-practice.module.css";
 
 const levels = ["A1", "A2", "B1", "B2"] as const;
+/** A one-line "A: … B: …" prompt shows each speaker's turn on its own line. */
+const turns = (text: string) => text.split(/ (?=[AB]: )/).map((line, index) => <Fragment key={index}>{index > 0 && <br />}{line}</Fragment>);
 const normalize = (value: string) => value.normalize("NFKC").toLocaleLowerCase();
 
 /** GRAMMAR-001: A1–A2 grammar library. `?point=<id>` opens a point directly (links from path units). */
@@ -241,7 +243,7 @@ function DrillInput({ drill, answer, locked, invalid, onAnswer }: { drill: Drill
     const chosen = answer?.kind === "index" ? answer.value : null;
     const sentence = drill.mode === "error" ? body.options.join(" ") : body.prompt;
     return <div className={styles.choice}>
-      <p className={styles.prompt} lang="en">{sentence}</p>
+      <p className={styles.prompt} lang="en">{turns(sentence)}</p>
       <fieldset className={styles.options} aria-describedby={describedBy} disabled={locked}>
         <legend className={styles.label}>{t.options}</legend>
         {body.options.map((option, index) => <label key={option} data-chosen={chosen === index ? "" : undefined}>
@@ -255,7 +257,7 @@ function DrillInput({ drill, answer, locked, invalid, onAnswer }: { drill: Drill
   if (body.kind === "gap") {
     const text = answer?.kind === "text" ? answer.value : "";
     return <div className={styles.choice}>
-      <p className={styles.prompt} lang="en">{body.prompt}</p>
+      <p className={styles.prompt} lang="en">{turns(body.prompt)}</p>
       {hintText && <p className={styles.hint} id="grammar-gap-hint">{hintText}</p>}
       <label className={styles.field}><span className={styles.label}>{t.answer}</span>
         <input type="text" lang="en" value={text} readOnly={locked} spellCheck={false} autoCapitalize="none" autoComplete="off" autoCorrect="off"

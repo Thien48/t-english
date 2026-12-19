@@ -11,7 +11,7 @@ import { KanjiFurigana } from './kanji-furigana';
 import { KanjiSheet } from './kanji-sheet';
 import { kanjiSheets } from './kanji-sheets';
 import sheetStyles from './kanji-sheet.module.css';
-import { ReadingPassageText, startsItem } from './reading-passage-text';
+import { ReadingPassageText, splitTurns, startsItem } from './reading-passage-text';
 import sentenceData from './data/riki-reading-sentences.json';
 import type { ReadingSentence } from './reading-passage-text';
 import { plainText } from './minna-reading';
@@ -85,7 +85,7 @@ export function JapaneseRiki() {
         {point.notes.length > 0 && <ul className={riki.notes} aria-label={t.notes}>{point.notes.map(note => <li key={note} lang="vi"><KanjiFurigana text={note} /></li>)}</ul>}
         {point.examples.map((example, exampleIndex) => <div key={example.japanese} className={styles.exampleRow}>
           <SpeakButton id={`riki-grammar-${lesson}-${index}-${exampleIndex}`} text={plainText(example.japanese).replace(/[AB][:：]/g, '')} label={`${t.listen} ${plainText(example.japanese)}`} speech={speech} />
-          <div><p lang="ja" className={`${styles.jp} ${riki.example}`}><KanjiFurigana text={example.japanese} /></p><p lang="vi" className={styles.muted}>{example.vietnamese}</p></div>
+          <div><p lang="ja" className={`${styles.jp} ${riki.example}`}><KanjiFurigana text={splitTurns(example.japanese)} /></p><p lang="vi" className={`${styles.muted} ${riki.example}`}>{splitTurns(example.vietnamese)}</p></div>
         </div>)}
       </article>)}
     </AppCard>}
