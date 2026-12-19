@@ -73,6 +73,8 @@ for (const [width, height, size] of [[375, 667, 'M'], [375, 667, 'L'], [1440, 90
 test('COURSE-008 Tab follows the line and a tick finishes the row', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'Explicit viewport');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  // Week 26 grammar has no Grammar-course point, so it is a row read on the path itself (weeks with a point open the course).
+  await page.addInitScript(() => { if (!localStorage.getItem('tenglish.toeicPath')) localStorage.setItem('tenglish.toeicPath', JSON.stringify({ start: 26, done: {} })); });
   await open(page, 1440, 900, 'light');
   const manual = page.locator('[data-path-task$="-grammar"]');
   const box = manual.getByRole('checkbox');

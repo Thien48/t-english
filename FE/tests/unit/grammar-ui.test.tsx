@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { GrammarPractice } from "@/features/grammar/grammar-practice";
+import { rememberPathTarget, resetPathReturn } from "@/components/path-return";
 import { allGrammarPoints as grammarPoints, phase2GrammarPoints } from "@/features/grammar/points";
 
 const renderGrammar = () => render(<LocaleProvider><GrammarPractice /></LocaleProvider>);
@@ -110,4 +111,20 @@ describe("Vietnamese explanation glossary", () => {
     expect(hit / whys.length).toBeGreaterThan(0.6);
     expect(new Set(viGrammarTerms).size).toBe(viGrammarTerms.length);
   });
+});
+
+it("offers the way back to the learning path only for a point opened from it, in the lesson and on the results", async () => {
+  const user = userEvent.setup();
+  resetPathReturn();
+  renderGrammar();
+  await user.click(screen.getByRole("button", { name: "Mở: Động từ to be" }));
+  expect(screen.queryByRole("link", { name: "Về lộ trình" })).toBeNull();
+  await user.click(screen.getByRole("button", { name: "Tất cả ngữ pháp" }));
+  rememberPathTarget("toeic", "grammar", "grammar.a1.to-be");
+  await user.click(screen.getByRole("button", { name: "Mở: Động từ to be" }));
+  expect(screen.getByRole("link", { name: "Về lộ trình" })).toHaveAttribute("href", "/home/toeic-path");
+  await user.click(screen.getByRole("button", { name: /Luyện tập · 8 bài tập/ }));
+  for (let step = 0; step < 8; step++) await user.click(screen.getByRole("button", { name: "Bỏ qua" }));
+  expect(await screen.findByRole("heading", { name: "Tiếp theo trong lộ trình" })).toBeVisible();
+  resetPathReturn();
 });

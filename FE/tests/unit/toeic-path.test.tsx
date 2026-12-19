@@ -5,8 +5,9 @@ import { LocaleProvider } from '@/i18n/locale-provider';
 import { ToeicPath } from '@/features/toeic-path/toeic-path';
 import { resetToeicPathStore } from '@/features/toeic-path/use-toeic-path-store';
 import { resetWordSetStore } from '@/features/word-sets/use-word-set-store';
-import { buildSchedule, currentWeek, lessonTitles, pathStages, startWeekForLevel, TOTAL_WEEKS, wordSetOrder } from '@/features/toeic-path/schedule';
+import { buildSchedule, grammarPointByWeek, currentWeek, lessonTitles, pathStages, startWeekForLevel, TOTAL_WEEKS, wordSetOrder } from '@/features/toeic-path/schedule';
 import { grammarByWeek, guideLang, stageGuides, strategyTips, toeicParts } from '@/features/toeic-path/guide';
+import { grammarPointById } from '@/features/grammar/points';
 import sets from '@/features/word-sets/data/sets.json';
 import { listeningLessons } from '@/features/listening/catalog';
 import { toeicListeningSets } from '@/features/listening/toeic-listening';
@@ -21,6 +22,16 @@ beforeEach(() => { resetToeicPathStore(); resetWordSetStore(); });
 describe('TOEIC path schedule', () => {
   const weeks = buildSchedule();
   const tasks = weeks.flat();
+
+  it('links a grammar week to its Grammar course point, and only when that point exists', () => {
+    for (const task of tasks.filter(task => task.kind === 'grammar')) {
+      const id = grammarPointByWeek[task.week];
+      if (!id) { expect(task.link).toBeNull(); continue; }
+      expect(grammarPointById.has(id), `week ${task.week}: ${id}`).toBe(true);
+      expect(task.link).toEqual({ section: 'grammar', param: 'point', value: id });
+    }
+    expect(Object.keys(grammarPointByWeek).length).toBeGreaterThan(20);
+  });
 
   it('covers 52 weeks over six contiguous stages with one grammar focus per week', () => {
     expect(weeks).toHaveLength(TOTAL_WEEKS);

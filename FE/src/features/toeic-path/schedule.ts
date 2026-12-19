@@ -138,6 +138,18 @@ function wordSetsForWeek(order: SetEntry[], week: number) {
   return segment.sets.slice(Math.floor(index * segment.sets.length / span), Math.floor((index + 1) * segment.sets.length / span));
 }
 
+/** Weeks whose grammar focus has a matching point in the Grammar course (other weeks stay guidance on the path). */
+export const grammarPointByWeek: Record<number, string> = {
+  1: 'grammar.a1.to-be', 2: 'grammar.a1.present-simple', 3: 'grammar.a1.there-is-are', 4: 'grammar.a1.can',
+  5: 'grammar.a1.articles-plurals', 6: 'grammar.a1.prepositions-time', 7: 'grammar.a1.prepositions-place', 8: 'grammar.a1.present-continuous',
+  9: 'grammar.a2.past-simple', 10: 'grammar.a2.past-simple', 11: 'grammar.a2.going-to', 12: 'grammar.a2.will-going-to',
+  13: 'grammar.a2.comparatives', 14: 'grammar.a2.superlatives', 15: 'grammar.a2.countable-much-many', 16: 'grammar.a2.countable-much-many',
+  17: 'grammar.a1.adverbs-frequency', 18: 'grammar.a2.have-to-must', 19: 'grammar.a2.should', 20: 'grammar.a2.connectors',
+  21: 'grammar.a2.present-perfect', 22: 'grammar.b1.present-perfect-vs-past-simple', 23: 'grammar.a2.conditionals-0-1', 24: 'grammar.b1.simple-passive',
+  25: 'grammar.b2.relative-clauses', 33: 'grammar.b2.gerund-infinitive', 34: 'grammar.b1.second-third-conditionals', 35: 'grammar.b2.passive-all-forms',
+  36: 'grammar.b2.relative-clauses', 39: 'grammar.b2.cohesion-linkers',
+};
+
 let cached: PathTask[][] | null = null;
 /** All 52 weeks of tasks (index 0 = week 1). */
 export function buildSchedule(): PathTask[][] {
@@ -149,7 +161,7 @@ export function buildSchedule(): PathTask[][] {
     const tasks: PathTask[] = [];
     if (week <= ipaGroups.length) tasks.push({ id: `w${week}-ipa`, week, kind: 'pronunciation', minutes: 60, ref: ipaGroups[week - 1], review: false, link: { section: 'ipa', param: 'group', value: ipaGroups[week - 1] } });
     for (const set of wordSetsForWeek(order, week)) tasks.push({ id: `w${week}-set-${set.id}`, week, kind: 'words', minutes: 20, ref: set.id, review: false, link: { section: 'word-sets', param: 'set', value: set.id } });
-    tasks.push({ id: `w${week}-grammar`, week, kind: 'grammar', minutes: 45, ref: String(week - 1), review: false, link: null });
+    tasks.push({ id: `w${week}-grammar`, week, kind: 'grammar', minutes: 45, ref: String(week - 1), review: false, link: grammarPointByWeek[week] ? { section: 'grammar', param: 'point', value: grammarPointByWeek[week] } : null });
     const row = weekRows[week - 1];
     for (const code of row.skills) {
       const [letter, lesson] = code.split(':') as [keyof typeof skillSection, string];

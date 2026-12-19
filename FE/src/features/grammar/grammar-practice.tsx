@@ -8,6 +8,8 @@ import { AppCard } from "@/components/app-card";
 import { Emphasis } from "@/components/emphasis";
 import { RuleText } from "@/components/rule-text";
 import { LessonActionBar } from "@/components/lesson-action-bar";
+import { PathBackLink } from "@/components/path-back-link";
+import { PathNext } from "@/components/path-next";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 import { StepNavigator, useStep } from "@/components/step-navigator";
 import { useLessonParam } from "@/components/use-lesson-param";
@@ -97,7 +99,7 @@ function GrammarLesson({ point, onExit }: { point: GrammarPoint; onExit: () => v
   const title = useRef<HTMLHeadingElement>(null);
   // The card that opened this page is gone, so move focus to the title (on open and when leaving the drills).
   useEffect(() => { if (!practising) title.current?.focus(); }, [practising]);
-  const back = <LessonBackBar><button className={styles.back} type="button" onClick={onExit}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.back}</span></button></LessonBackBar>;
+  const back = <LessonBackBar><button className={styles.back} type="button" onClick={onExit}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.back}</span></button><PathBackLink section="grammar" id={point.id} /></LessonBackBar>;
   if (practising) return <section className={styles.session} aria-labelledby="grammar-lesson-title" lang={locale}>
     {back}
     <header className={styles.sessionHeading}>
@@ -201,6 +203,7 @@ function DrillSession({ point, onRule }: { point: GrammarPoint; onRule: () => vo
         : <button type="button" className={styles.primary} data-action="primary" onClick={() => retry(inExtra ? extras : point.drills)}><RotateCcw size={17} aria-hidden="true" />{t.restart}</button>}
       {!inExtra && extras.length > 0 && <button type="button" className={styles.secondary} onClick={() => retry(extras, true)}>{t.moreDrills(extras.length)}</button>}
     </LessonActionBar>
+    <PathNext section="grammar" id={point.id} />
   </AppCard>;
 
   const locked = Boolean(attempt.result);

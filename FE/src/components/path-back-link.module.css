@@ -1,0 +1,17 @@
+.link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: 8px;
+  padding-inline: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--small);
+  font-weight: 600;
+  text-decoration: none;
+}
+.link:hover { border-color: var(--action); }
+.link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
