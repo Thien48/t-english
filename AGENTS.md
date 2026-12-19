@@ -40,6 +40,26 @@ When the client exposes reasoning control, use low effort for FAST, normal effor
 - Use MCP tools only when repository/local evidence is insufficient. Use subagents only as allowed by Delegation below.
 - Prefer repository Playwright CLI tests; use Playwright MCP only for visual or interactive debugging that tests cannot establish. Use Context7 only for narrow, version-dependent Next.js 16 or Tailwind 4 questions unresolved by repository evidence.
 
+## Code graph (graphify, optional)
+
+A local code graph speeds up structural lookups. It is optional and local: `graphify-out/` is gitignored, so each machine builds its own.
+
+- When `graphify-out/graph.json` exists, use it before broad `rg` for structural questions: `graphify def NAME` (where defined), `graphify callers NAME` / `graphify callees NAME`, `graphify importers FILE`, `graphify tests NAME`, `graphify outline FILE`, and `graphify query "<question>"` for how a feature spans files. Use `rg` for literal text, config values and comments.
+- The graph is a navigation aid, not evidence. Read the lines it points to before relying on them, and never cite graph output in harness evidence or reviews.
+- The graph goes stale. After a pull, a branch switch or a large edit, run `graphify update .` from the repository root (AST only, no LLM, about 30 seconds). If `graphify` is not installed or the graph is missing, use `rg` as before; do not install it or build it on your own.
+- Do not run LLM extraction (`/graphify`, `graphify extract`, `--mode deep`) or install graphify hooks, skills or MCP config without the user's request.
+- Per-machine setup: install uv (Windows `winget install --id=astral-sh.uv -e`, macOS `brew install uv`), then `uv tool install --python 3.12 graphifyy==0.9.131`. The version is pinned to the audited release; change it only after reviewing the new one.
+
+## Research before building
+
+For unfamiliar or complex features, research existing solutions before implementing instead of reinventing the wheel:
+
+- First check what the repository already has: existing features, shared code in `FE/src/components/` and `FE/src/lib/`, and the dependencies installed in `FE/package.json`.
+- Then study established open-source projects on GitHub and the docs of libraries already in the stack. Compare two or three approaches on architecture, license, maintenance activity, security record, bundle/runtime cost, and fit with Next.js 16, React 19, and the `FE/src/server/` layout.
+- Choose the simplest fit for this project and record the choice and the rejected alternatives briefly in the plan or handoff.
+- Found code is not automatically usable: borrow only from permissively licensed sources (MIT, BSD, Apache-2.0 or similar), keep required notices, and prefer adapting the idea over copying large blocks. New dependencies need the user's approval before they are added.
+- Never put project code, data, secrets, or personal details into external searches.
+
 ## Delegation (multi-agent)
 
 Multi-agent work runs in parallel **within one tracked feature**: the single-`in_progress` rule and one-feature-per-branch still apply. Delegation never grants authorization: a subagent receives no more permission than the session that started it, and inherits every rule in this file and in `FE/AGENTS.md`.

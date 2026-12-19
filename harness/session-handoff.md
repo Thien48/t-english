@@ -1,5 +1,7 @@
 # Session handoff
 
+- 2026-12-19, tooling only: optional graphify code graph (AGENTS.md "Code graph") and the research-before-building rule. On a new machine install uv (Windows winget, macOS brew), then `uv tool install --python 3.12 graphifyy==0.9.131`, then `graphify update .`; re-audit before raising the pin. No graphify hooks, skills or MCP config are installed by design.
+
 - 2026-12-18, REVIEW-001 (missed-question spaced review) implemented, uncommitted, blocked on V4 user review. Open: rerun `node harness/server-tests.mjs --allow-test-migrations` once the IPA-003 `owner-pronunciation` test is fixed (fresh-database stage unrun); two low UI items; apply V25 (`flyway migrate`) before using it in a real database. Checkpoint per AGENTS.md: ask to commit on `wip/review-001` before another feature.
 - 2026-12-17, CONTENT-018 committed and pushed to main (6a54b77), implemented (Japanese, and English with Vietnamese notes), blocked on V2 user review. The tree stays dirty with IPA-003 and workflow-doc edits. Open: `en`/`es` notes for English banks; the authorized content import (`import-lessons --apply`) before reading/listening screens show the notes. Keep IPA-003 files out of any commit.
 - japanese.spec.ts:91 (speak exact kana) fails on clean HEAD too.

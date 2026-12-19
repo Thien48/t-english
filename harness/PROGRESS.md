@@ -2,6 +2,13 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2026-12-19 — Tooling: optional graphify code graph and research-before-building rule (no feature)
+
+- User request. AGENTS.md gains "Research before building" (check the repo first, compare open-source approaches, permissive licenses only, new dependencies need approval) and "Code graph (graphify, optional)"; CLAUDE.md summarizes both. No product code changed.
+- graphify (github.com/Graphify-Labs/graphify) was audited before install: static scan of all 1448 files, line-by-line read of the parts that run or get installed, and the PyPI wheel `graphifyy==0.9.131` matched the GitHub source byte for byte. Installed as a CLI only (`uv tool install --python 3.12 graphifyy==0.9.131`, uv via winget); its hooks, skills, MCP config and always-on CLAUDE.md block were deliberately not installed. `graphify-out/` is gitignored and rebuilt per machine with `graphify update .` (AST only, ~30 s, 13.5k nodes).
+- `harness/verify.mjs` link scan now skips `graphify-out/` (exported `GENERATED_DIRS`/`markdownFiles`) with a test enumerating every skipped directory.
+- PASS on b492c3d (dirty tree): `node --test harness/verify.test.mjs` 22/22, `git diff --check`. `node harness/verify.mjs` still fails only on local evidence files (663 missing, 46 changed under the gitignored `docs/reviews/evidence/`); a clean HEAD worktree reports none, so unrelated. FE checks not run (no FE change).
+
 ## 2026-12-18 — REVIEW-001 follow-up: V26 and Japanese reading comprehension (uncommitted)
 
 - User approved V26 ([plan](../docs/migrations/0024-review-001-japanese-key-kind.md)). V26 widens the `item_key` CHECK to `reading|listening|japanese`; catalog regenerated (one constraint). Minna reading (50 lessons) and Riki reading comprehension report wrong answers at once through `useReportAnsweredMisses` (via `ComprehensionQuestions.reviewKey`); the review card renders furigana, the passage and Vietnamese notes. Allowlist 248 to 446 keys. Fixed a retry bug in the new hook found by its test (cleared answers did not re-arm reporting).

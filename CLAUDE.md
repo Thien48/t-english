@@ -10,6 +10,8 @@ Key non-obvious rules from those files:
 - Never commit, push, deploy, reset, or run migrations without explicit authorization. The working tree is often intentionally dirty — preserve existing changes. Check `git status`/`git diff` on shared files (e.g. `src/i18n/messages.ts`, `src/features/japanese/data/catalog-source.json`) before editing them.
 - One tracked feature at a time. Feature status/criteria/evidence live in `harness/feature_list.json`; load a feature's context with `node harness/feature-context.mjs <FEATURE-ID>` instead of reading the whole backlog.
 - **Next.js 16 has breaking changes vs. training data.** Read the relevant guide in `FE/node_modules/next/dist/docs/` before writing Next code.
+- For unfamiliar or complex features, research before building (AGENTS.md "Research before building"): check what the repo already has, then compare two or three open-source approaches on GitHub (license, maintenance, security, fit with Next 16/React 19) and pick the simplest fit. Borrow only from permissive licenses; new dependencies need the user's approval.
+- Optional code graph (AGENTS.md "Code graph"): when `graphify-out/graph.json` exists, use `graphify def/callers/importers/tests/outline/query` before broad `rg` for structural lookups, verify by reading the lines, and run `graphify update .` after a pull or large edit. No LLM extraction, hooks or skills without the user's request.
 - Do not read `README.md`, lockfiles, or generated dirs (`node_modules/`, `.next/`, `target/`, `playwright-report/`, `test-results/`) by default. The `*.log` files in `FE/` are old check outputs, not source.
 
 ## Commands

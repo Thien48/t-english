@@ -192,6 +192,25 @@ test("skill mirror: .claude copies must match .agents sources except per-client 
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
+test("markdown scan skips every generated or local-only output directory", async () => {
+  const { markdownFiles, GENERATED_DIRS } = await import("./verify.mjs");
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import("node:fs");
+  const { join, relative } = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const root = mkdtempSync(join(tmpdir(), "md-scan-"));
+  try {
+    assert.ok(GENERATED_DIRS.includes("graphify-out"));
+    for (const dir of GENERATED_DIRS) {
+      mkdirSync(join(root, "FE", dir), { recursive: true });
+      writeFileSync(join(root, "FE", dir, "report.md"), "[x](./missing.md)\n");
+    }
+    mkdirSync(join(root, "docs"), { recursive: true });
+    writeFileSync(join(root, "docs", "guide.md"), "# Guide\n");
+    const found = markdownFiles(root).map(p => relative(root, p).split(/[\\/]/).join("/"));
+    assert.deepEqual(found, ["docs/guide.md"]);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
 test("metrics: review wait, verification span, first-attempt pass rate", async () => {
   const { computeMetrics } = await import("./metrics.mjs");
   const ev = (id, outcome, at, tree = "clean") => ({ requirement_id: id, outcome, checked_at: at, working_tree: tree });

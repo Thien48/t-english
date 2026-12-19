@@ -130,9 +130,12 @@ export function validateSkill(text, expectedName) {
   return errors;
 }
 
-function markdownFiles(dir) {
+// Generated or local-only output directories; their Markdown is not repository documentation.
+export const GENERATED_DIRS = [".git", "node_modules", ".next", ".next-e2e", "target", "coverage", "playwright-report", "test-results", "graphify-out"];
+
+export function markdownFiles(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
-    if ([".git", "node_modules", ".next", ".next-e2e", "target", "coverage", "playwright-report", "test-results"].includes(entry.name)) return [];
+    if (GENERATED_DIRS.includes(entry.name)) return [];
     const path = resolve(dir, entry.name);
     return entry.isDirectory() ? markdownFiles(path) : entry.isFile() && path.endsWith(".md") ? [path] : [];
   });

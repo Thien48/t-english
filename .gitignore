@@ -40,3 +40,6 @@ tmp/
 
 # Claude Code subagent worktrees
 .claude/worktrees/
+
+# Local graphify code graph; each machine rebuilds it with `graphify update .`
+graphify-out/
