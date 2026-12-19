@@ -5,6 +5,7 @@ import { OptionFeedbackText } from "@/components/option-feedback";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { useReportMisses } from "@/features/review/use-report-misses";
 import { LessonBackBar } from "@/components/lesson-back-bar";
+import { PathBackLink } from "@/components/path-back-link";
 
 import { AppCard } from "@/components/app-card";
 import { AppSelect } from "@/components/app-select";
@@ -198,7 +199,7 @@ function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLes
   </div> : null;
 
   return <section className={styles.panel} data-fit-viewport="" aria-labelledby="listening-lesson-title" lang={locale}>
-    <LessonBackBar><button className={styles.back} type="button" onClick={onExit}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.back}</span></button>
+    <LessonBackBar><button className={styles.back} type="button" onClick={onExit}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.back}</span></button><PathBackLink section="listening" id={lesson.id} />
       {compact && <nav className={styles.tabs} aria-label={layout.sections}>{(["listen", "quiz", "gap"] as const).map(section => <button key={section} type="button" aria-pressed={tab === section} onClick={() => openTab(section)}>{layout[section]}</button>)}</nav>}</LessonBackBar>
     <header className={`${styles.heading} ${hide("listen") ? styles.srOnly : ""}`}><p className="eyebrow">{t.eyebrow} · {lesson.level}</p><h1 id="listening-lesson-title" ref={heading} tabIndex={-1} lang="en">{lesson.title}</h1></header>
     {speech.error && compact && tab !== "listen" && <p role="alert" className={styles.error}>{t[speech.error]}</p>}

@@ -6,6 +6,7 @@ import { FinishedBadge } from "@/components/finished-badge";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { useReportMisses } from "@/features/review/use-report-misses";
 import { LessonBackBar } from "@/components/lesson-back-bar";
+import { PathBackLink } from "@/components/path-back-link";
 
 import { AppCard } from "@/components/app-card";
 import { useEffect, useRef, useState } from "react";
@@ -144,7 +145,7 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
   }
 
   return <section className={styles.panel} data-fit-viewport="" aria-labelledby="reading-lesson-title">
-    <LessonBackBar><button className={styles.back} type="button" onClick={onExit}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.readingBack}</span></button>
+    <LessonBackBar><button className={styles.back} type="button" onClick={onExit}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.readingBack}</span></button><PathBackLink section="reading" id={lesson.id} />
       {compact && <nav className={styles.tabs} aria-label={x.sections}>{(["passage", "questions"] as const).map(section => <button key={section} type="button" aria-pressed={tab === section} onClick={() => openTab(section)}>{x[section]}{section === "questions" ? ` · ${answered}/${questions.length}` : ""}</button>)}</nav>}</LessonBackBar>
     {/* The question tab on phones keeps the title for screen readers but gives the screen to the question. */}
     <header className={`${styles.heading} ${hide("passage") ? styles.srOnly : ""}`}><p className="eyebrow">{t.readingEyebrow} · {lesson.format === "toeic" ? `${x.toeic} · ` : lesson.format === "ielts" ? `${x.ielts} · ` : ""}{lesson.level}{lesson.textType ? ` · ${x[lesson.textType]}` : ""}</p><h1 lang="en" id="reading-lesson-title" ref={heading} tabIndex={-1}>{lesson.title}</h1></header>

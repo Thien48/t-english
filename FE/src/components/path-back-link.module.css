@@ -15,3 +15,9 @@
 }
 .link:hover { border-color: var(--action); }
 .link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* UI-010: beside the phone's tab row the link is icon-only, like the back button (its text stays for screen readers). */
+@media (max-width: 760px) {
+  :global([data-lesson-back-bar]):has(> nav) .link { flex: 0 0 auto; min-width: 44px; justify-content: center; margin-inline-start: 0; padding-inline: 12px; }
+  :global([data-lesson-back-bar]):has(> nav) .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

@@ -2,6 +2,7 @@
 import { localizedText } from "@/features/lesson-content";
 import { AppCard } from "@/components/app-card";
 import { LessonBackBar } from "@/components/lesson-back-bar";
+import { PathBackLink } from "@/components/path-back-link";
 import { useEffect, useRef } from "react";
 import { ArrowLeft, ArrowRight, Volume2 } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
@@ -20,7 +21,7 @@ export function VocabularyPreview({ lesson, onContinue, onBack }: { lesson: List
  const speech = useQuizSpeech();
  useEffect(() => { heading.current?.focus(); }, []);
  return <section className={styles.panel} aria-labelledby="listening-preview-title" lang={locale}>
-   <LessonBackBar><button className={styles.back} type="button" onClick={onBack}><ArrowLeft size={17} aria-hidden="true" />{t.back}</button></LessonBackBar>
+   <LessonBackBar><button className={styles.back} type="button" onClick={onBack}><ArrowLeft size={17} aria-hidden="true" />{t.back}</button><PathBackLink section="listening" id={lesson.id} /></LessonBackBar>
    <header className={styles.heading}><p className="eyebrow">{t.step}</p><h1 id="listening-preview-title" ref={heading} tabIndex={-1}>{t.title}</h1><h2 lang="en">{lesson.title}</h2><p>{t.hint}</p></header>
    <p className={styles.hint}>{t.note}</p><audio ref={audio} src={lesson.audio.src} preload="metadata" />
    <div className={styles.cards}>{lesson.vocabulary.map(word => {

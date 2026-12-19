@@ -15,5 +15,5 @@ export function PathBackLink({ section, id }: { section: string; id: string }) {
   const { locale } = useLocale();
   if (!path) return null;
   const base = guest ? "/guest" : "/home";
-  return <Link className={styles.link} href={`${base}/${path === "toeic" ? "toeic-path" : "course"}`} data-path-back={path}><Route size={17} aria-hidden="true" />{pathNextCopy[locale].back}</Link>;
+  return <Link className={styles.link} href={`${base}/${path === "toeic" ? "toeic-path" : "course"}`} data-path-back={path}><Route size={17} aria-hidden="true" /><span data-compact-hide="" className={styles.label}>{pathNextCopy[locale].back}</span></Link>;
 }
