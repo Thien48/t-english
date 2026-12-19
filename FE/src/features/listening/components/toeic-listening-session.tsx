@@ -6,6 +6,7 @@ import { Emphasis } from "@/components/emphasis";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { useReportMisses } from "@/features/review/use-report-misses";
 import { LessonBackBar } from "@/components/lesson-back-bar";
+import { PathBackLink } from "@/components/path-back-link";
 import { AppSelect } from "@/components/app-select";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Play, RotateCcw, Square, Volume2, X } from "lucide-react";
@@ -67,7 +68,7 @@ export function ToeicListeningSession({ set, onExit }: { set: ToeicListeningSet;
   </div> : null;
   function retry() { speech.stop(); setAnswers({}); setSubmitted(false); step.reset(); heading.current?.focus(); }
   return <section className={styles.panel} aria-labelledby="toeic-listening-title" lang={locale}>
-    <LessonBackBar><button className={styles.back} type="button" onClick={() => { speech.stop(); onExit(); }}><ArrowLeft size={17} aria-hidden="true" />{l.back}</button></LessonBackBar>
+    <LessonBackBar><button className={styles.back} type="button" onClick={() => { speech.stop(); onExit(); }}><ArrowLeft size={17} aria-hidden="true" />{l.back}</button><PathBackLink section="listening" id={set.id} /></LessonBackBar>
     <header className={styles.heading}><p className="eyebrow">{everyday ? x.everyday : x.toeic} · {set.level} · {everyday ? x[set.part === 4 ? "talk" : "conversation"] : x[`part${set.part}`]}</p><h1 id="toeic-listening-title" ref={heading} tabIndex={-1} lang="en">{set.title}</h1></header>
     <p className={styles.hint}>{set.part === 2 ? x.part2Hint : x.scriptHint}</p><p className={styles.hint}>{x.voice}</p>
     <div className={styles.toeicControls}>

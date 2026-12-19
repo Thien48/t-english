@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, Clock, Pencil, Trash2, X } from "lucide-r
 import { AppCard } from "@/components/app-card";
 import { LessonActionBar } from "@/components/lesson-action-bar";
 import { LessonBackBar } from "@/components/lesson-back-bar";
+import { PathBackLink } from "@/components/path-back-link";
 import { StepNavigator, useStep } from "@/components/step-navigator";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { PhotoScene } from "@/features/listening/components/photo-scenes";
@@ -26,7 +27,7 @@ export function ExamWritingSession({ task, onBack }: { task: ExamWritingTask; on
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
   return <section className={styles.session} aria-labelledby="exam-writing-title" lang={locale}>
-    <LessonBackBar><button className={styles.back} type="button" onClick={onBack}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{e.back}</span></button></LessonBackBar>
+    <LessonBackBar><button className={styles.back} type="button" onClick={onBack}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{e.back}</span></button><PathBackLink section="writing" id={task.id} /></LessonBackBar>
     <header className={styles.sessionHeading}>
       <p className="eyebrow">{e.kinds[task.kind]} · {task.level}{task.format.exam !== "general" ? ` · ${e.format(task.format)}` : ""}</p>
       <h1 id="exam-writing-title" ref={heading} tabIndex={-1} lang="en">{task.title}</h1>

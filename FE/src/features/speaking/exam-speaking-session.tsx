@@ -2,6 +2,7 @@
 import { AppCard } from "@/components/app-card";
 import { LessonActionBar } from "@/components/lesson-action-bar";
 import { LessonBackBar } from "@/components/lesson-back-bar";
+import { PathBackLink } from "@/components/path-back-link";
 import { StepNavigator, useStep } from "@/components/step-navigator";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { lessonStepsCopy } from "@/i18n/lesson-steps";
@@ -40,7 +41,7 @@ export function ExamSpeakingSession({ task, onBack }: { task: SpeakingTask; onBa
   const markTaken = useCallback(() => setTaken(current => current.has(currentStep) ? current : new Set(current).add(currentStep)), [currentStep]);
 
   return <section className={styles.panel} aria-labelledby="exam-speaking-title" lang={locale}>
-    <LessonBackBar><button type="button" onClick={onBack}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.back}</span></button></LessonBackBar>
+    <LessonBackBar><button type="button" onClick={onBack}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.back}</span></button><PathBackLink section="speaking" id={task.id} /></LessonBackBar>
     <header><p className="eyebrow">{e.kinds[task.kind]} · {task.level}</p><h1 ref={heading} id="exam-speaking-title" tabIndex={-1} lang="en">{task.title}</h1><p>{e.instructions[task.kind]}</p></header>
     <p className={styles.notice}>{e.recordingNote}</p>
     <label className={styles.practiceMode}><input type="checkbox" checked={practice} onChange={event => setPractice(event.target.checked)} />{e.practiceMode}</label>

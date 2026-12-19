@@ -6,6 +6,7 @@ import { OptionFeedbackText } from "@/components/option-feedback";
 import { optionFeedbackCopy } from "@/i18n/option-feedback";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { LessonBackBar } from "@/components/lesson-back-bar";
+import { PathBackLink } from "@/components/path-back-link";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Highlighter, RotateCcw, Timer, X } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
@@ -160,7 +161,7 @@ export function ExamReadingSession({ set, onExit, timed = false }: { set: ExamRe
   const correctAnswer = (q: Q) => isTyped(q) ? q.accepted![0] : `${label(q, q.correctIndex)}${q.options[q.correctIndex]}`;
 
   return <section className={styles.panel} data-fit-viewport="" aria-labelledby="exam-reading-title">
-    <LessonBackBar><button className={styles.back} type="button" onClick={onExit}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.readingBack}</span></button>
+    <LessonBackBar><button className={styles.back} type="button" onClick={onExit}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.readingBack}</span></button><PathBackLink section="reading" id={set.id} />
       {timed && !submitted && <p className={styles.timer}><Timer size={18} aria-hidden="true" /><span className="sr-only">{p.timeLeft}: </span><span>{clockText(remaining)}</span></p>}
       {hasPassage && compact && <nav className={styles.tabs} aria-label={x.sections}>{(["passage", "questions"] as const).map(section => <button key={section} type="button" aria-pressed={tab === section} onClick={() => openTab(section)}>{x[section]}{section === "questions" ? ` · ${answered}/${questions.length}` : ""}</button>)}</nav>}
     </LessonBackBar>

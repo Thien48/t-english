@@ -4,6 +4,7 @@ import { localizedText } from "@/features/lesson-content";
 import { OptionFeedbackText } from "@/components/option-feedback";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { LessonBackBar } from "@/components/lesson-back-bar";
+import { PathBackLink } from "@/components/path-back-link";
 import { AppSelect } from "@/components/app-select";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Play, RotateCcw, Square, Volume2, X } from "lucide-react";
@@ -103,7 +104,7 @@ export function ExamListeningSession({ set, onExit }: Props) {
   };
 
   return <section className={styles.panel} aria-labelledby="exam-listening-title" lang={locale}>
-    <LessonBackBar><button className={styles.back} type="button" onClick={() => { speech.stop(); onExit(); }}><ArrowLeft size={17} aria-hidden="true" />{l.back}</button></LessonBackBar>
+    <LessonBackBar><button className={styles.back} type="button" onClick={() => { speech.stop(); onExit(); }}><ArrowLeft size={17} aria-hidden="true" />{l.back}</button><PathBackLink section="listening" id={set.id} /></LessonBackBar>
     <header className={styles.heading}><p className="eyebrow">{x.starter} · {set.level} · {kindLabel}</p><h1 id="exam-listening-title" ref={heading} tabIndex={-1} lang="en">{set.title}</h1></header>
     <p className={styles.hint}>{hint}</p><p className={styles.hint}>{t.voice}</p>
     <div className={styles.toeicControls}>

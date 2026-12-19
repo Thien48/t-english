@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, Check, Play, RotateCcw, Square, Volume2, X } fro
 import { AppSelect } from "@/components/app-select";
 import { LessonActionBar } from "@/components/lesson-action-bar";
 import { LessonBackBar } from "@/components/lesson-back-bar";
+import { PathBackLink } from "@/components/path-back-link";
 import { StepNavigator, useStep } from "@/components/step-navigator";
 import { useCompactLayout } from "@/components/use-compact-layout";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
@@ -68,7 +69,7 @@ export function IeltsListeningSession({ set, onExit }: Props) {
   const speaker = (segment: Segment) => segment.speaker ? t[segment.speaker] : t.narrator;
 
   return <section className={styles.panel} aria-labelledby="ielts-listening-title" lang={locale}>
-    <LessonBackBar><button className={styles.back} type="button" onClick={() => { speech.stop(); onExit(); }}><ArrowLeft size={17} aria-hidden="true" />{l.back}</button></LessonBackBar>
+    <LessonBackBar><button className={styles.back} type="button" onClick={() => { speech.stop(); onExit(); }}><ArrowLeft size={17} aria-hidden="true" />{l.back}</button><PathBackLink section="listening" id={set.id} /></LessonBackBar>
     <header className={styles.heading}><p className="eyebrow">{p.ielts} · {set.level} · {p.section} {set.section} · {kindLabel}</p><h1 id="ielts-listening-title" ref={heading} tabIndex={-1} lang="en">{set.title}</h1></header>
     <p className={styles.hint}>{hint}</p><p className={styles.accentNote}>{p.accentLimit}</p>
     <div className={styles.toeicControls}>
