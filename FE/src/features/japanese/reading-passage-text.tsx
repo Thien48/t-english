@@ -7,6 +7,9 @@ import { KanjiFurigana } from './kanji-furigana';
 import styles from './japanese-minna.module.css';
 import reading from './japanese-reading.module.css';
 
+/** A numbered item ("1. ", "2. ") opens a new group so several short readings do not run together. */
+export const startsItem = (line: string) => /^\d{1,2}\. /.test(line);
+
 export type ReadingSentence = { text: string; translation: string };
 
 /** Authored pairs preserve Japanese sentence boundaries and Vietnamese meaning, including dialogue. */
@@ -32,7 +35,7 @@ export function ReadingPassageText({ text, sentences }: { text: string; sentence
             <div id={translationId} hidden={!expanded} className={reading.translation}><p lang="vi">{sentence.translation}</p></div>
           </div>;
         })}
-      </> : text.split('\n').map((paragraph, index) => <p key={index} lang="ja" className={`${reading.text} ${styles.jp}`}><KanjiFurigana text={paragraph} /></p>)}
+      </> : text.split('\n').map((paragraph, index) => <p key={index} lang="ja" className={`${reading.text} ${styles.jp} ${startsItem(paragraph) ? reading.itemStart : ''}`}><KanjiFurigana text={paragraph} /></p>)}
     </div>
   </div>;
 }

@@ -14,8 +14,8 @@
     "N1 は N2 です",
     "～から 来ました"
    ],
-   "text": "1. A：{失礼|しつれい}ですが、お{名前|なまえ}は？ B：トランプです。 A：お{国|くに}はどちらですか。 B：アメリカです。ニューヨークから{来|き}ました。\n2. {初|はじ}めまして。ハイです。ベトナムから{来|き}ました。{出身|しゅっしん}はハノイです。どうぞよろしく。\n3. A：{皆|みな}さん、こちらはファムさんです。 B：ファムです。{中国|ちゅうごく}のペキンから{来|き}ました。よろしくお{願|ねが}いします。\n4. A：ソンさんはベトナム{人|じん}の{方|かた}ですか。 B：いいえ、{韓国|かんこく}のソウルから{来|き}ました。",
-   "translation": "1. A: Xin lỗi, tên anh là gì? B: Tôi là Trump. A: Anh là người nước nào? B: Nước Mỹ. Tôi đến từ New York.\n2. Rất vui được gặp mọi người. Tôi là Hải. Tôi đến từ Việt Nam. Quê tôi ở Hà Nội. Rất mong được giúp đỡ.\n3. A: Mọi người ơi, đây là anh Phạm. B: Tôi là Phạm. Tôi đến từ Bắc Kinh, Trung Quốc. Rất mong được giúp đỡ.\n4. A: Anh Sơn là người Việt Nam phải không? B: Không, tôi đến từ Seoul, Hàn Quốc.",
+   "text": "1. A：{失礼|しつれい}ですが、お{名前|なまえ}は？\nB：トランプです。\nA：お{国|くに}はどちらですか。\nB：アメリカです。ニューヨークから{来|き}ました。\n2. {初|はじ}めまして。ハイです。ベトナムから{来|き}ました。{出身|しゅっしん}はハノイです。どうぞよろしく。\n3. A：{皆|みな}さん、こちらはファムさんです。\nB：ファムです。{中国|ちゅうごく}のペキンから{来|き}ました。よろしくお{願|ねが}いします。\n4. A：ソンさんはベトナム{人|じん}の{方|かた}ですか。\nB：いいえ、{韓国|かんこく}のソウルから{来|き}ました。",
+   "translation": "1. A: Xin lỗi, tên anh là gì?\nB: Tôi là Trump.\nA: Anh là người nước nào?\nB: Nước Mỹ. Tôi đến từ New York.\n2. Rất vui được gặp mọi người. Tôi là Hải. Tôi đến từ Việt Nam. Quê tôi ở Hà Nội. Rất mong được giúp đỡ.\n3. A: Mọi người ơi, đây là anh Phạm.\nB: Tôi là Phạm. Tôi đến từ Bắc Kinh, Trung Quốc. Rất mong được giúp đỡ.\n4. A: Anh Sơn là người Việt Nam phải không?\nB: Không, tôi đến từ Seoul, Hàn Quốc.",
    "questions": [
     {
      "type": "open",

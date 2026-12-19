@@ -11,7 +11,7 @@ import { KanjiFurigana } from './kanji-furigana';
 import { KanjiSheet } from './kanji-sheet';
 import { kanjiSheets } from './kanji-sheets';
 import sheetStyles from './kanji-sheet.module.css';
-import { ReadingPassageText } from './reading-passage-text';
+import { ReadingPassageText, startsItem } from './reading-passage-text';
 import sentenceData from './data/riki-reading-sentences.json';
 import type { ReadingSentence } from './reading-passage-text';
 import { plainText } from './minna-reading';
@@ -177,7 +177,7 @@ function RikiReading({ passage, t, speech, onNext }: { passage: RikiPassage; t: 
       <button type="button" className={styles.button} aria-expanded={showTranslation} aria-controls={translationId} onClick={() => setShowTranslation(value => !value)}>{showTranslation ? t.hideTranslation : t.showTranslation}</button>
       <div id={translationId} hidden={!showTranslation} className={reading.translation}>
         <h4 className={styles.label}>{t.translation} · {t.translationNote}</h4>
-        {passage.translation.split('\n').map((paragraph, index) => <p key={index} lang="vi">{paragraph}</p>)}
+        {passage.translation.split('\n').map((paragraph, index) => <p key={index} lang="vi" className={startsItem(paragraph) ? reading.itemStart : undefined}>{paragraph}</p>)}
       </div>
     </AppCard>
 
