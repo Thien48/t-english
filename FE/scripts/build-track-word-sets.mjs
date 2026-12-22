@@ -50,15 +50,15 @@ for (const track of Object.keys(tracks)) {
     const where = `${file}:${index + 1}`;
     if (!line || line.startsWith('# ')) return;
     if (line.startsWith('## ')) {
-      const [number, id, en, vi] = line.slice(3).split('|').map(cell => cell.trim());
-      set = { unit: Number(number), track: id, title: { en, vi }, words: [] };
+      const [number, id, en, vi, es] = line.slice(3).split('|').map(cell => cell.trim());
+      set = { unit: Number(number), track: id, title: { en, vi, ...(es ? { es } : {}) }, words: [] };
       if (!Number.isInteger(set.unit) || id !== track || !en || !vi) fail(`${where}: bad set header`);
       tracks[track].push(set);
       return;
     }
     const cells = line.split('|').map(cell => cell.trim());
-    if (!set || (cells.length !== 4 && cells.length !== 5)) return fail(`${where}: expected "word | part of speech | collocation | example [| sense]"`);
-    const [word, pos, collocation, example, senseCell] = cells;
+    if (!set || (cells.length !== 5 && cells.length !== 6)) return fail(`${where}: expected "word | part of speech | Spanish (may be empty) | collocation | example [| sense]"`);
+    const [word, pos, es, collocation, example, senseCell] = cells;
     const source = track === 'toeic' ? tsl[word] : ngsl[word] ?? topic[word];
     if (!source) return fail(`${where}: "${word}" is not in the ${track === 'toeic' ? 'TSL' : 'general word-set'} data`);
     if (seen[track].has(word)) return fail(`${where}: "${word}" is already in unit ${seen[track].get(word)}`);
@@ -71,7 +71,7 @@ for (const track of Object.keys(tracks)) {
     if (!uses(example)) fail(`${where}: the example does not use "${word}"`);
     if (!uses(collocation)) fail(`${where}: the collocation does not use "${word}"`);
     if (!/^[A-Z].*[.?!]$/.test(example)) fail(`${where}: the example must be a full sentence`);
-    set.words.push({ word, pos, ipa: source.ipa, ...(source.ipaAi ? { ipaAi: true } : {}), level: levelOf(track, source), rank: source.rank, ...senseOf(trackEntries[track], fail, word, source, pos, senseCell ? Number(senseCell) : 1, where), collocation, example });
+    set.words.push({ word, pos, ipa: source.ipa, ...(source.ipaAi ? { ipaAi: true } : {}), level: levelOf(track, source), rank: source.rank, ...senseOf(trackEntries[track], fail, word, source, pos, senseCell ? Number(senseCell) : 1, where), ...(es ? { es } : {}), collocation, example });
   });
   tracks[track].sort((a, b) => a.unit - b.unit);
   tracks[track].forEach((entry, at) => {

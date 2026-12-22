@@ -61,9 +61,9 @@ async function vocabularyQuestions(unitFrom: number, unitTo: number, count: numb
   const bySet = shuffle(inRange, random).map(set => shuffle(pool.filter(entry => entry.set.unit === set.unit), random));
   for (let turn = 0; picked.length < count * 2 && bySet.some(list => list.length); turn++) { const next = bySet[turn % bySet.length].pop(); if (next) picked.push(next); }
   const questions = picked.map(({ set, word }): TestQuestion => {
-    // Distractors share the part of speech when enough words do, and never repeat a meaning in English or Vietnamese
+    // Distractors share the part of speech when enough words do, and never repeat a meaning in any language
     // (VOCAB-018: nor share one sense of a gloss, such as "nhiều" in "nhiều (đếm được)" and "nhiều, dư dả").
-    const same = (a: typeof word, b: typeof word) => a.en === b.en || sharesSense(a.vi, b.vi);
+    const same = (a: typeof word, b: typeof word) => a.en === b.en || sharesSense(a.vi, b.vi) || (a.es !== undefined && b.es !== undefined && sharesSense(a.es, b.es));
     const others = everyone.filter(other => other.word !== word.word && !same(other, word));
     const wrong: typeof others = [];
     for (const other of [...shuffle(others.filter(other => other.pos === word.pos), random), ...shuffle(others.filter(other => other.pos !== word.pos), random)]) {
@@ -76,12 +76,12 @@ async function vocabularyQuestions(unitFrom: number, unitTo: number, count: numb
     return {
       id: `vocab-${set.unit}-${word.word}`, skill: "vocabulary", part: "vocabulary", kind: "choice", prompt: `What does “${word.word}” mean?`,
       ask: tagged(`What does “${word.word}” mean?`, `“${word.word}” nghĩa là gì?`, `¿Qué significa “${word.word}”?`),
-      optionText: options.map(option => tagged(option.en, option.vi, option.en)),
+      optionText: options.map(option => tagged(option.en, option.vi, option.es ?? option.en)),
       type: tagged(`Vocabulary · Unit ${set.unit}`, `Từ vựng · Unit ${set.unit}`, `Vocabulario · Unidad ${set.unit}`), point: null,
       options: options.map(option => option.en), answer: options.indexOf(word),
       // $option-feedback: a wrong meaning belongs to another word of the units.
-      optionNotes: options.map(option => option === word ? null : localizedCopy((copy, locale) => copy.vocab.meaningOf(locale === "vi" ? option.vi : option.en, option.word))),
-      explanation: { en: `${word.word} (${word.pos}): ${word.en}. Example: ${word.example}`, vi: `${word.word} (${word.pos}): ${word.vi}. Ví dụ: ${word.example}`, es: `${word.word} (${word.pos}): ${word.en}. Ejemplo: ${word.example}` },
+      optionNotes: options.map(option => option === word ? null : localizedCopy((copy, locale) => copy.vocab.meaningOf(option[locale] ?? option.en, option.word))),
+      explanation: { en: `${word.word} (${word.pos}): ${word.en}. Example: ${word.example}`, vi: `${word.word} (${word.pos}): ${word.vi}. Ví dụ: ${word.example}`, es: `${word.word} (${word.pos}): ${word.es ?? word.en}. Ejemplo: ${word.example}` },
       review: { section: "unit-words", param: String(set.unit), unit: set.unit },
     };
   }).filter(question => (question.options?.length ?? 0) === 4);

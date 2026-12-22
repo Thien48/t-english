@@ -13,8 +13,8 @@ const saveWordNote = vi.fn();
 vi.mock("@/features/vocabulary/word-notes-api", async original => ({ ...(await original<object>()), saveWordNote: (...args: unknown[]) => saveWordNote(...args) }));
 const { UnitWords } = await import("@/features/unit-words/unit-words");
 
-type Raw = { word: string; pos: string; ipa: string; level: string; en: string; vi: string; es: string; collocation: string; example: string };
-type RawSet = { unit: number; track: string; title: Record<"en" | "vi", string>; words: Raw[] };
+type Raw = { word: string; pos: string; ipa: string; level: string; en: string; vi: string; es?: string; collocation: string; example: string };
+type RawSet = { unit: number; track: string; title: Record<"en" | "vi", string> & { es?: string }; words: Raw[] };
 const raw = tracks.tracks as unknown as Record<"toeic" | "ielts", RawSet[]>;
 const parts = ["noun", "verb", "adjective", "adverb", "preposition", "conjunction"];
 
@@ -29,8 +29,11 @@ describe("Phase 2 track word sets", () => {
       for (const set of raw[track]) {
         expect(set.words, `${track} ${set.unit}`).toHaveLength(25);
         for (const locale of ["en", "vi"] as const) expect(set.title[locale].trim()).not.toBe("");
+        // Spanish exists for units 29–38 and both TOEIC and IELTS; the sets added in VOCAB-020 fall back to English.
+        if (set.unit <= 38) expect(set.title.es?.trim(), `${track} ${set.unit} es`).toBeTruthy();
         for (const word of set.words) {
           for (const field of ["word", "pos", "ipa", "en", "vi", "collocation", "example"] as const) expect(word[field]?.trim(), `${word.word}.${field}`).toBeTruthy();
+          if (set.unit <= 38) expect(word.es?.trim(), `${word.word}.es`).toBeTruthy();
           // CONTENT-010: each track word shows its CEFR level (exam words are kept, so the range is wide).
           expect(["A1", "A2", "B1", "B2", "C1", "C2"], word.word).toContain(word.level);
           expect(parts, word.word).toContain(word.pos);
@@ -114,7 +117,7 @@ describe("track word sets page", () => {
     expect(screen.getByText("send a memo")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Lưu vào sổ từ" }));
     await waitFor(() => expect(screen.getByRole("button", { name: "Đã lưu vào sổ từ" })).toBeDisabled());
-    expect(saveWordNote).toHaveBeenCalledWith(expect.objectContaining({ term: "memo", meaningEs: expect.any(String), sourceTitle: "TSL 1.2 – T-English TOEIC words" }));
+    expect(saveWordNote).toHaveBeenCalledWith(expect.objectContaining({ term: "memo", meaningEs: "nota interna", sourceTitle: "TSL 1.2 – T-English TOEIC words" }));
   });
 
   it("lets guests study an IELTS set but not save", async () => {
@@ -140,5 +143,13 @@ describe("track word sets page", () => {
     expect(screen.getByRole("radio", { name: "Unit 1–28 (A1–A2)" })).toBeChecked();
     const data: UnitSets = await loadUnitSets();
     expect(data.units).toHaveLength(28);
+  });
+});
+
+describe("IELTS words menu entry (VOCAB-022)", () => {
+  it("opens the IELTS track directly", async () => {
+    render(<LocaleProvider><UnitWords initialPath="ielts" /></LocaleProvider>);
+    expect(await screen.findByRole("radio", { name: "IELTS (B1–C1)" })).toBeChecked();
+    expect(await screen.findByText(/39 bộ · 975 từ/)).toBeVisible();
   });
 });

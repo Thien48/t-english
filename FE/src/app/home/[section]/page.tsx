@@ -30,6 +30,7 @@ export default async function LearningSectionPage({ params, searchParams }: {
   if (section === "listening") return <ListeningPractice />;
   if (section === "grammar") return <GrammarPractice />;
   if (section === "unit-words") return <UnitWords />;
+  if (section === "ielts-words") return <UnitWords initialPath="ielts" />;
   if (section === "tests") return <TestsPractice />;
   if (section === "writing") return <WritingPractice />;
   if (section === "reading") { const profile = await getAdminProfile(); if (!profile) notFound(); return <ReadingPractice key={profile.id} />; }

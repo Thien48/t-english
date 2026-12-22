@@ -16,7 +16,8 @@
    "cefr": "A1",
    "title": {
     "en": "People and introductions",
-    "vi": "Con người và giới thiệu"
+    "vi": "Con người và giới thiệu",
+    "es": "Personas y presentaciones"
    },
    "words": [
     {
@@ -27,6 +28,7 @@
      "rank": 206,
      "en": "what something or someone is called",
      "vi": "tên",
+     "es": "nombre",
      "example": "My name is Lan."
     },
     {
@@ -37,6 +39,7 @@
      "rank": 57,
      "en": "human beings in general; plural of person",
      "vi": "mọi người",
+     "es": "gente, personas",
      "example": "Many people live in this city."
     },
     {
@@ -47,6 +50,7 @@
      "rank": 112,
      "en": "an adult male human being",
      "vi": "đàn ông",
+     "es": "hombre",
      "example": "The man at the door is my teacher."
     },
     {
@@ -57,6 +61,7 @@
      "rank": 169,
      "en": "adult female human being",
      "vi": "phụ nữ",
+     "es": "mujer",
      "example": "That woman works in a bank."
     },
     {
@@ -67,6 +72,7 @@
      "rank": 510,
      "en": "a young male person",
      "vi": "cậu bé",
+     "es": "chico, niño",
      "example": "The boy is ten years old."
     },
     {
@@ -77,6 +83,7 @@
      "rank": 463,
      "en": "a female child",
      "vi": "cô gái",
+     "es": "chica, niña",
      "example": "The girl next to me is from Hue."
     },
     {
@@ -87,6 +94,7 @@
      "rank": 208,
      "en": "person who you like and enjoy being with",
      "vi": "bạn bè",
+     "es": "amigo",
      "example": "This is my friend Nam."
     },
     {
@@ -97,6 +105,7 @@
      "rank": 263,
      "en": "man, woman, or child",
      "vi": "người",
+     "es": "persona",
      "example": "She is a very kind person."
     },
     {
@@ -107,6 +116,7 @@
      "rank": 102,
      "en": "a very young person, between about 2 and 15",
      "vi": "trẻ em",
+     "es": "niño, niña",
      "example": "Each child has a book."
     },
     {
@@ -117,6 +127,7 @@
      "rank": 871,
      "en": "very young child, who cannot yet speak",
      "vi": "em bé",
+     "es": "bebé",
      "example": "The baby is sleeping."
     },
     {
@@ -127,6 +138,7 @@
      "rank": 880,
      "en": "person or animal that is fully grown",
      "vi": "người lớn",
+     "es": "adulto",
      "example": "The ticket is for one adult."
     },
     {
@@ -137,6 +149,7 @@
      "rank": 238,
      "en": "at an early stage of existence; not mature",
      "vi": "trẻ",
+     "es": "joven",
      "example": "My teacher is young."
     },
     {
@@ -147,6 +160,7 @@
      "rank": 144,
      "en": "having existed for a long time, not young or new",
      "vi": "già, cũ",
+     "es": "viejo; mayor",
      "example": "How old are you?"
     },
     {
@@ -157,6 +171,7 @@
      "rank": 153,
      "en": "to be alive",
      "vi": "sống",
+     "es": "vivir",
      "example": "I live in Da Nang."
     },
     {
@@ -167,6 +182,7 @@
      "rank": 135,
      "en": "to come together at a certain time or place",
      "vi": "gặp",
+     "es": "conocer; quedar con",
      "example": "Nice to meet you."
     },
     {
@@ -177,6 +193,7 @@
      "rank": 143,
      "en": "an area of land that is controlled by a government",
      "vi": "đất nước",
+     "es": "país",
      "example": "Vietnam is a beautiful country."
     },
     {
@@ -187,6 +204,7 @@
      "rank": 269,
      "en": "a heavily populated area with many buildings and roads",
      "vi": "thành phố",
+     "es": "ciudad",
      "example": "Hanoi is a big city."
     },
     {
@@ -197,6 +215,7 @@
      "rank": 360,
      "en": "words or signs used to communicate messages",
      "vi": "ngôn ngữ",
+     "es": "idioma",
      "example": "English is an international language."
     },
     {
@@ -207,6 +226,7 @@
      "rank": 284,
      "en": "to use words to tell information, express thoughts",
      "vi": "nói",
+     "es": "hablar",
      "example": "Do you speak English?"
     },
     {
@@ -217,6 +237,7 @@
      "rank": 30,
      "en": "to use words to tell a message",
      "vi": "nói",
+     "es": "decir",
      "example": "How do you say this word?"
     },
     {
@@ -227,6 +248,7 @@
      "rank": 228,
      "en": "way to say you agree or will do something",
      "vi": "vâng, có",
+     "es": "sí",
      "example": "Yes, I am a student."
     },
     {
@@ -237,6 +259,7 @@
      "rank": 244,
      "en": "to tell someone you are grateful to them",
      "vi": "cảm ơn",
+     "es": "agradecer",
      "example": "Thank you for your help."
     },
     {
@@ -247,6 +270,7 @@
      "rank": 471,
      "en": "you say this when you politely ask people for things",
      "vi": "làm ơn",
+     "es": "por favor",
      "example": "Please sit down."
     },
     {
@@ -257,6 +281,7 @@
      "rank": 989,
      "en": "gladly received by others",
      "vi": "được chào đón",
+     "es": "bienvenido",
      "example": "You are welcome here."
     },
     {
@@ -267,6 +292,7 @@
      "rank": 650,
      "en": "every person; everybody",
      "vi": "mọi người",
+     "es": "todos",
      "example": "Hello, everyone!"
     }
    ]
@@ -276,7 +302,8 @@
    "cefr": "A1",
    "title": {
     "en": "Family",
-    "vi": "Gia đình"
+    "vi": "Gia đình",
+    "es": "La familia"
    },
    "words": [
     {
@@ -287,6 +314,7 @@
      "rank": 172,
      "en": "a group of people who are related through blood",
      "vi": "gia đình",
+     "es": "familia",
      "example": "I have a small family."
     },
     {
@@ -297,6 +325,7 @@
      "rank": 338,
      "en": "a female who has a child or children",
      "vi": "mẹ",
+     "es": "madre",
      "example": "My mother is a nurse."
     },
     {
@@ -307,6 +336,7 @@
      "rank": 448,
      "en": "a male parent",
      "vi": "bố",
+     "es": "padre",
      "example": "My father cooks dinner."
     },
     {
@@ -317,6 +347,7 @@
      "rank": 297,
      "en": "person's mother or father",
      "vi": "cha mẹ",
+     "es": "padre o madre",
      "example": "Both parents work in the city."
     },
     {
@@ -327,6 +358,7 @@
      "rank": 821,
      "en": "a boy or man who shares a parent with you",
      "vi": "anh/em trai",
+     "es": "hermano",
      "example": "My brother is older than me."
     },
     {
@@ -337,6 +369,7 @@
      "rank": 964,
      "en": "female you share a parent with",
      "vi": "chị/em gái",
+     "es": "hermana",
      "example": "My sister is a student."
     },
     {
@@ -347,6 +380,7 @@
      "rank": 687,
      "en": "male child; friendly way of addressing a boy",
      "vi": "con trai",
+     "es": "hijo",
      "example": "They have one son."
     },
     {
@@ -357,6 +391,7 @@
      "rank": 927,
      "en": "a female child of someone",
      "vi": "con gái",
+     "es": "hija",
      "example": "Their daughter is five."
     },
     {
@@ -367,6 +402,7 @@
      "rank": 801,
      "en": "married man",
      "vi": "chồng",
+     "es": "marido",
      "example": "Her husband is a doctor."
     },
     {
@@ -377,6 +413,7 @@
      "rank": 602,
      "en": "married woman",
      "vi": "vợ",
+     "es": "esposa",
      "example": "His wife speaks French."
     },
     {
@@ -387,6 +424,7 @@
      "rank": 529,
      "en": "informal child or young person",
      "vi": "đứa trẻ",
+     "es": "niño, crío",
      "example": "The kids are playing outside."
     },
     {
@@ -397,6 +435,7 @@
      "rank": 514,
      "en": "two of something; two people; a pair",
      "vi": "cặp đôi",
+     "es": "pareja",
      "example": "The couple live near the park."
     },
     {
@@ -407,6 +446,7 @@
      "rank": 1088,
      "en": "a member of your family",
      "vi": "họ hàng",
+     "es": "pariente",
      "example": "We visit our relatives at Tet."
     },
     {
@@ -417,6 +457,7 @@
      "rank": 775,
      "en": "to become the husband or wife of someone",
      "vi": "kết hôn",
+     "es": "casarse con",
      "example": "They want to marry next year."
     },
     {
@@ -427,6 +468,7 @@
      "rank": 266,
      "en": "person or thing belonging to a group or team",
      "vi": "thành viên",
+     "es": "miembro",
      "example": "There are four members in my family."
     },
     {
@@ -437,6 +479,7 @@
      "rank": 229,
      "en": "to care for and like someone very strong and deeply",
      "vi": "yêu",
+     "es": "querer, amar",
      "example": "I love my grandparents."
     },
     {
@@ -447,6 +490,7 @@
      "rank": 294,
      "en": "near close in the same place not far in a family or group",
      "vi": "cùng nhau",
+     "es": "juntos",
      "example": "We eat dinner together."
     },
     {
@@ -457,6 +501,7 @@
      "rank": 161,
      "en": "place where a person or a family lives",
      "vi": "nhà",
+     "es": "casa, hogar",
      "example": "I am at home now."
     },
     {
@@ -467,6 +512,7 @@
      "rank": 165,
      "en": "building in which a family, person lives",
      "vi": "ngôi nhà",
+     "es": "casa",
      "example": "Our house has two floors."
     },
     {
@@ -477,6 +523,7 @@
      "rank": 895,
      "en": "small 4-legged animal that barks kept as a pet",
      "vi": "con chó",
+     "es": "perro",
      "example": "We have a small dog."
     },
     {
@@ -487,6 +534,7 @@
      "rank": 669,
      "en": "me, used when I am also the person the action is done to",
      "vi": "chính tôi",
+     "es": "yo mismo",
      "example": "I made this cake myself."
     },
     {
@@ -497,6 +545,7 @@
      "rank": 129,
      "en": "yours, his, hers, etc.; not belonging to another",
      "vi": "của riêng mình",
+     "es": "propio",
      "example": "I have my own room."
     },
     {
@@ -507,6 +556,7 @@
      "rank": 128,
      "en": "used to refer to two things at the same time",
      "vi": "cả hai",
+     "es": "ambos",
      "example": "Both my sisters are tall."
     },
     {
@@ -517,6 +567,7 @@
      "rank": 513,
      "en": "feeling pleasure or joy; glad",
      "vi": "vui vẻ",
+     "es": "feliz",
      "example": "My parents look happy."
     },
     {
@@ -527,6 +578,7 @@
      "rank": 249,
      "en": "front part of the head where eyes, nose, and mouth are",
      "vi": "khuôn mặt",
+     "es": "cara",
      "example": "The baby has a round face."
     }
    ]
@@ -536,7 +588,8 @@
    "cefr": "A1",
    "title": {
     "en": "Daily routine",
-    "vi": "Sinh hoạt hằng ngày"
+    "vi": "Sinh hoạt hằng ngày",
+    "es": "La rutina diaria"
    },
    "words": [
     {
@@ -547,6 +600,7 @@
      "rank": 85,
      "en": "a period of 24 hours",
      "vi": "ngày",
+     "es": "día",
      "example": "I study every day."
     },
     {
@@ -557,6 +611,7 @@
      "rank": 434,
      "en": "early part of the day before 12 noon",
      "vi": "buổi sáng",
+     "es": "mañana",
      "example": "I drink tea in the morning."
     },
     {
@@ -567,6 +622,7 @@
      "rank": 270,
      "en": "time when sun does not shine",
      "vi": "ban đêm",
+     "es": "noche",
      "example": "I go to bed at eleven at night."
     },
     {
@@ -577,6 +633,7 @@
      "rank": 679,
      "en": "last part of the day and early part of the night",
      "vi": "buổi tối",
+     "es": "tarde, noche",
      "example": "We watch TV in the evening."
     },
     {
@@ -587,6 +644,7 @@
      "rank": 948,
      "en": "time after 12:00 and before the evening meal",
      "vi": "buổi chiều",
+     "es": "tarde",
      "example": "I have a class this afternoon."
     },
     {
@@ -597,6 +655,7 @@
      "rank": 827,
      "en": "to rest your body in bed, as at night time",
      "vi": "ngủ",
+     "es": "dormir",
      "example": "I sleep for seven hours."
     },
     {
@@ -607,6 +666,7 @@
      "rank": 476,
      "en": "to put food in your mouth",
      "vi": "ăn",
+     "es": "comer",
      "example": "We eat rice every day."
     },
     {
@@ -617,6 +677,7 @@
      "rank": 655,
      "en": "to put water in your body through your mouth",
      "vi": "uống",
+     "es": "beber",
      "example": "She drinks coffee after lunch."
     },
     {
@@ -627,6 +688,7 @@
      "rank": 67,
      "en": "to do a job; to function correctly",
      "vi": "làm việc, hoạt động",
+     "es": "trabajar",
      "example": "My mother works at a hospital."
     },
     {
@@ -637,6 +699,7 @@
      "rank": 31,
      "en": "to move or travel to another place",
      "vi": "đi",
+     "es": "ir",
      "example": "I go to school by bus."
     },
     {
@@ -647,6 +710,7 @@
      "rank": 65,
      "en": "to move toward someone; go with someone",
      "vi": "đến",
+     "es": "venir",
      "example": "Come home early, please."
     },
     {
@@ -657,6 +721,7 @@
      "rank": 126,
      "en": "to go away from; depart",
      "vi": "rời đi",
+     "es": "salir de; irse",
      "example": "I leave the house at seven."
     },
     {
@@ -667,6 +732,7 @@
      "rank": 136,
      "en": "to begin doing something",
      "vi": "bắt đầu",
+     "es": "empezar",
      "example": "Class starts at eight."
     },
     {
@@ -677,6 +743,7 @@
      "rank": 609,
      "en": "to complete something; to come to an end",
      "vi": "hoàn thành",
+     "es": "terminar",
      "example": "I finish work at five."
     },
     {
@@ -687,6 +754,7 @@
      "rank": 555,
      "en": "normally; regularly",
      "vi": "thường, thông thường",
+     "es": "normalmente",
      "example": "I usually walk to work."
     },
     {
@@ -697,6 +765,7 @@
      "rank": 183,
      "en": "at all times; in every situation",
      "vi": "luôn luôn",
+     "es": "siempre",
      "example": "She always gets up early."
     },
     {
@@ -707,6 +776,7 @@
      "rank": 288,
      "en": "many times, frequently, on many occasions",
      "vi": "thường, hay",
+     "es": "a menudo",
      "example": "We often eat out on Sundays."
     },
     {
@@ -717,6 +787,7 @@
      "rank": 444,
      "en": "only at certain times; occasionally",
      "vi": "đôi khi",
+     "es": "a veces",
      "example": "I sometimes cook for my family."
     },
     {
@@ -727,6 +798,7 @@
      "rank": 162,
      "en": "not ever; not at any time",
      "vi": "không bao giờ",
+     "es": "nunca",
      "example": "He never drinks coffee."
     },
     {
@@ -737,6 +809,7 @@
      "rank": 197,
      "en": "before the usual or expected time",
      "vi": "sớm",
+     "es": "temprano",
      "example": "I get up early."
     },
     {
@@ -747,6 +820,7 @@
      "rank": 147,
      "en": "happening near the end of a given time",
      "vi": "muộn",
+     "es": "tarde; con retraso",
      "example": "Sorry, I am late."
     },
     {
@@ -757,6 +831,7 @@
      "rank": 955,
      "en": "happening every day",
      "vi": "hằng ngày",
+     "es": "diario",
      "example": "Exercise is part of my daily life."
     },
     {
@@ -767,6 +842,7 @@
      "rank": 842,
      "en": "to remove dirt from something",
      "vi": "lau dọn, làm sạch",
+     "es": "limpiar",
      "example": "I clean my room on Saturday."
     },
     {
@@ -777,6 +853,7 @@
      "rank": 1196,
      "en": "to heat food until it is ready to eat",
      "vi": "nấu ăn",
+     "es": "cocinar",
      "example": "My father cooks very well."
     },
     {
@@ -787,6 +864,7 @@
      "rank": 694,
      "en": "a piece of furniture that people sleep on",
      "vi": "giường",
+     "es": "cama",
      "example": "The cat is on my bed."
     }
    ]
@@ -796,7 +874,8 @@
    "cefr": "A1",
    "title": {
     "en": "Home and things",
-    "vi": "Nhà cửa và đồ vật"
+    "vi": "Nhà cửa và đồ vật",
+    "es": "La casa y los objetos"
    },
    "words": [
     {
@@ -807,6 +886,7 @@
      "rank": 254,
      "en": "a part of building enclosed by walls (e.g., kitchen)",
      "vi": "căn phòng",
+     "es": "habitación",
      "example": "My room is small but bright."
     },
     {
@@ -817,6 +897,7 @@
      "rank": 490,
      "en": "you walk through this when you go in a room",
      "vi": "cửa",
+     "es": "puerta",
      "example": "Please close the door."
     },
     {
@@ -827,6 +908,7 @@
      "rank": 734,
      "en": "opening in a wall or door to let in light",
      "vi": "cửa sổ",
+     "es": "ventana",
      "example": "Open the window, please."
     },
     {
@@ -837,6 +919,7 @@
      "rank": 722,
      "en": "high, flat side of a room or building",
      "vi": "bức tường",
+     "es": "pared",
      "example": "There is a clock on the wall."
     },
     {
@@ -847,6 +930,7 @@
      "rank": 751,
      "en": "part of a room on which you stand",
      "vi": "sàn nhà",
+     "es": "suelo; planta",
      "example": "The bag is on the floor."
     },
     {
@@ -857,6 +941,7 @@
      "rank": 450,
      "en": "raised flat surface",
      "vi": "cái bàn",
+     "es": "mesa",
      "example": "The keys are on the table."
     },
     {
@@ -867,6 +952,7 @@
      "rank": 1060,
      "en": "a piece of furniture you sit on when sitting at a table or desk",
      "vi": "ghế",
+     "es": "silla",
      "example": "There are four chairs in the kitchen."
     },
     {
@@ -877,6 +963,7 @@
      "rank": 861,
      "en": "a container with (usually) four straight sides and a lid",
      "vi": "hộp",
+     "es": "caja",
      "example": "Put the books in the box."
     },
     {
@@ -887,6 +974,7 @@
      "rank": 659,
      "en": "something you use to open a lock or start a car",
      "vi": "chìa khóa",
+     "es": "llave",
      "example": "I can't find my key."
     },
     {
@@ -897,6 +985,7 @@
      "rank": 932,
      "en": "a device that shows the time",
      "vi": "đồng hồ",
+     "es": "reloj",
      "example": "The clock in the hall is slow."
     },
     {
@@ -907,6 +996,7 @@
      "rank": 795,
      "en": "device that broadcasts programs, movies, or show",
      "vi": "ti vi",
+     "es": "televisión",
      "example": "There is a television in the living room."
     },
     {
@@ -917,6 +1007,7 @@
      "rank": 972,
      "en": "yard; ground outside your house to grow plants",
      "vi": "khu vườn",
+     "es": "jardín",
      "example": "There are flowers in the garden."
     },
     {
@@ -927,6 +1018,7 @@
      "rank": 1042,
      "en": "a container made of glass for drinking",
      "vi": "cái cốc, ly",
+     "es": "vaso; cristal",
      "example": "Can I have a glass of water?"
     },
     {
@@ -937,6 +1029,7 @@
      "rank": 781,
      "en": "small piece of paper or plastic used as i.d.",
      "vi": "thẻ",
+     "es": "tarjeta",
      "example": "I wrote a card for my friend."
     },
     {
@@ -947,6 +1040,7 @@
      "rank": 509,
      "en": "painting, drawing or photograph on paper or screen",
      "vi": "bức tranh",
+     "es": "imagen, cuadro",
      "example": "There is a picture above the bed."
     },
     {
@@ -957,6 +1051,7 @@
      "rank": 349,
      "en": "the brightness from the sun or a lamp; a lamp",
      "vi": "ánh sáng, đèn",
+     "es": "luz",
      "example": "Turn on the light, please."
     },
     {
@@ -967,6 +1062,7 @@
      "rank": 87,
      "en": "something you cannot remember the name of",
      "vi": "đồ vật",
+     "es": "cosa",
      "example": "What is that thing on the table?"
     },
     {
@@ -977,6 +1073,7 @@
      "rank": 114,
      "en": "a particular area, building or position",
      "vi": "nơi",
+     "es": "lugar",
      "example": "This is a nice place to live."
     },
     {
@@ -987,6 +1084,7 @@
      "rank": 660,
      "en": "being in something",
      "vi": "bên trong",
+     "es": "dentro",
      "example": "It's cold. Let's go inside."
     },
     {
@@ -997,6 +1095,7 @@
      "rank": 427,
      "en": "with a small distance between things",
      "vi": "gần, ở gần",
+     "es": "cerca de",
      "example": "My house is near the station."
     },
     {
@@ -1007,6 +1106,7 @@
      "rank": 492,
      "en": "in or toward the back",
      "vi": "phía sau",
+     "es": "detrás de",
      "example": "The bike is behind the house."
     },
     {
@@ -1017,6 +1117,7 @@
      "rank": 193,
      "en": "in the same place as another thing, but lower",
      "vi": "dưới, ở dưới",
+     "es": "debajo de",
      "example": "The cat is under the chair."
     },
     {
@@ -1027,6 +1128,7 @@
      "rank": 116,
      "en": "in the space that separates two objects",
      "vi": "giữa (hai người, hai vật)",
+     "es": "entre",
      "example": "The bank is between the shop and the café."
     },
     {
@@ -1037,6 +1139,7 @@
      "rank": 98,
      "en": "in, at, or to this position or place",
      "vi": "ở đây",
+     "es": "aquí",
      "example": "Your phone is here."
     },
     {
@@ -1047,6 +1150,7 @@
      "rank": 40,
      "en": "in that place or position, at that location",
      "vi": "ở đó",
+     "es": "allí",
      "example": "There is a park near my home."
     }
    ]
@@ -1056,7 +1160,8 @@
    "cefr": "A1",
    "title": {
     "en": "Abilities and free time",
-    "vi": "Khả năng và thời gian rảnh"
+    "vi": "Khả năng và thời gian rảnh",
+    "es": "Habilidades y tiempo libre"
    },
    "words": [
     {
@@ -1067,6 +1172,7 @@
      "rank": 38,
      "en": "to be able to; have the skill to; have the time to",
      "vi": "có thể",
+     "es": "poder, saber",
      "example": "I can swim."
     },
     {
@@ -1077,6 +1183,7 @@
      "rank": 158,
      "en": "to do or perform a game or sport",
      "vi": "chơi",
+     "es": "jugar; tocar",
      "example": "We play football on Sundays."
     },
     {
@@ -1087,6 +1194,7 @@
      "rank": 873,
      "en": "to make musical sounds with your voice",
      "vi": "hát",
+     "es": "cantar",
      "example": "She can sing very well."
     },
     {
@@ -1097,6 +1205,7 @@
      "rank": 959,
      "en": "to move your body rhythmically to music",
      "vi": "nhảy múa",
+     "es": "bailar",
      "example": "They dance at every party."
     },
     {
@@ -1107,6 +1216,7 @@
      "rank": 481,
      "en": "to create an image using pen or pencil and paper",
      "vi": "vẽ",
+     "es": "dibujar",
      "example": "My son draws animals."
     },
     {
@@ -1117,6 +1227,7 @@
      "rank": 672,
      "en": "to apply something; coat",
      "vi": "sơn, vẽ (màu)",
+     "es": "pintar",
      "example": "I paint pictures in my free time."
     },
     {
@@ -1127,6 +1238,7 @@
      "rank": 192,
      "en": "to move your legs faster than walking",
      "vi": "chạy",
+     "es": "correr",
      "example": "He runs in the park every morning."
     },
     {
@@ -1137,6 +1249,7 @@
      "rank": 1050,
      "en": "to sit on and control a horse or vehicle",
      "vi": "cưỡi, đi xe",
+     "es": "montar",
      "example": "Can you ride a bike?"
     },
     {
@@ -1147,6 +1260,7 @@
      "rank": 881,
      "en": "to travel through the air using wings",
      "vi": "bay",
+     "es": "volar",
      "example": "Birds can fly."
     },
     {
@@ -1157,6 +1271,7 @@
      "rank": 387,
      "en": "to control a vehicle so that it moves somewhere",
      "vi": "lái xe",
+     "es": "conducir",
      "example": "My mother can drive a car."
     },
     {
@@ -1167,6 +1282,7 @@
      "rank": 392,
      "en": "sounds that are sung or played to give pleasure",
      "vi": "âm nhạc",
+     "es": "música",
      "example": "I listen to music on the bus."
     },
     {
@@ -1177,6 +1293,7 @@
      "rank": 941,
      "en": "some music with words in verse",
      "vi": "bài hát",
+     "es": "canción",
      "example": "This is my favorite song."
     },
     {
@@ -1187,6 +1304,7 @@
      "rank": 603,
      "en": "game or physical exercise with rules",
      "vi": "thể thao",
+     "es": "deporte",
      "example": "Football is a popular sport."
     },
     {
@@ -1197,6 +1315,7 @@
      "rank": 393,
      "en": "activity with rules that people play to have fun",
      "vi": "trò chơi",
+     "es": "juego; partido",
      "example": "Let's play a game."
     },
     {
@@ -1207,6 +1326,7 @@
      "rank": 433,
      "en": "movie",
      "vi": "phim",
+     "es": "película",
      "example": "We watched a film last night."
     },
     {
@@ -1217,6 +1337,7 @@
      "rank": 902,
      "en": "enjoyment; something that is enjoyable",
      "vi": "niềm vui",
+     "es": "diversión",
      "example": "The party was a lot of fun."
     },
     {
@@ -1227,6 +1348,7 @@
      "rank": 504,
      "en": "to take pleasure in something",
      "vi": "thích thú",
+     "es": "disfrutar",
      "example": "I enjoy reading books."
     },
     {
@@ -1237,6 +1359,7 @@
      "rank": 271,
      "en": "having the power, skill, knowledge, or money to do something",
      "vi": "có khả năng",
+     "es": "capaz",
      "example": "She is able to speak three languages."
     },
     {
@@ -1247,6 +1370,7 @@
      "rank": 685,
      "en": "ability to do something well",
      "vi": "kỹ năng",
+     "es": "habilidad",
      "example": "Cooking is a useful skill."
     },
     {
@@ -1257,6 +1381,7 @@
      "rank": 484,
      "en": "doing something again and again to improve",
      "vi": "sự luyện tập",
+     "es": "práctica",
      "example": "Practice helps you improve."
     },
     {
@@ -1267,6 +1392,7 @@
      "rank": 261,
      "en": "to get knowledge or skills by study or experience",
      "vi": "học",
+     "es": "aprender",
      "example": "I want to learn the guitar."
     },
     {
@@ -1277,6 +1403,7 @@
      "rank": 408,
      "en": "not hard to do; not difficult",
      "vi": "dễ",
+     "es": "fácil",
      "example": "This game is easy."
     },
     {
@@ -1287,6 +1414,7 @@
      "rank": 298,
      "en": "difficult",
      "vi": "khó",
+     "es": "difícil",
      "example": "Swimming is hard for me."
     },
     {
@@ -1297,6 +1425,7 @@
      "rank": 61,
      "en": "in a good way",
      "vi": "tốt, khỏe",
+     "es": "bien",
      "example": "You speak English well."
     },
     {
@@ -1307,6 +1436,7 @@
      "rank": 715,
      "en": "person who plays sports",
      "vi": "cầu thủ, người chơi",
+     "es": "jugador",
      "example": "He is a good tennis player."
     }
    ]
@@ -1316,7 +1446,8 @@
    "cefr": "A1",
    "title": {
     "en": "Jobs and things around us",
-    "vi": "Nghề nghiệp và đồ vật quanh ta"
+    "vi": "Nghề nghiệp và đồ vật quanh ta",
+    "es": "Trabajos y cosas que nos rodean"
    },
    "words": [
     {
@@ -1327,6 +1458,7 @@
      "rank": 231,
      "en": "regular work of earning money",
      "vi": "công việc",
+     "es": "trabajo, empleo",
      "example": "What is your job?"
     },
     {
@@ -1337,6 +1469,7 @@
      "rank": 496,
      "en": "person who teaches others, especially in a school",
      "vi": "giáo viên",
+     "es": "profesor",
      "example": "Her teacher is very kind."
     },
     {
@@ -1347,6 +1480,7 @@
      "rank": 248,
      "en": "person studying at school",
      "vi": "học sinh",
+     "es": "estudiante",
      "example": "I am a student at a university."
     },
     {
@@ -1357,6 +1491,7 @@
      "rank": 763,
      "en": "a professional who is trained and licensed to treat sick or injured people; a person who has the highest degree given by a university",
      "vi": "bác sĩ",
+     "es": "médico",
      "example": "The doctor works at the hospital."
     },
     {
@@ -1367,6 +1502,7 @@
      "rank": 1200,
      "en": "someone who operates a vehicle",
      "vi": "tài xế",
+     "es": "conductor",
      "example": "The bus driver is friendly."
     },
     {
@@ -1377,6 +1513,7 @@
      "rank": 673,
      "en": "person who works",
      "vi": "công nhân",
+     "es": "trabajador",
      "example": "The factory has 200 workers."
     },
     {
@@ -1387,6 +1524,7 @@
      "rank": 661,
      "en": "person who controls and runs a business or group",
      "vi": "quản lý",
+     "es": "gerente",
      "example": "The manager is in a meeting."
     },
     {
@@ -1397,6 +1535,7 @@
      "rank": 896,
      "en": "person with an important position in an organization",
      "vi": "sĩ quan, cán bộ",
+     "es": "agente; funcionario",
      "example": "A police officer helped us."
     },
     {
@@ -1407,6 +1546,7 @@
      "rank": 1183,
      "en": "a person who is skilled and creative in art, such as a painter",
      "vi": "nghệ sĩ",
+     "es": "artista",
      "example": "My uncle is an artist."
     },
     {
@@ -1417,6 +1557,7 @@
      "rank": 1024,
      "en": "professional who writes books, articles, etc.",
      "vi": "nhà văn",
+     "es": "escritor",
      "example": "She is a famous writer."
     },
     {
@@ -1427,6 +1568,7 @@
      "rank": 343,
      "en": "building of set of rooms used to do business or professional activities",
      "vi": "văn phòng",
+     "es": "oficina",
      "example": "Her office is on the fifth floor."
     },
     {
@@ -1437,6 +1579,7 @@
      "rank": 146,
      "en": "building where you learn in classes with a teacher",
      "vi": "trường học",
+     "es": "escuela",
      "example": "My school is near my house."
     },
     {
@@ -1447,6 +1590,7 @@
      "rank": 782,
      "en": "building for sick people, with doctors and nurses",
      "vi": "bệnh viện",
+     "es": "hospital",
      "example": "My aunt is a nurse at the hospital."
     },
     {
@@ -1457,6 +1601,7 @@
      "rank": 1083,
      "en": "land used for growing crops or raising animals",
      "vi": "trang trại",
+     "es": "granja",
      "example": "They grow rice on their farm."
     },
     {
@@ -1467,6 +1612,7 @@
      "rank": 437,
      "en": "place which sells things",
      "vi": "cửa hàng",
+     "es": "tienda",
      "example": "The shop opens at nine."
     },
     {
@@ -1477,6 +1623,7 @@
      "rank": 171,
      "en": "thing made of pages with writing on that you read",
      "vi": "sách",
+     "es": "libro",
      "example": "I have an English book."
     },
     {
@@ -1487,6 +1634,7 @@
      "rank": 479,
      "en": "a device for talking to someone who is far away",
      "vi": "điện thoại",
+     "es": "teléfono",
      "example": "My phone is in my bag."
     },
     {
@@ -1497,6 +1645,7 @@
      "rank": 429,
      "en": "a machine for storing information and accessing the internet",
      "vi": "máy tính",
+     "es": "ordenador",
      "example": "I use a computer at work."
     },
     {
@@ -1507,6 +1656,7 @@
      "rank": 260,
      "en": "a vehicle with four wheels and engine that can carry things",
      "vi": "xe ô tô",
+     "es": "coche",
      "example": "Their car is red."
     },
     {
@@ -1517,6 +1667,7 @@
      "rank": 810,
      "en": "a large road vehicle used for carrying many people",
      "vi": "xe buýt",
+     "es": "autobús",
      "example": "I take the bus to work."
     },
     {
@@ -1527,6 +1678,7 @@
      "rank": 899,
      "en": "women's garment with a top part and a skirt",
      "vi": "váy",
+     "es": "vestido",
      "example": "She is wearing a blue dress."
     },
     {
@@ -1537,6 +1689,7 @@
      "rank": 425,
      "en": "pages of a book are made from this",
      "vi": "giấy",
+     "es": "papel",
      "example": "Write your name on the paper."
     },
     {
@@ -1547,6 +1700,7 @@
      "rank": 745,
      "en": "piece of equipment used to do work",
      "vi": "máy móc",
+     "es": "máquina",
      "example": "The coffee machine is broken."
     },
     {
@@ -1557,6 +1711,7 @@
      "rank": 1055,
      "en": "tools or materials used to perform a task",
      "vi": "thiết bị",
+     "es": "equipo, material",
      "example": "The office has new equipment."
     },
     {
@@ -1567,6 +1722,7 @@
      "rank": 431,
      "en": "employees of a company",
      "vi": "nhân viên",
+     "es": "personal, plantilla",
      "example": "The hotel staff are very helpful."
     }
    ]
@@ -1576,7 +1732,8 @@
    "cefr": "A1",
    "title": {
     "en": "In town",
-    "vi": "Trong thành phố"
+    "vi": "Trong thành phố",
+    "es": "En la ciudad"
    },
    "words": [
     {
@@ -1587,6 +1744,7 @@
      "rank": 364,
      "en": "small city",
      "vi": "thị trấn",
+     "es": "pueblo, ciudad",
      "example": "I grew up in a small town."
     },
     {
@@ -1597,6 +1755,7 @@
      "rank": 598,
      "en": "road in a city with buildings and places to walk",
      "vi": "đường phố",
+     "es": "calle",
      "example": "The café is on this street."
     },
     {
@@ -1607,6 +1766,7 @@
      "rank": 521,
      "en": "long piece of hard land for cars to travel on",
      "vi": "con đường",
+     "es": "carretera; calle",
      "example": "Be careful when you cross the road."
     },
     {
@@ -1617,6 +1777,7 @@
      "rank": 657,
      "en": "a public area with grass and trees where people walk and play",
      "vi": "công viên",
+     "es": "parque",
      "example": "Children play in the park."
     },
     {
@@ -1627,6 +1788,7 @@
      "rank": 627,
      "en": "a financial institution that keeps or lends money",
      "vi": "ngân hàng",
+     "es": "banco",
      "example": "The bank closes at four."
     },
     {
@@ -1637,6 +1799,7 @@
      "rank": 709,
      "en": "place where you can catch a train or a bus",
      "vi": "nhà ga",
+     "es": "estación",
      "example": "The station is near the river."
     },
     {
@@ -1647,6 +1810,7 @@
      "rank": 759,
      "en": "place where people can stay when traveling",
      "vi": "khách sạn",
+     "es": "hotel",
      "example": "Our hotel is next to the beach."
     },
     {
@@ -1657,6 +1821,7 @@
      "rank": 919,
      "en": "place where you can order, buy and eat a meal",
      "vi": "nhà hàng",
+     "es": "restaurante",
      "example": "This restaurant serves good noodles."
     },
     {
@@ -1667,6 +1832,7 @@
      "rank": 1162,
      "en": "place where books and other media are kept",
      "vi": "thư viện",
+     "es": "biblioteca",
      "example": "I study in the library."
     },
     {
@@ -1677,6 +1843,7 @@
      "rank": 744,
      "en": "building where religious people gather and pray",
      "vi": "nhà thờ",
+     "es": "iglesia",
      "example": "There is an old church in the village."
     },
     {
@@ -1687,6 +1854,7 @@
      "rank": 815,
      "en": "small town in the country",
      "vi": "ngôi làng",
+     "es": "pueblo, aldea",
      "example": "My grandparents live in a village."
     },
     {
@@ -1697,6 +1865,7 @@
      "rank": 617,
      "en": "place where you can go to buy things",
      "vi": "cửa hàng",
+     "es": "tienda",
      "example": "The store sells fresh fruit."
     },
     {
@@ -1707,6 +1876,7 @@
      "rank": 760,
      "en": "group of people who share an interest, as in sport",
      "vi": "câu lạc bộ",
+     "es": "club",
      "example": "He joined a football club."
     },
     {
@@ -1717,6 +1887,7 @@
      "rank": 1188,
      "en": "place where two lines, sides, corners, etc., meet",
      "vi": "góc",
+     "es": "esquina",
      "example": "The shop is on the corner."
     },
     {
@@ -1727,6 +1898,7 @@
      "rank": 204,
      "en": "a specific section or space; part of a region",
      "vi": "khu vực",
+     "es": "zona",
      "example": "This area is quiet at night."
     },
     {
@@ -1737,6 +1909,7 @@
      "rank": 494,
      "en": "present, former, or future location of something, such as a building",
      "vi": "địa điểm",
+     "es": "sitio, lugar",
      "example": "This is the site of the new school."
     },
     {
@@ -1747,6 +1920,7 @@
      "rank": 300,
      "en": "relating or restricted to a particular area, city, or town",
      "vi": "địa phương",
+     "es": "local",
      "example": "We buy vegetables at the local market."
     },
     {
@@ -1757,6 +1931,7 @@
      "rank": 219,
      "en": "a place where people buy and sell goods",
      "vi": "chợ, thị trường",
+     "es": "mercado",
      "example": "The market is busy in the morning."
     },
     {
@@ -1767,6 +1942,7 @@
      "rank": 287,
      "en": "concerning society in general",
      "vi": "công cộng",
+     "es": "público",
      "example": "Is there a public toilet here?"
     },
     {
@@ -1777,6 +1953,7 @@
      "rank": 491,
      "en": "not in a building",
      "vi": "ở bên ngoài",
+     "es": "fuera",
      "example": "Let's eat outside today."
     },
     {
@@ -1787,6 +1964,7 @@
      "rank": 383,
      "en": "from one side to the other of something",
      "vi": "băng qua",
+     "es": "al otro lado de",
      "example": "The bank is across the street."
     },
     {
@@ -1797,6 +1975,7 @@
      "rank": 388,
      "en": "at a point on a line",
      "vi": "dọc theo",
+     "es": "a lo largo de",
      "example": "Walk along the river."
     },
     {
@@ -1807,6 +1986,7 @@
      "rank": 170,
      "en": "located on every side, or along something",
      "vi": "xung quanh",
+     "es": "alrededor de",
      "example": "There are shops around the station."
     },
     {
@@ -1817,6 +1997,7 @@
      "rank": 1546,
      "en": "structure built over river or road so people, vehicles, or animals can cross",
      "vi": "cây cầu",
+     "es": "puente",
      "example": "There is an old bridge over the river."
     },
     {
@@ -1827,6 +2008,7 @@
      "rank": 1138,
      "en": "a place; a small round mark",
      "vi": "chỗ, địa điểm, đốm",
+     "es": "lugar, sitio",
      "example": "This is a nice spot for a photo."
     }
    ]
@@ -1836,7 +2018,8 @@
    "cefr": "A1",
    "title": {
     "en": "Time, days and months",
-    "vi": "Thời gian, ngày và tháng"
+    "vi": "Thời gian, ngày và tháng",
+    "es": "El tiempo, los días y los meses"
    },
    "words": [
     {
@@ -1847,6 +2030,7 @@
      "rank": 49,
      "en": "something measured in minutes, hours, days, etc.",
      "vi": "thời gian",
+     "es": "tiempo; hora",
      "example": "What time is it?"
     },
     {
@@ -1857,6 +2041,7 @@
      "rank": 247,
      "en": "60 minutes; one of 24 equal units of time in a day",
      "vi": "giờ",
+     "es": "hora",
      "example": "The film is two hours long."
     },
     {
@@ -1867,6 +2052,7 @@
      "rank": 366,
      "en": "unit of time equal to 60 seconds",
      "vi": "phút",
+     "es": "minuto",
      "example": "Wait a minute, please."
     },
     {
@@ -1877,6 +2063,7 @@
      "rank": 157,
      "en": "period of seven days, starts on Sunday and end on Saturday",
      "vi": "tuần",
+     "es": "semana",
      "example": "I go swimming twice a week."
     },
     {
@@ -1887,6 +2074,7 @@
      "rank": 209,
      "en": "one of 12 time periods that make a year, each from 28 to 31 days long",
      "vi": "tháng",
+     "es": "mes",
      "example": "My birthday is next month."
     },
     {
@@ -1897,6 +2085,7 @@
      "rank": 58,
      "en": "unit of time equal to 12 months",
      "vi": "năm",
+     "es": "año",
      "example": "We moved here last year."
     },
     {
@@ -1907,6 +2096,7 @@
      "rank": 246,
      "en": "on this day; at the time that is happening now",
      "vi": "hôm nay",
+     "es": "hoy",
      "example": "Today is Monday."
     },
     {
@@ -1917,6 +2107,7 @@
      "rank": 726,
      "en": "day after today",
      "vi": "ngày mai",
+     "es": "mañana",
      "example": "See you tomorrow."
     },
     {
@@ -1927,6 +2118,7 @@
      "rank": 703,
      "en": "day before today",
      "vi": "hôm qua",
+     "es": "ayer",
      "example": "I was at home yesterday."
     },
     {
@@ -1937,6 +2129,7 @@
      "rank": 934,
      "en": "Saturday and Sunday",
      "vi": "cuối tuần",
+     "es": "fin de semana",
      "example": "What do you do at the weekend?"
     },
     {
@@ -1947,6 +2140,7 @@
      "rank": 483,
      "en": "a day in the calendar such as January 3rd",
      "vi": "ngày tháng",
+     "es": "fecha",
      "example": "What is the date today?"
     },
     {
@@ -1957,6 +2151,7 @@
      "rank": 70,
      "en": "at the present time or moment",
      "vi": "bây giờ",
+     "es": "ahora",
      "example": "I am busy now."
     },
     {
@@ -1967,6 +2162,7 @@
      "rank": 325,
      "en": "at a time not long from now",
      "vi": "sớm, chẳng bao lâu nữa",
+     "es": "pronto",
      "example": "The bus will come soon."
     },
     {
@@ -1977,6 +2173,7 @@
      "rank": 106,
      "en": "at a time earlier than the present; previously",
      "vi": "trước, trước khi",
+     "es": "antes de",
      "example": "Wash your hands before dinner."
     },
     {
@@ -1987,6 +2184,7 @@
      "rank": 84,
      "en": "later than another time, or behind something",
      "vi": "sau, sau khi",
+     "es": "después de",
      "example": "We go out after class."
     },
     {
@@ -1997,6 +2195,7 @@
      "rank": 182,
      "en": "at some point in the course of an event or thing",
      "vi": "trong suốt",
+     "es": "durante",
      "example": "Don't talk during the test."
     },
     {
@@ -2007,6 +2206,7 @@
      "rank": 255,
      "en": "up to, to indicate a point in time when something happens",
      "vi": "cho đến khi",
+     "es": "hasta",
      "example": "The shop is open until ten."
     },
     {
@@ -2017,6 +2217,7 @@
      "rank": 372,
      "en": "at a specified length of time in the past",
      "vi": "trước đây",
+     "es": "hace",
      "example": "I came here two years ago."
     },
     {
@@ -2027,6 +2228,7 @@
      "rank": 265,
      "en": "one time; one instance",
      "vi": "một lần",
+     "es": "una vez",
      "example": "I visit my aunt once a month."
     },
     {
@@ -2037,6 +2239,7 @@
      "rank": 397,
      "en": "very short or brief period of time",
      "vi": "khoảnh khắc",
+     "es": "momento",
      "example": "Please wait a moment."
     },
     {
@@ -2047,6 +2250,7 @@
      "rank": 750,
      "en": "one of the four parts of the year determined mainly by the weather during that time",
      "vi": "mùa",
+     "es": "estación",
      "example": "Summer is my favorite season."
     },
     {
@@ -2057,6 +2261,7 @@
      "rank": 654,
      "en": "part of the year when the weather is hot",
      "vi": "mùa hè",
+     "es": "verano",
      "example": "It is very hot in summer."
     },
     {
@@ -2067,6 +2272,7 @@
      "rank": 591,
      "en": "period of 100 years",
      "vi": "thế kỷ",
+     "es": "siglo",
      "example": "The temple is from the 15th century."
     },
     {
@@ -2077,6 +2283,7 @@
      "rank": 742,
      "en": "day when people don't go to work or school",
      "vi": "kỳ nghỉ",
+     "es": "vacaciones; día festivo",
      "example": "Tet is a long holiday."
     },
     {
@@ -2087,6 +2294,7 @@
      "rank": 78,
      "en": "coming before all others in time or place",
      "vi": "đầu tiên",
+     "es": "primero",
      "example": "January is the first month of the year."
     },
     {
@@ -2097,6 +2305,7 @@
      "rank": 101,
      "en": "coming after all the others; the one just before this one",
      "vi": "cuối cùng, trước",
+     "es": "último; pasado",
      "example": "I saw her last week."
     },
     {
@@ -2107,6 +2316,7 @@
      "rank": 151,
      "en": "immediately after the previous one",
      "vi": "tiếp theo",
+     "es": "próximo, siguiente",
      "example": "The next train is at six."
     }
    ]
@@ -2116,7 +2326,8 @@
    "cefr": "A1",
    "title": {
     "en": "Weather and clothes",
-    "vi": "Thời tiết và quần áo"
+    "vi": "Thời tiết và quần áo",
+    "es": "El clima y la ropa"
    },
    "words": [
     {
@@ -2127,6 +2338,7 @@
      "rank": 1068,
      "en": "whether it is raining, sunny, cold, etc., outside",
      "vi": "thời tiết",
+     "es": "tiempo (clima)",
      "example": "The weather is nice today."
     },
     {
@@ -2137,6 +2349,7 @@
      "rank": 885,
      "en": "having a high temperature",
      "vi": "nóng",
+     "es": "caluroso, caliente",
      "example": "It is very hot in July."
     },
     {
@@ -2147,6 +2360,7 @@
      "rank": 867,
      "en": "having a very low temperature",
      "vi": "lạnh",
+     "es": "frío",
      "example": "Take a coat. It's cold outside."
     },
     {
@@ -2157,6 +2371,7 @@
      "rank": 1021,
      "en": "slightly hot; not very hot",
      "vi": "ấm",
+     "es": "templado, cálido",
      "example": "The water is warm."
     },
     {
@@ -2167,6 +2382,7 @@
      "rank": 1156,
      "en": "almost cold; not warm or hot",
      "vi": "mát",
+     "es": "fresco",
      "example": "Da Lat is cool all year."
     },
     {
@@ -2177,6 +2393,7 @@
      "rank": 1135,
      "en": "without water; not wet",
      "vi": "khô",
+     "es": "seco",
      "example": "The dry season starts in November."
     },
     {
@@ -2187,6 +2404,7 @@
      "rank": 1013,
      "en": "natural movement of outside air as part of the weather",
      "vi": "gió",
+     "es": "viento",
      "example": "The wind is very strong today."
     },
     {
@@ -2197,6 +2415,7 @@
      "rank": 542,
      "en": "mixture of gases around the earth that we breathe",
      "vi": "không khí",
+     "es": "aire",
      "example": "The air in the mountains is clean."
     },
     {
@@ -2207,6 +2426,7 @@
      "rank": 1141,
      "en": "the quality of being hot; high temperature",
      "vi": "nhiệt, sức nóng",
+     "es": "calor",
      "example": "I can't sleep in this heat."
     },
     {
@@ -2217,6 +2437,7 @@
      "rank": 923,
      "en": "having little or no light; not light in color",
      "vi": "tối",
+     "es": "oscuro",
      "example": "It gets dark at six."
     },
     {
@@ -2227,6 +2448,7 @@
      "rank": 956,
      "en": "things you wear on your body (e.g., shirt, dress, tie)",
      "vi": "quần áo",
+     "es": "ropa",
      "example": "I need new clothes for work."
     },
     {
@@ -2237,6 +2459,7 @@
      "rank": 526,
      "en": "to have clothes, glasses, shoes, etc., on your body",
      "vi": "mặc",
+     "es": "llevar puesto",
      "example": "She wears glasses."
     },
     {
@@ -2247,6 +2470,7 @@
      "rank": 113,
      "en": "to make or become different, or into something else",
      "vi": "thay đổi",
+     "es": "cambiar",
      "example": "The weather changes quickly here."
     },
     {
@@ -2257,6 +2481,7 @@
      "rank": 411,
      "en": "color of the sky on a dark night",
      "vi": "màu đen",
+     "es": "negro",
      "example": "He has a black jacket."
     },
     {
@@ -2267,6 +2492,7 @@
      "rank": 482,
      "en": "lightest color; the color of fresh snow and milk",
      "vi": "màu trắng",
+     "es": "blanco",
      "example": "The walls are white."
     },
     {
@@ -2277,6 +2503,7 @@
      "rank": 800,
      "en": "being the color of blood",
      "vi": "màu đỏ",
+     "es": "rojo",
      "example": "Her dress is red."
     },
     {
@@ -2287,6 +2514,7 @@
      "rank": 858,
      "en": "color of the clear sky",
      "vi": "màu xanh dương",
+     "es": "azul",
      "example": "The sky is blue today."
     },
     {
@@ -2297,6 +2525,7 @@
      "rank": 940,
      "en": "color of young leaves",
      "vi": "màu xanh lá",
+     "es": "verde",
      "example": "The trees are green in spring."
     },
     {
@@ -2307,6 +2536,7 @@
      "rank": 378,
      "en": "the quality of things you can see (e.g., red, blue)",
      "vi": "màu sắc",
+     "es": "color",
      "example": "What color is your bag?"
     },
     {
@@ -2317,6 +2547,7 @@
      "rank": 666,
      "en": "physical world, including plants, animals, rocks",
      "vi": "thiên nhiên",
+     "es": "naturaleza",
      "example": "I love nature and quiet places."
     },
     {
@@ -2327,6 +2558,7 @@
      "rank": 987,
      "en": "place with a large amount of salt water",
      "vi": "biển",
+     "es": "mar",
      "example": "The sea is calm today."
     },
     {
@@ -2337,6 +2569,7 @@
      "rank": 1176,
      "en": "flowing water that runs from mountains to the sea",
      "vi": "sông",
+     "es": "río",
      "example": "We walked along the river."
     },
     {
@@ -2347,6 +2580,7 @@
      "rank": 738,
      "en": "tall green plants in a forest",
      "vi": "cây",
+     "es": "árbol",
      "example": "There is a big tree in front of our house."
     },
     {
@@ -2357,6 +2591,7 @@
      "rank": 613,
      "en": "heat and the flame produced when burning",
      "vi": "lửa",
+     "es": "fuego",
      "example": "Don't play with fire."
     },
     {
@@ -2367,6 +2602,7 @@
      "rank": 846,
      "en": "a bright planet of gas in the night sky",
      "vi": "ngôi sao",
+     "es": "estrella",
      "example": "You can see many stars tonight."
     }
    ]
@@ -2376,7 +2612,8 @@
    "cefr": "A1",
    "title": {
     "en": "Food and drink",
-    "vi": "Đồ ăn và thức uống"
+    "vi": "Đồ ăn và thức uống",
+    "es": "Comida y bebida"
    },
    "words": [
     {
@@ -2387,6 +2624,7 @@
      "rank": 367,
      "en": "what people and animals eat to live",
      "vi": "thức ăn",
+     "es": "comida",
      "example": "Vietnamese food is delicious."
     },
     {
@@ -2397,6 +2635,7 @@
      "rank": 507,
      "en": "quantity of something",
      "vi": "số lượng",
+     "es": "cantidad",
      "example": "Add a small amount of salt."
     },
     {
@@ -2407,6 +2646,7 @@
      "rank": 322,
      "en": "clear liquid that forms the seas, rivers, and rain",
      "vi": "nước",
+     "es": "agua",
      "example": "Drink more water when it is hot."
     },
     {
@@ -2417,6 +2657,7 @@
      "rank": 1117,
      "en": "main meal of the day, usually in the evening in the US",
      "vi": "bữa tối",
+     "es": "cena",
      "example": "Dinner is ready."
     },
     {
@@ -2427,6 +2668,7 @@
      "rank": 828,
      "en": "animal that swims and lives in the sea",
      "vi": "cá",
+     "es": "pescado; pez",
      "example": "We have fish for lunch."
     },
     {
@@ -2437,6 +2679,7 @@
      "rank": 215,
      "en": "to ask for something you want to buy (e.g., a meal)",
      "vi": "gọi món, đặt hàng",
+     "es": "pedir",
      "example": "Can I order now?"
     },
     {
@@ -2447,6 +2690,7 @@
      "rank": 220,
      "en": "to give money for goods or work done",
      "vi": "trả tiền",
+     "es": "pagar",
      "example": "Can I pay by card?"
     },
     {
@@ -2457,6 +2701,7 @@
      "rank": 888,
      "en": "piece of paper showing what you have to pay",
      "vi": "hóa đơn",
+     "es": "cuenta, factura",
      "example": "Can we have the bill, please?"
     },
     {
@@ -2467,6 +2712,7 @@
      "rank": 296,
      "en": "the amount of money you pay for something",
      "vi": "giá",
+     "es": "precio",
      "example": "The price is on the menu."
     },
     {
@@ -2477,6 +2723,7 @@
      "rank": 1095,
      "en": "not costing a lot of money",
      "vi": "rẻ",
+     "es": "barato",
      "example": "This restaurant is cheap."
     },
     {
@@ -2487,6 +2734,7 @@
      "rank": 1061,
      "en": "costing a lot of money",
      "vi": "đắt",
+     "es": "caro",
      "example": "Coffee here is expensive."
     },
     {
@@ -2497,6 +2745,7 @@
      "rank": 53,
      "en": "used to refer to a person or thing that is not known",
      "vi": "một vài",
+     "es": "algo de, unos",
      "example": "I'd like some rice, please."
     },
     {
@@ -2507,6 +2756,7 @@
      "rank": 83,
      "en": "one (thing) of many; some (thing)",
      "vi": "bất kỳ",
+     "es": "algún, nada de",
      "example": "Is there any milk?"
     },
     {
@@ -2517,6 +2767,7 @@
      "rank": 91,
      "en": "a lot; large amount; a high degree of",
      "vi": "nhiều (không đếm được)",
+     "es": "mucho",
      "example": "We don't have much time."
     },
     {
@@ -2527,6 +2778,7 @@
      "rank": 99,
      "en": "used to refer to a large number of things",
      "vi": "nhiều (đếm được)",
+     "es": "muchos",
      "example": "How many eggs do you need?"
     },
     {
@@ -2537,6 +2789,7 @@
      "rank": 123,
      "en": "A large quantity, or number taken together",
      "vi": "rất nhiều (a lot of)",
+     "es": "montón",
      "example": "I eat a lot of fruit."
     },
     {
@@ -2547,6 +2800,7 @@
      "rank": 42,
      "en": "greater in amount, number, or size",
      "vi": "nhiều hơn",
+     "es": "más",
      "example": "Can I have more tea?"
     },
     {
@@ -2557,6 +2811,7 @@
      "rank": 267,
      "en": "equal to what is needed; as much as required",
      "vi": "đủ",
+     "es": "suficiente",
      "example": "There is enough food for everyone."
     },
     {
@@ -2567,6 +2822,7 @@
      "rank": 608,
      "en": "small part that of something larger",
      "vi": "mảnh, miếng",
+     "es": "trozo, pieza",
      "example": "Would you like a piece of cake?"
     },
     {
@@ -2577,6 +2833,7 @@
      "rank": 365,
      "en": "the part you get when one is divided into two; ½",
      "vi": "một nửa",
+     "es": "mitad",
      "example": "I ate half of the pizza."
     },
     {
@@ -2587,6 +2844,7 @@
      "rank": 410,
      "en": "containing or holding as much as possible",
      "vi": "đầy",
+     "es": "lleno",
      "example": "I'm full, thank you."
     },
     {
@@ -2597,6 +2855,7 @@
      "rank": 671,
      "en": "living thing with leaves and roots growing in soil",
      "vi": "cây, thực vật",
+     "es": "planta",
      "example": "We grow plants on the balcony."
     },
     {
@@ -2607,6 +2866,7 @@
      "rank": 587,
      "en": "a living creature that is not a plant or person",
      "vi": "động vật",
+     "es": "animal",
      "example": "Cows are farm animals."
     },
     {
@@ -2617,6 +2877,7 @@
      "rank": 1149,
      "en": "to give food (e.g., to an animal or a baby)",
      "vi": "cho ăn",
+     "es": "alimentar, dar de comer",
      "example": "I feed the cat every morning."
     },
     {
@@ -2627,6 +2888,7 @@
      "rank": 1029,
      "en": "to combine two or more things to make one",
      "vi": "trộn",
+     "es": "mezclar",
      "example": "Mix the eggs and the sugar."
     },
     {
@@ -2637,6 +2899,7 @@
      "rank": 506,
      "en": "good or enjoyable",
      "vi": "tốt đẹp",
+     "es": "bonito; rico",
      "example": "This soup is really nice."
     }
    ]
@@ -2646,7 +2909,8 @@
    "cefr": "A1",
    "title": {
     "en": "Likes and dislikes",
-    "vi": "Thích và không thích"
+    "vi": "Thích và không thích",
+    "es": "Gustos"
    },
    "words": [
     {
@@ -2657,6 +2921,7 @@
      "rank": 45,
      "en": "to find something pleasing; to prefer something",
      "vi": "thích",
+     "es": "gustar",
      "example": "I like green tea."
     },
     {
@@ -2667,6 +2932,7 @@
      "rank": 76,
      "en": "to desire or wish for something; hope for a thing",
      "vi": "muốn",
+     "es": "querer",
      "example": "I want a new phone."
     },
     {
@@ -2677,6 +2943,7 @@
      "rank": 90,
      "en": "to be unable to manage without something; require",
      "vi": "cần",
+     "es": "necesitar",
      "example": "We need more chairs."
     },
     {
@@ -2687,6 +2954,7 @@
      "rank": 949,
      "en": "to like something better than something else",
      "vi": "thích hơn",
+     "es": "preferir",
      "example": "I prefer tea to coffee."
     },
     {
@@ -2697,6 +2965,7 @@
      "rank": 1000,
      "en": "most liked; best loved",
      "vi": "yêu thích",
+     "es": "favorito",
      "example": "Blue is my favorite color."
     },
     {
@@ -2707,6 +2976,7 @@
      "rank": 790,
      "en": "liked or enjoyed by many people",
      "vi": "phổ biến",
+     "es": "popular",
      "example": "This café is popular with students."
     },
     {
@@ -2717,6 +2987,7 @@
      "rank": 142,
      "en": "the feeling of wanting to know more about something",
      "vi": "sự quan tâm",
+     "es": "interés",
      "example": "I have an interest in art."
     },
     {
@@ -2727,6 +2998,7 @@
      "rank": 762,
      "en": "motion picture; film",
      "vi": "bộ phim",
+     "es": "película",
      "example": "Let's watch a movie tonight."
     },
     {
@@ -2737,6 +3009,7 @@
      "rank": 966,
      "en": "images, thoughts, and feelings that are experienced during sleep",
      "vi": "giấc mơ",
+     "es": "sueño",
      "example": "My dream is to visit Japan."
     },
     {
@@ -2747,6 +3020,7 @@
      "rank": 1017,
      "en": "widely known; recognized by many people",
      "vi": "nổi tiếng",
+     "es": "famoso",
      "example": "He is a famous singer."
     },
     {
@@ -2757,6 +3031,7 @@
      "rank": 792,
      "en": "having very attractive or appealing physical qualities",
      "vi": "đẹp",
+     "es": "bonito, hermoso",
      "example": "Ha Long Bay is beautiful."
     },
     {
@@ -2767,6 +3042,7 @@
      "rank": 1076,
      "en": "producing feelings of enjoyment or delight",
      "vi": "tuyệt vời",
+     "es": "maravilloso",
      "example": "We had a wonderful day."
     },
     {
@@ -2777,6 +3053,7 @@
      "rank": 1111,
      "en": "so good it/they cannot be improved",
      "vi": "hoàn hảo",
+     "es": "perfecto",
      "example": "The weather is perfect for a picnic."
     },
     {
@@ -2787,6 +3064,7 @@
      "rank": 1163,
      "en": "extremely good",
      "vi": "xuất sắc",
+     "es": "excelente",
      "example": "Your English is excellent."
     },
     {
@@ -2797,6 +3075,7 @@
      "rank": 124,
      "en": "very good; fantastic; wonderful",
      "vi": "tuyệt vời",
+     "es": "genial",
      "example": "That's a great idea."
     },
     {
@@ -2807,6 +3086,7 @@
      "rank": 56,
      "en": "excellent; high quality",
      "vi": "tốt",
+     "es": "bueno",
      "example": "This is a good book."
     },
     {
@@ -2817,6 +3097,7 @@
      "rank": 268,
      "en": "not good; wrong",
      "vi": "tệ",
+     "es": "malo",
      "example": "The film was bad."
     },
     {
@@ -2827,6 +3108,7 @@
      "rank": 597,
      "en": "good, acceptable or satisfactory",
      "vi": "ổn, tốt",
+     "es": "bien; bueno",
      "example": "I'm fine, thanks."
     },
     {
@@ -2837,6 +3119,7 @@
      "rank": 925,
      "en": "yes; alright",
      "vi": "ổn, được",
+     "es": "bien, vale",
      "example": "Is it okay if I sit here?"
     },
     {
@@ -2847,6 +3130,7 @@
      "rank": 341,
      "en": "to be unhappy about something",
      "vi": "phiền, bận tâm",
+     "es": "importar",
      "example": "Do you mind if I open the window?"
     },
     {
@@ -2857,6 +3141,7 @@
      "rank": 573,
      "en": "to use your ears to hear and understand things",
      "vi": "lắng nghe",
+     "es": "escuchar",
      "example": "I listen to the radio in the car."
     },
     {
@@ -2867,6 +3152,7 @@
      "rank": 326,
      "en": "to look at carefully to work out what is happening",
      "vi": "xem",
+     "es": "mirar, ver",
      "example": "We watch football on TV."
     },
     {
@@ -2877,6 +3163,7 @@
      "rank": 207,
      "en": "to look at and comprehend the meaning some writing",
      "vi": "đọc",
+     "es": "leer",
      "example": "She reads before bed."
     },
     {
@@ -2887,6 +3174,7 @@
      "rank": 646,
      "en": "a creative skill using the imagination (e.g., painting)",
      "vi": "nghệ thuật",
+     "es": "arte",
      "example": "She studies art at college."
     },
     {
@@ -2897,6 +3185,7 @@
      "rank": 1182,
      "en": "a picture made with a camera that shows how things look in real life",
      "vi": "bức ảnh",
+     "es": "fotografía",
      "example": "This photograph is from 1990."
     }
    ]
@@ -2906,7 +3195,8 @@
    "cefr": "A1",
    "title": {
     "en": "Directions and transport",
-    "vi": "Chỉ đường và phương tiện"
+    "vi": "Chỉ đường và phương tiện",
+    "es": "Direcciones y transporte"
    },
    "words": [
     {
@@ -2917,6 +3207,7 @@
      "rank": 80,
      "en": "how something is done",
      "vi": "cách, con đường",
+     "es": "camino",
      "example": "Is this the way to the station?"
     },
     {
@@ -2927,6 +3218,7 @@
      "rank": 194,
      "en": "to change the direction of something (e.g., a car)",
      "vi": "quay, rẽ",
+     "es": "girar",
      "example": "Turn left at the bank."
     },
     {
@@ -2937,6 +3229,7 @@
      "rank": 92,
      "en": "on side where the hand that most people write with",
      "vi": "bên phải",
+     "es": "derecho; correcto",
      "example": "The hotel is on the right."
     },
     {
@@ -2947,6 +3240,7 @@
      "rank": 1072,
      "en": "in a straight line; directly",
      "vi": "thẳng",
+     "es": "recto",
      "example": "Go straight for 200 metres."
     },
     {
@@ -2957,6 +3251,7 @@
      "rank": 975,
      "en": "to go from one side of something to the other",
      "vi": "băng qua",
+     "es": "cruzar",
      "example": "Cross the road at the lights."
     },
     {
@@ -2967,6 +3262,7 @@
      "rank": 347,
      "en": "to finish moving or to come to an end",
      "vi": "dừng lại",
+     "es": "parar",
      "example": "The bus stops here."
     },
     {
@@ -2977,6 +3273,7 @@
      "rank": 339,
      "en": "to move with your legs at a slowish pace",
      "vi": "đi bộ",
+     "es": "caminar",
      "example": "I walk to school."
     },
     {
@@ -2987,6 +3284,7 @@
      "rank": 503,
      "en": "to go to a place that is far away",
      "vi": "đi du lịch",
+     "es": "viajar",
      "example": "We travel by train."
     },
     {
@@ -2997,6 +3295,7 @@
      "rank": 588,
      "en": "to reach the place you are travelling to",
      "vi": "đến nơi",
+     "es": "llegar",
      "example": "The plane arrives at nine."
     },
     {
@@ -3007,6 +3306,7 @@
      "rank": 1148,
      "en": "car that transports people for money",
      "vi": "taxi",
+     "es": "taxi",
      "example": "Let's take a taxi."
     },
     {
@@ -3017,6 +3317,7 @@
      "rank": 1093,
      "en": "large boat",
      "vi": "con tàu",
+     "es": "barco",
      "example": "The ship leaves at noon."
     },
     {
@@ -3027,6 +3328,7 @@
      "rank": 825,
      "en": "journey or visit to a place",
      "vi": "chuyến đi",
+     "es": "viaje",
      "example": "Our trip to Hue was great."
     },
     {
@@ -3037,6 +3339,7 @@
      "rank": 952,
      "en": "describes the way you are going (e.g., north)",
      "vi": "hướng",
+     "es": "dirección",
      "example": "Which direction is the beach?"
     },
     {
@@ -3047,6 +3350,7 @@
      "rank": 245,
      "en": "a long distance away",
      "vi": "xa",
+     "es": "lejos",
      "example": "Is the airport far from here?"
     },
     {
@@ -3057,6 +3361,7 @@
      "rank": 1145,
      "en": "amount of space between two places or things",
      "vi": "khoảng cách",
+     "es": "distancia",
      "example": "The distance is about five kilometres."
     },
     {
@@ -3067,6 +3372,7 @@
      "rank": 777,
      "en": "unit of distance; 1.6 kilometers",
      "vi": "dặm",
+     "es": "milla",
      "example": "The farm is two miles away."
     },
     {
@@ -3077,6 +3383,7 @@
      "rank": 974,
      "en": "in or toward the front",
      "vi": "phía trước",
+     "es": "adelante",
      "example": "The station is just ahead."
     },
     {
@@ -3087,6 +3394,7 @@
      "rank": 108,
      "en": "from one end or side of something to the other end or side",
      "vi": "xuyên qua",
+     "es": "a través de",
      "example": "The train goes through a tunnel."
     },
     {
@@ -3097,6 +3405,7 @@
      "rank": 406,
      "en": "facing or moving in the direction of something",
      "vi": "về phía",
+     "es": "hacia",
      "example": "Walk toward the bridge."
     },
     {
@@ -3107,6 +3416,7 @@
      "rank": 73,
      "en": "going inside something",
      "vi": "vào trong",
+     "es": "en, dentro de",
      "example": "Get into the car."
     },
     {
@@ -3117,6 +3427,7 @@
      "rank": 55,
      "en": "away from the inside or center",
      "vi": "ra ngoài",
+     "es": "fuera",
      "example": "Let's go out tonight."
     },
     {
@@ -3127,6 +3438,7 @@
      "rank": 52,
      "en": "move higher; raise",
      "vi": "lên, lên trên",
+     "es": "arriba",
      "example": "Go up the stairs."
     },
     {
@@ -3137,6 +3449,7 @@
      "rank": 109,
      "en": "going from a higher position to a lower position",
      "vi": "xuống, xuống dưới",
+     "es": "abajo",
      "example": "Sit down, please."
     },
     {
@@ -3147,6 +3460,7 @@
      "rank": 1159,
      "en": "direction that is the opposite of north",
      "vi": "phía nam",
+     "es": "sur",
      "example": "Can Tho is in the south of Vietnam."
     },
     {
@@ -3157,6 +3471,7 @@
      "rank": 558,
      "en": "exact street location of a place",
      "vi": "địa chỉ",
+     "es": "dirección",
      "example": "What is your address?"
     },
     {
@@ -3167,6 +3482,7 @@
      "rank": 852,
      "en": "something on which a person can sit",
      "vi": "chỗ ngồi",
+     "es": "asiento",
      "example": "Is this seat free?"
     }
    ]
@@ -3176,7 +3492,8 @@
    "cefr": "A1",
    "title": {
     "en": "Last weekend",
-    "vi": "Cuối tuần trước"
+    "vi": "Cuối tuần trước",
+    "es": "El fin de semana pasado"
    },
    "words": [
     {
@@ -3187,6 +3504,7 @@
      "rank": 333,
      "en": "to go to a place for a time, usually for a reason",
      "vi": "thăm",
+     "es": "visitar",
      "example": "We visited our grandparents."
     },
     {
@@ -3197,6 +3515,7 @@
      "rank": 345,
      "en": "to spend time visiting a place or someone's home",
      "vi": "ở lại",
+     "es": "quedarse",
      "example": "We stayed at home on Sunday."
     },
     {
@@ -3207,6 +3526,7 @@
      "rank": 258,
      "en": "to use money to pay for something",
      "vi": "tiêu, dành",
+     "es": "pasar (tiempo); gastar",
      "example": "I spent the weekend with my family."
     },
     {
@@ -3217,6 +3537,7 @@
      "rank": 299,
      "en": "social event often with food, drinks, and dancing",
      "vi": "bữa tiệc",
+     "es": "fiesta",
      "example": "There was a party at Minh's house."
     },
     {
@@ -3227,6 +3548,7 @@
      "rank": 175,
      "en": "one more time, once more",
      "vi": "lại, lần nữa",
+     "es": "otra vez",
      "example": "Let's meet again next week."
     },
     {
@@ -3237,6 +3559,7 @@
      "rank": 302,
      "en": "having happened or been done before this time",
      "vi": "đã rồi",
+     "es": "ya",
      "example": "I have already eaten."
     },
     {
@@ -3247,6 +3570,7 @@
      "rank": 317,
      "en": "at any time",
      "vi": "từng, bao giờ",
+     "es": "alguna vez",
      "example": "Have you ever been to Sa Pa?"
     },
     {
@@ -3257,6 +3581,7 @@
      "rank": 330,
      "en": "the time that existed before now (e.g., long ago)",
      "vi": "quá khứ",
+     "es": "pasado",
      "example": "Don't think about the past."
     },
     {
@@ -3267,6 +3592,7 @@
      "rank": 638,
      "en": "just a while ago; not long ago",
      "vi": "gần đây",
+     "es": "recientemente",
      "example": "I recently started a new job."
     },
     {
@@ -3277,6 +3603,7 @@
      "rank": 499,
      "en": "after a long time or some difficulty",
      "vi": "cuối cùng",
+     "es": "por fin",
      "example": "We finally found the hotel."
     },
     {
@@ -3287,6 +3614,7 @@
      "rank": 997,
      "en": "in an unexpected or very quick manner",
      "vi": "đột nhiên",
+     "es": "de repente",
      "example": "Suddenly it started to rain."
     },
     {
@@ -3297,6 +3625,7 @@
      "rank": 236,
      "en": "to take place or occur",
      "vi": "xảy ra",
+     "es": "pasar, ocurrir",
      "example": "What happened yesterday?"
     },
     {
@@ -3307,6 +3636,7 @@
      "rank": 305,
      "en": "to be unable to find something you once had",
      "vi": "thua, mất",
+     "es": "perder",
      "example": "I lost my wallet on the bus."
     },
     {
@@ -3317,6 +3647,7 @@
      "rank": 81,
      "en": "to discover something by looking for it",
      "vi": "tìm thấy",
+     "es": "encontrar",
      "example": "Did you find your keys?"
     },
     {
@@ -3327,6 +3658,7 @@
      "rank": 651,
      "en": "to not remember something",
      "vi": "quên",
+     "es": "olvidar",
      "example": "I forgot my umbrella."
     },
     {
@@ -3337,6 +3669,7 @@
      "rank": 351,
      "en": "to bring a previous image or idea to your mind",
      "vi": "nhớ",
+     "es": "recordar",
      "example": "Do you remember her name?"
     },
     {
@@ -3347,6 +3680,7 @@
      "rank": 103,
      "en": "to say or communicate information to someone",
      "vi": "kể, bảo",
+     "es": "contar, decir",
      "example": "Tell me about your trip."
     },
     {
@@ -3357,6 +3691,7 @@
      "rank": 306,
      "en": "an account or description of how something happened",
      "vi": "câu chuyện",
+     "es": "historia",
      "example": "He told us a funny story."
     },
     {
@@ -3367,6 +3702,7 @@
      "rank": 634,
      "en": "something you did not expect; the feeling it gives you",
      "vi": "sự ngạc nhiên",
+     "es": "sorpresa",
      "example": "The party was a big surprise."
     },
     {
@@ -3377,6 +3713,7 @@
      "rank": 620,
      "en": "to make a happy sound when something is funny",
      "vi": "cười lớn",
+     "es": "reírse",
      "example": "We laughed all evening."
     },
     {
@@ -3387,6 +3724,7 @@
      "rank": 990,
      "en": "to show happiness by pulling up the corners of your mouth",
      "vi": "mỉm cười",
+     "es": "sonreír",
      "example": "The baby smiled at me."
     },
     {
@@ -3397,6 +3735,7 @@
      "rank": 1089,
      "en": "a journey to visit several places for pleasure",
      "vi": "chuyến tham quan",
+     "es": "visita, recorrido",
      "example": "We took a tour of the old town."
     },
     {
@@ -3407,6 +3746,7 @@
      "rank": 1165,
      "en": "to stay in a tent for a short time",
      "vi": "cắm trại",
+     "es": "acampar",
      "example": "We camped near the lake."
     },
     {
@@ -3417,6 +3757,7 @@
      "rank": 442,
      "en": "something that happens",
      "vi": "sự kiện",
+     "es": "evento",
      "example": "The event was in the town hall."
     },
     {
@@ -3427,6 +3768,7 @@
      "rank": 546,
      "en": "information about recent events",
      "vi": "tin tức",
+     "es": "noticias",
      "example": "Did you hear the news about Lan?"
     }
    ]
@@ -3436,7 +3778,8 @@
    "cefr": "A2",
    "title": {
     "en": "Travel and holidays",
-    "vi": "Du lịch và kỳ nghỉ"
+    "vi": "Du lịch và kỳ nghỉ",
+    "es": "Viajes y vacaciones"
    },
    "words": [
     {
@@ -3447,6 +3790,7 @@
      "rank": 156,
      "en": "all the humans, events, activities on the earth",
      "vi": "thế giới",
+     "es": "mundo",
      "example": "I want to travel around the world."
     },
     {
@@ -3457,6 +3801,7 @@
      "rank": 633,
      "en": "being of a different place or country",
      "vi": "nước ngoài",
+     "es": "extranjero",
      "example": "She speaks two foreign languages."
     },
     {
@@ -3467,6 +3812,7 @@
      "rank": 662,
      "en": "done or relating to several countries, not just your own",
      "vi": "quốc tế",
+     "es": "internacional",
      "example": "This is an international airport."
     },
     {
@@ -3477,6 +3823,7 @@
      "rank": 293,
      "en": "what you can see from a place; an opinion",
      "vi": "quang cảnh, quan điểm",
+     "es": "vista",
      "example": "The view from the hotel is amazing."
     },
     {
@@ -3487,6 +3834,7 @@
      "rank": 337,
      "en": "to come back to a place again",
      "vi": "trở lại",
+     "es": "volver",
      "example": "We return home on Friday."
     },
     {
@@ -3497,6 +3845,7 @@
      "rank": 380,
      "en": "to come to or arrive at a goal or destination",
      "vi": "đạt tới, với tới",
+     "es": "llegar a",
      "example": "We reached the top at noon."
     },
     {
@@ -3507,6 +3856,7 @@
      "rank": 196,
      "en": "to take or go with someone to a place",
      "vi": "mang đến",
+     "es": "traer",
      "example": "Bring a jacket. It's cold at night."
     },
     {
@@ -3517,6 +3867,7 @@
      "rank": 446,
      "en": "to hold something and move it to another place",
      "vi": "mang, vác",
+     "es": "llevar",
      "example": "I can carry your bag."
     },
     {
@@ -3527,6 +3878,7 @@
      "rank": 1146,
      "en": "a person who shows visitors a place",
      "vi": "hướng dẫn viên",
+     "es": "guía",
      "example": "Our guide spoke good English."
     },
     {
@@ -3537,6 +3889,7 @@
      "rank": 568,
      "en": "beliefs and customs of a particular group",
      "vi": "văn hóa",
+     "es": "cultura",
      "example": "I love learning about other cultures."
     },
     {
@@ -3547,6 +3900,7 @@
      "rank": 993,
      "en": "following ideas or ways of doing things that have existed for a long time",
      "vi": "truyền thống",
+     "es": "tradicional",
      "example": "We tried some traditional food."
     },
     {
@@ -3557,6 +3911,7 @@
      "rank": 808,
      "en": "of the present time; up to date; contemporary",
      "vi": "hiện đại",
+     "es": "moderno",
      "example": "The airport is very modern."
     },
     {
@@ -3567,6 +3922,7 @@
      "rank": 704,
      "en": "picture, sculpture, or painting of something",
      "vi": "hình ảnh",
+     "es": "imagen",
      "example": "The image on the screen is too small."
     },
     {
@@ -3577,6 +3933,7 @@
      "rank": 1023,
      "en": "part of an act in a play",
      "vi": "cảnh",
+     "es": "escena; paisaje",
      "example": "The mountain scene was beautiful."
     },
     {
@@ -3587,6 +3944,7 @@
      "rank": 677,
      "en": "part of a country, of the world, area, etc.",
      "vi": "vùng",
+     "es": "región",
      "example": "This region is famous for coffee."
     },
     {
@@ -3597,6 +3955,7 @@
      "rank": 586,
      "en": "solid surface of the earth that we stand on",
      "vi": "mặt đất",
+     "es": "suelo",
      "example": "The ground was wet after the rain."
     },
     {
@@ -3607,6 +3966,7 @@
      "rank": 965,
      "en": "big stone; hard, solid substance forming mountains",
      "vi": "đá",
+     "es": "roca",
      "example": "We sat on a big rock."
     },
     {
@@ -3617,6 +3977,7 @@
      "rank": 1158,
      "en": "a line of raised water moving across the sea",
      "vi": "sóng",
+     "es": "ola",
      "example": "The waves are high today."
     },
     {
@@ -3627,6 +3988,7 @@
      "rank": 497,
      "en": "the earth; the ground",
      "vi": "đất",
+     "es": "tierra",
      "example": "The plane will land in ten minutes."
     },
     {
@@ -3637,6 +3999,7 @@
      "rank": 1121,
      "en": "separated by an amount of time or space",
      "vi": "cách nhau",
+     "es": "separado",
      "example": "The two villages are 5 km apart."
     },
     {
@@ -3647,6 +4010,7 @@
      "rank": 826,
      "en": "on or to the farther side; in addition to",
      "vi": "vượt quá",
+     "es": "más allá de",
      "example": "There is a lake beyond the hills."
     },
     {
@@ -3657,6 +4021,7 @@
      "rank": 897,
      "en": "over or across an entire thing or place, or in every part of something",
      "vi": "khắp, suốt",
+     "es": "por todo",
      "example": "It rained throughout our trip."
     },
     {
@@ -3667,6 +4032,7 @@
      "rank": 579,
      "en": "more formal term for on",
      "vi": "trên, lên (trang trọng)",
+     "es": "sobre, al",
      "example": "Upon arrival, call the hotel."
     },
     {
@@ -3677,6 +4043,7 @@
      "rank": 1164,
      "en": "boundary of a surface",
      "vi": "mép, cạnh",
+     "es": "borde",
      "example": "Our hotel is at the edge of the forest."
     },
     {
@@ -3687,6 +4054,7 @@
      "rank": 552,
      "en": "empty area with nothing in it",
      "vi": "không gian",
+     "es": "espacio",
      "example": "Is there space in the car for one more bag?"
     }
    ]
@@ -3696,7 +4064,8 @@
    "cefr": "A2",
    "title": {
     "en": "Shopping and money",
-    "vi": "Mua sắm và tiền bạc"
+    "vi": "Mua sắm và tiền bạc",
+    "es": "Compras y dinero"
    },
    "words": [
     {
@@ -3707,6 +4076,7 @@
      "rank": 201,
      "en": "coins or notes we use to pay for things",
      "vi": "tiền",
+     "es": "dinero",
      "example": "I don't have much money with me."
     },
     {
@@ -3717,6 +4087,7 @@
      "rank": 242,
      "en": "to get something by paying money for it",
      "vi": "mua",
+     "es": "comprar",
      "example": "I bought a new bag yesterday."
     },
     {
@@ -3727,6 +4098,7 @@
      "rank": 418,
      "en": "to exchange something for money",
      "vi": "bán",
+     "es": "vender",
      "example": "They sell fruit at the market."
     },
     {
@@ -3737,6 +4109,7 @@
      "rank": 252,
      "en": "to have a price",
      "vi": "có giá, tốn",
+     "es": "costar",
      "example": "How much does this shirt cost?"
     },
     {
@@ -3747,6 +4120,7 @@
      "rank": 566,
      "en": "to keep money for later",
      "vi": "tiết kiệm",
+     "es": "ahorrar",
      "example": "I save some money every month."
     },
     {
@@ -3757,6 +4131,7 @@
      "rank": 487,
      "en": "someone who buys goods or services from a business",
      "vi": "khách hàng",
+     "es": "cliente",
      "example": "The shop has many customers on Saturday."
     },
     {
@@ -3767,6 +4142,7 @@
      "rank": 398,
      "en": "giving something for money; the amount sold",
      "vi": "việc bán",
+     "es": "venta; rebajas",
      "example": "These shoes are on sale."
     },
     {
@@ -3777,6 +4153,7 @@
      "rank": 304,
      "en": "item that can be bought",
      "vi": "sản phẩm",
+     "es": "producto",
      "example": "This product is made in Vietnam."
     },
     {
@@ -3787,6 +4164,7 @@
      "rank": 1339,
      "en": "physical money (not credit card or digital)",
      "vi": "tiền mặt",
+     "es": "dinero en efectivo",
      "example": "Do you want to pay in cash or by card?"
     },
     {
@@ -3797,6 +4175,7 @@
      "rank": 1015,
      "en": "to give things of similar value to each other",
      "vi": "trao đổi",
+     "es": "cambiar",
      "example": "Can I exchange this for a smaller size?"
     },
     {
@@ -3807,6 +4186,7 @@
      "rank": 705,
      "en": "how big or small a thing is",
      "vi": "kích thước",
+     "es": "talla, tamaño",
      "example": "Do you have this in a bigger size?"
     },
     {
@@ -3817,6 +4197,7 @@
      "rank": 749,
      "en": "100th of the basic unit of money (e.g., there are 100 of these in a dollar)",
      "vi": "xu",
+     "es": "céntimo",
      "example": "It costs ninety-nine cents."
     },
     {
@@ -3827,6 +4208,7 @@
      "rank": 971,
      "en": "a basic unit of money equal to 100 cent",
      "vi": "đô la",
+     "es": "dólar",
      "example": "The book costs ten dollars."
     },
     {
@@ -3837,6 +4219,7 @@
      "rank": 984,
      "en": "the money used in the United Kingdom",
      "vi": "bảng Anh",
+     "es": "libra",
      "example": "The ticket was five pounds."
     },
     {
@@ -3847,6 +4230,7 @@
      "rank": 944,
      "en": "system to buy something and pay for it later",
      "vi": "tín dụng",
+     "es": "crédito",
      "example": "Can I pay by credit card?"
     },
     {
@@ -3857,6 +4241,7 @@
      "rank": 1012,
      "en": "having a lot of money, possessions, or resources",
      "vi": "giàu",
+     "es": "rico",
      "example": "He became rich after selling his company."
     },
     {
@@ -3867,6 +4252,7 @@
      "rank": 618,
      "en": "without money; not rich",
      "vi": "nghèo",
+     "es": "pobre",
      "example": "Many poor families live in this area."
     },
     {
@@ -3877,6 +4263,7 @@
      "rank": 816,
      "en": "having a particular value",
      "vi": "đáng giá",
+     "es": "que vale",
      "example": "This old watch is worth a lot."
     },
     {
@@ -3887,6 +4274,7 @@
      "rank": 569,
      "en": "whole number or amount of something",
      "vi": "tổng số",
+     "es": "total",
      "example": "The total is 250,000 dong."
     },
     {
@@ -3897,6 +4285,7 @@
      "rank": 1022,
      "en": "to add things together to find the total number",
      "vi": "đếm",
+     "es": "contar",
      "example": "Count your change before you leave."
     },
     {
@@ -3907,6 +4296,7 @@
      "rank": 237,
      "en": "something that you offer to someone",
      "vi": "lời đề nghị",
+     "es": "oferta",
      "example": "There is a special offer on coffee today."
     },
     {
@@ -3917,6 +4307,7 @@
      "rank": 1064,
      "en": "to take something to a person or place",
      "vi": "giao hàng",
+     "es": "entregar",
      "example": "They deliver the pizza in 30 minutes."
     },
     {
@@ -3927,6 +4318,7 @@
      "rank": 565,
      "en": "decision between two or more possibilities",
      "vi": "sự lựa chọn",
+     "es": "elección, opción",
      "example": "The shop has a good choice of shoes."
     },
     {
@@ -3937,6 +4329,7 @@
      "rank": 747,
      "en": "distinct, individual thing, often part of a group",
      "vi": "món đồ",
+     "es": "artículo",
      "example": "You can return any item within a week."
     },
     {
@@ -3947,6 +4340,7 @@
      "rank": 978,
      "en": "how heavy something is",
      "vi": "cân nặng",
+     "es": "peso",
      "example": "The weight of the bag is two kilos."
     },
     {
@@ -3957,6 +4351,7 @@
      "rank": 1092,
      "en": "two of the same thing (e.g., socks)",
      "vi": "đôi",
+     "es": "par",
      "example": "I need a new pair of shoes."
     }
    ]
@@ -3966,7 +4361,8 @@
    "cefr": "A2",
    "title": {
     "en": "Feelings and reasons",
-    "vi": "Cảm xúc và lý do"
+    "vi": "Cảm xúc và lý do",
+    "es": "Sentimientos y razones"
    },
    "words": [
     {
@@ -3977,6 +4373,7 @@
      "rank": 117,
      "en": "to be aware of or experience an emotion or sensation",
      "vi": "cảm thấy",
+     "es": "sentirse",
      "example": "I feel tired today."
     },
     {
@@ -3987,6 +4384,7 @@
      "rank": 62,
      "en": "for a reason",
      "vi": "bởi vì",
+     "es": "porque",
      "example": "I stayed home because I was ill."
     },
     {
@@ -3997,6 +4395,7 @@
      "rank": 32,
      "en": "for that reason",
      "vi": "vì vậy",
+     "es": "así que",
      "example": "It was late, so we took a taxi."
     },
     {
@@ -4007,6 +4406,7 @@
      "rank": 25,
      "en": "used before you say something different, opposite",
      "vi": "nhưng",
+     "es": "pero",
      "example": "The hotel was small but clean."
     },
     {
@@ -4017,6 +4417,7 @@
      "rank": 256,
      "en": "explanation for why something occurred or was done",
      "vi": "lý do",
+     "es": "razón",
      "example": "What is the reason for the delay?"
     },
     {
@@ -4027,6 +4428,7 @@
      "rank": 765,
      "en": "what you say to admit you were wrong",
      "vi": "xin lỗi",
+     "es": "arrepentido; lo siento",
      "example": "I'm sorry I'm late."
     },
     {
@@ -4037,6 +4439,7 @@
      "rank": 653,
      "en": "to feel concerned or troubled about something",
      "vi": "lo lắng",
+     "es": "preocuparse",
      "example": "Don't worry about the test."
     },
     {
@@ -4047,6 +4450,7 @@
      "rank": 793,
      "en": "unpleasant feelings caused by being aware of danger",
      "vi": "nỗi sợ",
+     "es": "miedo",
      "example": "She has a fear of dogs."
     },
     {
@@ -4057,6 +4461,7 @@
      "rank": 832,
      "en": "state of difficulty or stress",
      "vi": "rắc rối",
+     "es": "problema, apuro",
      "example": "He is in trouble at work."
     },
     {
@@ -4067,6 +4472,7 @@
      "rank": 1142,
      "en": "to make someone feel happy, interested, or eager",
      "vi": "làm phấn khích",
+     "es": "emocionar",
      "example": "The news excited the children."
     },
     {
@@ -4077,6 +4483,7 @@
      "rank": 645,
      "en": "to feel sad because someone is not with you",
      "vi": "nhớ (ai, cái gì)",
+     "es": "echar de menos; perder",
      "example": "I miss my family."
     },
     {
@@ -4087,6 +4494,7 @@
      "rank": 250,
      "en": "to want something to happen",
      "vi": "hy vọng",
+     "es": "esperar",
      "example": "I hope you feel better soon."
     },
     {
@@ -4097,6 +4505,7 @@
      "rank": 524,
      "en": "to want something to happen or to become true",
      "vi": "ước",
+     "es": "desear",
      "example": "I wish you a happy birthday."
     },
     {
@@ -4107,6 +4516,7 @@
      "rank": 313,
      "en": "to look after someone or something",
      "vi": "chăm sóc, quan tâm",
+     "es": "importar",
      "example": "I really care about my friends."
     },
     {
@@ -4117,6 +4527,7 @@
      "rank": 622,
      "en": "part of the body that pumps blood",
      "vi": "trái tim",
+     "es": "corazón",
      "example": "She has a kind heart."
     },
     {
@@ -4127,6 +4538,7 @@
      "rank": 1094,
      "en": "way you act, think, and feel about something",
      "vi": "thái độ",
+     "es": "actitud",
      "example": "He has a positive attitude."
     },
     {
@@ -4137,6 +4549,7 @@
      "rank": 859,
      "en": "hopeful and confident; thinking about what is good",
      "vi": "tích cực",
+     "es": "positivo",
      "example": "Try to stay positive."
     },
     {
@@ -4147,6 +4560,7 @@
      "rank": 1086,
      "en": "being harmful, unwanted, or unhelpful",
      "vi": "tiêu cực",
+     "es": "negativo",
      "example": "Don't be so negative."
     },
     {
@@ -4157,6 +4571,7 @@
      "rank": 796,
      "en": "bad or dangerous; needing careful thought",
      "vi": "nghiêm trọng",
+     "es": "serio",
      "example": "This is a serious problem."
     },
     {
@@ -4167,6 +4582,7 @@
      "rank": 719,
      "en": "without anyone or anything else",
      "vi": "một mình",
+     "es": "solo",
      "example": "I don't like being alone."
     },
     {
@@ -4177,6 +4593,7 @@
      "rank": 1044,
      "en": "worry and tension caused by problems or too much work",
      "vi": "sự căng thẳng",
+     "es": "estrés",
      "example": "Exams cause a lot of stress."
     },
     {
@@ -4187,6 +4604,7 @@
      "rank": 1154,
      "en": "to make someone pleased by giving them what they want",
      "vi": "làm hài lòng",
+     "es": "satisfacer",
      "example": "The answer didn't satisfy him."
     },
     {
@@ -4197,6 +4615,7 @@
      "rank": 1075,
      "en": "to be confident that someone is honest and reliable",
      "vi": "tin tưởng",
+     "es": "confiar en",
      "example": "I trust my best friend."
     },
     {
@@ -4207,6 +4626,7 @@
      "rank": 818,
      "en": "to state or show what you think or how you feel",
      "vi": "bày tỏ",
+     "es": "expresar",
      "example": "It is hard to express my feelings in English."
     },
     {
@@ -4217,6 +4637,7 @@
      "rank": 1150,
      "en": "strong feeling of hurt or discomfort",
      "vi": "cơn đau",
+     "es": "dolor",
      "example": "I have a pain in my back."
     }
    ]
@@ -4226,7 +4647,8 @@
    "cefr": "A2",
    "title": {
     "en": "Plans and the future",
-    "vi": "Kế hoạch và tương lai"
+    "vi": "Kế hoạch và tương lai",
+    "es": "Planes y futuro"
    },
    "words": [
     {
@@ -4237,6 +4659,7 @@
      "rank": 232,
      "en": "an idea about how to do something in the future",
      "vi": "kế hoạch",
+     "es": "plan",
      "example": "What are your plans for the summer?"
     },
     {
@@ -4247,6 +4670,7 @@
      "rank": 370,
      "en": "time that is to come after the present",
      "vi": "tương lai",
+     "es": "futuro",
      "example": "I want to be a doctor in the future."
     },
     {
@@ -4257,6 +4681,7 @@
      "rank": 359,
      "en": "to make a choice about something or choose after thinking",
      "vi": "quyết định",
+     "es": "decidir",
      "example": "We decided to stay one more night."
     },
     {
@@ -4267,6 +4692,7 @@
      "rank": 449,
      "en": "a choice you make about something after thinking about it",
      "vi": "quyết định",
+     "es": "decisión",
      "example": "It was a difficult decision."
     },
     {
@@ -4277,6 +4703,7 @@
      "rank": 447,
      "en": "to select; decide between several possibilities",
      "vi": "chọn",
+     "es": "elegir",
      "example": "Choose one of these three colors."
     },
     {
@@ -4287,6 +4714,7 @@
      "rank": 1114,
      "en": "to plan or want to do something",
      "vi": "dự định",
+     "es": "tener la intención de",
      "example": "I intend to study abroad."
     },
     {
@@ -4297,6 +4725,7 @@
      "rank": 794,
      "en": "something you hope to achieve",
      "vi": "mục đích, mục tiêu",
+     "es": "objetivo",
      "example": "Our aim is to finish by Friday."
     },
     {
@@ -4307,6 +4736,7 @@
      "rank": 856,
      "en": "something you try to do or achieve; an aim",
      "vi": "mục tiêu",
+     "es": "meta",
      "example": "My goal is to pass the exam."
     },
     {
@@ -4317,6 +4747,7 @@
      "rank": 604,
      "en": "to make something ready for use",
      "vi": "chuẩn bị",
+     "es": "preparar",
      "example": "I am preparing for my interview."
     },
     {
@@ -4327,6 +4758,7 @@
      "rank": 328,
      "en": "likely to happen or be true",
      "vi": "có lẽ, chắc là",
+     "es": "probablemente",
      "example": "It will probably rain tomorrow."
     },
     {
@@ -4337,6 +4769,7 @@
      "rank": 464,
      "en": "possibly but not certainly; perhaps",
      "vi": "có lẽ",
+     "es": "quizás",
      "example": "Maybe we can go to the beach."
     },
     {
@@ -4347,6 +4780,7 @@
      "rank": 413,
      "en": "possibly, but not certainly; maybe",
      "vi": "có lẽ",
+     "es": "quizá",
      "example": "Perhaps she is busy."
     },
     {
@@ -4357,6 +4791,7 @@
      "rank": 535,
      "en": "referring to the chance that something will actually happen",
      "vi": "có khả năng",
+     "es": "probable",
      "example": "It is likely to be sunny."
     },
     {
@@ -4367,6 +4802,7 @@
      "rank": 279,
      "en": "having no doubts about something",
      "vi": "chắc chắn",
+     "es": "seguro",
      "example": "Are you sure about the time?"
     },
     {
@@ -4377,6 +4813,7 @@
      "rank": 536,
      "en": "definitely true or is sure to happen",
      "vi": "chắc chắn",
+     "es": "sin duda",
      "example": "I will certainly come to your party."
     },
     {
@@ -4387,6 +4824,7 @@
      "rank": 829,
      "en": "to say you will certainly do something",
      "vi": "hứa",
+     "es": "prometer",
      "example": "I promise to call you tonight."
     },
     {
@@ -4397,6 +4835,7 @@
      "rank": 1028,
      "en": "to ask someone to go somewhere or do something",
      "vi": "mời",
+     "es": "invitar",
      "example": "They invited us to their wedding."
     },
     {
@@ -4407,6 +4846,7 @@
      "rank": 820,
      "en": "to be present at an event",
      "vi": "tham dự",
+     "es": "asistir a",
      "example": "Many people attended the meeting."
     },
     {
@@ -4417,6 +4857,7 @@
      "rank": 314,
      "en": "to believe something is probably going to happen",
      "vi": "mong đợi",
+     "es": "esperar",
      "example": "We expect the guests at seven."
     },
     {
@@ -4427,6 +4868,7 @@
      "rank": 1140,
      "en": "finally",
      "vi": "cuối cùng thì",
+     "es": "finalmente, al final",
      "example": "We eventually found a good flat."
     },
     {
@@ -4437,6 +4879,7 @@
      "rank": 560,
      "en": "possibility that something will happen",
      "vi": "cơ hội",
+     "es": "oportunidad",
      "example": "This is a good chance to practise English."
     },
     {
@@ -4447,6 +4890,7 @@
      "rank": 520,
      "en": "time/situation when a thing might be done; chance",
      "vi": "cơ hội",
+     "es": "oportunidad",
      "example": "The job is a great opportunity."
     },
     {
@@ -4457,6 +4901,7 @@
      "rank": 860,
      "en": "possibility out of several that can be chosen; choice",
      "vi": "lựa chọn",
+     "es": "opción",
      "example": "We have two options for dinner."
     },
     {
@@ -4467,6 +4912,7 @@
      "rank": 774,
      "en": "prepared to do something",
      "vi": "sẵn sàng",
+     "es": "listo",
      "example": "Are you ready to go?"
     },
     {
@@ -4477,6 +4923,7 @@
      "rank": 403,
      "en": "to spend time until an expected thing happens",
      "vi": "chờ đợi",
+     "es": "esperar",
      "example": "Wait for me at the station."
     }
    ]
@@ -4486,7 +4933,8 @@
    "cefr": "A2",
    "title": {
     "en": "Comparing places and things",
-    "vi": "So sánh nơi chốn và đồ vật"
+    "vi": "So sánh nơi chốn và đồ vật",
+    "es": "Comparar lugares y cosas"
    },
    "words": [
     {
@@ -4497,6 +4945,7 @@
      "rank": 184,
      "en": "large",
      "vi": "to, lớn",
+     "es": "grande",
      "example": "Their house is very big."
     },
     {
@@ -4507,6 +4956,7 @@
      "rank": 186,
      "en": "little in size; not big",
      "vi": "nhỏ",
+     "es": "pequeño",
      "example": "It is a small village."
     },
     {
@@ -4517,6 +4967,7 @@
      "rank": 210,
      "en": "big; of great size; broad, tall, wide, long, or fat",
      "vi": "lớn, rộng",
+     "es": "grande",
      "example": "We need a large table."
     },
     {
@@ -4527,6 +4978,7 @@
      "rank": 862,
      "en": "very very large",
      "vi": "khổng lồ",
+     "es": "enorme",
      "example": "The new airport is huge."
     },
     {
@@ -4537,6 +4989,7 @@
      "rank": 115,
      "en": "large distance from one end to the other",
      "vi": "dài, lâu",
+     "es": "largo",
      "example": "The river is very long."
     },
     {
@@ -4547,6 +5000,7 @@
      "rank": 419,
      "en": "small distance from one end to the other",
      "vi": "ngắn",
+     "es": "corto; bajo",
      "example": "The meeting was short."
     },
     {
@@ -4557,6 +5011,7 @@
      "rank": 148,
      "en": "rising upward a great distance",
      "vi": "cao",
+     "es": "alto",
      "example": "The mountain is very high."
     },
     {
@@ -4567,6 +5022,7 @@
      "rank": 283,
      "en": "not high; being near the ground, or bottom",
      "vi": "thấp",
+     "es": "bajo",
      "example": "The price is low today."
     },
     {
@@ -4577,6 +5033,7 @@
      "rank": 631,
      "en": "moving or able to move quickly",
      "vi": "nhanh",
+     "es": "rápido",
      "example": "The train is faster than the bus."
     },
     {
@@ -4587,6 +5044,7 @@
      "rank": 1118,
      "en": "moving or happening without speed; not fast",
      "vi": "chậm",
+     "es": "lento",
      "example": "The internet is slow here."
     },
     {
@@ -4597,6 +5055,7 @@
      "rank": 1195,
      "en": "using very little time; moving far in little time",
      "vi": "nhanh",
+     "es": "rápido",
      "example": "Can I ask a quick question?"
     },
     {
@@ -4607,6 +5066,7 @@
      "rank": 1052,
      "en": "having a lot of weight",
      "vi": "nặng",
+     "es": "pesado",
      "example": "This box is too heavy for me."
     },
     {
@@ -4617,6 +5077,7 @@
      "rank": 840,
      "en": "going far down from the surface",
      "vi": "sâu",
+     "es": "profundo",
      "example": "The lake is very deep."
     },
     {
@@ -4627,6 +5088,7 @@
      "rank": 753,
      "en": "having a great distance from one side to the other",
      "vi": "rộng",
+     "es": "ancho",
      "example": "The road is wide and busy."
     },
     {
@@ -4637,6 +5099,7 @@
      "rank": 1027,
      "en": "being out of danger",
      "vi": "an toàn",
+     "es": "seguro",
      "example": "This area is safe at night."
     },
     {
@@ -4647,6 +5110,7 @@
      "rank": 594,
      "en": "nearly the same",
      "vi": "tương tự",
+     "es": "parecido",
      "example": "My bag is similar to yours."
     },
     {
@@ -4657,6 +5121,7 @@
      "rank": 149,
      "en": "not of the same kind; unlike other things",
      "vi": "khác biệt",
+     "es": "diferente",
      "example": "Our ideas are very different."
     },
     {
@@ -4667,6 +5132,7 @@
      "rank": 122,
      "en": "identical; not different",
      "vi": "giống nhau",
+     "es": "mismo",
      "example": "We are in the same class."
     },
     {
@@ -4677,6 +5143,7 @@
      "rank": 69,
      "en": "used when comparing two things",
      "vi": "hơn (khi so sánh)",
+     "es": "que (comparación)",
      "example": "Hanoi is colder than Saigon in winter."
     },
     {
@@ -4687,6 +5154,7 @@
      "rank": 614,
      "en": "to consider how similar and different things are",
      "vi": "so sánh",
+     "es": "comparar",
      "example": "Compare the prices before you buy."
     },
     {
@@ -4697,6 +5165,7 @@
      "rank": 88,
      "en": "used to make the superlative of long adjectives",
      "vi": "nhất",
+     "es": "más",
      "example": "This is the most beautiful beach in the area."
     },
     {
@@ -4707,6 +5176,7 @@
      "rank": 253,
      "en": "to a smaller degree",
      "vi": "ít hơn",
+     "es": "menos",
      "example": "This phone is less expensive."
     },
     {
@@ -4717,6 +5187,7 @@
      "rank": 637,
      "en": "quite; fairly",
      "vi": "khá",
+     "es": "bastante",
      "example": "The hotel was pretty good."
     },
     {
@@ -4727,6 +5198,7 @@
      "rank": 277,
      "en": "fairly; more than a little but not very",
      "vi": "khá",
+     "es": "bastante",
      "example": "The test was quite easy."
     },
     {
@@ -4737,6 +5209,7 @@
      "rank": 63,
      "en": "much; great in amount",
      "vi": "rất",
+     "es": "muy",
      "example": "It is very hot today."
     },
     {
@@ -4747,6 +5220,7 @@
      "rank": 118,
      "en": "say that something is more than you want",
      "vi": "cũng, quá",
+     "es": "demasiado",
      "example": "This coffee is too sweet."
     }
    ]
@@ -4756,7 +5230,8 @@
    "cefr": "A2",
    "title": {
     "en": "The body and health",
-    "vi": "Cơ thể và sức khỏe"
+    "vi": "Cơ thể và sức khỏe",
+    "es": "El cuerpo y la salud"
    },
    "words": [
     {
@@ -4767,6 +5242,7 @@
      "rank": 401,
      "en": "a person's physical self",
      "vi": "cơ thể",
+     "es": "cuerpo",
      "example": "Exercise is good for your body."
     },
     {
@@ -4777,6 +5253,7 @@
      "rank": 259,
      "en": "top part of your body with eyes and a mouth",
      "vi": "đầu",
+     "es": "cabeza",
      "example": "I have a pain in my head."
     },
     {
@@ -4787,6 +5264,7 @@
      "rank": 391,
      "en": "part of the body that you see with",
      "vi": "mắt",
+     "es": "ojo",
      "example": "She has brown eyes."
     },
     {
@@ -4797,6 +5275,7 @@
      "rank": 198,
      "en": "body part at the end of a person's arm",
      "vi": "bàn tay",
+     "es": "mano",
      "example": "Wash your hands before eating."
     },
     {
@@ -4807,6 +5286,7 @@
      "rank": 621,
      "en": "part of your body from your shoulder to your hand",
      "vi": "cánh tay",
+     "es": "brazo",
      "example": "He broke his arm playing football."
     },
     {
@@ -4817,6 +5297,7 @@
      "rank": 1097,
      "en": "part of the body from the thigh down",
      "vi": "chân",
+     "es": "pierna",
      "example": "My legs are tired after the walk."
     },
     {
@@ -4827,6 +5308,7 @@
      "rank": 576,
      "en": "lowest part of the leg we use to stand on",
      "vi": "bàn chân",
+     "es": "pie",
      "example": "My left foot hurts."
     },
     {
@@ -4837,6 +5319,7 @@
      "rank": 913,
      "en": "long thin strands on your head or body",
      "vi": "tóc",
+     "es": "pelo",
      "example": "She has long black hair."
     },
     {
@@ -4847,6 +5330,7 @@
      "rank": 1018,
      "en": "red liquid in the bodies of people and animals",
      "vi": "máu",
+     "es": "sangre",
      "example": "The nurse took a blood test."
     },
     {
@@ -4857,6 +5341,7 @@
      "rank": 475,
      "en": "being in a good condition; being well",
      "vi": "sức khỏe",
+     "es": "salud",
      "example": "Sleep is important for your health."
     },
     {
@@ -4867,6 +5352,7 @@
      "rank": 589,
      "en": "a person who is getting medical care",
      "vi": "bệnh nhân",
+     "es": "paciente",
      "example": "The patient is waiting for the doctor."
     },
     {
@@ -4877,6 +5363,7 @@
      "rank": 906,
      "en": "illness that affects a person, animal, or plant",
      "vi": "bệnh tật",
+     "es": "enfermedad",
      "example": "The disease spreads quickly."
     },
     {
@@ -4887,6 +5374,7 @@
      "rank": 721,
      "en": "chemical used as a medicine",
      "vi": "thuốc",
+     "es": "medicamento; droga",
      "example": "This drug helps with the pain."
     },
     {
@@ -4897,6 +5385,7 @@
      "rank": 811,
      "en": "medical care for an illness or injury",
      "vi": "sự điều trị",
+     "es": "tratamiento",
      "example": "The treatment takes two weeks."
     },
     {
@@ -4907,6 +5396,7 @@
      "rank": 804,
      "en": "to give medical care to someone who is ill or hurt",
      "vi": "điều trị, chữa",
+     "es": "tratar",
      "example": "Doctors treat many patients every day."
     },
     {
@@ -4917,6 +5407,7 @@
      "rank": 1033,
      "en": "of or relating to physical health or medicine",
      "vi": "thuộc y tế",
+     "es": "médico",
      "example": "She needs medical help."
     },
     {
@@ -4927,6 +5418,7 @@
      "rank": 1120,
      "en": "concerning the body of a person",
      "vi": "thuộc thể chất",
+     "es": "físico",
      "example": "Physical exercise makes you stronger."
     },
     {
@@ -4937,6 +5429,7 @@
      "rank": 917,
      "en": "physical activity; a piece of work to practise something",
      "vi": "bài tập, sự tập luyện",
+     "es": "ejercicio",
      "example": "I do exercise three times a week."
     },
     {
@@ -4947,6 +5440,7 @@
      "rank": 669,
      "en": "a high body temperature",
      "vi": "sốt",
+     "es": "fiebre",
      "example": "My son has a high fever today."
     },
     {
@@ -4957,6 +5451,7 @@
      "rank": 838,
      "en": "to experience pain, illness, or injury",
      "vi": "chịu đựng",
+     "es": "sufrir",
      "example": "He suffers from headaches."
     },
     {
@@ -4967,6 +5462,7 @@
      "rank": 607,
      "en": "sound made when you speak or sing",
      "vi": "giọng nói",
+     "es": "voz",
      "example": "She has a beautiful voice."
     },
     {
@@ -4977,6 +5473,7 @@
      "rank": 947,
      "en": "not alive",
      "vi": "đã chết",
+     "es": "muerto",
      "example": "The plant is dead."
     },
     {
@@ -4987,6 +5484,7 @@
      "rank": 505,
      "en": "when someone dies; the end of life",
      "vi": "cái chết",
+     "es": "muerte",
      "example": "His death was a shock."
     },
     {
@@ -4997,6 +5495,7 @@
      "rank": 454,
      "en": "to stop living",
      "vi": "chết",
+     "es": "morir",
      "example": "My old dog died last year."
     },
     {
@@ -5007,6 +5506,7 @@
      "rank": 533,
      "en": "to end the life of a person or other living thing",
      "vi": "giết",
+     "es": "matar",
      "example": "Smoking can kill you."
     }
    ]
@@ -5016,7 +5516,8 @@
    "cefr": "A2",
    "title": {
     "en": "Phones, messages and technology",
-    "vi": "Điện thoại, tin nhắn và công nghệ"
+    "vi": "Điện thoại, tin nhắn và công nghệ",
+    "es": "Teléfonos, mensajes y tecnología"
    },
    "words": [
     {
@@ -5027,6 +5528,7 @@
      "rank": 105,
      "en": "to phone someone",
      "vi": "gọi",
+     "es": "llamar",
      "example": "Call me when you arrive."
     },
     {
@@ -5037,6 +5539,7 @@
      "rank": 323,
      "en": "to cause mail or package to go to another place",
      "vi": "gửi",
+     "es": "enviar",
      "example": "I sent you a message."
     },
     {
@@ -5047,6 +5550,7 @@
      "rank": 863,
      "en": "piece of information that is told/given to someone",
      "vi": "tin nhắn",
+     "es": "mensaje",
      "example": "Did you get my message?"
     },
     {
@@ -5057,6 +5561,7 @@
      "rank": 1169,
      "en": "a message sent from one computer to another",
      "vi": "thư điện tử",
+     "es": "correo electrónico",
      "example": "I will reply to your email today."
     },
     {
@@ -5067,6 +5572,7 @@
      "rank": 1108,
      "en": "answer someone's question",
      "vi": "trả lời",
+     "es": "responder",
      "example": "Please reply before Friday."
     },
     {
@@ -5077,6 +5583,7 @@
      "rank": 396,
      "en": "to get something that someone has given or sent to you",
      "vi": "nhận",
+     "es": "recibir",
      "example": "I received a letter from my bank."
     },
     {
@@ -5087,6 +5594,7 @@
      "rank": 353,
      "en": "to have or use something together with other people",
      "vi": "chia sẻ",
+     "es": "compartir",
      "example": "Can you share the photo with me?"
     },
     {
@@ -5097,6 +5605,7 @@
      "rank": 600,
      "en": "to get in touch with someone",
      "vi": "liên hệ",
+     "es": "contactar",
      "example": "Contact us if you have a question."
     },
     {
@@ -5107,6 +5616,7 @@
      "rank": 1036,
      "en": "machine used to talk to someone who is far away",
      "vi": "điện thoại bàn",
+     "es": "teléfono",
      "example": "The telephone is ringing."
     },
     {
@@ -5117,6 +5627,7 @@
      "rank": 957,
      "en": "flat surface on a computer, or TV that shows images",
      "vi": "màn hình",
+     "es": "pantalla",
      "example": "My phone screen is broken."
     },
     {
@@ -5127,6 +5638,7 @@
      "rank": 1065,
      "en": "recording capturing action with sound",
      "vi": "video",
+     "es": "vídeo",
      "example": "We watched a funny video."
     },
     {
@@ -5137,6 +5649,7 @@
      "rank": 1045,
      "en": "system for sending and receiving signals through the air",
      "vi": "đài",
+     "es": "radio",
      "example": "I listen to the radio in the morning."
     },
     {
@@ -5147,6 +5660,7 @@
      "rank": 1091,
      "en": "programs that tell a computer what to do",
      "vi": "phần mềm",
+     "es": "software, programa",
      "example": "You need new software for this."
     },
     {
@@ -5157,6 +5671,7 @@
      "rank": 563,
      "en": "use or knowledge of science in industry, engineering, etc.",
      "vi": "công nghệ",
+     "es": "tecnología",
      "example": "Technology changes very fast."
     },
     {
@@ -5167,6 +5682,7 @@
      "rank": 847,
      "en": "system of connections",
      "vi": "mạng lưới",
+     "es": "red",
      "example": "The network is down this morning."
     },
     {
@@ -5177,6 +5693,7 @@
      "rank": 770,
      "en": "a connection between two things or people",
      "vi": "mối liên hệ, đường liên kết",
+     "es": "enlace",
      "example": "Click the link in the email."
     },
     {
@@ -5187,6 +5704,7 @@
      "rank": 652,
      "en": "one side of a sheet of paper",
      "vi": "trang",
+     "es": "página",
      "example": "Open the book at page 20."
     },
     {
@@ -5197,6 +5715,7 @@
      "rank": 835,
      "en": "a set of papers or computer data kept together under one name",
      "vi": "tệp, hồ sơ",
+     "es": "archivo",
      "example": "Save the file before you close it."
     },
     {
@@ -5207,6 +5726,7 @@
      "rank": 889,
      "en": "to carefully look for something",
      "vi": "tìm kiếm",
+     "es": "buscar",
      "example": "Search for the hotel on the map."
     },
     {
@@ -5217,6 +5737,7 @@
      "rank": 1100,
      "en": "to make many copies of a page, magazine, or book",
      "vi": "in",
+     "es": "imprimir",
      "example": "Can you print this page for me?"
     },
     {
@@ -5227,6 +5748,7 @@
      "rank": 1037,
      "en": "a thing made the same as another; one book of many",
      "vi": "bản sao, cuốn (sách)",
+     "es": "copia",
      "example": "Keep a copy of your passport."
     },
     {
@@ -5237,6 +5759,7 @@
      "rank": 928,
      "en": "to send a letter or package using the post office",
      "vi": "gửi (thư), đăng (bài)",
+     "es": "publicar",
      "example": "She posted a photo of her dog."
     },
     {
@@ -5247,6 +5770,7 @@
      "rank": 802,
      "en": "an entrance to a place; a way in",
      "vi": "lối vào, quyền tiếp cận",
+     "es": "acceso",
      "example": "We have internet access in every room."
     },
     {
@@ -5257,6 +5781,7 @@
      "rank": 2664,
      "en": "machine that makes copies of papers and documents",
      "vi": "máy in",
+     "es": "impresora",
      "example": "The printer in our office is not working."
     },
     {
@@ -5267,6 +5792,7 @@
      "rank": 344,
      "en": "to write down or store sounds or pictures to keep",
      "vi": "ghi lại, thu âm",
+     "es": "grabar",
      "example": "I recorded the lesson on my phone."
     },
     {
@@ -5277,6 +5803,7 @@
      "rank": 137,
      "en": "to say things or ideas to someone with words",
      "vi": "nói chuyện",
+     "es": "hablar",
      "example": "We talked for an hour."
     }
    ]
@@ -5286,7 +5813,8 @@
    "cefr": "A2",
    "title": {
     "en": "Work and rules",
-    "vi": "Công việc và quy định"
+    "vi": "Công việc và quy định",
+    "es": "El trabajo y las normas"
    },
    "words": [
     {
@@ -5297,6 +5825,7 @@
      "rank": 107,
      "en": "a business that sells things or provides services",
      "vi": "công ty",
+     "es": "empresa",
      "example": "She works for a big company."
     },
     {
@@ -5307,6 +5836,7 @@
      "rank": 211,
      "en": "the making, buying, or selling goods or services for money",
      "vi": "kinh doanh",
+     "es": "negocio",
      "example": "My uncle has a small business."
     },
     {
@@ -5317,6 +5847,7 @@
      "rank": 1854,
      "en": "a person who manages you, or is in charge of you at work",
      "vi": "sếp",
+     "es": "jefe",
      "example": "My boss gave me a day off."
     },
     {
@@ -5327,6 +5858,7 @@
      "rank": 736,
      "en": "division of a larger part or organization",
      "vi": "phòng ban",
+     "es": "departamento",
      "example": "He works in the sales department."
     },
     {
@@ -5337,6 +5869,7 @@
      "rank": 727,
      "en": "senior person who manages part of an organization",
      "vi": "giám đốc",
+     "es": "director",
      "example": "The director will visit our office."
     },
     {
@@ -5347,6 +5880,7 @@
      "rank": 596,
      "en": "person who is in charge of a group or task",
      "vi": "lãnh đạo",
+     "es": "líder",
      "example": "She is a good team leader."
     },
     {
@@ -5357,6 +5891,7 @@
      "rank": 407,
      "en": "group of people working on a task together",
      "vi": "đội, nhóm",
+     "es": "equipo",
      "example": "Our team works well together."
     },
     {
@@ -5367,6 +5902,7 @@
      "rank": 892,
      "en": "particular occupation in professional life",
      "vi": "sự nghiệp",
+     "es": "carrera profesional",
      "example": "He wants a career in banking."
     },
     {
@@ -5377,6 +5913,7 @@
      "rank": 784,
      "en": "a meeting where someone is asked questions",
      "vi": "cuộc phỏng vấn",
+     "es": "entrevista",
      "example": "I have a job interview on Monday."
     },
     {
@@ -5387,6 +5924,7 @@
      "rank": 926,
      "en": "to get money for work",
      "vi": "kiếm tiền",
+     "es": "ganar (dinero)",
      "example": "She earns a good salary."
     },
     {
@@ -5397,6 +5935,7 @@
      "rank": 854,
      "en": "big or small piece of work someone has to do",
      "vi": "nhiệm vụ",
+     "es": "tarea",
      "example": "My first task is to answer emails."
     },
     {
@@ -5407,6 +5946,7 @@
      "rank": 415,
      "en": "statement that says how things should be",
      "vi": "quy tắc",
+     "es": "norma, regla",
      "example": "The rules are on the wall."
     },
     {
@@ -5417,6 +5957,7 @@
      "rank": 421,
      "en": "system or rules made by the government",
      "vi": "luật",
+     "es": "ley",
      "example": "It is against the law to drive without a licence."
     },
     {
@@ -5427,6 +5968,7 @@
      "rank": 324,
      "en": "to let or permit someone do something",
      "vi": "cho phép",
+     "es": "permitir",
      "example": "You are not allowed to smoke here."
     },
     {
@@ -5437,6 +5979,7 @@
      "rank": 402,
      "en": "to need something, to make it necessary",
      "vi": "yêu cầu",
+     "es": "requerir",
      "example": "The job requires good English."
     },
     {
@@ -5447,6 +5990,7 @@
      "rank": 160,
      "en": "used to say that something is required or necessary",
      "vi": "phải",
+     "es": "deber",
      "example": "You must wear a uniform at work."
     },
     {
@@ -5457,6 +6001,7 @@
      "rank": 89,
      "en": "used to indicate what is proper or reasonable",
      "vi": "nên",
+     "es": "deber (consejo)",
      "example": "You should arrive ten minutes early."
     },
     {
@@ -5467,6 +6012,7 @@
      "rank": 676,
      "en": "needed or required; unavoidable",
      "vi": "cần thiết",
+     "es": "necesario",
      "example": "Is it necessary to book a table?"
     },
     {
@@ -5477,6 +6023,7 @@
      "rank": 1082,
      "en": "having the duty of dealing with something or taking care of someone",
      "vi": "chịu trách nhiệm",
+     "es": "responsable",
      "example": "Who is responsible for this project?"
     },
     {
@@ -5487,6 +6034,7 @@
      "rank": 962,
      "en": "a duty to deal with or take care of something",
      "vi": "trách nhiệm",
+     "es": "responsabilidad",
      "example": "Safety is everyone's responsibility."
     },
     {
@@ -5497,6 +6045,7 @@
      "rank": 936,
      "en": "about a job such as a doctor, lawyer, accountant, etc.",
      "vi": "chuyên nghiệp",
+     "es": "profesional",
      "example": "He gave a very professional answer."
     },
     {
@@ -5507,6 +6056,7 @@
      "rank": 935,
      "en": "to carry out an action well or successfully",
      "vi": "thực hiện, biểu diễn",
+     "es": "realizar; actuar",
      "example": "She performs well under pressure."
     },
     {
@@ -5517,6 +6067,7 @@
      "rank": 625,
      "en": "to be in charge of a business or team; to succeed in doing something difficult",
      "vi": "quản lý",
+     "es": "gestionar, dirigir",
      "example": "She manages a team of ten people."
     },
     {
@@ -5527,6 +6078,7 @@
      "rank": 824,
      "en": "to arrange and plan things (e.g., a party)",
      "vi": "tổ chức",
+     "es": "organizar",
      "example": "Who will organize the meeting?"
     },
     {
@@ -5537,6 +6089,7 @@
      "rank": 882,
      "en": "official (printed) record that gives information",
      "vi": "tài liệu",
+     "es": "documento",
      "example": "Please sign this document."
     },
     {
@@ -5547,6 +6100,7 @@
      "rank": 884,
      "en": "formal request for a job, building permission, etc.",
      "vi": "đơn (xin)",
+     "es": "solicitud",
      "example": "I sent my job application yesterday."
     },
     {
@@ -5557,6 +6111,7 @@
      "rank": 1240,
      "en": "a plan that lists when things will happen",
      "vi": "lịch trình",
+     "es": "horario",
      "example": "Can you send me the meeting schedule?"
     }
    ]
@@ -5566,7 +6121,8 @@
    "cefr": "A2",
    "title": {
     "en": "Problems and advice",
-    "vi": "Vấn đề và lời khuyên"
+    "vi": "Vấn đề và lời khuyên",
+    "es": "Problemas y consejos"
    },
    "words": [
     {
@@ -5577,6 +6133,7 @@
      "rank": 120,
      "en": "something difficult to deal with or causes trouble",
      "vi": "vấn đề",
+     "es": "problema",
      "example": "We have a small problem with the car."
     },
     {
@@ -5587,6 +6144,7 @@
      "rank": 1040,
      "en": "suggestion about what someone should do",
      "vi": "lời khuyên",
+     "es": "consejo",
      "example": "Can you give me some advice?"
     },
     {
@@ -5597,6 +6155,7 @@
      "rank": 329,
      "en": "to mention something that could be done; propose",
      "vi": "gợi ý",
+     "es": "sugerir",
      "example": "I suggest a short walk after lunch."
     },
     {
@@ -5607,6 +6166,7 @@
      "rank": 1007,
      "en": "to say something is good and deserves to be chosen",
      "vi": "giới thiệu, đề xuất",
+     "es": "recomendar",
      "example": "I recommend this restaurant."
     },
     {
@@ -5617,6 +6177,7 @@
      "rank": 133,
      "en": "to act to enable a person to do something; assist",
      "vi": "giúp đỡ",
+     "es": "ayudar",
      "example": "Can you help me with my homework?"
     },
     {
@@ -5627,6 +6188,7 @@
      "rank": 788,
      "en": "something that ends a problem",
      "vi": "giải pháp",
+     "es": "solución",
      "example": "We need a quick solution."
     },
     {
@@ -5637,6 +6199,7 @@
      "rank": 1152,
      "en": "something that is wrong; an error",
      "vi": "lỗi sai",
+     "es": "error",
      "example": "I made a mistake in my email."
     },
     {
@@ -5647,6 +6210,7 @@
      "rank": 973,
      "en": "to make something whole or able to work again",
      "vi": "sửa",
+     "es": "arreglar",
      "example": "Can you fix my bike?"
     },
     {
@@ -5657,6 +6221,7 @@
      "rank": 575,
      "en": "not right, incorrect; not true; bad",
      "vi": "sai",
+     "es": "equivocado, incorrecto",
      "example": "Sorry, I have the wrong number."
     },
     {
@@ -5667,6 +6232,7 @@
      "rank": 1032,
      "en": "true or accurate",
      "vi": "đúng",
+     "es": "correcto",
      "example": "Is this the correct answer?"
     },
     {
@@ -5677,6 +6243,7 @@
      "rank": 580,
      "en": "to confirm the details of something are correct",
      "vi": "kiểm tra",
+     "es": "comprobar",
      "example": "Check your work before you send it."
     },
     {
@@ -5687,6 +6254,7 @@
      "rank": 851,
      "en": "to prevent from happening, or stay away from",
      "vi": "tránh",
+     "es": "evitar",
      "example": "Avoid the main road at rush hour."
     },
     {
@@ -5697,6 +6265,7 @@
      "rank": 1132,
      "en": "to tell someone about possible danger",
      "vi": "cảnh báo",
+     "es": "advertir",
      "example": "I warned him about the dog."
     },
     {
@@ -5707,6 +6276,7 @@
      "rank": 1026,
      "en": "to stop something from happening or existing",
      "vi": "ngăn chặn",
+     "es": "prevenir, impedir",
      "example": "Washing your hands prevents illness."
     },
     {
@@ -5717,6 +6287,7 @@
      "rank": 903,
      "en": "to defend someone or something from harm or danger",
      "vi": "bảo vệ",
+     "es": "proteger",
      "example": "Sunglasses protect your eyes."
     },
     {
@@ -5727,6 +6298,7 @@
      "rank": 508,
      "en": "to make, or become, something better",
      "vi": "cải thiện",
+     "es": "mejorar",
      "example": "I want to improve my English."
     },
     {
@@ -5737,6 +6309,7 @@
      "rank": 125,
      "en": "to make an effort, to attempt to do something",
      "vi": "cố gắng",
+     "es": "intentar",
      "example": "Try to sleep more."
     },
     {
@@ -5747,6 +6320,7 @@
      "rank": 190,
      "en": "having a big effect on (person, the future)",
      "vi": "quan trọng",
+     "es": "importante",
      "example": "It is important to drink water."
     },
     {
@@ -5757,6 +6331,7 @@
      "rank": 918,
      "en": "that can help with a particular task",
      "vi": "hữu ích",
+     "es": "útil",
      "example": "This app is very useful."
     },
     {
@@ -5767,6 +6342,7 @@
      "rank": 1031,
      "en": "working efficiently to produce a desired result",
      "vi": "hiệu quả",
+     "es": "eficaz",
      "example": "This medicine is very effective."
     },
     {
@@ -5777,6 +6353,7 @@
      "rank": 688,
      "en": "not hard to understand or do; not complex",
      "vi": "đơn giản",
+     "es": "sencillo",
      "example": "The answer is simple."
     },
     {
@@ -5787,6 +6364,7 @@
      "rank": 470,
      "en": "hard; not easy; you need to work hard to do it",
      "vi": "khó",
+     "es": "difícil",
      "example": "This question is difficult."
     },
     {
@@ -5797,6 +6375,7 @@
      "rank": 1001,
      "en": "something that is hard to do",
      "vi": "khó khăn",
+     "es": "dificultad",
      "example": "She had difficulty finding a job."
     },
     {
@@ -5807,6 +6386,7 @@
      "rank": 340,
      "en": "to be important",
      "vi": "quan trọng, có ý nghĩa",
+     "es": "importar",
      "example": "It doesn't matter if you are late."
     },
     {
@@ -5817,6 +6397,7 @@
      "rank": 1041,
      "en": "to have the ability to cope with or take responsibility for",
      "vi": "xử lý",
+     "es": "manejar, gestionar",
      "example": "He handles problems calmly."
     }
    ]
@@ -5826,7 +6407,8 @@
    "cefr": "A2",
    "title": {
     "en": "News and the world",
-    "vi": "Tin tức và thế giới"
+    "vi": "Tin tức và thế giới",
+    "es": "Las noticias y el mundo"
    },
    "words": [
     {
@@ -5837,6 +6419,7 @@
      "rank": 166,
      "en": "account of something which gives the necessary facts and information",
      "vi": "báo cáo",
+     "es": "informe; reportaje",
      "example": "Did you read the report on the flood?"
     },
     {
@@ -5847,6 +6430,7 @@
      "rank": 216,
      "en": "group of people and system which rule a nation",
      "vi": "chính phủ",
+     "es": "gobierno",
      "example": "The government built a new bridge."
     },
     {
@@ -5857,6 +6441,7 @@
      "rank": 616,
      "en": "people, often in uniforms, who solve crimes",
      "vi": "cảnh sát",
+     "es": "policía",
      "example": "Call the police!"
     },
     {
@@ -5867,6 +6452,7 @@
      "rank": 1128,
      "en": "act that is against the law; murder, theft, etc.",
      "vi": "tội phạm",
+     "es": "delito",
      "example": "Crime is falling in our city."
     },
     {
@@ -5877,6 +6463,7 @@
      "rank": 757,
      "en": "process of choosing someone by voting",
      "vi": "cuộc bầu cử",
+     "es": "elecciones",
      "example": "The election is next month."
     },
     {
@@ -5887,6 +6474,7 @@
      "rank": 548,
      "en": "to make a choice for or against, as in an election",
      "vi": "bỏ phiếu",
+     "es": "votar",
      "example": "Who did you vote for?"
     },
     {
@@ -5897,6 +6485,7 @@
      "rank": 435,
      "en": "situation where armies fight each other",
      "vi": "chiến tranh",
+     "es": "guerra",
      "example": "The war ended in 1975."
     },
     {
@@ -5907,6 +6496,7 @@
      "rank": 1126,
      "en": "time when there is no war or fighting",
      "vi": "hòa bình",
+     "es": "paz",
      "example": "Everyone wants peace."
     },
     {
@@ -5917,6 +6507,7 @@
      "rank": 767,
      "en": "area or region controlled by a government and army",
      "vi": "quốc gia",
+     "es": "nación",
      "example": "The whole nation watched the final."
     },
     {
@@ -5927,6 +6518,7 @@
      "rank": 537,
      "en": "concerning a nation as a whole",
      "vi": "thuộc quốc gia",
+     "es": "nacional",
      "example": "Today is a national holiday."
     },
     {
@@ -5937,6 +6529,7 @@
      "rank": 562,
      "en": "community of people living together",
      "vi": "xã hội",
+     "es": "sociedad",
      "example": "Technology changes society."
     },
     {
@@ -5947,6 +6540,7 @@
      "rank": 1170,
      "en": "concerning, affecting, or involving the entire world",
      "vi": "toàn cầu",
+     "es": "global",
      "example": "Climate change is a global problem."
     },
     {
@@ -5957,6 +6551,7 @@
      "rank": 541,
      "en": "things done to protect people, buildings, a country, etc., from harm",
      "vi": "an ninh",
+     "es": "seguridad",
      "example": "There is tight security at the airport."
     },
     {
@@ -5967,6 +6562,7 @@
      "rank": 615,
      "en": "a place where a judge decides legal cases",
      "vi": "tòa án",
+     "es": "tribunal",
      "example": "The case went to court."
     },
     {
@@ -5977,6 +6573,7 @@
      "rank": 612,
      "en": "person in charge of a country, company, or organization",
      "vi": "tổng thống, chủ tịch",
+     "es": "presidente",
      "example": "The president gave a speech."
     },
     {
@@ -5987,6 +6584,7 @@
      "rank": 643,
      "en": "of or done by someone in authority; formal",
      "vi": "chính thức",
+     "es": "oficial",
      "example": "English is an official language in Singapore."
     },
     {
@@ -5997,6 +6595,7 @@
      "rank": 674,
      "en": "newspapers, magazines and the people who write for them",
      "vi": "báo chí",
+     "es": "prensa",
      "example": "The press asked many questions."
     },
     {
@@ -6007,6 +6606,7 @@
      "rank": 929,
      "en": "sheets of paper (or online) containing news stories",
      "vi": "báo",
+     "es": "periódico",
      "example": "My father reads the newspaper every morning."
     },
     {
@@ -6017,6 +6617,7 @@
      "rank": 630,
      "en": "piece of writing about a particular subject",
      "vi": "bài báo",
+     "es": "artículo",
      "example": "I read an interesting article about sleep."
     },
     {
@@ -6027,6 +6628,7 @@
      "rank": 1004,
      "en": "to make a public statement about a plan, decision",
      "vi": "thông báo",
+     "es": "anunciar",
      "example": "They announced the winner on TV."
     },
     {
@@ -6037,6 +6639,7 @@
      "rank": 769,
      "en": "act or process of saying something formally",
      "vi": "tuyên bố",
+     "es": "declaración",
      "example": "The company made a short statement."
     },
     {
@@ -6047,6 +6650,7 @@
      "rank": 1107,
      "en": "activities influencing the policies of a government",
      "vi": "chính trị",
+     "es": "política",
      "example": "She is interested in politics."
     },
     {
@@ -6057,6 +6661,7 @@
      "rank": 758,
      "en": "concerning soldiers or the armed forces",
      "vi": "quân sự",
+     "es": "militar",
      "example": "He did military service."
     },
     {
@@ -6067,6 +6672,7 @@
      "rank": 632,
      "en": "a violent act to hurt someone or damage something",
      "vi": "cuộc tấn công",
+     "es": "ataque",
      "example": "The attack happened at night."
     },
     {
@@ -6077,6 +6683,7 @@
      "rank": 595,
      "en": "to try to hurt someone by hitting them; to argue",
      "vi": "đánh nhau",
+     "es": "luchar, pelearse",
      "example": "The two boys were fighting."
     },
     {
@@ -6087,6 +6694,7 @@
      "rank": 1184,
      "en": "a serious disagreement or fight",
      "vi": "xung đột",
+     "es": "conflicto",
      "example": "The conflict lasted for years."
     },
     {
@@ -6097,6 +6705,7 @@
      "rank": 710,
      "en": "number of people who live in a country, area, etc.",
      "vi": "dân số",
+     "es": "población",
      "example": "The population of the city is growing."
     }
    ]
@@ -6106,7 +6715,8 @@
    "cefr": "A2",
    "title": {
     "en": "Stories and accidents",
-    "vi": "Câu chuyện và sự cố"
+    "vi": "Câu chuyện và sự cố",
+    "es": "Historias y accidentes"
    },
    "words": [
     {
@@ -6117,6 +6727,7 @@
      "rank": 155,
      "en": "during the time that; at the same time",
      "vi": "trong khi",
+     "es": "mientras",
      "example": "I was cooking while he was reading."
     },
     {
@@ -6127,6 +6738,7 @@
      "rank": 46,
      "en": "at the time that something happens",
      "vi": "khi",
+     "es": "cuando",
      "example": "It started to rain when we left."
     },
     {
@@ -6137,6 +6749,7 @@
      "rank": 320,
      "en": "to drop down from a higher place to the ground",
      "vi": "ngã, rơi",
+     "es": "caer",
      "example": "She fell off her bike."
     },
     {
@@ -6147,6 +6760,7 @@
      "rank": 368,
      "en": "to separate into pieces by force, or by dropping",
      "vi": "làm vỡ",
+     "es": "romper",
      "example": "I broke a glass this morning."
     },
     {
@@ -6157,6 +6771,7 @@
      "rank": 695,
      "en": "to touch someone or something with force",
      "vi": "đánh, đập trúng",
+     "es": "golpear, chocar",
      "example": "The ball hit the window."
     },
     {
@@ -6167,6 +6782,7 @@
      "rank": 640,
      "en": "to let something fall from your hand",
      "vi": "làm rơi",
+     "es": "dejar caer",
      "example": "Don't drop the plates!"
     },
     {
@@ -6177,6 +6793,7 @@
      "rank": 683,
      "en": "use your hands to stop and hold something flying",
      "vi": "bắt",
+     "es": "coger, atrapar",
      "example": "He caught the ball with one hand."
     },
     {
@@ -6187,6 +6804,7 @@
      "rank": 853,
      "en": "to use your arm to make a thing fly through the air",
      "vi": "ném",
+     "es": "lanzar",
      "example": "Throw the ball to me."
     },
     {
@@ -6197,6 +6815,7 @@
      "rank": 868,
      "en": "to force something away from you",
      "vi": "đẩy",
+     "es": "empujar",
      "example": "Push the door to open it."
     },
     {
@@ -6207,6 +6826,7 @@
      "rank": 799,
      "en": "to hold something and move it toward you",
      "vi": "kéo",
+     "es": "tirar de",
      "example": "Pull the rope hard."
     },
     {
@@ -6217,6 +6837,7 @@
      "rank": 583,
      "en": "to decide on a thing from various choices; select",
      "vi": "nhặt, chọn",
+     "es": "recoger; elegir",
      "example": "Pick up your toys, please."
     },
     {
@@ -6227,6 +6848,7 @@
      "rank": 222,
      "en": "to use hands or arms to carry or keep something",
      "vi": "cầm, giữ",
+     "es": "sostener",
      "example": "Hold my bag for a minute."
     },
     {
@@ -6237,6 +6859,7 @@
      "rank": 214,
      "en": "to make something not closed",
      "vi": "mở",
+     "es": "abrir",
      "example": "She opened the box slowly."
     },
     {
@@ -6247,6 +6870,7 @@
      "rank": 239,
      "en": "to shut something",
      "vi": "đóng",
+     "es": "cerrar",
      "example": "The shop closed early yesterday."
     },
     {
@@ -6257,6 +6881,7 @@
      "rank": 711,
      "en": "to not achieve a goal, or to go wrong",
      "vi": "thất bại",
+     "es": "fallar; suspender",
      "example": "The brakes failed on the hill."
     },
     {
@@ -6267,6 +6892,7 @@
      "rank": 725,
      "en": "achievement of a desired purpose or goal",
      "vi": "sự thành công",
+     "es": "éxito",
      "example": "The concert was a big success."
     },
     {
@@ -6277,6 +6903,7 @@
      "rank": 377,
      "en": "to succeed in a game or contest",
      "vi": "thắng",
+     "es": "ganar",
      "example": "Our team won the match."
     },
     {
@@ -6287,6 +6914,7 @@
      "rank": 1035,
      "en": "to win against another person or team; defeat",
      "vi": "đánh bại",
+     "es": "vencer",
      "example": "We beat them three to one."
     },
     {
@@ -6297,6 +6925,7 @@
      "rank": 732,
      "en": "contest between people, animals, or vehicles, to determine which is the fastest",
      "vi": "cuộc đua",
+     "es": "carrera",
      "example": "He came first in the race."
     },
     {
@@ -6307,6 +6936,7 @@
      "rank": 850,
      "en": "a sports competition between two people or teams",
      "vi": "trận đấu",
+     "es": "partido",
      "example": "The match starts at seven."
     },
     {
@@ -6317,6 +6947,7 @@
      "rank": 776,
      "en": "to hit someone or something hard",
      "vi": "đánh",
+     "es": "golpear",
      "example": "Lightning struck the old tree."
     },
     {
@@ -6327,6 +6958,7 @@
      "rank": 908,
      "en": "physical harm that is done to something",
      "vi": "thiệt hại",
+     "es": "daño",
      "example": "The storm caused a lot of damage."
     },
     {
@@ -6337,6 +6969,7 @@
      "rank": 1187,
      "en": "large group of people together in one place",
      "vi": "đám đông",
+     "es": "multitud",
      "example": "A crowd waited outside the stadium."
     },
     {
@@ -6347,6 +6980,7 @@
      "rank": 693,
      "en": "your personality or nature",
      "vi": "nhân vật, tính cách",
+     "es": "personaje",
      "example": "The main character is a young doctor."
     },
     {
@@ -6357,6 +6991,7 @@
      "rank": 152,
      "en": "a point that marks the limit of something; finish",
      "vi": "phần cuối, sự kết thúc",
+     "es": "final",
      "example": "I didn't like the end of the film."
     }
    ]
@@ -6366,7 +7001,8 @@
    "cefr": "A2",
    "title": {
     "en": "Life experiences",
-    "vi": "Trải nghiệm cuộc sống"
+    "vi": "Trải nghiệm cuộc sống",
+    "es": "Experiencias de la vida"
    },
    "words": [
     {
@@ -6377,6 +7013,7 @@
      "rank": 264,
      "en": "knowledge gained by living life, doing new things",
      "vi": "kinh nghiệm",
+     "es": "experiencia",
      "example": "Travelling is a great experience."
     },
     {
@@ -6387,6 +7024,7 @@
      "rank": 111,
      "en": "all the living things (e.g., animals, plants, humans)",
      "vi": "cuộc sống",
+     "es": "vida",
      "example": "She has had an interesting life."
     },
     {
@@ -6397,6 +7035,7 @@
      "rank": 282,
      "en": "number of years a person has lived (also of things)",
      "vi": "tuổi",
+     "es": "edad",
      "example": "He started work at the age of sixteen."
     },
     {
@@ -6407,6 +7046,7 @@
      "rank": 335,
      "en": "to develop and become bigger or taller over time",
      "vi": "lớn lên",
+     "es": "crecer",
      "example": "I grew up in a small village."
     },
     {
@@ -6417,6 +7057,7 @@
      "rank": 141,
      "en": "to begin to be; grow to be; develop into",
      "vi": "trở thành",
+     "es": "llegar a ser",
      "example": "She became a nurse in 2015."
     },
     {
@@ -6427,6 +7068,7 @@
      "rank": 746,
      "en": "to succeed in doing something good, usually by working hard",
      "vi": "đạt được",
+     "es": "lograr",
      "example": "He achieved his goal of running a marathon."
     },
     {
@@ -6437,6 +7079,7 @@
      "rank": 531,
      "en": "process of giving or receiving teaching",
      "vi": "giáo dục",
+     "es": "educación",
      "example": "Education is free in many countries."
     },
     {
@@ -6447,6 +7090,7 @@
      "rank": 798,
      "en": "the qualification you get after finishing a university course",
      "vi": "bằng cấp",
+     "es": "título universitario",
      "example": "She has a degree in law."
     },
     {
@@ -6457,6 +7101,7 @@
      "rank": 739,
      "en": "school or educational institution for adults",
      "vi": "cao đẳng",
+     "es": "facultad, universidad",
      "example": "My brother is at college."
     },
     {
@@ -6467,6 +7112,7 @@
      "rank": 968,
      "en": "high-level educational institution; college",
      "vi": "đại học",
+     "es": "universidad",
      "example": "I studied at Hue University."
     },
     {
@@ -6477,6 +7123,7 @@
      "rank": 191,
      "en": "from the time in the past that",
      "vi": "từ khi",
+     "es": "desde",
      "example": "I have lived here since 2018."
     },
     {
@@ -6487,6 +7134,7 @@
      "rank": 311,
      "en": "until now; up to the present",
      "vi": "chưa, tuy nhiên",
+     "es": "todavía",
      "example": "I haven't finished my homework yet."
     },
     {
@@ -6497,6 +7145,7 @@
      "rank": 641,
      "en": "happening or beginning not long ago",
      "vi": "gần đây",
+     "es": "reciente",
      "example": "Here is a recent photo of my family."
     },
     {
@@ -6507,6 +7156,7 @@
      "rank": 939,
      "en": "something that has been remembered",
      "vi": "trí nhớ",
+     "es": "recuerdo; memoria",
      "example": "I have happy memories of that summer."
     },
     {
@@ -6517,6 +7167,7 @@
      "rank": 385,
      "en": "study of past event",
      "vi": "lịch sử",
+     "es": "historia",
      "example": "This town has a long history."
     },
     {
@@ -6527,6 +7178,7 @@
      "rank": 998,
      "en": "people born and living at about the same time",
      "vi": "thế hệ",
+     "es": "generación",
      "example": "Three generations live in this house."
     },
     {
@@ -6537,6 +7189,7 @@
      "rank": 924,
      "en": "to think creatively about; form a mental picture of",
      "vi": "tưởng tượng",
+     "es": "imaginar",
      "example": "Imagine life without phones."
     },
     {
@@ -6547,6 +7200,7 @@
      "rank": 554,
      "en": "to become aware of or understand mentally",
      "vi": "nhận ra",
+     "es": "darse cuenta",
      "example": "I didn't realize it was so late."
     },
     {
@@ -6557,6 +7211,7 @@
      "rank": 946,
      "en": "to find something new that was not known before",
      "vi": "khám phá",
+     "es": "descubrir",
      "example": "We discovered a lovely café near the river."
     },
     {
@@ -6567,6 +7222,7 @@
      "rank": 686,
      "en": "an act of trying to do something",
      "vi": "nỗ lực, lần thử",
+     "es": "intento",
      "example": "It was my first attempt at cooking."
     },
     {
@@ -6577,6 +7233,7 @@
      "rank": 582,
      "en": "to say something that you know is not true",
      "vi": "nói dối",
+     "es": "mentir",
      "example": "Never lie to your friends."
     },
     {
@@ -6587,6 +7244,7 @@
      "rank": 665,
      "en": "to think about something and want to know more",
      "vi": "tự hỏi",
+     "es": "preguntarse",
      "example": "I wonder what she is doing now."
     },
     {
@@ -6597,6 +7255,7 @@
      "rank": 1101,
      "en": "the process of getting better",
      "vi": "sự tiến bộ",
+     "es": "progreso",
      "example": "You are making good progress."
     },
     {
@@ -6607,6 +7266,7 @@
      "rank": 585,
      "en": "done by or to a particular person; individual",
      "vi": "cá nhân",
+     "es": "personal",
      "example": "She told us a personal story."
     },
     {
@@ -6617,6 +7277,7 @@
      "rank": 963,
      "en": "existing at the beginning; new and different",
      "vi": "nguyên bản",
+     "es": "original",
      "example": "Her idea was very original."
     }
    ]
@@ -6626,7 +7287,8 @@
    "cefr": "A2",
    "title": {
     "en": "Environment and causes",
-    "vi": "Môi trường và nguyên nhân"
+    "vi": "Môi trường và nguyên nhân",
+    "es": "El medio ambiente y las causas"
    },
    "words": [
     {
@@ -6637,6 +7299,7 @@
      "rank": 2164,
      "en": "dirty or dangerous waste released into an environment",
      "vi": "sự ô nhiễm",
+     "es": "contaminación",
      "example": "Air pollution is a big problem in many cities."
     },
     {
@@ -6647,6 +7310,7 @@
      "rank": 817,
      "en": "not made by humans; without human intervention",
      "vi": "tự nhiên",
+     "es": "natural",
      "example": "This park is a natural home for birds."
     },
     {
@@ -6657,6 +7321,7 @@
      "rank": 898,
      "en": "thick, black liquid in the ground used as fuel",
      "vi": "dầu",
+     "es": "petróleo; aceite",
      "example": "The ship was carrying oil."
     },
     {
@@ -6667,6 +7332,7 @@
      "rank": 1189,
      "en": "elements in our air, like oxygen or nitrogen",
      "vi": "khí ga",
+     "es": "gas",
      "example": "We cook with gas."
     },
     {
@@ -6677,6 +7343,7 @@
      "rank": 34,
      "en": "introducing a condition for something to happen",
      "vi": "nếu",
+     "es": "si",
      "example": "If it rains, we will stay inside."
     },
     {
@@ -6687,6 +7354,7 @@
      "rank": 1005,
      "en": "if not; except if",
      "vi": "trừ khi",
+     "es": "a menos que",
      "example": "We will be late unless we leave now."
     },
     {
@@ -6697,6 +7365,7 @@
      "rank": 319,
      "en": "to make something happen; create effect or result",
      "vi": "gây ra",
+     "es": "causar",
      "example": "Cars cause a lot of pollution."
     },
     {
@@ -6707,6 +7376,7 @@
      "rank": 315,
      "en": "change brought about by a cause; result",
      "vi": "ảnh hưởng",
+     "es": "efecto",
      "example": "Heat has a bad effect on plants."
     },
     {
@@ -6717,6 +7387,7 @@
      "rank": 233,
      "en": "what happens because of something else",
      "vi": "kết quả",
+     "es": "resultado",
      "example": "The result of the test was good."
     },
     {
@@ -6727,6 +7398,7 @@
      "rank": 639,
      "en": "to do something that changes something else",
      "vi": "ảnh hưởng",
+     "es": "afectar",
      "example": "The storm affected many villages."
     },
     {
@@ -6737,6 +7409,7 @@
      "rank": 230,
      "en": "to make or become something larger in size or amount",
      "vi": "tăng",
+     "es": "aumentar",
      "example": "The number of cars increased last year."
     },
     {
@@ -6747,6 +7420,7 @@
      "rank": 584,
      "en": "to make something smaller or use less of it",
      "vi": "giảm",
+     "es": "reducir",
      "example": "We should reduce plastic use."
     },
     {
@@ -6757,6 +7431,7 @@
      "rank": 462,
      "en": "to move from a lower position to a higher one",
      "vi": "tăng lên",
+     "es": "subir",
      "example": "Sea levels are rising."
     },
     {
@@ -6767,6 +7442,7 @@
      "rank": 545,
      "en": "the chance that something bad will happen",
      "vi": "rủi ro, nguy cơ",
+     "es": "riesgo",
      "example": "There is a risk of flooding."
     },
     {
@@ -6777,6 +7453,7 @@
      "rank": 731,
      "en": "to need (someone or something) for support, help, etc.",
      "vi": "phụ thuộc",
+     "es": "depender",
      "example": "It depends on the weather."
     },
     {
@@ -6787,6 +7464,7 @@
      "rank": 445,
      "en": "state of living you are in (e.g., good health)",
      "vi": "điều kiện",
+     "es": "condición; estado",
      "example": "The road is in bad condition."
     },
     {
@@ -6797,6 +7475,7 @@
      "rank": 809,
      "en": "force/weight when pressing against a thing",
      "vi": "áp lực",
+     "es": "presión",
      "example": "Farmers are under pressure to grow more."
     },
     {
@@ -6807,6 +7486,7 @@
      "rank": 766,
      "en": "an activity you wish to try that may be hard to do",
      "vi": "thử thách",
+     "es": "reto, desafío",
      "example": "Clean water is a big challenge."
     },
     {
@@ -6817,6 +7497,7 @@
      "rank": 290,
      "en": "having a chance of happening, or being true",
      "vi": "có thể",
+     "es": "posible",
      "example": "Is it possible to recycle this box?"
     },
     {
@@ -6827,6 +7508,7 @@
      "rank": 951,
      "en": "something with a chance of happening or being true",
      "vi": "khả năng",
+     "es": "posibilidad",
      "example": "There is a possibility of rain."
     },
     {
@@ -6837,6 +7519,7 @@
      "rank": 912,
      "en": "to make someone more determined or confident",
      "vi": "khuyến khích",
+     "es": "animar, fomentar",
      "example": "The city encourages people to cycle."
     },
     {
@@ -6847,6 +7530,7 @@
      "rank": 272,
      "en": "to give assistance or advice to someone",
      "vi": "hỗ trợ",
+     "es": "apoyar",
      "example": "Many people support the new park."
     },
     {
@@ -6857,6 +7541,7 @@
      "rank": 374,
      "en": "to be left behind, to continue to exist",
      "vi": "vẫn còn",
+     "es": "permanecer",
      "example": "Only a few trees remain in the area."
     },
     {
@@ -6867,6 +7552,7 @@
      "rank": 517,
      "en": "high level of worth or excellence",
      "vi": "chất lượng",
+     "es": "calidad",
      "example": "The air quality is poor today."
     },
     {
@@ -6877,6 +7563,7 @@
      "rank": 729,
      "en": "the state of not having enough of something",
      "vi": "sự thiếu hụt",
+     "es": "falta",
      "example": "A lack of rain killed the crops."
     },
     {
@@ -6887,6 +7574,7 @@
      "rank": 907,
      "en": "a state in which things are equal or in the right amounts",
      "vi": "sự cân bằng",
+     "es": "equilibrio",
      "example": "Nature needs balance."
     },
     {
@@ -6897,6 +7585,7 @@
      "rank": 540,
      "en": "open area of land, especially without buildings",
      "vi": "cánh đồng",
+     "es": "campo",
      "example": "Cows are eating grass in the field."
     }
    ]
@@ -6906,7 +7595,8 @@
    "cefr": "A2",
    "title": {
     "en": "Study and tests",
-    "vi": "Học tập và kiểm tra"
+    "vi": "Học tập và kiểm tra",
+    "es": "Estudios y exámenes"
    },
    "words": [
     {
@@ -6917,6 +7607,7 @@
      "rank": 187,
      "en": "to focus on learning something usually at school",
      "vi": "học",
+     "es": "estudiar",
      "example": "I study English every evening."
     },
     {
@@ -6927,6 +7618,7 @@
      "rank": 539,
      "en": "to help someone learn or do something",
      "vi": "dạy",
+     "es": "enseñar",
      "example": "She teaches maths at a high school."
     },
     {
@@ -6937,6 +7629,7 @@
      "rank": 164,
      "en": "a set of lessons about a subject",
      "vi": "khóa học",
+     "es": "curso",
      "example": "I am taking an English course."
     },
     {
@@ -6947,6 +7640,7 @@
      "rank": 362,
      "en": "a group of students who are taught together",
      "vi": "lớp học",
+     "es": "clase",
      "example": "Our class starts at eight."
     },
     {
@@ -6957,6 +7651,7 @@
      "rank": 361,
      "en": "something you study at school",
      "vi": "môn học",
+     "es": "asignatura",
      "example": "My favorite subject is history."
     },
     {
@@ -6967,6 +7662,7 @@
      "rank": 332,
      "en": "examination; questions to measure knowledge",
      "vi": "bài kiểm tra",
+     "es": "prueba, examen",
      "example": "We have a test on Friday."
     },
     {
@@ -6977,6 +7673,7 @@
      "rank": 181,
      "en": "a sentence or word that asks for information",
      "vi": "câu hỏi",
+     "es": "pregunta",
      "example": "Can I ask a question?"
     },
     {
@@ -6987,6 +7684,7 @@
      "rank": 355,
      "en": "solution to a problem or test question",
      "vi": "câu trả lời",
+     "es": "respuesta",
      "example": "Write your answer here."
     },
     {
@@ -6997,6 +7695,7 @@
      "rank": 823,
      "en": "the number of points someone gets in a game or test",
      "vi": "điểm số, tỉ số",
+     "es": "puntuación",
      "example": "Her score was 90 out of 100."
     },
     {
@@ -7007,6 +7706,7 @@
      "rank": 262,
      "en": "a point on a scale of size, amount or ability",
      "vi": "cấp độ",
+     "es": "nivel",
      "example": "What is your English level?"
     },
     {
@@ -7017,6 +7717,7 @@
      "rank": 619,
      "en": "information, understanding, or skill",
      "vi": "kiến thức",
+     "es": "conocimiento",
      "example": "He has a good knowledge of history."
     },
     {
@@ -7027,6 +7728,7 @@
      "rank": 235,
      "en": "something or someone who represents a group",
      "vi": "ví dụ",
+     "es": "ejemplo",
      "example": "Can you give me an example?"
     },
     {
@@ -7037,6 +7739,7 @@
      "rank": 217,
      "en": "unit of language that has a meaning",
      "vi": "từ",
+     "es": "palabra",
      "example": "I learned ten new words today."
     },
     {
@@ -7047,6 +7750,7 @@
      "rank": 1099,
      "en": "set of spoken or written words that make a whole statement",
      "vi": "câu",
+     "es": "oración, frase",
      "example": "Write a sentence with this word."
     },
     {
@@ -7057,6 +7761,7 @@
      "rank": 1048,
      "en": "written part of a book or other work",
      "vi": "văn bản",
+     "es": "texto",
      "example": "Read the text and answer the questions."
     },
     {
@@ -7067,6 +7772,7 @@
      "rank": 384,
      "en": "a short piece of writing to help you remember something",
      "vi": "ghi chú",
+     "es": "nota, apunte",
      "example": "I take notes in class."
     },
     {
@@ -7077,6 +7783,7 @@
      "rank": 121,
      "en": "to make letters and words on paper or a screen",
      "vi": "viết",
+     "es": "escribir",
      "example": "Write your name at the top."
     },
     {
@@ -7087,6 +7794,7 @@
      "rank": 489,
      "en": "to make clear or easy to understand by describing",
      "vi": "giải thích",
+     "es": "explicar",
      "example": "Can you explain this rule again?"
     },
     {
@@ -7097,6 +7805,7 @@
      "rank": 243,
      "en": "to know the meaning of language, what someone says",
      "vi": "hiểu",
+     "es": "entender",
      "example": "I don't understand this word."
     },
     {
@@ -7107,6 +7816,7 @@
      "rank": 41,
      "en": "to have knowledge of things in your mind",
      "vi": "biết",
+     "es": "saber, conocer",
      "example": "Do you know the answer?"
     },
     {
@@ -7117,6 +7827,7 @@
      "rank": 47,
      "en": "to have an idea, opinion, or belief about something",
      "vi": "nghĩ",
+     "es": "pensar, creer",
      "example": "I think the answer is B."
     },
     {
@@ -7127,6 +7838,7 @@
      "rank": 251,
      "en": "belief, thought, suggestion, opinion, or plan",
      "vi": "ý tưởng",
+     "es": "idea",
      "example": "That's a good idea."
     },
     {
@@ -7137,6 +7849,7 @@
      "rank": 581,
      "en": "to finish or reach the end of doing something",
      "vi": "hoàn thành",
+     "es": "completar",
      "example": "Complete the form in pencil."
     },
     {
@@ -7147,6 +7860,7 @@
      "rank": 845,
      "en": "to make something full",
      "vi": "lấp đầy",
+     "es": "rellenar",
      "example": "Fill in the gaps with one word."
     },
     {
@@ -7157,6 +7871,7 @@
      "rank": 416,
      "en": "to travel through or near a place",
      "vi": "vượt qua",
+     "es": "aprobar; pasar",
      "example": "I hope I pass the exam."
     },
     {
@@ -7167,6 +7882,7 @@
      "rank": 982,
      "en": "when you talk with other people; discussion or chat",
      "vi": "cuộc trò chuyện",
+     "es": "conversación",
      "example": "We had a long conversation in English."
     },
     {
@@ -7177,6 +7893,7 @@
      "rank": 779,
      "en": "power, money, knowledge, or skill to do something",
      "vi": "khả năng",
+     "es": "capacidad",
      "example": "She has the ability to learn fast."
     },
     {
@@ -7187,6 +7904,7 @@
      "rank": 477,
      "en": "flat horizontal piece that forms stairs",
      "vi": "bước",
+     "es": "paso",
      "example": "Follow these steps carefully."
     }
    ]
@@ -7196,7 +7914,8 @@
    "cefr": "A2",
    "title": {
     "en": "Business and the office",
-    "vi": "Kinh doanh và văn phòng"
+    "vi": "Kinh doanh và văn phòng",
+    "es": "Los negocios y la oficina"
    },
    "words": [
     {
@@ -7207,6 +7926,7 @@
      "rank": 223,
      "en": "work done for customers, such as in a shop or hotel",
      "vi": "dịch vụ, sự phục vụ",
+     "es": "servicio",
      "example": "The service in this hotel is excellent."
     },
     {
@@ -7217,6 +7937,7 @@
      "rank": 321,
      "en": "an agreement, especially in business",
      "vi": "thỏa thuận",
+     "es": "acuerdo",
      "example": "We made a deal with a new supplier."
     },
     {
@@ -7227,6 +7948,7 @@
      "rank": 785,
      "en": "when you share the same opinion or reach a decision",
      "vi": "thỏa thuận",
+     "es": "acuerdo",
      "example": "The two companies reached an agreement."
     },
     {
@@ -7237,6 +7959,7 @@
      "rank": 905,
      "en": "extra money for achieving/exceeding target",
      "vi": "tiền thưởng",
+     "es": "bonificación",
      "example": "Every worker got a bonus at the end of the year."
     },
     {
@@ -7247,6 +7970,7 @@
      "rank": 1016,
      "en": "amount of money planned to be spent on something",
      "vi": "ngân sách",
+     "es": "presupuesto",
      "example": "We have a small budget for the party."
     },
     {
@@ -7257,6 +7981,7 @@
      "rank": 920,
      "en": "earned money from work, investments, or business",
      "vi": "thu nhập",
+     "es": "ingresos",
      "example": "Her monthly income is good."
     },
     {
@@ -7267,6 +7992,7 @@
      "rank": 787,
      "en": "money taken by a government from its people",
      "vi": "thuế",
+     "es": "impuesto",
      "example": "Everyone has to pay tax."
     },
     {
@@ -7277,6 +8003,7 @@
      "rank": 544,
      "en": "the buying and selling of goods between people or countries",
      "vi": "thương mại",
+     "es": "comercio",
      "example": "Trade between the two countries is growing."
     },
     {
@@ -7287,6 +8014,7 @@
      "rank": 530,
      "en": "factories or businesses that make certain products",
      "vi": "ngành công nghiệp",
+     "es": "industria",
      "example": "Tourism is an important industry here."
     },
     {
@@ -7297,6 +8025,7 @@
      "rank": 699,
      "en": "total of all the goods, services, and wages in an area",
      "vi": "nền kinh tế",
+     "es": "economía",
      "example": "The economy is growing fast."
     },
     {
@@ -7307,6 +8036,7 @@
      "rank": 1839,
      "en": "the time you arranged to meet someone or do something",
      "vi": "cuộc hẹn",
+     "es": "cita",
      "example": "I have an appointment with a client at ten."
     },
     {
@@ -7317,6 +8047,7 @@
      "rank": 692,
      "en": "people who are in control of a business or group",
      "vi": "ban quản lý",
+     "es": "dirección, gestión",
      "example": "The management decided to open a new office."
     },
     {
@@ -7327,6 +8058,7 @@
      "rank": 628,
      "en": "a business or company",
      "vi": "công ty",
+     "es": "empresa, firma",
      "example": "He works for a law firm."
     },
     {
@@ -7337,6 +8069,7 @@
      "rank": 741,
      "en": "surface for posting or showing information",
      "vi": "hội đồng, tấm bảng",
+     "es": "junta; tablero",
      "example": "The board meets every month."
     },
     {
@@ -7347,6 +8080,7 @@
      "rank": 1193,
      "en": "an employee who does general office work for another person in the office",
      "vi": "thư ký",
+     "es": "secretario",
      "example": "The secretary will call you back."
     },
     {
@@ -7357,6 +8091,7 @@
      "rank": 1739,
      "en": "a person who helps another, usually as a job",
      "vi": "trợ lý",
+     "es": "asistente",
      "example": "My assistant will call you tomorrow."
     },
     {
@@ -7367,6 +8102,7 @@
      "rank": 1157,
      "en": "skillful person with special knowledge",
      "vi": "chuyên gia",
+     "es": "experto",
      "example": "She is an expert in marketing."
     },
     {
@@ -7377,6 +8113,7 @@
      "rank": 678,
      "en": "act of growing",
      "vi": "sự tăng trưởng",
+     "es": "crecimiento",
      "example": "The company had strong growth this year."
     },
     {
@@ -7387,6 +8124,7 @@
      "rank": 773,
      "en": "thing making the chance of success higher",
      "vi": "lợi thế",
+     "es": "ventaja",
      "example": "Speaking English is a big advantage."
     },
     {
@@ -7397,6 +8135,7 @@
      "rank": 543,
      "en": "good result or effect, something advantageous",
      "vi": "lợi ích",
+     "es": "beneficio, ventaja",
      "example": "Free lunch is one benefit of the job."
     },
     {
@@ -7407,6 +8146,7 @@
      "rank": 1131,
      "en": "to start selling a new product or start a new activity",
      "vi": "ra mắt, khởi động",
+     "es": "lanzar",
      "example": "They will launch a new phone in May."
     },
     {
@@ -7417,6 +8157,7 @@
      "rank": 1172,
      "en": "to show how good a product is, to make people buy",
      "vi": "quảng cáo",
+     "es": "anunciar",
      "example": "We advertise our products online."
     },
     {
@@ -7427,6 +8168,7 @@
      "rank": 1133,
      "en": "person who uses goods or services; individual buyer",
      "vi": "người tiêu dùng",
+     "es": "consumidor",
      "example": "Consumers want cheaper prices."
     },
     {
@@ -7437,6 +8179,7 @@
      "rank": 605,
      "en": "to talk about something seriously or in great detail",
      "vi": "thảo luận",
+     "es": "discutir, hablar de",
      "example": "Let's discuss this at the meeting."
     },
     {
@@ -7447,6 +8190,7 @@
      "rank": 656,
      "en": "a person's thoughts on a topic",
      "vi": "ý kiến",
+     "es": "opinión",
      "example": "What is your opinion?"
     },
     {
@@ -7457,6 +8201,7 @@
      "rank": 1011,
      "en": "the act of asking politely for something",
      "vi": "lời yêu cầu",
+     "es": "solicitud, petición",
      "example": "We received your request yesterday."
     },
     {
@@ -7467,6 +8212,7 @@
      "rank": 1070,
      "en": "to give information or facts about something",
      "vi": "thông báo",
+     "es": "informar",
      "example": "Please inform us of any changes."
     }
    ]

@@ -2,85 +2,105 @@
  "toeic": {
   "29": {
    "en": "Office and documents",
-   "vi": "Văn phòng và giấy tờ"
+   "vi": "Văn phòng và giấy tờ",
+   "es": "Oficina y documentos"
   },
   "30": {
    "en": "Jobs and roles",
-   "vi": "Nghề nghiệp và vai trò"
+   "vi": "Nghề nghiệp và vai trò",
+   "es": "Puestos y funciones"
   },
   "31": {
    "en": "Hiring and human resources",
-   "vi": "Tuyển dụng và nhân sự"
+   "vi": "Tuyển dụng và nhân sự",
+   "es": "Contratación y recursos humanos"
   },
   "32": {
    "en": "Business and finance",
-   "vi": "Kinh doanh và tài chính"
+   "vi": "Kinh doanh và tài chính",
+   "es": "Negocios y finanzas"
   },
   "33": {
    "en": "Company and management",
-   "vi": "Công ty và quản lý"
+   "vi": "Công ty và quản lý",
+   "es": "Empresa y dirección"
   },
   "34": {
    "en": "Travel and transport",
-   "vi": "Du lịch và đi lại"
+   "vi": "Du lịch và đi lại",
+   "es": "Viajes y transporte"
   },
   "35": {
    "en": "Shopping and customer service",
-   "vi": "Mua sắm và dịch vụ khách hàng"
+   "vi": "Mua sắm và dịch vụ khách hàng",
+   "es": "Compras y atención al cliente"
   },
   "36": {
    "en": "Dining and events",
-   "vi": "Ăn uống và sự kiện"
+   "vi": "Ăn uống và sự kiện",
+   "es": "Restauración y eventos"
   },
   "37": {
    "en": "Communication and media",
-   "vi": "Giao tiếp và truyền thông"
+   "vi": "Giao tiếp và truyền thông",
+   "es": "Comunicación y medios"
   },
   "38": {
    "en": "Facilities, health and leisure",
-   "vi": "Cơ sở vật chất, sức khỏe và giải trí"
+   "vi": "Cơ sở vật chất, sức khỏe và giải trí",
+   "es": "Instalaciones, salud y ocio"
   }
  },
  "ielts": {
   "29": {
    "en": "Education and research",
-   "vi": "Giáo dục và nghiên cứu"
+   "vi": "Giáo dục và nghiên cứu",
+   "es": "Educación e investigación"
   },
   "30": {
    "en": "Environment and nature",
-   "vi": "Môi trường và thiên nhiên"
+   "vi": "Môi trường và thiên nhiên",
+   "es": "Medio ambiente y naturaleza"
   },
   "31": {
    "en": "Technology and science",
-   "vi": "Công nghệ và khoa học"
+   "vi": "Công nghệ và khoa học",
+   "es": "Tecnología y ciencia"
   },
   "32": {
    "en": "Health and the body",
-   "vi": "Sức khỏe và cơ thể"
+   "vi": "Sức khỏe và cơ thể",
+   "es": "Salud y cuerpo"
   },
   "33": {
    "en": "Society and law",
-   "vi": "Xã hội và pháp luật"
+   "vi": "Xã hội và pháp luật",
+   "es": "Sociedad y ley"
   },
   "34": {
    "en": "Work and the economy",
-   "vi": "Công việc và kinh tế"
+   "vi": "Công việc và kinh tế",
+   "es": "Trabajo y economía"
   },
   "35": {
    "en": "Travel, tourism and transport",
-   "vi": "Du lịch và giao thông"
+   "vi": "Du lịch và giao thông",
+   "es": "Viajes, turismo y transporte"
   },
   "36": {
    "en": "Arts, media and culture",
-   "vi": "Nghệ thuật, truyền thông và văn hóa"
+   "vi": "Nghệ thuật, truyền thông và văn hóa",
+   "es": "Arte, medios y cultura"
   },
   "37": {
    "en": "Feelings and personal qualities",
-   "vi": "Cảm xúc và phẩm chất"
+   "vi": "Cảm xúc và phẩm chất",
+   "es": "Sentimientos y cualidades"
   },
   "38": {
    "en": "Academic verbs for arguments",
-   "vi": "Động từ học thuật để lập luận"
+   "vi": "Động từ học thuật để lập luận",
+   "es": "Verbos académicos para argumentar"
   },
   "39": {
    "en": "Research methods and evidence",

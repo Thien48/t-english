@@ -22,9 +22,9 @@ describe("unit word sets", () => {
     for (const unit of sets.units) {
       expect(unit.words.length, `unit ${unit.unit}`).toBeGreaterThanOrEqual(25);
       expect(unit.words.length, `unit ${unit.unit}`).toBeLessThanOrEqual(40);
-      for (const locale of ["en", "vi"] as const) expect(unit.title[locale].trim()).not.toBe("");
+      for (const locale of ["en", "vi", "es"] as const) expect(unit.title[locale]?.trim()).not.toBe("");
       for (const word of unit.words) {
-        for (const field of ["word", "pos", "ipa", "en", "vi", "example"] as const) expect(word[field]?.trim(), `${word.word}.${field}`).toBeTruthy();
+        for (const field of ["word", "pos", "ipa", "en", "vi", "es", "example"] as const) expect(word[field]?.trim(), `${word.word}.${field}`).toBeTruthy();
         // CONTENT-010: units take A1–A2 words; B1 words stay as stretch words, nothing above B1.
         expect(["A1", "A2", "B1"]).toContain(word.level);
         expect(word.example, word.word).toMatch(/^[A-Z].*[.?!]$/);
@@ -70,7 +70,7 @@ describe("unit words page", () => {
     expect(screen.getByText("Định nghĩa tiếng Anh")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Lưu vào sổ từ" }));
     await waitFor(() => expect(screen.getByRole("button", { name: "Đã lưu vào sổ từ" })).toBeDisabled());
-    expect(saveWordNote).toHaveBeenCalledWith(expect.objectContaining({ term: "family", meaningEs: expect.any(String), licenseName: "CC BY-SA 4.0" }));
+    expect(saveWordNote).toHaveBeenCalledWith(expect.objectContaining({ term: "family", meaningEs: "familia", licenseName: "CC BY-SA 4.0" }));
     await user.click(screen.getByRole("button", { name: /^Tiếp/ }));
     expect(screen.getByRole("heading", { level: 2, name: "mother" })).toBeVisible();
     // UI-016: the next card starts on its front.

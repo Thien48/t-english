@@ -12,6 +12,7 @@ export const learningSections = [
   { slug: "songs", labelKey: "learningSongsLabel", descriptionKey: "learningSongsDescription", icon: Music2, available: false },
   { slug: "ipa", labelKey: "learningIpaLabel", descriptionKey: "learningIpaDescription", icon: Radio, available: true },
   { slug: "unit-words", labelKey: "learningUnitWordsLabel", descriptionKey: "learningUnitWordsDescription", icon: WholeWord, available: true },
+  { slug: "ielts-words", labelKey: "learningIeltsWordsLabel", descriptionKey: "learningIeltsWordsDescription", icon: Library, available: true },
   { slug: "vocabulary", labelKey: "learningVocabularyLabel", descriptionKey: "learningVocabularyDescription", icon: Languages, available: true },
   { slug: "word-sets", labelKey: "learningWordSetsLabel", descriptionKey: "learningWordSetsDescription", icon: Layers, available: true },
   { slug: "irregular-verbs", labelKey: "learningIrregularVerbsLabel", descriptionKey: "learningIrregularVerbsDescription", icon: ListTree, available: true },
@@ -41,6 +42,6 @@ const group = (slugs: readonly string[]) => slugs.flatMap(slug => availableSecti
 export const featureGroups = [
   { titleKey: "learningPathGroup", items: group(["course", "toeic-path", "tests"]) },
   { titleKey: "learningSkills", items: group(["grammar", "listening", "reading", "writing", "speaking", "ipa"]) },
-  { titleKey: "learningVocabularyGroup", items: group(["unit-words", "word-sets", "irregular-verbs", "vocabulary"]) },
+  { titleKey: "learningVocabularyGroup", items: group(["unit-words", "ielts-words", "word-sets", "irregular-verbs", "vocabulary"]) },
   { titleKey: "learningTools", items: group(["teleprompter", "japanese-kana", "japanese", "japanese-riki", "japanese-vocabulary", "japanese-grammar", "japanese-practice", "japanese-reading", "japanese-listening", "japanese-translate"]) },
 ] as const;

@@ -1,273 +1,273 @@
 # VOCAB-010 TOEIC track sets (units 29-38), words from the TSL 1.2 data. Format per word:
-# word | part of speech | common collocation | original example sentence
-# Header: ## unit | track | English title | Vietnamese title
+# word | part of speech | Spanish meaning | common collocation | original example sentence
+# Header: ## unit | track | English title | Vietnamese title | Spanish title
 
-## 29 | toeic | Office and documents | Văn phòng và giấy tờ
-memo | noun | send a memo | The manager sent a memo about the new schedule.
-fax | noun | send a fax | Please send the signed form by fax today.
-invoice | noun | pay an invoice | We must pay the invoice within thirty days.
-brochure | noun | design a brochure | The hotel gave us a brochure about local tours.
-enclose | verb | enclose a copy | Please enclose a copy of your passport with the form.
-folder | noun | a file folder | Put the contracts in the blue folder.
-photocopy | verb | photocopy a document | Could you photocopy this report for the meeting?
-calendar | noun | check the calendar | I will check the calendar and call you back.
-cabinet | noun | a filing cabinet | The old files are in the cabinet near the door.
-keyboard | noun | type on a keyboard | The keyboard on my laptop stopped working.
-laptop | noun | a laptop computer | She brought her laptop to the conference.
-cartridge | noun | replace a cartridge | The printer needs a new ink cartridge.
-stationery | noun | office stationery | We order stationery for the whole office each month.
-paperwork | noun | fill out paperwork | There is a lot of paperwork when you open an account.
-signature | noun | sign with a signature | The contract needs your signature on the last page.
-directory | noun | a staff directory | Look up his number in the staff directory.
-booklet | noun | a short booklet | Each guest received a booklet with the program.
-flyer | noun | hand out flyers | They handed out flyers for the opening sale.
-newsletter | noun | a monthly newsletter | The company newsletter comes out on the first Monday.
-certificate | noun | receive a certificate | Every participant will receive a certificate of completion.
-confidential | adjective | strictly confidential | The salary information is strictly confidential.
-urgent | adjective | an urgent request | I have an urgent request from our client.
-download | verb | download a file | You can download the form from our website.
-password | noun | enter a password | Please enter your password to open the account.
-projector | noun | turn on the projector | The projector in the meeting room is not working.
+## 29 | toeic | Office and documents | Văn phòng và giấy tờ | Oficina y documentos
+memo | noun | nota interna | send a memo | The manager sent a memo about the new schedule.
+fax | noun | fax | send a fax | Please send the signed form by fax today.
+invoice | noun | factura | pay an invoice | We must pay the invoice within thirty days.
+brochure | noun | folleto | design a brochure | The hotel gave us a brochure about local tours.
+enclose | verb | adjuntar | enclose a copy | Please enclose a copy of your passport with the form.
+folder | noun | carpeta | a file folder | Put the contracts in the blue folder.
+photocopy | verb | fotocopiar | photocopy a document | Could you photocopy this report for the meeting?
+calendar | noun | calendario, agenda | check the calendar | I will check the calendar and call you back.
+cabinet | noun | archivador, armario | a filing cabinet | The old files are in the cabinet near the door.
+keyboard | noun | teclado | type on a keyboard | The keyboard on my laptop stopped working.
+laptop | noun | portátil | a laptop computer | She brought her laptop to the conference.
+cartridge | noun | cartucho | replace a cartridge | The printer needs a new ink cartridge.
+stationery | noun | papelería | office stationery | We order stationery for the whole office each month.
+paperwork | noun | trámites, papeleo | fill out paperwork | There is a lot of paperwork when you open an account.
+signature | noun | firma | sign with a signature | The contract needs your signature on the last page.
+directory | noun | directorio | a staff directory | Look up his number in the staff directory.
+booklet | noun | folleto, cuadernillo | a short booklet | Each guest received a booklet with the program.
+flyer | noun | volante, hoja publicitaria | hand out flyers | They handed out flyers for the opening sale.
+newsletter | noun | boletín | a monthly newsletter | The company newsletter comes out on the first Monday.
+certificate | noun | certificado | receive a certificate | Every participant will receive a certificate of completion.
+confidential | adjective | confidencial | strictly confidential | The salary information is strictly confidential.
+urgent | adjective | urgente | an urgent request | I have an urgent request from our client.
+download | verb | descargar | download a file | You can download the form from our website.
+password | noun | contraseña | enter a password | Please enter your password to open the account.
+projector | noun | proyector | turn on the projector | The projector in the meeting room is not working.
 
-## 30 | toeic | Jobs and roles | Nghề nghiệp và vai trò
-supervisor | noun | report to a supervisor | You should report the problem to your supervisor.
-accountant | noun | a certified accountant | Our accountant prepares the tax forms every spring.
-clerk | noun | a sales clerk | The clerk at the front desk was very helpful.
-applicant | noun | a job applicant | Each applicant must submit a résumé and two references.
-technician | noun | call a technician | A technician will fix the network this afternoon.
-attendant | noun | a flight attendant | The parking attendant gave me a ticket.
-coworker | noun | a friendly coworker | My coworker helped me finish the report.
-instructor | noun | a driving instructor | The instructor explained the safety rules clearly.
-attendee | noun | conference attendees | All attendees must wear a name badge.
-contractor | noun | hire a contractor | We hired a contractor to repair the roof.
-architect | noun | a landscape architect | The architect showed us the plans for the new library.
-advisor | noun | a financial advisor | I met my advisor to plan my courses.
-trainee | noun | a management trainee | The new trainee starts on Monday.
-trainer | noun | a personal trainer | The trainer will lead the safety workshop.
-intern | noun | a summer intern | Our intern is learning how to use the database.
-mentor | noun | find a mentor | A senior manager became her mentor.
-coordinator | noun | an event coordinator | The coordinator booked the room for Friday.
-recruiter | noun | contact a recruiter | A recruiter called me about a position in sales.
-programmer | noun | a computer programmer | The programmer fixed the error in the software.
-administrator | noun | a system administrator | The administrator can reset your account.
-electrician | noun | call an electrician | We need an electrician to check the wiring.
-receptionist | noun | a hotel receptionist | Please leave your name with the receptionist.
-spokesperson | noun | a company spokesperson | A spokesperson announced the results to the press.
-workforce | noun | a skilled workforce | The company has a workforce of about two hundred.
-vendor | noun | a street vendor | We pay the vendor at the end of each month.
+## 30 | toeic | Jobs and roles | Nghề nghiệp và vai trò | Puestos y funciones
+supervisor | noun | supervisor | report to a supervisor | You should report the problem to your supervisor.
+accountant | noun | contable | a certified accountant | Our accountant prepares the tax forms every spring.
+clerk | noun | empleado, dependiente | a sales clerk | The clerk at the front desk was very helpful.
+applicant | noun | candidato, solicitante | a job applicant | Each applicant must submit a résumé and two references.
+technician | noun | técnico | call a technician | A technician will fix the network this afternoon.
+attendant | noun | encargado, auxiliar | a flight attendant | The parking attendant gave me a ticket.
+coworker | noun | compañero de trabajo | a friendly coworker | My coworker helped me finish the report.
+instructor | noun | instructor | a driving instructor | The instructor explained the safety rules clearly.
+attendee | noun | asistente | conference attendees | All attendees must wear a name badge.
+contractor | noun | contratista | hire a contractor | We hired a contractor to repair the roof.
+architect | noun | arquitecto | a landscape architect | The architect showed us the plans for the new library.
+advisor | noun | asesor | a financial advisor | I met my advisor to plan my courses.
+trainee | noun | aprendiz, persona en prácticas | a management trainee | The new trainee starts on Monday.
+trainer | noun | formador, entrenador | a personal trainer | The trainer will lead the safety workshop.
+intern | noun | becario | a summer intern | Our intern is learning how to use the database.
+mentor | noun | mentor | find a mentor | A senior manager became her mentor.
+coordinator | noun | coordinador | an event coordinator | The coordinator booked the room for Friday.
+recruiter | noun | reclutador | contact a recruiter | A recruiter called me about a position in sales.
+programmer | noun | programador | a computer programmer | The programmer fixed the error in the software.
+administrator | noun | administrador | a system administrator | The administrator can reset your account.
+electrician | noun | electricista | call an electrician | We need an electrician to check the wiring.
+receptionist | noun | recepcionista | a hotel receptionist | Please leave your name with the receptionist.
+spokesperson | noun | portavoz | a company spokesperson | A spokesperson announced the results to the press.
+workforce | noun | plantilla, mano de obra | a skilled workforce | The company has a workforce of about two hundred.
+vendor | noun | proveedor, vendedor | a street vendor | We pay the vendor at the end of each month.
 
-## 31 | toeic | Hiring and human resources | Tuyển dụng và nhân sự
-workshop | noun | attend a workshop | I attended a workshop on time management. | 2
-deadline | noun | meet a deadline | We must meet the deadline for the proposal.
-seminar | noun | hold a seminar | The bank holds a seminar for new investors.
-assignment | noun | complete an assignment | My first assignment is to update the website.
-workplace | noun | a safe workplace | A clean workplace helps people work better.
-eligible | adjective | be eligible for | You are eligible for a bonus after one year.
-submission | noun | the submission deadline | The submission of the forms is due on Friday.
-overtime | noun | work overtime | Staff are paid extra when they work overtime.
-bonus | noun | receive a bonus | Everyone received a bonus at the end of the year.
-authorize | verb | authorize a payment | Only the director can authorize this payment.
-coordinate | verb | coordinate a project | She coordinates the work of three teams.
-relocate | verb | relocate to another city | The company will relocate its office next spring.
-verify | verb | verify your identity | Please verify your address before you pay.
-designate | verb | designate a representative | The manager designated Ms. Lee to lead the project.
-orientation | noun | an orientation session | New employees attend orientation on their first day.
-mandatory | adjective | mandatory training | Safety training is mandatory for all staff.
-resignation | noun | submit a resignation | He submitted his resignation by email.
-terminate | verb | terminate a contract | The firm may terminate the contract with a month's notice.
-enroll | verb | enroll in a course | I plan to enroll in a business course.
-payroll | noun | the payroll department | The payroll department pays staff on the last day of the month.
-comply | verb | comply with the rules | All visitors must comply with the safety rules.
-nominate | verb | nominate a candidate | Her team nominated her for the annual award.
-turnover | noun | staff turnover | High turnover makes training expensive. | 2
-appraisal | noun | a performance appraisal | My appraisal is scheduled for next week.
-vacancy | noun | fill a vacancy | The company is trying to fill the vacancy quickly.
+## 31 | toeic | Hiring and human resources | Tuyển dụng và nhân sự | Contratación y recursos humanos
+workshop | noun | taller | attend a workshop | I attended a workshop on time management. | 2
+deadline | noun | fecha límite | meet a deadline | We must meet the deadline for the proposal.
+seminar | noun | seminario | hold a seminar | The bank holds a seminar for new investors.
+assignment | noun | tarea, encargo | complete an assignment | My first assignment is to update the website.
+workplace | noun | lugar de trabajo | a safe workplace | A clean workplace helps people work better.
+eligible | adjective | con derecho, apto | be eligible for | You are eligible for a bonus after one year.
+submission | noun | envío, presentación | the submission deadline | The submission of the forms is due on Friday.
+overtime | noun | horas extra | work overtime | Staff are paid extra when they work overtime.
+bonus | noun | bonificación | receive a bonus | Everyone received a bonus at the end of the year.
+authorize | verb | autorizar | authorize a payment | Only the director can authorize this payment.
+coordinate | verb | coordinar | coordinate a project | She coordinates the work of three teams.
+relocate | verb | trasladarse | relocate to another city | The company will relocate its office next spring.
+verify | verb | verificar | verify your identity | Please verify your address before you pay.
+designate | verb | designar | designate a representative | The manager designated Ms. Lee to lead the project.
+orientation | noun | sesión de orientación | an orientation session | New employees attend orientation on their first day.
+mandatory | adjective | obligatorio | mandatory training | Safety training is mandatory for all staff.
+resignation | noun | dimisión | submit a resignation | He submitted his resignation by email.
+terminate | verb | rescindir, terminar | terminate a contract | The firm may terminate the contract with a month's notice.
+enroll | verb | inscribirse | enroll in a course | I plan to enroll in a business course.
+payroll | noun | nómina | the payroll department | The payroll department pays staff on the last day of the month.
+comply | verb | cumplir | comply with the rules | All visitors must comply with the safety rules.
+nominate | verb | nominar | nominate a candidate | Her team nominated her for the annual award.
+turnover | noun | rotación de personal | staff turnover | High turnover makes training expensive. | 2
+appraisal | noun | evaluación | a performance appraisal | My appraisal is scheduled for next week.
+vacancy | noun | vacante | fill a vacancy | The company is trying to fill the vacancy quickly.
 
-## 32 | toeic | Business and finance | Kinh doanh và tài chính
-shipment | noun | track a shipment | The shipment will arrive on Wednesday.
-tactic | noun | a sales tactic | A new tactic helped them win more customers.
-warehouse | noun | a storage warehouse | The goods are kept in a warehouse near the port.
-merger | noun | announce a merger | The merger of the two banks was announced yesterday.
-audit | noun | an annual audit | The auditors will begin the audit on Monday.
-transaction | noun | complete a transaction | The transaction was completed in a few seconds.
-annually | adverb | paid annually | The fee is paid annually in January.
-franchise | noun | own a franchise | She owns a coffee franchise downtown.
-profitable | adjective | a profitable business | Their online shop became profitable last year.
-automate | verb | automate a process | They plan to automate the ordering process.
-finalize | verb | finalize a plan | We will finalize the budget next week.
-shortage | noun | a shortage of staff | A shortage of staff slowed down the delivery.
-dividend | noun | pay a dividend | The company will pay a dividend to its shareholders.
-quarterly | adjective | a quarterly report | The quarterly report shows a rise in sales.
-withdrawal | noun | make a withdrawal | You can make a withdrawal at any branch.
-portfolio | noun | an investment portfolio | He keeps a diverse investment portfolio.
-takeover | noun | a hostile takeover | The takeover will create more than one thousand jobs.
-premium | noun | an insurance premium | The insurance premium goes up each year.
-bankrupt | adjective | go bankrupt | The shop went bankrupt after the road closed.
-downturn | noun | an economic downturn | The downturn forced the firm to cut costs.
-excessive | adjective | excessive spending | Excessive spending caused the project to fail.
-utility | noun | utility bills | Utility bills are included in the rent. | 2
-promotional | adjective | a promotional offer | The promotional offer ends on Sunday.
-prospective | adjective | a prospective client | We met a prospective client this morning.
-cumulative | adjective | cumulative sales | Cumulative sales passed one million this month.
+## 32 | toeic | Business and finance | Kinh doanh và tài chính | Negocios y finanzas
+shipment | noun | envío | track a shipment | The shipment will arrive on Wednesday.
+tactic | noun | táctica | a sales tactic | A new tactic helped them win more customers.
+warehouse | noun | almacén | a storage warehouse | The goods are kept in a warehouse near the port.
+merger | noun | fusión | announce a merger | The merger of the two banks was announced yesterday.
+audit | noun | auditoría | an annual audit | The auditors will begin the audit on Monday.
+transaction | noun | transacción | complete a transaction | The transaction was completed in a few seconds.
+annually | adverb | anualmente | paid annually | The fee is paid annually in January.
+franchise | noun | franquicia | own a franchise | She owns a coffee franchise downtown.
+profitable | adjective | rentable | a profitable business | Their online shop became profitable last year.
+automate | verb | automatizar | automate a process | They plan to automate the ordering process.
+finalize | verb | ultimar | finalize a plan | We will finalize the budget next week.
+shortage | noun | escasez | a shortage of staff | A shortage of staff slowed down the delivery.
+dividend | noun | dividendo | pay a dividend | The company will pay a dividend to its shareholders.
+quarterly | adjective | trimestral | a quarterly report | The quarterly report shows a rise in sales.
+withdrawal | noun | retirada de fondos | make a withdrawal | You can make a withdrawal at any branch.
+portfolio | noun | cartera, portafolio | an investment portfolio | He keeps a diverse investment portfolio.
+takeover | noun | adquisición | a hostile takeover | The takeover will create more than one thousand jobs.
+premium | noun | prima | an insurance premium | The insurance premium goes up each year.
+bankrupt | adjective | en quiebra | go bankrupt | The shop went bankrupt after the road closed.
+downturn | noun | descenso, recesión | an economic downturn | The downturn forced the firm to cut costs.
+excessive | adjective | excesivo | excessive spending | Excessive spending caused the project to fail.
+utility | noun | servicio público | utility bills | Utility bills are included in the rent. | 2
+promotional | adjective | promocional | a promotional offer | The promotional offer ends on Sunday.
+prospective | adjective | posible, futuro | a prospective client | We met a prospective client this morning.
+cumulative | adjective | acumulado | cumulative sales | Cumulative sales passed one million this month.
 
-## 33 | toeic | Company and management | Công ty và quản lý
-headquarter | verb | be headquartered in | The firm is headquartered in Singapore.
-recruitment | noun | a recruitment campaign | The recruitment of new staff begins in May.
-advancement | noun | career advancement | The training program offers good chances for advancement.
-attorney | noun | consult an attorney | Our attorney reviewed the contract carefully.
-authorization | noun | written authorization | You need authorization before you buy new equipment.
-certify | verb | certify a copy | A notary will certify the copy of your diploma.
-consent | noun | written consent | We cannot share your data without your consent.
-entrepreneur | noun | a young entrepreneur | The entrepreneur opened her first shop at twenty.
-allocate | verb | allocate funds | The board will allocate funds for the new lab.
-compile | verb | compile a report | She compiled a report from the survey results.
-customize | verb | customize a product | We can customize the design for each client.
-discontinue | verb | discontinue a product | The company will discontinue the older model.
-streamline | verb | streamline a process | The new software streamlines the approval process.
-administer | verb | administer a program | The office administers the scholarship program.
-organizational | adjective | organizational skills | Good organizational skills are important for this job.
-charitable | adjective | a charitable donation | The firm made a charitable donation to the school.
-dispose | verb | dispose of waste | Please dispose of old batteries properly.
-oversee | verb | oversee a project | She oversees all the projects in the region.
-reimbursement | noun | request reimbursement | You can request reimbursement for travel costs.
-collaboration | noun | close collaboration | The report is the result of close collaboration.
-fiscal | adjective | the fiscal year | The fiscal year ends on the thirty-first of March.
-compliance | noun | in compliance with | The plant is in compliance with safety laws.
-subsidize | verb | subsidize a program | The city subsidizes the bus service for students.
-expedite | verb | expedite an order | We can expedite your order for an extra fee.
-consecutive | adjective | three consecutive years | Sales rose for three consecutive years.
+## 33 | toeic | Company and management | Công ty và quản lý | Empresa y dirección
+headquarter | verb | tener la sede | be headquartered in | The firm is headquartered in Singapore.
+recruitment | noun | contratación, selección | a recruitment campaign | The recruitment of new staff begins in May.
+advancement | noun | ascenso | career advancement | The training program offers good chances for advancement.
+attorney | noun | abogado | consult an attorney | Our attorney reviewed the contract carefully.
+authorization | noun | autorización | written authorization | You need authorization before you buy new equipment.
+certify | verb | certificar | certify a copy | A notary will certify the copy of your diploma.
+consent | noun | consentimiento | written consent | We cannot share your data without your consent.
+entrepreneur | noun | emprendedor | a young entrepreneur | The entrepreneur opened her first shop at twenty.
+allocate | verb | asignar | allocate funds | The board will allocate funds for the new lab.
+compile | verb | recopilar | compile a report | She compiled a report from the survey results.
+customize | verb | personalizar | customize a product | We can customize the design for each client.
+discontinue | verb | dejar de producir | discontinue a product | The company will discontinue the older model.
+streamline | verb | agilizar | streamline a process | The new software streamlines the approval process.
+administer | verb | administrar | administer a program | The office administers the scholarship program.
+organizational | adjective | organizativo | organizational skills | Good organizational skills are important for this job.
+charitable | adjective | benéfico | a charitable donation | The firm made a charitable donation to the school.
+dispose | verb | deshacerse | dispose of waste | Please dispose of old batteries properly.
+oversee | verb | supervisar | oversee a project | She oversees all the projects in the region.
+reimbursement | noun | reembolso | request reimbursement | You can request reimbursement for travel costs.
+collaboration | noun | colaboración | close collaboration | The report is the result of close collaboration.
+fiscal | adjective | fiscal | the fiscal year | The fiscal year ends on the thirty-first of March.
+compliance | noun | cumplimiento | in compliance with | The plant is in compliance with safety laws.
+subsidize | verb | subvencionar | subsidize a program | The city subsidizes the bus service for students.
+expedite | verb | agilizar, acelerar | expedite an order | We can expedite your order for an extra fee.
+consecutive | adjective | consecutivo | three consecutive years | Sales rose for three consecutive years.
 
-## 34 | toeic | Travel and transport | Du lịch và đi lại
-reservation | noun | make a reservation | I made a reservation for two at seven o'clock.
-fare | noun | a bus fare | The train fare is higher during the holidays.
-traveler | noun | a frequent traveler | Frequent travelers can join the rewards program.
-luggage | noun | check in luggage | Please keep your luggage with you at all times.
-destination | noun | reach a destination | We reached our destination just before midnight.
-depart | verb | depart on time | The train departs from platform four.
-itinerary | noun | a travel itinerary | The itinerary includes two days in Hanoi.
-baggage | noun | baggage claim | Your baggage will be on belt number three.
-terminal | noun | an airport terminal | The shuttle bus stops outside Terminal Two.
-shuttle | noun | a hotel shuttle | A free shuttle takes guests to the airport.
-accommodate | verb | accommodate guests | The hotel can accommodate two hundred guests.
-commute | verb | commute to work | Many people commute to work by train.
-passport | noun | renew a passport | Your passport must be valid for six months.
-departure | noun | a departure time | The departure time is eight fifteen.
-aisle | noun | an aisle seat | I prefer an aisle seat on long flights.
-cruise | noun | go on a cruise | They went on a cruise around the islands.
-ferry | noun | take a ferry | We took the ferry across the bay.
-cargo | noun | a cargo ship | The cargo was loaded onto the ship at dawn.
-excursion | noun | a day excursion | The hotel organizes a day excursion to the lake.
-airfare | noun | cheap airfare | Airfare is cheaper if you book early.
-tunnel | noun | a railway tunnel | The new tunnel shortens the trip by twenty minutes.
-venue | noun | a conference venue | The venue is five minutes from the station.
-embassy | noun | an embassy official | The embassy can issue a new passport.
-visa | noun | apply for a visa | You must apply for a visa before you travel.
-pedestrian | noun | a pedestrian crossing | Drivers must stop for a pedestrian at the crossing.
+## 34 | toeic | Travel and transport | Du lịch và đi lại | Viajes y transporte
+reservation | noun | reserva | make a reservation | I made a reservation for two at seven o'clock.
+fare | noun | tarifa, billete | a bus fare | The train fare is higher during the holidays.
+traveler | noun | viajero | a frequent traveler | Frequent travelers can join the rewards program.
+luggage | noun | equipaje | check in luggage | Please keep your luggage with you at all times.
+destination | noun | destino | reach a destination | We reached our destination just before midnight.
+depart | verb | salir, partir | depart on time | The train departs from platform four.
+itinerary | noun | itinerario | a travel itinerary | The itinerary includes two days in Hanoi.
+baggage | noun | equipaje | baggage claim | Your baggage will be on belt number three.
+terminal | noun | terminal | an airport terminal | The shuttle bus stops outside Terminal Two.
+shuttle | noun | autobús lanzadera | a hotel shuttle | A free shuttle takes guests to the airport.
+accommodate | verb | alojar, dar cabida | accommodate guests | The hotel can accommodate two hundred guests.
+commute | verb | desplazarse al trabajo | commute to work | Many people commute to work by train.
+passport | noun | pasaporte | renew a passport | Your passport must be valid for six months.
+departure | noun | salida | a departure time | The departure time is eight fifteen.
+aisle | noun | pasillo | an aisle seat | I prefer an aisle seat on long flights.
+cruise | noun | crucero | go on a cruise | They went on a cruise around the islands.
+ferry | noun | ferri, transbordador | take a ferry | We took the ferry across the bay.
+cargo | noun | carga | a cargo ship | The cargo was loaded onto the ship at dawn.
+excursion | noun | excursión | a day excursion | The hotel organizes a day excursion to the lake.
+airfare | noun | precio del billete de avión | cheap airfare | Airfare is cheaper if you book early.
+tunnel | noun | túnel | a railway tunnel | The new tunnel shortens the trip by twenty minutes.
+venue | noun | lugar de celebración | a conference venue | The venue is five minutes from the station.
+embassy | noun | embajada | an embassy official | The embassy can issue a new passport.
+visa | noun | visado | apply for a visa | You must apply for a visa before you travel.
+pedestrian | noun | peatón | a pedestrian crossing | Drivers must stop for a pedestrian at the crossing.
 
-## 35 | toeic | Shopping and customer service | Mua sắm và dịch vụ khách hàng
-refund | noun | get a refund | You can get a full refund within seven days.
-receipt | noun | keep the receipt | Please keep the receipt as proof of purchase.
-rental | noun | a car rental | The car rental office is next to the airport.
-warranty | noun | under warranty | The laptop is still under warranty.
-lease | noun | sign a lease | They signed a two-year lease for the office.
-notify | verb | notify the customer | We will notify you when your order is ready.
-subscription | noun | cancel a subscription | I cancelled my subscription to the magazine.
-convenient | adjective | a convenient location | The store has a convenient location near the station.
-inventory | noun | check the inventory | We check the inventory at the end of every month.
-postpone | verb | postpone a meeting | We had to postpone the meeting until Thursday.
-merchandise | noun | sell merchandise | The shop sells merchandise from famous teams.
-coupon | noun | use a coupon | You can use this coupon on any item.
-appliance | noun | a kitchen appliance | The store sells every kind of kitchen appliance.
-renovation | noun | a renovation project | The renovation of the lobby will take a month.
-expire | verb | expire next month | My membership expires next month.
-donation | noun | make a donation | The store made a donation of clothes.
-inquire | verb | inquire about prices | Please inquire at the front desk about rooms.
-installation | noun | free installation | The price includes free installation.
-bargain | noun | a real bargain | At that price, the jacket is a bargain.
-complimentary | adjective | complimentary breakfast | The hotel offers a complimentary breakfast.
-voucher | noun | a gift voucher | She gave me a gift voucher for the bookshop.
-defective | adjective | a defective product | We replaced the defective product at no cost.
-disposal | noun | waste disposal | The city collects waste for disposal every Tuesday.
-cancellation | noun | a cancellation fee | There is no cancellation fee before Friday.
-apology | noun | offer an apology | The manager offered an apology for the delay.
+## 35 | toeic | Shopping and customer service | Mua sắm và dịch vụ khách hàng | Compras y atención al cliente
+refund | noun | reembolso | get a refund | You can get a full refund within seven days.
+receipt | noun | recibo, ticket | keep the receipt | Please keep the receipt as proof of purchase.
+rental | noun | alquiler | a car rental | The car rental office is next to the airport.
+warranty | noun | garantía | under warranty | The laptop is still under warranty.
+lease | noun | contrato de alquiler | sign a lease | They signed a two-year lease for the office.
+notify | verb | notificar | notify the customer | We will notify you when your order is ready.
+subscription | noun | suscripción | cancel a subscription | I cancelled my subscription to the magazine.
+convenient | adjective | conveniente, cómodo | a convenient location | The store has a convenient location near the station.
+inventory | noun | inventario | check the inventory | We check the inventory at the end of every month.
+postpone | verb | aplazar | postpone a meeting | We had to postpone the meeting until Thursday.
+merchandise | noun | mercancía | sell merchandise | The shop sells merchandise from famous teams.
+coupon | noun | cupón | use a coupon | You can use this coupon on any item.
+appliance | noun | electrodoméstico | a kitchen appliance | The store sells every kind of kitchen appliance.
+renovation | noun | reforma | a renovation project | The renovation of the lobby will take a month.
+expire | verb | caducar | expire next month | My membership expires next month.
+donation | noun | donación | make a donation | The store made a donation of clothes.
+inquire | verb | preguntar, informarse | inquire about prices | Please inquire at the front desk about rooms.
+installation | noun | instalación | free installation | The price includes free installation.
+bargain | noun | ganga | a real bargain | At that price, the jacket is a bargain.
+complimentary | adjective | gratuito | complimentary breakfast | The hotel offers a complimentary breakfast.
+voucher | noun | vale | a gift voucher | She gave me a gift voucher for the bookshop.
+defective | adjective | defectuoso | a defective product | We replaced the defective product at no cost.
+disposal | noun | eliminación | waste disposal | The city collects waste for disposal every Tuesday.
+cancellation | noun | cancelación | a cancellation fee | There is no cancellation fee before Friday.
+apology | noun | disculpa | offer an apology | The manager offered an apology for the delay.
 
-## 36 | toeic | Dining and events | Ăn uống và sự kiện
-cafeteria | noun | the company cafeteria | We usually have lunch in the company cafeteria.
-banquet | noun | a wedding banquet | The banquet starts at seven in the main hall.
-beverage | noun | a hot beverage | Hot and cold beverages are available all day.
-ingredient | noun | a fresh ingredient | The chef uses only fresh ingredients.
-dessert | noun | order a dessert | I would like to order a dessert, please.
-flavor | noun | a rich flavor | The soup has a rich flavor.
-recipe | noun | follow a recipe | I followed the recipe, but the cake was too sweet.
-refreshment | noun | serve refreshments | Refreshments will be served after the talk.
-cater | verb | cater an event | A local firm will cater the party.
-buffet | noun | a breakfast buffet | The hotel serves a breakfast buffet from six to ten.
-vegetarian | adjective | a vegetarian meal | Please tell us if you need a vegetarian meal.
-luncheon | noun | a business luncheon | The business luncheon will be held on the third floor.
-snack | noun | a healthy snack | I eat a healthy snack in the afternoon.
-hungry | adjective | feel hungry | After the long meeting, everyone felt hungry.
-delicious | adjective | a delicious meal | The meal was delicious and not expensive.
-culinary | adjective | culinary skills | The school teaches culinary skills to young people.
-pastry | noun | a fresh pastry | They sell fresh pastry every morning.
-appetizer | noun | order an appetizer | We shared an appetizer before the main course.
-seafood | noun | fresh seafood | The restaurant is famous for its fresh seafood.
-diner | noun | a restaurant diner | Each diner received a small gift. | 2
-tasty | adjective | a tasty dish | The staff cooked a tasty dish for the guests.
-spill | verb | spill a drink | Be careful not to spill the coffee on the report.
-tidy | adjective | keep a place tidy | Please keep the kitchen tidy after lunch.
-bakery | noun | a local bakery | I bought some bread at the bakery on Main Street.
-grill | noun | cook on a grill | They cooked the fish on a grill outside.
+## 36 | toeic | Dining and events | Ăn uống và sự kiện | Restauración y eventos
+cafeteria | noun | cafetería, comedor | the company cafeteria | We usually have lunch in the company cafeteria.
+banquet | noun | banquete | a wedding banquet | The banquet starts at seven in the main hall.
+beverage | noun | bebida | a hot beverage | Hot and cold beverages are available all day.
+ingredient | noun | ingrediente | a fresh ingredient | The chef uses only fresh ingredients.
+dessert | noun | postre | order a dessert | I would like to order a dessert, please.
+flavor | noun | sabor | a rich flavor | The soup has a rich flavor.
+recipe | noun | receta | follow a recipe | I followed the recipe, but the cake was too sweet.
+refreshment | noun | refrigerio | serve refreshments | Refreshments will be served after the talk.
+cater | verb | proveer comida | cater an event | A local firm will cater the party.
+buffet | noun | bufé | a breakfast buffet | The hotel serves a breakfast buffet from six to ten.
+vegetarian | adjective | vegetariano | a vegetarian meal | Please tell us if you need a vegetarian meal.
+luncheon | noun | almuerzo formal | a business luncheon | The business luncheon will be held on the third floor.
+snack | noun | aperitivo, tentempié | a healthy snack | I eat a healthy snack in the afternoon.
+hungry | adjective | hambriento | feel hungry | After the long meeting, everyone felt hungry.
+delicious | adjective | delicioso | a delicious meal | The meal was delicious and not expensive.
+culinary | adjective | culinario | culinary skills | The school teaches culinary skills to young people.
+pastry | noun | bollería, pastel | a fresh pastry | They sell fresh pastry every morning.
+appetizer | noun | aperitivo, entrante | order an appetizer | We shared an appetizer before the main course.
+seafood | noun | marisco | fresh seafood | The restaurant is famous for its fresh seafood.
+diner | noun | comensal | a restaurant diner | Each diner received a small gift. | 2
+tasty | adjective | sabroso | a tasty dish | The staff cooked a tasty dish for the guests.
+spill | verb | derramar | spill a drink | Be careful not to spill the coffee on the report.
+tidy | adjective | ordenado | keep a place tidy | Please keep the kitchen tidy after lunch.
+bakery | noun | panadería | a local bakery | I bought some bread at the bakery on Main Street.
+grill | noun | parrilla | cook on a grill | They cooked the fish on a grill outside.
 
-## 37 | toeic | Communication and media | Giao tiếp và truyền thông
-publish | verb | publish a report | The company will publish its report in June.
-preview | noun | a preview of | Here is a preview of next year's products.
-translator | noun | hire a translator | We hired a translator for the meeting in Seoul.
-documentation | noun | technical documentation | The documentation explains how to install the software.
-reminder | noun | send a reminder | I sent a reminder about tomorrow's meeting.
-forum | noun | an online forum | She asked a question in an online forum.
-spreadsheet | noun | create a spreadsheet | I created a spreadsheet to track our expenses.
-browse | verb | browse the website | Customers can browse the catalog online.
-convey | verb | convey a message | He conveyed the message to the whole team.
-lecturer | noun | a guest lecturer | The lecturer spoke about modern marketing.
-handbook | noun | an employee handbook | The employee handbook explains the holiday rules.
-archive | noun | an online archive | You can find old issues in our online archive.
-pamphlet | noun | a health pamphlet | The clinic gives out a pamphlet about diet.
-compliment | noun | pay a compliment | The guest paid us a compliment on our service.
-copyright | noun | protected by copyright | The photos are protected by copyright.
-interpreter | noun | an official interpreter | An interpreter helped us talk with the visitors.
-query | noun | answer a query | Our staff will answer your query within a day.
-periodical | noun | a business periodical | The library keeps every business periodical.
-publicity | noun | good publicity | The event brought good publicity to the town.
-webpage | noun | update a webpage | Our team updates the webpage every week.
-hotline | noun | call a hotline | Call the hotline if you lose your card.
-paraphrase | verb | paraphrase a sentence | Try to paraphrase the question in your own words.
-blueprint | noun | a building blueprint | The blueprint shows where the new stairs will go.
-trademark | noun | a registered trademark | The name is a registered trademark of the company.
-diagram | noun | draw a diagram | He drew a diagram to explain the process.
+## 37 | toeic | Communication and media | Giao tiếp và truyền thông | Comunicación y medios
+publish | verb | publicar | publish a report | The company will publish its report in June.
+preview | noun | avance, vista previa | a preview of | Here is a preview of next year's products.
+translator | noun | traductor | hire a translator | We hired a translator for the meeting in Seoul.
+documentation | noun | documentación | technical documentation | The documentation explains how to install the software.
+reminder | noun | recordatorio | send a reminder | I sent a reminder about tomorrow's meeting.
+forum | noun | foro | an online forum | She asked a question in an online forum.
+spreadsheet | noun | hoja de cálculo | create a spreadsheet | I created a spreadsheet to track our expenses.
+browse | verb | navegar, hojear | browse the website | Customers can browse the catalog online.
+convey | verb | transmitir | convey a message | He conveyed the message to the whole team.
+lecturer | noun | conferenciante | a guest lecturer | The lecturer spoke about modern marketing.
+handbook | noun | manual | an employee handbook | The employee handbook explains the holiday rules.
+archive | noun | archivo | an online archive | You can find old issues in our online archive.
+pamphlet | noun | folleto | a health pamphlet | The clinic gives out a pamphlet about diet.
+compliment | noun | cumplido | pay a compliment | The guest paid us a compliment on our service.
+copyright | noun | derechos de autor | protected by copyright | The photos are protected by copyright.
+interpreter | noun | intérprete | an official interpreter | An interpreter helped us talk with the visitors.
+query | noun | consulta | answer a query | Our staff will answer your query within a day.
+periodical | noun | publicación periódica | a business periodical | The library keeps every business periodical.
+publicity | noun | publicidad | good publicity | The event brought good publicity to the town.
+webpage | noun | página web | update a webpage | Our team updates the webpage every week.
+hotline | noun | línea de atención | call a hotline | Call the hotline if you lose your card.
+paraphrase | verb | parafrasear | paraphrase a sentence | Try to paraphrase the question in your own words.
+blueprint | noun | plano | a building blueprint | The blueprint shows where the new stairs will go.
+trademark | noun | marca registrada | a registered trademark | The name is a registered trademark of the company.
+diagram | noun | diagrama | draw a diagram | He drew a diagram to explain the process.
 
-## 38 | toeic | Facilities, health and leisure | Cơ sở vật chất, sức khỏe và giải trí
-elevator | noun | take the elevator | The elevator is on the left of the lobby.
-garage | noun | a parking garage | Visitors can park in the garage behind the building.
-lobby | noun | wait in the lobby | Please wait in the lobby until you are called.
-ceiling | noun | a high ceiling | A leak in the ceiling damaged the carpet.
-balcony | noun | a hotel balcony | Our room has a small balcony with a view of the sea.
-basement | noun | store in the basement | The old files are stored in the basement.
-campus | noun | on campus | The training center is on the main campus.
-locker | noun | a gym locker | You can keep your bag in a locker.
-restroom | noun | use the restroom | The restroom is next to the elevator.
-escalator | noun | ride the escalator | Take the escalator to the second floor.
-hallway | noun | a long hallway | The meeting room is at the end of the hallway.
-fixture | noun | a light fixture | A new light fixture was installed in the hall.
-clinic | noun | visit a clinic | The clinic opens at eight every morning.
-prescription | noun | fill a prescription | I filled the prescription at the pharmacy.
-checkup | noun | a medical checkup | Staff can have a free checkup each year.
-pharmacy | noun | go to the pharmacy | The pharmacy closes at nine in the evening.
-gym | noun | join a gym | Our company pays for staff to join a gym.
-fitness | noun | a fitness class | A fitness class is held every Tuesday.
-medication | noun | take medication | Take this medication after meals.
-dental | adjective | dental insurance | The plan includes dental insurance.
-wellness | noun | a wellness program | The company runs a wellness program for employees.
-nutrition | noun | good nutrition | Good nutrition helps you stay healthy.
-hygiene | noun | personal hygiene | Staff must follow strict rules of hygiene.
-tenant | noun | a new tenant | The tenant must pay rent by the first of the month.
-landlord | noun | contact the landlord | I called the landlord about the broken heater.
+## 38 | toeic | Facilities, health and leisure | Cơ sở vật chất, sức khỏe và giải trí | Instalaciones, salud y ocio
+elevator | noun | ascensor | take the elevator | The elevator is on the left of the lobby.
+garage | noun | garaje | a parking garage | Visitors can park in the garage behind the building.
+lobby | noun | vestíbulo | wait in the lobby | Please wait in the lobby until you are called.
+ceiling | noun | techo | a high ceiling | A leak in the ceiling damaged the carpet.
+balcony | noun | balcón | a hotel balcony | Our room has a small balcony with a view of the sea.
+basement | noun | sótano | store in the basement | The old files are stored in the basement.
+campus | noun | campus | on campus | The training center is on the main campus.
+locker | noun | taquilla | a gym locker | You can keep your bag in a locker.
+restroom | noun | aseos | use the restroom | The restroom is next to the elevator.
+escalator | noun | escalera mecánica | ride the escalator | Take the escalator to the second floor.
+hallway | noun | pasillo | a long hallway | The meeting room is at the end of the hallway.
+fixture | noun | instalación fija | a light fixture | A new light fixture was installed in the hall.
+clinic | noun | clínica | visit a clinic | The clinic opens at eight every morning.
+prescription | noun | receta médica | fill a prescription | I filled the prescription at the pharmacy.
+checkup | noun | revisión médica | a medical checkup | Staff can have a free checkup each year.
+pharmacy | noun | farmacia | go to the pharmacy | The pharmacy closes at nine in the evening.
+gym | noun | gimnasio | join a gym | Our company pays for staff to join a gym.
+fitness | noun | forma física | a fitness class | A fitness class is held every Tuesday.
+medication | noun | medicación | take medication | Take this medication after meals.
+dental | adjective | dental | dental insurance | The plan includes dental insurance.
+wellness | noun | bienestar | a wellness program | The company runs a wellness program for employees.
+nutrition | noun | nutrición | good nutrition | Good nutrition helps you stay healthy.
+hygiene | noun | higiene | personal hygiene | Staff must follow strict rules of hygiene.
+tenant | noun | inquilino | a new tenant | The tenant must pay rent by the first of the month.
+landlord | noun | propietario | contact the landlord | I called the landlord about the broken heater.

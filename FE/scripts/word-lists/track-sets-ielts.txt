@@ -1,1058 +1,1057 @@
 # VOCAB-010 IELTS track sets (units 29-38), words from the NGSL 1.2 B1/B2 band data. Same format as track-sets-toeic.txt:
-# word | part of speech | common collocation | original example sentence
+# word | part of speech | Spanish meaning | common collocation | original example sentence
 
-## 29 | ielts | Education and research | Giáo dục và nghiên cứu
-concept | noun | a basic concept | The teacher explained the concept with a simple picture.
-technique | noun | a study technique | A good study technique saves a lot of time.
-demonstrate | verb | demonstrate a skill | The students demonstrated their skills in the final project.
-investigation | noun | a detailed investigation | A detailed investigation found the cause of the problem.
-experiment | noun | carry out an experiment | We carried out an experiment in the school laboratory.
-assess | verb | assess progress | Teachers assess progress with a short test each month.
-explore | verb | explore an idea | The essay explores the idea of lifelong learning.
-concentrate | verb | concentrate on a task | It is hard to concentrate on a task in a noisy room.
-predict | verb | predict the result | Scientists cannot always predict the result of a study.
-definition | noun | give a definition | Please give a definition of the word in your own words.
-comparison | noun | make a comparison | The table makes a comparison between two groups of students.
-characteristic | noun | a typical characteristic | Curiosity is a typical characteristic of good learners.
-explanation | noun | a clear explanation | She gave a clear explanation of the rules.
-analyze | verb | analyze the data | The class analyzed the data from the survey.
-intelligence | noun | artificial intelligence | Artificial intelligence is changing how we study languages.
-presentation | noun | give a presentation | Each student gives a presentation at the end of the course.
-academic | adjective | academic writing | Academic writing needs a clear and formal style.
-scientific | adjective | a scientific method | They used a scientific method to test the idea.
-outline | noun | write an outline | Write an outline before you start your essay.
-criteria | noun | meet the criteria | Your essay must meet all the criteria in the guide.
-examination | noun | pass an examination | He passed the final examination with a high mark.
-interpretation | noun | a different interpretation | The graph allows more than one interpretation.
-assumption | noun | make an assumption | The study makes the assumption that all groups are equal.
-observation | noun | careful observation | Careful observation is the first step of the study.
-educational | adjective | an educational system | The country has a strong educational system.
+## 29 | ielts | Education and research | Giáo dục và nghiên cứu | Educación e investigación
+concept | noun | concepto | a basic concept | The teacher explained the concept with a simple picture.
+technique | noun | técnica | a study technique | A good study technique saves a lot of time.
+demonstrate | verb | demostrar | demonstrate a skill | The students demonstrated their skills in the final project.
+investigation | noun | investigación | a detailed investigation | A detailed investigation found the cause of the problem.
+experiment | noun | experimento | carry out an experiment | We carried out an experiment in the school laboratory.
+assess | verb | evaluar | assess progress | Teachers assess progress with a short test each month.
+explore | verb | explorar | explore an idea | The essay explores the idea of lifelong learning.
+concentrate | verb | concentrarse | concentrate on a task | It is hard to concentrate on a task in a noisy room.
+predict | verb | predecir | predict the result | Scientists cannot always predict the result of a study.
+definition | noun | definición | give a definition | Please give a definition of the word in your own words.
+comparison | noun | comparación | make a comparison | The table makes a comparison between two groups of students.
+characteristic | noun | característica | a typical characteristic | Curiosity is a typical characteristic of good learners.
+explanation | noun | explicación | a clear explanation | She gave a clear explanation of the rules.
+analyze | verb | analizar | analyze the data | The class analyzed the data from the survey.
+intelligence | noun | inteligencia | artificial intelligence | Artificial intelligence is changing how we study languages.
+presentation | noun | presentación | give a presentation | Each student gives a presentation at the end of the course.
+academic | adjective | académico | academic writing | Academic writing needs a clear and formal style.
+scientific | adjective | científico | a scientific method | They used a scientific method to test the idea.
+outline | noun | esquema | write an outline | Write an outline before you start your essay.
+criteria | noun | criterios | meet the criteria | Your essay must meet all the criteria in the guide.
+examination | noun | examen | pass an examination | He passed the final examination with a high mark.
+interpretation | noun | interpretación | a different interpretation | The graph allows more than one interpretation.
+assumption | noun | suposición | make an assumption | The study makes the assumption that all groups are equal.
+observation | noun | observación | careful observation | Careful observation is the first step of the study.
+educational | adjective | educativo | an educational system | The country has a strong educational system.
 
-## 30 | ielts | Environment and nature | Môi trường và thiên nhiên
-climate | noun | climate change | Climate change affects farmers around the world.
-environmental | adjective | environmental damage | Cars cause serious environmental damage in big cities.
-pollution | noun | air pollution | Air pollution is a growing problem in many cities.
-disaster | noun | a natural disaster | The village was hit by a natural disaster last year.
-flood | noun | a flood warning | A flood destroyed many homes along the river.
-desert | noun | cross a desert | Few plants can grow in the desert.
-storm | noun | a heavy storm | A heavy storm closed the airport for two days.
-forest | noun | a tropical forest | The forest is home to thousands of animals.
-coast | noun | along the coast | The road runs along the coast for fifty kilometers.
-landscape | noun | a rural landscape | Wind farms have changed the rural landscape.
-crop | noun | grow a crop | Farmers grow a different crop each year.
-temperature | noun | a high temperature | The average temperature has risen by one degree.
-planet | noun | protect the planet | We all share responsibility for protecting the planet.
-soil | noun | rich soil | Rich soil helps crops grow well.
-ocean | noun | the Pacific Ocean | The Pacific Ocean is the largest ocean on Earth.
-universe | noun | the universe | Scientists study how the universe began.
-solar | adjective | solar energy | Solar energy is becoming cheaper every year.
-shelter | noun | find shelter | People found shelter from the storm in the school.
-preserve | verb | preserve the environment | Laws help preserve the environment for future generations.
-destroy | verb | destroy a habitat | Building a road can destroy a habitat.
-survive | verb | survive in the wild | Some animals cannot survive in the wild any more.
-hunt | verb | hunt for food | Early humans hunted for food in groups.
-freeze | verb | freeze in winter | The lake freezes every winter.
-territory | noun | a large territory | Each wolf pack defends a large territory.
-rural | adjective | rural areas | Fewer young people want to live in rural areas.
+## 30 | ielts | Environment and nature | Môi trường và thiên nhiên | Medio ambiente y naturaleza
+climate | noun | clima | climate change | Climate change affects farmers around the world.
+environmental | adjective | medioambiental | environmental damage | Cars cause serious environmental damage in big cities.
+pollution | noun | contaminación | air pollution | Air pollution is a growing problem in many cities.
+disaster | noun | desastre | a natural disaster | The village was hit by a natural disaster last year.
+flood | noun | inundación | a flood warning | A flood destroyed many homes along the river.
+desert | noun | desierto | cross a desert | Few plants can grow in the desert.
+storm | noun | tormenta | a heavy storm | A heavy storm closed the airport for two days.
+forest | noun | bosque | a tropical forest | The forest is home to thousands of animals.
+coast | noun | costa | along the coast | The road runs along the coast for fifty kilometers.
+landscape | noun | paisaje | a rural landscape | Wind farms have changed the rural landscape.
+crop | noun | cultivo | grow a crop | Farmers grow a different crop each year.
+temperature | noun | temperatura | a high temperature | The average temperature has risen by one degree.
+planet | noun | planeta | protect the planet | We all share responsibility for protecting the planet.
+soil | noun | suelo | rich soil | Rich soil helps crops grow well.
+ocean | noun | océano | the Pacific Ocean | The Pacific Ocean is the largest ocean on Earth.
+universe | noun | universo | the universe | Scientists study how the universe began.
+solar | adjective | solar | solar energy | Solar energy is becoming cheaper every year.
+shelter | noun | refugio | find shelter | People found shelter from the storm in the school.
+preserve | verb | conservar | preserve the environment | Laws help preserve the environment for future generations.
+destroy | verb | destruir | destroy a habitat | Building a road can destroy a habitat.
+survive | verb | sobrevivir | survive in the wild | Some animals cannot survive in the wild any more.
+hunt | verb | cazar | hunt for food | Early humans hunted for food in groups.
+freeze | verb | helarse | freeze in winter | The lake freezes every winter.
+territory | noun | territorio | a large territory | Each wolf pack defends a large territory.
+rural | adjective | rural | rural areas | Fewer young people want to live in rural areas.
 
-## 31 | ielts | Technology and science | Công nghệ và khoa học
-discovery | noun | a major discovery | The discovery of antibiotics saved millions of lives.
-formula | noun | a chemical formula | The teacher wrote the formula on the board.
-phenomenon | noun | a natural phenomenon | A rainbow is a natural phenomenon.
-evolution | noun | the theory of evolution | The book explains the theory of evolution simply.
-measurement | noun | an accurate measurement | An accurate measurement is essential in this experiment.
-genetic | adjective | genetic research | Genetic research may help to cure some diseases.
-hypothesis | noun | test a hypothesis | The team tested the hypothesis in three countries.
-automatically | adverb | change automatically | The lights turn on automatically at night.
-device | noun | an electronic device | Many people carry more than one electronic device.
-electronic | adjective | electronic equipment | Recycling electronic equipment protects the environment.
-digital | adjective | digital technology | Digital technology has changed the way we shop.
-database | noun | store in a database | The results are stored in a database.
-platform | noun | an online platform | Many teachers now use an online platform for homework. | 2
-website | noun | visit a website | You can find the full report on our website.
-server | noun | a network server | The server was down for two hours. | 2
-mechanism | noun | a simple mechanism | The clock has a very simple mechanism.
-generate | verb | generate electricity | Wind turbines generate electricity without producing smoke.
-extract | verb | extract information | The program can extract information from any document.
-convert | verb | convert energy | Plants convert sunlight into energy.
-transform | verb | transform society | The internet has transformed society in thirty years.
-invent | verb | invent a machine | Who invented the first telephone?
-substance | noun | a harmful substance | The test found a harmful substance in the water.
-filter | noun | a water filter | A simple filter can clean the water.
-psychological | adjective | psychological effects | The study looks at the psychological effects of noise.
-biological | adjective | a biological process | Digestion is a biological process.
+## 31 | ielts | Technology and science | Công nghệ và khoa học | Tecnología y ciencia
+discovery | noun | descubrimiento | a major discovery | The discovery of antibiotics saved millions of lives.
+formula | noun | fórmula | a chemical formula | The teacher wrote the formula on the board.
+phenomenon | noun | fenómeno | a natural phenomenon | A rainbow is a natural phenomenon.
+evolution | noun | evolución | the theory of evolution | The book explains the theory of evolution simply.
+measurement | noun | medición | an accurate measurement | An accurate measurement is essential in this experiment.
+genetic | adjective | genético | genetic research | Genetic research may help to cure some diseases.
+hypothesis | noun | hipótesis | test a hypothesis | The team tested the hypothesis in three countries.
+automatically | adverb | automáticamente | change automatically | The lights turn on automatically at night.
+device | noun | dispositivo | an electronic device | Many people carry more than one electronic device.
+electronic | adjective | electrónico | electronic equipment | Recycling electronic equipment protects the environment.
+digital | adjective | digital | digital technology | Digital technology has changed the way we shop.
+database | noun | base de datos | store in a database | The results are stored in a database.
+platform | noun | plataforma | an online platform | Many teachers now use an online platform for homework. | 2
+website | noun | sitio web | visit a website | You can find the full report on our website.
+server | noun | servidor | a network server | The server was down for two hours. | 2
+mechanism | noun | mecanismo | a simple mechanism | The clock has a very simple mechanism.
+generate | verb | generar | generate electricity | Wind turbines generate electricity without producing smoke.
+extract | verb | extraer | extract information | The program can extract information from any document.
+convert | verb | convertir | convert energy | Plants convert sunlight into energy.
+transform | verb | transformar | transform society | The internet has transformed society in thirty years.
+invent | verb | inventar | invent a machine | Who invented the first telephone?
+substance | noun | sustancia | a harmful substance | The test found a harmful substance in the water.
+filter | noun | filtro | a water filter | A simple filter can clean the water.
+psychological | adjective | psicológico | psychological effects | The study looks at the psychological effects of noise.
+biological | adjective | biológico | a biological process | Digestion is a biological process.
 
-## 32 | ielts | Health and the body | Sức khỏe và cơ thể
-symptom | noun | a common symptom | A cough is a common symptom of the flu.
-infection | noun | a bacterial infection | The doctor gave him medicine for the infection.
-virus | noun | spread a virus | The virus spreads quickly in crowded places.
-surgery | noun | have surgery | She had surgery on her knee last spring.
-therapy | noun | physical therapy | Physical therapy helped him walk again.
-injury | noun | a serious injury | A serious injury ended his career.
-illness | noun | a long illness | After a long illness, she returned to work.
-diet | noun | a balanced diet | A balanced diet includes fruit and vegetables.
-protein | noun | rich in protein | Fish and beans are rich in protein.
-cancer | noun | cancer research | Cancer research has made great progress.
-medicine | noun | take medicine | Take this medicine twice a day.
-mental | adjective | mental health | Exercise is good for your mental health.
-depression | noun | suffer from depression | Many people suffer from depression at some point.
-anxiety | noun | feel anxiety | Exams can cause a lot of anxiety.
-muscle | noun | build muscle | Regular exercise helps to build muscle.
-wound | noun | clean a wound | Clean the wound with water before you cover it.
-recovery | noun | a quick recovery | He made a quick recovery after the operation.
-injure | verb | injure a leg | Two players were injured in the match.
-clinical | adjective | a clinical trial | The drug is now in a clinical trial.
-gene | noun | a gene for | Scientists found a gene linked to the disease.
-breath | noun | take a deep breath | Take a deep breath and relax your shoulders.
-emotion | noun | show emotion | He found it hard to show emotion in public.
-fat | noun | reduce fat | Doctors advise people to reduce fat in their diet.
-weak | adjective | feel weak | After the illness, she still felt weak.
-comfort | noun | provide comfort | Music can provide comfort in difficult times.
+## 32 | ielts | Health and the body | Sức khỏe và cơ thể | Salud y cuerpo
+symptom | noun | síntoma | a common symptom | A cough is a common symptom of the flu.
+infection | noun | infección | a bacterial infection | The doctor gave him medicine for the infection.
+virus | noun | virus | spread a virus | The virus spreads quickly in crowded places.
+surgery | noun | cirugía | have surgery | She had surgery on her knee last spring.
+therapy | noun | terapia | physical therapy | Physical therapy helped him walk again.
+injury | noun | lesión | a serious injury | A serious injury ended his career.
+illness | noun | enfermedad | a long illness | After a long illness, she returned to work.
+diet | noun | dieta | a balanced diet | A balanced diet includes fruit and vegetables.
+protein | noun | proteína | rich in protein | Fish and beans are rich in protein.
+cancer | noun | cáncer | cancer research | Cancer research has made great progress.
+medicine | noun | medicina | take medicine | Take this medicine twice a day.
+mental | adjective | mental | mental health | Exercise is good for your mental health.
+depression | noun | depresión | suffer from depression | Many people suffer from depression at some point.
+anxiety | noun | ansiedad | feel anxiety | Exams can cause a lot of anxiety.
+muscle | noun | músculo | build muscle | Regular exercise helps to build muscle.
+wound | noun | herida | clean a wound | Clean the wound with water before you cover it.
+recovery | noun | recuperación | a quick recovery | He made a quick recovery after the operation.
+injure | verb | herir, lesionar | injure a leg | Two players were injured in the match.
+clinical | adjective | clínico | a clinical trial | The drug is now in a clinical trial.
+gene | noun | gen | a gene for | Scientists found a gene linked to the disease.
+breath | noun | aliento, respiración | take a deep breath | Take a deep breath and relax your shoulders.
+emotion | noun | emoción | show emotion | He found it hard to show emotion in public.
+fat | noun | grasa | reduce fat | Doctors advise people to reduce fat in their diet.
+weak | adjective | débil | feel weak | After the illness, she still felt weak.
+comfort | noun | consuelo, comodidad | provide comfort | Music can provide comfort in difficult times.
 
-## 33 | ielts | Society and law | Xã hội và pháp luật
-justice | noun | a sense of justice | Everyone has the right to justice.
-criminal | noun | catch a criminal | The police caught the criminal after two weeks.
-legislation | noun | new legislation | New legislation protects workers from unfair treatment.
-regulate | verb | regulate prices | The government tries to regulate the price of medicine.
-restriction | noun | impose a restriction | The city placed a restriction on large trucks.
-freedom | noun | freedom of speech | Freedom of speech is protected by law.
-equal | adjective | equal rights | All citizens should have equal rights. | 2
-democracy | noun | a modern democracy | A strong press is important in a democracy.
-violence | noun | reduce violence | The program aims to reduce violence among young people.
-protest | noun | a peaceful protest | Thousands joined a peaceful protest in the capital.
-reform | noun | tax reform | Tax reform was the main subject of the debate.
-consequence | noun | a serious consequence | Climate change has serious consequences for farmers.
-crisis | noun | an economic crisis | The country faced an economic crisis in 2008.
-trend | noun | a growing trend | Working from home is a growing trend.
-safety | noun | road safety | Road safety is a priority for the city.
-threat | noun | a serious threat | Plastic is a serious threat to sea animals.
-protection | noun | environmental protection | The law gives better protection to young workers.
-minority | noun | a minority group | The report looks at the rights of every minority group.
-immigration | noun | immigration policy | The new immigration policy was widely discussed.
-diversity | noun | cultural diversity | Cultural diversity makes our city more interesting.
-ban | noun | a ban on | There is a ban on smoking in public buildings.
-penalty | noun | a heavy penalty | Drivers face a heavy penalty for speeding.
-illegal | adjective | an illegal act | Parking here is illegal after six in the evening.
-obligation | noun | a legal obligation | Employers have a legal obligation to keep staff safe.
-privilege | noun | a rare privilege | Studying abroad is a privilege that few people have.
+## 33 | ielts | Society and law | Xã hội và pháp luật | Sociedad y ley
+justice | noun | justicia | a sense of justice | Everyone has the right to justice.
+criminal | noun | delincuente | catch a criminal | The police caught the criminal after two weeks.
+legislation | noun | legislación | new legislation | New legislation protects workers from unfair treatment.
+regulate | verb | regular | regulate prices | The government tries to regulate the price of medicine.
+restriction | noun | restricción | impose a restriction | The city placed a restriction on large trucks.
+freedom | noun | libertad | freedom of speech | Freedom of speech is protected by law.
+equal | adjective | igual | equal rights | All citizens should have equal rights. | 2
+democracy | noun | democracia | a modern democracy | A strong press is important in a democracy.
+violence | noun | violencia | reduce violence | The program aims to reduce violence among young people.
+protest | noun | protesta | a peaceful protest | Thousands joined a peaceful protest in the capital.
+reform | noun | reforma | tax reform | Tax reform was the main subject of the debate.
+consequence | noun | consecuencia | a serious consequence | Climate change has serious consequences for farmers.
+crisis | noun | crisis | an economic crisis | The country faced an economic crisis in 2008.
+trend | noun | tendencia | a growing trend | Working from home is a growing trend.
+safety | noun | seguridad | road safety | Road safety is a priority for the city.
+threat | noun | amenaza | a serious threat | Plastic is a serious threat to sea animals.
+protection | noun | protección | environmental protection | The law gives better protection to young workers.
+minority | noun | minoría | a minority group | The report looks at the rights of every minority group.
+immigration | noun | inmigración | immigration policy | The new immigration policy was widely discussed.
+diversity | noun | diversidad | cultural diversity | Cultural diversity makes our city more interesting.
+ban | noun | prohibición | a ban on | There is a ban on smoking in public buildings.
+penalty | noun | sanción | a heavy penalty | Drivers face a heavy penalty for speeding.
+illegal | adjective | ilegal | an illegal act | Parking here is illegal after six in the evening.
+obligation | noun | obligación | a legal obligation | Employers have a legal obligation to keep staff safe.
+privilege | noun | privilegio | a rare privilege | Studying abroad is a privilege that few people have.
 
-## 34 | ielts | Work and the economy | Công việc và kinh tế
-revenue | noun | annual revenue | The firm's annual revenue grew by ten percent.
-invest | verb | invest in education | Governments should invest in education.
-finance | noun | personal finance | A course in personal finance is useful for students.
-manufacture | verb | manufacture goods | The factory manufactures goods for export.
-industrial | adjective | industrial growth | Industrial growth has raised living standards.
-export | noun | rice exports | Rice exports increased last year.
-import | noun | imports of oil | The country depends on imports of oil.
-debt | noun | pay off a debt | Many students leave university with a large debt.
-insurance | noun | health insurance | Health insurance covers most of the cost.
-payment | noun | make a payment | You can make a payment online.
-fee | noun | a membership fee | The membership fee is paid once a year.
-asset | noun | a valuable asset | Good communication is a valuable asset at work.
-expense | noun | cut an expense | Housing is the biggest expense for most families.
-loan | noun | take out a loan | They took out a loan to buy a house.
-negotiate | verb | negotiate a deal | The two firms negotiated a deal over three days.
-supplier | noun | a main supplier | The shop changed its main supplier last year.
-retirement | noun | retirement age | The retirement age will rise to sixty-seven.
-poverty | noun | reduce poverty | The program helped to reduce poverty in the region.
-wealth | noun | create wealth | New industries create wealth for the whole region.
-inflation | noun | high inflation | High inflation makes everyday goods more expensive.
-currency | noun | a foreign currency | Tourists can change money into the local currency.
-innovation | noun | technological innovation | Technological innovation drives economic growth.
-efficiency | noun | improve efficiency | New machines improved the efficiency of the factory.
-retail | noun | the retail industry | The retail industry employs millions of people.
-enterprise | noun | a small enterprise | A small enterprise can grow quickly with good ideas.
+## 34 | ielts | Work and the economy | Công việc và kinh tế | Trabajo y economía
+revenue | noun | ingresos | annual revenue | The firm's annual revenue grew by ten percent.
+invest | verb | invertir | invest in education | Governments should invest in education.
+finance | noun | finanzas | personal finance | A course in personal finance is useful for students.
+manufacture | verb | fabricar | manufacture goods | The factory manufactures goods for export.
+industrial | adjective | industrial | industrial growth | Industrial growth has raised living standards.
+export | noun | exportación | rice exports | Rice exports increased last year.
+import | noun | importación | imports of oil | The country depends on imports of oil.
+debt | noun | deuda | pay off a debt | Many students leave university with a large debt.
+insurance | noun | seguro | health insurance | Health insurance covers most of the cost.
+payment | noun | pago | make a payment | You can make a payment online.
+fee | noun | tarifa, cuota | a membership fee | The membership fee is paid once a year.
+asset | noun | activo, ventaja | a valuable asset | Good communication is a valuable asset at work.
+expense | noun | gasto | cut an expense | Housing is the biggest expense for most families.
+loan | noun | préstamo | take out a loan | They took out a loan to buy a house.
+negotiate | verb | negociar | negotiate a deal | The two firms negotiated a deal over three days.
+supplier | noun | proveedor | a main supplier | The shop changed its main supplier last year.
+retirement | noun | jubilación | retirement age | The retirement age will rise to sixty-seven.
+poverty | noun | pobreza | reduce poverty | The program helped to reduce poverty in the region.
+wealth | noun | riqueza | create wealth | New industries create wealth for the whole region.
+inflation | noun | inflación | high inflation | High inflation makes everyday goods more expensive.
+currency | noun | moneda | a foreign currency | Tourists can change money into the local currency.
+innovation | noun | innovación | technological innovation | Technological innovation drives economic growth.
+efficiency | noun | eficiencia | improve efficiency | New machines improved the efficiency of the factory.
+retail | noun | comercio minorista | the retail industry | The retail industry employs millions of people.
+enterprise | noun | empresa | a small enterprise | A small enterprise can grow quickly with good ideas.
 
-## 35 | ielts | Travel, tourism and transport | Du lịch và giao thông
-transport | noun | public transport | Public transport reduces traffic in the city.
-vehicle | noun | an electric vehicle | An electric vehicle produces no smoke.
-route | noun | a direct route | The direct route takes about two hours.
-journey | noun | a long journey | The journey from the coast takes three hours.
-accommodation | noun | find accommodation | Students often find accommodation near the campus.
-abroad | adverb | study abroad | Many young people want to study abroad.
-nearby | adjective | a nearby town | We stayed in a nearby town for the night.
-urban | adjective | urban areas | Urban areas are growing faster than the countryside.
-tourism | noun | rural tourism | Tourism is the main source of income for the island.
-resort | noun | a beach resort | The beach resort is full in the summer.
-adventure | noun | an adventure holiday | They went on an adventure holiday in the mountains.
-transportation | noun | public transportation | Public transportation is cheap and reliable here.
-airline | noun | an airline ticket | The airline cancelled several flights because of the storm.
-arrival | noun | the arrival time | The arrival time is ten past six.
-border | noun | cross a border | They crossed the border early in the morning.
-district | noun | a business district | The hotel is in the business district.
-location | noun | a central location | The school has a central location.
-traffic | noun | heavy traffic | Heavy traffic made me late for work.
-accident | noun | a road accident | A road accident blocked the highway.
-fuel | noun | save fuel | Smaller cars use less fuel.
-engine | noun | a car engine | The engine of the boat is very quiet.
-bridge | noun | build a bridge | They plan to build a bridge across the river.
-overseas | adverb | travel overseas | She travels overseas twice a year for work.
-remote | adjective | a remote village | The remote village has no road.
-harbor | noun | a busy harbor | The harbor is busy with fishing boats at dawn.
+## 35 | ielts | Travel, tourism and transport | Du lịch và giao thông | Viajes, turismo y transporte
+transport | noun | transporte | public transport | Public transport reduces traffic in the city.
+vehicle | noun | vehículo | an electric vehicle | An electric vehicle produces no smoke.
+route | noun | ruta | a direct route | The direct route takes about two hours.
+journey | noun | viaje | a long journey | The journey from the coast takes three hours.
+accommodation | noun | alojamiento | find accommodation | Students often find accommodation near the campus.
+abroad | adverb | en el extranjero | study abroad | Many young people want to study abroad.
+nearby | adjective | cercano | a nearby town | We stayed in a nearby town for the night.
+urban | adjective | urbano | urban areas | Urban areas are growing faster than the countryside.
+tourism | noun | turismo | rural tourism | Tourism is the main source of income for the island.
+resort | noun | complejo turístico | a beach resort | The beach resort is full in the summer.
+adventure | noun | aventura | an adventure holiday | They went on an adventure holiday in the mountains.
+transportation | noun | transporte | public transportation | Public transportation is cheap and reliable here.
+airline | noun | aerolínea | an airline ticket | The airline cancelled several flights because of the storm.
+arrival | noun | llegada | the arrival time | The arrival time is ten past six.
+border | noun | frontera | cross a border | They crossed the border early in the morning.
+district | noun | distrito | a business district | The hotel is in the business district.
+location | noun | ubicación | a central location | The school has a central location.
+traffic | noun | tráfico | heavy traffic | Heavy traffic made me late for work.
+accident | noun | accidente | a road accident | A road accident blocked the highway.
+fuel | noun | combustible | save fuel | Smaller cars use less fuel.
+engine | noun | motor | a car engine | The engine of the boat is very quiet.
+bridge | noun | puente | build a bridge | They plan to build a bridge across the river.
+overseas | adverb | en el extranjero | travel overseas | She travels overseas twice a year for work.
+remote | adjective | remoto | a remote village | The remote village has no road.
+harbor | noun | puerto | a busy harbor | The harbor is busy with fishing boats at dawn.
 
-## 36 | ielts | Arts, media and culture | Nghệ thuật, truyền thông và văn hóa
-tradition | noun | a local tradition | Eating together is a local tradition.
-cultural | adjective | cultural events | The city holds cultural events all year.
-literature | noun | modern literature | She studies modern literature at university.
-novel | noun | write a novel | He wrote his first novel at twenty-five.
-exhibition | noun | an art exhibition | The art exhibition opens on Saturday.
-festival | noun | a music festival | The music festival attracts visitors from abroad.
-broadcast | noun | a live broadcast | The live broadcast was watched by millions.
-publication | noun | a recent publication | The study is a recent publication of the university.
-entertainment | noun | a form of entertainment | Films are a popular form of entertainment.
-creative | adjective | a creative idea | She had a creative idea for the poster.
-classical | adjective | classical music | He listens to classical music while he studies.
-ceremony | noun | an opening ceremony | The opening ceremony began at eight in the evening.
-poetry | noun | write poetry | She started to write poetry as a teenager.
-narrative | noun | a short narrative | The film tells a simple narrative about a family.
-fiction | noun | science fiction | I prefer science fiction to history books.
-celebrate | verb | celebrate a holiday | Families celebrate the holiday with a big meal.
-religious | adjective | a religious festival | A religious festival is held in the town each spring.
-ancient | adjective | ancient history | The museum has a large collection of ancient coins.
-historical | adjective | a historical event | The film is based on a historical event.
-fashion | noun | the fashion industry | The fashion industry employs many young designers.
-concert | noun | attend a concert | We attended a concert in the park.
-journal | noun | a scientific journal | The results were published in a scientific journal. | 2
-literary | adjective | a literary prize | The author won a famous literary prize.
-theme | noun | the main theme | The main theme of the book is friendship.
-drama | noun | a television drama | The television drama about a doctor was very popular.
+## 36 | ielts | Arts, media and culture | Nghệ thuật, truyền thông và văn hóa | Arte, medios y cultura
+tradition | noun | tradición | a local tradition | Eating together is a local tradition.
+cultural | adjective | cultural | cultural events | The city holds cultural events all year.
+literature | noun | literatura | modern literature | She studies modern literature at university.
+novel | noun | novela | write a novel | He wrote his first novel at twenty-five.
+exhibition | noun | exposición | an art exhibition | The art exhibition opens on Saturday.
+festival | noun | festival | a music festival | The music festival attracts visitors from abroad.
+broadcast | noun | emisión | a live broadcast | The live broadcast was watched by millions.
+publication | noun | publicación | a recent publication | The study is a recent publication of the university.
+entertainment | noun | entretenimiento | a form of entertainment | Films are a popular form of entertainment.
+creative | adjective | creativo | a creative idea | She had a creative idea for the poster.
+classical | adjective | clásico | classical music | He listens to classical music while he studies.
+ceremony | noun | ceremonia | an opening ceremony | The opening ceremony began at eight in the evening.
+poetry | noun | poesía | write poetry | She started to write poetry as a teenager.
+narrative | noun | narración | a short narrative | The film tells a simple narrative about a family.
+fiction | noun | ficción | science fiction | I prefer science fiction to history books.
+celebrate | verb | celebrar | celebrate a holiday | Families celebrate the holiday with a big meal.
+religious | adjective | religioso | a religious festival | A religious festival is held in the town each spring.
+ancient | adjective | antiguo | ancient history | The museum has a large collection of ancient coins.
+historical | adjective | histórico | a historical event | The film is based on a historical event.
+fashion | noun | moda | the fashion industry | The fashion industry employs many young designers.
+concert | noun | concierto | attend a concert | We attended a concert in the park.
+journal | noun | revista científica, diario | a scientific journal | The results were published in a scientific journal. | 2
+literary | adjective | literario | a literary prize | The author won a famous literary prize.
+theme | noun | tema | the main theme | The main theme of the book is friendship.
+drama | noun | drama | a television drama | The television drama about a doctor was very popular.
 
-## 37 | ielts | Feelings and personal qualities | Cảm xúc và phẩm chất
-confident | adjective | feel confident | After the practice, she felt confident about the interview.
-anxious | adjective | feel anxious | Many students feel anxious before an exam.
-nervous | adjective | a nervous smile | He gave a nervous smile before his speech.
-curious | adjective | be curious about | Children are curious about everything around them.
-proud | adjective | be proud of | Parents are proud of their children's success.
-grateful | adjective | be grateful for | I am grateful for your help with the project.
-honest | adjective | an honest answer | Please give an honest answer to the question.
-embarrass | verb | embarrass someone | His mistake embarrassed him in front of the class.
-admire | verb | admire a person | Many young people admire famous scientists.
-regret | noun | a deep regret | He felt a deep regret about leaving school early.
-passion | noun | a passion for | She has a passion for teaching languages.
-pride | noun | take pride in | They take pride in their work.
-joy | noun | jump for joy | The children jumped for joy when they heard the news.
-anger | noun | express anger | She tried not to express her anger at the meeting.
-guilty | adjective | feel guilty | I feel guilty about forgetting her birthday.
-satisfaction | noun | job satisfaction | Job satisfaction is higher in small teams.
-excitement | noun | great excitement | The news was received with great excitement.
-panic | noun | in a panic | The crowd ran out of the hall in a panic.
-gentle | adjective | a gentle voice | The nurse spoke in a gentle voice.
-lazy | adjective | feel lazy | On Sundays I often feel lazy and stay in bed.
-wise | adjective | a wise decision | Saving money was a wise decision.
-silly | adjective | a silly mistake | I made a silly mistake in the first question.
-horrible | adjective | a horrible noise | A horrible noise woke us at midnight.
-fortunate | adjective | be fortunate to | We were fortunate to find a seat on the train.
-hesitate | verb | hesitate to ask | Please do not hesitate to ask for help.
+## 37 | ielts | Feelings and personal qualities | Cảm xúc và phẩm chất | Sentimientos y cualidades
+confident | adjective | seguro de sí mismo | feel confident | After the practice, she felt confident about the interview.
+anxious | adjective | ansioso | feel anxious | Many students feel anxious before an exam.
+nervous | adjective | nervioso | a nervous smile | He gave a nervous smile before his speech.
+curious | adjective | curioso | be curious about | Children are curious about everything around them.
+proud | adjective | orgulloso | be proud of | Parents are proud of their children's success.
+grateful | adjective | agradecido | be grateful for | I am grateful for your help with the project.
+honest | adjective | honesto | an honest answer | Please give an honest answer to the question.
+embarrass | verb | avergonzar | embarrass someone | His mistake embarrassed him in front of the class.
+admire | verb | admirar | admire a person | Many young people admire famous scientists.
+regret | noun | arrepentimiento | a deep regret | He felt a deep regret about leaving school early.
+passion | noun | pasión | a passion for | She has a passion for teaching languages.
+pride | noun | orgullo | take pride in | They take pride in their work.
+joy | noun | alegría | jump for joy | The children jumped for joy when they heard the news.
+anger | noun | enfado | express anger | She tried not to express her anger at the meeting.
+guilty | adjective | culpable | feel guilty | I feel guilty about forgetting her birthday.
+satisfaction | noun | satisfacción | job satisfaction | Job satisfaction is higher in small teams.
+excitement | noun | emoción | great excitement | The news was received with great excitement.
+panic | noun | pánico | in a panic | The crowd ran out of the hall in a panic.
+gentle | adjective | amable, suave | a gentle voice | The nurse spoke in a gentle voice.
+lazy | adjective | perezoso | feel lazy | On Sundays I often feel lazy and stay in bed.
+wise | adjective | sabio | a wise decision | Saving money was a wise decision.
+silly | adjective | tonto | a silly mistake | I made a silly mistake in the first question.
+horrible | adjective | horrible | a horrible noise | A horrible noise woke us at midnight.
+fortunate | adjective | afortunado | be fortunate to | We were fortunate to find a seat on the train.
+hesitate | verb | dudar | hesitate to ask | Please do not hesitate to ask for help.
 
-## 38 | ielts | Academic verbs for arguments | Động từ học thuật để lập luận
-contribute | verb | contribute to | Exercise contributes to better sleep.
-adopt | verb | adopt a policy | The city adopted a new policy on waste. | 2
-combine | verb | combine two methods | The study combined two methods of teaching.
-promote | verb | promote health | Schools should promote healthy eating.
-expand | verb | expand a business | The firm plans to expand its business abroad.
-enable | verb | enable people to | New technology enables people to work from home.
-conclude | verb | conclude that | The researchers concluded that the method works.
-convince | verb | convince someone | The data convinced many people to change their habits.
-vary | verb | vary from | Prices vary from one region to another.
-acknowledge | verb | acknowledge a problem | The government acknowledged the problem last year.
-imply | verb | imply that | The figures imply that sales will rise.
-distinguish | verb | distinguish between | It is important to distinguish between fact and opinion.
-emphasize | verb | emphasize the importance | The speaker emphasized the importance of sleep.
-illustrate | verb | illustrate a point | The chart illustrates the changes over ten years.
-criticize | verb | criticize a policy | Experts criticized the policy for being too slow.
-cite | verb | cite a source | Always cite a source when you use someone's idea.
-specify | verb | specify a date | Please specify a date for the meeting.
-anticipate | verb | anticipate a problem | We anticipate a rise in prices next year.
-adapt | verb | adapt to change | Workers must adapt to change quickly.
-enhance | verb | enhance quality | New equipment will enhance the quality of the product.
-encounter | verb | encounter difficulties | Many learners encounter difficulties with spelling.
-integrate | verb | integrate into society | New arrivals need help to integrate into society.
-derive | verb | derive from | The word derives from an old Latin term.
-justify | verb | justify a decision | The manager had to justify the decision to the board.
-sustain | verb | sustain growth | A strong economy can sustain growth for many years.
-
+## 38 | ielts | Academic verbs for arguments | Động từ học thuật để lập luận | Verbos académicos para argumentar
+contribute | verb | contribuir | contribute to | Exercise contributes to better sleep.
+adopt | verb | adoptar | adopt a policy | The city adopted a new policy on waste. | 2
+combine | verb | combinar | combine two methods | The study combined two methods of teaching.
+promote | verb | promover | promote health | Schools should promote healthy eating.
+expand | verb | ampliar | expand a business | The firm plans to expand its business abroad.
+enable | verb | permitir | enable people to | New technology enables people to work from home.
+conclude | verb | concluir | conclude that | The researchers concluded that the method works.
+convince | verb | convencer | convince someone | The data convinced many people to change their habits.
+vary | verb | variar | vary from | Prices vary from one region to another.
+acknowledge | verb | reconocer | acknowledge a problem | The government acknowledged the problem last year.
+imply | verb | implicar | imply that | The figures imply that sales will rise.
+distinguish | verb | distinguir | distinguish between | It is important to distinguish between fact and opinion.
+emphasize | verb | enfatizar | emphasize the importance | The speaker emphasized the importance of sleep.
+illustrate | verb | ilustrar | illustrate a point | The chart illustrates the changes over ten years.
+criticize | verb | criticar | criticize a policy | Experts criticized the policy for being too slow.
+cite | verb | citar | cite a source | Always cite a source when you use someone's idea.
+specify | verb | especificar | specify a date | Please specify a date for the meeting.
+anticipate | verb | anticipar | anticipate a problem | We anticipate a rise in prices next year.
+adapt | verb | adaptarse | adapt to change | Workers must adapt to change quickly.
+enhance | verb | mejorar | enhance quality | New equipment will enhance the quality of the product.
+encounter | verb | encontrar, toparse con | encounter difficulties | Many learners encounter difficulties with spelling.
+integrate | verb | integrar | integrate into society | New arrivals need help to integrate into society.
+derive | verb | derivar | derive from | The word derives from an old Latin term.
+justify | verb | justificar | justify a decision | The manager had to justify the decision to the board.
+sustain | verb | sostener | sustain growth | A strong economy can sustain growth for many years.
 # VOCAB-020 IELTS band 7.5 and below, units 39-58: B2-C1 words from the NGSL/NAWL data that the first ten sets did not use.
 
-## 39 | ielts | Research methods and evidence | Phương pháp nghiên cứu và bằng chứng
-assessment | noun | a careful assessment | The assessment showed that the new method worked well.
-perspective | noun | from a different perspective | The essay looks at the problem from a different perspective.
-investigate | verb | investigate the cause | Researchers will investigate the cause of the delay.
-index | noun | a price index | The price index rose for the third month in a row. | 2
-thesis | noun | write a thesis | She is writing a thesis on climate and farming.
-classification | noun | a clear classification | The report gives a clear classification of the main types.
-feedback | noun | give feedback | The tutor gave useful feedback on my first draft.
-valid | adjective | a valid conclusion | The data support a valid conclusion about the trend.
-inference | noun | make an inference | Make an inference from the text before you answer.
-effectiveness | noun | proven effectiveness | The study tests the effectiveness of the new drug.
-approximate | adjective | an approximate figure | The approximate figure is about two million people.
-comprehension | noun | reading comprehension | Reading comprehension improves with regular practice.
-preliminary | adjective | preliminary results | The preliminary results look very promising.
-observer | noun | a neutral observer | A neutral observer recorded what each child did.
-generalize | verb | generalize from a sample | It is risky to generalize from a small sample.
-empirical | adjective | empirical evidence | The claim needs empirical evidence to support it.
-statistical | adjective | a statistical test | A statistical test confirmed the difference between the groups.
-reliability | noun | the reliability of data | The reliability of the data was checked twice.
-replicate | verb | replicate a study | Other teams could not replicate the study.
-validity | noun | test validity | The validity of the test has been questioned.
-scenario | noun | the worst-case scenario | In the worst-case scenario, the project would stop.
-overview | noun | a brief overview | The first page gives a brief overview of the course.
-critique | noun | a sharp critique | The article is a sharp critique of the old method.
-quantitative | adjective | quantitative research | Quantitative research uses numbers and large samples.
-comparable | adjective | comparable results | The two schools reported comparable results.
+## 39 | ielts | Research methods and evidence | Phương pháp nghiên cứu và bằng chứng |
+assessment | noun |  | a careful assessment | The assessment showed that the new method worked well.
+perspective | noun |  | from a different perspective | The essay looks at the problem from a different perspective.
+investigate | verb |  | investigate the cause | Researchers will investigate the cause of the delay.
+index | noun |  | a price index | The price index rose for the third month in a row. | 2
+thesis | noun |  | write a thesis | She is writing a thesis on climate and farming.
+classification | noun |  | a clear classification | The report gives a clear classification of the main types.
+feedback | noun |  | give feedback | The tutor gave useful feedback on my first draft.
+valid | adjective |  | a valid conclusion | The data support a valid conclusion about the trend.
+inference | noun |  | make an inference | Make an inference from the text before you answer.
+effectiveness | noun |  | proven effectiveness | The study tests the effectiveness of the new drug.
+approximate | adjective |  | an approximate figure | The approximate figure is about two million people.
+comprehension | noun |  | reading comprehension | Reading comprehension improves with regular practice.
+preliminary | adjective |  | preliminary results | The preliminary results look very promising.
+observer | noun |  | a neutral observer | A neutral observer recorded what each child did.
+generalize | verb |  | generalize from a sample | It is risky to generalize from a small sample.
+empirical | adjective |  | empirical evidence | The claim needs empirical evidence to support it.
+statistical | adjective |  | a statistical test | A statistical test confirmed the difference between the groups.
+reliability | noun |  | the reliability of data | The reliability of the data was checked twice.
+replicate | verb |  | replicate a study | Other teams could not replicate the study.
+validity | noun |  | test validity | The validity of the test has been questioned.
+scenario | noun |  | the worst-case scenario | In the worst-case scenario, the project would stop.
+overview | noun |  | a brief overview | The first page gives a brief overview of the course.
+critique | noun |  | a sharp critique | The article is a sharp critique of the old method.
+quantitative | adjective |  | quantitative research | Quantitative research uses numbers and large samples.
+comparable | adjective |  | comparable results | The two schools reported comparable results.
 
-## 40 | ielts | Language and communication | Ngôn ngữ và giao tiếp
-translation | noun | an accurate translation | An accurate translation keeps the meaning of the text.
-syllable | noun | a stressed syllable | Put the stress on the second syllable of this word.
-verbal | adjective | verbal skills | Good verbal skills help in an interview.
-articulate | verb | articulate an idea | It is hard to articulate an idea in a second language.
-metaphor | noun | use a metaphor | The writer uses a metaphor to describe time.
-analogy | noun | draw an analogy | The teacher drew an analogy between a heart and a pump.
-clarify | verb | clarify a point | Let me clarify one point before we continue.
-coherent | adjective | a coherent argument | A coherent argument has a clear order of ideas.
-communicative | adjective | a communicative approach | A communicative approach focuses on real conversation.
-manuscript | noun | an old manuscript | An old manuscript was found in the library.
-footnote | noun | add a footnote | Add a footnote to show where the idea came from.
-informal | adjective | informal language | Informal language is fine in a message to a friend.
-label | noun | a warning label | Read the warning label before you use the product.
-quote | verb | quote a source | You must quote the source of every exact phrase.
-reference | noun | a list of references | End your essay with a list of references.
-linguistic | adjective | linguistic diversity | The city is known for its linguistic diversity.
-discourse | noun | public discourse | Public discourse has become more polite in recent years.
-dialect | noun | a local dialect | Her grandmother speaks a local dialect.
-utterance | noun | a short utterance | Each short utterance was recorded and counted.
-grammatical | adjective | a grammatical error | The text has only one grammatical error.
-semantic | adjective | a semantic difference | There is a small semantic difference between the two words.
-syntax | noun | simple syntax | Children learn simple syntax before complex rules.
-transcription | noun | a phonetic transcription | The dictionary gives a phonetic transcription of each word.
-commentary | noun | a radio commentary | We listened to the radio commentary of the match.
-terminology | noun | medical terminology | Medical terminology can be hard for new students.
+## 40 | ielts | Language and communication | Ngôn ngữ và giao tiếp |
+translation | noun |  | an accurate translation | An accurate translation keeps the meaning of the text.
+syllable | noun |  | a stressed syllable | Put the stress on the second syllable of this word.
+verbal | adjective |  | verbal skills | Good verbal skills help in an interview.
+articulate | verb |  | articulate an idea | It is hard to articulate an idea in a second language.
+metaphor | noun |  | use a metaphor | The writer uses a metaphor to describe time.
+analogy | noun |  | draw an analogy | The teacher drew an analogy between a heart and a pump.
+clarify | verb |  | clarify a point | Let me clarify one point before we continue.
+coherent | adjective |  | a coherent argument | A coherent argument has a clear order of ideas.
+communicative | adjective |  | a communicative approach | A communicative approach focuses on real conversation.
+manuscript | noun |  | an old manuscript | An old manuscript was found in the library.
+footnote | noun |  | add a footnote | Add a footnote to show where the idea came from.
+informal | adjective |  | informal language | Informal language is fine in a message to a friend.
+label | noun |  | a warning label | Read the warning label before you use the product.
+quote | verb |  | quote a source | You must quote the source of every exact phrase.
+reference | noun |  | a list of references | End your essay with a list of references.
+linguistic | adjective |  | linguistic diversity | The city is known for its linguistic diversity.
+discourse | noun |  | public discourse | Public discourse has become more polite in recent years.
+dialect | noun |  | a local dialect | Her grandmother speaks a local dialect.
+utterance | noun |  | a short utterance | Each short utterance was recorded and counted.
+grammatical | adjective |  | a grammatical error | The text has only one grammatical error.
+semantic | adjective |  | a semantic difference | There is a small semantic difference between the two words.
+syntax | noun |  | simple syntax | Children learn simple syntax before complex rules.
+transcription | noun |  | a phonetic transcription | The dictionary gives a phonetic transcription of each word.
+commentary | noun |  | a radio commentary | We listened to the radio commentary of the match.
+terminology | noun |  | medical terminology | Medical terminology can be hard for new students.
 
-## 41 | ielts | Business and management | Kinh doanh và quản lý
-consultant | noun | a business consultant | A business consultant advised the small company.
-shareholder | noun | a major shareholder | The major shareholder voted against the plan.
-operator | noun | a tour operator | The tour operator changed the schedule.
-partnership | noun | a business partnership | The two firms formed a business partnership last year.
-corporate | adjective | corporate culture | Corporate culture affects how happy staff are.
-division | noun | the sales division | The sales division met its target this quarter. | 2
-manufacturer | noun | a car manufacturer | The car manufacturer opened a new factory.
-corporation | noun | a large corporation | A large corporation can afford big advertising campaigns.
-output | noun | daily output | The factory doubled its daily output.
-acquisition | noun | a corporate acquisition | The acquisition of the firm was announced on Monday.
-framework | noun | a legal framework | The law sets up a legal framework for trade.
-profile | noun | a customer profile | We built a customer profile from the survey.
-initiative | noun | take the initiative | She took the initiative and organised the meeting.
-priority | noun | a top priority | Safety is our top priority.
-venture | noun | a joint venture | The joint venture will sell phones in Asia.
-incentive | noun | a tax incentive | A tax incentive encourages firms to hire more people.
-segment | noun | a market segment | Young adults are the fastest growing market segment.
-margin | noun | a profit margin | The shop has a small profit margin. | 2
-capability | noun | production capability | The plant has the capability to make ten thousand units.
-headquarters | noun | the company headquarters | The company headquarters is in a small town.
-executive | noun | a senior executive | A senior executive led the meeting.
-sector | noun | the private sector | The private sector created most of the new jobs.
-procedure | noun | a standard procedure | Follow the standard procedure for every complaint.
-component | noun | a key component | Trust is a key component of teamwork.
-commission | noun | earn a commission | Sales staff earn a commission on each sale. | 2
+## 41 | ielts | Business and management | Kinh doanh và quản lý |
+consultant | noun |  | a business consultant | A business consultant advised the small company.
+shareholder | noun |  | a major shareholder | The major shareholder voted against the plan.
+operator | noun |  | a tour operator | The tour operator changed the schedule.
+partnership | noun |  | a business partnership | The two firms formed a business partnership last year.
+corporate | adjective |  | corporate culture | Corporate culture affects how happy staff are.
+division | noun |  | the sales division | The sales division met its target this quarter. | 2
+manufacturer | noun |  | a car manufacturer | The car manufacturer opened a new factory.
+corporation | noun |  | a large corporation | A large corporation can afford big advertising campaigns.
+output | noun |  | daily output | The factory doubled its daily output.
+acquisition | noun |  | a corporate acquisition | The acquisition of the firm was announced on Monday.
+framework | noun |  | a legal framework | The law sets up a legal framework for trade.
+profile | noun |  | a customer profile | We built a customer profile from the survey.
+initiative | noun |  | take the initiative | She took the initiative and organised the meeting.
+priority | noun |  | a top priority | Safety is our top priority.
+venture | noun |  | a joint venture | The joint venture will sell phones in Asia.
+incentive | noun |  | a tax incentive | A tax incentive encourages firms to hire more people.
+segment | noun |  | a market segment | Young adults are the fastest growing market segment.
+margin | noun |  | a profit margin | The shop has a small profit margin. | 2
+capability | noun |  | production capability | The plant has the capability to make ten thousand units.
+headquarters | noun |  | the company headquarters | The company headquarters is in a small town.
+executive | noun |  | a senior executive | A senior executive led the meeting.
+sector | noun |  | the private sector | The private sector created most of the new jobs.
+procedure | noun |  | a standard procedure | Follow the standard procedure for every complaint.
+component | noun |  | a key component | Trust is a key component of teamwork.
+commission | noun |  | earn a commission | Sales staff earn a commission on each sale. | 2
 
-## 42 | ielts | Money and the economy | Tiền bạc và kinh tế
-investment | noun | a long-term investment | A house can be a good long-term investment.
-investor | noun | a private investor | A private investor bought a share of the firm.
-wage | noun | a minimum wage | The government raised the minimum wage.
-salary | noun | an annual salary | Her annual salary is higher than last year.
-pension | noun | a state pension | Many older people live on a state pension.
-mortgage | noun | pay off a mortgage | They hope to pay off their mortgage in ten years.
-deficit | noun | a budget deficit | The country has a large budget deficit.
-expenditure | noun | public expenditure | Public expenditure on schools has grown.
-stake | noun | a large stake | The bank holds a large stake in the company. | 2
-liability | noun | legal liability | The firm accepted liability for the damage.
-compensation | noun | receive compensation | Passengers received compensation for the late flight.
-wealthy | adjective | a wealthy family | A wealthy family gave money to the hospital.
-audit | noun | an annual audit | The annual audit found no serious errors.
-ratio | noun | a high ratio | The school has a high ratio of teachers to students.
-bid | noun | make a bid | Two firms made a bid for the contract.
-welfare | noun | welfare payments | Welfare payments help people who lose their jobs.
-purchase | verb | purchase a ticket | You can purchase a ticket online.
-monetary | adjective | monetary policy | The bank changed its monetary policy to slow prices.
-transaction | noun | a bank transaction | Each bank transaction is checked by the system.
-surplus | noun | a food surplus | The farm sold its food surplus at the market.
-commodity | noun | a valuable commodity | Oil is still a valuable commodity.
-monopoly | noun | have a monopoly | One company had a monopoly on the railway.
-allocation | noun | fair allocation | Fair allocation of seats is needed.
-economist | noun | a leading economist | A leading economist warned about rising prices.
-allocate | verb | allocate funds | The council will allocate funds to new schools.
+## 42 | ielts | Money and the economy | Tiền bạc và kinh tế |
+investment | noun |  | a long-term investment | A house can be a good long-term investment.
+investor | noun |  | a private investor | A private investor bought a share of the firm.
+wage | noun |  | a minimum wage | The government raised the minimum wage.
+salary | noun |  | an annual salary | Her annual salary is higher than last year.
+pension | noun |  | a state pension | Many older people live on a state pension.
+mortgage | noun |  | pay off a mortgage | They hope to pay off their mortgage in ten years.
+deficit | noun |  | a budget deficit | The country has a large budget deficit.
+expenditure | noun |  | public expenditure | Public expenditure on schools has grown.
+stake | noun |  | a large stake | The bank holds a large stake in the company. | 2
+liability | noun |  | legal liability | The firm accepted liability for the damage.
+compensation | noun |  | receive compensation | Passengers received compensation for the late flight.
+wealthy | adjective |  | a wealthy family | A wealthy family gave money to the hospital.
+audit | noun |  | an annual audit | The annual audit found no serious errors.
+ratio | noun |  | a high ratio | The school has a high ratio of teachers to students.
+bid | noun |  | make a bid | Two firms made a bid for the contract.
+welfare | noun |  | welfare payments | Welfare payments help people who lose their jobs.
+purchase | verb |  | purchase a ticket | You can purchase a ticket online.
+monetary | adjective |  | monetary policy | The bank changed its monetary policy to slow prices.
+transaction | noun |  | a bank transaction | Each bank transaction is checked by the system.
+surplus | noun |  | a food surplus | The farm sold its food surplus at the market.
+commodity | noun |  | a valuable commodity | Oil is still a valuable commodity.
+monopoly | noun |  | have a monopoly | One company had a monopoly on the railway.
+allocation | noun |  | fair allocation | Fair allocation of seats is needed.
+economist | noun |  | a leading economist | A leading economist warned about rising prices.
+allocate | verb |  | allocate funds | The council will allocate funds to new schools.
 
-## 43 | ielts | Work and careers | Công việc và sự nghiệp
-employee | noun | a full-time employee | Every full-time employee gets four weeks of leave.
-employer | noun | a good employer | A good employer listens to its staff.
-recruit | verb | recruit new staff | The firm plans to recruit new staff in spring.
-resign | verb | resign from a post | The manager decided to resign from her post.
-dismiss | verb | dismiss a worker | The company had to dismiss two workers. | 2
-personnel | noun | military personnel | All personnel must wear a badge.
-colleague | noun | a close colleague | A close colleague helped me with the report.
-qualification | noun | a professional qualification | A professional qualification helps you find work.
-attendance | noun | regular attendance | Regular attendance is needed to pass the course.
-mentor | noun | a trusted mentor | A trusted mentor guided her first year at work.
-candidate | noun | a strong candidate | She was the strongest candidate for the job.
-consult | verb | consult an expert | You should consult an expert before you decide.
-undertake | verb | undertake a task | They will undertake the task in the summer.
-devote | verb | devote time to | He devotes a lot of time to his studies.
-submit | verb | submit an application | Submit your application before the end of the month. | 2
-fulfill | verb | fulfill a promise | The company fulfilled its promise to create jobs.
-evaluate | verb | evaluate a program | Experts will evaluate the program after one year.
-competence | noun | professional competence | The test checks basic professional competence.
-coordinate | verb | coordinate a team | She coordinates a team of ten volunteers.
-novice | noun | a complete novice | I was a complete novice when I started the job.
-practitioner | noun | a medical practitioner | A medical practitioner must keep learning new methods.
-expertise | noun | technical expertise | The job needs technical expertise in computers.
-peer | noun | peer review | Peer review improves the quality of the work.
-tutor | noun | a private tutor | A private tutor helped him pass the exam.
-lecturer | noun | a university lecturer | The university lecturer explained the theory clearly.
+## 43 | ielts | Work and careers | Công việc và sự nghiệp |
+employee | noun |  | a full-time employee | Every full-time employee gets four weeks of leave.
+employer | noun |  | a good employer | A good employer listens to its staff.
+recruit | verb |  | recruit new staff | The firm plans to recruit new staff in spring.
+resign | verb |  | resign from a post | The manager decided to resign from her post.
+dismiss | verb |  | dismiss a worker | The company had to dismiss two workers. | 2
+personnel | noun |  | military personnel | All personnel must wear a badge.
+colleague | noun |  | a close colleague | A close colleague helped me with the report.
+qualification | noun |  | a professional qualification | A professional qualification helps you find work.
+attendance | noun |  | regular attendance | Regular attendance is needed to pass the course.
+mentor | noun |  | a trusted mentor | A trusted mentor guided her first year at work.
+candidate | noun |  | a strong candidate | She was the strongest candidate for the job.
+consult | verb |  | consult an expert | You should consult an expert before you decide.
+undertake | verb |  | undertake a task | They will undertake the task in the summer.
+devote | verb |  | devote time to | He devotes a lot of time to his studies.
+submit | verb |  | submit an application | Submit your application before the end of the month. | 2
+fulfill | verb |  | fulfill a promise | The company fulfilled its promise to create jobs.
+evaluate | verb |  | evaluate a program | Experts will evaluate the program after one year.
+competence | noun |  | professional competence | The test checks basic professional competence.
+coordinate | verb |  | coordinate a team | She coordinates a team of ten volunteers.
+novice | noun |  | a complete novice | I was a complete novice when I started the job.
+practitioner | noun |  | a medical practitioner | A medical practitioner must keep learning new methods.
+expertise | noun |  | technical expertise | The job needs technical expertise in computers.
+peer | noun |  | peer review | Peer review improves the quality of the work.
+tutor | noun |  | a private tutor | A private tutor helped him pass the exam.
+lecturer | noun |  | a university lecturer | The university lecturer explained the theory clearly.
 
-## 44 | ielts | Politics and government | Chính trị và chính phủ
-federal | adjective | a federal law | A federal law applies to all states.
-elect | verb | elect a leader | Citizens elect a leader every four years.
-presidential | adjective | a presidential election | The presidential election attracted many young voters.
-revolution | noun | an industrial revolution | The industrial revolution changed how people worked.
-regime | noun | a strict regime | The strict regime limited free speech.
-minister | noun | the prime minister | The prime minister spoke about the new tax.
-voter | noun | a young voter | A young voter must register before the election.
-troop | noun | send troops | The government decided to send troops to help.
-treaty | noun | sign a treaty | Both countries signed a treaty on trade.
-alliance | noun | form an alliance | The parties formed an alliance to win the vote.
-sanction | noun | impose sanctions | Several countries imposed sanctions on the regime.
-amendment | noun | pass an amendment | Parliament passed an amendment to the law.
-ideology | noun | a political ideology | A political ideology shapes how a party acts.
-nationalism | noun | rising nationalism | Rising nationalism worried some neighbours.
-liberal | adjective | liberal views | She has liberal views on education.
-radical | adjective | a radical change | The mayor promised a radical change to transport.
-conventional | adjective | conventional wisdom | Conventional wisdom says that taxes should not rise.
-dominate | verb | dominate the debate | One party continues to dominate the debate.
-impose | verb | impose a tax | The city may impose a tax on plastic bags.
-consensus | noun | reach a consensus | The group reached a consensus after a long talk.
-controversy | noun | cause controversy | The plan caused controversy in the town.
-dispute | noun | a bitter dispute | A bitter dispute over land lasted for years.
-campaign | verb | campaign for change | Students campaign for change on campus.
-politically | adverb | politically active | Many young people are politically active online.
-elite | noun | a small elite | A small elite controlled most of the land.
+## 44 | ielts | Politics and government | Chính trị và chính phủ |
+federal | adjective |  | a federal law | A federal law applies to all states.
+elect | verb |  | elect a leader | Citizens elect a leader every four years.
+presidential | adjective |  | a presidential election | The presidential election attracted many young voters.
+revolution | noun |  | an industrial revolution | The industrial revolution changed how people worked.
+regime | noun |  | a strict regime | The strict regime limited free speech.
+minister | noun |  | the prime minister | The prime minister spoke about the new tax.
+voter | noun |  | a young voter | A young voter must register before the election.
+troop | noun |  | send troops | The government decided to send troops to help.
+treaty | noun |  | sign a treaty | Both countries signed a treaty on trade.
+alliance | noun |  | form an alliance | The parties formed an alliance to win the vote.
+sanction | noun |  | impose sanctions | Several countries imposed sanctions on the regime.
+amendment | noun |  | pass an amendment | Parliament passed an amendment to the law.
+ideology | noun |  | a political ideology | A political ideology shapes how a party acts.
+nationalism | noun |  | rising nationalism | Rising nationalism worried some neighbours.
+liberal | adjective |  | liberal views | She has liberal views on education.
+radical | adjective |  | a radical change | The mayor promised a radical change to transport.
+conventional | adjective |  | conventional wisdom | Conventional wisdom says that taxes should not rise.
+dominate | verb |  | dominate the debate | One party continues to dominate the debate.
+impose | verb |  | impose a tax | The city may impose a tax on plastic bags.
+consensus | noun |  | reach a consensus | The group reached a consensus after a long talk.
+controversy | noun |  | cause controversy | The plan caused controversy in the town.
+dispute | noun |  | a bitter dispute | A bitter dispute over land lasted for years.
+campaign | verb |  | campaign for change | Students campaign for change on campus.
+politically | adverb |  | politically active | Many young people are politically active online.
+elite | noun |  | a small elite | A small elite controlled most of the land.
 
-## 45 | ielts | Law, rights and ethics | Luật pháp, quyền và đạo đức
-jury | noun | a jury member | A jury member must listen to all the evidence.
-civilian | noun | a civilian | Civilians were moved to a safe area.
-immigrant | noun | an immigrant family | An immigrant family opened the small shop.
-refugee | noun | a refugee camp | The refugee camp gave food to thousands of people.
-divorce | noun | a divorce rate | The divorce rate has fallen in recent years.
-legitimate | adjective | a legitimate reason | You need a legitimate reason to miss the exam.
-consent | noun | written consent | Parents must give written consent for the trip.
-corruption | noun | fight corruption | The new law aims to fight corruption.
-morality | noun | public morality | Public morality changes over time.
-virtue | noun | a great virtue | Patience is a great virtue for a teacher.
-ethical | adjective | an ethical issue | Animal testing is an ethical issue for many people.
-ethics | noun | medical ethics | Medical ethics protect the rights of patients.
-comply | verb | comply with rules | All shops must comply with safety rules.
-allege | verb | allege a crime | The report alleges that the firm broke the law.
-justification | noun | a strong justification | There is no strong justification for the delay.
-enforcement | noun | law enforcement | Law enforcement officers checked every vehicle.
-offense | noun | a minor offense | Parking here is a minor offense.
-neglect | verb | neglect a duty | Parents must not neglect their children.
-abuse | verb | abuse power | Leaders should never abuse their power.
-detect | verb | detect a problem | The system can detect a problem very early.
-exclude | verb | exclude a group | The rule does not exclude any group of people.
-withdraw | verb | withdraw an offer | The bank had to withdraw its offer.
-clause | noun | a contract clause | A clause in the contract protects the buyer.
-advocate | verb | advocate reform | The group advocates reform of the prison system.
-stereotype | noun | a common stereotype | The film breaks a common stereotype about older people.
+## 45 | ielts | Law, rights and ethics | Luật pháp, quyền và đạo đức |
+jury | noun |  | a jury member | A jury member must listen to all the evidence.
+civilian | noun |  | a civilian | Civilians were moved to a safe area.
+immigrant | noun |  | an immigrant family | An immigrant family opened the small shop.
+refugee | noun |  | a refugee camp | The refugee camp gave food to thousands of people.
+divorce | noun |  | a divorce rate | The divorce rate has fallen in recent years.
+legitimate | adjective |  | a legitimate reason | You need a legitimate reason to miss the exam.
+consent | noun |  | written consent | Parents must give written consent for the trip.
+corruption | noun |  | fight corruption | The new law aims to fight corruption.
+morality | noun |  | public morality | Public morality changes over time.
+virtue | noun |  | a great virtue | Patience is a great virtue for a teacher.
+ethical | adjective |  | an ethical issue | Animal testing is an ethical issue for many people.
+ethics | noun |  | medical ethics | Medical ethics protect the rights of patients.
+comply | verb |  | comply with rules | All shops must comply with safety rules.
+allege | verb |  | allege a crime | The report alleges that the firm broke the law.
+justification | noun |  | a strong justification | There is no strong justification for the delay.
+enforcement | noun |  | law enforcement | Law enforcement officers checked every vehicle.
+offense | noun |  | a minor offense | Parking here is a minor offense.
+neglect | verb |  | neglect a duty | Parents must not neglect their children.
+abuse | verb |  | abuse power | Leaders should never abuse their power.
+detect | verb |  | detect a problem | The system can detect a problem very early.
+exclude | verb |  | exclude a group | The rule does not exclude any group of people.
+withdraw | verb |  | withdraw an offer | The bank had to withdraw its offer.
+clause | noun |  | a contract clause | A clause in the contract protects the buyer.
+advocate | verb |  | advocate reform | The group advocates reform of the prison system.
+stereotype | noun |  | a common stereotype | The film breaks a common stereotype about older people.
 
-## 46 | ielts | Society and culture | Xã hội và văn hóa
-ethnic | adjective | an ethnic group | Each ethnic group has its own festivals.
-tribe | noun | a local tribe | A local tribe lives near the river.
-legend | noun | an old legend | An old legend explains the name of the lake.
-ritual | noun | a daily ritual | Making tea is a daily ritual in her home.
-indigenous | adjective | indigenous people | Indigenous people have lived here for thousands of years.
-colony | noun | a former colony | The island is a former colony of Spain.
-colonial | adjective | the colonial period | Many old buildings date from the colonial period.
-inclusion | noun | social inclusion | Social inclusion helps every child feel welcome.
-hierarchy | noun | a strict hierarchy | The firm has a strict hierarchy of managers.
-inequality | noun | income inequality | Income inequality has grown in many countries.
-norm | noun | a social norm | Shaking hands is a social norm in many places.
-collective | adjective | a collective decision | The village made a collective decision to build a school.
-anthropology | noun | study anthropology | She studies anthropology at university.
-archaeology | noun | field archaeology | Field archaeology needs patience and care.
-credibility | noun | lose credibility | The newspaper lost credibility after the false story.
-aesthetic | adjective | aesthetic value | The building has great aesthetic value.
-community | noun | a local community | The local community raised money for a new park.
-domestic | adjective | domestic flights | Domestic flights are cheaper than international ones.
-migration | noun | mass migration | Mass migration changed the city quickly.
-mobility | noun | social mobility | Education can increase social mobility.
-noble | adjective | a noble cause | Helping the poor is a noble cause.
-servant | noun | a household servant | A household servant opened the door.
-veteran | noun | a war veteran | A war veteran spoke at the school. | 2
-contemporary | adjective | contemporary art | The gallery shows contemporary art from Asia.
-tolerance | noun | religious tolerance | Religious tolerance helps people live in peace.
+## 46 | ielts | Society and culture | Xã hội và văn hóa |
+ethnic | adjective |  | an ethnic group | Each ethnic group has its own festivals.
+tribe | noun |  | a local tribe | A local tribe lives near the river.
+legend | noun |  | an old legend | An old legend explains the name of the lake.
+ritual | noun |  | a daily ritual | Making tea is a daily ritual in her home.
+indigenous | adjective |  | indigenous people | Indigenous people have lived here for thousands of years.
+colony | noun |  | a former colony | The island is a former colony of Spain.
+colonial | adjective |  | the colonial period | Many old buildings date from the colonial period.
+inclusion | noun |  | social inclusion | Social inclusion helps every child feel welcome.
+hierarchy | noun |  | a strict hierarchy | The firm has a strict hierarchy of managers.
+inequality | noun |  | income inequality | Income inequality has grown in many countries.
+norm | noun |  | a social norm | Shaking hands is a social norm in many places.
+collective | adjective |  | a collective decision | The village made a collective decision to build a school.
+anthropology | noun |  | study anthropology | She studies anthropology at university.
+archaeology | noun |  | field archaeology | Field archaeology needs patience and care.
+credibility | noun |  | lose credibility | The newspaper lost credibility after the false story.
+aesthetic | adjective |  | aesthetic value | The building has great aesthetic value.
+community | noun |  | a local community | The local community raised money for a new park.
+domestic | adjective |  | domestic flights | Domestic flights are cheaper than international ones.
+migration | noun |  | mass migration | Mass migration changed the city quickly.
+mobility | noun |  | social mobility | Education can increase social mobility.
+noble | adjective |  | a noble cause | Helping the poor is a noble cause.
+servant | noun |  | a household servant | A household servant opened the door.
+veteran | noun |  | a war veteran | A war veteran spoke at the school. | 2
+contemporary | adjective |  | contemporary art | The gallery shows contemporary art from Asia.
+tolerance | noun |  | religious tolerance | Religious tolerance helps people live in peace.
 
-## 47 | ielts | Health and medicine | Sức khỏe và y học
-physician | noun | a family physician | A family physician checked her blood pressure.
-acute | adjective | acute pain | He felt acute pain in his back.
-infect | verb | infect other people | The virus can infect other people.
-dose | noun | a daily dose | Take one daily dose with a glass of water.
-prevalence | noun | high prevalence | The study found a high prevalence of stress among students.
-injection | noun | a flu injection | Most people get a flu injection in autumn.
-vitamin | noun | vitamin C | Oranges are rich in vitamin C.
-disorder | noun | a sleep disorder | A sleep disorder can affect school results.
-incidence | noun | rising incidence | The incidence of flu rises sharply in winter.
-respiratory | adjective | respiratory problems | Smoke can cause respiratory problems.
-pregnancy | noun | during pregnancy | Eat well during pregnancy.
-decay | verb | decay quickly | Sugar can make teeth decay quickly.
-diagnosis | noun | an early diagnosis | An early diagnosis can save a life.
-mortality | noun | infant mortality | Infant mortality has fallen sharply.
-chronic | adjective | a chronic illness | A chronic illness can last for many years.
-immune | adjective | the immune system | Sleep helps the immune system fight disease.
-hormone | noun | a growth hormone | A growth hormone helps children grow.
-trauma | noun | emotional trauma | Emotional trauma can last for years.
-fatigue | noun | extreme fatigue | Extreme fatigue is a sign of stress.
-psychiatric | adjective | psychiatric care | The hospital offers psychiatric care.
-donor | noun | a blood donor | A blood donor gives about half a litre.
-absorption | noun | water absorption | Water absorption is slow in hard soil.
-surgical | adjective | surgical tools | Surgical tools must be very clean.
-epidemic | noun | a flu epidemic | A flu epidemic closed several schools.
-antibiotic | noun | take antibiotics | Antibiotics do not work against a cold.
+## 47 | ielts | Health and medicine | Sức khỏe và y học |
+physician | noun |  | a family physician | A family physician checked her blood pressure.
+acute | adjective |  | acute pain | He felt acute pain in his back.
+infect | verb |  | infect other people | The virus can infect other people.
+dose | noun |  | a daily dose | Take one daily dose with a glass of water.
+prevalence | noun |  | high prevalence | The study found a high prevalence of stress among students.
+injection | noun |  | a flu injection | Most people get a flu injection in autumn.
+vitamin | noun |  | vitamin C | Oranges are rich in vitamin C.
+disorder | noun |  | a sleep disorder | A sleep disorder can affect school results.
+incidence | noun |  | rising incidence | The incidence of flu rises sharply in winter.
+respiratory | adjective |  | respiratory problems | Smoke can cause respiratory problems.
+pregnancy | noun |  | during pregnancy | Eat well during pregnancy.
+decay | verb |  | decay quickly | Sugar can make teeth decay quickly.
+diagnosis | noun |  | an early diagnosis | An early diagnosis can save a life.
+mortality | noun |  | infant mortality | Infant mortality has fallen sharply.
+chronic | adjective |  | a chronic illness | A chronic illness can last for many years.
+immune | adjective |  | the immune system | Sleep helps the immune system fight disease.
+hormone | noun |  | a growth hormone | A growth hormone helps children grow.
+trauma | noun |  | emotional trauma | Emotional trauma can last for years.
+fatigue | noun |  | extreme fatigue | Extreme fatigue is a sign of stress.
+psychiatric | adjective |  | psychiatric care | The hospital offers psychiatric care.
+donor | noun |  | a blood donor | A blood donor gives about half a litre.
+absorption | noun |  | water absorption | Water absorption is slow in hard soil.
+surgical | adjective |  | surgical tools | Surgical tools must be very clean.
+epidemic | noun |  | a flu epidemic | A flu epidemic closed several schools.
+antibiotic | noun |  | take antibiotics | Antibiotics do not work against a cold.
 
-## 48 | ielts | Biology and nature | Sinh học và thiên nhiên
-species | noun | an endangered species | The tiger is an endangered species.
-instinct | noun | animal instinct | Animal instinct tells birds when to fly south.
-innate | adjective | an innate ability | Some children have an innate ability for music.
-specimen | noun | a rare specimen | The museum keeps a rare specimen of a butterfly.
-niche | noun | an ecological niche | Each species fills an ecological niche.
-flesh | noun | soft flesh | The flesh of the fruit is sweet and soft.
-sensory | adjective | sensory experience | Touch is an important sensory experience for babies.
-offspring | noun | produce offspring | Many fish produce thousands of offspring.
-mutation | noun | a genetic mutation | A genetic mutation changed the colour of the fur.
-evolve | verb | evolve over time | Species evolve over millions of years.
-evolutionary | adjective | evolutionary biology | Evolutionary biology explains how species change.
-predator | noun | a natural predator | The island has no natural predator.
-prey | noun | hunt prey | The eagle hunts its prey from high above.
-migrate | verb | migrate south | Many birds migrate south in autumn.
-carrier | noun | an air carrier | The air carrier cancelled two flights.
-fossil | noun | a dinosaur fossil | Scientists found a fossil of a small fish.
-vegetation | noun | dense vegetation | Dense vegetation covers the hills.
-biodiversity | noun | protect biodiversity | National parks protect biodiversity.
-pesticide | noun | use pesticide | Some farmers use pesticide on their crops.
-irrigation | noun | an irrigation system | An irrigation system brings water to the fields.
-plantation | noun | a tea plantation | We visited a tea plantation in the hills.
-reproduction | noun | sexual reproduction | Sexual reproduction mixes the genes of two parents.
-fertility | noun | a falling fertility rate | The country has a falling fertility rate.
-adaptation | noun | an adaptation to cold | Thick fur is an adaptation to cold weather.
-dependence | noun | heavy dependence | The country has a heavy dependence on imported food.
+## 48 | ielts | Biology and nature | Sinh học và thiên nhiên |
+species | noun |  | an endangered species | The tiger is an endangered species.
+instinct | noun |  | animal instinct | Animal instinct tells birds when to fly south.
+innate | adjective |  | an innate ability | Some children have an innate ability for music.
+specimen | noun |  | a rare specimen | The museum keeps a rare specimen of a butterfly.
+niche | noun |  | an ecological niche | Each species fills an ecological niche.
+flesh | noun |  | soft flesh | The flesh of the fruit is sweet and soft.
+sensory | adjective |  | sensory experience | Touch is an important sensory experience for babies.
+offspring | noun |  | produce offspring | Many fish produce thousands of offspring.
+mutation | noun |  | a genetic mutation | A genetic mutation changed the colour of the fur.
+evolve | verb |  | evolve over time | Species evolve over millions of years.
+evolutionary | adjective |  | evolutionary biology | Evolutionary biology explains how species change.
+predator | noun |  | a natural predator | The island has no natural predator.
+prey | noun |  | hunt prey | The eagle hunts its prey from high above.
+migrate | verb |  | migrate south | Many birds migrate south in autumn.
+carrier | noun |  | an air carrier | The air carrier cancelled two flights.
+fossil | noun |  | a dinosaur fossil | Scientists found a fossil of a small fish.
+vegetation | noun |  | dense vegetation | Dense vegetation covers the hills.
+biodiversity | noun |  | protect biodiversity | National parks protect biodiversity.
+pesticide | noun |  | use pesticide | Some farmers use pesticide on their crops.
+irrigation | noun |  | an irrigation system | An irrigation system brings water to the fields.
+plantation | noun |  | a tea plantation | We visited a tea plantation in the hills.
+reproduction | noun |  | sexual reproduction | Sexual reproduction mixes the genes of two parents.
+fertility | noun |  | a falling fertility rate | The country has a falling fertility rate.
+adaptation | noun |  | an adaptation to cold | Thick fur is an adaptation to cold weather.
+dependence | noun |  | heavy dependence | The country has a heavy dependence on imported food.
 
-## 49 | ielts | Science, numbers and measurement | Khoa học, số liệu và đo lường
-dimension | noun | a new dimension | The internet gave news a new dimension. | 2
-equation | noun | solve an equation | Students must solve the equation in one minute.
-density | noun | population density | Population density is high in the capital.
-fluid | noun | a clear fluid | A clear fluid leaked from the pipe.
-particle | noun | a tiny particle | A tiny particle of dust got into the machine.
-velocity | noun | high velocity | The ball moved at high velocity.
-intensity | noun | the intensity of light | The intensity of the light hurt my eyes.
-duration | noun | trip duration | The duration of the trip is about three hours.
-spectrum | noun | a wide spectrum | The shop sells a wide spectrum of products.
-magnitude | noun | great magnitude | Nobody understood the magnitude of the problem.
-gradient | noun | a steep gradient | The road has a steep gradient.
-rotation | noun | Earth rotation | The rotation of the Earth gives us day and night.
-vertical | adjective | a vertical line | Draw a vertical line on the chart.
-horizontal | adjective | the horizontal axis | The horizontal axis shows the years.
-linear | adjective | linear growth | The graph shows linear growth over ten years.
-finite | adjective | finite resources | Oil is a finite resource and will run out.
-infinite | adjective | an infinite number | There is an infinite number of points on a line.
-minimal | adjective | minimal damage | The storm caused minimal damage.
-optimal | adjective | optimal conditions | The plant grows well in optimal conditions.
-thermal | adjective | thermal energy | The device turns thermal energy into power.
-magnetic | adjective | a magnetic field | A magnetic field surrounds the Earth.
-gravity | noun | the force of gravity | The force of gravity keeps us on the ground.
-momentum | noun | gain momentum | The campaign began to gain momentum.
-threshold | noun | cross a threshold | Prices crossed a threshold that few families could afford.
-deviation | noun | a small deviation | A small deviation from the plan cost two days.
+## 49 | ielts | Science, numbers and measurement | Khoa học, số liệu và đo lường |
+dimension | noun |  | a new dimension | The internet gave news a new dimension. | 2
+equation | noun |  | solve an equation | Students must solve the equation in one minute.
+density | noun |  | population density | Population density is high in the capital.
+fluid | noun |  | a clear fluid | A clear fluid leaked from the pipe.
+particle | noun |  | a tiny particle | A tiny particle of dust got into the machine.
+velocity | noun |  | high velocity | The ball moved at high velocity.
+intensity | noun |  | the intensity of light | The intensity of the light hurt my eyes.
+duration | noun |  | trip duration | The duration of the trip is about three hours.
+spectrum | noun |  | a wide spectrum | The shop sells a wide spectrum of products.
+magnitude | noun |  | great magnitude | Nobody understood the magnitude of the problem.
+gradient | noun |  | a steep gradient | The road has a steep gradient.
+rotation | noun |  | Earth rotation | The rotation of the Earth gives us day and night.
+vertical | adjective |  | a vertical line | Draw a vertical line on the chart.
+horizontal | adjective |  | the horizontal axis | The horizontal axis shows the years.
+linear | adjective |  | linear growth | The graph shows linear growth over ten years.
+finite | adjective |  | finite resources | Oil is a finite resource and will run out.
+infinite | adjective |  | an infinite number | There is an infinite number of points on a line.
+minimal | adjective |  | minimal damage | The storm caused minimal damage.
+optimal | adjective |  | optimal conditions | The plant grows well in optimal conditions.
+thermal | adjective |  | thermal energy | The device turns thermal energy into power.
+magnetic | adjective |  | a magnetic field | A magnetic field surrounds the Earth.
+gravity | noun |  | the force of gravity | The force of gravity keeps us on the ground.
+momentum | noun |  | gain momentum | The campaign began to gain momentum.
+threshold | noun |  | cross a threshold | Prices crossed a threshold that few families could afford.
+deviation | noun |  | a small deviation | A small deviation from the plan cost two days.
 
-## 50 | ielts | Technology and data | Công nghệ và dữ liệu
-data | noun | collect data | The team will collect data from two hundred families.
-domain | noun | a web domain | She bought a web domain for her blog.
-aircraft | noun | a passenger aircraft | A passenger aircraft landed an hour late.
-algorithm | noun | a search algorithm | A search algorithm ranks the results.
-variant | noun | a new variant | A new variant of the virus appeared last year.
-edit | verb | edit a document | You can edit the document on your phone.
-catalog | noun | an online catalog | The online catalog lists all the books.
-module | noun | a training module | Each training module takes about an hour.
-compute | verb | compute the total | The program will compute the total cost.
-coverage | noun | news coverage | News coverage of the match lasted all day.
-simulation | noun | a computer simulation | A computer simulation predicted the traffic flow.
-interface | noun | a user interface | The app has a simple user interface.
-protocol | noun | a safety protocol | Follow the safety protocol in the laboratory.
-configuration | noun | a system configuration | Check the system configuration before you start.
-utility | noun | practical utility | The tool has little practical utility.
-processor | noun | a fast processor | A fast processor makes the laptop quicker.
-binary | adjective | in binary code | Computers store data in binary code.
-encode | verb | encode a message | The software will encode the message.
-transmit | verb | transmit a signal | The tower can transmit a signal over long distances.
-node | noun | a network node | Each network node stores a copy of the file.
-specification | noun | a technical specification | Read the technical specification before you buy.
-activate | verb | activate an account | Click the link to activate your account.
-detection | noun | early detection | Early detection of errors saves money.
-gear | noun | camping gear | Pack your camping gear the night before.
-external | adjective | an external drive | Save the files on an external drive.
+## 50 | ielts | Technology and data | Công nghệ và dữ liệu |
+data | noun |  | collect data | The team will collect data from two hundred families.
+domain | noun |  | a web domain | She bought a web domain for her blog.
+aircraft | noun |  | a passenger aircraft | A passenger aircraft landed an hour late.
+algorithm | noun |  | a search algorithm | A search algorithm ranks the results.
+variant | noun |  | a new variant | A new variant of the virus appeared last year.
+edit | verb |  | edit a document | You can edit the document on your phone.
+catalog | noun |  | an online catalog | The online catalog lists all the books.
+module | noun |  | a training module | Each training module takes about an hour.
+compute | verb |  | compute the total | The program will compute the total cost.
+coverage | noun |  | news coverage | News coverage of the match lasted all day.
+simulation | noun |  | a computer simulation | A computer simulation predicted the traffic flow.
+interface | noun |  | a user interface | The app has a simple user interface.
+protocol | noun |  | a safety protocol | Follow the safety protocol in the laboratory.
+configuration | noun |  | a system configuration | Check the system configuration before you start.
+utility | noun |  | practical utility | The tool has little practical utility.
+processor | noun |  | a fast processor | A fast processor makes the laptop quicker.
+binary | adjective |  | in binary code | Computers store data in binary code.
+encode | verb |  | encode a message | The software will encode the message.
+transmit | verb |  | transmit a signal | The tower can transmit a signal over long distances.
+node | noun |  | a network node | Each network node stores a copy of the file.
+specification | noun |  | a technical specification | Read the technical specification before you buy.
+activate | verb |  | activate an account | Click the link to activate your account.
+detection | noun |  | early detection | Early detection of errors saves money.
+gear | noun |  | camping gear | Pack your camping gear the night before.
+external | adjective |  | an external drive | Save the files on an external drive.
 
-## 51 | ielts | Change and process | Thay đổi và quá trình
-transition | noun | a smooth transition | The school planned a smooth transition to online lessons.
-expansion | noun | rapid expansion | The firm saw rapid expansion in Asia.
-extension | noun | an extension of time | She asked for an extension of time for the essay.
-alter | verb | alter a plan | We had to alter the plan at the last minute.
-reverse | verb | reverse a decision | The court did not reverse its decision. | 2
-adjustment | noun | a small adjustment | A small adjustment made the machine quieter.
-modification | noun | a minor modification | A minor modification improved the design.
-emergence | noun | rapid emergence | The emergence of a new trend surprised experts.
-variation | noun | a slight variation | There was a slight variation in the results.
-merge | verb | merge two companies | Plans to merge two companies were cancelled.
-replacement | noun | a replacement part | A replacement part arrives on Friday.
-breakdown | noun | a breakdown in talks | A breakdown in talks led to a strike.
-accumulate | verb | accumulate wealth | Some people accumulate wealth very quickly.
-orientation | noun | an orientation day | Students attend an orientation day in their first week.
-initiate | verb | initiate a change | The manager decided to initiate a change in the team.
-formation | noun | group formation | The formation of a new group took a month.
-progression | noun | a natural progression | There is a natural progression from simple to hard tasks.
-stabilize | verb | stabilize prices | The bank acted to stabilize prices.
-elimination | noun | the elimination of waste | The elimination of waste saved the firm money.
-differentiate | verb | differentiate between | Children learn to differentiate between colours early.
-incorporate | verb | incorporate feedback | Please incorporate the feedback into your next draft.
-facilitate | verb | facilitate learning | Games can facilitate learning in young children.
-overlap | verb | overlap with | The two courses overlap in the first week.
-precede | verb | precede an event | Heavy rain may precede a storm.
-subsequent | adjective | subsequent years | Prices rose again in subsequent years.
+## 51 | ielts | Change and process | Thay đổi và quá trình |
+transition | noun |  | a smooth transition | The school planned a smooth transition to online lessons.
+expansion | noun |  | rapid expansion | The firm saw rapid expansion in Asia.
+extension | noun |  | an extension of time | She asked for an extension of time for the essay.
+alter | verb |  | alter a plan | We had to alter the plan at the last minute.
+reverse | verb |  | reverse a decision | The court did not reverse its decision. | 2
+adjustment | noun |  | a small adjustment | A small adjustment made the machine quieter.
+modification | noun |  | a minor modification | A minor modification improved the design.
+emergence | noun |  | rapid emergence | The emergence of a new trend surprised experts.
+variation | noun |  | a slight variation | There was a slight variation in the results.
+merge | verb |  | merge two companies | Plans to merge two companies were cancelled.
+replacement | noun |  | a replacement part | A replacement part arrives on Friday.
+breakdown | noun |  | a breakdown in talks | A breakdown in talks led to a strike.
+accumulate | verb |  | accumulate wealth | Some people accumulate wealth very quickly.
+orientation | noun |  | an orientation day | Students attend an orientation day in their first week.
+initiate | verb |  | initiate a change | The manager decided to initiate a change in the team.
+formation | noun |  | group formation | The formation of a new group took a month.
+progression | noun |  | a natural progression | There is a natural progression from simple to hard tasks.
+stabilize | verb |  | stabilize prices | The bank acted to stabilize prices.
+elimination | noun |  | the elimination of waste | The elimination of waste saved the firm money.
+differentiate | verb |  | differentiate between | Children learn to differentiate between colours early.
+incorporate | verb |  | incorporate feedback | Please incorporate the feedback into your next draft.
+facilitate | verb |  | facilitate learning | Games can facilitate learning in young children.
+overlap | verb |  | overlap with | The two courses overlap in the first week.
+precede | verb |  | precede an event | Heavy rain may precede a storm.
+subsequent | adjective |  | subsequent years | Prices rose again in subsequent years.
 
-## 52 | ielts | Cause, effect and pressure | Nguyên nhân, kết quả và áp lực
-implication | noun | serious implications | The result has serious implications for farmers.
-outcome | noun | a positive outcome | The talks had a positive outcome.
-reaction | noun | a strong reaction | The news caused a strong reaction online.
-factor | noun | a key factor | Cost was a key factor in the decision.
-stimulate | verb | stimulate growth | Lower taxes may stimulate growth.
-boost | verb | boost confidence | Good results boost confidence in the team.
-exceed | verb | exceed expectations | Sales exceeded expectations this year.
-tackle | verb | tackle a problem | The council plans to tackle the problem of litter.
-cope | verb | cope with stress | Exercise helps students cope with stress.
-yield | verb | yield results | The new method yielded good results. | 2
-threaten | verb | threaten wildlife | Pollution threatens wildlife in the river.
-exhaust | verb | exhaust the runners | The long climb will exhaust even strong runners.
-reinforce | verb | reinforce a message | The poster reinforces the message of the campaign.
-undermine | verb | undermine trust | Rumours can undermine trust in a team.
-interfere | verb | interfere with | Noise can interfere with your sleep.
-induce | verb | induce sleep | Some drugs induce sleep within minutes. | 2
-inhibit | verb | inhibit growth | Cold weather can inhibit the growth of plants.
-exposure | noun | exposure to sunlight | Too much exposure to sunlight can harm the skin.
-impulse | noun | on impulse | He bought the phone on impulse.
-resistance | noun | strong resistance | The plan met strong resistance from residents.
-constraint | noun | a time constraint | Time is the main constraint on this project.
-intervene | verb | intervene early | Teachers should intervene early when a child struggles.
-onset | noun | the onset of winter | The onset of winter slowed the work.
-resolution | noun | a New Year resolution | Her New Year resolution is to read one book a month. | 2
-stimulus | noun | a strong stimulus | A strong stimulus makes the animal react at once.
+## 52 | ielts | Cause, effect and pressure | Nguyên nhân, kết quả và áp lực |
+implication | noun |  | serious implications | The result has serious implications for farmers.
+outcome | noun |  | a positive outcome | The talks had a positive outcome.
+reaction | noun |  | a strong reaction | The news caused a strong reaction online.
+factor | noun |  | a key factor | Cost was a key factor in the decision.
+stimulate | verb |  | stimulate growth | Lower taxes may stimulate growth.
+boost | verb |  | boost confidence | Good results boost confidence in the team.
+exceed | verb |  | exceed expectations | Sales exceeded expectations this year.
+tackle | verb |  | tackle a problem | The council plans to tackle the problem of litter.
+cope | verb |  | cope with stress | Exercise helps students cope with stress.
+yield | verb |  | yield results | The new method yielded good results. | 2
+threaten | verb |  | threaten wildlife | Pollution threatens wildlife in the river.
+exhaust | verb |  | exhaust the runners | The long climb will exhaust even strong runners.
+reinforce | verb |  | reinforce a message | The poster reinforces the message of the campaign.
+undermine | verb |  | undermine trust | Rumours can undermine trust in a team.
+interfere | verb |  | interfere with | Noise can interfere with your sleep.
+induce | verb |  | induce sleep | Some drugs induce sleep within minutes. | 2
+inhibit | verb |  | inhibit growth | Cold weather can inhibit the growth of plants.
+exposure | noun |  | exposure to sunlight | Too much exposure to sunlight can harm the skin.
+impulse | noun |  | on impulse | He bought the phone on impulse.
+resistance | noun |  | strong resistance | The plan met strong resistance from residents.
+constraint | noun |  | a time constraint | Time is the main constraint on this project.
+intervene | verb |  | intervene early | Teachers should intervene early when a child struggles.
+onset | noun |  | the onset of winter | The onset of winter slowed the work.
+resolution | noun |  | a New Year resolution | Her New Year resolution is to read one book a month. | 2
+stimulus | noun |  | a strong stimulus | A strong stimulus makes the animal react at once.
 
-## 53 | ielts | Describing quality and importance | Mô tả chất lượng và tầm quan trọng
-crucial | adjective | a crucial role | Sleep plays a crucial role in learning.
-vital | adjective | vital information | The leaflet contains vital information about safety.
-fundamental | adjective | a fundamental right | Education is a fundamental right.
-genuine | adjective | a genuine interest | She has a genuine interest in history.
-adequate | adjective | adequate funding | The school needs adequate funding to stay open.
-comprehensive | adjective | a comprehensive guide | The book is a comprehensive guide to the city.
-extensive | adjective | extensive research | The report is based on extensive research.
-distinct | adjective | a distinct difference | There is a distinct difference between the two styles.
-consistent | adjective | consistent results | The method gives consistent results every time.
-relevant | adjective | relevant experience | The job needs relevant experience in sales.
-technical | adjective | technical skills | Technical skills are in high demand.
-constant | adjective | constant noise | Constant noise made it hard to study.
-multiple | adjective | multiple choice | The test is multiple choice.
-prior | adjective | prior knowledge | You need no prior knowledge to join the course.
-primary | adjective | the primary reason | Cost is the primary reason for the change.
-secondary | adjective | a secondary issue | Price is a secondary issue for most buyers.
-obscure | adjective | an obscure meaning | The poem has an obscure meaning.
-adverse | adjective | adverse weather | Adverse weather delayed the flight.
-subtle | adjective | a subtle change | There was a subtle change in her voice.
-trivial | adjective | a trivial matter | The mistake was a trivial matter.
-sensible | adjective | a sensible choice | Taking the train is a sensible choice.
-bizarre | adjective | a bizarre story | He told a bizarre story about his trip.
-straightforward | adjective | a straightforward task | The task was straightforward and took ten minutes.
-influential | adjective | an influential book | It is an influential book on education.
-profound | adjective | a profound effect | The teacher had a profound effect on her life.
+## 53 | ielts | Describing quality and importance | Mô tả chất lượng và tầm quan trọng |
+crucial | adjective |  | a crucial role | Sleep plays a crucial role in learning.
+vital | adjective |  | vital information | The leaflet contains vital information about safety.
+fundamental | adjective |  | a fundamental right | Education is a fundamental right.
+genuine | adjective |  | a genuine interest | She has a genuine interest in history.
+adequate | adjective |  | adequate funding | The school needs adequate funding to stay open.
+comprehensive | adjective |  | a comprehensive guide | The book is a comprehensive guide to the city.
+extensive | adjective |  | extensive research | The report is based on extensive research.
+distinct | adjective |  | a distinct difference | There is a distinct difference between the two styles.
+consistent | adjective |  | consistent results | The method gives consistent results every time.
+relevant | adjective |  | relevant experience | The job needs relevant experience in sales.
+technical | adjective |  | technical skills | Technical skills are in high demand.
+constant | adjective |  | constant noise | Constant noise made it hard to study.
+multiple | adjective |  | multiple choice | The test is multiple choice.
+prior | adjective |  | prior knowledge | You need no prior knowledge to join the course.
+primary | adjective |  | the primary reason | Cost is the primary reason for the change.
+secondary | adjective |  | a secondary issue | Price is a secondary issue for most buyers.
+obscure | adjective |  | an obscure meaning | The poem has an obscure meaning.
+adverse | adjective |  | adverse weather | Adverse weather delayed the flight.
+subtle | adjective |  | a subtle change | There was a subtle change in her voice.
+trivial | adjective |  | a trivial matter | The mistake was a trivial matter.
+sensible | adjective |  | a sensible choice | Taking the train is a sensible choice.
+bizarre | adjective |  | a bizarre story | He told a bizarre story about his trip.
+straightforward | adjective |  | a straightforward task | The task was straightforward and took ten minutes.
+influential | adjective |  | an influential book | It is an influential book on education.
+profound | adjective |  | a profound effect | The teacher had a profound effect on her life.
 
-## 54 | ielts | Adverbs for essays and reports | Trạng từ cho bài luận và báo cáo
-significantly | adverb | rise significantly | Prices rose significantly in the last year.
-somewhat | adverb | somewhat different | The second plan is somewhat different from the first.
-effectively | adverb | work effectively | The team works effectively under pressure.
-originally | adverb | originally built | The bridge was originally built in 1950.
-virtually | adverb | virtually impossible | It is virtually impossible to finish in one day.
-respectively | adverb | A and B respectively | Sales rose ten and twelve percent in March and April respectively.
-ultimately | adverb | ultimately responsible | Ultimately, the manager is responsible for the decision.
-precisely | adverb | precisely what | That is precisely what the data show.
-literally | adverb | literally true | The statement is not literally true.
-dramatically | adverb | fall dramatically | Sales fell dramatically after the price rise.
-potentially | adverb | potentially harmful | The chemical is potentially harmful to fish.
-regardless | adverb | regardless of cost | The school accepts all students regardless of income.
-firstly | adverb | firstly, then | Firstly, we need to define the key terms.
-reasonably | adverb | reasonably priced | The hotel is reasonably priced for the area.
-essentially | adverb | essentially the same | The two reports are essentially the same.
-sufficiently | adverb | sufficiently large | The sample was not sufficiently large.
-independently | adverb | work independently | Students work independently on the project.
-strictly | adverb | strictly forbidden | Smoking is strictly forbidden in the building. | 2
-readily | adverb | readily available | Fresh fruit is readily available in the market.
-separately | adverb | treated separately | Each case is treated separately.
-likewise | adverb | and likewise | Cars cause pollution. Likewise, factories do.
-broadly | adverb | broadly similar | The results were broadly similar in both cities.
-deliberately | adverb | deliberately ignore | He deliberately ignored the warning.
-specifically | adverb | specifically designed | The course is specifically designed for beginners.
-previously | adverb | previously unknown | The disease was previously unknown in the area.
+## 54 | ielts | Adverbs for essays and reports | Trạng từ cho bài luận và báo cáo |
+significantly | adverb |  | rise significantly | Prices rose significantly in the last year.
+somewhat | adverb |  | somewhat different | The second plan is somewhat different from the first.
+effectively | adverb |  | work effectively | The team works effectively under pressure.
+originally | adverb |  | originally built | The bridge was originally built in 1950.
+virtually | adverb |  | virtually impossible | It is virtually impossible to finish in one day.
+respectively | adverb |  | A and B respectively | Sales rose ten and twelve percent in March and April respectively.
+ultimately | adverb |  | ultimately responsible | Ultimately, the manager is responsible for the decision.
+precisely | adverb |  | precisely what | That is precisely what the data show.
+literally | adverb |  | literally true | The statement is not literally true.
+dramatically | adverb |  | fall dramatically | Sales fell dramatically after the price rise.
+potentially | adverb |  | potentially harmful | The chemical is potentially harmful to fish.
+regardless | adverb |  | regardless of cost | The school accepts all students regardless of income.
+firstly | adverb |  | firstly, then | Firstly, we need to define the key terms.
+reasonably | adverb |  | reasonably priced | The hotel is reasonably priced for the area.
+essentially | adverb |  | essentially the same | The two reports are essentially the same.
+sufficiently | adverb |  | sufficiently large | The sample was not sufficiently large.
+independently | adverb |  | work independently | Students work independently on the project.
+strictly | adverb |  | strictly forbidden | Smoking is strictly forbidden in the building. | 2
+readily | adverb |  | readily available | Fresh fruit is readily available in the market.
+separately | adverb |  | treated separately | Each case is treated separately.
+likewise | adverb |  | and likewise | Cars cause pollution. Likewise, factories do.
+broadly | adverb |  | broadly similar | The results were broadly similar in both cities.
+deliberately | adverb |  | deliberately ignore | He deliberately ignored the warning.
+specifically | adverb |  | specifically designed | The course is specifically designed for beginners.
+previously | adverb |  | previously unknown | The disease was previously unknown in the area.
 
-## 55 | ielts | Connectors, prepositions and more adverbs | Từ nối, giới từ và trạng từ khác
-namely | adverb | namely the following | There are two options, namely the bus and the train.
-hence | adverb | and hence | Costs rose, and hence prices went up. | 2
-thereby | adverb | thereby reducing | They cut waste, thereby reducing costs.
-whereas | conjunction | whereas others | Some people like cities, whereas others prefer villages.
-whilst | conjunction | whilst working | She studied whilst working part-time.
-presumably | adverb | presumably because | Presumably, the delay was caused by the weather.
-necessarily | adverb | not necessarily | More expensive does not necessarily mean better.
-critically | adverb | think critically | Students learn to think critically about news. | 2
-actively | adverb | actively involved | Parents are actively involved in the school.
-technically | adverb | technically correct | The answer is technically correct but unclear.
-explicitly | adverb | explicitly stated | The rule is explicitly stated in the contract.
-purely | adverb | purely by chance | They met purely by chance.
-locally | adverb | locally grown | The shop sells locally grown vegetables.
-randomly | adverb | randomly chosen | The students were randomly chosen for the test.
-enormously | adverb | enormously popular | The show was enormously popular with teenagers.
-subsequently | adverb | subsequently found | The error was subsequently found by a student.
-alongside | preposition | alongside the river | The new road runs alongside the river.
-whereby | adverb | a system whereby | They set up a system whereby everyone shares the cost.
-versus | preposition | renting versus buying | The debate was about renting versus buying.
-interestingly | adverb | interestingly enough | Interestingly, the smaller group did better.
-predominantly | adverb | predominantly young | The audience was predominantly young.
-inevitably | adverb | inevitably lead to | Poor planning will inevitably lead to delays.
-fundamentally | adverb | fundamentally different | The two systems are fundamentally different.
-individually | adverb | treated individually | Each patient is treated individually.
-partially | adverb | partially complete | The bridge is only partially complete.
+## 55 | ielts | Connectors, prepositions and more adverbs | Từ nối, giới từ và trạng từ khác |
+namely | adverb |  | namely the following | There are two options, namely the bus and the train.
+hence | adverb |  | and hence | Costs rose, and hence prices went up. | 2
+thereby | adverb |  | thereby reducing | They cut waste, thereby reducing costs.
+whereas | conjunction |  | whereas others | Some people like cities, whereas others prefer villages.
+whilst | conjunction |  | whilst working | She studied whilst working part-time.
+presumably | adverb |  | presumably because | Presumably, the delay was caused by the weather.
+necessarily | adverb |  | not necessarily | More expensive does not necessarily mean better.
+critically | adverb |  | think critically | Students learn to think critically about news. | 2
+actively | adverb |  | actively involved | Parents are actively involved in the school.
+technically | adverb |  | technically correct | The answer is technically correct but unclear.
+explicitly | adverb |  | explicitly stated | The rule is explicitly stated in the contract.
+purely | adverb |  | purely by chance | They met purely by chance.
+locally | adverb |  | locally grown | The shop sells locally grown vegetables.
+randomly | adverb |  | randomly chosen | The students were randomly chosen for the test.
+enormously | adverb |  | enormously popular | The show was enormously popular with teenagers.
+subsequently | adverb |  | subsequently found | The error was subsequently found by a student.
+alongside | preposition |  | alongside the river | The new road runs alongside the river.
+whereby | adverb |  | a system whereby | They set up a system whereby everyone shares the cost.
+versus | preposition |  | renting versus buying | The debate was about renting versus buying.
+interestingly | adverb |  | interestingly enough | Interestingly, the smaller group did better.
+predominantly | adverb |  | predominantly young | The audience was predominantly young.
+inevitably | adverb |  | inevitably lead to | Poor planning will inevitably lead to delays.
+fundamentally | adverb |  | fundamentally different | The two systems are fundamentally different.
+individually | adverb |  | treated individually | Each patient is treated individually.
+partially | adverb |  | partially complete | The bridge is only partially complete.
 
-## 56 | ielts | Cooperation and relationships | Hợp tác và các mối quan hệ
-ally | noun | a close ally | Canada is a close ally of many countries.
-rival | noun | a business rival | A business rival copied our idea.
-opponent | noun | a strong opponent | The team faced a strong opponent in the final.
-crew | noun | a film crew | A film crew arrived at the school.
-listener | noun | a good listener | A good listener asks questions.
-holder | noun | a ticket holder | Every ticket holder gets a free drink.
-client | noun | a regular client | A regular client came in every Monday.
-friendly | adjective | a friendly smile | The guide greeted us with a friendly smile.
-tough | adjective | a tough decision | Closing the shop was a tough decision.
-amaze | verb | amaze the audience | The magician amazed the audience.
-faith | noun | lose faith | Many voters lost faith in the party.
-analyst | noun | a financial analyst | A financial analyst studied the figures.
-theorist | noun | a social theorist | A social theorist wrote about city life.
-participation | noun | active participation | Active participation improves learning in class.
-cooperation | noun | close cooperation | Close cooperation between teachers helped the pupils.
-involvement | noun | parental involvement | Parental involvement helps children do well at school.
-ownership | noun | home ownership | Home ownership is falling among young adults.
-guideline | noun | follow a guideline | Follow the guideline when you write your report.
-sponsorship | noun | corporate sponsorship | Corporate sponsorship paid for the sports event.
-consultation | noun | a public consultation | A public consultation will be held next month.
-unity | noun | national unity | The festival promotes national unity.
-autonomy | noun | personal autonomy | Older people value their personal autonomy.
-dominance | noun | market dominance | The firm lost its market dominance last year.
-messenger | noun | a messenger service | A messenger service delivered the parcel.
-keen | adjective | keen interest | He has a keen interest in space.
+## 56 | ielts | Cooperation and relationships | Hợp tác và các mối quan hệ |
+ally | noun |  | a close ally | Canada is a close ally of many countries.
+rival | noun |  | a business rival | A business rival copied our idea.
+opponent | noun |  | a strong opponent | The team faced a strong opponent in the final.
+crew | noun |  | a film crew | A film crew arrived at the school.
+listener | noun |  | a good listener | A good listener asks questions.
+holder | noun |  | a ticket holder | Every ticket holder gets a free drink.
+client | noun |  | a regular client | A regular client came in every Monday.
+friendly | adjective |  | a friendly smile | The guide greeted us with a friendly smile.
+tough | adjective |  | a tough decision | Closing the shop was a tough decision.
+amaze | verb |  | amaze the audience | The magician amazed the audience.
+faith | noun |  | lose faith | Many voters lost faith in the party.
+analyst | noun |  | a financial analyst | A financial analyst studied the figures.
+theorist | noun |  | a social theorist | A social theorist wrote about city life.
+participation | noun |  | active participation | Active participation improves learning in class.
+cooperation | noun |  | close cooperation | Close cooperation between teachers helped the pupils.
+involvement | noun |  | parental involvement | Parental involvement helps children do well at school.
+ownership | noun |  | home ownership | Home ownership is falling among young adults.
+guideline | noun |  | follow a guideline | Follow the guideline when you write your report.
+sponsorship | noun |  | corporate sponsorship | Corporate sponsorship paid for the sports event.
+consultation | noun |  | a public consultation | A public consultation will be held next month.
+unity | noun |  | national unity | The festival promotes national unity.
+autonomy | noun |  | personal autonomy | Older people value their personal autonomy.
+dominance | noun |  | market dominance | The firm lost its market dominance last year.
+messenger | noun |  | a messenger service | A messenger service delivered the parcel.
+keen | adjective |  | keen interest | He has a keen interest in space.
 
-## 57 | ielts | Environment and natural resources | Môi trường và tài nguyên thiên nhiên
-energy | noun | renewable energy | Renewable energy is growing fast in many countries.
-carbon | noun | carbon dioxide | Cars produce carbon dioxide.
-acid | noun | acid rain | Acid rain damaged the forest.
-aluminum | noun | recycle aluminum | Most cities recycle aluminum cans.
-isolate | verb | isolate a cause | Engineers tried to isolate the cause of the fault.
-toxic | adjective | toxic waste | Toxic waste was dumped near the river.
-altitude | noun | high altitude | The air is thin at high altitude.
-bulk | noun | the bulk of | The bulk of the rain falls in summer.
-crude | adjective | crude oil | Crude oil is shipped from the port.
-emission | noun | carbon emissions | The city wants to cut carbon emissions by half.
-sustainable | adjective | sustainable farming | Sustainable farming protects the soil.
-conserve | verb | conserve water | Residents must conserve water during the summer.
-degrade | verb | degrade the soil | Heavy farming can degrade the soil. | 2
-reservoir | noun | a water reservoir | The water reservoir was almost empty.
-sediment | noun | river sediment | River sediment slowly fills the lake.
-acidic | adjective | acidic soil | Acidic soil is poor for most crops.
-precipitation | noun | annual precipitation | The region has low annual precipitation.
-dye | noun | a natural dye | A natural dye gives the cloth its colour.
-grain | noun | a grain harvest | The grain harvest was larger this year.
-mixture | noun | a mixture of | The soil is a mixture of sand and clay.
-boundary | noun | a national boundary | The river forms a national boundary.
-synthetic | adjective | synthetic fabric | Synthetic fabric dries quickly.
-pest | noun | a garden pest | A garden pest ate all the leaves.
-dominant | adjective | the dominant species | The dominant species controls the area.
-bacteria | noun | harmful bacteria | Harmful bacteria can grow in warm food.
+## 57 | ielts | Environment and natural resources | Môi trường và tài nguyên thiên nhiên |
+energy | noun |  | renewable energy | Renewable energy is growing fast in many countries.
+carbon | noun |  | carbon dioxide | Cars produce carbon dioxide.
+acid | noun |  | acid rain | Acid rain damaged the forest.
+aluminum | noun |  | recycle aluminum | Most cities recycle aluminum cans.
+isolate | verb |  | isolate a cause | Engineers tried to isolate the cause of the fault.
+toxic | adjective |  | toxic waste | Toxic waste was dumped near the river.
+altitude | noun |  | high altitude | The air is thin at high altitude.
+bulk | noun |  | the bulk of | The bulk of the rain falls in summer.
+crude | adjective |  | crude oil | Crude oil is shipped from the port.
+emission | noun |  | carbon emissions | The city wants to cut carbon emissions by half.
+sustainable | adjective |  | sustainable farming | Sustainable farming protects the soil.
+conserve | verb |  | conserve water | Residents must conserve water during the summer.
+degrade | verb |  | degrade the soil | Heavy farming can degrade the soil. | 2
+reservoir | noun |  | a water reservoir | The water reservoir was almost empty.
+sediment | noun |  | river sediment | River sediment slowly fills the lake.
+acidic | adjective |  | acidic soil | Acidic soil is poor for most crops.
+precipitation | noun |  | annual precipitation | The region has low annual precipitation.
+dye | noun |  | a natural dye | A natural dye gives the cloth its colour.
+grain | noun |  | a grain harvest | The grain harvest was larger this year.
+mixture | noun |  | a mixture of | The soil is a mixture of sand and clay.
+boundary | noun |  | a national boundary | The river forms a national boundary.
+synthetic | adjective |  | synthetic fabric | Synthetic fabric dries quickly.
+pest | noun |  | a garden pest | A garden pest ate all the leaves.
+dominant | adjective |  | the dominant species | The dominant species controls the area.
+bacteria | noun |  | harmful bacteria | Harmful bacteria can grow in warm food.
 
-## 58 | ielts | Ideas, reasoning and thinking | Ý tưởng, lập luận và tư duy
-paradox | noun | a strange paradox | It is a strange paradox that cities feel lonely.
-dilemma | noun | face a dilemma | Many parents face a dilemma about screen time.
-conception | noun | a popular conception | A popular conception is that older people dislike change.
-consciousness | noun | lose consciousness | He lost consciousness for a short time.
-psychology | noun | child psychology | She studies child psychology at university.
-philosophical | adjective | a philosophical question | The meaning of happiness is a philosophical question.
-perception | noun | public perception | Public perception of the city has improved.
-perceive | verb | perceive a risk | Many people perceive flying as a risk.
-paradigm | noun | a new paradigm | Online learning created a new paradigm in education.
-premise | noun | a false premise | The argument rests on a false premise.
-plausible | adjective | a plausible reason | She gave a plausible reason for being late.
-explicit | adjective | explicit instructions | The teacher gave explicit instructions for the task.
-implicit | adjective | an implicit message | The advert has an implicit message about success.
-arbitrary | adjective | an arbitrary rule | The rule seems arbitrary to many students.
-subjective | adjective | a subjective view | Taste in music is subjective.
-pragmatic | adjective | a pragmatic approach | The council took a pragmatic approach to the budget.
-conceptual | adjective | a conceptual model | The paper presents a conceptual model of learning.
-rationality | noun | human rationality | Economists often assume human rationality.
-illusion | noun | an optical illusion | The picture is a clever optical illusion.
-stance | noun | a firm stance | The mayor took a firm stance on pollution.
-rhetoric | noun | political rhetoric | Political rhetoric often hides the facts.
-variance | noun | a large variance | There was a large variance in test scores.
-cognitive | adjective | cognitive skills | Reading builds cognitive skills in children.
-assert | verb | assert a claim | The author asserts that exercise improves memory.
-contradiction | noun | a clear contradiction | There is a clear contradiction in his story.
+## 58 | ielts | Ideas, reasoning and thinking | Ý tưởng, lập luận và tư duy |
+paradox | noun |  | a strange paradox | It is a strange paradox that cities feel lonely.
+dilemma | noun |  | face a dilemma | Many parents face a dilemma about screen time.
+conception | noun |  | a popular conception | A popular conception is that older people dislike change.
+consciousness | noun |  | lose consciousness | He lost consciousness for a short time.
+psychology | noun |  | child psychology | She studies child psychology at university.
+philosophical | adjective |  | a philosophical question | The meaning of happiness is a philosophical question.
+perception | noun |  | public perception | Public perception of the city has improved.
+perceive | verb |  | perceive a risk | Many people perceive flying as a risk.
+paradigm | noun |  | a new paradigm | Online learning created a new paradigm in education.
+premise | noun |  | a false premise | The argument rests on a false premise.
+plausible | adjective |  | a plausible reason | She gave a plausible reason for being late.
+explicit | adjective |  | explicit instructions | The teacher gave explicit instructions for the task.
+implicit | adjective |  | an implicit message | The advert has an implicit message about success.
+arbitrary | adjective |  | an arbitrary rule | The rule seems arbitrary to many students.
+subjective | adjective |  | a subjective view | Taste in music is subjective.
+pragmatic | adjective |  | a pragmatic approach | The council took a pragmatic approach to the budget.
+conceptual | adjective |  | a conceptual model | The paper presents a conceptual model of learning.
+rationality | noun |  | human rationality | Economists often assume human rationality.
+illusion | noun |  | an optical illusion | The picture is a clever optical illusion.
+stance | noun |  | a firm stance | The mayor took a firm stance on pollution.
+rhetoric | noun |  | political rhetoric | Political rhetoric often hides the facts.
+variance | noun |  | a large variance | There was a large variance in test scores.
+cognitive | adjective |  | cognitive skills | Reading builds cognitive skills in children.
+assert | verb |  | assert a claim | The author asserts that exercise improves memory.
+contradiction | noun |  | a clear contradiction | There is a clear contradiction in his story.
 
-## 59 | ielts | Verbs and nouns for handling information | Động từ và danh từ xử lý thông tin
-identify | verb | identify a problem | Tests can identify a problem before it gets worse.
-interpret | verb | interpret the results | It is hard to interpret the results of one survey. | 2
-implement | verb | implement a plan | The school will implement the plan in September.
-utilize | verb | utilize resources | Good teachers utilize every resource they have.
-exploit | verb | exploit an opportunity | The firm moved fast to exploit the opportunity.
-manipulate | verb | manipulate data | It is wrong to manipulate data to fit a theory.
-retrieve | verb | retrieve information | Libraries help people retrieve information quickly.
-conceive | verb | conceive an idea | She first conceived the idea as a student.
-correspond | verb | correspond to | The numbers in the table correspond to the chart.
-supplement | verb | supplement your income | Many students supplement their income with weekend work.
-depict | verb | depict a scene | The painting depicts a scene from village life.
-portray | verb | portray a character | The film portrays a character who never gives up.
-comprise | verb | comprise several parts | The course comprises four short modules.
-embrace | verb | embrace change | Successful firms embrace change quickly. | 2
-assure | verb | assure customers | The bank moved to assure customers that their money was safe.
-compensate | verb | compensate for | Extra practice can compensate for a late start.
-evaluation | noun | an honest evaluation | The report gives an honest evaluation of the program.
-implementation | noun | the implementation of | The implementation of the new rules took a year.
-representation | noun | fair representation | The council wants fair representation of all groups.
-recognition | noun | public recognition | She received public recognition for her research.
-identification | noun | photo identification | You need photo identification to enter the exam room.
-generalization | noun | a broad generalization | The writer makes a broad generalization about teenagers.
-estimation | noun | a rough estimation | A rough estimation puts the cost at ten thousand dollars.
-formulation | noun | the formulation of | The formulation of a clear question comes first.
-indicator | noun | a key indicator | Income is a key indicator of living standards.
+## 59 | ielts | Verbs and nouns for handling information | Động từ và danh từ xử lý thông tin |
+identify | verb |  | identify a problem | Tests can identify a problem before it gets worse.
+interpret | verb |  | interpret the results | It is hard to interpret the results of one survey. | 2
+implement | verb |  | implement a plan | The school will implement the plan in September.
+utilize | verb |  | utilize resources | Good teachers utilize every resource they have.
+exploit | verb |  | exploit an opportunity | The firm moved fast to exploit the opportunity.
+manipulate | verb |  | manipulate data | It is wrong to manipulate data to fit a theory.
+retrieve | verb |  | retrieve information | Libraries help people retrieve information quickly.
+conceive | verb |  | conceive an idea | She first conceived the idea as a student.
+correspond | verb |  | correspond to | The numbers in the table correspond to the chart.
+supplement | verb |  | supplement your income | Many students supplement their income with weekend work.
+depict | verb |  | depict a scene | The painting depicts a scene from village life.
+portray | verb |  | portray a character | The film portrays a character who never gives up.
+comprise | verb |  | comprise several parts | The course comprises four short modules.
+embrace | verb |  | embrace change | Successful firms embrace change quickly. | 2
+assure | verb |  | assure customers | The bank moved to assure customers that their money was safe.
+compensate | verb |  | compensate for | Extra practice can compensate for a late start.
+evaluation | noun |  | an honest evaluation | The report gives an honest evaluation of the program.
+implementation | noun |  | the implementation of | The implementation of the new rules took a year.
+representation | noun |  | fair representation | The council wants fair representation of all groups.
+recognition | noun |  | public recognition | She received public recognition for her research.
+identification | noun |  | photo identification | You need photo identification to enter the exam room.
+generalization | noun |  | a broad generalization | The writer makes a broad generalization about teenagers.
+estimation | noun |  | a rough estimation | A rough estimation puts the cost at ten thousand dollars.
+formulation | noun |  | the formulation of | The formulation of a clear question comes first.
+indicator | noun |  | a key indicator | Income is a key indicator of living standards.
 
-## 60 | ielts | Recommendations, plans and circumstances | Đề xuất, kế hoạch và hoàn cảnh
-recommendation | noun | make a recommendation | The panel made a recommendation to cut the fees.
-expectation | noun | high expectations | Parents often have high expectations of their children.
-circumstance | noun | under no circumstances | Under no circumstances should you open the door.
-necessity | noun | a basic necessity | Clean water is a basic necessity.
-provision | noun | a legal provision | A legal provision protects tenants from sudden rent rises. | 2
-scheme | noun | a pension scheme | The firm runs a pension scheme for all staff.
-availability | noun | the availability of | The availability of jobs differs from region to region.
-equivalent | adjective | an equivalent amount | You will receive an equivalent amount in local money.
-universal | adjective | universal access | The government wants universal access to the internet.
-institutional | adjective | institutional change | Institutional change takes time in big organisations.
-particular | adjective | a particular reason | He chose the course for a particular reason.
-version | noun | an updated version | An updated version of the app is out.
-overall | adjective | the overall result | The overall result was better than expected.
-actual | adjective | the actual cost | The actual cost was twice the first estimate.
-exception | noun | without exception | Every student, without exception, passed the test.
-convention | noun | a social convention | Shaking hands is a social convention in many places. | 2
-prospect | noun | the prospect of | The prospect of change worried the staff.
-criticism | noun | face criticism | The plan faced strong criticism from residents.
-illustration | noun | a clear illustration | The chart is a clear illustration of the trend.
-indication | noun | a clear indication | There is no clear indication that prices will fall.
-complexity | noun | the complexity of | The complexity of the task surprised the team.
-stability | noun | political stability | Political stability attracts foreign investment.
-flexibility | noun | work flexibility | Work flexibility helps parents with young children.
-bias | noun | a clear bias | The report shows a clear bias against small firms.
-barrier | noun | a language barrier | A language barrier made the first weeks hard.
+## 60 | ielts | Recommendations, plans and circumstances | Đề xuất, kế hoạch và hoàn cảnh |
+recommendation | noun |  | make a recommendation | The panel made a recommendation to cut the fees.
+expectation | noun |  | high expectations | Parents often have high expectations of their children.
+circumstance | noun |  | under no circumstances | Under no circumstances should you open the door.
+necessity | noun |  | a basic necessity | Clean water is a basic necessity.
+provision | noun |  | a legal provision | A legal provision protects tenants from sudden rent rises. | 2
+scheme | noun |  | a pension scheme | The firm runs a pension scheme for all staff.
+availability | noun |  | the availability of | The availability of jobs differs from region to region.
+equivalent | adjective |  | an equivalent amount | You will receive an equivalent amount in local money.
+universal | adjective |  | universal access | The government wants universal access to the internet.
+institutional | adjective |  | institutional change | Institutional change takes time in big organisations.
+particular | adjective |  | a particular reason | He chose the course for a particular reason.
+version | noun |  | an updated version | An updated version of the app is out.
+overall | adjective |  | the overall result | The overall result was better than expected.
+actual | adjective |  | the actual cost | The actual cost was twice the first estimate.
+exception | noun |  | without exception | Every student, without exception, passed the test.
+convention | noun |  | a social convention | Shaking hands is a social convention in many places. | 2
+prospect | noun |  | the prospect of | The prospect of change worried the staff.
+criticism | noun |  | face criticism | The plan faced strong criticism from residents.
+illustration | noun |  | a clear illustration | The chart is a clear illustration of the trend.
+indication | noun |  | a clear indication | There is no clear indication that prices will fall.
+complexity | noun |  | the complexity of | The complexity of the task surprised the team.
+stability | noun |  | political stability | Political stability attracts foreign investment.
+flexibility | noun |  | work flexibility | Work flexibility helps parents with young children.
+bias | noun |  | a clear bias | The report shows a clear bias against small firms.
+barrier | noun |  | a language barrier | A language barrier made the first weeks hard.
 
-## 61 | ielts | Adjectives for describing ideas and trends | Tính từ mô tả ý tưởng và xu hướng
-identical | adjective | identical twins | The identical twins wore the same coat.
-ultimate | adjective | the ultimate goal | The ultimate goal is to reduce traffic.
-contradictory | adjective | contradictory evidence | The study found contradictory evidence about diet.
-dynamic | adjective | a dynamic market | The market is dynamic and changes every month.
-flexible | adjective | flexible hours | The job offers flexible hours.
-experimental | adjective | an experimental method | The school tried an experimental method of teaching.
-theoretical | adjective | a theoretical model | The paper uses a theoretical model of learning.
-functional | adjective | a functional design | The room has a simple, functional design.
-sensitive | adjective | a sensitive topic | Salary is a sensitive topic for many people.
-parallel | adjective | parallel lines | Draw two parallel lines on the page.
-random | adjective | a random sample | The survey used a random sample of voters.
-mature | adjective | a mature student | A mature student joined the course at forty.
-symbolic | adjective | a symbolic gesture | The visit was a symbolic gesture of support.
-intellectual | adjective | intellectual skills | Reading builds intellectual skills over time.
-dense | adjective | dense traffic | Dense traffic slowed the bus in the morning.
-numerical | adjective | numerical data | The report includes numerical data from five years.
-spontaneous | adjective | a spontaneous reaction | The crowd gave a spontaneous reaction to the news.
-problematic | adjective | a problematic issue | Noise is a problematic issue in the city centre.
-selective | adjective | a selective school | A selective school accepts only top students.
-adaptive | adjective | adaptive learning | Adaptive learning changes the tasks to suit each student.
-marginal | adjective | a marginal increase | There was only a marginal increase in sales.
-conditional | adjective | a conditional offer | The university made a conditional offer to the student.
-adjacent | adjective | an adjacent room | The meeting continued in an adjacent room.
-unstable | adjective | an unstable situation | The unstable situation worried investors.
-phenomenal | adjective | phenomenal growth | The firm enjoyed phenomenal growth last year.
+## 61 | ielts | Adjectives for describing ideas and trends | Tính từ mô tả ý tưởng và xu hướng |
+identical | adjective |  | identical twins | The identical twins wore the same coat.
+ultimate | adjective |  | the ultimate goal | The ultimate goal is to reduce traffic.
+contradictory | adjective |  | contradictory evidence | The study found contradictory evidence about diet.
+dynamic | adjective |  | a dynamic market | The market is dynamic and changes every month.
+flexible | adjective |  | flexible hours | The job offers flexible hours.
+experimental | adjective |  | an experimental method | The school tried an experimental method of teaching.
+theoretical | adjective |  | a theoretical model | The paper uses a theoretical model of learning.
+functional | adjective |  | a functional design | The room has a simple, functional design.
+sensitive | adjective |  | a sensitive topic | Salary is a sensitive topic for many people.
+parallel | adjective |  | parallel lines | Draw two parallel lines on the page.
+random | adjective |  | a random sample | The survey used a random sample of voters.
+mature | adjective |  | a mature student | A mature student joined the course at forty.
+symbolic | adjective |  | a symbolic gesture | The visit was a symbolic gesture of support.
+intellectual | adjective |  | intellectual skills | Reading builds intellectual skills over time.
+dense | adjective |  | dense traffic | Dense traffic slowed the bus in the morning.
+numerical | adjective |  | numerical data | The report includes numerical data from five years.
+spontaneous | adjective |  | a spontaneous reaction | The crowd gave a spontaneous reaction to the news.
+problematic | adjective |  | a problematic issue | Noise is a problematic issue in the city centre.
+selective | adjective |  | a selective school | A selective school accepts only top students.
+adaptive | adjective |  | adaptive learning | Adaptive learning changes the tasks to suit each student.
+marginal | adjective |  | a marginal increase | There was only a marginal increase in sales.
+conditional | adjective |  | a conditional offer | The university made a conditional offer to the student.
+adjacent | adjective |  | an adjacent room | The meeting continued in an adjacent room.
+unstable | adjective |  | an unstable situation | The unstable situation worried investors.
+phenomenal | adjective |  | phenomenal growth | The firm enjoyed phenomenal growth last year.
 
-## 62 | ielts | Academic study, institutions and data | Học thuật, tổ chức và dữ liệu
-undergraduate | noun | an undergraduate degree | She has an undergraduate degree in biology.
-seminar | noun | attend a seminar | Students attend a seminar every Friday.
-statistics | noun | official statistics | Official statistics show a fall in crime.
-institution | noun | an educational institution | An educational institution must protect student data.
-conference | noun | an annual conference | The annual conference attracts researchers from many countries.
-panel | noun | a panel of experts | A panel of experts judged the project.
-appendix | noun | see the appendix | See the appendix for the full list of questions.
-cue | noun | a visual cue | A visual cue helps learners remember new words.
-pathway | noun | a career pathway | The course offers a clear career pathway.
-occurrence | noun | a rare occurrence | Snow is a rare occurrence in the city.
-productivity | noun | worker productivity | Worker productivity rose after the new schedule.
-variability | noun | high variability | The results show high variability between schools.
-likelihood | noun | the likelihood of | The likelihood of rain is low this week.
-notation | noun | musical notation | Musical notation is hard for beginners.
-linguistics | noun | applied linguistics | She studies applied linguistics at university.
-lexical | adjective | lexical knowledge | Lexical knowledge grows with wide reading.
-structural | adjective | structural change | The firm made a structural change to its teams.
-temporal | adjective | a temporal order | Events are listed in a temporal order.
-simulate | verb | simulate a situation | The software can simulate a real exam situation.
-randomize | verb | randomize the order | Researchers randomize the order of the questions.
-behavioral | adjective | behavioral science | Behavioral science studies how people make choices.
-phonological | adjective | phonological awareness | Phonological awareness helps children learn to read.
-diagnostic | adjective | a diagnostic test | A diagnostic test shows what a learner already knows.
-statistically | adverb | statistically significant | The difference was statistically significant.
-faculty | noun | a faculty member | A faculty member advised the students.
+## 62 | ielts | Academic study, institutions and data | Học thuật, tổ chức và dữ liệu |
+undergraduate | noun |  | an undergraduate degree | She has an undergraduate degree in biology.
+seminar | noun |  | attend a seminar | Students attend a seminar every Friday.
+statistics | noun |  | official statistics | Official statistics show a fall in crime.
+institution | noun |  | an educational institution | An educational institution must protect student data.
+conference | noun |  | an annual conference | The annual conference attracts researchers from many countries.
+panel | noun |  | a panel of experts | A panel of experts judged the project.
+appendix | noun |  | see the appendix | See the appendix for the full list of questions.
+cue | noun |  | a visual cue | A visual cue helps learners remember new words.
+pathway | noun |  | a career pathway | The course offers a clear career pathway.
+occurrence | noun |  | a rare occurrence | Snow is a rare occurrence in the city.
+productivity | noun |  | worker productivity | Worker productivity rose after the new schedule.
+variability | noun |  | high variability | The results show high variability between schools.
+likelihood | noun |  | the likelihood of | The likelihood of rain is low this week.
+notation | noun |  | musical notation | Musical notation is hard for beginners.
+linguistics | noun |  | applied linguistics | She studies applied linguistics at university.
+lexical | adjective |  | lexical knowledge | Lexical knowledge grows with wide reading.
+structural | adjective |  | structural change | The firm made a structural change to its teams.
+temporal | adjective |  | a temporal order | Events are listed in a temporal order.
+simulate | verb |  | simulate a situation | The software can simulate a real exam situation.
+randomize | verb |  | randomize the order | Researchers randomize the order of the questions.
+behavioral | adjective |  | behavioral science | Behavioral science studies how people make choices.
+phonological | adjective |  | phonological awareness | Phonological awareness helps children learn to read.
+diagnostic | adjective |  | a diagnostic test | A diagnostic test shows what a learner already knows.
+statistically | adverb |  | statistically significant | The difference was statistically significant.
+faculty | noun |  | a faculty member | A faculty member advised the students.
 
 # Units 63-67: IELTS topic words from source/ielts-topic.tsv (not in the NGSL/NAWL data).
-## 63 | ielts | Environment and climate | Môi trường và khí hậu
-deforestation | noun | rapid deforestation | Rapid deforestation threatens many animals.
-renewable | adjective | renewable energy | The city plans to use only renewable energy by 2040.
-greenhouse | noun | a greenhouse gas | Cars release a greenhouse gas that warms the planet.
-ecosystem | noun | a fragile ecosystem | A fragile ecosystem can be damaged by one new species.
-extinction | noun | facing extinction | Several kinds of frogs are facing extinction.
-famine | noun | a severe famine | A severe famine followed three years of drought.
-landfill | noun | a landfill site | Most of our rubbish still goes to a landfill site.
-recycling | noun | paper recycling | Paper recycling saves trees and energy.
-pollutant | noun | a harmful pollutant | Smoke is a harmful pollutant in the city air.
-sustainability | noun | environmental sustainability | The company reports on its environmental sustainability each year.
-erosion | noun | soil erosion | Soil erosion is a serious problem on steep farms.
-endangered | adjective | an endangered species | The panda is an endangered species.
-contamination | noun | water contamination | Water contamination made many people ill.
-biofuel | noun | produce biofuel | Farmers can produce biofuel from waste crops.
-turbine | noun | a wind turbine | A wind turbine on the hill supplies power to the village.
-rainforest | noun | a tropical rainforest | A tropical rainforest is home to millions of species.
-glacier | noun | a melting glacier | The melting glacier is raising the level of the river.
-ozone | noun | the ozone layer | The ozone layer protects us from harmful rays.
-overpopulation | noun | the problem of overpopulation | Some experts see overpopulation as the main danger to the planet.
-congestion | noun | traffic congestion | A new tax aims to reduce traffic congestion.
-commuter | noun | a daily commuter | A daily commuter spends two hours on the train.
-pedestrian | noun | a pedestrian zone | The old town has a pedestrian zone with no cars.
-drought | noun | a long drought | A long drought destroyed the rice harvest.
-wildlife | noun | protect wildlife | National parks protect wildlife from hunters.
-hurricane | noun | a powerful hurricane | A powerful hurricane hit the coast last night.
+## 63 | ielts | Environment and climate | Môi trường và khí hậu |
+deforestation | noun |  | rapid deforestation | Rapid deforestation threatens many animals.
+renewable | adjective |  | renewable energy | The city plans to use only renewable energy by 2040.
+greenhouse | noun |  | a greenhouse gas | Cars release a greenhouse gas that warms the planet.
+ecosystem | noun |  | a fragile ecosystem | A fragile ecosystem can be damaged by one new species.
+extinction | noun |  | facing extinction | Several kinds of frogs are facing extinction.
+famine | noun |  | a severe famine | A severe famine followed three years of drought.
+landfill | noun |  | a landfill site | Most of our rubbish still goes to a landfill site.
+recycling | noun |  | paper recycling | Paper recycling saves trees and energy.
+pollutant | noun |  | a harmful pollutant | Smoke is a harmful pollutant in the city air.
+sustainability | noun |  | environmental sustainability | The company reports on its environmental sustainability each year.
+erosion | noun |  | soil erosion | Soil erosion is a serious problem on steep farms.
+endangered | adjective |  | an endangered species | The panda is an endangered species.
+contamination | noun |  | water contamination | Water contamination made many people ill.
+biofuel | noun |  | produce biofuel | Farmers can produce biofuel from waste crops.
+turbine | noun |  | a wind turbine | A wind turbine on the hill supplies power to the village.
+rainforest | noun |  | a tropical rainforest | A tropical rainforest is home to millions of species.
+glacier | noun |  | a melting glacier | The melting glacier is raising the level of the river.
+ozone | noun |  | the ozone layer | The ozone layer protects us from harmful rays.
+overpopulation | noun |  | the problem of overpopulation | Some experts see overpopulation as the main danger to the planet.
+congestion | noun |  | traffic congestion | A new tax aims to reduce traffic congestion.
+commuter | noun |  | a daily commuter | A daily commuter spends two hours on the train.
+pedestrian | noun |  | a pedestrian zone | The old town has a pedestrian zone with no cars.
+drought | noun |  | a long drought | A long drought destroyed the rice harvest.
+wildlife | noun |  | protect wildlife | National parks protect wildlife from hunters.
+hurricane | noun |  | a powerful hurricane | A powerful hurricane hit the coast last night.
 
-## 64 | ielts | Health and lifestyle | Sức khỏe và lối sống
-vaccination | noun | a vaccination programme | A vaccination programme protected most children.
-obesity | noun | childhood obesity | Childhood obesity is rising in many countries.
-pandemic | noun | a global pandemic | A global pandemic closed schools around the world.
-malnutrition | noun | child malnutrition | Child malnutrition affects growth and learning.
-sanitation | noun | poor sanitation | Poor sanitation spreads disease in crowded areas.
-sedentary | adjective | a sedentary lifestyle | A sedentary lifestyle can harm your heart.
-addiction | noun | drug addiction | Drug addiction is treated as a health problem.
-preventive | adjective | preventive medicine | Preventive medicine is cheaper than treating illness.
-outbreak | noun | an outbreak of flu | An outbreak of flu closed the school for a week.
-quarantine | noun | in quarantine | Passengers stayed in quarantine for ten days.
-dementia | noun | develop dementia | Some people develop dementia in old age.
-wellbeing | noun | mental wellbeing | Exercise improves mental wellbeing.
-longevity | noun | human longevity | Human longevity has risen in the last century.
-calorie | noun | count calories | Many dieters count calories every day.
-cholesterol | noun | high cholesterol | High cholesterol can lead to heart disease.
-immunity | noun | build immunity | The vaccine helps the body build immunity.
-hygiene | noun | personal hygiene | Personal hygiene stops the spread of germs.
-nutrition | noun | good nutrition | Good nutrition helps children concentrate in class.
-healthcare | noun | free healthcare | The country offers free healthcare to all citizens.
-allergy | noun | a food allergy | He has a food allergy to nuts.
-pharmaceutical | adjective | the pharmaceutical industry | The pharmaceutical industry spends billions on research.
-fitness | noun | physical fitness | Physical fitness improves with regular exercise.
-diabetes | noun | type 2 diabetes | Type 2 diabetes is linked to diet.
-cardiovascular | adjective | cardiovascular disease | Cardiovascular disease is a leading cause of death.
-pharmacy | noun | a local pharmacy | The local pharmacy stays open until midnight.
+## 64 | ielts | Health and lifestyle | Sức khỏe và lối sống |
+vaccination | noun |  | a vaccination programme | A vaccination programme protected most children.
+obesity | noun |  | childhood obesity | Childhood obesity is rising in many countries.
+pandemic | noun |  | a global pandemic | A global pandemic closed schools around the world.
+malnutrition | noun |  | child malnutrition | Child malnutrition affects growth and learning.
+sanitation | noun |  | poor sanitation | Poor sanitation spreads disease in crowded areas.
+sedentary | adjective |  | a sedentary lifestyle | A sedentary lifestyle can harm your heart.
+addiction | noun |  | drug addiction | Drug addiction is treated as a health problem.
+preventive | adjective |  | preventive medicine | Preventive medicine is cheaper than treating illness.
+outbreak | noun |  | an outbreak of flu | An outbreak of flu closed the school for a week.
+quarantine | noun |  | in quarantine | Passengers stayed in quarantine for ten days.
+dementia | noun |  | develop dementia | Some people develop dementia in old age.
+wellbeing | noun |  | mental wellbeing | Exercise improves mental wellbeing.
+longevity | noun |  | human longevity | Human longevity has risen in the last century.
+calorie | noun |  | count calories | Many dieters count calories every day.
+cholesterol | noun |  | high cholesterol | High cholesterol can lead to heart disease.
+immunity | noun |  | build immunity | The vaccine helps the body build immunity.
+hygiene | noun |  | personal hygiene | Personal hygiene stops the spread of germs.
+nutrition | noun |  | good nutrition | Good nutrition helps children concentrate in class.
+healthcare | noun |  | free healthcare | The country offers free healthcare to all citizens.
+allergy | noun |  | a food allergy | He has a food allergy to nuts.
+pharmaceutical | adjective |  | the pharmaceutical industry | The pharmaceutical industry spends billions on research.
+fitness | noun |  | physical fitness | Physical fitness improves with regular exercise.
+diabetes | noun |  | type 2 diabetes | Type 2 diabetes is linked to diet.
+cardiovascular | adjective |  | cardiovascular disease | Cardiovascular disease is a leading cause of death.
+pharmacy | noun |  | a local pharmacy | The local pharmacy stays open until midnight.
 
-## 65 | ielts | Education and society | Giáo dục và xã hội
-literacy | noun | adult literacy | Adult literacy classes help people find work.
-asylum | noun | seek asylum | Many families seek asylum in safer countries.
-vocational | adjective | vocational training | Vocational training prepares students for a trade.
-enrolment | noun | university enrolment | University enrolment has doubled in ten years.
-plagiarism | noun | avoid plagiarism | Always list your sources to avoid plagiarism.
-kindergarten | noun | attend kindergarten | Most children attend kindergarten at the age of five.
-coursework | noun | hand in coursework | Students must hand in coursework before the exam.
-dropout | noun | a school dropout | A school dropout may find it hard to get a job.
-demographic | adjective | demographic change | Demographic change affects the need for schools.
-urbanization | noun | rapid urbanization | Rapid urbanization has put pressure on housing.
-ageing | adjective | an ageing population | An ageing population needs more care workers.
-homelessness | noun | reduce homelessness | The city wants to reduce homelessness by half.
-multicultural | adjective | a multicultural society | London is a multicultural society.
-citizenship | noun | apply for citizenship | She applied for citizenship after five years.
-tuition | noun | tuition fees | Tuition fees rose again this year.
-orphan | noun | an orphan child | An orphan child was raised by his aunt.
-donation | noun | a generous donation | A generous donation paid for the new library.
-philanthropy | noun | private philanthropy | Private philanthropy funds many arts projects.
-internship | noun | a summer internship | A summer internship gave her work experience.
-apprenticeship | noun | complete an apprenticeship | He completed an apprenticeship as an electrician.
-numeracy | noun | basic numeracy | Basic numeracy is needed in most jobs.
-pedagogy | noun | modern pedagogy | Modern pedagogy encourages students to ask questions.
-suburb | noun | a quiet suburb | They moved to a quiet suburb with a good school.
-slum | noun | live in a slum | Millions of people live in a slum near the port.
-referendum | noun | hold a referendum | The country will hold a referendum on the new law.
+## 65 | ielts | Education and society | Giáo dục và xã hội |
+literacy | noun |  | adult literacy | Adult literacy classes help people find work.
+asylum | noun |  | seek asylum | Many families seek asylum in safer countries.
+vocational | adjective |  | vocational training | Vocational training prepares students for a trade.
+enrolment | noun |  | university enrolment | University enrolment has doubled in ten years.
+plagiarism | noun |  | avoid plagiarism | Always list your sources to avoid plagiarism.
+kindergarten | noun |  | attend kindergarten | Most children attend kindergarten at the age of five.
+coursework | noun |  | hand in coursework | Students must hand in coursework before the exam.
+dropout | noun |  | a school dropout | A school dropout may find it hard to get a job.
+demographic | adjective |  | demographic change | Demographic change affects the need for schools.
+urbanization | noun |  | rapid urbanization | Rapid urbanization has put pressure on housing.
+ageing | adjective |  | an ageing population | An ageing population needs more care workers.
+homelessness | noun |  | reduce homelessness | The city wants to reduce homelessness by half.
+multicultural | adjective |  | a multicultural society | London is a multicultural society.
+citizenship | noun |  | apply for citizenship | She applied for citizenship after five years.
+tuition | noun |  | tuition fees | Tuition fees rose again this year.
+orphan | noun |  | an orphan child | An orphan child was raised by his aunt.
+donation | noun |  | a generous donation | A generous donation paid for the new library.
+philanthropy | noun |  | private philanthropy | Private philanthropy funds many arts projects.
+internship | noun |  | a summer internship | A summer internship gave her work experience.
+apprenticeship | noun |  | complete an apprenticeship | He completed an apprenticeship as an electrician.
+numeracy | noun |  | basic numeracy | Basic numeracy is needed in most jobs.
+pedagogy | noun |  | modern pedagogy | Modern pedagogy encourages students to ask questions.
+suburb | noun |  | a quiet suburb | They moved to a quiet suburb with a good school.
+slum | noun |  | live in a slum | Millions of people live in a slum near the port.
+referendum | noun |  | hold a referendum | The country will hold a referendum on the new law.
 
-## 66 | ielts | Economy and business | Kinh tế và kinh doanh
-outsourcing | noun | cost-saving outsourcing | Outsourcing helps a firm cut its costs.
-startup | noun | a tech startup | A tech startup raised money from investors.
-infrastructure | noun | invest in infrastructure | The country must invest in infrastructure such as roads.
-subsidy | noun | a government subsidy | A government subsidy keeps train tickets cheap.
-taxation | noun | fair taxation | Fair taxation means the rich pay more.
-tariff | noun | an import tariff | An import tariff made foreign cars more expensive.
-consumerism | noun | rising consumerism | Rising consumerism creates a lot of waste.
-recession | noun | an economic recession | An economic recession left many people jobless.
-entrepreneur | noun | a young entrepreneur | A young entrepreneur opened three cafes.
-workforce | noun | a skilled workforce | A skilled workforce attracts foreign firms.
-bankruptcy | noun | file for bankruptcy | The shop had to file for bankruptcy.
-overtime | noun | work overtime | Nurses often work overtime at weekends.
-freelance | adjective | freelance work | She does freelance work for several magazines.
-redundancy | noun | face redundancy | Staff face redundancy when a factory closes.
-burnout | noun | suffer burnout | Teachers can suffer burnout after long terms.
-workload | noun | a heavy workload | A heavy workload leaves little time to rest.
-merger | noun | announce a merger | The two banks announced a merger in May.
-turnover | noun | annual turnover | The firm's annual turnover is two million dollars.
-taxpayer | noun | the average taxpayer | The average taxpayer pays for the new road.
-wholesale | adjective | wholesale prices | Shops buy goods at wholesale prices.
-franchise | noun | open a franchise | He opened a franchise of a famous burger chain.
-supermarket | noun | a large supermarket | A large supermarket opened near the station.
-appraisal | noun | an annual appraisal | Staff receive an annual appraisal from their manager.
-vacancy | noun | fill a vacancy | The school hopes to fill the vacancy soon.
-applicant | noun | a job applicant | Every job applicant must send a short letter.
+## 66 | ielts | Economy and business | Kinh tế và kinh doanh |
+outsourcing | noun |  | cost-saving outsourcing | Outsourcing helps a firm cut its costs.
+startup | noun |  | a tech startup | A tech startup raised money from investors.
+infrastructure | noun |  | invest in infrastructure | The country must invest in infrastructure such as roads.
+subsidy | noun |  | a government subsidy | A government subsidy keeps train tickets cheap.
+taxation | noun |  | fair taxation | Fair taxation means the rich pay more.
+tariff | noun |  | an import tariff | An import tariff made foreign cars more expensive.
+consumerism | noun |  | rising consumerism | Rising consumerism creates a lot of waste.
+recession | noun |  | an economic recession | An economic recession left many people jobless.
+entrepreneur | noun |  | a young entrepreneur | A young entrepreneur opened three cafes.
+workforce | noun |  | a skilled workforce | A skilled workforce attracts foreign firms.
+bankruptcy | noun |  | file for bankruptcy | The shop had to file for bankruptcy.
+overtime | noun |  | work overtime | Nurses often work overtime at weekends.
+freelance | adjective |  | freelance work | She does freelance work for several magazines.
+redundancy | noun |  | face redundancy | Staff face redundancy when a factory closes.
+burnout | noun |  | suffer burnout | Teachers can suffer burnout after long terms.
+workload | noun |  | a heavy workload | A heavy workload leaves little time to rest.
+merger | noun |  | announce a merger | The two banks announced a merger in May.
+turnover | noun |  | annual turnover | The firm's annual turnover is two million dollars.
+taxpayer | noun |  | the average taxpayer | The average taxpayer pays for the new road.
+wholesale | adjective |  | wholesale prices | Shops buy goods at wholesale prices.
+franchise | noun |  | open a franchise | He opened a franchise of a famous burger chain.
+supermarket | noun |  | a large supermarket | A large supermarket opened near the station.
+appraisal | noun |  | an annual appraisal | Staff receive an annual appraisal from their manager.
+vacancy | noun |  | fill a vacancy | The school hopes to fill the vacancy soon.
+applicant | noun |  | a job applicant | Every job applicant must send a short letter.
 
-## 67 | ielts | Technology, media and crime | Công nghệ, truyền thông và tội phạm
-automation | noun | factory automation | Factory automation has replaced many routine jobs.
-cybersecurity | noun | improve cybersecurity | Banks must improve cybersecurity every year.
-surveillance | noun | video surveillance | Video surveillance is common in city centres.
-privacy | noun | protect privacy | The law aims to protect privacy online.
-biotechnology | noun | modern biotechnology | Modern biotechnology produces new medicines.
-nanotechnology | noun | advances in nanotechnology | Advances in nanotechnology may change medicine.
-telecommuting | noun | telecommuting staff | Telecommuting staff save time on travel.
-robotics | noun | advanced robotics | Advanced robotics is used in car factories.
-drone | noun | a delivery drone | A delivery drone brought the parcel to the farm.
-encryption | noun | data encryption | Data encryption protects customers' details.
-cybercrime | noun | online cybercrime | Online cybercrime costs firms billions each year.
-journalism | noun | investigative journalism | Investigative journalism exposed the scandal.
-censorship | noun | strict censorship | Strict censorship limits what people can read.
-documentary | noun | a nature documentary | We watched a nature documentary about whales.
-celebrity | noun | a celebrity chef | A celebrity chef opened a restaurant in town.
-heritage | noun | cultural heritage | The old town is part of our cultural heritage.
-vandalism | noun | an act of vandalism | The broken windows were an act of vandalism.
-juvenile | adjective | juvenile crime | Juvenile crime fell after the youth club opened.
-imprisonment | noun | a long imprisonment | The court gave him a long imprisonment for fraud.
-offender | noun | a repeat offender | A repeat offender may receive a longer sentence.
-broadband | noun | high-speed broadband | Rural areas need high-speed broadband.
-hacker | noun | a computer hacker | A computer hacker stole thousands of passwords.
-password | noun | a strong password | Choose a strong password with letters and numbers.
-podcast | noun | listen to podcasts | Many students listen to podcasts on the bus.
-tabloid | noun | a tabloid newspaper | The tabloid newspaper printed the story on page one.
+## 67 | ielts | Technology, media and crime | Công nghệ, truyền thông và tội phạm |
+automation | noun |  | factory automation | Factory automation has replaced many routine jobs.
+cybersecurity | noun |  | improve cybersecurity | Banks must improve cybersecurity every year.
+surveillance | noun |  | video surveillance | Video surveillance is common in city centres.
+privacy | noun |  | protect privacy | The law aims to protect privacy online.
+biotechnology | noun |  | modern biotechnology | Modern biotechnology produces new medicines.
+nanotechnology | noun |  | advances in nanotechnology | Advances in nanotechnology may change medicine.
+telecommuting | noun |  | telecommuting staff | Telecommuting staff save time on travel.
+robotics | noun |  | advanced robotics | Advanced robotics is used in car factories.
+drone | noun |  | a delivery drone | A delivery drone brought the parcel to the farm.
+encryption | noun |  | data encryption | Data encryption protects customers' details.
+cybercrime | noun |  | online cybercrime | Online cybercrime costs firms billions each year.
+journalism | noun |  | investigative journalism | Investigative journalism exposed the scandal.
+censorship | noun |  | strict censorship | Strict censorship limits what people can read.
+documentary | noun |  | a nature documentary | We watched a nature documentary about whales.
+celebrity | noun |  | a celebrity chef | A celebrity chef opened a restaurant in town.
+heritage | noun |  | cultural heritage | The old town is part of our cultural heritage.
+vandalism | noun |  | an act of vandalism | The broken windows were an act of vandalism.
+juvenile | adjective |  | juvenile crime | Juvenile crime fell after the youth club opened.
+imprisonment | noun |  | a long imprisonment | The court gave him a long imprisonment for fraud.
+offender | noun |  | a repeat offender | A repeat offender may receive a longer sentence.
+broadband | noun |  | high-speed broadband | Rural areas need high-speed broadband.
+hacker | noun |  | a computer hacker | A computer hacker stole thousands of passwords.
+password | noun |  | a strong password | Choose a strong password with letters and numbers.
+podcast | noun |  | listen to podcasts | Many students listen to podcasts on the bus.
+tabloid | noun |  | a tabloid newspaper | The tabloid newspaper printed the story on page one.

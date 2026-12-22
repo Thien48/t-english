@@ -1,138 +1,138 @@
 # VOCAB-009 unit word sets, units 15–28 (A1→A2/B1). Same format as unit-sets-1.txt.
 
-## 15 | A2 | Shopping and money | Mua sắm và tiền bạc
-money | noun | I don't have much money with me.
-buy | verb | I bought a new bag yesterday.
-sell | verb | They sell fruit at the market.
-cost | verb | How much does this shirt cost?
-save | verb | I save some money every month. | 2
-customer | noun | The shop has many customers on Saturday.
-sale | noun | These shoes are on sale.
-product | noun | This product is made in Vietnam.
-cash | noun | Do you want to pay in cash or by card?
-exchange | verb | Can I exchange this for a smaller size?
-size | noun | Do you have this in a bigger size?
-cent | noun | It costs ninety-nine cents.
-dollar | noun | The book costs ten dollars.
-pound | noun | The ticket was five pounds. | 2
-credit | noun | Can I pay by credit card?
-rich | adjective | He became rich after selling his company.
-poor | adjective | Many poor families live in this area.
-worth | adjective | This old watch is worth a lot.
-total | noun | The total is 250,000 dong.
-count | verb | Count your change before you leave.
-offer | noun | There is a special offer on coffee today.
-deliver | verb | They deliver the pizza in 30 minutes.
-choice | noun | The shop has a good choice of shoes.
-item | noun | You can return any item within a week.
-weight | noun | The weight of the bag is two kilos.
-pair | noun | I need a new pair of shoes.
+## 15 | A2 | Shopping and money | Mua sắm và tiền bạc | Compras y dinero
+money | noun | dinero | I don't have much money with me.
+buy | verb | comprar | I bought a new bag yesterday.
+sell | verb | vender | They sell fruit at the market.
+cost | verb | costar | How much does this shirt cost?
+save | verb | ahorrar | I save some money every month. | 2
+customer | noun | cliente | The shop has many customers on Saturday.
+sale | noun | venta; rebajas | These shoes are on sale.
+product | noun | producto | This product is made in Vietnam.
+cash | noun | dinero en efectivo | Do you want to pay in cash or by card?
+exchange | verb | cambiar | Can I exchange this for a smaller size?
+size | noun | talla, tamaño | Do you have this in a bigger size?
+cent | noun | céntimo | It costs ninety-nine cents.
+dollar | noun | dólar | The book costs ten dollars.
+pound | noun | libra | The ticket was five pounds. | 2
+credit | noun | crédito | Can I pay by credit card?
+rich | adjective | rico | He became rich after selling his company.
+poor | adjective | pobre | Many poor families live in this area.
+worth | adjective | que vale | This old watch is worth a lot.
+total | noun | total | The total is 250,000 dong.
+count | verb | contar | Count your change before you leave.
+offer | noun | oferta | There is a special offer on coffee today.
+deliver | verb | entregar | They deliver the pizza in 30 minutes.
+choice | noun | elección, opción | The shop has a good choice of shoes.
+item | noun | artículo | You can return any item within a week.
+weight | noun | peso | The weight of the bag is two kilos.
+pair | noun | par | I need a new pair of shoes.
 
-## 16 | A2 | Feelings and reasons | Cảm xúc và lý do
-feel | verb | I feel tired today.
-because | conjunction | I stayed home because I was ill.
-so | conjunction | It was late, so we took a taxi.
-but | conjunction | The hotel was small but clean.
-reason | noun | What is the reason for the delay?
-sorry | adjective | I'm sorry I'm late.
-worry | verb | Don't worry about the test.
-fear | noun | She has a fear of dogs.
-trouble | noun | He is in trouble at work.
-excite | verb | The news excited the children.
-miss | verb | I miss my family. | 2
-hope | verb | I hope you feel better soon.
-wish | verb | I wish you a happy birthday.
-care | verb | I really care about my friends.
-heart | noun | She has a kind heart.
-attitude | noun | He has a positive attitude.
-positive | adjective | Try to stay positive.
-negative | adjective | Don't be so negative.
-serious | adjective | This is a serious problem.
-alone | adjective | I don't like being alone.
-stress | noun | Exams cause a lot of stress.
-satisfy | verb | The answer didn't satisfy him.
-trust | verb | I trust my best friend.
-express | verb | It is hard to express my feelings in English.
-pain | noun | I have a pain in my back.
+## 16 | A2 | Feelings and reasons | Cảm xúc và lý do | Sentimientos y razones
+feel | verb | sentirse | I feel tired today.
+because | conjunction | porque | I stayed home because I was ill.
+so | conjunction | así que | It was late, so we took a taxi.
+but | conjunction | pero | The hotel was small but clean.
+reason | noun | razón | What is the reason for the delay?
+sorry | adjective | arrepentido; lo siento | I'm sorry I'm late.
+worry | verb | preocuparse | Don't worry about the test.
+fear | noun | miedo | She has a fear of dogs.
+trouble | noun | problema, apuro | He is in trouble at work.
+excite | verb | emocionar | The news excited the children.
+miss | verb | echar de menos; perder | I miss my family. | 2
+hope | verb | esperar | I hope you feel better soon.
+wish | verb | desear | I wish you a happy birthday.
+care | verb | importar | I really care about my friends.
+heart | noun | corazón | She has a kind heart.
+attitude | noun | actitud | He has a positive attitude.
+positive | adjective | positivo | Try to stay positive.
+negative | adjective | negativo | Don't be so negative.
+serious | adjective | serio | This is a serious problem.
+alone | adjective | solo | I don't like being alone.
+stress | noun | estrés | Exams cause a lot of stress.
+satisfy | verb | satisfacer | The answer didn't satisfy him.
+trust | verb | confiar en | I trust my best friend.
+express | verb | expresar | It is hard to express my feelings in English.
+pain | noun | dolor | I have a pain in my back.
 
-## 17 | A2 | Plans and the future | Kế hoạch và tương lai
-plan | noun | What are your plans for the summer?
-future | noun | I want to be a doctor in the future.
-decide | verb | We decided to stay one more night.
-decision | noun | It was a difficult decision.
-choose | verb | Choose one of these three colors.
-intend | verb | I intend to study abroad.
-aim | noun | Our aim is to finish by Friday. | 2
-goal | noun | My goal is to pass the exam.
-prepare | verb | I am preparing for my interview.
-probably | adverb | It will probably rain tomorrow.
-maybe | adverb | Maybe we can go to the beach.
-perhaps | adverb | Perhaps she is busy.
-likely | adjective | It is likely to be sunny.
-sure | adjective | Are you sure about the time?
-certainly | adverb | I will certainly come to your party.
-promise | verb | I promise to call you tonight.
-invite | verb | They invited us to their wedding.
-attend | verb | Many people attended the meeting.
-expect | verb | We expect the guests at seven.
-eventually | adverb | We eventually found a good flat.
-chance | noun | This is a good chance to practise English.
-opportunity | noun | The job is a great opportunity.
-option | noun | We have two options for dinner.
-ready | adjective | Are you ready to go?
-wait | verb | Wait for me at the station.
+## 17 | A2 | Plans and the future | Kế hoạch và tương lai | Planes y futuro
+plan | noun | plan | What are your plans for the summer?
+future | noun | futuro | I want to be a doctor in the future.
+decide | verb | decidir | We decided to stay one more night.
+decision | noun | decisión | It was a difficult decision.
+choose | verb | elegir | Choose one of these three colors.
+intend | verb | tener la intención de | I intend to study abroad.
+aim | noun | objetivo | Our aim is to finish by Friday. | 2
+goal | noun | meta | My goal is to pass the exam.
+prepare | verb | preparar | I am preparing for my interview.
+probably | adverb | probablemente | It will probably rain tomorrow.
+maybe | adverb | quizás | Maybe we can go to the beach.
+perhaps | adverb | quizá | Perhaps she is busy.
+likely | adjective | probable | It is likely to be sunny.
+sure | adjective | seguro | Are you sure about the time?
+certainly | adverb | sin duda | I will certainly come to your party.
+promise | verb | prometer | I promise to call you tonight.
+invite | verb | invitar | They invited us to their wedding.
+attend | verb | asistir a | Many people attended the meeting.
+expect | verb | esperar | We expect the guests at seven.
+eventually | adverb | finalmente, al final | We eventually found a good flat.
+chance | noun | oportunidad | This is a good chance to practise English.
+opportunity | noun | oportunidad | The job is a great opportunity.
+option | noun | opción | We have two options for dinner.
+ready | adjective | listo | Are you ready to go?
+wait | verb | esperar | Wait for me at the station.
 
-## 18 | A2 | Comparing places and things | So sánh nơi chốn và đồ vật
-big | adjective | Their house is very big.
-small | adjective | It is a small village.
-large | adjective | We need a large table.
-huge | adjective | The new airport is huge.
-long | adjective | The river is very long.
-short | adjective | The meeting was short.
-high | adjective | The mountain is very high.
-low | adjective | The price is low today.
-fast | adjective | The train is faster than the bus.
-slow | adjective | The internet is slow here.
-quick | adjective | Can I ask a quick question?
-heavy | adjective | This box is too heavy for me.
-deep | adjective | The lake is very deep.
-wide | adjective | The road is wide and busy.
-safe | adjective | This area is safe at night.
-similar | adjective | My bag is similar to yours.
-different | adjective | Our ideas are very different.
-same | adjective | We are in the same class.
-than | conjunction | Hanoi is colder than Saigon in winter.
-compare | verb | Compare the prices before you buy.
-most | adverb | This is the most beautiful beach in the area.
-less | adverb | This phone is less expensive.
-pretty | adverb | The hotel was pretty good.
-quite | adverb | The test was quite easy.
-very | adverb | It is very hot today.
-too | adverb | This coffee is too sweet.
+## 18 | A2 | Comparing places and things | So sánh nơi chốn và đồ vật | Comparar lugares y cosas
+big | adjective | grande | Their house is very big.
+small | adjective | pequeño | It is a small village.
+large | adjective | grande | We need a large table.
+huge | adjective | enorme | The new airport is huge.
+long | adjective | largo | The river is very long.
+short | adjective | corto; bajo | The meeting was short.
+high | adjective | alto | The mountain is very high.
+low | adjective | bajo | The price is low today.
+fast | adjective | rápido | The train is faster than the bus.
+slow | adjective | lento | The internet is slow here.
+quick | adjective | rápido | Can I ask a quick question?
+heavy | adjective | pesado | This box is too heavy for me.
+deep | adjective | profundo | The lake is very deep.
+wide | adjective | ancho | The road is wide and busy.
+safe | adjective | seguro | This area is safe at night.
+similar | adjective | parecido | My bag is similar to yours.
+different | adjective | diferente | Our ideas are very different.
+same | adjective | mismo | We are in the same class.
+than | conjunction | que (comparación) | Hanoi is colder than Saigon in winter.
+compare | verb | comparar | Compare the prices before you buy.
+most | adverb | más | This is the most beautiful beach in the area.
+less | adverb | menos | This phone is less expensive.
+pretty | adverb | bastante | The hotel was pretty good.
+quite | adverb | bastante | The test was quite easy.
+very | adverb | muy | It is very hot today.
+too | adverb | demasiado | This coffee is too sweet.
 
-## 19 | A2 | The body and health | Cơ thể và sức khỏe
-body | noun | Exercise is good for your body.
-head | noun | I have a pain in my head.
-eye | noun | She has brown eyes.
-hand | noun | Wash your hands before eating.
-arm | noun | He broke his arm playing football.
-leg | noun | My legs are tired after the walk.
-foot | noun | My left foot hurts.
-hair | noun | She has long black hair.
-blood | noun | The nurse took a blood test.
-health | noun | Sleep is important for your health.
-patient | noun | The patient is waiting for the doctor.
-disease | noun | The disease spreads quickly.
-drug | noun | This drug helps with the pain.
-treatment | noun | The treatment takes two weeks. | 2
-treat | verb | Doctors treat many patients every day. | 2
-medical | adjective | She needs medical help.
-physical | adjective | Physical exercise makes you stronger.
-exercise | noun | I do exercise three times a week.
-fever | noun | My son has a high fever today.
-suffer | verb | He suffers from headaches.
-voice | noun | She has a beautiful voice.
-dead | adjective | The plant is dead.
-death | noun | His death was a shock.
-die | verb | My old dog died last year.
-kill | verb | Smoking can kill you.
+## 19 | A2 | The body and health | Cơ thể và sức khỏe | El cuerpo y la salud
+body | noun | cuerpo | Exercise is good for your body.
+head | noun | cabeza | I have a pain in my head.
+eye | noun | ojo | She has brown eyes.
+hand | noun | mano | Wash your hands before eating.
+arm | noun | brazo | He broke his arm playing football.
+leg | noun | pierna | My legs are tired after the walk.
+foot | noun | pie | My left foot hurts.
+hair | noun | pelo | She has long black hair.
+blood | noun | sangre | The nurse took a blood test.
+health | noun | salud | Sleep is important for your health.
+patient | noun | paciente | The patient is waiting for the doctor.
+disease | noun | enfermedad | The disease spreads quickly.
+drug | noun | medicamento; droga | This drug helps with the pain.
+treatment | noun | tratamiento | The treatment takes two weeks. | 2
+treat | verb | tratar | Doctors treat many patients every day. | 2
+medical | adjective | médico | She needs medical help.
+physical | adjective | físico | Physical exercise makes you stronger.
+exercise | noun | ejercicio | I do exercise three times a week.
+fever | noun | fiebre | My son has a high fever today.
+suffer | verb | sufrir | He suffers from headaches.
+voice | noun | voz | She has a beautiful voice.
+dead | adjective | muerto | The plant is dead.
+death | noun | muerte | His death was a shock.
+die | verb | morir | My old dog died last year.
+kill | verb | matar | Smoking can kill you.

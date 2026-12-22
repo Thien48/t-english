@@ -1,89 +1,89 @@
 # VOCAB-009 unit word sets, units 26–28 (A2→B1 bridge). Same format as unit-sets-1.txt.
 
-## 26 | A2 | Environment and causes | Môi trường và nguyên nhân
-pollution | noun | Air pollution is a big problem in many cities.
-natural | adjective | This park is a natural home for birds.
-oil | noun | The ship was carrying oil.
-gas | noun | We cook with gas.
-if | conjunction | If it rains, we will stay inside.
-unless | conjunction | We will be late unless we leave now.
-cause | verb | Cars cause a lot of pollution.
-effect | noun | Heat has a bad effect on plants.
-result | noun | The result of the test was good.
-affect | verb | The storm affected many villages.
-increase | verb | The number of cars increased last year.
-reduce | verb | We should reduce plastic use.
-rise | verb | Sea levels are rising.
-risk | noun | There is a risk of flooding.
-depend | verb | It depends on the weather.
-condition | noun | The road is in bad condition.
-pressure | noun | Farmers are under pressure to grow more.
-challenge | noun | Clean water is a big challenge.
-possible | adjective | Is it possible to recycle this box?
-possibility | noun | There is a possibility of rain.
-encourage | verb | The city encourages people to cycle.
-support | verb | Many people support the new park.
-remain | verb | Only a few trees remain in the area.
-quality | noun | The air quality is poor today.
-lack | noun | A lack of rain killed the crops.
-balance | noun | Nature needs balance.
-field | noun | Cows are eating grass in the field.
+## 26 | A2 | Environment and causes | Môi trường và nguyên nhân | El medio ambiente y las causas
+pollution | noun | contaminación | Air pollution is a big problem in many cities.
+natural | adjective | natural | This park is a natural home for birds.
+oil | noun | petróleo; aceite | The ship was carrying oil.
+gas | noun | gas | We cook with gas.
+if | conjunction | si | If it rains, we will stay inside.
+unless | conjunction | a menos que | We will be late unless we leave now.
+cause | verb | causar | Cars cause a lot of pollution.
+effect | noun | efecto | Heat has a bad effect on plants.
+result | noun | resultado | The result of the test was good.
+affect | verb | afectar | The storm affected many villages.
+increase | verb | aumentar | The number of cars increased last year.
+reduce | verb | reducir | We should reduce plastic use.
+rise | verb | subir | Sea levels are rising.
+risk | noun | riesgo | There is a risk of flooding.
+depend | verb | depender | It depends on the weather.
+condition | noun | condición; estado | The road is in bad condition.
+pressure | noun | presión | Farmers are under pressure to grow more.
+challenge | noun | reto, desafío | Clean water is a big challenge.
+possible | adjective | posible | Is it possible to recycle this box?
+possibility | noun | posibilidad | There is a possibility of rain.
+encourage | verb | animar, fomentar | The city encourages people to cycle.
+support | verb | apoyar | Many people support the new park.
+remain | verb | permanecer | Only a few trees remain in the area.
+quality | noun | calidad | The air quality is poor today.
+lack | noun | falta | A lack of rain killed the crops.
+balance | noun | equilibrio | Nature needs balance.
+field | noun | campo | Cows are eating grass in the field.
 
-## 27 | A2 | Study and tests | Học tập và kiểm tra
-study | verb | I study English every evening.
-teach | verb | She teaches maths at a high school.
-course | noun | I am taking an English course.
-class | noun | Our class starts at eight.
-subject | noun | My favorite subject is history. | 2
-test | noun | We have a test on Friday.
-question | noun | Can I ask a question?
-answer | noun | Write your answer here.
-score | noun | Her score was 90 out of 100.
-level | noun | What is your English level?
-knowledge | noun | He has a good knowledge of history.
-example | noun | Can you give me an example?
-word | noun | I learned ten new words today.
-sentence | noun | Write a sentence with this word.
-text | noun | Read the text and answer the questions.
-note | noun | I take notes in class.
-write | verb | Write your name at the top.
-explain | verb | Can you explain this rule again?
-understand | verb | I don't understand this word.
-know | verb | Do you know the answer?
-think | verb | I think the answer is B.
-idea | noun | That's a good idea.
-complete | verb | Complete the form in pencil.
-fill | verb | Fill in the gaps with one word.
-pass | verb | I hope I pass the exam.
-conversation | noun | We had a long conversation in English.
-ability | noun | She has the ability to learn fast.
-step | noun | Follow these steps carefully.
+## 27 | A2 | Study and tests | Học tập và kiểm tra | Estudios y exámenes
+study | verb | estudiar | I study English every evening.
+teach | verb | enseñar | She teaches maths at a high school.
+course | noun | curso | I am taking an English course.
+class | noun | clase | Our class starts at eight.
+subject | noun | asignatura | My favorite subject is history. | 2
+test | noun | prueba, examen | We have a test on Friday.
+question | noun | pregunta | Can I ask a question?
+answer | noun | respuesta | Write your answer here.
+score | noun | puntuación | Her score was 90 out of 100.
+level | noun | nivel | What is your English level?
+knowledge | noun | conocimiento | He has a good knowledge of history.
+example | noun | ejemplo | Can you give me an example?
+word | noun | palabra | I learned ten new words today.
+sentence | noun | oración, frase | Write a sentence with this word.
+text | noun | texto | Read the text and answer the questions.
+note | noun | nota, apunte | I take notes in class.
+write | verb | escribir | Write your name at the top.
+explain | verb | explicar | Can you explain this rule again?
+understand | verb | entender | I don't understand this word.
+know | verb | saber, conocer | Do you know the answer?
+think | verb | pensar, creer | I think the answer is B.
+idea | noun | idea | That's a good idea.
+complete | verb | completar | Complete the form in pencil.
+fill | verb | rellenar | Fill in the gaps with one word.
+pass | verb | aprobar; pasar | I hope I pass the exam.
+conversation | noun | conversación | We had a long conversation in English.
+ability | noun | capacidad | She has the ability to learn fast.
+step | noun | paso | Follow these steps carefully.
 
-## 28 | A2 | Business and the office | Kinh doanh và văn phòng
-service | noun | The service in this hotel is excellent.
-deal | noun | We made a deal with a new supplier.
-agreement | noun | The two companies reached an agreement.
-bonus | noun | Every worker got a bonus at the end of the year.
-budget | noun | We have a small budget for the party.
-income | noun | Her monthly income is good.
-tax | noun | Everyone has to pay tax.
-trade | noun | Trade between the two countries is growing.
-industry | noun | Tourism is an important industry here.
-economy | noun | The economy is growing fast.
-appointment | noun | I have an appointment with a client at ten.
-management | noun | The management decided to open a new office.
-firm | noun | He works for a law firm.
-board | noun | The board meets every month.
-secretary | noun | The secretary will call you back.
-assistant | noun | My assistant will call you tomorrow.
-expert | noun | She is an expert in marketing.
-growth | noun | The company had strong growth this year.
-advantage | noun | Speaking English is a big advantage.
-benefit | noun | Free lunch is one benefit of the job.
-launch | verb | They will launch a new phone in May. | 2
-advertise | verb | We advertise our products online.
-consumer | noun | Consumers want cheaper prices.
-discuss | verb | Let's discuss this at the meeting.
-opinion | noun | What is your opinion?
-request | noun | We received your request yesterday.
-inform | verb | Please inform us of any changes.
+## 28 | A2 | Business and the office | Kinh doanh và văn phòng | Los negocios y la oficina
+service | noun | servicio | The service in this hotel is excellent.
+deal | noun | acuerdo | We made a deal with a new supplier.
+agreement | noun | acuerdo | The two companies reached an agreement.
+bonus | noun | bonificación | Every worker got a bonus at the end of the year.
+budget | noun | presupuesto | We have a small budget for the party.
+income | noun | ingresos | Her monthly income is good.
+tax | noun | impuesto | Everyone has to pay tax.
+trade | noun | comercio | Trade between the two countries is growing.
+industry | noun | industria | Tourism is an important industry here.
+economy | noun | economía | The economy is growing fast.
+appointment | noun | cita | I have an appointment with a client at ten.
+management | noun | dirección, gestión | The management decided to open a new office.
+firm | noun | empresa, firma | He works for a law firm.
+board | noun | junta; tablero | The board meets every month.
+secretary | noun | secretario | The secretary will call you back.
+assistant | noun | asistente | My assistant will call you tomorrow.
+expert | noun | experto | She is an expert in marketing.
+growth | noun | crecimiento | The company had strong growth this year.
+advantage | noun | ventaja | Speaking English is a big advantage.
+benefit | noun | beneficio, ventaja | Free lunch is one benefit of the job.
+launch | verb | lanzar | They will launch a new phone in May. | 2
+advertise | verb | anunciar | We advertise our products online.
+consumer | noun | consumidor | Consumers want cheaper prices.
+discuss | verb | discutir, hablar de | Let's discuss this at the meeting.
+opinion | noun | opinión | What is your opinion?
+request | noun | solicitud, petición | We received your request yesterday.
+inform | verb | informar | Please inform us of any changes.

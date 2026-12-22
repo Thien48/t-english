@@ -2,9 +2,9 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
-## 2026-12-22 — VOCAB-020: IELTS band 7.5 and below word sets, Spanish dropped from word sets (uncommitted)
+## 2026-12-22 — VOCAB-020: IELTS band 7.5 and below word sets (Spanish dropped, then restored)
 
-- User request. IELTS track grows from 10 to 34 sets (units 29-62, 850 words; 24 new B2-C1 sets from unused NGSL/NAWL words, no new source). A tenglish-content-reviewer pass found wrong Vietnamese senses, unnatural examples and unsuitable words; fixed or swapped. Spanish removed from unit and track word sets (lists, build scripts, JSON, `UnitWord`, titles); Spanish locale shows English.
+- User request. IELTS track grows from 10 to 34 sets (units 29-62, 850 words; 24 new B2-C1 sets from unused NGSL/NAWL words, no new source). A tenglish-content-reviewer pass found wrong Vietnamese senses, unnatural examples and unsuitable words; fixed or swapped. Spanish was removed from the word sets and then restored at the user's request (a whole-app removal was proposed and declined): units 1-38 keep Spanish, the new IELTS sets 39-67 have none yet and show English in Spanish. Also VOCAB-022: an "IELTS words" entry in the Vocabulary menu that opens the IELTS track.
 - Source research: the Academic Word List has no explicit reuse license; the Academic Keyword List (UCLouvain, CC BY 4.0, 930 words, no download file) is general academic and lacks topic words such as deforestation, vaccination, literacy, unemployment. No open IELTS topic list found, so those words would need to be authored (own IPA, definition, Vietnamese gloss).
 - PASS: full unit suite 145 files / 1131 tests before units 59-62; afterwards 30 focused tests, typecheck, lint of changed test, `git diff --check`. No e2e. Evidence VOCAB-020-V1 recorded; V2 (user review) pending, feature `blocked`. `harness/verify.mjs` still fails only on local evidence image files.
 - Later the same day: five topic sets (units 63-67, 125 words, `source/ielts-topic.tsv`, AI-written IPA/definitions/glosses) bring the IELTS track to 39 sets / 975 words, and VOCAB-021 adds the IELTS word set to each IELTS path unit 29-67 (hand-ticked). Full unit suite 1132 tests, lint, typecheck and 45 Chromium journeys pass; the path was not viewed in a browser. VOCAB-020 and VOCAB-021 both wait on V2 user review.

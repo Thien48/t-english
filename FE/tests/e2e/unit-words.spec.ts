@@ -81,7 +81,7 @@ test("signed-in learner saves a unit word to the notebook at large text", async 
   await page.getByRole("button", { name: "Mở: Unit 2 – Gia đình" }).click();
   await page.getByRole("button", { name: "Lưu vào sổ từ" }).click();
   await expect(page.getByRole("button", { name: "Đã lưu vào sổ từ" })).toBeDisabled();
-  expect(saved).toEqual([{ csrf: "fixture-csrf", body: expect.objectContaining({ term: "family", meaningEs: expect.any(String), licenseName: "CC BY-SA 4.0", sourceUrl: "", partOfSpeech: "noun" }) }]);
+  expect(saved).toEqual([{ csrf: "fixture-csrf", body: expect.objectContaining({ term: "family", meaningEs: "familia", licenseName: "CC BY-SA 4.0", sourceUrl: "", partOfSpeech: "noun" }) }]);
   expect(await noOverflow(page)).toBe(true);
   if (info.project.name === "mobile") await page.screenshot({ path: info.outputPath("unit-words-card-large-text-mobile.png") });
 });
@@ -141,6 +141,6 @@ test("signed-in learner saves a TOEIC word to the notebook (it joins the review 
   await expect(page.getByRole("heading", { level: 1, name: "Văn phòng và giấy tờ" })).toBeVisible();
   await page.getByRole("button", { name: "Lưu vào sổ từ" }).click();
   await expect(page.getByRole("button", { name: "Đã lưu vào sổ từ" })).toBeDisabled();
-  expect(saved).toEqual([{ csrf: "fixture-csrf", body: expect.objectContaining({ term: "memo", meaningEs: expect.any(String), sourceTitle: "TSL 1.2 – T-English TOEIC words", licenseName: "CC BY-SA 4.0", sourceUrl: "", partOfSpeech: "noun" }) }]);
+  expect(saved).toEqual([{ csrf: "fixture-csrf", body: expect.objectContaining({ term: "memo", meaningEs: "nota interna", sourceTitle: "TSL 1.2 – T-English TOEIC words", licenseName: "CC BY-SA 4.0", sourceUrl: "", partOfSpeech: "noun" }) }]);
   expect(await noOverflow(page)).toBe(true);
 });

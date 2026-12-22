@@ -27,11 +27,12 @@ const trackKey = /^(toeic|ielts)-\d+$/;
  * VOCAB-009: word sets for path units 1–28. VOCAB-010 adds the TOEIC and IELTS tracks (units 29–38, B1–B2).
  * `?unit=<n>` or `?unit=toeic-29` opens a set directly (links from COURSE-001 units).
  */
-export function UnitWords() {
+/** `initialPath`: the IELTS words entry in the Vocabulary menu opens the IELTS track directly (VOCAB-022). */
+export function UnitWords({ initialPath = "units" }: { initialPath?: WordPath } = {}) {
   const { locale } = useLocale();
   const t = unitWordsCopy[locale];
   const content = learningContentLocale(locale);
-  const [path, setPath] = useState<WordPath>("units");
+  const [path, setPath] = useState<WordPath>(initialPath);
   const [loaded, setLoaded] = useState<Loaded>({});
   const [level, setLevel] = useState<"all" | "A1" | "A2">("all");
   const [openKey, setOpenKey] = useState<string | null>(null);

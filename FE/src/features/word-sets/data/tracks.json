@@ -380,7 +380,8 @@
     "track": "toeic",
     "title": {
      "en": "Office and documents",
-     "vi": "Văn phòng và giấy tờ"
+     "vi": "Văn phòng và giấy tờ",
+     "es": "Oficina y documentos"
     },
     "words": [
      {
@@ -391,6 +392,7 @@
       "rank": 6,
       "en": "a written reminder to do something",
       "vi": "bản ghi nhớ",
+      "es": "nota interna",
       "collocation": "send a memo",
       "example": "The manager sent a memo about the new schedule."
      },
@@ -402,6 +404,7 @@
       "rank": 9,
       "en": "a document sent by a fax machine",
       "vi": "bản fax, máy fax",
+      "es": "fax",
       "collocation": "send a fax",
       "example": "Please send the signed form by fax today."
      },
@@ -413,6 +416,7 @@
       "rank": 19,
       "en": "a written request for payment for the goods and services listed",
       "vi": "hóa đơn",
+      "es": "factura",
       "collocation": "pay an invoice",
       "example": "We must pay the invoice within thirty days."
      },
@@ -424,6 +428,7 @@
       "rank": 20,
       "en": "a small paper book that gives information about a product or service",
       "vi": "tờ quảng cáo",
+      "es": "folleto",
       "collocation": "design a brochure",
       "example": "The hotel gave us a brochure about local tours."
      },
@@ -435,6 +440,7 @@
       "rank": 27,
       "en": "to put something in an envelope with a letter",
       "vi": "gửi kèm",
+      "es": "adjuntar",
       "collocation": "enclose a copy",
       "example": "Please enclose a copy of your passport with the form."
      },
@@ -446,6 +452,7 @@
       "rank": 122,
       "en": "a file or covering to keep papers in",
       "vi": "thư mục",
+      "es": "carpeta",
       "collocation": "a file folder",
       "example": "Put the contracts in the blue folder."
      },
@@ -458,6 +465,7 @@
       "rank": 123,
       "en": "to make a copy of a document with a machine",
       "vi": "photo, sao chụp",
+      "es": "fotocopiar",
       "collocation": "photocopy a document",
       "example": "Could you photocopy this report for the meeting?"
      },
@@ -469,6 +477,7 @@
       "rank": 126,
       "en": "something you hang on the wall that has the months of the year on it",
       "vi": "lịch",
+      "es": "calendario, agenda",
       "collocation": "check the calendar",
       "example": "I will check the calendar and call you back."
      },
@@ -480,6 +489,7 @@
       "rank": 87,
       "en": "a piece of furniture with shelves to store things",
       "vi": "tủ đựng hồ sơ",
+      "es": "archivador, armario",
       "collocation": "a filing cabinet",
       "example": "The old files are in the cabinet near the door."
      },
@@ -491,6 +501,7 @@
       "rank": 91,
       "en": "the part of computer that you type on",
       "vi": "bàn phím",
+      "es": "teclado",
       "collocation": "type on a keyboard",
       "example": "The keyboard on my laptop stopped working."
      },
@@ -502,6 +513,7 @@
       "rank": 96,
       "en": "a computer small enough to carry and to use in your lap",
       "vi": "máy tính xách tay",
+      "es": "portátil",
       "collocation": "a laptop computer",
       "example": "She brought her laptop to the conference."
      },
@@ -513,6 +525,7 @@
       "rank": 180,
       "en": "a small container of ink for a printer",
       "vi": "hộp mực",
+      "es": "cartucho",
       "collocation": "replace a cartridge",
       "example": "The printer needs a new ink cartridge."
      },
@@ -524,6 +537,7 @@
       "rank": 205,
       "en": "paper, pens and other things for writing",
       "vi": "văn phòng phẩm",
+      "es": "papelería",
       "collocation": "office stationery",
       "example": "We order stationery for the whole office each month."
      },
@@ -535,6 +549,7 @@
       "rank": 222,
       "en": "the written work to do with any particular job",
       "vi": "giấy tờ",
+      "es": "trámites, papeleo",
       "collocation": "fill out paperwork",
       "example": "There is a lot of paperwork when you open an account."
      },
@@ -546,6 +561,7 @@
       "rank": 252,
       "en": "your name written in your own handwriting",
       "vi": "chữ ký",
+      "es": "firma",
       "collocation": "sign with a signature",
       "example": "The contract needs your signature on the last page."
      },
@@ -557,6 +573,7 @@
       "rank": 342,
       "en": "an alphabetical list of names and addresses",
       "vi": "danh bạ",
+      "es": "directorio",
       "collocation": "a staff directory",
       "example": "Look up his number in the staff directory."
      },
@@ -568,6 +585,7 @@
       "rank": 351,
       "en": "a small book, leaflet, or brochure",
       "vi": "cuốn sách nhỏ",
+      "es": "folleto, cuadernillo",
       "collocation": "a short booklet",
       "example": "Each guest received a booklet with the program."
      },
@@ -579,6 +597,7 @@
       "rank": 367,
       "en": "a small sheet of paper that advertises something",
       "vi": "tờ rơi",
+      "es": "volante, hoja publicitaria",
       "collocation": "hand out flyers",
       "example": "They handed out flyers for the opening sale."
      },
@@ -590,6 +609,7 @@
       "rank": 178,
       "en": "report or open letter giving information of interest to a special group",
       "vi": "bản tin",
+      "es": "boletín",
       "collocation": "a monthly newsletter",
       "example": "The company newsletter comes out on the first Monday."
      },
@@ -601,6 +621,7 @@
       "rank": 159,
       "en": "an official paper that shows you have done or passed something",
       "vi": "giấy chứng nhận",
+      "es": "certificado",
       "collocation": "receive a certificate",
       "example": "Every participant will receive a certificate of completion."
      },
@@ -612,6 +633,7 @@
       "rank": 381,
       "en": "meant to be kept secret",
       "vi": "bảo mật",
+      "es": "confidencial",
       "collocation": "strictly confidential",
       "example": "The salary information is strictly confidential."
      },
@@ -623,6 +645,7 @@
       "rank": 296,
       "en": "needing attention immediately",
       "vi": "khẩn cấp",
+      "es": "urgente",
       "collocation": "an urgent request",
       "example": "I have an urgent request from our client."
      },
@@ -634,6 +657,7 @@
       "rank": 189,
       "en": "to copy a file or program from the internet to your computer",
       "vi": "tải xuống",
+      "es": "descargar",
       "collocation": "download a file",
       "example": "You can download the form from our website."
      },
@@ -645,6 +669,7 @@
       "rank": 190,
       "en": "a secret word or phrase needed to prove who you are",
       "vi": "mật khẩu",
+      "es": "contraseña",
       "collocation": "enter a password",
       "example": "Please enter your password to open the account."
      },
@@ -656,6 +681,7 @@
       "rank": 397,
       "en": "an optical instrument that projects an enlarged image onto a screen",
       "vi": "máy chiếu",
+      "es": "proyector",
       "collocation": "turn on the projector",
       "example": "The projector in the meeting room is not working."
      }
@@ -666,7 +692,8 @@
     "track": "toeic",
     "title": {
      "en": "Jobs and roles",
-     "vi": "Nghề nghiệp và vai trò"
+     "vi": "Nghề nghiệp và vai trò",
+     "es": "Puestos y funciones"
     },
     "words": [
      {
@@ -677,6 +704,7 @@
       "rank": 13,
       "en": "the person who is in charge",
       "vi": "người giám sát",
+      "es": "supervisor",
       "collocation": "report to a supervisor",
       "example": "You should report the problem to your supervisor."
      },
@@ -688,6 +716,7 @@
       "rank": 22,
       "en": "a person responsible for the money in a business",
       "vi": "kế toán",
+      "es": "contable",
       "collocation": "a certified accountant",
       "example": "Our accountant prepares the tax forms every spring."
      },
@@ -699,6 +728,7 @@
       "rank": 23,
       "en": "a person who keeps records or serves customers in an office or shop",
       "vi": "nhân viên văn phòng",
+      "es": "empleado, dependiente",
       "collocation": "a sales clerk",
       "example": "The clerk at the front desk was very helpful."
      },
@@ -710,6 +740,7 @@
       "rank": 28,
       "en": "a person who submits papers in order to do something, e.g. job applicant",
       "vi": "người nộp đơn",
+      "es": "candidato, solicitante",
       "collocation": "a job applicant",
       "example": "Each applicant must submit a résumé and two references."
      },
@@ -721,6 +752,7 @@
       "rank": 30,
       "en": "someone who is trained with special skills to do practical work",
       "vi": "kỹ thuật viên",
+      "es": "técnico",
       "collocation": "call a technician",
       "example": "A technician will fix the network this afternoon."
      },
@@ -733,6 +765,7 @@
       "rank": 52,
       "en": "someone who waits on or tends to the needs of another",
       "vi": "người phục vụ",
+      "es": "encargado, auxiliar",
       "collocation": "a flight attendant",
       "example": "The parking attendant gave me a ticket."
      },
@@ -745,6 +778,7 @@
       "rank": 85,
       "en": "a person that works with you in the same workplace",
       "vi": "đồng nghiệp",
+      "es": "compañero de trabajo",
       "collocation": "a friendly coworker",
       "example": "My coworker helped me finish the report."
      },
@@ -756,6 +790,7 @@
       "rank": 90,
       "en": "someone who teaches for a living",
       "vi": "người hướng dẫn",
+      "es": "instructor",
       "collocation": "a driving instructor",
       "example": "The instructor explained the safety rules clearly."
      },
@@ -768,6 +803,7 @@
       "rank": 102,
       "en": "someone present (at a meeting or event)",
       "vi": "người tham dự",
+      "es": "asistente",
       "collocation": "conference attendees",
       "example": "All attendees must wear a name badge."
      },
@@ -779,6 +815,7 @@
       "rank": 188,
       "en": "a person or company that does work for others under a contract",
       "vi": "nhà thầu",
+      "es": "contratista",
       "collocation": "hire a contractor",
       "example": "We hired a contractor to repair the roof."
      },
@@ -790,6 +827,7 @@
       "rank": 148,
       "en": "someone who designs buildings",
       "vi": "kiến trúc sư",
+      "es": "arquitecto",
       "collocation": "a landscape architect",
       "example": "The architect showed us the plans for the new library."
      },
@@ -801,6 +839,7 @@
       "rank": 179,
       "en": "someone who gives an opinion on what to do",
       "vi": "cố vấn",
+      "es": "asesor",
       "collocation": "a financial advisor",
       "example": "I met my advisor to plan my courses."
      },
@@ -812,6 +851,7 @@
       "rank": 237,
       "en": "someone who is learning on the job",
       "vi": "thực tập sinh",
+      "es": "aprendiz, persona en prácticas",
       "collocation": "a management trainee",
       "example": "The new trainee starts on Monday."
      },
@@ -823,6 +863,7 @@
       "rank": 228,
       "en": "one who teaches a person or animal to do something",
       "vi": "huấn luyện viên",
+      "es": "formador, entrenador",
       "collocation": "a personal trainer",
       "example": "The trainer will lead the safety workshop."
      },
@@ -834,6 +875,7 @@
       "rank": 307,
       "en": "a student or trainee who is doing a job, often without pay, to get work experience",
       "vi": "thực tập sinh",
+      "es": "becario",
       "collocation": "a summer intern",
       "example": "Our intern is learning how to use the database."
      },
@@ -845,6 +887,7 @@
       "rank": 607,
       "en": "an experienced person who advises and helps a less experienced one",
       "vi": "người cố vấn",
+      "es": "mentor",
       "collocation": "find a mentor",
       "example": "A senior manager became her mentor."
      },
@@ -856,6 +899,7 @@
       "rank": 460,
       "en": "someone whose job is to organize things",
       "vi": "điều phối viên",
+      "es": "coordinador",
       "collocation": "an event coordinator",
       "example": "The coordinator booked the room for Friday."
      },
@@ -868,6 +912,7 @@
       "rank": 533,
       "en": "a person who hires people for businesses",
       "vi": "nhà tuyển dụng",
+      "es": "reclutador",
       "collocation": "contact a recruiter",
       "example": "A recruiter called me about a position in sales."
      },
@@ -879,6 +924,7 @@
       "rank": 531,
       "en": "a person who designs and writes and tests computer programs",
       "vi": "lập trình viên",
+      "es": "programador",
       "collocation": "a computer programmer",
       "example": "The programmer fixed the error in the software."
      },
@@ -890,6 +936,7 @@
       "rank": 378,
       "en": "the person who manages an office",
       "vi": "quản trị viên",
+      "es": "administrador",
       "collocation": "a system administrator",
       "example": "The administrator can reset your account."
      },
@@ -902,6 +949,7 @@
       "rank": 520,
       "en": "a person who installs or repairs electrical or telephone lines",
       "vi": "thợ điện",
+      "es": "electricista",
       "collocation": "call an electrician",
       "example": "We need an electrician to check the wiring."
      },
@@ -914,6 +962,7 @@
       "rank": 72,
       "en": "a person who greets visitors and answers the phone at a front desk",
       "vi": "lễ tân",
+      "es": "recepcionista",
       "collocation": "a hotel receptionist",
       "example": "Please leave your name with the receptionist."
      },
@@ -926,6 +975,7 @@
       "rank": 491,
       "en": "one man or woman who speaks officially for the rest of the group",
       "vi": "người phát ngôn",
+      "es": "portavoz",
       "collocation": "a company spokesperson",
       "example": "A spokesperson announced the results to the press."
      },
@@ -937,6 +987,7 @@
       "rank": 561,
       "en": "all the people who work for a company or in a country",
       "vi": "lực lượng lao động",
+      "es": "plantilla, mano de obra",
       "collocation": "a skilled workforce",
       "example": "The company has a workforce of about two hundred."
      },
@@ -948,6 +999,7 @@
       "rank": 454,
       "en": "the person who is selling something",
       "vi": "người bán hàng",
+      "es": "proveedor, vendedor",
       "collocation": "a street vendor",
       "example": "We pay the vendor at the end of each month."
      }
@@ -958,7 +1010,8 @@
     "track": "toeic",
     "title": {
      "en": "Hiring and human resources",
-     "vi": "Tuyển dụng và nhân sự"
+     "vi": "Tuyển dụng và nhân sự",
+     "es": "Contratación y recursos humanos"
     },
     "words": [
      {
@@ -969,6 +1022,7 @@
       "rank": 16,
       "en": "a meeting where people learn about a subject by doing it",
       "vi": "hội thảo, buổi tập huấn",
+      "es": "taller",
       "collocation": "attend a workshop",
       "example": "I attended a workshop on time management."
      },
@@ -980,6 +1034,7 @@
       "rank": 18,
       "en": "when something must be finished",
       "vi": "hạn chót",
+      "es": "fecha límite",
       "collocation": "meet a deadline",
       "example": "We must meet the deadline for the proposal."
      },
@@ -991,6 +1046,7 @@
       "rank": 29,
       "en": "a discussion session or class led by a teacher, or expert",
       "vi": "hội thảo chuyên đề",
+      "es": "seminario",
       "collocation": "hold a seminar",
       "example": "The bank holds a seminar for new investors."
      },
@@ -1002,6 +1058,7 @@
       "rank": 100,
       "en": "a project or task",
       "vi": "nhiệm vụ",
+      "es": "tarea, encargo",
       "collocation": "complete an assignment",
       "example": "My first assignment is to update the website."
      },
@@ -1013,6 +1070,7 @@
       "rank": 147,
       "en": "the location where you do your job",
       "vi": "nơi làm việc",
+      "es": "lugar de trabajo",
       "collocation": "a safe workplace",
       "example": "A clean workplace helps people work better."
      },
@@ -1024,6 +1082,7 @@
       "rank": 150,
       "en": "having the right to do or get something",
       "vi": "đủ điều kiện",
+      "es": "con derecho, apto",
       "collocation": "be eligible for",
       "example": "You are eligible for a bonus after one year."
      },
@@ -1035,6 +1094,7 @@
       "rank": 157,
       "en": "the act of formally delivering a document, for a decision to be made about it",
       "vi": "sự nộp",
+      "es": "envío, presentación",
       "collocation": "the submission deadline",
       "example": "The submission of the forms is due on Friday."
      },
@@ -1046,6 +1106,7 @@
       "rank": 164,
       "en": "extra time worked beyond normal hours",
       "vi": "giờ làm thêm",
+      "es": "horas extra",
       "collocation": "work overtime",
       "example": "Staff are paid extra when they work overtime."
      },
@@ -1057,6 +1118,7 @@
       "rank": 195,
       "en": "extra money added to someone's pay",
       "vi": "tiền thưởng",
+      "es": "bonificación",
       "collocation": "receive a bonus",
       "example": "Everyone received a bonus at the end of the year."
      },
@@ -1069,6 +1131,7 @@
       "rank": 213,
       "en": "to give official permission for something",
       "vi": "ủy quyền",
+      "es": "autorizar",
       "collocation": "authorize a payment",
       "example": "Only the director can authorize this payment."
      },
@@ -1080,6 +1143,7 @@
       "rank": 221,
       "en": "to organize people or activities so that they work well together",
       "vi": "phối hợp",
+      "es": "coordinar",
       "collocation": "coordinate a project",
       "example": "She coordinates the work of three teams."
      },
@@ -1092,6 +1156,7 @@
       "rank": 236,
       "en": "to move to a new place to live or work",
       "vi": "di dời, chuyển địa điểm",
+      "es": "trasladarse",
       "collocation": "relocate to another city",
       "example": "The company will relocate its office next spring."
      },
@@ -1103,6 +1168,7 @@
       "rank": 240,
       "en": "to check that something is true or correct",
       "vi": "xác minh",
+      "es": "verificar",
       "collocation": "verify your identity",
       "example": "Please verify your address before you pay."
      },
@@ -1114,6 +1180,7 @@
       "rank": 255,
       "en": "to name or select someone for something",
       "vi": "chỉ định",
+      "es": "designar",
       "collocation": "designate a representative",
       "example": "The manager designated Ms. Lee to lead the project."
      },
@@ -1125,6 +1192,7 @@
       "rank": 356,
       "en": "a short course that helps new people learn about a place or job",
       "vi": "buổi định hướng",
+      "es": "sesión de orientación",
       "collocation": "an orientation session",
       "example": "New employees attend orientation on their first day."
      },
@@ -1136,6 +1204,7 @@
       "rank": 421,
       "en": "required by a rule",
       "vi": "bắt buộc",
+      "es": "obligatorio",
       "collocation": "mandatory training",
       "example": "Safety training is mandatory for all staff."
      },
@@ -1147,6 +1216,7 @@
       "rank": 473,
       "en": "the act of leaving your job",
       "vi": "sự từ chức",
+      "es": "dimisión",
       "collocation": "submit a resignation",
       "example": "He submitted his resignation by email."
      },
@@ -1158,6 +1228,7 @@
       "rank": 475,
       "en": "bring to an end",
       "vi": "chấm dứt",
+      "es": "rescindir, terminar",
       "collocation": "terminate a contract",
       "example": "The firm may terminate the contract with a month's notice."
      },
@@ -1169,6 +1240,7 @@
       "rank": 353,
       "en": "to register for something",
       "vi": "ghi danh",
+      "es": "inscribirse",
       "collocation": "enroll in a course",
       "example": "I plan to enroll in a business course."
      },
@@ -1180,6 +1252,7 @@
       "rank": 581,
       "en": "the total amount of money paid in wages",
       "vi": "bảng lương",
+      "es": "nómina",
       "collocation": "the payroll department",
       "example": "The payroll department pays staff on the last day of the month."
      },
@@ -1191,6 +1264,7 @@
       "rank": 595,
       "en": "to obey a rule or request",
       "vi": "tuân thủ",
+      "es": "cumplir",
       "collocation": "comply with the rules",
       "example": "All visitors must comply with the safety rules."
      },
@@ -1202,6 +1276,7 @@
       "rank": 608,
       "en": "to suggest someone for a job, position or prize",
       "vi": "đề cử",
+      "es": "nominar",
       "collocation": "nominate a candidate",
       "example": "Her team nominated her for the annual award."
      },
@@ -1213,6 +1288,7 @@
       "rank": 620,
       "en": "the rate at which workers leave and are replaced",
       "vi": "tỷ lệ nghỉ việc",
+      "es": "rotación de personal",
       "collocation": "staff turnover",
       "example": "High turnover makes training expensive."
      },
@@ -1224,6 +1300,7 @@
       "rank": 564,
       "en": "a judgment of how well someone works or how much something is worth",
       "vi": "sự đánh giá",
+      "es": "evaluación",
       "collocation": "a performance appraisal",
       "example": "My appraisal is scheduled for next week."
      },
@@ -1235,6 +1312,7 @@
       "rank": 339,
       "en": "job or position that needs to be filled",
       "vi": "vị trí trống",
+      "es": "vacante",
       "collocation": "fill a vacancy",
       "example": "The company is trying to fill the vacancy quickly."
      }
@@ -1245,7 +1323,8 @@
     "track": "toeic",
     "title": {
      "en": "Business and finance",
-     "vi": "Kinh doanh và tài chính"
+     "vi": "Kinh doanh và tài chính",
+     "es": "Negocios y finanzas"
     },
     "words": [
      {
@@ -1256,6 +1335,7 @@
       "rank": 38,
       "en": "delivery of goods, e.g. carried by a large vehicle",
       "vi": "lô hàng",
+      "es": "envío",
       "collocation": "track a shipment",
       "example": "The shipment will arrive on Wednesday."
      },
@@ -1267,6 +1347,7 @@
       "rank": 78,
       "en": "a method used to achieve something",
       "vi": "chiến thuật",
+      "es": "táctica",
       "collocation": "a sales tactic",
       "example": "A new tactic helped them win more customers."
      },
@@ -1278,6 +1359,7 @@
       "rank": 131,
       "en": "a building where a large number of things are stored while they are waiting to be sold",
       "vi": "nhà kho",
+      "es": "almacén",
       "collocation": "a storage warehouse",
       "example": "The goods are kept in a warehouse near the port."
      },
@@ -1289,6 +1371,7 @@
       "rank": 141,
       "en": "the joining of two companies into one",
       "vi": "sự sáp nhập",
+      "es": "fusión",
       "collocation": "announce a merger",
       "example": "The merger of the two banks was announced yesterday."
      },
@@ -1300,6 +1383,7 @@
       "rank": 187,
       "en": "an official check of financial records",
       "vi": "cuộc kiểm toán",
+      "es": "auditoría",
       "collocation": "an annual audit",
       "example": "The auditors will begin the audit on Monday."
      },
@@ -1311,6 +1395,7 @@
       "rank": 238,
       "en": "an exchange between two people",
       "vi": "giao dịch",
+      "es": "transacción",
       "collocation": "complete a transaction",
       "example": "The transaction was completed in a few seconds."
      },
@@ -1322,6 +1407,7 @@
       "rank": 297,
       "en": "every 12 months",
       "vi": "hằng năm",
+      "es": "anualmente",
       "collocation": "paid annually",
       "example": "The fee is paid annually in January."
      },
@@ -1333,6 +1419,7 @@
       "rank": 368,
       "en": "a right to sell a company's products or run one of its branches",
       "vi": "nhượng quyền",
+      "es": "franquicia",
       "collocation": "own a franchise",
       "example": "She owns a coffee franchise downtown."
      },
@@ -1344,6 +1431,7 @@
       "rank": 373,
       "en": "able to make money",
       "vi": "có lãi",
+      "es": "rentable",
       "collocation": "a profitable business",
       "example": "Their online shop became profitable last year."
      },
@@ -1356,6 +1444,7 @@
       "rank": 388,
       "en": "to make a process work by machine instead of people",
       "vi": "tự động hóa",
+      "es": "automatizar",
       "collocation": "automate a process",
       "example": "They plan to automate the ordering process."
      },
@@ -1368,6 +1457,7 @@
       "rank": 390,
       "en": "to complete the last details of something",
       "vi": "hoàn tất",
+      "es": "ultimar",
       "collocation": "finalize a plan",
       "example": "We will finalize the budget next week."
      },
@@ -1379,6 +1469,7 @@
       "rank": 398,
       "en": "a lack of something",
       "vi": "sự thiếu hụt",
+      "es": "escasez",
       "collocation": "a shortage of staff",
       "example": "A shortage of staff slowed down the delivery."
      },
@@ -1390,6 +1481,7 @@
       "rank": 416,
       "en": "a part of a company's profit paid to shareholders",
       "vi": "cổ tức",
+      "es": "dividendo",
       "collocation": "pay a dividend",
       "example": "The company will pay a dividend to its shareholders."
      },
@@ -1401,6 +1493,7 @@
       "rank": 425,
       "en": "every three months; four times a year",
       "vi": "hằng quý",
+      "es": "trimestral",
       "collocation": "a quarterly report",
       "example": "The quarterly report shows a rise in sales."
      },
@@ -1412,6 +1505,7 @@
       "rank": 455,
       "en": "the act of taking something away or out of something, e.g. bank withdrawal",
       "vi": "sự rút tiền",
+      "es": "retirada de fondos",
       "collocation": "make a withdrawal",
       "example": "You can make a withdrawal at any branch."
      },
@@ -1423,6 +1517,7 @@
       "rank": 507,
       "en": "a collection of investments that someone owns",
       "vi": "danh mục",
+      "es": "cartera, portafolio",
       "collocation": "an investment portfolio",
       "example": "He keeps a diverse investment portfolio."
      },
@@ -1434,6 +1529,7 @@
       "rank": 555,
       "en": "the act of one company buying control of another",
       "vi": "sự tiếp quản",
+      "es": "adquisición",
       "collocation": "a hostile takeover",
       "example": "The takeover will create more than one thousand jobs."
      },
@@ -1445,6 +1541,7 @@
       "rank": 584,
       "en": "the amount paid regularly for insurance",
       "vi": "phí bảo hiểm",
+      "es": "prima",
       "collocation": "an insurance premium",
       "example": "The insurance premium goes up each year."
      },
@@ -1457,6 +1554,7 @@
       "rank": 592,
       "en": "unable to pay your debts",
       "vi": "phá sản",
+      "es": "en quiebra",
       "collocation": "go bankrupt",
       "example": "The shop went bankrupt after the road closed."
      },
@@ -1469,6 +1567,7 @@
       "rank": 631,
       "en": "a fall in business or economic activity",
       "vi": "sự suy thoái",
+      "es": "descenso, recesión",
       "collocation": "an economic downturn",
       "example": "The downturn forced the firm to cut costs."
      },
@@ -1480,6 +1579,7 @@
       "rank": 634,
       "en": "way too much of something",
       "vi": "quá mức",
+      "es": "excesivo",
       "collocation": "excessive spending",
       "example": "Excessive spending caused the project to fail."
      },
@@ -1491,6 +1591,7 @@
       "rank": 314,
       "en": "a service such as gas, water or electricity",
       "vi": "dịch vụ điện nước",
+      "es": "servicio público",
       "collocation": "utility bills",
       "example": "Utility bills are included in the rent."
      },
@@ -1502,6 +1603,7 @@
       "rank": 424,
       "en": "used to advertise a product or service",
       "vi": "khuyến mãi",
+      "es": "promocional",
       "collocation": "a promotional offer",
       "example": "The promotional offer ends on Sunday."
      },
@@ -1513,6 +1615,7 @@
       "rank": 449,
       "en": "possible in the future, e.g. prospective client",
       "vi": "tiềm năng",
+      "es": "posible, futuro",
       "collocation": "a prospective client",
       "example": "We met a prospective client this morning."
      },
@@ -1524,6 +1627,7 @@
       "rank": 341,
       "en": "increasing by one addition after another",
       "vi": "tích lũy",
+      "es": "acumulado",
       "collocation": "cumulative sales",
       "example": "Cumulative sales passed one million this month."
      }
@@ -1534,7 +1638,8 @@
     "track": "toeic",
     "title": {
      "en": "Company and management",
-     "vi": "Công ty và quản lý"
+     "vi": "Công ty và quản lý",
+     "es": "Empresa y dirección"
     },
     "words": [
      {
@@ -1545,6 +1650,7 @@
       "rank": 203,
       "en": "to have the main office in a particular place",
       "vi": "đặt trụ sở",
+      "es": "tener la sede",
       "collocation": "be headquartered in",
       "example": "The firm is headquartered in Singapore."
      },
@@ -1556,6 +1662,7 @@
       "rank": 645,
       "en": "the act of hiring people for businesses",
       "vi": "sự tuyển dụng",
+      "es": "contratación, selección",
       "collocation": "a recruitment campaign",
       "example": "The recruitment of new staff begins in May."
      },
@@ -1567,6 +1674,7 @@
       "rank": 656,
       "en": "gradual move forward",
       "vi": "sự thăng tiến",
+      "es": "ascenso",
       "collocation": "career advancement",
       "example": "The training program offers good chances for advancement."
      },
@@ -1578,6 +1686,7 @@
       "rank": 660,
       "en": "lawyer",
       "vi": "luật sư",
+      "es": "abogado",
       "collocation": "consult an attorney",
       "example": "Our attorney reviewed the contract carefully."
      },
@@ -1589,6 +1698,7 @@
       "rank": 661,
       "en": "the permission given to do something",
       "vi": "sự ủy quyền",
+      "es": "autorización",
       "collocation": "written authorization",
       "example": "You need authorization before you buy new equipment."
      },
@@ -1601,6 +1711,7 @@
       "rank": 664,
       "en": "to state something is real or correct",
       "vi": "chứng nhận",
+      "es": "certificar",
       "collocation": "certify a copy",
       "example": "A notary will certify the copy of your diploma."
      },
@@ -1612,6 +1723,7 @@
       "rank": 669,
       "en": "permission to do something",
       "vi": "sự đồng ý",
+      "es": "consentimiento",
       "collocation": "written consent",
       "example": "We cannot share your data without your consent."
      },
@@ -1623,6 +1735,7 @@
       "rank": 676,
       "en": "a business person who starts companies",
       "vi": "doanh nhân khởi nghiệp",
+      "es": "emprendedor",
       "collocation": "a young entrepreneur",
       "example": "The entrepreneur opened her first shop at twenty."
      },
@@ -1634,6 +1747,7 @@
       "rank": 699,
       "en": "to assign (usually people or money) to something",
       "vi": "phân bổ",
+      "es": "asignar",
       "collocation": "allocate funds",
       "example": "The board will allocate funds for the new lab."
      },
@@ -1645,6 +1759,7 @@
       "rank": 705,
       "en": "to collect information and put it together",
       "vi": "biên soạn",
+      "es": "recopilar",
       "collocation": "compile a report",
       "example": "She compiled a report from the survey results."
      },
@@ -1656,6 +1771,7 @@
       "rank": 707,
       "en": "make or change something to suit the customer's particular needs",
       "vi": "tùy chỉnh",
+      "es": "personalizar",
       "collocation": "customize a product",
       "example": "We can customize the design for each client."
      },
@@ -1668,6 +1784,7 @@
       "rank": 710,
       "en": "stop doing it",
       "vi": "ngừng",
+      "es": "dejar de producir",
       "collocation": "discontinue a product",
       "example": "The company will discontinue the older model."
      },
@@ -1680,6 +1797,7 @@
       "rank": 793,
       "en": "make smoother and more efficient",
       "vi": "tinh giản",
+      "es": "agilizar",
       "collocation": "streamline a process",
       "example": "The new software streamlines the approval process."
      },
@@ -1691,6 +1809,7 @@
       "rank": 802,
       "en": "to manage an office",
       "vi": "quản lý",
+      "es": "administrar",
       "collocation": "administer a program",
       "example": "The office administers the scholarship program."
      },
@@ -1702,6 +1821,7 @@
       "rank": 833,
       "en": "to do with planning and managing",
       "vi": "thuộc tổ chức",
+      "es": "organizativo",
       "collocation": "organizational skills",
       "example": "Good organizational skills are important for this job."
      },
@@ -1713,6 +1833,7 @@
       "rank": 853,
       "en": "giving free money or help of some kind to someone who needs it",
       "vi": "từ thiện",
+      "es": "benéfico",
       "collocation": "a charitable donation",
       "example": "The firm made a charitable donation to the school."
      },
@@ -1724,6 +1845,7 @@
       "rank": 860,
       "en": "to get rid of something",
       "vi": "vứt bỏ",
+      "es": "deshacerse",
       "collocation": "dispose of waste",
       "example": "Please dispose of old batteries properly."
      },
@@ -1736,6 +1858,7 @@
       "rank": 929,
       "en": "to supervise",
       "vi": "giám sát",
+      "es": "supervisar",
       "collocation": "oversee a project",
       "example": "She oversees all the projects in the region."
      },
@@ -1748,6 +1871,7 @@
       "rank": 941,
       "en": "the money that is given to cover the cost of an expense that has been paid out",
       "vi": "sự hoàn tiền",
+      "es": "reembolso",
       "collocation": "request reimbursement",
       "example": "You can request reimbursement for travel costs."
      },
@@ -1759,6 +1883,7 @@
       "rank": 964,
       "en": "the act of working together",
       "vi": "sự hợp tác",
+      "es": "colaboración",
       "collocation": "close collaboration",
       "example": "The report is the result of close collaboration."
      },
@@ -1770,6 +1895,7 @@
       "rank": 980,
       "en": "relating to government or company money",
       "vi": "thuộc tài chính",
+      "es": "fiscal",
       "collocation": "the fiscal year",
       "example": "The fiscal year ends on the thirty-first of March."
      },
@@ -1781,6 +1907,7 @@
       "rank": 1038,
       "en": "the act of obeying rules",
       "vi": "sự tuân thủ",
+      "es": "cumplimiento",
       "collocation": "in compliance with",
       "example": "The plant is in compliance with safety laws."
      },
@@ -1793,6 +1920,7 @@
       "rank": 1087,
       "en": "to give financial help",
       "vi": "trợ cấp",
+      "es": "subvencionar",
       "collocation": "subsidize a program",
       "example": "The city subsidizes the bus service for students."
      },
@@ -1805,6 +1933,7 @@
       "rank": 1046,
       "en": "speed up the progress of",
       "vi": "đẩy nhanh",
+      "es": "agilizar, acelerar",
       "collocation": "expedite an order",
       "example": "We can expedite your order for an extra fee."
      },
@@ -1816,6 +1945,7 @@
       "rank": 966,
       "en": "following one after the other",
       "vi": "liên tiếp",
+      "es": "consecutivo",
       "collocation": "three consecutive years",
       "example": "Sales rose for three consecutive years."
      }
@@ -1826,7 +1956,8 @@
     "track": "toeic",
     "title": {
      "en": "Travel and transport",
-     "vi": "Du lịch và đi lại"
+     "vi": "Du lịch và đi lại",
+     "es": "Viajes y transporte"
     },
     "words": [
      {
@@ -1837,6 +1968,7 @@
       "rank": 7,
       "en": "an arrangement to keep a room, seat or table for you",
       "vi": "sự đặt chỗ",
+      "es": "reserva",
       "collocation": "make a reservation",
       "example": "I made a reservation for two at seven o'clock."
      },
@@ -1848,6 +1980,7 @@
       "rank": 32,
       "en": "the cost for a ride, e.g. bus, or taxi",
       "vi": "giá vé",
+      "es": "tarifa, billete",
       "collocation": "a bus fare",
       "example": "The train fare is higher during the holidays."
      },
@@ -1859,6 +1992,7 @@
       "rank": 34,
       "en": "a tourist or adventurer who visits many countries",
       "vi": "khách du lịch",
+      "es": "viajero",
       "collocation": "a frequent traveler",
       "example": "Frequent travelers can join the rewards program."
      },
@@ -1870,6 +2004,7 @@
       "rank": 37,
       "en": "the bags and cases you take with you when you travel",
       "vi": "hành lý",
+      "es": "equipaje",
       "collocation": "check in luggage",
       "example": "Please keep your luggage with you at all times."
      },
@@ -1881,6 +2016,7 @@
       "rank": 63,
       "en": "the place you want to be at the end of a journey",
       "vi": "điểm đến",
+      "es": "destino",
       "collocation": "reach a destination",
       "example": "We reached our destination just before midnight."
      },
@@ -1892,6 +2028,7 @@
       "rank": 76,
       "en": "to leave",
       "vi": "khởi hành",
+      "es": "salir, partir",
       "collocation": "depart on time",
       "example": "The train departs from platform four."
      },
@@ -1904,6 +2041,7 @@
       "rank": 146,
       "en": "a detailed plan of what will happen on a journey",
       "vi": "lịch trình",
+      "es": "itinerario",
       "collocation": "a travel itinerary",
       "example": "The itinerary includes two days in Hanoi."
      },
@@ -1916,6 +2054,7 @@
       "rank": 152,
       "en": "travel bags",
       "vi": "hành lý",
+      "es": "equipaje",
       "collocation": "baggage claim",
       "example": "Your baggage will be on belt number three."
      },
@@ -1927,6 +2066,7 @@
       "rank": 193,
       "en": "a building where passengers start or end a journey",
       "vi": "nhà ga",
+      "es": "terminal",
       "collocation": "an airport terminal",
       "example": "The shuttle bus stops outside Terminal Two."
      },
@@ -1938,6 +2078,7 @@
       "rank": 204,
       "en": "a bus, train or plane that travels often between two places",
       "vi": "xe đưa đón",
+      "es": "autobús lanzadera",
       "collocation": "a hotel shuttle",
       "example": "A free shuttle takes guests to the airport."
      },
@@ -1949,6 +2090,7 @@
       "rank": 217,
       "en": "to have enough space for a number of people",
       "vi": "cung cấp chỗ ở",
+      "es": "alojar, dar cabida",
       "collocation": "accommodate guests",
       "example": "The hotel can accommodate two hundred guests."
      },
@@ -1961,6 +2103,7 @@
       "rank": 220,
       "en": "to travel regularly between home and work",
       "vi": "đi làm",
+      "es": "desplazarse al trabajo",
       "collocation": "commute to work",
       "example": "Many people commute to work by train."
      },
@@ -1972,6 +2115,7 @@
       "rank": 84,
       "en": "official document containing information about you, that allows you to enter other countries",
       "vi": "hộ chiếu",
+      "es": "pasaporte",
       "collocation": "renew a passport",
       "example": "Your passport must be valid for six months."
      },
@@ -1983,6 +2127,7 @@
       "rank": 113,
       "en": "the act of leaving",
       "vi": "sự khởi hành",
+      "es": "salida",
       "collocation": "a departure time",
       "example": "The departure time is eight fifteen."
      },
@@ -1994,6 +2139,7 @@
       "rank": 138,
       "en": "long narrow area for walking between rows of something",
       "vi": "lối đi",
+      "es": "pasillo",
       "collocation": "an aisle seat",
       "example": "I prefer an aisle seat on long flights."
      },
@@ -2005,6 +2151,7 @@
       "rank": 103,
       "en": "a holiday on a large ship that visits several places",
       "vi": "du thuyền",
+      "es": "crucero",
       "collocation": "go on a cruise",
       "example": "They went on a cruise around the islands."
      },
@@ -2016,6 +2163,7 @@
       "rank": 389,
       "en": "a big boat that carries people and cars",
       "vi": "phà",
+      "es": "ferri, transbordador",
       "collocation": "take a ferry",
       "example": "We took the ferry across the bay."
      },
@@ -2027,6 +2175,7 @@
       "rank": 413,
       "en": "the things carried in the hold of an airplane or on a truck",
       "vi": "hàng hóa (tàu, máy bay)",
+      "es": "carga",
       "collocation": "a cargo ship",
       "example": "The cargo was loaded onto the ship at dawn."
      },
@@ -2039,6 +2188,7 @@
       "rank": 463,
       "en": "a journey taken for pleasure",
       "vi": "chuyến tham quan",
+      "es": "excursión",
       "collocation": "a day excursion",
       "example": "The hotel organizes a day excursion to the lake."
      },
@@ -2050,6 +2200,7 @@
       "rank": 493,
       "en": "the amount of money charged for traveling by airplane",
       "vi": "giá vé máy bay",
+      "es": "precio del billete de avión",
       "collocation": "cheap airfare",
       "example": "Airfare is cheaper if you book early."
      },
@@ -2061,6 +2212,7 @@
       "rank": 511,
       "en": "a passage under the ground or through a hill",
       "vi": "đường hầm",
+      "es": "túnel",
       "collocation": "a railway tunnel",
       "example": "The new tunnel shortens the trip by twenty minutes."
      },
@@ -2072,6 +2224,7 @@
       "rank": 175,
       "en": "the place that an event is happening",
       "vi": "địa điểm",
+      "es": "lugar de celebración",
       "collocation": "a conference venue",
       "example": "The venue is five minutes from the station."
      },
@@ -2083,6 +2236,7 @@
       "rank": 600,
       "en": "the office of an ambassador",
       "vi": "đại sứ quán",
+      "es": "embajada",
       "collocation": "an embassy official",
       "example": "The embassy can issue a new passport."
      },
@@ -2094,6 +2248,7 @@
       "rank": 559,
       "en": "travel permit that allows you to enter a particular country for a period of time",
       "vi": "thị thực",
+      "es": "visado",
       "collocation": "apply for a visa",
       "example": "You must apply for a visa before you travel."
      },
@@ -2105,6 +2260,7 @@
       "rank": 551,
       "en": "a person who is walking on the street",
       "vi": "người đi bộ",
+      "es": "peatón",
       "collocation": "a pedestrian crossing",
       "example": "Drivers must stop for a pedestrian at the crossing."
      }
@@ -2115,7 +2271,8 @@
     "track": "toeic",
     "title": {
      "en": "Shopping and customer service",
-     "vi": "Mua sắm và dịch vụ khách hàng"
+     "vi": "Mua sắm và dịch vụ khách hàng",
+     "es": "Compras y atención al cliente"
     },
     "words": [
      {
@@ -2126,6 +2283,7 @@
       "rank": 14,
       "en": "money that is paid back to you",
       "vi": "khoản hoàn tiền",
+      "es": "reembolso",
       "collocation": "get a refund",
       "example": "You can get a full refund within seven days."
      },
@@ -2137,6 +2295,7 @@
       "rank": 33,
       "en": "a piece of paper that shows you have paid for something",
       "vi": "biên lai",
+      "es": "recibo, ticket",
       "collocation": "keep the receipt",
       "example": "Please keep the receipt as proof of purchase."
      },
@@ -2148,6 +2307,7 @@
       "rank": 41,
       "en": "the act of paying for the use of something (as an apartment or house or car)",
       "vi": "sự cho thuê",
+      "es": "alquiler",
       "collocation": "a car rental",
       "example": "The car rental office is next to the airport."
      },
@@ -2159,6 +2319,7 @@
       "rank": 42,
       "en": "the promise to repair or replace a product if it ceases to work properly",
       "vi": "bảo hành",
+      "es": "garantía",
       "collocation": "under warranty",
       "example": "The laptop is still under warranty."
      },
@@ -2170,6 +2331,7 @@
       "rank": 48,
       "en": "a legal agreement to rent property for a period",
       "vi": "hợp đồng thuê",
+      "es": "contrato de alquiler",
       "collocation": "sign a lease",
       "example": "They signed a two-year lease for the office."
      },
@@ -2181,6 +2343,7 @@
       "rank": 50,
       "en": "officially tell someone some information",
       "vi": "thông báo",
+      "es": "notificar",
       "collocation": "notify the customer",
       "example": "We will notify you when your order is ready."
      },
@@ -2192,6 +2355,7 @@
       "rank": 53,
       "en": "the amount of money that you pay to receive a service or product regularly",
       "vi": "sự đăng ký",
+      "es": "suscripción",
       "collocation": "cancel a subscription",
       "example": "I cancelled my subscription to the magazine."
      },
@@ -2203,6 +2367,7 @@
       "rank": 54,
       "en": "easy to use or suitable for your needs",
       "vi": "tiện lợi",
+      "es": "conveniente, cómodo",
       "collocation": "a convenient location",
       "example": "The store has a convenient location near the station."
      },
@@ -2214,6 +2379,7 @@
       "rank": 60,
       "en": "a complete list of the goods in a shop or building",
       "vi": "bản kiểm kê, hàng tồn kho",
+      "es": "inventario",
       "collocation": "check the inventory",
       "example": "We check the inventory at the end of every month."
      },
@@ -2225,6 +2391,7 @@
       "rank": 65,
       "en": "put off until a later time",
       "vi": "hoãn lại",
+      "es": "aplazar",
       "collocation": "postpone a meeting",
       "example": "We had to postpone the meeting until Thursday."
      },
@@ -2236,6 +2403,7 @@
       "rank": 71,
       "en": "goods for sale",
       "vi": "hàng hóa",
+      "es": "mercancía",
       "collocation": "sell merchandise",
       "example": "The shop sells merchandise from famous teams."
      },
@@ -2247,6 +2415,7 @@
       "rank": 75,
       "en": "a piece of paper that you can use to buy goods or to get them at a reduced price",
       "vi": "phiếu giảm giá",
+      "es": "cupón",
       "collocation": "use a coupon",
       "example": "You can use this coupon on any item."
      },
@@ -2258,6 +2427,7 @@
       "rank": 88,
       "en": "a machine or device that does a particular task",
       "vi": "thiết bị gia dụng",
+      "es": "electrodoméstico",
       "collocation": "a kitchen appliance",
       "example": "The store sells every kind of kitchen appliance."
      },
@@ -2270,6 +2440,7 @@
       "rank": 79,
       "en": "the process of being restored to a previous or better condition",
       "vi": "sự cải tạo",
+      "es": "reforma",
       "collocation": "a renovation project",
       "example": "The renovation of the lobby will take a month."
      },
@@ -2281,6 +2452,7 @@
       "rank": 121,
       "en": "to come to an end; to stop being valid",
       "vi": "hết hạn",
+      "es": "caducar",
       "collocation": "expire next month",
       "example": "My membership expires next month."
      },
@@ -2292,6 +2464,7 @@
       "rank": 127,
       "en": "the money that is given to a cause or charity",
       "vi": "sự quyên góp",
+      "es": "donación",
       "collocation": "make a donation",
       "example": "The store made a donation of clothes."
      },
@@ -2303,6 +2476,7 @@
       "rank": 173,
       "en": "to ask for information",
       "vi": "hỏi thăm",
+      "es": "preguntar, informarse",
       "collocation": "inquire about prices",
       "example": "Please inquire at the front desk about rooms."
      },
@@ -2314,6 +2488,7 @@
       "rank": 227,
       "en": "the act of connecting or inputting something",
       "vi": "sự lắp đặt",
+      "es": "instalación",
       "collocation": "free installation",
       "example": "The price includes free installation."
      },
@@ -2325,6 +2500,7 @@
       "rank": 230,
       "en": "a good deal, a good price",
       "vi": "món hời",
+      "es": "ganga",
       "collocation": "a real bargain",
       "example": "At that price, the jacket is a bargain."
      },
@@ -2336,6 +2512,7 @@
       "rank": 231,
       "en": "it does not cost anything, it is free",
       "vi": "miễn phí",
+      "es": "gratuito",
       "collocation": "complimentary breakfast",
       "example": "The hotel offers a complimentary breakfast."
      },
@@ -2347,6 +2524,7 @@
       "rank": 315,
       "en": "a piece of paper that you can use to buy goods or to get them at a reduced price",
       "vi": "phiếu mua hàng",
+      "es": "vale",
       "collocation": "a gift voucher",
       "example": "She gave me a gift voucher for the bookshop."
      },
@@ -2358,6 +2536,7 @@
       "rank": 290,
       "en": "when something is not working",
       "vi": "bị lỗi",
+      "es": "defectuoso",
       "collocation": "a defective product",
       "example": "We replaced the defective product at no cost."
      },
@@ -2369,6 +2548,7 @@
       "rank": 343,
       "en": "the act of getting rid of something",
       "vi": "sự xử lý (rác)",
+      "es": "eliminación",
       "collocation": "waste disposal",
       "example": "The city collects waste for disposal every Tuesday."
      },
@@ -2380,6 +2560,7 @@
       "rank": 380,
       "en": "when something is not going to happen after all",
       "vi": "sự hủy bỏ",
+      "es": "cancelación",
       "collocation": "a cancellation fee",
       "example": "There is no cancellation fee before Friday."
      },
@@ -2391,6 +2572,7 @@
       "rank": 434,
       "en": "saying you are sorry for something",
       "vi": "lời xin lỗi",
+      "es": "disculpa",
       "collocation": "offer an apology",
       "example": "The manager offered an apology for the delay."
      }
@@ -2401,7 +2583,8 @@
     "track": "toeic",
     "title": {
      "en": "Dining and events",
-     "vi": "Ăn uống và sự kiện"
+     "vi": "Ăn uống và sự kiện",
+     "es": "Restauración y eventos"
     },
     "words": [
      {
@@ -2413,6 +2596,7 @@
       "rank": 43,
       "en": "a restaurant where you serve yourself and pay a cashier",
       "vi": "căng tin",
+      "es": "cafetería, comedor",
       "collocation": "the company cafeteria",
       "example": "We usually have lunch in the company cafeteria."
      },
@@ -2424,6 +2608,7 @@
       "rank": 117,
       "en": "a formal meal given for a lot of people",
       "vi": "bữa tiệc",
+      "es": "banquete",
       "collocation": "a wedding banquet",
       "example": "The banquet starts at seven in the main hall."
      },
@@ -2435,6 +2620,7 @@
       "rank": 134,
       "en": "any liquid suitable for drinking",
       "vi": "đồ uống",
+      "es": "bebida",
       "collocation": "a hot beverage",
       "example": "Hot and cold beverages are available all day."
      },
@@ -2446,6 +2632,7 @@
       "rank": 144,
       "en": "something listed in a recipe, e.g. flour, sugar",
       "vi": "nguyên liệu",
+      "es": "ingrediente",
       "collocation": "a fresh ingredient",
       "example": "The chef uses only fresh ingredients."
      },
@@ -2457,6 +2644,7 @@
       "rank": 170,
       "en": "sweet food you eat after your main meal",
       "vi": "món tráng miệng",
+      "es": "postre",
       "collocation": "order a dessert",
       "example": "I would like to order a dessert, please."
      },
@@ -2468,6 +2656,7 @@
       "rank": 208,
       "en": "the taste of something, e.g. sweet, sour",
       "vi": "hương vị",
+      "es": "sabor",
       "collocation": "a rich flavor",
       "example": "The soup has a rich flavor."
      },
@@ -2479,6 +2668,7 @@
       "rank": 210,
       "en": "directions for baking or cooking something",
       "vi": "công thức nấu ăn",
+      "es": "receta",
       "collocation": "follow a recipe",
       "example": "I followed the recipe, but the cake was too sweet."
      },
@@ -2491,6 +2681,7 @@
       "rank": 211,
       "en": "a small amount of food and drink served as a light meal",
       "vi": "đồ ăn nhẹ",
+      "es": "refrigerio",
       "collocation": "serve refreshments",
       "example": "Refreshments will be served after the talk."
      },
@@ -2502,6 +2693,7 @@
       "rank": 264,
       "en": "to provide food and drinks for an event",
       "vi": "cung cấp đồ ăn",
+      "es": "proveer comida",
       "collocation": "cater an event",
       "example": "A local firm will cater the party."
      },
@@ -2513,6 +2705,7 @@
       "rank": 289,
       "en": "a meal consisting of a number of different dishes from which people serve themselves",
       "vi": "tiệc buffet",
+      "es": "bufé",
       "collocation": "a breakfast buffet",
       "example": "The hotel serves a breakfast buffet from six to ten."
      },
@@ -2524,6 +2717,7 @@
       "rank": 377,
       "en": "without meat or fish",
       "vi": "chay",
+      "es": "vegetariano",
       "collocation": "a vegetarian meal",
       "example": "Please tell us if you need a vegetarian meal."
      },
@@ -2536,6 +2730,7 @@
       "rank": 394,
       "en": "a formal meal eaten in the middle of the day",
       "vi": "bữa trưa trang trọng",
+      "es": "almuerzo formal",
       "collocation": "a business luncheon",
       "example": "The business luncheon will be held on the third floor."
      },
@@ -2547,6 +2742,7 @@
       "rank": 130,
       "en": "a small amount of food eaten between meals",
       "vi": "đồ ăn vặt",
+      "es": "aperitivo, tentempié",
       "collocation": "a healthy snack",
       "example": "I eat a healthy snack in the afternoon."
      },
@@ -2558,6 +2754,7 @@
       "rank": 135,
       "en": "in need of food, needing to eat",
       "vi": "đói",
+      "es": "hambriento",
       "collocation": "feel hungry",
       "example": "After the long meeting, everyone felt hungry."
      },
@@ -2569,6 +2766,7 @@
       "rank": 197,
       "en": "having a very good taste",
       "vi": "ngon",
+      "es": "delicioso",
       "collocation": "a delicious meal",
       "example": "The meal was delicious and not expensive."
      },
@@ -2581,6 +2779,7 @@
       "rank": 629,
       "en": "relating to cooking",
       "vi": "thuộc ẩm thực",
+      "es": "culinario",
       "collocation": "culinary skills",
       "example": "The school teaches culinary skills to young people."
      },
@@ -2592,6 +2791,7 @@
       "rank": 1001,
       "en": "a food made of flour, fat and water and baked with other food inside it",
       "vi": "bánh ngọt",
+      "es": "bollería, pastel",
       "collocation": "a fresh pastry",
       "example": "They sell fresh pastry every morning."
      },
@@ -2604,6 +2804,7 @@
       "rank": 1100,
       "en": "small amount of food eaten before the main meal",
       "vi": "món khai vị",
+      "es": "aperitivo, entrante",
       "collocation": "order an appetizer",
       "example": "We shared an appetizer before the main course."
      },
@@ -2615,6 +2816,7 @@
       "rank": 1010,
       "en": "things you can eat as food that live in the sea",
       "vi": "hải sản",
+      "es": "marisco",
       "collocation": "fresh seafood",
       "example": "The restaurant is famous for its fresh seafood."
      },
@@ -2626,6 +2828,7 @@
       "rank": 596,
       "en": "a person eating in a restaurant",
       "vi": "thực khách",
+      "es": "comensal",
       "collocation": "a restaurant diner",
       "example": "Each diner received a small gift."
      },
@@ -2637,6 +2840,7 @@
       "rank": 1089,
       "en": "having a good flavour",
       "vi": "ngon",
+      "es": "sabroso",
       "collocation": "a tasty dish",
       "example": "The staff cooked a tasty dish for the guests."
      },
@@ -2648,6 +2852,7 @@
       "rank": 743,
       "en": "to accidentally empty a container, e.g. spill a glass of milk",
       "vi": "làm đổ",
+      "es": "derramar",
       "collocation": "spill a drink",
       "example": "Be careful not to spill the coffee on the report."
      },
@@ -2659,6 +2864,7 @@
       "rank": 796,
       "en": "neat and in order",
       "vi": "gọn gàng",
+      "es": "ordenado",
       "collocation": "keep a place tidy",
       "example": "Please keep the kitchen tidy after lunch."
      },
@@ -2671,6 +2877,7 @@
       "rank": 754,
       "en": "a place where baked goods (breads and cakes and pastries) are made and sold",
       "vi": "tiệm bánh",
+      "es": "panadería",
       "collocation": "a local bakery",
       "example": "I bought some bread at the bakery on Main Street."
      },
@@ -2682,6 +2889,7 @@
       "rank": 865,
       "en": "like a barbecue, something you cook on",
       "vi": "vỉ nướng",
+      "es": "parrilla",
       "collocation": "cook on a grill",
       "example": "They cooked the fish on a grill outside."
      }
@@ -2692,7 +2900,8 @@
     "track": "toeic",
     "title": {
      "en": "Communication and media",
-     "vi": "Giao tiếp và truyền thông"
+     "vi": "Giao tiếp và truyền thông",
+     "es": "Comunicación y medios"
     },
     "words": [
      {
@@ -2703,6 +2912,7 @@
       "rank": 25,
       "en": "to print and distribute",
       "vi": "xuất bản",
+      "es": "publicar",
       "collocation": "publish a report",
       "example": "The company will publish its report in June."
      },
@@ -2714,6 +2924,7 @@
       "rank": 51,
       "en": "a chance to see something before it becomes generally available",
       "vi": "xem trước",
+      "es": "avance, vista previa",
       "collocation": "a preview of",
       "example": "Here is a preview of next year's products."
      },
@@ -2725,6 +2936,7 @@
       "rank": 693,
       "en": "the person who changes something into another language",
       "vi": "người dịch",
+      "es": "traductor",
       "collocation": "hire a translator",
       "example": "We hired a translator for the meeting in Seoul."
      },
@@ -2736,6 +2948,7 @@
       "rank": 675,
       "en": "official papers that prove or explain something",
       "vi": "tài liệu",
+      "es": "documentación",
       "collocation": "technical documentation",
       "example": "The documentation explains how to install the software."
      },
@@ -2747,6 +2960,7 @@
       "rank": 737,
       "en": "something that makes you remember something",
       "vi": "lời nhắc",
+      "es": "recordatorio",
       "collocation": "send a reminder",
       "example": "I sent a reminder about tomorrow's meeting."
      },
@@ -2758,6 +2972,7 @@
       "rank": 770,
       "en": "a place for open discussion",
       "vi": "diễn đàn",
+      "es": "foro",
       "collocation": "an online forum",
       "example": "She asked a question in an online forum."
      },
@@ -2769,6 +2984,7 @@
       "rank": 791,
       "en": "a computer program worksheet or table that you enter information onto",
       "vi": "bảng tính",
+      "es": "hoja de cálculo",
       "collocation": "create a spreadsheet",
       "example": "I created a spreadsheet to track our expenses."
      },
@@ -2780,6 +2996,7 @@
       "rank": 806,
       "en": "look or leaf through casually, like looking through a book without really reading it",
       "vi": "duyệt",
+      "es": "navegar, hojear",
       "collocation": "browse the website",
       "example": "Customers can browse the catalog online."
      },
@@ -2791,6 +3008,7 @@
       "rank": 898,
       "en": "to give a message to someone",
       "vi": "truyền đạt",
+      "es": "transmitir",
       "collocation": "convey a message",
       "example": "He conveyed the message to the whole team."
      },
@@ -2802,6 +3020,7 @@
       "rank": 922,
       "en": "an instructor or professor",
       "vi": "giảng viên",
+      "es": "conferenciante",
       "collocation": "a guest lecturer",
       "example": "The lecturer spoke about modern marketing."
      },
@@ -2813,6 +3032,7 @@
       "rank": 986,
       "en": "a book that gives instructions on how to do something",
       "vi": "sổ tay",
+      "es": "manual",
       "collocation": "an employee handbook",
       "example": "The employee handbook explains the holiday rules."
      },
@@ -2824,6 +3044,7 @@
       "rank": 1025,
       "en": "a collection of stored records or documents",
       "vi": "kho lưu trữ",
+      "es": "archivo",
       "collocation": "an online archive",
       "example": "You can find old issues in our online archive."
      },
@@ -2835,6 +3056,7 @@
       "rank": 1066,
       "en": "a small paper leaflet or booklet that tells you about a single subject",
       "vi": "tờ rơi",
+      "es": "folleto",
       "collocation": "a health pamphlet",
       "example": "The clinic gives out a pamphlet about diet."
      },
@@ -2846,6 +3068,7 @@
       "rank": 1112,
       "en": "saying something nice about someone",
       "vi": "lời khen",
+      "es": "cumplido",
       "collocation": "pay a compliment",
       "example": "The guest paid us a compliment on our service."
      },
@@ -2857,6 +3080,7 @@
       "rank": 1115,
       "en": "when you cannot copy work",
       "vi": "bản quyền",
+      "es": "derechos de autor",
       "collocation": "protected by copyright",
       "example": "The photos are protected by copyright."
      },
@@ -2869,6 +3093,7 @@
       "rank": 1142,
       "en": "someone who translates from one language to another",
       "vi": "phiên dịch viên",
+      "es": "intérprete",
       "collocation": "an official interpreter",
       "example": "An interpreter helped us talk with the visitors."
      },
@@ -2880,6 +3105,7 @@
       "rank": 1163,
       "en": "a question, especially one asking for information",
       "vi": "câu hỏi, truy vấn",
+      "es": "consulta",
       "collocation": "answer a query",
       "example": "Our staff will answer your query within a day."
      },
@@ -2892,6 +3118,7 @@
       "rank": 731,
       "en": "a magazine made and available on a regular basis",
       "vi": "tạp chí định kỳ",
+      "es": "publicación periódica",
       "collocation": "a business periodical",
       "example": "The library keeps every business periodical."
      },
@@ -2903,6 +3130,7 @@
       "rank": 784,
       "en": "the advertising message to let people know about a product or event",
       "vi": "sự quảng bá",
+      "es": "publicidad",
       "collocation": "good publicity",
       "example": "The event brought good publicity to the town."
      },
@@ -2914,6 +3142,7 @@
       "rank": 697,
       "en": "information shown on the screen of an internet website about a particular subject",
       "vi": "trang web",
+      "es": "página web",
       "collocation": "update a webpage",
       "example": "Our team updates the webpage every week."
      },
@@ -2926,6 +3155,7 @@
       "rank": 679,
       "en": "telephone line that gives direct, fast access",
       "vi": "đường dây nóng",
+      "es": "línea de atención",
       "collocation": "call a hotline",
       "example": "Call the hotline if you lose your card."
      },
@@ -2938,6 +3168,7 @@
       "rank": 781,
       "en": "to say something again using different words",
       "vi": "diễn đạt lại",
+      "es": "parafrasear",
       "collocation": "paraphrase a sentence",
       "example": "Try to paraphrase the question in your own words."
      },
@@ -2950,6 +3181,7 @@
       "rank": 892,
       "en": "a drawing or plan to show what the finished thing will look like",
       "vi": "bản thiết kế",
+      "es": "plano",
       "collocation": "a building blueprint",
       "example": "The blueprint shows where the new stairs will go."
      },
@@ -2961,6 +3193,7 @@
       "rank": 1187,
       "en": "the trade or brand name",
       "vi": "nhãn hiệu",
+      "es": "marca registrada",
       "collocation": "a registered trademark",
       "example": "The name is a registered trademark of the company."
      },
@@ -2972,6 +3205,7 @@
       "rank": 1122,
       "en": "a drawing explaining something",
       "vi": "sơ đồ",
+      "es": "diagrama",
       "collocation": "draw a diagram",
       "example": "He drew a diagram to explain the process."
      }
@@ -2982,7 +3216,8 @@
     "track": "toeic",
     "title": {
      "en": "Facilities, health and leisure",
-     "vi": "Cơ sở vật chất, sức khỏe và giải trí"
+     "vi": "Cơ sở vật chất, sức khỏe và giải trí",
+     "es": "Instalaciones, salud y ocio"
     },
     "words": [
      {
@@ -2993,6 +3228,7 @@
       "rank": 45,
       "en": "a machine that takes people to different floors in a building",
       "vi": "thang máy",
+      "es": "ascensor",
       "collocation": "take the elevator",
       "example": "The elevator is on the left of the lobby."
      },
@@ -3004,6 +3240,7 @@
       "rank": 57,
       "en": "a place where you keep your car",
       "vi": "nhà để xe",
+      "es": "garaje",
       "collocation": "a parking garage",
       "example": "Visitors can park in the garage behind the building."
      },
@@ -3015,6 +3252,7 @@
       "rank": 24,
       "en": "the main area of a hotel just inside the entrance",
       "vi": "sảnh",
+      "es": "vestíbulo",
       "collocation": "wait in the lobby",
       "example": "Please wait in the lobby until you are called."
      },
@@ -3026,6 +3264,7 @@
       "rank": 567,
       "en": "the inside surface of the top of a room",
       "vi": "trần nhà",
+      "es": "techo",
       "collocation": "a high ceiling",
       "example": "A leak in the ceiling damaged the carpet."
      },
@@ -3037,6 +3276,7 @@
       "rank": 626,
       "en": "a platform on the outside wall of a building, with a rail around it",
       "vi": "ban công",
+      "es": "balcón",
       "collocation": "a hotel balcony",
       "example": "Our room has a small balcony with a view of the sea."
      },
@@ -3048,6 +3288,7 @@
       "rank": 627,
       "en": "a room or floor of a building below ground level",
       "vi": "tầng hầm",
+      "es": "sótano",
       "collocation": "store in the basement",
       "example": "The old files are stored in the basement."
      },
@@ -3059,6 +3300,7 @@
       "rank": 662,
       "en": "the land and buildings of a university or college",
       "vi": "khuôn viên",
+      "es": "campus",
       "collocation": "on campus",
       "example": "The training center is on the main campus."
      },
@@ -3070,6 +3312,7 @@
       "rank": 683,
       "en": "a small cupboard you can store personal items in securely for a period of time",
       "vi": "tủ khóa",
+      "es": "taquilla",
       "collocation": "a gym locker",
       "example": "You can keep your bag in a locker."
      },
@@ -3082,6 +3325,7 @@
       "rank": 788,
       "en": "room in a building which contains one or more toilets for public use",
       "vi": "nhà vệ sinh",
+      "es": "aseos",
       "collocation": "use the restroom",
       "example": "The restroom is next to the elevator."
      },
@@ -3094,6 +3338,7 @@
       "rank": 819,
       "en": "a moving stairway",
       "vi": "thang cuốn",
+      "es": "escalera mecánica",
       "collocation": "ride the escalator",
       "example": "Take the escalator to the second floor."
      },
@@ -3106,6 +3351,7 @@
       "rank": 915,
       "en": "a passage or corridor that other rooms open out of",
       "vi": "hành lang",
+      "es": "pasillo",
       "collocation": "a long hallway",
       "example": "The meeting room is at the end of the hallway."
      },
@@ -3117,6 +3363,7 @@
       "rank": 1214,
       "en": "a piece of equipment, like a bath, that is permanently fixed to a building",
       "vi": "đồ đạc cố định",
+      "es": "instalación fija",
       "collocation": "a light fixture",
       "example": "A new light fixture was installed in the hall."
      },
@@ -3128,6 +3375,7 @@
       "rank": 402,
       "en": "a place you go when sick, like a mini-hospital",
       "vi": "phòng khám",
+      "es": "clínica",
       "collocation": "visit a clinic",
       "example": "The clinic opens at eight every morning."
      },
@@ -3139,6 +3387,7 @@
       "rank": 270,
       "en": "doctor's written order for medicine",
       "vi": "đơn thuốc",
+      "es": "receta médica",
       "collocation": "fill a prescription",
       "example": "I filled the prescription at the pharmacy."
      },
@@ -3151,6 +3400,7 @@
       "rank": 854,
       "en": "a test to see that all is as it should be",
       "vi": "khám sức khỏe",
+      "es": "revisión médica",
       "collocation": "a medical checkup",
       "example": "Staff can have a free checkup each year."
      },
@@ -3162,6 +3412,7 @@
       "rank": 423,
       "en": "a store where medicines are prepared and sold",
       "vi": "hiệu thuốc",
+      "es": "farmacia",
       "collocation": "go to the pharmacy",
       "example": "The pharmacy closes at nine in the evening."
      },
@@ -3173,6 +3424,7 @@
       "rank": 160,
       "en": "building with equipment you can use to exercise your body",
       "vi": "phòng tập",
+      "es": "gimnasio",
       "collocation": "join a gym",
       "example": "Our company pays for staff to join a gym."
      },
@@ -3184,6 +3436,7 @@
       "rank": 115,
       "en": "the state of being healthy and strong",
       "vi": "sự khỏe mạnh",
+      "es": "forma física",
       "collocation": "a fitness class",
       "example": "A fitness class is held every Tuesday."
      },
@@ -3195,6 +3448,7 @@
       "rank": 108,
       "en": "medicine that you take to treat an illness",
       "vi": "thuốc",
+      "es": "medicación",
       "collocation": "take medication",
       "example": "Take this medication after meals."
      },
@@ -3206,6 +3460,7 @@
       "rank": 265,
       "en": "relating to teeth",
       "vi": "thuộc nha khoa",
+      "es": "dental",
       "collocation": "dental insurance",
       "example": "The plan includes dental insurance."
      },
@@ -3217,6 +3472,7 @@
       "rank": 1231,
       "en": "the state of being healthy",
       "vi": "sức khỏe tốt",
+      "es": "bienestar",
       "collocation": "a wellness program",
       "example": "The company runs a wellness program for employees."
      },
@@ -3228,6 +3484,7 @@
       "rank": 1227,
       "en": "the study of food and health",
       "vi": "dinh dưỡng",
+      "es": "nutrición",
       "collocation": "good nutrition",
       "example": "Good nutrition helps you stay healthy."
      },
@@ -3239,6 +3496,7 @@
       "rank": 1055,
       "en": "how you keep yourself and your surroundings clean and so that you stay healthy",
       "vi": "vệ sinh",
+      "es": "higiene",
       "collocation": "personal hygiene",
       "example": "Staff must follow strict rules of hygiene."
      },
@@ -3250,6 +3508,7 @@
       "rank": 111,
       "en": "someone who pays rent for the use of property like land or rooms",
       "vi": "người thuê nhà",
+      "es": "inquilino",
       "collocation": "a new tenant",
       "example": "The tenant must pay rent by the first of the month."
      },
@@ -3261,6 +3520,7 @@
       "rank": 578,
       "en": "the person who owns the place you rent",
       "vi": "chủ nhà",
+      "es": "propietario",
       "collocation": "contact the landlord",
       "example": "I called the landlord about the broken heater."
      }
@@ -3273,7 +3533,8 @@
     "track": "ielts",
     "title": {
      "en": "Education and research",
-     "vi": "Giáo dục và nghiên cứu"
+     "vi": "Giáo dục và nghiên cứu",
+     "es": "Educación e investigación"
     },
     "words": [
      {
@@ -3284,6 +3545,7 @@
       "rank": 1213,
       "en": "abstract idea of something or how it works",
       "vi": "khái niệm",
+      "es": "concepto",
       "collocation": "a basic concept",
       "example": "The teacher explained the concept with a simple picture."
      },
@@ -3295,6 +3557,7 @@
       "rank": 1224,
       "en": "way of doing by using special knowledge or skill",
       "vi": "kỹ thuật",
+      "es": "técnica",
       "collocation": "a study technique",
       "example": "A good study technique saves a lot of time."
      },
@@ -3306,6 +3569,7 @@
       "rank": 1272,
       "en": "to show how something works (e.g., product)",
       "vi": "chứng minh",
+      "es": "demostrar",
       "collocation": "demonstrate a skill",
       "example": "The students demonstrated their skills in the final project."
      },
@@ -3317,6 +3581,7 @@
       "rank": 1318,
       "en": "search for information about something",
       "vi": "cuộc điều tra",
+      "es": "investigación",
       "collocation": "a detailed investigation",
       "example": "A detailed investigation found the cause of the problem."
      },
@@ -3328,6 +3593,7 @@
       "rank": 1343,
       "en": "test performed to assess new ideas or theories",
       "vi": "thí nghiệm",
+      "es": "experimento",
       "collocation": "carry out an experiment",
       "example": "We carried out an experiment in the school laboratory."
      },
@@ -3339,6 +3605,7 @@
       "rank": 1499,
       "en": "to judge something's value or suitability",
       "vi": "đánh giá",
+      "es": "evaluar",
       "collocation": "assess progress",
       "example": "Teachers assess progress with a short test each month."
      },
@@ -3350,6 +3617,7 @@
       "rank": 1505,
       "en": "to learn about something by examining in detail or someplace by traveling to it",
       "vi": "khám phá",
+      "es": "explorar",
       "collocation": "explore an idea",
       "example": "The essay explores the idea of lifelong learning."
      },
@@ -3361,6 +3629,7 @@
       "rank": 1541,
       "en": "to give all your attention to a task; focus",
       "vi": "tập trung",
+      "es": "concentrarse",
       "collocation": "concentrate on a task",
       "example": "It is hard to concentrate on a task in a noisy room."
      },
@@ -3372,6 +3641,7 @@
       "rank": 1561,
       "en": "to guess or estimate what will or might happen",
       "vi": "dự đoán",
+      "es": "predecir",
       "collocation": "predict the result",
       "example": "Scientists cannot always predict the result of a study."
      },
@@ -3383,6 +3653,7 @@
       "rank": 1577,
       "en": "explanation of word's meaning, as in dictionaries",
       "vi": "định nghĩa",
+      "es": "definición",
       "collocation": "give a definition",
       "example": "Please give a definition of the word in your own words."
      },
@@ -3394,6 +3665,7 @@
       "rank": 1581,
       "en": "looking for differences and similarities in two or more things",
       "vi": "sự so sánh",
+      "es": "comparación",
       "collocation": "make a comparison",
       "example": "The table makes a comparison between two groups of students."
      },
@@ -3405,6 +3677,7 @@
       "rank": 1582,
       "en": "a typical feature or quality that a particular person or thing has",
       "vi": "đặc điểm",
+      "es": "característica",
       "collocation": "a typical characteristic",
       "example": "Curiosity is a typical characteristic of good learners."
      },
@@ -3416,6 +3689,7 @@
       "rank": 1628,
       "en": "details or reasons given to make something clear",
       "vi": "lời giải thích",
+      "es": "explicación",
       "collocation": "a clear explanation",
       "example": "She gave a clear explanation of the rules."
      },
@@ -3427,6 +3701,7 @@
       "rank": 1641,
       "en": "to study carefully to find out the meaning of",
       "vi": "phân tích",
+      "es": "analizar",
       "collocation": "analyze the data",
       "example": "The class analyzed the data from the survey."
      },
@@ -3438,6 +3713,7 @@
       "rank": 1673,
       "en": "ability to learn, think about, and understand things",
       "vi": "trí thông minh",
+      "es": "inteligencia",
       "collocation": "artificial intelligence",
       "example": "Artificial intelligence is changing how we study languages."
      },
@@ -3449,6 +3725,7 @@
       "rank": 1681,
       "en": "act of giving a formal talk about something",
       "vi": "bài thuyết trình",
+      "es": "presentación",
       "collocation": "give a presentation",
       "example": "Each student gives a presentation at the end of the course."
      },
@@ -3460,6 +3737,7 @@
       "rank": 1751,
       "en": "related to education, schools and universities",
       "vi": "học thuật",
+      "es": "académico",
       "collocation": "academic writing",
       "example": "Academic writing needs a clear and formal style."
      },
@@ -3471,6 +3749,7 @@
       "rank": 1756,
       "en": "related to science",
       "vi": "thuộc khoa học",
+      "es": "científico",
       "collocation": "a scientific method",
       "example": "They used a scientific method to test the idea."
      },
@@ -3482,6 +3761,7 @@
       "rank": 1931,
       "en": "the main ideas or facts about something, without the details",
       "vi": "dàn ý",
+      "es": "esquema",
       "collocation": "write an outline",
       "example": "Write an outline before you start your essay."
      },
@@ -3493,6 +3773,7 @@
       "rank": 1953,
       "en": "details used to make a decision",
       "vi": "tiêu chí",
+      "es": "criterios",
       "collocation": "meet the criteria",
       "example": "Your essay must meet all the criteria in the guide."
      },
@@ -3504,6 +3785,7 @@
       "rank": 1966,
       "en": "test of your knowledge of, or ability in something",
       "vi": "kỳ thi",
+      "es": "examen",
       "collocation": "pass an examination",
       "example": "He passed the final examination with a high mark."
      },
@@ -3515,6 +3797,7 @@
       "rank": 1989,
       "en": "an explanation or opinion of the meaning of something",
       "vi": "sự diễn giải",
+      "es": "interpretación",
       "collocation": "a different interpretation",
       "example": "The graph allows more than one interpretation."
      },
@@ -3526,6 +3809,7 @@
       "rank": 1855,
       "en": "something you believe to be so, but aren't sure of",
       "vi": "giả định",
+      "es": "suposición",
       "collocation": "make an assumption",
       "example": "The study makes the assumption that all groups are equal."
      },
@@ -3537,6 +3821,7 @@
       "rank": 1868,
       "en": "the careful watching of someone or something",
       "vi": "sự quan sát",
+      "es": "observación",
       "collocation": "careful observation",
       "example": "Careful observation is the first step of the study."
      },
@@ -3548,6 +3833,7 @@
       "rank": 1892,
       "en": "relating to teaching in a school",
       "vi": "thuộc giáo dục",
+      "es": "educativo",
       "collocation": "an educational system",
       "example": "The country has a strong educational system."
      }
@@ -3558,7 +3844,8 @@
     "track": "ielts",
     "title": {
      "en": "Environment and nature",
-     "vi": "Môi trường và thiên nhiên"
+     "vi": "Môi trường và thiên nhiên",
+     "es": "Medio ambiente y naturaleza"
     },
     "words": [
      {
@@ -3569,6 +3856,7 @@
       "rank": 1906,
       "en": "typical weather conditions in a particular place",
       "vi": "khí hậu",
+      "es": "clima",
       "collocation": "climate change",
       "example": "Climate change affects farmers around the world."
      },
@@ -3580,6 +3868,7 @@
       "rank": 1360,
       "en": "of the natural world in which plants and animals live",
       "vi": "thuộc môi trường",
+      "es": "medioambiental",
       "collocation": "environmental damage",
       "example": "Cars cause serious environmental damage in big cities."
      },
@@ -3591,6 +3880,7 @@
       "rank": 2164,
       "en": "dirty or dangerous waste released into an environment",
       "vi": "sự ô nhiễm",
+      "es": "contaminación",
       "collocation": "air pollution",
       "example": "Air pollution is a growing problem in many cities."
      },
@@ -3602,6 +3892,7 @@
       "rank": 2117,
       "en": "something that causes a lot of harm or damage",
       "vi": "thảm họa",
+      "es": "desastre",
       "collocation": "a natural disaster",
       "example": "The village was hit by a natural disaster last year."
      },
@@ -3613,6 +3904,7 @@
       "rank": 2274,
       "en": "a large amount of water covering land that is usually dry",
       "vi": "lũ lụt",
+      "es": "inundación",
       "collocation": "a flood warning",
       "example": "A flood destroyed many homes along the river."
      },
@@ -3624,6 +3916,7 @@
       "rank": 2287,
       "en": "area of land that has very little water and few plants",
       "vi": "sa mạc",
+      "es": "desierto",
       "collocation": "cross a desert",
       "example": "Few plants can grow in the desert."
      },
@@ -3635,6 +3928,7 @@
       "rank": 1999,
       "en": "bad weather with a lot of rain, snow, and strong winds",
       "vi": "cơn bão",
+      "es": "tormenta",
       "collocation": "a heavy storm",
       "example": "A heavy storm closed the airport for two days."
      },
@@ -3646,6 +3940,7 @@
       "rank": 1527,
       "en": "large area with many trees",
       "vi": "rừng",
+      "es": "bosque",
       "collocation": "a tropical forest",
       "example": "The forest is home to thousands of animals."
      },
@@ -3657,6 +3952,7 @@
       "rank": 1728,
       "en": "land near the sea or ocean",
       "vi": "bờ biển",
+      "es": "costa",
       "collocation": "along the coast",
       "example": "The road runs along the coast for fifty kilometers."
      },
@@ -3668,6 +3964,7 @@
       "rank": 1992,
       "en": "a large area of countryside or land that has a particular quality or appearance",
       "vi": "phong cảnh",
+      "es": "paisaje",
       "collocation": "a rural landscape",
       "example": "Wind farms have changed the rural landscape."
      },
@@ -3679,6 +3976,7 @@
       "rank": 1986,
       "en": "plants grown on a farm for food (e.g., corn or rice)",
       "vi": "vụ mùa",
+      "es": "cultivo",
       "collocation": "grow a crop",
       "example": "Farmers grow a different crop each year."
      },
@@ -3690,6 +3988,7 @@
       "rank": 1452,
       "en": "a measure of how hot or cold something is (e.g., the weather)",
       "vi": "nhiệt độ",
+      "es": "temperatura",
       "collocation": "a high temperature",
       "example": "The average temperature has risen by one degree."
      },
@@ -3701,6 +4000,7 @@
       "rank": 2219,
       "en": "one of the bodies that orbit the sun",
       "vi": "hành tinh",
+      "es": "planeta",
       "collocation": "protect the planet",
       "example": "We all share responsibility for protecting the planet."
      },
@@ -3712,6 +4012,7 @@
       "rank": 2022,
       "en": "top layer of earth in which plants grow",
       "vi": "đất",
+      "es": "suelo",
       "collocation": "rich soil",
       "example": "Rich soil helps crops grow well."
      },
@@ -3723,6 +4024,7 @@
       "rank": 2671,
       "en": "large body of salt water that covers most of the surface of the earth",
       "vi": "đại dương",
+      "es": "océano",
       "collocation": "the Pacific Ocean",
       "example": "The Pacific Ocean is the largest ocean on Earth."
      },
@@ -3734,6 +4036,7 @@
       "rank": 2708,
       "en": "all of space and everything in it",
       "vi": "vũ trụ",
+      "es": "universo",
       "collocation": "the universe",
       "example": "Scientists study how the universe began."
      },
@@ -3745,6 +4048,7 @@
       "rank": 2796,
       "en": "to do with the sun, like sunlight or the heat from the sun",
       "vi": "thuộc mặt trời",
+      "es": "solar",
       "collocation": "solar energy",
       "example": "Solar energy is becoming cheaper every year."
      },
@@ -3756,6 +4060,7 @@
       "rank": 2581,
       "en": "a place to live or stay that protects someone from weather",
       "vi": "nơi trú ẩn",
+      "es": "refugio",
       "collocation": "find shelter",
       "example": "People found shelter from the storm in the school."
      },
@@ -3767,6 +4072,7 @@
       "rank": 1935,
       "en": "to keep something in an unchanged or perfect condition",
       "vi": "bảo tồn",
+      "es": "conservar",
       "collocation": "preserve the environment",
       "example": "Laws help preserve the environment for future generations."
      },
@@ -3778,6 +4084,7 @@
       "rank": 1447,
       "en": "to damage something so badly that it no longer exists",
       "vi": "phá hủy",
+      "es": "destruir",
       "collocation": "destroy a habitat",
       "example": "Building a road can destroy a habitat."
      },
@@ -3789,6 +4096,7 @@
       "rank": 1218,
       "en": "to continue to live despite illness or trouble",
       "vi": "sống sót",
+      "es": "sobrevivir",
       "collocation": "survive in the wild",
       "example": "Some animals cannot survive in the wild any more."
      },
@@ -3800,6 +4108,7 @@
       "rank": 1998,
       "en": "to search for wild animals to kill for food or sport",
       "vi": "săn bắn",
+      "es": "cazar",
       "collocation": "hunt for food",
       "example": "Early humans hunted for food in groups."
      },
@@ -3811,6 +4120,7 @@
       "rank": 1856,
       "en": "to become hard because of very cold temperatures",
       "vi": "đóng băng",
+      "es": "helarse",
       "collocation": "freeze in winter",
       "example": "The lake freezes every winter."
      },
@@ -3822,6 +4132,7 @@
       "rank": 2147,
       "en": "area of land or ocean owned or controlled by a government or person",
       "vi": "lãnh thổ",
+      "es": "territorio",
       "collocation": "a large territory",
       "example": "Each wolf pack defends a large territory."
      },
@@ -3833,6 +4144,7 @@
       "rank": 1963,
       "en": "relating to parts of a country that are outside towns and cities, with fields, woods, etc.",
       "vi": "thuộc nông thôn",
+      "es": "rural",
       "collocation": "rural areas",
       "example": "Fewer young people want to live in rural areas."
      }
@@ -3843,7 +4155,8 @@
     "track": "ielts",
     "title": {
      "en": "Technology and science",
-     "vi": "Công nghệ và khoa học"
+     "vi": "Công nghệ và khoa học",
+     "es": "Tecnología y ciencia"
     },
     "words": [
      {
@@ -3854,6 +4167,7 @@
       "rank": 2292,
       "en": "learning something for the first time",
       "vi": "sự khám phá",
+      "es": "descubrimiento",
       "collocation": "a major discovery",
       "example": "The discovery of antibiotics saved millions of lives."
      },
@@ -3865,6 +4179,7 @@
       "rank": 2101,
       "en": "plan, rule, or method for doing or making something",
       "vi": "công thức",
+      "es": "fórmula",
       "collocation": "a chemical formula",
       "example": "The teacher wrote the formula on the board."
      },
@@ -3876,6 +4191,7 @@
       "rank": 2096,
       "en": "a fact that can be observed and studied",
       "vi": "hiện tượng",
+      "es": "fenómeno",
       "collocation": "a natural phenomenon",
       "example": "A rainbow is a natural phenomenon."
      },
@@ -3887,6 +4203,7 @@
       "rank": 2422,
       "en": "slow, steady change or development",
       "vi": "sự tiến hóa",
+      "es": "evolución",
       "collocation": "the theory of evolution",
       "example": "The book explains the theory of evolution simply."
      },
@@ -3898,6 +4215,7 @@
       "rank": 2431,
       "en": "the finding of the size or amount of something or someone",
       "vi": "sự đo lường",
+      "es": "medición",
       "collocation": "an accurate measurement",
       "example": "An accurate measurement is essential in this experiment."
      },
@@ -3909,6 +4227,7 @@
       "rank": 2466,
       "en": "concerning the parts of a cell that determine particular characteristics",
       "vi": "thuộc di truyền",
+      "es": "genético",
       "collocation": "genetic research",
       "example": "Genetic research may help to cure some diseases."
      },
@@ -3920,6 +4239,7 @@
       "rank": 2775,
       "en": "idea that leads to further study or discussion",
       "vi": "giả thuyết",
+      "es": "hipótesis",
       "collocation": "test a hypothesis",
       "example": "The team tested the hypothesis in three countries."
      },
@@ -3931,6 +4251,7 @@
       "rank": 2521,
       "en": "in a way not requiring control by a person",
       "vi": "tự động",
+      "es": "automáticamente",
       "collocation": "change automatically",
       "example": "The lights turn on automatically at night."
      },
@@ -3942,6 +4263,7 @@
       "rank": 1525,
       "en": "object, machine, or equipment for a specific use",
       "vi": "thiết bị",
+      "es": "dispositivo",
       "collocation": "an electronic device",
       "example": "Many people carry more than one electronic device."
      },
@@ -3953,6 +4275,7 @@
       "rank": 1722,
       "en": "operating by use of electricity; digital",
       "vi": "điện tử",
+      "es": "electrónico",
       "collocation": "electronic equipment",
       "example": "Recycling electronic equipment protects the environment."
      },
@@ -3964,6 +4287,7 @@
       "rank": 2309,
       "en": "using electronic signals or computers",
       "vi": "kỹ thuật số",
+      "es": "digital",
       "collocation": "digital technology",
       "example": "Digital technology has changed the way we shop."
      },
@@ -3975,6 +4299,7 @@
       "rank": 2145,
       "en": "information stored in a computer in an organized way",
       "vi": "cơ sở dữ liệu",
+      "es": "base de datos",
       "collocation": "store in a database",
       "example": "The results are stored in a database."
      },
@@ -3986,6 +4311,7 @@
       "rank": 2171,
       "en": "a computer system or website that people use to do something",
       "vi": "nền tảng",
+      "es": "plataforma",
       "collocation": "an online platform",
       "example": "Many teachers now use an online platform for homework."
      },
@@ -3997,6 +4323,7 @@
       "rank": 2764,
       "en": "a set of internet pages that give information about a particular person or organization",
       "vi": "trang web",
+      "es": "sitio web",
       "collocation": "visit a website",
       "example": "You can find the full report on our website."
      },
@@ -4008,6 +4335,7 @@
       "rank": 2762,
       "en": "a computer that stores information for other computers",
       "vi": "máy chủ",
+      "es": "servidor",
       "collocation": "a network server",
       "example": "The server was down for two hours."
      },
@@ -4019,6 +4347,7 @@
       "rank": 1862,
       "en": "a part or a set of parts of a machine that has a particular function",
       "vi": "cơ chế",
+      "es": "mecanismo",
       "collocation": "a simple mechanism",
       "example": "The clock has a very simple mechanism."
      },
@@ -4030,6 +4359,7 @@
       "rank": 1426,
       "en": "to create or be produced or bring into existence",
       "vi": "tạo ra",
+      "es": "generar",
       "collocation": "generate electricity",
       "example": "Wind turbines generate electricity without producing smoke."
      },
@@ -4041,6 +4371,7 @@
       "rank": 2647,
       "en": "to take something out of something else",
       "vi": "chiết xuất",
+      "es": "extraer",
       "collocation": "extract information",
       "example": "The program can extract information from any document."
      },
@@ -4052,6 +4383,7 @@
       "rank": 2110,
       "en": "to change form, character, or function to another",
       "vi": "chuyển đổi",
+      "es": "convertir",
       "collocation": "convert energy",
       "example": "Plants convert sunlight into energy."
      },
@@ -4063,6 +4395,7 @@
       "rank": 2174,
       "en": "to change the shape of something completely",
       "vi": "biến đổi",
+      "es": "transformar",
       "collocation": "transform society",
       "example": "The internet has transformed society in thirty years."
      },
@@ -4074,6 +4407,7 @@
       "rank": 2627,
       "en": "to create something useful for the first time",
       "vi": "phát minh",
+      "es": "inventar",
       "collocation": "invent a machine",
       "example": "Who invented the first telephone?"
      },
@@ -4085,6 +4419,7 @@
       "rank": 2230,
       "en": "a particular type of material",
       "vi": "chất",
+      "es": "sustancia",
       "collocation": "a harmful substance",
       "example": "The test found a harmful substance in the water."
      },
@@ -4096,6 +4431,7 @@
       "rank": 2719,
       "en": "device to remove unwanted substances from a liquid or gas",
       "vi": "bộ lọc",
+      "es": "filtro",
       "collocation": "a water filter",
       "example": "A simple filter can clean the water."
      },
@@ -4107,6 +4443,7 @@
       "rank": 2523,
       "en": "having to do with the mind",
       "vi": "thuộc tâm lý",
+      "es": "psicológico",
       "collocation": "psychological effects",
       "example": "The study looks at the psychological effects of noise."
      },
@@ -4118,6 +4455,7 @@
       "rank": 2658,
       "en": "something related to life and living things",
       "vi": "sinh học",
+      "es": "biológico",
       "collocation": "a biological process",
       "example": "Digestion is a biological process."
      }
@@ -4128,7 +4466,8 @@
     "track": "ielts",
     "title": {
      "en": "Health and the body",
-     "vi": "Sức khỏe và cơ thể"
+     "vi": "Sức khỏe và cơ thể",
+     "es": "Salud y cuerpo"
     },
     "words": [
      {
@@ -4139,6 +4478,7 @@
       "rank": 2071,
       "en": "a change in someone or something that shows they have an illness or problem",
       "vi": "triệu chứng",
+      "es": "síntoma",
       "collocation": "a common symptom",
       "example": "A cough is a common symptom of the flu."
      },
@@ -4150,6 +4490,7 @@
       "rank": 2252,
       "en": "act or state of becoming infected with a disease",
       "vi": "sự nhiễm trùng",
+      "es": "infección",
       "collocation": "a bacterial infection",
       "example": "The doctor gave him medicine for the infection."
      },
@@ -4161,6 +4502,7 @@
       "rank": 2341,
       "en": "a very small, basic living thing that causes disease or sickness",
       "vi": "vi rút",
+      "es": "virus",
       "collocation": "spread a virus",
       "example": "The virus spreads quickly in crowded places."
      },
@@ -4172,6 +4514,7 @@
       "rank": 2349,
       "en": "medical treatment in which a doctor cuts into a body",
       "vi": "phẫu thuật",
+      "es": "cirugía",
       "collocation": "have surgery",
       "example": "She had surgery on her knee last spring."
      },
@@ -4183,6 +4526,7 @@
       "rank": 2498,
       "en": "treatment intended to help fix your problem or medical illness",
       "vi": "liệu pháp",
+      "es": "terapia",
       "collocation": "physical therapy",
       "example": "Physical therapy helped him walk again."
      },
@@ -4194,6 +4538,7 @@
       "rank": 1801,
       "en": "physical or emotional harm or damage that a person experiences",
       "vi": "chấn thương",
+      "es": "lesión",
       "collocation": "a serious injury",
       "example": "A serious injury ended his career."
      },
@@ -4205,6 +4550,7 @@
       "rank": 1938,
       "en": "unhealthy condition of the mind or body",
       "vi": "bệnh",
+      "es": "enfermedad",
       "collocation": "a long illness",
       "example": "After a long illness, she returned to work."
      },
@@ -4216,6 +4562,7 @@
       "rank": 1847,
       "en": "the type of food that a person or animal usually eats",
       "vi": "chế độ ăn",
+      "es": "dieta",
       "collocation": "a balanced diet",
       "example": "A balanced diet includes fruit and vegetables."
      },
@@ -4227,6 +4574,7 @@
       "rank": 1978,
       "en": "a substance found in some foods, such as meat, that is needed by the body to stay healthy",
       "vi": "chất đạm",
+      "es": "proteína",
       "collocation": "rich in protein",
       "example": "Fish and beans are rich in protein."
      },
@@ -4238,6 +4586,7 @@
       "rank": 1357,
       "en": "any growth caused by abnormal cell division",
       "vi": "ung thư",
+      "es": "cáncer",
       "collocation": "cancer research",
       "example": "Cancer research has made great progress."
      },
@@ -4249,6 +4598,7 @@
       "rank": 1761,
       "en": "liquid or pills used to treat illness or pain; the study of treating illness or pain",
       "vi": "thuốc, y học",
+      "es": "medicina",
       "collocation": "take medicine",
       "example": "Take this medicine twice a day."
      },
@@ -4260,6 +4610,7 @@
       "rank": 1649,
       "en": "concerning the mind",
       "vi": "thuộc tinh thần, tâm thần",
+      "es": "mental",
       "collocation": "mental health",
       "example": "Exercise is good for your mental health."
      },
@@ -4271,6 +4622,7 @@
       "rank": 2128,
       "en": "a feeling of great sadness",
       "vi": "trầm cảm",
+      "es": "depresión",
       "collocation": "suffer from depression",
       "example": "Many people suffer from depression at some point."
      },
@@ -4282,6 +4634,7 @@
       "rank": 2340,
       "en": "fear about what might happen; worry",
       "vi": "sự lo âu",
+      "es": "ansiedad",
       "collocation": "feel anxiety",
       "example": "Exams can cause a lot of anxiety."
      },
@@ -4293,6 +4646,7 @@
       "rank": 2155,
       "en": "a body tissue that can become longer or shorter and moves the body",
       "vi": "cơ bắp",
+      "es": "músculo",
       "collocation": "build muscle",
       "example": "Regular exercise helps to build muscle."
      },
@@ -4304,6 +4658,7 @@
       "rank": 2175,
       "en": "an injury to the body that is caused when something breaks the skin",
       "vi": "vết thương",
+      "es": "herida",
       "collocation": "clean a wound",
       "example": "Clean the wound with water before you cover it."
      },
@@ -4315,6 +4670,7 @@
       "rank": 2321,
       "en": "process of returning to a former state after problems",
       "vi": "sự hồi phục",
+      "es": "recuperación",
       "collocation": "a quick recovery",
       "example": "He made a quick recovery after the operation."
      },
@@ -4326,6 +4682,7 @@
       "rank": 2496,
       "en": "to hurt a person or an animal",
       "vi": "làm bị thương",
+      "es": "herir, lesionar",
       "collocation": "injure a leg",
       "example": "Two players were injured in the match."
      },
@@ -4337,6 +4694,7 @@
       "rank": 2367,
       "en": "related to the examination and treatment of patients",
       "vi": "lâm sàng",
+      "es": "clínico",
       "collocation": "a clinical trial",
       "example": "The drug is now in a clinical trial."
      },
@@ -4348,6 +4706,7 @@
       "rank": 1948,
       "en": "part of a cell that controls the development and appearance of a living thing",
       "vi": "gen",
+      "es": "gen",
       "collocation": "a gene for",
       "example": "Scientists found a gene linked to the disease."
      },
@@ -4359,6 +4718,7 @@
       "rank": 1611,
       "en": "air you take in and out of your body",
       "vi": "hơi thở",
+      "es": "aliento, respiración",
       "collocation": "take a deep breath",
       "example": "Take a deep breath and relax your shoulders."
      },
@@ -4370,6 +4730,7 @@
       "rank": 1783,
       "en": "a feeling such as sadness, anger, or love",
       "vi": "cảm xúc",
+      "es": "emoción",
       "collocation": "show emotion",
       "example": "He found it hard to show emotion in public."
      },
@@ -4381,6 +4742,7 @@
       "rank": 1654,
       "en": "oily part of meat",
       "vi": "chất béo",
+      "es": "grasa",
       "collocation": "reduce fat",
       "example": "Doctors advise people to reduce fat in their diet."
      },
@@ -4392,6 +4754,7 @@
       "rank": 1685,
       "en": "having little power; not strong; easy to break",
       "vi": "yếu",
+      "es": "débil",
       "collocation": "feel weak",
       "example": "After the illness, she still felt weak."
      },
@@ -4403,6 +4766,7 @@
       "rank": 1945,
       "en": "state of being relaxed, warm, or happy",
       "vi": "sự thoải mái",
+      "es": "consuelo, comodidad",
       "collocation": "provide comfort",
       "example": "Music can provide comfort in difficult times."
      }
@@ -4413,7 +4777,8 @@
     "track": "ielts",
     "title": {
      "en": "Society and law",
-     "vi": "Xã hội và pháp luật"
+     "vi": "Xã hội và pháp luật",
+     "es": "Sociedad y ley"
     },
     "words": [
      {
@@ -4424,6 +4789,7 @@
       "rank": 1696,
       "en": "quality of being fair, equal, or just",
       "vi": "công lý",
+      "es": "justicia",
       "collocation": "a sense of justice",
       "example": "Everyone has the right to justice."
      },
@@ -4435,6 +4801,7 @@
       "rank": 1724,
       "en": "a person who has committed a crime",
       "vi": "tội phạm",
+      "es": "delincuente",
       "collocation": "catch a criminal",
       "example": "The police caught the criminal after two weeks."
      },
@@ -4446,6 +4813,7 @@
       "rank": 1735,
       "en": "act or process of writing and passing laws",
       "vi": "pháp luật",
+      "es": "legislación",
       "collocation": "new legislation",
       "example": "New legislation protects workers from unfair treatment."
      },
@@ -4457,6 +4825,7 @@
       "rank": 2584,
       "en": "to make rules or laws to control something or someone",
       "vi": "điều chỉnh",
+      "es": "regular",
       "collocation": "regulate prices",
       "example": "The government tries to regulate the price of medicine."
      },
@@ -4468,6 +4837,7 @@
       "rank": 2176,
       "en": "a rule or law that limits what people can do",
       "vi": "sự hạn chế",
+      "es": "restricción",
       "collocation": "impose a restriction",
       "example": "The city placed a restriction on large trucks."
      },
@@ -4479,6 +4849,7 @@
       "rank": 1399,
       "en": "state of being free, not being controlled",
       "vi": "tự do",
+      "es": "libertad",
       "collocation": "freedom of speech",
       "example": "Freedom of speech is protected by law."
      },
@@ -4490,6 +4861,7 @@
       "rank": 1254,
       "en": "having the same rights as other people",
       "vi": "bình đẳng",
+      "es": "igual",
       "collocation": "equal rights",
       "example": "All citizens should have equal rights."
      },
@@ -4501,6 +4873,7 @@
       "rank": 1864,
       "en": "a system of government in which the people of a country can vote to elect who will govern them",
       "vi": "dân chủ",
+      "es": "democracia",
       "collocation": "a modern democracy",
       "example": "A strong press is important in a democracy."
      },
@@ -4512,6 +4885,7 @@
       "rank": 1436,
       "en": "use of physical force to harm someone or damage something",
       "vi": "bạo lực",
+      "es": "violencia",
       "collocation": "reduce violence",
       "example": "The program aims to reduce violence among young people."
      },
@@ -4523,6 +4897,7 @@
       "rank": 1708,
       "en": "a public event where people show they disagree with something",
       "vi": "cuộc biểu tình, sự phản đối",
+      "es": "protesta",
       "collocation": "a peaceful protest",
       "example": "Thousands joined a peaceful protest in the capital."
      },
@@ -4534,6 +4909,7 @@
       "rank": 1215,
       "en": "a change that improves a system",
       "vi": "sự cải cách",
+      "es": "reforma",
       "collocation": "tax reform",
       "example": "Tax reform was the main subject of the debate."
      },
@@ -4545,6 +4921,7 @@
       "rank": 1228,
       "en": "outcome of an event; result",
       "vi": "hậu quả",
+      "es": "consecuencia",
       "collocation": "a serious consequence",
       "example": "Climate change has serious consequences for farmers."
      },
@@ -4556,6 +4933,7 @@
       "rank": 1302,
       "en": "unstable situation of extreme danger or difficulty",
       "vi": "khủng hoảng",
+      "es": "crisis",
       "collocation": "an economic crisis",
       "example": "The country faced an economic crisis in 2008."
      },
@@ -4567,6 +4945,7 @@
       "rank": 1281,
       "en": "general direction of developing, proceeding",
       "vi": "xu hướng",
+      "es": "tendencia",
       "collocation": "a growing trend",
       "example": "Working from home is a growing trend."
      },
@@ -4578,6 +4957,7 @@
       "rank": 1311,
       "en": "state of being free from harm or danger",
       "vi": "sự an toàn",
+      "es": "seguridad",
       "collocation": "road safety",
       "example": "Road safety is a priority for the city."
      },
@@ -4589,6 +4969,7 @@
       "rank": 1348,
       "en": "warning of probable trouble",
       "vi": "mối đe dọa",
+      "es": "amenaza",
       "collocation": "a serious threat",
       "example": "Plastic is a serious threat to sea animals."
      },
@@ -4600,6 +4981,7 @@
       "rank": 1563,
       "en": "being kept from harm",
       "vi": "sự bảo vệ",
+      "es": "protección",
       "collocation": "environmental protection",
       "example": "The law gives better protection to young workers."
      },
@@ -4611,6 +4993,7 @@
       "rank": 1987,
       "en": "a part of a group that is less than half of the whole; a small part",
       "vi": "thiểu số",
+      "es": "minoría",
       "collocation": "a minority group",
       "example": "The report looks at the rights of every minority group."
      },
@@ -4622,6 +5005,7 @@
       "rank": 2786,
       "en": "the act of moving from one country to another for good",
       "vi": "sự nhập cư",
+      "es": "inmigración",
       "collocation": "immigration policy",
       "example": "The new immigration policy was widely discussed."
      },
@@ -4633,6 +5017,7 @@
       "rank": 2561,
       "en": "state or quality of having a range of different things",
       "vi": "sự đa dạng",
+      "es": "diversidad",
       "collocation": "cultural diversity",
       "example": "Cultural diversity makes our city more interesting."
      },
@@ -4644,6 +5029,7 @@
       "rank": 1706,
       "en": "an official rule that says something is not allowed",
       "vi": "lệnh cấm",
+      "es": "prohibición",
       "collocation": "a ban on",
       "example": "There is a ban on smoking in public buildings."
      },
@@ -4655,6 +5041,7 @@
       "rank": 2530,
       "en": "punishment for committing a crime or offense",
       "vi": "hình phạt",
+      "es": "sanción",
       "collocation": "a heavy penalty",
       "example": "Drivers face a heavy penalty for speeding."
      },
@@ -4666,6 +5053,7 @@
       "rank": 2353,
       "en": "not allowed by the laws or rules",
       "vi": "bất hợp pháp",
+      "es": "ilegal",
       "collocation": "an illegal act",
       "example": "Parking here is illegal after six in the evening."
      },
@@ -4677,6 +5065,7 @@
       "rank": 2137,
       "en": "something that you do because it is your duty or because you feel you have to",
       "vi": "nghĩa vụ",
+      "es": "obligación",
       "collocation": "a legal obligation",
       "example": "Employers have a legal obligation to keep staff safe."
      },
@@ -4688,6 +5077,7 @@
       "rank": 2437,
       "en": "advantage or right that is given to only a certain person or group of people",
       "vi": "đặc quyền",
+      "es": "privilegio",
       "collocation": "a rare privilege",
       "example": "Studying abroad is a privilege that few people have."
      }
@@ -4698,7 +5088,8 @@
     "track": "ielts",
     "title": {
      "en": "Work and the economy",
-     "vi": "Công việc và kinh tế"
+     "vi": "Công việc và kinh tế",
+     "es": "Trabajo y economía"
     },
     "words": [
      {
@@ -4709,6 +5100,7 @@
       "rank": 1351,
       "en": "money that is made by or paid to a business",
       "vi": "doanh thu",
+      "es": "ingresos",
       "collocation": "annual revenue",
       "example": "The firm's annual revenue grew by ten percent."
      },
@@ -4720,6 +5112,7 @@
       "rank": 1366,
       "en": "to use resources to build for the future",
       "vi": "đầu tư",
+      "es": "invertir",
       "collocation": "invest in education",
       "example": "Governments should invest in education."
      },
@@ -4731,6 +5124,7 @@
       "rank": 1379,
       "en": "control of money a person/business has access to",
       "vi": "tài chính",
+      "es": "finanzas",
       "collocation": "personal finance",
       "example": "A course in personal finance is useful for students."
      },
@@ -4742,6 +5136,7 @@
       "rank": 1392,
       "en": "to produce large numbers of products in a factory",
       "vi": "sản xuất",
+      "es": "fabricar",
       "collocation": "manufacture goods",
       "example": "The factory manufactures goods for export."
      },
@@ -4753,6 +5148,7 @@
       "rank": 1494,
       "en": "concerning the people and businesses that make certain products",
       "vi": "thuộc công nghiệp",
+      "es": "industrial",
       "collocation": "industrial growth",
       "example": "Industrial growth has raised living standards."
      },
@@ -4764,6 +5160,7 @@
       "rank": 1543,
       "en": "a product sold to another country",
       "vi": "hàng xuất khẩu, sự xuất khẩu",
+      "es": "exportación",
       "collocation": "rice exports",
       "example": "Rice exports increased last year."
      },
@@ -4775,6 +5172,7 @@
       "rank": 1613,
       "en": "a product brought from another country",
       "vi": "hàng nhập khẩu",
+      "es": "importación",
       "collocation": "imports of oil",
       "example": "The country depends on imports of oil."
      },
@@ -4786,6 +5184,7 @@
       "rank": 1624,
       "en": "the sum of money owed to somebody that is not yet paid",
       "vi": "nợ",
+      "es": "deuda",
       "collocation": "pay off a debt",
       "example": "Many students leave university with a large debt."
      },
@@ -4797,6 +5196,7 @@
       "rank": 1314,
       "en": "payments to cover potential loss/damage/injury/death",
       "vi": "bảo hiểm",
+      "es": "seguro",
       "collocation": "health insurance",
       "example": "Health insurance covers most of the cost."
      },
@@ -4808,6 +5208,7 @@
       "rank": 1268,
       "en": "amount of money that is paid for something",
       "vi": "sự thanh toán",
+      "es": "pago",
       "collocation": "make a payment",
       "example": "You can make a payment online."
      },
@@ -4819,6 +5220,7 @@
       "rank": 1479,
       "en": "amount of money paid for a particular service",
       "vi": "phí",
+      "es": "tarifa, cuota",
       "collocation": "a membership fee",
       "example": "The membership fee is paid once a year."
      },
@@ -4830,6 +5232,7 @@
       "rank": 1501,
       "en": "a person or thing that has value or use to someone or to a company",
       "vi": "tài sản",
+      "es": "activo, ventaja",
       "collocation": "a valuable asset",
       "example": "Good communication is a valuable asset at work."
      },
@@ -4841,6 +5244,7 @@
       "rank": 1531,
       "en": "the amount of money that is needed to pay for something",
       "vi": "chi phí",
+      "es": "gasto",
       "collocation": "cut an expense",
       "example": "Housing is the biggest expense for most families."
      },
@@ -4852,6 +5256,7 @@
       "rank": 1576,
       "en": "something (usually money) that is given to someone for a period of time with a promise that it will be returned",
       "vi": "khoản vay",
+      "es": "préstamo",
       "collocation": "take out a loan",
       "example": "They took out a loan to buy a house."
      },
@@ -4863,6 +5268,7 @@
       "rank": 2002,
       "en": "to have a formal discussion to reach an agreement",
       "vi": "đàm phán",
+      "es": "negociar",
       "collocation": "negotiate a deal",
       "example": "The two firms negotiated a deal over three days."
      },
@@ -4874,6 +5280,7 @@
       "rank": 2004,
       "en": "organization that provides a product or service",
       "vi": "nhà cung cấp",
+      "es": "proveedor",
       "collocation": "a main supplier",
       "example": "The shop changed its main supplier last year."
      },
@@ -4885,6 +5292,7 @@
       "rank": 2017,
       "en": "time when someone has stopped working because of their age",
       "vi": "sự nghỉ hưu",
+      "es": "jubilación",
       "collocation": "retirement age",
       "example": "The retirement age will rise to sixty-seven."
      },
@@ -4896,6 +5304,7 @@
       "rank": 2275,
       "en": "being poor",
       "vi": "sự nghèo đói",
+      "es": "pobreza",
       "collocation": "reduce poverty",
       "example": "The program helped to reduce poverty in the region."
      },
@@ -4907,6 +5316,7 @@
       "rank": 2187,
       "en": "large amount of money and possessions",
       "vi": "sự giàu có",
+      "es": "riqueza",
       "collocation": "create wealth",
       "example": "New industries create wealth for the whole region."
      },
@@ -4918,6 +5328,7 @@
       "rank": 2494,
       "en": "continual rise in the prices of products",
       "vi": "lạm phát",
+      "es": "inflación",
       "collocation": "high inflation",
       "example": "High inflation makes everyday goods more expensive."
      },
@@ -4929,6 +5340,7 @@
       "rank": 2144,
       "en": "a money system that a country uses",
       "vi": "tiền tệ",
+      "es": "moneda",
       "collocation": "a foreign currency",
       "example": "Tourists can change money into the local currency."
      },
@@ -4940,6 +5352,7 @@
       "rank": 2180,
       "en": "new invention or idea that is created",
       "vi": "sự đổi mới",
+      "es": "innovación",
       "collocation": "technological innovation",
       "example": "Technological innovation drives economic growth."
      },
@@ -4951,6 +5364,7 @@
       "rank": 2254,
       "en": "working well; producing something without waste",
       "vi": "hiệu suất",
+      "es": "eficiencia",
       "collocation": "improve efficiency",
       "example": "New machines improved the efficiency of the factory."
      },
@@ -4962,6 +5376,7 @@
       "rank": 2037,
       "en": "the business of selling goods to the public",
       "vi": "ngành bán lẻ",
+      "es": "comercio minorista",
       "collocation": "the retail industry",
       "example": "The retail industry employs millions of people."
      },
@@ -4973,6 +5388,7 @@
       "rank": 2051,
       "en": "a business or organization",
       "vi": "doanh nghiệp",
+      "es": "empresa",
       "collocation": "a small enterprise",
       "example": "A small enterprise can grow quickly with good ideas."
      }
@@ -4983,7 +5399,8 @@
     "track": "ielts",
     "title": {
      "en": "Travel, tourism and transport",
-     "vi": "Du lịch và giao thông"
+     "vi": "Du lịch và giao thông",
+     "es": "Viajes, turismo y transporte"
     },
     "words": [
      {
@@ -4994,6 +5411,7 @@
       "rank": 1210,
       "en": "a way of moving people or goods from place to place",
       "vi": "giao thông, phương tiện đi lại",
+      "es": "transporte",
       "collocation": "public transport",
       "example": "Public transport reduces traffic in the city."
      },
@@ -5005,6 +5423,7 @@
       "rank": 1408,
       "en": "machine (such as a car) that is used to carry things",
       "vi": "phương tiện",
+      "es": "vehículo",
       "collocation": "an electric vehicle",
       "example": "An electric vehicle produces no smoke."
      },
@@ -5016,6 +5435,7 @@
       "rank": 1410,
       "en": "way to get from one place to another place",
       "vi": "tuyến đường",
+      "es": "ruta",
       "collocation": "a direct route",
       "example": "The direct route takes about two hours."
      },
@@ -5027,6 +5447,7 @@
       "rank": 1621,
       "en": "traveling from one place to another; trip",
       "vi": "hành trình",
+      "es": "viaje",
       "collocation": "a long journey",
       "example": "The journey from the coast takes three hours."
      },
@@ -5038,6 +5459,7 @@
       "rank": 1903,
       "en": "a place to stay, often a hotel",
       "vi": "chỗ ở",
+      "es": "alojamiento",
       "collocation": "find accommodation",
       "example": "Students often find accommodation near the campus."
      },
@@ -5049,6 +5471,7 @@
       "rank": 1883,
       "en": "in or to a foreign country",
       "vi": "ở nước ngoài",
+      "es": "en el extranjero",
       "collocation": "study abroad",
       "example": "Many young people want to study abroad."
      },
@@ -5060,6 +5483,7 @@
       "rank": 1895,
       "en": "not far away",
       "vi": "gần đó",
+      "es": "cercano",
       "collocation": "a nearby town",
       "example": "We stayed in a nearby town for the night."
      },
@@ -5071,6 +5495,7 @@
       "rank": 1918,
       "en": "concerning a city; located in a city",
       "vi": "thuộc đô thị",
+      "es": "urbano",
       "collocation": "urban areas",
       "example": "Urban areas are growing faster than the countryside."
      },
@@ -5082,6 +5507,7 @@
       "rank": 2628,
       "en": "traveling to new places (e.g., abroad, for vacations)",
       "vi": "du lịch",
+      "es": "turismo",
       "collocation": "rural tourism",
       "example": "Tourism is the main source of income for the island."
      },
@@ -5093,6 +5519,7 @@
       "rank": 2258,
       "en": "a place where people go on holiday",
       "vi": "khu nghỉ dưỡng",
+      "es": "complejo turístico",
       "collocation": "a beach resort",
       "example": "The beach resort is full in the summer."
      },
@@ -5104,6 +5531,7 @@
       "rank": 2667,
       "en": "an exciting and often dangerous experience",
       "vi": "cuộc phiêu lưu",
+      "es": "aventura",
       "collocation": "an adventure holiday",
       "example": "They went on an adventure holiday in the mountains."
      },
@@ -5115,6 +5543,7 @@
       "rank": 2703,
       "en": "act, system, or business of moving people or goods from one place to another",
       "vi": "giao thông vận tải",
+      "es": "transporte",
       "collocation": "public transportation",
       "example": "Public transportation is cheap and reliable here."
      },
@@ -5126,6 +5555,7 @@
       "rank": 2602,
       "en": "company that flies passengers in its planes",
       "vi": "hãng hàng không",
+      "es": "aerolínea",
       "collocation": "an airline ticket",
       "example": "The airline cancelled several flights because of the storm."
      },
@@ -5137,6 +5567,7 @@
       "rank": 2058,
       "en": "when someone or something gets to a place",
       "vi": "sự đến nơi",
+      "es": "llegada",
       "collocation": "the arrival time",
       "example": "The arrival time is ten past six."
      },
@@ -5148,6 +5579,7 @@
       "rank": 1473,
       "en": "line separating one country or state from another",
       "vi": "biên giới",
+      "es": "frontera",
       "collocation": "cross a border",
       "example": "They crossed the border early in the morning."
      },
@@ -5159,6 +5591,7 @@
       "rank": 1329,
       "en": "area of a country, city, or town",
       "vi": "quận",
+      "es": "distrito",
       "collocation": "a business district",
       "example": "The hotel is in the business district."
      },
@@ -5170,6 +5603,7 @@
       "rank": 1365,
       "en": "particular position or area",
       "vi": "vị trí",
+      "es": "ubicación",
       "collocation": "a central location",
       "example": "The school has a central location."
      },
@@ -5181,6 +5615,7 @@
       "rank": 1225,
       "en": "the cars, buses, etc. moving on the roads",
       "vi": "giao thông",
+      "es": "tráfico",
       "collocation": "heavy traffic",
       "example": "Heavy traffic made me late for work."
      },
@@ -5192,6 +5627,7 @@
       "rank": 1349,
       "en": "sudden unplanned event causing damage, injury, etc.",
       "vi": "tai nạn",
+      "es": "accidente",
       "collocation": "a road accident",
       "example": "A road accident blocked the highway."
      },
@@ -5203,6 +5639,7 @@
       "rank": 1605,
       "en": "material used to produce heat or power when burned",
       "vi": "nhiên liệu",
+      "es": "combustible",
       "collocation": "save fuel",
       "example": "Smaller cars use less fuel."
      },
@@ -5214,6 +5651,7 @@
       "rank": 1617,
       "en": "a machine that changes energy into motion",
       "vi": "động cơ",
+      "es": "motor",
       "collocation": "a car engine",
       "example": "The engine of the boat is very quiet."
      },
@@ -5225,6 +5663,7 @@
       "rank": 1546,
       "en": "structure built over river or road so people, vehicles, or animals can cross",
       "vi": "cây cầu",
+      "es": "puente",
       "collocation": "build a bridge",
       "example": "They plan to build a bridge across the river."
      },
@@ -5236,6 +5675,7 @@
       "rank": 2315,
       "en": "in or to a foreign country that is across a sea",
       "vi": "ở nước ngoài",
+      "es": "en el extranjero",
       "collocation": "travel overseas",
       "example": "She travels overseas twice a year for work."
      },
@@ -5247,6 +5687,7 @@
       "rank": 2497,
       "en": "far away",
       "vi": "xa xôi",
+      "es": "remoto",
       "collocation": "a remote village",
       "example": "The remote village has no road."
      },
@@ -5258,6 +5699,7 @@
       "rank": 2704,
       "en": "area of water protected by land and used by ships",
       "vi": "bến cảng",
+      "es": "puerto",
       "collocation": "a busy harbor",
       "example": "The harbor is busy with fishing boats at dawn."
      }
@@ -5268,7 +5710,8 @@
     "track": "ielts",
     "title": {
      "en": "Arts, media and culture",
-     "vi": "Nghệ thuật, truyền thông và văn hóa"
+     "vi": "Nghệ thuật, truyền thông và văn hóa",
+     "es": "Arte, medios y cultura"
     },
     "words": [
      {
@@ -5279,6 +5722,7 @@
       "rank": 1338,
       "en": "way of thinking, and behaving that was used for a long time",
       "vi": "truyền thống",
+      "es": "tradición",
       "collocation": "a local tradition",
       "example": "Eating together is a local tradition."
      },
@@ -5290,6 +5734,7 @@
       "rank": 1265,
       "en": "of a particular society's customs and beliefs",
       "vi": "thuộc văn hóa",
+      "es": "cultural",
       "collocation": "cultural events",
       "example": "The city holds cultural events all year."
      },
@@ -5301,6 +5746,7 @@
       "rank": 1519,
       "en": "writings that are valued as works of art, esp. fiction, drama and poetry",
       "vi": "văn học",
+      "es": "literatura",
       "collocation": "modern literature",
       "example": "She studies modern literature at university."
      },
@@ -5312,6 +5758,7 @@
       "rank": 1278,
       "en": "written fiction story",
       "vi": "tiểu thuyết",
+      "es": "novela",
       "collocation": "write a novel",
       "example": "He wrote his first novel at twenty-five."
      },
@@ -5323,6 +5770,7 @@
       "rank": 1803,
       "en": "an event at which an object or group of objects is shown to the public",
       "vi": "triển lãm",
+      "es": "exposición",
       "collocation": "an art exhibition",
       "example": "The art exhibition opens on Saturday."
      },
@@ -5334,6 +5782,7 @@
       "rank": 2215,
       "en": "cultural event with a program of events",
       "vi": "lễ hội",
+      "es": "festival",
       "collocation": "a music festival",
       "example": "The music festival attracts visitors from abroad."
      },
@@ -5345,6 +5794,7 @@
       "rank": 2260,
       "en": "a programme on radio or television",
       "vi": "chương trình phát sóng",
+      "es": "emisión",
       "collocation": "a live broadcast",
       "example": "The live broadcast was watched by millions."
      },
@@ -5356,6 +5806,7 @@
       "rank": 2041,
       "en": "process of producing a book or magazine",
       "vi": "ấn phẩm",
+      "es": "publicación",
       "collocation": "a recent publication",
       "example": "The study is a recent publication of the university."
      },
@@ -5367,6 +5818,7 @@
       "rank": 2034,
       "en": "activities that make people have a good time by singing, telling jokes, etc.",
       "vi": "giải trí",
+      "es": "entretenimiento",
       "collocation": "a form of entertainment",
       "example": "Films are a popular form of entertainment."
      },
@@ -5378,6 +5830,7 @@
       "rank": 2209,
       "en": "having the ability to make something new",
       "vi": "sáng tạo",
+      "es": "creativo",
       "collocation": "a creative idea",
       "example": "She had a creative idea for the poster."
      },
@@ -5389,6 +5842,7 @@
       "rank": 2480,
       "en": "concerning ideas considered to be traditional",
       "vi": "cổ điển",
+      "es": "clásico",
       "collocation": "classical music",
       "example": "He listens to classical music while he studies."
      },
@@ -5400,6 +5854,7 @@
       "rank": 2517,
       "en": "special social or religious event",
       "vi": "nghi lễ",
+      "es": "ceremonia",
       "collocation": "an opening ceremony",
       "example": "The opening ceremony began at eight in the evening."
      },
@@ -5411,6 +5866,7 @@
       "rank": 2533,
       "en": "poetic writing; imaginative verses",
       "vi": "thơ ca",
+      "es": "poesía",
       "collocation": "write poetry",
       "example": "She started to write poetry as a teenager."
      },
@@ -5422,6 +5878,7 @@
       "rank": 2624,
       "en": "the telling of a story",
       "vi": "lời kể",
+      "es": "narración",
       "collocation": "a short narrative",
       "example": "The film tells a simple narrative about a family."
      },
@@ -5433,6 +5890,7 @@
       "rank": 2679,
       "en": "book or story including ideas, people, and events that are not real",
       "vi": "tiểu thuyết hư cấu",
+      "es": "ficción",
       "collocation": "science fiction",
       "example": "I prefer science fiction to history books."
      },
@@ -5444,6 +5902,7 @@
       "rank": 1608,
       "en": "to observe an event or occasion (e.g., a birthday)",
       "vi": "ăn mừng",
+      "es": "celebrar",
       "collocation": "celebrate a holiday",
       "example": "Families celebrate the holiday with a big meal."
      },
@@ -5455,6 +5914,7 @@
       "rank": 1356,
       "en": "concerning religion or faith",
       "vi": "thuộc tôn giáo",
+      "es": "religioso",
       "collocation": "a religious festival",
       "example": "A religious festival is held in the town each spring."
      },
@@ -5466,6 +5926,7 @@
       "rank": 1727,
       "en": "very old; having lived a very long time ago",
       "vi": "cổ đại",
+      "es": "antiguo",
       "collocation": "ancient history",
       "example": "The museum has a large collection of ancient coins."
      },
@@ -5477,6 +5938,7 @@
       "rank": 1405,
       "en": "of or related to events or people in the past",
       "vi": "thuộc lịch sử",
+      "es": "histórico",
       "collocation": "a historical event",
       "example": "The film is based on a historical event."
      },
@@ -5488,6 +5950,7 @@
       "rank": 1415,
       "en": "style of dress or activity popular at some time",
       "vi": "thời trang",
+      "es": "moda",
       "collocation": "the fashion industry",
       "example": "The fashion industry employs many young designers."
      },
@@ -5499,6 +5962,7 @@
       "rank": 1382,
       "en": "musical entertainment given in public by one or more performers",
       "vi": "buổi hòa nhạc",
+      "es": "concierto",
       "collocation": "attend a concert",
       "example": "We attended a concert in the park."
      },
@@ -5510,6 +5974,7 @@
       "rank": 2429,
       "en": "a serious magazine about a particular subject",
       "vi": "tạp chí (chuyên ngành)",
+      "es": "revista científica, diario",
       "collocation": "a scientific journal",
       "example": "The results were published in a scientific journal."
      },
@@ -5521,6 +5986,7 @@
       "rank": 2470,
       "en": "concerned with written works",
       "vi": "thuộc văn học",
+      "es": "literario",
       "collocation": "a literary prize",
       "example": "The author won a famous literary prize."
      },
@@ -5532,6 +5998,7 @@
       "rank": 1572,
       "en": "main subject to discuss or describe",
       "vi": "chủ đề",
+      "es": "tema",
       "collocation": "the main theme",
       "example": "The main theme of the book is friendship."
      },
@@ -5543,6 +6010,7 @@
       "rank": 1991,
       "en": "a piece of writing that tells a story about a serious subject or an exciting event",
       "vi": "kịch",
+      "es": "drama",
       "collocation": "a television drama",
       "example": "The television drama about a doctor was very popular."
      }
@@ -5553,7 +6021,8 @@
     "track": "ielts",
     "title": {
      "en": "Feelings and personal qualities",
-     "vi": "Cảm xúc và phẩm chất"
+     "vi": "Cảm xúc và phẩm chất",
+     "es": "Sentimientos y cualidades"
     },
     "words": [
      {
@@ -5564,6 +6033,7 @@
       "rank": 2218,
       "en": "feeling that you can do well at something",
       "vi": "tự tin",
+      "es": "seguro de sí mismo",
       "collocation": "feel confident",
       "example": "After the practice, she felt confident about the interview."
      },
@@ -5575,6 +6045,7 @@
       "rank": 2666,
       "en": "afraid of what may happen; worried and nervous",
       "vi": "lo lắng",
+      "es": "ansioso",
       "collocation": "feel anxious",
       "example": "Many students feel anxious before an exam."
      },
@@ -5586,6 +6057,7 @@
       "rank": 2078,
       "en": "worried and a little afraid about something that will happen",
       "vi": "lo lắng, hồi hộp",
+      "es": "nervioso",
       "collocation": "a nervous smile",
       "example": "He gave a nervous smile before his speech."
      },
@@ -5597,6 +6069,7 @@
       "rank": 2543,
       "en": "wanting to know more about something",
       "vi": "tò mò",
+      "es": "curioso",
       "collocation": "be curious about",
       "example": "Children are curious about everything around them."
      },
@@ -5608,6 +6081,7 @@
       "rank": 1890,
       "en": "pleased because of something you have done",
       "vi": "tự hào",
+      "es": "orgulloso",
       "collocation": "be proud of",
       "example": "Parents are proud of their children's success."
      },
@@ -5619,6 +6093,7 @@
       "rank": 1977,
       "en": "feeling or showing thanks; thankful",
       "vi": "biết ơn",
+      "es": "agradecido",
       "collocation": "be grateful for",
       "example": "I am grateful for your help with the project."
      },
@@ -5630,6 +6105,7 @@
       "rank": 2035,
       "en": "good; always telling the truth and not stealing",
       "vi": "trung thực",
+      "es": "honesto",
       "collocation": "an honest answer",
       "example": "Please give an honest answer to the question."
      },
@@ -5641,6 +6117,7 @@
       "rank": 2464,
       "en": "to cause someone to feel uncomfortable about something",
       "vi": "làm xấu hổ",
+      "es": "avergonzar",
       "collocation": "embarrass someone",
       "example": "His mistake embarrassed him in front of the class."
      },
@@ -5652,6 +6129,7 @@
       "rank": 2347,
       "en": "to feel respect or wonder toward someone",
       "vi": "ngưỡng mộ",
+      "es": "admirar",
       "collocation": "admire a person",
       "example": "Many young people admire famous scientists."
      },
@@ -5663,6 +6141,7 @@
       "rank": 2391,
       "en": "a sad feeling about something you did or did not do",
       "vi": "sự hối tiếc",
+      "es": "arrepentimiento",
       "collocation": "a deep regret",
       "example": "He felt a deep regret about leaving school early."
      },
@@ -5674,6 +6153,7 @@
       "rank": 2445,
       "en": "powerful, positive feeling about something",
       "vi": "niềm đam mê",
+      "es": "pasión",
       "collocation": "a passion for",
       "example": "She has a passion for teaching languages."
      },
@@ -5685,6 +6165,7 @@
       "rank": 2563,
       "en": "a feeling of being pleased about something good you or people close to you have done",
       "vi": "niềm tự hào",
+      "es": "orgullo",
       "collocation": "take pride in",
       "example": "They take pride in their work."
      },
@@ -5696,6 +6177,7 @@
       "rank": 2510,
       "en": "feeling of great happiness and pleasure",
       "vi": "niềm vui",
+      "es": "alegría",
       "collocation": "jump for joy",
       "example": "The children jumped for joy when they heard the news."
      },
@@ -5707,6 +6189,7 @@
       "rank": 2140,
       "en": "a strong feeling of being upset and annoyed",
       "vi": "sự tức giận",
+      "es": "enfado",
       "collocation": "express anger",
       "example": "She tried not to express her anger at the meeting."
      },
@@ -5718,6 +6201,7 @@
       "rank": 2129,
       "en": "having done something bad or illegal",
       "vi": "có tội, tội lỗi",
+      "es": "culpable",
       "collocation": "feel guilty",
       "example": "I feel guilty about forgetting her birthday."
      },
@@ -5729,6 +6213,7 @@
       "rank": 2133,
       "en": "happy feeling because of something that you did",
       "vi": "sự hài lòng",
+      "es": "satisfacción",
       "collocation": "job satisfaction",
       "example": "Job satisfaction is higher in small teams."
      },
@@ -5740,6 +6225,7 @@
       "rank": 2741,
       "en": "when people feel very happy and enthusiastic",
       "vi": "sự hào hứng",
+      "es": "emoción",
       "collocation": "great excitement",
       "example": "The news was received with great excitement."
      },
@@ -5751,6 +6237,7 @@
       "rank": 2693,
       "en": "overwhelming feeling of fear and anxiety",
       "vi": "hoảng loạn",
+      "es": "pánico",
       "collocation": "in a panic",
       "example": "The crowd ran out of the hall in a panic."
      },
@@ -5762,6 +6249,7 @@
       "rank": 2750,
       "en": "kind and quiet in nature; not harsh or violent",
       "vi": "nhẹ nhàng",
+      "es": "amable, suave",
       "collocation": "a gentle voice",
       "example": "The nurse spoke in a gentle voice."
      },
@@ -5773,6 +6261,7 @@
       "rank": 2802,
       "en": "not liking to work or make an effort",
       "vi": "lười biếng",
+      "es": "perezoso",
       "collocation": "feel lazy",
       "example": "On Sundays I often feel lazy and stay in bed."
      },
@@ -5784,6 +6273,7 @@
       "rank": 2577,
       "en": "knowledgeable about life; having good judgment",
       "vi": "khôn ngoan",
+      "es": "sabio",
       "collocation": "a wise decision",
       "example": "Saving money was a wise decision."
      },
@@ -5795,6 +6285,7 @@
       "rank": 2702,
       "en": "lacking seriousness or foolish",
       "vi": "ngớ ngẩn",
+      "es": "tonto",
       "collocation": "a silly mistake",
       "example": "I made a silly mistake in the first question."
      },
@@ -5806,6 +6297,7 @@
       "rank": 2709,
       "en": "very unpleasant",
       "vi": "kinh khủng",
+      "es": "horrible",
       "collocation": "a horrible noise",
       "example": "A horrible noise woke us at midnight."
      },
@@ -5817,6 +6309,7 @@
       "rank": 2800,
       "en": "having good luck",
       "vi": "may mắn",
+      "es": "afortunado",
       "collocation": "be fortunate to",
       "example": "We were fortunate to find a seat on the train."
      },
@@ -5828,6 +6321,7 @@
       "rank": 2631,
       "en": "to stop before doing something because you are unsure what to do",
       "vi": "do dự",
+      "es": "dudar",
       "collocation": "hesitate to ask",
       "example": "Please do not hesitate to ask for help."
      }
@@ -5838,7 +6332,8 @@
     "track": "ielts",
     "title": {
      "en": "Academic verbs for arguments",
-     "vi": "Động từ học thuật để lập luận"
+     "vi": "Động từ học thuật để lập luận",
+     "es": "Verbos académicos para argumentar"
     },
     "words": [
      {
@@ -5849,6 +6344,7 @@
       "rank": 1238,
       "en": "give something of value to or help someone or something",
       "vi": "đóng góp",
+      "es": "contribuir",
       "collocation": "contribute to",
       "example": "Exercise contributes to better sleep."
      },
@@ -5860,6 +6356,7 @@
       "rank": 1243,
       "en": "to start to use a new method or idea",
       "vi": "áp dụng",
+      "es": "adoptar",
       "collocation": "adopt a policy",
       "example": "The city adopted a new policy on waste."
      },
@@ -5871,6 +6368,7 @@
       "rank": 1244,
       "en": "to mix several things together to form one thing",
       "vi": "kết hợp",
+      "es": "combinar",
       "collocation": "combine two methods",
       "example": "The study combined two methods of teaching."
      },
@@ -5882,6 +6380,7 @@
       "rank": 1292,
       "en": "to help something to sell or become popular or successful",
       "vi": "quảng bá, thúc đẩy",
+      "es": "promover",
       "collocation": "promote health",
       "example": "Schools should promote healthy eating."
      },
@@ -5893,6 +6392,7 @@
       "rank": 1321,
       "en": "to become bigger or larger in size and amount",
       "vi": "mở rộng",
+      "es": "ampliar",
       "collocation": "expand a business",
       "example": "The firm plans to expand its business abroad."
      },
@@ -5904,6 +6404,7 @@
       "rank": 1352,
       "en": "to make it possible to do something",
       "vi": "cho phép",
+      "es": "permitir",
       "collocation": "enable people to",
       "example": "New technology enables people to work from home."
      },
@@ -5915,6 +6416,7 @@
       "rank": 1355,
       "en": "to stop or finish; to come to the end of something",
       "vi": "kết luận",
+      "es": "concluir",
       "collocation": "conclude that",
       "example": "The researchers concluded that the method works."
      },
@@ -5926,6 +6428,7 @@
       "rank": 1358,
       "en": "to persuade someone, or make them feel sure",
       "vi": "thuyết phục",
+      "es": "convencer",
       "collocation": "convince someone",
       "example": "The data convinced many people to change their habits."
      },
@@ -5937,6 +6440,7 @@
       "rank": 1359,
       "en": "to be changeable, both up and down",
       "vi": "thay đổi",
+      "es": "variar",
       "collocation": "vary from",
       "example": "Prices vary from one region to another."
      },
@@ -5948,6 +6452,7 @@
       "rank": 1747,
       "en": "to accept that something is true",
       "vi": "thừa nhận",
+      "es": "reconocer",
       "collocation": "acknowledge a problem",
       "example": "The government acknowledged the problem last year."
      },
@@ -5959,6 +6464,7 @@
       "rank": 1818,
       "en": "to suggest something, without saying it directly",
       "vi": "ngụ ý",
+      "es": "implicar",
       "collocation": "imply that",
       "example": "The figures imply that sales will rise."
      },
@@ -5970,6 +6476,7 @@
       "rank": 1893,
       "en": "to notice the difference between two or more things or people",
       "vi": "phân biệt",
+      "es": "distinguir",
       "collocation": "distinguish between",
       "example": "It is important to distinguish between fact and opinion."
      },
@@ -5981,6 +6488,7 @@
       "rank": 1840,
       "en": "to stress the items that are important",
       "vi": "nhấn mạnh",
+      "es": "enfatizar",
       "collocation": "emphasize the importance",
       "example": "The speaker emphasized the importance of sleep."
      },
@@ -5992,6 +6500,7 @@
       "rank": 1817,
       "en": "to explain with examples, to make it easier to understand",
       "vi": "minh họa",
+      "es": "ilustrar",
       "collocation": "illustrate a point",
       "example": "The chart illustrates the changes over ten years."
      },
@@ -6003,6 +6512,7 @@
       "rank": 2296,
       "en": "to say that someone or something is bad",
       "vi": "chỉ trích",
+      "es": "criticar",
       "collocation": "criticize a policy",
       "example": "Experts criticized the policy for being too slow."
      },
@@ -6014,6 +6524,7 @@
       "rank": 2277,
       "en": "to mention the work of others in your writing",
       "vi": "trích dẫn",
+      "es": "citar",
       "collocation": "cite a source",
       "example": "Always cite a source when you use someone's idea."
      },
@@ -6025,6 +6536,7 @@
       "rank": 2326,
       "en": "to state, name, or mention exactly and clearly",
       "vi": "chỉ rõ",
+      "es": "especificar",
       "collocation": "specify a date",
       "example": "Please specify a date for the meeting."
      },
@@ -6036,6 +6548,7 @@
       "rank": 2335,
       "en": "to expect or look ahead to something positively",
       "vi": "dự đoán",
+      "es": "anticipar",
       "collocation": "anticipate a problem",
       "example": "We anticipate a rise in prices next year."
      },
@@ -6047,6 +6560,7 @@
       "rank": 2372,
       "en": "to change something to fit or suit a new purpose",
       "vi": "thích nghi",
+      "es": "adaptarse",
       "collocation": "adapt to change",
       "example": "Workers must adapt to change quickly."
      },
@@ -6058,6 +6572,7 @@
       "rank": 1889,
       "en": "to make something better; to improve",
       "vi": "nâng cao",
+      "es": "mejorar",
       "collocation": "enhance quality",
       "example": "New equipment will enhance the quality of the product."
      },
@@ -6069,6 +6584,7 @@
       "rank": 1912,
       "en": "to have or experience something, often unpleasant or difficult",
       "vi": "gặp phải",
+      "es": "encontrar, toparse con",
       "collocation": "encounter difficulties",
       "example": "Many learners encounter difficulties with spelling."
      },
@@ -6080,6 +6596,7 @@
       "rank": 1955,
       "en": "to combine together; make into one thing",
       "vi": "tích hợp",
+      "es": "integrar",
       "collocation": "integrate into society",
       "example": "New arrivals need help to integrate into society."
      },
@@ -6091,6 +6608,7 @@
       "rank": 1982,
       "en": "to develop or get something from something else",
       "vi": "bắt nguồn",
+      "es": "derivar",
       "collocation": "derive from",
       "example": "The word derives from an old Latin term."
      },
@@ -6102,6 +6620,7 @@
       "rank": 2122,
       "en": "to give reasons why you did something or why it is right",
       "vi": "biện minh",
+      "es": "justificar",
       "collocation": "justify a decision",
       "example": "The manager had to justify the decision to the board."
      },
@@ -6113,6 +6632,7 @@
       "rank": 2273,
       "en": "to maintain, lengthen or continue to do something",
       "vi": "duy trì",
+      "es": "sostener",
       "collocation": "sustain growth",
       "example": "A strong economy can sustain growth for many years."
      }

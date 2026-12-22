@@ -1,6 +1,6 @@
 # Session handoff
 
-- 2026-12-22, VOCAB-020 (IELTS track 39 sets / 975 words, Spanish dropped from word sets, 125 AI-written topic words) and VOCAB-021 (IELTS word set beside the general set in path units 29-67) implemented, uncommitted, both blocked on V2 user review. Open: look at the IELTS path in a browser (two vocabulary lessons per unit), review the AI IPA/definitions in `source/ielts-topic.tsv`, ask for a checkpoint commit on a wip branch. Keep IPA-003 files out of any commit.
+- 2026-12-22, VOCAB-020 (IELTS track 39 sets / 975 words, 125 AI-written topic words; Spanish restored for units 1-38, none yet for IELTS 39-67) VOCAB-021 (IELTS word set beside the general set in path units 29-67) and VOCAB-022 (IELTS words menu entry) implemented, committed on wip/vocab-020, all blocked on V2 user review. Open: Spanish for the 600+ new IELTS words (optional), look at the IELTS path in a browser (two vocabulary lessons per unit), review the AI IPA/definitions in `source/ielts-topic.tsv`, ask for a checkpoint commit on a wip branch. Keep IPA-003 files out of any commit.
 
 - 2026-12-19, tooling only: optional graphify code graph (AGENTS.md "Code graph") and the research-before-building rule. On a new machine install uv (Windows winget, macOS brew), then `uv tool install --python 3.12 graphifyy==0.9.131`, then `graphify update .`; re-audit before raising the pin. No graphify hooks, skills or MCP config are installed by design.
 

@@ -24,6 +24,7 @@ export default async function GuestSection({ params }: { params: Promise<{ secti
     case "listening": return <ListeningPractice />;
     case "grammar": return <GrammarPractice />;
     case "unit-words": return <UnitWords />;
+    case "ielts-words": return <UnitWords initialPath="ielts" />;
     case "tests": return <TestsPractice />;
     case "writing": return <WritingPractice />;
     case "speaking": return <SpeakingLab />;
