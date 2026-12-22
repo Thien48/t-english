@@ -4,6 +4,16 @@ Kế hoạch 15 ngày, bám lịch chương trình L2c → L3a (thứ Hai 4/1 �
 
 Kiến thức nền: [l2c-l3a-ai-roadmap.md](l2c-l3a-ai-roadmap.md).
 
+## 0. Chế độ chạy: chỉ local, dùng `claude -p`
+
+Đã chốt: dự án này **chỉ để luyện tập trên máy bạn**, không phục vụ nhiều người dùng. Provider thật là Claude Code ở chế độ không tương tác (`claude -p`), dùng đăng nhập gói Claude sẵn có của bạn. Hệ quả:
+
+- **Không cần API key, SDK hay Anthropic Console.** Ngân sách 200.000 VND không còn là ràng buộc; thay bằng giới hạn sử dụng của gói thuê bao (chia chung với việc bạn dùng Claude Code).
+- **Không bật được ở production.** Cấu hình AI từ chối chạy khi `NODE_ENV=production` hoặc khi provider là CLI mà môi trường không phải máy dev. Đây là ranh giới điều khoản: đăng nhập gói thuê bao chỉ dùng cho việc cá nhân.
+- **Ledger chỉ là ước lượng.** `claude -p` không cho đặt `max_tokens` từng lần gọi. Chi phí lấy từ `total_cost_usd` trong kết quả JSON (với gói thuê bao là số danh nghĩa), cộng `--max-budget-usd` mỗi lần gọi và timeout/kill process để chặn chạy quá.
+- **Nội dung học viên đi vào một agent có công cụ**, nên adapter phải khoá chặt: `--tools ""`, `--no-session-persistence`, `--disable-slash-commands`, `--strict-mcp-config` (không cấp MCP), `--setting-sources` rỗng để không nạp hooks/CLAUDE.md của repo, chạy ở thư mục tạm, truyền prompt qua stdin, không qua shell, và lọc biến môi trường. Không dùng `--bare` vì nó chỉ nhận API key.
+- **Vẫn giữ nguyên interface `AiProvider`** của AI-001; adapter API (SDK) để lại làm sau, chỉ khi có nhu cầu thật.
+
 ## 1. Hướng đã chốt
 
 **Hướng C:** tính năng cho học viên là trọng tâm; công cụ nội dung phía dev dùng lại cùng hạ tầng và chỉ làm nếu còn thời gian.
@@ -26,14 +36,14 @@ Ba trọng tâm học tập: **harness** (hạn mức, ngân sách, retry, trace
 - **Speaking dùng Azure để chấm, Claude để diễn giải.** Claude API nhận text, ảnh và tài liệu, không nhận âm thanh, nên không chấm phát âm trực tiếp từ bản ghi được. Giữ Azure Pronunciation Assessment (đã chốt trong [ADR 0003](decisions/0003-ipa-003-pronunciation-feedback.md), mở lại ngày 13/12, dùng tầng miễn phí F0) để đo âm thanh; Claude chỉ nhận điểm theo từ và theo âm vị (dạng text) rồi viết nhận xét và bài luyện. Âm thanh không đi tới Claude.
 - **Trạng thái IPA-003 chưa khớp.** ADR ghi đã mở lại, nhưng `feature_list.json` vẫn để `blocked` với lý do cũ *"not needed currently"*, và code Azure chưa commit. SPEAKING-002 phụ thuộc IPA-003 nên cần làm rõ trước (mục 8).
 - **Chế độ `/guest` không có danh tính**, nên AI phải tắt hoàn toàn ở đó để không bị lạm dụng chi phí.
-- **Thêm dependency** (`@anthropic-ai/sdk`) cần bạn duyệt trước.
+- **Dependency:** hướng `claude -p` không cần SDK. Commit `@anthropic-ai/sdk` đã có trên nhánh `wip/ai-001` hiện chưa được code nào dùng; giữ hoặc bỏ do bạn quyết (mục 8).
 - **Working tree đang bẩn** và nhiều feature chờ review. Theo AGENTS.md, không bắt đầu feature mới chồng lên thay đổi chưa commit nếu bạn chưa chọn rõ (mục 8).
 
 ## 3. Kiến trúc
 
 ```
 FE/src/server/ai/
-  providers/   adapter Anthropic + fake provider (ghi/phát lại response cho test)
+  providers/   adapter `claude -p` (spawn process) + fake provider (ghi/phát lại response cho test)
   harness/     loop controller, budget ledger, retry table, kill switch, trace
   agents/      corrector, verifier, coach (và reviewer của Studio)
   rag/         chỉ mục BM25 trong bộ nhớ, dựng từ JSON tĩnh của app
@@ -57,7 +67,9 @@ Request (đã đăng nhập, không phải guest)
 
 **Quy tắc nội dung.** Giải thích theo `option-feedback` (nói vì sao sai, vì sao đúng), `phonetics-ipa` và `ai-tutor-design`. Phản hồi phải có đủ EN/VI/ES và đi qua UI rules của repo.
 
-## 4. Ngân sách: 200.000 VND (khoảng 7,6 USD)
+## 4. Chi phí (cập nhật theo mục 0)
+
+**Chạy bằng `claude -p` trên gói thuê bao: không có hóa đơn API, ngân sách 200.000 VND không dùng tới.** Bảng dưới là ước tính cũ nếu sau này chuyển sang API; giữ lại để so sánh. Ràng buộc thật khi chạy local là giới hạn sử dụng của gói và độ trễ (mỗi lệnh `claude -p` mang theo system prompt của Claude Code, chậm hơn gọi API trực tiếp), nên eval và so sánh multi-agent cần đo số lần gọi và thời gian thay vì chỉ đo token.
 
 | Hạng mục | Cách làm | Ước tính |
 |---|---|---|
@@ -70,7 +82,7 @@ Request (đã đăng nhập, không phải guest)
 
 Giá tham chiếu (USD/1 triệu token): Haiku 5.5 là 0,10 input / 0,50 output; Sonnet 5.5 là 2 / 10. Một lượt góp ý Writing khoảng 1.000 token, chi phí cỡ 0,0003 USD với Haiku. **Mọi con số là ước tính; đo token thật ở tuần 1 rồi tính lại.**
 
-**Chốt chặn:** sổ chi tiêu trong harness (giới hạn mỗi run và tổng) và spend limit khoảng 8 USD đặt trên Anthropic Console.
+**Chốt chặn (local):** sổ chi tiêu trong harness (giới hạn mỗi run và tổng, tính trên `total_cost_usd` danh nghĩa), `--max-budget-usd` mỗi lần gọi, timeout kill process, giới hạn số lần gọi mỗi run, và kill switch. Nếu chuyển sang API: thêm spend limit khoảng 8 USD trên Anthropic Console.
 
 ## 5. Lịch 15 ngày
 
@@ -110,15 +122,15 @@ Giá tham chiếu (USD/1 triệu token): Haiku 5.5 là 0,10 input / 0,50 output;
 |---|---|---|
 | AI-001 | Nền tảng AI: hợp đồng provider, sổ chi tiêu có đặt chỗ, kill switch, retry, trace, ADR (đã code, đã qua review nội bộ, chưa commit) | STRICT |
 | AI-002 | RAG BM25 trên corpus của app và bộ eval | STANDARD |
-| AI-003 | Adapter Anthropic thật (thêm `@anthropic-ai/sdk`, cần bạn duyệt và API key) | STRICT |
+| AI-003 | Adapter `claude -p` (local-only): spawn an toàn, parse JSON, chặn production, test bằng process giả | STRICT |
 | WRITING-002 | Mở lại, dùng AI-001 và AI-002; thêm dependency vào `dependencies` | STRICT |
 | SPEAKING-002 | Chỉ sau khi IPA-003 được lên lịch lại | STRICT |
 | AI-004 | Content Studio mini (offline, phía dev) | STANDARD |
 
 ## 8. Những điều cần bạn quyết định
 
-1. **Duyệt thêm `@anthropic-ai/sdk`** (theo quy tắc "dependency mới cần người dùng duyệt").
-2. **Mở lại WRITING-002**: xác nhận provider Anthropic và ngân sách khoảng 7,6 USD.
+1. **Commit `@anthropic-ai/sdk`:** giữ (dành cho adapter API về sau) hay bỏ khỏi nhánh vì hướng local không dùng.
+2. **Mở lại WRITING-002**: xác nhận provider là `claude -p` chạy local, không có chi phí API.
 3. **Speaking:** xác nhận IPA-003 đã mở lại (cập nhật trạng thái trong backlog và commit phần Azure đang dở), hay để Speaking sang giai đoạn sau và chỉ làm Writing trước.
 4. **Working tree:** chọn cách bắt đầu, ví dụ tạo nhánh `wip/ai-001` từ trạng thái hiện tại, hoặc checkpoint các feature đang chờ review trước.
-5. **Tự làm phía bạn:** tạo tài khoản Anthropic Console, nạp tiền, đặt spend limit; đăng nhập bằng `ant auth login` hoặc đặt `ANTHROPIC_API_KEY` trong `.env`, không dán key vào chat.
+5. **Tự làm phía bạn:** chỉ cần `claude` đã đăng nhập trên máy (kiểm tra bằng `claude -p "ping"`). Không cần API key.
