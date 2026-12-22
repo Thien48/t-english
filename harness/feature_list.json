@@ -16740,6 +16740,67 @@
           "observation": "Vocabulary group listed unit-words, word-sets, irregular-verbs and vocabulary; the IELTS track was only a radio on the unit-words page."
         }
       ]
+    },
+    {
+      "id": "AI-001",
+      "name": "AI foundation: provider contract, budget ledger, kill switch",
+      "description": "Mode: STRICT. First slice of docs/AI-Feedback-Coach-15-Day-Plan.md. Server-only building blocks for later AI features (WRITING-002, SPEAKING-002): a provider contract with a deterministic fake provider, a spend ledger with per-run and total caps, a kill switch and server-only configuration, a bounded retry policy and privacy-safe tracing. No live provider, no SDK dependency, no route and no UI in this feature.",
+      "priority": "P1",
+      "status": "in_progress",
+      "dependencies": [
+        "ARCH-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AI-001-AC1",
+          "description": "A typed provider contract (request, response with token usage and stop reason, typed errors) is implemented by a deterministic fake provider; ordinary tests use no network and no live provider."
+        },
+        {
+          "id": "AI-001-AC2",
+          "description": "A spend ledger prices usage in integer micro-USD from an explicit price table and enforces per-run and total caps; reaching a cap returns an explicit budget_exhausted status instead of continuing, and invalid or negative usage is rejected."
+        },
+        {
+          "id": "AI-001-AC3",
+          "description": "AI features are disabled unless server-only configuration enables them; a missing or invalid value disables the feature without crashing the server, a kill switch stops new calls, and no AI setting can use a NEXT_PUBLIC_ name."
+        },
+        {
+          "id": "AI-001-AC4",
+          "description": "A retry policy retries only transient errors (rate limit, overload, 5xx, timeout) a bounded number of times with backoff and jitter and honours retry-after; validation, authentication, permission and refusal errors are never retried; time and randomness are injected so tests are deterministic."
+        },
+        {
+          "id": "AI-001-AC5",
+          "description": "Trace events record only a correlation id, model, token counts, cost, status and duration; prompt text, completion text, credentials and personal data never appear in logs."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AI-001-V1",
+          "description": "Focused unit tests for the provider contract, ledger, configuration and kill switch, retry policy and trace redaction, plus scoped lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AI-001-AC1",
+            "AI-001-AC2",
+            "AI-001-AC3",
+            "AI-001-AC4",
+            "AI-001-AC5"
+          ]
+        },
+        {
+          "id": "AI-001-V2",
+          "description": "Security, privacy and cost review of the foundation (server-only configuration, redaction, budget caps, kill switch).",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "AI-001-AC2",
+            "AI-001-AC3",
+            "AI-001-AC5"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
     }
   ]
 }
