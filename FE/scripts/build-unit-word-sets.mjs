@@ -37,29 +37,29 @@ for (const file of files) {
     const where = `${file}:${index + 1}`;
     if (!line || line.startsWith('# ')) return;
     if (line.startsWith('## ')) {
-      const [number, cefr, en, vi, es] = line.slice(3).split('|').map(cell => cell.trim());
-      unit = { unit: Number(number), cefr, title: { en, vi, es }, words: [] };
-      if (!Number.isInteger(unit.unit) || !['A1', 'A2'].includes(cefr) || !en || !vi || !es) fail(`${where}: bad unit header`);
+      const [number, cefr, en, vi] = line.slice(3).split('|').map(cell => cell.trim());
+      unit = { unit: Number(number), cefr, title: { en, vi }, words: [] };
+      if (!Number.isInteger(unit.unit) || !['A1', 'A2'].includes(cefr) || !en || !vi) fail(`${where}: bad unit header`);
       units.push(unit);
       return;
     }
     const cells = line.split('|').map(cell => cell.trim());
-    if (!unit || (cells.length !== 4 && cells.length !== 5)) return fail(`${where}: expected "word | part of speech | Spanish | example [| sense]"`);
-    const [word, pos, es, example, senseCell] = cells;
+    if (!unit || (cells.length !== 3 && cells.length !== 4)) return fail(`${where}: expected "word | part of speech | example [| sense]"`);
+    const [word, pos, example, senseCell] = cells;
     const source = levels[word];
     if (!source) return fail(`${where}: "${word}" is not in the general word sets`);
     if (!UNIT_LEVELS.includes(source.level)) return fail(`${where}: "${word}" is ${source.level}; units take A1–A2 words (B1 as stretch)`);
     if (seen.has(word)) return fail(`${where}: "${word}" is already in unit ${seen.get(word)}`);
     seen.set(word, unit.unit);
     if (!parts.has(pos)) fail(`${where}: unknown part of speech "${pos}"`);
-    if (!es || es === '—' || !example || example === '—') fail(`${where}: "${word}" needs a Spanish meaning and an example`);
+    if (!example || example === '—') fail(`${where}: "${word}" needs an example`);
     const tokens = example.toLowerCase().match(/[a-z']+/g) ?? [];
     const stem = word.slice(0, Math.max(3, word.length - 2));
     const forms = irregular[word] ?? [];
     if (!tokens.some(token => token.startsWith(stem) || forms.includes(token))) fail(`${where}: the example does not use "${word}"`);
     if (!/^[A-Z].*[.?!]$/.test(example)) fail(`${where}: the example must be a full sentence`);
     const sense = senseOf(entries, fail, word, source, pos, senseCell ? Number(senseCell) : 1, where);
-    unit.words.push({ word, pos, ipa: source.ipa, ...(source.ipaAi ? { ipaAi: true } : {}), level: source.level, rank: source.rank, en: sense.en, vi: sense.vi, es, example });
+    unit.words.push({ word, pos, ipa: source.ipa, ...(source.ipaAi ? { ipaAi: true } : {}), level: source.level, rank: source.rank, en: sense.en, vi: sense.vi, example });
   });
 }
 

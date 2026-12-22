@@ -16,7 +16,7 @@ export type ProgressSources = { finished: Record<string, true>; recorded: Readon
 export function isLessonDone(unit: CourseUnit, lesson: UnitLesson, sources: ProgressSources) {
   const key = activityKey(lesson);
   if (key) return Boolean(sources.finished[key]) || sources.recorded.has(key);
-  if (lesson.slot === "vocabulary") return isSetPassed(sources.wordProgress[lesson.id]);
+  if (lesson.slot === "vocabulary" && lesson.section === "word-sets") return isSetPassed(sources.wordProgress[lesson.id]);
   return Boolean(sources.marks[lessonMark(unit, lesson)]);
 }
 export const unitDone = (unit: CourseUnit, sources: ProgressSources) => unit.lessons.filter(lesson => isLessonDone(unit, lesson, sources)).length;

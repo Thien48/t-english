@@ -56,6 +56,8 @@ export const ieltsStages = [
   { id: "2I-c" as const, units: [65, 72] as const, cefr: "B2", title: { en: "Timed practice tests", vi: "Luyện đề có bấm giờ", es: "Exámenes cronometrados" } },
 ];
 export const IELTS_LAST_UNIT = 72;
+/** The last unit that has an IELTS track word set (data/tracks.json, VOCAB-020). */
+export const IELTS_LAST_WORD_UNIT = 67;
 const minutes = { listening: 40, reading: 45, speaking: 30, writing: 45, grammar: 45, words: 20, selfReview: 20, practice: 90 };
 
 /** B1 and B2 word sets the first 28 weeks did not use: B1 over units 29–48, B2 over 49–64; none in the test stage. */
@@ -82,6 +84,8 @@ export function ieltsTrackUnits(variant: IeltsVariant, seenBefore: ReadonlySet<s
     const stage = number <= 48 ? "2I-a" : number <= 64 ? "2I-b" : "2I-c";
     const lessons: UnitLesson[] = [];
     for (const id of wordSetsFor(number)) lessons.push({ slot: "vocabulary", section: "word-sets", id, minutes: minutes.words, review: false });
+    // VOCAB-021: the IELTS track set of the same number (units 29-67) sits beside the general set.
+    if (number <= IELTS_LAST_WORD_UNIT) lessons.push({ slot: "vocabulary", section: "unit-words", id: `ielts-${number}`, minutes: minutes.words, review: false });
     let grammar: string | undefined;
     if (stage === "2I-c") {
       lessons.push({ slot: "review", section: "tests", id: "practice-ielts", minutes: minutes.practice, review: false });

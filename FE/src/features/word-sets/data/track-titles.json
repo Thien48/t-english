@@ -1,0 +1,202 @@
+{
+ "toeic": {
+  "29": {
+   "en": "Office and documents",
+   "vi": "Văn phòng và giấy tờ"
+  },
+  "30": {
+   "en": "Jobs and roles",
+   "vi": "Nghề nghiệp và vai trò"
+  },
+  "31": {
+   "en": "Hiring and human resources",
+   "vi": "Tuyển dụng và nhân sự"
+  },
+  "32": {
+   "en": "Business and finance",
+   "vi": "Kinh doanh và tài chính"
+  },
+  "33": {
+   "en": "Company and management",
+   "vi": "Công ty và quản lý"
+  },
+  "34": {
+   "en": "Travel and transport",
+   "vi": "Du lịch và đi lại"
+  },
+  "35": {
+   "en": "Shopping and customer service",
+   "vi": "Mua sắm và dịch vụ khách hàng"
+  },
+  "36": {
+   "en": "Dining and events",
+   "vi": "Ăn uống và sự kiện"
+  },
+  "37": {
+   "en": "Communication and media",
+   "vi": "Giao tiếp và truyền thông"
+  },
+  "38": {
+   "en": "Facilities, health and leisure",
+   "vi": "Cơ sở vật chất, sức khỏe và giải trí"
+  }
+ },
+ "ielts": {
+  "29": {
+   "en": "Education and research",
+   "vi": "Giáo dục và nghiên cứu"
+  },
+  "30": {
+   "en": "Environment and nature",
+   "vi": "Môi trường và thiên nhiên"
+  },
+  "31": {
+   "en": "Technology and science",
+   "vi": "Công nghệ và khoa học"
+  },
+  "32": {
+   "en": "Health and the body",
+   "vi": "Sức khỏe và cơ thể"
+  },
+  "33": {
+   "en": "Society and law",
+   "vi": "Xã hội và pháp luật"
+  },
+  "34": {
+   "en": "Work and the economy",
+   "vi": "Công việc và kinh tế"
+  },
+  "35": {
+   "en": "Travel, tourism and transport",
+   "vi": "Du lịch và giao thông"
+  },
+  "36": {
+   "en": "Arts, media and culture",
+   "vi": "Nghệ thuật, truyền thông và văn hóa"
+  },
+  "37": {
+   "en": "Feelings and personal qualities",
+   "vi": "Cảm xúc và phẩm chất"
+  },
+  "38": {
+   "en": "Academic verbs for arguments",
+   "vi": "Động từ học thuật để lập luận"
+  },
+  "39": {
+   "en": "Research methods and evidence",
+   "vi": "Phương pháp nghiên cứu và bằng chứng"
+  },
+  "40": {
+   "en": "Language and communication",
+   "vi": "Ngôn ngữ và giao tiếp"
+  },
+  "41": {
+   "en": "Business and management",
+   "vi": "Kinh doanh và quản lý"
+  },
+  "42": {
+   "en": "Money and the economy",
+   "vi": "Tiền bạc và kinh tế"
+  },
+  "43": {
+   "en": "Work and careers",
+   "vi": "Công việc và sự nghiệp"
+  },
+  "44": {
+   "en": "Politics and government",
+   "vi": "Chính trị và chính phủ"
+  },
+  "45": {
+   "en": "Law, rights and ethics",
+   "vi": "Luật pháp, quyền và đạo đức"
+  },
+  "46": {
+   "en": "Society and culture",
+   "vi": "Xã hội và văn hóa"
+  },
+  "47": {
+   "en": "Health and medicine",
+   "vi": "Sức khỏe và y học"
+  },
+  "48": {
+   "en": "Biology and nature",
+   "vi": "Sinh học và thiên nhiên"
+  },
+  "49": {
+   "en": "Science, numbers and measurement",
+   "vi": "Khoa học, số liệu và đo lường"
+  },
+  "50": {
+   "en": "Technology and data",
+   "vi": "Công nghệ và dữ liệu"
+  },
+  "51": {
+   "en": "Change and process",
+   "vi": "Thay đổi và quá trình"
+  },
+  "52": {
+   "en": "Cause, effect and pressure",
+   "vi": "Nguyên nhân, kết quả và áp lực"
+  },
+  "53": {
+   "en": "Describing quality and importance",
+   "vi": "Mô tả chất lượng và tầm quan trọng"
+  },
+  "54": {
+   "en": "Adverbs for essays and reports",
+   "vi": "Trạng từ cho bài luận và báo cáo"
+  },
+  "55": {
+   "en": "Connectors, prepositions and more adverbs",
+   "vi": "Từ nối, giới từ và trạng từ khác"
+  },
+  "56": {
+   "en": "Cooperation and relationships",
+   "vi": "Hợp tác và các mối quan hệ"
+  },
+  "57": {
+   "en": "Environment and natural resources",
+   "vi": "Môi trường và tài nguyên thiên nhiên"
+  },
+  "58": {
+   "en": "Ideas, reasoning and thinking",
+   "vi": "Ý tưởng, lập luận và tư duy"
+  },
+  "59": {
+   "en": "Verbs and nouns for handling information",
+   "vi": "Động từ và danh từ xử lý thông tin"
+  },
+  "60": {
+   "en": "Recommendations, plans and circumstances",
+   "vi": "Đề xuất, kế hoạch và hoàn cảnh"
+  },
+  "61": {
+   "en": "Adjectives for describing ideas and trends",
+   "vi": "Tính từ mô tả ý tưởng và xu hướng"
+  },
+  "62": {
+   "en": "Academic study, institutions and data",
+   "vi": "Học thuật, tổ chức và dữ liệu"
+  },
+  "63": {
+   "en": "Environment and climate",
+   "vi": "Môi trường và khí hậu"
+  },
+  "64": {
+   "en": "Health and lifestyle",
+   "vi": "Sức khỏe và lối sống"
+  },
+  "65": {
+   "en": "Education and society",
+   "vi": "Giáo dục và xã hội"
+  },
+  "66": {
+   "en": "Economy and business",
+   "vi": "Kinh tế và kinh doanh"
+  },
+  "67": {
+   "en": "Technology, media and crime",
+   "vi": "Công nghệ, truyền thông và tội phạm"
+  }
+ }
+}

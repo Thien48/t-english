@@ -141,15 +141,15 @@ function mapItem({ unit, lesson, sources, t, content, ipaLabels, wordsLabel, bas
 }): PathMapItem {
   const label = labelOf(lesson, unit, t, content, ipaLabels, wordsLabel);
   const done = isLessonDone(unit, lesson, sources);
-  const manual = lesson.slot === "grammar" || lesson.slot === "pronunciation" || lesson.slot === "review";
-  const passed = lesson.slot === "vocabulary" ? sources.wordProgress[lesson.id] : undefined;
+  const manual = lesson.slot === "grammar" || lesson.slot === "pronunciation" || lesson.slot === "review" || lesson.section === "unit-words";
+  const passed = lesson.slot === "vocabulary" && lesson.section === "word-sets" ? sources.wordProgress[lesson.id] : undefined;
   return {
     id: lessonMark(unit, lesson), done, Icon: icons[lesson.slot], title: label.text, titleLang: label.lang,
     meta: [t.slots[lesson.slot], ...(lesson.review ? [t.review] : []), t.minutes(lesson.minutes)],
     href: hrefOf(base, lesson, variant), onOpen: () => remember(lesson),
     tick: manual ? { label: t.markDone(label.text), onChange: onToggle } : undefined,
     autoLabel: done ? undefined : t.notDone,
-    stars: lesson.slot === "vocabulary" ? (passed?.hard ? 2 : passed?.easy ? 1 : 0) : undefined,
+    stars: lesson.slot === "vocabulary" && lesson.section === "word-sets" ? (passed?.hard ? 2 : passed?.easy ? 1 : 0) : undefined,
   };
 }
 

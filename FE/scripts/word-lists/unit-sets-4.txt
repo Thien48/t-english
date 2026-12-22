@@ -1,55 +1,55 @@
 # VOCAB-009 unit word sets, units 24–28 (A2→B1 bridge). Same format as unit-sets-1.txt.
 
-## 24 | A2 | Stories and accidents | Câu chuyện và sự cố | Historias y accidentes
-while | conjunction | mientras | I was cooking while he was reading.
-when | conjunction | cuando | It started to rain when we left.
-fall | verb | caer | She fell off her bike.
-break | verb | romper | I broke a glass this morning.
-hit | verb | golpear, chocar | The ball hit the window.
-drop | verb | dejar caer | Don't drop the plates!
-catch | verb | coger, atrapar | He caught the ball with one hand.
-throw | verb | lanzar | Throw the ball to me.
-push | verb | empujar | Push the door to open it.
-pull | verb | tirar de | Pull the rope hard.
-pick | verb | recoger; elegir | Pick up your toys, please.
-hold | verb | sostener | Hold my bag for a minute.
-open | verb | abrir | She opened the box slowly.
-close | verb | cerrar | The shop closed early yesterday.
-fail | verb | fallar; suspender | The brakes failed on the hill.
-success | noun | éxito | The concert was a big success.
-win | verb | ganar | Our team won the match.
-beat | verb | vencer | We beat them three to one.
-race | noun | carrera | He came first in the race.
-match | noun | partido | The match starts at seven.
-strike | verb | golpear | Lightning struck the old tree.
-damage | noun | daño | The storm caused a lot of damage.
-crowd | noun | multitud | A crowd waited outside the stadium.
-character | noun | personaje | The main character is a young doctor.
-end | noun | final | I didn't like the end of the film.
+## 24 | A2 | Stories and accidents | Câu chuyện và sự cố
+while | conjunction | I was cooking while he was reading.
+when | conjunction | It started to rain when we left.
+fall | verb | She fell off her bike.
+break | verb | I broke a glass this morning.
+hit | verb | The ball hit the window.
+drop | verb | Don't drop the plates!
+catch | verb | He caught the ball with one hand.
+throw | verb | Throw the ball to me.
+push | verb | Push the door to open it.
+pull | verb | Pull the rope hard.
+pick | verb | Pick up your toys, please.
+hold | verb | Hold my bag for a minute.
+open | verb | She opened the box slowly.
+close | verb | The shop closed early yesterday.
+fail | verb | The brakes failed on the hill.
+success | noun | The concert was a big success.
+win | verb | Our team won the match.
+beat | verb | We beat them three to one.
+race | noun | He came first in the race.
+match | noun | The match starts at seven.
+strike | verb | Lightning struck the old tree.
+damage | noun | The storm caused a lot of damage.
+crowd | noun | A crowd waited outside the stadium.
+character | noun | The main character is a young doctor.
+end | noun | I didn't like the end of the film.
 
-## 25 | A2 | Life experiences | Trải nghiệm cuộc sống | Experiencias de la vida
-experience | noun | experiencia | Travelling is a great experience.
-life | noun | vida | She has had an interesting life.
-age | noun | edad | He started work at the age of sixteen.
-grow | verb | crecer | I grew up in a small village.
-become | verb | llegar a ser | She became a nurse in 2015.
-achieve | verb | lograr | He achieved his goal of running a marathon.
-education | noun | educación | Education is free in many countries.
-degree | noun | título universitario | She has a degree in law. | 2
-college | noun | facultad, universidad | My brother is at college.
-university | noun | universidad | I studied at Hue University.
-since | preposition | desde | I have lived here since 2018.
-yet | adverb | todavía | I haven't finished my homework yet.
-recent | adjective | reciente | Here is a recent photo of my family.
-memory | noun | recuerdo; memoria | I have happy memories of that summer.
-history | noun | historia | This town has a long history.
-generation | noun | generación | Three generations live in this house.
-imagine | verb | imaginar | Imagine life without phones.
-realize | verb | darse cuenta | I didn't realize it was so late.
-discover | verb | descubrir | We discovered a lovely café near the river.
-attempt | noun | intento | It was my first attempt at cooking.
-lie | verb | mentir | Never lie to your friends.
-wonder | verb | preguntarse | I wonder what she is doing now.
-progress | noun | progreso | You are making good progress.
-personal | adjective | personal | She told us a personal story.
-original | adjective | original | Her idea was very original.
+## 25 | A2 | Life experiences | Trải nghiệm cuộc sống
+experience | noun | Travelling is a great experience.
+life | noun | She has had an interesting life.
+age | noun | He started work at the age of sixteen.
+grow | verb | I grew up in a small village.
+become | verb | She became a nurse in 2015.
+achieve | verb | He achieved his goal of running a marathon.
+education | noun | Education is free in many countries.
+degree | noun | She has a degree in law. | 2
+college | noun | My brother is at college.
+university | noun | I studied at Hue University.
+since | preposition | I have lived here since 2018.
+yet | adverb | I haven't finished my homework yet.
+recent | adjective | Here is a recent photo of my family.
+memory | noun | I have happy memories of that summer.
+history | noun | This town has a long history.
+generation | noun | Three generations live in this house.
+imagine | verb | Imagine life without phones.
+realize | verb | I didn't realize it was so late.
+discover | verb | We discovered a lovely café near the river.
+attempt | noun | It was my first attempt at cooking.
+lie | verb | Never lie to your friends.
+wonder | verb | I wonder what she is doing now.
+progress | noun | You are making good progress.
+personal | adjective | She told us a personal story.
+original | adjective | Her idea was very original.

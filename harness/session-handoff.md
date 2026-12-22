@@ -1,5 +1,7 @@
 # Session handoff
 
+- 2026-12-22, VOCAB-020 (IELTS track 39 sets / 975 words, Spanish dropped from word sets, 125 AI-written topic words) and VOCAB-021 (IELTS word set beside the general set in path units 29-67) implemented, uncommitted, both blocked on V2 user review. Open: look at the IELTS path in a browser (two vocabulary lessons per unit), review the AI IPA/definitions in `source/ielts-topic.tsv`, ask for a checkpoint commit on a wip branch. Keep IPA-003 files out of any commit.
+
 - 2026-12-19, tooling only: optional graphify code graph (AGENTS.md "Code graph") and the research-before-building rule. On a new machine install uv (Windows winget, macOS brew), then `uv tool install --python 3.12 graphifyy==0.9.131`, then `graphify update .`; re-audit before raising the pin. No graphify hooks, skills or MCP config are installed by design.
 
 - 2026-12-18, REVIEW-001 (missed-question spaced review) implemented, uncommitted, blocked on V4 user review. Open: rerun `node harness/server-tests.mjs --allow-test-migrations` once the IPA-003 `owner-pronunciation` test is fixed (fresh-database stage unrun); two low UI items; apply V25 (`flyway migrate`) before using it in a real database. Checkpoint per AGENTS.md: ask to commit on `wip/review-001` before another feature.

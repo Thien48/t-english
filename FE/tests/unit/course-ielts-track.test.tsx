@@ -3,7 +3,9 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { CoursePath } from "@/features/course/course-path";
-import { resetCoursePathStore } from "@/features/course/course-progress";
+import { isLessonDone, resetCoursePathStore } from "@/features/course/course-progress";
+import { hrefOf, labelOf } from "@/features/course/course-links";
+import trackTitles from "@/features/word-sets/data/track-titles.json";
 import { activityKey, courseUnits, lessonMark, stagesFor } from "@/features/course/phase1-units";
 import { IELTS_LAST_UNIT, ieltsStages, isPractice, isSelfReview } from "@/features/course/ielts-track-units";
 import { SPEAKING_DESCRIPTORS_URL, speakingDescriptors, WRITING_DESCRIPTORS_URL, writingDescriptors } from "@/features/course/ielts-descriptors";
@@ -39,7 +41,9 @@ describe("IELTS 6.5 track units (AC1)", () => {
       for (const lesson of unit.lessons) {
         const key = activityKey(lesson);
         if (lesson.slot === "grammar") expect(grammarPointById.get(lesson.id)?.cefr, lesson.id).toBe(unit.stage === "2I-a" ? "B1" : "B2");
-        if (lesson.slot === "vocabulary") expect(unit.stage === "2I-a" ? ["b1", "b2"] : ["b2"]).toContain(setInfo.get(lesson.id)?.level);
+        // VOCAB-021: the IELTS track set of the unit number sits beside the general set, units 29–67.
+        if (lesson.section === "unit-words") { expect(lesson.id, `unit ${unit.number}`).toBe(`ielts-${unit.number}`); expect(unit.number).toBeLessThanOrEqual(67); expect(trackTitles.ielts[String(unit.number) as keyof typeof trackTitles.ielts], lesson.id).toBeDefined(); }
+        else if (lesson.slot === "vocabulary") expect(unit.stage === "2I-a" ? ["b1", "b2"] : ["b2"]).toContain(setInfo.get(lesson.id)?.level);
         if (!key) continue;
         const document = documents.get(key)!; expect(document, key).toBeDefined();
         const item = (document.body.set ?? document.body.lesson ?? document.body.task) as { title: string | { en: string }; format?: { exam: string; task?: number; variant?: string }; kind?: string };
@@ -51,6 +55,18 @@ describe("IELTS 6.5 track units (AC1)", () => {
           expect(item.format?.exam).toBe("ielts");
           if (item.format?.task === 1) expect(item.format.variant).toBe(variant);
         }
+      }
+    }
+  });
+  it("opens one IELTS word set per unit 29–67 on the unit-words page and ticks it by hand (VOCAB-021)", () => {
+    for (const variant of ["academic", "general_training"] as const) for (const unit of track(variant)) {
+      const sets = unit.lessons.filter(lesson => lesson.section === "unit-words");
+      expect(sets.map(lesson => lesson.id), `unit ${unit.number}`).toEqual(unit.number <= 67 ? [`ielts-${unit.number}`] : []);
+      for (const lesson of sets) {
+        expect(labelOf(lesson, unit, coursePathCopy.en, "en", {}, (topic: string, n: number) => `${topic} · Set ${n}`).text, lesson.id).toContain(trackTitles.ielts[String(unit.number) as keyof typeof trackTitles.ielts].en);
+        expect(hrefOf("/home", lesson, variant)).toBe(`/home/unit-words?unit=${lesson.id}`);
+        expect(isLessonDone(unit, lesson, { finished: {}, recorded: new Set(), wordProgress: {}, marks: {} })).toBe(false);
+        expect(isLessonDone(unit, lesson, { finished: {}, recorded: new Set(), wordProgress: {}, marks: { [lessonMark(unit, lesson)]: true } })).toBe(true);
       }
     }
   });

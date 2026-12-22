@@ -14,21 +14,23 @@ vi.mock("@/features/vocabulary/word-notes-api", async original => ({ ...(await o
 const { UnitWords } = await import("@/features/unit-words/unit-words");
 
 type Raw = { word: string; pos: string; ipa: string; level: string; en: string; vi: string; es: string; collocation: string; example: string };
-type RawSet = { unit: number; track: string; title: Record<"en" | "vi" | "es", string>; words: Raw[] };
+type RawSet = { unit: number; track: string; title: Record<"en" | "vi", string>; words: Raw[] };
 const raw = tracks.tracks as unknown as Record<"toeic" | "ielts", RawSet[]>;
-const parts = ["noun", "verb", "adjective", "adverb"];
+const parts = ["noun", "verb", "adjective", "adverb", "preposition", "conjunction"];
 
 // VOCAB-010-AC1: both tracks, every item complete, sizes and sources reported.
 describe("Phase 2 track word sets", () => {
   for (const track of ["toeic", "ielts"] as const) {
-    it(`has ten complete ${track} sets for units 29–38 with 25 B1–B2 words each`, () => {
-      expect(raw[track].map(set => set.unit)).toEqual(Array.from({ length: 10 }, (_, index) => 29 + index));
+    // VOCAB-020: IELTS has 39 sets (units 29–67): the first ten B1–B2, then 24 B2–C1 and five topic sets (units 63–67) for band 7.5 and below.
+    it(`has complete ${track} sets of 25 words each`, () => {
+      const sets = track === "ielts" ? 39 : 10;
+      expect(raw[track].map(set => set.unit)).toEqual(Array.from({ length: sets }, (_, index) => 29 + index));
       const seen = new Set<string>();
       for (const set of raw[track]) {
         expect(set.words, `${track} ${set.unit}`).toHaveLength(25);
-        for (const locale of ["en", "vi", "es"] as const) expect(set.title[locale].trim()).not.toBe("");
+        for (const locale of ["en", "vi"] as const) expect(set.title[locale].trim()).not.toBe("");
         for (const word of set.words) {
-          for (const field of ["word", "pos", "ipa", "en", "vi", "es", "collocation", "example"] as const) expect(word[field]?.trim(), `${word.word}.${field}`).toBeTruthy();
+          for (const field of ["word", "pos", "ipa", "en", "vi", "collocation", "example"] as const) expect(word[field]?.trim(), `${word.word}.${field}`).toBeTruthy();
           // CONTENT-010: each track word shows its CEFR level (exam words are kept, so the range is wide).
           expect(["A1", "A2", "B1", "B2", "C1", "C2"], word.word).toContain(word.level);
           expect(parts, word.word).toContain(word.pos);
@@ -45,9 +47,12 @@ describe("Phase 2 track word sets", () => {
     for (const track of ["toeic", "ielts"] as const) {
       const words = raw[track].flatMap(set => set.words);
       const summary = tracks.summary[track];
-      expect(summary).toMatchObject({ sets: 10, words: 250, byLevel: { B1: words.filter(w => w.level === "B1").length, B2: words.filter(w => w.level === "B2").length } });
+      const sets = track === "ielts" ? 39 : 10;
+      expect(summary).toMatchObject({ sets, words: sets * 25, byLevel: { B1: words.filter(w => w.level === "B1").length, B2: words.filter(w => w.level === "B2").length } });
       expect(summary.perSet.map(entry => entry.words)).toEqual(raw[track].map(set => set.words.length));
     }
+    // VOCAB-020: the added sets reach C1 for the higher IELTS bands.
+    expect(raw.ielts.slice(10).flatMap(set => set.words).filter(word => ["B2", "C1", "C2"].includes(word.level)).length).toBeGreaterThan(400);
     expect(tracks.summary.ielts.byLevel.B1).toBeGreaterThan(0);
     expect(tracks.summary.ielts.byLevel.B2).toBeGreaterThan(0);
   });
@@ -63,7 +68,7 @@ describe("Phase 2 track word sets", () => {
 
   it("is reproducible from the authored lists and the TSL/NGSL data", () => {
     const out = execFileSync(process.execPath, ["scripts/build-track-word-sets.mjs", "--check"], { encoding: "utf8" });
-    expect(JSON.parse(out)).toMatchObject({ toeic: { sets: 10, words: 250 }, ielts: { sets: 10, words: 250 } });
+    expect(JSON.parse(out)).toMatchObject({ toeic: { sets: 10, words: 250 }, ielts: { sets: 39, words: 975 } });
   });
 
   it("ships list-derived data with attribution and license and no Oxford or English Vocabulary Profile data", () => {
@@ -109,13 +114,13 @@ describe("track word sets page", () => {
     expect(screen.getByText("send a memo")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Lưu vào sổ từ" }));
     await waitFor(() => expect(screen.getByRole("button", { name: "Đã lưu vào sổ từ" })).toBeDisabled());
-    expect(saveWordNote).toHaveBeenCalledWith(expect.objectContaining({ term: "memo", meaningEs: "nota interna", sourceTitle: "TSL 1.2 – T-English TOEIC words" }));
+    expect(saveWordNote).toHaveBeenCalledWith(expect.objectContaining({ term: "memo", meaningEs: expect.any(String), sourceTitle: "TSL 1.2 – T-English TOEIC words" }));
   });
 
   it("lets guests study an IELTS set but not save", async () => {
     const user = userEvent.setup();
     render(<LocaleProvider><GuestProvider><UnitWords /></GuestProvider></LocaleProvider>);
-    await user.click(await screen.findByRole("radio", { name: "IELTS (B1–B2)" }));
+    await user.click(await screen.findByRole("radio", { name: "IELTS (B1–C1)" }));
     await user.click(await screen.findByRole("button", { name: /^Mở: Unit 30 / }));
     expect(screen.queryByRole("button", { name: "Lưu vào sổ từ" })).toBeNull();
     expect(screen.getByRole("link", { name: "Đăng nhập" })).toHaveAttribute("href", "/login");

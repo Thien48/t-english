@@ -18,6 +18,8 @@ export type UnitLesson =
   | { slot: "grammar"; section: "grammar"; id: string; minutes: number; review: false }
   | { slot: "pronunciation"; section: "ipa"; id: string; minutes: number; review: boolean }
   | { slot: "vocabulary"; section: "word-sets"; id: string; minutes: number; review: false }
+  /** VOCAB-021: an IELTS track word set (`ielts-29`), opened on the unit-words page; the learner ticks it done. */
+  | { slot: "vocabulary"; section: "unit-words"; id: string; minutes: number; review: false }
   | { slot: "review"; section: "tests"; id: string; minutes: number; review: false };
 /** `strand`: the optional TOEIC Speaking & Writing tasks (COURSE-004), kept out of the unit's progress. */
 export type CourseUnit = { number: number; stage: "1A" | "1B" | "1C" | "2I-a" | "2I-b" | "2I-c" | "2T-a" | "2T-b" | "2T-c"; cefr: string; title: Text; lessons: UnitLesson[]; checkpoint: boolean; strand?: UnitLesson[] };

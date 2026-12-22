@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-22",
   "features": [
     {
       "id": "UI-006",
@@ -16545,6 +16545,143 @@
         }
       ],
       "notes": "Helpers: shared schedule store, shared item-key module and generated allowlist, useReportMisses hook with a rollout test, resolver with removed-content handling, combined review summary, e2e fixture routes, dev seed script FE/scripts/seed-missed-items.mjs (guard-tested only, not run against a database). Follow-up: TOEIC and IELTS reading lessons and all TOEIC listening sets (part 2, 3, 4, graphic, starter, everyday) are wired; exam, IELTS-listening sessions and the Japanese, IPA and checkpoint-test renderers stay deferred (reasons in tests/unit/missed-item-rollout.test.ts; the last three need a V26 CHECK change). V26 follow-up: key kind `japanese` for Minna and Riki reading comprehension (migration plan docs/migrations/0024-...). Generated drills (IPA quiz, Japanese grammar and practice, checkpoint tests) are permanently out; prosody drills and Japanese listening need an audio review card."
+    },
+    {
+      "id": "VOCAB-020",
+      "name": "IELTS band 7.5 and below word sets (units 39-67) and Spanish dropped from word sets",
+      "description": "User-requested 2026-12-22: load more English vocabulary for IELTS band 7.5 and below, then drop Spanish from the word sets. Mode: STANDARD (static content and build scripts; no API, schema or auth). The IELTS track grows from 10 to 39 sets (units 29-67, 975 words): 24 new B2-C1 sets of 25 words from NGSL/NAWL words the first ten sets did not use (CC BY-SA 4.0, no new source), plus five topic sets (units 63-67, 125 words such as deforestation, vaccination, literacy) from FE/scripts/word-lists/source/ielts-topic.tsv, authored for this project because no openly licensed IELTS topic list exists (the Academic Word List has no stated reuse license; the Academic Keyword List is CC BY 4.0 but lacks these words). Their IPA, definitions and glosses are AI-written and the app marks the IPA \"AI\". A tenglish-content-reviewer pass found wrong Vietnamese senses, unnatural examples and unsuitable words; those were fixed or swapped. Spanish was removed from unit and track word sets (source lists, build scripts, units.json, tracks.json, UnitWord type, set titles); Spanish-locale screens show the English meaning and title, and a saved note keeps the English text in meaningEs. All new content is AI-written and awaits review. Attaching the sets to the path is VOCAB-021.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [
+        "VOCAB-010",
+        "VOCAB-017"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-020-AC1",
+          "description": "The IELTS track has 39 complete sets (units 29-67) of 25 words, each with part of speech, a collocation of at most four words that uses the word, a full-sentence example that uses the word, IPA, English definition and a Vietnamese gloss of the sense the example teaches; no word repeats in the track."
+        },
+        {
+          "id": "VOCAB-020-AC2",
+          "description": "Unit and track word sets carry no Spanish field or title; the word-set screens, vocabulary checkpoints and saved notes still work in every locale (Spanish shows English)."
+        },
+        {
+          "id": "VOCAB-020-AC3",
+          "description": "build-track-word-sets and build-unit-word-sets --check pass and regenerate the data deterministically from the lists."
+        },
+        {
+          "id": "VOCAB-020-AC4",
+          "description": "Words that the NGSL/NAWL/CEFR data lacks come only from source/ielts-topic.tsv with part of speech, IPA (marked AI), level, definition and Vietnamese gloss; the build fails when such a word is already in the general data."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-020-V1",
+          "description": "Track and unit word-set unit tests, meaning-senses test, full unit suite, lint, typecheck and the data check scripts.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-020-AC1",
+            "VOCAB-020-AC2",
+            "VOCAB-020-AC3",
+            "VOCAB-020-AC4"
+          ]
+        },
+        {
+          "id": "VOCAB-020-V2",
+          "description": "User review of the 24 new IELTS sets (units 39-62) and the five topic sets (units 63-67): wording, level fit, Vietnamese glosses and AI IPA.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "VOCAB-020-AC1",
+            "VOCAB-020-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "VOCAB-020-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-22T11:30:00+07:00",
+          "revision": "9305775562678999329aaa44c01e0945cb3e843a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "f0bcc5583f7645505b77cea5175544d6ff6c80fa2fdff7b6c1b136ff9eeb66e4",
+          "cwd": "FE",
+          "scope": "scripts/build-track-word-sets.mjs; scripts/build-unit-word-sets.mjs; scripts/word-lists/README.md; scripts/word-lists/track-sets-ielts.txt; scripts/word-lists/track-sets-toeic.txt; scripts/word-lists/unit-sets-1.txt; scripts/word-lists/unit-sets-2.txt; scripts/word-lists/unit-sets-3.txt; scripts/word-lists/unit-sets-4.txt; scripts/word-lists/unit-sets-5.txt; scripts/word-lists/source/ielts-topic.tsv; src/features/word-sets/data/tracks.json; src/features/word-sets/data/track-titles.json; src/features/word-sets/data/units.json; src/features/word-sets/data/LICENSE.md; src/features/unit-words/data.ts; src/features/unit-words/unit-words.tsx; src/features/tests/test-banks.ts; src/i18n/unit-words.ts; tests/unit/track-word-sets.test.tsx; tests/unit/unit-words.test.tsx; tests/e2e/unit-words.spec.ts; sorted path + NUL + bytes + NUL SHA-256. Other uncommitted IPA-003 and workflow files are outside this scope.",
+          "command": "node scripts/build-track-word-sets.mjs --check; node scripts/build-unit-word-sets.mjs --check; npm test; npm run lint; npm run typecheck; npx playwright test tests/e2e/unit-words.spec.ts tests/e2e/course-path.spec.ts --project=desktop --project=mobile; git diff --check",
+          "summary": "PASS. IELTS track 39 sets / 975 words (B2 459, C1 273); TOEIC unchanged at 10 sets. Full unit suite 145 files / 1132 tests, lint and typecheck pass; 45 Chromium journeys pass on desktop and mobile (the unit-words save journeys needed their Spanish assertions updated). No screenshots were inspected and the tablet project did not run. Content was reviewed by the tenglish-content-reviewer agent for units 39-58; units 59-67 were not reviewed by an agent."
+        }
+      ],
+      "blocked_reason": "Implementation and automated checks done (2026-12-22); waiting on V2 user review of the new IELTS sets and the AI-written topic words and IPA.",
+      "existing_implementation": [
+        {
+          "path": "FE/scripts/build-track-word-sets.mjs",
+          "observation": "Builds tracks.json and track-titles.json from track-sets-*.txt; IELTS now 39 sets, TOEIC 10; topic words come from source/ielts-topic.tsv."
+        }
+      ]
+    },
+    {
+      "id": "VOCAB-021",
+      "name": "IELTS track word sets on the course path (units 29-67)",
+      "description": "User-requested 2026-12-22: attach the IELTS track word sets to the IELTS path beside the general A1-C2 sets. Mode: STANDARD (static client path; no API, schema or auth). Each IELTS path unit 29-67 gets one extra vocabulary lesson `ielts-<unit>` (section unit-words) that opens /unit-words?unit=ielts-<unit>; it is ticked by hand like grammar because the unit-words page keeps no pass state. Titles come from a small generated track-titles.json so the path does not load the word lists. Units 68-72 and the TOEIC path are unchanged.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [
+        "VOCAB-020"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-021-AC1",
+          "description": "For both IELTS variants, each unit 29-67 has exactly one unit-words lesson ielts-<unit> whose link is /unit-words?unit=ielts-<unit> and whose label is the set title in the learning-content language; units 68-72 have none."
+        },
+        {
+          "id": "VOCAB-021-AC2",
+          "description": "The lesson is not done until the learner ticks it (manual mark per unit and lesson); general word-set lessons, stars and progress behave as before."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-021-V1",
+          "description": "Course path unit tests, full unit suite, lint, typecheck and the course and unit-words browser journeys.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-021-AC1",
+            "VOCAB-021-AC2"
+          ]
+        },
+        {
+          "id": "VOCAB-021-V2",
+          "description": "User review of the IELTS path with the extra word-set lesson in each unit (study load: two vocabulary lessons a unit).",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "VOCAB-021-AC1",
+            "VOCAB-021-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "VOCAB-021-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-22T11:30:00+07:00",
+          "revision": "9305775562678999329aaa44c01e0945cb3e843a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "7f469a32e0496bcf29289e718934a9244b557ddd7d1f2f73b550594c8a96690b",
+          "cwd": "FE",
+          "scope": "src/features/course/phase1-units.ts; src/features/course/course-links.ts; src/features/course/course-progress.ts; src/features/course/course-path.tsx; src/features/course/ielts-track-units.ts; src/features/word-sets/data/track-titles.json; scripts/build-track-word-sets.mjs; tests/unit/course-ielts-track.test.tsx; sorted path + NUL + bytes + NUL SHA-256.",
+          "command": "npm test; npm run lint; npm run typecheck; npx playwright test tests/e2e/course-path.spec.ts tests/e2e/course-008-path-map.spec.ts tests/e2e/unit-words.spec.ts --project=desktop",
+          "summary": "PASS. Full unit suite 1132 tests, lint and typecheck pass; 54 desktop journeys passed in the first run (two unit-words failures came from the Spanish removal in VOCAB-020 and were fixed, then 45 desktop and mobile journeys passed). The new unit test covers all 39 units for both variants. No screenshots inspected; the path was not looked at in a browser."
+        }
+      ],
+      "blocked_reason": "Implementation and automated checks done (2026-12-22); waiting on V2 user review of the IELTS path.",
+      "existing_implementation": [
+        {
+          "path": "FE/src/features/course/ielts-track-units.ts",
+          "observation": "wordSetsFor slices the general A1-C2 sets across units 29-64; the new unit-words lesson is added after them for units 29-67."
+        }
+      ]
     }
   ]
 }

@@ -67,7 +67,7 @@ Words still without an example contain characters or spaces the shape rules do n
 
 ## Phase 2 track sets (VOCAB-010)
 
-`node scripts/build-track-word-sets.mjs` (`--check` validates only) builds `src/features/word-sets/data/tracks.json` from `track-sets-toeic.txt` and `track-sets-ielts.txt`: ten sets of 25 words each per track for units 29–38. A line is `word | part of speech | Spanish meaning | collocation | example`. The build fails when a word is not in the TSL (TOEIC) or NGSL B1/B2 (IELTS) data, repeats within a track, when a set does not have 25 words, or when the collocation or example does not use the word. The IPA, English definition and Vietnamese gloss are copied from the existing word-set data. Levels: IELTS keeps the NGSL band (B1 or B2); TOEIC takes the stage 2T target B1 (a TSL word that NGSL bands B2 would stay B2). Licensing is in `src/features/word-sets/data/LICENSE.md`.
+`node scripts/build-track-word-sets.mjs` (`--check` validates only) builds `src/features/word-sets/data/tracks.json` from `track-sets-toeic.txt` and `track-sets-ielts.txt`: ten sets of 25 words each per track for units 29–38. A line is `word | part of speech | collocation | example [| sense]`. The build fails when a word is not in the TSL (TOEIC) or NGSL B1/B2 (IELTS) data, repeats within a track, when a set does not have 25 words, or when the collocation or example does not use the word. The IPA, English definition and Vietnamese gloss are copied from the existing word-set data. Levels: IELTS keeps the NGSL band (B1 or B2); TOEIC takes the stage 2T target B1 (a TSL word that NGSL bands B2 would stay B2). Licensing is in `src/features/word-sets/data/LICENSE.md`.
 
 ## Corrections from the content audit (CONTENT-009)
 
@@ -110,3 +110,9 @@ In word-set practice the Vietnamese gloss is shown alone as an answer option, so
 
 - `node scripts/apply-gloss-fixes.mjs [--check]` writes them into `topics/<level>.txt` and, when a word’s main line in `entries/<level>.txt` restates the meaning, into that line. Then rebuild as above from `build-word-sets`.
 - Practice, the vocabulary checkpoints and the notebook quiz never offer a wrong option whose gloss shares a sense (comma, semicolon or slash separated, hints ignored) with the right one: `src/lib/meaning-senses.ts`, covered for every set by `tests/unit/meaning-senses.test.ts`, which also keeps an allowlist of function words whose one-syllable gloss is natural on its own (*and* = "và").
+
+## Spanish dropped from the word sets (VOCAB-020)
+
+Unit and track lines no longer carry a Spanish meaning or title: unit lines are `word | part of speech | example [| sense]`, track lines `word | part of speech | collocation | example [| sense]`, and headers have English and Vietnamese titles only. `units.json` and `tracks.json` have no `es` fields. In Spanish the word-set screens show the English meaning and title; a saved note keeps the English text in `meaningEs`. The IELTS track grew to 30 sets (units 29–67, 975 words) in the same feature.
+
+**Topic words (units 63–67).** `source/ielts-topic.tsv` holds 125 IELTS topic words that the NGSL/NAWL/CEFR data lacks (deforestation, vaccination, literacy, ...): part of speech, British IPA, level, English definition and Vietnamese gloss, AI-written for this project and awaiting review (the app marks their IPA "AI"). A track line may use such a word; the build fails if the word is already in the general data. Searches found no openly licensed IELTS or academic topic list: the Academic Word List states no reuse license and the Academic Keyword List (UCLouvain, CC BY 4.0, 930 words) is general academic vocabulary without these words, so neither was bundled.

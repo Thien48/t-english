@@ -16,7 +16,7 @@ import { lessonStepsCopy } from "@/i18n/lesson-steps";
 import { useLocale } from "@/i18n/locale-provider";
 import { learningContentLocale } from "@/i18n/messages";
 import { unitWordsCopy } from "@/i18n/unit-words";
-import { loadUnitSets, meaningIn, noteFor, wordPaths, type UnitSet, type UnitSets, type UnitWord, type WordPath } from "./data";
+import { loadUnitSets, meaningIn, noteFor, titleIn, wordPaths, type UnitSet, type UnitSets, type UnitWord, type WordPath } from "./data";
 import styles from "./unit-words.module.css";
 
 const QUIZ_SIZE = 10;
@@ -81,10 +81,10 @@ export function UnitWords() {
       <ol className={styles.cards}>{shown.map(unit => <li key={unit.key}>
         <AppCard className={styles.card}>
           <p className={styles.cardMeta}><Layers size={18} aria-hidden="true" /><span>{t.unit(unit.unit)}</span><span className={styles.level}>{unit.cefr}</span></p>
-          <h2>{unit.title[content]}</h2>
+          <h2>{titleIn(unit.title, content)}</h2>
           <p lang="en" className={styles.muted}>{unit.words.slice(0, 5).map(word => word.word).join(" · ")}</p>
           <p className={styles.muted}>{t.words(unit.words.length)}</p>
-          <button type="button" id={`unit-words-open-${unit.key}`} className={styles.primary} aria-label={`${t.open}: ${t.unit(unit.unit)} – ${unit.title[content]}`} onClick={() => setOpenKey(unit.key)}>{t.open}<ArrowRight size={17} aria-hidden="true" /></button>
+          <button type="button" id={`unit-words-open-${unit.key}`} className={styles.primary} aria-label={`${t.open}: ${t.unit(unit.unit)} – ${titleIn(unit.title, content)}`} onClick={() => setOpenKey(unit.key)}>{t.open}<ArrowRight size={17} aria-hidden="true" /></button>
         </AppCard>
       </li>)}</ol>
     </>}
@@ -103,7 +103,7 @@ function UnitSession({ set, onExit }: { set: UnitSet; onExit: () => void }) {
     <LessonBackBar><button className={styles.back} type="button" onClick={onExit}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.back}</span></button></LessonBackBar>
     <header className={styles.sessionHeading}>
       <p className="eyebrow">{t.eyebrow} · {t.unit(set.unit)} · {set.cefr}</p>
-      <h1 id="unit-words-unit-title" ref={title} tabIndex={-1}>{set.title[content]}</h1>
+      <h1 id="unit-words-unit-title" ref={title} tabIndex={-1}>{titleIn(set.title, content)}</h1>
     </header>
     <div className={styles.tabs} role="group" aria-label={t.title}>
       <button type="button" aria-pressed={mode === "cards"} onClick={() => setMode("cards")}><Layers size={17} aria-hidden="true" />{t.cards}</button>
