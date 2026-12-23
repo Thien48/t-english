@@ -5,8 +5,40 @@ import { LocaleProvider } from "@/i18n/locale-provider";
 import { GrammarPractice } from "@/features/grammar/grammar-practice";
 import { rememberPathTarget, resetPathReturn } from "@/components/path-return";
 import { allGrammarPoints as grammarPoints, phase2GrammarPoints } from "@/features/grammar/points";
+import { grammarCopy } from "@/i18n/grammar";
 
 const renderGrammar = () => render(<LocaleProvider><GrammarPractice /></LocaleProvider>);
+
+it("offers Easy and Advanced only for points with Advanced drills and keeps the chosen set through results and retry", async () => {
+  const user = userEvent.setup();
+  for (const locale of ["en", "vi", "es"] as const) {
+    expect(grammarCopy[locale].difficulty.length).toBeGreaterThan(0);
+    expect(grammarCopy[locale].easy.length).toBeGreaterThan(0);
+    expect(grammarCopy[locale].advanced.length).toBeGreaterThan(0);
+  }
+  renderGrammar();
+  await user.click(screen.getByRole("button", { name: "Mở: In / on / at chỉ thời gian" }));
+  const picker = screen.getByRole("group", { name: "Chọn độ khó" });
+  expect(within(picker).getByRole("button", { name: "Dễ 8 bài tập" })).toBeVisible();
+  await user.click(within(picker).getByRole("button", { name: "Nâng cao 8 bài tập" }));
+  await user.click(screen.getByRole("button", { name: "Luyện tập" }));
+  expect(screen.getByText(/The train left/)).toBeVisible();
+  await user.click(screen.getByRole("radio", { name: "in time / on time" }));
+  await user.click(screen.getByRole("button", { name: "Kiểm tra" }));
+  const feedback = screen.getByRole("heading", { name: "Chưa đúng" }).closest("section")!;
+  expect(feedback).toHaveTextContent("In time là kịp cho một việc");
+  expect(feedback).toHaveTextContent("Tàu chạy đúng lịch");
+  await user.click(screen.getByRole("button", { name: /^Tiếp/ }));
+  for (let index = 1; index < 8; index++) await user.click(screen.getByRole("button", { name: "Bỏ qua" }));
+  expect(screen.getByRole("heading", { name: "Kết quả: Đúng 0/8 câu" })).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Làm lại các câu sai" }));
+  expect(screen.getByText(/The train left/)).toBeVisible();
+  for (let index = 0; index < 8; index++) await user.click(screen.getByRole("button", { name: "Bỏ qua" }));
+  await user.click(screen.getByRole("button", { name: "Quay lại quy tắc" }));
+  await user.click(screen.getByRole("group", { name: "Chọn độ khó" }).querySelector("button")!);
+  await user.click(screen.getByRole("button", { name: "Luyện tập" }));
+  expect(screen.getByText("The shop closes ___ 9 p.m.")).toBeVisible();
+});
 
 it("lists every point, filters by level and search, and opens a rule page", async () => {
   const user = userEvent.setup();

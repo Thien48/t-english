@@ -50,8 +50,10 @@ export async function apiWrite<T = void>(method: "POST" | "PUT" | "PATCH" | "DEL
   if (!csrf || !/^X-(?:XSRF|CSRF)-TOKEN$/i.test(csrf.headerName) || typeof csrf.token !== "string" || !csrf.token || /[\r\n]/.test(csrf.token)) {
     throw new Error("Invalid CSRF response");
   }
+  // FormData bodies are sent as multipart; the browser sets the boundary in Content-Type.
+  const form = body instanceof FormData;
   return request<T>(path, signal, {
-    method, headers: { ...(body !== undefined ? { "Content-Type": "application/json" } : {}), [csrf.headerName]: csrf.token },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+    method, headers: { ...(body !== undefined && !form ? { "Content-Type": "application/json" } : {}), [csrf.headerName]: csrf.token },
+    body: form ? body : body !== undefined ? JSON.stringify(body) : undefined,
   }, options.response === "none");
 }

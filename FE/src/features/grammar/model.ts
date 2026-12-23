@@ -31,6 +31,8 @@ export type GrammarPoint = {
   examples: GrammarExample[];
   errors: LearnerError[];
   drills: Drill[];
+  /** Optional standalone practice; Easy/course drills and publication checks remain in `drills`. */
+  advanced?: Drill[];
 };
 
 export type Drill = { mode: DrillMode; item: Item };
@@ -75,8 +77,8 @@ export function scramble(words: string[]): string[] {
 const tokens = (sentence: string) => sentence.split(" ");
 const withNotes = (optionNotes: (LocalizedNote | null)[] | undefined) => optionNotes ? { optionNotes } : {};
 
-export function drill(pointId: string, cefr: Cefr, index: number, spec: DrillSpec, review: ReviewRecord = grammarReview): Drill {
-  const id = `${pointId}.${String(index + 1).padStart(2, "0")}`;
+export function drill(pointId: string, cefr: Cefr, index: number, spec: DrillSpec, review: ReviewRecord = grammarReview, namespace = ""): Drill {
+  const id = `${pointId}.${namespace}${String(index + 1).padStart(2, "0")}`;
   switch (spec.mode) {
     case "choice":
       return { mode: "choice", item: { ...base(id, cefr, spec.why, spec.toeic ? { exam: "toeic", section: "reading", part: 5 } : undefined, review), body: { kind: "choice", prompt: spec.prompt, options: spec.options, answer: spec.answer, ...withNotes(spec.optionNotes ?? notesFor(grammarNotes, id, spec.options, spec.answer)) } } };
@@ -93,8 +95,12 @@ export function drill(pointId: string, cefr: Cefr, index: number, spec: DrillSpe
   }
 }
 
-type PointSpec = Omit<GrammarPoint, "drills"> & { drills: DrillSpec[] };
-export const point = (spec: PointSpec, review: ReviewRecord = grammarReview): GrammarPoint => ({ ...spec, drills: spec.drills.map((d, index) => drill(spec.id, spec.cefr, index, d, review)) });
+type PointSpec = Omit<GrammarPoint, "drills" | "advanced"> & { drills: DrillSpec[]; advanced?: DrillSpec[]; advancedCefr?: Cefr };
+export const point = (spec: PointSpec, review: ReviewRecord = grammarReview): GrammarPoint => {
+  const { advanced, advancedCefr, ...easy } = spec;
+  return { ...easy, drills: spec.drills.map((d, index) => drill(spec.id, spec.cefr, index, d, review)),
+    ...(advanced ? { advanced: advanced.map((d, index) => drill(spec.id, advancedCefr ?? spec.cefr, index, d, grammarDraft, "advanced.")) } : {}) };
+};
 
 /** A point is reviewed when none of its drills is still a draft. */
 export const isReviewed = (point: GrammarPoint) => point.drills.every(d => d.item.review.status !== "draft");

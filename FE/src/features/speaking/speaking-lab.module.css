@@ -47,3 +47,12 @@
 .navRow button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;cursor:pointer}.navRow button:disabled{opacity:.55;cursor:not-allowed}
 .rating{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0}.rating legend{font-weight:650;padding:0}
 .ratingOptions{display:flex;flex-wrap:wrap;gap:6px 14px}.ratingOptions label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+
+/* UI-03: the same pill filter as the other skills. */
+.filters{gap:8px}.filters legend{width:100%}.filters label{position:relative;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}.filters label:has(input:checked){background:var(--soft);border-color:var(--accent);font-weight:700}.filters label input{position:absolute;opacity:0;width:1px;height:1px}.filters label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+
+/* UI-13: one swipeable row per filter on phones, so the first lesson is on the first screen. */
+@media (max-width: 560px) {
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 4px; padding-inline: 4px; margin-inline: -4px; min-width: 0; }
+  .filters label { flex: none; }
+}

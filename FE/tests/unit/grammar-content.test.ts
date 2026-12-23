@@ -1,12 +1,52 @@
 import { describe, expect, it } from "vitest";
 import { englishCourse } from "@/features/course/content";
 import { validateCourse } from "@/features/course/validate";
-import { allGrammarPoints, grammarPoints } from "@/features/grammar/points";
+import { allGrammarPoints, grammarItems, grammarPoints } from "@/features/grammar/points";
 import { isReviewed, scramble } from "@/features/grammar/model";
+import { extraDrills } from "@/features/grammar/extra-drills";
 import { checkDrill, expectedAnswer } from "@/features/grammar/check";
 
 // GRAMMAR-001-AC1/AC2: the A1–A2 inventory, its drills and the COURSE-002 validator.
 describe("grammar content", () => {
+  it("keeps Advanced separate from reviewed Easy course drills with unique, answerable IDs", () => {
+    const selected = grammarPoints.find(point => point.id === "grammar.a1.prepositions-time")!;
+    const advanced = selected.advanced!;
+    expect(advanced).toHaveLength(8);
+    expect(allGrammarPoints.filter(point => point.advanced?.length)).toEqual([selected]);
+    expect(new Set(advanced.map(drill => drill.mode))).toEqual(new Set(["choice", "gap", "order", "error"]));
+    const allIds = [...allGrammarPoints.flatMap(point => [...point.drills, ...extraDrills(point), ...(point.advanced ?? [])])].map(drill => drill.item.id);
+    expect(new Set(allIds).size).toBe(allIds.length);
+    expect(advanced.map(drill => drill.item.id)).toEqual(Array.from({ length: 8 }, (_, index) => `${selected.id}.advanced.${String(index + 1).padStart(2, "0")}`));
+    expect(advanced.every(drill => drill.item.cefr === "B2" && drill.item.review.status === "draft")).toBe(true);
+    expect(grammarItems.map(item => item.id)).toEqual(allGrammarPoints.flatMap(point => point.drills.map(drill => drill.item.id)));
+    const lesson = englishCourse.lessons.find(lesson => lesson.id === selected.id)!;
+    expect(lesson.itemIds).toEqual(selected.drills.map(drill => drill.item.id));
+    expect(lesson.published).toBe(true);
+    expect(englishCourse.items.some(item => item.id.includes(".advanced."))).toBe(false);
+    for (const drill of advanced) {
+      const body = drill.item.body;
+      const answer = body.kind === "choice" ? { kind: "index" as const, value: body.answer }
+        : body.kind === "gap" ? { kind: "text" as const, value: body.accepted[0] }
+          : body.kind === "order" ? { kind: "tiles" as const, value: body.accepted[0].map(word => body.tokens.indexOf(word)) }
+            : undefined;
+      expect(checkDrill(drill, answer).status, drill.item.id).toBe("correct");
+      if (drill.mode === "choice" && body.kind === "choice") {
+        expect(body.optionNotes, drill.item.id).toHaveLength(body.options.length);
+        body.optionNotes?.forEach((note, index) => {
+          if (index === body.answer) expect(note).toBeNull();
+          else {
+            expect(note?.by).toBe("ai");
+            for (const locale of ["en", "vi", "es"] as const) expect(note?.[locale]?.trim().length, `${drill.item.id} ${index} ${locale}`).toBeGreaterThan(10);
+          }
+        });
+      }
+      if (drill.mode === "error" && body.kind === "choice") {
+        expect(body.options).toHaveLength(3);
+        expect(body.options.every(part => part.trim().split(/\s+/).length >= 2)).toBe(true);
+      }
+    }
+    expect(advanced.filter(drill => drill.mode === "error").map(drill => drill.item.body.kind === "choice" ? drill.item.body.answer : -1)).toEqual([0, 1, 2]);
+  });
   it("passes the course validator with every grammar lesson and drill", () => {
     expect(validateCourse(englishCourse)).toEqual([]);
     expect(englishCourse.lessons.filter(lesson => lesson.slot === "grammar")).toHaveLength(allGrammarPoints.length); // A1–A2 (GRAMMAR-001) plus B1–B2 (GRAMMAR-002)

@@ -8,6 +8,8 @@ import { getLessonContentDocuments, localizeLessonContent } from "./lesson-conte
 type CatalogFixture = {
   mode: "success" | "empty" | "unavailable";
   requests: string[];
+  /** IPA-003: the pronunciation check is off unless a test turns it on; POSTs answer `assess` (status + JSON). */
+  pronunciation: { available: boolean; assess: { status: number; json: unknown }; posts: string[] };
 };
 
 type ProgressFixture = {
@@ -64,7 +66,7 @@ export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFix
     await provide(fixture);
   }, { auto: true }],
   catalog: [async ({ context, baseURL }, provide) => {
-    const catalog: CatalogFixture = { mode: "success", requests: [] };
+    const catalog: CatalogFixture = { mode: "success", requests: [], pronunciation: { available: false, assess: { status: 503, json: { status: 503 } }, posts: [] } };
     const unexpected: string[] = [];
     // All data requests are handled here. Unrecognized APIs and external origins fail closed.
     await context.route("**/*", async route => {
@@ -80,6 +82,12 @@ export const test = base.extend<{ catalog: CatalogFixture; progress: ProgressFix
           status: catalog.mode === "unavailable" ? 503 : 200,
           json: catalog.mode === "success" ? sounds.filter(sound => !category || sound.category === category) : [],
         });
+      } else if (url.pathname === "/api/v1/me/pronunciation-feedback" && request.method() === "GET") {
+        await route.fulfill({ status: 200, headers: { "cache-control": "no-store" }, json: { available: catalog.pronunciation.available } });
+      } else if (url.pathname === "/api/v1/me/pronunciation-feedback" && request.method() === "POST" && catalog.pronunciation.available) {
+        catalog.pronunciation.posts.push(request.headers()["content-type"] ?? "");
+        const { status, json } = catalog.pronunciation.assess;
+        await route.fulfill({ status, headers: { "cache-control": "no-store", "content-type": status < 300 ? "application/json" : "application/problem+json" }, body: JSON.stringify(json) });
       } else if (url.pathname === "/api/v1/lessons" && request.method() === "GET") {
         const documents = await getLessonContentDocuments();
         const section = url.searchParams.get("section");

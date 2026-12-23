@@ -2,6 +2,7 @@ import { point, type GrammarPoint } from "./model";
 
 /** A1 points (units 1–13). Original content; Core Inventory wording per harness/grammar-core-inventory-check.md. */
 const L = (en: string, vi: string, es: string) => ({ en, vi, es });
+const N = (en: string, vi: string, es: string) => ({ ...L(en, vi, es), by: "ai" as const });
 
 export const a1Points: GrammarPoint[] = [
   point({
@@ -226,6 +227,46 @@ export const a1Points: GrammarPoint[] = [
       { mode: "order", answer: "The concert is on 14 February.", why: L("Dates take on.", "Ngày tháng dùng on.", "Las fechas llevan on.") },
       { mode: "error", parts: ["We moved to Hue", "on a Monday", "on 2019."], wrong: 2, fix: "We moved to Hue on a Monday in 2019.", why: L("Years take in.", "Năm dùng in.", "Los años llevan in.") },
       { mode: "error", parts: ["From platform two,", "the train leaves in 10:45", "on Friday."], wrong: 1, fix: "From platform two, the train leaves at 10:45 on Friday.", why: L("Clock times take at.", "Giờ cụ thể dùng at.", "Las horas llevan at.") },
+    ],
+    advancedCefr: "B2",
+    advanced: [
+      { mode: "choice", prompt: "The train left ___ at its advertised 7:10 departure despite the storm; with no arrival appointment, the passengers reached the pier ___ to catch the last ferry.",
+        options: ["in time / on time", "on time / on time", "on time / in time", "in time / in time"], answer: 2,
+        why: L("The train kept its schedule (on time); the passengers arrived before the ferry left (in time).", "Tàu chạy đúng lịch (on time); hành khách đến kịp trước khi phà rời bến (in time).", "El tren cumplió el horario (on time); los pasajeros llegaron antes de que saliera el ferry (in time)."),
+        optionNotes: [N("In time means early enough for an event, not that the train kept its schedule; on time does not express catching the ferry before it leaves.", "In time là kịp cho một việc, không diễn tả tàu chạy đúng lịch; on time không diễn tả đến kịp trước khi phà rời bến.", "In time indica llegar con margen, no cumplir un horario; on time no expresa llegar antes de que salga el ferry."),
+          N("The passengers needed to catch a ferry, not meet a stated arrival time, so the second blank needs in time.", "Hành khách cần kịp chuyến phà, không phải đến đúng một giờ đã định; ô thứ hai cần in time.", "Los pasajeros tenían que alcanzar el ferry, no cumplir una hora de llegada fijada; el segundo hueco requiere in time."),
+          null,
+          N("The first clause says the train followed its schedule, which calls for on time rather than in time.", "Vế đầu nói tàu chạy đúng lịch, nên cần on time thay vì in time.", "La primera parte dice que el tren cumplió su horario; requiere on time, no in time.")],
+      },
+      { mode: "choice", prompt: "___ of the three-month audit, the consultants presented their findings; ___, the board decided to postpone the merger.",
+        options: ["In the end / At the end", "At the end / At the end", "In the end / In the end", "At the end / In the end"], answer: 3,
+        why: L("At the end locates the presentation at the close of the audit; in the end introduces the final outcome.", "At the end đặt buổi trình bày vào cuối cuộc kiểm toán; in the end nêu kết quả cuối cùng.", "At the end sitúa la presentación al terminar la auditoría; in the end introduce el resultado final."),
+        optionNotes: [N("In the end cannot take 'of the audit'; at the end without an 'of' phrase does not mean 'ultimately' here.", "In the end không đi với 'of the audit'; at the end đứng một mình không mang nghĩa 'rốt cuộc' ở đây.", "In the end no admite 'of the audit'; at the end solo no significa 'finalmente' aquí."),
+          N("At the end of the audit is right first, but the board's final decision needs in the end.", "At the end of the audit đúng ở ô đầu, nhưng quyết định cuối cùng của hội đồng cần in the end.", "At the end of the audit funciona primero, pero la decisión final requiere in the end."),
+          N("In the end of the audit is ungrammatical: a named period takes at the end of.", "In the end of the audit sai cấu trúc: khi theo sau là một giai đoạn xác định, dùng at the end of.", "In the end of the audit no es gramatical: ante un período concreto se usa at the end of."),
+          null],
+      },
+      { mode: "gap", prompt: "Choose 'in' or 'for': The consultant will work with the hospital ___ two weeks, from 1 to 14 June, before moving to another project.", accepted: ["for"],
+        why: L("For measures the duration of the work; in two weeks would mean two weeks from now.", "For chỉ khoảng thời gian làm việc; in two weeks nghĩa là hai tuần nữa tính từ bây giờ.", "For mide la duración del trabajo; in two weeks significaría dentro de dos semanas.") },
+      { mode: "order", answer: "By the end of May, most applicants will have heard from us.",
+        why: L("By the end of May sets the latest time for something to happen; in the end would mean finally.", "By the end of May là hạn muộn nhất để việc xảy ra; in the end nghĩa là rốt cuộc.", "By the end of May marca el plazo máximo; in the end significaría finalmente.") },
+      { mode: "error", parts: ["Until Friday at 5 p.m.,", "the legal team must receive the signed contract", "so it can file the papers that evening."], wrong: 0,
+        fix: "By Friday at 5 p.m., the legal team must receive the signed contract so it can file the papers that evening.",
+        why: L("By gives the latest acceptable deadline; until describes something continuing up to a time.", "By chỉ hạn chót phải hoàn thành; until chỉ việc tiếp diễn đến một thời điểm.", "By fija la fecha límite; until indica una situación que continúa hasta entonces.") },
+      { mode: "error", parts: ["The finance committee discussed the revised budget", "on last Tuesday", "and approved the final version this morning."], wrong: 1,
+        fix: "The finance committee discussed the revised budget last Tuesday and approved the final version this morning.",
+        why: L("Last Tuesday needs no preposition, just like next week, every day and this morning.", "Last Tuesday không cần giới từ, tương tự next week, every day và this morning.", "Last Tuesday no lleva preposición, igual que next week, every day y this morning.") },
+      { mode: "error", parts: ["At the corner of Pine and Oak,", "the architect asked us to place the cabinet", "on the corner of the office, against two adjoining walls."], wrong: 2,
+        fix: "At the corner of Pine and Oak, the architect asked us to place the cabinet in the corner of the office, against two adjoining walls.",
+        why: L("At the corner gives a street location; the cabinet sits inside the room's corner, so use in the corner there.", "At the corner chỉ vị trí ở góc giao lộ; tủ nằm bên trong góc phòng nên ở đó phải dùng in the corner.", "At the corner indica un lugar en el cruce; el armario está dentro de la esquina de la habitación, así que allí se usa in the corner.") },
+      { mode: "choice", prompt: "The research team will arrive ___ Rome ___ the morning of 5 May, then take a train to the conference venue outside the city.",
+        options: ["at / on", "in / on", "in / in", "at / in"], answer: 1,
+        why: L("Arrive in is used for a city; on specifies the morning of a particular date.", "Arrive in dùng với thành phố; on dùng cho buổi sáng của một ngày cụ thể.", "Arrive in se usa con una ciudad; on señala la mañana de una fecha concreta."),
+        optionNotes: [N("Arrive at names a specific place such as the station, not the city of Rome.", "Arrive at chỉ một địa điểm cụ thể như nhà ga, không dùng với thành phố Rome.", "Arrive at señala un lugar concreto, como la estación, no la ciudad de Roma."),
+          null,
+          N("In the morning is general; a specified date needs on the morning of 5 May.", "In the morning chỉ buổi sáng nói chung; có ngày cụ thể thì dùng on the morning of 5 May.", "In the morning es general; una fecha concreta requiere on the morning of 5 May."),
+          N("Arrive at does not fit a city, and in does not fit the morning of a specified date.", "Arrive at không dùng với thành phố; in không dùng với buổi sáng của một ngày cụ thể.", "Arrive at no corresponde a una ciudad, e in no corresponde a la mañana de una fecha concreta.")],
+      },
     ],
   }),
   point({
