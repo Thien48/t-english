@@ -704,3 +704,7 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 - AI-003 re-review at daf5157: all criteria met. V1 and V2 recorded, status `completed`, five Low follow-ups listed in the V2 evidence.
 - Follow-ups 1 and 2 fixed: `--settings` pins the attachment and memory switches; the canary now qualifies unlisted versions and checks input tokens (passes protected, fails unprotected). Manual eval command added (`AI_LIVE_EVAL`, `tests/unit/ai-eval-live.test.ts`); no eval has been run. AI tests 230 pass.
 - Live v1/v2 comparison run (development 1 run, holdout 3 runs, claude-haiku-5-5). Holdout identical at 100% for both; v2 costs about a third more; v1 stays the default. AI-005 V1 re-recorded and V3 recorded, status `completed`. Next useful step: harder eval cases.
+
+## 2026-12-23 — AI-006: stage 0 probe
+
+- Feature added. Probe of `--effort` and `--json-schema` on claude 2.1.112 (details in `docs/ai-prompting-checklist.md`). No code changed; no verification evidence recorded.

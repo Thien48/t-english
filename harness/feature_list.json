@@ -17124,6 +17124,75 @@
       ]
     },
     {
+      "id": "AI-006",
+      "name": "Structured outputs and an effort sweep for the writing corrector",
+      "description": "Mode: STRICT (it changes the arguments of the locked-down claude -p process). Closes the two open Prompting DoD items: PE12 (machine-read output is schema-enforced at call time, with cannot_assess as the escape hatch and the code checks kept) and PE07/08 (reasoning effort is chosen per route from a sweep on the evaluation set). No route, no UI. Stage 0 is a small probe of the two CLI flags before any code changes.",
+      "priority": "P1",
+      "status": "in_progress",
+      "dependencies": [
+        "AI-003",
+        "AI-005"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AI-006-AC1",
+          "description": "The request can carry an optional effort level and an optional JSON schema; the CLI adapter passes them as flags it has checked in `claude --help`, and refuses a CLI version that is not qualified."
+        },
+        {
+          "id": "AI-006-AC2",
+          "description": "With both flags the process stays locked down: the @path canary passes and no tool that reads, writes, runs or reaches the network is enabled."
+        },
+        {
+          "id": "AI-006-AC3",
+          "description": "The corrector sends a schema derived from the zod schema; the output validator still applies the schema and every business rule to the answer before it is used."
+        },
+        {
+          "id": "AI-006-AC4",
+          "description": "An effort sweep on the development split records quality, cost and latency per level; an ADR states the level chosen for the writing-feedback route and why tagged reasoning is not used."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AI-006-V1",
+          "description": "Unit tests for the new request fields, argument construction, result parsing and latency metrics, plus scoped lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AI-006-AC1",
+            "AI-006-AC3"
+          ]
+        },
+        {
+          "id": "AI-006-V2",
+          "description": "Security review of the changed process boundary, including the live canary with the new flags.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "AI-006-AC1",
+            "AI-006-AC2"
+          ]
+        },
+        {
+          "id": "AI-006-V3",
+          "description": "Live effort sweep and structured-output run on the development split, then the holdout once with the chosen settings.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "AI-006-AC3",
+            "AI-006-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "docs/ai-prompting-checklist.md",
+          "observation": "Stage 0 probe (2026-12-23, claude 2.1.112, claude-haiku-5-5, 7 billed calls, one sample each): --effort is not sent unless CLAUDE_CODE_ALWAYS_ENABLE_EFFORT=1 (checked with a local capture server); --json-schema adds a StructuredOutput tool, 2 turns, data in structured_output; a top-level oneOf is rejected with 400, a flat object works; the @path canary held with both flags. The AI-003 canary counts only input_tokens, which caching makes blind: fix in stage 1. No code changed."
+        }
+      ]
+    },
+    {
       "id": "VOCAB-023",
       "name": "Vocabulary gap audit (read-only)",
       "description": "Mode: FAST. Phase 0 of the vocabulary enrichment. A read-only script reports, per level and part of speech, which word-set rows lack which information, so the AI pass in VOCAB-024 has a baseline to beat. It calls no model and changes no data.",
