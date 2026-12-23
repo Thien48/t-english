@@ -16746,7 +16746,7 @@
       "name": "AI foundation: provider contract, budget ledger, kill switch",
       "description": "Mode: STRICT. First slice of docs/AI-Feedback-Coach-15-Day-Plan.md. Server-only building blocks for later AI features (WRITING-002, SPEAKING-002): a provider contract with a deterministic fake provider, a spend ledger with per-run and total caps, a kill switch and server-only configuration, a bounded retry policy and privacy-safe tracing. No live provider, no SDK dependency, no route and no UI in this feature.",
       "priority": "P1",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "ARCH-002"
       ],
@@ -16810,9 +16810,33 @@
           "scope": "FE/src/server/ai/budget.ts; FE/src/server/ai/call.ts; FE/src/server/ai/config.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/retry.ts; FE/src/server/ai/trace.ts; FE/tests/support/fake-provider.ts; FE/tests/unit/ai-foundation.test.ts; docs/decisions/0008-ai-001-ai-foundation.md; sorted path + NUL + bytes + NUL SHA-256 (all of these paths are unchanged from HEAD).",
           "command": "npm test -- tests/unit/ai-foundation.test.ts; npx eslint --max-warnings 0 <the AI-001 source and test files above>; npm run typecheck",
           "summary": "PASS. 36 unit tests in ai-foundation.test.ts (contract, pricing, reservations including parallel calls, configuration and kill switch, retry policy, trace redaction, integrated call path); scoped lint has no warnings; typecheck passes. The full unit suite and browser checks were not run (server-only code, no UI)."
+        },
+        {
+          "requirement_id": "AI-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-23T08:19:43Z",
+          "revision": "9f97f7a4dcd6fd284b28fec69a64ca38a177a774",
+          "working_tree": "dirty",
+          "diff_fingerprint": "be485169f431c3fa8e835efa7ac3e65e416f9c2d440b185f7f8cf6b1a7273ec4",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/budget.ts; FE/src/server/ai/call.ts; FE/src/server/ai/config.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/retry.ts; FE/src/server/ai/trace.ts; FE/tests/support/fake-provider.ts; FE/tests/unit/ai-foundation.test.ts; docs/decisions/0008-ai-001-ai-foundation.md; sorted path + NUL + bytes + NUL SHA-256 (call.ts, provider.ts, ai-foundation.test.ts and the ADR carry the V2 review fixes, uncommitted at the time of checking).",
+          "command": "npm test -- tests/unit/ai-foundation.test.ts; npx eslint --max-warnings 0 <the AI-001 source and test files above>; npm run typecheck",
+          "summary": "PASS after the V2 review fixes. 42 tests in ai-foundation.test.ts (36 before plus 6 negative tests; 5 of them fail on the previous call.ts), scoped lint without warnings, typecheck passes. 92 tests pass across the four AI test files. The full unit suite and browser checks were not run (server-only code, no UI)."
+        },
+        {
+          "requirement_id": "AI-001-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-23T08:19:43Z",
+          "revision": "9f97f7a4dcd6fd284b28fec69a64ca38a177a774",
+          "working_tree": "dirty",
+          "diff_fingerprint": "be485169f431c3fa8e835efa7ac3e65e416f9c2d440b185f7f8cf6b1a7273ec4",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/budget.ts; FE/src/server/ai/call.ts; FE/src/server/ai/config.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/retry.ts; FE/src/server/ai/trace.ts; FE/tests/support/fake-provider.ts; FE/tests/unit/ai-foundation.test.ts; docs/decisions/0008-ai-001-ai-foundation.md; sorted path + NUL + bytes + NUL SHA-256 (call.ts, provider.ts, ai-foundation.test.ts and the ADR carry the V2 review fixes, uncommitted at the time of checking).",
+          "procedure": "Read-only security, privacy and cost review by the tenglish-security-reviewer subagent of the committed AI-001 code at 31960e1 against AC1 to AC5 (server-only configuration, redaction, budget caps, kill switch, retry). Findings 1 to 3 were confirmed by reading call.ts, fixed and covered by new tests. The remaining findings 4 to 10 were not independently verified by the author and are not fixed: they are listed as follow-ups in ADR 0008. The fixed code was not re-reviewed by the subagent. The user agreed in chat on 2026-12-23 to record V2 on this basis.",
+          "summary": "PASS with follow-ups. No confirmed defect broke AC2, AC3 or AC5 outright; three medium defects (a malformed provider response leaking its hold, raw errors treated as unbilled, no harness-enforced timeout) are fixed. Seven low and medium points remain as accepted follow-ups for the first route or live adapter (config trusted at the call boundary, caps soft by one call, non-finite retry-after, shared-spend trace cost, caller-supplied trace id, NEXT_PUBLIC_ name pattern, per-attempt re-read of enabled only)."
         }
       ],
-      "blocked_reason": "V1 automated checks pass (2026-12-23); waiting on V2: the security, privacy and cost review of the foundation has no recorded evidence yet. ADR 0008 mentions an independent review of the first draft, but its procedure and result are not in the tracking file.",
+      "blocked_reason": null,
       "existing_implementation": []
     },
     {

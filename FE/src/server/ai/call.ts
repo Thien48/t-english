@@ -1,7 +1,7 @@
 import "server-only";
 import { BudgetError, maxCallCostMicroUsd, type BudgetStatus, type Ledger } from "./budget";
 import type { AiConfig, AiDisabledReason } from "./config";
-import { AiProviderError, type AiProvider, type AiRequest, type AiResponse } from "./provider";
+import { AiProviderError, type AiErrorKind, type AiProvider, type AiRequest, type AiResponse } from "./provider";
 import { withRetry, type RetryDependencies } from "./retry";
 import type { TraceEvent, TraceStatus, Tracer } from "./trace";
 
@@ -39,6 +39,8 @@ const inputBytes = (request: AiRequest): number =>
 
 // A stop that must not be retried and already carries the result to return.
 class Stop extends Error { constructor(readonly result: AiCallResult) { super("stop"); } }
+// Failure kinds whose attempt may still have been billed.
+const chargedWhenFailed: ReadonlySet<AiErrorKind> = new Set(["timeout", "unknown"]);
 
 export async function callModel(deps: AiCallDependencies, request: AiRequest, meta: AiCallMeta): Promise<AiCallResult> {
   const started = deps.now();
@@ -73,15 +75,31 @@ export async function callModel(deps: AiCallDependencies, request: AiRequest, me
       if (!current.enabled) throw new Stop({ status: "disabled", reason: current.reason });
       const hold = deps.ledger.reserve(worstCase); // synchronous: parallel calls cannot all pass the same check
       if (!hold) throw new Stop({ status: "budget_exhausted" });
+      const signal = AbortSignal.timeout(attemptTimeoutMs);
       let response: AiResponse;
       try {
-        response = await deps.provider.complete(request, AbortSignal.timeout(attemptTimeoutMs));
+        // The harness enforces the timeout itself: a provider that ignores the signal and never answers would otherwise hang the
+        // call and keep its hold forever. The late result of the losing promise is ignored (and its rejection swallowed).
+        const attempt = deps.provider.complete(request, signal);
+        attempt.catch(() => undefined);
+        const timedOut = new Promise<never>((_resolve, reject) => { signal.addEventListener("abort", () => reject(new AiProviderError("timeout")), { once: true }); });
+        response = await Promise.race([attempt, timedOut]);
       } catch (error) {
-        // A client-side timeout may still have been billed with unknown usage: charge the worst case. Other failures were not billed.
-        if (error instanceof AiProviderError && error.kind === "timeout") hold.settleWorstCase(); else hold.release();
-        throw error;
+        // Only an error the provider reported before doing any work is known to be unbilled. A timeout, an unknown error and
+        // anything that is not an AiProviderError (a raw AbortError, a network error) may have been billed with unknown usage,
+        // so those are charged at the held worst case. After our own timeout every error counts as a timeout, and may be retried.
+        const kind: AiErrorKind = signal.aborted ? "timeout" : error instanceof AiProviderError ? error.kind : "unknown";
+        if (chargedWhenFailed.has(kind)) hold.settleWorstCase(); else hold.release();
+        throw signal.aborted && !(error instanceof AiProviderError && error.kind === "timeout") ? new AiProviderError("timeout") : error;
       }
-      const settled = hold.settle(request.model, response.usage);
+      let settled: ReturnType<typeof hold.settle>;
+      try {
+        // A provider may resolve with something that is not a response (undefined, {}). Unusable usage is charged at the worst case.
+        settled = hold.settle(request.model, (response as AiResponse | null | undefined)?.usage as AiResponse["usage"]);
+      } catch {
+        hold.settleWorstCase(); // never leave a hold behind: it would count against the shared budget forever
+        throw new Stop({ status: "failed", kind: "invalid_usage" });
+      }
       if (!settled.usageValid) throw new Stop({ status: "failed", kind: "invalid_usage" });
       return { response, settled };
     }, deps.retry);

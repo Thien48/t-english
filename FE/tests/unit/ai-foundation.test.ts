@@ -309,6 +309,71 @@ describe("AI-001 callModel integration", () => {
     }
   });
 
+  // V2 review findings 1 to 3 (2026-12-23): a hold must never outlive its attempt, and only known-unbilled failures are free.
+  it("settles the hold when the provider resolves with something that is not a response", async () => {
+    for (const reply of [undefined, null, {}, { text: "x" }, 5, "text"]) {
+      const provider: AiProvider = { name: "malformed", complete: async () => reply as never };
+      const { deps } = build([], { provider });
+      expect(await callModel(deps, request, meta)).toEqual({ status: "failed", kind: "invalid_usage" });
+      expect(deps.ledger.snapshot()).toMatchObject({ runSpentMicroUsd: worstCase, inflightMicroUsd: 0 });
+      expect(await callModel(deps, request, meta)).toEqual({ status: "budget_exhausted" }); // fails closed, like unusable usage
+    }
+  });
+
+  it("charges the worst case for an error that is not a typed provider error, and for an unknown one", async () => {
+    const raw: Error[] = [new Error("ECONNRESET"), new DOMException("The operation was aborted", "AbortError"), new TypeError("fetch failed")];
+    for (const error of raw) {
+      const provider: AiProvider = { name: "raw", complete: async () => { throw error; } };
+      const { deps } = build([], { provider });
+      expect(await callModel(deps, request, meta)).toEqual({ status: "failed", kind: "unknown" });
+      expect(deps.ledger.snapshot()).toMatchObject({ runSpentMicroUsd: worstCase, inflightMicroUsd: 0 });
+    }
+    const unknown = build([fakeFailure("unknown")]);
+    expect(await callModel(unknown.deps, request, meta)).toEqual({ status: "failed", kind: "unknown" });
+    expect(unknown.deps.ledger.snapshot().runSpentMicroUsd).toBe(worstCase);
+  });
+
+  it("stops waiting for a provider that ignores the abort signal, charges the attempt and keeps retrying within the limit", async () => {
+    const provider: AiProvider = { name: "hung", complete: () => new Promise<AiResponse>(() => undefined) };
+    const { deps } = build([], { provider, attemptTimeoutMs: 15 });
+    expect(await callModel(deps, request, meta)).toEqual({ status: "failed", kind: "timeout" });
+    expect(deps.ledger.snapshot()).toMatchObject({ runSpentMicroUsd: worstCase * 4, inflightMicroUsd: 0 }); // first try and three retries
+  });
+
+  it("treats a raw abort error after the harness timeout as a timeout, and ignores a late answer", async () => {
+    const provider: AiProvider = {
+      name: "late",
+      complete: (_request, signal) => new Promise<AiResponse>((resolve, reject) => {
+        signal?.addEventListener("abort", () => { reject(new DOMException("aborted", "AbortError")); resolve({ text: "late", usage: { inputTokens: 1, outputTokens: 1 }, stopReason: "end_turn" }); });
+      }),
+    };
+    const { deps, provider: _unused } = build([], { provider, attemptTimeoutMs: 15 });
+    void _unused;
+    expect(await callModel(deps, request, meta)).toEqual({ status: "failed", kind: "timeout" });
+    expect(deps.ledger.snapshot()).toMatchObject({ runSpentMicroUsd: worstCase * 4, inflightMicroUsd: 0 });
+  });
+
+  it("does not let a late rejection of an abandoned attempt escape as an unhandled rejection", async () => {
+    const unhandled: unknown[] = [];
+    const listener = (reason: unknown) => { unhandled.push(reason); };
+    process.on("unhandledRejection", listener);
+    try {
+      const provider: AiProvider = { name: "slow-fail", complete: () => new Promise<AiResponse>((_resolve, reject) => { setTimeout(() => reject(new Error("late failure")), 40); }) };
+      const { deps } = build([], { provider, attemptTimeoutMs: 10, retry: { sleep: async () => undefined, random: () => 0, policy: { maxRetries: 0, baseDelayMs: 0, maxDelayMs: 0, maxRetryAfterMs: 0 } } });
+      expect(await callModel(deps, request, meta)).toEqual({ status: "failed", kind: "timeout" });
+      await new Promise(resolve => setTimeout(resolve, 80));
+      expect(unhandled).toEqual([]);
+    } finally { process.off("unhandledRejection", listener); }
+  });
+
+  it("still releases the hold for failures the provider reported before doing any work", async () => {
+    for (const kind of ["invalid_request", "authentication", "permission", "rate_limit", "overloaded", "server_error", "refusal"] as const) {
+      const { deps } = build([fakeFailure(kind), fakeFailure(kind), fakeFailure(kind), fakeFailure(kind)]);
+      await callModel(deps, request, meta);
+      expect(deps.ledger.snapshot()).toMatchObject({ runSpentMicroUsd: 0, inflightMicroUsd: 0 });
+    }
+  });
+
   it("re-checks the budget before every retry, so retries cannot exceed the cap", async () => {
     const { provider, deps } = build([fakeFailure("timeout"), fakeReply("never used")], {}, { run: worstCase + 10, total: 200_000 });
     expect(await callModel(deps, request, meta)).toEqual({ status: "budget_exhausted" });

@@ -29,7 +29,9 @@ export class AiProviderError extends Error {
   }
 }
 
-// Adapters must honour `signal` (the harness aborts each attempt after a timeout) and map an abort to AiProviderError("timeout").
+// Adapters should honour `signal` (the harness aborts each attempt after a timeout) and map an abort to AiProviderError("timeout").
+// The harness does not rely on it: it stops waiting at the timeout itself, and it charges any error that is not a known-unbilled
+// AiProviderError at the worst case.
 export interface AiProvider {
   readonly name: string;
   complete(request: AiRequest, signal?: AbortSignal): Promise<AiResponse>;
