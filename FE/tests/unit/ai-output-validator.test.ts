@@ -124,3 +124,46 @@ describe("links and markup in a corrected phrase", () => {
     }
   });
 });
+
+describe("V2 review findings on the answer", () => {
+  const dog = "I has a dog";
+  const answer = (quote: string, corrected: string, explanation = "Use have with I.") =>
+    JSON.stringify({ status: "ok", corrections: [{ quote, corrected, category: "grammar", explanation }] });
+  const unsafe = { ok: false, reason: "unsafe_content" };
+
+  it("refuses text glued to a quoted link, and attributes added after a quoted tag", () => {
+    const url = "See https://school.example now";
+    for (const glue of ["'@evil.test/login", "\"@evil.test/login", "’@evil.test", "<@evil.test", ".evil.test", "@evil.test"]) {
+      expect(validateWritingFeedback(answer(url, `See https://school.example${glue} now`), url)).toMatchObject(unsafe);
+    }
+    for (const [quote, corrected] of [
+      ["I type <img alt=\"> yesterday", "I typed <img alt=\">\" src=x onerror=alert(1)> yesterday"],
+      ["I type <img alt=\"> yesterday", "I typed <img alt=\">\" src=x onerror=alert(1)"],
+      ["I type <a title=\">", "I typed <a title=\"> href=javascript:alert(1)>"],
+    ] as const) {
+      expect(validateWritingFeedback(answer(quote, corrected), quote)).toMatchObject(unsafe);
+    }
+  });
+
+  it("refuses other link forms and look-alikes, in the explanation and in the correction", () => {
+    for (const link of ["javascript:alert(1)", "data:text/html;base64,AAAA", "//evil.example/login", "ftp://evil.example/x", "mailto:a@evil.example", "https:/evil.example",
+      "https:\\\\evil.example", "[here][1] [1]: evil", "ｈttps://evil.example", "https：//evil.example", "ｗｗｗ.evil.example", "www。evil。example", "h\u200Cttps://evil.example"]) {
+      expect(validateWritingFeedback(answer(dog, "I have a dog", `See ${link}`), dog), link).toMatchObject(unsafe);
+      expect(validateWritingFeedback(answer(dog, `I have a dog ${link}`), dog), link).toMatchObject(unsafe);
+    }
+  });
+
+  it("accepts ordinary prose that only looks a little like a link", () => {
+    for (const fine of ["Note the data: it is plural.", "Use and//or sparingly.", "3 < 4 is read as three is less than four.", "Write e.g. or i.e. with dots.", "Good 👨‍👩‍👧 ❤️"]) {
+      expect(validateWritingFeedback(answer(dog, "I have a dog", fine), dog).ok, fine).toBe(true);
+    }
+  });
+
+  it("refuses hidden and direction-changing characters, including a change that is only invisible", () => {
+    for (const hidden of ["\u202E", "\u2066", "\u0000", "\u001B", "\u0085", "\u200B", "\u00AD", "\u2060", "\u{E0041}", "\u{E0101}", "\u200D\u200D\u200D"]) {
+      expect(validateWritingFeedback(answer(dog, "I have a dog", `Fine.${hidden}`), dog)).toMatchObject(unsafe);
+      expect(validateWritingFeedback(answer(dog, `I has a dog${hidden}`), dog)).toMatchObject(unsafe);
+    }
+    expect(validateWritingFeedback(answer(dog, "I has\u200D a dog"), dog)).toMatchObject({ ok: false, reason: "no_change" });
+  });
+});

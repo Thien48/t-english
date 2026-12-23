@@ -48,3 +48,19 @@ describe("input validator", () => {
     expect(JSON.stringify(validateInput({ ...valid, text: secret }))).not.toContain("SECRET");
   });
 });
+
+describe("V2 review findings on the input", () => {
+  const check = (text: string) => validateInput({ text, level: "B1", locale: "en" });
+
+  it("refuses C1 controls, supplementary variation selectors, format controls and runs of joiners", () => {
+    for (const hidden of ["\u0085", "\u009F", "\u206A", "\uFFF9", "\u{E0101}", "\u200C\u200D\u200C"]) {
+      expect(check(`hi${hidden}there`)).toEqual({ ok: false, reason: "invalid_characters" });
+    }
+  });
+
+  it("removes stray zero-width characters and keeps what emoji need", () => {
+    expect(check("I\u200B li\u00ADke\uFEFF tea\u2060.")).toMatchObject({ ok: true, value: { text: "I like tea." } });
+    expect(check("\u200B\u2060")).toEqual({ ok: false, reason: "empty_text" });
+    expect(check("My family 👨‍👩‍👧 ❤️")).toMatchObject({ ok: true, value: { text: "My family 👨‍👩‍👧 ❤️" } });
+  });
+});

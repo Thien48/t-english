@@ -20,7 +20,7 @@ Every model call goes through one function, `callModel`, in this order: per atte
 
 ## Preconditions for any route that calls `callModel`
 
-`callModel` does not know the user. The ledger is shared, so before calling it a route must authenticate the caller, apply a per-user quota and obtain consent for any stored text; without a quota one user can empty the shared budget. The total cap lives in process memory: persist it (for example in the rate-limit table) before relying on it across restarts or instances. The model is chosen by the feature from an allow-list, never from client input. Input is limited to 200,000 UTF-8 bytes.
+`callModel` does not know the user. The ledger is shared, so before calling it a route must authenticate the caller, apply a per-user quota and obtain consent for any stored text; without a quota one user can empty the shared budget. The total cap lives in process memory: persist it (for example in the rate-limit table) before relying on it across restarts or instances. The model is chosen by the feature from an allow-list, never from client input. Input is limited to 200,000 UTF-8 bytes. Whatever displays corrector feedback must render `quote`, `corrected` and `explanation` as plain text: no HTML, no markdown, no automatic links, each field direction-isolated (AI-005). The link filter in the output validator is a second layer, not a substitute.
 
 ## Out of scope for AI-001
 
