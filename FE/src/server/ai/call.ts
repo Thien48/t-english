@@ -89,13 +89,15 @@ export async function callModel(deps: AiCallDependencies, request: AiRequest, me
         // anything that is not an AiProviderError (a raw AbortError, a network error) may have been billed with unknown usage,
         // so those are charged at the held worst case. After our own timeout every error counts as a timeout, and may be retried.
         const kind: AiErrorKind = signal.aborted ? "timeout" : error instanceof AiProviderError ? error.kind : "unknown";
-        if (chargedWhenFailed.has(kind)) hold.settleWorstCase(); else hold.release();
+        const reported = error instanceof AiProviderError ? error.reportedCostMicroUsd : undefined;
+        if (chargedWhenFailed.has(kind)) hold.settleWorstCase(reported); else hold.release(reported);
         throw signal.aborted && !(error instanceof AiProviderError && error.kind === "timeout") ? new AiProviderError("timeout") : error;
       }
       let settled: ReturnType<typeof hold.settle>;
       try {
         // A provider may resolve with something that is not a response (undefined, {}). Unusable usage is charged at the worst case.
-        settled = hold.settle(request.model, (response as AiResponse | null | undefined)?.usage as AiResponse["usage"]);
+        const answered = response as AiResponse | null | undefined;
+        settled = hold.settle(request.model, answered?.usage as AiResponse["usage"], answered?.reportedCostMicroUsd);
       } catch {
         hold.settleWorstCase(); // never leave a hold behind: it would count against the shared budget forever
         throw new Stop({ status: "failed", kind: "invalid_usage" });

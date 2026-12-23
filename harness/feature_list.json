@@ -16834,6 +16834,18 @@
           "scope": "FE/src/server/ai/budget.ts; FE/src/server/ai/call.ts; FE/src/server/ai/config.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/retry.ts; FE/src/server/ai/trace.ts; FE/tests/support/fake-provider.ts; FE/tests/unit/ai-foundation.test.ts; docs/decisions/0008-ai-001-ai-foundation.md; sorted path + NUL + bytes + NUL SHA-256 (call.ts, provider.ts, ai-foundation.test.ts and the ADR carry the V2 review fixes, uncommitted at the time of checking).",
           "procedure": "Read-only security, privacy and cost review by the tenglish-security-reviewer subagent of the committed AI-001 code at 31960e1 against AC1 to AC5 (server-only configuration, redaction, budget caps, kill switch, retry). Findings 1 to 3 were confirmed by reading call.ts, fixed and covered by new tests. The remaining findings 4 to 10 were not independently verified by the author and are not fixed: they are listed as follow-ups in ADR 0008. The fixed code was not re-reviewed by the subagent. The user agreed in chat on 2026-12-23 to record V2 on this basis.",
           "summary": "PASS with follow-ups. No confirmed defect broke AC2, AC3 or AC5 outright; three medium defects (a malformed provider response leaking its hold, raw errors treated as unbilled, no harness-enforced timeout) are fixed. Seven low and medium points remain as accepted follow-ups for the first route or live adapter (config trusted at the call boundary, caps soft by one call, non-finite retry-after, shared-spend trace cost, caller-supplied trace id, NEXT_PUBLIC_ name pattern, per-attempt re-read of enabled only)."
+        },
+        {
+          "requirement_id": "AI-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-23T09:07:41Z",
+          "revision": "8bf95715dabac749e588038dab2adb9df7db868b",
+          "working_tree": "dirty",
+          "diff_fingerprint": "42089b444a40f401779c51abcb34c52a2396fb915c1f0cb8de43437653378aea",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/budget.ts; FE/src/server/ai/call.ts; FE/src/server/ai/config.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/retry.ts; FE/src/server/ai/trace.ts; FE/tests/support/fake-provider.ts; FE/tests/unit/ai-foundation.test.ts; docs/decisions/0008-ai-001-ai-foundation.md; sorted path + NUL + bytes + NUL SHA-256 (budget.ts, call.ts and provider.ts carry the AI-003 cost change, uncommitted at the time of checking).",
+          "command": "npm test -- tests/unit/ai-foundation.test.ts; npx eslint --max-warnings 0 <the AI-001 source and test files above>; npm run typecheck",
+          "summary": "PASS after adding provider-reported cost to provider.ts, budget.ts and call.ts for AI-003 (and the earlier AI-005 trace fields). ai-foundation.test.ts passes, 222 tests pass across the ten AI test files, scoped lint has no warnings, typecheck passes. Full unit and browser suites not run (server-only code)."
         }
       ],
       "blocked_reason": null,
@@ -16844,7 +16856,7 @@
       "name": "Local claude -p provider adapter",
       "description": "Mode: STRICT. Third slice of docs/AI-Feedback-Coach-15-Day-Plan.md (local-only mode). A live AiProvider that runs Claude Code non-interactively for personal practice on the developer's machine. Needed before any prompt can be measured against a real model. Adds no route and no UI.",
       "priority": "P1",
-      "status": "pending",
+      "status": "in_progress",
       "dependencies": [
         "AI-001"
       ],
@@ -16892,7 +16904,16 @@
       ],
       "verification_evidence": [],
       "blocked_reason": null,
-      "existing_implementation": []
+      "existing_implementation": [
+        {
+          "path": "FE/src/server/ai/call.ts",
+          "observation": "Spike 2026-12-23 (claude 2.1.112, synthetic text, no adapter code yet): the locked-down flags give no tools, MCP, slash commands or plugins, and a planted project CLAUDE.md and hooks were not loaded (user-level CLAUDE.md not tested: none exists). The CLI still injects the account email, date and budget note into context. CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 removes memory paths. CLAUDE_CODE_MAX_OUTPUT_TOKENS works with MAX_THINKING_TOKENS=0; on overflow the CLI retried internally (4x output tokens) and also called another model. Errors keep subtype 'success' with is_error true and api_error_status. total_cost_usd equalled the price table on normal claude-haiku-5-5 calls."
+        },
+        {
+          "path": "FE/src/server/ai/providers/claude-cli.ts",
+          "observation": "Phase 1 written: locked-down adapter, fake-process tests (ai-claude-cli.test.ts), two real smoke calls passed (answer, and max_tokens overflow). ADR 0009. V1 and V2 of AI-003 not recorded yet; uncommitted."
+        }
+      ]
     },
     {
       "id": "AI-005",

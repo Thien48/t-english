@@ -696,3 +696,6 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 - V2 findings fixed (shared hidden-character list, word-level link check, stricter tag rule, matrix and ADR 0008 corrected; AI tests 204/204, lint, typecheck). Not fixed: returned quote may differ in whitespace from the learner's text; overlapping quotes are accepted; no length bound on `corrected` relative to `quote`. Re-review pending.
 - V2 second pass at 6d07892 found a regression from that commit (hidden characters accepted in `quote`), a bypass of the word-level link check and smaller gaps. Fixed; AI tests 208/208, lint, typecheck. Third pass pending before V1/V2 evidence.
 - V2 third pass at e5badf8: AC2 and AC6 met. AI-005 V1 (208 tests, lint, typecheck) and V2 recorded; status `blocked` on V3 (live v1/v2 comparison, needs AI-003). Not measured: prompt quality with a live model (AI-003).
+
+## 2026-12-23 — AI-003 phase 1 (local `claude -p` adapter)
+- Phase 0 spike and adapter written; the account email is added to every call by the CLI (accepted by the user for local use). Ledger now records the larger of reported and computed cost (AI-001 V1 re-recorded). AI tests 222/222, lint, typecheck. Uncommitted. Next: AI-003 V1 evidence and V2 security review, then the v1/v2 holdout run.

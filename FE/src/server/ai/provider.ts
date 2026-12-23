@@ -8,7 +8,8 @@ export type AiRequest = Readonly<{ model: string; system?: string; messages: rea
 // separate buckets (never subsets of inputTokens), each priced on its own.
 export type AiUsage = Readonly<{ inputTokens: number; outputTokens: number; cacheReadTokens?: number; cacheWriteTokens?: number }>;
 export type AiStopReason = "end_turn" | "max_tokens" | "refusal" | "tool_use";
-export type AiResponse = Readonly<{ text: string; usage: AiUsage; stopReason: AiStopReason }>;
+/** `reportedCostMicroUsd` is the provider's own figure, when it gives one; the ledger records the larger of it and the price table. */
+export type AiResponse = Readonly<{ text: string; usage: AiUsage; stopReason: AiStopReason; reportedCostMicroUsd?: number }>;
 
 export type AiErrorKind =
   | "rate_limit" | "overloaded" | "server_error" | "timeout"
@@ -21,11 +22,14 @@ export const isTransient = (kind: AiErrorKind): boolean => transientKinds.has(ki
 export class AiProviderError extends Error {
   readonly kind: AiErrorKind;
   readonly retryAfterMs: number | undefined;
-  constructor(kind: AiErrorKind, retryAfterMs?: number) {
+  /** What the provider says the failed attempt cost, when it says. */
+  readonly reportedCostMicroUsd: number | undefined;
+  constructor(kind: AiErrorKind, retryAfterMs?: number, reportedCostMicroUsd?: number) {
     super(`AI provider error: ${kind}`); // never carries provider text, prompts or credentials
     this.name = "AiProviderError";
     this.kind = kind;
     this.retryAfterMs = retryAfterMs;
+    this.reportedCostMicroUsd = reportedCostMicroUsd;
   }
 }
 

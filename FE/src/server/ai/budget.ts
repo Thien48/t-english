@@ -71,12 +71,15 @@ export type Settlement = Readonly<{ costMicroUsd: number; status: BudgetStatus; 
 
 /** Money held for one in-flight attempt. Exactly one of settle, settleWorstCase or release takes effect; later calls are no-ops. */
 export interface Reservation {
-  /** Replaces the hold with the real cost. Unusable usage is charged at the held worst case and the ledger is closed (fail closed). */
-  settle(model: string, usage: AiUsage): Settlement;
+  /**
+   * Replaces the hold with the real cost: the larger of the price table and the provider's own figure. Unusable usage or figure
+   * is charged at the held worst case and the ledger is closed (fail closed).
+   */
+  settle(model: string, usage: AiUsage, reportedMicroUsd?: number): Settlement;
   /** Charges the whole hold: the attempt may have been billed but its usage is unknown (a client-side timeout). */
-  settleWorstCase(): void;
-  /** Gives the hold back: the attempt was not billed. */
-  release(): void;
+  settleWorstCase(reportedMicroUsd?: number): void;
+  /** Gives the hold back: the attempt was not billed. A cost the provider reports anyway is still recorded. */
+  release(reportedMicroUsd?: number): void;
 }
 
 export interface Ledger {
@@ -102,14 +105,18 @@ export function createLedger(options: Readonly<{ prices?: PriceTable; runCapMicr
       inflight += hold;
       let done = false;
       const finish = (charge: number) => { if (done) return false; done = true; inflight -= hold; run += charge; total += charge; return true; };
+      // A failed attempt's figure can only add to what we charge; a nonsense one is ignored.
+      const reportedCharge = (value: number | undefined): number => (value !== undefined && Number.isSafeInteger(value) && value > 0 ? value : 0);
       return {
-        settle(model, usage) {
+        settle(model, usage, reportedMicroUsd) {
           let spent: number, usageValid = true;
-          try { spent = costMicroUsd(prices, model, usage); } catch { spent = hold; usageValid = false; closed = true; }
+          try {
+            spent = Math.max(costMicroUsd(prices, model, usage), reportedMicroUsd === undefined ? 0 : safeCount(reportedMicroUsd, "reportedMicroUsd"));
+          } catch { spent = hold; usageValid = false; closed = true; }
           return finish(spent) ? { costMicroUsd: spent, status: status(), usageValid } : { costMicroUsd: 0, status: status(), usageValid };
         },
-        settleWorstCase() { finish(hold); },
-        release() { finish(0); },
+        settleWorstCase(reportedMicroUsd) { finish(Math.max(hold, reportedCharge(reportedMicroUsd))); },
+        release(reportedMicroUsd) { finish(reportedCharge(reportedMicroUsd)); },
       };
     },
     snapshot: () => ({ runSpentMicroUsd: run, totalSpentMicroUsd: total, inflightMicroUsd: inflight, runCapMicroUsd: runCap, totalCapMicroUsd: totalCap }),
