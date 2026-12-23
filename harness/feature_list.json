@@ -16899,7 +16899,7 @@
       "name": "Writing corrector: prompts, schema, validators and eval",
       "description": "Mode: STANDARD. D1 (Prompting) of docs/AI-Feedback-Coach-15-Day-Plan.md. Server-only building blocks for the writing corrector: a strict output schema, an output validator that treats the model's answer as untrusted, versioned prompt templates with strict rendering, and an eval with held-out and injection cases. No route, no UI, no stored learner text and no live model call (a live comparison waits for AI-003).",
       "priority": "P1",
-      "status": "completed",
+      "status": "blocked",
       "dependencies": [
         "AI-001"
       ],
@@ -16989,7 +16989,7 @@
           "summary": "PASS with limits. AC2 is met reading 'links' as the listed forms (others are recorded as limits in injection-matrix.md) and under quote-mark and whitespace normalization. AC6 is met. Accepted low points: the returned quote may differ in whitespace or stray characters from the learner's text, overlapping quotes are accepted, `corrected` has no length bound relative to `quote`, and a word joined to a link by a non-breaking space or a parenthesis makes the answer fail closed. No live model has run the cases."
         }
       ],
-      "blocked_reason": null,
+      "blocked_reason": "V3 (live comparison of prompt v1 and v2 on the holdout) needs the AI-003 adapter, which is pending. V1 and V2 passed at e5badf8.",
       "existing_implementation": [
         {
           "path": "FE/src/server/ai/schemas/writing-feedback.ts",
