@@ -1,9 +1,22 @@
 {
-  "comment": "Daily budgets count uncached input + output tokens per machine. Tune them to your plan; they are not the provider's quota.",
+  "comment": "Daily budgets count uncached input + output tokens per machine; they are not the provider's quota. Levels map task difficulty to a model and effort.",
   "agents": {
-    "claude": { "dailyTokenBudget": 1500000, "model": "claude-sonnet-5-6", "maxUsdPerRun": 2 },
-    "codex": { "dailyTokenBudget": 1500000, "model": null }
+    "claude": { "dailyTokenBudget": 1500000 },
+    "codex": { "dailyTokenBudget": 1500000 }
   },
-  "effortByMode": { "FAST": "low", "STANDARD": "medium", "STRICT": "high" },
+  "levels": {
+    "easy": {
+      "claude": { "model": "claude-sonnet-5-6", "effort": "low", "maxUsd": 1 },
+      "codex": { "model": "gpt-6.2-sol", "effort": "low" }
+    },
+    "normal": {
+      "claude": { "model": "claude-sonnet-5-6", "effort": "medium", "maxUsd": 2 },
+      "codex": { "model": "gpt-6.2-sol", "effort": "medium" }
+    },
+    "hard": {
+      "claude": { "model": "claude-opus-5-6", "effort": "high", "maxUsd": 5 },
+      "codex": { "model": "gpt-6.3-astra", "effort": "high" }
+    }
+  },
   "timeoutMinutes": 30
 }
