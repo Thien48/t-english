@@ -36,19 +36,19 @@ export async function correctWriting(
   const { text, level, locale } = checked.value;
 
   const template = getTemplate("corrector", options.promptVersion ?? correctorPromptVersion);
+  const ref = promptRef(template);
   const prompt = renderPrompt(template, { level, explanation_language: explanationLanguages[locale], learner_text: text });
   // The trace id is made here, not taken from the caller, so nothing a user chose can end up in a log line.
   const traceId = `corrector-${randomUUID()}`;
   const result = await callModel(deps, {
     model: options.model ?? correctorModel, system: prompt.system, messages: [{ role: "user", content: prompt.user }],
     maxOutputTokens: options.maxOutputTokens ?? defaultMaxOutputTokens,
-  }, { traceId, feature: correctorFeature });
+  }, { traceId, feature: correctorFeature, prompt: ref });
 
   if (result.status === "disabled") return { status: "disabled", reason: result.reason, traceId };
   if (result.status === "budget_exhausted") return { status: "budget_exhausted", traceId };
   if (result.status === "failed") return { status: "failed", kind: result.kind, traceId };
 
-  const ref = promptRef(template);
   const invalid = (reason: OutputRejection | "unexpected_stop"): CorrectorResult =>
     ({ status: "invalid_output", reason, prompt: ref, traceId, costMicroUsd: result.costMicroUsd });
   // A reply cut off by the token limit, or a refusal, is not an answer even if part of it parses.

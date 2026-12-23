@@ -17015,6 +17015,10 @@
           "observation": "10 tests for the schema; the validator has 15 in ai-output-validator.test.ts, all passing when written."
         },
         {
+          "path": "FE/src/server/ai/trace.ts",
+          "observation": "Step 9 (2026-12-23): callModel traces prompt id, version and SHA-256 passed by the corrector (all three or none, format-checked). Touches AI-001 files call.ts and trace.ts; AI tests 198/198, lint, typecheck pass. All nine D1 steps written; V1/V2 evidence not recorded yet."
+        },
+        {
           "path": "FE/src/server/ai/evals/injection-matrix.md",
           "observation": "Step 8 (2026-12-23): 10 cases, code-enforced vs prompt-only, verdicts checked by ai-injection-matrix.test.ts. Found and fixed: one link or tag anywhere in the learner text let any link or tag into `corrected`; now only those inside the quoted phrase pass. AI tests 194/194, lint, typecheck pass. V2 review not done."
         },

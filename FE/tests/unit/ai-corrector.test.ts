@@ -198,3 +198,25 @@ describe("corrector: privacy", () => {
     expect(first.traceId).not.toBe(second.traceId);
   });
 });
+
+describe("corrector: the trace names the prompt", () => {
+  const events = (lines: string[]) => lines.map(line => JSON.parse(line) as Record<string, unknown>);
+
+  it("logs template id, version and hash on success, rejected output and provider failure, without any text", async () => {
+    for (const script of [[reply(ok(fix()))], [reply("not json")], [fakeFailure("invalid_request")]]) {
+      const { deps, lines } = build(script);
+      await correctWriting(deps, input);
+      expect(events(lines)).toEqual([expect.objectContaining({ prompt_id: "corrector", prompt_version: 1, prompt_sha256: getTemplate("corrector", 1).sha256 })]);
+      expect(lines.join("")).not.toMatch(/school|weather|Hôm qua|careful English/);
+    }
+  });
+
+  it("names the version that was actually sent, also when the call is not made", async () => {
+    const second = build([reply(ok(fix()))]);
+    await correctWriting(second.deps, input, { promptVersion: 2 });
+    expect(events(second.lines)[0]).toMatchObject({ prompt_version: 2, prompt_sha256: getTemplate("corrector", 2).sha256 });
+    const off = build([], { readConfig: () => ({ enabled: false, reason: "not_enabled" }) });
+    await correctWriting(off.deps, input);
+    expect(events(off.lines)[0]).toMatchObject({ status: "disabled", prompt_version: 1 });
+  });
+});

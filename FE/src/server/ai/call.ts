@@ -3,7 +3,7 @@ import { BudgetError, maxCallCostMicroUsd, type BudgetStatus, type Ledger } from
 import type { AiConfig, AiDisabledReason } from "./config";
 import { AiProviderError, type AiErrorKind, type AiProvider, type AiRequest, type AiResponse } from "./provider";
 import { withRetry, type RetryDependencies } from "./retry";
-import type { TraceEvent, TraceStatus, Tracer } from "./trace";
+import type { TraceEvent, TracePrompt, TraceStatus, Tracer } from "./trace";
 
 // The single entry point every AI feature uses to reach a model (AI-001). Per attempt: re-check availability, hold the worst
 // case against the ledger, call the provider with a timeout, then settle. Features never call a provider directly.
@@ -26,7 +26,7 @@ export type AiCallDependencies = Readonly<{
   attemptTimeoutMs?: number;
   deadlineMs?: number;
 }>;
-export type AiCallMeta = Readonly<{ traceId: string; feature: string }>;
+export type AiCallMeta = Readonly<{ traceId: string; feature: string; prompt?: TracePrompt }>;
 
 export const maxInputBytes = 200_000;
 const defaultAttemptTimeoutMs = 60_000;
@@ -48,7 +48,7 @@ export async function callModel(deps: AiCallDependencies, request: AiRequest, me
   const finish = (result: AiCallResult, status: TraceStatus, extra: Partial<Pick<TraceEvent, "inputTokens" | "outputTokens" | "errorKind">> = {}): AiCallResult => {
     try { // tracing must never change the outcome of a call that may already have been paid for
       deps.tracer.record({ traceId: meta.traceId, feature: meta.feature, model: request.model, status, inputTokens: extra.inputTokens ?? 0, outputTokens: extra.outputTokens ?? 0,
-        costMicroUsd: deps.ledger.snapshot().runSpentMicroUsd - spentBefore, durationMs: deps.now() - started, ...(extra.errorKind === undefined ? {} : { errorKind: extra.errorKind }) });
+        costMicroUsd: deps.ledger.snapshot().runSpentMicroUsd - spentBefore, durationMs: deps.now() - started, ...(meta.prompt === undefined ? {} : { prompt: meta.prompt }), ...(extra.errorKind === undefined ? {} : { errorKind: extra.errorKind }) });
     } catch { /* ignore */ }
     return result;
   };

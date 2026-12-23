@@ -425,3 +425,28 @@ describe("AI-001 callModel integration", () => {
     expect(JSON.parse(second.lines[0] ?? "{}")).toMatchObject({ status: "budget_reached", trace_id: "trace-second-call" });
   });
 });
+
+describe("AI-005 prompt reference in traces", () => {
+  const event = { traceId: "trace-abcdef12", feature: "writing-feedback", model: "claude-haiku-5-5", status: "ok", inputTokens: 1, outputTokens: 1, costMicroUsd: 1, durationMs: 1 } as const;
+  const prompt = { id: "corrector", version: 1, sha256: "a".repeat(64) };
+  const logged = (value: unknown) => {
+    const lines: string[] = [];
+    createTracer(pino({ base: undefined }, { write: (line: string) => lines.push(line) })).record({ ...event, prompt: value as never });
+    return { line: lines.join(""), fields: Object.keys(JSON.parse(lines[0] ?? "{}") as object).filter(key => key.startsWith("prompt")) };
+  };
+
+  it("logs id, version and hash, and nothing else from the object", () => {
+    const { line, fields } = logged({ ...prompt, system: "secret system text" });
+    expect(JSON.parse(line)).toMatchObject({ prompt_id: "corrector", prompt_version: 1, prompt_sha256: prompt.sha256 });
+    expect(fields).toEqual(["prompt_id", "prompt_version", "prompt_sha256"]);
+    expect(line).not.toContain("secret");
+  });
+
+  it("drops the whole reference when any part is not what it should be", () => {
+    for (const bad of [{ ...prompt, id: "my essay about Alice" }, { ...prompt, version: 0 }, { ...prompt, version: 1.5 }, { ...prompt, version: "private" }, { ...prompt, sha256: "private text" }, { id: "corrector" }]) {
+      const { line, fields } = logged(bad);
+      expect(fields).toEqual([]);
+      expect(line).not.toMatch(/Alice|private/);
+    }
+  });
+});

@@ -10,14 +10,23 @@ const errorKinds: ReadonlySet<string> = new Set([
   "rate_limit", "overloaded", "server_error", "timeout", "invalid_request", "authentication", "permission", "refusal", "unknown",
   "budget_configuration", "invalid_usage", "model_not_allowed", "input_too_large", "deadline_exceeded",
 ]);
+/** Which registered prompt template produced a call: never its text. */
+export type TracePrompt = Readonly<{ id: string; version: number; sha256: string }>;
 export type TraceEvent = Readonly<{
   traceId: string; feature: string; model: string; status: TraceStatus;
-  inputTokens: number; outputTokens: number; costMicroUsd: number; durationMs: number; errorKind?: string;
+  inputTokens: number; outputTokens: number; costMicroUsd: number; durationMs: number; errorKind?: string; prompt?: TracePrompt;
 }>;
 
 const safeId = /^[A-Za-z0-9_-]{8,64}$/;
 const safeLabel = /^[A-Za-z0-9._-]{1,64}$/;
 const safeNumber = (value: unknown): number => (typeof value === "number" && Number.isFinite(value) && value >= 0 ? Math.floor(value) : 0);
+
+const sha256Hex = /^[a-f0-9]{64}$/;
+// All three or nothing: a partial reference could not identify the template.
+const promptFields = (prompt: TracePrompt | undefined) =>
+  prompt && safeLabel.test(prompt.id) && Number.isSafeInteger(prompt.version) && prompt.version > 0 && sha256Hex.test(prompt.sha256)
+    ? { prompt_id: prompt.id, prompt_version: prompt.version, prompt_sha256: prompt.sha256 }
+    : {};
 
 export interface Tracer { record(event: TraceEvent): void }
 
@@ -34,6 +43,7 @@ export function createTracer(logger: Logger): Tracer {
         output_tokens: safeNumber(event.outputTokens),
         cost_micro_usd: safeNumber(event.costMicroUsd),
         duration_ms: safeNumber(event.durationMs),
+        ...promptFields(event.prompt),
         ...(event.errorKind !== undefined && errorKinds.has(event.errorKind) ? { error_kind: event.errorKind } : {}),
       });
     },
