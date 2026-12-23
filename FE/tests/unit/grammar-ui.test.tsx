@@ -61,9 +61,9 @@ it("checks all four drill types locally, explains answers and retries only the m
   await check();
   expect(screen.getByRole("heading", { name: "Chính xác" })).toBeVisible(); await next();
   // 7 error correction shows the corrected sentence.
-  await user.click(screen.getByRole("radio", { name: "is" })); await check();
-  expect(screen.getByText("My parents are very kind.")).toBeVisible(); await next();
-  await user.click(screen.getByRole("radio", { name: "He" })); await check();
+  await user.click(screen.getByRole("radio", { name: "My parents is" })); await check();
+  expect(screen.getByText("My parents are very kind to our neighbours.")).toBeVisible(); await next();
+  await user.click(screen.getByRole("radio", { name: "My uncle" })); await check();
   await user.click(screen.getByRole("button", { name: "Xem kết quả" }));
 
   expect(screen.getByRole("heading", { name: "Kết quả: Đúng 5/8 câu" })).toHaveFocus();
