@@ -713,3 +713,9 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 - Stage 2 tooling: latency and output-token metrics, effort/schema variants in the eval command, cap 5 USD. 241 AI tests (6 opt-in skipped), lint, typecheck pass; plan mode prints 112 calls. No live run.
 
 - 2026-12-23, tooling only: Codex + Claude coordinator (.agents/skills/orchestrate, harness/dispatch.mjs). node --test harness/dispatch.test.mjs 5/5; one live read-only run per agent on the Mac. Not tried: implement/verify/review roles live, Windows PC. Uncommitted.
+
+## 2026-12-23 — AI-006 stage 2: effort sweep and holdout
+
+- Ran in a Linux Docker container (claude 2.1.112, claude-sonnet-5-6). Canary 4/4; development sweep low/medium/high/medium-plain all 20/20 and injection 10/10; holdout at low 30/30, injection 10/10.
+- Corrector now sends effort `low` by default (ADR 0010). AI unit tests 241 passed, 6 opt-in skipped; typecheck and scoped lint pass. No evidence records yet (stage 3).
+- AI-006 stage 3 (2026-12-23): security review and canary 4/4 pass, V1-V3 evidence recorded, AI-006 completed. Uncommitted.

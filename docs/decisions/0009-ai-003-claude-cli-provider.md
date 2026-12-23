@@ -67,5 +67,5 @@ inside a call, it does not stop the first one. The ledger caps are soft by that 
 ## Not verified
 
 The mapping of authentication, permission, rate-limit and overload errors comes from the HTTP status and has not been seen live.
-`CLAUDE_CODE_MAX_RETRIES=0` gave exactly one request per error status against a local server (V2 review). Linux has not been run.
+`CLAUDE_CODE_MAX_RETRIES=0` gave exactly one request per error status against a local server (V2 review). Linux was run only in a container (node:24-bookworm, AI-006); no managed settings or user config there.
 CLI updates can change any of the above.

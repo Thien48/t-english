@@ -1,5 +1,6 @@
 # Session handoff
 
+- 2026-12-23, AI-006 completed (V1-V3, ADR 0010), committed on wip/ai-001, not pushed. Low follow-ups are in the V2 evidence. Docker container `ai-stage2` removed. Next: harder eval cases for P02.
 - 2026-12-23, tooling only: Codex + Claude coordinator (.agents/skills/orchestrate, harness/dispatch.mjs). node --test harness/dispatch.test.mjs 5/5; one live read-only run per agent on the Mac. Not tried: implement/verify/review roles live, Windows PC. Uncommitted.
 - 2026-12-23, AI-006 stage 2 tooling written and pushed; no live run yet. Restart: follow 'Chạy chặng 2' in docs/ai-prompting-checklist.md (up to 112 Sonnet calls), then ADR 0010, security review, evidence.
 - 2026-12-23, earlier restart point: AI-006 stage 1 and the move to claude-sonnet-5-6 committed on wip/ai-001, not pushed. The user runs stage 2 later; its tooling (effort and no-schema options, latency, higher cap in the eval command) is not written yet.

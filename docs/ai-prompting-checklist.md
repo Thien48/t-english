@@ -6,12 +6,12 @@ Cập nhật ngày 2026-12-23, nhánh `wip/ai-001` (chặng 1, việc đổi mod
 ## 1. Đang ở đâu
 
 - Xong: AI-001 (nền gọi model), AI-005 (corrector sửa bài viết), AI-003 (gọi Claude qua `claude -p` trên máy).
-- Đang làm: AI-006 (đóng hai mục DoD còn mở). Chặng 0 và chặng 1 xong.
-- Việc tiếp theo: chạy đo chặng 2 (xem mục “Chạy chặng 2”).
+- Đã xong: AI-006 (đóng hai mục DoD còn mở). Cả ba chặng xong ngày 2026-12-23.
+- Việc tiếp theo: ca eval khó hơn và holdout mới cho P02 (mục 5).
 - Chưa có: route và giao diện cho corrector; nhánh đã push, nhưng bằng chứng của AI-006 chưa có.
 
 Model của corrector: `claude-sonnet-5-6` (đổi từ `claude-haiku-5-5` ngày 2026-12-23). Số liệu eval và injection đã có là của
-Haiku, cần đo lại trên Sonnet ở chặng 2.
+Haiku. Số đo trên Sonnet ở chặng 2: `docs/decisions/0010-ai-006-effort-and-schema.md` (effort `low`, giữ schema).
 
 Ba mục còn mở được xử lý ở:
 
@@ -77,8 +77,8 @@ Ba mục còn mở được xử lý ở:
 - [x] Chặng 1: bài file mồi đếm cả token cache (`ai-claude-cli-live.test.ts`); đã thử tắt bảo vệ thì nó fail.
 - [x] Chặng 2: công cụ đo (độ trễ, token ra, chọn effort và có/không schema): `evals/compare.ts`, `runner.ts`, `metrics.ts`,
       `FE/tests/unit/ai-eval-live.test.ts`.
-- [ ] Chặng 2 (PE07/08): quét `low`/`medium`/`high` trên tập dev, chọn mức, viết ADR.
-- [ ] Chặng 3: test, lint, typecheck, review bảo mật, chạy holdout một lần, ghi bằng chứng.
+- [x] Chặng 2 (PE07/08): quét `low`/`medium`/`high` trên tập dev, chọn `low`, chạy holdout một lần, ADR 0010.
+- [x] Chặng 3: test, lint, typecheck, review bảo mật, ghi bằng chứng.
 
 ## 4. Kết quả chặng 0
 
@@ -103,7 +103,7 @@ Ba điều ảnh hưởng đến phần đã làm (điều thứ nhất đã s�
 
 ## Chạy chặng 2
 
-Công cụ đã viết xong, đã test bằng provider giả, **chưa chạy thật lần nào**.
+**Đã chạy ngày 2026-12-23** trong container Linux trên máy Windows. Các lệnh dưới đây để chạy lại khi cần.
 
 Chuẩn bị (máy macOS hoặc Linux; adapter từ chối Windows):
 

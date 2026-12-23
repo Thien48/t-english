@@ -7,7 +7,7 @@ import { loadInjection, loadSplit, type EvalSplit } from "./dataset";
 import type { EvalMetrics, Rate } from "./metrics";
 import { formatMetrics, runEval, runInjection } from "./runner";
 
-/** One way of calling the model. No `effort` means the model's default. */
+/** One way of calling the model. No `effort` ("default") means the corrector's own. */
 export type Variant = Readonly<{ effort?: AiEffort; structured: boolean }>;
 export type CompareOptions = Readonly<{ split: EvalSplit; versions: readonly number[]; runs: number; variants?: readonly Variant[]; maxOutputTokens?: number }>;
 

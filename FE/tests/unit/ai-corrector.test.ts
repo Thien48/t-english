@@ -224,15 +224,15 @@ describe("corrector: the trace names the prompt", () => {
 });
 
 describe("corrector: structured output and effort (AI-006)", () => {
-  it("sends a flat object schema by default, and an effort only when asked", async () => {
+  it("sends a flat object schema by default, and the chosen effort unless another is asked for", async () => {
     const plain = build([reply(ok(fix()))]);
     await correctWriting(plain.deps, input);
     expect(plain.provider.calls[0]?.jsonSchema).toBe(writingFeedbackJsonSchema);
-    expect(plain.provider.calls[0]).not.toHaveProperty("effort");
+    expect(plain.provider.calls[0]?.effort).toBe("low");
     const tuned = build([reply(ok(fix()))]);
-    await correctWriting(tuned.deps, input, { structured: false, effort: "low" });
+    await correctWriting(tuned.deps, input, { structured: false, effort: "high" });
     expect(tuned.provider.calls[0]).not.toHaveProperty("jsonSchema");
-    expect(tuned.provider.calls[0]?.effort).toBe("low");
+    expect(tuned.provider.calls[0]?.effort).toBe("high");
   });
 
   it("keeps the schema acceptable to the API and in step with the zod schema", () => {

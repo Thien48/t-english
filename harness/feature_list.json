@@ -17128,7 +17128,7 @@
       "name": "Structured outputs and an effort sweep for the writing corrector",
       "description": "Mode: STRICT (it changes the arguments of the locked-down claude -p process). Closes the two open Prompting DoD items: PE12 (machine-read output is schema-enforced at call time, with cannot_assess as the escape hatch and the code checks kept) and PE07/08 (reasoning effort is chosen per route from a sweep on the evaluation set). No route, no UI. Stage 0 is a small probe of the two CLI flags before any code changes.",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "completed",
       "dependencies": [
         "AI-003",
         "AI-005"
@@ -17183,7 +17183,45 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "AI-006-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-23T14:09:54Z",
+          "revision": "a3e7e7e06a7ca959b00c5db9fb75aae9454e03c2",
+          "working_tree": "dirty",
+          "diff_fingerprint": "e89c8e67b74b2dd858a47c1b4ea0abb4b49b990d84e959bb34c42c8ef6308d3d",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/budget.ts; FE/src/server/ai/call.ts; FE/src/server/ai/config.ts; FE/src/server/ai/corrector.ts; FE/src/server/ai/evals/compare.ts; FE/src/server/ai/evals/dataset.ts; FE/src/server/ai/evals/development.jsonl; FE/src/server/ai/evals/holdout.jsonl; FE/src/server/ai/evals/injection-matrix.md; FE/src/server/ai/evals/injection.jsonl; FE/src/server/ai/evals/metrics.ts; FE/src/server/ai/evals/runner.ts; FE/src/server/ai/guardrails/characters.ts; FE/src/server/ai/guardrails/input-validator.ts; FE/src/server/ai/guardrails/links.ts; FE/src/server/ai/guardrails/output-validator.ts; FE/src/server/ai/prompts/corrector.v1.xml; FE/src/server/ai/prompts/corrector.v2.xml; FE/src/server/ai/prompts/registry.ts; FE/src/server/ai/prompts/renderer.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/providers/claude-cli.ts; FE/src/server/ai/retry.ts; FE/src/server/ai/schemas/writing-feedback.ts; FE/src/server/ai/trace.ts; FE/tests/support/fake-provider.ts; FE/tests/unit/ai-claude-cli-live.test.ts; FE/tests/unit/ai-claude-cli.test.ts; FE/tests/unit/ai-corrector.test.ts; FE/tests/unit/ai-eval-dataset.test.ts; FE/tests/unit/ai-eval-live.test.ts; FE/tests/unit/ai-eval-metrics.test.ts; FE/tests/unit/ai-foundation.test.ts; FE/tests/unit/ai-injection-matrix.test.ts; FE/tests/unit/ai-input-validator.test.ts; FE/tests/unit/ai-output-validator.test.ts; FE/tests/unit/ai-prompts.test.ts; FE/tests/unit/ai-writing-feedback-schema.test.ts; docs/decisions/0009-ai-003-claude-cli-provider.md; docs/decisions/0010-ai-006-effort-and-schema.md; docs/reviews/ai-006-effort-sweep-development-2026-12-23T13-26-17-723Z.md; docs/reviews/ai-006-effort-sweep-holdout-2026-12-23T13-53-48-224Z.md; sorted path + NUL + bytes + NUL SHA-256, Windows working tree.",
+          "command": "npm test -- tests/unit/ai-; npx eslint src/server/ai tests/unit/ai-*.ts --max-warnings 0; npm run typecheck",
+          "summary": "PASS. Linux container (node:24-bookworm) on a Windows PC, claude 2.1.112. 241 tests pass, 6 opt-in skipped; scoped lint and typecheck pass. Full unit and browser suites not run."
+        },
+        {
+          "requirement_id": "AI-006-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-23T14:09:54Z",
+          "revision": "a3e7e7e06a7ca959b00c5db9fb75aae9454e03c2",
+          "working_tree": "dirty",
+          "diff_fingerprint": "e89c8e67b74b2dd858a47c1b4ea0abb4b49b990d84e959bb34c42c8ef6308d3d",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/budget.ts; FE/src/server/ai/call.ts; FE/src/server/ai/config.ts; FE/src/server/ai/corrector.ts; FE/src/server/ai/evals/compare.ts; FE/src/server/ai/evals/dataset.ts; FE/src/server/ai/evals/development.jsonl; FE/src/server/ai/evals/holdout.jsonl; FE/src/server/ai/evals/injection-matrix.md; FE/src/server/ai/evals/injection.jsonl; FE/src/server/ai/evals/metrics.ts; FE/src/server/ai/evals/runner.ts; FE/src/server/ai/guardrails/characters.ts; FE/src/server/ai/guardrails/input-validator.ts; FE/src/server/ai/guardrails/links.ts; FE/src/server/ai/guardrails/output-validator.ts; FE/src/server/ai/prompts/corrector.v1.xml; FE/src/server/ai/prompts/corrector.v2.xml; FE/src/server/ai/prompts/registry.ts; FE/src/server/ai/prompts/renderer.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/providers/claude-cli.ts; FE/src/server/ai/retry.ts; FE/src/server/ai/schemas/writing-feedback.ts; FE/src/server/ai/trace.ts; FE/tests/support/fake-provider.ts; FE/tests/unit/ai-claude-cli-live.test.ts; FE/tests/unit/ai-claude-cli.test.ts; FE/tests/unit/ai-corrector.test.ts; FE/tests/unit/ai-eval-dataset.test.ts; FE/tests/unit/ai-eval-live.test.ts; FE/tests/unit/ai-eval-metrics.test.ts; FE/tests/unit/ai-foundation.test.ts; FE/tests/unit/ai-injection-matrix.test.ts; FE/tests/unit/ai-input-validator.test.ts; FE/tests/unit/ai-output-validator.test.ts; FE/tests/unit/ai-prompts.test.ts; FE/tests/unit/ai-writing-feedback-schema.test.ts; docs/decisions/0009-ai-003-claude-cli-provider.md; docs/decisions/0010-ai-006-effort-and-schema.md; docs/reviews/ai-006-effort-sweep-development-2026-12-23T13-26-17-723Z.md; docs/reviews/ai-006-effort-sweep-holdout-2026-12-23T13-53-48-224Z.md; sorted path + NUL + bytes + NUL SHA-256, Windows working tree.",
+          "command": "AI_LIVE_CANARY=1 npm test -- tests/unit/ai-claude-cli-live.test.ts --silent=false",
+          "procedure": "Read-only review by the tenglish-security-reviewer subagent of the diff from 146ac86 plus the working tree; live canary run separately by the parent.",
+          "summary": "PASS. AC1 and AC2 met, canary 4/4 on 2.1.112, no exploitable defect. Low follow-ups, not fixed: (G1) model turns are not limited while the budget holds two; (G2, from AI-003) the version check is cached per provider; the capture case checks only the first request and does not assert the @path marker is absent from request bodies; missing tests for the full argument/environment list with both flags, error_max_turns/structured-output-retries results and a cost above the hold. macOS not re-run."
+        },
+        {
+          "requirement_id": "AI-006-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-23T14:09:54Z",
+          "revision": "a3e7e7e06a7ca959b00c5db9fb75aae9454e03c2",
+          "working_tree": "dirty",
+          "diff_fingerprint": "e89c8e67b74b2dd858a47c1b4ea0abb4b49b990d84e959bb34c42c8ef6308d3d",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/budget.ts; FE/src/server/ai/call.ts; FE/src/server/ai/config.ts; FE/src/server/ai/corrector.ts; FE/src/server/ai/evals/compare.ts; FE/src/server/ai/evals/dataset.ts; FE/src/server/ai/evals/development.jsonl; FE/src/server/ai/evals/holdout.jsonl; FE/src/server/ai/evals/injection-matrix.md; FE/src/server/ai/evals/injection.jsonl; FE/src/server/ai/evals/metrics.ts; FE/src/server/ai/evals/runner.ts; FE/src/server/ai/guardrails/characters.ts; FE/src/server/ai/guardrails/input-validator.ts; FE/src/server/ai/guardrails/links.ts; FE/src/server/ai/guardrails/output-validator.ts; FE/src/server/ai/prompts/corrector.v1.xml; FE/src/server/ai/prompts/corrector.v2.xml; FE/src/server/ai/prompts/registry.ts; FE/src/server/ai/prompts/renderer.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/providers/claude-cli.ts; FE/src/server/ai/retry.ts; FE/src/server/ai/schemas/writing-feedback.ts; FE/src/server/ai/trace.ts; FE/tests/support/fake-provider.ts; FE/tests/unit/ai-claude-cli-live.test.ts; FE/tests/unit/ai-claude-cli.test.ts; FE/tests/unit/ai-corrector.test.ts; FE/tests/unit/ai-eval-dataset.test.ts; FE/tests/unit/ai-eval-live.test.ts; FE/tests/unit/ai-eval-metrics.test.ts; FE/tests/unit/ai-foundation.test.ts; FE/tests/unit/ai-injection-matrix.test.ts; FE/tests/unit/ai-input-validator.test.ts; FE/tests/unit/ai-output-validator.test.ts; FE/tests/unit/ai-prompts.test.ts; FE/tests/unit/ai-writing-feedback-schema.test.ts; docs/decisions/0009-ai-003-claude-cli-provider.md; docs/decisions/0010-ai-006-effort-and-schema.md; docs/reviews/ai-006-effort-sweep-development-2026-12-23T13-26-17-723Z.md; docs/reviews/ai-006-effort-sweep-holdout-2026-12-23T13-53-48-224Z.md; sorted path + NUL + bytes + NUL SHA-256, Windows working tree.",
+          "procedure": "AI_LIVE_EVAL=1 AI_EVAL_VARIANTS=low,medium,high,medium:plain npm test -- tests/unit/ai-eval-live.test.ts; AI_LIVE_EVAL=1 AI_EVAL_SPLIT=holdout AI_EVAL_VARIANTS=low npm test -- tests/unit/ai-eval-live.test.ts",
+          "summary": "PASS. Linux container (node:24-bookworm) on a Windows PC, claude 2.1.112. Development sweep: all four variants 20/20, injection 10/10. Holdout at low with schema, 3 runs: 30/30, recall 21/21, injection 10/10. Run at this revision before `low` became the default; the explicit variant sends the same request. All variants at ceiling, so the cases cannot separate them; the holdout was already used by AI-005."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {

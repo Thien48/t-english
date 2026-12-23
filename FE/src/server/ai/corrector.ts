@@ -18,10 +18,12 @@ export const correctorModel = "claude-sonnet-5-6";
 export const correctorFeature = "writing-feedback";
 // Three corrections need under 800; the rest is room for a model that thinks before answering.
 const defaultMaxOutputTokens = 2048;
+// Chosen by the AI-006 sweep (docs/decisions/0010): raise only after an eval shows a higher level does better.
+export const correctorEffort: AiEffort = "low";
 
 // The version sent by default. Registering a newer template must not change behaviour: raise this only after an eval comparison.
 export const correctorPromptVersion = 1;
-/** `structured: false` drops the call-time schema, for comparing the two in an eval. `effort` unset means the model's default. */
+/** `structured: false` drops the call-time schema, for comparing the two in an eval. `effort` unset means `correctorEffort`. */
 export type CorrectorOptions = Readonly<{ model?: string; promptVersion?: number; maxOutputTokens?: number; structured?: boolean; effort?: AiEffort }>;
 export type CorrectorResult =
   | Readonly<{ status: "ok"; feedback: WritingFeedback; prompt: PromptRef; traceId: string; costMicroUsd: number }>
@@ -48,7 +50,7 @@ export async function correctWriting(
     model: options.model ?? correctorModel, system: prompt.system, messages: [{ role: "user", content: prompt.user }],
     maxOutputTokens: options.maxOutputTokens ?? defaultMaxOutputTokens,
     ...(options.structured === false ? {} : { jsonSchema: writingFeedbackJsonSchema }),
-    ...(options.effort === undefined ? {} : { effort: options.effort }),
+    effort: options.effort ?? correctorEffort,
   }, { traceId, feature: correctorFeature, prompt: ref });
 
   if (result.status === "disabled") return { status: "disabled", reason: result.reason, traceId };
