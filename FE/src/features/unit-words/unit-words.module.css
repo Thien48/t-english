@@ -575,3 +575,9 @@
     padding: 16px;
   }
 }
+
+/* UI-13: one swipeable row per filter on phones, so the first lesson is on the first screen. */
+@media (max-width: 560px) {
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 4px; padding-inline: 4px; margin-inline: -4px; min-width: 0; }
+  .filters label { flex: none; }
+}

@@ -6,11 +6,11 @@ test("vocabulary page keeps only the personal reading notebook", async ({ page, 
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
   await page.goto("/home/vocabulary");
 
-  for (const locale of ["vi", "en", "es"] as const) {
+  for (const [locale, title] of [["vi", "Từ vựng"], ["en", "Vocabulary"], ["es", "Vocabulario"]] as const) {
     await chooseLocale(page, locale);
-    await expect(page.getByRole("region", { name: "Vocabulary", exact: true })).toBeVisible();
-    await expect(page.getByRole("region", { name: "Vocabulary", exact: true })).toHaveAttribute("lang", locale);
-    await expect(page.getByRole("heading", { name: "Vocabulary", exact: true })).toBeVisible();
+    await expect(page.getByRole("region", { name: title, exact: true })).toBeVisible();
+    await expect(page.getByRole("region", { name: title, exact: true })).toHaveAttribute("lang", locale);
+    await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
     await expect(page.getByText(readingWordCopy[locale].empty, { exact: true })).toBeVisible();
   }
 

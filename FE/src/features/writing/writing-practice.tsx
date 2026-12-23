@@ -73,7 +73,7 @@ export function WritingPractice() {
         <h2 lang="en">{item.title}</h2>
         <p lang={content}>{localizedText(item.brief, content)}</p>
         <p className={styles.meta}>{item.phase === 1 ? e.phase1 : e.phase2} · {e.suggested(item.minutes)}</p>
-        <button type="button" className={styles.primary} aria-label={`${e.open}: ${item.title}`} onClick={() => setExamTask(item)}>{e.open}<ArrowRight size={17} aria-hidden="true" /></button>
+        <button data-card-link type="button" className={styles.primary} aria-label={`${e.open}: ${item.title}`} onClick={() => setExamTask(item)}>{e.open}<ArrowRight size={17} aria-hidden="true" /></button>
       </AppCard>)}</div>)}
       <details className={styles.notice}><summary>ⓘ {e.examTitle}</summary><p>{e.examNotice}</p></details>
     </> : <>
@@ -86,7 +86,7 @@ export function WritingPractice() {
       <h2>{localizedText(item.title, content)}</h2>
       <p>{localizedText(item.focus, content)}</p>
       <p className={styles.meta}>{t.tasks(item.tasks.length)} · {[...new Set(item.tasks.map(task => t.kinds[task.kind]))].join(" · ")}</p>
-      <button type="button" className={styles.primary} aria-label={`${t.start}: ${localizedText(item.title, content)}`} onClick={() => setLesson(item)}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button>
+      <button data-card-link type="button" className={styles.primary} aria-label={`${t.start}: ${localizedText(item.title, content)}`} onClick={() => setLesson(item)}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button>
     </AppCard>)}</div> : contentQuery.isSuccess ? <p className={styles.empty} role="status">{t.emptyLevel}</p> : null}
   {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<details className={styles.notice}><summary>ⓘ {t.eyebrow}</summary><p>{t.notice}</p></details>
     </>}

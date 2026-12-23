@@ -161,3 +161,9 @@
   .stack td::before{content:attr(data-label);display:block;color:var(--muted);font-size:calc(14px + var(--font-size-offset,0px));font-weight:600}
   .stack td:has(.gap)::before{margin-bottom:2px}
 }
+
+/* UI-13: one swipeable row per filter on phones, so the first lesson is on the first screen. */
+@media (max-width: 560px) {
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 4px; padding-inline: 4px; margin-inline: -4px; min-width: 0; }
+  .filters label { flex: none; }
+}

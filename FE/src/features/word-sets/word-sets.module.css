@@ -94,3 +94,6 @@
 .cefr { display: inline-flex; align-items: center; margin-left: 6px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: max(14px, calc(14px + var(--font-size-offset, 0px))); font-weight: 600; line-height: 1.5; cursor: help; }
 .ipaAi { padding: 0 5px; border: 1px solid var(--line); border-radius: 999px; font-size: max(12px, calc(12px + var(--font-size-offset, 0px))); font-weight: 600; text-decoration: none; cursor: help; }
 .termIpa { margin: -6px 0 0; }
+
+/* UI-15: seven levels in two rows on a phone, not three. */
+@media (max-width: 560px) { .levels { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

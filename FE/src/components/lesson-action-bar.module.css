@@ -31,7 +31,5 @@
   .bar.bar :is(button, a):not([data-action="primary"]) { flex: 0 0 auto; min-width: 48px; }
 }
 
-/* Between the phone edge tab (≤560px) and tablet, the dictionary launcher sits bottom-right: keep it clear. */
-@media (min-width: 561px) and (max-width: 760px) {
-  .bar:not(.contained) { padding-right: calc(max(12px, env(safe-area-inset-right)) + 76px); }
-}
+/* UI-01: an unavailable step stays readable instead of fading into the bar. */
+.bar.bar button:not([data-action="primary"]):disabled { opacity: 1; border-style: dashed; background: transparent; color: var(--muted); }

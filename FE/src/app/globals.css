@@ -365,3 +365,15 @@ body .auth-brand .brand-mark{border-radius:var(--radius-control);background:var(
   html[data-text-size="L"] .learning-header .guest-login{min-width:44px}
   html[data-text-size="L"] .learning-header .guest-login-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
+/* UI-02..05 (docs/ui-redesign-tasks.md): one page heading scale, one card action, a compact guest banner. */
+body .learning-main h1{font-size:calc(26px + var(--font-size-offset, 0px));line-height:1.25}
+body .learning-main .eyebrow{font-size:calc(14px + var(--font-size-offset, 0px));letter-spacing:.04em;margin-bottom:4px}
+/* The whole card opens its lesson; the button stays the single keyboard action and reads as a link, not a repeated solid button. */
+:has(> [data-card-link]){position:relative}
+:has(> [data-card-link]) :is(a,button,summary,input,select,label):not([data-card-link]){position:relative;z-index:1}
+body .learning-main [data-card-link][data-card-link]{position:static;justify-content:flex-start;align-self:flex-start;width:auto;padding-inline:0;border-color:transparent;background:transparent;color:var(--accent)}
+body .learning-main [data-card-link][data-card-link]::after{content:"";position:absolute;inset:0;border-radius:inherit}
+body .learning-main [data-card-link][data-card-link]:focus-visible{outline:0}
+:has(> [data-card-link]):hover{border-color:var(--accent)}
+:has(> [data-card-link]:focus-visible){outline:3px solid var(--focus-ring);outline-offset:2px}
+.guest-exit{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;padding:0 16px;border:1px solid var(--line);border-radius:var(--radius-control);color:var(--muted)}

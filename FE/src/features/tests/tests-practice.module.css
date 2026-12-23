@@ -413,3 +413,6 @@
 
 /* $option-feedback: the note on a wrong pick and the explanation, stacked under the answers. */
 .optionFeedback { display: grid; gap: 6px; }
+
+/* UI-03: four full-width tabs took the whole first screen on phones. */
+@media (max-width: 760px) { .tabs { display: grid; grid-template-columns: 1fr 1fr; } }

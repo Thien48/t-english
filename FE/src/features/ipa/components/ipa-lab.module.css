@@ -53,3 +53,9 @@
 .lab :global(.ipa-header-actions){display:flex;flex-wrap:wrap;gap:var(--space-2,8px);justify-content:flex-end}
 .lab :global(.ipa-secondary-action){display:flex;align-items:center;gap:8px;min-height:var(--control-height,44px);padding:10px 16px;border:1px solid var(--action);border-radius:var(--radius-control);background:var(--surface);color:var(--text);font-weight:650}
 @media(max-width:639px){.lab :global(.ipa-header-actions){width:100%;justify-content:stretch}.lab :global(.ipa-header-actions) button{flex:1 1 100%;justify-content:center}}
+
+/* UI-14: the quiz is the main action; the two helpers share one row instead of three stacked buttons. */
+@media (max-width: 560px) {
+  .lab :global(.ipa-header-actions) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .lab :global(.ipa-header-actions > .ipa-primary-action) { grid-column: 1 / -1; order: -1; }
+}

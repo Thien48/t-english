@@ -379,6 +379,66 @@
   cursor: pointer;
 }
 
+/* Difficulty is a segmented choice; the single primary button next to it starts the set. */
+.levelPicker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius-control) + 4px);
+  background: var(--soft);
+}
+
+.levelOption {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.levelOption[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.levelOption:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.levelCount {
+  color: var(--muted);
+  font-size: calc(14px + var(--font-size-offset, 0px));
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  /* The shared bar is one row on phones; the picker needs its own row above the start button. */
+  .actions.actions:has(.levelPicker) {
+    flex-wrap: wrap;
+  }
+
+  .levelPicker {
+    flex: 1 0 100%;
+  }
+
+  .levelOption {
+    flex-wrap: wrap;
+    padding-inline: 8px;
+  }
+}
+
 .primary {
   border: 1px solid var(--action);
   background: var(--action);
@@ -646,4 +706,10 @@
   .results {
     padding: 16px;
   }
+}
+
+/* UI-13: one swipeable row per filter on phones, so the first lesson is on the first screen. */
+@media (max-width: 560px) {
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 4px; padding-inline: 4px; margin-inline: -4px; min-width: 0; }
+  .filters label { flex: none; }
 }

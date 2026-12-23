@@ -84,7 +84,7 @@ export function UnitWords() {
           <h2>{unit.title[content]}</h2>
           <p lang="en" className={styles.muted}>{unit.words.slice(0, 5).map(word => word.word).join(" · ")}</p>
           <p className={styles.muted}>{t.words(unit.words.length)}</p>
-          <button type="button" id={`unit-words-open-${unit.key}`} className={styles.primary} aria-label={`${t.open}: ${t.unit(unit.unit)} – ${unit.title[content]}`} onClick={() => setOpenKey(unit.key)}>{t.open}<ArrowRight size={17} aria-hidden="true" /></button>
+          <button data-card-link type="button" id={`unit-words-open-${unit.key}`} className={styles.primary} aria-label={`${t.open}: ${t.unit(unit.unit)} – ${unit.title[content]}`} onClick={() => setOpenKey(unit.key)}>{t.open}<ArrowRight size={17} aria-hidden="true" /></button>
         </AppCard>
       </li>)}</ol>
     </>}

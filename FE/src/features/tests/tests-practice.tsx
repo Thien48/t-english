@@ -105,7 +105,7 @@ export function TestsPractice() {
         <AppCard className={styles.card}>
           <h2>{t.checkpoints.unit(unit)}</h2>
           <p className={styles.muted}>{t.checkpoints.covers(from, to)} · {t.checkpoints.composition(CHECKPOINT.grammar, CHECKPOINT.vocabulary)} · {t.checkpoints.untimed}</p>
-          <button type="button" className={styles.primary} disabled={state === "loading"} aria-label={`${t.checkpoints.start}: ${t.checkpoints.unit(unit)}`} onClick={() => start({ kind: "checkpoint", unit })}>{t.checkpoints.start}<ArrowRight size={17} aria-hidden="true" /></button>
+          <button data-card-link type="button" className={styles.primary} disabled={state === "loading"} aria-label={`${t.checkpoints.start}: ${t.checkpoints.unit(unit)}`} onClick={() => start({ kind: "checkpoint", unit })}>{t.checkpoints.start}<ArrowRight size={17} aria-hidden="true" /></button>
         </AppCard>
       </li>; })}</ol>
     </>}

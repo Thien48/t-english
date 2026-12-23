@@ -7,6 +7,7 @@ export type GrammarCopy = {
   level: string; all: string; search: string; searchPlaceholder: string; noResults: string;
   unit: (unit: number) => string; drills: (count: number) => string; open: string; coreInventory: string;
   back: string; rule: string; forms: string; examples: string; errors: string; wrong: string; right: string; practise: string;
+  difficulty: string; easy: string; advanced: string;
   modes: Record<DrillMode, string>; instructions: Record<DrillMode, string>;
   hintLabel: string; options: string; answer: string; tiles: string; built: string; builtEmpty: string;
   addWord: (word: string) => string; removeWord: (word: string) => string; undo: string; clear: string;
@@ -26,6 +27,7 @@ export const grammarCopy: Record<Locale, GrammarCopy> = {
     level: "Level", all: "All", search: "Search grammar", searchPlaceholder: "For example: past, can, much", noResults: "No grammar point matches.",
     unit: unit => `Unit ${unit}`, drills: count => `${count} exercises`, open: "Open", coreInventory: "Core Inventory",
     back: "All grammar", rule: "Rule", forms: "Forms", examples: "Examples", errors: "Common mistakes", wrong: "Wrong", right: "Right", practise: "Practise",
+    difficulty: "Choose difficulty", easy: "Easy", advanced: "Advanced",
     modes: { choice: "Choose the answer", gap: "Fill the gap", order: "Put the words in order", error: "Find the mistake", transform: "Rewrite the sentence" },
     hintLabel: "Hint",
     instructions: {
@@ -53,6 +55,7 @@ export const grammarCopy: Record<Locale, GrammarCopy> = {
     level: "Cấp độ", all: "Tất cả", search: "Tìm ngữ pháp", searchPlaceholder: "Ví dụ: past, can, much", noResults: "Không có điểm ngữ pháp phù hợp.",
     unit: unit => `Unit ${unit}`, drills: count => `${count} bài tập`, open: "Mở", coreInventory: "Core Inventory",
     back: "Tất cả ngữ pháp", rule: "Quy tắc", forms: "Cấu trúc", examples: "Ví dụ", errors: "Lỗi thường gặp", wrong: "Sai", right: "Đúng", practise: "Luyện tập",
+    difficulty: "Chọn độ khó", easy: "Dễ", advanced: "Nâng cao",
     modes: { choice: "Chọn đáp án", gap: "Điền vào chỗ trống", order: "Sắp xếp câu", error: "Tìm lỗi sai", transform: "Viết lại câu" },
     hintLabel: "Gợi ý",
     instructions: {
@@ -80,6 +83,7 @@ export const grammarCopy: Record<Locale, GrammarCopy> = {
     level: "Nivel", all: "Todos", search: "Buscar gramática", searchPlaceholder: "Por ejemplo: past, can, much", noResults: "Ningún punto coincide.",
     unit: unit => `Unidad ${unit}`, drills: count => `${count} ejercicios`, open: "Abrir", coreInventory: "Core Inventory",
     back: "Toda la gramática", rule: "Regla", forms: "Formas", examples: "Ejemplos", errors: "Errores frecuentes", wrong: "Incorrecto", right: "Correcto", practise: "Practicar",
+    difficulty: "Elige la dificultad", easy: "Fácil", advanced: "Avanzado",
     modes: { choice: "Elige la respuesta", gap: "Completa el hueco", order: "Ordena las palabras", error: "Encuentra el error", transform: "Reescribe la frase" },
     hintLabel: "Pista",
     instructions: {
@@ -107,6 +111,7 @@ export const grammarCopy: Record<Locale, GrammarCopy> = {
     level: "レベル", all: "すべて", search: "文法を検索", searchPlaceholder: "例：past, can, much", noResults: "該当する文法がありません。",
     unit: unit => `ユニット ${unit}`, drills: count => `${count} 問`, open: "開く", coreInventory: "Core Inventory",
     back: "文法一覧", rule: "ルール", forms: "形", examples: "例文", errors: "よくある間違い", wrong: "誤", right: "正", practise: "練習する",
+    difficulty: "難易度を選ぶ", easy: "やさしい", advanced: "上級",
     modes: { choice: "答えを選ぶ", gap: "空所補充", order: "並べ替え", error: "誤りを探す", transform: "書き換え" },
     hintLabel: "ヒント",
     instructions: {

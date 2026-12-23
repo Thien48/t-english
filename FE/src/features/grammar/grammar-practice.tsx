@@ -78,7 +78,7 @@ export function GrammarPractice() {
         <h2>{point.title[content]}</h2>
         <p lang="en" className={styles.cardForms}>{point.forms.slice(0, 2).join(" · ")}</p>
         <p className={styles.cardCount}>{t.drills(point.drills.length)}</p>
-        <button type="button" id={`grammar-open-${point.id}`} className={styles.primary} aria-label={`${t.open}: ${point.title[content]}`} onClick={() => setOpen(point)}>{t.open}<ArrowRight size={17} aria-hidden="true" /></button>
+        <button data-card-link type="button" id={`grammar-open-${point.id}`} className={styles.primary} aria-label={`${t.open}: ${point.title[content]}`} onClick={() => setOpen(point)}>{t.open}<ArrowRight size={17} aria-hidden="true" /></button>
       </AppCard>
     </li>)}</ol> : <p className={styles.empty} role="status">{t.noResults}</p>}
     <details className={styles.notice}><summary>ⓘ {t.eyebrow}</summary><p>{t.notice}</p></details>
@@ -89,7 +89,8 @@ function GrammarLesson({ point, onExit }: { point: GrammarPoint; onExit: () => v
   const { locale } = useLocale();
   const t = grammarCopy[locale];
   const content = learningContentLocale(locale);
-  const [practising, setPractising] = useState(false);
+  const [practising, setPractising] = useState<"easy" | "advanced" | null>(null);
+  const [level, setLevel] = useState<"easy" | "advanced">("easy");
   // CONTENT-015: step-by-step theory arrives with its level chunk; until then (or without one) the lesson shows the rule first.
   const [loaded, setLoaded] = useState<{ id: string; theory: GrammarTheory | null } | null>(null);
   useEffect(() => {
@@ -108,7 +109,7 @@ function GrammarLesson({ point, onExit }: { point: GrammarPoint; onExit: () => v
       <p className="eyebrow">{t.practise} · {t.unit(point.unit)} · {point.cefr}</p>
       <h1 id="grammar-lesson-title">{point.title[content]}</h1>
     </header>
-    <DrillSession point={point} onRule={() => setPractising(false)} />
+    <DrillSession key={practising} point={point} level={practising} onRule={() => setPractising(null)} />
   </section>;
 
   const ruleCard = <AppCard as="section" className={styles.block} aria-labelledby="grammar-rule">
@@ -142,7 +143,13 @@ function GrammarLesson({ point, onExit }: { point: GrammarPoint; onExit: () => v
     </AppCard>
     {theory && ruleCard}
     <LessonActionBar label={lessonStepsCopy[locale].actions} className={styles.actions}>
-      <button type="button" className={styles.primary} data-action="primary" onClick={() => setPractising(true)}>{t.practise} · {t.drills(point.drills.length)}<ArrowRight size={17} aria-hidden="true" /></button>
+      {point.advanced?.length ? <div className={styles.levelPicker} role="group" aria-label={t.difficulty}>
+        {([["easy", t.easy, point.drills.length], ["advanced", t.advanced, point.advanced.length]] as const).map(([id, label, count]) =>
+          <button key={id} type="button" className={styles.levelOption} aria-pressed={level === id} onClick={() => setLevel(id)}>
+            {level === id && <Check size={16} aria-hidden="true" />}<span>{label}</span> <span className={styles.levelCount}>{t.drills(count)}</span>
+          </button>)}
+      </div> : null}
+      <button type="button" className={styles.primary} data-action="primary" onClick={() => setPractising(level)}>{t.practise}{!point.advanced?.length && <> · {t.drills(point.drills.length)}</>}<ArrowRight size={17} aria-hidden="true" /></button>
     </LessonActionBar>
   </section>;
 }
@@ -150,14 +157,15 @@ function GrammarLesson({ point, onExit }: { point: GrammarPoint; onExit: () => v
 type Attempt = { answer?: DrillAnswer; result?: Exclude<DrillResult, { status: "empty" }>; skipped?: boolean };
 const done = (attempt: Attempt) => Boolean(attempt.skipped || attempt.result);
 
-function DrillSession({ point, onRule }: { point: GrammarPoint; onRule: () => void }) {
+function DrillSession({ point, level, onRule }: { point: GrammarPoint; level: "easy" | "advanced"; onRule: () => void }) {
   const { locale } = useLocale();
   const t = grammarCopy[locale];
   const s = lessonStepsCopy[locale];
-  const extras = useMemo(() => extraDrills(point), [point]);
+  const extras = useMemo(() => level === "easy" ? extraDrills(point) : [], [level, point]);
+  const initialDrills = level === "advanced" ? point.advanced ?? [] : point.drills;
   const [inExtra, setInExtra] = useState(false);
-  const [drills, setDrills] = useState<readonly Drill[]>(point.drills);
-  const [attempts, setAttempts] = useState<Attempt[]>(() => point.drills.map(() => ({})));
+  const [drills, setDrills] = useState<readonly Drill[]>(initialDrills);
+  const [attempts, setAttempts] = useState<Attempt[]>(() => initialDrills.map(() => ({})));
   const [finished, setFinished] = useState(false);
   const [emptyWarning, setEmptyWarning] = useState(false);
   const { index: current, go: goTo, reset, focusRef, first, last } = useStep(drills.length);
@@ -202,7 +210,7 @@ function DrillSession({ point, onRule }: { point: GrammarPoint; onRule: () => vo
       <button type="button" className={styles.secondary} onClick={onRule}>{t.backToRule}</button>
       {correctCount < drills.length
         ? <button type="button" className={styles.primary} data-action="primary" onClick={() => retry(drills.filter((_, index) => attempts[index].result?.status !== "correct"))}><RotateCcw size={17} aria-hidden="true" />{t.retryMissed}</button>
-        : <button type="button" className={styles.primary} data-action="primary" onClick={() => retry(inExtra ? extras : point.drills)}><RotateCcw size={17} aria-hidden="true" />{t.restart}</button>}
+        : <button type="button" className={styles.primary} data-action="primary" onClick={() => retry(inExtra ? extras : initialDrills)}><RotateCcw size={17} aria-hidden="true" />{t.restart}</button>}
       {!inExtra && extras.length > 0 && <button type="button" className={styles.secondary} onClick={() => retry(extras, true)}>{t.moreDrills(extras.length)}</button>}
     </LessonActionBar>
     <PathNext section="grammar" id={point.id} />

@@ -70,7 +70,7 @@ export function LearningShell({ profile, children, guest = false }: ShellProps) 
       <aside className={`learning-sidebar ${mobileOpen ? "open" : ""}`}>{navGroups.length > 1 ? null : <p>{t.learningExplore}</p>}
         <nav>{navGroups.map(group => <Fragment key={group.titleKey}>{navGroups.length > 1 && <p className="learning-nav-group">{t[group.titleKey]}</p>}{group.items.map(item => <Link key={item.slug} href={`${base}/${item.slug}`} aria-current={pathname === `${base}/${item.slug}` ? "page" : undefined} className={pathname === `${base}/${item.slug}` ? "active" : ""} onClick={() => setMobileOpen(false)}><span><item.icon size={18} aria-hidden /></span><div><strong>{t[item.labelKey]}</strong></div></Link>)}</Fragment>)}</nav>
       </aside>
-      <main id="learning-main" tabIndex={-1} className="learning-main">{guest && !choosing && <GuestBanner />}{children}{guest && <Link href="/login" prefetch={false}>{g.exit}</Link>}</main>
+      <main id="learning-main" tabIndex={-1} className="learning-main">{guest && !choosing && <GuestBanner />}{children}{guest && <Link className="guest-exit" href="/login" prefetch={false}>{g.exit}</Link>}</main>
     </div>
   </div>;
 }
