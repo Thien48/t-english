@@ -1,5 +1,6 @@
 # Session handoff
 
+- 2026-12-23, tooling only: Codex + Claude coordinator (.agents/skills/orchestrate, harness/dispatch.mjs). node --test harness/dispatch.test.mjs 5/5; one live read-only run per agent on the Mac. Not tried: implement/verify/review roles live, Windows PC.
 - 2026-12-19, tooling only: optional graphify code graph (AGENTS.md "Code graph") and the research-before-building rule. On a new machine install uv (Windows winget, macOS brew), then `uv tool install --python 3.12 graphifyy==0.9.131`, then `graphify update .`; re-audit before raising the pin. No graphify hooks, skills or MCP config are installed by design.
 
 - 2026-12-18, REVIEW-001 (missed-question spaced review) implemented, uncommitted, blocked on V4 user review. Open: rerun `node harness/server-tests.mjs --allow-test-migrations` once the IPA-003 `owner-pronunciation` test is fixed (fresh-database stage unrun); two low UI items; apply V25 (`flyway migrate`) before using it in a real database. Checkpoint per AGENTS.md: ask to commit on `wip/review-001` before another feature.
