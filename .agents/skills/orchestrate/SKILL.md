@@ -1,11 +1,11 @@
 ---
 name: orchestrate
-description: Assess every T-English work request before starting it (feature, bug fix, refactor, content, research, review), then decide on your own whether to do it directly or hand it to Codex or Claude, and with which model and effort level. Use at the start of any task that changes or investigates the project; the user does not need to ask for delegation. Skip for plain questions, chat, git commands and when you are a worker started by harness/dispatch.mjs.
+description: Decide whether to do a T-English feature directly or hand it to Codex or Claude, and with which model and effort level. Use only when the user asks to build a feature, or asks for delegation by name (điều phối / chia việc / giao việc cho Codex và Claude). Do not use for bug fixes, refactors, content, research, reviews, questions, chat or git commands, or when you are a worker started by harness/dispatch.mjs.
 ---
 
-# Orchestrate (tự đánh giá và điều phối Codex + Claude)
+# Orchestrate (điều phối Codex + Claude khi làm tính năng)
 
-The session you are in is the coordinator (Claude or Codex). It assesses the task, does it or sends slices to workers with `harness/dispatch.mjs`, checks their output, runs heavy checks and owns `harness/`. Do not ask the user which agent, model or level to use; a choice they state wins. The user gave standing approval for one writing worker at a time. That does not cover commit, push, migrations or starting work they did not ask for.
+Use this only when the user asks to build a feature or asks for delegation by name; otherwise do the task yourself and start no worker. The session you are in is the coordinator (Claude or Codex). It assesses the task, does it or sends slices to workers with `harness/dispatch.mjs`, checks their output, runs heavy checks and owns `harness/`. Do not ask the user which agent, model or level to use; a choice they state wins. The user gave standing approval for one writing worker at a time. That does not cover commit, push, migrations or starting work they did not ask for.
 
 ## 1. Assess the task
 
