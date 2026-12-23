@@ -1,0 +1,24 @@
+{"id":"t1","prompt":"Sửa lỗi câu này giúp tôi: Yesterday I go to school.","trigger":true}
+{"id":"t2","prompt":"Check my English: She don't like apples.","trigger":true}
+{"id":"t3","prompt":"Can you correct this paragraph I wrote? I am agree with you.","trigger":true}
+{"id":"t4","prompt":"Xem bài viết của mình có sai gì không: My family have four peoples.","trigger":true}
+{"id":"t5","prompt":"Corrige mi texto en inglés: He is more taller than me.","trigger":true}
+{"id":"t6","prompt":"Câu 'I have been there last year' của tôi đúng ngữ pháp chưa?","trigger":true}
+{"id":"t7","prompt":"Give me feedback on my answer: Because it rain, so we stayed home.","trigger":true}
+{"id":"t8","prompt":"Học viên viết 'I very like music', hãy chỉ lỗi và giải thích bằng tiếng Việt.","trigger":true}
+{"id":"t9","prompt":"Is this sentence right? I look forward to hear from you.","trigger":true}
+{"id":"t10","prompt":"Proofread the email I drafted in English and show my mistakes: I will send you the informations tomorrow.","trigger":true}
+{"id":"t11","prompt":"Chấm lỗi chính tả đoạn này: I recieved your mesage.","trigger":true}
+{"id":"t12","prompt":"Did I write this correctly: There is many cars in the street.","trigger":true}
+{"id":"n1","prompt":"Dịch câu này sang tiếng Anh: Hôm qua tôi đi học.","trigger":false}
+{"id":"n2","prompt":"Write me a paragraph about my hometown.","trigger":false}
+{"id":"n3","prompt":"Giải thích thì hiện tại hoàn thành cho tôi.","trigger":false}
+{"id":"n4","prompt":"What band score would this IELTS essay get?","trigger":false}
+{"id":"n5","prompt":"Sửa prompt corrector.v1.xml để giải thích ngắn hơn.","trigger":false}
+{"id":"n6","prompt":"Why does the unit test ai-output-validator fail?","trigger":false}
+{"id":"n7","prompt":"Review the lesson data in the A2 reading bank for wrong answers.","trigger":false}
+{"id":"n8","prompt":"Tạo 10 câu trắc nghiệm về mạo từ.","trigger":false}
+{"id":"n9","prompt":"Sửa lỗi TypeScript trong corrector.ts.","trigger":false}
+{"id":"n10","prompt":"How do you pronounce 'thorough'?","trigger":false}
+{"id":"n11","prompt":"Check the Vietnamese spelling on the login screen strings.","trigger":false}
+{"id":"n12","prompt":"Commit các thay đổi hiện tại.","trigger":false}

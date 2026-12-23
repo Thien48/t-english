@@ -1,5 +1,6 @@
 # Session handoff
 
+- 2026-12-23, AI-008 (writing-correction skill, module G2) built and left `pending`: V1 passes; V2 run and failed on outcome (33/34 with skill, 34/34 without; trigger passes), see docs/reviews/ai-008-skill-eval.md; Harder set 28/30 vs 25/30 passes; AC2 as written still not met (owner to decide); V3 (review) open.
 - 2026-12-23, UI-019 (task UI-01) blocked on V2 user review, committed on wip/ai-001, not pushed. Before/after in docs/reviews/evidence/UI-019 (this PC only). Next: UI-02.
 - 2026-12-23, UI-018 completed (task UI-00: 320 baseline screenshots on this PC only; FE/tests/e2e/ui-00-capture.spec.ts, UI_CAPTURE=1), uncommitted with a dispatch fix for Codex CLI 0.163 (effort/subagent flags, available models). Seen: listening tabs wrap mid-word at 375px L. Next: UI-01.
 - 2026-12-23, JPN-018 search scope corrected at the user's request. The Vocabulary tab filters only words from the selected lesson. The earlier course-wide search screenshots and verification describe the superseded scope.

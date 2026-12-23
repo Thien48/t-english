@@ -730,3 +730,9 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 ## 2026-12-23 — AI-007 V3: v1 vs v2 live
 
 - 34 development and 20 new holdout cases: both versions at 100% on every quality measure (one v1 holdout call got no answer, cannot change the decision); v1 stays, P02 not demonstrated. AI-007 completed.
+
+## 2026-12-23 — AI-008: writing-correction skill (G2)
+
+- Skill in .agents/skills and .claude/skills, checked by the app validators, 24 trigger prompts; unit test 6/6, typecheck pass. No model call was made. Pending: V2, V3.
+- AI-008 V2 (92 calls): trigger 1.00/0.917, outcome 33/34 vs 34/34 baseline, AC2 not met.
+- AI-008 harder outcome set (60 calls): 28/30 with skill vs 25/30 baseline.
