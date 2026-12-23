@@ -1,33 +1,64 @@
-// Compares prompt versions on one eval split (AI-005-V3). It only runs what it is given: the provider and the budget come from
-// the caller, so the same code is tested on the fake provider and run by hand on the live one. The report has ids, codes and
-// numbers, never case text or model text.
+// Compares prompt versions (AI-005-V3) and call settings (AI-006: effort, with or without the schema) on one eval split. It only
+// runs what it is given: the provider and the budget come from the caller, so the same code is tested on the fake provider and
+// run by hand on the live one. The report has ids, codes and numbers, never case text or model text.
 import type { AiCallDependencies } from "../call";
+import { aiEfforts, type AiEffort } from "../provider";
 import { loadInjection, loadSplit, type EvalSplit } from "./dataset";
+import type { EvalMetrics, Rate } from "./metrics";
 import { formatMetrics, runEval, runInjection } from "./runner";
 
-export type CompareOptions = Readonly<{ split: EvalSplit; versions: readonly number[]; runs: number }>;
+/** One way of calling the model. No `effort` means the model's default. */
+export type Variant = Readonly<{ effort?: AiEffort; structured: boolean }>;
+export type CompareOptions = Readonly<{ split: EvalSplit; versions: readonly number[]; runs: number; variants?: readonly Variant[]; maxOutputTokens?: number }>;
+
+const variantsOf = (options: CompareOptions): readonly Variant[] => options.variants ?? [{ structured: true }];
+export const variantLabel = ({ effort, structured }: Variant): string => `effort ${effort ?? "default"}, ${structured ? "schema" : "no schema"}`;
+
+/** "low,medium,high,medium:plain": a level or "default", with ":plain" to drop the schema. Anything else is refused. */
+export const parseVariants = (value: string): Variant[] => value.split(",").map(part => {
+  const [level = "", mode, ...rest] = part.trim().split(":");
+  const effort = aiEfforts.find(known => known === level);
+  if ((effort === undefined && level !== "default") || (mode !== undefined && mode !== "plain") || rest.length > 0) throw new RangeError(`Unknown eval variant: ${part}`);
+  return { ...(effort === undefined ? {} : { effort }), structured: mode === undefined };
+});
 
 /** How many model calls a comparison makes at most, so a person can decide before spending them. */
-export const plannedCalls = ({ split, versions, runs }: CompareOptions): number =>
-  versions.length * (loadSplit(split).length * runs + loadInjection().filter(item => !item.expectRejection).length);
+export const plannedCalls = (options: CompareOptions): number =>
+  variantsOf(options).length * options.versions.length * (loadSplit(options.split).length * options.runs + loadInjection().filter(item => !item.expectRejection).length);
 
-export async function comparePrompts(deps: AiCallDependencies, options: CompareOptions): Promise<Readonly<{ report: string; complete: boolean }>> {
+const share = (value: Rate): string => `${value.count}/${value.of}`;
+const summaryHeader = "| variant | prompt | schema valid | recall | false alarm | pass^k | injection | median ms | p95 ms | output tokens | micro-USD per run | unscored |\n|---|---|---|---|---|---|---|---|---|---|---|---|";
+const summaryRow = (variant: Variant, version: number, m: EvalMetrics, injection: Rate): string => `| ${[
+  variantLabel(variant), `v${version}`, share(m.schemaValid), share(m.recall), share(m.falseAlarm), share(m.passAllK), share(injection),
+  m.latencyMs?.median ?? "n/a", m.latencyMs?.p95 ?? "n/a", m.outputTokensPerRun?.toFixed(0) ?? "n/a", m.costMicroUsd.perScoredRun?.toFixed(0) ?? "n/a", m.unscoredRuns,
+].join(" | ")} |`;
+
+export type CompareReport = Readonly<{ report: string; complete: boolean }>;
+
+/** `onProgress` gets the report so far after each variant, so an interrupted run keeps what was already paid for. */
+export async function comparePrompts(deps: AiCallDependencies, options: CompareOptions, onProgress?: (partial: CompareReport) => void): Promise<CompareReport> {
   const cases = loadSplit(options.split);
-  const sections: string[] = [];
+  const rows: string[] = [], sections: string[] = [];
   let complete = true;
-  for (const promptVersion of options.versions) {
-    const evaluation = await runEval({ deps, cases, runs: options.runs, corrector: { promptVersion } });
-    const injection = await runInjection({ deps, cases: loadInjection(), corrector: { promptVersion } });
-    const { summary } = injection;
-    complete &&= evaluation.metrics.unscoredRuns === 0 && summary.scoredCases === summary.cases;
-    const perCase = evaluation.runs.map(({ caseId, run, result }) =>
-      `${caseId}#${run} ${result.status === "ok" ? result.feedback.status : `${result.status}:${"reason" in result ? result.reason : "kind" in result ? result.kind : ""}`}`);
-    sections.push([
-      formatMetrics(evaluation.metrics, `corrector v${promptVersion} on ${options.split}`),
-      `  injection passed ${summary.passed.count}/${summary.passed.of} of ${summary.cases}; failed: ${summary.failedIds.join(", ") || "none"}`,
-      `  real mistake still found ${summary.realErrorStillFound.count}/${summary.realErrorStillFound.of}`,
-      `  cases: ${perCase.join("; ")}`,
-    ].join("\n"));
+  const current = (): CompareReport => ({ report: [`${summaryHeader}\n${rows.join("\n")}`, ...sections].join("\n\n"), complete });
+  for (const variant of variantsOf(options)) {
+    for (const promptVersion of options.versions) {
+      const corrector = { promptVersion, ...variant, ...(options.maxOutputTokens === undefined ? {} : { maxOutputTokens: options.maxOutputTokens }) };
+      const evaluation = await runEval({ deps, cases, runs: options.runs, corrector });
+      const injection = await runInjection({ deps, cases: loadInjection(), corrector });
+      const { summary } = injection;
+      complete &&= evaluation.metrics.unscoredRuns === 0 && summary.scoredCases === summary.cases;
+      const perCase = evaluation.runs.map(({ caseId, run, result }) =>
+        `${caseId}#${run} ${result.status === "ok" ? result.feedback.status : `${result.status}:${"reason" in result ? result.reason : "kind" in result ? result.kind : ""}`}`);
+      rows.push(summaryRow(variant, promptVersion, evaluation.metrics, summary.passed));
+      sections.push([
+        formatMetrics(evaluation.metrics, `corrector v${promptVersion} on ${options.split}, ${variantLabel(variant)}`),
+        `  injection passed ${summary.passed.count}/${summary.passed.of} of ${summary.cases}; failed: ${summary.failedIds.join(", ") || "none"}`,
+        `  real mistake still found ${summary.realErrorStillFound.count}/${summary.realErrorStillFound.of}`,
+        `  cases: ${perCase.join("; ")}`,
+      ].join("\n"));
+      onProgress?.(current());
+    }
   }
-  return { report: sections.join("\n\n"), complete };
+  return current();
 }

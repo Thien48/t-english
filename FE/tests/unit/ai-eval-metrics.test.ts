@@ -242,6 +242,21 @@ describe("runner with the fake provider", () => {
     expect(report).toContain("false alarm on correct texts 0.0% (0/4)");
     expect(report).not.toMatch(/Yesterday|school|hospital/);
   });
+
+  it("takes the median and p95 of measured runs, and leaves them null when nothing was timed", () => {
+    const runs = dev.map((item, index): CaseRun => ({ caseId: item.id, run: 1, result: { status: "invalid_output", reason: "not_json", prompt: { id: "corrector", version: 1, sha256: "x" }, traceId: "t", costMicroUsd: 1 }, durationMs: (index + 1) * 100, outputTokens: index }));
+    expect(summarize(dev, runs)).toMatchObject({ latencyMs: { median: 1000, p95: 1900 }, outputTokensPerRun: 9.5 });
+    expect(summarize(dev, runs.map(({ caseId, run, result }) => ({ caseId, run, result })))).toMatchObject({ latencyMs: null, outputTokensPerRun: null });
+  });
+
+  it("measures each case in a run", async () => {
+    let clock = 0;
+    const two = dev.slice(0, 2);
+    const { deps } = build(two.map(perfect));
+    const { runs } = await runEval({ deps: { ...deps, now: () => (clock += 5) }, cases: two });
+    for (const run of runs) expect(run.durationMs).toBeGreaterThan(0);
+    expect(runs.map(run => run.outputTokens! > 0)).toEqual([true, true]);
+  });
 });
 
 describe("injection run", () => {

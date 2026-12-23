@@ -18,7 +18,8 @@ import type { EvalCase, InjectionCase } from "./dataset";
 export type Rate = Readonly<{ count: number; of: number; rate: number | null }>;
 export const rate = (count: number, of: number): Rate => ({ count, of, rate: of === 0 ? null : count / of });
 
-export type CaseRun = Readonly<{ caseId: string; run: number; result: CorrectorResult }>;
+/** `durationMs` covers the whole corrector call, retries and their waits included; `outputTokens` includes reasoning tokens. */
+export type CaseRun = Readonly<{ caseId: string; run: number; result: CorrectorResult; durationMs?: number; outputTokens?: number }>;
 export type DetectedLanguage = "en" | "vi" | "es" | "unknown";
 
 // A short check, good enough to notice a model that answered in the wrong language; it is not a language identifier. Words inside
@@ -111,14 +112,20 @@ export type EvalMetrics = Readonly<{
   passAllK: Rate;
   costMicroUsd: Readonly<{ total: number; perScoredRun: number | null }>;
   invalidReasons: Readonly<Record<string, number>>;
+  /** Over scored runs that were timed or counted; null when there are none. */
+  latencyMs: Readonly<{ median: number; p95: number }> | null;
+  outputTokensPerRun: number | null;
 }>;
+
+// Nearest rank: always a value that was actually measured, which matters with 20 cases.
+const percentile = (sorted: readonly number[], share: number): number => sorted[Math.max(0, Math.ceil(share * sorted.length) - 1)]!;
 
 export const summarize = (cases: readonly EvalCase[], runs: readonly CaseRun[]): EvalMetrics => {
   const byId = new Map(cases.map(item => [item.id, item]));
   const entries = runs.map(run => {
     const item = byId.get(run.caseId);
     if (!item) throw new Error(`Unknown case: ${run.caseId}`);
-    return { item, score: scoreCase(item, run.result) };
+    return { item, run, score: scoreCase(item, run.result) };
   });
   const scored = entries.filter(entry => entry.score.scored);
   const valid = scored.filter(entry => entry.score.valid);
@@ -133,6 +140,8 @@ export const summarize = (cases: readonly EvalCase[], runs: readonly CaseRun[]):
   const perCase = [...passesByCase.values()];
   const cost = total(scored, score => score.costMicroUsd);
   const matched = total(valid, score => score.matched);
+  const durations = scored.flatMap(entry => (entry.run.durationMs === undefined ? [] : [entry.run.durationMs])).sort((a, b) => a - b);
+  const tokens = scored.flatMap(entry => (entry.run.outputTokens === undefined ? [] : [entry.run.outputTokens]));
 
   return {
     runs: new Set(runs.map(run => run.run)).size, cases: cases.length, scoredRuns: scored.length, unscoredRuns: entries.length - scored.length,
@@ -152,6 +161,8 @@ export const summarize = (cases: readonly EvalCase[], runs: readonly CaseRun[]):
     passAllK: rate(perCase.filter(passes => passes.every(Boolean)).length, perCase.length),
     costMicroUsd: { total: cost, perScoredRun: scored.length === 0 ? null : cost / scored.length },
     invalidReasons,
+    latencyMs: durations.length === 0 ? null : { median: percentile(durations, 0.5), p95: percentile(durations, 0.95) },
+    outputTokensPerRun: tokens.length === 0 ? null : tokens.reduce((sum, value) => sum + value, 0) / tokens.length,
   };
 };
 

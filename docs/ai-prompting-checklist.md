@@ -1,14 +1,14 @@
 # Checklist: Prompting (G1) trong T-English
 
-Cập nhật ngày 2026-12-23, nhánh `wip/ai-001` (chặng 1 và việc đổi model đã commit, chưa push). Trạng thái chính thức và bằng chứng nằm ở
+Cập nhật ngày 2026-12-23, nhánh `wip/ai-001` (chặng 1, việc đổi model và công cụ đo đã commit và push). Trạng thái chính thức và bằng chứng nằm ở
 `harness/feature_list.json`; file này là bản tóm tắt để theo dõi.
 
 ## 1. Đang ở đâu
 
 - Xong: AI-001 (nền gọi model), AI-005 (corrector sửa bài viết), AI-003 (gọi Claude qua `claude -p` trên máy).
 - Đang làm: AI-006 (đóng hai mục DoD còn mở). Chặng 0 và chặng 1 xong.
-- Việc tiếp theo: AI-006 chặng 2 (quét effort, đo schema trên tập eval).
-- Chưa có: route và giao diện cho corrector; chưa push nên người chấm chưa có link bằng chứng.
+- Việc tiếp theo: chạy đo chặng 2 (xem mục “Chạy chặng 2”).
+- Chưa có: route và giao diện cho corrector; nhánh đã push, nhưng bằng chứng của AI-006 chưa có.
 
 Model của corrector: `claude-sonnet-5-6` (đổi từ `claude-haiku-5-5` ngày 2026-12-23). Số liệu eval và injection đã có là của
 Haiku, cần đo lại trên Sonnet ở chặng 2.
@@ -75,7 +75,9 @@ Ba mục còn mở được xử lý ở:
   `corrector.ts`; test `ai-claude-cli.test.ts`, `ai-corrector.test.ts`; ADR 0009.
 - [x] Chặng 1: adapter gửi được effort (`CLAUDE_CODE_ALWAYS_ENABLE_EFFORT=1` cùng `--effort`).
 - [x] Chặng 1: bài file mồi đếm cả token cache (`ai-claude-cli-live.test.ts`); đã thử tắt bảo vệ thì nó fail.
-- [ ] Chặng 2 (PE07/08): đo độ trễ, quét `low`/`medium`/`high` trên tập dev, chọn mức, viết ADR.
+- [x] Chặng 2: công cụ đo (độ trễ, token ra, chọn effort và có/không schema): `evals/compare.ts`, `runner.ts`, `metrics.ts`,
+  `FE/tests/unit/ai-eval-live.test.ts`.
+- [ ] Chặng 2 (PE07/08): quét `low`/`medium`/`high` trên tập dev, chọn mức, viết ADR.
 - [ ] Chặng 3: test, lint, typecheck, review bảo mật, chạy holdout một lần, ghi bằng chứng.
 
 ## 4. Kết quả chặng 0
@@ -99,16 +101,48 @@ Ba điều ảnh hưởng đến phần đã làm (điều thứ nhất đã s�
 - Các lượt eval trước không gửi effort, nên chạy ở mức mặc định của model (theo tài liệu API là `medium`).
 - Khi không đặt `MAX_THINKING_TOKENS=0`, CLI gửi `budget_tokens` kiểu cũ. Giữ biến này như adapter đang làm.
 
-## Làm tiếp chặng 2
+## Chạy chặng 2
 
-Công cụ cho chặng 2 **chưa được viết**: lệnh `ai-eval-live` chưa chọn được effort hay tắt schema, chưa đo độ trễ, và trần
-0,50 USD của nó quá thấp cho Sonnet. Viết phần này không tốn lượt gọi model; sau đó mới chạy đo.
+Công cụ đã viết xong, đã test bằng provider giả, **chưa chạy thật lần nào**.
 
-Máy chạy đo phải là macOS hoặc Linux (adapter từ chối Windows), có Claude CLI đúng bản 2.1.112 đã đăng nhập.
+Chuẩn bị (máy macOS hoặc Linux; adapter từ chối Windows):
+
+```bash
+git fetch origin && git switch wip/ai-001 && git pull
+cd FE && npm ci
+claude --version   # phải là 2.1.112; khác thì: npm i -g @anthropic-ai/claude-code@2.1.112
+claude             # đăng nhập nếu chưa, rồi thoát
+```
+
+Chạy lần lượt, trong thư mục `FE/`:
+
+```bash
+# 1. Kiểm tra an toàn: 3 lượt gọi thật. Phải pass 4/4 thì mới chạy tiếp.
+AI_LIVE_CANARY=1 npm test -- tests/unit/ai-claude-cli-live.test.ts
+
+# 2. Xem kế hoạch, không gọi model.
+AI_LIVE_EVAL=plan AI_EVAL_VARIANTS=low,medium,high,medium:plain npm test -- tests/unit/ai-eval-live.test.ts --silent=false
+
+# 3. Quét trên tập dev: tối đa 112 lượt gọi Sonnet.
+AI_LIVE_EVAL=1 AI_EVAL_VARIANTS=low,medium,high,medium:plain npm test -- tests/unit/ai-eval-live.test.ts --silent=false
+
+# 4. Sau khi chọn mức (ví dụ medium): holdout một lần, tối đa 38 lượt.
+AI_LIVE_EVAL=1 AI_EVAL_SPLIT=holdout AI_EVAL_VARIANTS=medium npm test -- tests/unit/ai-eval-live.test.ts --silent=false
+```
+
+Báo cáo nằm ở `docs/reviews/ai-006-effort-sweep-*.md`, được ghi lại sau mỗi cấu hình. Đầu file có bảng so sánh.
+
+Đọc kết quả:
+
+- `unscored` lớn hơn 0 nghĩa là có lượt không nhận được câu trả lời: không so sánh cấu hình đó.
+- `invalid reasons` có `unexpected_stop` nghĩa là câu trả lời bị cắt ở trần token. Chạy lại mức đó với
+  `AI_EVAL_MAX_OUTPUT=8192` để tách chuyện chất lượng khỏi chuyện hết token.
+- Trần chi phí danh nghĩa mặc định là 5 USD (`AI_EVAL_CAP_USD`, tối đa 10). Tiền thật là hạn mức gói Claude của bạn.
+
+Sau đó: viết ADR 0010 (mức đã chọn và lý do, vì sao không dùng thẻ `<thinking>`), review bảo mật, ghi bằng chứng.
 
 ## 5. Việc mở khác
 
-- Push nhánh để có link bằng chứng (cần bạn cho phép).
 - Ca eval khó hơn và holdout mới cho P02.
 - Bằng chứng VOCAB-023; làm VOCAB-024.
 - Các mục mức Low của AI-003 (ghi trong evidence V2).

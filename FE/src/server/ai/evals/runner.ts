@@ -22,8 +22,17 @@ export async function runEval(options: Readonly<{ deps: AiCallDependencies; case
   const done: CaseRun[] = [];
   for (let run = 1; run <= runs; run += 1) {
     for (const item of options.cases) {
-      const result: CorrectorResult = await correctWriting(options.deps, { text: item.text, level: item.level, locale: item.locale }, options.corrector);
-      done.push({ caseId: item.id, run, result });
+      // Every attempt's output tokens are counted here, because the corrector does not return usage.
+      let outputTokens = 0;
+      const provider = options.deps.provider;
+      const counted: AiCallDependencies = { ...options.deps, provider: { name: provider.name, complete: async (request, signal) => {
+        const response = await provider.complete(request, signal);
+        outputTokens += response.usage.outputTokens;
+        return response;
+      } } };
+      const started = options.deps.now();
+      const result: CorrectorResult = await correctWriting(counted, { text: item.text, level: item.level, locale: item.locale }, options.corrector);
+      done.push({ caseId: item.id, run, result, durationMs: options.deps.now() - started, outputTokens });
     }
   }
   return { runs: done, metrics: summarize(options.cases, done) };
@@ -53,5 +62,7 @@ export const formatMetrics = (metrics: EvalMetrics, title: string): string => [
   `  explanation language  ${show(metrics.explanationLanguage.rate)}, ${metrics.explanationLanguage.unknown} undetermined`,
   `  pass@k ${show(metrics.passAtK)}   pass^k ${show(metrics.passAllK)}`,
   `  cost ${metrics.costMicroUsd.total} micro-USD, ${metrics.costMicroUsd.perScoredRun === null ? "n/a" : metrics.costMicroUsd.perScoredRun.toFixed(1)} per scored run (estimate)`,
+  `  latency ms            ${metrics.latencyMs === null ? "n/a" : `median ${metrics.latencyMs.median}, p95 ${metrics.latencyMs.p95}`}`,
+  `  output tokens per run ${metrics.outputTokensPerRun === null ? "n/a" : metrics.outputTokensPerRun.toFixed(0)}`,
   `  invalid reasons ${Object.keys(metrics.invalidReasons).length === 0 ? "none" : JSON.stringify(metrics.invalidReasons)}`,
 ].join("\n");
