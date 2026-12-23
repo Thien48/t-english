@@ -64,6 +64,7 @@ For unfamiliar or complex features, research existing solutions before implement
 
 Multi-agent work runs in parallel **within one tracked feature**: the single-`in_progress` rule and one-feature-per-branch still apply. Delegation never grants authorization: a subagent receives no more permission than the session that started it, and inherits every rule in this file and in `FE/AGENTS.md`.
 
+- **Codex and Claude together:** follow `.agents/skills/orchestrate/SKILL.md`; `node harness/dispatch.mjs` enforces the per-machine agent limit and daily token budget.
 - **Allowed without asking:** read-only subagents (search, planning, code/UI/content/security review, verification runs that write nothing tracked). Start one only when it saves real work, such as a broad search, an independent review, or a long check that can run alongside editing.
 - **Requires an explicit user request:** subagents that edit files, multi-agent workflows, and anything that runs more than two subagents at once.
 - **Editing subagents** each work in their own git worktree (`.claude/worktrees/`, gitignored) on a branch derived from the feature branch, with an explicit list of files they may change. Shared files (`FE/src/i18n/messages.ts`, `FE/src/features/japanese/data/catalog-source.json`, `FE/src/app/design-tokens.css`, `FE/src/app/card-surfaces.css`, `FE/src/lib/api-client.ts`, providers, layout/navigation) have one owner per run; no two agents edit the same file. The parent session reviews and integrates the results; subagents never commit, push, merge, reset, or run migrations.

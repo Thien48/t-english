@@ -1,0 +1,9 @@
+{
+  "comment": "Daily budgets count uncached input + output tokens per machine. Tune them to your plan; they are not the provider's quota.",
+  "agents": {
+    "claude": { "dailyTokenBudget": 1500000, "model": "claude-sonnet-5-6", "maxUsdPerRun": 2 },
+    "codex": { "dailyTokenBudget": 1500000, "model": null }
+  },
+  "effortByMode": { "FAST": "low", "STANDARD": "medium", "STRICT": "high" },
+  "timeoutMinutes": 30
+}

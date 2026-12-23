@@ -711,3 +711,5 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 - Stage 1: `AiRequest.effort` and `.jsonSchema`, CLI flags, flat schema in the corrector, two-turn budget hold, canary fixed. 237 AI tests pass (6 opt-in skipped), scoped lint and typecheck pass, live canary 4/4; with the attachment switch off its two file cases failed. 5 billed calls. No evidence recorded yet; no eval run.
 - Corrector model changed to `claude-sonnet-5-6` at the user's request; price added. 237 AI tests, lint, typecheck pass; live canary 4/4 on Sonnet (3 billed calls).
 - Stage 2 tooling: latency and output-token metrics, effort/schema variants in the eval command, cap 5 USD. 241 AI tests (6 opt-in skipped), lint, typecheck pass; plan mode prints 112 calls. No live run.
+
+- 2026-12-23, tooling only: Codex + Claude coordinator (.agents/skills/orchestrate, harness/dispatch.mjs). node --test harness/dispatch.test.mjs 5/5; one live read-only run per agent on the Mac. Not tried: implement/verify/review roles live, Windows PC. Uncommitted.
