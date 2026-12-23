@@ -89,10 +89,16 @@
   .panel { padding: 16px; }
   .start { grid-template-columns: 48px minmax(0, 1fr) auto; padding: 16px 18px; }
   .startActions { grid-column: auto; grid-template-columns: auto auto; }
-  .row { grid-template-columns: 44px minmax(90px, 1fr) minmax(90px, 1fr) minmax(0, 1.8fr) 44px 136px 44px; grid-template-areas: "check word ipa meaning speak status more" ". def def def def def def"; gap: 0 12px; padding: 4px 8px; }
+  /* Single-line row. The word and IPA columns keep a floor wide enough for long words (physiological) and the CEFR badge wraps under the IPA
+     instead of running into the meaning. The status pill is hidden here (the checkbox carries the learned state) until there is room for it. */
+  .row { grid-template-columns: 44px minmax(140px, 1fr) minmax(160px, 1fr) minmax(0, 1.4fr) 44px 44px; grid-template-areas: "check word ipa meaning speak more" ". def def def def def"; gap: 0 12px; padding: 4px 8px; }
   .wordCell { display: contents; }
-  .word { grid-area: word; }
-  .ipaCell { grid-area: ipa; min-width: 0; }
+  .word { grid-area: word; overflow-wrap: break-word; }
+  .ipaCell { grid-area: ipa; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; min-width: 0; white-space: normal; }
+}
+
+@container panel (min-width: 900px) {
+  .row { grid-template-columns: 44px minmax(140px, 1fr) minmax(160px, 1fr) minmax(0, 1.8fr) 44px 136px 44px; grid-template-areas: "check word ipa meaning speak status more" ". def def def def def def"; }
   .status { display: inline-flex; justify-self: center; }
 }
 
