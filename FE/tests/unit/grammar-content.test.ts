@@ -36,6 +36,16 @@ describe("grammar content", () => {
     }
   });
 
+  // A lone preposition or article as the wrong part gives the answer away ("We moved here | on | 2019."): the learner just picks the one function word.
+  it("never offers a lone function word as the wrong part of an error-correction drill", () => {
+    const lone = new Set(["in", "on", "at", "to", "for", "of", "by", "with", "from", "a", "an", "the"]);
+    for (const point of allGrammarPoints) for (const drill of point.drills) {
+      if (drill.mode !== "error" || drill.item.body.kind !== "choice") continue;
+      const body = drill.item.body;
+      expect(lone.has(body.options[body.answer].replace(/[.,]$/, "").toLowerCase()), `${drill.item.id}: ${body.options.join(" | ")}`).toBe(false);
+    }
+  });
+
   it("gives each point at least 8 drills mixing choice, gap fill, reorder and error correction", () => {
     for (const point of grammarPoints) {
       expect(point.drills.length, point.id).toBeGreaterThanOrEqual(8);

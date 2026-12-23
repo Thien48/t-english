@@ -196,8 +196,8 @@ export const a1Points: GrammarPoint[] = [
       { mode: "gap", prompt: "My parents live ___ Ho Chi Minh City. (inside)", accepted: ["in"], why: L("Cities take in.", "Thành phố dùng in.", "Las ciudades llevan in.") },
       { mode: "gap", prompt: "The pharmacy is ___ to the post office.", accepted: ["next"], why: L("Next to = beside.", "Next to = bên cạnh.", "Next to = al lado de.") },
       { mode: "order", answer: "The bank is opposite the hotel.", why: L("Opposite = across from.", "Opposite = đối diện.", "Opposite = enfrente de.") },
-      { mode: "error", parts: ["Your phone is", "in", "the desk."], wrong: 1, fix: "Your phone is on the desk.", why: L("On the surface of the desk: on.", "Trên mặt bàn: on.", "Sobre la mesa: on.") },
-      { mode: "error", parts: ["She studies", "on", "Hanoi University."], wrong: 1, fix: "She studies at Hanoi University.", why: L("A place for an activity: at.", "Nơi diễn ra hoạt động: at.", "Lugar de una actividad: at.") },
+      { mode: "error", parts: ["Your phone is", "in the desk", "at the office."], wrong: 1, fix: "Your phone is on the desk at the office.", why: L("On the surface of the desk: on.", "Trên mặt bàn: on.", "Sobre la mesa: on.") },
+      { mode: "error", parts: ["She studies", "on Hanoi University", "in the evening."], wrong: 1, fix: "She studies at Hanoi University in the evening.", why: L("A place for an activity: at.", "Nơi diễn ra hoạt động: at.", "Lugar de una actividad: at.") },
     ],
   }),
   point({
@@ -224,8 +224,8 @@ export const a1Points: GrammarPoint[] = [
       { mode: "gap", prompt: "I usually read ___ the evening.", accepted: ["in", "during"], why: L("Parts of the day take in.", "Buổi trong ngày dùng in.", "Las partes del día llevan in.") },
       { mode: "gap", prompt: "It's quiet here ___ night.", accepted: ["at", "during"], why: L("Fixed phrase: at night.", "Cụm cố định: at night.", "Expresión fija: at night.") },
       { mode: "order", answer: "The concert is on 14 February.", why: L("Dates take on.", "Ngày tháng dùng on.", "Las fechas llevan on.") },
-      { mode: "error", parts: ["We moved here", "on", "2019."], wrong: 1, fix: "We moved here in 2019.", why: L("Years take in.", "Năm dùng in.", "Los años llevan in.") },
-      { mode: "error", parts: ["The train leaves", "in", "10:45."], wrong: 1, fix: "The train leaves at 10:45.", why: L("Clock times take at.", "Giờ cụ thể dùng at.", "Las horas llevan at.") },
+      { mode: "error", parts: ["We moved to Hue", "on 2019", "and live on Le Loi Street."], wrong: 1, fix: "We moved to Hue in 2019 and live on Le Loi Street.", why: L("Years take in.", "Năm dùng in.", "Los años llevan in.") },
+      { mode: "error", parts: ["The train leaves", "in 10:45", "on Friday."], wrong: 1, fix: "The train leaves at 10:45 on Friday.", why: L("Clock times take at.", "Giờ cụ thể dùng at.", "Las horas llevan at.") },
     ],
   }),
   point({
