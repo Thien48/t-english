@@ -17500,6 +17500,75 @@
         }
       ],
       "blocked_reason": null
+    },
+    {
+      "id": "UI-019",
+      "name": "Lesson action bar hierarchy and bottom spacing (task UI-01)",
+      "description": "Mode: STANDARD (shared component styling). Finish task UI-01 of docs/ui-redesign-tasks.md: one clear primary action, quieter secondary actions, and page content that is never hidden behind the fixed phone bar.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [
+        "UI-018"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "UI-019-AC1",
+          "description": "In every LessonActionBar state at most one button is primary and it is enabled whenever the learner can move forward; on the last test question Finish is the primary action."
+        },
+        {
+          "id": "UI-019-AC2",
+          "description": "Secondary actions are visually quieter than the primary in light and dark, keep 4.5:1 text contrast, 44px targets and readable disabled state."
+        },
+        {
+          "id": "UI-019-AC3",
+          "description": "At 375px with M and L text, the end of the page scrolls fully above the fixed bar; no horizontal overflow at 375, 768 and 1440."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/components/lesson-action-bar.tsx",
+          "observation": "Shared bar; the 76px right gap is already removed and disabled secondary buttons are dashed."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-019-V1",
+          "description": "Affected unit tests, lint, typecheck, affected e2e specs and before/after screenshots.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-019-AC1",
+            "UI-019-AC2",
+            "UI-019-AC3"
+          ]
+        },
+        {
+          "id": "UI-019-V2",
+          "description": "User review of before/after screenshots.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "UI-019-AC1",
+            "UI-019-AC2",
+            "UI-019-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "UI-019-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-23T15:41:28Z",
+          "revision": "71dd6bf086b55ed7d8d88b48cd382289767ac945",
+          "working_tree": "dirty",
+          "diff_fingerprint": "be9a5f856060f064489b2c6c55b6239e356b754024be7567c56888753a8a053a",
+          "cwd": "FE",
+          "scope": "FE/src/components/lesson-action-bar.module.css; FE/src/features/tests/tests-practice.tsx; FE/src/features/writing/exam-writing-session.tsx; FE/tests/unit/exam-writing-session.test.tsx; FE/tests/unit/tests-ui.test.tsx (sorted path/NUL/bytes/NUL SHA-256). Screenshots docs/reviews/evidence/UI-019 (gitignored, this PC).",
+          "command": "npx vitest run tests/unit/tests-ui.test.tsx tests/unit/exam-writing-session.test.tsx; npm run lint; npm run typecheck; playwright grammar, lesson-composition, level-check, scroll-economy, tests-*, writing* --project=desktop --project=mobile",
+          "summary": "Unit, lint, typecheck pass; e2e 139 passed, 47 skipped; 9 exercise screens recaptured. Bottom spacing unchanged: globals.css pads .learning-main by bar height + 24px at <=760px. Full unit and full e2e suites not run."
+        }
+      ],
+      "blocked_reason": "V1 passes; waiting for the user V2 review of before/after screenshots."
     }
   ]
 }

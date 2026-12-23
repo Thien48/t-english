@@ -280,8 +280,8 @@ function TestRun({ session, mode, onFinish, onQuit }: { session: Session; mode: 
     </AppCard>}
     <LessonActionBar label={s.actions} className={styles.actions}>
       <button type="button" className={styles.secondary} disabled={first} onClick={() => move(index - 1)}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{t.run.previous}</span></button>
-      <button type="button" className={styles.secondary} onClick={finish}><ClipboardCheck size={17} aria-hidden="true" />{t.run.finish}</button>
-      <button type="button" className={styles.primary} data-action="primary" disabled={last} onClick={() => move(index + 1)}>{t.run.next}<ArrowRight size={17} aria-hidden="true" /></button>
+      <button type="button" className={last ? styles.primary : styles.secondary} data-action={last ? "primary" : undefined} onClick={finish}><ClipboardCheck size={17} aria-hidden="true" />{t.run.finish}</button>
+      {!last && <button type="button" className={styles.primary} data-action="primary" onClick={() => move(index + 1)}>{t.run.next}<ArrowRight size={17} aria-hidden="true" /></button>}
     </LessonActionBar>
   </section>;
 }

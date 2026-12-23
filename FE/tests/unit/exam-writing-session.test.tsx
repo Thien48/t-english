@@ -56,6 +56,21 @@ it("picture sentences: checks both words (any form) in one sentence, flags error
   expect(fetchSpy).not.toHaveBeenCalled();
 });
 
+it("keeps one available primary action after checking the last picture", async () => {
+  const pictures = task<PictureTask>("w3-picture-everyday");
+  const user = await open(pictures.title);
+  const steps = document.querySelectorAll("nav ol button");
+  await user.click(steps[steps.length - 1]);
+  const bar = document.querySelector("[data-lesson-action-bar]")!;
+  expect(bar.querySelectorAll("button[data-action=primary]")).toHaveLength(1);
+  await user.type(screen.getByRole("textbox", { name: e.answer }), "A sentence.");
+  await user.click(screen.getByRole("button", { name: check }));
+  const primary = bar.querySelectorAll("button[data-action=primary]");
+  expect(primary).toHaveLength(1);
+  expect(primary[0]).toBe(screen.getByRole("button", { name: e.tryAgain }));
+  expect(primary[0]).toBeEnabled();
+});
+
 it("an essay: planner, live word count, draft checks, checklist, model after writing, and a delete control; nothing is sent", async () => {
   const essay = task<LongTask>("w3-essay-ielts-traffic");
   const user = await open(essay.title);

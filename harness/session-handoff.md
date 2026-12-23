@@ -1,5 +1,6 @@
 # Session handoff
 
+- 2026-12-23, UI-019 (task UI-01) blocked on V2 user review, committed on wip/ai-001, not pushed. Before/after in docs/reviews/evidence/UI-019 (this PC only). Next: UI-02.
 - 2026-12-23, UI-018 completed (task UI-00: 320 baseline screenshots on this PC only; FE/tests/e2e/ui-00-capture.spec.ts, UI_CAPTURE=1), uncommitted with a dispatch fix for Codex CLI 0.163 (effort/subagent flags, available models). Seen: listening tabs wrap mid-word at 375px L. Next: UI-01.
 - 2026-12-23, JPN-018 search scope corrected at the user's request. The Vocabulary tab filters only words from the selected lesson. The earlier course-wide search screenshots and verification describe the superseded scope.
 - 2026-12-23, JPN-018 blocked (Riki N5 search). Committed on `wip/ai-001` after `39d6b4a`, not pushed, scoped to Riki source, localized copy, tests and harness evidence. Riki units 14/14, Chromium 15/15, lint and typecheck passed. See [PROGRESS.md](PROGRESS.md) for broad verification blockers. Next: rerun V1 on a stable tree with the Windows test baseline resolved, then collect V2 user review.

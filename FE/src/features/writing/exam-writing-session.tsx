@@ -92,7 +92,7 @@ function PictureSession({ task }: { task: PictureTask }) {
     <LessonActionBar label={s.actions} className={styles.actions}>
       <button type="button" className={styles.secondary} disabled={first} onClick={() => { setEmpty(false); go(current - 1); }}><ArrowLeft size={17} aria-hidden="true" /><span data-compact-hide="">{e.previous}</span></button>
       {attempt.result ? <>
-        <button type="button" className={styles.secondary} onClick={() => update({ result: undefined })}><Pencil size={17} aria-hidden="true" />{e.tryAgain}</button>
+        <button type="button" className={last ? styles.primary : styles.secondary} data-action={last ? "primary" : undefined} onClick={() => update({ result: undefined })}><Pencil size={17} aria-hidden="true" />{e.tryAgain}</button>
         {!last && <button type="button" className={styles.primary} data-action="primary" onClick={() => go(current + 1)}>{e.next}<ArrowRight size={17} aria-hidden="true" /></button>}
       </> : <button type="button" className={styles.primary} data-action="primary" onClick={check}><Check size={17} aria-hidden="true" />{w.check}</button>}
     </LessonActionBar>

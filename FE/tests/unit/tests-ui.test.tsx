@@ -54,6 +54,11 @@ describe("tests page", () => {
       expect(screen.queryByText(/^What does “/)).toBeNull();
       const meaning = screen.queryByText(/^“.+” nghĩa là gì\?$/);
       if (meaning) { vocabulary++; expect(meaning).toHaveAttribute("lang", "vi"); }
+      const bar = document.querySelector("[data-lesson-action-bar]")!;
+      const primary = bar.querySelectorAll("button[data-action=primary]");
+      expect(primary).toHaveLength(1);
+      expect(primary[0]).toBeEnabled();
+      expect(primary[0]).toBe(at < 20 ? bar.querySelector("button:last-child") : bar.querySelector("button:nth-child(2)"));
       if (at < 20) await user.click(screen.getByRole("button", { name: /^Tiếp/ }));
     }
     expect(vocabulary).toBe(8);
