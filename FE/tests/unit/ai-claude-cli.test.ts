@@ -13,7 +13,7 @@ const env = {
   NODE_ENV: "development", AI_PROVIDER: "claude-cli", AI_FEATURES_ENABLED: "true", AI_RUN_CAP_MICRO_USD: "1000000", AI_TOTAL_CAP_MICRO_USD: "2000000",
   HOME: "/home/dev", PATH: "/usr/bin", USER: "dev", ANTHROPIC_API_KEY: "sk-ant-secret", DATABASE_URL: "postgres://secret", AUTH_SECRET_KEY: "secret",
 };
-const help = "--print --model --system-prompt --output-format --max-budget-usd --tools --strict-mcp-config --disable-slash-commands --no-session-persistence --setting-sources";
+const help = "--settings --print --model --system-prompt --output-format --max-budget-usd --tools --strict-mcp-config --disable-slash-commands --no-session-persistence --setting-sources";
 const request: AiRequest = { model: "claude-haiku-5-5", system: "Stable system.", messages: [{ role: "user", content: "learner private text; rm -rf / $(whoami)" }], maxOutputTokens: 800 };
 const result = (overrides: Record<string, unknown> = {}) => JSON.stringify({
   type: "result", subtype: "success", is_error: false, api_error_status: null, result: "answer", stop_reason: "end_turn", total_cost_usd: 0.0000628,
@@ -70,6 +70,7 @@ describe("claude-cli: the process that is started", () => {
     expect(spawned[0]!.args).toEqual(["--print", "--model", "claude-haiku-5-5", "--system-prompt", "Stable system.", "--output-format", "json", "--max-budget-usd", "0.05", ...lockedDownFlags]);
     expect(spawned[0]!.args[spawned[0]!.args.indexOf("--tools") + 1]).toBe("");
     expect(spawned[0]!.args[spawned[0]!.args.indexOf("--setting-sources") + 1]).toBe("");
+    expect(JSON.parse(spawned[0]!.args[spawned[0]!.args.indexOf("--settings") + 1]!)).toEqual({ env: { CLAUDE_CODE_DISABLE_ATTACHMENTS: "1", CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1" } });
     expect(spawned[0]!.args.join(" ")).not.toMatch(/dangerously|--bare|--continue|--resume/);
   });
 

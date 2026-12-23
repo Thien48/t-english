@@ -19,6 +19,8 @@ Claude login of the developer's machine. No API key, no route, no UI. An API ada
 - **`@path` in a prompt makes the CLI read local files and send them, even with every tool disabled** (found by the V2 review).
   `CLAUDE_CODE_DISABLE_ATTACHMENTS=1` stops it. The variable is undocumented, so only CLI versions listed in `verifiedCliVersions`
   run; qualify a new one with the live canary (`AI_LIVE_CANARY=1 npm test -- tests/unit/ai-claude-cli-live.test.ts`).
+- A `--settings` layer repeats the attachment and memory switches, because an `env` block in `~/.claude.json` overrides the process
+  environment. Managed settings would still override it.
 - `claude` is found on `PATH` without `node_modules` or relative entries, or at the absolute `AI_CLAUDE_CLI_PATH`.
 - Children are killed and their directories removed on SIGINT, SIGTERM, SIGHUP and normal exit. Not on SIGKILL or a crash.
 - `HOME` is inherited for the login, so the global `~/.claude.json` (including its `env`) still applies.

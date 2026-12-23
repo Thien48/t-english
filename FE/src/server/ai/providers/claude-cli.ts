@@ -14,6 +14,8 @@ import { AiProviderError, type AiErrorKind, type AiProvider, type AiRequest, typ
 
 export const lockedDownFlags = [
   "--tools", "", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence", "--setting-sources", "",
+  // An `env` block in the user's ~/.claude.json overrides our environment; this settings layer overrides that block.
+  "--settings", JSON.stringify({ env: { CLAUDE_CODE_DISABLE_ATTACHMENTS: "1", CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1" } }),
 ] as const;
 const requiredOptions = ["--print", "--model", "--system-prompt", "--output-format", "--max-budget-usd", ...lockedDownFlags.filter(flag => flag.startsWith("--"))];
 
