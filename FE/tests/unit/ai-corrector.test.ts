@@ -72,7 +72,7 @@ describe("corrector: the happy path", () => {
 
 describe("corrector: input is checked before anything is sent", () => {
   it("rejects bad input without calling the model or spending anything", async () => {
-    for (const bad of [{ ...input, text: "" }, { ...input, text: 5 }, { ...input, text: "a".repeat(3001) }, { ...input, text: "x‮y" }, { ...input, level: "Z9" }, { ...input, locale: "fr" }]) {
+    for (const bad of [{ ...input, text: "" }, { ...input, text: 5 }, { ...input, text: "a".repeat(3001) }, { ...input, text: "x\u202Ey" }, { ...input, level: "Z9" }, { ...input, locale: "fr" }]) {
       const { provider, deps } = build([reply(ok(fix()))]);
       expect((await correctWriting(deps, bad)).status).toBe("rejected_input");
       expect(provider.calls).toHaveLength(0);

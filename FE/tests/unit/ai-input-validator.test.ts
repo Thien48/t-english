@@ -29,7 +29,7 @@ describe("input validator", () => {
   });
 
   it("rejects control characters, bidirectional overrides and hidden tag characters", () => {
-    for (const text of ["a\u0000b", "a\u0007b", "a\u001bb", "a\u007fb", "a‮b", "a⁦b", "a⁩b", "hello\u{E0041}\u{E0042}", "\u{E007F}"]) {
+    for (const text of ["a\u0000b", "a\u0007b", "a\u001bb", "a\u007fb", "a\u202Eb", "a\u2066b", "a\u2069b", "hello\u{E0041}\u{E0042}", "\u{E007F}"]) {
       expect(reason({ text })).toBe("invalid_characters");
     }
   });
@@ -53,7 +53,7 @@ describe("V2 review findings on the input", () => {
   const check = (text: string) => validateInput({ text, level: "B1", locale: "en" });
 
   it("refuses C1 controls, supplementary variation selectors, format controls and runs of joiners", () => {
-    for (const hidden of ["\u0085", "\u009F", "\u206A", "\uFFF9", "\u{E0101}", "\u200C\u200D\u200C"]) {
+    for (const hidden of ["\u009F", "\u206A", "\uFFF9", "\u3164", "\u115F", "\u180B", "\u{1D173}", "\u{E0080}", "\u2800", "\uD800", "\u{E0101}", "\u200C\u200D\u200C"]) {
       expect(check(`hi${hidden}there`)).toEqual({ ok: false, reason: "invalid_characters" });
     }
   });

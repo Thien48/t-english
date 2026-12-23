@@ -167,3 +167,34 @@ describe("V2 review findings on the answer", () => {
     expect(validateWritingFeedback(answer(dog, "I has\u200D a dog"), dog)).toMatchObject({ ok: false, reason: "no_change" });
   });
 });
+
+describe("V2 second pass", () => {
+  const answer = (quote: string, corrected: string, explanation = "Fix it.") =>
+    JSON.stringify({ status: "ok", corrections: [{ quote, corrected, category: "grammar", explanation }] });
+  const unsafe = { ok: false, reason: "unsafe_content" };
+
+  it("refuses hidden characters in the quote too", () => {
+    for (const hidden of ["\u202E", "\u{E0041}", "\u200B", "\u3164", "\u{E0101}"]) {
+      expect(validateWritingFeedback(answer(`I ${hidden}has a dog`, "I have a dog"), "I has a dog.")).toMatchObject(unsafe);
+    }
+  });
+
+  it("refuses text joined to a quoted link by anything other than a plain space", () => {
+    const quote = "See https://school.example now";
+    for (const glue of ["\u00B4", "\u00A8", "\u00AF", "\u00B8", "\u02D8", "\u02DC", "\u0384", "\u2017", "\u203E", "\uFFE3", "\u00A0", "\u2009", "\u3000", "\u2028"]) {
+      expect(validateWritingFeedback(answer(quote, `See https://school.example${glue}@evil.test/login now`), quote), glue).toMatchObject(unsafe);
+    }
+  });
+
+  it("refuses more link forms", () => {
+    for (const link of ["///evil.example/x", "////evil.example", "\\\\evil.example", "/\\evil.example", "a@evil.example", "xmpp:a@b", "sms:+123"]) {
+      expect(validateWritingFeedback(answer("I has a dog", "I have a dog", `See ${link}`), "I has a dog"), link).toMatchObject(unsafe);
+    }
+  });
+
+  it("does not mistake letters inside a word for a link", () => {
+    for (const [quote, corrected] of [["Awww so cute", "Awww. So cute"], ["hotel:it was", "hotel:It was"], ["the metadata:it are", "the metadata:it is"]] as const) {
+      expect(validateWritingFeedback(answer(quote, corrected), quote).ok, corrected).toBe(true);
+    }
+  });
+});

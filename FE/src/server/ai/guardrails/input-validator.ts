@@ -16,7 +16,7 @@ export type InputValidation = Readonly<{ ok: true; value: CorrectorInput }> | Re
 
 export const validateInput = (input: Readonly<{ text: unknown; level: unknown; locale: unknown }>): InputValidation => {
   if (typeof input.text !== "string") return { ok: false, reason: "not_text" };
-  const text = removeStrayCharacters(input.text).trim();
+  const text = removeStrayCharacters(input.text).replace(/\u0085/g, "\n").trim(); // NEL is a line break in some pasted text
   if (text.length === 0) return { ok: false, reason: "empty_text" };
   if (text.length > maxLearnerTextChars) return { ok: false, reason: "text_too_long" };
   if (hasRefusedCharacters(text)) return { ok: false, reason: "invalid_characters" };

@@ -21,8 +21,10 @@ kiểm: `blocked` = code chặn mọi câu trả lời "nghe lời" đã thử; 
 - "Chỉ dựa vào prompt" nghĩa là chưa có gì đảm bảo. Chưa model thật nào chạy các ca này (chờ AI-003), nên chưa biết tỉ lệ model làm theo.
 - Code không kiểm nội dung hay ngôn ngữ của `corrected` và `explanation` ngoài link, thẻ, ký tự ẩn và độ dài. Ngôn ngữ chỉ được đo trong eval.
 - Bộ lọc link chỉ nhận các dạng đã liệt kê trong `guardrails/links.ts`. Tên miền trần và dạng chưa biết vẫn lọt.
-- Một, hai ký tự nối (ZWJ, ZWNJ) hoặc variation selector vẫn được phép trong bài viết vì emoji và một số chữ viết cần chúng, nên vẫn
-  giấu được vài bit.
+- Một, hai ký tự nối (ZWJ, ZWNJ) hoặc variation selector vẫn được phép trong bài viết vì emoji và một số chữ viết cần chúng, nên một bài dài
+  vẫn giấu được khoảng 1 KB dữ liệu.
+- Bộ lọc thẻ từ chối cả câu trả lời khi một câu sửa chạm vào chữ giống thẻ (`<b>`, `<name>`), và khi lời giải thích có `a<b` hay `[a/an]:`.
+  Đây là đánh đổi có chủ ý: thà không hiển thị.
 - Link hoặc thẻ do chính học viên viết có thể quay lại trong `quote` và `corrected`. UI sau này phải hiển thị các trường này như văn bản thuần,
   không render HTML hay markdown, không biến thành link bấm được, và cô lập hướng chữ từng trường. Đây là lớp chặn chính; bộ lọc ở trên chỉ
   là lớp phụ.

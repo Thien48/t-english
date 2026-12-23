@@ -19,10 +19,10 @@ export type OutputValidation =
 // A valid answer is at most three short corrections; anything far larger is not one.
 export const maxRawOutputChars = 20_000;
 
-// Compare text the way a learner sees it: Unicode composition, straight quotes, collapsed whitespace, nothing invisible. Case
-// stays significant, because "i" to "I" is a real correction.
-const normalize = (value: string): string =>
-  removeInvisibleCharacters(value.normalize("NFC")).replace(/[‘’′]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
+// Compare text the way a learner sees it: Unicode composition, straight quotes, collapsed whitespace. Case stays significant,
+// because "i" to "I" is a real correction.
+const straighten = (value: string): string => value.normalize("NFC").replace(/[‘’′]/g, "'").replace(/[“”]/g, '"');
+const normalize = (value: string): string => straighten(value).replace(/\s+/g, " ").trim();
 
 // Accept the whole reply as JSON, or exactly one fenced block. Looking for the first "{" inside prose would let text the model
 // copied from the learner's writing be parsed as if the model had said it.
@@ -47,14 +47,14 @@ export const validateWritingFeedback = (raw: string, learnerText: string): Outpu
   const seen = new Set<string>();
   for (const [index, correction] of feedback.corrections.entries()) {
     const unsafe = { ok: false, reason: "unsafe_content", correctionIndex: index } as const;
-    if (hasHiddenCharacters(correction.corrected) || hasHiddenCharacters(correction.explanation)) return unsafe;
+    if ([correction.quote, correction.corrected, correction.explanation].some(hasHiddenCharacters)) return unsafe;
     const quote = normalize(correction.quote);
     if (!text.includes(quote)) return { ok: false, reason: "quote_not_in_text", correctionIndex: index };
-    if (quote === normalize(correction.corrected)) return { ok: false, reason: "no_change", correctionIndex: index };
+    if (removeInvisibleCharacters(quote) === removeInvisibleCharacters(normalize(correction.corrected))) return { ok: false, reason: "no_change", correctionIndex: index };
     if (seen.has(quote)) return { ok: false, reason: "duplicate_quote", correctionIndex: index };
     seen.add(quote);
     // Links and markup the model was steered into adding: none in an explanation, and a correction may only keep the quoted ones.
-    if (hasLinkOrMarkup(correction.explanation) || addsLinkOrMarkup(quote, normalize(correction.corrected))) return unsafe;
+    if (hasLinkOrMarkup(correction.explanation) || addsLinkOrMarkup(straighten(correction.quote), straighten(correction.corrected))) return unsafe;
   }
   return { ok: true, feedback };
 };
