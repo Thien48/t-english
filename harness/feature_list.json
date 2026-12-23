@@ -17253,7 +17253,7 @@
       "name": "Harder eval cases and a new holdout for the writing corrector prompts",
       "description": "Mode: STANDARD (eval data and tests only). Closes Prompting DoD item P02 or records that it stays open: the AI-005 cases are too easy to separate prompt v1 from v2.",
       "priority": "P2",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "AI-006"
       ],
@@ -17326,9 +17326,21 @@
           "scope": "FE/src/server/ai/evals/dataset.ts; FE/src/server/ai/evals/development.jsonl; FE/src/server/ai/evals/holdout.jsonl; FE/tests/unit/ai-eval-dataset.test.ts; FE/tests/unit/ai-eval-live.test.ts; FE/tests/unit/ai-eval-metrics.test.ts; sorted path + NUL + bytes + NUL SHA-256.",
           "procedure": "Read-only review of dev-21..34 and hold-11..30 by the tenglish-content-reviewer subagent before any model run; fixes applied, then the holdout hash pinned.",
           "summary": "PASS after two fixes: hold-18 rewritten (ambiguous 'actual'), dev-22 quote widened. No missed errors and no overlap with v2 examples. hold-24 (British collective noun) kept on purpose."
+        },
+        {
+          "requirement_id": "AI-007-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-23T15:00:33Z",
+          "revision": "a5ec93e0c3317bc072b451b411a09f26393729ef",
+          "working_tree": "dirty",
+          "diff_fingerprint": "33510030d9af9824761445ce26f803910b2d74e5224799d6bc73282002273c58",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/evals/dataset.ts; FE/src/server/ai/evals/development.jsonl; FE/src/server/ai/evals/holdout.jsonl; docs/reviews/ai-006-effort-sweep-development-2026-12-23T14-45-09-746Z.md; docs/reviews/ai-006-effort-sweep-holdout-2026-12-23T14-50-47-783Z.md; sorted path + NUL + bytes + NUL SHA-256.",
+          "procedure": "AI_LIVE_EVAL=1 AI_EVAL_VARIANTS=low AI_EVAL_VERSIONS=1,2 npm test -- tests/unit/ai-eval-live.test.ts, then once with AI_EVAL_SPLIT=holdout. Linux container, claude 2.1.112, claude-sonnet-5-6; canary 4/4 first.",
+          "summary": "Comparison done; v2 NOT adopted, P02 not demonstrated. Development: v1 and v2 34/34, injection 10/10. Holdout: v2 20/20, v1 20/20 on 59 scored runs, false alarms 0/15 and injection 10/10 both. One v1 call (hold-13 run 1) got no answer (failed:unknown), so the command exited 1 and marked the report incomplete; not rerun, because even counting it as a failure gives a difference of 1 case, below the fixed threshold of 2."
         }
       ],
-      "blocked_reason": "V1 and V2 pass; V3 live comparison needs macOS or Linux (the CLI adapter refuses Windows)."
+      "blocked_reason": null
     },
     {
       "id": "VOCAB-023",

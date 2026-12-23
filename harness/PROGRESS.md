@@ -726,3 +726,7 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 - Ran in a Linux Docker container (claude 2.1.112, claude-sonnet-5-6). Canary 4/4; development sweep low/medium/high/medium-plain all 20/20 and injection 10/10; holdout at low 30/30, injection 10/10.
 - Corrector now sends effort `low` by default (ADR 0010). AI unit tests 241 passed, 6 opt-in skipped; typecheck and scoped lint pass. No evidence records yet (stage 3).
 - AI-006 stage 3 (2026-12-23): security review and canary 4/4 pass, V1-V3 evidence recorded, AI-006 completed. Uncommitted.
+
+## 2026-12-23 — AI-007 V3: v1 vs v2 live
+
+- 34 development and 20 new holdout cases: both versions at 100% on every quality measure (one v1 holdout call got no answer, cannot change the decision); v1 stays, P02 not demonstrated. AI-007 completed.
