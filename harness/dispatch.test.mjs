@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { AGENTS, ROLES, blockReason, buildArgs, chooseAgent, deviceProfile, parseResult, usedToday } from './dispatch.mjs'
+import { AGENTS, ROLES, blockReason, buildArgs, chooseAgent, chooseLevel, deviceProfile, parseResult, usedToday } from './dispatch.mjs'
 
 test('limits follow the machine', () => {
   assert.equal(deviceProfile({ platform: 'darwin', cpu: 'Apple M2', cores: 8, memGb: 16 }).maxAgents, 2)
@@ -15,6 +16,15 @@ test('review goes to the other model and low budget shifts work', () => {
   assert.equal(chooseAgent({ role: 'implement', remaining: full }), 'codex')
   assert.equal(chooseAgent({ role: 'implement', remaining: { claude: 100, codex: 0 } }), 'claude')
   assert.equal(chooseAgent({ role: 'research', remaining: { claude: 10, codex: 100 } }), 'codex')
+})
+
+test('every level names a model and effort for both agents, and STRICT is always hard', () => {
+  const { levels } = JSON.parse(readFileSync(new URL('./dispatch.config.json', import.meta.url), 'utf8'))
+  assert.deepEqual(Object.keys(levels), ['easy', 'normal', 'hard'])
+  for (const level of Object.values(levels)) for (const agent of AGENTS) assert.ok(level[agent].model && level[agent].effort)
+  assert.equal(chooseLevel({ level: 'easy', mode: 'STRICT' }), 'hard')
+  assert.equal(chooseLevel({ level: 'easy', mode: 'FAST' }), 'easy')
+  assert.equal(chooseLevel({ mode: 'STANDARD' }), 'normal')
 })
 
 test('runs are blocked by budget, machine size and a second writer', () => {

@@ -42,6 +42,11 @@ export function blockReason({ role, running, maxAgents, remaining }) {
   return null
 }
 
+/** Difficulty picks the model and effort; STRICT work always gets the strongest pair. */
+export function chooseLevel({ level = 'normal', mode }) {
+  return mode === 'STRICT' ? 'hard' : level
+}
+
 export function buildArgs(agent, { role, effort, model, maxUsd }) {
   const writes = role === 'implement' || role === 'verify'
   if (agent === 'codex') {
@@ -144,11 +149,14 @@ function options(argv) {
 }
 
 async function run(opts) {
+  if (process.env.TENGLISH_WORKER) throw new Error('a worker cannot start other workers')
   const { config, profile, remaining, running } = status()
   const role = opts.role
   const mode = opts.mode ?? 'STANDARD'
   if (!ROLES.includes(role)) throw new Error(`--role must be one of ${ROLES.join(', ')}`)
-  if (!config.effortByMode[mode]) throw new Error(`--mode must be one of ${Object.keys(config.effortByMode).join(', ')}`)
+  if (!['FAST', 'STANDARD', 'STRICT'].includes(mode)) throw new Error('--mode must be FAST, STANDARD or STRICT')
+  const level = chooseLevel({ level: opts.level, mode })
+  if (!Object.hasOwn(config.levels, level)) throw new Error(`--level must be one of ${Object.keys(config.levels).join(', ')}`)
   if (!opts.task || !existsSync(opts.task)) throw new Error('--task must name a prompt file')
   const agent = !opts.agent || opts.agent === 'auto' ? chooseAgent({ role, writer: opts.writer, remaining }) : opts.agent
   if (!AGENTS.includes(agent)) throw new Error(`--agent must be auto, ${AGENTS.join(' or ')}`)
@@ -158,19 +166,19 @@ async function run(opts) {
 
   const bin = agent === 'codex' ? codexBinary() : (process.env.CLAUDE_BIN ?? 'claude')
   if (!bin) throw new Error('Codex CLI not found; set CODEX_BIN')
-  const { model, maxUsdPerRun } = config.agents[agent]
-  const args = buildArgs(agent, { role, model, maxUsd: maxUsdPerRun, effort: config.effortByMode[mode] })
+  const { model, effort, maxUsd } = config.levels[level][agent]
+  const args = buildArgs(agent, { role, model, effort, maxUsd })
   if (opts.dryRun) {
-    console.log(JSON.stringify({ agent, role, mode, bin, args, remaining, profile }, null, 2))
+    console.log(JSON.stringify({ agent, role, mode, level, model, effort, bin, args, remaining, profile }, null, 2))
     return 0
   }
 
-  const rules = `You are a worker in T-English; role: ${role}, task mode: ${mode}. Follow AGENTS.md. Never commit, push, deploy, reset, stash or run migrations. Do not edit harness/. Do not run e2e, build or server-integration checks; the coordinator runs them. ${role === 'implement' ? 'Change only the files the task lists, and preserve existing uncommitted edits.' : 'Do not change any file.'} Report concisely: what you did or found, commands with results, and what you skipped.\n\n`
+  const rules = `You are a worker in T-English; role: ${role}, task mode: ${mode}. Follow AGENTS.md, but do the task yourself: do not use the orchestrate skill or harness/dispatch.mjs. Never commit, push, deploy, reset, stash or run migrations. Do not edit harness/. Do not run e2e, build or server-integration checks; the coordinator runs them. ${role === 'implement' ? 'Change only the files the task lists, and preserve existing uncommitted edits.' : 'Do not change any file.'} Report concisely: what you did or found, commands with results, and what you skipped.\n\n`
   mkdirSync(path.join(STATE, 'running'), { recursive: true })
   const lock = path.join(STATE, 'running', `${process.pid}.json`)
   writeFileSync(lock, JSON.stringify({ pid: process.pid, agent, role }))
   try {
-    const env = { ...process.env }
+    const env = { ...process.env, TENGLISH_WORKER: '1' }
     delete env.CLAUDECODE // allow a nested Claude Code run
     // Windows installs Claude as a .cmd shim, which needs a shell; every argument here is free of quotes.
     const shell = process.platform === 'win32' && !bin.endsWith('.exe')
@@ -188,8 +196,8 @@ async function run(opts) {
       result = { ok: false, text: stdout.slice(-2000), tokens: 0 }
     }
     const ok = code === 0 && result.ok
-    appendFileSync(path.join(STATE, 'ledger.jsonl'), `${JSON.stringify({ day: day(), agent, role, mode, feature: opts.feature, tokens: result.tokens, costUsd: result.costUsd, ok })}\n`)
-    console.log(`[${agent} ${role}] ${ok ? 'done' : 'FAILED'}; ${result.tokens} tokens\n${result.text || stderr.slice(-2000)}`)
+    appendFileSync(path.join(STATE, 'ledger.jsonl'), `${JSON.stringify({ day: day(), agent, role, mode, level, model, effort, feature: opts.feature, tokens: result.tokens, costUsd: result.costUsd, ok })}\n`)
+    console.log(`[${agent} ${role}, ${level}: ${model} ${effort}] ${ok ? 'done' : 'FAILED'}; ${result.tokens} tokens\n${result.text || stderr.slice(-2000)}`)
     return ok ? 0 : 1
   } finally {
     unlinkSync(lock)
@@ -205,7 +213,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     } else if (opts._[0] === 'run') {
       process.exitCode = await run(opts)
     } else {
-      console.log('Usage: node harness/dispatch.mjs status\n       node harness/dispatch.mjs run --role research|implement|review|verify --task <file> [--agent auto|claude|codex] [--writer claude|codex] [--mode FAST|STANDARD|STRICT] [--feature ID] [--dry-run]')
+      console.log('Usage: node harness/dispatch.mjs status\n       node harness/dispatch.mjs run --role research|implement|review|verify --task <file> [--agent auto|claude|codex] [--writer claude|codex] [--level easy|normal|hard] [--mode FAST|STANDARD|STRICT] [--feature ID] [--dry-run]')
     }
   } catch (error) {
     console.error(error.message)

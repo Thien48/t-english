@@ -1,40 +1,46 @@
 ---
 name: orchestrate
-description: Coordinate T-English work across Codex and Claude Code - split a task, pick the agent, respect this machine's limits and the daily token budget. Use when the user asks to điều phối / chia việc / giao việc cho Codex và Claude, or to run both AIs on a feature.
+description: Assess every T-English work request before starting it (feature, bug fix, refactor, content, research, review), then decide on your own whether to do it directly or hand it to Codex or Claude, and with which model and effort level. Use at the start of any task that changes or investigates the project; the user does not need to ask for delegation. Skip for plain questions, chat, git commands and when you are a worker started by harness/dispatch.mjs.
 ---
 
-# Orchestrate (điều phối Codex + Claude)
+# Orchestrate (tự đánh giá và điều phối Codex + Claude)
 
-The session you are in is the coordinator (Claude or Codex). It plans, sends slices to workers with `harness/dispatch.mjs`, checks their output, runs heavy checks and owns `harness/`. All AGENTS.md rules apply; asking for orchestration is the explicit request for a writing worker, not for commit, push or migrations.
+The session you are in is the coordinator (Claude or Codex). It assesses the task, does it or sends slices to workers with `harness/dispatch.mjs`, checks their output, runs heavy checks and owns `harness/`. Do not ask the user which agent, model or level to use; a choice they state wins. The user gave standing approval for one writing worker at a time. That does not cover commit, push, migrations or starting work they did not ask for.
 
-## 1. Look first
+## 1. Assess the task
 
-`node harness/dispatch.mjs status` prints the machine profile, the agent limit, today's tokens and running workers. Follow those numbers.
+Judge from the request and a quick look at the files involved, not a full read. Take the highest level that any line matches.
 
-## 2. Decide how much help is worth it
+| Level | Signs | Who does it |
+| --- | --- | --- |
+| trivial | 1-2 known files, obvious change, or less work than writing the prompt | you, no worker |
+| easy | clear pattern to copy, no design choice, low risk | 1 worker |
+| normal | several files, some design, new tests | 1 writer, then 1 review by the other model |
+| hard | unclear cause, cross-cutting or shared code, architecture, or STRICT mode (auth, sessions, personal data, migrations) | 1 research if unclear, 1 writer, 1 review; for STRICT you write |
 
-A worker re-reads the repository from zero, so each one costs tokens before doing anything.
+A worker re-reads the repository from zero (thousands of tokens before it does anything), so when two levels fit equally, take the lower one. If you already hold the context, writing it yourself is usually cheaper; use a worker for the review.
 
-| Task | Workers |
-| --- | --- |
-| FAST: small, local fix | none; do it yourself |
-| STANDARD: one slice | 1 writer, then at most 1 review by the other model |
-| STANDARD: broad or unclear | 1 research (read-only), then 1 writer, then 1 review |
-| STRICT: auth, sessions, personal data, migrations | you write; 1 review by the other model |
+Tell the user the decision in one line before starting, for example: "Mức normal: Codex viết (gpt-6.2-sol, medium), Claude review."
 
-Use two workers at once only when their work is independent (for example research beside writing). There is one writer per working tree.
+## 2. Model and effort
 
-## 3. Who gets what
+`--level easy|normal|hard` picks both from `harness/dispatch.config.json`, the only place that maps levels to models. STRICT always runs as hard. Level a review by the risk of the change, not its size. If a worker fails or its result is wrong, retry once one level higher or with the other agent, then take over yourself.
 
-`--agent auto` sends implement/verify to Codex and research to Claude, moves work to whichever has far more budget left, and sends a review to the model that did not write (`--writer`). Override it when the user says so or one agent failed the same slice.
+You cannot change the model of your own session. If it is clearly wrong for a hard task you must write yourself, say so in one line and continue.
+
+## 3. Agent and machine limits
+
+`node harness/dispatch.mjs status` prints the machine profile, agent limit, today's tokens and running workers. Follow those numbers. Run two workers at once only when their work is independent; there is one writer per working tree.
+
+`--agent auto` sends implement/verify to Codex and research to Claude, moves work to whichever has far more budget left, and sends a review to the model that did not write (`--writer`; name yourself there when you wrote the change).
 
 ## 4. Send a task
 
 Write the prompt to a file under `tmp/dispatch/`, self-contained: feature ID, the slice or question, allowed files, criteria, focused checks, report format. Do not paste file contents or secrets; name paths.
 
 ```
-node harness/dispatch.mjs run --role implement --mode STANDARD --feature <ID> --task tmp/dispatch/<name>.md
-node harness/dispatch.mjs run --role review --writer codex --task tmp/dispatch/<name>-review.md
+node harness/dispatch.mjs run --role implement --level normal --mode STANDARD --feature <ID> --task tmp/dispatch/<name>.md
+node harness/dispatch.mjs run --role review --level normal --writer codex --task tmp/dispatch/<name>-review.md
 ```
 
 `--dry-run` shows the chosen agent and command without spending tokens. Run long workers in the background.
@@ -43,7 +49,7 @@ Run `implement` only when `git status` shows nothing you cannot tell apart from 
 
 ## 5. Accept the result
 
-Read the diff, run the affected checks yourself (heavy checks one at a time, following the profile's `e2e` line), and report to the user which agent did what, what was verified, what was skipped and the tokens used. A worker's claim is not evidence.
+Read the diff, run the affected checks yourself (heavy checks one at a time, following the profile's `e2e` line), and report to the user which agent, model and level did what, what was verified, what was skipped and the tokens used. A worker's claim is not evidence.
 
 ## Two machines
 
