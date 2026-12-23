@@ -17454,6 +17454,52 @@
       "verification_evidence": [],
       "blocked_reason": null,
       "existing_implementation": []
+    },
+    {
+      "id": "UI-018",
+      "name": "Baseline screenshots for the UI redesign (task UI-00)",
+      "description": "Mode: FAST (test tooling only). Capture the screens docs/ui-redesign-tasks.md has not seen (signed in, doing exercises, dark theme, L text) as before images for UI-01 to UI-19. No UI change.",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "UI-018-AC1",
+          "description": "An opt-in Playwright capture spec saves full-page screenshots of home, history, profile, word notebook, representative exercise screens of each area and the list pages, at phone and desktop width, light and dark, M and L text, using synthetic API data only. It is skipped in normal runs."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/tests/e2e/fixtures.ts",
+          "observation": "Synthetic API fixtures for guest and signed-in journeys."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-018-V1",
+          "description": "The capture run passes and the screenshots are inspected.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-018-AC1"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "UI-018-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-23T15:18:31Z",
+          "revision": "6fbd126ca1e2aedf660bf251102291e7b71a17cb",
+          "working_tree": "dirty",
+          "diff_fingerprint": "7b92ba63635d169590e248cbc1ae03e44b349ef018e1d073ecbf4f65433d0fbf",
+          "cwd": "FE",
+          "scope": "FE/tests/e2e/ui-00-capture.spec.ts (path/NUL/bytes/NUL SHA-256). Screenshots in docs/reviews/evidence/UI-00 (gitignored, this PC only).",
+          "command": "UI_CAPTURE=1 npx --no-install playwright test tests/e2e/ui-00-capture.spec.ts --project=desktop (failed screens rerun with -g); npx eslint; npm run typecheck",
+          "summary": "320 screenshots (40 screens x 375/1440, light/dark, M/L). Every screen passed, three after spec fixes and rerun. Sample of images inspected. Lint and typecheck pass."
+        }
+      ],
+      "blocked_reason": null
     }
   ]
 }
