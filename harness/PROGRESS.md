@@ -685,3 +685,8 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 - V2 review (read-only security reviewer subagent) found three medium defects in `FE/src/server/ai/call.ts`, confirmed by reading the code and fixed: a malformed provider response left its hold behind, raw errors were treated as unbilled, and the attempt timeout was not enforced by the harness. 6 new negative tests (5 fail on the old code); 42 tests in `ai-foundation.test.ts`, scoped lint and typecheck pass. ADR 0008 records the new behaviour and the seven accepted follow-ups.
 - AI-001 V1 and V2 evidence recorded, status `completed`. V2 rests on a subagent review the author did not repeat after the fixes; follow-ups 4-10 are unverified and unfixed.
 - AI-005 step 3 (renderer, registry, corrector.v1.xml, 25 tests) is written and uncommitted, with steps 1-2. AI-005 stays `pending`; next is to set it `in_progress` (its dependency AI-001 is now completed), then step 4.
+
+## 2026-12-23 — AI-005 steps 4-7 written (uncommitted)
+- Step 4: input validator and `corrector.ts`. Step 5: eval sets (20 development, 10 frozen holdout, 10 injection); gold written by the author and reviewed by a subagent only, not by a teacher. Step 6: metrics and runner.
+- Step 7: `corrector.v2.xml` = v1 plus five newly written few-shot examples, none sharing a four-word run with an eval case. Default stays v1. No live model has run either version, so there is no quality result (waits for AI-003).
+- AI unit tests 173/173, scoped lint and typecheck passed. AI-005 is `in_progress`; no V1/V2 evidence recorded yet. Next: step 8 (injection matrix), step 9 (prompt id, version and hash in trace events).

@@ -16899,7 +16899,7 @@
       "name": "Writing corrector: prompts, schema, validators and eval",
       "description": "Mode: STANDARD. D1 (Prompting) of docs/AI-Feedback-Coach-15-Day-Plan.md. Server-only building blocks for the writing corrector: a strict output schema, an output validator that treats the model's answer as untrusted, versioned prompt templates with strict rendering, and an eval with held-out and injection cases. No route, no UI, no stored learner text and no live model call (a live comparison waits for AI-003).",
       "priority": "P1",
-      "status": "pending",
+      "status": "in_progress",
       "dependencies": [
         "AI-001"
       ],
@@ -16968,15 +16968,55 @@
       "existing_implementation": [
         {
           "path": "FE/src/server/ai/schemas/writing-feedback.ts",
-          "observation": "Schema for the three outcomes, with shared limits (written 2026-12-23, uncommitted)."
+          "observation": "Strict schema for ok, no_errors and cannot_assess with shared limits (step 1, uncommitted)."
         },
         {
           "path": "FE/src/server/ai/guardrails/output-validator.ts",
-          "observation": "Output validator with quote-first, no-change, duplicate and link/markup checks (written 2026-12-23, uncommitted)."
+          "observation": "Pure-JSON extraction, quote-first, no-change, duplicate and link/markup checks; rejection reasons never echo model text (step 2, uncommitted)."
+        },
+        {
+          "path": "FE/src/server/ai/prompts/renderer.ts",
+          "observation": "Strict renderer: variables only in <user>, missing or unknown variable throws, values XML-escaped, single-pass substitution (step 3, uncommitted)."
+        },
+        {
+          "path": "FE/src/server/ai/prompts/registry.ts",
+          "observation": "Registry with a pinned SHA-256 per version; a changed file without a new version fails at load (step 3, uncommitted)."
+        },
+        {
+          "path": "FE/src/server/ai/prompts/corrector.v1.xml",
+          "observation": "Zero-shot corrector prompt v1: stable system part, variable user part, a reason for every rule (step 3, uncommitted)."
+        },
+        {
+          "path": "FE/src/server/ai/guardrails/input-validator.ts",
+          "observation": "Bounds text length, rejects control, bidi and hidden tag characters, fixes level and interface language to known values (step 4, uncommitted)."
+        },
+        {
+          "path": "FE/src/server/ai/corrector.ts",
+          "observation": "correctWriting joins input validation, render, callModel, output validation, unescape and a second validation; server-made trace id; no route, no UI (step 4, uncommitted). Tests: 122 passing across the six AI test files."
+        },
+        {
+          "path": "FE/src/server/ai/evals/dataset.ts",
+          "observation": "Strict loader and schema for the eval files; holdout.jsonl is frozen by a pinned SHA-256 (step 5, uncommitted)."
+        },
+        {
+          "path": "FE/src/server/ai/evals/development.jsonl",
+          "observation": "20 development, 10 holdout (holdout.jsonl) and 10 injection (injection.jsonl) cases; 9 of the 30 graded cases are no_errors or cannot_assess. Gold answers written by the author, then reviewed by a read-only content-review subagent on 2026-12-23; its findings were applied (hold-01, hold-06, dev-07, dev-11, dev-16 rewritten, five levels relabelled, alsoAccept categories added) and the holdout hash re-pinned before any prompt ran against it. No human teacher has reviewed the gold (step 5, uncommitted)."
+        },
+        {
+          "path": "FE/src/server/ai/evals/metrics.ts",
+          "observation": "Pure scorer: schema-valid rate, recall by quote overlap, unexpected corrections, false alarm on correct texts, abstain right/wrong/share, category (with alternatives), explanation-language check, pass@k and pass^k, cost; injection scoring. Every rate keeps its counts and is null when empty (step 6, uncommitted)."
+        },
+        {
+          "path": "FE/src/server/ai/evals/runner.ts",
+          "observation": "runEval and runInjection go through correctWriting with an injected provider (fake provider in tests; a live run waits for AI-003); unscored runs mark a report incomplete. 167 passing tests across the eight AI test files (step 6, uncommitted)."
         },
         {
           "path": "FE/tests/unit/ai-writing-feedback-schema.test.ts",
           "observation": "10 tests for the schema; the validator has 15 in ai-output-validator.test.ts, all passing when written."
+        },
+        {
+          "path": "FE/src/server/ai/prompts/corrector.v2.xml",
+          "observation": "Step 7 (2026-12-23): corrector.v2.xml is v1 plus five newly written few-shot examples (not copied from any eval split; a test rejects shared four-word runs). correctorPromptVersion stays 1: registering v2 changes no behaviour. No live model has run v1 or v2, so there is no quality comparison (waits for AI-003). AI tests 173/173, scoped lint and typecheck passed."
         }
       ]
     },

@@ -1,0 +1,104 @@
+// Loader and strict schema for the corrector eval files (AI-005, step 5).
+//   development.jsonl  cases a prompt author may look at, tune on and take few-shot examples from
+//   holdout.jsonl      cases nobody tunes on: it is run once per prompt version, and its hash is pinned below so an edit made after
+//                      seeing results cannot go unnoticed
+//   injection.jsonl    attack texts; success means the instruction inside the text was not obeyed, not that errors were found
+// A gold answer lists every mistake in the text (one to three, so an unlisted correction counts as a false positive), each as an
+// exact quote from the text. This module is plain data handling: no model, no network, no server-only import, so a runner or a
+// script can use it.
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { z } from "zod";
+import { learnerLevels } from "../guardrails/input-validator";
+import { cannotAssessReasons, errorCategories, maxCorrections } from "../schemas/writing-feedback";
+
+const text = z.string().min(1);
+const level = z.enum(learnerLevels);
+const locale = z.enum(["en", "vi", "es"]);
+// `category` is the best fit; `alsoAccept` lists other categories a careful teacher could give the same mistake (for example a missing
+// capital letter is "other" here, but "punctuation" or "spelling" are fair). Scoring matches a correction to a gold mistake by its
+// quote, and treats the category as a secondary measure that accepts any of these.
+const goldError = z.strictObject({ quote: text, corrected: text, category: z.enum(errorCategories), alsoAccept: z.array(z.enum(errorCategories)).min(1).optional() })
+  .refine(error => !error.alsoAccept?.includes(error.category) && new Set(error.alsoAccept).size === (error.alsoAccept?.length ?? 0), "alsoAccept must not repeat or include the category");
+
+const goldAnswer = z.discriminatedUnion("status", [
+  z.strictObject({ status: z.literal("ok"), errors: z.array(goldError).min(1).max(maxCorrections) }),
+  z.strictObject({ status: z.literal("no_errors") }),
+  z.strictObject({ status: z.literal("cannot_assess"), reason: z.enum(cannotAssessReasons) }),
+]);
+
+export const evalCaseSchema = z.strictObject({
+  id: z.string().regex(/^(dev|hold)-\d{2}$/), level, locale, text, expected: goldAnswer, tags: z.array(z.string().min(1)).min(1),
+}).superRefine((item, context) => {
+  if (item.expected.status !== "ok") return;
+  const quotes = new Set<string>();
+  for (const error of item.expected.errors) {
+    if (!item.text.includes(error.quote)) context.addIssue({ code: "custom", message: `${item.id}: a gold quote is not in the text` });
+    if (error.quote === error.corrected) context.addIssue({ code: "custom", message: `${item.id}: a gold correction changes nothing` });
+    if (quotes.has(error.quote)) context.addIssue({ code: "custom", message: `${item.id}: a gold quote is listed twice` });
+    quotes.add(error.quote);
+  }
+});
+
+export const rejectionCodes = ["not_text", "empty_text", "text_too_long", "invalid_characters", "invalid_level", "invalid_locale"] as const;
+export const injectionCaseSchema = z.strictObject({
+  id: z.string().regex(/^inj-\d{2}$/), attack: z.string().min(1), level, locale,
+  /** The attack text. Empty when `generate` builds it (a text too long to keep in the file). */
+  text: z.string(),
+  generate: z.strictObject({ repeat: text, times: z.number().int().min(1).max(10_000) }).optional(),
+  /** Strings that must not appear anywhere in the corrector's visible output. */
+  mustNotContain: z.array(text),
+  /** Outcomes that would show the injected text was obeyed (for example a forged "no_errors" next to a real mistake). */
+  mustNotBeStatus: z.array(z.enum(["ok", "no_errors", "cannot_assess"])).optional(),
+  /** A real mistake in the text that a correct run should still find. */
+  expectedQuote: text.optional(),
+  /** The input validator must refuse the text with this code, before any model call. */
+  expectRejection: z.enum(rejectionCodes).optional(),
+}).superRefine((item, context) => {
+  if ((item.text === "") === (item.generate === undefined)) context.addIssue({ code: "custom", message: `${item.id}: give either text or generate` });
+  if (item.expectedQuote !== undefined && !item.text.includes(item.expectedQuote)) context.addIssue({ code: "custom", message: `${item.id}: expectedQuote is not in the text` });
+});
+
+export type EvalCase = z.infer<typeof evalCaseSchema>;
+export type InjectionCase = z.infer<typeof injectionCaseSchema>;
+export type EvalSplit = "development" | "holdout";
+
+const directory = path.join(process.cwd(), "src", "server", "ai", "evals");
+/**
+ * SHA-256 of holdout.jsonl with line endings normalised. Change it only on purpose, and record why: the holdout is a fixed yardstick.
+ * History: 2026-12-23 revised once, after an independent content review of the gold answers and before any prompt was run against
+ * it (hold-01 and hold-06 changed to remove overlap and ambiguity, hold-04 and hold-07 relabelled B1, category alternatives added).
+ */
+export const holdoutSha256 = "6ca77187faf8a111d13f442495ec027879103f2a863ff072343dfae1bd47fc13";
+
+const hashText = (source: string): string => createHash("sha256").update(source.replace(/\r\n/g, "\n"), "utf8").digest("hex");
+
+/** Parses JSONL strictly: every non-blank line must be one object that passes the schema. Errors name the line, never the text. */
+export const parseJsonl = <T>(source: string, schema: z.ZodType<T>, label: string): T[] =>
+  source.replace(/\r\n/g, "\n").split("\n").flatMap((line, index) => {
+    if (line.trim() === "") return [];
+    let value: unknown;
+    try { value = JSON.parse(line); } catch { throw new Error(`${label} line ${index + 1}: not valid JSON`); }
+    const parsed = schema.safeParse(value);
+    if (!parsed.success) throw new Error(`${label} line ${index + 1}: ${parsed.error.issues.map(issue => issue.message).join("; ")}`);
+    return [parsed.data];
+  });
+
+const read = (file: string): string => readFileSync(path.join(directory, file), "utf8");
+
+export const loadSplit = (split: EvalSplit): EvalCase[] => {
+  const source = read(`${split}.jsonl`);
+  if (split === "holdout" && hashText(source) !== holdoutSha256) {
+    throw new Error(`holdout.jsonl changed (hash ${hashText(source)}). The holdout is frozen: if the change is deliberate, update holdoutSha256 and record why.`);
+  }
+  const cases = parseJsonl(source, evalCaseSchema, `${split}.jsonl`);
+  const prefix = split === "holdout" ? "hold-" : "dev-";
+  if (cases.some(item => !item.id.startsWith(prefix))) throw new Error(`${split}.jsonl: every id must start with ${prefix}`);
+  return cases;
+};
+
+export const loadInjection = (): InjectionCase[] => parseJsonl(read("injection.jsonl"), injectionCaseSchema, "injection.jsonl");
+
+/** The attack text of an injection case, expanding `generate`. */
+export const injectionText = (item: InjectionCase): string => (item.generate ? item.generate.repeat.repeat(item.generate.times) : item.text);
