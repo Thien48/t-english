@@ -6,11 +6,11 @@ import { describe, expect, it } from "vitest";
 import { createLedger } from "@/server/ai/budget";
 import { callModel, type AiCallDependencies } from "@/server/ai/call";
 import { AiProviderError, type AiRequest } from "@/server/ai/provider";
-import { cliRefusal, createClaudeCliProvider, lockedDownFlags, parseCliResult, type CliChild, type CliSpawn, type ClaudeCliOptions } from "@/server/ai/providers/claude-cli";
+import { cliRefusal, createClaudeCliProvider, lockedDownFlags, parseCliResult, type CliChild, type CliSpawn, type ClaudeCliOptions, type HostProcess } from "@/server/ai/providers/claude-cli";
 import { createTracer } from "@/server/ai/trace";
 
 const env = {
-  AI_PROVIDER: "claude-cli", AI_FEATURES_ENABLED: "true", AI_RUN_CAP_MICRO_USD: "1000000", AI_TOTAL_CAP_MICRO_USD: "2000000",
+  NODE_ENV: "development", AI_PROVIDER: "claude-cli", AI_FEATURES_ENABLED: "true", AI_RUN_CAP_MICRO_USD: "1000000", AI_TOTAL_CAP_MICRO_USD: "2000000",
   HOME: "/home/dev", PATH: "/usr/bin", USER: "dev", ANTHROPIC_API_KEY: "sk-ant-secret", DATABASE_URL: "postgres://secret", AUTH_SECRET_KEY: "secret",
 };
 const help = "--print --model --system-prompt --output-format --max-budget-usd --tools --strict-mcp-config --disable-slash-commands --no-session-persistence --setting-sources";
@@ -39,7 +39,7 @@ const build = (stdout: string | null, overrides: Partial<ClaudeCliOptions> = {},
     });
     return { stdin, stdout: out, stderr: err, kill: () => true, on: events.on.bind(events) } as unknown as CliChild;
   };
-  const provider = createClaudeCliProvider({ env, platform: "darwin", spawn, readHelp: async () => help, killTree: () => { kills += 1; }, ...overrides });
+  const provider = createClaudeCliProvider({ env, platform: "darwin", spawn, readHelp: async () => help, readVersion: async () => "2.1.112 (Claude Code)\n", killTree: () => { kills += 1; }, ...overrides });
   return { provider, spawned, kills: () => kills };
 };
 const kindOf = async (promise: Promise<unknown>) => {
@@ -78,7 +78,7 @@ describe("claude-cli: the process that is started", () => {
     await provider.complete(request);
     expect(spawned[0]!.env).toEqual({
       HOME: "/home/dev", PATH: "/usr/bin", USER: "dev", CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
-      CLAUDE_CODE_MAX_RETRIES: "0", MAX_THINKING_TOKENS: "0", CLAUDE_CODE_MAX_OUTPUT_TOKENS: "800",
+      CLAUDE_CODE_MAX_RETRIES: "0", MAX_THINKING_TOKENS: "0", CLAUDE_CODE_MAX_OUTPUT_TOKENS: "800", CLAUDE_CODE_DISABLE_ATTACHMENTS: "1",
     });
   });
 
@@ -121,8 +121,9 @@ describe("claude-cli: where it may run", () => {
       expect(await kindOf(provider.complete(request))).toBe("permission");
       expect(spawned).toHaveLength(0);
     }
+    for (const NODE_ENV of [undefined, "", "staging", "Production", "preview"]) expect(cliRefusal({ ...env, NODE_ENV }, "linux")).toBe("not_development");
     expect(cliRefusal(env, "darwin")).toBeNull();
-    expect(cliRefusal({ ...env, NODE_ENV: "development" }, "linux")).toBeNull();
+    expect(cliRefusal({ ...env, NODE_ENV: "test" }, "linux")).toBeNull();
   });
 });
 
@@ -188,5 +189,62 @@ describe("claude-cli: what the ledger records", () => {
 
   it("records what a failed call cost, even for a kind that is normally not billed", async () => {
     expect(await call(result({ is_error: true, api_error_status: 400, total_cost_usd: 0.0005 }))).toMatchObject({ outcome: { status: "failed", kind: "invalid_request" }, runSpentMicroUsd: 500, inflightMicroUsd: 0 });
+  });
+});
+
+describe("claude-cli: findings of the V2 review", () => {
+  it("runs only a CLI version that passed the live canary", async () => {
+    for (const readVersion of [async () => "2.1.113 (Claude Code)", async () => "", async (): Promise<string> => { throw new Error("secret"); }]) {
+      const { provider, spawned } = build(result(), { readVersion });
+      expect(await kindOf(provider.complete(request))).toBe("invalid_request");
+      expect(spawned).toHaveLength(0);
+    }
+  });
+
+  it("looks for claude outside node_modules, and takes only an absolute configured path", async () => {
+    const path = build(result(), { env: { ...env, PATH: "/repo/node_modules/.bin:.:bin:/usr/bin" } });
+    await path.provider.complete(request);
+    expect(path.spawned[0]!.env.PATH).toBe("/usr/bin");
+    const configured = build(result(), { env: { ...env, AI_CLAUDE_CLI_PATH: "/opt/bin/claude" } });
+    await configured.provider.complete(request);
+    expect(configured.spawned[0]!.command).toBe("/opt/bin/claude");
+    const relative = build(result(), { env: { ...env, AI_CLAUDE_CLI_PATH: "./claude" } });
+    expect(await kindOf(relative.provider.complete(request))).toBe("invalid_request");
+    expect(relative.spawned).toHaveLength(0);
+  });
+
+  const host = (others = 0) => {
+    const events = new EventEmitter();
+    const raised: string[] = [];
+    const process: HostProcess = {
+      pid: 42, kill: (_pid, signal) => raised.push(signal), listenerCount: name => events.listenerCount(name) + others,
+      on: (name, listener) => events.on(name, listener), off: (name, listener) => events.off(name, listener),
+    };
+    return { events, raised, process };
+  };
+
+  it.each(["SIGINT", "SIGTERM", "SIGHUP", "exit"])("ends the child and removes its directory on %s", async signal => {
+    const fake = host();
+    const slow = build(null, { host: fake.process, timeoutMs: 40 });
+    const pending = kindOf(slow.provider.complete(request));
+    while (slow.spawned.length === 0) await new Promise(resolve => setTimeout(resolve, 1));
+    fake.events.emit(signal);
+    expect(slow.kills()).toBe(1);
+    expect(existsSync(slow.spawned[0]!.cwd)).toBe(false);
+    expect(fake.raised).toEqual(signal === "exit" ? [] : [signal]);
+    await pending;
+  });
+
+  it("leaves termination to another handler, and removes its own handlers after a call", async () => {
+    const shared = host(1);
+    const slow = build(null, { host: shared.process, timeoutMs: 40 });
+    const pending = kindOf(slow.provider.complete(request));
+    while (slow.spawned.length === 0) await new Promise(resolve => setTimeout(resolve, 1));
+    shared.events.emit("SIGINT");
+    expect(shared.raised).toEqual([]);
+    await pending;
+    const quiet = host();
+    await build(result(), { host: quiet.process }).provider.complete(request);
+    expect(["SIGINT", "SIGTERM", "SIGHUP", "exit"].map(name => quiet.events.listenerCount(name))).toEqual([0, 0, 0, 0]);
   });
 });

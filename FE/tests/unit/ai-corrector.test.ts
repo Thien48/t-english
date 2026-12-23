@@ -41,7 +41,7 @@ describe("corrector: the happy path", () => {
     expect(result.traceId).toMatch(/^corrector-[0-9a-f-]{36}$/);
     expect(provider.calls).toHaveLength(1);
     const sent = provider.calls[0];
-    expect(sent).toMatchObject({ model: correctorModel, system: template.system, maxOutputTokens: 800 });
+    expect(sent).toMatchObject({ model: correctorModel, system: template.system, maxOutputTokens: 2048 });
     expect(sent?.messages).toHaveLength(1);
     expect(sent?.messages[0]).toMatchObject({ role: "user" });
     expect(sent?.messages[0]?.content).toContain("CEFR level: B1");

@@ -14,7 +14,8 @@ import type { WritingFeedback } from "./schemas/writing-feedback";
 // stored text, and keep the model on the deployment's allow-list (it is chosen here, never from client input).
 export const correctorModel = "claude-haiku-5-5";
 export const correctorFeature = "writing-feedback";
-const defaultMaxOutputTokens = 800;
+// Three corrections need under 800; the rest is room for a model that thinks before answering.
+const defaultMaxOutputTokens = 2048;
 
 // The version sent by default. Registering a newer template must not change behaviour: raise this only after an eval comparison.
 export const correctorPromptVersion = 1;
