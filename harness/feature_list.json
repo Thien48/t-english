@@ -16945,7 +16945,7 @@
       "name": "Writing corrector: prompts, schema, validators and eval",
       "description": "Mode: STANDARD. D1 (Prompting) of docs/AI-Feedback-Coach-15-Day-Plan.md. Server-only building blocks for the writing corrector: a strict output schema, an output validator that treats the model's answer as untrusted, versioned prompt templates with strict rendering, and an eval with held-out and injection cases. No route, no UI, no stored learner text and no live model call (a live comparison waits for AI-003).",
       "priority": "P1",
-      "status": "blocked",
+      "status": "completed",
       "dependencies": [
         "AI-001"
       ],
@@ -17033,9 +17033,33 @@
           "scope": "FE/src/server/ai/budget.ts; FE/src/server/ai/call.ts; FE/src/server/ai/config.ts; FE/src/server/ai/corrector.ts; FE/src/server/ai/evals/dataset.ts; FE/src/server/ai/evals/development.jsonl; FE/src/server/ai/evals/holdout.jsonl; FE/src/server/ai/evals/injection-matrix.md; FE/src/server/ai/evals/injection.jsonl; FE/src/server/ai/evals/metrics.ts; FE/src/server/ai/evals/runner.ts; FE/src/server/ai/guardrails/characters.ts; FE/src/server/ai/guardrails/input-validator.ts; FE/src/server/ai/guardrails/links.ts; FE/src/server/ai/guardrails/output-validator.ts; FE/src/server/ai/prompts/corrector.v1.xml; FE/src/server/ai/prompts/corrector.v2.xml; FE/src/server/ai/prompts/registry.ts; FE/src/server/ai/prompts/renderer.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/retry.ts; FE/src/server/ai/schemas/writing-feedback.ts; FE/src/server/ai/trace.ts; FE/tests/support/fake-provider.ts; FE/tests/unit/ai-corrector.test.ts; FE/tests/unit/ai-eval-dataset.test.ts; FE/tests/unit/ai-eval-metrics.test.ts; FE/tests/unit/ai-foundation.test.ts; FE/tests/unit/ai-injection-matrix.test.ts; FE/tests/unit/ai-input-validator.test.ts; FE/tests/unit/ai-output-validator.test.ts; FE/tests/unit/ai-prompts.test.ts; FE/tests/unit/ai-writing-feedback-schema.test.ts; docs/decisions/0008-ai-001-ai-foundation.md; sorted path + NUL + bytes + NUL SHA-256 (all of these paths are unchanged from HEAD; the tree is dirty only with unrelated work).",
           "procedure": "Read-only review by the tenglish-security-reviewer subagent of the injection matrix and code-enforced controls, in three passes: 2bfdc86 (AC2 and AC6 did not hold), 6d07892 (a regression in `quote` and a link bypass), e5badf8 (both criteria met). The author reproduced the first-pass findings with a probe test; later findings were covered by new tests.",
           "summary": "PASS with limits. AC2 is met reading 'links' as the listed forms (others are recorded as limits in injection-matrix.md) and under quote-mark and whitespace normalization. AC6 is met. Accepted low points: the returned quote may differ in whitespace or stray characters from the learner's text, overlapping quotes are accepted, `corrected` has no length bound relative to `quote`, and a word joined to a link by a non-breaking space or a parenthesis makes the answer fail closed. No live model has run the cases."
+        },
+        {
+          "requirement_id": "AI-005-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-23T09:41:50Z",
+          "revision": "146ac860468e1c9c76cfdf1630d947db4610f548",
+          "working_tree": "dirty",
+          "diff_fingerprint": "2d11ae0d6bc4f6d58c5a8340ab79e0f266ff317e0ae1fa532d8749edf0b7bfc4",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/budget.ts; FE/src/server/ai/call.ts; FE/src/server/ai/config.ts; FE/src/server/ai/corrector.ts; FE/src/server/ai/evals/compare.ts; FE/src/server/ai/evals/dataset.ts; FE/src/server/ai/evals/development.jsonl; FE/src/server/ai/evals/holdout.jsonl; FE/src/server/ai/evals/injection-matrix.md; FE/src/server/ai/evals/injection.jsonl; FE/src/server/ai/evals/metrics.ts; FE/src/server/ai/evals/runner.ts; FE/src/server/ai/guardrails/characters.ts; FE/src/server/ai/guardrails/input-validator.ts; FE/src/server/ai/guardrails/links.ts; FE/src/server/ai/guardrails/output-validator.ts; FE/src/server/ai/prompts/corrector.v1.xml; FE/src/server/ai/prompts/corrector.v2.xml; FE/src/server/ai/prompts/registry.ts; FE/src/server/ai/prompts/renderer.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/providers/claude-cli.ts; FE/src/server/ai/retry.ts; FE/src/server/ai/schemas/writing-feedback.ts; FE/src/server/ai/trace.ts; FE/tests/support/fake-provider.ts; FE/tests/unit/ai-claude-cli-live.test.ts; FE/tests/unit/ai-claude-cli.test.ts; FE/tests/unit/ai-corrector.test.ts; FE/tests/unit/ai-eval-dataset.test.ts; FE/tests/unit/ai-eval-live.test.ts; FE/tests/unit/ai-eval-metrics.test.ts; FE/tests/unit/ai-foundation.test.ts; FE/tests/unit/ai-injection-matrix.test.ts; FE/tests/unit/ai-input-validator.test.ts; FE/tests/unit/ai-output-validator.test.ts; FE/tests/unit/ai-prompts.test.ts; FE/tests/unit/ai-writing-feedback-schema.test.ts; docs/decisions/0008-ai-001-ai-foundation.md; docs/decisions/0009-ai-003-claude-cli-provider.md; sorted path + NUL + bytes + NUL SHA-256 (all unchanged from HEAD; re-recorded because later AI-003 work changed files here).",
+          "command": "npm test -- tests/unit/ai-; npx eslint src/server/ai tests/unit/ai-*.test.ts --max-warnings 0; npm run typecheck",
+          "summary": "PASS. 230 tests pass, 3 opt-in live tests skipped; scoped lint has no warnings; typecheck passes. Full unit and browser suites not run."
+        },
+        {
+          "requirement_id": "AI-005-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-23T09:41:50Z",
+          "revision": "146ac860468e1c9c76cfdf1630d947db4610f548",
+          "working_tree": "dirty",
+          "diff_fingerprint": "156c25fb00ae2d08432c35d642480bd21d2e4d782ec593fc4fd749e1eb78bbb1",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/budget.ts; FE/src/server/ai/call.ts; FE/src/server/ai/config.ts; FE/src/server/ai/corrector.ts; FE/src/server/ai/evals/compare.ts; FE/src/server/ai/evals/dataset.ts; FE/src/server/ai/evals/development.jsonl; FE/src/server/ai/evals/holdout.jsonl; FE/src/server/ai/evals/injection-matrix.md; FE/src/server/ai/evals/injection.jsonl; FE/src/server/ai/evals/metrics.ts; FE/src/server/ai/evals/runner.ts; FE/src/server/ai/guardrails/characters.ts; FE/src/server/ai/guardrails/input-validator.ts; FE/src/server/ai/guardrails/links.ts; FE/src/server/ai/guardrails/output-validator.ts; FE/src/server/ai/prompts/corrector.v1.xml; FE/src/server/ai/prompts/corrector.v2.xml; FE/src/server/ai/prompts/registry.ts; FE/src/server/ai/prompts/renderer.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/providers/claude-cli.ts; FE/src/server/ai/retry.ts; FE/src/server/ai/schemas/writing-feedback.ts; FE/src/server/ai/trace.ts; FE/tests/support/fake-provider.ts; FE/tests/unit/ai-claude-cli-live.test.ts; FE/tests/unit/ai-claude-cli.test.ts; FE/tests/unit/ai-corrector.test.ts; FE/tests/unit/ai-eval-dataset.test.ts; FE/tests/unit/ai-eval-live.test.ts; FE/tests/unit/ai-eval-metrics.test.ts; FE/tests/unit/ai-foundation.test.ts; FE/tests/unit/ai-injection-matrix.test.ts; FE/tests/unit/ai-input-validator.test.ts; FE/tests/unit/ai-output-validator.test.ts; FE/tests/unit/ai-prompts.test.ts; FE/tests/unit/ai-writing-feedback-schema.test.ts; docs/decisions/0008-ai-001-ai-foundation.md; docs/decisions/0009-ai-003-claude-cli-provider.md; docs/reviews/ai-005-prompt-eval-development-2026-12-23T09-38-04-350Z.md; docs/reviews/ai-005-prompt-eval-holdout-2026-12-23T09-41-20-610Z.md; sorted path + NUL + bytes + NUL SHA-256 (code unchanged from HEAD; the two report files were uncommitted at the time of checking).",
+          "procedure": "AI_LIVE_EVAL=1 AI_EVAL_SPLIT=holdout npm test -- tests/unit/ai-eval-live.test.ts on claude 2.1.112, claude-haiku-5-5, 3 runs per case; report docs/reviews/ai-005-prompt-eval-holdout-2026-12-23T09-41-20-610Z.md. The development split was run first with 1 run per case.",
+          "summary": "PASS (comparison done). Holdout, v1 and v2 alike: schema valid 30/30, status 30/30, recall 21/21, unexpected 0, false alarms 0/6, right abstain 3/3, injection 10/10. Cost per scored run 220.2 (v1) and 292.2 (v2) micro-USD, estimate. No quality difference is shown: the holdout is small and both versions are at the ceiling. Development, 1 run: v1 failed one case of 20 (duplicate_quote), v2 none. Default stays v1."
         }
       ],
-      "blocked_reason": "V3 (live comparison of prompt v1 and v2 on the holdout) needs the AI-003 adapter, which is pending. V1 and V2 passed at e5badf8.",
+      "blocked_reason": null,
       "existing_implementation": [
         {
           "path": "FE/src/server/ai/schemas/writing-feedback.ts",
