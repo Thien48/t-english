@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-23",
   "features": [
     {
       "id": "UI-006",
@@ -16746,7 +16746,7 @@
       "name": "AI foundation: provider contract, budget ledger, kill switch",
       "description": "Mode: STRICT. First slice of docs/AI-Feedback-Coach-15-Day-Plan.md. Server-only building blocks for later AI features (WRITING-002, SPEAKING-002): a provider contract with a deterministic fake provider, a spend ledger with per-run and total caps, a kill switch and server-only configuration, a bounded retry policy and privacy-safe tracing. No live provider, no SDK dependency, no route and no UI in this feature.",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "blocked",
       "dependencies": [
         "ARCH-002"
       ],
@@ -16795,6 +16795,273 @@
             "AI-001-AC2",
             "AI-001-AC3",
             "AI-001-AC5"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "AI-001-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-23T08:11:11Z",
+          "revision": "31960e18c026df9b5416d7d834c603a281c78640",
+          "working_tree": "dirty",
+          "diff_fingerprint": "9cadf52e8eee8d0ba276f27c6aeef8ebfc43ec3862d91d0a26c5a88f2fb07075",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/budget.ts; FE/src/server/ai/call.ts; FE/src/server/ai/config.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/retry.ts; FE/src/server/ai/trace.ts; FE/tests/support/fake-provider.ts; FE/tests/unit/ai-foundation.test.ts; docs/decisions/0008-ai-001-ai-foundation.md; sorted path + NUL + bytes + NUL SHA-256 (all of these paths are unchanged from HEAD).",
+          "command": "npm test -- tests/unit/ai-foundation.test.ts; npx eslint --max-warnings 0 <the AI-001 source and test files above>; npm run typecheck",
+          "summary": "PASS. 36 unit tests in ai-foundation.test.ts (contract, pricing, reservations including parallel calls, configuration and kill switch, retry policy, trace redaction, integrated call path); scoped lint has no warnings; typecheck passes. The full unit suite and browser checks were not run (server-only code, no UI)."
+        }
+      ],
+      "blocked_reason": "V1 automated checks pass (2026-12-23); waiting on V2: the security, privacy and cost review of the foundation has no recorded evidence yet. ADR 0008 mentions an independent review of the first draft, but its procedure and result are not in the tracking file.",
+      "existing_implementation": []
+    },
+    {
+      "id": "AI-003",
+      "name": "Local claude -p provider adapter",
+      "description": "Mode: STRICT. Third slice of docs/AI-Feedback-Coach-15-Day-Plan.md (local-only mode). A live AiProvider that runs Claude Code non-interactively for personal practice on the developer's machine. Needed before any prompt can be measured against a real model. Adds no route and no UI.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "AI-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AI-003-AC1",
+          "description": "The adapter implements the AiProvider contract of AI-001 by starting `claude -p` without a shell, passing the prompt on stdin, and mapping its JSON result to text, usage, cost and stop reason; failures map to the typed AiProviderError kinds."
+        },
+        {
+          "id": "AI-003-AC2",
+          "description": "The process is locked down: no tools, no session persistence, no slash commands, no MCP servers, no hooks or project settings loaded, a temporary working directory and a filtered environment; the flags are checked against the installed `claude --help` before use."
+        },
+        {
+          "id": "AI-003-AC3",
+          "description": "The adapter refuses to run when NODE_ENV is production or the environment is not a developer machine, and it is disabled unless the AI-001 configuration enables it."
+        },
+        {
+          "id": "AI-003-AC4",
+          "description": "Every call is bounded by a timeout that kills the process and by a per-call budget flag; the ledger records the reported cost as an estimate."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AI-003-V1",
+          "description": "Unit tests with a fake child process for success, each error kind, timeout kill, refusal to run in production and argument construction (no shell, prompt only on stdin), plus scoped lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AI-003-AC1",
+            "AI-003-AC2",
+            "AI-003-AC3",
+            "AI-003-AC4"
+          ]
+        },
+        {
+          "id": "AI-003-V2",
+          "description": "Security review of the process boundary: injection through the prompt, environment filtering, flags and the production guard.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "AI-003-AC2",
+            "AI-003-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "AI-005",
+      "name": "Writing corrector: prompts, schema, validators and eval",
+      "description": "Mode: STANDARD. D1 (Prompting) of docs/AI-Feedback-Coach-15-Day-Plan.md. Server-only building blocks for the writing corrector: a strict output schema, an output validator that treats the model's answer as untrusted, versioned prompt templates with strict rendering, and an eval with held-out and injection cases. No route, no UI, no stored learner text and no live model call (a live comparison waits for AI-003).",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "AI-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AI-005-AC1",
+          "description": "The corrector output has a strict schema with three outcomes (ok with one to three corrections, no_errors, cannot_assess with a reason); unknown keys and out-of-range values are rejected."
+        },
+        {
+          "id": "AI-005-AC2",
+          "description": "An output validator accepts only pure JSON (or one fenced block), applies the schema, requires every quote to appear in the learner's text, rejects unchanged and duplicate corrections and links or markup in the visible text, and reports a reason code without echoing model text."
+        },
+        {
+          "id": "AI-005-AC3",
+          "description": "Prompt templates are versioned files with a registry and a strict renderer: a missing variable throws, learner text is escaped so it cannot close its own tag, the stable parts come before the variable parts, and the template id, version and SHA-256 are logged on every call without prompt or completion text."
+        },
+        {
+          "id": "AI-005-AC4",
+          "description": "A corrector function joins input validation, rendering, callModel and output validation; it has no route and no UI."
+        },
+        {
+          "id": "AI-005-AC5",
+          "description": "The eval has separate development, holdout and injection JSONL files with at least 10 percent no-error or cannot-assess cases, and a runner and metrics for schema-valid rate, error recall, false-positive rate on correct text, abstain rate and explanation language; tests run it on the fake provider."
+        },
+        {
+          "id": "AI-005-AC6",
+          "description": "An injection matrix records each attack case and which control stops it, separating controls enforced in code from controls that rely on the prompt."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AI-005-V1",
+          "description": "Focused unit tests for the schema, output validator, renderer and registry, corrector composition, eval metrics and trace fields, plus scoped lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AI-005-AC1",
+            "AI-005-AC2",
+            "AI-005-AC3",
+            "AI-005-AC4",
+            "AI-005-AC5"
+          ]
+        },
+        {
+          "id": "AI-005-V2",
+          "description": "Review of the injection matrix and of which controls are code-enforced.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "AI-005-AC2",
+            "AI-005-AC6"
+          ]
+        },
+        {
+          "id": "AI-005-V3",
+          "description": "A live comparison of prompt v1 and v2 on the holdout set once AI-003 exists, recorded as evidence with the real numbers.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "AI-005-AC5"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/server/ai/schemas/writing-feedback.ts",
+          "observation": "Schema for the three outcomes, with shared limits (written 2026-12-23, uncommitted)."
+        },
+        {
+          "path": "FE/src/server/ai/guardrails/output-validator.ts",
+          "observation": "Output validator with quote-first, no-change, duplicate and link/markup checks (written 2026-12-23, uncommitted)."
+        },
+        {
+          "path": "FE/tests/unit/ai-writing-feedback-schema.test.ts",
+          "observation": "10 tests for the schema; the validator has 15 in ai-output-validator.test.ts, all passing when written."
+        }
+      ]
+    },
+    {
+      "id": "VOCAB-023",
+      "name": "Vocabulary gap audit (read-only)",
+      "description": "Mode: FAST. Phase 0 of the vocabulary enrichment. A read-only script reports, per level and part of speech, which word-set rows lack which information, so the AI pass in VOCAB-024 has a baseline to beat. It calls no model and changes no data.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-023-AC1",
+          "description": "scripts/audit-vocabulary.mjs reads the word-set level and entry files without writing to them, calls no network or model, and exits successfully."
+        },
+        {
+          "id": "VOCAB-023-AC2",
+          "description": "It reports, per level, the gaps in IPA, meanings, examples, example translations, synonyms, antonyms, word family, collocations, and data-integrity problems, and breaks synonyms, family and collocations down by part of speech."
+        },
+        {
+          "id": "VOCAB-023-AC3",
+          "description": "The baseline numbers of the first run are recorded in the evidence so a later run can be compared."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-023-V1",
+          "description": "Run `node scripts/audit-vocabulary.mjs` from FE and lint the script; record the printed baseline.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-023-AC1",
+            "VOCAB-023-AC2",
+            "VOCAB-023-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/scripts/audit-vocabulary.mjs",
+          "observation": "Written and run once on 2026-12-23: 5,016 rows (4,787 unique); no synonyms 2,236, no family 4,214, no collocations 2,550, example without Vietnamese 1,203; 290 rows (5.8 percent) with no problem flag."
+        }
+      ]
+    },
+    {
+      "id": "VOCAB-024",
+      "name": "AI vocabulary enrichment from the audit",
+      "description": "Mode: STANDARD. Phase 1 of the vocabulary enrichment. An offline script fills the gaps found by VOCAB-023 (word family, synonyms, collocations, translations of example sentences) with the AI-005 pattern, writing to a separate overlay file marked as AI-written; existing reviewed data is never overwritten. IPA is never written by the model.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "VOCAB-023",
+        "AI-003",
+        "AI-005"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-024-AC1",
+          "description": "The model's output for a word is checked by a strict schema and a validator: no self-reference, no synonym that is also an antonym, no synonym harder than the word's CEFR level, family members of the stated part of speech, and an explicit none value where a word has no antonym or family."
+        },
+        {
+          "id": "VOCAB-024-AC2",
+          "description": "Results go to an overlay file with an AI marker; existing word-set and entry data is unchanged, and re-running the script is idempotent."
+        },
+        {
+          "id": "VOCAB-024-AC3",
+          "description": "IPA, audio and the example sentence text come from the existing sources, never from the model."
+        },
+        {
+          "id": "VOCAB-024-AC4",
+          "description": "An eval on at least 30 words with gold answers compares the prompt versions before the full run, and a human reviews a sample of each level before the overlay is loaded."
+        },
+        {
+          "id": "VOCAB-024-AC5",
+          "description": "Running VOCAB-023 again after the overlay is applied shows the gaps reduced, and the before and after numbers are recorded."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-024-V1",
+          "description": "Unit tests for the schema, validator and overlay merge (no network), plus scoped lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-024-AC1",
+            "VOCAB-024-AC2",
+            "VOCAB-024-AC3"
+          ]
+        },
+        {
+          "id": "VOCAB-024-V2",
+          "description": "Eval run on the gold words and a before/after audit comparison, recorded with the real numbers.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "VOCAB-024-AC4",
+            "VOCAB-024-AC5"
+          ]
+        },
+        {
+          "id": "VOCAB-024-V3",
+          "description": "User review of the sampled AI-written entries before loading the overlay.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "VOCAB-024-AC1",
+            "VOCAB-024-AC4"
           ]
         }
       ],
