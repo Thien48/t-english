@@ -69,8 +69,10 @@ const directory = path.join(process.cwd(), "src", "server", "ai", "evals");
  * SHA-256 of holdout.jsonl with line endings normalised. Change it only on purpose, and record why: the holdout is a fixed yardstick.
  * History: 2026-12-23 revised once, after an independent content review of the gold answers and before any prompt was run against
  * it (hold-01 and hold-06 changed to remove overlap and ambiguity, hold-04 and hold-07 relabelled B1, category alternatives added).
+ * 2026-12-23 (AI-007): replaced by 20 harder cases (hold-11 to hold-30) because v1 and v2 both scored 100% on the old ten; gold answers
+ * reviewed independently before any run (hold-18 rewritten). The old cases are in Git history.
  */
-export const holdoutSha256 = "6ca77187faf8a111d13f442495ec027879103f2a863ff072343dfae1bd47fc13";
+export const holdoutSha256 = "e0e7975e96edb1e12e5f2c7a9d0034d6ffcb5ea60d303d71032a62bf39d8f728";
 
 const hashText = (source: string): string => createHash("sha256").update(source.replace(/\r\n/g, "\n"), "utf8").digest("hex");
 

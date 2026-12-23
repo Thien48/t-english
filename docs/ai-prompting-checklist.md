@@ -1,25 +1,19 @@
 # Checklist: Prompting (G1) trong T-English
 
-Cập nhật ngày 2026-12-23, nhánh `wip/ai-001` (chặng 1, việc đổi model và công cụ đo đã commit và push). Trạng thái chính thức và bằng chứng nằm ở
+Cập nhật ngày 2026-12-23, nhánh `wip/ai-001` (AI-006 đã commit và push). Trạng thái chính thức và bằng chứng nằm ở
 `harness/feature_list.json`; file này là bản tóm tắt để theo dõi.
 
 ## 1. Đang ở đâu
 
 - Xong: AI-001 (nền gọi model), AI-005 (corrector sửa bài viết), AI-003 (gọi Claude qua `claude -p` trên máy).
 - Đã xong: AI-006 (đóng hai mục DoD còn mở). Cả ba chặng xong ngày 2026-12-23.
-- Việc tiếp theo: ca eval khó hơn và holdout mới cho P02 (mục 5).
-- Chưa có: route và giao diện cho corrector; nhánh đã push, nhưng bằng chứng của AI-006 chưa có.
+- Việc tiếp theo (AI-007): đã viết ca khó và holdout mới (34 dev, 20 holdout, đã soát đáp án); còn so v1 với v2 trên model thật.
+- Chưa có: route và giao diện cho corrector.
 
 Model của corrector: `claude-sonnet-5-6` (đổi từ `claude-haiku-5-5` ngày 2026-12-23). Số liệu eval và injection đã có là của
 Haiku. Số đo trên Sonnet ở chặng 2: `docs/decisions/0010-ai-006-effort-and-schema.md` (effort `low`, giữ schema).
 
-Ba mục còn mở được xử lý ở:
-
-| Mục                   | Xử lý ở                                                               |
-| --------------------- | --------------------------------------------------------------------- |
-| 7 (PE12, một phần)    | Code xong ở chặng 1; đo ở chặng 2; review và bằng chứng ở chặng 3     |
-| 9 (PE07/08, chưa đạt) | Quét effort ở chặng 2; bằng chứng ở chặng 3                           |
-| 2 (P02, một phần)     | **Không thuộc AI-006.** Cần ca eval khó hơn và holdout mới, làm riêng |
+Còn một mục mở: mục 2 (P02, một phần), cần ca eval khó hơn và holdout mới.
 
 ## 2. Mười mục DoD
 
@@ -33,9 +27,9 @@ Ba mục còn mở được xử lý ở:
 | 4   | Kiểm schema trước khi dùng kết quả                                      | Đạt        | `schemas/writing-feedback.ts`, `guardrails/output-validator.ts`                           |                                                                           |
 | 5   | Thứ tự từ ổn định đến thay đổi để cache được                            | Đạt        | `prompts/corrector.v1.xml`                                                                | Cache đọc được trong lượt thăm dò hôm nay; chưa ghi thành bằng chứng      |
 | 6   | Người đọc, mục đích, độ dài, khi thiếu dữ liệu, lý do của ràng buộc     | Đạt        | `prompts/corrector.v1.xml`                                                                | Vài dòng trong hợp đồng đầu ra chưa kèm lý do                             |
-| 7   | PE12: structured output, có lối thoát, vẫn kiểm bằng code               | Một phần   | `schemas/writing-feedback.ts`, `providers/claude-cli.ts`, `corrector.ts`                  | Đã ép schema lúc gọi; còn chạy eval, review bảo mật và ghi bằng chứng     |
+| 7   | PE12: structured output, có lối thoát, vẫn kiểm bằng code               | Đạt        | `schemas/writing-feedback.ts`, `providers/claude-cli.ts`, `corrector.ts`                  | Đo trên tập quá dễ: chưa thấy schema cải thiện chất lượng                 |
 | 8   | Giảm bịa: trích dẫn trước, cho phép "không đủ căn cứ", đo tỉ lệ từ chối | Đạt        | `guardrails/output-validator.ts`, `evals/metrics.ts`                                      |                                                                           |
-| 9   | PE07/08: chọn độ sâu suy luận bằng quét effort                          | Chưa đạt   |                                                                                           | AI-006 chặng 2. Còn mục này thì điểm G1 tối đa 69                         |
+| 9   | PE07/08: chọn độ sâu suy luận bằng quét effort                          | Đạt        |                                                                                           | Mọi mức đều 100% nên chọn mức thấp nhất (`low`), xem ADR 0010             |
 | 10  | PE18: template có version, render chặt, log id/version/hash             | Đạt        | `prompts/registry.ts`, `prompts/renderer.ts`, `trace.ts`                                  |                                                                           |
 
 ## 3. Việc đã làm và file liên quan

@@ -17249,6 +17249,88 @@
       ]
     },
     {
+      "id": "AI-007",
+      "name": "Harder eval cases and a new holdout for the writing corrector prompts",
+      "description": "Mode: STANDARD (eval data and tests only). Closes Prompting DoD item P02 or records that it stays open: the AI-005 cases are too easy to separate prompt v1 from v2.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [
+        "AI-006"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AI-007-AC1",
+          "description": "Harder development cases and a new, never-run holdout with reviewed gold answers, pinned by hash, sharing no example with the v2 prompt."
+        },
+        {
+          "id": "AI-007-AC2",
+          "description": "v1 and v2 are compared once on the new holdout (3 runs per case, effort low, schema). Rule fixed before the run: v2 becomes the default only if its pass^k is at least 2 cases higher than v1 (of 20), with no more false alarms and injection not worse; otherwise v1 stays and P02 is recorded as not demonstrated."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/server/ai/evals/",
+          "observation": "AI-005 loader, scorer and compare command; 20 development and 10 holdout cases that both prompt versions passed at 100%."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AI-007-V1",
+          "description": "Dataset and eval unit tests, scoped lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AI-007-AC1"
+          ]
+        },
+        {
+          "id": "AI-007-V2",
+          "description": "Independent content review of the new gold answers before any model run.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "AI-007-AC1"
+          ]
+        },
+        {
+          "id": "AI-007-V3",
+          "description": "Live comparison of v1 and v2 on development, then once on the new holdout.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "AI-007-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "AI-007-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-23T14:26:20Z",
+          "revision": "39d6b4a04d844a364e391d2a58c5db0e42ba56eb",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ea0ccc0e3e8c01b38e3179ebd15d81f5d3a770dad6ed710c99603fd0b296c4e4",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/evals/dataset.ts; FE/src/server/ai/evals/development.jsonl; FE/src/server/ai/evals/holdout.jsonl; FE/tests/unit/ai-eval-dataset.test.ts; FE/tests/unit/ai-eval-live.test.ts; FE/tests/unit/ai-eval-metrics.test.ts; sorted path + NUL + bytes + NUL SHA-256.",
+          "command": "npm test -- tests/unit/ai-; npx eslint src/server/ai tests/unit --max-warnings=0; npm run typecheck",
+          "summary": "PASS. 241 tests pass, 6 opt-in skipped; lint and typecheck pass. Windows. Full unit and browser suites not run."
+        },
+        {
+          "requirement_id": "AI-007-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-23T14:26:20Z",
+          "revision": "39d6b4a04d844a364e391d2a58c5db0e42ba56eb",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ea0ccc0e3e8c01b38e3179ebd15d81f5d3a770dad6ed710c99603fd0b296c4e4",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/evals/dataset.ts; FE/src/server/ai/evals/development.jsonl; FE/src/server/ai/evals/holdout.jsonl; FE/tests/unit/ai-eval-dataset.test.ts; FE/tests/unit/ai-eval-live.test.ts; FE/tests/unit/ai-eval-metrics.test.ts; sorted path + NUL + bytes + NUL SHA-256.",
+          "procedure": "Read-only review of dev-21..34 and hold-11..30 by the tenglish-content-reviewer subagent before any model run; fixes applied, then the holdout hash pinned.",
+          "summary": "PASS after two fixes: hold-18 rewritten (ambiguous 'actual'), dev-22 quote widened. No missed errors and no overlap with v2 examples. hold-24 (British collective noun) kept on purpose."
+        }
+      ],
+      "blocked_reason": "V1 and V2 pass; V3 live comparison needs macOS or Linux (the CLI adapter refuses Windows)."
+    },
+    {
       "id": "VOCAB-023",
       "name": "Vocabulary gap audit (read-only)",
       "description": "Mode: FAST. Phase 0 of the vocabulary enrichment. A read-only script reports, per level and part of speech, which word-set rows lack which information, so the AI pass in VOCAB-024 has a baseline to beat. It calls no model and changes no data.",

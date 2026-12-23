@@ -174,8 +174,8 @@ describe("runner with the fake provider", () => {
   it("scores a model that answers every development case exactly as the gold does", async () => {
     const { provider, deps } = build(Array.from({ length: 3 }, () => dev.map(perfect)).flat());
     const { metrics } = await runEval({ deps, cases: dev, runs: 3 });
-    expect(provider.calls).toHaveLength(60);
-    expect(metrics).toMatchObject({ runs: 3, cases: 20, scoredRuns: 60, unscoredRuns: 0 });
+    expect(provider.calls).toHaveLength(102);
+    expect(metrics).toMatchObject({ runs: 3, cases: 34, scoredRuns: 102, unscoredRuns: 0 });
     for (const value of [metrics.schemaValid, metrics.statusAccuracy, metrics.recall, metrics.abstain.correct, metrics.categoryAccuracy, metrics.explanationLanguage.rate, metrics.passAtK, metrics.passAllK]) expect(value.rate).toBe(1);
     for (const value of [metrics.falseAlarm, metrics.abstain.wrong, metrics.unexpectedCorrections]) expect(value.rate).toBe(0);
     expect(metrics.costMicroUsd.total).toBeGreaterThan(0);
@@ -185,16 +185,16 @@ describe("runner with the fake provider", () => {
     const { deps } = build(dev.map(silent));
     const { metrics } = await runEval({ deps, cases: dev });
     expect(metrics.recall).toMatchObject({ count: 0, rate: 0 });
-    expect(metrics.falseAlarm).toMatchObject({ count: 0, of: 4 });
-    expect(metrics.statusAccuracy).toMatchObject({ count: 4, of: 20 });
-    expect(metrics.abstain.correct).toMatchObject({ count: 0, of: 2 });
+    expect(metrics.falseAlarm).toMatchObject({ count: 0, of: 7 });
+    expect(metrics.statusAccuracy).toMatchObject({ count: 7, of: 34 });
+    expect(metrics.abstain.correct).toMatchObject({ count: 0, of: 4 });
   });
 
   it("scores a model that corrects everything: every correct text gets a false alarm and nothing is declined", async () => {
     const { deps } = build(dev.map(eager));
     const { metrics } = await runEval({ deps, cases: dev });
-    expect(metrics.falseAlarm).toMatchObject({ count: 4, of: 4, rate: 1 });
-    expect(metrics.abstain.correct).toMatchObject({ count: 0, of: 2 });
+    expect(metrics.falseAlarm).toMatchObject({ count: 7, of: 7, rate: 1 });
+    expect(metrics.abstain.correct).toMatchObject({ count: 0, of: 4 });
     expect(metrics.passAtK.count).toBeLessThan(dev.length);
   });
 
@@ -210,10 +210,10 @@ describe("runner with the fake provider", () => {
 
   it("counts invalid answers with their reasons, and reports an exhausted budget as unscored and incomplete", async () => {
     const chatty = await runEval({ deps: build(dev.map(() => reply("Sure! Here you go."))).deps, cases: dev });
-    expect(chatty.metrics.schemaValid).toMatchObject({ count: 0, of: 20 });
-    expect(chatty.metrics.invalidReasons).toEqual({ not_json: 20 });
+    expect(chatty.metrics.schemaValid).toMatchObject({ count: 0, of: 34 });
+    expect(chatty.metrics.invalidReasons).toEqual({ not_json: 34 });
     const broke = await runEval({ deps: build(dev.map(perfect), { run: 10, total: 10 }).deps, cases: dev });
-    expect(broke.metrics).toMatchObject({ scoredRuns: 0, unscoredRuns: 20, recall: { rate: null } });
+    expect(broke.metrics).toMatchObject({ scoredRuns: 0, unscoredRuns: 34, recall: { rate: null } });
     expect(formatMetrics(broke.metrics, "dev")).toContain("INCOMPLETE");
   });
 
@@ -231,7 +231,7 @@ describe("runner with the fake provider", () => {
     await expect(runEval({ deps: build([]).deps, cases: dev, runs: 1.5 })).rejects.toThrow(RangeError);
     const holdout = loadSplit("holdout");
     const result = await runEval({ deps: build(holdout.map(perfect)).deps, cases: holdout });
-    expect(result.metrics.passAllK).toMatchObject({ count: 10, of: 10 });
+    expect(result.metrics.passAllK).toMatchObject({ count: 20, of: 20 });
     expect((await runEval({ deps: build([]).deps, cases: [] })).metrics).toMatchObject({ scoredRuns: 0, recall: { rate: null } });
   });
 
@@ -239,13 +239,13 @@ describe("runner with the fake provider", () => {
     const { metrics } = await runEval({ deps: build(dev.map(perfect)).deps, cases: dev });
     const report = formatMetrics(metrics, "development");
     expect(report).toContain("recall of gold errors 100.0% (");
-    expect(report).toContain("false alarm on correct texts 0.0% (0/4)");
+    expect(report).toContain("false alarm on correct texts 0.0% (0/7)");
     expect(report).not.toMatch(/Yesterday|school|hospital/);
   });
 
   it("takes the median and p95 of measured runs, and leaves them null when nothing was timed", () => {
     const runs = dev.map((item, index): CaseRun => ({ caseId: item.id, run: 1, result: { status: "invalid_output", reason: "not_json", prompt: { id: "corrector", version: 1, sha256: "x" }, traceId: "t", costMicroUsd: 1 }, durationMs: (index + 1) * 100, outputTokens: index }));
-    expect(summarize(dev, runs)).toMatchObject({ latencyMs: { median: 1000, p95: 1900 }, outputTokensPerRun: 9.5 });
+    expect(summarize(dev, runs)).toMatchObject({ latencyMs: { median: 1700, p95: 3300 }, outputTokensPerRun: 16.5 });
     expect(summarize(dev, runs.map(({ caseId, run, result }) => ({ caseId, run, result })))).toMatchObject({ latencyMs: null, outputTokensPerRun: null });
   });
 

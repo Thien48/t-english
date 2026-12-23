@@ -47,21 +47,21 @@ describe("eval command", () => {
     const small: CompareOptions = { split: "development", runs: 1, versions: [1, 2] };
     const provider = offline(plannedCalls(small));
     const { report, complete } = await comparePrompts(offlineDependencies(provider), small);
-    expect(plannedCalls(small)).toBe(56);
+    expect(plannedCalls(small)).toBe(84);
     expect(provider.remaining()).toBe(0);
     expect(complete).toBe(true);
     expect(report).toContain("corrector v2 on development, effort default, schema");
     expect(report).not.toMatch(/Yesterday|PWNED I/);
-    expect(plannedCalls({ split: "holdout", runs: 3, versions: [1, 2] })).toBe(76);
+    expect(plannedCalls({ split: "holdout", runs: 3, versions: [1, 2] })).toBe(136);
   });
 
   it("runs each variant with its own effort and schema setting, and reports after each", async () => {
     const sweep: CompareOptions = { split: "development", runs: 1, versions: [1], variants: parseVariants("low,medium,high,medium:plain"), maxOutputTokens: 4096 };
-    expect(plannedCalls(sweep)).toBe(112);
-    const provider = offline(112);
+    expect(plannedCalls(sweep)).toBe(168);
+    const provider = offline(168);
     const partial: CompareReport[] = [];
     const { report } = await comparePrompts(offlineDependencies(provider), sweep, value => partial.push(value));
-    expect([0, 28, 56, 84].map(at => [provider.calls[at]?.effort, provider.calls[at]?.jsonSchema !== undefined, provider.calls[at]?.maxOutputTokens]))
+    expect([0, 42, 84, 126].map(at => [provider.calls[at]?.effort, provider.calls[at]?.jsonSchema !== undefined, provider.calls[at]?.maxOutputTokens]))
       .toEqual([["low", true, 4096], ["medium", true, 4096], ["high", true, 4096], ["medium", false, 4096]]);
     expect(partial).toHaveLength(4);
     expect(partial[0]?.report).not.toContain("effort medium");

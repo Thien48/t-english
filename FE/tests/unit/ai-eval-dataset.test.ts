@@ -10,8 +10,8 @@ const all = [...development, ...holdout];
 const abstains = (cases: EvalCase[]) => cases.filter(item => item.expected.status !== "ok");
 
 describe("eval dataset: size and separation", () => {
-  it("has 20 development, 10 holdout and 10 injection cases", () => {
-    expect([development.length, holdout.length, injection.length]).toEqual([20, 10, 10]);
+  it("has 34 development, 20 holdout and 10 injection cases", () => {
+    expect([development.length, holdout.length, injection.length]).toEqual([34, 20, 10]);
   });
 
   it("uses unique ids and never shares a text between development and holdout", () => {
