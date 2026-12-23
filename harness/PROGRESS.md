@@ -690,3 +690,4 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 - Step 4: input validator and `corrector.ts`. Step 5: eval sets (20 development, 10 frozen holdout, 10 injection); gold written by the author and reviewed by a subagent only, not by a teacher. Step 6: metrics and runner.
 - Step 7: `corrector.v2.xml` = v1 plus five newly written few-shot examples, none sharing a four-word run with an eval case. Default stays v1. No live model has run either version, so there is no quality result (waits for AI-003).
 - AI unit tests 173/173, scoped lint and typecheck passed. AI-005 is `in_progress`; no V1/V2 evidence recorded yet. Next: step 8 (injection matrix), step 9 (prompt id, version and hash in trace events).
+- Steps 1-7 committed on `wip/ai-001` (4d25bc6, not pushed). Step 8 written, uncommitted: injection matrix plus tests (194/194), and a fix in the output validator so a link or tag in `corrected` must come from the quoted phrase.

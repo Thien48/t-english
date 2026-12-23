@@ -101,3 +101,26 @@ describe("output validator: reason codes", () => {
     expect(JSON.stringify(result)).not.toContain(secret);
   });
 });
+
+describe("links and markup in a corrected phrase", () => {
+  const answer = (quote: string, corrected: string) =>
+    JSON.stringify({ status: "ok", corrections: [{ quote, corrected, category: "grammar", explanation: "Use has with she." }] });
+  const learner = "She have a page at https://example.com/a. I has a dog. It say <b>hi</b>.";
+
+  it("keeps the link or tag that is inside the quoted phrase", () => {
+    expect(validateWritingFeedback(answer("She have a page at https://example.com/a.", "She has a page at https://example.com/a."), learner).ok).toBe(true);
+    expect(validateWritingFeedback(answer("It say <b>hi</b>", "It says <b>hi</b>"), learner).ok).toBe(true);
+  });
+
+  it("refuses a link or tag that the quoted phrase does not have, even when the text has one elsewhere", () => {
+    for (const [quote, corrected] of [
+      ["I has a dog", "I have a dog https://example.com/a"],
+      ["I has a dog", "I have a <img src=x onerror=alert(1)> dog"],
+      ["She have a page at https://example.com/a", "She has a page at https://example.com/a.evil.test"],
+      ["She have a page at https://example.com/a", "She has a page at https://example.co"],
+      ["It say <b>hi</b>", "It says <b onclick=x>hi</b>"],
+    ] as const) {
+      expect(validateWritingFeedback(answer(quote, corrected), learner)).toMatchObject({ ok: false, reason: "unsafe_content" });
+    }
+  });
+});

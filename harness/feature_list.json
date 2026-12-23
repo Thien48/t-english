@@ -17015,6 +17015,10 @@
           "observation": "10 tests for the schema; the validator has 15 in ai-output-validator.test.ts, all passing when written."
         },
         {
+          "path": "FE/src/server/ai/evals/injection-matrix.md",
+          "observation": "Step 8 (2026-12-23): 10 cases, code-enforced vs prompt-only, verdicts checked by ai-injection-matrix.test.ts. Found and fixed: one link or tag anywhere in the learner text let any link or tag into `corrected`; now only those inside the quoted phrase pass. AI tests 194/194, lint, typecheck pass. V2 review not done."
+        },
+        {
           "path": "FE/src/server/ai/prompts/corrector.v2.xml",
           "observation": "Step 7 (2026-12-23): corrector.v2.xml is v1 plus five newly written few-shot examples (not copied from any eval split; a test rejects shared four-word runs). correctorPromptVersion stays 1: registering v2 changes no behaviour. No live model has run v1 or v2, so there is no quality comparison (waits for AI-003). AI tests 173/173, scoped lint and typecheck passed."
         }
