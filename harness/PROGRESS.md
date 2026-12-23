@@ -708,3 +708,5 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 ## 2026-12-23 — AI-006: stage 0 probe
 
 - Feature added. Probe of `--effort` and `--json-schema` on claude 2.1.112 (details in `docs/ai-prompting-checklist.md`). No code changed; no verification evidence recorded.
+- Stage 1: `AiRequest.effort` and `.jsonSchema`, CLI flags, flat schema in the corrector, two-turn budget hold, canary fixed. 237 AI tests pass (6 opt-in skipped), scoped lint and typecheck pass, live canary 4/4; with the attachment switch off its two file cases failed. 5 billed calls. No evidence recorded yet; no eval run.
+- Corrector model changed to `claude-sonnet-5-6` at the user's request; price added. 237 AI tests, lint, typecheck pass; live canary 4/4 on Sonnet (3 billed calls).

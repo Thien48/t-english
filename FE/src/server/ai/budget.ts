@@ -10,6 +10,7 @@ export type PriceTable = Readonly<Record<string, ModelPrice>>;
 
 export const defaultPrices: PriceTable = Object.freeze({
   "claude-haiku-5-5": Object.freeze({ inputPerMTok: 100_000, outputPerMTok: 500_000 }),
+  "claude-sonnet-5-6": Object.freeze({ inputPerMTok: 2_000_000, outputPerMTok: 10_000_000, cacheReadPerMTok: 100_000 }),
   "claude-sonnet-5-5": Object.freeze({ inputPerMTok: 2_000_000, outputPerMTok: 10_000_000, cacheReadPerMTok: 100_000 }),
   "claude-opus-5-5": Object.freeze({ inputPerMTok: 4_000_000, outputPerMTok: 20_000_000, cacheReadPerMTok: 200_000 }),
 });

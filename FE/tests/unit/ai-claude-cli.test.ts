@@ -13,7 +13,7 @@ const env = {
   NODE_ENV: "development", AI_PROVIDER: "claude-cli", AI_FEATURES_ENABLED: "true", AI_RUN_CAP_MICRO_USD: "1000000", AI_TOTAL_CAP_MICRO_USD: "2000000",
   HOME: "/home/dev", PATH: "/usr/bin", USER: "dev", ANTHROPIC_API_KEY: "sk-ant-secret", DATABASE_URL: "postgres://secret", AUTH_SECRET_KEY: "secret",
 };
-const help = "--settings --print --model --system-prompt --output-format --max-budget-usd --tools --strict-mcp-config --disable-slash-commands --no-session-persistence --setting-sources";
+const help = "--settings --print --model --system-prompt --output-format --max-budget-usd --tools --strict-mcp-config --disable-slash-commands --no-session-persistence --setting-sources --effort --json-schema";
 const request: AiRequest = { model: "claude-haiku-5-5", system: "Stable system.", messages: [{ role: "user", content: "learner private text; rm -rf / $(whoami)" }], maxOutputTokens: 800 };
 const result = (overrides: Record<string, unknown> = {}) => JSON.stringify({
   type: "result", subtype: "success", is_error: false, api_error_status: null, result: "answer", stop_reason: "end_turn", total_cost_usd: 0.0000628,
@@ -247,5 +247,42 @@ describe("claude-cli: findings of the V2 review", () => {
     const quiet = host();
     await build(result(), { host: quiet.process }).provider.complete(request);
     expect(["SIGINT", "SIGTERM", "SIGHUP", "exit"].map(name => quiet.events.listenerCount(name))).toEqual([0, 0, 0, 0]);
+  });
+});
+
+describe("claude-cli: effort and structured output (AI-006)", () => {
+  const schema = { type: "object", properties: { status: { type: "string" } } };
+
+  it("passes effort with the switch that makes the CLI send it, and only then", async () => {
+    const { provider, spawned } = build(result());
+    await provider.complete({ ...request, effort: "low" });
+    expect(spawned[0]!.args.slice(-2)).toEqual(["--effort", "low"]);
+    expect(spawned[0]!.env.CLAUDE_CODE_ALWAYS_ENABLE_EFFORT).toBe("1");
+    await provider.complete(request);
+    expect(spawned[1]!.args).not.toContain("--effort");
+    expect(spawned[1]!.env).not.toHaveProperty("CLAUDE_CODE_ALWAYS_ENABLE_EFFORT");
+  });
+
+  it("passes the schema and takes the answer from structured_output, never from the closing remark", async () => {
+    const { provider, spawned } = build(result({ result: "Submitted.", structured_output: { status: "no_errors" } }));
+    await expect(provider.complete({ ...request, jsonSchema: schema })).resolves.toMatchObject({ text: '{"status":"no_errors"}', stopReason: "end_turn" });
+    expect(spawned[0]!.args.slice(-2)).toEqual(["--json-schema", JSON.stringify(schema)]);
+    expect(spawned[0]!.args.slice(spawned[0]!.args.indexOf("--tools"), spawned[0]!.args.indexOf("--tools") + 2)).toEqual(["--tools", ""]);
+    for (const structured_output of [undefined, null, "text"]) {
+      expect(parseCliResult(result({ result: '{"status":"no_errors"}', structured_output }), true).text).toBe("");
+    }
+  });
+
+  it("refuses an unknown effort, a schema that is not an object or is too large, and a CLI without the flags", async () => {
+    const { provider, spawned } = build(result());
+    for (const bad of [
+      { ...request, effort: "--dangerously-skip-permissions" as never }, { ...request, jsonSchema: { oneOf: [] } },
+      { ...request, jsonSchema: { type: "object", description: "x".repeat(20_000) } },
+    ]) expect(await kindOf(provider.complete(bad))).toBe("invalid_request");
+    expect(spawned).toHaveLength(0);
+    for (const flag of ["--effort", "--json-schema"]) {
+      const old = build(result(), { readHelp: async () => help.replace(flag, "") });
+      expect(await kindOf(old.provider.complete(request))).toBe("invalid_request");
+    }
   });
 });

@@ -6,20 +6,23 @@ import { explanationLanguages, validateInput, type InputRejection } from "./guar
 import { validateWritingFeedback, type OutputRejection } from "./guardrails/output-validator";
 import { getTemplate, promptRef, type PromptRef } from "./prompts/registry";
 import { escapeForPrompt, renderPrompt, unescapeFromPrompt } from "./prompts/renderer";
-import type { WritingFeedback } from "./schemas/writing-feedback";
+import type { AiEffort } from "./provider";
+import { writingFeedbackJsonSchema, type WritingFeedback } from "./schemas/writing-feedback";
 
 // The writing corrector (AI-005, step 4): joins the pieces into one function with no route and no UI.
 //   input validation -> strict render -> callModel (budget, kill switch, retry) -> output validation -> unescape -> re-validate
 // Mandatory before a route calls this, as for callModel: authenticate the caller, apply the per-user quota, obtain consent for any
 // stored text, and keep the model on the deployment's allow-list (it is chosen here, never from client input).
-export const correctorModel = "claude-haiku-5-5";
+// Owner's choice (2026-12-23): Sonnet, not Haiku. Eval numbers recorded before that date were measured on claude-haiku-5-5.
+export const correctorModel = "claude-sonnet-5-6";
 export const correctorFeature = "writing-feedback";
 // Three corrections need under 800; the rest is room for a model that thinks before answering.
 const defaultMaxOutputTokens = 2048;
 
 // The version sent by default. Registering a newer template must not change behaviour: raise this only after an eval comparison.
 export const correctorPromptVersion = 1;
-export type CorrectorOptions = Readonly<{ model?: string; promptVersion?: number; maxOutputTokens?: number }>;
+/** `structured: false` drops the call-time schema, for comparing the two in an eval. `effort` unset means the model's default. */
+export type CorrectorOptions = Readonly<{ model?: string; promptVersion?: number; maxOutputTokens?: number; structured?: boolean; effort?: AiEffort }>;
 export type CorrectorResult =
   | Readonly<{ status: "ok"; feedback: WritingFeedback; prompt: PromptRef; traceId: string; costMicroUsd: number }>
   | Readonly<{ status: "rejected_input"; reason: InputRejection }>
@@ -44,6 +47,8 @@ export async function correctWriting(
   const result = await callModel(deps, {
     model: options.model ?? correctorModel, system: prompt.system, messages: [{ role: "user", content: prompt.user }],
     maxOutputTokens: options.maxOutputTokens ?? defaultMaxOutputTokens,
+    ...(options.structured === false ? {} : { jsonSchema: writingFeedbackJsonSchema }),
+    ...(options.effort === undefined ? {} : { effort: options.effort }),
   }, { traceId, feature: correctorFeature, prompt: ref });
 
   if (result.status === "disabled") return { status: "disabled", reason: result.reason, traceId };

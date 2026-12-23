@@ -3,7 +3,16 @@ import "server-only";
 // Provider contract for every AI feature (AI-001). Features depend on this interface, never on a vendor SDK, so tests run on
 // the deterministic fake provider and the live adapter stays replaceable.
 export type AiMessage = Readonly<{ role: "user" | "assistant"; content: string }>;
-export type AiRequest = Readonly<{ model: string; system?: string; messages: readonly AiMessage[]; maxOutputTokens: number }>;
+export const aiEfforts = ["low", "medium", "high", "xhigh", "max"] as const;
+export type AiEffort = (typeof aiEfforts)[number];
+/**
+ * `effort` sets how much the model may reason; without it the model's default applies. With `jsonSchema` (our own, never built from
+ * user input) the response `text` is the JSON the model produced against it, or empty. It is still untrusted: validate it.
+ */
+export type AiRequest = Readonly<{
+  model: string; system?: string; messages: readonly AiMessage[]; maxOutputTokens: number;
+  effort?: AiEffort; jsonSchema?: Readonly<Record<string, unknown>>;
+}>;
 // Additive buckets with the provider's own semantics: inputTokens counts only uncached input, and cache reads and writes are
 // separate buckets (never subsets of inputTokens), each priced on its own.
 export type AiUsage = Readonly<{ inputTokens: number; outputTokens: number; cacheReadTokens?: number; cacheWriteTokens?: number }>;

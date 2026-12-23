@@ -27,6 +27,25 @@ Claude login of the developer's machine. No API key, no route, no UI. An API ada
 - Its own timeout (55 s) and the harness abort kill the process group; stdout is limited to 1 MB; stderr is discarded; errors carry
   only a kind and a cost.
 
+## Effort and structured output (AI-006, 2026-12-23)
+
+- `AiRequest.effort` becomes `--effort`. CLI 2.1.112 drops that flag without a word for `claude-haiku-5-5`; the adapter also sets
+  the undocumented `CLAUDE_CODE_ALWAYS_ENABLE_EFFORT=1`, only when an effort is asked for.
+- `AiRequest.jsonSchema` (our own schema, an argument, at most 20,000 characters, `type: "object"`) becomes `--json-schema`. The CLI
+  adds one tool, `StructuredOutput`, despite `--tools ""`, and takes two model turns. The answer is read from `structured_output`
+  only; the closing `result` text is never used. The API refuses a top-level `oneOf`, so the schema sent is one flat object and
+  the zod schema and output validator still decide what is accepted. The ledger holds two turns for such a call; if the CLI takes
+  more turns to get a conforming answer, only the reported cost records it.
+- The live canary now counts uncached, cache-read and cache-write input tokens (with caching, `input_tokens` alone stays near zero
+  even when a file is attached). Checked with the protection switched off: it failed at 15,414 and 31,898 tokens. It also captures
+  the request the real CLI would send, to prove the effort is sent and no other tool is offered.
+
+## Model
+
+The corrector moved from `claude-haiku-5-5` to `claude-sonnet-5-6` on 2026-12-23 at the owner's request. The live canary passed on
+Sonnet with CLI 2.1.112. The prompt comparison and injection run of AI-005 were measured on Haiku and say nothing about Sonnet.
+List price is 20 times Haiku's.
+
 ## Cost
 
 `AiResponse` and `AiProviderError` carry the cost the CLI reports. The ledger records the larger of that and the price table, also for

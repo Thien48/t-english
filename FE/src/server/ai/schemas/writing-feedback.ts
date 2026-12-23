@@ -33,5 +33,19 @@ export const writingFeedbackSchema = z.discriminatedUnion("status", [
   z.strictObject({ status: z.literal("cannot_assess"), reason: z.enum(cannotAssessReasons) }),
 ]);
 
+// The schema sent to the model at call time (PE12). The API refuses a `oneOf` at the top, so this is one flat object built from the
+// same parts; which fields go with which status, and every business rule, is still checked by writingFeedbackSchema and the
+// output validator. Keys that do not fit the status are therefore possible here and rejected there.
+const flatFeedbackSchema = z.strictObject({
+  status: z.enum(writingFeedbackSchema.options.map(option => option.shape.status.value)),
+  corrections: z.array(correctionSchema).max(maxCorrections).optional(),
+  reason: z.enum(cannotAssessReasons).optional(),
+});
+export const writingFeedbackJsonSchema: Readonly<Record<string, unknown>> = (() => {
+  const schema: Record<string, unknown> = { ...z.toJSONSchema(flatFeedbackSchema) };
+  delete schema.$schema;
+  return schema;
+})();
+
 export type Correction = z.infer<typeof correctionSchema>;
 export type WritingFeedback = z.infer<typeof writingFeedbackSchema>;

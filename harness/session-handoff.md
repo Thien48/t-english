@@ -1,5 +1,8 @@
 # Session handoff
 
+- 2026-12-23, restart point: AI-006 stage 1 and the move to claude-sonnet-5-6 committed on wip/ai-001, not pushed. The user runs stage 2 later; its tooling (effort and no-schema options, latency, higher cap in the eval command) is not written yet.
+- 2026-12-23, corrector model changed to claude-sonnet-5-6 (user's choice); live canary passes, Haiku eval numbers no longer apply; stage 2 must raise the 0.50 USD cap of the eval command.
+- 2026-12-23, AI-006 stage 1 done: flat schema sent by default, effort plumbed, canary counts all input buckets (237 AI tests, lint, typecheck, live canary pass). Not measured on the eval yet. Next: stage 2 (latency metric, effort sweep, ADR 0010), then security review and evidence.
 - 2026-12-23, AI-006 in_progress (PE12, PE07/08): stage 0 probe done, no code changed; findings and checklist in docs/ai-prompting-checklist.md. Next: stage 1 (flat schema, effort env switch, fix the canary's token count).
 - 2026-12-23, AI-005 completed (V3: holdout identical for v1 and v2, v1 stays default). AI-001, AI-003, AI-005 done on wip/ai-001, not pushed; evidence and eval reports committed. Eval cases are too easy to separate prompts.
 - 2026-12-23, AI-003 completed (V1, V2 at daf5157), committed on wip/ai-001, not pushed. Canary and global-env follow-ups fixed, eval command added. Next: with the user's go-ahead run the dev comparison, then the holdout one (76 calls) (closes AI-005 V3).

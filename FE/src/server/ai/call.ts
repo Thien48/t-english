@@ -35,7 +35,8 @@ const defaultDeadlineMs = 120_000;
 // UTF-8 bytes bound the token count from above for any language (a token covers at least one byte), unlike a character count,
 // which under-counts Japanese and Vietnamese. It only decides whether an attempt may start; real cost comes from usage.
 const inputBytes = (request: AiRequest): number =>
-  request.messages.reduce((sum, message) => sum + Buffer.byteLength(message.content, "utf8"), Buffer.byteLength(request.system ?? "", "utf8"));
+  request.messages.reduce((sum, message) => sum + Buffer.byteLength(message.content, "utf8"),
+    Buffer.byteLength(request.system ?? "", "utf8") + (request.jsonSchema === undefined ? 0 : Buffer.byteLength(JSON.stringify(request.jsonSchema), "utf8")));
 
 // A stop that must not be retried and already carries the result to return.
 class Stop extends Error { constructor(readonly result: AiCallResult) { super("stop"); } }
@@ -64,7 +65,9 @@ export async function callModel(deps: AiCallDependencies, request: AiRequest, me
   if (caps.runCapMicroUsd > config.runCapMicroUsd || caps.totalCapMicroUsd > config.totalCapMicroUsd) return failed("budget_configuration");
 
   let worstCase: number;
-  try { worstCase = maxCallCostMicroUsd(deps.ledger.prices, request.model, bytes, request.maxOutputTokens); } catch { return failed("budget_configuration"); }
+  // A structured answer takes two model turns (the CLI returns it through a tool), so the hold covers two.
+  const turns = request.jsonSchema === undefined ? 1 : 2;
+  try { worstCase = turns * maxCallCostMicroUsd(deps.ledger.prices, request.model, bytes, request.maxOutputTokens); } catch { return failed("budget_configuration"); }
   const attemptTimeoutMs = deps.attemptTimeoutMs ?? defaultAttemptTimeoutMs;
   const deadlineMs = deps.deadlineMs ?? defaultDeadlineMs;
 

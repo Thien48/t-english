@@ -5,10 +5,12 @@ import type { AiCallDependencies } from "@/server/ai/call";
 import type { AiConfig } from "@/server/ai/config";
 import { correctWriting, correctorModel, type CorrectorResult } from "@/server/ai/corrector";
 import { getTemplate } from "@/server/ai/prompts/registry";
+import { writingFeedbackJsonSchema } from "@/server/ai/schemas/writing-feedback";
 import { createTracer } from "@/server/ai/trace";
 import { createFakeProvider, fakeFailure, type FakeStep } from "../support/fake-provider";
 
-const enabled: AiConfig = { enabled: true, runCapMicroUsd: 50_000, totalCapMicroUsd: 200_000 };
+// Room for the worst-case hold of one corrector call (two turns at Sonnet prices).
+const enabled: AiConfig = { enabled: true, runCapMicroUsd: 500_000, totalCapMicroUsd: 2_000_000 };
 const text = "Yesterday he go to school. I like the weather.";
 const input = { text, level: "B1", locale: "vi" };
 const ok = (...corrections: Record<string, unknown>[]) => JSON.stringify({ status: "ok", corrections });
@@ -16,7 +18,7 @@ const fix = (overrides: Record<string, unknown> = {}) => ({ quote: "he go to sch
 const reply = (body: string, stopReason: "end_turn" | "max_tokens" | "refusal" = "end_turn"): FakeStep =>
   ({ reply: { text: body, usage: { inputTokens: 500, outputTokens: 120 }, stopReason } });
 
-const build = (script: readonly FakeStep[], overrides: Partial<AiCallDependencies> = {}, caps = { run: 50_000, total: 200_000 }) => {
+const build = (script: readonly FakeStep[], overrides: Partial<AiCallDependencies> = {}, caps = { run: 500_000, total: 2_000_000 }) => {
   const lines: string[] = [];
   const provider = createFakeProvider(script);
   const deps: AiCallDependencies = {
@@ -218,5 +220,45 @@ describe("corrector: the trace names the prompt", () => {
     const off = build([], { readConfig: () => ({ enabled: false, reason: "not_enabled" }) });
     await correctWriting(off.deps, input);
     expect(events(off.lines)[0]).toMatchObject({ status: "disabled", prompt_version: 1 });
+  });
+});
+
+describe("corrector: structured output and effort (AI-006)", () => {
+  it("sends a flat object schema by default, and an effort only when asked", async () => {
+    const plain = build([reply(ok(fix()))]);
+    await correctWriting(plain.deps, input);
+    expect(plain.provider.calls[0]?.jsonSchema).toBe(writingFeedbackJsonSchema);
+    expect(plain.provider.calls[0]).not.toHaveProperty("effort");
+    const tuned = build([reply(ok(fix()))]);
+    await correctWriting(tuned.deps, input, { structured: false, effort: "low" });
+    expect(tuned.provider.calls[0]).not.toHaveProperty("jsonSchema");
+    expect(tuned.provider.calls[0]?.effort).toBe("low");
+  });
+
+  it("keeps the schema acceptable to the API and in step with the zod schema", () => {
+    expect(writingFeedbackJsonSchema).toMatchObject({
+      type: "object", required: ["status"], additionalProperties: false,
+      properties: { status: { enum: ["ok", "no_errors", "cannot_assess"] }, corrections: { type: "array", maxItems: 3 }, reason: { enum: ["too_short", "not_english", "not_a_writing_sample", "unreadable"] } },
+    });
+    for (const keyword of ["oneOf", "anyOf", "allOf", "$schema"]) expect(writingFeedbackJsonSchema).not.toHaveProperty(keyword);
+  });
+
+  it("still rejects an answer the flat schema allows but the contract does not", async () => {
+    for (const body of [{ status: "ok" }, { status: "no_errors" }, { status: "cannot_assess", reason: "too_short", corrections: [] }]) {
+      expect(status(await correctWriting(build([reply(JSON.stringify(body))]).deps, input))).toBe("invalid_output:schema_invalid");
+    }
+    expect(status(await correctWriting(build([reply("")]).deps, input))).toBe("invalid_output:not_json");
+  });
+
+  it("holds the worst case of two turns when a schema is sent", async () => {
+    const held = async (structured: boolean) => {
+      let inflight = 0;
+      const caps = { run: 500_000, total: 2_000_000 };
+      const ledger = createLedger({ runCapMicroUsd: caps.run, totalCapMicroUsd: caps.total });
+      const provider = { name: "spy", complete: async () => { inflight = ledger.snapshot().inflightMicroUsd; return { text: ok(fix()), usage: { inputTokens: 1, outputTokens: 1 }, stopReason: "end_turn" as const }; } };
+      await correctWriting(build([], { provider, ledger }).deps, input, { structured });
+      return inflight;
+    };
+    expect(await held(true)).toBeGreaterThanOrEqual(2 * await held(false));
   });
 });
