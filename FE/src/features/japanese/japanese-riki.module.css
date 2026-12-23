@@ -22,3 +22,23 @@
 .kanjiList { margin: 0 0 12px; }
 .plainTile h4 { font-size: inherit; }
 .play { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+.search { margin: 0 0 16px; }
+.searchLabel { display: inline-block; margin-bottom: 6px; font-weight: 600; }
+.searchField { position: relative; display: flex; align-items: center; }
+.searchField > svg { position: absolute; inset-inline-start: 14px; color: var(--muted); pointer-events: none; }
+.searchField input {
+  width: 100%; min-height: 48px; padding: 8px 50px 8px 42px;
+  border: 1px solid var(--line); border-radius: var(--radius-control);
+  background: var(--surface); color: var(--text); font: inherit;
+  font-size: max(16px, calc(16px + var(--font-size-offset, 0px)));
+}
+.searchField input::placeholder { color: var(--muted); opacity: 1; }
+.searchField input::-webkit-search-cancel-button { display: none; }
+.searchField button {
+  position: absolute; inset-inline-end: 2px; display: grid; place-items: center;
+  width: 44px; height: 44px; border: 0; border-radius: var(--radius-control);
+  background: transparent; color: var(--text); cursor: pointer;
+}
+.searchField button:hover { background: var(--soft); }
+.searchStatus { margin: 0; color: var(--muted); }
+.searchStatus:not(:empty) { margin-block: 12px 8px; }

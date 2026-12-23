@@ -2,6 +2,13 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2026-12-23 — JPN-018: Riki N5 course search
+
+- Follow-up scope: vocabulary only, filtered within the selected lesson. The filter resets when switching lessons or tabs. Riki unit tests 14/14, scoped lint, typecheck and the 375px light M Chromium journey passed. The earlier course-wide checks and captures describe the superseded scope.
+- Added search for the 25 lesson titles, vocabulary, kanji words, grammar and passages. Supports Japanese and Vietnamese with or without accents. Each result opens and focuses its study item.
+- All 14 Riki unit tests and 15 Riki Chromium tests passed. Lint, typecheck and the Impeccable detector passed. Reviewed results and destination focus at 375/768/1440 with 24 captures in `docs/reviews/evidence/JPN-018/search-2026-12-23`.
+- JPN-018 remains blocked on full V1 and user review. The broad unit run hit Windows path failures, timeouts and concurrent AI eval failures. Harness validation still reports the missing ARCH-002 review artifact.
+
 ## 2026-12-22 — VOCAB-020: IELTS band 7.5 and below word sets (Spanish dropped, then restored)
 
 - User request. IELTS track grows from 10 to 34 sets (units 29-62, 850 words; 24 new B2-C1 sets from unused NGSL/NAWL words, no new source). A tenglish-content-reviewer pass found wrong Vietnamese senses, unnatural examples and unsuitable words; fixed or swapped. Spanish was removed from the word sets and then restored at the user's request (a whole-app removal was proposed and declined): units 1-38 keep Spanish, the new IELTS sets 39-67 have none yet and show English in Spanish. Also VOCAB-022: an "IELTS words" entry in the Vocabulary menu that opens the IELTS track.

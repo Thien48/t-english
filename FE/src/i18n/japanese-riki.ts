@@ -4,6 +4,7 @@ import type { Locale } from './messages';
 type Copy = {
   title: string; intro: string; meta: (words: number, points: number, passages: number) => string;
   level: string; lessons: string; lesson: (n: number) => string;
+  search: string; searchPlaceholder: string; clearSearch: string; searchCount: (n: number) => string; searchEmpty: string;
   parts: string; vocabulary: string; kanji: string; grammar: string; reading: string;
   lessonKanji: string; kanjiRange: (range: string) => string; hanViet: string;
   listen: string; notes: string; examples: string; noPassage: string; focus: string;
@@ -18,6 +19,8 @@ type Copy = {
 
 export const japaneseRikiCopy: Record<Locale, Copy> = {
   vi: {
+    search: 'Tìm từ vựng trong bài', searchPlaceholder: '私 / わたし / tôi', clearSearch: 'Xóa tìm kiếm',
+    searchCount: n => `${n} kết quả`, searchEmpty: 'Không tìm thấy nội dung phù hợp. Hãy thử từ khóa khác.',
     title: 'Khóa Riki N5', intro: 'Từ vựng, kanji, ngữ pháp và bài đọc theo 25 bài của khóa Riki Nihongo N5. Chọn bài, rồi chọn phần muốn học.',
     meta: (w, g, p) => `${w} từ · ${g} mẫu ngữ pháp · ${p} bài đọc`,
     level: 'Cấp độ JLPT', lessons: 'Chọn bài', lesson: n => `Bài ${n}`,
@@ -33,6 +36,8 @@ export const japaneseRikiCopy: Record<Locale, Copy> = {
     testSource: 'Đề và đáp án từ các bài kiểm tra Riki bạn đã làm · Giải thích do AI viết; phần nghe và câu dựa vào hình đã được bỏ',
   },
   en: {
+    search: 'Search vocabulary in this lesson', searchPlaceholder: '私 / わたし / tôi', clearSearch: 'Clear search',
+    searchCount: n => `${n} ${n === 1 ? 'result' : 'results'}`, searchEmpty: 'No matches. Try a different search term.',
     title: 'Riki N5 course', intro: 'Vocabulary, kanji, grammar and reading for the 25 lessons of the Riki Nihongo N5 course. Pick a lesson, then a part.',
     meta: (w, g, p) => `${w} words · ${g} grammar points · ${p} passages`,
     level: 'JLPT level', lessons: 'Choose a lesson', lesson: n => `Lesson ${n}`,
@@ -48,6 +53,8 @@ export const japaneseRikiCopy: Record<Locale, Copy> = {
     testSource: 'Questions and answers from the Riki tests you completed · Explanations written by AI; listening and picture-based items were left out',
   },
   es: {
+    search: 'Buscar vocabulario de esta lección', searchPlaceholder: '私 / わたし / tôi', clearSearch: 'Borrar búsqueda',
+    searchCount: n => `${n} ${n === 1 ? 'resultado' : 'resultados'}`, searchEmpty: 'No hay coincidencias. Prueba con otra búsqueda.',
     title: 'Curso Riki N5', intro: 'Vocabulario, kanji, gramática y lectura de las 25 lecciones del curso Riki Nihongo N5. Elige una lección y luego una parte.',
     meta: (w, g, p) => `${w} palabras · ${g} estructuras · ${p} textos`,
     level: 'Nivel JLPT', lessons: 'Elige una lección', lesson: n => `Lección ${n}`,
@@ -63,6 +70,8 @@ export const japaneseRikiCopy: Record<Locale, Copy> = {
     testSource: 'Preguntas y respuestas de los exámenes de Riki que completaste · Explicaciones escritas por IA; se omitieron la parte auditiva y las preguntas con imágenes',
   },
   ja: {
+    search: 'この課の語彙を検索', searchPlaceholder: '私 / わたし / tôi', clearSearch: '検索をクリア',
+    searchCount: n => `${n}件`, searchEmpty: '一致する内容がありません。別のキーワードで検索してください。',
     title: 'Riki N5コース', intro: 'Riki Nihongo N5コース全25課の語彙・漢字・文法・読解です。課を選んでから、学ぶ部分を選びましょう。',
     meta: (w, g, p) => `${w}語 · 文型${g} · 読解${p}本`,
     level: 'JLPTレベル', lessons: '課を選ぶ', lesson: n => `第${n}課`,

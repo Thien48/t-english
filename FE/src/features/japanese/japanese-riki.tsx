@@ -1,7 +1,7 @@
 "use client";
 
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Gamepad2 } from 'lucide-react';
+import { Gamepad2, Search, X } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
 import { japaneseGameCopy } from '@/i18n/japanese-game';
 import { useLocale } from '@/i18n/locale-provider';
@@ -17,6 +17,7 @@ import type { ReadingSentence } from './reading-passage-text';
 import { plainText } from './minna-reading';
 import { AudioStatus, PageHead, SpeakButton, type Speech } from './minna-ui';
 import { choiceQuestions, exercisesOf, grammarOf, kanjiOf, openQuestions, passageOf, rikiGrammar, rikiLessons, rikiLessonTitles, rikiPassages, rikiTests, rikiWords, wordsOf, type RikiExercise, type RikiExerciseGroup, type RikiKanjiSet, type RikiPassage, type RikiTest } from './riki-n5';
+import { matchesRikiWord } from './riki-search';
 import { useJapaneseSpeech } from './use-japanese-speech';
 import styles from './japanese-minna.module.css';
 import reading from './japanese-reading.module.css';
@@ -36,18 +37,32 @@ export function JapaneseRiki() {
   const speech = useJapaneseSpeech();
   const [lesson, setLesson] = useState(rikiLessons[0]);
   const [part, setPart] = useState<Part>('vocabulary');
+  const [query, setQuery] = useState('');
+  const searchInput = useRef<HTMLInputElement>(null);
   const lessonHeading = useRef<HTMLHeadingElement>(null);
   const words = wordsOf(lesson), points = grammarOf(lesson), passage = passageOf(lesson), exercises = exercisesOf(lesson), kanjiSets = kanjiOf(lesson);
   const counts: Record<Part, number> = { vocabulary: words.length, kanji: kanjiSets.reduce((sum, set) => sum + set.words.length, 0), grammar: points.length, reading: passage ? 1 : 0, exercises: exercises.reduce((sum, set) => sum + questionCount(set), 0), tests: rikiTests.length };
   const nextLesson = rikiLessons[rikiLessons.indexOf(lesson) + 1];
   const pointTotal = rikiGrammar.reduce((sum, item) => sum + item.points.length, 0);
+  const searching = query.trim() !== '';
+  const visibleWords = words.map((word, index) => ({ word, index }))
+    .filter(({ word }) => !searching || matchesRikiWord(word, query));
 
   function open(value: number) {
     speech.stop();
     setLesson(value);
+    setQuery('');
     requestAnimationFrame(() => lessonHeading.current?.focus());
   }
-  function pick(value: Part) { speech.stop(); setPart(value); }
+  function pick(value: Part) { speech.stop(); setPart(value); setQuery(''); }
+  function updateQuery(value: string) {
+    speech.stop();
+    setQuery(value);
+  }
+  function clearSearch() {
+    updateQuery('');
+    searchInput.current?.focus();
+  }
 
   return <section className={`${styles.page} ${styles.narrow}`} aria-labelledby="riki-n5-title">
     <PageHead id="riki-n5-title" title={t.title} meta={t.meta(rikiWords.length, pointTotal, rikiPassages.length)} intro={t.intro}
@@ -64,8 +79,25 @@ export function JapaneseRiki() {
     </div>
     <AudioStatus speech={speech} locale={locale} />
 
+    {part === 'vocabulary' && <div role="search" aria-label={t.search} className={riki.search}>
+      <label htmlFor="riki-search" className={riki.searchLabel}>{t.search}</label>
+      <div className={riki.searchField}>
+        <Search size={18} aria-hidden="true" />
+        <input ref={searchInput} id="riki-search" type="search" autoComplete="off" spellCheck={false} placeholder={t.searchPlaceholder} value={query}
+          onChange={event => updateQuery(event.target.value)}
+          onKeyDown={event => {
+            if (event.key === 'Escape' && query && !event.nativeEvent.isComposing) {
+              event.preventDefault();
+              clearSearch();
+            }
+          }} />
+        {query && <button type="button" aria-label={t.clearSearch} title={t.clearSearch} onClick={clearSearch}><X size={18} aria-hidden="true" /></button>}
+      </div>
+      <p role="status" className={riki.searchStatus}>{searching && (visibleWords.length ? t.searchCount(visibleWords.length) : t.searchEmpty)}</p>
+    </div>}
+
     {part === 'vocabulary' && <ul className={styles.rows} aria-label={`${t.vocabulary} · ${t.lesson(lesson)}`}>
-      {words.map((word, index) => <li key={`${lesson}-${index}`}>
+      {visibleWords.map(({ word, index }) => <li key={`${lesson}-${index}`}>
         <article className={styles.row}>
           <div className={styles.rowTerm}>
             <h3 lang="ja" className={`${styles.wordMain} ${styles.jp}`}>{word.kanji ?? word.kana}</h3>
@@ -81,7 +113,7 @@ export function JapaneseRiki() {
 
     {part === 'grammar' && <AppCard as="section" className={riki.grammar} aria-label={`${t.grammar} · ${t.lesson(lesson)}`}>
       {points.map((point, index) => <article key={`${lesson}-${index}`} className={styles.pattern}>
-        <h3 className={styles.patternHead}><strong lang="ja" className={styles.jp}><KanjiFurigana text={point.pattern} /></strong><span lang="vi">{point.meaning}</span></h3>
+        <h3 className={`${styles.patternHead}`}><strong lang="ja" className={styles.jp}><KanjiFurigana text={point.pattern} /></strong><span lang="vi">{point.meaning}</span></h3>
         {point.notes.length > 0 && <ul className={riki.notes} aria-label={t.notes}>{point.notes.map(note => <li key={note} lang="vi"><KanjiFurigana text={note} /></li>)}</ul>}
         {point.examples.map((example, exampleIndex) => <div key={example.japanese} className={styles.exampleRow}>
           <SpeakButton id={`riki-grammar-${lesson}-${index}-${exampleIndex}`} text={plainText(example.japanese).replace(/[AB][:：]/g, '')} label={`${t.listen} ${plainText(example.japanese)}`} speech={speech} />

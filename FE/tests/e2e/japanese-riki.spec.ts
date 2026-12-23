@@ -17,6 +17,7 @@ const checks = async (page: Page) => {
 
 for (const theme of ['light', 'dark'] as const) for (const size of ['M', 'L'] as const) {
   test(`Riki N5 course ${theme} ${size}`, async ({ page }, info) => {
+    if (info.project.name === 'mobile') await page.setViewportSize({ width: 375, height: 667 });
     await page.addInitScript(({ theme, size }) => {
       localStorage.setItem('theme', theme);
       localStorage.setItem('tenglish-text-size', size);
@@ -31,6 +32,19 @@ for (const theme of ['light', 'dark'] as const) for (const size of ['M', 'L'] as
     await expect(page.getByRole('heading', { level: 3, name: '私' })).toBeVisible();
     await checks(page);
     await page.screenshot({ path: info.outputPath(`riki-vocabulary-${theme}-${size}.png`), fullPage: true });
+
+    const field = page.getByRole('searchbox');
+    await field.fill('truong cap 3');
+    await expect(page.getByRole('heading', { level: 3, name: '高校', exact: true })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Bài 15', exact: true }).click();
+    await expect(field).toHaveValue('');
+    await field.fill('truong cap 3');
+    await expect(page.getByRole('heading', { level: 3, name: '高校', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 3 })).toHaveCount(1);
+    await checks(page);
+    await field.press('Escape');
+    await expect(field).toHaveValue('');
+    await page.getByRole('button', { name: 'Bài 1', exact: true }).click();
 
     await parts.getByRole('button', { name: /Ngữ pháp/ }).click();
     await expect(page.getByRole('heading', { level: 3, name: /N1 は N2 です/ })).toBeVisible();

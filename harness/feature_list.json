@@ -16158,7 +16158,7 @@
       "dependencies": [
         "JPN-016"
       ],
-      "blocked_reason": "V1 passed and committed (538a6d3, 7f0b3e1); waiting on the user review (V2). Parked 2026-12-17 for CONTENT-018.",
+      "blocked_reason": "Riki course search passes its scoped checks. V1 still needs a clean full unit run on a stable tree after out-of-scope Windows path, timeout and AI eval failures. V2 user review of Riki content and search is pending.",
       "existing_implementation": [
         {
           "path": "FE/src/features/japanese/data/riki-n5-vocabulary.json",
@@ -16177,6 +16177,10 @@
         {
           "id": "JPN-018-AC2",
           "description": "The japanese-riki section works for home and guest in VI/EN/ES/JA UI copy, light/dark, S/M/L text, 375/768/1440 widths, keyboard and screen readers: lesson chips (aria-pressed) move focus to the lesson heading, a Vocabulary/Grammar/Reading switch (aria-pressed) with counts, speak buttons, reading translation toggle, answer-once choice and true/false questions with feedback not by color alone and a score, open questions with a show-answer toggle, and an empty state for lessons without a passage; 44px targets and no horizontal overflow."
+        },
+        {
+          "id": "JPN-018-AC3",
+          "description": "The Vocabulary tab filters only the selected lesson's words by kanji, kana or Vietnamese meaning with or without accents. It announces counts and empty results. Escape, the clear button, and switching lessons reset the filter."
         }
       ],
       "verification_requirements": [
@@ -16187,17 +16191,19 @@
           "required": true,
           "criteria": [
             "JPN-018-AC1",
-            "JPN-018-AC2"
+            "JPN-018-AC2",
+            "JPN-018-AC3"
           ]
         },
         {
           "id": "JPN-018-V2",
-          "description": "User review of the Riki N5 page and of the AI-written example translations and reading answers.",
+          "description": "User review of the Riki N5 page, course search, and AI-written example translations and reading answers.",
           "kind": "review",
           "required": true,
           "criteria": [
             "JPN-018-AC1",
-            "JPN-018-AC2"
+            "JPN-018-AC2",
+            "JPN-018-AC3"
           ]
         }
       ],
@@ -16261,6 +16267,18 @@
           "scope": "AI explanations on top of 538a6d3: FE/src/features/japanese/data/riki-n5-exercises.json, FE/src/features/japanese/data/riki-n5-tests.json, FE/src/features/japanese/japanese-riki.tsx, FE/src/features/japanese/riki-n5.ts, FE/src/i18n/japanese-riki.ts, FE/tests/unit/japanese-riki.test.tsx; sorted path/NUL/bytes/NUL SHA-256",
           "command": "FE (macOS): npm test; npm run lint; npm run typecheck; npx --no-install playwright test tests/e2e/japanese-riki.spec.ts tests/e2e/course-selection.spec.ts tests/e2e/perf-001-route-js.spec.ts",
           "summary": "Unit 1079/1079 passed (tests now require an explanation on every test item and non-listening exercise item), lint and typecheck clean, e2e 37 passed and 2 skipped (perf desktop only), axe clean."
+        },
+        {
+          "requirement_id": "JPN-018-V1",
+          "outcome": "fail",
+          "checked_at": "2026-12-23T14:28:51Z",
+          "revision": "39d6b4a04d844a364e391d2a58c5db0e42ba56eb",
+          "working_tree": "dirty",
+          "cwd": "FE",
+          "diff_fingerprint": "259eccbd726832d1e6dfc834101235406cebf9e0ca3901360436fd80a73b6c39",
+          "scope": "Riki search: FE/src/features/japanese/japanese-riki.module.css, FE/src/features/japanese/japanese-riki.tsx, FE/src/features/japanese/riki-search.ts, FE/src/i18n/japanese-riki.ts, FE/tests/e2e/japanese-riki.spec.ts, FE/tests/unit/japanese-riki.test.tsx (sorted path/NUL/bytes/NUL SHA-256).",
+          "command": "npm test; npm run lint; npm run typecheck; npx --no-install vitest run tests/unit/japanese-riki.test.tsx tests/unit/japanese-sentence-translation.test.tsx tests/unit/missed-item-rollout.test.ts tests/unit/japanese-grammar-search.test.tsx tests/unit/listening-practice.test.tsx --maxWorkers=2 --testTimeout=30000; npx --no-install playwright test tests/e2e/japanese-riki.spec.ts tests/e2e/japanese-sentence-translation.spec.ts tests/e2e/option-feedback.spec.ts tests/e2e/perf-001-route-js.spec.ts tests/e2e/course-selection.spec.ts; npx --no-install playwright test tests/e2e/japanese-riki.spec.ts --timeout=60000 --workers=3 --output test-results/riki-search-final",
+          "summary": "Windows: lint and typecheck passed. Focused unit retry 35 passed, including all Riki tests; missed-item-rollout failed on the existing Windows path comparison. Broad unit run 1347 passed, 32 failed, 6 skipped (timeouts, Windows path comparisons and concurrent AI eval work). Broad browser run 53 passed, 2 skipped (byte budget desktop only), and 2 Riki tablet timeouts. Final Riki run 15/15 passed including production build, axe, keyboard, 44px targets and overflow at 375/768/1440px in light/dark M/L. Captures: docs/reviews/evidence/JPN-018/search-2026-12-23. Full --frontend not run."
         }
       ],
       "notes": []

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { LocaleProvider } from '@/i18n/locale-provider';
 import { JapaneseRiki } from '@/features/japanese/japanese-riki';
 import { choiceQuestions, openQuestions, rikiExercises, rikiTests, rikiGrammar, rikiKanji, rikiLessons, rikiPassages, rikiWords, TRUE_FALSE_OPTIONS } from '@/features/japanese/riki-n5';
+import { matchesRikiWord } from '@/features/japanese/riki-search';
 import { catalog } from '@/features/japanese/catalog';
 import { kanjiSheets } from '@/features/japanese/kanji-sheets';
 import strokeData from '@/features/japanese/data/kanji-strokes.json';
@@ -12,6 +13,14 @@ import grammar from '@/features/japanese/data/riki-n5-grammar.json';
 import readingData from '@/features/japanese/data/riki-n5-reading.json';
 
 const lessons = Array.from({ length: 25 }, (_, i) => i + 1);
+
+it('matches vocabulary by writing, kana and unaccented Vietnamese', () => {
+  const word = rikiWords.find(item => item.lesson === 15 && item.kana === '\u3053\u3046\u3053\u3046')!;
+  for (const query of [word.kanji!, '\u30b3\u30a6\u30b3\u30a6', 'TRUONG CAP 3']) {
+    expect(matchesRikiWord(word, query)).toBe(true);
+  }
+  expect(matchesRikiWord(word, 'unmatched-riki-query')).toBe(false);
+});
 const furigana = /\{([^{}|]+)\|([^{}]+)\}/g;
 // Every {漢字|よみ} pair has a kanji base and a kana-only reading, and no brace is left unpaired.
 const validMarkup = (text: string) => {
