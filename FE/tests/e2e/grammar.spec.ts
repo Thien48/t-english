@@ -64,8 +64,8 @@ test("guest completes every drill type and retries the missed one", async ({ pag
   await expect(page.getByRole("heading", { name: "Chính xác" })).toBeVisible(); await next();
   for (const word of ["Is", "your", "teacher", "from", "London?"]) await page.getByRole("button", { name: `Thêm “${word}”` }).click();
   await check(); await expect(page.getByRole("heading", { name: "Chính xác" })).toBeVisible(); await next();
-  await choose("is"); await check(); await expect(page.getByText("My parents are very kind.")).toBeVisible(); await next();
-  await choose("teacher"); await check(); await page.getByRole("button", { name: "Xem kết quả" }).click();
+  await choose("My parents is"); await check(); await expect(page.getByText("My parents are very kind to our neighbours.")).toBeVisible(); await next();
+  await choose("He is teacher there."); await check(); await page.getByRole("button", { name: "Xem kết quả" }).click();
 
   await expect(page.getByRole("heading", { name: "Kết quả: Đúng 7/8 câu" })).toBeFocused();
   await page.getByRole("button", { name: "Làm lại các câu sai" }).click();
