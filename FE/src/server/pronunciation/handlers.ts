@@ -4,14 +4,15 @@ import { guardOwner, jsonNoStore, methodNotAllowed, noContent, ownerFail, ownerP
 import { LimiterUnavailableError, type Limiter } from "../rate-limit";
 import { PronunciationError, type PronunciationProvider } from "./provider";
 
-// Port of PronunciationFeedbackController/Service. IPA-003 (provider rollout) stays blocked: with no provider
+// Port of PronunciationFeedbackController/Service (IPA-003). With no provider
 // configuration the endpoint validates input and answers 503 without sending anything anywhere. Audio is processed in
 // memory only: it is never persisted, cached or logged.
 export type PronunciationDeps = Readonly<{ provider: PronunciationProvider; limiter: Limiter }>;
 export const MAX_AUDIO_BYTES = 5 * 1024 * 1024;
 export const MAX_REQUEST_BYTES = 6 * 1024 * 1024;
 const TITLE = "Pronunciation feedback unavailable";
-const TYPES = new Set(["audio/webm", "audio/ogg", "audio/wav", "audio/x-wav"]);
+// The browser converts recordings to 16 kHz mono WAV; Azure cannot read WebM.
+const TYPES = new Set(["audio/ogg", "audio/wav", "audio/x-wav"]);
 
 const fail = (status: number, detail: string) => ownerFail(status, detail, TITLE);
 class Invalid extends Error { constructor(message: string) { super(message); } }
@@ -19,7 +20,6 @@ class Invalid extends Error { constructor(message: string) { super(message); } }
 const ascii = (bytes: Uint8Array, start: number, length: number) => String.fromCharCode(...bytes.subarray(start, start + length));
 function hasExpectedHeader(bytes: Uint8Array, type: string): boolean {
   if (bytes.length < 12) return false;
-  if (type.includes("webm")) return bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3;
   if (type.includes("ogg")) return ascii(bytes, 0, 4) === "OggS";
   return ascii(bytes, 0, 4) === "RIFF" && ascii(bytes, 8, 4) === "WAVE";
 }
@@ -55,7 +55,9 @@ export async function handlePronunciation(request: Request, ctx: AuthContext, de
   if (!guard.ok) return guard.response;
   const owner = guard.auth.principal.userId;
   if (request.method === "DELETE") return noContent(); // nothing is stored, so there is nothing to delete
-  if (request.method !== "POST") return methodNotAllowed("POST", "DELETE");
+  // Lets the IPA lab show the feedback control only when the provider is configured; reveals no configuration detail.
+  if (request.method === "GET") return jsonNoStore({ available: deps.provider.available });
+  if (request.method !== "POST") return methodNotAllowed("GET", "POST", "DELETE");
   try {
     const contentType = request.headers.get("content-type") ?? "";
     if (!/^multipart\/form-data\s*;/i.test(contentType)) return fail(415, "Content type must be multipart/form-data.");

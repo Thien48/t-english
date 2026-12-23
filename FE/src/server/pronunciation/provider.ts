@@ -6,7 +6,7 @@ export type PhonemeFeedback = Readonly<{ phoneme: string; accuracyScore: number 
 export type PronunciationFeedback = Readonly<{ pronunciationScore: number; accuracyScore: number; confidence: "high" | "medium" | "low"; phonemes: readonly PhonemeFeedback[] }>;
 
 export class PronunciationError extends Error { constructor(readonly status: number, message: string) { super(message); this.name = "PronunciationError"; } }
-export type PronunciationProvider = Readonly<{ assess(audio: Uint8Array, contentType: string, referenceText: string): Promise<PronunciationFeedback> }>;
+export type PronunciationProvider = Readonly<{ available: boolean; assess(audio: Uint8Array, contentType: string, referenceText: string): Promise<PronunciationFeedback> }>;
 
 export type PronunciationConfig = Readonly<{ enabled: boolean; key: string; region: string; timeoutMs: number }>;
 const MAX_RESPONSE_BYTES = 512 * 1024;
@@ -26,16 +26,22 @@ export function pronunciationConfig(env: Readonly<Record<string, string | undefi
 const record = (value: unknown): Record<string, unknown> => (typeof value === "object" && value !== null && !Array.isArray(value) ? value as Record<string, unknown> : {});
 const num = (value: unknown, fallback: number) => (typeof value === "number" && Number.isFinite(value) ? value : fallback);
 
+/** Azure short-audio recognition accepts 16 kHz mono PCM WAV or Ogg Opus, named with these content types. */
+const AZURE_TYPES: Readonly<Record<string, string>> = { "audio/wav": "audio/wav; codecs=audio/pcm; samplerate=16000", "audio/x-wav": "audio/wav; codecs=audio/pcm; samplerate=16000", "audio/ogg": "audio/ogg; codecs=opus" };
+
 export function createAzureProvider(config: PronunciationConfig, fetcher: typeof fetch = fetch): PronunciationProvider {
+  // Configuration guard: nothing leaves the process unless explicitly enabled and fully configured.
+  const available = config.enabled && !!config.key && /^[a-z0-9-]{2,40}$/.test(config.region);
   return Object.freeze({
+    available,
     async assess(audio: Uint8Array, contentType: string, referenceText: string): Promise<PronunciationFeedback> {
-      // Configuration guard: nothing leaves the process unless explicitly enabled and fully configured.
-      if (!config.enabled || !config.key || !config.region || !/^[a-z0-9-]{2,40}$/.test(config.region)) throw new PronunciationError(503, "Pronunciation feedback is unavailable");
+      const azureType = AZURE_TYPES[contentType];
+      if (!available || !azureType) throw new PronunciationError(503, "Pronunciation feedback is unavailable");
       try {
         const settings = JSON.stringify({ ReferenceText: referenceText, GradingSystem: "HundredMark", Granularity: "Phoneme", Dimension: "Comprehensive" });
         const response = await fetcher(`https://${config.region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-GB&format=detailed`, {
           method: "POST", redirect: "manual", cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(config.timeoutMs), body: Buffer.from(audio),
-          headers: { "Ocp-Apim-Subscription-Key": config.key, "Pronunciation-Assessment": Buffer.from(settings, "utf8").toString("base64"), "Content-Type": contentType },
+          headers: { "Ocp-Apim-Subscription-Key": config.key, "Pronunciation-Assessment": Buffer.from(settings, "utf8").toString("base64"), "Content-Type": azureType },
         });
         if (response.status < 200 || response.status > 299) throw new PronunciationError(503, "Pronunciation provider failed");
         const bytes = new Uint8Array(await response.arrayBuffer());

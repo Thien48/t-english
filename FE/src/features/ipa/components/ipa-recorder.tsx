@@ -7,6 +7,7 @@ import { guestCopy } from "@/i18n/guest";
 import { ipaText } from "@/i18n/ipa";
 import { useLocale } from "@/i18n/locale-provider";
 import { deleteCachedRecording, getCachedRecording, saveCachedRecording } from "./ipa-recording-cache";
+import { IpaPronunciationFeedback } from "./ipa-pronunciation-feedback";
 
 const MAX_DURATION_MS = 10_000;
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -20,7 +21,8 @@ const copy = {
 type State = "idle" | "recording" | "ready" | "error";
 type MessageKey = "intro" | "recording" | "ready" | "unsupported" | "denied" | "interrupted" | "tooLarge" | "storage" | "storageLimit" | "removed";
 
-export function IpaRecorder({ symbol }: { symbol: string }) {
+/** `words` enables the optional pronunciation check (IPA-003) for signed-in learners; guests never see it. */
+export function IpaRecorder({ symbol, words }: { symbol: string; words?: readonly string[] }) {
   const { locale } = useLocale(); const guest = useGuest();
   const recorderId = useId();
   const t = copy[locale];
@@ -29,6 +31,7 @@ export function IpaRecorder({ symbol }: { symbol: string }) {
   const [audioUrl, setAudioUrl] = useState<string>();
   const [isPlaying, setIsPlaying] = useState(false);
   const [requesting, setRequesting] = useState(false);
+  const [recording, setRecording] = useState<{ audio: Blob; durationMs: number }>();
   const mounted = useRef(false);
   const pending = useRef(false);
   const requestVersion = useRef(0);
@@ -42,8 +45,9 @@ export function IpaRecorder({ symbol }: { symbol: string }) {
   const audioUrlRef = useRef<string | null>(null);
 
   function releaseStream() { streamRef.current?.getTracks().forEach(track => track.stop()); streamRef.current = null; }
-  function showRecording(blob: Blob) {
+  function showRecording(blob: Blob, durationMs: number) {
     audioRef.current?.pause(); setIsPlaying(false);
+    setRecording({ audio: blob, durationMs });
     if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
     const url = URL.createObjectURL(blob);
     audioUrlRef.current = url;
@@ -53,7 +57,7 @@ export function IpaRecorder({ symbol }: { symbol: string }) {
     audioRef.current?.pause(); setIsPlaying(false);
     if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
     audioUrlRef.current = null;
-    setAudioUrl(undefined);
+    setAudioUrl(undefined); setRecording(undefined);
   }
 
   useEffect(() => {
@@ -61,7 +65,7 @@ export function IpaRecorder({ symbol }: { symbol: string }) {
     mounted.current = true;
     requestVersion.current++;
     if (!guest) getCachedRecording(symbol).then(recording => {
-      if (active && recording && !pending.current && recorderRef.current?.state !== "recording") { showRecording(recording.audio); setState("ready"); setMessage("ready"); }
+      if (active && recording && !pending.current && recorderRef.current?.state !== "recording") { showRecording(recording.audio, recording.durationMs); setState("ready"); setMessage("ready"); }
     }).catch(() => { if (active) { setState("error"); setMessage("storage"); } });
     return () => {
       active = false;
@@ -110,7 +114,7 @@ export function IpaRecorder({ symbol }: { symbol: string }) {
         if (bytesRef.current > MAX_BYTES || !chunksRef.current.length) return;
         const blob = new Blob(chunksRef.current, { type: recorder.mimeType || "audio/webm" });
         (guest ? Promise.resolve() : saveCachedRecording({ symbol, audio: blob, durationMs, savedAt: Date.now() })).then(() => {
-          if (mounted.current && recorderRef.current === recorder && version === requestVersion.current) { showRecording(blob); setState("ready"); setMessage("ready"); }
+          if (mounted.current && recorderRef.current === recorder && version === requestVersion.current) { showRecording(blob, durationMs); setState("ready"); setMessage("ready"); }
         }).catch(error => { if (mounted.current && version === requestVersion.current) { setState("error"); setMessage(error instanceof Error && error.message === "storage-limit" ? "storageLimit" : "storage"); } });
       };
       recorder.start(250); setState("recording"); setMessage("recording");
@@ -142,6 +146,7 @@ export function IpaRecorder({ symbol }: { symbol: string }) {
       {audioUrl && <audio ref={audioRef} src={audioUrl} preload="metadata" onEnded={() => setIsPlaying(false)} onPause={() => setIsPlaying(false)} />}
       {audioUrl && state !== "recording" && <><button type="button" disabled={isPlaying || requesting} onClick={() => void playRecording()}><Play size={16} />{isPlaying ? t.playing : t.play}</button><button type="button" disabled={requesting} onClick={start}><RotateCcw size={16} />{t.reset}</button><button type="button" disabled={requesting} onClick={() => void removeRecording()}><Trash2 size={16} />{t.remove}</button></>}
     </div>
+    {!guest && words?.length && recording && state === "ready" ? <IpaPronunciationFeedback key={audioUrl} symbol={symbol} words={words} recording={recording} /> : null}
     {state === "recording" && <CircleStop className="ipa-recording-indicator" aria-hidden="true" />}
   </section>;
 }
