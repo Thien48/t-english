@@ -51,7 +51,7 @@ export function buildArgs(agent, { role, effort, model, maxUsd }) {
   const writes = role === 'implement' || role === 'verify'
   if (agent === 'codex') {
     // workspace-write keeps .git read-only and the network off, so a worker cannot commit or push.
-    return ['exec', '--json', '--sandbox', writes ? 'workspace-write' : 'read-only', '--effort', effort, '--no-subagents', ...(model ? ['--model', model] : []), '-']
+    return ['exec', '--json', '--sandbox', writes ? 'workspace-write' : 'read-only', '-c', `model_reasoning_effort=${effort}`, '--disable', 'multi_agent', ...(model ? ['--model', model] : []), '-']
   }
   const read = ['Read', 'Glob', 'Grep']
   const checks = ['Bash(git status:*)', 'Bash(git diff:*)', 'Bash(npm test:*)', 'Bash(npm run lint:*)', 'Bash(npm run typecheck:*)']
