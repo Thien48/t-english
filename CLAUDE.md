@@ -42,7 +42,9 @@ git diff --check
 
 Backend: Next.js is the whole backend (`FE/src/server/`, served in-process; Spring `BE/` was retired by ARCH-007 on 2026-11-23, last commit with it b71acb4). It needs `DATABASE_URL`, `AUTH_SECRET_KEY` etc. from `FE/.env.example`. Next does not migrate at startup: run `docker compose --profile migrate run --rm flyway migrate` (migrations in `FE/db/migration`). The server-integration runner **runs Flyway migrations** on owned disposable containers — only run it under an approved test-DB plan.
 
-Verification ladder: single test file while editing → lint + affected unit/e2e before feature handoff → before commit: lint, typecheck, the full unit run and the e2e specs the change affects (plus build when routing/config/server code changed, and `--server-integration` under an approved plan when server/database code changed). The full `--frontend` suite runs only when the user asks or shared code changed (api-client, providers, `i18n/messages.ts`, design tokens, layout/navigation). Details: `docs/verification.md`.
+On the owner's Mac (Apple M2 Air, fanless) run Playwright on one project with one worker: `npx --no-install playwright test <specs> --project=desktop --workers=1`. Run the affected specs, not the whole suite; add `--project=mobile` only for a layout change on phones. Never start the full three-project suite unless the user asks for it, and say what was not run.
+
+Verification ladder: focused checks while editing, then affected checks before feature handoff. Before commit, reuse passing results for the current code and run only missing or invalidated checks. FAST changes need focused verification only. STANDARD/STRICT changes require lint, typecheck, affected unit/browser checks and applicable build/integration/security checks. Run the full unit suite when requested, required by feature criteria, or warranted by shared code, dependencies or test configuration changes. Commit/push alone never triggers a rerun. The full `--frontend` suite runs only when the user asks or shared code changed (api-client, providers, `i18n/messages.ts`, design tokens, layout/navigation). Details: `docs/verification.md`.
 
 ## Architecture
 

@@ -51,3 +51,11 @@ Current checkout prerequisites (2026-10-24): `BE/.env.local` is absent; no live 
 ## Temporary product direction (2026-10-24)
 
 The user does not currently need pronunciation feedback and has asked to defer IPA-003. The IPA practice UI stores one recording per sound in browser IndexedDB, with explicit delete/replace controls and no upload. Keep IPA-003 blocked/deferred until the user schedules it again.
+
+## Reopened (2026-12-13)
+
+The user reopened IPA-003 and decided:
+- Keep Azure AI Speech Pronunciation Assessment (scripted, `en-GB`).
+- Scope: the IPA lab only (each sound's recording and example word); not the IPA-009 prosody drills.
+- The user will create a non-production Azure Speech resource (free F0 tier) and put the key in the ignored `FE/.env.local` for V3. Credentials never go into chat, tracking files or browser code.
+- Spring `BE/` is retired (ARCH-007); the endpoint now lives in `FE/src/server/pronunciation`. The October V1/V2 evidence was recorded against Spring and must be re-run on Next. V3 steps above apply with `FE/.env.local` in place of `BE/.env.local`.
