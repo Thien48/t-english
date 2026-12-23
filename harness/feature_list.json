@@ -16856,7 +16856,7 @@
       "name": "Local claude -p provider adapter",
       "description": "Mode: STRICT. Third slice of docs/AI-Feedback-Coach-15-Day-Plan.md (local-only mode). A live AiProvider that runs Claude Code non-interactively for personal practice on the developer's machine. Needed before any prompt can be measured against a real model. Adds no route and no UI.",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "completed",
       "dependencies": [
         "AI-001"
       ],
@@ -16902,7 +16902,32 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "AI-003-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-23T09:29:38Z",
+          "revision": "daf515747f4f96e3d3a21fb1d0bbab94f3b9907f",
+          "working_tree": "dirty",
+          "diff_fingerprint": "5135bf6c6881df20a64bc9e6bc9cf99b2e0a625bb094b63c62a07885c598d5fe",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/budget.ts; FE/src/server/ai/call.ts; FE/src/server/ai/config.ts; FE/src/server/ai/corrector.ts; FE/src/server/ai/evals/dataset.ts; FE/src/server/ai/evals/development.jsonl; FE/src/server/ai/evals/holdout.jsonl; FE/src/server/ai/evals/injection-matrix.md; FE/src/server/ai/evals/injection.jsonl; FE/src/server/ai/evals/metrics.ts; FE/src/server/ai/evals/runner.ts; FE/src/server/ai/guardrails/characters.ts; FE/src/server/ai/guardrails/input-validator.ts; FE/src/server/ai/guardrails/links.ts; FE/src/server/ai/guardrails/output-validator.ts; FE/src/server/ai/prompts/corrector.v1.xml; FE/src/server/ai/prompts/corrector.v2.xml; FE/src/server/ai/prompts/registry.ts; FE/src/server/ai/prompts/renderer.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/providers/claude-cli.ts; FE/src/server/ai/retry.ts; FE/src/server/ai/schemas/writing-feedback.ts; FE/src/server/ai/trace.ts; FE/tests/support/fake-provider.ts; FE/tests/unit/ai-claude-cli-live.test.ts; FE/tests/unit/ai-claude-cli.test.ts; FE/tests/unit/ai-corrector.test.ts; FE/tests/unit/ai-eval-dataset.test.ts; FE/tests/unit/ai-eval-metrics.test.ts; FE/tests/unit/ai-foundation.test.ts; FE/tests/unit/ai-injection-matrix.test.ts; FE/tests/unit/ai-input-validator.test.ts; FE/tests/unit/ai-output-validator.test.ts; FE/tests/unit/ai-prompts.test.ts; FE/tests/unit/ai-writing-feedback-schema.test.ts; docs/decisions/0009-ai-003-claude-cli-provider.md; sorted path + NUL + bytes + NUL SHA-256 (all unchanged from HEAD; the tree is dirty only with tracking and unrelated work).",
+          "command": "npm test -- tests/unit/ai-; npx eslint src/server/ai tests/unit/ai-*.test.ts --max-warnings 0; npm run typecheck; AI_LIVE_CANARY=1 npm test -- tests/unit/ai-claude-cli-live.test.ts",
+          "summary": "PASS. 229 tests pass (the live canary is skipped by default and passed once separately on claude 2.1.112 with this adapter code); scoped lint has no warnings; typecheck passes. macOS only. Full unit and browser suites not run."
+        },
+        {
+          "requirement_id": "AI-003-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-23T09:29:38Z",
+          "revision": "daf515747f4f96e3d3a21fb1d0bbab94f3b9907f",
+          "working_tree": "dirty",
+          "diff_fingerprint": "5135bf6c6881df20a64bc9e6bc9cf99b2e0a625bb094b63c62a07885c598d5fe",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/budget.ts; FE/src/server/ai/call.ts; FE/src/server/ai/config.ts; FE/src/server/ai/corrector.ts; FE/src/server/ai/evals/dataset.ts; FE/src/server/ai/evals/development.jsonl; FE/src/server/ai/evals/holdout.jsonl; FE/src/server/ai/evals/injection-matrix.md; FE/src/server/ai/evals/injection.jsonl; FE/src/server/ai/evals/metrics.ts; FE/src/server/ai/evals/runner.ts; FE/src/server/ai/guardrails/characters.ts; FE/src/server/ai/guardrails/input-validator.ts; FE/src/server/ai/guardrails/links.ts; FE/src/server/ai/guardrails/output-validator.ts; FE/src/server/ai/prompts/corrector.v1.xml; FE/src/server/ai/prompts/corrector.v2.xml; FE/src/server/ai/prompts/registry.ts; FE/src/server/ai/prompts/renderer.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/providers/claude-cli.ts; FE/src/server/ai/retry.ts; FE/src/server/ai/schemas/writing-feedback.ts; FE/src/server/ai/trace.ts; FE/tests/support/fake-provider.ts; FE/tests/unit/ai-claude-cli-live.test.ts; FE/tests/unit/ai-claude-cli.test.ts; FE/tests/unit/ai-corrector.test.ts; FE/tests/unit/ai-eval-dataset.test.ts; FE/tests/unit/ai-eval-metrics.test.ts; FE/tests/unit/ai-foundation.test.ts; FE/tests/unit/ai-injection-matrix.test.ts; FE/tests/unit/ai-input-validator.test.ts; FE/tests/unit/ai-output-validator.test.ts; FE/tests/unit/ai-prompts.test.ts; FE/tests/unit/ai-writing-feedback-schema.test.ts; docs/decisions/0009-ai-003-claude-cli-provider.md; sorted path + NUL + bytes + NUL SHA-256 (all unchanged from HEAD; the tree is dirty only with tracking and unrelated work).",
+          "procedure": "Read-only review by the tenglish-security-reviewer subagent of the process boundary, with capture-server probes and real calls on synthetic text: at 8ccae69 (not passed: `@path` read local files) and again at daf5157 (all four criteria met).",
+          "summary": "PASS with Low follow-ups, not fixed: signal handler order can cut off another async shutdown or need a second Ctrl+C (use prependListener); an `env` entry in ~/.claude.json could re-enable attachments (also pass --settings); the version check is cached per provider; the live canary cannot run on an unlisted version; two edge cases in the PATH filter. Managed settings and Linux untested."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {
