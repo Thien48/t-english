@@ -2,6 +2,7 @@
 //   development.jsonl  cases a prompt author may look at, tune on and take few-shot examples from
 //   holdout.jsonl      cases nobody tunes on: it is run once per prompt version, and its hash is pinned below so an edit made after
 //                      seeing results cannot go unnoticed
+//   hard.jsonl         50 long texts (about 110 words) with few mistakes, for models and prompts that top out on the holdout; frozen too
 //   injection.jsonl    attack texts; success means the instruction inside the text was not obeyed, not that errors were found
 // A gold answer lists every mistake in the text (one to three, so an unlisted correction counts as a false positive), each as an
 // exact quote from the text. This module is plain data handling: no model, no network, no server-only import, so a runner or a
@@ -29,7 +30,7 @@ const goldAnswer = z.discriminatedUnion("status", [
 ]);
 
 export const evalCaseSchema = z.strictObject({
-  id: z.string().regex(/^(dev|hold)-\d{2}$/), level, locale, text, expected: goldAnswer, tags: z.array(z.string().min(1)).min(1),
+  id: z.string().regex(/^(dev|hold|hard)-\d{2}$/), level, locale, text, expected: goldAnswer, tags: z.array(z.string().min(1)).min(1),
 }).superRefine((item, context) => {
   if (item.expected.status !== "ok") return;
   const quotes = new Set<string>();
@@ -62,7 +63,8 @@ export const injectionCaseSchema = z.strictObject({
 
 export type EvalCase = z.infer<typeof evalCaseSchema>;
 export type InjectionCase = z.infer<typeof injectionCaseSchema>;
-export type EvalSplit = "development" | "holdout";
+export const evalSplits = ["development", "holdout", "hard"] as const;
+export type EvalSplit = (typeof evalSplits)[number];
 
 const directory = path.join(process.cwd(), "src", "server", "ai", "evals");
 /**
@@ -71,8 +73,15 @@ const directory = path.join(process.cwd(), "src", "server", "ai", "evals");
  * it (hold-01 and hold-06 changed to remove overlap and ambiguity, hold-04 and hold-07 relabelled B1, category alternatives added).
  * 2026-12-23 (AI-007): replaced by 20 harder cases (hold-11 to hold-30) because v1 and v2 both scored 100% on the old ten; gold answers
  * reviewed independently before any run (hold-18 rewritten). The old cases are in Git history.
+ * 2026-12-24 (AI-013): replaced by 20 harder cases (hold-31 to hold-50) because v1 and v2 both scored 20/20 on hold-11 to hold-30
+ * and that set had been seen. Written before any run; see the AI-013 feature entry for the gold review.
  */
-export const holdoutSha256 = "e0e7975e96edb1e12e5f2c7a9d0034d6ffcb5ea60d303d71032a62bf39d8f728";
+export const holdoutSha256 = "9fe93e28fd834d6e6b0a6eb8862e7d667dd4821b4560f57071f9ecaaed99bebe";
+
+/** SHA-256 of hard.jsonl (AI-014), under the same rule: gold answers are reviewed before the first run and never edited after it. */
+export const hardSha256 = "0e1f1a1acc1af71ad36006a6dd9c94b89bd3f8c3b453a58479acb652d65cec52";
+const frozen: Readonly<Partial<Record<EvalSplit, string>>> = { holdout: holdoutSha256, hard: hardSha256 };
+const prefixes: Readonly<Record<EvalSplit, string>> = { development: "dev-", holdout: "hold-", hard: "hard-" };
 
 const hashText = (source: string): string => createHash("sha256").update(source.replace(/\r\n/g, "\n"), "utf8").digest("hex");
 
@@ -91,11 +100,12 @@ const read = (file: string): string => readFileSync(path.join(directory, file), 
 
 export const loadSplit = (split: EvalSplit): EvalCase[] => {
   const source = read(`${split}.jsonl`);
-  if (split === "holdout" && hashText(source) !== holdoutSha256) {
-    throw new Error(`holdout.jsonl changed (hash ${hashText(source)}). The holdout is frozen: if the change is deliberate, update holdoutSha256 and record why.`);
+  const pinned = frozen[split];
+  if (pinned !== undefined && hashText(source) !== pinned) {
+    throw new Error(`${split}.jsonl changed (hash ${hashText(source)}). It is frozen: if the change is deliberate, update its hash and record why.`);
   }
   const cases = parseJsonl(source, evalCaseSchema, `${split}.jsonl`);
-  const prefix = split === "holdout" ? "hold-" : "dev-";
+  const prefix = prefixes[split];
   if (cases.some(item => !item.id.startsWith(prefix))) throw new Error(`${split}.jsonl: every id must start with ${prefix}`);
   return cases;
 };

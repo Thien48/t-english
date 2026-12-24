@@ -8,6 +8,9 @@ Cập nhật ngày 2026-12-23, nhánh `wip/ai-001` (AI-006 đã commit và push)
 - Xong: AI-001 (nền gọi model), AI-005 (corrector sửa bài viết), AI-003 (gọi Claude qua `claude -p` trên máy).
 - Đã xong: AI-006 (đóng hai mục DoD còn mở). Cả ba chặng xong ngày 2026-12-23.
 - AI-007 xong: trên ca khó mới (34 dev, 20 holdout), v1 và v2 vẫn ngang nhau nên v1 giữ mặc định; P02 chưa chứng minh được.
+- AI-013 xong (2026-12-24): 20 ca holdout khó hơn (hold-31 đến hold-50); trên `claude-sonnet-5-6` v1 và v2 đều 20/20, nên v1
+  vẫn là mặc định và P02 vẫn chưa chứng minh được. Báo cáo: `docs/reviews/ai-013-prompt-eval-holdout-*.md`.
+  Thử phụ trên `gpt-5.6-luna` (effort low, không schema): v1 18/20, v2 16/20, thiếu 1 lượt của v2; few-shot không giúp model này.
 - Chưa có: route và giao diện cho corrector.
 
 Model của corrector: `claude-sonnet-5-6` (đổi từ `claude-haiku-5-5` ngày 2026-12-23). Số liệu eval và injection của AI-005
@@ -26,7 +29,7 @@ Còn một mục mở: mục 2 (P02, một phần), cần ca eval khó hơn và 
 | #   | Yêu cầu (rút gọn)                                                       | Tình trạng | Ở đâu                                                                                     | Còn thiếu                                                                 |
 | --- | ----------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | 1   | P01: tách chỉ dẫn, ngữ cảnh, dữ liệu; hợp đồng đầu ra                   | Đạt        | `prompts/corrector.v1.xml`                                                                |                                                                           |
-| 2   | P02: few-shot và chứng minh cải thiện trên holdout                      | Một phần   | `prompts/corrector.v2.xml`, `evals/holdout.jsonl`, `docs/reviews/ai-005-prompt-eval-*.md` | AI-007 (2026-12-23): 20 ca holdout mới, v1 và v2 đều 20/20; few-shot không cho thấy cải thiện |
+| 2   | P02: few-shot và chứng minh cải thiện trên holdout                      | Một phần   | `prompts/corrector.v2.xml`, `evals/holdout.jsonl`, `docs/reviews/ai-005-prompt-eval-*.md` | AI-007 và AI-013: hai bộ 20 ca holdout, v1 và v2 đều 20/20; few-shot không cho thấy cải thiện |
 | 3   | P03: ma trận injection, chỉ rõ cái gì do code chặn                      | Đạt        | `evals/injection-matrix.md`, `FE/tests/unit/ai-injection-matrix.test.ts`                  |                                                                           |
 | 4   | Kiểm schema trước khi dùng kết quả                                      | Đạt        | `schemas/writing-feedback.ts`, `guardrails/output-validator.ts`                           |                                                                           |
 | 5   | Thứ tự từ ổn định đến thay đổi để cache được                            | Đạt        | `prompts/corrector.v1.xml`                                                                | Cache đọc được trong lượt thăm dò hôm nay; chưa ghi thành bằng chứng      |

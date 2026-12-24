@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { injectionText, loadInjection, loadSplit, parseJsonl, evalCaseSchema, holdoutSha256, type EvalCase } from "@/server/ai/evals/dataset";
+import { injectionText, loadInjection, loadSplit, parseJsonl, evalCaseSchema, holdoutSha256, hardSha256, type EvalCase } from "@/server/ai/evals/dataset";
 import { validateInput } from "@/server/ai/guardrails/input-validator";
 import { cannotAssessReasons, errorCategories, maxCorrections } from "@/server/ai/schemas/writing-feedback";
 
 const development = loadSplit("development");
 const holdout = loadSplit("holdout");
+const hard = loadSplit("hard");
 const injection = loadInjection();
-const all = [...development, ...holdout];
+const all = [...development, ...holdout, ...hard];
 const abstains = (cases: EvalCase[]) => cases.filter(item => item.expected.status !== "ok");
 
 describe("eval dataset: size and separation", () => {
@@ -30,6 +31,28 @@ describe("eval dataset: size and separation", () => {
   it("freezes the holdout by hash", () => {
     expect(holdoutSha256).toMatch(/^[a-f0-9]{64}$/);
     expect(() => loadSplit("holdout")).not.toThrow();
+  });
+});
+
+describe("eval dataset: the hard split", () => {
+  const words = (item: EvalCase) => item.text.split(/\s+/).length;
+  const gold = (item: EvalCase) => (item.expected.status === "ok" ? item.expected.errors : []);
+
+  it("has 50 frozen cases, long enough to hide a mistake, with correct and undecidable ones among them", () => {
+    expect(hardSha256).toMatch(/^[a-f0-9]{64}$/);
+    expect(hard).toHaveLength(50);
+    expect(Math.min(...hard.map(words))).toBeGreaterThanOrEqual(50);
+    expect(hard.filter(item => item.expected.status === "no_errors")).toHaveLength(10);
+    expect(hard.filter(item => item.expected.status === "cannot_assess")).toHaveLength(3);
+  });
+
+  it("points at one place per gold mistake, because scoring uses the first occurrence of a quote", () => {
+    for (const item of hard) for (const { quote } of gold(item)) expect(item.text.split(quote).length - 1, `${item.id}: ${quote}`).toBe(1);
+  });
+
+  it("shares no gold mistake with the other splits", () => {
+    const others = new Set([...development, ...holdout].flatMap(gold).map(error => error.quote.toLowerCase()));
+    expect(hard.flatMap(gold).map(error => error.quote.toLowerCase()).filter(quote => others.has(quote))).toEqual([]);
   });
 });
 

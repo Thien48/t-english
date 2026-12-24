@@ -1,5 +1,6 @@
 # Session handoff
 
+- 2026-12-24, AI-013 completed (v1 and v2 both 20/20 on hold-31 to hold-50 with Sonnet; side run on gpt-5.6-luna 18/20 vs 16/20). AI-014 blocked: 50 long cases in evals/hard.jsonl, gold review not applied yet. Then, once: `cd FE && AI_LIVE_EVAL=1 AI_EVAL_SPLIT=hard AI_EVAL_MODEL=claude-haiku-5-5 npm test -- tests/unit/ai-eval-live.test.ts` (up to 316 calls; macOS or Linux and Claude CLI 2.1.112 only).
 - 2026-12-24, G3: AI-011 completed (36/36, docs/reviews/ai-011-tool-selection.md). AI-010 (tool loop + Messages API adapter) blocked only on V2: a live run with ANTHROPIC_API_KEY (command in docs/ai-tool-calling-checklist.md). Committed and pushed on wip/ai-010. tests/unit/setup.ts now allows node-environment suites.
 - 2026-12-24, AI-012 completed (P01 assignment: corrector v3, five validated samples in docs/reviews/p01), committed and pushed on wip/ai-010. Slides are a private Claude artifact (Thien_SlideG1); the user exports to .pptx and uploads. Due: slides before class 25/12, repo link 26/12 22:00.
 - 2026-12-24, AI-009 completed (V1-V3; V3 is a self-review), committed on wip/ai-001 with the SDK install, not pushed: study tools, stdio MCP server, .mcp.json, ADR 0011, checklist. New AGENTS.md rule: update module checklists without being asked. Next: AI-010 (needs an API key for its live V2).

@@ -17934,6 +17934,157 @@
       ],
       "blocked_reason": null,
       "existing_implementation": []
+    },
+    {
+      "id": "AI-013",
+      "name": "Second harder holdout for corrector prompts v1 and v2",
+      "description": "Mode: STANDARD (eval data only). AI-007 ended with v1 and v2 both 20/20 on hold-11 to hold-30, so that set cannot separate them and has been seen. Replace it with 20 harder cases and compare once.",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [
+        "AI-007"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AI-013-AC1",
+          "description": "20 new holdout cases (hold-31 to hold-50), pinned by hash, sharing no gold mistake with development and no text or gold quote with the v2 prompt; gold answers reviewed independently before any model run."
+        },
+        {
+          "id": "AI-013-AC2",
+          "description": "v1 and v2 are run once on them (3 runs per case). Rule fixed before the run: v2 becomes the default only if its pass^k is at least 2 cases higher than v1 (of 20), with no more false alarms and injection not worse; otherwise v1 stays."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/server/ai/evals/",
+          "observation": "AI-005 loader, scorer and compare command; 34 development, 20 holdout and 10 injection cases."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AI-013-V1",
+          "description": "Dataset and eval unit tests.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AI-013-AC1"
+          ]
+        },
+        {
+          "id": "AI-013-V2",
+          "description": "Independent content review of the new gold answers before any model run.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "AI-013-AC1"
+          ]
+        },
+        {
+          "id": "AI-013-V3",
+          "description": "Live comparison of v1 and v2 once on the new holdout.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "AI-013-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "AI-013-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-24T09:31:36Z",
+          "revision": "9f360e5a7a390876a13223b9c9c84a06f5188c70",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a70daee398704c11f1e6564e1dc7efffe468d7aa40b0b673bb818a712f85b213",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/evals/dataset.ts; FE/src/server/ai/evals/holdout.jsonl; docs/reviews/ai-013-prompt-eval-holdout-2026-12-24T09-23-54-568Z.md; sorted path + NUL + bytes + NUL SHA-256.",
+          "command": "npm test -- tests/unit/ai-; npm run typecheck; npx eslint src/server/ai tests/unit --max-warnings=0",
+          "summary": "PASS: AI unit tests, typecheck and lint. Full unit and browser suites not run."
+        },
+        {
+          "requirement_id": "AI-013-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-24T09:31:36Z",
+          "revision": "9f360e5a7a390876a13223b9c9c84a06f5188c70",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a70daee398704c11f1e6564e1dc7efffe468d7aa40b0b673bb818a712f85b213",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/evals/dataset.ts; FE/src/server/ai/evals/holdout.jsonl; docs/reviews/ai-013-prompt-eval-holdout-2026-12-24T09-23-54-568Z.md; sorted path + NUL + bytes + NUL SHA-256.",
+          "summary": "All 20 gold answers OK, no fix, none ambiguous. Noted: hold-31, 34 and 39 repeat error patterns of dev-13, 21 and 25.",
+          "procedure": "tenglish-content-reviewer subagent, read-only, before any model run"
+        },
+        {
+          "requirement_id": "AI-013-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-24T09:31:36Z",
+          "revision": "9f360e5a7a390876a13223b9c9c84a06f5188c70",
+          "working_tree": "dirty",
+          "diff_fingerprint": "a70daee398704c11f1e6564e1dc7efffe468d7aa40b0b673bb818a712f85b213",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/evals/dataset.ts; FE/src/server/ai/evals/holdout.jsonl; docs/reviews/ai-013-prompt-eval-holdout-2026-12-24T09-23-54-568Z.md; sorted path + NUL + bytes + NUL SHA-256.",
+          "summary": "claude-sonnet-5-6, 3 runs per case: v1 and v2 both pass^k 20/20, recall 48/48, false alarm 0/18, injection 10/10, 0 unscored. Difference 0 is below the fixed threshold of 2, so v1 stays.",
+          "procedure": "AI_LIVE_EVAL=1 AI_EVAL_SPLIT=holdout npm test -- tests/unit/ai-eval-live.test.ts"
+        }
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "AI-014",
+      "name": "Fifty long hard eval cases, v1 versus v2 on Haiku",
+      "description": "Mode: STANDARD (eval data and eval tooling only; the app keeps claude-sonnet-5-6). Sonnet scores 20/20 with both prompts on every holdout so far, so a new `hard` split of long texts is run on a smaller model at the owner's request.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [
+        "AI-013"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AI-014-AC1",
+          "description": "50 cases (hard-01 to hard-50, about 110 words each), pinned by hash, sharing no gold mistake with the other splits; gold answers reviewed independently before any model run."
+        },
+        {
+          "id": "AI-014-AC2",
+          "description": "v1 and v2 are run once on claude-haiku-5-5 (3 runs per case). Rule fixed before the run: v2 wins only if its pass^k is at least 5 cases higher than v1 (of 50), with no more false alarms and injection not worse. The result does not change the Sonnet default by itself."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/server/ai/evals/",
+          "observation": "AI-005 loader, scorer and compare command, with development, holdout and injection files."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AI-014-V1",
+          "description": "Dataset and eval unit tests, typecheck and lint.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AI-014-AC1"
+          ]
+        },
+        {
+          "id": "AI-014-V2",
+          "description": "Independent content review of the gold answers before any model run.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "AI-014-AC1"
+          ]
+        },
+        {
+          "id": "AI-014-V3",
+          "description": "Live comparison of v1 and v2 on claude-haiku-5-5, once.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "AI-014-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": "V2: the independent review of the 50 gold answers has not been applied yet. Do not run V3 before it: a gold answer must not be edited after results are seen."
     }
   ]
 }

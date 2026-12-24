@@ -9,7 +9,7 @@ import { formatMetrics, runEval, runInjection } from "./runner";
 
 /** One way of calling the model. No `effort` ("default") means the corrector's own. */
 export type Variant = Readonly<{ effort?: AiEffort; structured: boolean }>;
-export type CompareOptions = Readonly<{ split: EvalSplit; versions: readonly number[]; runs: number; variants?: readonly Variant[]; maxOutputTokens?: number }>;
+export type CompareOptions = Readonly<{ split: EvalSplit; versions: readonly number[]; runs: number; variants?: readonly Variant[]; maxOutputTokens?: number; model?: string }>;
 
 const variantsOf = (options: CompareOptions): readonly Variant[] => options.variants ?? [{ structured: true }];
 export const variantLabel = ({ effort, structured }: Variant): string => `effort ${effort ?? "default"}, ${structured ? "schema" : "no schema"}`;
@@ -43,7 +43,7 @@ export async function comparePrompts(deps: AiCallDependencies, options: CompareO
   const current = (): CompareReport => ({ report: [`${summaryHeader}\n${rows.join("\n")}`, ...sections].join("\n\n"), complete });
   for (const variant of variantsOf(options)) {
     for (const promptVersion of options.versions) {
-      const corrector = { promptVersion, ...variant, ...(options.maxOutputTokens === undefined ? {} : { maxOutputTokens: options.maxOutputTokens }) };
+      const corrector = { promptVersion, ...variant, ...(options.maxOutputTokens === undefined ? {} : { maxOutputTokens: options.maxOutputTokens }), ...(options.model === undefined ? {} : { model: options.model }) };
       const evaluation = await runEval({ deps, cases, runs: options.runs, corrector });
       const injection = await runInjection({ deps, cases: loadInjection(), corrector });
       const { summary } = injection;
