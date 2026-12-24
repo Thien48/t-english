@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "features": [
     {
       "id": "UI-006",
@@ -17653,6 +17653,200 @@
         }
       ],
       "blocked_reason": "V1 passes; waiting for the user V2 review of before/after screenshots."
+    },
+    {
+      "id": "AI-009",
+      "name": "Study tools and local MCP server",
+      "description": "Mode: STRICT. Three tools (find_word, get_ipa_sound, save_word) on static data behind a local stdio MCP server; no database, network, route or UI. Spec and checklist: docs/ai-tool-calling-checklist.md.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [],
+      "acceptance_criteria": [
+        {
+          "id": "AI-009-AC1",
+          "description": "The three tools have clear names and descriptions, strict typed inputs, paginated or bounded output and errors that say how to fix the call."
+        },
+        {
+          "id": "AI-009-AC2",
+          "description": "save_word requires an idempotency key: a repeat returns the first result and a reused key with another word is refused."
+        },
+        {
+          "id": "AI-009-AC3",
+          "description": "A stdio MCP server configured in .mcp.json exposes the tools and runs in Claude Code; a document explains host, client, server, transports and primitives."
+        },
+        {
+          "id": "AI-009-AC4",
+          "description": "Writes are off by default and an unauthorised save_word call is refused by the server without writing anything."
+        },
+        {
+          "id": "AI-009-AC5",
+          "description": "A threat model records the attacks, the control for each and the remaining risks."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AI-009-V1",
+          "description": "Unit tests for tool inputs, errors, pagination, idempotency and the denied write, plus an MCP client test over stdio, lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AI-009-AC1",
+            "AI-009-AC2",
+            "AI-009-AC3",
+            "AI-009-AC4"
+          ]
+        },
+        {
+          "id": "AI-009-V2",
+          "description": "Manual run in Claude Code: a lookup, and a save refused without the write switch.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "AI-009-AC3",
+            "AI-009-AC4"
+          ]
+        },
+        {
+          "id": "AI-009-V3",
+          "description": "Security review of the server and the threat model.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "AI-009-AC4",
+            "AI-009-AC5"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "AI-009-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-24T03:01:07Z",
+          "revision": "ca5d3ac42d3930ed485ddf9674c91121cc3b6b3b",
+          "working_tree": "dirty",
+          "diff_fingerprint": "7244c465448301215cbcb91cc4b0e996f7e1dc1ef20eb83d9659e3854b76a0eb",
+          "scope": ".gitignore; .mcp.json; FE/package-lock.json; FE/package.json; FE/scripts/study-mcp.mjs; FE/src/server/ai/tools/study-tools.ts; FE/tests/unit/ai-study-tools.test.ts; docs/decisions/0011-ai-009-study-mcp-server.md; sorted path + NUL + bytes + NUL SHA-256.",
+          "cwd": "FE",
+          "command": "npm test; npm test -- tests/unit/ai-study-tools.test.ts; npx eslint scripts/study-mcp.mjs src/server/ai/tools tests/unit/ai-study-tools.test.ts --max-warnings=0; npm run typecheck; npm run build",
+          "summary": "Full unit suite passed (1409 passed, 6 skipped), including 23 study-tool tests with an MCP client over stdio. Scoped lint and typecheck passed. Build passed before the last one-line symbol normalisation. No e2e: no UI change."
+        },
+        {
+          "requirement_id": "AI-009-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-24T03:01:07Z",
+          "revision": "ca5d3ac42d3930ed485ddf9674c91121cc3b6b3b",
+          "working_tree": "dirty",
+          "diff_fingerprint": "7244c465448301215cbcb91cc4b0e996f7e1dc1ef20eb83d9659e3854b76a0eb",
+          "scope": ".gitignore; .mcp.json; FE/package-lock.json; FE/package.json; FE/scripts/study-mcp.mjs; FE/src/server/ai/tools/study-tools.ts; FE/tests/unit/ai-study-tools.test.ts; docs/decisions/0011-ai-009-study-mcp-server.md; sorted path + NUL + bytes + NUL SHA-256.",
+          "cwd": ".",
+          "procedure": "claude -p 2.1.112, claude-sonnet-5-6, --mcp-config .mcp.json --strict-mcp-config, STUDY_MCP_ALLOW_WRITE unset: look up 'improve', explain /iː/, save 'improve'. Run before the ɡ/g normalisation.",
+          "summary": "Server connected; find_word and get_ipa_sound returned data; save_word was refused with is_error and no store file was created."
+        },
+        {
+          "requirement_id": "AI-009-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-24T03:01:07Z",
+          "revision": "ca5d3ac42d3930ed485ddf9674c91121cc3b6b3b",
+          "working_tree": "dirty",
+          "diff_fingerprint": "7244c465448301215cbcb91cc4b0e996f7e1dc1ef20eb83d9659e3854b76a0eb",
+          "scope": ".gitignore; .mcp.json; FE/package-lock.json; FE/package.json; FE/scripts/study-mcp.mjs; FE/src/server/ai/tools/study-tools.ts; FE/tests/unit/ai-study-tools.test.ts; docs/decisions/0011-ai-009-study-mcp-server.md; sorted path + NUL + bytes + NUL SHA-256.",
+          "cwd": ".",
+          "procedure": "Security self-review by the implementing agent (not independent) of the server, the tools and the threat model in docs/decisions/0011.",
+          "summary": "No blocking finding. Remaining risks recorded in ADR 0011: no stdio authentication, the write switch does not bind an agent with shell or file access, concurrent servers can lose a write, key eviction after 500, unbounded stdio message size, extra dev dependencies."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "AI-010",
+      "name": "Bounded tool-calling loop",
+      "description": "Mode: STANDARD. A tool loop over the AI-009 tools behind the AI-001 provider contract; the corrector is unchanged. Spec and checklist: docs/ai-tool-calling-checklist.md.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "AI-001",
+        "AI-009"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AI-010-AC1",
+          "description": "Every tool_use gets a tool_result with the same id, all in the next message, and failures are is_error with an actionable message."
+        },
+        {
+          "id": "AI-010-AC2",
+          "description": "Requests use tool_choice auto or none with strict tools; the loop stops after at most four turns and on max_tokens or refusal."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AI-010-V1",
+          "description": "Unit tests on the fake provider for parallel calls, failures, turn limit and request shape, plus lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AI-010-AC1",
+            "AI-010-AC2"
+          ]
+        },
+        {
+          "id": "AI-010-V2",
+          "description": "One live run against the Anthropic API with the real request and result recorded.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "AI-010-AC1",
+            "AI-010-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
+    },
+    {
+      "id": "AI-011",
+      "name": "Tool-selection accuracy eval",
+      "description": "Mode: STANDARD. A labelled set measuring which tool the model picks, run through claude -p with only the study MCP server. Spec and checklist: docs/ai-tool-calling-checklist.md.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "AI-009"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AI-011-AC1",
+          "description": "At least 30 labelled cases, including no-tool and easily confused cases."
+        },
+        {
+          "id": "AI-011-AC2",
+          "description": "A report gives accuracy and a confusion table with model and date."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AI-011-V1",
+          "description": "Unit tests of the dataset and scoring on fixed outputs.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AI-011-AC1",
+            "AI-011-AC2"
+          ]
+        },
+        {
+          "id": "AI-011-V2",
+          "description": "One live run with the report saved under docs/reviews.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "AI-011-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": []
     }
   ]
 }

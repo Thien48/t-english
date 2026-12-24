@@ -43,3 +43,6 @@ tmp/
 
 # Local graphify code graph; each machine rebuilds it with `graphify update .`
 graphify-out/
+
+# Demo data written by the local study MCP server (AI-009)
+FE/.study-mcp/

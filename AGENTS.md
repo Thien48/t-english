@@ -82,6 +82,8 @@ Multi-agent work runs in parallel **within one tracked feature**: the single-`in
 - Follow the verification ladder in `docs/verification.md`: focused checks while editing and affected checks before feature handoff. Before commit, reuse passing evidence for the current code and run only missing or invalidated checks. FAST changes need focused verification only; a commit alone does not require the full unit suite. Run the full `node harness/verify.mjs --frontend` suite only when the user asks for it or a change touches shared code (see the ladder). Never run both full stacks automatically for an isolated change. Evidence lists the specs that ran and says when the full suite did not.
 - Status values are `pending`, `in_progress`, `blocked`, and `completed`. At most one feature is `in_progress`. Never complete a feature unless dependencies are complete and every required verification has current passing evidence. Record failures and skips honestly.
 
+Module checklists (`docs/*-checklist.md`, the DoD summaries): when a feature listed in one changes status or finishes, update that checklist (status, DoD table, evidence links, ticked tasks) as part of the same work, without being asked.
+
 Use `$implement-feature`, `$verify-feature`, `$security-review`, and `$session-handoff` for their named workflows. Skills do not grant additional authorization.
 
 Learning content: every multiple-choice item and renderer follows `$option-feedback` (a note for each wrong option, shown with why the key is right; typed-answer drills keep a main-idea explanation only). Apply `$horizontal-rollout` so a change to one quiz reaches all of them.

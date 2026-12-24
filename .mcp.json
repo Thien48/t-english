@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "t-english-study": {
+      "command": "node",
+      "args": ["FE/scripts/study-mcp.mjs"],
+      "env": { "STUDY_MCP_ALLOW_WRITE": "${STUDY_MCP_ALLOW_WRITE:-0}" }
+    }
+  }
+}
