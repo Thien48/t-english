@@ -34,9 +34,11 @@ const defaultDeadlineMs = 120_000;
 
 // UTF-8 bytes bound the token count from above for any language (a token covers at least one byte), unlike a character count,
 // which under-counts Japanese and Vietnamese. It only decides whether an attempt may start; real cost comes from usage.
+const bytesOf = (value: unknown): number =>
+  value === undefined ? 0 : Buffer.byteLength(typeof value === "string" ? value : JSON.stringify(value), "utf8");
 const inputBytes = (request: AiRequest): number =>
-  request.messages.reduce((sum, message) => sum + Buffer.byteLength(message.content, "utf8"),
-    Buffer.byteLength(request.system ?? "", "utf8") + (request.jsonSchema === undefined ? 0 : Buffer.byteLength(JSON.stringify(request.jsonSchema), "utf8")));
+  request.messages.reduce((sum, message) => sum + bytesOf(message.content),
+    bytesOf(request.system) + bytesOf(request.jsonSchema) + bytesOf(request.tools));
 
 // A stop that must not be retried and already carries the result to return.
 class Stop extends Error { constructor(readonly result: AiCallResult) { super("stop"); } }

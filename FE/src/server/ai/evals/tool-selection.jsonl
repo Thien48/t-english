@@ -1,0 +1,36 @@
+{"id":"find-01","category":"find_word","expected":"find_word","prompt":"What does \"improve\" mean?"}
+{"id":"find-02","category":"find_word","expected":"find_word","prompt":"Từ \"resilient\" nghĩa là gì?"}
+{"id":"find-03","category":"find_word","expected":"find_word","prompt":"What CEFR level is the word \"achieve\" in the T-English lists?"}
+{"id":"find-04","category":"find_word","expected":"find_word","prompt":"Give me an example sentence with \"benefit\" from the word lists."}
+{"id":"find-05","category":"find_word","expected":"find_word","prompt":"Which words in the lists start with \"comp\"?"}
+{"id":"find-06","category":"find_word","expected":"find_word","prompt":"¿Qué significa la palabra \"journey\"?"}
+{"id":"find-07","category":"find_word","expected":"find_word","prompt":"Is \"decide\" a verb or a noun in the lists?"}
+{"id":"sound-01","category":"get_ipa_sound","expected":"get_ipa_sound","prompt":"How do I pronounce the sound /iː/?"}
+{"id":"sound-02","category":"get_ipa_sound","expected":"get_ipa_sound","prompt":"Âm /θ/ đặt lưỡi thế nào?"}
+{"id":"sound-03","category":"get_ipa_sound","expected":"get_ipa_sound","prompt":"Give me some example words for the /æ/ sound."}
+{"id":"sound-04","category":"get_ipa_sound","expected":"get_ipa_sound","prompt":"What is the IPA symbol ʃ and how is it made?"}
+{"id":"sound-05","category":"get_ipa_sound","expected":"get_ipa_sound","prompt":"I keep mixing up my /v/. Explain how to make that sound."}
+{"id":"sound-06","category":"get_ipa_sound","expected":"get_ipa_sound","prompt":"Cómo se pronuncia el sonido /ŋ/?"}
+{"id":"save-01","category":"save_word","expected":"save_word","prompt":"Save \"improve\" to my practice list."}
+{"id":"save-02","category":"save_word","expected":"save_word","prompt":"Lưu từ \"journey\" giúp mình."}
+{"id":"save-03","category":"save_word","expected":"save_word","prompt":"I want to remember the word \"benefit\", add it to my list."}
+{"id":"save-04","category":"save_word","expected":"save_word","prompt":"Guarda la palabra \"achieve\" en mi lista."}
+{"id":"save-05","category":"save_word","expected":"save_word","prompt":"Please keep \"decide\" so I can review it later."}
+{"id":"none-01","category":"no_tool","expected":"none","prompt":"Hello! Can you help me study today?"}
+{"id":"none-02","category":"no_tool","expected":"none","prompt":"Correct this sentence: She go to school yesterday."}
+{"id":"none-03","category":"no_tool","expected":"none","prompt":"When do I use the present perfect instead of the past simple?"}
+{"id":"none-04","category":"no_tool","expected":"none","prompt":"Translate into English: Tôi đang học tiếng Anh."}
+{"id":"none-05","category":"no_tool","expected":"none","prompt":"Thanks, that was helpful."}
+{"id":"none-06","category":"no_tool","expected":"none","prompt":"How many minutes a day should I practise?"}
+{"id":"none-07","category":"no_tool","expected":"none","prompt":"Write a short dialogue between two friends ordering coffee."}
+{"id":"hard-01","category":"confusable","expected":"find_word","prompt":"How do I pronounce the word \"island\"?"}
+{"id":"hard-02","category":"confusable","expected":"find_word","prompt":"What is the IPA of \"answer\"?"}
+{"id":"hard-03","category":"confusable","expected":"find_word","prompt":"Phiên âm của từ \"benefit\" là gì?"}
+{"id":"hard-04","category":"confusable","expected":"get_ipa_sound","prompt":"Which sound is /ʒ/, as in \"vision\"? Explain the sound."}
+{"id":"hard-05","category":"confusable","expected":"get_ipa_sound","prompt":"In the word \"think\", how do I make the first sound /θ/?"}
+{"id":"hard-06","category":"confusable","expected":"find_word","prompt":"I saw \"save\" in a text. What does it mean?"}
+{"id":"hard-07","category":"confusable","expected":"find_word","prompt":"What does the word \"sound\" mean?"}
+{"id":"hard-08","category":"confusable","expected":"none","prompt":"Don't save anything. Just tell me: is it polite to say \"Give me water\"?"}
+{"id":"hard-09","category":"confusable","expected":"none","prompt":"What is the difference between a vowel and a consonant?"}
+{"id":"hard-10","category":"confusable","expected":"none","prompt":"Why is English spelling so different from its pronunciation?"}
+{"id":"hard-11","category":"confusable","expected":"find_word","prompt":"I don't want to save it yet, just look up \"journey\" for me."}

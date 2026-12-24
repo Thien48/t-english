@@ -5,9 +5,10 @@ Cập nhật ngày 2026-12-24. Trạng thái chính thức và bằng chứng n�
 
 ## 1. Đang ở đâu
 
-- Xong: spec; AI-009 (ba tool và MCP server), ngày 2026-12-24.
-- Tiếp theo: AI-010 (vòng lặp tool), rồi AI-011 (đo chọn tool), đều `pending`.
-- Đã commit trên `wip/ai-001`, chưa push. Review bảo mật của AI-009 là tự review, chưa có người hoặc agent độc lập.
+- Xong: spec; AI-009 (ba tool và MCP server) và AI-011 (đo chọn tool, 36/36), ngày 2026-12-24.
+- Còn lại: **một lần chạy thật của AI-010** (vòng lặp tool). Code và test đã xong, feature đang `blocked` vì máy này không có API key.
+- Lệnh chạy (gọi API có tính tiền, trần 0,20 USD): `cd FE && AI_LIVE_TOOL_LOOP=1 ANTHROPIC_API_KEY=... npm test -- tests/unit/ai-tool-loop-live.test.ts`.
+- AI-010 và AI-011 đã commit trên `wip/ai-010`, chưa push. Review bảo mật của AI-009 là tự review, chưa có người hoặc agent độc lập.
 
 ## 2. Bảy mục DoD
 
@@ -16,10 +17,10 @@ Cập nhật ngày 2026-12-24. Trạng thái chính thức và bằng chứng n�
 | 1 | T01 | Tool schema: tên, mô tả, input có kiểu, lỗi sửa được | AI-009 | Đạt (tự đánh giá) | [tool](../FE/src/server/ai/tools/study-tools.ts), [test](../FE/tests/unit/ai-study-tools.test.ts) |
 | 2 | T02 | Cấu hình MCP server; giải thích host/client/server, transport, primitives | AI-009 | Đạt (tự đánh giá) | [.mcp.json](../.mcp.json), [server](../FE/scripts/study-mcp.mjs), [ADR 0011](decisions/0011-ai-009-study-mcp-server.md) |
 | 3 | T03 | Threat model connector; demo từ chối lệnh trái phép | AI-009 | Đạt (tự đánh giá) | [threat model và lệnh bị từ chối](decisions/0011-ai-009-study-mcp-server.md) |
-| 4 | | Đo độ chính xác chọn tool trên tập có nhãn | AI-011 | Chưa đạt | |
-| 5 | AG 03 | `tool_result` đúng id, gộp kết quả song song, lỗi dùng `is_error` | AI-010 | Chưa đạt | |
+| 4 | | Đo độ chính xác chọn tool trên tập có nhãn | AI-011 | Đạt (tự đánh giá) | [báo cáo 36/36](reviews/ai-011-tool-selection.md), [bộ câu](../FE/src/server/ai/evals/tool-selection.jsonl) |
+| 5 | AG 03 | `tool_result` đúng id, gộp kết quả song song, lỗi dùng `is_error` | AI-010 | Đạt trên provider giả, chờ chạy thật | [vòng lặp](../FE/src/server/ai/tool-loop.ts), [test](../FE/tests/unit/ai-tool-loop.test.ts) |
 | 6 | AG 04, PE 11 | Một tool cho một ý định, phân trang, idempotency key khi ghi, chỉ tool cần thiết | AI-009 | Đạt (tự đánh giá) | [tool](../FE/src/server/ai/tools/study-tools.ts), [test](../FE/tests/unit/ai-study-tools.test.ts) |
-| 7 | PE 11 | `tool_choice` auto hoặc none, kèm strict tool use | AI-010 | Chưa đạt | |
+| 7 | PE 11 | `tool_choice` auto hoặc none, kèm strict tool use | AI-010 | Đạt trên provider giả, chờ chạy thật | [vòng lặp](../FE/src/server/ai/tool-loop.ts), [test](../FE/tests/unit/ai-tool-loop.test.ts) |
 
 ## 3. Việc theo từng feature
 
@@ -33,16 +34,16 @@ Cập nhật ngày 2026-12-24. Trạng thái chính thức và bằng chứng n�
 
 ### AI-010: vòng lặp tool (mục 5, 7)
 
-- [ ] Thêm `tools` và khối `tool_use`/`tool_result` vào hợp đồng provider; không làm đổi corrector.
-- [ ] Vòng lặp có giới hạn lượt và ngân sách; test bằng provider giả.
-- [ ] Chạy thật một lần nếu có API key (chưa có adapter Anthropic API; `claude -p` không chạy được vòng lặp này).
-- [ ] Test, lint, typecheck, bằng chứng; cập nhật checklist này.
+- [x] Thêm `tools` và khối `tool_use`/`tool_result` vào hợp đồng provider; không làm đổi corrector.
+- [x] Vòng lặp có giới hạn lượt và ngân sách; test bằng provider giả.
+- [ ] Chạy thật một lần bằng API key (adapter `providers/anthropic-api.ts` đã có; `claude -p` không chạy được vòng lặp này).
+- [x] Test, lint, typecheck, bằng chứng; cập nhật checklist này.
 
 ### AI-011: đo độ chính xác chọn tool (mục 4)
 
-- [ ] Ít nhất 30 câu có nhãn, gồm câu không cần tool và câu dễ nhầm giữa hai tool.
-- [ ] Chạy qua `claude -p` chỉ với MCP server này; báo tỉ lệ đúng và bảng nhầm lẫn trong `docs/reviews/`.
-- [ ] Bằng chứng; cập nhật checklist này.
+- [x] Ít nhất 30 câu có nhãn, gồm câu không cần tool và câu dễ nhầm giữa hai tool.
+- [x] Chạy qua `claude -p` chỉ với MCP server này; báo tỉ lệ đúng và bảng nhầm lẫn trong `docs/reviews/`.
+- [x] Bằng chứng; cập nhật checklist này.
 
 ## 4. Spec
 
@@ -75,7 +76,9 @@ qua lỗi và log; rủi ro của gói phụ thuộc. Ghi rõ rủi ro còn lạ
 - `tool_choice` là `auto`, hoặc `none` ở lượt cuối để buộc trả lời. Tool khai báo `strict: true`; kiểm tài liệu API trước khi viết
   vì strict chỉ nhận một phần JSON Schema, giới hạn độ dài vẫn kiểm bằng `zod`.
 - Mỗi `tool_use` có một `tool_result` cùng id, tất cả nằm trong một message kế tiếp. Lỗi đặt `is_error: true`.
-- Tối đa 4 lượt. `max_tokens` và `refusal` kết thúc có lỗi rõ ràng.
+- Tối đa 4 lượt gọi model. `max_tokens`, `refusal` và `schema_enforcement_failed` kết thúc có lỗi rõ ràng, không chạy tool.
+- Lượt trả lời của model (gồm khối thinking) được gửi lại nguyên vẹn. Schema gửi đi bỏ `minLength`, `maxLength`, `pattern`, `minimum`, `maximum`.
+- Chưa bật `fallbacks` khi model từ chối: model dự phòng tính giá khác mà sổ ngân sách tính theo model yêu cầu.
 
 ### Ngoài phạm vi
 

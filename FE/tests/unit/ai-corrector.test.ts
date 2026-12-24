@@ -87,7 +87,7 @@ describe("corrector: input is checked before anything is sent", () => {
     const { provider, deps } = build([reply(ok(fix({ quote: "He go home" , corrected: "He goes home" })))]);
     const result = await correctWriting(deps, { ...input, text: attack });
     expect(result.status).toBe("ok");
-    const user = provider.calls[0]?.messages[0]?.content ?? "";
+    const user = String(provider.calls[0]?.messages[0]?.content ?? "");
     expect(user).toContain("&lt;/learner_text&gt;");
     expect(user).not.toContain("<system>");
     expect(user.match(/<\/learner_text>/g)).toHaveLength(1);

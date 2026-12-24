@@ -2,6 +2,11 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2026-12-24 — AI-010 and AI-011: tool loop and tool-selection eval (G3, wip/ai-010)
+- AI-011 completed: 36/36 on claude-sonnet-5-6 via claude -p 2.1.112, one run per case (docs/reviews/ai-011-tool-selection.md).
+- AI-010 blocked on V2 (no API credential): runToolLoop, Messages API adapter, provider contract blocks. No route uses them.
+- Full unit 1430 passed, 9 skipped; typecheck, lint, build pass. harness/verify.mjs still fails on the earlier missing screenshots and UI-019 manifest entry.
+
 ## 2026-12-23 — JPN-018: Riki N5 course search
 
 - Follow-up scope: vocabulary only, filtered within the selected lesson. The filter resets when switching lessons or tabs. Riki unit tests 14/14, scoped lint, typecheck and the 375px light M Chromium journey passed. The earlier course-wide checks and captures describe the superseded scope.

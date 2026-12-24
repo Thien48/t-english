@@ -17763,7 +17763,7 @@
       "name": "Bounded tool-calling loop",
       "description": "Mode: STANDARD. A tool loop over the AI-009 tools behind the AI-001 provider contract; the corrector is unchanged. Spec and checklist: docs/ai-tool-calling-checklist.md.",
       "priority": "P1",
-      "status": "pending",
+      "status": "blocked",
       "dependencies": [
         "AI-001",
         "AI-009"
@@ -17800,8 +17800,21 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": null,
+      "verification_evidence": [
+        {
+          "requirement_id": "AI-010-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-24T06:35:58Z",
+          "revision": "c12d82537e97a821b4c186a591784049bf794455",
+          "working_tree": "dirty",
+          "diff_fingerprint": "5366e512208e98de5c15ea20046d2f5fb936964f848b0b278fe8222a5479385e",
+          "scope": "FE/src/server/ai/call.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/providers/anthropic-api.ts; FE/src/server/ai/providers/claude-cli.ts; FE/src/server/ai/tool-loop.ts; FE/tests/unit/ai-corrector.test.ts; FE/tests/unit/ai-tool-loop-live.test.ts; FE/tests/unit/ai-tool-loop.test.ts; FE/tests/unit/setup.ts; sorted path + NUL + bytes + NUL SHA-256.",
+          "cwd": "FE",
+          "command": "npm test; npm run typecheck; npm run lint; npm run build",
+          "summary": "Full unit suite, typecheck, lint and build passed. Tool-loop tests cover parallel calls, is_error, turn limit, stop reasons, strict request shape and the API adapter on a stubbed fetch. No live API call. No e2e: no UI change."
+        }
+      ],
+      "blocked_reason": "V2 (one live Messages API run) needs ANTHROPIC_API_KEY or an API login, which this machine does not have. Run: cd FE && AI_LIVE_TOOL_LOOP=1 ANTHROPIC_API_KEY=... npm test -- tests/unit/ai-tool-loop-live.test.ts",
       "existing_implementation": []
     },
     {
@@ -17809,7 +17822,7 @@
       "name": "Tool-selection accuracy eval",
       "description": "Mode: STANDARD. A labelled set measuring which tool the model picks, run through claude -p with only the study MCP server. Spec and checklist: docs/ai-tool-calling-checklist.md.",
       "priority": "P1",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "AI-009"
       ],
@@ -17844,7 +17857,32 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "AI-011-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-24T06:35:58Z",
+          "revision": "c12d82537e97a821b4c186a591784049bf794455",
+          "working_tree": "dirty",
+          "diff_fingerprint": "66a50c5574cca63884b4593f1d972b2801bb37b7ca43e0d5978a457e061928a9",
+          "scope": "FE/src/server/ai/evals/tool-selection.jsonl; FE/src/server/ai/evals/tool-selection.ts; FE/tests/unit/ai-tool-selection-live.test.ts; FE/tests/unit/ai-tool-selection.test.ts; docs/reviews/ai-011-tool-selection.md; sorted path + NUL + bytes + NUL SHA-256.",
+          "cwd": "FE",
+          "command": "npm test; npm run typecheck; npm run lint; npm run build",
+          "summary": "Full unit suite (including dataset and scoring tests), typecheck, lint and build passed."
+        },
+        {
+          "requirement_id": "AI-011-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-24T06:35:58Z",
+          "revision": "c12d82537e97a821b4c186a591784049bf794455",
+          "working_tree": "dirty",
+          "diff_fingerprint": "66a50c5574cca63884b4593f1d972b2801bb37b7ca43e0d5978a457e061928a9",
+          "scope": "FE/src/server/ai/evals/tool-selection.jsonl; FE/src/server/ai/evals/tool-selection.ts; FE/tests/unit/ai-tool-selection-live.test.ts; FE/tests/unit/ai-tool-selection.test.ts; docs/reviews/ai-011-tool-selection.md; sorted path + NUL + bytes + NUL SHA-256.",
+          "cwd": "FE",
+          "procedure": "AI_TOOL_EVAL=1 npm test -- tests/unit/ai-tool-selection-live.test.ts (claude -p 2.1.112, claude-sonnet-5-6, writes off)",
+          "summary": "36/36 correct; report in docs/reviews/ai-011-tool-selection.md. One run per case; cases written by the tool author."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": []
     }

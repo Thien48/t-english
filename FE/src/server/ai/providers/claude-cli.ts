@@ -209,6 +209,9 @@ export function createClaudeCliProvider(options: ClaudeCliOptions): AiProvider {
       const [message, ...rest] = request.messages;
       // `claude -p` takes one prompt. Refuse a conversation rather than flatten it and change who said what.
       if (!message || rest.length > 0 || message.role !== "user" || !modelName.test(request.model)) throw new AiProviderError("invalid_request");
+      // It runs with every tool off and cannot return a tool call, so a tool request is refused instead of silently dropped.
+      const prompt = message.content;
+      if (typeof prompt !== "string" || request.tools !== undefined) throw new AiProviderError("invalid_request");
       if (!Number.isSafeInteger(request.maxOutputTokens) || request.maxOutputTokens < 1) throw new AiProviderError("invalid_request");
       if (request.effort !== undefined && !aiEfforts.includes(request.effort)) throw new AiProviderError("invalid_request");
       const schema = request.jsonSchema === undefined ? undefined : JSON.stringify(request.jsonSchema);
@@ -226,7 +229,7 @@ export function createClaudeCliProvider(options: ClaudeCliOptions): AiProvider {
       const untrack = track(host, () => { end(); rmSync(cwd, { recursive: true, force: true }); });
       try {
         const env = childEnvironment(options.env, request.maxOutputTokens, request.effort !== undefined);
-        return parseCliResult(await run(args, message.content, env, cwd, signal, kill => { end = kill; }), schema !== undefined);
+        return parseCliResult(await run(args, prompt, env, cwd, signal, kill => { end = kill; }), schema !== undefined);
       } finally {
         untrack();
         await rm(cwd, { recursive: true, force: true }).catch(() => undefined);
