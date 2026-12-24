@@ -17885,6 +17885,55 @@
       ],
       "blocked_reason": null,
       "existing_implementation": []
+    },
+    {
+      "id": "AI-012",
+      "name": "P01 submission: prompt with reasons and five validated samples",
+      "description": "Mode: STANDARD. Corrector prompt v3 (v1 plus a reason on each output-contract line) and five recorded samples checked by the validator, for the G1 P01 assignment. v1 stays the default.",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [
+        "AI-001",
+        "AI-005"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AI-012-AC1",
+          "description": "A registered prompt separates system rules, instructions and data with XML tags, has a JSON output contract, gives reasons for constraints and can decline with cannot_assess."
+        },
+        {
+          "id": "AI-012-AC2",
+          "description": "Five real replies on synthetic input pass the validator with the expected status, with the log recorded."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AI-012-V1",
+          "description": "Five live samples, then the AI unit tests, scoped lint and typecheck.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AI-012-AC1",
+            "AI-012-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "AI-012-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-24T03:08:47Z",
+          "revision": "c12d82537e97a821b4c186a591784049bf794455",
+          "working_tree": "dirty",
+          "diff_fingerprint": "ec2dbd42a923532372f1f37ed50d61e34edfa558102d00984f7002da0760885e",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/prompts/corrector.v3.xml; FE/src/server/ai/prompts/registry.ts; FE/tests/unit/ai-p01-samples.test.ts; docs/reviews/p01/README.md; docs/reviews/p01/samples.json; docs/reviews/p01/validator.log; sorted path + NUL + bytes + NUL SHA-256.",
+          "command": "AI_P01_SAMPLES=1 npm test -- tests/unit/ai-p01-samples.test.ts; npm test -- tests/unit/ai-; npx eslint tests/unit/ai-p01-samples.test.ts src/server/ai/prompts --max-warnings=0; npm run typecheck",
+          "summary": "5/5 live samples valid with the expected status (claude-sonnet-5-6, claude 2.1.112, synthetic text). AI tests 271 passed, 7 skipped; lint and typecheck passed."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": []
     }
   ]
 }

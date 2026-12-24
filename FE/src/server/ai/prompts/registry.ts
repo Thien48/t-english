@@ -15,6 +15,8 @@ export const registeredTemplates: readonly RegistryEntry[] = [
   { id: "corrector", version: 1, file: "corrector.v1.xml", sha256: "ad756952299d2a06f5c8571cb94fe84b84b054551ec129afe281fb38da38d190" },
   // v2 is v1 plus five examples. It is a candidate: corrector.ts keeps v1 until a live holdout run shows v2 is better.
   { id: "corrector", version: 2, file: "corrector.v2.xml", sha256: "52c7b5381008ee2c41c28e9afdaadd0f652028ee8add4346c8b1f9c74c308f62" },
+  // v3 is v1 with a reason on every line of the output contract (AI-012). Not compared on the eval, so not the default.
+  { id: "corrector", version: 3, file: "corrector.v3.xml", sha256: "f02d6c8b7d7c34ade17d681cbe6410c01fdef370a348fe550ef8d1a83532566c" },
 ];
 
 // Local, developer-machine use (see docs/AI-Feedback-Coach-15-Day-Plan.md, section 0): files are read from the source tree,

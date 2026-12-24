@@ -15,6 +15,9 @@ Haiku. Số đo trên Sonnet ở chặng 2: `docs/decisions/0010-ai-006-effort-a
 
 Còn một mục mở: mục 2 (P02, một phần), cần ca eval khó hơn và holdout mới.
 
+- AI-012 xong (2026-12-24): bài nộp P01, prompt `corrector.v3.xml` (v1 cộng lý do trong output contract) và 5 mẫu đã kiểm, xem
+  [docs/reviews/p01](reviews/p01/README.md). v3 chưa được so trên eval nên v1 vẫn là mặc định.
+
 ## 2. Mười mục DoD
 
 Đây là tự đánh giá, chưa phải kết quả chấm. Đường dẫn code tính từ `FE/src/server/ai/`.
@@ -26,7 +29,7 @@ Còn một mục mở: mục 2 (P02, một phần), cần ca eval khó hơn và 
 | 3   | P03: ma trận injection, chỉ rõ cái gì do code chặn                      | Đạt        | `evals/injection-matrix.md`, `FE/tests/unit/ai-injection-matrix.test.ts`                  |                                                                           |
 | 4   | Kiểm schema trước khi dùng kết quả                                      | Đạt        | `schemas/writing-feedback.ts`, `guardrails/output-validator.ts`                           |                                                                           |
 | 5   | Thứ tự từ ổn định đến thay đổi để cache được                            | Đạt        | `prompts/corrector.v1.xml`                                                                | Cache đọc được trong lượt thăm dò hôm nay; chưa ghi thành bằng chứng      |
-| 6   | Người đọc, mục đích, độ dài, khi thiếu dữ liệu, lý do của ràng buộc     | Đạt        | `prompts/corrector.v1.xml`                                                                | Vài dòng trong hợp đồng đầu ra chưa kèm lý do                             |
+| 6   | Người đọc, mục đích, độ dài, khi thiếu dữ liệu, lý do của ràng buộc     | Đạt        | `prompts/corrector.v1.xml`                                                                | v1 (mặc định) còn vài dòng hợp đồng đầu ra chưa kèm lý do; v3 đã bổ sung                             |
 | 7   | PE12: structured output, có lối thoát, vẫn kiểm bằng code               | Đạt        | `schemas/writing-feedback.ts`, `providers/claude-cli.ts`, `corrector.ts`                  | Đo trên tập quá dễ: chưa thấy schema cải thiện chất lượng                 |
 | 8   | Giảm bịa: trích dẫn trước, cho phép "không đủ căn cứ", đo tỉ lệ từ chối | Đạt        | `guardrails/output-validator.ts`, `evals/metrics.ts`                                      |                                                                           |
 | 9   | PE07/08: chọn độ sâu suy luận bằng quét effort                          | Đạt        |                                                                                           | Mọi mức đều 100% nên chọn mức thấp nhất (`low`), xem ADR 0010             |

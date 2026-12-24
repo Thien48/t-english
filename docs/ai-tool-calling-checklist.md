@@ -8,7 +8,7 @@ Cập nhật ngày 2026-12-24. Trạng thái chính thức và bằng chứng n�
 - Xong: spec; AI-009 (ba tool và MCP server) và AI-011 (đo chọn tool, 36/36), ngày 2026-12-24.
 - Còn lại: **một lần chạy thật của AI-010** (vòng lặp tool). Code và test đã xong, feature đang `blocked` vì máy này không có API key.
 - Lệnh chạy (gọi API có tính tiền, trần 0,20 USD): `cd FE && AI_LIVE_TOOL_LOOP=1 ANTHROPIC_API_KEY=... npm test -- tests/unit/ai-tool-loop-live.test.ts`.
-- AI-010 và AI-011 đã commit trên `wip/ai-010`, chưa push. Review bảo mật của AI-009 là tự review, chưa có người hoặc agent độc lập.
+- AI-010 và AI-011 đã commit và push lên `wip/ai-010`. Review bảo mật của AI-009 là tự review, chưa có người hoặc agent độc lập.
 
 ## 2. Bảy mục DoD
 

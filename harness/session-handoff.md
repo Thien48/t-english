@@ -1,6 +1,7 @@
 # Session handoff
 
-- 2026-12-24, G3: AI-011 completed (36/36, docs/reviews/ai-011-tool-selection.md). AI-010 (tool loop + Messages API adapter) blocked only on V2: a live run with ANTHROPIC_API_KEY (command in docs/ai-tool-calling-checklist.md). Committed on wip/ai-010, not pushed; AI-012 is still uncommitted. tests/unit/setup.ts now allows node-environment suites.
+- 2026-12-24, G3: AI-011 completed (36/36, docs/reviews/ai-011-tool-selection.md). AI-010 (tool loop + Messages API adapter) blocked only on V2: a live run with ANTHROPIC_API_KEY (command in docs/ai-tool-calling-checklist.md). Committed and pushed on wip/ai-010. tests/unit/setup.ts now allows node-environment suites.
+- 2026-12-24, AI-012 completed (P01 assignment: corrector v3, five validated samples in docs/reviews/p01), committed and pushed on wip/ai-010. Slides are a private Claude artifact (Thien_SlideG1); the user exports to .pptx and uploads. Due: slides before class 25/12, repo link 26/12 22:00.
 - 2026-12-24, AI-009 completed (V1-V3; V3 is a self-review), committed on wip/ai-001 with the SDK install, not pushed: study tools, stdio MCP server, .mcp.json, ADR 0011, checklist. New AGENTS.md rule: update module checklists without being asked. Next: AI-010 (needs an API key for its live V2).
 - 2026-12-23, AI-008 (writing-correction skill, module G2) built and left `pending`: V1 passes; V2 run and failed on outcome (33/34 with skill, 34/34 without; trigger passes), see docs/reviews/ai-008-skill-eval.md; Harder set 28/30 vs 25/30 passes; AC2 as written still not met (owner to decide); V3 (review) open.
 - 2026-12-23, UI-019 (task UI-01) blocked on V2 user review, committed on wip/ai-001, not pushed. Before/after in docs/reviews/evidence/UI-019 (this PC only). Next: UI-02.
