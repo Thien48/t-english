@@ -10,8 +10,9 @@ Cập nhật ngày 2026-12-23, nhánh `wip/ai-001` (AI-006 đã commit và push)
 - AI-007 xong: trên ca khó mới (34 dev, 20 holdout), v1 và v2 vẫn ngang nhau nên v1 giữ mặc định; P02 chưa chứng minh được.
 - Chưa có: route và giao diện cho corrector.
 
-Model của corrector: `claude-sonnet-5-6` (đổi từ `claude-haiku-5-5` ngày 2026-12-23). Số liệu eval và injection đã có là của
-Haiku. Số đo trên Sonnet ở chặng 2: `docs/decisions/0010-ai-006-effort-and-schema.md` (effort `low`, giữ schema).
+Model của corrector: `claude-sonnet-5-6` (đổi từ `claude-haiku-5-5` ngày 2026-12-23). Số liệu eval và injection của AI-005
+là của Haiku; của AI-006 và AI-007 là của Sonnet (`docs/reviews/ai-006-effort-sweep-*.md`, gồm cả lượt holdout mới của
+AI-007). Quét effort ở chặng 2: `docs/decisions/0010-ai-006-effort-and-schema.md` (effort `low`, giữ schema).
 
 Còn một mục mở: mục 2 (P02, một phần), cần ca eval khó hơn và holdout mới.
 
