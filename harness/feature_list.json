@@ -17804,14 +17804,14 @@
         {
           "requirement_id": "AI-010-V1",
           "outcome": "pass",
-          "checked_at": "2026-12-24T06:35:58Z",
-          "revision": "c12d82537e97a821b4c186a591784049bf794455",
+          "checked_at": "2026-12-24T07:40:20Z",
+          "revision": "fa3a97e8a17e7a4ce44ee736cb58cd05df1aed55",
           "working_tree": "dirty",
-          "diff_fingerprint": "5366e512208e98de5c15ea20046d2f5fb936964f848b0b278fe8222a5479385e",
+          "diff_fingerprint": "c4e810caae8204259dd766787b97702d860c5da602f7975f2927a3a2ec6067f2",
           "scope": "FE/src/server/ai/call.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/providers/anthropic-api.ts; FE/src/server/ai/providers/claude-cli.ts; FE/src/server/ai/tool-loop.ts; FE/tests/unit/ai-corrector.test.ts; FE/tests/unit/ai-tool-loop-live.test.ts; FE/tests/unit/ai-tool-loop.test.ts; FE/tests/unit/setup.ts; sorted path + NUL + bytes + NUL SHA-256.",
           "cwd": "FE",
           "command": "npm test; npm run typecheck; npm run lint; npm run build",
-          "summary": "Full unit suite, typecheck, lint and build passed. Tool-loop tests cover parallel calls, is_error, turn limit, stop reasons, strict request shape and the API adapter on a stubbed fetch. No live API call. No e2e: no UI change."
+          "summary": "Full unit suite, typecheck, lint and build passed. Tool-loop tests cover parallel calls, is_error, turn limit, stop reasons, strict request shape and the API adapter on a stubbed fetch; the live file's rehearsal records request bodies without the key. No live API call with a valid key. No e2e: no UI change."
         }
       ],
       "blocked_reason": "V2 (one live Messages API run) needs ANTHROPIC_API_KEY or an API login, which this machine does not have. Run: cd FE && AI_LIVE_TOOL_LOOP=1 ANTHROPIC_API_KEY=... npm test -- tests/unit/ai-tool-loop-live.test.ts",
