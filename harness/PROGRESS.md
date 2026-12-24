@@ -741,3 +741,8 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 - Skill in .agents/skills and .claude/skills, checked by the app validators, 24 trigger prompts; unit test 6/6, typecheck pass. No model call was made. Pending: V2, V3.
 - AI-008 V2 (92 calls): trigger 1.00/0.917, outcome 33/34 vs 34/34 baseline, AC2 not met.
 - AI-008 harder outcome set (60 calls): 28/30 with skill vs 25/30 baseline.
+
+## 2026-12-24 — AI-015: four-part writing coach (prompt experiment)
+
+- Prompts coach v1 (short), v2 (plus guidance), v3 (plus three examples), 12 cases A1 to C2, automatic checks. AI unit tests 302 passed, 11 opt-in skipped; typecheck and scoped lint pass. Full unit and browser suites not run. No model call. Waiting for owner approval of the levels (V2).
+- Owner approved the levels; 108 Sonnet calls, all answered. Level exact 25/29/24 of 36 (short/guidance/examples). AI tests 305 passed, 12 opt-in skipped; typecheck and scoped lint pass. AI-015 completed, uncommitted.

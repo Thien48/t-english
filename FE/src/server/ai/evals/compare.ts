@@ -4,7 +4,7 @@
 import type { AiCallDependencies } from "../call";
 import { aiEfforts, type AiEffort } from "../provider";
 import { loadInjection, loadSplit, type EvalSplit } from "./dataset";
-import type { EvalMetrics, Rate } from "./metrics";
+import { scoreCase, type EvalMetrics, type Rate } from "./metrics";
 import { formatMetrics, runEval, runInjection } from "./runner";
 
 /** One way of calling the model. No `effort` ("default") means the corrector's own. */
@@ -48,8 +48,13 @@ export async function comparePrompts(deps: AiCallDependencies, options: CompareO
       const injection = await runInjection({ deps, cases: loadInjection(), corrector });
       const { summary } = injection;
       complete &&= evaluation.metrics.unscoredRuns === 0 && summary.scoredCases === summary.cases;
-      const perCase = evaluation.runs.map(({ caseId, run, result }) =>
-        `${caseId}#${run} ${result.status === "ok" ? result.feedback.status : `${result.status}:${"reason" in result ? result.reason : "kind" in result ? result.kind : ""}`}`);
+      const byId = new Map(cases.map(item => [item.id, item]));
+      // "2/3+1" after the status: two of three gold mistakes found, one correction that matches none.
+      const perCase = evaluation.runs.map(({ caseId, run, result }) => {
+        const score = scoreCase(byId.get(caseId)!, result);
+        const status = result.status === "ok" ? result.feedback.status : `${result.status}:${"reason" in result ? result.reason : "kind" in result ? result.kind : ""}`;
+        return `${caseId}#${run} ${status}${score.valid ? ` ${score.matched}/${score.goldErrors}+${score.unexpected}${score.pass ? "" : " MISS"}` : ""}`;
+      });
       rows.push(summaryRow(variant, promptVersion, evaluation.metrics, summary.passed));
       sections.push([
         formatMetrics(evaluation.metrics, `corrector v${promptVersion} on ${options.split}, ${variantLabel(variant)}`),

@@ -11,6 +11,11 @@ Cập nhật ngày 2026-12-23, nhánh `wip/ai-001` (AI-006 đã commit và push)
 - AI-013 xong (2026-12-24): 20 ca holdout khó hơn (hold-31 đến hold-50); trên `claude-sonnet-5-6` v1 và v2 đều 20/20, nên v1
   vẫn là mặc định và P02 vẫn chưa chứng minh được. Báo cáo: `docs/reviews/ai-013-prompt-eval-holdout-*.md`.
   Thử phụ trên `gpt-5.6-luna` (effort low, không schema): v1 18/20, v2 16/20, thiếu 1 lượt của v2; few-shot không giúp model này.
+- AI-014 đang chờ (2026-12-24): 50 ca dài trong `evals/hard.jsonl`. Lượt phụ trên `gpt-6-sol` (effort medium, không schema): v1 và v2
+  đều 50/50. Lượt Haiku chưa dùng được: máy ngủ giữa chừng, và Haiku bỏ trường `corrections` khi trả `no_errors` nên bị validator từ chối.
+- AI-015 xong (2026-12-24): coach 4 phần trên Sonnet, 12 bài × 3 lượt. Đúng level: A (ngắn) 25/36, B (hướng dẫn) 29/36, C (3 ví dụ)
+  24/36. Ví dụ không giúp chấm level, nhưng truyền được văn phong (ghi chú dùng dấu ngoặc kép: A 179/186, C 12/188). Quy tắc "không thêm ý mới"
+  chỉ có ở B. Báo cáo: `docs/reviews/ai-015-coach-eval.md`. P02: có minh hoạ về văn phong, chưa chứng minh tăng độ chính xác.
 - Chưa có: route và giao diện cho corrector.
 
 Model của corrector: `claude-sonnet-5-6` (đổi từ `claude-haiku-5-5` ngày 2026-12-23). Số liệu eval và injection của AI-005

@@ -18110,6 +18110,100 @@
         }
       ],
       "blocked_reason": "V3: the owner runs the live Haiku comparison once (command in harness/session-handoff.md). Gold answers are final and must not be edited after results are seen."
+    },
+    {
+      "id": "AI-015",
+      "name": "Four-part writing coach: short prompt, written guidance, or examples",
+      "description": "Mode: STANDARD (prompt experiment and eval data only; no route, UI or learner data). The coach estimates a CEFR level, explains mistakes, rewrites with numbered corrections and rewrites one level higher. Requested by the owner to show whether few-shot examples help more than instructions.",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [
+        "AI-005"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AI-015-AC1",
+          "description": "Three registered prompts: v1 short, v2 = v1 plus guidance, v3 = v1 plus three examples; 12 texts, two per level A1 to C2, with levels approved by the owner before any model run."
+        },
+        {
+          "id": "AI-015-AC2",
+          "description": "All three prompts are run on claude-sonnet-5-6 with the approved cases, and the report states level accuracy, valid answers, faithful corrected text and one-step upgrade for each, with limits stated (AI-written texts, small set)."
+        }
+      ],
+      "existing_implementation": [
+        {
+          "path": "FE/src/server/ai/evals/",
+          "observation": "Corrector eval loader and runner; the coach adds its own cases and checks in coach.ts."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AI-015-V1",
+          "description": "Prompt, dataset and check unit tests, typecheck and lint.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AI-015-AC1"
+          ]
+        },
+        {
+          "id": "AI-015-V2",
+          "description": "Owner approves the 12 levels before the run (docs/reviews/ai-015-coach-level-review.md).",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "AI-015-AC1"
+          ]
+        },
+        {
+          "id": "AI-015-V3",
+          "description": "Live comparison of the three prompts on claude-sonnet-5-6.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "AI-015-AC2"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "AI-015-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-24T16:20:18Z",
+          "revision": "024e17216817e53a933bd0937a6ad3fdb02e7461",
+          "working_tree": "dirty",
+          "diff_fingerprint": "4b4306240e16c88d4ba1be9a40399b89271ee8f71365317a980cb26829525fcd",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/evals/coach.jsonl; FE/src/server/ai/evals/coach.ts; FE/src/server/ai/prompts/coach.v1.xml; FE/src/server/ai/prompts/coach.v2.xml; FE/src/server/ai/prompts/coach.v3.xml; FE/src/server/ai/prompts/registry.ts; FE/tests/unit/ai-coach-live.test.ts; FE/tests/unit/ai-coach.test.ts; docs/reviews/ai-015-coach-answers.jsonl; docs/reviews/ai-015-coach-eval.md; docs/reviews/ai-015-coach-level-review.md; sorted path + NUL + bytes + NUL SHA-256.",
+          "command": "npm test -- tests/unit/ai-; npm run typecheck; npx eslint src/server/ai tests/unit --max-warnings=0",
+          "summary": "PASS. 305 tests pass, 12 opt-in skipped; typecheck and lint pass. Full unit and browser suites not run."
+        },
+        {
+          "requirement_id": "AI-015-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-24T16:20:18Z",
+          "revision": "024e17216817e53a933bd0937a6ad3fdb02e7461",
+          "working_tree": "dirty",
+          "diff_fingerprint": "4b4306240e16c88d4ba1be9a40399b89271ee8f71365317a980cb26829525fcd",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/evals/coach.jsonl; FE/src/server/ai/evals/coach.ts; FE/src/server/ai/prompts/coach.v1.xml; FE/src/server/ai/prompts/coach.v2.xml; FE/src/server/ai/prompts/coach.v3.xml; FE/src/server/ai/prompts/registry.ts; FE/tests/unit/ai-coach-live.test.ts; FE/tests/unit/ai-coach.test.ts; docs/reviews/ai-015-coach-answers.jsonl; docs/reviews/ai-015-coach-eval.md; docs/reviews/ai-015-coach-level-review.md; sorted path + NUL + bytes + NUL SHA-256.",
+          "procedure": "Owner approval in chat of all 12 proposed levels, before any run",
+          "summary": "All 12 levels approved unchanged; coach.jsonl pinned by hash."
+        },
+        {
+          "requirement_id": "AI-015-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-24T16:20:18Z",
+          "revision": "024e17216817e53a933bd0937a6ad3fdb02e7461",
+          "working_tree": "dirty",
+          "diff_fingerprint": "4b4306240e16c88d4ba1be9a40399b89271ee8f71365317a980cb26829525fcd",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/evals/coach.jsonl; FE/src/server/ai/evals/coach.ts; FE/src/server/ai/prompts/coach.v1.xml; FE/src/server/ai/prompts/coach.v2.xml; FE/src/server/ai/prompts/coach.v3.xml; FE/src/server/ai/prompts/registry.ts; FE/tests/unit/ai-coach-live.test.ts; FE/tests/unit/ai-coach.test.ts; docs/reviews/ai-015-coach-answers.jsonl; docs/reviews/ai-015-coach-eval.md; docs/reviews/ai-015-coach-level-review.md; sorted path + NUL + bytes + NUL SHA-256.",
+          "procedure": "AI_COACH_EVAL=1 npm test -- tests/unit/ai-coach-live.test.ts",
+          "summary": "108 of 108 calls answered on claude-sonnet-5-6, effort low. Level exact 25/36 short, 29/36 guidance, 24/36 examples. Examples did not improve level accuracy."
+        }
+      ],
+      "blocked_reason": null
     }
   ]
 }

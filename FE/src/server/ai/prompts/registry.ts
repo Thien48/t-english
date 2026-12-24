@@ -17,6 +17,11 @@ export const registeredTemplates: readonly RegistryEntry[] = [
   { id: "corrector", version: 2, file: "corrector.v2.xml", sha256: "52c7b5381008ee2c41c28e9afdaadd0f652028ee8add4346c8b1f9c74c308f62" },
   // v3 is v1 with a reason on every line of the output contract (AI-012). Not compared on the eval, so not the default.
   { id: "corrector", version: 3, file: "corrector.v3.xml", sha256: "f02d6c8b7d7c34ade17d681cbe6410c01fdef370a348fe550ef8d1a83532566c" },
+  // Four-part writing coach (AI-015), an experiment with no route or UI. v1 is the short request, v2 is v1 plus written guidance,
+  // v3 is v1 plus three worked examples, so v2 and v3 each differ from v1 by one block.
+  { id: "coach", version: 1, file: "coach.v1.xml", sha256: "fdba8e4422dd61b04010d878c61ddf11405cc47eb5d19f40dfc3432aad99407c" },
+  { id: "coach", version: 2, file: "coach.v2.xml", sha256: "65d3ea8eace8d5789b02310a6a4914989b1306ceaec2abb70612b8155cfb6b58" },
+  { id: "coach", version: 3, file: "coach.v3.xml", sha256: "6bfdca7cb0a44d1c06ef21161292939d103cb6da5ef1bb8dd75b7377e02613a7" },
 ];
 
 // Local, developer-machine use (see docs/AI-Feedback-Coach-15-Day-Plan.md, section 0): files are read from the source tree,
