@@ -79,7 +79,7 @@ const directory = path.join(process.cwd(), "src", "server", "ai", "evals");
 export const holdoutSha256 = "9fe93e28fd834d6e6b0a6eb8862e7d667dd4821b4560f57071f9ecaaed99bebe";
 
 /** SHA-256 of hard.jsonl (AI-014), under the same rule: gold answers are reviewed before the first run and never edited after it. */
-export const hardSha256 = "0e1f1a1acc1af71ad36006a6dd9c94b89bd3f8c3b453a58479acb652d65cec52";
+export const hardSha256 = "c3982ab49ce3940b2beb1a882dbe1bc6c86e5b9607364d6c936745b462f1682f";
 const frozen: Readonly<Partial<Record<EvalSplit, string>>> = { holdout: holdoutSha256, hard: hardSha256 };
 const prefixes: Readonly<Record<EvalSplit, string>> = { development: "dev-", holdout: "hold-", hard: "hard-" };
 

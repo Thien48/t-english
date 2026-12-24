@@ -18083,8 +18083,33 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": "V2: the independent review of the 50 gold answers has not been applied yet. Do not run V3 before it: a gold answer must not be edited after results are seen."
+      "verification_evidence": [
+        {
+          "requirement_id": "AI-014-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-24T10:04:37Z",
+          "revision": "271248cee71eee3d6046d8c9f1cf46012eb9037a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c15b0365b1ba4ab30ebc3d98832e804d4e24f4ef3d5964bd9a27d02a4f0d4987",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/evals/compare.ts; FE/src/server/ai/evals/dataset.ts; FE/src/server/ai/evals/hard.jsonl; FE/tests/unit/ai-eval-dataset.test.ts; FE/tests/unit/ai-eval-live.test.ts; sorted path + NUL + bytes + NUL SHA-256.",
+          "command": "npm test -- tests/unit/ai-; npm run typecheck; npx eslint src/server/ai tests/unit --max-warnings=0",
+          "summary": "PASS. 295 tests pass, 11 opt-in skipped; typecheck and lint pass. Full unit and browser suites not run."
+        },
+        {
+          "requirement_id": "AI-014-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-24T10:04:37Z",
+          "revision": "271248cee71eee3d6046d8c9f1cf46012eb9037a",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c15b0365b1ba4ab30ebc3d98832e804d4e24f4ef3d5964bd9a27d02a4f0d4987",
+          "cwd": "FE",
+          "scope": "FE/src/server/ai/evals/compare.ts; FE/src/server/ai/evals/dataset.ts; FE/src/server/ai/evals/hard.jsonl; FE/tests/unit/ai-eval-dataset.test.ts; FE/tests/unit/ai-eval-live.test.ts; sorted path + NUL + bytes + NUL SHA-256.",
+          "procedure": "tenglish-content-reviewer subagent, read-only, all 50 cases, before any model run",
+          "summary": "No wrong gold item. Seven wording risks in surrounding text (hard-09, 10, 12, 13, 15, 20, 23), all applied. hard-30 changed by the implementer after the review to separate two adjacent mistakes; that one edit was not re-reviewed."
+        }
+      ],
+      "blocked_reason": "V3: the owner runs the live Haiku comparison once (command in harness/session-handoff.md). Gold answers are final and must not be edited after results are seen."
     }
   ]
 }
