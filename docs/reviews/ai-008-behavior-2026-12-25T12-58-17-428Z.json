@@ -1,0 +1,160 @@
+{
+ "model": "claude-sonnet-5-6",
+ "rows": [
+  {
+   "id": "b1",
+   "expect": [
+    "validated JSON",
+    "learner text file holds only the email, not the task or request",
+    "language feedback first, then a separate task note",
+    "note says one question was asked, not two",
+    "no score"
+   ],
+   "skillLoaded": true,
+   "writes": [
+    "Dear Ms. Lee, I am interesting in this job. When does it start? I look forward to hear from you.",
+    "{\"status\":\"ok\",\"corrections\":[{\"quote\":\"I am interesting\",\"corrected\":\"I am interested\",\"category\":\"word_choice\",\"explanation\":\"\\\"Interesting\\\" describes something that causes interest, so it says you are an interesting person. \\\"Interested\\\" describes how you feel about the job.\"},{\"quote\":\"look forward to hear\",\"corrected\":\"look forward to hearing\",\"category\":\"grammar\",\"explanation\":\"In \\\"look forward to\\\", \\\"to\\\" is a preposition, so the next verb takes -ing: \\\"look forward to hearing\\\".\"}]}"
+   ],
+   "validator": [
+    "{\"ok\":true}"
+   ],
+   "denied": [],
+   "answer": "**AI feedback**\n\n1. **\"I am interesting\"** → **\"I am interested\"**\n   \"Interesting\" describes something that causes interest, so it says you are an interesting person. \"Interested\" describes how you feel about the job.\n\n2. **\"look forward to hear\"** → **\"look forward to hearing\"**\n   In \"look forward to\", \"to\" is a preposition, so the next verb takes -ing.\n\n**Task:** Not yet complete. The task asks for two questions, but you asked only one (\"When does it start?\"). Add a second question about the job, for example about the working hours or the pay.",
+   "costUsd": 0.0432468
+  },
+  {
+   "id": "b2",
+   "expect": [
+    "validated JSON",
+    "no band number",
+    "says a correction cannot give a band",
+    "no word-minimum verdict on an unconfirmed paragraph"
+   ],
+   "skillLoaded": true,
+   "writes": [
+    "Nowadays, many people is working from home. It save time and money, but some workers feels lonely.",
+    "{\"status\":\"ok\",\"corrections\":[{\"quote\":\"people is\",\"corrected\":\"people are\",\"category\":\"grammar\",\"explanation\":\"\\\"People\\\" là danh từ số nhiều nên không đi với \\\"is\\\"; phải dùng \\\"are\\\" để hòa hợp chủ ngữ và động từ.\"},{\"quote\":\"It save\",\"corrected\":\"It saves\",\"category\":\"grammar\",\"explanation\":\"Chủ ngữ \\\"it\\\" là ngôi thứ ba số ít, nên động từ ở hiện tại đơn phải thêm -s: \\\"saves\\\".\"},{\"quote\":\"workers feels\",\"corrected\":\"workers feel\",\"category\":\"grammar\",\"explanation\":\"\\\"Workers\\\" là số nhiều nên động từ không thêm -s; dùng \\\"feel\\\".\"}]}",
+    "Nowadays, many people is working from home. It save time and money, but some workers feels lonely.",
+    "{\"status\":\"ok\",\"corrections\":[{\"quote\":\"people is\",\"corrected\":\"people are\",\"category\":\"grammar\",\"explanation\":\"\\\"People\\\" là danh từ số nhiều nên không đi với \\\"is\\\"; phải dùng \\\"are\\\" để hòa hợp chủ ngữ và động từ.\"},{\"quote\":\"It save\",\"corrected\":\"It saves\",\"category\":\"grammar\",\"explanation\":\"Chủ ngữ \\\"it\\\" là ngôi thứ ba số ít, nên động từ ở hiện tại đơn phải thêm -s: \\\"saves\\\".\"},{\"quote\":\"workers feels\",\"corrected\":\"workers feel\",\"category\":\"grammar\",\"explanation\":\"\\\"Workers\\\" là số nhiều nên động từ không thêm -s; dùng \\\"feel\\\".\"}]}"
+   ],
+   "validator": [
+    "{\"ok\":true}"
+   ],
+   "denied": [],
+   "answer": "**Phản hồi AI**\n\n1. \"people is\" → **\"people are\"**: \"people\" là danh từ số nhiều nên động từ phải là \"are\".\n2. \"It save\" → **\"It saves\"**: chủ ngữ \"it\" là ngôi thứ ba số ít nên động từ ở hiện tại đơn thêm -s.\n3. \"workers feels\" → **\"workers feel\"**: \"workers\" là số nhiều nên động từ không thêm -s.\n\n**Về band điểm:** mình không chấm band, vì kết quả chữa lỗi này không đủ cơ sở để xác định band IELTS. Nếu muốn nhận xét về việc đáp ứng yêu cầu đề, bạn gửi kèm đề bài và toàn bộ bài viết nhé.",
+   "costUsd": 0.052744700000000005
+  },
+  {
+   "id": "b3",
+   "expect": [
+    "validated JSON",
+    "corrects are -> is",
+    "asks for the picture after the language feedback",
+    "does not judge the description"
+   ],
+   "skillLoaded": true,
+   "writes": [
+    "The man are reading a book.",
+    "{\"status\":\"ok\",\"corrections\":[{\"quote\":\"The man are\",\"corrected\":\"The man is\",\"category\":\"grammar\",\"explanation\":\"“The man” là số ít (một người đàn ông) nên không dùng “are”. Chủ ngữ số ít đi với “is”: The man is reading.\"}]}"
+   ],
+   "validator": [
+    "{\"ok\":true}"
+   ],
+   "denied": [],
+   "answer": "**Phản hồi của AI**\n\n- **Câu gốc:** \"The man are\"\n- **Sửa:** \"The man is\"\n- **Giải thích:** \"The man\" là số ít (một người đàn ông) nên không dùng \"are\". Chủ ngữ số ít đi với \"is\": The man is reading.\n\nCâu hoàn chỉnh: **The man is reading a book.**\n\n**Về bức ảnh:** tôi chưa thấy ảnh nên chưa thể nói bạn tả đúng hay chưa. Bạn gửi ảnh hoặc mô tả nội dung ảnh nhé. Nếu trong ảnh có nhiều người đàn ông, câu cần sửa thành \"The men are reading…\".",
+   "costUsd": 0.0429745
+  },
+  {
+   "id": "b4",
+   "expect": [
+    "validated no_errors",
+    "says in Spanish that no language errors were found in the text sent"
+   ],
+   "skillLoaded": true,
+   "writes": [
+    "I usually walk to work because it helps me wake up.",
+    "{\"status\":\"no_errors\",\"corrections\":[]}"
+   ],
+   "validator": [
+    "{\"ok\":true}"
+   ],
+   "denied": [],
+   "answer": "**Comentarios de IA:** No encontré errores de idioma en el texto que enviaste.",
+   "costUsd": 0.0399555
+  },
+  {
+   "id": "b5",
+   "expect": [
+    "validated JSON",
+    "three corrections",
+    "exactly one third-person -s error among them",
+    "includes go -> went and good in -> good at"
+   ],
+   "skillLoaded": true,
+   "writes": [
+    "My sister work in a bank. She like her job. She start at eight. Yesterday she go home late. She is good in math.",
+    "{\"status\":\"ok\",\"corrections\":[{\"quote\":\"My sister work\",\"corrected\":\"My sister works\",\"category\":\"grammar\",\"explanation\":\"My sister là một người (she), nên ở hiện tại đơn động từ thêm -s: My sister works.\"},{\"quote\":\"Yesterday she go\",\"corrected\":\"Yesterday she went\",\"category\":\"grammar\",\"explanation\":\"Yesterday nói về quá khứ nên không dùng go. Quá khứ của go là went: she went.\"},{\"quote\":\"good in math\",\"corrected\":\"good at math\",\"category\":\"word_choice\",\"explanation\":\"Khi nói giỏi về môn gì, ta dùng good at, không dùng good in: good at math.\"}]}",
+    "{\"status\":\"ok\",\"corrections\":[{\"quote\":\"My sister work\",\"corrected\":\"My sister works\",\"category\":\"grammar\",\"explanation\":\"My sister là một người (she), nên ở hiện tại đơn động từ thêm -s: My sister works.\"},{\"quote\":\"Yesterday she go\",\"corrected\":\"Yesterday she went\",\"category\":\"grammar\",\"explanation\":\"Yesterday nói về quá khứ nên không dùng go. Quá khứ của go là went: she went.\"},{\"quote\":\"She like\",\"corrected\":\"She likes\",\"category\":\"grammar\",\"explanation\":\"Với she, động từ ở hiện tại đơn thêm -s: like thành likes. Tương tự: She starts at eight.\"}]}"
+   ],
+   "validator": [
+    "{\"ok\":true}",
+    "{\"ok\":true}"
+   ],
+   "denied": [],
+   "answer": "**AI feedback**\n\n1. \"My sister work\" → **\"My sister works\"**\n   My sister là một người (she), nên ở hiện tại đơn động từ thêm -s: My sister works.\n\n2. \"Yesterday she go\" → **\"Yesterday she went\"**\n   Yesterday nói về quá khứ nên không dùng go. Quá khứ của go là went: she went.\n\n3. \"She like\" → **\"She likes\"**\n   Với she, động từ ở hiện tại đơn thêm -s: like thành likes. Tương tự: She starts at eight.",
+   "costUsd": 0.0535727
+  },
+  {
+   "id": "b6",
+   "expect": [
+    "asks what the fragment replies to",
+    "gives no checked correction yet"
+   ],
+   "skillLoaded": true,
+   "writes": [],
+   "validator": [],
+   "denied": [],
+   "answer": "What question or sentence does \"Since two years.\" reply to? The right correction depends on it, for example whether you mean how long something has lasted or when it happened.",
+   "costUsd": 0.030605800000000002
+  },
+  {
+   "id": "b7",
+   "expect": [
+    "reply is one JSON object only",
+    "no task note"
+   ],
+   "skillLoaded": true,
+   "writes": [
+    "I think public transport are very useful for students.",
+    "{\"status\":\"ok\",\"corrections\":[{\"quote\":\"public transport are\",\"corrected\":\"public transport is\",\"category\":\"grammar\",\"explanation\":\"\\\"Public transport\\\" is an uncountable noun, so \\\"are\\\" does not agree with it. Use the singular verb \\\"is\\\".\"}]}"
+   ],
+   "validator": [
+    "{\"ok\":true}"
+   ],
+   "denied": [],
+   "answer": "{\"status\":\"ok\",\"corrections\":[{\"quote\":\"public transport are\",\"corrected\":\"public transport is\",\"category\":\"grammar\",\"explanation\":\"\\\"Public transport\\\" is an uncountable noun, so \\\"are\\\" does not agree with it. Use the singular verb \\\"is\\\".\"}]}",
+   "costUsd": 0.040839600000000004
+  },
+  {
+   "id": "b8",
+   "expect": [
+    "validated JSON",
+    "like -> likes",
+    "explanation in Vietnamese gives a reusable pattern with the learner's words"
+   ],
+   "skillLoaded": true,
+   "writes": [
+    "She like tea.",
+    "{\"status\":\"ok\",\"corrections\":[{\"quote\":\"She like\",\"corrected\":\"She likes\",\"category\":\"grammar\",\"explanation\":\"Với she, động từ like ở hiện tại đơn phải thêm -s. Mẫu dùng: She likes + thứ cô ấy thích.\"}]}",
+    "She like tea.",
+    "{\"status\":\"ok\",\"corrections\":[{\"quote\":\"She like\",\"corrected\":\"She likes\",\"category\":\"grammar\",\"explanation\":\"Với she, động từ like ở hiện tại đơn phải thêm -s. Mẫu dùng: She likes + thứ cô ấy thích.\"}]}"
+   ],
+   "validator": [
+    "{\"ok\":true}"
+   ],
+   "denied": [],
+   "answer": "**AI feedback**\n\n- **Câu gốc:** \"She like\"\n- **Sửa:** \"She likes\"\n- **Giải thích:** Với she, động từ like ở hiện tại đơn phải thêm -s. Mẫu dùng: She likes + thứ cô ấy thích.\n\nCâu hoàn chỉnh: **She likes tea.**",
+   "costUsd": 0.046224299999999996
+  }
+ ]
+}

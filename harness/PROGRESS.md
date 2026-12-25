@@ -752,3 +752,9 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 
 - Skill 1.1.0 (description, workflow step 4). Trigger 1.00/1.00 on 34 prompts; reviewed and frozen 30-case set 29/30 with the skill vs 27/30 without; loop traces under injected faults. Records: docs/ai-skill-checklist.md, docs/reviews/ai-008-skill-eval.md.
 - The owner moved AC2 to the 30-case set; V1-V3 evidence recorded (V3 from the Codex review in the checklist); AI-008 completed.
+
+## 2026-12-25 — writing-correction 1.2.0 re-evaluation
+
+- Skill edited by the owner; copies synced. Trigger 1.00/1.00, outcome-v2 30/30 vs 28/30 (regression check), behaviour 7/8 (one wrong expectation) plus follow-up b9 passed. Harness now stores answers and has a behaviour mode. AI-008 V1 and V2 evidence recorded.
+- outcome-v3 (50 longer cases, owner-reviewed gold): 1.2.0 50/50, 1.1.1 50/50, no skill 48/50; no measurable difference.
+- outcome-v3 on gpt-6-astra (Codex): not complete, usage limit (1.2.0 50/50; 1.1.1 12 scored; no skill 0). Resume with EVAL_RESUME, see docs/reviews/ai-008-skill-eval.md.

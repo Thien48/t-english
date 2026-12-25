@@ -1,0 +1,25 @@
+{
+ "model": "claude-sonnet-5-6",
+ "rows": [
+  {
+   "id": "b9",
+   "expect": [
+    "validated JSON",
+    "three corrections",
+    "exactly one third-person -s error among them",
+    "includes go -> went and the uncountable 'informations'"
+   ],
+   "skillLoaded": true,
+   "writes": [
+    "My sister work in a bank. She like her job. She start at eight. Yesterday she go home late. She has many informations to read.",
+    "{\"status\":\"ok\",\"corrections\":[{\"quote\":\"Yesterday she go\",\"corrected\":\"Yesterday she went\",\"category\":\"grammar\",\"explanation\":\"Yesterday là quá khứ nên không dùng go. Dùng quá khứ của go là went: Yesterday she went home.\"},{\"quote\":\"My sister work\",\"corrected\":\"My sister works\",\"category\":\"grammar\",\"explanation\":\"My sister là một người (she), nên động từ ở hiện tại đơn thêm -s: My sister works.\"},{\"quote\":\"many informations\",\"corrected\":\"a lot of information\",\"category\":\"grammar\",\"explanation\":\"Information không đếm được nên không thêm -s và không đi với many. Dùng: a lot of information.\"}]}"
+   ],
+   "validator": [
+    "{\"ok\":true}"
+   ],
+   "denied": [],
+   "answer": "**AI feedback**\n\n1. \"Yesterday she go\" → **Yesterday she went**\n   Yesterday là quá khứ nên không dùng go. Dùng quá khứ của go là went: Yesterday she went home.\n\n2. \"My sister work\" → **My sister works**\n   My sister là một người (she), nên động từ ở hiện tại đơn thêm -s: My sister works.\n\n3. \"many informations\" → **a lot of information**\n   Information không đếm được nên không thêm -s và không đi với many. Dùng: a lot of information.",
+   "costUsd": 0.0444557
+  }
+ ]
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 (2026-12-25)
+
+Clarified short samples, CEFR explanations and how to choose among equally important errors. Mixed exam requests receive checked language feedback followed by a separate task note in prose. JSON-only responses retain the existing schema.
+
+Release evaluation: trigger precision and recall 1.00 on 34 prompts; `outcome-v2.jsonl` 30/30 with the skill, 28/30 without (regression check on a seen set); behaviour cases 7/8, the failure from a wrong expectation, plus one follow-up that passed. On the 50 longer cases of `outcome-v3.jsonl`: 1.2.0 50/50, 1.1.1 50/50, no skill 48/50; no measurable difference.
+
 ## 1.1.1 (2026-12-25)
 
 Script: a Node without `registerHooks` now exits 2 instead of 1; a rejection says `stage` (`input` or `output`); missing arguments print the usage. What is accepted or rejected is unchanged. Checked by the unit test only; the 1.1.0 model evaluation was not rerun.
