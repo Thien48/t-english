@@ -154,3 +154,25 @@ Sau đó: viết ADR 0010 (mức đã chọn và lý do, vì sao không dùng th
 - Ca eval khó hơn và holdout mới cho P02.
 - Bằng chứng VOCAB-023; làm VOCAB-024.
 - Các mục mức Low của AI-003 (ghi trong evidence V2).
+
+## 6. Nguồn để đọc (P02: few-shot)
+
+Prompt:
+
+- [corrector.v1.xml](../FE/src/server/ai/prompts/corrector.v1.xml): bản hệ thống đang dùng, không ví dụ.
+- [corrector.v2.xml](../FE/src/server/ai/prompts/corrector.v2.xml): bản few-shot cũ (v1 thêm 5 ví dụ). Vẫn giữ, không làm mặc định.
+- Coach: [v1 (A)](../FE/src/server/ai/prompts/coach.v1.xml), [v2 (B)](../FE/src/server/ai/prompts/coach.v2.xml),
+  [v3 (C)](../FE/src/server/ai/prompts/coach.v3.xml), [v4 (D)](../FE/src/server/ai/prompts/coach.v4.xml).
+
+Kết quả chạy:
+
+- v1 và v2, holdout đầu: [AI-005](reviews/ai-005-prompt-eval-holdout-2026-12-23T09-41-20-610Z.md) (Haiku).
+- v1 và v2, holdout khó hơn: [AI-013](reviews/ai-013-prompt-eval-holdout-2026-12-24T09-23-54-568Z.md) (Sonnet, 20/20 cả hai).
+- v1 và v2, 50 ca dài trên gpt-6-sol: [v1](reviews/prompt-eval-hard-gpt-6-sol-medium-v1-2026-12-24T14-49-23-720Z.md),
+  [v2](reviews/prompt-eval-hard-gpt-6-sol-medium-v2-2026-12-24T14-49-23-720Z.md).
+- Coach A, B, C: [AI-015](reviews/ai-015-coach-eval.md). Bản D: [AI-015 v4](reviews/ai-015-coach-v4-eval.md).
+
+Tài liệu ngoài:
+
+- [Anthropic: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices),
+  mục "Use examples effectively": ví dụ sát tình huống thật, đa dạng, đặt trong thẻ `<example>`, nên có 3–5 ví dụ.
