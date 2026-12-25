@@ -21,7 +21,11 @@ const effort = "low";
 const cap = 10_000_000;
 const parallel = 4;
 const reviews = path.join(process.cwd(), "..", "docs", "reviews");
-const answersFile = path.join(reviews, "ai-015-coach-answers.jsonl");
+// AI_COACH_VERSIONS=4 adds a later prompt: its answers and report go to their own files, with C copied in for comparison.
+const versions = (process.env.AI_COACH_VERSIONS ?? "1,2,3").split(",").map(Number);
+const suffix = versions.join(",") === "1,2,3" ? "" : `-v${versions.join("-v")}`;
+const answersFile = path.join(reviews, `ai-015-coach${suffix}-answers.jsonl`);
+const read = (file: string): CoachRun[] => (existsSync(file) ? readFileSync(file, "utf8").split("\n").filter(Boolean).map(line => JSON.parse(line) as CoachRun) : []);
 
 const rule = `Fixed before the run: one prompt is called clearly better at finding the level only if it is exact in at least 5 more of its 36 answers, spread over at least 2 cases. Smaller gaps are reported as no clear difference.`;
 const limits = `Limits: 12 texts written by an AI, with levels proposed by an AI and approved by the owner, not marked by examiners. Higher-level texts are also longer. Whether explanations are good and whether part 4 really reads one level higher is not measured here.`;
@@ -53,11 +57,11 @@ describe("coach live comparison", () => {
     }
 
     const cases = loadCoachCases();
-    const done: CoachRun[] = existsSync(answersFile) ? readFileSync(answersFile, "utf8").split("\n").filter(Boolean).map(line => JSON.parse(line) as CoachRun) : [];
+    const done = read(answersFile);
     const failures: CoachRun[] = [];
     const isDone = (id: string, version: number, run: number) => done.some(item => item.id === id && item.version === version && item.run === run);
     // Run by run, case by case, prompts side by side, so a slow spell hits all three prompts alike.
-    const queue = [1, 2, 3].flatMap(run => cases.flatMap(item => [1, 2, 3].map(version => ({ item, version, run })))).filter(({ item, version, run }) => !isDone(item.id, version, run));
+    const queue = [1, 2, 3].flatMap(run => cases.flatMap(item => versions.map(version => ({ item, version, run })))).filter(({ item, version, run }) => !isDone(item.id, version, run));
     const worker = async () => {
       for (let next = queue.shift(); next; next = queue.shift()) {
         const result = await ask(next.item.id, next.item.text, next.version, next.run);
@@ -68,7 +72,8 @@ describe("coach live comparison", () => {
     };
     await Promise.all(Array.from({ length: parallel }, worker));
     const complete = failures.length === 0;
-    writeFileSync(path.join(reviews, "ai-015-coach-eval.md"), `# AI-015: writing coach, three prompts\n\n${new Date().toISOString()}, ${model}, effort ${effort}, claude CLI, 3 runs per case, ${parallel} calls at a time.${complete ? "" : " **Incomplete: do not compare.**"}\n\n${rule}\n\n${coachReport(cases, [...done, ...failures])}\n\n${limits}\n`);
+    const earlier = suffix ? read(path.join(reviews, "ai-015-coach-answers.jsonl")).filter(item => item.version === 3) : [];
+    writeFileSync(path.join(reviews, `ai-015-coach${suffix}-eval.md`), `# AI-015: writing coach, prompts ${versions.join(", ")}\n\n${new Date().toISOString()}, ${model}, effort ${effort}, claude CLI, 3 runs per case, ${parallel} calls at a time.${complete ? "" : " **Incomplete: do not compare.**"}\n\n${suffix ? "Follow-up written after the first results were seen: the same cases, so this is tuning and not an independent test. C is copied from the first run." : rule}\n\n${coachReport(cases, [...earlier, ...done, ...failures])}\n\n${limits}\n`);
     expect(failures.map(item => (item as { failure?: string }).failure), "calls without an answer; start again to repeat only those").toEqual([]);
   }, 60 * 60_000);
 });

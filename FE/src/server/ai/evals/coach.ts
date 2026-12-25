@@ -117,7 +117,11 @@ export const scoreCoach = (item: CoachCase, feedback: CoachFeedback): CoachScore
   };
 };
 
-const names: Readonly<Record<number, string>> = { 1: "A (short)", 2: "B (guidance)", 3: "C (examples)" };
+/** Every explanation the learner reads, for measuring style. */
+export const coachNotes = (feedback: CoachFeedback): string[] =>
+  [feedback.level_reason, ...feedback.errors.map(error => error.explanation), ...feedback.upgrade.lessons.map(lesson => lesson.why)];
+
+const names: Readonly<Record<number, string>> = { 1: "A (short)", 2: "B (guidance)", 3: "C (examples)", 4: "D (5 examples)" };
 
 /** Markdown tables only: totals per prompt, then the levels given to each case. */
 export const coachReport = (cases: readonly CoachCase[], runs: readonly CoachRun[]): string => {
@@ -145,6 +149,8 @@ export const coachReport = (cases: readonly CoachCase[], runs: readonly CoachRun
       "part 3 changes only the listed mistakes": tally(entry => entry.score.checks.faithful && entry.score.checks.numbered),
       "part 4 aims one level up": tally(entry => entry.score.checks.oneStepUp),
       "part 4 lessons are in its text": tally(entry => entry.score.checks.lessonsFound),
+      "notes with quotation marks": of(sum(valid.map(entry => coachNotes(entry.feedback).filter(note => /["“”]/.test(note)).length)), sum(valid.map(entry => coachNotes(entry.feedback).length))),
+      "answers with any such note": tally(entry => coachNotes(entry.feedback).some(note => /["“”]/.test(note))),
       "output tokens, mean": String(Math.round(sum(answered.map(item => item.outputTokens)) / Math.max(1, answered.length))),
       "seconds, median": ((times[Math.floor(times.length / 2)] ?? 0) / 1000).toFixed(1),
       "nominal cost, USD": (sum(answered.map(item => item.costMicroUsd)) / 1_000_000).toFixed(2),

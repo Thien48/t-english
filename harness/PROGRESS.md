@@ -746,3 +746,4 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 
 - Prompts coach v1 (short), v2 (plus guidance), v3 (plus three examples), 12 cases A1 to C2, automatic checks. AI unit tests 302 passed, 11 opt-in skipped; typecheck and scoped lint pass. Full unit and browser suites not run. No model call. Waiting for owner approval of the levels (V2).
 - Owner approved the levels; 108 Sonnet calls, all answered. Level exact 25/29/24 of 36 (short/guidance/examples). AI tests 305 passed, 12 opt-in skipped; typecheck and scoped lint pass. AI-015 completed, uncommitted.
+- 2026-12-25, follow-up asked by the owner: coach v4 (v3 plus C1 and C2 examples), 36 Sonnet calls. Quote-mark notes 2/189 (v3 12/188), level exact 32/36 (24/36). Same seen cases, so tuning only. AI tests 307 passed, 12 opt-in skipped; typecheck and lint pass. Uncommitted.

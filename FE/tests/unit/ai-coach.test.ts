@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkCoachFeedback, coachFeedbackSchema, coachLevels, coachReport, loadCoachCases, markCorrections, nextLevel, parseCoachAnswer, scoreCoach, type CoachCase, type CoachFeedback, type CoachRun } from "@/server/ai/evals/coach";
+import { checkCoachFeedback, coachFeedbackSchema, coachLevels, coachNotes, coachReport, loadCoachCases, markCorrections, nextLevel, parseCoachAnswer, scoreCoach, type CoachCase, type CoachFeedback, type CoachRun } from "@/server/ai/evals/coach";
 import { detectLanguage } from "@/server/ai/evals/metrics";
 import { getTemplate } from "@/server/ai/prompts/registry";
 
@@ -29,6 +29,30 @@ describe("coach prompts", () => {
       return words.slice(4).map((_, index) => words.slice(index, index + 5).join(" "));
     };
     const seen = new Set(examples.flatMap(example => [...runs(example.text), ...runs(example.answer.upgrade.text)]));
+    expect(loadCoachCases().flatMap(item => runs(item.text)).filter(run => seen.has(run))).toEqual([]);
+  });
+});
+
+describe("coach v4 (two harder examples)", () => {
+  const added = getTemplate("coach", 4);
+  const all = [...added.system.matchAll(/<example_text>(.*)<\/example_text>\n<example_answer>(.*)<\/example_answer>/g)]
+    .map(([, text, answer]) => ({ text: text!, answer: coachFeedbackSchema.parse(JSON.parse(answer!)) }));
+
+  it("is v3 plus a C1 and a C2 example, written the same way", () => {
+    expect(added.system.startsWith(shown.system.replace(/\n<\/examples>$/, ""))).toBe(true);
+    expect(all.map(example => example.answer.level)).toEqual(["A2", "B1", "B2", "C1", "C2"]);
+    for (const { text, answer } of all) {
+      expect(checkCoachFeedback(answer, text)).toEqual({ numbered: true, faithful: true, oneStepUp: true, lessonsFound: true });
+      expect(coachNotes(answer).filter(note => /["“”]/.test(note))).toEqual([]);
+    }
+  });
+
+  it("shares no five-word run with a case", () => {
+    const runs = (text: string) => {
+      const words = text.toLowerCase().match(/[\p{L}\p{N}']+/gu) ?? [];
+      return words.slice(4).map((_, index) => words.slice(index, index + 5).join(" "));
+    };
+    const seen = new Set(all.flatMap(example => [...runs(example.text), ...runs(example.answer.upgrade.text)]));
     expect(loadCoachCases().flatMap(item => runs(item.text)).filter(run => seen.has(run))).toEqual([]);
   });
 });

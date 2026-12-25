@@ -16,6 +16,8 @@ Cập nhật ngày 2026-12-23, nhánh `wip/ai-001` (AI-006 đã commit và push)
 - AI-015 xong (2026-12-24): coach 4 phần trên Sonnet, 12 bài × 3 lượt. Đúng level: A (ngắn) 25/36, B (hướng dẫn) 29/36, C (3 ví dụ)
   24/36. Ví dụ không giúp chấm level, nhưng truyền được văn phong (ghi chú dùng dấu ngoặc kép: A 179/186, C 12/188). Quy tắc "không thêm ý mới"
   chỉ có ở B. Báo cáo: `docs/reviews/ai-015-coach-eval.md`. P02: có minh hoạ về văn phong, chưa chứng minh tăng độ chính xác.
+  Lượt bổ sung (2026-12-25): bản D = C thêm 1 ví dụ C1 và 1 ví dụ C2. Ngoặc kép 12/188 còn 2/189, đúng level 24/36 lên 32/36. Chạy trên
+  cùng 12 bài sau khi đã xem kết quả, nên chỉ là tinh chỉnh, chưa phải bằng chứng trên bài mới (`docs/reviews/ai-015-coach-v4-eval.md`).
 - Chưa có: route và giao diện cho corrector.
 
 Model của corrector: `claude-sonnet-5-6` (đổi từ `claude-haiku-5-5` ngày 2026-12-23). Số liệu eval và injection của AI-005

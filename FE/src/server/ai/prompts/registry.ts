@@ -22,6 +22,8 @@ export const registeredTemplates: readonly RegistryEntry[] = [
   { id: "coach", version: 1, file: "coach.v1.xml", sha256: "fdba8e4422dd61b04010d878c61ddf11405cc47eb5d19f40dfc3432aad99407c" },
   { id: "coach", version: 2, file: "coach.v2.xml", sha256: "65d3ea8eace8d5789b02310a6a4914989b1306ceaec2abb70612b8155cfb6b58" },
   { id: "coach", version: 3, file: "coach.v3.xml", sha256: "6bfdca7cb0a44d1c06ef21161292939d103cb6da5ef1bb8dd75b7377e02613a7" },
+  // v4 is v3 plus a C1 and a C2 example. Written after the v1-v3 results were seen, so a run on the same cases is tuning, not a holdout.
+  { id: "coach", version: 4, file: "coach.v4.xml", sha256: "3f2179dc1f55a9adfb2da5ac169ea9dc067fc22a747db80b3877501ec90d7133" },
 ];
 
 // Local, developer-machine use (see docs/AI-Feedback-Coach-15-Day-Plan.md, section 0): files are read from the source tree,
