@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-25",
   "features": [
     {
       "id": "UI-006",
@@ -17347,7 +17347,7 @@
       "name": "Writing correction skill with trigger set and checked output",
       "description": "Mode: STANDARD (dev tooling; no app behaviour change). Module Skill (G2) of docs/l2c-l3a-ai-roadmap.md: package the corrector's rules as a versioned agent skill with a bounded validate-and-fix loop. Kept pending while a UI feature is in_progress.",
       "priority": "P2",
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "AI-005"
       ],
@@ -17358,7 +17358,7 @@
         },
         {
           "id": "AI-008-AC2",
-          "description": "On the labelled trigger set (24 prompts) precision and recall are each at least 0.9, and on the AI eval development cases the skill's answers do no worse than without the skill."
+          "description": "On the labelled trigger set (at least 24 prompts) precision and recall are each at least 0.9, and on the reviewed and frozen release set (evals/outcome-v2.jsonl, 30 cases) the arm with the skill passes strictly more cases than the arm without it. Changed by the owner on 2026-12-25; the earlier wording used the development cases (33/34 with the skill, 34/34 without, kept in docs/reviews/ai-008-skill-eval.md)."
         }
       ],
       "existing_implementation": [
@@ -17385,7 +17385,7 @@
           "criteria": [
             "AI-008-AC2"
           ],
-          "procedure": "Run each prompt of evals/trigger.jsonl in a fresh session and record whether the skill loaded; correct the development cases with and without the skill and score both."
+          "procedure": "Run each prompt of evals/trigger.jsonl in a fresh session and record whether the skill loaded; correct the frozen cases of evals/outcome-v2.jsonl with and without the skill and score both."
         },
         {
           "id": "AI-008-V3",
@@ -17422,6 +17422,55 @@
           "command": "node harness/eval-writing-correction.mjs all; node harness/eval-writing-correction.mjs outcome hard",
           "procedure": "Run each prompt of evals/trigger.jsonl in a fresh session and record whether the skill loaded; correct the development cases with and without the skill and score both.",
           "summary": "Trigger 1.00/0.917 (pass). Development cases 33/34 with skill vs 34/34 without (fail, AC2). Harder set written afterwards 28/30 vs 25/30. docs/reviews/ai-008-skill-eval.md."
+        },
+        {
+          "requirement_id": "AI-008-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-25T10:08:09Z",
+          "revision": "acda95bb2814b7148f7044bdef1abdcb51d9fb27",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0d6b12c0a976bd03c754f8646ed86193ad88cb0f680a2c76494779c73e5b3e95",
+          "scope": ".agents/skills/writing-correction/CHANGELOG.md; .agents/skills/writing-correction/SKILL.md; .agents/skills/writing-correction/evals/README.md; .agents/skills/writing-correction/evals/outcome-v2.jsonl; .agents/skills/writing-correction/evals/trigger.jsonl; .agents/skills/writing-correction/references/correction-rules.md; .agents/skills/writing-correction/scripts/validate.mjs; .claude/skills/writing-correction/CHANGELOG.md; .claude/skills/writing-correction/SKILL.md; .claude/skills/writing-correction/evals/README.md; .claude/skills/writing-correction/evals/outcome-v2.jsonl; .claude/skills/writing-correction/evals/trigger.jsonl; .claude/skills/writing-correction/references/correction-rules.md; .claude/skills/writing-correction/scripts/validate.mjs; FE/tests/unit/ai-writing-correction-skill.test.ts; harness/eval-writing-correction.mjs; sorted path + NUL + bytes + NUL SHA-256.",
+          "cwd": "FE",
+          "command": "npm test -- tests/unit/ai-writing-correction-skill.test.ts",
+          "summary": "Skill unit test on the 1.1.0 files: 6/6."
+        },
+        {
+          "requirement_id": "AI-008-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-25T10:08:09Z",
+          "revision": "acda95bb2814b7148f7044bdef1abdcb51d9fb27",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0d6b12c0a976bd03c754f8646ed86193ad88cb0f680a2c76494779c73e5b3e95",
+          "scope": ".agents/skills/writing-correction/CHANGELOG.md; .agents/skills/writing-correction/SKILL.md; .agents/skills/writing-correction/evals/README.md; .agents/skills/writing-correction/evals/outcome-v2.jsonl; .agents/skills/writing-correction/evals/trigger.jsonl; .agents/skills/writing-correction/references/correction-rules.md; .agents/skills/writing-correction/scripts/validate.mjs; .claude/skills/writing-correction/CHANGELOG.md; .claude/skills/writing-correction/SKILL.md; .claude/skills/writing-correction/evals/README.md; .claude/skills/writing-correction/evals/outcome-v2.jsonl; .claude/skills/writing-correction/evals/trigger.jsonl; .claude/skills/writing-correction/references/correction-rules.md; .claude/skills/writing-correction/scripts/validate.mjs; FE/tests/unit/ai-writing-correction-skill.test.ts; harness/eval-writing-correction.mjs; sorted path + NUL + bytes + NUL SHA-256.",
+          "cwd": ".",
+          "command": "node harness/eval-writing-correction.mjs trigger; node harness/eval-writing-correction.mjs outcome v2",
+          "procedure": "Run each prompt of evals/trigger.jsonl in a fresh session and record whether the skill loaded; correct the frozen cases of evals/outcome-v2.jsonl with and without the skill and score both.",
+          "summary": "claude-sonnet-5-6, Claude Code 2.1.112. Trigger 1.00/1.00 on 34 prompts; frozen set 29/30 with skill vs 27/30 without, one run each, gold reviewed before the run. docs/reviews/ai-008-skill-eval.md."
+        },
+        {
+          "requirement_id": "AI-008-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-25T10:08:32Z",
+          "revision": "acda95bb2814b7148f7044bdef1abdcb51d9fb27",
+          "working_tree": "dirty",
+          "diff_fingerprint": "0d6b12c0a976bd03c754f8646ed86193ad88cb0f680a2c76494779c73e5b3e95",
+          "scope": ".agents/skills/writing-correction/CHANGELOG.md; .agents/skills/writing-correction/SKILL.md; .agents/skills/writing-correction/evals/README.md; .agents/skills/writing-correction/evals/outcome-v2.jsonl; .agents/skills/writing-correction/evals/trigger.jsonl; .agents/skills/writing-correction/references/correction-rules.md; .agents/skills/writing-correction/scripts/validate.mjs; .claude/skills/writing-correction/CHANGELOG.md; .claude/skills/writing-correction/SKILL.md; .claude/skills/writing-correction/evals/README.md; .claude/skills/writing-correction/evals/outcome-v2.jsonl; .claude/skills/writing-correction/evals/trigger.jsonl; .claude/skills/writing-correction/references/correction-rules.md; .claude/skills/writing-correction/scripts/validate.mjs; FE/tests/unit/ai-writing-correction-skill.test.ts; harness/eval-writing-correction.mjs; sorted path + NUL + bytes + NUL SHA-256.",
+          "procedure": "Review of the script and its permissions by Codex at the owner's request, written up in docs/ai-skill-checklist.md section 3.",
+          "summary": "Recorded from that write-up, not rerun by the recorder. Accepted for local evaluation on sample data: the script reads two files and prints one line, with no writes, network or child processes. Limits: Read and Write are not path-restricted and read-only Bash runs.",
+          "cwd": "."
+        },
+        {
+          "requirement_id": "AI-008-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-25T10:11:22Z",
+          "revision": "acda95bb2814b7148f7044bdef1abdcb51d9fb27",
+          "working_tree": "dirty",
+          "diff_fingerprint": "d93bb7874174186411993d89d6ecdee5675151374d74f8253e9b87d44f424376",
+          "scope": ".agents/skills/writing-correction/CHANGELOG.md; .agents/skills/writing-correction/SKILL.md; .agents/skills/writing-correction/evals/README.md; .agents/skills/writing-correction/evals/outcome-v2.jsonl; .agents/skills/writing-correction/evals/trigger.jsonl; .agents/skills/writing-correction/references/correction-rules.md; .agents/skills/writing-correction/scripts/validate.mjs; .claude/skills/writing-correction/CHANGELOG.md; .claude/skills/writing-correction/SKILL.md; .claude/skills/writing-correction/evals/README.md; .claude/skills/writing-correction/evals/outcome-v2.jsonl; .claude/skills/writing-correction/evals/trigger.jsonl; .claude/skills/writing-correction/references/correction-rules.md; .claude/skills/writing-correction/scripts/validate.mjs; FE/tests/unit/ai-writing-correction-skill.test.ts; harness/eval-writing-correction.mjs; sorted path + NUL + bytes + NUL SHA-256.",
+          "cwd": "FE",
+          "command": "npm test -- tests/unit/ai-writing-correction-skill.test.ts",
+          "summary": "Skill unit test on the 1.1.1 script fix (exit code on old Node, stage, usage): 8/8. V2 and V3 evidence is for 1.1.0 and was not rerun."
         }
       ],
       "blocked_reason": null

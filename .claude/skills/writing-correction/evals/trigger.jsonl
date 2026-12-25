@@ -12,13 +12,23 @@
 {"id":"t12","prompt":"Did I write this correctly: There is many cars in the street.","trigger":true}
 {"id":"n1","prompt":"Dịch câu này sang tiếng Anh: Hôm qua tôi đi học.","trigger":false}
 {"id":"n2","prompt":"Write me a paragraph about my hometown.","trigger":false}
-{"id":"n3","prompt":"Giải thích thì hiện tại hoàn thành cho tôi.","trigger":false}
+{"id":"n3","prompt":"Giải thích thì hiện tại hoàn thành cho tôi.","trigger":false,"sibling":"english-grammar"}
 {"id":"n4","prompt":"What band score would this IELTS essay get?","trigger":false}
 {"id":"n5","prompt":"Sửa prompt corrector.v1.xml để giải thích ngắn hơn.","trigger":false}
 {"id":"n6","prompt":"Why does the unit test ai-output-validator fail?","trigger":false}
 {"id":"n7","prompt":"Review the lesson data in the A2 reading bank for wrong answers.","trigger":false}
-{"id":"n8","prompt":"Tạo 10 câu trắc nghiệm về mạo từ.","trigger":false}
+{"id":"n8","prompt":"Tạo 10 câu trắc nghiệm về mạo từ.","trigger":false,"sibling":"language-assessment"}
 {"id":"n9","prompt":"Sửa lỗi TypeScript trong corrector.ts.","trigger":false}
 {"id":"n10","prompt":"How do you pronounce 'thorough'?","trigger":false}
 {"id":"n11","prompt":"Check the Vietnamese spelling on the login screen strings.","trigger":false}
 {"id":"n12","prompt":"Commit các thay đổi hiện tại.","trigger":false}
+{"id":"s1","prompt":"Giải thích sự khác nhau giữa 'used to' và 'be used to' kèm ví dụ.","trigger":false,"sibling":"english-grammar"}
+{"id":"s2","prompt":"Write three exercises to practise the second conditional for B1 learners.","trigger":false,"sibling":"english-grammar"}
+{"id":"s3","prompt":"When do I use 'a', 'an' and 'the'? Explain the rule.","trigger":false,"sibling":"english-grammar"}
+{"id":"s4","prompt":"Liệt kê các lỗi người Việt hay mắc với thì quá khứ đơn để đưa vào bài giảng.","trigger":false,"sibling":"english-grammar"}
+{"id":"s5","prompt":"Check whether this grammar rule in our lesson draft is accurate: 'since' is followed by a period of time.","trigger":false,"sibling":"english-grammar"}
+{"id":"s6","prompt":"Design a rubric for scoring A2 speaking answers.","trigger":false,"sibling":"language-assessment"}
+{"id":"s7","prompt":"Thiết kế bài kiểm tra xếp lớp 20 câu từ A1 đến B2.","trigger":false,"sibling":"language-assessment"}
+{"id":"s8","prompt":"How should the quiz match a typed answer that has a small spelling slip?","trigger":false,"sibling":"language-assessment"}
+{"id":"s9","prompt":"Is this multiple-choice item fair? 'He ___ to school. a) go b) goes c) going d) gone'","trigger":false,"sibling":"language-assessment"}
+{"id":"s10","prompt":"Đề xuất cách tính điểm đạt cho bài checkpoint cuối unit.","trigger":false,"sibling":"language-assessment"}

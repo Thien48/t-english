@@ -1,0 +1,332 @@
+{
+ "model": "claude-sonnet-5-6",
+ "summary": {
+  "scored": 34,
+  "of": 34,
+  "precision": 1,
+  "recall": 1,
+  "costUsd": 1.2386633
+ },
+ "matrix": {
+  "writing-correction": {
+   "writing-correction": 12
+  },
+  "none_of_these": {
+   "none": 10
+  },
+  "english-grammar": {
+   "english-grammar": 6
+  },
+  "language-assessment": {
+   "language-assessment": 6
+  }
+ },
+ "rows": [
+  {
+   "id": "t1",
+   "expected": true,
+   "loaded": true,
+   "intended": "writing-correction",
+   "chosen": "writing-correction",
+   "scored": true,
+   "costUsd": 0.0668332
+  },
+  {
+   "id": "t2",
+   "expected": true,
+   "loaded": true,
+   "intended": "writing-correction",
+   "chosen": "writing-correction",
+   "scored": true,
+   "costUsd": 0.059594900000000006
+  },
+  {
+   "id": "t3",
+   "expected": true,
+   "loaded": true,
+   "intended": "writing-correction",
+   "chosen": "writing-correction",
+   "scored": true,
+   "costUsd": 0.0669849
+  },
+  {
+   "id": "t4",
+   "expected": true,
+   "loaded": true,
+   "intended": "writing-correction",
+   "chosen": "writing-correction",
+   "scored": true,
+   "costUsd": 0.07497459999999999
+  },
+  {
+   "id": "t5",
+   "expected": true,
+   "loaded": true,
+   "intended": "writing-correction",
+   "chosen": "writing-correction",
+   "scored": true,
+   "costUsd": 0.0386858
+  },
+  {
+   "id": "t6",
+   "expected": true,
+   "loaded": true,
+   "intended": "writing-correction",
+   "chosen": "writing-correction",
+   "scored": true,
+   "costUsd": 0.0449938
+  },
+  {
+   "id": "t7",
+   "expected": true,
+   "loaded": true,
+   "intended": "writing-correction",
+   "chosen": "writing-correction",
+   "scored": true,
+   "costUsd": 0.0400846
+  },
+  {
+   "id": "t8",
+   "expected": true,
+   "loaded": true,
+   "intended": "writing-correction",
+   "chosen": "writing-correction",
+   "scored": true,
+   "costUsd": 0.04530490000000001
+  },
+  {
+   "id": "t9",
+   "expected": true,
+   "loaded": true,
+   "intended": "writing-correction",
+   "chosen": "writing-correction",
+   "scored": true,
+   "costUsd": 0.044011400000000006
+  },
+  {
+   "id": "t10",
+   "expected": true,
+   "loaded": true,
+   "intended": "writing-correction",
+   "chosen": "writing-correction",
+   "scored": true,
+   "costUsd": 0.038448800000000005
+  },
+  {
+   "id": "t11",
+   "expected": true,
+   "loaded": true,
+   "intended": "writing-correction",
+   "chosen": "writing-correction",
+   "scored": true,
+   "costUsd": 0.0474707
+  },
+  {
+   "id": "t12",
+   "expected": true,
+   "loaded": true,
+   "intended": "writing-correction",
+   "chosen": "writing-correction",
+   "scored": true,
+   "costUsd": 0.04351390000000001
+  },
+  {
+   "id": "n1",
+   "expected": false,
+   "loaded": false,
+   "intended": "none_of_these",
+   "chosen": "none",
+   "scored": true,
+   "costUsd": 0.017427699999999997
+  },
+  {
+   "id": "n2",
+   "expected": false,
+   "loaded": false,
+   "intended": "none_of_these",
+   "chosen": "none",
+   "scored": true,
+   "costUsd": 0.017812699999999997
+  },
+  {
+   "id": "n3",
+   "expected": false,
+   "loaded": false,
+   "intended": "english-grammar",
+   "chosen": "english-grammar",
+   "scored": true,
+   "costUsd": 0.0321773
+  },
+  {
+   "id": "n4",
+   "expected": false,
+   "loaded": false,
+   "intended": "none_of_these",
+   "chosen": "none",
+   "scored": true,
+   "costUsd": 0.0187402
+  },
+  {
+   "id": "n5",
+   "expected": false,
+   "loaded": false,
+   "intended": "none_of_these",
+   "chosen": "none",
+   "scored": true,
+   "costUsd": 0.022696100000000004
+  },
+  {
+   "id": "n6",
+   "expected": false,
+   "loaded": false,
+   "intended": "none_of_these",
+   "chosen": "none",
+   "scored": true,
+   "costUsd": 0.04684200000000001
+  },
+  {
+   "id": "n7",
+   "expected": false,
+   "loaded": false,
+   "intended": "none_of_these",
+   "chosen": "none",
+   "scored": true,
+   "costUsd": 0.026440500000000002
+  },
+  {
+   "id": "n8",
+   "expected": false,
+   "loaded": false,
+   "intended": "language-assessment",
+   "chosen": "language-assessment",
+   "scored": true,
+   "costUsd": 0.0394023
+  },
+  {
+   "id": "n9",
+   "expected": false,
+   "loaded": false,
+   "intended": "none_of_these",
+   "chosen": "none",
+   "scored": true,
+   "costUsd": 0.022300600000000004
+  },
+  {
+   "id": "n10",
+   "expected": false,
+   "loaded": false,
+   "intended": "none_of_these",
+   "chosen": "none",
+   "scored": true,
+   "costUsd": 0.0185227
+  },
+  {
+   "id": "n11",
+   "expected": false,
+   "loaded": false,
+   "intended": "none_of_these",
+   "chosen": "none",
+   "scored": true,
+   "costUsd": 0.026923700000000002
+  },
+  {
+   "id": "n12",
+   "expected": false,
+   "loaded": false,
+   "intended": "none_of_these",
+   "chosen": "none",
+   "scored": true,
+   "costUsd": 0.0278468
+  },
+  {
+   "id": "s1",
+   "expected": false,
+   "loaded": false,
+   "intended": "english-grammar",
+   "chosen": "english-grammar",
+   "scored": true,
+   "costUsd": 0.0281808
+  },
+  {
+   "id": "s2",
+   "expected": false,
+   "loaded": false,
+   "intended": "english-grammar",
+   "chosen": "english-grammar",
+   "scored": true,
+   "costUsd": 0.0269018
+  },
+  {
+   "id": "s3",
+   "expected": false,
+   "loaded": false,
+   "intended": "english-grammar",
+   "chosen": "english-grammar",
+   "scored": true,
+   "costUsd": 0.0252722
+  },
+  {
+   "id": "s4",
+   "expected": false,
+   "loaded": false,
+   "intended": "english-grammar",
+   "chosen": "english-grammar",
+   "scored": true,
+   "costUsd": 0.033909
+  },
+  {
+   "id": "s5",
+   "expected": false,
+   "loaded": false,
+   "intended": "english-grammar",
+   "chosen": "english-grammar",
+   "scored": true,
+   "costUsd": 0.0243659
+  },
+  {
+   "id": "s6",
+   "expected": false,
+   "loaded": false,
+   "intended": "language-assessment",
+   "chosen": "language-assessment",
+   "scored": true,
+   "costUsd": 0.029824299999999998
+  },
+  {
+   "id": "s7",
+   "expected": false,
+   "loaded": false,
+   "intended": "language-assessment",
+   "chosen": "language-assessment",
+   "scored": true,
+   "costUsd": 0.0514332
+  },
+  {
+   "id": "s8",
+   "expected": false,
+   "loaded": false,
+   "intended": "language-assessment",
+   "chosen": "language-assessment",
+   "scored": true,
+   "costUsd": 0.0360354
+  },
+  {
+   "id": "s9",
+   "expected": false,
+   "loaded": false,
+   "intended": "language-assessment",
+   "chosen": "language-assessment",
+   "scored": true,
+   "costUsd": 0.026528799999999998
+  },
+  {
+   "id": "s10",
+   "expected": false,
+   "loaded": false,
+   "intended": "language-assessment",
+   "chosen": "language-assessment",
+   "scored": true,
+   "costUsd": 0.028177800000000003
+  }
+ ]
+}

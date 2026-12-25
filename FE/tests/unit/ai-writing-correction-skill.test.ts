@@ -64,9 +64,24 @@ describe("writing-correction skill", () => {
 
   it("accepts a good answer and names why it rejects a bad one", () => {
     expect(run("Yesterday I go to school.", ok("I go", "I went"))).toEqual({ code: 0, result: { ok: true } });
-    expect(run("Yesterday I go to school.", ok("he go", "he went"))).toEqual({ code: 1, result: { ok: false, reason: "quote_not_in_text", correctionIndex: 0 } });
-    expect(run("Yesterday I go to school.", "Looks fine!")).toEqual({ code: 1, result: { ok: false, reason: "not_json" } });
-    expect(run("   ", ok("I go", "I went"))).toEqual({ code: 1, result: { ok: false, reason: "empty_text" } });
+    expect(run("Yesterday I go to school.", ok("he go", "he went"))).toEqual({ code: 1, result: { ok: false, stage: "output", reason: "quote_not_in_text", correctionIndex: 0 } });
+    expect(run("Yesterday I go to school.", "Looks fine!")).toEqual({ code: 1, result: { ok: false, stage: "output", reason: "not_json" } });
+    expect(run("   ", ok("I go", "I went"))).toEqual({ code: 1, result: { ok: false, stage: "input", reason: "empty_text" } });
+  });
+
+  it("says how to call it when an argument is missing", () => {
+    let failed: { status: number; stdout: string } | undefined;
+    try {
+      execFileSync(process.execPath, [path.join(skill, "scripts/validate.mjs")], { encoding: "utf8" });
+    } catch (error) {
+      failed = error as { status: number; stdout: string };
+    }
+    expect(failed?.status).toBe(2);
+    expect(JSON.parse(failed!.stdout)).toMatchObject({ reason: "cannot_check", code: "usage", usage: expect.stringContaining("<answer-file>") });
+  });
+
+  it("states the Node versions the app declares", () => {
+    expect(read(skill, "SKILL.md")).toContain(`\`${JSON.parse(read(root, "FE/package.json")).engines.node}\``);
   });
 
   it("reports that it could not check without echoing the learner's text", () => {

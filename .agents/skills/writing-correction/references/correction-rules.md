@@ -39,4 +39,4 @@ Same rules as `FE/src/server/ai/prompts/corrector.v1.xml`. Limits and names come
 | `unsafe_content` | Remove links, markup and hidden characters |
 | `too_long` | Shorten the answer |
 
-An input code (`empty_text`, `text_too_long`, `invalid_characters`) is not fixable by you: tell the learner and stop.
+A rejection with `"stage":"input"` (`empty_text`, `text_too_long`, `invalid_characters`) is not fixable by you: tell the learner and stop.
