@@ -6,6 +6,8 @@ import { WritingPractice } from "@/features/writing/writing-practice";
 import { examWritingTasks } from "@/features/writing/exam-writing-tasks";
 import { writingExamCopy } from "@/i18n/writing-exam";
 import { writingCopy } from "@/i18n/writing";
+import { writingFeedbackCopy } from "@/i18n/writing-feedback";
+import { ExamWritingSession } from "@/features/writing/exam-writing-session";
 import type { LongTask, PictureTask } from "@/features/writing/exam-writing";
 
 // WRITING-003-AC1..AC3: picture sentences, the planner/word count/timer/checklist/model flow, and drafts that never leave the page.
@@ -140,4 +142,24 @@ it("the optional timer counts down and says when time is up without locking the 
   const answer = screen.getByRole("textbox", { name: e.answer });
   fireEvent.change(answer, { target: { value: "Still writing after the time." } });
   expect(answer).toHaveValue("Still writing after the time.");
+});
+
+it("offers AI feedback only when the build enables it, and drops it with the draft (AI-019)", async () => {
+  const f = writingFeedbackCopy.vi; const long = examWritingTasks.find(item => item.kind !== "picture")!;
+  const off = render(<LocaleProvider><ExamWritingSession task={long} onBack={() => {}} /></LocaleProvider>);
+  expect(screen.queryByRole("heading", { name: f.title })).toBeNull(); expect(screen.getByText(e.draftNote)).toBeVisible();
+  off.unmount(); vi.stubEnv("NEXT_PUBLIC_WRITING_FEEDBACK", "true");
+  const text = "I go there.";
+  vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => Response.json(String(input).endsWith("/csrf") ? { headerName: "X-CSRF-TOKEN", token: "t" }
+    : { status: "ok", reviewedText: text, corrections: [{ id: "1", start: 2, end: 4, quote: "go", corrected: "went", category: "grammar", explanation: "x" }], level: null, upgrade: null, vocabulary: [] })));
+  const user = userEvent.setup(); render(<LocaleProvider><ExamWritingSession task={long} onBack={() => {}} /></LocaleProvider>);
+  expect(screen.getByText(f.draftNote)).toBeVisible();
+  await user.type(screen.getByRole("textbox", { name: e.answer }), text);
+  await user.click(screen.getByRole("checkbox", { name: f.consent })); await user.click(screen.getByRole("button", { name: f.correct }));
+  await user.click(await screen.findByRole("button", { name: f.correction(1, "go") }));
+  expect(screen.getByRole("heading", { name: `1. ${f.category.grammar}` })).toHaveFocus();
+  await user.click(screen.getByRole("button", { name: e.deleteDraft }));
+  expect(screen.queryByRole("button", { name: f.correction(1, "go") })).toBeNull();
+  expect(screen.getByRole("textbox", { name: e.answer })).toHaveValue("");
+  vi.unstubAllEnvs();
 });

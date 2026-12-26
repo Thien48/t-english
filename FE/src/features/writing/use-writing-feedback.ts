@@ -3,6 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { ApiError, apiWrite } from "@/lib/api-client";
 import { feedbackPath, type FeedbackRequest, type FeedbackResponse } from "./feedback-contract";
 
+/** A little longer than the 120 s the orchestrator allows itself, so its own answer arrives first. */
+const timeoutMs = 130_000;
+
 export type FeedbackState =
   | { kind: "idle" | "loading" | "cancelled" }
   | { kind: "result"; value: FeedbackResponse; submittedText: string }
@@ -25,8 +28,7 @@ export function useWritingFeedback() {
     controller.current = current;
     setState({ kind: "loading" });
     try {
-      // The coordinator adds timeoutMs to apiWrite; use its default until that change lands.
-      const value = await apiWrite<FeedbackResponse>("POST", feedbackPath, request, { signal: current.signal });
+      const value = await apiWrite<FeedbackResponse>("POST", feedbackPath, request, { signal: current.signal, timeoutMs });
       if (controller.current === current) { setState({ kind: "result", value, submittedText: request.text }); return value; }
     } catch (error) {
       if (controller.current !== current || current.signal.aborted) return;

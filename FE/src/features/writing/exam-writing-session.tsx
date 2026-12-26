@@ -17,7 +17,8 @@ import { lessonStepsCopy } from "@/i18n/lesson-steps";
 import { writingCopy } from "@/i18n/writing";
 import { writingExamCopy } from "@/i18n/writing-exam";
 import { writingFeedbackCopy } from "@/i18n/writing-feedback";
-import { WritingFeedback } from "./writing-feedback";
+import { openQuickDictionary } from "@/features/vocabulary/components/quick-dictionary-button";
+import { WritingFeedback, writingFeedbackEnabled } from "./writing-feedback";
 import { checkDraft, checkPictureSentence, countWords, criteria, type Chart, type DraftCheck, type ExamWritingTask, type LongTask, type PictureResult, type PictureTask, type SentenceIssue } from "./exam-writing";
 import styles from "./writing-practice.module.css";
 
@@ -36,7 +37,7 @@ export function ExamWritingSession({ task, onBack }: { task: ExamWritingTask; on
       <p className={styles.hint}>{e.instructions[task.kind]}</p>
       {content !== "en" && <p className={styles.hint} lang={content}>{localizedText(task.brief, content)}</p>}
     </header>
-    <p className={styles.draftNote}>{task.kind === "picture" ? e.draftNote : writingFeedbackCopy[locale].draftNote}</p>
+    <p className={styles.draftNote}>{task.kind === "picture" || !writingFeedbackEnabled() ? e.draftNote : writingFeedbackCopy[locale].draftNote}</p>
     <Timer minutes={task.minutes} />
     {task.kind === "picture" ? <PictureSession task={task} /> : <LongSession task={task} />}
   </section>;
@@ -179,7 +180,8 @@ function LongSession({ task }: { task: LongTask }) {
         <button type="button" className={styles.secondary} onClick={() => setChecks(checkDraft(text, task))}><Check size={17} aria-hidden="true" />{e.checkDraft}</button>
         <button type="button" className={styles.secondary} disabled={!text && plan.every(item => !item)} onClick={deleteDraft}><Trash2 size={17} aria-hidden="true" />{e.deleteDraft}</button>
       </div>
-      <WritingFeedback key={draftNumber} draft={text} onDraftChange={setText} level={task.level} reviewing={reviewing} onReviewChange={setReviewing} />
+      {writingFeedbackEnabled() && <WritingFeedback key={draftNumber} draft={text} onDraftChange={setText} level={task.level} reviewing={reviewing} onReviewChange={setReviewing}
+        onLookUp={word => openQuickDictionary(document.activeElement instanceof HTMLElement ? document.activeElement : null, word)} />}
       <p role="status" className={styles.hint}>{notice}</p>
       {checks && <div className={styles.issues} role="region" aria-label={e.draftChecks}>
         <h3>{e.draftChecks}</h3>

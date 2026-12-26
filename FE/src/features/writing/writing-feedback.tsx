@@ -12,6 +12,9 @@ import { UpgradeView } from "./upgrade-view";
 import { useWritingFeedback } from "./use-writing-feedback";
 import styles from "./writing-feedback.module.css";
 
+/** Off unless the build turns it on: the only provider so far is refused in production (AI-003). Display only, the server decides. */
+export const writingFeedbackEnabled = () => process.env.NEXT_PUBLIC_WRITING_FEEDBACK === "true";
+
 type Working = { text: string; corrections: readonly FeedbackCorrection[] };
 
 export function WritingFeedback({ draft, onDraftChange, level, reviewing, onReviewChange, onLookUp }: {
