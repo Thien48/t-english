@@ -31,7 +31,7 @@ function setup(script: readonly FakeStep[], changes: Partial<AiCallDependencies>
 
 it("passes explanation language and exercise context to distinct worker prompts with enough output room", async () => {
   const { ai, provider } = setup([plan(tasks), ...Object.values(values)]);
-  await runWritingFeedback({ ai, model, limits: { maxConcurrency: 1 } }, input);
+  await runWritingFeedback({ ai, model, limits: { maxConcurrency: 1, maxEvaluations: 0 } }, input);
   for (const call of provider.calls.slice(1)) {
     expect(call.system).toContain("Vietnamese");
     expect(call.messages[0].content).toContain("exercise level: A2");
@@ -80,7 +80,7 @@ it.each(["not_english", "not_a_writing_sample", "unreadable"] as const)("ends on
 
 it("uses the default assessable plan for an invalid plan answer", async () => {
   const { ai, provider } = setup([reply({ assessment: "impossible", tasks }), ...Object.values(values)]);
-  expect(await runWritingFeedback({ ai, model, limits: { maxConcurrency: 1 } }, input)).toMatchObject({ ok: true, response: { status: "no_errors" } });
+  expect(await runWritingFeedback({ ai, model, limits: { maxConcurrency: 1, maxEvaluations: 0 } }, input)).toMatchObject({ ok: true, response: { status: "no_errors" } });
   expect(provider.calls).toHaveLength(5);
 });
 
@@ -199,4 +199,24 @@ it("drops vocabulary notes about words the learner did not write", async () => {
   const { ai } = setup([plan([{ part: "errors", section: 1 }, { part: "vocabulary" }]), values.errors, report]);
   const result = await runWritingFeedback({ ai, model, limits: { maxConcurrency: 1 } }, input);
   expect(result.ok && "vocabulary" in result.response && result.response.vocabulary.map(note => note.word)).toEqual(["School"]);
+});
+
+const score = (value: number) => ({ score: value, reason: "Evidence." });
+const scored = (value: number) => reply({ explanationCorrectness: score(value), meaningPreservation: score(value), oneLevelUpgrade: score(value), learnerClarity: score(value) });
+const better = reply({ explanations: [], levelReason: "Clearer reason.", upgrade: { targetLevel: "B1", text: "Yesterday I went to school and met my friend.", lessons: [{ phrase: "met my friend", why: "Natural verb." }] } });
+
+it("evaluates and revises inside the run, ships the best draft and reports each step", async () => {
+  const worse = reply({ explanations: [], levelReason: "Worse.", upgrade: { targetLevel: "B1", text: "Yesterday I went there.", lessons: [{ phrase: "went there", why: "Short." }] } });
+  const { ai, provider } = setup([plan(tasks), ...Object.values(values), scored(2), better, scored(3), worse, scored(2)]);
+  const events: string[] = [];
+  const result = await runWritingFeedback({ ai, model, limits: { maxConcurrency: 1 }, sink: event => events.push(`${event.step}:${event.phase}:${event.attempt ?? ""}:${event.status ?? ""}`) }, input);
+  expect(result).toMatchObject({ ok: true, calls: 10, response: { status: "no_errors", level: { reason: "Clearer reason." }, upgrade: { text: "Yesterday I went to school and met my friend." } } });
+  expect(provider.remaining()).toBe(0);
+  expect(events.filter(event => /^(evaluate|revise):end/.test(event))).toEqual(["evaluate:end:1:below_threshold", "revise:end:2:ok", "evaluate:end:2:below_threshold", "revise:end:3:ok", "evaluate:end:3:below_threshold"]);
+});
+
+it("keeps the merged answer when the evaluator is down", async () => {
+  const { ai } = setup([plan(tasks), ...Object.values(values), fakeFailure("overloaded")]);
+  expect(await runWritingFeedback({ ai, model, limits: { maxConcurrency: 1, maxRetries: 0 } }, input)).toMatchObject({ ok: true,
+    response: { status: "no_errors", upgrade: { text: "Yesterday I went to school and saw my friend." } } });
 });

@@ -12,13 +12,13 @@ import { renderPrompt, unescapeFromPrompt } from "../prompts/renderer";
 import type { Correction } from "../schemas/writing-feedback";
 import { aggregate } from "./aggregate";
 import { locateCorrections } from "./locate";
+import { improve } from "./optimize";
 import { makePlan, type Task } from "./planner";
 import { routeGoal } from "./router";
 import { RunBudget } from "./run-budget";
 import { orchestratorLimits, type OrchestratorDependencies, type OrchestratorEvent, type OrchestratorResult, type RunWritingFeedback, type StopReason } from "./types";
 import { runWorker, type WorkerResult } from "./workers";
 
-type InternalOptions = Readonly<{ /** Evaluator loop can be attached after aggregation. */ improve?: (response: FeedbackResponse) => Promise<FeedbackResponse> }>;
 const safe = (value: string) => !hasHiddenCharacters(value) && !hasLinkOrMarkup(value);
 
 async function fallback(budget: RunBudget, model: string, text: string, locale: "en" | "vi" | "es", tasks: readonly Task[]): Promise<FeedbackResponse | null> {
@@ -56,8 +56,7 @@ function emitter(deps: OrchestratorDependencies, runId: string) {
   };
 }
 
-export const runWritingFeedback = (async (deps: OrchestratorDependencies, request: Omit<FeedbackRequest, "consent">,
-  options?: InternalOptions): Promise<OrchestratorResult> => {
+export const runWritingFeedback = (async (deps: OrchestratorDependencies, request: Omit<FeedbackRequest, "consent">): Promise<OrchestratorResult> => {
   let budget: RunBudget | undefined;
   const runId = randomUUID();
   const emit = emitter(deps, runId);
@@ -131,8 +130,14 @@ export const runWritingFeedback = (async (deps: OrchestratorDependencies, reques
     emit("merge", "start");
     const response = aggregate(text, tasks, results);
     emit("merge", "end", { status: response.status });
-    const improved = !budget.stopped && options?.improve ? await options.improve(response) : response;
-    return done(improved);
+    // Improvement is optional: whatever happens here, the merged answer is already good enough to show.
+    let best = response;
+    try {
+      best = (await improve(budget, deps.model, { learnerText: text, level: request.level, locale: request.locale }, response,
+        (step, phase, version, status) => emit(step, phase, { attempt: version + 1, ...(status ? { status } : {}) }))).response;
+    } catch { /* keep the merged answer */ }
+    if (deps.signal?.aborted) return failed("cancelled");
+    return done(best);
   } catch {
     return failed(budget?.stopped ?? "provider_failed");
   }

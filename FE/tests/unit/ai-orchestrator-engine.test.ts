@@ -34,7 +34,7 @@ function setup(script: readonly FakeStep[], changes: Partial<AiCallDependencies>
 
 it("routes explicit goals in code and trims reviewed text", async () => {
   const { ai, provider } = setup([plan, empty, level, upgrade, vocab]);
-  const result = await runWritingFeedback({ ai, model, limits: { maxConcurrency: 1 } }, { ...input, text: `  ${text}  ` });
+  const result = await runWritingFeedback({ ai, model, limits: { maxConcurrency: 1, maxEvaluations: 0 } }, { ...input, text: `  ${text}  ` });
   expect(result.ok && result.response.status).toBe("no_errors");
   if (result.ok && "reviewedText" in result.response) expect(result.response.reviewedText).toBe(text);
   expect(provider.calls).toHaveLength(5);
