@@ -90,3 +90,13 @@ it("keeps long definitions within a third of the daily budget and fills the rest
   await service.senses(client, "run", "vi");
   expect(translations()).toHaveLength(6);
 });
+
+it("returns the first sense only when asked, with the same ids for the others", async () => {
+  const { service } = setup(["operate"]);
+  const usual = await service.senses(client, "run", "vi");
+  const all = await service.senses(client, "run", "vi", true);
+  expect(usual.senses.map(s => s.definition)).toEqual(["operate"]);
+  expect(all.senses.map(s => s.definition)).toEqual(["primary", "operate"]);
+  expect(all.senses[1].id).toBe(usual.senses[0].id);
+  expect(all.senses[0]).toMatchObject({ homograph: 0, ipa: "/rʌn/" });
+});

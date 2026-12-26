@@ -55,7 +55,9 @@ export async function handleSenses(request: Request, ctx: AuthContext, deps: Dic
   try {
     const { term, locale } = params(request);
     if (term === null) throw new InvalidWordError();
+    const primary = new URL(request.url).searchParams.get("primary");
+    if (primary !== null && primary !== "include") throw new InvalidWordError();
     const client: Client = { scope: "dictionary-user", id: guard.auth.principal.userId };
-    return Response.json(await deps.service.senses(client, term, locale), { headers: { "Cache-Control": "no-store" } });
+    return Response.json(await deps.service.senses(client, term, locale, primary === "include"), { headers: { "Cache-Control": "no-store" } });
   } catch (error) { return wordProblemResponse(error); }
 }

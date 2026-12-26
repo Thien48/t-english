@@ -24,6 +24,7 @@
   cursor: pointer;
 }
 .root.root [data-sense-card] > summary::-webkit-details-marker { display: none; }
+.root.root [data-sense-word] { margin: 16px 0 0; font-weight: 600; }
 .root [data-sense-number] { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--action); color: var(--on-action); font-size: 12px; font-weight: 700; }
 .root [data-sense-part] { color: var(--accent); font-weight: 700; }
 .root [data-sense-heading] { min-width: 0; line-height: 1.55; }

@@ -104,8 +104,8 @@ it("keeps different words apart and reuses a word across interface languages", a
     fireEvent(details, new Event("toggle"));
   }
   await waitFor(() => expect(request).toHaveBeenCalledTimes(2));
-  await waitFor(() => expect(client.getQueryData(["dictionary", "senses", "run"])).toBeDefined());
-  expect(client.getQueryData(["dictionary", "senses", "walk"])).toBeDefined();
+  await waitFor(() => expect(client.getQueryData(["dictionary", "senses", "run", false])).toBeDefined());
+  expect(client.getQueryData(["dictionary", "senses", "walk", false])).toBeDefined();
   fireEvent.click(screen.getByRole("button", { name: "English" }));
   await waitFor(() => expect(screen.getAllByText("No additional meanings available.")).toHaveLength(2));
   expect(request).toHaveBeenCalledTimes(2);
@@ -118,4 +118,36 @@ it("does not offer to load a translation that is never made for a definition ove
   await screen.findByText("Chưa tải được nghĩa tiếng Việt.");
   expect(screen.queryByRole("button", { name: "Tải bản dịch còn thiếu" })).not.toBeInTheDocument();
   done();
+});
+
+const lesson = { meaningEn: "To go fast on foot", sourceTitle: "Unit 3" };
+it.each([
+  ["a lesson word asks for the first dictionary sense", lesson, true, ["To move swiftly", "To operate"]],
+  ["a lesson word does not repeat the meaning it already shows", { meaningEn: "to move  Swiftly", sourceTitle: "Unit 3" }, true, ["To operate"]],
+  ["a word saved from the dictionary leaves it out", { meaningEn: "To move swiftly", sourceTitle: "Dictionary API" }, false, ["To operate"]],
+])("%s", async (_name, saved, includes, shown) => {
+  const all = ["To move swiftly", "To operate"].map(definition => ({ id: definition, partOfSpeech: "verb", definition, example: "", translation: "x" }));
+  const request = vi.fn(async (url: string) => Response.json({ senses: url.includes("primary=include") ? all : all.slice(1) }));
+  vi.stubGlobal("fetch", request);
+  const client = new QueryClient();
+  const view = render(<QueryClientProvider client={client}><LocaleProvider><DictionarySenses term="run" saved={saved} initiallyExpanded /></LocaleProvider></QueryClientProvider>);
+  await screen.findByText("To operate");
+  expect(request.mock.calls[0][0].includes("primary=include")).toBe(includes);
+  expect([...view.container.querySelectorAll("[data-sense-heading] > span:last-child")].map(node => node.textContent)).toEqual(shown);
+  view.unmount(); client.clear(); vi.unstubAllGlobals();
+});
+
+it("labels words that share a spelling, and nothing when there is only one word", async () => {
+  const sense = (id: string, homograph: number, ipa: string) => ({ id, homograph, ipa, partOfSpeech: "noun", definition: id, example: "", translation: "x" });
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => Response.json({ senses: url.includes("term=lead") ? [sense("guide", 1, "/liːd/"), sense("front", 1, "/liːd/"), sense("metal", 2, "/lɛd/")] : [sense("operate", 0, "/rʌn/")] })));
+  const client = new QueryClient();
+  const show = (term: string) => render(<QueryClientProvider client={client}><LocaleProvider><DictionarySenses term={term} initiallyExpanded /></LocaleProvider></QueryClientProvider>);
+  const lead = show("lead");
+  await screen.findByText("metal");
+  expect([...lead.container.querySelectorAll("[data-sense-word]")].map(node => node.textContent)).toEqual(["Từ 1 · /liːd/", "Từ 2 · /lɛd/"]);
+  lead.unmount();
+  const run = show("run");
+  await screen.findByText("operate");
+  expect(run.container.querySelector("[data-sense-word]")).toBeNull();
+  run.unmount(); client.clear(); vi.unstubAllGlobals();
 });

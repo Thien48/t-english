@@ -75,7 +75,10 @@ it("requires a session, CSRF, consent, valid text and bounded, correctly typed a
   expect(stub.calls).toEqual([]); // nothing invalid ever reaches the provider
   const noStore = await call("/api/v1/me/pronunciation-feedback", a, { method: "DELETE", overrides: { pronunciation: deps } });
   expect([noStore.status, noStore.headers.get("cache-control")]).toEqual([204, "no-store"]);
-  expect((await call("/api/v1/me/pronunciation-feedback", a, { method: "GET", overrides: { pronunciation: deps } })).status).toBe(405);
+  const availability = await call("/api/v1/me/pronunciation-feedback", a, { method: "GET", overrides: { pronunciation: deps } });
+  expect([availability.status, await availability.json()]).toEqual([200, { available: true }]);
+  expect((await call("/api/v1/me/pronunciation-feedback", null, { method: "GET", overrides: { pronunciation: deps } })).status).toBe(401);
+  expect((await call("/api/v1/me/pronunciation-feedback", a, { method: "PUT", overrides: { pronunciation: deps } })).status).toBe(405);
   expect((await call("/api/v1/me/pronunciation-feedback", null, { method: "DELETE", overrides: { pronunciation: deps } })).status).toBe(403);
 });
 

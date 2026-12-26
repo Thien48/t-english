@@ -3,12 +3,12 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown, X, ArrowLeft } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
-import { DictionarySenses } from "./dictionary-senses";
+import { DictionarySenses, type SavedMeaning } from "./dictionary-senses";
 import popup from "./word-details.module.css";
 import styles from "./word-notebook.module.css";
 
-export function WordDetails({ term, children, actions, primary, initiallyExpanded = false }: {
-  term: string; children: ReactNode; actions: ReactNode; primary: ReactNode; initiallyExpanded?: boolean;
+export function WordDetails({ term, saved, children, actions, primary, initiallyExpanded = false }: {
+  term: string; saved: SavedMeaning; children: ReactNode; actions: ReactNode; primary: ReactNode; initiallyExpanded?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [desktopExpanded, setDesktopExpanded] = useState(initiallyExpanded);
@@ -29,7 +29,7 @@ export function WordDetails({ term, children, actions, primary, initiallyExpande
   return <>
     <details className={styles.desktopDetails} open={desktopExpanded} onToggle={event => setDesktopExpanded(event.currentTarget.open)}>
       <summary>{desktopExpanded ? copy[5] : copy[0]}<ChevronDown size={16} aria-hidden="true" /></summary>
-      <div className={styles.expandedContent}>{children}<DictionarySenses term={term} /></div>
+      <div className={styles.expandedContent}>{children}<DictionarySenses term={term} saved={saved} /></div>
     </details>
     <button className={`${styles.mobileDetails} ${popup.trigger}`} type="button" aria-label={copy[0]} aria-haspopup="dialog" onClick={() => { setTab("primary"); setOpen(true); }}><ChevronDown size={18} aria-hidden="true" /></button>
     {open && createPortal(<dialog ref={dialog} className={`${styles.sheet} ${popup.dialog}`} aria-label={term} onCancel={() => setOpen(false)} onClick={event => {
@@ -50,7 +50,7 @@ export function WordDetails({ term, children, actions, primary, initiallyExpande
       </div>
       </header>
       <div className={popup.body} role="tabpanel" id={id + "panel"} aria-labelledby={id + tab} tabIndex={0}>
-        {tab === "primary" ? <>{primary}{children}</> : <DictionarySenses term={term} initiallyExpanded />}
+        {tab === "primary" ? <>{primary}{children}</> : <DictionarySenses term={term} saved={saved} initiallyExpanded />}
       </div>
       <footer className={popup.footer}><button className={styles.backToList} type="button" onClick={() => setOpen(false)}><ArrowLeft size={16} aria-hidden="true" />{copy[4]}</button></footer>
     </dialog>, document.body)}

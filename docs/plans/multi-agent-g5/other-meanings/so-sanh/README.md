@@ -120,6 +120,8 @@ Bản gốc của hai bên: [cach-a.patch](do-luong/cach-a.patch), [cach-b.patch
 
 **Chưa chạy:** toàn bộ unit test, toàn bộ test trình duyệt, vòng test server trên database mới tinh (runner dừng ở test phát âm), và dịch vụ từ điển thật.
 
+**Sửa thêm sau phép đo, không tính vào điểm của A hay B:** từ lưu từ bài đọc hoặc Unit Words giờ có đủ nghĩa từ điển; từ viết giống nhau nhưng khác gốc được tách thành "Từ 1", "Từ 2" kèm phiên âm; test phát âm được cập nhật theo API hiện tại. Sau các sửa này test server đạt 207/207 trên cả hai vòng database. Ảnh và code trong trang này là bản trước khi sửa thêm.
+
 ## 6. Giới hạn của phép đo
 
 - Mỗi bên chỉ sửa code một lần, trên một đề tài. Đây là một ví dụ, chưa phải kết luận chung.

@@ -16,7 +16,9 @@ export type DictionaryEntry = Readonly<{
   exampleTranslation: string; partOfSpeech: string;
 }>;
 export type Sense = Readonly<{ id: string; entryId: string; partOfSpeech: string; definition: string; example: string; sourceUrl: string;
-  licenseName: string; licenseUrl: string; translation: string; translationSource: string }>;
+  licenseName: string; licenseUrl: string; translation: string; translationSource: string;
+  /** Position among provider entries with the same spelling (lead /liːd/ is 1, lead /lɛd/ is 2); 0 when there is only one. */
+  homograph: number; ipa: string }>;
 export type Senses = Readonly<{ term: string; senses: readonly Sense[]; sourceUrl: string; licenseName: string; licenseUrl: string }>;
 
 /** Spring WordProblem: an HTTP status plus a client-safe message. */
@@ -256,7 +258,11 @@ export function createDictionaryService(deps: { limiter: Limiter; provider: Dict
     return results;
   }
 
-  async function senses(client: Client, raw: unknown, locale: string): Promise<Senses> {
+  /**
+   * The first dictionary sense is left out by default: a word saved from the dictionary already shows it. A word saved from
+   * a lesson has its own meaning, so its caller asks for the first sense too.
+   */
+  async function senses(client: Client, raw: unknown, locale: string, includePrimary = false): Promise<Senses> {
     if (!LOCALES.has(locale)) throw new InvalidWordError("Unsupported locale.");
     const primary = await lookup(client, raw, "en");
     const source = { sourceUrl: primary.sourceUrl, licenseName: primary.licenseName, licenseUrl: primary.licenseUrl };
@@ -265,6 +271,7 @@ export function createDictionaryService(deps: { limiter: Limiter; provider: Dict
     if (response.status !== 200 || !Array.isArray(response.body)) throw new WordProblem(503, "Dictionary unavailable.");
     const found = new Map<string, Sense>();
     let primaryEntryId: string | null = null;
+    const entryIds = new Map<string, number>();
     for (const entry of response.body) {
       const signatures = new Set<string>();
       for (const meaning of list(record(entry)?.meanings)) for (const definition of list(record(meaning)?.definitions)) {
@@ -276,7 +283,8 @@ export function createDictionaryService(deps: { limiter: Limiter; provider: Dict
         const text = field(definition, "definition", 2000);
         const part = field(meaning, "partOfSpeech", 100);
         if (!text.trim()) continue;
-        if (text === primary.meaningEn) {
+        if (!entryIds.has(entryId)) entryIds.set(entryId, entryIds.size + 1);
+        if (!includePrimary && text === primary.meaningEn) {
           primaryEntryId ??= entryId;
           if (primaryEntryId === entryId) continue;
         }
@@ -285,14 +293,14 @@ export function createDictionaryService(deps: { limiter: Limiter; provider: Dict
           const license = record(entry)?.license;
           found.set(senseIdentity, { id: nameUuid(senseIdentity), entryId, partOfSpeech: part, definition: text, example: field(definition, "example", 600),
             sourceUrl: "https://dictionaryapi.dev/", licenseName: field(license, "name", 120), licenseUrl: safeSource(field(license, "url", 500)),
-            translation: "", translationSource: "" });
+            translation: "", translationSource: "", homograph: 0, ipa: ipaFrom([entry]) });
         }
       }
     }
     const translations = await translateSenses([...found.values()].map(sense => sense.definition));
     const result = [...found.values()].map(sense => {
       const vietnamese = translations.get(sense.definition) ?? "";
-      return { ...sense, translation: vietnamese, translationSource: vietnamese ? "MyMemory" : "" };
+      return { ...sense, translation: vietnamese, translationSource: vietnamese ? "MyMemory" : "", homograph: entryIds.size > 1 ? entryIds.get(sense.entryId)! : 0 };
     });
     return { term: primary.term, senses: result, ...source };
   }

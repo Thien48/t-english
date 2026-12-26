@@ -202,6 +202,9 @@ it("keeps /senses private: 401 anonymous, forged cookie 401, 200 for a learner, 
   const response = await call("/api/v1/dictionary/senses?term=run", d, { headers: { cookie: user.cookie } });
   expect(response.status).toBe(200);
   expect((await response.json()).senses).toHaveLength(1);
+  const all = await call("/api/v1/dictionary/senses?term=run&primary=include", d, { headers: { cookie: user.cookie } });
+  expect((await all.json()).senses).toHaveLength(2);
+  expect((await call("/api/v1/dictionary/senses?term=run&primary=yes", d, { headers: { cookie: user.cookie } })).status).toBe(400);
   const adminOnly = await session(["ADMIN"]);
   // Like Spring, an account without a USER row receives the mandatory USER role, so an ADMIN-only row still reaches its own bucket.
   expect((await call("/api/v1/dictionary/senses?term=run", d, { headers: { cookie: adminOnly.cookie } })).status).toBe(200);
@@ -274,6 +277,7 @@ it("keeps homograph entries apart, caches sense translations, and keeps the orig
   const first = await service.senses(learner("h1"), "lead", "vi");
   const ids = first.senses.map(s => s.entryId);
   expect(new Set(ids).size).toBe(2);
+  expect(first.senses.map(s => [s.definition, s.homograph, s.ipa])).toEqual([["be first", 1, "/liːd/"], ["a metal", 2, "/lɛd/"], ["guide", 2, "/lɛd/"]]);
   expect(first.senses.filter(s => s.definition === "guide")).toHaveLength(1); // primary "guide" belongs to entry 1 and is skipped there only
   expect(new Set(first.senses.map(s => s.id)).size).toBe(first.senses.length);
   const before = stub.calls.filter(c => c.startsWith("tr:vi:")).length;
