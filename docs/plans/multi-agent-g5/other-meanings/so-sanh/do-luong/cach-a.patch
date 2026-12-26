@@ -1,0 +1,568 @@
+diff --git a/FE/src/features/vocabulary/components/dictionary-senses.tsx b/FE/src/features/vocabulary/components/dictionary-senses.tsx
+index 141ada1..0069c8b 100644
+--- a/FE/src/features/vocabulary/components/dictionary-senses.tsx
++++ b/FE/src/features/vocabulary/components/dictionary-senses.tsx
+@@ -1,37 +1,67 @@
+ "use client";
++import Link from "next/link";
+ import { ChevronDown, Quote } from "lucide-react";
+ import { useState } from "react";
+ import { useQuery } from "@tanstack/react-query";
+ import { useLocale } from "@/i18n/locale-provider";
++import popup from "./word-details.module.css";
+ import styles from "./word-notebook.module.css";
+ import { normalizeTerm, safeWordSource, WordApiError } from "../word-notes-api";
+ 
+ type Senses = { senses: { id: string; partOfSpeech: string; definition: string; example: string; translation?: string; translationSource?: string; sourceUrl?: string; licenseName?: string; licenseUrl?: string }[]; sourceUrl: string; licenseName: string; licenseUrl: string };
++
++/** Longer than the server's worst case (dictionary calls plus the translation window). */
++const TIMEOUT_MS = 30_000;
++const NONE: Senses = { senses: [], sourceUrl: "", licenseName: "", licenseUrl: "" };
++const COPY = {
++  en: { title: "Other meanings", loading: "Loading…", empty: "No additional meanings available.", error: "Unable to load other meanings.", retry: "Retry",
++    offline: "You are offline. Meanings will load when the connection returns.", limited: "Too many lookups. Wait a minute, then retry.", expired: "Your session has ended.", signIn: "Sign in again",
++    meaning: "Meaning", missing: "Vietnamese translation unavailable.", machine: "Reference machine translation" },
++  vi: { title: "Các nghĩa khác", loading: "Đang tải…", empty: "Chưa có nghĩa bổ sung cho từ này.", error: "Không thể tải các nghĩa khác.", retry: "Thử lại",
++    offline: "Bạn đang ngoại tuyến. Các nghĩa sẽ tải khi có mạng lại.", limited: "Bạn tra quá nhiều lần. Hãy đợi một phút rồi thử lại.", expired: "Phiên đăng nhập đã hết.", signIn: "Đăng nhập lại",
++    meaning: "Nghĩa", missing: "Chưa tải được nghĩa tiếng Việt.", machine: "Bản dịch máy tham khảo" },
++  es: { title: "Otros significados", loading: "Cargando…", empty: "No hay más significados.", error: "No se pudieron cargar los significados.", retry: "Reintentar",
++    offline: "No hay conexión. Los significados se cargarán cuando vuelva.", limited: "Demasiadas consultas. Espera un minuto y reintenta.", expired: "Tu sesión ha terminado.", signIn: "Inicia sesión de nuevo",
++    meaning: "Significado", missing: "Traducción al vietnamita no disponible.", machine: "Traducción automática de referencia" },
++  ja: { title: "その他の意味", loading: "読み込み中…", empty: "追加の意味はありません。", error: "意味を取得できません。", retry: "再試行",
++    offline: "オフラインです。接続が戻ると読み込みます。", limited: "検索が多すぎます。1分ほど待ってから再試行してください。", expired: "セッションが終了しました。", signIn: "もう一度ログイン",
++    meaning: "意味", missing: "ベトナム語訳を取得できません。", machine: "機械翻訳（参考）" },
++};
++
+ export function DictionarySenses({ term, initiallyExpanded = false }: { term: string; initiallyExpanded?: boolean }) {
+   const { locale } = useLocale();
+   const [expanded, setExpanded] = useState(initiallyExpanded);
+-  const labels = locale === "vi" ? ["Các nghĩa khác", "Đang tải…", "Chưa có nghĩa bổ sung cho từ này.", "Không thể tải các nghĩa khác.", "Thử lại"] : locale === "ja" ? ["その他の意味", "読み込み中…", "追加の意味はありません。", "意味を取得できません。", "再試行"] : locale === "es" ? ["Otros significados", "Cargando…", "No hay más significados.", "No se pudieron cargar los significados.", "Reintentar"] : ["Other meanings", "Loading…", "No additional meanings available.", "Unable to load other meanings.", "Retry"];
+-  const query = useQuery({
+-    queryKey: ["dictionary", "senses", normalizeTerm(term), locale],
++  const copy = COPY[locale];
++  // The response is the same in every interface language, so one request and cache entry serve them all.
++  const query = useQuery<Senses>({
++    queryKey: ["dictionary", "senses", normalizeTerm(term)],
+     enabled: expanded,
+-    staleTime: 30 * 60 * 1000,
++    // A result with translations still missing may be completed when it is opened again. Over 500 characters is never translated.
++    staleTime: ({ state }) => state.data?.senses.some(sense => !sense.translation && sense.definition.length <= 500) ? 60_000 : 30 * 60 * 1000,
+     gcTime: 60 * 60 * 1000,
+-    retry: 1,
+-    queryFn: async ({ signal }): Promise<Senses> => {
+-      const response = await fetch("/api/v1/dictionary/senses?term=" + encodeURIComponent(normalizeTerm(term)) + "&locale=" + (locale === "ja" ? "en" : locale), { signal, credentials: "same-origin", cache: "no-store" });
++    retry: (failures, error) => failures < 1 && (error instanceof WordApiError ? error.status >= 500 : error.name !== "TimeoutError"),
++    queryFn: async ({ signal }) => {
++      const response = await fetch("/api/v1/dictionary/senses?term=" + encodeURIComponent(normalizeTerm(term)) + "&locale=en", { signal: AbortSignal.any([signal, AbortSignal.timeout(TIMEOUT_MS)]), credentials: "same-origin", cache: "no-store" });
++      // The dictionary does not have this word: there is nothing to retry.
++      if (response.status === 404) return NONE;
+       if (!response.ok) throw new WordApiError(response.status);
+       return response.json();
+     },
+   });
++  const status = query.error instanceof WordApiError ? query.error.status : 0;
++  const offline = query.fetchStatus === "paused";
+   const source = safeWordSource(query.data?.sourceUrl ?? "");
+   const license = safeWordSource(query.data?.licenseUrl ?? "");
+-  return <details data-senses open={initiallyExpanded} onToggle={event => setExpanded(event.currentTarget.open)}>
+-    <summary>{labels[0]}</summary>
++  return <details data-senses className={popup.senses} open={initiallyExpanded} onToggle={event => setExpanded(event.currentTarget.open)}>
++    <summary>{copy.title}</summary>
+     {expanded && <div>
+-      {query.isPending && <div className={styles.sensesLoading} role="status" aria-busy="true"><span>{labels[1]}</span><i aria-hidden="true" /><i aria-hidden="true" /></div>}
+-      {query.isFetching && !query.isPending && <p role="status">{labels[1]}</p>}
+-      {query.isError && <div role="alert"><p>{labels[3]}</p><button type="button" onClick={() => void query.refetch()}>{labels[4]}</button></div>}
+-      {query.data?.senses.length === 0 && <p>{labels[2]}</p>}
++      {query.isPending && !offline && <div className={styles.sensesLoading} role="status" aria-busy="true"><span>{copy.loading}</span><i aria-hidden="true" /><i aria-hidden="true" /></div>}
++      {query.isPending && offline && <p role="status">{copy.offline}</p>}
++      {query.isFetching && !query.isPending && <p role="status">{copy.loading}</p>}
++      {query.isError && <div role="alert">{status === 401
++        ? <p>{copy.expired} <Link href="/login">{copy.signIn}</Link></p>
++        : <><p>{status === 429 ? copy.limited : copy.error}</p><button type="button" onClick={() => void query.refetch()}>{copy.retry}</button></>}</div>}
++      {query.data?.senses.length === 0 && <p>{copy.empty}</p>}
+       {query.data?.senses.map((sense, index) => <details key={sense.id} data-sense-card open={initiallyExpanded}>
+         <summary lang="en">
+           <span data-sense-number aria-hidden="true">{index + 1}</span>
+@@ -39,9 +69,9 @@ export function DictionarySenses({ term, initiallyExpanded = false }: { term: st
+           <ChevronDown data-sense-chevron size={16} aria-hidden="true" />
+         </summary>
+         <div data-sense-content>
+-          {sense.translation && <p lang="vi"><span data-sense-label>{locale === "vi" ? "Nghĩa" : locale === "ja" ? "意味" : locale === "es" ? "Significado" : "Meaning"}: </span>{sense.translation}</p>}
+-          {!sense.translation && <p data-sense-translation-missing>{locale === "vi" ? "Chưa tải được nghĩa tiếng Việt." : locale === "ja" ? "ベトナム語訳を取得できません。" : locale === "es" ? "Traducción al vietnamita no disponible." : "Vietnamese translation unavailable."}</p>}
+-          {sense.translationSource === "MyMemory" && <small>{locale === "vi" ? "Bản dịch máy tham khảo" : locale === "ja" ? "機械翻訳（参考）" : locale === "es" ? "Traducción automática de referencia" : "Reference machine translation"} · <a href="https://mymemory.translated.net/" target="_blank" rel="noopener noreferrer">MyMemory</a></small>}
++          {sense.translation && <p><span data-sense-label>{copy.meaning}: </span><span lang="vi">{sense.translation}</span></p>}
++          {!sense.translation && <p data-sense-translation-missing>{copy.missing}</p>}
++          {sense.translationSource === "MyMemory" && <small>{copy.machine} · <a href="https://mymemory.translated.net/" target="_blank" rel="noopener noreferrer">MyMemory</a></small>}
+           {sense.example && <p lang="en" data-sense-example><Quote size={16} aria-hidden="true" />{sense.example}</p>}
+           {safeWordSource(sense.sourceUrl ?? "") && <a href={safeWordSource(sense.sourceUrl ?? "")} target="_blank" rel="noopener noreferrer">Dictionary API</a>}
+           {safeWordSource(sense.licenseUrl ?? "") && <> · <a href={safeWordSource(sense.licenseUrl ?? "")} target="_blank" rel="noopener noreferrer">{sense.licenseName || "License"}</a></>}
+diff --git a/FE/src/features/vocabulary/components/word-details.module.css b/FE/src/features/vocabulary/components/word-details.module.css
+index 6378538..2ac2b91 100644
+--- a/FE/src/features/vocabulary/components/word-details.module.css
++++ b/FE/src/features/vocabulary/components/word-details.module.css
+@@ -49,29 +49,31 @@
+ 
+ @media (min-width: 640px) { .trigger.trigger { position: absolute; left: 14px; bottom: 4px; width: 44px; padding: 0; border: 0; background: transparent; } }
+ 
+-/* Numbered dictionary senses inside the detail popup. */
++/* Numbered dictionary senses, shared by the detail popup and the inline details. The doubled class outranks both containers' generic details/summary rules. */
+ .dialog .body [data-senses] > summary { display: none; }
+-.dialog .body [data-sense-card] { margin: 0 0 10px; padding: 0; border-radius: 10px; }
+-.dialog .body [data-sense-card] > summary {
++.senses.senses [data-sense-card] { margin: 0 0 10px; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); }
++.senses.senses [data-sense-card] > summary {
+   display: grid;
+   grid-template-columns: 24px minmax(0, 1fr) 16px;
+   align-items: start;
+   gap: 10px;
+   min-height: 44px;
+   padding: 12px;
++  border: 0;
+   list-style: none;
++  color: var(--text);
+   font-weight: 400;
+   cursor: pointer;
+ }
+-.dialog .body [data-sense-card] > summary::-webkit-details-marker { display: none; }
+-.dialog [data-sense-number] { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--action); color: var(--on-action); font-size: 12px; font-weight: 700; }
+-.dialog [data-sense-part] { color: var(--accent); font-weight: 700; }
+-.dialog [data-sense-heading] { min-width: 0; line-height: 1.55; }
+-.dialog [data-sense-chevron] { margin-top: 3px; }
+-.dialog [data-sense-card][open] [data-sense-chevron] { transform: rotate(180deg); }
+-.dialog [data-sense-content] { padding: 0 38px 12px 46px; }
+-.dialog .body [data-sense-content] p { margin: 0 0 8px; font-weight: 400; }
+-.dialog [data-sense-label] { font-weight: 600; }
+-.dialog [data-sense-example] { display: flex; align-items: flex-start; gap: 6px; }
+-.dialog [data-sense-example] svg { flex-shrink: 0; margin-top: 4px; color: var(--accent); }
+-@media(max-width:639px) { .dialog .body { padding: 14px 16px; } .dialog [data-sense-content] { padding-left: 44px; padding-right: 12px; } }
++.senses.senses [data-sense-card] > summary::-webkit-details-marker { display: none; }
++.senses [data-sense-number] { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--action); color: var(--on-action); font-size: 12px; font-weight: 700; }
++.senses [data-sense-part] { color: var(--accent); font-weight: 700; }
++.senses [data-sense-heading] { min-width: 0; line-height: 1.55; }
++.senses [data-sense-chevron] { margin-top: 3px; }
++.senses [data-sense-card][open] [data-sense-chevron] { transform: rotate(180deg); }
++.senses [data-sense-content] { padding: 0 38px 12px 46px; }
++.senses.senses [data-sense-content] p { margin: 0 0 8px; font-weight: 400; }
++.senses [data-sense-label] { font-weight: 600; }
++.senses [data-sense-example] { display: flex; align-items: flex-start; gap: 6px; }
++.senses [data-sense-example] svg { flex-shrink: 0; margin-top: 4px; color: var(--accent); }
++@media(max-width:639px) { .dialog .body { padding: 14px 16px; } .senses [data-sense-content] { padding-left: 44px; padding-right: 12px; } }
+diff --git a/FE/src/server/dictionary/service.ts b/FE/src/server/dictionary/service.ts
+index 9b5da34..fb0961d 100644
+--- a/FE/src/server/dictionary/service.ts
++++ b/FE/src/server/dictionary/service.ts
+@@ -27,7 +27,9 @@ const limited = () => new WordProblem(429, "Word lookup rate limit reached.");
+ const CLIENT_LIMIT = 20, GLOBAL_LIMIT = 60, WINDOW_MS = 60_000, CONCURRENT = 4, LEASE_TTL_MS = 30_000;
+ /** MyMemory's anonymous daily quota, shared with the JPN-007 translator (same "translation-chars" budget and provider lease). */
+ export const DAILY_CHARACTERS = 4500, PROVIDER_LEASE = { scope: "dictionary-provider", max: CONCURRENT, ttlMs: LEASE_TTL_MS } as const;
+-const ENTRY_TTL_MS = 15 * 60_000, SENSE_TTL_MS = 30 * 60_000, ENTRY_CACHE = 512, SENSE_CACHE = 512;
++const ENTRY_TTL_MS = 15 * 60_000, SENSE_TTL_MS = 30 * 60_000, ENTRY_CACHE = 512, SENSE_CACHE = 512, DEFINITION_CACHE = 128;
++/** New translation characters one senses request may schedule, so a single long word cannot drain the daily budget. */
++const SENSE_CHARACTERS = 1500, SENSE_WINDOW_MS = 8_000;
+ 
+ type Json = unknown;
+ const record = (value: Json): Record<string, Json> | null => (typeof value === "object" && value !== null && !Array.isArray(value) ? value as Record<string, Json> : null);
+@@ -87,12 +89,39 @@ export function createDictionaryService(deps: { limiter: Limiter; provider: Dict
+     try { return await work(); } finally { await release(); }
+   }
+ 
+-  /** A provider notice (quota used up, text too long) arrives as a normal translation; it must never be shown as a meaning. */
+-  function translationFrom(response: ProviderResult, max: number): string {
++  const definitions = new Map<string, { result: ProviderResult; until: number }>();
++  const cachedDefinition = (term: string) => {
++    const hit = definitions.get(term);
++    return hit && hit.until > now() ? hit.result : null;
++  };
++
++  /** Only successful answers are kept, so a miss or an outage is asked again. */
++  async function definitionOf(term: string): Promise<ProviderResult> {
++    const cached = cachedDefinition(term);
++    if (cached) return cached;
++    const result = await provider.definition(term);
++    if (result.status === 200 && Array.isArray(result.body)) remember(definitions, term, { result, until: now() + ENTRY_TTL_MS }, DEFINITION_CACHE);
++    return result;
++  }
++
++  /** For use after a lookup: a provider call counts against the shared bound and holds a lease; a cached answer needs neither. */
++  async function boundedDefinition(term: string): Promise<ProviderResult> {
++    const cached = cachedDefinition(term);
++    if (cached) return cached;
++    if (!await limiter.consume("dictionary-global", "global", GLOBAL_LIMIT, WINDOW_MS)) throw limited();
++    return withLease(() => definitionOf(term));
++  }
++
++  /** False for an outage, a used-up quota or a notice, which arrives as a normal translation. */
++  function isTranslation(response: ProviderResult): boolean {
+     const data = record(response.body);
+-    if (response.status !== 200 || !data || data.responseStatus !== 200 || data.quotaFinished === true) return "";
+-    const text = field(data.responseData, "translatedText", max);
+-    return isProviderNotice(text) ? "" : text;
++    return response.status === 200 && !!data && data.responseStatus === 200 && data.quotaFinished !== true
++      && !isProviderNotice(field(data.responseData, "translatedText", 2000));
++  }
++
++  /** A provider failure or notice must never be shown as a meaning. */
++  function translationFrom(response: ProviderResult, max: number): string {
++    return isTranslation(response) ? field(record(response.body)?.responseData, "translatedText", max) : "";
+   }
+ 
+   async function translated(text: string, locale: string, max: number): Promise<string> {
+@@ -110,11 +139,11 @@ export function createDictionaryService(deps: { limiter: Limiter; provider: Dict
+     if (!await limiter.consume("dictionary-global", "global", GLOBAL_LIMIT, WINDOW_MS)) throw limited();
+     return withLease(async () => {
+       let resolved = term;
+-      let definition: ProviderResult = await provider.definition(term);
++      let definition: ProviderResult = await definitionOf(term);
+       if (definition.status === 404) {
+         const base = inflectionBase(term);
+         if (base !== term) {
+-          const baseDefinition = await provider.definition(base);
++          const baseDefinition = await definitionOf(base);
+           if (baseDefinition.status === 200) { definition = baseDefinition; resolved = base; }
+         }
+       }
+@@ -126,7 +155,7 @@ export function createDictionaryService(deps: { limiter: Limiter; provider: Dict
+       if (!ipa && entry) {
+         const base = inflectionBase(resolved);
+         if (base !== resolved) {
+-          const baseDefinition = await provider.definition(base);
++          const baseDefinition = await definitionOf(base);
+           const baseIpa = baseDefinition.status === 200 ? ipaFrom(list(baseDefinition.body)) : "";
+           const labelled = baseIpa ? `${baseIpa} (${base})` : "";
+           if (labelled.length <= 160) ipa = labelled;
+@@ -166,59 +195,73 @@ export function createDictionaryService(deps: { limiter: Limiter; provider: Dict
+     });
+   }
+ 
+-  async function translateSense(definition: string, deadline: number): Promise<string> {
+-    const cached = senseTranslations.get(definition);
+-    if (cached && cached.until > now()) return cached.text;
+-    if (definition.length > 500 || Date.now() >= deadline || !await reserveTranslation(definition.length)) return "";
+-    const text = translationFrom(await provider.translate(definition, "vi"), 2000);
+-    if (!text.trim() || text.toLowerCase() === definition.toLowerCase()) return "";
+-    remember(senseTranslations, definition, { text, until: now() + SENSE_TTL_MS }, SENSE_CACHE);
+-    return text;
++  /**
++   * Vietnamese for each distinct definition. Cached ones are always served. New calls stop at the time window, a busy
++   * provider or the first provider failure, and stay within the character allowance; the rest stays untranslated.
++   */
++  async function translateSenses(texts: readonly string[]): Promise<Map<string, string>> {
++    const translations = new Map<string, string>();
++    const deadline = Date.now() + SENSE_WINDOW_MS;
++    let characters = SENSE_CHARACTERS, stopped = false;
++    for (const definition of new Set(texts)) {
++      const cached = senseTranslations.get(definition);
++      if (cached && cached.until > now()) { translations.set(definition, cached.text); continue; }
++      if (stopped || definition.length > 500 || definition.length > characters || Date.now() >= deadline) continue;
++      // One lease per call, so a long word does not occupy a shared provider slot for the whole loop.
++      const release = await limiter.acquireLease(PROVIDER_LEASE.scope, PROVIDER_LEASE.max, PROVIDER_LEASE.ttlMs);
++      if (!release) { stopped = true; continue; }
++      try {
++        if (!await reserveTranslation(definition.length)) continue;
++        characters -= definition.length;
++        const response = await provider.translate(definition, "vi");
++        if (!isTranslation(response)) { stopped = true; continue; }
++        const text = translationFrom(response, 2000);
++        if (!text || text.toLowerCase() === definition.toLowerCase()) continue;
++        translations.set(definition, text);
++        remember(senseTranslations, definition, { text, until: now() + SENSE_TTL_MS }, SENSE_CACHE);
++      } finally { await release(); }
++    }
++    return translations;
+   }
+ 
+   async function senses(client: Client, raw: unknown, locale: string): Promise<Senses> {
+     if (!LOCALES.has(locale)) throw new InvalidWordError("Unsupported locale.");
+     const primary = await lookup(client, raw, "en");
+-    // The definition is fetched again below even when the lookup came from the cache, so it counts against the shared bound.
+-    if (!await limiter.consume("dictionary-global", "global", GLOBAL_LIMIT, WINDOW_MS)) throw limited();
+-    return withLease(async () => {
+-      const response = await provider.definition(primary.resolvedTerm);
+-      if (response.status === 404) return { term: primary.term, senses: [], sourceUrl: primary.sourceUrl, licenseName: primary.licenseName, licenseUrl: primary.licenseUrl };
+-      if (response.status !== 200 || !Array.isArray(response.body)) throw new WordProblem(503, "Dictionary unavailable.");
+-      const found = new Map<string, Sense>();
+-      let primaryEntryId: string | null = null;
+-      for (const entry of response.body) {
+-        const signatures = new Set<string>();
+-        for (const meaning of list(record(entry)?.meanings)) for (const definition of list(record(meaning)?.definitions)) {
+-          signatures.add(`${field(meaning, "partOfSpeech", 100)}\n${field(definition, "definition", 2000)}`);
++    const response = await boundedDefinition(primary.resolvedTerm);
++    if (response.status === 404) return { term: primary.term, senses: [], sourceUrl: primary.sourceUrl, licenseName: primary.licenseName, licenseUrl: primary.licenseUrl };
++    if (response.status !== 200 || !Array.isArray(response.body)) throw new WordProblem(503, "Dictionary unavailable.");
++    const found = new Map<string, Sense>();
++    let primaryEntryId: string | null = null;
++    for (const entry of response.body) {
++      const signatures = new Set<string>();
++      for (const meaning of list(record(entry)?.meanings)) for (const definition of list(record(meaning)?.definitions)) {
++        signatures.add(`${field(meaning, "partOfSpeech", 100)}\n${field(definition, "definition", 2000)}`);
++      }
++      const identity = `${primary.resolvedTerm}\n${field(entry, "phonetic", 160)}\n[${[...signatures].sort().join(", ")}]`;
++      const entryId = nameUuid(identity);
++      for (const meaning of list(record(entry)?.meanings)) for (const definition of list(record(meaning)?.definitions)) {
++        const text = field(definition, "definition", 2000);
++        const part = field(meaning, "partOfSpeech", 100);
++        if (!text.trim()) continue;
++        if (text === primary.meaningEn) {
++          primaryEntryId ??= entryId;
++          if (primaryEntryId === entryId) continue;
+         }
+-        const identity = `${primary.resolvedTerm}\n${field(entry, "phonetic", 160)}\n[${[...signatures].sort().join(", ")}]`;
+-        const entryId = nameUuid(identity);
+-        for (const meaning of list(record(entry)?.meanings)) for (const definition of list(record(meaning)?.definitions)) {
+-          const text = field(definition, "definition", 2000);
+-          const part = field(meaning, "partOfSpeech", 100);
+-          if (!text.trim()) continue;
+-          if (text === primary.meaningEn) {
+-            primaryEntryId ??= entryId;
+-            if (primaryEntryId === entryId) continue;
+-          }
+-          const senseIdentity = `${entryId}\n${part}\n${text}`;
+-          if (!found.has(senseIdentity)) {
+-            const license = record(entry)?.license;
+-            found.set(senseIdentity, { id: nameUuid(senseIdentity), entryId, partOfSpeech: part, definition: text, example: field(definition, "example", 600),
+-              sourceUrl: "https://dictionaryapi.dev/", licenseName: field(license, "name", 120), licenseUrl: safeSource(field(license, "url", 500)),
+-              translation: "", translationSource: "" });
+-          }
++        const senseIdentity = `${entryId}\n${part}\n${text}`;
++        if (!found.has(senseIdentity)) {
++          const license = record(entry)?.license;
++          found.set(senseIdentity, { id: nameUuid(senseIdentity), entryId, partOfSpeech: part, definition: text, example: field(definition, "example", 600),
++            sourceUrl: "https://dictionaryapi.dev/", licenseName: field(license, "name", 120), licenseUrl: safeSource(field(license, "url", 500)),
++            translation: "", translationSource: "" });
+         }
+       }
+-      const deadline = Date.now() + 8_000;
+-      const result: Sense[] = [];
+-      for (const sense of found.values()) {
+-        const vietnamese = await translateSense(sense.definition, deadline);
+-        result.push({ ...sense, translation: vietnamese, translationSource: vietnamese ? "MyMemory" : "" });
+-      }
+-      return { term: primary.term, senses: result, sourceUrl: primary.sourceUrl, licenseName: primary.licenseName, licenseUrl: primary.licenseUrl };
++    }
++    const translations = await translateSenses([...found.values()].map(sense => sense.definition));
++    const result = [...found.values()].map(sense => {
++      const translation = translations.get(sense.definition) ?? "";
++      return { ...sense, translation, translationSource: translation ? "MyMemory" : "" };
+     });
++    return { term: primary.term, senses: result, sourceUrl: primary.sourceUrl, licenseName: primary.licenseName, licenseUrl: primary.licenseUrl };
+   }
+ 
+   const normalizeDefinition = (value: string) => value.trim().replace(/\s+/g, " ").toLowerCase();
+@@ -230,17 +273,14 @@ export function createDictionaryService(deps: { limiter: Limiter; provider: Dict
+   async function matchPartOfSpeech(owner: string, term: string, savedDefinition: string): Promise<string> {
+     if (!savedDefinition.trim()) return "";
+     const primary = await lookup({ scope: "dictionary-user", id: owner }, term, "en");
+-    if (!await limiter.consume("dictionary-global", "global", GLOBAL_LIMIT, WINDOW_MS)) throw limited();
+-    return withLease(async () => {
+-      const response = await provider.definition(primary.resolvedTerm);
+-      if (response.status === 404) return "";
+-      if (response.status !== 200 || !Array.isArray(response.body)) throw new WordProblem(503, "Dictionary unavailable.");
+-      const matches = new Set<string>();
+-      for (const entry of response.body) for (const meaning of list(record(entry)?.meanings)) for (const definition of list(record(meaning)?.definitions)) {
+-        if (normalizeDefinition(field(definition, "definition", 2000)) === normalizeDefinition(savedDefinition)) matches.add(providerPart(meaning));
+-      }
+-      return matches.size === 1 ? [...matches][0] : "";
+-    });
++    const response = await boundedDefinition(primary.resolvedTerm);
++    if (response.status === 404) return "";
++    if (response.status !== 200 || !Array.isArray(response.body)) throw new WordProblem(503, "Dictionary unavailable.");
++    const matches = new Set<string>();
++    for (const entry of response.body) for (const meaning of list(record(entry)?.meanings)) for (const definition of list(record(meaning)?.definitions)) {
++      if (normalizeDefinition(field(definition, "definition", 2000)) === normalizeDefinition(savedDefinition)) matches.add(providerPart(meaning));
++    }
++    return matches.size === 1 ? [...matches][0] : "";
+   }
+ 
+   return Object.freeze({ lookup, senses, matchPartOfSpeech });
+diff --git a/FE/tests/e2e/vocabulary-v2.spec.ts b/FE/tests/e2e/vocabulary-v2.spec.ts
+index 7f356b7..e6656ff 100644
+--- a/FE/tests/e2e/vocabulary-v2.spec.ts
++++ b/FE/tests/e2e/vocabulary-v2.spec.ts
+@@ -35,5 +35,15 @@ for (const theme of ["light", "dark"]) for (const width of [320,375,430,768,1024
+     expect(await page.getByRole("dialog").evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+     await page.screenshot({ path: info.outputPath("vocabulary.png") });
+     { expect((await new AxeBuilder({ page }).include("dialog").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations).toEqual([]); await page.keyboard.press("Escape"); await expect(page.getByRole("dialog")).toHaveCount(0); await expect(page.getByRole("button", { name: "View details" })).toBeFocused(); }
++    if (width >= 1024) {
++      // The first word's inline details start expanded on desktop.
++      await page.locator("details[data-senses] > summary").click();
++      const card = page.locator("[data-sense-card]").first();
++      await card.locator("summary").click();
++      await expect(card.locator("summary")).toHaveCSS("display", "grid");
++      await expect(card.getByText("The machine runs.")).toBeVisible();
++      expect(requests).toBe(1);
++      expect((await new AxeBuilder({ page }).include("details[data-senses]").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations).toEqual([]);
++    }
+   });
+ }
+diff --git a/FE/tests/unit/dictionary-provider-notice.test.ts b/FE/tests/unit/dictionary-provider-notice.test.ts
+index 70d5384..a07fbf4 100644
+--- a/FE/tests/unit/dictionary-provider-notice.test.ts
++++ b/FE/tests/unit/dictionary-provider-notice.test.ts
+@@ -28,10 +28,10 @@ it("still shows a normal translation", async () => {
+   expect(await setup("chạy").service.lookup(client, "run", "vi")).toMatchObject({ meaningVi: "chạy", exampleTranslation: "chạy", partial: false });
+ });
+ 
+-it("counts the provider call of every senses request against the shared bound, cached lookup or not", async () => {
+-  const { service, calls } = setup("chạy", 3);
+-  await service.senses(client, "run", "vi"); // lookup + senses
+-  await service.senses(client, "run", "vi"); // cached lookup + senses
+-  await expect(service.senses(client, "run", "vi")).rejects.toMatchObject({ status: 429 });
+-  expect(calls()).toBe(3);
++it("fetches a definition once for the lookup, later senses requests and enrichment", async () => {
++  const { service, calls } = setup("chạy", 1);
++  await service.senses(client, "run", "vi");
++  await service.senses(client, "run", "vi");
++  expect(await service.matchPartOfSpeech("user-1", "run", "operate")).toBe("verb");
++  expect(calls()).toBe(1);
+ });
+diff --git a/FE/tests/unit/dictionary-senses-service.test.ts b/FE/tests/unit/dictionary-senses-service.test.ts
+new file mode 100644
+index 0000000..9db05ab
+--- /dev/null
++++ b/FE/tests/unit/dictionary-senses-service.test.ts
+@@ -0,0 +1,49 @@
++import { expect, it } from "vitest";
++import { createDictionaryService, type Client } from "@/server/dictionary/service";
++import type { DictionaryProvider, ProviderResult } from "@/server/dictionary/provider";
++import type { Limiter } from "@/server/rate-limit";
++
++// In-memory doubles: no database or network.
++const client: Client = { scope: "dictionary-user", id: "user-1" };
++const ok = (translatedText: string, extra: object = {}): ProviderResult => ({ status: 200, body: { responseStatus: 200, responseData: { translatedText }, ...extra } });
++// "primary" is the saved meaning; the ten others are 400 characters each.
++const texts = Array.from({ length: 10 }, (_, i) => `${i}`.padEnd(400, "x"));
++const body = [{ word: "run", phonetic: "/rʌn/", meanings: [{ partOfSpeech: "verb", definitions: ["primary", ...texts].map(definition => ({ definition })) }] }];
++
++function setup(translate: (call: number) => ProviderResult, leases = Infinity) {
++  let translations = 0, reserved = 0, held = 0, acquired = 0;
++  const provider: DictionaryProvider = { definition: async () => ({ status: 200, body }), translate: async () => translate(++translations) };
++  const limiter: Limiter = {
++    consume: async () => true,
++    reserveDaily: async (_scope, amount) => { reserved += amount; return true; },
++    acquireLease: async () => { if (++acquired > leases) return null; held++; return async () => { held--; }; },
++  };
++  const service = createDictionaryService({ limiter, provider, clock: { now: () => new Date("2026-12-26T10:00:00Z") } });
++  return { service, translations: () => translations, reserved: () => reserved, held: () => held };
++}
++const translated = (senses: readonly { translation: string }[]) => senses.filter(s => s.translation).length;
++
++it("bounds the new characters of one request and completes the rest on later requests", async () => {
++  const run = setup(() => ok("nghĩa"));
++  const first = await run.service.senses(client, "run", "vi");
++  expect(first.senses).toHaveLength(10);
++  expect([translated(first.senses), run.reserved(), run.held()]).toEqual([3, 1200, 0]);
++  expect(translated((await run.service.senses(client, "run", "vi")).senses)).toBe(6);
++  expect(run.translations()).toBe(6);
++});
++
++it.each<[string, ProviderResult]>([
++  ["outage", { status: 503, body: null }],
++  ["used-up quota", ok("x", { quotaFinished: true })],
++  ["notice", ok("MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS FOR TODAY.")],
++])("stops calling after a provider %s and keeps earlier translations", async (_name, failure) => {
++  const run = setup(call => call === 1 ? ok("nghĩa") : failure);
++  const result = await run.service.senses(client, "run", "vi");
++  expect([translated(result.senses), run.translations(), run.reserved(), run.held()]).toEqual([1, 2, 800, 0]);
++});
++
++it("returns the senses untranslated instead of failing when no provider slot is free", async () => {
++  const run = setup(() => ok("nghĩa"), 1); // the only slot goes to the lookup
++  const result = await run.service.senses(client, "run", "vi");
++  expect([result.senses.length, translated(result.senses), run.translations(), run.reserved()]).toEqual([10, 0, 0, 0]);
++});
+diff --git a/FE/tests/unit/dictionary-senses.test.tsx b/FE/tests/unit/dictionary-senses.test.tsx
+index 8268e20..4bb5ee6 100644
+--- a/FE/tests/unit/dictionary-senses.test.tsx
++++ b/FE/tests/unit/dictionary-senses.test.tsx
+@@ -1,5 +1,5 @@
+ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
++import { onlineManager, QueryClient, QueryClientProvider } from "@tanstack/react-query";
+ import { expect, it, vi } from "vitest";
+ import { DictionarySenses } from "@/features/vocabulary/components/dictionary-senses";
+ import { LocaleProvider, useLocale } from "@/i18n/locale-provider";
+@@ -50,7 +50,7 @@ function SwitchLocale() {
+   const { setLocale } = useLocale();
+   return <button onClick={() => setLocale("en")}>English</button>;
+ }
+-it("keeps different words and locales in independent cache entries", async () => {
++it("keeps words apart and reuses one response across interface languages", async () => {
+   const request = vi.fn(async () => Response.json({ senses: [] }));
+   vi.stubGlobal("fetch", request);
+   const client = new QueryClient();
+@@ -60,11 +60,57 @@ it("keeps different words and locales in independent cache entries", async () =>
+     fireEvent(details, new Event("toggle"));
+   }
+   await waitFor(() => expect(request).toHaveBeenCalledTimes(2));
+-  await waitFor(() => expect(client.getQueryData(["dictionary", "senses", "run", "vi"])).toBeDefined());
+-  expect(client.getQueryData(["dictionary", "senses", "walk", "vi"])).toBeDefined();
++  await waitFor(() => expect(client.getQueryData(["dictionary", "senses", "run"])).toBeDefined());
++  expect(client.getQueryData(["dictionary", "senses", "walk"])).toBeDefined();
+   fireEvent.click(screen.getByRole("button", { name: "English" }));
+-  await waitFor(() => expect(request).toHaveBeenCalledTimes(4));
+-  expect(client.getQueryData(["dictionary", "senses", "run", "vi"])).toBeDefined();
+-  await waitFor(() => expect(client.getQueryData(["dictionary", "senses", "run", "en"])).toBeDefined());
++  expect(await screen.findAllByText("No additional meanings available.")).toHaveLength(2);
++  expect(request).toHaveBeenCalledTimes(2);
+   view.unmount(); client.clear(); vi.unstubAllGlobals();
+ });
++
++function open(response: () => Response) {
++  const request = vi.fn(async () => response());
++  vi.stubGlobal("fetch", request);
++  const client = new QueryClient({ defaultOptions: { queries: { retryDelay: 0 } } });
++  const view = render(<QueryClientProvider client={client}><LocaleProvider><DictionarySenses term="run" /></LocaleProvider></QueryClientProvider>);
++  const details = view.container.querySelector("details")!;
++  const toggle = (value: boolean) => { details.open = value; fireEvent(details, new Event("toggle")); };
++  toggle(true);
++  return { request, toggle, close: () => { view.unmount(); client.clear(); vi.unstubAllGlobals(); } };
++}
++
++it.each([
++  { status: 404, text: "Chưa có nghĩa bổ sung cho từ này.", calls: 1, retry: false },
++  { status: 401, text: "Phiên đăng nhập đã hết.", calls: 1, retry: false },
++  { status: 429, text: "Bạn tra quá nhiều lần. Hãy đợi một phút rồi thử lại.", calls: 1, retry: true },
++  { status: 503, text: "Không thể tải các nghĩa khác.", calls: 2, retry: true },
++])("handles HTTP $status", async ({ status, text, calls, retry }) => {
++  const view = open(() => new Response(null, { status }));
++  expect(await screen.findByText(text, { exact: false })).toBeInTheDocument();
++  expect(view.request).toHaveBeenCalledTimes(calls);
++  expect(screen.queryByRole("button", { name: "Thử lại" }) !== null).toBe(retry);
++  expect(screen.queryByRole("link", { name: "Đăng nhập lại" }) !== null).toBe(status === 401);
++  view.close();
++});
++
++it("says it is offline instead of loading forever", async () => {
++  onlineManager.setOnline(false);
++  const view = open(() => Response.json({ senses: [] }));
++  expect(await screen.findByText(/Bạn đang ngoại tuyến/)).toBeInTheDocument();
++  expect(view.request).not.toHaveBeenCalled();
++  onlineManager.setOnline(true);
++  expect(await screen.findByText("Chưa có nghĩa bổ sung cho từ này.")).toBeInTheDocument();
++  view.close();
++});
++
++it.each([["", 2], ["vận hành", 1]])("asks again on reopening only while a translation is missing (%j)", async (translation, calls) => {
++  const start = Date.now();
++  const view = open(() => Response.json({ senses: [{ id: "a", partOfSpeech: "verb", definition: "To operate", example: "", translation }] }));
++  await screen.findByText("To operate");
++  view.toggle(false);
++  const clock = vi.spyOn(Date, "now").mockReturnValue(start + 2 * 60_000);
++  view.toggle(true);
++  await waitFor(() => expect(view.request).toHaveBeenCalledTimes(calls));
++  clock.mockRestore();
++  view.close();
++});
+diff --git a/docs/api-contracts.md b/docs/api-contracts.md
+index 6342760..5145df3 100644
+--- a/docs/api-contracts.md
++++ b/docs/api-contracts.md
+@@ -101,7 +101,7 @@ Notes are independent from shared saved vocabulary and do not grant learning/str
+ 
+ `GET /api/v1/dictionary/senses?term=run&locale=en` requires ROLE_USER or VOCABULARY_OWNER and returns Cache-Control no-store. Existing term validation, provider timeouts, response size bounds and lookup rate controls apply. Response contains term, senses and source/license fields. Each sense contains id, entryId, partOfSpeech, definition, example and source/license fields. IDs derive from normalized provider entry content and meaning, preserving distinct homographs while deduplicating identical senses within an entry. Provider content changes can change these derived IDs. Missing translations/examples are omitted or empty. No persistent vocabulary writes occur. Anonymous and unrelated-role requests return 401 and 403 respectively.
+ 
+-Additional sense records now include `translation` (Vietnamese) and `translationSource` (MyMemory when available). Only explicitly requested senses trigger translation of provider-authored English definitions. Vietnamese output is supplied for all supported UI locales. Definitions over500 characters are left untranslated to respect provider limits. Successful translations use a bounded512-entry/30-minute in-process cache and the shared4500-character daily budget. An8-second translation scheduling window bounds sequential calls (each provider request retains its4-second timeout). Missing/quota/error/unchanged translation returns empty fields while retaining original English definitions. No account identity or saved example text is sent for this operation.
++Additional sense records now include `translation` (Vietnamese) and `translationSource` (MyMemory when available). Only explicitly requested senses trigger translation of provider-authored English definitions. Vietnamese output is supplied for all supported UI locales. Definitions over500 characters are left untranslated to respect provider limits. One request schedules at most 1500 new translation characters (cached translations do not count), holds a provider lease per translation call, and stops scheduling after a provider failure, quota notice or unavailable lease; remaining senses are returned untranslated and may be translated by a later request. Successful dictionary definitions are cached in process for 15 minutes (128 words), so only a real provider call counts against the global lookup bound. Successful translations use a bounded512-entry/30-minute in-process cache and the shared4500-character daily budget. An8-second translation scheduling window bounds sequential calls (each provider request retains its4-second timeout). Missing/quota/error/unchanged translation returns empty fields while retaining original English definitions. No account identity or saved example text is sent for this operation.
+ 
+ ## Saved word part of speech (VOCAB-007)
+ 

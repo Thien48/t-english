@@ -1,0 +1,39 @@
+/* Numbered dictionary senses, shared by the detail popup and the inline desktop/tablet view.
+   The doubled .root outranks the generic details/summary rules of both containers. */
+.root.root { overflow-wrap: anywhere; }
+.root.root p { line-height: 1.7; font-size: calc(14px + var(--font-size-offset, 0px)); }
+.root .status { margin: 0 0 10px; color: var(--muted); }
+.status:empty { margin: 0; }
+.root.root button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); color: var(--text); cursor: pointer; }
+.root.root button:disabled { opacity: 0.6; cursor: default; }
+.root.root [role="alert"] a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: underline; }
+.root.root [data-sense-card] { margin: 10px 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); }
+.root.root [data-sense-card] > summary {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 16px;
+  align-items: start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px;
+  border: 0;
+  list-style: none;
+  background: transparent;
+  color: var(--text);
+  font-size: calc(14px + var(--font-size-offset, 0px));
+  font-weight: 400;
+  cursor: pointer;
+}
+.root.root [data-sense-card] > summary::-webkit-details-marker { display: none; }
+.root [data-sense-number] { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--action); color: var(--on-action); font-size: 12px; font-weight: 700; }
+.root [data-sense-part] { color: var(--accent); font-weight: 700; }
+.root [data-sense-heading] { min-width: 0; line-height: 1.55; }
+.root [data-sense-chevron] { margin-top: 3px; }
+.root [data-sense-card][open] [data-sense-chevron] { transform: rotate(180deg); }
+.root [data-sense-content] { padding: 0 38px 12px 46px; }
+.root.root [data-sense-content] p { margin: 0 0 8px; }
+.root [data-sense-label] { font-weight: 600; }
+.root [data-sense-example] { display: flex; align-items: flex-start; gap: 6px; }
+.root [data-sense-example] svg { flex-shrink: 0; margin-top: 4px; color: var(--accent); }
+.root [data-sense-attribution] { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; font-size: calc(14px + var(--font-size-offset, 0px)); }
+.root.root [data-sense-attribution] a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--accent); font-size: calc(14px + var(--font-size-offset, 0px)); text-decoration: underline; }
+@media (max-width: 639px) { .root [data-sense-content] { padding-left: 44px; padding-right: 12px; } }

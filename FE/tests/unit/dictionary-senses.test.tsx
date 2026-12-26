@@ -50,7 +50,51 @@ function SwitchLocale() {
   const { setLocale } = useLocale();
   return <button onClick={() => setLocale("en")}>English</button>;
 }
-it("keeps different words and locales in independent cache entries", async () => {
+function open(client = new QueryClient({ defaultOptions: { queries: { retryDelay: 0 } } }), popup = false) {
+  const view = render(<QueryClientProvider client={client}><LocaleProvider><DictionarySenses term="run" initiallyExpanded={popup} /></LocaleProvider></QueryClientProvider>);
+  if (!popup) {
+    const details = view.container.querySelector("details")!;
+    details.open = true;
+    fireEvent(details, new Event("toggle"));
+  }
+  return { view, done: () => { view.unmount(); client.clear(); vi.unstubAllGlobals(); } };
+}
+
+it.each([
+  [404, "Chưa có nghĩa bổ sung cho từ này.", null, 1],
+  [401, "Phiên đăng nhập đã hết.", null, 1],
+  [429, "Bạn tra cứu quá nhiều. Hãy đợi một phút rồi thử lại.", "Thử lại", 1],
+  [503, "Không thể tải các nghĩa khác.", "Thử lại", 2],
+])("handles status %i with its own message and retry policy", async (code, message, button, requests) => {
+  const request = vi.fn(async () => new Response(null, { status: code }));
+  vi.stubGlobal("fetch", request);
+  const { done } = open();
+  await screen.findByText(message);
+  expect(screen.queryByRole("button")?.textContent ?? null).toBe(button);
+  expect(request).toHaveBeenCalledTimes(requests);
+  done();
+});
+
+it("offers to load missing translations, keeps the first three popup cards open and credits sources once", async () => {
+  let complete = false;
+  const sense = (id: number) => ({ id: `s${id}`, partOfSpeech: "noun", definition: `Sense ${id}`, example: "", translation: complete || id === 0 ? `nghĩa ${id}` : "",
+    translationSource: complete || id === 0 ? "MyMemory" : "", sourceUrl: "https://dictionaryapi.dev/", licenseName: "", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0" });
+  const request = vi.fn(async () => Response.json({ senses: [0, 1, 2, 3].map(sense) }));
+  vi.stubGlobal("fetch", request);
+  const { view, done } = open(undefined, true);
+  const button = await screen.findByRole("button", { name: "Tải bản dịch còn thiếu" });
+  expect([...view.container.querySelectorAll<HTMLDetailsElement>("[data-sense-card]")].map(card => card.open)).toEqual([true, true, true, false]);
+  expect(screen.getAllByRole("link").map(link => link.textContent)).toEqual(["Dictionary API", "License", "MyMemory"]);
+  complete = true;
+  fireEvent.click(button);
+  expect(screen.getAllByRole("status")[0]).toHaveFocus();
+  await screen.findByText("nghĩa 3");
+  expect(screen.queryByRole("button", { name: "Tải bản dịch còn thiếu" })).not.toBeInTheDocument();
+  expect(request).toHaveBeenCalledTimes(2);
+  done();
+});
+
+it("keeps different words apart and reuses a word across interface languages", async () => {
   const request = vi.fn(async () => Response.json({ senses: [] }));
   vi.stubGlobal("fetch", request);
   const client = new QueryClient();
@@ -60,11 +104,18 @@ it("keeps different words and locales in independent cache entries", async () =>
     fireEvent(details, new Event("toggle"));
   }
   await waitFor(() => expect(request).toHaveBeenCalledTimes(2));
-  await waitFor(() => expect(client.getQueryData(["dictionary", "senses", "run", "vi"])).toBeDefined());
-  expect(client.getQueryData(["dictionary", "senses", "walk", "vi"])).toBeDefined();
+  await waitFor(() => expect(client.getQueryData(["dictionary", "senses", "run"])).toBeDefined());
+  expect(client.getQueryData(["dictionary", "senses", "walk"])).toBeDefined();
   fireEvent.click(screen.getByRole("button", { name: "English" }));
-  await waitFor(() => expect(request).toHaveBeenCalledTimes(4));
-  expect(client.getQueryData(["dictionary", "senses", "run", "vi"])).toBeDefined();
-  await waitFor(() => expect(client.getQueryData(["dictionary", "senses", "run", "en"])).toBeDefined());
+  await waitFor(() => expect(screen.getAllByText("No additional meanings available.")).toHaveLength(2));
+  expect(request).toHaveBeenCalledTimes(2);
   view.unmount(); client.clear(); vi.unstubAllGlobals();
+});
+
+it("does not offer to load a translation that is never made for a definition over 500 bytes", async () => {
+  vi.stubGlobal("fetch", vi.fn(async () => Response.json({ senses: [{ id: "long", partOfSpeech: "noun", definition: "x".repeat(501), example: "", translation: "" }] })));
+  const { done } = open(undefined, true);
+  await screen.findByText("Chưa tải được nghĩa tiếng Việt.");
+  expect(screen.queryByRole("button", { name: "Tải bản dịch còn thiếu" })).not.toBeInTheDocument();
+  done();
 });

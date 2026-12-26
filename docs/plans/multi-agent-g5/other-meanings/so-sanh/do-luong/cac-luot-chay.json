@@ -1,0 +1,1028 @@
+[
+ {
+  "name": "A-build",
+  "void": false,
+  "seconds": 195,
+  "turns": 28,
+  "tokens": 89454,
+  "cacheRead": 691808,
+  "usd": 0.967,
+  "denials": 1
+ },
+ {
+  "name": "A-review-1",
+  "void": false,
+  "seconds": 79,
+  "turns": 27,
+  "tokens": 68764,
+  "cacheRead": 222551,
+  "usd": 0.369,
+  "denials": 0,
+  "findings": [
+   {
+    "area": "ux",
+    "severity": "high",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 22,
+    "quote": "if (!response.ok) throw new WordApiError(response.status);",
+    "problem": "A 404 (word not in the dictionary) is treated as a load failure, not as \"no additional meanings\". senses() first runs lookup(\"en\"), which throws 404 for unknown terms, and `retry: 1` also repeats that 404.",
+    "scenario": "A learner saves a phrase that only MyMemory translated (vi lookup) and opens Other meanings. They see \"Unable to load other meanings\" with a Retry that can never succeed. Each attempt spends the request limit and provider calls, since 404s are not cached.",
+    "fix": "In the client, map 404 to an empty result, showing the existing \"No additional meanings\" text, and do not retry 4xx. Keep the server contract as it is."
+   },
+   {
+    "area": "api",
+    "severity": "high",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 217,
+    "quote": "const vietnamese = await translateSense(sense.definition, deadline);",
+    "problem": "Every sense is translated, with no per-request cap on count or characters. The only bounds are the 8 s window and the 4500-character daily budget, which all users and JPN-007 share. The MyMemory calls also do not count against the request limits.",
+    "scenario": "A learner opens a word with dozens of senses, such as \"run\" or \"set\". One request can send dozens of translations and use most or all of the day's budget. Other users then get untranslated senses, and vi lookups become partial.",
+    "fix": "Set a per-request cap on translated senses or characters, for example the first N or about 800 characters. Return the rest untranslated, which the contract allows."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 173,
+    "quote": "const text = translationFrom(await provider.translate(definition, \"vi\"), 2000);",
+    "problem": "A quota notice, 429 or outage from MyMemory becomes an empty string, so the loop carries on. Each later sense still reserves daily characters and calls the provider.",
+    "scenario": "MyMemory's quota is used up and a word with 40 senses is opened. The server makes dozens of calls that are sure to fail until the 8 s window ends, and charges the local budget for text that was never translated.",
+    "fix": "Have translateSense report a provider-level failure (non-200, quotaFinished or a notice) separately from a per-text miss, and stop scheduling translations for that request. Cached translations should still be served."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 17,
+    "quote": "staleTime: 30 * 60 * 1000,",
+    "problem": "A successful response with missing translations is kept fresh for 30 minutes, and the card offers no retry. The server may only have skipped them because of the 8 s window or a brief provider failure.",
+    "scenario": "The first opening translates a few senses before the window ends and the rest show \"Vietnamese translation unavailable\". Closing and reopening sends no request, although the server would reuse its cache and translate more.",
+    "fix": "Give a short staleTime to results with any missing translation, or offer a \"Retry translation\" button for them."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 184,
+    "quote": "return withLease(async () => {",
+    "problem": "senses holds one of the 4 shared provider leases through all the sequential translations, about 8 s plus the definition fetch and the last translation.",
+    "scenario": "Four learners open Other meanings on long words at about the same time. For several seconds, every other dictionary lookup and JPN-007 translation gets 429 \"rate limit reached\".",
+    "fix": "Release the lease after the definition fetch and take it for each translation call, or bound the translation work much more tightly."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 21,
+    "quote": "const response = await fetch(\"/api/v1/dictionary/senses?term=\"",
+    "problem": "The raw fetch has no client timeout, and the query uses the default online network mode. A stalled request, or an offline device, leaves the loading skeleton up with no error or Retry.",
+    "scenario": "A phone goes offline and the learner opens Other meanings. The query pauses with isPending true, so \"Loading…\" stays until the connection returns. A hung connection does the same.",
+    "fix": "Combine the query signal with a timeout longer than the server's worst case, and show the error or an offline state when fetchStatus is \"paused\"."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 33,
+    "quote": "{query.isError && <div role=\"alert\"><p>{labels[3]}</p>",
+    "problem": "401, 429 and 503 all show the same message and Retry button, and `retry: 1` also repeats 401 and 429 automatically.",
+    "scenario": "After the session expires, Retry fails forever and nothing tells the learner to sign in. When rate limited, the automatic retry spends more of the 20 per minute allowance and the learner is not told to wait.",
+    "fix": "Branch on WordApiError.status: ask to sign in for 401, ask to wait for 429, and retry automatically only on 5xx or network errors."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 37,
+    "quote": "<span data-sense-number aria-hidden=\"true\">{index + 1}</span>",
+    "problem": "The sense card layout is styled only under `.dialog` in word-details.module.css, but the inline desktop details render the same markup. There the number and heading have no spacing, the native disclosure marker is not hidden, and the added chevron never rotates.",
+    "scenario": "At 1024px or wider, a learner expands a word's inline details and opens Other meanings. Sense headings read like \"1noun — …\", with a second, static arrow (on its own line under Tailwind preflight).",
+    "fix": "Move the data-sense-* rules to a selector shared by the dialog and the inline view."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 185,
+    "quote": "const response = await provider.definition(primary.resolvedTerm);",
+    "problem": "senses fetches the same definition that lookup(\"en\") has just fetched, and fetches it again on every later request, even when all the translations are cached.",
+    "scenario": "Each first opening of a word makes two identical Dictionary API calls, and other learners opening it cause more. This wastes the free provider and the global bound, and a failure on the second call gives 503 although the first succeeded.",
+    "fix": "Cache the raw definition body or the built sense list per resolved term with the existing bounded TTL cache, and reuse what lookup fetched."
+   },
+   {
+    "area": "ux",
+    "severity": "low",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 15,
+    "quote": "queryKey: [\"dictionary\", \"senses\", normalizeTerm(term), locale],",
+    "problem": "The response is the same for every interface language (English senses with Vietnamese translations), but the cache is keyed by locale.",
+    "scenario": "A learner switches vi to en with senses open. They are loaded again, spending rate limit and provider calls, and the loading skeleton replaces content that was already there.",
+    "fix": "Remove locale from the key and request a fixed locale. Update the unit test that expects separate entries per locale."
+   },
+   {
+    "area": "ux",
+    "severity": "low",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 42,
+    "quote": "{sense.translation && <p lang=\"vi\"><span data-sense-label>",
+    "problem": "lang=\"vi\" also covers the interface-language label (\"Meaning:\", \"意味:\", \"Significado:\").",
+    "scenario": "A screen reader user with an English, Japanese or Spanish interface hears the label read with a Vietnamese voice.",
+    "fix": "Put lang=\"vi\" on a span around the translation only."
+   },
+   {
+    "area": "test",
+    "severity": "medium",
+    "file": "FE/tests/unit/dictionary-senses.test.tsx",
+    "line": 33,
+    "quote": "it(\"shows failure, retries explicitly, and renders an empty result\"",
+    "problem": "The client is tested only with a 503 and an empty 200. There are no cases for 404, 401, 429, offline or a hung request, or a result with missing translations.",
+    "scenario": "The false error on 404 and the pointless retries on 401 and 429 pass the current tests.",
+    "fix": "Add table-driven cases per status that assert the message, request count and Retry visibility, plus offline and missing-translation cases."
+   },
+   {
+    "area": "test",
+    "severity": "medium",
+    "file": "FE/tests/server/dictionary.test.ts",
+    "line": 268,
+    "quote": "it(\"keeps homograph entries apart, caches sense translations",
+    "problem": "The sense tests do not cover many senses against the daily budget, a quota notice part way through, the 8 s window, definitions over 500 characters, or a definition that returns 404 or 503 on the second fetch.",
+    "scenario": "A change that drains the shared budget or keeps calling an exhausted provider would not be caught.",
+    "fix": "Add stub-provider cases that count translate calls and reserved characters in each of these situations."
+   },
+   {
+    "area": "test",
+    "severity": "low",
+    "file": "FE/tests/e2e/vocabulary-v2.spec.ts",
+    "line": 20,
+    "quote": "await page.getByRole(\"button\", { name: \"View details\" }).click();",
+    "problem": "The spec opens only the dialog, even at 1024 and 1440 px. The inline desktop details with Other meanings are never exercised or checked with axe.",
+    "scenario": "The unstyled inline sense cards on desktop pass all 12 theme and width combinations.",
+    "fix": "At 1024 px and wider, also open the inline Other meanings, expand a card, and assert its layout and axe results."
+   }
+  ]
+ },
+ {
+  "name": "A-review-2",
+  "void": false,
+  "seconds": 79,
+  "turns": 24,
+  "tokens": 72245,
+  "cacheRead": 174463,
+  "usd": 0.378,
+  "denials": 0,
+  "findings": [
+   {
+    "area": "ux",
+    "severity": "high",
+    "file": "FE/src/features/vocabulary/components/word-details.tsx",
+    "line": 32,
+    "quote": "<div className={styles.expandedContent}>{children}<DictionarySenses term={term} /></div>",
+    "problem": "The inline view (640px and wider) renders the same numbered sense cards as the popup, but every data-sense style is scoped to `.dialog` in word-details.module.css.",
+    "scenario": "On a laptop, a learner expands a word and opens Other meanings. The number span has no spacing or badge, so it runs into the part of speech (\"1verb — To operate\"). The native disclosure marker shows next to a static chevron that never rotates, and the content lacks the intended spacing.",
+    "fix": "Scope the sense-card rules to the [data-senses] component instead of `.dialog`, so both containers share them. Add an e2e check of the inline view at 1024px in light and dark."
+   },
+   {
+    "area": "api",
+    "severity": "high",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 217,
+    "quote": "const vietnamese = await translateSense(sense.definition, deadline);",
+    "problem": "The loop does not stop when MyMemory reports a used-up quota, a 429 or an outage. translateSense reserves shared daily characters before each call, and nothing records the failure.",
+    "scenario": "MyMemory's quota is used up and a learner opens \"run\" with dozens of senses. The server calls MyMemory for each remaining sense until the 8 s window or the local budget ends, and charges the 4500-character budget for failures. Lookups and JPN translation then have no budget left, even though nothing was translated.",
+    "fix": "Have translation return a distinct provider-unavailable result (non-200, quota notice). Stop scheduling further translations after the first one, keeping cached translations for the remaining senses."
+   },
+   {
+    "area": "api",
+    "severity": "high",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 184,
+    "quote": "return withLease(async () => {",
+    "problem": "One of only 4 global provider leases is held for the whole sequential translation loop, up to about 8 s plus one 4 s call and the definition fetch.",
+    "scenario": "Four learners open Other meanings for common words while MyMemory is slow. All 4 slots are busy for around 10 s, so every other dictionary lookup, senses request and JPN translation in that time gets 429 \"Word lookup rate limit reached\".",
+    "fix": "Release the lease after the definition fetch, then take a short lease around each translation call. Stop translating, rather than failing the request, if no lease is free."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 33,
+    "quote": "{query.isError && <div role=\"alert\"><p>{labels[3]}</p>",
+    "problem": "All HTTP statuses show the same \"Unable to load\" message with Retry, although WordApiError carries the status.",
+    "scenario": "A saved phrase that the dictionary does not have gets 404 from the English lookup, so the learner sees a failure and can retry forever instead of \"No additional meanings\". An expired session (401) gets no sign-in link, and a 429 gives no hint to wait.",
+    "fix": "Show the empty state for 404, a session-expired message with a /login link for 401, and a wait-and-retry message for 429. Add unit tests for each."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 19,
+    "quote": "retry: 1,",
+    "problem": "Every failure is retried automatically, including 400, 401, 404 and 429, which a retry cannot fix.",
+    "scenario": "Opening a term that is not in the dictionary sends two requests. Each consumes the per-user and, on a cache miss, the global limit and calls the provider again. A rate-limited learner spends even more of the quota.",
+    "fix": "Retry once only for network errors or 5xx, using a retry function that checks WordApiError.status."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 185,
+    "quote": "const response = await provider.definition(primary.resolvedTerm);",
+    "problem": "On a cold cache, senses() calls lookup(), which already fetches this definition, and then fetches it again. It also spends a second global-limit token.",
+    "scenario": "The first opening of Other meanings for any word sends two identical requests to dictionaryapi.dev, plus a base-form request if IPA is missing. A failure of the second request returns 503 even though the first one just succeeded.",
+    "fix": "Cache the raw provider definition body briefly per resolved term and have lookup and senses share it, consuming the global token only for real provider calls."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 21,
+    "quote": "{ signal, credentials: \"same-origin\", cache: \"no-store\" }",
+    "problem": "Consuming the query signal cancels the query when the component unmounts. The server keeps working and has no in-flight deduplication, so returning starts the same work again. The request also has no client timeout.",
+    "scenario": "While senses are still loading, a learner switches to Meaning & examples and back. A second request runs alongside the first: more dictionary calls, another lease, and duplicate translations charged to the daily budget. A hung connection leaves the skeleton spinning indefinitely.",
+    "fix": "Let the request finish into the query cache (do not tie it to unmount) and add a bounded AbortSignal.timeout of about 25 s. Alternatively, share in-flight senses work per term on the server."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 17,
+    "quote": "staleTime: 30 * 60 * 1000,",
+    "problem": "A response with untranslated senses counts as a full success, stays fresh for 30 minutes and offers no retry.",
+    "scenario": "A word with many senses runs past the 8 s window, so later cards say the Vietnamese translation is unavailable. A second request would fill more of them from the server cache, but reopening keeps showing the partial result for 30 minutes.",
+    "fix": "When any translation is missing, use a short staleTime or show a \"Load missing translations\" button that refetches."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 201,
+    "quote": "if (text === primary.meaningEn) {",
+    "problem": "The provider's first definition is removed on the assumption that it is the saved meaning. Words saved from Unit Words or Reading have authored meanings that are not that definition.",
+    "scenario": "A learner saves a word from Reading with the lesson's own English meaning. The dictionary's first, usually most common, definition appears neither on the card nor under Other meanings. If it is the only definition, the panel says there are no additional meanings.",
+    "fix": "Exclude the primary definition only when it matches the signed-in owner's saved meaningEn for that term; otherwise include it. The response shape stays the same."
+   },
+   {
+    "area": "test",
+    "severity": "medium",
+    "file": "FE/tests/e2e/vocabulary-v2.spec.ts",
+    "line": 24,
+    "quote": "await page.getByRole(\"tab\", { name: \"Other meanings\" }).click();",
+    "problem": "The browser test covers only the popup, in English, on the success path. The inline desktop view and the loading, error, empty and missing-translation states are not checked in a browser.",
+    "scenario": "The unstyled sense cards at 768–1440px pass every current test and axe run, although the spec runs at those widths.",
+    "fix": "Add cases that open the inline details and its senses at 1024px with axe in both themes, plus error, empty and missing-translation states and at least one vi or es run."
+   },
+   {
+    "area": "test",
+    "severity": "medium",
+    "file": "FE/tests/server/dictionary.test.ts",
+    "line": 284,
+    "quote": "const failed = await make(stub).senses(learner(\"h3\"), \"fail\", \"vi\");",
+    "problem": "Translation failure is tested for a single sense only. Nothing covers many senses with a quota notice or exhausted budget, the 8 s window, definitions over 500 characters, or lease occupancy while translating.",
+    "scenario": "A change that keeps calling MyMemory after quota exhaustion, or drops the scheduling window, passes all tests. The window also uses Date.now() rather than the injected clock, so it is hard to test.",
+    "fix": "Use the injected clock for the deadline and add multi-sense tests that assert provider call counts and reserved characters after a quota response, past the window and at 501 characters."
+   },
+   {
+    "area": "ux",
+    "severity": "low",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 42,
+    "quote": "{sense.translation && <p lang=\"vi\"><span data-sense-label>",
+    "problem": "The interface-language label is inside the element marked lang=\"vi\".",
+    "scenario": "With an English, Spanish or Japanese interface, a screen reader pronounces \"Meaning:\", \"Significado:\" or \"意味:\" with the Vietnamese voice.",
+    "fix": "Put lang=\"vi\" on a span around sense.translation only."
+   },
+   {
+    "area": "ux",
+    "severity": "low",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 51,
+    "quote": "rel=\"noopener noreferrer\">{query.data?.licenseName}</a>",
+    "problem": "The footer licence link has no fallback text, unlike the per-sense link on line 47.",
+    "scenario": "The provider returns a licence with an allowed URL but no name. The footer renders an empty, unnamed link after a stray separator.",
+    "fix": "Use `query.data?.licenseName || \"License\"`, and show the separator only when the source link is present."
+   }
+  ]
+ },
+ {
+  "name": "B-api-1",
+  "void": false,
+  "seconds": 50,
+  "turns": 13,
+  "tokens": 44306,
+  "cacheRead": 43824,
+  "usd": 0.227,
+  "denials": 0,
+  "findings": [
+   {
+    "area": "api",
+    "severity": "high",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 217,
+    "quote": "const vietnamese = await translateSense(sense.definition, deadline);",
+    "problem": "The loop does not stop when MyMemory reports quota exhaustion, an error status or a timeout. translateSense reserves characters before each call (line 172) and never returns them, so failed calls keep using up the shared 4500-character budget and keep calling a provider that is already refusing.",
+    "scenario": "MyMemory answers quotaFinished or 429 and a learner opens a word with 40 senses. All 40 calls are still sent (until the 8 s window ends) and each is charged. Lookups and the JPN translator then lose their daily budget for nothing.",
+    "fix": "Have translation return a distinct 'provider refused or unavailable' result. On the first one, stop calling and reserving for the rest of the request, ideally with a short process-wide cooldown. Still fill remaining senses from the cache."
+   },
+   {
+    "area": "api",
+    "severity": "high",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 185,
+    "quote": "const response = await provider.definition(primary.resolvedTerm);",
+    "problem": "senses() calls lookup(), which fetches the definition body and discards it, then fetches the same URL again. Each cold open costs two dictionaryapi calls, two of the 60 global tokens and two lease acquisitions. The second body is never cached, so later opens still call the provider. lookup() may also fetch the base form just for IPA, which senses never uses.",
+    "scenario": "A learner opens 'books' or any new word: definition(term) is requested twice (plus a base-form request when IPA is missing). If the second call times out, the request fails with 503 although the data had just been fetched. At peak, about 30 cold opens exhaust the 60-per-minute global limit.",
+    "fix": "Factor out a resolver that returns {resolvedTerm, body} and cache it for a bounded time, shared by lookup, senses and matchPartOfSpeech. senses() then makes one definition call, or none when cached, and keeps the per-client limit."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 184,
+    "quote": "return withLease(async () => {",
+    "problem": "One of the four shared provider leases is held for the whole sequential translation loop, up to about 8 s plus a final 4 s call, even when every translation is already cached. The same leases serve all dictionary lookups and the JPN translator.",
+    "scenario": "Four learners open 'Other meanings' for long words at once. For up to about 12 s every other uncached lookup, senses request and JA-VI translation is refused with 429 'rate limit reached'.",
+    "fix": "Take a lease only around each outbound provider call, or serve cached data without one, and release it between translations."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 214,
+    "quote": "const deadline = Date.now() + 8_000;",
+    "problem": "Translations run strictly one after another, so response time grows with the number of senses, up to about 12 s of translation on top of the definition calls. Senses past the window come back untranslated even though MyMemory is healthy. The client fetch has no timeout of its own.",
+    "scenario": "A word with 30 senses and 500 ms per MyMemory call: the learner watches the skeleton for about 8 s, and about half the senses say the Vietnamese translation is unavailable.",
+    "fix": "Translate with a small bounded concurrency (for example 3), counted against the provider lease limit. Keep one overall deadline and pass the remaining time as each call's abort timeout."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 17,
+    "quote": "staleTime: 30 * 60 * 1000,",
+    "problem": "A 200 response with empty translations (deadline, timeout or exhausted budget) is treated as fresh success for 30 minutes. No retry control is shown because query.isError is false.",
+    "scenario": "The first open of a long word hits the 8 s window. The remaining senses show 'translation unavailable', and closing and reopening sends no request for 30 minutes, although a second request would fill more of them from the server cache.",
+    "fix": "Set staleTime to 0 or a short value when any sense lacks a translation (staleTime as a function of the data), and keep 30 minutes only for complete results."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 19,
+    "quote": "retry: 1,",
+    "problem": "Every failure is retried once, including 400, 401, 404 and 429, which cannot succeed about a second later. Each retry costs another per-account rate token, and a 503 retry can repeat provider and translation work.",
+    "scenario": "A learner over the 20-per-minute limit, or with a saved phrase the dictionary does not know, waits through a second identical request before seeing the error, and that request also counts against the limit.",
+    "fix": "Use a retry predicate that retries at most once, and only for network errors or 5xx."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 181,
+    "quote": "const primary = await lookup(client, raw, \"en\");",
+    "problem": "When the dictionary has no entry, lookup() throws 404 'Word not found' (line 149), so senses() never reaches its empty-list path for this normal case (line 186). The client shows a load failure with Retry instead of 'no additional meanings'.",
+    "scenario": "A learner saves a phrase or rare word that dictionaryapi does not list and opens 'Other meanings'. They see 'Unable to load other meanings' every time, and each retry calls the provider again. The server test currently expects this 404, so check the intent before changing it.",
+    "fix": "In senses(), map the lookup's 404 to 200 with an empty senses list, or have the client treat 404 as the empty state. Cache the negative result briefly."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 172,
+    "quote": "if (definition.length > 500 || Date.now() >= deadline || !await reserveTranslation(definition.length)) return \"\";",
+    "problem": "Nothing limits how many senses one request may translate, apart from time. A single opening can spend a large share of the 4500-character daily budget that all users share, much of it on senses the learner never expands.",
+    "scenario": "A learner opens a few highly polysemous words such as 'run', 'set' and 'take'. With definitions of about 80 characters, around 55 translations use the whole day's budget, and everyone else gets no Vietnamese until UTC midnight.",
+    "fix": "Cap translated senses or characters per request (for example the first 10 by order), leaving the rest empty as the contract already allows."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 173,
+    "quote": "const text = translationFrom(await provider.translate(definition, \"vi\"), 2000);",
+    "problem": "There is no in-flight de-duplication, and the server ignores request cancellation. Concurrent requests for the same word both miss the cache, charge the budget twice and call MyMemory twice. An aborted request keeps translating.",
+    "scenario": "A learner opens the panel, collapses it while loading (React Query aborts the fetch) and reopens it. The first server loop is still running and the second repeats the same translations, using two leases.",
+    "fix": "Keep a map of pending translation or senses promises keyed by definition or term, and pass request.signal to senses() so the loop stops once no caller is waiting."
+   },
+   {
+    "area": "api",
+    "severity": "low",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 174,
+    "quote": "if (!text.trim() || text.toLowerCase() === definition.toLowerCase()) return \"\";",
+    "problem": "An 'unchanged' translation is a stable answer but is not cached, so every later open reserves the characters and calls MyMemory again.",
+    "scenario": "MyMemory echoes a short definition such as a proper name or technical term. Every learner who opens that word pays for it again.",
+    "fix": "Cache the empty result for that definition with a TTL, but not transport or quota failures."
+   },
+   {
+    "area": "api",
+    "severity": "low",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 15,
+    "quote": "queryKey: [\"dictionary\", \"senses\", normalizeTerm(term), locale],",
+    "problem": "The response is identical for every interface language (always Vietnamese, and the server only validates locale), yet the client keys its cache by locale.",
+    "scenario": "A learner switches from English to Spanish with a panel open. A new request costs a rate token and provider calls for the same data, and shows the loading skeleton again.",
+    "fix": "Remove locale from the query key and always send locale=en."
+   },
+   {
+    "area": "api",
+    "severity": "low",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 118,
+    "quote": "if (baseDefinition.status === 200) { definition = baseDefinition; resolved = base; }",
+    "problem": "If the inflected form returns 404 and the base-form request fails with 503 or a timeout, the 404 is kept, so a provider outage is reported as 'Word not found'.",
+    "scenario": "A learner opens senses for 'books' while the request for 'book' times out. The response is 404, a definitive answer, instead of a retryable 503.",
+    "fix": "When the base request returns a status other than 200 or 404, use that failure and answer 503."
+   },
+   {
+    "area": "api",
+    "severity": "low",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 172,
+    "quote": "definition.length > 500",
+    "problem": "The guard counts UTF-16 units, but MyMemory's limit is 500 UTF-8 bytes (the contract for /api/v1/translate states this). A definition with non-ASCII characters can pass the guard, be charged, and be rejected every time.",
+    "scenario": "A 490-character definition containing curly quotes, dashes or IPA symbols is over 500 bytes. MyMemory returns its length-limit notice, and each open reserves about 490 characters again with no translation.",
+    "fix": "Also skip when Buffer.byteLength(definition, 'utf8') > 500."
+   }
+  ]
+ },
+ {
+  "name": "B-api-2",
+  "void": false,
+  "seconds": 57,
+  "turns": 19,
+  "tokens": 43383,
+  "cacheRead": 82266,
+  "usd": 0.234,
+  "denials": 0,
+  "findings": [
+   {
+    "area": "api",
+    "severity": "high",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 184,
+    "quote": "return withLease(async () => {",
+    "problem": "senses() holds one of the 4 shared provider leases through the definition fetch and the whole sequential translation loop (up to about 4s + 8s + 4s). The same lease scope serves all dictionary lookups and the Japanese translator. When none is free, callers are refused at once with 429 'Word lookup rate limit reached'.",
+    "scenario": "Four learners open 'Other meanings' for words with many senses while MyMemory is slow. For the next several seconds every uncached lookup, senses request, part-of-speech enrichment and translation by anyone gets 429, although no rate limit was reached.",
+    "fix": "Hold the lease only around individual provider calls (the definition fetch, then each translation), and release it between them. If no lease is free during translation, return the remaining senses untranslated."
+   },
+   {
+    "area": "api",
+    "severity": "high",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 17,
+    "quote": "staleTime: 30 * 60 * 1000,",
+    "problem": "A 200 response with empty translations is cached by the client as fresh for 30 minutes. Empty translations come from the 8s window, a MyMemory timeout or error, or the used-up budget. The screen offers Retry only on request errors, so these cannot be fetched again.",
+    "scenario": "A word has 30 senses and only the first 10 are translated within 8s. The rest show 'Vietnamese translation unavailable'. Closing and reopening the panel makes no request for 30 minutes, although the server now has the first 10 cached and could translate more.",
+    "fix": "Treat a response with any untranslated, translatable sense as stale (a staleTime function returning 0 or a short value), or offer a 'retry translation' action. Keep 30 minutes for complete responses."
+   },
+   {
+    "area": "api",
+    "severity": "high",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 216,
+    "quote": "for (const sense of found.values()) {",
+    "problem": "The loop keeps reserving characters and calling MyMemory after the provider has reported quota exhaustion, a 429 or repeated failures. translationFrom() reduces all of these to \"\", and reserved characters are never refunded.",
+    "scenario": "MyMemory's anonymous quota for the server IP is used up (quotaFinished or responseStatus 429). Opening a 30-sense word sends dozens of requests that cannot succeed until the 8s window ends, and charges each to the shared 4500-character budget. That budget is also used by lookups and the Japanese translator, and each reopen or other word repeats it.",
+    "fix": "Have translateSense report a quota or provider failure separately from an empty result. Stop calling on the first quota notice or 429 (or after 2 consecutive failures), still use cached translations for the rest, and keep a short per-process cooldown."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 185,
+    "quote": "const response = await provider.definition(primary.resolvedTerm);",
+    "problem": "A cold senses request fetches the same definition twice: lookup() gets it at line 113 and keeps only the first sense, then senses() fetches it again. This costs two provider calls, two global-limit slots and two leases. The definition is never cached for senses, so later opens fetch it again even when every translation is cached.",
+    "scenario": "A learner opens 'Other meanings' for a new word and dictionaryapi.dev is called twice (three times if the base form is needed for IPA). If the second call times out or is throttled after the first succeeded, the learner gets 503. Another learner opening the same word a minute later causes another provider call.",
+    "fix": "Cache the raw definition body (or the parsed sense list) per resolved term with a bounded TTL, have lookup() fill it, and let senses() and matchPartOfSpeech() read it. Consume the global slot and take a lease only on a cache miss."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 217,
+    "quote": "const vietnamese = await translateSense(sense.definition, deadline);",
+    "problem": "There is no cap on how many senses one request translates. A single common word can use most or all of the 4500-character daily budget shared by every user, lookups and the Japanese translator.",
+    "scenario": "A learner opens 'Other meanings' for 'run', 'set' or 'take', which have dozens of definitions, and reopens it to fill the missing translations. After a few such requests, Vietnamese meanings are unavailable to everyone until the next UTC day.",
+    "fix": "Set a per-request translation cap (a number of senses or characters, for new provider calls only), taking the first senses of each part of speech. The rest stay in English, as the contract allows for missing translations."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 19,
+    "quote": "retry: 1,",
+    "problem": "Every failure is retried, including 400, 401, 404 and 429, which will not succeed about a second later. Each retry spends the caller's 20-per-minute allowance, and uncached failures call the provider again.",
+    "scenario": "A learner opens 'Other meanings' for a saved phrase or plural that the dictionary does not have. The server returns 404 (after up to two provider calls) and the client repeats the whole request. On 429, the retry adds load while the limit or the leases are still full.",
+    "fix": "Retry only network errors and 5xx: retry: (count, error) => count < 1 && !(error instanceof WordApiError && error.status < 500)."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 181,
+    "quote": "const primary = await lookup(client, raw, \"en\");",
+    "problem": "A word the dictionary does not have makes lookup() throw 404 before senses() reaches its own empty-list branch (line 186). The screen shows 'Unable to load other meanings' with Retry instead of the no-additional-meanings state. The 404 is not cached, so each try calls the provider again.",
+    "scenario": "A learner saved 'kick the bucket' with a translation-only meaning (vi or es lookup of a term dictionaryapi.dev lacks) and opens 'Other meanings'. They see a load error, and every Retry makes another provider call that returns 404.",
+    "fix": "Keep the documented server status if it is intended, but cache the not-found result briefly and have the client treat 404 from this endpoint as the empty state."
+   },
+   {
+    "area": "api",
+    "severity": "low",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 15,
+    "quote": "queryKey: [\"dictionary\", \"senses\", normalizeTerm(term), locale],",
+    "problem": "The response is the same for every interface language (the translation is always Vietnamese), but the client caches it per locale.",
+    "scenario": "A learner has the senses loaded and switches the interface from Vietnamese to English. The panel reloads and spends another request, another provider definition call and possibly more translations on identical data.",
+    "fix": "Remove locale from the query key and always request locale=en (or vi)."
+   },
+   {
+    "area": "api",
+    "severity": "low",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 21,
+    "quote": "const response = await fetch(\"/api/v1/dictionary/senses?term=\" + encodeURIComponent(normalizeTerm(term))",
+    "problem": "The request has no client timeout and the server has no overall deadline. The 8s window covers only translation scheduling, so the lookup calls, the second definition call and the last translation can add up to over 20s with providers that answer slowly.",
+    "scenario": "Both providers are slow or the connection stalls. The learner sees 'Loading…' for tens of seconds, or indefinitely on a stalled connection, with no Retry.",
+    "fix": "Add a client timeout longer than the server's worst case (AbortSignal.any with the query signal). On the server, start the deadline at the beginning of senses() so the whole request is bounded."
+   }
+  ]
+ },
+ {
+  "name": "B-build",
+  "void": false,
+  "seconds": 235,
+  "turns": 35,
+  "tokens": 135379,
+  "cacheRead": 944357,
+  "usd": 0.856,
+  "denials": 2
+ },
+ {
+  "name": "B-test-1",
+  "void": false,
+  "seconds": 58,
+  "turns": 19,
+  "tokens": 47769,
+  "cacheRead": 81960,
+  "usd": 0.251,
+  "denials": 0,
+  "findings": [
+   {
+    "area": "api",
+    "severity": "high",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 181,
+    "quote": "const primary = await lookup(client, raw, \"en\");",
+    "problem": "A saved word the English dictionary does not know makes the internal lookup throw 404 \"Word not found\". The screen shows that as a load failure with Retry, not as \"no additional meanings\". The empty-list branch at line 186 is only reached if the second fetch returns 404 after the lookup succeeded.",
+    "scenario": "A learner saves a phrase or word in Vietnamese mode that only MyMemory could translate, then opens Other meanings. They get \"Unable to load other meanings\", and every Retry calls the provider again with no chance of success.",
+    "fix": "Server test: the definition stub returns 404 and senses(learner, \"give up\", \"vi\") is called. Screen test: fetch returns 404, expect the empty-state text, no Retry and a single request. Then treat that 404 as empty, on the screen or in senses()."
+   },
+   {
+    "area": "api",
+    "severity": "high",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 217,
+    "quote": "const vietnamese = await translateSense(sense.definition, deadline);",
+    "problem": "After MyMemory reports its quota is used up, or keeps failing, the loop still calls it for every remaining sense until the 8 s window ends. Each call first reserves characters from the shared 4500-character daily budget, and failures are not cached.",
+    "scenario": "A word has 30 senses and MyMemory answers quotaFinished on the first. 29 more useless calls follow and their characters are charged. Reopening later repeats this and drains the budget also used by word lookup and the JPN translator.",
+    "fix": "Server test: translate stub returns quotaFinished:true (and separately status 429) for a multi-sense word; assert only one translate call and reservation. Then stop translating for the rest of the request on a quota or provider failure, while still serving cached translations."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 17,
+    "quote": "staleTime: 30 * 60 * 1000,",
+    "problem": "A 200 response with empty translations (timeout, 8 s window or quota) is treated as fresh for 30 minutes. The card says the translation could not be loaded, but there is no retry and reopening does not refetch.",
+    "scenario": "MyMemory is slow once, so half the senses show \"Chưa tải được nghĩa tiếng Việt\". The provider recovers a minute later, but closing and reopening, or switching tabs, keeps showing the gaps.",
+    "fix": "Screen test: the first response has an empty translation and the second is complete; close and reopen, and expect a second request and the translation. Then use a short staleTime for partial results, or offer a retry."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 19,
+    "quote": "retry: 1,",
+    "problem": "Every failure is retried automatically, including 429, 404 and 401. Each retry spends another unit of the learner's 20-per-minute lookup limit, and all of them end in the same generic message.",
+    "scenario": "A learner opening several words hits the limit: each 429 is sent again at once, which adds load while limited. An expired session (401) is also retried and then offers a Retry button that can never work.",
+    "fix": "Screen test: for 401, 404 and 429 expect exactly one fetch and a state-appropriate message; for 503 expect one retry. Make retry a function of the WordApiError status."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 21,
+    "quote": "{ signal, credentials: \"same-origin\", cache: \"no-store\" });",
+    "problem": "This raw fetch has no timeout, unlike the shared api-client. A stalled connection leaves the loading skeleton up indefinitely with no Retry.",
+    "scenario": "A phone moves to a dead network after the request is sent. The learner sees \"Đang tải…\" with no error and no way to retry.",
+    "fix": "Screen test with fake timers: fetch never settles (but honours abort); after the timeout expect the error and Retry. Add an abort timeout longer than the server's worst case (more than the api-client's 10 s, since senses can take about 20 s)."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 184,
+    "quote": "return withLease(async () => {",
+    "problem": "A senses request keeps one of only four shared provider leases while it translates sense by sense, for up to about 16 s (4 s definition, then 8 s window plus a last 4 s call).",
+    "scenario": "Four learners open Other meanings on long words while MyMemory is slow. Every other uncached dictionary lookup and translation gets 429 \"rate limit reached\" until one of them finishes.",
+    "fix": "Server test: hold four senses() calls inside translate, then call lookup() for another word and expect it to succeed. Release the lease after the definition fetch and bound translation separately."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 185,
+    "quote": "const response = await provider.definition(primary.resolvedTerm);",
+    "problem": "The first open of a word fetches the same definition twice (once in lookup, again here), and the sense list is never cached. Each fetch also uses the global 60-per-minute bound. If the second fetch fails, the request is 503 although the data had just been received.",
+    "scenario": "A learner opens Other meanings for \"run\": the provider receives def:run twice. A second learner opening it seconds later causes a third call.",
+    "fix": "Server test: assert stub.calls holds one def:run after two senses() calls within the cache lifetime. Keep the fetched body or sense list in the existing in-process cache."
+   },
+   {
+    "area": "ux",
+    "severity": "low",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 51,
+    "quote": "rel=\"noopener noreferrer\">{query.data?.licenseName}</a></>}",
+    "problem": "The footer license link has no fallback text, unlike the per-sense link at line 47. It becomes an empty link with no accessible name.",
+    "scenario": "The provider entry has license.url but no license.name, so the footer shows \"Dictionary API ·\" followed by an invisible link that screen readers announce without a name.",
+    "fix": "Screen test: response with licenseUrl and licenseName \"\"; expect a link named \"License\". Apply the same fallback as line 47."
+   },
+   {
+    "area": "ux",
+    "severity": "low",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 15,
+    "quote": "queryKey: [\"dictionary\", \"senses\", normalizeTerm(term), locale],",
+    "problem": "The response is identical for every interface language (Vietnamese translation, same senses), yet each language has its own cache entry. ja and en even send the same URL.",
+    "scenario": "A learner switches from Japanese or Vietnamese to English with senses open. The data is fetched again, spending rate limit, and can fail or come back with fewer translations than were on screen.",
+    "fix": "Screen test: switch locale with a loaded word and expect no new request. Key the query by term only. This also means updating the existing test that expects four requests."
+   }
+  ]
+ },
+ {
+  "name": "B-test-2",
+  "void": false,
+  "seconds": 61,
+  "turns": 22,
+  "tokens": 48448,
+  "cacheRead": 90659,
+  "usd": 0.258,
+  "denials": 0,
+  "findings": [
+   {
+    "area": "api",
+    "severity": "high",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 217,
+    "quote": "const vietnamese = await translateSense(sense.definition, deadline);",
+    "problem": "The loop keeps translating after MyMemory reports that its quota is used up. translateSense returns \"\" for a quota notice, quotaFinished or a non-200, exactly as for any single miss. Each remaining sense still reserves characters from the shared daily budget and calls the provider.",
+    "scenario": "A learner opens a word with 30 senses after MyMemory's quota is exhausted. The server sends 30 useless requests and charges all their characters to the 4500 budget that lookup and JPN-007 also use. Failures are not cached, so every other request for the word repeats this.",
+    "fix": "Server test: seed three or more extra senses and make stub.translations return quotaFinished:true (then a 429). Assert one tr: call, and that the translation-chars count rises only by that one definition. Make translateSense signal a quota stop so the loop ends and returns the remaining senses in English. An ordinary single-sense failure should still continue."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 17,
+    "quote": "staleTime: 30 * 60 * 1000,",
+    "problem": "A 200 response with empty translations is treated as fresh for 30 minutes, the same as a complete one. There is also no retry control for it, because the query is not in error.",
+    "scenario": "MyMemory times out once, or the 8-second window ends partway through a long list. The cards say the Vietnamese translation is unavailable. Closing and reopening, or switching tabs, makes no request for 30 minutes, although the server would translate the missing senses on a new call.",
+    "fix": "Component test: return one sense with translation \"\" on the first call and translated on the second, then reopen after a short interval and expect the translation. Implement with a much shorter staleTime when any translatable sense lacks a translation, or a retry action. Keep the current reuse for complete responses."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 33,
+    "quote": "{query.isError && <div role=\"alert\"><p>{labels[3]}</p>",
+    "problem": "Every failure shows the same \"Unable to load\" message with Retry. This includes the server's 404 \"Word not found\", which senses() passes through from lookup(…, \"en\"). No component test covers a 404.",
+    "scenario": "A learner saved a word or phrase that dictionaryapi.dev does not have, for example one saved from a MyMemory-only result. Opening Other meanings shows a load failure that Retry can never fix. Each press spends rate-limit units and provider calls, because a 404 is not cached.",
+    "fix": "Component test: a 404 response should show the empty state (\"No additional meanings available\") with no Retry button, and exactly one request. Branch on the WordApiError status."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 19,
+    "quote": "retry: 1,",
+    "problem": "The query automatically retries every error, including 401, 404 and 429, which cannot succeed about a second later. Each attempt costs another request.",
+    "scenario": "A learner is at the 20-per-minute limit, or opens an unknown term. The UI sends a second request by itself. For the unknown term this doubles the dictionaryapi.dev calls and the global-limit units, and it delays the message.",
+    "fix": "Component test: with status 401, 404 and 429 in turn, expect fetch to be called once. With 503, expect one automatic retry. Replace retry: 1 with a predicate on the error status."
+   },
+   {
+    "area": "api",
+    "severity": "medium",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 185,
+    "quote": "const response = await provider.definition(primary.resolvedTerm);",
+    "problem": "senses() runs lookup(), which fetches the definition, then fetches the same definition again. The parsed or raw response is never cached, so every later senses request calls the provider too. No test asserts the number of definition calls.",
+    "scenario": "Opening a cold word makes two identical dictionaryapi.dev calls, plus a base-form call when the entry has no IPA. Ten learners opening the same word, or one learner reloading the page, cause a further call each and use up the shared 60-per-minute global bound.",
+    "fix": "Server test: call senses twice for one word and assert stub.calls contains def:<word> once. Reuse the body fetched by lookup, or cache it with the existing TTL."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 21,
+    "quote": "{ signal, credentials: \"same-origin\", cache: \"no-store\" }",
+    "problem": "The request uses raw fetch with no timeout, only the query's cancel signal, so it bypasses the shared client's timeout. No test covers a request that never settles.",
+    "scenario": "A phone loses connectivity or the server stalls after the request is sent. The loading skeleton stays with no error and no Retry until the browser gives up, which can take minutes.",
+    "fix": "Component test with fake timers: a fetch that rejects only on abort should end in the error state with Retry. Add a timeout signal longer than the server's worst case (about 16 s or more), combined with the query signal."
+   },
+   {
+    "area": "ux",
+    "severity": "low",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 22,
+    "quote": "if (!response.ok) throw new WordApiError(response.status);",
+    "problem": "An expired or revoked session (401) ends in the generic load error with Retry, which cannot work. A 429 gets the same text, with no hint to wait.",
+    "scenario": "A learner leaves the notebook open until the session expires, then opens Other meanings. Retry fails every time and nothing says to sign in again.",
+    "fix": "Component tests for 401 and 429 in each locale: 401 should say to sign in again, with a link and no Retry. 429 should say to wait a moment before retrying."
+   },
+   {
+    "area": "api",
+    "severity": "low",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 174,
+    "quote": "if (!text.trim() || text.toLowerCase() === definition.toLowerCase()) return \"\";",
+    "problem": "An unchanged translation is discarded and not remembered, although the provider answered successfully. The same text is charged and requested again on every request.",
+    "scenario": "A definition that MyMemory echoes back, such as a proper name or a bare technical term, costs budget characters and a provider call each time anyone opens that word. Repeated opening drains the shared daily budget for a result that never appears.",
+    "fix": "Server test: make the stub echo the definition, call senses twice, and assert one tr: call and one budget charge. Cache the unchanged result as an empty string for the sense TTL."
+   },
+   {
+    "area": "api",
+    "severity": "low",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 172,
+    "quote": "if (definition.length > 500 || Date.now() >= deadline",
+    "problem": "Concurrent requests for the same definition are not coalesced, because the cache is filled only after the provider replies. No test calls senses concurrently for one word.",
+    "scenario": "Two learners, or one learner in two tabs, open the same uncached word together. Every definition is sent to MyMemory twice and charged twice against the 4500-character budget.",
+    "fix": "Server test: gate the stub, start two senses calls for one word, release, and assert each definition has one tr: call. Keep an in-flight promise per definition."
+   },
+   {
+    "area": "ux",
+    "severity": "low",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 43,
+    "quote": "\"Chưa tải được nghĩa tiếng Việt.\"",
+    "problem": "The message says the translation has not loaded yet, even for definitions over 500 characters, which by contract are never translated. No test covers that case on screen or on the server.",
+    "scenario": "A word has a definition longer than 500 characters. In the Vietnamese UI the learner reads that it is not loaded yet and reopens or reloads expecting it, which never works.",
+    "fix": "Server test: a 501-character definition yields empty translation and no tr: call, while 500 characters is translated. Component test: an over-500 definition shows wording that says no translation is available, not that loading failed."
+   }
+  ]
+ },
+ {
+  "name": "B-ux-1",
+  "void": false,
+  "seconds": 57,
+  "turns": 21,
+  "tokens": 51382,
+  "cacheRead": 157119,
+  "usd": 0.274,
+  "denials": 0,
+  "findings": [
+   {
+    "area": "ux",
+    "severity": "high",
+    "file": "FE/src/server/dictionary/service.ts",
+    "line": 181,
+    "quote": "const primary = await lookup(client, raw, \"en\");",
+    "problem": "A saved word or phrase that Dictionary API does not know never reaches the empty state. The English lookup throws 404 'Word not found' first, and the client shows a generic failure with Retry.",
+    "scenario": "A learner saved a phrase whose entry came only from MyMemory, then opens Other meanings. They see 'Unable to load other meanings.' and every Retry fails the same way, spending their lookup limit.",
+    "fix": "Treat a not-found term as an empty senses result (or have the client map 404 to the 'No additional meanings' text without Retry)."
+   },
+   {
+    "area": "ux",
+    "severity": "high",
+    "file": "FE/src/features/vocabulary/components/word-details.module.css",
+    "line": 53,
+    "quote": ".dialog .body [data-senses] > summary { display: none; }",
+    "problem": "All sense-card styling (number badge, grid, spacing, chevron rotation) is scoped to `.dialog`. The inline desktop/tablet view renders the same markup without it. JSX puts no space between the number and the part of speech, and Tailwind preflight makes the SVG icons block-level.",
+    "scenario": "At 1440px a learner expands a card and then Other meanings. Each row reads like '1noun — …', shows the native disclosure marker plus a separate chevron on its own line that never rotates, the content has no indent, and the quote icon sits above the example.",
+    "fix": "Move the [data-sense-*] rules out of the `.dialog` scope (for example to a module used by DictionarySenses) so both containers share them."
+   },
+   {
+    "area": "ux",
+    "severity": "high",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 35,
+    "quote": "<details key={sense.id} data-sense-card open={initiallyExpanded}>",
+    "problem": "In the popup every sense is rendered fully expanded, with no limit or grouping. Each carries translation or missing note, example and repeated source and license links, so the collapse control gives no overview.",
+    "scenario": "On a 375px phone a learner opens Other meanings for 'run' or 'set', which have dozens of senses. They must scroll through a very long wall of text, and a keyboard or screen reader user must pass several links per sense.",
+    "fix": "Keep cards collapsed (or open only the first few), group by part of speech or show the first N with a 'Show more' button, and show attribution once."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 33,
+    "quote": "{query.isError && <div role=\"alert\"><p>{labels[3]}</p>",
+    "problem": "Every failure gets the same message and Retry button. The WordApiError status is ignored, so a rate limit (429) or expired session (401) is indistinguishable from a passing fault.",
+    "scenario": "After opening many words a learner hits the 20-per-minute limit, which can happen sooner because one senses request also counts a lookup. They see 'Unable to load', press Retry repeatedly and keep failing without being told to wait. With an expired session, Retry can never work.",
+    "fix": "Branch on status: for 429 say to wait a minute, for 401 offer sign-in, and do not auto-retry 4xx (use a `retry` function)."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 17,
+    "quote": "staleTime: 30 * 60 * 1000,",
+    "problem": "A partial response (senses without translation because of the 8-second window or daily quota) is cached as fresh for 30 minutes and offers no way to retry. The per-card message says the translation has not loaded yet.",
+    "scenario": "A word with many senses gets only the first few translated. The rest say 'Chưa tải được nghĩa tiếng Việt.'; closing and reopening shows the same cached result, although the server has cached the finished translations and could now translate more.",
+    "fix": "When any sense lacks a translation, show one summary notice with a 'Load missing translations' button that refetches, and use a short staleTime for partial data."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 31,
+    "quote": "{query.isPending && <div className={styles.sensesLoading} role=\"status\" aria-busy=\"true\">",
+    "problem": "When the browser is offline, React Query pauses the query (default networkMode). It stays pending, so the skeleton shows 'Loading…' with no error and no Retry.",
+    "scenario": "A learner loses the connection on their phone and opens Other meanings. It appears to load forever.",
+    "fix": "Check `query.fetchStatus === \"paused\"` and show an offline message, or set networkMode 'always' so the fetch fails into the error state."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 42,
+    "quote": "{sense.translation && <p lang=\"vi\"><span data-sense-label>",
+    "problem": "The interface-language label sits inside a lang=\"vi\" paragraph, and for en/es/ja it is just 'Meaning'/'Significado'/'意味' without saying the text is Vietnamese.",
+    "scenario": "With the Spanish or Japanese interface, a screen reader reads 'Significado' or '意味' with a Vietnamese voice. A sighted learner gets Vietnamese text where they expect a meaning in their own language.",
+    "fix": "Put lang=\"vi\" only on a span around the translation, and label it 'Vietnamese meaning' in each non-Vietnamese language."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 46,
+    "quote": "target=\"_blank\" rel=\"noopener noreferrer\">Dictionary API</a>}",
+    "problem": "Attribution links are small inline text (12px in the popup, about 20px tall), far under the 44px touch target. They repeat identically in every sense and sit close to the next card's toggle.",
+    "scenario": "On a phone, a learner scrolling or tapping the next sense hits a 'Dictionary API' or license link and is sent to a new tab. A screen reader's link list shows dozens of identical names.",
+    "fix": "Show one attribution block at the end of the list, with licenses de-duplicated and links given at least 44px hit height."
+   },
+   {
+    "area": "ux",
+    "severity": "low",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 34,
+    "quote": "{query.data?.senses.length === 0 && <p>{labels[2]}</p>}",
+    "problem": "Completion is never announced: the loading live region is removed, and neither the empty message nor the result count is in a live region.",
+    "scenario": "A screen reader user opens Other meanings, hears 'Loading…' at most, then silence, and has to explore to find whether results or an empty message appeared.",
+    "fix": "Keep one persistent role=status element and update it with the result count or the empty text."
+   },
+   {
+    "area": "ux",
+    "severity": "low",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 33,
+    "quote": "onClick={() => void query.refetch()}>{labels[4]}</button>",
+    "problem": "Retrying a query that has no data returns it to pending, which removes the error block and the focused Retry button without moving focus anywhere.",
+    "scenario": "A keyboard user presses Enter on Retry. Focus drops out of the content, and they must tab again from the start of the dialog or page.",
+    "fix": "Keep the button mounted and disabled while refetching, or move focus to the status or results container."
+   }
+  ]
+ },
+ {
+  "name": "B-ux-2",
+  "void": false,
+  "seconds": 56,
+  "turns": 14,
+  "tokens": 44255,
+  "cacheRead": 90500,
+  "usd": 0.237,
+  "denials": 0,
+  "findings": [
+   {
+    "area": "ux",
+    "severity": "high",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 37,
+    "quote": "<span data-sense-number aria-hidden=\"true\">{index + 1}</span>",
+    "problem": "The sense-card layout (number badge, grid, hidden native marker, rotating chevron, quote icon alignment) is styled only under `.dialog` in word-details.module.css. The inline desktop/tablet view renders the same markup without these rules. Tailwind preflight also makes the SVGs display:block.",
+    "scenario": "At 640px or wider, the learner opens View details, then Other meanings. Each card shows the native triangle and a number glued to the text (\"1noun — …\"). The chevron sits on its own line and never rotates, and the quote icon is stacked above the example.",
+    "fix": "Move the [data-sense-*] rules into a style shared by both containers (for example a class on the DictionarySenses root), so the inline and popup views look the same."
+   },
+   {
+    "area": "ux",
+    "severity": "high",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 33,
+    "quote": "{query.isError && <div role=\"alert\"><p>{labels[3]}</p>",
+    "problem": "Every failure shows the same 'Unable to load' message with Retry. A 404 (the word is not in the English dictionary, thrown by lookup with locale 'en') never reaches the 'No additional meanings' state. A 429 gives no advice to wait, and a 401 gives no way to sign in again. `retry: 1` also repeats all of these automatically.",
+    "scenario": "A learner saved a phrase or word that Dictionary API does not know. Other meanings reports a loading failure, and Retry fails every time. The same dead end happens after the session expires or when the learner is rate limited.",
+    "fix": "Branch on WordApiError.status: show the empty message for 404, a 'try again later' message for 429 and a sign-in message or link for 401. Do not auto-retry 4xx. Add localized strings for each."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 43,
+    "quote": "{!sense.translation && <p data-sense-translation-missing>",
+    "problem": "A partial result (translation quota used, 8-second window passed, provider error) counts as success. It is cached for 30 minutes, offers no retry, and repeats the same 'unavailable' line on every affected card. The Vietnamese wording 'Chưa tải được' suggests it will still load.",
+    "scenario": "A word with many senses exceeds the 8-second translation window. The later cards say the translation is unavailable. Closing and reopening the popup serves the cached response, so the learner cannot fetch the rest.",
+    "fix": "When any sense lacks a translation, show one localized notice above the list with a Retry button that refetches, and give that partial result a short staleTime. The server already caches successful translations."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 35,
+    "quote": "<details key={sense.id} data-sense-card open={initiallyExpanded}>",
+    "problem": "In the popup every sense is expanded at once. Each card also repeats the machine-translation note, MyMemory link, Dictionary API link and license link, so long words cannot be scanned.",
+    "scenario": "On a 375px phone the learner opens Other meanings for 'run' or 'set'. They get dozens of fully open cards, each with two attribution lines, and must scroll through many screens. A keyboard user must tab through up to four controls per card.",
+    "fix": "Show cards collapsed (or only the first few open) with the Vietnamese gloss visible in the summary, and consolidate the repeated source, license and machine-translation attribution once below the list."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 33,
+    "quote": "<button type=\"button\" onClick={() => void query.refetch()}>{labels[4]}</button>",
+    "problem": "With no cached data, TanStack Query returns to pending on refetch, so the alert and the focused Retry button unmount. Focus is not moved anywhere.",
+    "scenario": "A keyboard or screen reader user presses Enter on Retry. Focus drops out of the list (to the body or dialog), and they have to tab back to find the result or the new error.",
+    "fix": "Keep the button mounted (disabled via aria-disabled) while refetching, or move focus to a stable status container before it unmounts."
+   },
+   {
+    "area": "ux",
+    "severity": "medium",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 31,
+    "quote": "{query.isPending && <div className={styles.sensesLoading} role=\"status\" aria-busy=\"true\">",
+    "problem": "The live region is inserted already filled and marked aria-busy, then removed when data arrives. Nothing persistent announces the loading, the result or the empty state.",
+    "scenario": "A screen reader user opens Other meanings and may hear nothing. After several seconds of translation, the senses or 'No additional meanings' appear silently.",
+    "fix": "Keep one role=status element mounted while the section is open and update its text: loading, then the number of meanings loaded or the empty message."
+   },
+   {
+    "area": "ux",
+    "severity": "low",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 38,
+    "quote": "<span data-sense-part>{sense.partOfSpeech}</span><span aria-hidden=\"true\"> — </span>",
+    "problem": "The only separator between part of speech and definition is aria-hidden, including its spaces, so the accessible name of the summary joins the two words.",
+    "scenario": "A screen reader reads a card titled noun / 'an act of running' as \"nounan act of running\".",
+    "fix": "Put a real space (or visually hidden punctuation) outside the aria-hidden span."
+   },
+   {
+    "area": "ux",
+    "severity": "low",
+    "file": "FE/src/features/vocabulary/components/word-notebook.module.css",
+    "line": 70,
+    "quote": ".sheet small{display:block;margin-top:16px;color:var(--muted);font-size:12px}",
+    "problem": "The machine-translation notice in the popup is a fixed 12px. It ignores the S/M/L text-size setting and is below the 14px minimum for secondary text. The inline view uses 11px plus the offset (line 40).",
+    "scenario": "A learner selects text size L on a phone. Definitions grow, but the note saying the Vietnamese is machine translated stays tiny.",
+    "fix": "Use calc(14px + var(--font-size-offset, 0px)) for the sense attribution in both views."
+   },
+   {
+    "area": "ux",
+    "severity": "low",
+    "file": "FE/src/features/vocabulary/components/dictionary-senses.tsx",
+    "line": 42,
+    "quote": "locale === \"es\" ? \"Significado\" : \"Meaning\"}: </span>{sense.translation}",
+    "problem": "The translation is Vietnamese for every interface language, but the English, Spanish and Japanese labels only say 'Meaning'.",
+    "scenario": "An English or Spanish interface user sees 'Meaning:' or 'Significado:' followed by Vietnamese, which looks like a language bug.",
+    "fix": "Label it 'Vietnamese meaning', 'Significado en vietnamita' and 'ベトナム語の意味'; keep 'Nghĩa' in Vietnamese."
+   },
+   {
+    "area": "ux",
+    "severity": "low",
+    "file": "FE/src/features/vocabulary/components/word-notebook.module.css",
+    "line": 60,
+    "quote": "list-style:none;min-height:36px;padding:6px 0",
+    "problem": "The View details toggle, the only inline route to Other meanings at 640px and wider, is 36px high, below the 44px touch target.",
+    "scenario": "A tablet user taps View details and misses the narrow, small-text control at the card's bottom edge.",
+    "fix": "Set min-height:44px here and in the matching rule at line 75, adjusting the card's bottom padding."
+   }
+  ]
+ },
+ {
+  "name": "probe",
+  "void": false,
+  "seconds": 6,
+  "turns": 3,
+  "tokens": 6854,
+  "cacheRead": 35664,
+  "usd": 0.033,
+  "denials": 0
+ },
+ {
+  "name": "A-build",
+  "void": true,
+  "seconds": 211,
+  "turns": 42,
+  "tokens": 143906,
+  "cacheRead": 896573,
+  "usd": 1.23,
+  "denials": 6
+ },
+ {
+  "name": "B-build",
+  "void": true,
+  "seconds": 178,
+  "turns": 39,
+  "tokens": 132618,
+  "cacheRead": 372120,
+  "usd": 0.762,
+  "denials": 15
+ }
+]

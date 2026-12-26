@@ -1,0 +1,49 @@
+// Hidden acceptance checks, screen side and server-to-screen.
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { afterEach, expect, it, vi } from "vitest";
+import { DictionarySenses } from "@/features/vocabulary/components/dictionary-senses";
+import { LocaleProvider } from "@/i18n/locale-provider";
+import { createDictionaryService } from "@/server/dictionary/service";
+import { wordProblemResponse } from "@/server/dictionary/handlers";
+
+afterEach(() => vi.unstubAllGlobals());
+const pause = (ms: number) => new Promise(done => setTimeout(done, ms));
+function open(respond: () => Promise<Response>) {
+  const request = vi.fn(respond);
+  vi.stubGlobal("fetch", request);
+  const client = new QueryClient({ defaultOptions: { queries: { retryDelay: 0 } } });
+  const view = render(<QueryClientProvider client={client}><LocaleProvider><DictionarySenses term="run" /></LocaleProvider></QueryClientProvider>);
+  const details = view.container.querySelector("details")!;
+  details.open = true;
+  fireEvent(details, new Event("toggle"));
+  return { request, view, client, details };
+}
+const problem = (status: number) => async () => Response.json({ status, title: "x", detail: "x" }, { status, headers: { "Content-Type": "application/problem+json" } });
+async function alertText(status: number) {
+  const { view, client } = open(problem(status));
+  const text = (await waitFor(() => { const node = view.container.querySelector("[role=alert]"); if (!node) throw new Error("no alert"); return node; })).textContent;
+  view.unmount(); client.clear();
+  return text;
+}
+it("K4 a word the dictionary does not have shows the empty message, not a failure", async () => {
+  const service = createDictionaryService({ clock: { now: () => new Date() },
+    limiter: { consume: async () => true, reserveDaily: async () => true, acquireLease: async () => async () => {} },
+    provider: { definition: async () => ({ status: 404, body: null }), translate: async () => ({ status: 503, body: null }) } });
+  const { view } = open(async () => { try { return Response.json(await service.senses({ scope: "dictionary-user", id: "u" }, "zzword", "vi")); } catch (error) { return wordProblemResponse(error); } });
+  await waitFor(() => expect(view.container.querySelector("[aria-busy=true]")).toBeNull());
+  await pause(100);
+  expect(view.container.querySelector("[role=alert]")).toBeNull();
+});
+it("K5 a rate limit reads differently from an outage", async () => { expect(await alertText(429)).not.toBe(await alertText(503)); });
+it("K6 an ended session reads differently from an outage", async () => { expect(await alertText(401)).not.toBe(await alertText(503)); });
+it("K7 a rate-limited request is not sent again by itself", async () => {
+  const { request, view } = open(problem(429));
+  await waitFor(() => expect(view.container.querySelector("[role=alert]")).not.toBeNull());
+  expect(request).toHaveBeenCalledTimes(1);
+});
+it("G3 shows English, Vietnamese, example and attribution", async () => {
+  open(async () => Response.json({ senses: [{ id: "a", entryId: "e", partOfSpeech: "verb", definition: "To operate", example: "It runs.", translation: "vận hành", translationSource: "MyMemory" }] }));
+  await screen.findByText("To operate");
+  for (const text of [/vận hành/, /It runs\./, "MyMemory"]) expect(screen.getAllByText(text).length).toBeGreaterThan(0);
+});

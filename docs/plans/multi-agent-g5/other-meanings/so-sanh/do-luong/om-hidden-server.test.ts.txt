@@ -1,0 +1,56 @@
+// Hidden acceptance checks, server side. Behaviour only: no name or structure of a solution is assumed.
+import { expect, it } from "vitest";
+import { createDictionaryService, DAILY_CHARACTERS, type Client } from "@/server/dictionary/service";
+import type { DictionaryProvider } from "@/server/dictionary/provider";
+import type { Limiter } from "@/server/rate-limit";
+
+const clock = { now: () => new Date() };
+const client: Client = { scope: "dictionary-user", id: "user-1" };
+const reply = (translatedText: string) => ({ status: 200, body: { responseStatus: 200, responseData: { translatedText } } });
+function setup(count: number, options: { delay?: number; fail?: () => boolean } = {}) {
+  const calls = { definition: 0, translate: [] as { text: string; locale: string }[], reserved: 0 };
+  const definitions = Array.from({ length: count }, (_, i) => ({ definition: `sense ${i} `.padEnd(70, "x"), example: `Example ${i}.` }));
+  const provider: DictionaryProvider = {
+    definition: async () => { calls.definition++; return { status: 200, body: [{ word: "run", phonetic: "/rʌn/", meanings: [{ partOfSpeech: "verb", definitions }] }] }; },
+    translate: async (text, locale) => {
+      calls.translate.push({ text, locale });
+      if (options.delay) await new Promise(done => setTimeout(done, options.delay));
+      return options.fail?.() ? { status: 503, body: null } : reply(`nghĩa ${text}`);
+    },
+  };
+  const limiter: Limiter = { consume: async () => true, reserveDaily: async (_s, amount, limit) => calls.reserved + amount > limit ? false : (calls.reserved += amount, true), acquireLease: async () => async () => {} };
+  return { service: createDictionaryService({ limiter, provider, clock }), calls };
+}
+
+it("K1 one word uses at most half of the shared daily translation budget", async () => {
+  const { service, calls } = setup(61);
+  await service.senses(client, "run", "vi");
+  expect(calls.reserved).toBeLessThanOrEqual(DAILY_CHARACTERS / 2);
+});
+it("K2 ten slow translations finish in under half of the one-by-one time", async () => {
+  const { service } = setup(11, { delay: 150 });
+  const start = performance.now();
+  await service.senses(client, "run", "vi");
+  expect(performance.now() - start).toBeLessThan(750);
+});
+it("K3 a first open asks the dictionary for the word once", async () => {
+  const { service, calls } = setup(3);
+  await service.senses(client, "run", "vi");
+  expect(calls.definition).toBe(1);
+});
+it("G1 keeps Vietnamese for every interface language, ids stable, primary sense left out", async () => {
+  const { service, calls } = setup(4);
+  const first = await service.senses(client, "run", "es");
+  const second = await service.senses(client, "run", "en");
+  expect(first.senses).toHaveLength(3);
+  expect(first.senses.every(sense => sense.translation.startsWith("nghĩa ") && sense.translationSource === "MyMemory")).toBe(true);
+  expect(second.senses.map(sense => sense.id)).toEqual(first.senses.map(sense => sense.id));
+  expect(calls.translate.every(call => call.locale === "vi")).toBe(true);
+});
+it("G2 keeps the English definition when translation fails and tries again on the next request", async () => {
+  let down = true;
+  const { service } = setup(2, { fail: () => down });
+  expect((await service.senses(client, "run", "vi")).senses).toEqual([expect.objectContaining({ translation: "", translationSource: "" })]);
+  down = false;
+  expect((await service.senses(client, "run", "vi")).senses[0].translation).toMatch(/^nghĩa /);
+});

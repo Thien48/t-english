@@ -49,29 +49,6 @@
 
 @media (min-width: 640px) { .trigger.trigger { position: absolute; left: 14px; bottom: 4px; width: 44px; padding: 0; border: 0; background: transparent; } }
 
-/* Numbered dictionary senses inside the detail popup. */
+/* The popup has its own "Other meanings" tab, so the disclosure title is redundant here. */
 .dialog .body [data-senses] > summary { display: none; }
-.dialog .body [data-sense-card] { margin: 0 0 10px; padding: 0; border-radius: 10px; }
-.dialog .body [data-sense-card] > summary {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) 16px;
-  align-items: start;
-  gap: 10px;
-  min-height: 44px;
-  padding: 12px;
-  list-style: none;
-  font-weight: 400;
-  cursor: pointer;
-}
-.dialog .body [data-sense-card] > summary::-webkit-details-marker { display: none; }
-.dialog [data-sense-number] { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--action); color: var(--on-action); font-size: 12px; font-weight: 700; }
-.dialog [data-sense-part] { color: var(--accent); font-weight: 700; }
-.dialog [data-sense-heading] { min-width: 0; line-height: 1.55; }
-.dialog [data-sense-chevron] { margin-top: 3px; }
-.dialog [data-sense-card][open] [data-sense-chevron] { transform: rotate(180deg); }
-.dialog [data-sense-content] { padding: 0 38px 12px 46px; }
-.dialog .body [data-sense-content] p { margin: 0 0 8px; font-weight: 400; }
-.dialog [data-sense-label] { font-weight: 600; }
-.dialog [data-sense-example] { display: flex; align-items: flex-start; gap: 6px; }
-.dialog [data-sense-example] svg { flex-shrink: 0; margin-top: 4px; color: var(--accent); }
-@media(max-width:639px) { .dialog .body { padding: 14px 16px; } .dialog [data-sense-content] { padding-left: 44px; padding-right: 12px; } }
+@media(max-width:639px) { .dialog .body { padding: 14px 16px; } }

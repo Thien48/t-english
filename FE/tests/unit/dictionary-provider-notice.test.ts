@@ -28,10 +28,10 @@ it("still shows a normal translation", async () => {
   expect(await setup("chạy").service.lookup(client, "run", "vi")).toMatchObject({ meaningVi: "chạy", exampleTranslation: "chạy", partial: false });
 });
 
-it("counts the provider call of every senses request against the shared bound, cached lookup or not", async () => {
-  const { service, calls } = setup("chạy", 3);
-  await service.senses(client, "run", "vi"); // lookup + senses
-  await service.senses(client, "run", "vi"); // cached lookup + senses
-  await expect(service.senses(client, "run", "vi")).rejects.toMatchObject({ status: 429 });
-  expect(calls()).toBe(3);
+it("counts only real provider calls against the shared bound", async () => {
+  const { service, calls } = setup("chạy", 1);
+  await service.senses(client, "run", "vi");
+  await service.senses(client, "run", "vi"); // served from the definition cache
+  expect(calls()).toBe(1);
+  await expect(service.lookup(client, "walk", "en")).rejects.toMatchObject({ status: 429 });
 });
