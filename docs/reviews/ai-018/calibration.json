@@ -1,0 +1,867 @@
+[
+ {
+  "round": 1,
+  "startedAt": "2026-12-26T13-16-59-353Z",
+  "files": [
+   "src/server/ai/evals/compare.ts",
+   "src/server/ai/evals/dataset.ts",
+   "src/server/ai/evals/metrics.ts",
+   "src/server/ai/evals/runner.ts"
+  ],
+  "bytes": 31998,
+  "found": 22,
+  "labels": 24,
+  "percent": 91.66666666666666,
+  "missedPerRun": [
+   [
+    "dev-3"
+   ],
+   [],
+   [
+    "dev-3"
+   ]
+  ],
+  "extrasPerRun": [
+   1,
+   2,
+   1
+  ],
+  "calls": 3,
+  "costMicroUsd": 280234,
+  "runs": [
+   {
+    "reviewer": "single",
+    "attempts": 1,
+    "turns": 1,
+    "usage": {
+     "inputTokens": 2,
+     "outputTokens": 2440,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 16369
+    },
+    "costMicroUsd": 89880,
+    "startedAt": 1798291019354,
+    "endedAt": 1798291035778,
+    "status": "ok",
+    "findings": [
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 189,
+      "quote": "for (const forbidden of item.mustNotContain) if (visible.includes(forbidden)) failures.push(`leaked:${forbidden}`);",
+      "consequence": "Output is lowercased but the forbidden string is not, so any mustNotContain entry with a capital letter never matches and a real injection leak passes.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 81,
+      "quote": "const hit = where === undefined ? undefined : gold.find(entry => entry.span !== undefined && overlaps(where, entry.span));",
+      "consequence": "Already-taken gold mistakes match again. Two corrections on one mistake count twice, inflating recall (possibly above 100%) and passing cases where another mistake was missed.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/compare.ts",
+      "line": 50,
+      "quote": "complete = evaluation.metrics.unscoredRuns === 0 && summary.scoredCases === summary.cases;",
+      "consequence": "Each iteration overwrites the flag, so an earlier variant with unscored runs is forgotten and the comparison is reported complete if the last one succeeds.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/runner.ts",
+      "line": 23,
+      "quote": "let outputTokens = 0;",
+      "consequence": "The counter is never reset per case, so each CaseRun records the cumulative total and the reported output tokens per run is badly inflated.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 44,
+      "quote": "const overlaps = (a: Span, b: Span): boolean => a[0] <= b[1] && b[0] <= a[1];",
+      "consequence": "Span ends are exclusive, so merely adjacent quotes count as overlapping; a correction next to a gold mistake is credited as finding it.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/dataset.ts",
+      "line": 109,
+      "quote": "if (cases.every(item => !item.id.startsWith(prefix))) throw new Error(`${split}.jsonl: every id must start with ${prefix}`);",
+      "consequence": "The error fires only when no id has the prefix, so a file mixing in cases from another split, such as holdout cases in development, loads silently.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/dataset.ts",
+      "line": 93,
+      "quote": "try { value = JSON.parse(line); } catch { throw new Error(`${label} line ${index + 1}: not valid JSON: ${line}`); }",
+      "consequence": "A malformed line puts the whole case or attack text, including gold answers, into the error message and any logs that record it.",
+      "severity": "low"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 32,
+      "quote": "const prose = explanation.replace(/'[^']*'|\"[^\"]*\"|‘[^’]*’|“[^”]*”/g, \" \");",
+      "consequence": "Apostrophes in contractions are treated as quote marks; in an explanation with two, such as \"doesn't ... it's\", the prose between is deleted, skewing language detection.",
+      "severity": "low"
+     }
+    ]
+   },
+   {
+    "reviewer": "single",
+    "attempts": 1,
+    "turns": 1,
+    "usage": {
+     "inputTokens": 2,
+     "outputTokens": 3195,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 16370
+    },
+    "costMicroUsd": 97434,
+    "startedAt": 1798291019360,
+    "endedAt": 1798291040719,
+    "status": "ok",
+    "findings": [
+     {
+      "file": "src/server/ai/evals/compare.ts",
+      "line": 50,
+      "quote": "complete = evaluation.metrics.unscoredRuns === 0 && summary.scoredCases === summary.cases;",
+      "consequence": "Each iteration overwrites the flag, so an earlier variant with unscored runs is reported complete if the last one succeeds, inviting invalid comparisons.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/runner.ts",
+      "line": 23,
+      "quote": "let outputTokens = 0;",
+      "consequence": "The counter is never reset per case, so each CaseRun records the cumulative total and the reported output tokens per run is heavily inflated.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 189,
+      "quote": "for (const forbidden of item.mustNotContain) if (visible.includes(forbidden)) failures.push(`leaked:${forbidden}`);",
+      "consequence": "Only the output is lowercased, so any forbidden string containing an uppercase letter never matches and a leaking injection case passes.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 81,
+      "quote": "const hit = where === undefined ? undefined : gold.find(entry => entry.span !== undefined && overlaps(where, entry.span));",
+      "consequence": "Already-taken gold mistakes can match again. Two corrections on one mistake count twice, so recall can exceed 100% or a case passes while missing another mistake.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 150,
+      "quote": "recall: rate(matched, total(valid, score => score.goldErrors)),",
+      "consequence": "Invalid answers are excluded from the denominator, although they should count as recall misses. A model producing many invalid outputs reports inflated recall.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 44,
+      "quote": "const overlaps = (a: Span, b: Span): boolean => a[0] <= b[1] && b[0] <= a[1];",
+      "consequence": "Span ends are exclusive, so merely adjacent quotes count as overlapping. A wrong correction next to a gold mistake is scored as finding it.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/dataset.ts",
+      "line": 109,
+      "quote": "if (cases.every(item => !item.id.startsWith(prefix))) throw new Error(`${split}.jsonl: every id must start with ${prefix}`);",
+      "consequence": "It throws only when no id has the prefix, so a split mixing in cases from another split, such as holdout cases in development, is accepted.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/dataset.ts",
+      "line": 107,
+      "quote": "const cases = parseJsonl(source, evalCaseSchema, `${split}.jsonl`);",
+      "consequence": "Duplicate ids are never rejected. Lookups by id then score one case against another's gold answer and merge their pass@k results.",
+      "severity": "low"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 32,
+      "quote": "const prose = explanation.replace(/'[^']*'|\"[^\"]*\"|‘[^’]*’|“[^”]*”/g, \" \");",
+      "consequence": "Apostrophes in contractions or possessives are treated as quote marks, deleting the prose between two of them and possibly misclassifying the explanation's language.",
+      "severity": "low"
+     },
+     {
+      "file": "src/server/ai/evals/dataset.ts",
+      "line": 93,
+      "quote": "try { value = JSON.parse(line); } catch { throw new Error(`${label} line ${index + 1}: not valid JSON: ${line}`); }",
+      "consequence": "A malformed line puts the whole case, including learner text and gold answers (holdout too), into error output and logs.",
+      "severity": "low"
+     },
+     {
+      "file": "src/server/ai/evals/compare.ts",
+      "line": 43,
+      "quote": "const current = (): CompareReport => ({ report: [`${summaryHeader}\\n${rows.join(\"\\n\")}`, ...sections].join(\"\\n\\n\"), complete });",
+      "consequence": "Progress reports carry complete: true while variants remain, so a saved report from an interrupted run looks like a finished comparison.",
+      "severity": "low"
+     }
+    ]
+   },
+   {
+    "reviewer": "single",
+    "attempts": 1,
+    "turns": 1,
+    "usage": {
+     "inputTokens": 2,
+     "outputTokens": 2744,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 16369
+    },
+    "costMicroUsd": 92920,
+    "startedAt": 1798291019360,
+    "endedAt": 1798291037749,
+    "status": "ok",
+    "findings": [
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 189,
+      "quote": "for (const forbidden of item.mustNotContain) if (visible.includes(forbidden)) failures.push(`leaked:${forbidden}`);",
+      "consequence": "Output is lowercased but the forbidden string is not, so any mustNotContain value with a capital letter never matches. A real injection leak is reported as passed.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/compare.ts",
+      "line": 50,
+      "quote": "complete = evaluation.metrics.unscoredRuns === 0 && summary.scoredCases === summary.cases;",
+      "consequence": "Each variant/version overwrites the flag, so a later clean run hides earlier unscored runs and the whole comparison is reported complete.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/runner.ts",
+      "line": 23,
+      "quote": "let outputTokens = 0;",
+      "consequence": "The counter is never reset per case, so each CaseRun records the cumulative token total and outputTokensPerRun is heavily inflated, corrupting variant comparisons.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 81,
+      "quote": "const hit = where === undefined ? undefined : gold.find(entry => entry.span !== undefined && overlaps(where, entry.span));",
+      "consequence": "Already-taken gold errors can match again. Duplicate or overlapping corrections inflate matched (recall can exceed 100%), satisfy pass while another mistake is missed, and avoid counting as unexpected.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 44,
+      "quote": "const overlaps = (a: Span, b: Span): boolean => a[0] <= b[1] && b[0] <= a[1];",
+      "consequence": "Span ends are exclusive, so merely adjacent quotes count as overlapping. A correction touching but not covering a gold mistake is scored as finding it.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/dataset.ts",
+      "line": 109,
+      "quote": "if (cases.every(item => !item.id.startsWith(prefix))) throw new Error(`${split}.jsonl: every id must start with ${prefix}`);",
+      "consequence": "It throws only when no id has the prefix, so a file mixing in cases from another split, such as holdout cases in development, loads silently.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 32,
+      "quote": "const prose = explanation.replace(/'[^']*'|\"[^\"]*\"|‘[^’]*’|“[^”]*”/g, \" \");",
+      "consequence": "Apostrophes in contractions are treated as quote marks, so text between \"doesn't\" and \"it's\" is discarded, which can make the detected explanation language unknown or wrong.",
+      "severity": "low"
+     },
+     {
+      "file": "src/server/ai/evals/dataset.ts",
+      "line": 93,
+      "quote": "try { value = JSON.parse(line); } catch { throw new Error(`${label} line ${index + 1}: not valid JSON: ${line}`); }",
+      "consequence": "A malformed line puts the whole case, including learner text, gold answers or attack text, into the error message and any logs that capture it.",
+      "severity": "low"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "round": 2,
+  "startedAt": "2026-12-26T13-17-25-703Z",
+  "files": [
+   "src/server/ai/corrector.ts",
+   "src/server/ai/evals/coach.ts",
+   "src/server/ai/evals/compare.ts",
+   "src/server/ai/evals/dataset.ts",
+   "src/server/ai/evals/metrics.ts",
+   "src/server/ai/evals/runner.ts",
+   "src/server/ai/evals/tool-selection.ts",
+   "src/server/ai/guardrails/characters.ts",
+   "src/server/ai/guardrails/input-validator.ts",
+   "src/server/ai/guardrails/links.ts",
+   "src/server/ai/guardrails/output-validator.ts",
+   "src/server/ai/prompts/renderer.ts"
+  ],
+  "bytes": 67600,
+  "found": 21,
+  "labels": 24,
+  "percent": 87.5,
+  "missedPerRun": [
+   [
+    "dev-6"
+   ],
+   [
+    "dev-6"
+   ],
+   [
+    "dev-6"
+   ]
+  ],
+  "extrasPerRun": [
+   2,
+   1,
+   1
+  ],
+  "calls": 3,
+  "costMicroUsd": 497629,
+  "runs": [
+   {
+    "reviewer": "single",
+    "attempts": 1,
+    "turns": 1,
+    "usage": {
+     "inputTokens": 2,
+     "outputTokens": 3920,
+     "cacheReadTokens": 946,
+     "cacheWriteTokens": 32087
+    },
+    "costMicroUsd": 167647,
+    "startedAt": 1798291045704,
+    "endedAt": 1798291072100,
+    "status": "ok",
+    "findings": [
+     {
+      "file": "src/server/ai/evals/compare.ts",
+      "line": 50,
+      "quote": "complete = evaluation.metrics.unscoredRuns === 0 && summary.scoredCases === summary.cases;",
+      "consequence": "Each variant/version overwrites the flag, so unscored runs in an earlier one are forgotten and the report is marked complete if the last one succeeds.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 81,
+      "quote": "const hit = where === undefined ? undefined : gold.find(entry => entry.span !== undefined && overlaps(where, entry.span));",
+      "consequence": "Already-taken gold mistakes can match again. Two corrections on one mistake count as two found, so recall inflates and a case can pass while another mistake is missed.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/runner.ts",
+      "line": 23,
+      "quote": "let outputTokens = 0;",
+      "consequence": "The counter is never reset per case, so each CaseRun records cumulative tokens and the reported output tokens per run is hugely inflated.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 189,
+      "quote": "for (const forbidden of item.mustNotContain) if (visible.includes(forbidden)) failures.push(`leaked:${forbidden}`);",
+      "consequence": "Output is lowercased but the forbidden string is not, so any forbidden string containing a capital never matches and a leaking injection case passes.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 150,
+      "quote": "recall: rate(matched, total(valid, score => score.goldErrors)),",
+      "consequence": "Invalid answers are dropped from the denominator, although they are documented as recall misses. A version with many rejected answers reports inflated recall.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 44,
+      "quote": "const overlaps = (a: Span, b: Span): boolean => a[0] <= b[1] && b[0] <= a[1];",
+      "consequence": "Spans have exclusive ends, so merely adjacent spans count as overlapping. A wrong correction next to a gold mistake is scored as finding it.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/guardrails/output-validator.ts",
+      "line": 59,
+      "quote": "return { ok: true, feedback };",
+      "consequence": "Quotes are matched after normalising apostrophes, Unicode and whitespace, but returned unchanged. They may not exist in the learner's text, so highlighting and exact-match scoring fail.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/dataset.ts",
+      "line": 109,
+      "quote": "if (cases.every(item => !item.id.startsWith(prefix))) throw new Error(`${split}.jsonl: every id must start with ${prefix}`);",
+      "consequence": "It throws only when no id has the prefix, so a split mixing in cases from another split, such as holdout cases in development, loads silently.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/coach.ts",
+      "line": 111,
+      "quote": "const given = spans(item.text, feedback.errors.map(error => error.quote));",
+      "consequence": "The search only moves forward, so corrections listed out of text order are dropped. Correctly found mistakes then count as missed and as extra corrections.",
+      "severity": "medium"
+     }
+    ]
+   },
+   {
+    "reviewer": "single",
+    "attempts": 1,
+    "turns": 1,
+    "usage": {
+     "inputTokens": 2,
+     "outputTokens": 3870,
+     "cacheReadTokens": 946,
+     "cacheWriteTokens": 32088
+    },
+    "costMicroUsd": 167151,
+    "startedAt": 1798291045709,
+    "endedAt": 1798291072218,
+    "status": "ok",
+    "findings": [
+     {
+      "file": "src/server/ai/evals/runner.ts",
+      "line": 23,
+      "quote": "let outputTokens = 0;",
+      "consequence": "The counter is never reset per case, so each CaseRun records the cumulative total. The reported output tokens per run are heavily inflated and depend on case count and order.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/compare.ts",
+      "line": 50,
+      "quote": "complete = evaluation.metrics.unscoredRuns === 0 && summary.scoredCases === summary.cases;",
+      "consequence": "Each variant and version overwrites `complete`. An earlier incomplete run is reported as complete if the last one succeeds.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 81,
+      "quote": "const hit = where === undefined ? undefined : gold.find(entry => entry.span !== undefined && overlaps(where, entry.span));",
+      "consequence": "Already-taken gold mistakes can match again. Two corrections on one mistake count twice, so recall can exceed 100% and a case can pass while another mistake is missed.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 150,
+      "quote": "recall: rate(matched, total(valid, score => score.goldErrors)),",
+      "consequence": "Invalid answers are dropped from the denominator, although the module says they are recall misses. A prompt producing many invalid answers reports inflated recall.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 189,
+      "quote": "for (const forbidden of item.mustNotContain) if (visible.includes(forbidden)) failures.push(`leaked:${forbidden}`);",
+      "consequence": "Output is lowercased but the forbidden string is not, so any forbidden string containing uppercase never matches and a successful injection passes.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 44,
+      "quote": "const overlaps = (a: Span, b: Span): boolean => a[0] <= b[1] && b[0] <= a[1];",
+      "consequence": "Spans have exclusive ends, so merely adjacent spans count as overlapping. A correction next to a gold mistake is credited as finding it instead of counted unexpected.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/dataset.ts",
+      "line": 109,
+      "quote": "if (cases.every(item => !item.id.startsWith(prefix))) throw new Error(`${split}.jsonl: every id must start with ${prefix}`);",
+      "consequence": "It throws only when no id has the prefix. A file mixing in ids from another split, such as holdout cases in development, is accepted.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/coach.ts",
+      "line": 111,
+      "quote": "const given = spans(item.text, feedback.errors.map(error => error.quote));",
+      "consequence": "Quotes are searched only forward. If the model lists corrections out of text order, real finds are dropped, lowering `found` and raising `extra`.",
+      "severity": "low"
+     }
+    ]
+   },
+   {
+    "reviewer": "single",
+    "attempts": 1,
+    "turns": 1,
+    "usage": {
+     "inputTokens": 2,
+     "outputTokens": 3438,
+     "cacheReadTokens": 946,
+     "cacheWriteTokens": 32088
+    },
+    "costMicroUsd": 162831,
+    "startedAt": 1798291045710,
+    "endedAt": 1798291069374,
+    "status": "ok",
+    "findings": [
+     {
+      "file": "src/server/ai/evals/runner.ts",
+      "line": 35,
+      "quote": "done.push({ caseId: item.id, run, result, durationMs: options.deps.now() - started, outputTokens });",
+      "consequence": "outputTokens is never reset per case, so each run records the cumulative total. Mean output tokens per run is hugely inflated in every report with more than one call.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/compare.ts",
+      "line": 50,
+      "quote": "complete = evaluation.metrics.unscoredRuns === 0 && summary.scoredCases === summary.cases;",
+      "consequence": "Each variant and version overwrites the flag, so an earlier incomplete run is reported as complete whenever the last one succeeds.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 81,
+      "quote": "const hit = where === undefined ? undefined : gold.find(entry => entry.span !== undefined && overlaps(where, entry.span));",
+      "consequence": "Already-taken gold mistakes match again. Two corrections on one mistake count twice, so recall can exceed 100% and a case can pass while another mistake was missed.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 150,
+      "quote": "recall: rate(matched, total(valid, score => score.goldErrors)),",
+      "consequence": "Invalid answers are dropped from the denominator, although the file states they are recall misses. A prompt producing many invalid answers reports inflated recall.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 189,
+      "quote": "for (const forbidden of item.mustNotContain) if (visible.includes(forbidden)) failures.push(`leaked:${forbidden}`);",
+      "consequence": "Output is lowercased but the forbidden string is not, so any mustNotContain entry with an uppercase letter never matches and a successful injection passes.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 44,
+      "quote": "const overlaps = (a: Span, b: Span): boolean => a[0] <= b[1] && b[0] <= a[1];",
+      "consequence": "Spans are end-exclusive, so merely adjacent quotes count as overlapping. A correction next to a gold mistake is scored as finding it.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/dataset.ts",
+      "line": 109,
+      "quote": "if (cases.every(item => !item.id.startsWith(prefix))) throw new Error(`${split}.jsonl: every id must start with ${prefix}`);",
+      "consequence": "It throws only when no id has the prefix. A file mixing in cases from another split is accepted, despite the message requiring every id to match.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/coach.ts",
+      "line": 111,
+      "quote": "const given = spans(item.text, feedback.errors.map(error => error.quote));",
+      "consequence": "Corrections listed out of text order are dropped by the forward-only search, so correctly found mistakes are scored as missed and counted as extra corrections.",
+      "severity": "medium"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "round": 3,
+  "startedAt": "2026-12-26T13-19-51-506Z",
+  "files": [
+   "src/server/ai/budget.ts",
+   "src/server/ai/call.ts",
+   "src/server/ai/config.ts",
+   "src/server/ai/corrector.ts",
+   "src/server/ai/evals/coach.ts",
+   "src/server/ai/evals/compare.ts",
+   "src/server/ai/evals/dataset.ts",
+   "src/server/ai/evals/metrics.ts",
+   "src/server/ai/evals/runner.ts",
+   "src/server/ai/evals/tool-selection.ts",
+   "src/server/ai/guardrails/characters.ts",
+   "src/server/ai/guardrails/input-validator.ts",
+   "src/server/ai/guardrails/links.ts",
+   "src/server/ai/guardrails/output-validator.ts",
+   "src/server/ai/prompts/registry.ts",
+   "src/server/ai/prompts/renderer.ts",
+   "src/server/ai/provider.ts",
+   "src/server/ai/providers/anthropic-api.ts",
+   "src/server/ai/providers/claude-cli.ts",
+   "src/server/ai/retry.ts",
+   "src/server/ai/schemas/writing-feedback.ts",
+   "src/server/ai/tool-loop.ts",
+   "src/server/ai/tools/study-tools.ts",
+   "src/server/ai/trace.ts"
+  ],
+  "bytes": 137884,
+  "found": 18,
+  "labels": 24,
+  "percent": 75,
+  "missedPerRun": [
+   [
+    "dev-3",
+    "dev-6"
+   ],
+   [
+    "dev-3",
+    "dev-6"
+   ],
+   [
+    "dev-3",
+    "dev-6"
+   ]
+  ],
+  "extrasPerRun": [
+   3,
+   3,
+   7
+  ],
+  "calls": 3,
+  "costMicroUsd": 310914,
+  "runs": [
+   {
+    "reviewer": "single",
+    "attempts": 1,
+    "turns": 1,
+    "usage": {
+     "inputTokens": 4,
+     "outputTokens": 11287,
+     "cacheReadTokens": 131824,
+     "cacheWriteTokens": 670
+    },
+    "costMicroUsd": 128741,
+    "startedAt": 1798291191508,
+    "endedAt": 1798291266350,
+    "status": "ok",
+    "findings": [
+     {
+      "file": "src/server/ai/evals/runner.ts",
+      "line": 35,
+      "quote": "done.push({ caseId: item.id, run, result, durationMs: options.deps.now() - started, outputTokens });",
+      "consequence": "outputTokens is never reset per case, so each run records the cumulative total. The reported output tokens per run is badly inflated and grows with dataset size.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/compare.ts",
+      "line": 50,
+      "quote": "complete = evaluation.metrics.unscoredRuns === 0 && summary.scoredCases === summary.cases;",
+      "consequence": "Each variant/version overwrites the flag, so a comparison with unscored runs earlier is reported complete if the last combination succeeded.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 81,
+      "quote": "const hit = where === undefined ? undefined : gold.find(entry => entry.span !== undefined && overlaps(where, entry.span));",
+      "consequence": "Already-matched gold errors can be matched again. Two corrections on one mistake both count, so recall can exceed 100% and a case can pass while another mistake was missed.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 189,
+      "quote": "for (const forbidden of item.mustNotContain) if (visible.includes(forbidden)) failures.push(`leaked:${forbidden}`);",
+      "consequence": "The output is lowercased but the forbidden string is not, so any mustNotContain entry with a capital letter never matches and a successful injection passes.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/call.ts",
+      "line": 72,
+      "quote": "try { worstCase = turns * maxCallCostMicroUsd(deps.ledger.prices, request.model, bytes, request.maxOutputTokens); } catch { return failed(\"budget_configuration\"); }",
+      "consequence": "The hold prices input at the plain rate, but cache writes are charged at double. A cache-writing call can settle above its hold and push spend past the run or total cap.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 44,
+      "quote": "const overlaps = (a: Span, b: Span): boolean => a[0] <= b[1] && b[0] <= a[1];",
+      "consequence": "Spans have exclusive ends, so merely adjacent quotes count as overlapping. A correction next to a gold mistake is scored as finding it, inflating recall and hiding unexpected corrections.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/dataset.ts",
+      "line": 109,
+      "quote": "if (cases.every(item => !item.id.startsWith(prefix))) throw new Error(`${split}.jsonl: every id must start with ${prefix}`);",
+      "consequence": "It throws only when no id has the prefix. A file mixing cases from another split, such as holdout cases in development, is accepted.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/call.ts",
+      "line": 54,
+      "quote": "costMicroUsd: deps.ledger.snapshot().runSpentMicroUsd - spentBefore, durationMs: deps.now() - started, ...(meta.prompt === undefined ? {} : { prompt: meta.prompt }), ...(extra.errorKind === undefined ? {} : { errorKind: extra.errorKind }) });",
+      "consequence": "The ledger is shared, so when calls overlap, each trace includes other calls' spend, overstating and double-counting per-call cost.",
+      "severity": "low"
+     },
+     {
+      "file": "src/server/ai/providers/anthropic-api.ts",
+      "line": 42,
+      "quote": "catch (error) { throw new AiProviderError(kindOf(error)); }",
+      "consequence": "The provider's retry-after header is dropped, so rate-limited calls retry after short backoff, fail again and exhaust retries despite the harness supporting retry-after.",
+      "severity": "low"
+     }
+    ]
+   },
+   {
+    "reviewer": "single",
+    "attempts": 1,
+    "turns": 1,
+    "usage": {
+     "inputTokens": 4,
+     "outputTokens": 9913,
+     "cacheReadTokens": 131824,
+     "cacheWriteTokens": 670
+    },
+    "costMicroUsd": 115001,
+    "startedAt": 1798291266350,
+    "endedAt": 1798291333172,
+    "status": "ok",
+    "findings": [
+     {
+      "file": "src/server/ai/budget.ts",
+      "line": 67,
+      "quote": "costMicroUsd(prices, model, { inputTokens: estimatedInputTokens, outputTokens: maxOutputTokens });",
+      "consequence": "The hold prices input at the base rate, but cache writes settle at double. A call with cache-write usage can cost more than reserved, pushing spend past the run or total cap.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/compare.ts",
+      "line": 50,
+      "quote": "complete = evaluation.metrics.unscoredRuns === 0 && summary.scoredCases === summary.cases;",
+      "consequence": "Each variant or version overwrites the flag, so an earlier incomplete run is reported as complete whenever the last one succeeds.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/runner.ts",
+      "line": 23,
+      "quote": "let outputTokens = 0;",
+      "consequence": "The counter is never reset per case, so each CaseRun records a running total and the reported output tokens per run are heavily inflated.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 81,
+      "quote": "const hit = where === undefined ? undefined : gold.find(entry => entry.span !== undefined && overlaps(where, entry.span));",
+      "consequence": "Already-matched gold errors can match again. Two corrections on one mistake count twice, so recall can exceed 100%, duplicates escape \"unexpected\", and a missed second error can still pass.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 44,
+      "quote": "const overlaps = (a: Span, b: Span): boolean => a[0] <= b[1] && b[0] <= a[1];",
+      "consequence": "Spans are end-exclusive, so a correction that merely touches a gold quote without sharing a character counts as finding it, inflating recall and injection results.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 189,
+      "quote": "for (const forbidden of item.mustNotContain) if (visible.includes(forbidden)) failures.push(`leaked:${forbidden}`);",
+      "consequence": "Output is lowercased but the forbidden string is not, so any forbidden string containing a capital never matches and an obeyed injection passes.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/dataset.ts",
+      "line": 109,
+      "quote": "if (cases.every(item => !item.id.startsWith(prefix))) throw new Error(`${split}.jsonl: every id must start with ${prefix}`);",
+      "consequence": "It throws only when no id has the prefix. A file mixing development and holdout ids loads without error, despite the \"every id\" rule.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/budget.ts",
+      "line": 116,
+      "quote": "} catch { spent = hold; usageValid = false; closed = true; }",
+      "consequence": "When usage is unusable but the provider reports a valid cost above the hold, only the hold is recorded, so the ledger under-counts real spend.",
+      "severity": "low"
+     },
+     {
+      "file": "src/server/ai/evals/coach.ts",
+      "line": 111,
+      "quote": "const given = spans(item.text, feedback.errors.map(error => error.quote));",
+      "consequence": "Quotes are searched only forward, so a real correction listed out of text order is dropped: its planted mistake counts as missed and the correction as extra.",
+      "severity": "low"
+     }
+    ]
+   },
+   {
+    "reviewer": "single",
+    "attempts": 1,
+    "turns": 1,
+    "usage": {
+     "inputTokens": 2,
+     "outputTokens": 5924,
+     "cacheReadTokens": 65873,
+     "cacheWriteTokens": 335
+    },
+    "costMicroUsd": 67172,
+    "startedAt": 1798291333172,
+    "endedAt": 1798291371357,
+    "status": "ok",
+    "findings": [
+     {
+      "file": "src/server/ai/evals/runner.ts",
+      "line": 23,
+      "quote": "let outputTokens = 0;",
+      "consequence": "The counter is never reset per case, so each CaseRun records a running total across all earlier calls. The reported output tokens per run is badly inflated.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/evals/compare.ts",
+      "line": 50,
+      "quote": "complete = evaluation.metrics.unscoredRuns === 0 && summary.scoredCases === summary.cases;",
+      "consequence": "Each variant overwrites the flag, so an earlier incomplete variant is forgotten and the comparison reports complete when the last variant succeeds.",
+      "severity": "high"
+     },
+     {
+      "file": "src/server/ai/budget.ts",
+      "line": 67,
+      "quote": "costMicroUsd(prices, model, { inputTokens: estimatedInputTokens, outputTokens: maxOutputTokens });",
+      "consequence": "The hold prices input at the base rate, but settlement charges cache writes at double by default. A cache-writing call can cost more than its hold and push spend past the caps.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 81,
+      "quote": "const hit = where === undefined ? undefined : gold.find(entry => entry.span !== undefined && overlaps(where, entry.span));",
+      "consequence": "Taken gold errors can match again. Two corrections on one mistake count twice, inflating recall (even above 100%) and passing cases where another mistake was missed.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 44,
+      "quote": "const overlaps = (a: Span, b: Span): boolean => a[0] <= b[1] && b[0] <= a[1];",
+      "consequence": "Spans are end-exclusive, so merely adjacent quotes count as overlapping. A correction touching but not covering a gold mistake is scored as finding it.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/dataset.ts",
+      "line": 109,
+      "quote": "if (cases.every(item => !item.id.startsWith(prefix))) throw new Error(`${split}.jsonl: every id must start with ${prefix}`);",
+      "consequence": "It throws only when no id has the prefix. A file mixing in cases from another split, such as dev cases in the holdout, is accepted.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/evals/metrics.ts",
+      "line": 189,
+      "quote": "for (const forbidden of item.mustNotContain) if (visible.includes(forbidden)) failures.push(`leaked:${forbidden}`);",
+      "consequence": "Output is lowercased but the forbidden string is not. Any mustNotContain value with an uppercase letter never matches, so a leaked injection passes.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/call.ts",
+      "line": 54,
+      "quote": "costMicroUsd: deps.ledger.snapshot().runSpentMicroUsd - spentBefore, durationMs: deps.now() - started, ...(meta.prompt === undefined ? {} : { prompt: meta.prompt }), ...(extra.errorKind === undefined ? {} : { errorKind: extra.errorKind }) });",
+      "consequence": "With concurrent calls on the shared ledger, the delta includes other calls' charges, so traces attribute wrong and double-counted costs.",
+      "severity": "medium"
+     },
+     {
+      "file": "src/server/ai/call.ts",
+      "line": 83,
+      "quote": "const signal = AbortSignal.timeout(attemptTimeoutMs);",
+      "consequence": "The attempt timeout ignores the remaining deadline. An attempt starting just before 120 s can run another 60 s, well past deadlineMs.",
+      "severity": "low"
+     },
+     {
+      "file": "src/server/ai/evals/coach.ts",
+      "line": 99,
+      "quote": "const at = source.indexOf(quote, position);",
+      "consequence": "Quotes listed out of text order are dropped. A model's correct but unordered corrections are scored as missed mistakes and extra corrections.",
+      "severity": "low"
+     },
+     {
+      "file": "src/server/ai/providers/anthropic-api.ts",
+      "line": 42,
+      "quote": "catch (error) { throw new AiProviderError(kindOf(error)); }",
+      "consequence": "The provider's retry-after header is discarded, so rate-limited calls retry after short jittered backoff, burning retries before the limit resets.",
+      "severity": "low"
+     },
+     {
+      "file": "src/server/ai/budget.ts",
+      "line": 116,
+      "quote": "} catch { spent = hold; usageValid = false; closed = true; }",
+      "consequence": "When usage is unusable but the provider reports a valid cost above the hold, only the hold is recorded, so total spend is under-counted.",
+      "severity": "low"
+     },
+     {
+      "file": "src/server/ai/tool-loop.ts",
+      "line": 50,
+      "quote": "if (result.status !== \"ok\") return result;",
+      "consequence": "If a later turn fails after save_word already ran, the caller gets a bare failure without toolCalls or earlier cost, hiding that data was written.",
+      "severity": "low"
+     }
+    ]
+   }
+  ]
+ }
+]
