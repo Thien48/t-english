@@ -10,8 +10,8 @@ function checkPath(path: string) {
   if (!path.startsWith("/api/") || /[\\#\u0000-\u0020]/.test(path)
       || !new URL(path, "https://same-origin.invalid").pathname.startsWith("/api/")) throw new Error("Expected a same-origin /api/ path");
 }
-function deadline(signal?: AbortSignal) {
-  const timeout = AbortSignal.timeout(API_TIMEOUT_MS);
+function deadline(signal?: AbortSignal, timeoutMs = API_TIMEOUT_MS) {
+  const timeout = AbortSignal.timeout(timeoutMs);
   return signal ? AbortSignal.any([signal, timeout]) : timeout;
 }
 async function request<T>(path: string, signal: AbortSignal, init: RequestInit = {}, ignoreBody = false): Promise<T> {
@@ -42,9 +42,10 @@ export function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
   return request<T>(path, deadline(signal));
 }
 export async function apiWrite<T = void>(method: "POST" | "PUT" | "PATCH" | "DELETE", path: string, body?: unknown,
-  options: { signal?: AbortSignal; response?: "none" } = {}): Promise<T> {
+  /** `timeoutMs` is only for calls that are known to be slow, such as AI feedback. */
+  options: { signal?: AbortSignal; response?: "none"; timeoutMs?: number } = {}): Promise<T> {
   checkPath(path);
-  const signal = deadline(options.signal);
+  const signal = deadline(options.signal, options.timeoutMs);
   // Refresh per write rather than retaining tokens across sessions/accounts.
   const csrf = await request<{ headerName: string; token: string }>("/api/v1/auth/csrf", signal);
   if (!csrf || !/^X-(?:XSRF|CSRF)-TOKEN$/i.test(csrf.headerName) || typeof csrf.token !== "string" || !csrf.token || /[\r\n]/.test(csrf.token)) {

@@ -4,16 +4,18 @@ Viết ngày 2026-12-26, sửa ngày 2026-12-27 (thêm FE, BE và hai tầng đi
 
 ## 1. Mục tiêu
 
-G6 có các mục dưới đây. Số thứ tự suy ra từ `docs/ai-dod-remaining.md`, yêu cầu lấy từ `docs/l2c-l3a-ai-roadmap.md` mục 5.3. **Cần đối chiếu câu chữ với trang AIM trước khi làm.**
+G6 có 6 mục bắt buộc. Câu chữ lấy từ trang AIM ngày 2026-12-27.
 
-| Mục | Yêu cầu | Đã có từ G5 | Phải làm |
-| --- | --- | --- | --- |
-| 1. O01 | Routing và orchestrator-workers | Supervisor chia việc cố định | Router có nhánh "không chắc"; orchestrator tự chia việc theo từng bài |
-| 2. O02 | Retry và ngân sách | Phân loại lỗi, backoff có jitter, ledger tiền dùng chung | Circuit breaker; trần chung cho số lượt gọi, thời gian và retry |
-| 3. O03 | Vòng evaluator-optimizer | Chưa có | Rubric có trọng số, ngưỡng, tối đa 3 vòng, giữ bản tốt nhất |
-| 4 | Xử lý khi worker lỗi | Thử lại 1 lần, ghi `unreviewed` | Fallback hoặc chuyển cho người, có test cố ý gây lỗi |
-| 5. AG11 | Giới hạn worker | Trần 3 lượt và 60 giây mỗi worker, nêu tên worker lỗi | Giới hạn độ dài kết quả trả về; áp dụng cho worker mới |
-| 6. AG12 | Hiệu chỉnh evaluator với 30–50 điểm chấm của người | Chưa có | 40 mẫu do bạn chấm, đo độ khớp |
+| Mục | Yêu cầu trên AIM | Bằng chứng sẽ nộp |
+| --- | --- | --- |
+| 1. O01 | Chooses routing vs orchestrator-workers with a written justification | ADR 0014 giải thích khi nào dùng nhánh `correct`, khi nào dùng orchestrator; code router |
+| 2. O02 | Configures time, step, token, cost and concurrency budgets with fallbacks | Bảng trần ở mục 4, test từng trần, đường lùi |
+| 3. O03 | Implements a rubric-based evaluator with a bounded revision loop | Rubric, vòng tối đa 3 lần chấm, test dừng |
+| 4 | Demonstrates graceful degradation when a worker fails | Test cố ý gây lỗi và bản ghi một lượt chạy có worker lỗi |
+| 5. AG11 | Bounds fan-out with a concurrency cap and a per-worker timeout and step cap; workers return compact summaries, and failed subtasks are named in the synthesis | Giới hạn trong code, `missing[]` nêu tên phần lỗi, test |
+| 6. AG12 | Calibrates the evaluator against 30–50 human ratings, uses a different model or prompt from the generator, and ships the best draft rather than the last | 40 điểm chấm của bạn, prompt evaluator riêng, test giữ bản tốt nhất |
+
+Có mục "Chưa đạt" thì điểm module tối đa 69.
 
 ## 2. Bài toán: hai tầng điều phối
 
@@ -69,6 +71,7 @@ FeedbackPanel (FE): tô chỗ sai và hiện thẻ giải thích
 | Lượt gọi model | 20 |
 | Thời gian | 2 phút |
 | Chi phí | 0,50 USD |
+| Token (vào, ra và cache) | 150.000 |
 | Lượt retry | 20% của trần lượt gọi, tức 4 |
 | Worker | 5 việc, 3 cùng lúc, mỗi worker 3 lượt và 60 giây |
 

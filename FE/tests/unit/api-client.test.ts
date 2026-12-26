@@ -44,6 +44,14 @@ describe("shared writes and errors", () => {
     }));
   });
 
+  it("waits longer only when a caller asks for it", async () => {
+    const timeout = vi.spyOn(AbortSignal, "timeout");
+    vi.mocked(fetch).mockImplementation(async url => String(url).includes("csrf") ? csrf() : Response.json({}));
+    await apiWrite("POST", "/api/v1/slow", {}, { timeoutMs: 130_000 });
+    await apiWrite("POST", "/api/v1/me/word-notes", {});
+    expect(timeout.mock.calls).toEqual([[130_000], [15_000]]);
+  });
+
   it("reads a fresh CSRF token for each write and handles 204 without parsing", async () => {
     vi.mocked(fetch).mockResolvedValueOnce(csrf()).mockResolvedValueOnce(new Response(null, { status: 204 }))
       .mockResolvedValueOnce(Response.json({ headerName: "X-XSRF-TOKEN", token: "rotated" }))
