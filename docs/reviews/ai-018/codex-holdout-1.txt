@@ -1,0 +1,64 @@
+[codex review, hard: gpt-6-sol high] done; 93805 tokens
+[
+  {
+    "file": "src/server/vocabulary/notes.ts",
+    "line": 84,
+    "quote": "? await tx.query<Row>(`${base} ORDER BY n.created_at DESC, n.id DESC LIMIT $2 OFFSET $3`, [userId, size + 1, page * size])",
+    "defect": "The unfiltered branch returns the query result instead of its rows.",
+    "trigger": "GET word notes without a term parameter.",
+    "result": "The handler calls found.slice on a query result object and fails instead of listing notes.",
+    "severity": "high",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/agent/plan.ts",
+    "line": 38,
+    "quote": "return input.mistakes.every(item => covered.has(item.id));",
+    "defect": "A summary-only step can cover a mistake ID; no tool evidence is required.",
+    "trigger": "For mistake m1, submit a plan with one summary_mentions step covering m1, then finish with a summary containing its target word.",
+    "result": "The run completes without looking up or otherwise verifying the mistake.",
+    "severity": "high",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/agent/checkpoint.ts",
+    "line": 73,
+    "quote": "if (!create && loadCheckpoint(root, state.runId).revision < state.revision) throw new Error(\"Stale checkpoint\");",
+    "defect": "The stale-revision comparison is reversed.",
+    "trigger": "Two resumptions load revision 5; one writes revision 6, then the other writes its older revision-5 state.",
+    "result": "The second write passes the check and overwrites newer progress, potentially repeating an action.",
+    "severity": "high",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/agent/memory.ts",
+    "line": 92,
+    "quote": "if (credential.test(parsed.data.value)) return fail(refusal);",
+    "defect": "Writes screen the value for credentials but omit the key and source, which the read path screens.",
+    "trigger": "Call memory_write with key \"password\", value \"spelling\", and source \"m1\".",
+    "result": "The write reports success, but subsequent memory_read treats the stored file as damaged and refuses to load it.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/agent/loop.ts",
+    "line": 96,
+    "quote": "try { const value = await Promise.race([interrupted, work(controller.signal)]); clearTimeout(timer); return value; }",
+    "defect": "The deadline timer is cleared only when work succeeds.",
+    "trigger": "A provider call or approval callback rejects before a five-minute deadline.",
+    "result": "Its timer remains active until the deadline and can keep the process alive after the run exits.",
+    "severity": "low",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/agent/trace.ts",
+    "line": 17,
+    "quote": "try { Promise.resolve(sink(structuredClone(event))).catch(() => undefined); }",
+    "defect": "Asynchronous event sinks are neither awaited nor tracked.",
+    "trigger": "An onEvent sink awaits an asynchronous write, and the caller reads the trace as soon as runAgent returns.",
+    "result": "The completed run can appear to have missing turn or exit events.",
+    "severity": "low",
+    "confidence": "sure"
+  }
+]
+Files not read: none of the 23 copies. Rules broken: none. Commands: git status, find, nl, cat, grep, and a Node date-format check succeeded; rg was unavailable. Skipped: e2e, build, server integration, edits, and migrations.

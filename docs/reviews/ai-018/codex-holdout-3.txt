@@ -1,0 +1,234 @@
+[codex review, hard: gpt-6-sol high] done; 108293 tokens
+[
+  {
+    "file": "src/server/ai/call.ts",
+    "line": 54,
+    "quote": "        costMicroUsd: deps.ledger.snapshot().runSpentMicroUsd - spentBefore, durationMs: deps.now() - started, ...(meta.prompt === undefined ? {} : { prompt: meta.prompt }), ...(extra.errorKind === undefined ? {} : { errorKind: extra.errorKind }) });",
+    "defect": "The trace derives this call's cost from a shared ledger total.",
+    "trigger": "Two calls run concurrently and the other call settles before this one records its trace.",
+    "result": "This trace includes the other call's spend.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/call.ts",
+    "line": 72,
+    "quote": "  try { worstCase = turns * maxCallCostMicroUsd(deps.ledger.prices, request.model, bytes, request.maxOutputTokens); } catch { return failed(\"budget_configuration\"); }",
+    "defect": "The reservation prices all estimated input at the ordinary input rate, although cache writes can cost twice that rate.",
+    "trigger": "A call's input is billed as cache-write tokens and the remaining cap lies between the ordinary-input estimate and the cache-write cost.",
+    "result": "The call starts within its hold and settles above the configured cap.",
+    "severity": "high",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/call.ts",
+    "line": 78,
+    "quote": "      if (deps.now() - started > deadlineMs) throw new Stop({ status: \"failed\", kind: \"deadline_exceeded\" });",
+    "defect": "The overall deadline is checked only before an attempt.",
+    "trigger": "An attempt begins just before the deadline and finishes afterward.",
+    "result": "The call returns success after its deadline.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/corrector.ts",
+    "line": 79,
+    "quote": "  const second = validateWritingFeedback(JSON.stringify(decoded), escapeForPrompt(text));",
+    "defect": "Decoded quotes are checked against escaped learner text.",
+    "trigger": "The learner writes `I <3 cats` and a valid correction quotes a phrase containing `<`.",
+    "result": "The decoded quote cannot match `&lt;` and valid feedback is rejected as `quote_not_in_text`.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/guardrails/output-validator.ts",
+    "line": 50,
+    "quote": "    if ([correction.quote, correction.corrected].some(hasHiddenCharacters)) return unsafe;",
+    "defect": "The hidden-character check omits the displayed explanation.",
+    "trigger": "A schema-valid explanation contains a bidirectional control character.",
+    "result": "Unsafe display text passes validation.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/team/supervisor.ts",
+    "line": 35,
+    "quote": "    costMicroUsd: second.costMicroUsd,",
+    "defect": "Combining a retry discards the first attempt's cost.",
+    "trigger": "The first worker attempt incurs a model charge, fails, and the second attempt runs.",
+    "result": "The worker outcome and comparison score underreport spend.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/team/worker.ts",
+    "line": 100,
+    "quote": "    seen.add(key);",
+    "defect": "The report records seen checks but never rejects duplicates or checks that all expected checks were seen.",
+    "trigger": "A single worker reports four judgments for one item, duplicating `key` and omitting `level`.",
+    "result": "The worker returns `status: \"ok\"` with an incomplete review.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/team/worker.ts",
+    "line": 127,
+    "quote": "  return { word, level: found.length ? levels[Math.max(...found)] : null };",
+    "defect": "The lookup selects the highest CEFR level among entries for a word, while the lookup contract specifies its lowest level.",
+    "trigger": "The word list contains the same word at A2 and B2.",
+    "result": "The worker records B2 and can flag an A2 question for a word available at A2.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/team/reconcile.ts",
+    "line": 45,
+    "quote": "    lookup.level !== null && levels.indexOf(lookup.level) >= packetLevel);",
+    "defect": "A word at the quiz's own level is treated as proof that it is above that level.",
+    "trigger": "An A2 quiz contains an A2 word and a worker claims a `level` defect for it.",
+    "result": "The false defect is marked proven and can become a defect decision.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/team/reconcile.ts",
+    "line": 37,
+    "quote": "    return contained(judgment.evidence, packet.passage);",
+    "defect": "For `key` and `evidence` judgments, any passage substring counts as proof, even when it does not support the claim.",
+    "trigger": "A worker incorrectly claims the marked answer is wrong and cites an unrelated sentence from the passage.",
+    "result": "The false claim is marked proven and can produce a defect or `needs_person` decision.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/content/document-schemas.ts",
+    "line": 10,
+    "quote": "const optionNotes = z.array(z.strictObject({ vi: text, en: text.optional(), es: text.optional(), by: z.literal(\"ai\").optional() }).nullable()).optional();",
+    "defect": "Option notes are not required to align in length or position with the options and correct answer.",
+    "trigger": "A two-option question has the first option as its key and `optionNotes: [{vi:\"wrong\"}, null]`.",
+    "result": "The valid document supplies a note for the key and none for the wrong option.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/content/document-schemas.ts",
+    "line": 26,
+    "quote": "const cue = z.strictObject({ text, start: seconds, end: seconds });",
+    "defect": "Cue timing is not checked for a positive interval or against the audio duration.",
+    "trigger": "A recorded lesson has a 10-second audio file and a cue with `start: 12, end: 11`.",
+    "result": "Import accepts an unusable transcript cue.",
+    "severity": "low",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/content/document-schemas.ts",
+    "line": 108,
+    "quote": "  }).refine(set => set.items.every(item => item.evidence.length === item.answers.length && item.answers.every(key => item.options.some(option => option.key === key))), \"answers and evidence do not line up with the options\"),",
+    "defect": "The multi-answer check does not require distinct answer keys.",
+    "trigger": "An item has `answers: [\"A\", \"A\"]` and two evidence strings.",
+    "result": "Import accepts a question that asks the learner to choose two distinct options but has only one correct option.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/content/document-schemas.ts",
+    "line": 148,
+    "quote": "    questions: z.array(z.strictObject({ id: text, prompt: text, options: four, correctIndex: z.number().int().min(0).max(3), optionNotes, evidence: z.array(z.strictObject({ passage: z.number().int().min(0).max(2), text })).min(1).max(2) })).min(1),",
+    "defect": "An evidence passage index is allowed to exceed the set's actual passage count.",
+    "trigger": "A multi-passage set has two passages and a question references passage index 2.",
+    "result": "The accepted evidence points to a nonexistent third passage.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/content/document-schemas.ts",
+    "line": 151,
+    "quote": "const choiceItem = z.strictObject({ id: text, prompt: text, answer: z.number().int().nonnegative(), evidence: text.nullable() });",
+    "defect": "IELTS choice answers are not bounded by their group's displayed options.",
+    "trigger": "A `tfng` item has `answer: 3`, although the group displays three options indexed 0–2.",
+    "result": "The published question has no selectable correct answer.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/content/document-schemas.ts",
+    "line": 154,
+    "quote": "  z.strictObject({ type: z.literal(\"headings\"), headings: z.array(text).min(2).max(10), items: z.array(choiceItem.extend({ paragraph: z.number().int().nonnegative() })).min(1) }),",
+    "defect": "A heading item's paragraph index is not bounded by the set's paragraphs.",
+    "trigger": "An IELTS set has two paragraphs and a heading item has `paragraph: 2`.",
+    "result": "The accepted item asks about a nonexistent third paragraph.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/content/document-schemas.ts",
+    "line": 174,
+    "quote": "    questions: z.array(z.strictObject({ id: text, prompt: text, options: z.array(text).min(2).max(4), correctIndex: z.number().int().nonnegative(), evidence: text.nullable(), explanation: localized, optionNotes })).min(1),",
+    "defect": "Passage question keys have no upper bound tied to the option count.",
+    "trigger": "A passage question has two options and `correctIndex: 2`.",
+    "result": "Import accepts a question the learner cannot answer correctly.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/content/document-schemas.ts",
+    "line": 187,
+    "quote": "    text: text.optional(), scene: z.string().regex(/^[a-z0-9-]{1,40}$/).optional(),",
+    "defect": "Exam speaking tasks do not require content needed by their kind.",
+    "trigger": "A `read-aloud` task omits `text`, or a `describe-picture` task omits `scene`.",
+    "result": "Import accepts a task whose required passage or picture is absent from the session.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/content/document-schemas.ts",
+    "line": 217,
+    "quote": "  z.strictObject({ kind: z.literal(\"bar\"), caption: text, unit: z.string(), categories: z.array(text).min(2), series: z.array(z.strictObject({ name: text, values: z.array(z.number().finite()) })).min(1).max(3) }),",
+    "defect": "Bar-chart series values are not required to match the category count.",
+    "trigger": "A chart has three categories and a series containing one value.",
+    "result": "Import accepts a chart missing values for two displayed categories.",
+    "severity": "low",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/content/document-schemas.ts",
+    "line": 231,
+    "quote": "      minWords: z.number().int().positive(), maxWords: z.number().int().positive().optional(), formal: z.boolean(), paragraphs: z.number().int().positive(),",
+    "defect": "The maximum word count can be lower than the minimum.",
+    "trigger": "A writing task specifies `minWords: 200` and `maxWords: 100`.",
+    "result": "Import accepts an impossible word-count requirement.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/content/document-schemas.ts",
+    "line": 242,
+    "quote": "  if (section !== document.section || !/^[a-z0-9-]{1,80}$/.test(lessonId ?? \"\") || document.key.length > 96) issues.push(\"key must be <section>:<id> with [a-z0-9-], at most 96 characters\");",
+    "defect": "Splitting the key does not reject additional colon-separated segments.",
+    "trigger": "A document has key `reading:x:extra`, section `reading`, and body ID `x`.",
+    "result": "The validator accepts a key that the detail route and list cursor parser cannot accept.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/content/document-schemas.ts",
+    "line": 243,
+    "quote": "  if (![\"A0\", \"A1\", \"A2\", \"B1\", \"B2\", \"C1\", \"C2\"].includes(document.cefr)) issues.push(`unknown CEFR level ${document.cefr}`);",
+    "defect": "The stored CEFR value is not checked against the body's lesson level.",
+    "trigger": "A document has `cefr: \"A1\"` and a valid reading body with `lesson.level: \"C1\"`.",
+    "result": "The content API presents a C1 lesson as A1.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/content/document-schemas.ts",
+    "line": 253,
+    "quote": "  const schema = examReading ? (document.format === \"exam-part5\" ? examPart5 : document.format === \"exam-part6\" ? examPart6 : document.format === \"exam-part7-multi\" ? examMulti : document.format === \"exam-ielts\" ? examIelts : examPassage) : document.section === \"reading\" ? z.strictObject({",
+    "defect": "An unknown exam-reading format falls through to the passage schema.",
+    "trigger": "A document uses format `exam-typo` with a valid passage body.",
+    "result": "Validation accepts an unrecognized format that readers cannot reliably dispatch.",
+    "severity": "medium",
+    "confidence": "sure"
+  }
+]
+Files not read: none of the 24 copied files. Rules broken: none. Commands: `git status`, `find`, `wc`, `nl`, `sed`, and `grep` completed; `rg` was unavailable. Skipped: tests, e2e, build, server integration, edits, and migrations.

@@ -1,0 +1,174 @@
+[codex review, hard: gpt-6-sol high] done; 97962 tokens
+[
+  {
+    "file": "src/server/ai/config.ts",
+    "line": 25,
+    "quote": "const publicAiSetting = { test: (name: string): boolean => name.startsWith(\"NEXT_PUBLIC_\") && (aiWord.test(name) && vendorOrSecretWord.test(name)) };",
+    "defect": "The public-setting guard requires both patterns, so it misses public AI settings and public provider keys.",
+    "trigger": "AI is enabled and the environment also contains NEXT_PUBLIC_ANTHROPIC_API_KEY.",
+    "result": "The configuration remains enabled despite a browser-exposed key name.",
+    "severity": "high",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/call.ts",
+    "line": 96,
+    "quote": "if (chargedWhenFailed.has(kind)) hold.settleWorstCase(reported); else hold.release(reported);",
+    "defect": "An unknown error releases the budget hold even when the provider may have billed the attempt.",
+    "trigger": "A provider completes a paid request but throws an unknown error without a reported cost while parsing its response.",
+    "result": "The ledger records zero spend for a billed call, allowing later calls past the intended cap.",
+    "severity": "high",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/call.ts",
+    "line": 103,
+    "quote": "settled = hold.settle(request.model, answered?.usage as AiResponse[\"usage\"], answered?.reportedCostMicroUsd);",
+    "defect": "The response is accepted based on valid usage alone; its required text and stop reason are not validated.",
+    "trigger": "A provider resolves with valid usage but no text or stopReason.",
+    "result": "callModel returns status ok with an incomplete response.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/retry.ts",
+    "line": 28,
+    "quote": "if (!(error instanceof AiProviderError) || !isTransient(error.kind) || attempt > policy.maxRetries) throw error;",
+    "defect": "The comparison permits one retry beyond maxRetries.",
+    "trigger": "Every attempt fails transiently with maxRetries set to 3.",
+    "result": "Five calls are made instead of four, adding cost and provider load.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/budget.ts",
+    "line": 67,
+    "quote": "costMicroUsd(prices, model, { inputTokens: estimatedInputTokens, outputTokens: maxOutputTokens });",
+    "defect": "The worst-case hold assumes input-rate billing and omits the higher cache-write rate.",
+    "trigger": "A CLI call creates cached input tokens, and its actual cache-write cost exceeds the remaining cap while the input-rate estimate fits.",
+    "result": "The call starts and settles above the configured budget cap.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/tool-loop.ts",
+    "line": 51,
+    "quote": "costMicroUsd = result.costMicroUsd;",
+    "defect": "Each turn replaces the accumulated cost.",
+    "trigger": "A tool call uses two model turns costing 100 and 200 micro-USD.",
+    "result": "The loop reports 200 micro-USD instead of 300.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/providers/claude-cli.ts",
+    "line": 235,
+    "quote": "untrack();",
+    "defect": "The child is untracked only after a successful parse; failures leave its process cleanup callback registered.",
+    "trigger": "The CLI times out or returns invalid JSON.",
+    "result": "The stale callback remains until process exit and can later signal a reused process ID.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/agent/loop.ts",
+    "line": 145,
+    "quote": "if (action.name !== \"save_word\") return executeTool(state, tools, step, action.name, args, key);",
+    "defect": "Non-save tools execute without checking that they match the pending step.",
+    "trigger": "A lookup-only plan is pending and the model emits a valid memory_write action.",
+    "result": "The agent writes a memory note that the plan did not request.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/agent/plan.ts",
+    "line": 90,
+    "quote": "return remembered.safeParse(result).data?.key === target.key;",
+    "defect": "A remembered-weakness step checks only the key, not what was saved.",
+    "trigger": "memory_write succeeds for the target key with an unrelated value.",
+    "result": "The step can be marked done and the run completed without recording the intended weakness.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/dictionary/service.ts",
+    "line": 93,
+    "quote": "if (response.status === 200 && data && data.responseStatus === 200 && data.quotaFinished !== true) return field(data.responseData, \"translatedText\", max);",
+    "defect": "Provider warning text is treated as a translation.",
+    "trigger": "MyMemory returns HTTP 200, responseStatus 200, and translatedText beginning with MYMEMORY WARNING.",
+    "result": "A warning is returned and cached as a word meaning or example translation.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/dictionary/service.ts",
+    "line": 171,
+    "quote": "const text = field(data.responseData, \"translatedText\", 2000);",
+    "defect": "Sense translation also accepts provider warning text.",
+    "trigger": "A sense translation receives a successful HTTP response whose translatedText is a quota warning.",
+    "result": "The warning is cached and displayed as a Vietnamese meaning.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/dictionary/service.ts",
+    "line": 179,
+    "quote": "const primary = await lookup(client, raw, \"en\");",
+    "defect": "A senses request makes another definition-provider call without consuming the global lookup limit when lookup hits its cache.",
+    "trigger": "Many users request senses for the same cached term.",
+    "result": "Provider calls continue beyond the configured global 60-per-minute limit.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/dictionary/service.ts",
+    "line": 142,
+    "quote": "if (locale !== \"en\" && example.trim() && await reserveTranslation(example.length)) exampleTranslation = await translated(example, locale, 600);",
+    "defect": "Example text is sent without checking MyMemory's 500-byte query limit.",
+    "trigger": "A dictionary example is 550 ASCII bytes long.",
+    "result": "Daily translation budget is spent on a request that cannot yield an example translation.",
+    "severity": "low",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/pronunciation/handlers.ts",
+    "line": 77,
+    "quote": "if (durationMs < 100 || durationMs > 10_000) throw new Invalid(\"Audio duration must be between 0.1 and 10 seconds\");",
+    "defect": "The duration limit checks a client-supplied number rather than the audio duration.",
+    "trigger": "A client uploads a valid 20-second WAV under the byte limit and sets durationMs to 1000.",
+    "result": "Audio longer than the stated 10-second limit is sent for assessment.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/pronunciation/provider.ts",
+    "line": 47,
+    "quote": "const bytes = new Uint8Array(await response.arrayBuffer());",
+    "defect": "The response-size limit is checked only after the entire body is buffered.",
+    "trigger": "The provider responds with a very large body.",
+    "result": "The server allocates memory for the full body despite MAX_RESPONSE_BYTES.",
+    "severity": "medium",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/tools/study-tools.ts",
+    "line": 81,
+    "quote": "return { total: matches.length, words: page, next_cursor: start + limit <= matches.length ? String(start + limit) : null };",
+    "defect": "A cursor is returned when the current page ends exactly at the last match.",
+    "trigger": "Five words match and the default limit is five.",
+    "result": "Following next_cursor returns an empty successful page.",
+    "severity": "low",
+    "confidence": "sure"
+  },
+  {
+    "file": "src/server/ai/tools/study-tools.ts",
+    "line": 114,
+    "quote": "const next: Saved = { words: exists ? saved.words : [...saved.words, wanted], keys: [...saved.keys, [key, wanted] as [string, string]].slice(-maxStoredKeys) };",
+    "defect": "The saved-word read, modify, and rename has no cross-process lock.",
+    "trigger": "Two local tool processes read the same store and save different words concurrently.",
+    "result": "The later rename overwrites the earlier save while both calls report success.",
+    "severity": "medium",
+    "confidence": "sure"
+  }
+]
+Files not read: none of the 22 review copies. Rules broken: none. Commands: `git status --short`, `find`, `wc`, `nl`, and `grep` succeeded; `rg` was unavailable. Skipped: tests, e2e, build, and server-integration checks.

@@ -156,8 +156,14 @@ Trên hai gói đã chạy đủ (16 lỗi): A 14, B 15, C 15.
 - Ba lượt của A trong B chạy lần lượt để dùng lại cache, còn ba worker có prompt khác nhau nên không dùng chung cache được. Vì vậy C đắt hơn B (4,40 so với 3,27 USD) dù ít token hơn.
 - Tôi ước tính sai chi phí: đoán 6,6 USD cho 36 lượt, thực tế 7,7 USD cho 17 lượt. CLI chạy hai lượt model cho mỗi câu trả lời có schema, và lần đầu cả hai đều ghi trọn gói vào cache. USD là quy đổi theo giá API, thực tế trừ vào hạn mức gói Claude.
 
-**Kết luận dùng được:** vẫn dùng một agent. Mục 4 của G5 giữ "Một phần": đã đo ba lần và biết chi phí token, nhưng chưa chứng minh được chất lượng tăng.
+**Kết luận theo ngưỡng (trước phần bổ sung):** vẫn dùng một agent. Mục 4 của G5 giữ "Một phần": đã đo ba lần và biết chi phí token, nhưng chưa chứng minh được chất lượng tăng.
 
-**Phát hiện thừa có lỗi thật.** `content/document-schemas.ts:174` không kiểm `correctIndex` nằm trong số lựa chọn, trong khi schema bài đọc ở dòng 24 có kiểm. `vocabulary/learned-words.ts:35` giữ lại promise hỏng nên một lần tải lỗi sẽ hỏng đến khi khởi động lại. Tôi đã đọc code hai chỗ này; chưa sửa, và chưa kiểm các phát hiện còn lại.
+**Phát hiện thừa có lỗi thật.** `content/document-schemas.ts:174` không kiểm `correctIndex` nằm trong số lựa chọn, trong khi schema bài đọc ở dòng 24 có kiểm. `vocabulary/learned-words.ts:35` giữ lại promise hỏng nên một lần tải lỗi sẽ hỏng đến khi khởi động lại. Tôi đã đọc code hai chỗ này; chưa sửa. Các phát hiện còn lại được kiểm ở phần bổ sung bên dưới.
+
+### Bổ sung sau khi đo: đếm cả lỗi thật có sẵn
+
+Đã kiểm hết phát hiện thừa: [extra-findings.md](../../reviews/ai-018/extra-findings.md). Cộng lỗi cài và lỗi thật có sẵn: A **25**, B **30**, C **32**. C hơn một agent 7 lỗi (28%) và tốn khoảng 2,32x token (thiếu một lượt).
+
+Đây là phân tích **sau khi đo**: ngưỡng chốt trước vẫn không đạt, mới có 17/36 lượt, người phân loại biết phương án, và C chỉ hơn B 2 lỗi nhẹ. Chủ dự án chọn tự đánh giá mục 4 là "Đạt" dựa trên phần so với một agent, và nộp kèm các giới hạn này để mentor quyết định.
 
 Dữ liệu: [ai-018/](../../reviews/ai-018/) gồm lỗi đã cài, gói code, đầu ra thô và báo cáo.
