@@ -46,6 +46,10 @@ Dự án dùng MCP cho `find_word` và các tool học (AI-009). Ba worker ở �
 
 Rủi ro còn lại: đề chèn lệnh có thể thuyết phục worker trả lời "ok", và khi mọi worker cùng nói "ok" thì lỗi bị bỏ sót mà không có dấu hiệu gì. Chưa đo tỉ lệ này. Phải đo trước khi soát đề từ nguồn ngoài.
 
+## Bổ sung: review code (AI-018)
+
+Đo thêm trên việc review khoảng 2.000 dòng code có cài lỗi. Holdout dừng ở 17/36 lượt vì chạm trần, nên chưa có kết luận theo ngưỡng. Phần đã đo: một agent 21/24, ba worker 22/24 với 2,32x token (thiếu một lượt). Quyết định dùng một agent giữ nguyên. Chi tiết: [đánh giá, mục 7](../plans/multi-agent-g5/danh-gia.md).
+
 ## Hệ quả
 
 - Worker lỗi được nêu tên và mục tương ứng ghi `unreviewed`, không bao giờ thành "đạt".

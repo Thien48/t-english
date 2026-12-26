@@ -18537,7 +18537,7 @@
       "name": "Code-review comparison (G5 item 4)",
       "description": "Mode: STANDARD. A second workload for the single-agent versus team comparison after AI-017 found no gain; local claude -p runs on this repository's own code, no route, UI, database or new dependency. Plan approved by the owner 2026-12-26: docs/plans/multi-agent-g5/plan-review-code.md.",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "blocked",
       "dependencies": [
         "AI-017"
       ],
@@ -18576,8 +18576,20 @@
           ]
         }
       ],
-      "verification_evidence": [],
-      "blocked_reason": null,
+      "verification_evidence": [
+        {
+          "requirement_id": "AI-018-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-26T13:59:18Z",
+          "revision": "28e93af5ad5b60b7d9ff572ae5ed9d5365a3a74e",
+          "working_tree": "clean",
+          "scope": "FE/src/server/ai; FE/tests/unit; docs/reviews/ai-018",
+          "cwd": "FE",
+          "command": "npx vitest run tests/unit/ai-*.test.ts; npx tsc --noEmit --incremental false; npx eslint src/server/ai tests/unit/ai-*.test.ts --max-warnings=0",
+          "summary": "Clean checkout: 462 AI tests pass, 12 opt-in skipped; typecheck and lint pass. Each of the 32 planted defects (8 dev, 24 holdout) passed typecheck and lint and failed its own test in a throwaway worktree. Full unit suite, build and browser suites not run (no route or UI)."
+        }
+      ],
+      "blocked_reason": "The holdout stopped at the approved 10 USD cap after 17 of 36 calls, so AI-018-V2 has no complete result. The measured part shows no gain over one agent. Resume only if the owner approves a larger cap; otherwise the conclusion stays: use one agent.",
       "existing_implementation": [
         {
           "path": "FE/src/server/ai/team/",

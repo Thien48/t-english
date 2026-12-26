@@ -117,3 +117,47 @@ Sau 3 vòng A vẫn trên 85%, nên theo quy tắc: **không soạn và không c
 - Muốn thấy lợi ích của nhiều agent thì phải đổi loại việc: khối lượng đọc vượt sức một lượt, hoặc nhiều hướng tìm độc lập, như review một thay đổi code lớn.
 
 Dữ liệu cả ba vòng: [ai-017-v2/](../../reviews/ai-017-v2/).
+
+## 7. Đo lần 3: review code (AI-018)
+
+Plan và ngưỡng chốt trước: [plan-review-code.md](plan-review-code.md). Đây là phép đo thứ ba. Hai lần trước (mục 5 và 6) không đạt, và phải nêu kèm khi dẫn kết quả này.
+
+### Kiểm tra độ khó: đạt điều kiện
+
+Một agent, 3 lần mỗi cỡ, cùng 8 lỗi. Chỉ kích thước gói thay đổi.
+
+| Gói | Một agent tìm được |
+| --- | --- |
+| 32 KB | 22/24 (91,7%) |
+| 68 KB | 21/24 (87,5%) |
+| 138 KB | **18/24 (75%)** |
+
+Lần chạy đầu ở 138 KB không tính: trần ngân sách chặn một reviewer, và hai lượt đã chạy không được lưu. Vì vậy phần này tốn 11 lượt, vượt mức 9 trong plan.
+
+### Holdout: chưa đo đủ
+
+Trần chi phí được chủ dự án nâng từ 6 lên 10 USD trước khi chạy. Lượt đo chạm trần sau **17/36 lượt gọi**: xong vòng 1, trừ worker "Trạng thái và lỗi" của gói 3. Vòng 2 chưa chạy.
+
+| Vòng 1, 24 lỗi | Tìm được | Phát hiện thừa | Token so với A |
+| --- | --- | --- | --- |
+| A: một agent | 21/24 (87,5%) | 8 | 1x |
+| B: ba lần chạy, gộp hết | 22/24 (91,7%) | 17 | 3,33x |
+| C: ba worker (thiếu một lượt) | 22/24 (91,7%) | 15 | 2,32x |
+
+Trên hai gói đã chạy đủ (16 lỗi): A 14, B 15, C 15.
+
+**Chưa có kết luận theo ngưỡng.** Phần đã đo không cho thấy lợi thế của việc chia vai: C chỉ hơn A 1 lỗi và bằng B. Để đạt ngưỡng 10 điểm trên 48 lỗi, C phải hơn A ít nhất 5 lỗi. Vòng 1 chỉ cho nhiều nhất 2, kể cả khi worker bị thiếu tìm được lỗi còn lại, nên vòng 2 phải hơn ít nhất 3. Điều đó khó xảy ra nhưng chưa bị loại trừ.
+
+**Đọc con số cho đúng:**
+
+- Tôi đọc 64 cặp khớp mà không biết phương án, trước khi mở bảng điểm. Cặp nào cũng nói đúng lỗi đã cài.
+- `h2-6` (PATH tương đối) không phương án nào tìm ra ở vòng 1. `h3-5` cũng vậy, nhưng gói đó thiếu một worker của C.
+- Holdout dễ hơn dev với một agent (87,5% so với 75%) dù cùng cỡ. Một lý do: nhiều lỗi mâu thuẫn với chú thích ở file khác hoặc đầu file, vốn được giữ lại.
+- Ba lượt của A trong B chạy lần lượt để dùng lại cache, còn ba worker có prompt khác nhau nên không dùng chung cache được. Vì vậy C đắt hơn B (4,40 so với 3,27 USD) dù ít token hơn.
+- Tôi ước tính sai chi phí: đoán 6,6 USD cho 36 lượt, thực tế 7,7 USD cho 17 lượt. CLI chạy hai lượt model cho mỗi câu trả lời có schema, và lần đầu cả hai đều ghi trọn gói vào cache. USD là quy đổi theo giá API, thực tế trừ vào hạn mức gói Claude.
+
+**Kết luận dùng được:** vẫn dùng một agent. Mục 4 của G5 giữ "Một phần": đã đo ba lần và biết chi phí token, nhưng chưa chứng minh được chất lượng tăng.
+
+**Phát hiện thừa có lỗi thật.** `content/document-schemas.ts:174` không kiểm `correctIndex` nằm trong số lựa chọn, trong khi schema bài đọc ở dòng 24 có kiểm. `vocabulary/learned-words.ts:35` giữ lại promise hỏng nên một lần tải lỗi sẽ hỏng đến khi khởi động lại. Tôi đã đọc code hai chỗ này; chưa sửa, và chưa kiểm các phát hiện còn lại.
+
+Dữ liệu: [ai-018/](../../reviews/ai-018/) gồm lỗi đã cài, gói code, đầu ra thô và báo cáo.
