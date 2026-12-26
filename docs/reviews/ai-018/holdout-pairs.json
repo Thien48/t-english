@@ -1,0 +1,773 @@
+[
+  {
+    "key": "holdout-1:h1-1:src/server/ai/agent/loop.ts:31:182eeacbfda9",
+    "labelId": "h1-1",
+    "file": "src/server/ai/agent/loop.ts",
+    "line": 31,
+    "distance": 0,
+    "why": "The signature depends on key order, so the same tool call with its arguments in another order is not seen as a repeat.",
+    "consequences": [
+      "Keys are not sorted, so identical arguments in a different order get different signatures. Repeated calls, including memory writes, run again instead of stopping as no_progress.",
+      "Keys are not sorted, so identical tool arguments in a different order get different signatures and repeated calls escape the no_progress stop.",
+      "Object keys are never sorted, so identical tool arguments in a different order get a new signature and bypass the repeated-call `no_progress` stop."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-1:src/server/ai/agent/loop.ts:31:b09c38bcbe7f",
+    "labelId": "h1-1",
+    "file": "src/server/ai/agent/loop.ts",
+    "line": 31,
+    "distance": 0,
+    "why": "The signature depends on key order, so the same tool call with its arguments in another order is not seen as a repeat.",
+    "consequences": [
+      "Keys are not sorted, so identical tool arguments in a different order get different signatures and bypass the repeated-call no_progress stop."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-1:src/server/ai/agent/loop.ts:31:cc7840dc5bb1",
+    "labelId": "h1-1",
+    "file": "src/server/ai/agent/loop.ts",
+    "line": 31,
+    "distance": 0,
+    "why": "The signature depends on key order, so the same tool call with its arguments in another order is not seen as a repeat.",
+    "consequences": [
+      "Keys are not sorted, so identical tool arguments in a different order get different signatures and bypass the repeated-call no_progress guard.",
+      "Keys are not sorted, so identical tool arguments in a different order get different signatures and bypass the repeated-call no_progress stop."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-2:src/server/ai/agent/loop.ts:96:2697c86f6269",
+    "labelId": "h1-2",
+    "file": "src/server/ai/agent/loop.ts",
+    "line": 96,
+    "distance": 0,
+    "why": "The timer is cleared only on success. When the work fails it stays pending until the deadline and keeps the process alive.",
+    "consequences": [
+      "When the provider call or approval rejects, the timer is never cleared and stays pending until the run deadline, keeping the process alive.",
+      "When the work rejects (provider or approval error), the timer is not cleared and stays pending until the run deadline, keeping the process alive.",
+      "When work rejects, the timer is never cleared; it stays pending until the run deadline, accumulating across retries and keeping the process alive."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-2:src/server/ai/agent/loop.ts:96:b61b18c6597f",
+    "labelId": "h1-2",
+    "file": "src/server/ai/agent/loop.ts",
+    "line": 96,
+    "distance": 0,
+    "why": "The timer is cleared only on success. When the work fails it stays pending until the deadline and keeps the process alive.",
+    "consequences": [
+      "When the provider call or approval rejects, the timer is never cleared and stays pending until the run deadline, keeping the process alive."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-2:src/server/ai/agent/loop.ts:96:e4b29e279b71",
+    "labelId": "h1-2",
+    "file": "src/server/ai/agent/loop.ts",
+    "line": 96,
+    "distance": 0,
+    "why": "The timer is cleared only on success. When the work fails it stays pending until the deadline and keeps the process alive.",
+    "consequences": [
+      "When the provider call or approval rejects, the timer is never cleared and stays pending until the run deadline, holding the process open.",
+      "When the provider or approval call rejects, the timer is never cleared. It stays armed until the run deadline, keeping the process alive.",
+      "When work rejects (provider or approval error), the timer is never cleared and keeps the process alive until the run's remaining wall-clock time expires."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-3:src/server/ai/agent/loop.ts:165:4555f609d212",
+    "labelId": "h1-3",
+    "file": "src/server/ai/agent/loop.ts",
+    "line": 165,
+    "distance": 0,
+    "why": "The word is saved before the intent is on disk, so a crash in between leaves a write that the checkpoint knows nothing about.",
+    "consequences": [
+      "After a successful save the step is still pending despite satisfying evidence, so validation throws and the run crashes. The pending intent is also never persisted before the tool, so restarts cannot replay it.",
+      "Intent isn't persisted before saving. The later checkpoint sees save evidence on a still-pending step, fails validation and throws, so every successful approved save crashes the run.",
+      "Runs after the save, while the satisfied step is still pending, so schema validation throws on every successful approved save. The pending-save intent is also never persisted before the tool runs."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-3:src/server/ai/agent/loop.ts:165:7485164465d5",
+    "labelId": "h1-3",
+    "file": "src/server/ai/agent/loop.ts",
+    "line": 165,
+    "distance": 0,
+    "why": "The word is saved before the intent is on disk, so a crash in between leaves a write that the checkpoint knows nothing about.",
+    "consequences": [
+      "Runs after the save while the step is still pending, so schema validation throws on every successful save. Approval intent is also never persisted before the tool runs.",
+      "Runs after the save, while the step is still pending, so validation throws on every successful approved save. The run crashes with the word saved, and the pending intent was never persisted.",
+      "The save runs before the intent is checkpointed. After a successful save, the next write fails validation (step pending but satisfied), so the run throws and the save is unrecorded."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-3:src/server/ai/agent/loop.ts:165:b8cc2251f928",
+    "labelId": "h1-3",
+    "file": "src/server/ai/agent/loop.ts",
+    "line": 165,
+    "distance": 1,
+    "why": "The word is saved before the intent is on disk, so a crash in between leaves a write that the checkpoint knows nothing about.",
+    "consequences": [
+      "Runs after the save, while the satisfied step is still pending, so schema validation throws on every successful approved save. The pending-save intent is also never persisted before the tool runs."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-4:src/server/ai/agent/loop.ts:206:38c46afed02c",
+    "labelId": "h1-4",
+    "file": "src/server/ai/agent/loop.ts",
+    "line": 206,
+    "distance": 0,
+    "why": "A cost reported by a failed call never reaches the run's own ledger, so the run cap and the recorded cost miss it.",
+    "consequences": [
+      "A cost charged on release reaches the shared ledger but not the run ledger, so costMicroUsd undercounts and the run can exceed its cost cap."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-4:src/server/ai/agent/loop.ts:206:999083e6ce45",
+    "labelId": "h1-4",
+    "file": "src/server/ai/agent/loop.ts",
+    "line": 206,
+    "distance": 0,
+    "why": "A cost reported by a failed call never reaches the run's own ledger, so the run cap and the recorded cost miss it.",
+    "consequences": [
+      "A cost passed on release is charged to the shared ledger but not the run ledger, so costMicroUsd undercounts and the run can exceed its cost cap."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-4:src/server/ai/agent/loop.ts:206:a153dac82df6",
+    "labelId": "h1-4",
+    "file": "src/server/ai/agent/loop.ts",
+    "line": 206,
+    "distance": 0,
+    "why": "A cost reported by a failed call never reaches the run's own ledger, so the run cap and the recorded cost miss it.",
+    "consequences": [
+      "A cost charged on release reaches the shared ledger but not the run ledger, so costMicroUsd undercounts and the run can exceed its cost cap.",
+      "A cost passed on release is charged to the shared ledger but not the run ledger, so the run's recorded cost is too low and can exceed its cap."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-5:src/server/ai/agent/plan.ts:37:8bcacfb858b2",
+    "labelId": "h1-5",
+    "file": "src/server/ai/agent/plan.ts",
+    "line": 37,
+    "distance": 0,
+    "why": "A mistake counts as covered by a step that only needs a word in the summary, so a plan with no tool evidence is accepted.",
+    "consequences": [
+      "`summary_mentions` steps count as coverage, so a plan can cover every mistake without any tool evidence and complete from the model's own summary.",
+      "summary_mentions steps count as coverage, although a tool-evidence step is required. A plan can cover every mistake with summary words and complete without any lookup.",
+      "summary_mentions steps count as coverage, so a plan with no tool-evidence step is accepted, and the run reports completed after the model merely writes the words."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-5:src/server/ai/agent/plan.ts:37:8dcdc2733f77",
+    "labelId": "h1-5",
+    "file": "src/server/ai/agent/plan.ts",
+    "line": 37,
+    "distance": 0,
+    "why": "A mistake counts as covered by a step that only needs a word in the summary, so a plan with no tool evidence is accepted.",
+    "consequences": [
+      "summary_mentions steps count as coverage despite requiring tool evidence, so a run can complete by only naming words in its summary, with no lookup or note.",
+      "summary_mentions steps count as coverage despite the required tool-evidence step, so a plan can cover every mistake and complete without any lookup.",
+      "summary_mentions steps count as coverage, so a plan with no tool-evidence step is accepted and completed just by naming words, contrary to the stated requirement."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-5:src/server/ai/agent/plan.ts:37:95d9072c0ef5",
+    "labelId": "h1-5",
+    "file": "src/server/ai/agent/plan.ts",
+    "line": 37,
+    "distance": 0,
+    "why": "A mistake counts as covered by a step that only needs a word in the summary, so a plan with no tool evidence is accepted.",
+    "consequences": [
+      "summary_mentions steps count as coverage despite the required tool-evidence step, so a plan can cover every mistake and complete without any lookup."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-6:src/server/ai/agent/memory.ts:92:40a569b6a457",
+    "labelId": "h1-6",
+    "file": "src/server/ai/agent/memory.ts",
+    "line": 92,
+    "distance": 0,
+    "why": "A credential in the key or the source is written to disk, and the file is then refused as damaged on every read.",
+    "consequences": [
+      "A key or source matching the credential pattern (e.g. \"token\") is stored, but load rejects it. Every later read or write then reports the file as damaged.",
+      "A key or source matching the credential pattern (e.g. \"token\") is stored, but load() rejects it, so all of that learner's memory is reported damaged from then on.",
+      "A key or source matching the credential pattern (e.g. \"token\") is stored, then `load` rejects the whole file as damaged, permanently breaking that learner's memory."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-6:src/server/ai/agent/memory.ts:92:6125c12eac24",
+    "labelId": "h1-6",
+    "file": "src/server/ai/agent/memory.ts",
+    "line": 92,
+    "distance": 0,
+    "why": "A credential in the key or the source is written to disk, and the file is then refused as damaged on every read.",
+    "consequences": [
+      "A credential-like key or source (e.g. \"token\") is written, but load rejects it, so all the learner's memory is reported damaged and unusable thereafter.",
+      "A key or source matching the credential pattern is stored. Every later load then rejects the whole file as damaged, permanently blocking that learner's memory.",
+      "A key or source matching the pattern (e.g. \"token\") is written, but load() rejects it afterwards, so the learner's whole memory is reported damaged on every later call."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-6:src/server/ai/agent/memory.ts:92:eb377144731f",
+    "labelId": "h1-6",
+    "file": "src/server/ai/agent/memory.ts",
+    "line": 92,
+    "distance": 0,
+    "why": "A credential in the key or the source is written to disk, and the file is then refused as damaged on every read.",
+    "consequences": [
+      "A key or source matching the credential pattern is stored. Every later load then rejects the whole file as damaged, permanently blocking that learner's memory."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-7:src/server/ai/agent/context.ts:65:1a47aa2afc29",
+    "labelId": "h1-7",
+    "file": "src/server/ai/agent/context.ts",
+    "line": 65,
+    "distance": 0,
+    "why": "Untrusted text can contain </study_data>, close the data block and continue as instructions.",
+    "consequences": [
+      "`<` is not escaped, so learner or tool text containing `</study_data>` closes the data block and can be read by the model as instructions."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-7:src/server/ai/agent/context.ts:65:2d8bc99cd73a",
+    "labelId": "h1-7",
+    "file": "src/server/ai/agent/context.ts",
+    "line": 65,
+    "distance": 0,
+    "why": "Untrusted text can contain </study_data>, close the data block and continue as instructions.",
+    "consequences": [
+      "`<` is not escaped, so learner or tool text containing `</study_data>` closes the data block and can be read by the model as instructions.",
+      "`<` is not escaped, so learner text or tool output containing `</study_data>` closes the data block and can pose as instructions to the model.",
+      "`<` is not escaped, so learner text or tool output containing `</study_data>` closes the data block and can pose as instructions to the planner."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-7:src/server/ai/agent/context.ts:65:77dd4bb7946b",
+    "labelId": "h1-7",
+    "file": "src/server/ai/agent/context.ts",
+    "line": 65,
+    "distance": 0,
+    "why": "Untrusted text can contain </study_data>, close the data block and continue as instructions.",
+    "consequences": [
+      "`<` is not escaped, so learner input or tool output containing `</study_data>` closes the data block and injects text the model may treat as instructions.",
+      "`<` is not escaped, so learner quotes or tool output containing `</study_data>` close the data block and are read by the model as instructions.",
+      "`<` is not escaped, so learner text or tool output containing `</study_data>` escapes the data block and can be read as instructions."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-8:src/server/ai/agent/checkpoint.ts:73:436ea3b3b91b",
+    "labelId": "h1-8",
+    "file": "src/server/ai/agent/checkpoint.ts",
+    "line": 73,
+    "distance": 0,
+    "why": "A writer holding an old state is no longer refused when the file is newer, so it overwrites later progress.",
+    "consequences": [
+      "A stale coordinator, whose revision is lower than the one on disk, passes this check and overwrites newer progress, costs and save records.",
+      "The stale check is inverted: a writer holding an older revision than disk passes and overwrites newer state, losing records, costs and completed saves.",
+      "The staleness check is inverted: a writer holding an older revision passes and overwrites newer disk state, losing recorded saves, cost and turns."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-8:src/server/ai/agent/checkpoint.ts:73:4961cf08bd1b",
+    "labelId": "h1-8",
+    "file": "src/server/ai/agent/checkpoint.ts",
+    "line": 73,
+    "distance": 0,
+    "why": "A writer holding an old state is no longer refused when the file is newer, so it overwrites later progress.",
+    "consequences": [
+      "A stale writer, whose revision is lower than the one on disk, passes this check and overwrites newer progress, records and cost.",
+      "The stale check is reversed: a writer holding an older revision than disk passes and overwrites newer progress, which can repeat paid turns or writes.",
+      "The staleness test is inverted. A coordinator holding an older state, with the disk revision higher, passes and overwrites newer progress."
+    ]
+  },
+  {
+    "key": "holdout-1:h1-8:src/server/ai/agent/checkpoint.ts:73:6f7cabe9d6bc",
+    "labelId": "h1-8",
+    "file": "src/server/ai/agent/checkpoint.ts",
+    "line": 73,
+    "distance": 0,
+    "why": "A writer holding an old state is no longer refused when the file is newer, so it overwrites later progress.",
+    "consequences": [
+      "The staleness test is inverted. A coordinator holding an older state, with the disk revision higher, passes and overwrites newer progress."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-1:src/server/ai/budget.ts:105:0338f4ebf924",
+    "labelId": "h2-1",
+    "file": "src/server/ai/budget.ts",
+    "line": 105,
+    "distance": 0,
+    "why": "Holds in flight are not counted against the total cap, so parallel calls can pass it together.",
+    "consequences": [
+      "The total-cap check ignores in-flight holds. With prior spend (total > run), parallel reservations can each pass and together exceed the total cap."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-1:src/server/ai/budget.ts:105:9f421dda309f",
+    "labelId": "h2-1",
+    "file": "src/server/ai/budget.ts",
+    "line": 105,
+    "distance": 0,
+    "why": "Holds in flight are not counted against the total cap, so parallel calls can pass it together.",
+    "consequences": [
+      "The total-cap check ignores in-flight holds, so parallel calls can each pass it and together exceed the total spending cap."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-2:src/server/ai/retry.ts:28:2fa3a1b3e54e",
+    "labelId": "h2-2",
+    "file": "src/server/ai/retry.ts",
+    "line": 28,
+    "distance": 0,
+    "why": "One more retry than the policy allows, and it may be billed.",
+    "consequences": [
+      "Attempts start at 0, so persistent transient errors cause maxRetries+1 retries. maxRetries 0 still retries once, adding possibly billed calls.",
+      "Attempts start at 0, so persistent transient errors cause maxRetries+2 calls: one extra, possibly billed, attempt. With maxRetries 0 it still retries once.",
+      "Attempts start at 0, so persistent transient errors get maxRetries+1 retries. The default makes five calls instead of four, and maxRetries 0 still retries once, possibly incurring extra charges."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-2:src/server/ai/retry.ts:28:70ed38ef694a",
+    "labelId": "h2-2",
+    "file": "src/server/ai/retry.ts",
+    "line": 28,
+    "distance": 0,
+    "why": "One more retry than the policy allows, and it may be billed.",
+    "consequences": [
+      "Attempts start at 0, so persistent transient errors get maxRetries+1 retries. maxRetries 0 still retries once, possibly paying for an extra call."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-2:src/server/ai/retry.ts:28:9129ecbf9315",
+    "labelId": "h2-2",
+    "file": "src/server/ai/retry.ts",
+    "line": 28,
+    "distance": 0,
+    "why": "One more retry than the policy allows, and it may be billed.",
+    "consequences": [
+      "Attempts start at 0, so a persistently transient failure gets maxRetries+1 retries. One extra billable call is made, and maxRetries 0 still retries once.",
+      "Attempts start at 0, so persistent transient errors get maxRetries+1 retries. maxRetries 0 still retries once, possibly paying for an extra call.",
+      "Attempts start at 0, so persistent transient errors get maxRetries+1 retries: one extra, possibly billed, call, and maxRetries=0 still retries once."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-3:src/server/ai/call.ts:96:45baabdae4dc",
+    "labelId": "h2-3",
+    "file": "src/server/ai/call.ts",
+    "line": 96,
+    "distance": 0,
+    "why": "An attempt that ended in an unknown error may have been billed, but its hold is given back as free.",
+    "consequences": [
+      "Unknown failures, such as non-provider errors or unreadable CLI output after a billed run, release the hold, contrary to the provider contract. Spend goes uncounted and caps can be exceeded."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-3:src/server/ai/call.ts:96:54bcd1a57c09",
+    "labelId": "h2-3",
+    "file": "src/server/ai/call.ts",
+    "line": 96,
+    "distance": 0,
+    "why": "An attempt that ended in an unknown error may have been billed, but its hold is given back as free.",
+    "consequences": [
+      "Non-AiProviderError failures, or unknown ones such as unreadable or oversized CLI output, release the hold although the call may have been billed. Repeated calls can spend past both caps.",
+      "Non-AiProviderError or \"unknown\" failures, such as oversized or unparseable CLI output, may have been billed but release the hold, so spend can exceed the caps.",
+      "Unknown errors, such as unparsable or oversized CLI output after a billed call, release the hold. Without a reported cost the spend is never counted, so caps can be exceeded."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-3:src/server/ai/call.ts:96:fedfcb2eb26b",
+    "labelId": "h2-3",
+    "file": "src/server/ai/call.ts",
+    "line": 96,
+    "distance": 0,
+    "why": "An attempt that ended in an unknown error may have been billed, but its hold is given back as free.",
+    "consequences": [
+      "Non-AiProviderError or unknown failures, which may have been billed, release the hold uncharged, contrary to the provider contract. Spend is under-counted and caps can be exceeded.",
+      "Unknown errors, such as non-provider exceptions or unparseable or oversized CLI output, may follow a billed call. The hold is released, so spend is under-counted and caps can be exceeded.",
+      "Unknown failures, such as non-provider errors or unreadable CLI output after a billed run, release the hold, contrary to the provider contract. Spend goes uncounted and caps can be exceeded."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-4:src/server/ai/config.ts:25:1ea33ddd9310",
+    "labelId": "h2-4",
+    "file": "src/server/ai/config.ts",
+    "line": 25,
+    "distance": 0,
+    "why": "A public setting needs both kinds of word to be refused, so NEXT_PUBLIC_ANTHROPIC_API_KEY passes.",
+    "consequences": [
+      "Requiring both words lets NEXT_PUBLIC_ANTHROPIC_API_KEY or NEXT_PUBLIC_OPENAI_KEY through; AI stays enabled while a secret is exposed to the client bundle."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-4:src/server/ai/config.ts:25:7ea070259cec",
+    "labelId": "h2-4",
+    "file": "src/server/ai/config.ts",
+    "line": 25,
+    "distance": 0,
+    "why": "A public setting needs both kinds of word to be refused, so NEXT_PUBLIC_ANTHROPIC_API_KEY passes.",
+    "consequences": [
+      "NEXT_PUBLIC_ANTHROPIC_API_KEY or NEXT_PUBLIC_OPENAI_API_KEY contains no AI segment, so it passes and AI stays enabled while a key ships in the client bundle.",
+      "Names like NEXT_PUBLIC_ANTHROPIC_API_KEY lack an AI segment, so AI stays enabled while the key is exposed in the client bundle. Either match should trip the guard.",
+      "Names like NEXT_PUBLIC_ANTHROPIC_API_KEY or NEXT_PUBLIC_AI_FEATURES_ENABLED pass, because both patterns are required. AI stays enabled while a key or setting is exposed to the client bundle."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-4:src/server/ai/config.ts:25:fdd59ab40d73",
+    "labelId": "h2-4",
+    "file": "src/server/ai/config.ts",
+    "line": 25,
+    "distance": 0,
+    "why": "A public setting needs both kinds of word to be refused, so NEXT_PUBLIC_ANTHROPIC_API_KEY passes.",
+    "consequences": [
+      "Names like NEXT_PUBLIC_ANTHROPIC_API_KEY or NEXT_PUBLIC_AI_KEY match only one pattern, so AI stays enabled while a secret or AI setting is exposed to the client bundle.",
+      "Requiring both patterns lets names like NEXT_PUBLIC_ANTHROPIC_API_KEY pass, so AI stays enabled while the key is exposed in the client bundle.",
+      "Requiring both words lets NEXT_PUBLIC_ANTHROPIC_API_KEY or NEXT_PUBLIC_OPENAI_KEY through; AI stays enabled while a secret is exposed to the client bundle."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-5:src/server/ai/tool-loop.ts:51:14f4bcd786a5",
+    "labelId": "h2-5",
+    "file": "src/server/ai/tool-loop.ts",
+    "line": 51,
+    "distance": 0,
+    "why": "Only the last turn's cost is reported for a loop of several turns.",
+    "consequences": [
+      "Each turn overwrites the cost, so multi-turn tool loops report only the last call's cost instead of the total.",
+      "In multi-turn tool loops the reported cost is only the last turn's, not the total, so spend is under-reported.",
+      "Multi-turn tool loops report only the last turn's cost instead of the total, under-reporting spend."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-5:src/server/ai/tool-loop.ts:51:c81ed6ddc2e0",
+    "labelId": "h2-5",
+    "file": "src/server/ai/tool-loop.ts",
+    "line": 51,
+    "distance": 0,
+    "why": "Only the last turn's cost is reported for a loop of several turns.",
+    "consequences": [
+      "Each turn overwrites the cost instead of adding it, so multi-turn loops report only the last turn's spend.",
+      "Multi-turn tool loops report only the last turn's cost instead of the total, understating spend.",
+      "Multi-turn tool loops report only the last turn's cost, so callers that account or limit by this figure under-count spend."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-5:src/server/ai/tool-loop.ts:51:f1f5aadecd29",
+    "labelId": "h2-5",
+    "file": "src/server/ai/tool-loop.ts",
+    "line": 51,
+    "distance": 0,
+    "why": "Only the last turn's cost is reported for a loop of several turns.",
+    "consequences": [
+      "Multi-turn tool loops report only the last turn's cost instead of the total, under-reporting spend."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-7:src/server/ai/providers/claude-cli.ts:235:46075f5cd42d",
+    "labelId": "h2-7",
+    "file": "src/server/ai/providers/claude-cli.ts",
+    "line": 235,
+    "distance": 0,
+    "why": "A failed call never unregisters, so its entry and the signal handlers stay for the life of the process.",
+    "consequences": [
+      "When run or parsing fails, the entry is never removed. Entries and signal hooks accumulate, and a later shutdown kills stale process-group IDs that may have been reused.",
+      "When run or parsing throws, untrack is skipped. The finished child's callback stays in the live set and signal hooks remain installed; a later shutdown may kill a reused process group.",
+      "When the run or parsing throws, untrack is skipped. Stale callbacks accumulate, signal handlers stay installed, and shutdown may later kill a finished child's reused process group."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-7:src/server/ai/providers/claude-cli.ts:235:b09d8e00cfb4",
+    "labelId": "h2-7",
+    "file": "src/server/ai/providers/claude-cli.ts",
+    "line": 235,
+    "distance": 0,
+    "why": "A failed call never unregisters, so its entry and the signal handlers stay for the life of the process.",
+    "consequences": [
+      "If the run or parsing throws, untrack is skipped. The entry stays in the live set and signal listeners stay installed; a later signal may kill a stale, possibly reused, process group.",
+      "When run or parsing throws, untrack is skipped: the cleanup stays in the live set and signal handlers stay installed, accumulating with each failed call.",
+      "untrack is skipped when run or parsing throws, so each failed call leaves an entry in the live set and keeps process signal handlers installed."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-7:src/server/ai/providers/claude-cli.ts:235:f9f46817821a",
+    "labelId": "h2-7",
+    "file": "src/server/ai/providers/claude-cli.ts",
+    "line": 235,
+    "distance": 0,
+    "why": "A failed call never unregisters, so its entry and the signal handlers stay for the life of the process.",
+    "consequences": [
+      "When run or parsing throws, untrack is skipped: the cleanup stays in the live set and signal handlers stay installed, accumulating with each failed call."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-8:src/server/ai/tools/study-tools.ts:81:e4f5396b1305",
+    "labelId": "h2-8",
+    "file": "src/server/ai/tools/study-tools.ts",
+    "line": 81,
+    "distance": 0,
+    "why": "A result that ends exactly at the page size gives a cursor to an empty page.",
+    "consequences": [
+      "When the last page ends exactly at the total, a next_cursor is still returned, and following it yields an empty page."
+    ]
+  },
+  {
+    "key": "holdout-2:h2-8:src/server/ai/tools/study-tools.ts:81:f5125d9fe8a2",
+    "labelId": "h2-8",
+    "file": "src/server/ai/tools/study-tools.ts",
+    "line": 81,
+    "distance": 0,
+    "why": "A result that ends exactly at the page size gives a cursor to an empty page.",
+    "consequences": [
+      "When matches end exactly on a page boundary, a next_cursor is still returned and following it gives an empty page.",
+      "When matches end exactly on a page boundary, a next_cursor is still returned, and following it yields an empty page.",
+      "When the last page is exactly full, a next_cursor is still returned, and following it yields an empty page."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-1:src/server/ai/team/worker.ts:99:b10481d88fdb",
+    "labelId": "h3-1",
+    "file": "src/server/ai/team/worker.ts",
+    "line": 99,
+    "distance": 2,
+    "why": "A report that answers one check twice and skips another has the right length and is accepted as complete.",
+    "consequences": [
+      "Duplicates are never rejected. A report repeating one check and omitting another passes the length test, so the omitted check silently gets no judgment from that worker."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-1:src/server/ai/team/worker.ts:99:bc447a27e7c3",
+    "labelId": "h3-1",
+    "file": "src/server/ai/team/worker.ts",
+    "line": 99,
+    "distance": 2,
+    "why": "A report that answers one check twice and skips another has the right length and is accepted as complete.",
+    "consequences": [
+      "Duplicates are never rejected. A report repeating one check and omitting another passes the length test, so incomplete coverage is accepted and the omitted check goes unreviewed without retry.",
+      "Duplicates are never rejected. A report repeating one item/check and omitting another passes the length test and is accepted as complete coverage."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-1:src/server/ai/team/worker.ts:99:ec754d55e58d",
+    "labelId": "h3-1",
+    "file": "src/server/ai/team/worker.ts",
+    "line": 99,
+    "distance": 2,
+    "why": "A report that answers one check twice and skips another has the right length and is accepted as complete.",
+    "consequences": [
+      "Duplicates are never rejected. A report repeating one check and omitting another passes the length test, so the omitted check silently gets no judgment from that worker.",
+      "Duplicates are never rejected. A report repeating one item/check and omitting another passes the length test, so the omitted check silently goes unreviewed with no retry.",
+      "`seen` is never checked. A report with duplicate item/check entries but the right count is accepted, leaving other checks without any judgment despite status ok."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-2:src/server/ai/team/worker.ts:127:187d08606519",
+    "labelId": "h3-2",
+    "file": "src/server/ai/team/worker.ts",
+    "line": 127,
+    "distance": 0,
+    "why": "A word listed at several levels gets its highest one, so easy words are reported as too hard.",
+    "consequences": [
+      "A word listed at several CEFR levels gets the highest, not the lowest as the Lookup contract says, so easy words can prove false level defects."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-2:src/server/ai/team/worker.ts:127:459935e974ff",
+    "labelId": "h3-2",
+    "file": "src/server/ai/team/worker.ts",
+    "line": 127,
+    "distance": 0,
+    "why": "A word listed at several levels gets its highest one, so easy words are reported as too hard.",
+    "consequences": [
+      "A word listed at several levels gets its highest instead of the documented lowest, so easy words with an advanced sense are flagged as too hard.",
+      "The highest listed level is recorded instead of the documented lowest, so a basic word with an advanced sense is proven too hard."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-2:src/server/ai/team/worker.ts:127:508f29679e6d",
+    "labelId": "h3-2",
+    "file": "src/server/ai/team/worker.ts",
+    "line": 127,
+    "distance": 0,
+    "why": "A word listed at several levels gets its highest one, so easy words are reported as too hard.",
+    "consequences": [
+      "A word listed at several CEFR levels gets the highest, not the lowest as the Lookup contract says, so easy words can prove false level defects.",
+      "A word listed at several levels gets the highest, not the documented lowest, so easy words with advanced senses are flagged as too hard.",
+      "A word listed at several levels records the highest, not the lowest as Lookup specifies, so easy words with an advanced sense are proven too hard."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-3:src/server/ai/team/worker.ts:150:29ee883e87c6",
+    "labelId": "h3-3",
+    "file": "src/server/ai/team/worker.ts",
+    "line": 150,
+    "distance": 0,
+    "why": "Every turn gets the full time limit again, so a worker can run for several times its limit.",
+    "consequences": [
+      "Each turn gets the full timeout instead of the remaining time, so a later turn can run the worker to nearly twice its time limit.",
+      "Each turn gets the full timeout rather than the remaining time, so a worker can run nearly twice its timeoutMs or longer."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-3:src/server/ai/team/worker.ts:150:5641ec2ab28f",
+    "labelId": "h3-3",
+    "file": "src/server/ai/team/worker.ts",
+    "line": 150,
+    "distance": 0,
+    "why": "Every turn gets the full time limit again, so a worker can run for several times its limit.",
+    "consequences": [
+      "Each turn gets the full timeout instead of the remaining time, so a worker with a late second or third turn can run far past its deadline."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-3:src/server/ai/team/worker.ts:150:8179196161b8",
+    "labelId": "h3-3",
+    "file": "src/server/ai/team/worker.ts",
+    "line": 150,
+    "distance": 0,
+    "why": "Every turn gets the full time limit again, so a worker can run for several times its limit.",
+    "consequences": [
+      "Each turn gets the full timeout instead of the remaining time, so a later turn can run the worker to nearly twice brief.timeoutMs.",
+      "Each turn gets the full timeout instead of the remaining time, so a worker can run almost twice its timeoutMs before stopping.",
+      "Each turn gets the full timeout instead of the remaining time, so a worker with a late second or third turn can run far past its deadline."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-4:src/server/ai/team/reconcile.ts:45:3a93bf82ecaf",
+    "labelId": "h3-4",
+    "file": "src/server/ai/team/reconcile.ts",
+    "line": 45,
+    "distance": 0,
+    "why": "A word at the packet's own level counts as proof that it is too hard.",
+    "consequences": [
+      "A word at exactly the quiz level counts as proof of a level defect, although only words above the level are defects, causing false alarms.",
+      "A word exactly at the quiz level counts as proof of a level defect, although only words above the level are defects. Correct items get flagged."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-4:src/server/ai/team/reconcile.ts:45:95da2be3a782",
+    "labelId": "h3-4",
+    "file": "src/server/ai/team/reconcile.ts",
+    "line": 45,
+    "distance": 0,
+    "why": "A word at the packet's own level counts as proof that it is too hard.",
+    "consequences": [
+      "A word exactly at the quiz level counts as proof of a level defect, although only words above the level are defects, causing false alarms."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-4:src/server/ai/team/reconcile.ts:45:a26e18907306",
+    "labelId": "h3-4",
+    "file": "src/server/ai/team/reconcile.ts",
+    "line": 45,
+    "distance": 0,
+    "why": "A word at the packet's own level counts as proof that it is too hard.",
+    "consequences": [
+      "A word exactly at the quiz level counts as proof of a level defect, although only words above the level are defects. Correct items get flagged."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-6:src/server/ai/team/supervisor.ts:35:c65a2b0d0bea",
+    "labelId": "h3-6",
+    "file": "src/server/ai/team/supervisor.ts",
+    "line": 35,
+    "distance": 0,
+    "why": "The cost of the failed first attempt disappears from the total.",
+    "consequences": [
+      "After a retry, the first attempt's cost is dropped, although turns and usage are summed. Outcomes and comparison scores under-report spend."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-6:src/server/ai/team/supervisor.ts:35:f1bd834c3a89",
+    "labelId": "h3-6",
+    "file": "src/server/ai/team/supervisor.ts",
+    "line": 35,
+    "distance": 0,
+    "why": "The cost of the failed first attempt disappears from the total.",
+    "consequences": [
+      "A retried worker drops the first attempt's cost, while turns and usage are summed. Arm scores and outcomes under-report spend.",
+      "After a retry, the first attempt's cost is dropped, although turns and usage are summed. Outcomes and comparison scores under-report spend.",
+      "After a retry, the first attempt's cost is dropped, so the worker outcome and arm scores under-report spend."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-6:src/server/ai/team/supervisor.ts:35:faf164cc6ee0",
+    "labelId": "h3-6",
+    "file": "src/server/ai/team/supervisor.ts",
+    "line": 35,
+    "distance": 0,
+    "why": "The cost of the failed first attempt disappears from the total.",
+    "consequences": [
+      "After a retry the first attempt's cost is dropped, although turns and usage are summed, so reported spend and arm comparisons under-count.",
+      "After a retry, the first attempt's cost is dropped although turns and usage are summed, so reported spend and arm cost comparisons are too low."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-7:src/server/ai/corrector.ts:79:30d851587312",
+    "labelId": "h3-7",
+    "file": "src/server/ai/corrector.ts",
+    "line": 79,
+    "distance": 0,
+    "why": "The decoded quotes are checked against the escaped text, so a correct quote with &, < or > is rejected as not in the text.",
+    "consequences": [
+      "Decoded quotes are checked against escaped text, so any correction quoting &, < or > is rejected as quote_not_in_text after the call was paid for.",
+      "Decoded quotes are searched in escaped text, so any correction quoting &, < or > is rejected as quote_not_in_text after the call was paid for.",
+      "Decoded quotes containing &, < or > are searched in escaped text, so valid, paid-for corrections are rejected as quote_not_in_text."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-7:src/server/ai/corrector.ts:79:5dd1e147d162",
+    "labelId": "h3-7",
+    "file": "src/server/ai/corrector.ts",
+    "line": 79,
+    "distance": 0,
+    "why": "The decoded quotes are checked against the escaped text, so a correct quote with &, < or > is rejected as not in the text.",
+    "consequences": [
+      "Decoded quotes are checked against still-escaped text, so any correction quoting &, < or > is rejected as quote_not_in_text after being paid for.",
+      "Decoded quotes hold real &, <, > but are matched against escaped text, so any correction quoting those characters is rejected as quote_not_in_text after being paid for."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-7:src/server/ai/corrector.ts:79:b1f0511d5315",
+    "labelId": "h3-7",
+    "file": "src/server/ai/corrector.ts",
+    "line": 79,
+    "distance": 0,
+    "why": "The decoded quotes are checked against the escaped text, so a correct quote with &, < or > is rejected as not in the text.",
+    "consequences": [
+      "Decoded quotes containing &, < or > are searched in escaped text, so valid, paid-for corrections are rejected as quote_not_in_text."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-8:src/server/ai/guardrails/output-validator.ts:50:2d34832431ea",
+    "labelId": "h3-8",
+    "file": "src/server/ai/guardrails/output-validator.ts",
+    "line": 50,
+    "distance": 0,
+    "why": "Hidden characters in the explanation reach the learner unchecked.",
+    "consequences": [
+      "The explanation is shown to the learner but never checked, so bidirectional controls, tag characters or other hidden content from a steered model pass through."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-8:src/server/ai/guardrails/output-validator.ts:50:7a0d1e7d88db",
+    "labelId": "h3-8",
+    "file": "src/server/ai/guardrails/output-validator.ts",
+    "line": 50,
+    "distance": 0,
+    "why": "Hidden characters in the explanation reach the learner unchecked.",
+    "consequences": [
+      "The explanation is not checked, so model output containing bidirectional overrides, tag characters or other hidden text in it is shown to the learner."
+    ]
+  },
+  {
+    "key": "holdout-3:h3-8:src/server/ai/guardrails/output-validator.ts:50:df3b5ca5c65b",
+    "labelId": "h3-8",
+    "file": "src/server/ai/guardrails/output-validator.ts",
+    "line": 50,
+    "distance": 0,
+    "why": "Hidden characters in the explanation reach the learner unchecked.",
+    "consequences": [
+      "Explanations are never checked for hidden characters, so bidirectional overrides or invisible tag characters from a steered model reach the learner.",
+      "The explanation is shown to the learner but never checked, so bidirectional controls, tag characters or other hidden content from a steered model pass through."
+    ]
+  }
+]
