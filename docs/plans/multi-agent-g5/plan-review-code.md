@@ -1,6 +1,6 @@
 # Plan: tổ review code, đo lại mục 4 của G5 (AI-018)
 
-Ngày 2026-12-26. Trạng thái: **chờ duyệt**, chưa có code.
+Ngày 2026-12-26. Trạng thái: **đã duyệt**, holdout dừng ở 17/36 lượt vì chạm trần. Kết quả: [danh-gia.md, mục 7](danh-gia.md).
 
 ## 1. Vì sao có plan này
 
