@@ -112,9 +112,13 @@ it("runs calibration or locked holdout, or rehearses offline", async () => {
   const saved: Saved[] = [];
   let complete = true;
   for (let run = 1; run <= (mode === "holdout" ? runs : 1) && complete; run++) for (const item of cases) {
-    const options = { model, effort: "low" as const };
+    // Calibration runs one at a time: each call holds its worst case, and three holds on a large bundle pass the cap together.
+    const options = { model, effort: "low" as const, maxConcurrency: mode === "calibrate" ? 1 : 3 };
     const singles = await runReviewers(deps, ["single", "single", "single"], item.bundle, options);
-    if (mode === "calibrate" && singles.some(outcome => outcome.status === "failed")) throw new Error("Calibration is void: a reviewer failed");
+    if (mode === "calibrate" && singles.some(outcome => outcome.status === "failed")) {
+      writeFileSync(path.join(directory, "void.json"), JSON.stringify({ calls, spentMicroUsd: ledger.snapshot().runSpentMicroUsd, singles }, null, 2) + "\n");
+      throw new Error("Calibration is void: a reviewer failed");
+    }
     const team = mode === "holdout" ? await runReviewers(deps, ["correctness", "safety", "lifecycle"], item.bundle, options) : undefined;
     if (team && [...singles, ...team].some(outcome => outcome.status === "failed" && ["budget_exhausted", "disabled"].includes(outcome.reason))) complete = false;
     const entry: Saved = { run, item, singles, ...(team ? { team } : {}), calls, complete, live };

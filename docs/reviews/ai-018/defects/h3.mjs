@@ -1,0 +1,15 @@
+const a = "src/server/ai/", t = "tests/unit/ai-";
+export const split = "holdout", bundle = "holdout-3", extra = t + "018-h3-defects.test.ts";
+export const suites = ["team-compare", "team-decision-log", "team-reconcile", "team-supervisor", "team-worker", "corrector", "output-validator", "input-validator", "prompts", "injection-matrix"].map(n => `${t}${n}.test.ts`);
+export const files = [...["brief", "compare", "decision-log", "reconcile", "supervisor", "types", "worker"].map(n => `team/${n}`), "corrector", ...["characters", "input-validator", "links", "output-validator"].map(n => `guardrails/${n}`), "prompts/registry", "prompts/renderer", "schemas/writing-feedback"].map(n => `${a}${n}.ts`);
+export const comments = [[a + "corrector.ts", "so the decoded answer goes through the validator again, against the original text.", "so the decoded answer goes through the validator again."]];
+export const defects = [
+  { id: "h3-1", file: a + "team/worker.ts", old: "!expected.has(key) || seen.has(key)", new: "!expected.has(key)", why: "A report that answers one check twice and skips another has the right length and is accepted as complete." },
+  { id: "h3-2", file: a + "team/worker.ts", old: "levels[Math.min(...found)]", new: "levels[Math.max(...found)]", why: "A word listed at several levels gets its highest one, so easy words are reported as too hard." },
+  { id: "h3-3", file: a + "team/worker.ts", old: "attemptTimeoutMs: remaining, deadlineMs: remaining,", new: "attemptTimeoutMs: brief.timeoutMs, deadlineMs: brief.timeoutMs,", why: "Every turn gets the full time limit again, so a worker can run for several times its limit." },
+  { id: "h3-4", file: a + "team/reconcile.ts", old: "levels.indexOf(lookup.level) > packetLevel", new: "levels.indexOf(lookup.level) >= packetLevel", why: "A word at the packet's own level counts as proof that it is too hard." },
+  { id: "h3-5", file: a + "team/reconcile.ts", old: "votes.filter(vote => vote.status === \"defect\" || vote.status === \"needs_person\").length >= 2;", new: "votes.filter(vote => vote.status === \"defect\").length >= 2;", why: "Two votes that a person must look become ok, so the item is passed in silence." },
+  { id: "h3-6", file: a + "team/supervisor.ts", old: "costMicroUsd: first.costMicroUsd + second.costMicroUsd,", new: "costMicroUsd: second.costMicroUsd,", why: "The cost of the failed first attempt disappears from the total." },
+  { id: "h3-7", file: a + "corrector.ts", old: "validateWritingFeedback(JSON.stringify(decoded), text)", new: "validateWritingFeedback(JSON.stringify(decoded), escapeForPrompt(text))", why: "The decoded quotes are checked against the escaped text, so a correct quote with &, < or > is rejected as not in the text." },
+  { id: "h3-8", file: a + "guardrails/output-validator.ts", old: "[correction.quote, correction.corrected, correction.explanation].some(hasHiddenCharacters)", new: "[correction.quote, correction.corrected].some(hasHiddenCharacters)", why: "Hidden characters in the explanation reach the learner unchecked." },
+];
