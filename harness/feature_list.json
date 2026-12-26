@@ -18531,6 +18531,59 @@
           "observation": "Read-only find_word lookup with CEFR levels; reused by the source worker."
         }
       ]
+    },
+    {
+      "id": "AI-018",
+      "name": "Code-review comparison (G5 item 4)",
+      "description": "Mode: STANDARD. A second workload for the single-agent versus team comparison after AI-017 found no gain; local claude -p runs on this repository's own code, no route, UI, database or new dependency. Plan approved by the owner 2026-12-26: docs/plans/multi-agent-g5/plan-review-code.md.",
+      "priority": "P1",
+      "status": "in_progress",
+      "dependencies": [
+        "AI-017"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AI-018-AC1",
+          "description": "One agent, three pooled single-agent runs and three specialist reviewers read the same code bundle under the AI-017 limits (three at once, depth one, one retry, one shared ledger); quotes are checked by code and each arm submits at most 15 merged findings."
+        },
+        {
+          "id": "AI-018-AC2",
+          "description": "Every planted defect passes typecheck and makes at least one test fail, real source files are never changed, and labels never reach a prompt."
+        },
+        {
+          "id": "AI-018-AC3",
+          "description": "Difficulty is calibrated with the single agent only and by bundle size only; the holdout runs once, only if that agent finds at most 85% on dev, against thresholds fixed beforehand, and the result is reported whatever it is."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AI-018-V1",
+          "description": "Unit tests on the fake provider, defect verification by tests, typecheck and lint.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AI-018-AC1",
+            "AI-018-AC2"
+          ]
+        },
+        {
+          "id": "AI-018-V2",
+          "description": "Live calibration and, when allowed by the rule, the holdout comparison with a recorded report.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "AI-018-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        {
+          "path": "FE/src/server/ai/team/",
+          "observation": "Bounded parallel workers, retry, shared ledger accounting and comparison scoring from AI-017."
+        }
+      ]
     }
   ]
 }
