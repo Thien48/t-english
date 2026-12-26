@@ -17,7 +17,7 @@ const rescoreDirectory = process.env.AI_REVIEW_RESCORE;
 let mode: "holdout" | "calibrate" = process.env.AI_REVIEW_MODE === "holdout" ? "holdout" : "calibrate";
 const model = "claude-sonnet-5-6";
 const root = path.resolve(process.cwd(), "..");
-const limit = mode === "calibrate" ? { calls: 6, microUsd: 1_500_000 } : { calls: 42, microUsd: 5_000_000 };
+const limit = mode === "calibrate" ? { calls: 6, microUsd: 1_500_000 } : { calls: 39, microUsd: 8_200_000 };
 const inline: ReviewCase = { split: "dev", bundle: { id: "rehearsal", files: [{ path: "sample.ts", text: "export const answer = 42;" }] }, labels: [] };
 type Saved = { run: number; item: ReviewCase; singles: ReviewOutcome[]; team?: ReviewOutcome[]; calls: number; complete: boolean; live: boolean };
 
@@ -105,15 +105,15 @@ it("runs calibration or locked holdout, or rehearses offline", async () => {
     if (reservation) calls++;
     return reservation;
   } };
-  const provider = live ? createClaudeCliProvider({ env, maxBudgetUsd: 0.4, timeoutMs: 175_000 }) : rehearsal;
+  const provider = live ? createClaudeCliProvider({ env, maxBudgetUsd: 0.7, timeoutMs: 175_000 }) : rehearsal;
   const deps: AiCallDependencies = { provider, ledger, allowedModels: new Set([model]), now: Date.now, tracer: { record() {} },
     readConfig: () => live ? readAiConfig(env) : { enabled: true, runCapMicroUsd: limit.microUsd, totalCapMicroUsd: limit.microUsd },
     retry: { random: Math.random, sleep: async () => {} } };
   const saved: Saved[] = [];
   let complete = true;
   for (let run = 1; run <= (mode === "holdout" ? runs : 1) && complete; run++) for (const item of cases) {
-    // Calibration runs one at a time: each call holds its worst case, and three holds on a large bundle pass the cap together.
-    const options = { model, effort: "low" as const, maxConcurrency: mode === "calibrate" ? 1 : 3 };
+    // One at a time: each call holds its worst case, and later calls read the bundle from the prompt cache instead of writing it again.
+    const options = { model, effort: "low" as const, maxConcurrency: 1 };
     const singles = await runReviewers(deps, ["single", "single", "single"], item.bundle, options);
     if (mode === "calibrate" && singles.some(outcome => outcome.status === "failed")) {
       writeFileSync(path.join(directory, "void.json"), JSON.stringify({ calls, spentMicroUsd: ledger.snapshot().runSpentMicroUsd, singles }, null, 2) + "\n");
@@ -137,4 +137,4 @@ it("runs calibration or locked holdout, or rehearses offline", async () => {
   expect(calls).toBeLessThanOrEqual(limit.calls);
   if (live) console.log(`AI-018 ${mode}: ${calls} calls. ${directory}`);
   else expect(scores.A).toMatchObject({ labels: 0, found: 0, failedReviewers: 0 });
-}, live ? 1_800_000 : 20_000);
+}, live ? 5_400_000 : 20_000);
