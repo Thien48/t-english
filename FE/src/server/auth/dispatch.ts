@@ -13,8 +13,11 @@ import { defaultTranslateDeps } from "../translate/context";
 import { handleReading, handleTranslate, type TranslateDeps } from "../translate/handlers";
 import { defaultLessonContentDeps } from "../content/read-context";
 import { handleLessonContent, type LessonContentDeps } from "../content/read-api";
+import { runWritingFeedback } from "../ai/orchestrator/run";
+import { defaultWritingDeps } from "../writing/context";
+import { handleWritingFeedback, type WritingDeps } from "../writing/handlers";
 
-export type DispatchOverrides = Readonly<{ dictionary?: DictionaryDeps; pronunciation?: PronunciationDeps; translate?: TranslateDeps; lessonContent?: LessonContentDeps }>;
+export type DispatchOverrides = Readonly<{ dictionary?: DictionaryDeps; pronunciation?: PronunciationDeps; translate?: TranslateDeps; lessonContent?: LessonContentDeps; writing?: WritingDeps }>;
 
 const notYetAvailable = () => problemResponse(problem(503, "Service Unavailable", "This endpoint is not yet available in the Next.js backend."));
 
@@ -37,6 +40,7 @@ export async function dispatchNextBackend(request: Request, segments: readonly s
     case "/api/v1/dictionary/senses": return handleSenses(request, ctx, overrides.dictionary ?? defaultDictionaryDeps(ctx));
     case "/api/v1/translate": return handleTranslate(request, ctx, overrides.translate ?? defaultTranslateDeps(ctx));
     case "/api/v1/translate/reading": return handleReading(request, ctx, overrides.translate ?? defaultTranslateDeps(ctx));
+    case "/api/v1/writing/feedback": return handleWritingFeedback(request, ctx, overrides.writing ?? defaultWritingDeps(ctx, runWritingFeedback));
     case "/oauth2/authorization/google": return startLogin(request, ctx);
     case "/login/oauth2/code/google": return completeLogin(request, ctx);
     case "/logout": return logout(request, ctx);
