@@ -91,7 +91,7 @@ it("an essay: planner, live word count, draft checks, checklist, model after wri
   await user.click(screen.getByText(e.showModel));
   expect(screen.getByText(essay.model[0])).toBeInTheDocument();
   // Checklist: one line per task point plus the shared criteria.
-  const boxes = screen.getAllByRole("checkbox");
+  const boxes = within(screen.getByRole("heading", { name: e.checklist }).closest("section")!).getAllByRole("checkbox");
   expect(boxes.length).toBe(essay.points.length + 1 + 6);
   expect(screen.getByRole("group", { name: e.criteria.task })).toBeInTheDocument();
   await user.click(boxes[0]);
