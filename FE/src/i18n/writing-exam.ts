@@ -53,7 +53,7 @@ export const writingExamCopy: Record<Locale, WritingExamCopy> = {
       chart: [{ label: "Introduction", hint: "Say what the graphic shows in your own words." }, { label: "Overview", hint: "The two or three main features, with no numbers." }, { label: "Details 1", hint: "Group the first set of figures and compare them." }, { label: "Details 2", hint: "Group the rest of the figures and compare them." }],
       essay: [{ label: "Position", hint: "Your answer to the question in one sentence." }, { label: "Body paragraph 1", hint: "Main idea, reason and an example." }, { label: "Body paragraph 2", hint: "Second idea, reason and an example (or the other view)." }, { label: "Conclusion", hint: "Repeat your position in new words." }],
     },
-    draftNote: "Your draft is kept only on this page. Leaving the task deletes it.", deleteDraft: "Delete draft", draftDeleted: "Draft and notes deleted.",
+    draftNote: "Your draft is kept only on this page and is deleted when you leave. It is sent to an AI service only if you ask for AI feedback.", deleteDraft: "Delete draft", draftDeleted: "Draft and notes deleted.",
     checkDraft: "Check my draft", draftChecks: "Things to look at", noDraftIssues: "No problems found by the automatic checks. Now go through the checklist.",
     draftCheck: c => ({
       "under-minimum": () => `Too short: ${"words" in c ? c.words : 0} words. The task asks for at least ${"minimum" in c ? c.minimum : 0}.`,
@@ -113,7 +113,7 @@ export const writingExamCopy: Record<Locale, WritingExamCopy> = {
       chart: [{ label: "Mở bài", hint: "Nói hình thể hiện gì bằng lời của bạn." }, { label: "Tổng quan", hint: "Hai, ba đặc điểm chính, không dùng số liệu." }, { label: "Chi tiết 1", hint: "Nhóm số liệu thứ nhất và so sánh." }, { label: "Chi tiết 2", hint: "Nhóm các số liệu còn lại và so sánh." }],
       essay: [{ label: "Quan điểm", hint: "Câu trả lời của bạn trong một câu." }, { label: "Thân bài 1", hint: "Ý chính, lý do và ví dụ." }, { label: "Thân bài 2", hint: "Ý thứ hai, lý do và ví dụ (hoặc quan điểm ngược lại)." }, { label: "Kết bài", hint: "Nhắc lại quan điểm bằng cách diễn đạt khác." }],
     },
-    draftNote: "Bản nháp chỉ được giữ trên trang này. Rời bài là bị xoá.", deleteDraft: "Xoá bản nháp", draftDeleted: "Đã xoá bản nháp và ghi chú.",
+    draftNote: "Bản nháp chỉ được giữ trên trang này, rời bài là bị xoá. Bài chỉ được gửi cho dịch vụ AI khi bạn yêu cầu AI góp ý.", deleteDraft: "Xoá bản nháp", draftDeleted: "Đã xoá bản nháp và ghi chú.",
     checkDraft: "Kiểm tra bản nháp", draftChecks: "Những điểm cần xem lại", noDraftIssues: "Phần kiểm tra tự động không thấy lỗi. Giờ hãy đi qua danh sách tự kiểm tra.",
     draftCheck: c => ({
       "under-minimum": () => `Quá ngắn: ${"words" in c ? c.words : 0} từ. Đề yêu cầu ít nhất ${"minimum" in c ? c.minimum : 0} từ.`,
@@ -173,7 +173,7 @@ export const writingExamCopy: Record<Locale, WritingExamCopy> = {
       chart: [{ label: "Introducción", hint: "Di con tus palabras qué muestra el gráfico." }, { label: "Visión general", hint: "Los dos o tres rasgos principales, sin cifras." }, { label: "Detalles 1", hint: "Agrupa las primeras cifras y compáralas." }, { label: "Detalles 2", hint: "Agrupa el resto de las cifras y compáralas." }],
       essay: [{ label: "Postura", hint: "Tu respuesta a la pregunta en una frase." }, { label: "Párrafo 1", hint: "Idea principal, razón y ejemplo." }, { label: "Párrafo 2", hint: "Segunda idea, razón y ejemplo (o la otra opinión)." }, { label: "Conclusión", hint: "Repite tu postura con otras palabras." }],
     },
-    draftNote: "Tu borrador solo se guarda en esta página. Al salir de la tarea se borra.", deleteDraft: "Borrar borrador", draftDeleted: "Borrador y notas borrados.",
+    draftNote: "Tu borrador solo se guarda en esta página y se borra al salir. Solo se envía a un servicio de IA si pides comentarios de la IA.", deleteDraft: "Borrar borrador", draftDeleted: "Borrador y notas borrados.",
     checkDraft: "Revisar mi borrador", draftChecks: "Puntos que revisar", noDraftIssues: "La revisión automática no encontró problemas. Ahora repasa la lista.",
     draftCheck: c => ({
       "under-minimum": () => `Demasiado corto: ${"words" in c ? c.words : 0} palabras. La tarea pide al menos ${"minimum" in c ? c.minimum : 0}.`,
@@ -233,7 +233,7 @@ export const writingExamCopy: Record<Locale, WritingExamCopy> = {
       chart: [{ label: "導入", hint: "図が何を示すか自分の言葉で書きます。" }, { label: "概要", hint: "主な特徴を 2〜3 つ、数字なしで。" }, { label: "詳細 1", hint: "最初の数値のまとまりを比較します。" }, { label: "詳細 2", hint: "残りの数値をまとめて比較します。" }],
       essay: [{ label: "立場", hint: "問いへの答えを 1 文で。" }, { label: "本論 1", hint: "主な考え、理由、例。" }, { label: "本論 2", hint: "2 つ目の考え、理由、例（または反対意見）。" }, { label: "結論", hint: "立場を別の言い方で繰り返します。" }],
     },
-    draftNote: "下書きはこのページにだけ残ります。課題を離れると消えます。", deleteDraft: "下書きを削除", draftDeleted: "下書きとメモを削除しました。",
+    draftNote: "下書きはこのページにだけ残り、課題を離れると消えます。AIのフィードバックを頼んだときだけ、AIサービスに送られます。", deleteDraft: "下書きを削除", draftDeleted: "下書きとメモを削除しました。",
     checkDraft: "下書きをチェック", draftChecks: "見直すところ", noDraftIssues: "自動チェックでは問題は見つかりませんでした。次にチェックリストを確認してください。",
     draftCheck: c => ({
       "under-minimum": () => `短すぎます：${"words" in c ? c.words : 0} 語。課題は ${"minimum" in c ? c.minimum : 0} 語以上です。`,

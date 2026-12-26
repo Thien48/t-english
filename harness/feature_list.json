@@ -18780,11 +18780,7 @@
       ],
       "verification_evidence": [],
       "blocked_reason": null,
-      "existing_implementation": [
-        "FE/src/server/ai/corrector.ts",
-        "FE/src/server/ai/team/worker.ts",
-        "FE/src/features/writing/exam-writing-session.tsx"
-      ]
+      "existing_implementation": []
     }
   ]
 }
