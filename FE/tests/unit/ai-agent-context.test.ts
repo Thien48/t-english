@@ -8,7 +8,7 @@ const record = (name: string, text: string, isError = false) => ({ stepId: "look
 const state: AgentState = {
   version: 1, runId: "context", systemHash: "a".repeat(64), revision: 1,
   input: { goal: "Study", mistakes: [] }, startedAt: 0, deadline: 100, costLimitMicroUsd: 200_000, costMicroUsd: 0,
-  turns: 4, replans: 0, invalidStreak: 0, idleTurns: 0, steps: [], pendingSave: null, observation: "", exit: null,
+  turns: 4, replans: 0, invalidStreak: 0, idleTurns: 0, steps: [], denied: [], pendingSave: null, observation: "", exit: null,
   records: [
     record("find_word", JSON.stringify({ words: [{ word: hostile, definition: "x".repeat(1500) }], next_cursor: "2" })),
     record("find_word", "Try a different spelling.", true),

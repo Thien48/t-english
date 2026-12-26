@@ -187,6 +187,22 @@ it("restricts saves to the current target, and shows denied approval to the mode
   expect(provider.calls[3].messages[0].content).toContain("Approval denied");
 });
 
+it("treats a declined save as final: one question, then a replan that can finish without it", async () => {
+  const approve = vi.fn(() => false);
+  const lookup = step("lookup", word("cat").doneWhen);
+  const { run, tools, provider } = setup([plan(lookup, save), find("cat"), tool("save_word", { word: "cat" }),
+    plan(lookup, save), plan(lookup), finish("Cat was not saved.")], { approve });
+  const call = vi.spyOn(tools, "call");
+  const result = await run();
+  expect(result.exit.reason).toBe("completed");
+  expect(result.state).toMatchObject({ denied: ["cat"], replans: 1 });
+  expect(approve).toHaveBeenCalledTimes(1);
+  expect(call.mock.calls.map(([name]) => name)).toEqual(["find_word"]);
+  expect(provider.calls[3].messages[0].content).toContain("declined this save");
+  expect(provider.calls[4].messages[0].content).toContain("Plan without saving it");
+  expect(loadCheckpoint(directory, "study-run").denied).toEqual(["cat"]);
+});
+
 it("derives the save key from the run and step IDs even when the model supplies one", async () => {
   const { run, tools } = setup([plan(save), tool("save_word", { word: "cat", idempotency_key: "from-model" }), finish()]);
   const call = vi.spyOn(tools, "call");

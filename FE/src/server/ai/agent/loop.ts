@@ -39,7 +39,7 @@ export async function runAgent(deps: AiCallDependencies, tools: ToolSet, options
     version: 1, systemHash: sha256(systemText(tools)), revision: 0, runId: options.runId, input: inputSchema.parse(options.input), startedAt,
     deadline: startedAt + z.int().min(0).max(2_147_483_647).parse(options.wallClockMs ?? 300_000),
     costLimitMicroUsd: options.costLimitMicroUsd ?? 200_000, costMicroUsd: 0, turns: 0, replans: 0,
-    invalidStreak: 0, idleTurns: 0, steps: [], records: [], pendingSave: null, observation: "", exit: null,
+    invalidStreak: 0, idleTurns: 0, steps: [], records: [], denied: [], pendingSave: null, observation: "", exit: null,
   };
   writeCheckpoint(options.directory, state, true);
   return drive(deps, tools, options, state);
@@ -54,14 +54,17 @@ function invalid(state: AgentState, observation: string) {
   if (++state.invalidStreak >= 3) state.exit = { reason: "invalid_action" };
 }
 
+function failStep(state: AgentState, step: Step, observation: string) {
+  step.attempts = 2;
+  step.status = "failed";
+  state.observation = observation;
+  if (state.replans === 2) state.exit = { reason: "escalated", detail: "A step failed after two replans. Please review the plan and tool errors." };
+}
+
 function recordTool(state: AgentState, step: Step | undefined, record: ToolRecord) {
   state.records.push(record);
   state.observation = record.isError ? "Tool error. See the latest tool result." : "Tool returned a result.";
-  if (step && record.isError && ++step.attempts === 2) {
-    step.status = "failed";
-    state.observation = "Step failed. Submit a new plan, keeping completed steps.";
-    if (state.replans === 2) state.exit = { reason: "escalated", detail: "A step failed after two replans. Please review the plan and tool errors." };
-  }
+  if (step && record.isError && ++step.attempts === 2) failStep(state, step, "Step failed. Submit a new plan, keeping completed steps.");
 }
 
 function executeTool(state: AgentState, tools: ToolSet, step: Step | undefined, name: string, args: Record<string, unknown>, key: string) {
@@ -107,6 +110,8 @@ async function applyAction(action: Action, state: AgentState, tools: ToolSet, op
     if (state.steps.length && !failed) return invalid(state, "A plan already exists. Continue the current plan.");
     const next = makePlan(state.input, state.steps, action.steps);
     if (typeof next === "string") return invalid(state, next);
+    if (next.some(({ doneWhen }) => doneWhen.type === "word_saved" && state.denied.includes(foldWord(doneWhen.word))))
+      return invalid(state, "The person declined saving that word. Plan without saving it.");
     if (failed) state.replans++;
     state.steps = next;
     state.invalidStreak = 0;
@@ -150,7 +155,12 @@ async function applyAction(action: Action, state: AgentState, tools: ToolSet, op
     return deny("Approval could not be obtained.");
   }
   if (now() >= state.deadline) { state.exit = { reason: "wall_clock" }; return; }
-  if (approved !== true) return deny("Approval denied for this word.");
+  if (approved !== true) {
+    // Not a tool error to retry: fail the step now so the next turn can replan without asking again.
+    deny("Approval denied for this word.");
+    state.denied.push(foldWord(target.word));
+    return failStep(state, step, "The person declined this save. Submit a new plan that does not save this word.");
+  }
   state.pendingSave = { stepId: step.id, word: target.word, signature: key };
   writeCheckpoint(options.directory, state);
   executePendingSave(state, tools);

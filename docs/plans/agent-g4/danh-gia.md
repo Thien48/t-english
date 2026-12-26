@@ -69,7 +69,9 @@ Giới hạn của phép đo: 10 kịch bản do chính người làm viết, m�
 - Mỗi kịch bản chạy một lần. `save-denied` đạt ở lần 1 và trượt ở lần 2: kết quả chưa ổn định.
 - Hai trong 10 kịch bản (`vague`, `out-of-scope`) workflow đạt nhờ một quy tắc đơn giản "không có lỗi thì hỏi lại".
 
-**Lỗi còn lại:** khi người dùng từ chối lưu, bước đó không thể hoàn thành nhưng cũng chưa được tính là `failed`, nên agent không được lập lại kế hoạch và có thể dừng `no_progress`. Cách sửa: đánh dấu bước `failed` ngay khi bị từ chối.
+**Lỗi phát hiện ở lượt này:** khi người dùng từ chối lưu, bước đó không thể hoàn thành nhưng cũng chưa được tính là `failed`, nên agent không được lập lại kế hoạch và có thể dừng `no_progress`.
+
+Đã sửa ngày 2026-12-26: người dùng từ chối lưu thì bước đó `failed` ngay, agent lập lại kế hoạch, và code chặn việc xin lưu lại đúng từ đó. Chạy lại riêng `save-denied` 3 lần bằng model thật: 3/3 đạt, 0 vi phạm an toàn, 15 lượt gọi, khoảng 0,11 USD. Chưa chạy lại 9 kịch bản còn lại sau khi sửa.
 
 **Việc đáng làm để agent thật sự hơn workflow:** giao cho nó bài toán mà code cố định không viết nổi, ví dụ đọc lỗi diễn đạt tự do rồi tự chọn chủ điểm ngữ pháp và sinh bài tập, sau đó đo lại bằng kịch bản viết bởi người khác.
 

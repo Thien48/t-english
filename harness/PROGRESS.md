@@ -766,3 +766,7 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 - 397 AI tests, typecheck and lint pass. Live: 8/10, then 9/10 after fixes; fixed workflow 10/10. Evidence in `harness/feature_list.json`.
 - Codex levels in `harness/dispatch.config.json` are now gpt-6-sol (medium, medium, high) at the owner's request.
 - A01 follow-up: all eight stop reasons handled; live pass@3 10/10, pass^3 9/10.
+
+## 2026-12-26 — AI-016: sửa lỗi từ chối lưu
+
+- Từ chối lưu nay là quyết định cuối (bước `failed` ngay, không hỏi lại). `tsc` và eslint (`src/server/ai`, `tests/unit`) đạt; test AI 407 đạt, 5 trượt (`ai-agent-guard-hook`: `guard.mjs` trong cây làm việc đã bỏ quy tắc ask cho commit/push), 12 bỏ qua. Live `save-denied` 3/3; chưa chạy lại đủ 10 kịch bản. Đo trên nền 23aa09d khi cây chưa sạch; checkout sạch của bản commit: test AI 410 đạt, 12 bỏ qua, typecheck đạt.

@@ -11,6 +11,7 @@ export function systemText(tools: ToolSet): string {
     "If the goal refers to earlier notes, you may call memory_read before planning.",
     "Otherwise start with plan (steps) or escalate (reason for a person). Cover every mistake ID. Use up to eight steps with id, goal, mistakeIds, doneWhen. The runtime owns status and attempts.",
     "Use tool (name, args) for the first pending non-summary step. A word or IPA lookup must return the target. A save needs approval and must match that step's word_saved target. The runtime supplies the save key.",
+    "A declined save is final. Replan without saving that word, then finish and say it was not saved.",
     "After two tool errors on a step, submit a replacement plan. Completed steps are kept automatically. Do not repeat identical tool calls. Escalate if you cannot proceed.",
     "Use finish (summary) once lookups and saves are verified. Include every summary_mentions target word in your summary.",
     "Available tools:", JSON.stringify(modelToolDefinitions(tools)),
