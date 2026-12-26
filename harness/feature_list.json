@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-27",
   "features": [
     {
       "id": "UI-006",
@@ -18685,6 +18685,106 @@
       ],
       "blocked_reason": null,
       "existing_implementation": []
+    },
+    {
+      "id": "AI-019",
+      "name": "Writing feedback orchestrator (G6)",
+      "description": "Mode: STRICT. Learners get located corrections on the Writing screen through POST /api/v1/writing/feedback and a bounded orchestrator, on the developer's machine only (AI-003 claude -p provider, refused in production); no migration or new dependency, learner text is not stored. WRITING-002 (hosted provider) stays blocked. Built by three agents (correction engine, FE, BE) in separate worktrees, at most two at a time, on a frozen contract. Plan approved by the owner 2026-12-27: docs/plans/orchestrator-g6/README.md.",
+      "priority": "P1",
+      "status": "in_progress",
+      "dependencies": [
+        "AI-001",
+        "AI-003",
+        "AI-005",
+        "AI-017",
+        "WRITING-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AI-019-AC1",
+          "description": "A router with an unsure branch chooses the single corrector or the orchestrator, whose validated plan splits each text into at most five read-only subtasks (O01)."
+        },
+        {
+          "id": "AI-019-AC2",
+          "description": "Calls, retries, time and cost share one budget per run, one layer owns each kind of retry, and a circuit breaker stops further calls (O02)."
+        },
+        {
+          "id": "AI-019-AC3",
+          "description": "Injected faults show a named missing part, a fallback or a refusal, never a false 'no mistakes'; worker turns, time and result size are capped in code (G6 item 4, AG11)."
+        },
+        {
+          "id": "AI-019-AC4",
+          "description": "The route requires a session, CSRF, consent, a valid bounded body and per-user and global limits, and neither stores nor logs learner text."
+        },
+        {
+          "id": "AI-019-AC5",
+          "description": "The Writing screen marks each located mistake, opens its explanation, applies or dismisses a correction, and handles partial, stale, signed-out, limited, disabled and failed states in every supported language, by keyboard and at 375px."
+        },
+        {
+          "id": "AI-019-AC6",
+          "description": "A bounded evaluator loop keeps the best version (O03), and the evaluator is compared with 40 owner-scored samples against thresholds fixed beforehand (AG12)."
+        },
+        {
+          "id": "AI-019-AC7",
+          "description": "The orchestrator is compared with one call and with best-of-three against thresholds fixed in the plan, and the result is reported whatever it is."
+        },
+        {
+          "id": "AI-019-AC8",
+          "description": "The build log records each agent's times, tokens and files, and the defects found only at integration."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AI-019-V1",
+          "description": "Unit tests on fakes, fault injection, typecheck, lint and build.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AI-019-AC1",
+            "AI-019-AC2",
+            "AI-019-AC3",
+            "AI-019-AC4",
+            "AI-019-AC5"
+          ]
+        },
+        {
+          "id": "AI-019-V2",
+          "description": "Browser tests of the Writing screen on desktop and mobile, and one real submission from the screen to located corrections.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "AI-019-AC5",
+            "AI-019-AC8"
+          ]
+        },
+        {
+          "id": "AI-019-V3",
+          "description": "Calibration and comparison reports from live runs, with the owner's scores.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "AI-019-AC6",
+            "AI-019-AC7"
+          ]
+        },
+        {
+          "id": "AI-019-V4",
+          "description": "Security review of the route, learner text handling and untrusted model output.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "AI-019-AC3",
+            "AI-019-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        "FE/src/server/ai/corrector.ts",
+        "FE/src/server/ai/team/worker.ts",
+        "FE/src/features/writing/exam-writing-session.tsx"
+      ]
     }
   ]
 }
