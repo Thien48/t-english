@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import { createLedger, type Ledger } from "../budget";
 import { callModel, type AiCallDependencies } from "../call";
-import { AiProviderError, type AiEffort } from "../provider";
+import { AiProviderError, type AiContentBlock, type AiEffort } from "../provider";
 import type { ToolSet } from "../tool-loop";
 import { actionJsonSchema, parseAction, type Action } from "./actions";
 import { loadCheckpoint, maxTurns, writeCheckpoint, type AgentExit, type AgentState } from "./checkpoint";
@@ -206,6 +206,10 @@ async function drive(deps: AiCallDependencies, tools: ToolSet, options: AgentOpt
       withinDeadline(remaining(), signal => deps.provider.complete(request, signal), attempt) },
   };
 
+  // A paused turn is resumed with the same user message plus everything the model had produced. Not checkpointed: a resumed
+  // run simply asks again.
+  let paused: { prompt: string; content: readonly AiContentBlock[] } | undefined;
+
   while (!state.exit) {
     let turn: AgentEvent | undefined;
     let prompt: string | null;
@@ -229,7 +233,9 @@ async function drive(deps: AiCallDependencies, tools: ToolSet, options: AgentOpt
       let actionError: string | null = null;
       const result = await callModel(boundedDeps, {
         model: options.model, effort: options.effort, maxOutputTokens: options.maxOutputTokens ?? 2048,
-        jsonSchema, system, messages: [{ role: "user", content: prompt }],
+        jsonSchema, system, messages: paused
+          ? [{ role: "user", content: paused.prompt }, { role: "assistant", content: paused.content }]
+          : [{ role: "user", content: prompt }],
       }, { traceId: state.runId, feature: "study-planner" });
       state.turns++;
       state.costMicroUsd = local.snapshot().totalSpentMicroUsd;
@@ -238,10 +244,16 @@ async function drive(deps: AiCallDependencies, tools: ToolSet, options: AgentOpt
       else if (result.status === "failed") state.exit = { reason: result.kind === "refusal" ? "refusal" : "provider_failed" };
       else if (result.status !== "ok") state.exit = { reason: result.status };
       else if (result.budgetStatus === "budget_exhausted") state.exit = { reason: "budget_exhausted" };
-      else if (result.response.stopReason !== "end_turn") {
+      else if (result.response.stopReason === "pause_turn") {
+        // Not an ending: the next turn sends the paused content back. The step cap bounds a model that keeps pausing.
+        paused = { prompt: paused?.prompt ?? prompt,
+          content: [...paused?.content ?? [], ...result.response.content ?? [{ type: "text", text: result.response.text }]] };
+      } else if (result.response.stopReason !== "end_turn") {
         const stop = result.response.stopReason;
-        state.exit = { reason: stop === "max_tokens" || stop === "refusal" || stop === "schema_enforcement_failed" ? stop : "unexpected_stop" };
+        state.exit = { reason: stop === "max_tokens" || stop === "refusal" || stop === "schema_enforcement_failed" || stop === "stop_sequence" ? stop
+          : stop === "model_context_window_exceeded" ? "context_window" : "unexpected_stop" };
       } else {
+        paused = undefined;
         parsed = true;
         action = parseAction(result.response.text);
         const previousPlan = state.steps;

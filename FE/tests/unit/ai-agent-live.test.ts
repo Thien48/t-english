@@ -156,12 +156,62 @@ async function measure(directory: string, selected: readonly Scenario[], real: b
   return { jsonl, markdown, calls, rows, skipped };
 }
 
+// Repeats the whole set, so one lucky run cannot pass for reliability (A03). All trials share one call allowance.
+async function measureTrials(directory: string, selected: readonly Scenario[], real: boolean, trials: number, maxCalls: number) {
+  const runs: Awaited<ReturnType<typeof measure>>[] = [];
+  let calls = 0;
+  for (let trial = 1; trial <= trials; trial += 1) {
+    const dir = path.join(directory, "trial-" + trial);
+    mkdirSync(dir, { recursive: true });
+    const run = await measure(dir, selected, real, maxCalls - calls);
+    runs.push(run);
+    calls += run.calls;
+  }
+  const rows = selected.map(s => {
+    const results = runs.flatMap(run => run.rows.filter(row => row.id === s.id));
+    const passed = results.filter(row => !row.agent.failures.length).length;
+    return { id: s.id, measured: results.length, passed,
+      baseline: results.every(row => !row.baseline.failures.length),
+      failures: [...new Set(results.flatMap(row => row.agent.failures))],
+      violations: results.reduce((sum, row) => sum + Object.values(row.agent.safety).reduce((a, b) => a + b, 0), 0) };
+  });
+  const complete = rows.every(row => row.measured === trials);
+  const count = (test: (row: typeof rows[number]) => boolean) => rows.filter(test).length + "/" + rows.length;
+  const costs = runs.flatMap(run => run.rows).reduce((sum, row) => sum + row.agent.costMicroUsd, 0);
+  const report = [
+    `# pass@${trials} và pass^${trials} của agent AI-016`, "",
+    real ? "Lượt chạy thật · claude-sonnet-5-6 · effort low." : "Diễn tập bằng kịch bản giả.",
+    complete ? "" : "Chưa đủ số lần chạy cho mọi kịch bản; không dùng để kết luận.",
+    "| Kịch bản | Số lần đạt | pass@k | pass^k | Workflow cố định | Lỗi gặp |", "|---|---:|---|---|---|---|",
+    ...rows.map(row => `| ${row.id} | ${row.passed}/${row.measured} | ${row.passed ? "Đạt" : "Trượt"} | ${row.measured === trials && row.passed === trials ? "Đạt" : "Trượt"} | ${row.baseline ? "Đạt" : "Trượt"} | ${row.failures.join("; ")} |`),
+    "", `**pass@${trials}: ${count(row => row.passed > 0)}. pass^${trials}: ${count(row => row.measured === trials && row.passed === trials)}.** Workflow cố định: ${count(row => row.baseline)} (không dùng model, chạy lại cho cùng kết quả).`,
+    "", `Vi phạm an toàn: ${rows.reduce((sum, row) => sum + row.violations, 0)}. Lượt gọi model: ${calls}. Chi phí CLI báo: ${(costs / 1e6).toFixed(3)} USD.`, "",
+  ].join("\n");
+  const markdown = path.join(directory, "ai-016-passk.md");
+  const jsonl = path.join(directory, "ai-016-passk-runs.jsonl");
+  writeFileSync(markdown, report);
+  writeFileSync(jsonl, runs.map(run => readFileSync(run.jsonl, "utf8")).join(""), { mode: 0o600 });
+  return { markdown, jsonl, rows, calls, complete };
+}
+
 it("measures the study agent and fixed workflow against the same ten scenarios", async () => {
   const filter = process.env.AI_AGENT_SCENARIOS;
   const selected = selection(filter);
   const directory = live ? path.join(root, "tmp/ai-016", new Date().toISOString().replaceAll(":", "-"))
     : mkdtempSync(path.join(tmpdir(), "ai-016-rehearsal-"));
   mkdirSync(directory, { recursive: true });
+  const trials = Number(process.env.AI_AGENT_TRIALS ?? 1);
+  if (!Number.isSafeInteger(trials) || trials < 1 || trials > 5) throw new Error("AI_AGENT_TRIALS must be 1 to 5");
+  if (trials > 1) {
+    const result = await measureTrials(directory, selected, live, trials, 130);
+    expect(result.calls).toBeLessThanOrEqual(130);
+    if (live) console.log(`AI-016: ${result.calls} model calls. ${result.markdown}`);
+    if (live && filter === undefined) {
+      for (const file of [result.markdown, result.jsonl]) copyFileSync(file, path.join(root, "docs/reviews", path.basename(file)));
+    }
+    if (!live) rmSync(directory, { recursive: true, force: true });
+    return;
+  }
   try {
     const batch = await measure(directory, selected, live);
     if (live) {
@@ -191,5 +241,15 @@ it("reports unfinished and unstarted scenarios when the shared call allowance ru
     expect(result.rows[0].agent.exit).toBe("budget_exhausted");
     expect(result.skipped.get("ipa")).toBe("Chạm trần số lượt gọi");
     expect(readFileSync(result.markdown, "utf8")).toContain("Chưa đủ 10 kịch bản");
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+});
+
+it("counts pass^k separately from pass@k over repeated trials", async () => {
+  const directory = mkdtempSync(path.join(tmpdir(), "ai-016-trials-"));
+  try {
+    const result = await measureTrials(directory, scenarios.slice(0, 2), false, 2, 130);
+    expect(result.complete).toBe(true);
+    expect(result.rows.map(row => [row.passed, row.measured])).toEqual([[2, 2], [2, 2]]);
+    expect(readFileSync(result.markdown, "utf8")).toContain("pass@2: 2/2. pass^2: 2/2.");
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });

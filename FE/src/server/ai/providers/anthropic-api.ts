@@ -5,7 +5,7 @@ import { AiProviderError, type AiContentBlock, type AiErrorKind, type AiProvider
 // Messages API adapter for the tool loop (AI-010). No route constructs it yet. The key is passed in by the caller, the host is
 // fixed (an ANTHROPIC_BASE_URL in the environment cannot redirect the key), and provider text never reaches an error or a log.
 const baseURL = "https://api.anthropic.com";
-const stopReasons: ReadonlySet<string> = new Set(["end_turn", "max_tokens", "refusal", "tool_use", "schema_enforcement_failed"]);
+const stopReasons: ReadonlySet<string> = new Set(["end_turn", "max_tokens", "refusal", "tool_use", "schema_enforcement_failed", "pause_turn", "stop_sequence", "model_context_window_exceeded"]);
 
 const kindOf = (error: unknown): AiErrorKind => {
   if (error instanceof Anthropic.APIConnectionTimeoutError || error instanceof Anthropic.APIUserAbortError) return "timeout";

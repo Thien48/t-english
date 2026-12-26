@@ -61,9 +61,11 @@ Model không bao giờ tự nói "đã xong" mà được tin: bước chỉ đ�
 | `cost_budget`, `budget_exhausted` | Hết trần của lượt chạy, hoặc trần chung |
 | `wall_clock` | Quá 5 phút |
 | `no_progress` | Lặp lại đúng một lệnh tool, hoặc 3 lượt không đạt thêm điều kiện nào |
-| `max_tokens`, `refusal`, `schema_enforcement_failed`, `unexpected_stop` | Model dừng bất thường |
+| `max_tokens`, `refusal`, `schema_enforcement_failed`, `stop_sequence`, `context_window`, `unexpected_stop` | Model dừng bất thường |
 | `invalid_action` | 3 lần liên tiếp sai định dạng hoặc bị từ chối |
 | `disabled`, `provider_failed` | Kill switch, hoặc gọi model lỗi |
+
+`pause_turn` không phải điểm dừng: lượt sau gửi lại nguyên câu trả lời đang dở để model chạy tiếp, và vẫn tính vào trần 12 lượt. CLI không nhận hội thoại nhiều lượt nên nhánh này chỉ có test.
 
 **Kế hoạch (AG06).** Mỗi bước có `done_when` thuộc một trong: `word_found`, `sound_explained`, `word_saved`, `summary_mentions`, `weakness_remembered`. Tool lỗi 2 lần thì bước `failed`, model phải lập lại kế hoạch (tối đa 2 lần).
 

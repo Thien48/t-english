@@ -24,7 +24,10 @@ export type AiRequest = Readonly<{
 // Additive buckets with the provider's own semantics: inputTokens counts only uncached input, and cache reads and writes are
 // separate buckets (never subsets of inputTokens), each priced on its own.
 export type AiUsage = Readonly<{ inputTokens: number; outputTokens: number; cacheReadTokens?: number; cacheWriteTokens?: number }>;
-export type AiStopReason = "end_turn" | "max_tokens" | "refusal" | "tool_use" | "schema_enforcement_failed";
+/** Every Messages API stop reason. `pause_turn` is not an ending: the turn is sent back unchanged so the model can go on. */
+export type AiStopReason =
+  | "end_turn" | "max_tokens" | "refusal" | "tool_use" | "schema_enforcement_failed"
+  | "pause_turn" | "stop_sequence" | "model_context_window_exceeded";
 /** `reportedCostMicroUsd` is the provider's own figure, when it gives one; the ledger records the larger of it and the price table. */
 /** `content` is the whole assistant turn, set by adapters that support tools. */
 export type AiResponse = Readonly<{ text: string; usage: AiUsage; stopReason: AiStopReason; reportedCostMicroUsd?: number; content?: readonly AiContentBlock[] }>;

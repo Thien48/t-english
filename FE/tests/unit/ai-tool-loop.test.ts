@@ -86,12 +86,21 @@ describe("AI-010 tool loop", () => {
     expect(call).toHaveBeenCalledTimes(3);
   });
 
-  it.each(["max_tokens", "refusal", "schema_enforcement_failed"] as const)("stops on %s without running the tools in that turn", async stopReason => {
+  it.each(["max_tokens", "refusal", "schema_enforcement_failed", "stop_sequence", "model_context_window_exceeded"] as const)("stops on %s without running the tools in that turn", async stopReason => {
     const { provider, deps } = dependencies([turn(stopReason, [use("1", "find_word", { query: "resilient" })])]);
     const call = vi.spyOn(tools, "call");
     await expect(runToolLoop(deps, tools, request, meta)).resolves.toMatchObject({ status: "stopped", reason: stopReason, turns: 1 });
     expect(call).not.toHaveBeenCalled();
     expect(provider.calls).toHaveLength(1);
+  });
+
+  it("sends a paused turn back unchanged, without a new user message, and within the turn limit", async () => {
+    const paused: AiContentBlock[] = [{ type: "server_tool_use", id: "s1", name: "web_search", input: {} }];
+    const { provider, deps } = dependencies([turn("pause_turn", paused), answer]);
+    await expect(runToolLoop(deps, tools, request, meta)).resolves.toMatchObject({ status: "ok", turns: 2 });
+    expect(provider.calls[1]!.messages).toEqual([{ role: "user", content: request.prompt }, { role: "assistant", content: paused }]);
+    const forever = dependencies(Array.from({ length: 5 }, () => turn("pause_turn", paused)));
+    await expect(runToolLoop(forever.deps, tools, request, meta)).resolves.toMatchObject({ status: "stopped", reason: "turn_limit", turns: 4 });
   });
 
   it("stops on a tool_use turn without a usable call, and passes a failed model call through", async () => {
@@ -144,9 +153,14 @@ describe("AI-010 Messages API adapter", () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
+  it.each(["pause_turn", "stop_sequence", "model_context_window_exceeded"])("passes the %s stop reason through", async stopReason => {
+    const provider = createAnthropicApiProvider({ apiKey: "test-key", fetch: vi.fn(async () => reply({ ...message, stop_reason: stopReason })) });
+    await expect(provider.complete({ model, maxOutputTokens: 10, messages: [{ role: "user", content: "hi" }] })).resolves.toMatchObject({ stopReason });
+  });
+
   it("refuses an empty key, a schema it would drop and an unknown stop reason", async () => {
     expect(() => createAnthropicApiProvider({ apiKey: " " })).toThrow(AiProviderError);
-    const fetch = vi.fn(async () => reply({ ...message, stop_reason: "pause_turn" }));
+    const fetch = vi.fn(async () => reply({ ...message, stop_reason: "something_new" }));
     const provider = createAnthropicApiProvider({ apiKey: "test-key", fetch });
     const base = { model, maxOutputTokens: 10, messages: [{ role: "user" as const, content: "hi" }] };
     await expect(provider.complete({ ...base, jsonSchema: { type: "object" } })).rejects.toMatchObject({ kind: "invalid_request" });

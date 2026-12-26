@@ -114,7 +114,7 @@ const count = (value: unknown): number | null => (typeof value === "number" && N
 const kindOfStatus = (status: number): AiErrorKind =>
   status === 401 ? "authentication" : status === 403 ? "permission" : status === 429 ? "rate_limit" : status === 529 ? "overloaded"
     : status >= 500 ? "server_error" : status >= 400 ? "invalid_request" : "unknown";
-const stopReasons: ReadonlySet<string> = new Set(["end_turn", "max_tokens", "refusal", "tool_use"]);
+const stopReasons: ReadonlySet<string> = new Set(["end_turn", "max_tokens", "refusal", "tool_use", "pause_turn", "stop_sequence", "model_context_window_exceeded"]);
 
 /** Maps the CLI's final JSON object to a response or a typed error. Errors keep `subtype: "success"`, so `is_error` decides. */
 export const parseCliResult = (stdout: string, structured = false): AiResponse => {

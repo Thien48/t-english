@@ -6,7 +6,7 @@ import { z } from "zod";
 import { coversMistakes, idSchema, inputSchema, satisfied, stepSchema, text, toolRecordSchema } from "./plan";
 
 const stops = ["step_cap", "cost_budget", "wall_clock", "no_progress", "max_tokens", "refusal",
-  "schema_enforcement_failed", "unexpected_stop", "invalid_action", "disabled", "budget_exhausted", "provider_failed"] as const;
+  "schema_enforcement_failed", "stop_sequence", "context_window", "unexpected_stop", "invalid_action", "disabled", "budget_exhausted", "provider_failed"] as const;
 export const exitReasons = ["completed", "escalated", ...stops] as const;
 const exitSchema = z.union([
   z.strictObject({ reason: z.literal("completed"), summary: text(2400) }),

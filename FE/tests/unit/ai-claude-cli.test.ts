@@ -139,9 +139,13 @@ describe("claude-cli: results and failures", () => {
     const failure = (stdout: string) => { try { parseCliResult(stdout); } catch (error) { return error as AiProviderError; } throw new Error("expected"); };
     expect(failure(result({ is_error: true, subtype: "error_max_budget_usd", result: undefined }))).toMatchObject({ kind: "invalid_request", reportedCostMicroUsd: 63 });
     expect(failure(result({ is_error: true, result: "Not logged in · Please run /login" })).kind).toBe("authentication");
-    for (const odd of ["", "not json", "[]", JSON.stringify({ type: "system" }), result({ is_error: undefined }), result({ result: 5 }), result({ usage: {} }), result({ stop_reason: null }), result({ stop_reason: "stop_sequence" })]) {
+    for (const odd of ["", "not json", "[]", JSON.stringify({ type: "system" }), result({ is_error: undefined }), result({ result: 5 }), result({ usage: {} }), result({ stop_reason: null }), result({ stop_reason: "something_new" })]) {
       expect(failure(odd).kind, odd).toBe("unknown");
     }
+  });
+
+  it.each(["pause_turn", "stop_sequence", "model_context_window_exceeded"])("passes the %s stop reason through", stopReason => {
+    expect(parseCliResult(result({ stop_reason: stopReason })).stopReason).toBe(stopReason);
   });
 
   it("reports an answer cut off by the token cap as a stop reason", () => {

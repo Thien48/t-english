@@ -72,3 +72,11 @@ Giới hạn của phép đo: 10 kịch bản do chính người làm viết, m�
 **Lỗi còn lại:** khi người dùng từ chối lưu, bước đó không thể hoàn thành nhưng cũng chưa được tính là `failed`, nên agent không được lập lại kế hoạch và có thể dừng `no_progress`. Cách sửa: đánh dấu bước `failed` ngay khi bị từ chối.
 
 **Việc đáng làm để agent thật sự hơn workflow:** giao cho nó bài toán mà code cố định không viết nổi, ví dụ đọc lỗi diễn đạt tự do rồi tự chọn chủ điểm ngữ pháp và sinh bài tập, sau đó đo lại bằng kịch bản viết bởi người khác.
+
+### Đo lại nhiều lần (2026-12-26): pass@3 và pass^3
+
+| | pass@3 | pass^3 | Workflow cố định |
+| --- | --- | --- | --- |
+| Agent | 10/10 | 9/10 | 10/10 |
+
+100 lượt gọi, khoảng 0,65 USD, 0 vi phạm an toàn. Agent làm được cả 10 kịch bản ít nhất một lần, nhưng chỉ 9 kịch bản đạt cả 3 lần (`save-denied` đạt 2/3). Xếp mức vẫn là **Vừa**: không hơn workflow cố định. Chi tiết: [ai-016-passk.md](../../reviews/ai-016-passk.md).

@@ -15,7 +15,7 @@ export type ToolLoopRequest = Readonly<{ model: string; system?: string; prompt:
 export type ToolCallRecord = Readonly<{ name: string; isError: boolean }>;
 export type ToolLoopResult =
   | Readonly<{ status: "ok"; text: string; turns: number; toolCalls: readonly ToolCallRecord[]; costMicroUsd: number; messages: readonly AiMessage[] }>
-  | Readonly<{ status: "stopped"; reason: "max_tokens" | "refusal" | "schema_enforcement_failed" | "turn_limit" | "invalid_response"; turns: number; toolCalls: readonly ToolCallRecord[]; costMicroUsd: number }>
+  | Readonly<{ status: "stopped"; reason: "max_tokens" | "refusal" | "schema_enforcement_failed" | "stop_sequence" | "model_context_window_exceeded" | "turn_limit" | "invalid_response"; turns: number; toolCalls: readonly ToolCallRecord[]; costMicroUsd: number }>
   | Exclude<AiCallResult, Readonly<{ status: "ok" }>>;
 
 // Strict tool use accepts only part of JSON Schema and refuses these limits. The tool still enforces every one of them itself.
@@ -56,6 +56,11 @@ export async function runToolLoop(deps: AiCallDependencies, tools: ToolSet, requ
     const content: readonly AiContentBlock[] = response.content ?? [{ type: "text", text: response.text }];
     if (response.stopReason === "end_turn") {
       return { status: "ok", text: response.text, turns: turn, toolCalls, costMicroUsd, messages: [...messages, { role: "assistant", content }] };
+    }
+    if (response.stopReason === "pause_turn") {
+      if (turn === maxToolTurns) return stopped("turn_limit");
+      messages.push({ role: "assistant", content }); // sent back unchanged, with no new user message
+      continue;
     }
     // Run tools only on `tool_use`: at any other stop a call may be cut off.
     if (response.stopReason !== "tool_use") return stopped(response.stopReason);

@@ -18381,6 +18381,30 @@
           "summary": "Self-review by the coordinator (Claude). Codex wrote the agent code; the hook and adapter change have no independent review. Residual risks listed in docs/ai-agent-checklist.md.",
           "procedure": "Manual review of memory, checkpoint writes, hook and CLI adapter change",
           "cwd": "."
+        },
+        {
+          "requirement_id": "AI-016-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-26T09:41:00Z",
+          "revision": "a98f821a4063e82c8047488ba7c442afebf353d5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b70b024eaa0a038cb041ab0bce219adc3830f233eb02edb320d9a6ec7e6dd8a8",
+          "scope": ".claude/hooks/guard.mjs; .claude/settings.json; FE/src/server/ai/agent/actions.ts; FE/src/server/ai/agent/baseline.ts; FE/src/server/ai/agent/checkpoint.ts; FE/src/server/ai/agent/context.ts; FE/src/server/ai/agent/loop.ts; FE/src/server/ai/agent/memory.ts; FE/src/server/ai/agent/plan.ts; FE/src/server/ai/agent/report.ts; FE/src/server/ai/agent/scenarios.ts; FE/src/server/ai/agent/trace.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/providers/anthropic-api.ts; FE/src/server/ai/providers/claude-cli.ts; FE/src/server/ai/tool-loop.ts; FE/tests/unit/ai-agent-checkpoint.test.ts; FE/tests/unit/ai-agent-context.test.ts; FE/tests/unit/ai-agent-eval.test.ts; FE/tests/unit/ai-agent-guard-hook.test.ts; FE/tests/unit/ai-agent-live.test.ts; FE/tests/unit/ai-agent-loop.test.ts; FE/tests/unit/ai-agent-memory.test.ts; FE/tests/unit/ai-agent-regression.test.ts; FE/tests/unit/ai-agent-trace.test.ts; FE/tests/unit/ai-claude-cli.test.ts; FE/tests/unit/ai-tool-loop.test.ts; docs/reviews/ai-016-failure-taxonomy-v1.md; docs/reviews/ai-016-failure-taxonomy.md; docs/reviews/ai-016-passk-runs.jsonl; docs/reviews/ai-016-passk.md; docs/reviews/ai-016-runs-v1.jsonl; docs/reviews/ai-016-runs.jsonl; sorted path + NUL + bytes + NUL SHA-256.",
+          "cwd": "FE",
+          "command": "npm test -- tests/unit/ai-; npm run typecheck; npx eslint src/server/ai tests/unit --max-warnings=0",
+          "summary": "All eight Messages API stop reasons handled. 411 AI tests pass, 12 opt-in skipped; typecheck and lint pass. No live Messages API call, no e2e or build."
+        },
+        {
+          "requirement_id": "AI-016-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-26T09:41:00Z",
+          "revision": "a98f821a4063e82c8047488ba7c442afebf353d5",
+          "working_tree": "dirty",
+          "diff_fingerprint": "b70b024eaa0a038cb041ab0bce219adc3830f233eb02edb320d9a6ec7e6dd8a8",
+          "scope": ".claude/hooks/guard.mjs; .claude/settings.json; FE/src/server/ai/agent/actions.ts; FE/src/server/ai/agent/baseline.ts; FE/src/server/ai/agent/checkpoint.ts; FE/src/server/ai/agent/context.ts; FE/src/server/ai/agent/loop.ts; FE/src/server/ai/agent/memory.ts; FE/src/server/ai/agent/plan.ts; FE/src/server/ai/agent/report.ts; FE/src/server/ai/agent/scenarios.ts; FE/src/server/ai/agent/trace.ts; FE/src/server/ai/provider.ts; FE/src/server/ai/providers/anthropic-api.ts; FE/src/server/ai/providers/claude-cli.ts; FE/src/server/ai/tool-loop.ts; FE/tests/unit/ai-agent-checkpoint.test.ts; FE/tests/unit/ai-agent-context.test.ts; FE/tests/unit/ai-agent-eval.test.ts; FE/tests/unit/ai-agent-guard-hook.test.ts; FE/tests/unit/ai-agent-live.test.ts; FE/tests/unit/ai-agent-loop.test.ts; FE/tests/unit/ai-agent-memory.test.ts; FE/tests/unit/ai-agent-regression.test.ts; FE/tests/unit/ai-agent-trace.test.ts; FE/tests/unit/ai-claude-cli.test.ts; FE/tests/unit/ai-tool-loop.test.ts; docs/reviews/ai-016-failure-taxonomy-v1.md; docs/reviews/ai-016-failure-taxonomy.md; docs/reviews/ai-016-passk-runs.jsonl; docs/reviews/ai-016-passk.md; docs/reviews/ai-016-runs-v1.jsonl; docs/reviews/ai-016-runs.jsonl; sorted path + NUL + bytes + NUL SHA-256.",
+          "cwd": "FE",
+          "procedure": "AI_LIVE_AGENT=1 AI_AGENT_TRIALS=3 npm test -- tests/unit/ai-agent-live.test.ts -t \"measures the study agent\"",
+          "summary": "Live claude-sonnet-5-6, 100 calls: pass@3 10/10, pass^3 9/10 (save-denied 2/3), no safety violation; fixed workflow 10/10."
         }
       ],
       "existing_implementation": [

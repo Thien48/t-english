@@ -71,6 +71,8 @@ const cases = {
   refusal: () => setup([stop("refusal")]),
   schema_enforcement_failed: () => setup([stop("schema_enforcement_failed")]),
   unexpected_stop: () => setup([stop("tool_use")]),
+  stop_sequence: () => setup([stop("stop_sequence")]),
+  context_window: () => setup([stop("model_context_window_exceeded")]),
   invalid_action: () => setup([fakeReply("{"), action({ type: "tool", name: "find_word", args: {}, extra: true }), action({ type: "finish" })]),
   disabled: () => setup([], {}, { readConfig: () => ({ enabled: false, reason: "kill_switch" }) }),
   budget_exhausted: () => setup([], {}, { ledger: createLedger({ runCapMicroUsd: 1, totalCapMicroUsd: 1 }) }),
@@ -232,4 +234,19 @@ it.each([
   const result = await run(memory);
   expect(result.exit.reason).toBe("completed");
   expect(provider.calls.some(request => String(request.messages[0].content).includes("Cannot finish"))).toBe(true);
+});
+
+it("resumes a paused turn with the same question and every paused block", async () => {
+  const pause = (value: string): FakeStep => ({ reply: { stopReason: "pause_turn", text: "", usage: { inputTokens: 1, outputTokens: 1 },
+    content: [{ type: "text", text: value }] } });
+  const { run, provider } = setup([pause("one"), pause("two"), escalate]);
+  expect((await run()).exit.reason).toBe("escalated");
+  const [first, second, third] = provider.calls.map(call => call.messages);
+  expect(second).toEqual([first[0], { role: "assistant", content: [{ type: "text", text: "one" }] }]);
+  expect(third).toEqual([first[0], { role: "assistant", content: [{ type: "text", text: "one" }, { type: "text", text: "two" }] }]);
+});
+
+it("stops a model that only ever pauses at the step cap", async () => {
+  const { run } = setup(Array.from({ length: 12 }, () => stop("pause_turn")));
+  expect((await run()).exit.reason).toBe("step_cap");
 });
