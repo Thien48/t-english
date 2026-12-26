@@ -7,13 +7,15 @@ import type { ToolSet } from "../tool-loop";
 export type OrchestratorLimits = Readonly<{
   /** Every model attempt counts, retries included. */
   maxCalls: number; maxRetries: number; deadlineMs: number; maxCostMicroUsd: number;
+  /** Input, output and cache tokens of every attempt together. Checked before each call, so the last call may pass it. */
+  maxTokens: number;
   maxSubtasks: number; maxConcurrency: number; maxWorkerTurns: number; workerTimeoutMs: number; maxEvaluations: number;
 }>;
 export const orchestratorLimits: OrchestratorLimits = Object.freeze({
-  maxCalls: 20, maxRetries: 4, deadlineMs: 120_000, maxCostMicroUsd: 500_000,
+  maxCalls: 20, maxRetries: 4, deadlineMs: 120_000, maxCostMicroUsd: 500_000, maxTokens: 150_000,
   maxSubtasks: 5, maxConcurrency: 3, maxWorkerTurns: 3, workerTimeoutMs: 60_000, maxEvaluations: 3,
 });
-export const stopReasons = ["call_limit", "deadline", "cost_limit", "circuit_open", "provider_failed", "invalid_output", "refusal", "disabled", "cancelled"] as const;
+export const stopReasons = ["call_limit", "token_limit", "deadline", "cost_limit", "circuit_open", "provider_failed", "invalid_output", "refusal", "disabled", "cancelled"] as const;
 export type StopReason = (typeof stopReasons)[number];
 
 /** Metadata only: never learner text, prompts or model text. */

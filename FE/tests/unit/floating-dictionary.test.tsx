@@ -1,9 +1,9 @@
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { FloatingDictionary } from "@/features/vocabulary/components/floating-dictionary";
-import { QuickDictionaryButton } from "@/features/vocabulary/components/quick-dictionary-button";
+import { openQuickDictionary, QuickDictionaryButton } from "@/features/vocabulary/components/quick-dictionary-button";
 import { analyzeEnding } from "@/features/vocabulary/inflection-pronunciation";
 
 let pathname = "/home";
@@ -96,4 +96,15 @@ it("shows no irregular verb box for a regular verb and links guests to the guest
   expect(screen.queryByRole("region", { name: "Động từ bất quy tắc" })).not.toBeInTheDocument();
   await user.clear(input); await user.type(input, "Bought"); await user.click(screen.getByRole("button", { name: "Tra từ" }));
   expect(await screen.findByRole("link", { name: "Mở bảng động từ bất quy tắc" })).toHaveAttribute("href", "/guest/irregular-verbs");
+});
+
+it("opens on a given word, looks it up at once and returns focus to the element that asked", async () => {
+  const user = userEvent.setup(); render(<LocaleProvider><button type="button">từ sai</button><FloatingDictionary /></LocaleProvider>);
+  const trigger = screen.getByRole("button", { name: "từ sai" });
+  act(() => { openQuickDictionary(trigger, "stories"); });
+  expect(await screen.findByRole("heading", { name: "story" })).toBeVisible();
+  expect(screen.getByRole("textbox", { name: "Từ tiếng Anh" })).toHaveValue("stories");
+  await user.keyboard("{Escape}");
+  screen.getByRole("dialog").dispatchEvent(new Event("cancel", { cancelable: true }));
+  await waitFor(() => expect(trigger).toHaveFocus());
 });

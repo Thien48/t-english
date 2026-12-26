@@ -16,6 +16,9 @@ import { localizedText } from "@/features/lesson-content";
 import { lessonStepsCopy } from "@/i18n/lesson-steps";
 import { writingCopy } from "@/i18n/writing";
 import { writingExamCopy } from "@/i18n/writing-exam";
+import { writingFeedbackCopy } from "@/i18n/writing-feedback";
+import { openQuickDictionary } from "@/features/vocabulary/components/quick-dictionary-button";
+import { WritingFeedback, writingFeedbackEnabled } from "./writing-feedback";
 import { checkDraft, checkPictureSentence, countWords, criteria, type Chart, type DraftCheck, type ExamWritingTask, type LongTask, type PictureResult, type PictureTask, type SentenceIssue } from "./exam-writing";
 import styles from "./writing-practice.module.css";
 
@@ -34,7 +37,7 @@ export function ExamWritingSession({ task, onBack }: { task: ExamWritingTask; on
       <p className={styles.hint}>{e.instructions[task.kind]}</p>
       {content !== "en" && <p className={styles.hint} lang={content}>{localizedText(task.brief, content)}</p>}
     </header>
-    <p className={styles.draftNote}>{e.draftNote}</p>
+    <p className={styles.draftNote}>{task.kind === "picture" || !writingFeedbackEnabled() ? e.draftNote : writingFeedbackCopy[locale].draftNote}</p>
     <Timer minutes={task.minutes} />
     {task.kind === "picture" ? <PictureSession task={task} /> : <LongSession task={task} />}
   </section>;
@@ -128,15 +131,24 @@ function LongSession({ task }: { task: LongTask }) {
   const [ticked, setTicked] = useState<Set<string>>(() => new Set());
   const [forceModel, setForceModel] = useState(false);
   const [notice, setNotice] = useState("");
+  const [reviewing, setReviewing] = useState(false);
+  // A new key drops the feedback, which quotes the draft, and cancels a request that is still running.
+  const [draftNumber, setDraftNumber] = useState(0);
   const words = countWords(text);
   const lines = checklistLines(task, locale);
   const complete = words >= task.minWords && (!task.maxWords || words <= task.maxWords) && lines.every(line => ticked.has(line.id));
   const creditHint = useLessonCompletion("writing", task.id, complete);
   const modelOpen = forceModel || words >= MODEL_AFTER_WORDS;
   const answerId = useId();
+  const answerRef = useRef<HTMLTextAreaElement>(null);
+  const wasReviewing = useRef(false);
+  useEffect(() => {
+    if (wasReviewing.current && !reviewing) answerRef.current?.focus();
+    wasReviewing.current = reviewing;
+  }, [reviewing]);
 
   function deleteDraft() {
-    setText(""); setPlan(e.fields[task.kind].map(() => "")); setChecks(null); setTicked(new Set()); setForceModel(false); setNotice(e.draftDeleted);
+    setText(""); setPlan(e.fields[task.kind].map(() => "")); setChecks(null); setTicked(new Set()); setForceModel(false); setReviewing(false); setDraftNumber(n => n + 1); setNotice(e.draftDeleted);
   }
   const reached = words >= task.minWords && (!task.maxWords || words <= task.maxWords);
   return <>
@@ -160,14 +172,16 @@ function LongSession({ task }: { task: LongTask }) {
 
     <AppCard as="section" className={styles.task} aria-labelledby={`${answerId}-title`}>
       <h2 className={styles.kind} id={`${answerId}-title`}>{e.answer}</h2>
-      <label className={styles.field}><span className={styles.visuallyHidden}>{e.answer}</span>
-        <textarea className={styles.longAnswer} lang="en" rows={12} value={text} spellCheck={false} autoComplete="off" autoCorrect="off" aria-describedby={`${answerId}-count`}
-          onChange={event => { setText(event.target.value); setNotice(""); }} /></label>
+      {!reviewing && <label className={styles.field}><span className={styles.visuallyHidden}>{e.answer}</span>
+        <textarea ref={answerRef} className={styles.longAnswer} lang="en" rows={12} value={text} spellCheck={false} autoComplete="off" autoCorrect="off" aria-describedby={`${answerId}-count`}
+          onChange={event => { setText(event.target.value); setNotice(""); }} /></label>}
       <p id={`${answerId}-count`} className={styles.wordCount} data-reached={reached ? "" : undefined}>{reached ? <Check size={16} aria-hidden="true" /> : null}{e.wordStatus(words, task.minWords, task.maxWords)}</p>
       <div className={styles.tools}>
         <button type="button" className={styles.secondary} onClick={() => setChecks(checkDraft(text, task))}><Check size={17} aria-hidden="true" />{e.checkDraft}</button>
         <button type="button" className={styles.secondary} disabled={!text && plan.every(item => !item)} onClick={deleteDraft}><Trash2 size={17} aria-hidden="true" />{e.deleteDraft}</button>
       </div>
+      {writingFeedbackEnabled() && <WritingFeedback key={draftNumber} draft={text} onDraftChange={setText} level={task.level} reviewing={reviewing} onReviewChange={setReviewing}
+        onLookUp={word => openQuickDictionary(document.activeElement instanceof HTMLElement ? document.activeElement : null, word)} />}
       <p role="status" className={styles.hint}>{notice}</p>
       {checks && <div className={styles.issues} role="region" aria-label={e.draftChecks}>
         <h3>{e.draftChecks}</h3>

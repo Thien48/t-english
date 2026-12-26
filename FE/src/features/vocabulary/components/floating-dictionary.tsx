@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, Bookmark, BookOpen, Check, ChevronRight, Mic2, Search, Volume2, X } from "lucide-react";
-import { openQuickDictionaryEvent } from "./quick-dictionary-button";
+import { openQuickDictionaryEvent, type OpenDictionaryDetail } from "./quick-dictionary-button";
 import { useLocale } from "@/i18n/locale-provider";
 import { floatingDictionaryCopy } from "@/i18n/floating-dictionary";
 import { endingPronunciationCopy } from "@/i18n/ending-pronunciation";
@@ -30,8 +30,15 @@ export function FloatingDictionary() {
   const [endingTerm, setEndingTerm] = useState(""); const [endingInvalid, setEndingInvalid] = useState(false); const [analysis, setAnalysis] = useState<EndingAnalysis>();
   // The panel opens from the header button (UI-011), so nothing floats over lesson content; closing returns focus there.
   const trigger = useRef<HTMLElement | null>(null);
+  // Opening on another word while one is loading must not show the earlier answer.
+  const lookupId = useRef(0); const searchRef = useRef(search); useEffect(() => { searchRef.current = search; });
   useEffect(() => {
-    const onOpen = (event: Event) => { trigger.current = (event as CustomEvent<HTMLElement | null>).detail ?? null; setMode("menu"); setOpen(true); };
+    const onOpen = (event: Event) => {
+      const detail = (event as CustomEvent<OpenDictionaryDetail>).detail;
+      trigger.current = detail?.trigger ?? null; setOpen(true);
+      if (!detail?.term) { setMode("menu"); return; }
+      setMode("dictionary"); setTerm(detail.term); void searchRef.current(detail.term);
+    };
     window.addEventListener(openQuickDictionaryEvent, onOpen);
     return () => window.removeEventListener(openQuickDictionaryEvent, onOpen);
   }, []);
@@ -48,13 +55,14 @@ export function FloatingDictionary() {
   function closePanel() { speech.stop(); restoreFocus.current = true; setOpen(false); setMode("menu"); }
   function chooseMode(next: Exclude<Mode, "menu">) { speech.stop(); setMode(next); }
   function back() { speech.stop(); setMode("menu"); }
-  async function search() {
+  async function search(term: string) {
     if (!validTerm(term) || term.trim().includes(" ")) { setInvalid(true); input.current?.focus(); return; }
-    setInvalid(false); setSearched(term); setState("loading"); setEntry(undefined); setSaved(false); setSaveError(false); speech.stop();
+    const id = ++lookupId.current; setInvalid(false); setSearched(term); setState("loading"); setEntry(undefined); setSaved(false); setSaveError(false); speech.stop();
     try {
-      const result = await lookupWord(term, locale); setEntry(result); setState("ready");
-      if (canSave) try { const notes = await listWordNotes(0, result.resolvedTerm); setSaved(notes.items.some(note => note.term.toLowerCase() === result.resolvedTerm.toLowerCase())); } catch { /* The idempotent POST remains available. */ }
+      const result = await lookupWord(term, locale); if (id !== lookupId.current) return; setEntry(result); setState("ready");
+      if (canSave) try { const notes = await listWordNotes(0, result.resolvedTerm); if (id === lookupId.current) setSaved(notes.items.some(note => note.term.toLowerCase() === result.resolvedTerm.toLowerCase())); } catch { /* The idempotent POST remains available. */ }
     } catch (error) {
+      if (id !== lookupId.current) return;
       const status = error instanceof WordApiError ? error.status : 0;
       setState(status === 404 ? "notFound" : status === 429 ? "rate" : status === 401 ? "expired" : "unavailable");
     }
@@ -78,11 +86,11 @@ export function FloatingDictionary() {
           <button type="button" aria-label={e.endings} onClick={() => chooseMode("endings")}><span><Mic2 aria-hidden="true" /></span><span><strong>{e.endings}</strong><small>{e.endingsHint}</small></span><ChevronRight aria-hidden="true" /></button>
         </div>}
         {mode === "dictionary" && <>
-          <form onSubmit={event => { event.preventDefault(); void search(); }}><label htmlFor="floating-dictionary-term">{t.label}</label><div><input ref={input} id="floating-dictionary-term" value={term} maxLength={80} autoComplete="off" placeholder={t.placeholder} onChange={event => { setTerm(event.target.value); setInvalid(false); }} /><button type="submit" aria-label={t.search} disabled={state === "loading"} aria-busy={state === "loading"}><BusyIcon busy={state === "loading"} size={20}><Search aria-hidden="true" /></BusyIcon><span>{t.search}</span></button></div>{invalid && <p role="alert">{t.invalid}</p>}</form>
+          <form onSubmit={event => { event.preventDefault(); void search(term); }}><label htmlFor="floating-dictionary-term">{t.label}</label><div><input ref={input} id="floating-dictionary-term" value={term} maxLength={80} autoComplete="off" placeholder={t.placeholder} onChange={event => { setTerm(event.target.value); setInvalid(false); }} /><button type="submit" aria-label={t.search} disabled={state === "loading"} aria-busy={state === "loading"}><BusyIcon busy={state === "loading"} size={20}><Search aria-hidden="true" /></BusyIcon><span>{t.search}</span></button></div>{invalid && <p role="alert">{t.invalid}</p>}</form>
           <div className={styles.result} aria-live="polite">
             {state !== "empty" && <IrregularForms term={searched} locale={locale} guest={!canSave} onOpen={closePanel} />}
             {state === "empty" && <p className={styles.muted}>{t.empty}</p>}{state === "loading" && <p role="status">{t.loading}</p>}
-            {(["notFound", "rate", "unavailable"] as State[]).includes(state) && <div role="alert"><p>{t[state as "notFound" | "rate" | "unavailable"]}</p><button type="button" onClick={() => void search()}>{t.retry}</button></div>}
+            {(["notFound", "rate", "unavailable"] as State[]).includes(state) && <div role="alert"><p>{t[state as "notFound" | "rate" | "unavailable"]}</p><button type="button" onClick={() => void search(term)}>{t.retry}</button></div>}
             {state === "expired" && <p role="alert">{t.expired} <Link href="/login">{t.retry}</Link></p>}
             {state === "ready" && entry && <>
               {entry.searchedTerm !== entry.resolvedTerm && <p className={styles.inflection}>{t.plural.replace("{searched}", entry.searchedTerm).replace("{base}", entry.resolvedTerm)}</p>}
