@@ -4,7 +4,8 @@ import { createLedger } from "@/server/ai/budget";
 import type { AiCallDependencies } from "@/server/ai/call";
 import type { AiProvider, AiRequest, AiResponse } from "@/server/ai/provider";
 import { runWorkers, type WorkerEvent } from "@/server/ai/team/supervisor";
-import type { Packet } from "@/server/ai/team/types";
+import { briefFor, systemText } from "@/server/ai/team/brief";
+import { workerIds, type Packet } from "@/server/ai/team/types";
 import { createFakeProvider, fakeFailure, fakeReply } from "../support/fake-provider";
 
 const model = "claude-sonnet-5-6";
@@ -17,7 +18,7 @@ const packet: Packet = {
 };
 const judgment = (check: "key" | "explanation" | "evidence" | "level") => ({ itemId: "q1", check, verdict: "ok", evidence: check === "level" ? "" : "The cat is asleep.", detail: "Checked." });
 const replyFor = (request: AiRequest): AiResponse => {
-  const worker = String(request.system).match(/You are the (\w+) quiz reviewer/)?.[1];
+  const worker = workerIds.find(id => String(request.system).startsWith(systemText(briefFor(id))));
   const text = worker === "solver" ? { type: "report", answers: [{ itemId: "q1", correct: ["A"], evidence: "The cat is asleep.", detail: "Solved." }] } :
     { type: "report", judgments: (worker === "explainer" ? ["key", "explanation"] : worker === "source" ? ["evidence", "level"] : ["key", "explanation", "evidence", "level"]).map(check => judgment(check as "key" | "explanation" | "evidence" | "level")) };
   return { text: JSON.stringify(text), stopReason: "end_turn", usage: { inputTokens: 100, outputTokens: 100 } };
@@ -72,7 +73,7 @@ it("keeps a successful worker when another fails and includes failed-attempt spe
   const replies = ["{", "{", "{", JSON.stringify({ type: "report", answers: [{ itemId: "q1", correct: ["A"], evidence: "The cat is asleep.", detail: "Solved." }] })];
   let next = 0;
   const provider: AiProvider = { name: "mixed", async complete(request) {
-    if (String(request.system).includes("explainer")) return replyFor(request);
+    if (String(request.system) === systemText(briefFor("explainer"))) return replyFor(request);
     return { ...replyFor(request), text: replies[next++] ?? "{" };
   } };
   const shared = deps(provider);

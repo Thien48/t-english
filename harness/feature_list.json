@@ -18484,9 +18484,18 @@
       "verification_evidence": [],
       "blocked_reason": null,
       "existing_implementation": [
-        "FE/src/server/ai/call.ts",
-        "FE/src/server/ai/providers/claude-cli.ts",
-        "FE/src/server/ai/tools/study-tools.ts"
+        {
+          "path": "FE/src/server/ai/call.ts",
+          "observation": "One entry point for model calls with budget holds, timeout and retry; reused for every worker turn."
+        },
+        {
+          "path": "FE/src/server/ai/providers/claude-cli.ts",
+          "observation": "Local claude -p provider with JSON schema output; one user message, no tool use."
+        },
+        {
+          "path": "FE/src/server/ai/tools/study-tools.ts",
+          "observation": "Read-only find_word lookup with CEFR levels; reused by the source worker."
+        }
       ]
     }
   ]

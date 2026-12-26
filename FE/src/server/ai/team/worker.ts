@@ -16,24 +16,23 @@ const lookupSchema = z.strictObject({ type: z.literal("lookup"), words: z.array(
 const reportSchema = z.strictObject({ type: z.literal("report"), answers: z.array(answerSchema).optional(), judgments: z.array(judgmentSchema).optional() });
 type Action = z.infer<typeof lookupSchema> | z.infer<typeof reportSchema>;
 
-const flatSchema = z.strictObject({
-  type: z.enum(["lookup", "report"]),
-  words: lookupSchema.shape.words.optional(),
-  answers: z.array(answerSchema).optional(),
-  judgments: z.array(judgmentSchema).optional(),
-});
-const jsonSchema = (() => {
-  const schema = z.toJSONSchema(flatSchema);
+/** Only the fields this worker may use, so the model is never offered an action it does not have. */
+function jsonSchemaFor(brief: Brief) {
+  const report = brief.worker === "solver" ? { answers: z.array(answerSchema) } : { judgments: z.array(judgmentSchema) };
+  const schema = z.toJSONSchema(brief.tools.length
+    ? z.strictObject({ type: z.enum(["lookup", "report"]), words: lookupSchema.shape.words.optional(), judgments: z.array(judgmentSchema).optional() })
+    : z.strictObject({ type: z.literal("report"), ...report }));
   delete schema.$schema;
   return strictSchema(schema);
-})();
+}
 
 function parseAction(raw: unknown): Action | undefined {
   if (typeof raw !== "string" || raw.length > 24_000) return undefined;
   try {
     const value: unknown = JSON.parse(raw);
     if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
-    const fields = { ...value } as Record<string, unknown>;
+    // The model sometimes fills a field it does not use with an empty value.
+    const fields = Object.fromEntries(Object.entries(value).filter(([, entry]) => entry !== null && !(Array.isArray(entry) && entry.length === 0)));
     if (fields.type === "lookup") {
       delete fields.answers;
       delete fields.judgments;
@@ -150,7 +149,7 @@ export async function runWorker(deps: AiCallDependencies, brief: Brief, packet: 
     try {
       result = await callModel({ ...deps, ledger, attemptTimeoutMs: remaining, deadlineMs: remaining, retry: { ...deps.retry, policy: { maxRetries: 0, baseDelayMs: 0, maxDelayMs: 0, maxRetryAfterMs: 0 } } }, {
         model: options.model, maxOutputTokens: options.maxOutputTokens ?? 2048, ...(options.effort ? { effort: options.effort } : {}),
-        system: systemText(brief), messages: [{ role: "user", content: `<quiz_data>\n${data}\n</quiz_data>` }], jsonSchema,
+        system: systemText(brief), messages: [{ role: "user", content: `<quiz_data>\n${data}\n</quiz_data>` }], jsonSchema: jsonSchemaFor(brief),
       }, { traceId: options.traceId ?? `ai-017-${brief.worker}-${startedAt}-${turn}`, feature: "ai-017" });
     } catch { return failed("provider_failed"); }
     if (result.status === "budget_exhausted") return failed("budget_exhausted");

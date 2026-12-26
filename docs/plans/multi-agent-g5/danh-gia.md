@@ -40,4 +40,19 @@ Không đủ thì kết luận là dùng một agent. Mẫu nhỏ, đề do AI s
 
 ## 5. Kết quả
 
-Chưa đo.
+### Dev (12 câu, 1 lần, 2026-12-26)
+
+| | Tìm được lỗi | Báo nhầm câu sạch | Token so với A |
+| --- | --- | --- | --- |
+| A | 8/8 | 1/4 | 1x |
+| B | 8/8 | 1/4 | 3,00x |
+| C | 8/8 | 0/4 | 1,60x |
+
+- **Dấu hiệu chạm trần:** A đã tìm hết lỗi. Nếu holdout cũng vậy thì C không thể hơn A 10 điểm. Ngưỡng ở mục 4 vẫn giữ nguyên.
+- **Câu báo nhầm `d3-1` là lỗi của bộ dữ liệu:** ghi chú viết "chị/em gái chỉ biết sau này", bài không nói vậy. Đã sửa `d3-1`, và sửa `h7-1` có cùng kiểu lỗi, **trước khi holdout được chạy lần nào**. Số dev ở trên là của bản trước khi sửa.
+- Prompt không chỉnh thêm sau dev, và đã khoá bằng mã băm trong [ai-017-prompt-lock.txt](../../reviews/ai-017-prompt-lock.txt).
+- Chi tiết: [báo cáo](../../reviews/ai-017-dev.md), [nhật ký quyết định](../../reviews/ai-017-dev-decisions.jsonl).
+
+### Holdout
+
+Chưa chạy, chờ người đọc lại nhãn: [ai-017-labels.md](../../reviews/ai-017-labels.md).

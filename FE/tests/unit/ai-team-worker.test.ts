@@ -49,7 +49,9 @@ it("isolates the solver and escapes hostile packet data", async () => {
   const data = JSON.parse(prompt.split("\n")[1]);
   expect(data.packet.passage).toContain(hostile);
   expect(JSON.stringify(data.packet.items)).not.toMatch(/key|explanation|note|quote|level/);
-  expect(packetView("source", packet)).not.toHaveProperty("level");
+  expect(packetView("solver", packet)).not.toHaveProperty("level");
+  expect(packetView("source", packet)).toMatchObject({ level: "B1", items: [{ key: "A", quote: packet.items[0].quote }] });
+  expect(JSON.stringify(packetView("source", packet))).not.toMatch(/explanation|note/);
 });
 
 it("validates coverage, rejects extra actions, and corrects one invalid output", async () => {
@@ -63,6 +65,9 @@ it("validates coverage, rejects extra actions, and corrects one invalid output",
   expect(result).toMatchObject({ status: "failed", reason: "invalid_output", turns: 3 });
   expect(tools.call).not.toHaveBeenCalled();
   expect(String(provider.calls[1].messages[0].content)).toContain("Invalid action");
+  const padded = setup([action({ type: "report", answers: [answer], judgments: [], words: [] })]);
+  expect((await runWorker(padded.deps, briefFor("solver"), packet, { model })).status).toBe("ok");
+  expect(JSON.stringify(padded.provider.calls[0].jsonSchema)).not.toMatch(/lookup|judgments/);
   const recovered = setup([action({ type: "report", answers: [], judgments: [] }), report("solver")]);
   expect((await runWorker(recovered.deps, briefFor("solver"), packet, { model })).status).toBe("ok");
 });
