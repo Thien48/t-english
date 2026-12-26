@@ -1,5 +1,11 @@
 # Session handoff
 
+## AI-016 (2026-12-26)
+
+- Completed on `wip/ai-016`, committed and pushed at the owner's request. Docs: `docs/plans/agent-g4/`, `docs/ai-agent-checklist.md`.
+- Open defect: a denied save leaves the step neither done nor failed, so the run can end `no_progress`. AIM submission not done.
+
+
 - 2026-12-25, writing-correction 1.2.0 re-evaluated (uncommitted on wip/ai-010): trigger 1.00/1.00, outcome-v2 30/30 vs 28/30, behaviour 7/8 plus one follow-up. V3 review covers 1.1.0 only. Portal G2 links still point at 38afa34.
 - 2026-12-25, AI-008 (G2): skill 1.1.0 passes trigger (1.00/1.00, 34 prompts) and the frozen 30-case outcome set (29 vs 27), uncommitted on wip/ai-010; checklist in docs/ai-skill-checklist.md. Owner moved AC2 to the 30-case set; V1-V3 evidence recorded (V3 is a Codex review); AI-008 completed.
 - 2026-12-24, AI-015 completed (four-part writing coach, prompt experiment), uncommitted on wip/ai-010: level exact 25, 29, 24 of 36 for short, guidance, examples; examples changed style, not accuracy (docs/reviews/ai-015-coach-eval.md). No route or UI. Next idea, not authorized: a prompt with guidance and examples together, B2 and C1 examples included, on new texts.

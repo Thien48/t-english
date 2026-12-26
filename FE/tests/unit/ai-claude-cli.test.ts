@@ -263,6 +263,13 @@ describe("claude-cli: effort and structured output (AI-006)", () => {
     expect(spawned[1]!.env).not.toHaveProperty("CLAUDE_CODE_ALWAYS_ENABLE_EFFORT");
   });
 
+  it("reads a complete structured answer reported as tool_use as a finished turn, and nothing else", () => {
+    const answered = result({ stop_reason: "tool_use", structured_output: { status: "no_errors" } });
+    expect(parseCliResult(answered, true).stopReason).toBe("end_turn");
+    expect(parseCliResult(result({ stop_reason: "tool_use" }), true).stopReason).toBe("tool_use");
+    expect(parseCliResult(answered).stopReason).toBe("tool_use");
+  });
+
   it("passes the schema and takes the answer from structured_output, never from the closing remark", async () => {
     const { provider, spawned } = build(result({ result: "Submitted.", structured_output: { status: "no_errors" } }));
     await expect(provider.complete({ ...request, jsonSchema: schema })).resolves.toMatchObject({ text: '{"status":"no_errors"}', stopReason: "end_turn" });

@@ -27,7 +27,7 @@ const hostedMarkers = ["CI", "VERCEL", "KUBERNETES_SERVICE_HOST", "AWS_LAMBDA_FU
  * CLI versions on which the live canary passed (tests/unit/ai-claude-cli-live.test.ts). The switch that stops `@path` in a prompt
  * from reading local files is undocumented, so an unknown version is refused rather than trusted.
  */
-export const verifiedCliVersions: readonly string[] = ["2.1.112"];
+export const verifiedCliVersions: readonly string[] = ["2.1.112", "2.1.352"];
 
 const defaultTimeoutMs = 55_000; // below the harness's 60 s, so the process is killed before the harness stops waiting
 const defaultMaxBudgetUsd = 0.05;
@@ -143,7 +143,9 @@ export const parseCliResult = (stdout: string, structured = false): AiResponse =
   if (typeof text !== "string" || !tokens || typeof result.stop_reason !== "string" || !stopReasons.has(result.stop_reason)) {
     throw new AiProviderError("unknown", undefined, cost);
   }
-  return { text, usage: tokens, stopReason: result.stop_reason as AiStopReason, ...reported };
+  // Newer CLIs report `tool_use` for a complete structured answer, because it arrives through their StructuredOutput tool.
+  const stopReason = structured && text !== "" && result.stop_reason === "tool_use" ? "end_turn" : result.stop_reason;
+  return { text, usage: tokens, stopReason: stopReason as AiStopReason, ...reported };
 };
 
 export function createClaudeCliProvider(options: ClaudeCliOptions): AiProvider {

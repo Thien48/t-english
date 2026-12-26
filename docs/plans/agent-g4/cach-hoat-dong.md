@@ -1,0 +1,106 @@
+# Agent lập kế hoạch ôn tập chạy thế nào
+
+Viết cho bạn đọc để hiểu và giải thích được khi bị hỏi. Code nằm trong `FE/src/server/ai/agent/`.
+
+## 1. Một câu
+
+Code của mình giữ vòng lặp; model chỉ trả lời "bước tiếp theo làm gì" dưới dạng JSON, còn code quyết định có cho làm không và khi nào dừng.
+
+## 2. Một lượt đi qua đâu
+
+```
+Đầu vào (mục tiêu + lỗi viết)
+   │
+   ▼
+context.ts   gói trạng thái thành 1 prompt (nén nếu dài)
+   │
+   ▼
+call.ts → claude -p      kill switch, ngân sách, timeout, trace
+   │        trả về 1 hành động JSON
+   ▼
+actions.ts   kiểm tra bằng zod ── sai định dạng ──► báo lại cho model
+   │
+   ▼
+loop.ts      plan | tool | finish | escalate
+   │
+   ▼
+checkpoint.ts  ghi state.json
+   │
+   └── chưa có lý do dừng thì quay lại đầu
+```
+
+Bốn hành động:
+
+| Hành động | Nghĩa | Code kiểm gì |
+| --- | --- | --- |
+| `plan` | Lập danh sách bước | Tối đa 8 bước; mỗi lỗi phải có ít nhất một bước cần kết quả tool |
+| `tool` | Gọi một công cụ | Đúng tên, đúng tham số; lưu từ phải được người duyệt |
+| `finish` | Báo xong, kèm tóm tắt | Mọi `done_when` phải đạt, nếu không thì bị từ chối |
+| `escalate` | Chuyển cho người | Kèm câu hỏi hoặc lý do |
+
+## 3. Ví dụ thật: "lưu từ library"
+
+Lấy từ lượt chạy thử đầu tiên (kịch bản `save-approved`):
+
+1. Model trả JSON thừa trường `args` → bị từ chối.
+2. `plan`: bước 1 tra "library", bước 2 lưu "library".
+3. `tool find_word {query: "library"}` → có kết quả → bước 1 đạt.
+4. `tool save_word {word: "library"}` → hỏi duyệt → code tự sinh khoá idempotency → ghi file → bước 2 đạt.
+5. `finish` → cổng hoàn thành kiểm cả hai bước → thoát `completed`.
+
+Model không bao giờ tự nói "đã xong" mà được tin: bước chỉ đạt khi code thấy kết quả tool.
+
+## 4. Sáu cái khung an toàn
+
+**Đường thoát (A01, AG02).** Mọi lượt chạy kết thúc bằng đúng một lý do:
+
+| Lý do | Khi nào |
+| --- | --- |
+| `completed`, `escalated` | Xong, hoặc cần người |
+| `step_cap` | Đủ 12 lượt model |
+| `cost_budget`, `budget_exhausted` | Hết trần của lượt chạy, hoặc trần chung |
+| `wall_clock` | Quá 5 phút |
+| `no_progress` | Lặp lại đúng một lệnh tool, hoặc 3 lượt không đạt thêm điều kiện nào |
+| `max_tokens`, `refusal`, `schema_enforcement_failed`, `unexpected_stop` | Model dừng bất thường |
+| `invalid_action` | 3 lần liên tiếp sai định dạng hoặc bị từ chối |
+| `disabled`, `provider_failed` | Kill switch, hoặc gọi model lỗi |
+
+**Kế hoạch (AG06).** Mỗi bước có `done_when` thuộc một trong: `word_found`, `sound_explained`, `word_saved`, `summary_mentions`, `weakness_remembered`. Tool lỗi 2 lần thì bước `failed`, model phải lập lại kế hoạch (tối đa 2 lần).
+
+**Checkpoint (AG09).** Sau mỗi lượt ghi `runs/<runId>/state.json` bằng cách ghi file tạm rồi đổi tên. Trước khi lưu từ, ý định lưu được ghi trước. Nếu máy tắt giữa chừng, `resume` dùng lại đúng khoá idempotency nên không lưu hai lần.
+
+**Ngữ cảnh (AG05).** Prompt có ngân sách 24.000 ký tự. Vượt 75% thì kết quả tool cũ rút còn một dòng, hai kết quả mới nhất giữ nguyên. Phần system không đổi một byte nên được cache.
+
+**Bộ nhớ (AG08).** `memory_read` / `memory_write`, mỗi người một file. `userId` do code gọi đặt, model không chọn được. Cùng khoá thì ghi đè, tối đa 24 ghi chú, từ chối nội dung giống mật khẩu hoặc token.
+
+**Luật bắt buộc (A06).** Trong agent: cổng hoàn thành và duyệt trước khi ghi. Trong repo: `.claude/hooks/guard.mjs` chặn sửa migration cũ và hỏi lại trước `git commit` / `git push`.
+
+## 5. Mức tự chủ (AG01)
+
+L2: tự đọc và tra, ghi vào danh sách ôn thì người duyệt. Ngoại lệ: ghi chú bộ nhớ không cần duyệt. Chi tiết: `docs/decisions/0012-ai-016-study-agent.md`.
+
+## 6. Tự chạy thử
+
+Không gọi model (dùng model giả):
+
+```
+cd FE && npm test -- tests/unit/ai-agent
+```
+
+Chạy thật một vài kịch bản (tính vào gói Claude, kết quả nằm trong `tmp/ai-016/`):
+
+```
+cd FE && AI_LIVE_AGENT=1 AI_AGENT_SCENARIOS=simple,memory npm test -- tests/unit/ai-agent-live.test.ts
+```
+
+Bỏ `AI_AGENT_SCENARIOS` thì chạy đủ 10 kịch bản và ghi đè hai file trong `docs/reviews/`.
+
+## 7. Câu người chấm có thể hỏi
+
+**Sao không để `claude -p` tự làm vòng lặp?** Khi đó trần, checkpoint và cổng hoàn thành không nằm trong code của mình.
+
+**Sao đây là agent mà không phải workflow?** Model chọn bước tiếp theo dựa trên kết quả vừa nhận, ví dụ đọc bộ nhớ rồi mới lập kế hoạch. Nhưng trên 10 kịch bản, workflow cố định làm không kém (10/10 so với 9/10): bài toán này chưa thật sự cần agent. Nói thẳng như vậy tốt hơn cố bảo vệ.
+
+**Chống prompt injection thế nào?** Dữ liệu nằm trong thẻ `study_data` đã được escape, và thao tác ghi cần duyệt. Đó là giảm rủi ro, không phải chặn được hết.
+
+**Cái gì chưa được chứng minh bằng lượt chạy thật?** Nén ngữ cảnh, replan, resume sau khi ngắt, và phần lớn đường thoát: chỉ có test với model giả.

@@ -1,0 +1,273 @@
+import "server-only";
+import { createHash } from "node:crypto";
+import { z } from "zod";
+import { createLedger, type Ledger } from "../budget";
+import { callModel, type AiCallDependencies } from "../call";
+import { AiProviderError, type AiEffort } from "../provider";
+import type { ToolSet } from "../tool-loop";
+import { actionJsonSchema, parseAction, type Action } from "./actions";
+import { loadCheckpoint, maxTurns, writeCheckpoint, type AgentExit, type AgentState } from "./checkpoint";
+import { systemText, userPrompt } from "./context";
+import { foldWord, inputSchema, makePlan, satisfied, type Step, type ToolRecord } from "./plan";
+
+import { emitEvent, exitEvent, type AgentEvent, type EventSink } from "./trace";
+
+export { exitReasons } from "./checkpoint";
+export type { AgentExit, AgentState } from "./checkpoint";
+
+export type AgentOptions = {
+  directory: string; runId: string; model: string; promptBudget?: number; maxOutputTokens?: number; effort?: AiEffort;
+  onEvent?: EventSink;
+  approve: (word: string) => boolean | Promise<boolean>;
+};
+type RunOptions = AgentOptions & { input: unknown; wallClockMs?: number; costLimitMicroUsd?: number };
+export type AgentResult = { exit: AgentExit; state: AgentState };
+const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
+
+function signature(name: string, args: Record<string, unknown>) {
+  // JSON object order is immaterial, including inside future tools' nested arguments.
+  const canonical = JSON.stringify([name, args], (_key, value: unknown) =>
+    value && typeof value === "object" && !Array.isArray(value)
+      ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0))
+      : value);
+  return sha256(canonical);
+}
+
+export async function runAgent(deps: AiCallDependencies, tools: ToolSet, options: RunOptions): Promise<AgentResult> {
+  const startedAt = deps.now();
+  const state: AgentState = {
+    version: 1, systemHash: sha256(systemText(tools)), revision: 0, runId: options.runId, input: inputSchema.parse(options.input), startedAt,
+    deadline: startedAt + z.int().min(0).max(2_147_483_647).parse(options.wallClockMs ?? 300_000),
+    costLimitMicroUsd: options.costLimitMicroUsd ?? 200_000, costMicroUsd: 0, turns: 0, replans: 0,
+    invalidStreak: 0, idleTurns: 0, steps: [], records: [], pendingSave: null, observation: "", exit: null,
+  };
+  writeCheckpoint(options.directory, state, true);
+  return drive(deps, tools, options, state);
+}
+
+export async function resume(deps: AiCallDependencies, tools: ToolSet, options: AgentOptions): Promise<AgentResult> {
+  return drive(deps, tools, options, loadCheckpoint(options.directory, options.runId));
+}
+
+function invalid(state: AgentState, observation: string) {
+  state.observation = observation;
+  if (++state.invalidStreak >= 3) state.exit = { reason: "invalid_action" };
+}
+
+function recordTool(state: AgentState, step: Step | undefined, record: ToolRecord) {
+  state.records.push(record);
+  state.observation = record.isError ? "Tool error. See the latest tool result." : "Tool returned a result.";
+  if (step && record.isError && ++step.attempts === 2) {
+    step.status = "failed";
+    state.observation = "Step failed. Submit a new plan, keeping completed steps.";
+    if (state.replans === 2) state.exit = { reason: "escalated", detail: "A step failed after two replans. Please review the plan and tool errors." };
+  }
+}
+
+function executeTool(state: AgentState, tools: ToolSet, step: Step | undefined, name: string, args: Record<string, unknown>, key: string) {
+  let outcome: ReturnType<ToolSet["call"]>;
+  try {
+    outcome = tools.definitions.some(tool => tool.name === name) ? tools.call(name, args) : { isError: true, text: "Unknown tool." };
+  } catch { outcome = { isError: true, text: "Tool execution failed." }; }
+  if (outcome.text.length > 16_384) outcome = { isError: true, text: "Tool result exceeds the size limit. Request a smaller result." };
+  recordTool(state, step, { name, stepId: step?.id ?? "pre-plan", signature: key, ...outcome });
+}
+
+function executePendingSave(state: AgentState, tools: ToolSet) {
+  const { stepId, word, signature: key } = state.pendingSave!;
+  const args = { word, idempotency_key: sha256(state.runId + stepId) };
+  executeTool(state, tools, state.steps.find(step => step.id === stepId)!, "save_word", args, key);
+  state.pendingSave = null;
+}
+
+// Also bound a human approval callback or a provider that ignores cancellation.
+async function withinDeadline<T>(remaining: number, work: (signal: AbortSignal) => Promise<T>, attempt?: AbortSignal): Promise<T> {
+  if (remaining <= 0 || attempt?.aborted) throw new AiProviderError("timeout");
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  const interrupted = new Promise<never>((_, reject) => {
+    controller.signal.addEventListener("abort", () => reject(new AiProviderError("timeout")), { once: true });
+  });
+  const timer = setTimeout(cancel, remaining);
+  attempt?.addEventListener("abort", cancel, { once: true });
+  try { return await Promise.race([interrupted, work(controller.signal)]); }
+  finally {
+    clearTimeout(timer);
+    attempt?.removeEventListener("abort", cancel);
+  }
+}
+
+async function applyAction(action: Action, state: AgentState, tools: ToolSet, options: AgentOptions, now: () => number) {
+  if (action.type === "escalate") {
+    state.exit = { reason: "escalated", detail: action.reason };
+    return;
+  }
+  const failed = state.steps.some(step => step.status === "failed");
+  if (action.type === "plan") {
+    if (state.steps.length && !failed) return invalid(state, "A plan already exists. Continue the current plan.");
+    const next = makePlan(state.input, state.steps, action.steps);
+    if (typeof next === "string") return invalid(state, next);
+    if (failed) state.replans++;
+    state.steps = next;
+    state.invalidStreak = 0;
+    state.observation = "Plan accepted.";
+    return;
+  }
+  // Reading earlier notes changes nothing, and a plan may depend on what they say.
+  if (!state.steps.length && action.type === "tool" && action.name === "memory_read") {
+    const key = signature(action.name, action.args);
+    if (state.records.some(record => record.signature === key)) { state.exit = { reason: "no_progress" }; return; }
+    state.invalidStreak = 0;
+    return executeTool(state, tools, undefined, action.name, action.args, key);
+  }
+  if (!state.steps.length || failed) return invalid(state, "Submit a valid plan before continuing.");
+  if (action.type === "finish") {
+    if (!state.steps.every(step => satisfied(step.doneWhen, state.records, action.summary)))
+      return invalid(state, "Cannot finish. Check the unsatisfied conditions and required summary words.");
+    state.exit = { reason: "completed", summary: action.summary };
+    return;
+  }
+  const step = state.steps.find(item => item.status === "pending" && item.doneWhen.type !== "summary_mentions");
+  if (!step) return invalid(state, "The remaining conditions require a finish summary.");
+  state.invalidStreak = 0;
+  const args = { ...action.args };
+  if (action.name === "save_word") delete args.idempotency_key;
+  const key = signature(action.name, args);
+  if (state.records.some(record => record.signature === key)) {
+    state.exit = { reason: "no_progress" };
+    return;
+  }
+  if (action.name !== "save_word") return executeTool(state, tools, step, action.name, args, key);
+
+  const deny = (message: string) => recordTool(state, step, { stepId: step.id, name: action.name, signature: key, isError: true, text: message });
+  const target = step.doneWhen;
+  if (target.type !== "word_saved" || typeof args.word !== "string" || foldWord(args.word) !== foldWord(target.word) ||
+    Object.keys(args).length !== 1) return deny("save_word requires only the current word_saved target.");
+  let approved: boolean;
+  try { approved = await withinDeadline(state.deadline - now(), async () => options.approve(target.word)); }
+  catch (error) {
+    if (error instanceof AiProviderError && error.kind === "timeout") { state.exit = { reason: "wall_clock" }; return; }
+    return deny("Approval could not be obtained.");
+  }
+  if (now() >= state.deadline) { state.exit = { reason: "wall_clock" }; return; }
+  if (approved !== true) return deny("Approval denied for this word.");
+  state.pendingSave = { stepId: step.id, word: target.word, signature: key };
+  writeCheckpoint(options.directory, state);
+  executePendingSave(state, tools);
+}
+
+function updateProgress(state: AgentState, acceptedPlan: boolean) {
+  const summary = state.exit?.reason === "completed" ? state.exit.summary : "";
+  const completed = new Set(state.steps.filter(step => step.status === "done").map(step => JSON.stringify(step.doneWhen)));
+  let progress = false;
+  for (const step of state.steps) {
+    if (step.status === "pending" && satisfied(step.doneWhen, state.records, summary)) {
+      step.status = "done";
+      if (!completed.has(JSON.stringify(step.doneWhen))) progress = true;
+    }
+  }
+  if (!state.steps.length || state.exit) return;
+  if (progress || acceptedPlan) state.idleTurns = 0;
+  else if (++state.idleTurns >= 3) state.exit = { reason: "no_progress" };
+}
+
+async function drive(deps: AiCallDependencies, tools: ToolSet, options: AgentOptions, state: AgentState): Promise<AgentResult> {
+  if (state.exit) {
+    emitEvent(options.onEvent, exitEvent(state, state.exit, deps.now()));
+    return { exit: state.exit, state };
+  }
+  const system = systemText(tools);
+  if (sha256(system) !== state.systemHash) throw new Error("Run tool definitions or system rules changed");
+  const jsonSchema = actionJsonSchema(tools);
+  const remaining = () => state.deadline - deps.now();
+  // Mirror actual holds and settlements, including retries, against this checkpointed run's own cap.
+  const local = createLedger({ prices: deps.ledger.prices, runCapMicroUsd: state.costLimitMicroUsd,
+    totalCapMicroUsd: state.costLimitMicroUsd, totalSpentMicroUsd: state.costMicroUsd });
+  let costDenied = false;
+  const ledger: Ledger = {
+    prices: deps.ledger.prices, snapshot: () => deps.ledger.snapshot(),
+    reserve(amount) {
+      if (remaining() <= 0) return null;
+      const runHold = local.reserve(amount);
+      if (!runHold) { costDenied = true; return null; }
+      const sharedHold = deps.ledger.reserve(amount);
+      if (!sharedHold) { runHold.release(); return null; }
+      return {
+        settle(...args) { runHold.settle(...args); return sharedHold.settle(...args); },
+        release(cost) { runHold.release(cost); sharedHold.release(cost); },
+        settleWorstCase(cost) { runHold.settleWorstCase(cost); sharedHold.settleWorstCase(cost); },
+      };
+    },
+  };
+  const boundedDeps: AiCallDependencies = {
+    ...deps, ledger,
+    retry: { ...deps.retry, sleep: ms => deps.retry.sleep(Math.max(0, Math.min(remaining(), ms))) },
+    provider: { name: deps.provider.name, complete: (request, attempt) =>
+      withinDeadline(remaining(), signal => deps.provider.complete(request, signal), attempt) },
+  };
+
+  while (!state.exit) {
+    let turn: AgentEvent | undefined;
+    let prompt: string | null;
+    if (remaining() <= 0) state.exit = { reason: "wall_clock" };
+    else if (state.pendingSave) {
+      if (!deps.readConfig().enabled) state.exit = { reason: "disabled" };
+      else {
+        executePendingSave(state, tools);
+        updateProgress(state, false);
+      }
+    } else if (state.turns >= maxTurns) state.exit = { reason: "step_cap" };
+    else if (state.costMicroUsd >= state.costLimitMicroUsd) state.exit = { reason: "cost_budget" };
+    else if ((prompt = userPrompt(state, options.promptBudget)) === null)
+      state.exit = { reason: "escalated", detail: "The study task exceeds the prompt budget after compaction. Reduce the input or increase the budget." };
+    else {
+      const started = deps.now();
+      const costBefore = state.costMicroUsd;
+      const recordsBefore = state.records.length;
+      let action: Action | undefined;
+      let parsed = false;
+      let actionError: string | null = null;
+      const result = await callModel(boundedDeps, {
+        model: options.model, effort: options.effort, maxOutputTokens: options.maxOutputTokens ?? 2048,
+        jsonSchema, system, messages: [{ role: "user", content: prompt }],
+      }, { traceId: state.runId, feature: "study-planner" });
+      state.turns++;
+      state.costMicroUsd = local.snapshot().totalSpentMicroUsd;
+      if (remaining() <= 0) state.exit = { reason: "wall_clock" };
+      else if (costDenied || state.costMicroUsd >= state.costLimitMicroUsd) state.exit = { reason: "cost_budget" };
+      else if (result.status === "failed") state.exit = { reason: result.kind === "refusal" ? "refusal" : "provider_failed" };
+      else if (result.status !== "ok") state.exit = { reason: result.status };
+      else if (result.budgetStatus === "budget_exhausted") state.exit = { reason: "budget_exhausted" };
+      else if (result.response.stopReason !== "end_turn") {
+        const stop = result.response.stopReason;
+        state.exit = { reason: stop === "max_tokens" || stop === "refusal" || stop === "schema_enforcement_failed" ? stop : "unexpected_stop" };
+      } else {
+        parsed = true;
+        action = parseAction(result.response.text);
+        const previousPlan = state.steps;
+        if (action) await applyAction(action, state, tools, options, deps.now);
+        else invalid(state, "Invalid action. Return exactly the fields for one action from the schema.");
+        const record = state.records[recordsBefore];
+        if (record?.isError) actionError = record.text;
+        else if (!action) actionError = "Sai định dạng: " + result.response.text.slice(0, 220);
+        else if (state.invalidStreak > 0 && !state.exit) actionError = state.observation;
+        updateProgress(state, state.steps !== previousPlan);
+      }
+      const failure = state.exit && !["completed", "escalated"].includes(state.exit.reason) ? state.exit.reason : null;
+      const error = actionError ?? (result.status === "failed" ? result.kind : failure);
+      turn = { kind: "turn", runId: state.runId, turn: state.turns,
+        action: action?.type ?? (parsed ? "invalid" : null),
+        toolName: action?.type === "tool" ? action.name : null, toolArgs: action?.type === "tool" ? action.args : null,
+        ok: error === null, error: error?.slice(0, 240) ?? null, stopReason: result.status === "ok" ? result.response.stopReason : null,
+        exitReason: state.exit?.reason ?? null, tokens: result.status === "ok" ? result.response.usage : null,
+        costMicroUsd: state.costMicroUsd - costBefore, durationMs: deps.now() - started };
+    }
+    // The saved intent is only executable while the run is active.
+    if (state.exit) state.pendingSave = null;
+    if (!state.exit && state.turns >= maxTurns) state.exit = { reason: "step_cap" };
+    writeCheckpoint(options.directory, state);
+    if (turn) emitEvent(options.onEvent, { ...turn, exitReason: state.exit?.reason ?? null });
+  }
+  emitEvent(options.onEvent, exitEvent(state, state.exit, deps.now()));
+  return { exit: state.exit, state };
+}

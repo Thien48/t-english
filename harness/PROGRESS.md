@@ -758,3 +758,10 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 - Skill edited by the owner; copies synced. Trigger 1.00/1.00, outcome-v2 30/30 vs 28/30 (regression check), behaviour 7/8 (one wrong expectation) plus follow-up b9 passed. Harness now stores answers and has a behaviour mode. AI-008 V1 and V2 evidence recorded.
 - outcome-v3 (50 longer cases, owner-reviewed gold): 1.2.0 50/50, 1.1.1 50/50, no skill 48/50; no measurable difference.
 - outcome-v3 on gpt-6-astra (Codex): not complete, usage limit (1.2.0 50/50; 1.1.1 12 scored; no skill 0). Resume with EVAL_RESUME, see docs/reviews/ai-008-skill-eval.md.
+
+## 2026-12-26 AI-016 study-planner agent (G4)
+
+- Owner approved `docs/plans/agent-g4/README.md`. Branch `wip/ai-016`. Codex wrote slices 1 to 3 (astra, then gpt-6-sol high at the owner's request); Claude reviewed, fixed, wrote the hook and ran the live checks.
+- Claude CLI 2.1.352 qualified by the canary; the adapter now maps its structured `tool_use` stop to `end_turn`.
+- 397 AI tests, typecheck and lint pass. Live: 8/10, then 9/10 after fixes; fixed workflow 10/10. Evidence in `harness/feature_list.json`.
+- Codex levels in `harness/dispatch.config.json` are now gpt-6-sol (medium, medium, high) at the owner's request.
