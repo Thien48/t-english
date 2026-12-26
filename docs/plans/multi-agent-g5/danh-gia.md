@@ -55,4 +55,30 @@ Không đủ thì kết luận là dùng một agent. Mẫu nhỏ, đề do AI s
 
 ### Holdout
 
-Chưa chạy, chờ người đọc lại nhãn: [ai-017-labels.md](../../reviews/ai-017-labels.md).
+36 câu, 2 lần chạy, 2026-12-26, prompt đã khoá. Không worker nào lỗi.
+
+| | Tìm được lỗi | Báo nhầm câu sạch | Token | Chi phí | Thời gian |
+| --- | --- | --- | --- | --- | --- |
+| A | 48/48 | 0/24 | 1x | 0,45 USD | 190 s |
+| B | 48/48 | 0/24 | 3,04x | 1,37 USD | 208 s |
+| C | 48/48 | 0/24 | **1,77x** | 0,72 USD (1,59x) | **144 s** |
+
+| Ngưỡng ở mục 4 | Kết quả |
+| --- | --- |
+| C hơn A ít nhất 10 điểm | **Không đạt** (0 điểm) |
+| Báo nhầm không tăng quá 5 điểm | Đạt |
+| Không thua B | Đạt |
+
+**Kết luận: với bài này, dùng một agent.** Ba worker cho cùng chất lượng mà tốn hơn 77% token. Lợi ích duy nhất thấy được là nhanh hơn khoảng 24%.
+
+**Đọc con số cho đúng:**
+
+- **Phép đo chạm trần.** A đã đạt 100% nên không phương án nào có thể hơn. Kết quả nói rằng bộ đề này không cần nhiều agent; nó không chứng minh nhiều agent vô ích với đề khó hơn.
+- Lỗi do AI cài, mỗi câu một lỗi khá rõ, và mỗi đề chỉ có 4 câu. Đề thật có thể khó hơn.
+- Chủ dự án yêu cầu chạy holdout nhưng chưa xác nhận đã đọc từng nhãn trong [ai-017-labels.md](../../reviews/ai-017-labels.md).
+- Dự đoán token 3x là sai: thực tế 1,77x, vì mỗi worker viết ít hơn.
+- Các worker không mâu thuẫn lần nào. Cổng bằng chứng loại một nhận định: worker báo từ "apprentices" quá khó, nhưng không có kết quả tra cho đúng dạng từ đó (`h8-1`).
+
+**Muốn đo lại cho có ý nghĩa:** cần bộ đề mà một agent bắt đầu bỏ sót, ví dụ 8 câu mỗi đề, bài dài hơn, hoặc lỗi lấy từ đề AI soạn thật. Đó là một phép đo mới, với ngưỡng chốt lại từ đầu và ghi rõ lý do đổi.
+
+Chi tiết: [báo cáo](../../reviews/ai-017-holdout.md), [nhật ký quyết định](../../reviews/ai-017-holdout-decisions.jsonl), [đầu ra thô](../../reviews/ai-017-holdout-runs.jsonl).

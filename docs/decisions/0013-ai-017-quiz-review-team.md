@@ -1,6 +1,6 @@
 # ADR 0013: Tổ soát đề ba worker (AI-017)
 
-Ngày 2026-12-26. Trạng thái: chấp nhận cho thử nghiệm trên máy dev. Việc có dùng thật hay không do kết quả holdout quyết định.
+Ngày 2026-12-26. Trạng thái: thử nghiệm xong. **Kết quả holdout: không hơn một agent, nên sản phẩm dùng một agent.** Code tổ worker giữ lại để học và đo lại.
 
 ## Bối cảnh
 
@@ -17,7 +17,7 @@ Chọn **supervisor bằng code với ba worker**, sâu một tầng.
 | Phân cấp | trên 3x | Chỉ có ba việc, thêm tầng không thêm giá trị |
 | Handoffs | 1–2x | Ngữ cảnh truyền tiếp nên worker giải đề sẽ thấy đáp án |
 
-Đo trên dev: 1,60x, thấp hơn dự đoán. Mỗi worker viết ít hơn, và hai trong ba worker chỉ cần một lượt gọi.
+Đo được: 1,60x trên dev, 1,77x trên holdout, thấp hơn dự đoán. Mỗi worker viết ít hơn, và hai trong ba worker chỉ cần một lượt gọi.
 
 Supervisor không gọi model, vì cách chia việc luôn giống nhau. Nếu sau này phải tự chọn worker theo từng đề thì mới cần xem lại.
 
@@ -43,6 +43,8 @@ Dự án dùng MCP cho `find_word` và các tool học (AI-009). Ba worker ở �
 - Chữ của worker không bao giờ vào phần system hay vào prompt của worker khác. Câu nhắc khi thử lại là câu cố định trong code.
 - Worker chỉ có `find_word` (chỉ đọc) và không có hành động giao việc.
 - Nhận định về câu hoặc mục không được giao thì bị bỏ qua.
+
+Rủi ro còn lại: đề chèn lệnh có thể thuyết phục worker trả lời "ok", và khi mọi worker cùng nói "ok" thì lỗi bị bỏ sót mà không có dấu hiệu gì. Chưa đo tỉ lệ này. Phải đo trước khi soát đề từ nguồn ngoài.
 
 ## Hệ quả
 
