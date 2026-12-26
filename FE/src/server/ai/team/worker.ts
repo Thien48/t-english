@@ -53,7 +53,7 @@ export type WorkerOptions = Readonly<{
 const emptyUsage = () => ({ inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0 });
 
 /** Account for a worker's own reservations while retaining the shared ledger's atomic cap. */
-function measuredLedger(inner: Ledger, addCost: (cost: number) => void): Ledger {
+export function measuredLedger(inner: Ledger, addCost: (cost: number) => void): Ledger {
   return {
     prices: inner.prices,
     snapshot: () => inner.snapshot(),

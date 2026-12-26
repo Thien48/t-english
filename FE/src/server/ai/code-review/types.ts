@@ -32,6 +32,8 @@ export type Merged = Readonly<{ file: string; line: number; severity: Finding["s
 
 export const labelSchema = z.strictObject({
   id: idSchema, file: z.string(), line: z.int().min(1), why: z.string(),
+  /** Other lines where the same defect can fairly be reported, fixed before any run. */
+  also: z.array(z.int().min(1)).default([]),
   /** The test that fails because of this defect. */
   test: z.string(),
 });
