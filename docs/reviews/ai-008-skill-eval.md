@@ -95,3 +95,69 @@ Limits: one run per case, a two-case margin. Both arms failed `hold-84` with one
 is not shown which one. If it is "a fresh fish" (removed from the gold in review), the original gold would have passed both arms
 there, and the margin would still be two. The skill did not load in 6 of 30 cases. The seven refused calls were in cases that still
 passed; the commands are not stored. The 34 development cases, which 1.0.0 lost 33 to 34, were not rerun.
+
+## Version 1.2.0 (2026-12-25, release evaluation)
+
+`claude-sonnet-5-6`, effort `low`, Claude Code 2.1.112 on macOS, one run per prompt. Rules written in `evals/README.md` before
+the run. Script unchanged from 1.1.1.
+
+| Check | Result | 1.1.0 |
+|---|---|---|
+| Trigger, 34 prompts: precision / recall | 1.00 / 1.00 | 1.00 / 1.00 |
+| `outcome-v2.jsonl`, with skill | 30 / 30 | 29 / 30 |
+| `outcome-v2.jsonl`, without skill | 28 / 30 (failed `hold-82`, `hold-84`) | 27 / 30 |
+| Skill loaded in the outcome run | 28 / 30 | 24 / 30 |
+| Refused shell calls | 3, all `mktemp -d` | 7 |
+
+**Pass**, and no regression. It does not show that 1.2.0 is better: the set had been seen, and the arm without the skill also
+moved by one case with nothing changed. The baseline's extra correction on `hold-84` was "a fresh fish" this time, and on
+`hold-82` it was "my family go".
+
+### Behaviour of the new steps (`behavior.jsonl`)
+
+**7 of 8 passed.** Mixed exam requests (`b1` to `b3`), the no-errors sentence, the question about a fragment, JSON-only with a task
+question and the A1 pattern behaved as listed. `b5` failed as written: it expected "good in math" to be corrected, which is
+acceptable English, so the expectation was wrong. In that run the first checked draft dropped the second -s error, and the agent
+then redrafted it in after `ok`. `b9`, written after seeing `b5` with an unambiguous second error ("many informations"), passed; it
+is a follow-up and not part of the 8. Written and judged by the same agent, one run each.
+
+Raw: `ai-008-trigger-2026-12-25T12-55-24-867Z.json`, `ai-008-outcome-v2-2026-12-25T12-56-42-983Z.json`, `ai-008-behavior-2026-12-25T12-58-17-428Z.json`, `ai-008-behavior-2026-12-25T12-59-05-593Z.json`.
+
+### 50 longer cases, three arms (`outcome-v3.jsonl`, 2026-12-25)
+
+About 90 words each; gold reviewed by the owner before the run (two changes); SHA-256 `af1a3bd7…5ffe4`; one run per arm.
+
+| | 1.2.0 | 1.1.1 | No skill |
+|---|---|---|---|
+| Passed | 50 / 50 | 50 / 50 | 48 / 50 (`hard-10`, `hard-16`) |
+| Mistakes found | 47 / 47 | 47 / 47 | 46 / 47 |
+| Needless corrections | 0 | 0 | 1 |
+| Skill loaded | 48 | 46 | 0 |
+| Refused shell calls | 10 | 11 | 0 |
+| Nominal cost, USD | 2.36 | 2.29 | 0.91 |
+
+**No measurable difference** by the rule fixed before the run: 1.2.0 against 1.1.1, no case differs (p = 1); against no skill, 2 to 0
+(p = 0.5). The baseline missed "swimmed" in `hard-10` and changed a correct "position in a logistics firm" in `hard-16`.
+
+Reading: `claude-sonnet-5-6` is at the ceiling of this scorer with or without longer texts, so more cases of the same kind cannot
+show an improvement. The scorer does not judge explanations, task notes or which errors are chosen when there are more than three,
+which is what 1.2.0 changed. Most refused calls in the skill arms were `mktemp -d` or `echo $TMPDIR`: the skill asks for the
+session's temporary folder without saying how to find it.
+
+Raw: `ai-008-outcome-v3-2026-12-25T13-14-05-813Z.json`.
+
+### The v3 set on `gpt-6-astra`, effort medium (2026-12-25, not complete)
+
+Through `codex exec`, rules written in `evals/README.md` before the run. The ChatGPT plan's usage limit was reached during the
+run (resets 2026-12-26 00:51), so **no comparison is made**.
+
+| | 1.2.0 | 1.1.1 | No skill |
+|---|---|---|---|
+| Scored | 50 / 50 | 12 / 50 (`hard-01` to `hard-12`) | 0 / 50 |
+| Passed of scored | 50 | 12 | none |
+
+For 1.2.0 alone: 47 of 47 mistakes found, no needless correction, skill loaded in 48. No command read the repository or a case file.
+Skill files at the run (SHA-256 prefix): `SKILL.md` `7a01eb43b569`, `correction-rules.md` `95d5a8948a68`, set `af1a3bd7bc05`.
+
+Raw: `ai-008-outcome-v3-gpt-6-astra-2026-12-25T13-29-52-435Z.json`. To finish, calling only the unanswered cases:
+`EVAL_AGENT=codex EVAL_RESUME=docs/reviews/<that file> CODEX_BIN=<codex> node harness/eval-writing-correction.mjs outcome v3`.

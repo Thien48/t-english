@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 // Release eval of the writing-correction skill (AI-008 V2). The pass rule is in the skill's evals/README.md.
-// Usage: node harness/eval-writing-correction.mjs [plan|trigger|outcome|traces|all] [hard|v2|previous]. Every mode except plan makes model calls.
+// Usage: node harness/eval-writing-correction.mjs [plan|trigger|outcome|traces|behavior|all] [hard|v2|v3|v4|previous]. Every mode except plan makes model calls.
 // "traces" records the validate-and-fix loop under injected faults: in the temporary copy only, the validator rejects the first draft
 // (the loop should converge) or every draft (the loop should stop after three runs).
-// "hard" and "v2" pick an outcome set; "previous" runs the trigger set with the SKILL.md committed at HEAD (before/after).
+// EVAL_AGENT=codex runs the outcome arms through `codex exec` instead (CODEX_BIN, EVAL_MODEL, EVAL_EFFORT); the other modes
+// stay Claude only.
+// "v3" and "v4" add a third outcome arm, the released 1.1.1 skill at a pinned commit, and a sign test on the cases where two arms differ.
+// "hard", "v2", "v3" and "v4" pick an outcome set; "previous" runs the trigger set with the SKILL.md committed at HEAD (before/after).
 import { execFileSync, spawn } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";
@@ -21,7 +24,10 @@ registerHooks({
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const fe = path.join(root, "FE");
 const name = "writing-correction";
-const model = "claude-sonnet-5-6";
+const codex = process.env.EVAL_AGENT === "codex";
+const model = codex ? process.env.EVAL_MODEL ?? "gpt-6-astra" : "claude-sonnet-5-6";
+const effort = codex ? process.env.EVAL_EFFORT ?? "medium" : "low";
+const tag = codex ? `${model}-` : "";
 const mode = process.argv[2] ?? "plan";
 process.chdir(fe); // the dataset loader reads relative to FE
 const load = file => import(pathToFileURL(path.join(fe, "src/server/ai", file)).href);
@@ -33,15 +39,18 @@ const { errorCategories, cannotAssessReasons } = await load("schemas/writing-fee
 
 const triggers = readFileSync(path.join(root, ".agents/skills", name, "evals/trigger.jsonl"), "utf8").trim().split(/\r?\n/).map(line => JSON.parse(line));
 const variant = process.argv[3] ?? "";
-if (!["", "hard", "v2", "previous", "cap"].includes(variant)) throw new Error(`unknown option ${variant}`);
-const outcomeFile = variant === "hard" || variant === "v2" ? `outcome-${variant}.jsonl` : undefined;
+if (!["", "hard", "v2", "v3", "v4", "previous", "cap"].includes(variant)) throw new Error(`unknown option ${variant}`);
+const compareReleases = ["v3", "v4"].includes(variant);
+const outcomeFile = ["hard", "v2", "v3", "v4"].includes(variant) ? `outcome-${variant}.jsonl` : undefined;
 const cases = outcomeFile
   ? parseJsonl(readFileSync(path.join(root, ".agents/skills", name, "evals", outcomeFile), "utf8"), evalCaseSchema, outcomeFile)
-  : loadSplit("development");
+  : loadSplit("development").slice(0, Number(process.env.EVAL_LIMIT) || undefined); // EVAL_LIMIT: a harness check only
 // Skills close enough to be confused with this one; present only in the trigger run.
 const siblings = ["english-grammar", "language-assessment"];
-console.log(`plan: ${triggers.length} trigger calls, ${cases.length * 2} outcome calls, model ${model}, effort low`);
+const baseline = "38afa34"; // writing-correction 1.1.1, the release before the current change
+console.log(`plan: ${triggers.length} trigger calls, ${cases.length * (compareReleases ? 3 : 2)} outcome calls, model ${model}, effort ${effort}`);
 if (mode === "plan") process.exit(0);
+if (codex && mode !== "outcome") throw new Error("EVAL_AGENT=codex supports the outcome mode only");
 
 const workspace = withSkill => {
   const folder = mkdtempSync(path.join(tmpdir(), "skill-eval-"));
@@ -52,6 +61,9 @@ const workspace = withSkill => {
   symlinkSync(path.join(fe, "node_modules"), path.join(folder, "FE/node_modules"), "junction");
   writeFileSync(path.join(folder, "FE/package.json"), '{"type":"module"}');
   mkdirSync(path.join(folder, "tmp"));
+  if (withSkill === "previous") for (const home of [".claude", ".agents"]) for (const file of ["SKILL.md", "CHANGELOG.md", "references/correction-rules.md"]) {
+    writeFileSync(path.join(folder, home, "skills", name, file), execFileSync("git", ["show", `${baseline}:.agents/skills/${name}/${file}`], { cwd: root }));
+  }
   if (variant === "previous") writeFileSync(path.join(folder, ".claude/skills", name, "SKILL.md"), execFileSync("git", ["show", `HEAD:.agents/skills/${name}/SKILL.md`], { cwd: root }));
   return folder;
 };
@@ -61,7 +73,31 @@ const remove = folder => {
   rmSync(folder, { recursive: true, force: true });
 };
 
-const ask = (cwd, prompt) => new Promise(resolve => {
+// Codex events, rewritten into the shape the scoring below reads. Loading a skill is reading its SKILL.md.
+const askCodex = (cwd, prompt) => new Promise(resolve => {
+  const args = ["exec", "--json", "--ephemeral", "--ignore-user-config", "--skip-git-repo-check", "--sandbox", "workspace-write",
+    "--web-search", "disabled", "--no-read-memories", "--no-subagents", "-m", model, "--effort", effort, "-c", `model_reasoning_effort=${effort}`, "-"];
+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("CLAUDE")));
+  const child = spawn(process.env.CODEX_BIN ?? "codex", args, { cwd, env, stdio: ["pipe", "pipe", "pipe"], timeout: 300_000 });
+  let out = "";
+  child.stdout.on("data", chunk => { out += chunk; });
+  child.stderr.resume();
+  child.on("error", () => resolve({ events: [] }));
+  child.on("close", () => {
+    const lines = out.split("\n").flatMap(line => { try { return [JSON.parse(line)]; } catch { return []; } });
+    const items = lines.filter(line => line.type === "item.completed").map(line => line.item);
+    const events = items.filter(item => item.type === "command_execution").flatMap(item => [
+      { type: "assistant", message: { content: [{ type: "tool_use", id: item.id, name: "Bash", input: { command: item.command } }] } },
+      ...(item.command.includes(`skills/${name}/SKILL.md`) ? [{ type: "assistant", message: { content: [{ type: "tool_use", id: `${item.id}-skill`, name: "Skill", input: { skill: name } }] } }] : []),
+    ]);
+    const done = lines.find(line => line.type === "turn.completed");
+    const answer = items.filter(item => item.type === "agent_message").at(-1)?.text;
+    if (done && answer !== undefined) events.push({ type: "result", subtype: "success", result: answer.trim(), total_cost_usd: 0, usage: done.usage });
+    resolve({ events });
+  });
+  child.stdin.end(prompt);
+});
+const ask = codex ? askCodex : (cwd, prompt) => new Promise(resolve => {
   const args = ["-p", "--model", model, "--effort", "low", "--output-format", "stream-json", "--verbose", "--setting-sources", "project",
     "--strict-mcp-config", "--no-session-persistence", "--max-turns", "12", "--tools", "Skill,Read,Write,Bash",
     "--allowedTools", "Skill", "Read", "Write", `Bash(node .agents/skills/${name}/scripts/validate.mjs:*)`];
@@ -125,9 +161,15 @@ My text:
 ${item.text}`;
   const summary = {}, arms = {};
   let trace;
-  for (const arm of ["with_skill", "without_skill"]) {
+  // EVAL_RESUME=<saved outcome file>: keep every scored answer in it and call only for the cases that never got one (for
+  // example after a usage limit). The skill and the case file must be unchanged since that run.
+  const prior = process.env.EVAL_RESUME ? JSON.parse(readFileSync(path.resolve(root, process.env.EVAL_RESUME), "utf8")) : undefined;
+  if (prior && prior.model !== model) throw new Error(`EVAL_RESUME was run with ${prior.model}, not ${model}`);
+  for (const arm of compareReleases ? ["with_skill", "previous", "without_skill"] : ["with_skill", "without_skill"]) {
     arms[arm] = await pool(cases, async item => {
-      const folder = workspace(arm === "with_skill");
+      const kept = prior?.arms[arm]?.find(row => row.caseId === item.id && row.scored);
+      if (kept) return kept;
+      const folder = workspace(arm === "previous" ? "previous" : arm === "with_skill");
       const { events } = await ask(folder, prompt(item));
       remove(folder);
       const answer = final(events);
@@ -137,12 +179,29 @@ ${item.text}`;
         const checked = validateWritingFeedback(answer.result, item.text);
         result = checked.ok ? { status: "ok", feedback: checked.feedback, costMicroUsd: 0 } : { status: "invalid_output", reason: checked.reason, costMicroUsd: 0 };
       }
-      return { ...scoreCase(item, result), denied: (answer?.permission_denials ?? []).map(d => d.tool_name), validated: toolUses(events).some(u => u.name === "Bash" && String(u.input?.command).includes("validate.mjs")), skillLoaded: loaded(events), costUsd: answer?.total_cost_usd ?? 0, outputTokens: answer?.usage?.output_tokens };
+      return { ...scoreCase(item, result), denied: (answer?.permission_denials ?? []).map(d => d.tool_name), commands: codex ? toolUses(events).filter(u => u.name === "Bash").map(u => u.input.command) : undefined, usage: codex ? answer?.usage : undefined, deniedInputs: (answer?.permission_denials ?? []).map(d => d.tool_input?.command ?? d.tool_input?.file_path ?? ""), answerText: answer?.result ?? "", validated: toolUses(events).some(u => u.name === "Bash" && String(u.input?.command).includes("validate.mjs")), skillLoaded: loaded(events), costUsd: answer?.total_cost_usd ?? 0, outputTokens: answer?.usage?.output_tokens };
     });
     const rows = arms[arm];
     summary[arm] = { scored: rows.filter(r => r.scored).length, passed: rows.filter(r => r.pass).length, valid: rows.filter(r => r.valid).length, skillLoaded: rows.filter(r => r.skillLoaded).length, validated: rows.filter(r => r.validated).length, denied: rows.flatMap(r => r.denied).length, costUsd: rows.reduce((s, r) => s + r.costUsd, 0) };
-    save(`ai-008-outcome-${outcomeFile ? `${variant}-` : ""}${stamp}.json`, { model, summary, trace, arms });
+    save(`ai-008-outcome-${outcomeFile ? `${variant}-` : ""}${tag}${stamp}.json`, { model, effort, summary, trace, arms });
     console.log(arm, JSON.stringify(summary[arm]), rows.filter(r => !r.pass).map(r => r.caseId).join(" "));
+  }
+  if (compareReleases) {
+    // Two-sided exact sign test on the cases only one of the two arms passed.
+    const signTest = (wins, losses) => {
+      const n = wins + losses;
+      let term = 0.5 ** n, tail = 0;
+      for (let k = 0; k <= Math.min(wins, losses); k++) { tail += term; term *= (n - k) / (k + 1); }
+      return n === 0 ? 1 : Math.min(1, 2 * tail);
+    };
+    const paired = {};
+    for (const other of ["previous", "without_skill"]) {
+      const pairs = cases.map((item, i) => [arms.with_skill[i], arms[other][i]]).filter(([a, b]) => a.scored && b.scored);
+      const wins = pairs.filter(([a, b]) => a.pass && !b.pass).length, losses = pairs.filter(([a, b]) => !a.pass && b.pass).length;
+      paired[other] = { compared: pairs.length, onlyCurrentPassed: wins, onlyOtherPassed: losses, p: signTest(wins, losses) };
+    }
+    save(`ai-008-outcome-${variant}-${tag}${stamp}.json`, { model, effort, baseline, summary, paired, trace, arms });
+    console.log("paired", JSON.stringify(paired));
   }
 }
 
@@ -188,4 +247,25 @@ await import("./validate-real.mjs");
     console.log(kind, JSON.stringify(traces[kind], null, 1));
   }
   save(`ai-008-traces-${stamp}.json`, { model, fault: "validator replaced in the temporary workspace only", traces });
+}
+
+if (mode === "behavior") {
+  const items = readFileSync(path.join(root, ".agents/skills", name, "evals/behavior.jsonl"), "utf8").trim().split(/\r?\n/).map(line => JSON.parse(line)).filter(item => !process.env.BEHAVIOR_IDS || process.env.BEHAVIOR_IDS.split(",").includes(item.id));
+  const rows = await pool(items, async item => {
+    const folder = workspace(true);
+    const { events } = await ask(folder, item.prompt);
+    remove(folder);
+    const results = events.filter(e => e.type === "user").flatMap(e => [e.message.content].flat()).filter(c => c.type === "tool_result");
+    const output = id => [results.find(r => r.tool_use_id === id)?.content].flat().map(part => typeof part === "string" ? part : part?.text ?? "").join("");
+    const uses = toolUses(events);
+    return {
+      id: item.id, expect: item.expect, skillLoaded: loaded(events),
+      writes: uses.filter(u => u.name === "Write").map(u => u.input.content),
+      validator: uses.filter(u => u.name === "Bash" && String(u.input?.command).startsWith("node ")).map(u => output(u.id)),
+      denied: (final(events)?.permission_denials ?? []).map(d => d.tool_input?.command ?? d.tool_name),
+      answer: final(events)?.result ?? "", costUsd: final(events)?.total_cost_usd ?? 0,
+    };
+  });
+  save(`ai-008-behavior-${stamp}.json`, { model, rows });
+  console.log(JSON.stringify(rows, null, 1));
 }

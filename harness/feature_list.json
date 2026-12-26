@@ -17471,6 +17471,31 @@
           "cwd": "FE",
           "command": "npm test -- tests/unit/ai-writing-correction-skill.test.ts",
           "summary": "Skill unit test on the 1.1.1 script fix (exit code on old Node, stage, usage): 8/8. V2 and V3 evidence is for 1.1.0 and was not rerun."
+        },
+        {
+          "requirement_id": "AI-008-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-25T12:59:37Z",
+          "revision": "38afa345958b6b81528b21a906bad4ada6b56444",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6e74ff4f14d806cf6c1cf3fbf3984f489235bd489123db752320d65edb6c7aea",
+          "scope": ".agents/skills/writing-correction/CHANGELOG.md; .agents/skills/writing-correction/SKILL.md; .agents/skills/writing-correction/evals/README.md; .agents/skills/writing-correction/evals/behavior.jsonl; .agents/skills/writing-correction/evals/outcome-v2.jsonl; .agents/skills/writing-correction/evals/trigger.jsonl; .agents/skills/writing-correction/references/correction-rules.md; .agents/skills/writing-correction/scripts/validate.mjs; .claude/skills/writing-correction/CHANGELOG.md; .claude/skills/writing-correction/SKILL.md; .claude/skills/writing-correction/evals/README.md; .claude/skills/writing-correction/evals/behavior.jsonl; .claude/skills/writing-correction/evals/outcome-v2.jsonl; .claude/skills/writing-correction/evals/trigger.jsonl; .claude/skills/writing-correction/references/correction-rules.md; .claude/skills/writing-correction/scripts/validate.mjs; FE/tests/unit/ai-writing-correction-skill.test.ts; harness/eval-writing-correction.mjs; sorted path + NUL + bytes + NUL SHA-256.",
+          "cwd": "FE",
+          "command": "npm test -- tests/unit/ai-writing-correction-skill.test.ts",
+          "summary": "Skill unit test on the 1.2.0 files: 8/8."
+        },
+        {
+          "requirement_id": "AI-008-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-25T12:59:37Z",
+          "revision": "38afa345958b6b81528b21a906bad4ada6b56444",
+          "working_tree": "dirty",
+          "diff_fingerprint": "6e74ff4f14d806cf6c1cf3fbf3984f489235bd489123db752320d65edb6c7aea",
+          "scope": ".agents/skills/writing-correction/CHANGELOG.md; .agents/skills/writing-correction/SKILL.md; .agents/skills/writing-correction/evals/README.md; .agents/skills/writing-correction/evals/behavior.jsonl; .agents/skills/writing-correction/evals/outcome-v2.jsonl; .agents/skills/writing-correction/evals/trigger.jsonl; .agents/skills/writing-correction/references/correction-rules.md; .agents/skills/writing-correction/scripts/validate.mjs; .claude/skills/writing-correction/CHANGELOG.md; .claude/skills/writing-correction/SKILL.md; .claude/skills/writing-correction/evals/README.md; .claude/skills/writing-correction/evals/behavior.jsonl; .claude/skills/writing-correction/evals/outcome-v2.jsonl; .claude/skills/writing-correction/evals/trigger.jsonl; .claude/skills/writing-correction/references/correction-rules.md; .claude/skills/writing-correction/scripts/validate.mjs; FE/tests/unit/ai-writing-correction-skill.test.ts; harness/eval-writing-correction.mjs; sorted path + NUL + bytes + NUL SHA-256.",
+          "cwd": ".",
+          "command": "node harness/eval-writing-correction.mjs trigger; node harness/eval-writing-correction.mjs outcome v2",
+          "procedure": "Run each prompt of evals/trigger.jsonl in a fresh session and record whether the skill loaded; correct the frozen cases of evals/outcome-v2.jsonl with and without the skill and score both.",
+          "summary": "1.2.0: trigger 1.00/1.00 on 34 prompts; frozen set 30/30 with skill vs 28/30 without, one run each (set already seen, regression check). docs/reviews/ai-008-skill-eval.md."
         }
       ],
       "blocked_reason": null
