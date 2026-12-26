@@ -18414,6 +18414,80 @@
         }
       ],
       "blocked_reason": null
+    },
+    {
+      "id": "AI-017",
+      "name": "Quiz-review team (G5)",
+      "description": "Mode: STANDARD. A code supervisor with three isolated read-only workers that review multiple-choice items, run locally on synthetic data through the AI-003 claude -p provider; no route, UI, database or new dependency. Plan approved by the owner 2026-12-26, including two concurrent Codex writers: docs/plans/multi-agent-g5/README.md.",
+      "priority": "P1",
+      "status": "in_progress",
+      "dependencies": [
+        "AI-001",
+        "AI-003",
+        "AI-009"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AI-017-AC1",
+          "description": "Three read-only workers run concurrently under code limits (three at once, depth one, three turns and 60 s each, one shared ledger, one retry with a refined brief); the solver never receives the key, explanations or quotes; a failed part is named, never reported as passed."
+        },
+        {
+          "id": "AI-017-AC2",
+          "description": "Conflicting worker outputs are reconciled by recorded rules on evidence that code can check, unresolved conflicts go to a person, and every decision is logged with all claims (M03)."
+        },
+        {
+          "id": "AI-017-AC3",
+          "description": "Worker output is untrusted data: schema-validated, never placed in system text and never able to trigger a tool, with tests for hostile quiz text and a hostile worker. The ADR covers the topology choice with an expected token multiple and MCP versus A2A (AG13, AG14)."
+        },
+        {
+          "id": "AI-017-AC4",
+          "description": "Two implementation sessions ran at the same time in separate worktrees on disjoint files and were integrated by one owner, with recorded times, file lists and conflicts (M01)."
+        },
+        {
+          "id": "AI-017-AC5",
+          "description": "One agent, three single-agent votes and the team are compared on a locked 36-item holdout against thresholds fixed beforehand in docs/plans/multi-agent-g5/danh-gia.md, reporting quality, tokens and cost whatever the outcome."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "AI-017-V1",
+          "description": "Unit tests on the fake provider, typecheck and lint.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "AI-017-AC1",
+            "AI-017-AC2",
+            "AI-017-AC3"
+          ]
+        },
+        {
+          "id": "AI-017-V2",
+          "description": "Live comparison on the locked holdout with recorded report, and the parallel-session record.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "AI-017-AC4",
+            "AI-017-AC5"
+          ]
+        },
+        {
+          "id": "AI-017-V3",
+          "description": "Security review of worker isolation, untrusted messages and file writes.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "AI-017-AC1",
+            "AI-017-AC3"
+          ]
+        }
+      ],
+      "verification_evidence": [],
+      "blocked_reason": null,
+      "existing_implementation": [
+        "FE/src/server/ai/call.ts",
+        "FE/src/server/ai/providers/claude-cli.ts",
+        "FE/src/server/ai/tools/study-tools.ts"
+      ]
     }
   ]
 }
