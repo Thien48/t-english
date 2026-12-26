@@ -27,7 +27,10 @@ it("holds the dataset fixed in the plan: one defect at most, balanced, quotes ve
     for (const check of checks) expect(labels.filter(l => l.defect === check)).toHaveLength(perType);
     expect(labels.filter(l => l.defect === null)).toHaveLength(clean);
   }
-  for (const { packet } of cases) for (const item of packet.items) expect(packet.passage).toContain(item.quote);
+  const v2 = readCases(readFileSync(path.join(process.cwd(), "src/server/ai/evals/quiz-review-v2.jsonl"), "utf8"));
+  expect(v2.every(c => c.split === "dev")).toBe(true); // calibration stopped, so no v2 holdout exists
+  for (const check of checks) expect(v2.flatMap(c => c.labels).filter(l => l.defect === check)).toHaveLength(3);
+  for (const { packet } of [...cases, ...v2]) for (const item of packet.items) expect(packet.passage).toContain(item.quote);
 });
 
 it("scores a perfect team, a silent agent and their spending", () => {

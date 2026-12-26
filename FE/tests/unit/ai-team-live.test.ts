@@ -19,7 +19,12 @@ const model = "claude-sonnet-5-6";
 const live = process.env.AI_LIVE_TEAM === "1";
 const split = process.env.AI_TEAM_SPLIT === "holdout" ? "holdout" : "dev";
 const runs = Number(process.env.AI_TEAM_RUNS ?? 1);
-const limit = split === "holdout" ? { calls: 200, microUsd: 4_000_000 } : { calls: 60, microUsd: 1_000_000 };
+// AI_TEAM_SET=v2 is the harder second set. AI_TEAM_CALIBRATE=1 runs only the single agent on its dev split, so tuning the
+// difficulty can never see how the team does (danh-gia.md, section 6).
+const v2 = process.env.AI_TEAM_SET === "v2";
+const calibrate = process.env.AI_TEAM_CALIBRATE === "1";
+const dataset = path.join(process.cwd(), "src/server/ai/evals", v2 ? "quiz-review-v2.jsonl" : "quiz-review.jsonl");
+const limit = calibrate ? { calls: 24, microUsd: 1_000_000 } : split === "holdout" ? { calls: v2 ? 150 : 200, microUsd: v2 ? 3_000_000 : 4_000_000 } : { calls: 60, microUsd: 1_000_000 };
 const root = path.resolve(process.cwd(), "..");
 const lockFile = path.join(root, "docs/reviews/ai-017-prompt-lock.txt");
 
@@ -58,6 +63,7 @@ function report(scores: Record<Arm, ArmScore>, calls: number, complete: boolean)
 
 it("compares one agent, three votes and the team", async () => {
   if (!Number.isSafeInteger(runs) || runs < 1 || runs > 2) throw new Error("AI_TEAM_RUNS must be 1 or 2");
+  if (live && v2 && split === "dev" && !calibrate) throw new Error("The v2 dev split is for calibration only");
   if (live && split === "holdout" && (!existsSync(lockFile) || readFileSync(lockFile, "utf8").trim() !== promptHash()))
     throw new Error("Lock the prompts before the holdout");
   const env = { ...process.env, AI_PROVIDER: "claude-cli", AI_FEATURES_ENABLED: process.env.AI_FEATURES_ENABLED ?? "true",
@@ -65,7 +71,7 @@ it("compares one agent, three votes and the team", async () => {
   const refusal = live && cliRefusal(env, process.platform);
   if (refusal) throw new Error("Claude CLI refused this run: " + refusal);
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  const directory = live ? path.join(root, "tmp/ai-017", `${split}-${stamp}`) : mkdtempSync(path.join(tmpdir(), "ai-017-"));
+  const directory = live ? path.join(root, "tmp/ai-017", `${v2 ? "v2-" : ""}${calibrate ? "calibrate" : split}-${stamp}`) : mkdtempSync(path.join(tmpdir(), "ai-017-"));
   mkdirSync(directory, { recursive: true });
   const words = ["a1", "a2", "b1", "b2", "c1", "c2", "toeic"].flatMap(level => (JSON.parse(readFileSync(path.join(process.cwd(), "src/features/word-sets/data", level + ".json"), "utf8")) as
     { topics: { sets: { words: StudyWord[] }[] }[] }).topics.flatMap(topic => topic.sets.flatMap(set => set.words)));
@@ -83,7 +89,7 @@ it("compares one agent, three votes and the team", async () => {
   const deps: AiCallDependencies = { provider, ledger, allowedModels: new Set([model]), now: Date.now, tracer: { record() {} },
     readConfig: () => live ? readAiConfig(env) : { enabled: true, runCapMicroUsd: limit.microUsd, totalCapMicroUsd: limit.microUsd },
     retry: { random: Math.random, sleep: async () => {} } };
-  const cases = readCases(readFileSync(path.join(process.cwd(), "src/server/ai/evals/quiz-review.jsonl"), "utf8")).filter(c => c.split === split);
+  const cases = readCases(readFileSync(dataset, "utf8")).filter(c => c.split === split);
   const scores: Record<Arm, ArmScore> = { A: emptyScore(), B: emptyScore(), C: emptyScore() };
   const file = path.join(directory, "runs.jsonl");
   let complete = true;
@@ -91,6 +97,16 @@ it("compares one agent, three votes and the team", async () => {
     const events: WorkerEvent[] = [];
     const options = { model, effort: "low" as const, maxOutputTokens: 4000, tools, sink: (event: WorkerEvent) => { events.push(event); } };
     const singles = await runWorkers(deps, ["single", "single", "single"], item.packet, options);
+    if (calibrate) {
+      // A budget stop would look like missed defects, so an incomplete calibration is void.
+      expect(singles.filter(o => o.status === "failed")).toEqual([]);
+      for (const [i, outcome] of singles.entries()) {
+        const [alone] = judgeArms(item.packet, [outcome, outcome, outcome], []);
+        addScore(scores.A, item, alone);
+        appendDecisionLog(directory, `calibrate-${i + 1}`, Date.now(), alone.review);
+      }
+      continue;
+    }
     const team = await runWorkers(deps, teamWorkers, item.packet, options);
     if ([...singles, ...team].some(o => o.status === "failed" && ["budget_exhausted", "disabled"].includes(o.reason))) { complete = false; break; }
     for (const result of judgeArms(item.packet, singles, team)) {
@@ -99,6 +115,11 @@ it("compares one agent, three votes and the team", async () => {
     }
     appendFileSync(file, JSON.stringify({ run, packetId: item.packet.id, singles, team, events }) + "\n", { mode: 0o600 });
     writeFileSync(path.join(directory, "report.md"), report(scores, calls, complete));
+  }
+  if (calibrate) {
+    const { caught, defects, falseAlarms, clean, missed, alarms, costMicroUsd } = scores.A;
+    console.log(`AI-017 calibration: A caught ${caught}/${defects} (${caughtRate(scores.A).toFixed(1)}%), false alarms ${falseAlarms}/${clean}, ${calls} calls, ${costMicroUsd} microUSD, complete=${complete}. Missed ${missed}. Alarms ${alarms}. ${directory}`);
+    return;
   }
   writeFileSync(path.join(directory, "report.md"), report(scores, calls, complete));
   expect(calls).toBeLessThanOrEqual(limit.calls);

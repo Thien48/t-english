@@ -82,3 +82,38 @@ Không đủ thì kết luận là dùng một agent. Mẫu nhỏ, đề do AI s
 **Muốn đo lại cho có ý nghĩa:** cần bộ đề mà một agent bắt đầu bỏ sót, ví dụ 8 câu mỗi đề, bài dài hơn, hoặc lỗi lấy từ đề AI soạn thật. Đó là một phép đo mới, với ngưỡng chốt lại từ đầu và ghi rõ lý do đổi.
 
 Chi tiết: [báo cáo](../../reviews/ai-017-holdout.md), [nhật ký quyết định](../../reviews/ai-017-holdout-decisions.jsonl), [đầu ra thô](../../reviews/ai-017-holdout-runs.jsonl).
+
+## 6. Đo lại lần 2 (chốt ngày 2026-12-26, trước khi soạn và chạy bộ v2)
+
+**Vì sao đo lại:** ở v1, một agent đạt 100% nên không thể so sánh. Đây là phép đo mới, làm sau khi đã biết kết quả v1. Kết quả v1 vẫn giữ nguyên và phải nêu kèm mỗi khi dẫn kết quả v2.
+
+**Thay đổi:** chỉ bộ dữ liệu. Bài dài và nhiều chi tiết hơn, 8 câu mỗi đề (v1 là 4), lỗi khó thấy hơn. Prompt, model, effort, giới hạn, cổng bằng chứng và cách tính ở mục 3 giữ nguyên.
+
+| Tập v2 | Số câu |
+| --- | --- |
+| Dev | 16 câu, 2 đề: 12 câu lỗi (mỗi loại 3), 4 câu sạch |
+| Holdout | 48 câu, 6 đề: 32 câu lỗi (mỗi loại 8), 16 câu sạch |
+
+**Quy tắc chỉnh độ khó:** trên dev chỉ chạy phương án A, 3 lần. Độ khó đạt khi A tìm được **không quá 85%** số lỗi. Chưa đạt thì soạn lại dev khó hơn, tối đa 3 vòng. Không chạy C trên dev v2, nên việc chỉnh không thể thiên vị cho C. Hết 3 vòng mà A vẫn trên 85% thì dừng và kết luận dùng một agent.
+
+**Holdout v2:** chạy đúng một đợt, 2 lần lặp, ba ngưỡng như mục 4. Trần thêm: 200 lượt gọi và 4 USD.
+
+### Kết quả chỉnh độ khó: không đạt điều kiện, dừng
+
+| Vòng | Thay đổi | A tìm được | Bỏ sót |
+| --- | --- | --- | --- |
+| 1 | Bài dài gấp đôi v1, 8 câu mỗi đề | 30/30 | Không |
+| 2 | Lỗi tinh vi hơn: câu trích bị cắt, ghi chú suy diễn, từ khó trông bình thường | 35/36 (97,2%) | `d5-7` (từ `swap`) |
+| 3 | Bài dài thêm 50–60%, thêm chi tiết gây nhiễu, đáp án phải suy luận | 33/36 (91,7%) | `d5-7` cả 3 lần (từ `mid`) |
+
+Ở vòng 1, một trong ba lượt của đề `d5` dừng vì trần ngân sách đặt quá thấp. Lượt đó không tính; nếu tính nhầm là bỏ sót thì ra 83,3%, tức "đạt" giả.
+
+Sau 3 vòng A vẫn trên 85%, nên theo quy tắc: **không soạn và không chạy holdout v2, giữ kết luận dùng một agent.** Tối đa 68 lượt gọi cho cả ba vòng. Chưa chạy ba worker lần nào trên bộ v2.
+
+**Rút ra:**
+
+- Với bài đọc ngắn và lỗi mà người đọc kỹ thấy được, một agent đã gần như tìm hết. Loại việc này không cần chia.
+- Mọi lỗi bị sót đều là **từ vượt trình độ**, vì model không nghĩ đến việc tra những từ trông quá quen. Việc này nên để **code tra mọi từ**, không cần agent nào: chắc chắn hơn và không tốn token.
+- Muốn thấy lợi ích của nhiều agent thì phải đổi loại việc: khối lượng đọc vượt sức một lượt, hoặc nhiều hướng tìm độc lập, như review một thay đổi code lớn.
+
+Dữ liệu cả ba vòng: [ai-017-v2/](../../reviews/ai-017-v2/).
