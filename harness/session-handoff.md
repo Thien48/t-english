@@ -3,7 +3,7 @@
 ## AI-016 (2026-12-26)
 
 - Completed on `wip/ai-016`, committed and pushed at the owner's request. Docs: `docs/plans/agent-g4/`, `docs/ai-agent-checklist.md`.
-- Open defect: a denied save leaves the step neither done nor failed, so the run can end `no_progress`. AIM submission not done.
+- Open defect: a denied save leaves the step neither done nor failed, so the run can end `no_progress`. The nine G4 items are marked met on AIM (2026-12-26), awaiting the grader.
 
 
 - 2026-12-25, writing-correction 1.2.0 re-evaluated (uncommitted on wip/ai-010): trigger 1.00/1.00, outcome-v2 30/30 vs 28/30, behaviour 7/8 plus one follow-up. V3 review covers 1.1.0 only. Portal G2 links still point at 38afa34.

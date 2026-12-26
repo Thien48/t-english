@@ -6,7 +6,7 @@ Plan: [agent-g4](plans/agent-g4/README.md) · [cách hoạt động](plans/agent
 
 Chín mục của AI-016 (năm mục còn lại đã nộp trước đó và đang chờ xác nhận):
 
-| # | Mã | Đề xuất tự đánh giá | Bằng chứng | Giới hạn |
+| # | Mã | Tự đánh giá | Bằng chứng | Giới hạn |
 | --- | --- | --- | --- | --- |
 | 1 | A01 | Đạt | [loop.ts](../FE/src/server/ai/agent/loop.ts), [test](../FE/tests/unit/ai-agent-loop.test.ts), [lượt chạy](reviews/ai-016-runs.jsonl) | Chạy thật chỉ gặp `completed`, `escalated`, `no_progress`; lý do khác test bằng model giả |
 | 5 | A06 | Đạt | [hook](../.claude/hooks/guard.mjs), [test](../FE/tests/unit/ai-agent-guard-hook.test.ts), cổng hoàn thành trong loop.ts | Hook test bằng cách gọi trực tiếp; lệnh shell sửa migration không bị chặn |
@@ -18,7 +18,7 @@ Chín mục của AI-016 (năm mục còn lại đã nộp trước đó và đa
 | 13 | AG 08 | Đạt | [memory.ts](../FE/src/server/ai/agent/memory.ts), [test](../FE/tests/unit/ai-agent-memory.test.ts) | Lưu file cục bộ, chưa phải database |
 | 14 | AG 09 | Đạt | [checkpoint.ts](../FE/src/server/ai/agent/checkpoint.ts), [test](../FE/tests/unit/ai-agent-checkpoint.test.ts) | Ngắt và resume chỉ thử trong test |
 
-Chưa nộp lên AIM. Link evidence trên GitHub cần commit và push trước.
+Đã nộp lên DoD checklist ngày 2026-12-26: cả 9 mục đánh "Đạt", đang chờ người chấm xác nhận. Link evidence trỏ nhánh `wip/ai-016` (commit `416848e`), không xoá nhánh này.
 
 ## Review bảo mật (tự review, chưa có người độc lập)
 
