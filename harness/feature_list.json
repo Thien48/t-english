@@ -18596,6 +18596,95 @@
           "observation": "Bounded parallel workers, retry, shared ledger accounting and comparison scoring from AI-017."
         }
       ]
+    },
+    {
+      "id": "VOCAB-025",
+      "name": "Other meanings: correct states, provider economy and speed",
+      "description": "Mode: STANDARD. Owner-approved 2026-12-26. Improves the additional-senses screen and its API, and compares one agent with three read-only reviewers (API, UX, test cases) plus one writer. No migration, dependency or auth change; Vietnamese translations for every interface language stay as documented. Plan: docs/plans/multi-agent-g5/other-meanings/README.md.",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [
+        "VOCAB-005"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "VOCAB-025-AC1",
+          "description": "A word missing from the dictionary shows the empty message; a rate limit and an ended session read differently from an outage; a rate-limited request is not repeated automatically."
+        },
+        {
+          "id": "VOCAB-025-AC2",
+          "description": "A first open requests the dictionary entry once, one word uses at most half of the shared daily translation budget, and ten slow translations take about half of the one-by-one time (first set at under half, 750 ms; the owner accepted the measured 761 ms on 2026-12-26 instead of using a third shared provider slot)."
+        },
+        {
+          "id": "VOCAB-025-AC3",
+          "description": "Sense ids, Vietnamese translations, attribution, session and rate-limit rules keep their documented behaviour."
+        },
+        {
+          "id": "VOCAB-025-AC4",
+          "description": "Both ways of working start from the same commit and are scored on the same locked checks; time, tokens, real, false and missed findings are recorded, with old and new versions side by side for the owner."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "VOCAB-025-V1",
+          "description": "Focused unit tests, lint, typecheck, vocabulary browser spec, build and the dictionary server tests on disposable PostgreSQL.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "VOCAB-025-AC1",
+            "VOCAB-025-AC2",
+            "VOCAB-025-AC3"
+          ]
+        },
+        {
+          "id": "VOCAB-025-V2",
+          "description": "Owner reviews the old/new comparison and the measured report.",
+          "kind": "manual",
+          "required": true,
+          "criteria": [
+            "VOCAB-025-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "VOCAB-025-V1",
+          "outcome": "fail",
+          "checked_at": "2026-12-26T15:53:35Z",
+          "revision": "b690d3043ebb726defe38bb408d011686e0c1670",
+          "working_tree": "dirty",
+          "diff_fingerprint": "60781dcee3c15bacb7a586736a3b086adefdd2be35998b947b7eec57e2524245",
+          "scope": "SHA-256 of docs/plans/multi-agent-g5/other-meanings/so-sanh/do-luong/ban-moi.patch, applied to a separate worktree of the revision",
+          "cwd": ".claude/worktrees/om-b",
+          "command": "cd FE; npx vitest run <dictionary, word and reading-words unit files>; npx tsc --noEmit --incremental false; npx eslint <changed areas> --max-warnings=0; npx playwright test tests/e2e/vocabulary-v2.spec.ts --project=desktop --workers=1; npm run build; cd ..; node harness/server-tests.mjs --allow-test-migrations",
+          "summary": "Locked checks 9 of 10: the speed check fails (761 ms, limit 750). 95 focused unit tests, typecheck, scoped lint, build and 12 browser cases pass. Server tests 206 of 207 on disposable PostgreSQL 17; the failing owner-pronunciation test fails the same way on the unchanged revision, and it stopped the runner before its fresh-database pass. Full unit and browser suites and the live providers were not run."
+        },
+        {
+          "requirement_id": "VOCAB-025-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-26T16:07:13Z",
+          "revision": "e25c2cc6d104d2dd7a43d7f79314529e37be18f4",
+          "working_tree": "dirty",
+          "diff_fingerprint": "60781dcee3c15bacb7a586736a3b086adefdd2be35998b947b7eec57e2524245",
+          "scope": "SHA-256 of so-sanh/do-luong/ban-moi.patch, the same change as committed. Other uncommitted files in the tree belong to the writing coach and notes.",
+          "cwd": "FE",
+          "command": "npx vitest run <dictionary, word and reading-words unit files>; npx tsc --noEmit --incremental false; npx eslint src/server/dictionary src/features/vocabulary tests/unit/dictionary* --max-warnings=0",
+          "summary": "95 unit tests, typecheck and scoped lint pass in the main tree. Reused from the worktree with the same change: vocabulary browser spec 12/12, build, and server tests 206 of 207 on disposable PostgreSQL 17 with every dictionary test passing; the failing owner-pronunciation test fails on b690d30 too. Speed 761 ms, accepted by the owner. Not run: the runner's fresh-database pass, full unit and browser suites, live providers."
+        },
+        {
+          "requirement_id": "VOCAB-025-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-26T16:07:13Z",
+          "revision": "e25c2cc6d104d2dd7a43d7f79314529e37be18f4",
+          "working_tree": "clean",
+          "scope": "docs/plans/multi-agent-g5/other-meanings/so-sanh",
+          "cwd": ".",
+          "procedure": "Owner review of the old/new comparison and the measured report.",
+          "summary": "On 2026-12-26 the owner opened the comparison page, discussed the result, and approved putting the new version into the main code with the 761 ms result accepted."
+        }
+      ],
+      "blocked_reason": null,
+      "existing_implementation": []
     }
   ]
 }
