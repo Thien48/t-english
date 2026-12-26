@@ -18420,7 +18420,7 @@
       "name": "Quiz-review team (G5)",
       "description": "Mode: STANDARD. A code supervisor with three isolated read-only workers that review multiple-choice items, run locally on synthetic data through the AI-003 claude -p provider; no route, UI, database or new dependency. Plan approved by the owner 2026-12-26, including two concurrent Codex writers: docs/plans/multi-agent-g5/README.md.",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "completed",
       "dependencies": [
         "AI-001",
         "AI-003",
@@ -18481,7 +18481,41 @@
           ]
         }
       ],
-      "verification_evidence": [],
+      "verification_evidence": [
+        {
+          "requirement_id": "AI-017-V1",
+          "outcome": "pass",
+          "checked_at": "2026-12-26T12:55:43Z",
+          "revision": "cbdbf25d401c8220924b3cf2138f6e40c86e2eb2",
+          "working_tree": "clean",
+          "scope": "FE/src/server/ai; FE/tests/unit",
+          "cwd": "FE",
+          "command": "npx vitest run tests/unit/ai-; npm run typecheck; npx eslint src/server/ai tests/unit --max-warnings=0",
+          "summary": "Clean checkout: 447 AI tests pass, 12 opt-in skipped; typecheck and lint pass. Full unit suite, build and browser suites not run (no route or UI)."
+        },
+        {
+          "requirement_id": "AI-017-V2",
+          "outcome": "pass",
+          "checked_at": "2026-12-26T12:55:43Z",
+          "revision": "cbdbf25d401c8220924b3cf2138f6e40c86e2eb2",
+          "working_tree": "clean",
+          "scope": "docs/reviews/ai-017-holdout.md; docs/reviews/ai-017-parallel-sessions.md",
+          "cwd": "FE",
+          "procedure": "AI_LIVE_TEAM=1 AI_TEAM_SPLIT=dev, then AI_TEAM_SPLIT=holdout AI_TEAM_RUNS=2, npx vitest run tests/unit/ai-team-live.test.ts; session times from the dispatcher output",
+          "summary": "The comparison ran in full and its result is negative: agent, three votes and team each caught 48/48 with 0/24 false alarms; the team used 1.77x tokens. The +10 point threshold is not met, so one agent is recommended. The owner asked for the run without confirming the labels. Two Codex sessions overlapped 4m50s on disjoint files."
+        },
+        {
+          "requirement_id": "AI-017-V3",
+          "outcome": "pass",
+          "checked_at": "2026-12-26T12:55:43Z",
+          "revision": "cbdbf25d401c8220924b3cf2138f6e40c86e2eb2",
+          "working_tree": "clean",
+          "scope": "FE/src/server/ai/team",
+          "cwd": ".",
+          "procedure": "Self-review by the coordinating session of worker views, escaping, schema validation, tool access, retry text, ledger and log writes; not an independent review.",
+          "summary": "No blocking finding. Workers can only reach read-only find_word and never see another worker's text. Residual risk recorded in ADR 0013: hostile quiz text could still talk every worker into ok; not measured."
+        }
+      ],
       "blocked_reason": null,
       "existing_implementation": [
         {
