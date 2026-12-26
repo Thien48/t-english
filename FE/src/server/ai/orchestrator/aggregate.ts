@@ -2,11 +2,13 @@ import "server-only";
 import type { FeedbackResponse, MissingPart } from "@/features/writing/feedback-contract";
 import { locateCorrections } from "./locate";
 import type { Task } from "./planner";
+import { sectionsOf } from "./planner";
 import type { WorkerResult } from "./workers";
 
 export function aggregate(text: string, tasks: readonly Task[], results: readonly WorkerResult[]): FeedbackResponse {
-  const missing: MissingPart[] = results.flatMap(result => result.value ? [] : [result.task.part === "errors"
-    ? { part: "errors" as const, paragraph: result.task.section.index } : { part: result.task.part }]);
+  const multipleSections = sectionsOf(text).length > 1;
+  const missing: MissingPart[] = tasks.flatMap(task => results.some(result => result.task === task && result.value) ? [] : [task.part === "errors"
+    ? { part: "errors" as const, ...(multipleSections ? { paragraph: task.section.index } : {}) } : { part: task.part }]);
   const raw = results.flatMap(result => result.value?.part === "errors" ? result.value.corrections.map(item => ({ item, section: result.task.part === "errors" ? result.task.section : undefined })) : []);
   const corrections = locateCorrections(text, raw.map(entry => entry.item), raw.map(entry => entry.section!));
   const level = results.find(result => result.value?.part === "level")?.value;
