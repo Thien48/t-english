@@ -1,0 +1,1068 @@
+{
+  "normal_first": {
+    "ms": 11543,
+    "result": {
+      "ok": true,
+      "response": {
+        "reviewedText": "Last weekend I go to the beach with my family. The weather was very good and we was happy. My brother swimmed in the sea and I eated a big ice cream. After that, we taked many photos. I want to come back there next summer because it is a place very beautiful.",
+        "corrections": [
+          {
+            "id": "c1",
+            "start": 13,
+            "end": 17,
+            "quote": "I go",
+            "corrected": "I went",
+            "category": "grammar",
+            "explanation": "\"go\" là thì hiện tại, nhưng \"Last weekend\" chỉ thời gian trong quá khứ. Cần dùng quá khứ đơn \"went\"."
+          },
+          {
+            "id": "c2",
+            "start": 77,
+            "end": 83,
+            "quote": "we was",
+            "corrected": "we were",
+            "category": "grammar",
+            "explanation": "\"was\" không đi với chủ ngữ \"we\". Ở quá khứ, \"we\" đi với \"were\"."
+          },
+          {
+            "id": "c3",
+            "start": 102,
+            "end": 109,
+            "quote": "swimmed",
+            "corrected": "swam",
+            "category": "grammar",
+            "explanation": "\"swimmed\" không tồn tại vì \"swim\" là động từ bất quy tắc. Dạng quá khứ đúng là \"swam\"."
+          },
+          {
+            "id": "c4",
+            "start": 127,
+            "end": 132,
+            "quote": "eated",
+            "corrected": "ate",
+            "category": "grammar",
+            "explanation": "\"eated\" sai vì \"eat\" là động từ bất quy tắc. Dạng quá khứ đúng là \"ate\"."
+          },
+          {
+            "id": "c5",
+            "start": 165,
+            "end": 170,
+            "quote": "taked",
+            "corrected": "took",
+            "category": "grammar",
+            "explanation": "\"taked\" sai vì \"take\" là động từ bất quy tắc. Dạng quá khứ đúng là \"took\"."
+          },
+          {
+            "id": "c6",
+            "start": 194,
+            "end": 209,
+            "quote": "come back there",
+            "corrected": "go back there",
+            "category": "word_choice",
+            "explanation": "\"come back\" dùng khi quay lại nơi người nói đang ở hoặc đang gắn với. \"there\" chỉ một nơi ở xa người viết, nên dùng \"go back\"."
+          },
+          {
+            "id": "c7",
+            "start": 236,
+            "end": 258,
+            "quote": "a place very beautiful",
+            "corrected": "a very beautiful place",
+            "category": "word_order",
+            "explanation": "Trong tiếng Anh, tính từ đứng trước danh từ. Vì vậy \"very beautiful\" phải đặt trước \"place\"."
+          }
+        ],
+        "level": {
+          "estimate": "A2",
+          "reason": "Bài viết dùng câu đơn và câu ghép ngắn, nối bằng \"and\", \"After that\", \"because\", với từ vựng quen thuộc về chủ đề cuối tuần, gia đình và đi biển. Người viết kể được sự việc theo trình tự và nêu mong muốn kèm lý do (\"I want to come back there next summer because...\"). Khả năng kiểm soát thì quá khứ và trật tự từ còn hạn chế (\"swimmed\", \"eated\", \"taked\", \"a place very beautiful\"). Phạm vi ngôn ngữ và mức kiểm soát này tương ứng với trình độ A2."
+        },
+        "upgrade": {
+          "targetLevel": "B1",
+          "text": "Last weekend, I went to the beach with my family. The weather was lovely, and we were all happy. My brother swam in the sea while I enjoyed a big ice cream. After that, we took lots of photos. I would love to go back there next summer because it is such a beautiful place.",
+          "lessons": [
+            {
+              "phrase": "My brother swam in the sea while I enjoyed a big ice cream",
+              "why": "Dùng \"while\" để nối hai hành động diễn ra cùng lúc trong quá khứ. \"Swim\" là động từ bất quy tắc, quá khứ là \"swam\" (không phải \"swimmed\")."
+            },
+            {
+              "phrase": "I would love to go back there",
+              "why": "\"Would love to\" diễn đạt mong muốn tự nhiên và giàu cảm xúc hơn \"want to\". \"Go back\" phù hợp khi nói về việc quay lại một nơi mà hiện bạn không còn ở đó."
+            },
+            {
+              "phrase": "such a beautiful place",
+              "why": "Tính từ đứng trước danh từ: \"a beautiful place\", không viết \"a place beautiful\". Cấu trúc \"such a + tính từ + danh từ\" dùng để nhấn mạnh."
+            }
+          ]
+        },
+        "vocabulary": [
+          {
+            "word": "go",
+            "suggestion": "went",
+            "why": "\"Last weekend\" chỉ thời gian trong quá khứ, nên động từ \"go\" phải chia quá khứ là \"went\"."
+          },
+          {
+            "word": "was",
+            "suggestion": "were",
+            "why": "Trong \"we was happy\", chủ ngữ \"we\" đi với \"were\": \"we were happy\"."
+          },
+          {
+            "word": "swimmed",
+            "suggestion": "swam",
+            "why": "\"Swim\" là động từ bất quy tắc, dạng quá khứ là \"swam\"."
+          },
+          {
+            "word": "eated",
+            "suggestion": "ate",
+            "why": "\"Eat\" là động từ bất quy tắc, dạng quá khứ là \"ate\"."
+          },
+          {
+            "word": "taked",
+            "suggestion": "took",
+            "why": "\"Take\" là động từ bất quy tắc, dạng quá khứ là \"took\": \"we took many photos\"."
+          }
+        ],
+        "status": "ok"
+      },
+      "costMicroUsd": 64138,
+      "calls": 6
+    },
+    "calls": [
+      {
+        "ms": 2087,
+        "maxOutputTokens": 1024,
+        "outputTokens": 122,
+        "stop": "end_turn",
+        "costMicroUsd": 6472
+      },
+      {
+        "ms": 2480,
+        "maxOutputTokens": 1024,
+        "outputTokens": 290,
+        "stop": "end_turn",
+        "costMicroUsd": 7864
+      },
+      {
+        "ms": 3393,
+        "maxOutputTokens": 3072,
+        "outputTokens": 499,
+        "stop": "end_turn",
+        "costMicroUsd": 10522
+      },
+      {
+        "ms": 4218,
+        "maxOutputTokens": 3072,
+        "outputTokens": 655,
+        "stop": "end_turn",
+        "costMicroUsd": 12170
+      },
+      {
+        "ms": 3794,
+        "maxOutputTokens": 1024,
+        "outputTokens": 542,
+        "stop": "end_turn",
+        "costMicroUsd": 10876
+      },
+      {
+        "ms": 3168,
+        "maxOutputTokens": 1024,
+        "outputTokens": 385,
+        "stop": "end_turn",
+        "costMicroUsd": 16234
+      }
+    ],
+    "events": [
+      {
+        "at": 1,
+        "step": "route",
+        "phase": "start"
+      },
+      {
+        "at": 1,
+        "step": "route",
+        "phase": "end",
+        "status": "coach"
+      },
+      {
+        "at": 1,
+        "step": "plan",
+        "phase": "start"
+      },
+      {
+        "at": 2091,
+        "step": "plan",
+        "phase": "end",
+        "status": "assessable"
+      },
+      {
+        "at": 2091,
+        "step": "worker",
+        "phase": "start",
+        "subtask": "errors-1",
+        "attempt": 1
+      },
+      {
+        "at": 2092,
+        "step": "worker",
+        "phase": "start",
+        "subtask": "level",
+        "attempt": 1
+      },
+      {
+        "at": 2092,
+        "step": "worker",
+        "phase": "start",
+        "subtask": "upgrade",
+        "attempt": 1
+      },
+      {
+        "at": 4577,
+        "step": "worker",
+        "phase": "end",
+        "subtask": "level",
+        "status": "ok"
+      },
+      {
+        "at": 4578,
+        "step": "worker",
+        "phase": "start",
+        "subtask": "vocabulary",
+        "attempt": 1
+      },
+      {
+        "at": 5489,
+        "step": "worker",
+        "phase": "end",
+        "subtask": "upgrade",
+        "status": "ok"
+      },
+      {
+        "at": 6311,
+        "step": "worker",
+        "phase": "end",
+        "subtask": "errors-1",
+        "status": "ok"
+      },
+      {
+        "at": 8373,
+        "step": "worker",
+        "phase": "end",
+        "subtask": "vocabulary",
+        "status": "ok"
+      },
+      {
+        "at": 8373,
+        "step": "merge",
+        "phase": "start"
+      },
+      {
+        "at": 8373,
+        "step": "merge",
+        "phase": "end",
+        "status": "ok"
+      },
+      {
+        "at": 8373,
+        "step": "evaluate",
+        "phase": "start",
+        "attempt": 1
+      },
+      {
+        "at": 11543,
+        "step": "evaluate",
+        "phase": "end",
+        "attempt": 1,
+        "status": "passed"
+      },
+      {
+        "at": 11543,
+        "step": "end",
+        "phase": "end",
+        "status": "ok",
+        "costMicroUsd": 64138,
+        "attempt": 6
+      }
+    ]
+  },
+  "normal_after_vocabulary_fix": {
+    "ms": 12425,
+    "result": {
+      "ok": true,
+      "response": {
+        "reviewedText": "Last weekend I go to the beach with my family. The weather was very good and we was happy. My brother swimmed in the sea and I eated a big ice cream. After that, we taked many photos. I want to come back there next summer because it is a place very beautiful.",
+        "corrections": [
+          {
+            "id": "c1",
+            "start": 13,
+            "end": 17,
+            "quote": "I go",
+            "corrected": "I went",
+            "category": "grammar",
+            "explanation": "\"go\" là thì hiện tại, nhưng \"Last weekend\" chỉ thời điểm trong quá khứ. Cần dùng quá khứ đơn \"went\"."
+          },
+          {
+            "id": "c2",
+            "start": 77,
+            "end": 83,
+            "quote": "we was",
+            "corrected": "we were",
+            "category": "grammar",
+            "explanation": "\"was\" không đi với chủ ngữ \"we\". Ở quá khứ, \"we\" dùng \"were\"."
+          },
+          {
+            "id": "c3",
+            "start": 102,
+            "end": 109,
+            "quote": "swimmed",
+            "corrected": "swam",
+            "category": "grammar",
+            "explanation": "\"swimmed\" không tồn tại vì \"swim\" là động từ bất quy tắc. Dạng quá khứ đúng là \"swam\"."
+          },
+          {
+            "id": "c4",
+            "start": 127,
+            "end": 132,
+            "quote": "eated",
+            "corrected": "ate",
+            "category": "grammar",
+            "explanation": "\"eated\" không tồn tại vì \"eat\" là động từ bất quy tắc. Dạng quá khứ đúng là \"ate\"."
+          },
+          {
+            "id": "c5",
+            "start": 165,
+            "end": 170,
+            "quote": "taked",
+            "corrected": "took",
+            "category": "grammar",
+            "explanation": "\"taked\" không tồn tại vì \"take\" là động từ bất quy tắc. Dạng quá khứ đúng là \"took\"."
+          },
+          {
+            "id": "c6",
+            "start": 194,
+            "end": 209,
+            "quote": "come back there",
+            "corrected": "go back there",
+            "category": "word_choice",
+            "explanation": "\"come back\" dùng khi quay lại nơi người nói đang ở. Với \"there\" (một nơi ở xa người nói), dùng \"go back\"."
+          },
+          {
+            "id": "c7",
+            "start": 236,
+            "end": 258,
+            "quote": "a place very beautiful",
+            "corrected": "a very beautiful place",
+            "category": "word_order",
+            "explanation": "Tính từ đặt sau danh từ như vậy là sai trật tự. Trong tiếng Anh, cụm tính từ \"very beautiful\" đứng trước danh từ \"place\"."
+          }
+        ],
+        "level": {
+          "estimate": "A2",
+          "reason": "Bài viết dùng từ vựng quen thuộc về gia đình và kỳ nghỉ (beach, weather, photos), các câu đơn và câu ghép nối bằng \"and\", \"After that\", cùng một mệnh đề \"because\" để nêu lý do. Ý được kể rõ ràng, theo trình tự. Khả năng kiểm soát thì quá khứ còn hạn chế (\"go\", \"we was\", \"swimmed\", \"eated\", \"taked\") và trật tự từ chưa vững (\"a place very beautiful\"). Phạm vi ngôn ngữ và mức độ kiểm soát này phù hợp với trình độ A2."
+        },
+        "upgrade": {
+          "targetLevel": "B1",
+          "text": "Last weekend, I went to the beach with my family. The weather was lovely, and we were all happy. My brother swam in the sea while I enjoyed a big ice cream. After that, we took lots of photos. I would like to go back there next summer because it is such a beautiful place.",
+          "lessons": [
+            {
+              "phrase": "while I enjoyed a big ice cream",
+              "why": "Dùng \"while\" để nối hai hành động diễn ra cùng lúc, giúp câu mạch lạc hơn. Động từ \"enjoyed\" tự nhiên và sinh động hơn \"ate\"."
+            },
+            {
+              "phrase": "I would like to go back there",
+              "why": "\"Would like to\" diễn đạt mong muốn lịch sự và tự nhiên hơn \"want to\". \"Go back\" phù hợp khi người nói đang không ở nơi đó."
+            },
+            {
+              "phrase": "it is such a beautiful place",
+              "why": "Cấu trúc \"such a + tính từ + danh từ\" dùng để nhấn mạnh. Trong tiếng Anh, tính từ đứng trước danh từ, nên nói \"a beautiful place\" thay vì \"a place very beautiful\"."
+            }
+          ]
+        },
+        "vocabulary": [
+          {
+            "word": "good",
+            "suggestion": "lovely",
+            "why": "\"lovely\" tự nhiên và gợi hình hơn \"good\" khi tả thời tiết đẹp, dễ chịu."
+          },
+          {
+            "word": "big",
+            "suggestion": "huge",
+            "why": "\"huge\" nhấn mạnh rằng cây kem rất to, sinh động hơn \"big\"."
+          },
+          {
+            "word": "many",
+            "suggestion": "lots of",
+            "why": "\"lots of\" nghe tự nhiên hơn trong văn kể chuyện thân mật, đời thường."
+          },
+          {
+            "word": "beautiful",
+            "suggestion": "gorgeous",
+            "why": "\"gorgeous\" diễn tả vẻ đẹp nổi bật, mạnh hơn \"beautiful\". Vì từ này đã mang nghĩa \"rất đẹp\" nên không dùng kèm \"very\"."
+          }
+        ],
+        "status": "ok"
+      },
+      "costMicroUsd": 43219,
+      "calls": 6
+    },
+    "calls": [
+      {
+        "ms": 2197,
+        "maxOutputTokens": 1024,
+        "outputTokens": 122,
+        "stop": "end_turn",
+        "costMicroUsd": 2662
+      },
+      {
+        "ms": 2410,
+        "maxOutputTokens": 1024,
+        "outputTokens": 293,
+        "stop": "end_turn",
+        "costMicroUsd": 4361
+      },
+      {
+        "ms": 3528,
+        "maxOutputTokens": 3072,
+        "outputTokens": 488,
+        "stop": "end_turn",
+        "costMicroUsd": 6329
+      },
+      {
+        "ms": 4321,
+        "maxOutputTokens": 3072,
+        "outputTokens": 666,
+        "stop": "end_turn",
+        "costMicroUsd": 8111
+      },
+      {
+        "ms": 4375,
+        "maxOutputTokens": 1024,
+        "outputTokens": 603,
+        "stop": "end_turn",
+        "costMicroUsd": 9691
+      },
+      {
+        "ms": 3429,
+        "maxOutputTokens": 1024,
+        "outputTokens": 406,
+        "stop": "end_turn",
+        "costMicroUsd": 12065
+      }
+    ],
+    "events": [
+      {
+        "at": 2,
+        "step": "route",
+        "phase": "start"
+      },
+      {
+        "at": 2,
+        "step": "route",
+        "phase": "end",
+        "status": "coach"
+      },
+      {
+        "at": 2,
+        "step": "plan",
+        "phase": "start"
+      },
+      {
+        "at": 2201,
+        "step": "plan",
+        "phase": "end",
+        "status": "assessable"
+      },
+      {
+        "at": 2201,
+        "step": "worker",
+        "phase": "start",
+        "subtask": "errors-1",
+        "attempt": 1
+      },
+      {
+        "at": 2202,
+        "step": "worker",
+        "phase": "start",
+        "subtask": "level",
+        "attempt": 1
+      },
+      {
+        "at": 2202,
+        "step": "worker",
+        "phase": "start",
+        "subtask": "upgrade",
+        "attempt": 1
+      },
+      {
+        "at": 4617,
+        "step": "worker",
+        "phase": "end",
+        "subtask": "level",
+        "status": "ok"
+      },
+      {
+        "at": 4617,
+        "step": "worker",
+        "phase": "start",
+        "subtask": "vocabulary",
+        "attempt": 1
+      },
+      {
+        "at": 5735,
+        "step": "worker",
+        "phase": "end",
+        "subtask": "upgrade",
+        "status": "ok"
+      },
+      {
+        "at": 6525,
+        "step": "worker",
+        "phase": "end",
+        "subtask": "errors-1",
+        "status": "ok"
+      },
+      {
+        "at": 8993,
+        "step": "worker",
+        "phase": "end",
+        "subtask": "vocabulary",
+        "status": "ok"
+      },
+      {
+        "at": 8993,
+        "step": "merge",
+        "phase": "start"
+      },
+      {
+        "at": 8993,
+        "step": "merge",
+        "phase": "end",
+        "status": "ok"
+      },
+      {
+        "at": 8993,
+        "step": "evaluate",
+        "phase": "start",
+        "attempt": 1
+      },
+      {
+        "at": 12425,
+        "step": "evaluate",
+        "phase": "end",
+        "attempt": 1,
+        "status": "passed"
+      },
+      {
+        "at": 12425,
+        "step": "end",
+        "phase": "end",
+        "status": "ok",
+        "costMicroUsd": 43219,
+        "attempt": 6
+      }
+    ]
+  },
+  "level_worker_529": {
+    "ms": 6449,
+    "result": {
+      "ok": true,
+      "response": {
+        "reviewedText": "Last weekend I go to the beach with my family. The weather was very good and we was happy. My brother swimmed in the sea and I eated a big ice cream. After that, we taked many photos. I want to come back there next summer because it is a place very beautiful.",
+        "corrections": [
+          {
+            "id": "c1",
+            "start": 13,
+            "end": 17,
+            "quote": "I go",
+            "corrected": "I went",
+            "category": "grammar",
+            "explanation": "\"go\" là thì hiện tại, nhưng \"Last weekend\" cho biết việc xảy ra trong quá khứ. Cần dùng quá khứ đơn \"went\"."
+          },
+          {
+            "id": "c2",
+            "start": 77,
+            "end": 83,
+            "quote": "we was",
+            "corrected": "we were",
+            "category": "grammar",
+            "explanation": "\"was\" không đi với chủ ngữ số nhiều \"we\". Quá khứ của \"be\" với \"we\" là \"were\"."
+          },
+          {
+            "id": "c3",
+            "start": 102,
+            "end": 109,
+            "quote": "swimmed",
+            "corrected": "swam",
+            "category": "grammar",
+            "explanation": "\"swim\" là động từ bất quy tắc nên không thêm \"-ed\". Dạng quá khứ đúng là \"swam\"."
+          },
+          {
+            "id": "c4",
+            "start": 127,
+            "end": 132,
+            "quote": "eated",
+            "corrected": "ate",
+            "category": "grammar",
+            "explanation": "\"eat\" là động từ bất quy tắc nên không thêm \"-ed\". Dạng quá khứ đúng là \"ate\"."
+          },
+          {
+            "id": "c5",
+            "start": 165,
+            "end": 170,
+            "quote": "taked",
+            "corrected": "took",
+            "category": "grammar",
+            "explanation": "\"take\" là động từ bất quy tắc nên không thêm \"-ed\". Dạng quá khứ đúng là \"took\"."
+          },
+          {
+            "id": "c6",
+            "start": 194,
+            "end": 209,
+            "quote": "come back there",
+            "corrected": "go back there",
+            "category": "word_choice",
+            "explanation": "\"come back\" thường dùng khi quay lại nơi người nói đang ở. Với \"there\" (nơi ở xa người nói), \"go back\" mới đúng hướng di chuyển."
+          },
+          {
+            "id": "c7",
+            "start": 236,
+            "end": 258,
+            "quote": "a place very beautiful",
+            "corrected": "a very beautiful place",
+            "category": "word_order",
+            "explanation": "Trong tiếng Anh, tính từ (kèm \"very\") đứng trước danh từ, không đứng sau. Vì vậy phải viết \"a very beautiful place\"."
+          }
+        ],
+        "level": null,
+        "upgrade": {
+          "targetLevel": "B1",
+          "text": "Last weekend, I went to the beach with my family. The weather was lovely, and we were all happy. My brother swam in the sea, while I enjoyed a big ice cream. After that, we took lots of photos. I would like to go back there next summer because it is such a beautiful place.",
+          "lessons": [
+            {
+              "phrase": "while I enjoyed a big ice cream",
+              "why": "Dùng \"while\" để nối hai hành động diễn ra cùng lúc, giúp câu mạch lạc hơn. \"Enjoyed\" diễn đạt tự nhiên việc ăn một cách thích thú. Lưu ý quá khứ của \"eat\" là \"ate\", không phải \"eated\"."
+            },
+            {
+              "phrase": "I would like to go back there",
+              "why": "\"Would like to\" lịch sự và tự nhiên hơn \"want to\". \"Go back\" phù hợp khi nói về việc quay lại một nơi mà hiện bạn không ở đó."
+            },
+            {
+              "phrase": "it is such a beautiful place",
+              "why": "Tính từ đứng trước danh từ. Cấu trúc \"such a + tính từ + danh từ\" dùng để nhấn mạnh, thay cho \"a place very beautiful\"."
+            }
+          ]
+        },
+        "vocabulary": [],
+        "status": "partial",
+        "missing": [
+          {
+            "part": "level"
+          },
+          {
+            "part": "vocabulary"
+          }
+        ]
+      },
+      "costMicroUsd": 17330,
+      "calls": 6
+    },
+    "calls": [
+      {
+        "ms": 2084,
+        "maxOutputTokens": 1024,
+        "outputTokens": 122,
+        "stop": "end_turn",
+        "costMicroUsd": 2662
+      },
+      {
+        "ms": 0,
+        "maxOutputTokens": 1024,
+        "error": "overloaded"
+      },
+      {
+        "ms": 0,
+        "maxOutputTokens": 1024,
+        "error": "overloaded"
+      },
+      {
+        "ms": 0,
+        "maxOutputTokens": 1024,
+        "error": "overloaded"
+      },
+      {
+        "ms": 3470,
+        "maxOutputTokens": 3072,
+        "outputTokens": 503,
+        "stop": "end_turn",
+        "costMicroUsd": 6479
+      },
+      {
+        "ms": 4357,
+        "maxOutputTokens": 3072,
+        "outputTokens": 673,
+        "stop": "end_turn",
+        "costMicroUsd": 8189
+      }
+    ],
+    "events": [
+      {
+        "at": 2,
+        "step": "route",
+        "phase": "start"
+      },
+      {
+        "at": 2,
+        "step": "route",
+        "phase": "end",
+        "status": "coach"
+      },
+      {
+        "at": 2,
+        "step": "plan",
+        "phase": "start"
+      },
+      {
+        "at": 2090,
+        "step": "plan",
+        "phase": "end",
+        "status": "assessable"
+      },
+      {
+        "at": 2090,
+        "step": "worker",
+        "phase": "start",
+        "subtask": "errors-1",
+        "attempt": 1
+      },
+      {
+        "at": 2091,
+        "step": "worker",
+        "phase": "start",
+        "subtask": "level",
+        "attempt": 1
+      },
+      {
+        "at": 2091,
+        "step": "worker",
+        "phase": "start",
+        "subtask": "upgrade",
+        "attempt": 1
+      },
+      {
+        "at": 3003,
+        "step": "worker",
+        "phase": "end",
+        "subtask": "level",
+        "status": "failed",
+        "reason": "circuit_open"
+      },
+      {
+        "at": 5567,
+        "step": "worker",
+        "phase": "end",
+        "subtask": "upgrade",
+        "status": "ok"
+      },
+      {
+        "at": 6449,
+        "step": "worker",
+        "phase": "end",
+        "subtask": "errors-1",
+        "status": "ok"
+      },
+      {
+        "at": 6449,
+        "step": "merge",
+        "phase": "start"
+      },
+      {
+        "at": 6449,
+        "step": "merge",
+        "phase": "end",
+        "status": "partial"
+      },
+      {
+        "at": 6449,
+        "step": "end",
+        "phase": "end",
+        "status": "partial",
+        "costMicroUsd": 17330,
+        "attempt": 6
+      }
+    ]
+  },
+  "level_worker_refusal": {
+    "ms": 9665,
+    "result": {
+      "ok": true,
+      "response": {
+        "reviewedText": "Last weekend I go to the beach with my family. The weather was very good and we was happy. My brother swimmed in the sea and I eated a big ice cream. After that, we taked many photos. I want to come back there next summer because it is a place very beautiful.",
+        "corrections": [
+          {
+            "id": "c1",
+            "start": 13,
+            "end": 17,
+            "quote": "I go",
+            "corrected": "I went",
+            "category": "grammar",
+            "explanation": "\"go\" là thì hiện tại, nhưng \"Last weekend\" chỉ thời gian trong quá khứ. Cần dùng quá khứ đơn \"went\"."
+          },
+          {
+            "id": "c2",
+            "start": 77,
+            "end": 83,
+            "quote": "we was",
+            "corrected": "we were",
+            "category": "grammar",
+            "explanation": "\"was\" không đi với chủ ngữ \"we\". Quá khứ của \"be\" với \"we\" là \"were\"."
+          },
+          {
+            "id": "c3",
+            "start": 102,
+            "end": 109,
+            "quote": "swimmed",
+            "corrected": "swam",
+            "category": "grammar",
+            "explanation": "\"swimmed\" không tồn tại vì \"swim\" là động từ bất quy tắc. Dạng quá khứ đúng là \"swam\"."
+          },
+          {
+            "id": "c4",
+            "start": 127,
+            "end": 132,
+            "quote": "eated",
+            "corrected": "ate",
+            "category": "grammar",
+            "explanation": "\"eated\" sai vì \"eat\" là động từ bất quy tắc. Dạng quá khứ đúng là \"ate\"."
+          },
+          {
+            "id": "c5",
+            "start": 165,
+            "end": 170,
+            "quote": "taked",
+            "corrected": "took",
+            "category": "grammar",
+            "explanation": "\"taked\" sai vì \"take\" là động từ bất quy tắc. Dạng quá khứ đúng là \"took\"."
+          },
+          {
+            "id": "c6",
+            "start": 194,
+            "end": 209,
+            "quote": "come back there",
+            "corrected": "go back there",
+            "category": "word_choice",
+            "explanation": "\"come back\" dùng khi quay lại nơi người nói đang ở. Với nơi ở xa được gọi là \"there\", dùng \"go back\" để chỉ việc đi trở lại đó."
+          },
+          {
+            "id": "c7",
+            "start": 236,
+            "end": 258,
+            "quote": "a place very beautiful",
+            "corrected": "a very beautiful place",
+            "category": "word_order",
+            "explanation": "Trong tiếng Anh, tính từ (kèm trạng từ như \"very\") thường đứng trước danh từ, nên \"very beautiful\" phải đứng trước \"place\"."
+          }
+        ],
+        "level": null,
+        "upgrade": {
+          "targetLevel": "B1",
+          "text": "Last weekend, I went to the beach with my family. The weather was lovely, so we were all happy. My brother swam in the sea, while I enjoyed a big ice cream. After that, we took lots of photos. I would love to go back there next summer because it is such a beautiful place.",
+          "lessons": [
+            {
+              "phrase": "while I enjoyed a big ice cream",
+              "why": "Dùng \"while\" để nối hai hành động diễn ra cùng lúc, giúp câu mạch lạc hơn. \"Enjoyed\" là quá khứ của \"enjoy\" và diễn đạt tự nhiên hơn \"eated\" (dạng đúng của \"eat\" là \"ate\")."
+            },
+            {
+              "phrase": "I would love to go back there next summer",
+              "why": "\"Would love to\" diễn tả mong muốn một cách tự nhiên và giàu cảm xúc hơn \"want to\". \"Go back\" phù hợp khi nói về việc quay lại một nơi mà hiện bạn không còn ở đó."
+            },
+            {
+              "phrase": "it is such a beautiful place",
+              "why": "Cấu trúc \"such + a/an + tính từ + danh từ\" dùng để nhấn mạnh. Trong tiếng Anh, tính từ đứng trước danh từ: \"a beautiful place\", không phải \"a place very beautiful\"."
+            }
+          ]
+        },
+        "vocabulary": [
+          {
+            "word": "very good",
+            "suggestion": "lovely",
+            "why": "\"lovely\" tự nhiên và gợi tả hơn \"very good\" khi nói về thời tiết đẹp."
+          },
+          {
+            "word": "happy",
+            "suggestion": "cheerful",
+            "why": "\"cheerful\" diễn tả không khí vui vẻ, rộn ràng của chuyến đi cụ thể hơn \"happy\"."
+          },
+          {
+            "word": "big",
+            "suggestion": "huge",
+            "why": "\"huge\" nhấn mạnh cây kem rất to, sinh động hơn \"big\"."
+          },
+          {
+            "word": "very beautiful",
+            "suggestion": "gorgeous",
+            "why": "\"gorgeous\" thay cho \"very beautiful\" giúp câu gọn và giàu cảm xúc hơn."
+          }
+        ],
+        "status": "partial",
+        "missing": [
+          {
+            "part": "level"
+          }
+        ]
+      },
+      "costMicroUsd": 34728,
+      "calls": 6
+    },
+    "calls": [
+      {
+        "ms": 2037,
+        "maxOutputTokens": 1024,
+        "outputTokens": 122,
+        "stop": "end_turn",
+        "costMicroUsd": 2658
+      },
+      {
+        "ms": 0,
+        "maxOutputTokens": 1024,
+        "error": "refusal"
+      },
+      {
+        "ms": 2974,
+        "maxOutputTokens": 1024,
+        "outputTokens": 402,
+        "stop": "end_turn",
+        "costMicroUsd": 5466
+      },
+      {
+        "ms": 3596,
+        "maxOutputTokens": 3072,
+        "outputTokens": 546,
+        "stop": "end_turn",
+        "costMicroUsd": 6909
+      },
+      {
+        "ms": 4200,
+        "maxOutputTokens": 3072,
+        "outputTokens": 671,
+        "stop": "end_turn",
+        "costMicroUsd": 8154
+      },
+      {
+        "ms": 3420,
+        "maxOutputTokens": 1024,
+        "outputTokens": 428,
+        "stop": "end_turn",
+        "costMicroUsd": 11541
+      }
+    ],
+    "events": [
+      {
+        "at": 2,
+        "step": "route",
+        "phase": "start"
+      },
+      {
+        "at": 2,
+        "step": "route",
+        "phase": "end",
+        "status": "coach"
+      },
+      {
+        "at": 2,
+        "step": "plan",
+        "phase": "start"
+      },
+      {
+        "at": 2042,
+        "step": "plan",
+        "phase": "end",
+        "status": "assessable"
+      },
+      {
+        "at": 2042,
+        "step": "worker",
+        "phase": "start",
+        "subtask": "errors-1",
+        "attempt": 1
+      },
+      {
+        "at": 2043,
+        "step": "worker",
+        "phase": "start",
+        "subtask": "level",
+        "attempt": 1
+      },
+      {
+        "at": 2043,
+        "step": "worker",
+        "phase": "start",
+        "subtask": "upgrade",
+        "attempt": 1
+      },
+      {
+        "at": 2043,
+        "step": "worker",
+        "phase": "end",
+        "subtask": "level",
+        "status": "failed",
+        "reason": "refusal"
+      },
+      {
+        "at": 2043,
+        "step": "worker",
+        "phase": "start",
+        "subtask": "vocabulary",
+        "attempt": 1
+      },
+      {
+        "at": 5024,
+        "step": "worker",
+        "phase": "end",
+        "subtask": "vocabulary",
+        "status": "ok"
+      },
+      {
+        "at": 5640,
+        "step": "worker",
+        "phase": "end",
+        "subtask": "upgrade",
+        "status": "ok"
+      },
+      {
+        "at": 6243,
+        "step": "worker",
+        "phase": "end",
+        "subtask": "errors-1",
+        "status": "ok"
+      },
+      {
+        "at": 6243,
+        "step": "merge",
+        "phase": "start"
+      },
+      {
+        "at": 6244,
+        "step": "merge",
+        "phase": "end",
+        "status": "partial"
+      },
+      {
+        "at": 6244,
+        "step": "evaluate",
+        "phase": "start",
+        "attempt": 1
+      },
+      {
+        "at": 9665,
+        "step": "evaluate",
+        "phase": "end",
+        "attempt": 1,
+        "status": "passed"
+      },
+      {
+        "at": 9665,
+        "step": "end",
+        "phase": "end",
+        "status": "partial",
+        "costMicroUsd": 34728,
+        "attempt": 6
+      }
+    ]
+  }
+}

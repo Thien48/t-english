@@ -220,3 +220,11 @@ it("keeps the merged answer when the evaluator is down", async () => {
   expect(await runWritingFeedback({ ai, model, limits: { maxConcurrency: 1, maxRetries: 0 } }, input)).toMatchObject({ ok: true,
     response: { status: "no_errors", upgrade: { text: "Yesterday I went to school and saw my friend." } } });
 });
+
+it("does not repeat a correction as a vocabulary note", async () => {
+  const errors = reply({ corrections: [{ quote: "I go", corrected: "I went", category: "grammar", explanation: "Past time." }] });
+  const notes = reply({ type: "report", notes: [{ word: "go", suggestion: "went", why: "Past." }, { word: "see", suggestion: "run into", why: "More natural." }] });
+  const { ai } = setup([plan([{ part: "errors", section: 1 }, { part: "vocabulary" }]), errors, notes]);
+  const result = await runWritingFeedback({ ai, model, limits: { maxConcurrency: 1 } }, input);
+  expect(result.ok && "vocabulary" in result.response && result.response.vocabulary.map(note => note.word)).toEqual(["see"]);
+});

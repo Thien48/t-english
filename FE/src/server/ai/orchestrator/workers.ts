@@ -39,7 +39,7 @@ const instructions = {
   errors: "Find real mistakes only, never style preferences. A correct text gives an empty corrections list. Quote the smallest exact English substring containing each mistake. Explain why that quote is wrong, then why the English correction is right. Give context only to disambiguate repeated quotes.",
   level: "Judge the CEFR level of this text by language range and control, not the number of mistakes. Give a concise reason.",
   upgrade: "Keep exactly the same meaning and facts. Judge this text's CEFR level, then write an English upgrade exactly one level above it; C2 stays C2. Copy each lesson phrase exactly from your upgrade text.",
-  vocabulary: "Suggest at most five words worth replacing. When find_word is available, request lookup for candidate words before reporting suggestions. Otherwise report directly.",
+  vocabulary: "Suggest a more precise or natural choice for at most five words that are correct but plain or repeated. Never report a grammar, tense, agreement or spelling mistake: another worker does that. Return an empty notes list when nothing is worth changing. When find_word is available, request lookup for candidate words before reporting suggestions. Otherwise report directly.",
 } as const;
 
 function parsePart(part: Task["part"], raw: string, source: string): WorkerValue | "lookup" | null {
