@@ -9,6 +9,9 @@ export type DictionaryProvider = Readonly<{
   translate(text: string, locale: string): Promise<ProviderResult>;
 }>;
 
+/** MyMemory reports a used-up quota or an over-long text inside `translatedText`, with status 200. */
+export const isProviderNotice = (text: string): boolean => /^\s*MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(text);
+
 export const MAX_PROVIDER_BYTES = 128 * 1024;
 const TIMEOUT_MS = 4_000;
 const encode = (value: string) => encodeURIComponent(value);

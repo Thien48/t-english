@@ -51,7 +51,7 @@ Codex: 16/24 lỗi cài; 30 phát hiện khác gồm 20 lỗi thật, 1 trùng, 
 - dictionary/service.ts:142 (câu ví dụ quá 500 byte), pronunciation/handlers.ts:77 (tin thời lượng do client gửi), study-tools.ts:114 (hai tiến trình ghi đè nhau): nhẹ.
 - content/document-schemas.ts: 12 kiểu bài sai khác vẫn được nhận. Đã đối chiếu 260 bài hiện có, không bài nào có đáp án, bằng chứng, mốc thời gian, biểu đồ, số từ, cấp độ hoặc ghi chú bị sai theo các kiểu này.
 
-Chưa sửa lỗi nào ở trên.
+Đã sửa sau đó (2026-12-26): cảnh báo MyMemory, giới hạn của `senses`, 13 kiểu bài sai (chặn ở bước nhập bài, `content/source-rules.ts`) và promise hỏng của `learned-words.ts`. Các lỗi còn lại chưa sửa.
 
 ## Giới hạn
 

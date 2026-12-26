@@ -1,6 +1,6 @@
 // CONTENT-004: decides what the lesson import does, without touching the database. Published versions are immutable
 // (ADR 0006, plan 0018): a changed lesson gets a new version and the old row is archived, never edited in place.
-import { documentIssues } from "./document-schemas";
+import { sourceIssues } from "./source-rules";
 import { documentHash, type LessonDocument, type ResumeSchema } from "./lesson-documents";
 
 /** A `lessons` row as the import reads it. `section` is null for legacy V6-shaped rows. */
@@ -26,7 +26,7 @@ export function sourceErrors(documents: readonly LessonDocument[], allowlist: re
   const errors = courseIssues.map(issue => `course validator: ${issue}`);
   const keys = documents.map(document => document.key);
   for (const key of new Set(keys.filter((key, index) => keys.indexOf(key) !== index))) errors.push(`${key}: duplicate key`);
-  for (const document of documents) for (const issue of documentIssues(document)) errors.push(`${document.key}: ${issue}`);
+  for (const document of documents) for (const issue of sourceIssues(document)) errors.push(`${document.key}: ${issue}`);
   const sorted = [...new Set(keys)].sort(), expected = [...allowlist].sort();
   if (JSON.stringify(sorted) !== JSON.stringify(expected)) errors.push("lesson keys differ from the PROGRESS-005 allowlist (regenerate it with UPDATE_LESSON_KEYS=1)");
   return errors;

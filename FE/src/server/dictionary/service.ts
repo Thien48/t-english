@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import type { Clock } from "../clock";
 import { LimiterUnavailableError, type Limiter } from "../rate-limit";
 import { InvalidWordError, normalized, partOfSpeech, safeSource } from "../words/word-data";
-import type { DictionaryProvider, ProviderResult } from "./provider";
+import { isProviderNotice, type DictionaryProvider, type ProviderResult } from "./provider";
 
 // Port of com.tenglish.dictionary.DictionaryService. Caches stay per-process (as in Spring); request limits,
 // the provider bound, concurrency leases and the daily translation budget are shared through PostgreSQL.
@@ -87,11 +87,16 @@ export function createDictionaryService(deps: { limiter: Limiter; provider: Dict
     try { return await work(); } finally { await release(); }
   }
 
-  async function translated(text: string, locale: string, max: number): Promise<string> {
-    const response = await provider.translate(text, locale);
+  /** A provider notice (quota used up, text too long) arrives as a normal translation; it must never be shown as a meaning. */
+  function translationFrom(response: ProviderResult, max: number): string {
     const data = record(response.body);
-    if (response.status === 200 && data && data.responseStatus === 200 && data.quotaFinished !== true) return field(data.responseData, "translatedText", max);
-    return "";
+    if (response.status !== 200 || !data || data.responseStatus !== 200 || data.quotaFinished === true) return "";
+    const text = field(data.responseData, "translatedText", max);
+    return isProviderNotice(text) ? "" : text;
+  }
+
+  async function translated(text: string, locale: string, max: number): Promise<string> {
+    return translationFrom(await provider.translate(text, locale), max);
   }
 
   async function lookup(client: Client, raw: unknown, locale: string): Promise<DictionaryEntry> {
@@ -165,10 +170,7 @@ export function createDictionaryService(deps: { limiter: Limiter; provider: Dict
     const cached = senseTranslations.get(definition);
     if (cached && cached.until > now()) return cached.text;
     if (definition.length > 500 || Date.now() >= deadline || !await reserveTranslation(definition.length)) return "";
-    const response = await provider.translate(definition, "vi");
-    const data = record(response.body);
-    if (response.status !== 200 || !data || data.responseStatus !== 200 || data.quotaFinished === true) return "";
-    const text = field(data.responseData, "translatedText", 2000);
+    const text = translationFrom(await provider.translate(definition, "vi"), 2000);
     if (!text.trim() || text.toLowerCase() === definition.toLowerCase()) return "";
     remember(senseTranslations, definition, { text, until: now() + SENSE_TTL_MS }, SENSE_CACHE);
     return text;
@@ -177,6 +179,8 @@ export function createDictionaryService(deps: { limiter: Limiter; provider: Dict
   async function senses(client: Client, raw: unknown, locale: string): Promise<Senses> {
     if (!LOCALES.has(locale)) throw new InvalidWordError("Unsupported locale.");
     const primary = await lookup(client, raw, "en");
+    // The definition is fetched again below even when the lookup came from the cache, so it counts against the shared bound.
+    if (!await limiter.consume("dictionary-global", "global", GLOBAL_LIMIT, WINDOW_MS)) throw limited();
     return withLease(async () => {
       const response = await provider.definition(primary.resolvedTerm);
       if (response.status === 404) return { term: primary.term, senses: [], sourceUrl: primary.sourceUrl, licenseName: primary.licenseName, licenseUrl: primary.licenseUrl };

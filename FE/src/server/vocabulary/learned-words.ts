@@ -1,6 +1,7 @@
 import "server-only";
 import type { AuthContext } from "../auth/handlers";
 import type { TransactionClient } from "../db";
+import { loadOnce } from "../load-once";
 import { badRequest, guardOwner, isPlainObject, jsonNoStore, lockActiveOwner, methodNotAllowed, ownerProblemFor, readJsonBody } from "../owner/http";
 
 // VOCAB-012: words a learner marked as learned in a shipped word set. Only (set, word) pairs from the shipped data are
@@ -26,15 +27,10 @@ const isLevel = (value: unknown): value is LevelId => typeof value === "string" 
 
 /** Sets of one level, keyed by set id, with their allowed words. Loaded once per level. */
 function levelSets(level: LevelId): Promise<Map<string, ReadonlySet<string>>> {
-  let pending = cache.get(level);
-  if (!pending) {
-    pending = loaders[level]().then(module => {
-      const data = module.default as LevelData;
-      return new Map(data.topics.flatMap(topic => topic.sets).map(set => [set.id, new Set(set.words.map(word => word.word))] as const));
-    });
-    cache.set(level, pending);
-  }
-  return pending;
+  return loadOnce(cache, level, async () => {
+    const data = (await loaders[level]()).default as LevelData;
+    return new Map(data.topics.flatMap(topic => topic.sets).map(set => [set.id, new Set(set.words.map(word => word.word))] as const));
+  });
 }
 
 /** The allowed words of a set id, or null when the id is not a shipped set. */

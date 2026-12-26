@@ -3,7 +3,7 @@ import type { Clock } from "../clock";
 import { problem, ProblemError } from "../problem";
 import type { Limiter } from "../rate-limit";
 import { DAILY_CHARACTERS, PROVIDER_LEASE } from "../dictionary/service";
-import type { TranslationProvider } from "../dictionary/provider";
+import { isProviderNotice, type TranslationProvider } from "../dictionary/provider";
 
 // JPN-007: Japanese <-> Vietnamese machine translation through MyMemory. The typed text goes only to the fixed
 // provider host; it is never logged or stored. Limits are shared through PostgreSQL like the dictionary's.
@@ -35,7 +35,7 @@ export function translatedText(status: number, body: unknown): string | null {
   const value = record(data.responseData)?.translatedText;
   if (typeof value !== "string") return null;
   const text = value.replace(/&(?:amp|lt|gt|quot|#0?39);/g, entity => ENTITIES[entity] ?? entity).trim();
-  if (!text || /^MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(text)) return null;
+  if (!text || isProviderNotice(text)) return null;
   return text.slice(0, MAX_RESULT);
 }
 
