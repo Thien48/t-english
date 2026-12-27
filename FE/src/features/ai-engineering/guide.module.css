@@ -1,0 +1,45 @@
+.guide { width: min(100%, 880px); margin-inline: auto; display: grid; gap: var(--space-4); padding-bottom: var(--space-8); min-width: 0; overflow-wrap: anywhere; }
+.guide h1, .guide h2, .guide h3, .guide p { margin: 0; }
+.guide h1 { font-size: var(--text-title); line-height: 1.25; }
+.guide h2 { font-size: 1.25rem; line-height: 1.4; }
+.guide h3 { font-size: 1rem; line-height: 1.45; }
+.guide p, .guide li { line-height: 1.7; }
+.hero { background: var(--hero); border: 1px solid var(--line); border-radius: var(--radius-panel); padding: clamp(16px, 3vw, 28px); display: grid; gap: var(--space-3); }
+.hero > p:not(.tag) { color: var(--muted); }
+.tag { font-size: var(--text-secondary); font-weight: var(--weight-strong); color: var(--accent); }
+.stats { display: flex; gap: 8px; flex-wrap: wrap; }
+.stats span { border: 1px solid var(--line); border-radius: var(--radius-full); background: var(--surface); padding: 6px 12px; font-size: var(--text-secondary); font-weight: var(--weight-medium); }
+.catalog { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.moduleLink { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--surface); padding: 16px; min-height: 92px; color: var(--text); text-decoration: none; }
+.moduleLink:hover, .pager a:hover, .pagination a:hover { border-color: var(--accent); background: var(--soft); }
+.moduleLink > svg { flex: none; color: var(--accent); }
+.number { flex: none; display: grid; place-items: center; width: 44px; height: 44px; background: var(--soft); color: var(--accent); border-radius: var(--radius-control); font-weight: var(--weight-strong); }
+.moduleName { display: grid; gap: 4px; flex: 1; min-width: 0; }
+.moduleName span { font-size: var(--text-secondary); color: var(--muted); }
+.breadcrumb { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: var(--text-secondary); color: var(--muted); }
+.breadcrumb a { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent); font-weight: var(--weight-strong); }
+.progress { display: grid; gap: 6px; font-size: var(--text-secondary); font-weight: var(--weight-medium); }
+.progress progress { width: 100%; height: 8px; accent-color: var(--accent); }
+.pagination { display: flex; gap: 8px; flex-wrap: wrap; }
+.pagination a { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text); text-decoration: none; }
+.pagination a[aria-current="page"] { background: var(--action); color: var(--on-action); border-color: var(--action); font-weight: var(--weight-strong); }
+.lesson, .panel { padding: clamp(16px, 3vw, 24px); border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--surface); }
+.lesson { display: grid; gap: var(--space-4); }
+.block { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: var(--space-4); }
+.block h3, .example h3 { color: var(--accent); }
+.example { display: grid; gap: 8px; background: var(--detail); border: 1px solid var(--line); border-radius: var(--radius-control); padding: var(--space-4); }
+.example h3 { display: flex; gap: 8px; align-items: center; }
+.example h3 svg { flex: none; }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pager a { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); border-radius: var(--radius-control); padding: 8px; text-align: center; font-weight: var(--weight-strong); color: var(--text); background: var(--surface); text-decoration: none; }
+.pager a svg { flex: none; }
+.pager a.primary { color: var(--on-action); background: var(--action); border-color: var(--action); }
+.pager a.primary:hover { background: var(--action-hover); }
+.panel > * + * { margin-top: var(--space-3); }
+.panel summary { font-weight: var(--weight-strong); cursor: pointer; min-height: 44px; display: list-item; padding-block: 10px; }
+.panel a { color: var(--accent); }
+.sources { padding-left: 20px; display: grid; gap: 4px; }
+.sources a { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 44px; }
+.flow { padding-left: 24px; }
+.textLink { display: inline-flex; align-items: center; min-height: 44px; }
+.guide a:focus-visible, .guide summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }

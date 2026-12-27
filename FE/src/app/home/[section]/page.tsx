@@ -1,3 +1,4 @@
+import { AiEngineeringGuide, type GuideSearch } from "@/features/ai-engineering/guide";
 import { notFound } from "next/navigation";
 import { IrregularVerbs, EnglishHome, GrammarPractice, TestsPractice, UnitWords, IpaLab, JapaneseCatalog, JapaneseGrammar, JapaneseListening, JapanesePractice, JapaneseReading, JapaneseRiki, JapaneseTranslate, JapaneseVocabulary, JapaneseKana, ListeningPractice, ProfileForm, ProgressPanel, ReadingPractice, SpeakingLab, Teleprompter, ToeicPath, CoursePath, WordNotebook, WordSets, WritingPractice } from "@/features/home/section-components";
 import { SectionUnavailable } from "@/features/home/components/section-unavailable";
@@ -8,9 +9,10 @@ export function generateStaticParams() { return [...learningSections.map(item =>
 
 export default async function LearningSectionPage({ params, searchParams }: {
   params: Promise<{ section: string }>;
-  searchParams: Promise<{ deletion?: string }>;
+  searchParams: Promise<{ deletion?: string } & GuideSearch>;
 }) {
   const { section } = await params;
+  if (section === "ai-engineering") return <AiEngineeringGuide base="/home" search={await searchParams} />;
   if (section === "english") return <EnglishHome />;
   if (section === "japanese") return <JapaneseCatalog />;
   if (section === "japanese-kana") return <JapaneseKana />;

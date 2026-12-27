@@ -1,4 +1,4 @@
-import { ArrowLeftRight, AudioLines, CaseSensitive, BookA, ClipboardCheck, BookOpen, BookOpenText, BookText, GraduationCap, ListChecks, Headphones, Languages, Layers, Library, ListTree, Mic2, Music2, PenLine, Radio, Route, ScrollText, SpellCheck, WholeWord } from "lucide-react";
+import { BrainCircuit, ArrowLeftRight, AudioLines, CaseSensitive, BookA, ClipboardCheck, BookOpen, BookOpenText, BookText, GraduationCap, ListChecks, Headphones, Languages, Layers, Library, ListTree, Mic2, Music2, PenLine, Radio, Route, ScrollText, SpellCheck, WholeWord } from "lucide-react";
 
 // Labels and descriptions live in src/i18n/messages.ts. available:false sections are hidden from navigation.
 export const learningSections = [
@@ -15,6 +15,7 @@ export const learningSections = [
   { slug: "vocabulary", labelKey: "learningVocabularyLabel", descriptionKey: "learningVocabularyDescription", icon: Languages, available: true },
   { slug: "word-sets", labelKey: "learningWordSetsLabel", descriptionKey: "learningWordSetsDescription", icon: Layers, available: true },
   { slug: "irregular-verbs", labelKey: "learningIrregularVerbsLabel", descriptionKey: "learningIrregularVerbsDescription", icon: ListTree, available: true },
+  { slug: "ai-engineering", labelKey: "learningAiEngineeringLabel", descriptionKey: "learningAiEngineeringDescription", icon: BrainCircuit, available: true },
   { slug: "teleprompter", labelKey: "learningTeleprompterLabel", descriptionKey: "learningTeleprompterDescription", icon: ScrollText, available: true },
   { slug: "speaking", labelKey: "learningSpeakingLabel", descriptionKey: "learningSpeakingDescription", icon: Mic2, available: true },
   { slug: "japanese-kana", labelKey: "learningJapaneseKanaLabel", descriptionKey: "learningJapaneseKanaDescription", icon: CaseSensitive, available: true },
@@ -42,5 +43,5 @@ export const featureGroups = [
   { titleKey: "learningPathGroup", items: group(["course", "toeic-path", "tests"]) },
   { titleKey: "learningSkills", items: group(["grammar", "listening", "reading", "writing", "speaking", "ipa"]) },
   { titleKey: "learningVocabularyGroup", items: group(["unit-words", "word-sets", "irregular-verbs", "vocabulary"]) },
-  { titleKey: "learningTools", items: group(["teleprompter", "japanese-kana", "japanese", "japanese-riki", "japanese-vocabulary", "japanese-grammar", "japanese-practice", "japanese-reading", "japanese-listening", "japanese-translate"]) },
+  { titleKey: "learningTools", items: group(["ai-engineering", "teleprompter", "japanese-kana", "japanese", "japanese-riki", "japanese-vocabulary", "japanese-grammar", "japanese-practice", "japanese-reading", "japanese-listening", "japanese-translate"]) },
 ] as const;

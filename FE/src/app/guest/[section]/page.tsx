@@ -1,3 +1,4 @@
+import { AiEngineeringGuide, type GuideSearch } from "@/features/ai-engineering/guide";
 import type { Metadata } from "next";
 import { guestSectionMetadata } from "@/features/seo/public-routes";
 import { savedLocale } from "@/i18n/server-locale";
@@ -6,8 +7,9 @@ import { IrregularVerbs, GrammarPractice, TestsPractice, UnitWords, GuestHome, G
 export async function generateMetadata({ params }: { params: Promise<{ section: string }> }): Promise<Metadata> {
   return guestSectionMetadata((await params).section, (await savedLocale()) ?? undefined);
 }
-export default async function GuestSection({ params }: { params: Promise<{ section: string }> }) {
+export default async function GuestSection({ params, searchParams }: { params: Promise<{ section: string }>; searchParams: Promise<GuideSearch> }) {
   const { section } = await params;
+  if (section === "ai-engineering") return <AiEngineeringGuide base="/guest" search={await searchParams} />;
   if (section === "english") return <GuestHome />;
   if (section === "japanese") return <JapaneseCatalog />;
   if (section === "japanese-kana") return <JapaneseKana />;
