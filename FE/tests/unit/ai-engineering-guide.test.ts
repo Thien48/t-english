@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { guideHref, resolveGuide } from "@/features/ai-engineering/guide";
 import content from "@/features/ai-engineering/content.json";
+import practice from "@/features/ai-engineering/agent-practice.json";
 import beginner from "@/features/ai-engineering/beginner-content.json";
 import deep from "@/features/ai-engineering/deep-content.json";
 import diagrams from "@/features/ai-engineering/diagrams.json";
@@ -50,6 +51,19 @@ describe("AI engineering guide", () => {
       });
     }
     expect(unique.size).toBe(57);
+  });
+  it("covers every Agent topic with a production scenario and evidence artifact", () => {
+    const agent = content.sections.find(section => section.n === "G4");
+    expect(Object.keys(practice)).toEqual(agent?.cards.map(card => card[0]));
+    for (const entry of Object.values(practice)) {
+      expect(entry.blocks.length).toBeGreaterThanOrEqual(4);
+      expect(entry.intro.length).toBeGreaterThan(60);
+      expect(entry.artifact.length).toBeGreaterThan(20);
+    }
+    expect(practice.A01.blocks.map(block => block[0]).join(" ")).toContain("Max iterations");
+    expect(JSON.parse(practice.A01.artifact).status).toBe("incomplete");
+    expect(practice.A01.snippet).toContain("no_progress");
+    expect(practice.A08.artifact).toContain("trace_id=");
   });
   it("returns index by default and rejects unknown or invalid pages", () => {
     expect(resolveGuide({})).toBeNull();

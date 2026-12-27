@@ -5,10 +5,13 @@ import { notFound } from "next/navigation";
 import content from "./content.json";
 import deepContent from "./deep-content.json";
 import beginnerContent from "./beginner-content.json";
+import agentPracticeContent from "./agent-practice.json";
 import moduleIntros from "./module-intros.json";
 import { ModuleDiagram } from "./module-diagram";
 import { CopyExample } from "./copy-example";
 import styles from "./guide.module.css";
+
+type AgentPractice = { title: string; intro: string; blocks: string[][]; artifactTitle: string; artifact: string; codeTitle?: string; snippet?: string; note?: string };
 
 export type GuideSearch = { module?: string | string[]; topic?: string | string[] };
 
@@ -67,6 +70,7 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
   const moduleId = section.n as keyof typeof deepContent;
   const detailed = deepContent[moduleId][topic - 1];
   const beginner = beginnerContent[moduleId][topic - 1];
+  const practice: AgentPractice | undefined = section.n === "G4" ? agentPracticeContent[code as keyof typeof agentPracticeContent] : undefined;
   const previous = topic > 1 ? guideHref(base, section.n, topic - 1) : index > 0 ? guideHref(base, sections[index - 1].n, sections[index - 1].cards.length) : guideHref(base);
   const next = topic < section.cards.length ? guideHref(base, section.n, topic + 1) : index + 1 < sections.length ? guideHref(base, sections[index + 1].n) : guideHref(base);
   const sources = content.refs.filter(([id]) => section.src.split(" · ").includes(id));
@@ -79,7 +83,7 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
     <nav className={styles.pagination} aria-label="Chọn chủ đề">{section.cards.map((card, i) => <Link href={guideHref(base, section.n, i + 1)} key={i} aria-label={`Chủ đề ${i + 1}: ${card[1]}`} aria-current={i + 1 === topic ? "page" : undefined}>{i + 1}</Link>)}</nav>
     <article className={styles.reader} key={section.n + ":" + topic}>
       <header className={styles.topicHeader}><span className={styles.topicCode}>{code}</span><div><h2>{title}</h2><p>{beginner.plainTitle}</p></div></header>
-      <nav className={styles.jumpLinks} aria-label="Trong bài học"><a href="#ai-scenario">Bài toán</a><a href="#ai-theory">Lý thuyết</a><a href="#ai-steps">Vận hành</a><a href="#ai-example">Ví dụ</a><a href="#ai-check">Tự kiểm tra</a><a href="#ai-challenge">Thử thách</a></nav>
+      <nav className={styles.jumpLinks} aria-label="Trong bài học"><a href="#ai-scenario">Bài toán</a><a href="#ai-theory">Lý thuyết</a><a href="#ai-steps">Vận hành</a>{practice && <a href="#ai-production">Production</a>}<a href="#ai-example">Ví dụ</a><a href="#ai-check">Tự kiểm tra</a><a href="#ai-challenge">Thử thách</a></nav>
       <section id="ai-scenario" className={styles.scenario}>
         <p className={styles.kicker}>01 · Bắt đầu từ một bài toán</p>
         <h3>{beginner.scenario}</h3>
@@ -97,6 +101,25 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
         <ModuleDiagram id={moduleId} expanded={topic === 1} />
         <details className={styles.studyDetails}><summary>Đọc thêm: Luồng kỹ thuật từng bước</summary><ReadingParagraphs text={operation} /><ol className={styles.trace}>{detailed.steps.map((step, i) => <li key={i}><span className={styles.stepNumber} aria-hidden="true">{String(i+1).padStart(2,"0")}</span><p>{step}</p></li>)}</ol></details>
       </section>
+      {practice && <section id="ai-production" className={styles.productionStudy}>
+        <p className={styles.kicker}>03+ · Từ lý thuyết đến hệ thống thực</p>
+        <h3>{practice.title}</h3>
+        <p className={styles.caseNote}>Tình huống doanh nghiệp giả lập · Không phải chức năng của T-English</p>
+        <ReadingParagraphs text={practice.intro} />
+        {practice.blocks.map(([heading, body]) => <div className={styles.productionBlock} key={heading}><h4>{heading}</h4><ReadingParagraphs text={body} /></div>)}
+        <div className={styles.io}><h4>{practice.artifactTitle}</h4><pre>{practice.artifact}</pre></div>
+        {practice.snippet && <details className={styles.studyDetails}><summary>{practice.codeTitle}</summary><div className={styles.io}><pre>{practice.snippet}</pre></div><p>{practice.note}</p></details>}
+        <div className={styles.productionSources}>
+          <strong>Đọc sâu từ tài liệu chính thức</strong>
+          <ul className={styles.sources}>
+            <li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noreferrer">Anthropic · Agent vs workflow và stopping conditions <ExternalLink size={15} aria-hidden /></a></li>
+            <li><a href="https://openai.github.io/openai-agents-python/running_agents/" target="_blank" rel="noreferrer">OpenAI Agents SDK · Agent loop và max_turns <ExternalLink size={15} aria-hidden /></a></li>
+            <li><a href="https://openai.github.io/openai-agents-python/guardrails/" target="_blank" rel="noreferrer">OpenAI Agents SDK · Guardrails <ExternalLink size={15} aria-hidden /></a></li>
+            <li><a href="https://openai.github.io/openai-agents-python/tracing/" target="_blank" rel="noreferrer">OpenAI Agents SDK · Tracing <ExternalLink size={15} aria-hidden /></a></li>
+            <li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noreferrer">Anthropic · Agent evaluation <ExternalLink size={15} aria-hidden /></a></li>
+          </ul>
+        </div>
+      </section>}
       <section className={styles.caseStudy} id="ai-example">
         <p className={styles.kicker}>04 · Đối chiếu dữ liệu</p><h3><BookOpen size={20} aria-hidden /> Ví dụ thực tế · T-English</h3><ReadingParagraphs text={example} /><p className={styles.caseNote}>Tình huống giả lập để học và kiểm thử, không khẳng định tính năng đã triển khai.</p>
         <CopyExample key={section.n + topic} input={formatExample(detailed.input)} output={formatExample(detailed.output)} />

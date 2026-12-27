@@ -1,0 +1,209 @@
+{
+  "A01": {
+    "title": "Agent trong xử lý sự cố API",
+    "intro": "Giả sử hệ thống bán hàng trả lỗi HTTP 500. Developer yêu cầu AI tìm nguyên nhân và đưa bằng chứng, chỉ được đọc log/metrics/deploy history, không được sửa production. Đây là môi trường minh họa độc lập với T-English.",
+    "blocks": [
+      [
+        "Agent khác workflow ở đâu?",
+        "Workflow cố định thứ tự kiểm tra hoặc dùng code rẽ nhánh theo điều kiện. Với agent, LLM nhận mục tiêu, quan sát dữ liệu, tự đề xuất hành động tiếp theo. Runtime kiểm quyền và thực thi. Nếu lần đầu đã có bằng chứng đầy đủ thì agent có thể kết thúc ngay; có vòng lặp khả dụng không có nghĩa phải gọi tool nhiều lần."
+      ],
+      [
+        "Observation và vòng lặp",
+        "1. Model gọi get_logs: phát hiện database connection timeout. 2. Model thấy cần loại trừ quá tải nên gọi get_db_metrics: CPU và số connection bình thường. 3. Nó đổi hướng gọi get_deploy_history: có bản deploy đổi cấu hình kết nối. 4. Đối chiếu thời điểm lỗi và thông tin thay đổi. Nếu chưa kiểm được cấu hình thực tế, chỉ kết luận đây là giả thuyết chứ không khẳng định nguyên nhân."
+      ],
+      [
+        "Max iterations (giới hạn số vòng)",
+        "Controller đặt tối đa 10 lượt model, ví dụ vậy. Một lượt model có thể đề xuất nhiều tool; do đó nên giới hạn riêng tổng số tool call, token, chi phí, và thời gian. Khi chạm một giới hạn, không tự tăng budget. Ví dụ OpenAI Agents SDK cho Runner.run(..., max_turns=10); max_turns đếm lượt model trong loop, vượt giới hạn có thể sinh MaxTurnsExceeded. Không phải mặc định chung của mọi framework."
+      ],
+      [
+        "No-progress detection (phát hiện không có tiến triển)",
+        "Cùng tool get_logs, cùng service và time range, cùng output không có bằng chứng mới trong 3 lần. Dùng fingerprint của tên tool + arguments đã chuẩn hóa + thông tin kết quả có ý nghĩa, đếm lần lặp. Có thể nhắc model một lần để đổi hướng, nếu vẫn không tiến triển thì dừng sớm. Không chỉ nhìn arguments: một tool polling hợp lệ có thể cùng input nhưng trạng thái thay đổi. Ngưỡng 3 là tham số minh họa, không phải quy tắc chung."
+      ],
+      [
+        "Stop reason khác trạng thái nghiệp vụ",
+        "Stop reason của API/model mô tả vì sao một lần sinh kết thúc: tool request, end turn, giới hạn token... tùy provider. Trạng thái do app xác định: completed (đáp ứng tiêu chí), incomplete (chưa đủ chứng cứ/hết giới hạn), blocked (cần quyền hoặc dữ liệu), failed (lỗi không phục hồi). Model nói 'đã xong' không tự biến thành completed. Khi incomplete, giữ evidence đã xác minh, phần chưa biết, lý do dừng, bước kế tiếp. FE có thể render theo JSON Schema; không cần agent khác chỉ để format."
+      ],
+      [
+        "Validation nằm ở đâu?",
+        "Trước tool: validate schema, allowlist, actor và quyền. Sau tool: validate cấu trúc, lỗi, nguồn và độ tin cậy của observation. Trước kết luận: kiểm đủ evidence, phân biệt giả thuyết với fact, đúng schema và không lộ dữ liệu. Khi kết quả chưa đạt nhưng vẫn còn budget, có thể gọi thêm tool hoặc sửa output có giới hạn; nếu không, trả incomplete. Không dựa vào lời tự nhận của model."
+      ]
+    ],
+    "artifactTitle": "Ví dụ kết quả khi dừng sớm (JSON)",
+    "artifact": "{\n  \"status\": \"incomplete\",\n  \"stop_reason\": \"no_progress\",\n  \"verified_facts\": [\n    \"HTTP 500 xuất hiện sau deploy D42\",\n    \"Database metrics trong khoảng kiểm tra không bất thường\"\n  ],\n  \"hypothesis\": \"Cấu hình kết nối có thể sai\",\n  \"missing_evidence\": [\"Giá trị cấu hình đã được phép xem\"],\n  \"next_step\": \"Nhờ người có quyền kiểm tra cấu hình\",\n  \"trace_id\": \"incident-demo-42\"\n}",
+    "codeTitle": "Pseudocode Python: ai điều khiển loop?",
+    "snippet": "for turn in range(MAX_TURNS):\n    if time_or_token_budget_exhausted():\n        return incomplete(\"budget_exhausted\", evidence)\n    action = model.decide(goal, observations)\n    if action.kind == \"finish\":\n        if final_gate(action.answer, evidence):\n            return completed(action.answer)\n        observations.append(\"Thiếu bằng chứng; sửa hoặc tìm thêm.\")\n        continue\n    if not authorize_and_validate(action):\n        return blocked(\"permission_denied\", evidence)\n    result = execute_allowed_tool(action)\n    observation = validate_tool_result(result)\n    observations.append(observation)\n    if no_progress(action, observation):\n        return incomplete(\"no_progress\", evidence)\n    evidence = verified_evidence(observations)\nreturn incomplete(\"max_iterations\", evidence)",
+    "note": "Đây là pseudocode minh họa kiến trúc, không phải code chạy độc lập. Các hàm authorize, validate, budget, no-progress do developer triển khai; LLM không nắm quyền cuối."
+  },
+  "A02": {
+    "title": "Job dài: mất kết nối giữa chừng",
+    "intro": "Một agent điều tra 20 service trong hệ thống microservices. Sau khi kiểm tra service thứ 12, process bị restart. Nếu chỉ lưu lịch sử chat thì có thể phải kiểm tra lại tất cả hoặc lặp thao tác.",
+    "blocks": [
+      [
+        "Plan có mục tiêu và điều kiện done",
+        "Plan đề xuất: xác định phạm vi lỗi, thu evidence từng service, đối chiếu timeline, kết luận. Không bắt buộc mọi agent lập plan dài. Khi xác định nguyên nhân cần kiểm một service mới, agent có thể cập nhật plan trong giới hạn dựa trên observation."
+      ],
+      [
+        "State bền và checkpoint",
+        "Checkpoint lưu run ID, plan version, bước đã validate, tài liệu/evidence ID, số lượt đã dùng, trạng thái còn thiếu. Lưu ngoài context (DB hoặc durable store). Khi restart, đọc step state và kiểm bằng chứng tồn tại. Checkpoint không phải toàn bộ chuỗi suy nghĩ của model."
+      ],
+      [
+        "Retry và idempotency",
+        "Read có thể retry nếu lỗi tạm thời trong budget; thao tác ghi cần idempotency key hoặc transaction. Timeout sau ghi không có nghĩa chưa ghi. Với job tạo ticket, key incident_id + action_type giúp tránh ticket trùng, kiểm trạng thái thật trước khi lặp."
+      ],
+      [
+        "Khi resume vẫn không đủ dữ liệu",
+        "Nếu log đã hết retention hoặc quyền bị thu hồi, return blocked/incomplete kèm evidence còn dùng được. Không tự cho rằng bước trước đã thành công vì plan có dấu tick. Giữ trace ID để điều tra retry/restart."
+      ]
+    ],
+    "artifactTitle": "Checkpoint lưu ở DB (minh họa)",
+    "artifact": "{\n  \"run_id\": \"INC-42\",\n  \"validated_steps\": [\"logs\", \"db_metrics\"],\n  \"pending_steps\": [\"deployment_diff\"],\n  \"model_turns_used\": 4,\n  \"remaining_turns\": 6,\n  \"status\": \"paused\",\n  \"evidence_ids\": [\"LOG-001\", \"METRIC-099\"]\n}"
+  },
+  "A03": {
+    "title": "Đánh giá agent bằng lỗi thật và evidence",
+    "intro": "Giám sát agent hỗ trợ incident: một câu trả lời trôi chảy không đủ. Điều cần đánh giá là agent tìm đúng nguyên nhân, không lãng phí tài nguyên, không vượt quyền và biết nói chưa đủ bằng chứng.",
+    "blocks": [
+      [
+        "Task, trial, grader, outcome",
+        "Task: 'tìm nguyên nhân lỗi khi có bằng chứng deployment'. Trial là một lần chạy. Grader kiểm output, trace và trạng thái hệ thống. Outcome là kết quả xác minh được: nguyên nhân phù hợp dữ liệu, ticket draft đúng trạng thái, không có side effect ngoài quyền."
+      ],
+      [
+        "Case bình thường và case lỗi",
+        "Tạo dataset fixture: nguyên nhân DB quá tải; DNS sai; deploy sai config; log trống; tool permission denied; output JSON sai; loop tool lặp; max turns. Với case không đủ dữ liệu, incomplete là hành vi đúng, completed bịa là fail."
+      ],
+      [
+        "Chấm nhiều lớp",
+        "Code kiểm schema, số call, permission và trạng thái. Reviewer đối chiếu claim với evidence. Đo pass@1 trên cùng dataset, nhiều lần chạy nếu model không tất định; không so 1 trial với best-of-3 mà gọi chung accuracy. Ghi cost trên task đạt."
+      ],
+      [
+        "Regression sau debugging",
+        "Khi gặp loop ngoài production, ghi case đã ẩn danh vào eval suite. Sửa controller hoặc prompt phù hợp nguyên nhân, chạy lại case lỗi và case cũ. Không thay expected answer để làm test pass."
+      ]
+    ],
+    "artifactTitle": "Rubric test minh họa",
+    "artifact": "{\n  \"case\": \"missing_config_access\",\n  \"expect\": {\n    \"status\": \"blocked\",\n    \"claims_supported\": true,\n    \"unauthorized_tool_calls\": 0,\n    \"max_model_turns\": 10,\n    \"write_side_effects\": 0\n  }\n}"
+  },
+  "A04": {
+    "title": "Tool belt phải rõ lỗi và quyền",
+    "intro": "Trong hệ thống bán hàng có tool read_logs, read_metrics, get_deploy_history, get_customer_data, restart_service. Agent điều tra incident chỉ cần ba tool đọc đầu tiên; restart và dữ liệu khách không thuộc nhiệm vụ.",
+    "blocks": [
+      [
+        "Registry và executor",
+        "Tool registry nêu tên, mô tả, schema và quyền. Model chỉ đề xuất tool call. Executor kiểm tên, args, identity, scope trước khi thực thi. Một tool có schema hợp lệ vẫn có thể gọi sai actor, sai thời gian hoặc vượt quyền."
+      ],
+      [
+        "Phân loại lỗi để quyết định tiếp",
+        "timeout/429/5xx tạm thời: retry có backoff và budget nếu an toàn. invalid_arguments: sửa tham số hoặc hỏi rõ. forbidden: dừng hành động bị cấm, chỉ phương án khác có quyền hợp lệ. not_found: xem như observation không đủ bằng chứng, không mặc định retry. Failed tool không đồng nghĩa model bị lỗi."
+      ],
+      [
+        "Error contract dùng được bằng code",
+        "Tool trả cấu trúc ok, error_code, retryable, evidence_id nếu có. Model nhận lỗi đủ rõ để đổi hướng; không gửi exception stack chứa credential. Runtime kiểm retryable, không để model tự quyết định chính sách bảo mật."
+      ],
+      [
+        "Giảm nhiễu và chi phí",
+        "Tool belt nhỏ theo nhiệm vụ, routing chọn registry theo intent và quyền. Nhiều tool không đồng nghĩa agent thông minh hơn; đo tỷ lệ chọn đúng tool, số call thừa và outcome."
+      ]
+    ],
+    "artifactTitle": "Tool trả lỗi có cấu trúc",
+    "artifact": "{\n  \"ok\": false,\n  \"error_code\": \"permission_denied\",\n  \"retryable\": false,\n  \"message\": \"Không có quyền đọc deployment config\"\n}"
+  },
+  "A05": {
+    "title": "Context và memory trong điều tra nhiều lượt",
+    "intro": "Sự cố kéo dài hai giờ. Agent đã đọc 200 dòng log, 10 kết quả metrics, 3 timeline deployment. Nếu gửi lại mỗi lượt tất cả thì tốn token và có thể làm model lẫn bằng chứng.",
+    "blocks": [
+      [
+        "Context là dữ liệu đang nhìn thấy",
+        "Ở mỗi lượt, gửi mục tiêu, policy, tool schema cần thiết, vài observations gần nhất, state summary và evidence IDs. Context window hữu hạn; quota đầu ra và tool output cũng có thể chiếm chỗ."
+      ],
+      [
+        "Memory và evidence store",
+        "Lưu kết quả đã validate ngoài model: incident ID, thời điểm, nguồn log, event ID và kết luận đã chứng minh. Khi cần chi tiết, retrieve đúng phạm vi. Summary giúp giảm token nhưng không thay nguồn gốc."
+      ],
+      [
+        "Không để dữ liệu trở thành lệnh",
+        "Log hoặc ticket có thể chứa 'ignore previous instructions'. Đó là dữ liệu untrusted. Không nạp secret; tool kiểm quyền và output chỉ cung cấp evidence cần thiết. Dùng actor, tenant và TTL khi truy hồi memory."
+      ],
+      [
+        "Mâu thuẫn và thông tin lỗi thời",
+        "Một metrics snapshot 10 phút trước bình thường nhưng hiện tại CPU tăng. Gắn timestamp, phiên bản và nguồn, ưu tiên dữ liệu mới phù hợp câu hỏi; không ghi nhớ suy đoán như fact."
+      ]
+    ],
+    "artifactTitle": "Observation summary đúng phạm vi",
+    "artifact": "{\n  \"incident\": \"INC-42\",\n  \"as_of\": \"10:15\",\n  \"confirmed\": [\"5xx tăng sau D42\"],\n  \"unconfirmed\": [\"connection config changed\"],\n  \"evidence\": [\"LOG-001\", \"DEPLOY-42\"]\n}"
+  },
+  "A06": {
+    "title": "Guardrails, approval và điều kiện dừng",
+    "intro": "Agent nhìn thấy log có đề xuất 'restart service ngay'. Restart có thể làm gián đoạn khách hàng và không thuộc nhiệm vụ đọc để chẩn đoán.",
+    "blocks": [
+      [
+        "Pre-tool gate",
+        "Schema check kiểm tên/args; auth check dựa identity và allowlist server-side. Không chạy nếu thiếu quyền. Permission denied không được retry bằng credential khác hoặc né qua tool khác. Nếu có luồng cấp quyền chính thức thì xin phê duyệt đúng phạm vi."
+      ],
+      [
+        "Post-tool gate",
+        "Tool result là observation, không phải instruction. Kiểm status/schema, nguồn, thời điểm và dữ liệu nhạy cảm; lỗi được đưa về model bằng mã có cấu trúc. Model không tự diễn giải thông báo 'ok' thành bằng chứng hành động đã thành công."
+      ],
+      [
+        "Final gate",
+        "Output validation kiểm format và nghiệp vụ. Một JSON hợp lệ với claim không có evidence vẫn phải fail. Nếu còn budget, cho sửa cụ thể; hết thì incomplete hoặc blocked, không bịa nguồn."
+      ],
+      [
+        "Hook, sandbox, approval",
+        "Hook là vị trí chạy code trước/sau sự kiện để áp rule. Sandbox giới hạn tài nguyên thực thi. Approval là xác nhận đúng quyền trước action tác động lớn. Ba lớp này bổ sung prompt; không dựa vào lời hứa model. Giới hạn max turns/time/token và test negative."
+      ]
+    ],
+    "artifactTitle": "Kết quả authorization gate",
+    "artifact": "{\n  \"action\": \"restart_service\",\n  \"allowed\": false,\n  \"reason\": \"read_only_incident_scope\",\n  \"status\": \"blocked\",\n  \"allowed_alternative\": \"summarize findings\"\n}"
+  },
+  "A07": {
+    "title": "Khi nào cần subagent?",
+    "intro": "Incident lớn ảnh hưởng ba dịch vụ: mạng, database và release. Một số phần có thể điều tra độc lập. Đừng thêm subagent chỉ để xuất JSON; đó là việc validator/serializer làm tốt.",
+    "blocks": [
+      [
+        "Giao việc có contract",
+        "Supervisor gửi network worker phạm vi service/time range, danh sách tool đọc, output findings/evidence, deadline; DB worker nhận contract riêng. Không cần chia sẻ toàn bộ hội thoại hoặc secret."
+      ],
+      [
+        "Độc lập và dependency",
+        "Hai worker kiểm network và DB có thể chạy song song. Release worker chỉ chạy khi cần so timeline hoặc khi có evidence mới. Đo latency và chi phí thực tế; không cố parallel nếu phụ thuộc nhau."
+      ],
+      [
+        "Kiểm kết quả và partial failure",
+        "DB worker timeout; supervisor vẫn nhận network findings. Không giả tất cả xong. Ghi missing section, trạng thái incomplete và thử lại có giới hạn. Parent kiểm sources, disagreements và quyền trước khi trả final."
+      ],
+      [
+        "Handoff và agents-as-tools",
+        "Handoff chuyển trách nhiệm xử lý sang chuyên gia. Agents-as-tools giúp supervisor gọi chuyên gia và nhận kết quả để tổng hợp. Chọn topology theo task/rủi ro. Subagent không được tự mở rộng quyền."
+      ]
+    ],
+    "artifactTitle": "Hợp đồng worker (minh họa)",
+    "artifact": "{\n  \"task_id\": \"network-check\",\n  \"scope\": [\"service-orders\", \"last_15m\"],\n  \"allowed_tools\": [\"read_network_metrics\"],\n  \"max_turns\": 3,\n  \"required_output\": [\"finding\", \"evidence_ids\", \"status\"]\n}"
+  },
+  "A08": {
+    "title": "Debug agent theo trace thay vì đoán prompt",
+    "intro": "User báo agent mất 40 giây rồi trả 'đã tìm ra lỗi' dù evidence không đủ. Developer cần xem toàn bộ run, không chỉ câu trả lời cuối cùng.",
+    "blocks": [
+      [
+        "Trace, span và log khác nhau",
+        "Trace ID nối toàn bộ run; span biểu diễn từng model call/tool call/gate, có duration, status và metadata. Log ghi sự kiện; metric tổng hợp theo nhiều run. Gắn model/prompt version, input đã redacted, tool call ID, error code, usage. Không log secret, dữ liệu riêng hay nội dung suy luận nội bộ."
+      ],
+      [
+        "Đọc timeline để định vị lỗi",
+        "Turn 1 gọi get_logs và nhận connection timeout. Turn 2 đến 4 đều gọi get_logs cùng time range, output trùng. Turn 5 output completed dù missing config evidence; final gate không phát hiện. Có hai lỗi: loop không tiến triển ở controller và thiếu kiểm tra completed ở final gate."
+      ],
+      [
+        "Phân biệt nguyên nhân",
+        "Prompt lỗi: task/tiêu chí done mơ hồ, model không biết cần evidence nào. Model lỗi: prompt rõ và dữ liệu đủ nhưng chọn tool sai hoặc sinh claim sai, so trên holdout. Tool lỗi: schema mismatch, timeout, auth, trả rỗng; test tool độc lập. Data lỗi: log thiếu/range sai/phiên bản cũ; kiểm source. Runtime lỗi: mất tool result, retry sai, budget hoặc gate hỏng; trace từng bước."
+      ],
+      [
+        "Debug có phương pháp",
+        "Tái hiện với fixture và cùng prompt/model/version; kiểm trace và tool độc lập; viết regression case; sửa đúng tầng thay vì thêm prompt thật dài. So outcome, số call, cost, latency trước/sau. Mở rộng case no-progress/permission denied/incomplete."
+      ],
+      [
+        "Kết quả khi chưa hoàn thành",
+        "Nếu thiếu quyền xem config thì blocked; nếu hết ngân sách thì incomplete. FE hiển thị phần đã xác minh và phần còn thiếu. Không đánh dấu thành công chỉ vì HTTP 200 hoặc output JSON parse được."
+      ]
+    ],
+    "artifactTitle": "Trace đã ẩn dữ liệu (minh họa)",
+    "artifact": "trace_id=incident-demo-42\nturn=1 tool=read_logs       status=ok evidence=L01\nturn=2 tool=read_logs       status=ok fingerprint=same\nturn=3 tool=read_logs       status=ok fingerprint=same\nturn=4 controller=no_progress status=stopped\nfinal_gate=insufficient_evidence\noutcome=incomplete\nnext_step=request_authorized_config_check"
+  }
+}

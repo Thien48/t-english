@@ -129,3 +129,30 @@ test("beginner-first lesson preserves technical material and conceals challenge 
   await expect(page).toHaveURL(/module=10&topic=1/);
   await expect(page.getByText("Xem hướng giải và lý do", { exact: true }).locator("..")).not.toHaveAttribute("open", "");
 });
+
+test("Agent production guide explains stopping, validation and trace debugging", async ({ page }, info) => {
+  await page.goto("/guest/ai-engineering?module=G4&topic=1");
+  await page.getByRole("link", { name: "Production", exact: true }).click();
+  const production = page.locator("#ai-production");
+  await expect(production).toBeVisible();
+  await expect(production.getByRole("heading", { name: /Agent trong xử lý sự cố API/ })).toBeVisible();
+  await expect(production.getByRole("heading", { name: /Max iterations/ })).toBeVisible();
+  await expect(production.getByRole("heading", { name: /No-progress detection/ })).toBeVisible();
+  await expect(production.getByRole("heading", { name: /Validation nằm ở đâu/ })).toBeVisible();
+  await expect(production.locator("pre").first()).toContainText('"status": "incomplete"');
+  await production.getByText("Pseudocode Python: ai điều khiển loop?", { exact: true }).click();
+  await expect(production.getByText(/for turn in range/)).toBeVisible();
+  await expect(production.getByRole("link", {name: /OpenAI Agents SDK · Agent loop/})).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await production.getByRole("heading", { name: /Max iterations/ }).scrollIntoViewIfNeeded();
+  await page.screenshot({ path: info.outputPath("agent-max-iterations.png") });
+  for (let topic = 2; topic <= 8; topic++) {
+    await page.goto("/guest/ai-engineering?module=G4&topic="+topic);
+    await expect(page.locator("#ai-production h3")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await expect(page.locator("#ai-production")).toContainText("Phân biệt nguyên nhân");
+  await expect(page.locator("#ai-production pre")).toContainText("trace_id=incident-demo-42");
+  await page.goto("/guest/ai-engineering?module=G1&topic=1");
+  await expect(page.locator("#ai-production")).toHaveCount(0);
+});
