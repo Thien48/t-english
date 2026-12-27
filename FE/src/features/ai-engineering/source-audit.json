@@ -4,14 +4,50 @@
     "auditedOn": "2026-12-28",
     "previousRevision": "2025-11-25",
     "status": "published",
-    "sources": ["12", "13", "35", "36", "37"],
+    "sources": [
+      "12",
+      "13",
+      "35",
+      "36",
+      "37"
+    ],
     "claims": [
-      {"feature": "Roots", "status": "deprecated", "scope": "client", "replacement": "Tham số tool, URI resource hoặc cấu hình server."},
-      {"feature": "Sampling", "status": "deprecated", "scope": "client", "replacement": "Server gọi LLM provider API trực tiếp nếu cần model riêng."},
-      {"feature": "Logging", "status": "deprecated", "scope": "server", "replacement": "stderr với stdio hoặc OpenTelemetry."},
-      {"feature": "Elicitation", "status": "active", "scope": "client", "replacement": "MRTR: input_required → inputResponses → complete."},
-      {"feature": "initialize handshake", "status": "removed", "scope": "protocol", "replacement": "server/discover tùy chọn phía client, _meta trên từng request."},
-      {"feature": "Mcp-Session-Id", "status": "removed", "scope": "Streamable HTTP", "replacement": "Protocol stateless; sử dụng handle ứng dụng khi cần."}
+      {
+        "feature": "Roots",
+        "status": "deprecated",
+        "scope": "client",
+        "replacement": "Tham số tool, URI resource hoặc cấu hình server."
+      },
+      {
+        "feature": "Sampling",
+        "status": "deprecated",
+        "scope": "client",
+        "replacement": "Server gọi LLM provider API trực tiếp nếu cần model riêng."
+      },
+      {
+        "feature": "Logging",
+        "status": "deprecated",
+        "scope": "server",
+        "replacement": "stderr với stdio hoặc OpenTelemetry."
+      },
+      {
+        "feature": "Elicitation",
+        "status": "active",
+        "scope": "client",
+        "replacement": "MRTR: input_required → inputResponses → complete."
+      },
+      {
+        "feature": "initialize handshake",
+        "status": "removed",
+        "scope": "protocol",
+        "replacement": "server/discover tùy chọn phía client, _meta trên từng request."
+      },
+      {
+        "feature": "Mcp-Session-Id",
+        "status": "removed",
+        "scope": "Streamable HTTP",
+        "replacement": "Protocol stateless; sử dụng handle ứng dụng khi cần."
+      }
     ],
     "earliestRemoval": "2027-07-28"
   },
@@ -19,9 +55,18 @@
     "title": "Case thực tế: tài liệu MCP bị lỗi thời",
     "incident": "Cẩm nang ban đầu dùng mô hình handshake của bản 2025-11-25 và nêu Roots/Sampling như client capability thường dùng. Revision đã phát hành 2026-07-28 thay đổi giao thức và đánh dấu deprecated. Các bài test UI, schema và coverage đều pass nhưng không phát hiện sai lệch kiến thức. Người học phát hiện khi đối chiếu tài liệu chính thức.",
     "lessons": [
-      {"topic": "R02a · RAG / Grounding", "explanation": "Một link nguồn đúng domain không bảo đảm claim đúng phiên bản. Truy hồi bản phát hành, changelog và registry deprecated; lưu revision, ngày hiệu lực và chứng cứ cho từng claim."},
-      {"topic": "A03 / W04 · Evaluation / Workflow", "explanation": "Đánh giá có hai lớp: code/UI và chất lượng sự thật. Thêm case regression cho Roots, Sampling, Elicitation, initialize, MRTR; gate xuất bản yêu cầu người review đối chiếu nguồn chính thức mới."},
-      {"topic": "H02+ · Harness", "explanation": "Lưu audit state bên ngoài model (source URL, revision, status, ngày xác minh). Kiểm metadata và yêu cầu freshness review trước khi chỉnh tài liệu; nếu không truy cập được nguồn thì ghi unverified, không đánh dấu done."}
+      {
+        "topic": "R02a · RAG / Grounding",
+        "explanation": "Một link nguồn đúng domain không bảo đảm claim đúng phiên bản. Truy hồi bản phát hành, changelog và registry deprecated; lưu revision, ngày hiệu lực và chứng cứ cho từng claim."
+      },
+      {
+        "topic": "A03 / W04 · Evaluation / Workflow",
+        "explanation": "Đánh giá có hai lớp: code/UI và chất lượng sự thật. Thêm case regression cho Roots, Sampling, Elicitation, initialize, MRTR; gate xuất bản yêu cầu người review đối chiếu nguồn chính thức mới."
+      },
+      {
+        "topic": "H02+ · Harness",
+        "explanation": "Lưu audit state bên ngoài model (source URL, revision, status, ngày xác minh). Kiểm metadata và yêu cầu freshness review trước khi chỉnh tài liệu; nếu không truy cập được nguồn thì ghi unverified, không đánh dấu done."
+      }
     ],
     "checklist": [
       "Xác định một claim có thể thay đổi theo phiên bản và nguồn chuẩn.",
@@ -30,5 +75,14 @@
       "Kiểm nhất quán lý thuyết, ví dụ, câu hỏi, sơ đồ và code lab; test chính các claim dễ lỗi thời.",
       "Ghi version, URL và ngày kiểm; chỉ xuất bản khi có bằng chứng. Nếu chưa xác minh, gắn unverified."
     ]
+  },
+  "promptCapitalization": {
+    "auditedOn": "2026-12-28",
+    "status": "source-reviewed; model A/B not run",
+    "sources": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://huggingface.co/docs/tokenizers/main/guides/pipeline"
+    ],
+    "scope": "Anthropic documents overtrigger specifically for Claude Opus 4.5/4.6 migration; case behavior depends on tokenizer normalization and actual model. No claimed measured A/B result."
   }
 }

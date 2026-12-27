@@ -12,6 +12,7 @@ import { ModuleDiagram } from "./module-diagram";
 import { TopicDiagram } from "./topic-diagram";
 import topicDiagrams from "./topic-diagrams.json";
 import sourceAudit from "./source-audit.json";
+import capitalization from "./capitalization-study.json";
 import { CopyExample } from "./copy-example";
 import styles from "./guide.module.css";
 
@@ -90,7 +91,7 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
     <nav className={styles.pagination} aria-label="Chọn chủ đề">{section.cards.map((card, i) => <Link href={guideHref(base, section.n, i + 1)} key={i} aria-label={`Chủ đề ${i + 1}: ${card[1]}`} aria-current={i + 1 === topic ? "page" : undefined}>{i + 1}</Link>)}</nav>
     <article className={styles.reader} key={section.n + ":" + topic}>
       <header className={styles.topicHeader}><span className={styles.topicCode}>{code}</span><div><h2>{title}</h2><p>{beginner.plainTitle}</p></div></header>
-      <nav className={styles.jumpLinks} aria-label="Trong bài học"><a href="#ai-scenario">Bài toán</a><a href="#ai-theory">Lý thuyết</a><a href="#ai-steps">Vận hành</a>{practice && <a href="#ai-production">Production</a>}<a href="#ai-example">Ví dụ</a><a href="#ai-deep-dive">Hỏi sâu</a><a href="#ai-check">Tự kiểm tra</a><a href="#ai-challenge">Thử thách</a></nav>
+      <nav className={styles.jumpLinks} aria-label="Trong bài học"><a href="#ai-scenario">Bài toán</a><a href="#ai-theory">Lý thuyết</a><a href="#ai-steps">Vận hành</a>{section.n === "G1" && topic === 1 && <a href="#ai-capitalization">Capitalization</a>}{practice && <a href="#ai-production">Production</a>}<a href="#ai-example">Ví dụ</a><a href="#ai-deep-dive">Hỏi sâu</a><a href="#ai-check">Tự kiểm tra</a><a href="#ai-challenge">Thử thách</a></nav>
       <section id="ai-scenario" className={styles.scenario}>
         <p className={styles.kicker}>01 · Bắt đầu từ một bài toán</p>
         <h3>{beginner.scenario}</h3>
@@ -119,6 +120,20 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
         <ModuleDiagram id={moduleId} expanded={topic === 1} />
         <details className={styles.studyDetails}><summary>Đọc thêm: Luồng kỹ thuật từng bước</summary><ReadingParagraphs text={operation} /><ol className={styles.trace}>{detailed.steps.map((step, i) => <li key={i}><span className={styles.stepNumber} aria-hidden="true">{String(i+1).padStart(2,"0")}</span><p>{step}</p></li>)}</ol></details>
       </section>
+      {section.n === "G1" && topic === 1 && <section className={styles.productionStudy} id="ai-capitalization">
+        <p className={styles.kicker}>03+ · Kỹ thuật viết prompt và kiểm chứng</p>
+        <h3>{capitalization.title}</h3>
+        <ReadingParagraphs text={capitalization.intro} />
+        {capitalization.blocks.map(block => <div key={block.title} className={styles.productionBlock}><h4>{block.title}</h4><ReadingParagraphs text={block.text} /></div>)}
+        <h4>Ví dụ: so sánh prompt về cách chọn tool</h4>
+        <div className={styles.ioGrid}>{capitalization.variants.map(variant => <div className={styles.io} key={variant.label}><h4>{variant.label}</h4><pre>{variant.prompt}</pre></div>)}</div>
+        <h4>Thiết kế A/B evaluation (chưa có số đo)</h4>
+        <ol className={styles.flow}>{capitalization.experiment.map(step => <li key={step}>{step}</li>)}</ol>
+        <p className={styles.question}>{capitalization.question}</p>
+        <details className={styles.studyDetails}><summary>Xem hướng giải về capitalization</summary><ReadingParagraphs text={capitalization.answer}/></details>
+        <p className={styles.caseNote}>Đối chiếu nguồn ngày {capitalization.verifiedOn}; ảnh hưởng thực tế cần đo theo model/version.</p>
+        <ul className={styles.sources}>{capitalization.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={15} aria-hidden /></a></li>)}</ul>
+      </section>}
       {practice && <section id="ai-production" className={styles.productionStudy}>
         <p className={styles.kicker}>03+ · Từ lý thuyết đến hệ thống thực</p>
         <h3>{practice.title}</h3>

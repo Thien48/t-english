@@ -1,0 +1,27 @@
+{
+  "title": "Capitalization · Viết hoa trong prompt có ảnh hưởng thế nào?",
+  "intro": "Có thể ảnh hưởng, nhưng không có định luật cứ viết hoa là model làm tốt hơn hay tệ hơn. Tách hai vấn đề: chữ hoa trong lời giao việc và chữ hoa là một phần của dữ liệu.",
+  "blocks": [
+    {"title": "1 · Instruction: ALL CAPS và nhấn mạnh", "text": "Viết nguyên câu bằng chữ hoa hoặc thêm CRITICAL/MUST có thể làm thay đổi biểu diễn token, sắc thái và mức chú trọng của model. Với model bám instruction mạnh, quá nhiều nhấn mạnh có thể gây overtrigger (gọi tool quá nhiều, áp dụng quy tắc ngoài tình huống cần thiết) hoặc kéo ưu tiên lệch. Hướng dẫn chính thức của Anthropic nêu hiện tượng này cụ thể khi migrate từ model cũ sang Claude Opus 4.5/4.6. Không suy rộng là mọi model, mọi prompt đều như vậy. Chữ hoa không đổi thứ bậc system/developer/user hay cấp quyền."},
+    {"title": "2 · Data: chữ hoa có thể là ngữ nghĩa", "text": "US và us, Polish và polish có thể mang nghĩa khác. Mã lỗi E-1043, SKU, tên biến và các giá trị enum có thể phân biệt hoa/thường. Tokenizer case-sensitive có thể mã hóa từ hoa/thường thành token ID hoặc số lượng token khác nhau; tokenizer có bước lowercase normalization thì có thể giống nhau. Không giả định mọi tokenizer giống nhau, dùng tokenizer/model thực để đo. Không hạ chữ hoa một cách mù quáng trên dữ liệu nghiệp vụ; giữ original và chỉ chuẩn hóa trường mà domain cho phép."},
+    {"title": "3 · Output contract: viết hoa khi nghiệp vụ yêu cầu", "text": "Nếu API yêu cầu status enum là APPROVED, REJECTED, UNKNOWN thì giữ nguyên giá trị đó và validate schema. Nếu cần thông điệp bình thường, chỉ dẫn rõ người đọc, giới hạn và format. Quy tắc an toàn là code gate, không phải cách viết MUST thật to. Ưu tiên chỉ dẫn rõ điều kiện áp dụng và giải thích vì sao (positive instruction + rationale)."}
+  ],
+  "variants": [
+    {"label": "A · ALL CAPS (biến thử nghiệm)", "prompt": "USE THE ORDER LOOKUP TOOL WHEN THE CUSTOMER ASKS ABOUT THE STATUS OF AN EXISTING ORDER."},
+    {"label": "B · Cùng nội dung, viết hoa thông thường", "prompt": "Use the order lookup tool when the customer asks about the status of an existing order."},
+    {"label": "C · Viết rõ điều kiện và lý do (thử riêng)", "prompt": "Use the order lookup tool only for an existing order's status, because only order data can confirm delivery. If the order ID is missing, ask for it. For general shipping-policy questions, answer from the policy instead. Return an explicit unknown status if the lookup cannot confirm the order."}
+  ],
+  "experiment": [
+    "Dùng A và B để đo ảnh hưởng riêng của casing; giữ nguyên nội dung còn lại, model/version, effort, tool schema, dataset và cấu hình sampling được hỗ trợ.",
+    "Tập holdout chứa cả câu phải gọi tool (Where is order E-1043?) lẫn không nên gọi tool (What is your return policy?), câu thiếu ID, tool trả not found, và input có mã phân biệt hoa/thường.",
+    "Chạy nhiều trial mỗi mẫu, chấm tool-selection precision/recall, exact case của ID, schema validity, rate unknown đúng, chi phí và số tool call không cần thiết. Dữ liệu ví dụ ở đây là giả lập, chưa chạy model thật và không có kết quả A/B đo được.",
+    "Nếu B và A khác nhau, chưa quy mọi khác biệt cho capitalization ngoài tập/model đã đo. C có thêm logic và lý do, nên đánh giá như prompt variant cải tiến chứ không phải thí nghiệm kiểm soát một biến."
+  ],
+  "question": "Bạn nhận thấy chữ hoa giúp tool-selection recall tăng nhưng false positive (gọi tool không cần) cũng tăng. Nên giữ ALL CAPS hay chỉnh prompt?",
+  "answer": "Xem precision/recall theo từng nhóm, đặc biệt tool tốn tiền hoặc có side effect. Chọn tiêu chí đã đặt trước; sửa điều kiện trigger và fallback, đo lại trên holdout độc lập. Nếu rule phải luôn đúng thì enforce bằng allowlist, authorization và validator code; không giao quyền cho kiểu chữ.",
+  "sources": [
+    {"title": "Anthropic · Prompting best practices (clear instructions, rationale, overtrigger)", "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"},
+    {"title": "Hugging Face · Tokenization pipeline và normalization", "url": "https://huggingface.co/docs/tokenizers/main/guides/pipeline"}
+  ],
+  "verifiedOn": "2026-12-28"
+}

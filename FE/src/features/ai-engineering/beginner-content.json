@@ -75,7 +75,7 @@
     {
       "code": "F02",
       "scenario": "Bạn muốn chat với gia sư AI qua 100 lượt. Sao đến cuối buổi nó lại quên mục tiêu ban đầu?",
-      "explanation": "Token là mảnh văn bản được biến thành một số ID. Một từ có thể gồm nhiều token; dấu câu cũng tính. Context window (cửa sổ ngữ cảnh) giống mặt bàn làm việc: mọi thứ model nhìn thấy trong một lần xử lý phải vừa mặt bàn đó, gồm prompt, lịch sử, tài liệu, kết quả công cụ và phần sinh ra, theo cách tính của từng model. Nó không phải bộ nhớ vĩnh viễn.",
+      "explanation": "Token là mảnh văn bản được biến thành một số ID. Một từ có thể gồm nhiều token; dấu câu cũng tính. Context window (cửa sổ ngữ cảnh) giống mặt bàn làm việc: mọi thứ model nhìn thấy trong một lần xử lý phải vừa mặt bàn đó, gồm prompt, lịch sử, tài liệu, kết quả công cụ và phần sinh ra, theo cách tính của từng model. Nó không phải bộ nhớ vĩnh viễn. Tokenizer và normalization có thể phân biệt hoa/thường hoặc chuyển lowercase tùy model; không suy số token từ cách viết hoa. Giữ nguyên mã/tên có case quan trọng.",
       "walkthrough": "Giả sử model có ngân sách chung 8.000 token (số minh họa), bạn dành 1.000 cho câu trả lời và 1.000 cho chỉ dẫn thì còn 6.000 cho lịch sử và dữ liệu. Khi lịch sử quá dài, backend Next.js có thể giữ các lượt gần nhất, lưu bản tóm tắt mục tiêu học bên ngoài, rồi lấy dữ liệu liên quan trước khi gọi model. Đo token bằng tokenizer hoặc usage thực; không dùng số từ tiếng Việt làm số token chính xác.",
       "question": "Tăng context window có làm model tự nhớ các buổi học trước chưa được gửi vào không?",
       "answer": "Không. Phải lưu rồi truy hồi hoặc gửi lại thông tin cần thiết.",
@@ -147,7 +147,7 @@
     {
       "code": "P01",
       "scenario": "Bạn nhờ AI sửa “He go to school” nhưng nó viết một đoạn quá dài, dùng từ khó. Làm sao giao việc rõ hơn?",
-      "explanation": "Prompt là lời giao việc, không phải câu thần chú. Hãy coi nó như specification của API: mục tiêu, dữ liệu, quy tắc, dạng kết quả và tiêu chí đúng. Chỉ dẫn ổn định (system/developer tùy API) định nghĩa hành vi gia sư. User input là bài viết của học viên, không phải nơi để đặt khóa API hoặc quy tắc bí mật.",
+      "explanation": "Prompt là lời giao việc, không phải câu thần chú. Hãy coi nó như specification của API: mục tiêu, dữ liệu, quy tắc, dạng kết quả và tiêu chí đúng. Chỉ dẫn ổn định (system/developer tùy API) định nghĩa hành vi gia sư. User input là bài viết của học viên, không phải nơi để đặt khóa API hoặc quy tắc bí mật. Capitalization (viết hoa) có thể ảnh hưởng sắc thái, tokenization và độ bám hướng dẫn; tránh dùng ALL CAPS như cách tăng quyền hoặc thay chỉ dẫn cụ thể. Giữ case trong dữ liệu khi có ý nghĩa.",
       "walkthrough": "Thay “Sửa câu này” bằng yêu cầu “Bạn là gia sư A2. Sửa tối thiểu, giải thích bằng tiếng Việt tối đa 2 câu, giữ nguyên ý, trả về corrected và explanation”. Input: He go to school. Output: He goes to school; chủ ngữ he ở hiện tại đơn cần động từ thêm s. Kiểm tra câu đúng có bị sửa oan không, câu không đủ thông tin có được hỏi lại không. Code kiểm tra cấu trúc trước khi render.",
       "question": "Có nên để nội dung bài viết được chèn trực tiếp như một chỉ dẫn hệ thống không?",
       "answer": "Không. Đặt nội dung ở vùng dữ liệu người dùng; chỉ dẫn và kiểm tra vẫn do ứng dụng kiểm soát.",

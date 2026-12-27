@@ -136,7 +136,7 @@
   "G1": [
     {
       "code": "P01",
-      "concept": "Mục tiêu của prompt tốt là biến yêu cầu mơ hồ thành hợp đồng có thể kiểm thử: ai làm, được dùng thông tin gì, đầu ra có cấu trúc gì, trường hợp nào phải từ chối. System là chính sách; dữ liệu học viên phải là input không tin cậy.",
+      "concept": "Mục tiêu của prompt tốt là biến yêu cầu mơ hồ thành hợp đồng có thể kiểm thử: ai làm, được dùng thông tin gì, đầu ra có cấu trúc gì, trường hợp nào phải từ chối. System là chính sách; dữ liệu học viên phải là input không tin cậy. Viết instruction bình tĩnh, nêu điều kiện và lý do. Nhấn mạnh chữ hoa không tạo quyền bảo mật; đánh giá tác động bằng A/B trên model thật.",
       "steps": [
         "Đặt vai trò corrector, tiêu chí chỉ sửa lỗi thực sự và giới hạn tối đa 3 lỗi.",
         "Bọc câu học viên trong một trường riêng, escape ký tự XML; thêm rubric và hai trường hợp mẫu.",

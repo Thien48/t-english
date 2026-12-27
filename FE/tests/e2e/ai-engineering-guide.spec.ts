@@ -13,7 +13,8 @@ test("AI handbook is paginated, bookmarkable and readable", async ({ page }, tes
   await expect(page.getByRole("heading", { name: "Tự kiểm tra & lỗi thường gặp" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Sao chép ví dụ" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Sơ đồ toàn module" }).getByRole("img").first()).toBeVisible();
-  await expect(page.getByRole("region", { name: "Sơ đồ toàn module" }).getByRole("img").first()).toHaveJSProperty("complete", true);
+  await page.getByRole("region", { name: "Sơ đồ toàn module" }).getByRole("img").first().scrollIntoViewIfNeeded();
+  await expect.poll(() => page.getByRole("region", { name: "Sơ đồ toàn module" }).getByRole("img").first().evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   if (page.viewportSize()!.width <= 700) await expect(page.getByLabel("Luồng đọc trên điện thoại")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath("guide-topic.png"), fullPage: true });
@@ -49,6 +50,7 @@ test("all eleven Archify modules render and the worked example can be copied", a
     await page.goto(`/guest/ai-engineering?module=${id}&topic=1`);
     const figure = page.getByRole("region", { name: "Sơ đồ toàn module" });
     await expect(figure.getByRole("img")).toBeVisible();
+    await figure.getByRole("img").scrollIntoViewIfNeeded();
     await expect.poll(() => figure.getByRole("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (["G5", "G9"].includes(id)) await figure.screenshot({ path: info.outputPath(`archify-${id}.png`) });
@@ -265,4 +267,18 @@ test("MCP lessons teach the published 2026-07-28 revision and label legacy conce
     await expect(page.locator("#ai-source-freshness")).toContainText("Case thực tế: tài liệu MCP bị lỗi thời");
     await expect(page.getByRole("link",{name:/Xem case MCP đã sửa/})).toBeVisible();
   }
+});
+
+test("Prompting explains capitalization, exact data case and controlled A/B", async ({page},info)=>{
+  await page.goto("/guest/ai-engineering?module=G1&topic=1");
+  const cap=page.locator("#ai-capitalization");
+  await expect(cap.getByRole("heading",{name:/Capitalization/})).toBeVisible();
+  await expect(cap).toContainText("overtrigger");
+  await expect(cap).toContainText("US và us");
+  await expect(cap.locator("pre")).toHaveCount(3);
+  await expect(cap.getByText("Xem hướng giải về capitalization",{exact:true}).locator("..")).not.toHaveAttribute("open","");
+  await cap.getByText("Xem hướng giải về capitalization",{exact:true}).click();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await cap.getByRole("heading",{name:/Instruction: ALL CAPS/}).scrollIntoViewIfNeeded();
+  await page.screenshot({path:info.outputPath("capitalization.png")});
 });

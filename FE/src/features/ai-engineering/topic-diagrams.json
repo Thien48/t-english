@@ -628,6 +628,10 @@
             {
               "title": "Output contract",
               "detail": "Fields, ràng buộc và khi thiếu"
+            },
+            {
+              "title": "Chỉ dẫn rõ điều kiện",
+              "detail": "Nêu reader, goal, missing data, lý do; không dùng ALL CAPS thay logic"
             }
           ]
         },

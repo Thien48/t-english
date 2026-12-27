@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { guideHref, resolveGuide } from "@/features/ai-engineering/guide";
 import content from "@/features/ai-engineering/content.json";
+import capitalization from "@/features/ai-engineering/capitalization-study.json";
 import audit from "@/features/ai-engineering/source-audit.json";
 import topicDiagrams from "@/features/ai-engineering/topic-diagrams.json";
 import ladders from "@/features/ai-engineering/question-ladders.json";
@@ -136,6 +137,12 @@ describe("AI engineering guide", () => {
     expect(audit.mcp.claims.find(claim=>claim.feature==="Elicitation")?.status).toBe("active");
     expect(audit.mcp.claims.find(claim=>claim.feature==="initialize handshake")?.status).toBe("removed");
     expect(audit.mcp.sources.every(id=>content.refs.some(ref=>ref[0]===id))).toBe(true);
+  });
+  it("teaches capitalization with a controlled casing-only pair and no invented measurements", () => {
+    expect(capitalization.variants[0].prompt).toBe(capitalization.variants[1].prompt.toUpperCase());
+    expect(capitalization.experiment.join(" ")).toContain("chưa chạy model thật");
+    expect(capitalization.blocks[1].text).toContain("lowercase normalization");
+    expect(audit.promptCapitalization.status).toContain("not run");
   });
   it("returns index by default and rejects unknown or invalid pages", () => {
     expect(resolveGuide({})).toBeNull();
