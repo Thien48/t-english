@@ -96,3 +96,36 @@ test("diagram preview opens a readable in-app viewer without a new tab", async (
   await page.keyboard.press("Escape");
   await expect(viewer).not.toBeVisible();
 });
+
+test("beginner-first lesson preserves technical material and conceals challenge answers", async ({ page }, info) => {
+  await page.goto("/guest/ai-engineering?module=G9&topic=6");
+  const scenario = page.locator("#ai-scenario");
+  await expect(scenario).toContainText("chỉ 2 đoạn liên quan");
+  await expect(page.locator("#ai-theory")).toContainText("MRR");
+  const theory = page.getByText("Đọc thêm: Lý thuyết chuyên sâu", { exact: true });
+  await expect(theory.locator("..")).not.toHaveAttribute("open", "");
+  await theory.click();
+  await expect(theory.locator("..")).toHaveAttribute("open", "");
+  await page.getByText("Đọc thêm: Luồng kỹ thuật từng bước", { exact: true }).click();
+  await expect(page.locator("#ai-steps ol").last()).toBeVisible();
+  const challenge = page.locator("#ai-challenge");
+  await expect(challenge.getByRole("heading", { name: "Câu hỏi nâng cao" })).toBeVisible();
+  await expect(challenge).toContainText("user B");
+  const hint = challenge.getByText("Xem gợi ý", { exact: true });
+  const answer = challenge.getByText("Xem hướng giải và lý do", { exact: true });
+  await expect(hint.locator("..")).not.toHaveAttribute("open", "");
+  await expect(answer.locator("..")).not.toHaveAttribute("open", "");
+  await hint.click();
+  await expect(hint.locator("..")).toHaveAttribute("open", "");
+  await expect(answer.locator("..")).not.toHaveAttribute("open", "");
+  await answer.click();
+  await expect(answer.locator("..")).toHaveAttribute("open", "");
+  await expect(challenge.getByText(/Dừng việc trả chunk/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await challenge.screenshot({ path: info.outputPath("challenge.png") });
+  await scenario.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: info.outputPath("beginner-first.png") });
+  await page.getByRole("link", { name: "Bài tiếp theo" }).click();
+  await expect(page).toHaveURL(/module=10&topic=1/);
+  await expect(page.getByText("Xem hướng giải và lý do", { exact: true }).locator("..")).not.toHaveAttribute("open", "");
+});

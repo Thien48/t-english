@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { guideHref, resolveGuide } from "@/features/ai-engineering/guide";
 import content from "@/features/ai-engineering/content.json";
+import beginner from "@/features/ai-engineering/beginner-content.json";
 import deep from "@/features/ai-engineering/deep-content.json";
 import diagrams from "@/features/ai-engineering/diagrams.json";
 
@@ -28,6 +29,27 @@ describe("AI engineering guide", () => {
       });
     }
     expect(content.refs.every(ref => new URL(ref[2]).protocol === "https:")).toBe(true);
+  });
+  it("has an original beginner walkthrough and an independent challenge for every lesson", () => {
+    const unique = new Set<string>();
+    for (const section of content.sections) {
+      const id = section.n as keyof typeof beginner;
+      expect(beginner[id]).toHaveLength(section.cards.length);
+      section.cards.forEach((card, i) => {
+        const lesson = beginner[id][i];
+        expect(lesson.code).toBe(card[0]);
+        expect(lesson.scenario.length).toBeGreaterThan(30);
+        expect(lesson.explanation.length).toBeGreaterThan(150);
+        expect(lesson.walkthrough.length).toBeGreaterThan(150);
+        expect(lesson.question).not.toBe(lesson.challenge.question);
+        expect(lesson.answer.length).toBeGreaterThan(20);
+        expect(lesson.challenge.hint.length).toBeGreaterThan(15);
+        expect(lesson.challenge.answer.length).toBeGreaterThan(60);
+        expect(unique.has(lesson.challenge.question)).toBe(false);
+        unique.add(lesson.challenge.question);
+      });
+    }
+    expect(unique.size).toBe(57);
   });
   it("returns index by default and rejects unknown or invalid pages", () => {
     expect(resolveGuide({})).toBeNull();
