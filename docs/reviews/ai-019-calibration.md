@@ -1,6 +1,27 @@
-# AI-019: đối chiếu evaluator với Codex
+# AI-019: hiệu chỉnh evaluator
 
-Ngày 2026-12-27. **Đây chưa phải hiệu chỉnh với người chấm.** Codex là AI, nên kết quả này không đáp ứng yêu cầu "30–50 human ratings" của AG12. Mục đó vẫn chờ điểm của chủ dự án.
+Ngày 2026-12-27. Có hai bộ điểm để so: điểm nhập trên trang chấm và điểm của Codex.
+
+## Điểm nhập trên trang chấm
+
+**Nguồn chưa được xác nhận.** Chủ dự án cho biết đã nhờ người chấm. Chưa có thông tin người chấm là ai và chấm bằng cách nào.
+
+| So với evaluator | 16 mẫu chỉnh | 24 mẫu đo một lần | Cả 40 | Ngưỡng |
+| --- | --- | --- | --- | --- |
+| Khớp đạt/không đạt | 13/16 (81%) | 24/24 (100%) | 37/40 (92,5%) | từ 80% |
+| Kappa | 0,63 | 1,0 | 0,85 | từ 0,6 |
+| Cho đạt nhầm | 0 | 0 | 0 | tối đa 2 |
+
+Số liệu đạt cả ba ngưỡng. Điều cần làm rõ trước khi dùng làm bằng chứng cho AG12:
+
+- 40 mẫu được lưu trong 4 phút 13 giây, cách nhau khoảng 5 giây, theo đúng thứ tự. Chừng đó không đủ để đọc bài và góp ý, nên điểm có thể đã được chấm trước ở nơi khác rồi nhập lại.
+- Bộ điểm khớp đáp án lỗi cài 40/40, và 115/160 điểm lẻ trùng với Codex (evaluator trùng với Codex 73/160).
+
+Evaluator đã chấm trước khi có bộ điểm này, và prompt không đổi. Dữ liệu: `ai-019-owner-ratings.json`; tính lại bằng `cd FE && node scripts/evaluator-agreement.mjs`.
+
+# Đối chiếu với Codex
+
+Codex là AI, nên phần này không được tính là "human ratings" của AG12.
 
 ## Cách làm
 
