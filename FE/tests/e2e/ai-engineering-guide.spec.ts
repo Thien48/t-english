@@ -8,9 +8,17 @@ test("AI handbook is paginated, bookmarkable and readable", async ({ page }, tes
   await expect(page.getByRole("heading", { name: "Lý thuyết" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Cách vận hành" })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Ví dụ thực tế/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Đầu vào" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Kết quả mong đợi" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tự kiểm tra & lỗi thường gặp" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sao chép ví dụ" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Sơ đồ toàn module" }).getByRole("img").first()).toBeVisible();
+  await expect(page.getByRole("region", { name: "Sơ đồ toàn module" }).getByRole("img").first()).toHaveJSProperty("complete", true);
+  if (page.viewportSize()!.width <= 700) await expect(page.getByLabel("Luồng đọc trên điện thoại")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath("guide-topic.png"), fullPage: true });
   await page.getByRole("link", { name: "Bài tiếp theo" }).click();
-  await expect(page).toHaveURL(/module=G1&topic=2$/);
+  await expect(page).toHaveURL(/module=G1&topic=2(?:#lesson-top)?$/);
   await expect(page.getByRole("navigation", { name: "Chọn chủ đề" }).locator('a[aria-current="page"]')).toHaveText("2");
   await page.reload();
   await expect(page.getByText("Chủ đề 2/4", { exact: true })).toBeVisible();
@@ -18,7 +26,7 @@ test("AI handbook is paginated, bookmarkable and readable", async ({ page }, tes
   await expect(page.getByRole("link", { name: /OpenAI · Prompt engineering/ })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole("link", { name: "Bài trước" }).click();
-  await expect(page).toHaveURL(/module=G1&topic=1$/);
+  await expect(page).toHaveURL(/module=G1&topic=1(?:#lesson-top)?$/);
   await page.getByRole("link", { name: "Mục lục" }).click();
   await expect(page.getByRole("heading", { name: "Cẩm nang AI Engineering" })).toBeVisible();
 });
@@ -28,6 +36,25 @@ test("signed-in guide respects the learning shell", async ({ page, context }) =>
   await page.goto("/home/ai-engineering?module=G9&topic=6");
   await expect(page.getByRole("heading", { name: "RAG", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Bài tiếp theo" }).click();
-  await expect(page).toHaveURL(/module=10&topic=1$/);
+  await expect(page).toHaveURL(/module=10&topic=1(?:#lesson-top)?$/);
   await expect(page.getByRole("heading", { name: "Applications & production mindset" })).toBeVisible();
+  await page.locator("html").evaluate(el => el.classList.add("dark"));
+  await expect(page.getByRole("region", { name: "Sơ đồ toàn module" }).getByRole("img")).toBeVisible();
+  await page.screenshot({ path: "test-results/guide-dark-deep-"+page.viewportSize()?.width+".png", fullPage: true });
+});
+
+test("all eleven Archify modules render and the worked example can be copied", async ({ page, context }, info) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  for (const id of ["00", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "10"]) {
+    await page.goto(`/guest/ai-engineering?module=${id}&topic=1`);
+    const figure = page.getByRole("region", { name: "Sơ đồ toàn module" });
+    await expect(figure.getByRole("img")).toBeVisible();
+    await expect.poll(() => figure.getByRole("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    if (["G5", "G9"].includes(id)) await figure.screenshot({ path: info.outputPath(`archify-${id}.png`) });
+  }
+  await page.goto("/guest/ai-engineering?module=G1&topic=1");
+  await page.getByRole("button", { name: "Sao chép ví dụ" }).click();
+  await expect(page.getByRole("button", { name: "Đã sao chép" })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("She go to school every day.");
 });

@@ -43,3 +43,94 @@
 .flow { padding-left: 24px; }
 .textLink { display: inline-flex; align-items: center; min-height: 44px; }
 .guide a:focus-visible, .guide summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+/* Deep lesson reading layout: token-based, mobile-first, clear reading hierarchy. */
+.guide { width: min(100%, 1040px); gap: var(--space-4); }
+.guide [id] { scroll-margin-top: calc(var(--learning-header-height, 64px) + 16px); }
+.reader { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-panel); min-width: 0; display: grid; gap: var(--space-6); padding: clamp(16px, 3.5vw, 32px); }
+.topicHeader { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.topicHeader h2 { font-size: clamp(1.35rem, 2.2vw, 1.85rem); font-weight: var(--weight-strong); line-height: 1.25; }
+.topicHeader p { margin-top: 6px; color: var(--muted); font-size: var(--text-secondary); }
+.topicCode { flex: none; min-width: 52px; min-height: 48px; border-radius: var(--radius-control); display: grid; place-items: center; padding: 6px; background: var(--soft); color: var(--accent); font-size: var(--text-secondary); font-weight: var(--weight-strong); }
+.jumpLinks { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: var(--space-3); }
+.jumpLinks a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; color: var(--accent); font-weight: var(--weight-medium); font-size: var(--text-secondary); border: 1px solid var(--line); border-radius: var(--radius-full); padding: 6px 12px; transition: background var(--duration-fast); }
+.jumpLinks a:hover { background: var(--soft); }
+.chapter { display: grid; gap: var(--space-3); min-width: 0; }
+.chapter h3, .caseStudy h3, .check h3 { display: flex; align-items: center; gap: 8px; font-size: 1.125rem; font-weight: var(--weight-strong); line-height: 1.4; }
+.chapter > p, .caseStudy > p, .check > p { max-width: 76ch; line-height: 1.75; }
+.lead { font-weight: var(--weight-medium); }
+.diagram { border: 1px solid var(--line); background: var(--detail); border-radius: var(--radius-panel); min-width: 0; overflow: hidden; }
+.diagram > summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; list-style: none; min-height: 62px; padding: 12px 16px; }
+.diagram > summary::-webkit-details-marker { display: none; }
+.diagram > summary > span:first-child { display: grid; gap: 4px; }
+.diagram > summary strong { font-weight: var(--weight-strong); color: var(--accent); }
+.diagramCaption { color: var(--muted); font-size: var(--text-secondary); }
+.diagramBadge { flex: none; border: 1px solid var(--line); background: var(--surface); padding: 5px 10px; border-radius: var(--radius-full); color: var(--muted); font-size: var(--text-secondary); }
+.diagram > summary::after { content: "+"; font-size: 1.4rem; color: var(--accent); margin-left: 0; }
+.diagram[open] > summary::after { content: "−"; }
+.figure { margin: 0; border-top: 1px solid var(--line); }
+.diagramScroll { overflow-x: auto; max-width: 100%; background: var(--surface); padding: 8px; }
+.diagramScroll a { display: block; min-width: min(760px, 100%); width: max(100%, 740px); }
+.diagramScroll img { display: block; width: 100%; height: auto; max-width: none; border-radius: var(--radius-tight); }
+.diagramScroll .darkDiagram { display: none; }
+:global(.dark) .diagramScroll .lightDiagram { display: none; }
+:global(.dark) .diagramScroll .darkDiagram { display: block; }
+.figure figcaption { display: grid; gap: 8px; padding: 12px 16px; font-size: var(--text-secondary); line-height: 1.55; color: var(--muted); }
+.zoomHint { display: flex; align-items: center; gap: 7px; font-size: var(--text-secondary); }
+.zoomHint svg { flex: none; }
+.trace { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.trace li { position: relative; display: grid; grid-template-columns: auto minmax(0,1fr); align-items: start; gap: 12px; min-width: 0; }
+.trace li:not(:last-child)::after { content: ""; position: absolute; top: 42px; bottom: -12px; left: 20px; width: 2px; background: var(--line); }
+.stepNumber { position: relative; z-index: 1; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: var(--radius-full); background: var(--soft); color: var(--accent); font-size: var(--text-secondary); font-weight: var(--weight-strong); }
+.trace p { background: var(--detail); border-radius: var(--radius-control); border: 1px solid var(--line); padding: 12px 14px; }
+.caseStudy { display: grid; gap: var(--space-3); background: var(--soft); border-radius: var(--radius-panel); padding: clamp(14px, 2.5vw, 22px); min-width: 0; }
+.caseStudy h3, .check h3 { color: var(--accent); }
+.caseStudy h3 svg, .check h3 svg { flex: none; }
+.caseNote, .copyStatus { color: var(--muted); font-size: var(--text-secondary); }
+.copyWrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.copyButton { min-height: 44px; display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); color: var(--accent); font: inherit; font-weight: var(--weight-medium); background: var(--surface); border-radius: var(--radius-control); cursor: pointer; }
+.copyButton:hover { border-color: var(--accent); }
+.ioGrid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.io { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-control); overflow: hidden; }
+.io h4 { margin: 0; padding: 10px 12px; font-size: var(--text-secondary); color: var(--muted); font-weight: var(--weight-strong); border-bottom: 1px solid var(--line); }
+.io pre { margin: 0; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .875rem; line-height: 1.65; color: var(--text); user-select: text; }
+.check { display: grid; gap: var(--space-3); }
+.checkpoint { display: flex; align-items: flex-start; gap: 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--detail); padding: 14px; }
+.checkpoint svg { flex: none; color: var(--accent); }
+.checkpoint strong { font-weight: var(--weight-strong); }
+.checkpoint p { margin-top: 4px; }
+.guide button:focus-visible, .diagramScroll:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+@media (max-width: 480px) {
+  .reader { gap: 20px; padding: 14px; }
+  .topicHeader { flex-wrap: wrap; }
+  .topicHeader h2 { font-size: 1.35rem; }
+  .jumpLinks { gap: 6px; }
+  .jumpLinks a { flex: 1 1 42%; padding: 6px 8px; }
+  .trace p { padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jumpLinks a { transition: none; }
+}
+
+/* Every Archify node stays legible on narrow screens via the same source graph. */
+.diagramOpen { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; color: var(--accent); font-weight: var(--weight-medium); font-size: var(--text-secondary); }
+.diagramScroll a { text-decoration: none; width: 100%; min-width: 0; }
+.mobileGraph { display: none; }
+.progress progress { appearance: none; border: 0; background: var(--line); border-radius: var(--radius-full); overflow: hidden; }
+.progress progress::-webkit-progress-bar { background: var(--line); border-radius: var(--radius-full); }
+.progress progress::-webkit-progress-value { background: var(--action); border-radius: var(--radius-full); }
+.progress progress::-moz-progress-bar { background: var(--action); border-radius: var(--radius-full); }
+@media (max-width: 700px) {
+  .diagramScroll { padding: 8px 10px 0; }
+  .mobileGraph { display: grid; gap: 12px; padding: 10px 14px 16px; border-top: 1px solid var(--line); }
+  .graphPath { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+  .graphNode { display: flex; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); padding: 9px 10px; }
+  .graphNode strong { display: block; color: var(--text); }
+  .graphNode div > span { display: block; font-size: var(--text-secondary); color: var(--muted); line-height: 1.45; }
+  .graphNumber { flex: none; width: 29px; height: 29px; border-radius: var(--radius-full); display: grid; place-items: center; color: var(--accent); background: var(--soft); font-weight: var(--weight-strong); }
+  .graphArrow { min-height: 30px; display: flex; gap: 5px; align-items: center; justify-content: center; color: var(--accent); font-size: var(--text-secondary); }
+  .graphBranches { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--muted); font-size: var(--text-secondary); }
+  .graphBranches ul { padding: 0; margin: 0; list-style: none; display: grid; gap: 7px; }
+  .graphBranches li { display: grid; gap: 2px; line-height: 1.45; }
+  .graphBranches b { color: var(--text); font-weight: var(--weight-medium); }
+}

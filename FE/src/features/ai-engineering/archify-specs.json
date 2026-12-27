@@ -1,0 +1,1419 @@
+{
+  "00": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "LLM: từ câu đến token",
+      "locale": "en",
+      "output": "00.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "main",
+        "label": "Luồng chính"
+      },
+      {
+        "id": "error",
+        "label": "Khi không đạt",
+        "variant": "exception"
+      }
+    ],
+    "mainPath": [
+      "n0",
+      "n1",
+      "n2",
+      "n3",
+      "n4",
+      "n5"
+    ],
+    "nodes": [
+      {
+        "id": "n0",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Người học",
+        "sublabel": "Câu hỏi bank"
+      },
+      {
+        "id": "n1",
+        "lane": "main",
+        "type": "backend",
+        "label": "Tokenizer",
+        "sublabel": "ID của token"
+      },
+      {
+        "id": "n2",
+        "lane": "main",
+        "type": "backend",
+        "label": "Transformer",
+        "sublabel": "Logits mỗi bước"
+      },
+      {
+        "id": "n3",
+        "lane": "main",
+        "type": "backend",
+        "label": "Sampling",
+        "sublabel": "Chọn token kế tiếp"
+      },
+      {
+        "id": "n4",
+        "lane": "main",
+        "type": "security",
+        "label": "Backend",
+        "sublabel": "Kiểm tra kết quả"
+      },
+      {
+        "id": "n5",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Giao diện",
+        "sublabel": "Giải thích"
+      },
+      {
+        "id": "stop",
+        "lane": "error",
+        "type": "security",
+        "label": "Yêu cầu làm rõ",
+        "sublabel": "Kết thúc an toàn"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "from": "n0",
+        "to": "n1",
+        "label": "gửi câu",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e1",
+        "from": "n1",
+        "to": "n2",
+        "label": "mã hóa",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e2",
+        "from": "n2",
+        "to": "n3",
+        "label": "tính xác suất",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e3",
+        "from": "n3",
+        "to": "n4",
+        "label": "sinh tiếp",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e4",
+        "from": "n4",
+        "to": "n5",
+        "label": "hiển thị",
+        "variant": "emphasis"
+      },
+      {
+        "id": "fail",
+        "from": "n4",
+        "to": "stop",
+        "label": "Sai hoặc thiếu ngữ cảnh",
+        "role": "error",
+        "variant": "security"
+      }
+    ]
+  },
+  "G1": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "Prompting: từ yêu cầu đến JSON",
+      "locale": "vi",
+      "output": "G1.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "main",
+        "label": "Luồng chính"
+      },
+      {
+        "id": "error",
+        "label": "Khi không đạt",
+        "variant": "exception"
+      }
+    ],
+    "mainPath": [
+      "n0",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+    ],
+    "nodes": [
+      {
+        "id": "n0",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Người học",
+        "sublabel": "She go to school"
+      },
+      {
+        "id": "n1",
+        "lane": "main",
+        "type": "backend",
+        "label": "Prompt builder",
+        "sublabel": "Schema + rubric"
+      },
+      {
+        "id": "n2",
+        "lane": "main",
+        "type": "backend",
+        "label": "LLM",
+        "sublabel": "Sửa câu theo luật"
+      },
+      {
+        "id": "n3",
+        "lane": "main",
+        "type": "security",
+        "label": "Validator",
+        "sublabel": "JSON + quote"
+      },
+      {
+        "id": "n4",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Giao diện",
+        "sublabel": "Lỗi và cách sửa"
+      },
+      {
+        "id": "stop",
+        "lane": "error",
+        "type": "security",
+        "label": "Từ chối hoặc retry",
+        "sublabel": "Kết thúc an toàn"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "from": "n0",
+        "to": "n1",
+        "label": "nhập câu",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e1",
+        "from": "n1",
+        "to": "n2",
+        "label": "gửi prompt",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e2",
+        "from": "n2",
+        "to": "n3",
+        "label": "nhận JSON",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e3",
+        "from": "n3",
+        "to": "n4",
+        "label": "hợp lệ",
+        "variant": "emphasis"
+      },
+      {
+        "id": "fail",
+        "from": "n3",
+        "to": "stop",
+        "label": "Sai schema hoặc quote",
+        "role": "error",
+        "variant": "security"
+      }
+    ]
+  },
+  "G2": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "Skill: tải chỉ dẫn đúng lúc",
+      "locale": "en",
+      "output": "G2.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "main",
+        "label": "Luồng chính"
+      },
+      {
+        "id": "error",
+        "label": "Khi không đạt",
+        "variant": "exception"
+      }
+    ],
+    "mainPath": [
+      "n0",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+    ],
+    "nodes": [
+      {
+        "id": "n0",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Agent",
+        "sublabel": "Nhận tác vụ"
+      },
+      {
+        "id": "n1",
+        "lane": "main",
+        "type": "backend",
+        "label": "Registry",
+        "sublabel": "Tên + mô tả"
+      },
+      {
+        "id": "n2",
+        "lane": "main",
+        "type": "backend",
+        "label": "Skill loader",
+        "sublabel": "Đọc SKILL.md"
+      },
+      {
+        "id": "n3",
+        "lane": "main",
+        "type": "security",
+        "label": "Runtime",
+        "sublabel": "Script hoặc tài liệu"
+      },
+      {
+        "id": "n4",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Kết quả",
+        "sublabel": "Chấm theo rubric"
+      },
+      {
+        "id": "stop",
+        "lane": "error",
+        "type": "security",
+        "label": "Dừng hoặc xin phép",
+        "sublabel": "Kết thúc an toàn"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "from": "n0",
+        "to": "n1",
+        "label": "chọn skill",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e1",
+        "from": "n1",
+        "to": "n2",
+        "label": "đọc chi tiết",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e2",
+        "from": "n2",
+        "to": "n3",
+        "label": "nạp khi cần",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e3",
+        "from": "n3",
+        "to": "n4",
+        "label": "kiểm tra",
+        "variant": "emphasis"
+      },
+      {
+        "id": "fail",
+        "from": "n3",
+        "to": "stop",
+        "label": "Không đủ quyền",
+        "role": "error",
+        "variant": "security"
+      }
+    ]
+  },
+  "G3": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "Tool calling: đề xuất → thực thi",
+      "locale": "en",
+      "output": "G3.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "main",
+        "label": "Luồng chính"
+      },
+      {
+        "id": "error",
+        "label": "Khi không đạt",
+        "variant": "exception"
+      }
+    ],
+    "mainPath": [
+      "n0",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+    ],
+    "nodes": [
+      {
+        "id": "n0",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Người học",
+        "sublabel": "Lưu từ mới"
+      },
+      {
+        "id": "n1",
+        "lane": "main",
+        "type": "backend",
+        "label": "LLM",
+        "sublabel": "Tool call + args"
+      },
+      {
+        "id": "n2",
+        "lane": "main",
+        "type": "security",
+        "label": "Tool executor",
+        "sublabel": "Schema + ACL"
+      },
+      {
+        "id": "n3",
+        "lane": "main",
+        "type": "backend",
+        "label": "MCP server",
+        "sublabel": "Thực thi công cụ"
+      },
+      {
+        "id": "n4",
+        "lane": "main",
+        "type": "frontend",
+        "label": "LLM + UI",
+        "sublabel": "Kết quả đã kiểm"
+      },
+      {
+        "id": "stop",
+        "lane": "error",
+        "type": "security",
+        "label": "Trả lỗi an toàn",
+        "sublabel": "Kết thúc an toàn"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "from": "n0",
+        "to": "n1",
+        "label": "gửi yêu cầu",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e1",
+        "from": "n1",
+        "to": "n2",
+        "label": "đề xuất",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e2",
+        "from": "n2",
+        "to": "n3",
+        "label": "được phép",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e3",
+        "from": "n3",
+        "to": "n4",
+        "label": "trả kết quả",
+        "variant": "emphasis"
+      },
+      {
+        "id": "fail",
+        "from": "n2",
+        "to": "stop",
+        "label": "Sai quyền/schema",
+        "role": "error",
+        "variant": "security"
+      }
+    ]
+  },
+  "G4": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "Agent loop: quyết định và dừng",
+      "locale": "en",
+      "output": "G4.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "main",
+        "label": "Luồng chính"
+      },
+      {
+        "id": "error",
+        "label": "Khi không đạt",
+        "variant": "exception"
+      }
+    ],
+    "mainPath": [
+      "n0",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+    ],
+    "nodes": [
+      {
+        "id": "n0",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Người học",
+        "sublabel": "Lập kế hoạch học"
+      },
+      {
+        "id": "n1",
+        "lane": "main",
+        "type": "backend",
+        "label": "Agent",
+        "sublabel": "Chọn bước"
+      },
+      {
+        "id": "n2",
+        "lane": "main",
+        "type": "security",
+        "label": "Runtime",
+        "sublabel": "Tool + quyền"
+      },
+      {
+        "id": "n3",
+        "lane": "main",
+        "type": "backend",
+        "label": "Observation",
+        "sublabel": "Kết quả đã kiểm"
+      },
+      {
+        "id": "n4",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Agent",
+        "sublabel": "Đủ dữ liệu → trả lời"
+      },
+      {
+        "id": "stop",
+        "lane": "error",
+        "type": "security",
+        "label": "Dừng có lý do",
+        "sublabel": "Kết thúc an toàn"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "from": "n0",
+        "to": "n1",
+        "label": "mục tiêu",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e1",
+        "from": "n1",
+        "to": "n2",
+        "label": "gọi tool",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e2",
+        "from": "n2",
+        "to": "n3",
+        "label": "trả dữ liệu",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e3",
+        "from": "n3",
+        "to": "n4",
+        "label": "đánh giá",
+        "variant": "emphasis"
+      },
+      {
+        "id": "fail",
+        "from": "n2",
+        "to": "stop",
+        "label": "Hết budget/lỗi",
+        "role": "error",
+        "variant": "security"
+      }
+    ]
+  },
+  "G5": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "Multi-agent: worker song song, hợp nhất",
+      "locale": "en",
+      "output": "G5.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "main",
+        "label": "Điều phối"
+      },
+      {
+        "id": "worker",
+        "label": "Workers độc lập"
+      },
+      {
+        "id": "error",
+        "label": "Khi không đạt",
+        "variant": "exception"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "input",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Essay",
+        "sublabel": "Rubric + phạm vi"
+      },
+      {
+        "id": "coord",
+        "lane": "main",
+        "type": "backend",
+        "label": "Coordinator",
+        "sublabel": "Tách 2 nhiệm vụ"
+      },
+      {
+        "id": "grammar",
+        "lane": "worker",
+        "type": "backend",
+        "label": "Grammar worker",
+        "sublabel": "Claim + quote"
+      },
+      {
+        "id": "content",
+        "lane": "worker",
+        "type": "backend",
+        "label": "Content worker",
+        "sublabel": "Claim + evidence"
+      },
+      {
+        "id": "merge",
+        "lane": "main",
+        "type": "security",
+        "label": "Reconciler",
+        "sublabel": "Dedup, kiểm nguồn"
+      },
+      {
+        "id": "output",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Feedback",
+        "sublabel": "Kết quả thống nhất"
+      },
+      {
+        "id": "stop",
+        "lane": "error",
+        "type": "security",
+        "label": "Không đủ evidence",
+        "sublabel": "Đánh dấu cần review"
+      }
+    ],
+    "mainPath": [
+      "input",
+      "coord",
+      "grammar",
+      "merge",
+      "output"
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "from": "input",
+        "to": "coord",
+        "label": "nhận bài",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e1",
+        "from": "coord",
+        "to": "grammar",
+        "label": "task A",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e2",
+        "from": "coord",
+        "to": "content",
+        "label": "task B",
+        "variant": "default",
+        "role": "branch"
+      },
+      {
+        "id": "e3",
+        "from": "grammar",
+        "to": "merge",
+        "label": "kết quả A",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e4",
+        "from": "content",
+        "to": "merge",
+        "label": "kết quả B",
+        "variant": "default",
+        "role": "branch"
+      },
+      {
+        "id": "e5",
+        "from": "merge",
+        "to": "output",
+        "label": "đã kiểm",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e6",
+        "from": "merge",
+        "to": "stop",
+        "label": "mâu thuẫn",
+        "variant": "security",
+        "role": "error"
+      }
+    ]
+  },
+  "G6": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "Orchestrator: phân rã, điều phối, đánh giá",
+      "locale": "en",
+      "output": "G6.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "main",
+        "label": "Orchestrator runtime"
+      },
+      {
+        "id": "workers",
+        "label": "Worker pool"
+      },
+      {
+        "id": "error",
+        "label": "Khi không đạt",
+        "variant": "exception"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "input",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Bài essay dài",
+        "sublabel": "Mục tiêu + deadline"
+      },
+      {
+        "id": "plan",
+        "lane": "main",
+        "type": "backend",
+        "label": "Supervisor",
+        "sublabel": "Tạo task + budget"
+      },
+      {
+        "id": "w1",
+        "lane": "workers",
+        "type": "backend",
+        "label": "Worker 1",
+        "sublabel": "Chấm đoạn 1..n"
+      },
+      {
+        "id": "w2",
+        "lane": "workers",
+        "type": "backend",
+        "label": "Worker 2",
+        "sublabel": "Coherence toàn bài"
+      },
+      {
+        "id": "combine",
+        "lane": "main",
+        "type": "backend",
+        "label": "Aggregator",
+        "sublabel": "Gộp evidence"
+      },
+      {
+        "id": "eval",
+        "lane": "main",
+        "type": "security",
+        "label": "Evaluator",
+        "sublabel": "Schema + rubric"
+      },
+      {
+        "id": "out",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Kết quả",
+        "sublabel": "Trả feedback"
+      },
+      {
+        "id": "retry",
+        "lane": "error",
+        "type": "security",
+        "label": "Partial / retry",
+        "sublabel": "Trong budget"
+      }
+    ],
+    "mainPath": [
+      "input",
+      "plan",
+      "w1",
+      "combine",
+      "eval",
+      "out"
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "from": "input",
+        "to": "plan",
+        "label": "nhận task",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e1",
+        "from": "plan",
+        "to": "w1",
+        "label": "chia đoạn",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e2",
+        "from": "plan",
+        "to": "w2",
+        "label": "giao rubric",
+        "variant": "default",
+        "role": "branch"
+      },
+      {
+        "id": "e3",
+        "from": "w1",
+        "to": "combine",
+        "label": "claims",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e4",
+        "from": "w2",
+        "to": "combine",
+        "label": "claims",
+        "variant": "default",
+        "role": "branch"
+      },
+      {
+        "id": "e5",
+        "from": "combine",
+        "to": "eval",
+        "label": "artifact",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e6",
+        "from": "eval",
+        "to": "out",
+        "label": "đạt",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e7",
+        "from": "eval",
+        "to": "retry",
+        "label": "không đạt",
+        "variant": "security",
+        "role": "error"
+      }
+    ]
+  },
+  "G7": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "Workflow: quy trình cố định",
+      "locale": "en",
+      "output": "G7.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "main",
+        "label": "Luồng chính"
+      },
+      {
+        "id": "error",
+        "label": "Khi không đạt",
+        "variant": "exception"
+      }
+    ],
+    "mainPath": [
+      "n0",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+    ],
+    "nodes": [
+      {
+        "id": "n0",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Yêu cầu",
+        "sublabel": "Tạo quiz B1"
+      },
+      {
+        "id": "n1",
+        "lane": "main",
+        "type": "backend",
+        "label": "Router",
+        "sublabel": "Chọn template"
+      },
+      {
+        "id": "n2",
+        "lane": "main",
+        "type": "backend",
+        "label": "Generator",
+        "sublabel": "Passage + câu hỏi"
+      },
+      {
+        "id": "n3",
+        "lane": "main",
+        "type": "security",
+        "label": "Verifier",
+        "sublabel": "Đáp án + schema"
+      },
+      {
+        "id": "n4",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Publisher",
+        "sublabel": "Đề đã kiểm"
+      },
+      {
+        "id": "stop",
+        "lane": "error",
+        "type": "security",
+        "label": "Không publish",
+        "sublabel": "Kết thúc an toàn"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "from": "n0",
+        "to": "n1",
+        "label": "chọn luồng",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e1",
+        "from": "n1",
+        "to": "n2",
+        "label": "tạo nháp",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e2",
+        "from": "n2",
+        "to": "n3",
+        "label": "kiểm tra",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e3",
+        "from": "n3",
+        "to": "n4",
+        "label": "đạt",
+        "variant": "emphasis"
+      },
+      {
+        "id": "fail",
+        "from": "n3",
+        "to": "stop",
+        "label": "Sai đáp án",
+        "role": "error",
+        "variant": "security"
+      }
+    ]
+  },
+  "G8": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "Harness: vỏ thực thi agent",
+      "locale": "en",
+      "output": "G8.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "main",
+        "label": "Luồng chính"
+      },
+      {
+        "id": "error",
+        "label": "Khi không đạt",
+        "variant": "exception"
+      }
+    ],
+    "mainPath": [
+      "n0",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+    ],
+    "nodes": [
+      {
+        "id": "n0",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Người dùng",
+        "sublabel": "Mục tiêu"
+      },
+      {
+        "id": "n1",
+        "lane": "main",
+        "type": "backend",
+        "label": "Harness",
+        "sublabel": "Prompt + state"
+      },
+      {
+        "id": "n2",
+        "lane": "main",
+        "type": "backend",
+        "label": "Model",
+        "sublabel": "Chọn action"
+      },
+      {
+        "id": "n3",
+        "lane": "main",
+        "type": "security",
+        "label": "Policy gate",
+        "sublabel": "Quyền + budget"
+      },
+      {
+        "id": "n4",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Executor",
+        "sublabel": "Tool + checkpoint"
+      },
+      {
+        "id": "stop",
+        "lane": "error",
+        "type": "security",
+        "label": "Dừng và trace",
+        "sublabel": "Kết thúc an toàn"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "from": "n0",
+        "to": "n1",
+        "label": "khởi tạo",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e1",
+        "from": "n1",
+        "to": "n2",
+        "label": "gửi context",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e2",
+        "from": "n2",
+        "to": "n3",
+        "label": "đề xuất",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e3",
+        "from": "n3",
+        "to": "n4",
+        "label": "được phép",
+        "variant": "emphasis"
+      },
+      {
+        "id": "fail",
+        "from": "n3",
+        "to": "stop",
+        "label": "Vượt quyền/budget",
+        "role": "error",
+        "variant": "security"
+      }
+    ]
+  },
+  "G9": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "RAG: index tài liệu, truy hồi bằng chứng",
+      "locale": "en",
+      "output": "G9.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "index",
+        "label": "Index offline"
+      },
+      {
+        "id": "runtime",
+        "label": "Khi người học hỏi"
+      },
+      {
+        "id": "error",
+        "label": "Khi thiếu nguồn",
+        "variant": "exception"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "doc",
+        "lane": "index",
+        "type": "database",
+        "label": "Tài liệu",
+        "sublabel": "Version + ACL"
+      },
+      {
+        "id": "chunk",
+        "lane": "index",
+        "type": "backend",
+        "label": "Parse + chunk",
+        "sublabel": "Giữ source ID"
+      },
+      {
+        "id": "embed",
+        "lane": "index",
+        "type": "backend",
+        "label": "Embedding",
+        "sublabel": "Vector cùng model"
+      },
+      {
+        "id": "index",
+        "lane": "index",
+        "type": "database",
+        "label": "Vector index",
+        "sublabel": "Metadata + ACL"
+      },
+      {
+        "id": "query",
+        "lane": "runtime",
+        "type": "frontend",
+        "label": "Câu hỏi",
+        "sublabel": "Since hay for?"
+      },
+      {
+        "id": "search",
+        "lane": "runtime",
+        "type": "backend",
+        "label": "Retriever",
+        "sublabel": "Query + lọc ACL"
+      },
+      {
+        "id": "rank",
+        "lane": "runtime",
+        "type": "backend",
+        "label": "Reranker",
+        "sublabel": "Top evidence"
+      },
+      {
+        "id": "llm",
+        "lane": "runtime",
+        "type": "backend",
+        "label": "LLM",
+        "sublabel": "Context + query"
+      },
+      {
+        "id": "verify",
+        "lane": "runtime",
+        "type": "security",
+        "label": "Citation check",
+        "sublabel": "Source ID hợp lệ"
+      },
+      {
+        "id": "answer",
+        "lane": "runtime",
+        "type": "frontend",
+        "label": "Trả lời",
+        "sublabel": "Claim + nguồn"
+      },
+      {
+        "id": "stop",
+        "lane": "error",
+        "type": "security",
+        "label": "Chưa đủ dữ liệu",
+        "sublabel": "Không bịa nguồn"
+      }
+    ],
+    "mainPath": [
+      "query",
+      "search",
+      "rank",
+      "llm",
+      "verify",
+      "answer"
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "from": "doc",
+        "to": "chunk",
+        "label": "parse",
+        "variant": "default",
+        "role": "branch"
+      },
+      {
+        "id": "e1",
+        "from": "chunk",
+        "to": "embed",
+        "label": "encode",
+        "variant": "default",
+        "role": "branch"
+      },
+      {
+        "id": "e2",
+        "from": "embed",
+        "to": "index",
+        "label": "upsert",
+        "variant": "default",
+        "role": "branch"
+      },
+      {
+        "id": "e3",
+        "from": "index",
+        "to": "search",
+        "label": "ứng viên",
+        "variant": "default",
+        "role": "branch"
+      },
+      {
+        "id": "e4",
+        "from": "query",
+        "to": "search",
+        "label": "embed query",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e5",
+        "from": "search",
+        "to": "rank",
+        "label": "top-k",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e6",
+        "from": "rank",
+        "to": "llm",
+        "label": "chọn đoạn",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e7",
+        "from": "llm",
+        "to": "verify",
+        "label": "claim + ID",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e8",
+        "from": "verify",
+        "to": "answer",
+        "label": "đã kiểm",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e9",
+        "from": "verify",
+        "to": "stop",
+        "label": "thiếu evidence",
+        "variant": "security",
+        "role": "error"
+      }
+    ]
+  },
+  "10": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "Ứng dụng AI: vòng đời production",
+      "locale": "en",
+      "output": "10.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "main",
+        "label": "Luồng chính"
+      },
+      {
+        "id": "error",
+        "label": "Khi không đạt",
+        "variant": "exception"
+      }
+    ],
+    "mainPath": [
+      "n0",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+    ],
+    "nodes": [
+      {
+        "id": "n0",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Người học",
+        "sublabel": "Text / audio / ảnh"
+      },
+      {
+        "id": "n1",
+        "lane": "main",
+        "type": "backend",
+        "label": "Pipeline",
+        "sublabel": "Chuẩn hóa input"
+      },
+      {
+        "id": "n2",
+        "lane": "main",
+        "type": "backend",
+        "label": "Model",
+        "sublabel": "Sinh hoặc phân tích"
+      },
+      {
+        "id": "n3",
+        "lane": "main",
+        "type": "security",
+        "label": "Verifier",
+        "sublabel": "Schema + quality"
+      },
+      {
+        "id": "n4",
+        "lane": "main",
+        "type": "frontend",
+        "label": "Giao diện",
+        "sublabel": "Kết quả + feedback"
+      },
+      {
+        "id": "stop",
+        "lane": "error",
+        "type": "security",
+        "label": "Không công bố / fallback",
+        "sublabel": "Kết thúc an toàn"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "from": "n0",
+        "to": "n1",
+        "label": "nhận dữ liệu",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e1",
+        "from": "n1",
+        "to": "n2",
+        "label": "chọn modality",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e2",
+        "from": "n2",
+        "to": "n3",
+        "label": "kết quả",
+        "variant": "emphasis"
+      },
+      {
+        "id": "e3",
+        "from": "n3",
+        "to": "n4",
+        "label": "đã kiểm",
+        "variant": "emphasis"
+      },
+      {
+        "id": "fail",
+        "from": "n3",
+        "to": "stop",
+        "label": "Không đạt chất lượng",
+        "role": "error",
+        "variant": "security"
+      }
+    ]
+  }
+}

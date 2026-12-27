@@ -1,0 +1,68 @@
+{
+  "00": {
+    "title": "LLM: từ câu đến token",
+    "alt": "Người học → Tokenizer → Transformer → Sampling → Backend → Giao diện. Nhánh lỗi: Sai hoặc thiếu ngữ cảnh → Yêu cầu làm rõ.",
+    "width": 1213,
+    "height": 352
+  },
+  "G1": {
+    "title": "Prompting: từ yêu cầu đến JSON",
+    "alt": "Người học → Prompt builder → LLM → Validator → Giao diện. Nhánh lỗi: Sai schema hoặc quote → Từ chối hoặc retry.",
+    "width": 1075,
+    "height": 352
+  },
+  "G2": {
+    "title": "Skill: tải chỉ dẫn đúng lúc",
+    "alt": "Agent → Registry → Skill loader → Runtime → Kết quả. Nhánh lỗi: Không đủ quyền → Dừng hoặc xin phép.",
+    "width": 1073,
+    "height": 352
+  },
+  "G3": {
+    "title": "Tool calling: đề xuất → thực thi",
+    "alt": "Người học → LLM → Tool executor → MCP server → LLM + UI. Nhánh lỗi: Sai quyền/schema → Trả lỗi an toàn.",
+    "width": 1035,
+    "height": 352
+  },
+  "G4": {
+    "title": "Agent loop: quyết định và dừng",
+    "alt": "Người học → Agent → Runtime → Observation → Agent. Nhánh lỗi: Hết budget/lỗi → Dừng có lý do.",
+    "width": 1012,
+    "height": 352
+  },
+  "G5": {
+    "title": "Multi-agent: worker song song, hợp nhất",
+    "alt": "Essay → Coordinator → Grammar worker → Reconciler → Feedback; worker thứ hai nhận nhiệm vụ độc lập rồi trả về bộ tổng hợp. Nhánh lỗi: mâu thuẫn → Không đủ evidence.",
+    "width": 992,
+    "height": 518
+  },
+  "G6": {
+    "title": "Orchestrator: phân rã, điều phối, đánh giá",
+    "alt": "Bài essay dài → Supervisor → Worker 1 → Aggregator → Evaluator → Kết quả; worker thứ hai nhận nhiệm vụ độc lập rồi trả về bộ tổng hợp. Nhánh lỗi: không đạt → Partial / retry.",
+    "width": 1136,
+    "height": 494
+  },
+  "G7": {
+    "title": "Workflow: quy trình cố định",
+    "alt": "Yêu cầu → Router → Generator → Verifier → Publisher. Nhánh lỗi: Sai đáp án → Không publish.",
+    "width": 981,
+    "height": 352
+  },
+  "G8": {
+    "title": "Harness: vỏ thực thi agent",
+    "alt": "Người dùng → Harness → Model → Policy gate → Executor. Nhánh lỗi: Vượt quyền/budget → Dừng và trace.",
+    "width": 1004,
+    "height": 352
+  },
+  "G9": {
+    "title": "RAG: index tài liệu, truy hồi bằng chứng",
+    "alt": "Tài liệu → parse/chunk → embedding → vector index; Câu hỏi → Retriever → Reranker → LLM → Citation check → Trả lời. Nhánh lỗi: thiếu evidence → Chưa đủ dữ liệu.",
+    "width": 1221,
+    "height": 494
+  },
+  "10": {
+    "title": "Ứng dụng AI: vòng đời production",
+    "alt": "Người học → Pipeline → Model → Verifier → Giao diện. Nhánh lỗi: Không đạt chất lượng → Không công bố / fallback.",
+    "width": 1136,
+    "height": 352
+  }
+}
