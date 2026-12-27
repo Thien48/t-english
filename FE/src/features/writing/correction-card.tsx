@@ -15,7 +15,7 @@ export function CorrectionCard({ correction, number, locale, stale, onApply, onD
   useEffect(() => { if (active) heading.current?.focus(); }, [active, focusSerial]);
   return <article className={styles.correction} data-active={active || undefined}>
     <h4 ref={heading} tabIndex={-1}>{number}. {copy.category[correction.category]}</h4>
-    <p><strong>{copy.original}:</strong> <span lang="en">{correction.quote}</span></p>
+    <p><strong>{copy.original}:</strong> <span lang="en" className={styles.wrong}>{correction.quote}</span></p>
     {!shown ? <button type="button" className={styles.secondary} onClick={() => setShown(true)}>{copy.showFix}</button> : <>
       <p><strong>{copy.corrected}:</strong> <span lang="en">{correction.corrected}</span></p>
       <p><strong>{copy.explanation}:</strong> {correction.explanation}</p>

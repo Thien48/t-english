@@ -18,12 +18,15 @@
 .status, .result, .detail { margin-top: 14px; }
 .stale { padding: 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); font-weight: 650; }
 .reviewed { margin-bottom: 12px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text); }
-.mark { display: inline-flex; min-height: 34px; min-width: 44px; align-items: baseline; gap: 3px; padding: 2px 4px; border: 1px solid var(--accent); border-radius: 4px; background: var(--soft); color: var(--text); font: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; vertical-align: baseline; }
+.mark { display: inline-flex; min-height: 34px; min-width: 44px; align-items: baseline; gap: 3px; padding: 2px 4px; border: 1px solid var(--danger); border-radius: 4px; background: color-mix(in srgb, var(--danger) 14%, var(--surface)); color: var(--danger); font: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; vertical-align: baseline; }
 /* The number is drawn here so that the visible words are exactly what the accessible name contains. */
 .mark::before { content: attr(data-number); font-size: calc(14px + var(--font-size-offset, 0px)); font-weight: 700; text-decoration: none; }
+.mark:hover { background: color-mix(in srgb, var(--danger) 20%, var(--surface)); }
+/* The same red marks the wrong words in the card. The number, underline and "original" label carry the meaning without colour. */
+.wrong { padding: 1px 5px; border-radius: 4px; background: color-mix(in srgb, var(--danger) 14%, var(--surface)); color: var(--danger); font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .cards { display: grid; gap: 12px; margin-top: 14px; }
 .correction, .detail { padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); }
-.correction[data-active] { border-color: var(--accent); }
+.correction[data-active] { border-color: var(--danger); }
 .detail ul, .result ul { padding-inline-start: 22px; }
 .detail li, .result li { margin-block: 8px; }
 @media (max-width: 440px) { .panel { padding: 12px; } .actions > button { flex: 1 1 120px; } }
