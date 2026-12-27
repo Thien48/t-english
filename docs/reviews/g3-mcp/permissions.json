@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "allow": ["mcp__t-english-study__find_word", "mcp__t-english-study__get_ipa_sound"],
+    "ask": ["mcp__t-english-study__save_word"],
+    "deny": ["Bash", "Edit", "Write", "NotebookEdit", "WebFetch", "WebSearch"]
+  }
+}

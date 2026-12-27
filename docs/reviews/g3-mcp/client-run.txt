@@ -1,0 +1,19 @@
+connected {"server":{"name":"t-english-study","version":"1.0.0"},"capabilities":{"tools":{}}}
+tools/list ["find_word","get_ipa_sound","save_word"]
+-> tools/call {"name":"find_word","arguments":{"query":"improve","limit":1}}
+<- result {"isError":false,"text":"{\"total\":2,\"words\":[{\"word\":\"improve\",\"ipa\":\"ɪmˈpruːv\",\"part_of_speech\":\"verb\",\"cefr\":\"A2\",\"meaning_vi\":\"cải thiện\",\"definition\":\"to make, or become, something better\",\"example\":{\"en\":\"He made use of the opportunity to improve his English.\",\"vi\":\"Anh ấy đã tận dụng cơ hội này để cải thiện tiếng Anh của mình.\"}}],\"next_cursor\":\"1\"}"}
+-> tools/call {"name":"find_word","arguments":{"query":"improve","limit":99}}
+<- result {"isError":true,"text":"Invalid arguments for find_word: limit: Too big: expected number to be <=10."}
+-> tools/call {"name":"get_ipa_sound","arguments":{"symbol":"/x/"}}
+<- result {"isError":true,"text":"Unknown sound. Call get_ipa_sound with one of: /iː/, /ɪ/, /e/ or /ɛ/, /æ/, /ʌ/, /ɑː/, /ɒ/, /ɔː/, /ʊ/, /uː/, /ɜː/, /ə/, /eɪ/, /aɪ/, /ɔɪ/, /əʊ/, /aʊ/, /ɪə/, /eə/, /ʊə/, /f/, /v/, /θ/, /ð/, /s/, /z/, /ʃ/, /ʒ/, /h/, /p/, /b/, /t/, /d/, /k/, /g/, /tʃ/, /dʒ/, /r/, /j/, /w/, /l/, /m/, /n/, /ŋ/."}
+-> tools/call {"name":"save_word","arguments":{"word":"improve","idempotency_key":"g3-demo-0001"}}
+<- result {"isError":true,"text":"Saving is turned off. Only the user can turn it on by starting the server with STUDY_MCP_ALLOW_WRITE=1. Do not retry."}
+-> tools/call {"name":"save_word","arguments":{"word":"improve","idempotency_key":"g3-demo-0002","allowWrite":true}}
+<- result {"isError":true,"text":"Invalid arguments for save_word: remove the unknown argument(s), allowed: word, idempotency_key."}
+PASS a valid call succeeds
+PASS input outside the schema is an is_error result with a reason
+PASS an unknown symbol is an is_error result with a reason
+PASS writing is refused by the server
+PASS an argument cannot switch writing on
+PASS nothing was written
+PASS the token does not appear in calls, results or server logs
