@@ -336,7 +336,7 @@
       "questions": [
         {
           "question": "Vì sao MCP hữu ích dù có thể gọi REST trực tiếp?",
-          "answer": "MCP chuẩn hóa cách host/client khám phá server capability, tool schema, resource và prompt, giúp tái sử dụng cho nhiều host. REST vẫn đủ khi một app có vài endpoint ổn định. MCP không biến server thành agent và không đương nhiên cấp quyền. Dùng version/capability negotiation, validate input/output."
+          "answer": "MCP chuẩn hóa discovery, tool schema, resources và prompts, giúp dùng lại qua nhiều host; REST vẫn đủ cho app ít endpoint. Revision 2026-07-28 làm protocol stateless: server/discover có thể được gọi trước, version/capabilities truyền trong _meta từng request, không còn handshake initialize kiểu 2025. App vẫn có thể giữ trạng thái bằng handle riêng. Discovery không thay authorization."
         },
         {
           "question": "Nếu MCP server quảng bá tool mới có mô tả hấp dẫn, host có tự cấp quyền gọi không?",
@@ -349,12 +349,12 @@
       "scenario": "Team muốn đọc tài liệu API, mẫu review và chức năng tra trạng thái qua MCP.",
       "questions": [
         {
-          "question": "Tool, resource, prompt khác nhau về cách dùng và rủi ro gì?",
-          "answer": "Resource là nội dung định danh đọc được, prompt là mẫu tương tác tái sử dụng, tool là thao tác theo contract. Resource có thể chứa injection; prompt không là system authority; tool có thể tạo effect nên kiểm quyền. Local stdio chạy tiến trình con; remote cần transport hợp spec và auth tương ứng."
+          "question": "Roots, Sampling bị deprecated thì client còn có khả năng gì?",
+          "answer": "Elicitation còn active để server xin thông tin người dùng. Roots từng để client báo các đường dẫn; thay bằng tool parameter/resource URI/config. Sampling từng cho server nhờ model của client sinh text; project mới gọi provider API trực tiếp nếu server cần LLM. Logging qua protocol phía server cũng deprecated; log stderr cho stdio hoặc OpenTelemetry. Chưa removed, mốc sớm nhất cho ba tính năng là revision phát hành từ 2027-07-28; không phải tự động xóa đúng ngày."
         },
         {
-          "question": "MCP client bị disconnect sau khi gọi một write tool. Có nên gửi lại call ngay khi nối lại?",
-          "answer": "Không tự động. Xác minh trạng thái thực thi bằng call/task ID, idempotency key ở backend thay vì dựa transport. Read có retry bounded, write không lặp mù. Kiểm phiên bản protocol, capability và auth sau reconnect."
+          "question": "Tool quote_trip trả input_required và client bị ngắt trong lúc hỏi số hành khách. MRTR khác retry thông thường ra sao?",
+          "answer": "Server không phải giữ request stream mở; client thu input theo key, gửi lại call gốc với JSON-RPC id mới, inputResponses và requestState nguyên vẹn nếu có. Nếu người dùng từ chối hoặc không có quyền thì dừng, không tự bịa câu trả lời. Server coi requestState là untrusted, bảo vệ integrity nếu ảnh hưởng business/auth; use idempotency key cho write. Với Streamable HTTP mới, gãy response stream không resume bằng Last-Event-ID cũ; re-issue an toàn sau khi kiểm effect."
         }
       ]
     },
@@ -364,7 +364,7 @@
       "questions": [
         {
           "question": "Vì sao OAuth token hợp lệ chưa đủ chứng minh mọi tài nguyên đều truy cập được?",
-          "answer": "Token chứng minh identity và có phạm vi, nhưng cần xác minh issuer/audience/expiry/scope và quyền trên từng resource. Backend lấy actor từ auth context. Kiểm confused deputy: service nhiều quyền không dùng quyền đó thay người ít quyền. User A/B negative tests bắt buộc."
+          "answer": "Token chứng minh identity và có phạm vi, nhưng cần xác minh issuer/audience/expiry/scope và quyền trên từng resource. Backend lấy actor từ auth context. Kiểm confused deputy: service nhiều quyền không dùng quyền đó thay người ít quyền. User A/B negative tests bắt buộc. Bản 2026-07-28 yêu cầu client giữ registration/credentials tách theo issuer. Ưu tiên CIMD; DCR deprecated nhưng còn tương thích. Không xem protocolVersion hay session là quyền truy cập."
         },
         {
           "question": "Nếu model còn access web search tool và biết URL tài liệu B, có thể dùng đường vòng không?",

@@ -1,0 +1,13 @@
+# Cổng kiểm chứng kiến thức trước khi cập nhật cẩm nang
+
+Lỗi MCP tháng 12/2026: test UI và cấu trúc bài học không kiểm tra factual freshness. Bản 2025-11-25 bị nhầm làm bản hiện hành dù revision 2026-07-28 đã phát hành.
+
+Với mỗi thay đổi kiến thức phụ thuộc thời gian/phiên bản (MCP, SDK, API, tool capabilities, giới hạn model, bảo mật):
+1. Tìm đặc tả/official release notes hiện hành và changelog. Phân biệt published, release candidate, draft và bản legacy. Mở nguồn thật trước khi khẳng định, không chỉ đọc snippet hoặc nhớ từ training.
+2. So claim với revision trước đó; phân loại active/deprecated/removed, migration path, ngày hiệu lực, compatibility. Từ chối kết luận chưa có evidence.
+3. Cập nhật lý thuyết dễ hiểu, chi tiết, ví dụ wire contract/SDK, sơ đồ, câu hỏi và source links cùng nhau. Kiểm lab version tương thích; không tự đổi dependency ngoài phạm vi.
+4. Cập nhật file source-audit.json (chỉ khi đã thực sự review) với revision, nguồn, ngày kiểm và claim. Nếu không truy cập được source, ghi chưa xác minh thay vì giả định.
+5. Chạy unit + browser regression. Unit test kiểm metadata và consistency, nhưng không biết source online đã thay đổi hay chưa; không được coi test pass là bằng chứng factual freshness. Xem ngày kiểm và xác minh lại ở lần sửa tiếp theo.
+6. Chỉ publish khi source gate và code gate cùng đạt. Không sửa test để làm pass; lưu các lỗi phát hiện thành regression cases.
+
+Các bài thực hành dùng SDK phiên bản cũ vẫn có giá trị để đọc dự án legacy, nhưng cần ghi đúng phiên bản và không mô tả là best practice của revision hiện hành.

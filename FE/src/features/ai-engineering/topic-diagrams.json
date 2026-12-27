@@ -1309,7 +1309,7 @@
     {
       "code": "T02",
       "title": "MCP host, client và server",
-      "caption": "MCP nối app/agent với capability; không phải model.",
+      "caption": "MCP 2026-07-28: stateless protocol core, host quản client và auth, server cung cấp capability.",
       "stages": [
         {
           "label": "Host",
@@ -1321,91 +1321,49 @@
             },
             {
               "title": "MCP client",
-              "detail": "Khởi tạo kết nối theo version"
+              "detail": "Giao tiếp server qua transport"
             }
           ]
         },
         {
-          "label": "Giao thức MCP",
+          "label": "Discovery (tùy chọn client)",
           "mode": "sequence",
           "nodes": [
             {
-              "title": "Discovery",
-              "detail": "Thương lượng capability và list tools/resources"
-            }
-          ]
-        },
-        {
-          "label": "Các MCP server",
-          "mode": "group",
-          "nodes": [
-            {
-              "title": "Policy server",
-              "detail": "Resource tài liệu"
+              "title": "server/discover",
+              "detail": "Server công bố versions/capabilities; client có thể gọi trước"
             },
             {
-              "title": "Order server",
-              "detail": "Tool truy trạng thái"
+              "title": "tools/list",
+              "detail": "Lấy schema công cụ; cache theo ttlMs/cacheScope"
             }
           ]
         },
         {
-          "label": "Host xử lý kết quả",
+          "label": "Mỗi request độc lập",
           "mode": "sequence",
           "nodes": [
             {
-              "title": "Model + runtime",
-              "detail": "Dùng capability đã cấp quyền"
-            }
-          ]
-        }
-      ],
-      "branch": "Tool xuất hiện qua discovery không tự cấp quyền hoặc buộc thực thi."
-    },
-    {
-      "code": "T02+",
-      "title": "Tool, resource, prompt và transport",
-      "caption": "Ba loại capability khác nhau, cùng qua giao thức MCP.",
-      "stages": [
-        {
-          "label": "MCP client",
-          "mode": "sequence",
-          "nodes": [
+              "title": "_meta",
+              "detail": "protocolVersion + clientCapabilities + clientInfo khi phù hợp"
+            },
             {
-              "title": "Initialize / capabilities",
-              "detail": "Chọn chức năng được hỗ trợ"
+              "title": "tools/call",
+              "detail": "HTTP có Mcp-Method/Mcp-Name; stdio là local"
             }
           ]
         },
         {
-          "label": "Server exposure",
-          "mode": "group",
-          "nodes": [
-            {
-              "title": "Tool",
-              "detail": "lookup_word(word)"
-            },
-            {
-              "title": "Resource",
-              "detail": "policy://return/2026"
-            },
-            {
-              "title": "Prompt",
-              "detail": "review_ticket"
-            }
-          ]
-        },
-        {
-          "label": "Transport",
+          "label": "Server / response",
           "mode": "choice",
           "nodes": [
             {
-              "title": "stdio",
-              "detail": "Local process"
+              "title": "complete",
+              "detail": "Dữ liệu / tool result đã hoàn tất"
             },
             {
-              "title": "Streamable HTTP",
-              "detail": "Remote, auth theo spec"
+              "title": "input_required",
+              "detail": "Cần input thêm qua MRTR"
             }
           ]
         },
@@ -1414,13 +1372,107 @@
           "mode": "sequence",
           "nodes": [
             {
-              "title": "Use result",
-              "detail": "Validate data, quyền và cách hiển thị"
+              "title": "Model + runtime",
+              "detail": "Validate và quản quyền/trạng thái nghiệp vụ"
             }
           ]
         }
       ],
-      "branch": "Disconnect sau write → xác minh effect rồi retry idempotent; không coi chưa có response là chưa ghi."
+      "branch": "Không còn initialize/notifications/initialized và Mcp-Session-Id ở 2026-07-28. Legacy 2025-11-25 có handshake. Trạng thái app vẫn có thể lưu bằng handle được cấp."
+    },
+    {
+      "code": "T02+",
+      "title": "MCP primitives, transport và MRTR hiện hành",
+      "caption": "Server tools/resources/prompts vẫn dùng; client Elicitation active. Roots và Sampling client, Logging server deprecated 2026-07-28.",
+      "stages": [
+        {
+          "label": "Server primitives",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Tools",
+              "detail": "tools/call thực thi"
+            },
+            {
+              "title": "Resources",
+              "detail": "resources/read lấy nội dung"
+            },
+            {
+              "title": "Prompts",
+              "detail": "prompts/get lấy mẫu"
+            }
+          ]
+        },
+        {
+          "label": "Request 2026-07-28",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "MCP client",
+              "detail": "_meta trong từng request, stdio / Streamable HTTP"
+            },
+            {
+              "title": "Server",
+              "detail": "Xử lý và kiểm quyền"
+            }
+          ]
+        },
+        {
+          "label": "MRTR nếu cần thêm thông tin",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "input_required",
+              "detail": "inputRequests → Elicitation UI"
+            },
+            {
+              "title": "User phản hồi",
+              "detail": "Client nhận đủ thông tin hoặc dừng"
+            },
+            {
+              "title": "Retry request gốc",
+              "detail": "id mới + inputResponses + requestState nếu có"
+            }
+          ]
+        },
+        {
+          "label": "Kết quả sau xác minh",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "complete",
+              "detail": "Kết quả cuối khi đủ input"
+            },
+            {
+              "title": "input_required",
+              "detail": "Còn thiếu thông tin; giới hạn vòng lặp"
+            },
+            {
+              "title": "stop",
+              "detail": "Decline / cancel / lỗi quyền"
+            }
+          ]
+        },
+        {
+          "label": "Deprecated · không áp dụng mới",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Roots",
+              "detail": "Path qua args, resource URI hoặc config"
+            },
+            {
+              "title": "Sampling",
+              "detail": "Server gọi LLM provider API trực tiếp"
+            },
+            {
+              "title": "Logging",
+              "detail": "stderr hoặc OpenTelemetry"
+            }
+          ]
+        }
+      ],
+      "branch": "Roots/Sampling/Logging chưa removed. Mốc sớm nhất có thể xóa: revision từ 2027-07-28. HTTP+SSE legacy deprecated; Streamable HTTP mới bỏ SSE resume/redelivery. Giữ idempotency khi re-issue."
     },
     {
       "code": "T03",
@@ -1452,6 +1504,10 @@
             {
               "title": "Authorization",
               "detail": "Scope + ACL resource nào?"
+            },
+            {
+              "title": "Issuer binding / CIMD",
+              "detail": "Kiểm credentials theo issuer; DCR deprecated, dùng CIMD khi phù hợp"
             }
           ]
         },

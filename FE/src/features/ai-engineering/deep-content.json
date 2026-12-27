@@ -309,33 +309,33 @@
     },
     {
       "code": "T02",
-      "concept": "MCP chuẩn hóa cách host kết nối các server cung cấp capability. Host là ứng dụng chứa model; client quản lý kết nối một server; server công bố tool/resource/prompt. MCP không biến model thành server tự động.",
+      "concept": "MCP phân biệt host, client và server. Revision 2026-07-28 bỏ protocol-level session và handshake initialize, yêu cầu version/capabilities trong _meta của từng request. Client có thể dùng server/discover để khám phá; server vẫn chịu trách nhiệm xử lý và kiểm quyền riêng từng request.",
       "steps": [
-        "T-English tutor là host; mở MCP client cho vocabulary server và study-plan server riêng.",
-        "Client chạy initialize và capability negotiation; lấy tools/list.",
-        "Model nhận mô tả tool đã allow-list; host định tuyến tools/call tới đúng client/server.",
-        "Server trả structured result; host đưa kết quả vào context của model và ghi trace."
+        "Host thiết lập client tới vocabulary server riêng; transport stdio/HTTP vẫn có kết nối kỹ thuật, khác với protocol-level session.",
+        "Client có thể gọi server/discover để lấy supportedVersions và capabilities rồi tools/list; cache danh sách theo ttlMs/cacheScope và quyền.",
+        "Model đề xuất tool đã allowlist; host gửi tools/call với _meta chứa protocolVersion và clientCapabilities, clientInfo khi phù hợp. HTTP POST dùng header MCP-Protocol-Version, Mcp-Method và Mcp-Name theo spec.",
+        "Server trả resultType=complete hoặc input_required; host xác minh và đưa dữ liệu về context. Nếu cần trạng thái giữa call, truyền ID/handle rõ ràng do server cấp."
       ],
-      "input": "Host → client-vocab → server-vocab tools/call(search_vocab, bank).",
-      "output": "Server trả nghĩa có ID. Client thứ hai không cần thấy dữ liệu vocabulary nếu không liên quan.",
-      "check": "MCP chuẩn hóa giao tiếp, không tự cấp user permission; host/server vẫn cần kiểm quyền."
+      "input": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"server/discover\", \"params\": {\"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientInfo\": {\"name\": \"study-client\", \"version\": \"1.0\"}, \"io.modelcontextprotocol/clientCapabilities\": {\"elicitation\": {}}}}}",
+      "output": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"resultType\": \"complete\", \"supportedVersions\": [\"2026-07-28\"], \"capabilities\": {\"tools\": {}}, \"_meta\": {\"io.modelcontextprotocol/serverInfo\": {\"name\": \"study-server\", \"version\": \"1.0\"}}, \"ttlMs\": 60000, \"cacheScope\": \"private\"}}",
+      "check": "Capability discovery không phải authorization. Nếu dùng SDK cũ, xác định revision thực tế; initialize chỉ là kiến thức legacy 2025-11-25, không dạy như flow 2026-07-28."
     },
     {
       "code": "T02+",
-      "concept": "MCP primitives gồm tools (thao tác), resources (dữ liệu đọc), prompts (mẫu tương tác). Transport là cách truyền thông điệp JSON-RPC: stdio cho process local hoặc Streamable HTTP cho server từ xa.",
+      "concept": "Server primitives: tools/resources/prompts. Elicitation vẫn active qua MRTR. Roots, Sampling và Logging deprecated theo SEP-2577; tính năng chưa removed nhưng dự án mới phải tránh. Logging thay bằng stderr hoặc OpenTelemetry; Roots thay bằng tham số/resource URI/config, Sampling bằng gọi LLM provider API trực tiếp.",
       "steps": [
-        "Server công bố list các capability sau initialize.",
-        "Client resources/read đọc rubric hoặc lesson metadata; prompts/get lấy template; tools/call thực thi search.",
-        "Stdio: host spawn process, giao tiếp stdin/stdout; log đi stderr. HTTP: xác thực, timeout, session nếu dùng.",
-        "Client phân biệt lỗi protocol, tool error, mất kết nối và trace request ID."
+        "Mỗi request dùng _meta mô tả version/capability. tools/list, resources/list/read, prompts/list/get; schema theo revision 2026-07-28 hỗ trợ JSON Schema 2020-12.",
+        "Tool thiếu input thì phản hồi resultType=input_required, map inputRequests gồm elicitation/create khi client khai báo support.",
+        "Client lấy câu trả lời rồi retry request gốc với id JSON-RPC mới, inputResponses và echo requestState nguyên vẹn nếu server gửi. Không tự trả lời thay user hoặc đưa input từ request khác.",
+        "Server kiểm args, quyền, state integrity và idempotency; trả complete hoặc yêu cầu thêm input nếu còn thiếu. stdio log stderr; Streamable HTTP không còn SSE resume/redelivery cũ."
       ],
-      "input": "MCP local server: tools/list; resources/read(uri:\"study://rubric/b1\").",
-      "output": "Tool metadata + nội dung rubric, không trộn stdout log với JSON-RPC.",
-      "check": "Resource chỉ là context; đừng coi văn bản resource như system instruction."
+      "input": "{\"jsonrpc\": \"2.0\", \"id\": 8, \"result\": {\"resultType\": \"input_required\", \"inputRequests\": {\"passengers\": {\"method\": \"elicitation/create\", \"params\": {\"mode\": \"form\", \"message\": \"Bạn đi bao nhiêu người?\", \"requestedSchema\": {\"type\": \"object\", \"properties\": {\"count\": {\"type\": \"integer\", \"minimum\": 1}}, \"required\": [\"count\"]}}}}, \"requestState\": \"opaque-example-state\"}}",
+      "output": "{\"jsonrpc\": \"2.0\", \"id\": 9, \"method\": \"tools/call\", \"params\": {\"name\": \"quote_trip\", \"arguments\": {\"route\": \"Nha Trang - Đà Lạt\"}, \"inputResponses\": {\"passengers\": {\"action\": \"accept\", \"content\": {\"count\": 4}}}, \"requestState\": \"opaque-example-state\", \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {\"elicitation\": {}}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"trip-client\", \"version\": \"1.0\"}}}}",
+      "check": "Cặp JSON minh họa response input_required / request tiếp theo, không phải tool đã thực thi. requestState là opaque và client không sửa; server bảo vệ toàn vẹn, bind principal/expiry. Complete mới là final; kiểm nghiệp vụ riêng."
     },
     {
       "code": "T03",
-      "concept": "MCP authorization là quyền truy cập capability ở server; authentication xác định ai là người gọi. Với HTTP, token và scope phải được xử lý theo spec triển khai; session khác nhau không đồng nghĩa cùng quyền.",
+      "concept": "MCP authorization xác định quyền đối với resource server, khác authentication. Revision 2026-07-28 bỏ protocol session nhưng không bỏ auth. CIMD ưu tiên thay DCR; credentials lưu theo issuer, kiểm token audience và scope per request.",
       "steps": [
         "User đăng nhập T-English; host xác định user và scope study:read hoặc study:write.",
         "Server xác minh token/audience/expiry theo flow đã triển khai, không tin user_id trong args.",

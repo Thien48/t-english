@@ -57,13 +57,13 @@
     ],
     [
       "12",
-      "MCP · Architecture",
-      "https://modelcontextprotocol.io/docs/learn/architecture"
+      "MCP · Architecture (2026-07-28)",
+      "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture"
     ],
     [
       "13",
-      "MCP · Authorization",
-      "https://modelcontextprotocol.io/specification/latest/basic/authorization"
+      "MCP · Authorization (2026-07-28)",
+      "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"
     ],
     [
       "14",
@@ -169,6 +169,21 @@
       "34",
       "Simon Willison · Lethal trifecta",
       "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+    ],
+    [
+      "35",
+      "MCP · Key changes 2026-07-28",
+      "https://modelcontextprotocol.io/specification/2026-07-28/changelog"
+    ],
+    [
+      "36",
+      "MCP · Deprecated features",
+      "https://modelcontextprotocol.io/specification/2026-07-28/deprecated"
+    ],
+    [
+      "37",
+      "MCP · Multi Round-Trip Requests",
+      "https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr"
     ]
   ],
   "sections": [
@@ -343,15 +358,15 @@
       "n": "G3",
       "group": "BUILDING BLOCK",
       "title": "Tool Calling & MCP",
-      "desc": "Nối LLM với chức năng bên ngoài qua hợp đồng rõ ràng. Model đề xuất; runtime mới được phép thực hiện.",
+      "desc": "Kết nối LLM với chức năng bên ngoài qua hợp đồng rõ ràng. Model đề xuất; runtime thực thi theo quyền. MCP theo đặc tả 2026-07-28, phân biệt legacy 2025-11-25.",
       "flow": [
         "Model → tool call",
         "Schema + quyền",
         "Executor / MCP server",
         "Tool result → model"
       ],
-      "src": "10 · 11 · 12 · 13 · 27",
-      "gate": "Đo chọn đúng tool, tham số hợp lệ, không tool trái phép, không credential trong trace. Test connection, lỗi có thể phục hồi, timeout; tool có side effect phải idempotent/được duyệt.",
+      "src": "10 · 11 · 12 · 13 · 27 · 35 · 36 · 37",
+      "gate": "Đo chọn đúng tool, schema, ACL, không credential trong trace. Kiểm version, metadata từng request, MRTR, lỗi transport, timeout và idempotency. Không dùng Roots/Sampling/Logging deprecated cho triển khai mới.",
       "cards": [
         [
           "T01",
@@ -370,22 +385,22 @@
         [
           "T02",
           "MCP host · client · server",
-          "MCP là giao thức tích hợp tool và dữ liệu, không phải LLM hay framework agent. Host quản lý các client; mỗi client kết nối server tương ứng.",
-          "Khởi tạo, negotiate protocol/capabilities → discovery → request JSON-RPC → response. stdio dùng process local; Streamable HTTP dùng HTTP.",
+          "MCP là giao thức tích hợp tool và dữ liệu, không phải LLM hay framework agent. Từ 2026-07-28, core protocol là stateless; mỗi request tự mang version và capability liên quan. Host vẫn quản lý client cho các server.",
+          "server/discover (client có thể gọi để khám phá) → tools/list hoặc resources/list → tools/call/read với _meta từng request → response. Không còn bắt buộc initialize/notifications/initialized hay protocol-level session ở revision mới; SDK legacy 2025-11-25 vẫn có handshake.",
           "T-English AI host có một MCP client nối study server; server rao search_vocab, get_profile; host giữ quyền điều khiển."
         ],
         [
           "T02+",
           "MCP primitives & transports",
-          "Server có thể cung cấp tools (hành động), resources (nội dung định danh URI), prompts (mẫu). Client có thể quảng bá capability như sampling/roots/elicitation khi phiên bản hỗ trợ.",
-          "tools/list → tools/call; resources/list/read; prompts/list/get. Chỉ gọi capability đã thương lượng; transport không quyết định quyền.",
+          "Server primitives còn dùng: tools, resources, prompts. Client elicitation còn dùng qua MRTR. Roots và Sampling của client, Logging phía server đã deprecated ngày 2026-07-28 theo SEP-2577. Deprecated chưa phải removed: không chọn cho triển khai mới, sớm nhất có thể bị loại từ revision phát hành ngày 2027-07-28 trở đi.",
+          "Client gửi JSON-RPC với _meta; stdio hoặc Streamable HTTP. tools/list → tools/call; resources/read; prompts/get. Nếu resultType=input_required, xử lý inputRequests rồi gửi lại request với id mới, inputResponses và requestState nguyên vẹn nếu có. resultType=complete mới là phản hồi cuối.",
           "Resource lesson://grammar/past-simple cho phép đọc bài; tool search_vocab tra từ; prompt review-essay tạo mẫu chấm bài."
         ],
         [
           "T03",
           "Authentication & permissions",
-          "Authorization bảo đảm client được dùng tài nguyên và đúng scope. Confused deputy: dịch vụ có quyền bị lừa dùng quyền đó thay người không có quyền.",
-          "Kiểm token audience và scope ở server HTTP; không token passthrough; áp ACL cả dữ liệu và tool; host allow/ask/deny, secret nằm server.",
+          "Authentication xác định identity, authorization kiểm scope/resource. Confused deputy là nguy cơ dùng quyền dịch vụ thay người ít quyền. MCP 2026-07-28 ưu tiên Client ID Metadata Documents (CIMD) cho đăng ký client; DCR deprecated nhưng còn tương thích.",
+          "Xác thực token issuer/audience/expiry/scope server-side, không passthrough token, kiểm ACL từng request. Client lưu credential theo issuer, xác minh iss khi có trong phản hồi authorization. MRTR requestState phải được server bảo vệ toàn vẹn nếu ảnh hưởng quyền hoặc business logic.",
           "User A không thể gọi get_history của B. Tool chỉ nhận identity trong session đã xác minh; không log access token."
         ],
         [

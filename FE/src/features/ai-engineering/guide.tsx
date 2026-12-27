@@ -11,6 +11,7 @@ import moduleIntros from "./module-intros.json";
 import { ModuleDiagram } from "./module-diagram";
 import { TopicDiagram } from "./topic-diagram";
 import topicDiagrams from "./topic-diagrams.json";
+import sourceAudit from "./source-audit.json";
 import { CopyExample } from "./copy-example";
 import styles from "./guide.module.css";
 
@@ -78,6 +79,8 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
   const previous = topic > 1 ? guideHref(base, section.n, topic - 1) : index > 0 ? guideHref(base, sections[index - 1].n, sections[index - 1].cards.length) : guideHref(base);
   const next = topic < section.cards.length ? guideHref(base, section.n, topic + 1) : index + 1 < sections.length ? guideHref(base, sections[index + 1].n) : guideHref(base);
   const sources = content.refs.filter(([id]) => section.src.split(" · ").includes(id));
+  const showSourceAudit = section.n === "G3" && topic >= 3 && topic <= 5;
+  const showFreshness = (section.n === "G7" && topic === 4) || (section.n === "G8" && topic === 3) || (section.n === "G9" && topic === 5);
   return <section className={styles.guide} lang="vi">
     <nav className={styles.breadcrumb} aria-label="Điều hướng cẩm nang"><Link href={guideHref(base)}><ArrowLeft size={18} aria-hidden /> Mục lục</Link><span>Module {index + 1}/{sections.length}</span></nav>
     <header className={styles.hero} id="lesson-top">
@@ -98,6 +101,16 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
         <ReadingParagraphs text={beginner.explanation} />
         <details className={styles.studyDetails}><summary>Đọc thêm: Lý thuyết chuyên sâu</summary><ReadingParagraphs text={theory} /><ReadingParagraphs text={detailed.concept} /></details>
       </section>
+      {showSourceAudit && <section className={styles.productionStudy} id="ai-mcp-version">
+        <p className={styles.kicker}>Bản cập nhật đặc tả · MCP {sourceAudit.mcp.revision}</p>
+        <h3>Client features và vòng đời phiên bản</h3>
+        <p>Đặc tả đã phát hành · kiểm chứng ngày {sourceAudit.mcp.auditedOn}. Phân biệt Deprecated (chưa bị xóa, không khuyến nghị cho code mới) với Removed (không còn trong revision hiện tại).</p>
+        {sourceAudit.mcp.claims.map(claim => <div key={claim.feature} className={styles.productionBlock}>
+          <h4>{claim.feature} · {claim.scope} · {claim.status === "deprecated" ? "Deprecated" : claim.status === "removed" ? "Removed" : "Active"}</h4><p>{claim.replacement}</p>
+        </div>)}
+        <p className={styles.caseNote}>Roots, Sampling, Logging sớm nhất có thể bị xóa trong revision phát hành từ {sourceAudit.mcp.earliestRemoval}; không phải tự động bị xóa đúng ngày đó. SDK/protocol legacy {sourceAudit.mcp.previousRevision} có hành vi khác.</p>
+        <a className={styles.textLink} href="https://modelcontextprotocol.io/specification/2026-07-28/deprecated" target="_blank" rel="noreferrer">Danh sách deprecated chính thức <ExternalLink size={15} aria-hidden /></a>
+      </section>}
       <section id="ai-steps" className={styles.chapter}>
         <p className={styles.kicker}>03 · Hình dung luồng chạy</p>
         <h3>Cách vận hành</h3>
@@ -145,6 +158,16 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
         </div>)}
         <a className={styles.textLink} href="#ai-module-sources">Đọc thêm các nguồn chính thức của module ↓</a>
       </section>
+      {showFreshness && <section className={styles.productionStudy} id="ai-source-freshness">
+        <p className={styles.kicker}>Bài học từ quá trình xây cẩm nang · Source freshness</p>
+        <h3>{sourceAudit.freshnessCase.title}</h3>
+        <ReadingParagraphs text={sourceAudit.freshnessCase.incident} />
+        {sourceAudit.freshnessCase.lessons.map(lesson => <div className={styles.productionBlock} key={lesson.topic}><h4>{lesson.topic}</h4><ReadingParagraphs text={lesson.explanation} /></div>)}
+        <h4>Gate trước khi xuất bản tài liệu</h4>
+        <ol className={styles.flow}>{sourceAudit.freshnessCase.checklist.map(step => <li key={step}>{step}</li>)}</ol>
+        <p className={styles.caseNote}>Kiểm thử tự động xác minh tính nhất quán, không thể chứng minh thông tin trên web chưa thay đổi. Phải đối chiếu đặc tả mới khi cập nhật.</p>
+        <Link className={styles.textLink} href={guideHref(base,"G3",4)+"#ai-mcp-version"}>Xem case MCP đã sửa và nguồn đối chiếu <ArrowRight size={18} aria-hidden /></Link>
+      </section>}
       <section id="ai-check" className={styles.check}>
         <p className={styles.kicker}>05 · Tự kiểm tra</p>
         <h3><Lightbulb size={20} aria-hidden /> Tự kiểm tra &amp; lỗi thường gặp</h3>

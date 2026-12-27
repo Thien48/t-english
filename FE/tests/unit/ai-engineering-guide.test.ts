@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { guideHref, resolveGuide } from "@/features/ai-engineering/guide";
 import content from "@/features/ai-engineering/content.json";
+import audit from "@/features/ai-engineering/source-audit.json";
 import topicDiagrams from "@/features/ai-engineering/topic-diagrams.json";
 import ladders from "@/features/ai-engineering/question-ladders.json";
 import practice from "@/features/ai-engineering/agent-practice.json";
@@ -11,7 +12,7 @@ import diagrams from "@/features/ai-engineering/diagrams.json";
 describe("AI engineering guide", () => {
   it("preserves every topic and source with a bookmarkable link", () => {
     expect(content.sections).toHaveLength(11);
-    expect(content.refs).toHaveLength(34);
+    expect(content.refs).toHaveLength(37);
     expect(content.sections.flatMap(section => section.cards)).toHaveLength(57);
     const ids = new Set(content.refs.map(ref => ref[0]));
     for (const section of content.sections) {
@@ -110,6 +111,31 @@ describe("AI engineering guide", () => {
     expect(titles.size).toBe(57);
     expect(JSON.stringify(topicDiagrams["00"][0])).toContain("Masked self-attention");
     expect(JSON.stringify(topicDiagrams["00"][1])).toContain("Compact");
+  });
+  it("pins MCP 2026-07-28 and distinguishes deprecated client features from active elicitation", () => {
+    const g3 = content.sections.find(section => section.n === "G3");
+    expect(g3?.cards[2][3]).toContain("server/discover");
+    expect(g3?.cards[3][2]).toContain("deprecated");
+    expect(beginner.G3[3].explanation).toContain("Elicitation");
+    expect(beginner.G3[3].explanation).toContain("Roots");
+    expect(beginner.G3[3].explanation).toContain("Sampling");
+    const discover = JSON.parse(deep.G3[2].input);
+    expect(discover.method).toBe("server/discover");
+    expect(discover.params._meta["io.modelcontextprotocol/protocolVersion"]).toBe("2026-07-28");
+    const intermediate = JSON.parse(deep.G3[3].input);
+    const retry = JSON.parse(deep.G3[3].output);
+    expect(intermediate.result.resultType).toBe("input_required");
+    expect(retry.id).not.toBe(intermediate.id);
+    expect(retry.params.requestState).toBe(intermediate.result.requestState);
+    expect(retry.params.inputResponses.passengers.action).toBe("accept");
+    expect(JSON.stringify(topicDiagrams.G3[3])).toContain("MRTR");
+    expect(content.refs.some(ref=>ref[2].endsWith("2026-07-28/deprecated"))).toBe(true);
+    expect(audit.mcp.revision).toBe(discover.params._meta["io.modelcontextprotocol/protocolVersion"]);
+    expect(audit.mcp.auditedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(audit.mcp.claims.filter(claim=>claim.status==="deprecated").map(claim=>claim.feature)).toEqual(["Roots","Sampling","Logging"]);
+    expect(audit.mcp.claims.find(claim=>claim.feature==="Elicitation")?.status).toBe("active");
+    expect(audit.mcp.claims.find(claim=>claim.feature==="initialize handshake")?.status).toBe("removed");
+    expect(audit.mcp.sources.every(id=>content.refs.some(ref=>ref[0]===id))).toBe(true);
   });
   it("returns index by default and rejects unknown or invalid pages", () => {
     expect(resolveGuide({})).toBeNull();

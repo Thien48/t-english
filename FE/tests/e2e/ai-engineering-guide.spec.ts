@@ -236,3 +236,33 @@ test("topic diagrams stay readable in dark mode with large text on narrow and la
     await comp.screenshot({path:info.outputPath("compact-dark-"+viewport.width+".png")});
   }
 });
+
+test("MCP lessons teach the published 2026-07-28 revision and label legacy concepts", async ({ page }, info) => {
+  await page.goto("/guest/ai-engineering?module=G3&topic=3");
+  await expect(page.locator("#ai-steps")).toContainText("server/discover");
+  await expect(page.locator('figure[aria-labelledby="topic-diagram-title"]')).toContainText("Không còn initialize");
+  await page.getByRole("link",{name:"Bài tiếp theo"}).click();
+  await expect(page).toHaveURL(/module=G3&topic=4/);
+  await expect(page.locator("#ai-theory")).toContainText("Roots");
+  await expect(page.locator("#ai-theory")).toContainText("Sampling");
+  await expect(page.locator("#ai-theory")).toContainText("deprecated");
+  await expect(page.locator("#ai-mcp-version")).toContainText("Elicitation · client · Active");
+  await expect(page.locator("#ai-mcp-version")).toContainText("Roots · client · Deprecated");
+  await expect(page.locator("#ai-mcp-version")).toContainText("Sampling · client · Deprecated");
+  const graph=page.locator('figure[aria-labelledby="topic-diagram-title"]');
+  await expect(graph.getByText("Deprecated · không áp dụng mới",{exact:true})).toBeVisible();
+  await expect(graph.getByText("input_required",{exact:true})).toHaveCount(2);
+  await expect(graph.getByText("input_required",{exact:true}).first()).toBeVisible();
+  await expect(graph).toContainText("inputResponses");
+  await expect(page.locator("#ai-example pre").first()).toContainText("elicitation/create");
+  await page.locator("#ai-module-sources summary").click();
+  await expect(page.getByRole("link",{name:/MCP · Deprecated features/})).toHaveAttribute("href","https://modelcontextprotocol.io/specification/2026-07-28/deprecated");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await graph.getByText("Deprecated · không áp dụng mới",{exact:true}).scrollIntoViewIfNeeded();
+  await page.screenshot({path:info.outputPath("mcp-deprecations.png")});
+  for (const [m,t] of [["G7",4],["G8",3],["G9",5]]) {
+    await page.goto(`/guest/ai-engineering?module=${m}&topic=${t}`);
+    await expect(page.locator("#ai-source-freshness")).toContainText("Case thực tế: tài liệu MCP bị lỗi thời");
+    await expect(page.getByRole("link",{name:/Xem case MCP đã sửa/})).toBeVisible();
+  }
+});

@@ -333,8 +333,8 @@
     {
       "code": "T02",
       "scenario": "Bạn muốn cùng công cụ từ điển dùng được cho nhiều AI client, không viết lại adapter riêng cho từng ứng dụng.",
-      "explanation": "MCP (Model Context Protocol) là giao thức chuẩn để ứng dụng làm việc với công cụ và dữ liệu. Host là ứng dụng AI như một coding assistant; client là thành phần trong host quản lý kết nối tới một server; server là dịch vụ cung cấp khả năng. Hãy hình dung USB-C là chuẩn kết nối, còn thiết bị thực tế vẫn khác nhau.",
-      "walkthrough": "Một MCP server từ điển có tool tra từ và resource tài liệu. Host khởi tạo MCP client, hai bên trao đổi phiên bản và khả năng, client tìm danh sách tools. Khi người dùng hỏi từ, model trong host đề xuất tool; client gửi yêu cầu tới server, server thực thi và trả kết quả. MCP không tự đóng vai model hay agent và vẫn cần chính sách quyền của host.",
+      "explanation": "MCP (Model Context Protocol) là giao thức kết nối ứng dụng AI với công cụ và dữ liệu. Host là ứng dụng AI, client là thành phần thực hiện giao tiếp với một server, server cung cấp khả năng như tool tra từ. Hãy hình dung USB-C là chuẩn kết nối. Với MCP 2026-07-28, thông điệp JSON-RPC tự mang version và khả năng liên quan trong _meta, không cần phiên protocol riêng để biết client hỗ trợ gì.",
+      "walkthrough": "Host tạo client cho server từ điển. Client có thể gọi server/discover trước để biết version và capability; server phải cung cấp phương thức này nhưng client không bắt buộc gọi trước. Sau đó client lấy tools/list, host cung cấp tool được phép cho model, gửi tools/call theo đề xuất và kiểm kết quả. Mỗi request mang _meta. Streamable HTTP không còn Mcp-Session-Id hay handshake initialize của bản 2025-11-25. Nếu server cần nhớ giỏ hàng giữa các call, app có thể tạo basket_id rồi client gửi lại như tham số; stateless protocol không có nghĩa app không lưu trạng thái.",
       "question": "MCP server có nhất thiết phải chạy một LLM không?",
       "answer": "Không. Có thể chỉ cung cấp một API hoặc dữ liệu thông thường.",
       "challenge": {
@@ -347,14 +347,14 @@
     {
       "code": "T02+",
       "scenario": "Ngoài gọi hàm tra từ, bạn muốn agent đọc giáo trình và dùng mẫu prompt review. MCP phân biệt các thứ đó thế nào?",
-      "explanation": "MCP có tools cho hành động, resources cho nội dung có địa chỉ URI (định danh), prompts cho mẫu tương tác dùng lại. Transport là cơ chế gửi nhận thông điệp: local thường dùng stdio; kết nối từ xa có Streamable HTTP theo phiên bản thích hợp. Một số capability do client hoặc server công bố khi khởi tạo.",
-      "walkthrough": "Ví dụ tool lookupWord(word) thực hiện tra từ; resource textbook://unit/3 cung cấp nội dung chương; prompt reviewEssay gợi một mẫu chấm bài. Host quyết định hiển thị và sử dụng từng loại. Không mặc định model có quyền đọc mọi resource hay server hỗ trợ mọi tính năng. Kiểm tra trao đổi capability, yêu cầu sai schema và kết nối ngắt.",
-      "question": "Có nên thiết kế resource đọc giáo trình như một tool có quyền sửa/xóa luôn không?",
-      "answer": "Không. Tách rõ hành vi đọc và hành động thay đổi, cấp quyền tối thiểu.",
+      "explanation": "Server có tools cho hành động, resources cho nội dung có URI, prompts cho mẫu tương tác. Client feature hiện hành là Elicitation (xin thêm thông tin người dùng). Theo đặc tả đã phát hành 2026-07-28, Roots (chia sẻ phạm vi đường dẫn), Sampling (server nhờ client gọi LLM) và Logging qua protocol phía server đã deprecated. Chúng vẫn tương thích trong giai đoạn chuyển tiếp, không phải bị xóa ngay. Hệ thống mới nên truyền path/resource URI qua tham số hoặc config, gọi LLM provider API trực tiếp ở server nếu cần model riêng, log stderr/OpenTelemetry.",
+      "walkthrough": "Ví dụ gọi tool tính giá chuyến xe nhưng thiếu số hành khách. Server trả resultType=input_required và inputRequests có yêu cầu elicitation/create; client hiển thị form hoặc hỏi người dùng. Khi nhận phản hồi, client gửi lại request gốc với JSON-RPC id mới, inputResponses tương ứng, và requestState đúng nguyên giá trị nếu server cung cấp. Server kiểm state/args/quyền rồi trả resultType=complete. Đây là MRTR (Multi Round-Trip Requests); không dùng kiểu server phát request riêng trong luồng đang mở như bản cũ. Local stdio hay remote Streamable HTTP đều là transport; legacy HTTP+SSE đã deprecated.",
+      "question": "Roots và Sampling còn được dùng cho project MCP mới theo revision 2026-07-28 không?",
+      "answer": "Không nên. Roots và Sampling được đánh dấu deprecated, vẫn còn tương thích nhưng dự án mới dùng tham số/resource/config và gọi provider API trực tiếp. Elicitation vẫn là client feature được hỗ trợ qua MRTR.",
       "challenge": {
-        "question": "Remote MCP mất kết nối giữa request và response. Khôi phục thế nào mà không lặp action?",
-        "hint": "Đọc spec transport và đặc tính từng tool.",
-        "answer": "Phân biệt read/write, tái kết nối và xác minh trạng thái; tool viết cần idempotency/status. Đừng coi mất response là request chưa thực thi. Lưu correlation ID và trace."
+        "question": "Server trả input_required để hỏi thông tin đặt xe. Client retry thế nào mà không ghi đơn hai lần?",
+        "hint": "Phân biệt id JSON-RPC của từng request, requestState và khóa idempotency nghiệp vụ.",
+        "answer": "Client lấy đúng câu trả lời, gửi lại request gốc với inputResponses, id JSON-RPC mới và requestState nguyên vẹn nếu nhận được. Server xác thực quyền, kiểm integrity/expiry/principal của state nếu ảnh hưởng nghiệp vụ, chỉ commit khi đủ input và hợp lệ. Idempotency key khác JSON-RPC id; không ghi lặp nếu retry. Không đủ thông tin hoặc user từ chối thì dừng."
       },
       "plainTitle": "Các loại công cụ và cách gửi nhận"
     },
@@ -362,7 +362,7 @@
       "code": "T03",
       "scenario": "User A nhờ AI xem số từ User B đã học. Nếu MCP tool có thể đọc DB thì có an toàn không?",
       "explanation": "Authentication xác định bạn là ai; authorization xác định bạn được làm gì. Scope là phạm vi quyền đã cấp. Confused deputy là dịch vụ có quyền mạnh bị một yêu cầu ít quyền đánh lừa để sử dụng quyền thay người không được phép.",
-      "walkthrough": "Khi getProgress nhận đối số userId=B do model sinh, backend phải so với identity từ phiên đăng nhập hoặc quyền quản trị hợp lệ. Cách tốt là user-facing tool không nhận userId tùy ý, mà server tự lấy từ auth context. Remote MCP cần cơ chế xác thực theo spec đang dùng, audience và scope rõ ràng; không chuyển token của dịch vụ khác bừa bãi. Test A không thể thấy B kể cả prompt cố tình yêu cầu.",
+      "walkthrough": "Khi getProgress nhận đối số userId=B do model sinh, backend phải so với identity từ phiên đăng nhập hoặc quyền quản trị hợp lệ. Cách tốt là user-facing tool không nhận userId tùy ý, mà server tự lấy từ auth context. Remote MCP cần cơ chế xác thực theo spec đang dùng, audience và scope rõ ràng; không chuyển token của dịch vụ khác bừa bãi. Test A không thể thấy B kể cả prompt cố tình yêu cầu. Với revision 2026-07-28, đăng ký OAuth ưu tiên CIMD (Client ID Metadata Documents); Dynamic Client Registration là legacy deprecated và còn tương thích. Không trộn credentials giữa các authorization server khác issuer.",
       "question": "Ẩn nút xem dữ liệu người khác ở frontend có đủ bảo mật tool không?",
       "answer": "Không. Tool server/backend phải kiểm tra quyền ở mỗi yêu cầu.",
       "challenge": {
