@@ -12,8 +12,8 @@ export function MarkedText({ text, corrections, locale, onSelect }: {
   corrections.forEach((item, index) => {
     if (item.start === null || item.end === null || item.start < position || item.end > text.length || text.slice(item.start, item.end) !== item.quote) return;
     segments.push(text.slice(position, item.start));
-    segments.push(<button key={item.id} type="button" className={styles.mark} aria-label={copy.correction(index + 1, item.quote)} onClick={() => onSelect(item.id)}>
-      <span className={styles.markNumber} aria-hidden="true">{index + 1}</span><span>{text.slice(item.start, item.end)}</span>
+    segments.push(<button key={item.id} type="button" className={styles.mark} data-number={index + 1} aria-label={copy.correction(index + 1, item.quote)} onClick={() => onSelect(item.id)}>
+      <span>{text.slice(item.start, item.end)}</span>
     </button>);
     position = item.end;
   });

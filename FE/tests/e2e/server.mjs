@@ -19,6 +19,8 @@ Object.assign(environment, {
   TENGLISH_E2E_FIXTURE_ORIGIN: "http://127.0.0.1:3101",
   NEXT_PUBLIC_API_URL: "http://127.0.0.1:3100",
   NEXT_TELEMETRY_DISABLED: "1",
+  // AI-019: the panel is a build-time switch. Specs intercept its request, and this server has no AI provider or database.
+  NEXT_PUBLIC_WRITING_FEEDBACK: "true",
   // Separate build directory: `npm run dev` keeps using .next on port 3000 while these tests run.
   NEXT_DIST_DIR: distDir,
   HOSTNAME: "127.0.0.1",

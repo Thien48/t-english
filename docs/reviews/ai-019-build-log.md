@@ -31,13 +31,26 @@ Một bài viết tự soạn, trình độ A2, giải thích bằng tiếng Vi�
 - Lượt gọi bị giả lập lỗi không tới model. Số lượt gọi thật là 20 trên mức 450 đã duyệt.
 - Lượt đầu cho thấy phần từ vựng lặp lại lỗi ngữ pháp (`go` → `went`). Đã sửa prompt và thêm bộ lọc trong code.
 
+## Gửi bài thật từ giao diện
+
+Chủ dự án đăng nhập bằng Google trên app chạy ở máy cá nhân (database V26). Bài viết là bài tự soạn cho đề "Email: a late delivery", có 6 lỗi cài sẵn.
+
+- Cả 6 lỗi được đánh dấu đúng chỗ, không báo sai chữ nào đúng. Có đủ trình độ (A2), bản nâng cấp (B1) và 3 gợi ý từ vựng.
+- "Sửa vào bài" thay đúng một chỗ; các dấu phía sau dời đúng theo.
+- Sửa tay bản nháp thì hiện báo "góp ý dành cho bản nháp cũ" và khoá nút sửa.
+- Tìm thấy và đã sửa: nút "Sửa tiếp" dính vào khung bài, hai nút trong thẻ lệch nhau.
+
+Lượt này không ghi số lượt gọi, vì route chưa nối tracer. Theo các lượt ở trên thì khoảng 6.
+
 ## Kiểm tra tự động
 
-94 test của orchestrator và route, typecheck và ESLint đạt trên code đã commit cùng file này. Build đạt ở `2cb30c6`.
+- 94 test của orchestrator và route, 41 test của giao diện và route Writing, typecheck và ESLint đạt.
+- Playwright `writing-feedback` và `writing-exam`, desktop và mobile, một worker: 23 đạt, 3 bỏ qua theo điều kiện có sẵn của spec. Có 375px, chữ L, nền sáng và tối, axe WCAG 2.1 AA.
+- Axe tìm ra nhãn của dấu lỗi không khớp chữ nhìn thấy (WCAG 2.5.3). Đã sửa.
 
 ## Chưa kiểm tra
 
-- Vòng sửa của evaluator với model thật: các lượt trên đều đạt hoặc dừng trước khi phải sửa.
-- Gửi bài từ giao diện đã đăng nhập, Playwright, màn hình 375px, kiểm tra server với PostgreSQL.
+- Vòng sửa của evaluator với model thật: các lượt chấm đã ghi lại đều đạt ngay lần đầu.
+- Kiểm tra server với PostgreSQL dùng một lần, toàn bộ bộ test unit và Playwright tablet.
 - Độ khớp của evaluator với điểm người chấm (40 mẫu) và so sánh A/B/C.
 - Tra từ bằng `find_word`: worker hỗ trợ, nhưng route chưa truyền công cụ này.

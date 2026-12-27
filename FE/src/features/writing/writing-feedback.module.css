@@ -17,13 +17,13 @@
 .panel [tabindex="-1"]:focus { outline: none; }
 .status, .result, .detail { margin-top: 14px; }
 .stale { padding: 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); font-weight: 650; }
-.reviewed { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text); }
+.reviewed { margin-bottom: 12px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text); }
 .mark { display: inline-flex; min-height: 34px; min-width: 44px; align-items: baseline; gap: 3px; padding: 2px 4px; border: 1px solid var(--accent); border-radius: 4px; background: var(--soft); color: var(--text); font: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; vertical-align: baseline; }
-.markNumber { font-size: calc(14px + var(--font-size-offset, 0px)); font-weight: 700; text-decoration: none; }
+/* The number is drawn here so that the visible words are exactly what the accessible name contains. */
+.mark::before { content: attr(data-number); font-size: calc(14px + var(--font-size-offset, 0px)); font-weight: 700; text-decoration: none; }
 .cards { display: grid; gap: 12px; margin-top: 14px; }
 .correction, .detail { padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); }
 .correction[data-active] { border-color: var(--accent); }
-.correction .secondary { margin-inline-end: 8px; margin-bottom: 8px; }
 .detail ul, .result ul { padding-inline-start: 22px; }
 .detail li, .result li { margin-block: 8px; }
 @media (max-width: 440px) { .panel { padding: 12px; } .actions > button { flex: 1 1 120px; } }
