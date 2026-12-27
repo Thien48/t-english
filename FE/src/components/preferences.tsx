@@ -7,6 +7,7 @@ import { useTheme } from "next-themes";
 import { useLocale } from "@/i18n/locale-provider";
 import type { Locale } from "@/i18n/messages";
 import { textSizes, useTextSize } from "./text-size-provider";
+import { darkModeEnabled } from "./dark-mode";
 
 const languages: Array<{ value: Locale; label: string }> = [
   { value: "vi", label: "Tiếng Việt" }, { value: "en", label: "English" },
@@ -21,6 +22,7 @@ export function ThemeToggle({ className = "icon-button", showLabel = false }: { 
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMounted(true), []);
   const dark = mounted && resolvedTheme === "dark";
+  if (!darkModeEnabled()) return null;
   return <button type="button" className={className} aria-label={t.theme} title={t.theme}
     onClick={() => setTheme(dark ? "light" : "dark")} disabled={!mounted}>
     {dark ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}{showLabel && <span>{t.theme}</span>}

@@ -18,6 +18,8 @@ Object.assign(environment, {
   TENGLISH_E2E_FIXTURES: "1",
   TENGLISH_E2E_FIXTURE_ORIGIN: "http://127.0.0.1:3101",
   NEXT_PUBLIC_API_URL: "http://127.0.0.1:3100",
+  // Dark mode is off in shipped builds; the specs keep covering it so it can be switched back on.
+  NEXT_PUBLIC_DARK_MODE: "1",
   NEXT_TELEMETRY_DISABLED: "1",
   // Separate build directory: `npm run dev` keeps using .next on port 3000 while these tests run.
   NEXT_DIST_DIR: distDir,

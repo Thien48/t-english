@@ -10,7 +10,7 @@ export default defineConfig({
     environmentOptions: { jsdom: { url: "http://localhost/" } },
     include: ["tests/unit/**/*.test.{ts,tsx}"],
     setupFiles: ["./tests/unit/setup.ts"],
-    env: { NEXT_PUBLIC_API_URL: "http://api.test" },
+    env: { NEXT_PUBLIC_API_URL: "http://api.test", NEXT_PUBLIC_DARK_MODE: "1" },
     clearMocks: true,
     restoreMocks: true,
     unstubEnvs: true,

@@ -8,6 +8,7 @@ import { LocaleProvider } from "@/i18n/locale-provider";
 import type { Locale } from "@/i18n/messages";
 import { FloatingDictionary } from "@/features/vocabulary/components/floating-dictionary";
 import { TextSizeProvider } from "./text-size-provider";
+import { darkModeEnabled } from "./dark-mode";
 
 function CourseDictionary() {
   const pathname = usePathname();
@@ -19,7 +20,7 @@ export function Providers({ children, initialLocale = null }: { children: React.
   const [queryClient] = useState(() => new QueryClient({
     defaultOptions: { queries: { staleTime: 60_000, retry: 1, refetchOnWindowFocus: false } },
   }));
-  return <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+  return <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange forcedTheme={darkModeEnabled() ? undefined : "light"}>
     <QueryClientProvider client={queryClient}><LocaleProvider initialLocale={initialLocale}><TextSizeProvider>{children}<CourseDictionary /></TextSizeProvider></LocaleProvider></QueryClientProvider>
   </ThemeProvider>;
 }
