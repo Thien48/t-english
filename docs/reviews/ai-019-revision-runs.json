@@ -1,0 +1,170 @@
+[
+ {
+  "id": "s01",
+  "ms": 13272,
+  "calls": 3,
+  "costMicroUsd": 37398,
+  "steps": [
+   "evaluate v0: below_threshold",
+   "revise v1: ok",
+   "evaluate v1: passed"
+  ],
+  "history": [
+   {
+    "version": 0,
+    "score": 3.9,
+    "passed": false
+   },
+   {
+    "version": 1,
+    "score": 4.35,
+    "passed": true
+   }
+  ],
+  "learnerText": "I have been learning to cook since I moved to Ho Chi Minh City two years ago. At first I ordered food every day, but it was expensive and I put on weight. My roommate suggested me to learn some simple dishes. If I have more free time, I would take a real course, but now I just watch videos. The most difficult thing is controlling the heat, because I often burn the garlic. Although I still make mistakes, but my family says my soup is better than my mother's. I think everyone should be able to cook at least a few meals.",
+  "before": {
+   "targetLevel": "B2",
+   "text": "I have been learning to cook since I moved to Ho Chi Minh City two years ago. At first I ordered food every day, but it was expensive and I put on weight. My roommate suggested that I learn some simple dishes. If I had more free time, I would take a real course, but now I just watch videos. The hardest thing is controlling the heat, because I often burn the garlic. Although I still make mistakes, my family says my soup is better than my mother's. I think everyone should be able to cook at least a few meals.",
+   "lessons": [
+    {
+     "phrase": "The hardest thing is",
+     "why": "\"The hardest\" là so sánh nhất của \"hard\", thay cho \"the most difficult\" và ngắn gọn hơn."
+    },
+    {
+     "phrase": "If I had more free time",
+     "why": "Câu điều kiện loại 2 nói về điều không có thật ở hiện tại."
+    }
+   ]
+  },
+  "after": {
+   "targetLevel": "B2",
+   "text": "I have been learning to cook since I moved to Ho Chi Minh City two years ago. At first, I ordered food every day, which was not only expensive but also caused me to put on weight, so my roommate suggested that I learn some simple dishes. If I had more free time, I would take a real course, but for now I just watch videos. What I find most difficult is controlling the heat, as I often end up burning the garlic. Even though I still make mistakes, my family says my soup is even better than my mother's. In my opinion, everyone should be able to cook at least a few meals.",
+   "lessons": [
+    {
+     "phrase": "which was not only expensive but also caused me to put on weight",
+     "why": "Mệnh đề \"which\" cùng \"not only... but also\" giúp nối hai hậu quả của việc đặt đồ ăn thành một câu chặt chẽ."
+    },
+    {
+     "phrase": "What I find most difficult is",
+     "why": "Cấu trúc nhấn mạnh với \"What\" làm nổi bật điều bạn thấy khó nhất."
+    },
+    {
+     "phrase": "I often end up burning the garlic",
+     "why": "\"End up + V-ing\" diễn tả kết quả ngoài ý muốn, tự nhiên hơn câu chỉ dùng \"burn\"."
+    }
+   ]
+  }
+ },
+ {
+  "id": "s08",
+  "ms": 13603,
+  "calls": 3,
+  "costMicroUsd": 34587,
+  "steps": [
+   "evaluate v0: below_threshold",
+   "revise v1: ok",
+   "evaluate v1: passed"
+  ],
+  "history": [
+   {
+    "version": 0,
+    "score": 4.25,
+    "passed": false
+   },
+   {
+    "version": 1,
+    "score": 4.35,
+    "passed": true
+   }
+  ],
+  "learnerText": "Last Sunday my friends and I went to the beach in Vung Tau. We get up at five o'clock because the bus left early. The sea was beautiful but the water was more cold than last year. We played football and ate seafood. In the afternoon it rained, so we go home early. I was tired, but I was very happy. Next month we are going to visit there again.",
+  "before": {
+   "targetLevel": "B1",
+   "text": "Last Sunday my friends and I went to the beach in Vung Tau. We got up at five o'clock because the bus left early. The sea was beautiful but the water was colder than last year. We played football and ate seafood. In the afternoon it rained, so we went home early. I was tired, but I was very happy. Next month we are going to go there again.",
+   "lessons": [
+    {
+     "phrase": "because the bus left early",
+     "why": "\"Because\" nêu lý do bạn phải dậy sớm."
+    },
+    {
+     "phrase": "so we went home early",
+     "why": "\"So\" nêu kết quả của việc trời mưa."
+    }
+   ]
+  },
+  "after": {
+   "targetLevel": "B1",
+   "text": "Last Sunday my friends and I went to the beach in Vung Tau. We had to get up at five o'clock because the bus left early. Although the sea was beautiful, the water was colder than it had been last year. While we were there, we played football and ate seafood. In the afternoon it rained, so we ended up going home early. Even though I was tired, I was very happy, and we are going to go there again next month.",
+   "lessons": [
+    {
+     "phrase": "Although the sea was beautiful",
+     "why": "\"Although\" (mặc dù) nối hai ý trái ngược trong một câu, mạch lạc hơn so với chỉ dùng \"but\"."
+    },
+    {
+     "phrase": "colder than it had been last year",
+     "why": "Thì quá khứ hoàn thành \"had been\" giúp so sánh với một thời điểm trước chuyến đi."
+    },
+    {
+     "phrase": "we ended up going home early",
+     "why": "\"end up + V-ing\" nghĩa là cuối cùng lại làm gì, thường là điều không định trước."
+    }
+   ]
+  }
+ },
+ {
+  "id": "s36",
+  "ms": 14935,
+  "calls": 3,
+  "costMicroUsd": 33706,
+  "steps": [
+   "evaluate v0: below_threshold",
+   "revise v1: ok",
+   "evaluate v1: passed"
+  ],
+  "history": [
+   {
+    "version": 0,
+    "score": 2.1,
+    "passed": false
+   },
+   {
+    "version": 1,
+    "score": 4.8,
+    "passed": true
+   }
+  ],
+  "learnerText": "I used to believe that tourism could only be good for a small island like ours. It brings jobs, it keeps the ferry running all year, and it has persuaded many young people to stay. However, the number of visitors has doubled since the new airport opened, and the consequences are becoming difficult to ignore. Rents have risen so sharply that teachers and nurses can no longer afford to live near their work. While nobody is suggesting that we should turn visitors away, I think the council ought to limit the number of holiday flats. Otherwise, we risk destroying the very character that attracts people in the first place.",
+  "before": {
+   "targetLevel": "C2",
+   "text": "I used to think that tourism was only good for a small island like ours. It brings jobs, the ferry runs all year, and many young people stay here because of it. But the number of visitors is now two times bigger because we have a new airport, and we can see the problems. Rents are very high now, so teachers and nurses can't live near their work. Nobody wants to stop the visitors, but I think the council should have a limit for holiday flats. If not, we can lose the special things that people come here to see.",
+   "lessons": [
+    {
+     "phrase": "because we have a new airport",
+     "why": "\"Because\" nêu nguyên nhân của việc khách tăng, thay cho mệnh đề \"since the new airport opened\"."
+    },
+    {
+     "phrase": "If not, we can lose",
+     "why": "\"If not\" nêu hậu quả nếu không hành động, thay cho \"Otherwise, we risk\"."
+    }
+   ]
+  },
+  "after": {
+   "targetLevel": "C2",
+   "text": "I used to believe that, for a small island like ours, tourism could only ever be a good thing. It brings jobs, it keeps the ferry running all year round, and it has persuaded many young people to stay. Since the new airport opened, however, visitor numbers have doubled, and the consequences are becoming ever harder to ignore. So sharply have rents risen that teachers and nurses can no longer afford to live near their work. While nobody is suggesting that we should turn visitors away, I do think it is incumbent on the council to cap the number of holiday flats. Otherwise, we risk destroying the very character that draws people here in the first place.",
+   "lessons": [
+    {
+     "phrase": "So sharply have rents risen",
+     "why": "Đảo ngữ với \"So + trạng từ\" nhấn mạnh mức tăng giá thuê, trang trọng và giàu sức thuyết phục hơn trật tự câu thông thường."
+    },
+    {
+     "phrase": "it is incumbent on the council to cap",
+     "why": "\"It is incumbent on somebody to...\" diễn đạt bổn phận một cách trang trọng, mạnh hơn \"ought to\"; \"cap\" là cách nói cô đọng của \"limit the number\"."
+    },
+    {
+     "phrase": "becoming ever harder to ignore",
+     "why": "\"Ever + so sánh hơn\" cho thấy mức độ tăng dần liên tục, gợi tả hơn \"becoming difficult\"."
+    }
+   ]
+  }
+ }
+]
