@@ -770,3 +770,7 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 ## 2026-12-26 — AI-016: sửa lỗi từ chối lưu
 
 - Từ chối lưu nay là quyết định cuối (bước `failed` ngay, không hỏi lại). `tsc` và eslint (`src/server/ai`, `tests/unit`) đạt; test AI 407 đạt, 5 trượt (`ai-agent-guard-hook`: `guard.mjs` trong cây làm việc đã bỏ quy tắc ask cho commit/push), 12 bỏ qua. Live `save-denied` 3/3; chưa chạy lại đủ 10 kịch bản. Đo trên nền 23aa09d khi cây chưa sạch; checkout sạch của bản commit: test AI 410 đạt, 12 bỏ qua, typecheck đạt.
+
+## 2026-12-28 — AI-016: resume thật và số token của nén ngữ cảnh (A02, A05)
+
+- Thêm `FE/tests/unit/ai-agent-recovery-live.test.ts` (bật bằng `AI_LIVE_RECOVERY`). Giết tiến trình bằng SIGKILL rồi resume: 2/2 ca `completed`, không tra lại, không lưu trùng. Nén ở ngân sách 6.000 ký tự giảm 16% token vào nhưng mất phiên âm và cấp độ của từ cũ; mặc định 24.000 chưa kích hoạt với bài 7 từ. Chi tiết: `docs/reviews/ai-016-recovery/README.md`.

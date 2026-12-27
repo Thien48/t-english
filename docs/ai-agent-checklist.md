@@ -13,10 +13,10 @@ Chín mục của AI-016 (năm mục còn lại đã nộp trước đó và đa
 | 7 | A08 | Đạt | [bảng lỗi lần 1](reviews/ai-016-failure-taxonomy-v1.md), [lần 2](reviews/ai-016-failure-taxonomy.md), [trace](reviews/ai-016-runs.jsonl) | 20 lượt chạy kịch bản, thêm 30 lượt đo [pass^3 9/10](reviews/ai-016-passk.md); vẫn là mẫu nhỏ |
 | 8 | AG 01 | Đạt | [ADR 0012](decisions/0012-ai-016-study-agent.md) | Lý do chọn agent thay workflow yếu: xem đánh giá |
 | 9 | AG 02 | Đạt | loop.ts, test từng đường thoát | Trần thời gian và chi phí chưa xảy ra ở lượt thật |
-| 10 | AG 05 | Đạt | [context.ts](../FE/src/server/ai/agent/context.ts), [test](../FE/tests/unit/ai-agent-context.test.ts) | Nén chưa kích hoạt ở lượt thật; system được cache (xem `cacheReadTokens` trong trace) |
+| 10 | AG 05 | Đạt | [context.ts](../FE/src/server/ai/agent/context.ts), [test](../FE/tests/unit/ai-agent-context.test.ts), [token trước và sau](reviews/ai-016-recovery/README.md) | Nén chỉ kích hoạt khi hạ ngân sách xuống 6.000 ký tự: giảm 16% token vào nhưng mất phiên âm, cấp độ của từ cũ; system được cache (xem `cacheReadTokens` trong trace) |
 | 11 | AG 06 | Đạt | [plan.ts](../FE/src/server/ai/agent/plan.ts), test replan | Replan chưa xảy ra ở lượt thật |
 | 13 | AG 08 | Đạt | [memory.ts](../FE/src/server/ai/agent/memory.ts), [test](../FE/tests/unit/ai-agent-memory.test.ts) | Lưu file cục bộ, chưa phải database |
-| 14 | AG 09 | Đạt | [checkpoint.ts](../FE/src/server/ai/agent/checkpoint.ts), [test](../FE/tests/unit/ai-agent-checkpoint.test.ts) | Ngắt và resume chỉ thử trong test |
+| 14 | AG 09 | Đạt | [checkpoint.ts](../FE/src/server/ai/agent/checkpoint.ts), [test](../FE/tests/unit/ai-agent-checkpoint.test.ts) | Đã giết tiến trình thật rồi resume 2 ca, mỗi ca một lần: [log](reviews/ai-016-recovery/README.md) |
 
 Đã nộp lên DoD checklist ngày 2026-12-26: cả 9 mục đánh "Đạt", đang chờ người chấm xác nhận. Link evidence trỏ nhánh `wip/ai-016` (commit `416848e`), không xoá nhánh này.
 
