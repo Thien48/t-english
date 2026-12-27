@@ -9,12 +9,13 @@ Tự đánh giá ngày 2026-12-27, chưa phải kết quả chấm. Feature: AI-
 | 3 | O03: evaluator theo rubric, vòng sửa có giới hạn | Có code và test | `evaluator.ts`, `optimize.ts`, `ai-orchestrator-evaluator.test.ts` | Bản ghi một vòng sửa với model thật |
 | 4 | Worker hỏng thì xuống cấp êm | Có đủ bằng chứng | [Chạy thật có gây lỗi giả lập](reviews/ai-019-build-log.md), `ai-orchestrator-regressions.test.ts` | |
 | 5 | AG11: giới hạn song song, timeout và số lượt mỗi worker, tóm tắt ngắn, nêu tên phần hỏng | Có đủ bằng chứng | `workers.ts`, `aggregate.ts`, test "never runs more than three workers at once" | |
-| 6 | AG12: hiệu chỉnh với 30–50 điểm người chấm, prompt khác, trả bản tốt nhất | Đang chờ | 40 mẫu và trang chấm đã sẵn sàng; test giữ bản tốt nhất đạt | Chủ dự án chấm 40 mẫu, rồi đo theo ngưỡng đã chốt |
+| 6 | AG12: hiệu chỉnh với 30–50 điểm người chấm, prompt khác, trả bản tốt nhất | Một phần | [Đối chiếu với Codex](reviews/ai-019-calibration.md): 37/40, riêng 24 mẫu đo một lần khớp 24/24; prompt riêng; test giữ bản tốt nhất đạt | Điểm của người chấm (Codex là AI nên không tính) |
 
 ## Việc còn lại
 
 - [ ] Chủ dự án chấm 40 mẫu
-- [ ] Chỉnh evaluator trên 16 mẫu, đo một lần trên 24 mẫu
+- [x] Chạy evaluator trên 40 mẫu và đối chiếu với Codex
+- [ ] Đối chiếu điểm evaluator đã lưu với điểm của chủ dự án
 - [ ] Ghi lại một vòng sửa với model thật
 - [ ] Chạy A, B, C trên 8 bài holdout; chủ dự án chọn 8 cặp bản nâng cấp
 - [ ] Review bảo mật và UI

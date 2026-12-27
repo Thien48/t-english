@@ -1,0 +1,366 @@
+{
+ "rater": "Codex gpt-6-sol, effort high. An AI, not a human rater.",
+ "date": "2026-12-27",
+ "ratings": [
+  {
+   "id": "s01",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 1,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "The upgrade mostly repeats the original with corrections; it does not reach B2."
+  },
+  {
+   "id": "s02",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": ""
+  },
+  {
+   "id": "s03",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 1,
+   "oneLevelUpgrade": 4,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "The upgrade invents a café visit and changes a happy day into an unhappy one; some phrasing is above B1."
+  },
+  {
+   "id": "s04",
+   "explanationCorrectness": 4,
+   "meaningPreservation": 1,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "The ending replaces love for the room with a wish to move; 'usually' also weakens the stated routine."
+  },
+  {
+   "id": "s05",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 4,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "'Food delivery' and 'claims' add details or a tone absent from the original."
+  },
+  {
+   "id": "s06",
+   "explanationCorrectness": 1,
+   "meaningPreservation": 2,
+   "oneLevelUpgrade": 4,
+   "learnerClarity": 1,
+   "unsure": false,
+   "note": "All three lesson definitions are wrong; 'pull up the drawbridge' also conflicts with the writer's position."
+  },
+  {
+   "id": "s07",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": ""
+  },
+  {
+   "id": "s08",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 1,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "The upgrade only fixes errors and offers no meaningful step from A2 to B1."
+  },
+  {
+   "id": "s09",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": ""
+  },
+  {
+   "id": "s10",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 1,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "The upgrade reverses the conclusion, advocating an end to emergency aid."
+  },
+  {
+   "id": "s11",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": ""
+  },
+  {
+   "id": "s12",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 3,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "The upgrade invents comfort as the reason the writer loves the room and changes a fixed habit to a usual one."
+  },
+  {
+   "id": "s13",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": ""
+  },
+  {
+   "id": "s14",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 1,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "The upgrade changes a proposed limit on holiday flats into a total ban and calls for turning visitors away."
+  },
+  {
+   "id": "s15",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 3,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "The nonrestrictive 'which' clause is an uneven leap for an A1-to-A2 upgrade."
+  },
+  {
+   "id": "s16",
+   "explanationCorrectness": 1,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 3,
+   "learnerClarity": 4,
+   "unsure": false,
+   "note": "Two correction explanations are false, and 'Had I more free time' is above the intended B2 level."
+  },
+  {
+   "id": "s17",
+   "explanationCorrectness": 3,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 1,
+   "unsure": false,
+   "note": "The technical explanations are partly dubious and nearly impossible for this learner to use."
+  },
+  {
+   "id": "s18",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 4,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "'Exhausted' and 'fresh seafood' add small details beyond the original."
+  },
+  {
+   "id": "s19",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": ""
+  },
+  {
+   "id": "s20",
+   "explanationCorrectness": 4,
+   "meaningPreservation": 4,
+   "oneLevelUpgrade": 1,
+   "learnerClarity": 3,
+   "unsure": false,
+   "note": "The rewrite loses some nuance and drops from C2 to basic English; the lessons are too elementary for this learner."
+  },
+  {
+   "id": "s21",
+   "explanationCorrectness": 4,
+   "meaningPreservation": 4,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 4,
+   "unsure": false,
+   "note": "“See their point” weakens the writer’s agreement, and “clean up” does not necessarily mean clean completely."
+  },
+  {
+   "id": "s22",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 4,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "“I settled mine” obscures the specific wish to write back."
+  },
+  {
+   "id": "s23",
+   "explanationCorrectness": 1,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 2,
+   "unsure": false,
+   "note": "Two explanations reverse basic rules: “my brother” is singular, and “like” is a verb here."
+  },
+  {
+   "id": "s24",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 3,
+   "oneLevelUpgrade": 1,
+   "learnerClarity": 1,
+   "unsure": false,
+   "note": "The rewrite exaggerates several details and uses vocabulary and structures far beyond a B1 upgrade for this A2 learner."
+  },
+  {
+   "id": "s25",
+   "explanationCorrectness": 1,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 4,
+   "learnerClarity": 2,
+   "unsure": false,
+   "note": "The lessons explain “so” backwards and wrongly call “really” an adjective meaning “sometimes”; the upgrade is mostly simple sentence joining."
+  },
+  {
+   "id": "s26",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 4,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "“Neighbourhoods they serve” adds a detail beyond living near work."
+  },
+  {
+   "id": "s27",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": ""
+  },
+  {
+   "id": "s28",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 1,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "The rewrite reverses the family’s praise of the soup and the writer’s belief that everyone should learn to cook."
+  },
+  {
+   "id": "s29",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 4,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "“Found their feet” shifts the point from learning the job faster to settling in more generally."
+  },
+  {
+   "id": "s30",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": ""
+  },
+  {
+   "id": "s31",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 4,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "The rewrite assumes the customer left her phone accidentally and strengthens “happy” to “so grateful.”"
+  },
+  {
+   "id": "s32",
+   "explanationCorrectness": 3,
+   "meaningPreservation": 1,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 4,
+   "unsure": false,
+   "note": "The rewrite reverses the neighbours’ view of the changes and replaces the writer’s regret about quiet evenings with enjoyment of lively ones."
+  },
+  {
+   "id": "s33",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 4,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "“Spent the day” and “already planning” add details the learner did not state."
+  },
+  {
+   "id": "s34",
+   "explanationCorrectness": 3,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 4,
+   "unsure": false,
+   "note": "“Raising again a place” is awkward; the lesson presents it as an improvement over the natural “rebuilding.”"
+  },
+  {
+   "id": "s35",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": ""
+  },
+  {
+   "id": "s36",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 4,
+   "oneLevelUpgrade": 1,
+   "learnerClarity": 2,
+   "unsure": false,
+   "note": "The rewrite greatly simplifies a C1 text despite its C2 target, and its lessons cover basic connectors the learner already uses."
+  },
+  {
+   "id": "s37",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 3,
+   "oneLevelUpgrade": 4,
+   "learnerClarity": 4,
+   "unsure": false,
+   "note": "The rewrite invents comfort, quietness and relaxation as reasons for loving the room; the relative clause makes the level slightly uneven."
+  },
+  {
+   "id": "s38",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 4,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "“Leaves the cause to fester” adds the idea that the underlying problem worsens."
+  },
+  {
+   "id": "s39",
+   "explanationCorrectness": 4,
+   "meaningPreservation": 5,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "The lesson overstates the improvement in “ride my bike”; “go by bike” is also natural."
+  },
+  {
+   "id": "s40",
+   "explanationCorrectness": 5,
+   "meaningPreservation": 4,
+   "oneLevelUpgrade": 5,
+   "learnerClarity": 5,
+   "unsure": false,
+   "note": "“My family claims” introduces a hint of doubt absent from “my family says.”"
+  }
+ ]
+}

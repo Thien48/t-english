@@ -53,7 +53,8 @@ Lượt này không ghi số lượt gọi, vì route chưa nối tracer. Theo c
 
 - Router: 30/30 yêu cầu đúng nhánh, 20 lượt gọi, 0,10 USD ([dữ liệu](ai-019-router.json)).
 - Kiểm tra độ khó và chạy thử trên bài dài: 97 lượt gọi cho A và C, 1,97 USD ([báo cáo](ai-019-compare.md)), cộng 12 lượt để tìm lỗi của worker trình độ.
-- Tổng tới nay khoảng 160 trên 450 lượt gọi đã duyệt. Vài lượt gửi từ giao diện không được ghi nên đây là ước tính.
+- Evaluator chấm 40 mẫu: 40 lượt gọi, 0,45 USD ([đối chiếu với Codex](ai-019-calibration.md)).
+- Tổng tới nay khoảng 200 trên 450 lượt gọi đã duyệt. Vài lượt gửi từ giao diện không được ghi nên đây là ước tính.
 - Bài dài làm worker trình độ hỏng 2/4 lần vì nhận xét vượt giới hạn mà prompt không nói. Đã sửa cho mọi worker, có test.
 
 ## Chưa kiểm tra
