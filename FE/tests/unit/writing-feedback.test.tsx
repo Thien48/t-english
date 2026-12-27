@@ -49,6 +49,7 @@ it("requires consent and sends the task level with an optional auto request", as
   const { user, calls } = await send(reviewed);
   expect(await screen.findByText(copy.reviewed)).toBeInTheDocument();
   expect(JSON.parse(calls.mock.calls[1][1]!.body as string)).toMatchObject({ level: "B1", locale: "vi", goal: "correct", consent: true });
+  await user.click(screen.getByText(copy.checkAgain));
   await user.type(screen.getByRole("textbox", { name: copy.request }), "Please check tone");
   await user.click(screen.getByRole("button", { name: copy.coach }));
   expect(JSON.parse(calls.mock.calls[3][1]!.body as string)).toMatchObject({ goal: "auto", request: "Please check tone" });
@@ -95,14 +96,90 @@ it("uses reviewed offsets after trimming and leaves unlocated fixes without mark
   await user.click(screen.getByRole("button", { name: copy.correct }));
   const marked = await screen.findByLabelText(copy.reviewed);
   expect(within(marked).getAllByRole("button")).toHaveLength(1);
+  await user.click(screen.getByRole("button", { name: copy.next }));
   const unlocated = screen.getByRole("heading", { name: `2. ${copy.category.word_choice}` }).closest("article")!;
+  expect(within(unlocated).getByRole("heading")).toHaveFocus();
   await user.click(within(unlocated).getByRole("button", { name: copy.showFix }));
   expect(within(unlocated).queryByRole("button", { name: copy.apply })).toBeNull();
+  await user.click(screen.getByRole("button", { name: copy.previous }));
   const punctuation = screen.getByRole("heading", { name: `1. ${copy.category.punctuation}` }).closest("article")!;
   await user.click(within(punctuation).getByRole("button", { name: copy.showFix }));
   await user.click(within(punctuation).getByRole("button", { name: copy.apply }));
   await user.click(screen.getByRole("button", { name: copy.keepEditing }));
   expect(screen.getByRole("textbox", { name: "Draft" })).toHaveValue("go!");
+});
+
+it("steps between mistakes and keeps each revealed fix", async () => {
+  const { user } = await send(reviewed);
+  await screen.findByLabelText(copy.reviewed);
+  expect(screen.getByRole("button", { name: copy.previous })).toBeDisabled();
+  expect(screen.getByText(copy.mistakeStep(1, 2))).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: copy.showFix }));
+  expect(screen.getByText("Use the past tense.")).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: copy.next }));
+  expect(screen.getByRole("heading", { name: `2. ${copy.category.word_choice}` })).toHaveFocus();
+  expect(screen.getByText(copy.mistakeStep(2, 2))).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: copy.next })).toBeDisabled();
+  expect(screen.queryByText("Use the past tense.")).toBeNull();
+  await user.click(screen.getByRole("button", { name: copy.previous }));
+  expect(screen.getByRole("heading", { name: `1. ${copy.category.grammar}` })).toHaveFocus();
+  expect(screen.getByText("Use the past tense.")).toBeInTheDocument();
+});
+
+it("focuses the next mistake after apply and the finished message after dismiss", async () => {
+  const { user } = await send(reviewed);
+  await screen.findByLabelText(copy.reviewed);
+  await user.click(screen.getByRole("button", { name: copy.showFix }));
+  await user.click(screen.getByRole("button", { name: copy.apply }));
+  expect(screen.getByRole("heading", { name: `1. ${copy.category.word_choice}` })).toHaveFocus();
+  await user.click(screen.getByRole("button", { name: copy.showFix }));
+  await user.click(screen.getByRole("button", { name: copy.dismiss }));
+  expect(screen.getByRole("heading", { name: copy.finished })).toHaveFocus();
+  expect(screen.getByText(copy.mistakesLeft(0))).toBeInTheDocument();
+});
+
+it("focuses the finished message after applying the final mistake", async () => {
+  const { user } = await send({ ...reviewed, corrections: [corrections[0]] });
+  await screen.findByLabelText(copy.reviewed);
+  await user.click(screen.getByRole("button", { name: copy.showFix }));
+  await user.click(screen.getByRole("button", { name: copy.apply }));
+  expect(screen.getByRole("heading", { name: copy.finished })).toHaveFocus();
+});
+
+it("activates inline marks with Enter and Space", async () => {
+  const { user } = await send(reviewed);
+  const marked = await screen.findByLabelText(copy.reviewed);
+  const marks = within(marked).getAllByRole("button", { name: /Lỗi/ });
+  marks[1].focus();
+  await user.keyboard("{Enter}");
+  expect(screen.getByRole("heading", { name: `2. ${copy.category.word_choice}` })).toHaveFocus();
+  marks[0].focus();
+  await user.keyboard(" ");
+  expect(screen.getByRole("heading", { name: `1. ${copy.category.grammar}` })).toHaveFocus();
+  expect(marks[0]).toHaveAttribute("aria-current", "true");
+});
+
+it("keeps the form values inside a closed disclosure after a result", async () => {
+  const calls = stub(reviewed);
+  const user = userEvent.setup(); render(<Harness />);
+  await user.type(screen.getByRole("textbox", { name: copy.request }), "Check tone");
+  await user.click(screen.getByRole("checkbox", { name: copy.consent }));
+  await user.click(screen.getByRole("button", { name: copy.correct }));
+  expect(await screen.findByRole("heading", { name: copy.title })).toHaveFocus();
+  const details = screen.getByText(copy.checkAgain).closest("details")!;
+  expect(details).not.toHaveAttribute("open");
+  expect(details).toContainElement(screen.getByRole("textbox", { name: copy.request, hidden: true }));
+  await user.click(screen.getByText(copy.checkAgain));
+  expect(screen.getByRole("textbox", { name: copy.request })).toHaveValue("Check tone");
+  expect(screen.getByRole("checkbox", { name: copy.consent })).toBeChecked();
+  expect(JSON.parse(calls.mock.calls[1][1]!.body as string)).toMatchObject({ goal: "auto", request: "Check tone" });
+});
+
+it("never reports zero mistakes when a partial answer lacks errors", async () => {
+  await send({ ...reviewed, status: "partial", corrections: [], missing: [{ part: "errors" }] });
+  expect(await screen.findByText(copy.partial)).toBeInTheDocument();
+  expect(screen.queryByText(copy.mistakesLeft(0))).toBeNull();
+  expect(screen.getByRole("button", { name: copy.retry })).toBeInTheDocument();
 });
 
 it("applies to the reviewed text when the server removed invisible characters", async () => {
@@ -123,7 +200,7 @@ it("sends the chosen goal, not the unclear request again, after unsure", async (
   await user.click(screen.getByRole("checkbox", { name: copy.consent }));
   await user.click(screen.getByRole("button", { name: copy.correct }));
   await screen.findByText(copy.unsure);
-  await user.click(screen.getAllByRole("button", { name: copy.coach })[1]);
+  await user.click(within(screen.getByText(copy.unsure).closest('[role="status"]')!).getByRole("button", { name: copy.coach }));
   const bodies = calls.mock.calls.filter(call => call[1]?.method === "POST").map(call => JSON.parse(call[1]!.body as string));
   expect(bodies).toHaveLength(2);
   expect(bodies[0]).toMatchObject({ goal: "auto", request: "help" });

@@ -64,14 +64,31 @@ for (const [theme, size] of [["light", "L"], ["dark", "M"]] as const) {
     await expect(page.getByRole("heading", { name: c.title })).toBeFocused();
     await expect(page.locator("html")).toHaveAttribute("data-text-size", size);
     expect(sent).toEqual([{ text, level: "A2", locale: "vi", goal: "coach", consent: true }]);
+    await expect(page.getByText(c.mistakesLeft(3))).toBeVisible();
+    await expect(page.getByText(`${c.level}: A2`)).toBeVisible();
+    await expect(page.getByText(`${c.targetLevel}: B1`)).toBeVisible();
+    const recheck = page.locator("details", { has: page.getByText(c.checkAgain) });
+    await expect(recheck).not.toHaveAttribute("open", "");
+    await recheck.locator("summary").click();
+    await expect(recheck.getByRole("checkbox", { name: c.consent })).toBeChecked();
+    await recheck.locator("summary").click();
     await sound(page, "result");
     if (process.env.AI019_SHOTS) await page.getByRole("region", { name: c.title }).first().screenshot({ path: resolve(process.env.AI019_SHOTS, `${info.project.name}-${theme}-${size}.png`) });
 
-    await page.getByRole("button", { name: c.correction(1, "my order are late") }).click();
+    await expect(page.getByRole("button", { name: c.previous })).toBeDisabled();
+    await page.getByRole("button", { name: c.next }).click();
+    await expect(page.getByRole("heading", { name: `2. ${c.category.word_order}` })).toBeFocused();
+    await page.getByRole("button", { name: c.previous }).click();
+    await page.getByRole("button", { name: c.correction(1, "my order are late") }).press("Enter");
     await expect(page.getByRole("heading", { name: `1. ${c.category.grammar}` })).toBeFocused();
     await expect(page.getByText("my order is late", { exact: true })).toHaveCount(0); // the learner tries first
-    await page.getByRole("button", { name: c.showFix }).first().click();
+    await page.getByRole("button", { name: c.showFix }).click();
+    await page.getByRole("button", { name: c.next }).click();
+    await page.getByRole("button", { name: c.previous }).click();
+    await expect(page.getByText("Chủ ngữ số ít đi với \"is\".")).toBeVisible(); // reveal survives a step away
+    if (process.env.AI019_SHOTS) await page.getByRole("article").filter({ has: page.getByRole("button", { name: c.apply }) }).last().screenshot({ path: resolve(process.env.AI019_SHOTS, `${info.project.name}-${theme}-${size}-fix.png`) });
     await page.getByRole("button", { name: c.apply }).click();
+    await expect(page.getByRole("heading", { name: `1. ${c.category.word_order}` })).toBeFocused();
     await expect(page.getByRole("button", { name: c.correction(2, "I has") })).toBeVisible(); // later marks moved with the text
     await sound(page, "after a fix");
     await page.getByRole("button", { name: c.keepEditing }).click();
@@ -91,6 +108,20 @@ test("names the part that failed and never calls the text correct", async ({ pag
   await expect(page.getByText(c.missing("errors", 2))).toBeVisible();
   await expect(page.getByText(c.missing("level"), { exact: true })).toBeVisible();
   await expect(page.getByText(c.noErrors)).toHaveCount(0);
+  await expect(page.getByText(c.mistakesLeft(0))).toHaveCount(0);
+  await expect(page.locator("details", { has: page.getByText(c.checkAgain) })).not.toHaveAttribute("open", "");
   await page.getByRole("button", { name: c.retry }).click();
   await expect.poll(() => sent.map(item => item.goal)).toEqual(["coach", "coach"]);
+});
+
+test("dismisses the final mistakes and focuses the finished message", async ({ page }) => {
+  await openWithAnswer(page, "light", "M", answer);
+  await page.getByRole("checkbox", { name: c.consent }).check();
+  await page.getByRole("button", { name: c.correct, exact: true }).click();
+  for (let remaining = 3; remaining > 0; remaining--) {
+    await page.getByRole("button", { name: c.showFix }).click();
+    await page.getByRole("button", { name: c.dismiss }).click();
+    if (remaining > 1) await expect(page.getByRole("heading", { name: `1. ${remaining === 3 ? c.category.word_order : c.category.grammar}` })).toBeFocused();
+  }
+  await expect(page.getByRole("heading", { name: c.finished })).toBeFocused();
 });

@@ -9,6 +9,8 @@ type Copy = {
   stale: string; keepEditing: string; reviewed: string; correction: (n: number, quote: string) => string;
   category: Record<CorrectionCategory, string>; original: string; showFix: string; corrected: string; explanation: string;
   apply: string; dismiss: string; lookUp: (word: string) => string; level: string; upgrade: string; lessons: string; vocabulary: string;
+  summary: string; mistakesLeft: (n: number) => string; targetLevel: string;
+  mistakeStep: (n: number, total: number) => string; previous: string; next: string; finished: string; checkAgain: string;
   draftNote: string;
 };
 
@@ -29,6 +31,7 @@ export const writingFeedbackCopy: Record<Locale, Copy> = {
     unsure: "Choose what you want checked:", signedOut: "Sign in to get AI feedback.", signIn: "Sign in", limit: "You have reached the feedback limit. Try again later.", unavailable: "AI feedback is unavailable right now. Try again later.", failed: "We could not check this draft. Try again.", empty: "Write your answer first.", tooLong: max => `Use up to ${max} characters for AI feedback.`,
     stale: "This feedback is for an older draft. Check again before applying a fix.", keepEditing: "Keep editing", reviewed: "Text reviewed by AI", correction: (n, quote) => `Correction ${n}: ${quote}`,
     category: { grammar: "Grammar", word_choice: "Word choice", spelling: "Spelling", punctuation: "Punctuation", word_order: "Word order", other: "Other" }, original: "Original", showFix: "Show the fix", corrected: "Suggested text", explanation: "Why", apply: "Apply", dismiss: "Dismiss", lookUp: word => `Look up ${word}`, level: "Estimated level", upgrade: "Improved version", lessons: "What to learn", vocabulary: "Vocabulary suggestions",
+    summary: "Feedback summary", mistakesLeft: n => `${n} ${n === 1 ? "mistake" : "mistakes"} left`, targetLevel: "Target level", mistakeStep: (n, total) => `Mistake ${n}/${total}`, previous: "Previous mistake", next: "Next mistake", finished: "All mistakes reviewed.", checkAgain: "Check again",
     draftNote: "Your draft is kept only on this page and is deleted when you leave. It is sent to an AI service only if you ask for AI feedback.",
   },
   vi: {
@@ -40,6 +43,7 @@ export const writingFeedbackCopy: Record<Locale, Copy> = {
     unsure: "Chọn phần bạn muốn kiểm tra:", signedOut: "Đăng nhập để nhận góp ý từ AI.", signIn: "Đăng nhập", limit: "Bạn đã hết lượt nhận góp ý. Hãy thử lại sau.", unavailable: "AI hiện chưa thể góp ý. Hãy thử lại sau.", failed: "Chưa kiểm tra được bản nháp. Hãy thử lại.", empty: "Hãy viết bài trước.", tooLong: max => `Chỉ gửi tối đa ${max} ký tự để nhận góp ý AI.`,
     stale: "Góp ý này dành cho bản nháp cũ. Hãy kiểm tra lại trước khi sửa vào bài.", keepEditing: "Sửa tiếp", reviewed: "Bài đã được AI xem", correction: (n, quote) => `Lỗi ${n}: ${quote}`,
     category: { grammar: "Ngữ pháp", word_choice: "Dùng từ", spelling: "Chính tả", punctuation: "Dấu câu", word_order: "Trật tự từ", other: "Khác" }, original: "Chữ gốc", showFix: "Xem cách sửa", corrected: "Cách viết gợi ý", explanation: "Vì sao", apply: "Sửa vào bài", dismiss: "Bỏ qua", lookUp: word => `Tra từ ${word}`, level: "Trình độ ước lượng", upgrade: "Bản nâng cấp", lessons: "Điểm nên học", vocabulary: "Gợi ý từ vựng",
+    summary: "Tóm tắt góp ý", mistakesLeft: n => `Còn ${n} lỗi`, targetLevel: "Trình độ mục tiêu", mistakeStep: (n, total) => `Lỗi ${n}/${total}`, previous: "Lỗi trước", next: "Lỗi tiếp", finished: "Đã xem hết các lỗi.", checkAgain: "Kiểm tra lại",
     draftNote: "Bản nháp chỉ được giữ trên trang này, rời bài là bị xoá. Bài chỉ được gửi cho dịch vụ AI khi bạn yêu cầu AI góp ý.",
   },
   es: {
@@ -51,6 +55,7 @@ export const writingFeedbackCopy: Record<Locale, Copy> = {
     unsure: "Elige qué quieres revisar:", signedOut: "Inicia sesión para recibir comentarios de IA.", signIn: "Iniciar sesión", limit: "Has llegado al límite de revisiones. Inténtalo más tarde.", unavailable: "Los comentarios de IA no están disponibles ahora. Inténtalo más tarde.", failed: "No pudimos revisar este borrador. Inténtalo de nuevo.", empty: "Escribe tu respuesta primero.", tooLong: max => `Usa hasta ${max} caracteres para la revisión con IA.`,
     stale: "Estos comentarios son de un borrador anterior. Revísalo otra vez antes de aplicar cambios.", keepEditing: "Seguir editando", reviewed: "Texto revisado por IA", correction: (n, quote) => `Corrección ${n}: ${quote}`,
     category: { grammar: "Gramática", word_choice: "Elección de palabras", spelling: "Ortografía", punctuation: "Puntuación", word_order: "Orden de palabras", other: "Otro" }, original: "Original", showFix: "Mostrar corrección", corrected: "Texto sugerido", explanation: "Por qué", apply: "Aplicar", dismiss: "Descartar", lookUp: word => `Buscar ${word}`, level: "Nivel estimado", upgrade: "Versión mejorada", lessons: "Qué aprender", vocabulary: "Sugerencias de vocabulario",
+    summary: "Resumen de comentarios", mistakesLeft: n => `Quedan ${n} ${n === 1 ? "error" : "errores"}`, targetLevel: "Nivel objetivo", mistakeStep: (n, total) => `Error ${n}/${total}`, previous: "Error anterior", next: "Error siguiente", finished: "Has revisado todos los errores.", checkAgain: "Revisar de nuevo",
     draftNote: "Tu borrador solo se guarda en esta página y se borra al salir. Solo se envía a un servicio de IA si pides comentarios de la IA.",
   },
   ja: {
@@ -62,6 +67,7 @@ export const writingFeedbackCopy: Record<Locale, Copy> = {
     unsure: "確認したい内容を選んでください：", signedOut: "AIのフィードバックを使うにはログインしてください。", signIn: "ログイン", limit: "利用回数の上限に達しました。後でもう一度お試しください。", unavailable: "現在AIのフィードバックを利用できません。後でもう一度お試しください。", failed: "下書きを確認できませんでした。もう一度お試しください。", empty: "先に文章を書いてください。", tooLong: max => `AIの確認には${max}文字以内で入力してください。`,
     stale: "このフィードバックは以前の下書きのものです。修正を適用する前にもう一度確認してください。", keepEditing: "編集を続ける", reviewed: "AIが確認した文章", correction: (n, quote) => `修正 ${n}：${quote}`,
     category: { grammar: "文法", word_choice: "語句の選択", spelling: "つづり", punctuation: "句読点", word_order: "語順", other: "その他" }, original: "元の表現", showFix: "修正を見る", corrected: "提案された表現", explanation: "理由", apply: "適用する", dismiss: "見送る", lookUp: word => `${word}を調べる`, level: "推定レベル", upgrade: "改善例", lessons: "学ぶポイント", vocabulary: "語彙の提案",
+    summary: "フィードバックの概要", mistakesLeft: n => `残り${n}件の誤り`, targetLevel: "目標レベル", mistakeStep: (n, total) => `誤り ${n}/${total}`, previous: "前の誤り", next: "次の誤り", finished: "すべての誤りを確認しました。", checkAgain: "もう一度確認する",
     draftNote: "下書きはこのページにだけ残り、課題を離れると消えます。AIのフィードバックを頼んだときだけ、AIサービスに送られます。",
   },
 };

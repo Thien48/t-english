@@ -13,6 +13,7 @@ Phiên Claude điều phối: khoá contract, viết brief, review, sửa lỗi 
 | BE | 17:16:57 – 17:23:42 | 83.084 | Trần chi phí tổng không cộng dồn giữa các lượt |
 | Engine, vòng 2 | 17:19:30 – 17:27:55 | 104.316 | Bản dự phòng giấu phần từ vựng bị thiếu; ghi chú về từ không có trong bài |
 | Evaluator | 17:24:51 – 17:30:00 | 65.879 | So level với bài tập thay vì bài viết; sửa lại phải chép cả bài; lỗi ở vòng sau làm mất bản tốt nhất |
+| Giao diện, thiết kế lại | 03:46:46 – 03:56:10 (27/12) | 104.588 | Dấu lỗi dài tràn khỏi khung ở chữ L (test trình duyệt bắt được); nhãn lặp lại |
 
 Mọi lỗi trong bảng đã được sửa và có test.
 
@@ -44,8 +45,8 @@ Lượt này không ghi số lượt gọi, vì route chưa nối tracer. Theo c
 
 ## Kiểm tra tự động
 
-- 94 test của orchestrator và route, 41 test của giao diện và route Writing, typecheck và ESLint đạt.
-- Playwright `writing-feedback` và `writing-exam`, desktop và mobile, một worker: 23 đạt, 3 bỏ qua theo điều kiện có sẵn của spec. Có 375px, chữ L, nền sáng và tối, axe WCAG 2.1 AA.
+- 94 test của orchestrator và route, 47 test của giao diện và route Writing, typecheck và ESLint đạt.
+- Playwright `writing-feedback` và `writing-exam`, desktop và mobile, một worker, chạy lại sau khi thiết kế lại giao diện: 25 đạt, 3 bỏ qua theo điều kiện có sẵn của spec. Có 375px, chữ L, nền sáng và tối, axe WCAG 2.1 AA.
 - Axe tìm ra nhãn của dấu lỗi không khớp chữ nhìn thấy (WCAG 2.5.3). Đã sửa.
 
 ## Chưa kiểm tra
