@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { ArrowDown, Maximize2 } from "lucide-react";
+import { DiagramViewer } from "./diagram-viewer";
 import diagrams from "./diagrams.json";
 import specs from "./archify-specs.json";
 import styles from "./guide.module.css";
@@ -12,12 +12,7 @@ export function ModuleDiagram({ id, expanded }: { id: keyof typeof diagrams; exp
   return <details className={styles.diagram} open={expanded}>
     <summary><span><strong>Sơ đồ toàn module</strong><span className={styles.diagramCaption}>Archify · Luồng chính và nhánh lỗi</span></span><span className={styles.diagramBadge}>SVG</span></summary>
     <figure className={styles.figure}>
-      <div className={styles.diagramScroll} tabIndex={0} role="region" aria-label="Sơ đồ toàn module">
-        {(["light", "dark"] as const).map(theme => <a key={theme} className={theme === "light" ? styles.lightDiagram : styles.darkDiagram} href={`/ai-engineering/diagrams/${id}-${theme}.svg`} target="_blank" rel="noreferrer" aria-label={`Mở sơ đồ ${diagram.title} ở kích thước lớn`}>
-          <Image src={`/ai-engineering/diagrams/${id}-${theme}.svg`} width={diagram.width} height={diagram.height} alt={diagram.alt} unoptimized loading="lazy" />
-          <span className={styles.diagramOpen}><Maximize2 size={16} aria-hidden /> Mở sơ đồ Archify</span>
-        </a>)}
-      </div>
+      <DiagramViewer key={id} id={id} diagram={diagram} />
       <div className={styles.mobileGraph} aria-label="Luồng đọc trên điện thoại">
         <ol className={styles.graphPath}>
           {spec.mainPath.map((nodeId, i) => {
@@ -28,7 +23,7 @@ export function ModuleDiagram({ id, expanded }: { id: keyof typeof diagrams; exp
         </ol>
         {otherEdges.length > 0 && <div className={styles.graphBranches}><strong>Nhánh bổ sung</strong><ul>{otherEdges.map(edge => <li key={edge.id}><b>{label(edge.from)} → {label(edge.to)}</b><span>{edge.label}</span></li>)}</ul></div>}
       </div>
-      <figcaption><span><strong>{diagram.title}.</strong> {diagram.alt}</span><span className={styles.zoomHint}><Maximize2 size={15} aria-hidden /> Chạm vào sơ đồ để xem kích thước lớn.</span></figcaption>
+      <figcaption><span><strong>{diagram.title}.</strong> {diagram.alt}</span><span className={styles.zoomHint}><Maximize2 size={15} aria-hidden /> Chạm vào sơ đồ để phóng to ngay trong bài học.</span></figcaption>
     </figure>
   </details>;
 }

@@ -58,3 +58,41 @@ test("all eleven Archify modules render and the worked example can be copied", a
   await expect(page.getByRole("button", { name: "Đã sao chép" })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("She go to school every day.");
 });
+
+test("diagram preview opens a readable in-app viewer without a new tab", async ({ page, context }, info) => {
+  await page.goto("/guest/ai-engineering?module=00&topic=1");
+  const originalUrl = page.url();
+  const preview = page.getByRole("button", { name: /Mở sơ đồ LLM:/ });
+  await preview.click();
+  const viewer = page.getByRole("dialog", { name: "LLM: từ câu đến token" });
+  await expect(viewer).toBeVisible();
+  expect(context.pages()).toHaveLength(1);
+  expect(page.url()).toBe(originalUrl);
+  const viewport = viewer.getByRole("region", { name: "Sơ đồ phóng to có thể cuộn" });
+  const img = viewport.getByRole("img");
+  await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  await expect(viewer.getByLabel("Mức phóng to")).toHaveText("100%");
+  const width = await img.evaluate(el => el.getBoundingClientRect().width);
+  expect(width).toBeGreaterThan(1000);
+  if (page.viewportSize()!.width <= 700) {
+    expect(await viewport.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
+    await viewport.evaluate(el => { el.scrollLeft = 300; });
+    expect(await viewport.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
+  }
+  await viewer.getByRole("button", { name: "Phóng to", exact: true }).click();
+  await expect(viewer.getByLabel("Mức phóng to")).toHaveText("125%");
+  expect(await img.evaluate(el => el.getBoundingClientRect().width)).toBeGreaterThan(width);
+  await viewer.getByRole("button", { name: "Thu nhỏ" }).click();
+  await expect(viewer.getByLabel("Mức phóng to")).toHaveText("100%");
+  await viewer.screenshot({ path: info.outputPath("diagram-viewer-readable.png") });
+  await viewer.getByRole("button", { name: "Vừa màn hình" }).click();
+  expect(await viewport.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+  await viewer.getByRole("button", { name: "Quay lại bài học" }).click();
+  await expect(viewer).not.toBeVisible();
+  await expect(preview).toBeFocused();
+  await expect(page.getByRole("heading", { name: "LLM và Transformer" })).toBeVisible();
+  await preview.click();
+  await expect(viewer.getByLabel("Mức phóng to")).toHaveText("100%");
+  await page.keyboard.press("Escape");
+  await expect(viewer).not.toBeVisible();
+});
