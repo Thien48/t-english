@@ -3,7 +3,7 @@
 ## AI-019 (2026-12-27)
 
 - In progress on `wip/ai-019-engine` (worktree `.claude/worktrees/ai-019-engine`), not merged or pushed. Checklist: `docs/ai-orchestrator-checklist.md`; plan: `docs/plans/orchestrator-g6/README.md`.
-- 40 scores were entered on the scoring page (evaluator agrees 37/40, held-out 24/24), but who scored them and how is unconfirmed: 40 samples in 4 min 13 s. Do not record AG12 as met before that is settled.
+- 40 scores were entered on the scoring page (evaluator agrees 37/40, held-out 24/24), by a rater with IELTS 8.5 and no AI, as stated by the owner. Keep the caveat that 40 samples were saved in 4 min 13 s and no original record exists.
 - Then: write 8 holdout texts, run A, B, C, owner picks 8 pairs, security and UI review, server integration, evidence.
 
 ## AI-016 (2026-12-26)

@@ -4,7 +4,7 @@ Ngày 2026-12-27. Có hai bộ điểm để so: điểm nhập trên trang ch�
 
 ## Điểm nhập trên trang chấm
 
-**Nguồn chưa được xác nhận.** Chủ dự án cho biết đã nhờ người chấm. Chưa có thông tin người chấm là ai và chấm bằng cách nào.
+**Người chấm:** một người có IELTS 8.5, không dùng AI. Đây là lời xác nhận của chủ dự án ngày 2026-12-27; phiên làm việc này không kiểm chứng được độc lập.
 
 | So với evaluator | 16 mẫu chỉnh | 24 mẫu đo một lần | Cả 40 | Ngưỡng |
 | --- | --- | --- | --- | --- |
@@ -12,9 +12,9 @@ Ngày 2026-12-27. Có hai bộ điểm để so: điểm nhập trên trang ch�
 | Kappa | 0,63 | 1,0 | 0,85 | từ 0,6 |
 | Cho đạt nhầm | 0 | 0 | 0 | tối đa 2 |
 
-Số liệu đạt cả ba ngưỡng. Điều cần làm rõ trước khi dùng làm bằng chứng cho AG12:
+Số liệu đạt cả ba ngưỡng, nên vòng sửa của evaluator được giữ làm mặc định trong orchestrator. Hai điều người đọc nên biết:
 
-- 40 mẫu được lưu trong 4 phút 13 giây, cách nhau khoảng 5 giây, theo đúng thứ tự. Chừng đó không đủ để đọc bài và góp ý, nên điểm có thể đã được chấm trước ở nơi khác rồi nhập lại.
+- 40 mẫu được lưu trong 4 phút 13 giây, cách nhau khoảng 5 giây, theo đúng thứ tự. Chừng đó không đủ để đọc bài và góp ý, nên giờ lưu không phản ánh thời gian chấm. Chưa có bản ghi gốc hay giải thích về việc này.
 - Bộ điểm khớp đáp án lỗi cài 40/40, và 115/160 điểm lẻ trùng với Codex (evaluator trùng với Codex 73/160).
 
 Evaluator đã chấm trước khi có bộ điểm này, và prompt không đổi. Dữ liệu: `ai-019-owner-ratings.json`; tính lại bằng `cd FE && node scripts/evaluator-agreement.mjs`.
