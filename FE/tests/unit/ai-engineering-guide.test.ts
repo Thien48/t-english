@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { guideHref, resolveGuide } from "@/features/ai-engineering/guide";
 import content from "@/features/ai-engineering/content.json";
+import ladders from "@/features/ai-engineering/question-ladders.json";
 import practice from "@/features/ai-engineering/agent-practice.json";
 import beginner from "@/features/ai-engineering/beginner-content.json";
 import deep from "@/features/ai-engineering/deep-content.json";
@@ -64,6 +65,26 @@ describe("AI engineering guide", () => {
     expect(JSON.parse(practice.A01.artifact).status).toBe("incomplete");
     expect(practice.A01.snippet).toContain("no_progress");
     expect(practice.A08.artifact).toContain("trace_id=");
+  });
+  it("pairs every lesson with two progressively deeper real-world engineering questions", () => {
+    const unique = new Set<string>();
+    for (const section of content.sections) {
+      const id = section.n as keyof typeof ladders;
+      expect(ladders[id]).toHaveLength(section.cards.length);
+      section.cards.forEach((card, i) => {
+        const ladder = ladders[id][i];
+        expect(ladder.code).toBe(card[0]);
+        expect(ladder.scenario.length).toBeGreaterThan(30);
+        expect(ladder.questions).toHaveLength(2);
+        for (const entry of ladder.questions) {
+          expect(entry.question.length).toBeGreaterThan(20);
+          expect(entry.answer.length).toBeGreaterThan(100);
+          expect(unique.has(entry.question)).toBe(false);
+          unique.add(entry.question);
+        }
+      });
+    }
+    expect(unique.size).toBe(114);
   });
   it("returns index by default and rejects unknown or invalid pages", () => {
     expect(resolveGuide({})).toBeNull();

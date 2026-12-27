@@ -156,3 +156,28 @@ test("Agent production guide explains stopping, validation and trace debugging",
   await page.goto("/guest/ai-engineering?module=G1&topic=1");
   await expect(page.locator("#ai-production")).toHaveCount(0);
 });
+
+test("every module has question-led deeper explanations with a separate follow-up answer", async ({ page }, info) => {
+  const modules = ["00","G1","G2","G3","G4","G5","G6","G7","G8","G9","10"];
+  for (const id of modules) {
+    await page.goto("/guest/ai-engineering?module="+id+"&topic=1");
+    const ladder = page.locator("#ai-deep-dive");
+    await expect(ladder.getByRole("heading",{ name: "Hỏi sâu để hiểu bản chất"})).toBeVisible();
+    const first=ladder.locator("details").nth(0);
+    const follow=ladder.locator("details").nth(1);
+    await expect(first).toHaveAttribute("open", "");
+    await expect(follow).not.toHaveAttribute("open", "");
+    await page.getByRole("link",{name:"Hỏi sâu",exact:true}).click();
+    await follow.locator("summary").click();
+    await expect(follow).toHaveAttribute("open", "");
+    await expect(follow.locator("p").first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    if (id==="G8") {
+      await ladder.getByRole("heading",{name:/Harness phải chịu trách nhiệm/}).scrollIntoViewIfNeeded();
+      await page.screenshot({path:info.outputPath("question-ladder.png")});
+    }
+  }
+  await page.getByRole("link",{name:"Bài tiếp theo"}).click();
+  await expect(page).toHaveURL(/topic=2/);
+  await expect(page.locator("#ai-deep-dive details").nth(1)).not.toHaveAttribute("open","");
+});

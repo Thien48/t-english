@@ -196,3 +196,12 @@
 .productionSources { min-width: 0; border-top: 1px solid var(--line); padding-top: var(--space-3); }
 .productionSources a { color: var(--accent); }
 .productionStudy .io pre { max-width: 100%; }
+
+/* Question ladder: from cause to a real engineering trade-off, with answers revealed separately. */
+.deepDive { min-width: 0; display: grid; gap: var(--space-4); border: 1px solid var(--line); background: var(--detail); padding: clamp(14px, 2.5vw, 24px); border-radius: var(--radius-panel); }
+.deepDive h3 { font-size: clamp(1.125rem, 2vw, 1.3rem); line-height: 1.4; }
+.deepScenario { background: var(--soft); border: 1px solid var(--line); border-inline-start: 4px solid var(--action); padding: 12px 14px; border-radius: var(--radius-control); display: grid; gap: var(--space-2); }
+.deepScenario strong { color: var(--accent); }
+.deepQuestion { display: grid; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); min-width: 0; }
+.deepQuestion h4 { margin: 0; font-size: 1rem; line-height: 1.6; font-weight: var(--weight-strong); max-width: 76ch; }
+.deepDive .textLink { color: var(--accent); font-weight: var(--weight-medium); }

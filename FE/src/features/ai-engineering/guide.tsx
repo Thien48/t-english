@@ -6,6 +6,7 @@ import content from "./content.json";
 import deepContent from "./deep-content.json";
 import beginnerContent from "./beginner-content.json";
 import agentPracticeContent from "./agent-practice.json";
+import questionLadders from "./question-ladders.json";
 import moduleIntros from "./module-intros.json";
 import { ModuleDiagram } from "./module-diagram";
 import { CopyExample } from "./copy-example";
@@ -52,7 +53,7 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
     <header className={styles.hero} id="lesson-top">
       <p className={styles.tag}>AIM L2c → L3a</p>
       <h1>Cẩm nang AI Engineering</h1>
-      <p>Học từ một bài toán thật, hiểu từng khái niệm rồi đi sâu vào cách xây hệ thống AI. Mỗi bài có ví dụ T-English, sơ đồ, kỹ thuật chi tiết và câu hỏi thử thách để tự học.</p>
+      <p>Học từ một bài toán thật, hiểu từng khái niệm rồi đi sâu vào cách xây hệ thống AI. Mỗi bài có ví dụ T-English, sơ đồ, kỹ thuật chi tiết và chuỗi câu hỏi đào sâu qua tình huống doanh nghiệp.</p>
       <div className={styles.stats}><span>{sections.length} module</span><span>{total} chủ đề</span><span>{content.refs.length} nguồn đọc sâu</span><span>{sections.length} sơ đồ Archify</span></div>
     </header>
     <h2>Mục lục</h2>
@@ -61,7 +62,7 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
         <span className={styles.number}>{section.n}</span><span className={styles.moduleName}><strong>{section.title}</strong><span>{section.cards.length} chủ đề · {section.group}</span></span><ArrowRight size={20} aria-hidden />
       </Link>)}
     </div>
-    <AppCard className={styles.panel}><h2>Phương pháp học</h2><p>Đọc tình huống và phần giải thích trước. Tự trả lời câu hỏi, mở gợi ý nếu bí, sau đó đối chiếu đáp án.</p><p>Khi đã hiểu, mở phần kỹ thuật chuyên sâu và nguồn gốc để đọc thuật ngữ, tự làm thử và kiểm tra kết quả. Không cần học thuộc tất cả trong một lượt.</p><a href="#ai-sources" className={styles.textLink}>Xem toàn bộ nguồn tham khảo ↓</a></AppCard>
+    <AppCard className={styles.panel}><h2>Phương pháp học</h2><p>Đọc tình huống và phần giải thích trước. Ở phần Hỏi sâu, tự giải thích vì sao và thử xử lý tình huống lỗi; rồi đối chiếu hướng giải. Mở gợi ý nếu bí.</p><p>Khi đã hiểu, mở phần kỹ thuật chuyên sâu và nguồn gốc để đọc thuật ngữ, tự làm thử và kiểm tra kết quả. Không cần học thuộc tất cả trong một lượt.</p><a href="#ai-sources" className={styles.textLink}>Xem toàn bộ nguồn tham khảo ↓</a></AppCard>
     <details className={styles.panel} id="ai-sources"><summary>Thư viện {content.refs.length} nguồn chính thức và chuyên sâu</summary><ul className={styles.sources}>{content.refs.map(([id, title, href]) => <li key={id}><a href={href} target="_blank" rel="noreferrer">[{id}] {title} <ExternalLink size={15} aria-hidden /></a></li>)}</ul></details>
   </section>;
 
@@ -70,6 +71,7 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
   const moduleId = section.n as keyof typeof deepContent;
   const detailed = deepContent[moduleId][topic - 1];
   const beginner = beginnerContent[moduleId][topic - 1];
+  const ladder = questionLadders[moduleId][topic - 1];
   const practice: AgentPractice | undefined = section.n === "G4" ? agentPracticeContent[code as keyof typeof agentPracticeContent] : undefined;
   const previous = topic > 1 ? guideHref(base, section.n, topic - 1) : index > 0 ? guideHref(base, sections[index - 1].n, sections[index - 1].cards.length) : guideHref(base);
   const next = topic < section.cards.length ? guideHref(base, section.n, topic + 1) : index + 1 < sections.length ? guideHref(base, sections[index + 1].n) : guideHref(base);
@@ -83,7 +85,7 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
     <nav className={styles.pagination} aria-label="Chọn chủ đề">{section.cards.map((card, i) => <Link href={guideHref(base, section.n, i + 1)} key={i} aria-label={`Chủ đề ${i + 1}: ${card[1]}`} aria-current={i + 1 === topic ? "page" : undefined}>{i + 1}</Link>)}</nav>
     <article className={styles.reader} key={section.n + ":" + topic}>
       <header className={styles.topicHeader}><span className={styles.topicCode}>{code}</span><div><h2>{title}</h2><p>{beginner.plainTitle}</p></div></header>
-      <nav className={styles.jumpLinks} aria-label="Trong bài học"><a href="#ai-scenario">Bài toán</a><a href="#ai-theory">Lý thuyết</a><a href="#ai-steps">Vận hành</a>{practice && <a href="#ai-production">Production</a>}<a href="#ai-example">Ví dụ</a><a href="#ai-check">Tự kiểm tra</a><a href="#ai-challenge">Thử thách</a></nav>
+      <nav className={styles.jumpLinks} aria-label="Trong bài học"><a href="#ai-scenario">Bài toán</a><a href="#ai-theory">Lý thuyết</a><a href="#ai-steps">Vận hành</a>{practice && <a href="#ai-production">Production</a>}<a href="#ai-example">Ví dụ</a><a href="#ai-deep-dive">Hỏi sâu</a><a href="#ai-check">Tự kiểm tra</a><a href="#ai-challenge">Thử thách</a></nav>
       <section id="ai-scenario" className={styles.scenario}>
         <p className={styles.kicker}>01 · Bắt đầu từ một bài toán</p>
         <h3>{beginner.scenario}</h3>
@@ -125,6 +127,21 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
         <CopyExample key={section.n + topic} input={formatExample(detailed.input)} output={formatExample(detailed.output)} />
         <div className={styles.ioGrid}><div className={styles.io}><h4>Đầu vào</h4><pre>{formatExample(detailed.input)}</pre></div><div className={styles.io}><h4>Kết quả mong đợi</h4><pre>{formatExample(detailed.output)}</pre></div></div>
       </section>
+      <section id="ai-deep-dive" className={styles.deepDive}>
+        <p className={styles.kicker}>04+ · Học bằng cách đặt câu hỏi tiếp nối</p>
+        <h3>Hỏi sâu để hiểu bản chất</h3>
+        <p className={styles.caseNote}>Tình huống doanh nghiệp giả lập, không giới hạn ở T-English. Câu thứ nhất giải thích nguyên lý; câu thứ hai thử thách thiết kế và xử lý lỗi.</p>
+        <div className={styles.deepScenario}><strong>Tình huống thực tế</strong><ReadingParagraphs text={ladder.scenario} /></div>
+        {ladder.questions.map((item, i) => <div className={styles.deepQuestion} key={item.question}>
+          <p className={styles.kicker}>{i === 0 ? "Câu 1 · Vì sao / cơ chế" : "Câu 2 · Nếu phát sinh lỗi / trade-off"}</p>
+          <h4>{item.question}</h4>
+          <details className={styles.studyDetails} open={i === 0 ? true : undefined}>
+            <summary>{i === 0 ? "Giải thích nguyên lý và cách áp dụng" : "Tự suy nghĩ trước · Xem hướng giải"}</summary>
+            <ReadingParagraphs text={item.answer} />
+          </details>
+        </div>)}
+        <a className={styles.textLink} href="#ai-module-sources">Đọc thêm các nguồn chính thức của module ↓</a>
+      </section>
       <section id="ai-check" className={styles.check}>
         <p className={styles.kicker}>05 · Tự kiểm tra</p>
         <h3><Lightbulb size={20} aria-hidden /> Tự kiểm tra &amp; lỗi thường gặp</h3>
@@ -147,6 +164,6 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
       <Link className={styles.primary} href={next + "#lesson-top"}>{topic === section.cards.length && index === sections.length - 1 ? "Về mục lục" : "Bài tiếp theo"}<ArrowRight size={18} aria-hidden /></Link>
     </nav>
     <details className={styles.panel}><summary>Luồng vận hành toàn module</summary><p>{section.desc}</p><ol className={styles.flow}>{section.flow.map((step, i) => <li key={i}>{step}</li>)}</ol><h3>Checkpoint / tiêu chí đánh giá</h3><p>{section.gate}</p></details>
-    <details className={styles.panel}><summary>Nguồn tham khảo ({sources.length})</summary><ul className={styles.sources}>{sources.map(([id, label, href]) => <li key={id}><a href={href} target="_blank" rel="noreferrer">[{id}] {label}<ExternalLink size={15} aria-hidden /></a></li>)}</ul></details>
+    <details className={styles.panel} id="ai-module-sources"><summary>Nguồn tham khảo ({sources.length})</summary><ul className={styles.sources}>{sources.map(([id, label, href]) => <li key={id}><a href={href} target="_blank" rel="noreferrer">[{id}] {label}<ExternalLink size={15} aria-hidden /></a></li>)}</ul></details>
   </section>;
 }
