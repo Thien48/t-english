@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { guideHref, resolveGuide } from "@/features/ai-engineering/guide";
 import content from "@/features/ai-engineering/content.json";
+import topicDiagrams from "@/features/ai-engineering/topic-diagrams.json";
 import ladders from "@/features/ai-engineering/question-ladders.json";
 import practice from "@/features/ai-engineering/agent-practice.json";
 import beginner from "@/features/ai-engineering/beginner-content.json";
@@ -85,6 +86,30 @@ describe("AI engineering guide", () => {
       });
     }
     expect(unique.size).toBe(114);
+  });
+  it("has a distinct, semantically grouped topic diagram for all 57 lessons", () => {
+    const titles = new Set<string>();
+    for (const section of content.sections) {
+      const id = section.n as keyof typeof topicDiagrams;
+      expect(topicDiagrams[id]).toHaveLength(section.cards.length);
+      section.cards.forEach((card, i) => {
+        const diagram = topicDiagrams[id][i];
+        expect(diagram.code).toBe(card[0]);
+        expect(titles.has(diagram.title)).toBe(false);
+        titles.add(diagram.title);
+        expect(diagram.stages.length).toBeGreaterThanOrEqual(3);
+        expect(diagram.branch.length).toBeGreaterThan(30);
+        for (const stage of diagram.stages) {
+          expect(["sequence", "group", "choice"]).toContain(stage.mode);
+          expect(stage.label.length).toBeGreaterThan(1);
+          expect(stage.nodes.length).toBeGreaterThan(0);
+          expect(stage.nodes.every(n => n.title && n.detail)).toBe(true);
+        }
+      });
+    }
+    expect(titles.size).toBe(57);
+    expect(JSON.stringify(topicDiagrams["00"][0])).toContain("Masked self-attention");
+    expect(JSON.stringify(topicDiagrams["00"][1])).toContain("Compact");
   });
   it("returns index by default and rejects unknown or invalid pages", () => {
     expect(resolveGuide({})).toBeNull();

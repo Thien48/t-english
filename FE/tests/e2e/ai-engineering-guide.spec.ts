@@ -181,3 +181,58 @@ test("every module has question-led deeper explanations with a separate follow-u
   await expect(page).toHaveURL(/topic=2/);
   await expect(page.locator("#ai-deep-dive details").nth(1)).not.toHaveAttribute("open","");
 });
+
+test("topic-specific diagrams render for every lesson on desktop, tablet and phone", async ({ page }, info) => {
+  test.setTimeout(90000);
+  const modules: [string,number][] = [["00",6],["G1",4],["G2",7],["G3",6],["G4",8],["G5",4],["G6",4],["G7",4],["G8",4],["G9",6],["10",4]];
+  const titles = new Set<string>();
+  for (const [module, count] of modules) {
+    for (let topic=1; topic<=count; topic++) {
+      await page.goto(`/guest/ai-engineering?module=${module}&topic=${topic}`);
+      const figure=page.locator('figure[aria-labelledby="topic-diagram-title"]');
+      await expect(figure).toBeVisible();
+      const h=figure.locator("#topic-diagram-title");
+      const title=await h.innerText();
+      expect(titles.has(title)).toBe(false);
+      titles.add(title);
+      await expect(figure.getByRole("list",{name:"Luồng vận hành của chủ đề"})).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      if (module==="00" && topic===1) {
+        await expect(figure.getByText("Masked self-attention", {exact:true})).toBeVisible();
+        await expect(figure.getByText("MLP / FFN", {exact:true})).toBeVisible();
+        await figure.locator("figcaption").scrollIntoViewIfNeeded();
+        await page.screenshot({path:info.outputPath("llm-internals-viewport.png")});
+        await figure.screenshot({path:info.outputPath("llm-internals.png")});
+      }
+      if (module==="00" && topic===2) {
+        await expect(figure.getByText("Trước compact",{exact:true})).toBeVisible();
+        await expect(figure.getByText("Sau compact + truy hồi",{exact:true})).toBeVisible();
+        await expect(figure.getByText(/Mất điều kiện/)).toBeVisible();
+        await expect(figure.getByText("Khôi phục chi tiết từ nguồn gốc",{exact:true})).toBeVisible();
+        await figure.getByText("Trước compact",{exact:true}).scrollIntoViewIfNeeded();
+        await page.screenshot({path:info.outputPath("compact-viewport.png")});
+        await figure.locator("section").screenshot({path:info.outputPath("compact-visual.png")});
+      }
+      if (module==="G4" && topic===1) await figure.screenshot({path:info.outputPath("agent-topic-diagram.png")});
+    }
+  }
+  expect(titles.size).toBe(57);
+});
+
+test("topic diagrams stay readable in dark mode with large text on narrow and landscape screens", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "explicit viewport matrix");
+  await page.addInitScript(() => {localStorage.setItem("theme","dark");localStorage.setItem("tenglish-text-size","L");});
+  await page.emulateMedia({reducedMotion:"reduce"});
+  for (const viewport of [{width:375,height:667},{width:667,height:375}]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/guest/ai-engineering?module=00&topic=2");
+    await expect(page.locator("html")).toHaveAttribute("data-text-size","L");
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    const comp=page.getByRole("region",{name:"Ví dụ trực quan: trước và sau compact"});
+    await expect(comp).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await comp.getByText("Trước compact",{exact:true}).scrollIntoViewIfNeeded();
+    await page.screenshot({path:info.outputPath("compact-dark-viewport-"+viewport.width+".png")});
+    await comp.screenshot({path:info.outputPath("compact-dark-"+viewport.width+".png")});
+  }
+});

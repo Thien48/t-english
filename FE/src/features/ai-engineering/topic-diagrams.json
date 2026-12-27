@@ -1,0 +1,3388 @@
+{
+  "10": [
+    {
+      "code": "X01",
+      "title": "Vision, OCR, image generation và video",
+      "caption": "Đọc ảnh và tạo ảnh khác nhiệm vụ; video có thể bỏ sót do lấy mẫu.",
+      "stages": [
+        {
+          "label": "Input media",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Ảnh hóa đơn",
+              "detail": "Pixels"
+            },
+            {
+              "title": "Video",
+              "detail": "Frames / audio nếu hỗ trợ"
+            }
+          ]
+        },
+        {
+          "label": "Pipeline phù hợp",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "OCR",
+              "detail": "Trích ký tự"
+            },
+            {
+              "title": "Vision-language",
+              "detail": "Hiểu text và bố cục ảnh"
+            },
+            {
+              "title": "Image generation",
+              "detail": "Sinh ảnh mới (nhiệm vụ khác)"
+            }
+          ]
+        },
+        {
+          "label": "Validation",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Quality check",
+              "detail": "Độ rõ, chữ số, timestamp"
+            },
+            {
+              "title": "Grounding",
+              "detail": "Đối chiếu source"
+            }
+          ]
+        },
+        {
+          "label": "Response",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Evidence-aware",
+              "detail": "Trả phần xác minh hoặc hỏi ảnh rõ"
+            }
+          ]
+        }
+      ],
+      "branch": "Không suy đoán khoảnh khắc giữa frames hoặc số tiền mờ; ảnh sinh không chứng minh tài liệu thật."
+    },
+    {
+      "code": "X02",
+      "title": "Speech pipeline: STT, đánh giá, TTS",
+      "caption": "Transcript đúng không chứng minh phát âm tốt hay hiểu intent.",
+      "stages": [
+        {
+          "label": "Audio input",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Ghi âm",
+              "detail": "Consent, noise, thiết bị"
+            }
+          ]
+        },
+        {
+          "label": "STT",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Transcript",
+              "detail": "Văn bản + confidence nếu có"
+            }
+          ]
+        },
+        {
+          "label": "Tầng xử lý riêng",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Intent / tutor",
+              "detail": "Hiểu text và phản hồi"
+            },
+            {
+              "title": "Pronunciation engine",
+              "detail": "Âm vị, timing, rubric phù hợp"
+            }
+          ]
+        },
+        {
+          "label": "TTS",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Synthesized speech",
+              "detail": "Đọc phản hồi / mẫu"
+            }
+          ]
+        },
+        {
+          "label": "Validation",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Đo từng tầng",
+              "detail": "WER, task accuracy, pronunciation rubric"
+            }
+          ]
+        }
+      ],
+      "branch": "STT thiếu tin cậy → đọc lại hoặc xác nhận; không dùng transcript đúng để cho điểm phát âm 100%."
+    },
+    {
+      "code": "X03",
+      "title": "Coding agent, research agent và computer-use",
+      "caption": "Capability khác quyền và bằng chứng khác tuyên bố.",
+      "stages": [
+        {
+          "label": "Goal",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Yêu cầu",
+              "detail": "Sửa lỗi / tìm nguồn / kiểm UI"
+            }
+          ]
+        },
+        {
+          "label": "Các năng lực",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Coding",
+              "detail": "Repo diff + test"
+            },
+            {
+              "title": "Research",
+              "detail": "Claim + source"
+            },
+            {
+              "title": "Computer-use",
+              "detail": "UI observation"
+            }
+          ]
+        },
+        {
+          "label": "Runtime policy",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Scope + permissions",
+              "detail": "Tool được phép, no unauthorized deploy"
+            }
+          ]
+        },
+        {
+          "label": "Verify actual outcome",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Tests + state/receipt",
+              "detail": "Kiểm entry point và source"
+            }
+          ]
+        },
+        {
+          "label": "Final",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Report",
+              "detail": "Đã xác minh / chưa xác minh"
+            }
+          ]
+        }
+      ],
+      "branch": "Click Save không có receipt → kiểm lại trạng thái; không báo đã xong hoặc retry write mù."
+    },
+    {
+      "code": "X04",
+      "title": "Quality theo nhóm và production monitoring",
+      "caption": "Trung bình chung có thể che nhóm yếu hoặc case rủi ro cao.",
+      "stages": [
+        {
+          "label": "Eval dataset",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Segments",
+              "detail": "Level, ngôn ngữ, task, noise"
+            }
+          ]
+        },
+        {
+          "label": "Metrics",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Overall",
+              "detail": "Accuracy, latency, cost"
+            },
+            {
+              "title": "By segment",
+              "detail": "Quality floor và confusion matrix"
+            }
+          ]
+        },
+        {
+          "label": "Decision gate",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Regression",
+              "detail": "Theo dõi nhóm quan trọng"
+            },
+            {
+              "title": "Security/privacy",
+              "detail": "Không đánh đổi"
+            }
+          ]
+        },
+        {
+          "label": "Rollout",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Pass",
+              "detail": "Canary + monitor"
+            },
+            {
+              "title": "Fail",
+              "detail": "Fix/rollback + bổ sung regression"
+            }
+          ]
+        }
+      ],
+      "branch": "Quality tổng tăng nhưng A1 giảm mạnh → chưa ship rộng nếu vi phạm floor; kiểm sample size và severity."
+    }
+  ],
+  "00": [
+    {
+      "code": "F01",
+      "title": "Bên trong LLM sinh văn bản",
+      "caption": "Mô hình decoder-only Transformer đơn giản hóa (vị trí normalization khác nhau tùy kiến trúc). N lớp biến đổi hidden state, sau đó head dự đoán token kế tiếp. Không phải tra đáp án có sẵn.",
+      "stages": [
+        {
+          "label": "Bên ngoài LLM",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Tokenizer",
+              "detail": "Văn bản bank of the river → token ID dạng số"
+            }
+          ]
+        },
+        {
+          "label": "Bên trong LLM · đầu vào",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Token embedding",
+              "detail": "Đổi ID thành vector"
+            },
+            {
+              "title": "Vị trí",
+              "detail": "Biểu diễn thứ tự token"
+            }
+          ]
+        },
+        {
+          "label": "Bên trong LLM · khối decoder lặp N lần",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Masked self-attention",
+              "detail": "Query, key, value (Q/K/V) từ hidden state; tính điểm chú ý và tổng hợp value của các vị trí trước và hiện tại. Có residual + normalization quanh sublayer."
+            },
+            {
+              "title": "MLP / FFN",
+              "detail": "Mạng feed-forward biến đổi phi tuyến vector từng token; residual + normalization quanh sublayer."
+            }
+          ]
+        },
+        {
+          "label": "Bên trong LLM · đầu ra mỗi bước",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "LM head",
+              "detail": "Chiếu hidden state cuối thành logits: điểm của mỗi token trong từ vựng."
+            }
+          ]
+        },
+        {
+          "label": "Runtime · chọn token và cập nhật context",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Sampling / decoding",
+              "detail": "Chọn token kế tiếp từ logits theo cấu hình."
+            },
+            {
+              "title": "Nối token",
+              "detail": "Thêm token đã chọn vào chuỗi; dùng chuỗi mới để dự đoán token sau."
+            }
+          ]
+        }
+      ],
+      "branch": "Vòng sinh: còn token và chưa stop → dùng chuỗi mới ở lượt tiếp; khi dừng → giải mã token thành câu. Xác suất cao không bảo đảm đúng sự thật."
+    },
+    {
+      "code": "F02",
+      "title": "Context window và compact",
+      "caption": "Context là đầu vào hữu hạn cho một lần xử lý. Compact rút gọn lịch sử để nhường chỗ, nhưng summary tự viết có thể làm mất ngoại lệ quan trọng.",
+      "stages": [
+        {
+          "label": "Trước khi gọi model",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Instructions",
+              "detail": "Quy tắc ổn định"
+            },
+            {
+              "title": "History",
+              "detail": "Chat, kết quả tool cũ"
+            },
+            {
+              "title": "Evidence mới",
+              "detail": "Câu hỏi và tài liệu"
+            }
+          ]
+        },
+        {
+          "label": "Context manager ngoài LLM",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Đo token",
+              "detail": "So với budget đầu vào + đầu ra"
+            },
+            {
+              "title": "Compact",
+              "detail": "Tóm tắt lượt cũ, giữ mục tiêu"
+            },
+            {
+              "title": "Retrieve",
+              "detail": "Lấy lại evidence cần thiết từ kho gốc"
+            }
+          ]
+        },
+        {
+          "label": "Sau khi xử lý",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Context mới",
+              "detail": "Instructions + summary + recent + evidence"
+            },
+            {
+              "title": "LLM inference",
+              "detail": "Sinh dựa trên thông tin đang có"
+            }
+          ]
+        }
+      ],
+      "branch": "Nếu summary bỏ mất điều kiện bảo hành, phải truy hồi chính sách gốc hoặc hỏi lại; không suy đoán. Compact không chỉnh trọng số model."
+    },
+    {
+      "code": "F03",
+      "title": "Training thay trọng số; inference sử dụng trọng số",
+      "caption": "Ba cách cung cấp kiến thức/hành vi giải quyết các vấn đề khác nhau.",
+      "stages": [
+        {
+          "label": "Huấn luyện ngoài lượt hỏi",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Pretraining",
+              "detail": "Dữ liệu lớn → học mẫu ngôn ngữ"
+            },
+            {
+              "title": "Fine-tuning",
+              "detail": "Dữ liệu nhãn → cập nhật trọng số chọn lọc"
+            }
+          ]
+        },
+        {
+          "label": "Bản model đã huấn luyện",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Model artifact",
+              "detail": "Architecture + weights có version"
+            }
+          ]
+        },
+        {
+          "label": "Lúc chạy (không tự đổi trọng số)",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Prompt",
+              "detail": "Chỉ dẫn và ví dụ"
+            },
+            {
+              "title": "RAG",
+              "detail": "Truy hồi tài liệu mới"
+            },
+            {
+              "title": "Inference",
+              "detail": "Model đọc context và sinh đáp án"
+            }
+          ]
+        },
+        {
+          "label": "Đánh giá",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Holdout",
+              "detail": "So độ đúng, chi phí và latency"
+            }
+          ]
+        }
+      ],
+      "branch": "Quy định mới hàng tháng → thử retrieval trước; lỗi hành vi lặp lại → cân nhắc fine-tune có holdout."
+    },
+    {
+      "code": "F04",
+      "title": "Từ logits đến token được chọn",
+      "caption": "Sampling thay cách chọn, reasoning effort là nút riêng nếu model hỗ trợ.",
+      "stages": [
+        {
+          "label": "Model head",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Logits",
+              "detail": "Điểm thô cho token A/B/C"
+            },
+            {
+              "title": "Temperature",
+              "detail": "Co hoặc giãn phân phối"
+            }
+          ]
+        },
+        {
+          "label": "Lọc ứng viên",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Top-k",
+              "detail": "Giữ k lựa chọn điểm cao"
+            },
+            {
+              "title": "Top-p",
+              "detail": "Giữ tập tích lũy đủ ngưỡng"
+            }
+          ]
+        },
+        {
+          "label": "Chọn và cập nhật",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Sample",
+              "detail": "Chuẩn hóa, chọn token"
+            },
+            {
+              "title": "Append",
+              "detail": "Thêm vào chuỗi và lặp"
+            }
+          ]
+        }
+      ],
+      "branch": "Ví dụ điểm cao vẫn có thể sai; dùng validator cho nhiệm vụ cần chính xác. Không suy từ temperature sang khả năng reasoning."
+    },
+    {
+      "code": "F05",
+      "title": "Model, SDK, gateway và runtime ở đâu?",
+      "caption": "Runtime là engine chạy model; SDK không nhất thiết chứa trọng số.",
+      "stages": [
+        {
+          "label": "Ứng dụng",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Backend",
+              "detail": "Quy tắc nghiệp vụ + auth"
+            },
+            {
+              "title": "SDK / adapter",
+              "detail": "Chuẩn hóa request và response"
+            }
+          ]
+        },
+        {
+          "label": "Gateway",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Router",
+              "detail": "Chọn model theo quyền, capability, budget"
+            }
+          ]
+        },
+        {
+          "label": "Cloud hoặc local (chọn một)",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Cloud runtime",
+              "detail": "Provider thực hiện inference"
+            },
+            {
+              "title": "Local runtime",
+              "detail": "Engine nạp model trên máy"
+            }
+          ]
+        },
+        {
+          "label": "Đầu ra",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Adapter",
+              "detail": "Chuyển format và ghi usage"
+            },
+            {
+              "title": "Validator",
+              "detail": "Kiểm schema và nghiệp vụ"
+            }
+          ]
+        }
+      ],
+      "branch": "Fallback không được gửi dữ liệu private trái quyền hoặc dùng model không đủ capability."
+    },
+    {
+      "code": "F06",
+      "title": "Streaming và caching là hai luồng khác nhau",
+      "caption": "Prefix cache giảm phép tính lặp; streaming giúp đọc sớm. Không phải cache đáp án.",
+      "stages": [
+        {
+          "label": "Gửi request",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Prefix ổn định",
+              "detail": "Instructions + schema"
+            },
+            {
+              "title": "Phần động",
+              "detail": "User input và evidence"
+            }
+          ]
+        },
+        {
+          "label": "Runtime xử lý",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Prefix cache",
+              "detail": "Khớp → dùng lại compute nếu đủ điều kiện"
+            },
+            {
+              "title": "Decode",
+              "detail": "Sinh token mới cho từng request"
+            }
+          ]
+        },
+        {
+          "label": "Trả kết quả",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Stream events",
+              "detail": "Hiển thị văn bản từng phần"
+            },
+            {
+              "title": "Final event",
+              "detail": "Kiểm output hoàn chỉnh"
+            },
+            {
+              "title": "Usage",
+              "detail": "Đo token, cache hit, TTFB"
+            }
+          ]
+        }
+      ],
+      "branch": "JSON chưa hoàn chỉnh, ngắt stream → incomplete; không ghi side effect trước gate và tránh duplicate retry."
+    }
+  ],
+  "G1": [
+    {
+      "code": "P01",
+      "title": "Từ yêu cầu mơ hồ đến prompt contract",
+      "caption": "Làm rõ mục tiêu và output, không coi input là chỉ dẫn đáng tin.",
+      "stages": [
+        {
+          "label": "Cấu tạo prompt",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "System / developer",
+              "detail": "Vai trò + quy tắc ổn định"
+            },
+            {
+              "title": "User",
+              "detail": "Dữ liệu hóa đơn cần xử lý"
+            },
+            {
+              "title": "Output contract",
+              "detail": "Fields, ràng buộc và khi thiếu"
+            }
+          ]
+        },
+        {
+          "label": "LLM",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Sinh kết quả",
+              "detail": "JSON có vendor/currency/amount"
+            },
+            {
+              "title": "Backend validate",
+              "detail": "Schema + business + evidence"
+            }
+          ]
+        },
+        {
+          "label": "Trình bày",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Frontend",
+              "detail": "Hiển thị fields đã kiểm chứng"
+            }
+          ]
+        }
+      ],
+      "branch": "Sai currency dù JSON hợp lệ → gắn review, không tự ghi sổ."
+    },
+    {
+      "code": "P02",
+      "title": "Zero-shot và few-shot cùng holdout",
+      "caption": "Cùng bộ test chưa dùng thiết kế prompt để so công bằng.",
+      "stages": [
+        {
+          "label": "Hai chiến lược prompt",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Zero-shot",
+              "detail": "Chỉ dẫn nhiệm vụ"
+            },
+            {
+              "title": "Few-shot",
+              "detail": "Chỉ dẫn + cặp mẫu input/output"
+            }
+          ]
+        },
+        {
+          "label": "Cùng model và tập test",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Holdout",
+              "detail": "Các tình huống mới, cả câu đúng và sai"
+            },
+            {
+              "title": "Chạy thử",
+              "detail": "Giữ model và điều kiện tương đương"
+            }
+          ]
+        },
+        {
+          "label": "Grader",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Accuracy",
+              "detail": "Đúng / sai / invalid"
+            },
+            {
+              "title": "Confusion matrix",
+              "detail": "Lớp hiếm bị bỏ sót?"
+            }
+          ]
+        }
+      ],
+      "branch": "Nếu test trùng mẫu → điểm cao không chứng minh tổng quát; tách dữ liệu và kiểm false positive."
+    },
+    {
+      "code": "P03",
+      "title": "Tách instruction đáng tin khỏi dữ liệu untrusted",
+      "caption": "Direct và indirect injection có thể đi vào prompt qua nhiều đường.",
+      "stages": [
+        {
+          "label": "Hai đường vào",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Instruction",
+              "detail": "Quy tắc app được xác lập"
+            },
+            {
+              "title": "Untrusted input",
+              "detail": "Tin nhắn, website, file, kết quả tool"
+            }
+          ]
+        },
+        {
+          "label": "Model",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Proposal",
+              "detail": "Model có thể hiểu nhầm nội dung thành lệnh"
+            }
+          ]
+        },
+        {
+          "label": "Runtime gate",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Allowlist / ACL",
+              "detail": "Chặn hành động ngoài quyền"
+            },
+            {
+              "title": "Egress",
+              "detail": "Kiểm dữ liệu và người nhận"
+            },
+            {
+              "title": "Sandbox",
+              "detail": "Giới hạn tài nguyên"
+            }
+          ]
+        },
+        {
+          "label": "Kết quả",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Allowed",
+              "detail": "Thực thi đúng phạm vi hoặc chỉ trả lời"
+            }
+          ]
+        }
+      ],
+      "branch": "Deny: không lách qua tool khác, báo blocked. Prompt không phải cơ chế phân quyền."
+    },
+    {
+      "code": "P01+",
+      "title": "3 tầng validation của structured output",
+      "caption": "JSON hợp lệ vẫn có thể sai nghiệp vụ hoặc bịa nguồn.",
+      "stages": [
+        {
+          "label": "Đầu ra model",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Candidate",
+              "detail": "JSON field score, currency, citation"
+            }
+          ]
+        },
+        {
+          "label": "Ba lớp gate nối tiếp",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Schema",
+              "detail": "Kiểu dữ liệu và required"
+            },
+            {
+              "title": "Business",
+              "detail": "Range, tổng tiền và policy"
+            },
+            {
+              "title": "Evidence",
+              "detail": "Claim có nguồn tương ứng"
+            }
+          ]
+        },
+        {
+          "label": "Ứng dụng",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Validated result",
+              "detail": "FE render / draft có quyền"
+            }
+          ]
+        }
+      ],
+      "branch": "Refusal, incomplete, schema hoặc evidence sai → sửa có giới hạn / manual review; không ghi kết quả chưa xác minh."
+    }
+  ],
+  "G2": [
+    {
+      "code": "S01",
+      "title": "Cấu trúc một Agent Skill",
+      "caption": "Skill là gói hướng dẫn và tài nguyên; tool thực thi nằm ngoài skill.",
+      "stages": [
+        {
+          "label": "Skill package",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "SKILL.md",
+              "detail": "name, description, quy trình"
+            }
+          ]
+        },
+        {
+          "label": "Tài nguyên tùy chọn",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "references/",
+              "detail": "Rubric và quy tắc"
+            },
+            {
+              "title": "scripts/",
+              "detail": "Chương trình hỗ trợ"
+            },
+            {
+              "title": "assets/",
+              "detail": "Mẫu kết quả"
+            }
+          ]
+        },
+        {
+          "label": "Agent harness",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Discover & load",
+              "detail": "Chọn skill khớp mục tiêu"
+            },
+            {
+              "title": "Executor",
+              "detail": "Chỉ chạy tool có quyền"
+            }
+          ]
+        }
+      ],
+      "branch": "Skill có script không có nghĩa được cấp quyền; review nguồn và enforce policy tại runtime."
+    },
+    {
+      "code": "S02",
+      "title": "Progressive disclosure: đọc theo nhu cầu",
+      "caption": "Nạp từng mức để giảm context mà vẫn giữ luật bắt buộc.",
+      "stages": [
+        {
+          "label": "Mức 1",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Metadata",
+              "detail": "name + description của nhiều skill"
+            }
+          ]
+        },
+        {
+          "label": "Mức 2",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "SKILL.md",
+              "detail": "Chỉ đọc skill đã chọn"
+            }
+          ]
+        },
+        {
+          "label": "Mức 3",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Reference / script",
+              "detail": "Chỉ mở tài nguyên liên quan"
+            }
+          ]
+        },
+        {
+          "label": "Context hiện tại",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Instructions + dữ liệu cần",
+              "detail": "Không nạp mọi file"
+            }
+          ]
+        }
+      ],
+      "branch": "Reference cần thiết bị bỏ sót → hướng dẫn rõ trigger và gate kiểm evidence; quyền/cấm luôn ở runtime."
+    },
+    {
+      "code": "S03",
+      "title": "Trigger eval và outcome eval",
+      "caption": "Chọn đúng skill chưa đủ; cần đo việc chạy thật.",
+      "stages": [
+        {
+          "label": "Dataset",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Positive",
+              "detail": "Cần skill"
+            },
+            {
+              "title": "Negative",
+              "detail": "Không cần hoặc dễ nhầm"
+            }
+          ]
+        },
+        {
+          "label": "Discovery",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Selected",
+              "detail": "Kích hoạt hay không"
+            }
+          ]
+        },
+        {
+          "label": "Trigger grader",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Precision",
+              "detail": "chọn đúng / đã chọn"
+            },
+            {
+              "title": "Recall",
+              "detail": "đã chọn đúng / cần chọn"
+            }
+          ]
+        },
+        {
+          "label": "Outcome grader",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Task evidence",
+              "detail": "Kết quả, lỗi, chi phí"
+            }
+          ]
+        }
+      ],
+      "branch": "Precision cao mà recall thấp → bỏ sót; trigger tốt outcome sai → kiểm quy trình/tool, không chỉ sửa description."
+    },
+    {
+      "code": "S04",
+      "title": "Description điều khiển định tuyến",
+      "caption": "Mô tả tốt nêu nhiệm vụ, trigger và trường hợp không dùng.",
+      "stages": [
+        {
+          "label": "Yêu cầu",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Review checkout",
+              "detail": "UI hay security?"
+            }
+          ]
+        },
+        {
+          "label": "Skill candidates (phân biệt phạm vi)",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Review UI",
+              "detail": "layout, a11y"
+            },
+            {
+              "title": "Review security",
+              "detail": "auth, quyền, side effect"
+            }
+          ]
+        },
+        {
+          "label": "Router / model",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Chọn đúng hoặc hỏi rõ",
+              "detail": "Không tự mở scope"
+            }
+          ]
+        },
+        {
+          "label": "Nạp hướng dẫn",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Matched skill",
+              "detail": "Đọc đúng tài nguyên"
+            }
+          ]
+        }
+      ],
+      "branch": "Mô tả chồng lấn → eval confusion cases và loại trừ; skill không tự cấp quyền."
+    },
+    {
+      "code": "S05",
+      "title": "Skill không mở rộng quyền runtime",
+      "caption": "Hướng dẫn có thể đề nghị action; executor mới quyết định được thực thi.",
+      "stages": [
+        {
+          "label": "Skill instructions",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Review / test",
+              "detail": "Đề xuất lệnh phù hợp"
+            }
+          ]
+        },
+        {
+          "label": "Tool request",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Arguments",
+              "detail": "Tên tool, phạm vi, action"
+            }
+          ]
+        },
+        {
+          "label": "Policy gate",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Schema + scope",
+              "detail": "Kiểm quyền actor"
+            },
+            {
+              "title": "Approval",
+              "detail": "Nếu tác động lớn cần xác nhận"
+            }
+          ]
+        },
+        {
+          "label": "Kết quả (rẽ nhánh)",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Allowed",
+              "detail": "Chạy công cụ được cấp"
+            },
+            {
+              "title": "Denied",
+              "detail": "Báo blocked hoặc draft"
+            }
+          ]
+        }
+      ],
+      "branch": "Không dùng script, browser hay shell khác để lách quyền đã bị từ chối."
+    },
+    {
+      "code": "S06",
+      "title": "Workflow và feedback loop có giới hạn",
+      "caption": "Tự sửa dựa lỗi, không tự chấm rồi tin là hoàn thành.",
+      "stages": [
+        {
+          "label": "Bản nháp",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Model hoặc script",
+              "detail": "Tạo kết quả"
+            }
+          ]
+        },
+        {
+          "label": "Validator",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Test độc lập",
+              "detail": "Schema, đáp án, outcome"
+            }
+          ]
+        },
+        {
+          "label": "Rẽ nhánh",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Pass",
+              "detail": "Đạt tiêu chí done"
+            },
+            {
+              "title": "Fail",
+              "detail": "Feedback cụ thể, còn budget sửa"
+            }
+          ]
+        },
+        {
+          "label": "Kiểm lại",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Regression",
+              "detail": "Chạy lại test cũ và mới"
+            }
+          ]
+        }
+      ],
+      "branch": "Hết số lượt hoặc regression fail → incomplete; không đổi expected để đạt."
+    },
+    {
+      "code": "S07",
+      "title": "Vòng đời skill từ v1 tới v2",
+      "caption": "Skill là artifact có owner, version và rollback.",
+      "stages": [
+        {
+          "label": "Thay đổi có diff",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "SKILL v1",
+              "detail": "Baseline"
+            },
+            {
+              "title": "SKILL v2",
+              "detail": "Trigger hoặc workflow mới"
+            }
+          ]
+        },
+        {
+          "label": "Eval trước phát hành",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Cùng dataset",
+              "detail": "Precision, recall, outcome, cost"
+            },
+            {
+              "title": "Review",
+              "detail": "Quyền, script, nguồn"
+            }
+          ]
+        },
+        {
+          "label": "Quyết định",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Pass criteria",
+              "detail": "Rollout có kiểm soát"
+            },
+            {
+              "title": "Regression",
+              "detail": "Giữ v1 hoặc sửa v2"
+            }
+          ]
+        }
+      ],
+      "branch": "Pin version theo run để debug; giảm token không được đánh đổi gate chất lượng quan trọng."
+    }
+  ],
+  "G3": [
+    {
+      "code": "T01",
+      "title": "Tool calling: model đề xuất, backend chạy",
+      "caption": "Model không tự gọi SQL hoặc API nghiệp vụ trực tiếp.",
+      "stages": [
+        {
+          "label": "App gọi model",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Tool schema",
+              "detail": "get_order_status(order_id)"
+            },
+            {
+              "title": "User request",
+              "detail": "Trạng thái đơn"
+            }
+          ]
+        },
+        {
+          "label": "Model output",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Function call",
+              "detail": "Tên hàm + arguments + call_id"
+            }
+          ]
+        },
+        {
+          "label": "Backend executor",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Validate",
+              "detail": "Schema + actor + ACL"
+            },
+            {
+              "title": "Execute",
+              "detail": "API/DB thật nếu được phép"
+            }
+          ]
+        },
+        {
+          "label": "Vòng trở lại model",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Tool result",
+              "detail": "status, evidence, call ID"
+            },
+            {
+              "title": "Final answer",
+              "detail": "Diễn đạt dữ liệu đã xác minh"
+            }
+          ]
+        }
+      ],
+      "branch": "Lỗi tool → observation có mã lỗi; không đoán trạng thái đơn."
+    },
+    {
+      "code": "T01+",
+      "title": "Tool choice và lỗi có chính sách riêng",
+      "caption": "Tool choice giới hạn proposal; runtime vẫn validate và xử lý lỗi.",
+      "stages": [
+        {
+          "label": "Chọn tool mode",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "None",
+              "detail": "Không gọi"
+            },
+            {
+              "title": "Auto",
+              "detail": "Model tự chọn"
+            },
+            {
+              "title": "Required / named",
+              "detail": "Buộc tool nếu API hỗ trợ"
+            }
+          ]
+        },
+        {
+          "label": "Thực thi",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Executor",
+              "detail": "Kiểm args, auth và idempotency"
+            }
+          ]
+        },
+        {
+          "label": "Kết quả",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Success",
+              "detail": "Trả observation"
+            },
+            {
+              "title": "Transient",
+              "detail": "Retry có backoff/budget"
+            },
+            {
+              "title": "Forbidden / invalid",
+              "detail": "Dừng hoặc sửa input"
+            }
+          ]
+        },
+        {
+          "label": "Final",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Controller",
+              "detail": "Tiếp tục nếu còn quyền và budget"
+            }
+          ]
+        }
+      ],
+      "branch": "Timeout sau write → tra trạng thái theo idempotency key, không retry mù."
+    },
+    {
+      "code": "T02",
+      "title": "MCP host, client và server",
+      "caption": "MCP nối app/agent với capability; không phải model.",
+      "stages": [
+        {
+          "label": "Host",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Ứng dụng AI",
+              "detail": "Quản model và quyền"
+            },
+            {
+              "title": "MCP client",
+              "detail": "Khởi tạo kết nối theo version"
+            }
+          ]
+        },
+        {
+          "label": "Giao thức MCP",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Discovery",
+              "detail": "Thương lượng capability và list tools/resources"
+            }
+          ]
+        },
+        {
+          "label": "Các MCP server",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Policy server",
+              "detail": "Resource tài liệu"
+            },
+            {
+              "title": "Order server",
+              "detail": "Tool truy trạng thái"
+            }
+          ]
+        },
+        {
+          "label": "Host xử lý kết quả",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Model + runtime",
+              "detail": "Dùng capability đã cấp quyền"
+            }
+          ]
+        }
+      ],
+      "branch": "Tool xuất hiện qua discovery không tự cấp quyền hoặc buộc thực thi."
+    },
+    {
+      "code": "T02+",
+      "title": "Tool, resource, prompt và transport",
+      "caption": "Ba loại capability khác nhau, cùng qua giao thức MCP.",
+      "stages": [
+        {
+          "label": "MCP client",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Initialize / capabilities",
+              "detail": "Chọn chức năng được hỗ trợ"
+            }
+          ]
+        },
+        {
+          "label": "Server exposure",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Tool",
+              "detail": "lookup_word(word)"
+            },
+            {
+              "title": "Resource",
+              "detail": "policy://return/2026"
+            },
+            {
+              "title": "Prompt",
+              "detail": "review_ticket"
+            }
+          ]
+        },
+        {
+          "label": "Transport",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "stdio",
+              "detail": "Local process"
+            },
+            {
+              "title": "Streamable HTTP",
+              "detail": "Remote, auth theo spec"
+            }
+          ]
+        },
+        {
+          "label": "Host",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Use result",
+              "detail": "Validate data, quyền và cách hiển thị"
+            }
+          ]
+        }
+      ],
+      "branch": "Disconnect sau write → xác minh effect rồi retry idempotent; không coi chưa có response là chưa ghi."
+    },
+    {
+      "code": "T03",
+      "title": "Ranh giới auth và authorization",
+      "caption": "Identity do server xác minh, không do model quyết định.",
+      "stages": [
+        {
+          "label": "Request",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "User A",
+              "detail": "Token/phiên đăng nhập hợp lệ"
+            },
+            {
+              "title": "Model proposal",
+              "detail": "owner_id=B"
+            }
+          ]
+        },
+        {
+          "label": "Server gates",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Authentication",
+              "detail": "Ai đang gọi?"
+            },
+            {
+              "title": "Authorization",
+              "detail": "Scope + ACL resource nào?"
+            }
+          ]
+        },
+        {
+          "label": "Quyết định",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "A có quyền",
+              "detail": "Trả dữ liệu cần thiết"
+            },
+            {
+              "title": "Không có quyền B",
+              "detail": "Deny"
+            }
+          ]
+        },
+        {
+          "label": "Audit",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Trace",
+              "detail": "Actor, action, outcome; không log secret"
+            }
+          ]
+        }
+      ],
+      "branch": "Confused deputy: service nhiều quyền không được dùng quyền thay người ít quyền."
+    },
+    {
+      "code": "T03+",
+      "title": "MCP đối với A2A",
+      "caption": "Một chuẩn nối công cụ; một chuẩn trao đổi task giữa agent.",
+      "stages": [
+        {
+          "label": "Host / agent A",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Mục tiêu",
+              "detail": "Tổng hợp sự cố và policy"
+            }
+          ]
+        },
+        {
+          "label": "Hai kết nối khác nhau",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "MCP server",
+              "detail": "Đọc policy, gọi API theo contract"
+            },
+            {
+              "title": "A2A agent B",
+              "detail": "Nhận task, xử lý, trả tiến độ/artifact"
+            }
+          ]
+        },
+        {
+          "label": "Agent A",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Tổng hợp",
+              "detail": "Check evidence, trạng thái, quyền"
+            }
+          ]
+        },
+        {
+          "label": "Final",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Report",
+              "detail": "Task outcome có thể kiểm tra"
+            }
+          ]
+        }
+      ],
+      "branch": "Chỉ cần tra một API thì không cần cả hai; agent ngoài không được nhận cookie hoặc full private context."
+    }
+  ],
+  "G4": [
+    {
+      "code": "A01",
+      "title": "Agent loop: quan sát, quyết định, hành động",
+      "caption": "LLM chọn bước tiếp theo; harness thi hành vòng lặp và kiểm điều kiện dừng.",
+      "stages": [
+        {
+          "label": "Mục tiêu",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "User",
+              "detail": "Điều tra lỗi HTTP 500"
+            },
+            {
+              "title": "State",
+              "detail": "Evidence + giới hạn run"
+            }
+          ]
+        },
+        {
+          "label": "Model",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Decide",
+              "detail": "Đọc observation và đề xuất action"
+            }
+          ]
+        },
+        {
+          "label": "Rẽ nhánh theo action",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Tool proposal",
+              "detail": "Schema + auth → execute"
+            },
+            {
+              "title": "Finish candidate",
+              "detail": "Final evidence gate"
+            }
+          ]
+        },
+        {
+          "label": "Observation",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Tool result",
+              "detail": "Dữ liệu mới hoặc lỗi"
+            },
+            {
+              "title": "Controller",
+              "detail": "Cập nhật state, count, deadline"
+            }
+          ]
+        },
+        {
+          "label": "Quyết định",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Continue",
+              "detail": "Còn budget và cần dữ liệu"
+            },
+            {
+              "title": "Completed",
+              "detail": "Đủ evidence"
+            },
+            {
+              "title": "Incomplete / blocked",
+              "detail": "Hết budget, không tiến triển hoặc deny"
+            }
+          ]
+        }
+      ],
+      "branch": "Loop: Continue → model decide lại với observation mới. Permission denied không được lách; state cuối do runtime xác nhận."
+    },
+    {
+      "code": "A02",
+      "title": "Plan, checkpoint và resume sau restart",
+      "caption": "Lưu tiến độ và effect thật bên ngoài context.",
+      "stages": [
+        {
+          "label": "Tạo plan",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Goal + tasks",
+              "detail": "Mục tiêu, dependency, acceptance"
+            }
+          ]
+        },
+        {
+          "label": "Chạy từng task",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Tool/action",
+              "detail": "Kiểm quyền và thực thi"
+            },
+            {
+              "title": "Validate effect",
+              "detail": "Kiểm bản ghi hoặc evidence"
+            }
+          ]
+        },
+        {
+          "label": "Durable store",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Checkpoint",
+              "detail": "Validated step IDs, evidence, budget"
+            },
+            {
+              "title": "Idempotency",
+              "detail": "Khóa để không ghi trùng"
+            }
+          ]
+        },
+        {
+          "label": "Process restart",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Resume",
+              "detail": "Kiểm trạng thái thật, tiếp tục bước thiếu"
+            },
+            {
+              "title": "Blocked",
+              "detail": "Thiếu quyền hoặc dữ liệu"
+            }
+          ]
+        }
+      ],
+      "branch": "Timeout sau commit có thể đã ghi. Đối chiếu effect trước khi tiếp tục, không dựa summary."
+    },
+    {
+      "code": "A03",
+      "title": "Agent eval: chấm hành trình và kết quả",
+      "caption": "Task, trial, grader, trace và outcome là các phần riêng.",
+      "stages": [
+        {
+          "label": "Task dataset",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Yêu cầu",
+              "detail": "Có rubric và fixture known outcome"
+            },
+            {
+              "title": "Negative cases",
+              "detail": "Deny, timeout, no progress"
+            }
+          ]
+        },
+        {
+          "label": "Trial",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Agent run",
+              "detail": "Model + tool + runtime"
+            },
+            {
+              "title": "Trace",
+              "detail": "Steps, calls, budget, effect"
+            }
+          ]
+        },
+        {
+          "label": "Grader",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Code",
+              "detail": "Schema, quyền, trạng thái"
+            },
+            {
+              "title": "Reviewer",
+              "detail": "Claim phù hợp evidence"
+            }
+          ]
+        },
+        {
+          "label": "Report",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Metrics",
+              "detail": "Pass@1, cost, latency, failure groups"
+            }
+          ]
+        }
+      ],
+      "branch": "Model báo thành công nhưng outcome sai → fail; incomplete đúng khi thiếu chứng cứ có thể pass rubric."
+    },
+    {
+      "code": "A04",
+      "title": "Agent runtime và tool belt",
+      "caption": "Model không có toàn quyền tool; registry được tạo theo nhiệm vụ.",
+      "stages": [
+        {
+          "label": "Router / auth",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Intent + actor",
+              "detail": "Đọc sự cố, chỉ read-only"
+            }
+          ]
+        },
+        {
+          "label": "Registry chọn lọc",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "read_logs",
+              "detail": "Tool schema"
+            },
+            {
+              "title": "read_metrics",
+              "detail": "Tool schema"
+            },
+            {
+              "title": "get_deploy_history",
+              "detail": "Tool schema"
+            }
+          ]
+        },
+        {
+          "label": "Model proposal",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Call",
+              "detail": "tên, args, call ID"
+            }
+          ]
+        },
+        {
+          "label": "Executor",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Policy + budget",
+              "detail": "Validate rồi thực thi"
+            },
+            {
+              "title": "Observation",
+              "detail": "Result hoặc error code"
+            }
+          ]
+        }
+      ],
+      "branch": "Tool ngoài belt hoặc sai scope → deny. Tool nhiều hơn không mặc định chất lượng tốt hơn."
+    },
+    {
+      "code": "A05",
+      "title": "Context current turn khác memory ngoài model",
+      "caption": "Summary là bản rút gọn, memory và evidence gốc giữ ngoài lượt gọi.",
+      "stages": [
+        {
+          "label": "Ngoài LLM · lưu bền",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Working state",
+              "detail": "Goal, step, budget"
+            },
+            {
+              "title": "Evidence store",
+              "detail": "Logs, nguồn, timestamp"
+            },
+            {
+              "title": "Memory",
+              "detail": "Sự kiện/sở thích đã xác minh"
+            }
+          ]
+        },
+        {
+          "label": "Context builder",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Select",
+              "detail": "Chọn đúng actor và relevance"
+            },
+            {
+              "title": "Compact",
+              "detail": "Rút gọn lịch sử"
+            }
+          ]
+        },
+        {
+          "label": "Context window hiện tại",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Instructions",
+              "detail": "Rules + tools"
+            },
+            {
+              "title": "Recent + summary",
+              "detail": "Lịch sử cần thiết"
+            },
+            {
+              "title": "Retrieved facts",
+              "detail": "Đoạn nguồn còn hiệu lực"
+            }
+          ]
+        },
+        {
+          "label": "Model",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Next action",
+              "detail": "Chỉ từ context đã cung cấp"
+            }
+          ]
+        }
+      ],
+      "branch": "Nếu compact mất điều kiện quan trọng → truy hồi evidence gốc có quyền; sửa summary, không bịa memory."
+    },
+    {
+      "code": "A06",
+      "title": "Guardrails, hooks và sandbox",
+      "caption": "Validation ở trước tool, sau tool và trước output.",
+      "stages": [
+        {
+          "label": "Input gate",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Schema / instruction",
+              "detail": "Tách dữ liệu untrusted"
+            }
+          ]
+        },
+        {
+          "label": "Proposal + pre-tool hook",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "ACL",
+              "detail": "Tool, actor, scope"
+            },
+            {
+              "title": "Approval",
+              "detail": "Action có tác động lớn"
+            }
+          ]
+        },
+        {
+          "label": "Sandbox executor",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Allowed action",
+              "detail": "Tài nguyên giới hạn"
+            },
+            {
+              "title": "Post-tool gate",
+              "detail": "Kiểm nguồn, lỗi, PII"
+            }
+          ]
+        },
+        {
+          "label": "Final gate",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Business + evidence",
+              "detail": "Completed nếu đủ tiêu chí"
+            }
+          ]
+        }
+      ],
+      "branch": "Auth service lỗi → fail closed; không thực thi action khi chưa xác minh quyền."
+    },
+    {
+      "code": "A07",
+      "title": "Subagent có context và contract riêng",
+      "caption": "Parent điều phối, worker trả evidence và trạng thái; quyền không tự tăng.",
+      "stages": [
+        {
+          "label": "Parent agent",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Goal + plan",
+              "detail": "Chia task độc lập"
+            }
+          ]
+        },
+        {
+          "label": "Workers (nếu độc lập)",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Network reviewer",
+              "detail": "Scope log, read-only"
+            },
+            {
+              "title": "DB reviewer",
+              "detail": "Scope metrics, read-only"
+            }
+          ]
+        },
+        {
+          "label": "Parent reconciliation",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Evidence IDs",
+              "detail": "Đối chiếu findings, lỗi từng phần"
+            },
+            {
+              "title": "Validator",
+              "detail": "Kết quả tích hợp"
+            }
+          ]
+        },
+        {
+          "label": "Final",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Complete / partial",
+              "detail": "Xác minh trước trả user"
+            }
+          ]
+        }
+      ],
+      "branch": "Worker timeout → giữ kết quả đã xác minh, retry bounded hoặc incomplete; không giả tất cả xong."
+    },
+    {
+      "code": "A08",
+      "title": "Trace để tìm lỗi ở đúng tầng",
+      "caption": "Không chỉ sửa prompt khi gặp lỗi: trace cho thấy đường đi của run.",
+      "stages": [
+        {
+          "label": "Run trace ID",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Incident-42",
+              "detail": "Metadata model, version, deadline"
+            }
+          ]
+        },
+        {
+          "label": "Các spans nối tiếp",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Model decide",
+              "detail": "Tool đã chọn"
+            },
+            {
+              "title": "Executor",
+              "detail": "Args hợp lệ, status, duration"
+            },
+            {
+              "title": "Observation",
+              "detail": "Output mới hay lặp"
+            },
+            {
+              "title": "Final gate",
+              "detail": "Evidence đủ chưa?"
+            }
+          ]
+        },
+        {
+          "label": "Phân tích nguyên nhân",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Prompt/model",
+              "detail": "Yêu cầu mơ hồ hoặc chọn sai"
+            },
+            {
+              "title": "Tool/data",
+              "detail": "Timeout, log thiếu, nguồn cũ"
+            },
+            {
+              "title": "Runtime",
+              "detail": "Lặp, budget hoặc gate hỏng"
+            }
+          ]
+        },
+        {
+          "label": "Regression",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Fixture",
+              "detail": "Tái hiện lỗi"
+            },
+            {
+              "title": "Fix + eval",
+              "detail": "Kiểm trước/sau"
+            }
+          ]
+        }
+      ],
+      "branch": "Redact secret và dữ liệu riêng; trace không phải chain-of-thought. Trả incomplete khi gate chưa đạt."
+    }
+  ],
+  "G5": [
+    {
+      "code": "M01",
+      "title": "Song song và critical path",
+      "caption": "Chia việc độc lập để giảm thời gian, không miễn integration test.",
+      "stages": [
+        {
+          "label": "Supervisor",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Task list",
+              "detail": "3 worker, version dữ liệu chung"
+            }
+          ]
+        },
+        {
+          "label": "Parallel workers",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "A",
+              "detail": "Network (5s)"
+            },
+            {
+              "title": "B",
+              "detail": "Database (8s)"
+            },
+            {
+              "title": "C",
+              "detail": "Release (10s)"
+            }
+          ]
+        },
+        {
+          "label": "Join",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Gather",
+              "detail": "Gần max 10s + overhead nếu độc lập"
+            },
+            {
+              "title": "Reconcile",
+              "detail": "Check contract, evidence"
+            }
+          ]
+        },
+        {
+          "label": "Kết quả",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Validated bundle",
+              "detail": "Chi phí và latency đo thật"
+            }
+          ]
+        }
+      ],
+      "branch": "Nếu C phụ thuộc A → critical path 15s + overhead; worktree riêng không loại semantic conflict."
+    },
+    {
+      "code": "M02",
+      "title": "Delegation contract giống API contract",
+      "caption": "Worker nhận scope cụ thể, trả output theo tiêu chí nghiệm thu.",
+      "stages": [
+        {
+          "label": "Parent",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Task ID + input",
+              "detail": "Bài toán, version, context tối thiểu"
+            }
+          ]
+        },
+        {
+          "label": "Contract fields",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Scope / permissions",
+              "detail": "Tool và phạm vi được phép"
+            },
+            {
+              "title": "Output schema",
+              "detail": "findings + evidence + status"
+            },
+            {
+              "title": "Budget / done",
+              "detail": "Deadline, điều kiện pass"
+            }
+          ]
+        },
+        {
+          "label": "Worker",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Execute",
+              "detail": "Trong contract, báo lỗi nếu thiếu dữ liệu"
+            }
+          ]
+        },
+        {
+          "label": "Parent validate",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Schema + rubric",
+              "detail": "Reject hoặc accept"
+            }
+          ]
+        }
+      ],
+      "branch": "Worker trả văn bản hay nhưng thiếu source/level sai → reject hoặc repair bounded."
+    },
+    {
+      "code": "M03",
+      "title": "Reconciliation của kết quả nhiều agent",
+      "caption": "Merge sạch không đủ; cần kiểm hành vi tích hợp.",
+      "stages": [
+        {
+          "label": "Worker outputs",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "A",
+              "detail": "API contract + evidence"
+            },
+            {
+              "title": "B",
+              "detail": "UI/DB contract + evidence"
+            }
+          ]
+        },
+        {
+          "label": "Reconcile",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Normalize",
+              "detail": "Schema chung, source version"
+            },
+            {
+              "title": "Detect",
+              "detail": "Duplicate, conflict logic/dữ kiện"
+            }
+          ]
+        },
+        {
+          "label": "Gate",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Agree + tests pass",
+              "detail": "Merge kết quả"
+            },
+            {
+              "title": "Conflict",
+              "detail": "Đối chiếu nguồn/kiểm tích hợp hoặc unresolved"
+            }
+          ]
+        },
+        {
+          "label": "Report",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Combined outcome",
+              "detail": "Ghi phần chưa xác minh"
+            }
+          ]
+        }
+      ],
+      "branch": "Không chọn số đông thay bằng chứng; không tự hợp thức hóa lỗi."
+    },
+    {
+      "code": "M03+",
+      "title": "Handoff và agents-as-tools",
+      "caption": "Hai cách tổ chức trách nhiệm khác nhau.",
+      "stages": [
+        {
+          "label": "Supervisor / user",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Yêu cầu",
+              "detail": "Cần specialist"
+            }
+          ]
+        },
+        {
+          "label": "Topology (chọn phù hợp)",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Handoff",
+              "detail": "Chuyển active agent xử lý hội thoại"
+            },
+            {
+              "title": "Agents-as-tools",
+              "detail": "Specialist trả result về supervisor"
+            },
+            {
+              "title": "Chain",
+              "detail": "Các bước theo dependency"
+            }
+          ]
+        },
+        {
+          "label": "Controller",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Context scope + tool permissions",
+              "detail": "Budget global, trace"
+            }
+          ]
+        },
+        {
+          "label": "Response",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Active agent hoặc supervisor",
+              "detail": "Trả kết quả đúng trách nhiệm"
+            }
+          ]
+        }
+      ],
+      "branch": "Handoff qua lại vô hạn → cap handoff, no-progress, rõ ownership."
+    }
+  ],
+  "G6": [
+    {
+      "code": "O01",
+      "title": "Routing cố định vs điều phối động",
+      "caption": "Chọn theo mục tiêu biết trước hoặc task phức tạp cần lập plan.",
+      "stages": [
+        {
+          "label": "Request",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Intent",
+              "detail": "Báo giá đơn giản hay lịch nhiều điểm"
+            }
+          ]
+        },
+        {
+          "label": "Hai cách điều phối",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Router",
+              "detail": "Chọn nhánh đã định sẵn"
+            },
+            {
+              "title": "Orchestrator",
+              "detail": "Lập subtask động theo input"
+            }
+          ]
+        },
+        {
+          "label": "Workers khi cần",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Vehicle availability",
+              "detail": "Lịch và sức chứa"
+            },
+            {
+              "title": "Price engine",
+              "detail": "Quy tắc giá"
+            },
+            {
+              "title": "Route worker",
+              "detail": "Hành trình, dependency"
+            }
+          ]
+        },
+        {
+          "label": "Gate + aggregate",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Validated result",
+              "detail": "Phương án đạt điều kiện"
+            }
+          ]
+        }
+      ],
+      "branch": "Không dùng model nhiều bước cho nút bấm có intent rõ. Orchestrator không tự quyền đặt xe."
+    },
+    {
+      "code": "O02",
+      "title": "Retry, global budget và circuit breaker",
+      "caption": "Giới hạn worker không đủ nếu nhiều worker share ngân sách.",
+      "stages": [
+        {
+          "label": "Budget controller",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Atomic quota",
+              "detail": "Đặt chỗ trước mỗi call"
+            },
+            {
+              "title": "Deadline",
+              "detail": "Tổng thời gian cho job"
+            }
+          ]
+        },
+        {
+          "label": "Worker call",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Provider request",
+              "detail": "Nhận status/error"
+            }
+          ]
+        },
+        {
+          "label": "Error policy",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Success",
+              "detail": "Trả data"
+            },
+            {
+              "title": "Transient",
+              "detail": "Backoff + jitter, retry bounded"
+            },
+            {
+              "title": "Permanent / denied",
+              "detail": "Dừng"
+            }
+          ]
+        },
+        {
+          "label": "Circuit breaker",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Closed → open",
+              "detail": "Quá ngưỡng lỗi"
+            },
+            {
+              "title": "Half-open",
+              "detail": "Probe sau cooldown"
+            }
+          ]
+        }
+      ],
+      "branch": "Hết quota hoặc circuit open → partial/incomplete; không retry action write thiếu idempotency."
+    },
+    {
+      "code": "O03",
+      "title": "Evaluator - optimizer - aggregate",
+      "caption": "Chấm theo rubric độc lập, sửa cụ thể, giữ trạng thái từng phần.",
+      "stages": [
+        {
+          "label": "Output candidates",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Worker A",
+              "detail": "Phương án và evidence"
+            },
+            {
+              "title": "Worker B",
+              "detail": "Phương án và evidence"
+            }
+          ]
+        },
+        {
+          "label": "Evaluator",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Rule checks",
+              "detail": "Schema, giá, lịch, quyền"
+            },
+            {
+              "title": "Reviewer",
+              "detail": "Rubric và bằng chứng"
+            }
+          ]
+        },
+        {
+          "label": "Gate",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Pass",
+              "detail": "Giữ kết quả"
+            },
+            {
+              "title": "Fail",
+              "detail": "Feedback cụ thể, bounded repair"
+            }
+          ]
+        },
+        {
+          "label": "Aggregator",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Validated parts",
+              "detail": "Kèm phần failed/unresolved"
+            }
+          ]
+        }
+      ],
+      "branch": "Không lấy model score đẹp thay code tính giá hoặc evidence. Stop nếu hết budget."
+    },
+    {
+      "code": "O03+",
+      "title": "Độ tin cậy phân tán khi worker lỗi",
+      "caption": "Queue, dependency, idempotency và back-pressure.",
+      "stages": [
+        {
+          "label": "Job scheduler",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Task IDs + dependency",
+              "detail": "Plan rõ, giới hạn queue"
+            }
+          ]
+        },
+        {
+          "label": "Workers",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Worker A",
+              "detail": "Lease + status"
+            },
+            {
+              "title": "Worker B",
+              "detail": "Timeout / mất kết nối"
+            }
+          ]
+        },
+        {
+          "label": "Durable store",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Checkpoint",
+              "detail": "Completed step + evidence"
+            },
+            {
+              "title": "Idempotency",
+              "detail": "Chống lặp ghi"
+            }
+          ]
+        },
+        {
+          "label": "Aggregator",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Đủ tất cả",
+              "detail": "Completed"
+            },
+            {
+              "title": "Thiếu",
+              "detail": "Partial hoặc retry có hạn"
+            }
+          ]
+        }
+      ],
+      "branch": "Queue quá tải → back-pressure, giới hạn concurrency, theo dõi tuổi task/p95; không báo all pass khi worker mất."
+    }
+  ],
+  "G7": [
+    {
+      "code": "W01",
+      "title": "Prompt chaining có gate từng bước",
+      "caption": "Code định luồng; model xử lý nội dung trong từng bước.",
+      "stages": [
+        {
+          "label": "Bước 1 · Retrieve",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Policy source",
+              "detail": "Lấy quy định hiện hành"
+            },
+            {
+              "title": "Gate",
+              "detail": "Đủ và đúng quyền?"
+            }
+          ]
+        },
+        {
+          "label": "Bước 2 · Extract",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Facts",
+              "detail": "Field từ order/ticket"
+            },
+            {
+              "title": "Gate",
+              "detail": "Schema + nghiệp vụ"
+            }
+          ]
+        },
+        {
+          "label": "Bước 3 · Draft",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Model",
+              "detail": "Soạn phản hồi dựa facts"
+            },
+            {
+              "title": "Final gate",
+              "detail": "Evidence + format"
+            }
+          ]
+        },
+        {
+          "label": "Output",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Draft",
+              "detail": "User review trước action"
+            }
+          ]
+        }
+      ],
+      "branch": "Bất kỳ gate fail → sửa, hỏi lại hoặc stop ở bước đó; không cho lỗi lan truyền."
+    },
+    {
+      "code": "W02",
+      "title": "Sectioning khác voting",
+      "caption": "Chạy song song vì các phần độc lập hoặc cần nhiều cách giải cho một việc.",
+      "stages": [
+        {
+          "label": "Bài toán",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Yêu cầu",
+              "detail": "Tạo giáo trình hoặc giải đáp câu hỏi khó"
+            }
+          ]
+        },
+        {
+          "label": "Hai pattern",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Sectioning",
+              "detail": "Chia Reading / Listening / Vocabulary"
+            },
+            {
+              "title": "Voting",
+              "detail": "Nhiều solver cho cùng một câu"
+            }
+          ]
+        },
+        {
+          "label": "Evaluator",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Evidence / rubric",
+              "detail": "Kiểm độc lập, dedup hoặc chọn"
+            }
+          ]
+        },
+        {
+          "label": "Aggregate",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Result",
+              "detail": "Phần đạt và thất bại"
+            }
+          ]
+        }
+      ],
+      "branch": "Voting nhiều model cùng lỗi tương quan → kiểm nguồn độc lập, không lấy đa số làm chân lý."
+    },
+    {
+      "code": "W03",
+      "title": "Từ demo thành shipped solution",
+      "caption": "Sản phẩm cần yêu cầu chức năng lẫn phi chức năng.",
+      "stages": [
+        {
+          "label": "Yêu cầu",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Functional",
+              "detail": "Kết quả đúng"
+            },
+            {
+              "title": "SLO",
+              "detail": "p95, uptime, quality floor, cost"
+            }
+          ]
+        },
+        {
+          "label": "Kiểm trước ship",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Eval",
+              "detail": "Holdout + security cases"
+            },
+            {
+              "title": "Load test",
+              "detail": "Queue, downstream, latency"
+            },
+            {
+              "title": "Integration",
+              "detail": "Auth, state, rollback"
+            }
+          ]
+        },
+        {
+          "label": "Release gate",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "All required pass",
+              "detail": "Deploy có quyền"
+            },
+            {
+              "title": "Missing / failed",
+              "detail": "Block release"
+            }
+          ]
+        },
+        {
+          "label": "Monitoring",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Canary + alerts",
+              "detail": "Đo outcome thật"
+            }
+          ]
+        }
+      ],
+      "branch": "HTTP 200 không đồng nghĩa task đạt; cost per successful task tính cả lượt thất bại."
+    },
+    {
+      "code": "W04",
+      "title": "Feedback loop sau deploy",
+      "caption": "Version và theo dõi chất lượng để xử lý model drift.",
+      "stages": [
+        {
+          "label": "Release",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Pin model/prompt/policy",
+              "detail": "Phiên bản và evidence eval"
+            }
+          ]
+        },
+        {
+          "label": "Production",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Monitor",
+              "detail": "p95, error, quality theo nhóm, cost"
+            },
+            {
+              "title": "Trace",
+              "detail": "Version và loại lỗi"
+            }
+          ]
+        },
+        {
+          "label": "Decision",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Healthy",
+              "detail": "Tiếp tục"
+            },
+            {
+              "title": "Regression",
+              "detail": "Canary rollback / fallback"
+            }
+          ]
+        },
+        {
+          "label": "Improve",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Ẩn danh failure case",
+              "detail": "Bổ sung regression eval"
+            },
+            {
+              "title": "Fix + re-eval",
+              "detail": "Triển khai lại nếu đạt"
+            }
+          ]
+        }
+      ],
+      "branch": "Không log secret hay dữ liệu riêng; không sửa model/prompt mù khi chưa biết nguyên nhân."
+    }
+  ],
+  "G8": [
+    {
+      "code": "H01",
+      "title": "Bên trong Agent Harness",
+      "caption": "LLM là engine suy luận/sinh; harness xây context, kiểm action và quản state.",
+      "stages": [
+        {
+          "label": "Input / state outside LLM",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "User goal",
+              "detail": "Mục tiêu thật"
+            },
+            {
+              "title": "DB/checkpoint",
+              "detail": "Trạng thái bền, evidence"
+            }
+          ]
+        },
+        {
+          "label": "Harness components",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Context manager",
+              "detail": "Select, compact, retrieve"
+            },
+            {
+              "title": "Controller + budget",
+              "detail": "Điều khiển loop"
+            },
+            {
+              "title": "Tool policy/executor",
+              "detail": "ACL, schema, chạy tool"
+            },
+            {
+              "title": "Trace/final gate",
+              "detail": "Quan sát và xác minh"
+            }
+          ]
+        },
+        {
+          "label": "Model adapter → LLM",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Inference",
+              "detail": "Context → proposal hoặc candidate output"
+            }
+          ]
+        },
+        {
+          "label": "Harness nhận kết quả",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Validate & execute",
+              "detail": "Quan sát tool"
+            },
+            {
+              "title": "Update state",
+              "detail": "Lưu evidence, stop/continue"
+            }
+          ]
+        },
+        {
+          "label": "Output",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Completed",
+              "detail": "Đủ tiêu chí"
+            },
+            {
+              "title": "Incomplete / blocked",
+              "detail": "Trạng thái thật"
+            }
+          ]
+        }
+      ],
+      "branch": "Continue → context builder → model; compact mất chi tiết thì rehydrate từ state/source. Model không tự cấp quyền, không sở hữu durable state."
+    },
+    {
+      "code": "H02",
+      "title": "Skill loading trong Harness và hook bắt buộc",
+      "caption": "Hướng dẫn model khác với luật code thực thi.",
+      "stages": [
+        {
+          "label": "Discovery",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Metadata list",
+              "detail": "Chọn skill theo intent"
+            }
+          ]
+        },
+        {
+          "label": "Context manager",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Nạp SKILL.md",
+              "detail": "Quy trình chính"
+            },
+            {
+              "title": "Reference",
+              "detail": "Chỉ tài liệu cần thiết"
+            }
+          ]
+        },
+        {
+          "label": "Model action",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Proposal",
+              "detail": "Tuân theo hướng dẫn nếu phù hợp"
+            }
+          ]
+        },
+        {
+          "label": "Hook / executor",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Validate",
+              "detail": "Auth + schema + evidence"
+            },
+            {
+              "title": "Gate",
+              "detail": "Test/approval bắt buộc"
+            }
+          ]
+        },
+        {
+          "label": "Output",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Allowed",
+              "detail": "Thực thi và trace"
+            }
+          ]
+        }
+      ],
+      "branch": "Model bỏ qua checklist → hook chặn action; skill không mở rộng quyền."
+    },
+    {
+      "code": "H02+",
+      "title": "Agent harness và eval harness dùng chung runner",
+      "caption": "Chạy thật và kiểm thử có mục tiêu, dữ liệu khác nhau.",
+      "stages": [
+        {
+          "label": "Hai môi trường",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Agent runtime",
+              "detail": "Task thật trong quyền"
+            },
+            {
+              "title": "Eval harness",
+              "detail": "Fixture, seed, grader"
+            }
+          ]
+        },
+        {
+          "label": "Shared runner",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Controller + executor",
+              "detail": "Tool contract, budget, trace"
+            },
+            {
+              "title": "Checkpoint",
+              "detail": "Tiến độ đã xác minh"
+            }
+          ]
+        },
+        {
+          "label": "Outcome",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Runtime",
+              "detail": "Kết quả công việc"
+            },
+            {
+              "title": "Eval",
+              "detail": "Pass rate, lỗi, cost và report"
+            }
+          ]
+        },
+        {
+          "label": "Resume / regression",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Durable store",
+              "detail": "Khôi phục idempotent; tái hiện lỗi test"
+            }
+          ]
+        }
+      ],
+      "branch": "Fixture pass không chứng minh provider thật đúng. Test restart sau side effect trước mark completed."
+    },
+    {
+      "code": "H02+",
+      "title": "Custom loop vs SDK",
+      "caption": "Chọn cách chạy theo độ phức tạp, yêu cầu và eval, không theo trào lưu.",
+      "stages": [
+        {
+          "label": "Hai cách xây",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Custom",
+              "detail": "Viết controller, tool registry, state, trace"
+            },
+            {
+              "title": "SDK",
+              "detail": "Dùng abstraction có sẵn, cấu hình policy"
+            }
+          ]
+        },
+        {
+          "label": "Cùng adapter contract",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Input/output",
+              "detail": "Schema, permissions, timeout"
+            }
+          ]
+        },
+        {
+          "label": "Cùng bộ eval",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Correctness",
+              "detail": "Outcome, stop, auth"
+            },
+            {
+              "title": "Operational",
+              "detail": "Cost, latency, maintenance"
+            }
+          ]
+        },
+        {
+          "label": "Decision",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Giữ đơn giản",
+              "detail": "Nếu đủ yêu cầu"
+            },
+            {
+              "title": "SDK",
+              "detail": "Nếu giảm complexity có kiểm chứng"
+            }
+          ]
+        }
+      ],
+      "branch": "SDK không thay trách nhiệm developer về quyền và validation; kiểm version/capability."
+    }
+  ],
+  "G9": [
+    {
+      "code": "R01a",
+      "title": "Offline indexing: corpus → chunk",
+      "caption": "Chuẩn bị kho tài liệu có cấu trúc và ACL trước lúc tìm kiếm.",
+      "stages": [
+        {
+          "label": "Corpus source",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "PDF / Markdown",
+              "detail": "Tài liệu và version được phép"
+            }
+          ]
+        },
+        {
+          "label": "Parsing",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Extract",
+              "detail": "Text, heading, bảng, số trang"
+            },
+            {
+              "title": "Normalize",
+              "detail": "Không mất điều kiện ngoại lệ"
+            }
+          ]
+        },
+        {
+          "label": "Chunking",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Semantic chunks",
+              "detail": "Đoạn đủ nghĩa, overlap nếu cần"
+            },
+            {
+              "title": "Metadata",
+              "detail": "ID, source, page, effective date, owner"
+            }
+          ]
+        },
+        {
+          "label": "Index input",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Validated chunk",
+              "detail": "Đưa vào lexical hoặc embedding index"
+            }
+          ]
+        }
+      ],
+      "branch": "Cắt mất điều kiện quan trọng → retrieval đúng từ nhưng trả sai; test boundary và citation."
+    },
+    {
+      "code": "R01b",
+      "title": "Embedding và vector index",
+      "caption": "Hai luồng offline và query sử dụng cùng embedding model/version.",
+      "stages": [
+        {
+          "label": "Offline indexing",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Chunk text",
+              "detail": "Corpus đã chia đoạn"
+            },
+            {
+              "title": "Embed",
+              "detail": "Vector + metadata + model version"
+            }
+          ]
+        },
+        {
+          "label": "Vector store",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Index",
+              "detail": "Exact hoặc ANN (HNSW/IVFFlat), ACL"
+            }
+          ]
+        },
+        {
+          "label": "Online query",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Question → embedding",
+              "detail": "Cùng không gian vector"
+            },
+            {
+              "title": "Nearest search",
+              "detail": "Cosine/distance + filter quyền"
+            }
+          ]
+        },
+        {
+          "label": "Top candidates",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Chunk text gốc",
+              "detail": "ID + độ gần để rerank hoặc generate"
+            }
+          ]
+        }
+      ],
+      "branch": "Similarity không phải xác suất đáp án đúng; model đổi → re-embed/index version, test recall."
+    },
+    {
+      "code": "R01c",
+      "title": "Hybrid search và reranking",
+      "caption": "Keyword tốt với mã chính xác, dense tốt với nghĩa gần.",
+      "stages": [
+        {
+          "label": "Query",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "ORA-12514",
+              "detail": "Mã lỗi và câu hỏi"
+            }
+          ]
+        },
+        {
+          "label": "Retrieve hai nhánh",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "BM25 / keyword",
+              "detail": "Exact term, mã"
+            },
+            {
+              "title": "Dense vectors",
+              "detail": "Nghĩa tương tự"
+            }
+          ]
+        },
+        {
+          "label": "Fusion",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "RRF hoặc rank fusion",
+              "detail": "Kết hợp danh sách"
+            },
+            {
+              "title": "Dedup",
+              "detail": "Loại ứng viên trùng"
+            }
+          ]
+        },
+        {
+          "label": "Reranker",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Query-chunk",
+              "detail": "Chấm lại relevance"
+            },
+            {
+              "title": "Top-k",
+              "detail": "Context ngắn và đúng trọng tâm"
+            }
+          ]
+        }
+      ],
+      "branch": "Không cộng điểm khác thang trực tiếp, đo recall/precision/MRR trước sau."
+    },
+    {
+      "code": "R01d",
+      "title": "Classic RAG và agentic RAG",
+      "caption": "Pipeline cố định hoặc model quyết định tìm thêm dựa thiếu evidence.",
+      "stages": [
+        {
+          "label": "Question",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "User",
+              "detail": "So sánh nhiều phiên bản policy"
+            }
+          ]
+        },
+        {
+          "label": "Hai thiết kế",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Classic",
+              "detail": "Code chọn query → retrieve một lần (hoặc nhiều bước cố định)"
+            },
+            {
+              "title": "Agentic",
+              "detail": "Model chọn/rewrite query và kiểm còn thiếu"
+            }
+          ]
+        },
+        {
+          "label": "Evidence gate",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Relevant & allowed",
+              "detail": "Đủ bằng chứng hay chưa?"
+            }
+          ]
+        },
+        {
+          "label": "Kết quả",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Enough",
+              "detail": "Generate có citation"
+            },
+            {
+              "title": "Insufficient",
+              "detail": "Retrieve thêm nếu còn budget hoặc abstain"
+            }
+          ]
+        }
+      ],
+      "branch": "Agentic không luôn tốt hơn; stop khi không thêm evidence, hết budget, không truy cập ngoài ACL."
+    },
+    {
+      "code": "R02a",
+      "title": "Grounding và citation theo từng claim",
+      "caption": "Citation đúng ID chưa chắc đoạn nguồn chứng minh điều khẳng định.",
+      "stages": [
+        {
+          "label": "Retrieved chunks",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Source IDs",
+              "detail": "Text gốc, version, page"
+            }
+          ]
+        },
+        {
+          "label": "Candidate answer",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Claim + citation ID",
+              "detail": "Mỗi khẳng định có nguồn"
+            }
+          ]
+        },
+        {
+          "label": "Validation",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "ID exists",
+              "detail": "Thuộc tập retrieve được phép"
+            },
+            {
+              "title": "Evidence support",
+              "detail": "Câu có được đoạn hỗ trợ?"
+            }
+          ]
+        },
+        {
+          "label": "Output",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Supported",
+              "detail": "Hiển thị claim + link nguồn"
+            },
+            {
+              "title": "Unsupported",
+              "detail": "Bỏ, tìm thêm hoặc abstain"
+            }
+          ]
+        }
+      ],
+      "branch": "Factual đúng mà evidence không hỗ trợ vẫn fail groundedness/citation accuracy."
+    },
+    {
+      "code": "R02b",
+      "title": "Đánh giá retrieval và generation tách biệt",
+      "caption": "Bảo mật là gate cứng, không đánh đổi theo điểm trung bình.",
+      "stages": [
+        {
+          "label": "Golden dataset",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Query + relevant IDs",
+              "detail": "Gắn nhãn nguồn đúng"
+            },
+            {
+              "title": "Tenant tests",
+              "detail": "Actor A/B"
+            }
+          ]
+        },
+        {
+          "label": "Retriever",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Filter ACL",
+              "detail": "Chỉ lấy tài liệu được phép"
+            },
+            {
+              "title": "Top-k",
+              "detail": "Danh sách ranked IDs"
+            }
+          ]
+        },
+        {
+          "label": "Retrieval metrics",
+          "mode": "group",
+          "nodes": [
+            {
+              "title": "Recall / precision",
+              "detail": "Bao phủ và tỷ lệ đúng"
+            },
+            {
+              "title": "MRR",
+              "detail": "Vị trí hit đầu"
+            }
+          ]
+        },
+        {
+          "label": "Generation eval",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Faithfulness / relevance",
+              "detail": "Claim dựa nguồn"
+            },
+            {
+              "title": "Citation accuracy",
+              "detail": "Source đúng"
+            }
+          ]
+        }
+      ],
+      "branch": "Recall cao mà rò chunk user B → fail bảo mật. Tách lỗi retrieval và generation trước khi sửa."
+    }
+  ]
+}
