@@ -49,9 +49,16 @@ Lượt này không ghi số lượt gọi, vì route chưa nối tracer. Theo c
 - Playwright `writing-feedback` và `writing-exam`, desktop và mobile, một worker, chạy lại sau khi thiết kế lại giao diện: 25 đạt, 3 bỏ qua theo điều kiện có sẵn của spec. Có 375px, chữ L, nền sáng và tối, axe WCAG 2.1 AA.
 - Axe tìm ra nhãn của dấu lỗi không khớp chữ nhìn thấy (WCAG 2.5.3). Đã sửa.
 
+## Đo thêm trong ngày 27/12
+
+- Router: 30/30 yêu cầu đúng nhánh, 20 lượt gọi, 0,10 USD ([dữ liệu](ai-019-router.json)).
+- Kiểm tra độ khó và chạy thử trên bài dài: 97 lượt gọi cho A và C, 1,97 USD ([báo cáo](ai-019-compare.md)), cộng 12 lượt để tìm lỗi của worker trình độ.
+- Tổng tới nay khoảng 160 trên 450 lượt gọi đã duyệt. Vài lượt gửi từ giao diện không được ghi nên đây là ước tính.
+- Bài dài làm worker trình độ hỏng 2/4 lần vì nhận xét vượt giới hạn mà prompt không nói. Đã sửa cho mọi worker, có test.
+
 ## Chưa kiểm tra
 
-- Vòng sửa của evaluator với model thật: các lượt chấm đã ghi lại đều đạt ngay lần đầu.
+- Vòng sửa của evaluator với model thật: chưa có bản ghi nào cho thấy nó chạy.
 - Kiểm tra server với PostgreSQL dùng một lần, toàn bộ bộ test unit và Playwright tablet.
 - Độ khớp của evaluator với điểm người chấm (40 mẫu) và so sánh A/B/C.
 - Tra từ bằng `find_word`: worker hỗ trợ, nhưng route chưa truyền công cụ này.

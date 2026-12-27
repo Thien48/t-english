@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createLedger } from "@/server/ai/budget";
 import type { AiCallDependencies } from "@/server/ai/call";
 import { aggregate } from "@/server/ai/orchestrator/aggregate";
@@ -8,6 +8,7 @@ import { RunBudget } from "@/server/ai/orchestrator/run-budget";
 import { runWritingFeedback } from "@/server/ai/orchestrator/run";
 import { orchestratorLimits } from "@/server/ai/orchestrator/types";
 import { createFakeProvider, fakeFailure, fakeReply, type FakeStep } from "../support/fake-provider";
+import { instructions } from "@/server/ai/orchestrator/workers";
 
 const model = "claude-sonnet-5-6";
 const source = "Yesterday I go to school and I see my friend.";
@@ -227,4 +228,10 @@ it("does not repeat a correction as a vocabulary note", async () => {
   const { ai } = setup([plan([{ part: "errors", section: 1 }, { part: "vocabulary" }]), errors, notes]);
   const result = await runWritingFeedback({ ai, model, limits: { maxConcurrency: 1 } }, input);
   expect(result.ok && "vocabulary" in result.response && result.response.vocabulary.map(note => note.word)).toEqual(["see"]);
+});
+
+describe("length limits", () => {
+  it("tells every worker how long its notes may be, because a longer answer is thrown away whole", () => {
+    for (const [part, instruction] of Object.entries(instructions)) expect(instruction, part).toMatch(/under \d+ characters/);
+  });
 });

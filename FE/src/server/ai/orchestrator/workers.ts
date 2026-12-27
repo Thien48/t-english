@@ -35,11 +35,12 @@ const safe = (value: string): boolean => !hasHiddenCharacters(value) && !hasLink
 const safeNotes = (values: readonly string[]): boolean => values.every(safe);
 const fixedReprompt = "Invalid or incomplete output. Return exactly the requested JSON shape with safe, brief text. This is your final attempt.";
 const language = { en: "English", vi: "Vietnamese", es: "Spanish" } satisfies Record<FeedbackLocale, string>;
-const instructions = {
-  errors: "Find real mistakes only, never style preferences. A correct text gives an empty corrections list. Quote the smallest exact English substring containing each mistake. Explain why that quote is wrong, then why the English correction is right. Give context only to disambiguate repeated quotes.",
-  level: "Judge the CEFR level of this text by language range and control, not the number of mistakes. Give a concise reason.",
-  upgrade: "Keep exactly the same meaning and facts. Judge this text's CEFR level, then write an English upgrade exactly one level above it; C2 stays C2. Copy each lesson phrase exactly from your upgrade text.",
-  vocabulary: "Suggest a more precise or natural choice for at most five words that are correct but plain or repeated. Never report a grammar, tense, agreement or spelling mistake: another worker does that. Return an empty notes list when nothing is worth changing. When find_word is available, request lookup for candidate words before reporting suggestions. Otherwise report directly.",
+// Every length limit in the schemas above is told to the model with room to spare: an answer over a limit is thrown away whole.
+export const instructions = {
+  errors: "Find real mistakes only, never style preferences. A correct text gives an empty corrections list. Quote the smallest exact English substring containing each mistake. Explain why that quote is wrong, then why the English correction is right. Give context only to disambiguate repeated quotes. Report at most 8 mistakes. Keep each explanation to one or two short sentences, under 250 characters.",
+  level: "Judge the CEFR level of this text by language range and control, not the number of mistakes. Give the reason in two short sentences, under 300 characters in total, about the text only.",
+  upgrade: "Keep exactly the same meaning and facts. Judge this text's CEFR level, then write an English upgrade exactly one level above it; C2 stays C2. Copy each lesson phrase exactly from your upgrade text. Give two or three lessons, each why under 250 characters.",
+  vocabulary: "Suggest a more precise or natural choice for at most five words that are correct but plain or repeated. Never report a grammar, tense, agreement or spelling mistake: another worker does that. Return an empty notes list when nothing is worth changing. When find_word is available, request lookup for candidate words before reporting suggestions. Otherwise report directly. Keep each why under 250 characters.",
 } as const;
 
 function parsePart(part: Task["part"], raw: string, source: string): WorkerValue | "lookup" | null {

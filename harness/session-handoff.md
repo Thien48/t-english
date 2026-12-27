@@ -1,5 +1,11 @@
 # Session handoff
 
+## AI-019 (2026-12-27)
+
+- In progress on `wip/ai-019-engine` (worktree `.claude/worktrees/ai-019-engine`), not merged or pushed. Checklist: `docs/ai-orchestrator-checklist.md`; plan: `docs/plans/orchestrator-g6/README.md`.
+- Waiting for the owner to score 40 samples at `http://localhost:4177` (start: `cd FE && node scripts/evaluator-rating.mjs`). Do not run the evaluator on them, or reveal the key, before all 40 are scored.
+- Then: tune on 16, measure once on 24, write 8 holdout texts, run A, B, C, owner picks 8 pairs, security and UI review, server integration, evidence.
+
 ## AI-016 (2026-12-26)
 
 - Completed on `wip/ai-016`, committed and pushed at the owner's request. Docs: `docs/plans/agent-g4/`, `docs/ai-agent-checklist.md`.

@@ -770,3 +770,9 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 ## 2026-12-26 — AI-016: sửa lỗi từ chối lưu
 
 - Từ chối lưu nay là quyết định cuối (bước `failed` ngay, không hỏi lại). `tsc` và eslint (`src/server/ai`, `tests/unit`) đạt; test AI 407 đạt, 5 trượt (`ai-agent-guard-hook`: `guard.mjs` trong cây làm việc đã bỏ quy tắc ask cho commit/push), 12 bỏ qua. Live `save-denied` 3/3; chưa chạy lại đủ 10 kịch bản. Đo trên nền 23aa09d khi cây chưa sạch; checkout sạch của bản commit: test AI 410 đạt, 12 bỏ qua, typecheck đạt.
+
+## 2026-12-27 — AI-019: orchestrator sửa bài viết (G6)
+
+- Engine, route, giao diện và evaluator đã gộp trên `wip/ai-019-engine`; migration V25, V26 đã áp dụng ở máy cá nhân theo xác nhận của chủ dự án.
+- Dev: một lượt gọi tìm được 94,8% lỗi sau hai lần soạn khó hơn, nên bỏ so phần tìm lỗi theo quy tắc chốt trước. Router 30/30. Worker trình độ hỏng ở bài dài vì giới hạn độ dài không có trong prompt; đã sửa.
+- Chưa chạy: server integration, toàn bộ unit suite, Playwright tablet, hiệu chỉnh evaluator, holdout. Chưa có evidence trong `feature_list.json`.
