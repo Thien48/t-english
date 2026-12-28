@@ -205,3 +205,33 @@
 .deepQuestion { display: grid; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); min-width: 0; }
 .deepQuestion h4 { margin: 0; font-size: 1rem; line-height: 1.6; font-weight: var(--weight-strong); max-width: 76ch; }
 .deepDive .textLink { color: var(--accent); font-weight: var(--weight-medium); }
+
+.auditList { list-style: none; padding: 0; display: grid; gap: var(--space-3); margin: var(--space-3) 0 0; }
+.auditList > li { min-width: 0; border-bottom: 1px solid var(--line); padding: 0 0 var(--space-3); display: grid; gap: var(--space-2); }
+.auditList a { overflow-wrap: anywhere; text-decoration: none; color: var(--accent); }
+.auditBadge { font-size: var(--text-secondary); color: var(--muted); }
+.auditTopics { display: flex; flex-wrap: wrap; gap: 8px; }
+.auditTopics a { min-height: 44px; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: var(--radius-full); padding: 4px 12px; }
+
+/* UI/UX Pro Max: touch-friendly native pressed controls, semantic theme tokens and focus. */
+.comparisonCard { min-width: 0; display: grid; gap: var(--space-4); border: 1px solid var(--line); background: var(--detail); border-radius: var(--radius-panel); padding: clamp(14px, 2.5vw, 24px); }
+.comparisonCard > .kicker { display: flex; align-items: center; gap: 8px; }
+.comparisonCard h3 { font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.35; }
+.comparisonButtons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.comparisonButton { min-width: 0; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text); cursor: pointer; font: inherit; font-weight: var(--weight-strong); line-height: 1.35; text-wrap: balance; transition: background var(--duration-fast), color var(--duration-fast); }
+.comparisonButton svg { flex: none; }
+.comparisonButton[aria-pressed="true"] { background: var(--action); border-color: var(--action); color: var(--on-action); }
+.comparisonButton:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.comparisonButton[aria-pressed="false"]:hover { border-color: var(--accent); background: var(--soft); }
+.comparisonPanel { min-width: 0; display: grid; gap: var(--space-3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-control); padding: clamp(12px, 2vw, 20px); }
+.comparisonPanel h4 { margin: 0; font-size: 1.125rem; line-height: 1.5; }
+.comparisonFlow { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.comparisonFlow li { position: relative; display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--detail); min-height: 48px; }
+.comparisonStep { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--soft); color: var(--accent); font-weight: var(--weight-strong); }
+.comparisonArrow { position: absolute; left: 17px; bottom: -20px; color: var(--accent); }
+.comparisonFacts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.comparisonFacts > div { min-width: 0; padding: 12px; background: var(--detail); border: 1px solid var(--line); border-radius: var(--radius-control); }
+.comparisonFacts strong, .comparisonTakeaway strong { display: block; color: var(--accent); margin-bottom: 5px; }
+.comparisonTakeaway { padding: 12px 14px; border-inline-start: 4px solid var(--action); background: var(--surface); border-radius: var(--radius-control); }
+@media (max-width: 560px) { .comparisonFacts { grid-template-columns: 1fr; } .comparisonButton { font-size: var(--text-secondary); padding: 9px 6px; } }
+@media (prefers-reduced-motion: reduce) { .comparisonButton { transition: none; } }

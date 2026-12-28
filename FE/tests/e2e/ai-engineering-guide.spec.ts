@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import anthropic from "../../src/features/ai-engineering/anthropic-coverage.json";
 
 test("AI handbook is paginated, bookmarkable and readable", async ({ page }, testInfo) => {
   await page.goto("/guest/ai-engineering");
@@ -281,4 +282,66 @@ test("Prompting explains capitalization, exact data case and controlled A/B", as
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await cap.getByRole("heading",{name:/Instruction: ALL CAPS/}).scrollIntoViewIfNeeded();
   await page.screenshot({path:info.outputPath("capitalization.png")});
+});
+
+test("Anthropic audit lists individually reviewed sources and linked lessons", async ({page}, info) => {
+  await page.goto("/guest/ai-engineering");
+  const audit = page.locator("#ai-anthropic-audit");
+  await expect(audit.getByRole("heading", {name:/Knowledge Coverage Audit/})).toBeVisible();
+  await audit.getByText("Danh sách từng nguồn & kết luận",{exact:true}).click();
+  await expect(audit.locator("ul > li")).toHaveCount(73);
+  await expect(audit.getByText("Đã đối chiếu hai cách",{exact:true})).toHaveCount(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await audit.getByRole("heading").scrollIntoViewIfNeeded();
+  await page.screenshot({ path:info.outputPath("anthropic-audit.png") });
+  await audit.getByRole("link",{name:"G9 · Bài 1",exact:true}).first().click();
+  await expect(page.locator("#ai-anthropic")).toContainText("Contextual Retrieval");
+});
+
+test("every mapped Anthropic lesson has sources, flow, practice and a concealed answer", async ({page}, info)=>{
+  for(const card of anthropic.cards) {
+    await page.goto("/guest/ai-engineering?module="+card.module+"&topic="+card.topic+"#ai-anthropic");
+    const panel=page.locator("#ai-anthropic");
+    await expect(panel.getByRole("heading",{name:card.title,exact:true})).toBeVisible();
+    await expect(panel.getByText("Bài lab Python đề xuất",{exact:true})).toBeVisible();
+    await expect(panel.locator("ol li")).toHaveCount(card.flow.length);
+    await expect(panel.locator("ul a")).toHaveCount(card.refs.length);
+    await expect(panel.locator("details")).not.toHaveAttribute("open","");
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    if (card.module==="G9" && card.topic===1) {
+      await panel.getByRole("heading",{name:/Contextual Retrieval/}).scrollIntoViewIfNeeded();
+      await page.screenshot({path:info.outputPath("anthropic-contextual-retrieval.png")});
+      await panel.getByText("Tự suy nghĩ trước · Xem hướng giải",{exact:true}).click();
+      await expect(panel.locator("details")).toHaveAttribute("open","");
+    }
+  }
+});
+
+test("approved comparison switches content for both prompt order and citation modes",async ({page},info)=>{
+  for(const item of [
+    {module:"G1",topic:1,a:"Cache-first",b:"Long-document-first",first:"Ưu tiên phần cố định để cache",second:"Ưu tiên tài liệu trước câu hỏi"},
+    {module:"G9",topic:5,a:"JSON + citation ID",b:"Native Claude Citations",first:"Structured output với citation ID tự thiết kế",second:"Citations native có vị trí nguồn"}
+  ]) {
+    await page.goto("/guest/ai-engineering?module="+item.module+"&topic="+item.topic+"#ai-compare");
+    const comparison=page.locator("#ai-compare");
+    const a=comparison.getByRole("button",{name:item.a,exact:true});
+    const b=comparison.getByRole("button",{name:item.b,exact:true});
+    await expect(a).toHaveAttribute("aria-pressed","true");
+    await expect(comparison.getByRole("heading",{name:item.first})).toBeVisible();
+    await b.focus();
+    await page.keyboard.press("Enter");
+    await expect(b).toHaveAttribute("aria-pressed","true");
+    await expect(a).toHaveAttribute("aria-pressed","false");
+    await expect(comparison.getByRole("heading",{name:item.first})).toHaveCount(0);
+    await expect(comparison.getByRole("heading",{name:item.second})).toBeVisible();
+    expect(await b.evaluate(el=>el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await comparison.getByRole("heading",{name:item.second}).scrollIntoViewIfNeeded();
+    await page.screenshot({path:info.outputPath("comparison-"+item.module+".png")});
+    await a.click();
+    await expect(comparison.getByRole("heading",{name:item.first})).toBeVisible();
+    await page.locator("html").evaluate(el=>el.classList.add("dark"));
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await page.screenshot({path:info.outputPath("comparison-"+item.module+"-dark.png")});
+  }
 });

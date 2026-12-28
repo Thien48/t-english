@@ -11,3 +11,10 @@ Với mỗi thay đổi kiến thức phụ thuộc thời gian/phiên bản (MC
 6. Chỉ publish khi source gate và code gate cùng đạt. Không sửa test để làm pass; lưu các lỗi phát hiện thành regression cases.
 
 Các bài thực hành dùng SDK phiên bản cũ vẫn có giá trị để đọc dự án legacy, nhưng cần ghi đúng phiên bản và không mô tả là best practice của revision hiện hành.
+
+## Knowledge Coverage Audit (bổ sung 2026-12-28)
+- Bắt đầu từ danh sách các topic/DoD, lập inventory nguồn kỹ thuật chính thức (engineering bài viết, developer guides, limitations, troubleshooting, migration) và ghi phạm vi, phiên bản, ngày kiểm.
+- Đọc theo từng nguồn, đối chiếu khái niệm với toàn bộ lý thuyết, ví dụ, sơ đồ, câu hỏi hiện hữu; phân loại đã có/thiếu/khác phạm vi/mâu thuẫn/chưa kiểm. Không dùng số nguồn hay số test UI để tuyên bố coverage tuyệt đối.
+- Chỉ bổ sung khái niệm thiếu khi có nguồn gốc, flow, ví dụ độc lập, câu hỏi và cách thực hành kiểm chứng. Phân biệt nguyên lý chung với API/model/revision riêng.
+- Nếu nguồn không đồng nhất với bài hiện tại, giữ nội dung cũ, mô tả chính xác sự khác biệt và hỏi người học xác nhận trước khi chỉnh claim. Nếu nguồn chưa truy cập được, ghi chưa kiểm.
+- `anthropic-coverage.json` liệt kê 73 nguồn đã tải và phần kỹ thuật liên quan được rà soát: 29 bài bổ sung, 2 nguồn có khác biệt đã được người học xác nhận trình bày song song, 4 nguồn đọc thêm. Không phải toàn bộ website Anthropic hay tất cả model-specific/API reference.

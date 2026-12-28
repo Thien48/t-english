@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { guideHref, resolveGuide } from "@/features/ai-engineering/guide";
 import content from "@/features/ai-engineering/content.json";
 import capitalization from "@/features/ai-engineering/capitalization-study.json";
+import anthropic from "@/features/ai-engineering/anthropic-coverage.json";
+import comparisons from "@/features/ai-engineering/anthropic-comparisons.json";
 import audit from "@/features/ai-engineering/source-audit.json";
 import topicDiagrams from "@/features/ai-engineering/topic-diagrams.json";
 import ladders from "@/features/ai-engineering/question-ladders.json";
@@ -11,6 +13,44 @@ import deep from "@/features/ai-engineering/deep-content.json";
 import diagrams from "@/features/ai-engineering/diagrams.json";
 
 describe("AI engineering guide", () => {
+  it("maps the bounded Anthropic source review to original lessons without replacing them", () => {
+    expect(anthropic.sources).toHaveLength(73);
+    expect(anthropic.cards).toHaveLength(29);
+    expect(new Set(anthropic.sources.map(source => source.id)).size).toBe(anthropic.sources.length);
+    expect(new Set(anthropic.sources.map(source => source.url)).size).toBe(anthropic.sources.length);
+    expect(anthropic.sources.filter(source => source.status === "compared").map(source => source.id)).toEqual(["claude-prompting-best-practices", "citations"]);
+    const ids = new Set(anthropic.sources.map(source => source.id));
+    for (const card of anthropic.cards) {
+      expect(resolveGuide({module: card.module, topic: String(card.topic)})).toBeTruthy();
+      expect(card.what.length).toBeGreaterThan(120);
+      expect(card.flow.length).toBeGreaterThanOrEqual(4);
+      expect(card.example.length).toBeGreaterThan(40);
+      expect(card.answer.length).toBeGreaterThan(40);
+      expect(card.lab.length).toBeGreaterThan(30);
+      expect(card.refs.every(id => ids.has(id))).toBe(true);
+      for(const ref of card.refs) {
+        const source = anthropic.sources.find(s => s.id === ref);
+        expect(source?.topics).toContain(card.module+"/"+card.topic);
+      }
+    }
+    for (const source of anthropic.sources) {
+      const url = new URL(source.url);
+      expect(url.protocol).toBe("https:");
+      expect(["platform.claude.com", "www.anthropic.com"]).toContain(url.hostname);
+      expect(source.note.length).toBeGreaterThan(20);
+    }
+    expect(new Set(anthropic.cards.map(c => c.module)).size).toBe(11);
+  });
+  it("preserves both approved approaches and the Claude-native compatibility constraint", () => {
+    expect(comparisons.map(c=>c.id)).toEqual(["prompt-order","rag-citations"]);
+    for (const c of comparisons) {
+      expect(resolveGuide({module:c.module,topic:String(c.topic)})).toBeTruthy();
+      expect(c.choices).toHaveLength(2);
+      expect(c.choices.every(choice=>choice.steps.length===4 && choice.tradeoff.length>25)).toBe(true);
+    }
+    expect(comparisons[1].intro).toContain("không thể bật đồng thời");
+    expect(anthropic.sources.some(source=>source.status==="pending_scope")).toBe(false);
+  });
   it("preserves every topic and source with a bookmarkable link", () => {
     expect(content.sections).toHaveLength(11);
     expect(content.refs).toHaveLength(37);

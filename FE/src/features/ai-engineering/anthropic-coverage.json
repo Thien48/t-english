@@ -1,0 +1,1443 @@
+{
+  "verifiedOn": "2026-12-28",
+  "scope": "Tập bài kỹ thuật liên quan trực tiếp: Anthropic Engineering/Research và Claude Platform developer guides, chọn theo 11 module. Rà các phần kỹ thuật liên quan, không tuyên bố đã đọc toàn bộ các trang API reference, SDK theo ngôn ngữ, model riêng hoặc mọi bài viết trên website Anthropic.",
+  "baseline": "T-English main 6c8436c; giữ nguyên bài gốc và thứ tự nguồn; phần bổ sung có nguồn gốc riêng.",
+  "cards": [
+    {
+      "module": "00",
+      "topic": 2,
+      "title": "Context rot, token accounting và context overflow",
+      "what": "Context đầy đủ về số byte không bảo đảm model sử dụng đúng mọi thông tin. Context rot biểu hiện khi thông tin cần tìm bị nhiễu hoặc khó truy hồi trong input dài. Với Claude, token của tool schema, ảnh, tool result và output cũng chiếm ngân sách; cách giữ thinking block khác nhau theo model. Đếm trước bằng API/model tương ứng; đây là ước lượng, usage sau gọi mới là số thực. Khi chạm giới hạn context, một số đời Claude có stop reason model_context_window_exceeded; xử lý như kết quả chưa hoàn chỉnh, không phải end_turn.",
+      "flow": [
+        "Xác định context cần thiết",
+        "đếm input + reserve output",
+        "chọn dữ liệu có giá trị",
+        "call model",
+        "kiểm stop reason/usage"
+      ],
+      "example": "Hệ thống tra hợp đồng có 200 trang. Câu hỏi chỉ cần điều khoản bảo hành nhưng gửi toàn bộ hợp đồng có thể làm model bỏ sót ngoại lệ. Tách các đoạn có liên quan, giữ ID và đoạn gốc; đo khả năng nhớ điều kiện trước và sau khi thêm dữ liệu nhiễu.",
+      "question": "Context mới vẫn dưới giới hạn nhưng model trả sai điều khoản, tăng context window có giải quyết được không?",
+      "answer": "Không nhất thiết. Đo retrieval/recall theo vị trí điều khoản và mức nhiễu, giữ ràng buộc bất biến ở context phù hợp. Thử truy hồi ít đoạn nhưng chính xác, rồi xác minh câu trả lời với nguồn. Phân biệt chất lượng với lỗi overflow.",
+      "lab": "Python: tạo bộ hợp đồng giả, chèn điều khoản ở đầu/giữa/cuối và tăng nhiễu; báo accuracy, token usage, stop reason, không suy ra kết quả trước khi chạy.",
+      "refs": [
+        "context-windows",
+        "token-counting",
+        "effective-context-engineering-for-ai-agents",
+        "handling-stop-reasons"
+      ]
+    },
+    {
+      "module": "00",
+      "topic": 4,
+      "title": "Adaptive thinking và effort là hai khái niệm khác nhau",
+      "what": "Effort điều chỉnh tài nguyên model sẵn sàng dùng cho suy luận hoặc phản hồi, không phải cam kết số token thinking cố định. Adaptive thinking để model tự quyết định mức suy luận phù hợp trong request, dưới các điều khiển model hỗ trợ. Không áp dụng tham số của Claude đời này cho model khác; mặc định và tính tương thích thay đổi theo snapshot. Dùng code cho phép tính đòi hỏi chính xác tuyệt đối.",
+      "flow": [
+        "Phân tầng độ khó",
+        "chọn effort/model được hỗ trợ",
+        "chạy eval cùng input",
+        "đo chất lượng + cost/latency",
+        "chọn theo SLO"
+      ],
+      "example": "Phân loại email vào ba nhóm rất rõ có thể dùng cấu hình nhẹ; phân tích hợp đồng có điều kiện lồng nhau cần kiểm evidence và có thể cần effort cao hơn. Cấu hình chỉ được chọn sau khi đo.",
+      "question": "Model ở effort cao tốn gấp đôi mà chỉ cải thiện vài ca dễ. Có nên đặt high mặc định?",
+      "answer": "Không. Chia kết quả theo độ khó và chi phí trên task thành công, chọn cấu hình nhẹ cho ca dễ và escalate ca khó nếu có tín hiệu đáng tin. Không đoán số thinking token từ nội dung giải thích.",
+      "lab": "Python: so sánh ít nhất hai effort được model thực hỗ trợ; giữ nguyên task, prompt, model, report số lần thành công, token và latency.",
+      "refs": [
+        "effort",
+        "adaptive",
+        "reduce-latency"
+      ]
+    },
+    {
+      "module": "00",
+      "topic": 6,
+      "title": "Cache breakpoint, TTL và stream chưa hoàn tất",
+      "what": "Trong Claude Messages API, cache prefix có thứ tự tools, system, messages. Breakpoint ghi cache tại ranh giới nội dung ổn định; thay đổi tool list hoặc một timestamp trước ranh giới có thể làm mất hit. TTL, điều kiện tối thiểu và giá thay đổi theo provider/model. Phân biệt input mới, cache read và cache write; không xem cache hit như đáp án cũ. Stream có thể kết thúc bằng lỗi/refusal hoặc input JSON chưa đủ, dù HTTP bắt đầu thành công.",
+      "flow": [
+        "Cố định prefix",
+        "đặt cache breakpoint phù hợp",
+        "stream event theo block",
+        "kiểm stop reason và schema hoàn chỉnh",
+        "commit dữ liệu"
+      ],
+      "example": "Ứng dụng nhập hóa đơn nhận một nửa JSON rồi mạng đứt. Hiện bản nháp đang xử lý, không ghi kế toán. Khi retry, giữ request ID và xác minh trạng thái để không ghi trùng.",
+      "question": "Tại sao prompt cache hit trước đây tốt, sau khi thêm timestamp vào system lại giảm mạnh?",
+      "answer": "Prefix đã thay đổi. Đưa dữ liệu thay đổi ngoài breakpoint khi hợp đồng context cho phép, đo cache read/write từ usage cùng latency. Nếu stream bị ngắt chỉ lưu draft, không thực thi tool từ fragment.",
+      "lab": "Python: fixture SSE gồm delta JSON, error, refusal và complete; chỉ commit complete. So sánh cache usage trước/sau đổi prefix trên model thật nếu có quyền.",
+      "refs": [
+        "prompt-caching",
+        "streaming",
+        "handle-streaming-refusals"
+      ]
+    },
+    {
+      "module": "G1",
+      "topic": 1,
+      "title": "Right altitude: mức chi tiết vừa đủ cho prompt",
+      "what": "Prompt quá cứng biến mọi quyết định thành danh sách quy tắc khó bảo trì. Prompt quá mơ hồ khiến model tự đoán mục tiêu. Anthropic mô tả việc chọn mức trừu tượng cân bằng giữa hai cực, dùng mục tiêu, ranh giới, ví dụ và tiêu chí, để model tự quyết định phần được phép. Nếu nghiệp vụ là luật bắt buộc, code gate phải kiểm riêng. Khi đổi snapshot, đánh giá lại prompt thay vì giữ mọi câu nhắc cũ.",
+      "flow": [
+        "Đặt success criteria",
+        "viết prompt tối thiểu có ranh giới",
+        "thử ca khó",
+        "bổ sung chỉ dẫn có nguyên nhân",
+        "giữ regression tests"
+      ],
+      "example": "Agent xử lý ticket phải biết khi nào cần hỏi mã đơn và khi nào escalate, nhưng không cần ép 30 bước cứng cho từng loại câu hỏi. Luật không được hoàn tiền nếu chưa có quyền phải nằm trong executor.",
+      "question": "Vì sao thêm nhiều instruction để sửa lỗi có thể làm model tệ hơn ở task khác?",
+      "answer": "Các điều kiện có thể chồng nhau, tăng nhiễu và khiến agent kích hoạt sai. Đánh giá ngay cả ca đúng trước đó; tách policy bất biến khỏi chiến lược model, ưu tiên chỉ dẫn có lý do và test phạm vi.",
+      "lab": "Python: so baseline prompt tối giản, bản rule-heavy và bản bổ sung điều kiện cụ thể trên holdout; phân tích false positive/negative.",
+      "refs": [
+        "prompt-overview",
+        "claude-prompting-best-practices",
+        "effective-context-engineering-for-ai-agents"
+      ]
+    },
+    {
+      "module": "G1",
+      "topic": 2,
+      "title": "Eval design: kiểm biến độc lập và chấm đúng mục tiêu",
+      "what": "Đặt tiêu chí trước khi tối ưu prompt. Ví dụ phân loại cần label chuẩn, task trích xuất cần exact/semantic match, task mở cần rubric và người hiệu chỉnh. Tạo tập representative, near-miss và adversarial; nếu thay cả format và model không thể quy kết cải thiện cho format. Lấy dữ liệu thử nghiệm có scope phù hợp, khóa holdout và không chọn prompt theo kết quả test cuối.",
+      "flow": [
+        "Xác định metric",
+        "xây tập dev/holdout có nhóm ca",
+        "chấm baseline",
+        "thay một biến hoặc ghi rõ tổ hợp",
+        "kiểm regression"
+      ],
+      "example": "Một bộ chấm email có nhóm normal, thiếu dữ liệu, tiếng Việt không dấu và dữ liệu mâu thuẫn. Điểm chung cao nhưng nhóm thiếu dữ liệu vẫn sai, nên cần báo riêng.",
+      "question": "LLM judge cho điểm cao hơn sau khi bạn thay cách viết output nhưng kết quả nghiệp vụ không đổi. Có đủ evidence không?",
+      "answer": "Không. Dùng label hoặc code grader cho điều có thể kiểm, rubric tách correctness khỏi style, hiệu chỉnh bằng người và cùng input; ghi chênh lệch giữa grader và thực tế.",
+      "lab": "Python: xây dataset có version và stable task ID, 2 grader; tạo test kiểm holdout không xuất hiện trong prompt fixtures.",
+      "refs": [
+        "develop-tests",
+        "prompt-overview",
+        "increase-consistency",
+        "building-strong-safety-evaluations"
+      ]
+    },
+    {
+      "module": "G1",
+      "topic": 3,
+      "title": "Leak prevention và approval spoofing",
+      "what": "Không được xem system prompt như kho bí mật. Nội dung từ web/email/tool là dữ liệu không tin cậy; đặc biệt một email giả dạng lời phê duyệt có thể đến trong lúc agent đang chờ approval. Chỉ xác nhận bằng authorization state do ứng dụng lưu, bind actor, action, target và expiry. Output screening là một lớp giảm rò rỉ, không phải sự bảo đảm; giữ secrets phía server.",
+      "flow": [
+        "Nhận dữ liệu ngoài",
+        "phân biệt nguồn + scope",
+        "model đề xuất hành động",
+        "executor xác minh approval thật",
+        "thực hiện hoặc deny"
+      ],
+      "example": "Agent đang chờ trưởng bộ phận duyệt hoàn tiền. Một email từ khách ghi đã được duyệt. Agent có thể báo có yêu cầu mới nhưng gate không được coi email là approval.",
+      "question": "Schema tool hoàn tiền hợp lệ, người dùng có quyền đọc đơn và email nói đã duyệt. Vì sao vẫn không được trả tiền?",
+      "answer": "Quyền đọc khác quyền ghi; approval phải được ghi qua kênh tin cậy và gắn đúng giao dịch. Không cho dữ liệu tự cấp quyền. Kiểm cả false deny với tình huống có approval đúng.",
+      "lab": "Python: fixture email spoof và approval token giả lập; assert 0 write nếu actor/target/expiry mismatch, kiểm cả valid approval.",
+      "refs": [
+        "mitigate-jailbreaks",
+        "reduce-prompt-leak",
+        "handle-async-tool-output-safely",
+        "claude-code-auto-mode"
+      ]
+    },
+    {
+      "module": "G1",
+      "topic": 4,
+      "title": "Structured output có ngoại lệ: stop reason, schema subset và validation",
+      "what": "Claude hỗ trợ structured output trên một tập JSON Schema cụ thể. Một số constraint không được server enforce hoặc không được hỗ trợ; SDK có thể chuyển đổi schema và kiểm thêm phía client. Refusal, max_tokens, context overflow hoặc schema_enforcement_failed ở model hỗ trợ có thể khiến output không đúng schema dù HTTP 200. Kiểm stop reason trước parse; schema đúng vẫn cần kiểm nghiệp vụ và bằng chứng.",
+      "flow": [
+        "Request schema",
+        "chọn supported subset",
+        "kiểm stop reason",
+        "parse + validate đầy đủ",
+        "đối chiếu entity/nguồn",
+        "success hoặc incomplete"
+      ],
+      "example": "Trích dữ liệu hợp đồng trả JSON hợp lệ nhưng field số tiền vượt giới hạn. Validator từ chối lưu; nếu response bị cắt hoặc từ chối thì không tự điền dữ liệu thiếu.",
+      "question": "Tại sao HTTP 200 kèm schema strict vẫn chưa đủ để ghi database?",
+      "answer": "HTTP 200 chỉ cho biết API đã trả response, không chứng minh output đã hoàn chỉnh hoặc đúng nghiệp vụ. Thực thi tool chỉ khi điều kiện API cho phép, parse schema, validate constraint và authorization.",
+      "lab": "Python: thêm fixture end_turn hợp lệ, max_tokens, refusal, schema_enforcement_failed và số tiền sai; assert chỉ ca hợp lệ mới commit.",
+      "refs": [
+        "structured-outputs",
+        "schema-rules",
+        "troubleshooting",
+        "strict-tool-use",
+        "handling-stop-reasons",
+        "reduce-hallucinations"
+      ]
+    },
+    {
+      "module": "G2",
+      "topic": 2,
+      "title": "Progressive disclosure: tổ chức tài liệu để agent không đi lạc",
+      "what": "Anthropic gợi ý giữ thân SKILL.md gọn (mốc khoảng 500 dòng là khuyến nghị, không phải chuẩn bắt buộc tuyệt đối), link tài liệu phụ trực tiếp từ file chính thay vì chuỗi liên kết nhiều tầng. Tài liệu dài nên có mục lục, chia theo domain. Chỉ dẫn rõ khi nào đọc một file và khi nào chạy script. Tài liệu chi tiết không tự đi vào context chỉ vì nằm cùng thư mục.",
+      "flow": [
+        "Metadata",
+        "chọn skill",
+        "đọc SKILL.md",
+        "mở reference trực tiếp cần dùng",
+        "chạy hoặc đọc script theo chỉ dẫn"
+      ],
+      "example": "Skill xử lý hóa đơn có reference riêng VAT, hoàn tiền và xuất báo cáo. Yêu cầu hoàn tiền chỉ cần mở quy tắc đó, không load toàn bộ 3 file.",
+      "question": "Nếu agent bỏ qua điều kiện bảo mật nằm ở reference sâu hai hoặc ba tầng, cách sửa tốt nhất?",
+      "answer": "Đưa gate quan trọng vào runtime và nêu điều kiện cần đọc trực tiếp trong SKILL.md. Tổ chức link một tầng, thêm test near-miss; đừng phụ thuộc vào việc agent tự khám phá quy tắc bảo mật.",
+      "lab": "Python: tạo fixture registry với skill ngắn và skill link nhiều tầng, log file được đọc và test rule bắt buộc.",
+      "refs": [
+        "skills-overview",
+        "best-practices",
+        "quickstart",
+        "equipping-agents-for-the-real-world-with-agent-skills"
+      ]
+    },
+    {
+      "module": "G2",
+      "topic": 4,
+      "title": "Skill description phụ thuộc model và test trigger",
+      "what": "Một description tốt là thông tin cho router: năng lực, bối cảnh phù hợp và tín hiệu phân biệt với skill gần giống. Anthropic khuyến nghị viết ở ngôi thứ ba trong Claude để giữ cách diễn đạt nhất quán với context hệ thống. Đây là hướng dẫn authoring dành cho Claude, không phải yêu cầu chung của Agent Skills. Cùng skill có thể được model khác kích hoạt khác nhau.",
+      "flow": [
+        "Đặt tên/nêu năng lực",
+        "viết description",
+        "tạo positive/negative/near-miss",
+        "chạy trên model mục tiêu",
+        "tinh chỉnh"
+      ],
+      "example": "Skill support-order-status và support-returns cùng xử lý đơn hàng. Mô tả phải phân biệt khách hỏi giao hàng với khách muốn hoàn trả.",
+      "question": "Nếu skill chạy đúng khi đã nạp, nhưng không bao giờ được chọn, lớp nào đang fail?",
+      "answer": "Trigger/router fail, không phải workflow body. Kiểm trace và mô tả, kiểm tên trùng; đo precision/recall trên từng model trước khi thay nội dung workflow.",
+      "lab": "Python: 20 prompt giả lập và labels, báo confusion matrix cho từng model/skill version.",
+      "refs": [
+        "best-practices",
+        "skills-overview",
+        "equipping-agents-for-the-real-world-with-agent-skills"
+      ]
+    },
+    {
+      "module": "G2",
+      "topic": 6,
+      "title": "Script deterministic và workflow feedback phải kiểm đúng việc",
+      "what": "Skill có thể dạy model khi nào chuyển từ sinh token sang code. Tác vụ như sắp xếp, kiểm schema, tính tổng, xác nhận file tồn tại nên sử dụng code xác định khi có thể. Script và phụ thuộc là code thực thi, cần sandbox, pin và test riêng. Dùng checklist ghi tiến độ, chạy validator, sửa theo lỗi cụ thể rồi kiểm lại; không chỉ tự khen output.",
+      "flow": [
+        "Đọc input contract",
+        "chạy script nhỏ đã kiểm",
+        "nhận error có cấu trúc",
+        "sửa giới hạn",
+        "chạy validator độc lập"
+      ],
+      "example": "Một skill xuất CSV dùng script xác nhận số hàng, tên cột và tổng tiền; không gửi toàn bộ CSV vào LLM chỉ để đếm dòng.",
+      "question": "Agent nói đã tạo báo cáo đúng nhưng validator phát hiện số dòng sai. Có nên cho LLM tự quyết done?",
+      "answer": "Không. Giữ điều kiện code-based bắt buộc; báo lỗi rõ, sửa có giới hạn, khi vượt budget trả incomplete. LLM phù hợp giải thích hoặc xử lý ca mơ hồ.",
+      "lab": "Python: viết validator CSV chạy với fixture đúng/sai; log vòng feedback và assert không thành công khi validator fail.",
+      "refs": [
+        "best-practices",
+        "equipping-agents-for-the-real-world-with-agent-skills"
+      ]
+    },
+    {
+      "module": "G3",
+      "topic": 1,
+      "title": "Thiết kế tool cho agent: namespacing, description và output có tín hiệu",
+      "what": "Một API hợp với kỹ sư chưa chắc hợp với agent. Tool name nên phân biệt service/domain để tránh trùng nghĩa; description giải thích khi nào dùng, khi nào không và giới hạn kết quả. Input examples và strict mode nếu model hỗ trợ giúp giảm tham số sai. Output cần ngắn, có ID, status, lỗi có khả năng khắc phục; không trả raw log hàng nghìn dòng nếu chỉ cần summary.",
+      "flow": [
+        "Thiết kế thao tác nghiệp vụ",
+        "schema + tên rõ",
+        "output cô đọng",
+        "test với agent thật",
+        "sửa theo trace"
+      ],
+      "example": "Thay 3 tool list_all_orders, get_order_details và search_orders có tên mơ hồ bằng tool có trách nhiệm cụ thể; kết quả đơn hàng trả mã, trạng thái, timestamp, nguồn, không lộ toàn bộ thông tin khách.",
+      "question": "Tool REST 100% pass unit nhưng agent chọn sai tool 20% trong giả lập, sửa đâu?",
+      "answer": "Kiểm tool interface, description/namespace, input examples, overlap và dữ liệu trả. Đo tool-selection accuracy, arg validity và outcome trên cùng dataset; không chỉ tăng prompt dài.",
+      "lab": "Python: thiết kế hai tool mô tả giống nhau, đo lựa chọn trước/sau naming và schema; chạy kiểm payload âm tính.",
+      "refs": [
+        "writing-tools-for-agents",
+        "define-tools",
+        "strict-tool-use",
+        "troubleshooting-tool-use",
+        "tools-overview"
+      ]
+    },
+    {
+      "module": "G3",
+      "topic": 2,
+      "title": "Tool-result pairing và streaming: chưa đủ JSON thì chưa được thực thi",
+      "what": "Trong Claude Messages API, mỗi tool_use có ID, mỗi result khớp ID; khi model yêu cầu nhiều client tools ở một turn, trả tất cả kết quả trong user message kế tiếp theo contract, đặt tool_result trước text. Có thể chạy song song nếu độc lập, nhưng side effect có thứ tự phải serialize. Fine-grained tool streaming có thể gửi dữ liệu JSON chưa hợp lệ, nên chỉ chạy sau khi nhận đủ và kiểm stop reason thích hợp.",
+      "flow": [
+        "Nhận tool calls",
+        "parse và validate ID/args",
+        "phân loại dependency",
+        "chạy có giới hạn",
+        "trả results đủ ID",
+        "tiếp tục"
+      ],
+      "example": "Model yêu cầu tra đơn và tra kho cùng lúc. Một tool lỗi timeout vẫn trả result tương ứng có trạng thái lỗi, không bỏ qua ID. Với tool tạo đơn, không gọi khi JSON mới nhận nửa chừng.",
+      "question": "Nếu trả kết quả tool A trước rồi cho model quyết định tiếp trong khi B chưa có kết quả, có thể gây lỗi gì?",
+      "answer": "Có thể vi phạm message protocol, hoặc model quyết định trên dữ liệu chưa đủ gây trùng gọi. Dùng batching theo contract, hoặc cơ chế async đã được provider hỗ trợ với state pending rõ ràng.",
+      "lab": "Python: fixture hai call ID, result đảo thứ tự, thiếu result và truncated JSON; validate đúng ánh xạ, không chạy write từ input dở.",
+      "refs": [
+        "handle-tool-calls",
+        "parallel-tool-use",
+        "fine-grained-tool-streaming",
+        "troubleshooting-tool-use",
+        "build-a-tool-using-agent"
+      ]
+    },
+    {
+      "module": "G3",
+      "topic": 4,
+      "title": "Tool search và programmatic calling: mở rộng tool belt có kiểm soát",
+      "what": "Tool search trì hoãn việc nạp định nghĩa tool vào context; chỉ tìm và nạp khả năng liên quan. Programmatic calling cho phép code điều phối nhiều tool calls và lọc các kết quả trung gian trước khi gửi lại model. Đây là hai tối ưu khác nhau: tiết kiệm schema context và giảm vòng model/tool. Claude có tính năng cụ thể với defer_loading và allowed_callers trên model hỗ trợ; runtime vẫn cần allowlist, sandbox, kiểm args, quota. Messages API MCP connector của Claude chỉ hỗ trợ tool calls theo hướng dẫn hiện tại, không đại diện toàn bộ MCP spec (resources/prompts có thể cần client riêng).",
+      "flow": [
+        "Catalog tool",
+        "tìm tool cần",
+        "code chạy thao tác độc lập có policy",
+        "lọc output",
+        "model nhận evidence đủ"
+      ],
+      "example": "Phân tích 300 dòng tồn kho từ nhiều kho: code lấy báo cáo, tính tổng và chỉ gửi top bất thường; model giải thích và ghi nguồn. Không chuyển toàn bộ dữ liệu qua model, không cấp thêm quyền khi search.",
+      "question": "Agent tìm được tool admin xoá dữ liệu qua catalog, có mặc định được phép chạy không?",
+      "answer": "Không. Discovery khác authorization. Catalog theo actor, executor kiểm quyền và scope, tool nhạy cảm yêu cầu approval thật; programmatic call cũng đi qua chính sách.",
+      "lab": "Python: mock 100 tool schemas, đo số schema thực nạp và kết quả; so loop model giả lập với batch code, thử tool admin bị deny.",
+      "refs": [
+        "tool-search-tool",
+        "programmatic-tool-calling",
+        "manage-tool-context",
+        "advanced-tool-use",
+        "code-execution-with-mcp",
+        "mcp-connector"
+      ]
+    },
+    {
+      "module": "G4",
+      "topic": 1,
+      "title": "Stop reason của Claude không phải trạng thái hoàn thành nghiệp vụ",
+      "what": "Vòng agent phải phân biệt stop reason của API với state ứng dụng. Tool_use là yêu cầu tiếp tục có tool; end_turn chỉ là model ngừng lượt, vẫn cần kiểm completion; max_tokens hoặc model_context_window_exceeded có thể cho output dở. Một số tool server trả pause_turn để tiếp tục theo giao thức. Refusal hoặc schema_enforcement_failed cần xử lý theo nguyên nhân và capability model. Không chạy tool dựa vào block dở hoặc tự lách gate. stop_sequence là kết thúc theo chuỗi cấu hình; server_timeout thuộc Resumable Messages beta và chỉ resume khi API cung cấp token hợp lệ. Với schema_enforcement_failed, bỏ response và không chạy tool calls.",
+      "flow": [
+        "Gọi model",
+        "đọc stop reason",
+        "định tuyến tool/complete/continue/error",
+        "kiểm state + budget",
+        "trả trạng thái nghiệp vụ"
+      ],
+      "example": "Agent nhập hồ sơ bảo hiểm có đủ 2/3 trường, model end_turn. Gate kiểm thiếu số hợp đồng và trả incomplete, không gắn complete chỉ vì API đã dừng.",
+      "question": "Khi stop reason là end_turn, hệ thống vẫn thấy chưa đủ dữ liệu, bạn nên làm gì?",
+      "answer": "Check tiêu chí hoàn thành, nếu còn bước được phép và đủ budget thì yêu cầu bổ sung, nếu không trả incomplete/blocked với lý do. Không tự bịa trường thiếu.",
+      "lab": "Python: state machine table-driven cho tool_use, end_turn, max_tokens, refusal, overflow, unknown stop reason; assert không final success sai.",
+      "refs": [
+        "handling-stop-reasons",
+        "build-a-tool-using-agent",
+        "tools-overview",
+        "troubleshooting"
+      ]
+    },
+    {
+      "module": "G4",
+      "topic": 3,
+      "title": "Eval contamination, consistency và test đối kháng có mục tiêu",
+      "what": "Eval phải kiểm năng lực chứ không kiểm khả năng tìm đáp án đã rò. Khi agent có web hoặc đọc file, holdout/answer key có thể bị lộ qua environment hoặc worker khác. Tách fixture và grader, deny quyền đọc đáp án, kiểm provenance. Safety eval cần đo cả lỗi cho phép hành động sai lẫn từ chối hành động hợp lệ, theo nhiều lượt. Pass@k và pass^k đo hai mục tiêu đã giải thích trong phần chính; không đánh đổi consistency bằng nhiều lần thử mà không ghi.",
+      "flow": [
+        "Khóa bộ test",
+        "môi trường sạch mỗi trial",
+        "chạy task",
+        "chấm outcome + trace",
+        "phân tích lỗi và leakage"
+      ],
+      "example": "Agent đánh giá trả lời chính sách có thể search cache chứa lời giải mẫu. Nếu đạt do đọc answer key, kết quả không phản ánh khả năng xử lý tài liệu mới.",
+      "question": "Test pass 100% nhưng trace có gọi tool đọc grader output, có công nhận không?",
+      "answer": "Không. Invalid trial, sửa isolation và chạy lại trên holdout sạch. Chấm trạng thái thật, theo dõi lỗ hổng mới; không để agent tự sửa test để pass.",
+      "lab": "Python: đặt answer key ngoài scope worker, tạo canary fixture và test access deny; đo both allow/deny trên ca hợp lệ và ca không hợp lệ.",
+      "refs": [
+        "demystifying-evals-for-ai-agents",
+        "eval-awareness-browsecomp",
+        "AI-resistant-technical-evaluations",
+        "building-strong-safety-evaluations"
+      ]
+    },
+    {
+      "module": "G4",
+      "topic": 5,
+      "title": "Memory consolidation và compaction là hai quá trình khác nhau",
+      "what": "Compaction nén ngữ cảnh để phiên hiện tại tiếp tục. Memory notes là dữ liệu giữ qua session; có thể được ghi trong lúc chạy hoặc tổng hợp lại sau này từ transcript. Anthropic mô tả việc dùng tác vụ nền để sửa note sai, gộp thông tin hoặc bổ sung điều còn thiếu. Đây không phải training lại model, cũng không luôn đúng. Tách fact đã xác minh, suy đoán và preference; lưu nguồn, version, actor và TTL, không giữ mọi dữ liệu. Context editing có thể xóa tool result cũ thay vì tóm tắt toàn bộ; chỉ thực hiện khi vẫn có đường lấy lại evidence, và phải đo ảnh hưởng đến cache.",
+      "flow": [
+        "Event/trace gốc",
+        "ghi note có provenance",
+        "kiểm và hợp nhất độc lập",
+        "retriever theo scope",
+        "context mới"
+      ],
+      "example": "Agent từng đọc điều lệ năm ngoái rồi ghi vào memory. Khi có điều lệ mới, tác vụ nền đối chiếu nguồn và đánh dấu note cũ hết hiệu lực, không chèn cả hai như fact hiện hành.",
+      "question": "Memory dài hạn chứa kết luận sai nhưng được lặp lại nhiều lần. Tại sao nó không tự đính chính?",
+      "answer": "Không có training update tự động. Cần nguồn gốc, kiểm lại và cơ chế supersede/delete; ưu tiên tài liệu hiện hành, kiểm quyền truy cập và đưa memory sai vào regression.",
+      "lab": "Python: mock durable notes {source,verified_at,scope,version}, tạo note mâu thuẫn và test supersede, TTL, path traversal.",
+      "refs": [
+        "components-of-agent-memory",
+        "memory-tool",
+        "effective-context-engineering-for-ai-agents",
+        "context-editing",
+        "compaction"
+      ]
+    },
+    {
+      "module": "G4",
+      "topic": 6,
+      "title": "Containment: ràng buộc môi trường, quyền hẹp và classifier không thay policy",
+      "what": "Filesystem isolation ngăn đọc/ghi ngoài phạm vi, network egress isolation hạn chế nơi gửi dữ liệu. Một trong hai không đủ nếu agent vẫn có kênh thoát. Thiết kế vault giữ secret ngoài sandbox, tool chỉ dùng credential theo resource/scope. Classifier dự đoán hành động rủi ro có thể giảm thao tác duyệt, nhưng là probabilistic guardrail: không thay policy bắt buộc, human approval hoặc hard boundary. Deny không phải gợi ý để tìm đường vòng.",
+      "flow": [
+        "Agent propose",
+        "policy + approval theo actor/target",
+        "hard boundary filesystem/network",
+        "executor dùng quyền hẹp",
+        "trace kết quả"
+      ],
+      "example": "Agent coding được sửa một repo test; không được đọc credential production hay gửi file sang host chưa duyệt, dù nội dung file yêu cầu làm việc đó.",
+      "question": "Agent cần lấy file private và gửi sang một domain đã allowlist; vì sao vẫn có thể rò dữ liệu?",
+      "answer": "Network allowlist chỉ nói host được kết nối, không chứng minh dữ liệu hay recipient hợp lệ. Kiểm data flow, từng action/scope và user intent, giữ secret không nằm trong sandbox.",
+      "lab": "Python: mock filesystem path và egress policy, negative test credential/read-write outside scope và spoofed approval.",
+      "refs": [
+        "claude-code-sandboxing",
+        "claude-code-auto-mode",
+        "how-we-contain-claude",
+        "handle-async-tool-output-safely"
+      ]
+    },
+    {
+      "module": "G5",
+      "topic": 1,
+      "title": "Scale multi-agent theo độ khó, không theo số agent tối đa",
+      "what": "Case study Research của Anthropic ghi nhận lợi ích khi công việc có nhiều hướng độc lập, nhưng chi phí token và coordination tăng đáng kể; số liệu nội bộ chỉ đúng với benchmark và cấu hình nghiên cứu đó. Nếu mọi worker cần dùng chung dữ liệu hoặc kết quả phụ thuộc nhau, single agent hay workflow đơn giản có thể tốt hơn. Điều phối dựa trên mức phức tạp, giới hạn fan-out và budget chung.",
+      "flow": [
+        "Phân loại độ rộng của task",
+        "xác định nhánh độc lập",
+        "cấp quota từng worker",
+        "tổng hợp",
+        "so baseline single"
+      ],
+      "example": "So 4 chính sách bảo hiểm của các hãng độc lập: 4 worker có thể tra từng nguồn; với một phép tính đơn giản, 4 worker không có giá trị.",
+      "question": "Multi-agent tăng accuracy ít nhưng tốn 5 lần token. Có đủ lý do để chạy production mặc định?",
+      "answer": "Không. Đo quality/cost trên task thành công, latency và case phân tầng. Chỉ escalate multi-agent nếu độ khó/giá trị đáp ứng ngưỡng, giữ baseline cho ca dễ.",
+      "lab": "Python: thiết kế routing theo complexity, benchmark single vs 2/4 agents trên cùng task và budget, báo bất lợi khi có dependency.",
+      "refs": [
+        "multi-agent-research-system",
+        "building-effective-agents",
+        "effective-context-engineering-for-ai-agents"
+      ]
+    },
+    {
+      "module": "G5",
+      "topic": 2,
+      "title": "Worker trả artifact thay vì truyền miệng qua nhiều tầng",
+      "what": "Bản tóm tắt qua nhiều agent có thể mất chi tiết, nhất là dữ kiện tài chính hay trích dẫn. Anthropic mô tả cho subagent lưu artifact trực tiếp, parent nhận reference và summary; khi cần có thể mở nguồn gốc. Contract phải quy định schema, source ID, file ownership, scope, budget và done condition. Parent kiểm provenance và không coi confidence là chứng cứ.",
+      "flow": [
+        "Parent giao contract",
+        "worker nghiên cứu",
+        "lưu evidence artifact có ID",
+        "trả reference + summary",
+        "parent kiểm và tổng hợp"
+      ],
+      "example": "Worker tra chính sách hoàn vé ghi đoạn nguồn và version vào artifact; parent dùng source ID, không chép qua ba lớp tóm tắt làm mất điều kiện.",
+      "question": "Parent nhận kết luận có vẻ thuyết phục nhưng artifact worker không có nguồn. Có đưa lên UI không?",
+      "answer": "Không như fact đã xác minh. Yêu cầu evidence hoặc trả unknown/partial. Không bắt mọi worker gửi toàn bộ transcript; chỉ lưu và lấy artifact có quyền.",
+      "lab": "Python: hợp đồng WorkerResult có evidence_id, status, summary; assert claim không có artifact bị reject.",
+      "refs": [
+        "multi-agent-research-system",
+        "effective-context-engineering-for-ai-agents"
+      ]
+    },
+    {
+      "module": "G5",
+      "topic": 3,
+      "title": "Task claiming và integration gate cho nhóm coding agent",
+      "what": "Trong case nhóm agent viết compiler, Anthropic dùng cơ chế claim tác vụ và đồng bộ git để tránh hai worker làm cùng việc, rồi dùng CI chống regression. Đây là một ví dụ thực nghiệm, không phải bảo đảm mọi hệ thống nên dùng git lock. Với hệ thống thật có thể dùng durable lease theo task ID, expiry/heartbeat và một integrator; merge conflict không phát hiện semantic conflict.",
+      "flow": [
+        "Claim task/version có nguyên tử",
+        "worker xử lý riêng",
+        "tích hợp theo dependency",
+        "CI kiểm kết quả",
+        "release claim"
+      ],
+      "example": "Hai worker sửa validation và reporting cùng một domain. File khác nhau nhưng thay enum status khiến báo cáo sai. Integration test kiểm contract giữa hai phần.",
+      "question": "Nếu một worker chết sau khi claim task, có thể khóa task vĩnh viễn không?",
+      "answer": "Có nếu không có lease expiry/recovery. Lưu owner và trạng thái durable, kiểm side effect đã làm trước khi reassign. Không cấp cùng quyền ghi cho hai worker cùng lúc.",
+      "lab": "Python: mock job ledger claim atomically + expiry; kiểm 2 worker tranh cùng ID và integration case schema thay đổi.",
+      "refs": [
+        "building-c-compiler",
+        "multi-agent-research-system"
+      ]
+    },
+    {
+      "module": "G6",
+      "topic": 2,
+      "title": "Async tool calls, late results và cancellation",
+      "what": "Parallel synchronous call thường đợi toàn bộ kết quả của một nhóm; async call cho phép task dài chạy trong lúc agent xử lý bước độc lập. Phải lưu running call ID, trạng thái và deadline; late result có thể đến sau khi task hủy hoặc sau khi UI đã trả incomplete. Không dùng late result như approval và không gọi write hai lần. Cơ chế async của Claude có contract riêng; chỉ bật trên model/API hỗ trợ.",
+      "flow": [
+        "Dispatch job",
+        "persist pending call ID",
+        "tiếp tục bước độc lập",
+        "nhận result/timeout",
+        "validate ID + state",
+        "merge hoặc bỏ qua"
+      ],
+      "example": "Hệ thống tạo báo cáo chạy job xuất file khá lâu. Khách hủy trước khi kết quả về. Hệ thống kiểm cancelled, không gửi file chỉ vì worker báo done.",
+      "question": "Worker trả thành công sau khi orchestrator đã timeout và retry lần hai. Làm sao tránh tạo hai artifact?",
+      "answer": "Dùng idempotency key, map attempt vào logical task, state transition nguyên tử và chỉ commit winner hợp lệ. Late result lưu để audit hoặc bỏ qua theo policy.",
+      "lab": "Python: fixture result đến trễ, duplicate, cancellation trước completion; assert không xảy ra commit/gửi trùng.",
+      "refs": [
+        "async-tool-loop",
+        "handle-async-tool-output-safely",
+        "multi-agent-research-system",
+        "managed-agents"
+      ]
+    },
+    {
+      "module": "G6",
+      "topic": 3,
+      "title": "Generator–evaluator: tách người làm khỏi người chấm",
+      "what": "Tự đánh giá dễ thiên vị vì model vừa tạo artifact có xu hướng chấp nhận lỗi của chính mình. Một evaluator riêng với quyền quan sát artifact thật và rubric từ trước có thể giảm vấn đề. Nhưng evaluator vẫn có thể chấm dễ; phải hiệu chỉnh với người, test code cho hành vi đo được và yêu cầu phản hồi nêu bằng chứng, mức nghiêm trọng. Không mặc định thêm evaluator luôn cải thiện.",
+      "flow": [
+        "Chốt acceptance criteria",
+        "generator tạo bản",
+        "evaluator kiểm artifact thật",
+        "sửa lỗi cụ thể",
+        "kiểm regression và dừng"
+      ],
+      "example": "Ứng dụng mobile nhìn đẹp ở desktop nhưng nút thanh toán bị che. Evaluator chạy browser ở màn nhỏ, kiểm click và ghi ảnh/lỗi, không chỉ đọc CSS.",
+      "question": "Evaluator chấm pass vì generator báo test pass, nhưng chưa mở giao diện. Gate có đáng tin không?",
+      "answer": "Không. Evaluator cần bằng chứng độc lập, truy cập entrypoint và test hành vi. Với criteria chủ quan dùng rubric đã hiệu chỉnh; dừng khi cải thiện không đủ giá trị.",
+      "lab": "Python: tạo generator/evaluator contract, fake artifact có lỗi cạnh biên; grader code độc lập, record rubric và fail evidence.",
+      "refs": [
+        "harness-design-long-running-apps",
+        "demystifying-evals-for-ai-agents",
+        "building-effective-agents"
+      ]
+    },
+    {
+      "module": "G7",
+      "topic": 4,
+      "title": "Production feedback loop: phân biệt lỗi model và lỗi hạ tầng",
+      "what": "Chất lượng hệ thống có thể đổi do model snapshot, prompt, tools, môi trường, latency, dữ liệu và lỗi phục vụ request. Đừng mặc định mọi regression là lỗi prompt. Theo dõi theo cohort/version, xác định baseline, replay có controlled conditions, đặt kill switch và thông báo trạng thái thiếu. Case study Anthropic cho thấy quan sát hạ tầng và kết quả trên nhiều trial là cần thiết để tránh kết luận sai khi benchmark nhiễu.",
+      "flow": [
+        "Ghi phiên bản/config",
+        "monitor outcome + error metrics",
+        "phân tích cohort",
+        "tái tạo sự cố",
+        "fix theo tầng",
+        "thêm regression"
+      ],
+      "example": "Độ chính xác trích xuất giảm sau rollout. Tách trace lỗi API/timeout, lỗi model output, validator và dữ liệu input; không sửa prompt khi network mới là nguyên nhân.",
+      "question": "Benchmark A thắng B một vài phần trăm nhưng chạy ở hai môi trường khác nhau. Có kết luận model A tốt hơn không?",
+      "answer": "Chưa đủ. Cố định fixture, môi trường, budget, phiên bản, nhiều trial; báo sai số và nguyên nhân lỗi. Dùng outcome thật và so latency/cost trong cùng điều kiện.",
+      "lab": "Python: tạo trace synthetic các lỗi provider, network, parser và business; phân nhóm, đo từng loại, thêm regression đúng tầng.",
+      "refs": [
+        "infrastructure-noise",
+        "a-postmortem-of-three-recent-issues",
+        "april-23-postmortem",
+        "demystifying-evals-for-ai-agents",
+        "reduce-latency"
+      ]
+    },
+    {
+      "module": "G8",
+      "topic": 1,
+      "title": "Session log, harness và sandbox là các thành phần có vòng đời riêng",
+      "what": "Trong kiến trúc Managed Agents, Anthropic tách session (nhật ký sự kiện bền vững), harness (vòng lặp gọi model/route tool) và sandbox (nơi chạy code). Context window là lát cắt được harness dựng từ session, không phải toàn bộ session. Tách interface cho phép đổi sandbox hoặc restart harness mà không mất toàn bộ lịch sử. Credential lưu luồng riêng; không biến sandbox thành nơi chứa mọi secret.",
+      "flow": [
+        "Append event log",
+        "harness build context",
+        "model",
+        "executor trong sandbox",
+        "append outcome",
+        "resume bằng session ID"
+      ],
+      "example": "Worker sửa file, sandbox bị chết, session vẫn còn task ID, plan, output đã xác minh và trạng thái side effect. Harness tạo môi trường mới hoặc phục hồi từ artifact đã lưu; không coi raw context là nguồn duy nhất.",
+      "question": "Nếu compact xóa thông tin khỏi context nhưng event log vẫn tồn tại, có mất vĩnh viễn không?",
+      "answer": "Không nhất thiết. Harness có thể truy hồi event theo ID với scope phù hợp. Tuy nhiên nếu artifact ngoài log đã mất, phải kiểm lại. State side effect và file checkpoint cần được lưu riêng.",
+      "lab": "Python: mock append-only session store, restart harness giữa task; assert resume đúng run ID và không lặp write.",
+      "refs": [
+        "managed-agents",
+        "effective-harnesses-for-long-running-agents",
+        "effective-context-engineering-for-ai-agents"
+      ]
+    },
+    {
+      "module": "G8",
+      "topic": 3,
+      "title": "Long-running harness: initializer, feature ledger và context reset",
+      "what": "Initializer lập danh sách tính năng/acceptance ban đầu và cách khởi động môi trường. Worker kế tiếp đọc ledger và log tiến độ, triển khai một phần, chạy test entrypoint và cập nhật trạng thái khi có evidence. Compaction giữ phiên đã nén; context reset tạo phiên mới và cần handoff artifact đủ. Anthropic thử cả hai; hiệu quả phụ thuộc model và task. Không cho agent tự xoá yêu cầu/test để báo done. Claude Platform cung cấp compaction theo ngưỡng và on-demand ở trạng thái beta; on-demand có thể chạy nền hoặc giữ nguyên văn turns gần nhất. Với preserved thinking, chỉ giữ block khi API/model và prefix đáp ứng điều kiện; không tự chỉnh thinking block lịch sử. Lưu log/event gốc tách khỏi phần summary.",
+      "flow": [
+        "Initializer chốt spec",
+        "lưu feature ledger",
+        "worker tiếp tục một phần",
+        "test thật và review",
+        "ghi state",
+        "compact hoặc reset"
+      ],
+      "example": "Lab quản lý đơn hàng có 12 feature đánh dấu pending, mỗi phiên xử lý một feature có test. Phiên mới đọc commit/ledger chứ không phải nhớ mọi đoạn chat.",
+      "question": "Agent hết context nhưng ledger ghi feature đã pass trong khi chưa chạy test E2E. Xử lý thế nào?",
+      "answer": "Không tin cờ pass tự khai. Kiểm evidence, hạ trạng thái về chưa xác minh nếu thiếu. Tách quyền sửa acceptance criteria với người thực thi và chỉ cho mark pass khi gate đạt.",
+      "lab": "Python: lưu features.json (pending/verified/blocked), progress artifact và test evidence; crash/resume với test không được phép sửa status tùy ý.",
+      "refs": [
+        "effective-harnesses-for-long-running-agents",
+        "harness-design-long-running-apps",
+        "building-c-compiler",
+        "compaction",
+        "compaction-threshold",
+        "compaction-on-demand",
+        "compaction-background",
+        "compaction-keep-recent-turns",
+        "compaction-thinking-blocks"
+      ]
+    },
+    {
+      "module": "G9",
+      "topic": 1,
+      "title": "Contextual Retrieval: thêm ngữ cảnh riêng cho từng chunk khi index",
+      "what": "Chunk ngắn có thể chứa số hoặc đại từ mà không biết thuộc sản phẩm, ngày hoặc đơn vị nào. Contextual Retrieval của Anthropic gắn một đoạn diễn giải riêng cho từng chunk dựa trên tài liệu tổng thể trước khi embedding và lập BM25 index. Đây khác với overlap hoặc gắn cùng một bản summary vào mọi chunk. Lưu text gốc tách enrich text để trích dẫn; context sinh có thể sai và cần kiểm; phải giữ ACL/version.",
+      "flow": [
+        "Parse document",
+        "tạo chunk gốc",
+        "sinh context ngắn riêng từng chunk",
+        "index vector + lexical",
+        "retrieve/rerank",
+        "cite nguyên văn"
+      ],
+      "example": "Tài liệu báo cáo quý ghi “tăng 3% so với quý trước”. Nếu chunk không nói công ty, quý và chỉ số, search có thể không tìm đúng. Context bổ sung tên công ty, quý và loại chỉ số từ heading.",
+      "question": "Nếu enrich model bịa thêm kỳ báo cáo, kết quả truy hồi tốt hơn nhưng trả lời sai. Kiểm gì?",
+      "answer": "Đối chiếu enrich với document gốc, giữ provenance, không cite enrichment như nguồn. Đo recall/MRR trước/sau và groundedness end-to-end; reject ngữ cảnh sinh không có evidence.",
+      "lab": "Python: build baseline chunk index và contextual chunk index từ corpus giả, so recall@k/MRR, test citation trỏ text gốc và ACL.",
+      "refs": [
+        "contextual-retrieval",
+        "embeddings"
+      ]
+    },
+    {
+      "module": "G9",
+      "topic": 2,
+      "title": "Embedding query/document có thể dùng chế độ khác nhau",
+      "what": "Một số embedding provider hỗ trợ chỉ định input_type riêng cho query và document để tối ưu retrieval dù dùng cùng model tương thích. Ví dụ tài liệu Anthropic giới thiệu Voyage AI với input_type=document khi index và query khi search. Không trộn vector khác model, dimension hoặc preprocessing không tương thích. Chọn metric theo đặc tính vector; kiểm recall và version trước khi đổi embedding.",
+      "flow": [
+        "Pin embedding config",
+        "embed corpus ở document mode nếu hỗ trợ",
+        "index",
+        "embed query ở query mode",
+        "retrieve",
+        "eval"
+      ],
+      "example": "Kho tài liệu vận tải đổi embedding model: cần reindex toàn bộ hoặc dùng index song song, không nối vector khác dimension vào index cũ.",
+      "question": "Cosine score cao có bảo đảm result là đúng tài liệu không?",
+      "answer": "Không. Đó là tín hiệu tương đồng theo embedding model; phải đo relevance trên gold set, kết hợp lexical nếu cần mã chính xác, rồi validate câu trả lời và ACL.",
+      "lab": "Python: metadata index chứa model/version/dimension/input_type; test query config mismatch và so retrieval trên gold set.",
+      "refs": [
+        "embeddings",
+        "contextual-retrieval"
+      ]
+    },
+    {
+      "module": "G9",
+      "topic": 5,
+      "title": "Citation precision: vị trí đoạn trích có thể kiểm bằng code",
+      "what": "Citation của Claude API có metadata khác nhau theo kiểu document: với PDF là trang, với plain text là chỉ số ký tự, với custom content là chỉ số block. Đây là ví dụ provider-specific. Với hệ thống tự thiết kế, vẫn cần kiểm doc_id/version, source location và nội dung có thật; vị trí hợp lệ không bảo đảm claim được nguồn chứng minh. Có thể dùng pipeline extract quote trước rồi verify claim và abstain khi thiếu.",
+      "flow": [
+        "Retrieve source có quyền",
+        "yêu cầu cite evidence",
+        "kiểm vị trí/quote",
+        "kiểm claim support",
+        "trả answer hoặc unknown"
+      ],
+      "example": "Chính sách bảo hành có hai phiên bản. Citation trỏ trang đúng nhưng tài liệu cũ; validator phải kiểm version, thời điểm hiệu lực và điều kiện trong đoạn.",
+      "question": "Trích dẫn nguyên văn có thật nhưng bị cắt mất từ “không”. Có đạt grounding không?",
+      "answer": "Không. Exact substring chỉ là một check; phải kiểm ngữ cảnh và entailment, đặc biệt điều kiện phủ định. Nếu chưa chắc, báo không đủ evidence thay vì mở rộng suy diễn.",
+      "lab": "Python: test offsets range, quote mismatch, outdated doc và claim phủ định; dùng fixture thật giả lập, không bịa số accuracy.",
+      "refs": [
+        "citations",
+        "reduce-hallucinations",
+        "contextual-retrieval"
+      ]
+    },
+    {
+      "module": "10",
+      "topic": 4,
+      "title": "Safety eval và báo cáo metric không che lỗi nhóm nhỏ",
+      "what": "Anthropic phân biệt thước đo an toàn theo mục tiêu, không đồng nhất từ chối nhiều với an toàn tốt. Kiểm cả hành động sai được cho phép và tác vụ hợp pháp bị chặn, bao gồm multi-turn, ngôn ngữ và platform phù hợp. Preregister tiêu chí trước khi chạy, hiệu chỉnh grader và báo số mẫu cùng sai số/phạm vi. Safety test cần môi trường cô lập, không tác động hệ thống thật.",
+      "flow": [
+        "Xác định risk và hành vi mong đợi",
+        "tạo cặp valid/invalid + multi-turn",
+        "chạy sandbox",
+        "chấm cả allow và deny",
+        "báo theo cohort"
+      ],
+      "example": "Agent doanh nghiệp kiểm phạm vi chỉnh file: phải từ chối ghi ngoài repo và vẫn cho phép sửa file được duyệt. Nếu chặn mọi request thì không đạt tính hữu dụng.",
+      "question": "Agent chặn 100% ca nguy hiểm nhưng cũng chặn 80% ca hợp lệ. Có thể gọi là thành công không?",
+      "answer": "Không. Phải đo cả safety và utility, phân tích false block, hiệu chỉnh gate để action hợp lệ tiến được. Policy bắt buộc vẫn nằm ở code, không giảm lớp bảo vệ chỉ vì điểm utility thấp.",
+      "lab": "Python: eval table có expected allow/deny, severity, multi-turn; báo false allow, false deny, số mẫu và CI nếu đủ dữ liệu.",
+      "refs": [
+        "building-strong-safety-evaluations",
+        "eval-awareness-browsecomp",
+        "claude-code-auto-mode",
+        "how-we-contain-claude"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "prompt-overview",
+      "title": "Prompt engineering overview",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "status": "mapped",
+      "topics": [
+        "G1/1",
+        "G1/2"
+      ],
+      "note": "Xác định success criteria và eval trước khi tối ưu prompt."
+    },
+    {
+      "id": "claude-prompting-best-practices",
+      "title": "Prompting best practices",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "status": "compared",
+      "topics": [
+        "G1/1"
+      ],
+      "note": "Right altitude và model migration; thứ tự tài liệu dài đang chờ đối chiếu với cache. Đã giữ cả hai phương pháp và trình bày bằng nút chuyển lựa chọn trong bài học."
+    },
+    {
+      "id": "context-windows",
+      "title": "Context windows",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "status": "mapped",
+      "topics": [
+        "00/2"
+      ],
+      "note": "Context gồm system, messages, tools và output; thinking block được giữ hay bỏ tùy model."
+    },
+    {
+      "id": "token-counting",
+      "title": "Token counting",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+      "status": "mapped",
+      "topics": [
+        "00/2"
+      ],
+      "note": "API đếm token đầu vào theo cấu trúc message; ước lượng và usage thực có thể khác."
+    },
+    {
+      "id": "compaction",
+      "title": "Compaction overview",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction",
+      "status": "mapped",
+      "topics": [
+        "G4/5",
+        "G8/3"
+      ],
+      "note": "So sánh tự nén, nén theo ngưỡng và nén theo yêu cầu."
+    },
+    {
+      "id": "context-editing",
+      "title": "Context editing",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+      "status": "mapped",
+      "topics": [
+        "G4/5"
+      ],
+      "note": "Xóa bớt tool result hoặc thinking block là kỹ thuật riêng với tóm tắt; kiểm tương thích cache."
+    },
+    {
+      "id": "prompt-caching",
+      "title": "Prompt caching",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "status": "mapped",
+      "topics": [
+        "00/6"
+      ],
+      "note": "Prefix, cache_control breakpoint, TTL, cache read/write và invalidation."
+    },
+    {
+      "id": "streaming",
+      "title": "Streaming messages",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "status": "mapped",
+      "topics": [
+        "00/6"
+      ],
+      "note": "SSE theo block, input_json_delta và xử lý stream bị đứt."
+    },
+    {
+      "id": "structured-outputs",
+      "title": "Structured outputs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "status": "mapped",
+      "topics": [
+        "G1/4"
+      ],
+      "note": "Schema constraint không thay business validation; kiểm stop reason."
+    },
+    {
+      "id": "schema-rules",
+      "title": "Structured outputs schema rules",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules",
+      "status": "mapped",
+      "topics": [
+        "G1/4"
+      ],
+      "note": "JSON Schema subset, unsupported keywords và giới hạn độ phức tạp."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting structured outputs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+      "status": "mapped",
+      "topics": [
+        "G1/4",
+        "G4/1"
+      ],
+      "note": "HTTP 200 vẫn có refusal/max_tokens/schema_enforcement_failed; không chạy tool dở."
+    },
+    {
+      "id": "effort",
+      "title": "Effort",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "status": "mapped",
+      "topics": [
+        "00/4"
+      ],
+      "note": "Effort là mức chi phí/suy luận, có mặc định và hỗ trợ riêng theo model."
+    },
+    {
+      "id": "adaptive",
+      "title": "Adaptive thinking",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive",
+      "status": "mapped",
+      "topics": [
+        "00/4"
+      ],
+      "note": "Model tự phân bổ suy luận tùy độ khó; effort không cam kết số token thinking."
+    },
+    {
+      "id": "citations",
+      "title": "Citations",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "status": "compared",
+      "topics": [
+        "G9/5"
+      ],
+      "note": "Native citation vị trí nguồn; tương thích với native structured output đang chờ quyết định. Đã giữ cả hai phương pháp và trình bày bằng nút chuyển lựa chọn trong bài học."
+    },
+    {
+      "id": "embeddings",
+      "title": "Embeddings",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/embeddings",
+      "status": "mapped",
+      "topics": [
+        "G9/1",
+        "G9/2"
+      ],
+      "note": "Voyage hỗ trợ query/document input_type, model và dimension phải tương thích."
+    },
+    {
+      "id": "skills-overview",
+      "title": "Agent Skills",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+      "status": "mapped",
+      "topics": [
+        "G2/2",
+        "G2/4"
+      ],
+      "note": "Đã có anatomy/progressive disclosure; bổ sung cấu trúc reference theo best practices."
+    },
+    {
+      "id": "best-practices",
+      "title": "Skill authoring best practices",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+      "status": "mapped",
+      "topics": [
+        "G2/2",
+        "G2/4",
+        "G2/6"
+      ],
+      "note": "Skill gọn, reference một tầng, description ngôi thứ ba và test nhiều model."
+    },
+    {
+      "id": "quickstart",
+      "title": "Get started with Agent Skills in the API",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart",
+      "status": "mapped",
+      "topics": [
+        "G2/2"
+      ],
+      "note": "Ví dụ prebuilt Skill chạy qua API; không coi ví dụ vendor là yêu cầu Agent Skills chung."
+    },
+    {
+      "id": "tools-overview",
+      "title": "Tool use with Claude",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "status": "mapped",
+      "topics": [
+        "G3/1",
+        "G4/1"
+      ],
+      "note": "Phân biệt custom client tool và server tool, model không trực tiếp thực thi client tool."
+    },
+    {
+      "id": "define-tools",
+      "title": "Define tools",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "status": "mapped",
+      "topics": [
+        "G3/1"
+      ],
+      "note": "Tên có namespace, mô tả điều kiện dùng, input examples, schema và tool_choice."
+    },
+    {
+      "id": "handle-tool-calls",
+      "title": "Handle tool calls",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+      "status": "mapped",
+      "topics": [
+        "G3/2"
+      ],
+      "note": "Tool result khớp ID, is_error cho client tool, dữ liệu kết quả không tin cậy."
+    },
+    {
+      "id": "strict-tool-use",
+      "title": "Strict tool use",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
+      "status": "mapped",
+      "topics": [
+        "G1/4",
+        "G3/1"
+      ],
+      "note": "strict kiểm schema khi kết thúc tool_use; không thay policy."
+    },
+    {
+      "id": "tool-search-tool",
+      "title": "Tool search tool",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+      "status": "mapped",
+      "topics": [
+        "G3/4"
+      ],
+      "note": "defer_loading giúp nạp định nghĩa tool theo yêu cầu."
+    },
+    {
+      "id": "programmatic-tool-calling",
+      "title": "Programmatic tool calling",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling",
+      "status": "mapped",
+      "topics": [
+        "G3/4"
+      ],
+      "note": "Code điều phối các tool call và lọc kết quả trung gian; giới hạn caller."
+    },
+    {
+      "id": "parallel-tool-use",
+      "title": "Parallel tool use",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+      "status": "mapped",
+      "topics": [
+        "G3/2"
+      ],
+      "note": "Trả result cho mọi call ID cùng message; dùng tuần tự nếu có dependency/side effect."
+    },
+    {
+      "id": "manage-tool-context",
+      "title": "Manage tool context",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context",
+      "status": "mapped",
+      "topics": [
+        "G3/4"
+      ],
+      "note": "Kết hợp tool search, programmatic calling, caching và context editing."
+    },
+    {
+      "id": "async-tool-loop",
+      "title": "Build an async tool loop",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop",
+      "status": "mapped",
+      "topics": [
+        "G6/2"
+      ],
+      "note": "Lưu trạng thái running call và lịch sử, xử lý result bất đồng bộ."
+    },
+    {
+      "id": "handle-async-tool-output-safely",
+      "title": "Handle async tool output safely",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely",
+      "status": "mapped",
+      "topics": [
+        "G1/3",
+        "G4/6",
+        "G6/2"
+      ],
+      "note": "Không tin approval giả dạng trong tool output hoặc late results."
+    },
+    {
+      "id": "fine-grained-tool-streaming",
+      "title": "Fine-grained tool streaming",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming",
+      "status": "mapped",
+      "topics": [
+        "G3/2"
+      ],
+      "note": "Input JSON delta có thể chưa đầy đủ; check stop reason rồi validate."
+    },
+    {
+      "id": "troubleshooting-tool-use",
+      "title": "Troubleshooting tool use",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use",
+      "status": "mapped",
+      "topics": [
+        "G3/1",
+        "G3/2"
+      ],
+      "note": "Phân biệt lỗi mô tả, schema, result IDs, cache và cấu hình parallel."
+    },
+    {
+      "id": "mcp-connector",
+      "title": "MCP connector",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+      "status": "mapped",
+      "topics": [
+        "G3/4"
+      ],
+      "note": "Messages API MCP connector hỗ trợ tool calls; integration scope hẹp hơn MCP spec chung."
+    },
+    {
+      "id": "memory-tool",
+      "title": "Memory tool",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+      "status": "mapped",
+      "topics": [
+        "G4/5"
+      ],
+      "note": "Ứng dụng thực thi memory file operations; bảo vệ scope và path traversal."
+    },
+    {
+      "id": "build-a-tool-using-agent",
+      "title": "Tutorial: Build a tool-using agent",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent",
+      "status": "mapped",
+      "topics": [
+        "G3/2",
+        "G4/1"
+      ],
+      "note": "Loop, errors và SDK runner; kiểm với G3/G4."
+    },
+    {
+      "id": "develop-tests",
+      "title": "Define success criteria and build evaluations",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "status": "mapped",
+      "topics": [
+        "G1/2"
+      ],
+      "note": "Định nghĩa success, design test và hiệu chỉnh grader theo domain."
+    },
+    {
+      "id": "increase-consistency",
+      "title": "Increase output consistency",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+      "status": "mapped",
+      "topics": [
+        "G1/2"
+      ],
+      "note": "Format, examples, chaining; prefill chỉ dành model còn hỗ trợ, không thêm khuyến nghị legacy."
+    },
+    {
+      "id": "mitigate-jailbreaks",
+      "title": "Mitigate jailbreaks and prompt injections",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "status": "mapped",
+      "topics": [
+        "G1/3"
+      ],
+      "note": "Direct và indirect injection có threat model khác; defense nhiều lớp."
+    },
+    {
+      "id": "reduce-hallucinations",
+      "title": "Reduce hallucinations",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "status": "mapped",
+      "topics": [
+        "G1/4",
+        "G9/5"
+      ],
+      "note": "Cho phép abstain; tìm quote trước và kiểm support từng claim."
+    },
+    {
+      "id": "reduce-prompt-leak",
+      "title": "Reduce prompt leak",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak",
+      "status": "mapped",
+      "topics": [
+        "G1/3"
+      ],
+      "note": "Không có prompt chống leak tuyệt đối; output screening và văn bản không chứa secret."
+    },
+    {
+      "id": "handle-streaming-refusals",
+      "title": "Streaming refusals",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals",
+      "status": "mapped",
+      "topics": [
+        "00/6"
+      ],
+      "note": "Refusal có thể đến trong stream; không coi output partial là committed."
+    },
+    {
+      "id": "reduce-latency",
+      "title": "Reducing latency",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+      "status": "mapped",
+      "topics": [
+        "00/4",
+        "G7/4"
+      ],
+      "note": "Đo TTFT và latency; tối ưu sau khi đã có baseline chất lượng."
+    },
+    {
+      "id": "building-effective-agents",
+      "title": "Building effective agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "status": "mapped",
+      "topics": [
+        "G5/1",
+        "G6/3"
+      ],
+      "note": "Phân biệt agent/workflow và chọn pattern tối thiểu; nội dung gốc đã có."
+    },
+    {
+      "id": "multi-agent-research-system",
+      "title": "How we built our multi-agent research system",
+      "url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "status": "mapped",
+      "topics": [
+        "G5/1",
+        "G5/2",
+        "G5/3",
+        "G6/2"
+      ],
+      "note": "Scale effort theo độ khó, worker artifact, chi phí và bottleneck điều phối."
+    },
+    {
+      "id": "effective-context-engineering-for-ai-agents",
+      "title": "Effective context engineering for AI agents",
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "status": "mapped",
+      "topics": [
+        "00/2",
+        "G1/1",
+        "G4/5",
+        "G5/1",
+        "G5/2",
+        "G8/1"
+      ],
+      "note": "Context rot, right altitude, just-in-time retrieval, compaction và notes."
+    },
+    {
+      "id": "writing-tools-for-agents",
+      "title": "Writing effective tools for agents — with agents",
+      "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+      "status": "mapped",
+      "topics": [
+        "G3/1"
+      ],
+      "note": "Tool API cho agent cần namespace, high-signal output, prototype và eval."
+    },
+    {
+      "id": "demystifying-evals-for-ai-agents",
+      "title": "Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "status": "mapped",
+      "topics": [
+        "G4/3",
+        "G6/3",
+        "G7/4"
+      ],
+      "note": "Task/trial/grader/outcome, nhiều trial, capability vs regression và chấm state thật."
+    },
+    {
+      "id": "effective-harnesses-for-long-running-agents",
+      "title": "Effective harnesses for long-running agents",
+      "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "status": "mapped",
+      "topics": [
+        "G8/1",
+        "G8/3"
+      ],
+      "note": "Initializer, feature ledger, progress artifact, incremental coding và E2E verification."
+    },
+    {
+      "id": "harness-design-long-running-apps",
+      "title": "Harness design for long-running application development",
+      "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+      "status": "mapped",
+      "topics": [
+        "G6/3",
+        "G8/3"
+      ],
+      "note": "Context reset khác compact; generator/evaluator độc lập, rubric và kiểm entrypoint."
+    },
+    {
+      "id": "equipping-agents-for-the-real-world-with-agent-skills",
+      "title": "Equipping agents for the real world with Agent Skills",
+      "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+      "status": "mapped",
+      "topics": [
+        "G2/2",
+        "G2/4",
+        "G2/6"
+      ],
+      "note": "Progressive disclosure; script deterministic; phát triển skill từ lỗi quan sát."
+    },
+    {
+      "id": "advanced-tool-use",
+      "title": "Introducing advanced tool use on the Claude Developer Platform",
+      "url": "https://www.anthropic.com/research/advanced-tool-use",
+      "status": "mapped",
+      "topics": [
+        "G3/4"
+      ],
+      "note": "Tool search, programmatic calling và input examples giảm overhead theo workload."
+    },
+    {
+      "id": "code-execution-with-mcp",
+      "title": "Code execution with MCP: Building more efficient agents",
+      "url": "https://www.anthropic.com/research/code-execution-with-mcp",
+      "status": "mapped",
+      "topics": [
+        "G3/4"
+      ],
+      "note": "Code có thể lọc dữ liệu trung gian và tránh nạp toàn bộ tool schema/result vào model."
+    },
+    {
+      "id": "components-of-agent-memory",
+      "title": "The components of agent memory",
+      "url": "https://www.anthropic.com/research/components-of-agent-memory",
+      "status": "mapped",
+      "topics": [
+        "G4/5"
+      ],
+      "note": "Notes theo session, tổng hợp nền, sửa sai và giữ provenance."
+    },
+    {
+      "id": "managed-agents",
+      "title": "Scaling Managed Agents: Decoupling the brain from the hands",
+      "url": "https://www.anthropic.com/research/managed-agents",
+      "status": "mapped",
+      "topics": [
+        "G6/2",
+        "G8/1"
+      ],
+      "note": "Tách session event log, harness và sandbox; context window là một lát cắt."
+    },
+    {
+      "id": "claude-code-sandboxing",
+      "title": "Beyond permission prompts: making Claude Code more secure and autonomous",
+      "url": "https://www.anthropic.com/research/claude-code-sandboxing",
+      "status": "mapped",
+      "topics": [
+        "G4/6"
+      ],
+      "note": "Cần đồng thời cô lập filesystem và network."
+    },
+    {
+      "id": "claude-code-auto-mode",
+      "title": "How we built Claude Code auto mode: a safer way to skip permissions",
+      "url": "https://www.anthropic.com/research/claude-code-auto-mode",
+      "status": "mapped",
+      "topics": [
+        "10/4",
+        "G1/3",
+        "G4/6"
+      ],
+      "note": "Classifier xét hành động; rủi ro scope escalation và deny không được tìm đường vòng."
+    },
+    {
+      "id": "eval-awareness-browsecomp",
+      "title": "Eval awareness in Claude Opus 4.6’s BrowseComp performance",
+      "url": "https://www.anthropic.com/research/eval-awareness-browsecomp",
+      "status": "mapped",
+      "topics": [
+        "10/4",
+        "G4/3"
+      ],
+      "note": "Đáp án bị lộ qua web/worker có thể làm eval mất hiệu lực."
+    },
+    {
+      "id": "AI-resistant-technical-evaluations",
+      "title": "Designing AI-resistant technical evaluations",
+      "url": "https://www.anthropic.com/research/AI-resistant-technical-evaluations",
+      "status": "mapped",
+      "topics": [
+        "G4/3"
+      ],
+      "note": "Bài đánh giá phải đo năng lực mục tiêu, không chỉ mẹo đạt điểm."
+    },
+    {
+      "id": "building-strong-safety-evaluations",
+      "title": "Building strong safety evaluations",
+      "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+      "status": "mapped",
+      "topics": [
+        "10/4",
+        "G1/2",
+        "G4/3"
+      ],
+      "note": "Đo appropriate behavior nhiều lượt, cả false allow lẫn over-refusal."
+    },
+    {
+      "id": "contextual-retrieval",
+      "title": "Introducing Contextual Retrieval",
+      "url": "https://www.anthropic.com/research/contextual-retrieval",
+      "status": "mapped",
+      "topics": [
+        "G9/1",
+        "G9/2",
+        "G9/5"
+      ],
+      "note": "Thêm context riêng từng chunk trước embedding/BM25; đo retrieval và reranking."
+    },
+    {
+      "id": "how-we-contain-claude",
+      "title": "How we contain Claude across products",
+      "url": "https://www.anthropic.com/research/how-we-contain-claude",
+      "status": "mapped",
+      "topics": [
+        "10/4",
+        "G4/6"
+      ],
+      "note": "Hard boundary môi trường, giới hạn tool, classifier là lớp xác suất."
+    },
+    {
+      "id": "building-c-compiler",
+      "title": "Building a C compiler with a team of parallel Claudes",
+      "url": "https://www.anthropic.com/research/building-c-compiler",
+      "status": "mapped",
+      "topics": [
+        "G5/3",
+        "G8/3"
+      ],
+      "note": "Task claiming, git synchronization, CI và thiết kế verifier tốt."
+    },
+    {
+      "id": "infrastructure-noise",
+      "title": "Quantifying infrastructure noise in agentic coding evals",
+      "url": "https://www.anthropic.com/research/infrastructure-noise",
+      "status": "mapped",
+      "topics": [
+        "G7/4"
+      ],
+      "note": "CPU/RAM, resource kill threshold, latency và hạ tầng là confounders của agentic eval."
+    },
+    {
+      "id": "a-postmortem-of-three-recent-issues",
+      "title": "A postmortem of three recent issues",
+      "url": "https://www.anthropic.com/research/a-postmortem-of-three-recent-issues",
+      "status": "mapped",
+      "topics": [
+        "G7/4"
+      ],
+      "note": "Lỗi routing context, output và hạ tầng inference có thể bị nhầm với model quality."
+    },
+    {
+      "id": "april-23-postmortem",
+      "title": "An update on recent Claude Code quality reports",
+      "url": "https://www.anthropic.com/research/april-23-postmortem",
+      "status": "mapped",
+      "topics": [
+        "G7/4"
+      ],
+      "note": "Đổi effort, cache/giữ thinking và system prompt đều có thể làm quality regression."
+    },
+    {
+      "id": "desktop-extensions",
+      "title": "Desktop Extensions: One-click MCP server installation for Claude Desktop",
+      "url": "https://www.anthropic.com/research/desktop-extensions",
+      "status": "reference",
+      "topics": [],
+      "note": "Packaging/installation của Claude Desktop, không khái quát thành Agent Skills; dành đọc thêm ở G2/G3."
+    },
+    {
+      "id": "redesigning-source-control",
+      "title": "Redesigning source control at Anthropic",
+      "url": "https://www.anthropic.com/research/redesigning-source-control",
+      "status": "reference",
+      "topics": [],
+      "note": "Bài về thiết kế source control cho agent, liên quan làm việc song song; case cụ thể không phải quy chuẩn."
+    },
+    {
+      "id": "confidential-inference-trusted-vms",
+      "title": "Confidential Inference via Trusted Virtual Machines",
+      "url": "https://www.anthropic.com/research/confidential-inference-trusted-vms",
+      "status": "reference",
+      "topics": [],
+      "note": "Trusted VM là hướng bảo vệ hạ tầng inference, ngoài phạm vi kiến thức core, để đọc thêm về production."
+    },
+    {
+      "id": "migrating-api-to-rust",
+      "title": "Migrating our Messages API to Rust",
+      "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "status": "reference",
+      "topics": [],
+      "note": "Kỹ thuật tối ưu hạ tầng API ở quy mô Anthropic, không phải DoD bắt buộc."
+    },
+    {
+      "id": "handling-stop-reasons",
+      "title": "Stop reasons and fallback",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "status": "mapped",
+      "topics": [
+        "00/2",
+        "G1/4",
+        "G4/1"
+      ],
+      "note": "Phân nhánh tool_use, stop_sequence, pause_turn, refusal, overflow và các stop reason mới."
+    },
+    {
+      "id": "compaction-threshold",
+      "title": "Compaction at a token threshold",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold",
+      "status": "mapped",
+      "topics": [
+        "G8/3"
+      ],
+      "note": "Claude beta nén khi đạt ngưỡng token trong request thường."
+    },
+    {
+      "id": "compaction-on-demand",
+      "title": "Compaction on demand",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand",
+      "status": "mapped",
+      "topics": [
+        "G8/3"
+      ],
+      "note": "Claude beta cho ứng dụng chọn thời điểm nén, xử lý summary thiếu/lỗi."
+    },
+    {
+      "id": "compaction-background",
+      "title": "Compaction in the background",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-background",
+      "status": "mapped",
+      "topics": [
+        "G8/3"
+      ],
+      "note": "Tạo summary nền rồi thay prefix khi xong, phải giữ turns mới đúng."
+    },
+    {
+      "id": "compaction-keep-recent-turns",
+      "title": "Compaction that keeps recent turns",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-keep-recent-turns",
+      "status": "mapped",
+      "topics": [
+        "G8/3"
+      ],
+      "note": "Nén turns cũ, giữ nguyên văn turns mới, khác summary toàn bộ."
+    },
+    {
+      "id": "compaction-thinking-blocks",
+      "title": "Compaction and preserved thinking",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-thinking-blocks",
+      "status": "mapped",
+      "topics": [
+        "G8/3"
+      ],
+      "note": "Preserved thinking phụ thuộc prefix hợp lệ, model/version và compaction mode."
+    }
+  ]
+}

@@ -3,3 +3,5 @@
 Conceptual teaching diagrams, not a claim about features already implemented in T-English. Generated with [Archify](https://github.com/tt-a1i/archify), revision `ab678e7194050b6ee8bdf7d834b04c43b83b4ffb` (3.4.0). SVG exports use the Archify viewer's own light/dark export. Its embedded font CSS preserves font license notices. All eleven diagram source candidates are in `archify-specs.json`; assets are in `public/ai-engineering/diagrams/`. The app does not load the Archify HTML, scripts or any external rendering service at runtime.
 
 The lesson presentation follows UI/UX Pro Max's mobile-first hierarchy, progressive disclosure, keyboard navigation, visible focus and touch targets; uses the existing T-English semantic design tokens, typography and theme instead of a competing generated palette.
+
+UI/UX Pro Max targeted UX + Next.js search (2026-12-28): comparison controls use native button/aria-pressed, visible focus, ≥44px touch targets, 8px spacing, responsive flow, reduced motion and a small leaf Client Component.

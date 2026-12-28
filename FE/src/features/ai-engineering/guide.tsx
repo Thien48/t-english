@@ -13,6 +13,8 @@ import { TopicDiagram } from "./topic-diagram";
 import topicDiagrams from "./topic-diagrams.json";
 import sourceAudit from "./source-audit.json";
 import capitalization from "./capitalization-study.json";
+import { AnthropicLesson, AnthropicAudit, hasAnthropicAddition } from "./anthropic-review";
+import { AnthropicComparison } from "./anthropic-comparison";
 import { CopyExample } from "./copy-example";
 import styles from "./guide.module.css";
 
@@ -67,6 +69,7 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
       </Link>)}
     </div>
     <AppCard className={styles.panel}><h2>Phương pháp học</h2><p>Đọc tình huống và phần giải thích trước. Ở phần Hỏi sâu, tự giải thích vì sao và thử xử lý tình huống lỗi; rồi đối chiếu hướng giải. Mở gợi ý nếu bí.</p><p>Khi đã hiểu, mở phần kỹ thuật chuyên sâu và nguồn gốc để đọc thuật ngữ, tự làm thử và kiểm tra kết quả. Không cần học thuộc tất cả trong một lượt.</p><a href="#ai-sources" className={styles.textLink}>Xem toàn bộ nguồn tham khảo ↓</a></AppCard>
+    <AnthropicAudit base={base} />
     <details className={styles.panel} id="ai-sources"><summary>Thư viện {content.refs.length} nguồn chính thức và chuyên sâu</summary><ul className={styles.sources}>{content.refs.map(([id, title, href]) => <li key={id}><a href={href} target="_blank" rel="noreferrer">[{id}] {title} <ExternalLink size={15} aria-hidden /></a></li>)}</ul></details>
   </section>;
 
@@ -80,6 +83,7 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
   const previous = topic > 1 ? guideHref(base, section.n, topic - 1) : index > 0 ? guideHref(base, sections[index - 1].n, sections[index - 1].cards.length) : guideHref(base);
   const next = topic < section.cards.length ? guideHref(base, section.n, topic + 1) : index + 1 < sections.length ? guideHref(base, sections[index + 1].n) : guideHref(base);
   const sources = content.refs.filter(([id]) => section.src.split(" · ").includes(id));
+  const comparisonId = section.n === "G1" && topic === 1 ? "prompt-order" : section.n === "G9" && topic === 5 ? "rag-citations" : undefined;
   const showSourceAudit = section.n === "G3" && topic >= 3 && topic <= 5;
   const showFreshness = (section.n === "G7" && topic === 4) || (section.n === "G8" && topic === 3) || (section.n === "G9" && topic === 5);
   return <section className={styles.guide} lang="vi">
@@ -91,7 +95,7 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
     <nav className={styles.pagination} aria-label="Chọn chủ đề">{section.cards.map((card, i) => <Link href={guideHref(base, section.n, i + 1)} key={i} aria-label={`Chủ đề ${i + 1}: ${card[1]}`} aria-current={i + 1 === topic ? "page" : undefined}>{i + 1}</Link>)}</nav>
     <article className={styles.reader} key={section.n + ":" + topic}>
       <header className={styles.topicHeader}><span className={styles.topicCode}>{code}</span><div><h2>{title}</h2><p>{beginner.plainTitle}</p></div></header>
-      <nav className={styles.jumpLinks} aria-label="Trong bài học"><a href="#ai-scenario">Bài toán</a><a href="#ai-theory">Lý thuyết</a><a href="#ai-steps">Vận hành</a>{section.n === "G1" && topic === 1 && <a href="#ai-capitalization">Capitalization</a>}{practice && <a href="#ai-production">Production</a>}<a href="#ai-example">Ví dụ</a><a href="#ai-deep-dive">Hỏi sâu</a><a href="#ai-check">Tự kiểm tra</a><a href="#ai-challenge">Thử thách</a></nav>
+      <nav className={styles.jumpLinks} aria-label="Trong bài học"><a href="#ai-scenario">Bài toán</a><a href="#ai-theory">Lý thuyết</a><a href="#ai-steps">Vận hành</a>{section.n === "G1" && topic === 1 && <a href="#ai-capitalization">Capitalization</a>}{practice && <a href="#ai-production">Production</a>}<a href="#ai-example">Ví dụ</a><a href="#ai-deep-dive">Hỏi sâu</a>{hasAnthropicAddition(section.n, topic) && <a href="#ai-anthropic">Bổ sung Anthropic</a>}{comparisonId && <a href="#ai-compare">So sánh 2 cách</a>}<a href="#ai-check">Tự kiểm tra</a><a href="#ai-challenge">Thử thách</a></nav>
       <section id="ai-scenario" className={styles.scenario}>
         <p className={styles.kicker}>01 · Bắt đầu từ một bài toán</p>
         <h3>{beginner.scenario}</h3>
@@ -183,6 +187,8 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
         <p className={styles.caseNote}>Kiểm thử tự động xác minh tính nhất quán, không thể chứng minh thông tin trên web chưa thay đổi. Phải đối chiếu đặc tả mới khi cập nhật.</p>
         <Link className={styles.textLink} href={guideHref(base,"G3",4)+"#ai-mcp-version"}>Xem case MCP đã sửa và nguồn đối chiếu <ArrowRight size={18} aria-hidden /></Link>
       </section>}
+      {comparisonId && <AnthropicComparison id={comparisonId} />}
+      <AnthropicLesson base={base} module={section.n} topic={topic} />
       <section id="ai-check" className={styles.check}>
         <p className={styles.kicker}>05 · Tự kiểm tra</p>
         <h3><Lightbulb size={20} aria-hidden /> Tự kiểm tra &amp; lỗi thường gặp</h3>
