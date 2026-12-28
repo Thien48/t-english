@@ -421,3 +421,36 @@ test("lesson menu shows one focused part, preserves deep links, keyboard, histor
   await expect(menu.getByRole("link",{name:"So sánh 2 cách"})).toHaveCount(0);
   await expect(visibleParts).toHaveCount(1);
 });
+
+test("lesson and comparison motion is subtle, interruptible and optional",async ({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/guest/ai-engineering?module=G1&topic=1");
+  const menu=page.getByRole("navigation",{name:"Trong bài học"});
+  const activePart=page.locator("[data-lesson-part]:visible");
+  await openPart(page,"Lý thuyết");
+  const motion=await activePart.evaluate(el=>({
+    name:getComputedStyle(el).animationName,
+    duration:parseFloat(getComputedStyle(el).animationDuration)
+  }));
+  expect(motion.name).not.toBe("none");
+  expect(motion.duration).toBeGreaterThan(0);
+  expect(motion.duration).toBeLessThanOrEqual(.3);
+  await menu.getByRole("link",{name:"Vận hành",exact:true}).click();
+  await menu.getByRole("link",{name:"So sánh 2 cách",exact:true}).click();
+  await expect(activePart).toHaveCount(1);
+  await expect(page.locator("#ai-compare")).toBeVisible();
+  const compare=page.locator("#ai-compare");
+  await compare.getByRole("button",{name:"Long-document-first",exact:true}).click();
+  await compare.getByRole("button",{name:"Cache-first",exact:true}).click();
+  await expect(compare.getByRole("heading",{name:"Ưu tiên phần cố định để cache"})).toBeVisible();
+  const panel=compare.locator('[id^="ai-compare-panel-"]');
+  expect(await panel.evaluate(el=>getComputedStyle(el).animationName)).not.toBe("none");
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await openPart(page,"Lý thuyết");
+  expect(await activePart.evaluate(el=>getComputedStyle(el).animationName)).toBe("none");
+  await openPart(page,"So sánh 2 cách");
+  await compare.getByRole("button",{name:"Long-document-first",exact:true}).click();
+  expect(await panel.evaluate(el=>getComputedStyle(el).animationName)).toBe("none");
+  await expect(compare.getByRole("heading",{name:"Ưu tiên tài liệu trước câu hỏi"})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

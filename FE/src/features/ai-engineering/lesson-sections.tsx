@@ -83,7 +83,7 @@ export function LessonSections({ parts }: { parts: LessonPart[] }) {
           <span>{part.label}</span>{part.id === selected.id && <Check size={15} aria-hidden />}
         </a>)}
       </div>
-      <div className={styles.sectionTrack} aria-hidden><span style={{width: ((index + 1) / parts.length * 100) + "%"}} /></div>
+      <div className={styles.sectionTrack} aria-hidden><span style={{transform: "scaleX(" + ((index + 1) / parts.length) + ")"}} /></div>
     </nav>
     <div className={styles.sectionViewport} onClick={followInternal}>
       {parts.map(part => <div key={part.id} id={"lesson-panel-" + part.id}

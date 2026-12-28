@@ -24,7 +24,7 @@ export function AnthropicComparison({ id }: { id: string }) {
           </button>
         ))}
       </div>
-      <div id={panelId} className={styles.comparisonPanel} aria-label={"Cách đang xem: " + choice.label}>
+      <div key={choice.label} id={panelId} className={styles.comparisonPanel} aria-label={"Cách đang xem: " + choice.label}>
         <p className={styles.kicker}>{choice.tag}</p>
         <h4>{choice.heading}</h4>
         <p>{choice.principle}</p>

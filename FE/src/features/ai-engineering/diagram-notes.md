@@ -7,3 +7,5 @@ The lesson presentation follows UI/UX Pro Max's mobile-first hierarchy, progress
 UI/UX Pro Max targeted UX + Next.js search (2026-12-28): comparison controls use native button/aria-pressed, visible focus, ≥44px touch targets, 8px spacing, responsive flow, reduced motion and a small leaf Client Component.
 
 UI/UX Pro Max targeted navigation review (2026-12-28): focused part menu uses active state, hash/deep links, native keyboard navigation, 48px mobile touch targets, 8px spacing, dark mode, reduced motion and local part pagination. Keep overall topic navigation secondary to the current learning step.
+
+UI/UX Pro Max animation review: short, interruptible opacity/transform reveal for selected lesson and comparison, transform-only position indicator, tactile control feedback. No continuous motion, no deferred state and prefers-reduced-motion disables nonessential effects.

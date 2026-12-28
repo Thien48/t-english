@@ -250,7 +250,7 @@
 .sectionChips a[aria-current="location"] { color:var(--on-action); background:var(--action); border-color:var(--action); font-weight:var(--weight-strong); }
 .sectionChips a:not([aria-current]):hover { border-color:var(--accent); background:var(--soft); }
 .sectionTrack { height:4px; border-radius:var(--radius-full); background:var(--line); overflow:hidden; }
-.sectionTrack > span { display:block; height:100%; background:var(--action); border-radius:var(--radius-full); transition:width var(--duration-fast); }
+.sectionTrack > span { display:block; height:100%; background:var(--action); border-radius:var(--radius-full); width:100%; transform-origin:left center; transition:transform 220ms cubic-bezier(.2,.7,.3,1); }
 .sectionViewport, .lessonPart { min-width:0; }
 .lessonPart { display:grid; gap:var(--space-3); }
 .lessonPart[hidden] { display:none !important; }
@@ -268,3 +268,28 @@
 @media (prefers-reduced-motion: reduce) { .sectionChips a, .sectionTrack > span { transition:none; } }
 
 .sectionPager > a:first-child:not(.sectionNext) { justify-content:flex-start; }
+
+/* Contextual motion: no delayed state change, loop, height or layout animation. */
+@keyframes lessonReveal {
+  from { opacity:.72; transform:translateY(6px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes comparisonReveal {
+  from { opacity:.76; transform:translateY(4px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.lessonPart:not([hidden]) { animation:lessonReveal 200ms cubic-bezier(.2,.7,.3,1) both; }
+.comparisonPanel { animation:comparisonReveal 180ms cubic-bezier(.2,.7,.3,1) both; }
+.sectionChips a, .comparisonButton, .sectionPager > a {
+  transition:background var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast), transform 120ms ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .sectionChips a:not([aria-current]):hover, .comparisonButton[aria-pressed="false"]:hover { transform:translateY(-1px); }
+}
+.sectionChips a:active, .comparisonButton:active, .sectionPager > a:active { transform:scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .lessonPart:not([hidden]), .comparisonPanel { animation:none; }
+  .sectionChips a, .comparisonButton, .sectionPager > a, .sectionTrack > span { transition:none; }
+  .sectionChips a:active, .comparisonButton:active, .sectionPager > a:active,
+  .sectionChips a:not([aria-current]):hover, .comparisonButton[aria-pressed="false"]:hover { transform:none; }
+}
