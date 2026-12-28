@@ -10,7 +10,7 @@ for (const locale of ["vi", "en", "es", "ja"] as const) for (const guest of [tru
     page.on("request", r => { if (r.url().includes("/api/v1/me") || r.url().includes("/api/v1/auth")) privateCalls.push(r.url()); });
     await page.goto("/"); await expect(page).toHaveURL(new RegExp(`${base}$`));
     await expect(page.getByRole("heading", { name: t.title })).toBeVisible();
-    const main = page.locator("main"); await expect(main.locator(`a[href="${base}/english"]`)).toBeVisible(); await expect(main.locator(`a[href="${base}/japanese"]`)).toBeVisible();
+    const main = page.locator("main"); await expect(main.locator(`a[href="${base}/english"]`)).toBeVisible(); await expect(main.locator(`a[href="${base}/japanese"]`)).toBeVisible(); await expect(main.locator('a[href="/ai-engineering"]')).toBeVisible();
     await expect(page.locator(".learning-sidebar")).toBeHidden();
     await page.screenshot({ path: info.outputPath("course-choice.png") });
     await main.locator(`a[href="${base}/japanese"]`).focus(); await page.keyboard.press("Enter");

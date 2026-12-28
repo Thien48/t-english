@@ -5,17 +5,17 @@ import { chooseLocale } from "./preferences-helpers";
 test("root offers course selection to a new visitor", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/guest$/);
-  await expect(page.getByRole("heading", { name: "Bạn muốn học ngôn ngữ nào?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bạn muốn học gì?" })).toBeVisible();
 });
 
 test("authenticated visitors cannot return to root or login by editing the URL", async ({ page, context }) => {
   await context.addCookies([{ name: "e2e_admin", value: "1", url: "http://127.0.0.1:3100" }]);
   await page.goto("/");
   await expect(page).toHaveURL(/\/home$/);
-  await expect(page.getByRole("heading", { name: "Bạn muốn học ngôn ngữ nào?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bạn muốn học gì?" })).toBeVisible();
   await page.goto("/login");
   await expect(page).toHaveURL(/\/home$/);
-  await expect(page.getByRole("heading", { name: "Bạn muốn học ngôn ngữ nào?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bạn muốn học gì?" })).toBeVisible();
   await page.goto("/duong-dan-khong-ton-tai");
   await expect(page).toHaveURL(/\/home$/);
 });

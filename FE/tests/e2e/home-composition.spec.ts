@@ -9,11 +9,11 @@ for (const theme of ["light", "dark"]) test(`login and home composition ${theme}
     await page.screenshot({ path: info.outputPath(`login-${width}.png`) });
     await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
     await page.goto("/home");
-    await expect(page.getByRole("heading", { level: 1, name: "Bạn muốn học ngôn ngữ nào?" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Bạn muốn học gì?" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: info.outputPath(`course-chooser-${width}.png`) });
     await page.goto("/guest");
-    await expect(page.getByRole("heading", { level: 1, name: "Bạn muốn học ngôn ngữ nào?" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Bạn muốn học gì?" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: info.outputPath(`guest-course-chooser-${width}.png`) });
     await page.goto("/home/english");

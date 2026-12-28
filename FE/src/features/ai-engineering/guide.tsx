@@ -19,6 +19,8 @@ import { LessonSections, type LessonPart } from "./lesson-sections";
 import { CopyExample } from "./copy-example";
 import { AttentionNote } from "./concept-note";
 import { BankExamples } from "./bank-examples";
+import { guideHref } from "./routes";
+export { guideHref } from "./routes";
 import styles from "./guide.module.css";
 
 type AgentPractice = { title: string; intro: string; blocks: string[][]; artifactTitle: string; artifact: string; codeTitle?: string; snippet?: string; note?: string };
@@ -41,9 +43,6 @@ function ReadingParagraphs({ text, attentionNote }: { text: string; attentionNot
 function formatExample(text: string) {
   try { return JSON.stringify(JSON.parse(text), null, 2); } catch { return text; }
 }
-export function guideHref(base: string, module?: string, topic = 1) {
-  return module ? `${base}/ai-engineering?module=${module}&topic=${topic}` : `${base}/ai-engineering`;
-}
 
 export function resolveGuide(search: GuideSearch) {
   if (search.module === undefined && search.topic === undefined) return null;
@@ -55,7 +54,7 @@ export function resolveGuide(search: GuideSearch) {
   return { index, section, topic };
 }
 
-export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home"; search: GuideSearch }) {
+export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
   const selected = resolveGuide(search);
   if (selected === undefined) notFound();
   if (!selected) return <section className={styles.guide} lang="vi">
@@ -67,12 +66,12 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
     </header>
     <h2>Mục lục</h2>
     <div className={styles.catalog}>
-      {sections.map(section => <Link className={styles.moduleLink} href={guideHref(base, section.n)} key={section.n}>
+      {sections.map(section => <Link className={styles.moduleLink} href={guideHref(section.n)} key={section.n}>
         <span className={styles.number}>{section.n}</span><span className={styles.moduleName}><strong>{section.title}</strong><span>{section.cards.length} chủ đề · {section.group}</span></span><ArrowRight size={20} aria-hidden />
       </Link>)}
     </div>
     <AppCard className={styles.panel}><h2>Phương pháp học</h2><p>Đọc tình huống và phần giải thích trước. Ở phần Hỏi sâu, tự giải thích vì sao và thử xử lý tình huống lỗi; rồi đối chiếu hướng giải. Mở gợi ý nếu bí.</p><p>Khi đã hiểu, mở phần kỹ thuật chuyên sâu và nguồn gốc để đọc thuật ngữ, tự làm thử và kiểm tra kết quả. Không cần học thuộc tất cả trong một lượt.</p><a href="#ai-sources" className={styles.textLink}>Xem toàn bộ nguồn tham khảo ↓</a></AppCard>
-    <AnthropicAudit base={base} />
+    <AnthropicAudit />
     <details className={styles.panel} id="ai-sources"><summary>Thư viện {content.refs.length} nguồn chính thức và chuyên sâu</summary><ul className={styles.sources}>{content.refs.map(([id, title, href]) => <li key={id}><a href={href} target="_blank" rel="noreferrer">[{id}] {title} <ExternalLink size={15} aria-hidden /></a></li>)}</ul></details>
   </section>;
 
@@ -83,8 +82,8 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
   const beginner = beginnerContent[moduleId][topic - 1];
   const ladder = questionLadders[moduleId][topic - 1];
   const practice: AgentPractice | undefined = section.n === "G4" ? agentPracticeContent[code as keyof typeof agentPracticeContent] : undefined;
-  const previous = topic > 1 ? guideHref(base, section.n, topic - 1) : index > 0 ? guideHref(base, sections[index - 1].n, sections[index - 1].cards.length) : guideHref(base);
-  const next = topic < section.cards.length ? guideHref(base, section.n, topic + 1) : index + 1 < sections.length ? guideHref(base, sections[index + 1].n) : guideHref(base);
+  const previous = topic > 1 ? guideHref(section.n, topic - 1) : index > 0 ? guideHref(sections[index - 1].n, sections[index - 1].cards.length) : guideHref();
+  const next = topic < section.cards.length ? guideHref(section.n, topic + 1) : index + 1 < sections.length ? guideHref(sections[index + 1].n) : guideHref();
   const sources = content.refs.filter(([id]) => section.src.split(" · ").includes(id));
   const comparisonId = section.n === "G1" && topic === 1 ? "prompt-order" : section.n === "G9" && topic === 5 ? "rag-citations" : undefined;
   const showSourceAudit = section.n === "G3" && topic >= 3 && topic <= 5;
@@ -173,7 +172,7 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
         </div>)}
         <a className={styles.textLink} href="#ai-module-sources">Đọc thêm các nguồn chính thức của module ↓</a>
       </section>) },
-    ...(hasAnthropicAddition(section.n, topic) ? [{ id: "ai-anthropic", label: "Bổ sung Anthropic", body: (<AnthropicLesson base={base} module={section.n} topic={topic} />) }] : []),
+    ...(hasAnthropicAddition(section.n, topic) ? [{ id: "ai-anthropic", label: "Bổ sung Anthropic", body: (<AnthropicLesson module={section.n} topic={topic} />) }] : []),
     ...(comparisonId ? [{ id: "ai-compare", label: "So sánh 2 cách", body: (<AnthropicComparison id={comparisonId} />) }] : []),
     ...(showFreshness ? [{ id: "ai-source-freshness", label: "Kiểm chứng nguồn", body: (<section className={styles.productionStudy} id="ai-source-freshness">
         <p className={styles.kicker}>Bài học từ quá trình xây cẩm nang · Source freshness</p>
@@ -183,7 +182,7 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
         <h4>Gate trước khi xuất bản tài liệu</h4>
         <ol className={styles.flow}>{sourceAudit.freshnessCase.checklist.map(step => <li key={step}>{step}</li>)}</ol>
         <p className={styles.caseNote}>Kiểm thử tự động xác minh tính nhất quán, không thể chứng minh thông tin trên web chưa thay đổi. Phải đối chiếu đặc tả mới khi cập nhật.</p>
-        <Link className={styles.textLink} href={guideHref(base,"G3",4)+"#ai-mcp-version"}>Xem case MCP đã sửa và nguồn đối chiếu <ArrowRight size={18} aria-hidden /></Link>
+        <Link className={styles.textLink} href={guideHref("G3",4)+"#ai-mcp-version"}>Xem case MCP đã sửa và nguồn đối chiếu <ArrowRight size={18} aria-hidden /></Link>
       </section>) }] : []),
     { id: "ai-check", label: "Tự kiểm tra", body: (<section id="ai-check" className={styles.check}>
         <p className={styles.kicker}>05 · Tự kiểm tra</p>
@@ -207,12 +206,12 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
       </>) }
   ];
   return <section className={styles.guide} lang="vi">
-    <nav className={styles.breadcrumb} aria-label="Điều hướng cẩm nang"><Link href={guideHref(base)}><ArrowLeft size={18} aria-hidden /> Mục lục</Link><span>Module {index + 1}/{sections.length}</span></nav>
+    <nav className={styles.breadcrumb} aria-label="Điều hướng cẩm nang"><Link href={guideHref()}><ArrowLeft size={18} aria-hidden /> Mục lục</Link><span>Module {index + 1}/{sections.length}</span></nav>
     <header className={styles.hero} id="lesson-top">
       <p className={styles.tag}>{section.n} · {section.group}</p><h1>{section.title}</h1><p>{moduleIntros[moduleId]}</p>
       <div className={styles.progress} aria-label={`Chủ đề ${topic} trên ${section.cards.length}`}><span>Chủ đề {topic}/{section.cards.length}</span><progress value={topic} max={section.cards.length} /></div>
     </header>
-    <nav className={styles.pagination} aria-label="Chọn chủ đề">{section.cards.map((card, i) => <Link href={guideHref(base, section.n, i + 1)} key={i} aria-label={`Chủ đề ${i + 1}: ${card[1]}`} aria-current={i + 1 === topic ? "page" : undefined}>{i + 1}</Link>)}</nav>
+    <nav className={styles.pagination} aria-label="Chọn chủ đề">{section.cards.map((card, i) => <Link href={guideHref(section.n, i + 1)} key={i} aria-label={`Chủ đề ${i + 1}: ${card[1]}`} aria-current={i + 1 === topic ? "page" : undefined}>{i + 1}</Link>)}</nav>
     <article className={styles.reader} key={section.n + ":" + topic}>
       <header className={styles.topicHeader}><span className={styles.topicCode}>{code}</span><div><h2>{title}</h2><p>{beginner.plainTitle}</p></div></header>
       <LessonSections parts={lessonParts} />

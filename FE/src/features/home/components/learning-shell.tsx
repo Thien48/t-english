@@ -15,6 +15,7 @@ import { guestCopy } from "@/i18n/guest";
 import { ProfileMenu } from "./profile-menu";
 import { QuickDictionaryButton } from "@/features/vocabulary/components/quick-dictionary-button";
 import { useLocale } from "@/i18n/locale-provider";
+import { aiEngineeringPath } from "@/features/ai-engineering/routes";
 import { courseCopy } from "@/i18n/courses";
 import navigationStyles from "./navigation-pending.module.css";
 
@@ -56,7 +57,7 @@ export function LearningShell({ profile, children, guest = false }: ShellProps) 
     {navigating && <div className={navigationStyles.indicator} role="status" aria-label={loadingLabel}><span className="sr-only">{loadingLabel}</span></div>}
     <header ref={headerRef} className="learning-header">
       <Link href={base} className="learning-logo"><span>T</span><strong>Tiny Steps</strong></Link>
-      {!choosing && <label className="course-switch"><span>{c.change}</span><AppSelect aria-label={c.change} value={choosing ? "choose" : japanese ? "japanese" : "english"} onValueChange={value => { setMobileOpen(false); setFeaturesOpen(false); setProfileOpen(false); setPendingPath(`${base}/${value}`); router.push(`${base}/${value}`); }}><option value="choose" disabled>{c.choose}</option><option value="english">{c.english}</option><option value="japanese">{c.japanese}</option></AppSelect></label>}
+      {!choosing && <label className="course-switch"><span>{c.change}</span><AppSelect aria-label={c.change} value={choosing ? "choose" : japanese ? "japanese" : "english"} onValueChange={value => { setMobileOpen(false); setFeaturesOpen(false); setProfileOpen(false); const destination = value === "ai-engineering" ? aiEngineeringPath : `${base}/${value}`; setPendingPath(destination); router.push(destination); }}><option value="choose" disabled>{c.choose}</option><option value="english">{c.english}</option><option value="japanese">{c.japanese}</option><option value="ai-engineering">{c.ai}</option></AppSelect></label>}
       <nav className="header-nav" aria-label={t.learningAccountNav}>
         {!choosing && <div className="features-menu"><button type="button" onClick={() => { setMobileOpen(false); setProfileOpen(false); setFeaturesOpen(value => !value); }} aria-expanded={featuresOpen}><Grid2X2 size={18} aria-hidden /><span className="header-label">{t.learningFeatures}</span><ChevronDown size={14} aria-hidden /></button>
           {featuresOpen && <div className="features-popover">{featureGroups.filter(group => group.items.some(item => visibleSection(item.slug))).map(group => <div key={group.titleKey}><strong>{t[group.titleKey]}</strong>{group.items.filter(item => visibleSection(item.slug)).map(item => <Link key={item.slug} href={`${base}/${item.slug}`} onClick={() => setFeaturesOpen(false)}><item.icon size={16} aria-hidden />{t[item.labelKey]}</Link>)}</div>)}</div>}

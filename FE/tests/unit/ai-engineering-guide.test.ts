@@ -188,6 +188,6 @@ describe("AI engineering guide", () => {
     expect(resolveGuide({})).toBeNull();
     expect(resolveGuide({ module: "G1" })?.topic).toBe(1);
     for (const search of [{ module: "unknown" }, { module: "G1", topic: "0" }, { module: "G1", topic: "100" }, { module: "G1", topic: ["1", "2"] }, { topic: "1" }]) expect(resolveGuide(search)).toBeUndefined();
-    expect(guideHref("/guest", "G9", 2)).toBe("/guest/ai-engineering?module=G9&topic=2");
+    expect(guideHref("G9", 2)).toBe("/ai-engineering?module=G9&topic=2");
   });
 });

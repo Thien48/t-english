@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { aiEngineeringPath } from "@/features/ai-engineering/routes";
 import { availableSections } from "@/features/home/navigation";
 import { courseCopy } from "@/i18n/courses";
 import { DEFAULT_LOCALE } from "@/i18n/locale-cookie";
@@ -31,7 +32,7 @@ export function isPublicGuestSection(slug: string): boolean {
 export const privatePathPrefixes = ["/home", "/admin", "/api", "/oauth2", "/login/oauth2", "/logout", "/next-backend"] as const;
 
 export function publicPaths(): string[] {
-  return ["/guest", ...publicGuestSections.map(slug => `/guest/${slug}`)];
+  return ["/guest", ...publicGuestSections.map(slug => `/guest/${slug}`), aiEngineeringPath];
 }
 
 function sectionCopy(slug: string, locale: Locale): { title: string; description: string } | null {

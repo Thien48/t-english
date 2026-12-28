@@ -8,7 +8,7 @@ async function openPart(page: Page, name: string) {
 }
 
 test("AI handbook is paginated, bookmarkable and readable", async ({ page }, testInfo) => {
-  await page.goto("/guest/ai-engineering");
+  await page.goto("/ai-engineering");
   await expect(page.getByRole("heading", { name: "Cẩm nang AI Engineering" })).toBeVisible();
   await page.getByRole("link", { name: /G1 Prompting/ }).click();
   await expect(page.getByRole("heading", { name: "Prompting", exact: true })).toBeVisible();
@@ -44,9 +44,12 @@ test("AI handbook is paginated, bookmarkable and readable", async ({ page }, tes
   await expect(page.getByRole("heading", { name: "Cẩm nang AI Engineering" })).toBeVisible();
 });
 
-test("signed-in guide respects the learning shell", async ({ page, context }) => {
+test("signed-in guide uses the independent AI shell", async ({ page, context }) => {
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
-  await page.goto("/home/ai-engineering?module=G9&topic=6");
+  await page.goto("/home/ai-engineering?module=G9&topic=6#ai-theory");
+  await expect(page).toHaveURL(/\/ai-engineering\?module=G9&topic=6#ai-theory$/);
+  await expect(page.locator("[data-ai-engineering-shell]")).toBeVisible();
+  await expect(page.locator(".learning-sidebar")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "RAG", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Bài tiếp theo" }).click();
   await expect(page).toHaveURL(/module=10&topic=1(?:#lesson-top)?$/);
@@ -60,7 +63,7 @@ test("signed-in guide respects the learning shell", async ({ page, context }) =>
 test("all eleven Archify modules render and the worked example can be copied", async ({ page, context }, info) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   for (const id of ["00", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "10"]) {
-    await page.goto(`/guest/ai-engineering?module=${id}&topic=1#ai-steps`);
+    await page.goto(`/ai-engineering?module=${id}&topic=1#ai-steps`);
     const figure = page.getByRole("region", { name: "Sơ đồ toàn module" });
     await expect(figure.getByRole("img")).toBeVisible();
     await figure.getByRole("img").scrollIntoViewIfNeeded();
@@ -68,14 +71,14 @@ test("all eleven Archify modules render and the worked example can be copied", a
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (["G5", "G9"].includes(id)) await figure.screenshot({ path: info.outputPath(`archify-${id}.png`) });
   }
-  await page.goto("/guest/ai-engineering?module=G1&topic=1#ai-example");
+  await page.goto("/ai-engineering?module=G1&topic=1#ai-example");
   await page.getByRole("button", { name: "Sao chép ví dụ" }).click();
   await expect(page.getByRole("button", { name: "Đã sao chép" })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("She go to school every day.");
 });
 
 test("diagram preview opens a readable in-app viewer without a new tab", async ({ page, context }, info) => {
-  await page.goto("/guest/ai-engineering?module=00&topic=1#ai-steps");
+  await page.goto("/ai-engineering?module=00&topic=1#ai-steps");
   const originalUrl = page.url();
   const preview = page.getByRole("button", { name: /Mở sơ đồ LLM:/ });
   await preview.click();
@@ -113,7 +116,7 @@ test("diagram preview opens a readable in-app viewer without a new tab", async (
 });
 
 test("beginner-first lesson preserves technical material and conceals challenge answers", async ({ page }, info) => {
-  await page.goto("/guest/ai-engineering?module=G9&topic=6");
+  await page.goto("/ai-engineering?module=G9&topic=6");
   const scenario = page.locator("#ai-scenario");
   await expect(scenario).toBeVisible();
   await expect(scenario).toContainText("chỉ 2 đoạn liên quan");
@@ -151,7 +154,7 @@ test("beginner-first lesson preserves technical material and conceals challenge 
 });
 
 test("Agent production guide explains stopping, validation and trace debugging", async ({ page }, info) => {
-  await page.goto("/guest/ai-engineering?module=G4&topic=1");
+  await page.goto("/ai-engineering?module=G4&topic=1");
   await page.getByRole("link", { name: "Production", exact: true }).click();
   const production = page.locator("#ai-production");
   await expect(production).toBeVisible();
@@ -167,20 +170,20 @@ test("Agent production guide explains stopping, validation and trace debugging",
   await production.getByRole("heading", { name: /Max iterations/ }).scrollIntoViewIfNeeded();
   await page.screenshot({ path: info.outputPath("agent-max-iterations.png") });
   for (let topic = 2; topic <= 8; topic++) {
-    await page.goto("/guest/ai-engineering?module=G4&topic="+topic+"#ai-production");
+    await page.goto("/ai-engineering?module=G4&topic="+topic+"#ai-production");
     await expect(page.locator("#ai-production h3")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
   await expect(page.locator("#ai-production")).toContainText("Phân biệt nguyên nhân");
   await expect(page.locator("#ai-production pre")).toContainText("trace_id=incident-demo-42");
-  await page.goto("/guest/ai-engineering?module=G1&topic=1");
+  await page.goto("/ai-engineering?module=G1&topic=1");
   await expect(page.locator("#ai-production")).toHaveCount(0);
 });
 
 test("every module has question-led deeper explanations with a separate follow-up answer", async ({ page }, info) => {
   const modules = ["00","G1","G2","G3","G4","G5","G6","G7","G8","G9","10"];
   for (const id of modules) {
-    await page.goto("/guest/ai-engineering?module="+id+"&topic=1#ai-deep-dive");
+    await page.goto("/ai-engineering?module="+id+"&topic=1#ai-deep-dive");
     const ladder = page.locator("#ai-deep-dive");
     await expect(ladder.getByRole("heading",{ name: "Hỏi sâu để hiểu bản chất"})).toBeVisible();
     const first=ladder.locator("details").nth(0);
@@ -208,7 +211,7 @@ test("topic-specific diagrams render for every lesson on desktop, tablet and pho
   const titles = new Set<string>();
   for (const [module, count] of modules) {
     for (let topic=1; topic<=count; topic++) {
-      await page.goto(`/guest/ai-engineering?module=${module}&topic=${topic}#ai-steps`);
+      await page.goto(`/ai-engineering?module=${module}&topic=${topic}#ai-steps`);
       const figure=page.locator('figure[aria-labelledby="topic-diagram-title"]');
       await expect(figure).toBeVisible();
       const h=figure.locator("#topic-diagram-title");
@@ -245,7 +248,7 @@ test("topic diagrams stay readable in dark mode with large text on narrow and la
   await page.emulateMedia({reducedMotion:"reduce"});
   for (const viewport of [{width:375,height:667},{width:667,height:375}]) {
     await page.setViewportSize(viewport);
-    await page.goto("/guest/ai-engineering?module=00&topic=2#ai-steps");
+    await page.goto("/ai-engineering?module=00&topic=2#ai-steps");
     await expect(page.locator("html")).toHaveAttribute("data-text-size","L");
     await expect(page.locator("html")).toHaveClass(/dark/);
     const comp=page.getByRole("region",{name:"Ví dụ trực quan: trước và sau compact"});
@@ -258,7 +261,7 @@ test("topic diagrams stay readable in dark mode with large text on narrow and la
 });
 
 test("MCP lessons teach the published 2026-07-28 revision and label legacy concepts", async ({ page }, info) => {
-  await page.goto("/guest/ai-engineering?module=G3&topic=3#ai-steps");
+  await page.goto("/ai-engineering?module=G3&topic=3#ai-steps");
   await expect(page.locator("#ai-steps")).toContainText("server/discover");
   await expect(page.locator('figure[aria-labelledby="topic-diagram-title"]')).toContainText("Không còn initialize");
   await page.getByRole("link",{name:"Bài tiếp theo"}).click();
@@ -288,14 +291,14 @@ test("MCP lessons teach the published 2026-07-28 revision and label legacy conce
   await graph.getByText("Deprecated · không áp dụng mới",{exact:true}).scrollIntoViewIfNeeded();
   await page.screenshot({path:info.outputPath("mcp-deprecations.png")});
   for (const [m,t] of [["G7",4],["G8",3],["G9",5]]) {
-    await page.goto(`/guest/ai-engineering?module=${m}&topic=${t}#ai-source-freshness`);
+    await page.goto(`/ai-engineering?module=${m}&topic=${t}#ai-source-freshness`);
     await expect(page.locator("#ai-source-freshness")).toContainText("Case thực tế: tài liệu MCP bị lỗi thời");
     await expect(page.getByRole("link",{name:/Xem case MCP đã sửa/})).toBeVisible();
   }
 });
 
 test("Prompting explains capitalization, exact data case and controlled A/B", async ({page},info)=>{
-  await page.goto("/guest/ai-engineering?module=G1&topic=1#ai-capitalization");
+  await page.goto("/ai-engineering?module=G1&topic=1#ai-capitalization");
   const cap=page.locator("#ai-capitalization");
   await expect(cap.getByRole("heading",{name:/Capitalization/})).toBeVisible();
   await expect(cap).toContainText("overtrigger");
@@ -309,7 +312,7 @@ test("Prompting explains capitalization, exact data case and controlled A/B", as
 });
 
 test("Anthropic audit lists individually reviewed sources and linked lessons", async ({page}, info) => {
-  await page.goto("/guest/ai-engineering");
+  await page.goto("/ai-engineering");
   const audit = page.locator("#ai-anthropic-audit");
   await expect(audit.getByRole("heading", {name:/Knowledge Coverage Audit/})).toBeVisible();
   await audit.getByText("Danh sách từng nguồn & kết luận",{exact:true}).click();
@@ -325,7 +328,7 @@ test("Anthropic audit lists individually reviewed sources and linked lessons", a
 
 test("every mapped Anthropic lesson has sources, flow, practice and a concealed answer", async ({page}, info)=>{
   for(const card of anthropic.cards) {
-    await page.goto("/guest/ai-engineering?module="+card.module+"&topic="+card.topic+"#ai-anthropic");
+    await page.goto("/ai-engineering?module="+card.module+"&topic="+card.topic+"#ai-anthropic");
     const panel=page.locator("#ai-anthropic");
     await expect(panel.getByRole("heading",{name:card.title,exact:true})).toBeVisible();
     await expect(panel.getByText("Bài lab Python đề xuất",{exact:true})).toBeVisible();
@@ -347,7 +350,7 @@ test("approved comparison switches content for both prompt order and citation mo
     {module:"G1",topic:1,a:"Cache-first",b:"Long-document-first",first:"Ưu tiên phần cố định để cache",second:"Ưu tiên tài liệu trước câu hỏi"},
     {module:"G9",topic:5,a:"JSON + citation ID",b:"Native Claude Citations",first:"Structured output với citation ID tự thiết kế",second:"Citations native có vị trí nguồn"}
   ]) {
-    await page.goto("/guest/ai-engineering?module="+item.module+"&topic="+item.topic+"#ai-compare");
+    await page.goto("/ai-engineering?module="+item.module+"&topic="+item.topic+"#ai-compare");
     const comparison=page.locator("#ai-compare");
     const a=comparison.getByRole("button",{name:item.a,exact:true});
     const b=comparison.getByRole("button",{name:item.b,exact:true});
@@ -372,7 +375,7 @@ test("approved comparison switches content for both prompt order and citation mo
 });
 
 test("lesson menu shows one focused part, preserves deep links, keyboard, history and in-part progress", async ({page}, info) => {
-  await page.goto("/guest/ai-engineering?module=G1&topic=1");
+  await page.goto("/ai-engineering?module=G1&topic=1");
   const menu=page.getByRole("navigation",{name:"Trong bài học"});
   const visibleParts=page.locator("[data-lesson-part]:visible");
   const active=menu.locator('a[aria-current="location"]');
@@ -424,7 +427,7 @@ test("lesson menu shows one focused part, preserves deep links, keyboard, histor
 
 test("lesson and comparison motion is subtle, interruptible and optional",async ({page})=>{
   await page.emulateMedia({reducedMotion:"no-preference"});
-  await page.goto("/guest/ai-engineering?module=G1&topic=1");
+  await page.goto("/ai-engineering?module=G1&topic=1");
   const menu=page.getByRole("navigation",{name:"Trong bài học"});
   const activePart=page.locator("[data-lesson-part]:visible");
   await openPart(page,"Lý thuyết");
@@ -456,7 +459,7 @@ test("lesson and comparison motion is subtle, interruptible and optional",async 
 });
 
 test("Attention note previews on hover and opens on tap or keyboard without covering the viewport", async ({ page }, info) => {
-  await page.goto("/guest/ai-engineering?module=00&topic=1#ai-theory");
+  await page.goto("/ai-engineering?module=00&topic=1#ai-theory");
   const trigger = page.getByRole("button", { name: "Attention (cơ chế chú ý)" });
   const dialog = page.getByRole("dialog", { name: "Attention ≠ kiểm chứng sự thật" });
   await expect(trigger).toBeVisible();
@@ -517,7 +520,7 @@ test("Attention note previews on hover and opens on tap or keyboard without cove
 });
 
 test("bank examples explain ambiguity and causal attention without claiming measured weights", async ({ page }, info) => {
-  await page.goto("/guest/ai-engineering?module=00&topic=1#ai-theory");
+  await page.goto("/ai-engineering?module=00&topic=1#ai-theory");
   const examples = page.getByRole("region", { name: "Cùng từ bank, khác vị trí và ý nghĩa" });
   await expect(examples.getByText("I parked my car near the bank across from the bank.", { exact: true })).toBeVisible();
   await expect(examples.getByText("The bank was busy, so I waited on the bank.", { exact: true })).toBeVisible();
@@ -529,4 +532,55 @@ test("bank examples explain ambiguity and causal attention without claiming meas
   await expect(examples.getByText(/where I deposit money/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await examples.screenshot({ path: info.outputPath("bank-examples.png") });
+});
+
+test("AI is a separate course with canonical URLs, old bookmarks, and no language-learning tools", async ({ page }, info) => {
+  await page.goto("/guest");
+  const aiCourse = page.locator("main a[href='/ai-engineering']");
+  await expect(aiCourse).toBeVisible();
+  await expect(page.locator("main a[href='/guest/english']")).toBeVisible();
+  await expect(page.locator("main a[href='/guest/japanese']")).toBeVisible();
+  if (info.project.name === "mobile") {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await expect(aiCourse).toBeInViewport();
+    const card = await aiCourse.boundingBox();
+    expect(card!.y + card!.height).toBeLessThanOrEqual(667);
+  }
+  await page.screenshot({ path: info.outputPath("ai-course-chooser.png"), fullPage: true });
+  await aiCourse.click();
+  await expect(page).toHaveURL(/\/ai-engineering$/);
+  await expect(page.locator("[data-ai-engineering-shell]")).toBeVisible();
+  await expect(page.locator(".learning-header, .learning-sidebar, .header-dictionary, .guest-exit")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Cẩm nang AI Engineering" })).toBeVisible();
+  await page.screenshot({ path: info.outputPath("ai-independent-catalog.png"), fullPage: true });
+  await page.goto("/guest/ai-engineering?module=00&topic=1#ai-theory");
+  await expect(page).toHaveURL(/\/ai-engineering\?module=00&topic=1#ai-theory$/);
+  await expect(page.getByRole("button", { name: "Attention (cơ chế chú ý)" })).toBeVisible();
+  const header = page.locator("[data-ai-engineering-shell] header");
+  const size = header.getByRole("combobox", { name: "Cỡ chữ" });
+  await size.click();
+  await page.getByRole("option", { name: "L", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-text-size", "L");
+  await page.locator("html").evaluate(el => el.classList.add("dark"));
+  if (info.project.name === "mobile") await page.setViewportSize({ width: 320, height: 568 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const brand = header.getByRole("link", { name: "AI Engineering · Trang cẩm nang" });
+  const course = header.getByRole("link", { name: "Đổi khóa học" });
+  const textEnd = await brand.locator("strong").evaluate(el => { const range = document.createRange(); range.selectNodeContents(el); return range.getBoundingClientRect().right; });
+  expect(textEnd).toBeLessThanOrEqual((await course.boundingBox())!.x - 2);
+  for (const control of [course, size]) {
+    const box = await control.boundingBox();
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+    expect(box!.width).toBeGreaterThanOrEqual(44);
+  }
+  await page.screenshot({ path: info.outputPath("ai-independent-lesson-dark.png") });
+  await header.getByRole("link", { name: "Đổi khóa học" }).click();
+  await expect(page).toHaveURL(/\/guest$/);
+  await page.locator("main a[href='/guest/english']").click();
+  await expect(page.locator(".learning-sidebar a[href*='ai-engineering'], main a[href*='ai-engineering']")).toHaveCount(0);
+  const switcher = page.getByRole("combobox", { name: "Đổi khóa học" });
+  await switcher.click();
+  await page.getByRole("option", { name: "AI Engineering" }).click();
+  await expect(page).toHaveURL(/\/ai-engineering$/);
+  await expect(page.locator("[data-ai-engineering-shell]")).toBeVisible();
 });

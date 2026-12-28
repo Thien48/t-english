@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink, ChevronDown } from "lucide-react";
+import { guideHref } from "./routes";
 import review from "./anthropic-coverage.json";
 import styles from "./guide.module.css";
 
@@ -15,7 +16,7 @@ const statuses: Record<string, string> = {
   unverified: "Chưa xác minh",
 };
 
-export function AnthropicLesson({ module, topic, base }: { module: string; topic: number; base: string }) {
+export function AnthropicLesson({ module, topic }: { module: string; topic: number }) {
   const cards = review.cards.filter(card => card.module === module && card.topic === topic);
   if (!cards.length) return null;
   return (
@@ -39,12 +40,12 @@ export function AnthropicLesson({ module, topic, base }: { module: string; topic
           })}</ul>
         </div>
       ))}
-      <Link className={styles.textLink} href={base+"/ai-engineering#ai-anthropic-audit"}>Danh mục nguồn và trạng thái đối chiếu <ArrowRight size={17} aria-hidden /></Link>
+      <Link className={styles.textLink} href={guideHref()+"#ai-anthropic-audit"}>Danh mục nguồn và trạng thái đối chiếu <ArrowRight size={17} aria-hidden /></Link>
     </section>
   );
 }
 
-export function AnthropicAudit({ base }: { base: string }) {
+export function AnthropicAudit() {
   return (
     <section className={styles.panel} id="ai-anthropic-audit">
       <p className={styles.kicker}>Kiểm chứng nguồn · {review.verifiedOn}</p>
@@ -61,7 +62,7 @@ export function AnthropicAudit({ base }: { base: string }) {
             <p>{source.note}</p>
             {source.topics.length > 0 && <div className={styles.auditTopics}>{source.topics.map(topic => {
               const [module, n] = topic.split("/");
-              return <Link key={topic} href={base + "/ai-engineering?module="+module+"&topic="+n+"#ai-anthropic"}>{module} · Bài {n}</Link>;
+              return <Link key={topic} href={guideHref(module, Number(n))+"#ai-anthropic"}>{module} · Bài {n}</Link>;
             })}</div>}
           </li>)}
         </ul>

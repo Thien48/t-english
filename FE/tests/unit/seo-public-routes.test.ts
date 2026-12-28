@@ -48,14 +48,14 @@ describe("guest metadata", () => {
 });
 
 describe("sitemap and robots", () => {
-  it("lists only absolute public guest URLs", () => {
+  it("lists only absolute public learning URLs", () => {
     vi.stubEnv("APP_PUBLIC_ORIGIN", "https://learn.example");
     try {
       const urls = sitemap().map(entry => entry.url);
       expect(urls[0]).toBe("https://learn.example/guest");
-      expect(urls).toEqual(expect.arrayContaining(["https://learn.example/guest/english", "https://learn.example/guest/japanese", "https://learn.example/guest/ipa"]));
+      expect(urls).toEqual(expect.arrayContaining(["https://learn.example/guest/english", "https://learn.example/guest/japanese", "https://learn.example/guest/ipa", "https://learn.example/ai-engineering"]));
       expect(new Set(urls).size).toBe(urls.length);
-      for (const url of urls) expect(url).toMatch(/^https:\/\/learn\.example\/guest(\/[a-z-]+)?$/);
+      for (const url of urls) expect(url).toMatch(/^https:\/\/learn\.example\/(guest(\/[a-z-]+)?|ai-engineering)$/);
       expect(urls.some(url => /\/(home|admin|api|login)\b/.test(url) || url.endsWith("/guest/vocabulary"))).toBe(false);
     } finally {
       vi.unstubAllEnvs();
