@@ -9,7 +9,7 @@ type Diagram = { title: string; alt: string; width: number; height: number };
 const MIN_ZOOM = 15;
 const MAX_ZOOM = 250;
 
-export function DiagramViewer({ id, diagram }: { id: string; diagram: Diagram }) {
+export function DiagramViewer({ id, diagram, topic = false }: { id: string; diagram: Diagram; topic?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -58,14 +58,14 @@ export function DiagramViewer({ id, diagram }: { id: string; diagram: Diagram })
   }
 
   return <>
-    <div className={styles.diagramScroll} role="region" aria-label="Sơ đồ toàn module">
+    <div className={styles.diagramScroll} role="region" aria-label={topic ? "Sơ đồ Archify chủ đề" : "Sơ đồ toàn module"}>
       {(["light", "dark"] as const).map(selectedTheme => <button type="button" key={selectedTheme} className={selectedTheme === "light" ? styles.lightDiagram : styles.darkDiagram} onClick={event => show(event, selectedTheme)} aria-label={`Mở sơ đồ ${diagram.title} ở kích thước lớn`}>
         <Image src={`/ai-engineering/diagrams/${id}-${selectedTheme}.svg`} width={diagram.width} height={diagram.height} alt={diagram.alt} unoptimized loading="lazy" />
         <span className={styles.diagramOpen}><Maximize2 size={16} aria-hidden /> Mở sơ đồ Archify</span>
       </button>)}
     </div>
     <dialog ref={dialog} className={styles.diagramViewer} aria-labelledby={titleId} aria-describedby={hintId} onCancel={event => { event.preventDefault(); close(); }} onClose={() => setOpen(false)}>
-      <div className={styles.viewerHeader}><div><span className={styles.viewerKicker}>ARCHIFY · SƠ ĐỒ MODULE</span><h3 id={titleId}>{diagram.title}</h3></div><button type="button" ref={closeButton} className={styles.viewerClose} onClick={close} aria-label="Đóng sơ đồ"><X size={22} aria-hidden /></button></div>
+      <div className={styles.viewerHeader}><div><span className={styles.viewerKicker}>{topic ? "ARCHIFY · SƠ ĐỒ CHỦ ĐỀ" : "ARCHIFY · SƠ ĐỒ MODULE"}</span><h3 id={titleId}>{diagram.title}</h3></div><button type="button" ref={closeButton} className={styles.viewerClose} onClick={close} aria-label="Đóng sơ đồ"><X size={22} aria-hidden /></button></div>
       <div className={styles.viewerToolbar} aria-label="Điều khiển phóng to">
         <div className={styles.zoomGroup}>
           <button type="button" aria-label="Thu nhỏ" disabled={zoom <= MIN_ZOOM} onClick={() => changeZoom(zoom - 25)}><Minus size={19} aria-hidden /></button>

@@ -108,7 +108,7 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
         <h3>Cách vận hành</h3>
         <ReadingParagraphs text={beginner.walkthrough} />
         <TopicDiagram data={topicDiagrams[moduleId][topic - 1]} moduleId={moduleId} topic={topic} />
-        <ModuleDiagram id={moduleId} expanded={topic === 1} />
+        <ModuleDiagram id={moduleId} expanded={topic === 1 && moduleId !== "G4"} />
         <details className={styles.studyDetails}><summary>Đọc thêm: Luồng kỹ thuật từng bước</summary><ReadingParagraphs text={operation} /><ol className={styles.trace}>{detailed.steps.map((step, i) => <li key={i}><span className={styles.stepNumber} aria-hidden="true">{String(i+1).padStart(2,"0")}</span><p>{step}</p></li>)}</ol></details>
       </section>) },
     ...(section.n === "G1" && topic === 1 ? [{ id: "ai-capitalization", label: "Viết hoa", body: (<section className={styles.productionStudy} id="ai-capitalization">

@@ -1,0 +1,1535 @@
+{
+  "A01": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "Agent loop: quan sát, quyết định, hành động",
+      "locale": "en",
+      "output": "A01.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "lanes": [
+      {
+        "id": "input",
+        "label": "Đầu vào"
+      },
+      {
+        "id": "decide",
+        "label": "Quyết định và kiểm tra"
+      },
+      {
+        "id": "execute",
+        "label": "Chạy tool"
+      },
+      {
+        "id": "update",
+        "label": "Cập nhật vòng lặp"
+      },
+      {
+        "id": "error",
+        "label": "Dừng do giới hạn",
+        "variant": "exception"
+      }
+    ],
+    "mainPath": [
+      "goal",
+      "state",
+      "model",
+      "gate",
+      "tool",
+      "obs"
+    ],
+    "nodes": [
+      {
+        "id": "goal",
+        "lane": "input",
+        "type": "external",
+        "label": "Mục tiêu",
+        "sublabel": "Điều tra HTTP 500",
+        "icon": "person",
+        "col": 1,
+        "width": 172
+      },
+      {
+        "id": "state",
+        "lane": "input",
+        "type": "database",
+        "label": "State",
+        "sublabel": "Evidence + budget",
+        "icon": "database",
+        "col": 2,
+        "width": 172
+      },
+      {
+        "id": "model",
+        "lane": "decide",
+        "type": "backend",
+        "label": "Model quyết định",
+        "sublabel": "Tool hay kết thúc?",
+        "icon": "brain",
+        "col": 2,
+        "width": 172
+      },
+      {
+        "id": "evidence",
+        "lane": "decide",
+        "type": "security",
+        "label": "Evidence gate",
+        "sublabel": "Đủ evidence?",
+        "icon": "eye",
+        "col": 1,
+        "width": 172
+      },
+      {
+        "id": "done",
+        "lane": "decide",
+        "type": "frontend",
+        "label": "Completed",
+        "sublabel": "Đủ evidence",
+        "icon": "success",
+        "col": 0,
+        "width": 172
+      },
+      {
+        "id": "gate",
+        "lane": "decide",
+        "type": "security",
+        "label": "Kiểm tra tool",
+        "sublabel": "Schema + quyền",
+        "icon": "lock",
+        "col": 3,
+        "width": 172
+      },
+      {
+        "id": "blocked",
+        "lane": "decide",
+        "type": "security",
+        "label": "Blocked",
+        "sublabel": "Không được lách",
+        "icon": "stop",
+        "col": 4,
+        "width": 172
+      },
+      {
+        "id": "tool",
+        "lane": "execute",
+        "type": "cloud",
+        "label": "Chạy tool",
+        "sublabel": "Harness thi hành",
+        "icon": "tool",
+        "col": 3,
+        "width": 172
+      },
+      {
+        "id": "obs",
+        "lane": "update",
+        "type": "messagebus",
+        "label": "Observation",
+        "sublabel": "Kết quả hoặc lỗi",
+        "icon": "doc",
+        "col": 3,
+        "width": 172
+      },
+      {
+        "id": "ctrl",
+        "lane": "update",
+        "type": "backend",
+        "label": "Controller",
+        "sublabel": "State + count + deadline",
+        "icon": "sync",
+        "col": 2,
+        "width": 172
+      },
+      {
+        "id": "incomplete",
+        "lane": "error",
+        "type": "security",
+        "label": "Incomplete",
+        "sublabel": "Thiếu evidence",
+        "icon": "failure",
+        "col": 2,
+        "width": 172
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "to": "state",
+        "label": "Tạo run",
+        "from": "goal",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e1",
+        "to": "model",
+        "label": "Bắt đầu",
+        "from": "state",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e2",
+        "to": "gate",
+        "label": "Tool proposal",
+        "from": "model",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e3",
+        "to": "tool",
+        "label": "Hợp lệ",
+        "from": "gate",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e4",
+        "to": "blocked",
+        "label": "Từ chối",
+        "from": "gate",
+        "variant": "security",
+        "role": "error"
+      },
+      {
+        "id": "e5",
+        "to": "obs",
+        "label": "Trả kết quả",
+        "from": "tool",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e6",
+        "to": "ctrl",
+        "label": "Ghi nhận",
+        "from": "obs",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e7",
+        "to": "model",
+        "label": "Còn budget: lặp",
+        "from": "ctrl",
+        "variant": "dashed",
+        "role": "return"
+      },
+      {
+        "id": "e8",
+        "to": "incomplete",
+        "label": "Hết budget / kẹt",
+        "from": "ctrl",
+        "variant": "security",
+        "role": "error"
+      },
+      {
+        "id": "e9",
+        "to": "evidence",
+        "label": "Đề xuất kết thúc",
+        "from": "model",
+        "variant": "dashed",
+        "role": "branch"
+      },
+      {
+        "id": "e10",
+        "to": "done",
+        "label": "Đủ evidence",
+        "from": "evidence",
+        "variant": "dashed",
+        "role": "branch"
+      },
+      {
+        "id": "e11",
+        "to": "ctrl",
+        "label": "Còn thiếu",
+        "from": "evidence",
+        "variant": "dashed",
+        "role": "branch"
+      }
+    ]
+  },
+  "A02": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "Plan, checkpoint và resume sau restart",
+      "locale": "en",
+      "output": "A02.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "plan",
+        "label": "Plan và thực thi"
+      },
+      {
+        "id": "store",
+        "label": "Lưu bền"
+      },
+      {
+        "id": "resume",
+        "label": "Khôi phục"
+      },
+      {
+        "id": "error",
+        "label": "Khi chưa xác minh",
+        "variant": "exception"
+      }
+    ],
+    "mainPath": [
+      "goal",
+      "action",
+      "validate",
+      "checkpoint",
+      "restart",
+      "reconcile",
+      "next"
+    ],
+    "nodes": [
+      {
+        "id": "goal",
+        "lane": "plan",
+        "type": "external",
+        "label": "Goal + tasks",
+        "sublabel": "Mục tiêu, dependency",
+        "icon": "flag"
+      },
+      {
+        "id": "action",
+        "lane": "plan",
+        "type": "backend",
+        "label": "Tool / action",
+        "sublabel": "Quyền + idempotency key",
+        "icon": "tool"
+      },
+      {
+        "id": "validate",
+        "lane": "plan",
+        "type": "security",
+        "label": "Validate effect",
+        "sublabel": "Kiểm bản ghi thật",
+        "icon": "eye"
+      },
+      {
+        "id": "checkpoint",
+        "lane": "store",
+        "type": "database",
+        "label": "Checkpoint",
+        "sublabel": "Step + evidence + budget + key",
+        "icon": "database"
+      },
+      {
+        "id": "restart",
+        "lane": "resume",
+        "type": "backend",
+        "label": "Restart / resume",
+        "sublabel": "Tải checkpoint",
+        "icon": "sync"
+      },
+      {
+        "id": "reconcile",
+        "lane": "resume",
+        "type": "security",
+        "label": "Reconcile effect",
+        "sublabel": "Tra effect theo key",
+        "icon": "search"
+      },
+      {
+        "id": "next",
+        "lane": "resume",
+        "type": "backend",
+        "label": "Tiếp tục",
+        "sublabel": "Chạy task còn thiếu",
+        "icon": "active"
+      },
+      {
+        "id": "blocked",
+        "lane": "error",
+        "type": "security",
+        "label": "Blocked / review",
+        "sublabel": "Thiếu quyền / effect chưa rõ",
+        "icon": "stop"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "to": "action",
+        "label": "Chọn task",
+        "from": "goal",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e1",
+        "to": "validate",
+        "label": "Xác minh",
+        "from": "action",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e2",
+        "to": "checkpoint",
+        "label": "Đã xác thực",
+        "from": "validate",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e5",
+        "to": "restart",
+        "label": "Đọc sau crash",
+        "from": "checkpoint",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e6",
+        "to": "reconcile",
+        "label": "Kiểm trạng thái",
+        "from": "restart",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e7",
+        "to": "next",
+        "label": "Đã biết effect",
+        "from": "reconcile",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e8",
+        "to": "blocked",
+        "label": "Không xác minh được",
+        "from": "reconcile",
+        "variant": "security",
+        "role": "error"
+      },
+      {
+        "id": "e9",
+        "to": "blocked",
+        "label": "Lỗi / deny",
+        "from": "validate",
+        "variant": "security",
+        "role": "error"
+      }
+    ]
+  },
+  "A03": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "Agent eval: chấm hành trình và kết quả",
+      "locale": "en",
+      "output": "A03.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "dataset",
+        "label": "Dataset và trial"
+      },
+      {
+        "id": "grader",
+        "label": "Grader độc lập"
+      },
+      {
+        "id": "report",
+        "label": "Báo cáo"
+      },
+      {
+        "id": "error",
+        "label": "Không đạt",
+        "variant": "exception"
+      }
+    ],
+    "mainPath": [
+      "tasks",
+      "agent",
+      "trace",
+      "code",
+      "combine",
+      "metrics"
+    ],
+    "nodes": [
+      {
+        "id": "tasks",
+        "lane": "dataset",
+        "type": "external",
+        "label": "Task dataset",
+        "sublabel": "Rubric + negative cases",
+        "icon": "doc"
+      },
+      {
+        "id": "agent",
+        "lane": "dataset",
+        "type": "backend",
+        "label": "Agent run",
+        "sublabel": "Model + tool + runtime",
+        "icon": "brain"
+      },
+      {
+        "id": "trace",
+        "lane": "dataset",
+        "type": "database",
+        "label": "Trace + outcome",
+        "sublabel": "Calls, budget, effect",
+        "icon": "database"
+      },
+      {
+        "id": "code",
+        "lane": "grader",
+        "type": "security",
+        "label": "Code grader",
+        "sublabel": "Schema, quyền, state",
+        "icon": "eye"
+      },
+      {
+        "id": "reviewer",
+        "lane": "grader",
+        "type": "backend",
+        "label": "Reviewer",
+        "sublabel": "Claim khớp evidence",
+        "icon": "person"
+      },
+      {
+        "id": "combine",
+        "lane": "report",
+        "type": "backend",
+        "label": "Tổng hợp",
+        "sublabel": "Rubric + kết quả thật",
+        "icon": "filter"
+      },
+      {
+        "id": "metrics",
+        "lane": "report",
+        "type": "frontend",
+        "label": "Metrics",
+        "sublabel": "Pass, cost, latency",
+        "icon": "chart"
+      },
+      {
+        "id": "fail",
+        "lane": "error",
+        "type": "security",
+        "label": "Fail / ghi lỗi",
+        "sublabel": "Outcome sai / grader lỗi",
+        "icon": "failure"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "to": "agent",
+        "label": "Chạy trial",
+        "from": "tasks",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e1",
+        "to": "trace",
+        "label": "Ghi trace",
+        "from": "agent",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e2",
+        "to": "code",
+        "label": "Chấm tất định",
+        "from": "trace",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e3",
+        "to": "reviewer",
+        "label": "Chấm theo rubric",
+        "from": "trace",
+        "variant": "dashed",
+        "role": "branch"
+      },
+      {
+        "id": "e4",
+        "to": "combine",
+        "label": "Verdict",
+        "from": "code",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e5",
+        "to": "combine",
+        "label": "Verdict",
+        "from": "reviewer",
+        "variant": "dashed",
+        "role": "branch"
+      },
+      {
+        "id": "e6",
+        "to": "metrics",
+        "label": "Báo cáo",
+        "from": "combine",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e7",
+        "to": "fail",
+        "label": "Sai tiêu chí / lỗi chấm",
+        "from": "combine",
+        "variant": "security",
+        "role": "error"
+      }
+    ]
+  },
+  "A04": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "Agent runtime và tool belt",
+      "locale": "en",
+      "output": "A04.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "intake",
+        "label": "Router và registry"
+      },
+      {
+        "id": "model",
+        "label": "Đề xuất"
+      },
+      {
+        "id": "runtime",
+        "label": "Executor"
+      },
+      {
+        "id": "error",
+        "label": "Từ chối",
+        "variant": "exception"
+      }
+    ],
+    "mainPath": [
+      "actor",
+      "registry",
+      "proposal",
+      "policy",
+      "execute",
+      "obs"
+    ],
+    "nodes": [
+      {
+        "id": "actor",
+        "lane": "intake",
+        "type": "external",
+        "label": "Intent + actor",
+        "sublabel": "Điều tra, read-only",
+        "icon": "person"
+      },
+      {
+        "id": "registry",
+        "lane": "intake",
+        "type": "database",
+        "label": "Registry chọn lọc",
+        "sublabel": "logs, metrics, deploy history",
+        "icon": "database"
+      },
+      {
+        "id": "proposal",
+        "lane": "model",
+        "type": "backend",
+        "label": "Model proposal",
+        "sublabel": "Tên, args, call ID",
+        "icon": "brain"
+      },
+      {
+        "id": "policy",
+        "lane": "runtime",
+        "type": "security",
+        "label": "Policy + budget",
+        "sublabel": "Kiểm schema và scope",
+        "icon": "lock"
+      },
+      {
+        "id": "execute",
+        "lane": "runtime",
+        "type": "cloud",
+        "label": "Executor",
+        "sublabel": "Chỉ tool được phép",
+        "icon": "tool"
+      },
+      {
+        "id": "obs",
+        "lane": "runtime",
+        "type": "messagebus",
+        "label": "Observation",
+        "sublabel": "Result hoặc error code",
+        "icon": "doc"
+      },
+      {
+        "id": "deny",
+        "lane": "error",
+        "type": "security",
+        "label": "Denied",
+        "sublabel": "Ngoài belt / sai quyền",
+        "icon": "stop"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "to": "registry",
+        "label": "Scope tool",
+        "from": "actor",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e1",
+        "to": "proposal",
+        "label": "Cấp schema",
+        "from": "registry",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e2",
+        "to": "policy",
+        "label": "Đề xuất call",
+        "from": "proposal",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e3",
+        "to": "execute",
+        "label": "Hợp lệ",
+        "from": "policy",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e4",
+        "to": "obs",
+        "label": "Trả dữ liệu",
+        "from": "execute",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e5",
+        "to": "deny",
+        "label": "Vượt quyền / sai scope",
+        "from": "policy",
+        "variant": "security",
+        "role": "error"
+      },
+      {
+        "id": "e6",
+        "to": "proposal",
+        "label": "Quan sát mới",
+        "from": "obs",
+        "variant": "dashed",
+        "role": "return"
+      }
+    ]
+  },
+  "A05": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "Context current turn và memory ngoài LLM",
+      "locale": "en",
+      "output": "A05.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "store",
+        "label": "Ngoài LLM: lưu bền"
+      },
+      {
+        "id": "build",
+        "label": "Context builder"
+      },
+      {
+        "id": "model",
+        "label": "Context và model"
+      },
+      {
+        "id": "error",
+        "label": "Phục hồi khi thiếu",
+        "variant": "exception"
+      }
+    ],
+    "mainPath": [
+      "state",
+      "select",
+      "compact",
+      "context",
+      "model",
+      "check"
+    ],
+    "nodes": [
+      {
+        "id": "state",
+        "lane": "store",
+        "type": "database",
+        "label": "Working state",
+        "sublabel": "Goal, step, budget",
+        "icon": "database"
+      },
+      {
+        "id": "evidence",
+        "lane": "store",
+        "type": "database",
+        "label": "Evidence store",
+        "sublabel": "Nguồn và timestamp",
+        "icon": "doc"
+      },
+      {
+        "id": "memory",
+        "lane": "store",
+        "type": "database",
+        "label": "Memory",
+        "sublabel": "Facts đã xác minh",
+        "icon": "database"
+      },
+      {
+        "id": "select",
+        "lane": "build",
+        "type": "backend",
+        "label": "Select",
+        "sublabel": "Actor + relevance + quyền",
+        "icon": "filter"
+      },
+      {
+        "id": "compact",
+        "lane": "build",
+        "type": "backend",
+        "label": "Compact / assemble",
+        "sublabel": "Giữ rules, recent, summary",
+        "icon": "sync"
+      },
+      {
+        "id": "context",
+        "lane": "model",
+        "type": "messagebus",
+        "label": "Context window",
+        "sublabel": "Rules + retrieved facts",
+        "icon": "doc"
+      },
+      {
+        "id": "model",
+        "lane": "model",
+        "type": "backend",
+        "label": "Model",
+        "sublabel": "Sinh action tiếp",
+        "icon": "brain"
+      },
+      {
+        "id": "check",
+        "lane": "model",
+        "type": "security",
+        "label": "Kiểm evidence",
+        "sublabel": "Không coi summary là gốc",
+        "icon": "eye"
+      },
+      {
+        "id": "recover",
+        "lane": "error",
+        "type": "security",
+        "label": "Thiếu điều kiện",
+        "sublabel": "Truy hồi nguồn có quyền",
+        "icon": "search"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "to": "select",
+        "label": "State cần dùng",
+        "from": "state",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e1",
+        "to": "select",
+        "label": "Nguồn hợp lệ",
+        "from": "evidence",
+        "variant": "dashed",
+        "role": "branch"
+      },
+      {
+        "id": "e2",
+        "to": "select",
+        "label": "Facts liên quan",
+        "from": "memory",
+        "variant": "dashed",
+        "role": "branch"
+      },
+      {
+        "id": "e3",
+        "to": "compact",
+        "label": "Chọn context",
+        "from": "select",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e4",
+        "to": "context",
+        "label": "Lắp context",
+        "from": "compact",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e5",
+        "to": "model",
+        "label": "Inference",
+        "from": "context",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e6",
+        "to": "check",
+        "label": "Đề xuất",
+        "from": "model",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e7",
+        "to": "recover",
+        "label": "Thiếu bằng chứng",
+        "from": "check",
+        "variant": "security",
+        "role": "error"
+      },
+      {
+        "id": "e8",
+        "to": "select",
+        "label": "Nạp nguồn gốc",
+        "from": "recover",
+        "variant": "dashed",
+        "role": "return"
+      }
+    ]
+  },
+  "A06": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "Guardrails, hooks và sandbox",
+      "locale": "en",
+      "output": "A06.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "input",
+        "label": "Đầu vào"
+      },
+      {
+        "id": "risk",
+        "label": "Pre-tool hook"
+      },
+      {
+        "id": "tool",
+        "label": "Thực thi có giới hạn"
+      },
+      {
+        "id": "output",
+        "label": "Kết quả"
+      },
+      {
+        "id": "error",
+        "label": "Fail closed",
+        "variant": "exception"
+      }
+    ],
+    "mainPath": [
+      "input",
+      "screen",
+      "acl",
+      "approval",
+      "sandbox",
+      "post",
+      "final",
+      "reply"
+    ],
+    "nodes": [
+      {
+        "id": "input",
+        "lane": "input",
+        "type": "external",
+        "label": "Input",
+        "sublabel": "Yêu cầu + dữ liệu",
+        "icon": "person"
+      },
+      {
+        "id": "screen",
+        "lane": "input",
+        "type": "security",
+        "label": "Input gate",
+        "sublabel": "Tách dữ liệu untrusted",
+        "icon": "filter"
+      },
+      {
+        "id": "acl",
+        "lane": "risk",
+        "type": "security",
+        "label": "ACL / schema",
+        "sublabel": "Actor, tool, scope",
+        "icon": "lock"
+      },
+      {
+        "id": "approval",
+        "lane": "risk",
+        "type": "security",
+        "label": "Approval gate",
+        "sublabel": "Hành động rủi ro",
+        "icon": "eye"
+      },
+      {
+        "id": "sandbox",
+        "lane": "tool",
+        "type": "cloud",
+        "label": "Sandbox executor",
+        "sublabel": "Chỉ tài nguyên cho phép",
+        "icon": "tool"
+      },
+      {
+        "id": "post",
+        "lane": "tool",
+        "type": "security",
+        "label": "Post-tool gate",
+        "sublabel": "Nguồn, lỗi, PII",
+        "icon": "filter"
+      },
+      {
+        "id": "final",
+        "lane": "output",
+        "type": "security",
+        "label": "Final gate",
+        "sublabel": "Business + evidence",
+        "icon": "eye"
+      },
+      {
+        "id": "reply",
+        "lane": "output",
+        "type": "frontend",
+        "label": "Kết quả",
+        "sublabel": "Completed nếu đủ",
+        "icon": "success"
+      },
+      {
+        "id": "denied",
+        "lane": "error",
+        "type": "security",
+        "label": "Blocked / review",
+        "sublabel": "Không xác minh được quyền",
+        "icon": "stop"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "to": "screen",
+        "label": "Tách dữ liệu",
+        "from": "input",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e1",
+        "to": "acl",
+        "label": "Kiểm proposal",
+        "from": "screen",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e2",
+        "to": "approval",
+        "label": "Đúng scope",
+        "from": "acl",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e3",
+        "to": "sandbox",
+        "label": "Được phép",
+        "from": "approval",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e4",
+        "to": "post",
+        "label": "Tool result",
+        "from": "sandbox",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e5",
+        "to": "final",
+        "label": "Dữ liệu đã kiểm",
+        "from": "post",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e6",
+        "to": "reply",
+        "label": "Đủ tiêu chí",
+        "from": "final",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e7",
+        "to": "denied",
+        "label": "Lỗi auth / sai scope",
+        "from": "acl",
+        "variant": "security",
+        "role": "error"
+      },
+      {
+        "id": "e8",
+        "to": "denied",
+        "label": "Không phê duyệt",
+        "from": "approval",
+        "variant": "security",
+        "role": "error"
+      },
+      {
+        "id": "e9",
+        "to": "denied",
+        "label": "Dữ liệu không hợp lệ",
+        "from": "post",
+        "variant": "security",
+        "role": "error"
+      },
+      {
+        "id": "e10",
+        "to": "denied",
+        "label": "Thiếu evidence",
+        "from": "final",
+        "variant": "security",
+        "role": "error"
+      }
+    ]
+  },
+  "A07": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "Subagent: context và contract độc lập",
+      "locale": "en",
+      "output": "A07.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "parent",
+        "label": "Parent agent"
+      },
+      {
+        "id": "worker",
+        "label": "Worker độc lập"
+      },
+      {
+        "id": "merge",
+        "label": "Tổng hợp và trả lời"
+      },
+      {
+        "id": "error",
+        "label": "Kết quả từng phần",
+        "variant": "exception"
+      }
+    ],
+    "mainPath": [
+      "goal",
+      "parent",
+      "network",
+      "merge",
+      "gate",
+      "done"
+    ],
+    "nodes": [
+      {
+        "id": "goal",
+        "lane": "parent",
+        "type": "external",
+        "label": "Goal",
+        "sublabel": "Điều tra incident",
+        "icon": "person"
+      },
+      {
+        "id": "parent",
+        "lane": "parent",
+        "type": "backend",
+        "label": "Parent / coordinator",
+        "sublabel": "Phân nhiệm vụ + scope",
+        "icon": "brain"
+      },
+      {
+        "id": "network",
+        "lane": "worker",
+        "type": "backend",
+        "label": "Network reviewer",
+        "sublabel": "Read-only log",
+        "icon": "search"
+      },
+      {
+        "id": "db",
+        "lane": "worker",
+        "type": "backend",
+        "label": "DB reviewer",
+        "sublabel": "Read-only metrics",
+        "icon": "search"
+      },
+      {
+        "id": "merge",
+        "lane": "merge",
+        "type": "database",
+        "label": "Reconcile",
+        "sublabel": "Evidence IDs, lỗi từng phần",
+        "icon": "database"
+      },
+      {
+        "id": "gate",
+        "lane": "merge",
+        "type": "security",
+        "label": "Validator",
+        "sublabel": "Đủ dữ liệu tích hợp?",
+        "icon": "eye"
+      },
+      {
+        "id": "done",
+        "lane": "merge",
+        "type": "frontend",
+        "label": "Completed",
+        "sublabel": "Kết luận có nguồn",
+        "icon": "success"
+      },
+      {
+        "id": "partial",
+        "lane": "error",
+        "type": "security",
+        "label": "Partial / incomplete",
+        "sublabel": "Thiếu kết quả worker",
+        "icon": "failure"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "to": "parent",
+        "label": "Giao mục tiêu",
+        "from": "goal",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e1",
+        "to": "network",
+        "label": "Task + context A",
+        "from": "parent",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e2",
+        "to": "db",
+        "label": "Task + context B",
+        "from": "parent",
+        "variant": "dashed",
+        "role": "branch"
+      },
+      {
+        "id": "e3",
+        "to": "merge",
+        "label": "Evidence / status",
+        "from": "network",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e4",
+        "to": "merge",
+        "label": "Evidence / status",
+        "from": "db",
+        "variant": "dashed",
+        "role": "branch"
+      },
+      {
+        "id": "e5",
+        "to": "gate",
+        "label": "Đối chiếu",
+        "from": "merge",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e6",
+        "to": "done",
+        "label": "Đủ chứng cứ",
+        "from": "gate",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e7",
+        "to": "partial",
+        "label": "Thiếu / mâu thuẫn",
+        "from": "gate",
+        "variant": "security",
+        "role": "error"
+      }
+    ]
+  },
+  "A08": {
+    "schema_version": 2,
+    "diagram_type": "workflow",
+    "meta": {
+      "title": "Trace tìm lỗi đúng tầng",
+      "locale": "en",
+      "output": "A08.html",
+      "quality_profile": "showcase",
+      "feedback_links": false
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "lanes": [
+      {
+        "id": "run",
+        "label": "Luồng trace"
+      },
+      {
+        "id": "analysis",
+        "label": "Phân tích và kiểm chứng"
+      },
+      {
+        "id": "error",
+        "label": "Không đủ evidence",
+        "variant": "exception"
+      }
+    ],
+    "mainPath": [
+      "run",
+      "model",
+      "exec",
+      "obs",
+      "gate",
+      "trace",
+      "isolate",
+      "fixture",
+      "eval"
+    ],
+    "nodes": [
+      {
+        "id": "run",
+        "lane": "run",
+        "type": "external",
+        "label": "Run / trace ID",
+        "sublabel": "Version, deadline",
+        "icon": "flag"
+      },
+      {
+        "id": "model",
+        "lane": "run",
+        "type": "backend",
+        "label": "Model decide",
+        "sublabel": "Tool được chọn",
+        "icon": "brain"
+      },
+      {
+        "id": "exec",
+        "lane": "run",
+        "type": "cloud",
+        "label": "Executor",
+        "sublabel": "Args, status, duration",
+        "icon": "tool"
+      },
+      {
+        "id": "obs",
+        "lane": "run",
+        "type": "messagebus",
+        "label": "Observation",
+        "sublabel": "Output mới hay lặp",
+        "icon": "doc"
+      },
+      {
+        "id": "gate",
+        "lane": "run",
+        "type": "security",
+        "label": "Final gate",
+        "sublabel": "Evidence đủ chưa?",
+        "icon": "eye"
+      },
+      {
+        "id": "trace",
+        "lane": "analysis",
+        "type": "database",
+        "label": "Trace đã redact",
+        "sublabel": "Span IDs + outcome",
+        "icon": "database"
+      },
+      {
+        "id": "isolate",
+        "lane": "analysis",
+        "type": "backend",
+        "label": "Khoanh lớp lỗi",
+        "sublabel": "Prompt / tool / runtime",
+        "icon": "search"
+      },
+      {
+        "id": "fixture",
+        "lane": "analysis",
+        "type": "backend",
+        "label": "Regression fixture",
+        "sublabel": "Tái hiện lỗi",
+        "icon": "doc"
+      },
+      {
+        "id": "eval",
+        "lane": "analysis",
+        "type": "security",
+        "label": "Fix + eval",
+        "sublabel": "So trước và sau",
+        "icon": "eye"
+      },
+      {
+        "id": "incomplete",
+        "lane": "error",
+        "type": "security",
+        "label": "Incomplete",
+        "sublabel": "Gate chưa đạt",
+        "icon": "failure"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "to": "model",
+        "label": "Bắt đầu",
+        "from": "run",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e1",
+        "to": "exec",
+        "label": "Proposal",
+        "from": "model",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e2",
+        "to": "obs",
+        "label": "Tool result",
+        "from": "exec",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e3",
+        "to": "gate",
+        "label": "Validate",
+        "from": "obs",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e4",
+        "to": "trace",
+        "label": "Ghi trạng thái",
+        "from": "gate",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e5",
+        "to": "incomplete",
+        "label": "Thiếu evidence",
+        "from": "gate",
+        "variant": "security",
+        "role": "error"
+      },
+      {
+        "id": "e6",
+        "to": "trace",
+        "label": "Ghi lý do",
+        "from": "incomplete",
+        "variant": "dashed",
+        "role": "branch"
+      },
+      {
+        "id": "e7",
+        "to": "isolate",
+        "label": "Đối chiếu spans",
+        "from": "trace",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e8",
+        "to": "fixture",
+        "label": "Tái hiện",
+        "from": "isolate",
+        "variant": "emphasis",
+        "role": "main"
+      },
+      {
+        "id": "e9",
+        "to": "eval",
+        "label": "Kiểm sửa lỗi",
+        "from": "fixture",
+        "variant": "emphasis",
+        "role": "main"
+      }
+    ]
+  }
+}

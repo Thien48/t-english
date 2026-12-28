@@ -64,6 +64,7 @@ test("all eleven Archify modules render and the worked example can be copied", a
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   for (const id of ["00", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "10"]) {
     await page.goto(`/ai-engineering?module=${id}&topic=1#ai-steps`);
+    if (id === "G4") await page.getByText("Sơ đồ toàn module", { exact: true }).click();
     const figure = page.getByRole("region", { name: "Sơ đồ toàn module" });
     await expect(figure.getByRole("img")).toBeVisible();
     await figure.getByRole("img").scrollIntoViewIfNeeded();
@@ -218,7 +219,16 @@ test("topic-specific diagrams render for every lesson on desktop, tablet and pho
       const title=await h.innerText();
       expect(titles.has(title)).toBe(false);
       titles.add(title);
-      await expect(figure.getByRole("list",{name:"Luồng vận hành của chủ đề"})).toBeVisible();
+      const flow = figure.getByRole("list",{name:"Luồng vận hành của chủ đề"});
+      if (module === "G4") {
+        const image = figure.getByRole("region", { name: "Sơ đồ Archify chủ đề" }).getByRole("img");
+        await expect(image).toBeVisible();
+        await expect(image).toHaveAttribute("src", "/ai-engineering/diagrams/A0"+topic+"-light.svg");
+        await expect(flow).not.toBeVisible();
+        await figure.getByText("Đọc luồng vận hành bằng văn bản", {exact:true}).click();
+      }
+      await expect(flow).toBeVisible();
+      if (module === "G4") await figure.getByText("Đọc luồng vận hành bằng văn bản", {exact:true}).click();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       if (module==="00" && topic===1) {
         await expect(figure.getByText("Masked self-attention", {exact:true})).toBeVisible();
@@ -624,4 +634,36 @@ test("each original lab is associated with a reachable topic and source", async 
     await expect(panel.getByText("Tự suy nghĩ trước · Xem hướng giải")).toBeVisible();
     await expect(page.locator("[data-lesson-part]:not([hidden])")).toHaveCount(1);
   }
+});
+
+test("Agent topic diagrams favor Archify and preserve zoom, dark mode and text alternative", async ({ page }, info) => {
+  await page.goto("/ai-engineering?module=G4&topic=1#ai-steps");
+  const topic = page.locator('figure[aria-labelledby="topic-diagram-title"]');
+  const region = topic.getByRole("region", { name: "Sơ đồ Archify chủ đề" });
+  const light = region.getByRole("img");
+  await expect(light).toHaveAttribute("src", "/ai-engineering/diagrams/A01-light.svg");
+  await expect.poll(() => light.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1230);
+  await expect(topic.getByRole("list",{name:"Luồng vận hành của chủ đề"})).not.toBeVisible();
+  await expect(page.getByRole("region",{name:"Sơ đồ toàn module"})).not.toBeVisible();
+  await topic.scrollIntoViewIfNeeded();
+  await topic.screenshot({path:info.outputPath("agent-archify-light.png")});
+  await region.getByRole("button").click();
+  const viewer = page.getByRole("dialog",{name:"Agent loop: quan sát, quyết định, hành động"});
+  await expect(viewer).toBeVisible();
+  await expect(viewer.getByLabel("Mức phóng to")).toHaveText("100%");
+  await viewer.getByRole("button",{name:"Phóng to",exact:true}).click();
+  await expect(viewer.getByLabel("Mức phóng to")).toHaveText("125%");
+  await viewer.screenshot({path:info.outputPath("agent-archify-viewer.png")});
+  await viewer.getByRole("button",{name:"Vừa màn hình"}).click();
+  await expect(viewer.getByRole("region",{name:"Sơ đồ phóng to có thể cuộn"})).toBeVisible();
+  await viewer.getByRole("button",{name:"Quay lại bài học"}).click();
+  await expect(viewer).not.toBeVisible();
+  await topic.getByText("Đọc luồng vận hành bằng văn bản",{exact:true}).click();
+  await expect(topic.getByRole("list",{name:"Luồng vận hành của chủ đề"})).toBeVisible();
+  await topic.getByText("Đọc luồng vận hành bằng văn bản",{exact:true}).click();
+  await page.locator("html").evaluate(el => el.classList.add("dark"));
+  await expect(region.getByRole("img")).toHaveAttribute("src","/ai-engineering/diagrams/A01-dark.svg");
+  await expect.poll(() => region.getByRole("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1230);
+  await topic.screenshot({path:info.outputPath("agent-archify-dark.png")});
+  expect(await page.evaluate(() => document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

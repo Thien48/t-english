@@ -212,3 +212,31 @@ describe("public Claude production labs", () => {
     }
   });
 });
+
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import agentArchify from "@/features/ai-engineering/agent-archify-specs.json";
+import agentDiagrams from "@/features/ai-engineering/agent-topic-diagrams.json";
+describe("Agent Archify topic assets", () => {
+  it("keeps eight distinct valid source candidates and matching static light/dark dimensions", () => {
+    expect(Object.keys(agentArchify)).toEqual(["A01","A02","A03","A04","A05","A06","A07","A08"]);
+    for (const [code, spec] of Object.entries(agentArchify)) {
+      expect(spec.diagram_type).toBe("workflow");
+      const ids = new Set(spec.nodes.map(node=>node.id));
+      for (const edge of spec.edges) {
+        expect(ids.has(edge.from)).toBe(true);
+        expect(ids.has(edge.to)).toBe(true);
+      }
+      const metadata = agentDiagrams[code as keyof typeof agentDiagrams];
+      expect(metadata.width).toBeGreaterThan(metadata.height);
+      expect(metadata.title).toBe(topicDiagrams.G4.find(diagram=>diagram.code===code)?.title);
+      for (const theme of ["light","dark"]) {
+        const svg=readFileSync(join(process.cwd(),"public/ai-engineering/diagrams",code+"-"+theme+".svg"),"utf8");
+        expect(svg).toContain(`viewBox="0 0 ${metadata.width} ${metadata.height}"`);
+        expect(svg).not.toMatch(/<script\b/i);
+      }
+    }
+    const edges=agentArchify.A01.edges.map(edge=>edge.from+"→"+edge.to);
+    expect(edges).toEqual(expect.arrayContaining(["model→gate","gate→blocked","tool→obs","obs→ctrl","ctrl→model","ctrl→incomplete","model→evidence","evidence→done","evidence→ctrl"]));
+  });
+});

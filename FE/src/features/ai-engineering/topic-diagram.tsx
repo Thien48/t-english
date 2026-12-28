@@ -1,5 +1,7 @@
 import { ArrowDown, ArrowRight, CircleAlert, Layers3, RotateCcw, ExternalLink } from "lucide-react";
 import styles from "./topic-diagram.module.css";
+import { DiagramViewer } from "./diagram-viewer";
+import agentDiagrams from "./agent-topic-diagrams.json";
 
 export type DiagramData = {
   code: string;
@@ -55,15 +57,24 @@ function CompactionVisual() {
 export function TopicDiagram({ data, moduleId, topic }: { data: DiagramData; moduleId: string; topic: number }) {
   const internal = moduleId === "00" && topic === 1;
   const compaction = moduleId === "00" && topic === 2;
+  const archify = moduleId === "G4" ? agentDiagrams[data.code as keyof typeof agentDiagrams] : undefined;
   const isLoop = data.code === "F01" || data.code === "A01" || data.code === "H01" || data.code === "S06" || data.code === "O03";
   return <figure className={styles.diagram} aria-labelledby="topic-diagram-title">
     <figcaption className={styles.heading}>
-      <div className={styles.kicker}><Layers3 size={18} aria-hidden="true" /><span>Sơ đồ chi tiết chủ đề · {data.code}</span></div>
+      <div className={styles.kicker}><Layers3 size={18} aria-hidden="true" /><span>{archify ? "Archify · Sơ đồ chi tiết" : "Sơ đồ chi tiết chủ đề"} · {data.code}</span></div>
       <h4 id="topic-diagram-title">{data.title}</h4>
       <p>{data.caption}</p>
     </figcaption>
     {compaction && <CompactionVisual />}
-    <ol aria-label="Luồng vận hành của chủ đề" className={styles.stages}>
+    {archify ? <>
+      <div className={styles.archifyCanvas}><DiagramViewer id={data.code} diagram={archify} topic /></div>
+      <details className={styles.readingFlow}>
+        <summary>Đọc luồng vận hành bằng văn bản</summary>
+        <ol aria-label="Luồng vận hành của chủ đề">
+          {data.stages.map(stage => <li key={stage.label}><strong>{stage.label}</strong><ul>{stage.nodes.map(node => <li key={node.title}><strong>{node.title}:</strong> {node.detail}</li>)}</ul></li>)}
+        </ol>
+      </details>
+    </> : <ol aria-label="Luồng vận hành của chủ đề" className={styles.stages}>
       {data.stages.map((stage, index) => <li key={stage.label + index} className={styles.stageItem}>
         {index > 0 && <div className={styles.stageConnector} aria-hidden="true"><ArrowDown size={23} /></div>}
         <div className={styles.stage} data-zone={internal && stage.label.startsWith("Bên trong LLM") ? "model" : "normal"}>
@@ -76,7 +87,7 @@ export function TopicDiagram({ data, moduleId, topic }: { data: DiagramData; mod
           </ul>
         </div>
       </li>)}
-    </ol>
+    </ol>}
     <div className={styles.branch}><div className={styles.branchIcon}>{isLoop ? <RotateCcw size={20} aria-hidden="true"/> : <CircleAlert size={20} aria-hidden="true"/>}</div><div><strong>{isLoop ? "Vòng lặp / điều kiện dừng" : "Nhánh lỗi hoặc điều kiện quan trọng"}</strong><p>{data.branch}</p></div></div>
     {internal && <p className={styles.source}><a href="https://huggingface.co/learn/llm-course/chapter1/5" target="_blank" rel="noreferrer">Hugging Face · Decoder-only Transformer <ExternalLink size={14} aria-hidden="true" /></a></p>}
     {compaction && <div className={styles.source}><a href="https://developers.openai.com/api/docs/guides/compaction" target="_blank" rel="noreferrer">OpenAI · Compaction <ExternalLink size={14} aria-hidden="true" /></a><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noreferrer">Anthropic · Context engineering <ExternalLink size={14} aria-hidden="true" /></a></div>}
