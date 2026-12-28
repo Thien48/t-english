@@ -391,7 +391,7 @@
     {
       "code": "A01",
       "scenario": "Bạn muốn AI tạo bài ôn cá nhân hóa: xem lỗi cũ, chọn từ, tạo câu hỏi rồi kiểm tra đáp án. Một lần chat có đủ không?",
-      "explanation": "Agent là hệ thống có model ra quyết định bước tiếp theo dựa trên mục tiêu và kết quả vừa quan sát; nó dùng tool rồi có thể tiếp tục. Loop là vòng lặp quan sát → quyết định → thực thi → quan sát. Stop reason là thông tin vì sao một lần sinh kết thúc, như yêu cầu tool, hoàn tất hoặc hết ngân sách, tùy API.",
+      "explanation": "Agent là hệ thống có model ra quyết định bước tiếp theo dựa trên mục tiêu và kết quả vừa quan sát; nó dùng tool rồi có thể tiếp tục. Loop là vòng lặp quan sát → quyết định → thực thi → quan sát. Stop reason là thông tin vì sao một lần sinh kết thúc, như yêu cầu tool, hoàn tất hoặc hết ngân sách, tùy API. Điều kiện dừng toàn run như max iterations và no progress do controller của Harness quyết định, khác stop reason của một model call. Học sâu tại H01.",
       "walkthrough": "Agent nhận mục tiêu “tạo 5 câu từ vựng hôm nay”. Nó gọi tool đọc lỗi gần đây, thấy hay nhầm make/do, tạo đề, gọi validator, thấy hai câu có đáp án mơ hồ, sửa rồi chạy lại. Controller dừng khi đạt tiêu chí hoặc hết số vòng. Model không tự làm công việc ngoài tool; trạng thái cuối do code xác nhận. Với chỉ một câu dịch, một lần model call đủ thì không cần agent.",
       "question": "Model dừng vì hết token có được tính là nhiệm vụ hoàn thành không?",
       "answer": "Không. Kiểm tra đầu ra và trạng thái cuối, xử lý incomplete.",
@@ -679,7 +679,7 @@
     {
       "code": "H01",
       "scenario": "Bạn chạy Codex trong project. Model tự đọc file, chạy test rồi sửa lỗi bằng cách nào trong khi model chỉ sinh text?",
-      "explanation": "Harness là phần mềm bao quanh model để vận hành một agent. Nó quản vòng lặp, context, model adapter, đăng ký tool, thực thi tool, quyền, state/checkpoint, budget và trace. Giống bộ khung ứng dụng bao quanh một engine: model đề xuất bước đi, harness biến đề xuất thành hành động có kiểm soát.",
+      "explanation": "Harness là phần mềm bao quanh model để vận hành một agent. Nó quản vòng lặp, context, model adapter, đăng ký tool, thực thi tool, quyền, state/checkpoint, budget và trace. Giống bộ khung ứng dụng bao quanh một engine: model đề xuất bước đi, harness biến đề xuất thành hành động có kiểm soát. Controller chạy stop policy: max iterations giới hạn số lượt; no progress phát hiện nhiều lượt không làm task tiến gần tiêu chí hoàn thành. Hai điều kiện này được kiểm bằng state có cấu trúc bên ngoài model.",
       "walkthrough": "Ví dụ bên T-English: người dùng giao “tạo đề A2”. Harness nạp prompt và tool phù hợp, gọi model, nhận yêu cầu getWeakWords, xác minh rồi gọi code backend. Đưa kết quả lại model, chạy validator, lưu bản nháp và kiểm điều kiện dừng. Nếu hết budget, trả trạng thái chưa xong. Harness có thể chạy một model hoặc nhiều model; không phải một prompt rất dài.",
       "question": "Nếu bỏ executor và controller, model trả JSON tên hàm có thực hiện được công việc không?",
       "answer": "Không. Phải có hệ thống thực thi và phản hồi kết quả.",

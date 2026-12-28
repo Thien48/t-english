@@ -1,0 +1,209 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Harness · Controller stop policy",
+    "locale": "en",
+    "output": "H01-stop.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "lanes": [
+    {
+      "id": "before",
+      "label": "Trước khi gọi model"
+    },
+    {
+      "id": "observe",
+      "label": "Sau action / observation"
+    },
+    {
+      "id": "stop",
+      "label": "Trạng thái kết thúc",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "state",
+    "budget",
+    "model",
+    "observe"
+  ],
+  "nodes": [
+    {
+      "id": "state",
+      "lane": "before",
+      "col": 1,
+      "type": "database",
+      "label": "Run state",
+      "sublabel": "Counters + evidence",
+      "icon": "database",
+      "width": 180
+    },
+    {
+      "id": "budget",
+      "lane": "before",
+      "col": 2,
+      "type": "security",
+      "label": "Budget gate",
+      "sublabel": "Max iterations / time",
+      "icon": "clock",
+      "width": 180
+    },
+    {
+      "id": "model",
+      "lane": "before",
+      "col": 3,
+      "type": "backend",
+      "label": "Gọi model",
+      "sublabel": "Tăng turn counter",
+      "icon": "brain",
+      "width": 180
+    },
+    {
+      "id": "observe",
+      "lane": "observe",
+      "col": 3,
+      "type": "messagebus",
+      "label": "Observation",
+      "sublabel": "Validate + record",
+      "icon": "doc",
+      "width": 180
+    },
+    {
+      "id": "final",
+      "lane": "observe",
+      "col": 0,
+      "type": "security",
+      "label": "Final gate",
+      "sublabel": "Đủ evidence?",
+      "icon": "eye",
+      "width": 180,
+      "yOffset": -92
+    },
+    {
+      "id": "complete",
+      "lane": "observe",
+      "col": 0,
+      "type": "frontend",
+      "label": "Completed",
+      "sublabel": "Gate pass",
+      "icon": "success",
+      "width": 180,
+      "yOffset": 0
+    },
+    {
+      "id": "progress",
+      "lane": "observe",
+      "col": 0,
+      "type": "security",
+      "label": "No-progress gate",
+      "sublabel": "Stall counter",
+      "icon": "sync",
+      "width": 180,
+      "yOffset": 92
+    },
+    {
+      "id": "denied",
+      "lane": "observe",
+      "col": 4,
+      "type": "security",
+      "label": "Blocked",
+      "sublabel": "Deny / cần quyền",
+      "icon": "lock",
+      "width": 180
+    },
+    {
+      "id": "incomplete",
+      "lane": "stop",
+      "col": 0,
+      "type": "security",
+      "label": "Incomplete",
+      "sublabel": "Evidence + stop reason",
+      "icon": "stop",
+      "width": 180
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "to": "budget",
+      "label": "Kiểm trước lượt",
+      "role": "main",
+      "variant": "emphasis",
+      "from": "state"
+    },
+    {
+      "id": "e1",
+      "to": "model",
+      "label": "Còn budget",
+      "role": "main",
+      "variant": "emphasis",
+      "from": "budget"
+    },
+    {
+      "id": "e2",
+      "to": "observe",
+      "label": "Action hợp lệ",
+      "role": "main",
+      "variant": "emphasis",
+      "from": "model"
+    },
+    {
+      "id": "e3",
+      "to": "denied",
+      "label": "Deny",
+      "role": "error",
+      "variant": "security",
+      "from": "model"
+    },
+    {
+      "id": "e4",
+      "to": "final",
+      "label": "Cập nhật state",
+      "role": "main",
+      "variant": "emphasis",
+      "from": "observe"
+    },
+    {
+      "id": "e5",
+      "to": "complete",
+      "label": "Đạt",
+      "role": "branch",
+      "variant": "dashed",
+      "from": "final"
+    },
+    {
+      "id": "e6",
+      "to": "progress",
+      "label": "Chưa đạt",
+      "role": "branch",
+      "variant": "dashed",
+      "from": "final"
+    },
+    {
+      "id": "e7",
+      "to": "budget",
+      "label": "Chưa kẹt: lặp",
+      "role": "return",
+      "variant": "dashed",
+      "from": "progress"
+    },
+    {
+      "id": "e8",
+      "to": "incomplete",
+      "label": "Hết budget",
+      "role": "error",
+      "variant": "security",
+      "from": "budget"
+    },
+    {
+      "id": "e9",
+      "to": "incomplete",
+      "label": "Kẹt đủ ngưỡng",
+      "role": "error",
+      "variant": "security",
+      "from": "progress"
+    }
+  ]
+}

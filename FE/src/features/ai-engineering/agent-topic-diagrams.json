@@ -1,7 +1,7 @@
 {
   "A01": {
     "title": "Agent loop: quan sát, quyết định, hành động",
-    "alt": "Mục tiêu tạo state. Model đề xuất tool hoặc kết thúc; kiểm schema/quyền trước chạy. Quan sát cập nhật controller; còn budget quay lại model, hết budget incomplete; deny blocked. Evidence gate đủ thì completed, thiếu thì quay controller.",
+    "alt": "State → model → kiểm schema/quyền → tool → observation → controller kiểm Max iterations, No progress, deadline. Nếu còn budget và stop policy chưa kích hoạt, lặp; nếu chạm điều kiện dừng, incomplete với evidence. Deny blocked. Final gate đủ evidence completed, chưa đủ thì về controller.",
     "width": 1230,
     "height": 732
   },

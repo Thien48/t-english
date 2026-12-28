@@ -18,6 +18,8 @@ import { AnthropicComparison } from "./anthropic-comparison";
 import { LessonSections, type LessonPart } from "./lesson-sections";
 import { CopyExample } from "./copy-example";
 import { AttentionNote } from "./concept-note";
+import { ConceptGlossary } from "./concept-glossary";
+import { StopPolicyLesson } from "./stop-policy-lesson";
 import { BankExamples } from "./bank-examples";
 import { ProductionLab, hasProductionLab, claudePracticePath } from "./production-labs";
 import { guideHref } from "./routes";
@@ -100,9 +102,11 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
         <p className={styles.kicker}>02 · Hiểu bản chất</p>
         <h3>Lý thuyết</h3>
         <ReadingParagraphs text={beginner.explanation} attentionNote={code === "F01" ? "Attention (cơ chế chú ý)" : undefined} />
+        <ConceptGlossary moduleId={moduleId} topic={topic} />
         {code === "F01" && <BankExamples />}
         <details className={styles.studyDetails}><summary>Đọc thêm: Lý thuyết chuyên sâu</summary><ReadingParagraphs text={theory} /><ReadingParagraphs text={detailed.concept} attentionNote={code === "F01" ? "Attention giúp một token sử dụng ngữ cảnh; xác suất cao không đồng nghĩa với sự thật." : undefined} /></details>
       </section>) },
+    ...(moduleId === "G8" && topic === 1 ? [{ id: "ai-stop-policy", label: "Stop policy", body: <StopPolicyLesson /> }] : []),
     { id: "ai-steps", label: "Vận hành", body: (<section id="ai-steps" className={styles.chapter}>
         <p className={styles.kicker}>03 · Hình dung luồng chạy</p>
         <h3>Cách vận hành</h3>

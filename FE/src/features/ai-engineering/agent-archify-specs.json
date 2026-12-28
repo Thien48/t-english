@@ -136,17 +136,17 @@
         "lane": "update",
         "type": "backend",
         "label": "Controller",
-        "sublabel": "State + count + deadline",
+        "sublabel": "Max iterations / No progress",
         "icon": "sync",
         "col": 2,
-        "width": 172
+        "width": 192
       },
       {
         "id": "incomplete",
         "lane": "error",
         "type": "security",
         "label": "Incomplete",
-        "sublabel": "Thiếu evidence",
+        "sublabel": "Thiếu evidence + reason",
         "icon": "failure",
         "col": 2,
         "width": 172
@@ -212,7 +212,7 @@
       {
         "id": "e7",
         "to": "model",
-        "label": "Còn budget: lặp",
+        "label": "Cho phép lặp",
         "from": "ctrl",
         "variant": "dashed",
         "role": "return"
@@ -220,7 +220,7 @@
       {
         "id": "e8",
         "to": "incomplete",
-        "label": "Hết budget / kẹt",
+        "label": "Stop policy",
         "from": "ctrl",
         "variant": "security",
         "role": "error"

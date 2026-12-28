@@ -1,0 +1,6 @@
+{
+  "title": "Harness · Controller stop policy",
+  "alt": "Run state → kiểm Max iterations, thời gian và budget trước model. Hết budget → incomplete. Model được gọi, counter tăng; deny → blocked. Kết quả hợp lệ được ghi vào state, final gate đạt → completed. Nếu chưa đạt, No-progress gate kiểm stall counter: đạt ngưỡng → incomplete; nếu chưa thì quay lại budget gate.",
+  "width": 1192,
+  "height": 698
+}

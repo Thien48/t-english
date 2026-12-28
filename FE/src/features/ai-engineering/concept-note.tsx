@@ -1,12 +1,21 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Popover } from "radix-ui";
 import { CircleHelp, ExternalLink, X } from "lucide-react";
 import styles from "./concept-note.module.css";
 
 // Hover is a preview; activate with a click, tap or keyboard to keep the note open.
-export function AttentionNote({ label }: { label: string }) {
+export type Concept = {
+  term: string;
+  definition: string;
+  mechanism: string;
+  example: string;
+  source: { title: string; url: string };
+};
+function ConceptPopover({ label, heading, eyebrow, name, children, chip = false }: {
+  label: string; heading: string; eyebrow: string; name: string; children: ReactNode; chip?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const pinned = useRef(false);
   const restoreFocus = useRef(false);
@@ -51,16 +60,18 @@ export function AttentionNote({ label }: { label: string }) {
     }
     window.addEventListener("popstate", closeOnNavigation);
     window.addEventListener("hashchange", closeOnNavigation);
+    window.addEventListener("ai-lesson-section-change", closeOnNavigation);
     return () => {
       if (timer.current !== null) clearTimeout(timer.current);
       window.removeEventListener("popstate", closeOnNavigation);
       window.removeEventListener("hashchange", closeOnNavigation);
+      window.removeEventListener("ai-lesson-section-change", closeOnNavigation);
     };
   }, []);
 
   return <Popover.Root open={open} onOpenChange={changeOpen}>
     <Popover.Trigger asChild>
-      <button type="button" className={styles.trigger}
+      <button type="button" className={chip ? styles.chip : styles.trigger}
         onPointerEnter={event => preview(event.pointerType)}
         onPointerLeave={event => leave(event.pointerType)}
         onClick={event => {
@@ -87,10 +98,20 @@ export function AttentionNote({ label }: { label: string }) {
           restoreFocus.current = false;
         }}>
         <div className={styles.header}>
-          <div><span className={styles.eyebrow}>Hiểu bản chất · LLM</span><h4 id={titleId}>Attention ≠ kiểm chứng sự thật</h4></div>
-          <Popover.Close ref={closeButton} className={styles.close} aria-label="Đóng giải thích Attention"><X size={19} aria-hidden="true" /></Popover.Close>
+          <div><span className={styles.eyebrow}>{eyebrow}</span><h4 id={titleId}>{heading}</h4></div>
+          <Popover.Close ref={closeButton} className={styles.close} aria-label={`Đóng giải thích ${name}`}><X size={19} aria-hidden="true" /></Popover.Close>
         </div>
-        <div className={styles.body} role="region" aria-label="Nội dung giải thích Attention" tabIndex={0}>
+        <div className={styles.body} role="region" aria-label={`Nội dung giải thích ${name}`} tabIndex={0}>
+          {children}
+        </div>
+        <Popover.Arrow className={styles.arrow} />
+      </Popover.Content>
+    </Popover.Portal>
+  </Popover.Root>;
+}
+
+export function AttentionNote({ label }: { label: string }) {
+  return <ConceptPopover label={label} heading="Attention ≠ kiểm chứng sự thật" eyebrow="Hiểu bản chất · LLM" name="Attention">
           <p><strong>Attention làm gì?</strong> Trong LLM sinh tự hồi quy, mỗi vị trí kết hợp thông tin từ các token được phép nhìn thấy (gồm chính nó và các token trước đó). Các lớp Transformer tạo biểu diễn theo ngữ cảnh, rồi lớp đầu ra tính điểm cho token tiếp theo.</p>
           <div className={styles.formula}><code>P(tokenₜ | token₀…ₜ₋₁)</code><span>Xác suất của token tiếp theo khi biết chuỗi token trước đó.</span></div>
           <p><strong>Thử với bank:</strong> “I parked my car near the bank across from the bank.” Hai bank chưa đủ ngữ cảnh để phân biệt. “The bank was busy, so I waited on the bank.” Bank đầu gợi ngân hàng, bank sau gợi bờ sông, nhưng chưa chắc chắn. Xem phân tích từng vị trí ngay trong bài Lý thuyết.</p>
@@ -104,9 +125,14 @@ export function AttentionNote({ label }: { label: string }) {
             <a href="https://huggingface.co/learn/llm-course/chapter1/5" target="_blank" rel="noreferrer">Hugging Face · Causal language modeling <ExternalLink size={13} aria-hidden="true" /></a>
             <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noreferrer">Paper · Attention Is All You Need <ExternalLink size={13} aria-hidden="true" /></a>
           </div>
-        </div>
-        <Popover.Arrow className={styles.arrow} />
-      </Popover.Content>
-    </Popover.Portal>
-  </Popover.Root>;
+  </ConceptPopover>;
+}
+
+export function GlossaryNote({ concept, chip = true }: { concept: Concept; chip?: boolean }) {
+  return <ConceptPopover label={concept.term} heading={concept.term} name={concept.term} eyebrow="Hiểu bản chất · Thuật ngữ" chip={chip}>
+    <p><strong>Là gì?</strong> {concept.definition}</p>
+    <p><strong>Cách vận hành:</strong> {concept.mechanism}</p>
+    <div className={styles.example}><strong>Ví dụ minh họa</strong><p>{concept.example}</p></div>
+    <div className={styles.sources}><a href={concept.source.url} target="_blank" rel="noreferrer">{concept.source.title} <ExternalLink size={13} aria-hidden="true" /></a></div>
+  </ConceptPopover>;
 }

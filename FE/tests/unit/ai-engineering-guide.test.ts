@@ -240,3 +240,49 @@ describe("Agent Archify topic assets", () => {
     expect(edges).toEqual(expect.arrayContaining(["model→gate","gate→blocked","tool→obs","obs→ctrl","ctrl→model","ctrl→incomplete","model→evidence","evidence→done","evidence→ctrl"]));
   });
 });
+
+import glossary from "@/features/ai-engineering/concept-glossary.json";
+import { scenarios,simulateStopPolicy } from "@/features/ai-engineering/stop-policy";
+import stopSpec from "@/features/ai-engineering/harness-stop-spec.json";
+import stopDiagram from "@/features/ai-engineering/harness-stop-diagram.json";
+describe("concept explanations across theory and Harness stop policy",()=>{
+  it("maps two distinct sourced explanations to all 57 course topics",()=>{
+    const map: Record<string, {term:string;definition:string;mechanism:string;example:string;source:{title:string;url:string}}[]> = glossary;
+    const keys = content.sections.flatMap(s=>s.cards.map((_,i)=>s.n+"/"+(i+1)));
+    expect(Object.keys(map).sort()).toEqual(keys.sort());
+    for(const key of keys){
+      expect(map[key]).toHaveLength(2);
+      expect(new Set(map[key].map(n=>n.term)).size).toBe(2);
+      for(const n of map[key]){
+        expect(n.definition.length).toBeGreaterThan(20);
+        expect(n.mechanism.length).toBeGreaterThan(30);
+        expect(n.example.length).toBeGreaterThan(25);
+        expect(n.source.url).toMatch(/^https:\/\//);
+      }
+    }
+  });
+  it("stops early on consecutive stalls but honors the hard max even while progressing",()=>{
+    const stuck=simulateStopPolicy(scenarios.stuck.observations,10,3);
+    expect(stuck.reason).toBe("no_progress");expect(stuck.rows).toHaveLength(4);expect(stuck.evidence).toEqual(["L01"]);
+    expect(simulateStopPolicy(scenarios.stuck.observations,10,2).rows).toHaveLength(3);
+    const limit=simulateStopPolicy(scenarios.limit.observations,5,3);
+    expect(limit.reason).toBe("max_iterations");expect(limit.rows).toHaveLength(5);
+    expect(limit.rows.every(r=>r.stalls===0)).toBe(true);
+  });
+  it("never treats moving polling state as a stall; validates success in the final allowed turn",()=>{
+    expect(simulateStopPolicy(scenarios.polling.observations,5,2).reason).toBe("completed");
+    expect(simulateStopPolicy(scenarios.boundary.observations,5,3).reason).toBe("completed");
+    expect(simulateStopPolicy(scenarios.denied.observations,10,3).status).toBe("blocked");
+    expect(simulateStopPolicy(scenarios.denied.observations,10,3).rows).toHaveLength(2);
+    expect(()=>simulateStopPolicy([],0,3)).toThrow();
+  });
+  it("shows the two stop checks explicitly and preserves branch order",()=>{
+    expect(agentArchify.A01.nodes.find(n=>n.id==="ctrl")?.sublabel).toMatch(/Max iterations \/ No progress/);
+    expect(stopSpec.edges.map(e=>e.from+"→"+e.to)).toEqual(expect.arrayContaining(["budget→model","budget→incomplete","model→denied","observe→final","final→complete","final→progress","progress→budget","progress→incomplete"]));
+    for(const theme of ["light","dark"]){
+      const svg=readFileSync(join(process.cwd(),"public/ai-engineering/diagrams","H01-stop-"+theme+".svg"),"utf8");
+      expect(svg).toContain(`viewBox="0 0 ${stopDiagram.width} ${stopDiagram.height}"`);
+      expect(svg).not.toMatch(/<script\b/i);
+    }
+  });
+});

@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight, CircleAlert, Layers3, RotateCcw, ExternalLink } from "lucide-react";
 import styles from "./topic-diagram.module.css";
 import { DiagramViewer } from "./diagram-viewer";
+import { DiagramStopNotes } from "./concept-glossary";
 import agentDiagrams from "./agent-topic-diagrams.json";
 
 export type DiagramData = {
@@ -88,6 +89,7 @@ export function TopicDiagram({ data, moduleId, topic }: { data: DiagramData; mod
         </div>
       </li>)}
     </ol>}
+    {(data.code === "A01" || data.code === "H01") && <DiagramStopNotes harness={data.code === "H01"} />}
     <div className={styles.branch}><div className={styles.branchIcon}>{isLoop ? <RotateCcw size={20} aria-hidden="true"/> : <CircleAlert size={20} aria-hidden="true"/>}</div><div><strong>{isLoop ? "Vòng lặp / điều kiện dừng" : "Nhánh lỗi hoặc điều kiện quan trọng"}</strong><p>{data.branch}</p></div></div>
     {internal && <p className={styles.source}><a href="https://huggingface.co/learn/llm-course/chapter1/5" target="_blank" rel="noreferrer">Hugging Face · Decoder-only Transformer <ExternalLink size={14} aria-hidden="true" /></a></p>}
     {compaction && <div className={styles.source}><a href="https://developers.openai.com/api/docs/guides/compaction" target="_blank" rel="noreferrer">OpenAI · Compaction <ExternalLink size={14} aria-hidden="true" /></a><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noreferrer">Anthropic · Context engineering <ExternalLink size={14} aria-hidden="true" /></a></div>}

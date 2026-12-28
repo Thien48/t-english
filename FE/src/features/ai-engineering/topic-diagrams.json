@@ -1649,7 +1649,7 @@
             },
             {
               "title": "Controller",
-              "detail": "Cập nhật state, count, deadline"
+              "detail": "State, lượt đã dùng, max iterations, no progress và deadline"
             }
           ]
         },
@@ -1667,12 +1667,12 @@
             },
             {
               "title": "Incomplete / blocked",
-              "detail": "Hết budget, không tiến triển hoặc deny"
+              "detail": "Max iterations / no progress / deadline → incomplete; deny → blocked"
             }
           ]
         }
       ],
-      "branch": "Loop: Continue → model decide lại với observation mới. Permission denied không được lách; state cuối do runtime xác nhận."
+      "branch": "Loop: Continue → model decide lại với observation mới, chỉ nếu còn budget và stop policy không kích hoạt. Max iterations / no progress thuộc controller của Harness; deny không được lách."
     },
     {
       "code": "A02",
@@ -2855,7 +2855,7 @@
             },
             {
               "title": "Controller + budget",
-              "detail": "Điều khiển loop"
+              "detail": "Max iterations, no progress, deadline"
             },
             {
               "title": "Tool policy/executor",
@@ -2887,7 +2887,7 @@
             },
             {
               "title": "Update state",
-              "detail": "Lưu evidence, stop/continue"
+              "detail": "Lưu evidence, cập nhật stall counter; final gate, stop/continue"
             }
           ]
         },
@@ -2906,7 +2906,7 @@
           ]
         }
       ],
-      "branch": "Continue → context builder → model; compact mất chi tiết thì rehydrate từ state/source. Model không tự cấp quyền, không sở hữu durable state."
+      "branch": "Continue → context builder → model nếu còn budget và chưa kích hoạt no-progress; compact mất chi tiết thì rehydrate từ state/source. Model không tự cấp quyền, không sở hữu durable state."
     },
     {
       "code": "H02",

@@ -56,3 +56,31 @@
 }
 @keyframes noteIn { from { opacity: 0; transform: scale(.98) translateY(3px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .trigger { transition: none; } .note { animation: none; } }
+
+.glossary {
+  margin-block: 16px;
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: var(--detail);
+  border-radius: var(--radius-panel);
+}
+.glossaryHeading { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: .9375rem; font-weight: var(--weight-strong); }
+.glossaryHeading svg { flex: none; color: var(--accent); }
+.glossaryHint { color: var(--muted); font-size: .875rem; line-height: 1.5; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 44px;
+  border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface);
+  padding: 8px 12px; color: var(--accent); font: inherit; font-size: .875rem;
+  font-weight: var(--weight-strong); text-align: start; cursor: help;
+  overflow-wrap: anywhere; transition: background 160ms ease, border-color 160ms ease;
+}
+.chip svg { flex: none; }
+.chip:hover, .chip[aria-expanded="true"] { background: var(--soft); border-color: var(--accent); }
+.chip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.related { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; overflow-wrap: anywhere; font-weight: var(--weight-strong); font-size: .875rem; }
+.related:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+@media (pointer: coarse) { .chip { cursor: pointer; } }
+@media (prefers-reduced-motion: reduce) { .chip { transition: none; } }
