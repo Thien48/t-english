@@ -3,6 +3,9 @@ import { DiagramViewer } from "./diagram-viewer";
 import diagrams from "./diagrams.json";
 import specs from "./archify-specs.json";
 import styles from "./guide.module.css";
+import hotspotData from "./diagram-hotspots.json";
+import type { DiagramNode } from "./diagram-node-overlay";
+const hotspots: Record<string,DiagramNode[]> = hotspotData;
 
 export function ModuleDiagram({ id, expanded }: { id: keyof typeof diagrams; expanded: boolean }) {
   const diagram = diagrams[id], spec = specs[id];
@@ -12,7 +15,7 @@ export function ModuleDiagram({ id, expanded }: { id: keyof typeof diagrams; exp
   return <details className={styles.diagram} open={expanded}>
     <summary><span><strong>Sơ đồ toàn module</strong><span className={styles.diagramCaption}>Archify · Luồng chính và nhánh lỗi</span></span><span className={styles.diagramBadge}>SVG</span></summary>
     <figure className={styles.figure}>
-      <DiagramViewer key={id} id={id} diagram={diagram} />
+      <DiagramViewer key={id} id={id} diagram={diagram} nodes={hotspots[id]} />
       <div className={styles.mobileGraph} aria-label="Luồng đọc trên điện thoại">
         <ol className={styles.graphPath}>
           {spec.mainPath.map((nodeId, i) => {

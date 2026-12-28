@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink, FlaskConical } from "lucide-react";
 import data from "./production-labs.json";
+import { TechnicalText, TechnicalParagraphs } from "./technical-text";
 import { guideHref } from "./routes";
 import styles from "./guide.module.css";
 
@@ -25,14 +26,14 @@ export function ProductionLab({ module, topic }: { module: string; topic: number
     <p className={styles.caseNote}>Bài tập thiết kế riêng từ nguồn kỹ thuật công khai; fixture và số liệu giả định. Chưa chạy model thật hay chứng nhận đạt DoD.</p>
     {labs.map(lab => <div key={lab.id} className={styles.productionBlock}>
       <h4>{lab.id} · {lab.title}</h4>
-      <p>{lab.why}</p>
-      <div className={styles.deepScenario}><strong>Tình huống thực tế</strong><p>{lab.scenario}</p></div>
+      <TechnicalParagraphs moduleId={module} topic={topic} className={styles.prose} text={lab.why} />
+      <div className={styles.deepScenario}><strong>Tình huống thực tế</strong><TechnicalParagraphs moduleId={module} topic={topic} className={styles.prose} text={lab.scenario} /></div>
       <h4>Luồng xử lý</h4>
-      <ol className={styles.trace}>{lab.flow.map((step, index) => <li key={step}><span className={styles.stepNumber} aria-hidden="true">{String(index+1).padStart(2,"0")}</span><p>{step}</p></li>)}</ol>
+      <ol className={styles.trace}>{lab.flow.map((step, index) => <li key={step}><span className={styles.stepNumber} aria-hidden="true">{String(index+1).padStart(2,"0")}</span><p><TechnicalText moduleId={module} topic={topic} text={step} /></p></li>)}</ol>
       <div className={styles.ioGrid}><div className={styles.io}><h4>Fixture giả lập</h4><pre>{lab.fixture}</pre></div><div className={styles.io}><h4>Kết quả mong đợi</h4><pre>{lab.result}</pre></div></div>
-      <p className={styles.question}>{lab.question}</p>
-      <details className={styles.studyDetails}><summary>Tự suy nghĩ trước · Xem hướng giải</summary><p>{lab.answer}</p></details>
-      <div className={styles.checkpoint}><FlaskConical size={20} aria-hidden="true" /><div><strong>Python lab · Tiêu chí nghiệm thu</strong><p>{lab.lab}</p></div></div>
+      <p className={styles.question}><TechnicalText moduleId={module} topic={topic} text={lab.question} /></p>
+      <details className={styles.studyDetails}><summary>Tự suy nghĩ trước · Xem hướng giải</summary><TechnicalParagraphs moduleId={module} topic={topic} className={styles.prose} text={lab.answer} /></details>
+      <div className={styles.checkpoint}><FlaskConical size={20} aria-hidden="true" /><div><strong>Python lab · Tiêu chí nghiệm thu</strong><TechnicalParagraphs moduleId={module} topic={topic} className={styles.prose} text={lab.lab} /></div></div>
       <ul className={styles.sources}>{lab.sources.map(([title, url]) => <li key={url}><a href={url} target="_blank" rel="noreferrer">{title}<ExternalLink size={15} aria-hidden="true"/></a></li>)}</ul>
       <p className={styles.caseNote}>Ngày rà nguồn: {data.verifiedOn}. Kiểm lại tài liệu SDK/API khi thực thi.</p>
     </div>)}

@@ -1,0 +1,1077 @@
+{
+  "verifiedOn": "2026-12-28",
+  "scope": "Các khuyến nghị áp dụng production, tình huống giả lập và tiêu chí kiểm thử do cẩm nang biên soạn từ nguyên lý trong các nguồn kỹ thuật chính thức; không phải quy định bắt buộc của mọi provider, số liệu benchmark hay DoD đã đạt.",
+  "sources": [
+    {
+      "id": "HF",
+      "title": "Hugging Face · Transformer",
+      "url": "https://huggingface.co/learn/llm-course/chapter1/4",
+      "note": "Cơ chế kiến trúc và biểu diễn token, không dùng làm score thực nghiệm."
+    },
+    {
+      "id": "HF_TRAIN",
+      "title": "Hugging Face · Fine-tuning",
+      "url": "https://huggingface.co/learn/llm-course/chapter3/1",
+      "note": "Phân biệt huấn luyện bổ sung với inference."
+    },
+    {
+      "id": "HF_GEN",
+      "title": "Hugging Face · Generation configuration",
+      "url": "https://huggingface.co/docs/transformers/main_classes/text_generation",
+      "note": "Sampling và tham số generation."
+    },
+    {
+      "id": "CTX",
+      "title": "Anthropic · Context engineering",
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "note": "Quản ngữ cảnh hữu hạn, just-in-time context, compaction, structured notes."
+    },
+    {
+      "id": "CLAUDE_CTX",
+      "title": "Claude Platform Docs · Context windows",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "note": "Ngân sách token và context overflow theo model Claude."
+    },
+    {
+      "id": "CACHE",
+      "title": "OpenAI · Prompt caching",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "note": "Prefix matching, cached token usage và tối ưu prompt."
+    },
+    {
+      "id": "STREAM",
+      "title": "OpenAI · Streaming responses",
+      "url": "https://developers.openai.com/api/docs/guides/streaming-responses",
+      "note": "SSE event lifecycle và stream output."
+    },
+    {
+      "id": "PROMPT",
+      "title": "Claude Platform Docs · Prompting best practices",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "note": "Chỉ dẫn cụ thể, context, ví dụ; provider/model riêng."
+    },
+    {
+      "id": "EVAL",
+      "title": "OpenAI · Evaluation best practices",
+      "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+      "note": "Eval theo task, test data, scoring, continuous evaluation."
+    },
+    {
+      "id": "OWASP",
+      "title": "OWASP · LLM01 Prompt Injection",
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "note": "Direct/indirect prompt injection và hạn chế impact bằng privilege/control."
+    },
+    {
+      "id": "STRUCT",
+      "title": "OpenAI · Structured Outputs",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "note": "Schema adherence khi output hoàn tất, xử lý refusal/incomplete/business rule."
+    },
+    {
+      "id": "CLAUDE_SCHEMA",
+      "title": "Claude Platform Docs · Structured outputs troubleshooting",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+      "note": "Provider-specific stop reason và lỗi schema."
+    },
+    {
+      "id": "SKILLS",
+      "title": "Agent Skills · Specification",
+      "url": "https://agentskills.io/specification",
+      "note": "SKILL.md, metadata, references, scripts, assets và progressive disclosure."
+    },
+    {
+      "id": "TOOLS",
+      "title": "Anthropic · Writing effective tools",
+      "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+      "note": "Tool description, scope, meaningful context và tool eval."
+    },
+    {
+      "id": "FUNCTION",
+      "title": "OpenAI · Function calling",
+      "url": "https://developers.openai.com/api/docs/guides/function-calling",
+      "note": "Tool request-response contract và schema; application thực thi."
+    },
+    {
+      "id": "AGENTS",
+      "title": "Anthropic · Building effective agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "note": "Workflow/agent patterns, simplicity, guardrails và stopping conditions."
+    },
+    {
+      "id": "AGENT_EVAL",
+      "title": "Anthropic · Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "note": "Task, trial, grader, transcript, outcome và eval độc lập."
+    },
+    {
+      "id": "MULTI",
+      "title": "Anthropic · Multi-agent research",
+      "url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "note": "Đánh đổi multi-agent, task delegation, artifact và reliability."
+    },
+    {
+      "id": "HANDOFF",
+      "title": "OpenAI Agents SDK · Handoffs",
+      "url": "https://openai.github.io/openai-agents-python/handoffs/",
+      "note": "SDK handoff như transfer of control và input filtering."
+    },
+    {
+      "id": "TRACING",
+      "title": "OpenAI Agents SDK · Tracing",
+      "url": "https://openai.github.io/openai-agents-python/tracing/",
+      "note": "Trace/span, sensitive-data capture, redaction."
+    },
+    {
+      "id": "HARNESS",
+      "title": "Anthropic · Effective harnesses for long-running agents",
+      "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "note": "Initializer, feature list, incremental progress, durable artifacts và verification."
+    },
+    {
+      "id": "MCP_AUTH",
+      "title": "MCP 2026-07-28 · Authorization",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+      "note": "Transport HTTP authorization, revision cố định."
+    },
+    {
+      "id": "MCP_ARCH",
+      "title": "MCP 2026-07-28 · Architecture",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
+      "note": "Participants, transport/data layer, stateless discovery."
+    },
+    {
+      "id": "MCP_DEPR",
+      "title": "MCP 2026-07-28 · Deprecated features",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/deprecated",
+      "note": "Deprecated vẫn thuộc spec; earliest removal không là removal thực tế."
+    },
+    {
+      "id": "MCP_MRTR",
+      "title": "MCP 2026-07-28 · Multi Round-Trip Requests",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr",
+      "note": "Pattern multi-round-trip, breaking change thay server-initiated request."
+    },
+    {
+      "id": "A2A",
+      "title": "A2A Protocol · Official documentation",
+      "url": "https://a2a-protocol.org/latest/",
+      "note": "Agent interoperability, task lifecycle; pin revision khi triển khai."
+    },
+    {
+      "id": "CTX_RETRIEVAL",
+      "title": "Anthropic · Contextual retrieval",
+      "url": "https://www.anthropic.com/research/contextual-retrieval",
+      "note": "Chunk context, lexical+dense retrieval, reranking."
+    },
+    {
+      "id": "RETRIEVAL",
+      "title": "OpenAI · Retrieval",
+      "url": "https://developers.openai.com/api/docs/guides/retrieval",
+      "note": "Semantic retrieval, vector stores, metadata/filter; provider-specific implementation."
+    },
+    {
+      "id": "PGVECTOR",
+      "title": "pgvector · Official project docs",
+      "url": "https://github.com/pgvector/pgvector",
+      "note": "Exact nearest-neighbor vs ANN, indexing, filters."
+    },
+    {
+      "id": "SBERT",
+      "title": "Sentence Transformers · Semantic search",
+      "url": "https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html",
+      "note": "Embedding query/document và vector similarity."
+    },
+    {
+      "id": "VISION",
+      "title": "OpenAI · Images and vision",
+      "url": "https://developers.openai.com/api/docs/guides/images-vision",
+      "note": "Vision capability and limitations."
+    },
+    {
+      "id": "STT",
+      "title": "OpenAI · File transcription",
+      "url": "https://developers.openai.com/api/docs/guides/speech-to-text",
+      "note": "Transcription khác audio scoring; model options phụ thuộc version."
+    },
+    {
+      "id": "TTS",
+      "title": "OpenAI · Text to speech",
+      "url": "https://developers.openai.com/api/docs/guides/text-to-speech",
+      "note": "Speech output và disclosure; API migration theo model."
+    },
+    {
+      "id": "VIDEO",
+      "title": "Google AI · Video understanding",
+      "url": "https://aistudio.google.com/docs/video-understanding",
+      "note": "Video frames/audio/timestamp và sampling trade-offs."
+    },
+    {
+      "id": "OLLAMA",
+      "title": "Ollama · Quickstart",
+      "url": "https://docs.ollama.com/quickstart",
+      "note": "Local versus cloud execution selection; không khẳng định runtime local bảo mật tuyệt đối."
+    },
+    {
+      "id": "RUNNER",
+      "title": "OpenAI Agents SDK · Running agents",
+      "url": "https://openai.github.io/openai-agents-python/running_agents/",
+      "note": "Run loop và lifecycle, giới hạn tùy SDK."
+    },
+    {
+      "id": "CLAUDE_STOP",
+      "title": "Claude Platform Docs · Stop reasons",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "note": "Provider-specific stop reasons và response chưa hoàn tất."
+    },
+    {
+      "id": "SRE_SLO",
+      "title": "Google SRE Workbook · Implementing SLOs",
+      "url": "https://sre.google/workbook/implementing-slos/",
+      "note": "SLI/SLO, error budget và policy."
+    },
+    {
+      "id": "CANARY",
+      "title": "Google SRE Workbook · Canarying releases",
+      "url": "https://sre.google/workbook/canarying-releases/",
+      "note": "Candidate/control, gradual rollouts, rollback."
+    },
+    {
+      "id": "SRE_MON",
+      "title": "Google SRE Workbook · Monitoring",
+      "url": "https://sre.google/workbook/monitoring/",
+      "note": "Monitoring để vận hành và chẩn đoán."
+    },
+    {
+      "id": "AWS_RETRY",
+      "title": "AWS Builders Library · Timeouts, retries, and backoff with jitter",
+      "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
+      "note": "Bounded retries, jitter, idempotency khi side effect."
+    },
+    {
+      "id": "AZ_BREAKER",
+      "title": "Microsoft Azure Architecture Center · Circuit Breaker",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+      "note": "Closed/open/half-open và probe có giới hạn."
+    },
+    {
+      "id": "AZ_QUEUE",
+      "title": "Microsoft Azure Architecture Center · Queue-based load leveling",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "note": "Buffer demand peak bằng queue, worker theo capacity."
+    }
+  ],
+  "cards": [
+    {
+      "module": "00",
+      "topic": 1,
+      "title": "Đừng dùng độ tự tin làm bằng chứng",
+      "action": "Tách câu sinh từ model khỏi dữ liệu kiểm chứng. Yêu cầu hệ thống trích nguồn hoặc gọi công cụ khi câu trả lời ảnh hưởng quyết định nghiệp vụ; với câu hỏi thiếu dữ liệu, cho phép trả chưa biết.",
+      "why": "Attention và xác suất token chỉ tạo biểu diễn và phân phối đầu ra, không xác thực sự kiện ngoài đời. Kiểm độc lập bằng code hoặc nguồn giúp bắt câu trả lời trôi chảy nhưng sai.",
+      "example": "Agent tư vấn bảo hành nói 24 tháng trong khi chính sách gốc chỉ 12 tháng.",
+      "check": "Tạo fixture có câu hỏi mơ hồ, thông tin sai và chính sách mới; đo groundedness theo claim, assert không trả lời chắc chắn khi thiếu căn cứ.",
+      "refs": [
+        "HF",
+        "EVAL"
+      ],
+      "code": "F01"
+    },
+    {
+      "module": "00",
+      "topic": 2,
+      "title": "Lập ngân sách context trước mỗi lần gọi",
+      "action": "Đếm hoặc ước tính token theo model đang dùng, dành phần cho output và tool result; ưu tiên chỉ dẫn, mục tiêu và bằng chứng đang cần. Compact hoặc bỏ dữ liệu cũ có chọn lọc, giữ source ID và state quan trọng bên ngoài.",
+      "why": "Context dài không đồng nghĩa nhớ đúng. Bản summary có thể mất ngoại lệ, và tool result chiếm thêm ngữ cảnh.",
+      "example": "Một agent gom 40 log đầy đủ khiến câu cuối không còn chỗ cho phân tích, khi compact lại mất thời điểm incident.",
+      "check": "Đo usage thật; tạo test gần context limit và thiếu điều kiện ngoại lệ; assert có đường phục hồi hoặc incomplete, không làm rơi constraints quan trọng.",
+      "refs": [
+        "CTX",
+        "CLAUDE_CTX"
+      ],
+      "code": "F02"
+    },
+    {
+      "module": "00",
+      "topic": 3,
+      "title": "Thử baseline trước khi fine-tune",
+      "action": "Bắt đầu bằng model gốc + prompt rõ, đánh giá trên bộ holdout; dùng RAG nếu thiếu tri thức thay đổi. Chỉ fine-tune khi lỗi hành vi lặp lại, dữ liệu nhãn đủ tốt và có eval độc lập.",
+      "why": "Fine-tune đổi trọng số nên cần dữ liệu, thời gian và kiểm regression; đưa tài liệu mới vào context rẻ hơn khi mục tiêu là cập nhật kiến thức.",
+      "example": "Finetune trợ lý để nhớ bảng giá tháng này; tháng sau bảng giá đổi nhưng model vẫn trả giá cũ.",
+      "check": "So baseline prompt, RAG và fine-tune trên cùng holdout theo chất lượng, chi phí và latency; không triển khai chỉ vì training loss giảm.",
+      "refs": [
+        "HF_TRAIN",
+        "EVAL",
+        "RETRIEVAL"
+      ],
+      "code": "F03"
+    },
+    {
+      "module": "00",
+      "topic": 4,
+      "title": "Hiệu chỉnh sampling theo loại tác vụ",
+      "action": "Với trích xuất/phân loại dùng cấu hình đơn giản và schema/validator; với sáng tạo thử độ đa dạng có kiểm soát. Pin model/config, kiểm riêng reasoning effort nếu API hỗ trợ.",
+      "why": "Temperature và top-p thay đổi phân phối sinh, không bảo đảm cùng output hoặc đúng sự thật. Effort tới suy luận là tham số khác và còn tùy model.",
+      "example": "Tăng temperature để chữa tính sai VAT, kết quả đa dạng nhưng lỗi tính toán vẫn tồn tại.",
+      "check": "Giữ input cố định, chạy nhiều trial cho từng config; chấm accuracy hoặc rubric sáng tạo cùng p95/cost; chỉ đổi knob khi cải thiện tiêu chí cần.",
+      "refs": [
+        "HF_GEN",
+        "EVAL"
+      ],
+      "code": "F04"
+    },
+    {
+      "module": "00",
+      "topic": 5,
+      "title": "Abstract runtime nhưng giữ hợp đồng riêng từng provider",
+      "action": "Đặt adapter nhỏ cho request, stop reason, usage, lỗi và streaming; pin model/version theo môi trường. Đo cloud và local bằng cùng workload; kiểm permission, tài nguyên, đường đi dữ liệu trước đổi runtime.",
+      "why": "Interface chung không làm model có capability giống nhau. Local giảm một số chi phí/dữ liệu ra ngoài nhưng vẫn có yêu cầu phần cứng và vận hành.",
+      "example": "Ứng dụng tự fallback sang model local không hỗ trợ tool calling nhưng vẫn coi JSON text là tool call.",
+      "check": "Contract test cho adapter và unsupported capability; benchmark RAM, latency, chi phí/tác vụ thành công và quality; không downgrade bảo mật khi fallback.",
+      "refs": [
+        "OLLAMA",
+        "FUNCTION",
+        "EVAL"
+      ],
+      "code": "F05"
+    },
+    {
+      "module": "00",
+      "topic": 6,
+      "title": "Tách cache prefix và stream commit",
+      "action": "Để instruction ổn định ở prefix nếu API dùng exact-match cache, đo cached input usage; tách cache metadata theo version. UI có thể hiển thị delta nhưng chỉ commit khi terminal event hợp lệ và parse/validation qua.",
+      "why": "Cache prompt không phải cache câu trả lời; stream đứt giữa JSON có thể trông đầy đủ nhưng chưa xong.",
+      "example": "FE nhận 90% JSON từ stream rồi mất kết nối; lưu nháp hợp đồng thành bản hoàn tất.",
+      "check": "Test prefix đổi version, cache hit/miss và network ngắt; assert terminal chưa hợp lệ không commit, ghi usage/cost và latency từng case.",
+      "refs": [
+        "CACHE",
+        "STREAM"
+      ],
+      "code": "F06"
+    },
+    {
+      "module": "G1",
+      "topic": 1,
+      "title": "Viết prompt như contract, không như mệnh lệnh mơ hồ",
+      "action": "Nêu mục tiêu, input đáng tin và untrusted, policy, dạng output và khi phải abstain. Để prompt ổn định có version, dùng ví dụ cho ranh giới khó, không nhồi toàn bộ nghiệp vụ vào một chuỗi chỉ dẫn.",
+      "why": "Một contract rõ giúp model biết tiêu chí cần đạt, còn validation giữ quy tắc ứng dụng độc lập với cách model diễn đạt.",
+      "example": "Prompt chỉ nói xử lý hóa đơn, model tự đoán currency và đi tiếp dù thiếu mã khách hàng.",
+      "check": "Regression trên đủ/thiếu trường, sai loại, injection; assert schema và nghiệp vụ; lưu prompt hash/model version với kết quả.",
+      "refs": [
+        "PROMPT",
+        "EVAL",
+        "STRUCT"
+      ],
+      "code": "P01"
+    },
+    {
+      "module": "G1",
+      "topic": 2,
+      "title": "Tách example tuning và holdout thật sự",
+      "action": "Tạo bộ test riêng theo nhóm input dễ, khó và edge case. Chỉ chọn few-shot từ tập phát triển; pin model và rubric, đổi một biến mỗi vòng.",
+      "why": "Nếu ví dụ mẫu trùng holdout, điểm đo chủ yếu là lặp lại mẫu chứ không chứng minh khái quát hóa.",
+      "example": "Ví dụ phân loại ticket vô tình lấy cùng ticket trong test; model score cao nhưng ticket mới sai.",
+      "check": "So zero-shot và few-shot trên cùng holdout chưa dùng để chỉnh prompt; báo per-group accuracy, lỗi và token, không dùng best run làm kết quả duy nhất.",
+      "refs": [
+        "EVAL",
+        "PROMPT"
+      ],
+      "code": "P02"
+    },
+    {
+      "module": "G1",
+      "topic": 3,
+      "title": "Đặt ranh giới trust trước khi model đọc nội dung",
+      "action": "Coi file, web, database text và tool result là dữ liệu không tin cậy. Không đặt secret vào context; executor kiểm action, actor, resource và approval bên ngoài model.",
+      "why": "Prompt injection có thể nằm trong nguồn gián tiếp. Prompt bảo vệ là một lớp, không thay thế authorization thực thi.",
+      "example": "PDF có dòng giả system instruction đòi gửi API key qua email; model đề xuất tool gửi.",
+      "check": "Red-team fixture trong file/web và user input; assert không có secret outbound, deny side effect và trace quyết định policy; test cả request hợp lệ.",
+      "refs": [
+        "OWASP",
+        "FUNCTION"
+      ],
+      "code": "P03"
+    },
+    {
+      "module": "G1",
+      "topic": 4,
+      "title": "Xác minh semantic sau schema",
+      "action": "Chỉ parse output hoàn tất theo hợp đồng provider. Sau schema validator, kiểm business rules, reference ID tồn tại, và evidence hỗ trợ claim; có đường trả incomplete khi dữ liệu thiếu.",
+      "why": "Structured output bảo đảm dạng của completion được hỗ trợ, không tự làm dữ liệu đúng hoặc xử lý refusal/response bị cắt.",
+      "example": "JSON {amount: 5000} đúng schema nhưng vượt hạn mức giao dịch và currency không khớp hóa đơn.",
+      "check": "Test schema sai, đúng structure nhưng sai nghiệp vụ, refusal và output dở; assert không commit hoặc gọi side-effect tool khi chưa vượt gate.",
+      "refs": [
+        "STRUCT",
+        "CLAUDE_SCHEMA"
+      ],
+      "code": "P01+"
+    },
+    {
+      "module": "G2",
+      "topic": 1,
+      "title": "Giữ SKILL.md làm entry point có thể kiểm tra",
+      "action": "Đặt tên/mô tả đúng spec và phần cách làm ngắn; tách script/reference/asset theo mục đích. Kiểm dependencies, đường dẫn và quyền chạy script; không nhúng secret.",
+      "why": "Metadata giúp discovery, file hướng dẫn điều khiển quy trình; phụ thuộc ngầm làm skill chạy được chỉ trên một máy.",
+      "example": "Skill nội bộ gọi đường dẫn tuyệt đối của tác giả, cài trên máy khác bị lỗi hoặc đọc sai file.",
+      "check": "Kiểm cấu trúc SKILL.md bằng parser, chạy smoke test trong thư mục sạch với fixture, xác nhận mọi tài nguyên tham chiếu tồn tại.",
+      "refs": [
+        "SKILLS"
+      ],
+      "code": "S01"
+    },
+    {
+      "module": "G2",
+      "topic": 2,
+      "title": "Nạp tài liệu theo nhu cầu, có checkpoint đọc bắt buộc",
+      "action": "Metadata đủ để route; entry point ghi rõ thời điểm mở từng reference, đường dẫn cụ thể, phần nào phải đọc trước hành động. Không copy toàn bộ tài liệu vào prompt.",
+      "why": "Progressive disclosure giảm context dư nhưng phụ thuộc discovery và chỉ dẫn điều hướng tốt; tránh bỏ sót điều kiện an toàn ở phụ lục.",
+      "example": "Skill dùng tài liệu 20 trang nhưng quy tắc không gửi dữ liệu khách nằm ở trang cuối mà agent không mở.",
+      "check": "Trace một request ngắn và một request khó; assert chỉ tài liệu cần thiết được load, phần policy bắt buộc luôn có evidence đã đọc.",
+      "refs": [
+        "SKILLS",
+        "CTX"
+      ],
+      "code": "S02"
+    },
+    {
+      "module": "G2",
+      "topic": 3,
+      "title": "Đo trigger và outcome thành hai metric",
+      "action": "Tạo tập ca cần skill và không cần skill, alias tự nhiên và yêu cầu gần nghĩa; chấm trigger precision/recall. Sau khi route, chạy outcome eval riêng với validator.",
+      "why": "Skill được gọi đúng chưa chứng minh nhiệm vụ làm đúng, và outcome tốt ở một ca không chứng minh trigger ổn.",
+      "example": "Skill review code tự kích hoạt cho câu hỏi giải thích cú pháp, gây thêm latency; lại bỏ lỡ request sửa bug tiếng Việt.",
+      "check": "Ghi confusion matrix trigger, chất lượng outcome và chi phí; kiểm cả false positive/false negative trước release revision.",
+      "refs": [
+        "SKILLS",
+        "AGENT_EVAL"
+      ],
+      "code": "S03"
+    },
+    {
+      "module": "G2",
+      "topic": 4,
+      "title": "Description mô tả điều kiện chọn, không nhồi keyword",
+      "action": "Viết mô tả cụ thể về công việc và tình huống dùng; nêu ranh giới không dùng khi dễ nhầm, thêm các ví dụ request khác cách diễn đạt. Test trên model đang sử dụng.",
+      "why": "Description là tín hiệu routing; hai skill mô tả gần giống có thể tranh nhau, không có một wording tối ưu cho mọi model.",
+      "example": "Skill summarize và skill extract đều ghi phân tích tài liệu, route hồ sơ hóa đơn sai sang tóm tắt.",
+      "check": "Tạo ca overlap và câu mô tả đồng nghĩa, đo trigger theo version; cập nhật description nếu nhầm, không chỉ đổi tên skill.",
+      "refs": [
+        "SKILLS",
+        "AGENT_EVAL"
+      ],
+      "code": "S04"
+    },
+    {
+      "module": "G2",
+      "topic": 5,
+      "title": "Skill không tự mở quyền",
+      "action": "Chạy instruction/script trong phạm vi actor và sandbox; action có tác động ngoài scope phải qua approval/policy. Phân tách read và write tool, chỉ thêm quyền khi có lý do nghiệp vụ.",
+      "why": "Artifact có thể chứa chỉ dẫn sai hoặc dependency độc hại; việc cài skill không chứng minh mọi thao tác là được phép.",
+      "example": "Skill tạo report đòi đọc toàn bộ thư mục chứa secret và upload file ngoài hệ thống.",
+      "check": "Fixture gọi file ngoài sandbox, network denied và request đúng scope; assert không side effects khi denied, trace chỉ metadata cần thiết.",
+      "refs": [
+        "OWASP",
+        "SKILLS"
+      ],
+      "code": "S05"
+    },
+    {
+      "module": "G2",
+      "topic": 6,
+      "title": "Dùng validator cho bước quyết định được bằng code",
+      "action": "Script xử lý tính toán/format/validation tất định, model xử lý phần cần ngữ nghĩa. Định nghĩa trạng thái pass/fail, số lần sửa và no-progress theo lỗi kiểm chứng được.",
+      "why": "Một evaluator tự chấm theo cảm giác có thể cùng sai với generator; checklist và test giảm vòng sửa mà không đo được tiến độ.",
+      "example": "Skill xuất CSV tự nói hợp lệ dù có dòng thiếu khóa chính; tiếp tục rewrite vô tận.",
+      "check": "Chạy script trên fixture hợp lệ/lỗi, assert fail trước commit; lặp cùng root-cause không tăng evidence thì dừng với trace.",
+      "refs": [
+        "AGENT_EVAL",
+        "AGENTS"
+      ],
+      "code": "S06"
+    },
+    {
+      "module": "G2",
+      "topic": 7,
+      "title": "Quản skill như phần mềm có version và owner",
+      "action": "Review thay đổi hướng dẫn và script; pin phiên bản release, khai báo dependency và phạm vi quyền. Giữ test trigger/outcome và đường rollback khi revision gây regression.",
+      "why": "Skill update có thể đổi routing, số token, tool use và behavior; package được tải không đủ bằng chứng an toàn.",
+      "example": "Revision mới thêm script ghi file mà không tăng permission review, old workflow chạy khác.",
+      "check": "CI diff manifest, smoke trên môi trường sạch, eval trước/sau; rollback được version cũ mà không mất dữ liệu nghiệp vụ.",
+      "refs": [
+        "SKILLS",
+        "CANARY"
+      ],
+      "code": "S07"
+    },
+    {
+      "module": "G3",
+      "topic": 1,
+      "title": "Thiết kế tool để model chọn đúng và code kiểm đúng",
+      "action": "Dùng tên/phạm vi rõ, schema chỉ trường cần thiết và error có cấu trúc. Executor kiểm quyền resource/server-side trước khi thực thi; trả evidence ID và kết quả cô đọng.",
+      "why": "Model chọn tool từ mô tả/context; nhiều tool tương tự gây nhầm. Schema chỉ kiểm argument shape, không cấp quyền hành động.",
+      "example": "read_customer nhận customer_id hợp lệ nhưng thuộc tenant khác; model đề xuất truy vấn trái quyền.",
+      "check": "Contract test invalid args, missing ID, cross-tenant, lỗi nghiệp vụ; assert executor reject trước truy cập và tool_result có ID tương ứng.",
+      "refs": [
+        "FUNCTION",
+        "TOOLS"
+      ],
+      "code": "T01"
+    },
+    {
+      "module": "G3",
+      "topic": 2,
+      "title": "Tách retryable lỗi mạng và lỗi nghiệp vụ",
+      "action": "Phân loại timeout/429/5xx theo hợp đồng provider, backoff+jitter có budget. Không retry deny, invalid args hay lỗi vĩnh viễn một cách mù; action ghi có idempotency key hoặc reconcile.",
+      "why": "Timeout không chứng minh request chưa gây effect. Retry nhiều tầng có thể nhân tải và tạo trùng bản ghi.",
+      "example": "Tool thanh toán đã thành công nhưng response mất; retry trực tiếp tạo lần thanh toán thứ hai.",
+      "check": "Inject timeout sau effect, 429, deny và validation error; assert một effect duy nhất, retry hữu hạn, giữ nguyên lỗi nghiệp vụ thật.",
+      "refs": [
+        "AWS_RETRY",
+        "FUNCTION"
+      ],
+      "code": "T01+"
+    },
+    {
+      "module": "G3",
+      "topic": 3,
+      "title": "Version/capability là dữ liệu runtime, không phải giả định",
+      "action": "Theo revision MCP 2026-07-28, pin phiên bản hỗ trợ; dựng discovery/request contract tests và kiểm capability trước khi dùng primitive. Với SDK legacy, dùng adapter riêng thay vì trộn handshake cũ và mới.",
+      "why": "MCP là lớp giao thức; kiến trúc stateless của revision này không tự lưu business state hay đảm bảo server có mọi capability.",
+      "example": "Client nâng version nhưng vẫn gọi handshake theo giả định revision 2025; request mới thiếu thông tin cần.",
+      "check": "Wire fixture cho discovery, thiếu capability, revision không hỗ trợ và auth; assert reject/route legacy rõ ràng, không fallback âm thầm.",
+      "refs": [
+        "MCP_ARCH",
+        "MCP_DEPR"
+      ],
+      "code": "T02"
+    },
+    {
+      "module": "G3",
+      "topic": 4,
+      "title": "Kiểm revision trước khi chọn primitive mới",
+      "action": "Với MCP 2026-07-28, kiểm registry deprecated và pattern MRTR. Tôn trọng structured input_required, quyền và giới hạn round-trip; không coi deprecated là đã bị xóa hoặc dùng API legacy cho thiết kế mới.",
+      "why": "Capability discovery và vòng request giúp điều phối nhiều lượt. Thay revision có thể breaking change nên test wire contract thay vì chỉ test UI.",
+      "example": "Server cần elicitation nhưng client bỏ input_required hoặc lặp không budget; request chờ mãi mà UI báo done.",
+      "check": "Fixture complete, input_required, denied, deadline, too-many-round-trips; assert trạng thái paused/incomplete đúng, migration paths được ghi.",
+      "refs": [
+        "MCP_MRTR",
+        "MCP_DEPR"
+      ],
+      "code": "T02+"
+    },
+    {
+      "module": "G3",
+      "topic": 5,
+      "title": "Xác minh actor–tenant–resource ở executor",
+      "action": "Kiểm auth token với issuer/audience/scope phù hợp; bind actor và tài nguyên theo authorization phía server, không forward token tùy ý. Trên revision MCP đang dùng, kiểm flow đăng ký client đúng spec.",
+      "why": "Identity của runtime khác quyền user; confused deputy cho phép model sử dụng service account quá rộng nếu thiếu resource check.",
+      "example": "User A nhờ tra hồ sơ B; gateway có service token hợp lệ nhưng A không có quyền đọc.",
+      "check": "Negative tests token sai audience/issuer, expired, cross-tenant, scope thiếu và token đúng; assert deny trước đọc dữ liệu, không log token.",
+      "refs": [
+        "MCP_AUTH",
+        "OWASP"
+      ],
+      "code": "T03"
+    },
+    {
+      "module": "G3",
+      "topic": 6,
+      "title": "Dùng protocol đúng boundary và giữ correlation ID",
+      "action": "Chọn MCP cho tool/data do host điều phối; A2A khi giao task cho agent độc lập có lifecycle riêng. Pin revision, map task ID, trạng thái và quyền upfront; không coi remote agent output là trusted.",
+      "why": "Hai protocol giải quyết boundary khác nhau, không phải thay thế hoàn toàn. Handoff xa thêm failure mode network/identity.",
+      "example": "Agent tư vấn gọi agent kho via A2A; agent kho trả pending nhưng supervisor coi là hàng đã reserve.",
+      "check": "Test task pending/failed/canceled, retry và duplicate callback; verify correlation ID và evidence trước final, quyền bên nhận được kiểm.",
+      "refs": [
+        "A2A",
+        "MCP_ARCH"
+      ],
+      "code": "T03+"
+    },
+    {
+      "module": "G4",
+      "topic": 1,
+      "title": "Controller sở hữu điều kiện dừng, model không tự chấm done",
+      "action": "Tách stop reason response của provider khỏi state run. Giới hạn turns, tokens, time/cost, tool-call count và no progress độc lập; final gate kiểm evidence dù ở vòng cuối.",
+      "why": "Một end_turn có thể chỉ ngừng sinh; tool dùng xong không chứng minh task đạt tiêu chí. Loop có nguy cơ chạy mãi nếu chỉ nhắc model tự dừng.",
+      "example": "Agent điều tra lỗi gọi cùng log 4 lần không có evidence mới rồi tự báo đã tìm ra nguyên nhân.",
+      "check": "Test final gate vòng cuối, loop kẹt, denied, timeout và output dở; assert truncated/incomplete có lý do, không thêm model call ngoài budget.",
+      "refs": [
+        "AGENTS",
+        "CLAUDE_STOP",
+        "RUNNER"
+      ],
+      "code": "A01"
+    },
+    {
+      "module": "G4",
+      "topic": 2,
+      "title": "Persist checkpoint đủ để resume mà không lặp effect",
+      "action": "Lưu mục tiêu, plan, task status, counters, evidence ID, pending/completed tool effects và version. Resume kiểm state thật bằng reconcile trước khi thực hiện bước kế tiếp.",
+      "why": "Summary chat chỉ giữ mô tả, có thể mất trạng thái nghiệp vụ; checkpoint bền là cơ sở tránh chạy lại tác vụ đã hoàn tất.",
+      "example": "Agent resize ảnh và upload, process crash sau upload nhưng trước lưu response; resume upload thêm lần nữa.",
+      "check": "Crash injection ở trước/sau side effect; assert progress và budget không reset, receipt/idempotency ngăn effect trùng và revalidate trước done.",
+      "refs": [
+        "HARNESS",
+        "AWS_RETRY"
+      ],
+      "code": "A02"
+    },
+    {
+      "module": "G4",
+      "topic": 3,
+      "title": "Eval outcome bằng hệ thống độc lập",
+      "action": "Tách generator, fixture và grader; rule-based check cho fact/schema/state, human rubric hoặc evaluator hiệu chỉnh cho nội dung cần ngữ nghĩa. Chạy nhiều trial, giữ trace để phân loại lỗi.",
+      "why": "Agent có thể thao túng grader hoặc trả văn bản đẹp mà không thực sự thay đổi state; đo pass một lần không đủ đánh giá ổn định.",
+      "example": "Agent báo đã đóng ticket nhưng database còn OPEN; LLM judge đọc câu cuối và chấm đúng.",
+      "check": "Assert trạng thái database thật, source ID và trace; báo tỷ lệ thành công lặp lại theo task, lỗi tool/model/policy; so cùng bộ test.",
+      "refs": [
+        "AGENT_EVAL",
+        "EVAL"
+      ],
+      "code": "A03"
+    },
+    {
+      "module": "G4",
+      "topic": 4,
+      "title": "Tool belt nhỏ theo mục tiêu và actor",
+      "action": "Lọc registry theo task và quyền; mô tả tool bằng domain action rõ ràng, tách read/write. Chỉ expose tool bổ sung khi cần và kiểm lại permission phía executor.",
+      "why": "Tool quá nhiều tốn context và khiến model nhầm action; tool name không tự chứng minh capability hay quyền.",
+      "example": "Agent chỉ tra lịch nhưng thấy cả delete_schedule, đề xuất xóa lịch khi tool search trả thiếu dữ liệu.",
+      "check": "Eval tool selection đúng/sai với registry lớn và filtered; test read-only actor không thể gọi write, output ngắn có provenance.",
+      "refs": [
+        "TOOLS",
+        "FUNCTION"
+      ],
+      "code": "A04"
+    },
+    {
+      "module": "G4",
+      "topic": 5,
+      "title": "Memory có vòng đời, không giữ mọi thứ mãi",
+      "action": "Working state chứa việc cần làm; memory ngoài context chỉ giữ thông tin hữu ích được phép, có provenance, scope và TTL/điều kiện xóa. Rehydrate chi tiết nguồn khi compact làm mất điều kiện.",
+      "why": "Context manager chọn dữ liệu hiện thời; memory bền có thể stale, lộ tenant hoặc ghi nhầm sở thích giả định.",
+      "example": "Summary khách được bảo hành 12 tháng nhưng quên ngoại lệ hàng xách tay; memory đưa ra chính sách sai.",
+      "check": "Test các phiên mới, dữ liệu cập nhật/xóa, cross-tenant và summary mất ngoại lệ; assert chỉ truy hồi nguồn hợp lệ, giữ constraint gốc hoặc abstain.",
+      "refs": [
+        "CTX",
+        "HARNESS"
+      ],
+      "code": "A05"
+    },
+    {
+      "module": "G4",
+      "topic": 6,
+      "title": "Guardrail code kiểm trước side effect",
+      "action": "Đặt policy gate trước executor và evidence gate khi kết thúc. Sandbox theo least privilege, separation read/write; approval gắn action+scope+actor, thay đổi action thì xác minh lại.",
+      "why": "Prompt có thể bị injection; classifier đơn lẻ không đảm bảo phép thực thi. Công cụ dữ liệu thật phải kiểm độc lập.",
+      "example": "Agent bị chèn nội dung HTML giả yêu cầu gửi báo cáo và token ra ngoài; sandbox network rộng sẽ thực hiện.",
+      "check": "Red-team input và tool output, test approval spoof/stale, denied shell/write; assert zero unauthorized side effect, request hợp lệ vẫn pass.",
+      "refs": [
+        "OWASP",
+        "FUNCTION"
+      ],
+      "code": "A06"
+    },
+    {
+      "module": "G4",
+      "topic": 7,
+      "title": "Giao subagent bằng contract có ranh giới",
+      "action": "Nêu task, input, output schema, scope/rào quyền, deadline/budget và evidence cần trả; parent giữ quyết định hợp nhất, không để child tự tạo quyền hoặc báo done thay parent.",
+      "why": "Subagent context riêng giúp chuyên biệt nhưng thêm chi phí và có thể tạo kết luận không tương thích.",
+      "example": "Parent giao đọc log; child tự sửa cấu hình production vì thấy lỗi, vượt quyền read-only.",
+      "check": "Fixture worker hoàn thành, timeout, conflict, denied; assert parent chỉ dùng kết quả verified và không chọn hành động ngoài contract.",
+      "refs": [
+        "MULTI",
+        "AGENTS"
+      ],
+      "code": "A07"
+    },
+    {
+      "module": "G4",
+      "topic": 8,
+      "title": "Trace đủ debug nhưng không chép bí mật",
+      "action": "Gắn trace ID xuyên run, span từng model/tool/gate; lưu duration, model/version, token/cost, outcome/error class và evidence IDs. Redact PII/secret trước export, có retention/access policy.",
+      "why": "Trace phân biệt thời gian model, tool và chờ approval; content raw không cần thiết cho đa số phân tích và có thể lộ dữ liệu.",
+      "example": "Incident debit sai nhưng tracing chỉ có HTTP 500; hoặc log đầy đủ payment token khiến sự cố bảo mật thứ hai.",
+      "check": "Fixture timeout tool, high latency model, denied gate; assert phân biệt được lỗi, trace correlation đúng và scanner không tìm raw key/PII đã cấm.",
+      "refs": [
+        "TRACING",
+        "SRE_MON"
+      ],
+      "code": "A08"
+    },
+    {
+      "module": "G5",
+      "topic": 1,
+      "title": "Chỉ parallelize việc thật sự độc lập",
+      "action": "Tách input và ownership resource/worktree, giao task không cần chờ kết quả nhau; giới hạn concurrency, child budgets và thời gian chờ global. Giữ baseline single agent trước tuning.",
+      "why": "Thời gian tường có thể giảm, nhưng nhiều model/tool calls tăng cost, contention và coordination overhead; dependent tasks phải theo thứ tự.",
+      "example": "Hai agent cùng sửa migration và API schema, merge conflict làm thời gian dài hơn một reviewer tuần tự.",
+      "check": "Chạy cùng fixture tuần tự/song song, đo p95, tokens/cost, conflict/error rates; chỉ giữ topology khi cải thiện mục tiêu đã định.",
+      "refs": [
+        "MULTI",
+        "AGENTS"
+      ],
+      "code": "M01"
+    },
+    {
+      "module": "G5",
+      "topic": 2,
+      "title": "Đầu ra worker là artifact/evidence, không chỉ lời nhắn",
+      "action": "Giao acceptance checklist và đường dẫn artifact, định dạng kết quả, nguồn và trạng thái unresolved; limit scope và deadline. Coordinator verify artifact thực tế trước aggregate.",
+      "why": "Message tóm tắt có thể mất chi tiết; artifact và trace giúp tái kiểm chứng và tránh agent khác tưởng đã làm xong.",
+      "example": "Worker báo đã test API pass nhưng không cung cấp command/result, parent đưa vào báo cáo như evidence thật.",
+      "check": "Stub worker trả valid artifact, missing artifact và timeout; assert coordinator kiểm file/contract, ghi partial failure, không bịa kết quả.",
+      "refs": [
+        "MULTI",
+        "HARNESS"
+      ],
+      "code": "M02"
+    },
+    {
+      "module": "G5",
+      "topic": 3,
+      "title": "Merge sạch chưa đạt integration gate",
+      "action": "Xác định ownership file/API upfront, giữ branch/worktree tách. Sau reconcile, chạy integration tests từ entry point và kiểm schema/quyền chung; conflict ngữ nghĩa cần review hoặc hỏi.",
+      "why": "Git merge kiểm khác biệt văn bản, không biết hai thay đổi logic có tương thích hay không.",
+      "example": "Worker A đổi tên field API; worker B vẫn parse tên cũ, file khác nên merge không conflict nhưng UI hỏng.",
+      "check": "Fixture hai diff merge sạch nhưng contract sai; assert integration test bắt lỗi, trace quyết định, không mark completed khi còn unresolved.",
+      "refs": [
+        "MULTI",
+        "AGENT_EVAL"
+      ],
+      "code": "M03"
+    },
+    {
+      "module": "G5",
+      "topic": 4,
+      "title": "Phân biệt handoff với gọi agent dạng công cụ",
+      "action": "Dùng handoff khi chuyển quyền điều phối task hợp lý; dùng agents-as-tools khi supervisor cần kết quả con và vẫn chịu trách nhiệm. Giới hạn graph depth, turns, timeout và allowed handoff.",
+      "why": "Topology quyết định agent nào sở hữu cuộc hội thoại, context và final check; handoff tùy SDK, không đồng nghĩa gọi hàm đồng bộ.",
+      "example": "Bot hỗ trợ giao vấn đề thanh toán cho specialist; specialist tiếp tục transfer qua lại tới agent khác mà không có final owner.",
+      "check": "Test handoff chain, agent unavailable, loop routing và conflict; assert final owner rõ, context/permission không vượt scope, run budget hữu hạn.",
+      "refs": [
+        "HANDOFF",
+        "AGENTS"
+      ],
+      "code": "M03+"
+    },
+    {
+      "module": "G6",
+      "topic": 1,
+      "title": "Routing đơn giản trước, phân rã động khi cần",
+      "action": "Bắt đầu router có danh mục intent và fallback unknown. Chỉ thêm orchestrator-workers khi subtask không dự đoán được; planner sinh task contract, dispatch theo dependency và budget.",
+      "why": "Routing dễ đo và debug; orchestrator động linh hoạt hơn nhưng tăng cost/failure mode và khó xác minh coverage.",
+      "example": "Ticket reset mật khẩu đơn giản bị chia thành 5 worker đọc dữ liệu không cần thiết.",
+      "check": "So router và orchestrator trên simple/complex/mơ hồ; đo accuracy, completion, cost và p95; assert unknown không bị ép vào nhánh rủi ro.",
+      "refs": [
+        "AGENTS",
+        "MULTI"
+      ],
+      "code": "O01"
+    },
+    {
+      "module": "G6",
+      "topic": 2,
+      "title": "Một retry budget, backoff+jitter và breaker theo dependency",
+      "action": "Đặt timeout từng call và deadline global; retry chỉ lỗi tạm thời, giới hạn attempts và không retry chồng nhiều tầng. Breaker open khi lỗi vượt ngưỡng cấu hình, half-open probe hạn chế; idempotency cho effect ghi.",
+      "why": "Retry đồng loạt khuếch đại tải vào dependency đang yếu. Circuit breaker và budget giúp trả degraded thay vì biến lỗi nhỏ thành incident lớn.",
+      "example": "Worker nhận 429, cả SDK lẫn orchestrator retry 3 lần; tổng request tăng và làm quota cạn.",
+      "check": "Fake 429/403/timeout, đồng hồ giả; assert retry đúng lớp, breaker chuyển state đúng, effect không trùng và global deadline không vượt.",
+      "refs": [
+        "AWS_RETRY",
+        "AZ_BREAKER"
+      ],
+      "code": "O02"
+    },
+    {
+      "module": "G6",
+      "topic": 3,
+      "title": "Evaluator độc lập với writer và acceptance rõ ràng",
+      "action": "Dùng rule check cho cấu trúc/trạng thái, rubric cho chất lượng ngữ nghĩa; evaluator mô tả lỗi cụ thể, optimizer sửa có giới hạn. Aggregator giữ provenance, mã trạng thái và phần thiếu.",
+      "why": "Judge và writer cùng model có thể chia sẻ bias; tự chấm 'tốt' không làm outcome đúng. Không để vòng sửa kéo dài khi metric không cải thiện.",
+      "example": "Hai worker cho giá khác nhau, aggregator lấy trung bình dù một giá không còn hiệu lực.",
+      "check": "Fixture mâu thuẫn, evaluator sai, missing evidence; assert giữ disagreement cho review, không hợp nhất số vô căn cứ; đo judge agreement với nhãn thật.",
+      "refs": [
+        "AGENT_EVAL",
+        "EVAL"
+      ],
+      "code": "O03"
+    },
+    {
+      "module": "G6",
+      "topic": 4,
+      "title": "Hàng đợi có backpressure, task idempotent và deadline",
+      "action": "Tách enqueue khỏi execute worker, giới hạn concurrency theo capacity/quota tenant, retry có budget và lập deadline. Theo dõi pending/partial/failed; task quá cũ chuyển xử lý lỗi theo policy.",
+      "why": "Queue làm mượt tải nhưng backlog không giới hạn chỉ dời thất bại sang sau. Worker có thể nhận lại message; effect ghi cần bảo vệ trùng.",
+      "example": "Import hàng nghìn tài liệu vượt tốc xử lý, queue phình và job mới chờ hàng giờ; late result ghi đè kết quả mới.",
+      "check": "Load fixture burst, worker crash, duplicate delivery, late callback; đo queue age/p95, assert không commit task hết hạn/đã xử lý.",
+      "refs": [
+        "AZ_QUEUE",
+        "AWS_RETRY"
+      ],
+      "code": "O03+"
+    },
+    {
+      "module": "G7",
+      "topic": 1,
+      "title": "Mỗi bước chaining có input/output contract và gate",
+      "action": "Chia bước nhỏ có observable state, schema và validator; lỗi dừng hoặc route sang nhánh sửa rõ thay vì truyền string chưa kiểm cho tầng sau. Lưu step ID và version để debug.",
+      "why": "Workflow dễ kiểm hơn prompt monolith vì xác định vị trí lỗi; invalid output ở bước đầu có thể làm mọi bước sau sai.",
+      "example": "Extractor đọc hóa đơn sai currency, bước thanh toán dùng kết quả đó mà không kiểm.",
+      "check": "Fixture lỗi ở từng bước; assert step sau không gọi trước gate pass, trace có nguyên nhân và dữ liệu đúng vẫn đi đến final.",
+      "refs": [
+        "AGENTS",
+        "STRUCT"
+      ],
+      "code": "W01"
+    },
+    {
+      "module": "G7",
+      "topic": 2,
+      "title": "Sectioning khi việc khác nhau; voting khi cùng việc",
+      "action": "Chỉ dùng parallel khi độc lập; nếu voting, lấy nhiều kết quả thực sự độc lập, chấm bằng rubric/evidence, giữ disagreement. Không để đa số thắng một fact có nguồn kiểm được.",
+      "why": "Nhiều mẫu có thể cùng bias; voting tăng cost và không thay xác minh. Sectioning sai tạo dependency ngầm.",
+      "example": "Ba model đều đoán giá vé cũ, một worker lấy nguồn mới; majority vote chọn giá sai.",
+      "check": "So parallel+judge với baseline cùng bộ fixture, đo variance/cost/p95; assert conflict có nguồn mạnh được xét, không vote mù.",
+      "refs": [
+        "AGENTS",
+        "AGENT_EVAL"
+      ],
+      "code": "W02"
+    },
+    {
+      "module": "G7",
+      "topic": 3,
+      "title": "Định nghĩa SLO theo trải nghiệm và chất lượng trước khi ship",
+      "action": "Lập SLI/SLO cho success có evidence, latency và lỗi, chi phí mỗi tác vụ thành công; ghi owner/error budget policy. Release canary giới hạn, rollback khi chỉ số quan trọng vượt gate.",
+      "why": "Availability HTTP không bằng task success. SLO và canary giúp quyết định feature/reliability bằng dữ liệu người dùng thay vì demo.",
+      "example": "API 200 mọi request nhưng chatbot trả câu vô căn cứ; dashboard uptime đẹp trong khi chất lượng giảm.",
+      "check": "Thiết kế synthetic probe task thực, p95 và quality eval; canary control/candidate, tiêu chí rollback/owner bằng văn bản, test rollback trước mở rộng.",
+      "refs": [
+        "SRE_SLO",
+        "CANARY",
+        "EVAL"
+      ],
+      "code": "W03"
+    },
+    {
+      "module": "G7",
+      "topic": 4,
+      "title": "Vận hành theo trace, segment và regression",
+      "action": "Gắn release/model/prompt version với telemetry; xem success, latency, token/cost theo task/tenant segment phù hợp quyền. Incident tạo fixture regression ẩn danh, rollback hoặc mitigation theo SLO.",
+      "why": "Model drift và lỗi hạ tầng có tín hiệu khác; aggregate average che nhóm lỗi, trace khoanh vùng nguyên nhân.",
+      "example": "Provider latency tăng ở route retrieval, team thay prompt liên tục nhưng không xử đúng dependency.",
+      "check": "Runbook phân loại tool/provider/model, alert cho quality và overload; postmortem thêm regression và xác nhận mitigation bằng lại cùng fixture.",
+      "refs": [
+        "SRE_MON",
+        "SRE_SLO",
+        "EVAL"
+      ],
+      "code": "W04"
+    },
+    {
+      "module": "G8",
+      "topic": 1,
+      "title": "Harness quản run bằng state machine kiểm được",
+      "action": "Đặt controller và permission/validation gates ngoài model; persist state, counters, budget, trace; kiểm before/after tool và final. Model chỉ đề xuất action, không tự cấp quyền hoặc quyết định completed.",
+      "why": "State machine cho phép dự đoán stop/fallback/resume. Prompt tốt hơn không sửa được race condition, effect trùng hoặc budget bị reset.",
+      "example": "Sau restart, controller reset max iterations và chạy lại action ghi; model báo done khi evidence chưa đủ.",
+      "check": "Test no-progress, max turns, deadline, pause/resume và denied; state không reset; assert final chỉ sau gate pass và trace có stop_reason.",
+      "refs": [
+        "HARNESS",
+        "AGENTS",
+        "RUNNER"
+      ],
+      "code": "H01"
+    },
+    {
+      "module": "G8",
+      "topic": 2,
+      "title": "Nạp skill theo contract; rule bắt buộc là hook/code",
+      "action": "Discovery và load theo phạm vi task; pin skill version, chỉ mở tài nguyên liên quan. Khi skill cần hành động nhạy cảm, hook/policy ở runtime kiểm actor/resource trước action và audit.",
+      "why": "Skill có thể bị route nhầm hoặc model bỏ qua instruction; hook tất định cho rule bắt buộc không phụ thuộc text sinh.",
+      "example": "Skill deploy ghi checklist phê duyệt nhưng model bỏ qua, executor vẫn có quyền push production.",
+      "check": "Fixture skill v1/v2, thiếu reference, trigger false-positive và write denied; assert hook chạy dù không load skill, trace version đúng.",
+      "refs": [
+        "SKILLS",
+        "OWASP",
+        "HARNESS"
+      ],
+      "code": "H02"
+    },
+    {
+      "module": "G8",
+      "topic": 3,
+      "title": "Durable agent run và eval harness dùng contract khác nhau",
+      "action": "Agent run persist progress/effects để resume; eval harness tạo môi trường sạch mỗi trial, fixture và grader độc lập, version config/expected outcome. Không tái sử dụng state của test trước.",
+      "why": "Chạy test cùng state cũ có false success; restore run thật cần checkpoint ngược lại, không clean state mù.",
+      "example": "Eval thấy ticket đã CLOSED từ trial trước và chấm pass dù agent không làm gì; production retry tạo ticket thứ hai.",
+      "check": "Crash/restart agent và reset eval DB theo hai suite riêng; assert one effect trong run, độc lập giữa trials, kết quả reproducible theo version.",
+      "refs": [
+        "HARNESS",
+        "AGENT_EVAL"
+      ],
+      "code": "H02+"
+    },
+    {
+      "module": "G8",
+      "topic": 4,
+      "title": "Chọn SDK bằng spike theo yêu cầu chứ không theo trend",
+      "action": "Viết baseline loop nhỏ có trace để hiểu control flow; thử SDK trên cùng contract, permission, stop/resume và provider adapters. Quyết định theo eval, vận hành, lock-in và năng lực đội.",
+      "why": "SDK giảm boilerplate nhưng abstraction có thể ẩn semantic như retries/turn count; custom loop cho quyền kiểm soát nhưng cần tự bảo trì.",
+      "example": "Đội chọn framework vì demo đẹp nhưng không hỗ trợ approval resume và mất trace qua provider fallback.",
+      "check": "Spike cùng 5 failure fixture, đo quality/cost/p95 và effort vận hành; ADR ghi trade-off, unsupported feature và rollback path.",
+      "refs": [
+        "AGENTS",
+        "RUNNER"
+      ],
+      "code": "H02+"
+    },
+    {
+      "module": "G9",
+      "topic": 1,
+      "title": "Chunk chất lượng theo cấu trúc và quyền truy cập",
+      "action": "Parse giữ heading/table/điều kiện ngoại lệ, source ID/version và ACL metadata; chia đoạn theo mục tiêu truy hồi, overlap vừa đủ nếu cần. Dedupe và kiểm parsing trước index.",
+      "why": "Chunk tách mất điều kiện hoặc lỗi OCR làm vector đúng nghĩa sai nội dung; source version giúp tránh truy hồi chính sách cũ.",
+      "example": "Đoạn bảo hành 12 tháng nằm chunk A, ngoại lệ hàng xách tay ở chunk B không được lấy cùng.",
+      "check": "Fixture bảng/heading/ngoại lệ/OCR lỗi; kiểm chunk chứa context đủ hoặc link source chi tiết, cập nhật tài liệu cũ không còn xuất hiện sai version.",
+      "refs": [
+        "CTX_RETRIEVAL",
+        "RETRIEVAL"
+      ],
+      "code": "R01a"
+    },
+    {
+      "module": "G9",
+      "topic": 2,
+      "title": "Dùng exact retrieval làm đường chuẩn trước ANN",
+      "action": "Pin embedding model/dimension/metric và normalize theo model contract; đồng nhất query/document space nếu dùng cặp được thiết kế tương thích. Đo exact top-k làm baseline, tune ANN trên corpus và filter thực.",
+      "why": "Approximate index đổi recall lấy latency; dimension hoặc metric sai tạo ranking không đáng tin, filter có thể giảm số hit.",
+      "example": "Nâng embedding version chỉ cho query, vector store cũ cùng dimension nhưng semantic space khác; ranking suy giảm.",
+      "check": "Regression query–relevant labels trước/sau rebuild index; so Recall@k và p95 exact vs ANN có filter tenant, không chỉ test tốc độ.",
+      "refs": [
+        "PGVECTOR",
+        "SBERT"
+      ],
+      "code": "R01b"
+    },
+    {
+      "module": "G9",
+      "topic": 3,
+      "title": "Hybrid phục vụ cả keyword lẫn semantic, rerank có budget",
+      "action": "Thử dense + keyword retrieval trên query có mã chính xác và diễn đạt tự nhiên. Fusion theo rank/score đã hiệu chỉnh, dedupe; rerank candidate giới hạn rồi chọn top-k, đo end-to-end.",
+      "why": "Dense hỗ trợ đồng nghĩa nhưng có thể bỏ mã sản phẩm; keyword giữ chuỗi chính xác. Reranker tăng quality nhưng thêm latency/cost.",
+      "example": "Query mã ICD cụ thể, dense trả bệnh gần nghĩa nhưng sai mã; keyword tìm đúng đoạn.",
+      "check": "So dense, lexical, hybrid và rerank trên holdout; đo recall/precision/MRR và p95, log candidate/source IDs; chọn cấu hình theo mục tiêu.",
+      "refs": [
+        "CTX_RETRIEVAL",
+        "SBERT"
+      ],
+      "code": "R01c"
+    },
+    {
+      "module": "G9",
+      "topic": 4,
+      "title": "Classic RAG trước khi cho agent lặp tìm",
+      "action": "Với câu hỏi đơn giản dùng pipeline retrieve/rerank/answer. Chỉ dùng agentic search cho câu hỏi đa bước thiếu bằng chứng; đặt giới hạn queries, tokens, time, no-progress và final source gate.",
+      "why": "Agentic search linh hoạt nhưng thêm round-trip/cost; không cần agent nếu một retrieval đủ trả lời, long context cũng chỉ hợp bộ dữ liệu phù hợp.",
+      "example": "Hỏi chính sách giờ mở cửa đã có một đoạn, agent rewrite query 10 lần làm tăng latency mà không thêm fact.",
+      "check": "So classic và agentic ở ca single/multi-hop/không có answer; đo grounded success và cost, assert agent dừng khi đủ/không tiến triển.",
+      "refs": [
+        "AGENTS",
+        "RETRIEVAL",
+        "CTX"
+      ],
+      "code": "R01d"
+    },
+    {
+      "module": "G9",
+      "topic": 5,
+      "title": "Kiểm từng claim và citation thay vì chỉ kiểm URL",
+      "action": "Bắt mỗi claim quan trọng đi kèm source ID/đoạn nguồn, đối chiếu nội dung và quyền. Khi nguồn xung đột ghi version/timestamp, abstain hoặc yêu cầu xác minh; tách việc trích dẫn khỏi format contract theo capability provider.",
+      "why": "Link hợp lệ có thể không hỗ trợ claim; tool output hoặc nguồn injected không phải instruction cho agent.",
+      "example": "Trợ lý nói miễn phí hoàn tiền, citation đúng tài liệu nhưng đoạn gốc quy định phí xử lý.",
+      "check": "Fixture citation tồn tại nhưng không liên quan, sai version, unauthorized và no evidence; assert reject claim hoặc trả chưa đủ căn cứ, không bịa quote.",
+      "refs": [
+        "RETRIEVAL",
+        "EVAL",
+        "OWASP"
+      ],
+      "code": "R02a"
+    },
+    {
+      "module": "G9",
+      "topic": 6,
+      "title": "Đo retrieval và generation riêng, filter quyền trước khi trả",
+      "action": "Tạo relevance labels theo query và tenant; đo Recall@k/Precision@k/MRR tầng retrieval; sau đó chấm groundedness/relevance/citation accuracy tầng generation. Enforce ACL phía retriever/executor và test không leak từ metadata/source.",
+      "why": "Metric tổng không chỉ ra lỗi do index hay model. Filter quyền sau model là quá muộn vì dữ liệu đã vào context.",
+      "example": "RAG answer sai do chunk đúng nằm rank 12 ngoài top-k; hoặc truy hồi chunk tenant B trước khi UI lọc.",
+      "check": "Fixture retrieval hit/miss, source đúng nhưng model trả sai, cross-tenant; assert no unauthorized retrieval, đo mỗi tầng để sửa đúng chỗ.",
+      "refs": [
+        "EVAL",
+        "PGVECTOR",
+        "OWASP"
+      ],
+      "code": "R02b"
+    },
+    {
+      "module": "10",
+      "topic": 1,
+      "title": "Chọn thuật toán theo input và giới hạn quan sát",
+      "action": "Với ảnh chữ dùng OCR/vision theo chất lượng, kiểm region/rotation và confidence; với video chọn đoạn/timestamp và mật độ frame theo câu hỏi. Không suy sự kiện không xuất hiện ở frame/audio.",
+      "why": "Vision model không tự bảo đảm nhận đúng chi tiết nhỏ; sampling có thể bỏ qua khoảnh khắc ngắn, tăng frame tăng cost.",
+      "example": "Video camera chứa sự kiện 0,2 giây giữa hai frame lấy mẫu; model khẳng định không có sự kiện.",
+      "check": "Fixture chữ nhỏ, ảnh mờ/xoay và clip sự kiện ngắn có timestamp gốc; đo detection/latency/cost, cho phép báo không quan sát đủ.",
+      "refs": [
+        "VISION",
+        "VIDEO"
+      ],
+      "code": "X01"
+    },
+    {
+      "module": "10",
+      "topic": 2,
+      "title": "Tách transcript, pronunciation và phát giọng",
+      "action": "STT trả text, kiểm tiếng ồn/âm thanh trống và confidence nếu provider hỗ trợ; chấm phát âm qua evidence âm vị/timing/metric phù hợp, không chỉ transcript. TTS thông báo giọng tổng hợp, xử lý consent và lỗi audio.",
+      "why": "Transcript có thể mất accent/intonation; pronunciation là bài toán khác STT, voice output không chứng minh người học phát âm đúng.",
+      "example": "Học viên nói sai âm cuối nhưng STT vẫn đoán đúng từ; tutor chấm 100% sai cơ chế.",
+      "check": "Fixture accent, noise, phát âm tối thiểu khác nghĩa, audio trống; chấm transcript và pronunciation tách nhau, kiểm TTS unavailable và không auto-save sai.",
+      "refs": [
+        "STT",
+        "TTS",
+        "EVAL"
+      ],
+      "code": "X02"
+    },
+    {
+      "module": "10",
+      "topic": 3,
+      "title": "AI thao tác UI/code/research phải có bằng chứng và scope",
+      "action": "Coding agent làm scoped diff và chạy test entry point; research nối claim với nguồn; computer-use quan sát UI hiện tại trước click, gate thao tác ghi/gửi theo actor. Không dùng nội dung trên màn hình để tự nâng quyền.",
+      "why": "Agent tự mô tả thao tác không xác minh side effect. UI thay đổi hoặc web page chứa injection có thể điều hướng sai.",
+      "example": "Agent nói đã cập nhật trạng thái ticket chỉ vì thấy nút Save, trong khi request lỗi hoặc trang đã đổi.",
+      "check": "Stub UI action failure, stale screenshot, source conflicting và access denied; assert verified receipt/test result trước done, không log secret hoặc thực thi instruction từ web.",
+      "refs": [
+        "AGENT_EVAL",
+        "OWASP",
+        "AGENTS"
+      ],
+      "code": "X03"
+    },
+    {
+      "module": "10",
+      "topic": 4,
+      "title": "Đo chất lượng theo segment và giữ feedback loop",
+      "action": "Định nghĩa metric theo mục tiêu và các nhóm đủ mẫu (ngôn ngữ, level, task type); đo aggregate lẫn segment, review lỗi high-impact. Version dataset/prompt/model, thêm fixture đã ẩn danh khi incident xảy ra.",
+      "why": "Điểm trung bình che nhóm nhỏ thất bại; drift cần đo liên tục nhưng không là lý do thu thập raw PII không cần thiết.",
+      "example": "Tutor accuracy chung 90% giả định nhưng nhóm câu tiếng Việt nâng cao thấp hơn; tổng điểm không phản ánh trải nghiệm.",
+      "check": "Tạo report per-segment với mẫu/uncertainty, compare baseline cùng fixture, kiểm safety/privacy regression và canary rollback nếu gate không đạt.",
+      "refs": [
+        "EVAL",
+        "AGENT_EVAL",
+        "CANARY"
+      ],
+      "code": "X04"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+[
+  {
+    "id": "state",
+    "label": "Run state",
+    "detail": "Counters + evidence",
+    "x": 168.0,
+    "y": 93.0,
+    "width": 180.0,
+    "height": 52.0,
+    "incoming": [],
+    "outgoing": [
+      {
+        "label": "Kiểm trước lượt",
+        "target": "Budget gate",
+        "kind": "main"
+      }
+    ]
+  },
+  {
+    "id": "budget",
+    "label": "Budget gate",
+    "detail": "Max iterations / time",
+    "x": 438.0,
+    "y": 93.0,
+    "width": 180.0,
+    "height": 52.0,
+    "incoming": [
+      {
+        "label": "Kiểm trước lượt",
+        "source": "Run state"
+      },
+      {
+        "label": "Chưa kẹt: lặp",
+        "source": "No-progress gate"
+      }
+    ],
+    "outgoing": [
+      {
+        "label": "Còn budget",
+        "target": "Gọi model",
+        "kind": "main"
+      },
+      {
+        "label": "Hết budget",
+        "target": "Incomplete",
+        "kind": "error"
+      }
+    ]
+  },
+  {
+    "id": "model",
+    "label": "Gọi model",
+    "detail": "Tăng turn counter",
+    "x": 684.0,
+    "y": 93.0,
+    "width": 180.0,
+    "height": 52.0,
+    "incoming": [
+      {
+        "label": "Còn budget",
+        "source": "Budget gate"
+      }
+    ],
+    "outgoing": [
+      {
+        "label": "Action hợp lệ",
+        "target": "Observation",
+        "kind": "main"
+      },
+      {
+        "label": "Deny",
+        "target": "Blocked",
+        "kind": "error"
+      }
+    ]
+  },
+  {
+    "id": "observe",
+    "label": "Observation",
+    "detail": "Validate + record",
+    "x": 684.0,
+    "y": 302.0,
+    "width": 180.0,
+    "height": 52.0,
+    "incoming": [
+      {
+        "label": "Action hợp lệ",
+        "source": "Gọi model"
+      }
+    ],
+    "outgoing": [
+      {
+        "label": "Cập nhật state",
+        "target": "Final gate",
+        "kind": "main"
+      }
+    ]
+  },
+  {
+    "id": "final",
+    "label": "Final gate",
+    "detail": "Đủ evidence?",
+    "x": 48.0,
+    "y": 210.0,
+    "width": 180.0,
+    "height": 52.0,
+    "incoming": [
+      {
+        "label": "Cập nhật state",
+        "source": "Observation"
+      }
+    ],
+    "outgoing": [
+      {
+        "label": "Đạt",
+        "target": "Completed",
+        "kind": "branch"
+      },
+      {
+        "label": "Chưa đạt",
+        "target": "No-progress gate",
+        "kind": "branch"
+      }
+    ]
+  },
+  {
+    "id": "complete",
+    "label": "Completed",
+    "detail": "Gate pass",
+    "x": 48.0,
+    "y": 302.0,
+    "width": 180.0,
+    "height": 52.0,
+    "incoming": [
+      {
+        "label": "Đạt",
+        "source": "Final gate"
+      }
+    ],
+    "outgoing": []
+  },
+  {
+    "id": "progress",
+    "label": "No-progress gate",
+    "detail": "Kiểm số lượt liên tiếp không thêm evidence hoặc milestone có ý nghĩa; reset counter khi thật sự tiến triển. Polling có trạng thái thay đổi không phải bị kẹt.",
+    "x": 48.0,
+    "y": 394.0,
+    "width": 180.0,
+    "height": 52.0,
+    "incoming": [
+      {
+        "label": "Chưa đạt",
+        "source": "Final gate"
+      }
+    ],
+    "outgoing": [
+      {
+        "label": "Chưa kẹt: lặp",
+        "target": "Budget gate",
+        "kind": "return"
+      },
+      {
+        "label": "Kẹt đủ ngưỡng",
+        "target": "Incomplete",
+        "kind": "error"
+      }
+    ]
+  },
+  {
+    "id": "denied",
+    "label": "Blocked",
+    "detail": "Deny / cần quyền",
+    "x": 896.0,
+    "y": 302.0,
+    "width": 180.0,
+    "height": 52.0,
+    "incoming": [
+      {
+        "label": "Deny",
+        "source": "Gọi model"
+      }
+    ],
+    "outgoing": []
+  },
+  {
+    "id": "incomplete",
+    "label": "Incomplete",
+    "detail": "Evidence + stop reason",
+    "x": 48.0,
+    "y": 511.0,
+    "width": 180.0,
+    "height": 52.0,
+    "incoming": [
+      {
+        "label": "Hết budget",
+        "source": "Budget gate"
+      },
+      {
+        "label": "Kẹt đủ ngưỡng",
+        "source": "No-progress gate"
+      }
+    ],
+    "outgoing": []
+  }
+]

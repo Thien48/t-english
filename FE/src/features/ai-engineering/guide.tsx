@@ -10,6 +10,7 @@ import questionLadders from "./question-ladders.json";
 import moduleIntros from "./module-intros.json";
 import { ModuleDiagram } from "./module-diagram";
 import { TopicDiagram } from "./topic-diagram";
+import { BestPracticeLesson, hasBestPractice } from "./best-practices";
 import topicDiagrams from "./topic-diagrams.json";
 import sourceAudit from "./source-audit.json";
 import capitalization from "./capitalization-study.json";
@@ -17,7 +18,7 @@ import { AnthropicLesson, AnthropicAudit, hasAnthropicAddition } from "./anthrop
 import { AnthropicComparison } from "./anthropic-comparison";
 import { LessonSections, type LessonPart } from "./lesson-sections";
 import { CopyExample } from "./copy-example";
-import { AttentionNote } from "./concept-note";
+import { getLessonTerms, TechnicalText, TechnicalParagraphs } from "./technical-text";
 import { ConceptGlossary } from "./concept-glossary";
 import { StopPolicyLesson } from "./stop-policy-lesson";
 import { BankExamples } from "./bank-examples";
@@ -34,13 +35,8 @@ const sections = content.sections;
 const total = sections.reduce((sum, section) => sum + section.cards.length, 0);
 
 // Keep long explanations readable on narrow screens without removing any sentences.
-function ReadingParagraphs({ text, attentionNote }: { text: string; attentionNote?: string }) {
-  const sentences = Array.from(new Intl.Segmenter("vi", { granularity: "sentence" }).segment(text), entry => entry.segment);
-  const paragraphs: string[] = [];
-  for (let i = 0; i < sentences.length; i += 2) {
-    paragraphs.push(sentences.slice(i, i + 2).join("").trim());
-  }
-  return <div className={styles.prose}>{paragraphs.map((paragraph, i) => <p key={i}>{attentionNote && paragraph.includes(attentionNote) ? <>{paragraph.slice(0, paragraph.indexOf(attentionNote))}<AttentionNote label={attentionNote} />{paragraph.slice(paragraph.indexOf(attentionNote) + attentionNote.length)}</> : paragraph}</p>)}</div>;
+function ReadingParagraphs(props: { text: string; moduleId?: string; topic?: number; attentionNote?: string }) {
+  return <TechnicalParagraphs {...props} className={styles.prose} />;
 }
 
 function formatExample(text: string) {
@@ -65,7 +61,7 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
       <p className={styles.tag}>AIM L2c → L3a</p>
       <h1>Cẩm nang AI Engineering</h1>
       <p>Học từ một bài toán thật, hiểu từng khái niệm rồi đi sâu vào cách xây hệ thống AI. Mỗi bài có ví dụ T-English, sơ đồ, kỹ thuật chi tiết và chuỗi câu hỏi đào sâu qua tình huống doanh nghiệp.</p>
-      <div className={styles.stats}><span>{sections.length} module</span><span>{total} chủ đề</span><span>{content.refs.length} nguồn đọc sâu</span><span>{sections.length} sơ đồ Archify</span></div>
+      <div className={styles.stats}><span>{sections.length} module</span><span>{total} chủ đề</span><span>{content.refs.length} nguồn đọc sâu</span><span>{total} sơ đồ chủ đề Archify</span><span>{total} best practices</span></div>
     </header>
     <Link className={styles.practiceEntry} href={claudePracticePath}><div><strong>Claude Certification · Thực chiến</strong><p>Lộ trình ôn riêng · 5 hướng năng lực · Bài mô phỏng và Python lab</p></div><ArrowRight size={22} aria-hidden="true"/></Link>
     <h2>Mục lục</h2>
@@ -82,6 +78,7 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
   const { section, index, topic } = selected;
   const [code, title, theory, operation, example] = section.cards[topic - 1];
   const moduleId = section.n as keyof typeof deepContent;
+  const termContext = { moduleId, topic };
   const detailed = deepContent[moduleId][topic - 1];
   const beginner = beginnerContent[moduleId][topic - 1];
   const ladder = questionLadders[moduleId][topic - 1];
@@ -95,37 +92,38 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
   const lessonParts: LessonPart[] = [
     { id: "ai-scenario", label: "Bài toán", body: (<section id="ai-scenario" className={styles.scenario}>
         <p className={styles.kicker}>01 · Bắt đầu từ một bài toán</p>
-        <h3>{beginner.scenario}</h3>
+        <h3><TechnicalText {...termContext} text={beginner.scenario} /></h3>
       <p>Hãy đọc tình huống và thử nghĩ cách giải quyết trước khi chuyển sang Lý thuyết. Bạn có thể học lần lượt hoặc chọn bất kỳ phần nào trong menu.</p>
       </section>) },
     { id: "ai-theory", label: "Lý thuyết", body: (<section id="ai-theory" className={styles.chapter}>
         <p className={styles.kicker}>02 · Hiểu bản chất</p>
         <h3>Lý thuyết</h3>
-        <ReadingParagraphs text={beginner.explanation} attentionNote={code === "F01" ? "Attention (cơ chế chú ý)" : undefined} />
+        <ReadingParagraphs {...termContext} text={beginner.explanation} attentionNote={code === "F01" ? "Attention (cơ chế chú ý)" : undefined} />
         <ConceptGlossary moduleId={moduleId} topic={topic} />
         {code === "F01" && <BankExamples />}
-        <details className={styles.studyDetails}><summary>Đọc thêm: Lý thuyết chuyên sâu</summary><ReadingParagraphs text={theory} /><ReadingParagraphs text={detailed.concept} attentionNote={code === "F01" ? "Attention giúp một token sử dụng ngữ cảnh; xác suất cao không đồng nghĩa với sự thật." : undefined} /></details>
+        <details className={styles.studyDetails}><summary>Đọc thêm: Lý thuyết chuyên sâu</summary><ReadingParagraphs {...termContext} text={theory} /><ReadingParagraphs {...termContext} text={detailed.concept} attentionNote={code === "F01" ? "Attention giúp một token sử dụng ngữ cảnh; xác suất cao không đồng nghĩa với sự thật." : undefined} /></details>
       </section>) },
-    ...(moduleId === "G8" && topic === 1 ? [{ id: "ai-stop-policy", label: "Stop policy", body: <StopPolicyLesson /> }] : []),
+    ...(moduleId === "G8" && topic === 1 ? [{ id: "ai-stop-policy", label: "Stop policy", body: <StopPolicyLesson terms={getLessonTerms(moduleId,topic)} /> }] : []),
     { id: "ai-steps", label: "Vận hành", body: (<section id="ai-steps" className={styles.chapter}>
         <p className={styles.kicker}>03 · Hình dung luồng chạy</p>
         <h3>Cách vận hành</h3>
-        <ReadingParagraphs text={beginner.walkthrough} />
+        <ReadingParagraphs {...termContext} text={beginner.walkthrough} />
         <TopicDiagram data={topicDiagrams[moduleId][topic - 1]} moduleId={moduleId} topic={topic} />
         <ModuleDiagram id={moduleId} expanded={topic === 1 && moduleId !== "G4"} />
-        <details className={styles.studyDetails}><summary>Đọc thêm: Luồng kỹ thuật từng bước</summary><ReadingParagraphs text={operation} /><ol className={styles.trace}>{detailed.steps.map((step, i) => <li key={i}><span className={styles.stepNumber} aria-hidden="true">{String(i+1).padStart(2,"0")}</span><p>{step}</p></li>)}</ol></details>
+        <details className={styles.studyDetails}><summary>Đọc thêm: Luồng kỹ thuật từng bước</summary><ReadingParagraphs {...termContext} text={operation} /><ol className={styles.trace}>{detailed.steps.map((step, i) => <li key={i}><span className={styles.stepNumber} aria-hidden="true">{String(i+1).padStart(2,"0")}</span><p><TechnicalText {...termContext} text={step} /></p></li>)}</ol></details>
       </section>) },
+    ...(hasBestPractice(moduleId,topic) ? [{ id: "ai-best-practice", label: "Best practice", body: <BestPracticeLesson moduleId={moduleId} topic={topic} /> }] : []),
     ...(section.n === "G1" && topic === 1 ? [{ id: "ai-capitalization", label: "Viết hoa", body: (<section className={styles.productionStudy} id="ai-capitalization">
         <p className={styles.kicker}>03+ · Kỹ thuật viết prompt và kiểm chứng</p>
         <h3>{capitalization.title}</h3>
-        <ReadingParagraphs text={capitalization.intro} />
-        {capitalization.blocks.map(block => <div key={block.title} className={styles.productionBlock}><h4>{block.title}</h4><ReadingParagraphs text={block.text} /></div>)}
+        <ReadingParagraphs {...termContext} text={capitalization.intro} />
+        {capitalization.blocks.map(block => <div key={block.title} className={styles.productionBlock}><h4>{block.title}</h4><ReadingParagraphs {...termContext} text={block.text} /></div>)}
         <h4>Ví dụ: so sánh prompt về cách chọn tool</h4>
         <div className={styles.ioGrid}>{capitalization.variants.map(variant => <div className={styles.io} key={variant.label}><h4>{variant.label}</h4><pre>{variant.prompt}</pre></div>)}</div>
         <h4>Thiết kế A/B evaluation (chưa có số đo)</h4>
         <ol className={styles.flow}>{capitalization.experiment.map(step => <li key={step}>{step}</li>)}</ol>
-        <p className={styles.question}>{capitalization.question}</p>
-        <details className={styles.studyDetails}><summary>Xem hướng giải về capitalization</summary><ReadingParagraphs text={capitalization.answer}/></details>
+        <p className={styles.question}><TechnicalText {...termContext} text={capitalization.question} /></p>
+        <details className={styles.studyDetails}><summary>Xem hướng giải về capitalization</summary><ReadingParagraphs {...termContext} text={capitalization.answer}/></details>
         <p className={styles.caseNote}>Đối chiếu nguồn ngày {capitalization.verifiedOn}; ảnh hưởng thực tế cần đo theo model/version.</p>
         <ul className={styles.sources}>{capitalization.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={15} aria-hidden /></a></li>)}</ul>
       </section>) }] : []),
@@ -134,7 +132,7 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
         <h3>Client features và vòng đời phiên bản</h3>
         <p>Đặc tả đã phát hành · kiểm chứng ngày {sourceAudit.mcp.auditedOn}. Phân biệt Deprecated (chưa bị xóa, không khuyến nghị cho code mới) với Removed (không còn trong revision hiện tại).</p>
         {sourceAudit.mcp.claims.map(claim => <div key={claim.feature} className={styles.productionBlock}>
-          <h4>{claim.feature} · {claim.scope} · {claim.status === "deprecated" ? "Deprecated" : claim.status === "removed" ? "Removed" : "Active"}</h4><p>{claim.replacement}</p>
+          <h4>{claim.feature} · {claim.scope} · {claim.status === "deprecated" ? "Deprecated" : claim.status === "removed" ? "Removed" : "Active"}</h4><p><TechnicalText {...termContext} text={claim.replacement} /></p>
         </div>)}
         <p className={styles.caseNote}>Roots, Sampling, Logging sớm nhất có thể bị xóa trong revision phát hành từ {sourceAudit.mcp.earliestRemoval}; không phải tự động bị xóa đúng ngày đó. SDK/protocol legacy {sourceAudit.mcp.previousRevision} có hành vi khác.</p>
         <a className={styles.textLink} href="https://modelcontextprotocol.io/specification/2026-07-28/deprecated" target="_blank" rel="noreferrer">Danh sách deprecated chính thức <ExternalLink size={15} aria-hidden /></a>
@@ -143,10 +141,10 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
         <p className={styles.kicker}>03+ · Từ lý thuyết đến hệ thống thực</p>
         <h3>{practice.title}</h3>
         <p className={styles.caseNote}>Tình huống doanh nghiệp giả lập · Không phải chức năng của T-English</p>
-        <ReadingParagraphs text={practice.intro} />
-        {practice.blocks.map(([heading, body]) => <div className={styles.productionBlock} key={heading}><h4>{heading}</h4><ReadingParagraphs text={body} /></div>)}
+        <ReadingParagraphs {...termContext} text={practice.intro} />
+        {practice.blocks.map(([heading, body]) => <div className={styles.productionBlock} key={heading}><h4>{heading}</h4><ReadingParagraphs {...termContext} text={body} /></div>)}
         <div className={styles.io}><h4>{practice.artifactTitle}</h4><pre>{practice.artifact}</pre></div>
-        {practice.snippet && <details className={styles.studyDetails}><summary>{practice.codeTitle}</summary><div className={styles.io}><pre>{practice.snippet}</pre></div><p>{practice.note}</p></details>}
+        {practice.snippet && <details className={styles.studyDetails}><summary>{practice.codeTitle}</summary><div className={styles.io}><pre>{practice.snippet}</pre></div>{practice.note && <p><TechnicalText {...termContext} text={practice.note} /></p>}</details>}
         <div className={styles.productionSources}>
           <strong>Đọc sâu từ tài liệu chính thức</strong>
           <ul className={styles.sources}>
@@ -159,7 +157,7 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
         </div>
       </section>) }] : []),
     { id: "ai-example", label: "Ví dụ", body: (<section className={styles.caseStudy} id="ai-example">
-        <p className={styles.kicker}>04 · Đối chiếu dữ liệu</p><h3><BookOpen size={20} aria-hidden /> Ví dụ thực tế · T-English</h3><ReadingParagraphs text={example} /><p className={styles.caseNote}>Tình huống giả lập để học và kiểm thử, không khẳng định tính năng đã triển khai.</p>
+        <p className={styles.kicker}>04 · Đối chiếu dữ liệu</p><h3><BookOpen size={20} aria-hidden /> Ví dụ thực tế · T-English</h3><ReadingParagraphs {...termContext} text={example} /><p className={styles.caseNote}>Tình huống giả lập để học và kiểm thử, không khẳng định tính năng đã triển khai.</p>
         <CopyExample key={section.n + topic} input={formatExample(detailed.input)} output={formatExample(detailed.output)} />
         <div className={styles.ioGrid}><div className={styles.io}><h4>Đầu vào</h4><pre>{formatExample(detailed.input)}</pre></div><div className={styles.io}><h4>Kết quả mong đợi</h4><pre>{formatExample(detailed.output)}</pre></div></div>
       </section>) },
@@ -167,25 +165,25 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
         <p className={styles.kicker}>04+ · Học bằng cách đặt câu hỏi tiếp nối</p>
         <h3>Hỏi sâu để hiểu bản chất</h3>
         <p className={styles.caseNote}>Tình huống doanh nghiệp giả lập, không giới hạn ở T-English. Câu thứ nhất giải thích nguyên lý; câu thứ hai thử thách thiết kế và xử lý lỗi.</p>
-        <div className={styles.deepScenario}><strong>Tình huống thực tế</strong><ReadingParagraphs text={ladder.scenario} /></div>
+        <div className={styles.deepScenario}><strong>Tình huống thực tế</strong><ReadingParagraphs {...termContext} text={ladder.scenario} /></div>
         {ladder.questions.map((item, i) => <div className={styles.deepQuestion} key={item.question}>
           <p className={styles.kicker}>{i === 0 ? "Câu 1 · Vì sao / cơ chế" : "Câu 2 · Nếu phát sinh lỗi / trade-off"}</p>
-          <h4>{item.question}</h4>
+          <h4><TechnicalText {...termContext} text={item.question} /></h4>
           <details className={styles.studyDetails} open={i === 0 ? true : undefined}>
             <summary>{i === 0 ? "Giải thích nguyên lý và cách áp dụng" : "Tự suy nghĩ trước · Xem hướng giải"}</summary>
-            <ReadingParagraphs text={item.answer} />
+            <ReadingParagraphs {...termContext} text={item.answer} />
           </details>
         </div>)}
         <a className={styles.textLink} href="#ai-module-sources">Đọc thêm các nguồn chính thức của module ↓</a>
       </section>) },
     ...(hasAnthropicAddition(section.n, topic) ? [{ id: "ai-anthropic", label: "Bổ sung Anthropic", body: (<AnthropicLesson module={section.n} topic={topic} />) }] : []),
     ...(hasProductionLab(section.n, topic) ? [{ id: "ai-practice", label: "Thực chiến", body: (<ProductionLab module={section.n} topic={topic} />) }] : []),
-    ...(comparisonId ? [{ id: "ai-compare", label: "So sánh 2 cách", body: (<AnthropicComparison id={comparisonId} />) }] : []),
+    ...(comparisonId ? [{ id: "ai-compare", label: "So sánh 2 cách", body: (<AnthropicComparison id={comparisonId} terms={getLessonTerms(moduleId,topic,true)} />) }] : []),
     ...(showFreshness ? [{ id: "ai-source-freshness", label: "Kiểm chứng nguồn", body: (<section className={styles.productionStudy} id="ai-source-freshness">
         <p className={styles.kicker}>Bài học từ quá trình xây cẩm nang · Source freshness</p>
         <h3>{sourceAudit.freshnessCase.title}</h3>
-        <ReadingParagraphs text={sourceAudit.freshnessCase.incident} />
-        {sourceAudit.freshnessCase.lessons.map(lesson => <div className={styles.productionBlock} key={lesson.topic}><h4>{lesson.topic}</h4><ReadingParagraphs text={lesson.explanation} /></div>)}
+        <ReadingParagraphs {...termContext} text={sourceAudit.freshnessCase.incident} />
+        {sourceAudit.freshnessCase.lessons.map(lesson => <div className={styles.productionBlock} key={lesson.topic}><h4>{lesson.topic}</h4><ReadingParagraphs {...termContext} text={lesson.explanation} /></div>)}
         <h4>Gate trước khi xuất bản tài liệu</h4>
         <ol className={styles.flow}>{sourceAudit.freshnessCase.checklist.map(step => <li key={step}>{step}</li>)}</ol>
         <p className={styles.caseNote}>Kiểm thử tự động xác minh tính nhất quán, không thể chứng minh thông tin trên web chưa thay đổi. Phải đối chiếu đặc tả mới khi cập nhật.</p>
@@ -194,28 +192,28 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
     { id: "ai-check", label: "Tự kiểm tra", body: (<section id="ai-check" className={styles.check}>
         <p className={styles.kicker}>05 · Tự kiểm tra</p>
         <h3><Lightbulb size={20} aria-hidden /> Tự kiểm tra &amp; lỗi thường gặp</h3>
-        <p className={styles.question}>{beginner.question}</p>
-        <details className={styles.studyDetails}><summary>Xem đáp án cơ bản</summary><ReadingParagraphs text={beginner.answer} /></details>
-        <p>{detailed.check}</p>
-        <div className={styles.checkpoint}><ListChecks size={20} aria-hidden /><div><strong>Checkpoint toàn module</strong><p>{section.gate}</p></div></div>
+        <p className={styles.question}><TechnicalText {...termContext} text={beginner.question} /></p>
+        <details className={styles.studyDetails}><summary>Xem đáp án cơ bản</summary><ReadingParagraphs {...termContext} text={beginner.answer} /></details>
+        <p><TechnicalText {...termContext} text={detailed.check} /></p>
+        <div className={styles.checkpoint}><ListChecks size={20} aria-hidden /><div><strong>Checkpoint toàn module</strong><p><TechnicalText {...termContext} text={section.gate} /></p></div></div>
       </section>) },
     { id: "ai-challenge", label: "Thử thách", body: (<section id="ai-challenge" className={styles.challenge}>
         <p className={styles.kicker}>06 · Tư duy AI Engineer</p>
         <h3>Câu hỏi nâng cao</h3>
-        <p className={styles.challengeQuestion}>{beginner.challenge.question}</p>
+        <p className={styles.challengeQuestion}><TechnicalText {...termContext} text={beginner.challenge.question} /></p>
         <p className={styles.caseNote}>Thử tự giải thích hoặc phác thảo thiết kế trước khi mở gợi ý. Không cần thuộc đáp án mẫu.</p>
-        <details className={styles.studyDetails}><summary>Xem gợi ý</summary><ReadingParagraphs text={beginner.challenge.hint} /></details>
-        <details className={styles.studyDetails}><summary>Xem hướng giải và lý do</summary><ReadingParagraphs text={beginner.challenge.answer} /></details>
+        <details className={styles.studyDetails}><summary>Xem gợi ý</summary><ReadingParagraphs {...termContext} text={beginner.challenge.hint} /></details>
+        <details className={styles.studyDetails}><summary>Xem hướng giải và lý do</summary><ReadingParagraphs {...termContext} text={beginner.challenge.answer} /></details>
       </section>) },
     { id: "ai-module-sources", label: "Nguồn & checkpoint", body: (<>
-      <details className={styles.panel}><summary>Luồng vận hành toàn module</summary><p>{section.desc}</p><ol className={styles.flow}>{section.flow.map((step, i) => <li key={i}>{step}</li>)}</ol><h3>Checkpoint / tiêu chí đánh giá</h3><p>{section.gate}</p></details>
+      <details className={styles.panel}><summary>Luồng vận hành toàn module</summary><p><TechnicalText {...termContext} text={section.desc} /></p><ol className={styles.flow}>{section.flow.map((step, i) => <li key={i}><TechnicalText {...termContext} text={step} /></li>)}</ol><h3>Checkpoint / tiêu chí đánh giá</h3><p><TechnicalText {...termContext} text={section.gate} /></p></details>
     <details className={styles.panel} id="ai-module-sources"><summary>Nguồn tham khảo ({sources.length})</summary><ul className={styles.sources}>{sources.map(([id, label, href]) => <li key={id}><a href={href} target="_blank" rel="noreferrer">[{id}] {label}<ExternalLink size={15} aria-hidden /></a></li>)}</ul></details>
       </>) }
   ];
   return <section className={styles.guide} lang="vi">
     <nav className={styles.breadcrumb} aria-label="Điều hướng cẩm nang"><Link href={guideHref()}><ArrowLeft size={18} aria-hidden /> Mục lục</Link><span>Module {index + 1}/{sections.length}</span></nav>
     <header className={styles.hero} id="lesson-top">
-      <p className={styles.tag}>{section.n} · {section.group}</p><h1>{section.title}</h1><p>{moduleIntros[moduleId]}</p>
+      <p className={styles.tag}>{section.n} · {section.group}</p><h1>{section.title}</h1><p><TechnicalText {...termContext} text={moduleIntros[moduleId]} /></p>
       <div className={styles.progress} aria-label={`Chủ đề ${topic} trên ${section.cards.length}`}><span>Chủ đề {topic}/{section.cards.length}</span><progress value={topic} max={section.cards.length} /></div>
     </header>
     <nav className={styles.pagination} aria-label="Chọn chủ đề">{section.cards.map((card, i) => <Link href={guideHref(section.n, i + 1)} key={i} aria-label={`Chủ đề ${i + 1}: ${card[1]}`} aria-current={i + 1 === topic ? "page" : undefined}>{i + 1}</Link>)}</nav>

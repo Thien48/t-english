@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import styles from "./guide.module.css";
+import { TechnicalText, TechnicalParagraphs } from "./technical-text";
 
 export function BankExamples() {
   return <section aria-labelledby="bank-examples-heading" className={styles.bankExamples}>
@@ -31,11 +32,11 @@ export function BankExamples() {
     <div className={styles.bankMechanism}>
       <strong>Vì sao Transformer xử lý được hai vị trí khác nhau?</strong>
       <ol>
-        <li>Hai từ bank có thể có cùng token ID (tùy tokenizer) nhưng nằm ở các vị trí khác nhau trong chuỗi.</li>
-        <li>Self-attention cho mỗi vị trí kết hợp thông tin từ các token được phép nhìn thấy; các lớp Transformer tạo hidden state theo ngữ cảnh, không gán cứng mỗi từ một nghĩa.</li>
-        <li>Với decoder-only LLM, bank thứ nhất không trực tiếp nhìn được “was busy” ở phía sau nó. Khi sinh bản dịch sau khi nhận cả câu, vị trí sinh output có thể sử dụng toàn bộ prompt đã có, gồm cả các từ sau bank thứ nhất.</li>
+        <li><TechnicalText moduleId="00" topic={1} text={"Hai từ bank có thể có cùng token ID (tùy tokenizer) nhưng nằm ở các vị trí khác nhau trong chuỗi."}/></li>
+        <li><TechnicalText moduleId="00" topic={1} text={"Self-attention cho mỗi vị trí kết hợp thông tin từ các token được phép nhìn thấy; các lớp Transformer tạo hidden state theo ngữ cảnh, không gán cứng mỗi từ một nghĩa."}/></li>
+        <li><TechnicalText moduleId="00" topic={1} text={"Với decoder-only LLM, bank thứ nhất không trực tiếp nhìn được “was busy” ở phía sau nó. Khi sinh bản dịch sau khi nhận cả câu, vị trí sinh output có thể sử dụng toàn bộ prompt đã có, gồm cả các từ sau bank thứ nhất."}/></li>
       </ol>
-      <p className={styles.caseNote}>Các cụm từ được nêu là dấu hiệu ngôn ngữ để minh họa, không phải attention weights đã đo từ model. Attention không tự bảo đảm hiểu đúng hay kiểm chứng sự thật.</p>
+      <TechnicalParagraphs className={styles.caseNote} moduleId="00" topic={1} text="Các cụm từ được nêu là dấu hiệu ngôn ngữ để minh họa, không phải attention weights đã đo từ model. Attention không tự bảo đảm hiểu đúng hay kiểm chứng sự thật."/>
       <a className={styles.textLink} href="https://huggingface.co/learn/llm-course/chapter1/5" target="_blank" rel="noreferrer">Nguồn · Causal language modeling <ExternalLink size={15} aria-hidden="true" /></a>
     </div>
   </section>;

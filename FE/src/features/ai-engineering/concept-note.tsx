@@ -13,8 +13,8 @@ export type Concept = {
   example: string;
   source: { title: string; url: string };
 };
-function ConceptPopover({ label, heading, eyebrow, name, children, chip = false }: {
-  label: string; heading: string; eyebrow: string; name: string; children: ReactNode; chip?: boolean;
+function ConceptPopover({ label, heading, eyebrow, name, children, chip = false, codeStyle = false }: {
+  label: string; heading: string; eyebrow: string; name: string; children: ReactNode; chip?: boolean; codeStyle?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const pinned = useRef(false);
@@ -71,7 +71,8 @@ function ConceptPopover({ label, heading, eyebrow, name, children, chip = false 
 
   return <Popover.Root open={open} onOpenChange={changeOpen}>
     <Popover.Trigger asChild>
-      <button type="button" className={chip ? styles.chip : styles.trigger}
+      <button type="button" className={chip ? styles.chip : `${styles.trigger}${codeStyle ? " " + styles.codeTrigger : ""}`}
+        data-inline-term={chip ? undefined : name}
         onPointerEnter={event => preview(event.pointerType)}
         onPointerLeave={event => leave(event.pointerType)}
         onClick={event => {
@@ -83,7 +84,7 @@ function ConceptPopover({ label, heading, eyebrow, name, children, chip = false 
           setOpen(true);
           if (open) closeButton.current?.focus();
         }}>
-        {label} <CircleHelp size={15} aria-hidden="true" />
+        {codeStyle ? <code>{label}</code> : label}{!codeStyle && <> <CircleHelp size={15} aria-hidden="true" /></>}
       </button>
     </Popover.Trigger>
     <Popover.Portal>
@@ -128,8 +129,8 @@ export function AttentionNote({ label }: { label: string }) {
   </ConceptPopover>;
 }
 
-export function GlossaryNote({ concept, chip = true }: { concept: Concept; chip?: boolean }) {
-  return <ConceptPopover label={concept.term} heading={concept.term} name={concept.term} eyebrow="Hiểu bản chất · Thuật ngữ" chip={chip}>
+export function GlossaryNote({ concept, chip = true, label = concept.term, codeStyle = false }: { concept: Concept; chip?: boolean; label?: string; codeStyle?: boolean }) {
+  return <ConceptPopover label={label} heading={concept.term} name={concept.term} eyebrow="Hiểu bản chất · Thuật ngữ" chip={chip} codeStyle={codeStyle}>
     <p><strong>Là gì?</strong> {concept.definition}</p>
     <p><strong>Cách vận hành:</strong> {concept.mechanism}</p>
     <div className={styles.example}><strong>Ví dụ minh họa</strong><p>{concept.example}</p></div>

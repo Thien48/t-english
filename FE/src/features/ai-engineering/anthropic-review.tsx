@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink, ChevronDown } from "lucide-react";
 import { guideHref } from "./routes";
 import review from "./anthropic-coverage.json";
+import { TechnicalText, TechnicalParagraphs } from "./technical-text";
 import styles from "./guide.module.css";
 
 const sourceById = new Map(review.sources.map(source => [source.id, source]));
@@ -27,13 +28,13 @@ export function AnthropicLesson({ module, topic }: { module: string; topic: numb
       {cards.map(card => (
         <div className={styles.productionBlock} key={card.title}>
           <h4>{card.title}</h4>
-          <p>{card.what}</p>
+          <TechnicalParagraphs moduleId={module} topic={topic} claude className={styles.prose} text={card.what} />
           <p className={styles.kicker}>Luồng vận hành</p>
-          <ol className={styles.flow}>{card.flow.map((step, i) => <li key={i}>{step}</li>)}</ol>
-          <div className={styles.deepScenario}><strong>Tình huống thực tế</strong><p>{card.example}</p></div>
-          <p className={styles.question}>{card.question}</p>
-          <details className={styles.studyDetails}><summary>Tự suy nghĩ trước · Xem hướng giải</summary><p>{card.answer}</p></details>
-          <div className={styles.io}><h4>Bài lab Python đề xuất</h4><p>{card.lab}</p></div>
+          <ol className={styles.flow}>{card.flow.map((step, i) => <li key={i}><TechnicalText moduleId={module} topic={topic} claude text={step} /></li>)}</ol>
+          <div className={styles.deepScenario}><strong>Tình huống thực tế</strong><TechnicalParagraphs moduleId={module} topic={topic} claude className={styles.prose} text={card.example} /></div>
+          <p className={styles.question}><TechnicalText moduleId={module} topic={topic} claude text={card.question} /></p>
+          <details className={styles.studyDetails}><summary>Tự suy nghĩ trước · Xem hướng giải</summary><TechnicalParagraphs moduleId={module} topic={topic} claude className={styles.prose} text={card.answer} /></details>
+          <div className={styles.io}><h4>Bài lab Python đề xuất</h4><TechnicalParagraphs moduleId={module} topic={topic} claude className={styles.prose} text={card.lab} /></div>
           <ul className={styles.sources}>{card.refs.map(id => {
             const source = sourceById.get(id);
             return source ? <li key={id}><a href={source.url} target="_blank" rel="noreferrer">{source.title} <ExternalLink size={15} aria-hidden /></a></li> : null;
@@ -59,7 +60,7 @@ export function AnthropicAudit() {
           {review.sources.map(source => <li key={source.id}>
             <strong><a href={source.url} target="_blank" rel="noreferrer">{source.title} <ExternalLink size={14} aria-hidden /></a></strong>
             <span className={styles.auditBadge}>{statuses[source.status] ?? source.status}</span>
-            <p>{source.note}</p>
+            <p><TechnicalText claude text={source.note} /></p>
             {source.topics.length > 0 && <div className={styles.auditTopics}>{source.topics.map(topic => {
               const [module, n] = topic.split("/");
               return <Link key={topic} href={guideHref(module, Number(n))+"#ai-anthropic"}>{module} · Bài {n}</Link>;

@@ -3,6 +3,12 @@ import styles from "./topic-diagram.module.css";
 import { DiagramViewer } from "./diagram-viewer";
 import { DiagramStopNotes } from "./concept-glossary";
 import agentDiagrams from "./agent-topic-diagrams.json";
+import topicArchify from "./topic-archify-diagrams.json";
+import hotspotData from "./diagram-hotspots.json";
+import type { DiagramNode } from "./diagram-node-overlay";
+import { TechnicalText } from "./technical-text";
+const hotspots: Record<string,DiagramNode[]> = hotspotData;
+const allTopics: Record<string,{assetId:string;title:string;alt:string;width:number;height:number}> = topicArchify;
 
 export type DiagramData = {
   code: string;
@@ -58,39 +64,27 @@ function CompactionVisual() {
 export function TopicDiagram({ data, moduleId, topic }: { data: DiagramData; moduleId: string; topic: number }) {
   const internal = moduleId === "00" && topic === 1;
   const compaction = moduleId === "00" && topic === 2;
-  const archify = moduleId === "G4" ? agentDiagrams[data.code as keyof typeof agentDiagrams] : undefined;
+  const agent = moduleId === "G4" ? agentDiagrams[data.code as keyof typeof agentDiagrams] : undefined;
+  const archify = agent ? {...agent,assetId:data.code} : allTopics[`${moduleId}/${topic}`];
+  const textProps = {moduleId,topic};
   const isLoop = data.code === "F01" || data.code === "A01" || data.code === "H01" || data.code === "S06" || data.code === "O03";
   return <figure className={styles.diagram} aria-labelledby="topic-diagram-title">
     <figcaption className={styles.heading}>
-      <div className={styles.kicker}><Layers3 size={18} aria-hidden="true" /><span>{archify ? "Archify · Sơ đồ chi tiết" : "Sơ đồ chi tiết chủ đề"} · {data.code}</span></div>
+      <div className={styles.kicker}><Layers3 size={18} aria-hidden="true" /><span>Archify · Sơ đồ chi tiết · {data.code}</span></div>
       <h4 id="topic-diagram-title">{data.title}</h4>
-      <p>{data.caption}</p>
+      <p><TechnicalText text={data.caption} {...textProps}/></p>
     </figcaption>
+    <div className={styles.archifyCanvas}><DiagramViewer id={archify.assetId} diagram={archify} topic nodes={hotspots[archify.assetId]} /></div>
+    <details className={styles.readingFlow}>
+      <summary>Đọc luồng vận hành bằng văn bản</summary>
+      <ol aria-label="Luồng vận hành của chủ đề">
+        {data.stages.map(stage => <li key={stage.label}><strong>{stage.label}</strong><ul>{stage.nodes.map((node,i) => <li key={node.title+i}><strong>{node.title}:</strong> <TechnicalText text={node.detail} {...textProps}/></li>)}</ul></li>)}
+      </ol>
+    </details>
     {compaction && <CompactionVisual />}
-    {archify ? <>
-      <div className={styles.archifyCanvas}><DiagramViewer id={data.code} diagram={archify} topic /></div>
-      <details className={styles.readingFlow}>
-        <summary>Đọc luồng vận hành bằng văn bản</summary>
-        <ol aria-label="Luồng vận hành của chủ đề">
-          {data.stages.map(stage => <li key={stage.label}><strong>{stage.label}</strong><ul>{stage.nodes.map(node => <li key={node.title}><strong>{node.title}:</strong> {node.detail}</li>)}</ul></li>)}
-        </ol>
-      </details>
-    </> : <ol aria-label="Luồng vận hành của chủ đề" className={styles.stages}>
-      {data.stages.map((stage, index) => <li key={stage.label + index} className={styles.stageItem}>
-        {index > 0 && <div className={styles.stageConnector} aria-hidden="true"><ArrowDown size={23} /></div>}
-        <div className={styles.stage} data-zone={internal && stage.label.startsWith("Bên trong LLM") ? "model" : "normal"}>
-          <div className={styles.stageHeader}><span className={styles.number}>{String(index + 1).padStart(2, "0")}</span><strong>{stage.label}</strong>{stage.nodes.length > 1 && <span className={styles.stageMode}>{stage.mode === "choice" ? "Nhánh lựa chọn" : stage.mode === "group" ? "Các thành phần" : "Nối tiếp"}</span>}</div>
-          <ul className={styles.nodes} data-mode={stage.mode}>
-            {stage.nodes.map((node, nodeIndex) => <li className={styles.nodeSlot} key={node.title + nodeIndex}>
-              {stage.mode === "sequence" && nodeIndex > 0 && <span className={styles.nodeArrow} aria-hidden="true"><ArrowRight className={styles.arrowHorizontal} size={18}/><ArrowDown className={styles.arrowVertical} size={18}/></span>}
-              <div className={styles.node}><strong>{node.title}</strong><p>{node.detail}</p></div>
-            </li>)}
-          </ul>
-        </div>
-      </li>)}
-    </ol>}
+    {moduleId === "G3" && topic === 4 && <div className={styles.branch} data-mcp-compatibility-note><div className={styles.branchIcon}><CircleAlert size={20} aria-hidden /></div><div><strong>Deprecated · không áp dụng mới</strong><p><TechnicalText text="Roots, Sampling và Logging là ghi chú tương thích phiên bản, không phải bước trong luồng MRTR. Chúng chưa bị removed ở MCP 2026-07-28." {...textProps}/></p><ul>{data.stages[4].nodes.map(node=><li key={node.title}><strong>{node.title}:</strong> <TechnicalText text={node.detail} {...textProps}/></li>)}</ul></div></div>}
     {(data.code === "A01" || data.code === "H01") && <DiagramStopNotes harness={data.code === "H01"} />}
-    <div className={styles.branch}><div className={styles.branchIcon}>{isLoop ? <RotateCcw size={20} aria-hidden="true"/> : <CircleAlert size={20} aria-hidden="true"/>}</div><div><strong>{isLoop ? "Vòng lặp / điều kiện dừng" : "Nhánh lỗi hoặc điều kiện quan trọng"}</strong><p>{data.branch}</p></div></div>
+    <div className={styles.branch}><div className={styles.branchIcon}>{isLoop ? <RotateCcw size={20} aria-hidden="true"/> : <CircleAlert size={20} aria-hidden="true"/>}</div><div><strong>{isLoop ? "Vòng lặp / điều kiện dừng" : "Nhánh lỗi hoặc điều kiện quan trọng"}</strong><p><TechnicalText text={data.branch} {...textProps}/></p></div></div>
     {internal && <p className={styles.source}><a href="https://huggingface.co/learn/llm-course/chapter1/5" target="_blank" rel="noreferrer">Hugging Face · Decoder-only Transformer <ExternalLink size={14} aria-hidden="true" /></a></p>}
     {compaction && <div className={styles.source}><a href="https://developers.openai.com/api/docs/guides/compaction" target="_blank" rel="noreferrer">OpenAI · Compaction <ExternalLink size={14} aria-hidden="true" /></a><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noreferrer">Anthropic · Context engineering <ExternalLink size={14} aria-hidden="true" /></a></div>}
   </figure>;

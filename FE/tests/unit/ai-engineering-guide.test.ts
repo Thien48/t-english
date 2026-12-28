@@ -286,3 +286,44 @@ describe("concept explanations across theory and Harness stop policy",()=>{
     }
   });
 });
+
+import nativeTopicSpecs from "@/features/ai-engineering/topic-archify-specs.json";
+import nativeTopicAssets from "@/features/ai-engineering/topic-archify-diagrams.json";
+import hotspots from "@/features/ai-engineering/diagram-hotspots.json";
+import type { DiagramNode } from "@/features/ai-engineering/diagram-node-overlay";
+describe("all lessons use native Archify assets and exact theme-invariant hotspot metadata",()=>{
+ it("maps 57 unique topics, including duplicate handbook codes, to distinct native graphs",()=>{
+  const assets:Record<string,{assetId:string;title:string;width:number;height:number;alt:string}>=nativeTopicAssets;
+  const specs:Record<string,{diagram_type:string;nodes:{id:string;label:string;explanation?:string}[];edges:{from:string;to:string;label:string}[]}>=nativeTopicSpecs;
+  const interactive:Record<string,DiagramNode[]>=hotspots;
+  const ids=new Set<string>();
+  for(const section of content.sections){
+   for(let i=0;i<section.cards.length;i++){
+    const key=section.n+"/"+(i+1);
+    const id=section.n==="G4"?"A0"+(i+1):assets[key].assetId;
+    expect(ids.has(id)).toBe(false);ids.add(id);
+    if(section.n!=="G4"){
+     expect(assets[key].title).toBe(topicDiagrams[section.n as keyof typeof topicDiagrams][i].title);
+     expect(specs[key].diagram_type).toBe("workflow");
+     expect(specs[key].edges.length).toBeGreaterThan(2);
+     expect(specs[key].nodes.every(node=>Boolean(node.explanation))).toBe(true);
+     expect(interactive[id].length).toBe(specs[key].nodes.length);
+    }
+    const meta=section.n==="G4"?agentDiagrams[id as keyof typeof agentDiagrams]:assets[key];
+    for(const theme of ["light","dark"]){
+      const svg=readFileSync(join(process.cwd(),"public/ai-engineering/diagrams",id+"-"+theme+".svg"),"utf8");
+      expect(svg).toContain(`viewBox="0 0 ${meta.width} ${meta.height}"`);
+      expect(svg).not.toMatch(/<script\b/i);
+      for(const node of interactive[id]){
+       expect(svg).toContain(`data-node-id="${node.id}"`);
+       expect(node.x).toBeGreaterThanOrEqual(0);expect(node.y).toBeGreaterThanOrEqual(0);
+       expect(node.x+node.width).toBeLessThanOrEqual(meta.width+1);
+       expect(node.y+node.height).toBeLessThanOrEqual(meta.height+1);
+       expect(node.detail.length).toBeGreaterThan(2);
+      }
+    }
+   }
+  }
+  expect(ids.size).toBe(57);expect(Object.keys(assets)).toHaveLength(49);expect(Object.keys(interactive)).toHaveLength(69);
+ });
+});
