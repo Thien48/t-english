@@ -186,29 +186,42 @@ test("Agent production guide explains stopping, validation and trace debugging",
   await expect(page.locator("#ai-production")).toHaveCount(0);
 });
 
-test("every module has question-led deeper explanations with a separate follow-up answer", async ({ page }, info) => {
-  const modules = ["00","G1","G2","G3","G4","G5","G6","G7","G8","G9","10"];
-  for (const id of modules) {
-    await page.goto("/ai-engineering?module="+id+"&topic=1#ai-deep-dive");
-    const ladder = page.locator("#ai-deep-dive");
-    await expect(ladder.getByRole("heading",{ name: "Hỏi sâu để hiểu bản chất"})).toBeVisible();
-    const first=ladder.locator("details").nth(0);
-    const follow=ladder.locator("details").nth(1);
-    await expect(first).toHaveAttribute("open", "");
-    await expect(follow).not.toHaveAttribute("open", "");
-    await page.getByRole("link",{name:"Hỏi sâu",exact:true}).click();
-    await follow.locator("summary").click();
-    await expect(follow).toHaveAttribute("open", "");
-    await expect(follow.locator("[data-reading-row]").first()).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    if (id==="G8") {
-      await ladder.getByRole("heading",{name:/Harness phải chịu trách nhiệm/}).scrollIntoViewIfNeeded();
-      await page.screenshot({path:info.outputPath("question-ladder.png")});
+test("all deep-dive answers are hidden until each learner chooses to reveal them", async ({ page }, info) => {
+  test.setTimeout(90000);
+  const modules: [string,number][] = [["00",6],["G1",4],["G2",7],["G3",6],["G4",8],["G5",4],["G6",4],["G7",4],["G8",4],["G9",6],["10",4]];
+  for (const [id,count] of modules) {
+    const topics=info.project.name==="desktop"?Array.from({length:count},(_,i)=>i+1):[1];
+    for(const topic of topics){
+      await page.goto(`/ai-engineering?module=${id}&topic=${topic}#ai-deep-dive`);
+      const ladder=page.locator("#ai-deep-dive");
+      await expect(ladder.getByRole("heading",{name:"Hỏi sâu để hiểu bản chất"})).toBeVisible();
+      const first=ladder.locator("details").nth(0),follow=ladder.locator("details").nth(1);
+      await expect(ladder.locator("details")).toHaveCount(2);
+      await expect(ladder.locator("details[open]")).toHaveCount(0);
+      await expect(first.locator("[data-reading-row]").first()).toBeHidden();
+      await expect(follow.locator("[data-reading-row]").first()).toBeHidden();
+      await first.locator("summary").click();
+      await expect(first.locator("[data-reading-row]").first()).toBeVisible();
+      await expect(follow.locator("[data-reading-row]").first()).toBeHidden();
+      await first.locator("summary").click();
+      await expect(first.locator("[data-reading-row]").first()).toBeHidden();
+      await follow.locator("summary").click();
+      await expect(follow.locator("[data-reading-row]").first()).toBeVisible();
+      await expect(first.locator("[data-reading-row]").first()).toBeHidden();
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+      if(id==="G8"&&topic===1){
+        await follow.locator("summary").click();
+        await ladder.getByRole("heading",{name:/Harness phải chịu trách nhiệm/}).scrollIntoViewIfNeeded();
+        await page.screenshot({path:info.outputPath("question-ladder-closed.png")});
+      }
     }
   }
+  await page.goto("/ai-engineering?module=G4&topic=1#ai-deep-dive");
+  await page.locator("#ai-deep-dive details").first().locator("summary").click();
   await page.getByRole("link",{name:"Bài tiếp theo"}).click();
   await expect(page).toHaveURL(/topic=2/);
-  await expect(page.locator("#ai-deep-dive details").nth(1)).not.toHaveAttribute("open","");
+  await page.getByRole("link",{name:"Hỏi sâu",exact:true}).click();
+  await expect(page.locator("#ai-deep-dive details[open]")).toHaveCount(0);
 });
 
 test("topic-specific diagrams render for every lesson on desktop, tablet and phone", async ({ page }, info) => {

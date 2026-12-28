@@ -164,13 +164,13 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
     { id: "ai-deep-dive", label: "Hỏi sâu", body: (<section id="ai-deep-dive" className={styles.deepDive}>
         <p className={styles.kicker}>04+ · Học bằng cách đặt câu hỏi tiếp nối</p>
         <h3>Hỏi sâu để hiểu bản chất</h3>
-        <p className={styles.caseNote}>Tình huống doanh nghiệp giả lập, không giới hạn ở T-English. Câu thứ nhất giải thích nguyên lý; câu thứ hai thử thách thiết kế và xử lý lỗi.</p>
+        <p className={styles.caseNote}>Tình huống doanh nghiệp giả lập, không giới hạn ở T-English. Câu thứ nhất tìm hiểu nguyên lý; câu thứ hai thử thách thiết kế và xử lý lỗi. Hãy tự suy nghĩ trước, rồi mở lời giải khi cần.</p>
         <div className={styles.deepScenario}><strong>Tình huống thực tế</strong><ReadingParagraphs {...termContext} text={ladder.scenario} /></div>
         {ladder.questions.map((item, i) => <div className={styles.deepQuestion} key={item.question}>
           <p className={styles.kicker}>{i === 0 ? "Câu 1 · Vì sao / cơ chế" : "Câu 2 · Nếu phát sinh lỗi / trade-off"}</p>
           <h4><TechnicalText {...termContext} text={item.question} /></h4>
-          <details className={styles.studyDetails} open={i === 0 ? true : undefined}>
-            <summary>{i === 0 ? "Giải thích nguyên lý và cách áp dụng" : "Tự suy nghĩ trước · Xem hướng giải"}</summary>
+          <details className={styles.studyDetails}>
+            <summary>{i === 0 ? "Tự suy nghĩ trước · Xem giải thích nguyên lý" : "Tự suy nghĩ trước · Xem hướng giải"}</summary>
             <ReadingParagraphs {...termContext} text={item.answer} />
           </details>
         </div>)}
