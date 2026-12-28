@@ -17,6 +17,7 @@ import { AnthropicLesson, AnthropicAudit, hasAnthropicAddition } from "./anthrop
 import { AnthropicComparison } from "./anthropic-comparison";
 import { LessonSections, type LessonPart } from "./lesson-sections";
 import { CopyExample } from "./copy-example";
+import { AttentionNote } from "./concept-note";
 import styles from "./guide.module.css";
 
 type AgentPractice = { title: string; intro: string; blocks: string[][]; artifactTitle: string; artifact: string; codeTitle?: string; snippet?: string; note?: string };
@@ -27,13 +28,13 @@ const sections = content.sections;
 const total = sections.reduce((sum, section) => sum + section.cards.length, 0);
 
 // Keep long explanations readable on narrow screens without removing any sentences.
-function ReadingParagraphs({ text }: { text: string }) {
+function ReadingParagraphs({ text, attentionNote }: { text: string; attentionNote?: string }) {
   const sentences = Array.from(new Intl.Segmenter("vi", { granularity: "sentence" }).segment(text), entry => entry.segment);
   const paragraphs: string[] = [];
   for (let i = 0; i < sentences.length; i += 2) {
     paragraphs.push(sentences.slice(i, i + 2).join("").trim());
   }
-  return <div className={styles.prose}>{paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}</div>;
+  return <div className={styles.prose}>{paragraphs.map((paragraph, i) => <p key={i}>{attentionNote && paragraph.includes(attentionNote) ? <>{paragraph.slice(0, paragraph.indexOf(attentionNote))}<AttentionNote label={attentionNote} />{paragraph.slice(paragraph.indexOf(attentionNote) + attentionNote.length)}</> : paragraph}</p>)}</div>;
 }
 
 function formatExample(text: string) {
@@ -96,8 +97,8 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
     { id: "ai-theory", label: "Lý thuyết", body: (<section id="ai-theory" className={styles.chapter}>
         <p className={styles.kicker}>02 · Hiểu bản chất</p>
         <h3>Lý thuyết</h3>
-        <ReadingParagraphs text={beginner.explanation} />
-        <details className={styles.studyDetails}><summary>Đọc thêm: Lý thuyết chuyên sâu</summary><ReadingParagraphs text={theory} /><ReadingParagraphs text={detailed.concept} /></details>
+        <ReadingParagraphs text={beginner.explanation} attentionNote={code === "F01" ? "Attention (cơ chế chú ý)" : undefined} />
+        <details className={styles.studyDetails}><summary>Đọc thêm: Lý thuyết chuyên sâu</summary><ReadingParagraphs text={theory} /><ReadingParagraphs text={detailed.concept} attentionNote={code === "F01" ? "Attention giúp một token sử dụng ngữ cảnh; xác suất cao không đồng nghĩa với sự thật." : undefined} /></details>
       </section>) },
     { id: "ai-steps", label: "Vận hành", body: (<section id="ai-steps" className={styles.chapter}>
         <p className={styles.kicker}>03 · Hình dung luồng chạy</p>

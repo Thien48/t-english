@@ -1,0 +1,111 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { Popover } from "radix-ui";
+import { CircleHelp, ExternalLink, X } from "lucide-react";
+import styles from "./concept-note.module.css";
+
+// Hover is a preview; activate with a click, tap or keyboard to keep the note open.
+export function AttentionNote({ label }: { label: string }) {
+  const [open, setOpen] = useState(false);
+  const pinned = useRef(false);
+  const restoreFocus = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const content = useRef<HTMLDivElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const titleId = useId();
+
+  function cancelClose() {
+    if (timer.current !== null) clearTimeout(timer.current);
+    timer.current = null;
+  }
+
+  function changeOpen(next: boolean) {
+    cancelClose();
+    if (!next) pinned.current = false;
+    setOpen(next);
+  }
+
+  function preview(pointerType: string) {
+    if (pointerType !== "mouse") return;
+    cancelClose();
+    setOpen(true);
+  }
+
+  function leave(pointerType: string) {
+    if (pointerType !== "mouse" || pinned.current) return;
+    cancelClose();
+    timer.current = setTimeout(() => {
+      if (!pinned.current && !content.current?.contains(document.activeElement)) setOpen(false);
+      timer.current = null;
+    }, 240);
+  }
+
+  useEffect(() => {
+    function closeOnNavigation() {
+      if (timer.current !== null) clearTimeout(timer.current);
+      timer.current = null;
+      pinned.current = false;
+      restoreFocus.current = false;
+      setOpen(false);
+    }
+    window.addEventListener("popstate", closeOnNavigation);
+    window.addEventListener("hashchange", closeOnNavigation);
+    return () => {
+      if (timer.current !== null) clearTimeout(timer.current);
+      window.removeEventListener("popstate", closeOnNavigation);
+      window.removeEventListener("hashchange", closeOnNavigation);
+    };
+  }, []);
+
+  return <Popover.Root open={open} onOpenChange={changeOpen}>
+    <Popover.Trigger asChild>
+      <button type="button" className={styles.trigger}
+        onPointerEnter={event => preview(event.pointerType)}
+        onPointerLeave={event => leave(event.pointerType)}
+        onClick={event => {
+          event.preventDefault(); // manage pinned state without toggling off a hover preview
+          cancelClose();
+          if (pinned.current) { changeOpen(false); return; }
+          pinned.current = true;
+          restoreFocus.current = true;
+          setOpen(true);
+          if (open) closeButton.current?.focus();
+        }}>
+        {label} <CircleHelp size={15} aria-hidden="true" />
+      </button>
+    </Popover.Trigger>
+    <Popover.Portal>
+      <Popover.Content ref={content} className={styles.note} align="start" sideOffset={8} collisionPadding={12}
+        aria-labelledby={titleId}
+        onPointerEnter={event => { if (event.pointerType === "mouse") cancelClose(); }}
+        onPointerLeave={event => leave(event.pointerType)}
+        onFocusCapture={() => { restoreFocus.current = true; }}
+        onOpenAutoFocus={event => { if (!pinned.current) event.preventDefault(); }}
+        onCloseAutoFocus={event => {
+          if (!restoreFocus.current) event.preventDefault();
+          restoreFocus.current = false;
+        }}>
+        <div className={styles.header}>
+          <div><span className={styles.eyebrow}>Hiểu bản chất · LLM</span><h4 id={titleId}>Attention ≠ kiểm chứng sự thật</h4></div>
+          <Popover.Close ref={closeButton} className={styles.close} aria-label="Đóng giải thích Attention"><X size={19} aria-hidden="true" /></Popover.Close>
+        </div>
+        <div className={styles.body} role="region" aria-label="Nội dung giải thích Attention" tabIndex={0}>
+          <p><strong>Attention làm gì?</strong> Trong LLM sinh tự hồi quy, mỗi vị trí kết hợp thông tin từ các token được phép nhìn thấy (gồm chính nó và các token trước đó). Các lớp Transformer tạo biểu diễn theo ngữ cảnh, rồi lớp đầu ra tính điểm cho token tiếp theo.</p>
+          <div className={styles.formula}><code>P(tokenₜ | token₀…ₜ₋₁)</code><span>Xác suất của token tiếp theo khi biết chuỗi token trước đó.</span></div>
+          <p><strong>Vì sao vẫn sai?</strong> Phân phối này đo mức phù hợp với ngữ cảnh theo mô hình, không phải xác suất một phát biểu đúng ngoài đời. Attention cũng không tự truy vấn nguồn xác thực.</p>
+          <div className={styles.example}>
+            <strong>Ví dụ giả định · không phải kết quả đo model</strong>
+            <p>“Thủ đô của Úc là…” Nếu mô hình sinh Sydney, câu có thể rất tự nhiên nhưng sai: thủ đô là Canberra. Ngữ cảnh sai hoặc gây nhiễu cũng có thể làm model chọn đáp án sai.</p>
+          </div>
+          <p><strong>Ứng dụng:</strong> hệ thống tra cứu nghiệp vụ nên lấy nguồn tin đáng tin, kiểm tra bằng chứng và báo thiếu dữ liệu thay vì chỉ tin độ tự tin của mô hình.</p>
+          <div className={styles.sources}>
+            <a href="https://huggingface.co/learn/llm-course/chapter1/5" target="_blank" rel="noreferrer">Hugging Face · Causal language modeling <ExternalLink size={13} aria-hidden="true" /></a>
+            <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noreferrer">Paper · Attention Is All You Need <ExternalLink size={13} aria-hidden="true" /></a>
+          </div>
+        </div>
+        <Popover.Arrow className={styles.arrow} />
+      </Popover.Content>
+    </Popover.Portal>
+  </Popover.Root>;
+}

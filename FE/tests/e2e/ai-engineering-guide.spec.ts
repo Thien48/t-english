@@ -454,3 +454,64 @@ test("lesson and comparison motion is subtle, interruptible and optional",async 
   await expect(compare.getByRole("heading",{name:"Ưu tiên tài liệu trước câu hỏi"})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test("Attention note previews on hover and opens on tap or keyboard without covering the viewport", async ({ page }, info) => {
+  await page.goto("/guest/ai-engineering?module=00&topic=1#ai-theory");
+  const trigger = page.getByRole("button", { name: "Attention (cơ chế chú ý)" });
+  const dialog = page.getByRole("dialog", { name: "Attention ≠ kiểm chứng sự thật" });
+  await expect(trigger).toBeVisible();
+  await trigger.scrollIntoViewIfNeeded();
+  const touch = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
+  if (!touch) {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await trigger.hover();
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText("P(tokenₜ | token₀…ₜ₋₁)");
+    await expect(dialog).toContainText("Canberra");
+    await dialog.hover();
+    await page.waitForTimeout(350);
+    await expect(dialog).toBeVisible();
+    await page.mouse.move(0, 0);
+    await expect(dialog).not.toBeVisible();
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).not.toBeVisible();
+    await expect(trigger).toBeFocused();
+    await trigger.hover();
+    await expect(dialog).toBeVisible();
+    await trigger.click();
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(350);
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole("button", { name: "Đóng giải thích Attention" }).click();
+    await expect(dialog).not.toBeVisible();
+  } else {
+    await trigger.tap();
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText("Canberra");
+    await dialog.getByRole("button", { name: "Đóng giải thích Attention" }).tap();
+    await expect(dialog).not.toBeVisible();
+  }
+  await page.getByText("Đọc thêm: Lý thuyết chuyên sâu", { exact: true }).click();
+  const deepTrigger = page.getByRole("button", { name: "Attention giúp một token sử dụng ngữ cảnh; xác suất cao không đồng nghĩa với sự thật." });
+  await deepTrigger.click();
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /Hugging Face/ })).toBeAttached();
+  const reader = dialog.getByRole("region", { name: "Nội dung giải thích Attention" });
+  await reader.evaluate(el => { el.scrollTop = el.scrollHeight; });
+  await expect(dialog.getByRole("button", { name: "Đóng giải thích Attention" })).toBeInViewport();
+  await reader.evaluate(el => { el.scrollTop = 0; });
+  const bounds = await dialog.boundingBox();
+  expect(bounds!.x).toBeGreaterThanOrEqual(0);
+  expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(page.viewportSize()!.width + 1);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await dialog.evaluate(el => getComputedStyle(el).animationName)).toBe("none");
+  await page.screenshot({ path: info.outputPath("attention-note.png") });
+  await page.locator("html").evaluate(el => el.classList.add("dark"));
+  await page.screenshot({ path: info.outputPath("attention-note-dark.png") });
+  await dialog.getByRole("button", { name: "Đóng giải thích Attention" }).click();
+  await expect(dialog).not.toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
