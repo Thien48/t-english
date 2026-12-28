@@ -93,6 +93,7 @@ export function AttentionNote({ label }: { label: string }) {
         <div className={styles.body} role="region" aria-label="Nội dung giải thích Attention" tabIndex={0}>
           <p><strong>Attention làm gì?</strong> Trong LLM sinh tự hồi quy, mỗi vị trí kết hợp thông tin từ các token được phép nhìn thấy (gồm chính nó và các token trước đó). Các lớp Transformer tạo biểu diễn theo ngữ cảnh, rồi lớp đầu ra tính điểm cho token tiếp theo.</p>
           <div className={styles.formula}><code>P(tokenₜ | token₀…ₜ₋₁)</code><span>Xác suất của token tiếp theo khi biết chuỗi token trước đó.</span></div>
+          <p><strong>Thử với bank:</strong> “I parked my car near the bank across from the bank.” Hai bank chưa đủ ngữ cảnh để phân biệt. “The bank was busy, so I waited on the bank.” Bank đầu gợi ngân hàng, bank sau gợi bờ sông, nhưng chưa chắc chắn. Xem phân tích từng vị trí ngay trong bài Lý thuyết.</p>
           <p><strong>Vì sao vẫn sai?</strong> Phân phối này đo mức phù hợp với ngữ cảnh theo mô hình, không phải xác suất một phát biểu đúng ngoài đời. Attention cũng không tự truy vấn nguồn xác thực.</p>
           <div className={styles.example}>
             <strong>Ví dụ giả định · không phải kết quả đo model</strong>

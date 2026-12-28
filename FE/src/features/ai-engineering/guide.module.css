@@ -293,3 +293,20 @@
   .sectionChips a:active, .comparisonButton:active, .sectionPager > a:active,
   .sectionChips a:not([aria-current]):hover, .comparisonButton[aria-pressed="false"]:hover { transform:none; }
 }
+
+/* Two worked examples: highlight the repeated word, then distinguish evidence from guesses. */
+.bankExamples { min-width: 0; display: grid; gap: var(--space-3); padding: clamp(12px, 2.5vw, 22px); background: var(--detail); border: 1px solid var(--line); border-radius: var(--radius-panel); }
+.bankExamples h4 { margin: 0; font-size: 1.125rem; font-weight: var(--weight-strong); line-height: 1.4; text-wrap: balance; }
+.bankCases { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); align-items: start; }
+.bankCase { min-width: 0; display: grid; gap: var(--space-3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-control); padding: clamp(12px, 2vw, 16px); }
+.bankLabel { color: var(--accent); font-size: var(--text-secondary); font-weight: var(--weight-strong); }
+.bankSentence { font-size: 1rem; padding: 12px; background: var(--soft); border-radius: var(--radius-control); }
+.bankSentence strong { color: var(--accent); font-weight: var(--weight-strong); }
+.bankCase dl { margin: 0; display: grid; gap: 4px; }
+.bankCase dt { font-weight: var(--weight-strong); }
+.bankCase dd { margin: 0 0 8px; color: var(--muted); line-height: 1.6; }
+.bankTakeaway { border-inline-start: 3px solid var(--accent); padding-inline-start: 10px; }
+.bankCase .studyDetails { padding: 8px 12px; }
+.bankMechanism { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: var(--space-3); }
+.bankMechanism ol { list-style: decimal; margin: 0; padding-inline-start: 22px; display: grid; gap: 6px; }
+.bankMechanism a { color: var(--accent); }

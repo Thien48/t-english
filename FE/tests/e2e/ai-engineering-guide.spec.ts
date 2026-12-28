@@ -515,3 +515,18 @@ test("Attention note previews on hover and opens on tap or keyboard without cove
   await expect(dialog).not.toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test("bank examples explain ambiguity and causal attention without claiming measured weights", async ({ page }, info) => {
+  await page.goto("/guest/ai-engineering?module=00&topic=1#ai-theory");
+  const examples = page.getByRole("region", { name: "Cùng từ bank, khác vị trí và ý nghĩa" });
+  await expect(examples.getByText("I parked my car near the bank across from the bank.", { exact: true })).toBeVisible();
+  await expect(examples.getByText("The bank was busy, so I waited on the bank.", { exact: true })).toBeVisible();
+  await expect(examples).toContainText("Hai bank hoàn toàn có thể đều là ngân hàng.");
+  await expect(examples).toContainText("không phải nghĩa duy nhất chắc chắn");
+  await expect(examples).toContainText("bank thứ nhất không trực tiếp nhìn được");
+  await expect(examples).toContainText("không phải attention weights đã đo");
+  await examples.getByText("Thêm ngữ cảnh để phân biệt", { exact: true }).first().click();
+  await expect(examples.getByText(/where I deposit money/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await examples.screenshot({ path: info.outputPath("bank-examples.png") });
+});

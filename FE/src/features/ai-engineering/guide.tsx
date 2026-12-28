@@ -18,6 +18,7 @@ import { AnthropicComparison } from "./anthropic-comparison";
 import { LessonSections, type LessonPart } from "./lesson-sections";
 import { CopyExample } from "./copy-example";
 import { AttentionNote } from "./concept-note";
+import { BankExamples } from "./bank-examples";
 import styles from "./guide.module.css";
 
 type AgentPractice = { title: string; intro: string; blocks: string[][]; artifactTitle: string; artifact: string; codeTitle?: string; snippet?: string; note?: string };
@@ -98,6 +99,7 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
         <p className={styles.kicker}>02 · Hiểu bản chất</p>
         <h3>Lý thuyết</h3>
         <ReadingParagraphs text={beginner.explanation} attentionNote={code === "F01" ? "Attention (cơ chế chú ý)" : undefined} />
+        {code === "F01" && <BankExamples />}
         <details className={styles.studyDetails}><summary>Đọc thêm: Lý thuyết chuyên sâu</summary><ReadingParagraphs text={theory} /><ReadingParagraphs text={detailed.concept} attentionNote={code === "F01" ? "Attention giúp một token sử dụng ngữ cảnh; xác suất cao không đồng nghĩa với sự thật." : undefined} /></details>
       </section>) },
     { id: "ai-steps", label: "Vận hành", body: (<section id="ai-steps" className={styles.chapter}>

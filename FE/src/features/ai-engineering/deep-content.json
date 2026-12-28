@@ -59,7 +59,7 @@
       "concept": "LLM không lấy đáp án nguyên vẹn từ một bảng câu trả lời. Khi inference, các lớp Transformer biến biểu diễn token thành phân phối xác suất cho token tiếp theo. Attention giúp một token sử dụng ngữ cảnh; xác suất cao không đồng nghĩa với sự thật.",
       "steps": [
         "Tách câu thành token ID; ví dụ bank có thể là một token hoặc nhiều token tùy tokenizer.",
-        "Embedding và attention kết hợp ngữ cảnh river với bank để tạo biểu diễn mới.",
+        "Embedding và masked self-attention tạo biểu diễn theo vị trí, chỉ sử dụng token hiện tại và trước đó. Khi sinh bản dịch sau cả câu, vị trí sinh có thể sử dụng ngữ cảnh river và bank.",
         "Lớp đầu ra tính logits; bộ giải mã chọn token tiếp theo và nối vào chuỗi, sau đó lặp.",
         "Ứng dụng kiểm tra nghĩa bằng từ điển hoặc dữ liệu đáng tin, không coi xác suất là bằng chứng."
       ],
