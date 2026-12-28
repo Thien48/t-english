@@ -235,3 +235,36 @@
 .comparisonTakeaway { padding: 12px 14px; border-inline-start: 4px solid var(--action); background: var(--surface); border-radius: var(--radius-control); }
 @media (max-width: 560px) { .comparisonFacts { grid-template-columns: 1fr; } .comparisonButton { font-size: var(--text-secondary); padding: 9px 6px; } }
 @media (prefers-reduced-motion: reduce) { .comparisonButton { transition: none; } }
+
+/* Focused lesson reader: one visible part, deep link preserved, touch-first navigation. */
+.lessonSections { min-width: 0; display: grid; gap: var(--space-4); }
+.sectionMenu { min-width: 0; display: grid; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--detail); scroll-margin-top: calc(var(--learning-header-height, 64px) + 12px); }
+.sectionMenuHeader { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.sectionMenuHeader > span:first-child { display:inline-flex; align-items:center; gap:8px; color:var(--accent); }
+.sectionMenuHeader svg { flex:none; }
+.sectionCount { font-size:var(--text-secondary); color:var(--muted); font-weight:var(--weight-medium); }
+.sectionChips { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 126px),1fr)); gap:8px; }
+.sectionChips a { min-width:0; min-height:46px; display:flex; align-items:center; justify-content:center; gap:5px; padding:7px 10px; text-align:center; text-decoration:none; color:var(--text); font-weight:var(--weight-medium); font-size:var(--text-secondary); line-height:1.4; text-wrap:balance; border:1px solid var(--line); border-radius:var(--radius-control); background:var(--surface); transition:background var(--duration-fast), border-color var(--duration-fast); }
+.sectionChips a span { min-width:0; overflow-wrap:anywhere; }
+.sectionChips a svg { flex:none; }
+.sectionChips a[aria-current="location"] { color:var(--on-action); background:var(--action); border-color:var(--action); font-weight:var(--weight-strong); }
+.sectionChips a:not([aria-current]):hover { border-color:var(--accent); background:var(--soft); }
+.sectionTrack { height:4px; border-radius:var(--radius-full); background:var(--line); overflow:hidden; }
+.sectionTrack > span { display:block; height:100%; background:var(--action); border-radius:var(--radius-full); transition:width var(--duration-fast); }
+.sectionViewport, .lessonPart { min-width:0; }
+.lessonPart { display:grid; gap:var(--space-3); }
+.lessonPart[hidden] { display:none !important; }
+.sectionPager { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.sectionPager > a, .sectionStart { min-width:0; min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:7px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-control); color:var(--text); padding:10px 12px; text-decoration:none; }
+.sectionPager > a span { min-width:0; display:grid; gap:3px; }
+.sectionPager > a svg { flex:none; }
+.sectionPager small { font-size:var(--text-secondary); font-weight:var(--weight-medium); opacity:.85; }
+.sectionPager strong { font-weight:var(--weight-strong); line-height:1.4; }
+.sectionPager .sectionNext { color:var(--on-action); background:var(--action); border-color:var(--action); }
+.sectionNext:hover { background:var(--action-hover); }
+.sectionStart { justify-content:center; text-align:center; color:var(--muted); font-size:var(--text-secondary); border-style:dashed; }
+@media (max-width: 700px) { .sectionMenu { padding:10px; gap:10px; } .sectionChips { grid-template-columns:repeat(3,minmax(0,1fr)); } .sectionChips a { min-height:48px; padding:6px; } .sectionPager > a { padding:9px; } }
+@media (max-width: 350px) { .sectionChips { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (prefers-reduced-motion: reduce) { .sectionChips a, .sectionTrack > span { transition:none; } }
+
+.sectionPager > a:first-child:not(.sectionNext) { justify-content:flex-start; }

@@ -5,3 +5,5 @@ Conceptual teaching diagrams, not a claim about features already implemented in 
 The lesson presentation follows UI/UX Pro Max's mobile-first hierarchy, progressive disclosure, keyboard navigation, visible focus and touch targets; uses the existing T-English semantic design tokens, typography and theme instead of a competing generated palette.
 
 UI/UX Pro Max targeted UX + Next.js search (2026-12-28): comparison controls use native button/aria-pressed, visible focus, ≥44px touch targets, 8px spacing, responsive flow, reduced motion and a small leaf Client Component.
+
+UI/UX Pro Max targeted navigation review (2026-12-28): focused part menu uses active state, hash/deep links, native keyboard navigation, 48px mobile touch targets, 8px spacing, dark mode, reduced motion and local part pagination. Keep overall topic navigation secondary to the current learning step.

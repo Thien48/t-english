@@ -15,6 +15,7 @@ import sourceAudit from "./source-audit.json";
 import capitalization from "./capitalization-study.json";
 import { AnthropicLesson, AnthropicAudit, hasAnthropicAddition } from "./anthropic-review";
 import { AnthropicComparison } from "./anthropic-comparison";
+import { LessonSections, type LessonPart } from "./lesson-sections";
 import { CopyExample } from "./copy-example";
 import styles from "./guide.module.css";
 
@@ -86,45 +87,27 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
   const comparisonId = section.n === "G1" && topic === 1 ? "prompt-order" : section.n === "G9" && topic === 5 ? "rag-citations" : undefined;
   const showSourceAudit = section.n === "G3" && topic >= 3 && topic <= 5;
   const showFreshness = (section.n === "G7" && topic === 4) || (section.n === "G8" && topic === 3) || (section.n === "G9" && topic === 5);
-  return <section className={styles.guide} lang="vi">
-    <nav className={styles.breadcrumb} aria-label="Điều hướng cẩm nang"><Link href={guideHref(base)}><ArrowLeft size={18} aria-hidden /> Mục lục</Link><span>Module {index + 1}/{sections.length}</span></nav>
-    <header className={styles.hero} id="lesson-top">
-      <p className={styles.tag}>{section.n} · {section.group}</p><h1>{section.title}</h1><p>{moduleIntros[moduleId]}</p>
-      <div className={styles.progress} aria-label={`Chủ đề ${topic} trên ${section.cards.length}`}><span>Chủ đề {topic}/{section.cards.length}</span><progress value={topic} max={section.cards.length} /></div>
-    </header>
-    <nav className={styles.pagination} aria-label="Chọn chủ đề">{section.cards.map((card, i) => <Link href={guideHref(base, section.n, i + 1)} key={i} aria-label={`Chủ đề ${i + 1}: ${card[1]}`} aria-current={i + 1 === topic ? "page" : undefined}>{i + 1}</Link>)}</nav>
-    <article className={styles.reader} key={section.n + ":" + topic}>
-      <header className={styles.topicHeader}><span className={styles.topicCode}>{code}</span><div><h2>{title}</h2><p>{beginner.plainTitle}</p></div></header>
-      <nav className={styles.jumpLinks} aria-label="Trong bài học"><a href="#ai-scenario">Bài toán</a><a href="#ai-theory">Lý thuyết</a><a href="#ai-steps">Vận hành</a>{section.n === "G1" && topic === 1 && <a href="#ai-capitalization">Capitalization</a>}{practice && <a href="#ai-production">Production</a>}<a href="#ai-example">Ví dụ</a><a href="#ai-deep-dive">Hỏi sâu</a>{hasAnthropicAddition(section.n, topic) && <a href="#ai-anthropic">Bổ sung Anthropic</a>}{comparisonId && <a href="#ai-compare">So sánh 2 cách</a>}<a href="#ai-check">Tự kiểm tra</a><a href="#ai-challenge">Thử thách</a></nav>
-      <section id="ai-scenario" className={styles.scenario}>
+  const lessonParts: LessonPart[] = [
+    { id: "ai-scenario", label: "Bài toán", body: (<section id="ai-scenario" className={styles.scenario}>
         <p className={styles.kicker}>01 · Bắt đầu từ một bài toán</p>
         <h3>{beginner.scenario}</h3>
-      </section>
-      <section id="ai-theory" className={styles.chapter}>
+      <p>Hãy đọc tình huống và thử nghĩ cách giải quyết trước khi chuyển sang Lý thuyết. Bạn có thể học lần lượt hoặc chọn bất kỳ phần nào trong menu.</p>
+      </section>) },
+    { id: "ai-theory", label: "Lý thuyết", body: (<section id="ai-theory" className={styles.chapter}>
         <p className={styles.kicker}>02 · Hiểu bản chất</p>
         <h3>Lý thuyết</h3>
         <ReadingParagraphs text={beginner.explanation} />
         <details className={styles.studyDetails}><summary>Đọc thêm: Lý thuyết chuyên sâu</summary><ReadingParagraphs text={theory} /><ReadingParagraphs text={detailed.concept} /></details>
-      </section>
-      {showSourceAudit && <section className={styles.productionStudy} id="ai-mcp-version">
-        <p className={styles.kicker}>Bản cập nhật đặc tả · MCP {sourceAudit.mcp.revision}</p>
-        <h3>Client features và vòng đời phiên bản</h3>
-        <p>Đặc tả đã phát hành · kiểm chứng ngày {sourceAudit.mcp.auditedOn}. Phân biệt Deprecated (chưa bị xóa, không khuyến nghị cho code mới) với Removed (không còn trong revision hiện tại).</p>
-        {sourceAudit.mcp.claims.map(claim => <div key={claim.feature} className={styles.productionBlock}>
-          <h4>{claim.feature} · {claim.scope} · {claim.status === "deprecated" ? "Deprecated" : claim.status === "removed" ? "Removed" : "Active"}</h4><p>{claim.replacement}</p>
-        </div>)}
-        <p className={styles.caseNote}>Roots, Sampling, Logging sớm nhất có thể bị xóa trong revision phát hành từ {sourceAudit.mcp.earliestRemoval}; không phải tự động bị xóa đúng ngày đó. SDK/protocol legacy {sourceAudit.mcp.previousRevision} có hành vi khác.</p>
-        <a className={styles.textLink} href="https://modelcontextprotocol.io/specification/2026-07-28/deprecated" target="_blank" rel="noreferrer">Danh sách deprecated chính thức <ExternalLink size={15} aria-hidden /></a>
-      </section>}
-      <section id="ai-steps" className={styles.chapter}>
+      </section>) },
+    { id: "ai-steps", label: "Vận hành", body: (<section id="ai-steps" className={styles.chapter}>
         <p className={styles.kicker}>03 · Hình dung luồng chạy</p>
         <h3>Cách vận hành</h3>
         <ReadingParagraphs text={beginner.walkthrough} />
         <TopicDiagram data={topicDiagrams[moduleId][topic - 1]} moduleId={moduleId} topic={topic} />
         <ModuleDiagram id={moduleId} expanded={topic === 1} />
         <details className={styles.studyDetails}><summary>Đọc thêm: Luồng kỹ thuật từng bước</summary><ReadingParagraphs text={operation} /><ol className={styles.trace}>{detailed.steps.map((step, i) => <li key={i}><span className={styles.stepNumber} aria-hidden="true">{String(i+1).padStart(2,"0")}</span><p>{step}</p></li>)}</ol></details>
-      </section>
-      {section.n === "G1" && topic === 1 && <section className={styles.productionStudy} id="ai-capitalization">
+      </section>) },
+    ...(section.n === "G1" && topic === 1 ? [{ id: "ai-capitalization", label: "Viết hoa", body: (<section className={styles.productionStudy} id="ai-capitalization">
         <p className={styles.kicker}>03+ · Kỹ thuật viết prompt và kiểm chứng</p>
         <h3>{capitalization.title}</h3>
         <ReadingParagraphs text={capitalization.intro} />
@@ -137,8 +120,18 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
         <details className={styles.studyDetails}><summary>Xem hướng giải về capitalization</summary><ReadingParagraphs text={capitalization.answer}/></details>
         <p className={styles.caseNote}>Đối chiếu nguồn ngày {capitalization.verifiedOn}; ảnh hưởng thực tế cần đo theo model/version.</p>
         <ul className={styles.sources}>{capitalization.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={15} aria-hidden /></a></li>)}</ul>
-      </section>}
-      {practice && <section id="ai-production" className={styles.productionStudy}>
+      </section>) }] : []),
+    ...(showSourceAudit ? [{ id: "ai-mcp-version", label: "Cập nhật MCP", body: (<section className={styles.productionStudy} id="ai-mcp-version">
+        <p className={styles.kicker}>Bản cập nhật đặc tả · MCP {sourceAudit.mcp.revision}</p>
+        <h3>Client features và vòng đời phiên bản</h3>
+        <p>Đặc tả đã phát hành · kiểm chứng ngày {sourceAudit.mcp.auditedOn}. Phân biệt Deprecated (chưa bị xóa, không khuyến nghị cho code mới) với Removed (không còn trong revision hiện tại).</p>
+        {sourceAudit.mcp.claims.map(claim => <div key={claim.feature} className={styles.productionBlock}>
+          <h4>{claim.feature} · {claim.scope} · {claim.status === "deprecated" ? "Deprecated" : claim.status === "removed" ? "Removed" : "Active"}</h4><p>{claim.replacement}</p>
+        </div>)}
+        <p className={styles.caseNote}>Roots, Sampling, Logging sớm nhất có thể bị xóa trong revision phát hành từ {sourceAudit.mcp.earliestRemoval}; không phải tự động bị xóa đúng ngày đó. SDK/protocol legacy {sourceAudit.mcp.previousRevision} có hành vi khác.</p>
+        <a className={styles.textLink} href="https://modelcontextprotocol.io/specification/2026-07-28/deprecated" target="_blank" rel="noreferrer">Danh sách deprecated chính thức <ExternalLink size={15} aria-hidden /></a>
+      </section>) }] : []),
+    ...(practice ? [{ id: "ai-production", label: "Production", body: (<section id="ai-production" className={styles.productionStudy}>
         <p className={styles.kicker}>03+ · Từ lý thuyết đến hệ thống thực</p>
         <h3>{practice.title}</h3>
         <p className={styles.caseNote}>Tình huống doanh nghiệp giả lập · Không phải chức năng của T-English</p>
@@ -156,13 +149,13 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
             <li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noreferrer">Anthropic · Agent evaluation <ExternalLink size={15} aria-hidden /></a></li>
           </ul>
         </div>
-      </section>}
-      <section className={styles.caseStudy} id="ai-example">
+      </section>) }] : []),
+    { id: "ai-example", label: "Ví dụ", body: (<section className={styles.caseStudy} id="ai-example">
         <p className={styles.kicker}>04 · Đối chiếu dữ liệu</p><h3><BookOpen size={20} aria-hidden /> Ví dụ thực tế · T-English</h3><ReadingParagraphs text={example} /><p className={styles.caseNote}>Tình huống giả lập để học và kiểm thử, không khẳng định tính năng đã triển khai.</p>
         <CopyExample key={section.n + topic} input={formatExample(detailed.input)} output={formatExample(detailed.output)} />
         <div className={styles.ioGrid}><div className={styles.io}><h4>Đầu vào</h4><pre>{formatExample(detailed.input)}</pre></div><div className={styles.io}><h4>Kết quả mong đợi</h4><pre>{formatExample(detailed.output)}</pre></div></div>
-      </section>
-      <section id="ai-deep-dive" className={styles.deepDive}>
+      </section>) },
+    { id: "ai-deep-dive", label: "Hỏi sâu", body: (<section id="ai-deep-dive" className={styles.deepDive}>
         <p className={styles.kicker}>04+ · Học bằng cách đặt câu hỏi tiếp nối</p>
         <h3>Hỏi sâu để hiểu bản chất</h3>
         <p className={styles.caseNote}>Tình huống doanh nghiệp giả lập, không giới hạn ở T-English. Câu thứ nhất giải thích nguyên lý; câu thứ hai thử thách thiết kế và xử lý lỗi.</p>
@@ -176,8 +169,10 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
           </details>
         </div>)}
         <a className={styles.textLink} href="#ai-module-sources">Đọc thêm các nguồn chính thức của module ↓</a>
-      </section>
-      {showFreshness && <section className={styles.productionStudy} id="ai-source-freshness">
+      </section>) },
+    ...(hasAnthropicAddition(section.n, topic) ? [{ id: "ai-anthropic", label: "Bổ sung Anthropic", body: (<AnthropicLesson base={base} module={section.n} topic={topic} />) }] : []),
+    ...(comparisonId ? [{ id: "ai-compare", label: "So sánh 2 cách", body: (<AnthropicComparison id={comparisonId} />) }] : []),
+    ...(showFreshness ? [{ id: "ai-source-freshness", label: "Kiểm chứng nguồn", body: (<section className={styles.productionStudy} id="ai-source-freshness">
         <p className={styles.kicker}>Bài học từ quá trình xây cẩm nang · Source freshness</p>
         <h3>{sourceAudit.freshnessCase.title}</h3>
         <ReadingParagraphs text={sourceAudit.freshnessCase.incident} />
@@ -186,31 +181,42 @@ export function AiEngineeringGuide({ base, search }: { base: "/guest" | "/home";
         <ol className={styles.flow}>{sourceAudit.freshnessCase.checklist.map(step => <li key={step}>{step}</li>)}</ol>
         <p className={styles.caseNote}>Kiểm thử tự động xác minh tính nhất quán, không thể chứng minh thông tin trên web chưa thay đổi. Phải đối chiếu đặc tả mới khi cập nhật.</p>
         <Link className={styles.textLink} href={guideHref(base,"G3",4)+"#ai-mcp-version"}>Xem case MCP đã sửa và nguồn đối chiếu <ArrowRight size={18} aria-hidden /></Link>
-      </section>}
-      {comparisonId && <AnthropicComparison id={comparisonId} />}
-      <AnthropicLesson base={base} module={section.n} topic={topic} />
-      <section id="ai-check" className={styles.check}>
+      </section>) }] : []),
+    { id: "ai-check", label: "Tự kiểm tra", body: (<section id="ai-check" className={styles.check}>
         <p className={styles.kicker}>05 · Tự kiểm tra</p>
         <h3><Lightbulb size={20} aria-hidden /> Tự kiểm tra &amp; lỗi thường gặp</h3>
         <p className={styles.question}>{beginner.question}</p>
         <details className={styles.studyDetails}><summary>Xem đáp án cơ bản</summary><ReadingParagraphs text={beginner.answer} /></details>
         <p>{detailed.check}</p>
         <div className={styles.checkpoint}><ListChecks size={20} aria-hidden /><div><strong>Checkpoint toàn module</strong><p>{section.gate}</p></div></div>
-      </section>
-      <section id="ai-challenge" className={styles.challenge}>
+      </section>) },
+    { id: "ai-challenge", label: "Thử thách", body: (<section id="ai-challenge" className={styles.challenge}>
         <p className={styles.kicker}>06 · Tư duy AI Engineer</p>
         <h3>Câu hỏi nâng cao</h3>
         <p className={styles.challengeQuestion}>{beginner.challenge.question}</p>
         <p className={styles.caseNote}>Thử tự giải thích hoặc phác thảo thiết kế trước khi mở gợi ý. Không cần thuộc đáp án mẫu.</p>
         <details className={styles.studyDetails}><summary>Xem gợi ý</summary><ReadingParagraphs text={beginner.challenge.hint} /></details>
         <details className={styles.studyDetails}><summary>Xem hướng giải và lý do</summary><ReadingParagraphs text={beginner.challenge.answer} /></details>
-      </section>
+      </section>) },
+    { id: "ai-module-sources", label: "Nguồn & checkpoint", body: (<>
+      <details className={styles.panel}><summary>Luồng vận hành toàn module</summary><p>{section.desc}</p><ol className={styles.flow}>{section.flow.map((step, i) => <li key={i}>{step}</li>)}</ol><h3>Checkpoint / tiêu chí đánh giá</h3><p>{section.gate}</p></details>
+    <details className={styles.panel} id="ai-module-sources"><summary>Nguồn tham khảo ({sources.length})</summary><ul className={styles.sources}>{sources.map(([id, label, href]) => <li key={id}><a href={href} target="_blank" rel="noreferrer">[{id}] {label}<ExternalLink size={15} aria-hidden /></a></li>)}</ul></details>
+      </>) }
+  ];
+  return <section className={styles.guide} lang="vi">
+    <nav className={styles.breadcrumb} aria-label="Điều hướng cẩm nang"><Link href={guideHref(base)}><ArrowLeft size={18} aria-hidden /> Mục lục</Link><span>Module {index + 1}/{sections.length}</span></nav>
+    <header className={styles.hero} id="lesson-top">
+      <p className={styles.tag}>{section.n} · {section.group}</p><h1>{section.title}</h1><p>{moduleIntros[moduleId]}</p>
+      <div className={styles.progress} aria-label={`Chủ đề ${topic} trên ${section.cards.length}`}><span>Chủ đề {topic}/{section.cards.length}</span><progress value={topic} max={section.cards.length} /></div>
+    </header>
+    <nav className={styles.pagination} aria-label="Chọn chủ đề">{section.cards.map((card, i) => <Link href={guideHref(base, section.n, i + 1)} key={i} aria-label={`Chủ đề ${i + 1}: ${card[1]}`} aria-current={i + 1 === topic ? "page" : undefined}>{i + 1}</Link>)}</nav>
+    <article className={styles.reader} key={section.n + ":" + topic}>
+      <header className={styles.topicHeader}><span className={styles.topicCode}>{code}</span><div><h2>{title}</h2><p>{beginner.plainTitle}</p></div></header>
+      <LessonSections parts={lessonParts} />
     </article>
     <nav aria-label="Bài trước và bài tiếp theo" className={styles.pager}>
       <Link href={previous + "#lesson-top"}><ArrowLeft size={18} aria-hidden />{topic === 1 && index === 0 ? "Mục lục" : "Bài trước"}</Link>
-      <Link className={styles.primary} href={next + "#lesson-top"}>{topic === section.cards.length && index === sections.length - 1 ? "Về mục lục" : "Bài tiếp theo"}<ArrowRight size={18} aria-hidden /></Link>
+      <Link href={next + "#lesson-top"}>{topic === section.cards.length && index === sections.length - 1 ? "Về mục lục" : "Bài tiếp theo"}<ArrowRight size={18} aria-hidden /></Link>
     </nav>
-    <details className={styles.panel}><summary>Luồng vận hành toàn module</summary><p>{section.desc}</p><ol className={styles.flow}>{section.flow.map((step, i) => <li key={i}>{step}</li>)}</ol><h3>Checkpoint / tiêu chí đánh giá</h3><p>{section.gate}</p></details>
-    <details className={styles.panel} id="ai-module-sources"><summary>Nguồn tham khảo ({sources.length})</summary><ul className={styles.sources}>{sources.map(([id, label, href]) => <li key={id}><a href={href} target="_blank" rel="noreferrer">[{id}] {label}<ExternalLink size={15} aria-hidden /></a></li>)}</ul></details>
   </section>;
 }

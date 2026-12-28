@@ -1,22 +1,32 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import anthropic from "../../src/features/ai-engineering/anthropic-coverage.json";
+
+async function openPart(page: Page, name: string) {
+  const menu = page.getByRole("navigation", {name:"Trong bài học"});
+  await menu.getByRole("link",{name,exact:true}).click();
+  await expect(menu.getByRole("link",{name,exact:true})).toHaveAttribute("aria-current","location");
+}
 
 test("AI handbook is paginated, bookmarkable and readable", async ({ page }, testInfo) => {
   await page.goto("/guest/ai-engineering");
   await expect(page.getByRole("heading", { name: "Cẩm nang AI Engineering" })).toBeVisible();
   await page.getByRole("link", { name: /G1 Prompting/ }).click();
   await expect(page.getByRole("heading", { name: "Prompting", exact: true })).toBeVisible();
+  await openPart(page,"Lý thuyết");
   await expect(page.getByRole("heading", { name: "Lý thuyết" })).toBeVisible();
+  await openPart(page,"Vận hành");
   await expect(page.getByRole("heading", { name: "Cách vận hành" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /Ví dụ thực tế/ })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Đầu vào" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Kết quả mong đợi" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Tự kiểm tra & lỗi thường gặp" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Sao chép ví dụ" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Sơ đồ toàn module" }).getByRole("img").first()).toBeVisible();
   await page.getByRole("region", { name: "Sơ đồ toàn module" }).getByRole("img").first().scrollIntoViewIfNeeded();
   await expect.poll(() => page.getByRole("region", { name: "Sơ đồ toàn module" }).getByRole("img").first().evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   if (page.viewportSize()!.width <= 700) await expect(page.getByLabel("Luồng đọc trên điện thoại")).toBeVisible();
+  await openPart(page,"Ví dụ");
+  await expect(page.getByRole("heading", { name: /Ví dụ thực tế/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Đầu vào" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Kết quả mong đợi" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sao chép ví dụ" })).toBeVisible();
+  await openPart(page,"Tự kiểm tra");
+  await expect(page.getByRole("heading", { name: "Tự kiểm tra & lỗi thường gặp" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath("guide-topic.png"), fullPage: true });
   await page.getByRole("link", { name: "Bài tiếp theo" }).click();
@@ -24,6 +34,7 @@ test("AI handbook is paginated, bookmarkable and readable", async ({ page }, tes
   await expect(page.getByRole("navigation", { name: "Chọn chủ đề" }).locator('a[aria-current="page"]')).toHaveText("2");
   await page.reload();
   await expect(page.getByText("Chủ đề 2/4", { exact: true })).toBeVisible();
+  await openPart(page,"Nguồn & checkpoint");
   await page.getByText("Nguồn tham khảo (8)", { exact: true }).click();
   await expect(page.getByRole("link", { name: /OpenAI · Prompt engineering/ })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -41,6 +52,7 @@ test("signed-in guide respects the learning shell", async ({ page, context }) =>
   await expect(page).toHaveURL(/module=10&topic=1(?:#lesson-top)?$/);
   await expect(page.getByRole("heading", { name: "Applications & production mindset" })).toBeVisible();
   await page.locator("html").evaluate(el => el.classList.add("dark"));
+  await openPart(page,"Vận hành");
   await expect(page.getByRole("region", { name: "Sơ đồ toàn module" }).getByRole("img")).toBeVisible();
   await page.screenshot({ path: "test-results/guide-dark-deep-"+page.viewportSize()?.width+".png", fullPage: true });
 });
@@ -48,7 +60,7 @@ test("signed-in guide respects the learning shell", async ({ page, context }) =>
 test("all eleven Archify modules render and the worked example can be copied", async ({ page, context }, info) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   for (const id of ["00", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "10"]) {
-    await page.goto(`/guest/ai-engineering?module=${id}&topic=1`);
+    await page.goto(`/guest/ai-engineering?module=${id}&topic=1#ai-steps`);
     const figure = page.getByRole("region", { name: "Sơ đồ toàn module" });
     await expect(figure.getByRole("img")).toBeVisible();
     await figure.getByRole("img").scrollIntoViewIfNeeded();
@@ -56,14 +68,14 @@ test("all eleven Archify modules render and the worked example can be copied", a
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (["G5", "G9"].includes(id)) await figure.screenshot({ path: info.outputPath(`archify-${id}.png`) });
   }
-  await page.goto("/guest/ai-engineering?module=G1&topic=1");
+  await page.goto("/guest/ai-engineering?module=G1&topic=1#ai-example");
   await page.getByRole("button", { name: "Sao chép ví dụ" }).click();
   await expect(page.getByRole("button", { name: "Đã sao chép" })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("She go to school every day.");
 });
 
 test("diagram preview opens a readable in-app viewer without a new tab", async ({ page, context }, info) => {
-  await page.goto("/guest/ai-engineering?module=00&topic=1");
+  await page.goto("/guest/ai-engineering?module=00&topic=1#ai-steps");
   const originalUrl = page.url();
   const preview = page.getByRole("button", { name: /Mở sơ đồ LLM:/ });
   await preview.click();
@@ -103,14 +115,18 @@ test("diagram preview opens a readable in-app viewer without a new tab", async (
 test("beginner-first lesson preserves technical material and conceals challenge answers", async ({ page }, info) => {
   await page.goto("/guest/ai-engineering?module=G9&topic=6");
   const scenario = page.locator("#ai-scenario");
+  await expect(scenario).toBeVisible();
   await expect(scenario).toContainText("chỉ 2 đoạn liên quan");
+  await openPart(page,"Lý thuyết");
   await expect(page.locator("#ai-theory")).toContainText("MRR");
   const theory = page.getByText("Đọc thêm: Lý thuyết chuyên sâu", { exact: true });
   await expect(theory.locator("..")).not.toHaveAttribute("open", "");
   await theory.click();
   await expect(theory.locator("..")).toHaveAttribute("open", "");
+  await openPart(page,"Vận hành");
   await page.getByText("Đọc thêm: Luồng kỹ thuật từng bước", { exact: true }).click();
   await expect(page.locator("#ai-steps ol").last()).toBeVisible();
+  await openPart(page,"Thử thách");
   const challenge = page.locator("#ai-challenge");
   await expect(challenge.getByRole("heading", { name: "Câu hỏi nâng cao" })).toBeVisible();
   await expect(challenge).toContainText("user B");
@@ -126,6 +142,7 @@ test("beginner-first lesson preserves technical material and conceals challenge 
   await expect(challenge.getByText(/Dừng việc trả chunk/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await challenge.screenshot({ path: info.outputPath("challenge.png") });
+  await openPart(page,"Bài toán");
   await scenario.scrollIntoViewIfNeeded();
   await page.screenshot({ path: info.outputPath("beginner-first.png") });
   await page.getByRole("link", { name: "Bài tiếp theo" }).click();
@@ -150,7 +167,7 @@ test("Agent production guide explains stopping, validation and trace debugging",
   await production.getByRole("heading", { name: /Max iterations/ }).scrollIntoViewIfNeeded();
   await page.screenshot({ path: info.outputPath("agent-max-iterations.png") });
   for (let topic = 2; topic <= 8; topic++) {
-    await page.goto("/guest/ai-engineering?module=G4&topic="+topic);
+    await page.goto("/guest/ai-engineering?module=G4&topic="+topic+"#ai-production");
     await expect(page.locator("#ai-production h3")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
@@ -163,7 +180,7 @@ test("Agent production guide explains stopping, validation and trace debugging",
 test("every module has question-led deeper explanations with a separate follow-up answer", async ({ page }, info) => {
   const modules = ["00","G1","G2","G3","G4","G5","G6","G7","G8","G9","10"];
   for (const id of modules) {
-    await page.goto("/guest/ai-engineering?module="+id+"&topic=1");
+    await page.goto("/guest/ai-engineering?module="+id+"&topic=1#ai-deep-dive");
     const ladder = page.locator("#ai-deep-dive");
     await expect(ladder.getByRole("heading",{ name: "Hỏi sâu để hiểu bản chất"})).toBeVisible();
     const first=ladder.locator("details").nth(0);
@@ -191,7 +208,7 @@ test("topic-specific diagrams render for every lesson on desktop, tablet and pho
   const titles = new Set<string>();
   for (const [module, count] of modules) {
     for (let topic=1; topic<=count; topic++) {
-      await page.goto(`/guest/ai-engineering?module=${module}&topic=${topic}`);
+      await page.goto(`/guest/ai-engineering?module=${module}&topic=${topic}#ai-steps`);
       const figure=page.locator('figure[aria-labelledby="topic-diagram-title"]');
       await expect(figure).toBeVisible();
       const h=figure.locator("#topic-diagram-title");
@@ -228,7 +245,7 @@ test("topic diagrams stay readable in dark mode with large text on narrow and la
   await page.emulateMedia({reducedMotion:"reduce"});
   for (const viewport of [{width:375,height:667},{width:667,height:375}]) {
     await page.setViewportSize(viewport);
-    await page.goto("/guest/ai-engineering?module=00&topic=2");
+    await page.goto("/guest/ai-engineering?module=00&topic=2#ai-steps");
     await expect(page.locator("html")).toHaveAttribute("data-text-size","L");
     await expect(page.locator("html")).toHaveClass(/dark/);
     const comp=page.getByRole("region",{name:"Ví dụ trực quan: trước và sau compact"});
@@ -241,37 +258,44 @@ test("topic diagrams stay readable in dark mode with large text on narrow and la
 });
 
 test("MCP lessons teach the published 2026-07-28 revision and label legacy concepts", async ({ page }, info) => {
-  await page.goto("/guest/ai-engineering?module=G3&topic=3");
+  await page.goto("/guest/ai-engineering?module=G3&topic=3#ai-steps");
   await expect(page.locator("#ai-steps")).toContainText("server/discover");
   await expect(page.locator('figure[aria-labelledby="topic-diagram-title"]')).toContainText("Không còn initialize");
   await page.getByRole("link",{name:"Bài tiếp theo"}).click();
   await expect(page).toHaveURL(/module=G3&topic=4/);
+  await openPart(page,"Lý thuyết");
   await expect(page.locator("#ai-theory")).toContainText("Roots");
   await expect(page.locator("#ai-theory")).toContainText("Sampling");
   await expect(page.locator("#ai-theory")).toContainText("deprecated");
+  await openPart(page,"Cập nhật MCP");
+  await expect(page.locator("#ai-mcp-version")).toBeVisible();
   await expect(page.locator("#ai-mcp-version")).toContainText("Elicitation · client · Active");
   await expect(page.locator("#ai-mcp-version")).toContainText("Roots · client · Deprecated");
   await expect(page.locator("#ai-mcp-version")).toContainText("Sampling · client · Deprecated");
+  await openPart(page,"Vận hành");
   const graph=page.locator('figure[aria-labelledby="topic-diagram-title"]');
   await expect(graph.getByText("Deprecated · không áp dụng mới",{exact:true})).toBeVisible();
   await expect(graph.getByText("input_required",{exact:true})).toHaveCount(2);
   await expect(graph.getByText("input_required",{exact:true}).first()).toBeVisible();
   await expect(graph).toContainText("inputResponses");
+  await openPart(page,"Ví dụ");
   await expect(page.locator("#ai-example pre").first()).toContainText("elicitation/create");
+  await openPart(page,"Nguồn & checkpoint");
   await page.locator("#ai-module-sources summary").click();
   await expect(page.getByRole("link",{name:/MCP · Deprecated features/})).toHaveAttribute("href","https://modelcontextprotocol.io/specification/2026-07-28/deprecated");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await openPart(page,"Vận hành");
   await graph.getByText("Deprecated · không áp dụng mới",{exact:true}).scrollIntoViewIfNeeded();
   await page.screenshot({path:info.outputPath("mcp-deprecations.png")});
   for (const [m,t] of [["G7",4],["G8",3],["G9",5]]) {
-    await page.goto(`/guest/ai-engineering?module=${m}&topic=${t}`);
+    await page.goto(`/guest/ai-engineering?module=${m}&topic=${t}#ai-source-freshness`);
     await expect(page.locator("#ai-source-freshness")).toContainText("Case thực tế: tài liệu MCP bị lỗi thời");
     await expect(page.getByRole("link",{name:/Xem case MCP đã sửa/})).toBeVisible();
   }
 });
 
 test("Prompting explains capitalization, exact data case and controlled A/B", async ({page},info)=>{
-  await page.goto("/guest/ai-engineering?module=G1&topic=1");
+  await page.goto("/guest/ai-engineering?module=G1&topic=1#ai-capitalization");
   const cap=page.locator("#ai-capitalization");
   await expect(cap.getByRole("heading",{name:/Capitalization/})).toBeVisible();
   await expect(cap).toContainText("overtrigger");
@@ -295,6 +319,7 @@ test("Anthropic audit lists individually reviewed sources and linked lessons", a
   await audit.getByRole("heading").scrollIntoViewIfNeeded();
   await page.screenshot({ path:info.outputPath("anthropic-audit.png") });
   await audit.getByRole("link",{name:"G9 · Bài 1",exact:true}).first().click();
+  await expect(page.locator("#ai-anthropic")).toBeVisible();
   await expect(page.locator("#ai-anthropic")).toContainText("Contextual Retrieval");
 });
 
@@ -344,4 +369,55 @@ test("approved comparison switches content for both prompt order and citation mo
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     await page.screenshot({path:info.outputPath("comparison-"+item.module+"-dark.png")});
   }
+});
+
+test("lesson menu shows one focused part, preserves deep links, keyboard, history and in-part progress", async ({page}, info) => {
+  await page.goto("/guest/ai-engineering?module=G1&topic=1");
+  const menu=page.getByRole("navigation",{name:"Trong bài học"});
+  const visibleParts=page.locator("[data-lesson-part]:visible");
+  const active=menu.locator('a[aria-current="location"]');
+  await expect(active).toHaveText("Bài toán");
+  await expect(visibleParts).toHaveCount(1);
+  await expect(page.locator("#ai-scenario")).toBeVisible();
+  await expect(page.locator("#ai-theory")).toBeHidden();
+  await expect(page.locator("#ai-anthropic")).toBeHidden();
+  const theory=menu.getByRole("link",{name:"Lý thuyết",exact:true});
+  await theory.focus();
+  await page.keyboard.press("Enter");
+  await expect(active).toHaveText("Lý thuyết");
+  await expect(page).toHaveURL(/#ai-theory$/);
+  await expect(page.locator("#ai-theory")).toBeVisible();
+  await expect(page.locator("#ai-scenario")).toBeHidden();
+  await expect(visibleParts).toHaveCount(1);
+  await page.getByRole("navigation",{name:"Phần trước và phần tiếp theo"}).getByRole("link",{name:/Phần tiếp theo Vận hành/}).click();
+  await expect(active).toHaveText("Vận hành");
+  await expect(page.locator("#ai-steps")).toBeVisible();
+  await expect(page.locator("#ai-theory")).toBeHidden();
+  await expect(active).toBeFocused();
+  await page.goBack();
+  await expect(active).toHaveText("Lý thuyết");
+  await page.goForward();
+  await expect(active).toHaveText("Vận hành");
+  await page.reload();
+  await expect(active).toHaveText("Vận hành");
+  await openPart(page,"So sánh 2 cách");
+  await expect(page.locator("#ai-compare")).toBeVisible();
+  await expect(visibleParts).toHaveCount(1);
+  await openPart(page,"Hỏi sâu");
+  await page.getByRole("link",{name:/Đọc thêm các nguồn chính thức/}).click();
+  await expect(active).toHaveText("Nguồn & checkpoint");
+  await expect(page.locator("#ai-module-sources")).toBeVisible();
+  await expect(visibleParts).toHaveCount(1);
+  await openPart(page,"Lý thuyết");
+  await menu.scrollIntoViewIfNeeded();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  const touch=await menu.locator("a").evaluateAll(els=>els.every(el=>el.getBoundingClientRect().height>=44));
+  expect(touch).toBe(true);
+  await page.screenshot({path:info.outputPath("lesson-menu.png")});
+  await page.locator("html").evaluate(el=>el.classList.add("dark"));
+  await page.screenshot({path:info.outputPath("lesson-menu-dark.png")});
+  await page.getByRole("navigation",{name:"Chọn chủ đề"}).getByRole("link",{name:/Chủ đề 2:/}).click();
+  await expect(active).toHaveText("Bài toán");
+  await expect(menu.getByRole("link",{name:"So sánh 2 cách"})).toHaveCount(0);
+  await expect(visibleParts).toHaveCount(1);
 });
