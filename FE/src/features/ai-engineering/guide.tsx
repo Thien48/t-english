@@ -19,6 +19,7 @@ import { LessonSections, type LessonPart } from "./lesson-sections";
 import { CopyExample } from "./copy-example";
 import { AttentionNote } from "./concept-note";
 import { BankExamples } from "./bank-examples";
+import { ProductionLab, hasProductionLab, claudePracticePath } from "./production-labs";
 import { guideHref } from "./routes";
 export { guideHref } from "./routes";
 import styles from "./guide.module.css";
@@ -64,6 +65,7 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
       <p>Học từ một bài toán thật, hiểu từng khái niệm rồi đi sâu vào cách xây hệ thống AI. Mỗi bài có ví dụ T-English, sơ đồ, kỹ thuật chi tiết và chuỗi câu hỏi đào sâu qua tình huống doanh nghiệp.</p>
       <div className={styles.stats}><span>{sections.length} module</span><span>{total} chủ đề</span><span>{content.refs.length} nguồn đọc sâu</span><span>{sections.length} sơ đồ Archify</span></div>
     </header>
+    <Link className={styles.practiceEntry} href={claudePracticePath}><div><strong>Claude Certification · Thực chiến</strong><p>Lộ trình ôn riêng · 5 hướng năng lực · Bài mô phỏng và Python lab</p></div><ArrowRight size={22} aria-hidden="true"/></Link>
     <h2>Mục lục</h2>
     <div className={styles.catalog}>
       {sections.map(section => <Link className={styles.moduleLink} href={guideHref(section.n)} key={section.n}>
@@ -173,6 +175,7 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
         <a className={styles.textLink} href="#ai-module-sources">Đọc thêm các nguồn chính thức của module ↓</a>
       </section>) },
     ...(hasAnthropicAddition(section.n, topic) ? [{ id: "ai-anthropic", label: "Bổ sung Anthropic", body: (<AnthropicLesson module={section.n} topic={topic} />) }] : []),
+    ...(hasProductionLab(section.n, topic) ? [{ id: "ai-practice", label: "Thực chiến", body: (<ProductionLab module={section.n} topic={topic} />) }] : []),
     ...(comparisonId ? [{ id: "ai-compare", label: "So sánh 2 cách", body: (<AnthropicComparison id={comparisonId} />) }] : []),
     ...(showFreshness ? [{ id: "ai-source-freshness", label: "Kiểm chứng nguồn", body: (<section className={styles.productionStudy} id="ai-source-freshness">
         <p className={styles.kicker}>Bài học từ quá trình xây cẩm nang · Source freshness</p>

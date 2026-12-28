@@ -191,3 +191,24 @@ describe("AI engineering guide", () => {
     expect(guideHref("G9", 2)).toBe("/ai-engineering?module=G9&topic=2");
   });
 });
+
+import productionLabs from "@/features/ai-engineering/production-labs.json";
+
+describe("public Claude production labs", () => {
+  it("links each independent worked scenario to a real lesson and public sources", () => {
+    expect(productionLabs.labs).toHaveLength(10);
+    expect(new Set(productionLabs.labs.map(lab => lab.id)).size).toBe(10);
+    for (const lab of productionLabs.labs) {
+      expect(resolveGuide({ module: lab.module, topic: String(lab.topic) })).toBeTruthy();
+      expect(lab.flow.length).toBeGreaterThanOrEqual(4);
+      expect(lab.fixture.length).toBeGreaterThan(30);
+      expect(lab.result.length).toBeGreaterThan(30);
+      expect(lab.question.length).toBeGreaterThan(30);
+      expect(lab.lab).toContain("Python");
+      for (const [, href] of lab.sources) {
+        expect(new URL(href).protocol).toBe("https:");
+        expect(new URL(href).hostname).not.toContain("skilljar");
+      }
+    }
+  });
+});

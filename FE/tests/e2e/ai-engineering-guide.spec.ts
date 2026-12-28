@@ -584,3 +584,44 @@ test("AI is a separate course with canonical URLs, old bookmarks, and no languag
   await expect(page).toHaveURL(/\/ai-engineering$/);
   await expect(page.locator("[data-ai-engineering-shell]")).toBeVisible();
 });
+
+test("separate Claude practice roadmap switches tracks and opens linked lab in the existing lesson", async ({ page }, info) => {
+  await page.goto("/ai-engineering");
+  await page.getByRole("link", { name: /Claude Certification · Thực chiến/ }).click();
+  await expect(page).toHaveURL(/\/ai-engineering\/claude-practice$/);
+  const tracks = page.getByRole("navigation", { name: "Hướng năng lực Claude" });
+  await expect(tracks.getByRole("link")).toHaveCount(5);
+  await expect(tracks.getByRole("link", { name: "Developer · Foundations" })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("link", { name: /Stream bị ngắt/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /SLO và trace/ })).toHaveCount(0);
+  await tracks.getByRole("link", { name: "Developer · Professional" }).click();
+  await expect(page).toHaveURL(/track=developer-professional$/);
+  await expect(tracks.getByRole("link", { name: "Developer · Professional" })).toHaveAttribute("aria-current", "page");
+  await page.screenshot({ path: info.outputPath("claude-practice-catalog.png"), fullPage: true });
+  await page.getByRole("link", { name: /SLO và trace/ }).click();
+  await expect(page).toHaveURL(/module=G7&topic=4#ai-practice$/);
+  const panel = page.locator("#ai-practice");
+  await expect(panel).toBeVisible();
+  await expect(panel).toContainText("valid outcome=92%");
+  await expect(panel.getByText(/Python lab · Tiêu chí nghiệm thu/)).toBeVisible();
+  await expect(panel.getByText(/Không nếu quality floor/)).not.toBeVisible();
+  await panel.getByText("Tự suy nghĩ trước · Xem hướng giải", { exact: true }).click();
+  await expect(panel.getByText(/Không nếu quality floor/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: info.outputPath("claude-practice-lesson.png"), fullPage: true });
+  await panel.getByRole("link", { name: "Về lộ trình luyện Claude" }).click();
+  await expect(page).toHaveURL(/\/ai-engineering\/claude-practice$/);
+});
+
+test("each original lab is associated with a reachable topic and source", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "Visit all labs once; track navigation is covered across devices");
+  for (const [module, topic, lab] of [["00",6,"L01"],["G6",2,"L02"],["G4",3,"L03"],["G7",4,"L04"],["G6",4,"L05"],["G5",3,"L06"],["G7",3,"L07"],["G3",5,"L08"],["G9",6,"L09"],["G2",7,"L10"]] as const) {
+    await page.goto(`/ai-engineering?module=${module}&topic=${topic}#ai-practice`);
+    const panel = page.locator("#ai-practice");
+    await expect(panel).toBeVisible();
+    await expect(panel.getByRole("heading", {name: new RegExp(lab)})).toBeVisible();
+    await expect(panel.getByRole("link", {name:/Claude|Anthropic|AWS/}).first()).toBeVisible();
+    await expect(panel.getByText("Tự suy nghĩ trước · Xem hướng giải")).toBeVisible();
+    await expect(page.locator("[data-lesson-part]:not([hidden])")).toHaveCount(1);
+  }
+});

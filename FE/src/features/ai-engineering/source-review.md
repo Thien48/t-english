@@ -18,3 +18,8 @@ Các bài thực hành dùng SDK phiên bản cũ vẫn có giá trị để đ�
 - Chỉ bổ sung khái niệm thiếu khi có nguồn gốc, flow, ví dụ độc lập, câu hỏi và cách thực hành kiểm chứng. Phân biệt nguyên lý chung với API/model/revision riêng.
 - Nếu nguồn không đồng nhất với bài hiện tại, giữ nội dung cũ, mô tả chính xác sự khác biệt và hỏi người học xác nhận trước khi chỉnh claim. Nếu nguồn chưa truy cập được, ghi chưa kiểm.
 - `anthropic-coverage.json` liệt kê 73 nguồn đã tải và phần kỹ thuật liên quan được rà soát: 29 bài bổ sung, 2 nguồn có khác biệt đã được người học xác nhận trình bày song song, 4 nguồn đọc thêm. Không phải toàn bộ website Anthropic hay tất cả model-specific/API reference.
+
+## Production lab extension (2026-12-28)
+- `production-labs.json`: original teaching scenarios based on public technical docs, keyed to existing lessons. Ten worked cases, synthetic fixtures and proposed acceptance tests. No partner-only course text, exam items, restricted quiz answers or results are included. Not official certification training and not evidence of model tests.
+- Public source review includes Claude streaming and API errors (mid-stream failure/terminal event, retry headers and spend-cap distinctions), rate limits, OpenTelemetry content modes, evaluation reliability, Claude Code subagents/features, workload identity, and AWS ADRs. Dates are scoped to the lab source review, not changes to the MCP audit.
+- The public Academy API course advertises upcoming retirement and four replacement courses. Link to its current description instead of promising a fixed curriculum or compatibility.

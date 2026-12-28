@@ -310,3 +310,18 @@
 .bankMechanism { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: var(--space-3); }
 .bankMechanism ol { list-style: decimal; margin: 0; padding-inline-start: 22px; display: grid; gap: 6px; }
 .bankMechanism a { color: var(--accent); }
+
+/* Separate certification-oriented practice index; full labs live in their related lessons. */
+.practiceEntry { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: clamp(14px, 2.5vw, 20px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-panel); color: var(--text); text-decoration: none; transition: background var(--duration-fast), border-color var(--duration-fast); }
+.practiceEntry strong { color: var(--accent); font-weight: var(--weight-strong); }
+.practiceEntry p { color: var(--muted); margin-top: 4px; font-size: var(--text-secondary); }
+.practiceEntry svg { flex: none; color: var(--accent); }
+.practiceEntry:hover { border-color: var(--accent); background: var(--soft); }
+.practiceTracks { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit,minmax(min(100%, 145px),1fr)); }
+.practiceTracks a { min-height: 48px; display: grid; place-items: center; text-align: center; background: var(--detail); border: 1px solid var(--line); border-radius: var(--radius-control); color: var(--text); text-decoration: none; padding: 8px; font-size: var(--text-secondary); font-weight: var(--weight-medium); }
+.practiceTracks a[aria-current="page"] { background: var(--action); border-color: var(--action); color: var(--on-action); font-weight: var(--weight-strong); }
+.practiceTracks a:not([aria-current]):hover { background: var(--soft); border-color: var(--accent); }
+@media(max-width:480px) { .practiceTracks { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(prefers-reduced-motion:reduce) { .practiceEntry { transition: none; } }
+.practiceTracks + h3 { margin-top: var(--space-4); font-weight: var(--weight-strong); }
+@media(max-width:480px) { .practiceTracks > a:last-child:nth-child(odd) { grid-column: 1 / -1; } }
