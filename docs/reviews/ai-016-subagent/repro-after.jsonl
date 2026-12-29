@@ -1,0 +1,18 @@
+{"id":"F1","modelCalls":1,"spent":100000,"costAfterCrash":0,"turnsAfterCrash":0,"recordedCost":100000,"recordedTurns":1}
+{"id":"control","command":"rm FE/db/migration/V1__create_ipa_sounds.sql","checksOnly":false,"verdict":"deny"}
+{"id":"control","command":"rm -rf FE","checksOnly":true,"verdict":"deny"}
+{"id":"F2","command":"git status # don't edit\nrm FE/db/migration/V1__create_ipa_sounds.sql","checksOnly":false,"verdict":"deny"}
+{"id":"F2","command":"git status # don't edit\nrm -rf FE","checksOnly":true,"verdict":"deny"}
+{"id":"F3","command":"perl -pi -e 's/a > b/c/' FE/db/migration/V1__create_ipa_sounds.sql","checksOnly":false,"verdict":"deny"}
+{"id":"F3","command":"rm 2>/dev/null FE/db/migration/V1__create_ipa_sounds.sql","checksOnly":false,"verdict":"deny"}
+{"id":"F4","command":"sed -I '' s/a/b/ FE/db/migration/V1__create_ipa_sounds.sql","checksOnly":false,"verdict":"deny"}
+{"id":"F4","command":"ls FE/db/migration/*.sql | xargs sed -i '' s/a/b/","checksOnly":false,"verdict":"deny"}
+{"id":"F5","command":"rm FE/db/migration/*.sql FE/db/migration/V999__new.sql","checksOnly":false,"verdict":"deny"}
+{"id":"F5","command":"cd FE/db/migration && git checkout main -- .","checksOnly":false,"verdict":"deny"}
+{"id":"F6","command":"node harness/evidence-manifest.mjs \"--write\"","checksOnly":true,"verdict":"deny"}
+{"id":"F6","command":"npx --no-install eslint . \"--fix\"","checksOnly":true,"verdict":"deny"}
+{"id":"control","value":"password=example","stored":false}
+{"id":"F7","value":"mật khẩu: Hunter2!","stored":false}
+{"id":"F7","value":"aws_secret_access_key=wJalrXUtnFEMI","stored":false}
+{"id":"F7","value":"postgres://app:S3cret@db/x","stored":false}
+{"id":"F8","fullHasTail":true,"escalates":false,"compactHasTail":true}

@@ -27,10 +27,10 @@ Chín mục của AI-016 (năm mục còn lại đã nộp trước đó và đa
 | Mã | Nhận xét | Tình trạng |
 | --- | --- | --- |
 | A04 | Quyền chỉ đọc chưa đủ chặt | Đã sửa: ba reviewer không còn shell, `verifier` chỉ chạy lệnh kiểm tra, vai `verify` không giao cho Codex |
-| A06 | Bash vẫn ghi đè được migration | Đã sửa: hook chặn lệnh shell ghi migration, `verify.mjs` so SHA-256 |
-| A07 | Thiếu trace chứng minh tách ngữ cảnh và phiên chính kiểm lại | Chưa làm |
+| A06 | Bash vẫn ghi đè được migration | Đã sửa: hook tách lệnh shell thành từng từ rồi chặn lệnh ghi, `verify.mjs` so SHA-256; các cách lọt hook do subagent tìm ra (F2–F5) đã có test |
+| A07 | Thiếu trace chứng minh tách ngữ cảnh và phiên chính kiểm lại | Đã có [trace và bảng kiểm lại](reviews/ai-016-subagent/README.md); 8 phát hiện đều tái hiện được, đã sửa và có test |
 | AG 01 | Agent chưa hơn workflow cố định | Chưa làm, cần bộ kịch bản mới |
-| AG 05 | Đếm ký tự, nén mất IPA/CEFR | Đã sửa, chưa đo lại bằng model thật |
+| AG 05 | Đếm ký tự, nén mất IPA/CEFR | Đã sửa, chưa đo lại bằng model thật; ghi chú bộ nhớ được giữ nguyên khi nén (F8) |
 
 ## Review bảo mật (tự review, chưa có người độc lập)
 

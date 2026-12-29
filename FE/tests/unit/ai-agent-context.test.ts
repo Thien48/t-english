@@ -79,3 +79,10 @@ it("estimates prompt growth close to, and not below, the tokens recorded in a li
   expect(estimated).toBeGreaterThanOrEqual(grew);
   expect(estimated).toBeLessThan(grew * 1.25);
 });
+
+it("keeps a whole memory note when its read is compacted", () => {
+  const value = "n".repeat(390) + "TAIL";
+  const older = { ...state, records: [record("memory_read", JSON.stringify({ entries: [{ key: "k", value }] })), state.records[0], state.records[3]] };
+  const compact = results(userPrompt(older, Math.ceil(estimateTokens(userPrompt(older)!) / 0.75) - 1));
+  expect(compact[0]).toEqual({ name: "memory_read", status: "ok", facts: "k=" + value });
+});

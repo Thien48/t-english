@@ -779,3 +779,4 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 
 - Commit trên `wip/ai-016`, nền `3f52322`. AG05: ngân sách theo token, dòng rút gọn giữ IPA/CEFR/nghĩa. A06: hook chặn lệnh shell ghi migration, `verify.mjs` so SHA-256. A04: ba reviewer bỏ shell, `verifier` chỉ chạy lệnh kiểm tra, `verify` không giao cho Codex. Kèm bản sửa trường `reason` thừa và báo cáo pass^3 10/10.
 - Test AI 447 đạt, 15 bỏ qua (cần bật); test harness 32/32; typecheck, eslint phần liên quan đạt. `harness/verify.mjs` còn 2 link hỏng có từ trước (arch-002, p01). Chưa chạy: toàn bộ unit test, build, e2e, model thật, hook `--checks-only` trong một subagent thật.
+- A07: subagent review chỉ đọc trên `65e9cb3`, 8/8 phát hiện tái hiện được và đã sửa: `docs/reviews/ai-016-subagent/README.md`. Test AI 483 đạt, 15 bỏ qua; harness 32/32; typecheck, eslint liên quan đạt. Chưa chạy: toàn bộ unit test, build, e2e, model thật.

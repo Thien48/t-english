@@ -51,6 +51,8 @@ it("upserts one private entry, replacing its source and runtime date", () => {
 it.each([
   { key: "dbPassword" }, { key: "API_KEY" }, { key: "refreshToken" }, { value: "Bearer demo-secret-123" },
   { value: "sk-demo12345678" }, { value: "-----BEGIN RSA PRIVATE KEY-----" }, { source: "access_token=demo" },
+  { value: "mật khẩu: Hunter2!" }, { value: "Mật khẩu: Hunter2!".normalize("NFD") }, { value: "mat khau la Hunter2" }, { value: "contraseña: Hunter2" }, { value: "pwd=Hunter2" },
+  { value: "aws_secret_access_key=wJalrXUtnFEMI" }, { value: "postgres://app:S3cret@db/x" },
 ])("refuses credentials without repeating the input", fields => {
   const result = owner().call("memory_write", { ...note, ...fields });
   expect(result.isError).toBe(true);
@@ -91,3 +93,8 @@ it("bounds value length and new keys while allowing updates at capacity", () => 
   expect(memory.call("memory_write", { ...note, key: "0", value: "Updated." }).isError).toBe(false);
   expect(JSON.parse(memory.call("memory_read", {}).text).entries).toHaveLength(24);
 });
+
+it.each(["Nhầm nghĩa của từ mật khẩu và khóa.", "Spells secret as secrit.", "Read https://example.com/a:b about articles."])(
+  "still stores the study note %s", value => {
+    expect(owner().call("memory_write", { ...note, value }).isError).toBe(false);
+  });

@@ -3,7 +3,7 @@
 ## AI-016 (2026-12-26)
 
 - Completed on `wip/ai-016`, committed and pushed at the owner's request. Docs: `docs/plans/agent-g4/`, `docs/ai-agent-checklist.md`.
-- Grader (2026-12-29): 9 items met, 5 need work. A04, A06, AG05 and the extra `reason` field are fixed and pushed to `wip/ai-016` at the owner's request. Open: A07 (subagent trace with parent check), AG01 (scenarios where an agent can beat the fixed workflow), a live rerun of compaction.
+- Grader (2026-12-29): 9 items met, 5 need work. A04, A06, AG05 and the extra `reason` field are fixed and pushed to `wip/ai-016` at the owner's request. A07 evidence and its eight fixes: `docs/reviews/ai-016-subagent/README.md`. Open: AG01 (scenarios where an agent can beat the fixed workflow), a live rerun of compaction.
 
 
 - 2026-12-25, writing-correction 1.2.0 re-evaluated (uncommitted on wip/ai-010): trigger 1.00/1.00, outcome-v2 30/30 vs 28/30, behaviour 7/8 plus one follow-up. V3 review covers 1.1.0 only. Portal G2 links still point at 38afa34.

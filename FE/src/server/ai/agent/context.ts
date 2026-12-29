@@ -59,7 +59,7 @@ function keyFacts(record: ToolRecord): string {
       if (!Array.isArray(result.entries)) return "";
       return result.entries.map(entry => {
         const { key, value } = object(entry);
-        return brief(key, 80) + "=" + brief(value, 60);
+        return brief(key, 80) + "=" + brief(value, 400);
       }).join(", ");
     }
     default: return brief(record.text);

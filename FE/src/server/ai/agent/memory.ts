@@ -19,6 +19,9 @@ const definitions = [
 ];
 
 const credential = /password|passwd|passphrase|api[\s_-]*key|token|private[\s_-]*key|client[\s_-]*secret|authorization\s*:|\bbearer\s+\S|\b(?:sk[-_]|gh[pousr]_|github_pat_|xox[baprs]-|AKIA|ASIA|AIza)[\w-]{8,}|\beyJ[\w-]+\.[\w-]+\.[\w-]+/i;
+// Named secrets in the learners' languages (with or without accents), and a password inside a URL.
+const namedSecret = /(?:m[aậ]t\s*kh[aẩ]u|contrase[nñ]a|clave\s+(?:secreta|privada)|\bpwd|\bpass(?:code)?|secret(?:[\s_-]*(?:access[\s_-]*)?key)?|access[\s_-]*key(?:[\s_-]*id)?|credentials?)\s*(?:[:=]|\bl[aà]\b|\bes\b|\bis\b)\s*\S|[a-z][a-z\d+.-]*:\/\/[^\s/:@]*:[^\s/@]+@/iu;
+const secret = (field: string) => { const text = field.normalize("NFC"); return credential.test(text) || namedSecret.test(text); };
 const refusal = "Remove credentials from the note and use a learning observation and its source.";
 const fail = (text: string) => ({ isError: true, text });
 const ok = (data: unknown) => ({ isError: false, text: JSON.stringify(data) });
@@ -36,7 +39,7 @@ function load(file: string): Entry[] {
     const stat = fstatSync(fd);
     if (!stat.isFile() || stat.nlink !== 1 || stat.size > 128_000) throw new Error();
     const entries = entriesSchema.parse(JSON.parse(readFileSync(fd, "utf8")));
-    if (entries.some(entry => [entry.key, entry.value, entry.source].some(field => credential.test(field)))) throw new Error();
+    if (entries.some(entry => [entry.key, entry.value, entry.source].some(secret))) throw new Error();
     return entries;
   } catch {
     throw new MemoryError("The memory file is damaged. Ask the user to restore it before retrying.");
@@ -83,13 +86,13 @@ export function createMemoryTools(directory: string, userId: string): ToolSet {
           const parsed = readArgs.safeParse(args);
           if (!parsed.success) return fail("Use only the optional memory key (1–80 characters).");
           const { key } = parsed.data;
-          if (key && credential.test(key)) return fail(refusal);
+          if (key && secret(key)) return fail(refusal);
           const entries = load(file);
           return ok({ entries: key ? entries.filter(entry => entry.key === key) : entries });
         }
         const parsed = writeArgs.safeParse(args);
         if (!parsed.success) return fail("Provide only a key (1–80 characters), value (1–400), and source (1–120).");
-        if (Object.values(parsed.data).some(field => credential.test(field))) return fail(refusal);
+        if (Object.values(parsed.data).some(secret)) return fail(refusal);
         mkdirSync(directory, { recursive: true, mode: 0o700 });
         if (!lstatSync(directory).isDirectory()) return fail("Ask the user to check the memory directory.");
         return ok(upsert(file, parsed.data));

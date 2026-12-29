@@ -80,3 +80,35 @@ it.each(["{", '{"version":1}', '{"exit":{"reason":"made_up"}}'])("keeps a damage
   expect(readFileSync(stateFile(), "utf8")).toBe(damaged);
   expect(provider.calls).toHaveLength(1);
 });
+
+it("counts the turn and its worst-case cost when the process dies during a model call", async () => {
+  const first = setup(escalate);
+  const write = checkpoint.writeCheckpoint;
+  const failure = vi.spyOn(checkpoint, "writeCheckpoint").mockImplementation((root, state, create) => {
+    if (first.provider.calls.length === 1) throw new Error("Power lost during the call");
+    write(root, state, create);
+  });
+  await expect(runAgent(first.deps, first.tools, first.options)).rejects.toThrow("Power lost");
+  failure.mockRestore();
+  const saved = checkpoint.loadCheckpoint(directory, runId);
+  expect(saved.turns).toBe(1);
+  expect(saved.costMicroUsd).toBeGreaterThanOrEqual(first.deps.ledger.snapshot().totalSpentMicroUsd);
+  expect(saved.costMicroUsd).toBeGreaterThan(0);
+
+  const second = setup(escalate);
+  const { state } = await resume(second.deps, second.tools, second.options);
+  expect(state.turns).toBe(2);
+  expect(state.costMicroUsd).toBe(saved.costMicroUsd + second.deps.ledger.snapshot().totalSpentMicroUsd);
+});
+
+it("makes no model call when the checkpoint cannot be written first", async () => {
+  const { deps, tools, options, provider } = setup(escalate);
+  const write = checkpoint.writeCheckpoint;
+  vi.spyOn(checkpoint, "writeCheckpoint").mockImplementation((root, state, create) => {
+    if (!create) throw new Error("Disk full");
+    write(root, state, create);
+  });
+  await expect(runAgent(deps, tools, options)).rejects.toThrow("Disk full");
+  expect(provider.calls).toHaveLength(0);
+  expect(deps.ledger.snapshot()).toMatchObject({ totalSpentMicroUsd: 0, inflightMicroUsd: 0 });
+});

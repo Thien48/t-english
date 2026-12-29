@@ -1,0 +1,76 @@
+// @vitest-environment node
+// Parent check of the subagent's findings: each case records what the code at 65e9cb3 really does. Nothing here runs a shell command.
+import { appendFileSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterAll, expect, it, vi } from "vitest";
+import * as checkpoint from "@/server/ai/agent/checkpoint";
+import { estimateTokens, userPrompt } from "@/server/ai/agent/context";
+import { resume, runAgent } from "@/server/ai/agent/loop";
+import { createMemoryTools } from "@/server/ai/agent/memory";
+import { createLedger } from "@/server/ai/budget";
+import { createStudyTools } from "@/server/ai/tools/study-tools";
+import { createFakeProvider, fakeReply } from "../support/fake-provider";
+
+vi.mock("@/server/ai/agent/checkpoint", async original => {
+  const actual = await original<typeof import("@/server/ai/agent/checkpoint")>();
+  return { ...actual, writeCheckpoint: vi.fn(actual.writeCheckpoint) };
+});
+const root = path.resolve(__dirname, "../../..");
+const dir = mkdtempSync(path.join(tmpdir(), "ai-016-repro-"));
+afterAll(() => rmSync(dir, { recursive: true, force: true }));
+const out = process.env.REPRO_OUT;
+const log = (id: string, data: object) => { if (out) appendFileSync(out, JSON.stringify({ id, ...data }) + "\n"); };
+
+it("F1 cost and turn after a crash during the call", async () => {
+  const usage = { inputTokens: 40_000, outputTokens: 2_000 };
+  const step = (w: string) => ({ id: w, goal: "g", mistakeIds: [], doneWhen: { type: "word_found", word: w } });
+  const provider = createFakeProvider([
+    fakeReply(JSON.stringify({ type: "plan", steps: [step("cat")] }), usage),
+    fakeReply(JSON.stringify({ type: "escalate", reason: "stop here" }), usage)]);
+  const caps = { runCapMicroUsd: 10_000_000, totalCapMicroUsd: 10_000_000 };
+  const ledger = createLedger(caps);
+  const deps = { provider, ledger, readConfig: () => ({ enabled: true, ...caps }), now: () => 1000,
+    allowedModels: new Set(["claude-sonnet-5-6"]), tracer: { record() {} }, retry: { random: () => 0, sleep: async () => {} } };
+  const tools = createStudyTools({ words: [{ word: "cat" }], sounds: [], storeFile: path.join(dir, "w.json"), allowWrite: false });
+  const options = { directory: dir, runId: "f1", model: "claude-sonnet-5-6", approve: () => false };
+  const real = vi.mocked(checkpoint.writeCheckpoint).getMockImplementation()!;
+  vi.mocked(checkpoint.writeCheckpoint).mockImplementation((r, s, c) => { if (s.turns === 1) throw new Error("crash"); real(r, s, c); });
+  await expect(runAgent(deps, tools, { ...options, costLimitMicroUsd: 1_000_000, input: { goal: "g", mistakes: [] } })).rejects.toThrow("crash");
+  vi.mocked(checkpoint.writeCheckpoint).mockImplementation(real);
+  const saved = checkpoint.loadCheckpoint(dir, "f1");
+  const { state } = await resume(deps, tools, options);
+  log("F1", { modelCalls: provider.calls.length, spent: ledger.snapshot().totalSpentMicroUsd, costAfterCrash: saved.costMicroUsd, turnsAfterCrash: saved.turns, recordedCost: state.costMicroUsd, recordedTurns: state.turns });
+});
+
+it("F2-F6 guard verdicts", async () => {
+  const { decide } = await import(/* @vite-ignore */ path.join(root, ".claude/hooks/guard.mjs"));
+  const name = readdirSync(path.join(root, "FE/db/migration")).find(n => n.startsWith("V1__"))!;
+  const A = `FE/db/migration/${name}`;
+  const cases: [string, string, boolean][] = [
+    ["control", `rm ${A}`, false], ["control", "rm -rf FE", true],
+    ["F2", `git status # don't edit\nrm ${A}`, false], ["F2", "git status # don't edit\nrm -rf FE", true],
+    ["F3", `perl -pi -e 's/a > b/c/' ${A}`, false], ["F3", `rm 2>/dev/null ${A}`, false],
+    ["F4", `sed -I '' s/a/b/ ${A}`, false], ["F4", "ls FE/db/migration/*.sql | xargs sed -i '' s/a/b/", false],
+    ["F5", "rm FE/db/migration/*.sql FE/db/migration/V999__new.sql", false], ["F5", "cd FE/db/migration && git checkout main -- .", false],
+    ["F6", 'node harness/evidence-manifest.mjs "--write"', true], ["F6", 'npx --no-install eslint . "--fix"', true],
+  ];
+  for (const [id, command, checksOnly] of cases)
+    log(id, { command, checksOnly, verdict: decide({ tool_name: "Bash", tool_input: { command }, cwd: root }, undefined, checksOnly)?.decision ?? "allow" });
+});
+
+it("F7 memory filter", () => {
+  const tools = createMemoryTools(path.join(dir, "m"), "learner");
+  for (const value of ["password=example", "mật khẩu: Hunter2!", "aws_secret_access_key=wJalrXUtnFEMI", "postgres://app:S3cret@db/x"])
+    log(value.startsWith("password") ? "control" : "F7", { value, stored: !tools.call("memory_write", { key: "note", value, source: "m1" }).isError });
+});
+
+it("F8 compacted memory note", () => {
+  const record = (name: string, text: string) => ({ stepId: "s", name, signature: "a".repeat(64), text, isError: false });
+  const found = JSON.stringify({ words: [{ word: "cat", definition: "x".repeat(600) }] });
+  const state = JSON.parse(readFileSync(path.join(root, "docs/reviews/ai-016-recovery/multiple-state-final.json"), "utf8"));
+  const s = { ...state, measured: null, records: [record("memory_read", JSON.stringify({ entries: [{ key: "k", value: "n".repeat(196) + "TAIL" }] })), record("find_word", found), record("find_word", found)] };
+  const full = userPrompt(s, 1_000_000)!;
+  const compact = userPrompt(s, Math.ceil(estimateTokens(full) / 0.75) - 1);
+  log("F8", { fullHasTail: full.includes("TAIL"), escalates: compact === null, compactHasTail: compact?.includes("TAIL") ?? null });
+});

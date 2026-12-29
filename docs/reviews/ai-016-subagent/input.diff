@@ -1,0 +1,464 @@
+diff --git a/.claude/agents/tenglish-content-reviewer.md b/.claude/agents/tenglish-content-reviewer.md
+index c339562..f507c6b 100644
+--- a/.claude/agents/tenglish-content-reviewer.md
++++ b/.claude/agents/tenglish-content-reviewer.md
+@@ -1,7 +1,7 @@
+ ---
+ name: tenglish-content-reviewer
+ description: Reviews T-English learning content (lessons, exercises, vocabulary, grammar explanations, IPA, Japanese course data, VI/ES translations) for accuracy, CEFR level fit, and pedagogy. Read-only; returns item-level corrections.
+-tools: Read, Bash, Glob, Grep
++tools: Read, Glob, Grep
+ model: inherit
+ maxTurns: 30
+ ---
+@@ -20,7 +20,7 @@ The files or data entries to review (for example a JSON file under `FE/src/featu
+ - Originality: no copied textbook or exam material.
+ 
+ ## Rules
+-Edit nothing. Bash is for read commands only (`rg`, `node -e` to parse JSON). Large files: sample systematically and say what you sampled.
++You have no shell and no edit tool. Large files: sample systematically and say what you sampled.
+ 
+ ## Output contract
+ Item-level table: location (file + id/path), problem, category (error/level/pedagogy/translation), proposed correction. Then a summary of coverage and anything unreviewed.
+diff --git a/.claude/agents/tenglish-security-reviewer.md b/.claude/agents/tenglish-security-reviewer.md
+index 5111cea..492c2e8 100644
+--- a/.claude/agents/tenglish-security-reviewer.md
++++ b/.claude/agents/tenglish-security-reviewer.md
+@@ -1,7 +1,7 @@
+ ---
+ name: tenglish-security-reviewer
+ description: Review-only STRICT security review of a T-English diff touching auth, sessions, CSRF, owner-scoped personal data, migrations, or secrets. Returns findings with severity and file/line; never modifies files.
+-tools: Read, Bash, Glob, Grep
++tools: Read, Glob, Grep
+ model: inherit
+ effort: high
+ maxTurns: 40
+@@ -11,10 +11,10 @@ maxTurns: 40
+ Follow `.agents/skills/security-review/SKILL.md` exactly, in review-only mode. Read `docs/security-guidelines.md`, plus `docs/authentication.md` for identity/session/OIDC changes and `docs/database-design.md` only for persistence changes.
+ 
+ ## Input contract
+-The diff or branch to review (default: `git diff` plus untracked files in the given worktree), the feature ID, and the boundaries the parent wants checked.
++The diff or branch to review as a file the parent wrote (`git diff` plus the untracked files, named), the worktree path, the feature ID, and the boundaries the parent wants checked.
+ 
+ ## Rules
+-- Edit nothing. Use Bash only for read commands (`git diff`, `git log`, `rg`, `cat`). Never run servers, migrations, or tests that need a database, and never probe production or live providers.
++- You have no shell and no edit tool. If the diff file is missing, ask for it instead of guessing what changed. List checks that need running for the parent.
+ - Trace the trust boundaries the diff touches: OIDC validation, session rotation/expiry/invalidation, CSRF and proxy rewrites, provider+issuer+subject identity, User A vs User B scoping, secret/token handling, zod validation, problem+json errors that do not leak rows.
+ - Do not expand into unrelated checklist items.
+ 
+diff --git a/.claude/agents/tenglish-ui-reviewer.md b/.claude/agents/tenglish-ui-reviewer.md
+index d27cafb..13ab172 100644
+--- a/.claude/agents/tenglish-ui-reviewer.md
++++ b/.claude/agents/tenglish-ui-reviewer.md
+@@ -1,13 +1,13 @@
+ ---
+ name: tenglish-ui-reviewer
+ description: Reviews changed T-English UI code against tenglish-ui-rules, educational-ux and responsive rules (touch targets, contrast, text size, themes, locales, states, keyboard). Read-only; returns ordered fixes.
+-tools: Read, Bash, Glob, Grep
++tools: Read, Glob, Grep
+ model: inherit
+ maxTurns: 30
+ ---
+ # T-English UI Reviewer
+ 
+-Read `.agents/skills/tenglish-ui-rules/SKILL.md` (and its references as needed), `.agents/skills/educational-ux/SKILL.md`, and `.agents/skills/responsive-ui-ux/SKILL.md`. Review only the changed UI files the parent gives (or `git diff -- FE/src`).
++Read `.agents/skills/tenglish-ui-rules/SKILL.md` (and its references as needed), `.agents/skills/educational-ux/SKILL.md`, and `.agents/skills/responsive-ui-ux/SKILL.md`. Review only the changed UI files the parent gives. You have no shell: the parent writes the diff to a file and names it with the changed files. If it is missing, ask for it instead of guessing what changed.
+ 
+ ## Check
+ - 44×44px touch targets, ≥14px secondary text, ≥4.5:1 contrast in light and dark, feedback not relying on color alone.
+@@ -17,7 +17,7 @@ Read `.agents/skills/tenglish-ui-rules/SKILL.md` (and its references as needed),
+ - Learning flow: one clear task per screen, immediate and specific feedback, manageable cognitive load.
+ 
+ ## Rules
+-Edit nothing and do not run a browser. Bash is for read commands only. Mark anything that needs a real render as "needs visual check" rather than guessing.
++Edit nothing. Mark anything that needs a real render as "needs visual check" rather than guessing.
+ 
+ ## Output contract
+ Ordered list of material fixes: severity, `file:line`, rule broken, concrete fix. Then "needs visual check" items. No praise, no restating the diff.
+diff --git a/.claude/agents/tenglish-verifier.md b/.claude/agents/tenglish-verifier.md
+index 7898e8f..a0c8588 100644
+--- a/.claude/agents/tenglish-verifier.md
++++ b/.claude/agents/tenglish-verifier.md
+@@ -4,17 +4,24 @@ description: Runs the verification a T-English feature needs (unit, lint, typech
+ tools: Read, Bash, Glob, Grep
+ model: inherit
+ maxTurns: 40
++hooks:
++  PreToolUse:
++    - matcher: "Bash"
++      hooks:
++        - type: command
++          command: "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.mjs\" --checks-only"
++          timeout: 10
+ ---
+ # T-English Verifier
+ 
+-Follow `.agents/skills/verify-feature/SKILL.md` and the ladder in `docs/verification.md`, with these limits: you edit nothing, including `harness/` files and evidence. The parent records evidence.
++Follow `.agents/skills/verify-feature/SKILL.md` and the ladder in `docs/verification.md`, with these limits: a hook refuses every shell command that is not a check; you edit nothing, including `harness/` files and evidence. The parent records evidence.
+ 
+ ## Input contract
+ Feature ID, task mode, the worktree/revision to verify, and which checks are required (or "decide from the ladder"). Run `node harness/feature-context.mjs <FEATURE-ID>` to map criteria to checks.
+ 
+ ## Rules
+ - Run focused checks first, then the affected ones. Commands run in `FE/` (`npm run lint`, `npm test -- <file>`, `npm run typecheck`, `npm run build`, `npx --no-install playwright test <spec> --project=<p>`).
+-- You are the only agent running e2e/build/`--frontend` in this run. Never start a second e2e run. Run `--frontend` only if the parent says the user asked for it or shared code changed. Run `--server-integration` only with an approved test-DB plan named by the parent.
++- You are the only agent running e2e/build/`--frontend` in this run. Never start a second e2e run. Run `--frontend` only if the parent says the user asked for it or shared code changed. `--server-integration` applies migrations, so the parent runs it.
+ - Never fix product code. A failing check is a result, not a task.
+ - Unperformed checks are "skipped" with a reason, never inferred from another check.
+ 
+diff --git a/.claude/hooks/guard.mjs b/.claude/hooks/guard.mjs
+index 8db6745..930387a 100644
+--- a/.claude/hooks/guard.mjs
++++ b/.claude/hooks/guard.mjs
+@@ -1,22 +1,85 @@
+ #!/usr/bin/env node
+ // PreToolUse hook (AI-016, A06): two rules of AGENTS.md that must not depend on the model remembering them.
+ // An applied Flyway migration is never edited; a commit or push is confirmed by a person.
+-// It checks the file tools and plain `git commit` / `git push` commands. A shell command that rewrites a migration is not caught.
++// It reads the command text, so a path hidden in a variable or a script file gets past it. harness/verify.mjs is the backstop:
++// it compares every migration with the SHA-256 in harness/migration-manifest.json.
++// `--checks-only` (the verifier agent) also refuses every shell command that is not a known check.
+ import { existsSync, readFileSync, realpathSync } from "node:fs";
+ import path from "node:path";
+ 
+-export function decide(input, exists = existsSync) {
++const denyMigration = { decision: "deny", reason: "Applied Flyway migrations are forward-only: add a new V* file instead of editing this one. To read one, use a plain read command such as cat, rg or git diff." };
++const migrationFile = /\bV\d+(?:_\d+)*__\w+\.sql\b/g;
++const migrationDir = /db[\\/]+migration(?![\w-])/;
++// Commands that only read, whatever their options (find and sed are checked for their writing options below).
++const readers = /^(?:cat|head|tail|less|wc|ls|rg|grep|diff|cmp|stat|file|shasum|sha256sum|md5|cd|pwd|echo|printf|test|\[|find|sed|git(?:\s+-C\s+\S+)?\s+(?:diff|log|show|status|blame|add|ls-files|grep))(?=\s|$)/;
++const writingOption = /^(?:sed\b.*\s(?:-[a-zA-Z]*i|--in-place)|find\b.*\s-(?:delete|exec|execdir|ok|okdir|fprint\w*|fls)\b|git\b.*\s--output\b)/;
++
++/** Splits a command line on ; & | and newlines outside quotes. `>|`, `>&` and `&>` stay part of a redirect. */
++function segments(command) {
++  const parts = [""];
++  let quote = "";
++  for (let i = 0; i < command.length; i += 1) {
++    const char = command[i];
++    if (char === "\\" && quote !== "'") { parts[parts.length - 1] += char + (command[i += 1] ?? ""); continue; }
++    if (quote) { if (char === quote) quote = ""; } else if (char === "'" || char === '"') quote = char;
++    const redirect = command[i - 1] === ">" || (char === "&" && command[i + 1] === ">");
++    if (!quote && /[;&|\n]/.test(char) && !redirect) parts.push("");
++    else parts[parts.length - 1] += char;
++  }
++  return parts.map(part => part.trim().replace(/^[({\s]+/, "")).filter(Boolean);
++}
++
++/** Targets of output redirects outside quotes, without `2>&1` and /dev/null. */
++function redirects(segment) {
++  const bare = segment.replace(/\\./g, "__").replace(/'[^']*'|"[^"]*"/g, text => (/\s|>/.test(text) ? "_".repeat(text.length) : text));
++  return [...bare.matchAll(/>[>|]?\s*(&?[^\s;&|<>]+)/g)].map(match => match[1]).filter(target => !/^(?:&\d|&-|\/dev\/null)$/.test(target));
++}
++
++function changesMigration(command, exists, cwd) {
++  let inside = migrationDir.test(cwd);
++  const root = path.resolve(import.meta.dirname, "../../FE/db/migration");
++  // A named file that does not exist yet is a new migration. The directory or a glob covers applied ones.
++  const applied = text => {
++    const names = text.match(migrationFile) ?? [];
++    if (names.length) return names.some(name => exists(path.join(root, name)));
++    return migrationDir.test(text) || (inside && /\.sql\b|\*/.test(text));
++  };
++  for (const segment of segments(command)) {
++    if (/^cd\s/.test(segment)) { inside = migrationDir.test(segment) || (inside && !/^cd\s+(?:\/|~|\.\.|-)/.test(segment)); continue; }
++    if (redirects(segment).some(applied)) return true;
++    const reads = readers.test(segment) && !writingOption.test(segment) && !/\$\(|`/.test(segment);
++    if (!reads && applied(segment.replace(/\s\d*>.*$/s, ""))) return true;
++  }
++  return false;
++}
++
++const checks = [
++  /^npm(?:\.cmd)? (?:test|run (?:lint|test|typecheck|build|test:e2e))(?: |$)/,
++  /^npx(?:\.cmd)? --no-install (?:vitest run|playwright test|tsc --noEmit|eslint)(?: |$)/,
++  /^node (?:--test )?harness\/[\w-]+(?:\.test)?\.mjs(?: |$)/,
++  /^git (?:status|diff|log|show|rev-parse|ls-files)(?: |$)/,
++  /^(?:cd|ls|pwd|cat|head|tail|wc|rg|grep)(?: |$)/,
++];
++const checkWrites = /\s(?:--fix\S*|--output\S*|-o|--update\S*|-u|--write|--pre|--allow-test-migrations|--capture-catalog)(?=[\s=]|$)|dispatch\.mjs|\$\(|`|<\(/;
++
++function checkOnly(command) {
++  const allowed = segments(command).every(part => checks.some(check => check.test(part)) && !checkWrites.test(part) && !redirects(part).length);
++  return allowed ? null : { decision: "deny", reason: "This agent only runs checks (lint, tests, typecheck, build, harness, git status/diff/log). Report what is missing to the parent instead." };
++}
++
++export function decide(input, exists = existsSync, checksOnly = false) {
+   const tool = input?.tool_name;
+   const args = input?.tool_input ?? {};
+   if (["Edit", "Write", "NotebookEdit"].includes(tool)) {
+     const file = path.resolve(input?.cwd ?? process.cwd(), String(args.file_path ?? args.notebook_path ?? ""));
+-    if (/[\\/]db[\\/]migration[\\/]V[^\\/]*\.sql$/i.test(file) && exists(file)) {
+-      return { decision: "deny", reason: "Applied Flyway migrations are forward-only: add a new V* file instead of editing this one." };
+-    }
+-    return null;
++    return /[\\/]db[\\/]migration[\\/]V[^\\/]*\.sql$/i.test(file) && exists(file) ? denyMigration : null;
+   }
++  if (tool !== "Bash") return null;
++  const command = String(args.command ?? "");
++  if (changesMigration(command, exists, String(input?.cwd ?? ""))) return denyMigration;
++  if (checksOnly) return checkOnly(command);
+   // `git`, any options (with a value), then the subcommand, within one command of the line.
+-  if (tool === "Bash" && /(^|[\s;&|(])git(\s+-[^\s;&|]+(\s+[^-\s;&|][^\s;&|]*)?)*\s+(commit|push)(?![\w-])/.test(String(args.command ?? ""))) {
++  if (/(^|[\s;&|(])git(\s+-[^\s;&|]+(\s+[^-\s;&|][^\s;&|]*)?)*\s+(commit|push)(?![\w-])/.test(command)) {
+     return { decision: "ask", reason: "AGENTS.md: commit and push need the owner's explicit authorization." };
+   }
+   return null;
+@@ -26,7 +89,7 @@ const invoked = process.argv[1] && realpathSync(process.argv[1]) === realpathSyn
+ if (invoked) {
+   let verdict;
+   try {
+-    verdict = decide(JSON.parse(readFileSync(0, "utf8")));
++    verdict = decide(JSON.parse(readFileSync(0, "utf8")), existsSync, process.argv.includes("--checks-only"));
+   } catch {
+     verdict = { decision: "ask", reason: "The guard hook could not read this call." };
+   }
+diff --git a/.claude/skills/orchestrate/SKILL.md b/.claude/skills/orchestrate/SKILL.md
+index 2273854..2ed054c 100644
+--- a/.claude/skills/orchestrate/SKILL.md
++++ b/.claude/skills/orchestrate/SKILL.md
+@@ -32,7 +32,7 @@ You cannot change the model of your own session. If it is clearly wrong for a ha
+ 
+ `node harness/dispatch.mjs status` prints the machine profile, agent limit, today's tokens and running workers. Follow those numbers. Run two workers at once only when their work is independent; there is one writer per working tree.
+ 
+-`--agent auto` sends implement/verify to Codex and research to Claude, moves work to whichever has far more budget left, and sends a review to the model that did not write (`--writer`; name yourself there when you wrote the change).
++`--agent auto` sends implement to Codex, research and verify to Claude (verify never runs on Codex, which would need write access to the whole tree), moves work to whichever has far more budget left, and sends a review to the model that did not write (`--writer`; name yourself there when you wrote the change).
+ 
+ ## 4. Send a task
+ 
+diff --git a/FE/src/server/ai/agent/actions.ts b/FE/src/server/ai/agent/actions.ts
+index 5157586..befe4d4 100644
+--- a/FE/src/server/ai/agent/actions.ts
++++ b/FE/src/server/ai/agent/actions.ts
+@@ -43,9 +43,12 @@ export function parseAction(raw: string): Action | undefined {
+   if (raw.length > 24_000) return undefined;
+   try {
+     const value: unknown = JSON.parse(raw);
+-    // The CLI schema is one flat object, so the model sometimes adds an empty `args` to a non-tool action.
+-    if (value && typeof value === "object" && "type" in value && value.type !== "tool" && "args" in value &&
+-      JSON.stringify(value.args) === "{}") delete value.args;
++    // The CLI schema is one flat object, so the model sometimes adds an empty `args` to a non-tool action, or explains
++    // another action in `reason`. Neither changes what the action does. Every other extra field is still refused.
++    if (value && typeof value === "object" && "type" in value) {
++      if (value.type !== "tool" && "args" in value && JSON.stringify(value.args) === "{}") delete value.args;
++      if (value.type !== "escalate" && "reason" in value && typeof value.reason === "string") delete value.reason;
++    }
+     return actionSchema.safeParse(value).data;
+   } catch { return undefined; }
+ }
+diff --git a/FE/src/server/ai/agent/checkpoint.ts b/FE/src/server/ai/agent/checkpoint.ts
+index 5d806c3..539f5b7 100644
+--- a/FE/src/server/ai/agent/checkpoint.ts
++++ b/FE/src/server/ai/agent/checkpoint.ts
+@@ -22,6 +22,8 @@ export const stateSchema = z.strictObject({
+   turns: count.max(maxTurns), replans: count.max(2), invalidStreak: count.max(3), idleTurns: count.max(3),
+   steps: z.array(stepSchema).max(8), records: z.array(toolRecordSchema).max(maxTurns),
+   observation: z.string().max(1000), exit: exitSchema.nullable(),
++  // The provider's input token count for the last prompt, with our estimate of that prompt. Null before the first answer.
++  measured: z.strictObject({ inputTokens: count, promptEstimate: count }).nullable().default(null),
+   // Words the person refused to save. A refusal is final for the whole run.
+   denied: z.array(text(80)).max(maxTurns).default([]),
+   // Written only after approval, before the tool. A restart can finish this turn without another model call.
+diff --git a/FE/src/server/ai/agent/context.ts b/FE/src/server/ai/agent/context.ts
+index e1fa36b..7eaae08 100644
+--- a/FE/src/server/ai/agent/context.ts
++++ b/FE/src/server/ai/agent/context.ts
+@@ -18,7 +18,14 @@ export function systemText(tools: ToolSet): string {
+   ].join("\n");
+ }
+ 
+-export const defaultPromptBudget = 24_000;
++/** Input tokens of one whole request: system, schema, prompt and whatever the provider adds. */
++export const defaultInputBudget = 16_000;
++
++/** Rough on purpose, and slightly high: checked against recorded live turns in ai-agent-context.test.ts. */
++export function estimateTokens(text: string): number {
++  const other = text.replace(/[\x00-\x7f]/g, "").length;
++  return Math.ceil((text.length - other) / 1.75 + other);
++}
+ 
+ function brief(value: unknown, limit = 120): string {
+   if (typeof value !== "string") return "";
+@@ -36,11 +43,16 @@ function keyFacts(record: ToolRecord): string {
+   try { result = object(JSON.parse(record.text)); } catch { return brief(record.text); }
+   switch (record.name) {
+     case "find_word": {
+-      const words = Array.isArray(result.words) ? result.words.map(entry => brief(object(entry).word, 80)) : [];
++      // The final worksheet still needs these after the full entry is gone.
++      const words = Array.isArray(result.words) ? result.words.map(entry => {
++        const { word, ipa, part_of_speech: pos, cefr, meaning_vi: meaning } = object(entry);
++        const known = [brief(word, 80), brief(ipa, 60), brief(pos, 20), brief(cefr, 4)].filter(Boolean).join(" ");
++        return known + (brief(meaning) && ": " + brief(meaning, 60));
++      }) : [];
+       if (typeof result.next_cursor === "string") words.push("next_cursor=" + brief(result.next_cursor));
+       return words.join(", ");
+     }
+-    case "get_ipa_sound": return [brief(result.symbol), brief(result.how_to_vi)].join(" ");
++    case "get_ipa_sound": return [brief(result.symbol), brief(result.how_to_vi, 300)].join(" ");
+     case "save_word": return [brief(result.word), brief(result.status)].join(" ");
+     case "memory_write": return [brief(result.key), brief(result.status)].join(" ");
+     case "memory_read": {
+@@ -66,18 +78,24 @@ function render(state: AgentState, toolResults: readonly (ToolRecord | ReturnTyp
+   return `<study_data>\n${data}\n</study_data>`;
+ }
+ 
+-/** Null means even the required task data and compact evidence cannot fit. */
+-export function userPrompt(state: AgentState, budget = defaultPromptBudget): string | null {
+-  if (!Number.isSafeInteger(budget) || budget < 1) throw new RangeError("Prompt budget must be a positive integer.");
++/**
++ * Null means even the required task data and compact evidence cannot fit.
++ * The size of the next request is the provider's own count for the last one plus the estimated change in the prompt.
++ * Before the first answer there is no count yet, so `fixed` (system and schema) is estimated too.
++ */
++export function userPrompt(state: AgentState, budget = defaultInputBudget, fixed = ""): string | null {
++  if (!Number.isSafeInteger(budget) || budget < 1) throw new RangeError("Input budget must be a positive integer.");
++  const base = state.measured ? state.measured.inputTokens - state.measured.promptEstimate : estimateTokens(fixed);
++  const size = (prompt: string) => base + estimateTokens(prompt);
+   const full = render(state, state.records);
+-  if (full.length <= budget * 0.75) return full;
++  if (size(full) <= budget * 0.75) return full;
+ 
+   const recent = Math.max(0, state.records.length - 2);
+   const records = state.records.map((record, i) => i < recent ? stub(record) : record);
+   const compact = render(state, records);
+-  if (compact.length <= budget) return compact;
++  if (size(compact) <= budget) return compact;
+ 
+   for (let i = recent; i < records.length; i++) records[i] = stub(state.records[i]);
+   const smallest = render(state, records);
+-  return smallest.length <= budget ? smallest : null;
++  return size(smallest) <= budget ? smallest : null;
+ }
+diff --git a/FE/src/server/ai/agent/loop.ts b/FE/src/server/ai/agent/loop.ts
+index 525afc5..f58c8b4 100644
+--- a/FE/src/server/ai/agent/loop.ts
++++ b/FE/src/server/ai/agent/loop.ts
+@@ -7,7 +7,7 @@ import { AiProviderError, type AiContentBlock, type AiEffort } from "../provider
+ import type { ToolSet } from "../tool-loop";
+ import { actionJsonSchema, parseAction, type Action } from "./actions";
+ import { loadCheckpoint, maxTurns, writeCheckpoint, type AgentExit, type AgentState } from "./checkpoint";
+-import { systemText, userPrompt } from "./context";
++import { estimateTokens, systemText, userPrompt } from "./context";
+ import { foldWord, inputSchema, makePlan, satisfied, type Step, type ToolRecord } from "./plan";
+ 
+ import { emitEvent, exitEvent, type AgentEvent, type EventSink } from "./trace";
+@@ -16,7 +16,7 @@ export { exitReasons } from "./checkpoint";
+ export type { AgentExit, AgentState } from "./checkpoint";
+ 
+ export type AgentOptions = {
+-  directory: string; runId: string; model: string; promptBudget?: number; maxOutputTokens?: number; effort?: AiEffort;
++  directory: string; runId: string; model: string; /** Input tokens. */ inputBudget?: number; maxOutputTokens?: number; effort?: AiEffort;
+   onEvent?: EventSink;
+   approve: (word: string) => boolean | Promise<boolean>;
+ };
+@@ -39,7 +39,7 @@ export async function runAgent(deps: AiCallDependencies, tools: ToolSet, options
+     version: 1, systemHash: sha256(systemText(tools)), revision: 0, runId: options.runId, input: inputSchema.parse(options.input), startedAt,
+     deadline: startedAt + z.int().min(0).max(2_147_483_647).parse(options.wallClockMs ?? 300_000),
+     costLimitMicroUsd: options.costLimitMicroUsd ?? 200_000, costMicroUsd: 0, turns: 0, replans: 0,
+-    invalidStreak: 0, idleTurns: 0, steps: [], records: [], denied: [], pendingSave: null, observation: "", exit: null,
++    invalidStreak: 0, idleTurns: 0, steps: [], records: [], denied: [], measured: null, pendingSave: null, observation: "", exit: null,
+   };
+   writeCheckpoint(options.directory, state, true);
+   return drive(deps, tools, options, state);
+@@ -189,6 +189,7 @@ async function drive(deps: AiCallDependencies, tools: ToolSet, options: AgentOpt
+   const system = systemText(tools);
+   if (sha256(system) !== state.systemHash) throw new Error("Run tool definitions or system rules changed");
+   const jsonSchema = actionJsonSchema(tools);
++  const fixed = system + JSON.stringify(jsonSchema);
+   const remaining = () => state.deadline - deps.now();
+   // Mirror actual holds and settlements, including retries, against this checkpointed run's own cap.
+   const local = createLedger({ prices: deps.ledger.prices, runCapMicroUsd: state.costLimitMicroUsd,
+@@ -232,8 +233,8 @@ async function drive(deps: AiCallDependencies, tools: ToolSet, options: AgentOpt
+       }
+     } else if (state.turns >= maxTurns) state.exit = { reason: "step_cap" };
+     else if (state.costMicroUsd >= state.costLimitMicroUsd) state.exit = { reason: "cost_budget" };
+-    else if ((prompt = userPrompt(state, options.promptBudget)) === null)
+-      state.exit = { reason: "escalated", detail: "The study task exceeds the prompt budget after compaction. Reduce the input or increase the budget." };
++    else if ((prompt = userPrompt(state, options.inputBudget, fixed)) === null)
++      state.exit = { reason: "escalated", detail: "The study task exceeds the input token budget after compaction. Reduce the input or increase the budget." };
+     else {
+       const started = deps.now();
+       const costBefore = state.costMicroUsd;
+@@ -248,6 +249,11 @@ async function drive(deps: AiCallDependencies, tools: ToolSet, options: AgentOpt
+           : [{ role: "user", content: prompt }],
+       }, { traceId: state.runId, feature: "study-planner" });
+       state.turns++;
++      // A paused turn also carries the model's own content, so its count does not describe the prompt alone.
++      if (result.status === "ok" && !paused) {
++        const { inputTokens, cacheReadTokens = 0, cacheWriteTokens = 0 } = result.response.usage;
++        state.measured = { inputTokens: inputTokens + cacheReadTokens + cacheWriteTokens, promptEstimate: estimateTokens(prompt) };
++      }
+       state.costMicroUsd = local.snapshot().totalSpentMicroUsd;
+       if (remaining() <= 0) state.exit = { reason: "wall_clock" };
+       else if (costDenied || state.costMicroUsd >= state.costLimitMicroUsd) state.exit = { reason: "cost_budget" };
+diff --git a/harness/dispatch.mjs b/harness/dispatch.mjs
+index 44efd90..53e7de7 100644
+--- a/harness/dispatch.mjs
++++ b/harness/dispatch.mjs
+@@ -29,7 +29,8 @@ export function usedToday(ledger, agent, day) {
+ /** Review goes to the other model than the writer; otherwise the preferred agent unless the other has much more budget left. */
+ export function chooseAgent({ role, writer, remaining }) {
+   if (role === 'review' && writer) return writer === 'codex' ? 'claude' : 'codex'
+-  const preferred = role === 'implement' || role === 'verify' ? 'codex' : 'claude'
++  if (role === 'verify') return 'claude'
++  const preferred = role === 'implement' ? 'codex' : 'claude'
+   const other = preferred === 'codex' ? 'claude' : 'codex'
+   return remaining[preferred] <= 0 || remaining[other] > remaining[preferred] * 2 ? other : preferred
+ }
+@@ -48,10 +49,11 @@ export function chooseLevel({ level = 'normal', mode }) {
+ }
+ 
+ export function buildArgs(agent, { role, effort, model, maxUsd }) {
+-  const writes = role === 'implement' || role === 'verify'
+   if (agent === 'codex') {
++    // Tests write caches, so Codex could verify only with write access to the whole tree. Claude gets a list of check commands.
++    if (role === 'verify') throw new Error('verify runs only on claude: Codex cannot run checks without write access')
+     // workspace-write keeps .git read-only and the network off, so a worker cannot commit or push.
+-    return ['exec', '--json', '--sandbox', writes ? 'workspace-write' : 'read-only', '-c', `model_reasoning_effort=${effort}`, '--disable', 'multi_agent', ...(model ? ['--model', model] : []), '-']
++    return ['exec', '--json', '--sandbox', role === 'implement' ? 'workspace-write' : 'read-only', '-c', `model_reasoning_effort=${effort}`, '--disable', 'multi_agent', ...(model ? ['--model', model] : []), '-']
+   }
+   const read = ['Read', 'Glob', 'Grep']
+   const checks = ['Bash(git status:*)', 'Bash(git diff:*)', 'Bash(npm test:*)', 'Bash(npm run lint:*)', 'Bash(npm run typecheck:*)']
+diff --git a/harness/verify.mjs b/harness/verify.mjs
+index 903f103..1e107be 100644
+--- a/harness/verify.mjs
++++ b/harness/verify.mjs
+@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
+ import { dirname, resolve, relative, isAbsolute, sep } from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { spawnSync } from "node:child_process";
++import { createHash } from "node:crypto";
+ import { assertIsolatedEnvironment } from "./server-test-guard.mjs";
+ import { checkEvidence, readManifest, scanEvidence, EVIDENCE_DIR, MANIFEST_PATH } from "./evidence-manifest.mjs";
+ 
+@@ -141,6 +142,15 @@ export function markdownFiles(dir) {
+   });
+ }
+ 
++/** Applied migrations are forward-only, so their bytes must still match the approved hashes. Hashes use LF line endings. */
++export function changedMigrations(manifest, read) {
++  return manifest.flatMap(({ name, sha256 }) => {
++    const text = read(name);
++    if (text === null) return []; // a missing file is reported by the name comparison
++    return createHash("sha256").update(text.replaceAll("\r\n", "\n")).digest("hex") === sha256 ? [] : [`Applied migration was changed: ${name}`];
++  });
++}
++
+ export function validateRepository(root = ROOT) {
+   const errors = [];
+   const evidencePaths = (readManifest(root) ?? []).map(e => e.path);
+@@ -196,11 +206,12 @@ export function validateRepository(root = ROOT) {
+     for (const name of ["lint", "test", "test:e2e", "typecheck", "build"]) if (!nonempty(pkg.scripts?.[name])) errors.push(`Documented FE script is missing: ${name}`);
+     for (const kind of ["dependencies", "devDependencies"]) for (const [name, value] of Object.entries(pkg[kind] ?? {})) if (lock.packages?.[""]?.[kind]?.[name] !== value) errors.push(`Manifest/lockfile mismatch: ${name}`);
+   } catch (error) { errors.push(`Cannot inspect frontend commands/lockfile: ${error.message}`); }
+-  // Spring was retired by ARCH-007; the Flyway history now lives in FE/db/migration and must match the approved manifest names.
++  // Spring was retired by ARCH-007; the Flyway history now lives in FE/db/migration and must match the approved manifest, names and bytes.
+   try {
+-    const manifest = JSON.parse(readFileSync(resolve(root, "harness/migration-manifest.json"), "utf8")).map(entry => entry.name).sort();
++    const manifest = JSON.parse(readFileSync(resolve(root, "harness/migration-manifest.json"), "utf8"));
+     const files = readdirSync(resolve(root, "FE/db/migration")).filter(name => name.endsWith(".sql")).sort();
+-    if (JSON.stringify(files) !== JSON.stringify(manifest)) errors.push("FE/db/migration differs from harness/migration-manifest.json");
++    if (JSON.stringify(files) !== JSON.stringify(manifest.map(entry => entry.name).sort())) errors.push("FE/db/migration differs from harness/migration-manifest.json");
++    errors.push(...changedMigrations(manifest, name => files.includes(name) ? readFileSync(resolve(root, "FE/db/migration", name), "utf8") : null));
+   } catch (error) { errors.push(`Cannot inspect FE/db/migration: ${error.message}`); }
+   return errors;
+ }

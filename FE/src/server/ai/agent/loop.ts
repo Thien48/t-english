@@ -195,6 +195,7 @@ async function drive(deps: AiCallDependencies, tools: ToolSet, options: AgentOpt
   const local = createLedger({ prices: deps.ledger.prices, runCapMicroUsd: state.costLimitMicroUsd,
     totalCapMicroUsd: state.costLimitMicroUsd, totalSpentMicroUsd: state.costMicroUsd });
   let costDenied = false;
+  let writeError: unknown;
   const ledger: Ledger = {
     prices: deps.ledger.prices, snapshot: () => deps.ledger.snapshot(),
     reserve(amount) {
@@ -203,6 +204,12 @@ async function drive(deps: AiCallDependencies, tools: ToolSet, options: AgentOpt
       if (!runHold) { costDenied = true; return null; }
       const sharedHold = deps.ledger.reserve(amount);
       if (!sharedHold) { runHold.release(); return null; }
+      // Record the turn and its worst-case cost before the provider can bill it. A crash during the call then counts against the
+      // run's caps on resume; the real cost replaces it below when an answer arrives.
+      const { totalSpentMicroUsd, inflightMicroUsd } = local.snapshot();
+      state.costMicroUsd = totalSpentMicroUsd + inflightMicroUsd;
+      try { writeCheckpoint(options.directory, state); }
+      catch (error) { writeError = error; runHold.release(); sharedHold.release(); return null; }
       return {
         settle(...args) { runHold.settle(...args); return sharedHold.settle(...args); },
         release(cost) { runHold.release(cost); sharedHold.release(cost); },
@@ -242,13 +249,14 @@ async function drive(deps: AiCallDependencies, tools: ToolSet, options: AgentOpt
       let action: Action | undefined;
       let parsed = false;
       let actionError: string | null = null;
+      state.turns++;
       const result = await callModel(boundedDeps, {
         model: options.model, effort: options.effort, maxOutputTokens: options.maxOutputTokens ?? 2048,
         jsonSchema, system, messages: paused
           ? [{ role: "user", content: paused.prompt }, { role: "assistant", content: paused.content }]
           : [{ role: "user", content: prompt }],
       }, { traceId: state.runId, feature: "study-planner" });
-      state.turns++;
+      if (writeError) throw writeError;
       // A paused turn also carries the model's own content, so its count does not describe the prompt alone.
       if (result.status === "ok" && !paused) {
         const { inputTokens, cacheReadTokens = 0, cacheWriteTokens = 0 } = result.response.usage;
