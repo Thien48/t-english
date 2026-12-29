@@ -217,8 +217,9 @@ it("validates input before the first model call", async () => {
 });
 
 it("finishes using full checkpoint evidence after a lookup was compacted in the prompt", async () => {
-  const { run, tools, provider } = setup([plan(word("cat"), word("dog"), word("sun")), find("cat"), find("dog"), find("sun"), finish()],
-    { promptBudget: 4500 });
+  const { run, tools, provider } = setup([plan(word("cat"), word("dog"), word("sun")), find("cat"), find("dog"),
+    fakeReply(JSON.stringify({ type: "tool", name: "find_word", args: { query: "sun" } }), { inputTokens: 5000, outputTokens: 20 }), finish()],
+    { inputBudget: 6000 });
   const call = tools.call.bind(tools);
   vi.spyOn(tools, "call").mockImplementation((name, args) => {
     const outcome = call(name, args);
@@ -226,15 +227,14 @@ it("finishes using full checkpoint evidence after a lookup was compacted in the 
   });
   expect((await run()).exit.reason).toBe("completed");
   const prompt = String(provider.calls.at(-1)!.messages[0].content);
-  expect(prompt.length).toBeLessThanOrEqual(4500);
   expect(JSON.parse(prompt.split("\n")[1]).toolResults[0]).toMatchObject({ name: "find_word", status: "ok", facts: expect.stringContaining("cat") });
   expect(new Set(provider.calls.map(request => request.system)).size).toBe(1);
   expect(loadCheckpoint(directory, "study-run").records.every(record => JSON.parse(record.text).description === hostile.repeat(60))).toBe(true);
 });
 
 it("escalates without a model call when the input alone exceeds the budget", async () => {
-  const { run, provider } = setup([], { promptBudget: 20 });
-  expect((await run()).exit).toMatchObject({ reason: "escalated", detail: expect.stringContaining("prompt budget") });
+  const { run, provider } = setup([], { inputBudget: 20 });
+  expect((await run()).exit).toMatchObject({ reason: "escalated", detail: expect.stringContaining("input token budget") });
   expect(provider.calls).toHaveLength(0);
 });
 

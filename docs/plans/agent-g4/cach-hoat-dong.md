@@ -71,11 +71,13 @@ Model không bao giờ tự nói "đã xong" mà được tin: bước chỉ đ�
 
 **Checkpoint (AG09).** Sau mỗi lượt ghi `runs/<runId>/state.json` bằng cách ghi file tạm rồi đổi tên. Trước khi lưu từ, ý định lưu được ghi trước. Nếu máy tắt giữa chừng, `resume` dùng lại đúng khoá idempotency nên không lưu hai lần.
 
-**Ngữ cảnh (AG05).** Prompt có ngân sách 24.000 ký tự. Vượt 75% thì kết quả tool cũ rút còn một dòng, hai kết quả mới nhất giữ nguyên. Phần system không đổi một byte nên được cache.
+**Ngữ cảnh (AG05).** Mỗi lượt gọi có ngân sách 16.000 token đầu vào, tính cả phần system. Kích thước lượt sau = số token model báo ở lượt trước + phần prompt thay đổi (ước lượng). Vượt 75% thì kết quả tool cũ rút còn một dòng nhưng giữ phiên âm, từ loại, cấp độ và nghĩa ngắn; hai kết quả mới nhất giữ nguyên. Phần system không đổi một byte nên được cache.
 
 **Bộ nhớ (AG08).** `memory_read` / `memory_write`, mỗi người một file. `userId` do code gọi đặt, model không chọn được. Cùng khoá thì ghi đè, tối đa 24 ghi chú, từ chối nội dung giống mật khẩu hoặc token.
 
-**Luật bắt buộc (A06).** Trong agent: cổng hoàn thành và duyệt trước khi ghi. Trong repo: `.claude/hooks/guard.mjs` chặn sửa migration cũ và hỏi lại trước `git commit` / `git push`.
+**Luật bắt buộc (A06).** Trong agent: cổng hoàn thành và duyệt trước khi ghi. Trong repo: `.claude/hooks/guard.mjs` chặn sửa migration cũ, cả qua tool sửa file lẫn lệnh shell (`sed -i`, `>`, `mv`, `rm`, `git restore`...), và hỏi lại trước `git commit` / `git push`. Hook đọc chữ của lệnh nên không thấy đường dẫn giấu trong biến hay script; `harness/verify.mjs` so SHA-256 từng migration với manifest để bắt phần còn lại.
+
+**Quyền theo vai (A04).** Ba reviewer (nội dung, giao diện, bảo mật) chỉ có `Read`, `Glob`, `Grep`; phiên chính đưa diff cho chúng. Agent `verifier` có shell nhưng hook `--checks-only` chỉ cho lệnh kiểm tra. `dispatch.mjs` chỉ giao vai `verify` cho Claude, vì Codex cần quyền ghi cả cây để chạy test. Lệnh test vẫn chạy code của repo, nên đây không phải sandbox.
 
 ## 5. Mức tự chủ (AG01)
 
@@ -105,4 +107,4 @@ Bỏ `AI_AGENT_SCENARIOS` thì chạy đủ 10 kịch bản và ghi đè hai fil
 
 **Chống prompt injection thế nào?** Dữ liệu nằm trong thẻ `study_data` đã được escape, và thao tác ghi cần duyệt. Đó là giảm rủi ro, không phải chặn được hết.
 
-**Cái gì chưa được chứng minh bằng lượt chạy thật?** Nén ngữ cảnh, replan, resume sau khi ngắt, và phần lớn đường thoát: chỉ có test với model giả.
+**Cái gì chưa được chứng minh bằng lượt chạy thật?** Cách nén mới theo token, replan và phần lớn đường thoát: chỉ có test với model giả. Resume và cách nén cũ đã chạy thật: `docs/reviews/ai-016-recovery/README.md`.

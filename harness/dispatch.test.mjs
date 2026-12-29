@@ -14,6 +14,7 @@ test('review goes to the other model and low budget shifts work', () => {
   assert.equal(chooseAgent({ role: 'review', writer: 'codex', remaining: full }), 'claude')
   assert.equal(chooseAgent({ role: 'review', writer: 'claude', remaining: full }), 'codex')
   assert.equal(chooseAgent({ role: 'implement', remaining: full }), 'codex')
+  assert.equal(chooseAgent({ role: 'verify', remaining: { claude: 1, codex: 100 } }), 'claude')
   assert.equal(chooseAgent({ role: 'implement', remaining: { claude: 100, codex: 0 } }), 'claude')
   assert.equal(chooseAgent({ role: 'research', remaining: { claude: 10, codex: 100 } }), 'codex')
 })
@@ -35,12 +36,23 @@ test('runs are blocked by budget, machine size and a second writer', () => {
   assert.match(blockReason({ ...base, role: 'implement', running: [{ role: 'implement' }] }), /one writer/)
 })
 
-test('no role gets full access, and read roles cannot edit', () => {
+test('no role gets full access, and only implement can edit', () => {
   for (const agent of AGENTS) {
     for (const role of ROLES) {
-      const args = buildArgs(agent, { role, effort: 'low', model: 'm', maxUsd: 1 })
+      const build = () => buildArgs(agent, { role, effort: 'low', model: 'm', maxUsd: 1 })
+      if (agent === 'codex' && role === 'verify') {
+        assert.throws(build, /only on claude/)
+        continue
+      }
+      const args = build()
       assert.ok(!args.some((arg) => /bypass|danger/i.test(arg)), `${agent} ${role}`)
-      if (role === 'implement' || role === 'verify') continue
+      if (role === 'implement') continue
+      if (role === 'verify') {
+        const allowed = args[args.indexOf('--allowedTools') + 1].split(',')
+        assert.ok(!allowed.some((tool) => /^(Edit|Write|NotebookEdit|Bash)$/.test(tool)))
+        assert.match(args[args.indexOf('--disallowedTools') + 1], /Edit,Write,NotebookEdit/)
+        continue
+      }
       if (agent === 'codex') assert.equal(args[args.indexOf('--sandbox') + 1], 'read-only')
       else assert.equal(args[args.indexOf('--allowedTools') + 1], 'Read,Glob,Grep')
     }

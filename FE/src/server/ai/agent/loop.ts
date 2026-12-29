@@ -7,7 +7,7 @@ import { AiProviderError, type AiContentBlock, type AiEffort } from "../provider
 import type { ToolSet } from "../tool-loop";
 import { actionJsonSchema, parseAction, type Action } from "./actions";
 import { loadCheckpoint, maxTurns, writeCheckpoint, type AgentExit, type AgentState } from "./checkpoint";
-import { systemText, userPrompt } from "./context";
+import { estimateTokens, systemText, userPrompt } from "./context";
 import { foldWord, inputSchema, makePlan, satisfied, type Step, type ToolRecord } from "./plan";
 
 import { emitEvent, exitEvent, type AgentEvent, type EventSink } from "./trace";
@@ -16,7 +16,7 @@ export { exitReasons } from "./checkpoint";
 export type { AgentExit, AgentState } from "./checkpoint";
 
 export type AgentOptions = {
-  directory: string; runId: string; model: string; promptBudget?: number; maxOutputTokens?: number; effort?: AiEffort;
+  directory: string; runId: string; model: string; /** Input tokens. */ inputBudget?: number; maxOutputTokens?: number; effort?: AiEffort;
   onEvent?: EventSink;
   approve: (word: string) => boolean | Promise<boolean>;
 };
@@ -39,7 +39,7 @@ export async function runAgent(deps: AiCallDependencies, tools: ToolSet, options
     version: 1, systemHash: sha256(systemText(tools)), revision: 0, runId: options.runId, input: inputSchema.parse(options.input), startedAt,
     deadline: startedAt + z.int().min(0).max(2_147_483_647).parse(options.wallClockMs ?? 300_000),
     costLimitMicroUsd: options.costLimitMicroUsd ?? 200_000, costMicroUsd: 0, turns: 0, replans: 0,
-    invalidStreak: 0, idleTurns: 0, steps: [], records: [], denied: [], pendingSave: null, observation: "", exit: null,
+    invalidStreak: 0, idleTurns: 0, steps: [], records: [], denied: [], measured: null, pendingSave: null, observation: "", exit: null,
   };
   writeCheckpoint(options.directory, state, true);
   return drive(deps, tools, options, state);
@@ -189,6 +189,7 @@ async function drive(deps: AiCallDependencies, tools: ToolSet, options: AgentOpt
   const system = systemText(tools);
   if (sha256(system) !== state.systemHash) throw new Error("Run tool definitions or system rules changed");
   const jsonSchema = actionJsonSchema(tools);
+  const fixed = system + JSON.stringify(jsonSchema);
   const remaining = () => state.deadline - deps.now();
   // Mirror actual holds and settlements, including retries, against this checkpointed run's own cap.
   const local = createLedger({ prices: deps.ledger.prices, runCapMicroUsd: state.costLimitMicroUsd,
@@ -232,8 +233,8 @@ async function drive(deps: AiCallDependencies, tools: ToolSet, options: AgentOpt
       }
     } else if (state.turns >= maxTurns) state.exit = { reason: "step_cap" };
     else if (state.costMicroUsd >= state.costLimitMicroUsd) state.exit = { reason: "cost_budget" };
-    else if ((prompt = userPrompt(state, options.promptBudget)) === null)
-      state.exit = { reason: "escalated", detail: "The study task exceeds the prompt budget after compaction. Reduce the input or increase the budget." };
+    else if ((prompt = userPrompt(state, options.inputBudget, fixed)) === null)
+      state.exit = { reason: "escalated", detail: "The study task exceeds the input token budget after compaction. Reduce the input or increase the budget." };
     else {
       const started = deps.now();
       const costBefore = state.costMicroUsd;
@@ -248,6 +249,11 @@ async function drive(deps: AiCallDependencies, tools: ToolSet, options: AgentOpt
           : [{ role: "user", content: prompt }],
       }, { traceId: state.runId, feature: "study-planner" });
       state.turns++;
+      // A paused turn also carries the model's own content, so its count does not describe the prompt alone.
+      if (result.status === "ok" && !paused) {
+        const { inputTokens, cacheReadTokens = 0, cacheWriteTokens = 0 } = result.response.usage;
+        state.measured = { inputTokens: inputTokens + cacheReadTokens + cacheWriteTokens, promptEstimate: estimateTokens(prompt) };
+      }
       state.costMicroUsd = local.snapshot().totalSpentMicroUsd;
       if (remaining() <= 0) state.exit = { reason: "wall_clock" };
       else if (costDenied || state.costMicroUsd >= state.costLimitMicroUsd) state.exit = { reason: "cost_budget" };

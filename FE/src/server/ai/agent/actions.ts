@@ -43,9 +43,12 @@ export function parseAction(raw: string): Action | undefined {
   if (raw.length > 24_000) return undefined;
   try {
     const value: unknown = JSON.parse(raw);
-    // The CLI schema is one flat object, so the model sometimes adds an empty `args` to a non-tool action.
-    if (value && typeof value === "object" && "type" in value && value.type !== "tool" && "args" in value &&
-      JSON.stringify(value.args) === "{}") delete value.args;
+    // The CLI schema is one flat object, so the model sometimes adds an empty `args` to a non-tool action, or explains
+    // another action in `reason`. Neither changes what the action does. Every other extra field is still refused.
+    if (value && typeof value === "object" && "type" in value) {
+      if (value.type !== "tool" && "args" in value && JSON.stringify(value.args) === "{}") delete value.args;
+      if (value.type !== "escalate" && "reason" in value && typeof value.reason === "string") delete value.reason;
+    }
     return actionSchema.safeParse(value).data;
   } catch { return undefined; }
 }

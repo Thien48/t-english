@@ -774,3 +774,8 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 ## 2026-12-28 — AI-016: resume thật và số token của nén ngữ cảnh (A02, A05)
 
 - Thêm `FE/tests/unit/ai-agent-recovery-live.test.ts` (bật bằng `AI_LIVE_RECOVERY`). Giết tiến trình bằng SIGKILL rồi resume: 2/2 ca `completed`, không tra lại, không lưu trùng. Nén ở ngân sách 6.000 ký tự giảm 16% token vào nhưng mất phiên âm và cấp độ của từ cũ; mặc định 24.000 chưa kích hoạt với bài 7 từ. Chi tiết: `docs/reviews/ai-016-recovery/README.md`.
+
+## 2026-12-29 — AI-016: sửa theo nhận xét của người chấm (A04, A06, AG05)
+
+- Commit trên `wip/ai-016`, nền `3f52322`. AG05: ngân sách theo token, dòng rút gọn giữ IPA/CEFR/nghĩa. A06: hook chặn lệnh shell ghi migration, `verify.mjs` so SHA-256. A04: ba reviewer bỏ shell, `verifier` chỉ chạy lệnh kiểm tra, `verify` không giao cho Codex. Kèm bản sửa trường `reason` thừa và báo cáo pass^3 10/10.
+- Test AI 447 đạt, 15 bỏ qua (cần bật); test harness 32/32; typecheck, eslint phần liên quan đạt. `harness/verify.mjs` còn 2 link hỏng có từ trước (arch-002, p01). Chưa chạy: toàn bộ unit test, build, e2e, model thật, hook `--checks-only` trong một subagent thật.

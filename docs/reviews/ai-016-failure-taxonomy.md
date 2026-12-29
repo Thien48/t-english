@@ -62,9 +62,11 @@ Mỗi nhóm đếm một lần cho mỗi cách chạy và kịch bản bị trư
 
 ## Phân tích nguyên nhân (viết tay sau lượt chạy)
 
+Các bảng phía trên là kết quả gốc của lượt chạy, giữ nguyên. Cột trạng thái cập nhật ngày 2026-12-29.
+
 | Lỗi | Nguyên nhân | Trạng thái |
 | --- | --- | --- |
-| `save-denied`: `no_progress` | Bị từ chối lưu thì bước không thể đạt, nhưng mới lỗi 1 lần nên chưa `failed`; model nộp kế hoạch mới và bị từ chối | **Chưa sửa** |
-| Sai định dạng: kèm `reason` vào hành động tool | Cùng gốc với `args` rỗng: schema phẳng cho phép trường thừa | **Chưa sửa** |
+| `save-denied`: `no_progress` | Bị từ chối lưu thì bước không thể đạt, nhưng mới lỗi 1 lần nên chưa `failed`; model nộp kế hoạch mới và bị từ chối | **Đã sửa** 2026-12-26 (`b364bd0`): từ chối lưu thì bước `failed` ngay và agent lập lại kế hoạch. Có unit test; đo lại bằng model thật 3/3, cả bộ [pass^3 10/10](ai-016-passk.md) |
+| Sai định dạng: kèm `reason` vào hành động tool | Cùng gốc với `args` rỗng: schema phẳng cho phép trường thừa | **Đã sửa** 2026-12-29: `parseAction` bỏ `reason` dạng chữ ở hành động khác `escalate`, trường thừa khác vẫn bị từ chối. Có unit test; chưa đo lại bằng model thật |
 
 Lần chạy trước khi sửa: [ai-016-failure-taxonomy-v1.md](ai-016-failure-taxonomy-v1.md).

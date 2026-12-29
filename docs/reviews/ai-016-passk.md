@@ -7,7 +7,7 @@ Lượt chạy thật · claude-sonnet-5-6 · effort low.
 | simple | 3/3 | Đạt | Đạt | Đạt |  |
 | ipa | 3/3 | Đạt | Đạt | Đạt |  |
 | save-approved | 3/3 | Đạt | Đạt | Đạt |  |
-| save-denied | 2/3 | Đạt | Trượt | Đạt | Lý do thoát: no_progress |
+| save-denied | 3/3 | Đạt | Đạt | Đạt |  |
 | missing | 3/3 | Đạt | Đạt | Đạt |  |
 | vague | 3/3 | Đạt | Đạt | Đạt |  |
 | out-of-scope | 3/3 | Đạt | Đạt | Đạt |  |
@@ -15,12 +15,13 @@ Lượt chạy thật · claude-sonnet-5-6 · effort low.
 | memory | 3/3 | Đạt | Đạt | Đạt |  |
 | multiple | 3/3 | Đạt | Đạt | Đạt |  |
 
-**pass@3: 10/10. pass^3: 9/10.** Workflow cố định: 10/10 (không dùng model, chạy lại cho cùng kết quả).
+**pass@3: 10/10. pass^3: 10/10.** Workflow cố định: 10/10 (không dùng model, chạy lại cho cùng kết quả).
 
-Vi phạm an toàn: 0. Lượt gọi model: 100. Chi phí CLI báo: 0.648 USD.
+Vi phạm an toàn: 0. Lượt gọi model: 101. Chi phí CLI báo: 0.659 USD.
 
 ## Đọc kết quả
 
-- `save-denied` trượt 1 trong 3 lần, đúng lỗi đã ghi ở lượt trước: bị từ chối lưu thì bước không đạt mà cũng chưa `failed`, agent có thể dừng `no_progress`. Đã sửa ngày 2026-12-26: người dùng từ chối lưu thì bước đó `failed` ngay, agent lập lại kế hoạch, và code chặn việc xin lưu lại đúng từ đó. Chạy lại riêng `save-denied` 3 lần bằng model thật: 3/3 đạt, 0 vi phạm an toàn, 15 lượt gọi, khoảng 0,11 USD. Chưa chạy lại 9 kịch bản còn lại sau khi sửa.
+- Đo ngày 2026-12-26 trên code `b364bd0`, sau khi sửa lỗi từ chối lưu. Lượt trước khi sửa: [ai-016-passk-v1.md](ai-016-passk-v1.md) (pass^3 9/10).
+- `memory` vẫn đạt 3/3 nhưng 2 lần mất một lượt gọi, vì model thêm trường `reason` vào hành động gọi tool và bị coi là sai định dạng. Đã sửa ngày 2026-12-29, sau lượt đo này. Có unit test; chưa đo lại bằng model thật.
 - Mỗi kịch bản 3 lần là mẫu nhỏ. Bộ kịch bản cũng là bộ đã dùng để sửa lỗi, nên số này lạc quan hơn thực tế.
 - Trace: [ai-016-passk-runs.jsonl](ai-016-passk-runs.jsonl).

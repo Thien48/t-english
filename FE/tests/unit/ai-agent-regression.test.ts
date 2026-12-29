@@ -20,6 +20,18 @@ it("drops the empty args the model adds to a non-tool action, and nothing else",
   expect(parseAction(JSON.stringify({ type: "plan", steps, extra: 1 }))).toBeUndefined();
 });
 
+it("drops the reason the model adds to an action other than escalate, and nothing else", () => {
+  // The first two are the malformed turns recorded in docs/reviews/ai-016-runs.jsonl and ai-016-passk-runs.jsonl.
+  const save = { type: "tool", name: "save_word", args: { word: "library" } };
+  const read = { type: "tool", name: "memory_read", args: { key: "review-word" } };
+  for (const action of [save, read, { type: "plan", steps }, { type: "finish", summary: "bread" }])
+    expect(parseAction(JSON.stringify({ ...action, reason: "Bước lưu cần em đồng ý trước." }))).toEqual(action);
+  expect(parseAction(JSON.stringify({ type: "escalate", reason: "Which word?" }))).toEqual({ type: "escalate", reason: "Which word?" });
+  expect(parseAction(JSON.stringify({ type: "escalate" }))).toBeUndefined();
+  expect(parseAction(JSON.stringify({ ...save, reason: { word: "travel" } }))).toBeUndefined();
+  expect(parseAction(JSON.stringify({ ...save, summary: "done" }))).toBeUndefined();
+});
+
 it("reads memory before the plan that depends on it, and checkpoints that state", async () => {
   const directory = mkdtempSync(path.join(tmpdir(), "ai-agent-preplan-"));
   try {

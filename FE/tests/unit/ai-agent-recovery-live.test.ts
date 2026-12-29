@@ -8,7 +8,7 @@ import path from "node:path";
 import { expect, it } from "vitest";
 import { ipaLessonGroups } from "@/features/ipa/lab-catalog";
 import { loadCheckpoint } from "@/server/ai/agent/checkpoint";
-import { defaultPromptBudget, userPrompt } from "@/server/ai/agent/context";
+import { defaultInputBudget, userPrompt } from "@/server/ai/agent/context";
 import { resume, runAgent } from "@/server/ai/agent/loop";
 import type { StudyInput } from "@/server/ai/agent/plan";
 import { createTrial, scenarios, type Scenario } from "@/server/ai/agent/scenarios";
@@ -131,8 +131,8 @@ const input = (usage: AiUsage) => usage.inputTokens + (usage.cacheReadTokens ?? 
 it.runIf(phase === "context")("compares prompt tokens with and without compaction on the same task", async () => {
   mkdirSync(reviews, { recursive: true });
   const arm = caseId;
-  const promptBudget = { full: 1_000_000, default: defaultPromptBudget, compact: 6_000 }[arm];
-  if (!promptBudget) throw new Error("Unknown context arm: " + arm);
+  const inputBudget = { full: 1_000_000, default: defaultInputBudget, compact: 7_500 }[arm];
+  if (!inputBudget) throw new Error("Unknown context arm: " + arm);
   const file = path.join(reviews, `context-${arm}.jsonl`);
   writeFileSync(file, "");
   const { words, sounds } = catalog();
@@ -148,16 +148,16 @@ it.runIf(phase === "context")("compares prompt tokens with and without compactio
     let prompt = "", fullChars = 0;
     const deps = liveDeps(text => { prompt = text; fullChars = userPrompt(loadCheckpoint(dir, id), 1_000_000)!.length; });
     const { exit, state } = await runAgent(deps, subject.tools, { directory: dir, runId: id, model, effort: "low", input: contextInput,
-      promptBudget, maxOutputTokens: 2500, costLimitMicroUsd: cap, approve: () => false, onEvent(event) {
+      inputBudget, maxOutputTokens: 2500, costLimitMicroUsd: cap, approve: () => false, onEvent(event) {
         if (event.kind !== "turn" || !event.tokens) return;
         const results = (JSON.parse(prompt.split("\n")[1]) as { toolResults: object[] }).toolResults;
         const row = { arm, trial, turn: event.turn, promptChars: prompt.length, fullChars, stubs: results.filter(item => "facts" in item).length,
           inputTokens: input(event.tokens), outputTokens: event.tokens.outputTokens };
         rows.push(row);
-        appendFileSync(file, JSON.stringify({ kind: "turn", promptBudget, ...row, action: event.action, toolName: event.toolName, toolArgs: event.toolArgs, tokens: event.tokens, costMicroUsd: event.costMicroUsd }) + "\n");
+        appendFileSync(file, JSON.stringify({ kind: "turn", inputBudget, ...row, action: event.action, toolName: event.toolName, toolArgs: event.toolArgs, tokens: event.tokens, costMicroUsd: event.costMicroUsd }) + "\n");
       } });
     const found = studyWords.filter(word => subject.evidence().records.some(r => r.name === "find_word" && !r.isError && r.text.toLowerCase().includes(`"${word}"`)));
-    const outcome = { kind: "outcome", arm, trial, promptBudget, exit, turns: state.turns, costMicroUsd: state.costMicroUsd, wordsFound: found.length, wordsAsked: studyWords.length };
+    const outcome = { kind: "outcome", arm, trial, inputBudget, exit, turns: state.turns, costMicroUsd: state.costMicroUsd, wordsFound: found.length, wordsAsked: studyWords.length };
     outcomes.push(outcome);
     appendFileSync(file, JSON.stringify(outcome) + "\n");
   }

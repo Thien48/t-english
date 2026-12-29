@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, resolve, relative, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { assertIsolatedEnvironment } from "./server-test-guard.mjs";
 import { checkEvidence, readManifest, scanEvidence, EVIDENCE_DIR, MANIFEST_PATH } from "./evidence-manifest.mjs";
 
@@ -141,6 +142,15 @@ export function markdownFiles(dir) {
   });
 }
 
+/** Applied migrations are forward-only, so their bytes must still match the approved hashes. Hashes use LF line endings. */
+export function changedMigrations(manifest, read) {
+  return manifest.flatMap(({ name, sha256 }) => {
+    const text = read(name);
+    if (text === null) return []; // a missing file is reported by the name comparison
+    return createHash("sha256").update(text.replaceAll("\r\n", "\n")).digest("hex") === sha256 ? [] : [`Applied migration was changed: ${name}`];
+  });
+}
+
 export function validateRepository(root = ROOT) {
   const errors = [];
   const evidencePaths = (readManifest(root) ?? []).map(e => e.path);
@@ -196,11 +206,12 @@ export function validateRepository(root = ROOT) {
     for (const name of ["lint", "test", "test:e2e", "typecheck", "build"]) if (!nonempty(pkg.scripts?.[name])) errors.push(`Documented FE script is missing: ${name}`);
     for (const kind of ["dependencies", "devDependencies"]) for (const [name, value] of Object.entries(pkg[kind] ?? {})) if (lock.packages?.[""]?.[kind]?.[name] !== value) errors.push(`Manifest/lockfile mismatch: ${name}`);
   } catch (error) { errors.push(`Cannot inspect frontend commands/lockfile: ${error.message}`); }
-  // Spring was retired by ARCH-007; the Flyway history now lives in FE/db/migration and must match the approved manifest names.
+  // Spring was retired by ARCH-007; the Flyway history now lives in FE/db/migration and must match the approved manifest, names and bytes.
   try {
-    const manifest = JSON.parse(readFileSync(resolve(root, "harness/migration-manifest.json"), "utf8")).map(entry => entry.name).sort();
+    const manifest = JSON.parse(readFileSync(resolve(root, "harness/migration-manifest.json"), "utf8"));
     const files = readdirSync(resolve(root, "FE/db/migration")).filter(name => name.endsWith(".sql")).sort();
-    if (JSON.stringify(files) !== JSON.stringify(manifest)) errors.push("FE/db/migration differs from harness/migration-manifest.json");
+    if (JSON.stringify(files) !== JSON.stringify(manifest.map(entry => entry.name).sort())) errors.push("FE/db/migration differs from harness/migration-manifest.json");
+    errors.push(...changedMigrations(manifest, name => files.includes(name) ? readFileSync(resolve(root, "FE/db/migration", name), "utf8") : null));
   } catch (error) { errors.push(`Cannot inspect FE/db/migration: ${error.message}`); }
   return errors;
 }

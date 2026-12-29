@@ -18,6 +18,8 @@ Giới hạn: mỗi ca chạy một lần, hai thời điểm ngắt. Chưa có 
 
 ## A05: số token trước và sau khi dọn ngữ cảnh
 
+> Số đo dưới đây là của cách nén cũ (ngân sách tính bằng ký tự). Từ 2026-12-29 ngân sách tính bằng token (mặc định 16.000) và dòng rút gọn giữ phiên âm, từ loại, cấp độ, nghĩa ngắn. **Chưa đo lại bằng model thật**; chạy lại ba nhánh `context:` sẽ ghi đè các log này.
+
 Cùng một bài (tra 7 từ, 9 lượt), mỗi nhánh chạy 2 lần. Token vào = `inputTokens + cacheReadTokens + cacheWriteTokens` do CLI báo, gồm cả phần system và phần CLI tự thêm.
 
 | Lượt | Không nén (lần 1 / 2) | Có nén (lần 1 / 2) | Kết quả tool đã rút gọn |

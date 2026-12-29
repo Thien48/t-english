@@ -22,6 +22,8 @@ export const stateSchema = z.strictObject({
   turns: count.max(maxTurns), replans: count.max(2), invalidStreak: count.max(3), idleTurns: count.max(3),
   steps: z.array(stepSchema).max(8), records: z.array(toolRecordSchema).max(maxTurns),
   observation: z.string().max(1000), exit: exitSchema.nullable(),
+  // The provider's input token count for the last prompt, with our estimate of that prompt. Null before the first answer.
+  measured: z.strictObject({ inputTokens: count, promptEstimate: count }).nullable().default(null),
   // Words the person refused to save. A refusal is final for the whole run.
   denied: z.array(text(80)).max(maxTurns).default([]),
   // Written only after approval, before the tool. A restart can finish this turn without another model call.

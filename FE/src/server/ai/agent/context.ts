@@ -18,7 +18,14 @@ export function systemText(tools: ToolSet): string {
   ].join("\n");
 }
 
-export const defaultPromptBudget = 24_000;
+/** Input tokens of one whole request: system, schema, prompt and whatever the provider adds. */
+export const defaultInputBudget = 16_000;
+
+/** Rough on purpose, and slightly high: checked against recorded live turns in ai-agent-context.test.ts. */
+export function estimateTokens(text: string): number {
+  const other = text.replace(/[\x00-\x7f]/g, "").length;
+  return Math.ceil((text.length - other) / 1.75 + other);
+}
 
 function brief(value: unknown, limit = 120): string {
   if (typeof value !== "string") return "";
@@ -36,11 +43,16 @@ function keyFacts(record: ToolRecord): string {
   try { result = object(JSON.parse(record.text)); } catch { return brief(record.text); }
   switch (record.name) {
     case "find_word": {
-      const words = Array.isArray(result.words) ? result.words.map(entry => brief(object(entry).word, 80)) : [];
+      // The final worksheet still needs these after the full entry is gone.
+      const words = Array.isArray(result.words) ? result.words.map(entry => {
+        const { word, ipa, part_of_speech: pos, cefr, meaning_vi: meaning } = object(entry);
+        const known = [brief(word, 80), brief(ipa, 60), brief(pos, 20), brief(cefr, 4)].filter(Boolean).join(" ");
+        return known + (brief(meaning) && ": " + brief(meaning, 60));
+      }) : [];
       if (typeof result.next_cursor === "string") words.push("next_cursor=" + brief(result.next_cursor));
       return words.join(", ");
     }
-    case "get_ipa_sound": return [brief(result.symbol), brief(result.how_to_vi)].join(" ");
+    case "get_ipa_sound": return [brief(result.symbol), brief(result.how_to_vi, 300)].join(" ");
     case "save_word": return [brief(result.word), brief(result.status)].join(" ");
     case "memory_write": return [brief(result.key), brief(result.status)].join(" ");
     case "memory_read": {
@@ -66,18 +78,24 @@ function render(state: AgentState, toolResults: readonly (ToolRecord | ReturnTyp
   return `<study_data>\n${data}\n</study_data>`;
 }
 
-/** Null means even the required task data and compact evidence cannot fit. */
-export function userPrompt(state: AgentState, budget = defaultPromptBudget): string | null {
-  if (!Number.isSafeInteger(budget) || budget < 1) throw new RangeError("Prompt budget must be a positive integer.");
+/**
+ * Null means even the required task data and compact evidence cannot fit.
+ * The size of the next request is the provider's own count for the last one plus the estimated change in the prompt.
+ * Before the first answer there is no count yet, so `fixed` (system and schema) is estimated too.
+ */
+export function userPrompt(state: AgentState, budget = defaultInputBudget, fixed = ""): string | null {
+  if (!Number.isSafeInteger(budget) || budget < 1) throw new RangeError("Input budget must be a positive integer.");
+  const base = state.measured ? state.measured.inputTokens - state.measured.promptEstimate : estimateTokens(fixed);
+  const size = (prompt: string) => base + estimateTokens(prompt);
   const full = render(state, state.records);
-  if (full.length <= budget * 0.75) return full;
+  if (size(full) <= budget * 0.75) return full;
 
   const recent = Math.max(0, state.records.length - 2);
   const records = state.records.map((record, i) => i < recent ? stub(record) : record);
   const compact = render(state, records);
-  if (compact.length <= budget) return compact;
+  if (size(compact) <= budget) return compact;
 
   for (let i = recent; i < records.length; i++) records[i] = stub(state.records[i]);
   const smallest = render(state, records);
-  return smallest.length <= budget ? smallest : null;
+  return size(smallest) <= budget ? smallest : null;
 }

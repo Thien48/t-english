@@ -32,7 +32,7 @@ You cannot change the model of your own session. If it is clearly wrong for a ha
 
 `node harness/dispatch.mjs status` prints the machine profile, agent limit, today's tokens and running workers. Follow those numbers. Run two workers at once only when their work is independent; there is one writer per working tree.
 
-`--agent auto` sends implement/verify to Codex and research to Claude, moves work to whichever has far more budget left, and sends a review to the model that did not write (`--writer`; name yourself there when you wrote the change).
+`--agent auto` sends implement to Codex, research and verify to Claude (verify never runs on Codex, which would need write access to the whole tree), moves work to whichever has far more budget left, and sends a review to the model that did not write (`--writer`; name yourself there when you wrote the change).
 
 ## 4. Send a task
 

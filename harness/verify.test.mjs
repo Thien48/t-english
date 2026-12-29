@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { validateFeatureList, validateSkill, parseOptions } from "./verify.mjs";
+import { changedMigrations, validateFeatureList, validateSkill, parseOptions } from "./verify.mjs";
 import { selectFeatureContext } from "./feature-context.mjs";
 
 const source = JSON.parse(readFileSync(new URL("./feature_list.json", import.meta.url), "utf8"));
@@ -227,4 +227,13 @@ test("metrics: review wait, verification span, first-attempt pass rate", async (
   assert.deepEqual(m.completed.byMonth, { "2026-01": 1 });
   assert.equal(m.evidence.firstAttemptPassRate, 50);
   assert.equal(m.evidence.dirtyTreeShare, 33.3);
+});
+
+test("migrations: the repository matches its manifest, and one changed byte fails", () => {
+  const manifest = JSON.parse(readFileSync(new URL("./migration-manifest.json", import.meta.url), "utf8"));
+  const read = name => readFileSync(new URL(`../FE/db/migration/${name}`, import.meta.url), "utf8");
+  assert.deepEqual(changedMigrations(manifest, read), []);
+  assert.deepEqual(changedMigrations(manifest, name => read(name).replaceAll("\n", "\r\n")), []);
+  const [{ name }] = manifest;
+  assert.deepEqual(changedMigrations(manifest, item => read(item) + (item === name ? " " : "")), [`Applied migration was changed: ${name}`]);
 });

@@ -29,7 +29,8 @@ export function usedToday(ledger, agent, day) {
 /** Review goes to the other model than the writer; otherwise the preferred agent unless the other has much more budget left. */
 export function chooseAgent({ role, writer, remaining }) {
   if (role === 'review' && writer) return writer === 'codex' ? 'claude' : 'codex'
-  const preferred = role === 'implement' || role === 'verify' ? 'codex' : 'claude'
+  if (role === 'verify') return 'claude'
+  const preferred = role === 'implement' ? 'codex' : 'claude'
   const other = preferred === 'codex' ? 'claude' : 'codex'
   return remaining[preferred] <= 0 || remaining[other] > remaining[preferred] * 2 ? other : preferred
 }
@@ -48,10 +49,11 @@ export function chooseLevel({ level = 'normal', mode }) {
 }
 
 export function buildArgs(agent, { role, effort, model, maxUsd }) {
-  const writes = role === 'implement' || role === 'verify'
   if (agent === 'codex') {
+    // Tests write caches, so Codex could verify only with write access to the whole tree. Claude gets a list of check commands.
+    if (role === 'verify') throw new Error('verify runs only on claude: Codex cannot run checks without write access')
     // workspace-write keeps .git read-only and the network off, so a worker cannot commit or push.
-    return ['exec', '--json', '--sandbox', writes ? 'workspace-write' : 'read-only', '-c', `model_reasoning_effort=${effort}`, '--disable', 'multi_agent', ...(model ? ['--model', model] : []), '-']
+    return ['exec', '--json', '--sandbox', role === 'implement' ? 'workspace-write' : 'read-only', '-c', `model_reasoning_effort=${effort}`, '--disable', 'multi_agent', ...(model ? ['--model', model] : []), '-']
   }
   const read = ['Read', 'Glob', 'Grep']
   const checks = ['Bash(git status:*)', 'Bash(git diff:*)', 'Bash(npm test:*)', 'Bash(npm run lint:*)', 'Bash(npm run typecheck:*)']

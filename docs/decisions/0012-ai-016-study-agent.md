@@ -25,5 +25,5 @@ G4 cần một agent có giới hạn chạy được thật. Máy dev không c�
 - Không tận dụng tool use gốc và prompt cache theo lượt; chỉ giữ phần system không đổi.
 - Model tự chọn `done_when`; code chỉ đảm bảo mỗi lỗi có ít nhất một bước cần kết quả tool, không đảm bảo bước đó liên quan hay hữu ích về mặt dạy học.
 - Một tiến trình sở hữu một lượt chạy; không có khoá chống hai tiến trình cùng `resume`.
-- Hook `.claude/hooks/guard.mjs` chỉ bắt tool sửa file và lệnh `git commit` / `git push`; lệnh shell ghi đè migration không bị chặn.
+- Hook `.claude/hooks/guard.mjs` bắt tool sửa file, lệnh shell ghi vào migration cũ, và `git commit` / `git push`. Nó đọc chữ của lệnh, nên đường dẫn trong biến hoặc script vẫn lọt; `harness/verify.mjs` so SHA-256 để phát hiện (cập nhật 2026-12-29).
 - Adapter CLI: từ 2.1.352, câu trả lời có cấu trúc báo `stop_reason: tool_use`; adapter đổi thành `end_turn` khi có đủ `structured_output`.

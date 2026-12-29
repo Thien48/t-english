@@ -1,7 +1,7 @@
 ---
 name: tenglish-content-reviewer
 description: Reviews T-English learning content (lessons, exercises, vocabulary, grammar explanations, IPA, Japanese course data, VI/ES translations) for accuracy, CEFR level fit, and pedagogy. Read-only; returns item-level corrections.
-tools: Read, Bash, Glob, Grep
+tools: Read, Glob, Grep
 model: inherit
 maxTurns: 30
 ---
@@ -20,7 +20,7 @@ The files or data entries to review (for example a JSON file under `FE/src/featu
 - Originality: no copied textbook or exam material.
 
 ## Rules
-Edit nothing. Bash is for read commands only (`rg`, `node -e` to parse JSON). Large files: sample systematically and say what you sampled.
+You have no shell and no edit tool. Large files: sample systematically and say what you sampled.
 
 ## Output contract
 Item-level table: location (file + id/path), problem, category (error/level/pedagogy/translation), proposed correction. Then a summary of coverage and anything unreviewed.
