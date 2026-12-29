@@ -14,6 +14,7 @@ export type StudyInput = z.infer<typeof inputSchema>;
 
 export const doneWhenSchema = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("word_found"), word }),
+  z.strictObject({ type: z.literal("words_listed"), prefix: word, cefr: z.enum(["A1", "A2", "B1", "B2", "C1", "C2"]).optional() }),
   z.strictObject({ type: z.literal("sound_explained"), symbol: text(24) }),
   z.strictObject({ type: z.literal("word_saved"), word }),
   z.strictObject({ type: z.literal("weakness_remembered"), key: text(80) }),
@@ -38,31 +39,31 @@ export function coversMistakes(input: StudyInput, plan: Step[]): boolean {
   return input.mistakes.every(item => covered.has(item.id));
 }
 
-export function makePlan(input: StudyInput, previous: Step[], proposals: Proposal[]): Step[] | string {
-  const done = previous.filter(step => step.status === "done");
+/** `accepted` steps stay whatever the model proposes: completed ones on a replan, every step when a result only adds work. */
+export function makePlan(input: StudyInput, accepted: Step[], proposals: Proposal[]): Step[] | string {
   const known = new Set(input.mistakes.map(item => item.id));
   const ids = new Set<string>();
-  const plan = [...done];
+  const plan = [...accepted];
   for (const step of proposals) {
     if (ids.has(step.id)) return "Step IDs must be unique.";
     ids.add(step.id);
     if (step.mistakeIds.some(id => !known.has(id))) return "Use only mistake IDs from the input.";
-    const kept = done.find(item => item.id === step.id);
+    const kept = accepted.find(item => item.id === step.id);
     if (kept) {
       if (kept.goal !== step.goal || !isDeepStrictEqual(kept.mistakeIds, step.mistakeIds) || !isDeepStrictEqual(kept.doneWhen, step.doneWhen))
-        return "A replan must keep completed steps unchanged.";
+        return "A new plan must keep accepted steps unchanged.";
     } else {
       plan.push({ ...step, status: "pending", attempts: 0 });
     }
   }
-  if (plan.length > 8) return "At most eight steps, including completed steps.";
+  if (plan.length > 8) return "At most eight steps, including accepted steps.";
   if (!coversMistakes(input, plan)) return "The plan must cover every input mistake with a tool-evidence step.";
   return plan;
 }
 
 export const foldWord = (value: string) => value.trim().toLowerCase().replace(/\s+/g, " ");
 const bareSound = (value: string) => value.replaceAll("/", "").replaceAll("ɡ", "g").trim();
-const found = z.object({ words: z.array(z.object({ word: z.string() })) });
+const found = z.object({ words: z.array(z.object({ word: z.string(), cefr: z.string().optional() })), next_cursor: z.string().nullish() });
 const sound = z.object({ symbol: z.string(), how_to_vi: text(16_384) });
 const saved = z.object({ status: z.enum(["saved", "already_saved"]), word: z.string() });
 
@@ -76,7 +77,7 @@ export function satisfied(target: Step["doneWhen"], records: readonly Pick<ToolR
       return new RegExp(`(?:^|[^\\p{L}\\p{N}])${literal}(?=$|[^\\p{L}\\p{N}])`, "u").test(folded);
     });
   }
-  const tool = { word_found: "find_word", sound_explained: "get_ipa_sound", word_saved: "save_word", weakness_remembered: "memory_write" }[target.type];
+  const tool = { word_found: "find_word", words_listed: "find_word", sound_explained: "get_ipa_sound", word_saved: "save_word", weakness_remembered: "memory_write" }[target.type];
   return records.some(record => {
     if (record.isError || record.name !== tool) return false;
     let result: unknown;
@@ -84,6 +85,12 @@ export function satisfied(target: Step["doneWhen"], records: readonly Pick<ToolR
     switch (target.type) {
       case "word_found":
         return found.safeParse(result).data?.words.some(entry => foldWord(entry.word) === foldWord(target.word)) === true;
+      case "words_listed": {
+        // The last page of a search inside this prefix and level. A narrower search also passes: records keep no arguments.
+        const page = found.safeParse(result).data;
+        return !!page?.words.length && !page.next_cursor && page.words.every(entry =>
+          foldWord(entry.word).startsWith(foldWord(target.prefix)) && (!target.cefr || entry.cefr === target.cefr));
+      }
       case "sound_explained":
         return sound.safeParse(result).data?.symbol.split(" or ").some(symbol => bareSound(symbol) === bareSound(target.symbol)) === true;
       case "weakness_remembered":

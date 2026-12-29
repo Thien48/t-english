@@ -6,7 +6,7 @@ import { callModel, type AiCallDependencies } from "../call";
 import { AiProviderError, type AiContentBlock, type AiEffort } from "../provider";
 import type { ToolSet } from "../tool-loop";
 import { actionJsonSchema, parseAction, type Action } from "./actions";
-import { loadCheckpoint, maxTurns, writeCheckpoint, type AgentExit, type AgentState } from "./checkpoint";
+import { loadCheckpoint, maxAdditions, maxTurns, writeCheckpoint, type AgentExit, type AgentState } from "./checkpoint";
 import { estimateTokens, systemText, userPrompt } from "./context";
 import { foldWord, inputSchema, makePlan, satisfied, type Step, type ToolRecord } from "./plan";
 
@@ -39,7 +39,7 @@ export async function runAgent(deps: AiCallDependencies, tools: ToolSet, options
     version: 1, systemHash: sha256(systemText(tools)), revision: 0, runId: options.runId, input: inputSchema.parse(options.input), startedAt,
     deadline: startedAt + z.int().min(0).max(2_147_483_647).parse(options.wallClockMs ?? 300_000),
     costLimitMicroUsd: options.costLimitMicroUsd ?? 200_000, costMicroUsd: 0, turns: 0, replans: 0,
-    invalidStreak: 0, idleTurns: 0, steps: [], records: [], denied: [], measured: null, pendingSave: null, observation: "", exit: null,
+    invalidStreak: 0, idleTurns: 0, steps: [], records: [], additions: [], denied: [], measured: null, pendingSave: null, observation: "", exit: null,
   };
   writeCheckpoint(options.directory, state, true);
   return drive(deps, tools, options, state);
@@ -107,12 +107,19 @@ async function applyAction(action: Action, state: AgentState, tools: ToolSet, op
   }
   const failed = state.steps.some(step => step.status === "failed");
   if (action.type === "plan") {
-    if (state.steps.length && !failed) return invalid(state, "A plan already exists. Continue the current plan.");
-    const next = makePlan(state.input, state.steps, action.steps);
+    // A step with one tool error may be given up at once. Any other plan after the first only adds steps, and only when a new
+    // tool result arrived since the last one: that result, not a second thought, is what justifies the change.
+    const replaces = failed || (state.replans < 2 && state.steps.some(step => step.status === "pending" && step.attempts > 0));
+    const adds = state.steps.length > 0 && !replaces;
+    if (adds && state.records.length <= (state.additions.at(-1) ?? 0)) return invalid(state, "A plan already exists and no new result changed it. Continue the current plan.");
+    if (adds && state.additions.length === maxAdditions) return invalid(state, "No more steps can be added. Finish the current plan or escalate.");
+    const next = makePlan(state.input, replaces ? state.steps.filter(step => step.status === "done") : state.steps, action.steps);
     if (typeof next === "string") return invalid(state, next);
+    if (adds && next.length === state.steps.length) return invalid(state, "The new plan adds no step. Continue the current plan.");
     if (next.some(({ doneWhen }) => doneWhen.type === "word_saved" && state.denied.includes(foldWord(doneWhen.word))))
       return invalid(state, "The person declined saving that word. Plan without saving it.");
-    if (failed) state.replans++;
+    if (replaces) state.replans++;
+    if (adds) state.additions.push(state.records.length);
     state.steps = next;
     state.invalidStreak = 0;
     state.observation = "Plan accepted.";

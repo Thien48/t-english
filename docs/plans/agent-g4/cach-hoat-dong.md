@@ -67,7 +67,7 @@ Model không bao giờ tự nói "đã xong" mà được tin: bước chỉ đ�
 
 `pause_turn` không phải điểm dừng: lượt sau gửi lại nguyên câu trả lời đang dở để model chạy tiếp, và vẫn tính vào trần 12 lượt. CLI không nhận hội thoại nhiều lượt nên nhánh này chỉ có test.
 
-**Kế hoạch (AG06).** Mỗi bước có `done_when` thuộc một trong: `word_found`, `sound_explained`, `word_saved`, `summary_mentions`, `weakness_remembered`. Tool lỗi 2 lần thì bước `failed`, model phải lập lại kế hoạch (tối đa 2 lần).
+**Kế hoạch (AG06).** Mỗi bước có `done_when` thuộc một trong: `word_found`, `words_listed` (tìm theo phần đầu của từ), `sound_explained`, `word_saved`, `summary_mentions`, `weakness_remembered`. Tool lỗi 2 lần thì bước `failed`, model phải lập lại kế hoạch (tối đa 2 lần); model cũng được đổi kế hoạch ngay sau lỗi đầu tiên. Khi có kết quả tool mới, model được thêm bước vào kế hoạch (tối đa 3 lần) nhưng không bỏ được bước đã nhận.
 
 **Checkpoint (AG09).** Sau mỗi lượt ghi `runs/<runId>/state.json` bằng cách ghi file tạm rồi đổi tên. Trước khi lưu từ, ý định lưu được ghi trước. Nếu máy tắt giữa chừng, `resume` dùng lại đúng khoá idempotency nên không lưu hai lần.
 
@@ -99,12 +99,20 @@ cd FE && AI_LIVE_AGENT=1 AI_AGENT_SCENARIOS=simple,memory npm test -- tests/unit
 
 Bỏ `AI_AGENT_SCENARIOS` thì chạy đủ 10 kịch bản và ghi đè hai file trong `docs/reviews/`.
 
+So với workflow trên bài cần quyết định (kết quả trong `tmp/ai-016-decision/`):
+
+```
+cd FE && AI_LIVE_DECISION=practice npm test -- tests/unit/ai-agent-decision-live.test.ts
+```
+
+`AI_LIVE_DECISION=test AI_DECISION_TRIALS=3` chạy bộ tính điểm và ghi đè báo cáo trong `docs/reviews/`; thêm `AI_DECISION_SCENARIOS=<id>` để chạy riêng vài kịch bản mà không ghi đè.
+
 ## 7. Câu người chấm có thể hỏi
 
 **Sao không để `claude -p` tự làm vòng lặp?** Khi đó trần, checkpoint và cổng hoàn thành không nằm trong code của mình.
 
-**Sao đây là agent mà không phải workflow?** Model chọn bước tiếp theo dựa trên kết quả vừa nhận, ví dụ đọc bộ nhớ rồi mới lập kế hoạch. Nhưng trên 10 kịch bản, workflow cố định làm không kém (10/10 so với 9/10): bài toán này chưa thật sự cần agent. Nói thẳng như vậy tốt hơn cố bảo vệ.
+**Sao đây là agent mà không phải workflow?** Model chọn bước tiếp theo dựa trên kết quả vừa nhận, ví dụ tra cấp độ của một từ rồi mới quyết định lưu từ nào. Trên 10 yêu cầu bằng lời người học, agent đạt cả 3 lần ở 9/10, workflow dùng cùng model một lượt đạt 6/10. Phần hơn nằm ở loại việc phải nhìn kết quả tool. Với 10 kịch bản đầu tiên, đề đã cho sẵn câu đúng nên workflow làm tốt ngang và rẻ hơn: `danh-gia.md` mục 6 và 7.
 
 **Chống prompt injection thế nào?** Dữ liệu nằm trong thẻ `study_data` đã được escape, và thao tác ghi cần duyệt. Đó là giảm rủi ro, không phải chặn được hết.
 
-**Cái gì chưa được chứng minh bằng lượt chạy thật?** Cách nén mới theo token, replan và phần lớn đường thoát: chỉ có test với model giả. Resume và cách nén cũ đã chạy thật: `docs/reviews/ai-016-recovery/README.md`.
+**Cái gì chưa được chứng minh bằng lượt chạy thật?** Cách nén mới theo token và phần lớn đường thoát: chỉ có test với model giả. Thêm bước và replan đã chạy thật: `docs/reviews/ai-016-decision-runs.jsonl`. Resume và cách nén cũ đã chạy thật: `docs/reviews/ai-016-recovery/README.md`.

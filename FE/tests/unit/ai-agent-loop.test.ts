@@ -6,6 +6,7 @@ import path from "node:path";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { loadCheckpoint } from "@/server/ai/agent/checkpoint";
 import { withMemoryTools } from "@/server/ai/agent/memory";
+import { satisfied } from "@/server/ai/agent/plan";
 import type { ToolSet } from "@/server/ai/tool-loop";
 import { exitReasons, runAgent } from "@/server/ai/agent/loop";
 import { createLedger } from "@/server/ai/budget";
@@ -158,6 +159,48 @@ it("allows an accepted replan to run after the first step fails twice", async ()
   const result = await run();
   expect(result.state.replans).toBe(1);
   expect(result.exit.reason).toBe("completed");
+});
+
+it("adds steps after a result, keeps every accepted step and refuses additions without a new result", async () => {
+  const { run, provider } = setup([plan(word("cat"), word("dog")), plan(word("sun")), find("cat"),
+    plan(word("cat")), plan({ ...word("dog"), doneWhen: { type: "word_found", word: "sky" } }),
+    plan(word("sun")), find("dog"), find("sun"), finish()]);
+  const result = await run();
+  expect(result.exit.reason).toBe("completed");
+  expect(result.state).toMatchObject({ additions: [1], replans: 0 });
+  expect(result.state.steps.map(s => [s.id, s.status])).toEqual([["cat", "done"], ["dog", "done"], ["sun", "done"]]);
+  expect(provider.calls[2].messages[0].content).toContain("no new result changed it");
+  expect(provider.calls[4].messages[0].content).toContain("adds no step");
+  expect(provider.calls[5].messages[0].content).toContain("keep accepted steps unchanged");
+});
+
+it("adds steps to a finished plan at most three times", async () => {
+  const words = ["cat", "dog", "sun", "sky"];
+  const { run, provider } = setup([...words.flatMap(value => [plan(word(value)), find(value)]), plan(word("sea")), finish()]);
+  const result = await run();
+  expect(result.exit.reason).toBe("completed");
+  expect(result.state.additions).toEqual([1, 2, 3]);
+  expect(provider.calls[9].messages[0].content).toContain("No more steps can be added");
+});
+
+it("completes a search by prefix only on its last page and at the asked level", () => {
+  const page = (words: object[], next_cursor: string | null) => [{ name: "find_word", isError: false, text: JSON.stringify({ total: 2, words, next_cursor }) }];
+  const b2 = [{ word: "economical", cefr: "B2" }, { word: "Economist", cefr: "B2" }];
+  const target = { type: "words_listed" as const, prefix: "eco", cefr: "B2" as const };
+  expect(satisfied(target, page(b2, null))).toBe(true);
+  expect(satisfied(target, page(b2, "5"))).toBe(false);
+  expect(satisfied(target, page([], null))).toBe(false);
+  expect(satisfied(target, page([...b2, { word: "economy", cefr: "B1" }], null))).toBe(false);
+  expect(satisfied({ type: "words_listed", prefix: "eco" }, page([...b2, { word: "economy", cefr: "B1" }], null))).toBe(true);
+  expect(satisfied({ type: "words_listed", prefix: "cat" }, page(b2, null))).toBe(false);
+});
+
+it("lets the model give up a missing word after one lookup instead of forcing a second error", async () => {
+  const { run } = setup([plan(word("absent")), find("absent"), plan(word("dog")), find("dog"), finish()]);
+  const result = await run();
+  expect(result.exit.reason).toBe("completed");
+  expect(result.state).toMatchObject({ replans: 1, additions: [] });
+  expect(result.state.steps.map(s => s.id)).toEqual(["dog"]);
 });
 
 it("requires tool evidence for each mistake even when a summary covers them all", async () => {

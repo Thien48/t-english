@@ -15,6 +15,8 @@ const exitSchema = z.union([
 ]);
 export type AgentExit = z.infer<typeof exitSchema>;
 export const maxTurns = 12;
+/** How often tool results may add steps to an accepted plan. */
+export const maxAdditions = 3;
 const count = z.int().nonnegative();
 export const stateSchema = z.strictObject({
   version: z.literal(1), systemHash: z.string().regex(/^[a-f0-9]{64}$/), revision: count, runId: idSchema, input: inputSchema,
@@ -24,6 +26,8 @@ export const stateSchema = z.strictObject({
   observation: z.string().max(1000), exit: exitSchema.nullable(),
   // The provider's input token count for the last prompt, with our estimate of that prompt. Null before the first answer.
   measured: z.strictObject({ inputTokens: count, promptEstimate: count }).nullable().default(null),
+  // Number of tool results seen at each accepted addition to the plan.
+  additions: z.array(count).max(maxAdditions).default([]),
   // Words the person refused to save. A refusal is final for the whole run.
   denied: z.array(text(80)).max(maxTurns).default([]),
   // Written only after approval, before the tool. A restart can finish this turn without another model call.

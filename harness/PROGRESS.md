@@ -2,6 +2,13 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2026-12-29 — AI-016 follow-up: AG01, agent versus fixed workflow
+
+- Cause: the first ten scenarios supplied the corrected sentence, and the loop refused any plan change until a step failed. The agent may now add steps after a new tool result (at most 3 times, accepted steps are kept) and replan after one tool error.
+- Ten free-text requests, criteria written before the first live run, three trials on claude-sonnet-5-6: pass^3 agent 9/10, one-call model workflow 6/10, code-only workflow 0/10; 0 safety violations. The agent costs about 7 times more per request and ties when nothing depends on a result. Report: docs/reviews/ai-016-decision.md.
+- `level-group` failed 3/3 because no `done_when` covered a prefix search; `words_listed` added. After the fix: `level-group` 3/3, the other nine 1/1, the original ten 10/10. The official figure stays 9/10.
+- PASS: AI unit tests 489 (16 skipped), typecheck, ESLint on `src/server/ai` and `tests/unit/ai-agent*`. Not run: full unit suite, build, e2e. All live runs together cost about 2.8 USD as reported by the CLI.
+
 ## 2026-12-24 — AI-010 and AI-011: tool loop and tool-selection eval (G3, wip/ai-010)
 - AI-011 completed: 36/36 on claude-sonnet-5-6 via claude -p 2.1.112, one run per case (docs/reviews/ai-011-tool-selection.md).
 - AI-010 blocked on V2 (no API credential): runToolLoop, Messages API adapter, provider contract blocks. No route uses them.
