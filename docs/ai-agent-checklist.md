@@ -36,9 +36,9 @@ Chín mục của AI-016 (năm mục còn lại đã nộp trước đó và đa
 
 | Mã | Góp ý | Tình trạng |
 | --- | --- | --- |
-| A04 | Tách bước lập kế hoạch chỉ đọc để người duyệt trước khi thực thi | Đã sửa, chờ nộp lại: kế hoạch có bước ghi phải được duyệt, tool mặc định chỉ đọc. [ADR 0012, phần bổ sung](decisions/0012-ai-016-study-agent.md), [policy.ts](../FE/src/server/ai/agent/policy.ts), [test](../FE/tests/unit/ai-agent-plan-approval.test.ts) |
-| A04 | Chặn nội dung chèn lệnh bị lưu vào bộ nhớ | Đã sửa, chờ nộp lại: chặn lúc ghi, giữ lại lúc đọc, chỉ ghi khoá đã duyệt. [instruction-text.ts](../FE/src/server/ai/guardrails/instruction-text.ts), [test](../FE/tests/unit/ai-instruction-text.test.ts) |
-| A08 | Bảng đối chiếu từng loại lỗi với một ca; thêm ca cho trường `reason` thừa | Đã sửa, chờ nộp lại: 12 loại lỗi, mỗi loại một ca, `reason` là ca L2. [Bảng](reviews/ai-016-failure-cases.md) |
+| A04 | Tách bước lập kế hoạch chỉ đọc để người duyệt trước khi thực thi | Đã nộp lại 2026-12-30, chờ chấm: kế hoạch có bước ghi phải được duyệt, tool mặc định chỉ đọc. [ADR 0012, phần bổ sung](decisions/0012-ai-016-study-agent.md), [policy.ts](../FE/src/server/ai/agent/policy.ts), [test](../FE/tests/unit/ai-agent-plan-approval.test.ts) |
+| A04 | Chặn nội dung chèn lệnh bị lưu vào bộ nhớ | Đã nộp lại 2026-12-30, chờ chấm: chặn lúc ghi, giữ lại lúc đọc, chỉ ghi khoá đã duyệt. [instruction-text.ts](../FE/src/server/ai/guardrails/instruction-text.ts), [test](../FE/tests/unit/ai-instruction-text.test.ts) |
+| A08 | Bảng đối chiếu từng loại lỗi với một ca; thêm ca cho trường `reason` thừa | Đã nộp lại 2026-12-30, chờ chấm: 12 loại lỗi, mỗi loại một ca, `reason` là ca L2. [Bảng](reviews/ai-016-failure-cases.md) |
 
 Nộp lại bằng `node harness/aim-submit.mjs`; nội dung nộp ở [aim-submissions](aim-submissions/).
 
