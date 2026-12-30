@@ -30,7 +30,7 @@ async function trial(onEvent: (event: AgentEvent) => void | Promise<void>, cap =
     };
     const tools = createStudyTools({ words: [{ word: "cat", definition: "an animal" }], sounds: [],
       storeFile: path.join(directory, "saved.json"), allowWrite: true });
-    const result = await runAgent(deps, tools, { directory, runId: "trace-run", model, input, approve: () => false, onEvent });
+    const result = await runAgent(deps, tools, { directory, runId: "trace-run", model, input, approvePlan: () => false, approve: () => false, onEvent });
     return { result, provider };
   } finally { rmSync(directory, { recursive: true, force: true }); }
 }

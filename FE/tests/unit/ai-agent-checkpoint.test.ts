@@ -25,7 +25,7 @@ function setup(...actions: unknown[]) {
   };
   const storeFile = path.join(directory, "saved.json");
   const tools = createStudyTools({ storeFile, allowWrite: true, words: [{ word: "cat" }], sounds: [] });
-  const options = { directory, runId, model, approve: vi.fn(() => true), input: { goal: "Save cat", mistakes: [] } };
+  const options = { directory, runId, model, approvePlan: vi.fn(() => true), approve: vi.fn(() => true), input: { goal: "Save cat", mistakes: [] } };
   return { provider, deps, tools, options, storeFile };
 }
 const finish = { type: "finish", summary: "Practise cat." };

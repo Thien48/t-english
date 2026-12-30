@@ -47,7 +47,7 @@ it("reads memory before the plan that depends on it, and checkpoints that state"
       provider, ledger: createLedger(caps), readConfig: () => ({ enabled: true, ...caps }), now: () => 1000,
       allowedModels: new Set(["claude-sonnet-5-6"]), tracer: { record() {} }, retry: { random: () => 0, sleep: async () => {} },
     }, withMemoryTools(study, memory, "learner"), {
-      directory, runId: "preplan", model: "claude-sonnet-5-6", input: { goal: "Review my note", mistakes: [] }, approve: () => false,
+      directory, runId: "preplan", model: "claude-sonnet-5-6", input: { goal: "Review my note", mistakes: [] }, approvePlan: () => false, approve: () => false,
     });
     expect(result.exit.reason).toBe("completed");
     expect(loadCheckpoint(directory, "preplan").records.map(record => record.name)).toEqual(["memory_read", "find_word"]);

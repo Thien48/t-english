@@ -125,7 +125,7 @@ async function measure(directory: string, selected: readonly Scenario[], real: b
       ledger, readConfig, allowedModels: new Set([model]), now: Date.now, tracer: { record() {} },
       retry: { policy: { ...defaultRetryPolicy, maxRetries: 0 }, random: Math.random, sleep: async () => {} },
     }, agent.tools, {
-      directory: dir, runId: s.id, model, effort: "low", input: s.input, approve: agent.approve, costLimitMicroUsd: cap,
+      directory: dir, runId: s.id, model, effort: "low", input: s.input, approvePlan: agent.approvePlan, approve: agent.approve, costLimitMicroUsd: cap,
       // With Sonnet's output price, callModel's two-turn structured hold alone reserves at least the CLI's $0.05 limit.
       maxOutputTokens: 2500, onEvent(event) { events.push(event); },
     });

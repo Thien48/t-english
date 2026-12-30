@@ -85,6 +85,7 @@ it.runIf(phase === "start")("runs until the process is killed", async () => {
   } };
   await runAgent(liveDeps(), tools, { directory: dir, runId: caseId, model, effort: "low", input: s.input,
     maxOutputTokens: 2500, costLimitMicroUsd: cap,
+    approvePlan: trial.approvePlan,
     approve(word) { const approved = trial.approve(word); log({ kind: "approval", word, approved }); return approved; },
     onEvent(event) {
       log(event);
@@ -105,7 +106,7 @@ it.runIf(phase === "resume")("continues the killed run from its checkpoint in a 
   const trial = createTrial(path.join(dir, "agent"), s, words, sounds);
   let approvals = 0;
   const { exit, state } = await resume(liveDeps(), trial.tools, { directory: dir, runId: caseId, model, effort: "low",
-    maxOutputTokens: 2500, approve(word) { approvals++; return trial.approve(word); }, onEvent: log });
+    maxOutputTokens: 2500, approvePlan: trial.approvePlan, approve(word) { approvals++; return trial.approve(word); }, onEvent: log });
   copyFileSync(stateFile(dir, caseId), path.join(reviews, caseId + "-state-final.json"));
   const saved = trial.evidence().saved;
   const signatures = state.records.map(record => record.signature);
@@ -148,7 +149,7 @@ it.runIf(phase === "context")("compares prompt tokens with and without compactio
     let prompt = "", fullChars = 0;
     const deps = liveDeps(text => { prompt = text; fullChars = userPrompt(loadCheckpoint(dir, id), 1_000_000)!.length; });
     const { exit, state } = await runAgent(deps, subject.tools, { directory: dir, runId: id, model, effort: "low", input: contextInput,
-      inputBudget, maxOutputTokens: 2500, costLimitMicroUsd: cap, approve: () => false, onEvent(event) {
+      inputBudget, maxOutputTokens: 2500, costLimitMicroUsd: cap, approvePlan: () => false, approve: () => false, onEvent(event) {
         if (event.kind !== "turn" || !event.tokens) return;
         const results = (JSON.parse(prompt.split("\n")[1]) as { toolResults: object[] }).toolResults;
         const row = { arm, trial, turn: event.turn, promptChars: prompt.length, fullChars, stubs: results.filter(item => "facts" in item).length,

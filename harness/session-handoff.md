@@ -4,6 +4,7 @@
 
 - Completed on `wip/ai-016`, committed and pushed at the owner's request. Docs: `docs/plans/agent-g4/`, `docs/ai-agent-checklist.md`.
 - Grader (2026-12-29): 9 items met, 5 need work. A04, A06, AG05 and the extra `reason` field are fixed and pushed to `wip/ai-016` at the owner's request. A07 evidence and its eight fixes: `docs/reviews/ai-016-subagent/README.md`. AG01 fixed and measured 2026-12-29 (pass^3 9/10 versus 6/10, docs/plans/agent-g4/danh-gia.md sections 6 and 7), committed on `wip/ai-016`. Open: a live rerun of compaction.
+- 2026-12-30: the mentor returned A04 and A08 on the AIM roadmap. Fixed in worktree `.claude/worktrees/ai-016-a04-a08` (branch `wip/ai-016-a04-a08`, base b8182ac), uncommitted: plan approval, tool policy, note guard, 12 failure cases. Next: commit, push and resubmit with the owner's approval; rerun the live pass^3 because the system prompt changed. `wip/ai-019` still has the older agent and must merge this.
 
 
 - 2026-12-25, writing-correction 1.2.0 re-evaluated (uncommitted on wip/ai-010): trigger 1.00/1.00, outcome-v2 30/30 vs 28/30, behaviour 7/8 plus one follow-up. V3 review covers 1.1.0 only. Portal G2 links still point at 38afa34.

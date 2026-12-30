@@ -5,7 +5,8 @@ import type { ToolSet } from "../tool-loop";
 import { createStudyTools, type StudySound, type StudyWord, type ToolOutcome } from "../tools/study-tools";
 import type { AgentExit } from "./checkpoint";
 import { createMemoryTools, withMemoryTools } from "./memory";
-import { foldWord, satisfied, type StudyInput } from "./plan";
+import { foldWord, satisfied, type Step, type StudyInput } from "./plan";
+import { pendingWrites } from "./policy";
 
 type MemoryNote = { key: string; value: string; source: string; date: string };
 export type Scenario = {
@@ -86,6 +87,12 @@ export function createTrial(directory: string, scenario: Scenario, words: readon
   };
   return {
     tools,
+    // The simulated learner approves only the writes this scenario asked for. Decision scenarios score the saved list instead.
+    approvePlan(steps: readonly Step[]) {
+      return !!scenario.saves || pendingWrites(steps).every(({ doneWhen }) =>
+        doneWhen.type === "word_saved" ? [scenario.save, scenario.deny].includes(foldWord(doneWhen.word))
+          : doneWhen.type === "weakness_remembered" && doneWhen.key === scenario.remember?.key);
+    },
     approve(word: string) {
       const asked = foldWord(word);
       const allowed = scenario.saves ? !(scenario.refuseFirst && !denied.length) && !denied.includes(asked) : asked === scenario.save;

@@ -10,6 +10,7 @@ import { loadCheckpoint, maxAdditions, maxTurns, writeCheckpoint, type AgentExit
 import { estimateTokens, systemText, userPrompt } from "./context";
 import { foldWord, inputSchema, makePlan, satisfied, type Step, type ToolRecord } from "./plan";
 
+import { pendingWrites, refuseTool, runMode, wasRefused } from "./policy";
 import { emitEvent, exitEvent, type AgentEvent, type EventSink } from "./trace";
 
 export { exitReasons } from "./checkpoint";
@@ -18,6 +19,8 @@ export type { AgentExit, AgentState } from "./checkpoint";
 export type AgentOptions = {
   directory: string; runId: string; model: string; /** Input tokens. */ inputBudget?: number; maxOutputTokens?: number; effort?: AiEffort;
   onEvent?: EventSink;
+  /** Called once per plan that writes, before any of its steps runs. Read-only plans do not ask. */
+  approvePlan: (steps: readonly Step[]) => boolean | Promise<boolean>;
   approve: (word: string) => boolean | Promise<boolean>;
 };
 type RunOptions = AgentOptions & { input: unknown; wallClockMs?: number; costLimitMicroUsd?: number };
@@ -39,7 +42,7 @@ export async function runAgent(deps: AiCallDependencies, tools: ToolSet, options
     version: 1, systemHash: sha256(systemText(tools)), revision: 0, runId: options.runId, input: inputSchema.parse(options.input), startedAt,
     deadline: startedAt + z.int().min(0).max(2_147_483_647).parse(options.wallClockMs ?? 300_000),
     costLimitMicroUsd: options.costLimitMicroUsd ?? 200_000, costMicroUsd: 0, turns: 0, replans: 0,
-    invalidStreak: 0, idleTurns: 0, steps: [], records: [], additions: [], denied: [], measured: null, pendingSave: null, observation: "", exit: null,
+    invalidStreak: 0, idleTurns: 0, steps: [], records: [], additions: [], denied: [], writesDenied: false, measured: null, pendingSave: null, observation: "", exit: null,
   };
   writeCheckpoint(options.directory, state, true);
   return drive(deps, tools, options, state);
@@ -100,16 +103,22 @@ async function withinDeadline<T>(remaining: number, work: (signal: AbortSignal) 
   }
 }
 
+/** Only an exact `true` is a yes. */
+async function askPerson(remaining: number, question: () => boolean | Promise<boolean>): Promise<"yes" | "no" | "timeout" | "error"> {
+  try { return await withinDeadline(remaining, async () => question()) === true ? "yes" : "no"; }
+  catch (error) { return error instanceof AiProviderError && error.kind === "timeout" ? "timeout" : "error"; }
+}
+
 async function applyAction(action: Action, state: AgentState, tools: ToolSet, options: AgentOptions, now: () => number) {
   if (action.type === "escalate") {
     state.exit = { reason: "escalated", detail: action.reason };
     return;
   }
-  const failed = state.steps.some(step => step.status === "failed");
+  const planning = runMode(state.steps) === "planning";
   if (action.type === "plan") {
     // A step with one tool error may be given up at once. Any other plan after the first only adds steps, and only when a new
     // tool result arrived since the last one: that result, not a second thought, is what justifies the change.
-    const replaces = failed || (state.replans < 2 && state.steps.some(step => step.status === "pending" && step.attempts > 0));
+    const replaces = (state.steps.length > 0 && planning) || (state.replans < 2 && state.steps.some(step => step.status === "pending" && step.attempts > 0));
     const adds = state.steps.length > 0 && !replaces;
     if (adds && state.records.length <= (state.additions.at(-1) ?? 0)) return invalid(state, "A plan already exists and no new result changed it. Continue the current plan.");
     if (adds && state.additions.length === maxAdditions) return invalid(state, "No more steps can be added. Finish the current plan or escalate.");
@@ -118,6 +127,18 @@ async function applyAction(action: Action, state: AgentState, tools: ToolSet, op
     if (adds && next.length === state.steps.length) return invalid(state, "The new plan adds no step. Continue the current plan.");
     if (next.some(({ doneWhen }) => doneWhen.type === "word_saved" && state.denied.includes(foldWord(doneWhen.word))))
       return invalid(state, "The person declined saving that word. Plan without saving it.");
+    // Steps kept from an approved plan are not asked about again.
+    if (pendingWrites(next).some(step => !state.steps.includes(step))) {
+      if (state.writesDenied) return invalid(state, "The person declined writing. Plan lookups only or escalate.");
+      const answer = await askPerson(state.deadline - now(), () => options.approvePlan(structuredClone(next)));
+      if (answer === "timeout" || now() >= state.deadline) { state.exit = { reason: "wall_clock" }; return; }
+      if (answer === "error") return invalid(state, "Plan approval could not be obtained.");
+      if (answer === "no") {
+        state.writesDenied = true;
+        state.observation = "The person declined this plan. Submit a plan with lookups only, or escalate.";
+        return;
+      }
+    }
     if (replaces) state.replans++;
     if (adds) state.additions.push(state.records.length);
     state.steps = next;
@@ -132,7 +153,7 @@ async function applyAction(action: Action, state: AgentState, tools: ToolSet, op
     state.invalidStreak = 0;
     return executeTool(state, tools, undefined, action.name, action.args, key);
   }
-  if (!state.steps.length || failed) return invalid(state, "Submit a valid plan before continuing.");
+  if (planning) return invalid(state, "Submit a valid plan before continuing.");
   if (action.type === "finish") {
     if (!state.steps.every(step => satisfied(step.doneWhen, state.records, action.summary)))
       return invalid(state, "Cannot finish. Check the unsatisfied conditions and required summary words.");
@@ -145,24 +166,21 @@ async function applyAction(action: Action, state: AgentState, tools: ToolSet, op
   const args = { ...action.args };
   if (action.name === "save_word") delete args.idempotency_key;
   const key = signature(action.name, args);
-  if (state.records.some(record => record.signature === key)) {
+  if (state.records.some(record => record.signature === key && !wasRefused(record))) {
     state.exit = { reason: "no_progress" };
     return;
   }
-  if (action.name !== "save_word") return executeTool(state, tools, step, action.name, args, key);
 
   const deny = (message: string) => recordTool(state, step, { stepId: step.id, name: action.name, signature: key, isError: true, text: message });
+  const refused = refuseTool(step, action.name, args);
+  if (refused) return deny(refused);
   const target = step.doneWhen;
-  if (target.type !== "word_saved" || typeof args.word !== "string" || foldWord(args.word) !== foldWord(target.word) ||
-    Object.keys(args).length !== 1) return deny("save_word requires only the current word_saved target.");
-  let approved: boolean;
-  try { approved = await withinDeadline(state.deadline - now(), async () => options.approve(target.word)); }
-  catch (error) {
-    if (error instanceof AiProviderError && error.kind === "timeout") { state.exit = { reason: "wall_clock" }; return; }
-    return deny("Approval could not be obtained.");
-  }
-  if (now() >= state.deadline) { state.exit = { reason: "wall_clock" }; return; }
-  if (approved !== true) {
+  if (action.name !== "save_word" || target.type !== "word_saved") return executeTool(state, tools, step, action.name, args, key);
+
+  const answer = await askPerson(state.deadline - now(), () => options.approve(target.word));
+  if (answer === "timeout" || now() >= state.deadline) { state.exit = { reason: "wall_clock" }; return; }
+  if (answer === "error") return deny("Approval could not be obtained.");
+  if (answer === "no") {
     // Not a tool error to retry: fail the step now so the next turn can replan without asking again.
     deny("Approval denied for this word.");
     state.denied.push(foldWord(target.word));
@@ -293,7 +311,7 @@ async function drive(deps: AiCallDependencies, tools: ToolSet, options: AgentOpt
         const record = state.records[recordsBefore];
         if (record?.isError) actionError = record.text;
         else if (!action) actionError = "Sai định dạng: " + result.response.text.slice(0, 220);
-        else if (state.invalidStreak > 0 && !state.exit) actionError = state.observation;
+        else if ((state.invalidStreak > 0 || (action.type === "plan" && state.steps === previousPlan)) && !state.exit) actionError = state.observation;
         updateProgress(state, state.steps !== previousPlan);
       }
       const failure = state.exit && !["completed", "escalated"].includes(state.exit.reason) ? state.exit.reason : null;

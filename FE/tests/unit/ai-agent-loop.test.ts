@@ -48,8 +48,9 @@ function setup(script: FakeStep[], options: Partial<Parameters<typeof runAgent>[
     storeFile: path.join(directory, "words.json"), allowWrite: true,
   });
   const approve = vi.fn(() => true);
-  const run = (available: ToolSet = tools) => runAgent(deps, available, { directory, model, runId: "study-run", input, approve, ...options });
-  return { run, provider, tools, approve };
+  const approvePlan = vi.fn(() => true);
+  const run = (available: ToolSet = tools) => runAgent(deps, available, { directory, model, runId: "study-run", input, approvePlan, approve, ...options });
+  return { run, provider, tools, approve, approvePlan };
 }
 
 const stepCapScript = () => {

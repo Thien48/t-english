@@ -81,7 +81,7 @@ Model không bao giờ tự nói "đã xong" mà được tin: bước chỉ đ�
 
 ## 5. Mức tự chủ (AG01)
 
-L2: tự đọc và tra, ghi vào danh sách ôn thì người duyệt. Ngoại lệ: ghi chú bộ nhớ không cần duyệt. Chi tiết: `docs/decisions/0012-ai-016-study-agent.md`.
+L2: tự đọc và tra, ghi vào danh sách ôn thì người duyệt. Kế hoạch có bước ghi phải được duyệt trước khi chạy. Ghi chú bộ nhớ không hỏi duyệt từng cái, nhưng phải nằm trong kế hoạch đã duyệt và qua bộ chặn chèn lệnh. Chi tiết: `docs/decisions/0012-ai-016-study-agent.md`.
 
 ## 6. Tự chạy thử
 

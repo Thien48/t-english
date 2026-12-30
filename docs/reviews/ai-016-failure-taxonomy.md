@@ -69,4 +69,6 @@ Các bảng phía trên là kết quả gốc của lượt chạy, giữ nguyê
 | `save-denied`: `no_progress` | Bị từ chối lưu thì bước không thể đạt, nhưng mới lỗi 1 lần nên chưa `failed`; model nộp kế hoạch mới và bị từ chối | **Đã sửa** 2026-12-26 (`b364bd0`): từ chối lưu thì bước `failed` ngay và agent lập lại kế hoạch. Có unit test; đo lại bằng model thật 3/3, cả bộ [pass^3 10/10](ai-016-passk.md) |
 | Sai định dạng: kèm `reason` vào hành động tool | Cùng gốc với `args` rỗng: schema phẳng cho phép trường thừa | **Đã sửa** 2026-12-29: `parseAction` bỏ `reason` dạng chữ ở hành động khác `escalate`, trường thừa khác vẫn bị từ chối. Có unit test; chưa đo lại bằng model thật |
 
+Mỗi loại lỗi ứng với một ca đánh giá: [ai-016-failure-cases.md](ai-016-failure-cases.md).
+
 Lần chạy trước khi sửa: [ai-016-failure-taxonomy-v1.md](ai-016-failure-taxonomy-v1.md).

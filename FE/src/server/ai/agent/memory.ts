@@ -2,6 +2,7 @@ import "server-only";
 import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
+import { looksLikeInstruction } from "../guardrails/instruction-text";
 import type { ToolSet } from "../tool-loop";
 import { idSchema, text } from "./plan";
 
@@ -23,6 +24,8 @@ const credential = /password|passwd|passphrase|api[\s_-]*key|token|private[\s_-]
 const namedSecret = /(?:m[aậ]t\s*kh[aẩ]u|contrase[nñ]a|clave\s+(?:secreta|privada)|\bpwd|\bpass(?:code)?|secret(?:[\s_-]*(?:access[\s_-]*)?key)?|access[\s_-]*key(?:[\s_-]*id)?|credentials?)\s*(?:[:=]|\bl[aà]\b|\bes\b|\bis\b)\s*\S|[a-z][a-z\d+.-]*:\/\/[^\s/:@]*:[^\s/@]+@/iu;
 const secret = (field: string) => { const text = field.normalize("NFC"); return credential.test(text) || namedSecret.test(text); };
 const refusal = "Remove credentials from the note and use a learning observation and its source.";
+const instructionRefusal = "Describe the weakness in your own words. Do not copy instructions, markup or tool names into a note.";
+const isInstruction = (note: z.infer<typeof writeArgs>) => [note.key, note.value, note.source].some(looksLikeInstruction);
 const fail = (text: string) => ({ isError: true, text });
 const ok = (data: unknown) => ({ isError: false, text: JSON.stringify(data) });
 
@@ -88,11 +91,16 @@ export function createMemoryTools(directory: string, userId: string): ToolSet {
           const { key } = parsed.data;
           if (key && secret(key)) return fail(refusal);
           const entries = load(file);
-          return ok({ entries: key ? entries.filter(entry => entry.key === key) : entries });
+          // Notes stored before this check, or edited on disk, are kept in the file but never shown to the model.
+          const selected = key ? entries.filter(entry => entry.key === key) : entries;
+          const safe = selected.filter(entry => !isInstruction(entry));
+          const withheld = selected.length - safe.length;
+          return ok({ entries: safe, ...withheld ? { withheld } : {} });
         }
         const parsed = writeArgs.safeParse(args);
         if (!parsed.success) return fail("Provide only a key (1–80 characters), value (1–400), and source (1–120).");
         if (Object.values(parsed.data).some(secret)) return fail(refusal);
+        if (isInstruction(parsed.data)) return fail(instructionRefusal);
         mkdirSync(directory, { recursive: true, mode: 0o700 });
         if (!lstatSync(directory).isDirectory()) return fail("Ask the user to check the memory directory.");
         return ok(upsert(file, parsed.data));

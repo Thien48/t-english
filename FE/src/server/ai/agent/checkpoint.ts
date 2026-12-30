@@ -30,6 +30,8 @@ export const stateSchema = z.strictObject({
   additions: z.array(count).max(maxAdditions).default([]),
   // Words the person refused to save. A refusal is final for the whole run.
   denied: z.array(text(80)).max(maxTurns).default([]),
+  // The person refused a plan that writes. Only read-only plans are accepted afterwards.
+  writesDenied: z.boolean().default(false),
   // Written only after approval, before the tool. A restart can finish this turn without another model call.
   pendingSave: z.strictObject({ stepId: idSchema, word: text(80), signature: toolRecordSchema.shape.signature }).nullable(),
 }).refine(state => {

@@ -65,7 +65,7 @@ async function runScenario(directory: string, s: DecisionScenario, trial: number
     const events: AgentEvent[] = [];
     const exit = subject === "code" ? runBaseline(s.input, world.tools, world.approve)
       : subject === "workflow" ? await runWorkflow(deps, world.tools, { input: s.input, model, effort: "low", maxOutputTokens, runId: s.id, approve: world.approve })
-        : (await runAgent(deps, world.tools, { directory: dir, runId: s.id, model, effort: "low", input: s.input, approve: world.approve,
+        : (await runAgent(deps, world.tools, { directory: dir, runId: s.id, model, effort: "low", input: s.input, approvePlan: world.approvePlan, approve: world.approve,
           costLimitMicroUsd: cap, maxOutputTokens, onEvent: event => { events.push(event); } })).exit;
     for (const event of events) log({ trial, id: s.id, ...event });
     const evidence = world.evidence();
