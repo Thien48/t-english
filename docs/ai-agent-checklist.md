@@ -40,6 +40,8 @@ Chín mục của AI-016 (năm mục còn lại đã nộp trước đó và đa
 | A04 | Chặn nội dung chèn lệnh bị lưu vào bộ nhớ | Đã sửa, chờ nộp lại: chặn lúc ghi, giữ lại lúc đọc, chỉ ghi khoá đã duyệt. [instruction-text.ts](../FE/src/server/ai/guardrails/instruction-text.ts), [test](../FE/tests/unit/ai-instruction-text.test.ts) |
 | A08 | Bảng đối chiếu từng loại lỗi với một ca; thêm ca cho trường `reason` thừa | Đã sửa, chờ nộp lại: 12 loại lỗi, mỗi loại một ca, `reason` là ca L2. [Bảng](reviews/ai-016-failure-cases.md) |
 
+Nộp lại bằng `node harness/aim-submit.mjs`; nội dung nộp ở [aim-submissions](aim-submissions/).
+
 Prompt hệ thống đã đổi, nên các số pass^3 đo trước ngày này không còn áp dụng cho bản hiện tại. Chưa đo lại bằng model thật.
 
 ## Review bảo mật (tự review, chưa có người độc lập)

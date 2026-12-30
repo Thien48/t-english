@@ -792,3 +792,4 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 
 - Worktree `ai-016-a04-a08`, nền `b8182ac`. A04: kế hoạch có bước ghi cần `approvePlan`, `agent/policy.ts` mặc định chỉ đọc, `memory_write` chỉ ghi đúng khoá của bước đã duyệt, `guardrails/instruction-text.ts` chặn chèn lệnh lúc ghi và giữ lại ghi chú nhiễm lúc đọc. A08: 12 loại lỗi từ sáu trace, mỗi loại một ca, có test quét để không sót.
 - Sửa thêm: lời gọi ghi bị từ chối vì sai bước không còn bị coi là lặp (từng gây `no_progress` ở `level-group`).
+- `harness/aim-submit.mjs` (todo, fill, status) tạo lệnh điền form AIM từ `docs/aim-submissions/<MÃ>.md`; không tự bấm nộp, không dùng mật khẩu. Test AI 546 đạt, 16 bỏ qua; typecheck, eslint phần AI đạt. Chưa chạy: toàn bộ unit test, build, e2e, model thật.
