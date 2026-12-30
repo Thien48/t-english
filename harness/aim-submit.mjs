@@ -3,8 +3,8 @@
 //   node harness/aim-submit.mjs fill A04 [A08]   snippet: fill the forms from docs/aim-submissions/<CODE>.md
 //   node harness/aim-submit.mjs status A04 [A08] snippet: show the state after submitting
 // Run a snippet in the signed-in roadmap tab. It never submits and needs no credentials: a person, or an agent they told to
-// submit, presses the button. Submission file: "link: <path>", "checks: 1,2", "---", then the note, where {{path}} and
-// {{commit}} become GitHub links pinned to HEAD.
+// submit, presses the button. Submission file: "link: <path>", "checks: 1,2", "---", then the note, where {{path}}
+// becomes a GitHub link pinned to HEAD and {{commit:<sha>}} a link to the commit that did the work.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -40,12 +40,16 @@ export const snippets = {
 
 function links() {
   const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
-  const sha = git("rev-parse", "HEAD");
-  if (!git("branch", "-r", "--contains", sha)) throw new Error("HEAD is not on GitHub yet: push the branch first");
+  const pushed = ref => {
+    const sha = git("rev-parse", "--short=10", ref + "^{commit}");
+    if (!git("branch", "-r", "--contains", sha)) throw new Error(ref + " is not on GitHub yet: push the branch first");
+    return sha;
+  };
+  const sha = pushed("HEAD");
   const repo = /github\.com[:/](.+?)(?:\.git)?$/.exec(git("remote", "get-url", "origin"))?.[1];
   if (!repo) throw new Error("origin is not a GitHub repository");
   return target => {
-    if (target === "commit") return `https://github.com/${repo}/commit/${sha}`;
+    if (target.startsWith("commit:")) return `https://github.com/${repo}/commit/${pushed(target.slice(7))}`;
     git("cat-file", "-e", `${sha}:${target}`); // Throws for a path the reader could not open.
     return `https://github.com/${repo}/blob/${sha}/${target}`;
   };
